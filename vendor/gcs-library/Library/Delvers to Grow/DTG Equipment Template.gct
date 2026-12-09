@@ -1,0 +1,3936 @@
+{
+	"file_type": "template",
+	"version": 5,
+	"id": "BAJmwecMYWCpW5Wl2",
+	"equipment": [
+		{
+			"id": "Ekx3V5jmamYd_s-Bv",
+			"description": "Thieves Kit",
+			"reference": "DTG39",
+			"quantity": 1,
+			"children": [
+				{
+					"id": "Ejhimc0OFtmTxNMjf",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "EuYCImklqt9wBedAl"
+					},
+					"description": "Delver’s Webbing",
+					"reference": "DFA112",
+					"local_notes": "Readying a carried item takes just 1 Ready maneuver (a free action on successful Fast-Draw)",
+					"tags": [
+						"Adventure-Wear",
+						"Container",
+						"Special Orders"
+					],
+					"base_value": "160",
+					"base_weight": "3 lb",
+					"prereqs": {
+						"type": "prereq_list",
+						"all": true,
+						"prereqs": [
+							{
+								"type": "contained_weight_prereq",
+								"has": true,
+								"qualifier": {
+									"compare": "at_most",
+									"qualifier": "20 lb"
+								}
+							}
+						]
+					},
+					"features": [
+						{
+							"type": "conditional_modifier",
+							"situation": "to DX and Fast-Draw skill on rolls to reach items in Delver's Webbing",
+							"amount": 1
+						}
+					],
+					"quantity": 1,
+					"children": [
+						{
+							"id": "eKAlpSF9Em0Uktkg2",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "eS19tqLWb0stFL03I"
+							},
+							"description": "Acid",
+							"reference": "DFA114",
+							"local_notes": "3d min to eat through a mundane lock",
+							"tags": [
+								"Chemicals",
+								"Concoctions",
+								"Grenade"
+							],
+							"base_value": "10",
+							"base_weight": "1 lb",
+							"weapons": [
+								{
+									"id": "WjjJA1boE8OUmV9iv",
+									"sv": 1,
+									"damage": {
+										"type": "cor",
+										"base": "1d-3"
+									},
+									"usage": "Grenade",
+									"range": "x2",
+									"bulk": "-2",
+									"defaults": [
+										{
+											"type": "skill",
+											"name": {
+												"compare": "is",
+												"qualifier": "Throwing"
+											}
+										},
+										{
+											"type": "dx",
+											"modifier": -3
+										},
+										{
+											"type": "skill",
+											"name": {
+												"compare": "is",
+												"qualifier": "Dropping"
+											},
+											"modifier": -4
+										}
+									],
+									"calc": {
+										"damage": "1d-3 cor"
+									}
+								}
+							],
+							"quantity": 1,
+							"calc": {
+								"value": 10,
+								"extended_value": 10,
+								"weight": "1 lb",
+								"extended_weight": "1 lb"
+							}
+						},
+						{
+							"id": "e8MhVt65Rg6rrC_CQ",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "eLvhj-D4zu6yPvZAK"
+							},
+							"description": "Lockpicks",
+							"reference": "DFA113",
+							"local_notes": "Basic equipment for Lockpicking",
+							"tags": [
+								"Covert Ops and Security Gear",
+								"Special Orders"
+							],
+							"base_value": "50",
+							"base_weight": "0.1 lb",
+							"modifiers": [
+								{
+									"id": "fptoKytsIHdMpto5d",
+									"name": "Good",
+									"reference": "DFA113",
+									"tags": [
+										"Covert Ops and Security Gear",
+										"Special Orders"
+									],
+									"cost_type": "to_base_cost",
+									"weight_type": "to_base_weight",
+									"cost": "+4 CF",
+									"weight": "x5",
+									"features": [
+										{
+											"type": "skill_bonus",
+											"selection_type": "skills_with_name",
+											"name": {
+												"compare": "is",
+												"qualifier": "Lockpicking"
+											},
+											"amount": 1
+										}
+									]
+								},
+								{
+									"id": "fpsuyWsfVLR4J3pI6",
+									"name": "Fine",
+									"reference": "DFA113",
+									"tags": [
+										"Covert Ops and Security Gear",
+										"Special Orders"
+									],
+									"cost_type": "to_base_cost",
+									"weight_type": "to_base_weight",
+									"cost": "+19 CF",
+									"weight": "x20",
+									"features": [
+										{
+											"type": "skill_bonus",
+											"selection_type": "skills_with_name",
+											"name": {
+												"compare": "is",
+												"qualifier": "Lockpicking"
+											},
+											"amount": 2
+										}
+									],
+									"disabled": true
+								}
+							],
+							"quantity": 1,
+							"calc": {
+								"value": 250,
+								"extended_value": 250,
+								"weight": "0.5 lb",
+								"extended_weight": "0.5 lb"
+							}
+						},
+						{
+							"id": "eGBjQNPN29sy5ckiE",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "eqjELCGo7KMk9XyAb"
+							},
+							"description": "Trap-Finder’s Kit",
+							"reference": "DFA113",
+							"tags": [
+								"Covert Ops and Security Gear",
+								"Special Orders"
+							],
+							"base_value": "250",
+							"base_weight": "2 lb",
+							"features": [
+								{
+									"type": "conditional_modifier",
+									"situation": "to Traps skill when actively searching for, disarming, or removing traps",
+									"amount": 1
+								}
+							],
+							"modifiers": [
+								{
+									"id": "fGzW4Ktay8XD_FQZe",
+									"name": "Fine",
+									"reference": "DFA113",
+									"cost_type": "to_base_cost",
+									"weight_type": "to_base_weight",
+									"cost": "+4 CF",
+									"weight": "x5",
+									"features": [
+										{
+											"type": "conditional_modifier",
+											"situation": "to Traps skill when actively searching for, disarming, or removing traps",
+											"amount": 1
+										}
+									],
+									"disabled": true
+								}
+							],
+							"quantity": 1,
+							"calc": {
+								"value": 250,
+								"extended_value": 250,
+								"weight": "2 lb",
+								"extended_weight": "2 lb"
+							}
+						},
+						{
+							"id": "eHxPdNlbrICuBYxzF",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "eeiRdah0Xyyjp8-Ic"
+							},
+							"description": "Light Mail Gloves",
+							"reference": "DFA108",
+							"tags": [
+								"Armor",
+								"Gloves"
+							],
+							"base_value": "50",
+							"base_weight": "1.2 lb",
+							"features": [
+								{
+									"type": "weapon_bonus",
+									"selection_type": "weapons_with_name",
+									"name": {
+										"compare": "is",
+										"qualifier": "Natural Attacks"
+									},
+									"specialization": {
+										"compare": "is",
+										"qualifier": "Punch"
+									},
+									"level": {
+										"compare": "at_least"
+									},
+									"amount": 1
+								},
+								{
+									"type": "dr_bonus",
+									"locations": [
+										"hand"
+									],
+									"amount": 3
+								},
+								{
+									"type": "dr_bonus",
+									"locations": [
+										"hand"
+									],
+									"specialization": "crushing",
+									"amount": -2
+								},
+								{
+									"type": "skill_bonus",
+									"selection_type": "skills_with_name",
+									"name": {
+										"compare": "is",
+										"qualifier": "Traps"
+									},
+									"amount": -3
+								},
+								{
+									"type": "skill_bonus",
+									"selection_type": "skills_with_name",
+									"name": {
+										"compare": "is",
+										"qualifier": "Sleight of Hand"
+									},
+									"amount": -3
+								},
+								{
+									"type": "skill_bonus",
+									"selection_type": "skills_with_name",
+									"name": {
+										"compare": "is",
+										"qualifier": "Pickpocket"
+									},
+									"amount": -3
+								},
+								{
+									"type": "skill_bonus",
+									"selection_type": "skills_with_name",
+									"name": {
+										"compare": "is",
+										"qualifier": "Lockpicking"
+									},
+									"amount": -3
+								},
+								{
+									"type": "skill_bonus",
+									"selection_type": "skills_with_name",
+									"name": {
+										"compare": "is",
+										"qualifier": "Knot-Tying"
+									},
+									"amount": -3
+								}
+							],
+							"quantity": 1,
+							"calc": {
+								"value": 50,
+								"extended_value": 50,
+								"weight": "1.2 lb",
+								"extended_weight": "1.2 lb"
+							}
+						}
+					],
+					"calc": {
+						"value": 160,
+						"extended_value": 720,
+						"weight": "3 lb",
+						"extended_weight": "7.7 lb"
+					}
+				}
+			],
+			"calc": {
+				"value": 0,
+				"extended_value": 720,
+				"weight": "0 lb",
+				"extended_weight": "7.7 lb"
+			}
+		},
+		{
+			"id": "Edrf2y-1ncbtwUpj4",
+			"description": "Spelunkers Kit",
+			"reference": "DTG39",
+			"quantity": 1,
+			"children": [
+				{
+					"id": "eYKGC8f7nCBTnvxj1",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "eiPpA03MxlDOD9nK-"
+					},
+					"description": "Rope, 3/8”",
+					"reference": "DFA111",
+					"local_notes": "10 yards; Supports 300 lb",
+					"tags": [
+						"Miscellaneous Hardware"
+					],
+					"base_value": "5",
+					"base_weight": "1.5 lb",
+					"quantity": 3,
+					"calc": {
+						"value": 5,
+						"extended_value": 15,
+						"weight": "1.5 lb",
+						"extended_weight": "4.5 lb"
+					}
+				},
+				{
+					"id": "ERN1b1Vm7QIsYxOUQ",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "Ebs8fNKsYD72d43Ot"
+					},
+					"description": "Helmet Lamp",
+					"reference": "DFA112",
+					"local_notes": "Shuttered, hands-free lantern that throws a 5 yard beam; Burns for 12 hours on 1 pint of oil",
+					"tags": [
+						"Adventure-Wear",
+						"Light Sources",
+						"Special Orders"
+					],
+					"base_value": "100",
+					"base_weight": "2 lb",
+					"prereqs": {
+						"type": "prereq_list",
+						"all": true,
+						"prereqs": [
+							{
+								"type": "contained_quantity_prereq",
+								"has": true,
+								"qualifier": {
+									"compare": "at_most",
+									"qualifier": 1
+								}
+							},
+							{
+								"type": "contained_weight_prereq",
+								"has": true,
+								"qualifier": {
+									"compare": "at_most",
+									"qualifier": "1 lb"
+								}
+							}
+						]
+					},
+					"quantity": 1,
+					"calc": {
+						"value": 100,
+						"extended_value": 100,
+						"weight": "2 lb",
+						"extended_weight": "2 lb"
+					}
+				},
+				{
+					"id": "eImU8wyb1uqs0wA1j",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "elIVYqEVtBfH_8BfA"
+					},
+					"description": "Grapnel",
+					"reference": "DFA113",
+					"local_notes": "Throw to <script>\nif (entity.exists) {\n  $st * 2;\n} else {\n \"ST×2\"\n}\n</script> yards; Supports 300 lb",
+					"tags": [
+						"Covert Ops and Security Gear",
+						"Special Orders"
+					],
+					"base_value": "80",
+					"base_weight": "2 lb",
+					"quantity": 1,
+					"calc": {
+						"value": 80,
+						"extended_value": 80,
+						"weight": "2 lb",
+						"extended_weight": "2 lb",
+						"resolved_notes": "Throw to ST×2 yards; Supports 300 lb"
+					}
+				},
+				{
+					"id": "eN_n9jQqQbpoPdzjV",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "eqsfhlQvsv0LvoCn2"
+					},
+					"description": "Climbing Spikes",
+					"reference": "DFA113",
+					"local_notes": "Strap on for feet and hands, allowing scaling of vertical surfaces at no penalty",
+					"tags": [
+						"Covert Ops and Security Gear",
+						"Special Orders"
+					],
+					"base_value": "400",
+					"base_weight": "4 lb",
+					"quantity": 1,
+					"calc": {
+						"value": 400,
+						"extended_value": 400,
+						"weight": "4 lb",
+						"extended_weight": "4 lb"
+					}
+				}
+			],
+			"calc": {
+				"value": 0,
+				"extended_value": 595,
+				"weight": "0 lb",
+				"extended_weight": "12.5 lb"
+			}
+		},
+		{
+			"id": "Ehd0O_TW_w2Y6xfIk",
+			"description": "Spellcasters Belt",
+			"reference": "DTG39",
+			"quantity": 1,
+			"children": [
+				{
+					"id": "E6gn_ciglrjcUNCeW",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "EXV07Knh9wfKl8q3b"
+					},
+					"description": "Potion Belt",
+					"reference": "DFA112",
+					"local_notes": "Has 4 slots, each of which can carry one \"grenade\" bottle or two potion vials; Padding gives the containers +2 DR vs deliberate attacks; Use Ready or Fast-Draw to pull one from a slot",
+					"tags": [
+						"Adventure-Wear",
+						"Container",
+						"Special Orders"
+					],
+					"base_value": "60",
+					"base_weight": "1 lb",
+					"prereqs": {
+						"type": "prereq_list",
+						"all": true,
+						"prereqs": [
+							{
+								"type": "contained_quantity_prereq",
+								"has": true,
+								"qualifier": {
+									"compare": "at_most",
+									"qualifier": 8
+								}
+							},
+							{
+								"type": "contained_weight_prereq",
+								"has": true,
+								"qualifier": {
+									"compare": "at_most",
+									"qualifier": "4 lb"
+								}
+							}
+						]
+					},
+					"quantity": 1,
+					"children": [
+						{
+							"id": "eAxfGuqiITTclFyRH",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "eE0m_1feybvEWHR-1"
+							},
+							"description": "Paut",
+							"reference": "DFA116",
+							"local_notes": "Restores 4 FP depleted for magic",
+							"tags": [
+								"Drinkable",
+								"Magic Items",
+								"Potions"
+							],
+							"base_value": "135",
+							"base_weight": "0.5 lb",
+							"quantity": 2,
+							"calc": {
+								"value": 135,
+								"extended_value": 270,
+								"weight": "0.5 lb",
+								"extended_weight": "1 lb"
+							}
+						},
+						{
+							"id": "eKi28bN7kzXruV3_A",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "euvlA6fMuatPysMTC"
+							},
+							"description": "Healing Potion, Minor",
+							"reference": "DFA116",
+							"local_notes": "Heals 1d HP",
+							"tags": [
+								"Drinkable",
+								"Magic Items",
+								"Potions"
+							],
+							"base_value": "120",
+							"base_weight": "0.5 lb",
+							"quantity": 2,
+							"calc": {
+								"value": 120,
+								"extended_value": 240,
+								"weight": "0.5 lb",
+								"extended_weight": "1 lb"
+							}
+						},
+						{
+							"id": "ekSH6SIcmPm1kY7Jw",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "ey9oPBcs7OdRfinlh"
+							},
+							"description": "Alchemist’s Fire",
+							"reference": "DFA115",
+							"local_notes": "Burns for 30 seconds",
+							"tags": [
+								"Chemicals",
+								"Concoctions",
+								"Grenade"
+							],
+							"base_value": "100",
+							"base_weight": "1 lb",
+							"weapons": [
+								{
+									"id": "WTlMT5tCqS4SqGroz",
+									"sv": 1,
+									"damage": {
+										"type": "burn",
+										"base": "1d",
+										"armor_divisor": 5
+									},
+									"usage": "Grenade (Direct Hit)",
+									"usage_notes": "Sticks to target and does listed damage every turn until target drops & rolls, jumps into water, etc.",
+									"range": "x2",
+									"bulk": "-2",
+									"defaults": [
+										{
+											"type": "skill",
+											"name": {
+												"compare": "is",
+												"qualifier": "Throwing"
+											}
+										},
+										{
+											"type": "dx",
+											"modifier": -3
+										},
+										{
+											"type": "skill",
+											"name": {
+												"compare": "is",
+												"qualifier": "Dropping"
+											},
+											"modifier": -4
+										}
+									],
+									"calc": {
+										"damage": "1d(5) burn"
+									}
+								},
+								{
+									"id": "WkD5E_963Q_JWtBzK",
+									"sv": 1,
+									"damage": {
+										"type": "burn",
+										"base": "1d",
+										"armor_divisor": 5,
+										"modifier_per_die": -1
+									},
+									"usage": "Grenade (Area)",
+									"usage_notes": "Covers a 2 yard radius",
+									"range": "x2",
+									"bulk": "-2",
+									"defaults": [
+										{
+											"type": "skill",
+											"name": {
+												"compare": "is",
+												"qualifier": "Throwing"
+											}
+										},
+										{
+											"type": "dx",
+											"modifier": -3
+										},
+										{
+											"type": "skill",
+											"name": {
+												"compare": "is",
+												"qualifier": "Dropping"
+											},
+											"modifier": -4
+										}
+									],
+									"calc": {
+										"damage": "1d(5) (-1 per die) burn"
+									}
+								}
+							],
+							"quantity": 2,
+							"calc": {
+								"value": 100,
+								"extended_value": 200,
+								"weight": "1 lb",
+								"extended_weight": "2 lb"
+							}
+						}
+					],
+					"calc": {
+						"value": 60,
+						"extended_value": 770,
+						"weight": "1 lb",
+						"extended_weight": "5 lb"
+					}
+				}
+			],
+			"calc": {
+				"value": 0,
+				"extended_value": 770,
+				"weight": "0 lb",
+				"extended_weight": "5 lb"
+			}
+		},
+		{
+			"id": "EZGe7_0Q4H1hwFBeT",
+			"description": "Psychopomps gear",
+			"reference": "DTG39",
+			"quantity": 1,
+			"children": [
+				{
+					"id": "eQGp2bx4EQvjt-Tz3",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "e6BhjsweusVMMYnAO"
+					},
+					"description": "Holy Symbol, High",
+					"reference": "DFA114",
+					"local_notes": "@Deity@",
+					"tags": [
+						"Esoteric Supplies",
+						"Special Orders"
+					],
+					"base_value": "1000",
+					"base_weight": "1 lb",
+					"features": [
+						{
+							"type": "conditional_modifier",
+							"situation": "to Exorcism, Turning, and other tests of faith",
+							"amount": 2
+						}
+					],
+					"quantity": 1,
+					"calc": {
+						"value": 1000,
+						"extended_value": 1000,
+						"weight": "1 lb",
+						"extended_weight": "1 lb"
+					}
+				},
+				{
+					"id": "eE-J_bNGc3ytUR1Z_",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "eEDNaDZImtvmFJQp3"
+					},
+					"description": "Healer’s Kit",
+					"reference": "DFA114",
+					"local_notes": "Basic equipment for Esoteric Medicine (@Specialty@)",
+					"tags": [
+						"Esoteric Supplies",
+						"Special Orders"
+					],
+					"base_value": "200",
+					"base_weight": "10 lb",
+					"features": [
+						{
+							"type": "skill_bonus",
+							"selection_type": "skills_with_name",
+							"name": {
+								"compare": "is",
+								"qualifier": "First Aid"
+							},
+							"amount": 1
+						}
+					],
+					"quantity": 1,
+					"calc": {
+						"value": 200,
+						"extended_value": 200,
+						"weight": "10 lb",
+						"extended_weight": "10 lb"
+					}
+				}
+			],
+			"calc": {
+				"value": 0,
+				"extended_value": 1200,
+				"weight": "0 lb",
+				"extended_weight": "11 lb"
+			}
+		},
+		{
+			"id": "E6iUr2pOS_fN0ubtm",
+			"description": "Light Armor",
+			"reference": "DTG39",
+			"quantity": 1,
+			"children": [
+				{
+					"id": "eWSVWqgwxaQnc-giy",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "eSFgU9m2-88p8UIBQ"
+					},
+					"description": "Heavy Leather Body Armor",
+					"reference": "DFA108",
+					"tags": [
+						"Armor",
+						"Body Armor"
+					],
+					"base_value": "158",
+					"base_weight": "12.6 lb",
+					"features": [
+						{
+							"type": "dr_bonus",
+							"locations": [
+								"groin",
+								"neck",
+								"torso",
+								"vitals"
+							],
+							"amount": 2
+						}
+					],
+					"quantity": 1,
+					"calc": {
+						"value": 158,
+						"extended_value": 158,
+						"weight": "12.6 lb",
+						"extended_weight": "12.6 lb"
+					}
+				},
+				{
+					"id": "esZWtHvqHO9Og52X_",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "ew7NORLQXFBzO88nU"
+					},
+					"description": "Heavy Leather Boots",
+					"reference": "DFA108",
+					"tags": [
+						"Armor",
+						"Footwear"
+					],
+					"base_value": "52",
+					"base_weight": "4.2 lb",
+					"features": [
+						{
+							"type": "weapon_bonus",
+							"selection_type": "weapons_with_name",
+							"name": {
+								"compare": "is",
+								"qualifier": "Natural Attacks"
+							},
+							"specialization": {
+								"compare": "is",
+								"qualifier": "Kick"
+							},
+							"level": {
+								"compare": "at_least"
+							},
+							"amount": 1
+						},
+						{
+							"type": "dr_bonus",
+							"locations": [
+								"foot"
+							],
+							"amount": 2
+						}
+					],
+					"quantity": 1,
+					"calc": {
+						"value": 52,
+						"extended_value": 52,
+						"weight": "4.2 lb",
+						"extended_weight": "4.2 lb"
+					}
+				},
+				{
+					"id": "edy37i2vvKiUzzTKs",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "e9i5WkB0N5etRJ0hO"
+					},
+					"description": "Heavy Leather Helmet",
+					"reference": "DFA108",
+					"tags": [
+						"Armor",
+						"Headgear"
+					],
+					"base_value": "38",
+					"base_weight": "3 lb",
+					"features": [
+						{
+							"type": "dr_bonus",
+							"locations": [
+								"skull"
+							],
+							"amount": 2
+						}
+					],
+					"modifiers": [
+						{
+							"id": "fUXZxxFFxeTGf1dS6",
+							"name": "Full Face Coverage",
+							"reference": "DFA108",
+							"local_notes": "Can't see your side hexes, even if you have Peripheral Vision",
+							"cost": "+15",
+							"weight": "+1.2 lb",
+							"features": [
+								{
+									"type": "dr_bonus",
+									"locations": [
+										"eye"
+									],
+									"amount": 2
+								},
+								{
+									"type": "dr_bonus",
+									"locations": [
+										"face"
+									],
+									"amount": 2
+								},
+								{
+									"type": "attribute_bonus",
+									"attribute": "hearing",
+									"amount": -4
+								}
+							],
+							"disabled": true
+						}
+					],
+					"quantity": 1,
+					"calc": {
+						"value": 38,
+						"extended_value": 38,
+						"weight": "3 lb",
+						"extended_weight": "3 lb"
+					}
+				}
+			],
+			"calc": {
+				"value": 0,
+				"extended_value": 248,
+				"weight": "0 lb",
+				"extended_weight": "19.8 lb"
+			}
+		},
+		{
+			"id": "Ec7m4_wW-C6pDjV-o",
+			"description": "Medics Kit",
+			"reference": "DTG38",
+			"quantity": 1,
+			"children": [
+				{
+					"id": "eLDz8w2ZZ23Orh027",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "eEDNaDZImtvmFJQp3"
+					},
+					"description": "Healer’s Kit",
+					"reference": "DFA114",
+					"local_notes": "Basic equipment for Esoteric Medicine (@Specialty@)",
+					"tags": [
+						"Esoteric Supplies",
+						"Special Orders"
+					],
+					"base_value": "200",
+					"base_weight": "10 lb",
+					"features": [
+						{
+							"type": "skill_bonus",
+							"selection_type": "skills_with_name",
+							"name": {
+								"compare": "is",
+								"qualifier": "First Aid"
+							},
+							"amount": 1
+						}
+					],
+					"quantity": 1,
+					"calc": {
+						"value": 200,
+						"extended_value": 200,
+						"weight": "10 lb",
+						"extended_weight": "10 lb"
+					}
+				},
+				{
+					"id": "ERfLMz94WcMVsYC94",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "EfYn6CTr4brwD4g7I"
+					},
+					"description": "Scroll Belt",
+					"reference": "DFA112",
+					"local_notes": "Waterproof; Prevents ignition by less than 10 points of fire damage; Wearer can reach scrolls with Ready or Fast-Draw. Unrolling them takes another Ready",
+					"tags": [
+						"Adventure-Wear",
+						"Container",
+						"Scrolls",
+						"Special Orders"
+					],
+					"base_value": "60",
+					"base_weight": "1 lb",
+					"prereqs": {
+						"type": "prereq_list",
+						"all": true,
+						"prereqs": [
+							{
+								"type": "contained_quantity_prereq",
+								"has": true,
+								"qualifier": {
+									"compare": "at_most",
+									"qualifier": 10
+								}
+							}
+						]
+					},
+					"quantity": 1,
+					"children": [
+						{
+							"id": "epmo9XWFLuJK543XT",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "eqU-tdtIiaP--4L46"
+							},
+							"description": "Scroll of @Spell Name@ (@FP Cost@ FP)",
+							"reference": "DFA117",
+							"tags": [
+								"Magic Items",
+								"Scrolls"
+							],
+							"base_value": "const fpCostText = \"@FP Cost@\";\nlet fpCost = parseInt(fpCostText);\nif (isNaN(fpCost)) fpCost = 0;\n\nfpCost * 20",
+							"base_weight": "0.05 lb",
+							"prereqs": {
+								"type": "prereq_list",
+								"all": true,
+								"prereqs": [
+									{
+										"type": "script_prereq",
+										"script": "const fpCostText = \"@FP Cost@\";\nlet fpCost = parseInt(fpCostText);\nif (isNaN(fpCost)) {\n  `Invalid FP cost: ${fpCostText}`;\n} else {\n  \"\";\n}\n"
+									}
+								]
+							},
+							"replacements": {
+								"FP Cost": "4",
+								"Spell Name": "Major Healing"
+							},
+							"modifiers": [
+								{
+									"id": "fp0LxlQK90zY2weqn",
+									"name": "Charged",
+									"reference": "DFA117",
+									"cost_type": "to_base_cost",
+									"cost": "+1.5 CF",
+									"disabled": true
+								},
+								{
+									"id": "FZDVwY8B9um_nLi2o",
+									"name": "Pick one:",
+									"children": [
+										{
+											"id": "fbP2tw6YNJwwPg9C3",
+											"name": "Universal",
+											"reference": "DFA117",
+											"cost_type": "to_base_cost",
+											"cost": "+1 CF"
+										},
+										{
+											"id": "fD9h_FQZqyWFooZ5b",
+											"name": "Clerical",
+											"disabled": true
+										},
+										{
+											"id": "fpm_PM3VTJ2omKGUe",
+											"name": "Druidic",
+											"disabled": true
+										},
+										{
+											"id": "f9fNC_ymoJlujIxe5",
+											"name": "Wizardly",
+											"disabled": true
+										}
+									]
+								}
+							],
+							"quantity": 4,
+							"calc": {
+								"value": 160,
+								"extended_value": 640,
+								"weight": "0.05 lb",
+								"extended_weight": "0.2 lb"
+							}
+						}
+					],
+					"calc": {
+						"value": 60,
+						"extended_value": 700,
+						"weight": "1 lb",
+						"extended_weight": "1.2 lb"
+					}
+				}
+			],
+			"calc": {
+				"value": 0,
+				"extended_value": 900,
+				"weight": "0 lb",
+				"extended_weight": "11.2 lb"
+			}
+		},
+		{
+			"id": "EyI7Url1gexPW0rQu",
+			"description": "Knights Armor",
+			"reference": "DTG39",
+			"quantity": 1,
+			"children": [
+				{
+					"id": "EsKybUVgISS2XcS9Z",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "EWt2HPE_yhOXEBcFd"
+					},
+					"description": "Mail Suit",
+					"reference": "DFA109",
+					"tags": [
+						"Armor"
+					],
+					"quantity": 1,
+					"children": [
+						{
+							"id": "eSym6hN8BzeUaQc9p",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "e-DHCpki81OlhAeFI"
+							},
+							"description": "Mail Body Armor",
+							"reference": "DFA109",
+							"tags": [
+								"Armor",
+								"Body Armor"
+							],
+							"base_value": "945",
+							"base_weight": "15.8 lb",
+							"features": [
+								{
+									"type": "dr_bonus",
+									"locations": [
+										"groin",
+										"neck",
+										"torso",
+										"vitals"
+									],
+									"specialization": "crushing",
+									"amount": -2
+								},
+								{
+									"type": "dr_bonus",
+									"locations": [
+										"groin",
+										"neck",
+										"torso",
+										"vitals"
+									],
+									"amount": 4
+								}
+							],
+							"modifiers": [
+								{
+									"id": "f3bmgWBqNnMfT_FFb",
+									"source": {
+										"library": "richardwilkes/gcs_master_library",
+										"path": "Delvers to Grow/DTG Equipment Modifiers.eqm",
+										"id": "fkXxdLlwGl8-T5j6X"
+									},
+									"name": "Cheap",
+									"reference": "DTG37",
+									"cost_type": "to_base_cost",
+									"cost": "-0.6 CF",
+									"features": [
+										{
+											"type": "dr_bonus",
+											"locations": [
+												"groin",
+												"neck",
+												"torso",
+												"vitals"
+											],
+											"amount": -1
+										}
+									],
+									"disabled": true
+								}
+							],
+							"quantity": 1,
+							"calc": {
+								"value": 945,
+								"extended_value": 945,
+								"weight": "15.8 lb",
+								"extended_weight": "15.8 lb"
+							}
+						},
+						{
+							"id": "env49u7oMRr-cn09p",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "eJ-2r746rdSZbQL7x"
+							},
+							"description": "Mail Boots",
+							"reference": "DFA109",
+							"tags": [
+								"Armor",
+								"Footwear"
+							],
+							"base_value": "315",
+							"base_weight": "5.2 lb",
+							"features": [
+								{
+									"type": "weapon_bonus",
+									"selection_type": "weapons_with_name",
+									"name": {
+										"compare": "is",
+										"qualifier": "Natural Attacks"
+									},
+									"specialization": {
+										"compare": "is",
+										"qualifier": "Kick"
+									},
+									"level": {
+										"compare": "at_least"
+									},
+									"amount": 1
+								},
+								{
+									"type": "dr_bonus",
+									"locations": [
+										"foot"
+									],
+									"specialization": "crushing",
+									"amount": -2
+								},
+								{
+									"type": "dr_bonus",
+									"locations": [
+										"foot"
+									],
+									"amount": 4
+								}
+							],
+							"modifiers": [
+								{
+									"id": "fnHDwxvgWev22R_Od",
+									"source": {
+										"library": "richardwilkes/gcs_master_library",
+										"path": "Delvers to Grow/DTG Equipment Modifiers.eqm",
+										"id": "fstRPMtGQExnMcIux"
+									},
+									"name": "Cheap",
+									"reference": "DTG37",
+									"cost_type": "to_base_cost",
+									"cost": "-0.6 CF",
+									"features": [
+										{
+											"type": "dr_bonus",
+											"locations": [
+												"foot"
+											],
+											"amount": -1
+										}
+									],
+									"disabled": true
+								}
+							],
+							"quantity": 1,
+							"calc": {
+								"value": 315,
+								"extended_value": 315,
+								"weight": "5.2 lb",
+								"extended_weight": "5.2 lb"
+							}
+						},
+						{
+							"id": "ecFturZia-wHsHcY0",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "ey9FAin7_qR4e8BKI"
+							},
+							"description": "Mail Gloves",
+							"reference": "DFA109",
+							"tags": [
+								"Armor",
+								"Gloves"
+							],
+							"base_value": "90",
+							"base_weight": "1.5 lb",
+							"features": [
+								{
+									"type": "weapon_bonus",
+									"selection_type": "weapons_with_name",
+									"name": {
+										"compare": "is",
+										"qualifier": "Natural Attacks"
+									},
+									"specialization": {
+										"compare": "is",
+										"qualifier": "Punch"
+									},
+									"level": {
+										"compare": "at_least"
+									},
+									"amount": 1
+								},
+								{
+									"type": "dr_bonus",
+									"locations": [
+										"hand"
+									],
+									"amount": 4
+								},
+								{
+									"type": "dr_bonus",
+									"locations": [
+										"hand"
+									],
+									"specialization": "crushing",
+									"amount": -2
+								},
+								{
+									"type": "skill_bonus",
+									"selection_type": "skills_with_name",
+									"name": {
+										"compare": "is",
+										"qualifier": "Traps"
+									},
+									"amount": -3
+								},
+								{
+									"type": "skill_bonus",
+									"selection_type": "skills_with_name",
+									"name": {
+										"compare": "is",
+										"qualifier": "Sleight of Hand"
+									},
+									"amount": -3
+								},
+								{
+									"type": "skill_bonus",
+									"selection_type": "skills_with_name",
+									"name": {
+										"compare": "is",
+										"qualifier": "Pickpocket"
+									},
+									"amount": -3
+								},
+								{
+									"type": "skill_bonus",
+									"selection_type": "skills_with_name",
+									"name": {
+										"compare": "is",
+										"qualifier": "Lockpicking"
+									},
+									"amount": -3
+								},
+								{
+									"type": "skill_bonus",
+									"selection_type": "skills_with_name",
+									"name": {
+										"compare": "is",
+										"qualifier": "Knot-Tying"
+									},
+									"amount": -3
+								}
+							],
+							"modifiers": [
+								{
+									"id": "fAwDMv_WCsBG5CD_i",
+									"source": {
+										"library": "richardwilkes/gcs_master_library",
+										"path": "Delvers to Grow/DTG Equipment Modifiers.eqm",
+										"id": "fg3ovWtdw0qPzosth"
+									},
+									"name": "Cheap",
+									"reference": "DTG37",
+									"cost_type": "to_base_cost",
+									"cost": "-0.6 CF",
+									"features": [
+										{
+											"type": "dr_bonus",
+											"locations": [
+												"hand"
+											],
+											"amount": -1
+										}
+									],
+									"disabled": true
+								}
+							],
+							"quantity": 1,
+							"calc": {
+								"value": 90,
+								"extended_value": 90,
+								"weight": "1.5 lb",
+								"extended_weight": "1.5 lb"
+							}
+						},
+						{
+							"id": "ej33Cu4yM9H-d6r1_",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "ex_umOgsEH3lCSe9K"
+							},
+							"description": "Mail Helmet",
+							"reference": "DFA109",
+							"tags": [
+								"Armor",
+								"Headgear"
+							],
+							"base_value": "225",
+							"base_weight": "3.8 lb",
+							"features": [
+								{
+									"type": "dr_bonus",
+									"locations": [
+										"skull"
+									],
+									"specialization": "crushing",
+									"amount": -2
+								},
+								{
+									"type": "dr_bonus",
+									"locations": [
+										"skull"
+									],
+									"amount": 4
+								}
+							],
+							"modifiers": [
+								{
+									"id": "fZ3ZGN-u1mWRrYAnI",
+									"name": "Full Face Coverage",
+									"reference": "DFA109",
+									"local_notes": "Can't see your side hexes, even if you have Peripheral Vision",
+									"cost": "+90",
+									"weight": "+1.5 lb",
+									"features": [
+										{
+											"type": "dr_bonus",
+											"locations": [
+												"eye"
+											],
+											"specialization": "crushing",
+											"amount": -2
+										},
+										{
+											"type": "dr_bonus",
+											"locations": [
+												"eye"
+											],
+											"amount": 4
+										},
+										{
+											"type": "dr_bonus",
+											"locations": [
+												"face"
+											],
+											"specialization": "crushing",
+											"amount": -2
+										},
+										{
+											"type": "dr_bonus",
+											"locations": [
+												"face"
+											],
+											"amount": 4
+										},
+										{
+											"type": "attribute_bonus",
+											"attribute": "hearing",
+											"amount": -4
+										}
+									],
+									"disabled": true
+								},
+								{
+									"id": "fBeDafH3vut9kUgr8",
+									"source": {
+										"library": "richardwilkes/gcs_master_library",
+										"path": "Delvers to Grow/DTG Equipment Modifiers.eqm",
+										"id": "fXZsvsRQPqop9TTOW"
+									},
+									"name": "Cheap",
+									"reference": "DTG37",
+									"cost_type": "to_base_cost",
+									"cost": "-0.6 CF",
+									"features": [
+										{
+											"type": "dr_bonus",
+											"locations": [
+												"skull"
+											],
+											"amount": -1
+										}
+									],
+									"disabled": true
+								},
+								{
+									"id": "faw47HApRIO6_Jppf",
+									"source": {
+										"library": "richardwilkes/gcs_master_library",
+										"path": "Delvers to Grow/DTG Equipment Modifiers.eqm",
+										"id": "f7HHak0TOvUa0WYqw"
+									},
+									"name": "Cheap (with Full Face Coverage)",
+									"reference": "DTG37",
+									"cost_type": "to_base_cost",
+									"cost": "-0.6 CF",
+									"features": [
+										{
+											"type": "dr_bonus",
+											"locations": [
+												"face",
+												"skull"
+											],
+											"amount": -1
+										}
+									],
+									"disabled": true
+								}
+							],
+							"quantity": 1,
+							"calc": {
+								"value": 225,
+								"extended_value": 225,
+								"weight": "3.8 lb",
+								"extended_weight": "3.8 lb"
+							}
+						},
+						{
+							"id": "eQVnD-pULJnCcW_l4",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "ePlIPgHnyISOCjW3u"
+							},
+							"description": "Mail Leggings",
+							"reference": "DFA109",
+							"tags": [
+								"Armor",
+								"Limb Armor"
+							],
+							"base_value": "675",
+							"base_weight": "11.2 lb",
+							"features": [
+								{
+									"type": "dr_bonus",
+									"locations": [
+										"leg"
+									],
+									"specialization": "crushing",
+									"amount": -2
+								},
+								{
+									"type": "dr_bonus",
+									"locations": [
+										"leg"
+									],
+									"amount": 4
+								}
+							],
+							"modifiers": [
+								{
+									"id": "fNTLrXjntg_u81r96",
+									"source": {
+										"library": "richardwilkes/gcs_master_library",
+										"path": "Delvers to Grow/DTG Equipment Modifiers.eqm",
+										"id": "fwh4JP84q-9T0xl7_"
+									},
+									"name": "Cheap",
+									"reference": "DTG37",
+									"cost_type": "to_base_cost",
+									"cost": "-0.6 CF",
+									"features": [
+										{
+											"type": "dr_bonus",
+											"locations": [
+												"leg"
+											],
+											"amount": -1
+										}
+									],
+									"disabled": true
+								}
+							],
+							"quantity": 1,
+							"calc": {
+								"value": 675,
+								"extended_value": 675,
+								"weight": "11.2 lb",
+								"extended_weight": "11.2 lb"
+							}
+						},
+						{
+							"id": "eqIzGK-XFNW3N-s40",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "eCyz_vTZhCb5SDjx_"
+							},
+							"description": "Mail Sleeves",
+							"reference": "DFA109",
+							"tags": [
+								"Armor",
+								"Limb Armor"
+							],
+							"base_value": "450",
+							"base_weight": "7.5 lb",
+							"features": [
+								{
+									"type": "dr_bonus",
+									"locations": [
+										"arm"
+									],
+									"specialization": "crushing",
+									"amount": -2
+								},
+								{
+									"type": "dr_bonus",
+									"locations": [
+										"arm"
+									],
+									"amount": 4
+								}
+							],
+							"modifiers": [
+								{
+									"id": "fZbaB7qSEr7pAz1Qt",
+									"source": {
+										"library": "richardwilkes/gcs_master_library",
+										"path": "Delvers to Grow/DTG Equipment Modifiers.eqm",
+										"id": "fUq_3351TBx2cA160"
+									},
+									"name": "Cheap",
+									"reference": "DTG37",
+									"cost_type": "to_base_cost",
+									"cost": "-0.6 CF",
+									"features": [
+										{
+											"type": "dr_bonus",
+											"locations": [
+												"arm"
+											],
+											"amount": -1
+										}
+									],
+									"disabled": true
+								}
+							],
+							"quantity": 1,
+							"calc": {
+								"value": 450,
+								"extended_value": 450,
+								"weight": "7.5 lb",
+								"extended_weight": "7.5 lb"
+							}
+						}
+					],
+					"calc": {
+						"value": 0,
+						"extended_value": 2700,
+						"weight": "0 lb",
+						"extended_weight": "45 lb"
+					}
+				},
+				{
+					"id": "esl9hkqrBYx4aM4ez",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "eGQvSwrVDHPNdyJrq"
+					},
+					"description": "Plate Body Armor",
+					"reference": "DFA109",
+					"tags": [
+						"Armor",
+						"Body Armor"
+					],
+					"base_value": "2625",
+					"base_weight": "21 lb",
+					"features": [
+						{
+							"type": "dr_bonus",
+							"locations": [
+								"groin",
+								"neck",
+								"torso",
+								"vitals"
+							],
+							"amount": 6
+						}
+					],
+					"modifiers": [
+						{
+							"id": "f4T9SK2IP2TlAcmY1",
+							"name": "Front Only",
+							"reference": "DFA109",
+							"cost": "-50%",
+							"weight": "-50%",
+							"features": [
+								{
+									"type": "dr_bonus",
+									"specialization": "frontal",
+									"amount": 6
+								},
+								{
+									"type": "dr_bonus",
+									"amount": -6
+								}
+							]
+						},
+						{
+							"id": "f3GpKg4iDOfQs3Es6",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Delvers to Grow/DTG Equipment Modifiers.eqm",
+								"id": "fkXxdLlwGl8-T5j6X"
+							},
+							"name": "Cheap",
+							"reference": "DTG37",
+							"cost_type": "to_base_cost",
+							"cost": "-0.6 CF",
+							"features": [
+								{
+									"type": "dr_bonus",
+									"locations": [
+										"groin",
+										"neck",
+										"torso",
+										"vitals"
+									],
+									"amount": -1
+								}
+							],
+							"disabled": true
+						}
+					],
+					"quantity": 1,
+					"calc": {
+						"value": 1312.5,
+						"extended_value": 1312.5,
+						"weight": "10.5 lb",
+						"extended_weight": "10.5 lb"
+					}
+				},
+				{
+					"id": "emOhznUcbD-Zd9h0Z",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "eEkdNoH7GgCGmcEka"
+					},
+					"description": "Plate Gauntlets",
+					"reference": "DFA109",
+					"tags": [
+						"Armor",
+						"Gloves"
+					],
+					"base_value": "250",
+					"base_weight": "2 lb",
+					"features": [
+						{
+							"type": "weapon_bonus",
+							"selection_type": "weapons_with_name",
+							"name": {
+								"compare": "is",
+								"qualifier": "Natural Attacks"
+							},
+							"specialization": {
+								"compare": "is",
+								"qualifier": "Punch"
+							},
+							"level": {
+								"compare": "at_least"
+							},
+							"amount": 1
+						},
+						{
+							"type": "dr_bonus",
+							"locations": [
+								"hand"
+							],
+							"amount": 6
+						},
+						{
+							"type": "skill_bonus",
+							"selection_type": "skills_with_name",
+							"name": {
+								"compare": "is",
+								"qualifier": "Traps"
+							},
+							"amount": -3
+						},
+						{
+							"type": "skill_bonus",
+							"selection_type": "skills_with_name",
+							"name": {
+								"compare": "is",
+								"qualifier": "Sleight of Hand"
+							},
+							"amount": -3
+						},
+						{
+							"type": "skill_bonus",
+							"selection_type": "skills_with_name",
+							"name": {
+								"compare": "is",
+								"qualifier": "Pickpocket"
+							},
+							"amount": -3
+						},
+						{
+							"type": "skill_bonus",
+							"selection_type": "skills_with_name",
+							"name": {
+								"compare": "is",
+								"qualifier": "Lockpicking"
+							},
+							"amount": -3
+						},
+						{
+							"type": "skill_bonus",
+							"selection_type": "skills_with_name",
+							"name": {
+								"compare": "is",
+								"qualifier": "Knot-Tying"
+							},
+							"amount": -3
+						}
+					],
+					"modifiers": [
+						{
+							"id": "fTBGE_pP_gPdzi3AP",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Delvers to Grow/DTG Equipment Modifiers.eqm",
+								"id": "fg3ovWtdw0qPzosth"
+							},
+							"name": "Cheap",
+							"reference": "DTG37",
+							"cost_type": "to_base_cost",
+							"cost": "-0.6 CF",
+							"features": [
+								{
+									"type": "dr_bonus",
+									"locations": [
+										"hand"
+									],
+									"amount": -1
+								}
+							],
+							"disabled": true
+						}
+					],
+					"quantity": 1,
+					"calc": {
+						"value": 250,
+						"extended_value": 250,
+						"weight": "2 lb",
+						"extended_weight": "2 lb"
+					}
+				},
+				{
+					"id": "eKPu5YEaPv45-qhpC",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "eDnOtoxjrdviIyamm"
+					},
+					"description": "Plate Boots",
+					"reference": "DFA109",
+					"tags": [
+						"Armor",
+						"Footwear"
+					],
+					"base_value": "875",
+					"base_weight": "7 lb",
+					"features": [
+						{
+							"type": "weapon_bonus",
+							"selection_type": "weapons_with_name",
+							"name": {
+								"compare": "is",
+								"qualifier": "Natural Attacks"
+							},
+							"specialization": {
+								"compare": "is",
+								"qualifier": "Kick"
+							},
+							"level": {
+								"compare": "at_least"
+							},
+							"amount": 1
+						},
+						{
+							"type": "dr_bonus",
+							"locations": [
+								"foot"
+							],
+							"amount": 6
+						}
+					],
+					"modifiers": [
+						{
+							"id": "f4hNy92gthNvt2cgh",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Delvers to Grow/DTG Equipment Modifiers.eqm",
+								"id": "fstRPMtGQExnMcIux"
+							},
+							"name": "Cheap",
+							"reference": "DTG37",
+							"cost_type": "to_base_cost",
+							"cost": "-0.6 CF",
+							"features": [
+								{
+									"type": "dr_bonus",
+									"locations": [
+										"foot"
+									],
+									"amount": -1
+								}
+							],
+							"disabled": true
+						}
+					],
+					"quantity": 1,
+					"calc": {
+						"value": 875,
+						"extended_value": 875,
+						"weight": "7 lb",
+						"extended_weight": "7 lb"
+					}
+				}
+			],
+			"calc": {
+				"value": 0,
+				"extended_value": 5137.5,
+				"weight": "0 lb",
+				"extended_weight": "64.5 lb"
+			}
+		},
+		{
+			"id": "Elw0vqUqP-S35TYSI",
+			"description": "Huskarls Armor",
+			"reference": "DTG38",
+			"quantity": 1,
+			"children": [
+				{
+					"id": "eI8V6sWWnav7VIIWI",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Delvers to Grow/DTG Equipment.eqp",
+						"id": "eU1wc6IoyJVtkWpP7"
+					},
+					"description": "Light Mail Shirt with Coif",
+					"reference": "DFA108, DTG38",
+					"tags": [
+						"Armor",
+						"Body Armor"
+					],
+					"base_value": "900",
+					"base_weight": "21.6",
+					"features": [
+						{
+							"type": "dr_bonus",
+							"locations": [
+								"arm",
+								"groin",
+								"neck",
+								"skull",
+								"torso",
+								"vitals"
+							],
+							"specialization": "crushing",
+							"amount": -2
+						},
+						{
+							"type": "dr_bonus",
+							"locations": [
+								"arm",
+								"groin",
+								"neck",
+								"skull",
+								"torso",
+								"vitals"
+							],
+							"amount": 3
+						}
+					],
+					"quantity": 1,
+					"calc": {
+						"value": 900,
+						"extended_value": 900,
+						"weight": "21.6 lb",
+						"extended_weight": "21.6 lb"
+					}
+				},
+				{
+					"id": "eIGwVcW3jGhbYzkp0",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "ed2z9Rq5G5qA83PGF"
+					},
+					"description": "Light Mail Leggings",
+					"reference": "DFA108",
+					"tags": [
+						"Armor",
+						"Limb Armor"
+					],
+					"base_value": "375",
+					"base_weight": "9 lb",
+					"features": [
+						{
+							"type": "dr_bonus",
+							"locations": [
+								"leg"
+							],
+							"specialization": "crushing",
+							"amount": -2
+						},
+						{
+							"type": "dr_bonus",
+							"locations": [
+								"leg"
+							],
+							"amount": 3
+						}
+					],
+					"quantity": 1,
+					"calc": {
+						"value": 375,
+						"extended_value": 375,
+						"weight": "9 lb",
+						"extended_weight": "9 lb"
+					}
+				},
+				{
+					"id": "etlZVJBgxdhF04GNC",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "eeXb1x51pS74h8gqd"
+					},
+					"description": "Segmented Plate Boots",
+					"reference": "DFA109",
+					"tags": [
+						"Armor",
+						"Footwear"
+					],
+					"base_value": "315",
+					"base_weight": "8.4 lb",
+					"features": [
+						{
+							"type": "weapon_bonus",
+							"selection_type": "weapons_with_name",
+							"name": {
+								"compare": "is",
+								"qualifier": "Natural Attacks"
+							},
+							"specialization": {
+								"compare": "is",
+								"qualifier": "Kick"
+							},
+							"level": {
+								"compare": "at_least"
+							},
+							"amount": 1
+						},
+						{
+							"type": "dr_bonus",
+							"locations": [
+								"foot"
+							],
+							"amount": 4
+						}
+					],
+					"quantity": 1,
+					"calc": {
+						"value": 315,
+						"extended_value": 315,
+						"weight": "8.4 lb",
+						"extended_weight": "8.4 lb"
+					}
+				},
+				{
+					"id": "eyTuLCh6GurbFfS64",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "eTEgXVool5Cnn2efZ"
+					},
+					"description": "Segmented Plate Gauntlets",
+					"reference": "DFA109",
+					"tags": [
+						"Armor",
+						"Gloves"
+					],
+					"base_value": "90",
+					"base_weight": "2.4 lb",
+					"features": [
+						{
+							"type": "weapon_bonus",
+							"selection_type": "weapons_with_name",
+							"name": {
+								"compare": "is",
+								"qualifier": "Natural Attacks"
+							},
+							"specialization": {
+								"compare": "is",
+								"qualifier": "Punch"
+							},
+							"level": {
+								"compare": "at_least"
+							},
+							"amount": 1
+						},
+						{
+							"type": "dr_bonus",
+							"locations": [
+								"hand"
+							],
+							"amount": 4
+						},
+						{
+							"type": "skill_bonus",
+							"selection_type": "skills_with_name",
+							"name": {
+								"compare": "is",
+								"qualifier": "Traps"
+							},
+							"amount": -3
+						},
+						{
+							"type": "skill_bonus",
+							"selection_type": "skills_with_name",
+							"name": {
+								"compare": "is",
+								"qualifier": "Sleight of Hand"
+							},
+							"amount": -3
+						},
+						{
+							"type": "skill_bonus",
+							"selection_type": "skills_with_name",
+							"name": {
+								"compare": "is",
+								"qualifier": "Pickpocket"
+							},
+							"amount": -3
+						},
+						{
+							"type": "skill_bonus",
+							"selection_type": "skills_with_name",
+							"name": {
+								"compare": "is",
+								"qualifier": "Lockpicking"
+							},
+							"amount": -3
+						},
+						{
+							"type": "skill_bonus",
+							"selection_type": "skills_with_name",
+							"name": {
+								"compare": "is",
+								"qualifier": "Knot-Tying"
+							},
+							"amount": -3
+						}
+					],
+					"quantity": 1,
+					"calc": {
+						"value": 90,
+						"extended_value": 90,
+						"weight": "2.4 lb",
+						"extended_weight": "2.4 lb"
+					}
+				},
+				{
+					"id": "eKWbxr9KdY00BHqTy",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "eWRV2EzlAUfFe0mDX"
+					},
+					"description": "Segmented Plate Helmet",
+					"reference": "DFA109",
+					"tags": [
+						"Armor",
+						"Headgear"
+					],
+					"base_value": "225",
+					"base_weight": "6 lb",
+					"features": [
+						{
+							"type": "dr_bonus",
+							"locations": [
+								"skull"
+							],
+							"amount": 4
+						}
+					],
+					"modifiers": [
+						{
+							"id": "fgVd1Ds3Tj8FFGQd1",
+							"name": "Full Face Coverage",
+							"reference": "DFA108",
+							"local_notes": "Can't see your side hexes, even if you have Peripheral Vision",
+							"cost": "+90",
+							"weight": "+2.4 lb",
+							"features": [
+								{
+									"type": "dr_bonus",
+									"locations": [
+										"eye"
+									],
+									"amount": 4
+								},
+								{
+									"type": "dr_bonus",
+									"locations": [
+										"face"
+									],
+									"amount": 4
+								},
+								{
+									"type": "attribute_bonus",
+									"attribute": "hearing",
+									"amount": -4
+								}
+							],
+							"disabled": true
+						}
+					],
+					"quantity": 1,
+					"calc": {
+						"value": 225,
+						"extended_value": 225,
+						"weight": "6 lb",
+						"extended_weight": "6 lb"
+					}
+				}
+			],
+			"calc": {
+				"value": 0,
+				"extended_value": 1905,
+				"weight": "0 lb",
+				"extended_weight": "47.4 lb"
+			}
+		},
+		{
+			"id": "Eka5GV4c9VSirE5OH",
+			"description": "Guards Armor",
+			"reference": "DTG38",
+			"quantity": 1,
+			"children": [
+				{
+					"id": "enqoEaWeMc6JCr6PK",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "ew7NORLQXFBzO88nU"
+					},
+					"description": "Heavy Leather Boots",
+					"reference": "DFA108",
+					"tags": [
+						"Armor",
+						"Footwear"
+					],
+					"base_value": "52",
+					"base_weight": "4.2 lb",
+					"features": [
+						{
+							"type": "weapon_bonus",
+							"selection_type": "weapons_with_name",
+							"name": {
+								"compare": "is",
+								"qualifier": "Natural Attacks"
+							},
+							"specialization": {
+								"compare": "is",
+								"qualifier": "Kick"
+							},
+							"level": {
+								"compare": "at_least"
+							},
+							"amount": 1
+						},
+						{
+							"type": "dr_bonus",
+							"locations": [
+								"foot"
+							],
+							"amount": 2
+						}
+					],
+					"quantity": 1,
+					"calc": {
+						"value": 52,
+						"extended_value": 52,
+						"weight": "4.2 lb",
+						"extended_weight": "4.2 lb"
+					}
+				},
+				{
+					"id": "edKolWl-T3gdntzW1",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "ef844x17GJ0ExkA-6"
+					},
+					"description": "Heavy Leather Leggings",
+					"reference": "DFA108",
+					"tags": [
+						"Armor",
+						"Limb Armor"
+					],
+					"base_value": "112",
+					"base_weight": "9 lb",
+					"features": [
+						{
+							"type": "dr_bonus",
+							"locations": [
+								"leg"
+							],
+							"amount": 2
+						}
+					],
+					"quantity": 1,
+					"calc": {
+						"value": 112,
+						"extended_value": 112,
+						"weight": "9 lb",
+						"extended_weight": "9 lb"
+					}
+				},
+				{
+					"id": "e1rEzfZ-ee6RPiz4o",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "eeiRdah0Xyyjp8-Ic"
+					},
+					"description": "Light Mail Gloves",
+					"reference": "DFA108",
+					"tags": [
+						"Armor",
+						"Gloves"
+					],
+					"base_value": "50",
+					"base_weight": "1.2 lb",
+					"features": [
+						{
+							"type": "weapon_bonus",
+							"selection_type": "weapons_with_name",
+							"name": {
+								"compare": "is",
+								"qualifier": "Natural Attacks"
+							},
+							"specialization": {
+								"compare": "is",
+								"qualifier": "Punch"
+							},
+							"level": {
+								"compare": "at_least"
+							},
+							"amount": 1
+						},
+						{
+							"type": "dr_bonus",
+							"locations": [
+								"hand"
+							],
+							"amount": 3
+						},
+						{
+							"type": "dr_bonus",
+							"locations": [
+								"hand"
+							],
+							"specialization": "crushing",
+							"amount": -2
+						},
+						{
+							"type": "skill_bonus",
+							"selection_type": "skills_with_name",
+							"name": {
+								"compare": "is",
+								"qualifier": "Traps"
+							},
+							"amount": -3
+						},
+						{
+							"type": "skill_bonus",
+							"selection_type": "skills_with_name",
+							"name": {
+								"compare": "is",
+								"qualifier": "Sleight of Hand"
+							},
+							"amount": -3
+						},
+						{
+							"type": "skill_bonus",
+							"selection_type": "skills_with_name",
+							"name": {
+								"compare": "is",
+								"qualifier": "Pickpocket"
+							},
+							"amount": -3
+						},
+						{
+							"type": "skill_bonus",
+							"selection_type": "skills_with_name",
+							"name": {
+								"compare": "is",
+								"qualifier": "Lockpicking"
+							},
+							"amount": -3
+						},
+						{
+							"type": "skill_bonus",
+							"selection_type": "skills_with_name",
+							"name": {
+								"compare": "is",
+								"qualifier": "Knot-Tying"
+							},
+							"amount": -3
+						}
+					],
+					"quantity": 1,
+					"calc": {
+						"value": 50,
+						"extended_value": 50,
+						"weight": "1.2 lb",
+						"extended_weight": "1.2 lb"
+					}
+				},
+				{
+					"id": "ez7ofvD-ytjc75i7a",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "eJLxTyV3m-XgcLUTM"
+					},
+					"description": "Light Mail Sleeves",
+					"reference": "DFA108",
+					"tags": [
+						"Armor",
+						"Limb Armor"
+					],
+					"base_value": "250",
+					"base_weight": "6 lb",
+					"features": [
+						{
+							"type": "dr_bonus",
+							"locations": [
+								"arm"
+							],
+							"specialization": "crushing",
+							"amount": -2
+						},
+						{
+							"type": "dr_bonus",
+							"locations": [
+								"arm"
+							],
+							"amount": 3
+						}
+					],
+					"quantity": 1,
+					"calc": {
+						"value": 250,
+						"extended_value": 250,
+						"weight": "6 lb",
+						"extended_weight": "6 lb"
+					}
+				},
+				{
+					"id": "exeyFtEZRL2qCx-a-",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "eJhMs3dKFHXraNEAs"
+					},
+					"description": "Light Segmented Plate Body Armor",
+					"reference": "DFA109",
+					"tags": [
+						"Armor",
+						"Body Armor"
+					],
+					"base_value": "630",
+					"base_weight": "16.8 lb",
+					"features": [
+						{
+							"type": "dr_bonus",
+							"locations": [
+								"groin",
+								"neck",
+								"torso",
+								"vitals"
+							],
+							"amount": 3
+						}
+					],
+					"modifiers": [
+						{
+							"id": "fPIBl0KkbXfBzpVs9",
+							"name": "Front Only",
+							"reference": "DFA109",
+							"cost": "-50%",
+							"weight": "-50%",
+							"features": [
+								{
+									"type": "dr_bonus",
+									"specialization": "frontal",
+									"amount": 3
+								},
+								{
+									"type": "dr_bonus",
+									"amount": -3
+								}
+							]
+						}
+					],
+					"quantity": 1,
+					"calc": {
+						"value": 315,
+						"extended_value": 315,
+						"weight": "8.4 lb",
+						"extended_weight": "8.4 lb"
+					}
+				},
+				{
+					"id": "eTM7M9KjjlRBvl3fu",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "eiyRVKy2I2yv1SnOM"
+					},
+					"description": "Light Segmented Plate Helmet",
+					"reference": "DFA109",
+					"tags": [
+						"Armor",
+						"Headgear"
+					],
+					"base_value": "150",
+					"base_weight": "4 lb",
+					"features": [
+						{
+							"type": "dr_bonus",
+							"locations": [
+								"skull"
+							],
+							"amount": 3
+						}
+					],
+					"modifiers": [
+						{
+							"id": "fg02wp42ytr0llI8l",
+							"name": "Full Face Coverage",
+							"reference": "DFA108",
+							"local_notes": "Can't see your side hexes, even if you have Peripheral Vision",
+							"cost": "+60",
+							"weight": "+1.6 lb",
+							"features": [
+								{
+									"type": "dr_bonus",
+									"locations": [
+										"eye"
+									],
+									"amount": 3
+								},
+								{
+									"type": "dr_bonus",
+									"locations": [
+										"face"
+									],
+									"amount": 3
+								},
+								{
+									"type": "attribute_bonus",
+									"attribute": "hearing",
+									"amount": -4
+								}
+							],
+							"disabled": true
+						}
+					],
+					"quantity": 1,
+					"calc": {
+						"value": 150,
+						"extended_value": 150,
+						"weight": "4 lb",
+						"extended_weight": "4 lb"
+					}
+				}
+			],
+			"calc": {
+				"value": 0,
+				"extended_value": 929,
+				"weight": "0 lb",
+				"extended_weight": "32.8 lb"
+			}
+		},
+		{
+			"id": "Eg3YGcebEQsnzm5c4",
+			"description": "Cold Weather Survival Kit",
+			"reference": "DTG38",
+			"quantity": 1,
+			"children": [
+				{
+					"id": "EamqJr4Gny9TLn6kT",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "EsP28_rJYebO-7Z5Y"
+					},
+					"description": "Backpack, Small",
+					"reference": "DFA111",
+					"tags": [
+						"Camping and Survival Gear",
+						"Container"
+					],
+					"base_value": "60",
+					"base_weight": "3 lb",
+					"prereqs": {
+						"type": "prereq_list",
+						"all": true,
+						"prereqs": [
+							{
+								"type": "contained_weight_prereq",
+								"has": true,
+								"qualifier": {
+									"compare": "at_most",
+									"qualifier": "40 lb"
+								}
+							}
+						]
+					},
+					"quantity": 1,
+					"children": [
+						{
+							"id": "e08LNAweRqThjBnQl",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "evl4meSwltDLrPoju"
+							},
+							"description": "Elven Rations",
+							"reference": "DFA113",
+							"local_notes": "3 meals each",
+							"tags": [
+								"Camping and Survival Gear",
+								"Special Orders"
+							],
+							"base_value": "15",
+							"base_weight": "0.5 lb",
+							"quantity": 7,
+							"calc": {
+								"value": 15,
+								"extended_value": 105,
+								"weight": "0.5 lb",
+								"extended_weight": "3.5 lb"
+							}
+						},
+						{
+							"id": "eycnxiHxHaKmfIfz8",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "enH8O_8_cOVNuPwjL"
+							},
+							"description": "Sleeping Fur",
+							"reference": "DFA111",
+							"tags": [
+								"Camping and Survival Gear"
+							],
+							"base_value": "50",
+							"base_weight": "8 lb",
+							"quantity": 1,
+							"calc": {
+								"value": 50,
+								"extended_value": 50,
+								"weight": "8 lb",
+								"extended_weight": "8 lb"
+							}
+						},
+						{
+							"id": "e19yuN7VY-eZFiSA8",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "epd8e9O_mY_1KyDI3"
+							},
+							"description": "Tent, 1-Person",
+							"reference": "DFA111",
+							"local_notes": "Includes ropes; no poles needed",
+							"tags": [
+								"Camping and Survival Gear"
+							],
+							"base_value": "50",
+							"base_weight": "5 lb",
+							"quantity": 1,
+							"calc": {
+								"value": 50,
+								"extended_value": 50,
+								"weight": "5 lb",
+								"extended_weight": "5 lb"
+							}
+						},
+						{
+							"id": "ebqj-0k5mkDSqoums",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "eJhcM_2k6sJ52rcyw"
+							},
+							"description": "Torch",
+							"reference": "DFA111",
+							"local_notes": "Eliminates darkness penalties in a 2 yard radius; Requires a hand; Burns for 1 hour",
+							"tags": [
+								"Light Sources"
+							],
+							"base_value": "3",
+							"base_weight": "1 lb",
+							"quantity": 2,
+							"calc": {
+								"value": 3,
+								"extended_value": 6,
+								"weight": "1 lb",
+								"extended_weight": "2 lb"
+							}
+						},
+						{
+							"id": "EisYuXVvrS7kLK18_",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "EE3NX2MQT6zN3TJmZ"
+							},
+							"description": "Wineskin",
+							"reference": "DFA111",
+							"local_notes": "Holds 1 gallon of liquid",
+							"tags": [
+								"Camping and Survival Gear",
+								"Container"
+							],
+							"base_value": "10",
+							"base_weight": "0.25 lb",
+							"prereqs": {
+								"type": "prereq_list",
+								"all": true,
+								"prereqs": [
+									{
+										"type": "contained_weight_prereq",
+										"has": true,
+										"qualifier": {
+											"compare": "at_most",
+											"qualifier": "8 lb"
+										}
+									}
+								]
+							},
+							"quantity": 1,
+							"children": [
+								{
+									"id": "ey65fTpSkvQZNOsCo",
+									"source": {
+										"library": "richardwilkes/gcs_master_library",
+										"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+										"id": "eiGbVfHCbupgT67n2"
+									},
+									"description": "Water",
+									"reference": "DFA111",
+									"local_notes": "1 Gallon",
+									"tags": [
+										"Camping and Survival Gear"
+									],
+									"base_weight": "8 lb",
+									"quantity": 1,
+									"calc": {
+										"value": 0,
+										"extended_value": 0,
+										"weight": "8 lb",
+										"extended_weight": "8 lb"
+									}
+								}
+							],
+							"calc": {
+								"value": 10,
+								"extended_value": 10,
+								"weight": "0.25 lb",
+								"extended_weight": "8.25 lb"
+							}
+						}
+					],
+					"calc": {
+						"value": 60,
+						"extended_value": 281,
+						"weight": "3 lb",
+						"extended_weight": "29.75 lb"
+					}
+				},
+				{
+					"id": "eOS_AIKRkFR3JGpdJ",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "epvXiouCttg8zEVSr"
+					},
+					"description": "Clothing",
+					"reference": "DFA110",
+					"tags": [
+						"Clothing"
+					],
+					"base_value": "120",
+					"base_weight": "2 lb",
+					"quantity": 1,
+					"calc": {
+						"value": 120,
+						"extended_value": 120,
+						"weight": "2 lb",
+						"extended_weight": "2 lb"
+					}
+				},
+				{
+					"id": "ECqVi7mrNVBSbTdPP",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "E-wvZuumW9XrU8f-k"
+					},
+					"description": "Pouch",
+					"reference": "DFA111",
+					"tags": [
+						"Camping and Survival Gear",
+						"Container"
+					],
+					"base_value": "10",
+					"base_weight": "0.2 lb",
+					"prereqs": {
+						"type": "prereq_list",
+						"all": true,
+						"prereqs": [
+							{
+								"type": "contained_weight_prereq",
+								"has": true,
+								"qualifier": {
+									"compare": "at_most",
+									"qualifier": "3 lb"
+								}
+							}
+						]
+					},
+					"quantity": 1,
+					"children": [
+						{
+							"id": "ef2yAe8tpdiufL9Ok",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "eiDFTJLCYYsHtgzQL"
+							},
+							"description": "Alchemist’s Matches",
+							"reference": "DFA112",
+							"local_notes": "Starts fires in just one second; Waterproof tin; May set fire to a pack if dropped (1 on 1d)",
+							"tags": [
+								"Camping and Survival Gear",
+								"Special Orders"
+							],
+							"base_value": "15",
+							"base_weight": "0.25 lb",
+							"max_uses": 50,
+							"quantity": 1,
+							"uses": 50,
+							"calc": {
+								"value": 15,
+								"extended_value": 15,
+								"weight": "0.25 lb",
+								"extended_weight": "0.25 lb"
+							}
+						},
+						{
+							"id": "eoYStvzZ5NoSeETyd",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "eqda4ddQ-9IA8qkTr"
+							},
+							"description": "Glow Vial",
+							"reference": "DFA115",
+							"local_notes": "Drop separate pill into vial to create light in 2 yard radius for 12 hours; Includes lanyard",
+							"tags": [
+								"Chemicals",
+								"Concoctions",
+								"Utility"
+							],
+							"base_value": "30",
+							"base_weight": "0.5 lb",
+							"quantity": 1,
+							"calc": {
+								"value": 30,
+								"extended_value": 30,
+								"weight": "0.5 lb",
+								"extended_weight": "0.5 lb"
+							}
+						},
+						{
+							"id": "ePAK0v6s5GbFZNyWc",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "ebC4jhX2Y-xlHKvgW"
+							},
+							"description": "Personal Basics",
+							"reference": "DFA111",
+							"local_notes": "Basic equipment for camping; -2 to Survival rolls without it",
+							"tags": [
+								"Camping and Survival Gear"
+							],
+							"base_value": "5",
+							"base_weight": "1 lb",
+							"quantity": 1,
+							"calc": {
+								"value": 5,
+								"extended_value": 5,
+								"weight": "1 lb",
+								"extended_weight": "1 lb"
+							}
+						}
+					],
+					"calc": {
+						"value": 10,
+						"extended_value": 60,
+						"weight": "0.2 lb",
+						"extended_weight": "1.95 lb"
+					}
+				},
+				{
+					"id": "eQgpVSu9jsWn3k35S",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Delvers to Grow/DTG Equipment.eqp",
+						"id": "epYwesfN4YROJIG4h"
+					},
+					"description": "Warm Clothing",
+					"reference": "DFA110, DTG38",
+					"tags": [
+						"Clothing"
+					],
+					"base_value": "50",
+					"base_weight": "2.5",
+					"features": [
+						{
+							"type": "conditional_modifier",
+							"situation": "to HT rolls against the effects of cold weather",
+							"amount": 1
+						}
+					],
+					"quantity": 2,
+					"calc": {
+						"value": 50,
+						"extended_value": 100,
+						"weight": "2.5 lb",
+						"extended_weight": "5 lb"
+					}
+				}
+			],
+			"calc": {
+				"value": 0,
+				"extended_value": 561,
+				"weight": "0 lb",
+				"extended_weight": "38.7 lb"
+			}
+		},
+		{
+			"id": "EceDzYaQqpU5UBabk",
+			"description": "Clerical Basics",
+			"reference": "DTG38",
+			"quantity": 1,
+			"children": [
+				{
+					"id": "esyOkeD2TgedqjGDQ",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "el5CYGHgl509f55tb"
+					},
+					"description": "First Aid Kit",
+					"reference": "DFA111",
+					"tags": [
+						"Medical Gear"
+					],
+					"base_value": "50",
+					"base_weight": "2 lb",
+					"features": [
+						{
+							"type": "skill_bonus",
+							"selection_type": "skills_with_name",
+							"name": {
+								"compare": "is",
+								"qualifier": "First Aid"
+							},
+							"amount": 1
+						}
+					],
+					"quantity": 1,
+					"calc": {
+						"value": 50,
+						"extended_value": 50,
+						"weight": "2 lb",
+						"extended_weight": "2 lb"
+					}
+				},
+				{
+					"id": "eZNvfoOcNeUy38Mf7",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "e0g5ozQZsxVJApStz"
+					},
+					"description": "Holy Symbol, Blessed",
+					"reference": "DFA114",
+					"local_notes": "@Deity@",
+					"tags": [
+						"Esoteric Supplies",
+						"Special Orders"
+					],
+					"base_value": "250",
+					"base_weight": "1 lb",
+					"features": [
+						{
+							"type": "conditional_modifier",
+							"situation": "to Exorcism, Turning, and other tests of faith",
+							"amount": 1
+						}
+					],
+					"quantity": 1,
+					"calc": {
+						"value": 250,
+						"extended_value": 250,
+						"weight": "1 lb",
+						"extended_weight": "1 lb"
+					}
+				}
+			],
+			"calc": {
+				"value": 0,
+				"extended_value": 300,
+				"weight": "0 lb",
+				"extended_weight": "3 lb"
+			}
+		},
+		{
+			"id": "EywlnUJ9WPANvE0o9",
+			"description": "Belt of Healing Potions",
+			"reference": "DTG38",
+			"quantity": 1,
+			"children": [
+				{
+					"id": "EDnK-PcQd0wkMzV7Q",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "EXV07Knh9wfKl8q3b"
+					},
+					"description": "Potion Belt",
+					"reference": "DFA112",
+					"local_notes": "Has 4 slots, each of which can carry one \"grenade\" bottle or two potion vials; Padding gives the containers +2 DR vs deliberate attacks; Use Ready or Fast-Draw to pull one from a slot",
+					"tags": [
+						"Adventure-Wear",
+						"Container",
+						"Special Orders"
+					],
+					"base_value": "60",
+					"base_weight": "1 lb",
+					"prereqs": {
+						"type": "prereq_list",
+						"all": true,
+						"prereqs": [
+							{
+								"type": "contained_quantity_prereq",
+								"has": true,
+								"qualifier": {
+									"compare": "at_most",
+									"qualifier": 8
+								}
+							},
+							{
+								"type": "contained_weight_prereq",
+								"has": true,
+								"qualifier": {
+									"compare": "at_most",
+									"qualifier": "4 lb"
+								}
+							}
+						]
+					},
+					"quantity": 1,
+					"children": [
+						{
+							"id": "e0VCztosLXgD6XUCA",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "edGd50pmN1LwfRVn4"
+							},
+							"description": "Healing Potion, Major",
+							"reference": "DFA116",
+							"local_notes": "Heals 2d HP",
+							"tags": [
+								"Drinkable",
+								"Magic Items",
+								"Potions"
+							],
+							"base_value": "350",
+							"base_weight": "0.5 lb",
+							"quantity": 2,
+							"calc": {
+								"value": 350,
+								"extended_value": 700,
+								"weight": "0.5 lb",
+								"extended_weight": "1 lb"
+							}
+						},
+						{
+							"id": "ey-WsLseQ-iWgUd7n",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "euvlA6fMuatPysMTC"
+							},
+							"description": "Healing Potion, Minor",
+							"reference": "DFA116",
+							"local_notes": "Heals 1d HP",
+							"tags": [
+								"Drinkable",
+								"Magic Items",
+								"Potions"
+							],
+							"base_value": "120",
+							"base_weight": "0.5 lb",
+							"quantity": 6,
+							"calc": {
+								"value": 120,
+								"extended_value": 720,
+								"weight": "0.5 lb",
+								"extended_weight": "3 lb"
+							}
+						}
+					],
+					"calc": {
+						"value": 60,
+						"extended_value": 1480,
+						"weight": "1 lb",
+						"extended_weight": "5 lb"
+					}
+				}
+			],
+			"calc": {
+				"value": 0,
+				"extended_value": 1480,
+				"weight": "0 lb",
+				"extended_weight": "5 lb"
+			}
+		},
+		{
+			"id": "EmOv-VjtZTZE53jWC",
+			"description": "Basic Kit",
+			"reference": "DTG37",
+			"quantity": 1,
+			"children": [
+				{
+					"id": "EgNdqCqNWgHTjArtL",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "EsP28_rJYebO-7Z5Y"
+					},
+					"description": "Backpack, Small",
+					"reference": "DFA111",
+					"tags": [
+						"Camping and Survival Gear",
+						"Container"
+					],
+					"base_value": "60",
+					"base_weight": "3 lb",
+					"prereqs": {
+						"type": "prereq_list",
+						"all": true,
+						"prereqs": [
+							{
+								"type": "contained_weight_prereq",
+								"has": true,
+								"qualifier": {
+									"compare": "at_most",
+									"qualifier": "40 lb"
+								}
+							}
+						]
+					},
+					"quantity": 1,
+					"children": [
+						{
+							"id": "eh_WSPqT2M3g9vtnI",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "e7B3Or7N_V4JBropG"
+							},
+							"description": "Blanket",
+							"reference": "DFA111",
+							"tags": [
+								"Camping and Survival Gear"
+							],
+							"base_value": "20",
+							"base_weight": "4 lb",
+							"quantity": 1,
+							"calc": {
+								"value": 20,
+								"extended_value": 20,
+								"weight": "4 lb",
+								"extended_weight": "4 lb"
+							}
+						},
+						{
+							"id": "eRX9W9GzjF3xfyPVr",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "eDR8ApPCm-FLVN1Tx"
+							},
+							"description": "Rations",
+							"reference": "DFA111",
+							"local_notes": "One meal",
+							"tags": [
+								"Camping and Survival Gear"
+							],
+							"base_value": "2",
+							"base_weight": "0.5 lb",
+							"quantity": 21,
+							"calc": {
+								"value": 2,
+								"extended_value": 42,
+								"weight": "0.5 lb",
+								"extended_weight": "10.5 lb"
+							}
+						},
+						{
+							"id": "eh5EdeEv1F6QQvFGN",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "epd8e9O_mY_1KyDI3"
+							},
+							"description": "Tent, 1-Person",
+							"reference": "DFA111",
+							"local_notes": "Includes ropes; no poles needed",
+							"tags": [
+								"Camping and Survival Gear"
+							],
+							"base_value": "50",
+							"base_weight": "5 lb",
+							"quantity": 1,
+							"calc": {
+								"value": 50,
+								"extended_value": 50,
+								"weight": "5 lb",
+								"extended_weight": "5 lb"
+							}
+						},
+						{
+							"id": "emAXF7qqyu3OjXZ9U",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "eJhcM_2k6sJ52rcyw"
+							},
+							"description": "Torch",
+							"reference": "DFA111",
+							"local_notes": "Eliminates darkness penalties in a 2 yard radius; Requires a hand; Burns for 1 hour",
+							"tags": [
+								"Light Sources"
+							],
+							"base_value": "3",
+							"base_weight": "1 lb",
+							"quantity": 2,
+							"calc": {
+								"value": 3,
+								"extended_value": 6,
+								"weight": "1 lb",
+								"extended_weight": "2 lb"
+							}
+						},
+						{
+							"id": "equ3gMNfzIsCAbpqG",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "epvXiouCttg8zEVSr"
+							},
+							"description": "Clothing",
+							"reference": "DFA110",
+							"tags": [
+								"Clothing"
+							],
+							"base_value": "120",
+							"base_weight": "2 lb",
+							"quantity": 1,
+							"calc": {
+								"value": 120,
+								"extended_value": 120,
+								"weight": "2 lb",
+								"extended_weight": "2 lb"
+							}
+						},
+						{
+							"id": "E2IkXEqMWYYQWn-Xk",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "EE3NX2MQT6zN3TJmZ"
+							},
+							"description": "Wineskin",
+							"reference": "DFA111",
+							"local_notes": "Holds 1 gallon of liquid",
+							"tags": [
+								"Camping and Survival Gear",
+								"Container"
+							],
+							"base_value": "10",
+							"base_weight": "0.25 lb",
+							"prereqs": {
+								"type": "prereq_list",
+								"all": true,
+								"prereqs": [
+									{
+										"type": "contained_weight_prereq",
+										"has": true,
+										"qualifier": {
+											"compare": "at_most",
+											"qualifier": "8 lb"
+										}
+									}
+								]
+							},
+							"quantity": 1,
+							"children": [
+								{
+									"id": "evx5zIUDX0IKB1x6e",
+									"source": {
+										"library": "richardwilkes/gcs_master_library",
+										"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+										"id": "eiGbVfHCbupgT67n2"
+									},
+									"description": "Water",
+									"reference": "DFA111",
+									"local_notes": "1 Gallon",
+									"tags": [
+										"Camping and Survival Gear"
+									],
+									"base_weight": "8 lb",
+									"quantity": 1,
+									"calc": {
+										"value": 0,
+										"extended_value": 0,
+										"weight": "8 lb",
+										"extended_weight": "8 lb"
+									}
+								}
+							],
+							"calc": {
+								"value": 10,
+								"extended_value": 10,
+								"weight": "0.25 lb",
+								"extended_weight": "8.25 lb"
+							}
+						}
+					],
+					"calc": {
+						"value": 60,
+						"extended_value": 308,
+						"weight": "3 lb",
+						"extended_weight": "34.75 lb"
+					}
+				},
+				{
+					"id": "eaOAigT7N7UoLTa0Y",
+					"description": "Clothing",
+					"reference": "DFA110",
+					"tags": [
+						"Clothes"
+					],
+					"base_weight": "2 lb",
+					"quantity": 1,
+					"calc": {
+						"value": 0,
+						"extended_value": 0,
+						"weight": "2 lb",
+						"extended_weight": "2 lb"
+					}
+				},
+				{
+					"id": "EnFLvaz0l-1Qy3SPh",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "E-wvZuumW9XrU8f-k"
+					},
+					"description": "Pouch",
+					"reference": "DFA111",
+					"tags": [
+						"Camping and Survival Gear",
+						"Container"
+					],
+					"base_value": "10",
+					"base_weight": "0.2 lb",
+					"prereqs": {
+						"type": "prereq_list",
+						"all": true,
+						"prereqs": [
+							{
+								"type": "contained_weight_prereq",
+								"has": true,
+								"qualifier": {
+									"compare": "at_most",
+									"qualifier": "3 lb"
+								}
+							}
+						]
+					},
+					"quantity": 1,
+					"children": [
+						{
+							"id": "eAs2bWuF38GxIbllf",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "eqda4ddQ-9IA8qkTr"
+							},
+							"description": "Glow Vial",
+							"reference": "DFA115",
+							"local_notes": "Drop separate pill into vial to create light in 2 yard radius for 12 hours; Includes lanyard",
+							"tags": [
+								"Chemicals",
+								"Concoctions",
+								"Utility"
+							],
+							"base_value": "30",
+							"base_weight": "0.5 lb",
+							"quantity": 1,
+							"calc": {
+								"value": 30,
+								"extended_value": 30,
+								"weight": "0.5 lb",
+								"extended_weight": "0.5 lb"
+							}
+						},
+						{
+							"id": "egS6e90JGkBiEQx6X",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "ebC4jhX2Y-xlHKvgW"
+							},
+							"description": "Personal Basics",
+							"reference": "DFA111",
+							"local_notes": "Basic equipment for camping; -2 to Survival rolls without it",
+							"tags": [
+								"Camping and Survival Gear"
+							],
+							"base_value": "5",
+							"base_weight": "1 lb",
+							"quantity": 1,
+							"calc": {
+								"value": 5,
+								"extended_value": 5,
+								"weight": "1 lb",
+								"extended_weight": "1 lb"
+							}
+						}
+					],
+					"calc": {
+						"value": 10,
+						"extended_value": 45,
+						"weight": "0.2 lb",
+						"extended_weight": "1.7 lb"
+					}
+				}
+			],
+			"calc": {
+				"value": 0,
+				"extended_value": 353,
+				"weight": "0 lb",
+				"extended_weight": "38.45 lb"
+			}
+		},
+		{
+			"id": "Eu0fJqKq3yniaBiVm",
+			"description": "Archer's Sheaf",
+			"reference": "DTG37",
+			"quantity": 1,
+			"children": [
+				{
+					"id": "EXPzbY0RIaXRxW2Tc",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "ENv8xqMsdqIUl6JW3"
+					},
+					"description": "Hip Quiver, Large",
+					"reference": "DFA111",
+					"tags": [
+						"Combat Accessories"
+					],
+					"base_value": "30",
+					"base_weight": "2 lb",
+					"prereqs": {
+						"type": "prereq_list",
+						"all": true,
+						"prereqs": [
+							{
+								"type": "contained_weight_prereq",
+								"has": true,
+								"qualifier": {
+									"compare": "at_most",
+									"qualifier": "5 lb"
+								}
+							}
+						]
+					},
+					"quantity": 1,
+					"children": [
+						{
+							"id": "eYOA9O8AcCsKw6GqT",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "epqWhL_-2b6YDOrnu"
+							},
+							"description": "Arrow",
+							"reference": "DFA104",
+							"tags": [
+								"AmmoType:Arrow",
+								"Ammunition",
+								"Missile Weapon"
+							],
+							"base_value": "2",
+							"base_weight": "0.1 lb",
+							"modifiers": [
+								{
+									"id": "feL7D68kzve2bGW5L",
+									"name": "Bodkin Point",
+									"reference": "DFA105",
+									"disabled": true
+								},
+								{
+									"id": "fKf9Se3D33jcvAVtk",
+									"name": "Cutting Point",
+									"reference": "DFA105",
+									"disabled": true
+								},
+								{
+									"id": "feqdPVCslTIw88R6V",
+									"name": "Flaming",
+									"reference": "DFA105",
+									"cost_type": "to_final_cost",
+									"cost": "+2",
+									"disabled": true
+								}
+							],
+							"quantity": 50,
+							"calc": {
+								"value": 2,
+								"extended_value": 100,
+								"weight": "0.1 lb",
+								"extended_weight": "5 lb"
+							}
+						}
+					],
+					"calc": {
+						"value": 30,
+						"extended_value": 130,
+						"weight": "2 lb",
+						"extended_weight": "7 lb"
+					}
+				},
+				{
+					"id": "EJRMI1Uc4BJ4MA-21",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "ENv8xqMsdqIUl6JW3"
+					},
+					"description": "Hip Quiver, Large",
+					"reference": "DFA111",
+					"tags": [
+						"Combat Accessories"
+					],
+					"base_value": "30",
+					"base_weight": "2 lb",
+					"prereqs": {
+						"type": "prereq_list",
+						"all": true,
+						"prereqs": [
+							{
+								"type": "contained_weight_prereq",
+								"has": true,
+								"qualifier": {
+									"compare": "at_most",
+									"qualifier": "5 lb"
+								}
+							}
+						]
+					},
+					"quantity": 1,
+					"children": [
+						{
+							"id": "e5wBTKIuGnbBHARB3",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "epqWhL_-2b6YDOrnu"
+							},
+							"description": "Arrow",
+							"reference": "DFA104",
+							"tags": [
+								"AmmoType:Arrow",
+								"Ammunition",
+								"Missile Weapon"
+							],
+							"base_value": "2",
+							"base_weight": "0.1 lb",
+							"modifiers": [
+								{
+									"id": "foyf6r9tu0VuvtnoY",
+									"source": {
+										"library": "richardwilkes/gcs_master_library",
+										"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment Modifiers.eqm",
+										"id": "fxkTpHcJcbCH2F-Ov"
+									},
+									"name": "Bodkin Point",
+									"reference": "DFA105",
+									"local_notes": "Changes damage type to pi and adds armor divisor (2)",
+									"tags": [
+										"Weapons"
+									]
+								}
+							],
+							"quantity": 50,
+							"calc": {
+								"value": 2,
+								"extended_value": 100,
+								"weight": "0.1 lb",
+								"extended_weight": "5 lb"
+							}
+						}
+					],
+					"calc": {
+						"value": 30,
+						"extended_value": 130,
+						"weight": "2 lb",
+						"extended_weight": "7 lb"
+					}
+				},
+				{
+					"id": "EkzGFZAKo4fvBJInD",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "E5PH1dT6O3wuwrGKr"
+					},
+					"description": "Hip Quiver",
+					"reference": "DFA111",
+					"tags": [
+						"Combat Accessories"
+					],
+					"base_value": "15",
+					"base_weight": "1 lb",
+					"prereqs": {
+						"type": "prereq_list",
+						"all": true,
+						"prereqs": [
+							{
+								"type": "contained_weight_prereq",
+								"has": true,
+								"qualifier": {
+									"compare": "at_most",
+									"qualifier": "2 lb"
+								}
+							}
+						]
+					},
+					"quantity": 1,
+					"children": [
+						{
+							"id": "eTDc_4-8zOyA0R2uD",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "epqWhL_-2b6YDOrnu"
+							},
+							"description": "Arrow",
+							"reference": "DFA104",
+							"tags": [
+								"AmmoType:Arrow",
+								"Ammunition",
+								"Missile Weapon"
+							],
+							"base_value": "2",
+							"base_weight": "0.1 lb",
+							"modifiers": [
+								{
+									"id": "foYF1oYhnk28d29wT",
+									"source": {
+										"library": "richardwilkes/gcs_master_library",
+										"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment Modifiers.eqm",
+										"id": "fOjfrR0LLhFu5L_jn"
+									},
+									"name": "Cutting Point",
+									"reference": "DFA105",
+									"local_notes": "Changes damage type to cut",
+									"tags": [
+										"Weapons"
+									]
+								}
+							],
+							"quantity": 20,
+							"calc": {
+								"value": 2,
+								"extended_value": 40,
+								"weight": "0.1 lb",
+								"extended_weight": "2 lb"
+							}
+						}
+					],
+					"calc": {
+						"value": 15,
+						"extended_value": 55,
+						"weight": "1 lb",
+						"extended_weight": "3 lb"
+					}
+				},
+				{
+					"id": "Ec4G3_zbnlXpVwSqV",
+					"description": "Hip Quiver",
+					"reference": "DFA111",
+					"local_notes": "Holds 20 arrows/bolts",
+					"tags": [
+						"Combat Accessories"
+					],
+					"base_value": "15",
+					"base_weight": "1 lb",
+					"prereqs": {
+						"type": "prereq_list",
+						"all": true,
+						"prereqs": [
+							{
+								"type": "contained_weight_prereq",
+								"has": true,
+								"qualifier": {
+									"compare": "at_most",
+									"qualifier": "2 lb"
+								}
+							}
+						]
+					},
+					"quantity": 1,
+					"calc": {
+						"value": 15,
+						"extended_value": 15,
+						"weight": "1 lb",
+						"extended_weight": "1 lb"
+					}
+				}
+			],
+			"calc": {
+				"value": 0,
+				"extended_value": 330,
+				"weight": "0 lb",
+				"extended_weight": "18 lb"
+			}
+		},
+		{
+			"id": "ERjigGpe-8ub7JNw6",
+			"description": "Archer's Sheaf (supernatural addition)",
+			"reference": "DTG37",
+			"quantity": 1,
+			"children": [
+				{
+					"id": "ErH_GVRWyq5mcm-r4",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+						"id": "EULIONE8_hQ-epNNM"
+					},
+					"description": "Shoulder Quiver",
+					"reference": "DFA111",
+					"tags": [
+						"Combat Accessories"
+					],
+					"base_value": "10",
+					"base_weight": "0.5 lb",
+					"prereqs": {
+						"type": "prereq_list",
+						"all": true,
+						"prereqs": [
+							{
+								"type": "contained_weight_prereq",
+								"has": true,
+								"qualifier": {
+									"compare": "at_most",
+									"qualifier": "1.2 lb"
+								}
+							}
+						]
+					},
+					"quantity": 1,
+					"equipped": true,
+					"children": [
+						{
+							"id": "eXqQXF-Kq16xc6qEX",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "epqWhL_-2b6YDOrnu"
+							},
+							"description": "Arrow",
+							"reference": "DFA104",
+							"tags": [
+								"AmmoType:Arrow",
+								"Ammunition",
+								"Missile Weapon"
+							],
+							"base_value": "2",
+							"base_weight": "0.1 lb",
+							"modifiers": [
+								{
+									"id": "fOp9fDmbA2NMdCCXQ",
+									"source": {
+										"library": "richardwilkes/gcs_master_library",
+										"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment Modifiers.eqm",
+										"id": "fbir2VwYoQmPiE1wR"
+									},
+									"name": "Meteoric",
+									"reference": "DFA106",
+									"local_notes": "Immune to magic",
+									"tags": [
+										"Weapons"
+									],
+									"cost_type": "to_base_cost",
+									"cost": "+19 CF"
+								}
+							],
+							"quantity": 5,
+							"equipped": true,
+							"calc": {
+								"value": 40,
+								"extended_value": 200,
+								"weight": "0.1 lb",
+								"extended_weight": "0.5 lb"
+							}
+						},
+						{
+							"id": "eba3OIcV3h5N2BUIL",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment.eqp",
+								"id": "epqWhL_-2b6YDOrnu"
+							},
+							"description": "Arrow",
+							"reference": "DFA104",
+							"tags": [
+								"AmmoType:Arrow",
+								"Ammunition",
+								"Missile Weapon"
+							],
+							"base_value": "2",
+							"base_weight": "0.1 lb",
+							"modifiers": [
+								{
+									"id": "fGauj_je48ggHQ37C",
+									"source": {
+										"library": "richardwilkes/gcs_master_library",
+										"path": "Dungeon Fantasy RPG/Dungeon Fantasy RPG Equipment Modifiers.eqm",
+										"id": "fPvNg4AKkM6j4hqIS"
+									},
+									"name": "Silver",
+									"reference": "DFA106",
+									"local_notes": "+2 to odds of breakage",
+									"tags": [
+										"Weapons"
+									],
+									"cost_type": "to_base_cost",
+									"cost": "+19 CF"
+								}
+							],
+							"quantity": 5,
+							"equipped": true,
+							"calc": {
+								"value": 40,
+								"extended_value": 200,
+								"weight": "0.1 lb",
+								"extended_weight": "0.5 lb"
+							}
+						}
+					],
+					"calc": {
+						"value": 10,
+						"extended_value": 410,
+						"weight": "0.5 lb",
+						"extended_weight": "1.5 lb"
+					}
+				}
+			],
+			"calc": {
+				"value": 0,
+				"extended_value": 410,
+				"weight": "0 lb",
+				"extended_weight": "1.5 lb"
+			}
+		}
+	]
+}

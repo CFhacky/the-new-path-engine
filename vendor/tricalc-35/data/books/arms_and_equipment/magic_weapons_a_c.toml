@@ -1,0 +1,516 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Arms and Equipment Guide — Chapter 5: Specific Magic Weapons A–C (29)
+# (pp. 98–104)
+# ==============================================================================
+
+# --- Specific Magic Weapons A–C (29, pp. 98–104) ---
+
+[[equipment]]
+id = "Acid Fang Dagger"
+name = "Acid Fang Dagger"
+cost_gp = 19102.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Light", "Piercing", "Slashing", "Magic", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+base_item = "Dagger"
+proficiency = "WEAPON|Dagger"
+material = "Steel"
+summary = "+1 corrosive dagger (+1d6 acid damage per hit) allowing the wielder to speak with reptiles at will and charm up to 8 HD of snakes/reptiles 1/day."
+page = 98
+
+[[equipment]]
+id = "Arrowdeath Flail"
+name = "Arrowdeath Flail"
+cost_gp = 33690.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Exotic", "Double", "Bludgeoning", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Dire Flail"
+proficiency = "WEAPON|Dire Flail"
+material = "Steel"
+summary = "+2/+1 dire flail granting virtual Deflect Arrows while wielded and an extra +2 AC against ranged attacks during Total Defense."
+page = 99
+
+[[equipment]]
+id = "Axe of Anger"
+name = "Axe of Anger"
+cost_gp = 18320.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d12"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Greataxe"
+proficiency = "WEAPON|Greataxe"
+material = "Steel"
+summary = "+2 greataxe extending the wielder's rage duration by +2 rounds, granting +2 on Jump checks while raging, and removing vertical/horizontal height limits on jumps while raging."
+page = 99
+
+[[equipment]]
+id = "Axe of Falls"
+name = "Axe of Falls"
+cost_gp = 50308.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Martial", "Light", "Slashing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+base_item = "Throwing Axe"
+proficiency = "WEAPON|Throwing Axe"
+material = "Steel"
+summary = "+2 distance returning throwing axe (20-ft. range increment) capable of making ranged trip attacks on a thrown hit."
+page = 99
+
+[[equipment]]
+id = "Axe of Pairs"
+name = "Axe of Pairs"
+cost_gp = 46306.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Martial", "Light", "Slashing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+base_item = "Handaxe"
+proficiency = "WEAPON|Handaxe"
+material = "Steel"
+summary = "+2 handaxe granting 1 extra off-hand attack per round when wielded in the off hand alongside another weapon."
+page = 99
+
+[[equipment]]
+id = "Axe of Shards"
+name = "Axe of Shards"
+cost_gp = 19030.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Exotic", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d10"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Dwarven Waraxe"
+proficiency = "WEAPON|Dwarven Waraxe"
+material = "Crystal"
+summary = "+3 crystal dwarven waraxe bearing 3 detachable crystal spikes usable as masterwork throwing daggers (evaporate 24 hours after removal; regrow in 3 days)."
+page = 99
+
+[[equipment]]
+id = "Axe of Storms"
+name = "Axe of Storms"
+cost_gp = 98660.0
+weight_lb = 15.0
+type_tags = ["Weapon", "Melee", "Exotic", "Double", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Orc Double Axe"
+proficiency = "WEAPON|Orc Double Axe"
+material = "Steel"
+summary = "+2 thundering / +2 shock orc double axe whose combined +4 enhancement bonus can be freely reallocated between its two heads each round (from +4/+0 to +0/+4)."
+page = 99
+
+[[equipment]]
+id = "Axe of the Joyous Dance"
+name = "Axe of the Joyous Dance"
+cost_gp = 107906.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Martial", "Light", "Slashing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+base_item = "Handaxe"
+proficiency = "WEAPON|Handaxe"
+material = "Steel"
+summary = "+3 dancing handaxe: 1/day while dancing, can expend its round's attacks to subject a foe to Tasha's hideous laughter (Will DC 19, CL 9th)."
+page = 99
+
+[[equipment]]
+id = "Axe of the Winds"
+name = "Axe of the Winds"
+cost_gp = 65830.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Battleaxe"
+proficiency = "WEAPON|Battleaxe"
+material = "Steel"
+summary = "+3 battleaxe granting immunity to natural and magical wind effects, plus 3/day gust of wind and 1/day wind wall (CL 11th)."
+page = 99
+
+[[equipment]]
+id = "Badgerclaw"
+name = "Badgerclaw"
+cost_gp = 32304.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Martial", "Light", "Piercing", "Magic", "Specific"]
+damage = "1d4"
+crit_mult = "x4"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+base_item = "Light Pick"
+proficiency = "WEAPON|Light Pick"
+material = "Steel"
+summary = "+3 light pick allowing the wielder to cast stone shape 3/day and meld into stone 1/day (CL 5th)."
+page = 99
+
+[[equipment]]
+id = "Balor's Sword of Flame"
+name = "Balor's Sword of Flame"
+cost_gp = 115870.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Exotic", "Martial", "Slashing", "Magic", "Specific"]
+damage = "2d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Bastard Sword"
+proficiency = "WEAPON|Bastard Sword"
+material = "Steel"
+summary = "Large +1 vorpal bastard sword appearing as a tongue of flame; detects good within 30 ft. (CL 12th)."
+page = 100
+
+[[equipment]]
+id = "Balor's Sword of Lightning"
+name = "Balor's Sword of Lightning"
+cost_gp = 115870.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Exotic", "Martial", "Slashing", "Magic", "Specific"]
+damage = "2d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Bastard Sword"
+proficiency = "WEAPON|Bastard Sword"
+material = "Steel"
+summary = "Large +1 brilliant energy shock bastard sword shaped like a jagged lightning bolt; detects law within 30 ft. (CL 12th)."
+page = 100
+
+[[equipment]]
+id = "Balor's Sword of Smiting"
+name = "Balor's Sword of Smiting"
+cost_gp = 118670.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Exotic", "Martial", "Slashing", "Magic", "Specific"]
+damage = "2d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Bastard Sword"
+proficiency = "WEAPON|Bastard Sword"
+material = "Steel"
+summary = "Large +5 unholy bastard sword appearing as crimson lightning; grants 1/day Smite Good (+Cha to attack, +10 damage)."
+page = 100
+
+[[equipment]]
+id = "Balor's Sword of Soul Stealing"
+name = "Balor's Sword of Soul Stealing"
+cost_gp = 219870.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Exotic", "Martial", "Slashing", "Magic", "Specific"]
+damage = "2d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Bastard Sword"
+proficiency = "WEAPON|Bastard Sword"
+material = "Steel"
+summary = "Large +3 vorpal bastard sword of black-and-purple flame: any victim decapitated by it must pass Will DC 23 or have its soul trapped as by soul bind."
+page = 100
+
+[[equipment]]
+id = "Battleaxe of the Bull"
+name = "Battleaxe of the Bull"
+cost_gp = 32310.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Battleaxe"
+proficiency = "WEAPON|Battleaxe"
+material = "Steel"
+summary = "+2 battleaxe granting Improved Bull Rush; when wielded in both hands, each hit automatically pushes a Large or smaller foe back 5 ft."
+page = 100
+
+[[equipment]]
+id = "Blade of the Duelist"
+name = "Blade of the Duelist"
+cost_gp = 16320.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Finesseable", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Rapier"
+proficiency = "WEAPON|Rapier"
+material = "Steel"
+summary = "+2 rapier granting +2 dodge/deflection bonus to AC and +2 bonus on disarm checks whenever fighting a single melee opponent with no other foes adjacent."
+page = 100
+
+[[equipment]]
+id = "Bonebreaker Hammer"
+name = "Bonebreaker Hammer"
+cost_gp = 18312.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Martial", "Bludgeoning", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Warhammer"
+proficiency = "WEAPON|Warhammer"
+material = "Steel"
+summary = "+2 warhammer emitting light at will (CL 13th) and dealing 1d6 Dexterity damage on a confirmed critical hit."
+page = 101
+
+[[equipment]]
+id = "Bow of Mighty Pulling"
+name = "Bow of Mighty Pulling"
+cost_gp = 26375.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Martial", "Projectile", "Bow", "Piercing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Composite Shortbow"
+proficiency = "WEAPON|Shortbow"
+material = "Wood"
+summary = "+3 composite shortbow: by spending a move action to draw deeply before firing as a standard action, the archer applies their full positive Strength bonus to damage regardless of rating."
+page = 102
+
+[[equipment]]
+id = "Bow of Radiance"
+name = "Bow of Radiance"
+cost_gp = 40375.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Ranged", "Martial", "Projectile", "Bow", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Longbow"
+proficiency = "WEAPON|Longbow"
+material = "Wood"
+summary = "+2 longbow radiating daylight (60-ft. radius) on command and imbuing every arrow fired with a 10-minute light effect."
+page = 102
+
+[[equipment]]
+id = "Bow of the Steppes"
+name = "Bow of the Steppes"
+cost_gp = 18575.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Martial", "Projectile", "Bow", "Piercing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Composite Shortbow"
+proficiency = "WEAPON|Shortbow"
+material = "Wood"
+summary = "+2 composite shortbow (+2 Str bonus) reducing mounted archery penalties to -2 when the mount double-moves and -4 when the mount runs."
+page = 102
+
+[[equipment]]
+id = "Breaking Blade"
+name = "Breaking Blade"
+cost_gp = 18310.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Slashing", "Magic", "Specific"]
+damage = "1d10"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Halberd"
+proficiency = "WEAPON|Halberd"
+material = "Steel"
+summary = "+2 halberd (hardness 15, 20 hp) granting Improved Sunder and dealing double damage on weapon sunder attempts."
+page = 103
+
+[[equipment]]
+id = "Brutal Axe"
+name = "Brutal Axe"
+cost_gp = 17310.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Battleaxe"
+proficiency = "WEAPON|Battleaxe"
+material = "Steel"
+summary = "+1 keen battleaxe: on a critical hit, grants a free trip attempt without provoking an AoO (adds 1.5x Str modifier to the trip check if wielded two-handed)."
+page = 103
+
+[[equipment]]
+id = "Chain of Entangling"
+name = "Chain of Entangling"
+cost_gp = 32325.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Exotic", "Reach", "Piercing", "Finesseable", "Magic", "Specific"]
+damage = "2d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Spiked Chain"
+proficiency = "WEAPON|Spiked Chain"
+material = "Steel"
+summary = "+2 spiked chain: on a hit, can be commanded to grapple and hold the target autonomously on subsequent rounds, dealing normal chain damage each round it maintains the grapple."
+page = 103
+
+[[equipment]]
+id = "Changeling Spear"
+name = "Changeling Spear"
+cost_gp = 18301.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Shortspear"
+proficiency = "WEAPON|Shortspear"
+material = "Wood"
+summary = "+2 spear that shifts between shortspear, spear, and longspear sizes 1/round as a free action."
+page = 103
+
+[[equipment]]
+id = "Chargebreaker"
+name = "Chargebreaker"
+cost_gp = 18305.0
+weight_lb = 9.0
+type_tags = ["Weapon", "Melee", "Simple", "Reach", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Longspear"
+proficiency = "WEAPON|Longspear"
+material = "Wood"
+summary = "+1 keen longspear that deals triple damage (x3) instead of double damage when readied against a charge."
+page = 103
+
+[[equipment]]
+id = "Closing Blade"
+name = "Closing Blade"
+cost_gp = 58700.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Exotic", "Double", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Two-Bladed Sword"
+proficiency = "WEAPON|Two-Bladed Sword"
+material = "Steel"
+summary = "+3/+2 two-bladed sword whose central haft telescopes down in close quarters, allowing it to be used inside a grapple as a light weapon."
+page = 103
+
+[[equipment]]
+id = "Crossbow of Retrieving"
+name = "Crossbow of Retrieving"
+cost_gp = 13400.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Projectile", "Crossbow", "Piercing", "Magic", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+base_item = "Hand Crossbow"
+proficiency = "WEAPON|Hand Crossbow"
+material = "Wood"
+summary = "+2 hand crossbow: unattended light inanimate objects (up to 5 lb.) struck by its bolts fly into the wielder's hand as via mage hand."
+page = 104
+
+[[equipment]]
+id = "Crossbow of Trailing Flame"
+name = "Crossbow of Trailing Flame"
+cost_gp = 18250.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Projectile", "Crossbow", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Repeating Light Crossbow"
+proficiency = "WEAPON|Repeating Light Crossbow"
+material = "Wood"
+summary = "+1 flaming repeating light crossbow: consecutive shots fired in the same round gain cumulative +1 fire damage (+1d6+1 on second shot, +1d6+2 on third, etc.)."
+page = 104
+
+[[equipment]]
+id = "Cutlass of Surety"
+name = "Cutlass of Surety"
+cost_gp = 18315.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Cutlass"
+proficiency = "WEAPON|Cutlass"
+material = "Steel"
+summary = "+2 cutlass whose basket hilt locks to the wielder's grip so the wielder cannot be disarmed."
+page = 104

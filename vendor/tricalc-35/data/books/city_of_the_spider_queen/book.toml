@@ -1,0 +1,14 @@
+format = "gladius.book"
+id = "city_of_the_spider_queen"
+title = "City of the Spider Queen"
+zh_title = "蛛后之城"
+publisher = "Wizards of the Coast"
+edition = "3.0e_adapted"
+tier = "wotc_legacy"
+setting = "Forgotten Realms"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/campaign_settings/forgotten_realms/_modules/city_of_the_spider_queen/_city_of_the_spider_queen.pcc"
+includes = [
+  "monsters_and_templates.toml",
+  "equipment.toml",
+]

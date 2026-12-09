@@ -1,0 +1,510 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Chapter Five: Mundane Goods, Tools, Restraints, Alchemicals & Services (85, pp. 125–130)
+# ==============================================================================
+
+[[equipment]]
+id = "Ball Gag"
+name = "Ball Gag"
+cost_gp = 1.0
+weight_lb = 1.0
+type_tags = ["Goods", "General"]
+summary = "Mouth restraint preventing clear speech and verbal spell components while secured."
+page = 125
+
+[[equipment]]
+id = "Birthing Kit"
+name = "Birthing Kit"
+cost_gp = 50.0
+weight_lb = 1.0
+type_tags = ["Goods", "General", "Tools"]
+summary = "Midwifery medical kit granting +2 circumstance bonus on Heal and Profession (Midwife) checks during delivery."
+page = 125
+
+[[equipment]]
+id = "Bloodletter's Kit"
+name = "Bloodletter's Kit"
+cost_gp = 30.0
+weight_lb = 4.0
+type_tags = ["Goods", "General", "Tools"]
+summary = "Surgical lancet and cupping instrument kit for controlled phlebotomy and scarification."
+page = 125
+
+[[equipment]]
+id = "Birth Shield"
+name = "Birth Shield"
+cost_gp = 2.0
+weight_lb = 0.0
+type_tags = ["Goods", "General"]
+summary = "Herbal/alchemical preventative preparation taken prior to conception risk."
+page = 125
+
+[[equipment]]
+id = "Chastity Belt (Common)"
+name = "Chastity Belt (Common)"
+cost_gp = 20.0
+weight_lb = 2.0
+type_tags = ["Goods", "General"]
+summary = "Locked metal garment with an Average lock (Open Lock DC 25, hardness 10, 5 hp)."
+page = 125
+
+[[equipment]]
+id = "Chastity Belt (Masterwork)"
+name = "Chastity Belt (Masterwork)"
+cost_gp = 40.0
+weight_lb = 2.0
+type_tags = ["Goods", "General", "Masterwork"]
+summary = "Finely fitted locked metal garment with a Good lock (Open Lock DC 30, hardness 10, 10 hp)."
+page = 125
+
+[[equipment]]
+id = "Clamp"
+name = "Clamp"
+cost_gp = 2.0
+weight_lb = 0.0
+type_tags = ["Goods", "General"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Concentration", operation = "add", value = { numerator = -1, denominator = 1 }, bonus_type = "Penalty", source = { source = "book_of_erotic_fantasy", reason = "Clamp" } } }, source = { source = "book_of_erotic_fantasy", reason = "Clamp" } },
+]
+summary = "Small spring tension clip imposing a -1 penalty on Concentration checks while worn."
+page = 125
+
+[[equipment]]
+id = "Collar (Leather)"
+name = "Collar (Leather)"
+cost_gp = 10.0
+weight_lb = 1.0
+type_tags = ["Goods", "General"]
+summary = "Buckled leather neck band with attachment ring (hardness 2, 5 hp)."
+page = 125
+
+[[equipment]]
+id = "Collar (Metal)"
+name = "Collar (Metal)"
+cost_gp = 1.0
+weight_lb = 1.0
+type_tags = ["Goods", "General"]
+summary = "Hinged iron neck band with lockable hasp and ring (hardness 10, 10 hp)."
+page = 125
+
+[[equipment]]
+id = "Desensitizing Rub"
+name = "Desensitizing Rub"
+cost_gp = 10.0
+weight_lb = 0.0
+type_tags = ["Goods", "General", "Alchemical"]
+summary = "Topical numbing salve granting +2 alchemical bonus on Constitution endurance checks for 1 hour."
+page = 125
+
+[[equipment]]
+id = "Dildo (Wooden)"
+name = "Dildo (Wooden)"
+cost_gp = 0.2
+weight_lb = 1.0
+type_tags = ["Goods", "General"]
+summary = "Carved wooden ritual implement (Craft [Sexual Items])."
+page = 125
+
+[[equipment]]
+id = "Dildo (Glass)"
+name = "Dildo (Glass)"
+cost_gp = 1.0
+weight_lb = 2.0
+type_tags = ["Goods", "General"]
+summary = "Blown glass ritual implement (Craft [Sexual Items])."
+page = 125
+
+[[equipment]]
+id = "Dildo (Metal)"
+name = "Dildo (Metal)"
+cost_gp = 2.0
+weight_lb = 3.0
+type_tags = ["Goods", "General"]
+summary = "Polished metal ritual implement (Craft [Sexual Items])."
+page = 125
+
+[[equipment]]
+id = "Dominator's Garb"
+name = "Dominator's Garb"
+cost_gp = 10.0
+weight_lb = 0.0
+slot = "body"
+type_tags = ["Goods", "Clothing"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Circumstance", source = { source = "book_of_erotic_fantasy", reason = "Dominator's Garb" } } }, source = { source = "book_of_erotic_fantasy", reason = "Dominator's Garb" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = -2, denominator = 1 }, bonus_type = "Penalty", source = { source = "book_of_erotic_fantasy", reason = "Dominator's Garb" } } }, source = { source = "book_of_erotic_fantasy", reason = "Dominator's Garb" } },
+]
+summary = "Imposing leather attire granting +2 circumstance bonus on Intimidate checks and -2 penalty on Diplomacy checks."
+page = 125
+
+[[equipment]]
+id = "Health Helper"
+name = "Health Helper"
+cost_gp = 50.0
+weight_lb = 0.0
+type_tags = ["Goods", "Alchemical"]
+summary = "Alchemical prophylactic draught granting +2 resistance bonus on Fortitude saves against contacted diseases for 24 hours."
+page = 125
+
+[[equipment]]
+id = "Hood (Leather)"
+name = "Hood (Leather)"
+cost_gp = 5.0
+weight_lb = 0.0
+slot = "head"
+type_tags = ["Goods", "General"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = -2, denominator = 1 }, bonus_type = "Penalty", source = { source = "book_of_erotic_fantasy", reason = "Hood (Leather)" } } }, source = { source = "book_of_erotic_fantasy", reason = "Hood (Leather)" } },
+]
+summary = "Sensory-blocking leather head covering imposing blindness and a -2 penalty on Listen checks while worn."
+page = 125
+
+[[equipment]]
+id = "Hood (Metal)"
+name = "Hood (Metal)"
+cost_gp = 40.0
+weight_lb = 10.0
+slot = "head"
+type_tags = ["Goods", "General"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = -4, denominator = 1 }, bonus_type = "Penalty", source = { source = "book_of_erotic_fantasy", reason = "Hood (Metal)" } } }, source = { source = "book_of_erotic_fantasy", reason = "Hood (Metal)" } },
+]
+summary = "Lockable iron helm-hood imposing blindness and a -4 penalty on Listen checks while worn."
+page = 125
+
+[[equipment]]
+id = "Leash (5 foot)"
+name = "Leash (5 foot)"
+cost_gp = 0.2
+weight_lb = 0.0
+type_tags = ["Goods", "General"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Concentration", operation = "add", value = { numerator = -1, denominator = 1 }, bonus_type = "Penalty", source = { source = "book_of_erotic_fantasy", reason = "Leash (5 foot)" } } }, source = { source = "book_of_erotic_fantasy", reason = "Leash (5 foot)" } },
+]
+summary = "5-ft. leather or chain tether attaching to a collar (-1 penalty on Concentration checks when tethered)."
+page = 125
+
+[[equipment]]
+id = "Mask (Leather)"
+name = "Mask (Leather)"
+cost_gp = 5.0
+weight_lb = 0.0
+slot = "head"
+type_tags = ["Goods", "General"]
+summary = "Fitted leather half- or full-face mask concealing identity."
+page = 125
+
+[[equipment]]
+id = "Mask (Ornamental)"
+name = "Mask (Ornamental)"
+cost_gp = 5.0
+weight_lb = 0.0
+slot = "head"
+type_tags = ["Goods", "General"]
+summary = "Decorated masquerade mask concealing facial identity."
+page = 125
+
+[[equipment]]
+id = "Mask (Metal)"
+name = "Mask (Metal)"
+cost_gp = 20.0
+weight_lb = 5.0
+slot = "head"
+type_tags = ["Goods", "General"]
+summary = "Rigid metal visage mask concealing identity (hardness 10, 10 hp)."
+page = 125
+
+[[equipment]]
+id = "Makeup Kit"
+name = "Makeup Kit"
+cost_gp = 10.0
+weight_lb = 0.0
+type_tags = ["Goods", "General", "Tools"]
+summary = "Cosmetic pigments and brushes granting +1 circumstance bonus on Disguise or Charisma-based appearance checks (10 uses)."
+page = 125
+
+[[equipment]]
+id = "Manacles (Fine)"
+name = "Manacles (Fine)"
+cost_gp = 200.0
+weight_lb = 0.0
+type_tags = ["Goods", "General"]
+summary = "Precision iron wrist restraints sized for a Fine creature (Escape Artist DC 30, Break DC 26)."
+page = 125
+
+[[equipment]]
+id = "Manacles (Diminutive)"
+name = "Manacles (Diminutive)"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Goods", "General"]
+summary = "Precision iron restraints sized for a Diminutive creature (Escape Artist DC 30, Break DC 26)."
+page = 125
+
+[[equipment]]
+id = "Manacles (Tiny)"
+name = "Manacles (Tiny)"
+cost_gp = 50.0
+weight_lb = 0.5
+type_tags = ["Goods", "General"]
+summary = "Small-scale iron restraints sized for a Tiny creature (Escape Artist DC 30, Break DC 26)."
+page = 125
+
+[[equipment]]
+id = "Manacles (Small)"
+name = "Manacles (Small)"
+cost_gp = 15.0
+weight_lb = 1.0
+type_tags = ["Goods", "General"]
+summary = "Iron restraints sized for a Small creature (hardness 10, 10 hp, Escape Artist DC 30, Break DC 26)."
+page = 125
+
+[[equipment]]
+id = "Manacles (Large)"
+name = "Manacles (Large)"
+cost_gp = 15.0
+weight_lb = 10.0
+type_tags = ["Goods", "General"]
+summary = "Heavy iron restraints sized for a Large creature (hardness 10, 10 hp, Escape Artist DC 30, Break DC 26)."
+page = 125
+
+[[equipment]]
+id = "Manacles (Huge)"
+name = "Manacles (Huge)"
+cost_gp = 150.0
+weight_lb = 50.0
+type_tags = ["Goods", "General"]
+summary = "Massive iron restraints sized for a Huge creature (Escape Artist DC 30, Break DC 28)."
+page = 125
+
+[[equipment]]
+id = "Manacles (Gargantuan)"
+name = "Manacles (Gargantuan)"
+cost_gp = 500.0
+weight_lb = 250.0
+type_tags = ["Goods", "General"]
+summary = "Reinforced iron restraints sized for a Gargantuan creature (Escape Artist DC 30, Break DC 30)."
+page = 125
+
+[[equipment]]
+id = "Manacles (Colossal)"
+name = "Manacles (Colossal)"
+cost_gp = 1500.0
+weight_lb = 1150.0
+type_tags = ["Goods", "General"]
+summary = "Siege-forged iron restraints sized for a Colossal creature (Escape Artist DC 30, Break DC 32)."
+page = 125
+
+[[equipment]]
+id = "Manacles (Masterwork/Fine)"
+name = "Manacles (Masterwork/Fine)"
+cost_gp = 2000.0
+weight_lb = 0.0
+type_tags = ["Goods", "General", "Masterwork"]
+summary = "Masterwork iron restraints sized for a Fine creature (Escape Artist DC 35, Break DC 28)."
+page = 125
+
+[[equipment]]
+id = "Manacles (Masterwork/Diminutive)"
+name = "Manacles (Masterwork/Diminutive)"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Goods", "General", "Masterwork"]
+summary = "Masterwork iron restraints sized for a Diminutive creature (Escape Artist DC 35, Break DC 28)."
+page = 125
+
+[[equipment]]
+id = "Manacles (Masterwork/Tiny)"
+name = "Manacles (Masterwork/Tiny)"
+cost_gp = 500.0
+weight_lb = 0.5
+type_tags = ["Goods", "General", "Masterwork"]
+summary = "Masterwork iron restraints sized for a Tiny creature (Escape Artist DC 35, Break DC 28)."
+page = 125
+
+[[equipment]]
+id = "Manacles (Masterwork/Small)"
+name = "Manacles (Masterwork/Small)"
+cost_gp = 50.0
+weight_lb = 1.0
+type_tags = ["Goods", "General", "Masterwork"]
+summary = "Masterwork iron restraints sized for a Small creature (Escape Artist DC 35, Break DC 28)."
+page = 125
+
+[[equipment]]
+id = "Manacles (Masterwork/Large)"
+name = "Manacles (Masterwork/Large)"
+cost_gp = 50.0
+weight_lb = 10.0
+type_tags = ["Goods", "General", "Masterwork"]
+summary = "Masterwork iron restraints sized for a Large creature (Escape Artist DC 35, Break DC 28)."
+page = 125
+
+[[equipment]]
+id = "Manacles (Masterwork/Huge)"
+name = "Manacles (Masterwork/Huge)"
+cost_gp = 500.0
+weight_lb = 50.0
+type_tags = ["Goods", "General", "Masterwork"]
+summary = "Masterwork iron restraints sized for a Huge creature (Escape Artist DC 35, Break DC 30)."
+page = 125
+
+[[equipment]]
+id = "Manacles (Masterwork/Gargantuan)"
+name = "Manacles (Masterwork/Gargantuan)"
+cost_gp = 5000.0
+weight_lb = 250.0
+type_tags = ["Goods", "General", "Masterwork"]
+summary = "Masterwork iron restraints sized for a Gargantuan creature (Escape Artist DC 35, Break DC 32)."
+page = 125
+
+[[equipment]]
+id = "Manacles (Masterwork/Colossal)"
+name = "Manacles (Masterwork/Colossal)"
+cost_gp = 15000.0
+weight_lb = 1150.0
+type_tags = ["Goods", "General", "Masterwork"]
+summary = "Masterwork iron restraints sized for a Colossal creature (Escape Artist DC 35, Break DC 34)."
+page = 125
+
+[[equipment]]
+id = "Paddle (Wooden)"
+name = "Paddle (Wooden)"
+cost_gp = 0.4
+weight_lb = 2.0
+type_tags = ["Goods", "General"]
+summary = "Flat wooden implement dealing 1d2 nonlethal bludgeoning damage if used as an improvised weapon."
+page = 125
+
+[[equipment]]
+id = "Paddle (Leather)"
+name = "Paddle (Leather)"
+cost_gp = 0.6
+weight_lb = 2.0
+type_tags = ["Goods", "General"]
+summary = "Stiffened leather implement dealing 1d2 nonlethal bludgeoning damage."
+page = 125
+
+[[equipment]]
+id = "Paddle (Metal)"
+name = "Paddle (Metal)"
+cost_gp = 1.0
+weight_lb = 4.0
+type_tags = ["Goods", "General"]
+summary = "Flat metal implement dealing 1d3 bludgeoning damage as an improvised weapon."
+page = 125
+
+[[equipment]]
+id = "Penis Weights"
+name = "Penis Weights"
+cost_gp = 1.0
+weight_lb = 1.0
+type_tags = ["Goods", "General"]
+summary = "Weighted metal rings used in ascetic somatic conditioning."
+page = 125
+
+[[equipment]]
+id = "Piercing Kit"
+name = "Piercing Kit"
+cost_gp = 20.0
+weight_lb = 1.0
+type_tags = ["Goods", "General", "Tools"]
+summary = "Needles, clamps, and antiseptic tools required for Profession (Piercer) checks without improvised-tool penalties."
+page = 125
+
+[[equipment]]
+id = "Riding Crop (Rattan)"
+name = "Riding Crop (Rattan)"
+cost_gp = 0.1
+weight_lb = 0.0
+type_tags = ["Goods", "General"]
+summary = "Light rattan equestrian crop (+1 circumstance bonus on Handle Animal/Ride checks when spurring a mount)."
+page = 125
+
+[[equipment]]
+id = "Riding Crop (Leather/Short)"
+name = "Riding Crop (Leather/Short)"
+cost_gp = 0.5
+weight_lb = 1.0
+type_tags = ["Goods", "General"]
+summary = "Short braided leather crop dealing 1d2 nonlethal damage."
+page = 125
+
+[[equipment]]
+id = "Riding Crop (Leather/Long)"
+name = "Riding Crop (Leather/Long)"
+cost_gp = 0.7
+weight_lb = 1.0
+type_tags = ["Goods", "General"]
+summary = "Long braided leather crop dealing 1d2 nonlethal damage."
+page = 125
+
+[[equipment]]
+id = "Scarification Kit"
+name = "Scarification Kit"
+cost_gp = 15.0
+weight_lb = 1.0
+type_tags = ["Goods", "General", "Tools"]
+summary = "Precision blades and salves required for Craft/Profession (Scarification Artist) checks."
+page = 125
+
+[[equipment]]
+id = "Sensitizing Oil"
+name = "Sensitizing Oil"
+cost_gp = 10.0
+weight_lb = 0.0
+type_tags = ["Goods", "General", "Alchemical"]
+summary = "Warming alchemical oil granting +1 circumstance bonus on Perform (Sexual Techniques) checks for 1 hour."
+page = 125
+
+[[equipment]]
+id = "Sex Toy Kit"
+name = "Sex Toy Kit"
+cost_gp = 35.0
+weight_lb = 5.0
+type_tags = ["Goods", "General", "Tools"]
+summary = "Assorted artisan tools and accessories granting +2 circumstance bonus on Perform (Sexual Techniques) checks."
+page = 125
+
+[[equipment]]
+id = "Slickery"
+name = "Slickery"
+cost_gp = 25.0
+weight_lb = 0.0
+type_tags = ["Goods", "General", "Alchemical"]
+summary = "Alchemical lubricant granting +2 competence/alchemical bonus on Escape Artist checks and grapple escape checks for 1 hour."
+page = 125
+
+[[equipment]]
+id = "Vershnat's Teats"
+name = "Vershnat's Teats"
+cost_gp = 0.1
+weight_lb = 0.0
+type_tags = ["Goods", "General"]
+summary = "Herbal infusion brewed to promote lactation or soothe post-delivery recovery."
+page = 125
+
+[[equipment]]
+id = "Whip (Flogger/Sexual)"
+name = "Whip (Flogger/Sexual)"
+cost_gp = 0.5
+weight_lb = 1.0
+type_tags = ["Goods", "General", "Tools"]
+summary = "Multi-tailed soft leather flogger dealing 1d2 nonlethal damage."
+page = 125
+
+[[equipment]]
+id = "Whip (Bullwhip/Sexual)"
+name = "Whip (Bullwhip/Sexual)"
+cost_gp = 1.0
+weight_lb = 2.0
+slot = "weapon"
+wield = "OneHanded"
+proficiency = "Whip"
+damage = "1d2"
+crit_mult = "x2"
+crit_range = 1
+type_tags = ["Weapon", "Melee", "Exotic", "Reach", "Finesseable", "Subdual", "Slashing"]
+summary = "Light exotic reach whip dealing 1d2 nonlethal slashing damage (15-ft. reach, finesseable)."
+page = 125

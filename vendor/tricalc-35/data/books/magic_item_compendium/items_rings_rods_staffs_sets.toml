@@ -1,0 +1,1731 @@
+format = "gladius.module"
+
+# Magic Item Compendium (3.5e, March 2007, with April 2007 Official Errata)
+# Rings (44), Rods (28), Runestaves (34), and Magic Item Sets (56 pieces across 14 sets) — 162 entries total.
+
+# ==============================================================================
+# RINGS (44 entries)
+# ==============================================================================
+
+[[equipment]]
+id = "Bone Ring"
+name = "Bone Ring"
+cost_gp = 20000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+summary = "Aura: Strong necromancy (CL 13th). Activation: Continuous / triggered. Holds 3 charges per day (renewed at dawn); whenever you would suffer a negative level or ability drain, 1 charge is automatically expended to negate 1 negative level or 1 point of ability drain."
+page = 75
+
+[[equipment]]
+id = "Brute Ring"
+name = "Brute Ring"
+cost_gp = 2300.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+summary = "Aura: Faint evocation (CL 5th). Activation: Standard (command). 2/day make a ranged bull rush against one creature within 30 ft using a +5 bonus or your own bull rush modifier (whichever is higher), affecting even incorporeal creatures."
+page = 83
+
+[[equipment]]
+id = "Lockpicking Ring"
+name = "Lockpicking Ring"
+cost_gp = 3500.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Open Lock", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium, p.114", reason = "Lockpicking Ring" } } }, source = { source = "Magic Item Compendium, p.114", reason = "Lockpicking Ring" } },
+]
+summary = "Aura: Faint transmutation (CL 3rd). Activation: Continuous and standard (command). Grants a +5 competence bonus on Open Lock checks (and contains concealed masterwork thieves' tools); 1/day cast knock."
+page = 114
+
+[[equipment]]
+id = "Ring of Adamantine Touch"
+name = "Ring of Adamantine Touch"
+cost_gp = 6000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Faint transmutation (CL 5th). Activation: Continuous. Your melee weapon attacks and natural attacks count as adamantine for the purpose of overcoming damage reduction (does not bypass hardness)."
+page = 121
+
+[[equipment]]
+id = "Ring of Antivenom"
+name = "Ring of Antivenom"
+cost_gp = 8000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Moderate conjuration (CL 7th). Activation: Immediate (command). 1/day activates neutralize poison on yourself as an immediate action (such as upon being exposed to poison)."
+page = 121
+
+[[equipment]]
+id = "Ring of Arcane Might"
+name = "Ring of Arcane Might"
+cost_gp = 20000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Moderate evocation (CL 9th). Activation: Continuous. Increases your effective arcane caster level by +1 for all arcane spells you cast."
+page = 121
+
+[[equipment]]
+id = "Ring of Arming"
+name = "Ring of Arming"
+cost_gp = 5000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Faint conjuration (CL 3rd). Activation: Standard (command). Stores a single suit of armor (plus shield and weapons) inside an extradimensional space; at will swap your currently worn and held gear with the stored equipment."
+page = 122
+
+[[equipment]]
+id = "Ring of Avoidance"
+name = "Ring of Avoidance"
+cost_gp = 10000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Moderate abjuration (CL 9th). Activation: Standard (command). 3/day gain a +20 deflection bonus to AC until the beginning of your next turn."
+page = 122
+
+[[equipment]]
+id = "Ring of Brief Blessing"
+name = "Ring of Brief Blessing"
+cost_gp = 1000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Faint transmutation (CL 5th). Activation: Swift (command). Good-aligned wearers only. 1/day (and rechargeable by expending a turn undead attempt) a held melee weapon or unarmed strike counts as magic and good-aligned until the end of your turn."
+page = 122
+
+[[equipment]]
+id = "Ring of Communication"
+name = "Ring of Communication"
+cost_gp = 2000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Faint divination (CL 3rd). Activation: Continuous. Links with other rings of communication crafted in the same batch; wearers within 1 mile mentally hear words whispered or spoken by any other linked wearer."
+page = 122
+
+[[equipment]]
+id = "Ring of the Darkhidden"
+name = "Ring of the Darkhidden"
+cost_gp = 2000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Faint illusion (CL 3rd). Activation: Continuous. You are completely invisible to darkvision, though normal vision and light sources still reveal you normally."
+page = 122
+
+[[equipment]]
+id = "Ring of Divergence"
+name = "Ring of Divergence"
+cost_gp = 18000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Moderate abjuration (CL 7th). Activation: Continuous and immediate (mental). Grants resistance 10 to one energy type (chosen when created: acid, cold, electricity, fire, or sonic); 1/day reflect a targeted spell (3rd level or lower) with that energy descriptor back upon its caster."
+page = 122
+
+[[equipment]]
+id = "Ring of Dragon Friendship"
+name = "Ring of Dragon Friendship"
+cost_gp = 16000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Moderate enchantment (CL 9th). Activation: Continuous and standard (command). Grants a +5 enhancement bonus on Diplomacy checks made to influence dragons; 1/day cast suggestion (Will DC 23 negates) targeting a dragon."
+page = 122
+
+[[equipment]]
+id = "Ring of Entropic Deflection"
+name = "Ring of Entropic Deflection"
+cost_gp = 8000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Faint abjuration (CL 3rd). Activation: Continuous. Whenever you end your turn at least 10 ft from where you began it, you gain an entropic shield effect (20% miss chance against ranged attacks) until the start of your next turn (50% miss chance if wearing another magic item that increases your speed)."
+page = 123
+
+[[equipment]]
+id = "Ring of Essentia"
+name = "Ring of Essentia"
+cost_gp = 6000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Faint transmutation (CL 5th). Activation: Standard (manipulation). Contains 1 point of essentia that you can invest into soulmelds, feats, or incarnum items (cannot be used to power temporary essentia loss; returns after 24 hours)."
+page = 123
+
+[[equipment]]
+id = "Ring of Floating"
+name = "Ring of Floating"
+cost_gp = 2000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Faint transmutation (CL 3rd). Activation: Continuous. Allows you to float effortlessly at the surface of any liquid; if submerged, you rise toward the surface at 30 ft per round."
+page = 123
+
+[[equipment]]
+id = "Ring of the Forcewall"
+name = "Ring of the Forcewall"
+cost_gp = 5100.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Moderate evocation (CL 9th, per 2007-04 Errata). Activation: Standard (command). Holds 3 charges per day (renewed at dawn); expend 1 charge to create a vertical 10-ft-square wall of force for 1 round (or until dismissed)."
+page = 123
+
+[[equipment]]
+id = "Ring of Four Winds"
+name = "Ring of Four Winds"
+cost_gp = 2000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Faint evocation (CL 5th). Activation: Immediate (command). 4/day either gain a +2 deflection bonus to AC against a single attack or gain the benefit of feather fall (self only)."
+page = 124
+
+[[equipment]]
+id = "Ring of Greater Counterspells"
+name = "Ring of Greater Counterspells"
+cost_gp = 16000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Moderate abjuration (CL 11th). Activation: Continuous and immediate (command). Stores one 1st-6th level spell to automatically counter it if cast upon you; 1/day as an immediate action attempt to counterspell any spell within 100 ft as greater dispel magic (+CL check, max +20)."
+page = 124
+
+[[equipment]]
+id = "Ring of the Icy Soul"
+name = "Ring of the Icy Soul"
+cost_gp = 18000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Strong transmutation (CL 13th). Activation: Continuous. Grants resistance to cold 20, but imposes vulnerability to fire (+50% fire damage taken) and suppresses any fire resistance or immunity you possess."
+page = 124
+
+[[equipment]]
+id = "Ring of Lightning Flashes"
+name = "Ring of Lightning Flashes"
+cost_gp = 11500.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Faint evocation (CL 5th). Activation: Standard (command). 3/day emit a 5-ft burst of electricity around you dealing 5d6 electricity damage (Reflex DC 13 half; creatures grappling or swallowing you receive no save)."
+page = 125
+
+[[equipment]]
+id = "Ring of Master Artifice"
+name = "Ring of Master Artifice"
+cost_gp = 25000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Moderate transmutation (CL 9th). Activation: Continuous (after 24 hours). Artificer only (requires Craft Check / Int check DC 22 on first donning). Grants one bonus 3rd-level infusion and one bonus 4th-level infusion per day."
+page = 125
+
+[[equipment]]
+id = "Ring of Master Artifice (Greater)"
+name = "Ring of Master Artifice (Greater)"
+cost_gp = 61000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Strong transmutation (CL 13th). Activation: Continuous (after 24 hours). Artificer only. Grants one bonus 5th-level infusion and one bonus 6th-level infusion per day."
+page = 125
+
+[[equipment]]
+id = "Ring of Master Artifice (Lesser)"
+name = "Ring of Master Artifice (Lesser)"
+cost_gp = 5000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Faint transmutation (CL 5th). Activation: Continuous (after 24 hours). Artificer only. Grants one bonus 1st-level infusion and one bonus 2nd-level infusion per day."
+page = 125
+
+[[equipment]]
+id = "Ring of Mystic Defiance"
+name = "Ring of Mystic Defiance"
+cost_gp = 7500.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Moderate abjuration (CL 7th). Activation: Swift (mental). Holds 3 charges per day (renewed at dawn); expend 1 charge to ignore up to 10 points of damage dealt by a spell or spell-like ability until the start of your next turn."
+page = 125
+
+[[equipment]]
+id = "Ring of Mystic Fire"
+name = "Ring of Mystic Fire"
+cost_gp = 7500.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Moderate evocation (CL 7th). Activation: Continuous and swift (command). +1 competence bonus to caster level for fire spells; holds 3 charges/day (spend 1/2/3 charges to add +2d6/+3d6/+4d6 fire damage to the next fire spell you cast this turn)."
+page = 125
+
+[[equipment]]
+id = "Ring of Mystic Healing"
+name = "Ring of Mystic Healing"
+cost_gp = 3500.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Faint conjuration (CL 5th). Activation: Continuous and swift (command). +1 competence bonus to caster level for conjuration (healing) spells; holds 3 charges/day (spend 1/2/3 charges to add +2d6/+3d6/+4d6 healing to the next conjuration [healing] spell you cast this turn)."
+page = 126
+
+[[equipment]]
+id = "Ring of Mystic Lightning"
+name = "Ring of Mystic Lightning"
+cost_gp = 7500.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Moderate evocation (CL 7th). Activation: Continuous and swift (command). +1 competence bonus to caster level for electricity spells; holds 3 charges/day (spend 1/2/3 charges to add +2d6/+3d6/+4d6 electricity damage to the next electricity spell you cast this turn)."
+page = 126
+
+[[equipment]]
+id = "Ring of Negative Protection"
+name = "Ring of Negative Protection"
+cost_gp = 36000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Strong necromancy (CL 15th). Activation: Continuous. Grants immunity to negative-dominant planar damage and immunity to negative levels from any source."
+page = 126
+
+[[equipment]]
+id = "Ring of Nine Lives"
+name = "Ring of Nine Lives"
+cost_gp = 45000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Strong conjuration (CL 13th). Activation: Continuous and immediate (command). Created with 9 non-renewing charges; when reduced to 0 or fewer hp, automatically expends 1 charge to heal 20 hp, or 1/day as an immediate action expend 1 charge to turn a failed saving throw into a success."
+page = 126
+
+[[equipment]]
+id = "Ring of Piercing Spells"
+name = "Ring of Piercing Spells"
+cost_gp = 2000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Faint evocation (CL 5th). Activation: Swift (mental). Holds 3 charges per day (renewed at dawn); expend 1 charge so the next melee touch spell you deliver against a flanked foe deals +2d6 damage."
+page = 126
+
+[[equipment]]
+id = "Ring of Positive Protection"
+name = "Ring of Positive Protection"
+cost_gp = 36000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Strong necromancy (CL 15th). Activation: Continuous. Protects you from blinding and explosion caused by positive-dominant planes (while also blocking positive energy healing effects such as cure spells)."
+page = 126
+
+[[equipment]]
+id = "Ring of Self-Sufficiency"
+name = "Ring of Self-Sufficiency"
+cost_gp = 10000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Autohypnosis", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium, p.126", reason = "Ring of Self-Sufficiency" } } }, source = { source = "Magic Item Compendium, p.126", reason = "Ring of Self-Sufficiency" } },
+]
+summary = "Aura: Moderate transmutation (CL 7th, per 2007-04 Errata). Activation: Continuous. Grants a +10 competence bonus on Autohypnosis checks."
+page = 126
+
+[[equipment]]
+id = "Ring of Silent Spells"
+name = "Ring of Silent Spells"
+cost_gp = 2000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Faint illusion (CL 5th). Activation: Swift (command). 1/day surrounds you with a 5-ft-radius silence sphere for 5 rounds while allowing you to cast up to three spells of 3rd level or lower inside it as if modified by Silent Spell without increasing spell level or casting time."
+page = 127
+
+[[equipment]]
+id = "Ring of Soulbound Protection"
+name = "Ring of Soulbound Protection"
+cost_gp = 10000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Faint abjuration (CL 5th). Activation: Continuous. Grants a +1 deflection bonus to AC, and can hold up to 2 points of invested essentia (+1 additional deflection bonus to AC per point invested, maximum +3)."
+page = 127
+
+[[equipment]]
+id = "Ring of Soulbound Protection (Greater)"
+name = "Ring of Soulbound Protection (Greater)"
+cost_gp = 26000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Moderate abjuration (CL 9th). Activation: Continuous. Grants a +1 deflection bonus to AC, and can hold up to 4 points of invested essentia (+1 additional deflection bonus to AC per point invested, maximum +5)."
+page = 127
+
+[[equipment]]
+id = "Ring of Spell-Battle"
+name = "Ring of Spell-Battle"
+cost_gp = 12000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Moderate abjuration (CL 9th). Activation: Continuous and immediate (mental). Automatically alerts you to any spellcasting within 60 ft (allowing an immediate Spellcraft check to identify it); 1/day as an immediate action counterspell (as dispel magic) or redirect a targeted spell within 60 ft."
+page = 127
+
+[[equipment]]
+id = "Ring of Thunderclaps"
+name = "Ring of Thunderclaps"
+cost_gp = 6000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Moderate evocation (CL 7th). Activation: Swift (command). 3/day deliver a melee touch attack dealing 1d8+5 electricity damage; 1/day cast shout (Fortitude DC 16 half)."
+page = 127
+
+[[equipment]]
+id = "Ring of Universal Energy Resistance (Minor)"
+name = "Ring of Universal Energy Resistance (Minor)"
+cost_gp = 60000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Strong abjuration (CL 15th). Activation: Continuous. Grants resistance 10 to acid, cold, electricity, fire, and sonic simultaneously."
+page = 128
+
+[[equipment]]
+id = "Ring of Universal Energy Resistance (Greater)"
+name = "Ring of Universal Energy Resistance (Greater)"
+cost_gp = 180000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Strong abjuration (CL 21st). Activation: Continuous. Grants resistance 30 to acid, cold, electricity, fire, and sonic simultaneously."
+page = 128
+
+[[equipment]]
+id = "Ring of Vanishing"
+name = "Ring of Vanishing"
+cost_gp = 30000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Strong illusion (CL 13th). Activation: Swift (command). 3/day gain greater invisibility and become undetectable by hearing, scent, blindsense, blindsight, and tremorsense for 2 rounds."
+page = 128
+
+[[equipment]]
+id = "Ring of Vengeance"
+name = "Ring of Vengeance"
+cost_gp = 4500.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Moderate evocation (CL 9th). Activation: Triggered. Good-aligned wearers only. 3/day when an attacker scores a critical hit against you in melee, the ring automatically deals 5d6 damage to that attacker."
+page = 128
+
+[[equipment]]
+id = "Ring of Water Breathing"
+name = "Ring of Water Breathing"
+cost_gp = 6000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring"]
+summary = "Aura: Faint transmutation (CL 5th). Activation: Continuous. Allows you to breathe water freely as the water breathing spell."
+page = 128
+
+[[equipment]]
+id = "Rings of Force Armor"
+name = "Rings of Force Armor"
+cost_gp = 30000.0
+weight_lb = 0.0
+slots = 2
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Ring", "Pair"]
+summary = "Aura: Moderate evocation (CL 7th). Activation: Continuous. Worn as a matched pair occupying both ring slots; grants a +5 armor bonus to AC that applies against incorporeal touch attacks with 0 armor check penalty and 0% arcane spell failure."
+page = 128
+
+# ==============================================================================
+# RODS (28 entries)
+# ==============================================================================
+
+[[equipment]]
+id = "Conduit Rod"
+name = "Conduit Rod"
+cost_gp = 6000.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Held"]
+summary = "Aura: Faint abjuration (CL 5th). Activation: Swift (command). 3/day choose one energy type (acid, cold, electricity, fire, or sonic); increase any existing energy resistance of that type possessed by you and adjacent creatures by 20 for 1 round."
+page = 155
+
+[[equipment]]
+id = "Harrow Rod"
+name = "Harrow Rod"
+cost_gp = 14000.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Held"]
+summary = "Aura: Moderate conjuration (CL 9th). Activation: Standard (command). 3/day emit a 30-ft cone of acid dealing 9d6 acid damage (Reflex DC 17 half)."
+page = 162
+
+[[equipment]]
+id = "Metamagic Rod (Chaining/Lesser)"
+name = "Metamagic Rod (Chaining/Lesser)"
+cost_gp = 14000.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Metamagic", "Held"]
+summary = "Aura: Strong (no school) (CL 17th). Activation: Passive (while held). 3/day apply the Chain Spell metamagic feat to any spell of up to 3rd level as you cast it without altering the spell slot or casting time."
+page = 165
+
+[[equipment]]
+id = "Metamagic Rod (Chaining/Normal)"
+name = "Metamagic Rod (Chaining/Normal)"
+cost_gp = 54000.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Metamagic", "Held"]
+summary = "Aura: Strong (no school) (CL 17th). Activation: Passive (while held). 3/day apply the Chain Spell metamagic feat to any spell of up to 6th level as you cast it without altering the spell slot or casting time."
+page = 165
+
+[[equipment]]
+id = "Metamagic Rod (Chaining/Greater)"
+name = "Metamagic Rod (Chaining/Greater)"
+cost_gp = 121500.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Metamagic", "Held"]
+summary = "Aura: Strong (no school) (CL 17th). Activation: Passive (while held). 3/day apply the Chain Spell metamagic feat to any spell of up to 9th level as you cast it without altering the spell slot or casting time."
+page = 165
+
+[[equipment]]
+id = "Metamagic Rod (Reach/Lesser)"
+name = "Metamagic Rod (Reach/Lesser)"
+cost_gp = 9000.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Metamagic", "Held"]
+summary = "Aura: Strong (no school) (CL 17th). Activation: Passive (while held). 3/day apply the Reach Spell metamagic feat to any spell of up to 3rd level as you cast it without altering the spell slot or casting time."
+page = 165
+
+[[equipment]]
+id = "Metamagic Rod (Reach/Normal)"
+name = "Metamagic Rod (Reach/Normal)"
+cost_gp = 32500.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Metamagic", "Held"]
+summary = "Aura: Strong (no school) (CL 17th). Activation: Passive (while held). 3/day apply the Reach Spell metamagic feat to any spell of up to 6th level as you cast it without altering the spell slot or casting time."
+page = 165
+
+[[equipment]]
+id = "Metamagic Rod (Reach/Greater)"
+name = "Metamagic Rod (Reach/Greater)"
+cost_gp = 73000.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Metamagic", "Held"]
+summary = "Aura: Strong (no school) (CL 17th). Activation: Passive (while held). 3/day apply the Reach Spell metamagic feat to any spell of up to 9th level as you cast it without altering the spell slot or casting time."
+page = 165
+
+[[equipment]]
+id = "Metamagic Rod (Sculpting/Lesser)"
+name = "Metamagic Rod (Sculpting/Lesser)"
+cost_gp = 3000.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Metamagic", "Held"]
+summary = "Aura: Strong (no school) (CL 17th). Activation: Passive (while held). 3/day apply the Sculpt Spell metamagic feat to any spell of up to 3rd level as you cast it without altering the spell slot or casting time."
+page = 165
+
+[[equipment]]
+id = "Metamagic Rod (Sculpting/Normal)"
+name = "Metamagic Rod (Sculpting/Normal)"
+cost_gp = 11000.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Metamagic", "Held"]
+summary = "Aura: Strong (no school) (CL 17th). Activation: Passive (while held). 3/day apply the Sculpt Spell metamagic feat to any spell of up to 6th level as you cast it without altering the spell slot or casting time."
+page = 165
+
+[[equipment]]
+id = "Metamagic Rod (Sculpting/Greater)"
+name = "Metamagic Rod (Sculpting/Greater)"
+cost_gp = 24500.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Metamagic", "Held"]
+summary = "Aura: Strong (no school) (CL 17th). Activation: Passive (while held). 3/day apply the Sculpt Spell metamagic feat to any spell of up to 9th level as you cast it without altering the spell slot or casting time."
+page = 165
+
+[[equipment]]
+id = "Metamagic Rod (Substitution/Lesser)"
+name = "Metamagic Rod (Substitution/Lesser)"
+cost_gp = 2700.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Metamagic", "Held"]
+summary = "Aura: Strong (no school) (CL 17th). Activation: Passive (while held). 3/day apply the Energy Substitution metamagic feat (chosen energy type at creation) to any spell of up to 3rd level as you cast it without altering the spell slot or casting time."
+page = 165
+
+[[equipment]]
+id = "Metamagic Rod (Substitution/Normal)"
+name = "Metamagic Rod (Substitution/Normal)"
+cost_gp = 10500.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Metamagic", "Held"]
+summary = "Aura: Strong (no school) (CL 17th). Activation: Passive (while held). 3/day apply the Energy Substitution metamagic feat (chosen energy type at creation) to any spell of up to 6th level as you cast it without altering the spell slot or casting time."
+page = 165
+
+[[equipment]]
+id = "Metamagic Rod (Substitution/Greater)"
+name = "Metamagic Rod (Substitution/Greater)"
+cost_gp = 24300.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Metamagic", "Held"]
+summary = "Aura: Strong (no school) (CL 17th). Activation: Passive (while held). 3/day apply the Energy Substitution metamagic feat (chosen energy type at creation) to any spell of up to 9th level as you cast it without altering the spell slot or casting time."
+page = 165
+
+[[equipment]]
+id = "Rod of Bodily Restoration"
+name = "Rod of Bodily Restoration"
+cost_gp = 3100.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Held"]
+summary = "Aura: Faint conjuration (CL 5th). Activation: Standard (command and manipulation). Holds 3 charges per day (renewed at dawn); touch a creature and spend 1 charge to heal 4 points of ability damage to Str, Dex, or Con, or 2 points of damage to each of those three scores."
+page = 173
+
+[[equipment]]
+id = "Rod of Escape"
+name = "Rod of Escape"
+cost_gp = 3500.0
+weight_lb = 2.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Held"]
+summary = "Aura: Faint transmutation (CL 5th). Activation: Standard (command). Grants 2/day jump, 2/day knock, and 1/day a 5-ft-radius sphere centered on the rod that repels water and provides fresh air for 10 minutes."
+page = 173
+
+[[equipment]]
+id = "Rod of Force"
+name = "Rod of Force"
+cost_gp = 60000.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Held"]
+summary = "Aura: Strong evocation (CL 13th). Activation: Swift or standard (command). 5/day activate one of three force effects: blade of force (creates a +1 brilliant energy longsword for 10 rounds), blast of force (deals force damage), or wall of force."
+page = 173
+
+[[equipment]]
+id = "Rod of Frost"
+name = "Rod of Frost"
+cost_gp = 1400.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Held"]
+summary = "Aura: Faint evocation (CL 5th). Activation: Standard (command). 3/day unleash a 30-ft line of cold dealing 2d6 cold damage (Reflex DC 14 half), extinguishing normal fires and freezing water up to 1 ft thick."
+page = 174
+
+[[equipment]]
+id = "Rod of Fumbling"
+name = "Rod of Fumbling"
+cost_gp = 2300.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Held"]
+summary = "Aura: Moderate enchantment (CL 9th). Activation: Swift (command). 2/day force one target within 30 ft to immediately drop all held items (Will DC 15 negates)."
+page = 174
+
+[[equipment]]
+id = "Rod of Grievous Wounds"
+name = "Rod of Grievous Wounds"
+cost_gp = 2000.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Held"]
+summary = "Aura: Faint necromancy (CL 5th). Activation: Standard (command). 5/day deals 1d8+5 points of damage to every adjacent creature that is currently below its full normal hit points."
+page = 174
+
+[[equipment]]
+id = "Rod of Reversal"
+name = "Rod of Reversal"
+cost_gp = 10000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Relic", "Rod", "Held"]
+summary = "Aura: Strong abjuration (CL 17th). Activation: Continuous and standard (command). Relic of Boccob (requires LN, NG, TN, NE, or CN alignment). Standard power: 3/day reflect up to 3 spell levels as spell turning. Relic power (worshiper of Boccob sacrificing an 8th-level divine spell slot, or True Believer feat + 15+ HD): reflect up to 9 spell levels and continuously gain the Improved Counterspell feat."
+page = 174
+
+[[equipment]]
+id = "Rod of Silence"
+name = "Rod of Silence"
+cost_gp = 4000.0
+weight_lb = 2.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Held"]
+summary = "Aura: Moderate evocation (CL 7th). Activation: Continuous and standard (command). Grants a +4 bonus on saving throws against sonic effects and sonic damage while held; 1/day cast silence (centered on you) or shout."
+page = 175
+
+[[equipment]]
+id = "Rod of Sliding"
+name = "Rod of Sliding"
+cost_gp = 1400.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Held"]
+summary = "Aura: Faint conjuration (CL 5th). Activation: Standard (command). 3/day instantaneously slide a target creature within 30 ft by 5 ft into an adjacent unoccupied space (unwilling target: Will DC 13 negates)."
+page = 175
+
+[[equipment]]
+id = "Rod of Sure Striking"
+name = "Rod of Sure Striking"
+cost_gp = 4000.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Held"]
+summary = "Aura: Faint divination (CL 5th). Activation: Standard (command). 3/day grant all allies adjacent to you a +5 insight bonus on their next attack roll."
+page = 175
+
+[[equipment]]
+id = "Rod of Transposition"
+name = "Rod of Transposition"
+cost_gp = 6000.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Held"]
+summary = "Aura: Faint conjuration (CL 5th). Activation: Standard (command). 3/day swap physical positions with another creature within 30 ft (unwilling target: Will DC 13 negates)."
+page = 175
+
+[[equipment]]
+id = "Rod of Undead Mastery"
+name = "Rod of Undead Mastery"
+cost_gp = 10000.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Held"]
+summary = "Aura: Moderate necromancy (CL 9th). Activation: Passive (while held). Doubles the total Hit Dice of undead you can control through animate dead, rebuke undead, or similar abilities."
+page = 175
+
+[[equipment]]
+id = "Rod of Viscid Globs"
+name = "Rod of Viscid Globs"
+cost_gp = 2000.0
+weight_lb = 2.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Held"]
+summary = "Aura: Faint conjuration (CL 5th). Activation: Standard (command). 3/day fire a sticky glob up to 100 ft as a ranged touch attack that functions like a tanglefoot bag."
+page = 176
+
+[[equipment]]
+id = "Spider Rod"
+name = "Spider Rod"
+cost_gp = 15000.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Held"]
+summary = "Aura: Moderate conjuration (CL 9th). Activation: Standard (command). 3/day fire a silk strand up to 100 ft (ranged touch, entangles for 1 minute, Reflex DC 20 negates) and 3/day deliver a poison touch (melee touch, contact poison dealing Con damage)."
+page = 186
+
+# ==============================================================================
+# RUNESTAVES (34 entries)
+# ==============================================================================
+
+[[equipment]]
+id = "Runestaff of Abjuration"
+name = "Runestaff of Abjuration"
+cost_gp = 25000.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Moderate abjuration (CL 11th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast repulsion (6th, 3/day), dismissal (5th, 3/day), lesser globe of invulnerability (4th, 3/day), dispel magic (3rd, 3/day), resist energy (2nd, 3/day), and shield (1st, 3/day). Price updated per 2007-04 Errata."
+page = 176
+
+[[equipment]]
+id = "Runestaff of the Architect"
+name = "Runestaff of the Architect"
+cost_gp = 24800.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Moderate transmutation (CL 11th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast move earth (6th, 3/day), wall of stone (5th, 3/day), stone shape (4th, 3/day), and wood shape (2nd, 3/day). Price updated per 2007-04 Errata."
+page = 176
+
+[[equipment]]
+id = "Runestaff of the Artisan"
+name = "Runestaff of the Artisan"
+cost_gp = 18400.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Moderate conjuration (CL 9th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast fabricate (5th, 3/day), major creation (5th, 3/day), minor creation (4th, 3/day), and mending (0th, 3/day). Price updated per 2007-04 Errata."
+page = 176
+
+[[equipment]]
+id = "Runestaff of the Assassin"
+name = "Runestaff of the Assassin"
+cost_gp = 10600.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Moderate illusion (CL 7th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast greater invisibility (4th, 2/day), poison (4th Drd/3rd Asn, 2/day), obscuring mist (1st, 2/day), and pass without trace (1st, 2/day). Price updated per 2007-04 Errata."
+page = 177
+
+[[equipment]]
+id = "Runestaff of Cacophony"
+name = "Runestaff of Cacophony"
+cost_gp = 24000.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Strong evocation (CL 15th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast greater shout (8th, 1/day), sympathetic vibration (6th Brd, 3/day), shout (4th, 3/day), and sound burst (2nd, 3/day). Price updated per 2007-04 Errata."
+page = 177
+
+[[equipment]]
+id = "Runestaff of Charming"
+name = "Runestaff of Charming"
+cost_gp = 6600.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Moderate enchantment (CL 7th). Activation: As spell used (arcane slot attunement; Standard [mental] per Errata). Allows an attuned arcane caster to expend arcane slots to cast charm monster (4th, 3/day) and charm person (1st, 3/day). Price updated per 2007-04 Errata."
+page = 177
+
+[[equipment]]
+id = "Runestaff of Conjuration"
+name = "Runestaff of Conjuration"
+cost_gp = 25400.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Moderate conjuration (CL 11th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast summon monster VI (6th, 2/day), cloudkill (5th, 2/day), minor creation (4th, 2/day), stinking cloud (3rd, 2/day), summon swarm (2nd, 2/day), and unseen servant (1st, 2/day). Price updated per 2007-04 Errata."
+page = 177
+
+[[equipment]]
+id = "Runestaff of Destruction"
+name = "Runestaff of Destruction"
+cost_gp = 27000.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Strong evocation (CL 15th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast earthquake (8th, 1/day), disintegrate (6th, 1/day), and shatter (2nd, 1/day)."
+page = 177
+
+[[equipment]]
+id = "Runestaff of Divination"
+name = "Runestaff of Divination"
+cost_gp = 23600.0
+weight_lb = 2.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Moderate divination (CL 11th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast true seeing (6th, 2/day), prying eyes (5th, 2/day), locate creature (4th, 2/day), tongues (3rd, 2/day), locate object (2nd, 2/day), and detect secret doors (1st, 2/day). Price updated per 2007-04 Errata."
+page = 177
+
+[[equipment]]
+id = "Runestaff of Earth and Stone"
+name = "Runestaff of Earth and Stone"
+cost_gp = 19400.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Moderate transmutation (CL 11th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast move earth (6th, 3/day) and passwall (5th, 3/day). Price updated per 2007-04 Errata."
+page = 178
+
+[[equipment]]
+id = "Runestaff of Enchantment"
+name = "Runestaff of Enchantment"
+cost_gp = 17800.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Moderate enchantment (CL 11th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast mass suggestion (6th, 3/day), mind fog (5th, 3/day), crushing despair (4th, 3/day), suggestion (3rd, 3/day), Tasha's hideous laughter (2nd, 3/day), and sleep (1st, 3/day). Price updated per 2007-04 Errata."
+page = 178
+
+[[equipment]]
+id = "Runestaff of Entrapment"
+name = "Runestaff of Entrapment"
+cost_gp = 9600.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Moderate evocation (CL 7th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast Otiluke's resilient sphere (4th, 3/day) and dimensional anchor (4th, 3/day). Price updated per 2007-04 Errata."
+page = 178
+
+[[equipment]]
+id = "Runestaff of Ethereal Action"
+name = "Runestaff of Ethereal Action"
+cost_gp = 29700.0
+weight_lb = 4.0
+damage = "1d6/1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+base_item = "Quarterstaff"
+proficiency = "WEAPON|Quarterstaff"
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held", "Weapon", "Melee", "Simple", "Bludgeoning", "Quarterstaff"]
+summary = "Aura: Strong transmutation (CL 13th). Activation: As spell used (arcane slot attunement). Also functions as a +1 ghost touch quarterstaff. Allows an attuned arcane caster to expend arcane slots to cast ethereal jaunt (7th, 3/day) and blink (3rd, 3/day). Price updated per 2007-04 Errata."
+page = 178
+
+[[equipment]]
+id = "Runestaff of Evocation"
+name = "Runestaff of Evocation"
+cost_gp = 25400.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Moderate evocation (CL 11th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast chain lightning (6th, 3/day), wall of force (5th, 3/day), ice storm (4th, 3/day), fireball (3rd, 3/day), shatter (2nd, 3/day), and magic missile (1st, 3/day). Price updated per 2007-04 Errata."
+page = 178
+
+[[equipment]]
+id = "Runestaff of Eyes"
+name = "Runestaff of Eyes"
+cost_gp = 9000.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Moderate divination (CL 7th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast arcane eye (4th, 3/day), arcane sight (3rd, 3/day; 2007-04 Errata replaces remove blindness/deafness), and see invisibility (2nd, 3/day). Price updated per 2007-04 Errata."
+page = 178
+
+[[equipment]]
+id = "Runestaff of Fiendish Darkness"
+name = "Runestaff of Fiendish Darkness"
+cost_gp = 37400.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Strong conjuration (CL 17th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast summon monster IX (9th, 3/day; nightmare only), animate dead (4th, 3/day), dispel magic (3rd, 3/day), and darkness (2nd, 3/day). Bestows 1 negative level on any good-aligned creature holding or carrying it (cannot be overcome while held). Price updated per 2007-04 Errata."
+page = 178
+
+[[equipment]]
+id = "Runestaff of Fire"
+name = "Runestaff of Fire"
+cost_gp = 8400.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Moderate evocation (CL 7th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast wall of fire (4th, 3/day), fireball (3rd, 3/day), and burning hands (1st, 3/day)."
+page = 180
+
+[[equipment]]
+id = "Runestaff of Forced Happiness"
+name = "Runestaff of Forced Happiness"
+cost_gp = 17800.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Strong enchantment (CL 15th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast Otto's irresistible dance (6th Brd/8th Sor/Wiz, 2/day), celebration (4th Brd, 2/day), and Tasha's hideous laughter (1st Brd/2nd Sor/Wiz, 2/day). Price updated per 2007-04 Errata."
+page = 180
+
+[[equipment]]
+id = "Runestaff of Frost"
+name = "Runestaff of Frost"
+cost_gp = 16400.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Moderate evocation (CL 9th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast cone of cold (5th, 3/day), ice storm (4th, 3/day), and wall of ice (4th, 3/day). Price updated per 2007-04 Errata."
+page = 180
+
+[[equipment]]
+id = "Runestaff of Illumination"
+name = "Runestaff of Illumination"
+cost_gp = 27800.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Strong evocation (CL 15th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast sunburst (8th, 3/day), daylight (3rd, 3/day), dancing lights (0th, 3/day), and flare (0th, 3/day). Price updated per 2007-04 Errata."
+page = 180
+
+[[equipment]]
+id = "Runestaff of Illusion"
+name = "Runestaff of Illusion"
+cost_gp = 24400.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Strong illusion (CL 13th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast mislead (6th), persistent image (5th), rainbow pattern (4th), major image (3rd), mirror image (2nd), and disguise self (1st). Price updated to 24,400 gp per 2007-04 Errata."
+page = 180
+
+[[equipment]]
+id = "Runestaff of Insanity"
+name = "Runestaff of Insanity"
+cost_gp = 46000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Strong enchantment (CL 17th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast weird (9th, 2/day), insanity (7th, 2/day), confusion (4th, 2/day), and lesser confusion (1st Brd, 2/day)."
+page = 180
+
+[[equipment]]
+id = "Runestaff of Necromancy"
+name = "Runestaff of Necromancy"
+cost_gp = 25400.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Moderate necromancy (CL 11th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast circle of death (6th, 3/day), waves of fatigue (5th, 3/day), enervation (4th, 3/day), halt undead (3rd, 3/day), ghoul touch (2nd, 3/day), and cause fear (1st, 3/day). Price updated per 2007-04 Errata."
+page = 180
+
+[[equipment]]
+id = "Runestaff of Night"
+name = "Runestaff of Night"
+cost_gp = 14000.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Strong conjuration (CL 13th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast summon monster VII (7th, 1/day; fiendish umber hulk only), darkness (2nd, 3/day; counters/dispels any light spell regardless of level), darkvision (2nd, 3/day), and low-light vision (1st, 3/day)."
+page = 181
+
+[[equipment]]
+id = "Runestaff of Opening"
+name = "Runestaff of Opening"
+cost_gp = 11200.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Moderate transmutation (CL 9th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast passwall (5th, 3/day), knock (2nd, 3/day), shatter (2nd, 3/day), and open/close (0th, 3/day). Price updated per 2007-04 Errata."
+page = 181
+
+[[equipment]]
+id = "Runestaff of Passage"
+name = "Runestaff of Passage"
+cost_gp = 60200.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Strong conjuration (CL 17th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast astral projection (9th, 3/day), greater teleport (7th, 3/day), phase door (7th, 3/day), passwall (5th, 3/day), and dimension door (4th, 3/day). Price updated per 2007-04 Errata."
+page = 181
+
+[[equipment]]
+id = "Runestaff of Power"
+name = "Runestaff of Power"
+cost_gp = 59000.0
+weight_lb = 4.0
+damage = "1d6/1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+base_item = "Quarterstaff"
+proficiency = "WEAPON|Quarterstaff"
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held", "Weapon", "Melee", "Simple", "Bludgeoning", "Quarterstaff"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Luck", source = { source = "Magic Item Compendium, p.181", reason = "Runestaff of Power" } } }, source = { source = "Magic Item Compendium, p.181", reason = "Runestaff of Power" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Reflex", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Luck", source = { source = "Magic Item Compendium, p.181", reason = "Runestaff of Power" } } }, source = { source = "Magic Item Compendium, p.181", reason = "Runestaff of Power" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Luck", source = { source = "Magic Item Compendium, p.181", reason = "Runestaff of Power" } } }, source = { source = "Magic Item Compendium, p.181", reason = "Runestaff of Power" } },
+]
+summary = "Aura: Strong varied (CL 18th). Activation: As spell used, continuous (while held), and swift (expend slot). Functions as a +2 quarterstaff, grants a +2 luck bonus to AC and on all saving throws while held, and allows spending a 1st+ arcane slot as a swift action to smite (double damage on melee hit, triple on critical). Casts globe of invulnerability (6th), cone of cold (5th), hold monster (5th), wall of force (5th, 5-ft hemisphere), fireball (3rd), lightning bolt (3rd), continual flame (2nd), levitate (2nd), magic missile (1st), and ray of enfeeblement (1st) 1/day each. Price updated to 59,000 gp per 2007-04 Errata."
+page = 181
+
+[[equipment]]
+id = "Runestaff of Size Alteration"
+name = "Runestaff of Size Alteration"
+cost_gp = 11800.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Moderate transmutation (CL 7th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast mass enlarge person (4th, 3/day), mass reduce person (4th, 3/day), shrink item (3rd, 3/day), enlarge person (1st, 3/day), and reduce person (1st, 3/day). Price updated per 2007-04 Errata."
+page = 181
+
+[[equipment]]
+id = "Runestaff of Time"
+name = "Runestaff of Time"
+cost_gp = 47200.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Strong transmutation (CL 17th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast time stop (9th), temporal stasis (8th), haste (3rd), and expeditious retreat (1st). Price updated to 47,200 gp per 2007-04 Errata."
+page = 182
+
+[[equipment]]
+id = "Runestaff of Transmutation"
+name = "Runestaff of Transmutation"
+cost_gp = 27200.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Moderate transmutation (CL 11th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast disintegrate (6th, 2/day), baleful polymorph (5th, 2/day), stone shape (4th, 2/day), blink (3rd, 2/day), alter self (2nd, 2/day), and expeditious retreat (1st, 2/day). Price updated per 2007-04 Errata."
+page = 182
+
+[[equipment]]
+id = "Runestaff of Transportation"
+name = "Runestaff of Transportation"
+cost_gp = 15000.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Moderate conjuration (CL 9th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast teleport (5th, 3/day), dimension door (4th, 3/day), and blink (3rd, 3/day). Price updated per 2007-04 Errata."
+page = 182
+
+[[equipment]]
+id = "Runestaff of the Undead Slayer"
+name = "Runestaff of the Undead Slayer"
+cost_gp = 26800.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Moderate necromancy (CL 11th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast undeath to death (6th, 3/day), incorporeal nova (5th, 3/day; Errata), forceward (4th, 3/day; Errata), halt undead (3rd, 3/day; Errata), and detect undead (1st, 3/day). Price and spell list updated per 2007-04 Errata."
+page = 182
+
+[[equipment]]
+id = "Runestaff of the Undying"
+name = "Runestaff of the Undying"
+cost_gp = 16000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Moderate necromancy (CL 11th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast create undead (6th, 2/day) and animate dead (4th, 2/day)."
+page = 182
+
+[[equipment]]
+id = "Runestaff of Vision"
+name = "Runestaff of Vision"
+cost_gp = 16000.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Runestaff", "Held"]
+summary = "Aura: Moderate divination (CL 11th). Activation: As spell used (arcane slot attunement). Allows an attuned arcane caster to expend arcane slots to cast true seeing (6th, 3/day), darkvision (2nd, 3/day), and see invisibility (2nd, 3/day)."
+page = 182
+
+# ==============================================================================
+# MAGIC ITEM SETS (56 entries across 14 sets)
+# ==============================================================================
+
+[[equipment]]
+id = "Breastplate of Terror"
+name = "Breastplate of Terror"
+cost_gp = 13200.0
+weight_lb = 30.0
+armor_bonus = 6
+max_dex_bonus = 3
+armor_check_penalty = -3
+arcane_failure_percent = 25
+base_item = "Breastplate"
+material = "Adamantine"
+slot = "body"
+type_tags = ["Magic", "Armor", "Medium", "Body", "Adamantine", "ItemSet", "Set:Armor of the Watching Master"]
+summary = "+1 adamantine breastplate (armor bonus +6, max Dex +3, ACP -3, ASF 25%). Grants continuous DR 2/- that stacks with any damage reduction you already possess. 1/day immediate action when damaged in melee: attacker is frightened for 1 round (Will DC 14 negates). Set (Armor of the Watching Master): 2 pcs = +2 bonus on initiative checks; 4 pcs = +5 competence bonus on Spot checks, and 1/day command ('Cabiri', standard) see invisibility (CL 3rd) for 3 minutes."
+page = 192
+
+[[equipment]]
+id = "Gauntlets of Destruction"
+name = "Gauntlets of Destruction"
+cost_gp = 6610.0
+weight_lb = 0.0
+slot = "hands"
+type_tags = ["Magic", "Wondrous", "Hands", "Glove", "ItemSet", "Set:Armor of the Watching Master"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "Magic Item Compendium, p.192", reason = "Gauntlets of Destruction" } } }, source = { source = "Magic Item Compendium, p.192", reason = "Gauntlets of Destruction" } },
+]
+summary = "Continuous +2 enhancement bonus to Strength. 3/day swift action: your next melee attack overcomes damage reduction as an adamantine weapon. Set (Armor of the Watching Master): 2 pcs = +2 bonus on initiative checks; 4 pcs = +5 competence bonus on Spot checks, and 1/day command ('Cabiri', standard) see invisibility (CL 3rd) for 3 minutes."
+page = 192
+
+[[equipment]]
+id = "Helm of Wounding Sight"
+name = "Helm of Wounding Sight"
+cost_gp = 6500.0
+weight_lb = 1.0
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Head", "Headgear", "ItemSet", "Set:Armor of the Watching Master"]
+summary = "Cast light at will. 3/day standard action: emit a 30-ft cone of blinding fire dealing 5d6 fire damage and blinding targets for 1 round (Reflex DC 15 half/negates blindness). Set (Armor of the Watching Master): 2 pcs = +2 bonus on initiative checks; 4 pcs = +5 competence bonus on Spot checks, and 1/day command ('Cabiri', standard) see invisibility (CL 3rd) for 3 minutes."
+page = 192
+
+[[equipment]]
+id = "Mask of Mastery"
+name = "Mask of Mastery"
+cost_gp = 3500.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Face", "Facewear", "ItemSet", "Set:Armor of the Watching Master"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium, p.192", reason = "Mask of Mastery" } } }, source = { source = "Magic Item Compendium, p.192", reason = "Mask of Mastery" } },
+]
+summary = "Continuous +5 competence bonus on Intimidate checks. 1/day cast command (Will DC 11 negates). Set (Armor of the Watching Master): 2 pcs = +2 bonus on initiative checks; 4 pcs = +5 competence bonus on Spot checks, and 1/day command ('Cabiri', standard) see invisibility (CL 3rd) for 3 minutes."
+page = 192
+
+[[equipment]]
+id = "Bracers of Aerial Combat"
+name = "Bracers of Aerial Combat"
+cost_gp = 5000.0
+weight_lb = 1.0
+slot = "arms"
+type_tags = ["Magic", "Wondrous", "Arms", "Bracer", "ItemSet", "Set:Array of the Manticore"]
+summary = "Continuous +1 competence bonus on attack rolls whenever you or your target is airborne. Set (Array of the Manticore): 2 pcs = feather fall at will; 5 pcs = 2/day Summon Manticore (SLA, summons 1 manticore as summon nature's ally V, close range)."
+page = 194
+
+[[equipment]]
+id = "Gloves of Endless Javelins"
+name = "Gloves of Endless Javelins"
+cost_gp = 7000.0
+weight_lb = 0.0
+slot = "hands"
+type_tags = ["Magic", "Wondrous", "Hands", "Glove", "ItemSet", "Set:Array of the Manticore"]
+summary = "Free (command) action: create a temporary +1 force javelin (1d6+1 force damage, x2 crit, 30 ft range) that lasts for 1 attack or until the end of your turn. Set (Array of the Manticore): 2 pcs = feather fall at will; 5 pcs = 2/day Summon Manticore (SLA, summons 1 manticore as summon nature's ally V, close range)."
+page = 194
+
+[[equipment]]
+id = "Medallion of Aerial Defense"
+name = "Medallion of Aerial Defense"
+cost_gp = 8000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet", "ItemSet", "Set:Array of the Manticore"]
+summary = "Continuous DR 10/magic against ranged attacks whenever you or the attacker is airborne. Set (Array of the Manticore): 2 pcs = feather fall at will; 5 pcs = 2/day Summon Manticore (SLA, summons 1 manticore as summon nature's ally V, close range)."
+page = 194
+
+[[equipment]]
+id = "Helm of the Hunter"
+name = "Helm of the Hunter"
+cost_gp = 9000.0
+weight_lb = 1.0
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Head", "Headgear", "ItemSet", "Set:Array of the Manticore"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium, p.194", reason = "Helm of the Hunter" } } }, source = { source = "Magic Item Compendium, p.194", reason = "Helm of the Hunter" } },
+]
+summary = "Continuous +5 competence bonus on Spot checks and grants the benefit of the Far Shot feat. 1/day standard action: gain low-light vision and darkvision 60 ft for 4 hours. Set (Array of the Manticore): 2 pcs = feather fall at will; 5 pcs = 2/day Summon Manticore (SLA, summons 1 manticore as summon nature's ally V, close range)."
+page = 194
+
+[[equipment]]
+id = "Winged Vest"
+name = "Winged Vest"
+cost_gp = 12000.0
+weight_lb = 2.0
+slot = "body"
+type_tags = ["Magic", "Wondrous", "Torso", "Shirt", "ItemSet", "Set:Array of the Manticore"]
+summary = "5/day swift (command) action: gain a fly speed of 60 ft (good maneuverability) for 5 rounds. Set (Array of the Manticore): 2 pcs = feather fall at will; 5 pcs = 2/day Summon Manticore (SLA, summons 1 manticore as summon nature's ally V, close range)."
+page = 195
+
+[[equipment]]
+id = "Armband of Confrontation"
+name = "Armband of Confrontation"
+cost_gp = 1400.0
+weight_lb = 0.0
+slot = "arms"
+type_tags = ["Magic", "Wondrous", "Arms", "Bracer", "ItemSet", "Set:Five Virtues"]
+summary = "Continuous: your knight's fighting challenge lasts 3 extra rounds (Item Level 5th per 2007-04 Errata). Set (Five Virtues): 2 pcs = +1 morale bonus on Will saves; 5 pcs = adjacent allies gain +1 bonus to AC (and activating Shield of Vigor bathes the set in silvery light)."
+page = 195
+
+[[equipment]]
+id = "Standard of Valor"
+name = "Standard of Valor"
+cost_gp = 1400.0
+weight_lb = 4.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Shoulders", "Cape", "ItemSet", "Set:Five Virtues"]
+summary = "1/day immediate (command) action (plus extra uses by expending knight's challenge or marshal grant move action): grant an ally within 60 ft an extra saving throw against a fear effect. Set (Five Virtues): 2 pcs = +1 morale bonus on Will saves; 5 pcs = adjacent allies gain +1 bonus to AC (and activating Shield of Vigor bathes the set in silvery light)."
+page = 196
+
+[[equipment]]
+id = "Medal of Steadfast Honor"
+name = "Medal of Steadfast Honor"
+cost_gp = 1500.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet", "ItemSet", "Set:Five Virtues"]
+summary = "Free action (expend a use of knight's challenge) when knocked prone: immediately stand up without provoking attacks of opportunity. Set (Five Virtues): 2 pcs = +1 morale bonus on Will saves; 5 pcs = adjacent allies gain +1 bonus to AC (and activating Shield of Vigor bathes the set in silvery light)."
+page = 196
+
+[[equipment]]
+id = "Crystal of Alacrity"
+name = "Crystal of Alacrity"
+cost_gp = 3500.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "ItemSet", "Set:Five Virtues"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "MOVEADD.walk", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Enhancement", source = { source = "Magic Item Compendium, p.196", reason = "Crystal of Alacrity" } } }, source = { source = "Magic Item Compendium, p.196", reason = "Crystal of Alacrity" } },
+]
+summary = "Armor augment crystal (attaches to any armor; 2007-04 Errata layout fix): grants a continuous +5 ft enhancement bonus to land speed. Set (Five Virtues): 2 pcs = +1 morale bonus on Will saves; 5 pcs = adjacent allies gain +1 bonus to AC (and activating Shield of Vigor bathes the set in silvery light)."
+page = 196
+
+[[equipment]]
+id = "Shield of Vigor"
+name = "Shield of Vigor"
+cost_gp = 6170.0
+weight_lb = 15.0
+armor_bonus = 3
+armor_check_penalty = -1
+arcane_failure_percent = 15
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+base_item = "Heavy Steel Shield"
+proficiency = "SHIELD|Shield (Heavy)"
+slot = "shield"
+type_tags = ["Magic", "Shield", "Held", "ItemSet", "Set:Five Virtues"]
+summary = "+1 heavy steel shield (armor bonus +3, ACP -1, ASF 15%). Expend a use of knight's challenge to gain fast healing 5 for 3 rounds. Set (Five Virtues): 2 pcs = +1 morale bonus on Will saves; 5 pcs = adjacent allies gain +1 bonus to AC (and activating Shield of Vigor bathes the set in silvery light)."
+page = 196
+
+[[equipment]]
+id = "Bracers of Blinding Strike"
+name = "Bracers of Blinding Strike"
+cost_gp = 5000.0
+weight_lb = 1.0
+slot = "arms"
+type_tags = ["Magic", "Wondrous", "Arms", "Bracer", "ItemSet", "Set:Fleet Warrior's Array"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.INITIATIVE", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium, p.197", reason = "Bracers of Blinding Strike" } } }, source = { source = "Magic Item Compendium, p.197", reason = "Bracers of Blinding Strike" } },
+]
+summary = "Continuous +2 competence bonus on initiative checks. 3/day swift action: gain 1 extra attack at your highest base attack bonus when making a full attack (does not stack with haste). Set (Fleet Warrior's Array): 2 pcs = +2 bonus to AC against attacks of opportunity; 3 pcs = 1/day dimension door."
+page = 197
+
+[[equipment]]
+id = "Sandals of the Light Step"
+name = "Sandals of the Light Step"
+cost_gp = 9000.0
+weight_lb = 1.0
+slot = "feet"
+type_tags = ["Magic", "Wondrous", "Feet", "Boot", "ItemSet", "Set:Fleet Warrior's Array"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "MOVEADD.walk", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Enhancement", source = { source = "Magic Item Compendium, p.197", reason = "Sandals of the Light Step" } } }, source = { source = "Magic Item Compendium, p.197", reason = "Sandals of the Light Step" } },
+]
+summary = "Continuous +10 ft enhancement bonus to land speed, continuous pass without trace, and ignore difficult terrain. 1/day cast water walk (60 minutes). Set (Fleet Warrior's Array): 2 pcs = +2 bonus to AC against attacks of opportunity; 3 pcs = 1/day dimension door."
+page = 197
+
+[[equipment]]
+id = "Vest of Free Movement"
+name = "Vest of Free Movement"
+cost_gp = 12000.0
+weight_lb = 0.0
+slot = "body"
+type_tags = ["Magic", "Wondrous", "Torso", "Shirt", "ItemSet", "Set:Fleet Warrior's Array"]
+summary = "3/day swift action: gain the benefit of freedom of movement for 3 rounds. Set (Fleet Warrior's Array): 2 pcs = +2 bonus to AC against attacks of opportunity; 3 pcs = 1/day dimension door."
+page = 198
+
+[[equipment]]
+id = "Mask of the Tiger"
+name = "Mask of the Tiger"
+cost_gp = 4000.0
+weight_lb = 1.0
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Face", "Facewear", "ItemSet", "Set:Garb of the Hunting Cat"]
+summary = "Continuous low-light vision and grants the Track feat (or a +5 competence bonus on Survival checks if you already possess Track). Set (Garb of the Hunting Cat): 2 pcs = rend with claw gloves (hitting with both claws deals automatic extra claw + 1.5x Str damage); 3 pcs = 1/day invisibility."
+page = 199
+
+[[equipment]]
+id = "Claw Gloves"
+name = "Claw Gloves"
+cost_gp = 5604.0
+weight_lb = 1.0
+damage = "1d4"
+crit_mult = "x3"
+crit_range = 1
+wield = "Light"
+base_item = "Dagger (Punching)"
+proficiency = "WEAPON|Dagger (Punching)"
+slot = "hands"
+type_tags = ["Magic", "Wondrous", "Hands", "Glove", "Weapon", "Melee", "Simple", "Piercing", "ItemSet", "Set:Garb of the Hunting Cat"]
+summary = "Function as a pair of +1 punching daggers while leaving your hands free; when charging or using Spring Attack, make an extra off-hand claw attack at your full base attack bonus. Set (Garb of the Hunting Cat): 2 pcs = rend with claw gloves (hitting with both claws deals automatic extra claw + 1.5x Str damage); 3 pcs = 1/day invisibility."
+page = 199
+
+[[equipment]]
+id = "Mantle of the Predator"
+name = "Mantle of the Predator"
+cost_gp = 8000.0
+weight_lb = 2.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Shoulders", "Cape", "ItemSet", "Set:Garb of the Hunting Cat"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium, p.199", reason = "Mantle of the Predator" } } }, source = { source = "Magic Item Compendium, p.199", reason = "Mantle of the Predator" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium, p.199", reason = "Mantle of the Predator" } } }, source = { source = "Magic Item Compendium, p.199", reason = "Mantle of the Predator" } },
+]
+summary = "Continuous +5 competence bonus on Hide and Move Silently checks; melee attacks deal +1d6 damage against foes denied their Dexterity bonus to AC. Set (Garb of the Hunting Cat): 2 pcs = rend with claw gloves (hitting with both claws deals automatic extra claw + 1.5x Str damage); 3 pcs = 1/day invisibility."
+page = 199
+
+[[equipment]]
+id = "Cobra Straps"
+name = "Cobra Straps"
+cost_gp = 1400.0
+weight_lb = 0.0
+slot = "feet"
+type_tags = ["Magic", "Wondrous", "Feet", "Boot", "ItemSet", "Set:Gharyn's Monastic Array"]
+summary = "1/day immediately after making an unarmed attack on a charge, take a 5-ft step without provoking attacks of opportunity. Set (Gharyn's Monastic Array): 2 pcs = +1 bonus to Stunning Fist save DC; 3 pcs = on a critical hit with scorpion kama, spend a daily use of Stunning Fist as a free action to turn it into a stunning attack."
+page = 200
+
+[[equipment]]
+id = "Panther Mask"
+name = "Panther Mask"
+cost_gp = 2700.0
+weight_lb = 0.0
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Face", "Facewear", "ItemSet", "Set:Gharyn's Monastic Array"]
+summary = "Continuous benefit of the Run feat, plus a +5 ft enhancement bonus to land speed while wearing light or no armor. Set (Gharyn's Monastic Array): 2 pcs = +1 bonus to Stunning Fist save DC; 3 pcs = on a critical hit with scorpion kama, spend a daily use of Stunning Fist as a free action to turn it into a stunning attack."
+page = 201
+
+[[equipment]]
+id = "Scorpion Kama"
+name = "Scorpion Kama"
+cost_gp = 6302.0
+weight_lb = 2.0
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+base_item = "Kama"
+proficiency = "WEAPON|Kama"
+slot = "weapon"
+type_tags = ["Magic", "Weapon", "Melee", "Exotic", "Monk", "Slashing", "Held", "ItemSet", "Set:Gharyn's Monastic Array"]
+summary = "+1 kama that deals your unarmed strike damage instead of normal kama damage if higher. Set (Gharyn's Monastic Array): 2 pcs = +1 bonus to Stunning Fist save DC; 3 pcs = on a critical hit with scorpion kama, spend a daily use of Stunning Fist as a free action to turn it into a stunning attack."
+page = 201
+
+[[equipment]]
+id = "Bands of Blood Rage"
+name = "Bands of Blood Rage"
+cost_gp = 2600.0
+weight_lb = 2.0
+slot = "arms"
+type_tags = ["Magic", "Wondrous", "Arms", "Bracer", "ItemSet", "Set:Instruments of the Blood Gift"]
+summary = "3/day swift action: take 5 points of damage to grant yourself and allies within 30 ft a +5 morale bonus on melee damage rolls for 1 round. Set (Instruments of the Blood Gift): 2 pcs = automatically stabilize when reduced to -1 to -9 hp; 3 pcs = 3/day expend a sorcerer spell slot to heal hit point damage."
+page = 202
+
+[[equipment]]
+id = "Barbs of Retribution"
+name = "Barbs of Retribution"
+cost_gp = 4500.0
+weight_lb = 1.0
+slot = "hands"
+type_tags = ["Magic", "Wondrous", "Hands", "Glove", "ItemSet", "Set:Instruments of the Blood Gift"]
+summary = "Deals 1 point of unhealable damage when donned (heals once removed). 1/day immediate (mental): sacrifice a 2nd-level or higher sorcerer spell slot (or 5-25 hp if dragonblood subtype) to force an enemy within 30 ft that succeeded on a save against your spell to reroll with a penalty equal to half the sacrificed spell level (or -1 per 5 hp). Set (Instruments of the Blood Gift): 2 pcs = automatically stabilize when reduced to -1 to -9 hp; 3 pcs = 3/day expend a sorcerer spell slot to heal hit point damage."
+page = 202
+
+[[equipment]]
+id = "Blood Claw Choker"
+name = "Blood Claw Choker"
+cost_gp = 12000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet", "ItemSet", "Set:Instruments of the Blood Gift"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CON", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "Magic Item Compendium, p.203", reason = "Blood Claw Choker" } } }, source = { source = "Magic Item Compendium, p.203", reason = "Blood Claw Choker" } },
+]
+summary = "Continuous +2 enhancement bonus to Constitution. 2/day swift action: take damage equal to 3 x spell level to regain an expended sorcerer spell slot. Set (Instruments of the Blood Gift): 2 pcs = automatically stabilize when reduced to -1 to -9 hp; 3 pcs = 3/day expend a sorcerer spell slot to heal hit point damage."
+page = 203
+
+[[equipment]]
+id = "Gloves of the Starry Sky"
+name = "Gloves of the Starry Sky"
+cost_gp = 1100.0
+weight_lb = 0.0
+slot = "hands"
+type_tags = ["Magic", "Wondrous", "Hands", "Glove", "ItemSet", "Set:Raiment of the Four"]
+summary = "Emit light at will. 3/day spontaneously convert an arcane spell slot or prepared arcane spell into magic missile. Set (Raiment of the Four): 2 pcs = resistance to cold 5 (stacks); 3 pcs = resistance to cold 5 and electricity 5 (stacks); 4 pcs = resistance to cold 5, electricity 5, and fire 5 (stacks), and 1/day ask 4 questions as commune (suppresses set resistances until next sunrise)."
+page = 204
+
+[[equipment]]
+id = "Goggles of the Golden Sun"
+name = "Goggles of the Golden Sun"
+cost_gp = 4000.0
+weight_lb = 0.0
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Face", "Facewear", "ItemSet", "Set:Raiment of the Four"]
+summary = "Continuous immunity to blindness and dazzling. 3/day spontaneously convert an arcane spell slot or prepared arcane spell into fireball. Set (Raiment of the Four): 2 pcs = resistance to cold 5 (stacks); 3 pcs = resistance to cold 5 and electricity 5 (stacks); 4 pcs = resistance to cold 5, electricity 5, and fire 5 (stacks), and 1/day ask 4 questions as commune (suppresses set resistances until next sunrise)."
+page = 204
+
+[[equipment]]
+id = "Periapt of the Sullen Sea"
+name = "Periapt of the Sullen Sea"
+cost_gp = 6000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet", "ItemSet", "Set:Raiment of the Four"]
+summary = "Continuous ability to hold your breath for up to 12 hours. 2/day spontaneously convert an arcane spell slot or prepared arcane spell into freedom of movement. Set (Raiment of the Four): 2 pcs = resistance to cold 5 (stacks); 3 pcs = resistance to cold 5 and electricity 5 (stacks); 4 pcs = resistance to cold 5, electricity 5, and fire 5 (stacks), and 1/day ask 4 questions as commune (suppresses set resistances until next sunrise)."
+page = 204
+
+[[equipment]]
+id = "Belt of the Wide Earth"
+name = "Belt of the Wide Earth"
+cost_gp = 8000.0
+weight_lb = 0.0
+slot = "waist"
+type_tags = ["Magic", "Wondrous", "Waist", "Belt", "ItemSet", "Set:Raiment of the Four"]
+summary = "Continuous doubling of your carrying capacity. 2/day spontaneously convert an arcane spell slot or prepared arcane spell into teleport. Set (Raiment of the Four): 2 pcs = resistance to cold 5 (stacks); 3 pcs = resistance to cold 5 and electricity 5 (stacks); 4 pcs = resistance to cold 5, electricity 5, and fire 5 (stacks), and 1/day ask 4 questions as commune (suppresses set resistances until next sunrise)."
+page = 204
+
+[[equipment]]
+id = "Stormfire Ring"
+name = "Stormfire Ring"
+cost_gp = 4000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring", "ItemSet", "Set:Raiment of the Stormwalker"]
+summary = "5/day standard action: surround creatures as faerie fire, dealing 1d6 fire damage per round for 5 rounds. Set (Raiment of the Stormwalker, works in Wild Shape): 2 pcs = 3/day obscuring mist (CL 5th, standard mental); 3 pcs = 1/day call lightning (CL 5th, DC 14, standard mental); 4 pcs = half damage from electricity, or no damage on a successful save."
+page = 206
+
+[[equipment]]
+id = "Bracers of Lightning"
+name = "Bracers of Lightning"
+cost_gp = 11000.0
+weight_lb = 1.0
+slot = "arms"
+type_tags = ["Magic", "Wondrous", "Arms", "Bracer", "ItemSet", "Set:Raiment of the Stormwalker"]
+summary = "Swift (command) action: all your melee and ranged attacks deal +1d6 electricity damage until the end of your turn. Set (Raiment of the Stormwalker, works in Wild Shape): 2 pcs = 3/day obscuring mist (CL 5th, standard mental); 3 pcs = 1/day call lightning (CL 5th, DC 14, standard mental); 4 pcs = half damage from electricity, or no damage on a successful save."
+page = 206
+
+[[equipment]]
+id = "Robe of Thunder"
+name = "Robe of Thunder"
+cost_gp = 38000.0
+weight_lb = 1.0
+slot = "body"
+type_tags = ["Magic", "Wondrous", "Body", "Robe", "ItemSet", "Set:Raiment of the Stormwalker"]
+summary = "Continuous evasion-like protection against sonic attacks (half damage on failed save, no damage on successful save); attackers striking you in melee take 2d6 sonic damage. Set (Raiment of the Stormwalker, works in Wild Shape): 2 pcs = 3/day obscuring mist (CL 5th, standard mental); 3 pcs = 1/day call lightning (CL 5th, DC 14, standard mental); 4 pcs = half damage from electricity, or no damage on a successful save."
+page = 206
+
+[[equipment]]
+id = "Cloudwalker Anklets"
+name = "Cloudwalker Anklets"
+cost_gp = 50000.0
+weight_lb = 0.0
+slot = "feet"
+type_tags = ["Magic", "Wondrous", "Feet", "Boot", "ItemSet", "Set:Raiment of the Stormwalker"]
+summary = "Continuous benefit of the air walk spell. Set (Raiment of the Stormwalker, works in Wild Shape): 2 pcs = 3/day obscuring mist (CL 5th, standard mental); 3 pcs = 1/day call lightning (CL 5th, DC 14, standard mental); 4 pcs = half damage from electricity, or no damage on a successful save."
+page = 206
+
+[[equipment]]
+id = "Badge of Valor"
+name = "Badge of Valor"
+cost_gp = 1400.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet", "ItemSet", "Set:Regalia of the Hero"]
+summary = "Price 1,400 gp per MIC p. 208 primary text (overriding p. 207 table 1,200 gp). 3/day immediate action: grant allies within 30 ft a +2 morale bonus on saves against charm or fear for 1 round, OR increase your inspire courage bonus by +1. Set (Regalia of the Hero): 2 pcs = 1/day immediate action grant an ally within 30 ft +5 insight bonus on one attack, save, or skill check; 3 pcs = 1/day standard action grant an ally within 30 ft an immediate extra move action."
+page = 208
+
+[[equipment]]
+id = "Helm of Tactics"
+name = "Helm of Tactics"
+cost_gp = 2000.0
+weight_lb = 1.0
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Head", "Headgear", "ItemSet", "Set:Regalia of the Hero"]
+summary = "3/day swift action: allies within 60 ft deal +2 damage against flanked foes for 10 rounds, OR increase the bonus of your marshal minor aura by +1. Set (Regalia of the Hero): 2 pcs = 1/day immediate action grant an ally within 30 ft +5 insight bonus on one attack, save, or skill check; 3 pcs = 1/day standard action grant an ally within 30 ft an immediate extra move action."
+page = 208
+
+[[equipment]]
+id = "Horn of Resilience"
+name = "Horn of Resilience"
+cost_gp = 5000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Held", "ItemSet", "Set:Regalia of the Hero"]
+summary = "2/day standard action: allies within 60 ft gain DR 5/- for 1 minute, OR increase your marshal major aura bonus by +1, OR grant 50 temporary hp to a target of your inspire greatness. Set (Regalia of the Hero): 2 pcs = 1/day immediate action grant an ally within 30 ft +5 insight bonus on one attack, save, or skill check; 3 pcs = 1/day standard action grant an ally within 30 ft an immediate extra move action."
+page = 208
+
+[[equipment]]
+id = "Raptor's Mask"
+name = "Raptor's Mask"
+cost_gp = 3500.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Face", "Facewear", "ItemSet", "Set:Regalia of the Phoenix"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium, p.209", reason = "Raptor's Mask" } } }, source = { source = "Magic Item Compendium, p.209", reason = "Raptor's Mask" } },
+]
+summary = "Continuous +5 competence bonus on Spot checks and immunity to blindness and dazzling. Set (Regalia of the Phoenix): 2 pcs = 5/day resistance to fire 5; 3 pcs = 5/day immunity to fire; 4 pcs = 1/day automatically heal when reduced to 0 to -9 hp."
+page = 209
+
+[[equipment]]
+id = "Crown of Flames"
+name = "Crown of Flames"
+cost_gp = 8500.0
+weight_lb = 0.0
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Head", "Headgear", "ItemSet", "Set:Regalia of the Phoenix"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "Magic Item Compendium, p.209", reason = "Crown of Flames" } } }, source = { source = "Magic Item Compendium, p.209", reason = "Crown of Flames" } },
+]
+summary = "Continuous +2 enhancement bonus to Charisma. 1/day cast fire shield (warm shield). Set (Regalia of the Phoenix): 2 pcs = 5/day resistance to fire 5; 3 pcs = 5/day immunity to fire; 4 pcs = 1/day automatically heal when reduced to 0 to -9 hp."
+page = 209
+
+[[equipment]]
+id = "Talon Scepter"
+name = "Talon Scepter"
+cost_gp = 10305.0
+weight_lb = 4.0
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+base_item = "Mace (Light)"
+proficiency = "WEAPON|Mace (Light)"
+slot = "weapon"
+type_tags = ["Magic", "Weapon", "Melee", "Simple", "Bludgeoning", "Held", "ItemSet", "Set:Regalia of the Phoenix"]
+summary = "+1 flaming light mace. As a swift action, fire a 30-ft ray of fire as a ranged touch attack dealing 1d6 fire damage. Set (Regalia of the Phoenix): 2 pcs = 5/day resistance to fire 5; 3 pcs = 5/day immunity to fire; 4 pcs = 1/day automatically heal when reduced to 0 to -9 hp."
+page = 210
+
+[[equipment]]
+id = "Phoenix Cloak"
+name = "Phoenix Cloak"
+cost_gp = 50000.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Shoulders", "Cape", "ItemSet", "Set:Regalia of the Phoenix"]
+summary = "Continuous fly speed equal to your land speed with perfect maneuverability. Set (Regalia of the Phoenix): 2 pcs = 5/day resistance to fire 5; 3 pcs = 5/day immunity to fire; 4 pcs = 1/day automatically heal when reduced to 0 to -9 hp."
+page = 210
+
+[[equipment]]
+id = "Burning Veil"
+name = "Burning Veil"
+cost_gp = 1000.0
+weight_lb = 0.0
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Head", "Headgear", "ItemSet", "Set:Seven Veils"]
+summary = "Continuous immunity to the red prismatic effect (20 points of fire damage). 3/day swift action: deal +1d6 fire damage to a foe already damaged by your fire spell this turn. Set (Seven Veils): 3 pcs = +2 competence bonus on Concentration, Knowledge (arcana), and Spellcraft checks; 5 pcs = resistance to acid 5, electricity 5, and fire 5; 7 pcs = spontaneously cast cone of cold, daylight, disintegrate, dispel magic, gust of wind, magic missile, and passwall 1/day each by expending arcane spell slots (as a runestaff)."
+page = 211
+
+[[equipment]]
+id = "Caustic Veil"
+name = "Caustic Veil"
+cost_gp = 2000.0
+weight_lb = 0.0
+slot = "waist"
+type_tags = ["Magic", "Wondrous", "Waist", "Belt", "ItemSet", "Set:Seven Veils"]
+summary = "Continuous immunity to the orange prismatic effect (40 points of acid damage). 3/day swift action: deal +2d6 acid damage to a foe already damaged by your acid spell this turn. Set (Seven Veils): 3 pcs = +2 competence bonus on Concentration, Knowledge (arcana), and Spellcraft checks; 5 pcs = resistance to acid 5, electricity 5, and fire 5; 7 pcs = spontaneously cast cone of cold, daylight, disintegrate, dispel magic, gust of wind, magic missile, and passwall 1/day each by expending arcane spell slots (as a runestaff)."
+page = 211
+
+[[equipment]]
+id = "Veil of Storms"
+name = "Veil of Storms"
+cost_gp = 4000.0
+weight_lb = 0.0
+slot = "body"
+type_tags = ["Magic", "Wondrous", "Torso", "Shirt", "ItemSet", "Set:Seven Veils"]
+summary = "Continuous immunity to the yellow prismatic effect (80 points of electricity damage). 3/day swift action: deal +4d6 electricity damage to a foe already damaged by your electricity spell this turn. Set (Seven Veils): 3 pcs = +2 competence bonus on Concentration, Knowledge (arcana), and Spellcraft checks; 5 pcs = resistance to acid 5, electricity 5, and fire 5; 7 pcs = spontaneously cast cone of cold, daylight, disintegrate, dispel magic, gust of wind, magic missile, and passwall 1/day each by expending arcane spell slots (as a runestaff)."
+page = 211
+
+[[equipment]]
+id = "Veil of Whispers"
+name = "Veil of Whispers"
+cost_gp = 7000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Face", "Facewear", "ItemSet", "Set:Seven Veils"]
+summary = "Continuous immunity to the indigo prismatic effect (insanity). 3/day swift action: confuse a creature already affected by your enchantment spell this turn (wearable concurrently with Turquoise Veil). Set (Seven Veils): 3 pcs = +2 competence bonus on Concentration, Knowledge (arcana), and Spellcraft checks; 5 pcs = resistance to acid 5, electricity 5, and fire 5; 7 pcs = spontaneously cast cone of cold, daylight, disintegrate, dispel magic, gust of wind, magic missile, and passwall 1/day each by expending arcane spell slots (as a runestaff)."
+page = 212
+
+[[equipment]]
+id = "Veil of Doors"
+name = "Veil of Doors"
+cost_gp = 11000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Shoulders", "Cape", "ItemSet", "Set:Seven Veils"]
+summary = "Continuous immunity to the violet prismatic effect (plane shift). 2/day swift action: cast dismissal on a creature damaged by your summoned creature this turn. Set (Seven Veils): 3 pcs = +2 competence bonus on Concentration, Knowledge (arcana), and Spellcraft checks; 5 pcs = resistance to acid 5, electricity 5, and fire 5; 7 pcs = spontaneously cast cone of cold, daylight, disintegrate, dispel magic, gust of wind, magic missile, and passwall 1/day each by expending arcane spell slots (as a runestaff)."
+page = 212
+
+[[equipment]]
+id = "Serpent Veil"
+name = "Serpent Veil"
+cost_gp = 16000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet", "ItemSet", "Set:Seven Veils"]
+summary = "Body slot: Throat (per MIC p. 211 Errata/text). Continuous immunity to the green prismatic effect (poison). 3/day swift action: poison the target of your melee touch spell. Set (Seven Veils): 3 pcs = +2 competence bonus on Concentration, Knowledge (arcana), and Spellcraft checks; 5 pcs = resistance to acid 5, electricity 5, and fire 5; 7 pcs = spontaneously cast cone of cold, daylight, disintegrate, dispel magic, gust of wind, magic missile, and passwall 1/day each by expending arcane spell slots (as a runestaff)."
+page = 212
+
+[[equipment]]
+id = "Turquoise Veil"
+name = "Turquoise Veil"
+cost_gp = 22000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Face", "Facewear", "ItemSet", "Set:Seven Veils"]
+summary = "Body slot: Face (per MIC p. 211 Errata; uniquely wearable concurrently with Veil of Whispers). Continuous immunity to the blue prismatic effect (petrification). 1/day swift action: petrify a creature already affected by your transmutation spell this turn. Set (Seven Veils): 3 pcs = +2 competence bonus on Concentration, Knowledge (arcana), and Spellcraft checks; 5 pcs = resistance to acid 5, electricity 5, and fire 5; 7 pcs = spontaneously cast cone of cold, daylight, disintegrate, dispel magic, gust of wind, magic missile, and passwall 1/day each by expending arcane spell slots (as a runestaff)."
+page = 212
+
+[[equipment]]
+id = "Ephod of Authority"
+name = "Ephod of Authority"
+cost_gp = 800.0
+weight_lb = 2.0
+slot = "body"
+type_tags = ["Magic", "Wondrous", "Torso", "Shirt", "ItemSet", "Set:Vestments of Divinity"]
+summary = "Continuous: treat your effective cleric level as 1 higher for the purpose of turning undead (not rebuking or commanding). Set (Vestments of Divinity): 2 pcs = +1 sacred bonus on saving throws against evil creatures; 5 pcs = +1d6 melee damage against evil creatures."
+page = 213
+
+[[equipment]]
+id = "Lenses of Revelation"
+name = "Lenses of Revelation"
+cost_gp = 1400.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Face", "Facewear", "ItemSet", "Set:Vestments of Divinity"]
+summary = "Swift action: discern whether a creature you can see is undead or an evil outsider. Set (Vestments of Divinity): 2 pcs = +1 sacred bonus on saving throws against evil creatures; 5 pcs = +1d6 melee damage against evil creatures."
+page = 214
+
+[[equipment]]
+id = "Cord of Favor"
+name = "Cord of Favor"
+cost_gp = 3000.0
+weight_lb = 1.0
+slot = "waist"
+type_tags = ["Magic", "Wondrous", "Waist", "Belt", "ItemSet", "Set:Vestments of Divinity"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Sense Motive", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium, p.214", reason = "Cord of Favor" } } }, source = { source = "Magic Item Compendium, p.214", reason = "Cord of Favor" } },
+]
+summary = "Continuous +5 competence bonus on Sense Motive checks. 3/day cast divine favor. Set (Vestments of Divinity): 2 pcs = +1 sacred bonus on saving throws against evil creatures; 5 pcs = +1d6 melee damage against evil creatures."
+page = 214
+
+[[equipment]]
+id = "Badge of Glory"
+name = "Badge of Glory"
+cost_gp = 3400.0
+weight_lb = 1.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet", "ItemSet", "Set:Vestments of Divinity"]
+summary = "Aura: Moderate evocation (CL 7th, per 2007-04 Errata). 2/day swift action: deal +1 point of damage per 2 character levels to an evil creature on your next melee attack. Set (Vestments of Divinity): 2 pcs = +1 sacred bonus on saving throws against evil creatures; 5 pcs = +1d6 melee damage against evil creatures."
+page = 214
+
+[[equipment]]
+id = "Phylactery of Virtue"
+name = "Phylactery of Virtue"
+cost_gp = 6500.0
+weight_lb = 0.0
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Head", "Headgear", "ItemSet", "Set:Vestments of Divinity"]
+summary = "Continuous +2 resistance bonus on saving throws against energy drain, death effects, and negative energy effects. 2/day cast death ward. Set (Vestments of Divinity): 2 pcs = +1 sacred bonus on saving throws against evil creatures; 5 pcs = +1d6 melee damage against evil creatures."
+page = 214
+
+[[equipment]]
+id = "Choker of Life Protection"
+name = "Choker of Life Protection"
+cost_gp = 14000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet", "ItemSet", "Set:Wraith's Woe"]
+summary = "Continuous +2 deflection bonus to AC against attacks by undead; protects against up to 3 negative levels per day. Set (Wraith's Woe): 2 pcs = detect undead (CL 3rd) at will (standard mental); 3 pcs = 1/day standard mental cure all ability damage and restore all points drained from one ability score."
+page = 215
+
+[[equipment]]
+id = "Gauntlets of Ghost Fighting"
+name = "Gauntlets of Ghost Fighting"
+cost_gp = 4000.0
+weight_lb = 1.0
+slot = "hands"
+type_tags = ["Magic", "Wondrous", "Hands", "Glove", "ItemSet", "Set:Wraith's Woe"]
+summary = "Continuous: your melee attacks ignore the 50% miss chance against incorporeal creatures and deal +1d6 damage against incorporeal foes. Set (Wraith's Woe): 2 pcs = detect undead (CL 3rd) at will (standard mental); 3 pcs = 1/day standard mental cure all ability damage and restore all points drained from one ability score."
+page = 215
+
+[[equipment]]
+id = "Shirt of Wraith Stalking"
+name = "Shirt of Wraith Stalking"
+cost_gp = 6000.0
+weight_lb = 1.0
+slot = "body"
+type_tags = ["Magic", "Wondrous", "Torso", "Shirt", "ItemSet", "Set:Wraith's Woe"]
+summary = "Continuous benefit of hide from undead (intelligent undead receive a Will save DC 11 to detect you). Set (Wraith's Woe): 2 pcs = detect undead (CL 3rd) at will (standard mental); 3 pcs = 1/day standard mental cure all ability damage and restore all points drained from one ability score."
+page = 216

@@ -1,0 +1,621 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e Dungeon Master's Guide — Special Materials & Equipment Modifiers
+# Preserves authentic 3.0e RAW pricing, stacking, and mechanics:
+# - 3.0e Adamantine (p.242) grants nonmagical natural enhancement bonuses (+1/+2/+3
+#   AC on armor; +1/+2 attack & damage on 1d4–1d6 / 1d8+ weapons) instead of DR/—!
+# - ALL 3.0e Armor & Shield Special Abilities (Tables 8–6 & 8–7, pp.179–181) use
+#   `+1` to `+5` market price bonus equivalents (no flat gp costs), with `Slick`,
+#   `Shadow`, and `Silent Moves` granting +10 competence for a `+1` bonus and
+#   energy resistances (`Lightning Resistance`, etc.) absorbing 12 pts/round for `+3`.
+# - 3.0e Weapon Special Abilities (Tables 8–15 & 8–16, pp.183–186): `Chaotic` &
+#   `Lawful` (pre-Anarchic/Axiomatic), `Keen (3.0e)` stacking with Improved Critical,
+#   `Thundering (3.0e)` (+2), `Wounding (3.0e)` (cumulative 1/round bleed),
+#   `Speed (3.0e)` (+4, haste partial action attack), and `Vorpal (3.0e)` (decapitates
+#   on ANY confirmed critical hit).
+# ==============================================================================
+
+# --- 3.0e Special Materials (DMG 3.0e pp. 242–243) ---
+
+[[equipment_modifiers]]
+id = "Adamantine (Light Armor) (3.0e)"
+name = "Adamantine (Light Armor) (3.0e)"
+cost_gp = 2000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Light"]
+item_types = ["Metal", "Adamantine", "Masterwork"]
+armor_check_penalty_delta = 1
+page = 242
+summary = "3.0e Printing: Hardness 20, 40 hp/in.; grants a nonmagical +1 natural enhancement bonus to AC (persists in antimagic; overlaps with magic enhancement) and masterwork ACP reduction (-1); +2,000 gp."
+
+[[equipment_modifiers]]
+id = "Adamantine (Medium Armor) (3.0e)"
+name = "Adamantine (Medium Armor) (3.0e)"
+cost_gp = 5000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Medium"]
+item_types = ["Metal", "Adamantine", "Masterwork"]
+armor_check_penalty_delta = 1
+page = 242
+summary = "3.0e Printing: Hardness 20, 40 hp/in.; grants a nonmagical +2 natural enhancement bonus to AC (persists in antimagic; overlaps with magic enhancement) and masterwork ACP reduction (-1); +5,000 gp."
+
+[[equipment_modifiers]]
+id = "Adamantine (Heavy Armor) (3.0e)"
+name = "Adamantine (Heavy Armor) (3.0e)"
+cost_gp = 10000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Heavy"]
+item_types = ["Metal", "Adamantine", "Masterwork"]
+armor_check_penalty_delta = 1
+page = 242
+summary = "3.0e Printing: Hardness 20, 40 hp/in.; grants a nonmagical +3 natural enhancement bonus to AC (persists in antimagic; overlaps with magic enhancement) and masterwork ACP reduction (-1); +10,000 gp."
+
+[[equipment_modifiers]]
+id = "Adamantine (Shield) (3.0e)"
+name = "Adamantine (Shield) (3.0e)"
+cost_gp = 2000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Shield"]
+item_types = ["Metal", "Adamantine", "Masterwork"]
+armor_check_penalty_delta = 1
+page = 242
+summary = "3.0e Printing: Hardness 20, 40 hp/in. (+1/3 hp); grants a nonmagical +1 natural enhancement bonus to shield AC and masterwork ACP reduction (-1); +2,000 gp."
+
+[[equipment_modifiers]]
+id = "Adamantine (Small Blade) (3.0e)"
+name = "Adamantine (Small Blade) (3.0e)"
+cost_gp = 3000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon"]
+item_types = ["Metal", "Adamantine", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "DMG 3.0e p.242", reason = "Adamantine (Small Blade) (3.0e)" } } }, source = { source = "DMG 3.0e p.242", reason = "Adamantine (Small Blade) (3.0e)" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "DMG 3.0e p.242", reason = "Adamantine (Small Blade) (3.0e)" } } }, source = { source = "DMG 3.0e p.242", reason = "Adamantine (Small Blade) (3.0e)" } },
+]
+page = 242
+summary = "3.0e Printing: For weapons with base damage 1d4 or 1d6; grants a nonmagical +1 natural enhancement bonus to attack and damage rolls (functions in antimagic; does not bypass magic DR); +3,000 gp."
+
+[[equipment_modifiers]]
+id = "Adamantine (Large Blade) (3.0e)"
+name = "Adamantine (Large Blade) (3.0e)"
+cost_gp = 9000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon"]
+item_types = ["Metal", "Adamantine", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "DMG 3.0e p.242", reason = "Adamantine (Large Blade) (3.0e)" } } }, source = { source = "DMG 3.0e p.242", reason = "Adamantine (Large Blade) (3.0e)" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "DMG 3.0e p.242", reason = "Adamantine (Large Blade) (3.0e)" } } }, source = { source = "DMG 3.0e p.242", reason = "Adamantine (Large Blade) (3.0e)" } },
+]
+page = 242
+summary = "3.0e Printing: For weapons with base damage 1d8 or greater; grants a nonmagical +2 natural enhancement bonus to attack and damage rolls (functions in antimagic; does not bypass magic DR); +9,000 gp."
+
+[[equipment_modifiers]]
+id = "Mithral (Light Armor) (3.0e)"
+name = "Mithral (Light Armor) (3.0e)"
+cost_gp = 1000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Light"]
+item_types = ["Metal", "Mithral", "Masterwork"]
+max_dex_bonus_delta = 2
+armor_check_penalty_delta = 3
+arcane_failure_delta = -10
+page = 242
+summary = "3.0e Printing: Hardness 15, 30 hp/in.; weight halved; Max Dex +2, ACP lessened by 3 (masterwork included), ASF -10%; +1,000 gp."
+
+[[equipment_modifiers]]
+id = "Mithral (Medium Armor) (3.0e)"
+name = "Mithral (Medium Armor) (3.0e)"
+cost_gp = 4000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Medium"]
+item_types = ["Metal", "Mithral", "Masterwork"]
+armor_types = ["Medium->Light"]
+max_dex_bonus_delta = 2
+armor_check_penalty_delta = 3
+arcane_failure_delta = -10
+page = 242
+summary = "3.0e Printing: Hardness 15, 30 hp/in.; weight halved; treated as light armor; Max Dex +2, ACP lessened by 3 (masterwork included), ASF -10%; +4,000 gp."
+
+[[equipment_modifiers]]
+id = "Mithral (Heavy Armor) (3.0e)"
+name = "Mithral (Heavy Armor) (3.0e)"
+cost_gp = 9000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Heavy"]
+item_types = ["Metal", "Mithral", "Masterwork"]
+armor_types = ["Heavy->Medium"]
+max_dex_bonus_delta = 2
+armor_check_penalty_delta = 3
+arcane_failure_delta = -10
+page = 242
+summary = "3.0e Printing: Hardness 15, 30 hp/in.; weight halved; treated as medium armor; Max Dex +2, ACP lessened by 3 (masterwork included), ASF -10%; +9,000 gp."
+
+[[equipment_modifiers]]
+id = "Mithral (Shield) (3.0e)"
+name = "Mithral (Shield) (3.0e)"
+cost_gp = 1000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Shield"]
+item_types = ["Metal", "Mithral", "Masterwork"]
+armor_check_penalty_delta = 3
+arcane_failure_delta = -10
+page = 242
+summary = "3.0e Printing: Hardness 15, 30 hp/in.; weight halved; ACP lessened by 3 (masterwork included), ASF -10%; +1,000 gp."
+
+[[equipment_modifiers]]
+id = "Darkwood (Shield) (3.0e)"
+name = "Darkwood (Shield) (3.0e)"
+cost_gp = 150.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Shield"]
+item_types = ["Wooden", "Darkwood", "Masterwork"]
+armor_check_penalty_delta = 2
+page = 242
+summary = "3.0e Printing: Hardness 5, 10 hp/in.; half weight; ACP reduced by 2 total (includes masterwork); cost = masterwork shield + 10 gp per lb. of original weight."
+
+# --- 3.0e Armor & Shield Special Abilities (Tables 8–6 & 8–7, pp. 179–181) ---
+
+[[equipment_modifiers]]
+id = "Glamered (3.0e)"
+name = "Glamered (3.0e)"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Armor", "Plus1Equivalent"]
+item_types = ["Magic"]
+page = 181
+summary = "3.0e Printing (+1 bonus equivalent vs. +2,700 gp in 3.5e): On command, armor assumes the appearance of a normal set of clothing while retaining all properties."
+
+[[equipment_modifiers]]
+id = "Fortification (Light) (3.0e)"
+name = "Fortification (Light) (3.0e)"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield", "Plus1Equivalent"]
+item_types = ["Magic"]
+page = 181
+summary = "3.0e Printing (+1 bonus equivalent): 25% chance to negate critical hit or sneak attack bonus damage."
+
+[[equipment_modifiers]]
+id = "Slick (3.0e)"
+name = "Slick (3.0e)"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Armor", "Plus1Equivalent"]
+item_types = ["Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Escape Artist", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "DMG 3.0e p.181", reason = "Slick (3.0e)" } } }, source = { source = "DMG 3.0e p.181", reason = "Slick (3.0e)" } },
+]
+page = 181
+summary = "3.0e Printing (+1 bonus equivalent vs. 3.5e gp tiers): Grants a +10 competence bonus on wearer's Escape Artist checks (ACP still applies)."
+
+[[equipment_modifiers]]
+id = "Shadow (3.0e)"
+name = "Shadow (3.0e)"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Armor", "Plus1Equivalent"]
+item_types = ["Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "DMG 3.0e p.181", reason = "Shadow (3.0e)" } } }, source = { source = "DMG 3.0e p.181", reason = "Shadow (3.0e)" } },
+]
+page = 181
+summary = "3.0e Printing (+1 bonus equivalent vs. 3.5e gp tiers): Grants a +10 competence bonus on wearer's Hide checks (ACP still applies)."
+
+[[equipment_modifiers]]
+id = "Silent Moves (3.0e)"
+name = "Silent Moves (3.0e)"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Armor", "Plus1Equivalent"]
+item_types = ["Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "DMG 3.0e p.181", reason = "Silent Moves (3.0e)" } } }, source = { source = "DMG 3.0e p.181", reason = "Silent Moves (3.0e)" } },
+]
+page = 181
+summary = "3.0e Printing (+1 bonus equivalent vs. 3.5e gp tiers): Grants a +10 competence bonus on wearer's Move Silently checks (ACP still applies)."
+
+[[equipment_modifiers]]
+id = "Bashing (3.0e)"
+name = "Bashing (3.0e)"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Shield", "Plus1Equivalent"]
+item_types = ["Bashing", "Weapon", "Melee", "Magic"]
+page = 181
+summary = "3.0e Printing (+1 bonus equivalent; small or large shield only): Shield bash deals increased damage (1d6 small shield, 1d8 large shield) and acts as a +1 weapon."
+
+[[equipment_modifiers]]
+id = "Blinding (3.0e)"
+name = "Blinding (3.0e)"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Shield", "Plus1Equivalent"]
+item_types = ["Magic"]
+page = 181
+summary = "3.0e Printing (+1 bonus equivalent): Flashes 2/day on command, blinding all creatures within 20 ft. except the wielder for 1d4 rounds (Reflex DC 14 negates)."
+
+[[equipment_modifiers]]
+id = "Spell Resistance (13) (3.0e)"
+name = "Spell Resistance (13) (3.0e)"
+plus = 2
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield", "Plus2Equivalent"]
+item_types = ["Magic"]
+spell_resistance = "13"
+page = 181
+summary = "3.0e Printing (+2 bonus equivalent): Grants wearer spell resistance 13."
+
+[[equipment_modifiers]]
+id = "Animated (3.0e)"
+name = "Animated (3.0e)"
+plus = 2
+type_tags = ["SpecialAbility", "Magic", "Shield", "Plus2Equivalent"]
+item_types = ["Magic"]
+page = 180
+summary = "3.0e Printing (+2 bonus equivalent): On command, shield floats within 2 ft. protecting wielder for 4 rounds at a time while freeing both hands."
+
+[[equipment_modifiers]]
+id = "Arrow Deflection (3.0e)"
+name = "Arrow Deflection (3.0e)"
+plus = 2
+type_tags = ["SpecialAbility", "Magic", "Shield", "Plus2Equivalent"]
+item_types = ["Magic"]
+page = 180
+summary = "3.0e Printing (+2 bonus equivalent): Protects wielder as if possessing the 3.0e Deflect Arrows feat once per round (Reflex DC 20 + projectile's enhancement bonus)."
+
+[[equipment_modifiers]]
+id = "Acid Resistance (3.0e)"
+name = "Acid Resistance (3.0e)"
+plus = 3
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield", "Plus3Equivalent"]
+item_types = ["Magic"]
+page = 180
+summary = "3.0e Printing (+3 bonus equivalent vs. +18,000 gp in 3.5e): Absorbs the first 12 points of acid damage per round."
+
+[[equipment_modifiers]]
+id = "Cold Resistance (3.0e)"
+name = "Cold Resistance (3.0e)"
+plus = 3
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield", "Plus3Equivalent"]
+item_types = ["Magic"]
+page = 181
+summary = "3.0e Printing (+3 bonus equivalent vs. +18,000 gp in 3.5e): Absorbs the first 12 points of cold damage per round."
+
+[[equipment_modifiers]]
+id = "Fire Resistance (3.0e)"
+name = "Fire Resistance (3.0e)"
+plus = 3
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield", "Plus3Equivalent"]
+item_types = ["Magic"]
+page = 181
+summary = "3.0e Printing (+3 bonus equivalent vs. +18,000 gp in 3.5e): Absorbs the first 12 points of fire damage per round."
+
+[[equipment_modifiers]]
+id = "Lightning Resistance"
+name = "Lightning Resistance"
+plus = 3
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield", "Plus3Equivalent"]
+item_types = ["Magic"]
+page = 181
+summary = "3.0e Renamed Ability (Electricity Resistance in 3.5e; +3 bonus equivalent vs. +18,000 gp): Absorbs the first 12 points of electrical/lightning damage per round."
+
+[[equipment_modifiers]]
+id = "Sonic Resistance (3.0e)"
+name = "Sonic Resistance (3.0e)"
+plus = 3
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield", "Plus3Equivalent"]
+item_types = ["Magic"]
+page = 181
+summary = "3.0e Printing (+3 bonus equivalent vs. +18,000 gp in 3.5e): Absorbs the first 12 points of sonic damage per round."
+
+[[equipment_modifiers]]
+id = "Ghost Touch (Armor) (3.0e)"
+name = "Ghost Touch (Armor) (3.0e)"
+plus = 3
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield", "Plus3Equivalent"]
+item_types = ["Magic"]
+page = 181
+summary = "3.0e Printing (+3 bonus equivalent): Armor and enhancement bonus count against incorporeal touch attacks; incorporeal creatures can wear and move with it freely."
+
+[[equipment_modifiers]]
+id = "Invulnerability (3.0e)"
+name = "Invulnerability (3.0e)"
+plus = 3
+type_tags = ["SpecialAbility", "Magic", "Armor", "Plus3Equivalent"]
+item_types = ["Magic"]
+damage_reduction = ["5/+1"]
+page = 181
+summary = "3.0e Printing (+3 bonus equivalent): Grants wearer damage reduction 5/+1 (converted to 5/magic in 3.5e)."
+
+[[equipment_modifiers]]
+id = "Fortification (Moderate) (3.0e)"
+name = "Fortification (Moderate) (3.0e)"
+plus = 3
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield", "Plus3Equivalent"]
+item_types = ["Magic"]
+page = 181
+summary = "3.0e Printing (+3 bonus equivalent): 75% chance to negate critical hit or sneak attack bonus damage."
+
+[[equipment_modifiers]]
+id = "Spell Resistance (15) (3.0e)"
+name = "Spell Resistance (15) (3.0e)"
+plus = 3
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield", "Plus3Equivalent"]
+item_types = ["Magic"]
+spell_resistance = "15"
+page = 181
+summary = "3.0e Printing (+3 bonus equivalent): Grants wearer spell resistance 15."
+
+[[equipment_modifiers]]
+id = "Spell Resistance (17) (3.0e)"
+name = "Spell Resistance (17) (3.0e)"
+plus = 4
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield", "Plus4Equivalent"]
+item_types = ["Magic"]
+spell_resistance = "17"
+page = 181
+summary = "3.0e Printing (+4 bonus equivalent): Grants wearer spell resistance 17."
+
+[[equipment_modifiers]]
+id = "Etherealness (3.0e)"
+name = "Etherealness (3.0e)"
+plus = 5
+type_tags = ["SpecialAbility", "Magic", "Armor", "Plus5Equivalent"]
+item_types = ["Magic"]
+page = 181
+summary = "3.0e Printing (+5 bonus equivalent vs. +49,000 gp in 3.5e): On command 1/day, wearer becomes ethereal as the Ethereal Jaunt spell."
+
+[[equipment_modifiers]]
+id = "Undead Controlling (3.0e)"
+name = "Undead Controlling (3.0e)"
+plus = 5
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield", "Plus5Equivalent"]
+item_types = ["Magic"]
+page = 181
+summary = "3.0e Printing (+5 bonus equivalent vs. +49,000 gp in 3.5e): Wearer may control up to 26 HD of undead per day as the Control Undead spell."
+
+[[equipment_modifiers]]
+id = "Fortification (Heavy) (3.0e)"
+name = "Fortification (Heavy) (3.0e)"
+plus = 5
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield", "Plus5Equivalent"]
+item_types = ["Magic"]
+page = 181
+summary = "3.0e Printing (+5 bonus equivalent): 100% immunity to critical hits and sneak attack bonus damage."
+
+[[equipment_modifiers]]
+id = "Reflecting (3.0e)"
+name = "Reflecting (3.0e)"
+plus = 5
+type_tags = ["SpecialAbility", "Magic", "Shield", "Plus5Equivalent"]
+item_types = ["Magic"]
+page = 181
+summary = "3.0e Printing (+5 bonus equivalent): Reflects one spell per day back at its caster exactly as Spell Turning."
+
+[[equipment_modifiers]]
+id = "Spell Resistance (19) (3.0e)"
+name = "Spell Resistance (19) (3.0e)"
+plus = 5
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield", "Plus5Equivalent"]
+item_types = ["Magic"]
+spell_resistance = "19"
+page = 181
+summary = "3.0e Printing (+5 bonus equivalent): Grants wearer spell resistance 19."
+
+# --- 3.0e Weapon Special Abilities (Tables 8–15 & 8–16, pp. 183–186) ---
+
+[[equipment_modifiers]]
+id = "Bane (3.0e)"
+name = "Bane (3.0e)"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Ranged", "Ammunition"]
+item_types = ["Magic"]
+page = 185
+summary = "3.0e Printing (+1 bonus): Against a designated 3.0e creature type (including Beasts or Shapechangers, or Outsiders/Humanoids by subtype), weapon effective enhancement is +2 higher and deals +2d6 bonus damage."
+
+[[equipment_modifiers]]
+id = "Defending (3.0e)"
+name = "Defending (3.0e)"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee"]
+item_types = ["Magic"]
+page = 185
+summary = "3.0e Printing (+1 bonus): Free action at start of turn before attacking to allocate some or all of the weapon's enhancement bonus to AC (stacks with all other bonuses)."
+
+[[equipment_modifiers]]
+id = "Distance (3.0e)"
+name = "Distance (3.0e)"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Ranged", "Thrown"]
+item_types = ["Magic"]
+page = 185
+summary = "3.0e Printing (+1 bonus; ranged weapons only): Doubles the weapon's range increment."
+
+[[equipment_modifiers]]
+id = "Flaming (3.0e)"
+name = "Flaming (3.0e)"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Ranged", "Ammunition"]
+item_types = ["Magic"]
+page = 185
+summary = "3.0e Printing (+1 bonus): Command-activated flames deal +1d6 bonus fire damage on a hit (bestowed upon ammunition by bows/crossbows/slings)."
+
+[[equipment_modifiers]]
+id = "Frost (3.0e)"
+name = "Frost (3.0e)"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Ranged", "Ammunition"]
+item_types = ["Magic"]
+page = 185
+summary = "3.0e Printing (+1 bonus): Command-activated cold deals +1d6 bonus cold damage on a hit (bestowed upon ammunition)."
+
+[[equipment_modifiers]]
+id = "Ghost Touch (3.0e)"
+name = "Ghost Touch (3.0e)"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Ranged", "Ammunition"]
+item_types = ["Magic"]
+page = 185
+summary = "3.0e Printing (+1 bonus): Deals normal damage against incorporeal creatures regardless of enhancement bonus without the 50% miss chance; usable by corporeal or incorporeal wielders."
+
+[[equipment_modifiers]]
+id = "Keen (3.0e)"
+name = "Keen (3.0e)"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Piercing", "Slashing"]
+item_types = ["Magic"]
+page = 185
+summary = "3.0e Printing + Errata (+1 bonus; piercing or slashing weapons): Doubles the weapon's threat range AND stacks with the 3.0e Improved Critical feat (e.g., expanding 18–20 to 12–20!)."
+
+[[equipment_modifiers]]
+id = "Mighty Cleaving (3.0e)"
+name = "Mighty Cleaving (3.0e)"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee"]
+item_types = ["Magic"]
+page = 186
+summary = "3.0e Printing (+1 bonus): Allows a wielder with the Cleave feat to make one additional cleave attack in a round."
+
+[[equipment_modifiers]]
+id = "Returning (3.0e)"
+name = "Returning (3.0e)"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Ranged", "Thrown"]
+item_types = ["Magic"]
+page = 186
+summary = "3.0e Printing (+1 bonus; thrown weapons only): Flies back to the square from which it was thrown just before the thrower's next turn (thrower must remain in that spot to catch it)."
+
+[[equipment_modifiers]]
+id = "Shock (3.0e)"
+name = "Shock (3.0e)"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Ranged", "Ammunition"]
+item_types = ["Magic"]
+page = 186
+summary = "3.0e Printing (+1 bonus): Command-activated electricity deals +1d6 bonus electrical damage on a hit (bestowed upon ammunition)."
+
+[[equipment_modifiers]]
+id = "Spell Storing (3.0e)"
+name = "Spell Storing (3.0e)"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee"]
+item_types = ["Magic"]
+page = 186
+summary = "3.0e Printing (+1 bonus): Stores one targeted spell of up to 3rd level (cast into the weapon by a spellcaster) and discharges it immediately upon striking a creature."
+
+[[equipment_modifiers]]
+id = "Throwing (3.0e)"
+name = "Throwing (3.0e)"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee"]
+item_types = ["Magic", "Ranged", "Thrown"]
+page = 186
+summary = "3.0e Printing (+1 bonus): Melee weapon can be hurled with a 10-ft. range increment by any wielder proficient with it."
+
+[[equipment_modifiers]]
+id = "Chaotic"
+name = "Chaotic"
+plus = 2
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Ranged", "Ammunition", "Chaotic"]
+item_types = ["Magic", "Chaotic"]
+page = 185
+summary = "3.0e Renamed Ability (Anarchic in 3.5e; +2 bonus): Chaotic-aligned; deals +2d6 bonus chaotic damage against lawful foes; bestows 1 negative level on any lawful wielder while held."
+
+[[equipment_modifiers]]
+id = "Disruption (3.0e)"
+name = "Disruption (3.0e)"
+plus = 2
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Bludgeoning"]
+item_types = ["Magic"]
+page = 185
+summary = "3.0e Printing (+2 bonus; bludgeoning weapons only): Any undead creature struck in combat must succeed on a Fortitude save (DC 14; changed to Will DC 14 in 3.5e) or be instantly destroyed."
+
+[[equipment_modifiers]]
+id = "Flaming Burst (3.0e)"
+name = "Flaming Burst (3.0e)"
+plus = 2
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Ranged", "Ammunition"]
+item_types = ["Magic"]
+page = 185
+summary = "3.0e Printing (+2 bonus): Functions as a flaming weapon (+1d6 fire) plus +1d10/+2d10/+3d10 bonus fire damage on a critical hit (x2/x3/x4; burst triggers even while flaming is quiescent)."
+
+[[equipment_modifiers]]
+id = "Holy (3.0e)"
+name = "Holy (3.0e)"
+plus = 2
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Ranged", "Ammunition", "Good"]
+item_types = ["Magic", "Good"]
+page = 185
+summary = "3.0e Printing (+2 bonus): Good-aligned; deals +2d6 bonus holy damage against evil foes; bestows 1 negative level on any evil wielder while held."
+
+[[equipment_modifiers]]
+id = "Icy Burst (3.0e)"
+name = "Icy Burst (3.0e)"
+plus = 2
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Ranged", "Ammunition"]
+item_types = ["Magic"]
+page = 185
+summary = "3.0e Printing (+2 bonus): Functions as a frost weapon (+1d6 cold) plus +1d10/+2d10/+3d10 bonus cold damage on a critical hit (x2/x3/x4)."
+
+[[equipment_modifiers]]
+id = "Lawful"
+name = "Lawful"
+plus = 2
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Ranged", "Ammunition", "Lawful"]
+item_types = ["Magic", "Lawful"]
+page = 186
+summary = "3.0e Renamed Ability (Axiomatic in 3.5e; +2 bonus): Lawful-aligned; deals +2d6 bonus lawful damage against chaotic foes; bestows 1 negative level on any chaotic wielder while held."
+
+[[equipment_modifiers]]
+id = "Shocking Burst (3.0e)"
+name = "Shocking Burst (3.0e)"
+plus = 2
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Ranged", "Ammunition"]
+item_types = ["Magic"]
+page = 186
+summary = "3.0e Printing (+2 bonus): Functions as a shock weapon (+1d6 electricity) plus +1d10/+2d10/+3d10 bonus electrical damage on a critical hit (x2/x3/x4)."
+
+[[equipment_modifiers]]
+id = "Thundering (3.0e)"
+name = "Thundering (3.0e)"
+plus = 2
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Ranged", "Ammunition"]
+item_types = ["Magic"]
+page = 186
+summary = "3.0e Printing (+2 bonus equivalent vs. +1 in 3.5e): Deals +1d8/+2d8/+3d8 bonus sonic damage on a critical hit (x2/x3/x4) and permanently deafens the target (Fortitude DC 14 negates)."
+
+[[equipment_modifiers]]
+id = "Unholy (3.0e)"
+name = "Unholy (3.0e)"
+plus = 2
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Ranged", "Ammunition", "Evil"]
+item_types = ["Magic", "Evil"]
+page = 186
+summary = "3.0e Printing (+2 bonus): Evil-aligned; deals +2d6 bonus unholy damage against good foes; bestows 1 negative level on any good wielder while held."
+
+[[equipment_modifiers]]
+id = "Wounding (3.0e)"
+name = "Wounding (3.0e)"
+plus = 2
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee"]
+item_types = ["Magic"]
+page = 186
+summary = "3.0e Printing (+2 bonus): Each hit inflicts a bleeding wound dealing 1 cumulative point of hit point damage per round (multiple hits stack!) until treated with a DC 15 Heal check or any cure spell (overhauled to 1 Con damage in 3.5e)."
+
+[[equipment_modifiers]]
+id = "Brilliant Energy (3.0e)"
+name = "Brilliant Energy (3.0e)"
+plus = 4
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Thrown", "Ammunition"]
+item_types = ["Magic"]
+page = 185
+summary = "3.0e Printing (+4 bonus): Sheds 20-ft. light and passes through nonliving matter, ignoring armor and enhancement AC bonuses (shield AC still applies in 3.0e!); cannot harm undead, constructs, or objects."
+
+[[equipment_modifiers]]
+id = "Dancing (3.0e)"
+name = "Dancing (3.0e)"
+plus = 4
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee"]
+item_types = ["Magic"]
+page = 185
+summary = "3.0e Printing (+4 bonus): Standard action to loose; weapon fights independently for 4 rounds using the wielder's base attack bonus before dropping."
+
+[[equipment_modifiers]]
+id = "Speed (3.0e)"
+name = "Speed (3.0e)"
+plus = 4
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Ranged"]
+item_types = ["Magic"]
+page = 186
+summary = "3.0e Printing (+4 bonus equivalent vs. +3 in 3.5e): Grants the wielder one extra single attack each round with the weapon at highest attack bonus (as a haste partial-action attack, usable even when moving rather than restricted to a full-attack action; not cumulative with haste)."
+
+[[equipment_modifiers]]
+id = "Vorpal (3.0e)"
+name = "Vorpal (3.0e)"
+plus = 5
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Slashing"]
+item_types = ["Magic"]
+page = 186
+summary = "3.0e Printing (+5 bonus; slashing melee weapons only): Severs the opponent's head upon ANY confirmed critical hit (not restricted to a natural 20 as in 3.5e — triggers across the entire expanded threat range of Keen + Improved Critical!)."

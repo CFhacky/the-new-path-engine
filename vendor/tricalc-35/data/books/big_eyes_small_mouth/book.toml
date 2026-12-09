@@ -1,0 +1,19 @@
+format = "gladius.book"
+id = "big_eyes_small_mouth"
+title = "Big Eyes Small Mouth"
+zh_title = "大眼小嘴 d20 (BESM)"
+publisher = "Guardians of Order"
+edition = "3.5e"
+tier = "third_party"
+stage = "rewritten"
+bahamut_pcc = "data/35e/guardians_of_order/besm_revised/_big_eyes_small_mouth.pcc"
+includes = [
+  "races_and_skills.toml",
+  "classes_al.toml",
+  "classes_mz.toml",
+  "attributes_al.toml",
+  "attributes_nz.toml",
+  "feats_and_defects.toml",
+  "equipment_weapons_armour.toml",
+  "equipment_vehicles_mecha.toml",
+]

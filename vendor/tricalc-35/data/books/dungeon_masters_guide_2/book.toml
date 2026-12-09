@@ -1,0 +1,13 @@
+format = "gladius.book"
+id = "dungeon_masters_guide_2"
+title = "Dungeon Master's Guide II"
+zh_title = "地下城主指南II"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/dungeon_masters_guide_2/_dungeon_masters_guide_2.pcc"
+includes = [
+  "feats_and_templates.toml",
+  "equipment.toml",
+]

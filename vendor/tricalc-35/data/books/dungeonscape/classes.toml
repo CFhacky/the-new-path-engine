@@ -1,0 +1,415 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Dungeonscape — Base Class, Prestige Classes & Monstrous Companion Progression
+#   1. Factotum (Base Class, pp. 14–17)
+#   2. Beast Heart Adept (Prestige Class, pp. 48–52) + Monstrous Companions
+#   3. Trapsmith (Prestige Class, pp. 53–56)
+#   4. Dungeon Lord (Prestige Class, pp. 107–110)
+# ==============================================================================
+
+[[classes]]
+id = "Factotum"
+name = "Factotum"
+zh_name = "杂家"
+description = "Int-driven polymath dungeon delver with all skills as class skills, per-encounter Inspiration pool (2 to 10 points), Trapfinding, Arcane Dilettante (1st–7th Sorcerer/Wizard SLAs), Brains over Brawn, Opportunistic Piety, Cunning Surge, Cunning Breach, Cunning Dodge, and Cunning Brilliance."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = ["Appraise", "Autohypnosis", "Balance", "Base", "Bluff", "Climb", "Concentration", "Craft", "Decipher Script", "Diplomacy", "Disable Device", "Disguise", "Escape Artist", "Forgery", "Gather Information", "Handle Animal", "Heal", "Hide", "Iaijutsu Focus", "Intimidate", "Jump", "Knowledge", "Listen", "Lucid Dreaming", "Martial Lore", "Move Silently", "Open Lock", "Perform", "Profession", "Psicraft", "Ride", "Search", "Sense Motive", "Sleight of Hand", "Speak Language", "Spellcraft", "Spot", "Survival", "Swim", "Truespeak", "Tumble", "Use Magic Device", "Use Psionic Device", "Use Rope", "TYPE.Craft", "TYPE.Knowledge", "TYPE.Perform", "TYPE.Profession"]
+page = 14
+effects = [
+  { phase = "class", action = { action = "grant_special_ability", name = "Trapfinding" }, source = { source = "Dungeonscape p.16", reason = "Factotum Trapfinding" } },
+  { phase = "class", action = { action = "grant_special_ability", name = "Inspiration" }, source = { source = "Dungeonscape p.16", reason = "Factotum Inspiration pool" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Factotum", min_level = 3 } }], min_count = 1 } }, action = { action = "modify_formula", target = "INITIATIVE", expression = "max(INT,0)", source = { source = "Dungeonscape p.17", reason = "Factotum Brains over Brawn (+Int bonus on Dex checks including Initiative)" } }, source = { source = "Dungeonscape p.17", reason = "Brains over Brawn" } },
+  { phase = "class", action = { action = "define_variable", name = "FactotumInspirationPoints", expression = "if(ClassLevel_factotum>=20,10,if(ClassLevel_factotum>=2,3+floor((ClassLevel_factotum-2)/3),if(ClassLevel_factotum>=1,2,0)))" }, source = { source = "ds_factotum", rule_id = "35e:ds_factotum:factotum:factotuminspirationpoints", reason = "Inspiration points per encounter" } },
+  { phase = "class", action = { action = "define_variable", name = "ArcaneDilettanteSpells", expression = "if(ClassLevel_factotum>=20,8,if(ClassLevel_factotum>=17,7,if(ClassLevel_factotum>=14,6,if(ClassLevel_factotum>=12,5,if(ClassLevel_factotum>=9,4,if(ClassLevel_factotum>=7,3,if(ClassLevel_factotum>=4,2,if(ClassLevel_factotum>=2,1,0))))))))" }, source = { source = "ds_factotum", rule_id = "35e:ds_factotum:factotum:arcanedilettantespells", reason = "Arcane Dilettante daily spells" } },
+  { phase = "class", action = { action = "define_variable", name = "ArcaneDilettanteMaxLevel", expression = "if(ClassLevel_factotum>=18,7,if(ClassLevel_factotum>=15,6,if(ClassLevel_factotum>=13,5,if(ClassLevel_factotum>=10,4,if(ClassLevel_factotum>=8,3,if(ClassLevel_factotum>=5,2,if(ClassLevel_factotum>=3,1,0)))))))" }, source = { source = "ds_factotum", rule_id = "35e:ds_factotum:factotum:arcanedilettantemaxlevel", reason = "Arcane Dilettante maximum spell level" } },
+  { phase = "class", action = { action = "define_variable", name = "OpportunisticPietyUses", expression = "if(ClassLevel_factotum>=5,3+max(INT,0),0)" }, source = { source = "ds_factotum", rule_id = "35e:ds_factotum:factotum:opportunisticpietyuses", reason = "Opportunistic Piety daily uses" } },
+  { phase = "class", action = { action = "modify_formula", target = "AC.Dodge", expression = "if(ClassLevel_factotum>=16,max(INT,0),0)", bonus_type = "Dodge", source = { source = "ds_factotum", rule_id = "35e:ds_factotum:factotum:ac.dodge", reason = "Improved Cunning Defense INT dodge bonus to AC" } }, source = { source = "ds_factotum", rule_id = "35e:ds_factotum:factotum:ac.dodge", reason = "Improved Cunning Defense INT dodge bonus to AC" } },
+]
+features = [
+  { level = 1, anchor = "cunning_insight", name = "Cunning Insight", summary = "Ex: Before rolling an attack roll, weapon damage roll, or saving throw, spend 1 inspiration point (no action) to gain a competence bonus equal to your Int modifier on that roll." },
+  { level = 1, anchor = "cunning_knowledge", name = "Cunning Knowledge", summary = "Ex: When making a check with a skill in which you have >= 1 rank, spend 1 inspiration point to gain a bonus equal to your Factotum level (max 1/day per skill)." },
+  { level = 1, name = "Inspiration (2 pts), Cunning Insight, Cunning Knowledge, Trapfinding", summary = "Begins each encounter with 2 inspiration points. Cunning Insight spends 1 point to add INT modifier to an attack roll, damage roll, or saving throw. Cunning Knowledge spends 1 point to add Factotum level to a skill check (1/day per skill). Trapfinding as Rogue.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "inspiration" },
+  { level = 1, anchor = "trapfinding", name = "Trapfinding", summary = "Ex: Use Search to locate traps with DC > 20 and Disable Device to bypass traps or disarm magic traps (DC 25 + spell level)." },
+  { level = 1, anchor = "proficiencies", name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, light armor, and shields (except tower shields). Arcane Dilettante spells are used as spell-like abilities and incur no arcane spell failure in armor." },
+  { level = 2, name = "Arcane Dilettante (1 spell, 1st level), Inspiration (3 pts)", summary = "Prepares 1 Sorcerer/Wizard spell per day as a spell-like ability (max 1st level, CL = Factotum level). Inspiration pool increases to 3.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "arcane_dilettante" },
+  { level = 3, name = "Brains Over Brawn, Cunning Defense", summary = "Brains Over Brawn adds INT modifier to Strength and Dexterity checks and all Strength- and Dexterity-based skill checks. Cunning Defense spends 1 inspiration point to add INT modifier as a dodge bonus to AC against one opponent for 1 round.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "brains_over_brawn" },
+  { level = 3, anchor = "cunning_defense", name = "Cunning Defense", summary = "Ex: Free action: spend 1 inspiration point to gain your Int bonus as a dodge bonus to AC against one opponent for 1 round (functions even in medium/heavy armor; max 1/turn per foe)." },
+  { level = 4, name = "Arcane Dilettante (2 spells), Cunning Strike", summary = "Prepares 2 spells/day via Arcane Dilettante. Cunning Strike spends 1 inspiration point to gain +1d6 sneak attack damage.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "cunning_strike" },
+  { level = 5, name = "Inspiration (4 pts), Arcane Dilettante (2nd level), Opportunistic Piety", summary = "Inspiration pool 4; max spell level 2nd. Opportunistic Piety (3 + INT mod/day) spends 1 inspiration point to heal 2d6 + level + INT mod HP or turn undead.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "opportunistic_piety" },
+  { level = 7, name = "Arcane Dilettante (3 spells)", summary = "Prepares 3 spells/day via Arcane Dilettante.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 8, name = "Inspiration (5 pts), Arcane Dilettante (3rd level), Cunning Surge", summary = "Inspiration pool 5; max spell level 3rd. Cunning Surge spends 3 inspiration points to take an extra standard action on the turn.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "cunning_surge" },
+  { level = 9, name = "Arcane Dilettante (4 spells)", summary = "Prepares 4 spells/day via Arcane Dilettante.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "Arcane Dilettante (4th level)", summary = "Max Arcane Dilettante spell level increases to 4th.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 11, name = "Inspiration (6 pts), Cunning Breach", summary = "Inspiration pool 6. Cunning Breach spends 2 inspiration points to ignore a target's spell resistance and damage reduction for 1 round.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "cunning_breach" },
+  { level = 12, name = "Arcane Dilettante (5 spells)", summary = "Prepares 5 spells/day via Arcane Dilettante.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 13, name = "Arcane Dilettante (5th level), Cunning Dodge", summary = "Max spell level 5th. Cunning Dodge spends 4 inspiration points as an immediate action to ignore lethal HP damage that would reduce Factotum to 0 or fewer HP (1/day).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "cunning_dodge" },
+  { level = 14, name = "Inspiration (7 pts), Arcane Dilettante (6 spells)", summary = "Inspiration pool 7; prepares 6 spells/day.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 15, name = "Arcane Dilettante (6th level)", summary = "Max Arcane Dilettante spell level increases to 6th.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 16, name = "Improved Cunning Defense", summary = "Gains INT modifier as a permanent dodge bonus to AC in light or no armor without spending inspiration points.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "improved_cunning_defense" },
+  { level = 17, name = "Inspiration (8 pts), Arcane Dilettante (7 spells)", summary = "Inspiration pool 8; prepares 7 spells/day.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 18, name = "Arcane Dilettante (7th level)", summary = "Max Arcane Dilettante spell level increases to 7th.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 19, name = "Cunning Brilliance", summary = "Choose 3 extraordinary class features from standard classes (up to 15th-level equivalent); spend 4 inspiration points as a free action to emulate one for 1 minute (1/day each).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "cunning_brilliance" },
+  { level = 20, name = "Inspiration (10 pts), Arcane Dilettante (8 spells)", summary = "Inspiration pool 10; prepares 8 spells/day.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light"], shields = ["buckler", "light", "heavy"] },
+]
+feature_values = [
+  { at_level = 1, name = "Inspiration", values = { points = "if(CLASSLEVEL>=20,10,if(CLASSLEVEL>=2,3+floor((CLASSLEVEL-2)/3),2))", cunning_insight_bonus = "max(INT,0)", cunning_knowledge_bonus = "CLASSLEVEL" }, classification = { kind = "extraordinary", source = "Dungeonscape p.16" } },
+  { at_level = 1, name = "Cunning Insight", values = { competence_bonus = "INT" }, classification = { kind = "extraordinary", source = "Dungeonscape p.16" } },
+  { at_level = 1, name = "Cunning Knowledge", values = { skill_bonus = "CLASSLEVEL" }, classification = { kind = "extraordinary", source = "Dungeonscape p.16" } },
+  { at_level = 2, name = "Arcane Dilettante", values = { spells_prepared = "1+if(CLASSLEVEL>=4,1,0)+if(CLASSLEVEL>=7,1,0)+if(CLASSLEVEL>=9,1,0)+if(CLASSLEVEL>=12,1,0)+if(CLASSLEVEL>=14,1,0)+if(CLASSLEVEL>=17,1,0)+if(CLASSLEVEL>=20,1,0)", max_spell_level = "1+if(CLASSLEVEL>=5,1,0)+if(CLASSLEVEL>=8,1,0)+if(CLASSLEVEL>=10,1,0)+if(CLASSLEVEL>=13,1,0)+if(CLASSLEVEL>=15,1,0)+if(CLASSLEVEL>=18,1,0)", caster_level = "CLASSLEVEL", save_dc_base = "10+INT", spells = "if(CLASSLEVEL>=20,8,if(CLASSLEVEL>=17,7,if(CLASSLEVEL>=14,6,if(CLASSLEVEL>=12,5,if(CLASSLEVEL>=9,4,if(CLASSLEVEL>=7,3,if(CLASSLEVEL>=4,2,1)))))))", max_level = "if(CLASSLEVEL>=18,7,if(CLASSLEVEL>=15,6,if(CLASSLEVEL>=13,5,if(CLASSLEVEL>=10,4,if(CLASSLEVEL>=8,3,if(CLASSLEVEL>=5,2,if(CLASSLEVEL>=3,1,0)))))))" }, classification = { kind = "spell_like", source = "Dungeonscape p.16" } },
+  { at_level = 3, name = "Brains Over Brawn", values = { str_dex_check_bonus = "max(INT,0)", bonus = "max(INT,0)" }, classification = { kind = "extraordinary", source = "Dungeonscape p.17" } },
+  { at_level = 3, name = "Cunning Defense", values = { dodge_ac_bonus = "max(INT,0)" }, classification = { kind = "extraordinary", source = "Dungeonscape p.17" } },
+  { at_level = 4, name = "Cunning Strike", values = { sneak_attack_d6_per_point = "1" }, classification = { kind = "extraordinary", source = "Dungeonscape p.17" } },
+  { at_level = 5, name = "Opportunistic Piety", values = { heal_or_undead_damage = "2*CLASSLEVEL+INT", turning_level = "CLASSLEVEL", heal_base = "2*CLASSLEVEL+INT" }, daily_uses = "3+max(INT,0)", classification = { kind = "supernatural", source = "Dungeonscape p.17" } },
+  { at_level = 8, name = "Cunning Surge", values = { inspiration_cost = "3", extra_standard_actions = "1" }, classification = { kind = "extraordinary", source = "Dungeonscape p.17" } },
+  { at_level = 11, name = "Cunning Breach", values = { inspiration_cost = "2", duration_rounds = "1" }, classification = { kind = "supernatural", source = "Dungeonscape p.17" } },
+  { at_level = 13, name = "Cunning Dodge", values = { inspiration_cost = "4" }, daily_uses = "1", classification = { kind = "extraordinary", source = "Dungeonscape p.17" } },
+  { at_level = 16, name = "Improved Cunning Defense", values = { dodge_ac_bonus = "max(INT,0)" }, classification = { kind = "extraordinary", source = "Dungeonscape p.17" } },
+  { at_level = 19, name = "Cunning Brilliance", values = { abilities_chosen = "3", inspiration_cost = "4", max_copied_level = "15", duration_rounds = "10" }, classification = { kind = "extraordinary", source = "Dungeonscape p.17" } },
+]
+
+[[classes]]
+id = "Beast Heart Adept"
+name = "Beast Heart Adept"
+zh_name = "兽心行者"
+description = "10-level full-BAB d8 dungeon monster-tamer prestige class bonding up to three magical beast or aberration Monstrous Companions and granting Monster Empathy, Monster Lore, Monstrous Flank, Monstrous Tactics, and party-wide Monstrous Team-Up."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Climb",
+  "Concentration",
+  "Craft",
+  "Diplomacy",
+  "Handle Animal",
+  "Heal",
+  "Jump",
+  "Knowledge (Arcana)",
+  "Knowledge (Dungeoneering)",
+  "Knowledge (Nature)",
+  "Knowledge (The Planes)",
+  "Profession",
+  "Ride",
+  "Survival",
+  "Swim",
+]
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Handle Animal", is_type = false, min_ranks = 8 },
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 4 },
+    { name = "Knowledge (Dungeoneering)", is_type = false, min_ranks = 4 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Animal Affinity" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "MonstrousCompanionLVL", initial = { numerator = 0, denominator = 1 } }, source = { source = "Dungeonscape p.48", reason = "Beast Heart Adept Monstrous Companion progression" } },
+  { phase = "class", action = { action = "modify_variable", names = ["MonstrousCompanionLVL"], expression = "ClassLevel_beast_20heart_20adept", source = { source = "Dungeonscape p.48", reason = "Beast Heart Adept level" } }, source = { source = "Dungeonscape p.48", reason = "Beast Heart Adept Monstrous Companion" } },
+]
+page = 48
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new proficiency with any weapon or armor. Entry special requirement: spend at least 1 week living alone in a dungeon complex." },
+  { level = 1, anchor = "monstrous_companion", name = "Monstrous Companion", summary = "Ex: Bond a dungeon magical beast or aberration companion (1st: Ankheg, Blink Dog, Giant Eagle, Giant Owl, 4-HD Hippogriff, 4-HD Krenshar, Otyugh, Owlbear, Pegasus, or Worg; 3rd [lvl -2]: Digester, Girallon, Manticore, Winter Wolf; 5th [lvl -4]: Chimera, Wyvern; 7th [lvl -6]: Chuul, Destrachan, Dragonne; 9th [lvl -8]: Behir, Gray Render, Yrthak). Companion with Int >= 3 matches your alignment; gains Link, Bonus Tricks, +2 HD/+2 NA/+1 Str & Con per 2 levels (3rd, 5th, 7th, 9th), Evasion (3rd), Devotion (5th), and Improved Evasion (9th)." },
+  { level = 1, anchor = "monster_empathy", name = "Monster Empathy", summary = "Ex: Functions as Wild Empathy on magical beasts of any Int (or animals and Int 1–2 aberrations at -4; stacks with Wild Empathy class levels and removes animal penalty; +2 synergy with 5+ Handle Animal ranks)." },
+  { level = 1, anchor = "monster_handler", name = "Monster Handler", summary = "Ex: Make Handle Animal checks regarding Int 1–2 magical beasts and aberrations without penalty." },
+  { level = 2, anchor = "monster_lore", name = "Monster Lore", summary = "Ex: Roll 1d20 + Beast Heart Adept level + Int mod (+ Bard and Loremaster levels) to identify any living creature and its special abilities/weaknesses (usable alongside normal Knowledge checks)." },
+  { level = 4, anchor = "monstrous_flank", name = "Monstrous Flank", summary = "Ex: When flanking a foe with one of your monstrous companions, both you and the companion gain an extra +2 bonus on attack rolls and +2 bonus on damage rolls against that foe." },
+  { level = 5, anchor = "extra_companion_5", name = "Extra Monstrous Companion (2nd)", summary = "Ex: Gain a 2nd monstrous companion calculated at effective Beast Heart Adept level = class level - 4." },
+  { level = 7, anchor = "monstrous_tactics", name = "Monstrous Tactics", summary = "Ex: When one of your monstrous companions hits an opponent in melee, that foe provokes an AoO from you (max 1/round per target); companions never grant soft cover against your ranged attacks or spells." },
+  { level = 9, anchor = "extra_companion_9", name = "Extra Monstrous Companion (3rd)", summary = "Ex: Gain a 3rd monstrous companion calculated at effective Beast Heart Adept level = class level - 8." },
+  { level = 10, anchor = "monstrous_team_up", name = "Monstrous Team-Up", summary = "Ex: All members of your adventuring party gain the benefits of your Monstrous Flank and Monstrous Tactics abilities." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Monstrous Companion", values = { companion_count = "1+if(CLASSLEVEL>=5,1,0)+if(CLASSLEVEL>=9,1,0)" }, classification = { kind = "extraordinary", source = "Dungeonscape p.48" } },
+  { at_level = 1, name = "Monster Empathy", values = { check_bonus = "CLASSLEVEL+CHA" }, classification = { kind = "extraordinary", source = "Dungeonscape p.49" } },
+  { at_level = 2, name = "Monster Lore", values = { check_bonus = "CLASSLEVEL+INT" }, classification = { kind = "extraordinary", source = "Dungeonscape p.50" } },
+  { at_level = 4, name = "Monstrous Flank", values = { flank_attack_bonus = "2", flank_damage_bonus = "2" }, classification = { kind = "extraordinary", source = "Dungeonscape p.50" } },
+]
+
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Trapsmith"
+name = "Trapsmith"
+zh_name = "陷阱工匠"
+description = "5-level d6 trap-mastery and fast-progression Int-based spontaneous arcane prestige class (1st–3rd level spells including 1st-level Haste and Dispel Magic) with Booby Traps, Master Disarmer, Arrow Proof DR 5/—, Unweave, Spell Proof SR, and immediate-action Avoid Disaster."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = [
+  "Appraise",
+  "Craft",
+  "Disable Device",
+  "Escape Artist",
+  "Knowledge (Architecture and Engineering)",
+  "Listen",
+  "Open Lock",
+  "Profession",
+  "Search",
+  "Sleight of Hand",
+  "Spot",
+  "Use Rope",
+]
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Craft (Trapmaking)", is_type = false, min_ranks = 8 },
+    { name = "Disable Device", is_type = false, min_ranks = 8 },
+    { name = "Open Lock", is_type = false, min_ranks = 5 },
+    { name = "Search", is_type = false, min_ranks = 8 },
+  ], min_count = 4 } },
+  { special_ability = { prefixes = ["Trapfinding"], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "TrapSenseBonus", initial = { numerator = 0, denominator = 1 } }, source = { source = "Dungeonscape p.54", reason = "Trapsmith Trap Sense" } },
+  { phase = "class", action = { action = "modify_variable", names = ["TrapSenseBonus"], expression = "floor((ClassLevel_trapsmith+1)/2)", source = { source = "Dungeonscape p.54", reason = "Trapsmith Trap Sense (+1 at 1st, 3rd, 5th)" } }, source = { source = "Dungeonscape p.54", reason = "Trapsmith Trap Sense" } },
+]
+page = 53
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new proficiency with any weapon or armor." },
+  { level = 1, anchor = "spells", name = "Spellcasting", summary = "Int-based spontaneous arcane spellcasting from the Trapsmith list (1st–3rd level spells; arcane spell failure applies in armor)." },
+  { level = 1, anchor = "booby_traps", name = "Booby Traps (Simple)", summary = "Ex: Quickly rig simple mechanical booby traps (typically 1 full-round action) via Craft (trapmaking): Search DC = check result, Disable Device DC = floor(check / 2)." },
+  { level = 1, anchor = "master_disarmer", name = "Master Disarmer", summary = "Ex: Add your Trapsmith class level as a bonus on Search, Disable Device, and Open Lock checks involving traps." },
+  { level = 1, anchor = "trap_sense_1", name = "Trap Sense +1", summary = "Ex: +1 bonus on Reflex saves to avoid traps and +1 dodge bonus to AC against trap attacks (+2 at 3rd, +3 at 5th; stacks with other Trap Sense)." },
+  { level = 2, anchor = "arrow_proof", name = "Arrow Proof (DR 5/— vs. Traps)", summary = "Su: Gain DR 5/— against physical trap attacks (arrows, blades, crushing blocks, pits; stacks with other DR against traps)." },
+  { level = 2, anchor = "quick_fingers", name = "Quick Fingers", summary = "Ex: Disarm traps faster (Simple: 1 move action, Tricky: 1 standard action, Difficult: 1 full-round action, Wicked: 1d4 rounds; or 1d3 rounds on Difficult/Wicked if you also hold the Rogue Quick Fingers ACF)." },
+  { level = 3, anchor = "booby_traps_advanced", name = "Booby Traps (Advanced), Trap Sense +2 & Unweave", summary = "Upgrade known booby traps to advanced versions; Trap Sense rises to +2. Su Unweave: 3/day target a magic trap (including alarm, glyph of warding, symbol spells) as targeted dispel magic at CL = 5 + Trapsmith level." },
+  { level = 4, anchor = "dance_through_danger", name = "Dance through Danger & Spell Proof", summary = "Ex Dance through Danger: beating a trap's Search DC by >= 5 lets you move past it without triggering it. Su Spell Proof: gain SR 15 + Trapsmith level against magic traps." },
+  { level = 5, anchor = "avoid_disaster", name = "Avoid Disaster & Trap Sense +3", summary = "Trap Sense reaches +3. Su Avoid Disaster: 1/day when a trap is sprung, attempt an immediate-action Disable Device check to disable it and negate its activation." },
+]
+[classes.casting]
+ability = "INT"
+mode = "spontaneous"
+power = "arcane"
+slots = [
+  { level = 1, slots = [0, 1] },
+  { level = 2, slots = [0, 2] },
+  { level = 3, slots = [0, 2, 1] },
+  { level = 4, slots = [0, 3, 2] },
+  { level = 5, slots = [0, 3, 3, 1] },
+]
+known = [
+  { level = 1, slots = [0, 2] },
+  { level = 2, slots = [0, 3] },
+  { level = 3, slots = [0, 3, 2] },
+  { level = 4, slots = [0, 4, 3] },
+  { level = 5, slots = [0, 4, 3, 2] },
+]
+[classes.magic]
+first_spell_level = 1
+feature_values = [
+  { at_level = 1, name = "Master Disarmer", values = { trap_skill_bonus = "CLASSLEVEL" }, classification = { kind = "extraordinary", source = "Dungeonscape p.54" } },
+  { at_level = 1, name = "Trap Sense", values = { bonus = "floor((CLASSLEVEL+1)/2)" }, classification = { kind = "extraordinary", source = "Dungeonscape p.54" } },
+  { at_level = 2, name = "Arrow Proof", values = { trap_dr = "5" }, classification = { kind = "supernatural", source = "Dungeonscape p.55" } },
+  { at_level = 3, name = "Unweave", values = { dispel_caster_level = "5+CLASSLEVEL" }, daily_uses = "3", classification = { kind = "supernatural", source = "Dungeonscape p.55" } },
+  { at_level = 4, name = "Spell Proof", values = { trap_spell_resistance = "15+CLASSLEVEL" }, classification = { kind = "supernatural", source = "Dungeonscape p.55" } },
+  { at_level = 5, name = "Avoid Disaster", values = {}, daily_uses = "1", classification = { kind = "supernatural", source = "Dungeonscape p.55" } },
+]
+
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Dungeon Lord"
+name = "Dungeon Lord"
+zh_name = "地下城领主"
+description = "5-level d8 villainous dungeon-overlord prestige class bonding a monstrous or goblinoid/kobold mastermind to a specific dungeon complex with trap immunity, Horde Lord ally buffs, Dungeon Step teleportation, Complete Awareness scrying, Animate Objects, Dungeon Defender, and bonus Leadership."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "Craft",
+  "Disable Device",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Architecture and Engineering)",
+  "Listen",
+  "Move Silently",
+  "Open Lock",
+  "Search",
+  "Spot",
+  "Swim",
+  "Use Rope",
+]
+requirements = [
+  { total_bab = { min = 5 } },
+  { stat = { stat = "INT", min = 10 } },
+  { race_matches = { specs = [
+    { kind = "creature_type", value = "Aberration" },
+    { kind = "creature_type", value = "Dragon" },
+    { kind = "creature_type", value = "Fey" },
+    { kind = "creature_type", value = "Magical Beast" },
+    { kind = "creature_type", value = "Monstrous Humanoid" },
+    { kind = "creature_type", value = "Outsider" },
+    { kind = "creature_type", value = "Undead" },
+    { kind = "subtype", value = "Goblinoid" },
+    { kind = "subtype", value = "Kobold" },
+    { kind = "name", value = "Kobold" },
+  ], min_count = 1 } },
+]
+page = 107
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon or armor proficiencies. Entry special requirements: NPC/dungeon overlord with complete familiarity with chosen dungeon complex, plus ability to cast spells or use any SLA or Su ability." },
+  { level = 1, anchor = "dungeon_mastery", name = "Dungeon Mastery", summary = "Ex: Inside your dungeon, move at normal speed while blinded or over difficult terrain, pass through dungeon traps without triggering them, automatically notice any chamber alteration, gain +8 on Survival checks to track, and open/close any door or secret door as a free action." },
+  { level = 1, anchor = "horde_lord", name = "Horde Lord (+1)", summary = "Ex: While you live, allies within your dungeon gain +1 on attack rolls and weapon damage rolls (+2 at 5th level)." },
+  { level = 2, anchor = "dungeon_step", name = "Dungeon Step", summary = "Su: Use dimension door (self only, CL = Hit Dice) to any location in your dungeon up to max(Int mod, 1) times/day." },
+  { level = 3, anchor = "complete_awareness", name = "Complete Awareness", summary = "Su: Use clairaudience/clairvoyance at will (CL = Hit Dice) to view any chamber in your dungeon, and receive an automatic mental alarm whenever any creature enters the dungeon (revealing entry point)." },
+  { level = 3, anchor = "dungeon_minions", name = "Dungeon Minions", summary = "Ex: Allies in your dungeon can open/close doors and secret doors as free actions and ignore persistent dungeon difficult terrain." },
+  { level = 4, anchor = "animate_objects", name = "Animate Objects", summary = "Sp: 1/day cast animate objects (CL = Hit Dice) on objects within your dungeon." },
+  { level = 5, anchor = "dungeon_defender", name = "Dungeon Defender, Horde Lord (+2) & Leadership", summary = "Ex Dungeon Defender: when facing intruders in your dungeon, gain fear immunity, +2 morale bonus on attacks, damage, saves, and checks, and +1 save DC on all spells, SLAs, and Su abilities. Horde Lord rises to +2. Gain Leadership as a bonus feat (or +4 Leadership score if already possessed)." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 5, feat = "Leadership" },
+]
+feature_values = [
+  { at_level = 1, name = "Horde Lord", values = { ally_attack_and_damage_bonus = "if(CLASSLEVEL>=5,2,1)" }, classification = { kind = "extraordinary", source = "Dungeonscape p.108" } },
+  { at_level = 2, name = "Dungeon Step", values = {}, daily_uses = "max(INT,1)", classification = { kind = "supernatural", source = "Dungeonscape p.108" } },
+  { at_level = 4, name = "Animate Objects", values = {}, daily_uses = "1", classification = { kind = "spell_like", source = "Dungeonscape p.109" } },
+  { at_level = 5, name = "Dungeon Defender", values = { morale_bonus = "2", save_dc_bonus = "1" }, classification = { kind = "extraordinary", source = "Dungeonscape p.109" } },
+]
+
+# ==============================================================================
+# Beast Heart Adept — Monstrous Companion Rosters & Progression (pp. 48–49)
+# ==============================================================================
+
+[[companion_mods]]
+id = "MonstrousCompanion_Races_1"
+companion_type = "Monstrous Companion"
+master_variable = "MonstrousCompanionLVL"
+master_level = 1
+hit_dice_bonus = 0
+abilities = ["1st-Level Monstrous Companion Selection (Hippogriff and Krenshar begin at 4 HD)"]
+races = ["Ankheg", "Blink Dog", "Giant Eagle", "Giant Owl", "Hippogriff", "Krenshar", "Otyugh", "Owlbear", "Pegasus", "Worg"]
+page = 48
+
+[[companion_mods]]
+id = "MonstrousCompanion_Races_3"
+companion_type = "Monstrous Companion"
+master_variable = "MonstrousCompanionLVL"
+master_level = 3
+hit_dice_bonus = 0
+abilities = ["Alternative Monstrous Companion (Effective Level -2)"]
+races = ["Digester", "Girallon", "Manticore", "Winter Wolf"]
+page = 49
+
+[[companion_mods]]
+id = "MonstrousCompanion_Races_5"
+companion_type = "Monstrous Companion"
+master_variable = "MonstrousCompanionLVL"
+master_level = 5
+hit_dice_bonus = 0
+abilities = ["Alternative Monstrous Companion (Effective Level -4)"]
+races = ["Chimera", "Wyvern"]
+page = 49
+
+[[companion_mods]]
+id = "MonstrousCompanion_Races_7"
+companion_type = "Monstrous Companion"
+master_variable = "MonstrousCompanionLVL"
+master_level = 7
+hit_dice_bonus = 0
+abilities = ["Alternative Monstrous Companion (Effective Level -6)"]
+races = ["Chuul", "Destrachan", "Dragonne"]
+page = 49
+
+[[companion_mods]]
+id = "MonstrousCompanion_Races_9"
+companion_type = "Monstrous Companion"
+master_variable = "MonstrousCompanionLVL"
+master_level = 9
+hit_dice_bonus = 0
+abilities = ["Alternative Monstrous Companion (Effective Level -8)"]
+races = ["Behir", "Gray Render", "Yrthak"]
+page = 49
+
+[[companion_mods]]
+id = "MonstrousCompanionLVL=1"
+companion_type = "Monstrous Companion"
+master_variable = "MonstrousCompanionLVL"
+master_level = 1
+hit_dice_bonus = 0
+abilities = ["Link (Ex)", "Bonus Tricks (1)"]
+page = 49
+
+[[companion_mods]]
+id = "MonstrousCompanionLVL=3"
+companion_type = "Monstrous Companion"
+master_variable = "MonstrousCompanionLVL"
+master_level = 3
+hit_dice_bonus = 2
+abilities = ["Evasion (Ex)", "Bonus Tricks (+1)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+  { target = "STAT.CON", formula = "1" },
+]
+page = 49
+
+[[companion_mods]]
+id = "MonstrousCompanionLVL=5"
+companion_type = "Monstrous Companion"
+master_variable = "MonstrousCompanionLVL"
+master_level = 5
+hit_dice_bonus = 2
+abilities = ["Devotion (Ex)", "Bonus Tricks (+1)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+  { target = "STAT.CON", formula = "1" },
+]
+page = 49
+
+[[companion_mods]]
+id = "MonstrousCompanionLVL=7"
+companion_type = "Monstrous Companion"
+master_variable = "MonstrousCompanionLVL"
+master_level = 7
+hit_dice_bonus = 2
+abilities = ["Bonus Tricks (+1)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+  { target = "STAT.CON", formula = "1" },
+]
+page = 49
+
+[[companion_mods]]
+id = "MonstrousCompanionLVL=9"
+companion_type = "Monstrous Companion"
+master_variable = "MonstrousCompanionLVL"
+master_level = 9
+hit_dice_bonus = 2
+abilities = ["Improved Evasion (Ex)", "Bonus Tricks (+1)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+  { target = "STAT.CON", formula = "1" },
+]
+page = 49

@@ -1,0 +1,446 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Dragon Magazine #313 (November 2003 — "Races of Power")
+# Playable Races (2), Prestige Classes (1), Feats (20), Spells (1),
+# Equipment Modifiers (1), and Magic Equipment (8)
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - Feats already canonically owned by later 3.5e hardcover/compendium volumes
+#     are omitted to prevent duplicate IDs:
+#       * Pack Feint & Pack Tactics (p. 31) -> dragon_compendium_1
+#       * Agile Tyrant & Skilled Telekinetic (pp. 57–58) -> lords_of_madness
+#   - Spells already canonically owned by spell_compendium are omitted:
+#       * Dispel Ward (p. 89) & Sarcophagus of Stone (p. 90) -> spell_compendium
+#   - Lycanthrope racial progression pseudo-classes ("Animal Ancestry", pp. 22–30)
+#     are omitted per strict non-monster-class schema rules.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Playable Races — "Born of Death" & "Ghost Elves" (2 Races)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Mortif"
+name = "Mortif (Deathtouched)"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Native"]
+ability_adjustments = { CON = -2, WIS = 2, CHA = 4 }
+favored_class = "Sorcerer"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Intimidate,Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dm313", reason = "Mortif grave-born demeanor and stealth" } } }, source = { source = "dm313", reason = "Mortif racial skill bonuses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cold Resistance 5 & Electricity Resistance 5 (Ex)" }, source = { source = "dm313", reason = "Mortif resistances" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Chill Touch (Sp: 1/day, caster level equals character level [min 1st], Cha-based save DC)" }, source = { source = "dm313", reason = "Mortif spell-like ability" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common" }, source = { source = "dm313", reason = "Mortif automatic language" } },
+]
+summary = "Medium Outsider (Native; 'Deathtouched' mortal scion of distant undead lineage); -2 Con, +2 Wis, +4 Cha; speed 30 ft.; Darkvision 60 ft.; +2 racial Intimidate and Move Silently; Cold Resistance 5 and Electricity Resistance 5; Chill Touch 1/day (CL = character level); Favored Class: Sorcerer; LA +1."
+page = 66
+
+[[races]]
+id = "Ghost Elf"
+name = "Elf, Ghost"
+species_family = "Elf"
+branch_axis = "subrace"
+counts_as = ["Elf"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf"]
+ability_adjustments = { DEX = 2, CON = -4, INT = 2 }
+favored_class = "Wizard"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Search,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dm313", reason = "Ghost Elf keen senses" } } }, source = { source = "dm313", reason = "Ghost Elf racial skill bonuses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Elven Immunities & Blade Training (Ex: immunity to magic sleep effects, +2 racial saves vs. enchantment, +1 racial attack with short swords and scimitars, automatic Search check within 5 ft. of secret doors)" }, source = { source = "dm313", reason = "Ghost Elf elven traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Luminescent (Ex: skin sheds soft candle-strength light in a 5-ft. radius; suppress or resume as a free action)" }, source = { source = "dm313", reason = "Ghost Elf luminescence" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Ethereal Power (Sp: invoke 1/day one cumulative planar effect unlocked by character level — 1st: Slip Bindings [+10 racial Escape Artist & slip restraints for 1 round/level], 4th: See Invisibility, 6th: Blink, 14th: Ethereal Jaunt, 16th: Plane Shift [Material/Ethereal])" }, source = { source = "dm313", reason = "Ghost Elf Ethereal Power" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Elven" }, source = { source = "dm313", reason = "Ghost Elf automatic languages" } },
+]
+summary = "Medium Humanoid (Elf; Ethereal-adapted elven subrace); +2 Dex, -4 Con, +2 Int; speed 30 ft.; Low-Light Vision; sleep immunity, +2 saves vs. enchantment, +2 Listen/Search/Spot, +1 attack with short swords & scimitars; Luminescent 5-ft. glow (at-will toggle); cumulative 1/day Ethereal Power (Slip Bindings L1, See Invisibility L4, Blink L6, Ethereal Jaunt L14, Plane Shift L16); Favored Class: Wizard; LA +1."
+page = 71
+
+# ------------------------------------------------------------------------------
+# Section 2: Prestige Class — "Brain Power: Secrets of the Illithids" (p. 50)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Mind Mage"
+name = "Mind Mage"
+zh_name = "心灵法师"
+description = "10-level arcane/psionic psi-spell master (8/10 arcane spellcasting, 8/10 psionic manifesting) converting power points and spell slots via Psionic Components, Compensation, Force Touch, Focus of Discipline, and Twin Wells caster/manifester level stacking."
+kind = "prestige"
+psionic = true
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Autohypnosis",
+  "Concentration",
+  "TYPE.Craft",
+  "TYPE.Knowledge",
+  "Psicraft",
+  "Spellcraft",
+]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 2 }], count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "PsiSpell" }], excluded = [], min_count = 2 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "psionic" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "psionic" },
+  { level = 5, scope = "arcane" },
+  { level = 5, scope = "psionic" },
+  { level = 6, scope = "arcane" },
+  { level = 6, scope = "psionic" },
+  { level = 7, scope = "arcane" },
+  { level = 7, scope = "psionic" },
+  { level = 8, scope = "arcane" },
+  { level = 8, scope = "psionic" },
+  { level = 9, scope = "arcane" },
+  { level = 9, scope = "psionic" },
+  { level = 10, scope = "arcane" },
+  { level = 10, scope = "psionic" },
+]
+page = 50
+features = [
+  { level = 1, anchor = "class_skills_choice", name = "Psi-Spell Training & +1 Arcane Spellcasting", summary = "Add any two skills from a prior arcane or psionic class to Mind Mage class skills; gain +1 level of an existing arcane spellcasting class (advances arcane at L1, L3, and L5–L10; advances psionic manifesting at L2, L4, and L5–L10)." },
+  { level = 1, anchor = "psionic_components", name = "Psionic Components", summary = "Ex: Spend 2 power points per spell level when casting a spell to omit its verbal, somatic, and inexpensive material components (<= 1 gp)." },
+  { level = 2, anchor = "compensation", name = "Compensation & +1 Psionic Manifesting", summary = "Ex: Pay metamagic slot increases with power points (3 PP per +1 slot level) or pay metapsionic PP costs by expending spell slots (2 PP covered per spell level expended); +1 psionic manifesting level." },
+  { level = 3, anchor = "arcane_3", name = "+1 Arcane Spellcasting", summary = "Gain +1 level of an existing arcane spellcasting class." },
+  { level = 4, anchor = "force_touch", name = "Force Touch & +1 Psionic Manifesting", summary = "Su: Deliver touch-range arcane spells at range through a simultaneously manifested psionic [Force] attack power; +1 psionic manifesting level." },
+  { level = 5, anchor = "twin_wells", name = "Twin Wells & Dual Advancement", summary = "Su: 1/day as a full-round action for 24 hours, add your full Mind Mage level to EITHER your arcane caster level OR your psionic manifester level; +1 arcane and +1 psionic level." },
+  { level = 6, anchor = "magical_reinforcement", name = "Magical Reinforcement", summary = "Su: Channel arcane reserves to heighten a manifested psionic power's effective level by +1 without paying extra power points (uses/day scale with class level)." },
+  { level = 7, anchor = "focus_of_discipline", name = "Focus of Discipline", summary = "Ex: Spend 8 power points per spell level reduced to cast a spell from a lower-level slot (min 1st), or expend a spell slot to reduce a manifested power's base PP cost by 2 PP per spell level expended (min 1 PP)." },
+  { level = 8, anchor = "painful_premonition", name = "Painful Premonition", summary = "Su: Impart a jarring psychic premonition immediately before your damaging spell or power strikes, imposing a penalty on the target's saving throw or AC against that effect." },
+  { level = 9, anchor = "dual_9", name = "Dual Advancement (+1 Arcane & +1 Psionic)", summary = "Gain +1 level of an existing arcane spellcasting class and +1 level of an existing psionic manifesting class." },
+  { level = 10, anchor = "twin_wells_same_source", name = "Twin Wells (Same Source)", summary = "Su: Twin Wells now adds your full Mind Mage class level to BOTH your arcane caster level AND your psionic manifester level simultaneously for 24 hours, and combines key casting/manifesting ability modifiers for Psi-Spell effects." },
+]
+
+# ------------------------------------------------------------------------------
+# Section 3: Feats — "Animal Ancestry", "Brain Power", "Eye Wares" & Set (20 Feats)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Crushing Hug"
+name = "Crushing Hug"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { total_bab = { min = 3 } },
+]
+summary = "Requires Improved Grab: Whenever you succeed on a grapple check to deal damage with a primary natural attack, add 2x your Strength bonus to the damage dealt."
+page = 30
+
+[[feats]]
+id = "Gore Toss"
+name = "Gore Toss"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 4 } },
+]
+summary = "Requires gore natural attack: After hitting an opponent with a gore attack, attempt a free-action trip against that foe without provoking AoOs (if you fail, the target cannot counter-trip you)."
+page = 30
+
+[[feats]]
+id = "Hamstring Attack"
+name = "Hamstring Attack"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { stat = { stat = "DEX", min = 15 } },
+  { total_bab = { min = 4 } },
+]
+summary = "When you score a critical hit with a slashing or piercing natural weapon, halve the target's land speed for 1d4 rounds (Fort DC 10 + 1/2 character level + Str mod reduces duration to 1 round)."
+page = 31
+
+[[feats]]
+id = "Moonwarrior"
+name = "Moonwarrior"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "STR", min = 15 } },
+]
+summary = "Requires Low-Light Vision: Gain a +1 morale bonus on attack rolls in low-light illumination (starlight, torchlight, Light spells), plus a +1 morale bonus on weapon damage rolls under direct moonlight."
+page = 31
+
+[[feats]]
+id = "Agitated Causticity"
+name = "Agitated Causticity"
+feat_types = ["General", "Psionic", "PsiSpell"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 1 }], count = 1 } },
+]
+summary = "Psi-Spell (requires an [Acid] arcane spell and an [Acid] psionic power): Spend power points on an [Acid] spell or expend a spell slot on an [Acid] power to supercharge its corrosive output (+1 damage per die or +1 save DC)."
+page = 48
+
+[[feats]]
+id = "Astral Fire"
+name = "Astral Fire"
+feat_types = ["General", "Psionic", "PsiSpell"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 1 }], count = 1 } },
+]
+summary = "Psi-Spell (requires a [Fire] arcane spell and a [Fire] psionic power): Spend power points on a [Fire] spell or expend a spell slot on a [Fire] power to supercharge its thermal output (+1 damage per die or +1 save DC)."
+page = 48
+
+[[feats]]
+id = "Bioelectrical Surge"
+name = "Bioelectrical Surge"
+feat_types = ["General", "Psionic", "PsiSpell"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 1 }], count = 1 } },
+]
+summary = "Psi-Spell (requires an [Electricity] arcane spell and an [Electricity] psionic power): Spend power points on an [Electricity] spell or expend a spell slot on an [Electricity] power to boost its voltage (+1 damage per die or +1 save DC)."
+page = 48
+
+[[feats]]
+id = "Solid Freeze"
+name = "Solid Freeze"
+feat_types = ["General", "Psionic", "PsiSpell"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 1 }], count = 1 } },
+]
+summary = "Psi-Spell (requires a [Cold] arcane spell and a [Cold] psionic power): Spend power points on a [Cold] spell or expend a spell slot on a [Cold] power to intensify its freezing blast (+1 damage per die or +1 save DC)."
+page = 48
+
+[[feats]]
+id = "Harden Energy"
+name = "Harden Energy"
+feat_types = ["General", "Psionic", "PsiSpell"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 1 }], count = 1 } },
+]
+summary = "Psi-Spell (requires an energy-descriptor arcane spell and a [Force] psionic power): Spend power points or a spell slot to convert up to half the damage dice of an energy spell or power into pure Force damage (bypassing energy resistance)."
+page = 48
+
+[[feats]]
+id = "Concussive Blast"
+name = "Concussive Blast"
+feat_types = ["General", "Psionic", "PsiSpell"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Harden Energy" }], excluded = [], min_count = 1 } },
+]
+summary = "Psi-Spell: Sacrifice 3 power points (on an energy spell) or 1 spell level (on an energy power) per bonus die to add extra d6s of concussive Force damage to the effect."
+page = 48
+
+[[feats]]
+id = "Bull Blast"
+name = "Bull Blast"
+feat_types = ["General", "Psionic", "PsiSpell"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Harden Energy" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Agitated Causticity" }, { kind = "name", value = "Astral Fire" }, { kind = "name", value = "Bioelectrical Surge" }, { kind = "name", value = "Solid Freeze" }], excluded = [], min_count = 1 } },
+]
+summary = "Psi-Spell: Any energy spell or power you modify with Harden Energy also performs an automatic bull rush against every target in its area (effective Str = save DC + number of Force damage dice)."
+page = 51
+
+[[feats]]
+id = "Energy Flare"
+name = "Energy Flare"
+feat_types = ["General", "Psionic", "PsiSpell"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Agitated Causticity" }, { kind = "name", value = "Astral Fire" }, { kind = "name", value = "Bioelectrical Surge" }, { kind = "name", value = "Solid Freeze" }], excluded = [], min_count = 1 } },
+]
+summary = "Psi-Spell: Spend extra power points or expend an arcane spell slot when casting/manifesting a matching energy spell or power to increase its damage die size by one step (d4->d6->d8->d10->d12)."
+page = 51
+
+[[feats]]
+id = "Dual-Plane Summons"
+name = "Dual-Plane Summons"
+feat_types = ["General", "Psionic", "PsiSpell"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 1 }], count = 1 } },
+]
+summary = "Psi-Spell (requires any Summon Monster spell and Astral Construct power): When casting Summon Monster, simultaneously manifest Astral Construct at half normal PP cost (min 1 PP) to bestow that construct's Menu A/B/C abilities directly onto your summoned creature."
+page = 53
+
+[[feats]]
+id = "Maw of Power"
+name = "Maw of Power"
+feat_types = ["General", "Monstrous"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+]
+summary = "Beholder only: Reabsorb one eyestalk and sprout it inside your central mouth; that ray can no longer fire into external arcs, but triggers as a free action (+2 save DC) against any foe hit by your bite."
+page = 57
+
+[[feats]]
+id = "Nimble Flier"
+name = "Nimble Flier"
+feat_types = ["General", "Monstrous"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+]
+summary = "Requires natural fly speed (good or better maneuverability): Treat your flight maneuverability as one step better (up to perfect), and gain +1 dodge AC against AoOs provoked while flying."
+page = 57
+
+[[feats]]
+id = "Power Soar"
+name = "Power Soar"
+feat_types = ["General", "Monstrous"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }, { kind = "name", value = "Nimble Flier" }], excluded = [], min_count = 2 } },
+]
+summary = "Requires natural fly speed (good or better maneuverability): Using a move action to fly straight up or straight down does not provoke attacks of opportunity."
+page = 57
+
+[[feats]]
+id = "Power Surge"
+name = "Power Surge"
+feat_types = ["General", "Monstrous"]
+summary = "Requires a supernatural (Su) special attack usable >= 3/day or at will: Choose +1 save DC, +1 damage per die, or +50% non-instantaneous duration for one use, imposing a 1d4-round recharge before that ability can be used again."
+page = 57
+
+[[feats]]
+id = "Tentacular Stalk"
+name = "Tentacular Stalk"
+feat_types = ["General", "Monstrous"]
+repeatable = true
+summary = "Beholder only: Permanently convert one eyestalk (losing its eye ray) into a prehensile tentacle capable of holding items, wielding a light weapon, or making natural tentacle/disarm attacks; may be taken multiple times for distinct stalks."
+page = 58
+
+[[feats]]
+id = "Versatile Tyrant"
+name = "Versatile Tyrant"
+feat_types = ["General", "Monstrous"]
+summary = "Beholder only: Attune two chosen eyestalks so either stalk can project the other's eye ray, allowing one favored ray to fire twice in the same round (the borrowing stalk is suppressed on the following round)."
+page = 59
+
+[[feats]]
+id = "Strong Coils"
+name = "Strong Coils"
+feat_types = ["General", "Monstrous"]
+summary = "Requires Constrict special attack: Increase the damage dice dealt by your Constrict attack by one size category step (e.g., 1d6->1d8, 1d8->2d6)."
+page = 91
+
+# ------------------------------------------------------------------------------
+# Section 4: Spells — "Faiths of Faerûn: Elder Serpents of Set" (p. 89)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Incarnation of Set"
+name = "Incarnation of Set"
+school = "Transmutation"
+descriptors = ["Evil"]
+class_levels = { Cleric = 5 }
+summary = "V, S, DF; 1 std action; Personal; 10 min/level (D); Save None, SR No. Assume the form of a Tiny to Huge nonunique animal or vermin sacred to Set (constrictor/viper snake, crocodile/giant crocodile, hyena, jackal, boar, hippopotamus, or monstrous scorpion; HD <= CL, max 15 HD), gaining its natural armor, movement modes, natural attacks, and extraordinary special attacks."
+page = 89
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "10 min/level (D)", defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+# ------------------------------------------------------------------------------
+# Section 5: Beholder Armor Modifier & Magic Equipment — "Eye Wares" (pp. 55–57)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Orb Armor"
+name = "Orb Armor (Beholder Fitted)"
+cost_gp = 0.0
+type_tags = ["Armor", "CustomFit"]
+item_types = ["Armor"]
+summary = "Mundane beholder armor configuration (2x base armor cost, 4x base weight): articulated plates and internal straps assembled via Telekinesis around a spherical floating body without obstructing eyestalks or central eye."
+page = 55
+
+[[equipment]]
+id = "Dimensional Pocket"
+name = "Dimensional Pocket"
+cost_gp = 9000.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Container", "Beholder"]
+summary = "CL 9th wondrous nondimensional pouch (1-ft. mouth; holds up to 1,000 lb. / 150 cu. ft., as Bag of Holding III) that adheres invisibly to skin, scales, bone, or stone on command until released by command word or wearer's death."
+page = 56
+
+[[equipment]]
+id = "Eye Tyrant's Lens"
+name = "Eye Tyrant's Lens"
+cost_gp = 7000.0
+weight_lb = 25.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Beholder"]
+summary = "CL 11th 3-ft.-diameter enchanted crystal lens (held via Telekinesis or mounted): eye rays fired through the lens either double their range or split/refract according to the lens's focal alignment."
+page = 56
+
+[[equipment]]
+id = "Eye Tyrant's Lens (Fitted)"
+name = "Eye Tyrant's Lens (Fitted Harness)"
+cost_gp = 14000.0
+weight_lb = 30.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Beholder"]
+summary = "CL 11th harnessed Eye Tyrant's Lens fitted directly before a beholder's body so eye rays pass through its focal plane hands-free without requiring telekinetic manipulation."
+page = 56
+
+[[equipment]]
+id = "Ocular Gems"
+name = "Ocular Gems"
+cost_gp = 92400.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Beholder"]
+summary = "CL 11th set of shimmering fist-sized arcane gems that graft onto a beholder's eyestalk stumps or crown to restore lost eye rays and augment ocular perception."
+page = 56
+
+[[equipment]]
+id = "Suspension Sphere (Acid)"
+name = "Suspension Sphere (Acid)"
+cost_gp = 1500.0
+weight_lb = 2.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Consumable", "Splash", "Acid"]
+summary = "CL 10th single-use 6-inch glass globe filled with suspended caustic vapor: shatters on impact to deal 10d6 acid damage in a 30-ft.-radius spread (Reflex DC 15 half)."
+page = 56
+
+[[equipment]]
+id = "Suspension Sphere (Cold)"
+name = "Suspension Sphere (Cold)"
+cost_gp = 1500.0
+weight_lb = 2.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Consumable", "Splash", "Cold"]
+summary = "CL 10th single-use 6-inch glass globe filled with liquid frost: shatters on impact to deal 10d6 cold damage in a 30-ft.-radius spread (Reflex DC 15 half)."
+page = 56
+
+[[equipment]]
+id = "Suspension Sphere (Electricity)"
+name = "Suspension Sphere (Electricity)"
+cost_gp = 1500.0
+weight_lb = 2.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Consumable", "Splash", "Electricity"]
+summary = "CL 10th single-use 6-inch glass globe crackling with bottled lightning: shatters on impact to deal 10d6 electricity damage in a 30-ft.-radius spread (Reflex DC 15 half)."
+page = 56
+
+[[equipment]]
+id = "Suspension Sphere (Fire)"
+name = "Suspension Sphere (Fire)"
+cost_gp = 1500.0
+weight_lb = 2.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Consumable", "Splash", "Fire"]
+summary = "CL 10th single-use 6-inch glass globe of compressed wildfire: shatters on impact to deal 10d6 fire damage in a 30-ft.-radius spread (Reflex DC 15 half)."
+page = 56

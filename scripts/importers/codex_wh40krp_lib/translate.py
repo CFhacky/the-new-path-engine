@@ -1,0 +1,2043 @@
+"""Hand translations of 40K Roleplay talents and psychic powers, and the
+writer of data/codex_wh40krp/rules.json.
+
+TRANSLATIONS holds every rule written by reading the row's full text: the key
+is (family, book prefix, name). A template value ``"$x"`` is a parameter the
+sheet supplies; ``"={...}"`` is integer arithmetic over parameters and the
+helpers in codex_wh40krp.FUNCTIONS (threshold, focus, feet, half).
+
+Parameters used:
+  accuracy, dice, bonus, max_range  the engine profile of the weapon the
+                                    talent is used with (from compile_weapon
+                                    or a creature card)
+  sb, wsb, bsb, wpb                 Strength, Weapon Skill, Ballistic Skill
+                                    and Willpower Bonus
+  pr, wp                            Psy Rating and Willpower
+
+Every other row of the two families gets a gap from ``classify``: a keyword
+classifier over the row text naming the first mechanic the engine lacks. The
+classifier labels rows; it never produces a rule.
+
+    python -m scripts.importers.codex_wh40krp_lib.translate EXPORT
+"""
+
+import json
+import re
+import sys
+from pathlib import Path
+
+D = 2  # idioms.DAMAGE_SCALE: talent damage bonuses are written pre-scaled.
+
+MELEE = dict(op="profile", accuracy="$accuracy", dice="$dice")
+RANGED = dict(op="profile", accuracy="$accuracy", dice="$dice", ranged=True, max_range="$max_range")
+WEAPON = ["accuracy", "dice", "bonus"]
+
+
+def melee(bonus="$bonus", **extra):
+    return dict(time="main", effects=[dict(MELEE, bonus=bonus, **extra)])
+
+
+def ranged(bonus):
+    return dict(time="main", effects=[dict(RANGED, bonus=bonus)])
+
+
+CRUSHING = dict(rule=melee(f"={{bonus+{2 * D}}}"), params=WEAPON, kind="melee damage bonus")
+CRUSHING_HALF = dict(rule=melee(f"={{bonus+{D}*half(wsb)}}"), params=WEAPON + ["wsb"],
+                     kind="melee damage bonus")
+MIGHTY = dict(rule=ranged(f"={{bonus+{2 * D}}}"), params=WEAPON + ["max_range"],
+              kind="ranged damage bonus")
+MIGHTY_HALF = dict(rule=ranged(f"={{bonus+{D}*half(bsb)}}"), params=WEAPON + ["max_range", "bsb"],
+                   kind="ranged damage bonus")
+SWIFT = dict(rule=melee(offsets=[0, 0]), params=WEAPON, kind="multiple melee attacks")
+LIGHTNING = dict(rule=melee(offsets=[0, 0, 0]), params=WEAPON, kind="multiple melee attacks")
+UNARMED_MASTER = dict(
+    rule=dict(time="main", effects=[dict(op="profile", accuracy="$accuracy", dice=f"{D}d10",
+                                         bonus=f"={{{D}*sb}}", power_category="unarmed")]),
+    params=["accuracy", "sb"], kind="unarmed attack")
+DISARM = dict(rule=dict(time="main", effects=[dict(op="disarm", target="other")]), params=[],
+              kind="disarm")
+
+TRANSLATIONS = {
+    # Crushing Blow: "+2 Damage with a melee weapon" (DH, RT, DW); half the
+    # Weapon Skill Bonus (OW, BC).
+    ("wh40krp_talent", "Dark Heresy Core", "Crushing Blow"): CRUSHING,
+    ("wh40krp_talent", "Rogue Trader Core", "Crushing Blow"): CRUSHING,
+    ("wh40krp_talent", "Deathwatch Core", "Crushing Blow"): CRUSHING,
+    ("wh40krp_talent", "Only War Core", "Crushing Blow"): CRUSHING_HALF,
+    ("wh40krp_talent", "Black Crusade Core", "Crushing Blow"): CRUSHING_HALF,
+    # Mighty Shot: "+2 Damage with ranged attacks" (DH, RT, DW); half the
+    # Ballistic Skill Bonus (OW, BC).
+    ("wh40krp_talent", "Dark Heresy Core", "Mighty Shot"): MIGHTY,
+    ("wh40krp_talent", "Rogue Trader Core", "Mighty Shot"): MIGHTY,
+    ("wh40krp_talent", "Deathwatch Core", "Mighty Shot"): MIGHTY,
+    ("wh40krp_talent", "Only War Core", "Mighty Shot"): MIGHTY_HALF,
+    ("wh40krp_talent", "Black Crusade Core", "Mighty Shot"): MIGHTY_HALF,
+    # Swift Attack: two melee attacks as a Full Action (DH, RT, DW).
+    ("wh40krp_talent", "Dark Heresy Core", "Swift Attack"): SWIFT,
+    ("wh40krp_talent", "Rogue Trader Core", "Swift Attack"): SWIFT,
+    ("wh40krp_talent", "Deathwatch Core", "Swift Attack"): SWIFT,
+    # Lightning Attack: three melee attacks as a Full Action (DH, RT, DW);
+    # Storm of Blows: three melee attacks as a Full Action, no penalty.
+    ("wh40krp_talent", "Dark Heresy Core", "Lightning Attack"): LIGHTNING,
+    ("wh40krp_talent", "Rogue Trader Core", "Lightning Attack"): LIGHTNING,
+    ("wh40krp_talent", "Deathwatch Core", "Lightning Attack"): LIGHTNING,
+    ("wh40krp_talent", "Dark Heresy: Ascension", "Storm of Blows"): LIGHTNING,
+    # Unarmed Master: unarmed attacks 1d10+SB, not Primitive.
+    ("wh40krp_talent", "Rogue Trader Core", "Unarmed Master"): UNARMED_MASTER,
+    ("wh40krp_talent", "Deathwatch Core", "Unarmed Master"): UNARMED_MASTER,
+    ("wh40krp_talent", "Dark Heresy: Ascension", "Unarmed Master"): UNARMED_MASTER,
+    # Disarm: Full Action Opposed Weapon Skill Test; the loser drops his
+    # weapon. The engine's disarm contest is the opposed test.
+    ("wh40krp_talent", "Dark Heresy Core", "Disarm"): DISARM,
+    ("wh40krp_talent", "Rogue Trader Core", "Disarm"): DISARM,
+    ("wh40krp_talent", "Deathwatch Core", "Disarm"): DISARM,
+    ("wh40krp_talent", "Only War Core", "Disarm"): DISARM,
+    ("wh40krp_talent", "Black Crusade Core", "Disarm"): DISARM,
+    # Dark Heresy psychic powers: Power Roll (Psy Rating d10 + WP Bonus)
+    # against the Threshold, then the effect.
+    ("wh40krp_psychic", "Dark Heresy Core", "Healer"): dict(
+        # Threshold 7, Full Action; removes 1d5 Damage (wounds x 5 = HP).
+        rule=dict(time="main", effects=[dict(
+            op="check", dc=15, modifier="={threshold(pr, wpb, 7)}",
+            effects=[dict(op="heal", value="5d5")])]),
+        params=["pr", "wpb"], kind="healing"),
+    ("wh40krp_psychic", "Dark Heresy Core", "Precognition"): dict(
+        # Threshold 6, Half Action, sustained: +10 to Dodge and to Parry.
+        rule=dict(time="main", effects=[dict(
+            op="check", dc=15, modifier="={threshold(pr, wpb, 6)}",
+            effects=[dict(op="mod", stat="dodge", value=1, until="encounter",
+                          group="precognition.dodge"),
+                     dict(op="mod", stat="defense", value=1, until="encounter",
+                          group="precognition.parry")])]),
+        params=["pr", "wpb"], kind="defense buff"),
+    ("wh40krp_psychic", "Dark Heresy Core", "Precognitive Strike"): dict(
+        # Threshold 17, Free Action: +20 to all WS and BS Tests (attacks and
+        # Parry) until the end of the next Turn.
+        rule=dict(time="swift", effects=[dict(
+            op="check", dc=15, modifier="={threshold(pr, wpb, 17)}",
+            effects=[dict(op="mod", stat="accuracy", value=4, until="end", turns=2,
+                          group="precognitive_strike.attack"),
+                     dict(op="mod", stat="defense", value=2, until="end", turns=2,
+                          group="precognitive_strike.parry")])]),
+        params=["pr", "wpb"], kind="attack buff"),
+}
+
+# d100 talent translations (wave 4): passive test modifiers on the card's own
+# characteristics (abilities "test.<x>", "test_pass.<x>", "test_reroll.<x>").
+TRANSLATIONS.update({
+    ('wh40krp_talent', 'Black Crusade Core Rulebook', 'Disturbing Voice'): {'rule': {'time': 'initial',
+                  'effects': [{'op': 'mod',
+                               'stat': 'test.intimidate',
+                               'value': 10,
+                               'until': 'encounter',
+                               'group': 'disturbing-voice.test.intimidate'}]},
+         'params': [],
+         'kind': 'test modifier',
+         'omitted': ['-10 to Fellowship Tests in non-threatening dealings and +10 to Command against Fear '
+                     '(situations the engine does not record)']},
+    ('wh40krp_talent', 'Black Crusade Core Rulebook', 'Fearless'): {'rule': {'time': 'initial',
+                  'effects': [{'op': 'mod',
+                               'stat': 'test_pass.fear',
+                               'value': 1,
+                               'until': 'encounter',
+                               'group': 'fearless.test_pass.fear'},
+                              {'op': 'mod',
+                               'stat': 'test_pass.pinning',
+                               'value': 1,
+                               'until': 'encounter',
+                               'group': 'fearless.test_pass.pinning'}]},
+         'params': [],
+         'kind': 'fear and pinning immunity',
+         'omitted': ['disengaging or backing down from a fight needs a Willpower Test (no disengage action '
+                     'in the engine)']},
+    ('wh40krp_talent', 'Black Crusade Core Rulebook', 'Nerves of Steel'): {'rule': {'time': 'initial',
+                  'effects': [{'op': 'mod',
+                               'stat': 'test_reroll.pinning',
+                               'value': 1,
+                               'until': 'encounter',
+                               'group': 'nerves-of-steel.test_reroll.pinning'},
+                              {'op': 'mod',
+                               'stat': 'test.intimidation',
+                               'value': 10,
+                               'until': 'encounter',
+                               'group': 'nerves-of-steel.test.intimidation'}]},
+         'params': [],
+         'kind': 'pinning re-roll'},
+    ('wh40krp_talent', 'Black Crusade Core Rulebook', 'Unshakeable Will'): {'rule': {'time': 'initial',
+                  'effects': [{'op': 'mod',
+                               'stat': 'test_reroll.fear',
+                               'value': 1,
+                               'until': 'encounter',
+                               'group': 'unshakeable-will.test_reroll.fear'}]},
+         'params': [],
+         'kind': 'fear re-roll'},
+    ('wh40krp_talent', 'Dark Heresy Core Rulebook', 'Fearless'): {'rule': {'time': 'initial',
+                  'effects': [{'op': 'mod',
+                               'stat': 'test_pass.fear',
+                               'value': 1,
+                               'until': 'encounter',
+                               'group': 'fearless.test_pass.fear'},
+                              {'op': 'mod',
+                               'stat': 'test_pass.pinning',
+                               'value': 1,
+                               'until': 'encounter',
+                               'group': 'fearless.test_pass.pinning'}]},
+         'params': [],
+         'kind': 'fear and pinning immunity',
+         'omitted': ['disengaging or backing down from a fight needs a Willpower Test (no disengage action '
+                     'in the engine)']},
+    ('wh40krp_talent', 'Dark Heresy Core Rulebook', 'Nerves of Steel'): {'rule': {'time': 'initial',
+                  'effects': [{'op': 'mod',
+                               'stat': 'test_reroll.pinning',
+                               'value': 1,
+                               'until': 'encounter',
+                               'group': 'nerves-of-steel.test_reroll.pinning'}]},
+         'params': [],
+         'kind': 'pinning re-roll'},
+    ('wh40krp_talent', 'Dark Heresy Core Rulebook', 'Orthoproxy'): {'rule': {'time': 'initial',
+                  'effects': [{'op': 'mod',
+                               'stat': 'test.mind_control',
+                               'value': 20,
+                               'until': 'encounter',
+                               'group': 'orthoproxy.test.mind_control'}]},
+         'params': [],
+         'kind': 'test modifier'},
+    ('wh40krp_talent', 'Dark Heresy Core Rulebook', 'Resistance'): {'rule': {'time': 'initial',
+                  'effects': [{'op': 'mod',
+                               'stat': 'test.$kind',
+                               'value': 10,
+                               'until': 'encounter',
+                               'group': 'resistance.test.$kind'}]},
+         'params': ['kind'],
+         'kind': 'test modifier'},
+    ('wh40krp_talent', 'Dark Heresy Core Rulebook', 'Talented'): {'rule': {'time': 'initial',
+                  'effects': [{'op': 'mod',
+                               'stat': 'test.$skill',
+                               'value': 10,
+                               'until': 'encounter',
+                               'group': 'talented.test.$skill'}]},
+         'params': ['skill'],
+         'kind': 'test modifier'},
+    ('wh40krp_talent', 'Dark Heresy Core Rulebook', 'Unshakeable Faith'): {'rule': {'time': 'initial',
+                  'effects': [{'op': 'mod',
+                               'stat': 'test_reroll.fear',
+                               'value': 1,
+                               'until': 'encounter',
+                               'group': 'unshakeable-faith.test_reroll.fear'}]},
+         'params': [],
+         'kind': 'fear re-roll'},
+    ('wh40krp_talent', 'Deathwatch Core Rulebook', 'Fearless'): {'rule': {'time': 'initial',
+                  'effects': [{'op': 'mod',
+                               'stat': 'test_pass.fear',
+                               'value': 1,
+                               'until': 'encounter',
+                               'group': 'fearless.test_pass.fear'},
+                              {'op': 'mod',
+                               'stat': 'test_pass.pinning',
+                               'value': 1,
+                               'until': 'encounter',
+                               'group': 'fearless.test_pass.pinning'}]},
+         'params': [],
+         'kind': 'fear and pinning immunity',
+         'omitted': ['disengaging or backing down from a fight needs a Willpower Test (no disengage action '
+                     'in the engine)']},
+    ('wh40krp_talent', 'Deathwatch Core Rulebook', 'Nerves of Steel'): {'rule': {'time': 'initial',
+                  'effects': [{'op': 'mod',
+                               'stat': 'test_reroll.pinning',
+                               'value': 1,
+                               'until': 'encounter',
+                               'group': 'nerves-of-steel.test_reroll.pinning'}]},
+         'params': [],
+         'kind': 'pinning re-roll'},
+    ('wh40krp_talent', 'Deathwatch Core Rulebook', 'Orthoproxy'): {'rule': {'time': 'initial',
+                  'effects': [{'op': 'mod',
+                               'stat': 'test.mind_control',
+                               'value': 20,
+                               'until': 'encounter',
+                               'group': 'orthoproxy.test.mind_control'}]},
+         'params': [],
+         'kind': 'test modifier'},
+    ('wh40krp_talent', 'Deathwatch Core Rulebook', 'Resistance'): {'rule': {'time': 'initial',
+                  'effects': [{'op': 'mod',
+                               'stat': 'test.$kind',
+                               'value': 10,
+                               'until': 'encounter',
+                               'group': 'resistance.test.$kind'}]},
+         'params': ['kind'],
+         'kind': 'test modifier'},
+    ('wh40krp_talent', 'Deathwatch Core Rulebook', 'Talented'): {'rule': {'time': 'initial',
+                  'effects': [{'op': 'mod',
+                               'stat': 'test.$skill',
+                               'value': 10,
+                               'until': 'encounter',
+                               'group': 'talented.test.$skill'}]},
+         'params': ['skill'],
+         'kind': 'test modifier'},
+    ('wh40krp_talent', 'Deathwatch Core Rulebook', 'Unshakeable Faith'): {'rule': {'time': 'initial',
+                  'effects': [{'op': 'mod',
+                               'stat': 'test_reroll.fear',
+                               'value': 1,
+                               'until': 'encounter',
+                               'group': 'unshakeable-faith.test_reroll.fear'}]},
+         'params': [],
+         'kind': 'fear re-roll'},
+    ('wh40krp_talent', 'Only War Core Rulebook', 'Disturbing Voice'): {'rule': {'time': 'initial',
+                  'effects': [{'op': 'mod',
+                               'stat': 'test.intimidate',
+                               'value': 10,
+                               'until': 'encounter',
+                               'group': 'disturbing-voice.test.intimidate'}]},
+         'params': [],
+         'kind': 'test modifier',
+         'omitted': ['-10 to Fellowship Tests in non-threatening dealings and +10 to Command against Fear '
+                     '(situations the engine does not record)']},
+    ('wh40krp_talent', 'Only War Core Rulebook', 'Fearless'): {'rule': {'time': 'initial',
+                  'effects': [{'op': 'mod',
+                               'stat': 'test_pass.fear',
+                               'value': 1,
+                               'until': 'encounter',
+                               'group': 'fearless.test_pass.fear'},
+                              {'op': 'mod',
+                               'stat': 'test_pass.pinning',
+                               'value': 1,
+                               'until': 'encounter',
+                               'group': 'fearless.test_pass.pinning'}]},
+         'params': [],
+         'kind': 'fear and pinning immunity',
+         'omitted': ['disengaging or backing down from a fight needs a Willpower Test (no disengage action '
+                     'in the engine)']},
+    ('wh40krp_talent', 'Only War Core Rulebook', 'Nerves of Steel'): {'rule': {'time': 'initial',
+                  'effects': [{'op': 'mod',
+                               'stat': 'test_reroll.pinning',
+                               'value': 1,
+                               'until': 'encounter',
+                               'group': 'nerves-of-steel.test_reroll.pinning'},
+                              {'op': 'mod',
+                               'stat': 'test.intimidation',
+                               'value': 10,
+                               'until': 'encounter',
+                               'group': 'nerves-of-steel.test.intimidation'}]},
+         'params': [],
+         'kind': 'pinning re-roll'},
+    ('wh40krp_talent', 'Only War Core Rulebook', 'Orthoproxy'): {'rule': {'time': 'initial',
+                  'effects': [{'op': 'mod',
+                               'stat': 'test.mind_control',
+                               'value': 20,
+                               'until': 'encounter',
+                               'group': 'orthoproxy.test.mind_control'}]},
+         'params': [],
+         'kind': 'test modifier',
+         'omitted': ['the Willpower Tests resisting interrogation (no interrogation in a fight)']},
+    ('wh40krp_talent', 'Only War Core Rulebook', 'Unshakeable Faith'): {'rule': {'time': 'initial',
+                  'effects': [{'op': 'mod',
+                               'stat': 'test_reroll.fear',
+                               'value': 1,
+                               'until': 'encounter',
+                               'group': 'unshakeable-faith.test_reroll.fear'}]},
+         'params': [],
+         'kind': 'fear re-roll'},
+    ('wh40krp_talent', 'Rogue Trader Core Rulebook', 'Fearless'): {'rule': {'time': 'initial',
+                  'effects': [{'op': 'mod',
+                               'stat': 'test_pass.fear',
+                               'value': 1,
+                               'until': 'encounter',
+                               'group': 'fearless.test_pass.fear'},
+                              {'op': 'mod',
+                               'stat': 'test_pass.pinning',
+                               'value': 1,
+                               'until': 'encounter',
+                               'group': 'fearless.test_pass.pinning'}]},
+         'params': [],
+         'kind': 'fear and pinning immunity',
+         'omitted': ['disengaging or backing down from a fight needs a Willpower Test (no disengage action '
+                     'in the engine)']},
+    ('wh40krp_talent', 'Rogue Trader Core Rulebook', 'Nerves of Steel'): {'rule': {'time': 'initial',
+                  'effects': [{'op': 'mod',
+                               'stat': 'test_reroll.pinning',
+                               'value': 1,
+                               'until': 'encounter',
+                               'group': 'nerves-of-steel.test_reroll.pinning'}]},
+         'params': [],
+         'kind': 'pinning re-roll'},
+    ('wh40krp_talent', 'Rogue Trader Core Rulebook', 'Rite of Pure Thought'): {'rule': {'time': 'initial',
+                  'effects': [{'op': 'mod',
+                               'stat': 'test_pass.fear',
+                               'value': 1,
+                               'until': 'encounter',
+                               'group': 'rite-of-pure-thought.test_pass.fear'},
+                              {'op': 'mod',
+                               'stat': 'test_pass.pinning',
+                               'value': 1,
+                               'until': 'encounter',
+                               'group': 'rite-of-pure-thought.test_pass.pinning'}]},
+         'params': [],
+         'kind': 'fear and pinning immunity',
+         'omitted': ['immunity to other effects of emotional disturbance and Mental Disorder changes (no '
+                     'such effects in the engine)']},
+    ('wh40krp_talent', 'Rogue Trader Core Rulebook', 'Unshakable Faith'): {'rule': {'time': 'initial',
+                  'effects': [{'op': 'mod',
+                               'stat': 'test_reroll.fear',
+                               'value': 1,
+                               'until': 'encounter',
+                               'group': 'unshakable-faith.test_reroll.fear'}]},
+         'params': [],
+         'kind': 'fear re-roll'},
+    ('wh40krp_talent', 'Rogue Trader: Into the Storm', 'Survival Master'): {'rule': {'time': 'initial',
+                  'effects': [{'op': 'mod',
+                               'stat': 'test_reroll.survival',
+                               'value': 1,
+                               'until': 'encounter',
+                               'group': 'survival-master.test_reroll.survival'},
+                              {'op': 'mod',
+                               'stat': 'test_reroll.tracking',
+                               'value': 1,
+                               'until': 'encounter',
+                               'group': 'survival-master.test_reroll.tracking'},
+                              {'op': 'mod',
+                               'stat': 'test_reroll.wrangling',
+                               'value': 1,
+                               'until': 'encounter',
+                               'group': 'survival-master.test_reroll.wrangling'}]},
+         'params': [],
+         'kind': 'test re-roll'},
+})
+
+# Black Crusade psychic powers (wave 5): a Focus Power Test is a d100
+# Willpower Test (abilities D100_TEST) at the power's difficulty plus 5 x Psy
+# Rating (codex_wh40krp.focus), with Black Crusade Degrees ("plus_one").
+TRANSLATIONS.update({
+    # Harrier Imps (Tome of Fate p.46): Ordinary (+10) Focus Power Test; the
+    # target takes -10 on all Tests while the power is sustained. WS, BS, Parry and Dodge are Tests too: -10 is -2 to hit and
+    # -1 to the defense rolls (idioms.D20_PER_10, DEFENSE_PER_10).
+    ("wh40krp_psychic", "Black Crusade — Tome of Fate", "Harrier Imps"): dict(
+        rule=dict(time="main", effects=[dict(
+            op="test", stat="wp", kind="focus_power", modifier="={10+5*pr}", dos="plus_one",
+            effects=[dict(op="mod", target="other", stat=stat, value=value, until="encounter",
+                          group="harrier-imps." + stat)
+                     for stat, value in (("test.all", -10), ("accuracy", -2), ("defense", -1),
+                                         ("dodge", -1))])]),
+        params=["pr"], kind="test penalty",
+        omitted=["the target may end the power with a Half Action and an Ordinary (+10) "
+                 "Intimidate Test (the engine's policy never takes that action)"]),
+})
+
+# Batch 2 (corpus translator): test modifiers read from the row text, or from
+# the private OCR where the row is a one-line summary (text_sha256 pins the
+# repaired paragraph; the text itself stays in private/source-repairs).
+HEIGHTENED_SENSES = dict(
+    # +10 to Tests specifically involving one chosen sense (not WS or BS).
+    rule=dict(time="initial", effects=[dict(op="mod", stat="test.$sense", value=10,
+                                            until="encounter", group="heightened-senses.$sense")]),
+    params=["sense"], kind="test modifier")
+TRANSLATIONS.update({
+    ("wh40krp_talent", "Rogue Trader Core Rulebook", "Heightened Senses"): HEIGHTENED_SENSES,
+    ("wh40krp_talent", "Only War Core Rulebook", "Heightened Senses"): HEIGHTENED_SENSES,
+    ("wh40krp_talent", "Black Crusade Core Rulebook", "Heightened Senses"): HEIGHTENED_SENSES,
+    # Flagellant (DH core p.~108, the row is the summary table line): after the
+    # daily rite, +10 to Willpower Tests to resist mind control or Malignancy.
+    ("wh40krp_talent", "Dark Heresy Core Rulebook", "Flagellant"): dict(
+        rule=dict(time="initial", effects=[
+            dict(op="mod", stat="test." + kind, value=10, until="encounter",
+                 group="flagellant.test." + kind) for kind in ("mind_control", "malignancy")]),
+        params=[], kind="test modifier",
+        text_source="Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core "
+                    "Rulebook.pdf.md lines 18697-18710 (OCR)",
+        text_sha256="a22819ad71341a4e5c64735bc4ebfe69b12af5d2add516b8b4201230a9051482",
+        omitted=["the daily point of self-inflicted Damage that may not be healed (the "
+                 "sheet's state before the fight)",
+                 "entering Frenzy as a Free Action (no frenzy in the engine)",
+                 "-5 to all Tests on a day the rite is skipped"]),
+    # Resist Possession (DH core): Threshold 6, Reaction; re-roll failed Tests
+    # to resist possession by a Daemon for the next hour.
+    ("wh40krp_psychic", "Dark Heresy — Core", "Resist Possession"): dict(
+        rule=dict(time="swift", effects=[dict(
+            op="check", dc=15, modifier="={threshold(pr, wpb, 6)}",
+            effects=[dict(op="mod", stat="test_reroll.possession", value=1, until="encounter",
+                          group="resist-possession.test_reroll.possession")])]),
+        params=["pr", "wpb"], kind="test re-roll"),
+    # Mind's Shadow (Navis Primer): Half Action Focus Power Test (Willpower),
+    # sustained: + Psy Rating x 3 (max +30) to Concealment and Silent Move.
+    ("wh40krp_psychic", "Rogue Trader — The Navis Primer", "Mind’s Shadow"): dict(
+        rule=dict(time="main", effects=[dict(
+            op="test", stat="wp", kind="focus_power", modifier="={5*pr}", dos="tens",
+            effects=[dict(op="mod", stat="test." + skill, value="={min(30, 3*pr)}",
+                          until="encounter", group="minds-shadow.test." + skill)
+                     for skill in ("concealment", "silent_move")])]),
+        params=["pr"], kind="test modifier",
+        omitted=["a Concealment Test as a Free Action at the end of each Turn (no hiding in "
+                 "the engine)"]),
+    # Sharpened Senses (Tome of Fate): Half Action, Challenging (+0) Focus
+    # Power Test; +30 to Perception-based Tests with one sense for Psy Rating
+    # Rounds.
+    ("wh40krp_psychic", "Black Crusade — Tome of Fate", "Sharpened Senses"): dict(
+        rule=dict(time="main", effects=[dict(
+            op="test", stat="wp", kind="focus_power", modifier="={5*pr}", dos="plus_one",
+            effects=[dict(op="mod", stat="test.$sense", value=30, until="end", turns="$pr",
+                          group="sharpened-senses.$sense")])]),
+        params=["pr", "sense"], kind="test modifier",
+        omitted=["the Unnatural Senses (5) Trait", "the tracking, touch-reading and poison-"
+                 "tasting riders and switching a sense off"]),
+})
+
+# Precise verdicts for rows the keyword classifier labels too loosely, each
+# written by reading the row's full text: (family, book prefix, name) -> gap.
+PSY_PEN = ("needs primitive: psychic damage with Penetration (a Focus Power hit dealing 40K "
+           "Damage less Armour minus Pen and TB; energy applies the full DR and a profile "
+           "needs an attack roll)")
+NO_FIGHT = "source: no combat rule in the text"
+GAPS = {
+    ("wh40krp_psychic", "Black Crusade — Tome of Fate", "Acidium Vitae"):
+        "needs primitive: retaliatory damage when the psyker is damaged (blood spray: Agility "
+        "Test or 1d10 E, Pen 5, Toxic)",
+    ("wh40krp_psychic", "Only War", "Assail"): PSY_PEN,
+    ("wh40krp_psychic", "Deathwatch — First Founding", "Betrayal of Flesh"): PSY_PEN,
+    ("wh40krp_psychic", "Rogue Trader — The Navis Primer", "Breathstealing Barrage"): PSY_PEN,
+    ("wh40krp_psychic", "Only War", "Crush"): PSY_PEN,
+    ("wh40krp_psychic", "Deathwatch — First Founding", "Curse of the Raven"):
+        "needs primitive: Penetration bonus on every attack against a cursed target",
+    ("wh40krp_psychic", "Rogue Trader — Core", "Force Shards"): PSY_PEN,
+    ("wh40krp_psychic", "Only War", "Frazzle"): PSY_PEN,
+    ("wh40krp_psychic", "Rogue Trader — The Navis Primer", "Freeze the Soul"): PSY_PEN,
+    ("wh40krp_psychic", "Deathwatch — First Founding", "Fury of the Salamander"): PSY_PEN,
+    ("wh40krp_psychic", "Only War", "Gate of Infinity"):
+        NO_FIGHT + " (a travel gate: Extended Action (3), kilometres of range, 12 hours' recovery)",
+    ("wh40krp_psychic", "Black Crusade — Core", "Hellish Blast"): PSY_PEN,
+    ("wh40krp_psychic", "Rogue Trader — The Navis Primer", "Krump ‘em All"): PSY_PEN,
+    ("wh40krp_psychic", "Only War", "Molten Beam"): PSY_PEN,
+    ("wh40krp_psychic", "Dark Heresy — Disciples of the Dark Gods", "Molten Man"):
+        "needs primitive: sustained self-transformation (fire immunity, damage aura, unarmed "
+        "attacks with Pen and Power Field, +3 Toughness Bonus)",
+    ("wh40krp_psychic", "Black Crusade — Tome of Fate", "Neural Storm"): PSY_PEN,
+    ("wh40krp_psychic", "Deathwatch — First Founding", "Nocturne’s Fire"): PSY_PEN,
+    ("wh40krp_psychic", "Dark Heresy — Core", "Psychic Blade"):
+        "needs primitive: a sustained psychic weapon (manifested once, then struck with "
+        "Willpower each Turn; Pen 2 x WP Bonus, cannot Parry)",
+    ("wh40krp_psychic", "Rogue Trader — The Navis Primer", "Smash Da Gitz"):
+        "needs primitive: Penetration bonus and Tearing on the psyker's own melee attacks "
+        "while sustained",
+    ("wh40krp_psychic", "Deathwatch — First Founding", "Spirits of the Steppes"): PSY_PEN,
+    ("wh40krp_psychic", "Rogue Trader — The Navis Primer", "Spiteshards"): PSY_PEN,
+    ("wh40krp_psychic", "Black Crusade — Tome of Fate", "Storm of Change"): PSY_PEN,
+    ("wh40krp_psychic", "Deathwatch — First Founding", "Stormlance"): PSY_PEN,
+    ("wh40krp_psychic", "Rogue Trader — The Navis Primer", "The Void’s Touch"): PSY_PEN,
+    ("wh40krp_psychic", "Black Crusade — Tome of Fate", "Ward of Worms"): PSY_PEN,
+    ("wh40krp_psychic", "Black Crusade — Tome of Fate", "Warp-flame Ward"): PSY_PEN,
+    ("wh40krp_psychic", "Only War", "Zzap"): PSY_PEN,
+    ("wh40krp_psychic", "Rogue Trader — The Navis Primer", "Zzap"): PSY_PEN,
+    ("wh40krp_talent", "Only War: Hammer of the Emperor", "Creative Killer"):
+        "needs primitive: weapon parry modifier (the improvised-weapon profile is Unbalanced)",
+    ("wh40krp_talent", "Only War: Hammer of the Emperor", "Tank Hunter"):
+        "needs primitive: vehicle targets (BS Bonus added to Penetration against vehicles only)",
+    ("wh40krp_psychic", "Rogue Trader — Core", "Astral Telepathy"):
+        NO_FIGHT + " (astropathic messages; cannot be used during combat)",
+    ("wh40krp_psychic", "Rogue Trader — The Navis Primer", "Baleful Watcher"):
+        "needs primitive: divination or information (learns a foe's Armour, TB and powers)",
+    ("wh40krp_psychic", "Dark Heresy — Core", "Beastmaster"):
+        "needs primitive: control of an animal (a simple command each Round by Reaction)",
+    ("wh40krp_psychic", "Rogue Trader — Core", "Beastmaster"):
+        "needs primitive: control of an animal (a simple command each Round by Reaction)",
+    ("wh40krp_psychic", "Black Crusade — Tome of Fate", "Brain Fever"):
+        "needs primitive: fatigue levels and a Willpower Test to take each Reaction or "
+        "Concentration action",
+    ("wh40krp_psychic", "Dark Heresy — Core", "Call Item"):
+        NO_FIGHT + " (calls a prepared hand-held item to the psyker's hand)",
+    ("wh40krp_psychic", "Dark Heresy — Core", "Catch Projectiles"):
+        "needs primitive: negate a number of incoming solid-projectile hits",
+    ("wh40krp_psychic", "Dark Heresy — Core", "Distort Vision"):
+        "needs primitive: 40K invisibility (unseen until found by a Psyniscience Test, then "
+        "attacks against the psyker at -30)",
+    ("wh40krp_psychic", "Dark Heresy — Core", "Déjà Vu"):
+        "needs primitive: forced repeat of the target's last action",
+    ("wh40krp_psychic", "Only War", "Foreboding"):
+        "needs primitive: 40K reaction economy (a Focus Power Test in place of an Evasion Test)",
+    ("wh40krp_psychic", "Dark Heresy — Core", "Hammerhand"):
+        "needs primitive: sustained Strength Bonus multiplier with natural weapons",
+    ("wh40krp_psychic", "Rogue Trader — The Navis Primer", "Heresy’s Price"):
+        "needs primitive: sustained penalty the target may end with a Willpower Test each Turn",
+    ("wh40krp_psychic", "Rogue Trader — Core", "In Harm’s Way"):
+        "needs primitive: modifier to ranged attacks against the bearer only",
+    ("wh40krp_psychic", "Only War", "Invisibility"):
+        "needs primitive: modifier to ranged attacks against the bearer only (and Stealth)",
+    ("wh40krp_psychic", "Dark Heresy — Core", "Knack"):
+        NO_FIGHT + " (+10 to one non-combat Test)",
+    ("wh40krp_psychic", "Black Crusade — Tome of Fate", "Last Breath"):
+        "needs primitive: suffocation (Toughness Tests and Fatigue each Round)",
+    ("wh40krp_psychic", "Black Crusade — Tome of Fate", "Mask of Deceit"):
+        "needs primitive: disguised appearance (takes another person's form)",
+}
+
+
+
+# Batch 2 (corpus translator), each read from the row's full text.
+DH, RT, DW = "Dark Heresy Core Rulebook", "Rogue Trader Core Rulebook", "Deathwatch Core Rulebook"
+OW, BC = "Only War Core Rulebook", "Black Crusade Core Rulebook"
+DHA, HOTE = "Dark Heresy: Ascension", "Only War: Hammer of the Emperor"
+PROFICIENCY = "no engine effect: weapon proficiency"
+TWO_WEAPON = ("needs primitive: 40K two-weapon fighting (the off-hand and Two-Weapon Wielder "
+              "penalties this talent reduces)")
+GANG_UP = "needs primitive: ganging up (the outnumbering bonus in melee)"
+SUMMARY = ("source: summary-only row (the core book's talent table line); the full "
+           "description is in neither the export nor the OCR")
+TEARING_X2 = ("needs primitive: Tearing on the doubled-dice idiom (awaiting owner ruling); this "
+              "talent rolls two extra damage dice and drops the two lowest")
+
+
+def _talent(name, books, gap):
+    return {("wh40krp_talent", b, name): gap for b in books}
+
+
+GAPS.update({
+    ("wh40krp_psychic", "Only War", "Misfortune"):
+        "needs primitive: a negative Armour Point modifier on the target (half Psy Rating, all "
+        "locations) and weapon jams on its missed attacks",
+    ("wh40krp_psychic", "Dark Heresy — Core", "Projection"):
+        NO_FIGHT + " (projects the mind to speak with a known creature across a solar system)",
+    ("wh40krp_psychic", "Rogue Trader — Into the Storm", "Psycho-kinetic Shield"):
+        "needs primitive: directional armour (Armour Points equal to Psy Rating in a 90-degree "
+        "arc, movable to an ally within 2m)",
+    ("wh40krp_psychic", "Only War", "Puppet Master"):
+        "needs primitive: control of an enemy's actions (the psyker splits his Actions with the "
+        "dominated target)",
+    ("wh40krp_psychic", "Dark Heresy — Core", "Spectral Hands"):
+        NO_FIGHT + " (moves objects within 30m; no effect on living targets)",
+    ("wh40krp_psychic", "Dark Heresy — Core", "Unnatural Aim"):
+        "needs primitive: a ranged-only attack modifier (+30 to ranged attacks until the end of "
+        "the next Turn)",
+    **_talent("Ambidextrous", [RT, OW, BC], TWO_WEAPON),
+    **_talent("Armour-Monger", [OW, BC],
+              "needs primitive: an Armour Point bonus on the locations the armour covers (a dr "
+              "modifier ignores Penetration and reaches unarmoured locations)"),
+    **_talent("Arms Master", [OW],
+              PROFICIENCY + " (untrained weapons at -10 instead of -20; row text truncated, read "
+              "from the OCR of the book page)"),
+    **_talent("Assassin Strike", [DH, RT, DW, OW, BC],
+              "needs primitive: a free half move after a melee attack on an Acrobatics Test, "
+              "provoking no free attack"),
+    **_talent("Astartes Weapon Training", [DW],
+              PROFICIENCY + " (Astartes weapons; the row's heal clause is the next table line, "
+              "Autosanguine)"),
+    **_talent("Basic Weapon Training", [RT], PROFICIENCY + " (one Basic weapon group)"),
+    **_talent("Berserker", [DHA],
+              "needs primitive: frenzy (characteristic swings, immunity to fear, pinning and "
+              "stun, forced melee), charge bonus, and an extra attack by Reaction on All-Out "
+              "Attack hits"),
+    **_talent("Blade Dancer", [OW, BC], TWO_WEAPON),
+    **_talent("Blade Dancer", [DHA],
+              "needs primitive: re-roll of the attacker's own missed attack, a second Parry "
+              "Reaction, a riposte after a Parry, ganging up and a free move after attacking"),
+    **_talent("Blademaster", [DH, RT, DW, OW, BC],
+              "needs primitive: re-roll of the attacker's own missed attack (once per Round, "
+              "bladed weapons)"),
+    **_talent("Blind Fighting", [DH, RT, DW, OW, BC],
+              "needs primitive: 40K obscured-vision attack penalties (halved by this talent)"),
+    **_talent("Bolter Drill", [BC],
+              "needs primitive: degrees-of-success riders (one extra Degree on semi- or "
+              "full-auto Bolt fire without a Move Action)"),
+    **_talent("Bombardier", [HOTE], "needs primitive: Indirect weapons and scatter"),
+    **_talent("Call of Iron", [DHA],
+              NO_FIGHT + " (lifts or calls unsecured metal objects; cannot attack with them)"),
+    **_talent("Chain Weapon Expert", ["Dark Heresy: Blood of Martyrs"],
+              "needs primitive: a weapon striking its own wielder (Eviscerator self-hits)"),
+    **_talent("Chain Weapon Expertise", [HOTE], TEARING_X2),
+    **_talent("Chem Geld", [DH, DW],
+              "no combat effect: social test (immune to seduction, resistant to charm)"),
+    **_talent("Cleanse and Purify", [DH, RT, DW, HOTE],
+              "needs primitive: the Flame quality (an Agility Test to avoid catching fire, at "
+              "-20 against this attacker)"),
+    **_talent("Cold Soul", ["Rogue Trader: Hostile Acquisitions"],
+              "no combat effect: social test modifiers and Insanity bookkeeping"),
+    **_talent("Combat Master", [DH, RT, DW, OW, BC], GANG_UP),
+    **_talent("Cult Briefing", ["Dark Heresy: Daemon Hunter"],
+              "needs primitive: talent grants chosen by cult type (skills, +5 Fellowship and "
+              "talents such as Hardy or Frenzy, each its own row)"),
+    **_talent("Deathwatch Training", [DW], SUMMARY),
+    **_talent("Decadence", [DH], "no combat effect: resistance to drugs and alcohol"),
+    **_talent("Demagogue", ["Black Crusade: Tome of Excess"],
+              "no combat effect: Social Conflict (Willpower sapped in a debate)"),
+    **_talent("Double Team", [RT, OW], GANG_UP),
+    **_talent("Drill Instruction", ["Dark Heresy: Blood of Martyrs"],
+              PROFICIENCY + " (lends a Weapon Training talent on a Command Test)"),
+    **_talent("Drop Trooper", [HOTE],
+              "no combat effect: grav-chute landing Test and falling distance"),
+    **_talent("Dual Shot", [DH, DW], TWO_WEAPON + "; one Test hits with both weapons"),
+    **_talent("Dual Strike", [DH], TWO_WEAPON + "; one Test hits with both weapons"),
+    **_talent("Duelist", [HOTE],
+              "needs primitive: degrees-of-success riders (+2 Degrees in a one-on-one melee)"),
+    **_talent("Enemy", [RT, DW, BC],
+              "no combat effect: social test (-10 Fellowship with one group)"),
+    **_talent("Exemplar of Metal", [DHA],
+              "needs primitive: characteristic changes that re-derive the card (S and T +10 "
+              "change damage and DR) and the Machine (7) trait"),
+    **_talent("Exotic Weapon Training", [OW, BC], PROFICIENCY + " (one exotic weapon)"),
+    **_talent("Ferric Summons", [DH, RT, DW, OW, BC],
+              NO_FIGHT + " (calls an unsecured metal object to the hand)"),
+    **_talent("Flame Weapon Expert", ["Dark Heresy: Blood of Martyrs"],
+              "needs primitive: weapon jams (the talent makes Flame weapons Reliable)"),
+    **_talent("Flame Weapon Training", [RT], PROFICIENCY + " (Flame weapons)"),
+    **_talent("Flesh Render", [BC], TEARING_X2),
+    **_talent("Furious Assault", [DH, DW],
+              "needs primitive: an extra melee attack by Reaction after a hit"),
+    **_talent("Guardian", [RT, DHA],
+              "needs primitive: swap places with an ally and take the attacks aimed at it"),
+    **_talent("Guerilla Training", ["Deathwatch: First Founding"],
+              "no combat effect: stealth Test penalties of power armour removed"),
+    **_talent("Gunfighter Saint", [DHA], TWO_WEAPON + "; one Test fires both pistols"),
+    **_talent("Gunslinger", [DH, RT, DW, OW, BC], TWO_WEAPON),
+    **_talent("Hammer Blow", [DW], SUMMARY),
+    **_talent("Hardy", [DH], "no combat effect: natural healing rate"),
+    **_talent("Hatred", [DH, RT, DW, OW, BC],
+              "needs primitive: an attack modifier against one named enemy group (40K factions "
+              "are not creature types)"),
+    **_talent("Heavy Weapon Training", [RT], PROFICIENCY + " (one Heavy weapon group)"),
+    **_talent("Hip Shooting", [DH, RT, DW, OW, BC],
+              "needs primitive: 40K action economy (a Full Move and a single shot as one Full "
+              "Action; the hybrid turn has no Full Action to lift)"),
+    **_talent("Honour or Death", ["Deathwatch: First Founding"],
+              "needs primitive: Proven, Felling and Razor-Sharp weapon qualities and Elite or "
+              "Master creature tiers"),
+    **_talent("Independent Targeting", [OW, BC], TWO_WEAPON + "; targets more than 10m apart"),
+    **_talent("Inspire Wrath", [OW, BC],
+              "needs primitive: effects on allies (grants Hatred to listeners on a Charm Test)"),
+    **_talent("Iron Jaw", [DH, RT, DW, OW, BC],
+              "needs primitive: a Toughness Test to ignore being Stunned"),
+    **_talent("Las Weapon Expertise", [HOTE],
+              "needs primitive: degrees-of-success riders (-5 to the target's Dodge per extra "
+              "Degree with las weapons)"),
+    **_talent("Las Weapon Mastery", [HOTE],
+              "needs primitive: degrees-of-success riders (+1 Damage per two extra Degrees with "
+              "las weapons)"),
+    **_talent("Lasgun Barrage", [OW],
+              "needs primitive: degrees-of-success riders (one extra Degree on semi- or "
+              "full-auto Las fire without a Move Action)"),
+})
+
+
+# Batch 3 (corpus translator), each read from the row's full text or, where
+# the row is the core book's one-line summary, from the private OCR
+# (text_sha256 pins the repaired paragraph; the text stays in
+# private/source-repairs).
+_DW_MD = "Warhammer/40K Roleplay/Deathwatch/Rulebooks/Deathwatch - Core Rulebook.md"
+_DH_MD = "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.md"
+_OW_MD = "Warhammer/40K Roleplay/Only War/Rulebooks/Only War - Core Rulebook.md"
+_BC_MD = "Warhammer/40K Roleplay/Black Crusade/Rulebooks/Black Crusade - Core Rulebook.md"
+
+
+def _mods(name, stats, value, kind, **extra):
+    """A passive set of d100 test modifiers ("test.<k>", "test_pass.<k>")."""
+    return dict(rule=dict(time="initial", effects=[
+        dict(op="mod", stat=s, value=value, until="encounter", group=f"{name}.{s}") for s in stats]),
+        params=[], kind=kind, **extra)
+
+
+def _unarmed(primitive, bonus, **extra):
+    """An unarmed profile: 1d10 + bonus (on the Wounds scale, doubled)."""
+    effect = dict(op="profile", accuracy="$accuracy", dice=f"{D}d10", bonus=bonus,
+                  power_category="unarmed")
+    if primitive:
+        effect["primitive"] = True
+    return dict(rule=dict(time="main", effects=[effect]), params=["accuracy", "sb"],
+                kind="unarmed attack", **extra)
+
+
+# Unarmed Warrior (RT, DW, DH: Ascension): unarmed attacks 1d10-3+SB, still
+# Primitive (the Armour-Points Primitive of these lines).
+UNARMED_WARRIOR_OMITTED = ["not counting as Unarmed against armed opponents (no armed/unarmed "
+                           "penalty in the engine)"]
+# Unarmed Master (OW, BC): the Deadly Natural Weapons trait, i.e. the Natural
+# Weapons trait (1d10+SB, counts as armed) without Primitive.
+NATURAL_OMITTED = ["no Parry with natural weapons, cannot be disarmed, immune to Power Field "
+                   "(no such rules on the card)"]
+RITE_OMITTED = ["immunity to other effects of emotional disturbance and Mental Disorder changes "
+                "(no such effects in the engine)"]
+TRANSLATIONS.update({
+    # Orthoproxy (RT): +20 to Willpower Tests to resist mind control or
+    # interrogation (interrogation is out of the fight).
+    ("wh40krp_talent", "Rogue Trader Core Rulebook", "Orthoproxy"): _mods(
+        "orthoproxy", ["test.mind_control"], 20, "test modifier",
+        omitted=["the bonus against interrogation (out of the fight)"]),
+    # Mental Fortitude (Deathwatch: First Founding): +20 to resist
+    # mind-influencing effects, Corruption and Insanity.
+    ("wh40krp_talent", "Deathwatch: First Founding", "Mental Fortitude"): _mods(
+        "mental-fortitude", ["test.mind_control"], 20, "test modifier",
+        omitted=["the bonus to resist Corruption and Insanity Points (no such points in the "
+                 "engine)"]),
+    # Soul of Stone (DH: Ascension): immune to fear, pinning and intimidation.
+    ("wh40krp_talent", "Dark Heresy: Ascension", "Soul of Stone"): _mods(
+        "soul-of-stone", ["test_pass.fear", "test_pass.pinning", "test_pass.intimidation"], 1,
+        "fear, pinning and intimidation immunity",
+        omitted=["no Insanity from mundane horror, Corruption reduced by 5 and a Willpower Test "
+                 "to ignore Corruption (no such points in the engine)"]),
+    # Rite of Pure Thought (DH, DW): immune to Fear and Pinning (the rows are
+    # the summary line; the full paragraph is the OCR's).
+    ("wh40krp_talent", "Dark Heresy Core Rulebook", "Rite of Pure Thought"): _mods(
+        "rite-of-pure-thought", ["test_pass.fear", "test_pass.pinning"], 1,
+        "fear and pinning immunity", omitted=RITE_OMITTED,
+        text_source=_DH_MD + " lines 19431-19445 (OCR)",
+        text_sha256="b9006ff098e9468b9bf1fd364b27f5939b6ab2c4713ff1c1372e8f81b1f1dffd"),
+    ("wh40krp_talent", "Deathwatch Core Rulebook", "Rite of Pure Thought"): _mods(
+        "rite-of-pure-thought", ["test_pass.fear", "test_pass.pinning"], 1,
+        "fear and pinning immunity", omitted=RITE_OMITTED,
+        text_source=_DW_MD + " lines 13013-13023 (OCR)",
+        text_sha256="697b309949d0455a9f23b230327bf9719716ae12e939d95b4c5b38a8d0213700"),
+    # Peerless Marksman (DH: Ascension): +2 Damage with ranged weapons.
+    ("wh40krp_talent", "Dark Heresy: Ascension", "Peerless Marksman"): dict(
+        MIGHTY, omitted=["+4 Damage on Critical Damage (no 40K critical damage in the engine)",
+                         "no -20 for called shots and no long or extended range penalties (no "
+                         "called shots or 40K range bands in the engine)"]),
+    ("wh40krp_talent", "Rogue Trader Core Rulebook", "Unarmed Warrior"): _unarmed(
+        True, f"={{{D}*sb-{3 * D}}}", omitted=UNARMED_WARRIOR_OMITTED),
+    ("wh40krp_talent", "Dark Heresy: Ascension", "Unarmed Warrior"): _unarmed(
+        True, f"={{{D}*sb-{3 * D}}}", omitted=UNARMED_WARRIOR_OMITTED),
+    ("wh40krp_talent", "Deathwatch Core Rulebook", "Unarmed Warrior"): _unarmed(
+        True, f"={{{D}*sb-{3 * D}}}", omitted=UNARMED_WARRIOR_OMITTED,
+        text_source=_DW_MD + " lines 13348-13356 (OCR)",
+        text_sha256="db5ca54bb965658883612a80429c596e423e05d3344d86f30b444869709e90fe"),
+    ("wh40krp_talent", "Only War Core Rulebook", "Unarmed Master"): _unarmed(
+        False, f"={{{D}*sb}}", omitted=NATURAL_OMITTED,
+        text_source=_OW_MD + " lines 17116-17120, 17167-17179 (OCR: Deadly Natural Weapons "
+                             "and Natural Weapons traits)",
+        text_sha256="6cb14faee35e9b6cab4c8275f1035af6e348c2b69870875413db61828b392b18"),
+    ("wh40krp_talent", "Black Crusade Core Rulebook", "Unarmed Master"): _unarmed(
+        False, f"={{{D}*sb}}", omitted=NATURAL_OMITTED,
+        text_source=_BC_MD + " lines 21056-21060, 21163-21175 (OCR: Deadly Natural Weapons "
+                             "and Natural Weapons traits)",
+        text_sha256="0d67046d5c55c5dabdb76f0b3c722d40c8a33e0c0ffa6173bcc8fa36e364bb5b"),
+})
+# Resistance (RT, OW, BC): +10 to Tests to resist one chosen group, as the
+# DH and DW rows already translate it.
+for _book in (RT, OW, BC):
+    TRANSLATIONS[("wh40krp_talent", _book, "Resistance")] = TRANSLATIONS[
+        ("wh40krp_talent", "Dark Heresy Core Rulebook", "Resistance")]
+
+GRANTS = "no combat effect: grants a psychic power, arcana or discipline (each power is its own row)"
+PSY_RATING = "no combat effect: sets Psy Rating, the pr parameter every psychic power row reads"
+SOCIAL_CONFLICT = "no combat effect: Social Conflict (an Opposed Test in a debate)"
+DOS_HITS = ("needs primitive: degrees-of-success extra hits (the Only War and Black Crusade Swift "
+            "and Lightning Attack actions, Half Actions printed in the combat chapter)")
+COMRADES = "needs primitive: Only War Comrades and Orders"
+RANGE_BANDS = ("needs primitive: 40K range bands (the long and extended range penalties this "
+               "talent removes)")
+INTO_MELEE = ("needs primitive: the 40K shooting-into-melee penalty (40K profiles carry none to "
+              "waive)")
+POWER_ROLL_MOD = ("needs primitive: a Power Roll modifier from a talent (power rows read only "
+                  "Psy Rating and Willpower Bonus)")
+RETALIATE = ("needs primitive: retaliatory damage on a psyker who targets this character (the "
+             "psyker's Willpower Test or 1d10 + Willpower Bonus Damage)")
+HORDES = "needs primitive: Hordes (magnitude damage)"
+DHDH, DHDD, DHRH = ("Dark Heresy: Daemon Hunter", "Dark Heresy: Disciples of the Dark Gods",
+                    "Dark Heresy: The Radical's Handbook")
+
+GAPS.update({
+    **_talent("Lasgun Volley", [HOTE], COMRADES + " (+1 Damage per Comrade in a Ranged Volley "
+              "Order, max +3, with las weapons)"),
+    **_talent("Legion Weapon Training", [BC], PROFICIENCY + " (every group but Exotic)"),
+    **_talent("Light Sleeper", [DH, DW],
+              "no combat effect: counts as awake for Awareness Tests and surprise while asleep "
+              "(fights in the engine start awake)"),
+    **_talent("Lightning Attack", [OW, BC], DOS_HITS),
+    **_talent("Swift Attack", [OW], DOS_HITS),
+    **_talent("Litany of Hate", [RT],
+              "needs primitive: effects on allies (extends Hatred's +10 Weapon Skill against the "
+              "hated group to allies on a Charm Test)"),
+    **_talent("Machinator Array", [RT, DHA],
+              "needs primitive: characteristic changes that re-derive the card (S and T +10, Ag "
+              "and Fel -5) and mechadendrite-mounted weapons"),
+    **_talent("Machine Spirit Empathy", [DHA],
+              "needs primitive: weapon jams (un-jams by touch, or Intelligence Bonus weapons in "
+              "10m on a Test); the rest are out-of-fight Tech-Use, Inquiry and Lore bonuses"),
+    **_talent("Marksman", [RT, OW, BC], RANGE_BANDS),
+    **_talent("Master & Commander", [RT], GANG_UP + " (allies take none of its penalties for a "
+              "Round; +10 to armsmen in a boarding action)"),
+    **_talent("Mechadendrite Use", [OW, BC], PROFICIENCY + " (mechadendrites)"),
+    **_talent("Melee Weapon Training", [DH, RT, DW], PROFICIENCY + " (melee weapon groups)"),
+    **_talent("Pistol Weapon Training", [RT], PROFICIENCY + " (pistol groups)"),
+    **_talent("Thrown Weapon Training", [RT], PROFICIENCY + " (thrown weapons)"),
+    **_talent("Weapon Training", [OW, BC], PROFICIENCY + " (one weapon group)"),
+    **_talent("Melta Weapon Expertise", [HOTE],
+              "needs primitive: a weapon range modifier (melta range + 2 x Ballistic Skill "
+              "Bonus metres)"),
+    **_talent("Melta Weapon Mastery", [HOTE],
+              "needs primitive: degrees-of-success riders (+2 Penetration per two extra Degrees "
+              "with melta weapons)"),
+    **_talent("Mental Fortress", [DH], RETALIATE + "; the row is the summary line, the effect "
+              "read from the OCR of the book page"),
+    **_talent("Mimic", ["Black Crusade: Tome of Excess"], SOCIAL_CONFLICT),
+    **_talent("Nerves of Steel", ["Black Crusade: Tome of Excess"], SOCIAL_CONFLICT),
+    **_talent("Polygot", ["Black Crusade: Tome of Excess"], SOCIAL_CONFLICT),
+    **_talent("Modify Payload", [HOTE],
+              "needs primitive: the Blast and Smoke qualities (a Tech-Use Test raises a prepared "
+              "grenade's Damage and Blast); the row's tail is Ranged Weapon Expert's text"),
+    **_talent("Plasma Weapon Expertise", [HOTE],
+              "needs primitive: the Overheats quality (overheats only on 96+ or a Jam)"),
+    **_talent("Plasma Weapon Mastery", [HOTE],
+              "needs primitive: the Maximal quality (a fire mode adding Damage, Penetration and "
+              "Blast)"),
+    **_talent("Precise Blow", [DW],
+              "needs primitive: called shots (choosing the hit location; random locations exist)"),
+    **_talent("Quick Draw", [RT, OW, BC],
+              "needs primitive: readying a weapon (the Ready action this talent makes Free; "
+              "cards start armed)"),
+    **_talent("Ranged Weapon Expert", [HOTE],
+              "needs primitive: the Aim action (a Free Aim once per encounter with the chosen "
+              "group; the row's text continues in the Modify Payload row)"),
+    **_talent("Rite of Banishment", [DHDH],
+              "needs primitive: a warded area that strips the Daemonic trait from a chosen daemon "
+              "and bars it (Very Hard Willpower Test to cross)"),
+    **_talent("Rite of Static Overload", [HOTE],
+              "needs primitive: the Shocking quality (cybernetic-limb attacks gain it for "
+              "Intelligence Bonus Rounds on a Tech-Use Test)"),
+    **_talent("Sicarius Tutoring", [DHDH],
+              "needs primitive: talent grants chosen by career (each granted talent is its own "
+              "row; the Imperial Psyker gains one Wound)"),
+    **_talent("Sidearm", [OW, BC], TWO_WEAPON),
+    **_talent("Slayer of Daemons", [DW],
+              "needs primitive: an attack and damage bonus against daemons (+10 Weapon Skill and "
+              "+2 melee Damage, read from the OCR; 40K cards carry no daemon type)"),
+    **_talent("Solid Projectile Weapon Expertise", [HOTE],
+              "needs primitive: weapon jams and reloading (clearing a jam also reloads and loses "
+              "one Round, not the clip)"),
+    **_talent("Solid Projectile Weapon Mastery", [HOTE],
+              "needs primitive: the Proven (X) quality (X = half Ballistic Skill Bonus)"),
+    **_talent("Sprint", [DH, DW],
+              "needs primitive: 40K Full Move and Run actions (Agility Bonus extra metres, a "
+              "doubled Run, Fatigue on consecutive use; read from the OCR)"),
+    **_talent("Storm of Iron", [OW],
+              "needs primitive: automatic fire (semi- and full-auto extra hits allocated within "
+              "5m)"),
+    **_talent("Storm of Iron", [BC], HORDES),
+    **_talent("Whirlwind of Death", [BC], HORDES),
+    **_talent("Subversive Programming", ["Rogue Trader: Hostile Acquisitions"],
+              "needs primitive: control of an enemy's actions (commands a Machine creature of "
+              "Intelligence 20 or less on an Opposed Tech-Use Test)"),
+    **_talent("Swift Suture", [HOTE], "needs primitive: the Blood Loss condition and First Aid"),
+    **_talent("Takedown", [DH, DW],
+              "needs primitive: a stun attack (a hit deals no Damage; the target makes a "
+              "Toughness Test or is Stunned for 1 Round)"),
+    **_talent("Target Selection", [DW, OW, BC, DHA], INTO_MELEE),
+    **_talent("Transcendent Hate", [DHA],
+              "needs primitive: an attack modifier against one declared enemy (+10 Weapon Skill) "
+              "and effects on allies"),
+    **_talent("Two-Weapon Wielder", [DH, RT, DW, OW, BC], TWO_WEAPON),
+    **_talent("Unarmed Warrior", [OW, BC],
+              "needs primitive: damage die cap (Primitive X): the Natural Weapons trait the "
+              "talent grants is 1d10+SB, Primitive (7)"),
+    **_talent("Unholy Devotion", [BC],
+              "needs primitive: minions who take hits for the character (an Agility Test within "
+              "Agility Bonus metres)"),
+    **_talent("Veteran Comrade", [HOTE], COMRADES + " (+5 to Volley and Close Quarters Orders)"),
+    **_talent("Void Tactician", [RT],
+              "no combat effect: starship gunnery (+10 Ballistic Skill to fire a starship's "
+              "guns; no starship combat in the engine)"),
+    **_talent("Whispers", [RT], "no combat effect: investigation and Inquiry test bonus"),
+    # Psychic-adjacent talents.
+    **_talent("Ascended Psychic Power", [DHA], GRANTS),
+    **_talent("Major Arcana", [DHRH, DHDD], GRANTS),
+    **_talent("Minor Arcana", [DHRH, DHDD], GRANTS),
+    **_talent("Minor Psychic Power", [DH], GRANTS),
+    **_talent("Navigator", [RT], "no combat effect: the Navigator gene (Navigator Powers are "
+              "their own rows)"),
+    **_talent("Navigator Power", [RT], GRANTS),
+    **_talent("Psychic Discipline", [RT], GRANTS),
+    **_talent("Psy Rating", [RT, DW, BC], PSY_RATING),
+    **_talent("Psy Rating 1", [DH], PSY_RATING),
+    **_talent("Psy Rating 2", [DH], PSY_RATING),
+    **_talent("Emperor's Tarot", [DHDH],
+              "no combat effect: divination (a Lore Test once per session)"),
+    **_talent("Blasphemous Incantation", [BC],
+              "needs primitive: a per-casting Psy Rating bonus (+1 for a Half Action longer Focus "
+              "Power Test), Psychic Phenomena and Perils of the Warp; row truncated, read from "
+              "the OCR"),
+    **_talent("Blood God’s Contempt", [BC],
+              "needs primitive: a Willpower Test to ignore a psychic power aimed at the character "
+              "(an Infamy Point spent; Frenzy on a failure)"),
+    **_talent("Born in the Saddle", ["Deathwatch: First Founding"],
+              "needs primitive: vehicles (bike Dodge without the size penalty, 180-degree turns)"),
+    **_talent("Child of the Warp", [BC],
+              "needs primitive: Pushing psychic powers and Psychic Phenomena (+1 Psy Rating when "
+              "Pushing)"),
+    **_talent("Corpus Conversion", [DH], POWER_ROLL_MOD + " (Willpower Bonus added per 2 Damage "
+              "self-inflicted; read from the OCR)"),
+    **_talent("Corpus Conversion", [BC],
+              "needs primitive: bonus Degrees on a Focus Power Test paid with Toughness Damage "
+              "and Corruption"),
+    **_talent("Discipline Focus", [DH], POWER_ROLL_MOD + " (+2 for one Discipline)"),
+    **_talent("Power Well", [DH], POWER_ROLL_MOD + " (+1 per selection; read from the OCR)"),
+    **_talent("Fuelled by Flesh", [DHRH],
+              "needs primitive: a re-roll of a failed arcana for 1d5 self-Damage, -20 to resist "
+              "disease and poison and +1d10 from Toxic hits"),
+    **_talent("Master Sorcerer", [DHRH, DHDD],
+              "needs primitive: immunity to Daemonic Presence and Daemonic Mastery Tests (its "
+              "effective Psy Rating 4 is the pr parameter)"),
+    **_talent("Mental Aegis", [DHA],
+              RETALIATE + "; plus +10 to resist psychic effects and re-rolls against mind powers"),
+    **_talent("Mental Maze", [HOTE],
+              "needs primitive: Fate Points spent for extra Degrees on an Opposed psychic Test"),
+    **_talent("Power of the Warp", [DHRH],
+              "needs primitive: a temporary Psy Rating with chosen powers (Psy Rating 4 for 10 "
+              "Rounds; an automatic Wound per 9 rolled)"),
+})
+
+
+# Batch 4 (corpus translator), each read from the row's full text (the Only
+# War Enfeeble row's tail from the OCR of the book page). Dark Heresy powers
+# use the engine's own Power Roll (abilities POWER_ROLL: Psy Rating d10 plus
+# Willpower Bonus against the Threshold, Overbleed tiers per ``step``); the
+# Focus Power Test lines use the d100 Willpower test (D100_TEST). 40K Energy
+# damage is reduced by Armour and Toughness Bonus, the card's DR, so a Pen 0
+# bolt is a "physical" energy packet; damage that ignores Armour and Toughness
+# is a non-physical packet. Damage is on the doubled Wounds scale (D).
+def _power_roll(threshold, effects=None, step=None, tiers=None):
+    e = dict(op="power_roll", dice="={pr}d10", bonus="$wpb", threshold=threshold)
+    if effects is not None:
+        e["effects"] = effects
+    if tiers is not None:
+        e.update(step=step, degrees={"$tiers": dict(tiers, upto=f"={{(10*pr+wpb-{threshold})//{step}}}")})
+    return e
+
+
+def _bolt(value, metres, kind="physical", **extra):
+    return dict(op="energy", target="other", kind=kind, value=value,
+                max_range=_feet(metres), **extra)
+
+
+def _feet(metres):
+    return max(5, int(round(metres * 3.28)))
+
+
+TRANSLATIONS.update({
+    # Bio-lightning (DH core): Threshold 14, Half Action, 10m: 1d10 + WP Bonus
+    # Energy Damage to one target; Overbleed: another bolt per 10 points.
+    ("wh40krp_psychic", "Dark Heresy — Core", "Bio-lightning"): dict(
+        rule=dict(time="main", effects=[_power_roll(
+            14, effects=[_bolt(f"={{{D}}}d10{{{D}*wpb}}", 10)], step=10,
+            tiers=dict(effects=[_bolt(f"={{{D}}}d10{{{D}*wpb}}", 10, packets="$k")]))]),
+        params=["pr", "wpb"], kind="psychic bolt",
+        omitted=["+10 m of range per 5 points of Overbleed (the bolts keep the base 10 m)",
+                 "extra bolts at a different target (the engine's target is the one opponent)"]),
+    # Fire Bolt (DH core): Threshold 11, Half Action, 100m; a Challenging
+    # (+0) Willpower Test strikes the target for 1d10+5 Energy Damage;
+    # Overbleed: another bolt per 5 points, each with its own Willpower Test.
+    ("wh40krp_psychic", "Dark Heresy — Core", "Fire Bolt"): dict(
+        rule=dict(time="main", effects=[_power_roll(
+            11, effects=[dict(op="test", stat="wp", kind="psychic_bolt", modifier=0, dos="tens",
+                              effects=[_bolt(f"{D}d10+{5 * D}", 100)])], step=5,
+            tiers=dict(effects=[{"$repeat": dict(times="$k", effects=[dict(
+                op="test", stat="wp", kind="psychic_bolt", modifier=0, dos="tens",
+                effects=[_bolt(f"{D}d10+{5 * D}", 100)])])}]))]),
+        params=["pr", "wpb"], kind="psychic bolt",
+        omitted=["extra bolts at different targets (the engine's target is the one opponent)"]),
+    # Fire Storm (DH core): Threshold 16, Half Action, 50m: 1d10+5 Energy
+    # Damage to everything within 6 m of the point; Overbleed: +1d10 per 5.
+    ("wh40krp_psychic", "Dark Heresy — Core", "Fire Storm"): dict(
+        rule=dict(time="main", effects=[_power_roll(16, step=5, tiers={
+            "from": 0, "effects": [_bolt(f"={{{D}+{D}*k}}d10{{{5 * D}}}", 50, radius=_feet(6),
+                                         center="other")]})]),
+        params=["pr", "wpb"], kind="psychic area damage"),
+    # Enhanced Senses (DH core): Threshold 10, Half Action, sustained: +30 to
+    # all Tests with one chosen sense.
+    ("wh40krp_psychic", "Dark Heresy — Core", "Enhanced Senses"): dict(
+        rule=dict(time="main", effects=[_power_roll(10, effects=[dict(
+            op="mod", stat="test.$sense", value=30, until="encounter",
+            group="enhanced-senses.$sense")])]),
+        params=["pr", "wpb", "sense"], kind="test modifier",
+        omitted=["another sense per 5 points of Overbleed (one chosen sense on the sheet)"]),
+    # Flesh Like Iron (DH: Disciples of the Dark Gods): Threshold 18, Half
+    # Action, sustained: Toughness Bonus +2, +1 more per 5 points of
+    # Overbleed, at most triple the normal Toughness Bonus.
+    ("wh40krp_psychic", "Dark Heresy — Disciples of the Dark Gods", "Flesh Like Iron"): dict(
+        rule=dict(time="main", effects=[_power_roll(18, step=5, tiers={
+            "from": 0, "effects": [dict(op="mod", stat="char.tb", value="={min(2+k, 2*tb)}",
+                                        until="encounter", group="flesh-like-iron.tb")]})]),
+        params=["pr", "wpb", "tb"], kind="toughness buff",
+        omitted=["Agility Bonus -1 (the card's movement is fixed when it is built)"]),
+    # Chaos Mind (Rogue Trader: Into the Storm): Half Action, Opposed
+    # Willpower, 1m x Psy Rating: 1d10 + Psy Rating Damage not reduced by
+    # Armour or Toughness.
+    ("wh40krp_psychic", "Rogue Trader — Into the Storm", "Chaos Mind"): dict(
+        rule=dict(time="main", effects=[dict(
+            op="test", stat="wp", kind="focus_power", modifier="={5*pr}", dos="tens",
+            opposed=dict(stat="wp"),
+            effects=[dict(op="energy", target="other", kind="psychic",
+                          value=f"={{{D}}}d10{{{D}*pr}}", max_range="={feet(pr)}")])]),
+        params=["pr"], kind="psychic damage",
+        omitted=["immunity of Daemons, warp creatures and Untouchables (40K cards carry no "
+                 "such trait)",
+                 "1d5 Insanity Points on a failed Focus Power Test (the engine's fail branch is "
+                 "the lost Opposed Test, not the psyker's own failure)"]),
+    # Celeritous Sense (Black Crusade: Tome of Fate): Half Action, Challenging
+    # (+0) Focus Power Test, sustained: + 5 x Psy Rating to Perception and to
+    # Evasion (Dodge and Parry) Tests.
+    ("wh40krp_psychic", "Black Crusade — Tome of Fate", "Celeritous Sense"): dict(
+        rule=dict(time="main", effects=[dict(
+            op="test", stat="wp", kind="focus_power", modifier="={5*pr}", dos="plus_one",
+            effects=[dict(op="mod", stat="test.per", value="={5*pr}", until="encounter",
+                          group="celeritous-sense.per"),
+                     dict(op="mod", stat="dodge", value="={half(pr)}", until="encounter",
+                          group="celeritous-sense.dodge"),
+                     dict(op="mod", stat="defense", value="={half(pr)}", until="encounter",
+                          group="celeritous-sense.parry")])]),
+        params=["pr"], kind="defense buff",
+        omitted=["Zealous Hatred on a 9 or 10 (no 40K critical damage in the engine)",
+                 "the narrative sensing riders"]),
+    # Ancestors' Rage (Deathwatch core): Full Action, sustained: Weapon Skill
+    # + 5 x Psy Rating (at most 95) and Exotic melee weapon talents.
+    ("wh40krp_psychic", "Deathwatch — Core", "Ancestors’ Rage"): dict(
+        rule=dict(time="main", effects=[dict(
+            op="test", stat="wp", kind="focus_power", modifier="={5*pr}", dos="tens",
+            effects=[dict(op="mod", stat="accuracy", value="={min(5*pr, 95-ws)//5}",
+                          until="encounter", group="ancestors-rage.attack"),
+                     dict(op="mod", stat="defense", value="={min(5*pr, 95-ws)//10}",
+                          until="encounter", group="ancestors-rage.parry")])]),
+        params=["pr", "ws"], kind="attack buff",
+        omitted=["casting it on another Battle-Brother instead (no effects on allies)",
+                 "Exotic melee weapon talents (weapon proficiency: no untrained penalty in the "
+                 "engine)"]),
+})
+
+GRANTS_ONE = "no combat effect: grants one more psychic power (each power is its own row)"
+PSY_SORCERER = ("no combat effect: an effective Psy Rating of 2 (the pr parameter) and Arcana "
+                "powers, each its own row")
+PHENOMENA = "needs primitive: Psychic Phenomena and Perils of the Warp"
+DAEMONIC = ("needs primitive: the Daemonic trait on 40K cards (the power affects only daemons "
+            "or warp entities)")
+CONTROL = ("needs primitive: control of an enemy's actions (a simple command for one Round, or "
+           "the psyker splitting his Actions with the target, on an Opposed Willpower Test)")
+FATIGUE = "needs primitive: 40K Fatigue levels"
+STUN = "needs primitive: 40K Stunned (no Actions or Reactions, +20 to hit the target)"
+ALLIES = "needs primitive: effects on allies"
+FLAME = "needs primitive: the Flame quality (an Agility Test or catch fire)"
+OPEN_FLAME = ("needs primitive: the Open Flame rule (a source of fire within Psy Rating metres "
+              "the power originates from)")
+RANGED_VS_BEARER = "needs primitive: modifier to ranged attacks against the bearer only"
+PD, PDD, PDA = ("Dark Heresy — Core", "Dark Heresy — Disciples of the Dark Gods",
+                "Dark Heresy — Ascension")
+PRT, PNP, PIS = "Rogue Trader — Core", "Rogue Trader — The Navis Primer", "Rogue Trader — Into the Storm"
+PDW, PFF = "Deathwatch — Core", "Deathwatch — First Founding"
+PBC, PTF, POW = "Black Crusade — Core", "Black Crusade — Tome of Fate", "Only War"
+
+
+def _psy(name, books, gap):
+    return {("wh40krp_psychic", b, name): gap for b in books}
+
+
+GAPS.update({
+    **_talent("Psychic Power", [DH], GRANTS_ONE),
+    **_talent("Psychic Technique", [DW], GRANTS_ONE),
+    **_talent("Sorcerer", [DHRH, DHDD], PSY_SORCERER),
+    **_talent("Sublime Arts", [DHDD],
+              "no combat effect: Arcana cast without words or gestures at +2 Threshold (no "
+              "silence or binding in the engine to cast through), the row's tail is the Mask of "
+              "Flesh arcana"),
+    **_talent("Righteous Blow", [HOTE],
+              "needs primitive: 40K critical damage (Righteous Fury rolled twice, the higher "
+              "taken, on three or more Degrees)"),
+    **_talent("Sacrifice", [BC],
+              "needs primitive: a Focus Power Test bonus from a slain sacrificial victim (+5 per "
+              "Degree of a Forbidden Lore Test) and " + PHENOMENA[len("needs primitive: "):]
+              + " burst through the victim"),
+    **_talent("Warp Lock", [OW, BC], PHENOMENA + " (one result ignored per session for 1d5 "
+              "Damage and a Turn without Focus Power Tests)"),
+    # Psychic powers, rank order.
+    **_psy("Abhorrent Ward", [PBC],
+           "needs primitive: a Willpower Test an attacker must pass to target the psyker (-5 x "
+           "Psy Rating; failure forbids the attack); and " + PHENOMENA[len("needs primitive: "):]),
+    **_psy("Acquiescence", [PBC], STUN + " for one Round per Degree, unconscious on a "
+           "five-Degree win"),
+    **_psy("Aegis of Euphedros", [PTF],
+           "needs primitive: the Incorporeal and Hover traits gained mid-fight, and Psychic "
+           "Strength"),
+    **_psy("Aether Doldrums", [PNP],
+           "needs primitive: an area that penalises Focus Power Tests and stuns daemons (40K "
+           "cards carry no Daemonic trait)"),
+    **_psy("Agony", [PDD],
+           "needs primitive: a Toughness Test at the start of each of the target's Rounds "
+           "limiting it to a Half Action (no Actions and Fatigue on a 3-Degree failure)"),
+    **_psy("Alter Memories", [PNP], NO_FIGHT + " (erases or implants memories by touch)"),
+    **_psy("Astrotelepathy", [PDW], NO_FIGHT + " (astropathic messages across the void, the "
+           "row's tail is the next power's text)"),
+    **_psy("Augury", [PRT, PDW], NO_FIGHT + " (a Tarot reading that answers one question)"),
+    **_psy("Auto-séance", [PIS], NO_FIGHT + " (boosts another psyker's Divination powers)"),
+    **_psy("Avenger", [PDW],
+           "needs primitive: the Spray and Flame qualities (a heavy flamer shot: cone, Agility "
+           "Test to avoid, catching fire) with Pen 2 x Psy Rating"),
+    **_psy("Awareness", [PD],
+           "needs primitive: an Initiative change mid-fight (Willpower Bonus to Initiative, more "
+           "per 10 Overbleed; Initiative modifiers apply only when the fight rolls Initiative)"),
+    **_psy("Banishment", [PIS, PDA], DAEMONIC + " (1d10 per Degree ignoring Armour and "
+           "Toughness; destroyed on a five-Degree win)"),
+    **_psy("Barrier", [PDA],
+           "needs primitive: damage immunity by 40K weapon class (Primitive and SP immune, Bolt, "
+           "Las, Plasma, Melta halved; weapon classes are not damage kinds)"),
+    **_psy("Bastion of the Imperium", [PNP],
+           ALLIES + " (damage reduction of Psy Rating on a touched ally, ending after one attack "
+           "plus one per Degree)"),
+    **_psy("Beacon", [PIS], NO_FIGHT + " (a psychic beacon for navigation)"),
+    **_psy("Befuddling Curse", [PTF],
+           "needs primitive: the Hallucinogenic (X) quality and Disorders"),
+    **_psy("Black Channelling", [PDD], DAEMONIC + " (Regeneration and Initiative for daemons in "
+           "20 m)"),
+    **_psy("Black Sleep", [PNP], FATIGUE + " (an area Opposed Willpower Test)"),
+    **_psy("Blade of Baleful Might", [PTF],
+           "needs primitive: weapon qualities chosen per Degree for the psyker's force weapon "
+           "(Flame, Power Field, Tearing, Felling, Warp Weapon...)"),
+    **_psy("Blessed by the Emperor", [PRT], RANGED_VS_BEARER + " (and allies within 5 m x Psy "
+           "Rating)"),
+    **_psy("Blessing of Magnus", [PTF],
+           "needs primitive: the Heavily Damaged condition, a Free Aim and a Reaction Willpower "
+           "Test that cancels a psychic power"),
+    **_psy("Blinding Flash", [PD],
+           "needs primitive: 40K blindness (sight Tests failed, half speed, -20 to fighting "
+           "Tests) for 1d10 x Psy Rating Rounds on all within 12 m"),
+    **_psy("Blood Boil", [PD, PTF], FATIGUE + " (levels per Degree on an Opposed Test, then "
+           "Damage)"),
+    **_psy("Blood Boil", [PDW],
+           FATIGUE + " (one on the Librarian per use) and a death burst (2d10 Energy within 5 m "
+           "when the target dies)"),
+    **_psy("Blood Lance", [PDW],
+           "needs primitive: a line area hitting friend and foe, soaked by Armour but not "
+           "Toughness"),
+    **_psy("Bloodboil", [PDA], FATIGUE + " (one on the psyker per use); 1d10 per Degree to every "
+           "enemy within 4 m"),
+    **_psy("Bolt of Change", [PBC], PSY_PEN + "; plus Felling and Corruption"),
+    **_psy("Boon of Tzeentch", [PBC],
+           "needs primitive: a per-casting Psy Rating bonus for the next power (and its Pen 4 "
+           "Shocking self-hit)"),
+    **_psy("Burning Fist", [PD],
+           "needs primitive: a sustained change to the unarmed profile (1d10+SB Energy, not "
+           "Primitive) after the Power Roll"),
+    **_psy("Butcher’s Offering", [PTF], "needs primitive: a trigger on slaying a foe"),
+    **_psy("Call Creatures", [PD], NO_FIGHT + " (vermin arrive after 2d10 minutes and do not "
+           "serve)"),
+    **_psy("Call Flame", [PD],
+           "needs primitive: a sustained change to the unarmed profile (+2 Damage, Energy) after "
+           "the Power Roll"),
+    **_psy("Call of Faith", [PNP], ALLIES + " (ignoring Critical Damage)"),
+    **_psy("Call to Arms", [PDW],
+           "needs primitive: a summon of 40K profiles (Psy Rating Imperial Guardsmen, Deathwatch "
+           "core p. 376) over an Extended (2) action; the row's tail is the next power"),
+    **_psy("Cedron’s Twin", [PTF], NO_FIGHT + " (an illusory double for Deceive Tests, it "
+           "cannot fight)"),
+    **_psy("Cellular Control", [PD],
+           "needs primitive: a Toughness Test each sustained Round (1d5 Damage ignoring Armour "
+           "and TB on a failure); one chosen option such as +10 to a characteristic"),
+    **_psy("Cellular Control", [PTF],
+           "needs primitive: poison (Toxic) and Fatigue immunity; the other options are "
+           "environmental"),
+    **_psy("Chameleon", [PD], RANGED_VS_BEARER + " (-20) and +30 Concealment"),
+    **_psy("Chitin Shell", [PTF],
+           "needs primitive: Armour Points added by location mid-fight (2 per Degree to "
+           "unarmoured locations)"),
+    **_psy("Choir of Poxes", [PBC], STUN + "; an area Opposed Toughness Test for 1d10 + Psy "
+           "Rating Damage"),
+    **_psy("Chorus of the Righteous", [PNP], ALLIES + " (+5 WS and BS, +5 per Degree)"),
+    **_psy("Common Thoughts", [PNP], NO_FIGHT + " (a telepathic link to talk, -30 to lie)"),
+    **_psy("Compel", [PD, PRT, PBC], CONTROL),
+    **_psy("Dominate", [PD, PRT, PDW, POW], CONTROL),
+    **_psy("Conflagration", [PDA], PSY_PEN + "; plus catching fire and a suffocating smoke "
+           "cloud"),
+    **_psy("Constrict", [PD], "needs primitive: suffocation (a Full Action Toughness Test each "
+           "Round)"),
+    **_psy("Corax’s Ingenuity", [PFF], ALLIES + " (an immediate Half Action with all enemies "
+           "surprised)"),
+    **_psy("Corpse Burst", [PTF],
+           "needs primitive: a blast centred on a corpse, with Toxic, Tearing and Pinning and a "
+           "Fear (2) Test"),
+    **_psy("Daemon Wrack", [PDD], DAEMONIC + " (Malediction or Daemonic Mastery)"),
+    **_psy("Death Grip", [PIS], "needs primitive: the Shocking quality (1d10 + Psy Rating "
+           "Rending ignoring Armour and Toughness, Stun on a Toughness Test)"),
+    **_psy("Death’s Messenger", [PDD], "needs primitive: the Tearing quality on the psyker's next "
+           "hits"),
+    **_psy("Deff Wave", [PNP],
+           "needs primitive: a cone with an Agility or Toughness Test and the Unstable quality"),
+    **_psy("Defraud", [PNP], NO_FIGHT + " (a bonus to the next Interaction Test)"),
+    **_psy("Delude", [PRT, PBC], NO_FIGHT + " (a bonus to Interaction Tests against the "
+           "target)"),
+    **_psy("Desperate Transmogriﬁcation", [PNP],
+           "needs primitive: Corruption Points equal to the Damage healed (a linked roll)"),
+    **_psy("Detect Taint", [PIS], NO_FIGHT + " (senses warp taint)"),
+    **_psy("Deus Ex Ferrum", [PFF], ALLIES + " (+10 Strength and Toughness to Psy Rating "
+           "Battle-Brothers, more per cybernetic)"),
+    **_psy("Dirge of Decay", [PTF],
+           "needs primitive: an area harming only creatures already damaged (Toughness Test or "
+           "Psy Rating Rending Damage ignoring Armour and TB)"),
+    **_psy("Dis Iz Takin’ Too Long!", [PNP], "needs primitive: a free Run or Charge (+2 m per "
+           "Degree)"),
+    **_psy("Divination", [PDW], NO_FIGHT + " (locates a known object or person)"),
+    **_psy("Divine Shot", [PD], "needs primitive: an automatic hit with the psyker's ranged "
+           "weapon (no attack roll, no Dodge)"),
+    **_psy("Divining the Future", [PRT], NO_FIGHT + " (a Tarot reading that answers one "
+           "question)"),
+    **_psy("Doombolt", [PBC], PSY_PEN),
+    **_psy("Drain Vigour", [PDD],
+           "needs primitive: a repeating Willpower Test each Round with one 1d10 loss shared by "
+           "Strength, Toughness and Agility"),
+    **_psy("Dull Pain", [PD], FATIGUE + " (removes levels)"),
+    **_psy("Ebb and Flow", [PNP],
+           "needs primitive: denying the target its Reactions while sustained, and +10 to Dodge "
+           "or Parry its attacks"),
+    **_psy("Echoes of Malice", [PTF], ALLIES + " (allies attack by Reaction; enemies lose "
+           "Actions)"),
+    **_psy("Ecstatic Oblivion", [PBC],
+           "needs primitive: Unnatural Strength and Agility gained mid-fight and immunity to "
+           "stun and Fatigue"),
+    **_psy("Embrace of Emptiness", [PNP], FATIGUE + " and halved movement on an unwilling "
+           "target (the willing trance lasts days)"),
+    **_psy("Endurance", [POW], ALLIES + " (Wounds healed on Psy Rating allies and the psyker; "
+           "Pinning removed)"),
+    **_psy("Endure Flames", [PDD],
+           "needs primitive: immunity to Flame weapons and halved Plasma and Melta damage (40K "
+           "weapon classes are not damage kinds)"),
+    **_psy("Enduring Faith", [PNP], FATIGUE + " (removes levels from allies)"),
+    **_psy("Enfeeble", [POW], STUN + " for one Round, and Fatigue on doubles; the row is "
+           "truncated, its tail read from the OCR"),
+    **_psy("Enrage", [PDA], "needs primitive: a forced charge at the psyker (ranged weapons "
+           "dropped, -30 WS) for one turn"),
+    **_psy("Evil Eye", [PNP], "needs primitive: the Unreliable quality on the target's weapons "
+           "and a curse lasting days"),
+    **_psy("Eye of Oblivion", [PNP], "needs primitive: extra Damage on the first hit each Turn "
+           "against one chosen foe"),
+    **_psy("Fate Loom", [PTF], "needs primitive: Infamy Points and delayed drawbacks"),
+    **_psy("Fear the Darkness", [PDW], "needs primitive: a Fear rating granted to allies"),
+    **_psy("Fearful Aura", [PD], "needs primitive: a Fear rating on the psyker (Fear 2, +1 per "
+           "10 Overbleed)"),
+    **_psy("Field of Pestilence", [PBC], "needs primitive: difficult ground (an Agility Test or "
+           "fall when moving faster than a Half Move)"),
+    **_psy("Fiery Form", [POW], FLAME + "; a sustained aura blast each Turn"),
+    **_psy("Fire Barrage", [PTF], OPEN_FLAME),
+    **_psy("Fire Bolt", [PTF], OPEN_FLAME),
+    **_psy("Fire Storm", [PTF], OPEN_FLAME),
+    **_psy("Fire Shield", [POW], "needs primitive: retaliatory damage on anyone "
+           "who hits the psyker (Psy Rating Energy Damage ignoring Armour and Toughness)"),
+    **_psy("Flame Breath", [POW], FLAME),
+    **_psy("Flameshroud", [PDA], "needs primitive: immunity to Flame weapons, halved las, plasma "
+           "and melta damage, and catching fire on melee contact"),
+    **_psy("Flash Bang", [PD], STUN + " (a Routine Willpower Test for all within 20 m)"),
+    **_psy("Flesh Mould", [PTF], "needs primitive: traits gained mid-fight (Natural Armour, "
+           "Natural Weapons, Multiple Arms, Flyer...)"),
+})
+
+
+# Batch 5 (corpus translator), each read from the row's full text (Foul Cage,
+# Lash of Submission, Glimpse and Inspire of the Black Crusade core from the
+# OCR of the book page, where the row breaks at a page or table).
+def _force_bolt(dice_bonus):
+    # Force Bolt (DH core): Test Willpower to hit, then Impact Damage; range
+    # 10 m x Willpower Bonus.
+    return dict(op="test", stat="wp", kind="psychic_bolt", modifier=0, dos="tens",
+                effects=[dict(op="energy", target="other", kind="physical",
+                              value=f"={{{D}}}d10{{{D}*({dice_bonus})}}",
+                              max_range="={feet(10*wpb)}")])
+
+
+def _pain(stat_values, group):
+    return [dict(op="mod", target="other", stat=stat, value=value, until="encounter",
+                 group=f"{group}.{stat}") for stat, value in stat_values]
+
+
+TRANSLATIONS.update({
+    # Force Bolt (DH core): Threshold 13, Half Action, 10 m x WP Bonus; a
+    # Willpower Test hits for 1d10 + WP Bonus Impact Damage; Overbleed: +1
+    # Damage per 5 points.
+    ("wh40krp_psychic", "Dark Heresy — Core", "Force Bolt"): dict(
+        rule=dict(time="main", effects=[_power_roll(13, step=5, tiers={
+            "from": 0, "effects": [_force_bolt("wpb+k")]})]),
+        params=["pr", "wpb"], kind="psychic bolt"),
+    # Force Barrage (DH core): Threshold 21, Full Action; as Force Bolt with
+    # one bolt per point of WP Bonus; Overbleed: another bolt per 5 points.
+    ("wh40krp_psychic", "Dark Heresy — Core", "Force Barrage"): dict(
+        rule=dict(time="main", effects=[_power_roll(21, step=5, tiers={
+            "from": 0, "effects": [{"$repeat": dict(times="={wpb+k}",
+                                                    effects=[_force_bolt("wpb")])}]})]),
+        params=["pr", "wpb"], kind="psychic bolt",
+        omitted=["bolts at different targets (the engine's target is the one opponent)"]),
+    # Psychic Crush (DH core): Threshold 17, Half Action, 10 m; Opposed Test
+    # of Willpower against the target's Toughness: 1d10 + WP Bonus Impact
+    # Damage, +2 per Degree of Success.
+    ("wh40krp_psychic", "Dark Heresy — Core", "Psychic Crush"): dict(
+        rule=dict(time="main", effects=[_power_roll(17, effects=[dict(
+            op="test", stat="wp", modifier=0, dos="tens", opposed=dict(stat="t"),
+            degrees={"$tiers": {"from": 0, "upto": 9, "effects": [_bolt(
+                f"={{{D}}}d10{{{D}*(wpb+2*k)}}", 10)]}})])]),
+        params=["pr", "wpb"], kind="psychic damage",
+        omitted=["+10 m of range per 5 points of Overbleed (the power keeps the base 10 m)"]),
+    # Inflict Pain (DH core): Threshold 8, Half Action, sustained, 100 m; on a
+    # failed Willpower Test the target takes -10 to all Tests (WS and BS
+    # Tests too: -2 to hit, -1 to Parry and Dodge, as Harrier Imps).
+    ("wh40krp_psychic", "Dark Heresy — Core", "Inflict Pain"): dict(
+        rule=dict(time="main", effects=[_power_roll(8, effects=[dict(
+            op="test", target="other", stat="wp", modifier=0, dos="tens",
+            fail=_pain((("test.all", -10), ("accuracy", -2), ("defense", -1), ("dodge", -1)),
+                       "inflict-pain"))])]),
+        params=["pr", "wpb"], kind="test penalty",
+        omitted=["another target per 10 points of Overbleed (the engine's target is the one "
+                 "opponent)"]),
+    # My Will, Known (DH: Ascension): Threshold 20, Full Action, sustained:
+    # +10 to Ballistic Skill, Weapon Skill, Dodge and Parry Tests.
+    ("wh40krp_psychic", "Dark Heresy — Ascension", "My Will, Known"): dict(
+        rule=dict(time="main", effects=[_power_roll(20, effects=[
+            dict(op="mod", stat="accuracy", value=2, until="encounter",
+                 group="my-will-known.attack"),
+            dict(op="mod", stat="dodge", value=1, until="encounter", group="my-will-known.dodge"),
+            dict(op="mod", stat="defense", value=1, until="encounter",
+                 group="my-will-known.parry")])]),
+        params=["pr", "wpb"], kind="attack and defense buff",
+        omitted=["sensing the locations and surface thoughts of creatures in range",
+                 "sharing the bonus with one ally (no effects on allies)",
+                 "Overbleed range and allies"]),
+    # Inviolable Flesh (BC core): Half Action, Hard (-20) Focus Power Test,
+    # sustained: Unnatural Toughness (Psy Rating), -10 Agility. Black Crusade
+    # Unnatural Characteristics add their rating to the Characteristic Bonus.
+    ("wh40krp_psychic", "Black Crusade — Core", "Inviolable Flesh"): dict(
+        rule=dict(time="main", effects=[dict(
+            op="test", stat="wp", kind="focus_power", modifier="={5*pr-20}", dos="plus_one",
+            effects=[dict(op="mod", stat="char.tb", value="$pr", until="encounter",
+                          group="inviolable-flesh.tb"),
+                     dict(op="mod", stat="char.ag", value=-10, until="encounter",
+                          group="inviolable-flesh.ag")])]),
+        params=["pr"], kind="toughness buff",
+        omitted=["the Agility penalty's change to Dodge and movement (the card's Dodge and move "
+                 "are fixed when it is built; Agility Tests take it)"]),
+    # Iron Arm (Only War core): Half Action, Hard (-20) Focus Power Test,
+    # sustained: Unnatural Toughness and Strength of half Psy Rating rounded
+    # up, -10 Agility.
+    ("wh40krp_psychic", "Only War", "Iron Arm"): dict(
+        rule=dict(time="main", effects=[dict(
+            op="test", stat="wp", kind="focus_power", modifier="={5*pr-20}", dos="plus_one",
+            effects=[dict(op="mod", stat="char.tb", value="={(pr+1)//2}", until="encounter",
+                          group="iron-arm.tb"),
+                     dict(op="mod", stat="char.sb", value="={(pr+1)//2}", until="encounter",
+                          group="iron-arm.sb"),
+                     dict(op="mod", stat="char.ag", value=-10, until="encounter",
+                          group="iron-arm.ag")])]),
+        params=["pr"], kind="strength and toughness buff",
+        omitted=["the Agility penalty's change to Dodge and movement (the card's Dodge and move "
+                 "are fixed when it is built; Agility Tests take it)"]),
+    # Might of Heroes (DW core): Half Action, sustained: Strength + 5 x Psy
+    # Rating (at most 95), with the Strength Bonus it brings.
+    ("wh40krp_psychic", "Deathwatch — Core", "Might of Heroes"): dict(
+        rule=dict(time="main", effects=[dict(
+            op="test", stat="wp", kind="focus_power", modifier="={5*pr}", dos="tens",
+            effects=[dict(op="mod", stat="char.s", value="={min(5*pr, 95-s)}",
+                          until="encounter", group="might-of-heroes.s")])]),
+        params=["pr", "s"], kind="strength buff"),
+    # Precognition (BC core): Half Action, Ordinary (+10) Psyniscience Test,
+    # sustained: + 2 x Psy Rating to all Evasion Tests (Dodge and Parry; +10
+    # is one defense point, as Celeritous Sense).
+    ("wh40krp_psychic", "Black Crusade — Core", "Precognition"): dict(
+        rule=dict(time="main", effects=[dict(
+            op="test", stat="per", kind="psyniscience", modifier="={10+5*pr}", dos="plus_one",
+            effects=[dict(op="mod", stat="dodge", value="={pr//5}", until="encounter",
+                          group="bc-precognition.dodge"),
+                     dict(op="mod", stat="defense", value="={pr//5}", until="encounter",
+                          group="bc-precognition.parry")])]),
+        params=["pr"], kind="defense buff"),
+})
+
+BOLT_DODGE = ("needs primitive: the Psychic Bolt attack (the Focus Power Test as the hit roll, "
+              "answered by the target's Dodge; an energy packet cannot be dodged)")
+STORM = ("needs primitive: the Psychic Storm attack (one hit per Degree of Success, as "
+         "full-auto fire, each dodgeable)")
+FRENZY = "needs primitive: the Frenzied state (Frenzy talent) imposed by a power"
+INCORPOREAL = "needs primitive: the Incorporeal trait gained mid-fight"
+OBJECT = "needs primitive: an available object to throw (damage set by its weight)"
+CHAR_DAMAGE = "needs primitive: rolled characteristic damage on the target"
+SHOCKING = "needs primitive: the Shocking quality (a Toughness Test or Stunned)"
+WARP_WEAPON = "needs primitive: the Warp Weapon quality (ignores mundane Armour, not TB)"
+ONE_TEST = "needs primitive: a one-use bonus on the next single Skill Test"
+OPP_DOF = ("needs primitive: damage scaled by the target's Degrees of Failure in an Opposed "
+           "Test (the engine reads the tester's own Degrees)")
+ALL_BUT_SELF = ALLIES + " (the psyker and Psy Rating allies in range)"
+INFO = NO_FIGHT + " (reads a mind or senses minds: information only)"
+
+GAPS.update({
+    **_psy("Flicker", [PBC], INCORPOREAL + " (and Psy Rating as Agility Bonus for movement)"),
+    **_psy("Fling", [PD], OBJECT),
+    **_psy("Force Barrier", [PDW],
+           "needs primitive: Armour Points added mid-fight while the psyker does not move (3 x "
+           "Psy Rating on all locations; a dr modifier ignores Penetration) and Pen 0 for all "
+           "ranged attacks at Psy Rating 5+"),
+    **_psy("Force Bolt", [PRT], BOLT_DODGE + "; knocked prone 1d5 m back on 3 Degrees"),
+    **_psy("Force Bolt", [PBC], BOLT_DODGE + "; thrown 1d5 m and prone on 4 Degrees"),
+    **_psy("Force Dome", [PDW], ALLIES + " (2 x Psy Rating Armour Points against ranged attacks "
+           "only, in a sphere around the psyker)"),
+    **_psy("Force Storm", [PBC], STORM),
+    **_psy("Forewarning", [POW], ALL_BUT_SELF + " (+2 x Psy Rating to Evasion Tests)"),
+    **_psy("Forget Me", [PD], NO_FIGHT + " (the target forgets meeting the psyker)"),
+    **_psy("Foul Cage", [PBC],
+           "needs primitive: the Crippling, Snare and Tearing qualities on a Psychic Blast "
+           "(1d10+3 R in a Psy Rating radius); the row breaks at a page, its tail read from "
+           "the OCR"),
+    **_psy("Frazzle", [PNP], SHOCKING + "; half Damage to another target within 3 m per "
+           "Degree of Success"),
+    **_psy("Fury of the Ancients", [PDW],
+           "needs primitive: a line area (the beast's charge) and Pinning Tests"),
+    **_psy("Fury of the Wolf Spirits", [PDW],
+           "needs primitive: two sustained spectral attackers that hit unless Dodged or Parried "
+           "(Rending, Pen 3 x Psy Rating) and the Shock Table; the row's tail is the next "
+           "power's text"),
+    **_psy("Gholam Curse", [PBC], CONTROL),
+    **_psy("Gift of Chaos", [PBC], OPP_DOF + "; and a random mutation on four Degrees"),
+    **_psy("Glimpse", [PD], ONE_TEST + " (+30)"),
+    **_psy("Glimpse", [PBC], ONE_TEST + " (+5 x Psy Rating on the first non-Evasion Skill "
+           "Test; the row's tail is a table, the effect read from the OCR)"),
+    **_psy("Glory of the Emperor", [PDW], ALLIES + " (Wounds healed on Psy Rating allies; the "
+           "row's tail is the next power's text)"),
+    **_psy("Glory of the Just", [PNP], ALLIES + " (+5 Strength and Toughness per two Degrees "
+           "on allies)"),
+    **_psy("Haemorrhage", [POW], OPP_DOF + "; recast on a kill"),
+    **_psy("Hallucination", [POW], "needs primitive: the Hallucinogenic Effects table"),
+    **_psy("Hammer of Witches", [PDA], PHENOMENA + " (forced on a target psyker)"),
+    **_psy("Hammer of the Emperor", [PDW],
+           "needs primitive: structure damage and an earthquake (a Hard Agility Test to stay "
+           "standing) over an Extended (5) Action"),
+    **_psy("Hatestorm", [PBC], FRENZY + " (everyone in the radius)"),
+    **_psy("Heat of the Furnace", [PFF], FATIGUE + " (an aura Toughness Test) and catching fire "
+           "on the psyker's melee hits"),
+    **_psy("Hellfire", [PDW], "needs primitive: catching fire (an Agility Test or set on fire) "
+           "in a blast of 1d10 x Psy Rating Energy"),
+    **_psy("Hellish Blast", [PDD], WARP_WEAPON),
+    **_psy("Hellshriek", [PBC], "needs primitive: the Concussive and Warp Weapon qualities on a "
+           "Psychic Blast"),
+    **_psy("Hex of Decrepitude", [PTF], CHAR_DAMAGE + " (1d10 Strength, Toughness and Agility "
+           "per Degree, less the target's Degrees on a Toughness Test)"),
+    **_psy("His Will Be Done", [PDA], ALLIES + " (allies make an immediate Standard Attack)"),
+    **_psy("Holocaust", [PD], "needs primitive: a sustained damage aura (each Round) that also "
+           "burns the psyker"),
+    **_psy("Host of Fiends", [PBC], "needs primitive: Corruption Points per Degree of Failure on "
+           "every failed Willpower Test in an area"),
+    **_psy("Incendiary of Tzeentch", [PTF],
+           "needs primitive: enchanted ammunition (Warp Weapon and Blast on one shell)"),
+    **_psy("Incinerate", [PD], "needs primitive: damage that grows each sustained Round "
+           "(ignoring Armour and Toughness)"),
+    **_psy("Incinerate", [PTF], "needs primitive: damage that grows each sustained Round "
+           "(ignoring Armour), ending on any Reaction"),
+    **_psy("Incite Rage", [PNP], FRENZY + " (spreading to another target per Degree)"),
+    **_psy("Inferno", [POW], FLAME + " on a Psychic Blast"),
+    **_psy("Inferno", [PDA], "needs primitive: catching fire automatically, in an area that "
+           "grows each sustained Round"),
+    **_psy("Inspire", [PD], ALLIES + " (Pinning and Fear immunity)"),
+    **_psy("Inspire", [PRT, PDW], ALL_BUT_SELF + " (Pinning removed, +10 against Fear)"),
+    **_psy("Inspire", [PBC], ALL_BUT_SELF + " (Pinning removed, +10 against Fear; the row's "
+           "description, read from the OCR, follows a table)"),
+    **_psy("Inspiring Aura", [PD], ALLIES + " (+20 to resist Fear and Pinning)"),
+    **_psy("Iron Arm", [PDW], "needs primitive: 40K reaction economy (an extra Reaction that "
+           "may only Parry, at +3 x Psy Rating)"),
+    **_psy("I’z Gunna Squig Ya!", [PNP],
+           "needs primitive: transformation of the target into another creature (a Squig, on "
+           "Damage over twice its TB)"),
+    **_psy("Know Thy Place", [PNP], STUN + " and a Fear rating on the psyker"),
+    **_psy("Labyrinthine Conundrum", [PTF], CHAR_DAMAGE + " (1d10 Intelligence each Turn) and "
+           + STUN[len("needs primitive: "):]),
+    **_psy("Lash of Submission", [PBC],
+           "needs primitive: control of an enemy's actions (it attacks the nearest target "
+           "with its best weapon for Psy Rating Turns); the row breaks at a page, its tail "
+           "read from the OCR"),
+    **_psy("Levitation", [PIS], NO_FIGHT + " (vertical movement up to Psy Rating metres)"),
+    **_psy("Life Leech", [POW], CHAR_DAMAGE + " (1d10 + Psy Rating Toughness) and Unnatural "
+           "Toughness scaled by it"),
+    **_psy("Lift", [PDA], OBJECT + "; or the Fly trait"),
+    **_psy("Lightning Arc", [PDA], SHOCKING + "; with psychic Pen 3"),
+    **_psy("Lightning Field", [PDA], "needs primitive: retaliatory damage on anyone who hits the "
+           "psyker in melee (with the Shocking quality)"),
+    **_psy("Lightning Storm", [PDA], SHOCKING + "; with psychic Pen 5 on every opponent in "
+           "range"),
+    **_psy("Long-range Telepathy", [PDW], NO_FIGHT + " (telepathic messages)"),
+    **_psy("Lucky", [PD], "needs primitive: a re-roll of any one dice roll (Damage included)"),
+    **_psy("Machine Curse", [PDW], "needs primitive: vehicles and weapon jams"),
+    **_psy("Maelstrom of Rage", [PBC], FRENZY + " and Hatred (everyone in the radius); the "
+           "row's tail is the next power's text"),
+    **_psy("Malleus Hammerhand", [PDA],
+           "needs primitive: a sustained change to the unarmed profile (2d10 + 2 x SB Impact, "
+           "Power Field, two-weapon attacks)"),
+    **_psy("Manifest Flame", [PTF], NO_FIGHT + " (a light source and an Open Flame; too "
+           "unwieldy to be a weapon)"),
+    **_psy("Mantle of Lies", [PBC], "needs primitive: swapped appearance (the psyker and a "
+           "target look like each other)"),
+    **_psy("Mark of Scorn", [PDW], "needs primitive: a Damage bonus on every melee attack "
+           "against a marked target (and automatic Righteous Fury)"),
+    **_psy("Mask of Flesh", [PDD], NO_FIGHT + " (a physical disguise)"),
+    **_psy("Mask of Shadows", [PDW], "needs primitive: immunity to Telepathy powers by "
+           "Willpower comparison, and to Fear's effects"),
+    **_psy("Mental Force", [PNP], "needs primitive: a dodgeable psychic hit with the Unstable "
+           "quality"),
+    **_psy("Mental Fortitude", [POW], ALL_BUT_SELF + " (the Fearless talent)"),
+    **_psy("Might of the Ancients", [PDW], "needs primitive: a Penetration bonus on the "
+           "psyker's own melee attacks while sustained (with +Psy Rating Damage)"),
+    **_psy("Mind Link", [PRT, PBC], NO_FIGHT + " (a telepathic link to talk)"),
+    **_psy("Mind Over Matter", [PBC], "needs primitive: knockback (thrown Psy Rating metres "
+           "on an Opposed Strength Test); " + OBJECT[len("needs primitive: "):]),
+    **_psy("Mind Probe", [PRT, PDW, PBC], INFO),
+    **_psy("Mind Scan", [PD, PRT, PDW], INFO),
+    **_psy("Mind Ward", [PIS], "source: the protection is Table 6-1: Mind Ward, which is not "
+           "in the row"),
+    **_psy("Mind Worm", [PDW], "needs primitive: a sustained penalty the target may end with "
+           "an Opposed Willpower Test each Turn (-5 x Psy Rating to WS, BS, S, Ag, Int, Fel)"),
+    **_psy("Mindscourge", [PBC], WARP_WEAPON + "; with Shocking and rolled characteristic "
+           "damage each Turn per Degree"),
+    **_psy("Molten Man", [PTF], "needs primitive: sustained self-transformation (fire damage "
+           "reduction, damage aura, Deadly Natural Weapons, Unnatural Toughness 3)"),
+    **_psy("My Will, Manifest", [PDA], INCORPOREAL + " (the psyker's astral form)"),
+    **_psy("My Will, Obeyed", [PDA], "needs primitive: possessing a willing ally's body"),
+    **_psy("Nurgle’s Rot", [PBC], "needs primitive: a damage aura with the Toxic (4) and "
+           "Tainted qualities, ignoring unsealed Armour"),
+    **_psy("Objuration Mechanicum", [POW], "needs primitive: the Haywire Field (weapons jam, "
+           "machines seize)"),
+    **_psy("One with the Flame", [PTF], OPEN_FLAME),
+    **_psy("Open Wounds", [PDD], "needs primitive: an effect only on an already wounded target "
+           "(and Blood Loss)"),
+    **_psy("Pangs of Misery", [PTF], CHAR_DAMAGE + " (2d10 Willpower) with Fatigue and the "
+           "Shocking quality on a triggered Opposed Test"),
+    **_psy("Paragon", [PDW], ALLIES + " (allies use the Librarian's characteristic)"),
+    **_psy("Pass Unscathed", [PNP], NO_FIGHT + " (fewer Corruption Points gained)"),
+    **_psy("Perfect Timing", [POW], ALL_BUT_SELF + " (ignore cover; the row breaks at a page, "
+           "its tail is in the Haemorrhage row)"),
+    **_psy("Personal Augury", [PD], NO_FIGHT + " (a reading that answers one question)"),
+    **_psy("Phantom Parry", [PTF], PHENOMENA + " (forced on an enemy psyker by Reaction)"),
+    **_psy("Precision Telekinesis", [PRT], NO_FIGHT + " (fine manipulation at range; the row's "
+           "tail is the Telekinetic Weapon power's text)"),
+    **_psy("Precision Telekinesis", [PBC], "needs primitive: a telekinetic stand-in using "
+           "Willpower for every Characteristic Test and Psy Rating as Strength Bonus"),
+    **_psy("Precognition", [POW], ALLIES + " (Psy Rating re-rolls of Tests and Damage)"),
+    **_psy("Precognition", [PDA], "needs primitive: re-rolls of failed attack and defence "
+           "rolls (40K card attacks are not d100 Tests)"),
+    **_psy("Precognitive Dodge", [PD], RANGED_VS_BEARER + " (-30 until the end of the next "
+           "Turn)"),
+    **_psy("Precognitive Dodge", [PBC], "needs primitive: 40K reaction economy (a Focus Power "
+           "Test in place of an Evasion Test)"),
+    **_psy("Precognitive Strike", [PBC], "needs primitive: a bonus on only the first attack of "
+           "the Turn (+5 x Psy Rating)"),
+    **_psy("Prescience", [POW], ALL_BUT_SELF + " (+2 x Psy Rating WS and BS)"),
+    **_psy("Preternatural Awareness", [PBC],
+           "needs primitive: an Initiative change mid-fight (Degrees of Success to Initiative) "
+           "and Unnatural Perception"),
+    **_psy("Protean Form", [PBC], "needs primitive: Unnatural Characteristics or Traits chosen "
+           "mid-fight, and Warp Instability"),
+    **_psy("Psychic Scream", [PRT], "needs primitive: damage ignoring Armour but not Toughness "
+           "Bonus; and " + STUN[len("needs primitive: "):]),
+    **_psy("Psychic Scream", [PBC], SHOCKING + "; with Warp Weapon and a forced head hit"),
+    **_psy("Psychic Shriek", [PD], FATIGUE + " (Willpower Bonus levels on all in range)"),
+    **_psy("Psychic Shriek", [POW], "needs primitive: the Concussive quality (a Toughness Test "
+           "or Stunned) on a Psychic Bolt"),
+    **_psy("Psycho-kinetic Mist", [PIS],
+           "needs primitive: an obscuring area penalising melee and ranged attacks apart (-10 "
+           "WS, -20 BS) for Degrees-of-Success Rounds"),
+    **_psy("Psychokinetic Storm", [PDD],
+           "needs primitive: an area penalty on everyone else in the radius (-10 to "
+           "\"physical actions\", not a Test set the engine names)"),
+    **_psy("Psycholocation", [PRT], NO_FIGHT + " (locates a familiar object or person)"),
+    **_psy("Psychometry", [PD, PRT], NO_FIGHT + " (reads psychic impressions over many "
+           "Rounds)"),
+})
+
+
+
+# Batch 6 (corpus translator), each read from the row's full text (Wind of
+# Chaos and Telekinetic Weapon of the Black Crusade and Rogue Trader cores,
+# Shape Flesh of the Dark Heresy core and the Abhor the Witch talent from the
+# OCR of the book page, where the row breaks at a page, box or table).
+TRANSLATIONS.update({
+    # Seal Wounds (DH core): Threshold 10, Half Action, 10 m: the target
+    # removes 1d10 + WP Bonus Damage; Overbleed: per 5 points another
+    # 1d10 + WP Bonus removed (Wounds x 5 = HP).
+    ("wh40krp_psychic", "Dark Heresy — Core", "Seal Wounds"): dict(
+        rule=dict(time="main", effects=[_power_roll(10, step=5, tiers={
+            "from": 0, "effects": [dict(op="heal", value="={5*(1+k)}d10{5*(1+k)*wpb}")]})]),
+        params=["pr", "wpb"], kind="healing",
+        omitted=["healing another character in range, or more range or targets from "
+                 "Overbleed (the psyker heals himself; each 5 points adds the extra roll)"]),
+    # Telekinetic Crush (RT core): Opposed Willpower against the target's
+    # Toughness, 10 m x Psy Rating: 1d10 Impact Damage + 2 per Psy Rating;
+    # it cannot be dodged.
+    ("wh40krp_psychic", "Rogue Trader — Core", "Telekinetic Crush"): dict(
+        rule=dict(time="main", effects=[dict(
+            op="test", stat="wp", kind="focus_power", modifier="={5*pr}", dos="tens",
+            opposed=dict(stat="t"),
+            effects=[dict(op="energy", target="other", kind="physical",
+                          value=f"={{{D}}}d10{{{D}*2*pr}}", max_range="={feet(10*pr)}")])]),
+        params=["pr"], kind="psychic damage",
+        omitted=["grappling the target with Willpower Bonus as Strength Bonus"]),
+    # Unnatural Healing (BC: Tome of Fate): Half Action, Challenging (+0)
+    # Focus Power Test, touch: the target heals 1d10 + Psy Rating Damage.
+    ("wh40krp_psychic", "Black Crusade — Tome of Fate", "Unnatural Healing"): dict(
+        rule=dict(time="main", effects=[dict(
+            op="test", stat="wp", kind="focus_power", modifier="={5*pr}", dos="plus_one",
+            effects=[dict(op="heal", value="={5}d10{5*pr}")])]),
+        params=["pr"], kind="healing",
+        omitted=["healing a touched ally (the psyker heals himself)",
+                 "the Toughness Test of later uses on one target the same day (1d5 Rending on "
+                 "a failure)"]),
+    # Time Distortion (DH: Disciples of the Dark Gods, Major Arcana):
+    # Threshold 20, Full Action, sustained, self: attackers take -20 to hit
+    # him (+4 AC on the idiom's +10 = +2), and a hit is negated on an odd
+    # 1d10 (a 50 per cent miss chance).
+    ("wh40krp_psychic", "Dark Heresy — Disciples of the Dark Gods", "Time Distortion"): dict(
+        rule=dict(time="main", effects=[_power_roll(20, effects=[
+            dict(op="mod", stat="ac", value=4, until="encounter", group="time-distortion.ac"),
+            dict(op="mod", stat="concealment", value=50, until="encounter",
+                 group="time-distortion.miss")])]),
+        params=["pr", "wpb"], kind="defense buff",
+        omitted=["the exception for psychic, Blessed or Holy and Warp Weapon attacks (40K cards "
+                 "carry no such weapon flags)",
+                 "Overbleed Rounds after the sorcerer stops sustaining it",
+                 "3d10 Energy Damage on Perils of the Warp (no Psychic Phenomena)"]),
+    # Walking the Path (RT core): Psyniscience Focus Power Test, sustained:
+    # +10 to Weapon Skill and Ballistic Skill Tests (attacks and Parry).
+    ("wh40krp_psychic", "Rogue Trader — Core", "Walking the Path"): dict(
+        rule=dict(time="main", effects=[dict(
+            op="test", stat="per", kind="psyniscience", modifier="={5*pr}", dos="tens",
+            effects=[dict(op="mod", stat="accuracy", value=2, until="encounter",
+                          group="walking-the-path.attack"),
+                     dict(op="mod", stat="defense", value=1, until="encounter",
+                          group="walking-the-path.parry")])]),
+        params=["pr"], kind="attack buff",
+        omitted=["-20 to Ballistic Skill Tests against the psyker (no ranged-only modifier "
+                 "against the bearer)",
+                 "-5 to ranged attacks against allies in 1 m x Psy Rating (no effects on allies)",
+                 "the ban on the Fettered strength (no Psychic Strength levels)"]),
+})
+
+BLAST_DODGE = ("needs primitive: the Psychic Blast attack (every target in the radius may "
+               "Dodge as against an area attack; an energy packet cannot be dodged)")
+BARRAGE = ("needs primitive: the Psychic Barrage attack (one hit plus one per two further "
+           "Degrees, as semi-auto fire, each dodgeable)")
+MULTIPLIED = "needs primitive: a single die multiplied by Psy Rating"
+SHOCK_TABLE = "needs primitive: the Shock Table"
+AP_MIDFIGHT = "needs primitive: Armour Points added mid-fight on all locations"
+CONJURED = "needs primitive: a sustained conjured melee weapon"
+UNNATURAL_SPEED = ("needs primitive: Unnatural Weapon Skill, Ballistic Skill and Agility gained "
+                   "mid-fight (they add to the bonuses only; Initiative and movement are fixed "
+                   "when the card is built)")
+PRONE = "needs primitive: knocked prone (40K Stand Action to rise)"
+VANISH = "needs primitive: leaving the fight and returning later"
+MIND_ATTACKER = ("needs primitive: a Willpower Test an attacker must pass to target or approach "
+                 "the psyker (failure forfeits the turn)")
+
+GAPS.update({
+    **_psy("Psychometry", [PDW], NO_FIGHT + " (reads psychic impressions from an object over an "
+           "Extended Action)"),
+    **_psy("Psyphon", [PBC], CHAR_DAMAGE + " (2d10 Willpower) and Unnatural Willpower the "
+           "psyker gains from it"),
+    **_psy("Punish the Weak", [PFF], MULTIPLIED + " (1d5 x Psy Rating Energy ignoring Armour and "
+           "TB on a failed Hard Toughness Test) in a sustained radius that blocks vision"),
+    **_psy("Puppet Master", [PRT], "needs primitive: possessing the target's body (the psyker's "
+           "mind takes it over, his own body left helpless)"),
+    **_psy("Purgatus", [PDA], CHAR_DAMAGE + " (1d10 permanent Willpower per Degree of an Opposed "
+           "Willpower Test); a Fatigue level on the psyker if he loses"),
+    **_psy("Push", [PD], PRONE + " on an Opposed Willpower against Strength Test; and "
+           + FATIGUE[len("needs primitive: "):] + " per Degree"),
+    **_psy("Putrefying Embrace", [PBC], "needs primitive: a sustained change to the unarmed "
+           "profile (1d10 + Psy Rating Impact without SB) with the Toxic (3) quality and Deadly "
+           "Natural Weapons"),
+    **_psy("Quest for Warmth", [PNP], NO_FIGHT + " (locates minds across the void at void-unit "
+           "range)"),
+    **_psy("Rain of Foulness", [PBC], BLAST_DODGE + "; with the Toxic (3) quality, Pen Psy "
+           "Rating and Pinning Tests"),
+    **_psy("Rebuke the Mutant", [PIS], "needs primitive: the mutant trait on 40K cards (it "
+           "affects only mutants and Navigators); a Fear (1) rating and a Willpower Test each "
+           "Turn against 1d10 Rending ignoring Armour and TB"),
+    **_psy("Regenerate", [PD], "needs primitive: healing each Round while sustained (1d5 "
+           "Damage) and Fatigue removed"),
+    **_psy("Regeneration", [PTF], "needs primitive: the Regeneration (X) trait gained mid-fight "
+           "(a Toughness Test each Turn to heal, + Psy Rating)"),
+    **_psy("Reprogram", [PRT], NO_FIGHT + " (rewrites memories over 2d5 Rounds)"),
+    **_psy("Revelation of Truth", [PDD], "needs primitive: Warp Shock (the Shock Table of a "
+           "failed daemonic Fear Test) on a Willpower Test in a sustained 20 m radius"),
+    **_psy("Reward of the Renegade", [PNP], ALLIES + " (a Reaction that prevents an attack's "
+           "Damage on an ally and returns it to the attacker)"),
+    **_psy("Sanctuary", [PIS], MIND_ATTACKER + "; Warp Weapon attacks halved and stopped by "
+           "Armour"),
+    **_psy("Sanctuary", [PDA], MIND_ATTACKER + "; Warp Weapon attacks halved and stopped by "
+           "Armour; Overbleed shares it with allies"),
+    **_psy("Sculpt Flame", [PD], OPEN_FLAME + " (shaping an existing fire; a burst makes "
+           "adjacent targets Test Agility or catch fire)"),
+    **_psy("Seal the Breach", [PIS], DAEMONIC + " (Psy Rating Damage per Degree ignoring "
+           "Armour) and a Focus Power penalty on psykers and sorcerers"),
+    **_psy("See Me Not", [PD], "needs primitive: the psyker imperceptible to targets that fail a "
+           "Willpower Test (they cannot attack him directly)"),
+    **_psy("Seed Mind", [PDD], NO_FIGHT + " (an Extended contest of wills that prepares later "
+           "domination)"),
+    **_psy("Seek the Path", [PNP], "needs primitive: Perception used in place of WS and BS for "
+           "Turns set by Degrees, and a Dodge and Parry penalty on the Navigator's targets"),
+    **_psy("Sense Presence", [PD], NO_FIGHT + " (detects living creatures in range)"),
+    **_psy("Sensory Deprivation", [PRT], "needs primitive: 40K blindness and deafness imposed "
+           "by an Opposed Willpower Test"),
+    **_psy("Serpent’s Ward", [PTF], "needs primitive: 40K reaction economy (the Charmer's Gaze "
+           "Reaction) and shedding grapples and fire with a free Half Move"),
+    **_psy("Shackle Soul", [PDW], "needs primitive: forbidding one chosen action (moving, a "
+           "ranged or melee attack, or a power) on the target's next turn"),
+    **_psy("Shape Flesh", [PD], "needs primitive: traits gained mid-fight (one of Flier, Natural "
+           "Armour (2), Natural Weapons at 1d10 + SB and others per manifestation); the row "
+           "breaks, its tail read from the OCR"),
+    **_psy("Shattertime", [PBC], UNNATURAL_SPEED + "; and " + VANISH[len("needs primitive: "):]
+           + " for Degrees-of-Success Rounds"),
+    **_psy("Shielded by the Warp", [PNP], "needs primitive: Insanity Points on an attacker's "
+           "missed attack (a linked trigger) and a ban on all but Move Actions while sustained"),
+    **_psy("Shifting Lines of Fate", [PNP], VANISH + " (as a Reaction, until the psyker's next "
+           "Turn) with 1d10+5 Insanity Points"),
+    **_psy("Shockwave", [POW], BLAST_DODGE + " (centred on the psyker); and pushing targets "
+           "Psy Rating metres away"),
+    **_psy("Short-range Telepathy", [PDW], NO_FIGHT + " (telepathic messages)"),
+    **_psy("Smite", [PDW], MULTIPLIED + " (1d10 x Psy Rating Energy) with Penetration Psy "
+           "Rating, in a 1 m x Psy Rating radius at the target"),
+    **_psy("Smite", [POW], BARRAGE + "; with Pen 4"),
+    **_psy("Soul Killer", [PDD], "needs primitive: damage ignoring Armour but not Toughness "
+           "Bonus (1d10 + 2 x WP Bonus Explosive) and Critical Effects on two locations"),
+    **_psy("Soul Sight", [PD], NO_FIGHT + " (reads an aura: information only)"),
+    **_psy("Soul of Adamantium", [PIS], "needs primitive: immunity to Willpower penalties and "
+           "Corruption, and Warp Weapon attacks treated as against a Holy target"),
+    **_psy("Soul’s Secrets Unleashed", [PBC], "needs primitive: control of an enemy's actions "
+           "(it attacks the nearest target with its best weapon for Psy Rating Turns)"),
+    **_psy("Space Slip", [PDD], "needs primitive: a short teleport (1d5 or 1d10+2 m) with Stun "
+           "and Damage on arriving inside matter"),
+    **_psy("Spasm", [PD], PRONE + " on a failed Willpower Test, and a forced shot from the "
+           "target's ranged weapon at the nearest creature"),
+    **_psy("Spontaneous Combustion", [POW], BOLT_DODGE + "; with the Flame quality"),
+    **_psy("Stasis Shell", [PDA], "needs primitive: a stasis area (occupants frozen and "
+           "unharmable for 1d5 Rounds behind an impassable barrier)"),
+    **_psy("Staunch Bleeding", [PD], "needs primitive: 40K Blood Loss (the power halts it)"),
+    **_psy("Storm Caller", [PDW], RANGED_VS_BEARER + " (-5 x Psy Rating, also on his own ranged "
+           "attacks) and " + ALLIES[len("needs primitive: "):] + " in the radius"),
+    **_psy("Storm of Force", [PRT], BOLT_DODGE + "; one hit on each of Psy Rating targets each "
+           "sustained Round"),
+    **_psy("Storm of Malignancy", [PDD], "needs primitive: rage or flight imposed on everyone in "
+           "a sustained 50 m radius (a Willpower Test each Round, resisted as Fear)"),
+    **_psy("Strength of Truth", [PNP], ALLIES + " (+5 Intelligence and Perception, +5 per "
+           "Degree, on Psy Rating allies other than the psyker)"),
+    **_psy("Suggestion", [PDD], NO_FIGHT + " (a telepathic suggestion; +20 to Interaction "
+           "Skills)"),
+    **_psy("Sunburst", [POW], STORM + "; with the Flame quality"),
+    **_psy("Sunder the Veil", [PBC], "needs primitive: summoned 40K lesser daemons (one per "
+           "Degree; no daemon card to summon); and " + PHENOMENA[len("needs primitive: "):]
+           + " (+20, powers forced to Push)"),
+    **_psy("Symphony of Pain", [PBC], STUN + " and Fatigue levels on anyone in the radius who "
+           "rolls a double on a Test"),
+    **_psy("Telekine Dome", [POW], ALLIES + " (Psy Rating Armour Points against attacks from "
+           "outside a dome)"),
+    **_psy("Telekinetic Shield", [PD], AP_MIDFIGHT + " (1, +1 per 10 Overbleed; a dr modifier "
+           "ignores Penetration)"),
+    **_psy("Telekinetic Shield", [PRT], AP_MIDFIGHT + " (Psy Rating, also against Warp Weapons; "
+           "a dr modifier ignores Penetration)"),
+    **_psy("Telekinetic Shield", [PBC], "needs primitive: 40K cover (Armour Points equal to Psy "
+           "Rating on all locations, kept against Warp Weapons)"),
+    **_psy("Telekinetic Weapon", [PRT], CONJURED + " (a sword: Weapon Skill Test, 1d10 + 3 x "
+           "Psy Rating Rending with Penetration); the row breaks at a page, its tail read from "
+           "the OCR"),
+    **_psy("Telekinetic Weapon", [PBC], CONJURED + " (1d10 + Psy Rating + SB Rending, Pen Psy "
+           "Rating)"),
+    **_psy("Tempest", [PDA], "needs primitive: a sustained storm area (-20 BS, a Strength Test "
+           "or a Half Action only, visibility 1d10 m) with debris attacks and Fatigue on the "
+           "psyker"),
+    **_psy("Tempest’s Wrath", [PDW], "needs primitive: an area penalty on ranged attacks inside, "
+           "into or out of the radius (by weapon class) and hindered flight; the row's tail is "
+           "the next power's text"),
+    **_psy("Tendrils of Corrosion", [PTF], "needs primitive: degrading a target's weapon or "
+           "armour (craftsmanship, qualities, -2 AP)"),
+    **_psy("Terrify", [PD], SHOCK_TABLE + " (on failed Willpower Tests, +10 per 5 Overbleed)"),
+    **_psy("Terrify", [PRT], "needs primitive: a Fear rating on the psyker (Fear 1, +1 per 3 Psy "
+           "Rating) against the target"),
+    **_psy("Terrify", [POW], SHOCK_TABLE + " (+10 x Psy Rating, on an Opposed Willpower Test)"),
+    **_psy("The Gate of Infinity", [PDW], NO_FIGHT + " (a rift for travel up to 10 km x Psy "
+           "Rating, an Extended Action)"),
+    **_psy("The Howling Wind", [PFF], "needs primitive: a cone pushing creatures back by "
+           "Degrees of Failure and knocking them prone (a Strength Test at -5 x Psy Rating)"),
+    **_psy("The Six Blades of Prosepheron", [PTF], "needs primitive: two Lightning Attacks in one "
+           "Turn at +5 per Degree (40K two-weapon multiple attacks) and Fatigue when it ends"),
+    **_psy("The Unkindness of Deliverance", [PFF], MULTIPLIED + " (1d10 x Psy Rating Rending), "
+           "or blinding Psy Rating opponents"),
+    **_psy("The Warp Unbound", [PNP], "needs primitive: a target that must be a psyker or Daemon "
+           "(40K cards carry no such trait) and Psychic Techniques barred"),
+    **_psy("Thought Sending", [PBC], NO_FIGHT + " (telepathic messages)"),
+    **_psy("Time Fade", [PDD], VANISH + " (1d5 Rounds, a Willpower Test to act on return)"),
+    **_psy("Torch", [PD], NO_FIGHT + " (a light source that gives no heat)"),
+    **_psy("Touch of Madness", [PD], "needs primitive: the Mental Traumas table (on a failed "
+           "Willpower Test)"),
+    **_psy("Toxic Siphon", [PD], "needs primitive: 40K poisons (the power purges them for the "
+           "target's Full Action)"),
+    **_psy("Toxic Siphon", [PTF], "needs primitive: 40K poisons (purged); and "
+           + STUN[len("needs primitive: "):] + " for 1d10 - TB Rounds on a failed Toughness "
+           "Test"),
+    **_psy("True Strike", [PDW], "needs primitive: a target that must have a Psy Rating (40K "
+           "cards carry none): + 2 x Psy Rating Damage ignoring Armour and TB on melee hits and "
+           "a Round without powers"),
+    **_psy("Umbral Halo", [PTF], "needs primitive: 40K lighting levels and a Fear (2) Test on "
+           "entering a radius around the psyker"),
+    **_psy("Unbalanced Mind", [PTF], PHENOMENA + " (a Reaction that redirects or cancels an "
+           "enemy psyker's power and forces Perils of the Warp)"),
+    **_psy("Unnatural Obsession", [PTF], "needs primitive: control of an enemy's actions (it may "
+           "not attack the psyker and attacks whoever harms him, -10 to its other Tests)"),
+    **_psy("Up An’ at ‘em!", [PNP], ALLIES + " (allied Orks ignore Fatigue, +5 x Psy Rating "
+           "against Pinning and Fear)"),
+    **_psy("Veil of Time", [PDW], "needs primitive: a pool of re-rolls each Round (half Psy "
+           "Rating, rounded up)"),
+    **_psy("Vile Contagion", [PTF], "needs primitive: extra radii of Nurgle's Rot centred on "
+           "targets (Nurgle's Rot itself is gapped)"),
+    **_psy("Vile Revelation", [PBC], "needs primitive: rolled characteristic damage on the "
+           "psyker himself (1d5 Intelligence each sustained Turn) with + 2 x Psy Rating on all "
+           "his Tests"),
+    **_psy("Vision of Hell", [PNP], "needs primitive: the Hallucinogen Effects table (a gaze "
+           "power) and Insanity Points"),
+    **_psy("Void Substantiation", [PNP], "needs primitive: a Toughness Test every melee attacker "
+           "must make first (-10 to the attack and a Fatigue level on failure)"),
+    **_psy("Vortex of Doom", [PDW], MULTIPLIED + " (1d10 x Psy Rating Energy on a failed "
+           "Agility Test) in a drifting vortex of random size, and Corruption Points"),
+    **_psy("Vortex of Doom", [POW], "needs primitive: psychic damage with Penetration equal to a "
+           "growing radius, and a vortex the psyker must keep sustaining (a Willpower Test each "
+           "Turn); the row's tail is on the next page"),
+    **_psy("Vulkan’s Anvil", [PFF], "needs primitive: 40K Force Fields (protection rating 5 x "
+           "Psy Rating, never overloading)"),
+    **_psy("Wall of Fire", [PD], "needs primitive: a wall area (an immobile barrier) with "
+           "Agility Tests, catching fire, and 1d10+5 Energy ignoring Armour"),
+    **_psy("War Cry", [PDW], "needs primitive: denying Reactions to Psy Rating foes (no Parry or "
+           "Dodge until the psyker's next Turn)"),
+    **_psy("Warp Howl", [PD], NO_FIGHT + " (drowns out all sound in range for one Round)"),
+    **_psy("Warp Spasm", [PNP], "needs primitive: a rolled characteristic increase (Strength "
+           "and Toughness + Psy Rating + 1d10 per Degree) and a Corruption Point each sustained "
+           "Round"),
+    **_psy("Warp Speed", [POW], UNNATURAL_SPEED),
+    **_psy("Warp Time", [PDA], "needs primitive: lost Half Actions on targets, or an extra Full "
+           "Action on a passed Willpower Test"),
+    **_psy("Warp Vigil", [PNP], "needs primitive: 40K reaction economy (an extra Dodge Reaction "
+           "each Round for a Half Action of the next Turn)"),
+    **_psy("Warp Vortex", [PTF], "needs primitive: a pull toward a point (a Toughness Test or "
+           "prone and slid 2 m; 2d10 Impact at the centre) and -20 BS through the area"),
+    **_psy("Warp Weapon", [PIS], WARP_WEAPON + " on the psyker's held melee weapon "
+           "(sustained)"),
+    **_psy("Warpath", [POW], ALLIES + " (the Lightning Attack talent for Orks in the radius)"),
+    **_psy("Warpath", [PNP], ALLIES + " (half Psy Rating melee Damage and a re-rolled Weapon "
+           "Skill Test for allied Orks, the Weirdboy among them)"),
+    **_psy("Warptime", [PBC], UNNATURAL_SPEED),
+    **_psy("Weaken Resolve", [PDW], "needs primitive: a sustained penalty the target may end with "
+           "an Opposed Willpower Test each Turn (-5 x Psy Rating Willpower on Psy Rating foes)"),
+    **_psy("Weaken Veil", [PD], "needs primitive: a Power Roll bonus for every psyker in range; "
+           "and " + PHENOMENA[len("needs primitive: "):] + " on 8 to 10"),
+    **_psy("Weapon Jinx", [PD], "needs primitive: weapon jams (a Willpower Test jams one weapon "
+           "in range) and machines stopped for a Round"),
+    **_psy("We’z Gotta Be Lucky", [PNP], "needs primitive: re-rolls of Characteristic Tests (Psy "
+           "Rating per Round, for the psyker or allied Orks) and the Weird Fings table"),
+    **_psy("Whispers of the Warp", [PDD], NO_FIGHT + " (+10 to Charm, Intimidate and Deceive "
+           "against listeners)"),
+    **_psy("White Noise", [PD], NO_FIGHT + " (hinders psychic and technological detection)"),
+    **_psy("Wind of Chaos", [PBC], "needs primitive: the Felling (2), Tainted and Warp Weapon "
+           "qualities (and one by alignment) on a Spray cone (2d10 + Psy Rating Energy, opposed "
+           "by Agility); the row breaks at a box, its description read from the OCR"),
+    **_psy("Wings of Sanguinius", [PDW], "needs primitive: the Flyer trait with its own Movement "
+           "(Psy Rating) gained mid-fight"),
+    **_psy("Wither", [PD], NO_FIGHT + " (withers plant life)"),
+    **_psy("Wither Hex", [PTF], CHAR_DAMAGE + " (2d10 + Psy Rating Strength, Toughness and "
+           "Agility each Round) with Fatigue and " + STUN[len("needs primitive: "):]),
+    **_psy("Word of the Emperor", [PDW], STUN + " on Psy Rating targets; Daemonic targets take "
+           "1d10 x Psy Rating"),
+    **_psy("Word of the Emperor", [PDA], "needs primitive: lost turns that repeat until a "
+           "Willpower Test passes, with 2d10 ignoring Armour and TB on four Degrees of Failure"),
+    **_psy("Zone of Compulsion", [PDD], CONTROL + " (everyone in a radius, friend and foe)"),
+    **_psy("Æther Worm", [PTF], "needs primitive: modifiers to Focus Power Tests against or by "
+           "the host (-20 for enemy Telepathy, +5 to his own), lasting days"),
+    **_psy("Ætheric Appendage", [PNP], "needs primitive: the Multiple Arms trait gained "
+           "mid-fight with a conjured unarmed profile (1d5 + Psy Rating Rending, Pen Psy "
+           "Rating)"),
+    **_talent("Abhor the Witch", [DW], "needs primitive: a Willpower Test that negates any "
+              "psychic power affecting the bearer (powers carry no tag a resistance can read), "
+              "paid with a Fate Point per mission; the row is the talent table line, its "
+              "description read from the OCR"),
+})
+
+
+def verdict(family, book, name):
+    for (fam, prefix, n), gap in GAPS.items():
+        if fam == family and fold(book).startswith(fold(prefix)) and fold(name) == fold(n):
+            return gap
+    return None
+
+
+# Gap classifier: first matching pattern names the missing mechanic.
+TALENT_GAPS = [
+    (r"Weapon Training|Weapon Expert|Weapon Mastery|Weapon Expertise|\bTraining\b",
+     "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"),
+    (r"Psy Rating|Psychic (Power|Technique|Discipline)|Minor Arcana|Major Arcana|Navigator Power",
+     "no engine effect alone: grants psychic powers or Psy Rating (powers are separate rows)"),
+    (r"Fate Point|Infamy", "needs primitive: Fate or Infamy points"),
+    (r"\bHordes?\b|Magnitude", "needs primitive: Hordes (magnitude damage)"),
+    (r"Called Shot|Hit Location|\blocation\b",
+     "needs primitive: called shots (choosing the hit location; random locations exist)"),
+    (r"Critical", "needs primitive: 40K critical damage"),
+    (r"Charg", "needs primitive: charge action"),
+    (r"Initiative|Surprise", "needs primitive: initiative modifier"),
+    (r"\bFear\b|Pinning|Insanity|Corruption|Malignanc|Frenz", "needs primitive: fear, pinning, frenzy, insanity or corruption"),
+    (r"Parry|Dodge|Reaction", "needs primitive: 40K reaction economy (extra or modified Parry and Dodge)"),
+    (r"Degrees? of Success", "needs primitive: degrees-of-success riders"),
+    (r"Fatigue", "needs primitive: fatigue levels"),
+    (r"\bPen(etration)?\b", "needs converter: situational Penetration change (profile pen exists; "
+     "All Out Attack, vehicle targets and once-per-combat rounds are not modelled)"),
+    (r"\bWounds?\b|Damage", "needs primitive: wound or damage rule outside the attack profile"),
+    (r"Toughness Bonus|Armour", "needs primitive: armour or Toughness Bonus modifier"),
+    (r"Fellowship|Fel Tests?|Interaction|Intimidate|Charm|Command|Inquiry|Lore|Tech-Use|Medicae|Logic",
+     "no combat effect: social, knowledge or technical test"),
+    (r"\bTests?\b|\bSkill\b|bonus", "no combat effect: skill or characteristic test modifier"),
+]
+PSYCHIC_GAPS = [
+    (r"Overbleed: (For|Every|Each)", "needs primitive: overbleed (effects scaled by the Power Roll margin)"),
+    (r"\bPen(etration)?\s*(of\s*|:\s*|value\s*)?(equal|[1-9]|\d+\s*x)",
+     "needs converter: power with Penetration awaiting hand translation (profile pen exists; "
+     "sustained, multi-hit and area powers do not fit one rule)"),
+    (r"Degrees? of (Success|Failure)", "needs primitive: degrees-of-success riders"),
+    (r"\bHordes?\b|Magnitude", "needs primitive: Hordes (magnitude damage)"),
+    (r"Stun", "needs primitive: 40K stun with Toughness test and duration"),
+    (r"\ballies\b|\bcomrades\b|friend", "needs primitive: effects on allies"),
+    (r"radius|area|everything within|all (creatures|those|targets)", "needs primitive: area effect with 40K riders"),
+    (r"Shocking|Toxic|Concussive|Flame|Felling|Tearing|Warp Weapon", "needs primitive: 40K weapon quality on a power"),
+    (r"Unnatural (Toughness|Strength|Agility|Weapon|Ballistic)", "needs primitive: Unnatural characteristic change"),
+    (r"Fear|Pinning|Insanity|Corruption", "needs primitive: fear, pinning, insanity or corruption"),
+    (r"Damage|damage", "needs primitive: damage outside a single-target energy packet"),
+    (r"Navigator|Warp travel|Gellar|Astropath|astro-telepath", "no combat effect: Navigator or astropathic power"),
+    (r"Test|bonus|penalty", "no combat effect: test modifier, sensing or utility"),
+]
+
+
+def fold(text):
+    return " ".join(re.sub(r"[^0-9a-z]+", " ", str(text or "").casefold()).split())
+
+
+def translation(family, book, name):
+    for (fam, prefix, n), entry in TRANSLATIONS.items():
+        if fam == family and fold(book).startswith(fold(prefix)) and fold(name) == fold(n):
+            return entry
+    return None
+
+
+def classify(family, name, text):
+    table = TALENT_GAPS if family == "wh40krp_talent" else PSYCHIC_GAPS
+    probe = name + " " + text
+    for pattern, reason in table:
+        if re.search(pattern, probe, re.I):
+            return reason
+    return "no combat effect in the engine vocabulary"
+
+
+def build(rows, digest):
+    out = {}
+    for r in rows:
+        if r["fam"] not in ("wh40krp_talent", "wh40krp_psychic") or not r.get("full"):
+            continue
+        key = f"{r['fam']}|{r['book']}|{r['name']}"
+        entry = translation(r["fam"], r["book"], r["name"])
+        if entry:
+            out[key] = dict(sha256=digest(r["full"]), **entry)
+        else:
+            out[key] = dict(sha256=digest(r["full"]),
+                            gap=verdict(r["fam"], r["book"], r["name"])
+                            or classify(r["fam"], r["name"], " ".join(r["full"].split())))
+    return dict(sorted(out.items()))
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    from scripts import rule_sources
+    from scripts.importers import codex_wh40krp as c
+    table = build(rule_sources.exported(argv[0]), c.digest)
+    c.RULES.write_text(json.dumps(table, indent=1, ensure_ascii=False) + "\n", encoding="utf8")
+    print(f"{sum('rule' in v for v in table.values())} translated, "
+          f"{sum('gap' in v for v in table.values())} gaps")
+
+
+if __name__ == "__main__":
+    main()

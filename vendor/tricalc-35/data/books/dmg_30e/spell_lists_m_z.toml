@@ -1,0 +1,438 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e Dungeon Master's Guide — Core PHB Spell List Extensions (M–Z)
+# Wires `Witch (3.0e)`, `Adept (3.0e)`, `Assassin (3.0e)`, & `Blackguard (3.0e)`.
+# ==============================================================================
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Chaos"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 3 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Evil"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 3 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Good"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 3 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Law"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 3 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Magic Jar"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 5 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Magic Weapon"
+source_book = "phb"
+class_levels = { "Blackguard (3.0e)" = 1 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Major Creation"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 5, "Adept (3.0e)" = 5 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Major Image"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 3 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Mass Suggestion"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 6 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Maze"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 8 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Mending"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 0, "Adept (3.0e)" = 0 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Mind Blank"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 8 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Minor Creation"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 4, "Adept (3.0e)" = 4 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Minor Image"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 2 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Mirage Arcana"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 5 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Mirror Image"
+source_book = "phb"
+class_levels = { "Adept (3.0e)" = 2 }
+page = 37
+
+[[spell_list_extensions]]
+spell = "Misdirection"
+source_book = "phb"
+class_levels = { "Assassin (3.0e)" = 3 }
+page = 33
+
+[[spell_list_extensions]]
+spell = "Mordenkainen's Magnificent Mansion"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 7 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Nightmare"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 5 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Nondetection"
+source_book = "phb"
+class_levels = { "Assassin (3.0e)" = 3 }
+page = 33
+
+[[spell_list_extensions]]
+spell = "Obscuring Mist"
+source_book = "phb"
+class_levels = { "Adept (3.0e)" = 1, "Assassin (3.0e)" = 1 }
+page = 33
+
+[[spell_list_extensions]]
+spell = "Otto's Irresistible Dance"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 8 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Pass without Trace"
+source_book = "phb"
+class_levels = { "Assassin (3.0e)" = 2 }
+page = 33
+
+[[spell_list_extensions]]
+spell = "Permanent Image"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 6 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Poison"
+source_book = "phb"
+class_levels = { "Assassin (3.0e)" = 4, "Blackguard (3.0e)" = 4 }
+page = 33
+
+[[spell_list_extensions]]
+spell = "Polymorph Any Object"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 8 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Programmed Image"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 6 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Project Image"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 7 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Protection from Chaos"
+source_book = "phb"
+class_levels = { "Adept (3.0e)" = 1 }
+page = 37
+
+[[spell_list_extensions]]
+spell = "Protection from Evil"
+source_book = "phb"
+class_levels = { "Adept (3.0e)" = 1 }
+page = 37
+
+[[spell_list_extensions]]
+spell = "Protection from Good"
+source_book = "phb"
+class_levels = { "Adept (3.0e)" = 1 }
+page = 37
+
+[[spell_list_extensions]]
+spell = "Protection from Law"
+source_book = "phb"
+class_levels = { "Adept (3.0e)" = 1 }
+page = 37
+
+[[spell_list_extensions]]
+spell = "Purify Food and Drink"
+source_book = "phb"
+class_levels = { "Adept (3.0e)" = 0 }
+page = 37
+
+[[spell_list_extensions]]
+spell = "Raise Dead"
+source_book = "phb"
+class_levels = { "Adept (3.0e)" = 5 }
+page = 37
+
+[[spell_list_extensions]]
+spell = "Read Magic"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 0, "Adept (3.0e)" = 0 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Refuge"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 9 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Regenerate"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 7 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Remove Blindness/Deafness"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 3 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Remove Curse"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 4, "Adept (3.0e)" = 3 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Remove Disease"
+source_book = "phb"
+class_levels = { "Adept (3.0e)" = 3 }
+page = 37
+
+[[spell_list_extensions]]
+spell = "Resistance"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 0 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Restoration"
+source_book = "phb"
+class_levels = { "Adept (3.0e)" = 4 }
+page = 37
+
+[[spell_list_extensions]]
+spell = "Scare"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 2 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "See Invisibility"
+source_book = "phb"
+class_levels = { "Adept (3.0e)" = 2 }
+page = 37
+
+[[spell_list_extensions]]
+spell = "Seeming"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 5 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Sending"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 5 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Shapechange"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 9 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Shatter"
+source_book = "phb"
+class_levels = { "Blackguard (3.0e)" = 2 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Silent Image"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 1 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Soul Bind"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 9 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Speak with Animals"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 1 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Spider Climb"
+source_book = "phb"
+class_levels = { "Assassin (3.0e)" = 1 }
+page = 33
+
+[[spell_list_extensions]]
+spell = "Storm of Vengeance"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 9 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Suggestion"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 3 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Summon Monster I"
+source_book = "phb"
+class_levels = { "Blackguard (3.0e)" = 1 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Summon Monster II"
+source_book = "phb"
+class_levels = { "Blackguard (3.0e)" = 2 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Summon Monster III"
+source_book = "phb"
+class_levels = { "Blackguard (3.0e)" = 3 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Summon Monster IV"
+source_book = "phb"
+class_levels = { "Blackguard (3.0e)" = 4 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Sympathy"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 8 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Tongues"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 3, "Adept (3.0e)" = 3 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "True Seeing"
+source_book = "phb"
+class_levels = { "Adept (3.0e)" = 5 }
+page = 37
+
+[[spell_list_extensions]]
+spell = "Undetectable Alignment"
+source_book = "phb"
+class_levels = { "Assassin (3.0e)" = 2 }
+page = 33
+
+[[spell_list_extensions]]
+spell = "Ventriloquism"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 1 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Virtue"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 0 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Vision"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 7 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Wail of the Banshee"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 9 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Wall of Fire"
+source_book = "phb"
+class_levels = { "Adept (3.0e)" = 4 }
+page = 37
+
+[[spell_list_extensions]]
+spell = "Wall of Stone"
+source_book = "phb"
+class_levels = { "Adept (3.0e)" = 5 }
+page = 37
+
+[[spell_list_extensions]]
+spell = "Web"
+source_book = "phb"
+class_levels = { "Adept (3.0e)" = 2 }
+page = 37
+
+[[spell_list_extensions]]
+spell = "Weird"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 9 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Whispering Wind"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 2 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Wish"
+source_book = "phb"
+class_levels = { "Witch (3.0e)" = 9 }
+page = 29

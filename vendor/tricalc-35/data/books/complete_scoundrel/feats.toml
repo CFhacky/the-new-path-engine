@@ -1,0 +1,1190 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Complete Scoundrel — Chapter 3: Feats (55) & Skill Tricks (42)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Luck Feats (20)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Advantageous Avoidance"
+name = "Advantageous Avoidance"
+feat_types = ["Luck"]
+requirements = [
+  { character_level = { min = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Luck" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "declare_variable", name = "LuckRerolls", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_scoundrel", reason = "Advantageous Avoidance luck reroll" } },
+  { phase = "feat", action = { action = "modify_variable", names = ["LuckRerolls"], expression = "1", source = { source = "complete_scoundrel", reason = "Advantageous Avoidance (+1 luck reroll/day)" } }, source = { source = "complete_scoundrel", reason = "Advantageous Avoidance" } },
+]
+summary = "+1 luck reroll/day. Immediate action (may declare after seeing roll succeed): spend 1 luck reroll to force a foe to reroll a critical confirmation against you, or spend 2 luck rerolls to force a foe to reroll an attack roll against you."
+page = 73
+
+[[feats]]
+id = "Better Lucky than Good"
+name = "Better Lucky than Good"
+feat_types = ["Luck"]
+requirements = [
+  { character_level = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Luck" }], excluded = [], min_count = 2 } },
+]
+effects = [
+  { phase = "feat", action = { action = "declare_variable", name = "LuckRerolls", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_scoundrel", reason = "Better Lucky than Good luck reroll" } },
+  { phase = "feat", action = { action = "modify_variable", names = ["LuckRerolls"], expression = "1", source = { source = "complete_scoundrel", reason = "Better Lucky than Good (+1 luck reroll/day)" } }, source = { source = "complete_scoundrel", reason = "Better Lucky than Good" } },
+]
+summary = "+1 luck reroll/day. 1/day when rolling a natural 1 on an attack roll, spend 1 luck reroll as a swift action to treat the die roll as a natural 20 instead."
+page = 74
+
+[[feats]]
+id = "Dumb Luck"
+name = "Dumb Luck"
+feat_types = ["Luck"]
+requirements = [
+  { character_level = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Luck" }], excluded = [], min_count = 2 } },
+]
+effects = [
+  { phase = "feat", action = { action = "declare_variable", name = "LuckRerolls", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_scoundrel", reason = "Dumb Luck luck reroll" } },
+  { phase = "feat", action = { action = "modify_variable", names = ["LuckRerolls"], expression = "1", source = { source = "complete_scoundrel", reason = "Dumb Luck (+1 luck reroll/day)" } }, source = { source = "complete_scoundrel", reason = "Dumb Luck" } },
+]
+summary = "+1 luck reroll/day. 1/day when rolling a natural 1 on a saving throw, spend 1 luck reroll as an immediate action to treat the die roll as a natural 20 instead."
+page = 77
+
+[[feats]]
+id = "Fortuitous Strike"
+name = "Fortuitous Strike"
+feat_types = ["Luck"]
+requirements = [
+  { character_level = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Luck" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "declare_variable", name = "LuckRerolls", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_scoundrel", reason = "Fortuitous Strike luck reroll" } },
+  { phase = "feat", action = { action = "modify_variable", names = ["LuckRerolls"], expression = "1", source = { source = "complete_scoundrel", reason = "Fortuitous Strike (+1 luck reroll/day)" } }, source = { source = "complete_scoundrel", reason = "Fortuitous Strike" } },
+]
+summary = "+1 luck reroll/day. Swift action: spend 1 luck reroll to reroll a weapon damage roll, or spend 2 luck rerolls to reroll an attack roll."
+page = 77
+
+[[feats]]
+id = "Good Karma"
+name = "Good Karma"
+feat_types = ["Luck"]
+requirements = [
+  { character_level = { min = 3 } },
+]
+effects = [
+  { phase = "feat", action = { action = "declare_variable", name = "LuckRerolls", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_scoundrel", reason = "Good Karma luck reroll" } },
+  { phase = "feat", action = { action = "modify_variable", names = ["LuckRerolls"], expression = "1", source = { source = "complete_scoundrel", reason = "Good Karma (+1 luck reroll/day)" } }, source = { source = "complete_scoundrel", reason = "Good Karma" } },
+]
+summary = "+1 luck reroll/day. Immediate action: spend 1 luck reroll to redirect a melee or ranged attack targeting an adjacent ally to target your AC instead (you must be within reach/range; if it hits you, you take +50% damage)."
+page = 77
+
+[[feats]]
+id = "Healer's Luck"
+name = "Healer's Luck"
+feat_types = ["Luck"]
+effects = [
+  { phase = "feat", action = { action = "declare_variable", name = "LuckRerolls", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_scoundrel", reason = "Healer's Luck luck reroll" } },
+  { phase = "feat", action = { action = "modify_variable", names = ["LuckRerolls"], expression = "1", source = { source = "complete_scoundrel", reason = "Healer's Luck (+1 luck reroll/day)" } }, source = { source = "complete_scoundrel", reason = "Healer's Luck" } },
+]
+summary = "+1 luck reroll/day. Swift action: spend 1 luck reroll to reroll the hit points healed by a Conjuration (Healing) spell you cast on your current turn."
+page = 78
+
+[[feats]]
+id = "Lucky Break"
+name = "Lucky Break"
+feat_types = ["Luck"]
+effects = [
+  { phase = "feat", action = { action = "declare_variable", name = "LuckRerolls", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_scoundrel", reason = "Lucky Break luck reroll" } },
+  { phase = "feat", action = { action = "modify_variable", names = ["LuckRerolls"], expression = "1", source = { source = "complete_scoundrel", reason = "Lucky Break (+1 luck reroll/day)" } }, source = { source = "complete_scoundrel", reason = "Lucky Break" } },
+]
+summary = "+1 luck reroll/day. Swift action: spend 1 luck reroll to reroll a Strength check made to break an item or burst open a door."
+page = 78
+
+[[feats]]
+id = "Lucky Catch"
+name = "Lucky Catch"
+feat_types = ["Luck"]
+effects = [
+  { phase = "feat", action = { action = "declare_variable", name = "LuckRerolls", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_scoundrel", reason = "Lucky Catch luck reroll" } },
+  { phase = "feat", action = { action = "modify_variable", names = ["LuckRerolls"], expression = "1", source = { source = "complete_scoundrel", reason = "Lucky Catch (+1 luck reroll/day)" } }, source = { source = "complete_scoundrel", reason = "Lucky Catch" } },
+]
+summary = "+1 luck reroll/day. Immediate action: spend 1 luck reroll to reroll a Balance, Climb, or Jump check."
+page = 79
+
+[[feats]]
+id = "Lucky Fingers"
+name = "Lucky Fingers"
+feat_types = ["Luck"]
+effects = [
+  { phase = "feat", action = { action = "declare_variable", name = "LuckRerolls", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_scoundrel", reason = "Lucky Fingers luck reroll" } },
+  { phase = "feat", action = { action = "modify_variable", names = ["LuckRerolls"], expression = "1", source = { source = "complete_scoundrel", reason = "Lucky Fingers (+1 luck reroll/day)" } }, source = { source = "complete_scoundrel", reason = "Lucky Fingers" } },
+]
+summary = "+1 luck reroll/day. Immediate action: spend 1 luck reroll to reroll a Disable Device, Open Lock, or Sleight of Hand check."
+page = 79
+
+[[feats]]
+id = "Lucky Start"
+name = "Lucky Start"
+feat_types = ["Luck"]
+effects = [
+  { phase = "feat", action = { action = "declare_variable", name = "LuckRerolls", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_scoundrel", reason = "Lucky Start luck reroll" } },
+  { phase = "feat", action = { action = "modify_variable", names = ["LuckRerolls"], expression = "1", source = { source = "complete_scoundrel", reason = "Lucky Start (+1 luck reroll/day)" } }, source = { source = "complete_scoundrel", reason = "Lucky Start" } },
+]
+summary = "+1 luck reroll/day. Non-action: spend 1 luck reroll to reroll your initiative check."
+page = 79
+
+[[feats]]
+id = "Magical Fortune"
+name = "Magical Fortune"
+feat_types = ["Luck"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 3 } }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Luck" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "declare_variable", name = "LuckRerolls", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_scoundrel", reason = "Magical Fortune luck reroll" } },
+  { phase = "feat", action = { action = "modify_variable", names = ["LuckRerolls"], expression = "1", source = { source = "complete_scoundrel", reason = "Magical Fortune (+1 luck reroll/day)" } }, source = { source = "complete_scoundrel", reason = "Magical Fortune" } },
+]
+summary = "+1 luck reroll/day. Swift action: spend 1 luck reroll to reroll damage dealt by a spell just cast, or spend 2 luck rerolls to reroll a caster level check."
+page = 79
+
+[[feats]]
+id = "Make Your Own Luck"
+name = "Make Your Own Luck"
+feat_types = ["Luck"]
+requirements = [
+  { character_level = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Luck" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "declare_variable", name = "LuckRerolls", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_scoundrel", reason = "Make Your Own Luck luck reroll" } },
+  { phase = "feat", action = { action = "modify_variable", names = ["LuckRerolls"], expression = "1", source = { source = "complete_scoundrel", reason = "Make Your Own Luck (+1 luck reroll/day)" } }, source = { source = "complete_scoundrel", reason = "Make Your Own Luck" } },
+]
+summary = "+1 luck reroll/day. Immediate action: spend 1 luck reroll to reroll any skill check in which you have at least 1 rank."
+page = 79
+
+[[feats]]
+id = "Miser's Fortune"
+name = "Miser's Fortune"
+feat_types = ["Luck"]
+effects = [
+  { phase = "feat", action = { action = "declare_variable", name = "LuckRerolls", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_scoundrel", reason = "Miser's Fortune luck reroll" } },
+  { phase = "feat", action = { action = "modify_variable", names = ["LuckRerolls"], expression = "1", source = { source = "complete_scoundrel", reason = "Miser's Fortune (+1 luck reroll/day)" } }, source = { source = "complete_scoundrel", reason = "Miser's Fortune" } },
+]
+summary = "+1 luck reroll/day. Immediate action: spend 1 luck reroll to force an opponent within 30 ft. to reroll a sunder attack or Strength check to damage an object. While >=1 luck reroll remains, attended items gain +5 luck on saves."
+page = 80
+
+[[feats]]
+id = "Psychic Luck"
+name = "Psychic Luck"
+feat_types = ["Luck"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Luck" }], excluded = [], min_count = 1 } },
+  { any = [
+    { class_requirement = { specs = [{ kind = "spellcaster", value = { kind = "Psionic", min_level = 3 } }], min_count = 1 } },
+    { variable = { name = "TotalManifesterLVL", min = 3 } },
+  ] },
+]
+effects = [
+  { phase = "feat", action = { action = "declare_variable", name = "LuckRerolls", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_scoundrel", reason = "Psychic Luck luck reroll" } },
+  { phase = "feat", action = { action = "modify_variable", names = ["LuckRerolls"], expression = "1", source = { source = "complete_scoundrel", reason = "Psychic Luck (+1 luck reroll/day)" } }, source = { source = "complete_scoundrel", reason = "Psychic Luck" } },
+]
+summary = "+1 luck reroll/day. Swift action: spend 1 luck reroll to reroll damage dealt by a psionic power just manifested, or spend 2 luck rerolls to reroll a manifester level check."
+page = 80
+
+[[feats]]
+id = "Sly Fortune"
+name = "Sly Fortune"
+feat_types = ["Luck"]
+effects = [
+  { phase = "feat", action = { action = "declare_variable", name = "LuckRerolls", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_scoundrel", reason = "Sly Fortune luck reroll" } },
+  { phase = "feat", action = { action = "modify_variable", names = ["LuckRerolls"], expression = "1", source = { source = "complete_scoundrel", reason = "Sly Fortune (+1 luck reroll/day)" } }, source = { source = "complete_scoundrel", reason = "Sly Fortune" } },
+]
+summary = "+1 luck reroll/day. Immediate action: spend 1 luck reroll to reroll a Hide, Move Silently, or Tumble check."
+page = 81
+
+[[feats]]
+id = "Survivor's Luck"
+name = "Survivor's Luck"
+feat_types = ["Luck"]
+requirements = [
+  { character_level = { min = 9 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Luck" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "declare_variable", name = "LuckRerolls", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_scoundrel", reason = "Survivor's Luck luck reroll" } },
+  { phase = "feat", action = { action = "modify_variable", names = ["LuckRerolls"], expression = "1", source = { source = "complete_scoundrel", reason = "Survivor's Luck (+1 luck reroll/day)" } }, source = { source = "complete_scoundrel", reason = "Survivor's Luck" } },
+]
+summary = "+1 luck reroll/day. Immediate action: spend 1 luck reroll to reroll a saving throw you just failed."
+page = 81
+
+[[feats]]
+id = "Tempting Fate"
+name = "Tempting Fate"
+feat_types = ["Luck"]
+requirements = [
+  { character_level = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Luck" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "declare_variable", name = "LuckRerolls", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_scoundrel", reason = "Tempting Fate luck reroll" } },
+  { phase = "feat", action = { action = "modify_variable", names = ["LuckRerolls"], expression = "1", source = { source = "complete_scoundrel", reason = "Tempting Fate (+1 luck reroll/day)" } }, source = { source = "complete_scoundrel", reason = "Tempting Fate" } },
+]
+summary = "+1 luck reroll/day. Non-action: spend 1 luck reroll to reroll a stabilization check. Also 1/day when at >=1 HP and dealt lethal HP damage, spend 1 luck reroll (immediate action) to drop to -9 HP and automatically stabilize instead of dying."
+page = 81
+
+[[feats]]
+id = "Third Time's the Charm"
+name = "Third Time's the Charm"
+feat_types = ["Luck"]
+requirements = [
+  { character_level = { min = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Luck" }], excluded = [], min_count = 1 } },
+  { domain = { names = ["Luck"] } },
+]
+effects = [
+  { phase = "feat", action = { action = "declare_variable", name = "LuckRerolls", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_scoundrel", reason = "Third Time's the Charm luck reroll" } },
+  { phase = "feat", action = { action = "modify_variable", names = ["LuckRerolls"], expression = "1", source = { source = "complete_scoundrel", reason = "Third Time's the Charm (+1 luck reroll/day)" } }, source = { source = "complete_scoundrel", reason = "Third Time's the Charm" } },
+]
+summary = "+1 luck reroll/day. Immediate action right after using the Luck domain's granted reroll power: spend 1 luck reroll to invoke the Luck domain reroll an extra time on that same roll."
+page = 81
+
+[[feats]]
+id = "Unbelievable Luck"
+name = "Unbelievable Luck"
+feat_types = ["Luck"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Luck" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "declare_variable", name = "LuckRerolls", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_scoundrel", reason = "Unbelievable Luck luck rerolls" } },
+  { phase = "feat", action = { action = "modify_variable", names = ["LuckRerolls"], expression = "2", source = { source = "complete_scoundrel", reason = "Unbelievable Luck (+2 luck rerolls/day)" } }, source = { source = "complete_scoundrel", reason = "Unbelievable Luck" } },
+]
+summary = "+2 luck rerolls/day. While >=1 luck reroll remains for the day, gain a +2 luck bonus on whichever saving throw has your lowest base save bonus."
+page = 82
+
+[[feats]]
+id = "Victor's Luck"
+name = "Victor's Luck"
+feat_types = ["Luck"]
+effects = [
+  { phase = "feat", action = { action = "declare_variable", name = "LuckRerolls", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_scoundrel", reason = "Victor's Luck luck reroll" } },
+  { phase = "feat", action = { action = "modify_variable", names = ["LuckRerolls"], expression = "1", source = { source = "complete_scoundrel", reason = "Victor's Luck (+1 luck reroll/day)" } }, source = { source = "complete_scoundrel", reason = "Victor's Luck" } },
+]
+summary = "+1 luck reroll/day. Swift action: spend 1 luck reroll to reroll a critical threat confirmation roll."
+page = 82
+
+# ------------------------------------------------------------------------------
+# Section 2: Ambush Feats (10)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Concussion Attack"
+name = "Concussion Attack"
+feat_types = ["Ambush"]
+requirements = [
+  { any = [
+    { variable = { name = "SneakAttackDice", min = 3 } },
+    { variable = { name = "SuddenStrikeDice", min = 3 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Rogue", min_level = 5 } }], min_count = 1 } },
+  ] },
+]
+summary = "Sacrifice 2d6 Sneak Attack/Sudden Strike dice on a hit to impose a -2 penalty on the target's Intelligence and Wisdom checks and Int/Wis-based skill checks for 10 rounds (non-stacking; refreshes duration)."
+page = 75
+
+[[feats]]
+id = "Deafening Strike"
+name = "Deafening Strike"
+feat_types = ["Ambush"]
+requirements = [
+  { any = [
+    { variable = { name = "SneakAttackDice", min = 4 } },
+    { variable = { name = "SuddenStrikeDice", min = 4 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Rogue", min_level = 7 } }], min_count = 1 } },
+  ] },
+]
+summary = "Sacrifice 3d6 Sneak Attack/Sudden Strike dice on a hit to deafen the target for 3 rounds (non-stacking; refreshes duration)."
+page = 76
+
+[[feats]]
+id = "Disemboweling Strike"
+name = "Disemboweling Strike"
+feat_types = ["Ambush"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+  { any = [
+    { variable = { name = "SneakAttackDice", min = 5 } },
+    { variable = { name = "SuddenStrikeDice", min = 5 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Rogue", min_level = 9 } }], min_count = 1 } },
+  ] },
+]
+summary = "Sacrifice 4d6 Sneak Attack/Sudden Strike dice when hitting with a slashing weapon for which you have Weapon Focus to deal 1d4 Constitution damage (max 1/day per target)."
+page = 76
+
+[[feats]]
+id = "Eldritch Erosion"
+name = "Eldritch Erosion"
+feat_types = ["Ambush"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 1 }], min_count = 1 } },
+  { any = [
+    { variable = { name = "SneakAttackDice", min = 4 } },
+    { variable = { name = "SuddenStrikeDice", min = 4 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Rogue", min_level = 7 } }], min_count = 1 } },
+  ] },
+]
+summary = "Sacrifice 3d6 Sneak Attack/Sudden Strike dice on a hit to reduce the target's spell resistance and power resistance by 5 (minimum 0) for 10 rounds (non-stacking; refreshes duration)."
+page = 77
+
+[[feats]]
+id = "Head Shot"
+name = "Head Shot"
+feat_types = ["Ambush"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+  { any = [
+    { variable = { name = "SneakAttackDice", min = 6 } },
+    { variable = { name = "SuddenStrikeDice", min = 6 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Rogue", min_level = 11 } }], min_count = 1 } },
+  ] },
+]
+summary = "Sacrifice 5d6 Sneak Attack/Sudden Strike dice when hitting with a bludgeoning weapon for which you have Weapon Focus (must reach target's head in melee) to confuse the target for 1 round (Will DC 10 + base Sneak Attack dice + Dex mod negates)."
+page = 77
+
+[[feats]]
+id = "Impeding Attack"
+name = "Impeding Attack"
+feat_types = ["Ambush"]
+requirements = [
+  { any = [
+    { variable = { name = "SneakAttackDice", min = 4 } },
+    { variable = { name = "SuddenStrikeDice", min = 4 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Rogue", min_level = 7 } }], min_count = 1 } },
+  ] },
+]
+summary = "Sacrifice 3d6 Sneak Attack/Sudden Strike dice on a hit to impose a -2 penalty on the target's Strength and Dexterity checks and Str/Dex-based skill checks for 10 rounds (non-stacking; refreshes duration)."
+page = 78
+
+[[feats]]
+id = "Merciful Strike"
+name = "Merciful Strike"
+feat_types = ["Ambush"]
+requirements = [
+  { any = [
+    { variable = { name = "SneakAttackDice", min = 2 } },
+    { variable = { name = "SuddenStrikeDice", min = 2 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Rogue", min_level = 3 } }], min_count = 1 } },
+  ] },
+]
+summary = "Sacrifice 1d6 Sneak Attack/Sudden Strike dice so your entire attack deals nonlethal damage without taking the standard -4 attack penalty with a lethal weapon."
+page = 79
+
+[[feats]]
+id = "Mind Drain"
+name = "Mind Drain"
+feat_types = ["Ambush"]
+requirements = [
+  { any = [
+    { variable = { name = "SneakAttackDice", min = 2 } },
+    { variable = { name = "SuddenStrikeDice", min = 2 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Rogue", min_level = 3 } }], min_count = 1 } },
+  ] },
+]
+summary = "Requires a psionic power point reserve. Sacrifice 1d6 Sneak Attack/Sudden Strike dice on a hit (max 1/round per target) to drain power points equal to the target's manifester level (min 1; losing psionic focus if reduced to 0 PP)."
+page = 79
+
+[[feats]]
+id = "Persistent Attacker"
+name = "Persistent Attacker"
+feat_types = ["Ambush"]
+requirements = [
+  { any = [
+    { variable = { name = "SneakAttackDice", min = 5 } },
+    { variable = { name = "SuddenStrikeDice", min = 5 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Rogue", min_level = 9 } }], min_count = 1 } },
+  ] },
+]
+summary = "Sacrifice 4d6 Sneak Attack/Sudden Strike dice on a hit so your first attack against that same target on your next turn automatically qualifies as a full-damage Sneak Attack."
+page = 80
+
+[[feats]]
+id = "Throat Punch"
+name = "Throat Punch"
+feat_types = ["Ambush"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+  { any = [
+    { variable = { name = "SneakAttackDice", min = 3 } },
+    { variable = { name = "SuddenStrikeDice", min = 3 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Rogue", min_level = 5 } }], min_count = 1 } },
+  ] },
+]
+summary = "Sacrifice 2d6 Sneak Attack/Sudden Strike dice on an unarmed strike (must reach foe's neck) to impose -5 on speech-based skill checks and 50% failure on verbal-component spells and command-word items for 3 rounds."
+page = 82
+
+# ------------------------------------------------------------------------------
+# Section 3: Bardic Feats (5)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Chant of the Long Road"
+name = "Chant of the Long Road"
+feat_types = ["General", "Bardic"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 6 }], min_count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Bard", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "Spend 1 daily Bardic Music use (1 minute performance) to allow yourself and all allies within 60 ft. to hustle for 1 hour without taking nonlethal damage or fatigue."
+page = 74
+
+[[feats]]
+id = "Chord of Distraction"
+name = "Chord of Distraction"
+feat_types = ["General", "Bardic"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 9 }], min_count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Bard", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "Immediate action: spend 3 daily Bardic Music uses and make a Perform check opposed by a foe's Sense Motive (within 30 ft., modified as combat feint) to render that foe flat-footed against one chosen ally's next attack before your next turn."
+page = 75
+
+[[feats]]
+id = "Epic of the Lost King"
+name = "Epic of the Lost King"
+feat_types = ["General", "Bardic"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 6 }], min_count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Bard", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "Move action: spend 1 daily Bardic Music use to remove fatigue from up to 3 allies (including yourself) within 30 ft., or spend 3 uses to remove exhaustion instead."
+page = 77
+
+[[feats]]
+id = "Sound of Silence"
+name = "Sound of Silence"
+feat_types = ["General", "Bardic"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 9 }], min_count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Bard", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "Standard action: spend 2 daily Bardic Music uses to deafen one hearing target within 30 ft. for 3 rounds (Will save DC = Perform check result negates)."
+page = 81
+
+[[feats]]
+id = "Warning Shout"
+name = "Warning Shout"
+feat_types = ["General", "Bardic"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 9 }], min_count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Bard", min_level = 1 } }], min_count = 1 } },
+  ] },
+  { any = [
+    { special_ability = { prefixes = ["Evasion"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Rogue", min_level = 2 } }, { kind = "class", value = { class_id = "Monk", min_level = 2 } }], min_count = 1 } },
+  ] },
+]
+summary = "Immediate action: spend 2 daily Bardic Music uses to grant one other ally within 30 ft. who can see/hear you a +5 morale bonus on their next Reflex save and Evasion until that save or your next turn."
+page = 82
+
+# ------------------------------------------------------------------------------
+# Section 4: Multiclass, Ki, Skirmish & General Scoundrel Feats (20)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Ascetic Stalker"
+name = "Ascetic Stalker"
+feat_types = ["General", "Monk"]
+summary = "Monk and Ninja levels stack for ki pool size (1/2 combined level + Wis bonus), unarmed strike damage, and Ki Strike progression. Selectable as a Monk bonus feat at 1st, 2nd, or 6th level."
+page = 73
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "AsceticStalkerMonkNinjaStackingActive", expression = "1" }, source = { source = "cs_w11", rule_id = "35e:cs_w11:feat:ascetic_stalker:asceticstalkermonkninjastackingactive", reason = "Complete Scoundrel p. 73" } },
+]
+
+[[feats]]
+id = "Cool Head"
+name = "Cool Head"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "SkillTrickMental" }], excluded = [], min_count = 2 } },
+]
+summary = "Immediately learn up to two qualifying Mental skill tricks at 0 skill point cost, and increase your maximum number of skill tricks known by +1."
+page = 75
+
+[[feats]]
+id = "Daredevil Athlete"
+name = "Daredevil Athlete"
+feat_types = ["General"]
+summary = "3/day as an immediate action, gain a +5 competence bonus on a single Balance, Climb, Escape Artist, Jump, Ride, Swim, or Tumble check."
+page = 76
+
+[[feats]]
+id = "Daring Outlaw"
+name = "Daring Outlaw"
+feat_types = ["General"]
+summary = "Rogue and Swashbuckler levels stack for Grace Reflex save competence bonus, Swashbuckler dodge AC bonus, and Rogue Sneak Attack dice."
+page = 76
+requirements = [
+  { any = [{ special_ability = { prefixes = ["Grace"], min_count = 1 } }, { class_requirement = { specs = [{ kind = "class", value = { class_id = "Swashbuckler", min_level = 2 } }], min_count = 1 } }] },
+  { any = [{ variable = { name = "SneakAttackDice", min = 2 } }, { class_requirement = { specs = [{ kind = "class", value = { class_id = "Rogue", min_level = 3 } }], min_count = 1 } }] },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "DaringOutlawSneakAttackDice", expression = "floor((ClassLevel_rogue+ClassLevel_swashbuckler+1)/2)" }, source = { source = "cs_minmax", rule_id = "35e:cs_minmax:daring_outlaw:sneak_attack", reason = "Daring Outlaw stacks Rogue and Swashbuckler levels for Sneak Attack dice" } },
+]
+
+[[feats]]
+id = "Daring Warrior"
+name = "Daring Warrior"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Specialization" }], excluded = [], min_count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Grace"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Swashbuckler", min_level = 2 } }], min_count = 1 } },
+  ] },
+]
+summary = "Fighter and Swashbuckler levels stack for Grace Reflex save bonus, Swashbuckler dodge AC bonus, and qualifying for feats that require a minimum Fighter level."
+page = 76
+
+[[feats]]
+id = "Deadly Defense"
+name = "Deadly Defense"
+feat_types = ["General", "Fighter"]
+summary = "While unarmored or in light armor without a shield, fighting defensively (or taking >=-2 attack penalty via Combat Expertise) deals +1d6 damage with any light or Weapon Finesse-eligible weapon."
+page = 76
+
+[[feats]]
+id = "Enduring Ki"
+name = "Enduring Ki"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Ki Power"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Ninja", min_level = 2 } }], min_count = 1 } },
+  ] },
+]
+summary = "Gain +1 daily use of your ki power, and spend 1 extra daily ki use on activation to extend a ki power's duration by +1 round."
+page = 77
+
+[[feats]]
+id = "Expanded Ki Pool"
+name = "Expanded Ki Pool"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Ki Power"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Ninja", min_level = 2 } }], min_count = 1 } },
+  ] },
+]
+summary = "Gain +3 extra daily uses of your Ninja ki power."
+page = 77
+
+[[feats]]
+id = "Freerunner"
+name = "Freerunner"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "SkillTrickMovement" }], excluded = [], min_count = 2 } },
+]
+summary = "Immediately learn up to two qualifying Movement skill tricks at 0 skill point cost, and increase your maximum number of skill tricks known by +1."
+page = 77
+
+[[feats]]
+id = "Improved Skirmish"
+name = "Improved Skirmish"
+feat_types = ["General", "Scout", "Fighter"]
+summary = "Moving at least 20 ft. from your starting position in a round increases your Skirmish bonus by +2d6 damage and +2 competence AC. Selectable as a Scout bonus feat."
+page = 78
+requirements = [
+  { any = [{ special_ability = { prefixes = ["Skirmish +2d6"], min_count = 1 } }, { class_requirement = { specs = [{ kind = "class", value = { class_id = "Scout", min_level = 5 } }], min_count = 1 } }, { variable = { name = "NativeScoutSkirmishDice", min = 2 } }] },
+]
+
+[[feats]]
+id = "Martial Stalker"
+name = "Martial Stalker"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Ki Power"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Ninja", min_level = 2 } }], min_count = 1 } },
+  ] },
+  { any = [
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Fighter", min_level = 1 } }], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Martial Weapon Proficiency" }], excluded = [], min_count = 1 } },
+  ] },
+]
+summary = "Fighter and Ninja levels stack for ki pool size, Ninja AC bonus, and qualifying for feats requiring a minimum Fighter level. Selectable as a Fighter bonus feat."
+page = 79
+
+[[feats]]
+id = "Master Spellthief"
+name = "Master Spellthief"
+feat_types = ["General"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }], count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Steal Spell"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Spellthief", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "Spellthief levels stack with other arcane spellcasting class levels for maximum stolen spell level and for caster level of all arcane spells; ignore arcane spell failure in light armor (no shield) for all cast or stolen arcane spells."
+page = 79
+
+[[feats]]
+id = "Poison Expert"
+name = "Poison Expert"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { skill_ranks = { specs = [{ name = "Craft (Poisonmaking)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Poison Use"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Assassin", min_level = 1 } }, { kind = "class", value = { class_id = "Blackguard", min_level = 3 } }], min_count = 1 } },
+  ] },
+]
+summary = "Choose one poison delivery type (contact, ingested, inhaled, or injury); crafted non-natural poisons of that type that you personally apply gain +1 initial and secondary save DC (repeatable per type)."
+page = 80
+
+[[feats]]
+id = "Poison Master"
+name = "Poison Master"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { skill_ranks = { specs = [{ name = "Craft (Poisonmaking)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Poison Expert" }], excluded = [], min_count = 1 } },
+]
+summary = "Choose one poison type selected for Poison Expert; crafted non-natural poisons of that type that you personally apply deal +1 damage per die (or +1 on flat damage) on both initial and secondary damage (repeatable per type)."
+page = 80
+
+[[feats]]
+id = "Psithief"
+name = "Psithief"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Steal Spell"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Spellthief", min_level = 1 } }], min_count = 1 } },
+  ] },
+  { any = [
+    { class_requirement = { specs = [{ kind = "spellcaster", value = { kind = "Psionic", min_level = 1 } }], min_count = 1 } },
+    { variable = { name = "TotalManifesterLVL", min = 1 } },
+  ] },
+]
+summary = "Use Steal Spell to siphon power points instead of spells: steal up to (2 x max stealable spell level - 1) power points, capped by the struck target's manifester level."
+page = 80
+
+[[feats]]
+id = "Savvy Rogue"
+name = "Savvy Rogue"
+feat_types = ["General"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Rogue", min_level = 10 } }], min_count = 1 } },
+]
+summary = "Enhances all Rogue special abilities you possess or later acquire: Crippling Strike (deals 2 Str damage even to Sneak Attack-immune targets), Defensive Roll (3/day instead of 1/day), Improved Evasion (+2 competence on Reflex saves), Opportunist (usable up to max AoOs/round, 1/foe), Skill Mastery (take 12 instead of 10), Slippery Mind (+2 competence on the extra save)."
+page = 80
+
+[[feats]]
+id = "Sure Hand"
+name = "Sure Hand"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "SkillTrickManipulation" }], excluded = [], min_count = 2 } },
+]
+summary = "Immediately learn up to two qualifying Manipulation skill tricks at 0 skill point cost, and increase your maximum number of skill tricks known by +1."
+page = 81
+
+[[feats]]
+id = "Sweet Talker"
+name = "Sweet Talker"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "SkillTrickInteraction" }], excluded = [], min_count = 2 } },
+]
+summary = "Immediately learn up to two qualifying Interaction skill tricks at 0 skill point cost, and increase your maximum number of skill tricks known by +1."
+page = 81
+
+[[feats]]
+id = "Swift Ambusher"
+name = "Swift Ambusher"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { variable = { name = "SneakAttackDice", min = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Rogue", min_level = 1 } }], min_count = 1 } },
+  ] },
+  { any = [
+    { special_ability = { prefixes = ["Skirmish"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Scout", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "Rogue and Scout levels stack for Skirmish extra damage and AC bonus, and Scout levels count as Rogue levels when qualifying for Ambush feats."
+page = 81
+
+[[feats]]
+id = "Swift Hunter"
+name = "Swift Hunter"
+feat_types = ["General", "Scout", "Fighter"]
+summary = "Ranger and Scout levels stack for Skirmish damage/AC and for Favored Enemy count/bonus progression; apply Skirmish extra damage to your Favored Enemies even if normally immune to critical hits or precision damage. Selectable as a Scout bonus feat."
+page = 81
+requirements = [
+  { any = [{ special_ability = { prefixes = ["Favored Enemy"], min_count = 1 } }, { class_requirement = { specs = [{ kind = "class", value = { class_id = "Ranger", min_level = 1 } }], min_count = 1 } }] },
+  { any = [{ special_ability = { prefixes = ["Skirmish +1d6/+1", "Skirmish +2d6"], min_count = 1 } }, { class_requirement = { specs = [{ kind = "class", value = { class_id = "Scout", min_level = 3 } }], min_count = 1 } }] },
+]
+
+[[feats]]
+id = "Assume Quirk"
+name = "Assume Quirk"
+feat_types = ["SkillTrick", "SkillTrickInteraction"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Disguise", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+summary = "Skill Trick (Interaction, 1/hr): When impersonating a specific individual via Disguise, negate the familiarity Spot bonus normally granted to observers who know that person."
+page = 84
+
+[[feats]]
+id = "Group Fake-Out"
+name = "Group Fake-Out"
+feat_types = ["SkillTrick", "SkillTrickInteraction"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 8 }], min_count = 1 } },
+]
+summary = "Skill Trick (Interaction, 1/encounter): Feint in combat against multiple foes with one Bluff check (cumulative -2 penalty per target beyond the first), opposed separately by each foe's Sense Motive."
+page = 86
+
+[[feats]]
+id = "Never Outnumbered"
+name = "Never Outnumbered"
+feat_types = ["SkillTrick", "SkillTrickInteraction"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 8 }], min_count = 1 } },
+]
+summary = "Skill Trick (Interaction, 1/encounter): When demoralizing with Intimidate, affect all enemies within 10 ft. who can see you with a single check opposed separately by each foe."
+page = 87
+
+[[feats]]
+id = "Second Impression"
+name = "Second Impression"
+feat_types = ["SkillTrick", "SkillTrickInteraction"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 5 }, { name = "Disguise", is_type = false, min_ranks = 5 }], min_count = 2 } },
+]
+summary = "Skill Trick (Interaction, 1/encounter): Immediate action when aware an observer pierced your Disguise via Spot: roll Bluff (DC = observer's Spot check) to keep the disguise intact for that observer."
+page = 88
+
+[[feats]]
+id = "Social Recovery"
+name = "Social Recovery"
+feat_types = ["SkillTrick", "SkillTrickInteraction"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 8 }, { name = "Diplomacy", is_type = false, min_ranks = 5 }], min_count = 2 } },
+]
+summary = "Skill Trick (Interaction, 1/encounter; max 1/24 hr per NPC): After a failed Diplomacy attitude check, spend 1 additional full round speaking and roll Bluff at -10 in place of Diplomacy (improving attitude by at most 1 step)."
+page = 89
+
+[[feats]]
+id = "Timely Misdirection"
+name = "Timely Misdirection"
+feat_types = ["SkillTrick", "SkillTrickInteraction"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 8 }], min_count = 1 } },
+]
+summary = "Skill Trick (Interaction, 1/encounter): A foe you successfully feint in combat also cannot make attacks of opportunity against you until the start of its next turn."
+page = 89
+
+# ------------------------------------------------------------------------------
+# Section 6: Manipulation Skill Tricks (12)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Clever Improviser"
+name = "Clever Improviser"
+feat_types = ["SkillTrick", "SkillTrickManipulation"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Disable Device", is_type = false, min_ranks = 5 }, { name = "Open Lock", is_type = false, min_ranks = 5 }], min_count = 2 } },
+]
+summary = "Skill Trick (Manipulation): Ignore the -2 improvised-tool penalty on Disable Device and Open Lock checks without thieves' tools until you fail such a check (resets after 8 hours rest)."
+page = 84
+
+[[feats]]
+id = "Conceal Spellcasting"
+name = "Conceal Spellcasting"
+feat_types = ["SkillTrick", "SkillTrickManipulation"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 1 }, { name = "Sleight of Hand", is_type = false, min_ranks = 5 }, { name = "Spellcraft", is_type = false, min_ranks = 1 }], min_count = 3 } },
+]
+summary = "Skill Trick (Manipulation, 1/encounter): Roll Sleight of Hand opposed by onlookers' Spot as part of casting a spell; if successful, observers do not notice you are casting (preventing AoOs and counterspells)."
+page = 85
+
+[[feats]]
+id = "Easy Escape"
+name = "Easy Escape"
+feat_types = ["SkillTrick", "SkillTrickManipulation"]
+requirements = [
+  { size_at_most = { size = "M" } },
+  { skill_ranks = { specs = [{ name = "Escape Artist", is_type = false, min_ranks = 8 }], min_count = 1 } },
+]
+summary = "Skill Trick (Manipulation, 1/encounter): Gain a circumstance bonus on Escape Artist checks to escape a grapple or pin against larger foes (+4 Large, +8 Huge, +12 Gargantuan, +16 Colossal)."
+page = 86
+
+[[feats]]
+id = "False Theurgy"
+name = "False Theurgy"
+feat_types = ["SkillTrick", "SkillTrickManipulation"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 8 }, { name = "Sleight of Hand", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 8 }], min_count = 1 } },
+]
+summary = "Skill Trick (Manipulation, 1/encounter): Swift action while casting disguises verbal/somatic components so Spellcraft checks identify the spell as another chosen spell of the same level."
+page = 86
+
+[[feats]]
+id = "Healing Hands"
+name = "Healing Hands"
+feat_types = ["SkillTrick", "SkillTrickManipulation"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Heal", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+summary = "Skill Trick (Manipulation, 1/encounter): Succeeding on a DC 15 Heal check to stabilize a dying creature also heals 1d6 hit points."
+page = 86
+
+[[feats]]
+id = "Hidden Blade"
+name = "Hidden Blade"
+feat_types = ["SkillTrick", "SkillTrickManipulation"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Quick Draw" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Sleight of Hand", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+summary = "Skill Trick (Manipulation, 1/encounter): Draw a Sleight of Hand-concealed weapon as a move action instead of a standard action, treating unaware foes as flat-footed against your first attack with it this turn."
+page = 86
+
+[[feats]]
+id = "Mosquito's Bite"
+name = "Mosquito's Bite"
+feat_types = ["SkillTrick", "SkillTrickManipulation"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Sleight of Hand", is_type = false, min_ranks = 12 }], min_count = 1 } },
+]
+summary = "Skill Trick (Manipulation, 1/encounter): When hitting a flat-footed foe with a light weapon, delay their awareness of taking damage until the start of your next turn (target perceives a miss)."
+page = 87
+
+[[feats]]
+id = "Opening Tap"
+name = "Opening Tap"
+feat_types = ["SkillTrick", "SkillTrickManipulation"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Open Lock", is_type = false, min_ranks = 12 }], min_count = 1 } },
+]
+summary = "Skill Trick (Manipulation): Swift action raps a lock with a blunt object to roll Open Lock at -10 (no missing-tools penalty); usable repeatedly until a check fails (resets after 8 hours rest)."
+page = 88
+
+[[feats]]
+id = "Quick Escape"
+name = "Quick Escape"
+feat_types = ["SkillTrick", "SkillTrickManipulation"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Escape Artist", is_type = false, min_ranks = 12 }], min_count = 1 } },
+]
+summary = "Skill Trick (Manipulation, 1/encounter): Attempt Escape Artist to escape a grapple or pin as a swift action, OR perform a full-round Escape Artist check as a move action (max 1/day per restraint)."
+page = 88
+
+[[feats]]
+id = "Shrouded Dance"
+name = "Shrouded Dance"
+feat_types = ["SkillTrick", "SkillTrickManipulation"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 8 }, { name = "Perform (Dance)", is_type = false, min_ranks = 5 }], min_count = 2 } },
+]
+summary = "Skill Trick (Manipulation, 1/encounter): Move action + DC 20 Hide check grants concealment (20% miss chance) until the start of your next turn."
+page = 89
+
+[[feats]]
+id = "Sudden Draw"
+name = "Sudden Draw"
+feat_types = ["SkillTrick", "SkillTrickManipulation"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Quick Draw" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Sleight of Hand", is_type = false, min_ranks = 8 }], min_count = 1 } },
+]
+summary = "Skill Trick (Manipulation, 1/encounter): When a foe provokes an AoO, draw a Sleight of Hand-concealed weapon as an immediate action to make that AoO against the foe's flat-footed AC."
+page = 89
+
+[[feats]]
+id = "Whip Climber"
+name = "Whip Climber"
+feat_types = ["SkillTrick", "SkillTrickManipulation"]
+requirements = [
+  { weapon_prof = { names = ["Whip"] } },
+  { skill_ranks = { specs = [{ name = "Use Rope", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+summary = "Skill Trick (Manipulation, 1/encounter): Move-action Use Rope check lashes a whip as a grappling hook to climb a wall or swing across a gap using normal rope Climb DCs."
+page = 90
+
+# ------------------------------------------------------------------------------
+# Section 7: Mental Skill Tricks (7)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Clarity of Vision"
+name = "Clarity of Vision"
+feat_types = ["SkillTrick", "SkillTrickMental"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Spot", is_type = false, min_ranks = 12 }], min_count = 1 } },
+]
+summary = "Skill Trick (Mental, 1/encounter): Swift action + DC 20 Spot check pinpoints all invisible creatures within 30 ft. until the end of your turn."
+page = 84
+
+[[feats]]
+id = "Collector of Stories"
+name = "Collector of Stories"
+feat_types = ["SkillTrick", "SkillTrickMental"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge", is_type = true, min_ranks = 5 }], min_count = 1 } },
+]
+summary = "Skill Trick (Mental, 1/encounter): Gain a +5 competence bonus on a trained Knowledge check to identify a creature and recall its special powers or vulnerabilities."
+page = 85
+
+[[feats]]
+id = "Listen to This"
+name = "Listen to This"
+feat_types = ["SkillTrick", "SkillTrickMental"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Listen", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+summary = "Skill Trick (Mental, 1/hr): Up to 1 hour after succeeding on a Listen check, vividly recount or mimic the sound so listeners are treated as having heard it directly."
+page = 87
+
+[[feats]]
+id = "Magical Appraisal"
+name = "Magical Appraisal"
+feat_types = ["SkillTrick", "SkillTrickMental"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Appraise", is_type = false, min_ranks = 5 }, { name = "Knowledge (Arcana)", is_type = false, min_ranks = 5 }, { name = "Spellcraft", is_type = false, min_ranks = 12 }], min_count = 3 } },
+]
+summary = "Skill Trick (Mental, 1/day): When exceeding the Spellcraft DC to determine a magic item's aura school (via Detect Magic) by 5+, concentrate 1 minute to identify all its properties as Identify."
+page = 87
+
+[[feats]]
+id = "Point It Out"
+name = "Point It Out"
+feat_types = ["SkillTrick", "SkillTrickMental"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Spot", is_type = false, min_ranks = 8 }], min_count = 1 } },
+]
+summary = "Skill Trick (Mental, 1/encounter): Immediate action after a passed Spot check grants one ally within 30 ft. (who can see/hear you) an immediate Spot check with a +2 circumstance bonus."
+page = 88
+
+[[feats]]
+id = "Spot the Weak Point"
+name = "Spot the Weak Point"
+feat_types = ["SkillTrick", "SkillTrickMental"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Spot", is_type = false, min_ranks = 12 }], min_count = 1 } },
+]
+summary = "Skill Trick (Mental, 1/encounter): Standard action + Spot check (DC = target's AC) makes your next melee or ranged attack (within 30 ft.) before the end of your next turn resolve as a touch attack."
+page = 89
+
+[[feats]]
+id = "Swift Concentration"
+name = "Swift Concentration"
+feat_types = ["SkillTrick", "SkillTrickMental"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 12 }], min_count = 1 } },
+]
+summary = "Skill Trick (Mental, 1/encounter): Maintain concentration on a spell or similar effect for 1 round as a swift action instead of a standard action."
+page = 89
+
+# ------------------------------------------------------------------------------
+# Section 8: Movement Skill Tricks (17)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Acrobatic Backstab"
+name = "Acrobatic Backstab"
+feat_types = ["SkillTrick", "SkillTrickMovement"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Tumble", is_type = false, min_ranks = 12 }], min_count = 1 } },
+]
+summary = "Skill Trick (Movement, 1/encounter): Succeeding on a Tumble check to move through an enemy's space renders that foe flat-footed against your next melee attack on the current turn."
+page = 84
+
+[[feats]]
+id = "Back on Your Feet"
+name = "Back on Your Feet"
+feat_types = ["SkillTrick", "SkillTrickMovement"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Tumble", is_type = false, min_ranks = 12 }], min_count = 1 } },
+]
+summary = "Skill Trick (Movement, 1/encounter): Immediate action when knocked prone lets you stand up immediately without provoking attacks of opportunity."
+page = 84
+
+[[feats]]
+id = "Corner Perch"
+name = "Corner Perch"
+feat_types = ["SkillTrick", "SkillTrickMovement"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Climb", is_type = false, min_ranks = 8 }], min_count = 1 } },
+]
+summary = "Skill Trick (Movement, 1/encounter): After climbing a chimney or perpendicular corner, brace with legs to free both hands until the end of your next turn (move-action Climb at DC +5 or normal climb maintains hold)."
+page = 85
+
+[[feats]]
+id = "Dismount Attack"
+name = "Dismount Attack"
+feat_types = ["SkillTrick", "SkillTrickMovement"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Ride", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+summary = "Skill Trick (Movement, 1/encounter): After your mount moves >=10 ft. and you pass a DC 20 fast dismount check, spend a standard action to attack an adjacent foe as if charging (+2 attack, -2 AC)."
+page = 85
+
+[[feats]]
+id = "Escape Attack"
+name = "Escape Attack"
+feat_types = ["SkillTrick", "SkillTrickMovement"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Escape Artist", is_type = false, min_ranks = 8 }], min_count = 1 } },
+]
+summary = "Skill Trick (Movement, 1/encounter): Upon escaping a grapple via Escape Artist, spend a swift action to make one melee attack with an already-held light weapon against your former grappler's flat-footed AC."
+page = 86
+
+[[feats]]
+id = "Extreme Leap"
+name = "Extreme Leap"
+feat_types = ["SkillTrick", "SkillTrickMovement"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Jump", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+summary = "Skill Trick (Movement, 1/encounter): After making a horizontal jump of >=10 ft. on your turn, spend a swift action to move an extra 10 ft. that turn."
+page = 86
+
+[[feats]]
+id = "Leaping Climber"
+name = "Leaping Climber"
+feat_types = ["SkillTrick", "SkillTrickMovement"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Climb", is_type = false, min_ranks = 5 }, { name = "Jump", is_type = false, min_ranks = 5 }], min_count = 2 } },
+]
+summary = "Skill Trick (Movement, 1/encounter): Swift-action vertical Jump check (treated as having a running start) at the start of a climb adds the vertical jump height to distance climbed this round."
+page = 87
+
+[[feats]]
+id = "Nimble Charge"
+name = "Nimble Charge"
+feat_types = ["SkillTrick", "SkillTrickMovement"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Balance", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+summary = "Skill Trick (Movement, 1/encounter): Run or charge across a treacherous or narrow surface without needing a Balance check."
+page = 87
+
+[[feats]]
+id = "Nimble Stand"
+name = "Nimble Stand"
+feat_types = ["SkillTrick", "SkillTrickMovement"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Tumble", is_type = false, min_ranks = 8 }], min_count = 1 } },
+]
+summary = "Skill Trick (Movement, 1/encounter): Stand up from prone as a move action without provoking attacks of opportunity."
+page = 88
+
+[[feats]]
+id = "Quick Swimmer"
+name = "Quick Swimmer"
+feat_types = ["SkillTrick", "SkillTrickMovement"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Swim", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+summary = "Skill Trick (Movement, 1/encounter): Succeeding on a Swim check to move >=10 ft. lets you swim an extra 10 ft. as part of the same action."
+page = 88
+
+[[feats]]
+id = "Slipping Past"
+name = "Slipping Past"
+feat_types = ["SkillTrick", "SkillTrickMovement"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Escape Artist", is_type = false, min_ranks = 5 }, { name = "Tumble", is_type = false, min_ranks = 5 }], min_count = 2 } },
+]
+summary = "Skill Trick (Movement, 1/encounter): Swift action ignores squeezing movement cost and the -4 attack/-4 AC squeezing penalties until the start of your next turn."
+page = 89
+
+[[feats]]
+id = "Speedy Ascent"
+name = "Speedy Ascent"
+feat_types = ["SkillTrick", "SkillTrickMovement"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Climb", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+summary = "Skill Trick (Movement, 1/encounter): Succeeding on a Climb check to move >=10 ft. lets you climb an extra 10 ft. as part of the same action."
+page = 89
+
+[[feats]]
+id = "Tumbling Crawl"
+name = "Tumbling Crawl"
+feat_types = ["SkillTrick", "SkillTrickMovement"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Tumble", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+summary = "Skill Trick (Movement, 1/encounter): Pass a DC 15 Tumble check to crawl 5 ft. while prone as a move action without provoking attacks of opportunity."
+page = 90
+
+[[feats]]
+id = "Twisted Charge"
+name = "Twisted Charge"
+feat_types = ["SkillTrick", "SkillTrickMovement"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Balance", is_type = false, min_ranks = 5 }, { name = "Tumble", is_type = false, min_ranks = 5 }], min_count = 2 } },
+]
+summary = "Skill Trick (Movement, 1/encounter): Make one turn of up to 90 degrees during a charge (up to your speed; requires line of sight at the start of your turn)."
+page = 90
+
+[[feats]]
+id = "Up the Hill"
+name = "Up the Hill"
+feat_types = ["SkillTrick", "SkillTrickMovement"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Balance", is_type = false, min_ranks = 5 }, { name = "Jump", is_type = false, min_ranks = 5 }], min_count = 2 } },
+]
+summary = "Skill Trick (Movement, 1/encounter): Move up stairs or steep slopes at full normal speed instead of half speed for 1 round."
+page = 90
+
+[[feats]]
+id = "Walk the Walls"
+name = "Walk the Walls"
+feat_types = ["SkillTrick", "SkillTrickMovement"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Climb", is_type = false, min_ranks = 12 }, { name = "Tumble", is_type = false, min_ranks = 5 }], min_count = 2 } },
+]
+summary = "Skill Trick (Movement, 1/encounter): Run vertically up a wall without a Climb check at 4 squares of movement per 5 ft. climbed (must begin and end your turn on a horizontal surface)."
+page = 90
+
+[[feats]]
+id = "Wall Jumper"
+name = "Wall Jumper"
+feat_types = ["SkillTrick", "SkillTrickMovement"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Climb", is_type = false, min_ranks = 5 }, { name = "Jump", is_type = false, min_ranks = 5 }], min_count = 2 } },
+]
+summary = "Skill Trick (Movement, 1/encounter): After succeeding on a Climb check on this or your previous turn, leap horizontally from the wall as if you had a running start."
+page = 90

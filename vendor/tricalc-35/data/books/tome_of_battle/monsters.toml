@@ -1,0 +1,61 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Tome of Battle — Chapter 8: Monsters (pp. 151–158)
+# All 3 monsters have RAW Level Adjustment: — (playability = "non_playable").
+# ==============================================================================
+
+[[races]]
+id = "Naityan Rakshasa"
+name = "Naityan Rakshasa"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Native"]
+ability_adjustments = { STR = 6, DEX = 3, CON = 7, WIS = 6, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+damage_reduction = ["15/good and piercing"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ToB p.151", reason = "Natural armor" } } }, source = { source = "ToB p.151", reason = "Natural armor" } },
+]
+summary = "Medium native outsider (CR 7; SR 17; DR 15/good and piercing). Attacks: 2 claws 1d4+3 and bite 1d6+1. Continuous detect thoughts (Su, Will DC 18), Change Shape (Medium humanoids), and Style Shapes (Su, swift shift into water/earth/shadow/hellfire beast forms granting Setting Sun, Stone Dragon, Shadow Hand, or Desert Wind stances and maneuvers; IL 7th)."
+page = 151
+
+[[races]]
+id = "Reth Dekala"
+name = "Reth Dekala"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 8, DEX = 5, CON = 6, INT = 1, WIS = 4, CHA = 5 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ToB p.154", reason = "Natural armor" } } }, source = { source = "ToB p.154", reason = "Natural armor" } },
+]
+summary = "Medium lawful evil extraplanar outsider (CR 4; 30 ft. in breastplate, continuous air walk; 50% fortification; immune to acid/fire, acid/fire resistance 15). Wields vilestrike martial weapons; Vilefire Aura (5-ft. sickening/burning miasma), Vilefire Blast (60-ft. ranged touch acid/fire bolt), and Devoted Spirit/Iron Heart/Tiger Claw maneuvers (IL 6th)."
+page = 154
+
+[[races]]
+id = "Valkyrie"
+name = "Valkyrie"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Extraplanar"]
+ability_adjustments = { STR = 8, DEX = 16, CON = 8, INT = 4, WIS = 4, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ToB p.156", reason = "Natural armor" } } }, source = { source = "ToB p.156", reason = "Natural armor" } },
+]
+summary = "Large chaotic extraplanar outsider of Ysgard (CR 9; fly 60 ft. perfect; Space/Reach 10 ft./10 ft.; SR 17; Uncanny Dodge; immune to cold, electricity, fear, and sonic). Initiates Diamond Mind, Devoted Spirit, Tiger Claw, and White Raven maneuvers (IL 9th); SLAs include aid,choose of the slain/death ward, plane shift, and tongues."
+page = 156

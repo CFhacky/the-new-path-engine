@@ -1,0 +1,8 @@
+2DA V2.0
+
+  LABEL           ReqType ReqParam1             ReqParam2 
+0 BaseAttackBonus BAB     2                     ****      
+1 Lore            SKILL   7                     1         
+2 Spellcraft      SKILL   16                    1         
+3 ScriptVar       VAR     PRC_AllowKnightWeave  0         
+4 ScriptVar       VAR     PRC_PrereqKnightWeave 0         

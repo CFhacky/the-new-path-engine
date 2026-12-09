@@ -1,0 +1,894 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Heroes of Horror — Domains, Deities & Spells (Ch. 6, pp. 125–133)
+# ==============================================================================
+
+[[domains]]
+id = "Spite"
+name = "Spite"
+granted_power = "Su: Sympathetic Strike 1/day — melee touch attack deals damage to a foe equal to the damage that foe dealt to you in the previous round (maximum 5 HP per divine caster level)."
+spells = { "1" = "Bestow Wound", "2" = "Rage", "3" = "Vampiric Touch", "4" = "Pronouncement of Fate", "5" = "Fire in the Blood", "6" = "Cloak of Hate", "7" = "Pact of Return", "8" = "Mantle of Pure Spite", "9" = "Imprison Soul" }
+page = 126
+
+[[deities]]
+id = "Cas"
+name = "Cas"
+alignment = "NE"
+domains = ["Destruction", "Evil", "Spite", "Strength"]
+favored_weapon = "Heavy Mace"
+pantheon = "Core"
+page = 19
+
+# --- Heroes of Horror Exclusive Spells (22) ---
+
+[[spells]]
+id = "Bestow Wound"
+name = "Bestow Wound"
+school = "Transmutation"
+class_levels = { "Dread Necromancer" = 1, Sorcerer = 1, Wizard = 1 }
+domains = ["Spite"]
+summary = "V, S, M (10 gp eye agate); 1 std; Touch; Instantaneous; Fortitude negates, SR Yes. Living target takes 1 HP damage/CL (capped at caster's missing HP), and caster heals an equal amount."
+page = 127
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 10, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Call Forth the Beast"
+name = "Call Forth the Beast"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Corrupt", "Evil", "Mind-Affecting"]
+class_levels = { Archivist = 5, Cleric = 5, Corrupt = 5, Druid = 5, Wizard = 5, "Wu Jen" = 5 }
+summary = "V, S, F, Corrupt (1d4 Con dmg); 1 round; Close; Permanent until discharged then 1 hr/level (D); Will negates, SR Yes. Next time humanoid (HD <= CL + 4) sleeps, it awakens in an amnesiac chaotic evil murderous frenzy for 1 hr/CL without gaining rest."
+page = 127
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "close", duration = "Permanent until discharged, then 1 hour/level (D)", instantaneous = false, discharged = true, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Chain of Sorrow"
+name = "Chain of Sorrow"
+school = "Necromancy"
+descriptors = ["Corrupt", "Evil"]
+class_levels = { Archivist = 7, Cleric = 7, Corrupt = 7, Druid = 7, Wizard = 7, "Wu Jen" = 7 }
+summary = "V, S, F, Corrupt (2d4 Cha dmg); 1 std; Close; Special; Will half, SR Yes. Inflicts 2d10 Charisma drain (Will halves and ends chain); on a failed save, jumps to the next ally/loved one touched by each victim up to 1 victim/CL."
+page = 128
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Special", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "will", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Cloak of Hate"
+name = "Cloak of Hate"
+school = "Enchantment"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 5, Cleric = 6, "Corrupt Avenger" = 4, Sorcerer = 6, Wizard = 6 }
+domains = ["Spite"]
+summary = "V, S, M/DF; 1 std; Close; 1 day/level; Will negates, SR Yes. Living creatures (except close friends/loved ones) treat target 1 attitude step worse and impose -10 circumstance penalty on Diplomacy checks to improve attitude."
+page = 128
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 day/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Detect Taint"
+name = "Detect Taint"
+school = "Divination"
+class_levels = { Cleric = 1, "Corrupt Avenger" = 1 }
+summary = "V, S; 1 std; 60 ft.; Concentration, up to 10 min/level (D); None, SR No. 60-ft. cone senses presence, count, aura strength (faint/moderate/strong/overwhelming), and location of tainted creatures, objects, and sites."
+page = 128
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 60, duration = "Concentration, up to 10 min./level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Dream Walk"
+name = "Dream Walk"
+school = "Conjuration"
+subschool = "Teleportation"
+class_levels = { Oneiromancy = 4 }
+summary = "V, S; 1 std; Touch; Instantaneous; Will negates, SR Yes. Requires Improved Oneiromancy and sight or 30-ft. proximity to a dreamer; transports touched target (or up to 8 willing linked creatures) into that dreamscape as Plane Shift."
+page = 129
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Dreaming Puppet"
+name = "Dreaming Puppet"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Oneiromancy = 5 }
+summary = "V, S; 1 min; Unlimited; 1 min/level (D); Will negates, SR Yes. Requires Improved Oneiromancy; enter helpless trance to control a named sleeping creature (HD <= caster HD + 4) as Dominate Monster (save by +10 or nat 20 strands caster's soul in dreamscape)."
+page = 129
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "unknown", duration = "1 min./level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Familial Geas"
+name = "Familial Geas"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Language-Dependent", "Mind-Affecting"]
+class_levels = { Bard = 6, Cleric = 8, Sorcerer = 8, Wizard = 8 }
+summary = "V; 10 min; Close; Until discharged; None (initial) / Will negates (heirs), SR Yes. Unlimited-duration Geas with no initial save; if victim dies unfulfilled, transfers to closest adult relative (Will breaks; Remove Curse requires CL + 2)."
+page = 129
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "close", duration = "Until discharged", instantaneous = false, discharged = true, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Fire in the Blood"
+name = "Fire in the Blood"
+school = "Transmutation"
+class_levels = { Cleric = 5, "Dread Necromancer" = 5 }
+domains = ["Spite"]
+summary = "V, S, M; 1 std; Personal; 1 min/level; None, SR No. Corrosive blood sprays any melee attacker dealing piercing or slashing damage for cumulative 1d6, 2d6, ... up to 5d6 untyped damage per hit (discharges after dealing a 5d6 spray)."
+page = 129
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 min./level", instantaneous = false, discharged = true, hit_point_damage = true, variable_numeric_effect = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Harm (Greater)"
+name = "Harm (Greater)"
+school = "Necromancy"
+class_levels = { Cleric = 7, "Dread Necromancer" = 7 }
+summary = "V, S; 1 std; Close; Instantaneous; Will half, SR Yes. Functions as Harm at Close range, dealing 1d12 negative energy damage/CL (max 20d12, min 1 HP remaining on save; heals undead equally)."
+page = 130
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "will", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Harm (Mass)"
+name = "Harm (Mass)"
+school = "Necromancy"
+class_levels = { "Dread Necromancer" = 9 }
+summary = "V, S; 1 std; 20 ft.; Instantaneous; Will half, SR Yes. 20-ft.-radius burst centered on caster (excluding self) deals 1d12 negative energy damage/CL (max 20d12; heals undead equally) as Harm (Greater)."
+page = 130
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 20, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "will", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Imprison Soul"
+name = "Imprison Soul"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Cleric = 9, "Dread Necromancer" = 9 }
+domains = ["Spite"]
+summary = "V, S, M, F (3-day prepared Tiny receptacle); 1 std; Touch; Permanent; Will negates, SR Yes. Traps named touched victim's soul inside focus receptacle, leaving body lifeless and dealing 1d4 Con damage/day until slain or receptacle is opened/destroyed."
+page = 130
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Permanent", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Manifest Desire"
+name = "Manifest Desire"
+school = "Illusion"
+subschool = "Phantasm"
+descriptors = ["Mind-Affecting"]
+class_levels = { Oneiromancy = 4 }
+summary = "V, S; 1 std; Close; Concentration + 3 rounds; Will disbelief (if interacted with), SR Yes. Requires Improved Oneiromancy; visibly projects an illusory image of one living target's greatest desire."
+page = 130
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Concentration + 3 rounds", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Manifest Nightmare"
+name = "Manifest Nightmare"
+school = "Illusion"
+subschool = "Phantasm"
+descriptors = ["Fear", "Mind-Affecting"]
+class_levels = { Oneiromancy = 4 }
+summary = "V, S; 1 std; Close; Concentration + 3 rounds; Will partial or disbelief, SR Yes. Requires Improved Oneiromancy; visibly manifests target's greatest fear, forcing Will save each round (panicked on failure, shaken on success) until disbelieved via interaction."
+page = 130
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Concentration + 3 rounds", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Mantle of Pure Spite"
+name = "Mantle of Pure Spite"
+school = "Necromancy"
+domains = ["Spite"]
+summary = "V, S, M; 1 std; Personal; 1 min/level; None, SR No. Each time an enemy strikes you (melee, ranged, or harmful spell), gain cumulative +1 attack/+1 damage (max +CL), bypass all of that foe's DR, and gain cumulative DR 1/- (max DR 15/-) against that foe."
+page = 130
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 min./level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, spellguard_defensive = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Master's Lament"
+name = "Master's Lament"
+school = "Transmutation"
+descriptors = ["Corrupt", "Evil"]
+class_levels = { Archivist = 6, Cleric = 6, Corrupt = 6, Druid = 6, Wizard = 6, "Wu Jen" = 6 }
+summary = "V, S, Corrupt (1d6 Cha dmg); 1 std; Close; 1 min/level; Will negates, SR Yes. Mirrors all HP damage and magical effects suffered by a humanoid master onto its familiar/empathic companion and vice versa (each rolls saves separately)."
+page = 131
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 min./level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Oath of Blood"
+name = "Oath of Blood"
+school = "Necromancy"
+class_levels = { Cleric = 5, "Dread Necromancer" = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M (40 gp/HD onyx + grave dirt), DF; 1 min; Close; Special; None, SR Yes. Binds a Geas-affected creature beyond death: if slain before completing its quest, rises as undead (per Create Undead by CL) until quest concludes."
+page = 131
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 40, xp_cost = 0, casting_time = "longer", range = "close", duration = "Special", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Pact of Return"
+name = "Pact of Return"
+school = "Necromancy"
+class_levels = { Cleric = 7 }
+domains = ["Spite"]
+summary = "V, S; 1 std; Personal; 1 hour/level; None, SR No. Specify a creature or reasonably specific cause of death; if slain under those conditions during duration, instantly return to life as Resurrection with zero level loss."
+page = 131
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 hour/level", instantaneous = false, discharged = true, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Pronouncement of Fate"
+name = "Pronouncement of Fate"
+school = "Necromancy"
+class_levels = { Cleric = 4, "Corrupt Avenger" = 4 }
+domains = ["Spite"]
+summary = "V, S; 1 std; Close; 1 round/level; Will negates or partial, SR Yes. Inflicts -4 on attacks, damage, saves, and checks; if target wronged caster personally, adds 50% turn-loss chance, +4 to overcome SR, and Will save only halves penalties (-2 / 25% loss)."
+page = 132
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Resist Taint"
+name = "Resist Taint"
+school = "Abjuration"
+class_levels = { Cleric = 3, Druid = 3, Paladin = 3, Ranger = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S, DF; 1 std; Touch; 10 min/level; Fortitude negates (harmless), SR Yes (harmless). Grants +4 resistance bonus on saving throws made to resist acquiring Taint."
+page = 132
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "10 min./level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, spellguard_defensive = true, harmless_or_willing = true, defense = { save = "fortitude", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Restful Slumber"
+name = "Restful Slumber"
+school = "Enchantment"
+descriptors = ["Mind-Affecting"]
+class_levels = { Oneiromancy = 1 }
+summary = "V, S; 1 round; Close; 1 hour/level (D); Will negates (harmless), SR Yes (harmless). Requires Improved Oneiromancy; protects sleeping creature from nightmares (caster level check DC 11 + source CL cancels supernatural/spell nightmares)."
+page = 132
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "close", duration = "1 hour/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Rigor Mortis"
+name = "Rigor Mortis"
+school = "Necromancy"
+class_levels = { Cleric = 2, "Death Delver" = 2 }
+summary = "S, M (cremated ash); 1 std; Touch; 1d6+2 rounds; Fortitude negates, SR Yes. Touched creature with a Wis score collapses in suspended animation appearing dead for 1d6+2 rounds (any physical harm grants a new save to awaken)."
+page = 132
+profile = { verbal = false, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1d6+2 rounds", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+# ==============================================================================
+# Spell List Extensions (Dread Necromancer, Corrupt Avenger, Death Delver, Spite)
+# ==============================================================================
+
+# --- Spell Compendium Extensions (7) ---
+
+[[spell_list_extensions]]
+spell = "Plague of Undead"
+source_book = "spell_compendium"
+class_levels = { "Dread Necromancer" = 9 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Summon Undead I"
+source_book = "spell_compendium"
+class_levels = { "Dread Necromancer" = 1 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Summon Undead II"
+source_book = "spell_compendium"
+class_levels = { "Dread Necromancer" = 2 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Summon Undead III"
+source_book = "spell_compendium"
+class_levels = { "Dread Necromancer" = 3 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Summon Undead IV"
+source_book = "spell_compendium"
+class_levels = { "Dread Necromancer" = 4 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Summon Undead V"
+source_book = "spell_compendium"
+class_levels = { "Dread Necromancer" = 5 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Vile Death"
+source_book = "spell_compendium"
+class_levels = { "Dread Necromancer" = 7 }
+page = 87
+
+# --- Player's Handbook Extensions (100) ---
+
+[[spell_list_extensions]]
+spell = "Acid Fog"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 6 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Animate Dead"
+source_book = "phb"
+class_levels = { "Death Delver" = 3, "Dread Necromancer" = 4 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Bane"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 1 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Bear's Endurance"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 2, "Death Delver" = 2 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Bestow Curse"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 3, "Dread Necromancer" = 4 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Bless"
+source_book = "phb"
+class_levels = { "Death Delver" = 1 }
+page = 94
+
+[[spell_list_extensions]]
+spell = "Blight"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 5 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Blindness/Deafness"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 2 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Break Enchantment"
+source_book = "phb"
+class_levels = { "Death Delver" = 4 }
+page = 94
+
+[[spell_list_extensions]]
+spell = "Bull's Strength"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 2, "Death Delver" = 2 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Cause Fear"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 1, "Death Delver" = 1, "Dread Necromancer" = 1 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Chill Touch"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 1 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Circle of Death"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 6 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Cloudkill"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 5 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Command Undead"
+source_book = "phb"
+class_levels = { "Death Delver" = 2, "Dread Necromancer" = 2 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Contagion"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 4 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Control Undead"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 7 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Create Greater Undead"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 8 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Create Undead"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 6 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Crushing Despair"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 4, "Dread Necromancer" = 3 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Darkness"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 2, "Dread Necromancer" = 2 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Death Knell"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 2, "Dread Necromancer" = 2 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Death Ward"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 4, "Death Delver" = 4, "Dread Necromancer" = 3 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Deep Slumber"
+source_book = "phb"
+class_levels = { "Death Delver" = 3 }
+page = 94
+
+[[spell_list_extensions]]
+spell = "Deeper Darkness"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 3 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Delay Poison"
+source_book = "phb"
+class_levels = { "Death Delver" = 2 }
+page = 94
+
+[[spell_list_extensions]]
+spell = "Destruction"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 7 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Detect Magic"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 1, "Dread Necromancer" = 1 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Detect Poison"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 1, "Death Delver" = 1 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Detect Undead"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 1, "Death Delver" = 1, "Dread Necromancer" = 1 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Discern Lies"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 3 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Dispel Magic"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 3, "Dread Necromancer" = 4 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Doom"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 1, "Dread Necromancer" = 1 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Endure Elements"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 1 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Energy Drain"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 9 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Enervation"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 4, "Death Delver" = 4, "Dread Necromancer" = 4 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Evard's Black Tentacles"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 4, "Dread Necromancer" = 4 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Eyebite"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 6 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "False Life"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 2, "Dread Necromancer" = 2 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Fear"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 3, "Death Delver" = 4, "Dread Necromancer" = 4 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Finger of Death"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 7 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Freedom of Movement"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 4, "Death Delver" = 4 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Geas/Quest"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 6 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Gentle Repose"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 2 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Ghoul Touch"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 2 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Giant Vermin"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 4 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Greater Dispel Magic"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 5 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Greater Magic Weapon"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 3 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Halt Undead"
+source_book = "phb"
+class_levels = { "Death Delver" = 3, "Dread Necromancer" = 3 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Harm"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 6 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Haste"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 3 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Hide from Undead"
+source_book = "phb"
+class_levels = { "Death Delver" = 1, "Dread Necromancer" = 1 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Horrid Wilting"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 8 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Inflict Critical Wounds"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 4 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Inflict Light Wounds"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 1 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Inflict Moderate Wounds"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 2 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Inflict Serious Wounds"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 3 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Insect Plague"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 5 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Lesser Planar Binding"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 5 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Lesser Restoration"
+source_book = "phb"
+class_levels = { "Death Delver" = 1 }
+page = 94
+
+[[spell_list_extensions]]
+spell = "Magic Jar"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 5 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Magic Weapon"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 1 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Mass Inflict Critical Wounds"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 8 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Mass Inflict Light Wounds"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 5 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Mass Inflict Moderate Wounds"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 6 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Mass Inflict Serious Wounds"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 7 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Neutralize Poison"
+source_book = "phb"
+class_levels = { "Death Delver" = 4 }
+page = 94
+
+[[spell_list_extensions]]
+spell = "Nightmare"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 5 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Phantasmal Killer"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 4, "Dread Necromancer" = 4 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Planar Binding"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 6 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Poison"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 4 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Protection from Energy"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 3, "Death Delver" = 3 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Rage"
+source_book = "phb"
+domains = ["Spite"]
+page = 126
+
+[[spell_list_extensions]]
+spell = "Ray of Enfeeblement"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 1 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Ray of Exhaustion"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 3 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Read Magic"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 1 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Remove Blindness/Deafness"
+source_book = "phb"
+class_levels = { "Death Delver" = 3 }
+page = 94
+
+[[spell_list_extensions]]
+spell = "Remove Curse"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 3 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Remove Disease"
+source_book = "phb"
+class_levels = { "Death Delver" = 3 }
+page = 94
+
+[[spell_list_extensions]]
+spell = "Remove Fear"
+source_book = "phb"
+class_levels = { "Death Delver" = 1 }
+page = 94
+
+[[spell_list_extensions]]
+spell = "Remove Paralysis"
+source_book = "phb"
+class_levels = { "Death Delver" = 2 }
+page = 94
+
+[[spell_list_extensions]]
+spell = "Resist Energy"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 2, "Death Delver" = 2 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Resistance"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 1 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Restoration"
+source_book = "phb"
+class_levels = { "Death Delver" = 4 }
+page = 94
+
+[[spell_list_extensions]]
+spell = "Scare"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 2, "Dread Necromancer" = 2 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Shatter"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 2 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Slay Living"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 5 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Slow"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 3 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Song of Discord"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 7 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Speak with Dead"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 3, "Death Delver" = 3, "Dread Necromancer" = 3 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Spectral Hand"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 2 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Summon Swarm"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 2, "Dread Necromancer" = 2 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Symbol of Death"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 8 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Undeath to Death"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 5 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Undetectable Alignment"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 2, "Dread Necromancer" = 1 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Unhallow"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 5 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Vampiric Touch"
+source_book = "phb"
+class_levels = { "Corrupt Avenger" = 2, "Dread Necromancer" = 3 }
+domains = ["Spite"]
+page = 87
+
+[[spell_list_extensions]]
+spell = "Wail of the Banshee"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 9 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Waves of Exhaustion"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 6 }
+page = 87
+
+[[spell_list_extensions]]
+spell = "Waves of Fatigue"
+source_book = "phb"
+class_levels = { "Dread Necromancer" = 5 }
+page = 87

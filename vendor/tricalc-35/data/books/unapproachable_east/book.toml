@@ -1,0 +1,15 @@
+format = "gladius.book"
+id = "unapproachable_east"
+title = "Unapproachable East"
+zh_title = "不可接近之东方"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_setting"
+setting = "Forgotten Realms"
+errata = "Player's Guide to Faerun (2004-03) 3.5e Update & UE Errata"
+bahamut_pcc = "data/35e/wizards_of_the_coast/campaign_settings/forgotten_realms/unapproachable_east/_unapproachable_east.pcc"
+stage = "rewritten"
+includes = [
+  "races_and_classes.toml",
+  "feats_spells_items_monsters.toml",
+]

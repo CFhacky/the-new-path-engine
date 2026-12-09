@@ -1,0 +1,499 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e City of Splendors: Waterdeep (June 2005) — Waterdeep Prestige Classes
+# and General, Initiate & Guild Feats
+#
+# Semantic Authority & .LST Hygiene Notes:
+#   - All 6 Waterdhavian Prestige Classes are authored against 3.5e RAW:
+#     * Force Missile Mage (5 levels, d4 HD [fixing PCGen .lst HD:8 error],
+#       1/2 BAB, good Will, 4/5 casting, Bonus Missiles, Still Missile, Energy
+#       Missile, Swift Shield, Overpowering/Penetrating Missile, and Reflective
+#       Shield).
+#     * Gray Hand Enforcer (5 levels, d10 HD, full BAB, good Fort, 4/5 casting,
+#       DR 1/- to 3/-, Gray Hand Token, Dragonward Strike, SR 5 + character
+#       level, and Lords' Boon).
+#     * Guild Wizard of Waterdeep (10 levels, d4 HD, 1/2 BAB, good Will, 10/10
+#       arcane casting, Watchful Order Guild Membership, Improved Spell
+#       Acquisition, Spellpool I-III, Bonus Item Creation Feat, Improved
+#       Counterspell, Focused Dispel, and 2 Bonus Languages).
+#     * Knight of the Blue Moon (5 levels, d8 HD, 3/4 BAB, good Fort/Will, 5/5
+#       casting, Moon Blessing, Special Mount, Faerie Fire, Lunar Sight, Divine
+#       Moonlight, Selune's Foresight, Weavesight, and Moon Kiss).
+#     * Moonstar Agent (5 levels, d6 HD, 3/4 BAB, good Ref/Will, 5/5 casting,
+#       fixing .lst feat prerequisite typo "Investigation" -> "Investigator").
+#     * Sun Soul Monk (10 levels, d8 HD, 3/4 BAB, good Ref/Will, Light Mace monk
+#       weapon, Monk Abilities stacking, Sun Soul, Sun Soulray, Flaming Fists,
+#       Abundant Step, Greater Sun Soul, Darkvision, Sun Soulbeam, and Tongue
+#       of the Sun and the Moon).
+#   - Jester's Magic (p. 145) is unified into a single canonical feat rather
+#     than PCGen's choice-split pseudo-feats Jester's Magic (Bardic)/(Mage).
+#   - Waterdeep Regional Feats (Artist, Cosmopolitan, Education, Magical
+#     Training, Mercantile Background, Smooth Talk, Street Smart, Thug, Twin
+#     Sword Style) and base Favored in Guild / Guildmaster are canonically
+#     defined in players_guide_to_faerun and dungeon_masters_guide_2.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Waterdeep Prestige Classes (6 Classes)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Force Missile Mage"
+name = "Force Missile Mage"
+zh_name = "力能飞弹法师"
+description = "5-level arcane force-specialist perfecting magic missile with extra missiles beyond the normal cap, somatic-free casting, elemental descriptor infusion, immediate shield warding, defense-piercing caster level checks, and automatic magic missile reflection."
+kind = "prestige"
+hit_die = 4
+max_level = 5
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Knowledge (Arcana)",
+  "TYPE.Profession",
+  "Spellcraft",
+  "Spot",
+]
+page = 78
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Concentration", is_type = false, min_ranks = 9 },
+    { name = "Spellcraft", is_type = false, min_ranks = 9 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Casting" }], excluded = [], min_count = 1 } },
+  { known_spell = { names = ["Magic Missile"] } },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Bonus Missile +1", summary = "Every casting of magic missile creates +1 extra missile (+2 at 5th level, or +3 with apex force-missile mastery), even if the total exceeds the normal 5-missile cap." },
+  { level = 1, name = "Still Missile", summary = "Cast magic missile with no somatic component as if augmented by Still Spell without increasing spell level or casting time (Ex)." },
+  { level = 2, name = "Energy Missile & +1 Spellcasting", summary = "Choose at casting to add the [Acid], [Cold], [Electricity], or [Fire] descriptor to all missiles of a magic missile casting while retaining [Force] (interacting with energy vulnerabilities and resistances) (Ex); +1 level of existing spellcasting class (levels 2–5)." },
+  { level = 2, name = "Swift Shield", summary = "Cast shield 1/day as an immediate action at highest caster level without expending regular spell slots (Sp)." },
+  { level = 3, name = "Overpowering / Penetrating Missiles", summary = "Gain +2 bonus on caster level checks to overcome Spell Resistance with magic missile, and roll a caster level check to pierce shield spells (DC = shield caster level) or brooches of shielding (DC 20)." },
+  { level = 4, name = "Reflective Shield", summary = "Continuously protected as if under spell turning exclusively against hostile magic missile spells, reflecting incoming missiles back at their caster (Sp)." },
+  { level = 5, name = "Bonus Missile +2", summary = "Additional bonus missile increases total extra darts per magic missile casting to +2 (up to 7 missiles per single casting)." },
+]
+
+[[classes]]
+id = "Gray Hand Enforcer"
+name = "Gray Hand Enforcer"
+zh_name = "灰手执法官"
+description = "5-level elite civic champion answering directly to the Lords of Waterdeep and Blackstaff Tower, combining Damage Reduction, official Gray Hand immunity from Watch arrest, Ahghairon's Dragonward Strike, scaling Spell Resistance, Lords' Boon self-healing, and 4/5 spellcasting progression."
+kind = "prestige"
+hit_die = 10
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "Concentration",
+  "Escape Artist",
+  "Heal",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Local)",
+  "Listen",
+  "Ride",
+  "Spellcraft",
+  "Spot",
+  "Swim",
+  "Tumble",
+  "Use Magic Device",
+  "Use Rope",
+]
+page = 77
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG", "LN", "TN", "CN"] } },
+  { any = [
+    { total_bab = { min = 7 } },
+    { spell_type = { specs = [{ spell_type = "Arcane", min_level = 4 }, { spell_type = "Divine", min_level = 4 }], count = 1 } },
+  ] },
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Endurance" },
+    { kind = "name", value = "Toughness" },
+  ], excluded = [], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Power Attack" },
+    { kind = "name", value = "Empower Spell" },
+  ], excluded = [], min_count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (entry requires invitation into Force Grey / the Gray Hands)." },
+  { level = 1, name = "Damage Reduction 1/-", summary = "Gain DR 1/- (increases to DR 2/- at 3rd and DR 3/- at 5th; stacks with existing DR X/-) (Ex)." },
+  { level = 1, name = "Gray Hand Token", summary = "Receive a Gray Hand ring, brooch, or clasp granting +5 bonus on Charisma-based skill checks against Waterdeep officers/officials who see it and immunity from arrest or detention except by a Lord, magistrate, or Guard/Watch civilar." },
+  { level = 2, name = "Dragonward Strike 1/day & +1 Spellcasting", summary = "1/day (2/day at 4th) within 10 miles of Waterdeep: declare before rolling to gain +4 attack and +class level damage on 1 melee attack, OR apply Empower Spell to 1 spell without slot increase (Su); +1 level of existing spellcasting class (levels 2–5)." },
+  { level = 3, name = "Damage Reduction 2/-", summary = "Damage Reduction increases to 2/- (Ex)." },
+  { level = 4, name = "Spell Resistance & Dragonward Strike 2/day", summary = "Gain Spell Resistance equal to 5 + character level (Ex); Dragonward Strike usable 2/day (Su)." },
+  { level = 5, name = "Damage Reduction 3/- & Lords' Boon", summary = "Damage Reduction reaches 3/- (Ex); heal your own wounds up to 20 HP/day (divisible across multiple uses) as Paladin Lay on Hands (Su)." },
+]
+
+[[classes]]
+id = "Guild Wizard of Waterdeep"
+name = "Guild Wizard of Waterdeep"
+zh_name = "深水城公会法师"
+description = "10-level full-progression arcanist of the Watchful Order of Magists and Protectors, tapping the guild's shared Spellpool (up to 9th-level spells), bonus spellbook acquisition, a bonus Item Creation feat, Improved Counterspell, and Focused Dispel."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "TYPE.Knowledge",
+  "TYPE.Profession",
+  "Spellcraft",
+]
+page = 57
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG", "LN", "TN", "CN"] } },
+  { skill_ranks = { specs = [
+    { name = "Craft (Alchemy)", is_type = false, min_ranks = 4 },
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 },
+    { name = "Spellcraft", is_type = false, min_ranks = 8 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Scribe Scroll" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Spell Focus" },
+    { kind = "name", value = "Spell Penetration" },
+  ], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+]
+feat_pools = [
+  { id = "guild_wizard_item_creation", name = "Guild Wizard Bonus Item Creation Feat", levels = [3], allowed_types = ["ItemCreation"], allowed_feats = [] },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Guild Membership & Improved Spell Acquisition", summary = "Full standing in the Watchful Order of Magists and Protectors (1,000 gp initiation, 25 gp/month dues; workshop and component access); gain +1 extra free spell scribed into your spellbook per class level; +1 level of existing arcane spellcasting class (all 10 levels)." },
+  { level = 2, name = "Spellpool I (1st–3rd Level)", summary = "Full-round action via attuned focus: call any 1st–3rd-level Sorcerer/Wizard spell from the Watchful Order's Spellpool into an open slot (up to 1/2 CL total spell levels/day; repay equal spell levels into the pool within CL days) (Sp)." },
+  { level = 3, name = "Bonus Item Creation Feat", summary = "Gain 1 bonus Item Creation feat for which you meet the prerequisites." },
+  { level = 4, name = "Bonus Language I", summary = "Learn 1 additional spoken language." },
+  { level = 5, name = "Improved Counterspell", summary = "Gain Improved Counterspell as a bonus feat." },
+  { level = 6, name = "Spellpool II (Up to 6th Level)", summary = "Watchful Order Spellpool access expands to 1st–6th-level arcane spells (Sp)." },
+  { level = 7, name = "Focused Dispel", summary = "Gain +2 bonus on all caster level checks made to dispel magic (Ex)." },
+  { level = 8, name = "Bonus Language II", summary = "Learn a 2nd additional spoken language." },
+  { level = 10, name = "Spellpool III (Up to 9th Level)", summary = "Watchful Order Spellpool access expands to 1st–9th-level arcane spells (Sp)." },
+]
+
+[[classes]]
+id = "Knight of the Blue Moon"
+name = "Knight of the Blue Moon"
+zh_name = "蓝月骑士"
+description = "5-level good-aligned lunar mystic knight consecrated jointly to Selune and Mystra at the House of the Moon, advancing full spellcasting (5/5) alongside a Special Mount, phase-shifted Moon Blessing and Moon Kiss, Lunar Sight, Divine Moonlight, Selune's Foresight, and Weavesight."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Handle Animal",
+  "Heal",
+  "Knowledge (Arcana)",
+  "Knowledge (Religion)",
+  "TYPE.Profession",
+  "Ride",
+  "Spellcraft",
+  "Survival",
+]
+page = 81
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [
+    { name = "Concentration", is_type = false, min_ranks = 8 },
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 4 },
+    { name = "Knowledge (Religion)", is_type = false, min_ranks = 4 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Craft Magic Arms and Armor" },
+    { kind = "name", value = "Lunar Magic" },
+  ], excluded = [], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Weapon Focus (Heavy Mace)" },
+    { kind = "name", value = "Weapon Focus" },
+    { kind = "name", value = "Exotic Weapon Proficiency (Shuriken)" },
+    { kind = "name", value = "Exotic Weapon Proficiency" },
+  ], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+  { special_ability = { prefixes = ["Turn Undead"], min_count = 1 } },
+  { deity = { names = ["Selune", "Mystra"], min_count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (requires spontaneous arcane casting and membership in the Knights of the Blue Moon)." },
+  { level = 1, name = "Moon Blessing & +1 Spellcasting", summary = "Expend 1 turn undead attempt: during waning/new moon, immediate action for +class level sacred bonus on 1 saving throw vs. spell/SLA; during waxing/full moon, swift action for +class level bonus to save DC of 1 spell/SLA (Su); +1 level of existing spellcasting class (all 5 levels)." },
+  { level = 1, name = "Special Mount", summary = "Gain a Paladin Special Mount matching your alignment; Knight of the Blue Moon levels stack with Paladin levels (and with Sorcerer/Wizard levels if you do not have a familiar)." },
+  { level = 2, name = "Faerie Fire & Lunar Sight", summary = "Use faerie fire 3/day at CL = class level (Sp), and gain Low-Light Vision (Ex)." },
+  { level = 3, name = "Divine Moonlight & Selune's Foresight", summary = "Gain +1 caster level on all spells with the [Light] descriptor (Su), and +2 bonus on Initiative checks (Su)." },
+  { level = 4, name = "Weavesight", summary = "Use arcane sight 3/day at CL = class level (Sp)." },
+  { level = 5, name = "Moon Kiss", summary = "Expend 1 turn undead attempt: during waxing/full moon, swift action to imbue a held magic weapon with brilliant energy for 1 round; during waning/new moon, immediate action to grant worn armor Spell Resistance (10 + character level) for 1 round (Su)." },
+]
+
+[[classes]]
+id = "Moonstar Agent"
+name = "Moonstar Agent"
+zh_name = "月星密探"
+description = "5-level covert Teukiir operative of Khelben Arunsun and Laeral Silverhand's Tel Teukiira, advancing full spellcasting (5/5) while gaining Bardic/Harper Lore, Oghma's Insight, detect thoughts, Mystra's Boon spell-save ward, sending, and Uncanny Dodge."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Diplomacy",
+  "Disguise",
+  "Forgery",
+  "Gather Information",
+  "Hide",
+  "TYPE.Knowledge",
+  "Listen",
+  "Move Silently",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Search",
+  "Sense Motive",
+  "Speak Language",
+  "Spellcraft",
+  "Spot",
+  "Survival",
+  "Use Magic Device",
+]
+page = 85
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Decipher Script", is_type = false, min_ranks = 4 },
+    { name = "Gather Information", is_type = false, min_ranks = 4 },
+    { name = "Knowledge (History)", is_type = false, min_ranks = 8 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Investigator" },
+    { kind = "name", value = "Stealthy" },
+  ], excluded = [], min_count = 2 } },
+  { known_spell = { names = ["Disguise Self"] } },
+  { known_spell = { names = ["Identify"] } },
+  { any = [
+    { special_ability = { prefixes = ["Bardic Knowledge", "Harper Knowledge", "Lore"], min_count = 1 } },
+    { known_spell = { names = ["Legend Lore"] } },
+  ] },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (entry requires membership in the Tel Teukiira; Harper Agents may multiclass freely with Moonstar Agent)." },
+  { level = 1, name = "Lore, Oghma's Insight & +1 Spellcasting", summary = "Lore check (d20 + class level + Int mod, stacking with Bard, Harper Agent, and Loremaster levels) (Ex); gain Skill Focus as a bonus feat in any Knowledge skill in which you have ranks; +1 level of existing spellcasting class (all 5 levels)." },
+  { level = 2, name = "Laeral's Intuition", summary = "Use detect thoughts 3/day at CL = class level (Sp)." },
+  { level = 3, name = "Mystra's Boon", summary = "Gain +2 sacred bonus on all saving throws against spells (Su)." },
+  { level = 4, name = "Khelben's Call", summary = "Use sending 1/day at CL = class level (Sp)." },
+  { level = 5, name = "Uncanny Dodge", summary = "Retain Dexterity bonus to AC when flat-footed or struck by an invisible attacker; upgrades to Improved Uncanny Dodge if already possessing Uncanny Dodge (Ex)." },
+]
+
+[[classes]]
+id = "Sun Soul Monk"
+name = "Sun Soul Monk"
+zh_name = "日魂武僧"
+description = "10-level solar ascetic of Waterdeep's Order of the Sun Soul (venerating Lathander, Selune, or Sune), stacking seamlessly with Monk unarmed, AC, speed, and flurry progression while channeling inner radiance into daylight, searing Sun Soulrays, Flaming Burst Fists, Abundant Step, warm Fire Shield, and Sunbeam."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Escape Artist",
+  "Hide",
+  "Knowledge (Arcana)",
+  "Knowledge (History)",
+  "Knowledge (Religion)",
+  "Listen",
+  "Move Silently",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spot",
+  "Swim",
+  "Tumble",
+]
+page = 88
+requirements = [
+  { alignment = { allowed = ["LG", "LN"] } },
+  { base_save = { save = "Will", min = 4 } },
+  { skill_ranks = { specs = [
+    { name = "Concentration", is_type = false, min_ranks = 8 },
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 4 },
+    { name = "Knowledge (Religion)", is_type = false, min_ranks = 4 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Athletic" },
+    { kind = "name", value = "Improved Unarmed Strike" },
+    { kind = "name", value = "Stunning Fist" },
+  ], excluded = [], min_count = 3 } },
+  { language = { names = ["Ignan", "Loross"] } },
+  { deity = { names = ["Lathander", "Selune", "Sune"], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency & Monk Abilities", summary = "Gains no new armor/weapon proficiencies, but treats the light mace as a special monk weapon for flurry of blows; Sun Soul Monk levels stack with Monk levels for flurry of blows, unarmed damage, unarmored AC bonus, and unarmored speed bonus (and allow free Monk/Paladin multiclassing within the Order)." },
+  { level = 1, name = "Sun Soul", summary = "Radiate daylight 1/day (1 min/CL, where effective CL = Sun Soul Monk + Monk + Paladin levels; suppressible/resumable at will) (Sp)." },
+  { level = 2, name = "Low-Light Vision & Sun Soulray 1/day", summary = "Gain Low-Light Vision (Ex); project searing light from open palm 1/day (2/day at 4th, 3/day at 6th, 4/day at 8th) at effective Sun Soul CL (Sp)." },
+  { level = 3, name = "Flaming Fists 1/day", summary = "Swift action 1/day (2/day at 6th, 3/day at 9th): imbue unarmed strikes with the flaming weapon property (+1d6 fire) for Wis bonus rounds (minimum 1 round) (Su)." },
+  { level = 4, name = "Sun Soulray 2/day", summary = "Sun Soulray searing light usable 2/day (Sp)." },
+  { level = 5, name = "Abundant Step", summary = "Slip between spaces as dimension door 1/day at CL = 1/2 (Sun Soul Monk + Monk levels) (Su)." },
+  { level = 6, name = "Flaming Burst Fists 2/day & Sun Soulray 3/day", summary = "Flaming Fists upgrades to the flaming burst weapon property and is usable 2/day (Su); Sun Soulray usable 3/day (Sp)." },
+  { level = 7, name = "Greater Sun Soul", summary = "Wreathe yourself in solar flames 1/day as fire shield (warm shield only) at effective Sun Soul CL (Sp)." },
+  { level = 8, name = "Darkvision 60 ft. & Sun Soulray 4/day", summary = "Gain Darkvision out to 60 ft. (Ex); Sun Soulray usable 4/day (Sp)." },
+  { level = 9, name = "Flaming Burst Fists 3/day", summary = "Flaming Burst Fists usable 3/day (Su)." },
+  { level = 10, name = "Sun Soulbeam & Tongue of the Sun and the Moon", summary = "Emit sunbeam 1/day (Ref DC 17 + Wis mod, effective Sun Soul CL) (Sp), and speak with any living creature (Ex)." },
+]
+
+# ------------------------------------------------------------------------------
+# Section 2: Waterdhavian General, Initiate & Guild Feats (7 Feats, pp. 43, 144–146)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Dungeoneer's Intuition"
+name = "Dungeoneer's Intuition"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { special_ability = { prefixes = ["Trap Sense"], min_count = 1 } },
+]
+summary = "Add your Wisdom bonus (if positive) to your Trap Sense bonus on Reflex saves and AC against traps, and apply your Trap Sense bonus to AC against all attacks during a surprise round (even while flat-footed)."
+page = 144
+
+[[feats]]
+id = "Favored in Guild (Waterdeep)"
+name = "Favored in Guild (Waterdeep)"
+feat_types = ["General"]
+repeatable = true
+summary = "Active member in good standing of a Waterdhavian guild, academy, or faction (Chapter 2): gain +2 competence bonus on 1 chosen guild-associated skill plus that Waterdeep guild's Fringe Benefit — e.g., Watchful Order of Magists and Protectors (-10% magic item raw-material crafting cost), Eltorchul Academy (free spellbook access & component discounts), New Olamn (+2 bardic knowledge/Perform patronage), or Agents of the Eye / Xanathar's Guild (1/character level sell 1 magic item at 100% market value or gem/art at 120%)."
+page = 43
+
+[[feats]]
+id = "Hand of Tyr"
+name = "Hand of Tyr"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LG"] } },
+  { special_ability = { prefixes = ["Turn Undead"], min_count = 1 } },
+  { deity = { names = ["Tyr"], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Sacred", source = { source = "CSW p.145", reason = "Hand of Tyr" } } }, source = { source = "CSW p.145", reason = "Hand of Tyr" } },
+]
+summary = "Voluntarily bind or sacrifice the use of your right hand in devotion to Tyr: while refraining from using your right hand (no two-weapon fighting, two-handed weapons, heavy shields, or second magic ring; -4 penalty on Climb, Disable Device, Open Lock, and Tumble), gain +1 sacred bonus on attack rolls, weapon damage rolls, and Will saving throws."
+page = 145
+
+[[feats]]
+id = "Initiate of Shar (Waterdeep)"
+name = "Initiate of Shar (Waterdeep)"
+feat_types = ["Initiate"]
+requirements = [
+  { any = [
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 3 } }, { kind = "class", value = { class_id = "Blackguard", min_level = 1 } }], min_count = 1 } },
+    { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+  ] },
+  { deity = { names = ["Shar"], min_count = 1 } },
+]
+summary = "Bluff and Hide (plus Knowledge [Arcana] and Knowledge [Dungeoneering] in Vanrakdoom/Temple of Old Night rites) become permanent class skills, and add Shar's initiate spells to your divine spell list: 1st—disguise self; 3rd—crushing despair; 4th—armor of darkness; 5th—darkbolt."
+page = 145
+
+[[feats]]
+id = "Jester's Magic"
+name = "Jester's Magic"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Perform (Acting)", is_type = false, min_ranks = 8 },
+    { name = "Perform (Comedy)", is_type = false, min_ranks = 8 },
+  ], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+]
+summary = "Choose Bardic Jester or Jester Mage tradition: gain +1 effective caster level on tradition spells — Bardic Jester (0: prestidigitation; 1st: hideous laughter, hypnotism, remove fear; 2nd: calm emotions, enthrall; 3rd: confusion, glibness; 4th: modify memory; 5th: mass suggestion; 6th: irresistible dance) or Jester Mage (0: prestidigitation; 1st: grease, hypnotism; 2nd: hideous laughter, rope trick; 3rd: deep slumber, suggestion; 4th: confusion; 5th: seeming; 6th: mass suggestion; 7th: project image; 8th: irresistible dance; 9th: weird)."
+page = 145
+
+[[feats]]
+id = "Lunar Magic"
+name = "Lunar Magic"
+feat_types = ["General"]
+requirements = [
+  { spellcasting_level = { level = 1, scope = "any" } },
+  { deity = { names = ["Selune", "Mystra"], min_count = 1 } },
+]
+summary = "Effective caster level for all spells and spell-like abilities varies with Selune's lunar phase: +1 caster level during the 3 days/nights of the full moon (30th, 1st, and 2nd of each month), and -1 caster level during the 3 days/nights of the new moon (15th, 16th, and 17th of each month)."
+page = 146
+
+[[feats]]
+id = "Veil of Cyric"
+name = "Veil of Cyric"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+]
+summary = "Requires non-Outsider worshiping no evil deity: you do not register as evil to detect evil spells or spell-like abilities unless the caster's alignment-aura strength category exceeds your own (does not protect against smite evil or holy/alignment-damage spells)."
+page = 146

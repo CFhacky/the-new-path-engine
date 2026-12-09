@@ -213,15 +213,17 @@ _READY = dict.fromkeys(("against", "when", "action", "within"))
 _SUMMON = dict.fromkeys(("by", "state", "rule", "from", "duration", "until"))
 _ACTIVITY = dict.fromkeys(("index", "feet", "speed", "combat", "speaking", "physical", "silent"))
 # abilities.Turn appends every modifier in one key order.
-_MOD = dict.fromkeys(("stat", "value", "group", "until", "expiry"))
+_MOD = dict.fromkeys(("stat", "value", "group", "until", "expiry", "bonus"))
 # combat_log prints a strike's defense options in the reference's order.
 _DEFENSE = dict.fromkeys(("dodge", "parry", "prior_parries", "dodge_basis"))
 # roster.Turn.begin_effects queues a sustained spell in one key order.
 _ONGOING = dict.fromkeys(("name", "target", "left"))
 # and records its spell resistance roll in one key order.
 _SPELL = dict.fromkeys(("actor", "spell", "roll", "cl", "sr"))
-# roster.Turn.begin_effects lays a field's zone in one key order.
-_ZONE = dict.fromkeys(("min", "max", "tags", "start", "end", "radius"))
+# roster.Turn.lay_zone lays a field's zone (a persistent area's with its
+# owner and effects) in one key order.
+_ZONE = dict.fromkeys(("min", "max", "tags", "start", "end", "radius", "owner", "effects", "pulse", "enter",
+                        "drift", "away", "seek"))
 # abilities.Turn.fire builds a choice record (trace_choices) in this order.
 _DECISION = dict.fromkeys(("decision", "actor", "legal", "rejected", "reasons", "preferred"))
 
@@ -251,15 +253,25 @@ class _Then(_Every):
         return self.head[i] if i < len(self.head) else self.item
 
 
-def _unit_reference(u, added):
+def _unit_reference(u, added, entangled_first=False, entangled_last=False):
     """A unit's key order after a turn. roster.Turn.start_effects pops the
     acting unit's ongoing spells and adds the survivors back last, after the
     keys it ``added`` (bind's dreams); ``added`` is None for any other unit,
-    and for an actor that never reached it (absent)."""
+    and for an actor that never reached it (absent). A unit the turn
+    entangled before it had dreams (the kernel's "entangled_first": an area
+    reached it unbound) holds the record before bind's keys. A unit whose
+    entanglement ended and was laid again this turn (the kernel's
+    "entangled_last") holds it after the keys it already had: end_entangle
+    pops the record and Turn.entangle adds it back last."""
     if not isinstance(u, dict):
         return u
     if isinstance(u.get("mods"), list):
         u = dict(u, mods=_Every(_MOD))
+    if entangled_first and "entangled" not in u:
+        u = dict(u, entangled=None)
+    elif entangled_last and "entangled" in u:
+        u = {k: v for k, v in u.items() if k != "entangled"}
+        u["entangled"] = None
     if added is not None:
         u = {k: v for k, v in u.items() if k != "ongoing"}
     # roster.Turn.bind creates dreams, then dream.
@@ -273,8 +285,9 @@ def _key_order(state):
     """The mapping orders roster reads and the kernel's sorted maps lose.
 
     roster.Turn walks ``summons`` in insertion order (which pending creature
-    a casting takes, arrivals, Concentration) and summons with the sheet's
-    first summoning rule. roster.Turn.notice walks each actor's senses in
+    a casting takes, arrivals, Concentration) and summons with the rule that
+    fired (the sheet's first summoning rule when an effect does not name
+    it). roster.Turn.notice walks each actor's senses in
     ``roster.Turn.senses`` order (the card's, then the scene actor's).
     None when the state has neither; the kernel checks what it is sent.
     """
@@ -321,9 +334,11 @@ def _sense_order(state):
     return out if found else None
 
 
-def _reference(state, plan, started=None):
+def _reference(state, plan, started=None, entangled_first=(), entangled_last=()):
     """The input state, extended with templates for records a turn may add.
-    ``started`` is the kernel's record of the turn-start effects, or None."""
+    ``started`` is the kernel's record of the turn-start effects, or None;
+    ``entangled_first`` the kernel's units entangled before their dreams,
+    ``entangled_last`` those entangled again after an entanglement ended."""
     ready = plan.get("ready") if isinstance(plan.get("ready"), dict) else _READY
     held = {x["id"]: ready for x in state.get("actors", []) if isinstance(x, dict) and "id" in x}
     held.update(state.get("held") or {})
@@ -336,7 +351,8 @@ def _reference(state, plan, started=None):
     units = state.get("units")
     if isinstance(units, list):
         actor = (started or {}).get("actor")
-        extra["units"] = [_unit_reference(u, started.get("added", ()) if k == actor else None)
+        extra["units"] = [_unit_reference(u, started.get("added", ()) if k == actor else None,
+                                          k in entangled_first, k in entangled_last)
                           for k, u in enumerate(units)]
     out = dict(state, timeline=state.get("timeline") or _TIMELINE, held=held, activity=activity,
                **extra)
@@ -491,7 +507,8 @@ def turn(state, plan=None, counts=None, *, shared_sheets=False, ordered=True):
             started = (reply.get("started") or {}).get("checkpoint")
             snapshots = []
             for begun in (None, reply.get("started")):
-                reference = _reference(state, plan, begun)
+                reference = _reference(state, plan, begun, reply.get("entangled_first", ()),
+                                       reply.get("entangled_last", ()))
                 snapshot = {k: v for k, v in reference.items() if k != "units"}
                 snapshot["units"] = reference.get("units")
                 snapshots.append(snapshot)
@@ -551,7 +568,8 @@ def turn(state, plan=None, counts=None, *, shared_sheets=False, ordered=True):
             if isinstance(event, dict):
                 _defense_like(event)
         return after, reply["log"]
-    reference = _reference(state, plan, reply.get("started"))
+    reference = _reference(state, plan, reply.get("started"), reply.get("entangled_first", ()),
+                           reply.get("entangled_last", ()))
     after = _like(reply["state"], reference)
     if texts is not None:
         static = {k: json.loads(texts[k]) for k in _STATIC if k in texts and not (keep and k == "sheets")}

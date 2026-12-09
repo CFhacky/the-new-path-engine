@@ -1,0 +1,621 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Arms and Equipment Guide — Chapter 2: Adventuring Gear A–N, Farming Tools,
+# and Class Skill Kits (pp. 21–28)
+# ==============================================================================
+
+[[equipment]]
+id = "Animal Call"
+name = "Animal Call"
+cost_gp = 20.0
+weight_lb = 0.0
+type_tags = ["Goods", "General"]
+slot = "none"
+summary = "Carved bone, wood, or metal whistle mimicking one specific animal species; grants +1 circumstance bonus on Survival (Wilderness Lore) checks when hunting for food."
+page = 21
+
+[[equipment]]
+id = "Armor Maintenance Kit"
+name = "Armor Maintenance Kit"
+cost_gp = 1.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tool"]
+slot = "none"
+summary = "Polishes, rags, wire brushes, fasteners, and leather strips granting +2 circumstance bonus on Craft (armorsmithing) checks to repair armor."
+page = 21
+
+[[equipment]]
+id = "Ascender/Slider"
+name = "Ascender/Slider"
+cost_gp = 20.0
+weight_lb = 1.0
+type_tags = ["Goods", "General"]
+slot = "none"
+summary = "Rope ratchet granting +1 circumstance bonus on Climb checks using a single rope, or allowing rapid controlled sliding descent (DC 15 Str check to hold on or fall)."
+page = 21
+
+[[equipment]]
+id = "Banner/Standard"
+name = "Banner/Standard"
+cost_gp = 30.0
+weight_lb = 10.0
+type_tags = ["Goods", "General"]
+slot = "none"
+summary = "Heraldic battlefield standard granting +2 circumstance bonus on Spot checks to be seen from a distance."
+page = 21
+
+[[equipment]]
+id = "Barbed Wire (50 ft.)"
+name = "Barbed Wire (50 ft.)"
+cost_gp = 75.0
+weight_lb = 35.0
+type_tags = ["Goods", "General"]
+slot = "none"
+material = "Steel"
+summary = "50-ft. roll of barbed steel wire (1d4+6 hours to erect with posts): crossing requires Reflex DC 10 or deals 1d3 piercing damage and trips the creature (unprotected handlers pass DC 5 Dex/round or take 1d2 damage)."
+page = 21
+
+[[equipment]]
+id = "Bolt Cutters"
+name = "Bolt Cutters"
+cost_gp = 6.0
+weight_lb = 5.0
+type_tags = ["Goods", "Tool"]
+slot = "none"
+material = "Steel"
+summary = "Heavy shears that deal 15 points of damage per cut (including Str modifier) against chains, thin metal, and iron bars up to 1 in. thick."
+page = 21
+
+[[equipment]]
+id = "False Book"
+name = "False Book"
+cost_gp = 30.0
+weight_lb = 3.0
+type_tags = ["Goods", "Container"]
+slot = "none"
+summary = "Hollowed-out tome with a watertight floating seal and very simple clasp lock (Open Lock DC 20)."
+page = 21
+
+[[equipment]]
+id = "Dwarven Brewmaker"
+name = "Dwarven Brewmaker"
+cost_gp = 40.0
+weight_lb = 5.0
+type_tags = ["Goods", "General"]
+slot = "none"
+material = "Steel"
+summary = "Pressurized field vessel that ferments water, hops, and grain into thin beer in 1 week (Fort DC 10 vs. intoxication)."
+page = 21
+
+[[equipment]]
+id = "Cage (Diminutive)"
+name = "Cage (Diminutive)"
+cost_gp = 10.0
+weight_lb = 13.0
+type_tags = ["Goods", "Container"]
+slot = "none"
+material = "Steel"
+summary = "Barred metal and wood enclosure with latched door sized for Diminutive creatures (lock sold separately)."
+page = 21
+
+[[equipment]]
+id = "Cage (Tiny)"
+name = "Cage (Tiny)"
+cost_gp = 15.0
+weight_lb = 25.0
+type_tags = ["Goods", "Container"]
+slot = "none"
+material = "Steel"
+summary = "Barred metal and wood enclosure with latched door sized for Tiny creatures (lock sold separately)."
+page = 21
+
+[[equipment]]
+id = "Cage (Small)"
+name = "Cage (Small)"
+cost_gp = 25.0
+weight_lb = 75.0
+type_tags = ["Goods", "Container"]
+slot = "none"
+material = "Steel"
+summary = "Barred metal and wood enclosure with latched door sized for Small creatures (lock sold separately)."
+page = 21
+
+[[equipment]]
+id = "Cage (Medium)"
+name = "Cage (Medium)"
+cost_gp = 50.0
+weight_lb = 100.0
+type_tags = ["Goods", "Container"]
+slot = "none"
+material = "Steel"
+summary = "Barred metal and wood enclosure with latched door sized for Medium creatures (lock sold separately)."
+page = 21
+
+[[equipment]]
+id = "Cage (Large)"
+name = "Cage (Large)"
+cost_gp = 75.0
+weight_lb = 200.0
+type_tags = ["Goods", "Container"]
+slot = "none"
+material = "Steel"
+summary = "Barred metal and wood enclosure with latched door sized for Large creatures (lock sold separately)."
+page = 21
+
+[[equipment]]
+id = "Candelabra, Four-Candle (Silver)"
+name = "Candelabra, Four-Candle (Silver)"
+cost_gp = 10.0
+weight_lb = 0.5
+type_tags = ["Goods", "LightSource"]
+slot = "none"
+material = "Silver"
+summary = "Silver stand holding four candles to illuminate a 10-ft. radius."
+page = 21
+
+[[equipment]]
+id = "Candelabra, Four-Candle (Gold)"
+name = "Candelabra, Four-Candle (Gold)"
+cost_gp = 25.0
+weight_lb = 1.0
+type_tags = ["Goods", "LightSource"]
+slot = "none"
+material = "Gold"
+summary = "Gold stand holding four candles to illuminate a 10-ft. radius."
+page = 21
+
+[[equipment]]
+id = "Candelabra, Eight-Candle (Silver)"
+name = "Candelabra, Eight-Candle (Silver)"
+cost_gp = 20.0
+weight_lb = 1.0
+type_tags = ["Goods", "LightSource"]
+slot = "none"
+material = "Silver"
+summary = "Silver stand holding eight candles to illuminate a 15-ft. radius."
+page = 21
+
+[[equipment]]
+id = "Candelabra, Eight-Candle (Gold)"
+name = "Candelabra, Eight-Candle (Gold)"
+cost_gp = 35.0
+weight_lb = 2.0
+type_tags = ["Goods", "LightSource"]
+slot = "none"
+material = "Gold"
+summary = "Gold stand holding eight candles to illuminate a 15-ft. radius."
+page = 21
+
+[[equipment]]
+id = "Candelabra, Sixteen-Candle (Silver)"
+name = "Candelabra, Sixteen-Candle (Silver)"
+cost_gp = 25.0
+weight_lb = 3.0
+type_tags = ["Goods", "LightSource"]
+slot = "none"
+material = "Silver"
+summary = "Silver stand holding sixteen candles to illuminate a 20-ft. radius."
+page = 21
+
+[[equipment]]
+id = "Candelabra, Sixteen-Candle (Gold)"
+name = "Candelabra, Sixteen-Candle (Gold)"
+cost_gp = 45.0
+weight_lb = 6.0
+type_tags = ["Goods", "LightSource"]
+slot = "none"
+material = "Gold"
+summary = "Gold stand holding sixteen candles to illuminate a 20-ft. radius."
+page = 21
+
+[[equipment]]
+id = "Candle Mold"
+name = "Candle Mold"
+cost_gp = 0.12
+weight_lb = 5.0
+type_tags = ["Goods", "Tool"]
+slot = "none"
+material = "Wood"
+summary = "Wooden mold forming 8 tapers, 2 pillar candles, or 12 votive candles per pour with Craft (candlemaking) (wax not included)."
+page = 21
+
+[[equipment]]
+id = "Insectbane Candle"
+name = "Insectbane Candle"
+cost_gp = 0.1
+weight_lb = 0.0
+type_tags = ["Goods", "LightSource", "Consumable"]
+slot = "none"
+material = "Wax"
+summary = "Scented candle burning for 1 hour that repels ordinary nonmonstrous vermin from approaching within a 5-ft. radius."
+page = 21
+
+[[equipment]]
+id = "Portable Crane (Str 22)"
+name = "Portable Crane (Str 22)"
+cost_gp = 30.0
+weight_lb = 75.0
+type_tags = ["Goods", "Tool"]
+slot = "none"
+summary = "Collapsible bolted crane providing effective Strength 22 (lift/drag up to 1,040 lb.) once assembled."
+page = 21
+
+[[equipment]]
+id = "Portable Crane (Str 24)"
+name = "Portable Crane (Str 24)"
+cost_gp = 60.0
+weight_lb = 120.0
+type_tags = ["Goods", "Tool"]
+slot = "none"
+summary = "Collapsible bolted crane providing effective Strength 24 (lift/drag up to 1,400 lb.) once assembled."
+page = 21
+
+[[equipment]]
+id = "Portable Crane (Str 28)"
+name = "Portable Crane (Str 28)"
+cost_gp = 120.0
+weight_lb = 250.0
+type_tags = ["Goods", "Tool"]
+slot = "none"
+summary = "Collapsible bolted crane providing effective Strength 28 (lift/drag up to 2,400 lb.) once assembled."
+page = 21
+
+[[equipment]]
+id = "Earplugs"
+name = "Earplugs"
+cost_gp = 0.3
+weight_lb = 0.0
+type_tags = ["Goods", "General"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = -4, denominator = 1 }, source = { source = "arms_and_equipment", reason = "Earplugs" } } }, source = { source = "arms_and_equipment", reason = "Earplugs" } },
+]
+summary = "Cork or sponge plugs granting +1 circumstance bonus on saves against sonic attacks while imposing -4 penalty on Listen checks."
+page = 22
+
+[[equipment]]
+id = "Finger Blades"
+name = "Finger Blades"
+cost_gp = 20.0
+weight_lb = 0.0
+type_tags = ["Goods", "Tool"]
+slot = "none"
+material = "Steel"
+summary = "Tiny fingertip razors for slicing purse strings and pockets; grant +1 circumstance bonus on Sleight of Hand (Pick Pocket) checks (ineffective as weapons)."
+page = 22
+
+[[equipment]]
+id = "Fishing Tackle"
+name = "Fishing Tackle"
+cost_gp = 20.0
+weight_lb = 5.0
+type_tags = ["Goods", "Tool"]
+slot = "none"
+summary = "Birch poles, silk line, sinkers, hooks, lures, and tackle box granting +1 circumstance bonus on Survival (Wilderness Lore) checks to catch fish."
+page = 22
+
+[[equipment]]
+id = "Flotation Bags"
+name = "Flotation Bags"
+cost_gp = 5.0
+weight_lb = 1.0
+type_tags = ["Goods", "General"]
+slot = "none"
+material = "Leather"
+summary = "Inflatable leather-sewn animal bladders (1 full round to inflate, standard action to deflate) granting +2 circumstance bonus on Swim checks to stay on the surface (-2 Swim underwater)."
+page = 22
+
+[[equipment]]
+id = "Fowler's Snare"
+name = "Fowler's Snare"
+cost_gp = 20.0
+weight_lb = 5.0
+type_tags = ["Goods", "Tool"]
+slot = "none"
+summary = "Specialized bird snare granting +1 circumstance bonus on Survival (Wilderness Lore) checks to trap birds and small flying game."
+page = 22
+
+[[equipment]]
+id = "Portable Game Board"
+name = "Portable Game Board"
+cost_gp = 2.0
+weight_lb = 1.0
+type_tags = ["Goods", "General"]
+slot = "none"
+material = "Wood"
+summary = "Foldable wooden board with playing pieces for chess, checkers, backgammon, or go."
+page = 22
+
+[[equipment]]
+id = "Glass Cutter"
+name = "Glass Cutter"
+cost_gp = 2.0
+weight_lb = 2.0
+type_tags = ["Goods", "Tool"]
+slot = "none"
+summary = "Cuts 3- to 16-in. circular holes through glass panes; DC 15 Dexterity (or trained Open Lock) check to cut quietly without shattering (+2 Listen DC modifier to hear if failed)."
+page = 23
+
+[[equipment]]
+id = "Collapsible Grappling Hook"
+name = "Collapsible Grappling Hook"
+cost_gp = 3.0
+weight_lb = 3.0
+type_tags = ["Goods", "General"]
+slot = "none"
+material = "Steel"
+summary = "Folding-tine grappling hook that functions as a standard grappling hook and adds +4 to the Search DC to find it when folded and hidden in clothing."
+page = 23
+
+[[equipment]]
+id = "Heat Mat"
+name = "Heat Mat"
+cost_gp = 45.0
+weight_lb = 0.0
+type_tags = ["Goods", "General"]
+slot = "none"
+summary = "1-ft.-square heat-resistant laboratory mat capable of withstanding direct contact up to 1,200 degrees F without igniting."
+page = 23
+
+[[equipment]]
+id = "Holy Text"
+name = "Holy Text"
+cost_gp = 10.0
+weight_lb = 5.0
+type_tags = ["Goods", "General"]
+slot = "none"
+material = "Paper"
+summary = "Simple bound nonmagical scripture and teachings of a particular deity or faith."
+page = 23
+
+[[equipment]]
+id = "Housebreaker Harness"
+name = "Housebreaker Harness"
+cost_gp = 20.0
+weight_lb = 2.0
+type_tags = ["Goods", "General"]
+slot = "none"
+material = "Leather"
+summary = "Muffling black leather harness granting +1 circumstance bonus on Climb and Move Silently checks, while imposing -2 penalty on Balance, Escape Artist, Hide, Jump, Sleight of Hand, and Tumble checks."
+page = 23
+
+[[equipment]]
+id = "Jeweler's Loupe"
+name = "Jeweler's Loupe"
+cost_gp = 20.0
+weight_lb = 0.0
+type_tags = ["Goods", "Tool"]
+slot = "none"
+summary = "Magnifying eyepiece granting +1 circumstance bonus on Appraise checks when closely inspecting gems, jewelry, or fine artwork."
+page = 24
+
+[[equipment]]
+id = "Hand Keg"
+name = "Hand Keg"
+cost_gp = 0.5
+weight_lb = 10.0
+type_tags = ["Goods", "Container"]
+slot = "none"
+material = "Wood"
+summary = "Portable wooden liquid keg easily carried by one person when full."
+page = 24
+
+[[equipment]]
+id = "Cask"
+name = "Cask"
+cost_gp = 1.0
+weight_lb = 20.0
+type_tags = ["Goods", "Container"]
+slot = "none"
+material = "Wood"
+summary = "Large wooden liquid cask usually requiring two people to carry when full."
+page = 24
+
+[[equipment]]
+id = "Fog-Cutter Lantern"
+name = "Fog-Cutter Lantern"
+cost_gp = 20.0
+weight_lb = 3.0
+type_tags = ["Goods", "LightSource"]
+slot = "none"
+summary = "Amber-lensed bullseye lantern illuminating a 40-ft.-long, 10-ft.-wide cone unaffected by nonmagical fog, mist, or smoke; burns 6 hours per pint of oil."
+page = 24
+
+[[equipment]]
+id = "Leash and Muzzle (Diminutive)"
+name = "Leash and Muzzle (Diminutive)"
+cost_gp = 0.2
+weight_lb = 0.0
+type_tags = ["Goods", "MountGear"]
+slot = "none"
+material = "Leather"
+summary = "Restraint and training gear for Diminutive creatures (+20 gp for masterwork version granting +1 circumstance bonus on Handle Animal checks)."
+page = 24
+
+[[equipment]]
+id = "Leash and Muzzle (Tiny)"
+name = "Leash and Muzzle (Tiny)"
+cost_gp = 0.4
+weight_lb = 0.0
+type_tags = ["Goods", "MountGear"]
+slot = "none"
+material = "Leather"
+summary = "Restraint and training gear for Tiny creatures (+20 gp for masterwork version granting +1 circumstance bonus on Handle Animal checks)."
+page = 24
+
+[[equipment]]
+id = "Leash and Muzzle (Small)"
+name = "Leash and Muzzle (Small)"
+cost_gp = 0.6
+weight_lb = 0.0
+type_tags = ["Goods", "MountGear"]
+slot = "none"
+material = "Leather"
+summary = "Restraint and training gear for Small creatures (+20 gp for masterwork version granting +1 circumstance bonus on Handle Animal checks)."
+page = 24
+
+[[equipment]]
+id = "Leash and Muzzle (Medium)"
+name = "Leash and Muzzle (Medium)"
+cost_gp = 0.8
+weight_lb = 0.0
+type_tags = ["Goods", "MountGear"]
+slot = "none"
+material = "Leather"
+summary = "Restraint and training gear for Medium creatures (+20 gp for masterwork version granting +1 circumstance bonus on Handle Animal checks)."
+page = 24
+
+[[equipment]]
+id = "Mess Kit"
+name = "Mess Kit"
+cost_gp = 0.6
+weight_lb = 1.0
+type_tags = ["Goods", "General"]
+slot = "none"
+material = "Steel"
+summary = "Lightweight metal camp dining set containing a bowl, plate, fork, spoon, and cup."
+page = 24
+
+[[equipment]]
+id = "Hand Mill"
+name = "Hand Mill"
+cost_gp = 2.0
+weight_lb = 1.0
+type_tags = ["Goods", "General"]
+slot = "none"
+summary = "Small handheld grinder for grains, beans, and spices."
+page = 24
+
+[[equipment]]
+id = "Money Belt"
+name = "Money Belt"
+cost_gp = 4.0
+weight_lb = 0.0
+type_tags = ["Goods", "Container"]
+slot = "none"
+material = "Cloth"
+summary = "Undergarment cloth pouch holding up to 50 coins; increases Sleight of Hand (Pick Pocket) DC to steal from it by +5."
+page = 24
+
+[[equipment]]
+id = "Music Box"
+name = "Music Box"
+cost_gp = 35.0
+weight_lb = 0.0
+type_tags = ["Goods", "General"]
+slot = "none"
+summary = "Finely crafted hand-cranked miniature clockwork box that plays a single delicate melody."
+page = 24
+
+[[equipment]]
+id = "Butterfly Net"
+name = "Butterfly Net"
+cost_gp = 10.0
+weight_lb = 0.25
+type_tags = ["Goods", "Tool"]
+slot = "none"
+summary = "Handheld insect-netting hoop (no weapon proficiency needed, not thrown) granting +2 circumstance bonus on melee touch attacks to harmlessly capture Tiny or smaller flying creatures."
+page = 24
+
+# --- Farming Tools (5, p. 26) ---
+
+[[equipment]]
+id = "Hoe"
+name = "Hoe"
+cost_gp = 3.0
+weight_lb = 2.0
+type_tags = ["Goods", "Tool"]
+slot = "none"
+material = "Wood"
+summary = "Iron-headed wooden-hafted farming hoe (hardness 5, 5 hp; -4 nonproficiency penalty if used as an improvised weapon)."
+page = 26
+
+[[equipment]]
+id = "Billhook"
+name = "Billhook"
+cost_gp = 5.0
+weight_lb = 2.0
+type_tags = ["Goods", "Tool"]
+slot = "none"
+material = "Wood"
+summary = "Curved pruning and brush-clearing farm tool (hardness 5, 5 hp; -4 nonproficiency penalty if used as an improvised weapon)."
+page = 26
+
+[[equipment]]
+id = "Post-Hole Digger"
+name = "Post-Hole Digger"
+cost_gp = 4.0
+weight_lb = 8.0
+type_tags = ["Goods", "Tool"]
+slot = "none"
+material = "Wood"
+summary = "Twin-handled hinged earth-scooping tool (hardness 5, 5 hp; -4 nonproficiency penalty if used as an improvised weapon)."
+page = 26
+
+[[equipment]]
+id = "Pitchfork"
+name = "Pitchfork"
+cost_gp = 2.0
+weight_lb = 4.0
+type_tags = ["Goods", "Tool"]
+slot = "none"
+material = "Wood"
+summary = "Tined hay-pitching fork (hardness 5, 5 hp; -4 nonproficiency penalty if used as an improvised weapon)."
+page = 26
+
+[[equipment]]
+id = "Rake"
+name = "Rake"
+cost_gp = 1.0
+weight_lb = 3.0
+type_tags = ["Goods", "Tool"]
+slot = "none"
+material = "Wood"
+summary = "Toothed wooden-handled farm rake (hardness 5, 5 hp; -4 nonproficiency penalty if used as an improvised weapon)."
+page = 26
+
+# --- Class Tools and Skill Kits (4 non-duplicate kits, p. 28) ---
+
+[[equipment]]
+id = "Jester's Kit"
+name = "Jester's Kit"
+cost_gp = 10.0
+weight_lb = 5.0
+type_tags = ["Goods", "Tool", "SkillKit"]
+slot = "none"
+summary = "Gaudy motley, face paint, puppets, and juggling props granting +1 circumstance bonus on Perform (comedy), Perform (buffoonery), and Disguise checks to avoid recognition."
+page = 28
+
+[[equipment]]
+id = "Navigator's Kit"
+name = "Navigator's Kit"
+cost_gp = 250.0
+weight_lb = 8.0
+type_tags = ["Goods", "Tool", "SkillKit"]
+slot = "none"
+summary = "Sextant, astrolabe, compass, and drafting instruments granting +2 circumstance bonus on Survival directional checks at sea and on Profession (cartographer) mapmaking checks."
+page = 28
+
+[[equipment]]
+id = "Scryer's Kit"
+name = "Scryer's Kit"
+cost_gp = 40.0
+weight_lb = 2.0
+type_tags = ["Goods", "Tool", "SkillKit"]
+slot = "none"
+summary = "Focusing crystals, incense, and mirrors granting +2 circumstance bonus on Scry checks for characters able to cast scrying or use a crystal ball."
+page = 28
+
+[[equipment]]
+id = "Swimmer's Kit"
+name = "Swimmer's Kit"
+cost_gp = 15.0
+weight_lb = 5.0
+type_tags = ["Goods", "Tool", "SkillKit"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Circumstance", source = { source = "arms_and_equipment", reason = "Swimmer's Kit" } } }, source = { source = "arms_and_equipment", reason = "Swimmer's Kit" } },
+]
+summary = "Snorkel, goggles, flippers, and tight suit granting +2 circumstance bonus on Swim checks (cannot be worn with armor or other clothing)."
+page = 28

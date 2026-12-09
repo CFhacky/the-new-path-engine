@@ -40,6 +40,7 @@ TWO MODES:
 
 import argparse
 import json
+import re
 import secrets
 
 from contextlib import contextmanager
@@ -68,6 +69,57 @@ def seeded(seed):
 
 import sys
 from typing import Any, Dict, Optional
+
+
+# Skill names for skill modifiers (abilities.MODS): D35E's skills
+# (Rughalt/D35E@54b36da4: module/config.js:765-815 keys, lang/en.json:227-271
+# and 889-892 labels, template.json:608 Actor.templates.common.skills key
+# abilities; Speak Languages has none), as (key, label, ability).
+D35E_SKILLS = (
+    ("apr", "Appraise", "int"), ("blc", "Balance", "dex"), ("blf", "Bluff", "cha"),
+    ("clm", "Climb", "str"), ("coc", "Concentration", "con"), ("crf", "Craft", "int"),
+    ("dsc", "Decipher Script", "int"), ("dip", "Diplomacy", "cha"),
+    ("dev", "Disable Device", "int"), ("dis", "Disguise", "cha"), ("esc", "Escape Artist", "dex"),
+    ("fog", "Forgery", "int"), ("gif", "Gather Information", "cha"),
+    ("han", "Handle Animal", "cha"), ("hea", "Heal", "wis"), ("hid", "Hide", "dex"),
+    ("int", "Intimidate", "cha"), ("jmp", "Jump", "str"),
+    ("kar", "Knowledge (Arcana)", "int"), ("kdu", "Knowledge (Dungeoneering)", "int"),
+    ("ken", "Knowledge (Engineering)", "int"), ("kge", "Knowledge (Geography)", "int"),
+    ("khi", "Knowledge (History)", "int"), ("klo", "Knowledge (Local)", "int"),
+    ("kna", "Knowledge (Nature)", "int"), ("kno", "Knowledge (Nobility)", "int"),
+    ("kpl", "Knowledge (Planes)", "int"), ("kre", "Knowledge (Religion)", "int"),
+    ("kps", "Knowledge (Psionics)", "int"), ("lis", "Listen", "wis"),
+    ("mos", "Move Silently", "dex"), ("opl", "Open Lock", "dex"), ("prf", "Perform", "cha"),
+    ("pro", "Profession", "wis"), ("rid", "Ride", "dex"), ("src", "Search", "int"),
+    ("sen", "Sense Motive", "wis"), ("slt", "Sleight of Hand", "dex"),
+    ("spk", "Speak Languages", ""), ("spl", "Spellcraft", "int"), ("spt", "Spot", "wis"),
+    ("sur", "Survival", "wis"), ("swm", "Swim", "str"), ("tmb", "Tumble", "dex"),
+    ("umd", "Use Magic Device", "cha"), ("uro", "Use Rope", "dex"),
+    ("aut", "Autohypnosis", "wis"), ("psi", "Psicraft", "int"),
+    ("upd", "Use Psionic Device", "cha"),
+)
+ABILITIES = ("str", "dex", "con", "int", "wis", "cha")
+
+
+def skill_name(label):
+    """The modifier name of a skill label: "Knowledge (Arcana)" -> knowledge_arcana."""
+    return re.sub(r"[ ()]+", "_", label.strip().casefold()).strip("_")
+
+
+SKILL_NAMES = {skill_name(label): label for _, label, _ in D35E_SKILLS}
+# PRC8 skills with no D35E key: skills.2da rows 29 and 31 (vendor/prc8/nwn/nwnprc/
+# trunk/2das/skills.2da, include/prc_misc_const.nss:227, 229).
+SKILL_NAMES.update(truespeak="Truespeak", martial_lore="Martial Lore")
+SKILL_ABILITY = {skill_name(label): ability for _, label, ability in D35E_SKILLS}
+D35E_SKILL_KEYS = {key: skill_name(label) for key, label, _ in D35E_SKILLS}
+
+
+def skill_of(label):
+    """The modifier name of a skill label, or None when the engine has no such skill."""
+    name = skill_name(label)
+    return name if name in SKILL_NAMES else None
+
+
 
 if sys.platform == "win32":          # cp1252 consoles choke on box glyphs
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")

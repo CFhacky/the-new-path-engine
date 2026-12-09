@@ -1,0 +1,271 @@
+{
+ "wfrp_creature|WFRP: Old World Armoury|Raptor": {
+  "attacks": [
+   {
+    "label": "Talons and Beak",
+    "sb": -2
+   }
+  ],
+  "gaps": [
+   "weapon quality fast"
+  ],
+  "sha256": "a308ffcd0c75852d5628f65e37c2180de43d87f7fa0ff4388e8c2a9470a63cda"
+ },
+ "wfrp_creature|WFRP: Old World Bestiary|Banshee": {
+  "gaps": [
+   "needs primitive: opposed Will Power attack (Ghostly Howl)"
+  ],
+  "sha256": "54909c3fc8f282da962e45cc47a1d53129670129a05cc7e5cd6341bd891aa367"
+ },
+ "wfrp_creature|WFRP: Old World Bestiary|Bull Centaur": {
+  "gaps": [
+   "needs primitive: armour on half the body"
+  ],
+  "sha256": "a36962f8842cd7a40cc046a82e972d6e038a63fc9483ad09d2e06db87e655750"
+ },
+ "wfrp_creature|WFRP: Old World Bestiary|Centigor": {
+  "gaps": [
+   "needs primitive: armour on half the body"
+  ],
+  "sha256": "eab2ccb4ed0d59470f15d817fe9527e2de9f1db48901ca4ae52b5ae6c1e2c24b"
+ },
+ "wfrp_creature|WFRP: Old World Bestiary|Clan Skryre Skirmisher": {
+  "attacks": [
+   {
+    "damage": 5,
+    "label": "Warplock Jezzail",
+    "range": 96
+   }
+  ],
+  "gaps": [
+   "weapon quality impact, unreliable"
+  ],
+  "sha256": "b7fe22c2b0aadd5e57abe1b8792c9e3ab8b7060bbe83fd241125b374c158559d"
+ },
+ "wfrp_creature|WFRP: Old World Bestiary|Common Troll": {
+  "gaps": [
+   "needs primitive: regeneration per round that fire stops"
+  ],
+  "sha256": "e717d76892d760bee5272eac9040dd3beae5cfc8f199b54ffc5deeea0786adae"
+ },
+ "wfrp_creature|WFRP: Old World Bestiary|Daemonettes Of Slaanesh": {
+  "gaps": [
+   "needs primitive: aura penalty to enemies"
+  ],
+  "sha256": "6a5d767f8bb0720c5cecb850e1df9512737be0ddca76fc8fefc1384937350574"
+ },
+ "wfrp_creature|WFRP: Old World Bestiary|Dire Wolf": {
+  "gaps": [
+   "needs primitive: charge-only weapon bonus"
+  ],
+  "sha256": "2ca1dd36d3415adf38e690393b3eb91099544d0547ac2f0c0116ee0c68b7e207"
+ },
+ "wfrp_creature|WFRP: Old World Bestiary|Dragon": {
+  "gaps": [
+   "needs primitive: Armour Piercing quality",
+   "needs source: cone template size (breath attack)"
+  ],
+  "impact": [
+   "natural"
+  ],
+  "sha256": "8e6c372b55bd522a8c3e42a5728362943aa2c7d2ea2448f182764024ce24c6cd"
+ },
+ "wfrp_creature|WFRP: Old World Bestiary|Dragon Ogre": {
+  "gaps": [
+   "needs primitive: bonus when struck by lightning (Storm Rage)"
+  ],
+  "resistance": {
+   "electricity": "immune"
+  },
+  "sha256": "dbcb701817276c86b5348095683103885c9daaf007c2d01749625a8e3e7af32c"
+ },
+ "wfrp_creature|WFRP: Old World Bestiary|Ghost": {
+  "gaps": [
+   "needs primitive: fear-only touch (no damage)"
+  ],
+  "sha256": "5f30504032307610684859b7aa0970fbaa5c32151444aeb1dbc535678f1c2a92"
+ },
+ "wfrp_creature|WFRP: Old World Bestiary|Ghoul": {
+  "poison": {
+   "test": -10,
+   "weapons": "all",
+   "wounds": 2
+  },
+  "sha256": "541095da92ea629c99ff99b739d3e058df754e0433fcf99486e6b0ad7d4a9a0d"
+ },
+ "wfrp_creature|WFRP: Old World Bestiary|Giant Spider": {
+  "ap": 2,
+  "gaps": [
+   "source: text truncated (Poisonous Bite)"
+  ],
+  "sha256": "272b488c3e4547c1157401f48d3fde31c0f8dc412f969d4b9a5d638d5d578a5d"
+ },
+ "wfrp_creature|WFRP: Old World Bestiary|Hydra": {
+  "attacks": [
+   {
+    "impact": true,
+    "label": "Natural Weapons",
+    "sb": 0
+   }
+  ],
+  "gaps": [
+   "needs source: cone template size (breath attack)"
+  ],
+  "sha256": "ae75734f5bc8894509161e0e3e67ed7cfea0f67d00fbae7d16e780cd84d7de56"
+ },
+ "wfrp_creature|WFRP: Old World Bestiary|River Troll": {
+  "gaps": [
+   "needs primitive: regeneration per round that fire stops",
+   "needs primitive: aura penalty to enemies"
+  ],
+  "sha256": "76ee2eafda3776147170b043bb9e3aa7c5ffe63d29916ad532a89ca231d5b202"
+ },
+ "wfrp_creature|WFRP: Old World Bestiary|Snake": {
+  "gaps": [
+   "source: text truncated (Poisoned Bite)"
+  ],
+  "sha256": "ffdbb4c2df01f294bd0f71461a1b6c653498f3c4af994e32544d9e656698808d"
+ },
+ "wfrp_creature|WFRP: Old World Bestiary|Spectre": {
+  "attacks": [
+   {
+    "damage": 4,
+    "ignores_armour": true,
+    "label": "Chilling Touch"
+   }
+  ],
+  "gaps": [
+   "needs primitive: dodge-only attack (cannot be parried)",
+   "source: text truncated (Chilling Touch rider)"
+  ],
+  "sha256": "cc8fcb8b2db0f464fe2f086999ff7eb98a88dc9d2f1cb7164002de68572bedf9"
+ },
+ "wfrp_creature|WFRP: Old World Bestiary|Stone Troll": {
+  "gaps": [
+   "needs primitive: regeneration per round that fire stops",
+   "needs primitive: bonus against spells"
+  ],
+  "sha256": "6330c01266aa5ef4de692cb5b7afe2d6aadf846efe93b9ac958f82210aa8cadd"
+ },
+ "wfrp_creature|WFRP: Old World Bestiary|Treemen": {
+  "ap": 3,
+  "gaps": [
+   "needs primitive: damage vulnerability (Flammable)"
+  ],
+  "impact": [
+   "natural"
+  ],
+  "sha256": "95b5b2cd43d5ca14dde6c34f6d896604e3ce231eee8fc3b0f599f067549a65ec"
+ },
+ "wfrp_creature|WFRP: Old World Bestiary|Unicorn": {
+  "gaps": [
+   "needs primitive: charge-only weapon bonus",
+   "magic weapon"
+  ],
+  "sha256": "883d0f2b59f3ef4265bd74dc628f3afd7a298a35a2af9c6b3aca68dad52028e5"
+ },
+ "wfrp_creature|WFRP: Old World Bestiary|Wild Boar": {
+  "gaps": [
+   "needs primitive: charge-only weapon bonus"
+  ],
+  "sha256": "15060967cacc6f2a1c23d26025ae5125e92ec448361a6ee136fca7b9b6a1d980"
+ },
+ "wfrp_creature|WFRP: Old World Bestiary|Wyvern": {
+  "gaps": [
+   "needs primitive: free tail attack at the end of the round"
+  ],
+  "sha256": "afa025993b5487023d12a38093373ef5e920fe4655517a090a55726f4699e72e"
+ },
+ "wfrp_creature|WFRP: Tome of Corruption|Amphisbaena": {
+  "gaps": [
+   "needs primitive: grapple bite",
+   "source: text truncated (Poisoned Bite)"
+  ],
+  "sha256": "38534b1f7150b87a52e9775b07c2d7083b2e536e6cf7b68a51a66e09bce5030b"
+ },
+ "wfrp_creature|WFRP: Tome of Corruption|Catalogue Daemon": {
+  "gaps": [
+   "needs primitive: attach and paralysis"
+  ],
+  "sha256": "6590e17536d5df65609d37e1e666e9e36da3fa9cb22637361ccf9e19a20529fc"
+ },
+ "wfrp_creature|WFRP: Tome of Corruption|Chaos Dragon": {
+  "gaps": [
+   "needs source: cone template size (breath attack)"
+  ],
+  "sha256": "a238d338a3753603534071c178e35b30baa8227cd5731a1e5eee284f1ca1e6f0"
+ },
+ "wfrp_creature|WFRP: Tome of Corruption|Daemonette": {
+  "gaps": [
+   "needs primitive: aura penalty to enemies"
+  ],
+  "sha256": "938af4bfbeb5a051c83ccca42568d0978f10b1763f56c35b557e46dd1828e280"
+ },
+ "wfrp_creature|WFRP: Tome of Corruption|Dragon Ogre": {
+  "gaps": [
+   "needs primitive: bonus when struck by lightning (Storm Rage)"
+  ],
+  "resistance": {
+   "electricity": "immune"
+  },
+  "sha256": "2307ddac0e1363df3c7ca7f8d461ef339555d62ed58b6823113b739d3bc3ba57"
+ },
+ "wfrp_creature|WFRP: Tome of Corruption|Dragon Ogre Shaggoth": {
+  "gaps": [
+   "needs primitive: bonus when struck by lightning (Storm Rage)"
+  ],
+  "impact": [
+   "all"
+  ],
+  "resistance": {
+   "electricity": "immune"
+  },
+  "sha256": "b09bea0320cbc0351fcd28403fef3bd818ff9e54b999bdec9df6ea2332e68855"
+ },
+ "wfrp_creature|WFRP: Tome of Corruption|Fen Worm": {
+  "gaps": [
+   "needs primitive: burrow movement",
+   "source: text truncated (Poisoned Bite)"
+  ],
+  "sha256": "c7e7528f74cf3799b544b3d44a86e75a6c013e383696bd1c6a256387f306c9da"
+ },
+ "wfrp_creature|WFRP: Tome of Corruption|Silken": {
+  "gaps": [
+   "needs primitive: damage that bypasses Toughness Bonus"
+  ],
+  "poison": {
+   "damage": 3,
+   "test": 0,
+   "weapons": "natural"
+  },
+  "sha256": "ae04ec30fae038a7f9f00d8ce84b3bb85b7ce48086757d6f897eb4cde60725b1"
+ },
+ "whfb_wargame|Armybook_8ed - Vampire Counts|Hellwraith": {
+  "gaps": [
+   "magical attacks"
+  ],
+  "melee_kind": "fire",
+  "melee_touch": true,
+  "sha256": "ff63ddde5aa9e1f151977502d90111f29d9751a085e582064005521c617ea10b"
+ },
+ "whfb_wargame|Armybook_8ed - Vampire Counts|Hexwraith": {
+  "gaps": [
+   "magical attacks"
+  ],
+  "melee_kind": "fire",
+  "melee_touch": true,
+  "sha256": "ff63ddde5aa9e1f151977502d90111f29d9751a085e582064005521c617ea10b"
+ },
+ "whfb_wargame|Armybook_8ed - Wood Elves|Unicorn": {
+  "gaps": [
+   "needs primitive: charge-only weapon bonus"
+  ],
+  "sha256": "77240e246b569164b8710aed0bf6987be9fdc01eaed826c2a0c9f8ed8ac4044f"
+ },
+ "whfb_wargame|Armybook_8ed - Wood Elves|Warhawk": {
+  "gaps": [
+   "needs primitive: charge-only Killing Blow"
+  ],
+  "sha256": "251a6e2d40d8dae28f75e4ab623a32d8b9ae047a5ba2d945c1a842b2d6679139"
+ }
+}

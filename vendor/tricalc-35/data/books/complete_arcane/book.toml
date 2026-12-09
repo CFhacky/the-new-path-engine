@@ -1,0 +1,20 @@
+format = "gladius.book"
+id = "complete_arcane"
+title = "Complete Arcane"
+zh_title = "完全奥术"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+errata = "2005-03-16"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/complete_arcane/_complete_arcane.pcc"
+includes = [
+  "classes_base.toml",
+  "classes_prestige.toml",
+  "invocations.toml",
+  "feats.toml",
+  "spells.toml",
+  "equipment.toml",
+  "monsters.toml",
+  "spell_list_extensions_merged.toml",
+]

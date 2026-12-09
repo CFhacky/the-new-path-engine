@@ -1,0 +1,590 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Complete Divine — Feats (Ch. 3, pp. 77–86) + 2004-09 Errata
+# ==============================================================================
+
+# --- Divine Feats (11) ---
+
+[[feats]]
+id = "Disciple of the Sun"
+name = "Disciple of the Sun"
+feat_types = ["Divine"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { any = [
+    { special_ability = { prefixes = ["Turn Undead", "Turn or Rebuke"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Cleric", min_level = 1 } },
+      { kind = "class", value = { class_id = "Paladin", min_level = 4 } },
+      { kind = "class", value = { class_id = "Sacred Exorcist", min_level = 1 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Spend 2 Turn Undead attempts instead of 1 to destroy undead outright whenever a normal turning check would have turned them."
+page = 80
+
+[[feats]]
+id = "Divine Metamagic"
+name = "Divine Metamagic"
+feat_types = ["Divine"]
+repeatable = true
+summary = "Free action: spend (1 + metamagic slot adjustment) Turn/Rebuke Undead attempts to apply one chosen Metamagic feat you already know to a divine spell without increasing its spell slot level (2004-09 Errata: divine spells only, requires knowing selected metamagic feat)."
+page = 80
+choice = { category = "FEAT", types = ["Metamagic"] }
+spell_rule = "divine_metamagic"
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+  { any = [{ special_ability = { prefixes = ["Turn Undead", "Rebuke Undead", "Turn or Rebuke"], min_count = 1 } }, { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 1 } }, { kind = "class", value = { class_id = "Paladin", min_level = 4 } }, { kind = "class", value = { class_id = "Sacred Exorcist", min_level = 1 } }, { kind = "class", value = { class_id = "Ur-Priest", min_level = 2 } }], min_count = 1 } }] },
+]
+
+[[feats]]
+id = "Divine Spell Power"
+name = "Divine Spell Power"
+feat_types = ["Divine"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Turn Undead", "Rebuke Undead", "Turn or Rebuke"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Cleric", min_level = 1 } },
+      { kind = "class", value = { class_id = "Paladin", min_level = 4 } },
+      { kind = "class", value = { class_id = "Sacred Exorcist", min_level = 1 } },
+      { kind = "class", value = { class_id = "Ur-Priest", min_level = 2 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Free action: spend 1 Turn/Rebuke Undead attempt and roll a turning check (with +3 bonus) to modify caster level on your next divine spell this round by -4 to +4 per the turning check table."
+page = 80
+
+[[feats]]
+id = "Domain Spontaneity"
+name = "Domain Spontaneity"
+feat_types = ["Divine"]
+repeatable = true
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Turn Undead", "Rebuke Undead", "Turn or Rebuke"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Cleric", min_level = 1 } },
+      { kind = "class", value = { class_id = "Paladin", min_level = 4 } },
+      { kind = "class", value = { class_id = "Sacred Exorcist", min_level = 1 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Choose one accessible domain: expend 1 Turn/Rebuke Undead attempt plus a prepared divine spell of equal or higher level to spontaneously cast a spell from that domain."
+page = 80
+
+[[feats]]
+id = "Elemental Healing"
+name = "Elemental Healing"
+feat_types = ["Divine"]
+summary = "Standard action: spend 1 elemental rebuke/command attempt (Air, Earth, Fire, or Water domain) to heal all living creatures of that elemental subtype within 60 ft. for 1d8 HP per 2 Cleric levels."
+page = 80
+
+[[feats]]
+id = "Elemental Smiting"
+name = "Elemental Smiting"
+feat_types = ["Divine"]
+summary = "Free action: spend 1 elemental turn/destroy attempt (Air, Earth, Fire, or Water domain) to gain +4 attack and +Cleric level damage on melee attacks against creatures of that opposed elemental subtype for 1 round."
+page = 81
+
+[[feats]]
+id = "Glorious Weapons"
+name = "Glorious Weapons"
+feat_types = ["Divine"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Turn Undead", "Rebuke Undead", "Turn or Rebuke"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Cleric", min_level = 1 } },
+      { kind = "class", value = { class_id = "Paladin", min_level = 4 } },
+      { kind = "class", value = { class_id = "Sacred Exorcist", min_level = 1 } },
+      { kind = "class", value = { class_id = "Ur-Priest", min_level = 2 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Standard action: spend 1 Turn/Rebuke Undead attempt so all allies' melee weapons within 60 ft. count as good-aligned (if turning) or evil-aligned (if rebuking) against DR until the end of your next turn."
+page = 82
+
+[[feats]]
+id = "Profane Boost"
+name = "Profane Boost"
+feat_types = ["Divine"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Rebuke Undead", "Turn or Rebuke"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Cleric", min_level = 1 } },
+      { kind = "class", value = { class_id = "Ur-Priest", min_level = 2 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Standard action: spend 1 Rebuke Undead attempt to create a 60-ft. aura for 1 round that automatically maximizes all Inflict spells cast within the area."
+page = 84
+
+[[feats]]
+id = "Sacred Boost"
+name = "Sacred Boost"
+feat_types = ["Divine"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Turn Undead", "Turn or Rebuke"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Cleric", min_level = 1 } },
+      { kind = "class", value = { class_id = "Paladin", min_level = 4 } },
+      { kind = "class", value = { class_id = "Sacred Exorcist", min_level = 1 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Standard action: spend 1 Turn Undead attempt to create a 60-ft. aura for 1 round that automatically maximizes all Cure spells cast on targets within the area."
+page = 84
+
+[[feats]]
+id = "Sacred Healing"
+name = "Sacred Healing"
+feat_types = ["Divine"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Heal", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Turn Undead", "Turn or Rebuke"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Cleric", min_level = 1 } },
+      { kind = "class", value = { class_id = "Paladin", min_level = 4 } },
+      { kind = "class", value = { class_id = "Sacred Exorcist", min_level = 1 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Full-round action: spend 1 Turn Undead attempt to grant all living creatures within a 60-ft. burst Fast Healing 3 for (1 + Cha bonus) rounds."
+page = 84
+
+# --- Wild Feats (12) ---
+
+[[feats]]
+id = "Boar's Ferocity"
+name = "Boar's Ferocity"
+feat_types = ["Wild"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Wild Shape", "Undead Wild Shape"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Druid", min_level = 5 } },
+      { kind = "class", value = { class_id = "Blighter", min_level = 3 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Free action: spend 1 Wild Shape use when reduced to -1 to -9 HP to act normally while disabled/dying (losing 1 HP/round unless stabilized)."
+page = 79
+
+[[feats]]
+id = "Cheetah's Speed"
+name = "Cheetah's Speed"
+feat_types = ["Wild"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Wild Shape", "Undead Wild Shape"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Druid", min_level = 5 } },
+      { kind = "class", value = { class_id = "Blighter", min_level = 3 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Free action: spend 1 Wild Shape use to set base land speed to 50 ft. for 1 hour, and 1/hour sprint up to 10x speed on a charge."
+page = 79
+
+[[feats]]
+id = "Eagle's Wings"
+name = "Eagle's Wings"
+feat_types = ["Wild"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Wild Shape", "Undead Wild Shape"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Druid", min_level = 5 } },
+      { kind = "class", value = { class_id = "Blighter", min_level = 3 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Standard action: spend 1 Wild Shape use to grow feathered wings granting 60-ft. fly speed (average maneuverability) for 1 hour."
+page = 80
+
+[[feats]]
+id = "Elephant's Hide"
+name = "Elephant's Hide"
+feat_types = ["Wild"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Wild Shape (Large)"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Druid", min_level = 8 } },
+      { kind = "class", value = { class_id = "Blighter", min_level = 4 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Standard action: spend 1 Wild Shape use to gain a +7 natural armor bonus (does not stack with existing natural armor) for 10 minutes."
+page = 81
+
+[[feats]]
+id = "Extra Wild Shape"
+name = "Extra Wild Shape"
+feat_types = ["Wild"]
+repeatable = true
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Wild Shape", "Undead Wild Shape"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Druid", min_level = 5 } },
+      { kind = "class", value = { class_id = "Blighter", min_level = 3 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Gain +2 daily uses of Wild Shape (and +1 daily use of Elemental Wild Shape if possessed; stacks when taken multiple times)."
+page = 81
+
+[[feats]]
+id = "Fast Wild Shape"
+name = "Fast Wild Shape"
+feat_types = ["Wild"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { any = [
+    { special_ability = { prefixes = ["Wild Shape", "Undead Wild Shape"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Druid", min_level = 5 } },
+      { kind = "class", value = { class_id = "Blighter", min_level = 3 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Activate Wild Shape as a move action rather than a standard action."
+page = 81
+
+[[feats]]
+id = "Grizzly's Claws"
+name = "Grizzly's Claws"
+feat_types = ["Wild"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Wild Shape", "Undead Wild Shape"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Druid", min_level = 5 } },
+      { kind = "class", value = { class_id = "Blighter", min_level = 3 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Standard action: spend 1 Wild Shape use to grow two primary claw natural attacks dealing 1d6 + Str piercing/slashing damage (Medium) for 1 hour."
+page = 82
+
+[[feats]]
+id = "Lion's Pounce"
+name = "Lion's Pounce"
+feat_types = ["Wild"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Wild Shape", "Undead Wild Shape"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Druid", min_level = 5 } },
+      { kind = "class", value = { class_id = "Blighter", min_level = 3 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Free action on a charge: spend 1 Wild Shape use to make a full attack at the end of the charge."
+page = 82
+
+[[feats]]
+id = "Oaken Resilience"
+name = "Oaken Resilience"
+feat_types = ["Wild"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Wild Shape (plant)"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Druid", min_level = 12 } }], min_count = 1 } },
+  ] },
+]
+summary = "Standard action: spend 1 Wild Shape use to gain plant-like immunity to poison, sleep, paralysis, polymorph, stunning, and critical hits/sneak attacks for 10 minutes."
+page = 82
+
+[[feats]]
+id = "Serpent's Venom"
+name = "Serpent's Venom"
+feat_types = ["Wild"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Wild Shape", "Undead Wild Shape"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Druid", min_level = 5 } },
+      { kind = "class", value = { class_id = "Blighter", min_level = 3 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Standard action: spend 1 Wild Shape use to gain a secondary venomous bite (1d4 + 1/2 Str, Injury Fortitude DC 10 + 1/2 HD + Con mod, 1d6 Con initial/secondary) for 1 minute."
+page = 84
+
+[[feats]]
+id = "Swim Like a Fish"
+name = "Swim Like a Fish"
+feat_types = ["Wild"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Wild Shape", "Undead Wild Shape"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Druid", min_level = 5 } },
+      { kind = "class", value = { class_id = "Blighter", min_level = 3 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Standard action: spend 1 Wild Shape use to grow gills (water breathing), gain 40-ft. swim speed, and +8 racial bonus on Swim checks for 1 hour."
+page = 85
+
+[[feats]]
+id = "Wolverine's Rage"
+name = "Wolverine's Rage"
+feat_types = ["Wild"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Wild Shape", "Undead Wild Shape"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Druid", min_level = 5 } },
+      { kind = "class", value = { class_id = "Blighter", min_level = 3 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Free action after taking damage in combat: spend 1 Wild Shape use to enter a rage (+2 Str, +2 Con, -2 AC) for 5 rounds."
+page = 86
+
+# --- Metamagic & Item Creation Feats (6) ---
+
+[[feats]]
+id = "Consecrate Spell"
+name = "Consecrate Spell"
+feat_types = ["Metamagic"]
+summary = "Add the Good descriptor to a spell and convert half of its damage into divine power not subject to energy resistance or immunity (+1 spell slot level)."
+page = 79
+metamagic_cost = { slot_increase = 1, casting_only = false }
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "ConsecrateSpellGoodDescriptorActive", expression = "1" }, source = { source = "boed_w12", rule_id = "35e:boed_w12:feat:consecrate_spell:consecratespellgooddescriptoractive", reason = "Book of Exalted Deeds p. 42" } },
+]
+
+[[feats]]
+id = "Corrupt Spell"
+name = "Corrupt Spell"
+feat_types = ["Metamagic"]
+metamagic_cost = { slot_increase = 1, casting_only = false }
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+]
+summary = "Add the Evil descriptor to a spell and convert half of its damage into unholy divine power not subject to energy resistance or immunity (+1 spell slot level)."
+page = 79
+
+[[feats]]
+id = "Rapid Spell"
+name = "Rapid Spell"
+feat_types = ["Metamagic"]
+metamagic_cost = { slot_increase = 1, casting_only = true }
+summary = "Reduce casting time of a spell with casting time > 1 standard action: >1 minute becomes 1 minute, >1 full round becomes 1 full round, and 1 full round becomes 1 standard action (+1 spell slot level)."
+page = 84
+
+[[feats]]
+id = "Reach Spell"
+name = "Reach Spell"
+feat_types = ["Metamagic"]
+summary = "Cast a Touch-range spell as a 30-ft. ranged touch ray (+2 spell slot levels)."
+page = 84
+metamagic_cost = { slot_increase = 2, casting_only = false }
+
+[[feats]]
+id = "Sanctify Relic"
+name = "Sanctify Relic"
+feat_types = ["ItemCreation"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "ItemCreation" }], excluded = [], min_count = 1 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 7 } }], min_count = 1 } },
+]
+summary = "Create divine magic items tied to your patron deity (relics) at reduced gp/XP cost by embedding a divine connection requiring True Believer or a sacrificed spell slot to wield (CL 7th+)."
+page = 84
+
+[[feats]]
+id = "Transdimensional Spell"
+name = "Transdimensional Spell"
+feat_types = ["Metamagic"]
+metamagic_cost = { slot_increase = 1, casting_only = false }
+summary = "Spell affects incorporeal, ethereal, coexistent shadow, and extradimensional-space targets within its area at full strength with zero incorporeal miss chance (+1 spell slot level)."
+page = 85
+
+# --- General Feats (14) ---
+
+[[feats]]
+id = "Arcane Disciple"
+name = "Arcane Disciple"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 4 }, { name = "Spellcraft", is_type = false, min_ranks = 4 }], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+]
+summary = "Choose one domain of your patron deity: add its 1st–9th level spells to one arcane class spell list (requires Wisdom >= 10 + spell level and Wis-based save DCs; max 1 cast/day per spell level)."
+page = 79
+
+[[feats]]
+id = "Augment Healing"
+name = "Augment Healing"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Heal", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+summary = "Add +2 HP healed per spell level to every Conjuration (Healing) spell you cast."
+page = 79
+
+[[feats]]
+id = "Domain Focus"
+name = "Domain Focus"
+feat_types = ["General"]
+repeatable = true
+summary = "Choose one accessible Cleric domain: cast all spells from that domain at +1 caster level."
+page = 80
+
+[[feats]]
+id = "Empower Turning"
+name = "Empower Turning"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Turn Undead", "Rebuke Undead", "Turn or Rebuke"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Cleric", min_level = 1 } },
+      { kind = "class", value = { class_id = "Paladin", min_level = 4 } },
+      { kind = "class", value = { class_id = "Sacred Exorcist", min_level = 1 } },
+      { kind = "class", value = { class_id = "Ur-Priest", min_level = 2 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Take a -2 penalty on your turning check to multiply your rolled turning damage (2d6 + Cleric level + Cha mod) by 1.5."
+page = 81
+
+[[feats]]
+id = "Improved Smiting"
+name = "Improved Smiting"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CHA", min = 13 } },
+  { any = [
+    { special_ability = { prefixes = ["Smite"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Paladin", min_level = 1 } },
+      { kind = "class", value = { class_id = "Holy Liberator", min_level = 1 } },
+      { kind = "class", value = { class_id = "Pious Templar", min_level = 2 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Smite attacks overcome alignment-based DR matching your chosen alignment component and deal +1d6 bonus damage to foes of the opposed alignment."
+page = 82
+
+[[feats]]
+id = "Practiced Spellcaster"
+name = "Practiced Spellcaster"
+feat_types = ["General"]
+repeatable = true
+summary = "Choose one spellcasting class you possess: increase its caster level by +4, up to a maximum equal to your total Hit Dice (does not grant extra spell slots or spells known)."
+page = 82
+requirements = [
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+
+[[feats]]
+id = "Quicken Turning"
+name = "Quicken Turning"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Turn Undead", "Rebuke Undead", "Turn or Rebuke"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Cleric", min_level = 1 } },
+      { kind = "class", value = { class_id = "Paladin", min_level = 4 } },
+      { kind = "class", value = { class_id = "Sacred Exorcist", min_level = 1 } },
+      { kind = "class", value = { class_id = "Ur-Priest", min_level = 2 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Turn or rebuke undead as a free action once per round instead of a standard action."
+page = 84
+
+[[feats]]
+id = "Spell Focus (Chaos)"
+name = "Spell Focus (Chaos)"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["CG", "CN", "CE"] } },
+]
+summary = "+1 bonus to saving throw DCs for all spells you cast that carry the Chaotic descriptor."
+page = 84
+
+[[feats]]
+id = "Spell Focus (Evil)"
+name = "Spell Focus (Evil)"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+]
+summary = "+1 bonus to saving throw DCs for all spells you cast that carry the Evil descriptor."
+page = 84
+
+[[feats]]
+id = "Spell Focus (Good)"
+name = "Spell Focus (Good)"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+]
+summary = "+1 bonus to saving throw DCs for all spells you cast that carry the Good descriptor."
+page = 84
+
+[[feats]]
+id = "Spell Focus (Law)"
+name = "Spell Focus (Law)"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+]
+summary = "+1 bonus to saving throw DCs for all spells you cast that carry the Lawful descriptor."
+page = 84
+
+[[feats]]
+id = "Spontaneous Healer"
+name = "Spontaneous Healer"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG", "LN", "TN", "CN"] } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+summary = "Up to Wis modifier times per day, spontaneously convert a prepared spell into a Cure spell of equal or lower level that appears on your class spell list (2004-09 Errata)."
+page = 84
+
+[[feats]]
+id = "Spontaneous Summoner"
+name = "Spontaneous Summoner"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["NG", "LN", "TN", "CN", "NE"] } },
+  { stat = { stat = "WIS", min = 13 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Nature)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+summary = "Up to Wis modifier times per day, spontaneously convert a prepared spell into a Summon Nature's Ally spell of equal or lower level on your class spell list (2004-09 Errata)."
+page = 85
+
+[[feats]]
+id = "Spontaneous Wounder"
+name = "Spontaneous Wounder"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+  { stat = { stat = "WIS", min = 13 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+summary = "Up to Wis modifier times per day, spontaneously convert a prepared spell into an Inflict spell of equal or lower level on your class spell list (2004-09 Errata)."
+page = 85
+
+[[feats]]
+id = "True Believer"
+name = "True Believer"
+feat_types = ["General"]
+summary = "Alignment within one step of chosen patron deity: 1/day add a +2 insight bonus on one saving throw, and unlock relic powers of your deity's relics without sacrificing spell slots."
+page = 86

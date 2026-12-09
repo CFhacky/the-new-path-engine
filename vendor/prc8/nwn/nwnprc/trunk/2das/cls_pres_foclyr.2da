@@ -1,0 +1,22 @@
+2DA V2.0
+
+   LABEL           ReqType ReqParam1        ReqParam2 
+0  Druid           CLASSOR 3                ****      
+1  ScriptVar       VAR     PRC_ArcSpell1    0         
+2  ScriptVar       VAR     PRC_AllowFocLyr  0         
+3  ScriptVar       VAR     PRC_PrereqFocLyr 0         
+4  ScriptVar       VAR     PRC_DivSpell1    0         
+5  Persuade        SKILL   12               7         
+6  Lore            SKILL   7                7         
+7  Perform         SKILL   11               13        
+8  PickPocket      SKILL   13               7         
+9  Spellcraft      SKILL   16               7         
+10 OllamLore       FEATOR  3513             ****      
+11 BardicKnowledge FEATOR  197              ****      
+12 Evasion         FEAT    206              ****      
+13 ScriptVar       VAR     PRC_ExAlignLG    0         
+14 ScriptVar       VAR     PRC_ExAlignCG    0         
+15 ScriptVar       VAR     PRC_ExAlignLN    0         
+16 ScriptVar       VAR     PRC_ExAlignLE    0         
+17 ScriptVar       VAR     PRC_ExAlignCG    0         
+18 ScriptVar       VAR     PRC_ExAlignCE    0         

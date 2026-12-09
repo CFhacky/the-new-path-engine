@@ -1,0 +1,1044 @@
+{
+	"file_type": "template",
+	"version": 5,
+	"id": "BZjTXMcAJkElhYdfV",
+	"equipment": [
+		{
+			"id": "EIYSzxA5IM0P_Z4DJ",
+			"description": "Standard Issue - Penetration Service",
+			"reference": "IW27",
+			"quantity": 1,
+			"children": [
+				{
+					"id": "ehOpLMn786F1lqkm5",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Ultra Tech/Ultra Tech Equipment.eqp",
+						"id": "e1BdJFA9n6N4r_3OG"
+					},
+					"description": "3/16\" Rope",
+					"reference": "UT81",
+					"local_notes": "Per yard. Supports 2,000lbs.",
+					"tech_level": "10",
+					"tags": [
+						"Tools and Construction Materials"
+					],
+					"base_value": "0.5",
+					"base_weight": "0.025 lb",
+					"quantity": 20,
+					"calc": {
+						"value": 0.5,
+						"extended_value": 10,
+						"weight": "0.025 lb",
+						"extended_weight": "0.5 lb"
+					}
+				},
+				{
+					"id": "E0gK6w2sYTfy2R8VJ",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Basic Set/Basic Set Equipment.eqp",
+						"id": "EIdDwHtUiZl0XPKHb"
+					},
+					"description": "Wineskin",
+					"reference": "B288",
+					"tech_level": "0",
+					"tags": [
+						"Camping and Survival Gear"
+					],
+					"base_value": "10",
+					"base_weight": "0.25 lb",
+					"prereqs": {
+						"type": "prereq_list",
+						"all": true,
+						"prereqs": [
+							{
+								"type": "contained_weight_prereq",
+								"has": true,
+								"qualifier": {
+									"compare": "at_most",
+									"qualifier": "8 lb"
+								}
+							}
+						]
+					},
+					"quantity": 1,
+					"children": [
+						{
+							"id": "ev57TuYWTcpUBZEFW",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "High Tech/High Tech Equipment.eqp",
+								"id": "e_ExHzlrc5G7GR14y"
+							},
+							"description": "Water Filter",
+							"reference": "HT59",
+							"tech_level": "8",
+							"tags": [
+								"General Equipment"
+							],
+							"base_value": "100",
+							"base_weight": "1 lb",
+							"quantity": 1,
+							"calc": {
+								"value": 100,
+								"extended_value": 100,
+								"weight": "1 lb",
+								"extended_weight": "1 lb"
+							}
+						}
+					],
+					"calc": {
+						"value": 10,
+						"extended_value": 110,
+						"weight": "0.25 lb",
+						"extended_weight": "1.25 lb"
+					}
+				},
+				{
+					"id": "EVa72Azz0yx3Z59Wm",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Infinite Worlds/Infinite Worlds Equipment.eqp",
+						"id": "ElRCVBTypsMzjU8op"
+					},
+					"description": "10mm ISP 15-round magazine",
+					"reference": "IW200",
+					"local_notes": "Requires 10mm Infinity Caseless ammunition",
+					"tech_level": "9",
+					"legality_class": "3",
+					"tags": [
+						"Ammunition",
+						"Missile Weapon"
+					],
+					"base_value": "1",
+					"base_weight": "0.455",
+					"quantity": 1,
+					"children": [
+						{
+							"id": "e3efAKHZpZoyevARL",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Infinite Worlds/Infinite Worlds Equipment.eqp",
+								"id": "eFnqnh5e2fMngNluJ"
+							},
+							"description": "10mm Infinity Caseless",
+							"reference": "IW200",
+							"tech_level": "9",
+							"legality_class": "4",
+							"tags": [
+								"Ammunition",
+								"Warheads"
+							],
+							"base_value": "3",
+							"base_weight": "0.017",
+							"quantity": 15,
+							"calc": {
+								"value": 3,
+								"extended_value": 45,
+								"weight": "0.017 lb",
+								"extended_weight": "0.255 lb"
+							}
+						}
+					],
+					"calc": {
+						"value": 1,
+						"extended_value": 46,
+						"weight": "0.455 lb",
+						"extended_weight": "0.71 lb"
+					}
+				},
+				{
+					"id": "e6yIkitwsl_SL2VdK",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Infinite Worlds/Infinite Worlds Equipment.eqp",
+						"id": "e4bU8BRo6a0MX7LMD"
+					},
+					"description": "Assault Boots",
+					"reference": "IW26",
+					"tech_level": "9",
+					"legality_class": "4",
+					"tags": [
+						"Footwear"
+					],
+					"base_value": "53",
+					"base_weight": "0.89 lb",
+					"features": [
+						{
+							"type": "dr_bonus",
+							"locations": [
+								"torso"
+							],
+							"amount": 6
+						},
+						{
+							"type": "dr_bonus",
+							"locations": [
+								"foot"
+							],
+							"specialization": "sole",
+							"amount": 6
+						}
+					],
+					"quantity": 1,
+					"calc": {
+						"value": 53,
+						"extended_value": 53,
+						"weight": "0.89 lb",
+						"extended_weight": "0.89 lb"
+					}
+				},
+				{
+					"id": "Eq7N8rULMk0rfBhum",
+					"description": "At Least 1",
+					"local_notes": "Specific quantity not defined",
+					"quantity": 1,
+					"children": [
+						{
+							"id": "e3Rktuae8A3HHY34x",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Infinite Worlds/Infinite Worlds Equipment.eqp",
+								"id": "emdPCmXyYWMomSg2I"
+							},
+							"description": "Nanobug",
+							"reference": "IW26",
+							"tech_level": "9",
+							"legality_class": "4",
+							"tags": [
+								"Spy Gear"
+							],
+							"base_value": "100",
+							"quantity": 1,
+							"calc": {
+								"value": 100,
+								"extended_value": 100,
+								"weight": "0 lb",
+								"extended_weight": "0 lb"
+							}
+						},
+						{
+							"id": "eykWid-53K6u3PEdA",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Infinite Worlds/Infinite Worlds Equipment.eqp",
+								"id": "edhwzqIcGYh_Iur_-"
+							},
+							"description": "Silver Ingot",
+							"reference": "IW27",
+							"local_notes": "1 oz.",
+							"tech_level": "0",
+							"legality_class": "4",
+							"tags": [
+								"Tools and Supplies"
+							],
+							"base_value": "62.5",
+							"base_weight": "0.0625 lb",
+							"quantity": 1,
+							"calc": {
+								"value": 62.5,
+								"extended_value": 62.5,
+								"weight": "0.0625 lb",
+								"extended_weight": "0.0625 lb"
+							}
+						}
+					],
+					"calc": {
+						"value": 0,
+						"extended_value": 162.5,
+						"weight": "0 lb",
+						"extended_weight": "0.0625 lb"
+					}
+				},
+				{
+					"id": "E9lX8TPf2Giz1oJj7",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Basic Set/Basic Set Equipment.eqp",
+						"id": "ESjtIfyzScVP49ity"
+					},
+					"description": "Backpack, Small",
+					"reference": "B288",
+					"tech_level": "1",
+					"tags": [
+						"Camping and Survival Gear"
+					],
+					"base_value": "60",
+					"base_weight": "3 lb",
+					"prereqs": {
+						"type": "prereq_list",
+						"all": true,
+						"prereqs": [
+							{
+								"type": "contained_weight_prereq",
+								"has": true,
+								"qualifier": {
+									"compare": "at_most",
+									"qualifier": "40 lb"
+								}
+							}
+						]
+					},
+					"quantity": 1,
+					"calc": {
+						"value": 60,
+						"extended_value": 60,
+						"weight": "3 lb",
+						"extended_weight": "3 lb"
+					}
+				},
+				{
+					"id": "e2WLY2wcsbhRU_-7j",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Basic Set/Basic Set Equipment.eqp",
+						"id": "egzGQdbexQ0la75Y7"
+					},
+					"description": "Cloth Cap",
+					"reference": "B284",
+					"local_notes": "Flexible, concealable",
+					"tech_level": "1",
+					"tags": [
+						"Headgear"
+					],
+					"base_value": "5",
+					"features": [
+						{
+							"type": "dr_bonus",
+							"locations": [
+								"skull"
+							],
+							"amount": 1
+						}
+					],
+					"quantity": 1,
+					"calc": {
+						"value": 5,
+						"extended_value": 5,
+						"weight": "0 lb",
+						"extended_weight": "0 lb"
+					}
+				},
+				{
+					"id": "ej0DG8ZBBCoqF5vEx",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Basic Set/Basic Set Equipment.eqp",
+						"id": "eM1vHDqStKF8XT9Zk"
+					},
+					"description": "Compass",
+					"reference": "B288",
+					"tech_level": "6",
+					"tags": [
+						"Camping and Survival Gear"
+					],
+					"base_value": "50",
+					"base_weight": "0.144 lb",
+					"features": [
+						{
+							"type": "skill_bonus",
+							"selection_type": "skills_with_name",
+							"name": {
+								"compare": "starts_with",
+								"qualifier": "navigation"
+							},
+							"amount": 1
+						}
+					],
+					"quantity": 1,
+					"calc": {
+						"value": 50,
+						"extended_value": 50,
+						"weight": "0.144 lb",
+						"extended_weight": "0.144 lb"
+					}
+				},
+				{
+					"id": "epGlHlPWrlqvbHh4O",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Ultra Tech/Ultra Tech Equipment.eqp",
+						"id": "eO_Q_gcvxwqzseXJe"
+					},
+					"description": "Electro-Optical Binoculars (\"Televiewers\")",
+					"reference": "UT60",
+					"local_notes": "Night Vision 9. 64x magnification. 2B/100hr.",
+					"tech_level": "9",
+					"tags": [
+						"Sensors and Scientific Equipment"
+					],
+					"base_value": "500",
+					"base_weight": "0.6 lb",
+					"features": [
+						{
+							"type": "dr_bonus",
+							"locations": [
+								"eye"
+							],
+							"amount": 2
+						}
+					],
+					"quantity": 1,
+					"calc": {
+						"value": 500,
+						"extended_value": 500,
+						"weight": "0.6 lb",
+						"extended_weight": "0.6 lb"
+					}
+				},
+				{
+					"id": "eZeFTS-01tz99x3J8",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Infinite Worlds/Infinite Worlds Equipment.eqp",
+						"id": "eqGVvLW6MAEy6tXUd"
+					},
+					"description": "Eraser",
+					"reference": "IW25",
+					"local_notes": "Ampoule for Pneumospray Hypo",
+					"tech_level": "9",
+					"legality_class": "2",
+					"tags": [
+						"Medical"
+					],
+					"quantity": 30,
+					"calc": {
+						"value": 0,
+						"extended_value": 0,
+						"weight": "0 lb",
+						"extended_weight": "0 lb"
+					}
+				},
+				{
+					"id": "e2PhiWZwfzDkSnIYb",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Ultra Tech/Ultra Tech Equipment.eqp",
+						"id": "eFggKMtx9D-27k-tV"
+					},
+					"description": "First Aid Kit",
+					"reference": "UT198",
+					"tech_level": "9",
+					"tags": [
+						"Medical"
+					],
+					"base_value": "50",
+					"base_weight": "2 lb",
+					"features": [
+						{
+							"type": "skill_bonus",
+							"selection_type": "skills_with_name",
+							"name": {
+								"compare": "is",
+								"qualifier": "First Aid"
+							},
+							"amount": 1
+						}
+					],
+					"modifiers": [
+						{
+							"id": "fvtJdBNBRiTxNWMrs",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Ultra Tech/Ultra Tech Equipment Modifiers.eqm",
+								"id": "fxnngBk5DdHLOLEKj"
+							},
+							"name": "Disguised",
+							"reference": "UT15",
+							"local_notes": "Mass Produced",
+							"cost_type": "to_base_cost",
+							"cost": "+1 CF"
+						}
+					],
+					"quantity": 1,
+					"calc": {
+						"value": 100,
+						"extended_value": 100,
+						"weight": "2 lb",
+						"extended_weight": "2 lb"
+					}
+				},
+				{
+					"id": "eujFzpKD-KV_5rD2X",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Infinite Worlds/Infinite Worlds Equipment.eqp",
+						"id": "ed-Y41Nyyn6tpocr_"
+					},
+					"description": "Hideout Radio",
+					"reference": "IW24",
+					"tech_level": "8",
+					"legality_class": "4",
+					"tags": [
+						"Communications and Information Gear"
+					],
+					"base_value": "50",
+					"quantity": 1,
+					"calc": {
+						"value": 50,
+						"extended_value": 50,
+						"weight": "0 lb",
+						"extended_weight": "0 lb"
+					}
+				},
+				{
+					"id": "E5xFdyFyhXbpFuQLc",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Infinite Worlds/Infinite Worlds Equipment.eqp",
+						"id": "EkfHc8ADBaQzRs6C2"
+					},
+					"description": "ISP, 10mm",
+					"reference": "IW200",
+					"local_notes": "C/39 shots.",
+					"tech_level": "9",
+					"legality_class": "3",
+					"tags": [
+						"Missile Weapon"
+					],
+					"base_value": "1200",
+					"base_weight": "3.4 lb",
+					"weapons": [
+						{
+							"id": "W-Ubzs_kazqzLLQAQ",
+							"sv": 1,
+							"damage": {
+								"type": "pi+",
+								"base": "4d+1"
+							},
+							"usage": "Shoot",
+							"accuracy": "3",
+							"range": "280/3,200",
+							"rate_of_fire": "10",
+							"shots": "15+1(3)",
+							"bulk": "-2",
+							"recoil": "3",
+							"defaults": [
+								{
+									"type": "dx",
+									"modifier": -4
+								},
+								{
+									"type": "skill",
+									"name": {
+										"compare": "is",
+										"qualifier": "Guns"
+									},
+									"specialization": {
+										"compare": "is",
+										"qualifier": "Pistol"
+									}
+								},
+								{
+									"type": "skill",
+									"name": {
+										"compare": "is",
+										"qualifier": "Guns"
+									},
+									"specialization": {
+										"compare": "is",
+										"qualifier": "Rifle"
+									},
+									"modifier": -2
+								},
+								{
+									"type": "skill",
+									"name": {
+										"compare": "is",
+										"qualifier": "Guns"
+									},
+									"specialization": {
+										"compare": "is",
+										"qualifier": "Shotgun"
+									},
+									"modifier": -2
+								},
+								{
+									"type": "skill",
+									"name": {
+										"compare": "is",
+										"qualifier": "Guns"
+									},
+									"specialization": {
+										"compare": "is",
+										"qualifier": "Light Machine Gun"
+									},
+									"modifier": -2
+								},
+								{
+									"type": "skill",
+									"name": {
+										"compare": "is",
+										"qualifier": "Guns"
+									},
+									"specialization": {
+										"compare": "is",
+										"qualifier": "Submachine Gun"
+									},
+									"modifier": -2
+								},
+								{
+									"type": "skill",
+									"name": {
+										"compare": "is",
+										"qualifier": "Guns"
+									},
+									"specialization": {
+										"compare": "is",
+										"qualifier": "Musket"
+									},
+									"modifier": -2
+								},
+								{
+									"type": "skill",
+									"name": {
+										"compare": "is",
+										"qualifier": "Guns"
+									},
+									"specialization": {
+										"compare": "is",
+										"qualifier": "Grenade Launcher"
+									},
+									"modifier": -4
+								},
+								{
+									"type": "skill",
+									"name": {
+										"compare": "is",
+										"qualifier": "Guns"
+									},
+									"specialization": {
+										"compare": "is",
+										"qualifier": "Gyroc"
+									},
+									"modifier": -4
+								},
+								{
+									"type": "skill",
+									"name": {
+										"compare": "is",
+										"qualifier": "Guns"
+									},
+									"specialization": {
+										"compare": "is",
+										"qualifier": "Light Anti-Armor Weapon"
+									},
+									"modifier": -4
+								},
+								{
+									"type": "skill",
+									"name": {
+										"compare": "is",
+										"qualifier": "Gun!"
+									}
+								}
+							],
+							"calc": {
+								"damage": "4d+1 pi+"
+							}
+						}
+					],
+					"modifiers": [
+						{
+							"id": "fY6Jo21P-zh5e3Mgq",
+							"name": "Using unloaded stats",
+							"cost": "-46",
+							"weight": "-0.71 lb",
+							"disabled": true
+						},
+						{
+							"id": "fq0pi_aF3MwFQ1h7c",
+							"name": "Using unloaded cell stats",
+							"weight": "-0.1 lb",
+							"disabled": true
+						}
+					],
+					"quantity": 1,
+					"calc": {
+						"value": 1200,
+						"extended_value": 1200,
+						"weight": "3.4 lb",
+						"extended_weight": "3.4 lb"
+					}
+				},
+				{
+					"id": "esz6sEX4C1S0vChdw",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Basic Set/Basic Set Equipment.eqp",
+						"id": "eKdXqQy_umMQo5WKN"
+					},
+					"description": "Light Cloak",
+					"reference": "B287",
+					"local_notes": "DR 1, HP 3",
+					"tech_level": "1",
+					"tags": [
+						"Clothing"
+					],
+					"base_value": "20",
+					"base_weight": "2 lb",
+					"weapons": [
+						{
+							"id": "wh8YsFKliwnzdInrx",
+							"sv": 1,
+							"damage": {
+								"type": "See B404"
+							},
+							"usage": "Entangle",
+							"reach": "C,1",
+							"block": "0",
+							"defaults": [
+								{
+									"type": "skill",
+									"name": {
+										"compare": "is",
+										"qualifier": "Cloak"
+									}
+								},
+								{
+									"type": "skill",
+									"name": {
+										"compare": "is",
+										"qualifier": "Shield"
+									},
+									"modifier": -4
+								},
+								{
+									"type": "skill",
+									"name": {
+										"compare": "is",
+										"qualifier": "Net"
+									},
+									"modifier": -4
+								},
+								{
+									"type": "dx",
+									"modifier": -5
+								}
+							],
+							"calc": {
+								"damage": "See B404"
+							}
+						},
+						{
+							"id": "WtDuqE3w1hEAcH_UZ",
+							"sv": 1,
+							"damage": {
+								"type": "See B411"
+							},
+							"strength": "5",
+							"usage": "Thrown",
+							"accuracy": "1",
+							"range": "2",
+							"rate_of_fire": "1",
+							"shots": "T",
+							"bulk": "-4",
+							"defaults": [
+								{
+									"type": "dx",
+									"modifier": -5
+								},
+								{
+									"type": "skill",
+									"name": {
+										"compare": "is",
+										"qualifier": "Cloak"
+									}
+								},
+								{
+									"type": "skill",
+									"name": {
+										"compare": "is",
+										"qualifier": "Net"
+									},
+									"modifier": -4
+								},
+								{
+									"type": "skill",
+									"name": {
+										"compare": "is",
+										"qualifier": "Shield"
+									},
+									"modifier": -4
+								}
+							],
+							"calc": {
+								"damage": "See B411"
+							}
+						}
+					],
+					"features": [
+						{
+							"type": "conditional_modifier",
+							"situation": "to Dodge, Parry & Block against attacks from the front or shield side",
+							"amount": 1
+						}
+					],
+					"quantity": 1,
+					"calc": {
+						"value": 20,
+						"extended_value": 20,
+						"weight": "2 lb",
+						"extended_weight": "2 lb"
+					}
+				},
+				{
+					"id": "eThpcDthzxlxG72zV",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Basic Set/Basic Set Equipment.eqp",
+						"id": "ePzy2xQpq8lmOn7Hs"
+					},
+					"description": "Matches, Waterproof",
+					"reference": "B288",
+					"local_notes": "Box of 50",
+					"tech_level": "6",
+					"tags": [
+						"Camping and Survival Gear"
+					],
+					"base_value": "1.5",
+					"base_weight": "0.051 lb",
+					"quantity": 1,
+					"calc": {
+						"value": 1.5,
+						"extended_value": 1.5,
+						"weight": "0.051 lb",
+						"extended_weight": "0.051 lb"
+					}
+				},
+				{
+					"id": "ePPGu-_IN_3R1Ix_I",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Ultra Tech/Ultra Tech Equipment.eqp",
+						"id": "ehxXxX5sSmcf8tx1P"
+					},
+					"description": "Mini Flashlight",
+					"reference": "UT74",
+					"local_notes": "15-yard beam. B/24hr.",
+					"tech_level": "9",
+					"tags": [
+						"Housing and Food"
+					],
+					"base_value": "10",
+					"base_weight": "0.25 lb",
+					"quantity": 1,
+					"calc": {
+						"value": 10,
+						"extended_value": 10,
+						"weight": "0.25 lb",
+						"extended_weight": "0.25 lb"
+					}
+				},
+				{
+					"id": "ewEvejP0Njz1Y6g5R",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Infinite Worlds/Infinite Worlds Equipment.eqp",
+						"id": "eo8Yd2_wF8JHN1eG9"
+					},
+					"description": "Palmtop",
+					"reference": "IW24",
+					"local_notes": "Complexity 7; 100TB; D/12 hours.",
+					"tech_level": "8",
+					"legality_class": "4",
+					"tags": [
+						"Communications and Information Gear"
+					],
+					"base_value": "200",
+					"base_weight": "3",
+					"quantity": 1,
+					"calc": {
+						"value": 200,
+						"extended_value": 200,
+						"weight": "3 lb",
+						"extended_weight": "3 lb"
+					}
+				},
+				{
+					"id": "el56pTGXUxXYpXDtp",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Basic Set/Basic Set Equipment.eqp",
+						"id": "e0z9DCZj3jzgLmFSf"
+					},
+					"description": "Personal Basics",
+					"reference": "B288",
+					"local_notes": "Minimum gear for camping: -2 to any Survival roll without it. Includes utensils, tinderbox or flint and steel, towel, etc., as TL permits.",
+					"tech_level": "0",
+					"tags": [
+						"Camping and Survival Gear"
+					],
+					"base_value": "5",
+					"base_weight": "1 lb",
+					"quantity": 1,
+					"calc": {
+						"value": 5,
+						"extended_value": 5,
+						"weight": "1 lb",
+						"extended_weight": "1 lb"
+					}
+				},
+				{
+					"id": "Eybfap0VcHnEA8XNY",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Infinite Worlds/Infinite Worlds Equipment.eqp",
+						"id": "E1pSimVKElADIIBom"
+					},
+					"description": "Pneumospray Hypo",
+					"reference": "IW25",
+					"tech_level": "9",
+					"legality_class": "4",
+					"tags": [
+						"Medical"
+					],
+					"base_value": "20",
+					"base_weight": "0.06",
+					"quantity": 1,
+					"calc": {
+						"value": 20,
+						"extended_value": 20,
+						"weight": "0.06 lb",
+						"extended_weight": "0.06 lb"
+					}
+				},
+				{
+					"id": "eLDC_hUBtoBGoaymU",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "High Tech/High Tech Equipment.eqp",
+						"id": "esGXNt3LP9x5vK2tM"
+					},
+					"description": "Survival Knife",
+					"reference": "HT200",
+					"tech_level": "5",
+					"tags": [
+						"Melee Weapon"
+					],
+					"base_value": "45",
+					"base_weight": "1 lb",
+					"weapons": [
+						{
+							"id": "wOrQX5EBgZ_KZdCHv",
+							"sv": 1,
+							"damage": {
+								"type": "cut",
+								"st": "sw",
+								"base": "-2"
+							},
+							"strength": "6",
+							"reach": "C,1",
+							"parry": "-1",
+							"defaults": [
+								{
+									"type": "skill",
+									"name": {
+										"compare": "is",
+										"qualifier": "Force Sword"
+									},
+									"modifier": -3
+								},
+								{
+									"type": "skill",
+									"name": {
+										"compare": "is",
+										"qualifier": "Main-Gauche"
+									},
+									"modifier": -3
+								},
+								{
+									"type": "skill",
+									"name": {
+										"compare": "is",
+										"qualifier": "Shortsword"
+									},
+									"modifier": -3
+								},
+								{
+									"type": "dx",
+									"modifier": -4
+								},
+								{
+									"type": "skill",
+									"name": {
+										"compare": "is",
+										"qualifier": "Knife"
+									}
+								}
+							],
+							"calc": {
+								"damage": "sw-2 cut"
+							}
+						},
+						{
+							"id": "wv_0eAApB-GPwJ4g_",
+							"sv": 1,
+							"damage": {
+								"type": "imp",
+								"st": "thr"
+							},
+							"strength": "6",
+							"reach": "C",
+							"parry": "-1",
+							"defaults": [
+								{
+									"type": "dx",
+									"modifier": -4
+								},
+								{
+									"type": "skill",
+									"name": {
+										"compare": "is",
+										"qualifier": "Knife"
+									}
+								},
+								{
+									"type": "skill",
+									"name": {
+										"compare": "is",
+										"qualifier": "Force Sword"
+									},
+									"modifier": -3
+								},
+								{
+									"type": "skill",
+									"name": {
+										"compare": "is",
+										"qualifier": "Main-Gauche"
+									},
+									"modifier": -3
+								},
+								{
+									"type": "skill",
+									"name": {
+										"compare": "is",
+										"qualifier": "Shortsword"
+									},
+									"modifier": -3
+								}
+							],
+							"calc": {
+								"damage": "thr imp"
+							}
+						}
+					],
+					"quantity": 1,
+					"calc": {
+						"value": 45,
+						"extended_value": 45,
+						"weight": "1 lb",
+						"extended_weight": "1 lb"
+					}
+				}
+			],
+			"calc": {
+				"value": 0,
+				"extended_value": 2648,
+				"weight": "0 lb",
+				"extended_weight": "19.9175 lb"
+			}
+		}
+	]
+}

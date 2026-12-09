@@ -1,0 +1,611 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Chapter Seven: Spells (H–Z)
+# ==============================================================================
+
+[[spells]]
+id = "Hidden Object"
+name = "Hidden Object"
+school = "Transmutation"
+class_levels = { Bard = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; Touch (1 object up to 2 lb./level); 1 hour/level (D); None, SR No. Merges an unattended item harmlessly into your body or clothing where searches cannot find it."
+page = 128
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 hour/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Icebolt"
+name = "Icebolt"
+school = "Evocation"
+descriptors = ["Cold"]
+class_levels = { Druid = 2, Sorcerer = 2, "Sorcerer (Eldritch Might)" = 2, Wizard = 2 }
+summary = "V, S; 1 std; Medium (1 creature); Instantaneous; None, SR Yes. Unerring shard of ice strikes target for 2d6 + 1/level (max +10) cold damage."
+page = 128
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, energy = "cold", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Id Beast"
+name = "Id Beast"
+school = "Illusion"
+subschool = "Phantasm"
+descriptors = ["Mind-Affecting"]
+class_levels = { Sorcerer = 3, "Sorcerer (Eldritch Might)" = 3, Wizard = 3 }
+summary = "V, S; 1 std; Medium (1 creature); 1 round/level; Will disbelief, SR Yes. Manifests a phantasmal predator from the victim's own subconscious fears to attack it each round."
+page = 129
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Identify Scrier"
+name = "Identify Scrier"
+school = "Divination"
+class_levels = { Bard = 2, Cleric = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; Personal; Instantaneous; Will negates, SR Yes. Traces an active scrying sensor back to reveal the scrier's name, race, and general location."
+page = 129
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Imbue Guardian"
+name = "Imbue Guardian"
+school = "Transmutation"
+class_levels = { Sorcerer = 8, "Sorcerer (Eldritch Might)" = 8, Wizard = 8 }
+summary = "V, S, XP (500 XP); 1 hour; Touch (1 creature); Permanent; Will negates (harmless), SR Yes (harmless). Grants a loyal guardian +4 Str, +4 Con, +2 natural armor, agelessness, and telepathic warning bond to a warded site."
+page = 130
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 500, casting_time = "longer", range = "touch", duration = "Permanent", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, spellguard_defensive = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Incite Riot (Eldritch Might)"
+name = "Incite Riot"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 4, Sorcerer = 5, "Sorcerer (Eldritch Might)" = 5, Wizard = 5 }
+summary = "V, S; 1 std; Medium (1 creature/level within 30 ft.); 1 round/level; Will negates, SR Yes. Drives affected crowd into violent frenzy attacking the nearest creatures."
+page = 130
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Invigorate Item"
+name = "Invigorate Item"
+school = "Transmutation"
+class_levels = { Sorcerer = 2, "Sorcerer (Eldritch Might)" = 2, Wizard = 2 }
+summary = "V, S; 1 std; Touch (1 magic wand, rod, staff, or wondrous item); 1 round/level; None, SR No. Raises the touched magic item's save DC by +2 for the duration."
+page = 131
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Jevicca's Fourfold Ostracism"
+name = "Jevicca's Fourfold Ostracism"
+school = "Conjuration"
+subschool = "Teleportation"
+class_levels = { Sorcerer = 7, "Sorcerer (Eldritch Might)" = 7, Wizard = 7 }
+summary = "V, S, F; 1 std; Close (up to 4 creatures or objects); 1 round/level; Will negates, SR Yes. Banishes up to four targets temporarily to a harmless featureless extradimensional void."
+page = 131
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Jevicca's Just Reversal"
+name = "Jevicca's Just Reversal"
+school = "Abjuration"
+class_levels = { Bard = 3, Sorcerer = 3, "Sorcerer (Eldritch Might)" = 3, Wizard = 3 }
+summary = "V; 1 immediate; Personal; Instantaneous; None, SR No. Reflects an incoming Enchantment (mind-affecting) spell cast at you directly back upon its caster."
+page = 132
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "immediate", range = "personal", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Killian's Baleful Gaze"
+name = "Killian's Baleful Gaze"
+school = "Necromancy"
+descriptors = ["Fear", "Mind-Affecting"]
+class_levels = { Blackguard = 3, Cleric = 4, Sorcerer = 4, "Sorcerer (Eldritch Might)" = 4, Wizard = 4 }
+summary = "V, S; 1 std; Close (30-ft. gaze); 1 round/level; Will negates, SR Yes. Grants a terrifying gaze attack causing 1d4 Wis damage and cowering for 1 round."
+page = 133
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Legacy"
+name = "Legacy"
+school = "Illusion"
+subschool = "Figment"
+class_levels = { Bard = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 min; Touch; Permanent until triggered; None, SR No. Stores a 1-minute audiovisual figment of yourself in a token that plays back up to 1 minute/level when triggered (e.g., upon your death)."
+page = 133
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "touch", duration = "Permanent until triggered", instantaneous = false, discharged = true, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Magma Burst"
+name = "Magma Burst"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Earth", "Fire"]
+class_levels = { Druid = 9, Sorcerer = 9, "Sorcerer (Eldritch Might)" = 9, Wizard = 9 }
+summary = "V, S; 1 full round; Long (50-ft.-radius spread); Instantaneous; Reflex half, SR No. Erupts molten rock from the earth dealing 20d6 fire damage and turning the area into cooling lava."
+page = 134
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "long", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, affects_objects = true, energy = "fire", defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Mantle of Egregious Might"
+name = "Mantle of Egregious Might"
+school = "Transmutation"
+class_levels = { Sorcerer = 8, "Sorcerer (Eldritch Might)" = 8, Wizard = 8 }
+summary = "V, S, F (500 gp); 1 std; Touch; 10 min/level; None, SR Yes (harmless). Grants +4 luck bonus to AC, attack rolls, saving throws, and all six ability scores."
+page = 134
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 500, xp_cost = 0, casting_time = "standard", range = "touch", duration = "10 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mark of Air"
+name = "Mark of Air"
+school = "Transmutation"
+descriptors = ["Air"]
+class_levels = { Assassin = 2, Druid = 2, Sorcerer = 2, "Sorcerer (Eldritch Might)" = 2, Wizard = 2 }
+summary = "V, S; 1 full round; Touch; 1 hour/level or until discharged; None, SR Yes (harmless). Inscribed air rune grants +2 Dexterity and can be discharged once for feather fall or +20% miss chance vs. ranged attacks."
+page = 135
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "1 hour/level or until discharged", instantaneous = false, discharged = true, ranged_touch = false, hit_point_damage = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mark of Air (Greater)"
+name = "Mark of Air, Greater"
+school = "Transmutation"
+descriptors = ["Air"]
+class_levels = { Druid = 4, Sorcerer = 4, "Sorcerer (Eldritch Might)" = 4, Wizard = 4 }
+summary = "V, S; 1 full round; Touch; 1 hour/level or until discharged; None, SR Yes (harmless). Grants +4 Dexterity and discharges once for fly (5 min) or chain lightning bolt."
+page = 135
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "1 hour/level or until discharged", instantaneous = false, discharged = true, ranged_touch = false, hit_point_damage = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mark of Cid"
+name = "Mark of Cid"
+school = "Evocation"
+class_levels = { Cleric = 4, Paladin = 3, Sorcerer = 4, Wizard = 4 }
+summary = "V, S; 1 std; Medium (1 evil outsider or undead); 1 round/level; Will partial, SR Yes. Blazing sigil brands a fiend or undead, dealing 1d6 radiant damage/round and imposing -2 on attacks/saves."
+page = 136
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Mark of Death"
+name = "Mark of Death"
+school = "Evocation"
+descriptors = ["Death"]
+class_levels = { Sorcerer = 8, "Sorcerer (Eldritch Might)" = 8, Wizard = 8 }
+summary = "V, S; 1 full round; Touch; 1 hour/level or until discharged; Fortitude partial, SR Yes. Grants bearer +2 profane AC/saves and discharges on a melee touch to slay a foe up to 100 hp (or 10d6 damage on save)."
+page = 136
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "1 hour/level or until discharged", instantaneous = false, discharged = true, ranged_touch = false, hit_point_damage = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Mark of Earth"
+name = "Mark of Earth"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Assassin = 2, Druid = 2, Sorcerer = 2, "Sorcerer (Eldritch Might)" = 2, Wizard = 2 }
+summary = "V, S; 1 full round; Touch; 1 hour/level or until discharged; None, SR Yes (harmless). Inscribed earth rune grants +2 Strength and discharges once for DR 5/adamantine for 1 round/level."
+page = 137
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "1 hour/level or until discharged", instantaneous = false, discharged = true, ranged_touch = false, hit_point_damage = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mark of Earth (Greater)"
+name = "Mark of Earth, Greater"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Druid = 4, Sorcerer = 4, "Sorcerer (Eldritch Might)" = 4, Wizard = 4 }
+summary = "V, S; 1 full round; Touch; 1 hour/level or until discharged; None, SR Yes (harmless). Grants +4 Strength and discharges once for stoneskin (up to 100 points)."
+page = 137
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "1 hour/level or until discharged", instantaneous = false, discharged = true, ranged_touch = false, hit_point_damage = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mark of Fire"
+name = "Mark of Fire"
+school = "Transmutation"
+descriptors = ["Fire"]
+class_levels = { Assassin = 2, Druid = 2, Sorcerer = 2, "Sorcerer (Eldritch Might)" = 2, Wizard = 2 }
+summary = "V, S; 1 full round; Touch; 1 hour/level or until discharged; None, SR Yes (harmless). Inscribed flame rune grants +2 Dexterity and fire resistance 5, discharging once for a 3d6 burning hands cone."
+page = 138
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "1 hour/level or until discharged", instantaneous = false, discharged = true, ranged_touch = false, hit_point_damage = true, spellguard_defensive = true, energy = "fire", defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mark of Fire (Greater)"
+name = "Mark of Fire, Greater"
+school = "Transmutation"
+descriptors = ["Fire"]
+class_levels = { Druid = 4, Sorcerer = 4, "Sorcerer (Eldritch Might)" = 4, Wizard = 4 }
+summary = "V, S; 1 full round; Touch; 1 hour/level or until discharged; None, SR Yes (harmless). Grants +4 Dexterity and fire resistance 10, discharging once for a 8d6 scorching ray/fireball blast."
+page = 138
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "1 hour/level or until discharged", instantaneous = false, discharged = true, ranged_touch = false, hit_point_damage = true, spellguard_defensive = true, energy = "fire", defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mark of Frost"
+name = "Mark of Frost"
+school = "Transmutation"
+descriptors = ["Cold"]
+class_levels = { Assassin = 2, Druid = 2, Sorcerer = 2, "Sorcerer (Eldritch Might)" = 2, Wizard = 2 }
+summary = "V, S; 1 full round; Touch; 1 hour/level or until discharged; None, SR Yes (harmless). Inscribed frost rune grants +1 natural armor and cold resistance 5, discharging once for 3d6 cold touch."
+page = 139
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "1 hour/level or until discharged", instantaneous = false, discharged = true, ranged_touch = false, hit_point_damage = true, spellguard_defensive = true, energy = "cold", defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mark of Frost (Greater)"
+name = "Mark of Frost, Greater"
+school = "Transmutation"
+descriptors = ["Cold"]
+class_levels = { Druid = 4, Sorcerer = 4, "Sorcerer (Eldritch Might)" = 4, Wizard = 4 }
+summary = "V, S; 1 full round; Touch; 1 hour/level or until discharged; None, SR Yes (harmless). Grants +2 natural armor and cold resistance 15, discharging once for cone of cold (8d6)."
+page = 139
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "1 hour/level or until discharged", instantaneous = false, discharged = true, ranged_touch = false, hit_point_damage = true, spellguard_defensive = true, energy = "cold", defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mark of Water"
+name = "Mark of Water"
+school = "Transmutation"
+descriptors = ["Water"]
+class_levels = { Assassin = 2, Druid = 2, Sorcerer = 2, "Sorcerer (Eldritch Might)" = 2, Wizard = 2 }
+summary = "V, S; 1 full round; Touch; 1 hour/level or until discharged; None, SR Yes (harmless). Inscribed water rune grants +2 Constitution and +4 Swim, discharging once for water breathing (1 hour)."
+page = 140
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "1 hour/level or until discharged", instantaneous = false, discharged = true, ranged_touch = false, hit_point_damage = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mark of Water (Greater)"
+name = "Mark of Water, Greater"
+school = "Transmutation"
+descriptors = ["Water"]
+class_levels = { Druid = 4, Sorcerer = 4, "Sorcerer (Eldritch Might)" = 4, Wizard = 4 }
+summary = "V, S; 1 full round; Touch; 1 hour/level or until discharged; None, SR Yes (harmless). Grants +4 Constitution and freedom of movement underwater, discharging once for fluid form."
+page = 140
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "1 hour/level or until discharged", instantaneous = false, discharged = true, ranged_touch = false, hit_point_damage = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mental Alarm"
+name = "Mental Alarm"
+school = "Divination"
+class_levels = { Bard = 0, Sorcerer = 0, "Sorcerer (Eldritch Might)" = 0, Wizard = 0 }
+summary = "S; 1 std; Close (1 focal point or trigger condition); 1 hour/level; None, SR No. Sends a silent mental ping when a watched door opens, candle goes out, or creature crosses a 5-ft. spot."
+page = 141
+profile = { verbal = false, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 hour/level", instantaneous = false, discharged = true, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Minor Ward"
+name = "Minor Ward"
+school = "Abjuration"
+class_levels = { Sorcerer = 0, "Sorcerer (Eldritch Might)" = 0, Wizard = 0 }
+summary = "V, S, M; 10 min; Touch (up to 10 sq. ft./level); 1 day/level or until discharged; Reflex negates, SR Yes. Inscribed ward deals 1d4 acid/fire/shock damage to the first unauthorized intruder crossing it."
+page = 142
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "touch", duration = "1 day/level or until discharged", instantaneous = false, discharged = true, ranged_touch = false, hit_point_damage = true, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Mirror Shield"
+name = "Mirror Shield"
+school = "Abjuration"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M; 1 std; Touch (1 mirror); 1 min/level; None, SR No. Enchanted mirror intercepts rays and magic missiles and reflects gaze attacks back upon their source."
+page = 142
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Mirror Theft"
+name = "Mirror Theft"
+school = "Conjuration"
+subschool = "Teleportation"
+class_levels = { Bard = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S, F; 1 std; Personal (via Mirror Sight/mirror link); Instantaneous; Reflex negates (attended), SR No. Reach hand through one mirror to snatch an object up to 10 lb. visible in another linked mirror."
+page = 143
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, affects_objects = true, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Mirror Truth"
+name = "Mirror Truth"
+school = "Illusion"
+subschool = "Glamer"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, F; 1 std; Close (1 mirror); 10 min/level; None, SR No. Causes a mirror's reflection to show either true forms (piercing illusions/polymorphs) or a chosen illusory scene."
+page = 143
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "10 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Nonesuch Spell"
+name = "Nonesuch Spell"
+school = "Abjuration"
+class_levels = { Cleric = 7, Sorcerer = 6, "Sorcerer (Eldritch Might)" = 6, Wizard = 6 }
+summary = "V, S; 1 std; 50 ft. (50-ft.-radius emanation); 10 min/level; None, SR Yes. Prevents anyone inside the emanation from casting one specific named spell of 4th level or lower."
+page = 145
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", duration = "10 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Object Loresight"
+name = "Object Loresight"
+school = "Divination"
+class_levels = { Bard = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 min; Touch (1 object); Instantaneous; None, SR No. Reveals one historical fact per caster level about the touched item (last owner, creator's race, age, or last spell cast on it)."
+page = 146
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Phantom Foil"
+name = "Phantom Foil"
+school = "Illusion"
+subschool = "Phantasm"
+class_levels = { Sorcerer = 5, "Sorcerer (Eldritch Might)" = 5, Wizard = 5 }
+summary = "V, S; 1 std; Personal; 10 min/level or until discharged; Will disbelief, SR Yes. Conjures 1 phantasmal double/3 levels that automatically absorbs sneak attacks or critical hits aimed at you."
+page = 147
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "10 min/level or until discharged", instantaneous = false, discharged = true, ranged_touch = false, hit_point_damage = false, spellguard_defensive = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Precise Vision"
+name = "Precise Vision"
+school = "Transmutation"
+class_levels = { Ranger = 1, Sorcerer = 1, "Sorcerer (Eldritch Might)" = 2, Wizard = 1 }
+summary = "V, S, M; 1 std; Personal; 10 min/level; None, SR No. Sharpens eyesight, granting a +5 competence bonus on Search and Spot checks."
+page = 148
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "10 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Primal Release"
+name = "Primal Release"
+school = "Transmutation"
+class_levels = { Sorcerer = 8, "Sorcerer (Eldritch Might)" = 8, Wizard = 8 }
+summary = "V, S; 1 std; Close (1 willing or unwilling humanoid); 10 min/level (D); Will negates, SR Yes. Suppresses spellcasting and intellect to grant +8 Str, +6 Con, +4 natural armor, +4 BAB, and feral rage."
+page = 148
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "10 min/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Private Conversation"
+name = "Private Conversation"
+school = "Illusion"
+subschool = "Glamer"
+class_levels = { Bard = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 std; Close (1 creature/level within 15 ft.); 10 min/level (D); Will negates (harmless), SR Yes (harmless). Prevents anyone outside the chosen group from hearing or lip-reading their conversation."
+page = 149
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "10 min/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Prohibit Kind"
+name = "Prohibit Kind"
+school = "Abjuration"
+class_levels = { Cleric = 7, Druid = 7, Sorcerer = 7, "Sorcerer (Eldritch Might)" = 7, Wizard = 7 }
+summary = "V, S, M (500 gp); 1 std; 30 ft. (30-ft.-radius emanation); 1 round/2 levels; None, SR Yes. Places all creatures NOT of a chosen race/subtype into temporal stasis while inside the sphere."
+page = 149
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 500, xp_cost = 0, casting_time = "standard", range = "fixed", duration = "1 round/2 levels", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Quick Potion (Eldritch Might)"
+name = "Quick Potion"
+school = "Transmutation"
+class_levels = { Cleric = 4, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, F; 1 full round; Touch (flask of water); 1 hour/level; None, SR No. Imbues a flask of water with a companion 3rd-level or lower spell so it functions as a temporary potion."
+page = 150
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "1 hour/level", instantaneous = false, discharged = true, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Resist Scrying"
+name = "Resist Scrying"
+school = "Abjuration"
+class_levels = { Bard = 1, Cleric = 2, Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 std; Personal; 1 hour/level; None, SR No. Imposes a +10 increase to the Spellcraft/scry DC or grants a +4 resistance bonus on Will saves against all scrying sensors."
+page = 151
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 hour/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Silent Sound"
+name = "Silent Sound"
+school = "Evocation"
+descriptors = ["Sonic"]
+class_levels = { Bard = 1, Sorcerer = 1, "Sorcerer (Eldritch Might)" = 1, Wizard = 1 }
+summary = "S; 1 std; Close (1 creature or object); Instantaneous; None, SR Yes. Inaudible ultrasonic ray requires ranged touch attack and deals 1d6 sonic damage per caster level (max 5d6)."
+page = 152
+profile = { verbal = false, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = true, hit_point_damage = true, affects_objects = true, energy = "sonic", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Soul Burst"
+name = "Soul Burst"
+school = "Necromancy"
+class_levels = { Sorcerer = 5, "Sorcerer (Eldritch Might)" = 5, Wizard = 5 }
+summary = "V, S, M; 1 std; Medium (20-ft.-radius burst); Instantaneous; Reflex half, SR Yes. Necrotic soul-energy blast deals 1d6/level damage (max 15d6) exclusively to living creatures with souls."
+page = 153
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Spelltrap"
+name = "Spelltrap"
+school = "Abjuration"
+class_levels = { Sorcerer = 4, "Sorcerer (Eldritch Might)" = 4, Wizard = 4 }
+summary = "V, S, F (100 gp gem/spell level); 1 std; Touch; 10 min/level or until discharged; None, SR No. Gem absorbs targeted spells of 1st-3rd level aimed at bearer and releases stored energy as a 1d6/spell level blast if shattered."
+page = 154
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 100, xp_cost = 0, casting_time = "standard", range = "touch", duration = "10 min/level or until discharged", instantaneous = false, discharged = true, ranged_touch = false, hit_point_damage = true, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Stabilize (Eldritch Might)"
+name = "Stabilize"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Adept = 1, Cleric = 1, Paladin = 1 }
+summary = "V, S; 1 std; Close (20-ft.-radius burst); Instantaneous; Will negates (harmless), SR Yes (harmless). Positive energy burst stabilizes all dying creatures in the area and heals 1 hp."
+page = 154
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, spellguard_defensive = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Static Veil"
+name = "Static Veil"
+school = "Abjuration"
+class_levels = { Cleric = 3, Sorcerer = 2, "Sorcerer (Eldritch Might)" = 2, Wizard = 2 }
+summary = "V, S, M; 10 min; 20 ft. (20-ft.-radius emanation); 1 hour/level; None, SR No. Obscures area against divination and scrying (+1/level to scry save DCs inside the ward)."
+page = 155
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "fixed", duration = "1 hour/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Strength of Stone (Eldritch Might)"
+name = "Strength of Stone"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Cleric = 2, Druid = 2, Paladin = 2, Ranger = 2 }
+summary = "V, S; 1 std; Touch; 1 round/level; None, SR Yes (harmless). Subject gains +4 enhancement bonus to Strength and +4 stability vs. bull rush/trip while standing on stone or earth."
+page = 155
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Teleport Block"
+name = "Teleport Block"
+school = "Abjuration"
+class_levels = { Sorcerer = 5, "Sorcerer (Eldritch Might)" = 5, Wizard = 5 }
+summary = "V, S, M; 10 min; Close (10-ft. cube/level); 1 hour/level; None, SR Yes. Blocks all incoming and outgoing [Teleportation] spells within the warded volume."
+page = 156
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "close", duration = "1 hour/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Teleport Coordinates Transfer"
+name = "Teleport Coordinates Transfer"
+school = "Divination"
+class_levels = { Sorcerer = 6, "Sorcerer (Eldritch Might)" = 6, Wizard = 6 }
+summary = "V, S; 1 std; Close (1 willing creature); Instantaneous; None, SR No. Telepathically transmits your exact familiarity with a remote location so the recipient can teleport there as 'very familiar'."
+page = 156
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Teleport Redirect"
+name = "Teleport Redirect"
+school = "Conjuration"
+subschool = "Teleportation"
+class_levels = { Sorcerer = 5, "Sorcerer (Eldritch Might)" = 5, Wizard = 5 }
+summary = "V, S; 1 std; Close (20-ft.-radius emanation); 1 hour/level; Will negates, SR Yes. Diverts any teleportation departing from or arriving in the area to another destination you know."
+page = 157
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 hour/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Teleport Tracer"
+name = "Teleport Tracer"
+school = "Divination"
+class_levels = { Sorcerer = 3, "Sorcerer (Eldritch Might)" = 3, Wizard = 3 }
+summary = "S; 1 std; Medium (spot of recent teleportation within 1 min/level); Instantaneous; None, SR No. Reveals the exact destination coordinates of a teleportation effect."
+page = 157
+profile = { verbal = false, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Temporal Venom"
+name = "Temporal Venom"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Assassin = 3, Sorcerer = 3, "Sorcerer (Eldritch Might)" = 3, Wizard = 3 }
+summary = "V, S, M; 1 std; Touch (1 dose/level); 1 round/level; Fortitude negates, SR Yes. Creates chronological venom applied to a weapon or delivered by touch that slows struck victims (as slow)."
+page = 157
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Thief of Spells"
+name = "Thief of Spells"
+school = "Transmutation"
+class_levels = { Bard = 4, Sorcerer = 4, "Sorcerer (Eldritch Might)" = 4, Wizard = 4 }
+summary = "V, S; 1 std; Touch; 1 round/level or until discharged; Will negates, SR Yes. Melee touch strips up to 1 spell level/caster level of active buffs from a foe and transfers those active effects onto you."
+page = 158
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, discharged = true, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Thief Ward"
+name = "Thief Ward"
+school = "Abjuration"
+class_levels = { Sorcerer = 2, "Sorcerer (Eldritch Might)" = 2, Wizard = 2 }
+summary = "V, S, M; 1 std; 50 ft. (50-ft.-radius emanation); 10 min/level; None, SR No. Amplifies footfalls and shadows inside the ward, imposing a -10 penalty on Hide and Move Silently checks."
+page = 158
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", duration = "10 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Tongue of Angels"
+name = "Tongue of Angels"
+school = "Transmutation"
+descriptors = ["Good"]
+class_levels = { Cleric = 0, Paladin = 1, Sorcerer = 0, "Sorcerer (Eldritch Might)" = 0, Wizard = 0 }
+summary = "S; 1 std; Personal; 1 round/level; None, SR No. Speak and understand Celestial fluently with +2 circumstance bonus on Charisma checks with good creatures."
+page = 159
+profile = { verbal = false, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Tongue of Fiends"
+name = "Tongue of Fiends"
+school = "Transmutation"
+descriptors = ["Evil"]
+class_levels = { Blackguard = 1, Cleric = 0, Sorcerer = 0, "Sorcerer (Eldritch Might)" = 0, Wizard = 0 }
+summary = "S; 1 std; Personal; 1 round/level; None, SR No. Speak and understand Abyssal and Infernal fluently with +2 circumstance bonus on Charisma checks with evil outsiders."
+page = 159
+profile = { verbal = false, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Undaunted Fixture"
+name = "Undaunted Fixture"
+school = "Transmutation"
+class_levels = { Sorcerer = 2, "Sorcerer (Eldritch Might)" = 2, Wizard = 2 }
+summary = "V, S; 1 std; Touch (2 inanimate objects); Permanent (D); None, SR No. Permanently fuses two touched objects together (Break DC 30 + caster level)."
+page = 159
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Permanent (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Utter Thrall"
+name = "Utter Thrall"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Sorcerer = 8, "Sorcerer (Eldritch Might)" = 8, Wizard = 8 }
+summary = "V, S; 1 std; Medium (1 Medium or smaller humanoid); Permanent (D); Will negates, SR Yes. Permanently enslaves a humanoid with absolute telepathic obedience, even for self-destructive commands."
+page = 160
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Permanent (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Vivid Discharge"
+name = "Vivid Discharge"
+school = "Evocation"
+descriptors = ["Electricity"]
+class_levels = { Sorcerer = 2, "Sorcerer (Eldritch Might)" = 2, Wizard = 2 }
+summary = "V, S; 1 std; Touch; 1 min/level or until discharged; None, SR Yes. Sheathes subject in crackling lightning; the next foe striking subject in melee takes 1d6/level electricity damage (max 10d6)."
+page = 160
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 min/level or until discharged", instantaneous = false, discharged = true, ranged_touch = false, hit_point_damage = true, spellguard_defensive = true, energy = "electricity", defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Wall of Force (Lesser)"
+name = "Wall of Force, Lesser"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 3, "Sorcerer (Eldritch Might)" = 3, Wizard = 3 }
+summary = "V, S, M; 1 std; Close (1 10-ft. square/2 levels); 1 round/level (D); None, SR No. Creates a smaller, semi-resilient barrier of pure force (hardness 20, 10 hp/level)."
+page = 161
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Web of Eyes"
+name = "Web of Eyes"
+school = "Divination"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 std; Close (up to 1 willing creature/level); 10 min/level; None, SR No. Links recipients' visual senses so none can be flanked unless all are flanked (+4 Spot)."
+page = 161
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "10 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Welter"
+name = "Welter"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Cleric = 2, Sorcerer = 1, "Sorcerer (Eldritch Might)" = 1, Wizard = 1 }
+summary = "V, S, M; 1 std; Medium (1 creature/level within 15 ft.); Instantaneous; Reflex negates, SR Yes. Chaotic force tremor deals 1d4 force damage and knocks targets prone."
+page = 161
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Window of Elsewhere"
+name = "Window of Elsewhere"
+school = "Divination"
+subschool = "Scrying"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M; 10 min; Touch (opaque wall or surface); Permanent (D); None, SR No. Turns a 3-ft.-square section of wall into a one-way magical window looking out onto a chosen outdoor vista."
+page = 162
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "touch", duration = "Permanent (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "X-Ray Vision"
+name = "X-Ray Vision"
+school = "Divination"
+class_levels = { Sorcerer = 5, "Sorcerer (Eldritch Might)" = 5, Wizard = 5 }
+summary = "V, S, M; 1 std; Personal; 1 round/level (D); None, SR No. See through up to 20 ft. of wood/plaster, 10 ft. of stone, or 1 ft. of iron (blocked by thin sheet of lead; as ring of x-ray vision)."
+page = 162
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Yoke"
+name = "Yoke"
+school = "Conjuration"
+subschool = "Teleportation"
+class_levels = { Sorcerer = 2, "Sorcerer (Eldritch Might)" = 2, Wizard = 2 }
+summary = "V, S; 1 std; Close (1 helpless, bound, or willing creature); 10 min/level (D); None, SR Yes. Tethers an incapacitated or willing creature so it floats effortlessly alongside you at your speed (even when you fly or teleport)."
+page = 162
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "10 min/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }

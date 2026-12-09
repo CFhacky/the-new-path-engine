@@ -1,0 +1,873 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Forgotten Realms: Underdark (2003) — Playable Races, Prestige Classes
+# & Companion Progressions
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - Chapter 1 Races (5 omitted): Drow, Duergar, Grimlock, Kuo-Toa, and
+#     Svirfneblin (Deep Gnome) are canonically defined in mm. The 4 new
+#     playable Underdark races (Chitine, Deep Imaskari, Gloaming, Slyth) are
+#     authored below; playable Fey Gloura (7d6 + LA +2, p. 88) and playable
+#     Chapter 6 monsters/templates are authored in feats_spells_items_monsters.toml.
+#   - Skills (1 omitted): Knowledge (Underdark Local) is canonically defined in
+#     drow_of_the_underdark.
+#   - Prestige Classes (12 authored): Arachnomancer is disambiguated as
+#     id = "Arachnomancer (Underdark)" (10-level FR PrC, d6 HD, 7/10 casting)
+#     because drow_of_the_underdark defines the distinct 8-level 2007 PrC.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Chapter 1 Playable Underdark Races (4 Races, pp. 7–19)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Chitine"
+name = "Chitine"
+branch_axis = "base"
+size = "S"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { DEX = 2, CON = 2, INT = 2, CHA = -4 }
+favored_class = "Rogue"
+vision = ["Darkvision (60 ft.)"]
+playability = "playable"
+racial_hd = 2
+racial_hit_die = 8
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Underdark p.8", reason = "Chitine natural armor" } } }, source = { source = "Underdark p.8", reason = "Chitine natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Underdark p.8", reason = "Chitine climb speed" } } }, source = { source = "Underdark p.8", reason = "Chitine climb speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Craft (Trapmaking)", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Underdark p.8", reason = "Chitine web trapcraft" } } }, source = { source = "Underdark p.8", reason = "Chitine web trapcraft" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Four Arms & Dextrous Grappling (+4 Grapple; Multiweapon Fighting without off-hand penalty)" }, source = { source = "Underdark p.8", reason = "Chitine four arms" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Hardened Webbing (Ex) & Sensitive to Sunlight (-1 attack in bright light)" }, source = { source = "Underdark p.8", reason = "Chitine webbing and light sensitivity" } },
+]
+summary = "Small Monstrous Humanoid (2d8 RHD + LA +2; land 30 ft., climb 20 ft.). Four-armed spider-humanoid with +2 Dex, +2 Con, +2 Int, -4 Cha, +1 natural armor, Darkvision 60 ft., Multiweapon Fighting (bonus feat; dextrous palm-hooks negate off-hand attack penalties and grant +4 racial grapple), +8 Climb (can always take 10; uses Str or Dex), +4 Craft (trapmaking), Hardened Webbing (spin chitine web armor/weapons/traps), Weapon Familiarity (short swords treated as simple), and Sensitive to Sunlight (dazzled/-1 attack in sunlight or daylight). Favored Class: Rogue."
+page = 7
+
+[[races]]
+id = "Deep Imaskari"
+name = "Deep Imaskari"
+species_family = "Human"
+branch_axis = "subrace"
+counts_as = ["Human"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Human"]
+ability_adjustments = { DEX = -2, INT = 2 }
+favored_class = "Wizard"
+vision = ["Low-light"]
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell Clutch 1/day (Su: recall 1 cast 1st-level arcane spell)" }, source = { source = "Underdark p.10", reason = "Deep Imaskari Spell Clutch" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Underground Camouflage (+4 racial Hide underground)" }, source = { source = "Underdark p.10", reason = "Deep Imaskari stone-pale skin" } },
+]
+summary = "Medium Humanoid (Human); +2 Int, -2 Dex; speed 30 ft.; Low-light vision. Subterranean arcane human subrace with Spell Clutch (Su: 1/day immediately reprepare any one 1st-level arcane spell already prepared and cast that day, as a pearl of power) and +4 racial bonus on Hide checks underground. Favored Class: Wizard."
+page = 9
+
+[[races]]
+id = "Gloaming"
+name = "Gloaming"
+branch_axis = "base"
+size = "S"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Native"]
+ability_adjustments = { STR = -2, DEX = 2, WIS = -2, CHA = 2 }
+favored_class = "Sorcerer"
+vision = ["Low-light"]
+playability = "playable"
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Underdark p.14", reason = "Gloaming silent wings" } } }, source = { source = "Underdark p.14", reason = "Gloaming silent wings" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Flight 40 ft. (average) & Luminescence (Su: controllable skin glow up to torchlight)" }, source = { source = "Underdark p.14", reason = "Gloaming flight and luminescence" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Light Blindness (Ex), Portal Sensitivity (5 ft.), +2 saves vs. Shadow & +4 saves vs. Psionics" }, source = { source = "Underdark p.14", reason = "Gloaming defenses" } },
+]
+summary = "Small Outsider (Native) (LA +2; land 20 ft., fly 40 ft. [average]). Winged bioluminescent planar-Underdark traveler with -2 Str, +2 Dex, -2 Wis, +2 Cha, Low-light vision, Luminescence (Su: standard action vary skin illumination from pitch dark to 20-ft. torchlight), Light Blindness (blinded 1 rd on abrupt bright light, dazzled thereafter), automatic Search check within 5 ft. of active portals, +4 Move Silently, +2 racial saves vs. illusion (shadow) spells, and +4 racial saves vs. psionics. Favored Class: Sorcerer."
+page = 13
+
+[[races]]
+id = "Slyth"
+name = "Slyth"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Shapechanger"]
+ability_adjustments = { STR = -2, DEX = 2, WIS = 2 }
+favored_class = "Druid"
+vision = ["Darkvision (60 ft.)"]
+playability = "playable"
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Disguise,Escape Artist,Survival", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Underdark p.18", reason = "Slyth fluid physiology" } } }, source = { source = "Underdark p.18", reason = "Slyth fluid physiology" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Alternate Form: Amorphous Fluid Form (Su: 10 min/level, swim 30 ft., immune to crits/flanking/stunning)" }, source = { source = "Underdark p.18", reason = "Slyth Alternate Form" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Water Breathing (Ex), Sonic Resistance 5, Immunity to Poison & Polymorph" }, source = { source = "Underdark p.18", reason = "Slyth immunities" } },
+]
+summary = "Medium Humanoid (Shapechanger) (LA +2; land 30 ft., swim 30 ft. in amorphous form). Fluid protoplasmic guardian with -2 Str, +2 Dex, +2 Wis, Darkvision 60 ft., Water Breathing, Sonic Resistance 5, Immunity to Poison and Polymorphing, +4 Disguise/Escape Artist/Survival, Weapon Familiarity (flutter blade as martial), and Alternate Form (Su: standard action shift into boneless ooze-like form up to 10 min/character level; gains immunity to critical hits/flanking/stunning and 2-inch squeezing, while suppressing physical armor, attacks, magic items, and non-Still/Silent/Eschewed spells). Favored Class: Druid."
+page = 17
+
+# ------------------------------------------------------------------------------
+# Section 2: Chapter 3 Prestige Classes (12 Prestige Classes, pp. 28–47)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Arachnomancer (Underdark)"
+name = "Arachnomancer"
+zh_name = "蜘蛛法师 (幽暗地域)"
+description = "10-level Forgotten Realms evil spider-cult arcane/general spellcaster (Underdark p. 28) advancing spellcasting at 7 of 10 levels while expanding class spell lists with Spider Magic and gaining Spiderform, Poison Touch, Command Spiders, Webwalking, Wall of Webs, and Spider Blast."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Hide",
+  "Jump",
+  "Knowledge (Arcana)",
+  "Knowledge (Nature)",
+  "Knowledge (Underdark Local)",
+  "Move Silently",
+  "Spellcraft",
+  "Spot",
+]
+page = 28
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Climb", is_type = false, min_ranks = 3 }, { name = "Knowledge (Nature)", is_type = false, min_ranks = 4 }], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Spellcasting (+1 Existing Class)", summary = "Advance spells per day, caster level, and spells known in an existing spellcasting class at levels 1, 3, 4, 6, 7, 9, and 10 (7/10)." },
+  { level = 1, name = "Poison Save Bonus", summary = "Add your Arachnomancer class level on all saving throws against poison (Ex)." },
+  { level = 1, name = "Speak with Spiders", summary = "Communicate with any spider or spiderkind creature as a free action (Su)." },
+  { level = 1, name = "Spider Magic", summary = "Add spider-themed spells to your class spell lists (0: Stick; 1st: Summon Small Monstrous Spider; 2nd: Spiderskin, Summon Medium Monstrous Spider; 3rd: Neutralize Poison, Poison, Summon Large Monstrous Spider; 4th: Giant Vermin [spiders], Repel Vermin, Summon Huge Monstrous Spider; 5th: Spider Plague; 6th: Summon Gargantuan Monstrous Spider; 7th: Spider Shapes; 8th: Summon Colossal Monstrous Spider; 9th: Shapechange [spiderkind])." },
+  { level = 2, name = "Spiderform (Small–Large)", summary = "3/day polymorph into a Small, Medium, or Large monstrous spider for up to 10 min/class level (unlocks Tiny/Huge at 5th, Gargantuan at 8th; standard action to end) (Su)." },
+  { level = 3, name = "Poison Touch (1d4 Str)", summary = "Free-action secreted touch venom deals 1d4 Str damage (1d6 at 6th, 1d8 at 9th; Fort DC 10 + class level + Con mod halves, min 1; cannot be harvested) (Ex)." },
+  { level = 4, name = "Command Spiders", summary = "(3 + Cha mod)/day rebuke or command spiders and spiderkind creatures as an evil cleric of your total character level (Su)." },
+  { level = 5, name = "Webwalking & Spiderform (Tiny/Huge)", summary = "Move through magical and nonmagical webs unhindered as freedom of movement and climb/walk webs at land speed without checks (Su); Spiderform adds Tiny and Huge spiders." },
+  { level = 6, name = "Poison Touch (1d6 Str)", summary = "Poison Touch base Strength damage increases to 1d6." },
+  { level = 7, name = "Wall of Webs", summary = "1/day create a fire-resistant steel-tough web barrier functioning as Wall of Iron (CL = class level) that you and freedom of movement users pass freely (Sp)." },
+  { level = 8, name = "Spiderform (Gargantuan)", summary = "Spiderform adds Gargantuan monstrous spider form." },
+  { level = 9, name = "Poison Touch (1d8 Str)", summary = "Poison Touch base Strength damage increases to 1d8." },
+  { level = 10, name = "Spider Blast", summary = "1/day unleash a 50-ft. cone of venomous spiders dealing 5d4 damage plus 1d4 poison exposures (1d6/1d6 Str, Fort DC 10 + class level + Con mod; Ref at same DC halves damage and reduces initial poison saves to 1) (Sp)." },
+]
+
+[[classes]]
+id = "Cavelord"
+name = "Cavelord"
+zh_name = "洞穴领主"
+description = "10-level subterranean ranger-warden mastering tunnel mobility, 120-ft. darkvision, cave tremorsense, stone-strength surges, changestone guardians, and petrified death-defiance."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Climb",
+  "TYPE.Craft",
+  "Handle Animal",
+  "Hide",
+  "Jump",
+  "Knowledge (Underdark Local)",
+  "Listen",
+  "Move Silently",
+  "TYPE.Profession",
+  "Search",
+  "Sense Motive",
+  "Spot",
+  "Survival",
+  "Swim",
+]
+page = 30
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Underdark Local)", is_type = false, min_ranks = 8 }, { name = "Search", is_type = false, min_ranks = 2 }, { name = "Spot", is_type = false, min_ranks = 2 }, { name = "Survival", is_type = false, min_ranks = 4 }], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Track" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, all armor, and all shields (except tower shields)." },
+  { level = 1, name = "Tunnelrunner", summary = "Gain Tunnelrunner as a bonus feat." },
+  { level = 2, name = "Cave Tracker & Lesser Cavesense", summary = "Follow tracks in caves/tunnels at normal speed without the -5 Survival penalty; gain Darkvision 120 ft. and +4 competence bonus on subterranean Listen checks (Ex)." },
+  { level = 4, name = "Tunnelswimmer", summary = "Gain a 30-ft. swim speed and hold breath 3x longer than normal (6x Con rounds) (Su)." },
+  { level = 5, name = "Strength of Stones", summary = "1/day as a free action gain an insight bonus to Strength equal to your Cavelord level for 1 minute (Su)." },
+  { level = 7, name = "Greater Cavesense", summary = "Gain Tremorsense out to 30 feet (Ex)." },
+  { level = 8, name = "Changestones", summary = "1/day use Changestones as a spell-like ability (CL 14th) (Sp)." },
+  { level = 10, name = "Bones of the Earth", summary = "When reduced to -10 HP or lower underground, pass a Fortitude save (DC 5 + damage dealt, or DC 6 vs. bleeding) to petrify into cavern stone for 24 hours instead of dying, awakening at 1 HP (Su)." },
+]
+
+[[classes]]
+id = "Deep Diviner"
+name = "Deep Diviner"
+zh_name = "深渊占卜师"
+description = "10-level earth-node seer advancing spellcasting at 9 of 10 levels while gaining Node Spellcasting, Node Store, and Metanode Spell as bonus feats, remote Node Charge, stone-speech, and greater earth elemental transformation."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "TYPE.Knowledge",
+  "TYPE.Profession",
+  "Spellcraft",
+  "Survival",
+  "Swim",
+]
+page = 32
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Underdark Local)", is_type = false, min_ranks = 8 }, { name = "Survival", is_type = false, min_ranks = 2 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus (Divination)" }, { kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Spellcasting (+1 Existing Class)", summary = "Advance spells per day, caster level, and spells known in an existing spellcasting class at every level except 6th (9/10)." },
+  { level = 1, name = "Locate Node & Node Spellcasting", summary = "Gain Node Spellcasting as a bonus feat; meditate 10 min up to 1/day per class level to sense the direction and class of the nearest earth node at any range (blocked by lead) (Su)." },
+  { level = 2, name = "Speak to Stone", summary = "1/day grant stone, dirt, or worked rock fleeting awareness for 1 min/CL, communicating with it as Stone Tell (Sp)." },
+  { level = 3, name = "Node Store", summary = "Gain Node Store as a bonus feat." },
+  { level = 5, name = "Summon Earth Elemental", summary = "1/day summon a Large earth elemental as Summon Monster VI (CL 12th) (Sp)." },
+  { level = 6, name = "Node Charge", summary = "After spending 4 hours in an earth node, retain a dormant link for up to 10 days; activate as a free action for 1 minute outside the node to access all its node powers remotely (Su)." },
+  { level = 8, name = "Metanode Spell", summary = "Gain Metanode Spell as a bonus feat." },
+  { level = 9, name = "Wall of Stone", summary = "1/day cast Wall of Stone as a spell-like ability (CL 16th) (Sp)." },
+  { level = 10, name = "Mantle of Earth", summary = "1/day standard action transform into a Greater Earth Elemental for up to 10 minutes, gaining its Ex/Su abilities and feats (Su)." },
+]
+
+[[classes]]
+id = "Drow Judicator"
+name = "Drow Judicator"
+zh_name = "卓尔裁决官"
+description = "10-level evil drow champion of Selvetarm and Lolth combining full BAB, +3 profane saves, 3/10 spellcasting advancement, Constitution-rending War Strike, a loyal Spider Servant, and mass Horrid Wilting Judgment."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Handle Animal",
+  "Heal",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (Religion)",
+  "TYPE.Profession",
+  "Ride",
+  "Spellcraft",
+  "Survival",
+]
+page = 33
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Drow" }, { kind = "subtype", value = "Drow" }], min_count = 1 } },
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 4 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 4 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Reflexes" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Lolth's Meat" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }, { spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+advancement = [
+  { level = 3, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 9, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, all armor, and all shields (except tower shields)." },
+  { level = 1, name = "War Strike", summary = "1/day declare a melee War Strike dealing +2d6 Constitution damage on a hit (Fort DC 10 + class level + Cha mod halves Con damage) (Su)." },
+  { level = 2, name = "Command Spiders & Selvetarm's Blessing", summary = "(3 + Cha mod)/day rebuke or command spiders as an evil cleric of your class level (Su); gain a +3 profane bonus on all saving throws (Ex)." },
+  { level = 3, name = "Spellcasting (+1 Existing Class)", summary = "Advance spells per day, caster level, and spells known in an existing spellcasting class at 3rd, 6th, and 9th levels (3/10)." },
+  { level = 4, name = "Selvetarm's Wrath (1/day)", summary = "1/day (2/day at 7th, 3/day at 10th) add +1 damage per Drow Judicator level on one melee attack (Su)." },
+  { level = 5, name = "Spider Servant", summary = "Call a devoted 8+ HD Spider Servant (Large fiendish monstrous spider, fiendish sword spider, myrlochar, or phase spider) gaining bonus HD, NA, Str/Dex, Improved Evasion, Share Spells/Saves, Blood Bond, and SR." },
+  { level = 7, name = "Selvetarm's Wrath (2/day)", summary = "Selvetarm's Wrath becomes usable twice per day." },
+  { level = 8, name = "Spider's Grace", summary = "1/day for 10 min gain Spider Climb, +4 insight on Hide/Move Silently, and a secondary poisonous bite (1d4 + poison: Fort DC 18 + Con mod, 1d6/1d6 Str) (Sp)." },
+  { level = 10, name = "Judgment & Selvetarm's Wrath (3/day)", summary = "1/day standard action target any chosen visible creatures within 100 ft. with Horrid Wilting (CL 18th, Fort DC 18 + Wis mod) (Su); Selvetarm's Wrath 3/day." },
+]
+
+[[classes]]
+id = "Illithid Body Tamer"
+name = "Illithid Body Tamer"
+zh_name = "夺心魔炼体者"
+description = "10-level martial mind flayer warrior foreswearing psionics under a Code of Mental Abstinence to gain temporary HP, combined weapon-and-tentacle full attacks, 1d8 extended-reach tentacles, Whirlwind Tentacle, and Death Whirlwind."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "TYPE.Craft",
+  "Escape Artist",
+  "Handle Animal",
+  "Jump",
+  "Knowledge (History)",
+  "Listen",
+  "Ride",
+  "Spot",
+  "Tumble",
+]
+page = 35
+requirements = [
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Great Fortitude" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Tentacle)" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, all armor, and all shields (except tower shields)." },
+  { level = 1, name = "Code of Mental Abstinence", summary = "While abstaining from psionic abilities/SLAs for 24 hours, gain 10 + (4 x class level) temporary HP (refreshed by 8 hr rest) and +2 insight on melee weapon and tentacle damage rolls (Ex)." },
+  { level = 1, name = "Strength of Arms", summary = "Full attack with both manufactured weapon and tentacles: either full iterative weapon attacks + tentacles at -2, or all tentacles at full BAB + 1 weapon strike at -2 (retaining brain extraction) (Ex)." },
+  { level = 3, name = "Tentacle of Fate (1d6)", summary = "Base tentacle damage increases from 1d4 to 1d6 (Ex)." },
+  { level = 4, name = "Improved Trip", summary = "Gain Improved Trip as a bonus feat." },
+  { level = 5, name = "Improved Disarm (Tentacles)", summary = "Gain the benefit of Improved Disarm (ignoring prerequisites) when disarming with tentacles, treating tentacles as one-handed weapons (Ex)." },
+  { level = 6, name = "Reaching Tentacle", summary = "Natural tentacle reach increases by +5 feet (stacking with Tentacle Extensions) (Ex)." },
+  { level = 7, name = "Whirlwind Tentacle", summary = "Use Whirlwind Attack (ignoring prerequisites) with tentacles, striking every foe within your entire tentacle threatened area (Ex)." },
+  { level = 8, name = "Tentacle of Destiny (1d8)", summary = "Base tentacle damage increases from 1d6 to 1d8 (Ex)." },
+  { level = 10, name = "Death Whirlwind", summary = "1/day imbue a Whirlwind Tentacle attack with lethal impulse: every living non-construct/undead struck must pass a Fortitude save (DC 15 + Con mod) or die instantly (Su)." },
+]
+
+[[classes]]
+id = "Imaskari Vengeance Taker"
+name = "Imaskari Vengeance Taker"
+zh_name = "伊玛斯卡复仇者"
+description = "10-level lawful arcane hunter-assassin advancing arcane spellcasting at even levels (5/10) while swearing rites against a single Target of Vengeance for scaling skill/damage bonuses, Poison Use, +4d6 Sneak Attack, remote scrying, and Death Attack."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Bluff",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Escape Artist",
+  "Gather Information",
+  "Hide",
+  "Jump",
+  "Knowledge (Arcana)",
+  "Listen",
+  "Move Silently",
+  "Open Lock",
+  "TYPE.Profession",
+  "Search",
+  "Sleight of Hand",
+  "Spellcraft",
+  "Spot",
+  "Survival",
+  "Swim",
+  "Tumble",
+  "Use Rope",
+]
+page = 37
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 4 }, { name = "Move Silently", is_type = false, min_ranks = 5 }, { name = "Survival", is_type = false, min_ranks = 2 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Track" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Target of Vengeance (+2)", summary = "Designate 1 named/met foe via 1-day rite (3 days to switch before slaying): gain +(1 + class level) bonus (+2 at 1st to +11 at 10th; half stacks with Ranger Favored Enemy) on Bluff, Listen, Sense Motive, Spot, Survival, and weapon damage vs. that target (Ex)." },
+  { level = 2, name = "Spellcasting (+1 Arcane) & Poison Use", summary = "Advance arcane spellcasting at even levels (2, 4, 6, 8, 10); never risk self-poisoning when applying poison to a blade." },
+  { level = 3, name = "Sneak Attack (+1d6)", summary = "Gain +1d6 Sneak Attack (+2d6 at 5th, +3d6 at 7th, +4d6 at 9th; stacks with other sources) (Ex)." },
+  { level = 4, name = "Far Sense", summary = "1/day cast Clairaudience/Clairvoyance (CL = 1/2 character level) to observe your Target of Vengeance (Sp)." },
+  { level = 5, name = "Sneak Attack (+2d6)", summary = "Sneak Attack increases to +2d6." },
+  { level = 6, name = "Seeker", summary = "1/day cast Divination (CL = 1/2 character level) regarding your Target of Vengeance (Sp)." },
+  { level = 7, name = "Sneak Attack (+3d6)", summary = "Sneak Attack increases to +3d6." },
+  { level = 8, name = "Scry Target", summary = "1/week scry your Target of Vengeance as Scrying without a mirror/focus and imposing the -5 familiar-knowledge save penalty automatically (Sp)." },
+  { level = 9, name = "Sneak Attack (+4d6)", summary = "Sneak Attack increases to +4d6." },
+  { level = 10, name = "Death Attack", summary = "After 3 rounds studying your Target of Vengeance, a melee Sneak Attack forces a Fortitude save (DC 10 + class level [+ Assassin levels] + Int mod) or slays the target instantly (Ex)." },
+]
+
+[[classes]]
+id = "Inquisitor of the Drowning Goddess"
+name = "Inquisitor of the Drowning Goddess"
+zh_name = "溺水女神审判官"
+description = "5-level lawful kuo-toa monk-inquisitor of Blibdoolpoolp wielding steel fins, Fear Aura, Mien of Justice, enchantment-resistant Devoted Mind, and weapon-snaring Body-Coating Adhesive."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Gather Information",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (Religion)",
+  "TYPE.Profession",
+  "Sense Motive",
+]
+page = 39
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Kuo-Toa" }, { kind = "name", value = "Kuo-toa" }], min_count = 1 } },
+  { alignment = { allowed = ["LN", "LE"] } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 8 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 4 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon Proficiency (Steel Fins)", summary = "Gain proficiency with steel fins." },
+  { level = 1, name = "Fear Aura & Mien of Justice (+4)", summary = "1/day project a 20-ft. Fear aura for 1 round/class level (Will DC 10 + class level + Cha mod each round) (Su); gain +4 insight bonus on Intimidate and Sense Motive checks (+8 at 5th) (Ex)." },
+  { level = 2, name = "Grappling Adhesive (+2)", summary = "1-hour 20 gp secretion grants +2 bonus on unarmed grapple checks and bare-handed disarm rolls for 24 hours (+4 at 4th level) (Ex)." },
+  { level = 3, name = "Devoted Mind", summary = "+4 insight bonus on saving throws against charm, compulsion, and glamer spells and effects (Ex)." },
+  { level = 4, name = "Grappling Adhesive (+4)", summary = "Grappling Adhesive grapple and bare-handed disarm bonuses increase to +4." },
+  { level = 5, name = "Body-Coating Adhesive & Mien of Justice (+8)", summary = "1-hour 50 gp full-body flypaper coating (lasts 3 days or until triggered): missed melee attacks require Ref DC 15 + Con mod or stick fast (wrenches weapons free or grapples natural attackers; Str DC 20 to pull loose) (Ex); Mien of Justice reaches +8." },
+]
+
+[[classes]]
+id = "Prime Underdark Guide"
+name = "Prime Underdark Guide"
+zh_name = "幽暗地域首席向导"
+description = "10-level nonevil expedition leader preparing 1st–4th-level Intelligence-based arcane spells from a spellbook while aiding groups at 30-ft. range, mastering Underdark lore and languages, and sharing uncanny Danger Sense."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Escape Artist",
+  "Gather Information",
+  "Heal",
+  "Hide",
+  "Jump",
+  "Knowledge (Geography)",
+  "Knowledge (Local)",
+  "Knowledge (Nature)",
+  "Knowledge (Underdark Local)",
+  "Listen",
+  "Move Silently",
+  "Sense Motive",
+  "Speak Language",
+  "Spellcraft",
+  "Spot",
+  "Survival",
+  "Tumble",
+  "Use Rope",
+]
+page = 40
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG", "LN", "TN", "CN"] } },
+  { skill_ranks = { specs = [{ name = "Balance", is_type = false, min_ranks = 2 }, { name = "Climb", is_type = false, min_ranks = 8 }, { name = "Diplomacy", is_type = false, min_ranks = 5 }, { name = "Gather Information", is_type = false, min_ranks = 5 }, { name = "Knowledge (Underdark Local)", is_type = false, min_ranks = 5 }, { name = "Survival", is_type = false, min_ranks = 5 }, { name = "Use Rope", is_type = false, min_ranks = 2 }], min_count = 7 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Alertness" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Track" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Spells (Prepared Spellbook 1st–4th)", summary = "Prepare and cast 1st–4th-level arcane spells from the Prime Underdark Guide list using an Intelligence-based spellbook." },
+  { level = 1, name = "Aid Another Nearby & Bonus Language", summary = "Use Aid Another up to 30 ft. away on Balance, Climb, Jump, Survival, Swim, and Use Rope checks (Ex); learn 1 bonus non-secret language at 1st, 3rd, 5th, 7th, and 9th levels." },
+  { level = 2, name = "Aid Group, Danger Sense (+2), Underdark Lore & Underdark Traveler (+2)", summary = "Aid up to 1 ally/class level within 30 ft. simultaneously; +2 insight Reflex/Spot (encounter start) and +2 dodge AC vs. traps/hazards (+4 at 4th, +6 at 8th); bardic-style Underdark Lore (character level + Int mod); +2 Diplomacy/Disguise/Gather Information/Sense Motive with Underdark races (+3 at 5th, +4 at 7th, +5 at 9th)." },
+  { level = 3, name = "Danger Warning (+1) & Bonus Language", summary = "Standard action grant up to 1 ally/class level within 30 ft. +1 insight Reflex/Spot and +1 dodge AC vs. traps/hazards (+2 at 6th, +3 at 10th) (Su)." },
+  { level = 4, name = "Danger Sense (+4)", summary = "Personal Danger Sense bonuses increase to +4." },
+  { level = 5, name = "Underdark Traveler (+3) & Bonus Language", summary = "Underdark Traveler social bonus increases to +3." },
+  { level = 6, name = "Danger Warning (+2)", summary = "Danger Warning ally bonus increases to +2." },
+  { level = 7, name = "Underdark Traveler (+4) & Bonus Language", summary = "Underdark Traveler social bonus increases to +4." },
+  { level = 8, name = "Danger Sense (+6)", summary = "Personal Danger Sense bonuses increase to +6." },
+  { level = 9, name = "Underdark Traveler (+5) & Bonus Language", summary = "Underdark Traveler social bonus increases to +5." },
+  { level = 10, name = "Danger Warning (+3)", summary = "Danger Warning ally bonus increases to +3." },
+]
+[classes.casting]
+ability = "INT"
+mode = "prepared"
+power = "arcane"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 1] },
+  { level = 4, slots = [0, 1, 0] },
+  { level = 5, slots = [0, 2, 1] },
+  { level = 6, slots = [0, 2, 1, 0] },
+  { level = 7, slots = [0, 2, 1, 1] },
+  { level = 8, slots = [0, 2, 2, 1, 0] },
+  { level = 9, slots = [0, 2, 2, 1, 1] },
+  { level = 10, slots = [0, 2, 2, 2, 1] },
+]
+[classes.magic]
+first_spell_level = 1
+
+[[classes]]
+id = "Sea Mother Whip"
+name = "Sea Mother Whip"
+zh_name = "海母鞭祭司"
+description = "5-level kuo-toa high priest of Blibdoolpoolp advancing full divine spellcasting (5/5) while gaining the Watery Death domain, pincer staff proficiency, mass Doom/Aid invocations, and solo Lightning Bolts."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Heal",
+  "Knowledge (Arcana)",
+  "Knowledge (Religion)",
+  "TYPE.Profession",
+  "Spellcraft",
+]
+page = 42
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Kuo-Toa" }, { kind = "name", value = "Kuo-toa" }], min_count = 1 } },
+  { alignment = { allowed = ["TN", "LE", "NE", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Spellcasting (+1 Divine) & Pincer Staff Proficiency", summary = "Advance divine spellcasting at every level (1st–5th); gain proficiency with the pincer staff." },
+  { level = 1, name = "Watery Death Prestige Domain", summary = "Gain the Watery Death domain and its Smite Nonaquatic granted power (+Wis attack, +divine CL damage 1/day)." },
+  { level = 2, name = "Punish the Infidels", summary = "Subject all foes within 30 ft. who see and hear you to Doom (CL = class level, Will DC 11 + Wis mod) (Sp)." },
+  { level = 3, name = "Independent Lightning Bolt", summary = "Generate a solo supernatural Lightning Bolt every 2d4 rounds as a standard action dealing 1d6 electricity damage/class level (Ref DC 10 + class level + Wis mod halves) (Su)." },
+  { level = 4, name = "Inspire the Faithful", summary = "Grant Aid (CL = class level) to all kuo-toa worshipers of Blibdoolpoolp within 30 ft. who see and hear you (Sp)." },
+  { level = 5, name = "Bolster Lightning Bolts", summary = "Increase the save DC of any solo or cooperative kuo-toa whip supernatural lightning bolt you help generate by +2 (Su)." },
+]
+
+[[classes]]
+id = "Shadowcrafter"
+name = "Shadowcrafter"
+zh_name = "塑影师"
+description = "10-level specialist in Illusion (Shadow) magic advancing full spellcasting (10/10) while boosting Shadow Conjuration and Shadow Evocation reality by +20%, piercing SR, auto-testing illusions, and becoming a Native Outsider with DR 10/magic."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Disguise",
+  "TYPE.Knowledge",
+  "TYPE.Profession",
+  "Spellcraft",
+  "Spot",
+]
+page = 43
+requirements = [
+  { skill_ranks = { specs = [{ name = "Disguise", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus (Illusion)" }, { kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Greater Spell Focus (Illusion)" }, { kind = "name", value = "Greater Spell Focus" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }, { spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Spellcasting (+1 Existing Class) & Shadow Mien", summary = "Advance spellcasting at every level (1st–10th); gain +2 bonus on Disguise and Hide checks (Su)." },
+  { level = 2, name = "Enhanced Shadow Conjurations (+10%)", summary = "Shadow Conjuration and Greater Shadow Conjuration spells increase in quasi-real strength by +10% (+20% total at 6th level, reaching 40%/80%) (Su)." },
+  { level = 3, name = "Enhanced Shadow Evocations (+10%)", summary = "Shadow Evocation and Greater Shadow Evocation spells increase in quasi-real strength by +10% (+20% total at 7th level, reaching 40%/80%) (Su)." },
+  { level = 4, name = "Shadow Spell Penetration (+2)", summary = "+2 bonus on caster level checks to overcome SR with illusion (shadow) spells (+4 at 8th; stacks with Spell Penetration) (Ex)." },
+  { level = 5, name = "Resistance to Illusions", summary = "+2 bonus on saving throws against all illusion spells and effects (Ex)." },
+  { level = 6, name = "Enhanced Shadow Conjurations (+20%)", summary = "Shadow Conjurations reach +20% reality." },
+  { level = 7, name = "Enhanced Shadow Evocations (+20%)", summary = "Shadow Evocations reach +20% reality." },
+  { level = 8, name = "Shadow Spell Penetration (+4)", summary = "Shadow Spell Penetration bonus increases to +4." },
+  { level = 9, name = "No Delusions", summary = "Automatically receive a disbelief saving throw upon merely seeing or witnessing any illusion without needing to interact with it (Ex)." },
+  { level = 10, name = "Shadow Self", summary = "Type permanently becomes Outsider (Native) and you gain Damage Reduction 10/magic (Ex)." },
+]
+
+[[classes]]
+id = "Vermin Keeper"
+name = "Vermin Keeper"
+zh_name = "虫群守卫"
+description = "10-level subterranean druid prestige class advancing full spellcasting (10/10) while unlocking Vermin Empathy, Fine-to-Huge Vermin Wild Shape, Vermin Companion, organic Venom Immunity, Extra Wild Shape, and Vermin Swarm Form."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Handle Animal",
+  "Heal",
+  "Knowledge (Nature)",
+  "Knowledge (Underdark Local)",
+  "TYPE.Profession",
+  "Spellcraft",
+  "Spot",
+  "Survival",
+  "Swim",
+]
+page = 44
+requirements = [
+  { skill_ranks = { specs = [{ name = "Handle Animal", is_type = false, min_ranks = 8 }, { name = "Knowledge (Nature)", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+  { special_ability = { prefixes = ["Wild Shape"], min_count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Spellcasting (+1 Existing Class)", summary = "Advance spells per day, caster level, and spells known in an existing spellcasting class at every level (1st–10th)." },
+  { level = 1, name = "Handle Vermin, Vermin Empathy & Vermin Form (Small)", summary = "Apply Handle Animal and Wild Empathy to vermin (starting attitude unfriendly) (Ex); expend Wild Shape to assume Small vermin form (Su)." },
+  { level = 2, name = "Vermin Form (Tiny)", summary = "Vermin Form adds Tiny vermin." },
+  { level = 3, name = "Venom Immunity & Vermin Companion", summary = "Immunity to all organic/monster poisons (Ex); replace animal companion with a Small, Medium, or Large Vermin Companion." },
+  { level = 4, name = "Vermin Form (Medium) & Extra Wild Shape", summary = "Vermin Form adds Medium vermin; gain Extra Wild Shape as a bonus feat." },
+  { level = 5, name = "Vermin Form (Diminutive)", summary = "Vermin Form adds Diminutive vermin." },
+  { level = 6, name = "Extra Wild Shape (2nd)", summary = "Gain a second instance of Extra Wild Shape as a bonus feat." },
+  { level = 7, name = "Vermin Form (Large)", summary = "Vermin Form adds Large vermin." },
+  { level = 8, name = "Vermin Form (Fine)", summary = "Vermin Form adds Fine vermin." },
+  { level = 9, name = "Vermin Form (Huge)", summary = "Vermin Form adds Huge vermin." },
+  { level = 10, name = "Swarm Form", summary = "Use Wild Shape to assume the form of any vermin swarm (Su)." },
+]
+
+[[classes]]
+id = "Yathchol Webrider"
+name = "Yathchol Webrider"
+zh_name = "亚斯卓织网骑手"
+description = "10-level chitine and web-spinner skirmisher hiding in open webs, teleporting up to 1,280 ft./day between web anchors via Web Ride, summoning monstrous spiders, and firing immobilizing Web Blasts."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = [
+  "Balance",
+  "Craft (Trapmaking)",
+  "Escape Artist",
+  "Hide",
+  "Jump",
+  "Knowledge (Arcana)",
+  "Listen",
+  "Move Silently",
+  "Search",
+  "Spellcraft",
+  "Spot",
+  "Tumble",
+  "Use Rope",
+]
+page = 46
+requirements = [
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 8 }, { name = "Move Silently", is_type = false, min_ranks = 4 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mobility" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Skill Focus (Craft (Trapmaking))" }, { kind = "name", value = "Skill Focus" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with club, hand/light/heavy crossbow, dagger, dart, mace, morningstar, quarterstaff, rapier, sap, shortbow, short sword, and light armor." },
+  { level = 1, name = "Web Hide & Web Ride (20 ft./day)", summary = "Hide in the open without cover/concealment within 5 ft. of >=5-ft. webs (Su); teleport between >=5-ft. web patches up to 20 ft./day in 10-ft. increments (Sp)." },
+  { level = 2, name = "Spider Climbing & Summon Spider (Large)", summary = "Gain 20-ft. climb speed with bare hands/feet (Ex); 1/day summon a Large monstrous spider or spider swarm as Summon Monster III (CL = 5 + class level) (Sp)." },
+  { level = 3, name = "Web Blast (2/day)", summary = "2/day (4/day at 7th, 6/day at 10th) fire a 60-ft. ranged touch web blast dealing 4d6 bludgeoning damage and sticking the target in place (Ref DC 10 + class level + Con mod negates; Str DC 20 or Escape Artist DC 25 full-round to break free) (Su)." },
+  { level = 4, name = "Web Ride (160 ft./day)", summary = "Daily Web Ride teleportation pool increases to 160 feet." },
+  { level = 5, name = "Summon Spider (Huge)", summary = "Summon Spider upgrades to a Huge monstrous spider (as Summon Monster V)." },
+  { level = 6, name = "Web Ride (320 ft./day)", summary = "Daily Web Ride teleportation pool increases to 320 feet." },
+  { level = 7, name = "Web Blast (4/day)", summary = "Web Blast becomes usable 4 times per day." },
+  { level = 8, name = "Web Ride (640 ft./day)", summary = "Daily Web Ride teleportation pool increases to 640 feet." },
+  { level = 9, name = "Summon Spider (Gargantuan)", summary = "Summon Spider upgrades to a Gargantuan monstrous spider (as Summon Monster VII)." },
+  { level = 10, name = "Web Ride (1,280 ft./day) & Web Blast (6/day)", summary = "Daily Web Ride reaches 1,280 feet; Web Blast reaches 6/day." },
+]
+
+# ------------------------------------------------------------------------------
+# Section 3: Companion Progressions — Spider Servant & Vermin Companion (pp. 34, 45)
+# ------------------------------------------------------------------------------
+
+[[companion_mods]]
+id = "SpiderServant_5"
+companion_type = "Spider Servant"
+master_variable = "SpiderServantLVL"
+master_level = 5
+hit_dice_bonus = 2
+abilities = ["Improved Evasion", "Share Saving Throws", "Share Spells"]
+races = ["Monstrous Spider (Large)", "Phase Spider"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "2" },
+]
+page = 34
+
+[[companion_mods]]
+id = "SpiderServant_6"
+companion_type = "Spider Servant"
+master_variable = "SpiderServantLVL"
+master_level = 6
+hit_dice_bonus = 2
+abilities = ["Speak with Drow Judicator"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "2" },
+  { target = "STAT.DEX", formula = "2" },
+]
+page = 34
+
+[[companion_mods]]
+id = "SpiderServant_8"
+companion_type = "Spider Servant"
+master_variable = "SpiderServantLVL"
+master_level = 8
+hit_dice_bonus = 2
+abilities = ["Blood Bond (+2 attack, checks, and saves when master is threatened)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "2" },
+  { target = "STAT.DEX", formula = "2" },
+]
+page = 34
+
+[[companion_mods]]
+id = "SpiderServant_10"
+companion_type = "Spider Servant"
+master_variable = "SpiderServantLVL"
+master_level = 10
+hit_dice_bonus = 2
+spell_resistance = "SpiderServantLVL+15"
+abilities = ["Spell Resistance (Class Level + 15)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "2" },
+  { target = "STAT.DEX", formula = "2" },
+]
+page = 34
+
+[[companion_mods]]
+id = "VerminCompanion_3"
+companion_type = "Vermin Companion"
+master_variable = "VerminCompanionLVL"
+master_level = 3
+hit_dice_bonus = 2
+abilities = ["Bonus Tricks (+2)", "Link", "Share Spells"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "2" },
+]
+page = 45
+
+[[companion_mods]]
+id = "VerminCompanion_5"
+companion_type = "Vermin Companion"
+master_variable = "VerminCompanionLVL"
+master_level = 5
+hit_dice_bonus = 2
+abilities = ["Bonus Tricks (+1)", "Evasion"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "2" },
+  { target = "STAT.DEX", formula = "2" },
+]
+page = 45
+
+[[companion_mods]]
+id = "VerminCompanion_7"
+companion_type = "Vermin Companion"
+master_variable = "VerminCompanionLVL"
+master_level = 7
+hit_dice_bonus = 2
+abilities = ["Bonus Tricks (+1)", "Devotion (+4 morale Will vs. enchantment)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "2" },
+  { target = "STAT.DEX", formula = "2" },
+]
+page = 45
+
+[[companion_mods]]
+id = "VerminCompanion_9"
+companion_type = "Vermin Companion"
+master_variable = "VerminCompanionLVL"
+master_level = 9
+hit_dice_bonus = 2
+abilities = ["Bonus Tricks (+1)", "Multiattack"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "2" },
+  { target = "STAT.DEX", formula = "2" },
+]
+page = 45

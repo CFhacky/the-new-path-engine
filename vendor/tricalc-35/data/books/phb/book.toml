@@ -1,0 +1,26 @@
+format = "gladius.book"
+id = "phb"
+title = "Player's Handbook - Core Rulebook I v.3.5"
+zh_title = "玩家手册 v.3.5"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_core"
+stage = "rewritten"
+errata = "2006-02"
+bahamut_pcc = "data/35e/wizards_of_the_coast/core/players_handbook/_players_handbook.pcc"
+includes = [
+  "skills.toml",
+  "races.toml",
+  "feats.toml",
+  "companions.toml",
+  "domains_and_deities.toml",
+  "equipment.toml",
+  "classes_martial.toml",
+  "classes_magic.toml",
+  "spells_ab.toml",
+  "spells_cd.toml",
+  "spells_efgh.toml",
+  "spells_ijklmno.toml",
+  "spells_pqr.toml",
+  "spells_stuvwxyz.toml",
+]

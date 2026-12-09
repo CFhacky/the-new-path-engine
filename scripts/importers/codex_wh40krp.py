@@ -1,0 +1,1009 @@
+"""Codex converter for the 40K Roleplay families (Dark Heresy, Rogue Trader,
+Deathwatch, Black Crusade, Only War).
+
+Four Codex families become executable here:
+
+* ``wh40krp_adversary``: stat blocks. A deterministic reader
+  (codex_wh40krp_lib/statblock.py) takes characteristics, Wounds, Movement,
+  body armour, Unnatural Toughness/Agility, Dodge/Parry and every weapon
+  profile from the block, and the idiom table (codex_wh40krp_lib/idioms.py,
+  a labelled fixture awaiting owner ruling) turns them into a fight card.
+  The parsed numbers (no text) are committed in data/codex_wh40krp/
+  adversaries.json with the sha256 of each row's full text; fight.py runs
+  them as ``<slug>-40k``.
+* ``wh40krp_weapon``: armoury rows read from the tracked
+  reference/wh40krp_weapon_index.json table cells (damage, Pen, range, RoF,
+  qualities). A weapon compiles to an attack profile for a wielder whose WS or
+  BS the sheet supplies.
+* ``wh40krp_talent`` and ``wh40krp_psychic``: prose. Each entry was
+  translated by hand into the scripts/abilities.py vocabulary and committed in
+  data/codex_wh40krp/rules.json as ``{"<family>|<book>|<name>": {"sha256",
+  "rule", "params"}}`` (or ``"gap"`` naming the missing primitive). When the
+  private export is given, the sha256 is checked against the row's full text.
+
+A row is converted only when its rule validates in scripts/abilities.py.
+
+Usage:
+    python scripts/importers/codex_wh40krp.py                 # counts and gaps
+    python scripts/importers/codex_wh40krp.py --build EXPORT  # refresh adversaries.json
+    python scripts/importers/codex_wh40krp.py --check EXPORT  # verify receipts
+"""
+
+import argparse
+import ast
+from collections import Counter
+import copy
+from functools import lru_cache
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+import tempfile
+
+if __package__:
+    from . import _source_repair
+    from .codex_wh40krp_lib import hand, idioms, statblock
+else:  # pragma: no cover - script use
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import _source_repair
+    from codex_wh40krp_lib import hand, idioms, statblock
+
+NAME = "codex_wh40krp"
+EDITION = "wh40k roleplay"
+ROOT = Path(__file__).resolve().parents[2]
+DATA = Path(__file__).resolve().parent / "data" / "codex_wh40krp"
+ADVERSARIES = DATA / "adversaries.json"
+RULES = DATA / "rules.json"
+WEAPON_INDEX = ROOT / "reference" / "wh40krp_weapon_index.json"
+FAMILIES = ("wh40krp_adversary", "wh40krp_weapon", "wh40krp_talent", "wh40krp_psychic")
+FIXTURE_LABEL = ("fixture: 40K Roleplay idiom table awaiting owner ruling "
+                 "(HP 5 x Wounds, damage x2, DR = body AP + TB, AC 15, "
+                 "attack (WS|BS)//5 - 4, saves T/Ag/WP //5 - 6)")
+
+
+class Unsupported(ValueError):
+    def __init__(self, tag, detail=""):
+        super().__init__(tag + (": " + detail if detail else ""))
+        self.tag = tag
+
+
+def _scripts(name):
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import importlib
+    return importlib.import_module(name)
+
+
+def fold(text):
+    """Identity of a book or name: case-folded alphanumerics only (the export
+    and the registry disagree on dashes and apostrophes)."""
+    return " ".join(re.sub(r"[^0-9a-z]+", " ", str(text or "").casefold()).split())
+
+
+def row_key(family, book, name):
+    return f"{family}|{fold(book)}|{fold(name)}"
+
+
+def digest(text):
+    return hashlib.sha256(text.encode("utf8")).hexdigest()
+
+
+def slug(name):
+    return re.sub(r"[^a-z0-9]+", "-", str(name).casefold()).strip("-")
+
+
+# ---------------------------------------------------------------------------
+# Weapons (armoury table cells, tracked)
+# ---------------------------------------------------------------------------
+
+# Qualities whose rule concerns only something the engine never models
+# (aiming, jamming on 100, Ogryn wielders): leaving them out changes nothing
+# in a fight.
+NO_ENGINE_EFFECT = {"reliable", "inaccurate", "innacurate", "accurate", "ogryn proof"}
+# Qualities a profile carries (abilities.py "primitive": the target's Armour
+# Points doubled unless its armour is Primitive too).
+APPLIED_QUALITIES = {"primitive"}
+# That Primitive rule is the Dark Heresy (1st edition), Rogue Trader and
+# Deathwatch one. Only War and Black Crusade print "Primitive (X)": each
+# damage die above X counts as X, a different rule the engine lacks.
+PRIMITIVE_AP_LINES = ("dark heresy", "rogue trader", "deathwatch")
+PRIMITIVE_CAP_GAP = "needs primitive: damage die cap (Primitive X)"
+
+
+def primitive_ap_line(book):
+    """True when the book's line uses the Armour-Points form of Primitive."""
+    return fold(book).startswith(PRIMITIVE_AP_LINES)
+QUALITY_GAPS = {
+    "tearing": "needs converter: Tearing (drop_lowest) under the idiom table's doubled dice",
+    "razor sharp": "needs primitive: degrees-of-success riders (Razor Sharp doubles Pen)",
+    "melta": "needs primitive: Penetration doubled at Short Range (Melta)",
+    "balanced": "needs primitive: weapon parry modifier",
+    "unbalanced": "needs primitive: weapon parry modifier",
+    "defensive": "needs primitive: weapon parry modifier",
+    "unwieldy": "needs primitive: weapon parry modifier",
+    "fast": "needs primitive: weapon parry modifier",
+    "flexible": "needs primitive: unparryable attack",
+    "power field": "needs primitive: weapon destruction on parry",
+    "blast": "needs primitive: area weapon (Blast)",
+    "flame": "needs primitive: area weapon and burning (Flame)",
+    "spray": "needs primitive: area weapon (Spray)",
+    "scatter": "needs primitive: range-dependent damage (Scatter)",
+    "shocking": "needs primitive: stun on hit (Shocking)",
+    "toxic": "needs primitive: toxin on hit (Toxic)",
+    "concussive": "needs primitive: stun on hit (Concussive)",
+    "unreliable": "needs primitive: weapon jam",
+    "overheats": "needs primitive: weapon jam",
+    "overheat": "needs primitive: weapon jam",
+    "recharge": "needs primitive: fire every other round (Recharge)",
+    "felling": "needs primitive: ignore Unnatural Toughness (Felling)",
+    "force": "needs primitive: psychic channelling (Force)",
+    "proven": "needs primitive: minimum damage die (Proven)",
+    "crippling": "needs primitive: post-hit wound damage (Crippling)",
+    "storm": "needs primitive: twin shot per hit (Storm)",
+    "twin linked": "needs primitive: twin shot per hit (Storm)",
+    "snare": "needs primitive: entangle on hit (Snare)",
+    "maximal": "needs primitive: alternate fire mode (Maximal)",
+    "overcharge": "needs primitive: alternate fire mode (Maximal)",
+    "warp weapon": "needs primitive: ignore mundane armour (Warp Weapon)",
+    "devastating": "needs primitive: horde damage (Devastating)",
+    "volatile": "needs primitive: extra damage on fury (Volatile)",
+    "holy": "needs primitive: bonus damage against daemons (Holy)",
+    "howling": "needs primitive: fear on hit (Howling)",
+    "unstable": "needs primitive: variable damage multiplier (Unstable)",
+    "piercing": "needs primitive: 40K critical damage (Piercing daemon weapon)",
+}
+
+
+@lru_cache(maxsize=1)
+def weapon_index():
+    data = json.loads(WEAPON_INDEX.read_text(encoding="utf8"))
+    out = {}
+    for source in data["sources"]:
+        for w in source["weapons"]:
+            out.setdefault(row_key("wh40krp_weapon", w["book"], w["name"]), w)
+    return out
+
+
+def _weapon_record(name, book=None):
+    if book is not None:
+        hit = weapon_index().get(row_key("wh40krp_weapon", book, name))
+        if hit:
+            return hit
+    for k, w in weapon_index().items():
+        if k.endswith("|" + fold(name)):
+            return w
+    raise KeyError("no 40K Roleplay weapon " + name)
+
+
+# Armoury rows whose "Special" quality or other cell was read by hand from the
+# book's own description (the index cells only say "Special"): a precise gap,
+# or the profile keys the description states.
+WEAPON_HAND = {
+    # Dark Heresy: Ascension p.139: a digi-las recharges for hours between
+    # shots: one shot in a fight.
+    "wh40krp_weapon|dark heresy ascension|digi las": dict(special=dict(once=True)),
+    # The Inquisitor's Handbook p.188: the Catechist's stakes are Holy (and
+    # the p.253 table adds Primitive).
+    "wh40krp_weapon|dark heresy the inquisitor s handbook|catechist":
+        dict(gap="needs primitive: bonus damage against daemons (Holy)"),
+    # The Inquisitor's Handbook p.189: "Special" is the force weapon rule.
+    "wh40krp_weapon|dark heresy the inquisitor s handbook|force axe":
+        dict(gap="needs primitive: psychic channelling (Force)"),
+    "wh40krp_weapon|black crusade tome of fate|heavy gauss cannon":
+        dict(gap="needs primitive: minimum damage die (Proven (4)) and the Gauss quality"),
+    "wh40krp_weapon|black crusade tome of blood|kursian": dict(gap=PRIMITIVE_CAP_GAP),
+    # Rogue Trader core p.128: the row prints Blast (4), which the index's
+    # Special cell lost.
+    "wh40krp_weapon|rogue trader core rulebook|frag": dict(gap=QUALITY_GAPS["blast"]),
+}
+THROWN_RANGE = re.compile(r"^\s*SB\s*[x×]\s*(\d+)\s*$", re.I)
+
+DAMAGE_CELL = re.compile(r"^\s*(\d+)\s*[dD]\s*(\d+)\s*(?:\+\s*(\d+))?\s*([IREX])\s*$")
+
+
+def weapon_profile(w, strength_bonus=None):
+    """Parsed armoury cells of one weapon: (dice, faces, bonus, ranged,
+    range metres, qualities, pen). A thrown weapon's "SBxN" range is N x the
+    thrower's Strength Bonus in metres. Raises Unsupported with the first gap."""
+    hand_entry = WEAPON_HAND.get(row_key("wh40krp_weapon", w.get("book"), w.get("name")), {})
+    if "gap" in hand_entry:
+        raise Unsupported(hand_entry["gap"])
+    m = DAMAGE_CELL.match(w.get("damage") or "")
+    if not m:
+        raise Unsupported("source: damage cell not a plain NdM+B type", w.get("damage") or "")
+    pen = (w.get("pen") or "").strip()
+    if not pen.isdigit():
+        raise Unsupported("source: Pen cell not a number", pen)
+    klass = (w.get("weapon_class") or "").casefold()
+    ranged = "melee" not in klass
+    metres = None
+    if ranged:
+        r = re.match(r"^\s*(\d+(?:\.\d+)?)\s*m\s*$", w.get("rng") or "")
+        thrown = THROWN_RANGE.match(w.get("rng") or "")
+        if thrown and klass == "thrown":
+            if strength_bonus is None:
+                raise ValueError("a thrown weapon's range needs the thrower's Strength Bonus")
+            metres = float(int(thrown[1]) * int(strength_bonus))
+        elif not r:
+            raise Unsupported("source: range cell not metres", w.get("rng") or "")
+        else:
+            metres = float(r[1])
+        rof = (w.get("rof") or "").strip()
+        if klass not in ("thrown",) and not rof.startswith(("S", "1")):
+            raise Unsupported("needs primitive: automatic fire (degrees of success)", rof)
+    qualities = []
+    for q in re.split(r",\s*", w.get("special") or ""):
+        base = fold(re.sub(r"\s*[\(\[].*", "", q))
+        if not base or (base == "special" and "special" in hand_entry):
+            continue
+        if base == "primitive" and (re.search(r"[\(\[]\s*\d", q)
+                                    or not primitive_ap_line(w.get("book"))):
+            raise Unsupported(PRIMITIVE_CAP_GAP, q.strip())
+        if base in NO_ENGINE_EFFECT or base in APPLIED_QUALITIES:
+            qualities.append(base)
+            continue
+        raise Unsupported(QUALITY_GAPS.get(base, "source: weapon quality " + base), q.strip())
+    return int(m[1]), int(m[2]), int(m[3] or 0), ranged, metres, qualities, int(pen)
+
+
+def _armour_terms(effect, pen, qualities):
+    """Penetration and Primitive act on the target's Armour Points (the
+    card's "armour"), on the 40K scale: AP and Pen are not doubled by the
+    idiom table, which scales damage only."""
+    if pen:
+        effect["pen"] = int(pen)
+    if "primitive" in qualities:
+        effect["primitive"] = True
+
+
+def _recovered_module():
+    if __package__:
+        from . import codex_recovered_warhammer
+    else:  # pragma: no cover - script use
+        import codex_recovered_warhammer
+    return codex_recovered_warhammer
+
+
+def full_text_gap(book, name):
+    """A gap the weapon's full text shows but its index cells miss (an OCR
+    shift can leave the Special cell empty): a quality named in its table row
+    that the engine lacks, Primitive (X), or a rule stated in its description.
+    None when the private export is absent or shows nothing more."""
+    rw = _recovered_module()
+    rows = (rw.recovered() or {}).get(("wh40krp_weapon", fold(book), fold(name)), [])
+    for row in rows:
+        names = rw.text_qualities(row) + [fold(re.sub(r"\s*[\(\[].*", "", q))
+                                          for q in re.split(r",\s*", rw.clean(row["f"].get("special")))]
+        gaps = {**rw.FORTY_K_QUALITY, **QUALITY_GAPS}
+        for q in names:
+            if q in gaps:
+                return gaps[q]
+        if "primitive" in names and (not primitive_ap_line(book) or rw.PRIMITIVE_CAP.search(
+                rw.clean(row["f"].get("special")) + " " + rw._entry_block(row))):
+            return PRIMITIVE_CAP_GAP
+        if rw.weapon_side_rule(row):
+            return "needs primitive: weapon side rule in its text"
+    return None
+
+
+def compile_weapon(name, *, characteristic, book=None, strength_bonus=None):
+    """(rule, receipt) for an armoury weapon wielded at WS (melee) or BS
+    (ranged) ``characteristic``. Melee damage is the table damage; the
+    wielder's Strength Bonus is the sheet's to add (and sets a thrown
+    weapon's "SBxN" range)."""
+    w = _weapon_record(name, book)
+    dice, faces, bonus, ranged, metres, qualities, pen = weapon_profile(w, strength_bonus)
+    gap = full_text_gap(w["book"], w["name"])
+    if gap:
+        raise Unsupported(gap)
+    d, b = idioms.damage(dice, faces, bonus)
+    effect = dict(op="profile", accuracy=idioms.attack(int(characteristic)), dice=d, bonus=b)
+    if ranged:
+        effect.update(ranged=True, max_range=idioms.feet(metres))
+    _armour_terms(effect, pen, qualities)
+    effect.update(WEAPON_HAND.get(row_key("wh40krp_weapon", w["book"], w["name"]), {}).get("special", {}))
+    rule = dict(time="main", effects=[effect])
+    if "heavy" in (w.get("weapon_class") or "").casefold():
+        # Fired braced: "once braced the firer cannot move" (Dark Heresy
+        # core, Bracing), so the turn it fires is a full round in place.
+        rule["full_round"] = True
+    _validate(rule)
+    receipt = dict(source="reference/wh40krp_weapon_index.json", book=w["book"], page=w["page"],
+                   sha256=digest(json.dumps(w, sort_keys=True, ensure_ascii=False)),
+                   no_engine_effect=[q for q in qualities if q not in APPLIED_QUALITIES],
+                   idiom=FIXTURE_LABEL)
+    return rule, receipt
+
+
+# ---------------------------------------------------------------------------
+# Adversaries (stat blocks)
+# ---------------------------------------------------------------------------
+
+
+@lru_cache(maxsize=1)
+def adversaries():
+    if not ADVERSARIES.exists():
+        return {}
+    return json.loads(ADVERSARIES.read_text(encoding="utf8"))
+
+
+def _chance(stats, key, unnatural=None):
+    return stats["characteristics"].get(key)
+
+
+def creature_card(entry):
+    """(card, omitted) for one parsed stat block. Raises Unsupported."""
+    s = entry["stats"]
+    ch = s["characteristics"]
+    if s.get("wounds") is None:
+        why = NO_WOUNDS.get(row_key("wh40krp_adversary", entry.get("book") or "", entry.get("name") or ""))
+        raise Unsupported(why or "source: no Wounds in the stat block")
+    if set(s.get("split_cells") or ()) - {"fel"}:
+        raise Unsupported("source: characteristic row split in the export")
+    if ch.get("t") is None:
+        raise Unsupported("source: no Toughness in the stat block")
+    omitted = []
+    tb = s.get("total_tb")
+    if tb is None:
+        tb = statblock.bonus(ch["t"], tuple(s["unnatural"]["t"]) if s["unnatural"].get("t") else None)
+    agb = statblock.bonus(ch.get("ag") or 0,
+                          tuple(s["unnatural"]["ag"]) if s["unnatural"].get("ag") else None)
+    ap = s.get("armour")
+    located = s.get("armour_locations")
+    if located:
+        # Armour Points differ by location: the strike rolls the 40K hit
+        # location (Table 7-7) and the card's DR counts the body's points.
+        ap = located["body"]
+        armour = {"points": dict(located), "table": "40k"}
+    else:
+        if ap is None:
+            ap = 0
+            omitted.append("armour: body armour points not stated in the block, DR from TB only")
+        armour = {"points": ap}
+    abilities = {}
+    ap_primitive = primitive_ap_line(entry.get("book"))
+    melee_offsets = [0, 0, 0] if s.get("lightning_attack") else [0, 0] if s.get("swift_attack") else [0]
+    has_melee = False
+    for w in s["weapons"]:
+        label = w["name"][:1].upper() + w["name"][1:]
+        ranged = not w["melee"]
+        stat = ch.get("bs" if ranged else "ws")
+        if stat is None:
+            omitted.append(f"{label}: no {'BS' if ranged else 'WS'} in the block")
+            continue
+        if ranged and w.get("single") is False:
+            omitted.append(f"{label}: full-auto only (needs primitive: automatic fire)")
+            continue
+        d, b = idioms.damage(w["dice"], w["faces"], w["bonus"])
+        effect = dict(op="profile", accuracy=idioms.attack(stat), dice=d, bonus=b)
+        if ranged:
+            if w.get("range"):
+                effect.update(ranged=True, max_range=idioms.feet(w["range"]))
+            else:
+                omitted.append(f"{label}: ranged weapon without a range")
+                continue
+        else:
+            has_melee = True
+            if len(melee_offsets) > 1:
+                effect["offsets"] = list(melee_offsets)
+        qualities = list(w.get("qualities", []))
+        if "primitive" in qualities and not ap_primitive:
+            # Only War and Black Crusade: Primitive (X) caps each damage die.
+            qualities.remove("primitive")
+            omitted.append(f"{label}: Primitive (X) damage die cap not applied")
+        _armour_terms(effect, w.get("pen") or 0, qualities)
+        for q in qualities:
+            if q not in NO_ENGINE_EFFECT and q not in APPLIED_QUALITIES:
+                omitted.append(f"{label}: {q} not applied")
+        while label in abilities:
+            label += " (again)"
+        abilities[label] = dict(time="main", effects=[effect])
+    if not abilities and not s.get("unarmed_only"):
+        raise Unsupported("source: no weapon profile with damage")
+    if not has_melee and ch.get("ws") is not None and ch.get("s") is not None:
+        # The 40K core unarmed attack every creature has (1d5-3+SB; Primitive
+        # in the Dark Heresy, Rogue Trader and Deathwatch lines), so a
+        # gun-armed creature still fights in reach of a foe whose card has no
+        # hybrid Dodge to answer a ranged attack.
+        sb = statblock.bonus(ch["s"], tuple(s["unnatural"]["s"]) if s["unnatural"].get("s") else None)
+        d, b = idioms.damage(1, 5, sb - 3)
+        abilities["Unarmed"] = dict(time="main", effects=[dict(
+            op="profile", accuracy=idioms.attack(ch["ws"]), dice=d, bonus=b,
+            power_category="unarmed", **({"primitive": True} if ap_primitive else {}),
+            **({"offsets": list(melee_offsets)} if len(melee_offsets) > 1 else {}))])
+        omitted.append("Unarmed: core 40K unarmed attack added"
+                       + (" (Primitive)" if ap_primitive else ""))
+        has_melee = True
+    if not abilities:
+        raise Unsupported("source: no weapon profile with damage")
+    omitted += list((entry.get("hand") or {}).get("omitted", []))
+
+    # Melee first, then best expected damage, so a policy taking the first
+    # attack in reach uses the strongest melee attack.
+    def worth(rule):
+        e = rule["effects"][0]
+        n, f = (int(x) for x in e["dice"].split("d"))
+        return (not e.get("ranged"), (n * (f + 1) / 2 + e["bonus"]) * len(e.get("offsets", [0])))
+    abilities = dict(sorted(abilities.items(), key=lambda kv: worth(kv[1]), reverse=True))
+    dodge = None
+    if ch.get("ag") is not None:
+        dodge = ch["ag"] + s["dodge"] if s.get("dodge") is not None else ch["ag"] // 2
+    parry = None
+    if has_melee and ch.get("ws") is not None:
+        parry = ch["ws"] + (s.get("parry") or 0)
+    dodge_value = idioms.defense(dodge or 0)
+    parry_value = idioms.defense(parry) if parry is not None else None
+    if s.get("move") is None:
+        omitted.append("movement: not stated, speed 30 ft")
+    if any(s["unnatural"].get(k) for k in ("s", "t")):
+        omitted.append("Unnatural Strength or Toughness: a changed characteristic moves its "
+                       "bonus by the tens digit only")
+    move = idioms.speed(s["move"][1]) if s.get("move") else 30
+    card = {
+        "name": entry["name"],
+        "system": "35",
+        "status": "40K Roleplay stat-block conversion",
+        "source": f"{entry['book']} p.{entry.get('page')} full text sha256 {entry['sha256']}",
+        "scope": "Characteristics, Wounds, body armour, Toughness Bonus, Dodge/Parry and "
+                 "weapon damage through the 40K idiom table; everything else is listed "
+                 "under omitted.",
+        "reviewed": False,
+        "hp": idioms.hp(s["wounds"]),
+        "ac": idioms.AC,
+        "touch": idioms.AC,
+        "dr": ap + tb,
+        # Body Armour Points, which Pen and Primitive act on (the TB part
+        # of the DR is untouched).
+        "armour": armour,
+        "sr": 0,
+        # Parry answers melee when the creature has a melee weapon; Dodge
+        # answers everything else (the 40K reactions).
+        "defense": max(dodge_value, parry_value or 0),
+        "dodge": dodge_value,
+        "initiative": agb,
+        "bab": max(r["effects"][0]["accuracy"] for r in abilities.values()),
+        "saves": dict(fort=idioms.save(ch["t"]), ref=idioms.save(ch.get("ag") or 0),
+                      will=idioms.save(ch.get("wp") or 0)),
+        # The block's own d100 characteristics, which a d100 test
+        # (abilities.D100_TEST) rolls against: no idiom touches them.
+        "characteristics": {k: v for k, v in ch.items() if v is not None},
+        "abilities": abilities,
+        "omitted": omitted + ["talents, traits, psychic powers and special rules not listed "
+                              "above are not applied"],
+        "notes": [FIXTURE_LABEL, "40K " + ", ".join(
+            f"{k.upper()} {v if v is not None else '-'}" for k, v in ch.items())
+            + f", Wounds {s['wounds']}, AP {ap}, TB {tb}"],
+    }
+    return card, dict(speed=move)
+
+
+def creature_report(key, *, reviewed=False):
+    characters = _scripts("characters")
+    card, actor = creature_card(adversaries()[key])
+    card["reviewed"] = reviewed
+    with tempfile.TemporaryDirectory() as folder:
+        p = Path(folder) / "wh40krp-creature.json"
+        p.write_text(json.dumps(card), encoding="utf8")
+        return characters.compile_files([p]), actor
+
+
+@lru_cache(maxsize=1)
+def creature_names():
+    """{fighter name: adversary key} for every adversary that converts:
+    ``<slug>-40k``, with a numeric suffix for a repeated name."""
+    out = {}
+    for key in sorted(adversaries(), key=lambda k: (adversaries()[k]["name"], k)):
+        try:
+            creature_card(adversaries()[key])
+        except Unsupported:
+            continue
+        base = slug(adversaries()[key]["name"])
+        name, n = base + "-40k", 2
+        while name in out:
+            name, n = f"{base}-{n}-40k", n + 1
+        out[name] = key
+    return out
+
+
+def fight_sheet(name):
+    """(compiled report, actor settings, notes) for a ``-40k`` fighter, or None."""
+    key = creature_names().get(name)
+    if key is None:
+        return None
+    report, actor = creature_report(key, reviewed=True)
+    if not report["ready"]:
+        raise SystemExit(f"40K {name}: {report['errors']}")
+    notes = [FIXTURE_LABEL] + ["left out: " + x for x in report["card"].get("omitted", [])]
+    return report, actor, notes
+
+
+def build_adversaries(rows, repairs=None):
+    """{row key: parsed stat block}. A block whose Wounds line the export lost
+    is read again from its private source repair (the book PDF's own text
+    layer in reading order, _source_repair) when one was found for exactly
+    this row text; the entry then records that repair's receipt."""
+    if repairs is None:
+        repairs = _source_repair.load(NAME)
+    out = {}
+    for r in rows:
+        if r["fam"] != "wh40krp_adversary" or not r.get("full"):
+            continue
+        k = row_key(r["fam"], r["book"], r["name"])
+        stats = statblock.parse(r.get("f") or {}, r["full"])
+        entry = dict(name=r["name"], book=r["book"], page=r.get("page"), sha256=digest(r["full"]),
+                     stats=stats)
+        item = repairs.get(k)
+        if stats.get("wounds") is None and _source_repair.applies(item, r["full"]):
+            fixed = statblock.parse(r.get("f") or {}, item["text"])
+            if fixed.get("wounds") is not None:
+                entry["stats"] = fixed
+                entry["repair"] = _source_repair.receipt(item)
+        if k in hand.HAND:
+            # Values read by hand from the row text or the book PDF
+            # (codex_wh40krp_lib/hand.py), over the reader's.
+            entry["stats"] = dict(entry["stats"], **copy.deepcopy(hand.HAND[k]["stats"]))
+            entry["hand"] = dict(source=hand.HAND[k]["source"], omitted=list(hand.HAND[k]["omitted"]))
+        out[k] = entry
+    return dict(sorted(out.items()))
+
+
+# ---------------------------------------------------------------------------
+# Source repair: the book PDF's text layer, in reading order
+# ---------------------------------------------------------------------------
+#
+# The Codex export reads a 40K stat block's page in drawing order, and in
+# several books (Dark Heresy core, Only War: Enemies of the Imperium, Tome of
+# Excess, The Soul Reaver) the Movement / Wounds / Armour / Weapons lines of
+# the profile box land outside the row. The owner's PDF of the same book has a
+# text layer; read column by column (left, then right, top to bottom) it gives
+# the block in printed order. The repair is that run of lines from the row's
+# profile heading to the next profile heading. It is the same creature only
+# when its characteristic row holds the row's own characteristics, in order.
+
+PDF_FOLDER = _source_repair.SOURCEBOOKS / "Warhammer" / "40K Roleplay"
+
+# Profile boxes whose text layer interleaves with a neighbouring column or
+# box, so reading order cannot recover them: the box's rectangle on the PDF
+# page (1-based page, PDF points), read from the rendered page. The repair is
+# the text inside that rectangle, still checked against the row's own
+# characteristics (_same_creature) before it is stored.
+CLIPS = {
+    "wh40krp_adversary|only war enemies of the imperium|severan dominate lieutenant":
+        (31, (86, 432, 324, 724)),
+    "wh40krp_adversary|only war enemies of the imperium|mekboy": (52, (284, 50, 526, 508)),
+    "wh40krp_adversary|only war enemies of the imperium|ur ghul": (82, (284, 234, 526, 457)),
+    "wh40krp_adversary|only war enemies of the imperium|gargantuan squiggoth":
+        (60, (36, 457, 274, 670)),
+}
+
+# Blocks that print no Wounds at all, checked on the PDF page: the reason the
+# card cannot be built (each needs rules the engine does not have).
+NO_WOUNDS = {
+    "wh40krp_adversary|only war enemies of the imperium|killa kan":
+        "source: vehicle profile (Structural Integrity 8 in place of Wounds, p. 55); "
+        "needs primitive: 40K vehicle damage",
+    "wh40krp_adversary|only war enemies of the imperium|deff dread":
+        "source: vehicle profile (Structural Integrity 25 in place of Wounds, p. 57); "
+        "needs primitive: 40K vehicle damage",
+    "wh40krp_adversary|black crusade tome of fate|mutating tide horde":
+        "source: horde profile (Magnitude 30 in place of Wounds); needs primitive: 40K horde Magnitude",
+    "wh40krp_adversary|black crusade tome of fate|frenzied mob horde":
+        "source: horde profile (Magnitude 30 in place of Wounds); needs primitive: 40K horde Magnitude",
+    "wh40krp_adversary|deathwatch mark of the xenos|irradial cogitator":
+        "source: Wounds printed as a dash",
+}
+
+
+def _book_pdf(book):
+    want = re.sub(r"[^a-z0-9]+", " ", book.replace(":", " - ").casefold()).split()
+    best = None
+    for pdf in PDF_FOLDER.rglob("*.pdf"):
+        name = re.sub(r"[^a-z0-9]+", " ", pdf.stem.casefold()).split()
+        if all(w in name for w in want) and (best is None or len(pdf.stem) < len(best.stem)):
+            best = pdf
+    return best
+
+
+def _reading_lines(page):
+    mid = page.rect.width / 2
+    out = []
+    for block in page.get_text("dict")["blocks"]:
+        for line in block.get("lines", []):
+            text = "".join(span["text"] for span in line["spans"]).strip()
+            if text:
+                column = 0 if line["bbox"][0] < mid - 10 else 1
+                out.append((column, round(line["bbox"][1]), line["bbox"][0], text))
+    return [x[3] for x in sorted(out)]
+
+
+def _profile_run(lines, start):
+    """Lines from a profile heading up to (not including) the next profile's
+    characteristic header."""
+    seen = 0
+    for n in range(start, len(lines)):
+        if re.match(r"^WS\b", lines[n]):
+            seen += 1
+            if seen == 2:
+                # Back up over the next creature's heading lines.
+                cut = n
+                while cut > start and not re.search(r"\d|:", lines[cut - 1]) and cut > n - 3:
+                    cut -= 1
+                return lines[start:cut]
+    return lines[start:start + 80]
+
+
+def _same_creature(fields, text):
+    """True when the text's first characteristic numbers are the row's own."""
+    want = [str(statblock.number(fields.get(k))).zfill(2) for k in statblock.CHARACTERISTICS
+            if statblock.number(fields.get(k)) is not None]
+    if len(want) < 5:
+        return False
+    # 30 lines: the Unnatural-characteristic multipliers ("11", "11" above S
+    # and T) are printed on their own lines before the characteristics.
+    got = re.findall(r"(?<![\d/])\d{2,3}(?![\d/])", "\n".join(text.split("\n")[:30]))
+    it = iter(got)
+    return all(any(g == w for g in it) for w in want)
+
+
+def repair(export):
+    """Store a PDF-text repair for every adversary row whose block lost Wounds."""
+    import fitz  # PyMuPDF, only when building from the owner's sourcebooks
+
+    rule_sources = _scripts("rule_sources")
+    found, docs, pdfs, ordered = {}, {}, {}, {}
+    for r in rule_sources.exported(export):
+        if r.get("fam") != "wh40krp_adversary" or not r.get("full"):
+            continue
+        fields = r.get("f") or {}
+        if statblock.parse(fields, r["full"]).get("wounds") is not None:
+            continue
+        if r["book"] not in pdfs:
+            pdfs[r["book"]] = _book_pdf(r["book"])
+        pdf = pdfs[r["book"]]
+        if pdf is None:
+            continue
+        if pdf not in docs:
+            doc = fitz.open(str(pdf))
+            docs[pdf] = (doc, [re.sub(r"\s+", " ", p.get_text()).casefold() for p in doc])
+        doc, texts = docs[pdf]
+        k = row_key(r["fam"], r["book"], r["name"])
+        if k in CLIPS:
+            page, rect = CLIPS[k]
+            text = doc[page - 1].get_text("text", clip=fitz.Rect(*rect), sort=True).strip()
+            # The box sets Wounds and Total TB flush right on the Movement and
+            # Armour lines; move them to lines of their own after the block so
+            # a wrapped Armour field reads as one field.
+            right = re.findall(r"[ \t]{3,}((?:Wounds|Total TB)\s*:\s*\d+)", text)
+            text = re.sub(r"[ \t]{3,}(?:Wounds|Total TB)\s*:\s*\d+", "", text) + "".join(
+                "\n" + x for x in right)
+            if _same_creature(fields, text) and re.search(r"Wounds\s*:?\s*\d+", text):
+                found[k] = _source_repair.entry(
+                    r["full"], text, f"{_source_repair.relative(pdf)} page {page} (text layer, "
+                    f"profile box {rect})")
+            continue
+        name = re.sub(r"\s+", " ", r["name"]).strip().casefold()
+        for i, page in enumerate(doc):
+            if name not in texts[i]:
+                continue
+            if "wounds" not in texts[i] and (i + 1 >= len(doc) or "wounds" not in texts[i + 1]):
+                continue
+            for j in (i, i + 1):
+                if j < len(doc) and (pdf, j) not in ordered:
+                    ordered[pdf, j] = _reading_lines(doc[j])
+            lines = ordered[pdf, i] + ordered.get((pdf, i + 1), [])
+            hit = None
+            for n, ln in enumerate(lines):
+                if ln.casefold().startswith(name):
+                    run = _profile_run(lines, n)
+                    text = "\n".join(run)
+                    if _same_creature(fields, text) and re.search(r"\bWounds\s*:?\s*\d+", text):
+                        hit = text
+                        break
+            if hit:
+                k = row_key(r["fam"], r["book"], r["name"])
+                found[k] = _source_repair.entry(
+                    r["full"], hit, f"{_source_repair.relative(pdf)} page {i + 1} (text layer)")
+                break
+    _source_repair.save(NAME, found)
+    return found
+
+
+# ---------------------------------------------------------------------------
+# Prose families: the committed translation table
+# ---------------------------------------------------------------------------
+
+
+@lru_cache(maxsize=1)
+def rules_table():
+    if not RULES.exists():
+        return {}
+    raw = json.loads(RULES.read_text(encoding="utf8"))
+    return {row_key(*k.split("|", 2)): dict(v, label=k) for k, v in raw.items()}
+
+
+_OPS = {ast.Add: lambda a, b: a + b, ast.Sub: lambda a, b: a - b,
+        ast.Mult: lambda a, b: a * b, ast.FloorDiv: lambda a, b: a // b}
+
+
+def _arith(text, params):
+    def ev(node):
+        if isinstance(node, ast.Expression):
+            return ev(node.body)
+        if isinstance(node, ast.Constant) and type(node.value) is int:
+            return node.value
+        if isinstance(node, ast.Name):
+            return int(params[node.id])
+        if isinstance(node, ast.BinOp) and type(node.op) in _OPS:
+            return _OPS[type(node.op)](ev(node.left), ev(node.right))
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
+            return -ev(node.operand)
+        if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+                and node.func.id in FUNCTIONS and not node.keywords):
+            return FUNCTIONS[node.func.id](*(ev(a) for a in node.args))
+        raise ValueError("unsupported template expression " + text)
+    return ev(ast.parse(text, mode="eval"))
+
+
+def threshold(pr, wpb, target):
+    """Dark Heresy (1st edition) manifestation: the Power Roll is Psy Rating
+    d10 plus Willpower Bonus against the power's Threshold. Returned as the d20
+    check modifier against DC 15 with the same success chance (idioms)."""
+    dist = {0: 1.0}
+    for _ in range(max(1, pr)):
+        nxt = {}
+        for total, p in dist.items():
+            for face in range(1, 11):
+                nxt[total + face] = nxt.get(total + face, 0) + p / 10
+        dist = nxt
+    chance = sum(p for total, p in dist.items() if total + wpb >= target)
+    return int(round(chance * 20)) - (21 - idioms.REFERENCE_DC)
+
+
+def focus(wp, pr, modifier):
+    """Focus Power Test (Rogue Trader, Deathwatch, Black Crusade, Only War):
+    Willpower plus 5 x Psy Rating plus the power's difficulty, as the d20 check
+    modifier against DC 15 (idiom table)."""
+    return (wp + 5 * pr + modifier) // 5 - (21 - idioms.REFERENCE_DC)
+
+
+FUNCTIONS = {"threshold": threshold, "focus": focus, "feet": lambda m: idioms.feet(m),
+             "half": lambda x: x // 2, "min": min}
+
+
+TEMPLATE_DICE = re.compile(r"^=\{(.+?)\}d(\d+)(?:\{(.+?)\})?$")
+
+
+EMBEDDED = re.compile(r"\$([a-z_]+)")
+
+
+def instantiate(value, params):
+    """Fill a rule template. ``"$x"`` is a parameter; ``"test.$kind"`` a
+    string with a parameter inside; ``"={expr}"`` an integer expression over
+    parameters; ``"={n}dF{b}"`` a dice string with expression count and bonus
+    (``"={2*pr}d10"``, ``"={2}d10{2*pr}"``). ``{"$tiers": {"from": a, "upto":
+    expr, "effects": [...]}}`` is a list of degree tiers, one per k from a to
+    the expression's value (at least a), each tier's effects filled with the
+    parameter ``k`` as well: an Overbleed or Degrees of Success step that the
+    power's own numbers bound."""
+    if isinstance(value, dict) and set(value) == {"$tiers"}:
+        spec = value["$tiers"]
+        start = spec.get("from", 1)
+        upto = max(start, _arith(spec["upto"][2:-1], params) if isinstance(spec["upto"], str)
+                   else spec["upto"])
+        return [dict(min=k, effects=instantiate(copy.deepcopy(spec["effects"]), dict(params, k=k)))
+                for k in range(start, min(upto, 100) + 1)]
+    if isinstance(value, dict):
+        return {k: instantiate(v, params) for k, v in value.items()}
+    if isinstance(value, list):
+        out = []
+        for v in value:
+            if isinstance(v, dict) and set(v) == {"$repeat"}:
+                # {"$repeat": {"times": expr, "effects": [...]}}: the effects
+                # written ``times`` times in place (one Overbleed bolt per
+                # step, each with its own test).
+                spec = v["$repeat"]
+                times = instantiate(spec["times"], params)
+                for _ in range(max(0, min(times, 100))):
+                    out.extend(instantiate(copy.deepcopy(spec["effects"]), params))
+            else:
+                out.append(instantiate(v, params))
+        return out
+    if isinstance(value, str) and value.startswith("$"):
+        return params[value[1:]]
+    if isinstance(value, str) and "$" in value and not value.startswith("="):
+        return EMBEDDED.sub(lambda m: str(params[m[1]]), value)
+    if isinstance(value, str) and value.startswith("="):
+        m = TEMPLATE_DICE.match(value)
+        if m:
+            n = _arith(m[1], params)
+            b = _arith(m[3], params) if m[3] else 0
+            if n < 1:
+                raise ValueError("template gives no dice " + value)
+            return f"{n}d{m[2]}" + (f"{b:+d}" if b else "")
+        if value.startswith("={") and value.endswith("}"):
+            return _arith(value[2:-1], params)
+    return value
+
+
+# Defaults a sample compile uses to validate a template (a Psy Rating 3
+# psyker with Willpower 40, a Space Marine-grade sheet).
+SAMPLE = dict(pr=3, wp=40, ws=40, bs=40, sb=4, tb=4, wpb=4, wsb=4, bsb=4, accuracy=4,
+              dice="2d10", bonus=6, max_range=100, kind="fear", skill="awareness", ag=40, agb=4,
+              per=40, perb=4, t=40, s=40, fel=40, felb=4, intb=4, sense="sight")
+
+
+def _validate(rule, pools=()):
+    abilities = _scripts("abilities")
+    pools = {k: {"max": 9} for k in (rule.get("cost") or {})} | {k: {"max": 9} for k in pools}
+    for e in rule["effects"]:
+        abilities.validate_effect(e, pools)
+    unknown = set(rule) - abilities.KEYS
+    if unknown:
+        raise ValueError("unknown rule keys " + str(unknown))
+    if rule.get("time") not in abilities.TIMES:
+        raise ValueError("invalid time " + str(rule.get("time")))
+
+
+def compile_entry(family, name, book=None, **params):
+    """(rule, receipt) for a translated talent or psychic power. ``params``
+    fill the entry's declared parameters (Psy Rating ``pr`` and so on)."""
+    entry = _entry(family, book, name)
+    if entry is None:
+        raise KeyError(f"no translated {family} {name}")
+    if "rule" not in entry:
+        raise Unsupported(entry.get("gap", "untranslated"))
+    missing = [p for p in entry.get("params", []) if p not in params]
+    if missing:
+        raise ValueError("missing parameters " + ", ".join(missing))
+    rule = instantiate(copy.deepcopy(entry["rule"]), params)
+    _validate(rule)
+    receipt = dict(source=entry["label"], sha256=entry["sha256"], kind=entry.get("kind"),
+                   idiom=FIXTURE_LABEL)
+    if entry.get("omitted"):
+        receipt["omitted"] = list(entry["omitted"])
+    if entry.get("text_sha256"):
+        # The rule read from the book's own text (private OCR), pinned here.
+        receipt["text_source"] = entry["text_source"]
+        receipt["text_sha256"] = entry["text_sha256"]
+    return rule, receipt
+
+
+def _entry(family, book, name):
+    table = rules_table()
+    hit = table.get(row_key(family, book, name))
+    if hit is None and book is None:
+        hits = [v for k, v in table.items() if k.startswith(family + "|") and k.endswith("|" + fold(name))]
+        hit = hits[0] if hits else None
+    return hit
+
+
+# ---------------------------------------------------------------------------
+# Codex rows
+# ---------------------------------------------------------------------------
+
+
+@lru_cache(maxsize=None)
+def _result(family, book, name):
+    """(converted, gap) for one Codex row of the four families."""
+    try:
+        if family == "wh40krp_adversary":
+            if row_key(family, book, name) in hand.BLOCKED:
+                return False, hand.BLOCKED[row_key(family, book, name)]
+            entry = adversaries().get(row_key(family, book, name))
+            if entry is None:
+                return False, "source: no full-text stat block in the export"
+            card, _ = creature_card(entry)
+            _validate_card(card)
+            report, _ = creature_report(row_key(family, book, name), reviewed=True)
+            if not report["ready"]:
+                return False, "invalid card: " + "; ".join(map(str, report["errors"]))[:120]
+            return True, None
+        if family == "wh40krp_weapon":
+            w = weapon_index().get(row_key(family, book, name))
+            if w is None:
+                return False, "source: not in reference/wh40krp_weapon_index.json"
+            compile_weapon(name, characteristic=40, book=book, strength_bonus=SAMPLE["sb"])
+            return True, None
+        entry = _entry(family, book, name)
+        if entry is None:
+            return False, "untranslated"
+        if "rule" not in entry:
+            return False, entry.get("gap") or "untranslated"
+        compile_entry(family, name, book, **{p: SAMPLE[p] for p in entry.get("params", [])})
+        return True, None
+    except Unsupported as exc:
+        return False, exc.tag
+    except (ValueError, KeyError) as exc:
+        return False, "invalid rule: " + str(exc)
+
+
+def _validate_card(card):
+    for rule in card["abilities"].values():
+        _validate(rule)
+
+
+def codex_converted(edition, family, book, name):
+    if edition != EDITION or family not in FAMILIES:
+        return False
+    return _result(family, book, name)[0]
+
+
+def codex_gap(edition, family, book, name):
+    if edition != EDITION or family not in FAMILIES:
+        return None
+    return _result(family, book, name)[1]
+
+
+def codex_rows():
+    """(family, book, name) of every row in the tracked Codex registry."""
+    rule_sources = _scripts("rule_sources")
+    for r in rule_sources.registry():
+        if r["fam"] in FAMILIES:
+            yield r["fam"], r["book"], r["name"]
+
+
+def report(rows=None):
+    counts, gaps, examples = Counter(), Counter(), {}
+    for family, book, name in rows if rows is not None else codex_rows():
+        ok, gap = _result(family, book, name)
+        counts[family, ok] += 1
+        if not ok:
+            tag = f"{family}: {gap}"
+            gaps[tag] += 1
+            examples.setdefault(tag, [])
+            if len(examples[tag]) < 3:
+                examples[tag].append(name)
+    return counts, gaps, examples
+
+
+def markdown(rows=None):
+    counts, gaps, examples = report(rows)
+    lines = ["| Family | Rows | Converted |", "|---|---:|---:|"]
+    for family in FAMILIES:
+        n = counts[family, True] + counts[family, False]
+        lines.append(f"| {family} | {n} | {counts[family, True]} |")
+    lines += ["", "| Gap | Rows | Examples |", "|---|---:|---|"]
+    for tag, n in sorted(gaps.items(), key=lambda kv: (-kv[1], kv[0])):
+        lines.append(f"| {tag} | {n} | {'; '.join(examples[tag])} |")
+    return "\n".join(lines)
+
+
+def check_receipts(rows):
+    """Rows whose full text no longer matches a committed sha256."""
+    bad = []
+    table = rules_table()
+    for r in rows:
+        if r["fam"] not in FAMILIES or not r.get("full"):
+            continue
+        k = row_key(r["fam"], r["book"], r["name"])
+        entry = adversaries().get(k) if r["fam"] == "wh40krp_adversary" else table.get(k)
+        if entry and entry.get("sha256") != digest(r["full"]):
+            bad.append(k)
+    return bad
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    p.add_argument("--build", type=Path, help="rewrite adversaries.json from the private export")
+    p.add_argument("--check", type=Path, help="verify committed sha256 receipts against the export")
+    p.add_argument("--repair", type=Path, help="find PDF-text repairs for blocks that lost Wounds")
+    args = p.parse_args(argv)
+    rule_sources = _scripts("rule_sources")
+    if args.repair:
+        found = repair(args.repair)
+        print(f"repaired {len(found)} (store {_source_repair.path(NAME)})")
+    if args.build:
+        rows = list(rule_sources.exported(args.build))
+        ADVERSARIES.write_text(json.dumps(build_adversaries(rows), indent=1, ensure_ascii=False)
+                               + "\n", encoding="utf8")
+        adversaries.cache_clear()
+    if args.check:
+        bad = check_receipts(rule_sources.exported(args.check))
+        print(f"{len(bad)} receipt mismatches" + (": " + ", ".join(bad[:20]) if bad else ""))
+        return 1 if bad else 0
+    print(markdown())
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

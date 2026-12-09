@@ -1,0 +1,1361 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Miniatures Handbook — Feats, Spells, Healer Spell List, Magic Items,
+# Chapter 4 Monsters & Healer Companion Progression
+#
+# Cross-Book Canonical Deduplication Note:
+#   - Feats already canonically reprinted in complete_arcane (Mage Slayer, all 8
+#     Sudden Metamagic feats), complete_warrior (Close-Quarters Fighting, Dash,
+#     Shield Charge, Shield Slam), complete_adventurer (Danger Sense, Extraordinary
+#     Concentration), complete_mage (Retributive Spell), and libris_mortis
+#     (Daunting Presence) are omitted here.
+#   - Spells already canonically reprinted in spell_compendium and complete_arcane
+#     are omitted from [[spells]]; Close Wounds, Panacea, Revivify, and all 55 PHB
+#     Healer spells are mapped onto the Healer 0th–9th spell list via 58
+#     spell_list_extensions entries.
+#   - Magic items reprinted in magic_item_compendium / complete_mage / complete_warrior
+#     are omitted; Miniatures Handbook-exclusive items (including Belt of
+#     Magnificence +2/+4/+6, Rod of Blocking, Staff of Displacement, and Staff of
+#     Rapid Barrage) are authored below.
+#   - Chapter 4 monsters reprinted in dragon_magic (Aspect of Bahamut, Aspect of
+#     Tiamat), races_of_the_wild (Catfolk), and sandstorm (Crucian) are omitted.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Net-New Miniatures Handbook Feats (12, Ch. 1, pp. 25–29)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Double Hit"
+name = "Double Hit"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Reflexes" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+]
+summary = "Whenever making an attack of opportunity while wielding two weapons, you may also attack the same target with your off-hand weapon (applying normal Two-Weapon Fighting penalties to both attacks)."
+page = 25
+
+[[feats]]
+id = "Grant Move Action, Extra"
+name = "Grant Move Action, Extra"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Grant Move Action"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Marshal", min_level = 4 } }], min_count = 1 } },
+  ] },
+]
+effects = [
+  { phase = "feat", action = { action = "modify_variable", names = ["GrantMoveActionUses"], expression = "1", source = { source = "miniatures", reason = "Grant Move Action, Extra" } }, source = { source = "miniatures", reason = "Grant Move Action, Extra" } },
+]
+summary = "Use your Marshal Grant Move Action ability one additional time per day (repeatable; multiple selections stack)."
+page = 26
+
+[[feats]]
+id = "Greater Powerful Charge"
+name = "Greater Powerful Charge"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { size_at_least = { size = "M" } },
+  { total_bab = { min = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Powerful Charge" }], excluded = [], min_count = 1 } },
+]
+summary = "Treat your size as one category larger when calculating Powerful Charge bonus damage on a successful unmounted charge attack: Medium +2d6, Large +3d6, Huge +4d6, Gargantuan +6d6, Colossal +8d6."
+page = 26
+
+[[feats]]
+id = "Hurling Charge"
+name = "Hurling Charge"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Quick Draw" }], excluded = [], min_count = 1 } },
+]
+summary = "When charging at least 10 ft., draw and hurl a thrown weapon as a free action along the charge path (from at least 10 ft. away) in addition to making your normal melee attack at the end of the charge (+2 charge attack bonus applies to both)."
+page = 27
+
+[[feats]]
+id = "Martial Throw"
+name = "Martial Throw"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+]
+summary = "Make an unarmed melee touch attack and roll an opposed Dexterity check (+4 per size above Medium, -4 per size below; defender +4 if 4+ legs or exceptionally stable); on success, swap spaces with the target without provoking AoOs."
+page = 27
+
+[[feats]]
+id = "Mounted Casting"
+name = "Mounted Casting"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain a +10 bonus on Concentration checks made to cast spells while mounted."
+page = 27
+
+[[feats]]
+id = "Powerful Charge"
+name = "Powerful Charge"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { size_at_least = { size = "M" } },
+  { total_bab = { min = 1 } },
+]
+summary = "When you make an unmounted charge and hit with a melee attack, deal extra damage on that single charge strike based on size: Medium +1d8, Large +2d6, Huge +3d6, Gargantuan +4d6, Colossal +6d6."
+page = 27
+
+[[feats]]
+id = "Pushback"
+name = "Pushback"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 17 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Bull Rush" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "Once per round after hitting an adjacent foe of your size or smaller in melee, make a free bull rush without provoking AoOs to push the foe back 5 ft. (optionally spending your round's 5-ft. step to enter the vacated square)."
+page = 27
+
+[[feats]]
+id = "Reckless Charge"
+name = "Reckless Charge"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 1 } },
+]
+summary = "Before rolling a charge attack, optionally take a -4 penalty to AC until your next turn (instead of the standard -2 charge AC penalty) to gain a +4 bonus on the charge attack roll (instead of +2)."
+page = 27
+
+[[feats]]
+id = "Second Wind"
+name = "Second Wind"
+feat_types = ["General"]
+summary = "Once per day as a free action on your turn, heal hit point damage equal to your Constitution modifier (minimum 1 HP)."
+page = 28
+
+[[feats]]
+id = "Sidestep"
+name = "Sidestep"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 15 } },
+  { skill_ranks = { specs = [{ name = "Tumble", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mobility" }], excluded = [], min_count = 1 } },
+]
+summary = "Once per round immediately after making an attack of opportunity, take a free 5-ft. step that neither provokes AoOs nor counts against your movement or 5-ft. step on your next turn."
+page = 28
+
+[[feats]]
+id = "Twin Sword Style"
+name = "Twin Sword Style"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+]
+summary = "While fighting with two blades chosen from dagger, longsword, rapier, scimitar, or short sword, designate one melee opponent on your turn to gain a +2 armor bonus to AC against that foe's attacks (lost whenever denied Dex bonus to AC; stacks with armor)."
+page = 29
+
+# ------------------------------------------------------------------------------
+# Section 2: Exclusive Miniatures Handbook Spells (4, Ch. 2, pp. 35, 40)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Curse of Petty Failing"
+name = "Curse of Petty Failing"
+school = "Necromancy"
+class_levels = { Cleric = 3 }
+summary = "V, S, DF; 1 std; Close (one creature); 1 min/level; Save: None, SR Yes. Inflicts a -2 penalty on all attack rolls and saving throws."
+page = 35
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 min./level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Curse of Petty Failing (Legion's)"
+name = "Curse of Petty Failing (Legion's)"
+school = "Necromancy"
+class_levels = { Cleric = 5 }
+summary = "V, S, DF; 1 std; Medium (enemies in 20-ft.-radius burst); 1 min/level; Save: None, SR Yes. Inflicts a -2 penalty on attack rolls and saving throws on all enemies within a 20-ft.-radius burst."
+page = 35
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 min./level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Undeniable Gravity"
+name = "Undeniable Gravity"
+school = "Transmutation"
+class_levels = { Bard = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M; 1 std; Long (one flying creature); 1 min/level; Will negates, SR Yes. Pulls target flying creature downward 60 ft. at the start of each of its turns (inflicting falling damage if forced into the ground without sufficient flight control to stall)."
+page = 40
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "long", duration = "1 min./level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Undeniable Gravity (Legion's)"
+name = "Undeniable Gravity (Legion's)"
+school = "Transmutation"
+class_levels = { Bard = 4, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M; 1 std; Long (flying creatures in 20-ft.-radius burst); 1 min/level; Will negates, SR Yes. Functions as Undeniable Gravity, forcing all flying creatures caught in a 20-ft.-radius burst downward 60 ft. each round."
+page = 40
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "long", duration = "1 min./level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+# ------------------------------------------------------------------------------
+# Section 3: Healer 0th–9th Spell List Extensions (58, Ch. 2, pp. 31–32)
+# ------------------------------------------------------------------------------
+
+# --- 0-Level Healer Spells (Orisons) ---
+
+[[spell_list_extensions]]
+spell = "Create Water"
+source_book = "phb"
+class_levels = { Healer = 0 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Cure Minor Wounds"
+source_book = "phb"
+class_levels = { Healer = 0 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Deathwatch"
+source_book = "phb"
+class_levels = { Healer = 0 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Detect Magic"
+source_book = "phb"
+class_levels = { Healer = 0 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Detect Poison"
+source_book = "phb"
+class_levels = { Healer = 0 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Light"
+source_book = "phb"
+class_levels = { Healer = 0 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Mending"
+source_book = "phb"
+class_levels = { Healer = 0 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Purify Food and Drink"
+source_book = "phb"
+class_levels = { Healer = 0 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Read Magic"
+source_book = "phb"
+class_levels = { Healer = 0 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Virtue"
+source_book = "phb"
+class_levels = { Healer = 0 }
+page = 31
+
+# --- 1st-Level Healer Spells ---
+
+[[spell_list_extensions]]
+spell = "Bless Water"
+source_book = "phb"
+class_levels = { Healer = 1 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Cure Light Wounds"
+source_book = "phb"
+class_levels = { Healer = 1 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Goodberry"
+source_book = "phb"
+class_levels = { Healer = 1 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Protection from Evil"
+source_book = "phb"
+class_levels = { Healer = 1 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Remove Fear"
+source_book = "phb"
+class_levels = { Healer = 1 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Remove Paralysis"
+source_book = "phb"
+class_levels = { Healer = 1 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Sanctuary"
+source_book = "phb"
+class_levels = { Healer = 1 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Speak with Animals"
+source_book = "phb"
+class_levels = { Healer = 1 }
+page = 31
+
+# --- 2nd-Level Healer Spells ---
+
+[[spell_list_extensions]]
+spell = "Calm Emotions"
+source_book = "phb"
+class_levels = { Healer = 2 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Close Wounds"
+source_book = "spell_compendium"
+class_levels = { Healer = 2 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Cure Moderate Wounds"
+source_book = "phb"
+class_levels = { Healer = 2 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Delay Poison"
+source_book = "phb"
+class_levels = { Healer = 2 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Gentle Repose"
+source_book = "phb"
+class_levels = { Healer = 2 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Lesser Restoration"
+source_book = "phb"
+class_levels = { Healer = 2 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Remove Blindness/Deafness"
+source_book = "phb"
+class_levels = { Healer = 2 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Remove Disease"
+source_book = "phb"
+class_levels = { Healer = 2 }
+page = 31
+
+# --- 3rd-Level Healer Spells ---
+
+[[spell_list_extensions]]
+spell = "Create Food and Water"
+source_book = "phb"
+class_levels = { Healer = 3 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Cure Serious Wounds"
+source_book = "phb"
+class_levels = { Healer = 3 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Neutralize Poison"
+source_book = "phb"
+class_levels = { Healer = 3 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Remove Curse"
+source_book = "phb"
+class_levels = { Healer = 3 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Restoration"
+source_book = "phb"
+class_levels = { Healer = 3 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Status"
+source_book = "phb"
+class_levels = { Healer = 3 }
+page = 31
+
+# --- 4th-Level Healer Spells ---
+
+[[spell_list_extensions]]
+spell = "Cure Critical Wounds"
+source_book = "phb"
+class_levels = { Healer = 4 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Death Ward"
+source_book = "phb"
+class_levels = { Healer = 4 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Freedom of Movement"
+source_book = "phb"
+class_levels = { Healer = 4 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Mass Cure Light Wounds"
+source_book = "phb"
+class_levels = { Healer = 4 }
+page = 31
+
+[[spell_list_extensions]]
+spell = "Panacea"
+source_book = "spell_compendium"
+class_levels = { Healer = 4 }
+page = 32
+
+# --- 5th-Level Healer Spells ---
+
+[[spell_list_extensions]]
+spell = "Atonement"
+source_book = "phb"
+class_levels = { Healer = 5 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Break Enchantment"
+source_book = "phb"
+class_levels = { Healer = 5 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Mass Cure Moderate Wounds"
+source_book = "phb"
+class_levels = { Healer = 5 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Raise Dead"
+source_book = "phb"
+class_levels = { Healer = 5 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Revivify"
+source_book = "spell_compendium"
+class_levels = { Healer = 5 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Stone to Flesh"
+source_book = "phb"
+class_levels = { Healer = 5 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "True Seeing"
+source_book = "phb"
+class_levels = { Healer = 5 }
+page = 32
+
+# --- 6th-Level Healer Spells ---
+
+[[spell_list_extensions]]
+spell = "Greater Restoration"
+source_book = "phb"
+class_levels = { Healer = 6 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Heal"
+source_book = "phb"
+class_levels = { Healer = 6 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Heroes' Feast"
+source_book = "phb"
+class_levels = { Healer = 6 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Mass Cure Serious Wounds"
+source_book = "phb"
+class_levels = { Healer = 6 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Regenerate"
+source_book = "phb"
+class_levels = { Healer = 6 }
+page = 32
+
+# --- 7th-Level Healer Spells ---
+
+[[spell_list_extensions]]
+spell = "Mass Cure Critical Wounds"
+source_book = "phb"
+class_levels = { Healer = 7 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Repulsion"
+source_book = "phb"
+class_levels = { Healer = 7 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Resurrection"
+source_book = "phb"
+class_levels = { Healer = 7 }
+page = 32
+
+# --- 8th-Level Healer Spells ---
+
+[[spell_list_extensions]]
+spell = "Discern Location"
+source_book = "phb"
+class_levels = { Healer = 8 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Holy Aura"
+source_book = "phb"
+class_levels = { Healer = 8 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Mass Heal"
+source_book = "phb"
+class_levels = { Healer = 8 }
+page = 32
+
+# --- 9th-Level Healer Spells ---
+
+[[spell_list_extensions]]
+spell = "Foresight"
+source_book = "phb"
+class_levels = { Healer = 9 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Gate"
+source_book = "phb"
+class_levels = { Healer = 9 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "True Resurrection"
+source_book = "phb"
+class_levels = { Healer = 9 }
+page = 32
+
+# ------------------------------------------------------------------------------
+# Section 4: Exclusive Miniatures Handbook Magic Items (6, Ch. 2, pp. 41–42)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Rod of Blocking"
+name = "Rod of Blocking"
+cost_gp = 6000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Rod"]
+slot = "none"
+page = 41
+summary = "Iron tactical rod (CL 9th): 1/day command creates an immobile, invisible 5-ft.-by-5-ft. Wall of Force along a square boundary within 10 ft. for 5 rounds, blocking movement and line of effect."
+
+[[equipment]]
+id = "Staff of Displacement"
+name = "Staff of Displacement"
+cost_gp = 30375.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "weapon"
+page = 42
+summary = "Battlefield-positioning staff (CL 8th; 50 charges): casts Benign Transposition (1 charge), Slide (1 charge), Baleful Transposition (2 charges), and Greater Slide (2 charges)."
+
+[[equipment]]
+id = "Staff of Rapid Barrage"
+name = "Staff of Rapid Barrage"
+cost_gp = 22500.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "weapon"
+page = 42
+summary = "Artillery staff (CL 9th; 50 charges): casts Magic Missile (1 charge), Fireball (2 charges), and Quickened Magic Missile as a swift action (2 charges)."
+
+[[equipment]]
+id = "Belt of Magnificence +2"
+name = "Belt of Magnificence +2"
+cost_gp = 25000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Belt"]
+slot = "waist"
+page = 42
+summary = "Ornate gold-and-platinum buckle belt (CL 16th) granting a +2 enhancement bonus to all six ability scores (Strength, Dexterity, Constitution, Intelligence, Wisdom, and Charisma)."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "miniatures", reason = "Belt of Magnificence +2" } } }, source = { source = "miniatures", reason = "Belt of Magnificence +2" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.DEX", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "miniatures", reason = "Belt of Magnificence +2" } } }, source = { source = "miniatures", reason = "Belt of Magnificence +2" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CON", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "miniatures", reason = "Belt of Magnificence +2" } } }, source = { source = "miniatures", reason = "Belt of Magnificence +2" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.INT", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "miniatures", reason = "Belt of Magnificence +2" } } }, source = { source = "miniatures", reason = "Belt of Magnificence +2" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.WIS", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "miniatures", reason = "Belt of Magnificence +2" } } }, source = { source = "miniatures", reason = "Belt of Magnificence +2" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "miniatures", reason = "Belt of Magnificence +2" } } }, source = { source = "miniatures", reason = "Belt of Magnificence +2" } },
+]
+
+[[equipment]]
+id = "Belt of Magnificence +4"
+name = "Belt of Magnificence +4"
+cost_gp = 100000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Belt"]
+slot = "waist"
+page = 42
+summary = "Ornate gold-and-platinum buckle belt (CL 16th) granting a +4 enhancement bonus to all six ability scores (Strength, Dexterity, Constitution, Intelligence, Wisdom, and Charisma)."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "miniatures", reason = "Belt of Magnificence +4" } } }, source = { source = "miniatures", reason = "Belt of Magnificence +4" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.DEX", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "miniatures", reason = "Belt of Magnificence +4" } } }, source = { source = "miniatures", reason = "Belt of Magnificence +4" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CON", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "miniatures", reason = "Belt of Magnificence +4" } } }, source = { source = "miniatures", reason = "Belt of Magnificence +4" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.INT", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "miniatures", reason = "Belt of Magnificence +4" } } }, source = { source = "miniatures", reason = "Belt of Magnificence +4" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.WIS", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "miniatures", reason = "Belt of Magnificence +4" } } }, source = { source = "miniatures", reason = "Belt of Magnificence +4" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "miniatures", reason = "Belt of Magnificence +4" } } }, source = { source = "miniatures", reason = "Belt of Magnificence +4" } },
+]
+
+[[equipment]]
+id = "Belt of Magnificence +6"
+name = "Belt of Magnificence +6"
+cost_gp = 200000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Belt"]
+slot = "waist"
+page = 42
+summary = "Ornate gold-and-platinum buckle belt (CL 16th) granting a +6 enhancement bonus to all six ability scores (Strength, Dexterity, Constitution, Intelligence, Wisdom, and Charisma)."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Enhancement", source = { source = "miniatures", reason = "Belt of Magnificence +6" } } }, source = { source = "miniatures", reason = "Belt of Magnificence +6" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.DEX", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Enhancement", source = { source = "miniatures", reason = "Belt of Magnificence +6" } } }, source = { source = "miniatures", reason = "Belt of Magnificence +6" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CON", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Enhancement", source = { source = "miniatures", reason = "Belt of Magnificence +6" } } }, source = { source = "miniatures", reason = "Belt of Magnificence +6" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.INT", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Enhancement", source = { source = "miniatures", reason = "Belt of Magnificence +6" } } }, source = { source = "miniatures", reason = "Belt of Magnificence +6" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.WIS", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Enhancement", source = { source = "miniatures", reason = "Belt of Magnificence +6" } } }, source = { source = "miniatures", reason = "Belt of Magnificence +6" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Enhancement", source = { source = "miniatures", reason = "Belt of Magnificence +6" } } }, source = { source = "miniatures", reason = "Belt of Magnificence +6" } },
+]
+
+# ------------------------------------------------------------------------------
+# Section 5: Chapter 4 Monsters (32, Ch. 4, pp. 50–72)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Abyssal Eviscerator"
+name = "Abyssal Eviscerator"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 10, DEX = 2, CON = 10, INT = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "playable"
+racial_hd = 4
+racial_hit_die = 8
+level_adjustment = 3
+damage_reduction = ["5/cold iron or good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Abyssal Eviscerator natural armor" } } }, source = { source = "miniatures", reason = "Abyssal Eviscerator natural armor" } },
+]
+summary = "Medium CE extraplanar tanar'ri outsider (CR 4; 4d8 RHD + LA +3; +7 NA; DR 5/cold iron or good). Deafened demon shock-trooper immune to electricity, poison, and sonic/language effects, with acid/cold/fire resistance 10, 2 claws (1d8+5), and Rend (2d8+7)."
+page = 50
+
+[[races]]
+id = "Aspect of Asmodeus"
+name = "Aspect of Asmodeus"
+size = "L"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 10, DEX = 4, CON = 10, INT = 8, WIS = 8, CHA = 10 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+damage_reduction = ["10/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Aspect of Asmodeus natural armor" } } }, source = { source = "miniatures", reason = "Aspect of Asmodeus natural armor" } },
+]
+summary = "Large LE extraplanar outsider avatar (CR 9; 10d8 HD; +10 NA; DR 10/good; SR 20). Wields replica Ruby Rod (acid/frost/lightning blast or melee strike), Aura of Submission, fire/poison immunity, acid/cold resistance 10, and See in Darkness."
+page = 51
+
+[[races]]
+id = "Aspect of Demogorgon"
+name = "Aspect of Demogorgon"
+size = "L"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 12, DEX = 4, CON = 10, INT = 6, WIS = 6, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+damage_reduction = ["10/cold iron and good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Aspect of Demogorgon natural armor" } } }, source = { source = "miniatures", reason = "Aspect of Demogorgon natural armor" } },
+]
+summary = "Large CE extraplanar outsider avatar (CR 9; 9d8 HD; +10 NA; DR 10/cold iron and good; SR 19). Two-headed demon prince aspect with Dual Actions/All-Around Vision, 2 rotting tentacles + bite, and Beguiling/Confusing Gaze."
+page = 52
+
+[[races]]
+id = "Aspect of Hextor"
+name = "Aspect of Hextor"
+size = "L"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 10, DEX = 4, CON = 8, INT = 4, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+damage_reduction = ["10/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Aspect of Hextor natural armor" } } }, source = { source = "miniatures", reason = "Aspect of Hextor natural armor" } },
+]
+summary = "Large LE extraplanar outsider avatar (CR 8; 8d8 HD; +8 NA; DR 10/good). Six-armed war-tyrant avatar with Multiweapon Fighting attacking simultaneously with flail, battleaxe, longsword, mace, pick, and spiked gauntlet; All-Around Vision."
+page = 52
+
+[[races]]
+id = "Aspect of Kord"
+name = "Aspect of Kord"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Extraplanar", "Good"]
+ability_adjustments = { STR = 16, DEX = 4, CON = 12, INT = 2, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+damage_reduction = ["10/evil"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Aspect of Kord natural armor" } } }, source = { source = "miniatures", reason = "Aspect of Kord natural armor" } },
+]
+summary = "Large CG extraplanar outsider avatar (CR 9; 9d8 HD; +8 NA; DR 10/evil; SR 19). Mighty brawler wielding a Large +2 greatsword, Strength Surge, Powerful Charge, and fear immunity."
+page = 53
+
+[[races]]
+id = "Aspect of Lolth"
+name = "Aspect of Lolth"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 8, DEX = 8, CON = 8, INT = 6, WIS = 6, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+damage_reduction = ["10/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Aspect of Lolth natural armor" } } }, source = { source = "miniatures", reason = "Aspect of Lolth natural armor" } },
+]
+summary = "Large CE extraplanar outsider avatar (CR 9; 10d8 HD; climb 30 ft.; +9 NA; DR 10/good; SR 20). Drider-like spider-queen avatar with virulent Con-damage bite poison, Web spittle, and divine/darkness SLAs."
+page = 53
+
+[[races]]
+id = "Aspect of Mephistopheles"
+name = "Aspect of Mephistopheles"
+size = "L"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 12, DEX = 6, CON = 10, INT = 6, WIS = 6, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+damage_reduction = ["10/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Aspect of Mephistopheles natural armor" } } }, source = { source = "miniatures", reason = "Aspect of Mephistopheles natural armor" } },
+]
+summary = "Large LE extraplanar outsider avatar (CR 9; 9d8 HD; fly 60 ft. average; +10 NA; DR 10/good; SR 19). Winged archdevil avatar wielding a flaming ranseur and 30-ft. Hellfire breath cone (half fire, half unholy hellfire bypassing fire resistance)."
+page = 54
+
+[[races]]
+id = "Aspect of Nerull"
+name = "Aspect of Nerull"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar"]
+ability_adjustments = { STR = 8, DEX = 6, CON = 8, INT = 6, WIS = 8, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+damage_reduction = ["10/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Aspect of Nerull natural armor" } } }, source = { source = "miniatures", reason = "Aspect of Nerull natural armor" } },
+]
+summary = "Medium NE extraplanar outsider avatar (CR 9; 9d8 HD; fly 40 ft. good; +9 NA; DR 10/good; SR 20). Skeletal reaper avatar wielding replica Lifecutter scythe (+negative energy damage and paralysis/life-drain) with Death Aura and Rebuke Undead."
+page = 54
+
+[[races]]
+id = "Aspect of Orcus"
+name = "Aspect of Orcus"
+size = "L"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 14, DEX = 2, CON = 12, INT = 6, WIS = 6, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+damage_reduction = ["10/cold iron and good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Aspect of Orcus natural armor" } } }, source = { source = "miniatures", reason = "Aspect of Orcus natural armor" } },
+]
+summary = "Large CE extraplanar outsider avatar (CR 9; 9d8 HD; fly 40 ft. poor; +10 NA; DR 10/cold iron and good; SR 19). Goat-headed demon prince of undeath wielding a skull-tipped unholy mace, venomous tail sting, and necrotic SLAs."
+page = 55
+
+[[races]]
+id = "Aspect of Vecna"
+name = "Aspect of Vecna"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar"]
+ability_adjustments = { STR = 4, DEX = 6, CON = 6, INT = 12, WIS = 8, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+damage_reduction = ["10/good and magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Aspect of Vecna natural armor" } } }, source = { source = "miniatures", reason = "Aspect of Vecna natural armor" } },
+]
+summary = "Medium NE extraplanar outsider avatar (CR 9; 9d8 HD; +8 NA; DR 10/good and magic; SR 21). One-eyed, one-handed archlich god-avatar with paralyzing touch/dagger, Arcane Sight, Dispel Magic, Enervation, and Eyebite SLAs."
+page = 55
+
+[[races]]
+id = "Bright Naga"
+name = "Bright Naga"
+size = "L"
+speed_feet = 40
+creature_type = "Aberration"
+ability_adjustments = { STR = 6, DEX = 4, CON = 6, INT = 0, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Bright Naga natural armor" } } }, source = { source = "miniatures", reason = "Bright Naga natural armor" } },
+]
+summary = "Large aberration (CR 3; 5d8 HD; Space/Reach 10 ft./5 ft.; +5 NA). Chromatic-scaled lesser naga combining a nonvenomous bite (2d6+4) with Mockery Magic (casts one chosen 1st-level evocation/illusion spell such as Magic Missile or Color Spray at will as a SLA)."
+page = 56
+
+[[races]]
+id = "Cave Troll"
+name = "Cave Troll"
+size = "L"
+speed_feet = 30
+creature_type = "Giant"
+ability_adjustments = { STR = 18, DEX = 2, CON = 16, INT = -6, WIS = -2, CHA = -4 }
+vision = ["Darkvision (90 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Cave Troll natural armor" } } }, source = { source = "miniatures", reason = "Cave Troll natural armor" } },
+]
+summary = "Large subterranean giant (CR 8; 9d8 HD; Space/Reach 10 ft./10 ft.; +11 NA). Hulking armored troll predator with Regeneration 8 (bypassed by acid and fire), Pounce, Improved Grab, Rake, Rend (2d6+13), and Scent."
+page = 57
+
+[[races]]
+id = "Cinder Swarm"
+name = "Cinder Swarm"
+size = "T"
+speed_feet = 40
+creature_type = "Elemental"
+subtypes = ["Extraplanar", "Fire", "Swarm"]
+ability_adjustments = { STR = -9, DEX = 10, CON = 4, INT = -9 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+summary = "Tiny Fire Extraplanar Elemental Swarm (CR 6; 9d8 HD; speed 40 ft.). Whirling cloud of living embers taking half damage from slashing/piercing weapons; Swarm attack deals 4d6 fire damage plus Burn and Distraction; immune to fire/flanking/critical hits, vulnerable to cold."
+page = 58
+
+[[races]]
+id = "Equicephalus"
+name = "Equicephalus"
+size = "L"
+speed_feet = 40
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 8, DEX = 2, CON = 6, INT = -2, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Fighter"
+playability = "playable"
+racial_hd = 4
+racial_hit_die = 8
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Equicephalus natural armor" } } }, source = { source = "miniatures", reason = "Equicephalus natural armor" } },
+]
+summary = "Large monstrous humanoid (CR 3; 4d8 RHD + LA +2; Space/Reach 10 ft./10 ft.; +5 NA). Equine-headed mercenary brute wielding heavy armor and Large martial polearms/flails alongside a secondary bite and Scent; Favored Class: Fighter."
+page = 59
+
+[[races]]
+id = "Gravehound"
+name = "Gravehound"
+size = "M"
+speed_feet = 40
+creature_type = "Undead"
+ability_adjustments = { STR = 4, DEX = 2, INT = -8, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Gravehound natural armor" } } }, source = { source = "miniatures", reason = "Gravehound natural armor" } },
+]
+summary = "Medium undead (CR 3; 4d12 HD; speed 40 ft.; +4 NA). Necromantic corpse-hound whose bite (1d6+3) triggers a free Trip attempt and inflicts supernatural paralysis/rot; Scent and undead immunities."
+page = 60
+
+[[races]]
+id = "Hatchling Kruthik"
+name = "Hatchling Kruthik"
+size = "S"
+speed_feet = 40
+creature_type = "Magical Beast"
+subtypes = ["Reptilian"]
+ability_adjustments = { STR = 2, DEX = 6, CON = 2, INT = -6, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Low-light", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Hatchling Kruthik natural armor" } } }, source = { source = "miniatures", reason = "Hatchling Kruthik natural armor" } },
+]
+summary = "Small reptilian magical beast (CR 2; 2d10 HD; speed 40 ft., burrow 10 ft., climb 40 ft.; +4 NA). Chitinous hive hunter with 2 scything claws, Keen Scent, and Swarming pack coordination (+2 melee attack when adjacent to an allied kruthik)."
+page = 62
+
+[[races]]
+id = "Adult Kruthik"
+name = "Adult Kruthik"
+size = "M"
+speed_feet = 40
+creature_type = "Magical Beast"
+subtypes = ["Reptilian"]
+ability_adjustments = { STR = 6, DEX = 6, CON = 6, INT = -6, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-light", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Adult Kruthik natural armor" } } }, source = { source = "miniatures", reason = "Adult Kruthik natural armor" } },
+]
+summary = "Medium reptilian magical beast (CR 4; 4d10 HD; speed 40 ft., burrow 10 ft., climb 40 ft.; +7 NA). Attacks with 2 claws and launches 30-ft. Acid Spikes (piercing + acid damage); Acid Resistance 10, Keen Scent, and Kruthik pack tactics."
+page = 62
+
+[[races]]
+id = "Greater Kruthik"
+name = "Greater Kruthik"
+size = "L"
+speed_feet = 40
+creature_type = "Magical Beast"
+subtypes = ["Reptilian"]
+ability_adjustments = { STR = 12, DEX = 4, CON = 10, INT = -4, WIS = 4, CHA = 0 }
+vision = ["Darkvision (60 ft.)", "Low-light", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Greater Kruthik natural armor" } } }, source = { source = "miniatures", reason = "Greater Kruthik natural armor" } },
+]
+summary = "Large reptilian magical beast hive-lord (CR 7; 9d10 HD; speed 40 ft., burrow 20 ft., climb 40 ft.; Space/Reach 10 ft./10 ft.; +10 NA). Emits a corrosive Acid Fumes aura damaging adjacent foes, fires Acid Spikes, and strikes with 2 claws and bite; Immune to acid."
+page = 63
+
+[[races]]
+id = "Madslasher"
+name = "Madslasher"
+size = "M"
+speed_feet = 40
+creature_type = "Aberration"
+ability_adjustments = { STR = 4, DEX = 8, CON = 4, INT = -6, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Madslasher natural armor" } } }, source = { source = "miniatures", reason = "Madslasher natural armor" } },
+]
+summary = "Medium aberration (CR 3; 4d8 HD; speed 40 ft., climb 20 ft.; +5 NA). Six-legged central-eyed horror with All-Around Vision (+4 Search/Spot, cannot be flanked) and Whirling Slash attacking every adjacent creature."
+page = 63
+
+[[races]]
+id = "Magma Hurler"
+name = "Magma Hurler"
+size = "M"
+speed_feet = 20
+creature_type = "Elemental"
+subtypes = ["Earth", "Extraplanar", "Fire"]
+ability_adjustments = { STR = 6, DEX = 4, CON = 8, INT = -4, WIS = 0, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Magma Hurler natural armor" } } }, source = { source = "miniatures", reason = "Magma Hurler natural armor" } },
+]
+summary = "Medium Earth/Fire extraplanar elemental (CR 4; 4d8 HD; speed 20 ft.; +7 NA). Hurls molten Magma Balls (50-ft. range increment, 2d6 bludgeoning + 2d6 fire + ignite) and delivers searing slams; immune to fire and elemental traits, vulnerable to cold."
+page = 64
+
+[[races]]
+id = "Mockery Drone"
+name = "Mockery Drone"
+size = "M"
+speed_feet = 30
+creature_type = "Vermin"
+ability_adjustments = { STR = 4, DEX = 2, CON = 6 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Mockery Drone natural armor" } } }, source = { source = "miniatures", reason = "Mockery Drone natural armor" } },
+]
+summary = "Medium mindless vermin (CR 2; 4d8 HD; speed 30 ft.; +6 NA). Ambush insect bearing a faux humanoid upper torso (+8 racial Disguise to appear humanoid at distance), biting and spraying corrosive acid; immune to mind-affecting effects."
+page = 65
+
+[[races]]
+id = "Mockery Monarch"
+name = "Mockery Monarch"
+size = "L"
+speed_feet = 30
+creature_type = "Aberration"
+ability_adjustments = { STR = 10, DEX = 4, CON = 10, INT = 4, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Mockery Monarch natural armor" } } }, source = { source = "miniatures", reason = "Mockery Monarch natural armor" } },
+]
+summary = "Large intelligent aberration brood-queen (CR 8; 10d8 HD; speed 30 ft., burrow 20 ft.; Space/Reach 10 ft./5 ft.; +10 NA). Spawns and telepathically directs Mockery Drones, unleashes a 30-ft. Acidic Spray cone, and weaves illusion SLAs."
+page = 65
+
+[[races]]
+id = "Nothic"
+name = "Nothic"
+size = "M"
+speed_feet = 30
+creature_type = "Aberration"
+ability_adjustments = { STR = 4, DEX = 4, CON = 6, INT = 2, WIS = 4, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Nothic natural armor" } } }, source = { source = "miniatures", reason = "Nothic natural armor" } },
+]
+summary = "Medium cyclopean aberration (CR 3; 5d8 HD; speed 30 ft.; +5 NA). Degenerate subterranean lurker with 2 claws, +4 racial Spot (cannot be flanked), and Rotting Gaze (30 ft., 1d6 flesh-rotting damage, Fortitude negates)."
+page = 66
+
+[[races]]
+id = "Phargion"
+name = "Phargion"
+size = "L"
+speed_feet = 40
+creature_type = "Construct"
+subtypes = ["Extraplanar", "Lawful"]
+ability_adjustments = { STR = 14, DEX = 4, INT = 0, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 10
+damage_reduction = ["10/adamantine and chaotic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Phargion natural armor" } } }, source = { source = "miniatures", reason = "Phargion natural armor" } },
+]
+summary = "Large lawful extraplanar construct (CR 9; 12d10 HD; speed 40 ft.; Space/Reach 10 ft./10 ft.; +12 NA; DR 10/adamantine and chaotic; SR 21). Wheeled mechanical juggernaut armed with twin spinning arm-blades, Trample, and Construct immunities."
+page = 67
+
+[[races]]
+id = "Protectar"
+name = "Protectar"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Angel", "Extraplanar", "Good"]
+ability_adjustments = { STR = 4, DEX = 4, CON = 2, INT = 2, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "cohort_only"
+racial_hd = 3
+racial_hit_die = 8
+level_adjustment = 3
+damage_reduction = ["5/evil"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Protectar natural armor" } } }, source = { source = "miniatures", reason = "Protectar natural armor" } },
+]
+summary = "Medium Good Extraplanar Angel Outsider (CR 2; 3d8 RHD + LA +3 cohort; fly 60 ft. good; +3 NA; DR 5/evil). Minor guardian angel with Protective Aura, Devoted Bodyguard interposition, acid/cold/petrification immunity, electricity/fire resistance 10, and Aid/Cure Light Wounds SLAs."
+page = 68
+
+[[races]]
+id = "Ramadeen"
+name = "Ramadeen"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Extraplanar", "Good", "Lawful"]
+ability_adjustments = { STR = 10, DEX = 2, CON = 6, INT = 0, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+favored_class = "Paladin"
+playability = "playable"
+racial_hd = 6
+racial_hit_die = 8
+level_adjustment = 4
+damage_reduction = ["5/evil"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Ramadeen natural armor" } } }, source = { source = "miniatures", reason = "Ramadeen natural armor" } },
+]
+summary = "Large LG extraplanar outsider (CR 5; 6d8 RHD + LA +4; Space/Reach 10 ft./10 ft.; +7 NA; DR 5/evil). Ram-headed celestial vanguard armed with Large greatsword, Powerful Charge horn gore, Smite Evil, and Aura of Courage; Favored Class: Paladin."
+page = 68
+
+[[races]]
+id = "Scaled Stalker"
+name = "Scaled Stalker"
+size = "L"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+subtypes = ["Reptilian"]
+ability_adjustments = { STR = 10, DEX = 4, CON = 6, INT = 0, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Ranger"
+playability = "playable"
+racial_hd = 7
+racial_hit_die = 8
+level_adjustment = 3
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Scaled Stalker natural armor" } } }, source = { source = "miniatures", reason = "Scaled Stalker natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "miniatures", reason = "Scaled Stalker chameleon skin" } } }, source = { source = "miniatures", reason = "Scaled Stalker chameleon skin" } },
+]
+summary = "Large reptilian monstrous humanoid (CR 5; 7d8 RHD + LA +3; climb 20 ft.; Space/Reach 10 ft./10 ft.; +7 NA). Chameleon-skinned ambush hunter (+8 racial Hide) fighting with reach polearm, bite, and sweeping tail slap; Favored Class: Ranger."
+page = 69
+
+[[races]]
+id = "Shadow Beast (Ghirrash)"
+name = "Shadow Beast (Ghirrash)"
+size = "L"
+speed_feet = 50
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 8, DEX = 8, CON = 6, INT = -2, WIS = 2, CHA = 0 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 8
+damage_reduction = ["5/good or magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Ghirrash natural armor" } } }, source = { source = "miniatures", reason = "Ghirrash natural armor" } },
+]
+summary = "Large CE extraplanar Plane of Shadow outsider (CR 7; 7d8 HD; speed 50 ft.; +7 NA; DR 5/good or magic). Six-limbed feline shadow predator shrouded in continuous 20% Displacement, with Pounce, 4 claws, paralyzing bite, and cold/electricity resistance 10."
+page = 70
+
+[[races]]
+id = "Shadow Beast (Khumat)"
+name = "Shadow Beast (Khumat)"
+size = "L"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 12, DEX = 2, CON = 10, INT = -2, WIS = 2, CHA = 0 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+damage_reduction = ["10/good or magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Khumat natural armor" } } }, source = { source = "miniatures", reason = "Khumat natural armor" } },
+]
+summary = "Large LE extraplanar Plane of Shadow outsider (CR 8; 8d8 HD; speed 30 ft., swim 40 ft.; +10 NA; DR 10/good or magic). Crocodilian shadow ambusher with Shadow Blend concealment outside bright daylight, Bite + Improved Grab + Swallow Whole, 2 claws, and cold/electricity resistance 10."
+page = 70
+
+[[races]]
+id = "Shadow Beast (Thaskor)"
+name = "Shadow Beast (Thaskor)"
+size = "H"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar"]
+ability_adjustments = { STR = 16, DEX = 0, CON = 12, INT = 0, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 8
+damage_reduction = ["10/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Thaskor natural armor" } } }, source = { source = "miniatures", reason = "Thaskor natural armor" } },
+]
+summary = "Huge NE extraplanar Plane of Shadow outsider (CR 9; 11d8 HD; speed 40 ft.; Space/Reach 15 ft./10 ft.; +12 NA; DR 10/good; SR 21). Mastodon-like shadow behemoth unleashing a 30-ft. Stunning Blast roar alongside gore, 2 stamps, Trample, and cold/electricity resistance 15."
+page = 71
+
+[[races]]
+id = "Stonesinger"
+name = "Stonesinger"
+size = "M"
+speed_feet = 30
+creature_type = "Aberration"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 4, DEX = 2, CON = 6, INT = 2, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Stonesinger natural armor" } } }, source = { source = "miniatures", reason = "Stonesinger natural armor" } },
+]
+summary = "Medium Earth aberration (CR 4; 5d8 HD; speed 30 ft., burrow 20 ft.; +6 NA). Subterranean lithic cantor channeling Stonesong vibrations to cast Shatter, Soften Earth and Stone, Spike Stones, and Stone Shape as SLAs while inspiring earth allies."
+page = 71
+
+[[races]]
+id = "Walking Wall"
+name = "Walking Wall"
+size = "L"
+speed_feet = 20
+creature_type = "Construct"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 12, DEX = -2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 10
+damage_reduction = ["10/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "miniatures", reason = "Walking Wall natural armor" } } }, source = { source = "miniatures", reason = "Walking Wall natural armor" } },
+]
+summary = "Large Earth construct (CR 5; 6d10 HD; speed 20 ft.; Space/Reach 10 ft./5 ft.; +10 NA; DR 10/adamantine). Mobile crenelated masonry bulwark providing improved/total cover to allied troops behind it, attacking with 2 stone slams and merging seamlessly into stone walls."
+page = 72
+
+# ------------------------------------------------------------------------------
+# Section 6: Healer Celestial Unicorn Companion Progression (Ch. 1, p. 10)
+# ------------------------------------------------------------------------------
+
+[[companion_mods]]
+id = "HealerCompanion_8"
+companion_type = "Healer Companion"
+master_variable = "HealerCompanionLVL"
+master_level = 8
+abilities = ["Celestial Template", "Empathic Link", "Share Spells", "Share Saving Throws"]
+races = ["Unicorn"]
+page = 10
+
+[[companion_mods]]
+id = "HealerCompanion_10"
+companion_type = "Healer Companion"
+master_variable = "HealerCompanionLVL"
+master_level = 10
+hit_dice_bonus = 2
+abilities = ["Improved Evasion"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor", stack_key = "stack" },
+  { target = "STAT.STR", formula = "1" },
+  { target = "STAT.DEX", formula = "1" },
+  { target = "STAT.WIS", formula = "1" },
+]
+page = 10
+
+[[companion_mods]]
+id = "HealerCompanion_12"
+companion_type = "Healer Companion"
+master_variable = "HealerCompanionLVL"
+master_level = 12
+hit_dice_bonus = 2
+abilities = ["Improved Speed (+10 ft.)", "Alternative Celestial Companions (Lammasu, Gynosphinx, Water Naga at -4 level)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor", stack_key = "stack" },
+  { target = "STAT.STR", formula = "1" },
+  { target = "STAT.DEX", formula = "1" },
+  { target = "STAT.WIS", formula = "1" },
+]
+page = 10
+
+[[companion_mods]]
+id = "HealerCompanion_14"
+companion_type = "Healer Companion"
+master_variable = "HealerCompanionLVL"
+master_level = 14
+hit_dice_bonus = 2
+spell_resistance = "MasterLevel+5"
+abilities = ["Spell Resistance (Healer Level + 5)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor", stack_key = "stack" },
+  { target = "STAT.STR", formula = "1" },
+  { target = "STAT.DEX", formula = "1" },
+  { target = "STAT.WIS", formula = "1" },
+]
+page = 10
+
+[[companion_mods]]
+id = "HealerCompanion_16"
+companion_type = "Healer Companion"
+master_variable = "HealerCompanionLVL"
+master_level = 16
+hit_dice_bonus = 2
+abilities = ["Alternative Celestial Companions (Androsphinx, Couatl at -8 level)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor", stack_key = "stack" },
+  { target = "STAT.STR", formula = "1" },
+  { target = "STAT.DEX", formula = "1" },
+  { target = "STAT.WIS", formula = "1" },
+]
+page = 10
+
+[[companion_mods]]
+id = "HealerCompanion_18"
+companion_type = "Healer Companion"
+master_variable = "HealerCompanionLVL"
+master_level = 18
+hit_dice_bonus = 2
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor", stack_key = "stack" },
+  { target = "STAT.STR", formula = "1" },
+  { target = "STAT.DEX", formula = "1" },
+  { target = "STAT.WIS", formula = "1" },
+]
+page = 10
+
+[[companion_mods]]
+id = "HealerCompanion_20"
+companion_type = "Healer Companion"
+master_variable = "HealerCompanionLVL"
+master_level = 20
+hit_dice_bonus = 2
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor", stack_key = "stack" },
+  { target = "STAT.STR", formula = "1" },
+  { target = "STAT.DEX", formula = "1" },
+  { target = "STAT.WIS", formula = "1" },
+]
+page = 10

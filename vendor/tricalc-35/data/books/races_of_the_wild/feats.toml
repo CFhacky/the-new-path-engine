@@ -1,0 +1,362 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Races of the Wild — Chapter 6: Feats (28 Feats, pp. 148–154)
+#
+# Cross-Book Canonical Deduplication Note:
+#   - Flick of the Wrist omitted (canonically owned by complete_warrior/feats.toml).
+#   - Improved Flight omitted (canonically owned by complete_adventurer/feats.toml).
+#   - Raptor School is a Complete Warrior tactical feat (owned by complete_warrior).
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: General & Racial Feats (24 Feats, pp. 148–152)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Able Sniper"
+name = "Able Sniper"
+feat_types = ["General"]
+summary = "Gain +2 bonus on ranged weapon attack rolls against flat-footed targets at least 30 ft. away, plus +4 bonus on Hide checks made to re-hide after sniping."
+page = 148
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "AbleSniperHideAfterSnipingBonus", expression = "4" }, source = { source = "rotW_w10", rule_id = "35e:rotW_w10:feat:able_sniper:ablesniperhideaftersnipingbonus", reason = "Races of the Wild p. 148" } },
+]
+
+[[feats]]
+id = "Aerial Reflexes"
+name = "Aerial Reflexes"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { movement_at_least = { mode = "Fly", feet = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Born Flyer" }], excluded = [], min_count = 1 } },
+  ] },
+]
+summary = "While flying, gain a Reflex save bonus based on flight maneuverability: Clumsy +0, Poor +1, Average +2, Good +3, Perfect +4."
+page = 148
+
+[[feats]]
+id = "Aerial Superiority"
+name = "Aerial Superiority"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { movement_at_least = { mode = "Fly", feet = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Born Flyer" }], excluded = [], min_count = 1 } },
+  ] },
+]
+summary = "While flying, gain +1 dodge bonus to AC against opponents that cannot fly or have worse flight maneuverability than yours."
+page = 148
+
+[[feats]]
+id = "Agile Athlete"
+name = "Agile Athlete"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Climb", is_type = false, min_ranks = 1 }, { name = "Jump", is_type = false, min_ranks = 1 }], min_count = 2 } },
+]
+summary = "Apply your Dexterity modifier instead of your Strength modifier on Climb and Jump checks."
+page = 148
+
+[[feats]]
+id = "Battle Casting"
+name = "Battle Casting"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Casting" }], excluded = [], min_count = 1 } },
+]
+summary = "While casting a spell and until the start of your next turn, gain +2 dodge bonus to AC (you cannot make attacks of opportunity while claiming this bonus)."
+page = 148
+
+[[feats]]
+id = "Born Flyer"
+name = "Born Flyer"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+]
+summary = "Gain +4 competence bonus on saves and checks to maneuver in midair or remain aloft, and qualify for feats requiring a natural fly speed even without one."
+page = 148
+
+[[feats]]
+id = "Catfolk Pounce"
+name = "Catfolk Pounce"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Catfolk" }, { kind = "subtype", value = "Catfolk" }], min_count = 1 } },
+  { stat = { stat = "DEX", min = 13 } },
+]
+summary = "Make a full attack at the end of a charge against a flat-footed opponent (Catfolk Fighter bonus feat)."
+page = 148
+
+[[feats]]
+id = "Centaur Trample"
+name = "Centaur Trample"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Centaur" }], min_count = 1 } },
+  { stat = { stat = "DEX", min = 15 } },
+]
+summary = "Targets cannot choose to avoid your overrun attempts, and you may make 1 hoof attack against any foe you knock prone via overrun (Centaur Fighter bonus feat)."
+page = 148
+
+[[feats]]
+id = "Coordinated Strike"
+name = "Coordinated Strike"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Handle Animal", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Animal Companion", "Special Mount", "Companion Familiar", "Elven Hound Companion", "Unicorn Special Mount"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Druid", min_level = 1 } }, { kind = "class", value = { class_id = "Ranger", min_level = 4 } }, { kind = "class", value = { class_id = "Paladin", min_level = 5 } }], min_count = 1 } },
+  ] },
+]
+summary = "In any round your animal companion or special mount makes a melee attack against a foe, gain +1 competence bonus on your attack rolls against that same foe."
+page = 149
+
+[[feats]]
+id = "Dallah Thaun's Luck"
+name = "Dallah Thaun's Luck"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Halfling" }, { kind = "subtype", value = "Halfling" }], min_count = 1 } },
+  { stat = { stat = "CHA", min = 13 } },
+]
+summary = "1/day gain a +5 luck bonus on a single saving throw, then take a -2 penalty on all subsequent saving throws until sunrise the next morning."
+page = 149
+
+[[feats]]
+id = "Defensive Archery"
+name = "Defensive Archery"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain +4 dodge bonus to AC against attacks of opportunity provoked by making ranged attacks (Fighter bonus feat)."
+page = 150
+
+[[feats]]
+id = "Diving Charge"
+name = "Diving Charge"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { movement_at_least = { mode = "Fly", feet = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Born Flyer" }], excluded = [], min_count = 1 } },
+  ] },
+]
+summary = "On a flying charge (>=30 ft. move, >=10 ft. descent), deal bonus damage based on fly speed (<=30 ft. +1d6, 31–90 ft. +2d6, >=91 ft. +3d6) and level off horizontally afterward regardless of maneuverability."
+page = 150
+
+[[feats]]
+id = "Elf Dilettante"
+name = "Elf Dilettante"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Elf" }, { kind = "subtype", value = "Elf" }], min_count = 1 } },
+  { stat = { stat = "INT", min = 13 } },
+]
+summary = "Gain +1 bonus on all untrained skill checks and attempt untrained checks even with trained-only skills."
+page = 150
+
+[[feats]]
+id = "Expeditious Dodge"
+name = "Expeditious Dodge"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+]
+summary = "Whenever you move >=40 ft. in a single turn, gain +2 dodge bonus to AC until the start of your next turn; counts as Dodge for feat, prestige class, and ability prerequisites (Fighter bonus feat)."
+page = 150
+
+[[feats]]
+id = "Focused Mind"
+name = "Focused Mind"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Elf" }, { kind = "subtype", value = "Elf" }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 2 }], min_count = 1 } },
+]
+summary = "Gain +2 bonus whenever you take 10 or take 20 on an Intelligence check or Intelligence-based skill check."
+page = 151
+
+[[feats]]
+id = "Gnoll Ferocity"
+name = "Gnoll Ferocity"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Gnoll" }], min_count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Rage", "Frenzy"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Barbarian", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "While raging or frenzying, gain a 1d6 Medium bite attack (1x Str as sole natural attack, or -5 secondary + 0.5x Str alongside weapons in a full attack)."
+page = 151
+
+[[feats]]
+id = "Killoren Ancient"
+name = "Killoren Ancient"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Killoren" }, { kind = "subtype", value = "Killoren" }], min_count = 1 } },
+]
+summary = "While manifesting Aspect of the Ancient, commune with nature for 10 uninterrupted minutes to make any Knowledge check as if trained with a +4 insight bonus."
+page = 151
+
+[[feats]]
+id = "Killoren Destroyer"
+name = "Killoren Destroyer"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Killoren" }, { kind = "subtype", value = "Killoren" }], min_count = 1 } },
+]
+summary = "While manifesting Aspect of the Destroyer, any smite-vulnerable foe struck by your Killoren smite must pass a Will save (DC 10 + 1/2 character level + Cha mod) or be dazed for 1 round."
+page = 151
+
+[[feats]]
+id = "Killoren Hunter"
+name = "Killoren Hunter"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Killoren" }, { kind = "subtype", value = "Killoren" }], min_count = 1 } },
+]
+summary = "While manifesting Aspect of the Hunter, spend a move action to pinpoint the square of any living creature within 30 ft. and line of effect (unseen targets retain total concealment)."
+page = 151
+
+[[feats]]
+id = "Lightfeet"
+name = "Lightfeet"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Elf" }, { kind = "subtype", value = "Elf" }], min_count = 1 } },
+  { stat = { stat = "DEX", min = 13 } },
+  { skill_ranks = { specs = [{ name = "Balance", is_type = false, min_ranks = 2 }, { name = "Move Silently", is_type = false, min_ranks = 2 }], min_count = 2 } },
+]
+summary = "Increase Survival DC to track you by +5 (+10 when moving at half speed to hide trail) and ignore Move Silently penalties from noisy or very noisy terrain."
+page = 151
+
+[[feats]]
+id = "Magic of the Land"
+name = "Magic of the Land"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 5 }, { name = "Knowledge (Nature)", is_type = false, min_ranks = 5 }, { name = "Spellcraft", is_type = false, min_ranks = 5 }], min_count = 3 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }, { spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+summary = "In natural settings, pass a free-action Knowledge (Nature) check (DC 15 + spell level, no take 10; failure loses spell) on a targeted non-necromancy, non-aligned spell to heal each target 2 HP/spell level via positive energy (damages undead; Will negates)."
+page = 152
+
+[[feats]]
+id = "Plunging Shot"
+name = "Plunging Shot"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+]
+summary = "Deal +1d6 bonus damage with thrown or projectile weapons against targets positioned at least 30 ft. lower than you."
+page = 152
+
+[[feats]]
+id = "Shared Fury"
+name = "Shared Fury"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Handle Animal", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Animal Companion", "Companion Familiar", "Elven Hound Companion"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Druid", min_level = 1 } }, { kind = "class", value = { class_id = "Ranger", min_level = 4 } }], min_count = 1 } },
+  ] },
+  { any = [
+    { special_ability = { prefixes = ["Rage"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Barbarian", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "While you rage, your animal companion shares your exact rage benefits and penalties so long as it remains within 5 ft. of you."
+page = 152
+
+[[feats]]
+id = "Underfoot Combat"
+name = "Underfoot Combat"
+feat_types = ["General"]
+summary = "Move into or through squares occupied by foes >=2 size categories larger without provoking AoOs, and gain +4 soft-cover AC against all attacks (including that foe's) while sharing its space."
+page = 152
+requirements = [
+  { skill_ranks = { specs = [{ name = "Tumble", is_type = false, min_ranks = 10 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "UnderfootCombatSoftCoverACBonus", expression = "4" }, source = { source = "rotw_w12", rule_id = "35e:rotw_w12:feat:underfoot_combat:underfootcombatsoftcoveracbonus", reason = "Races of the Wild p. 152" } },
+]
+
+[[feats]]
+id = "Yondalla's Sense"
+name = "Yondalla's Sense"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Halfling" }, { kind = "subtype", value = "Halfling" }], min_count = 1 } },
+]
+summary = "Add your Wisdom bonus (if positive) on initiative checks in addition to Dexterity."
+page = 152
+
+# ------------------------------------------------------------------------------
+# Section 2: Tactical Feats (4 Feats, pp. 153–154)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Confound the Big Folk"
+name = "Confound the Big Folk"
+feat_types = ["Tactical", "General"]
+summary = "Unlocks 3 maneuvers in a >=2-sizes-larger foe's square on the round after entry: Knee Striker (foe is flat-footed vs. your attacks, +4 crit confirmation), Underfoot Defense (fighting defensively/total defense/Combat Expertise gives incoming outside attacks a 50% chance to hit the big foe instead), and Unsteady Footing (1 std AoO-free Str/Dex trip denying foe's size bonus and counter-trip)."
+page = 153
+requirements = [
+  { skill_ranks = { specs = [{ name = "Tumble", is_type = false, min_ranks = 10 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Underfoot Combat" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "ConfoundTheBigFolkKneeStrikerActive", expression = "1" }, source = { source = "rotw_w12", rule_id = "35e:rotw_w12:feat:confound_the_big_folk:confoundthebigfolkkneestrikeractive", reason = "Races of the Wild p. 153" } },
+]
+
+[[feats]]
+id = "Winged Warrior"
+name = "Winged Warrior"
+feat_types = ["Tactical", "Fighter"]
+requirements = [
+  { total_bab = { min = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Hover" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Hover, wings, BAB +4 (Fighter bonus feat). Unlocks 3 maneuvers: Dustup (move-action wing-flap <=10 ft. over debris raises 20-ft. cloud: concealment >10 ft., total concealment >20 ft., Concentration DC 10 + 1/2 level to cast), Flying Leap (moving > base land speed grants +4 Jump/Balance/Climb), and Shroud of Feathers (grounded move-action wing wrap lets you feint as part of next attack, 1/combat per foe)."
+page = 153
+
+[[feats]]
+id = "Wolfpack"
+name = "Wolfpack"
+feat_types = ["Tactical"]
+requirements = [
+  { stat = { stat = "DEX", min = 15 } },
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }, { kind = "name", value = "Mobility" }, { kind = "name", value = "Spring Attack" }], excluded = [], min_count = 3 } },
+]
+summary = "Unlocks 3 pack maneuvers: Distract Foe (2nd+ flanking round, full-round melee hit + Bluff [+damage] vs. Sense Motive [+BAB] grants flanking allies an immediate AoO), Drive Back (full-round melee hit with ally Aid Another triggers free AoO-free 5-ft. bull rush adding damage to Str check), and Gang Dodge (1 Aid Another defense action grants +2 AC to all allies threatening that foe)."
+page = 153
+
+[[feats]]
+id = "Woodland Archer"
+name = "Woodland Archer"
+feat_types = ["Tactical", "Fighter", "General"]
+summary = "Unlocks 3 archery maneuvers (Fighter bonus feat): Adjust for Range (missing a foe with a projectile grants +4 on subsequent shots against that foe this round), Pierce the Foliage (hitting a foe through concealment ignores concealment miss chance against that foe next round), and Moving Sniper (after a successful sniping hit + Hide, shoot + take a single move + Hide each subsequent undetected round)."
+page = 154
+requirements = [
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+]
+

@@ -1,0 +1,460 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Heroes of Horror — Magic Items, Artifacts, Monsters & Templates
+#   - Magic Items & Artifacts (Ch. 6, pp. 133–135)
+#   - Horror Monsters (Ch. 6, pp. 139–152 + Dread Necromancer Familiar)
+#   - Horror Templates (Ch. 6, pp. 153–157)
+# ==============================================================================
+
+# --- Magic Items & Artifacts (4) ---
+
+[[equipment]]
+id = "Rod of Sanctity"
+name = "Rod of Sanctity"
+cost_gp = 36805.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Light", "Rod", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "Light Mace"
+base_item = "Light Mace"
+page = 133
+summary = "Black-iron and lapis lazuli rod (CL 11th): functions as a masterwork light mace normally and as a +2 tainted-bane light mace (+2d6 damage) against any creature with a Taint score; grants +2 resistance bonus on saves against acquiring Taint, plus +4 effective Purifier level and +2 effective Cha mod for Purifier of the Hallowed Doctrine Smite/Turn Tainted."
+
+[[equipment]]
+id = "Acererak's Robe"
+name = "Acererak's Robe"
+cost_gp = 0.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Robe", "Artifact", "Major", "Cursed"]
+slot = "body"
+page = 133
+summary = "Major Artifact (CL 20th): grants full Robe of the Archmagi benefits (regardless of alignment), continuous Death Ward, and 3/day melee touch Finger of Death (slain victims rise as controlled zombies up to 4x wearer HD). Curse: 10% chance per living touch and 5% per 5-min 20-ft. proximity to trigger involuntary Finger of Death (uncontrolled zombie); removable only via Miracle or Wish."
+
+[[equipment]]
+id = "Blade of Valgyr"
+name = "Blade of Valgyr"
+cost_gp = 0.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Exotic", "OneHanded", "Slashing", "Magic", "Specific", "Artifact", "Major", "Cursed"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Bastard Sword"
+base_item = "Bastard Sword"
+page = 134
+summary = "Major Artifact (CL 20th): intelligent CE (Int 16, Wis 10, Cha 16, Ego 20) +4 keen unholy wounding bastard sword granting fire/cold resistance 10, Detect Magic at will, and Darkness 3/day. Curse: forces daily Taint saves, inflicts 1 negative level per day without slaying a LG being, and prevents drawing any other weapon unless freed by Miracle or Wish."
+
+[[equipment]]
+id = "Rod of Cas"
+name = "Rod of Cas"
+cost_gp = 0.0
+weight_lb = 16.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Piercing", "Rod", "Magic", "Specific", "Artifact", "Minor"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Heavy Mace"
+base_item = "Heavy Mace"
+page = 134
+summary = "Minor Artifact (Ebon Rod of Ill Will, CL 20th): Large +3 vicious bludgeoning/piercing heavy mace that automatically acquires Bane against the creature type of any attacker that injures its wielder, grants immunity to disarm, and inflicts Phantasmal Killer (DC 20 + owner Cha mod) on enemies who grasp it."
+
+# --- Chapter 6 Horror Monsters (18) ---
+
+[[races]]
+id = "Bane Wraith"
+name = "Bane Wraith"
+size = "M"
+speed_feet = 0
+creature_type = "Undead"
+subtypes = ["Incorporeal"]
+ability_adjustments = { DEX = 8, INT = 4, WIS = 6, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify_formula", target = "COMBAT.AC", expression = "max(CHA,1)", bonus_type = "Deflection", source = { source = "HH p.139", reason = "Incorporeal deflection AC" } }, source = { source = "HH p.139", reason = "Incorporeal deflection AC" } },
+]
+summary = "Medium incorporeal undead (CR 8; fly 60 ft. good). Incorporeal touch drains 1d4 Str (Con at 0 Str) or 1d4 Wis; Empathic Sense (30 ft. learns names/locations of victim's loved ones), False Substance, Detect Thoughts & Disguise Self at will, Turn Resistance +4, Create Spawn (wraiths)."
+page = 139
+
+[[races]]
+id = "Bloodrot"
+name = "Bloodrot"
+size = "M"
+speed_feet = 20
+creature_type = "Undead"
+ability_adjustments = { STR = 4, DEX = -2, INT = -4, WIS = 2, CHA = 4 }
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 12
+summary = "Medium oozelike undead (CR 7; climb 20 ft., swim 20 ft.). Slam transmits supernatural Blood Fever disease; Improved Grab, Infest (hides inside infected host's bloodstream and tracks infected hosts for HD miles), Split on piercing/slashing hits, undead and ooze immunities."
+page = 140
+
+[[races]]
+id = "Bog Imp"
+name = "Bog Imp"
+size = "S"
+speed_feet = 20
+creature_type = "Fey"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = -2, DEX = 10, CON = 4, INT = 2, WIS = 2, CHA = 4 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 6
+damage_reduction = ["5/cold iron"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "HH p.142", reason = "Natural armor" } } }, source = { source = "HH p.142", reason = "Natural armor" } },
+]
+summary = "Small aquatic LE fey (CR 6; swim 40 ft., burrow 60 ft. swamp muck). 2 claws; Sinking Gaze drags victims beneath bog mire to drown (slain elves transform into new bog imps), Acidic Muck, DR 5/cold iron."
+page = 142
+
+[[races]]
+id = "Boneleaf"
+name = "Boneleaf"
+size = "L"
+speed_feet = 10
+creature_type = "Aberration"
+ability_adjustments = { STR = 14, DEX = 4, CON = 12, INT = -2, WIS = 6, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "HH p.143", reason = "Natural armor" } } }, source = { source = "HH p.143", reason = "Natural armor" } },
+]
+summary = "Large plantlike aberration (CR 6; Space/Reach 10 ft./10 ft.). Razor-leaf tendrils with Improved Grab and Constrict, Luring Illusions, and Pervasive Sentience (subterranean nerve network links nearby outcroppings into a single shared mind)."
+page = 143
+
+[[races]]
+id = "Cadaver Golem"
+name = "Cadaver Golem"
+size = "L"
+speed_feet = 30
+creature_type = "Construct"
+ability_adjustments = { STR = 10, DEX = 2, INT = 2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 10
+damage_reduction = ["5/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "HH p.149", reason = "Natural armor" } } }, source = { source = "HH p.149", reason = "Natural armor" } },
+]
+summary = "Large intelligent construct (CR 8; Space/Reach 10 ft./10 ft.). 2 slams (2d8+5); Assimilate Flesh (full-round action grafts organs/limbs from humanoid corpses, healing 2d8+5 HP and acquiring donor skills/abilities), Immunity to Magic (slowed by cold/fire, healed by electricity), DR 5/adamantine."
+page = 149
+
+[[races]]
+id = "Corruption Eater"
+name = "Corruption Eater"
+size = "M"
+speed_feet = 30
+creature_type = "Aberration"
+ability_adjustments = { STR = 10, DEX = 10, CON = 8, INT = 2, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 8
+damage_reduction = ["10/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "HH p.144", reason = "Natural armor" } } }, source = { source = "HH p.144", reason = "Natural armor" } },
+]
+summary = "Medium taint-feeding aberration (CR 8). 2 barbed tentacles and multi-mouthed bite that drains victim's Corruption score to fuel a Depravity-inflicting breath weapon; DR 10/good, vulnerable to untainted Pure Soul attackers."
+page = 144
+
+[[races]]
+id = "Dusk Giant (Least)"
+name = "Least Dusk Giant"
+size = "M"
+speed_feet = 30
+creature_type = "Giant"
+ability_adjustments = { STR = 10, DEX = 2, CON = 8 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "HH p.147", reason = "Natural armor" } } }, source = { source = "HH p.147", reason = "Natural armor" } },
+]
+summary = "Medium cannibalistic giant (CR 7). 2 claws or slam and rock throwing; Cannibalize (Ex: devouring 5 sentient HD or 20 nonsentient HD grants +1 HD plus cumulative Str, Con, and natural armor, advancing into Lesser at 12 HD), Ray of Enfeeblement SLA."
+page = 147
+
+[[races]]
+id = "Dusk Giant (Lesser)"
+name = "Lesser Dusk Giant"
+size = "L"
+speed_feet = 40
+creature_type = "Giant"
+ability_adjustments = { STR = 16, CON = 10, CHA = 2 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "HH p.147", reason = "Natural armor" } } }, source = { source = "HH p.147", reason = "Natural armor" } },
+]
+summary = "Large cannibalistic giant (CR 9; Space/Reach 10 ft./10 ft.). Cannibalize (advances to Greater Dusk Giant at 18 HD), Shadow Aura, rock throwing/catching, Enervation and Slow SLAs."
+page = 147
+
+[[races]]
+id = "Dusk Giant (Greater)"
+name = "Greater Dusk Giant"
+size = "H"
+speed_feet = 50
+creature_type = "Giant"
+ability_adjustments = { STR = 22, DEX = -2, CON = 14, CHA = 4 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 18
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 16, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "HH p.147", reason = "Natural armor" } } }, source = { source = "HH p.147", reason = "Natural armor" } },
+]
+summary = "Huge cannibalistic giant (CR 14; Space/Reach 15 ft./15 ft.). Cannibalize (up to 24 HD), Shadow Aura, rock throwing/catching, Dimension Door and Energy Drain SLAs."
+page = 147
+
+[[races]]
+id = "Ghostly Visage"
+name = "Ghostly Visage"
+size = "T"
+speed_feet = 0
+creature_type = "Undead"
+subtypes = ["Incorporeal", "Symbiont"]
+ability_adjustments = { DEX = 4, INT = 2, WIS = -2, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "HH p.86", reason = "Racial Bluff bonus" } } }, source = { source = "HH p.86", reason = "Racial Bluff bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "HH p.86", reason = "Racial Intimidate bonus" } } }, source = { source = "HH p.86", reason = "Racial Intimidate bonus" } },
+]
+summary = "Tiny incorporeal undead symbiont (CR 1; fly 10 ft. perfect; Dread Necromancer 7th-level familiar option). Meld into corporeal host (Will DC 13), Mind Shielding (confers mind-affecting immunity on host), Visage manifestation, and 30-ft. Gaze of Terror (Will DC 13 or paralyzed 1d4 rounds)."
+page = 86
+
+[[races]]
+id = "Gray Jester"
+name = "Gray Jester"
+size = "M"
+speed_feet = 40
+creature_type = "Fey"
+ability_adjustments = { STR = -6, DEX = 10, CON = 4, INT = 4, WIS = 2, CHA = 2 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 6
+damage_reduction = ["5/cold iron"]
+summary = "Medium NE fey (CR 4; SR 17). Doll-headed scepter triggers Tasha's Hideous Laughter; Empathic Feeding drains Charisma/joy from laughing victims, permanently stripping joy or converting victims (HD <= jester HD) into mindless Bleak One thralls (controls up to 4x HD)."
+page = 151
+
+[[races]]
+id = "Phantasmal Slayer"
+name = "Phantasmal Slayer"
+size = "M"
+speed_feet = 0
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar", "Incorporeal"]
+ability_adjustments = { DEX = 10, CON = 10, INT = 12, WIS = 6, CHA = 16 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify_formula", target = "COMBAT.AC", expression = "max(CHA,1)", bonus_type = "Deflection", source = { source = "HH p.152", reason = "Incorporeal deflection AC" } }, source = { source = "HH p.152", reason = "Incorporeal deflection AC" } },
+]
+summary = "Medium incorporeal evil extraplanar outsider (CR 15; fly 40 ft. perfect; SR 25; Telepathy 100 ft.). Phantasmal Facade manifests as each viewer's worst fear; incorporeal touch inflicts lethal terror akin to Phantasmal Killer."
+page = 152
+
+[[races]]
+id = "Taint Elemental (Small)"
+name = "Small Taint Elemental"
+size = "S"
+speed_feet = 20
+creature_type = "Elemental"
+subtypes = ["Evil", "Extraplanar"]
+ability_adjustments = { STR = 4, CON = 4, INT = -6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "HH p.145", reason = "Natural armor" } } }, source = { source = "HH p.145", reason = "Natural armor" } },
+]
+summary = "Small evil extraplanar elemental (CR 2). Slam (1d6+3) with Touch of Taint; Excessive Taint (Corruption and Depravity equal HD with no ill effects), elemental traits."
+page = 145
+
+[[races]]
+id = "Taint Elemental (Medium)"
+name = "Medium Taint Elemental"
+size = "M"
+speed_feet = 20
+creature_type = "Elemental"
+subtypes = ["Evil", "Extraplanar"]
+ability_adjustments = { STR = 8, DEX = 2, CON = 8, INT = -6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+damage_reduction = ["5/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "HH p.145", reason = "Natural armor" } } }, source = { source = "HH p.145", reason = "Natural armor" } },
+]
+summary = "Medium evil extraplanar elemental (CR 4). Slam (1d8+6) with Touch of Taint; Excessive Taint, DR 5/-, elemental traits."
+page = 145
+
+[[races]]
+id = "Taint Elemental (Large)"
+name = "Large Taint Elemental"
+size = "L"
+speed_feet = 20
+creature_type = "Elemental"
+subtypes = ["Evil", "Extraplanar"]
+ability_adjustments = { STR = 12, DEX = 4, CON = 10, INT = -4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+damage_reduction = ["5/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "HH p.145", reason = "Natural armor" } } }, source = { source = "HH p.145", reason = "Natural armor" } },
+]
+summary = "Large evil extraplanar elemental (CR 6; Space/Reach 10 ft./10 ft.). 2 slams (2d6+6) with Touch of Taint; Excessive Taint, DR 5/-, elemental traits."
+page = 145
+
+[[races]]
+id = "Taint Elemental (Huge)"
+name = "Huge Taint Elemental"
+size = "H"
+speed_feet = 30
+creature_type = "Elemental"
+subtypes = ["Evil", "Extraplanar"]
+ability_adjustments = { STR = 16, DEX = 6, CON = 12, INT = -4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 8
+damage_reduction = ["10/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "HH p.145", reason = "Natural armor" } } }, source = { source = "HH p.145", reason = "Natural armor" } },
+]
+summary = "Huge evil extraplanar elemental (CR 9; Space/Reach 15 ft./15 ft.). 2 slams (2d8+8) with Touch of Taint; Excessive Taint, DR 10/-, elemental traits."
+page = 145
+
+[[races]]
+id = "Taint Elemental (Greater)"
+name = "Greater Taint Elemental"
+size = "H"
+speed_feet = 30
+creature_type = "Elemental"
+subtypes = ["Evil", "Extraplanar"]
+ability_adjustments = { STR = 20, DEX = 8, CON = 12, INT = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 21
+racial_hit_die = 8
+damage_reduction = ["10/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "HH p.146", reason = "Natural armor" } } }, source = { source = "HH p.146", reason = "Natural armor" } },
+]
+summary = "Huge evil extraplanar elemental (CR 12; Space/Reach 15 ft./15 ft.). 2 slams (2d8+10) with Touch of Taint; Excessive Taint, DR 10/-, elemental traits."
+page = 146
+
+[[races]]
+id = "Taint Elemental (Elder)"
+name = "Elder Taint Elemental"
+size = "H"
+speed_feet = 30
+creature_type = "Elemental"
+subtypes = ["Evil", "Extraplanar"]
+ability_adjustments = { STR = 24, DEX = 10, CON = 12 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 24
+racial_hit_die = 8
+damage_reduction = ["15/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 13, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "HH p.146", reason = "Natural armor" } } }, source = { source = "HH p.146", reason = "Natural armor" } },
+]
+summary = "Huge evil extraplanar elemental (CR 15; Space/Reach 15 ft./15 ft.). 2 slams (2d8+12) with Touch of Taint; Excessive Taint, DR 15/-, elemental traits."
+page = 146
+
+# --- Chapter 6 Horror Templates (3) ---
+
+[[templates]]
+id = "Tainted Minion"
+name = "Tainted Minion"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { STR = 4, CHA = 6 }
+hit_die_override = "d12"
+type_override = "Undead"
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = [
+  { value = "5/magic or silver", condition = { hit_dice = { max = 3 } } },
+  { value = "10/magic", condition = { hit_dice = { min = 4, max = 7 } } },
+  { value = "10/good", condition = { hit_dice = { min = 8, max = 11 } } },
+  { value = "15/magic and silver", condition = { hit_dice = { min = 12 } } },
+]
+type_tags = ["Template", "Acquired"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "TaintedMinionNA", source = { source = "HH p.153", reason = "Tainted Minion chitinous natural armor" } } }, source = { source = "HH p.153", reason = "Tainted Minion chitinous natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Fast Healing 3 (Ex)" }, source = { source = "HH p.153", reason = "Tainted Minion fast healing" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Fear Aura (Su)" }, source = { source = "HH p.153", reason = "Tainted Minion fear aura" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Change Shape (Su)" }, source = { source = "HH p.153", reason = "Tainted Minion change shape" } },
+]
+summary = "Acquired undead template for humanoids or monstrous humanoids slain by exceeding their maximum Corruption threshold (NPC only). Type becomes Undead (d12 HD, Con —), +4 natural armor, Str +4, Cha +6, 2 claws, Fast Healing 3, Fear Aura, Change Shape, and scaling DR (5/magic or silver to 15/magic and silver). CR +1."
+page = 153
+
+[[templates]]
+id = "Tainted Raver"
+name = "Tainted Raver"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { STR = 4, DEX = 2, CHA = 4 }
+type_tags = ["Template", "Acquired"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "TaintedRaverNA", source = { source = "HH p.154", reason = "Tainted Raver natural armor" } } }, source = { source = "HH p.154", reason = "Tainted Raver natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Fast Healing 2 (Ex)" }, source = { source = "HH p.154", reason = "Tainted Raver fast healing" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Perpetual Rage (Ex)" }, source = { source = "HH p.154", reason = "Tainted Raver perpetual rage" } },
+]
+summary = "Acquired template for humanoids driven irrevocably insane by exceeding their maximum Depravity threshold (NPC only). Gains Str +4, Dex +2, Cha +4, +2 natural armor, Fast Healing 2, 2 claws + bite, fear immunity, and Perpetual Rage (+4 Str, +4 Con, +2 Will, -2 AC). CR +1."
+page = 154
+
+[[templates]]
+id = "Unholy Scion"
+name = "Unholy Scion"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 5
+cr_adjustment = 2
+ability_adjustments = { DEX = 2, INT = 6, WIS = 2, CHA = 4 }
+type_override = "Outsider"
+subtypes = ["Evil", "Native"]
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = [
+  { value = "5/good or magic", condition = { hit_dice = { max = 7 } } },
+  { value = "10/good or magic", condition = { hit_dice = { min = 8, max = 11 } } },
+  { value = "10/good and magic", condition = { hit_dice = { min = 12 } } },
+]
+spell_resistance = "10+HD"
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Familial Charm (Su)" }, source = { source = "HH p.156", reason = "Unholy Scion familial charm" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Unholy Strike (Su)" }, source = { source = "HH p.156", reason = "Unholy Scion unholy strike" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Resistance to Acid, Cold, Electricity, and Fire 5" }, source = { source = "HH p.156", reason = "Unholy Scion energy resistance" } },
+]
+summary = "Inherited template for living humanoids or animals corrupted in utero by fiendish essence. Type becomes Outsider (Evil, Native); gains Dex +2, Int +6, Wis +2, Cha +4, darkvision 60 ft., acid/cold/electricity/fire resistance 5, scaling DR, SR 10 + HD, Familial Charm over mother, Unholy Strike (+2d6 vs. good), and HD-tiered evil SLAs. CR +1 to +3; Level Adjustment +5."
+page = 155

@@ -1,0 +1,746 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Chapter Four: Core PHB Spell List Extensions (A–L, 122 entries, pp. 93–98)
+# ==============================================================================
+
+[[spell_list_extensions]]
+spell = "Aid"
+source_book = "phb"
+class_levels = { Imagist = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Air Walk"
+source_book = "phb"
+class_levels = { Imagist = 4 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Align Weapon"
+source_book = "phb"
+class_levels = { Imagist = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Alter Self"
+source_book = "phb"
+class_levels = { Imagist = 2 }
+domains = ["Body"]
+page = 95
+
+[[spell_list_extensions]]
+spell = "Analyze Dweomer"
+source_book = "phb"
+class_levels = { Imagist = 6 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Arcane Mark"
+source_book = "phb"
+class_levels = { Imagist = 0 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Arcane Sight"
+source_book = "phb"
+class_levels = { Imagist = 3 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Astral Projection"
+source_book = "phb"
+class_levels = { Imagist = 9 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Atonement"
+source_book = "phb"
+class_levels = { Imagist = 5 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Augury"
+source_book = "phb"
+class_levels = { Imagist = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Baleful Polymorph"
+source_book = "phb"
+class_levels = { Imagist = 5 }
+domains = ["Perversion"]
+page = 95
+
+[[spell_list_extensions]]
+spell = "Banishment"
+source_book = "phb"
+class_levels = { Imagist = 6 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Barkskin"
+source_book = "phb"
+class_levels = { Kundala = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Bear's Endurance"
+source_book = "phb"
+class_levels = { Imagist = 2, Kundala = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Bless"
+source_book = "phb"
+class_levels = { Imagist = 1 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Bless Weapon"
+source_book = "phb"
+class_levels = { Imagist = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Blur"
+source_book = "phb"
+class_levels = { Kundala = 3 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Break Enchantment"
+source_book = "phb"
+class_levels = { Imagist = 5 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Bull's Strength"
+source_book = "phb"
+class_levels = { Imagist = 2, Kundala = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Calm Animals"
+source_book = "phb"
+class_levels = { Imagist = 1 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Calm Emotions"
+source_book = "phb"
+class_levels = { Imagist = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Cat's Grace"
+source_book = "phb"
+class_levels = { Imagist = 2, Kundala = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Clairaudience/Clairvoyance"
+source_book = "phb"
+domains = ["Voyeur"]
+page = 95
+
+[[spell_list_extensions]]
+spell = "Clone"
+source_book = "phb"
+class_levels = { Imagist = 8 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Commune"
+source_book = "phb"
+class_levels = { Imagist = 5 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Commune with Nature"
+source_book = "phb"
+class_levels = { Imagist = 5 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Comprehend Languages"
+source_book = "phb"
+class_levels = { Imagist = 1 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Consecrate"
+source_book = "phb"
+class_levels = { Imagist = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Contingency"
+source_book = "phb"
+class_levels = { Imagist = 6 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Continual Flame"
+source_book = "phb"
+class_levels = { Imagist = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Create Food and Water"
+source_book = "phb"
+class_levels = { Imagist = 3 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Create Water"
+source_book = "phb"
+class_levels = { Imagist = 0 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Cure Critical Wounds"
+source_book = "phb"
+class_levels = { Imagist = 4, Kundala = 4 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Cure Light Wounds"
+source_book = "phb"
+class_levels = { Imagist = 1, Kundala = 1 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Cure Minor Wounds"
+source_book = "phb"
+class_levels = { Imagist = 0 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Cure Moderate Wounds"
+source_book = "phb"
+class_levels = { Imagist = 2, Kundala = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Cure Serious Wounds"
+source_book = "phb"
+class_levels = { Imagist = 3, Kundala = 3 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Darkvision"
+source_book = "phb"
+class_levels = { Kundala = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Death Ward"
+source_book = "phb"
+class_levels = { Imagist = 4 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Delay Poison"
+source_book = "phb"
+class_levels = { Imagist = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Detect Chaos"
+source_book = "phb"
+class_levels = { Kundala = 1 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Detect Evil"
+source_book = "phb"
+class_levels = { Imagist = 1 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Detect Law"
+source_book = "phb"
+class_levels = { Kundala = 1 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Detect Magic"
+source_book = "phb"
+class_levels = { Imagist = 0 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Detect Poison"
+source_book = "phb"
+class_levels = { Imagist = 0 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Detect Undead"
+source_book = "phb"
+class_levels = { Imagist = 1 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Dimension Door"
+source_book = "phb"
+class_levels = { Imagist = 4 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Dimensional Anchor"
+source_book = "phb"
+class_levels = { Kundala = 4 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Discern Lies"
+source_book = "phb"
+class_levels = { Imagist = 4 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Discern Location"
+source_book = "phb"
+class_levels = { Imagist = 8 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Disguise Self"
+source_book = "phb"
+class_levels = { Imagist = 1 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Dismissal"
+source_book = "phb"
+class_levels = { Imagist = 5 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Dispel Chaos"
+source_book = "phb"
+class_levels = { Kundala = 4 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Dispel Evil"
+source_book = "phb"
+class_levels = { Imagist = 5 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Dispel Magic"
+source_book = "phb"
+class_levels = { Imagist = 3, Kundala = 4 }
+domains = ["Denial"]
+page = 95
+
+[[spell_list_extensions]]
+spell = "Disrupt Undead"
+source_book = "phb"
+class_levels = { Imagist = 0 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Disrupting Weapon"
+source_book = "phb"
+class_levels = { Imagist = 5 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Divination"
+source_book = "phb"
+class_levels = { Imagist = 4 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Divine Favor"
+source_book = "phb"
+class_levels = { Imagist = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Divine Power"
+source_book = "phb"
+class_levels = { Imagist = 4, Kundala = 4 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Dream"
+source_book = "phb"
+class_levels = { Imagist = 5 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Eagle's Splendor"
+source_book = "phb"
+class_levels = { Imagist = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Endure Elements"
+source_book = "phb"
+class_levels = { Imagist = 1, Kundala = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Energy Drain"
+source_book = "phb"
+domains = ["Perversion"]
+page = 95
+
+[[spell_list_extensions]]
+spell = "Entropic Shield"
+source_book = "phb"
+class_levels = { Imagist = 1 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Ethereal Jaunt"
+source_book = "phb"
+class_levels = { Imagist = 7 }
+domains = ["Body"]
+page = 95
+
+[[spell_list_extensions]]
+spell = "Etherealness"
+source_book = "phb"
+class_levels = { Imagist = 9 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Expeditious Retreat"
+source_book = "phb"
+class_levels = { Imagist = 1, Kundala = 1 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Fabricate"
+source_book = "phb"
+class_levels = { Imagist = 5 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Feather Fall"
+source_book = "phb"
+class_levels = { Imagist = 1 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Find the Path"
+source_book = "phb"
+class_levels = { Imagist = 6 }
+domains = ["Voyeur"]
+page = 95
+
+[[spell_list_extensions]]
+spell = "Fly"
+source_book = "phb"
+class_levels = { Imagist = 3 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Foresight"
+source_book = "phb"
+class_levels = { Imagist = 9 }
+domains = ["Joining"]
+page = 95
+
+[[spell_list_extensions]]
+spell = "Fox's Cunning"
+source_book = "phb"
+class_levels = { Imagist = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Freedom"
+source_book = "phb"
+class_levels = { Imagist = 9 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Freedom of Movement"
+source_book = "phb"
+class_levels = { Imagist = 4, Kundala = 4 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Gaseous Form"
+source_book = "phb"
+class_levels = { Imagist = 3 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Gate"
+source_book = "phb"
+class_levels = { Imagist = 9 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Geas/Quest"
+source_book = "phb"
+class_levels = { Imagist = 6 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Gentle Repose"
+source_book = "phb"
+class_levels = { Imagist = 3 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Globe of Invulnerability"
+source_book = "phb"
+class_levels = { Imagist = 6 }
+domains = ["Denial"]
+page = 95
+
+[[spell_list_extensions]]
+spell = "Good Hope"
+source_book = "phb"
+class_levels = { Imagist = 3 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Greater Arcane Sight"
+source_book = "phb"
+class_levels = { Imagist = 7 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Greater Dispel Magic"
+source_book = "phb"
+class_levels = { Imagist = 6 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Greater Heroism"
+source_book = "phb"
+class_levels = { Imagist = 6 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Greater Magic Weapon"
+source_book = "phb"
+class_levels = { Imagist = 3 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Greater Planar Ally"
+source_book = "phb"
+class_levels = { Imagist = 8 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Greater Prying Eyes"
+source_book = "phb"
+domains = ["Voyeur"]
+page = 95
+
+[[spell_list_extensions]]
+spell = "Greater Restoration"
+source_book = "phb"
+class_levels = { Imagist = 7 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Greater Scrying"
+source_book = "phb"
+domains = ["Voyeur"]
+page = 95
+
+[[spell_list_extensions]]
+spell = "Greater Spell Immunity"
+source_book = "phb"
+class_levels = { Imagist = 8 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Greater Teleport"
+source_book = "phb"
+class_levels = { Imagist = 7 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Guidance"
+source_book = "phb"
+class_levels = { Imagist = 0 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Hallow"
+source_book = "phb"
+class_levels = { Imagist = 5 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Halt Undead"
+source_book = "phb"
+class_levels = { Imagist = 3 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Haste"
+source_book = "phb"
+class_levels = { Imagist = 3 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Heal"
+source_book = "phb"
+class_levels = { Imagist = 6 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Helping Hand"
+source_book = "phb"
+class_levels = { Imagist = 3 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Heroes' Feast"
+source_book = "phb"
+class_levels = { Imagist = 6 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Heroism"
+source_book = "phb"
+class_levels = { Imagist = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Holy Aura"
+source_book = "phb"
+class_levels = { Imagist = 8 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Holy Sword"
+source_book = "phb"
+class_levels = { Imagist = 4 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Holy Word"
+source_book = "phb"
+class_levels = { Imagist = 7 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Identify"
+source_book = "phb"
+class_levels = { Imagist = 1 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Imbue with Spell Ability"
+source_book = "phb"
+class_levels = { Imagist = 4 }
+domains = ["Joining"]
+page = 95
+
+[[spell_list_extensions]]
+spell = "Insanity"
+source_book = "phb"
+domains = ["Perversion"]
+page = 95
+
+[[spell_list_extensions]]
+spell = "Invisibility Purge"
+source_book = "phb"
+class_levels = { Imagist = 3 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Iron Body"
+source_book = "phb"
+class_levels = { Imagist = 8 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Jump"
+source_book = "phb"
+class_levels = { Imagist = 1, Kundala = 1 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Keen Edge"
+source_book = "phb"
+class_levels = { Imagist = 3 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Knock"
+source_book = "phb"
+class_levels = { Imagist = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Know Direction"
+source_book = "phb"
+class_levels = { Imagist = 0 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Legend Lore"
+source_book = "phb"
+class_levels = { Imagist = 6 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Lesser Geas"
+source_book = "phb"
+class_levels = { Imagist = 4 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Lesser Globe of Invulnerability"
+source_book = "phb"
+class_levels = { Imagist = 4 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Lesser Planar Ally"
+source_book = "phb"
+class_levels = { Imagist = 4 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Lesser Restoration"
+source_book = "phb"
+class_levels = { Imagist = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Light"
+source_book = "phb"
+class_levels = { Imagist = 0 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Limited Wish"
+source_book = "phb"
+class_levels = { Imagist = 7 }
+domains = ["Pleasure (BoEF)"]
+page = 95
+
+[[spell_list_extensions]]
+spell = "Locate Creature"
+source_book = "phb"
+class_levels = { Imagist = 4 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Locate Object"
+source_book = "phb"
+class_levels = { Imagist = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Longstrider"
+source_book = "phb"
+class_levels = { Imagist = 1, Kundala = 1 }
+page = 95

@@ -11,6 +11,7 @@ sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests")]
 
 import characters  # noqa: E402
 import combat_spells  # noqa: E402
+import abilities as a  # noqa: E402
 import d35e_import as d  # noqa: E402
 import kernel_bridge as bridge  # noqa: E402
 import roster as r  # noqa: E402
@@ -21,6 +22,18 @@ CONTROLS = ROOT / "examples" / "characters" / "controls"
 
 def dumps(x):
     return json.dumps(x, sort_keys=True)
+
+
+def refusal(step, state, plan):
+    """The refusal reason and whether the state was left untouched."""
+    before, cursor = dumps(state), state.get("cursor")
+    try:
+        step(state, plan)
+    except ValueError as exc:
+        reason = str(exc)
+    else:
+        reason = None
+    return reason, dumps(state) == before and state.get("cursor") == cursor
 
 
 class Vendor(unittest.TestCase):
@@ -175,6 +188,14 @@ class KernelParity(unittest.TestCase):
                 if item["status"] == "converted" and item.get("kind") == kind:
                     yield pack_name, item
 
+    @staticmethod
+    def scores(item):
+        """Whether the entry changes an ability score: the hand control
+        sheets carry no base scores, so both engines refuse it
+        (tests/test_ability_scores.py plays them on bestiary cards)."""
+        return any(e.get("stat") in a.MODS and e["stat"].removesuffix("_set") in a.ABILITIES
+                   for e in item["rule"]["effects"])
+
     def same_turn(self, state, plan):
         _, live = r.step(copy.deepcopy(state), plan)
         state["tape"], state["cursor"] = [list(f) for f in live["dice"]], 0
@@ -197,6 +218,28 @@ class KernelParity(unittest.TestCase):
                 sheet["abilities"][label] = {"d35e": item["name"], "pack": pack_name,
                                              "params": item["params"]}
                 tmp.write_text(json.dumps(sheet), encoding="utf8")
+                if self.scores(item):
+                    with self.subTest(pack=pack_name, spell=item["name"]):
+                        state = duel(tmp, 0)
+                        state["tape"], state["cursor"] = [], 0
+                        ref = refusal(r.step, copy.deepcopy(state), {"main": label})
+                        with bridge.native(self.exe, "replay"):
+                            kern = refusal(bridge.turn, copy.deepcopy(state), {"main": label})
+                        self.assertEqual(ref, ("missing base score", True))
+                        self.assertEqual(kern, ref)
+                    continue
+                if any(e["op"] == "summon" for e in item["rule"]["effects"]):
+                    # The duel declares no creature: both engines refuse the
+                    # casting (tests/test_summon_converters.py fights them).
+                    with self.subTest(pack=pack_name, spell=item["name"]):
+                        state = duel(tmp, 0)
+                        state["tape"], state["cursor"] = [], 0
+                        ref = refusal(r.step, copy.deepcopy(state), {"main": label})
+                        with bridge.native(self.exe, "replay"):
+                            kern = refusal(bridge.turn, copy.deepcopy(state), {"main": label})
+                        self.assertEqual(ref, ("no declared creature to summon", True))
+                        self.assertEqual(kern, ref)
+                    continue
                 for seed in range(3):
                     with self.subTest(pack=pack_name, spell=item["name"], seed=seed):
                         log = self.same_turn(duel(tmp, seed), {"main": label})
@@ -224,6 +267,12 @@ class KernelParity(unittest.TestCase):
                 reports = [characters.compile_files([p]) for p in tmp]
                 for report in reports:
                     self.assertTrue(report["ready"], report["errors"])
+                if self.scores(item):
+                    # An initial rule applies at start, which only the reference
+                    # runs (the kernel takes started states): refused there.
+                    with self.subTest(pack=pack_name, entry=item["name"]),                             self.assertRaisesRegex(ValueError, "missing base score"):
+                        a.unit(reports[0])
+                    continue
                 for seed in range(3):
                     with self.subTest(pack=pack_name, entry=item["name"], seed=seed):
                         state = r.start(
@@ -344,9 +393,8 @@ class Modifiers(unittest.TestCase):
         self.assertEqual(merged["Bless II"][-1], ("DESC", "copy"))
         self.assertNotIn("Gone", merged)
         self.assertEqual(pcgen_lst.spell_changes("Bless"), [["1", "attack", "attack", "morale"]])
-        with self.assertRaises(pcgen_lst.Gap) as ctx:
-            pcgen_lst.spell_changes("Bull's Strength")
-        self.assertEqual(ctx.exception.tag, "ability score modifier")
+        self.assertEqual(pcgen_lst.spell_changes("Bull's Strength"),
+                         [["4", "ability", "str", "enhancement"]])
 
     def test_arcanum_vendor_is_pinned(self):
         import hashlib
@@ -372,10 +420,24 @@ class Modifiers(unittest.TestCase):
                          ("source: arcanum disagrees with SRD text", "combat.ac -2"))
         with self.assertRaises(d.Unsupported) as ctx:
             d.compile_condition("Shaken")
-        self.assertEqual(ctx.exception.tag, "skill modifier")
+        # Shaken's skill and check penalties are engine stats now; its arcanum
+        # record also lowers every ability score, which the engine does not model.
+        self.assertEqual(ctx.exception.tag, "ability score modifier")
         tags = {r["name"]: r.get("tag") for r in d.convert_conditions()}
         self.assertEqual(tags["Blinded"], "loses Dexterity bonus to AC")
-        self.assertEqual(sum(t is None for t in tags.values()), 7)
+        self.assertEqual(sum(t is None for t in tags.values()), 12)
+
+    def test_dazed_is_no_actions_with_defenses_kept(self):
+        """arcanum sets "no actions" for Dazed, Petrified and Unconscious
+        alike; only Dazed's journal says "no penalty to AC", so only it maps
+        to the engine's dazed modifier."""
+        rule, _ = d.compile_condition("Dazed")
+        self.assertEqual(rule["effects"], [dict(op="mod", stat="dazed", value=1,
+                                                group="arcanum.dazed.dazed", until="encounter")])
+        for name in ("Petrified", "Unconscious"):
+            with self.assertRaises(d.Unsupported) as ctx:
+                d.compile_condition(name)
+            self.assertEqual(ctx.exception.tag, "action restriction")
 
     def test_condition_names_bind_to_engine_state(self):
         scripts = "".join((ROOT / "scripts" / n).read_text(encoding="utf8")
@@ -384,7 +446,7 @@ class Modifiers(unittest.TestCase):
         results = d.convert_conditions()
         self.assertEqual(len(results), 38)
         for x in results:
-            if x["status"] == "converted":
+            if x["status"] == "converted" and x["rule"] is None:
                 state = x["receipt"]["engine_state"]
                 self.assertIn('"' + state + '"', scripts, x["name"])
                 self.assertIn('"' + state + '"', kernel_src, x["name"])
@@ -413,6 +475,11 @@ class Bestiary(unittest.TestCase):
         full = card["abilities"]["Full Attack"]
         self.assertTrue(full["full_round"])
         self.assertEqual([e["offsets"] for e in full["effects"]], [[0, 0], [0]])
+        self.assertEqual(card["attributes"], dict(cha=10, con=21, dex=12, int=2, str=21, wis=12))
+        self.assertEqual(card["hd"], 5)
+        zombie, _ = d.creature_card("Human Commoner Zombie", defense=10)
+        self.assertNotIn("con", zombie["attributes"])  # nonability, not 0
+        self.assertIn("no Con score (nonability)", zombie["omitted"])
         devil, gaps = d.creature_card("Barbed Devil", defense=10)
         self.assertEqual(devil["resistance"], {"fire": "immune", "acid": 10, "cold": 10})
         self.assertIn("DR 10/good", devil["omitted"])

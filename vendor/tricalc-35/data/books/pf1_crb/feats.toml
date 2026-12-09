@@ -1,0 +1,615 @@
+format = "gladius.module"
+
+# Pathfinder 1e Core, Combat Maneuver, Companion, Teamwork & Metamagic Feats
+
+[[feats]]
+id = "Power Attack"
+name = "Power Attack"
+feat_types = ["Combat", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { total_bab = { min = 1 } },
+]
+summary = "Trade -1 melee attack (-1 per 4 BAB) for +2 melee damage (+2 per 4 BAB; +50% with two-handed weapons, -50% off-hand)."
+page = 131
+
+[[feats]]
+id = "Cleave"
+name = "Cleave"
+feat_types = ["Combat", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { total_bab = { min = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "Standard action single melee attack; on hit, make one extra melee attack against an adjacent foe (-2 AC until next turn)."
+page = 119
+
+[[feats]]
+id = "Great Cleave"
+name = "Great Cleave"
+feat_types = ["Combat", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { total_bab = { min = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cleave" }], excluded = [], min_count = 1 } },
+]
+summary = "Continue making Cleave attacks against adjacent foes within reach as long as each attack hits (-2 AC until next turn)."
+page = 124
+
+[[feats]]
+id = "Combat Expertise"
+name = "Combat Expertise"
+feat_types = ["Combat", "Fighter"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+]
+summary = "Take -1 penalty on melee attacks and CMB (-1 per 4 BAB) for +1 dodge bonus to AC (+1 per 4 BAB)."
+page = 119
+
+[[feats]]
+id = "Improved Trip"
+name = "Improved Trip"
+feat_types = ["Combat", "Fighter"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+]
+summary = "Do not provoke AoO when tripping; +2 bonus on Trip CMB and CMD (1 ManeuverMod grade)."
+page = 128
+
+[[feats]]
+id = "Greater Trip"
+name = "Greater Trip"
+feat_types = ["Combat", "Fighter"]
+requirements = [
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Trip" }], excluded = [], min_count = 1 } },
+]
+summary = "Additional +2 bonus on Trip CMB (stacks with Improved Trip for 2 grades); successfully tripped foes provoke AoO."
+page = 125
+
+[[feats]]
+id = "Improved Disarm"
+name = "Improved Disarm"
+feat_types = ["Combat", "Fighter"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+]
+summary = "Do not provoke AoO when disarming; +2 bonus on Disarm CMB and CMD (1 ManeuverMod grade)."
+page = 127
+
+[[feats]]
+id = "Improved Sunder"
+name = "Improved Sunder"
+feat_types = ["Combat", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { total_bab = { min = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "Do not provoke AoO when sundering; +2 bonus on Sunder CMB and CMD (1 ManeuverMod grade)."
+page = 128
+
+[[feats]]
+id = "Greater Sunder"
+name = "Greater Sunder"
+feat_types = ["Combat", "Fighter"]
+requirements = [
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Sunder" }], excluded = [], min_count = 1 } },
+]
+summary = "Additional +2 bonus on Sunder CMB (2 grades); excess damage past item destruction transfers to wielder."
+page = 125
+
+[[feats]]
+id = "Improved Grapple"
+name = "Improved Grapple"
+feat_types = ["Combat", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+]
+summary = "Do not provoke AoO when grappling; +2 bonus on Grapple CMB and CMD (1 ManeuverMod grade)."
+page = 127
+
+[[feats]]
+id = "Greater Grapple"
+name = "Greater Grapple"
+feat_types = ["Combat", "Fighter"]
+requirements = [
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Grapple" }], excluded = [], min_count = 1 } },
+]
+summary = "Additional +2 bonus on Grapple CMB (2 grades); maintain a grapple as a move action."
+page = 125
+
+[[feats]]
+id = "Weapon Finesse"
+name = "Weapon Finesse"
+feat_types = ["Combat", "Fighter"]
+summary = "Use Dexterity modifier instead of Strength modifier on attack rolls with light weapons, rapiers, whips, and spiked chains."
+page = 136
+
+[[feats]]
+id = "Weapon Focus"
+name = "Weapon Focus"
+feat_types = ["Combat", "Fighter"]
+repeatable = true
+requirements = [
+  { total_bab = { min = 1 } },
+]
+summary = "Gain +1 bonus on all attack rolls made with one chosen weapon."
+page = 136
+
+[[feats]]
+id = "Dodge"
+name = "Dodge"
+feat_types = ["Combat", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+]
+summary = "Gain +1 dodge bonus to AC (lost whenever denied Dexterity bonus to AC)."
+page = 122
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Dodge", source = { source = "PF1 CRB", reason = "Dodge feat" } } }, source = { source = "PF1 CRB", reason = "Dodge feat" } },
+]
+
+[[feats]]
+id = "Mobility"
+name = "Mobility"
+feat_types = ["Combat", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+]
+summary = "+4 dodge bonus to AC against attacks of opportunity provoked by movement."
+page = 130
+
+[[feats]]
+id = "Point-Blank Shot"
+name = "Point-Blank Shot"
+feat_types = ["Combat", "Fighter"]
+summary = "+1 bonus on ranged attack and damage rolls against targets within 30 feet."
+page = 131
+
+[[feats]]
+id = "Precise Shot"
+name = "Precise Shot"
+feat_types = ["Combat", "Fighter"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point-Blank Shot" }], excluded = [], min_count = 1 } },
+]
+summary = "Shoot or throw ranged weapons into melee without taking the standard -4 penalty."
+page = 131
+
+[[feats]]
+id = "Rapid Shot"
+name = "Rapid Shot"
+feat_types = ["Combat", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point-Blank Shot" }], excluded = [], min_count = 1 } },
+]
+summary = "Make one extra ranged attack at highest BAB during a full-attack action (-2 to all attacks that round)."
+page = 132
+
+[[feats]]
+id = "Two-Weapon Fighting"
+name = "Two-Weapon Fighting"
+feat_types = ["Combat", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 15 } },
+]
+summary = "Reduces two-weapon fighting attack penalties to -2/-2 when off-hand weapon is light."
+page = 136
+
+[[feats]]
+id = "Improved Shield Bash"
+name = "Improved Shield Bash"
+feat_types = ["Combat", "Fighter"]
+summary = "Retain shield bonus to AC when performing a shield bash."
+page = 128
+
+[[feats]]
+id = "Mounted Combat"
+name = "Mounted Combat"
+feat_types = ["Combat", "Fighter"]
+summary = "Once per round, make a Ride check to negate a hit against your mount."
+page = 130
+
+[[feats]]
+id = "Spirited Charge"
+name = "Spirited Charge"
+feat_types = ["Combat", "Fighter"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }], excluded = [], min_count = 1 } },
+]
+summary = "Deal double damage on a mounted charge (triple with a lance, combined via additive D20Mult)."
+page = 134
+
+[[feats]]
+id = "Improved Initiative"
+name = "Improved Initiative"
+feat_types = ["Combat", "Fighter"]
+summary = "Gain +4 bonus on initiative checks."
+page = 127
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "COMBAT.INITIATIVE", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Untyped", source = { source = "PF1 CRB", reason = "Improved Initiative" } } }, source = { source = "PF1 CRB", reason = "Improved Initiative" } },
+]
+
+[[feats]]
+id = "Toughness"
+name = "Toughness"
+feat_types = ["General"]
+summary = "Gain +3 hit points, plus +1 hit point per Hit Die beyond 3rd."
+page = 135
+
+[[feats]]
+id = "Iron Will"
+name = "Iron Will"
+feat_types = ["General"]
+summary = "Gain +2 bonus on all Will saving throws."
+page = 129
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "PF1 CRB", reason = "Iron Will" } } }, source = { source = "PF1 CRB", reason = "Iron Will" } },
+]
+
+[[feats]]
+id = "Great Fortitude"
+name = "Great Fortitude"
+feat_types = ["General"]
+summary = "Gain +2 bonus on all Fortitude saving throws."
+page = 124
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Fortitude", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "PF1 CRB", reason = "Great Fortitude" } } }, source = { source = "PF1 CRB", reason = "Great Fortitude" } },
+]
+
+[[feats]]
+id = "Lightning Reflexes"
+name = "Lightning Reflexes"
+feat_types = ["General"]
+summary = "Gain +2 bonus on all Reflex saving throws."
+page = 129
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Reflex", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "PF1 CRB", reason = "Lightning Reflexes" } } }, source = { source = "PF1 CRB", reason = "Lightning Reflexes" } },
+]
+
+[[feats]]
+id = "Alertness"
+name = "Alertness"
+feat_types = ["General"]
+summary = "+2 bonus on Perception and Sense Motive checks (+4 with 10 or more ranks)."
+page = 118
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Perception,Sense Motive", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "PF1 CRB", reason = "Alertness" } } }, source = { source = "PF1 CRB", reason = "Alertness" } },
+]
+
+[[feats]]
+id = "Boon Companion"
+name = "Boon Companion"
+feat_types = ["General"]
+summary = "Increases effective druid/master level for an Animal Companion, Mount, or Familiar by +4, clamped to character Hit Dice via max(raw, min(character_hd, raw + 4))."
+page = 16
+
+[[feats]]
+id = "Outflank"
+name = "Outflank"
+feat_types = ["Combat", "Teamwork"]
+requirements = [
+  { total_bab = { min = 4 } },
+]
+summary = "Flanking bonus rises from +2 to +4 with allies sharing Outflank (or Solo Tactics / Tactician); critical hits provoke an AoO from the flanking ally."
+page = 165
+
+[[feats]]
+id = "Precise Strike"
+name = "Precise Strike"
+feat_types = ["Combat", "Teamwork"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { total_bab = { min = 1 } },
+]
+summary = "Deal an additional +1d6 precision damage on melee attacks while flanking with an ally who also has Precise Strike."
+page = 166
+
+[[feats]]
+id = "Paired Opportunists"
+name = "Paired Opportunists"
+feat_types = ["Combat", "Teamwork"]
+summary = "+4 circumstance bonus on attacks of opportunity; when an adjacent ally with this feat gets an AoO against a threatened foe, you also get one."
+page = 165
+
+[[feats]]
+id = "Shield Wall"
+name = "Shield Wall"
+feat_types = ["Combat", "Teamwork"]
+summary = "+2 shield bonus to AC when adjacent to an ally wielding a heavy or tower shield who also has Shield Wall."
+page = 170
+
+[[feats]]
+id = "Shake It Off"
+name = "Shake It Off"
+feat_types = ["General", "Teamwork"]
+summary = "+1 bonus on saving throws for each adjacent ally with Shake It Off (maximum +4)."
+page = 169
+
+[[feats]]
+id = "Pack Flanking"
+name = "Pack Flanking"
+feat_types = ["Combat", "Teamwork"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+]
+summary = "Count as flanking any opponent threatened by both you and your adjacent Animal Companion regardless of exact positioning."
+page = 152
+
+[[feats]]
+id = "Empower Spell"
+name = "Empower Spell"
+feat_types = ["Metamagic", "Wizard"]
+summary = "Increase variable numeric spell effects by +50% (+2 spell level; stacks orthogonally with Maximize Spell)."
+page = 122
+spell_rule = "empower"
+metamagic_cost = { slot_increase = 2, casting_only = false }
+
+[[feats]]
+id = "Maximize Spell"
+name = "Maximize Spell"
+feat_types = ["Metamagic", "Wizard"]
+summary = "Maximize all variable numeric spell effects (+3 spell level; stacks orthogonally with Empower Spell)."
+page = 130
+spell_rule = "maximize"
+metamagic_cost = { slot_increase = 3, casting_only = false }
+
+[[feats]]
+id = "Extend Spell"
+name = "Extend Spell"
+feat_types = ["Metamagic", "Wizard"]
+summary = "Double a spell's duration (+1 spell level)."
+page = 123
+spell_rule = "extend"
+metamagic_cost = { slot_increase = 1, casting_only = false }
+
+[[feats]]
+id = "Heighten Spell"
+name = "Heighten Spell"
+feat_types = ["Metamagic", "Wizard"]
+summary = "Cast a spell at a higher effective spell level up to 9th, raising save DCs."
+page = 126
+spell_rule = "heighten"
+metamagic_cost = { slot_increase = 0, casting_only = false }
+
+[[feats]]
+id = "Quicken Spell"
+name = "Quicken Spell"
+feat_types = ["Metamagic", "Wizard"]
+summary = "Cast a spell as a swift action (+4 spell level)."
+page = 132
+spell_rule = "quicken"
+metamagic_cost = { slot_increase = 4, casting_only = true }
+
+[[feats]]
+id = "Spell Focus"
+name = "Spell Focus"
+feat_types = ["General"]
+repeatable = true
+summary = "+1 to the Difficulty Class for all saving throws against spells from one chosen school of magic."
+page = 134
+
+[[feats]]
+id = "Combat Casting"
+name = "Combat Casting"
+feat_types = ["General"]
+summary = "+4 bonus on concentration checks to cast defensively or while grappled."
+page = 119
+
+[[feats]]
+id = "Selective Channeling"
+name = "Selective Channeling"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CHA", min = 13 } },
+]
+summary = "Exclude up to your Charisma modifier targets from your Channel Energy burst."
+page = 132
+
+[[feats]]
+id = "Natural Spell"
+name = "Natural Spell"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+]
+summary = "Complete verbal and somatic spell components while in Wild Shape."
+page = 131
+
+[[feats]]
+id = "Improved Two-Weapon Fighting"
+name = "Improved Two-Weapon Fighting"
+feat_types = ["Combat", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 17 } },
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain a second attack with your off-hand weapon at a -5 penalty."
+page = 128
+
+[[feats]]
+id = "Quick Draw"
+name = "Quick Draw"
+feat_types = ["Combat", "Fighter"]
+requirements = [
+  { total_bab = { min = 1 } },
+]
+summary = "Draw a weapon as a free action instead of a move action; draw hidden weapons as a move action and make full attacks with thrown weapons."
+page = 131
+
+[[feats]]
+id = "Improved Precise Shot"
+name = "Improved Precise Shot"
+feat_types = ["Combat", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 19 } },
+  { total_bab = { min = 11 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point-Blank Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Precise Shot" }], excluded = [], min_count = 1 } },
+]
+summary = "Ranged attacks ignore AC bonus from less than total cover and miss chance from less than total concealment."
+page = 128
+
+[[feats]]
+id = "Deadly Aim"
+name = "Deadly Aim"
+feat_types = ["Combat", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { total_bab = { min = 1 } },
+]
+summary = "Trade -1 ranged attack (-1 per 4 BAB) for +2 ranged weapon damage (+2 per 4 BAB)."
+page = 121
+
+[[feats]]
+id = "Blind-Fight"
+name = "Blind-Fight"
+feat_types = ["Combat", "Fighter"]
+summary = "Reroll melee concealment miss chance once per attack; invisible attackers gain no melee attack bonus against you."
+page = 118
+
+[[feats]]
+id = "Combat Reflexes"
+name = "Combat Reflexes"
+feat_types = ["Combat", "Fighter"]
+summary = "Make a number of additional attacks of opportunity per round equal to your Dexterity bonus; may make AoOs while flat-footed."
+page = 119
+
+[[feats]]
+id = "Extra Lay on Hands"
+name = "Extra Lay on Hands"
+feat_types = ["General"]
+summary = "Use Lay on Hands two additional times per day."
+page = 123
+repeatable = true
+
+[[feats]]
+id = "Quick Channel"
+name = "Quick Channel"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+summary = "Channel energy as a move action by expending two daily uses of Channel Energy."
+page = 168
+
+[[feats]]
+id = "Lingering Performance"
+name = "Lingering Performance"
+feat_types = ["General"]
+summary = "Bonuses and penalties from Bardic Performance or Raging Song continue for 2 rounds after ceasing performance (cancelled cleanly on ReplacePolicy::SkipLinger)."
+page = 164
+
+[[feats]]
+id = "Skill Focus"
+name = "Skill Focus"
+feat_types = ["General"]
+repeatable = true
+summary = "+3 bonus on all checks involving one chosen skill (+6 with 10 or more ranks)."
+page = 134
+
+[[feats]]
+id = "Silent Spell"
+name = "Silent Spell"
+feat_types = ["Metamagic", "Wizard"]
+summary = "Cast a spell with no verbal components (+1 spell level)."
+page = 133
+spell_rule = "silent"
+metamagic_cost = { slot_increase = 1, casting_only = false }
+
+[[feats]]
+id = "Still Spell"
+name = "Still Spell"
+feat_types = ["Metamagic", "Wizard"]
+summary = "Cast a spell with no somatic components (+1 spell level)."
+page = 134
+spell_rule = "still"
+metamagic_cost = { slot_increase = 1, casting_only = false }
+
+[[feats]]
+id = "Weapon Specialization"
+name = "Weapon Specialization"
+feat_types = ["Combat", "Fighter"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+summary = "+2 bonus on all damage rolls made using the chosen weapon."
+page = 137
+
+[[feats]]
+id = "Improved Critical"
+name = "Improved Critical"
+feat_types = ["Combat", "Fighter"]
+repeatable = true
+requirements = [
+  { total_bab = { min = 8 } },
+]
+summary = "Doubles the critical threat range of one chosen weapon (does not stack with Keen under PF1 CritStackLens::NonStacking)."
+page = 126
+
+[[feats]]
+id = "Arcane Strike"
+name = "Arcane Strike"
+feat_types = ["Combat"]
+summary = "Swift action imbues weapons with +1 damage (+1 per 5 caster levels, max +5) and treats them as magic for overcoming DR."
+page = 118
+
+[[feats]]
+id = "Eschew Materials"
+name = "Eschew Materials"
+feat_types = ["General"]
+summary = "Cast any spell with a material component costing 1 gp or less without needing that component."
+page = 123
+
+[[feats]]
+id = "Scribe Scroll"
+name = "Scribe Scroll"
+feat_types = ["ItemCreation", "Wizard"]
+summary = "Create magic scrolls of any spell you know."
+page = 132
+
+[[feats]]
+id = "Craft Wondrous Item"
+name = "Craft Wondrous Item"
+feat_types = ["ItemCreation", "Wizard"]
+summary = "Create miscellaneous wondrous magic items."
+page = 120
+
+[[feats]]
+id = "Greater Spell Focus"
+name = "Greater Spell Focus"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+]
+summary = "Additional +1 bonus to the save DC of spells from the chosen school (stacks with Spell Focus)."
+page = 126
+
+[[feats]]
+id = "Spell Penetration"
+name = "Spell Penetration"
+feat_types = ["General"]
+summary = "+2 bonus on caster level checks made to overcome a creature's spell resistance."
+page = 134
+
+[[feats]]
+id = "Augment Summoning"
+name = "Augment Summoning"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+]
+summary = "Each creature you conjure with a summon spell gains a +4 enhancement bonus to Strength and Constitution."
+page = 118

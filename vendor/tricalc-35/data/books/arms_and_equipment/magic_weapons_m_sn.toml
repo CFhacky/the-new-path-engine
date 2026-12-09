@@ -1,0 +1,602 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Arms and Equipment Guide — Chapter 5: Specific Magic Weapons M–Sn (35)
+# (pp. 112–117)
+# ==============================================================================
+
+[[equipment]]
+id = "Mace of Form"
+name = "Mace of Form"
+cost_gp = 100312.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Simple", "Light", "Bludgeoning", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+base_item = "Light Mace"
+proficiency = "WEAPON|Light Mace"
+material = "Steel"
+summary = "+2 shapechanger-bane light mace rendering the wielder immune to involuntary transmutation/polymorph and forcing any struck creature not in its natural form to pass Fort DC 22 or revert."
+page = 112
+
+[[equipment]]
+id = "Mace of the Snail"
+name = "Mace of the Snail"
+cost_gp = 30692.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Heavy Mace"
+proficiency = "WEAPON|Heavy Mace"
+material = "Steel"
+summary = "+2 heavy mace granting +2 extra AC during Total Defense and casting slow 3/day (Will DC 14, CL 7th)."
+page = 112
+
+[[equipment]]
+id = "Mace of Unlife"
+name = "Mace of Unlife"
+cost_gp = 138312.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Heavy Mace"
+proficiency = "WEAPON|Heavy Mace"
+material = "Steel"
+summary = "+3 heavy mace that animates any corporeal creature slain by it as a zombie under the wielder's control (up to 20 HD controlled at once)."
+page = 112
+
+[[equipment]]
+id = "Mace of Voices"
+name = "Mace of Voices"
+cost_gp = 37712.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Heavy Mace"
+proficiency = "WEAPON|Heavy Mace"
+material = "Steel"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "arms_and_equipment", reason = "Mace of Voices" } } }, source = { source = "arms_and_equipment", reason = "Mace of Voices" } },
+]
+summary = "+2 thundering heavy mace granting +2 competence bonus on Diplomacy checks and allowing the wielder to expend a turn undead attempt 1/day to cast enthrall."
+page = 112
+
+[[equipment]]
+id = "Mageblade"
+name = "Mageblade"
+cost_gp = 50315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Longsword"
+proficiency = "WEAPON|Longsword"
+material = "Steel"
+summary = "+2 longsword allowing an arcane spellcaster to sacrifice a prepared spell or spell slot to gain proficiency and +spell-level bonus on attack rolls for a number of rounds equal to the spell's level."
+page = 113
+
+[[equipment]]
+id = "Maul of Construction"
+name = "Maul of Construction"
+cost_gp = 51824.0
+weight_lb = 16.0
+type_tags = ["Weapon", "Melee", "Martial", "Bludgeoning", "Magic", "Specific"]
+damage = "2d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Warhammer"
+proficiency = "WEAPON|Warhammer"
+material = "Steel"
+summary = "Oversized +2 warhammer (2d6 bludgeoning, two-handed for Medium creatures) that casts stone shape and wall of stone 1/day each (CL 15th)."
+page = 113
+
+[[equipment]]
+id = "Mirror Blade"
+name = "Mirror Blade"
+cost_gp = 38315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Longsword"
+proficiency = "WEAPON|Longsword"
+material = "Steel"
+summary = "Mirror-bright +2 longsword shedding bright light in a 20-ft. radius; creatures within 5 ft. for a full round must pass Will DC 15 or be dazzled."
+page = 113
+
+[[equipment]]
+id = "Moonsilver Shard"
+name = "Moonsilver Shard"
+cost_gp = 50.0
+weight_lb = 0.5
+type_tags = ["Weapon", "Ranged", "Thrown", "Simple", "Light", "Piercing", "Magic", "Consumable", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+base_item = "Dart"
+proficiency = "WEAPON|Dart"
+material = "Silver"
+summary = "Single-use silvery dart that transforms in flight into an unerring magic missile bolt (1d4+1 force damage, range 150 ft.)."
+page = 114
+
+[[equipment]]
+id = "Morningstar of Exhilaration"
+name = "Morningstar of Exhilaration"
+cost_gp = 28308.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Morningstar"
+proficiency = "WEAPON|Morningstar"
+material = "Steel"
+summary = "+2 morningstar: dropping an enemy below 0 hp grants the wielder 6 temporary hp and +1 morale bonus on attack rolls and saves for 10 rounds (non-stacking)."
+page = 113
+
+[[equipment]]
+id = "Nunchaku of Mastery"
+name = "Nunchaku of Mastery"
+cost_gp = 22302.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Exotic", "Light", "Monk", "Bludgeoning", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+base_item = "Nunchaku"
+proficiency = "WEAPON|Nunchaku"
+material = "Wood"
+summary = "+2 nunchaku: spending a full-round action whirling the weapon grants a +20 insight/circumstance bonus on the wielder's first attack roll on the following round."
+page = 114
+
+[[equipment]]
+id = "Packmaster Flail"
+name = "Packmaster Flail"
+cost_gp = 48408.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Martial", "Bludgeoning", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Flail"
+proficiency = "WEAPON|Flail"
+material = "Steel"
+summary = "+2 gnoll-bane flail granting +10 bonus on Diplomacy and Intimidate checks against gnolls, plus 1/day summons 1d3 fiendish gnolls for 10 rounds."
+page = 114
+
+[[equipment]]
+id = "Piercing Tongue of Kath Kadan"
+name = "Piercing Tongue of Kath Kadan"
+cost_gp = 35610.0
+weight_lb = 36.0
+type_tags = ["Weapon", "Melee", "Simple", "Reach", "Piercing", "Magic", "Specific"]
+damage = "3d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Longspear"
+proficiency = "WEAPON|Longspear"
+material = "Wood"
+summary = "Huge-sized +3 flaming longspear dealing +1d8 fire damage per hit instead of +1d6."
+page = 114
+
+[[equipment]]
+id = "Plague Spreader"
+name = "Plague Spreader"
+cost_gp = 104715.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Martial", "Bludgeoning", "Magic", "Specific"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Heavy Flail"
+proficiency = "WEAPON|Heavy Flail"
+material = "Steel"
+summary = "+3 heavy flail infecting any creature struck with filth fever (Fort DC 20 negates; 1d3 days incubation, 1d3 Dex and 1d3 Con)."
+page = 114
+
+[[equipment]]
+id = "Raking Blade"
+name = "Raking Blade"
+cost_gp = 116700.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Exotic", "Double", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Two-Bladed Sword"
+proficiency = "WEAPON|Two-Bladed Sword"
+material = "Steel"
+summary = "+4/+3 two-bladed sword: whenever both ends hit the same foe in a round, grants an immediate bonus raking attack at highest BAB - 5."
+page = 114
+
+[[equipment]]
+id = "Rankbreaker Glaive"
+name = "Rankbreaker Glaive"
+cost_gp = 32308.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Martial", "Reach", "Slashing", "Magic", "Specific"]
+damage = "1d10"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Glaive"
+proficiency = "WEAPON|Glaive"
+material = "Steel"
+summary = "+2 glaive granting Cleave while wielded and dealing +1d6 bonus damage on charge hits."
+page = 114
+
+[[equipment]]
+id = "Ranseur of Readiness"
+name = "Ranseur of Readiness"
+cost_gp = 50310.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Martial", "Reach", "Piercing", "Disarm", "Magic", "Specific"]
+damage = "2d4"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Ranseur"
+proficiency = "WEAPON|Ranseur"
+material = "Steel"
+summary = "+2 eager ranseur (+2 initiative, free-action draw): once per round, deals double damage on an AoO against a charging foe as though readied against a charge."
+page = 114
+
+[[equipment]]
+id = "Ricochet Sling"
+name = "Ricochet Sling"
+cost_gp = 32300.0
+weight_lb = 0.0
+type_tags = ["Weapon", "Ranged", "Simple", "Projectile", "Sling", "Bludgeoning", "Magic", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Sling"
+proficiency = "WEAPON|Sling"
+material = "Leather"
+summary = "+2 sling that bounces bullets off nearby surfaces, denying a target within 5 ft. of a wall its Dexterity bonus to AC."
+page = 115
+
+[[equipment]]
+id = "Ringsword"
+name = "Ringsword"
+cost_gp = 22315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Longsword"
+proficiency = "WEAPON|Longsword"
+material = "Steel"
+summary = "+3 longsword with a hilt mount that holds 1 magic ring, allowing the wielder to benefit from a third magic ring simultaneously while wielding the sword."
+page = 115
+
+[[equipment]]
+id = "Rod of Cats"
+name = "Rod of Cats"
+cost_gp = 10600.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Simple", "Double", "Bludgeoning", "Magic", "Rod", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Quarterstaff"
+proficiency = "WEAPON|Quarterstaff"
+material = "Wood"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Hide,Move Silently", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "arms_and_equipment", reason = "Rod of Cats" } } }, source = { source = "arms_and_equipment", reason = "Rod of Cats" } },
+]
+summary = "+1/masterwork quarterstaff rod granting low-light vision, +5 competence bonus on Hide and Move Silently checks, and 1/day spider climb (50 min) or darkness (wielder sees normally through it)."
+page = 126
+
+[[equipment]]
+id = "Sap of Stunning"
+name = "Sap of Stunning"
+cost_gp = 32301.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Light", "Bludgeoning", "Nonlethal", "Finesseable", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+base_item = "Sap"
+proficiency = "WEAPON|Sap"
+material = "Leather"
+summary = "+2 sap: any target hit by a successful sneak attack with this weapon must pass Fortitude DC 15 or be stunned for 1 round."
+page = 115
+
+[[equipment]]
+id = "Sapling Club"
+name = "Sapling Club"
+cost_gp = 32540.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Bludgeoning", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Club"
+proficiency = "WEAPON|Club"
+material = "Wood"
+summary = "+1 living wood club that transforms on a full-round command into a loyal treant for up to 12 rounds per day."
+page = 115
+
+[[equipment]]
+id = "Scimitar of Colors"
+name = "Scimitar of Colors"
+cost_gp = 36515.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Scimitar"
+proficiency = "WEAPON|Scimitar"
+material = "Steel"
+summary = "+3 scimitar: each hit rolls 1d8 prismatic surge (1: +2 fire; 2: +4 acid; 3: +8 electricity; 4: Fort DC 15 poison 1d2 Con/1d2 Con; 5: +2 cold; 6: Will DC 15 confusion; 7: +2 sonic; 8: roll twice)."
+page = 115
+
+[[equipment]]
+id = "Scimitar of Exertion"
+name = "Scimitar of Exertion"
+cost_gp = 18315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Scimitar"
+proficiency = "WEAPON|Scimitar"
+material = "Steel"
+summary = "+2 scimitar: 1/day grants surging Strength (+2 Str for 2 rounds, +4 Str for 2 rounds, +2 Str for 2 rounds, followed by -2 Str penalty for 10 rounds)."
+page = 116
+
+[[equipment]]
+id = "Scourge of the Pomarj"
+name = "Scourge of the Pomarj"
+cost_gp = 68690.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Exotic", "Double", "Bludgeoning", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Dire Flail"
+proficiency = "WEAPON|Dire Flail"
+material = "Steel"
+summary = "+2 monstrous-humanoid-bane / +2 goblinoid-bane dire flail allowing the wielder to understand spoken Orc and Goblin."
+page = 116
+
+[[equipment]]
+id = "Self-Loading Crossbow"
+name = "Self-Loading Crossbow"
+cost_gp = 12350.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Ranged", "Simple", "Projectile", "Crossbow", "Piercing", "Magic", "Specific"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Heavy Crossbow"
+proficiency = "WEAPON|Heavy Crossbow"
+material = "Wood"
+summary = "+1 heavy crossbow whose winch self-cocks, reducing reloading to a move action."
+page = 116
+
+[[equipment]]
+id = "Shadow's Hand"
+name = "Shadow's Hand"
+cost_gp = 61955.0
+weight_lb = 0.1
+type_tags = ["Weapon", "Ranged", "Thrown", "Exotic", "Light", "Monk", "Piercing", "Magic", "Specific"]
+damage = "1d2"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+base_item = "Shuriken"
+proficiency = "WEAPON|Shuriken"
+material = "Steel"
+summary = "Reusable +2 wounding shuriken: 1/day deliver a blinding strike (Fort DC 14 or permanently blinded, CL 10th)."
+page = 116
+
+[[equipment]]
+id = "Shield Blade"
+name = "Shield Blade"
+cost_gp = 10610.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Light", "Piercing", "Finesseable", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+base_item = "Short Sword"
+proficiency = "WEAPON|Short Sword"
+material = "Steel"
+summary = "+2 short sword that transforms as a move action into a heavy steel shield (+2 enhancement applies to shield bash attack/damage, not shield AC) and back."
+page = 116
+
+[[equipment]]
+id = "Siangham of Focus"
+name = "Siangham of Focus"
+cost_gp = 19303.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Exotic", "Light", "Monk", "Piercing", "Finesseable", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+base_item = "Siangham"
+proficiency = "WEAPON|Siangham"
+material = "Steel"
+summary = "+3 siangham allowing Stunning Fist delivery through the weapon and granting +2 bonus when using Deflect Arrows."
+page = 116
+
+[[equipment]]
+id = "Sickle of Talons"
+name = "Sickle of Talons"
+cost_gp = 26306.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Simple", "Light", "Slashing", "Trip", "Finesseable", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+base_item = "Sickle"
+proficiency = "WEAPON|Sickle"
+material = "Steel"
+summary = "+2 keen sickle whose +2 enhancement bonus transfers to the wielder's natural attacks when wild shaped or polymorphed."
+page = 116
+
+[[equipment]]
+id = "Skullshaker Hammer"
+name = "Skullshaker Hammer"
+cost_gp = 18312.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Martial", "Bludgeoning", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Warhammer"
+proficiency = "WEAPON|Warhammer"
+material = "Steel"
+summary = "+2 warhammer: 3/day on a successful hit, deals 1d6 Wisdom damage in addition to normal weapon damage."
+page = 116
+
+[[equipment]]
+id = "Skybow"
+name = "Skybow"
+cost_gp = 25975.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Ranged", "Martial", "Projectile", "Bow", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Longbow"
+proficiency = "WEAPON|Longbow"
+material = "Wood"
+summary = "+2 earth-creature-bane longbow: 1/day fire an arrow that curves around all cover (including corners) to strike a target whose square is known."
+page = 117
+
+[[equipment]]
+id = "Sling of Misdirection"
+name = "Sling of Misdirection"
+cost_gp = 30300.0
+weight_lb = 0.0
+type_tags = ["Weapon", "Ranged", "Simple", "Projectile", "Sling", "Bludgeoning", "Magic", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Sling"
+proficiency = "WEAPON|Sling"
+material = "Leather"
+summary = "+1 construct-bane sling: any construct struck must pass Will DC 12 or act randomly for 1 round (bypasses construct mind-affecting immunity)."
+page = 117
+
+[[equipment]]
+id = "Soldier's Rest"
+name = "Soldier's Rest"
+cost_gp = 4308.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Martial", "Reach", "Slashing", "Magic", "Specific"]
+damage = "1d10"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Glaive"
+proficiency = "WEAPON|Glaive"
+material = "Steel"
+summary = "+1 glaive rendering the wielder immune to fatigue (though not exhaustion) while carried."
+page = 117
+
+[[equipment]]
+id = "Sorcerer's Hand"
+name = "Sorcerer's Hand"
+cost_gp = 18335.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Ranged", "Simple", "Projectile", "Crossbow", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Light Crossbow"
+proficiency = "WEAPON|Light Crossbow"
+material = "Wood"
+summary = "+2 light crossbow: while held, grants +1 caster level and +2 enhancement bonus on ranged touch attack rolls for all ray spells cast through it."
+page = 117

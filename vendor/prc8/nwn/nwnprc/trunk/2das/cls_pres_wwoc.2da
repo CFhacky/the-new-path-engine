@@ -1,0 +1,32 @@
+2DA V2.0
+
+           LABEL           ReqType ReqParam1     ReqParam2 
+0          ScriptVar       VAR     PRC_ArcSpell4 0         
+1          Empower         FEAT    11            ****      
+2          Maximize        FEAT    25            ****      
+3          WeapProfMar     FEATOR  45            ****      
+4          WP_Shortsword   FEATOR  7901          ****      
+5          WP_Longsword    FEATOR  7902          ****      
+6          WP_Battleaxe    FEATOR  7903          ****      
+7          WP_Light_Flail  FEATOR  7905          ****      
+8          WP_Warhammer    FEATOR  7906          ****      
+9          WP_Longbow      FEATOR  7907          ****      
+10         WP_Halberd      FEATOR  7909          ****      
+11         WP_Shortbow     FEATOR  7910          ****      
+12         WP_Greatsword   FEATOR  7912          ****      
+13         WP_Greataxe     FEATOR  7913          ****      
+14         WP_Heavy_Flail  FEATOR  7917          ****      
+15         WP_Light_Hammer FEATOR  7918          ****      
+16         WP_Handaxe      FEATOR  7919          ****      
+17         WP_Rapier       FEATOR  7924          ****      
+18         WP_Scimitar     FEATOR  7925          ****      
+19         WP_Scythe       FEATOR  7926          ****      
+20         WP_Throwing_Axe FEATOR  7931          ****      
+21         WP_Trident      FEATOR  7932          ****      
+22         WP_Light_Lance  FEATOR  7938          ****      
+23         WP_Heavy_Pick   FEATOR  7939          ****      
+24         WP_Light_Pick   FEATOR  7940          ****      
+25         WP_Falchion     FEATOR  7943          ****      
+26         WP_Maul         FEATOR  7947          ****      
+27         Spellcraft      SKILL   16            10        
+28         ScriptVar       VAR     PRC_AllowWWoC 0         

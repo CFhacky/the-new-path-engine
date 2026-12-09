@@ -1,0 +1,360 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e WotC Fey Feature Web Series (2002–2004) — Prestige Classes & Fey Feats
+#
+# Semantic Authority & Cross-Book Disambiguation Notes:
+#   - Prestige Classes (3):
+#     * Courtier (4 levels; "Life in a Noble House", 2003-09-05): Seelie/Unseelie
+#       diplomat advancing any spellcasting at 1st & 4th level with bonus social
+#       feats, Enhanced Leadership (+2), and Court Connections (+4).
+#     * Dark Hunter (Fey Feature) (10 levels; "The Dark Hunters", 2003-03-15):
+#       Unseelie bounty-seeker sworn to the Queen of Air and Darkness with
+#       spontaneous Wisdom-based 1st–4th-level arcane casting. Disambiguated as
+#       `Dark Hunter (Fey Feature)` from `complete_warrior`'s 5-level subterranean
+#       `Dark Hunter`; 3.0e Wilderness Lore/Intuit Direction migrated to 3.5e
+#       Survival.
+#     * Cold Iron Warrior (10 levels; "Cold Iron Warrior", 2004-05-07): Anti-fey
+#       martial champion with prepared Wisdom-based 1st–4th-level divine casting,
+#       Smite Fey, Detect Fey, Iron Mind, Dispel Magic, Mind over Magic, Unmaking
+#       Magic, Cold Iron Strike, and Slippery Mind. Restores RAW entry
+#       prerequisites omitted in Bahamut's `.lst` (BAB +5, Knowledge [Nature] 4,
+#       Iron Will, fought a fey).
+#   - Fey Feats (7; "Life in a Noble House" / Fey Feature 2003-08 & 2003-09):
+#     * Beauty's Bounty, Charmed Life, Charming the Arrow (fixes `.lst` bug so
+#       Fey type is strictly required while remaining selectable as a Fighter
+#       bonus feat by Fey Fighters), Seelie Court Member, Unseelie Court Member,
+#       Seelie Court Noble Kelir, and Unseelie Court Noble Kelir.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Prestige Classes (3 Prestige Classes)
+# ------------------------------------------------------------------------------
+
+# --- 1. Courtier (4 Levels, "Life in a Noble House", 2003-09-05) ---
+
+[[classes]]
+id = "Courtier"
+name = "Courtier"
+zh_name = "精类朝臣"
+description = "4-level full-BAB Seelie or Unseelie court diplomat advancing any existing spellcasting at 1st and 4th level while gaining two bonus social feats, Enhanced Leadership (+2), and Court Connections (+4)."
+kind = "prestige"
+hit_die = 6
+max_level = 4
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "Craft",
+  "Diplomacy",
+  "Gather Information",
+  "Intimidate",
+  "Knowledge (Local)",
+  "Knowledge (Nobility and Royalty)",
+  "Listen",
+  "Move Silently",
+  "Search",
+  "Sense Motive",
+  "Spot",
+]
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Diplomacy", is_type = false, min_ranks = 8 },
+    { name = "Gather Information", is_type = false, min_ranks = 4 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Leadership" },
+  ], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Seelie Court Member" },
+    { kind = "name", value = "Unseelie Court Member" },
+    { kind = "name", value = "Seelie Court Noble Kelir" },
+    { kind = "name", value = "Unseelie Court Noble Kelir" },
+  ], excluded = [], min_count = 1 } },
+]
+feat_pools = [
+  { id = "courtier_bonus", name = "Courtier Bonus Feat", levels = [1, 4], allowed_types = ["General"], allowed_feats = ["Investigator", "Leadership", "Negotiator", "Persuasive", "Skill Focus"] },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 4, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies." },
+  { level = 1, anchor = "spellcasting", name = "Spells per Day / Spells Known (2/4 Spellcasting)", summary = "Advances spells per day, caster level, and spells known (if applicable) in an existing spellcasting class at 1st and 4th level." },
+  { level = 1, anchor = "bonus_feat", name = "Bonus Feat", summary = "Select a bonus feat at 1st and 4th level from Investigator, Leadership, Negotiator, Persuasive, or Skill Focus (any Courtier class skill); must meet prerequisites." },
+  { level = 2, anchor = "enhanced_leadership", name = "Enhanced Leadership", summary = "Ex: Gain a +2 bonus to Leadership score." },
+  { level = 3, anchor = "court_connections", name = "Court Connections", summary = "Ex: Gain a +4 bonus on Gather Information and Knowledge (Nobility and Royalty) checks pertaining to fey." },
+  { level = 4, name = "Bonus Feat & Spells per Day", summary = "Select a second Courtier bonus feat and gain +1 level of existing spellcasting class." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 2, name = "Enhanced Leadership", values = { leadership_bonus = "2" }, classification = { kind = "extraordinary", source = "Fey Feature: Life in a Noble House" } },
+  { at_level = 3, name = "Court Connections", values = { skill_bonus = "4" }, classification = { kind = "extraordinary", source = "Fey Feature: Life in a Noble House" } },
+]
+
+# --- 2. Dark Hunter (Fey Feature) (10 Levels, "The Dark Hunters", 2003-03-15) ---
+
+[[classes]]
+id = "Dark Hunter (Fey Feature)"
+name = "Dark Hunter (Fey Feature)"
+zh_name = "暗猎者（精类专题）"
+description = "10-level Unseelie Court bounty hunter sworn to the Queen of Air and Darkness, casting spontaneous Wisdom-based 1st–4th-level arcane spells while gaining Low-Light Vision, Fast Mount, Fast Movement, Darkvision, Uncanny Dodge, Scent, Freedom of Movement, and Discern Location."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Climb",
+  "Concentration",
+  "Handle Animal",
+  "Heal",
+  "Hide",
+  "Jump",
+  "Knowledge (Local)",
+  "Knowledge (Nature)",
+  "Listen",
+  "Move Silently",
+  "Ride",
+  "Search",
+  "Sense Motive",
+  "Spot",
+  "Survival",
+  "Swim",
+  "Use Rope",
+]
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [
+    { name = "Hide", is_type = false, min_ranks = 5 },
+    { name = "Knowledge (Nature)", is_type = false, min_ranks = 3 },
+    { name = "Move Silently", is_type = false, min_ranks = 8 },
+    { name = "Ride", is_type = false, min_ranks = 5 },
+    { name = "Survival", is_type = false, min_ranks = 8 },
+  ], min_count = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Improved Initiative" },
+    { kind = "name", value = "Track" },
+  ], excluded = [], min_count = 2 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency & Code of Conduct", summary = "Gains no new weapon, armor, or shield proficiencies. Entry requires approval of the Queen of Air and Darkness and an annual oath of unquestioning obedience; breaking the oath bars further Dark Hunter advancement (retaining existing features)." },
+  { level = 1, anchor = "spells", name = "Spells", summary = "Cast spontaneous Wisdom-based 1st–4th-level arcane spells from the Dark Hunter spell list (min Wis 10 + spell level; DC 10 + spell level + Wis mod; 0 base slots grant Wisdom bonus spells only)." },
+  { level = 1, anchor = "low_light_vision", name = "Low-Light Vision", summary = "Su: Gain low-light vision (or increase existing low-light vision range multiplier by one factor, e.g., x2 to x3)." },
+  { level = 2, anchor = "fast_mount", name = "Fast Mount (+10 ft.) & Fast Movement (+10 ft.)", summary = "Spur an unbarded mount carrying less than a heavy load to +10 ft. speed (+20 ft. at 5th, +30 ft. at 8th) (Su); gain +10 ft. land speed in no, light, or medium armor while not carrying a heavy load (+20 ft. at 5th, +30 ft. at 8th) (Ex)." },
+  { level = 3, anchor = "darkvision", name = "Darkvision", summary = "Su: See in darkness continuously as the darkvision spell (60 ft.)." },
+  { level = 4, anchor = "uncanny_dodge", name = "Uncanny Dodge", summary = "Ex: Retain Dexterity bonus to AC even when flat-footed or struck by an invisible attacker." },
+  { level = 5, name = "Fast Mount (+20 ft.) & Fast Movement (+20 ft.)", summary = "Fast Mount bonus and Fast Movement bonus each increase to +20 ft." },
+  { level = 6, anchor = "scent", name = "Scent", summary = "Su: Detect creatures by smell within 30 ft. (60 ft. upwind, 15 ft. downwind; pinpoint within 5 ft.) and track by scent using Survival." },
+  { level = 7, anchor = "improved_uncanny_dodge", name = "Improved Uncanny Dodge", summary = "Ex: Cannot be flanked except by a Rogue at least 4 levels higher than Dark Hunter level." },
+  { level = 8, name = "Fast Mount (+30 ft.) & Fast Movement (+30 ft.)", summary = "Fast Mount bonus and Fast Movement bonus each increase to +30 ft." },
+  { level = 9, anchor = "freedom_of_movement", name = "Freedom of Movement", summary = "Su: Ignore movement-impeding magical effects (as freedom of movement) automatically when needed for up to 1 round per class level per day (divisible across uses)." },
+  { level = 10, anchor = "discern_location", name = "Discern Location 1/day", summary = "Sp: Use discern location 1/day." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "spontaneous"
+power = "arcane"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 2, 0] },
+  { level = 4, slots = [0, 3, 1] },
+  { level = 5, slots = [0, 3, 2, 0] },
+  { level = 6, slots = [0, 3, 3, 1] },
+  { level = 7, slots = [0, 3, 3, 2, 0] },
+  { level = 8, slots = [0, 3, 3, 3, 1] },
+  { level = 9, slots = [0, 3, 3, 3, 2] },
+  { level = 10, slots = [0, 3, 3, 3, 3] },
+]
+known = [
+  { level = 1, slots = [0, 2] },
+  { level = 2, slots = [0, 3] },
+  { level = 3, slots = [0, 3, 2] },
+  { level = 4, slots = [0, 4, 3] },
+  { level = 5, slots = [0, 4, 3, 2] },
+  { level = 6, slots = [0, 4, 4, 3] },
+  { level = 7, slots = [0, 4, 4, 3, 2] },
+  { level = 8, slots = [0, 4, 4, 4, 3] },
+  { level = 9, slots = [0, 4, 4, 4, 3] },
+  { level = 10, slots = [0, 4, 4, 4, 4] },
+]
+[classes.magic]
+first_spell_level = 1
+feature_values = [
+  { at_level = 2, name = "Fast Mount", values = { speed_bonus_feet = "10*(1+floor((CLASSLEVEL-2)/3))" }, classification = { kind = "supernatural", source = "Fey Feature: The Dark Hunters" } },
+  { at_level = 2, name = "Fast Movement", values = { speed_bonus_feet = "10*(1+floor((CLASSLEVEL-2)/3))" }, classification = { kind = "extraordinary", source = "Fey Feature: The Dark Hunters" } },
+  { at_level = 9, name = "Freedom of Movement", values = { daily_rounds = "CLASSLEVEL" }, classification = { kind = "supernatural", source = "Fey Feature: The Dark Hunters" } },
+  { at_level = 10, name = "Discern Location", values = { caster_level = "CLASSLEVEL" }, daily_uses = "1", classification = { kind = "spell_like", source = "Fey Feature: The Dark Hunters" } },
+]
+
+# --- 3. Cold Iron Warrior (10 Levels, "Cold Iron Warrior", 2004-05-07) ---
+
+[[classes]]
+id = "Cold Iron Warrior"
+name = "Cold Iron Warrior"
+zh_name = "寒铁武士"
+description = "10-level full-BAB fey-slaying warrior with prepared Wisdom-based 1st–4th-level divine spells, Smite Fey, Detect Fey, Iron Mind, Dispel Magic, Mind over Magic spell reflection, Unmaking Magic, Cold Iron Strike, and Slippery Mind."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Concentration",
+  "Craft",
+  "Hide",
+  "Knowledge (Nature)",
+  "Listen",
+  "Move Silently",
+  "Profession",
+  "Spellcraft",
+  "Spot",
+]
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [
+    { name = "Knowledge (Nature)", is_type = false, min_ranks = 4 },
+  ], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Iron Will" },
+  ], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, all types of armor, and shields. Special entry requirement: must have fought a fey creature." },
+  { level = 1, anchor = "spells", name = "Spells per Day", summary = "Prepare and cast Wisdom-based 1st–4th-level divine spells from the Cold Iron Warrior spell list (min Wis 10 + spell level; DC 10 + spell level + Wis mod; 0 base slots grant Wisdom bonus spells only)." },
+  { level = 1, anchor = "smite_fey", name = "Smite Fey 1/day", summary = "Su: 1/day (2/day at 5th, 3/day at 10th) on one normal melee attack against a fey, add +Cha bonus to attack roll and +Cold Iron Warrior level to damage (expended with no effect if target is not fey)." },
+  { level = 2, anchor = "iron_mind", name = "Detect Fey & Iron Mind (+2)", summary = "Detect fey auras at will as detect undead (Sp); gain immunity to magic sleep effects and +2 bonus on saving throws against enchantment spells and effects (+4 at 8th level) (Ex)." },
+  { level = 3, anchor = "dispel_magic", name = "Dispel Magic 1/day", summary = "Sp: Use dispel magic 1/day (2/day at 6th, 3/day at 9th) at caster level equal to Cold Iron Warrior level." },
+  { level = 4, anchor = "mind_over_magic", name = "Mind over Magic 1/day", summary = "Su: 1/day (2/day at 8th) as a non-action while conscious, reflect one targeted non-touch spell or SLA back onto its caster before knowing its effect or rolling saves/SR (as single-spell spell turning; ignores area, effect, and touch spells)." },
+  { level = 5, anchor = "unmaking_magic", name = "Smite Fey 2/day & Unmaking Magic", summary = "Smite Fey usable 2/day; add Wisdom modifier to caster level checks made to dispel magic (can exceed dispel magic's +10 CL cap by Wis mod; applies to spells, SLAs, and class abilities, not magic items) (Su)." },
+  { level = 6, name = "Dispel Magic 2/day", summary = "Sp: Dispel Magic SLA usable 2/day." },
+  { level = 7, anchor = "cold_iron_strike", name = "Cold Iron Strike", summary = "Su: Unarmed strikes and any weapon wielded bypass cold iron damage reduction." },
+  { level = 8, name = "Iron Mind (+4) & Mind over Magic 2/day", summary = "Save bonus vs. enchantment increases to +4 (Ex); Mind over Magic usable 2/day (Su)." },
+  { level = 9, name = "Dispel Magic 3/day", summary = "Sp: Dispel Magic SLA usable 3/day." },
+  { level = 10, anchor = "slippery_mind", name = "Smite Fey 3/day & Slippery Mind", summary = "Smite Fey usable 3/day (Su); if failing a save against an enchantment spell or effect, attempt one extra saving throw 1 round later at the same DC (Ex)." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 2, 0] },
+  { level = 4, slots = [0, 3, 1] },
+  { level = 5, slots = [0, 3, 2, 0] },
+  { level = 6, slots = [0, 3, 3, 1] },
+  { level = 7, slots = [0, 3, 3, 2, 0] },
+  { level = 8, slots = [0, 3, 3, 3, 1] },
+  { level = 9, slots = [0, 3, 3, 3, 2] },
+  { level = 10, slots = [0, 3, 3, 3, 3] },
+]
+[classes.magic]
+first_spell_level = 1
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["light", "heavy"] },
+]
+feature_values = [
+  { at_level = 1, name = "Smite Fey", values = { damage_bonus = "CLASSLEVEL" }, daily_uses = "1+floor(CLASSLEVEL/5)", classification = { kind = "supernatural", source = "Fey Feature: Cold Iron Warrior" } },
+  { at_level = 2, name = "Iron Mind", values = { enchantment_save_bonus = "if(CLASSLEVEL>=8,4,2)" }, classification = { kind = "extraordinary", source = "Fey Feature: Cold Iron Warrior" } },
+  { at_level = 3, name = "Dispel Magic", values = { caster_level = "CLASSLEVEL" }, daily_uses = "floor(CLASSLEVEL/3)", classification = { kind = "spell_like", source = "Fey Feature: Cold Iron Warrior" } },
+  { at_level = 4, name = "Mind over Magic", values = { spells_turned = "1" }, daily_uses = "floor(CLASSLEVEL/4)", classification = { kind = "supernatural", source = "Fey Feature: Cold Iron Warrior" } },
+]
+
+# ------------------------------------------------------------------------------
+# Section 2: Fey Feats (7 Feats)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Beauty's Bounty"
+name = "Beauty's Bounty"
+feat_types = ["General"]
+requirements = [
+  { character_level = { max = 1 } },
+  { race_matches = { specs = [{ kind = "creature_type", value = "Fey" }], min_count = 1 } },
+]
+summary = "Req: Fey, 1st level only. Use Charisma modifier instead of Constitution modifier for 1st-level bonus hit points; gain +1 HP per point of permanent Charisma gained thereafter (plus retroactive 1st-level Cha mod changes; temporary or permanent Cha decreases reduce these bonus HP accordingly)."
+
+[[feats]]
+id = "Charmed Life"
+name = "Charmed Life"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Fey" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Great Fortitude" },
+    { kind = "name", value = "Iron Will" },
+    { kind = "name", value = "Lightning Reflexes" },
+  ], excluded = [], min_count = 1 } },
+]
+summary = "Req: Fey, plus Great Fortitude, Iron Will, or Lightning Reflexes. Once per day, reroll one roll just made before success or failure is declared; must take the reroll result even if worse."
+
+[[feats]]
+id = "Charming the Arrow"
+name = "Charming the Arrow"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Fey" }], min_count = 1 } },
+]
+summary = "Req: Fey (selectable as a Fighter bonus feat). Use Charisma modifier instead of Dexterity modifier on attack rolls with bows and crossbows sized for your size category."
+
+[[feats]]
+id = "Seelie Court Member"
+name = "Seelie Court Member"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Fey" }], min_count = 1 } },
+  { not = { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Unseelie Court Member" }], excluded = [], min_count = 1 } } },
+]
+summary = "Req: Fey, cannot have Unseelie Court Member. Gain +2 bonus on Charisma-based skill checks involving Seelie Court fey and take -1 penalty on Charisma-based skill checks involving Unseelie Court fey."
+
+[[feats]]
+id = "Unseelie Court Member"
+name = "Unseelie Court Member"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Fey" }], min_count = 1 } },
+  { not = { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Seelie Court Member" }], excluded = [], min_count = 1 } } },
+]
+summary = "Req: Fey, cannot have Seelie Court Member. Gain +2 bonus on Charisma-based skill checks involving Unseelie Court fey and take -1 penalty on Charisma-based skill checks involving Seelie Court fey."
+
+[[feats]]
+id = "Seelie Court Noble Kelir"
+name = "Seelie Court Noble Kelir"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Fey" }], min_count = 1 } },
+  { any = [
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Seelie Court Member" }], excluded = [], min_count = 1 } },
+    { skill_ranks = { specs = [{ name = "Diplomacy", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  ] },
+]
+summary = "Req: Fey, plus Seelie Court Member or Diplomacy 5 ranks (granted as a bonus feat to offspring presented at court by two Seelie Court Noble parents). Gain +1 bonus on saves vs. spells and SLAs of fey creatures, and deliver a social 'cut direct' (Bluff or Diplomacy opposed by target's Charisma check, or Diplomacy check if also a Court Noble Kelir) to worsen onlookers' attitude toward the target by one step."
+
+[[feats]]
+id = "Unseelie Court Noble Kelir"
+name = "Unseelie Court Noble Kelir"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Fey" }], min_count = 1 } },
+  { any = [
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Unseelie Court Member" }], excluded = [], min_count = 1 } },
+    { skill_ranks = { specs = [{ name = "Diplomacy", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  ] },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Bluff,Diplomacy", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Fey Feature: Life in a Noble House", reason = "Unseelie Court Noble Kelir" } } }, source = { source = "Fey Feature: Life in a Noble House", reason = "Unseelie Court Noble Kelir" } },
+]
+summary = "Req: Fey, plus Unseelie Court Member or Diplomacy 5 ranks (granted as a bonus feat to offspring with at least one Unseelie Court Noble parent). Gain +1 bonus on Bluff and Diplomacy checks, and deliver a social 'cut direct' (Bluff or Diplomacy opposed by target's Charisma check, or Diplomacy check if also a Court Noble Kelir) to worsen onlookers' attitude toward the target by one step."

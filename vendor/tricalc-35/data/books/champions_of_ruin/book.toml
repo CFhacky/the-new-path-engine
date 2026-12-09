@@ -1,0 +1,14 @@
+format = "gladius.book"
+id = "champions_of_ruin"
+title = "Champions of Ruin"
+zh_title = "毁灭勇士"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_setting"
+setting = "Forgotten Realms"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/campaign_settings/forgotten_realms/champions_of_ruin/_champions_of_ruin.pcc"
+includes = [
+  "classes_and_feats.toml",
+  "spells_items_monsters.toml",
+]

@@ -1,0 +1,635 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Shining South (October 2004) — Chapter 3 Spells & Chapter 4 Magic Items
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - Spells (4 omitted): Easy Trail (complete_adventurer / spell_compendium),
+#     Land Womb (spell_compendium), Safe Clearing (spell_compendium), and
+#     Surelife (sandstorm). All 30 Shining South-exclusive spells (pp. 44–51)
+#     are authored below.
+#   - Armor/Weapon Modifiers (4 omitted): Anchoring, Blinking, Blurring, and
+#     Freedom are canonically owned by magic_item_compendium. Comfort (+5,000 gp)
+#     and Exhausting (+1 bonus) are authored below.
+#   - Magic Items (3 omitted): Belt of Priestly Might, Pick of Piercing, and
+#     Scourge of Pain are canonically owned by magic_item_compendium. All 26
+#     Shining South-exclusive wondrous items, dweomered doors, skyships,
+#     regional warhorses, and minor/major artifacts are authored below.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Chapter 3 Vancian Spells (30 Spells, pp. 44–51)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Arcane Sensitivity"
+name = "Arcane Sensitivity"
+school = "Divination"
+class_levels = { Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 std; Touch (1 living creature); Instantaneous; Will negates, SR Yes. Determines whether the touched creature can cast arcane spells (and the highest spell level it can currently cast)."
+page = 44
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Brittleskin"
+name = "Brittleskin"
+school = "Transmutation"
+class_levels = { Druid = 3, Ranger = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M; 1 std; Close (1 creature with natural armor); 10 min/level; Fortitude negates, SR Yes. Calcifies target's hide into brittle shards: each physical hit against target deals extra shard damage equal to its natural armor bonus (max +5)."
+page = 44
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "10 minutes/level", instantaneous = false, targets_creatures = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Circlet of Enervation"
+name = "Circlet of Enervation"
+school = "Necromancy"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S; 1 std; Medium; 1 round/level; None, SR Yes. Conjures a reusable black negative-energy ring hurled 1/round as a ranged touch attack: deals 2d6 damage + 1 negative level to living foes (or heals undead 2d6 HP)."
+page = 44
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, hit_point_damage = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Coral Growth"
+name = "Coral Growth"
+school = "Transmutation"
+class_levels = { Druid = 3, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M; 10 min; Medium; Instantaneous; None, SR No. Shapes and accelerates submerged living coral into permanent solid walls, domes, reefs, or underwater structures (up to one 10-ft. cube/level)."
+page = 45
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "medium", duration = "Instantaneous", instantaneous = true, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Daltim's Fiery Tentacles"
+name = "Daltim's Fiery Tentacles"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Fire"]
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M; 1 std; Medium (20-ft.-radius spread); 1 round/level (D); None, SR No. Functions as Evard's black tentacles (Grapple +CL +8, 1d6+4 bludgeoning), plus grappled victims take 1 fire damage/CL (max 15) each round."
+page = 45
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, hit_point_damage = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Darsson's Chilling Chamber"
+name = "Darsson's Chilling Chamber"
+school = "Evocation"
+descriptors = ["Cold"]
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; Close (up to one 10-ft. cube/level); 1 hour/level (D); Fortitude negates (environmental cold), SR No. Plunges an enclosed chamber to 0°F, preserving perishables and inflicting severe cold weather checks on unprotected creatures."
+page = 45
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "1 hour/level (D)", instantaneous = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Darsson's Cooling Breeze"
+name = "Darsson's Cooling Breeze"
+school = "Evocation"
+descriptors = ["Air"]
+class_levels = { Druid = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 std; Close (20-ft. spread); 1 hour/level (D); None, SR No. Generates a steady 9-mph cooling breeze dispersing light smoke/vapors, extinguishing candles, and lowering ambient heat discomfort (eligible for permanency)."
+page = 45
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "1 hour/level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Darsson's Fiery Furnace"
+name = "Darsson's Fiery Furnace"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; Close (up to one 10-ft. cube/level); 1 hour/level (D); Fortitude negates (environmental heat), SR No. Raises temperature in an enclosed area to 130°F, forcing DMG extreme heat Fortitude saves against nonlethal heat damage."
+page = 46
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "1 hour/level (D)", instantaneous = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Dispel Fog"
+name = "Dispel Fog"
+school = "Abjuration"
+class_levels = { Cleric = 2, Druid = 2, Ranger = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; Medium (20-ft.-radius spread); 1 min/level; Fortitude half (gaseous creatures), SR Yes. Disperses natural and <=3rd-level magical fogs/mists (caster check vs. higher fogs) and deals 1d6/CL damage (max 10d6) to gaseous-form creatures."
+page = 46
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "1 minute/level", instantaneous = false, hit_point_damage = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Entropic Shield (Mass)"
+name = "Entropic Shield, Mass"
+school = "Abjuration"
+class_levels = { Cleric = 3 }
+summary = "V, S; 1 std; Close (1 creature/level within 30 ft.); 1 min/level (D); Will negates (harmless), SR Yes (harmless). Wards multiple allies with chaotic multicolored fields imposing a 20% miss chance on all ranged attacks (including rays)."
+page = 46
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "1 minute/level (D)", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Fiery Vision"
+name = "Fiery Vision"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M; 1 std; Personal; 1 round/level; Reflex half, SR Yes. Eyes blaze with twin scorching beams usable each round as ranged touch rays (30 ft.) dealing 4d6 fire damage (or 15-ft. gaze flash blinding on failed Ref)."
+page = 46
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, hit_point_damage = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Jump (Mass)"
+name = "Jump, Mass"
+school = "Transmutation"
+class_levels = { Druid = 3, Ranger = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M; 1 std; Close (1 creature/level within 30 ft.); 1 min/level (D); Will negates (harmless), SR Yes (harmless). Grants multiple targets a +10 enhancement bonus on Jump checks (+20 at CL 5th, +30 at CL 9th)."
+page = 47
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 minute/level (D)", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Kyristan's Malevolent Tentacles"
+name = "Kyristan's Malevolent Tentacles"
+school = "Necromancy"
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M; 1 std; Medium (20-ft.-radius spread); 1 round/level (D); Fortitude negates (negative level), SR No. Conjures shadowy grappling tentacles (as Evard's black tentacles) that also inflict 1 negative level/round on grappled living prey (Fort negates)."
+page = 47
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, hit_point_damage = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Lightning Fog"
+name = "Lightning Fog"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Electricity"]
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S; 1 std; Medium (20-ft.-radius, 20-ft.-high spread); 1 round/level; Reflex half, SR Yes. Obscures vision as fog cloud while arcing bolts deal 2d6 electricity damage each round to every creature inside the cloud."
+page = 47
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, hit_point_damage = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Mycontil's Last Resort"
+name = "Mycontil's Last Resort"
+school = "Evocation"
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "V, S, M; 1 std; Personal (20-ft.-radius burst); Instantaneous; Reflex half, SR Yes. Expends all remaining prepared spells or unused spell slots to detonate 1d6 damage per expended spell level to all creatures within 20 ft. (caster takes max damage, no save)."
+page = 48
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Protection from Winged Flyers"
+name = "Protection from Winged Flyers"
+school = "Abjuration"
+class_levels = { Cleric = 1, Druid = 1, Paladin = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S, M/DF; 1 std; Touch (creature touched); 1 min/level (D); Will negates (harmless), SR No. Grants +2 deflection bonus to AC and +2 resistance bonus on saves against attacks, spells, and special abilities of winged flying creatures."
+page = 48
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 minute/level (D)", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Redirect Spell"
+name = "Redirect Spell"
+school = "Abjuration"
+class_levels = { Cleric = 3, Paladin = 3 }
+summary = "V, S, DF; 1 std; Close (1 willing ally); 1 min/level (D); Will negates (harmless), SR Yes (harmless). Redirects single-target spells and rays aimed at the warded ally onto you instead while you remain within Close range."
+page = 48
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 minute/level (D)", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Rock Catch"
+name = "Rock Catch"
+school = "Transmutation"
+class_levels = { Cleric = 2, Druid = 2, Ranger = 2 }
+summary = "V, S; 1 std; Personal; 1 min/level; None, SR No. Grants the giant Rock Catching ability (1/round Reflex save DC 15 Small / 20 Medium / 25 Large to snatch hurled rocks or similar projectiles with +4 racial bonus, optionally throwing them back)."
+page = 48
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 minute/level", instantaneous = false, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Rockburst"
+name = "Rockburst"
+school = "Evocation"
+class_levels = { Cleric = 3, Druid = 2, Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M/DF; 1 std; Medium (1 nonmagical stone object up to 8 cu. ft., 20-ft. burst); Instantaneous; Reflex half, SR Yes. Detonates unworked/worked stone into razor shrapnel dealing 1d6 piercing/bludgeoning damage per CL (max 10d6)."
+page = 48
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, affects_objects = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Sea Legs"
+name = "Sea Legs"
+school = "Transmutation"
+class_levels = { Bard = 1, Cleric = 1 }
+summary = "V, S, M; 1 std; Touch (creature touched); 1 hour/level; Will negates (harmless), SR Yes (harmless). Grants +4 competence bonus on Balance, Climb, Tumble, and Use Rope checks aboard waterborne or airborne vessels and negates seasickness."
+page = 49
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Shuffle"
+name = "Shuffle"
+school = "Conjuration"
+subschool = "Teleportation"
+class_levels = { Druid = 6, Sorcerer = 4, Wizard = 4 }
+summary = "V; 1 std; Medium (up to 1 creature/2 levels within 30 ft.); Instantaneous; Will negates, SR Yes. Instantly swaps and scrambles the positions of targeted creatures on solid ground."
+page = 49
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Sparkles"
+name = "Sparkles"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M; 1 std; Medium (10-ft.-radius spread); 1 round/level; Will negates (dazzle), SR No. Coats creatures and objects in luminous motes outlining invisible creatures (-40 Hide, as glitterdust) and dazzling creatures instead of blinding them."
+page = 49
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Sticks and Stones"
+name = "Sticks and Stones"
+school = "Necromancy"
+class_levels = { Cleric = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M/DF; 1 std; Close; 1 round/level (D); None, SR No. Animates loose wood and stones into a Medium undead-like construct-skeleton servitor whose slam inflicts negative energy/chilling trauma."
+page = 49
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Stone Trap"
+name = "Stone Trap"
+school = "Transmutation"
+class_levels = { Cleric = 7, Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M/DF; 10 min; Close (1 stone block up to 100 lb./level); Permanent until triggered (D); Reflex negates, SR No. Levitates and turns a boulder invisible overhead until a specified trigger drops it for up to 10d6 crushing damage."
+page = 49
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "close", duration = "Permanent until triggered (D)", instantaneous = false, hit_point_damage = true, affects_objects = true, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Stonefire"
+name = "Stonefire"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { Cleric = 5, Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M/DF; 1 std; Medium (up to one 10-ft. square of natural stone/level); 1 round/level; Reflex half, SR Yes. Ignites stone floors/walls into roaring flames dealing 2d6 fire damage on contact and 1d6 heat within 10 ft."
+page = 50
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, hit_point_damage = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Streamers"
+name = "Streamers"
+school = "Evocation"
+class_levels = { Cleric = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M; 1 std; Medium (1 ribbon + 1 per 3 CL above 9th, max 4); 1 round/level; None, SR Yes. Glowing ribbons hover around designated foes: whenever a target takes any action, each streamer makes a +CL/+BAB touch attack dealing 5d10 force/slashing damage."
+page = 50
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, hit_point_damage = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Sun Bolt"
+name = "Sun Bolt"
+school = "Evocation"
+descriptors = ["Light"]
+class_levels = { Cleric = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; Close (ray); Instantaneous; Reflex partial, SR Yes. Ranged touch ray of searing sunlight deals 2d6 damage (4d6 to undead/oozes, 6d6 to sunlight-vulnerable undead) and blinds target 1 round on failed Reflex save."
+page = 51
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, targets_creatures = true, defense = { save = "reflex", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Suspension"
+name = "Suspension"
+school = "Transmutation"
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M; 1 std; Close (1 object or willing creature up to 1,000 lb./level); 1 day/level (D); Will negates, SR Yes. Smoothly levitates massive cargo or hull assemblies (key spell used in Halruaan skyship construction)."
+page = 51
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 day/level (D)", instantaneous = false, affects_objects = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Tidal Wave"
+name = "Tidal Wave"
+school = "Evocation"
+descriptors = ["Water"]
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "V, S, M; 1 full round; Long (75-ft.-high, 500-ft.-wide wave); Instantaneous; Reflex half, SR No. Hurls a colossal coastal breaker dealing 15d6 bludgeoning damage, capsizing ships, and sweeping creatures and structures inland."
+page = 51
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "long", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, affects_objects = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Wall of Pain"
+name = "Wall of Pain"
+school = "Necromancy"
+class_levels = { Cleric = 4, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M/DF; 1 std; Medium (opaque crimson sheet up to 20 ft. square/level); Concentration + 1 round/level; Fortitude partial, SR Yes. Creatures passing through take 2d6 nonlethal pain damage and suffer -4 on attacks, saves, and checks for 1d4 min (stuns 1 round on failed Fort)."
+page = 51
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "Concentration + 1 round/level", instantaneous = false, hit_point_damage = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+# ------------------------------------------------------------------------------
+# Section 2: Improved Familiar Progression (2 Entries, pp. 60 & 69)
+# ------------------------------------------------------------------------------
+
+[[companion_mods]]
+id = "Familiar_Beguiler_7"
+companion_type = "Familiar"
+master_variable = "FMLevel"
+master_level = 7
+hit_dice_bonus = 0
+abilities = ["Requires Improved Familiar feat (Arcane Caster Level 7th; True Seeing & Color-Shifting Fur)"]
+races = ["Beguiler"]
+page = 60
+
+[[companion_mods]]
+id = "Familiar_Starsnake_12"
+companion_type = "Familiar"
+master_variable = "FMLevel"
+master_level = 12
+hit_dice_bonus = 0
+abilities = ["Requires Improved Familiar feat (Arcane Caster Level 12th; Dream Shield & Enchantment SLAs)"]
+races = ["Starsnake"]
+page = 69
+
+# ------------------------------------------------------------------------------
+# Section 3: Chapter 4 Armor & Weapon Special Abilities (2 Properties, pp. 52–54)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Armor ~ Comfort"
+name = "Comfort"
+cost_gp = 5000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Armor"]
+summary = "Faint abjuration, CL 5th (+5,000 gp; endure elements). Wearer and worn gear ignore ambient temperatures between -50°F and 140°F without needing Fortitude saves against environmental heat or cold."
+page = 52
+
+[[equipment_modifiers]]
+id = "Weapon ~ Exhausting"
+name = "Exhausting"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Weapon", "Ammunition"]
+summary = "Faint necromancy, CL 5th (+1 bonus; favored by Loviatar's clergy). Living creature struck must succeed on a DC 14 Fortitude save (SR applies) or become fatigued for 4 minutes (no additional effect if already fatigued)."
+page = 54
+
+# ------------------------------------------------------------------------------
+# Section 4: Regional Mount, Wondrous Items, Dweomered Doors, Skyship & Artifacts (26)
+# ------------------------------------------------------------------------------
+
+# --- Dambrath Regional Mount (1) ---
+
+[[equipment]]
+id = "Dambraii Warhorse"
+name = "Dambraii Warhorse"
+cost_gp = 1800.0
+weight_lb = 0.0
+type_tags = ["Goods", "Mount"]
+slot = "none"
+summary = "Purebred spotted Dambrathan heavy/light cavalry warhorse prized by Crinti Shadow Marauders for superior stamina (+2 Constitution checks on forced marches) and fearless shadow-riding temperament."
+page = 86
+
+# --- Wondrous Items, Halruaan Skyship & Dweomered Doors (15, pp. 55–57) ---
+
+[[equipment]]
+id = "Amulet of Proof Against Petrification"
+name = "Amulet of Proof Against Petrification"
+cost_gp = 66000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Amulet"]
+slot = "neck"
+summary = "Strong transmutation, CL 11th (stone to flesh). Grants complete immunity to all petrifying attacks, gazes, rays, and spells (such as flesh to stone, medusa gaze, or basilisk gaze)."
+page = 55
+
+[[equipment]]
+id = "Belt of Priestly Might and Warding"
+name = "Belt of Priestly Might and Warding"
+cost_gp = 41000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Belt"]
+slot = "waist"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "Shining South p.55", reason = "Belt of Priestly Might and Warding" } } }, source = { source = "Shining South p.55", reason = "Belt Str bonus" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Shining South p.55", reason = "Belt of Priestly Might and Warding" } } }, source = { source = "Shining South p.55", reason = "Belt NA bonus" } },
+]
+summary = "Moderate abjuration/transmutation, CL 8th. Deity-stamped Halruaan belt (aligned/devoted wearers only): grants +4 enhancement to Strength, +2 enhancement to natural armor, and 1/day magic circle against evil (or good) for 80 minutes."
+page = 55
+
+[[equipment]]
+id = "Belt of Holy Might"
+name = "Belt of Holy Might"
+cost_gp = 70000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Belt"]
+slot = "waist"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Enhancement", source = { source = "Shining South p.55", reason = "Belt of Holy Might" } } }, source = { source = "Shining South p.55", reason = "Belt Str bonus" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Shining South p.55", reason = "Belt of Holy Might" } } }, source = { source = "Shining South p.55", reason = "Belt NA bonus" } },
+]
+summary = "Strong abjuration/transmutation, CL 12th. Greater deity-stamped Halruaan belt: grants +6 enhancement to Strength, +3 enhancement to natural armor, 1/day magic circle against evil (or good), and 1/day righteous might."
+page = 55
+
+[[equipment]]
+id = "Animating Door"
+name = "Animating Door"
+cost_gp = 15000.0
+weight_lb = 100.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Moderate necromancy, CL 7th (Halruaan dweomered door). Animates any corpse carried or felled across its threshold into a guardian zombie or skeleton obeying the sanctum's creator."
+page = 55
+
+[[equipment]]
+id = "Door of Beasts"
+name = "Door of Beasts"
+cost_gp = 56000.0
+weight_lb = 100.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Moderate conjuration, CL 9th (Halruaan dweomered door). Gem-eyed beast-knocker portal that unleashes summoned guardian monsters (as summon monster V) whenever opened without its password."
+page = 55
+
+[[equipment]]
+id = "Door of Derangement"
+name = "Door of Derangement"
+cost_gp = 40500.0
+weight_lb = 100.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Moderate enchantment/necromancy, CL 9th (Halruaan dweomered door). Intruders touching or forcing the door suffer confusion, blindness/deafness, or feeblemind-like mental scrambling (Will negates)."
+page = 55
+
+[[equipment]]
+id = "Door of Mirrors"
+name = "Door of Mirrors"
+cost_gp = 22000.0
+weight_lb = 100.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Moderate illusion/evocation, CL 7th (Halruaan dweomered door). Projects shifting mirror images across the corridor while jolting unauthorized touchers with shocking grasp."
+page = 55
+
+[[equipment]]
+id = "Door of Negation"
+name = "Door of Negation"
+cost_gp = 80000.0
+weight_lb = 100.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Strong abjuration, CL 13th (Halruaan dweomered door). Subjects unauthorized creatures passing through to targeted greater dispel magic and temporarily suppresses carried magic items."
+page = 56
+
+[[equipment]]
+id = "Door of Visions"
+name = "Door of Visions"
+cost_gp = 8000.0
+weight_lb = 100.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Faint divination/illusion, CL 5th (Halruaan dweomered door). Silently alerts and projects a clairvoyance/clairaudience sensor of anyone approaching within 30 ft. to the sanctum master."
+page = 56
+
+[[equipment]]
+id = "Holding Door"
+name = "Holding Door"
+cost_gp = 90000.0
+weight_lb = 100.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Strong enchantment/evocation, CL 15th (Halruaan dweomered door). Grapples and immobilizes unauthorized trespassers with hold monster and Bigby's grasping hand force tendrils."
+page = 56
+
+[[equipment]]
+id = "Silencing Door"
+name = "Silencing Door"
+cost_gp = 12000.0
+weight_lb = 100.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Faint illusion, CL 5th (Halruaan dweomered door). Blocks all sound transmission and projects a 20-ft. silence zone on command or when tampered with."
+page = 56
+
+[[equipment]]
+id = "Halruaan Skyship"
+name = "Halruaan Skyship"
+cost_gp = 400000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Vehicle"]
+slot = "none"
+summary = "Strong transmutation, CL 17th (fly, suspension). Iconic 90-ft. Halruaan flying caravel buoyed by enchanted sea-turtle-shell hull plates and steered via sails, lateral fins, and a gold-tipped silver helm rod (fly 40–80 ft. [poor], 20 crew, 30 tons cargo)."
+page = 56
+
+[[equipment]]
+id = "Pouch of Winds"
+name = "Pouch of Winds"
+cost_gp = 12000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Moderate evocation, CL 9th. Silk drawstring pouch usable 1/day to unleash a steady sailing gale (propelling a water ship or Halruaan skyship for 8 hours) or a sudden gust of wind / wind wall."
+page = 56
+
+[[equipment]]
+id = "Solution of Stillness"
+name = "Solution of Stillness"
+cost_gp = 9500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Moderate abjuration/transmutation, CL 9th. Stoppered vial of viscous oil: when poured onto rough waters, calms waves and storm winds in a 500-ft. radius for 2d4 hours and hedges out water elementals."
+page = 56
+
+[[equipment]]
+id = "Vapor Bottle"
+name = "Vapor Bottle"
+cost_gp = 5400.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Faint conjuration, CL 3rd. Silver flask that pours forth obscuring mist / fog cloud continuously while unstoppered (up to 10 rounds/day)."
+page = 57
+
+# --- Minor Artifacts (5, pp. 57–58) ---
+
+[[equipment]]
+id = "Annihilation Doorway"
+name = "Annihilation Doorway"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Magic", "Artifact", "MinorArtifact"]
+slot = "none"
+summary = "Minor Artifact, CL 20th (Halruaan dread doorway). Portal frame concealing a planar void field that utterly disintegrates matter and creatures crossing without its bypass key (as sphere of annihilation)."
+page = 57
+
+[[equipment]]
+id = "Imprisoning Doorway"
+name = "Imprisoning Doorway"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Magic", "Artifact", "MinorArtifact"]
+slot = "none"
+summary = "Minor Artifact, CL 20th (Halruaan dread doorway). Portal threshold that subjects unauthorized creatures stepping through to temporal stasis / imprisonment beneath the earth (Will DC 23 negates)."
+page = 57
+
+[[equipment]]
+id = "Wraith Doorway"
+name = "Wraith Doorway"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Magic", "Artifact", "MinorArtifact"]
+slot = "none"
+summary = "Minor Artifact, CL 20th (Halruaan dread doorway). Bound negative-energy portal that drains 1d4 Con/levels and unleashes bound dread wraiths against unkeyed intruders."
+page = 57
+
+[[equipment]]
+id = "Great Elixir"
+name = "Great Elixir"
+cost_gp = 0.0
+weight_lb = 0.5
+type_tags = ["Magic", "Artifact", "MinorArtifact", "Consumable"]
+slot = "none"
+summary = "Minor Artifact, CL 30th. Volatile Netherese/Raurin aquamarine draught granting permanent d100 transmutations ranging from permanent darkvision, spell-school immunity, or SLAs to blindness, lycanthropy, or death."
+page = 57
+
+[[equipment]]
+id = "Zarangan"
+name = "Zarangan"
+cost_gp = 0.0
+weight_lb = 2.0
+type_tags = ["Magic", "Artifact", "MinorArtifact", "Weapon", "Simple", "Light", "Melee", "Bludgeoning"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+summary = "Minor Artifact, CL 20th. Smooth Netherese palm-stone functioning as a +1 light bludgeoning weapon, granting targeted spell immunity, 1/day dimension door and cure critical wounds, and word of recall to its ancient sanctum."
+page = 57
+
+# --- Major Artifacts (5, pp. 58–59) ---
+
+[[equipment]]
+id = "Astrolabe of Nimbral"
+name = "Astrolabe of Nimbral"
+cost_gp = 0.0
+weight_lb = 500.0
+type_tags = ["Magic", "Artifact", "MajorArtifact"]
+slot = "none"
+summary = "Major Artifact, CL 20th. Pipe-organ-sized Nimbralese brass apparatus (famously mounted aboard the skyship Realms Master): DC 30 Int/Spellcraft check teleports an entire ship or tower (up to 20,000 cu. ft.) anywhere on Toril."
+page = 58
+
+[[equipment]]
+id = "Crystal Orb of Halruaa"
+name = "Crystal Orb of Halruaa"
+cost_gp = 0.0
+weight_lb = 50.0
+type_tags = ["Magic", "Artifact", "MajorArtifact"]
+slot = "none"
+summary = "Major Artifact, CL 20th. Wizard-King Zalathorm's Mount Talath council sphere enabling simultaneous telepathic/visual communion with all attuned 5th+-level Halruaan Elders across Faerun (auto-teleports away if stolen)."
+page = 59
+
+[[equipment]]
+id = "Gulkuluster's Deathstaff"
+name = "Gulkuluster's Deathstaff"
+cost_gp = 0.0
+weight_lb = 5.0
+type_tags = ["Magic", "Artifact", "MajorArtifact", "Staff"]
+slot = "none"
+summary = "Major Artifact, CL 20th. Self-recharging Halruaan archmage staff unleashing maximized and widened elemental bursts (acid, cold, electricity, fire, and sonic fireballs) and disintegrating rays."
+page = 59
+
+[[equipment]]
+id = "Ongild"
+name = "Ongild"
+cost_gp = 0.0
+weight_lb = 1.0
+type_tags = ["Magic", "Artifact", "MajorArtifact"]
+slot = "none"
+summary = "Major Artifact, CL 20th. Fist-sized Halruaan emerald conferring continuous fast healing, spell turning, prismatic spray, and high-tier arcane wards upon its bearer."
+page = 59
+
+[[equipment]]
+id = "Sunphelm of Shandaular"
+name = "Sunphelm of Shandaular"
+cost_gp = 0.0
+weight_lb = 2.0
+type_tags = ["Magic", "Artifact", "MajorArtifact", "Headgear"]
+slot = "head"
+summary = "Major Artifact, CL 20th. Beljuril-and-king's-tear silver crown radiating daylight at will, searing undead, and shielding the wearer with a contingent heal effect."
+page = 59

@@ -1,0 +1,14 @@
+format = "gladius.book"
+id = "dungeonscape"
+title = "Dungeonscape"
+zh_title = "地下城景观"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/dungeonscape/_dungeonscape.pcc"
+includes = [
+  "classes.toml",
+  "variants_and_feats.toml",
+  "spells_equipment_monsters.toml",
+]

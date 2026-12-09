@@ -1,0 +1,729 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e (3.5e-Adapted) Book of Vile Darkness — Chapter 6: Corrupt Spells (19)
+# & Evil/Vile Vancian Spells (101) — 120 Total (pp. 84–111)
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - 21 identical 3.5e reprints omitted here (canonically defined in later books):
+#     * `spell_compendium`: Bestow Curse (Greater), Cheat, Clutch of Orcus,
+#       Darkbolt, Entice Gift, Fangs of the Vampire King, Phantasmal Thief,
+#       Wave of Grief, Wither Limb, Wrack.
+#     * `lords_of_madness`: Befoul, Damning Darkness, Despoil, Morality Undone,
+#       Pox, Utterdark.
+#     * `heroes_of_horror`: Bestow Wound, Imprison Soul.
+#     * `fiendish_codex_ii`: Devil's Ego, Devil's Eye, Hellfire, Hellfire Storm.
+#   - Mechanically distinct homonyms preserved with `(BoVD)` disambiguation:
+#     * `Drown (BoVD)` (Sor/Wiz 3 lung-creation spell vs. Druid 6 Magic of Faerun
+#       / Spell Compendium `Drown`).
+#     * `Pestilence (BoVD)` (Clr 8 / Drd 7 contagious plague spell vs. Epic Level
+#       Handbook 10th-level epic spell `Pestilence`).
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Corrupt Spells (19 BoVD-Exclusive, pp. 84–108)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Absorb Mind"
+name = "Absorb Mind"
+school = "Divination"
+descriptors = ["Corrupt", "Evil"]
+class_levels = { Blackguard = 3, Cleric = 3, Corrupt = 3, Druid = 3, Paladin = 3, Ranger = 3, "Ur-Priest" = 3, "Ur-Priest (BoVD)" = 3, Wizard = 3 }
+summary = "V, S, F (fresh brain eaten), Corrupt (2d6 Wis damage); 1 std; Personal; 1 min/level. Gain 25% chance per question/topic to recall memories and knowledge from a creature whose freshly removed brain you consume."
+page = 84
+
+[[spells]]
+id = "Absorb Strength"
+name = "Absorb Strength"
+school = "Necromancy"
+descriptors = ["Corrupt", "Evil"]
+class_levels = { Blackguard = 4, Cleric = 4, Corrupt = 4, Druid = 4, Paladin = 4, Ranger = 4, "Ur-Priest" = 4, "Ur-Priest (BoVD)" = 4, Wizard = 4 }
+summary = "V, S, F (fresh flesh eaten), Corrupt (2d6 Wis damage); 1 std; Personal; 10 min/level. Eat part of a slain creature's corpse to gain enhancement bonuses to Strength and Constitution equal to 1/4 of that creature's scores."
+page = 84
+
+[[spells]]
+id = "Apocalypse from the Sky"
+name = "Apocalypse from the Sky"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Corrupt", "Evil"]
+class_levels = { Cleric = 9, Corrupt = 9, Druid = 9, "Ur-Priest" = 9, "Ur-Priest (BoVD)" = 9, Wizard = 9 }
+summary = "V, S, M (artifact sacrificed), Corrupt (3d6 Con damage + 4d6 Wis drain; 1d3 Wis/day while prepared); 1 day; Personal (10-mile/CL radius); Instantaneous; None, SR Yes. Rains fire, acid, or plague stones dealing 10d6 damage to all creatures and objects across 10 miles/CL."
+page = 85
+
+[[spells]]
+id = "Claws of the Bebilith"
+name = "Claws of the Bebilith"
+school = "Transmutation"
+descriptors = ["Corrupt", "Evil"]
+class_levels = { Cleric = 5, Corrupt = 5, Druid = 5, "Ur-Priest" = 5, "Ur-Priest (BoVD)" = 5, Wizard = 5 }
+summary = "V, S, Corrupt (1d6 Dex damage); 1 std; Personal; 10 min/level. Grow hooked demon claws (1d8 Medium, scales by size); hitting with both claws rends and destroys target's armor or shield (Ref DC = spell DC negates)."
+page = 88
+
+[[spells]]
+id = "Consume Likeness"
+name = "Consume Likeness"
+school = "Necromancy"
+descriptors = ["Corrupt", "Evil"]
+class_levels = { Cleric = 6, Corrupt = 6, Druid = 6, "Ur-Priest" = 6, "Ur-Priest (BoVD)" = 6, Wizard = 6 }
+summary = "V, S, F (corpse flesh eaten), Corrupt (2d6 Wis drain); 1 std; Personal; Permanent. Devour flesh from a corpse dead <=1 hour to permanently gain the ability to assume that victim's exact form at will (+10 Disguise)."
+page = 89
+
+[[spells]]
+id = "Death by Thorns"
+name = "Death by Thorns"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Corrupt", "Death", "Evil"]
+class_levels = { Cleric = 7, Corrupt = 7, Druid = 7, "Ur-Priest" = 7, "Ur-Priest (BoVD)" = 7, Wizard = 7 }
+summary = "V, S, Corrupt (1d6 Wis drain); 1 std; Touch (up to 3 living creatures within 15 ft.); Instantaneous; Fortitude partial, SR Yes. Thorns erupt from targets' bowels, slaying them in 1d4 rounds (save reduces to 4d6 damage and 1d4 rounds writhing)."
+page = 90
+
+[[spells]]
+id = "Devil's Tongue"
+name = "Devil's Tongue"
+school = "Transmutation"
+descriptors = ["Corrupt", "Evil"]
+class_levels = { Blackguard = 2, Cleric = 2, Corrupt = 2, Druid = 2, Paladin = 2, Ranger = 2, "Ur-Priest" = 2, "Ur-Priest (BoVD)" = 2, Wizard = 2 }
+summary = "S, Corrupt (1d6 Wis damage); 1 std; Personal; 1 min/level. Tongue stretches into a 15-ft.-reach prehensile appendage making ranged touch grapple attacks using Cha mod in place of Str."
+page = 92
+
+[[spells]]
+id = "Evil Weather"
+name = "Evil Weather"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Corrupt", "Evil"]
+class_levels = { Cleric = 8, Corrupt = 8, Druid = 8, "Ur-Priest" = 8, "Ur-Priest (BoVD)" = 8, Wizard = 8 }
+summary = "V, S, M (10,000 gp), XP (200 XP), Corrupt (3d6 Con damage); 1 hour; 1-mile/CL radius; 3d6 minutes. Conjure supernatural Green Fog (polymorph), Rain of Blood (-1 morale/blight), Violet Rain (suppresses divine magic 24 hr), or Rain of Frogs/Fish."
+page = 93
+
+[[spells]]
+id = "Forbidden Speech"
+name = "Forbidden Speech"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Corrupt", "Evil", "Mind-Affecting"]
+class_levels = { Cleric = 5, Corrupt = 5, Druid = 5, "Ur-Priest" = 5, "Ur-Priest (BoVD)" = 5, Wizard = 5 }
+summary = "V, S, Corrupt (1d6 Str damage); 1 min; Touch; Permanent; Will negates, SR Yes. Permanently bars living subject from speaking, writing, signing, or telepathically communicating about one specified topic."
+page = 95
+
+[[spells]]
+id = "Lahm's Finger Darts"
+name = "Lahm's Finger Darts"
+school = "Transmutation"
+descriptors = ["Corrupt", "Evil"]
+class_levels = { Blackguard = 2, Cleric = 2, Corrupt = 2, Druid = 2, Paladin = 2, Ranger = 2, "Ur-Priest" = 2, "Ur-Priest (BoVD)" = 2, Wizard = 2 }
+summary = "V, S, Corrupt (1 Str damage per dart fired); 1 std; Medium; Instantaneous; None, SR Yes. Detach and fire up to 1 finger + 1 per 3 CL above 1st (max 5 at CL 13th); each dart unerringly strikes its target for 1d4 Dexterity damage."
+page = 98
+
+[[spells]]
+id = "Love's Pain"
+name = "Love's Pain"
+school = "Evocation"
+descriptors = ["Corrupt", "Evil", "Mind-Affecting"]
+class_levels = { Blackguard = 3, Cleric = 3, Corrupt = 3, Druid = 3, Paladin = 3, Ranger = 3, "Ur-Priest" = 3, "Ur-Priest (BoVD)" = 3, Wizard = 3 }
+summary = "V, S, Corrupt (1d6 Int damage); 1 std; Medium; Instantaneous; Will negates, SR Yes. Link through subject's heart to deal 1d6 damage per 2 CL (max 10d6) directly to the person the subject loves most on the same plane."
+page = 98
+
+[[spells]]
+id = "Plague of Nightmares"
+name = "Plague of Nightmares"
+school = "Enchantment"
+descriptors = ["Corrupt", "Evil", "Mind-Affecting"]
+class_levels = { Cleric = 8, Corrupt = 8, Druid = 8, "Ur-Priest" = 8, "Ur-Priest (BoVD)" = 8, Wizard = 8 }
+summary = "V, S, F, Corrupt (1d6 Str damage); 1 std; Touch; Instantaneous; Fortitude negates, SR Yes. Victim suffers horrific nightmares whenever sleeping, taking 1d4 Cha damage per sleep and gaining no natural HP/ability healing until broken."
+page = 100
+
+[[spells]]
+id = "Power Leech"
+name = "Power Leech"
+school = "Necromancy"
+descriptors = ["Corrupt", "Evil"]
+class_levels = { Cleric = 5, Corrupt = 5, Druid = 5, "Ur-Priest" = 5, "Ur-Priest (BoVD)" = 5, Wizard = 5 }
+summary = "V, S, Corrupt (1 Wis drain); 1 std; Medium; 1 round/level; Will negates, SR Yes. Drain 1 point/round of one chosen ability score from living target while gaining +1 enhancement bonus per point drained to your own score for 10 min/CL."
+page = 101
+
+[[spells]]
+id = "Rapture of Rupture"
+name = "Rapture of Rupture"
+school = "Transmutation"
+descriptors = ["Corrupt", "Evil"]
+class_levels = { Cleric = 7, Corrupt = 7, Druid = 7, "Ur-Priest" = 7, "Ur-Priest (BoVD)" = 7, Wizard = 7 }
+summary = "V, S, Corrupt (1 Str damage per target touched); 1 std; Touch (up to 1 living creature/CL); Instantaneous; Fortitude half, SR Yes. Ruptures flesh for 6d6 damage, stunning 1 round, and 1d6 bleeding/round (save halves initial damage and negates stun/bleed)."
+page = 101
+
+[[spells]]
+id = "Red Fester"
+name = "Red Fester"
+school = "Necromancy"
+descriptors = ["Corrupt", "Evil"]
+class_levels = { Blackguard = 3, Cleric = 3, Corrupt = 3, Druid = 3, Paladin = 3, Ranger = 3, "Ur-Priest" = 3, "Ur-Priest (BoVD)" = 3, Wizard = 3 }
+summary = "V, S, Corrupt (1d6 Str damage); 1 std; Touch; Instantaneous; Fortitude negates, SR Yes. Erupts weeping crimson pustules across touched victim, dealing 1d6 Strength damage and 1d4 Charisma damage."
+page = 101
+
+[[spells]]
+id = "Rotting Curse of Urfestra"
+name = "Rotting Curse of Urfestra"
+school = "Transmutation"
+descriptors = ["Corrupt", "Evil"]
+class_levels = { Blackguard = 3, Cleric = 3, Corrupt = 3, Druid = 3, Paladin = 3, Ranger = 3, "Ur-Priest" = 3, "Ur-Priest (BoVD)" = 3, Wizard = 3 }
+summary = "V, S, Corrupt (1d6 Str damage); 1 std; Touch; Instantaneous; Fortitude negates, SR Yes. Living creature rots alive, taking 1d6 Constitution damage immediately and 1d6 Con damage every hour until cured via remove curse or heal."
+page = 102
+
+[[spells]]
+id = "Seething Eyebane"
+name = "Seething Eyebane"
+school = "Transmutation"
+descriptors = ["Acid", "Corrupt", "Evil"]
+class_levels = { Blackguard = 1, Cleric = 1, Corrupt = 1, Druid = 1, Paladin = 1, Ranger = 1, "Ur-Priest" = 1, "Ur-Priest (BoVD)" = 1, Wizard = 1 }
+summary = "V, S, Corrupt (1d6 Con damage); 1 std; Touch; Instantaneous; Fortitude negates, SR Yes. Target's eyes explode in caustic spray, permanently blinding the victim and dealing 1d6 acid splash damage to creatures within 5 ft."
+page = 103
+
+[[spells]]
+id = "Serpents of Theggeron"
+name = "Serpents of Theggeron"
+school = "Transmutation"
+descriptors = ["Corrupt", "Evil"]
+class_levels = { Blackguard = 4, Cleric = 4, Corrupt = 4, Druid = 4, Paladin = 4, Ranger = 4, "Ur-Priest" = 4, "Ur-Priest (BoVD)" = 4, Wizard = 4 }
+summary = "S, Corrupt (1d6 Int damage); 1 std; Personal; 1 min/level. Your arms transform into two 10-ft.-reach venomous serpents attacking at +10 melee for 1d8 piercing plus poison (Fort DC 16, primary/secondary 1d6 Con)."
+page = 103
+
+[[spells]]
+id = "Touch of Juiblex"
+name = "Touch of Juiblex"
+school = "Transmutation"
+descriptors = ["Corrupt", "Evil"]
+class_levels = { Blackguard = 3, Cleric = 3, Corrupt = 3, Druid = 3, Paladin = 3, Ranger = 3, "Ur-Priest" = 3, "Ur-Priest (BoVD)" = 3, Wizard = 3 }
+summary = "V, S, Corrupt (1d6 Str damage); 1 std; Touch; Instantaneous; Fortitude negates, SR Yes. Dissolves touched living creature into mindless green slime over 4 rounds unless halted by remove curse, polymorph, or heal."
+page = 108
+
+# ------------------------------------------------------------------------------
+# Section 2: Evil & Vile Vancian Spells (101 BoVD-Exclusive, pp. 84–111)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Aberrate"
+name = "Aberrate"
+school = "Transmutation"
+descriptors = ["Evil"]
+class_levels = { Sorcerer = 1, Wizard = 1 }
+summary = "V, S, Fiend; 1 std; Touch; 10 min/level; Fortitude negates, SR Yes. Warps living target into an Aberration (+1 natural armor per 4 CL max +5, darkvision 60 ft., immune to humanoid-only spells)."
+page = 84
+
+[[spells]]
+id = "Abyssal Might"
+name = "Abyssal Might"
+school = "Conjuration"
+subschool = "Summoning"
+descriptors = ["Evil"]
+class_levels = { Blackguard = 3, Cleric = 4, Demonologist = 3, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M, Demon; 1 std; Personal; 10 min/level. Imbues demon caster with +2 enhancement to Str, Dex, and Con and increases existing spell resistance by +2."
+page = 84
+
+[[spells]]
+id = "Addiction"
+name = "Addiction"
+school = "Enchantment"
+class_levels = { Assassin = 1, Bard = 2, Cleric = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, Drug; 1 std; Touch; Instantaneous; Fortitude negates, SR Yes. Inflicts immediate addiction to a Low, Medium, or High addiction-rating drug currently affecting the caster."
+page = 85
+
+[[spells]]
+id = "Alert Bebilith"
+name = "Alert Bebilith"
+school = "Conjuration"
+subschool = "Calling"
+descriptors = ["Evil"]
+class_levels = { Cleric = 7, Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M; 1 std; Close; Instantaneous; None, SR No. Calls a bebilith from the Abyss to hunt and destroy a tanar'ri demon present within range."
+page = 85
+
+[[spells]]
+id = "Angry Ache"
+name = "Angry Ache"
+school = "Necromancy"
+class_levels = { Assassin = 1, Cleric = 1 }
+domains = ["Pain"]
+summary = "V, S; 1 std; Close; 1 min/level; Fortitude negates, SR Yes. Sharp muscular pain imposes -2 penalty on attack rolls (-1 per 4 CL, max -5 at CL 16th? RAW: -2 + -1 per 4 CL above 1st, max -5)."
+page = 85
+
+[[spells]]
+id = "Black Bag"
+name = "Black Bag"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Evil"]
+class_levels = { Assassin = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S, M; 1 std; Touch; 24 hours. Conjures a black leather bag holding masterwork torture implements (+2 circumstance Intimidate during torture) and extracting organs cleanly."
+page = 86
+
+[[spells]]
+id = "Bodak Birth"
+name = "Bodak Birth"
+school = "Transmutation"
+descriptors = ["Evil"]
+class_levels = { Cleric = 8 }
+summary = "V, S, F, Drug (Agony); 1 min; Touch; Instantaneous; None, SR No. Transforms a willing living humanoid into a free-willed Bodak undead."
+page = 86
+
+[[spells]]
+id = "Boneblade"
+name = "Boneblade"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Blackguard = 2, Cleric = 3 }
+summary = "V, S, F (bone), Undead; 1 std; Touch; 10 min/level. Shapes a bone into a +1 greatsword or +1 longsword (+2 at CL 8th, +3 at CL 12th, +4 at CL 16th) dealing +1d6 vs. living creatures and fragile to bludgeoning."
+page = 86
+
+[[spells]]
+id = "Boneblast"
+name = "Boneblast"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Blackguard = 1, Cleric = 2 }
+summary = "V, S, M, Undead; 1 std; Touch; Instantaneous; Fortitude half/partial, SR Yes. Cracks bones inside a vertebrate target, dealing 1d3 Constitution damage."
+page = 87
+
+[[spells]]
+id = "Call Dretch Horde"
+name = "Call Dretch Horde"
+school = "Conjuration"
+subschool = "Calling"
+descriptors = ["Evil"]
+class_levels = { Demonologist = 3, "Mortal Hunter" = 4, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, Soul; 1 min; Close; 1 year; None, SR No. Exchanges a trapped soul to call 2d4 dretches that loyally serve you for 1 year."
+page = 87
+
+[[spells]]
+id = "Call Lemure Horde"
+name = "Call Lemure Horde"
+school = "Conjuration"
+subschool = "Calling"
+descriptors = ["Evil"]
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S, Soul; 1 min; Close; 1 year; None, SR No. Exchanges a trapped soul to call 3d4 lemures from Baator that serve you for 1 year."
+page = 87
+
+[[spells]]
+id = "Call Nightmare"
+name = "Call Nightmare"
+school = "Conjuration"
+subschool = "Calling"
+descriptors = ["Evil"]
+class_levels = { Blackguard = 4, Demonologist = 4, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, Soul; 1 min; Medium; 1 week; None, SR No. Exchanges a trapped soul to call a loyal Nightmare steed for 1 week."
+page = 87
+
+[[spells]]
+id = "Charnel Fire"
+name = "Charnel Fire"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Cleric = 5 }
+summary = "V, S; 1 min; Touch; Instantaneous; Will negates (undead), SR Yes. Consumes a corpse in black flame (preventing raise dead / speak with dead) or deals 1d6/CL damage to touched undead."
+page = 87
+
+[[spells]]
+id = "Circle of Nausea"
+name = "Circle of Nausea"
+school = "Evocation"
+descriptors = ["Evil"]
+class_levels = { Cleric = 3, Druid = 2 }
+summary = "V, S, M; 1 std; 20-ft.-radius stationary emanation; 1 min/level; Fortitude partial, SR Yes. Creatures entering take -2 on attacks/saves/checks and must pass Fort save or be nauseated while inside and 1 round after."
+page = 88
+
+[[spells]]
+id = "Claws of the Savage"
+name = "Claws of the Savage"
+school = "Transmutation"
+descriptors = ["Evil"]
+class_levels = { Blackguard = 4, Cleric = 4, Druid = 4 }
+domains = ["Bestial"]
+summary = "V, S; 1 std; Touch; 10 min/level. Grants two +2 enhancement natural claw attacks dealing 1d8 slashing damage (Medium; scales by size; existing claws increase by one die step +2 enhancement)."
+page = 88
+
+[[spells]]
+id = "Cloud of the Achaierai"
+name = "Cloud of the Achaierai"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Evil"]
+class_levels = { Cleric = 6, Demonologist = 4 }
+summary = "V, S, Disease (Soul Rot); 1 std; Personal (10-ft.-radius spread); 10 min/level; Fortitude partial, SR Yes. Toxic black cloud conceals sight and deals 2d6 damage plus 1d6 hours insanity (Fort negates insanity)."
+page = 88
+
+[[spells]]
+id = "Cruel Disappointment"
+name = "Cruel Disappointment"
+school = "Illusion"
+subschool = "Phantasm"
+descriptors = ["Evil", "Mind-Affecting"]
+class_levels = { Cleric = 2, Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 std; Medium; Instantaneous; Will negates, SR Yes. Deludes target into believing it succeeded for 1 round before crushing revelation imposes -4 morale penalty on attacks, saves, and checks for 1 min/CL."
+page = 89
+
+[[spells]]
+id = "Crushing Fist of Spite"
+name = "Crushing Fist of Spite"
+school = "Evocation"
+descriptors = ["Evil", "Force"]
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "V, S, M, Disease (Festering Anger); 1 std; Medium (5-ft.-radius, 30-ft.-high cylinder); 1 round/level; Reflex half/partial, SR Yes. Colossal black force fist pounds down each round for 1d6/CL damage (max 20d6) and pins victims."
+page = 89
+
+[[spells]]
+id = "Curse of the Putrid Husk"
+name = "Curse of the Putrid Husk"
+school = "Illusion"
+subschool = "Phantasm"
+descriptors = ["Evil", "Fear", "Mind-Affecting"]
+class_levels = { Bard = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M; 1 std; Close; 1 round + 1d10 minutes; Will negates, SR Yes. Victim hallucinates its own flesh rotting off: dazed and horrified 1 round, then falls unconscious for 1d10 minutes."
+page = 90
+
+[[spells]]
+id = "Dance of Ruin"
+name = "Dance of Ruin"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Bard = 2, Cleric = 2, Demonologist = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 full round; Close (spread centered on caster); Instantaneous; Reflex half, SR Yes. Savage chanted dance blasts all non-demons within Close range for 2d20 points of energy damage."
+page = 90
+
+[[spells]]
+id = "Dancing Chains"
+name = "Dancing Chains"
+school = "Transmutation"
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S; 1 std; Close; 1 min/level. Animates up to 1 chain/CL as kyton-style spiked chains (15-ft. reach, attacking at your caster level + Int/Cha mod or climbing/grappling on mental command)."
+page = 90
+
+[[spells]]
+id = "Darklight"
+name = "Darklight"
+school = "Evocation"
+descriptors = ["Darkness"]
+class_levels = { Assassin = 2, Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 std; Touch; 1 min/level. Radiates 5-ft.-radius invisible illumination allowing creatures inside the radius to see normally in darkness while remaining pitch-dark to observers outside."
+page = 91
+
+[[spells]]
+id = "Death Grimace"
+name = "Death Grimace"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Assassin = 1, Blackguard = 1, Sorcerer = 1, Wizard = 1 }
+summary = "S; 1 std; Touch; Permanent. Twists a corpse's features into your signature rictus or death mark."
+page = 91
+
+[[spells]]
+id = "Demon Wings"
+name = "Demon Wings"
+school = "Transmutation"
+descriptors = ["Evil"]
+class_levels = { Blackguard = 3, Demonologist = 3 }
+domains = ["Demonic"]
+summary = "V, S; 1 std; Personal; 10 min/level. Sprout leathery batlike wings granting a fly speed equal to your base land speed (average maneuverability)."
+page = 91
+
+[[spells]]
+id = "Demoncall"
+name = "Demoncall"
+school = "Divination"
+descriptors = ["Evil"]
+class_levels = { Blackguard = 2, Demonologist = 2 }
+domains = ["Demonic"]
+summary = "V, S, M; 1 std; Personal; Instantaneous. Brief Abyssal communion grants a +10 profane bonus on one Knowledge (Arcana), Knowledge (Religion), or Knowledge (The Planes) check."
+page = 91
+
+[[spells]]
+id = "Demonflesh"
+name = "Demonflesh"
+school = "Transmutation"
+descriptors = ["Evil"]
+class_levels = { Blackguard = 1, Demonologist = 1 }
+domains = ["Demonic"]
+summary = "V, S; 1 std; Personal; 1 min/level. Thick leathery hide grants +1 natural armor bonus to AC (+1 more per 5 CL, max +4 at CL 15th; stacks with existing natural armor? RAW: enhancement/natural armor)."
+page = 91
+
+[[spells]]
+id = "Devil's Tail"
+name = "Devil's Tail"
+school = "Transmutation"
+descriptors = ["Evil"]
+class_levels = {}
+domains = ["Diabolic"]
+summary = "V, S; 1 std (Diabolic 1); Personal; 1 min/level. Grow a secondary natural tail sting attack (-5 attack, 1d4 + 1/2 Str piercing damage)."
+page = 92
+
+[[spells]]
+id = "Distort Summons"
+name = "Distort Summons"
+school = "Transmutation"
+descriptors = ["Evil"]
+class_levels = { Cleric = 3, Demonologist = 3, Sorcerer = 4, Wizard = 4 }
+summary = "V, S; 1 std; Medium (50-ft.-radius spread); 1 hour/level. Corrupts conjurations in area so only evil creatures can be summoned (any summon monster/nature's ally automatically pulls fiendish/evil equivalents)."
+page = 92
+
+[[spells]]
+id = "Distort Weapon"
+name = "Distort Weapon"
+school = "Transmutation"
+descriptors = ["Evil"]
+class_levels = { Blackguard = 1 }
+summary = "V, S; 1 std; Touch (1 melee weapon); 1 min/level. All critical threats scored with the touched weapon against good-aligned foes automatically confirm."
+page = 92
+
+[[spells]]
+id = "Dread Word"
+name = "Dread Word"
+school = "Evocation"
+descriptors = ["Evil"]
+class_levels = { Demonologist = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V; 1 std; Close (1 good-aligned creature); Instantaneous; Fortitude negates, SR Yes. Speak a single syllable of Dark Speech dealing 1d3 points of Constitution drain to a good target."
+page = 92
+
+[[spells]]
+id = "Drown (BoVD)"
+name = "Drown"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Evil"]
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V; 1 std; Medium (1 humanoid); Instantaneous; Fortitude negates, SR Yes. Conjures water inside victim's lungs so target begins drowning immediately (coughing/helpless unless expelled; 2d6 nonlethal if water-breathing)."
+page = 92
+
+[[spells]]
+id = "Drug Resistance"
+name = "Drug Resistance"
+school = "Enchantment"
+class_levels = { Bard = 1, Cleric = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, M; 1 std; Touch; 1 hour/level; Fortitude negates (harmless), SR Yes. Subject becomes completely immune to drug addiction while still receiving drugs' beneficial and side effects."
+page = 92
+
+[[spells]]
+id = "Ectoplasmic Enhancement"
+name = "Ectoplasmic Enhancement"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S; 1 full round; Close (up to 1 incorporeal undead/CL); 24 hours. Per 3 CL, targets gain +1 deflection AC, +1d8 temporary HP, +1 attack rolls, and +2 turn resistance."
+page = 93
+
+[[spells]]
+id = "Eternity of Torture"
+name = "Eternity of Torture"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = {}
+domains = ["Pain"]
+summary = "V, S, DF; 1 std (Pain 9); Close (1 creature); Permanent; Fortitude partial, SR Yes. Renders victim helpless, ageless, unneeded of food/air, and wracked in eternal agony (all stats except Con drop to 0; 1 Con drain/round on save? RAW: -4 penalty on save)."
+page = 93
+
+[[spells]]
+id = "Evil Eye"
+name = "Evil Eye"
+school = "Enchantment"
+descriptors = ["Evil"]
+class_levels = { "Mortal Hunter" = 2, Sorcerer = 3, Wizard = 3 }
+summary = "S; 1 std; Close (1 creature); Instantaneous (until remove curse or dawn); Will negates, SR Yes. Curses target with a -4 luck penalty on all attack rolls, saving throws, and checks."
+page = 93
+
+[[spells]]
+id = "Extract Drug"
+name = "Extract Drug"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Bard = 1, Cleric = 1, Druid = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S, F (alchemical lab); 1 min; Touch; Permanent. Distills 1 dose of vodare, devilweed, sannish, or baccaran (or higher drugs at higher CL) from mundane matter."
+page = 94
+
+[[spells]]
+id = "Eye of the Beholder"
+name = "Eye of the Beholder"
+school = "Transmutation"
+descriptors = ["Evil"]
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "V, S; 1 std; Personal; 1 round/level. One of your eyes grows on an eyestalk, firing a randomly determined beholder eye ray each round as a free action."
+page = 94
+
+[[spells]]
+id = "Eye of the Zombie"
+name = "Eye of the Zombie"
+school = "Divination"
+descriptors = ["Evil"]
+class_levels = { Cleric = 2, Sorcerer = 3, Wizard = 3 }
+summary = "V, S, F; 30 min; Personal; 1 hour/level. See and hear through the senses of one mindless zombie under your control at any distance on the same plane."
+page = 94
+
+[[spells]]
+id = "False Sending"
+name = "False Sending"
+school = "Illusion"
+subschool = "Glamer"
+class_levels = { Cleric = 5, Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M/DF; 10 min; Unlimited; 1 round; Will disbelief (+Bluff/Disguise mod), SR Yes. Functions as sending while impersonating the voice and identity of another person known to the recipient."
+page = 94
+
+[[spells]]
+id = "Fiendish Clarity"
+name = "Fiendish Clarity"
+school = "Divination"
+descriptors = ["Evil"]
+class_levels = { Cleric = 7, Sorcerer = 7, Wizard = 7 }
+domains = ["Demonic"]
+summary = "V, S; 1 std; Personal; 10 min/level. Gain darkvision 60 ft. penetrating magical darkness, see invisibility out to 60 ft., and at-will detect good."
+page = 95
+
+[[spells]]
+id = "Fiendish Quickening"
+name = "Fiendish Quickening"
+school = "Transmutation"
+class_levels = { Cleric = 6, Sorcerer = 6, Wizard = 6 }
+summary = "V, S, Fiend; 1 full round; Personal; 1 round/level. Your innate greater teleport (teleport without error) spell-like ability becomes usable as a quickened free/swift action 1/round."
+page = 95
+
+[[spells]]
+id = "Flesh Armor"
+name = "Flesh Armor"
+school = "Abjuration"
+descriptors = ["Evil"]
+class_levels = { Assassin = 4 }
+summary = "V, S, M, F (flayed caster skin); 1 std; Personal; 10 min/level or until discharged. Grants DR 10/magic (3.0e DR 10/+1), absorbing up to 10 HP/CL."
+page = 95
+
+[[spells]]
+id = "Flesh Ripper"
+name = "Flesh Ripper"
+school = "Evocation"
+descriptors = ["Evil"]
+class_levels = { Cleric = 3, "Mortal Hunter" = 3 }
+summary = "V, S, Fiend or Undead; 1 std; Close; Instantaneous; None, SR Yes. Ranged touch black claw deals 1d8/CL slashing damage (max 10d8; 19-20/x2 crit plus 1d4 bleeding/round)."
+page = 95
+
+[[spells]]
+id = "Glimpse of Truth"
+name = "Glimpse of Truth"
+school = "Divination"
+descriptors = ["Evil"]
+class_levels = { Cleric = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, Drug (Mordayn Vapor); 1 std; Personal; Instantaneous. Ask one yes/no/short-phrase question with a 50% + 2%/CL (max 90%) chance of a true answer."
+page = 96
+
+[[spells]]
+id = "Graz'zt's Long Grasp"
+name = "Graz'zt's Long Grasp"
+school = "Transmutation"
+descriptors = ["Evil"]
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 std; Personal; 1 round/level. Detaches your hand to fly at Close range (AC 20) delivering touch spells, melee weapon attacks, or grapple checks."
+page = 96
+
+[[spells]]
+id = "Grim Revenge"
+name = "Grim Revenge"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S, Undead; 1 std; Medium (1 living humanoid); Instantaneous; Fortitude negates, SR Yes. Rips off victim's hand for 6d6 damage, animating it as a flying wight-like claw attacking its former owner."
+page = 96
+
+[[spells]]
+id = "Gutwrench"
+name = "Gutwrench"
+school = "Necromancy"
+descriptors = ["Death", "Evil"]
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "V, S, Undead; 1 std; Close (1 living creature); Instantaneous; Fortitude partial, SR Yes. Tears out target's entrails to slay it (10d6 damage on save) and fly to you, granting 4d6 temporary HP and +4 enhancement Str."
+page = 96
+
+[[spells]]
+id = "Heartache"
+name = "Heartache"
+school = "Enchantment"
+descriptors = ["Evil", "Mind-Affecting"]
+class_levels = { Cleric = 1, "Mortal Hunter" = 1 }
+summary = "V, S, DF; 1 std; Close; 1 round; Will negates, SR Yes. Crushing emotional agony renders target helpless (unable to defend itself) for 1 round."
+page = 97
+
+[[spells]]
+id = "Heartclutch"
+name = "Heartclutch"
+school = "Transmutation"
+descriptors = ["Evil"]
+class_levels = { Cleric = 5 }
+summary = "V, S, Disease (Soul Rot); 1 std; Close; Instantaneous; Fortitude partial, SR Yes. Telekinetically tears target's heart from its chest, killing it in 1d3 rounds (save reduces to 3d6 + 1/CL max +20 damage)."
+page = 97
+
+[[spells]]
+id = "Hell's Power"
+name = "Hell's Power"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Evil"]
+class_levels = { Blackguard = 3, Cleric = 4, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M, Devil; 1 std; Personal; 10 min/level. Sheathes devil caster in baatezu energy granting +2 deflection AC and increasing existing DR amount by +5 (or +1 bypass in 3.0e)."
+page = 97
+
+[[spells]]
+id = "Identify Transgressor"
+name = "Identify Transgressor"
+school = "Divination"
+descriptors = ["Evil"]
+class_levels = { Cleric = 4 }
+summary = "V, S, Drug (Vodare), Location (Desecrate/Unhallow); 10 min; Personal; Instantaneous. Reveals the exact name and race of the culprit behind one specified offense against you."
+page = 97
+
+[[spells]]
+id = "Impotent Possessor"
+name = "Impotent Possessor"
+school = "Abjuration"
+class_levels = { Cleric = 5, Demonologist = 4, Sorcerer = 6, Wizard = 6 }
+summary = "V, S; 1 std; Close (1 possessing fiend/spirit); Permanent; Will negates, SR Yes. Suppresses a possessing entity inside its host so it cannot control, harm, or read the host while trapped."
+page = 98
+
+[[spells]]
+id = "Imprison Possessor"
+name = "Imprison Possessor"
+school = "Abjuration"
+class_levels = { Cleric = 4, Demonologist = 4, Sorcerer = 5, Wizard = 5 }
+summary = "V, S; 1 std; Close; Permanent; Will negates, SR Yes. Locks a possessing fiend or spirit inside its current host body or object so it cannot voluntarily depart."
+page = 98
+
+[[spells]]
+id = "Liquid Pain"
+name = "Liquid Pain"
+school = "Necromancy"
+class_levels = { Cleric = 4, Sorcerer = 4, Wizard = 4 }
+domains = ["Pain"]
+summary = "V, S, F (vial); 1 day; Touch (1 tortured victim); Permanent; Fortitude negates, SR Yes. Distills 1 dose of Liquid Pain (Agony: 200 gp, 3 XP magic crafting fuel, or +2 CL component) from 24 hours of torture."
+page = 98
+
+[[spells]]
+id = "Masochism"
+name = "Masochism"
+school = "Enchantment"
+descriptors = ["Evil"]
+class_levels = { Assassin = 3, Blackguard = 3, Cleric = 3, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M; 1 std; Personal; 1 round/level. For every 10 points of damage you take in a round, gain a +1 luck bonus on attack rolls, saving throws, and skill checks on the following round."
+page = 99
+
+[[spells]]
+id = "Mindrape"
+name = "Mindrape"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Evil", "Mind-Affecting"]
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "V, S; 1 std; Medium; Instantaneous; Will negates, SR Yes. Invades target's mind completely: learn everything target knows, erase/rewrite any memories, and alter alignment or sanity at will."
+page = 99
+
+[[spells]]
+id = "Mirror Sending"
+name = "Mirror Sending"
+school = "Evocation"
+class_levels = { "Mortal Hunter" = 3, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, F (1,000 gp silver mirror); 10 min; Unlimited; 1 min/level; None, SR No. Projects your reflection into a mirror near the target, letting you converse and observe across planes."
+page = 99

@@ -1,0 +1,558 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Arms and Equipment Guide — Chapter 2, Chapter 3 & Chapter 4:
+# Alchemical Items (19), Superior Items (7), Vehicles & Augmentations (22),
+# and Exotic Trained Mounts (4) (pp. 32–36, 50–58, 70–85)
+# ==============================================================================
+
+# --- Table 2–5: Non-Duplicate Alchemical Items (19, pp. 32–35) ---
+# Note: Market prices equal 3x raw Craft (alchemy) creation costs listed on Table 2-5
+# where market prices are given in text, or standard item costs as printed.
+
+[[equipment]]
+id = "Bladefire"
+name = "Bladefire"
+cost_gp = 60.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Alchemical resin flask (Craft DC 20, create 20 gp): coats 1 metal melee weapon as a full-round action to burn harmlessly to the wielder for 2 rounds, adding +1d4 fire damage per hit."
+page = 32
+
+[[equipment]]
+id = "Acid Bullet"
+name = "Acid Bullet"
+cost_gp = 30.0
+weight_lb = 0.625
+type_tags = ["Ammunition", "Sling Bullet", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Glass-cored sling bullet filled with acid (Craft DC 15, create 10 gp): deals normal sling damage plus 1d4 acid damage on a direct hit (1 acid splash damage within 5 ft.)."
+page = 32
+
+[[equipment]]
+id = "Flame Bullet"
+name = "Flame Bullet"
+cost_gp = 60.0
+weight_lb = 0.625
+type_tags = ["Ammunition", "Sling Bullet", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Alchemist's-fire sling bullet (Craft DC 20, create 20 gp): deals normal sling damage plus 1d4 fire damage on a direct hit (1 fire splash damage within 5 ft.)."
+page = 32
+
+[[equipment]]
+id = "Restful Candle"
+name = "Restful Candle"
+cost_gp = 300.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "LightSource", "Consumable"]
+slot = "none"
+summary = "Soothing herbal alchemical candle (Craft DC 25, create 100 gp): burning during 8 hours of rest doubles natural hit point healing for up to 6 creatures within 10 ft."
+page = 32
+
+[[equipment]]
+id = "Clearbreath"
+name = "Clearbreath"
+cost_gp = 150.0
+weight_lb = 0.0
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Inhaled alchemical vapor vial (Craft DC 25, create 50 gp): grants +4 alchemical bonus on Fortitude saves against inhaled poisons, gases, and nauseating odors for 1 hour."
+page = 33
+
+[[equipment]]
+id = "Defoliator"
+name = "Defoliator"
+cost_gp = 60.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "Splash", "Consumable"]
+slot = "none"
+summary = "Herbicidal splash flask (Craft DC 20, create 20 gp): withers normal foliage in a 5-ft. square over 1 hour and deals 2d6 acid-like damage to plant creatures on a direct hit (1d4 splash)."
+page = 33
+
+[[equipment]]
+id = "Dehydrated Food"
+name = "Dehydrated Food"
+cost_gp = 6.0
+weight_lb = 0.25
+type_tags = ["Goods", "Alchemical", "Food", "Consumable"]
+slot = "none"
+summary = "Alchemically desiccated full day's rations weighing only 4 oz. (Craft DC 15, create 2 gp); requires water to reconstitute."
+page = 33
+
+[[equipment]]
+id = "Dwarfblind"
+name = "Dwarfblind"
+cost_gp = 150.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "Splash", "Consumable"]
+slot = "none"
+summary = "Thrown flare stone (Craft DC 25, create 50 gp, 20-ft. range increment): invisible to normal vision, emits an ultraviolet flash in a 10-ft. radius that blinds creatures using darkvision for 1d4 rounds (Fort DC 15 negates)."
+page = 33
+
+[[equipment]]
+id = "Farflame Oil"
+name = "Farflame Oil"
+cost_gp = 6.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Refined lantern fuel flask (Craft DC 15, create 2 gp): burns twice as long as standard lamp oil (12 hours per pint) with smokeless flame."
+page = 33
+
+[[equipment]]
+id = "Fleetfoot"
+name = "Fleetfoot"
+cost_gp = 150.0
+weight_lb = 0.0
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Alchemical draught vial (Craft DC 25, create 50 gp): grants +2 alchemical bonus on Balance, Jump, and Tumble checks (or +10 ft. burst of speed for 1 round) for 1 hour."
+page = 33
+
+[[equipment]]
+id = "Gravebane"
+name = "Gravebane"
+cost_gp = 150.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "Splash", "Consumable"]
+slot = "none"
+summary = "Pungent alchemical splash flask (Craft DC 25, create 50 gp): undead within 5 ft. of impact must pass Will DC 14 or be unable to enter the splashed square for 1 minute."
+page = 34
+
+[[equipment]]
+id = "Instant Rope"
+name = "Instant Rope"
+cost_gp = 75.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Polymerizing alchemical liquid flask (Craft DC 15, create 25 gp): hardens on exposure to air into a 30-ft. cord (4 hp, Burst Str DC 23) that crumbles to powder after 1 hour."
+page = 34
+
+[[equipment]]
+id = "Longbreath"
+name = "Longbreath"
+cost_gp = 150.0
+weight_lb = 0.0
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Oxygenating alchemical vial (Craft DC 25, create 50 gp): doubles the duration the imbiber can hold their breath (4 rounds per point of Constitution)."
+page = 34
+
+[[equipment]]
+id = "Motelight"
+name = "Motelight"
+cost_gp = 60.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "Splash", "Consumable"]
+slot = "none"
+summary = "Luminous dust flask (Craft DC 20, create 20 gp): bursts in a 10-ft. radius, coating creatures in glowing motes for 1d6 rounds (-20 penalty on Hide checks; does not negate invisibility concealment)."
+page = 34
+
+[[equipment]]
+id = "Signal Torch"
+name = "Signal Torch"
+cost_gp = 3.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "LightSource", "Consumable"]
+slot = "none"
+summary = "Chemically treated torch (Craft DC 15, create 1 gp) that burns for 1 hour with bright colored flame and thick colored smoke (red, blue, green, or yellow)."
+page = 35
+
+[[equipment]]
+id = "Sparkstone"
+name = "Sparkstone"
+cost_gp = 150.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "Splash", "Consumable"]
+slot = "none"
+summary = "Brittle electrostatic stone (Craft DC 25, create 50 gp, 20-ft. range increment): shatters on impact to deal 1d6 electricity damage on a direct hit (1 electricity splash damage within 5 ft.)."
+page = 35
+
+[[equipment]]
+id = "Stonebreaker Acid"
+name = "Stonebreaker Acid"
+cost_gp = 60.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "Splash", "Consumable"]
+slot = "none"
+summary = "Mineral-dissolving acid flask (Craft DC 20, create 20 gp): deals 3d6 acid damage to stone objects and earth/stone creatures while ignoring stone hardness (harmless to flesh, wood, and metal)."
+page = 35
+
+[[equipment]]
+id = "Verminbane"
+name = "Verminbane"
+cost_gp = 60.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "Splash", "Consumable"]
+slot = "none"
+summary = "Repellent alchemical flask (Craft DC 20, create 20 gp): wards a 5-ft. square or coated creature for 1 hour; vermin must pass Fort DC 14 to enter or attack."
+page = 35
+
+[[equipment]]
+id = "Vicious Bleeder"
+name = "Vicious Bleeder"
+cost_gp = 150.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Anticoagulant blade paste flask (Craft DC 25, create 50 gp, 3 applications): next hit with coated slashing/piercing weapon inflicts 1 point of bleeding damage per round for 5 rounds unless treated (Heal DC 15 or magical healing)."
+page = 35
+
+# --- Table 2–6: Non-Duplicate Superior Items (7, pp. 35–36) ---
+
+[[equipment]]
+id = "Animal Training Pole"
+name = "Animal Training Pole"
+cost_gp = 10.0
+weight_lb = 3.0
+type_tags = ["Goods", "Tool"]
+slot = "none"
+summary = "5-ft. noose-tipped wooden pole allowing reach grapple attempts to restrain Small or Tiny animals safely without provoking attacks from them."
+page = 35
+
+[[equipment]]
+id = "Forester's Cloak"
+name = "Forester's Cloak"
+cost_gp = 20.0
+weight_lb = 3.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Reversible mottled woodland cloak granting +2 circumstance bonus on Hide checks in forested terrain."
+page = 35
+
+[[equipment]]
+id = "Gnome Crossbow Sight"
+name = "Gnome Crossbow Sight"
+cost_gp = 150.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tool"]
+slot = "none"
+summary = "Multi-lensed optical sight attachable to a light, heavy, or great crossbow; allows the shooter to treat targets as two range increments closer when making a full-round aimed shot."
+page = 36
+
+[[equipment]]
+id = "Framed Pack"
+name = "Framed Pack"
+cost_gp = 50.0
+weight_lb = 2.0
+type_tags = ["Goods", "Container"]
+slot = "none"
+summary = "Ergonomic wood-and-canvas backpack frame that distributes weight evenly, increasing the wearer's effective carrying capacity by 10% for overland marching."
+page = 36
+
+[[equipment]]
+id = "Desert Robes"
+name = "Desert Robes"
+cost_gp = 20.0
+weight_lb = 2.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Layered white linen robes that trap moisture and reflect sunlight, granting +2 circumstance bonus on Fortitude saves against hot weather."
+page = 36
+
+[[equipment]]
+id = "Boot Sheath"
+name = "Boot Sheath"
+cost_gp = 30.0
+weight_lb = 0.0
+type_tags = ["Goods", "Container"]
+slot = "none"
+summary = "Concealed calf-strapped leather sheath for a Tiny blade (dagger); grants +2 circumstance bonus on Sleight of Hand checks to hide the weapon."
+page = 36
+
+[[equipment]]
+id = "Wrist Sheath"
+name = "Wrist Sheath"
+cost_gp = 20.0
+weight_lb = 0.0
+type_tags = ["Goods", "Container"]
+slot = "wrist"
+summary = "Spring-clip forearm sheath holding 1 dagger, dart, or wand under a sleeve (+2 Sleight of Hand to conceal; draw as a move action, or free action with Quick Draw)."
+page = 36
+
+# --- Chapter 3: Non-Duplicate Vehicles & Augmentations (22, pp. 50–58) ---
+
+[[equipment]]
+id = "Coracle"
+name = "Coracle"
+cost_gp = 50.0
+weight_lb = 30.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+summary = "Small round hide-covered wicker boat for 1-2 Medium occupants (speed 10 ft. paddled, hardness 2, 15 hp)."
+page = 52
+
+[[equipment]]
+id = "Canoe"
+name = "Canoe"
+cost_gp = 50.0
+weight_lb = 60.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Wood"
+summary = "Light bark or dugout watercraft for up to 4 Medium occupants (speed 20 ft. paddled, hardness 5, 20 hp)."
+page = 52
+
+[[equipment]]
+id = "War Canoe"
+name = "War Canoe"
+cost_gp = 100.0
+weight_lb = 200.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Wood"
+summary = "Long seafaring or river dugout canoe carrying up to 12 Medium warriors (speed 30 ft. paddled, hardness 5, 40 hp)."
+page = 52
+
+[[equipment]]
+id = "Raft"
+name = "Raft"
+cost_gp = 10.0
+weight_lb = 400.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Wood"
+summary = "Lashed timber platform for river transport carrying up to 6 Medium occupants or 1,000 lb. cargo (speed 10 ft. poled, hardness 5, 30 hp)."
+page = 53
+
+[[equipment]]
+id = "Glider"
+name = "Glider"
+cost_gp = 500.0
+weight_lb = 50.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Wood"
+summary = "Single-pilot wood-and-silk hang glider (fly 40 ft. average, descends 5 ft. per 20 ft. forward unless riding thermals; hardness 2, 15 hp)."
+page = 54
+
+[[equipment]]
+id = "Observation Kite"
+name = "Observation Kite"
+cost_gp = 250.0
+weight_lb = 40.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Silk"
+summary = "Large tethered silk passenger kite capable of lifting 1 Small or lightly loaded Medium observer aloft in strong wind or behind a moving vessel."
+page = 54
+
+[[equipment]]
+id = "Hot Air Balloon"
+name = "Hot Air Balloon"
+cost_gp = 5000.0
+weight_lb = 600.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Silk"
+summary = "Wicker gondola and burner suspended beneath a silk envelope carrying up to 4 Medium passengers (drifts with wind, vertical climb/descent 20 ft./round)."
+page = 54
+
+[[equipment]]
+id = "Airship"
+name = "Airship"
+cost_gp = 20000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Wood"
+summary = "Alchemically buoyant gas-bag dirigible with propeller gondola (crew 4, passengers 12, cargo 2 tons, fly 30 ft. poor)."
+page = 54
+
+[[equipment]]
+id = "Handcart"
+name = "Handcart"
+cost_gp = 50.0
+weight_lb = 75.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Wood"
+summary = "Two-wheeled push/pull barrow allowing 1 Medium creature to haul double its normal heavy load on roads."
+page = 55
+
+[[equipment]]
+id = "Light Chariot"
+name = "Light Chariot"
+cost_gp = 100.0
+weight_lb = 200.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Wood"
+summary = "Fast two-wheeled open chariot drawn by 1-2 horses for 1 driver and 1 rider (provides one-half cover, hardness 5, 40 hp)."
+page = 55
+
+[[equipment]]
+id = "Heavy Chariot"
+name = "Heavy Chariot"
+cost_gp = 200.0
+weight_lb = 400.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Wood"
+summary = "Reinforced war chariot drawn by 2-4 horses for 1 driver and up to 2 combatants (provides one-half cover, hardness 5, 70 hp)."
+page = 55
+
+[[equipment]]
+id = "Litter"
+name = "Litter"
+cost_gp = 50.0
+weight_lb = 60.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Wood"
+summary = "Open pole-borne carrying couch borne by 2-4 porters or 2 mules for 1 reclining passenger."
+page = 56
+
+[[equipment]]
+id = "Sedan Chair"
+name = "Sedan Chair"
+cost_gp = 150.0
+weight_lb = 100.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Wood"
+summary = "Windowed enclosed single-passenger cab carried on poles by 2-4 porters (grants three-quarters cover)."
+page = 56
+
+[[equipment]]
+id = "Palanquin"
+name = "Palanquin"
+cost_gp = 200.0
+weight_lb = 150.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Wood"
+summary = "Curtained luxury litter carried by 4 porters or slung between beasts of burden for 1-2 passengers."
+page = 56
+
+[[equipment]]
+id = "Howdah"
+name = "Howdah"
+cost_gp = 150.0
+weight_lb = 150.0
+type_tags = ["Goods", "Transport", "MountGear", "Vehicle"]
+slot = "none"
+material = "Wood"
+summary = "Railed wooden riding platform strapped to a Huge or larger mount (such as an elephant), seating up to 4 Medium riders with one-half cover."
+page = 56
+
+[[equipment]]
+id = "War Howdah"
+name = "War Howdah"
+cost_gp = 300.0
+weight_lb = 300.0
+type_tags = ["Goods", "Transport", "MountGear", "Vehicle"]
+slot = "none"
+material = "Wood"
+summary = "Iron-reinforced crenellated battle tower for a Huge or larger mount, granting up to 4 Medium combatants three-quarters cover."
+page = 56
+
+[[equipment]]
+id = "Gilded Howdah"
+name = "Gilded Howdah"
+cost_gp = 2000.0
+weight_lb = 250.0
+type_tags = ["Goods", "Transport", "MountGear", "Vehicle"]
+slot = "none"
+material = "Wood"
+summary = "Silk-canopied gold-inlaid royal pavilion howdah for a Huge or larger mount."
+page = 56
+
+[[equipment]]
+id = "Ballista Cart"
+name = "Ballista Cart"
+cost_gp = 200.0
+weight_lb = 500.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Wood"
+summary = "Swivel-mounted mobile wagon chassis engineered to carry and fire a light or standard ballista (ballista sold separately)."
+page = 56
+
+[[equipment]]
+id = "Catapult Carriage"
+name = "Catapult Carriage"
+cost_gp = 150.0
+weight_lb = 600.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Wood"
+summary = "Heavy wheeled siege carriage allowing draft teams to tow and brace a light catapult (catapult sold separately)."
+page = 56
+
+[[equipment]]
+id = "Sand Schooner"
+name = "Sand Schooner"
+cost_gp = 500.0
+weight_lb = 800.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Wood"
+summary = "Wide-wheeled wind-driven desert land-yacht (crew 1, passengers 6, cargo 1 ton; sails across hardpan and dunes)."
+page = 57
+
+[[equipment]]
+id = "Dwarven Tunneler"
+name = "Dwarven Tunneler"
+cost_gp = 35000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Steel"
+summary = "Armored subterranean boring juggernaut with rotary adamantine-tipped drills (crew 6, burrows 10 ft./round through earth or 5 ft./minute through solid stone; hardness 10, 200 hp)."
+page = 57
+
+[[equipment]]
+id = "Ramming Prow"
+name = "Ramming Prow"
+cost_gp = 1000.0
+weight_lb = 500.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Steel"
+summary = "Bronze- or iron-shod naval/chariot ram augmentation: adds +2d6 ramming damage to target vessel and halves collision damage suffered by the ramming craft."
+page = 50
+
+# --- Chapter 4: Exotic Trained Mounts (4, pp. 74–85) ---
+
+[[equipment]]
+id = "Axebeak (Trained Mount)"
+name = "Axebeak (Trained Mount)"
+cost_gp = 1500.0
+weight_lb = 0.0
+type_tags = ["Goods", "Mount", "Animal"]
+slot = "none"
+summary = "Trained Large flightless predatory bird mount (3 HD, speed 50 ft., x5 run multiplier, +8 daylight Spot, 1d8+4 slashing beak; Handle Animal rear DC 11 / train DC 18)."
+page = 75
+
+[[equipment]]
+id = "Climbdog (Trained Mount)"
+name = "Climbdog (Trained Mount)"
+cost_gp = 400.0
+weight_lb = 0.0
+type_tags = ["Goods", "Mount", "MagicalBeast"]
+slot = "none"
+summary = "Trained Medium subterranean hound mount for Small riders (2 HD, speed 40 ft., climb 20 ft. with sticky paw pads; Handle Animal rear DC 10 / train DC 17)."
+page = 76
+
+[[equipment]]
+id = "Soarwhale (Trained Mount)"
+name = "Soarwhale (Trained Mount)"
+cost_gp = 10500.0
+weight_lb = 0.0
+type_tags = ["Goods", "Mount", "MagicalBeast"]
+slot = "none"
+summary = "Trained Gargantuan aerial whale mount with harness (8 HD, fly 40 ft. average, bioluminescent glow and fin sweep; Handle Animal rear DC 18 / train DC 25)."
+page = 82
+
+[[equipment]]
+id = "Thudhunter (Trained Mount)"
+name = "Thudhunter (Trained Mount)"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Mount", "MagicalBeast"]
+slot = "none"
+summary = "Trained Large subterraneansonic-hunting beast mount (5 HD, speed 40 ft., tremorsense, sonic shatter spell-like ability; Handle Animal rear DC 22 / train DC 29)."
+page = 83

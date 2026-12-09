@@ -1,0 +1,252 @@
+format = "gladius.module"
+
+# Complete Mage — Chapter 4: Warlock Invocations (pp. 123–125)
+
+[[invocations]]
+id = "All-Seeing Eyes"
+name = "All-Seeing Eyes"
+classes = ["Warlock"]
+grade = "least"
+equivalent_level = 2
+duration = "24 hours"
+spell_resistance = false
+summary = "1 std, Personal: Read written text as comprehend languages and gain a +6 bonus on Search and Spot checks for 24 hours."
+page = 123
+
+[[invocations]]
+id = "Baneful Blast"
+name = "Baneful Blast"
+classes = ["Warlock"]
+grade = "lesser"
+equivalent_level = 3
+duration = "Instantaneous"
+spell_resistance = true
+summary = "Eldritch Essence: Choose 1 creature type (plus subtype for Humanoid or Outsider) when learned; eldritch blast deals +2d6 damage against creatures of that type (learnable multiple times for different types)."
+page = 123
+
+[[invocations]]
+id = "Binding Blast"
+name = "Binding Blast"
+classes = ["Warlock"]
+grade = "dark"
+equivalent_level = 7
+duration = "1 round"
+saving_throw = "Will negates"
+spell_resistance = true
+summary = "Eldritch Essence [Mind-Affecting]: Any creature struck by your eldritch blast must succeed on a Will save or be stunned for 1 round."
+page = 123
+
+[[invocations]]
+id = "Call of the Beast"
+name = "Call of the Beast"
+classes = ["Warlock"]
+grade = "least"
+equivalent_level = 2
+duration = "24 hours"
+spell_resistance = false
+summary = "1 std, Personal: Continuously converse with animals (as speak with animals) and use wild empathy as a Druid of your Warlock level."
+page = 123
+
+[[invocations]]
+id = "Caster's Lament"
+name = "Caster's Lament"
+classes = ["Warlock"]
+grade = "dark"
+equivalent_level = 8
+duration = "Instantaneous"
+saving_throw = "See text"
+spell_resistance = false
+summary = "1 std, Touch: Produce break enchantment (up to CL 15th) on touched creature or object, or ready to counterspell as greater dispel magic."
+page = 123
+
+[[invocations]]
+id = "Caustic Mire"
+name = "Caustic Mire"
+classes = ["Warlock"]
+grade = "greater"
+equivalent_level = 4
+duration = "1 round/level (D)"
+spell_resistance = false
+summary = "1 std, Medium (20-ft.-radius spread): Acidic sludge halves movement (no 5-ft. steps, running, or charging), deals 1d6 acid/square entered and 2d6 acid if ending turn inside, and adds +1 damage/die to fire effects in the area."
+page = 123
+
+[[invocations]]
+id = "Cold Comfort"
+name = "Cold Comfort"
+classes = ["Warlock"]
+grade = "least"
+equivalent_level = 2
+duration = "24 hours"
+saving_throw = "Will negates (harmless)"
+spell_resistance = true
+summary = "1 std, 30-ft. radius centered on self: You and allies within 30 ft. are protected by endure elements."
+page = 123
+
+[[invocations]]
+id = "Crawling Eye"
+name = "Crawling Eye"
+classes = ["Warlock"]
+grade = "lesser"
+equivalent_level = 3
+duration = "Permanent until ended"
+spell_resistance = false
+summary = "1 std, Personal: Detach an eye on spider legs as a Fine construct scout (AC 18, HP 1/5 yours, Move/Climb 20 ft., darkvision 60 ft., Hide +16, your Spot/Search); you take -2 Search/Spot while detached and are blinded 1d4 hours (stunned 1d4 rounds) if destroyed."
+page = 123
+
+[[invocations]]
+id = "Disembodied Hand"
+name = "Disembodied Hand"
+classes = ["Warlock"]
+grade = "lesser"
+equivalent_level = 4
+duration = "Permanent until ended"
+spell_resistance = false
+summary = "1 std, Personal: Detach one hand (Diminutive, fly 30 ft. perfect, AC 20, HP 1/5 yours, your Str, Dex +4, max 60 ft. away) to manipulate objects, wield light weapons, or deliver touch attacks."
+page = 124
+
+[[invocations]]
+id = "Hammer Blast"
+name = "Hammer Blast"
+classes = ["Warlock"]
+grade = "least"
+equivalent_level = 2
+duration = "Instantaneous"
+spell_resistance = true
+summary = "Eldritch Essence: Eldritch blast deals full normal damage to objects instead of half damage before applying hardness."
+page = 124
+
+[[invocations]]
+id = "Hellspawned Grace"
+name = "Hellspawned Grace"
+classes = ["Warlock"]
+grade = "greater"
+equivalent_level = 6
+duration = "1 round/2 levels (D)"
+spell_resistance = false
+summary = "1 std, Personal (Polymorph): Transform into a hellcat (Large outsider stats, pounce, improved grab, rake, invisible in bright light, DR 5/good, fire resistance 10, SR 19); after ending, cannot reactivate for 5 rounds."
+page = 124
+
+[[invocations]]
+id = "Hindering Blast"
+name = "Hindering Blast"
+classes = ["Warlock"]
+grade = "greater"
+equivalent_level = 4
+duration = "1 round"
+saving_throw = "Will negates"
+spell_resistance = true
+summary = "Eldritch Essence: Any living creature struck by your eldritch blast must pass a Will save or be slowed (as slow) for 1 round."
+page = 124
+
+[[invocations]]
+id = "Mask of Flesh"
+name = "Mask of Flesh"
+classes = ["Warlock"]
+grade = "lesser"
+equivalent_level = 3
+duration = "1 hour/level (D)"
+saving_throw = "Will partial"
+spell_resistance = true
+summary = "1 std, Touch: Assume exact appearance (+10 Disguise) of touched humanoid-shaped creature within 1 size category; unwilling target also takes 1d6 Cha penalty (min 1 Cha) unless it passes a Will save."
+page = 124
+
+[[invocations]]
+id = "Nightmares Made Real"
+name = "Nightmares Made Real"
+classes = ["Warlock"]
+grade = "greater"
+equivalent_level = 5
+duration = "1 round/level (D)"
+saving_throw = "Will disbelief"
+spell_resistance = false
+summary = "1 std, Close ((CL + 5) 10-ft. cubes): As nightmare terrain (entangles/hinders foes, grants concealment and Hide to caster), plus foes inside failing Will disbelief take 1d6 damage at the start of your turn."
+page = 124
+
+[[invocations]]
+id = "Otherworldly Whispers"
+name = "Otherworldly Whispers"
+classes = ["Warlock"]
+grade = "least"
+equivalent_level = 2
+duration = "24 hours"
+spell_resistance = false
+summary = "1 std, Personal: Gain a +6 bonus on Knowledge (Arcana), Knowledge (Religion), and Knowledge (The Planes) checks and make checks in all three as if trained."
+page = 124
+
+[[invocations]]
+id = "Painful Slumber of Ages"
+name = "Painful Slumber of Ages"
+classes = ["Warlock"]
+grade = "greater"
+equivalent_level = 6
+duration = "Permanent"
+saving_throw = "Will negates"
+spell_resistance = true
+summary = "1 full round, Close (1 living creature) [Mind-Affecting]: Target falls into permanent magical sleep (as endless slumber) and takes 1d6 damage/CL (max 15d6) when violently awakened."
+page = 124
+
+[[invocations]]
+id = "Relentless Dispelling"
+name = "Relentless Dispelling"
+classes = ["Warlock"]
+grade = "lesser"
+equivalent_level = 4
+duration = "Instantaneous + 1 round"
+spell_resistance = false
+summary = "1 std, Medium (1 creature or object): Targeted dispel magic now, plus a second automatic targeted dispel magic against the same target at the start of your next turn."
+page = 124
+
+[[invocations]]
+id = "Serpent's Tongue"
+name = "Serpent's Tongue"
+classes = ["Warlock"]
+grade = "least"
+equivalent_level = 2
+duration = "24 hours"
+spell_resistance = false
+summary = "1 std, Personal: Gain the scent ability and a +5 bonus on Fortitude saves against poison."
+page = 124
+
+[[invocations]]
+id = "Soulreaving Aura"
+name = "Soulreaving Aura"
+classes = ["Warlock"]
+grade = "least"
+equivalent_level = 2
+duration = "Instantaneous"
+spell_resistance = true
+summary = "1 swift, 10-ft.-radius emanation [Evil]: Deals 1 damage to all living creatures below 0 HP within 10 ft. (as reaving aura); if any creature dies from this, gain temp HP equal to its HD (max Warlock level) for 10 minutes."
+page = 125
+
+[[invocations]]
+id = "Steal Summoning"
+name = "Steal Summoning"
+classes = ["Warlock"]
+grade = "dark"
+equivalent_level = 6
+duration = "Concentration (up to 1 round/level + 1 round)"
+spell_resistance = false
+summary = "1 immediate, Close (1 summoned creature): Succeed on an opposed caster level check (1d20 + CL vs. DC 11 + summoner's CL) as a monster is summoned to seize control of it while concentrating."
+page = 125
+
+[[invocations]]
+id = "Swimming the Styx"
+name = "Swimming the Styx"
+classes = ["Warlock"]
+grade = "least"
+equivalent_level = 2
+duration = "24 hours"
+spell_resistance = false
+summary = "1 std, Personal: Gain a swim speed equal to your base land speed (+8 racial Swim bonus, can always take 10) and water breathing."
+page = 125
+
+[[invocations]]
+id = "Witchwood Step"
+name = "Witchwood Step"
+classes = ["Warlock"]
+grade = "lesser"
+equivalent_level = 3
+duration = "24 hours"
+spell_resistance = false
+summary = "1 std, Personal: Move at normal speed through undergrowth, rubble, web, and entangle without hindrance, and walk across liquid surfaces at land speed (as water walk)."
+page = 125

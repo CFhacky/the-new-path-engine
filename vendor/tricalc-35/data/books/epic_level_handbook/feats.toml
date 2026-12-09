@@ -1,0 +1,2011 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Epic Level Handbook — Chapter 1: Epic & Monster Feats (pp. 49–71,
+# with D&D v.3.5 Accessory Update & SRD Epic Psionic Feats)
+#
+# Cross-Book Canonical Deduplication Note (Omitted):
+#   - Armor Skin, Combat Archery, Damage Reduction, Epic Prowess, Epic Toughness,
+#     Epic Weapon Focus, Legendary Rider, Perfect Two-Weapon Fighting -> already
+#     canonically authored in complete_warrior/feats.toml (pp. 151–152).
+#   - Empower Spell-Like Ability, Multiattack, Multiweapon Fighting -> already
+#     canonically authored in mm/rules_and_feats.toml; Improved Multiattack ->
+#     already authored in draconomicon/classes_and_feats.toml.
+#   - Maximize Spell-Like Ability -> already authored in complete_arcane/feats.toml.
+#   - Two-Weapon Rend -> superseded by and authored in players_handbook_2/feats.toml.
+#   - Improved Favored Enemy (Epic) is disambiguated from Complete Warrior's
+#     non-epic Improved Favored Enemy; Trap Sense (Epic) is disambiguated from
+#     the 3.5e core class feature.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: General Epic Feats (117)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Additional Magic Item Space"
+name = "Additional Magic Item Space"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+]
+summary = "Choose one magic item body slot type (headband/helmet, eyewear, cloak/mantle, amulet/periapt, robe/armor, vest/shirt, bracers, gloves/gauntlets, ring, belt, or boots); you can wear one additional magic item of that slot type and gain its normal benefits. Repeatable for different slot types."
+page = 50
+
+[[feats]]
+id = "Augmented Alchemy"
+name = "Augmented Alchemy"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "INT", min = 21 } },
+  { skill_ranks = { specs = [{ name = "Craft (Alchemy)", is_type = false, min_ranks = 24 }], min_count = 1 } },
+]
+summary = "Craft alchemically augmented items and substances with doubled numerical effects/durations by adding +20 to the Craft (Alchemy) DC and multiplying raw material/market price by 5."
+page = 50
+
+[[feats]]
+id = "Automatic Quicken Spell"
+name = "Automatic Quicken Spell"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 30 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Quicken Spell" }], excluded = [], min_count = 1 } },
+  { any = [
+    { spell_type = { specs = [{ spell_type = "Arcane", min_level = 9 }], count = 1 } },
+    { spell_type = { specs = [{ spell_type = "Divine", min_level = 9 }], count = 1 } },
+  ] },
+]
+summary = "Cast all 0th- through 3rd-level spells as quickened spells without using higher-level spell slots (normal 1 quickened spell/round limit applies unless modified by Multispell; spontaneous spells still quicken without extra casting time). Each additional selection extends this benefit by +3 spell levels (to 6th, then 9th)."
+page = 50
+
+[[feats]]
+id = "Automatic Silent Spell"
+name = "Automatic Silent Spell"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 24 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Silent Spell" }], excluded = [], min_count = 1 } },
+  { any = [
+    { spell_type = { specs = [{ spell_type = "Arcane", min_level = 9 }], count = 1 } },
+    { spell_type = { specs = [{ spell_type = "Divine", min_level = 9 }], count = 1 } },
+  ] },
+]
+summary = "Cast all 0th- through 3rd-level spells without verbal components and without using higher-level spell slots (does not apply to Bard spells). Each additional selection extends this benefit by +3 spell levels (to 6th, then 9th)."
+page = 51
+
+[[feats]]
+id = "Automatic Still Spell"
+name = "Automatic Still Spell"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 27 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Still Spell" }], excluded = [], min_count = 1 } },
+  { any = [
+    { spell_type = { specs = [{ spell_type = "Arcane", min_level = 9 }], count = 1 } },
+    { spell_type = { specs = [{ spell_type = "Divine", min_level = 9 }], count = 1 } },
+  ] },
+]
+summary = "Cast all 0th- through 3rd-level spells without somatic components and without using higher-level spell slots. Each additional selection extends this benefit by +3 spell levels (to 6th, then 9th)."
+page = 51
+
+[[feats]]
+id = "Bane of Enemies"
+name = "Bane of Enemies"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Survival", is_type = false, min_ranks = 24 }], min_count = 1 } },
+  { special_ability = { prefixes = ["5th Favored Enemy", "Favored Enemy"], min_count = 1 } },
+]
+summary = "Prerequisite: 5 or more favored enemies. Any weapon you wield against one of your favored enemies is treated as having the Bane property (+2 higher enhancement bonus and +2d6 bonus damage) against that creature type."
+page = 51
+
+[[feats]]
+id = "Blinding Speed"
+name = "Blinding Speed"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "DEX", min = 25 } },
+]
+summary = "Act as if Hasted for 5 rounds per day as a free action (rounds need not be consecutive). Repeatable; each additional selection grants +5 rounds of haste per day."
+page = 51
+
+[[feats]]
+id = "Bonus Domain"
+name = "Bonus Domain"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "WIS", min = 21 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 9 }], count = 1 } },
+]
+summary = "Select one additional domain from your patron deity's domain list, gaining its granted power and adding its spells to your selectable domain spell list. Repeatable for additional domains."
+page = 52
+
+[[feats]]
+id = "Bulwark of Defense"
+name = "Bulwark of Defense"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "CON", min = 25 } },
+  { special_ability = { prefixes = ["Defensive Stance"], min_count = 1 } },
+]
+summary = "Prerequisite: Defensive Stance 3/day. Defensive Stance bonuses increase to +4 Str, +6 Con, +4 resistance on all saves, and +6 dodge bonus to AC."
+page = 52
+
+[[feats]]
+id = "Chaotic Rage"
+name = "Chaotic Rage"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { alignment = { allowed = ["CG", "CN", "CE"] } },
+  { special_ability = { prefixes = ["Rage"], min_count = 1 } },
+]
+summary = "Prerequisite: Rage 5/day, chaotic alignment. Any weapon you wield while raging is treated as chaos-aligned and Anarchic (+2d6 damage against lawful creatures; does not stack with an Anarchic weapon)."
+page = 52
+
+[[feats]]
+id = "Deafening Song"
+name = "Deafening Song"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 24 }], min_count = 1 } },
+  { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+]
+summary = "Expend a Bardic Music use as a full-round action to deafen all enemies within a 30-ft. spread (Fortitude DC 10 + 1/2 class level + Cha mod negates) for as long as you maintain concentration."
+page = 53
+
+[[feats]]
+id = "Death of Enemies"
+name = "Death of Enemies"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Survival", is_type = false, min_ranks = 30 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Bane of Enemies" }], excluded = [], min_count = 1 } },
+]
+summary = "Prerequisite: 5 or more favored enemies. Whenever you score a critical hit against a favored enemy (not immune to critical hits), it must succeed on a Fortitude save (DC 10 + 1/2 Ranger level + Wis mod) or die instantly."
+page = 53
+
+[[feats]]
+id = "Devastating Critical"
+name = "Devastating Critical"
+feat_types = ["Epic"]
+repeatable = true
+choice = { category = "WEAPONPROF", types = ["WeaponFocus"] }
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "STR", min = 25 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cleave" }, { kind = "name", value = "Great Cleave" }, { kind = "name", value = "Improved Critical" }, { kind = "name", value = "Overwhelming Critical" }, { kind = "name", value = "Power Attack" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 6 } },
+]
+summary = "Choose a melee weapon for which you have Overwhelming Critical: whenever you score a critical hit with that weapon against a creature vulnerable to critical hits, the target must make a Fortitude save (DC 10 + 1/2 character level + Str mod) or die instantly. Repeatable for different weapons."
+page = 53
+
+[[feats]]
+id = "Dexterous Fortitude"
+name = "Dexterous Fortitude"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "DEX", min = 25 } },
+  { special_ability = { prefixes = ["Slippery Mind"], min_count = 1 } },
+]
+summary = "Once per round when required to make a Fortitude saving throw, you may make a Reflex saving throw instead to avoid the effect."
+page = 53
+
+[[feats]]
+id = "Dexterous Will"
+name = "Dexterous Will"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "DEX", min = 25 } },
+  { special_ability = { prefixes = ["Slippery Mind"], min_count = 1 } },
+]
+summary = "Once per round when required to make a Will saving throw, you may make a Reflex saving throw instead to avoid the effect."
+page = 53
+
+[[feats]]
+id = "Dire Charge"
+name = "Dire Charge"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Initiative" }], excluded = [], min_count = 1 } },
+]
+summary = "If you charge an opponent during the first round of combat (or surprise round if able to take a full-round charge), you can make a full attack against the charged opponent."
+page = 54
+
+[[feats]]
+id = "Distant Shot"
+name = "Distant Shot"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "DEX", min = 25 } },
+  { skill_ranks = { specs = [{ name = "Spot", is_type = false, min_ranks = 20 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Far Shot" }, { kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 2 } },
+]
+summary = "Throw or fire a ranged weapon at any target within line of sight with no penalty for range."
+page = 54
+
+[[feats]]
+id = "Efficient Item Creation"
+name = "Efficient Item Creation"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 24 }, { name = "Spellcraft", is_type = false, min_ranks = 24 }], min_count = 2 } },
+]
+summary = "Prerequisite: Chosen Item Creation feat. Create magic items using the selected Item Creation feat in 1/10th the normal time (1 day per 10,000 gp of base price, minimum 1 day). Repeatable for different Item Creation feats."
+page = 54
+
+[[feats]]
+id = "Energy Resistance"
+name = "Energy Resistance"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+]
+summary = "Choose one energy type (acid, cold, electricity, fire, or sonic); gain resistance 10 to that energy type (does not stack with spell/item energy resistance, but stacks with itself if selected multiple times for the same energy type)."
+page = 54
+
+[[feats]]
+id = "Epic Dodge"
+name = "Epic Dodge"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "DEX", min = 25 } },
+  { skill_ranks = { specs = [{ name = "Tumble", is_type = false, min_ranks = 30 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+  { special_ability = { prefixes = ["Improved Evasion"], min_count = 1 } },
+  { special_ability = { prefixes = ["Defensive Roll"], min_count = 1 } },
+]
+summary = "Once per round when struck by an attack from the opponent designated for your Dodge feat, you automatically avoid all damage from that attack."
+page = 54
+
+[[feats]]
+id = "Epic Endurance"
+name = "Epic Endurance"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "CON", min = 25 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain a +10 bonus (stacking with Endurance for +14 total) on checks or saves to perform extended physical actions (running, swimming, holding breath, forced marches, starvation, thirst, hot/cold environments)."
+page = 54
+
+[[feats]]
+id = "Epic Fortitude"
+name = "Epic Fortitude"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Fortitude", operation = "add", value = { numerator = 4, denominator = 1 }, source = { source = "epic_level_handbook", reason = "Epic Fortitude" } } }, source = { source = "epic_level_handbook", reason = "Epic Fortitude" } },
+]
+summary = "Gain a +4 bonus on all Fortitude saving throws."
+page = 55
+
+[[feats]]
+id = "Epic Inspiration"
+name = "Epic Inspiration"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "CHA", min = 25 } },
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 30 }], min_count = 1 } },
+  { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+]
+summary = "All competence, dodge, and morale bonuses granted by your Bardic Music abilities increase by +1, and Inspire Greatness grants +1 additional bonus HD. Repeatable; effects stack."
+page = 55
+
+[[feats]]
+id = "Epic Leadership"
+name = "Epic Leadership"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "CHA", min = 25 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Leadership" }], excluded = [], min_count = 1 } },
+]
+summary = "Prerequisite: Leadership score 25+. Attract an epic cohort and greatly expanded followers using the Epic Leadership progression table (Leadership scores 25+)."
+page = 55
+
+[[feats]]
+id = "Epic Reflexes"
+name = "Epic Reflexes"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Reflex", operation = "add", value = { numerator = 4, denominator = 1 }, source = { source = "epic_level_handbook", reason = "Epic Reflexes" } } }, source = { source = "epic_level_handbook", reason = "Epic Reflexes" } },
+]
+summary = "Gain a +4 bonus on all Reflex saving throws."
+page = 55
+
+[[feats]]
+id = "Epic Reputation"
+name = "Epic Reputation"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 4, denominator = 1 }, source = { source = "epic_level_handbook", reason = "Epic Reputation" } } }, source = { source = "epic_level_handbook", reason = "Epic Reputation" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 4, denominator = 1 }, source = { source = "epic_level_handbook", reason = "Epic Reputation" } } }, source = { source = "epic_level_handbook", reason = "Epic Reputation" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Gather Information", operation = "add", value = { numerator = 4, denominator = 1 }, source = { source = "epic_level_handbook", reason = "Epic Reputation" } } }, source = { source = "epic_level_handbook", reason = "Epic Reputation" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 4, denominator = 1 }, source = { source = "epic_level_handbook", reason = "Epic Reputation" } } }, source = { source = "epic_level_handbook", reason = "Epic Reputation" } },
+]
+summary = "Gain a +4 bonus on Bluff, Diplomacy, Gather Information, Intimidate, and Perform checks."
+page = 55
+
+[[feats]]
+id = "Epic Skill Focus"
+name = "Epic Skill Focus"
+feat_types = ["Epic"]
+repeatable = true
+choice = { category = "SKILL", types = ["Charisma", "Constitution", "Dexterity", "Intelligence", "Strength", "Wisdom"] }
+requirements = [
+  { character_level = { min = 21 } },
+]
+summary = "Prerequisite: 20 ranks in the chosen skill. Gain a +10 bonus on all skill checks with that skill (stacks with Skill Focus; repeatable for different skills)."
+page = 55
+
+[[feats]]
+id = "Epic Speed"
+name = "Epic Speed"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "DEX", min = 21 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Run" }], excluded = [], min_count = 1 } },
+]
+summary = "Your land speed increases by +30 feet (does not stack with magical or class enhancement bonuses to speed unless specified)."
+page = 55
+
+[[feats]]
+id = "Epic Spell Focus"
+name = "Epic Spell Focus"
+feat_types = ["Epic"]
+repeatable = true
+choice = { category = "SCHOOLS", types = ["SpellFocus"] }
+requirements = [
+  { character_level = { min = 21 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Greater Spell Focus" }, { kind = "name", value = "Spell Focus" }], excluded = [], min_count = 2 } },
+  { any = [
+    { spell_type = { specs = [{ spell_type = "Arcane", min_level = 9 }], count = 1 } },
+    { spell_type = { specs = [{ spell_type = "Divine", min_level = 9 }], count = 1 } },
+  ] },
+]
+summary = "Add +1 to the DC of all saving throws against spells from one chosen school of magic in which you have Greater Spell Focus (stacks with Spell Focus and Greater Spell Focus for +3 total). Repeatable for different schools."
+page = 55
+
+[[feats]]
+id = "Epic Spell Penetration"
+name = "Epic Spell Penetration"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Greater Spell Penetration" }, { kind = "name", value = "Spell Penetration" }], excluded = [], min_count = 2 } },
+]
+summary = "Gain an additional +2 bonus on caster level checks (1d20 + CL) made to overcome a creature's spell resistance (stacks with Spell Penetration and Greater Spell Penetration for +6 total)."
+page = 55
+
+[[feats]]
+id = "Epic Spellcasting"
+name = "Epic Spellcasting"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 24 }], min_count = 1 } },
+  { any = [
+    { all = [
+      { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 24 }], min_count = 1 } },
+      { spell_type = { specs = [{ spell_type = "Arcane", min_level = 9 }], count = 1 } },
+    ] },
+    { all = [
+      { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 24 }], min_count = 1 } },
+      { spell_type = { specs = [{ spell_type = "Divine", min_level = 9 }], count = 1 } },
+    ] },
+    { all = [
+      { skill_ranks = { specs = [{ name = "Knowledge (Nature)", is_type = false, min_ranks = 24 }], min_count = 1 } },
+      { spell_type = { specs = [{ spell_type = "Divine", min_level = 9 }], count = 1 } },
+    ] },
+  ] },
+]
+summary = "Develop and cast epic spells. Daily epic spell slots equal floor(Knowledge (Arcana) ranks / 10) for arcane casters and floor(Knowledge (Religion or Nature) ranks / 10) for divine casters."
+page = 55
+
+[[feats]]
+id = "Epic Weapon Specialization"
+name = "Epic Weapon Specialization"
+feat_types = ["Epic"]
+repeatable = true
+choice = { category = "WEAPONPROF", types = ["WeaponFocus"] }
+requirements = [
+  { character_level = { min = 21 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Epic Weapon Focus" }, { kind = "name", value = "Weapon Focus" }, { kind = "name", value = "Weapon Specialization" }], excluded = [], min_count = 3 } },
+]
+summary = "Add +4 bonus damage on rolls made with one chosen weapon in which you have Epic Weapon Focus and Weapon Specialization (for ranged weapons, applies within 30 ft.; stacks with Weapon Specialization and Greater Weapon Specialization). Repeatable for different weapons."
+page = 56
+
+[[feats]]
+id = "Epic Will"
+name = "Epic Will"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 4, denominator = 1 }, source = { source = "epic_level_handbook", reason = "Epic Will" } } }, source = { source = "epic_level_handbook", reason = "Epic Will" } },
+]
+summary = "Gain a +4 bonus on all Will saving throws."
+page = 56
+
+[[feats]]
+id = "Exceptional Deflection"
+name = "Exceptional Deflection"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "DEX", min = 21 } },
+  { stat = { stat = "WIS", min = 19 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Deflect Arrows" }, { kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 2 } },
+]
+summary = "Deflect any ranged attack (including boulders and spells requiring a ranged touch attack, such as rays) as if it were an arrow using Deflect Arrows."
+page = 56
+
+[[feats]]
+id = "Extended Life Span"
+name = "Extended Life Span"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+]
+summary = "Add one-half the maximum result of your race's maximum age modifier to your middle age, old, and venerable thresholds (cannot lower your current age category). Repeatable; effects stack."
+page = 56
+
+[[feats]]
+id = "Familiar Spell"
+name = "Familiar Spell"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { any = [
+    { stat = { stat = "INT", min = 25 } },
+    { stat = { stat = "CHA", min = 25 } },
+  ] },
+]
+summary = "Choose one arcane spell you know of 8th level or lower (with no material >1 gp or XP cost); your familiar can cast that spell once per day as a spell-like ability at your caster level. Repeatable."
+page = 56
+
+[[feats]]
+id = "Fast Healing"
+name = "Fast Healing"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "CON", min = 25 } },
+]
+summary = "Gain Fast Healing 3, or increase your existing Fast Healing by +3 (does not restore hit points lost to starvation, thirst, or suffocation). Repeatable; effects stack."
+page = 56
+
+[[feats]]
+id = "Great Charisma"
+name = "Great Charisma"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "epic_level_handbook", reason = "Great Charisma" } } }, source = { source = "epic_level_handbook", reason = "Great Charisma" } },
+]
+summary = "Permanently increase your Charisma score by +1 (repeatable; effects stack)."
+page = 57
+
+[[feats]]
+id = "Great Constitution"
+name = "Great Constitution"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "STAT.CON", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "epic_level_handbook", reason = "Great Constitution" } } }, source = { source = "epic_level_handbook", reason = "Great Constitution" } },
+]
+summary = "Permanently increase your Constitution score by +1 (repeatable; effects stack)."
+page = 57
+
+[[feats]]
+id = "Great Dexterity"
+name = "Great Dexterity"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "STAT.DEX", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "epic_level_handbook", reason = "Great Dexterity" } } }, source = { source = "epic_level_handbook", reason = "Great Dexterity" } },
+]
+summary = "Permanently increase your Dexterity score by +1 (repeatable; effects stack)."
+page = 57
+
+[[feats]]
+id = "Great Intelligence"
+name = "Great Intelligence"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "STAT.INT", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "epic_level_handbook", reason = "Great Intelligence" } } }, source = { source = "epic_level_handbook", reason = "Great Intelligence" } },
+]
+summary = "Permanently increase your Intelligence score by +1 (repeatable; effects stack)."
+page = 57
+
+[[feats]]
+id = "Great Smiting"
+name = "Great Smiting"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "CHA", min = 25 } },
+  { special_ability = { prefixes = ["Smite Evil", "Smite Good", "Smite"], min_count = 1 } },
+]
+summary = "Whenever you make a successful smite attack, add an extra multiple of the appropriate class/cleric level to damage (2x level on first selection, 3x on second, etc.). Repeatable."
+page = 57
+
+[[feats]]
+id = "Great Strength"
+name = "Great Strength"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "epic_level_handbook", reason = "Great Strength" } } }, source = { source = "epic_level_handbook", reason = "Great Strength" } },
+]
+summary = "Permanently increase your Strength score by +1 (repeatable; effects stack)."
+page = 57
+
+[[feats]]
+id = "Great Wisdom"
+name = "Great Wisdom"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "STAT.WIS", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "epic_level_handbook", reason = "Great Wisdom" } } }, source = { source = "epic_level_handbook", reason = "Great Wisdom" } },
+]
+summary = "Permanently increase your Wisdom score by +1 (repeatable; effects stack)."
+page = 57
+
+[[feats]]
+id = "Group Inspiration"
+name = "Group Inspiration"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 30 }], min_count = 1 } },
+  { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+]
+summary = "Double the number of allies you can simultaneously affect with Inspire Competence, Inspire Greatness, or Inspire Heroics. Repeatable (2x -> 3x -> 4x per D&D multiplier stacking)."
+page = 57
+
+[[feats]]
+id = "Hindering Song"
+name = "Hindering Song"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 27 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Deafening Song" }], excluded = [], min_count = 1 } },
+  { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+]
+summary = "Expend a Bardic Music use to force enemy spellcasters within a 30-ft. spread to succeed on a Concentration check (DC = your Perform check result + spell level) or lose any spell they attempt to cast."
+page = 57
+
+[[feats]]
+id = "Holy Strike"
+name = "Holy Strike"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { special_ability = { prefixes = ["Smite Evil"], min_count = 1 } },
+]
+summary = "Any weapon you wield is treated as good-aligned and Holy (+2d6 damage against evil creatures; does not stack with a Holy weapon)."
+page = 57
+
+[[feats]]
+id = "Ignore Material Components"
+name = "Ignore Material Components"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 25 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Eschew Materials" }], excluded = [], min_count = 1 } },
+  { any = [
+    { spell_type = { specs = [{ spell_type = "Arcane", min_level = 9 }], count = 1 } },
+    { spell_type = { specs = [{ spell_type = "Divine", min_level = 9 }], count = 1 } },
+  ] },
+]
+summary = "Cast spells without needing any material components regardless of gp cost (does not eliminate divine focuses, arcane focuses, or XP costs)."
+page = 57
+
+[[feats]]
+id = "Improved Alignment-Based Casting"
+name = "Improved Alignment-Based Casting"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { any = [
+    { domain = { names = ["Chaos"] } },
+    { domain = { names = ["Evil"] } },
+    { domain = { names = ["Good"] } },
+    { domain = { names = ["Law"] } },
+  ] },
+  { any = [
+    { spell_type = { specs = [{ spell_type = "Arcane", min_level = 9 }], count = 1 } },
+    { spell_type = { specs = [{ spell_type = "Divine", min_level = 9 }], count = 1 } },
+  ] },
+]
+summary = "Choose one alignment domain (Chaos, Evil, Good, or Law) you possess; cast spells of that alignment descriptor at +3 caster level (replaces the domain's normal +1 caster level granted power). Repeatable for other owned alignment domains."
+page = 57
+
+[[feats]]
+id = "Improved Arrow of Death"
+name = "Improved Arrow of Death"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "DEX", min = 19 } },
+  { stat = { stat = "WIS", min = 19 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }, { kind = "name", value = "Precise Shot" }], excluded = [], min_count = 2 } },
+  { special_ability = { prefixes = ["Arrow of Death"], min_count = 1 } },
+]
+summary = "Add +2 to the Fortitude save DC of your Arcane Archer Arrows of Death (repeatable; effects stack)."
+page = 58
+
+[[feats]]
+id = "Improved Aura of Courage"
+name = "Improved Aura of Courage"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "CHA", min = 25 } },
+  { special_ability = { prefixes = ["Aura of Courage"], min_count = 1 } },
+]
+summary = "Your Paladin Aura of Courage grants allies a +8 morale bonus on saving throws against fear effects (instead of +4)."
+page = 58
+
+[[feats]]
+id = "Improved Aura of Despair"
+name = "Improved Aura of Despair"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "CHA", min = 25 } },
+  { special_ability = { prefixes = ["Aura of Despair"], min_count = 1 } },
+]
+summary = "Your Blackguard Aura of Despair imposes a -4 morale penalty on enemies' saving throws (instead of -2)."
+page = 58
+
+[[feats]]
+id = "Improved Combat Casting"
+name = "Improved Combat Casting"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 25 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Casting" }], excluded = [], min_count = 1 } },
+]
+summary = "You never provoke attacks of opportunity for casting spells while threatened."
+page = 58
+
+[[feats]]
+id = "Improved Combat Reflexes"
+name = "Improved Combat Reflexes"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "DEX", min = 21 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Reflexes" }], excluded = [], min_count = 1 } },
+]
+summary = "There is no limit to the number of attacks of opportunity you can make in one round (still max 1 AoO per single provoking opportunity)."
+page = 58
+
+[[feats]]
+id = "Improved Darkvision"
+name = "Improved Darkvision"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { vision = { specs = [{ kind = "Darkvision", distance = { min = 1 } }], min_count = 1 } },
+]
+summary = "Double the range of your innate Darkvision (does not affect darkvision granted by spells or magic items; repeatable)."
+page = 58
+
+[[feats]]
+id = "Improved Death Attack"
+name = "Improved Death Attack"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { special_ability = { prefixes = ["Death Attack"], min_count = 1 } },
+]
+summary = "Prerequisite: Sneak Attack +5d6, Death Attack. Add +2 to the Fortitude save DC of your Death Attack (repeatable; effects stack)."
+page = 58
+
+[[feats]]
+id = "Improved Favored Enemy (Epic)"
+name = "Improved Favored Enemy (Epic)"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { special_ability = { prefixes = ["5th Favored Enemy", "Favored Enemy"], min_count = 1 } },
+]
+summary = "Prerequisite: 5 or more favored enemies. Add +1 to your Bluff, Listen, Sense Motive, Spot, and Survival checks and weapon damage rolls against all of your favored enemies (repeatable; effects stack)."
+page = 58
+
+[[feats]]
+id = "Improved Heighten Spell"
+name = "Improved Heighten Spell"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 20 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Heighten Spell" }], excluded = [], min_count = 1 } },
+]
+summary = "Remove the 9th-level cap on Heighten Spell, allowing you to heighten spells into epic spell slots (10th level or higher) gained via Improved Spell Capacity."
+page = 58
+
+[[feats]]
+id = "Improved Ki Strike"
+name = "Improved Ki Strike"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "WIS", min = 21 } },
+  { special_ability = { prefixes = ["Ki Strike (Adamantine)", "Ki Strike"], min_count = 1 } },
+]
+summary = "Prerequisite: Wis 21, Ki Strike (adamantine). Your unarmed strikes are treated as epic weapons for overcoming damage reduction (DR/epic)."
+page = 59
+
+[[feats]]
+id = "Improved Low-Light Vision"
+name = "Improved Low-Light Vision"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { vision = { specs = [{ kind = "Low-Light" }], min_count = 1 } },
+]
+summary = "Double the multiplier of your innate Low-Light Vision (2x -> 4x, 4x -> 6x, etc.; does not affect spell/item low-light vision; repeatable)."
+page = 59
+
+[[feats]]
+id = "Improved Manyshot"
+name = "Improved Manyshot"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "DEX", min = 19 } },
+  { total_bab = { min = 21 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Manyshot" }, { kind = "name", value = "Point Blank Shot" }, { kind = "name", value = "Rapid Shot" }], excluded = [], min_count = 3 } },
+]
+summary = "Remove the 4-arrow cap on Manyshot; the number of arrows you can fire simultaneously with Manyshot is limited only by your base attack bonus (1 arrow + 1 per 5 points of BAB above +1, at -2 per arrow fired)."
+page = 59
+
+[[feats]]
+id = "Improved Metamagic"
+name = "Improved Metamagic"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 30 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 4 } },
+]
+summary = "Reduce the spell slot level increase of every metamagic feat you apply by 1 level, to a minimum of +1 level above the spell's unmodified level (no effect on +0 or +1 metamagic feats alone). Repeatable; effects stack (subject to +1 minimum)."
+page = 59
+
+[[feats]]
+id = "Improved Sneak Attack"
+name = "Improved Sneak Attack"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { any = [
+    { variable = { name = "SneakAttackDice", min = 8 } },
+    { special_ability = { prefixes = ["Sneak Attack +8d6", "Sneak Attack +9d6", "Sneak Attack +10d6"], min_count = 1 } },
+  ] },
+]
+effects = [
+  { phase = "feat", action = { action = "modify_variable", names = ["SneakAttackDice"], expression = "1", source = { source = "epic_level_handbook", reason = "Improved Sneak Attack" } }, source = { source = "epic_level_handbook", reason = "Improved Sneak Attack" } },
+]
+summary = "Add +1d6 to your Sneak Attack damage (repeatable; effects stack)."
+page = 60
+
+[[feats]]
+id = "Improved Spell Capacity"
+name = "Improved Spell Capacity"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { any = [
+    { spell_type = { specs = [{ spell_type = "Arcane", min_level = 4 }], count = 1 } },
+    { spell_type = { specs = [{ spell_type = "Divine", min_level = 4 }], count = 1 } },
+  ] },
+]
+summary = "Prerequisite: Ability to cast spells of the normal maximum spell level in at least one spellcasting class. Gain one daily spell slot of any level up to 1 level higher than the highest-level spell you can already cast (plus bonus slots if your casting ability score is high enough). Repeatable."
+page = 60
+
+[[feats]]
+id = "Improved Spell Resistance"
+name = "Improved Spell Resistance"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { spell_resistance = { min = 1 } },
+]
+summary = "Prerequisite: Innate/permanent spell resistance. Your spell resistance increases by +2 (repeatable; effects stack)."
+page = 60
+
+[[feats]]
+id = "Improved Stunning Fist"
+name = "Improved Stunning Fist"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "DEX", min = 19 } },
+  { stat = { stat = "WIS", min = 19 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }, { kind = "name", value = "Stunning Fist" }], excluded = [], min_count = 2 } },
+]
+summary = "Add +2 to the Fortitude save DC of your Stunning Fist attack (repeatable; effects stack)."
+page = 60
+
+[[feats]]
+id = "Improved Whirlwind Attack"
+name = "Improved Whirlwind Attack"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "INT", min = 13 } },
+  { stat = { stat = "DEX", min = 23 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }, { kind = "name", value = "Dodge" }, { kind = "name", value = "Mobility" }, { kind = "name", value = "Spring Attack" }, { kind = "name", value = "Whirlwind Attack" }], excluded = [], min_count = 5 } },
+]
+summary = "As a full-round action, forfeit regular attacks to make one melee attack at your full base attack bonus against each opponent you threaten, PLUS one extra melee attack per 5 points of BAB (distributed as you choose, max 2 attacks against any single foe, at -5 on the second attack against the same foe)."
+page = 60
+
+[[feats]]
+id = "Incite Rage"
+name = "Incite Rage"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "CHA", min = 25 } },
+  { special_ability = { prefixes = ["Greater Rage"], min_count = 1 } },
+]
+summary = "When you enter a rage, incite willing allies within 60 ft. into a standard Barbarian rage (+4 Str, +4 Con, +2 morale Will, -2 AC) lasting as long as you stay enraged (+1d4 rounds thereafter)."
+page = 61
+
+[[feats]]
+id = "Infinite Deflection"
+name = "Infinite Deflection"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "DEX", min = 25 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Reflexes" }, { kind = "name", value = "Deflect Arrows" }, { kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 3 } },
+]
+summary = "Perform any number of ranged weapon deflections each round using Deflect Arrows."
+page = 61
+
+[[feats]]
+id = "Inspire Excellence"
+name = "Inspire Excellence"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 30 }], min_count = 1 } },
+  { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+]
+summary = "Expend a Bardic Music use to grant up to 1 ally per 5 Bard levels within 30 ft. a +4 competence bonus to one chosen ability score for as long as they hear you perform and 5 rounds thereafter."
+page = 61
+
+[[feats]]
+id = "Instant Reload"
+name = "Instant Reload"
+feat_types = ["Epic"]
+repeatable = true
+choice = { category = "WEAPONPROF", types = ["Crossbow"] }
+requirements = [
+  { character_level = { min = 21 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Quick Draw" }, { kind = "name", value = "Rapid Reload" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 3 } },
+]
+summary = "Reload one chosen type of crossbow (for which you have Weapon Focus and Rapid Reload) as a free action, allowing full iterative attacks with heavy or hand/light crossbows without provoking attacks of opportunity. Repeatable for other crossbows."
+page = 61
+
+[[feats]]
+id = "Keen Strike"
+name = "Keen Strike"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "STR", min = 23 } },
+  { stat = { stat = "WIS", min = 23 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Critical (Unarmed Strike)" }, { kind = "name", value = "Improved Unarmed Strike" }, { kind = "name", value = "Stunning Fist" }], excluded = [], min_count = 3 } },
+  { special_ability = { prefixes = ["Ki Strike"], min_count = 1 } },
+]
+summary = "Your unarmed strike has a base critical threat range of 18–20 (slashing damage at your option; does not stack with other threat-range doublers beyond Improved Critical already factored into 18–20)."
+page = 62
+
+[[feats]]
+id = "Lasting Inspiration"
+name = "Lasting Inspiration"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 25 }], min_count = 1 } },
+  { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+]
+summary = "Effects of your Bardic Music inspiration abilities persist for 10 times as long as normal (50 rounds = 5 minutes) after you stop performing."
+page = 62
+
+[[feats]]
+id = "Legendary Climber"
+name = "Legendary Climber"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "DEX", min = 21 } },
+  { skill_ranks = { specs = [{ name = "Balance", is_type = false, min_ranks = 12 }, { name = "Climb", is_type = false, min_ranks = 24 }], min_count = 2 } },
+]
+summary = "Ignore check penalties for accelerated climbing (-5) and rapid climbing (-20), allowing you to climb at up to full land speed without penalty."
+page = 62
+
+[[feats]]
+id = "Legendary Commander"
+name = "Legendary Commander"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "CHA", min = 25 } },
+  { skill_ranks = { specs = [{ name = "Diplomacy", is_type = false, min_ranks = 30 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Epic Leadership" }, { kind = "name", value = "Leadership" }], excluded = [], min_count = 2 } },
+]
+summary = "Prerequisite: Rule your own kingdom/domain with a stronghold. Multiply the number of followers of each level you attract via Epic Leadership by 10."
+page = 62
+
+[[feats]]
+id = "Legendary Leaper"
+name = "Legendary Leaper"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Jump", is_type = false, min_ranks = 24 }], min_count = 1 } },
+]
+summary = "Always treat jumps as running jumps after moving at least 5 ft. (instead of 20 ft.), and reduce effective falling distance by an extra 20 ft. on intentional jumps."
+page = 62
+
+[[feats]]
+id = "Legendary Tracker"
+name = "Legendary Tracker"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "WIS", min = 25 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Nature)", is_type = false, min_ranks = 30 }, { name = "Survival", is_type = false, min_ranks = 30 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Track" }], excluded = [], min_count = 1 } },
+]
+summary = "Track creatures across water (base Survival DC 50), underwater (base DC 60), or through open air (base DC 80)."
+page = 62
+
+[[feats]]
+id = "Legendary Wrestler"
+name = "Legendary Wrestler"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "STR", min = 21 } },
+  { stat = { stat = "DEX", min = 21 } },
+  { skill_ranks = { specs = [{ name = "Escape Artist", is_type = false, min_ranks = 15 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain a +10 bonus on all grapple checks."
+page = 63
+
+[[feats]]
+id = "Lingering Damage"
+name = "Lingering Damage"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { special_ability = { prefixes = ["Crippling Strike"], min_count = 1 } },
+  { any = [
+    { variable = { name = "SneakAttackDice", min = 8 } },
+    { special_ability = { prefixes = ["Sneak Attack +8d6", "Sneak Attack +9d6", "Sneak Attack +10d6"], min_count = 1 } },
+  ] },
+]
+summary = "Whenever you deal Sneak Attack damage, the target automatically takes additional damage equal to your Sneak Attack bonus dice again at the start of your next turn."
+page = 63
+
+[[feats]]
+id = "Master Staff"
+name = "Master Staff"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 15 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Staff" }], excluded = [], min_count = 1 } },
+]
+summary = "When activating a staff, expend a prepared spell or spell slot of the spell's level (or higher, times the charge cost) instead of expending charges from the staff."
+page = 63
+
+[[feats]]
+id = "Master Wand"
+name = "Master Wand"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 15 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Wand" }], excluded = [], min_count = 1 } },
+]
+summary = "When activating a wand, expend a prepared spell or spell slot of the wand spell's level (or higher) instead of expending a charge from the wand."
+page = 63
+
+[[feats]]
+id = "Mighty Rage"
+name = "Mighty Rage"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "STR", min = 21 } },
+  { stat = { stat = "CON", min = 21 } },
+  { special_ability = { prefixes = ["Greater Rage"], min_count = 1 } },
+]
+summary = "Prerequisite: Rage 5/day, Greater Rage. Your rage bonuses increase to +8 Strength, +8 Constitution, and +4 morale bonus on Will saves (-2 AC unchanged)."
+page = 63
+
+[[feats]]
+id = "Mobile Defense"
+name = "Mobile Defense"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "DEX", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }, { kind = "name", value = "Mobility" }, { kind = "name", value = "Spring Attack" }], excluded = [], min_count = 3 } },
+  { special_ability = { prefixes = ["Defensive Stance"], min_count = 1 } },
+]
+summary = "Prerequisite: Defensive Stance 3/day. Take one 5-foot step each round while in a Dwarven Defender Defensive Stance without ending the stance."
+page = 64
+
+[[feats]]
+id = "Multispell"
+name = "Multispell"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Quicken Spell" }], excluded = [], min_count = 1 } },
+  { any = [
+    { spell_type = { specs = [{ spell_type = "Arcane", min_level = 9 }], count = 1 } },
+    { spell_type = { specs = [{ spell_type = "Divine", min_level = 9 }], count = 1 } },
+  ] },
+]
+summary = "Cast one additional quickened spell in a single round. Repeatable; each additional selection allows +1 additional quickened spell per round."
+page = 64
+
+[[feats]]
+id = "Multiweapon Rend"
+name = "Multiweapon Rend"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "DEX", min = 15 } },
+  { total_bab = { min = 9 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Multiweapon Fighting" }], excluded = [], min_count = 1 } },
+]
+summary = "Prerequisite: 3 or more hands. Whenever you hit an opponent with two or more wielded weapons in the same round, automatically rend for extra damage equal to one smaller weapon's base dice + 1.5x Strength modifier (max once per round per opponent unless hit by additional pairs of weapons)."
+page = 64
+
+[[feats]]
+id = "Music of the Gods"
+name = "Music of the Gods"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "CHA", min = 25 } },
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 30 }], min_count = 1 } },
+  { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+]
+summary = "Your Bardic Music can affect creatures normally immune to mind-affecting effects (such as undead, constructs, oozes, plants, vermin, or Mind Blanked targets), though such targets gain a +10 bonus on Will saves to resist hostile effects."
+page = 64
+
+[[feats]]
+id = "Overwhelming Critical"
+name = "Overwhelming Critical"
+feat_types = ["Epic"]
+repeatable = true
+choice = { category = "WEAPONPROF", types = ["WeaponFocus"] }
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "STR", min = 23 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cleave" }, { kind = "name", value = "Great Cleave" }, { kind = "name", value = "Improved Critical" }, { kind = "name", value = "Power Attack" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 5 } },
+]
+summary = "Choose a melee weapon in which you have Weapon Focus and Improved Critical: deal +1d6 extra damage on a critical hit (+2d6 if crit multiplier is x3, +3d6 if x4; creatures immune to critical hits are unaffected). Repeatable for different weapons."
+page = 64
+
+[[feats]]
+id = "Penetrate Damage Reduction"
+name = "Penetrate Damage Reduction"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+]
+summary = "Choose one special material (adamantine, alchemical silver, or cold iron); all melee weapons (including natural weapons) you wield are treated as crafted from that material strictly for bypassing damage reduction. Repeatable for other materials."
+page = 65
+
+[[feats]]
+id = "Perfect Health"
+name = "Perfect Health"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "CON", min = 25 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Great Fortitude" }], excluded = [], min_count = 1 } },
+]
+summary = "Become immune to all nonmagical diseases and to all poisons whose Fortitude save DC is 25 or lower."
+page = 65
+
+[[feats]]
+id = "Perfect Multiweapon Fighting"
+name = "Perfect Multiweapon Fighting"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "DEX", min = 25 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Greater Multiweapon Fighting" }, { kind = "name", value = "Improved Multiweapon Fighting" }, { kind = "name", value = "Multiweapon Fighting" }], excluded = [], min_count = 3 } },
+]
+summary = "Prerequisite: 3 or more hands. Make as many iterative attacks with each extra off-hand weapon during a full attack as with your primary weapon, using the same iterative base attack bonuses."
+page = 65
+
+[[feats]]
+id = "Permanent Emanation"
+name = "Permanent Emanation"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 25 }], min_count = 1 } },
+]
+summary = "Prerequisite: Ability to cast the designated non-epic emanation spell centered on you. Make one chosen personal-emanation spell (such as Antimagic Field, Aura of Vitality, Detect Magic, or Zone of Truth) permanent; dismiss or reactivate it as a free action (if dispelled, suppressed for 2d4 rounds). Repeatable for different spells."
+page = 65
+
+[[feats]]
+id = "Planar Turning"
+name = "Planar Turning"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "WIS", min = 25 } },
+  { stat = { stat = "CHA", min = 25 } },
+  { special_ability = { prefixes = ["Turn Undead", "Rebuke Undead"], min_count = 1 } },
+]
+summary = "Turn or destroy outsiders of opposing alignment (or rebuke/command outsiders of matching alignment) as if they were undead, imposing a +4 turn resistance equivalent if they have spell resistance."
+page = 65
+
+[[feats]]
+id = "Polyglot"
+name = "Polyglot"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "INT", min = 25 } },
+]
+summary = "Prerequisite: Speak at least 5 languages. Speak all languages (and read/write all nonmagical scripts if literate) as a natural extraordinary ability."
+page = 65
+
+[[feats]]
+id = "Positive Energy Aura"
+name = "Positive Energy Aura"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "CHA", min = 25 } },
+  { known_spell = { names = ["Dispel Evil"] } },
+  { special_ability = { prefixes = ["Turn Undead"], min_count = 1 } },
+]
+summary = "Every undead creature that comes within 15 ft. of you at the start of your turn is automatically affected as if you had turned it (using your effective turning level, without expending daily turn attempts)."
+page = 65
+
+[[feats]]
+id = "Ranged Inspiration"
+name = "Ranged Inspiration"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 25 }], min_count = 1 } },
+  { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+]
+summary = "Double the range of any Bardic Music ability that has a finite range. Repeatable (2x -> 3x -> 4x)."
+page = 66
+
+[[feats]]
+id = "Rapid Inspiration"
+name = "Rapid Inspiration"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 25 }], min_count = 1 } },
+  { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+]
+summary = "Initiate any Bardic Music inspiration ability that normally requires 1 full round as a standard action."
+page = 66
+
+[[feats]]
+id = "Reactive Countersong"
+name = "Reactive Countersong"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 30 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Reflexes" }], excluded = [], min_count = 1 } },
+  { special_ability = { prefixes = ["Bardic Music", "Countersong"], min_count = 1 } },
+]
+summary = "Begin a Countersong out of turn as an immediate reaction against a sonic or language-dependent magical attack (gives up your next standard action)."
+page = 66
+
+[[feats]]
+id = "Reflect Arrows"
+name = "Reflect Arrows"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "DEX", min = 25 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Deflect Arrows" }, { kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 2 } },
+]
+summary = "Whenever you deflect an arrow or other ranged attack with Deflect Arrows, reflect it immediately back at the original attacker using your base ranged attack bonus."
+page = 66
+
+[[feats]]
+id = "Righteous Strike"
+name = "Righteous Strike"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { stat = { stat = "WIS", min = 19 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }, { kind = "name", value = "Stunning Fist" }], excluded = [], min_count = 2 } },
+]
+summary = "Your unarmed strike is treated as law-aligned and Axiomatic (+2d6 bonus damage against chaotic creatures)."
+page = 66
+
+[[feats]]
+id = "Ruinous Rage"
+name = "Ruinous Rage"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "STR", min = 25 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Sunder" }, { kind = "name", value = "Power Attack" }], excluded = [], min_count = 2 } },
+  { special_ability = { prefixes = ["Rage"], min_count = 1 } },
+]
+summary = "Prerequisite: Rage 5/day. While raging, ignore the hardness of any object you strike, and double your Strength bonus on Strength checks made to break objects with sudden force."
+page = 66
+
+[[feats]]
+id = "Self-Concealment"
+name = "Self-Concealment"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "DEX", min = 30 } },
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 30 }, { name = "Tumble", is_type = false, min_ranks = 30 }], min_count = 2 } },
+  { special_ability = { prefixes = ["Improved Evasion"], min_count = 1 } },
+]
+summary = "Attacks against you suffer a 10% miss chance (extraordinary; functions even under True Seeing, lost only when immobilized/helpless). Repeatable up to 5 times (maximum 50% miss chance)."
+page = 66
+
+[[feats]]
+id = "Shattering Strike"
+name = "Shattering Strike"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 25 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Epic Weapon Focus" }, { kind = "name", value = "Weapon Focus (Unarmed Strike)" }], excluded = [], min_count = 2 } },
+  { special_ability = { prefixes = ["Ki Strike"], min_count = 1 } },
+]
+summary = "Prerequisite: Epic Weapon Focus (Unarmed Strike), Ki Strike. Make a Concentration check instead of a Strength check when using an unarmed strike to break an object with sudden force."
+page = 66
+
+[[feats]]
+id = "Sneak Attack of Opportunity"
+name = "Sneak Attack of Opportunity"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { special_ability = { prefixes = ["Opportunist"], min_count = 1 } },
+  { any = [
+    { variable = { name = "SneakAttackDice", min = 8 } },
+    { special_ability = { prefixes = ["Sneak Attack +8d6", "Sneak Attack +9d6", "Sneak Attack +10d6"], min_count = 1 } },
+  ] },
+]
+summary = "Any attack of opportunity you make automatically counts as a Sneak Attack (even if the target retains its Dexterity bonus and is not flanked)."
+page = 67
+
+[[feats]]
+id = "Spectral Strike"
+name = "Spectral Strike"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "WIS", min = 19 } },
+  { special_ability = { prefixes = ["Turn Undead", "Rebuke Undead"], min_count = 1 } },
+]
+summary = "All melee and ranged attacks you make deal full normal damage against incorporeal creatures as if your weapons had the Ghost Touch property (eliminating the 50% incorporeal miss chance)."
+page = 67
+
+[[feats]]
+id = "Spell Knowledge"
+name = "Spell Knowledge"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 9 }], count = 1 } },
+]
+summary = "Prerequisite: Ability to cast spells of the normal maximum level in a spontaneous arcane class (such as Bard or Sorcerer). Learn two additional arcane spells of any levels up to the highest level you can cast. Repeatable."
+page = 67
+
+[[feats]]
+id = "Spell Opportunity"
+name = "Spell Opportunity"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 25 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Casting" }, { kind = "name", value = "Combat Reflexes" }, { kind = "name", value = "Quicken Spell" }], excluded = [], min_count = 3 } },
+]
+summary = "Whenever an opponent provokes an attack of opportunity from you, you may cast (and deliver) a touch spell with a standard/swift casting time in place of a melee attack of opportunity."
+page = 67
+
+[[feats]]
+id = "Spell Stowaway"
+name = "Spell Stowaway"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 24 }], min_count = 1 } },
+  { spellcasting_level = { level = 12, scope = "any" } },
+]
+summary = "Attune to one spell you know (or SLA you possess, such as Time Stop, Heal, or Teleport): whenever another caster within 300 ft. casts that spell, you immediately gain the spell's beneficial effect as well (as if cast on you by that caster). Repeatable for different spells."
+page = 67
+
+[[feats]]
+id = "Spellcasting Harrier"
+name = "Spellcasting Harrier"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Reflexes" }], excluded = [], min_count = 1 } },
+]
+summary = "Any spellcaster you threaten in melee provokes an attack of opportunity from you even when casting defensively, and you gain a +4 bonus on that attack roll."
+page = 67
+
+[[feats]]
+id = "Spontaneous Domain Access"
+name = "Spontaneous Domain Access"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "WIS", min = 25 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 30 }], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 9 }], count = 1 } },
+]
+summary = "Choose one Cleric domain you possess; spontaneously convert any prepared non-domain Cleric spell into the domain spell of the same (or lower) level from that domain, just as a good Cleric converts Cure spells. Repeatable for other domains."
+page = 68
+
+[[feats]]
+id = "Spontaneous Spell"
+name = "Spontaneous Spell"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 25 }], min_count = 1 } },
+  { any = [
+    { spell_type = { specs = [{ spell_type = "Arcane", min_level = 9 }], count = 1 } },
+    { spell_type = { specs = [{ spell_type = "Divine", min_level = 9 }], count = 1 } },
+  ] },
+]
+summary = "Choose one spell you can prepare of up to your maximum normal spell level; spontaneously convert any prepared spell of that level or higher into the chosen spell. Repeatable for different spells."
+page = 68
+
+[[feats]]
+id = "Storm of Throws"
+name = "Storm of Throws"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "DEX", min = 23 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }, { kind = "name", value = "Quick Draw" }, { kind = "name", value = "Rapid Shot" }], excluded = [], min_count = 3 } },
+]
+summary = "As a full-round action, throw one light weapon at your full base attack bonus at each opponent within 30 ft. (must carry enough light thrown weapons)."
+page = 68
+
+[[feats]]
+id = "Superior Initiative"
+name = "Superior Initiative"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Initiative" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "COMBAT.INITIATIVE", operation = "add", value = { numerator = 4, denominator = 1 }, source = { source = "epic_level_handbook", reason = "Superior Initiative (+8 total with Improved Initiative)" } } }, source = { source = "epic_level_handbook", reason = "Superior Initiative" } },
+]
+summary = "Gain a +8 total bonus on initiative checks (+4 above Improved Initiative; does not stack with Improved Initiative)."
+page = 68
+
+[[feats]]
+id = "Swarm of Arrows"
+name = "Swarm of Arrows"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "DEX", min = 23 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }, { kind = "name", value = "Rapid Shot" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 3 } },
+]
+summary = "As a full-round action, fire one arrow (using a bow in which you have Weapon Focus) at your full base attack bonus at each opponent within 30 ft."
+page = 68
+
+[[feats]]
+id = "Tenacious Magic"
+name = "Tenacious Magic"
+feat_types = ["Epic", "General"]
+repeatable = true
+summary = "Choose one spell you know or spell-like ability you possess; whenever it would be ended by a dispel effect, it is instead merely suppressed for 1d4 rounds (still dismissed normally by Mordenkainen's Disjunction or epic dispelling). Repeatable."
+page = 68
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Shadow Weave Magic" }], excluded = [], min_count = 1 } },
+]
+
+[[feats]]
+id = "Terrifying Rage"
+name = "Terrifying Rage"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 25 }], min_count = 1 } },
+  { special_ability = { prefixes = ["Rage"], min_count = 1 } },
+]
+summary = "Prerequisite: Rage 5/day. While raging, enemies viewing you within 30 ft. must succeed on a Will save (DC 10 + 1/2 character level + Cha mod) or become panicked (if HD < your character level) or shaken (if HD up to 2x your character level) for 4d6 rounds."
+page = 68
+
+[[feats]]
+id = "Thundering Rage"
+name = "Thundering Rage"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "STR", min = 25 } },
+  { special_ability = { prefixes = ["Rage"], min_count = 1 } },
+]
+summary = "Prerequisite: Rage 5/day. Any weapon you wield while raging is treated as having the Thundering property (+1d8/+2d8/+3d8 sonic damage on critical hits + Fort DC 14 or permanent deafness; does not stack with a Thundering weapon)."
+page = 69
+
+[[feats]]
+id = "Trap Sense (Epic)"
+name = "Trap Sense (Epic)"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Search", is_type = false, min_ranks = 25 }, { name = "Spot", is_type = false, min_ranks = 25 }], min_count = 2 } },
+]
+summary = "Whenever you pass within 5 ft. of a mechanical or magical trap, receive an automatic Search check to notice it as if actively searching."
+page = 69
+
+[[feats]]
+id = "Uncanny Accuracy"
+name = "Uncanny Accuracy"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "DEX", min = 21 } },
+  { total_bab = { min = 11 } },
+  { skill_ranks = { specs = [{ name = "Spot", is_type = false, min_ranks = 20 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Precise Shot" }, { kind = "name", value = "Point Blank Shot" }, { kind = "name", value = "Precise Shot" }], excluded = [], min_count = 3 } },
+]
+summary = "Your ranged attacks ignore the 50% miss chance granted by total concealment (you must still aim at the correct square)."
+page = 69
+
+[[feats]]
+id = "Unholy Strike"
+name = "Unholy Strike"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { special_ability = { prefixes = ["Smite Good"], min_count = 1 } },
+]
+summary = "Any weapon you wield is treated as evil-aligned and Unholy (+2d6 damage against good creatures; does not stack with an Unholy weapon)."
+page = 69
+
+[[feats]]
+id = "Vorpal Strike"
+name = "Vorpal Strike"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "STR", min = 25 } },
+  { stat = { stat = "WIS", min = 25 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Critical (Unarmed Strike)" }, { kind = "name", value = "Improved Unarmed Strike" }, { kind = "name", value = "Keen Strike" }, { kind = "name", value = "Stunning Fist" }], excluded = [], min_count = 4 } },
+  { special_ability = { prefixes = ["Ki Strike"], min_count = 1 } },
+]
+summary = "Your unarmed strike is treated as a slashing Vorpal weapon (severing the target's head on a confirmed natural 20 attack roll)."
+page = 70
+
+[[feats]]
+id = "Widen Aura of Courage"
+name = "Widen Aura of Courage"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "CHA", min = 25 } },
+  { special_ability = { prefixes = ["Aura of Courage"], min_count = 1 } },
+]
+summary = "Your Paladin Aura of Courage extends to all allies within 100 ft. (instead of 10 ft.)."
+page = 70
+
+[[feats]]
+id = "Widen Aura of Despair"
+name = "Widen Aura of Despair"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "CHA", min = 25 } },
+  { special_ability = { prefixes = ["Aura of Despair"], min_count = 1 } },
+]
+summary = "Your Blackguard Aura of Despair extends to all enemies within 100 ft. (instead of 10 ft.)."
+page = 70
+
+# ------------------------------------------------------------------------------
+# Section 2: Epic Divine Feats (3)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Negative Energy Burst"
+name = "Negative Energy Burst"
+feat_types = ["Epic", "Divine"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "CHA", min = 25 } },
+  { known_spell = { names = ["Inflict Critical Wounds"] } },
+  { special_ability = { prefixes = ["Rebuke Undead"], min_count = 1 } },
+]
+summary = "Expend one rebuke/command undead attempt as a standard action to unleash a 60-ft. burst of negative energy dealing 1d4 negative levels per 5 effective turning levels to living creatures within 60 ft. (Fortitude DC 10 + 1/2 effective turning level + Cha mod halves; 24-hr permanent level loss DC matches)."
+page = 64
+
+[[feats]]
+id = "Undead Mastery"
+name = "Undead Mastery"
+feat_types = ["Epic", "Divine"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "CHA", min = 21 } },
+  { special_ability = { prefixes = ["Rebuke Undead"], min_count = 1 } },
+]
+summary = "Command up to 10 times your effective turning level in Hit Dice of undead via Rebuke/Command Undead (instead of equal to your level)."
+page = 69
+
+[[feats]]
+id = "Zone of Animation"
+name = "Zone of Animation"
+feat_types = ["Epic", "Divine"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "CHA", min = 25 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Undead Mastery" }], excluded = [], min_count = 1 } },
+  { special_ability = { prefixes = ["Rebuke Undead"], min_count = 1 } },
+]
+summary = "Expend a rebuke/command undead attempt to animate corpses within 60 ft. as skeletons or zombies (as Animate Dead, up to a normal rebuke check's total HD, controlled under your Rebuke Undead HD pool)."
+page = 70
+
+# ------------------------------------------------------------------------------
+# Section 3: Epic Item Creation Feats (6)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Craft Epic Magic Arms and Armor"
+name = "Craft Epic Magic Arms and Armor"
+feat_types = ["Epic", "ItemCreation"]
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 28 }, { name = "Spellcraft", is_type = false, min_ranks = 28 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Magic Arms and Armor" }], excluded = [], min_count = 1 } },
+]
+summary = "Craft epic magic weapons, armor, and shields (+6 or higher enhancement bonus, +6 or higher single special ability modifier, or +11 or higher total modified bonus)."
+page = 52
+
+[[feats]]
+id = "Craft Epic Rod"
+name = "Craft Epic Rod"
+feat_types = ["Epic", "ItemCreation"]
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 32 }, { name = "Spellcraft", is_type = false, min_ranks = 32 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Rod" }], excluded = [], min_count = 1 } },
+]
+summary = "Craft epic magic rods whose market price exceeds 200,000 gp or that duplicate epic/10th+ level spell effects."
+page = 52
+
+[[feats]]
+id = "Craft Epic Staff"
+name = "Craft Epic Staff"
+feat_types = ["Epic", "ItemCreation"]
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 35 }, { name = "Spellcraft", is_type = false, min_ranks = 35 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Staff" }], excluded = [], min_count = 1 } },
+]
+summary = "Craft epic magic staffs whose market price exceeds 200,000 gp or that hold spells above 9th level."
+page = 52
+
+[[feats]]
+id = "Craft Epic Wondrous Item"
+name = "Craft Epic Wondrous Item"
+feat_types = ["Epic", "ItemCreation"]
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 26 }, { name = "Spellcraft", is_type = false, min_ranks = 26 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Wondrous Item" }], excluded = [], min_count = 1 } },
+]
+summary = "Craft epic wondrous items exceeding core non-epic bonus limits (+8 or higher ability, +6 or higher resistance/natural armor, +11 or higher armor, >+30 competence skill, SR >32, or >200,000 gp)."
+page = 52
+
+[[feats]]
+id = "Forge Epic Ring"
+name = "Forge Epic Ring"
+feat_types = ["Epic", "ItemCreation"]
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 35 }, { name = "Spellcraft", is_type = false, min_ranks = 35 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Forge Ring" }], excluded = [], min_count = 1 } },
+]
+summary = "Forge epic magic rings exceeding core non-epic limits (+6 or higher deflection AC, energy immunity, Wizardry V–IX, or market price >200,000 gp)."
+page = 57
+
+[[feats]]
+id = "Scribe Epic Scroll"
+name = "Scribe Epic Scroll"
+feat_types = ["Epic", "ItemCreation"]
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 24 }, { name = "Spellcraft", is_type = false, min_ranks = 24 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Scribe Scroll" }], excluded = [], min_count = 1 } },
+]
+summary = "Scribe scrolls of 10th-level+ metamagic/heightened spells or epic spells (an epic spell scroll does not require a Spellcraft check to activate)."
+page = 66
+
+# ------------------------------------------------------------------------------
+# Section 4: Epic Metamagic Feats (2)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Enhance Spell"
+name = "Enhance Spell"
+feat_types = ["Epic", "Metamagic"]
+repeatable = true
+metamagic_cost = { slot_increase = 4, casting_only = false }
+requirements = [
+  { character_level = { min = 21 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Maximize Spell" }], excluded = [], min_count = 1 } },
+]
+summary = "Increase the caster-level-dependent damage dice cap of a spell by +10 dice (for 1 die/level spells) or +5 dice (for 1 die/2 levels spells), using a spell slot 4 levels higher. Repeatable (+4 levels and +10/+5 dice cap per application)."
+page = 54
+
+[[feats]]
+id = "Intensify Spell"
+name = "Intensify Spell"
+feat_types = ["Epic", "Metamagic"]
+metamagic_cost = { slot_increase = 7, casting_only = false }
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 30 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Empower Spell" }, { kind = "name", value = "Maximize Spell" }], excluded = [], min_count = 2 } },
+  { any = [
+    { spell_type = { specs = [{ spell_type = "Arcane", min_level = 9 }], count = 1 } },
+    { spell_type = { specs = [{ spell_type = "Divine", min_level = 9 }], count = 1 } },
+  ] },
+]
+summary = "All variable numeric effects of an intensified spell are maximized and then doubled (e.g., 2 x max roll), using a spell slot 7 levels higher (does not stack with Empower Spell or Maximize Spell)."
+page = 61
+
+# ------------------------------------------------------------------------------
+# Section 5: Epic Psionic Feats (6, ELH + 3.5e Epic Psionics SRD)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Epic Expanded Knowledge"
+name = "Epic Expanded Knowledge"
+feat_types = ["Epic", "Psionic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+]
+summary = "Prerequisite: Ability to manifest powers of the normal maximum power level in at least one psionic class. Learn one additional psionic power of any level up to the highest-level power you can manifest (including powers from another discipline or class list). Repeatable."
+page = 54
+
+[[feats]]
+id = "Epic Psionic Focus"
+name = "Epic Psionic Focus"
+feat_types = ["Epic", "Psionic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 20 }], min_count = 1 } },
+]
+summary = "Prerequisite: Ability to manifest normal maximum-level powers in a psionic class. Expend your psionic focus once to simultaneously power two feats that each require expending psionic focus. Repeatable (+1 simultaneous feat per additional take)."
+page = 55
+
+[[feats]]
+id = "Improved Manifestation"
+name = "Improved Manifestation"
+feat_types = ["Epic", "Psionic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+]
+summary = "Prerequisite: Ability to manifest normal maximum-level powers in at least one psionic class. Gain +19 bonus power points on first selection, and +2 more than the previous grant on each subsequent selection (+21, +23, +25, etc.)."
+page = 59
+
+[[feats]]
+id = "Improved Metapsionics"
+name = "Improved Metapsionics"
+feat_types = ["Epic", "Psionic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Psicraft", is_type = false, min_ranks = 30 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metapsionic" }], excluded = [], min_count = 4 } },
+]
+summary = "Metapsionic feats you apply cost 2 fewer power points than normal, to a minimum metapsionic surcharge of +1 power point. Repeatable; effects stack (subject to +1 PP minimum)."
+page = 59
+
+[[feats]]
+id = "Power Knowledge"
+name = "Power Knowledge"
+feat_types = ["Epic", "Psionic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+]
+summary = "Prerequisite: Ability to manifest normal maximum-level powers in at least one psionic class. Learn two new powers from your class power list of any level up to the highest level you can manifest. Repeatable."
+page = 65
+
+[[feats]]
+id = "Psicrystal Power"
+name = "Psicrystal Power"
+feat_types = ["Epic", "Psionic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psicrystal Affinity" }], excluded = [], min_count = 1 } },
+  { any = [
+    { stat = { stat = "INT", min = 25 } },
+    { stat = { stat = "CHA", min = 25 } },
+  ] },
+]
+summary = "Choose one power you know of 8th level or lower (with no XP cost); your psicrystal can manifest that power once per day as a psi-like ability at your manifester level. Repeatable."
+page = 66
+
+# ------------------------------------------------------------------------------
+# Section 6: Epic Wild Feats (10)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Colossal Wild Shape"
+name = "Colossal Wild Shape"
+feat_types = ["Epic", "Wild"]
+requirements = [
+  { character_level = { min = 21 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Gargantuan Wild Shape" }], excluded = [], min_count = 1 } },
+]
+summary = "Use Wild Shape to assume the form of a Colossal creature of any creature type available to your Wild Shape."
+page = 52
+
+[[feats]]
+id = "Diminutive Wild Shape"
+name = "Diminutive Wild Shape"
+feat_types = ["Epic", "Wild"]
+requirements = [
+  { character_level = { min = 21 } },
+  { special_ability = { prefixes = ["Wild Shape (Tiny)", "Wild Shape"], min_count = 1 } },
+]
+summary = "Prerequisite: Ability to Wild Shape into a Tiny animal. Use Wild Shape to assume the form of a Diminutive animal (or other type unlocked by Wild Shape feats)."
+page = 53
+
+[[feats]]
+id = "Dragon Wild Shape"
+name = "Dragon Wild Shape"
+feat_types = ["Epic", "Wild"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "WIS", min = 30 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Nature)", is_type = false, min_ranks = 30 }], min_count = 1 } },
+  { special_ability = { prefixes = ["Wild Shape"], min_count = 1 } },
+]
+summary = "Prerequisite: Wild Shape 6/day. Use Wild Shape to take the form of any Small, Medium, or Large true chromatic or metallic dragon (within your normal HD limit), gaining all extraordinary and supernatural abilities of that dragon form (excluding spellcasting and SLAs)."
+page = 54
+
+[[feats]]
+id = "Fine Wild Shape"
+name = "Fine Wild Shape"
+feat_types = ["Epic", "Wild"]
+requirements = [
+  { character_level = { min = 21 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Diminutive Wild Shape" }], excluded = [], min_count = 1 } },
+]
+summary = "Use Wild Shape to assume the form of a Fine creature of any creature type available to your Wild Shape."
+page = 56
+
+[[feats]]
+id = "Gargantuan Wild Shape"
+name = "Gargantuan Wild Shape"
+feat_types = ["Epic", "Wild"]
+requirements = [
+  { character_level = { min = 21 } },
+  { special_ability = { prefixes = ["Wild Shape (Huge)", "Wild Shape"], min_count = 1 } },
+]
+summary = "Prerequisite: Ability to Wild Shape into a Huge animal. Use Wild Shape to assume the form of a Gargantuan creature of any creature type available to your Wild Shape."
+page = 57
+
+[[feats]]
+id = "Improved Elemental Wild Shape"
+name = "Improved Elemental Wild Shape"
+feat_types = ["Epic", "Wild"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "WIS", min = 25 } },
+  { special_ability = { prefixes = ["Wild Shape (Elemental)", "Elemental Wild Shape", "Wild Shape"], min_count = 1 } },
+]
+summary = "Prerequisite: Ability to Wild Shape into an elemental. Expand Elemental Wild Shape to assume the form of any elemental creature (within your normal size and Hit Dice limits), gaining all its extraordinary and supernatural abilities."
+page = 58
+
+[[feats]]
+id = "Magical Beast Companion"
+name = "Magical Beast Companion"
+feat_types = ["Epic", "Wild"]
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Nature)", is_type = false, min_ranks = 24 }], min_count = 1 } },
+  { special_ability = { prefixes = ["Wild Shape"], min_count = 1 } },
+]
+summary = "Prerequisite: Wild Shape 6/day, Animal Companion. Select a magical beast (such as blink dog, griffon, owlBEAR, pegasus, unicorn, winter wolf, displacer beast, girallon, manticore, phase spider, dragonne, Gorgon, or roper at appropriate effective Druid level reductions) as your Animal Companion."
+page = 63
+
+[[feats]]
+id = "Magical Beast Wild Shape"
+name = "Magical Beast Wild Shape"
+feat_types = ["Epic", "Wild"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "WIS", min = 25 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Nature)", is_type = false, min_ranks = 27 }], min_count = 1 } },
+  { special_ability = { prefixes = ["Wild Shape"], min_count = 1 } },
+]
+summary = "Prerequisite: Wild Shape 6/day. Use Wild Shape to assume the form of a Magical Beast (within your normal animal size and HD limits), gaining all extraordinary and supernatural abilities of that form."
+page = 63
+
+[[feats]]
+id = "Plant Wild Shape"
+name = "Plant Wild Shape"
+feat_types = ["Epic", "Wild"]
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Nature)", is_type = false, min_ranks = 24 }], min_count = 1 } },
+  { special_ability = { prefixes = ["Wild Shape"], min_count = 1 } },
+]
+summary = "Prerequisite: Wild Shape 4/day. Use Wild Shape to assume the form of any Plant creature within your Wild Shape size and HD limits (useful for epic rangers/shifters or unlocking Diminutive–Colossal plant sizes alongside size Wild Shape feats)."
+page = 65
+
+[[feats]]
+id = "Vermin Wild Shape"
+name = "Vermin Wild Shape"
+feat_types = ["Epic", "Wild"]
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Nature)", is_type = false, min_ranks = 24 }], min_count = 1 } },
+  { special_ability = { prefixes = ["Wild Shape"], min_count = 1 } },
+]
+summary = "Prerequisite: Wild Shape 6/day. Use Wild Shape to assume the form of a Vermin within your normal animal size and HD limits."
+page = 69
+
+# ------------------------------------------------------------------------------
+# Section 7: ELH Nonepic Monster/Multiweapon Feats (3, deduplicated vs MM/Drac/CArc)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Greater Multiweapon Fighting"
+name = "Greater Multiweapon Fighting"
+feat_types = ["General", "Monster"]
+requirements = [
+  { stat = { stat = "DEX", min = 19 } },
+  { total_bab = { min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Multiweapon Fighting" }, { kind = "name", value = "Multiweapon Fighting" }], excluded = [], min_count = 2 } },
+]
+summary = "Prerequisite: 3 or more hands. Gain a third attack with each off-hand weapon during a full attack at a -10 penalty."
+page = 69
+
+[[feats]]
+id = "Improved Flyby Attack"
+name = "Improved Flyby Attack"
+feat_types = ["General", "Monster"]
+requirements = [
+  { movement_at_least = { mode = "Fly", feet = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }, { kind = "name", value = "Flyby Attack" }, { kind = "name", value = "Mobility" }], excluded = [], min_count = 3 } },
+]
+summary = "When you make a melee attack as your standard action during a Flyby Attack, you provoke no attacks of opportunity from moving out of squares threatened by that target."
+page = 70
+
+[[feats]]
+id = "Improved Multiweapon Fighting"
+name = "Improved Multiweapon Fighting"
+feat_types = ["General", "Monster"]
+requirements = [
+  { stat = { stat = "DEX", min = 15 } },
+  { total_bab = { min = 9 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Multiweapon Fighting" }], excluded = [], min_count = 1 } },
+]
+summary = "Prerequisite: 3 or more hands. Gain a second attack with each off-hand weapon during a full attack at a -5 penalty."
+page = 70

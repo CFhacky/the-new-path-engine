@@ -1,0 +1,539 @@
+using System;
+using OpenTemple.Core.GameObjects;
+using OpenTemple.Core.Startup.Discovery;
+using OpenTemple.Core.Systems.D20.Actions;
+using OpenTemple.Core.Systems.D20.Classes;
+using OpenTemple.Core.Systems.Feats;
+using OpenTemple.Core.Systems.RadialMenus;
+using OpenTemple.Core.Ui;
+using OpenTemple.Core.Utils;
+
+namespace OpenTemple.Core.Systems.D20.Conditions;
+
+[AutoRegister]
+public class TemplePlusFeatConditions
+{
+    public static readonly ConditionSpec DisableAoo = ConditionSpec.Create("Disable AoO", 1, UniquenessType.Unique)
+        .Configure(builder => builder
+            .AddQueryHandler(D20DispatcherKey.QUE_AOOPossible, (in DispatcherCallbackArgs evt) =>
+            {
+                var dispIo = evt.GetDispIoD20Query();
+                if (dispIo.return_val != 0 && evt.GetConditionArg1() != 0)
+                {
+                    dispIo.return_val = 0;
+                }
+            })
+            .AddHandler(DispatcherType.RadialMenuEntry, (in DispatcherCallbackArgs evt) =>
+            {
+                var entry = evt.CreateToggleForArg(0);
+                entry.text = GameSystems.D20.Combat.GetCombatMesLine(5105);
+                entry.helpSystemHashkey = "TAG_RADIAL_MENU_DISABLE_AOOS";
+                GameSystems.D20.RadialMenu.AddToStandardNode(evt.objHndCaller, ref entry,
+                    RadialMenuStandardNode.Options);
+            })
+        );
+
+    public static readonly ConditionSpec GreaterTwoWeaponFighting = ConditionSpec.Create("Greater Two Weapon Fighting", 2, UniquenessType.Unique)
+        .Configure(builder => builder
+            .Prevents(IsGreaterTwoWeaponFightingCondition)
+            // same callback as Improved TWF (it just adds an extra attack... logic is inside the action sequence / d20 / GlobalToHit functions
+            .AddHandler(DispatcherType.GetNumAttacksBase, GreaterTwoWeaponFightingGetNumAttacks)
+        );
+
+    private static void GreaterTwoWeaponFightingGetNumAttacks(in DispatcherCallbackArgs evt)
+    {
+        var dispIo = evt.GetDispIoD20ActionTurnBased();
+        var mainWeapon = GameSystems.Item.ItemWornAt(evt.objHndCaller, EquipSlot.WeaponPrimary);
+        var offhand = GameSystems.Item.ItemWornAt(evt.objHndCaller, EquipSlot.WeaponSecondary);
+
+        if (mainWeapon != offhand && mainWeapon != null && mainWeapon.type == ObjectType.weapon && offhand != null)
+        {
+            var weapFlags = mainWeapon.WeaponFlags;
+            if ((weapFlags & WeaponFlag.RANGED_WEAPON) == 0 && offhand.type != ObjectType.armor)
+            {
+                ++dispIo.returnVal;
+            }
+        }
+    }
+
+    public static readonly ConditionSpec GreaterTwoWeaponFightingRanger = ConditionSpec.Create("Greater Two Weapon Fighting Ranger", 2, UniquenessType.Unique)
+        .Configure(builder => builder
+            .Prevents(IsGreaterTwoWeaponFightingCondition)
+            // same callback as Improved TWF (it just adds an extra attack... logic is inside the action sequence / d20 / GlobalToHit functions
+            .AddHandler(DispatcherType.GetNumAttacksBase, (in DispatcherCallbackArgs evt) =>
+            {
+                if (evt.objHndCaller.IsWearingLightArmorOrLess())
+                {
+                    GreaterTwoWeaponFightingGetNumAttacks(in evt);
+                }
+            })
+        );
+
+    private static bool IsGreaterTwoWeaponFightingCondition(ConditionSpec cond) =>
+        cond == GreaterTwoWeaponFighting || cond == GreaterTwoWeaponFightingRanger;
+
+    public static readonly ConditionSpec DivineMight = ConditionSpec.Create("Divine Might", 2, UniquenessType.Unique)
+        .Configure(builder => builder
+            .AddHandler(DispatcherType.ConditionAdd, (in DispatcherCallbackArgs evt) => evt.SetConditionArg1(1))
+            .AddHandler(DispatcherType.RadialMenuEntry, (in DispatcherCallbackArgs evt) =>
+            {
+                if (GameSystems.D20.D20Query(evt.objHndCaller, D20DispatcherKey.QUE_IsFallenPaladin))
+                    return;
+
+                var entry = RadialMenuEntry.CreateAction(5106, D20ActionType.DIVINE_MIGHT, 0, "TAG_DIVINE_MIGHT");
+                GameSystems.D20.RadialMenu.AddToStandardNode(evt.objHndCaller, ref entry, RadialMenuStandardNode.Feats);
+            })
+        );
+
+    // Divine Might Bonus (gets activated when you choose the action from the Radial Menu)
+    public static readonly ConditionSpec DivineMightBonus = ConditionSpec.Create("Divine Might Bonus", 2, UniquenessType.Unique)
+        .Configure(builder => builder
+            .AddHandler(DispatcherType.DealingDamage, (in DispatcherCallbackArgs evt) =>
+            {
+                var dispIo = evt.GetDispIoDamage();
+                var featName = GameSystems.Feat.GetFeatName(FeatId.DIVINE_MIGHT);
+                var damBonus = evt.GetConditionArg1();
+                dispIo.damage.AddDamageBonus(damBonus, 0, 114, featName);
+            })
+            .AddHandler(DispatcherType.BeginRound, RemoveSelf)
+            .AddSignalHandler(D20DispatcherKey.SIG_Killed, RemoveSelf)
+            .AddHandler(DispatcherType.EffectTooltip, (in DispatcherCallbackArgs evt) =>
+            {
+                var dispIo = evt.GetDispIoEffectTooltip();
+                dispIo.bdb.AddEntry(BuffDebuffType.Buff, 81, "Divine Might");
+            })
+        );
+
+    private static void RemoveSelf(in DispatcherCallbackArgs evt)
+    {
+        evt.RemoveThisCondition();
+    }
+
+    public static readonly ConditionSpec RecklessOffense = ConditionSpec.Create("Reckless Offense", 2, UniquenessType.Unique)
+        .Configure(builder => builder
+            .AddHandler(DispatcherType.RadialMenuEntry, (in DispatcherCallbackArgs evt) =>
+            {
+                var entry = evt.CreateToggleForArg(0);
+                entry.text = GameSystems.D20.Combat.GetCombatMesLine(5107);
+                entry.helpSystemHashkey = "TAG_FEAT_RECKLESS_OFFENSE";
+                GameSystems.D20.RadialMenu.AddToStandardNode(evt.objHndCaller, ref entry, RadialMenuStandardNode.Feats);
+            })
+            .AddHandler(DispatcherType.GetAC, (in DispatcherCallbackArgs evt) =>
+            {
+                if (evt.GetConditionArg1() != 0)
+                {
+                    if (evt.GetConditionArg2() != 0)
+                    {
+                        var dispIo = evt.GetDispIoAttackBonus();
+                        dispIo.bonlist.AddBonus(-4, 8, 337);
+                    }
+                }
+            })
+            .AddHandler(DispatcherType.ToHitBonus2, (in DispatcherCallbackArgs evt) =>
+            {
+                if (evt.GetConditionArg1() != 0)
+                {
+                    var dispIo = evt.GetDispIoAttackBonus();
+                    if ((dispIo.attackPacket.flags & D20CAF.RANGED) == 0)
+                    {
+                        dispIo.bonlist.AddBonus(2, 0, 337);
+                    }
+                }
+            })
+            .AddSignalHandler(D20DispatcherKey.SIG_Attack_Made, FeatConditions.TacticalOptionAbusePrevention)
+            .AddHandler(DispatcherType.BeginRound, (in DispatcherCallbackArgs evt) => evt.SetConditionArg2(0))
+            .AddHandler(DispatcherType.ConditionAdd, (in DispatcherCallbackArgs evt) => evt.SetConditionArg1(0))
+        );
+
+    public static readonly ConditionSpec KnockDown = ConditionSpec.Create("Knock-Down", 2);
+
+    public static readonly ConditionSpec GreaterWeaponSpecialization = ConditionSpec.Create("Greater Weapon Specialization", 2, UniquenessType.UniqueArg1)
+        .Configure(builder => builder
+            .AddHandler(DispatcherType.DealingDamage, (in DispatcherCallbackArgs evt) =>
+            {
+                var feat = (FeatId) evt.GetConditionArg1();
+                WeaponType wpnTypeFromCond = (WeaponType) evt.GetConditionArg2();
+                var dispIo = evt.GetDispIoDamage();
+                var weapon = dispIo.attackPacket.GetWeaponUsed();
+                var usedWeaponType = weapon?.GetWeaponType() ?? WeaponType.unarmed_strike_medium_sized_being;
+
+                if (usedWeaponType == wpnTypeFromCond)
+                {
+                    var featName = GameSystems.Feat.GetFeatName(feat);
+                    dispIo.damage.AddDamageBonus(2, 0, 114, featName);
+                }
+            })
+        );
+
+    public static readonly ConditionSpec DeadlyPrecision = ConditionSpec.Create("Deadly Precision", 2);
+
+    public static readonly ConditionSpec PersistentSpell = ConditionSpec.Create("Persistent Spell", 2);
+
+    // Disarm
+    public static readonly ConditionSpec Disarm = ConditionSpec.Create("Disarm", 2, UniquenessType.Unique)
+        .Configure(builder => builder
+            .AddHandler(DispatcherType.RadialMenuEntry, (in DispatcherCallbackArgs evt) =>
+            {
+                var entry = RadialMenuEntry.CreateAction(5109, D20ActionType.DISARM, 0, "TAG_DISARM");
+                GameSystems.D20.RadialMenu.AddToStandardNode(evt.objHndCaller, ref entry,
+                    RadialMenuStandardNode.Offense);
+            })
+            .AddSignalHandler(D20DispatcherKey.SIG_HP_Changed, (in DispatcherCallbackArgs evt) =>
+            {
+                DispIoD20Signal dispIo = evt.GetDispIoD20Signal();
+                int hpChange = dispIo.data1;
+                if (hpChange < 0)
+                {
+                    if (evt.GetConditionArg2() != 0)
+                    {
+                        evt.SetConditionArg1(1);
+                    }
+                }
+            })
+            .AddQueryHandler(D20DispatcherKey.QUE_ActionTriggersAOO, (in DispatcherCallbackArgs evt) =>
+            {
+                DispIoD20Query dispIo = evt.GetDispIoD20Query();
+                var action = (D20Action) dispIo.obj;
+                if (action.d20ActType == D20ActionType.DISARM)
+                {
+                    if (!GameSystems.Feat.HasFeat(evt.objHndCaller, FeatId.IMPROVED_DISARM))
+                    {
+                        dispIo.return_val = 1;
+                    }
+
+                    evt.SetConditionArg2(1);
+                }
+            })
+            .AddQueryHandler(D20DispatcherKey.QUE_Can_Perform_Disarm, (in DispatcherCallbackArgs evt) =>
+            {
+                var dispIo = evt.GetDispIoD20Query();
+                evt.SetConditionArg2(0);
+                if (evt.GetConditionArg1() == 0)
+                {
+                    dispIo.return_val = 1;
+                }
+
+                evt.SetConditionArg1(0);
+            })
+        );
+
+
+    // Disarm
+    public static readonly ConditionSpec Disarmed = ConditionSpec.Create("Disarmed", 8, UniquenessType.Unique)
+        .Configure(builder => builder
+            .AddQueryHandler(D20DispatcherKey.QUE_Disarmed, (in DispatcherCallbackArgs evt) =>
+            {
+                DispIoD20Query dispIo = evt.GetDispIoD20Query();
+                dispIo.return_val = 1;
+
+                throw new NotImplementedException();
+                // Retrieve ObjectID of disarmed weapon from args!
+                // dispIo.obj = weapon;
+            })
+            .AddSignalHandler(D20DispatcherKey.SIG_Combat_End, (in DispatcherCallbackArgs evt) =>
+            {
+                var arg8 = evt.GetConditionArg(7);
+                if (arg8 < 2
+                    && GameSystems.Party.IsInParty(evt.objHndCaller)
+                    && !GameSystems.Critter.IsDeadOrUnconscious(evt.objHndCaller))
+                {
+                    GameUiBridge.ShowTextBubble(evt.objHndCaller, "I was disarmed.");
+                    evt.SetConditionArg(7, arg8 + 1);
+                }
+            })
+            .AddSignalHandler(D20DispatcherKey.SIG_Disarmed_Weapon_Retrieve, (in DispatcherCallbackArgs evt) =>
+            {
+                GameObject weapon;
+                var dispIo = evt.GetDispIoD20Signal();
+                var d20a = (D20Action) dispIo.obj;
+                if (d20a.d20ATarget != null && d20a.d20ATarget.type == ObjectType.weapon)
+                {
+                    weapon = d20a.d20ATarget;
+                }
+                else
+                {
+//                     ObjectId objId;
+//                    memcpy(&objId, evt.subDispNode.condNode.args, sizeof(ObjectId));
+//                    weapon = GameSystems.Obj.GetHandleById(objId);
+                    throw new NotImplementedException("Get the weapon from the obj id stored in the cond args");
+                }
+
+                if (weapon == null
+                    || GameSystems.Item.GetParent(weapon) != null && GameSystems.Combat.IsCombatActive()
+                    || weapon.type != ObjectType.weapon)
+                {
+                    GameSystems.D20.Combat.FloatCombatLine(evt.objHndCaller, 195); //fail!
+                    if (evt.GetConditionArg(6) < 2)
+                        evt.SetConditionArg(6, evt.GetConditionArg(6) + 1);
+                    else
+                        evt.RemoveThisCondition();
+                    return;
+                }
+
+                if (GameSystems.Item.ItemWornAt(evt.objHndCaller, EquipSlot.WeaponPrimary) == null)
+                {
+                    GameSystems.Item.SetParentAdvanced(weapon, evt.objHndCaller, 203, 0);
+                }
+                else
+                {
+                    GameSystems.Item.SetParentAdvanced(weapon, evt.objHndCaller, -1, 0);
+                }
+
+                GameSystems.D20.Combat.FloatCombatLine(evt.objHndCaller, 201);
+                evt.RemoveThisCondition();
+            })
+            .AddHandler(DispatcherType.RadialMenuEntry, (in DispatcherCallbackArgs evt) =>
+            {
+                var entry = RadialMenuEntry.CreateAction(5111, D20ActionType.DISARMED_WEAPON_RETRIEVE, 0, "TAG_DISARM");
+                GameSystems.D20.RadialMenu.AddToStandardNode(evt.objHndCaller, ref entry, RadialMenuStandardNode.Items);
+            })
+            .AddHandler(DispatcherType.ConditionAdd, (in DispatcherCallbackArgs evt) =>
+            {
+                // Instead of storing this obj id, pack/unpack should be used
+                throw new NotImplementedException(
+                    "Take the handle stored in arg0, convert it to an objid and store that in arg0");
+            })
+        );
+
+    public static readonly ConditionSpec PreferOneHandedWield = ConditionSpec.Create("Prefer One Handed Wield", 1, UniquenessType.NotUnique)
+        .Configure(builder => builder
+            .AddQueryHandler(D20DispatcherKey.QUE_Is_Preferring_One_Handed_Wield, (in DispatcherCallbackArgs evt) =>
+            {
+                var dispIo = evt.GetDispIoD20Query();
+                var isCurrentlyOn = evt.GetConditionArg1();
+                dispIo.return_val = isCurrentlyOn;
+            })
+            .AddHandler(DispatcherType.RadialMenuEntry, (in DispatcherCallbackArgs evt) =>
+            {
+                var shield = GameSystems.Item.ItemWornAt(evt.objHndCaller, EquipSlot.Shield);
+                if (shield == null || !GameSystems.Item.IsBuckler(shield))
+                    return;
+
+                var entry = evt.CreateToggleForArg(0);
+                entry.text = GameSystems.D20.Combat.GetCombatMesLine(5124);
+                entry.helpSystemHashkey = "TAG_RADIAL_MENU_PREFER_ONE_HANDED_WIELD";
+                GameSystems.D20.RadialMenu.AddToStandardNode(evt.objHndCaller, ref entry,
+                    RadialMenuStandardNode.Options);
+            })
+        );
+
+    public static readonly ConditionSpec AidAnother = ConditionSpec.Create("Aid Another", 0, UniquenessType.Unique)
+        .Configure(builder => builder
+            .AddHandler(DispatcherType.RadialMenuEntry, (in DispatcherCallbackArgs evt) =>
+            {
+                var radMenuAidAnotherMain = RadialMenuEntry.CreateParent(5112);
+                radMenuAidAnotherMain.helpSystemHashkey = "TAG_AID_ANOTHER";
+
+                int newParent = GameSystems.D20.RadialMenu.AddToStandardNode(evt.objHndCaller,
+                    ref radMenuAidAnotherMain, RadialMenuStandardNode.Tactical);
+
+                var wakeUp =
+                    RadialMenuEntry.CreateAction(5113, D20ActionType.AID_ANOTHER_WAKE_UP, 0, "TAG_AID_ANOTHER");
+                GameSystems.D20.RadialMenu.AddChildNode(evt.objHndCaller, ref wakeUp, newParent);
+            })
+        );
+
+    public static readonly ConditionSpec DiamondSoul = ConditionSpec.Create("Diamond Soul", 3, UniquenessType.Unique)
+        .Configure(builder => builder
+            .AddHandler(DispatcherType.ConditionAdd, InitDiamondSoul)
+            .AddHandler(DispatcherType.SpellResistanceMod, DiamondSoulSpellResistanceMod)
+            .AddQueryHandler(D20DispatcherKey.QUE_Critter_Has_Spell_Resistance,
+                CommonConditionCallbacks.SpellResistanceQuery)
+            .AddHandler(DispatcherType.Tooltip, CommonConditionCallbacks.TooltipSpellResistanceCallback, 5048)
+        );
+
+    [TemplePlusLocation("ClassAbilityCallbacks::FeatDiamondSoulInit")]
+    private static void InitDiamondSoul(in DispatcherCallbackArgs evt)
+    {
+        var monkLvl = evt.objHndCaller.GetStat(Stat.level_monk);
+        evt.SetConditionArg2(10 + monkLvl);
+    }
+
+    [TemplePlusLocation("ClassAbilityCallbacks::FeatDiamondSoulSpellResistanceMod")]
+    private static void DiamondSoulSpellResistanceMod(in DispatcherCallbackArgs evt)
+    {
+        var srMod = evt.GetConditionArg2();
+        var dispIo = evt.GetDispIOBonusListAndSpellEntry();
+        dispIo.bonList.AddBonus(srMod, 36, 203);
+    }
+
+    public static readonly ConditionSpec PerfectSelf = ConditionSpec.Create("Perfect Self", 3, UniquenessType.NotUnique)
+        .Configure(builder => builder
+            .AddHandler(DispatcherType.TakingDamage2, FeatDamageReduction, D20AttackPower.MAGIC)
+        );
+
+    [TemplePlusLocation("ClassAbilityCallbacks::FeatDamageReduction")]
+    private static void FeatDamageReduction(in DispatcherCallbackArgs evt, D20AttackPower bypasserBitmask)
+    {
+        var drAmt = evt.GetConditionArg2();
+        var dispIo = evt.GetDispIoDamage();
+        dispIo.damage.AddPhysicalDR(drAmt, bypasserBitmask,
+            126); // 126 is ~Damage Reduction~[TAG_SPECIAL_ABILITIES_DAMAGE_REDUCTION]
+    }
+
+    public static readonly ConditionSpec EmptyBody = ConditionSpec.Create("Empty Body", 3, UniquenessType.Unique)
+        .Configure(builder => builder
+            .AddHandler(DispatcherType.RadialMenuEntry, EmptyBodyRadialMenu)
+            .AddQueryHandler(D20DispatcherKey.QUE_Empty_Body_Num_Rounds, GetEmptyBodyRoundsRemaining)
+            .AddHandler(DispatcherType.ConditionAdd, InitEmptyBody)
+            .AddHandler(DispatcherType.NewDay, D20DispatcherKey.NEWDAY_REST, InitEmptyBody)
+            .AddHandler(DispatcherType.D20ActionPerform, D20DispatcherKey.D20A_EMPTY_BODY, EmptyBodyReduceRounds)
+        );
+
+    [TemplePlusLocation("ClassAbilityCallbacks::FeatEmptyBody")]
+    private static void EmptyBodyRadialMenu(in DispatcherCallbackArgs evt)
+    {
+        var mainRadEntry = RadialMenuEntry.CreateParent(6020);
+        var parentNode = GameSystems.D20.RadialMenu.AddToStandardNode(evt.objHndCaller, ref mainRadEntry,
+            RadialMenuStandardNode.Class);
+
+        var duration = evt.GetConditionArg3();
+        var setterEntry = evt.CreateSliderForArg(1, 0, duration);
+        setterEntry.text = GameSystems.D20.Combat.GetCombatMesLine(6014);
+        setterEntry.helpSystemHashkey = "TAG_CLASS_FEATURES_MONK_EMPTY_BODY";
+        GameSystems.D20.RadialMenu.AddChildNode(evt.objHndCaller, ref setterEntry, parentNode);
+
+        var activateEntry = RadialMenuEntry.CreateAction(6013, D20ActionType.EMPTY_BODY, 0,
+            "TAG_CLASS_FEATURES_MONK_EMPTY_BODY");
+        GameSystems.D20.RadialMenu.AddChildNode(evt.objHndCaller, ref activateEntry, parentNode);
+    }
+
+    [TemplePlusLocation("ClassAbilityCallbacks::GetNumRoundsRemaining")]
+    private static void GetEmptyBodyRoundsRemaining(in DispatcherCallbackArgs evt)
+    {
+        var dispIo = evt.GetDispIoD20Query();
+
+        if (dispIo.data1 == 1) // getting the number of rounds set by slider
+        {
+            int numRounds = evt.GetConditionArg2();
+            if (numRounds < 0)
+            {
+                numRounds = 1;
+            }
+
+            if (numRounds > evt.GetConditionArg3())
+                numRounds = Math.Max(0, evt.GetConditionArg3());
+
+            dispIo.data2 = numRounds;
+        }
+        else if (dispIo.data1 == 2) // getting the max possible number of rounds
+        {
+            dispIo.data2 = evt.GetConditionArg3();
+        }
+    }
+
+    [TemplePlusLocation("ClassAbilityCallbacks::FeatEmptyBodyInit")]
+    private static void InitEmptyBody(in DispatcherCallbackArgs evt)
+    {
+        // init the remaining number of rounds to the Monk's level
+        var monkLevels = evt.objHndCaller.GetStat(Stat.level_monk);
+        evt.SetConditionArg3(monkLevels);
+    }
+
+    [TemplePlusLocation("ClassAbilityCallbacks::FeatEmptyBodyReduceRounds")]
+    private static void EmptyBodyReduceRounds(in DispatcherCallbackArgs evt)
+    {
+        var dispIo = evt.GetDispIoD20ActionTurnBased();
+        var action = dispIo.action;
+
+        var numRoundsRem = evt.GetConditionArg3();
+        evt.SetConditionArg3(Math.Max(0, numRoundsRem - action.data1));
+    }
+
+    public static readonly ConditionSpec QuiveringPalm = ConditionSpec.Create("Quivering Palm", 3, UniquenessType.Unique)
+        .Configure(builder => builder
+            .AddHandler(DispatcherType.RadialMenuEntry, QuiveringPalmRadial)
+            .AddQueryHandler(D20DispatcherKey.QUE_Quivering_Palm_Can_Perform, QuiveringPalmAvailable)
+            .AddHandler(DispatcherType.ConditionAdd, InitQuiveringPalm)
+            .AddHandler(DispatcherType.NewDay, D20DispatcherKey.NEWDAY_REST, InitQuiveringPalm)
+            .AddHandler(DispatcherType.D20ActionPerform, D20DispatcherKey.D20A_QUIVERING_PALM, PerformQuiveringPalm)
+        );
+
+    [TemplePlusLocation("ClassAbilityCallbacks::FeatQuiveringPalmRadial")]
+    private static void QuiveringPalmRadial(in DispatcherCallbackArgs evt)
+    {
+        var entry = RadialMenuEntry.CreateAction(5116, D20ActionType.QUIVERING_PALM, 0,
+            "TAG_CLASS_FEATURES_MONK_QUIVERING_PALM");
+        GameSystems.D20.RadialMenu.AddToStandardNode(evt.objHndCaller, ref entry, RadialMenuStandardNode.Class);
+    }
+
+    [TemplePlusLocation("ClassAbilityCallbacks::FeatQuiveringPalmAvailable")]
+    private static void QuiveringPalmAvailable(in DispatcherCallbackArgs evt)
+    {
+        var dispIo = evt.GetDispIoD20Query();
+        if (evt.GetConditionArg3() != 0)
+        {
+            dispIo.return_val = 1;
+        }
+    }
+
+    [TemplePlusLocation("ClassAbilityCallbacks::FeatQuiveringPalmInit")]
+    private static void InitQuiveringPalm(in DispatcherCallbackArgs evt)
+    {
+        evt.SetConditionArg3(1);
+    }
+
+    [TemplePlusLocation("ClassAbilityCallbacks::FeatQuiveringPalmPerform")]
+    private static void PerformQuiveringPalm(in DispatcherCallbackArgs evt)
+    {
+        evt.SetConditionArg3(0);
+    }
+
+    public static readonly ConditionSpec ImprovedTrip = ConditionSpec.Create("Improved Trip", 2, UniquenessType.Unique)
+        .Configure(builder => builder
+            .AddHandler(DispatcherType.RadialMenuEntry, ImprovedTripAooRadial)
+            .AddQueryHandler(D20DispatcherKey.QUE_Trip_AOO, ImprovedTripAooQuery)
+            .AddHandler(DispatcherType.AbilityCheckModifier, ImprovedTripBonus)
+        );
+
+    [TemplePlusLocation("GenericCallbacks::TripAooRadial")]
+    private static void ImprovedTripAooRadial(in DispatcherCallbackArgs evt)
+    {
+        // limit this option to characters with Improved Trip, to prevent AoOs during AoOs
+        if (evt.objHndCaller.HasFeat(FeatId.IMPROVED_TRIP))
+        {
+            var toggle = evt.CreateToggleForArg(1);
+            toggle.helpSystemHashkey = "TAG_TRIP_ATTACK_OF_OPPORTUNITY";
+            toggle.text = GameSystems.D20.Combat.GetCombatMesLine(5117);
+            GameSystems.D20.RadialMenu.AddToStandardNode(
+                evt.objHndCaller,
+                ref toggle,
+                RadialMenuStandardNode.Options
+            );
+        }
+    }
+
+    [TemplePlusLocation("GenericCallbacks::TripAooQuery")]
+    private static void ImprovedTripAooQuery(in DispatcherCallbackArgs evt)
+    {
+        var dispIo = evt.GetDispIoD20Query();
+        if (evt.GetConditionArg2() != 0)
+        {
+            dispIo.return_val = 1;
+        }
+    }
+
+    [TemplePlusLocation("GenericCallbacks::ImprovedTripBonus")]
+    private static void ImprovedTripBonus(in DispatcherCallbackArgs evt)
+    {
+        var dispIo = evt.GetDispIoObjBonus();
+        if ((dispIo.flags & SkillCheckFlags.UnderDuress) != 0)
+        {
+            dispIo.bonOut.AddBonusFromFeat(4, 0, 114, FeatId.IMPROVED_TRIP);
+        }
+    }
+
+    [AutoRegister]
+    public static readonly ConditionSpec IronWill = ConditionSpec.Create("Iron Will", 1, UniquenessType.Unique)
+        .Configure(builder => builder
+            .AddHandler(DispatcherType.SaveThrowLevel, D20DispatcherKey.SAVE_WILL, FeatIronWillSave)
+        );
+
+    [TemplePlusLocation("ClassAbilityCallbacks::FeatIronWillSave")]
+    private static void FeatIronWillSave(in DispatcherCallbackArgs evt)
+    {
+        var dispIo = evt.GetDispIoSavingThrow();
+        var featEnum = (FeatId) evt.GetConditionArg1();
+        dispIo.bonlist.AddBonusFromFeat(2, 0, 114, featEnum);
+    }
+}

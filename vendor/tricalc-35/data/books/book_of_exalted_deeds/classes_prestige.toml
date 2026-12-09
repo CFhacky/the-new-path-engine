@@ -1,0 +1,1045 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Book of Exalted Deeds — Chapter 5: Prestige Classes (22, pp. 49–83)
+# Verified against D&D 3.5e RAW and Official 2004-09 Errata.
+# ==============================================================================
+
+[[classes]]
+id = "Anointed Knight"
+name = "Anointed Knight"
+zh_name = "受膏骑士"
+description = "10-level exalted martial champion crafting sacred alchemical oils to permanently anoint herself (4 supernatural blessings) and her Ancestral Relic weapon (3 supernatural powers), alongside 3 bonus combat/exalted feats."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Climb", "Concentration", "Craft (Alchemy)", "Heal", "Jump", "Knowledge (Arcana)", "Knowledge (Religion)", "Knowledge (The Planes)", "Ride", "Spellcraft"]
+page = 49
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Craft (Alchemy)", is_type = false, min_ranks = 3 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ancestral Relic" }, { kind = "name", value = "Sacred Vow" }], excluded = [], min_count = 2 } },
+]
+feat_pools = [
+  { id = "anointed_knight_bonus", name = "Anointed Knight Bonus Feat", levels = [3, 6, 9], allowed_types = ["General", "Fighter", "Exalted"], allowed_feats = ["Blind-Fight", "Cleave", "Combat Expertise", "Combat Reflexes", "Diehard", "Dodge", "Endurance", "Exalted Smite", "Great Cleave", "Holy Subdual", "Improved Bull Rush", "Improved Disarm", "Improved Feint", "Improved Overrun", "Improved Sunder", "Improved Trip", "Mobility", "Power Attack", "Sanctify Martial Strike", "Sanctify Weapon", "Spring Attack", "Subduing Strike", "Whirlwind Attack"] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, all armor, and shields." },
+  { level = 1, name = "Anoint Self (1st)", summary = "Su: Brew 100 gp sacred oil (1 hr + 8-hr ceremony) to permanently gain one Anoint Self power up to (class level + Cha mod): Sacred Shield (+1 sacred AC), Alertness, Unbroken Flesh (DR 3/-), Inspired Strike, Deep Strike (+2d6 1/day), or Divine Clarity (+5 insight save/skill 1/day). Additional anointings at L4, L7, L10." },
+  { level = 2, name = "Anoint Ancestral Weapon (1st)", summary = "Su: Brew 100 gp oil (1 hr + 8-hr ceremony) for your Ancestral Relic weapon to permanently grant one power up to (class level + Cha mod): Unicorn's Blood, Sentience, Celestial Sheen, Unicorn's Horn, Righteous Fury, or Brilliant Blade. Additional anointings at L5 and L8." },
+  { level = 3, name = "Bonus Feat", summary = "Select a bonus feat from the Anointed Knight list (must meet prerequisites)." },
+  { level = 4, name = "Anoint Self (2nd)", summary = "Gain a second permanent Anoint Self supernatural ability." },
+  { level = 5, name = "Anoint Ancestral Weapon (2nd)", summary = "Grant a second permanent supernatural ability to your Ancestral Relic weapon." },
+  { level = 6, name = "Bonus Feat", summary = "Select a second bonus feat from the Anointed Knight list." },
+  { level = 7, name = "Anoint Self (3rd)", summary = "Gain a third permanent Anoint Self supernatural ability." },
+  { level = 8, name = "Anoint Ancestral Weapon (3rd)", summary = "Grant a third permanent supernatural ability to your Ancestral Relic weapon." },
+  { level = 9, name = "Bonus Feat", summary = "Select a third bonus feat from the Anointed Knight list." },
+  { level = 10, name = "Anoint Self (4th)", summary = "Gain a fourth permanent Anoint Self supernatural ability." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Apostle of Peace"
+name = "Apostle of Peace"
+zh_name = "和平使徒"
+description = "10-level ascetic peacemaker gaining accelerated 0th–9th Wis prepared divine spellcasting (with spontaneous Cure conversion), Turn Undead, Pacifying Touch, and Censure Fiends."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = ["Bluff", "Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Escape Artist", "Gather Information", "Handle Animal", "Heal", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Knowledge (The Planes)", "Listen", "Perform (Oratory)", "Perform (String Instruments)", "Profession", "Search", "Sense Motive", "Speak Language", "Spellcraft", "Spot"]
+page = 51
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { base_save = { save = "Will", min = 5 } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 10 }, { name = "Diplomacy", is_type = false, min_ranks = 6 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Sacred Vow" }, { kind = "name", value = "Vow of Nonviolence" }, { kind = "name", value = "Vow of Peace" }, { kind = "name", value = "Vow of Poverty" }], excluded = [], min_count = 4 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no weapon or armor proficiencies; wearing any armor suppresses Apostle spells and supernatural abilities while worn and for 24 hr thereafter (defensive AC magic items do not violate Vow of Poverty per p. 52)." },
+  { level = 1, name = "Spells, Spontaneous Cure Casting & Turn Undead", summary = "Prepares 0th–9th Apostle of Peace divine spells (Wis-based; CL = Apostle level + 1/2 other spellcasting class levels), spontaneously converts prepared spells to Cure spells, and turns undead as a good Cleric (stacks with Cleric/Paladin)." },
+  { level = 2, name = "Pacifying Touch", summary = "Su: Touch calms one angry/hostile target as Calm Emotions (no save, no SR) and attempts a character-level dispel check against spells inciting violent emotions (fear, rage)." },
+  { level = 4, name = "Censure Fiends", summary = "Su: (3 + Cha mod)/day turn check (using character level for max HD and 2d6 + class level + Cha mod censuring damage) stuns evil outsiders for 1d4+1 rounds (or banishes them if character level >= 2x fiend HD)." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [4, 2] },
+  { level = 2, slots = [5, 3, 0] },
+  { level = 3, slots = [5, 3, 1, 0] },
+  { level = 4, slots = [6, 3, 2, 1, 0] },
+  { level = 5, slots = [6, 3, 3, 2, 1, 0] },
+  { level = 6, slots = [6, 3, 3, 3, 2, 1, 0] },
+  { level = 7, slots = [6, 4, 3, 3, 3, 2, 1, 0] },
+  { level = 8, slots = [6, 4, 4, 3, 3, 3, 2, 1, 0] },
+  { level = 9, slots = [6, 5, 4, 4, 4, 4, 3, 2, 1, 0] },
+  { level = 10, slots = [6, 5, 5, 4, 4, 4, 4, 3, 2, 1] },
+]
+[classes.magic]
+prepared_entire_list = true
+turning_from_level = 1
+turning_mode = "turn"
+
+[[classes]]
+id = "Beloved of Valarian"
+name = "Beloved of Valarian"
+zh_name = "瓦拉里安宠儿"
+description = "10-level chaste woodland maiden knight bonded to a Unicorn (upgrading to a Celestial Charger at 6th), wielding full BAB, 1st–4th Wis divine spells, Ethereal Jaunt, Uncanny Dodge, Wood Repulsion, and Mass Baleful Polymorph."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Concentration", "Diplomacy", "Handle Animal", "Heal", "Knowledge (Nature)", "Ride", "Sense Motive", "Survival"]
+page = 53
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { gender = { prefix = "Female" } },
+  { total_bab = { min = 7 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Nature)", is_type = false, min_ranks = 5 }, { name = "Ride", is_type = false, min_ranks = 10 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }, { kind = "name", value = "Sacred Vow" }, { kind = "name", value = "Vow of Chastity" }], excluded = [], min_count = 3 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Beloved of Valarian", min_level = 3 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "SKILL.Listen,Move Silently,Spot,Survival", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "book_of_exalted_deeds", reason = "Forest Dweller" } } }, source = { source = "book_of_exalted_deeds", reason = "Forest Dweller" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Beloved of Valarian", min_level = 7 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "SKILL.Handle Animal,Knowledge (Nature),Survival", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Insight", source = { source = "book_of_exalted_deeds", reason = "Nature's Understanding" } } }, source = { source = "book_of_exalted_deeds", reason = "Nature's Understanding" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, light armor, and light shields." },
+  { level = 1, name = "Call Unicorn, Telepathic Bond, Timelessness & Spells", summary = "Su: Call loyal Unicorn mount, communicate telepathically up to (100 + char level) miles, halt aging while faithful, and prepare 1st–4th Beloved of Valarian divine spells (Wis-based)." },
+  { level = 2, name = "Ethereal Jaunt 1/day", summary = "Sp: Become ethereal as Ethereal Jaunt (CL = character level) 1/day, including your Unicorn while astride it." },
+  { level = 3, name = "Forest Dweller", summary = "Ex: +2 racial bonus on Listen, Move Silently, Spot, and Survival checks." },
+  { level = 4, name = "Uncanny Dodge", summary = "Ex: Retain Dexterity AC bonus when flat-footed (or gain Improved Uncanny Dodge if already possessed); shared with Unicorn while mounted." },
+  { level = 6, name = "Call Celestial Charger & Forest Telepathy", summary = "Su: Unicorn companion transforms into a Celestial Charger; telepathic bond extends to all animals native to its home forest." },
+  { level = 7, name = "Nature's Understanding", summary = "Ex: +2 insight bonus on Handle Animal, Knowledge (Nature), and Survival checks." },
+  { level = 8, name = "Holy Smite 1/day", summary = "Sp: Cast Holy Smite 1/day (CL = class level; may deal nonlethal damage instead of lethal)." },
+  { level = 9, name = "Wood Repulsion", summary = "Su: Attacks made with wholly or partially wooden weapons against you (and your Unicorn while mounted) take a -2 penalty." },
+  { level = 10, name = "Mass Baleful Polymorph 1/day", summary = "Sp: 1/day transform all evil creatures within 30 ft. into harmless Diminutive mammals or Fine vermin as Baleful Polymorph (CL 10th)." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 1, 0] },
+  { level = 4, slots = [0, 1, 1] },
+  { level = 5, slots = [0, 1, 1, 0] },
+  { level = 6, slots = [0, 1, 1, 1] },
+  { level = 7, slots = [0, 2, 1, 1, 0] },
+  { level = 8, slots = [0, 2, 1, 1, 1] },
+  { level = 9, slots = [0, 2, 2, 1, 1] },
+  { level = 10, slots = [0, 2, 2, 2, 1] },
+]
+[classes.magic]
+prepared_entire_list = true
+first_spell_level = 1
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light"], shields = ["light"] },
+]
+
+[[classes]]
+id = "Celestial Mystic"
+name = "Celestial Mystic"
+zh_name = "天界神秘学者"
+description = "10-level contemplative Lawful Good spellcaster advancing 9/10 arcane or divine spellcasting while unlocking the seven Blessings of the Mounting Heavens of Celestia."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Heal", "Knowledge (Arcana)", "Knowledge (Religion)", "Knowledge (The Planes)", "Spellcraft"]
+page = 55
+requirements = [
+  { alignment = { allowed = ["LG"] } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 4 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 6 }, { name = "Knowledge (The Planes)", is_type = false, min_ranks = 4 }, { name = "Spellcraft", is_type = false, min_ranks = 6 }], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Sacred Vow" }, { kind = "name", value = "Servant of the Heavens" }, { kind = "name", value = "Vow of Abstinence" }], excluded = [], min_count = 3 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 4 }, { spell_type = "Divine", min_level = 4 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Blessing of the Silver Heaven", summary = "Su: Gain electricity resistance 10, +2 sacred bonus on saves vs. disease, poison, and petrification, and continuous Magic Circle against Evil (CL = character level)." },
+  { level = 2, name = "Celestial Spells & Spells per Day (+1)", summary = "Counts as a celestial and archon for casting spells with Celestial or Archon components; advances existing spellcasting at levels 2–10." },
+  { level = 3, name = "Blessing of the Golden Heaven", summary = "Su: Immunity to all death spells and magical death effects." },
+  { level = 5, name = "Blessing of the Pearly Heaven", summary = "Ex: Retain Dexterity AC bonus when flat-footed or struck by invisible foes; make Mystical Knowledge checks (1d20 + class level + Int mod; +2 with 5+ Knowledge [History] ranks)." },
+  { level = 7, name = "Blessing of the Crystal Heaven", summary = "Su: Heal self up to 3x class level HP/day; gain immunity to disease and poison and +2 sacred bonus on saves vs. Enchantment." },
+  { level = 8, name = "Blessing of the Platinum Heaven", summary = "Su: Expend a spell slot to fire a Long-range touch bolt of holy power dealing 4d6 + 1d6/spell level damage." },
+  { level = 9, name = "Blessing of the Glittering Heaven", summary = "Ex/Su: Gain SR 20 and DR 10/evil." },
+  { level = 10, name = "Blessing of the Illuminated Heaven", summary = "Ex/Su: Constant 10-ft. positive energy aura grants Fast Healing 2 to all living creatures inside and bars/turns undead under 10 HD." },
+]
+
+[[classes]]
+id = "Champion of Gwynharwyf"
+name = "Champion of Gwynharwyf"
+zh_name = "格温哈维夫勇士"
+description = "10-level Chaotic Good barbarian-paladin of the Court of Stars combining d12 HD, full BAB, Rage progression, Furious Casting of 1st–4th divine spells while raging, Smite Evil, Divine Grace, DR, and charm/compulsion immunity."
+kind = "prestige"
+hit_die = 12
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = ["Climb", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Handle Animal", "Intimidate", "Jump", "Listen", "Ride", "Survival", "Swim"]
+page = 56
+requirements = [
+  { alignment = { allowed = ["CG"] } },
+  { total_bab = { min = 6 } },
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 9 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Knight of Stars" }, { kind = "name", value = "Righteous Wrath" }], excluded = [], min_count = 2 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Detect Evil, Rage, Smite Evil 1/day & Spells", summary = "Detect Evil at will (usable while raging); class levels stack with Barbarian for Rage uses and Greater/Tireless/Mighty Rage; Smite Evil 1/day (+Cha attack, +class level damage; 2/day L5, 3/day L9); 1st–4th Wis divine spells." },
+  { level = 2, name = "Divine Grace & Furious Casting", summary = "Su/Ex: Add positive Charisma bonus to all saving throws; may cast Champion of Gwynharwyf spells while raging." },
+  { level = 3, name = "Damage Reduction 2/- & Resist Enchantment", summary = "Ex: Gain DR 2/- (3/- at L6, 4/- at L8, 5/- at L10) and +2 morale bonus on saves vs. Enchantment." },
+  { level = 4, name = "Fearsome Fury", summary = "Ex: On entering Rage, roll Intimidate; enemies coming within 30 ft. while you rage must pass Will save (DC = Intimidate result) or be shaken for 1d4+1 rounds (or rage duration)." },
+  { level = 5, name = "Energy Resistance 5 & Smite Evil 2/day", summary = "Ex: Gain acid, cold, and electricity resistance 5; Smite Evil 2/day." },
+  { level = 6, name = "Damage Reduction 3/-", summary = "DR rises to 3/-." },
+  { level = 7, name = "Immune to Charm and Compulsion", summary = "Ex: Complete immunity to all charm and compulsion spells and effects." },
+  { level = 8, name = "Damage Reduction 4/-", summary = "DR rises to 4/-." },
+  { level = 9, name = "Smite Evil 3/day", summary = "Smite Evil 3/day." },
+  { level = 10, name = "Damage Reduction 5/- & Energy Resistance 10", summary = "DR reaches 5/- and acid/cold/electricity resistance rises to 10." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 1, 0] },
+  { level = 4, slots = [0, 1, 1] },
+  { level = 5, slots = [0, 1, 1, 0] },
+  { level = 6, slots = [0, 1, 1, 1] },
+  { level = 7, slots = [0, 2, 1, 1, 0] },
+  { level = 8, slots = [0, 2, 1, 1, 1] },
+  { level = 9, slots = [0, 2, 2, 1, 1] },
+  { level = 10, slots = [0, 2, 2, 2, 1] },
+]
+[classes.magic]
+prepared_entire_list = true
+first_spell_level = 1
+
+[[classes]]
+id = "Defender of Sealtiel"
+name = "Defender of Sealtiel"
+zh_name = "希尔提尔卫士"
+description = "10-level Lawful Good d12 bodyguard of the Celestial Hebdomad with Defensive Stance, continuous Magic Circle against Evil, Shield Other, Blood of the Martyr, Protective Aura, and Glory of the Martyr."
+kind = "prestige"
+hit_die = 12
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Listen", "Sense Motive", "Spot"]
+page = 58
+requirements = [
+  { alignment = { allowed = ["LG"] } },
+  { total_bab = { min = 7 } },
+  { skill_ranks = { specs = [{ name = "Listen", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Diehard" }, { kind = "name", value = "Endurance" }, { kind = "name", value = "Servant of the Heavens" }], excluded = [], min_count = 3 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Defensive Stance 1/day & Shield of Faith 3/day", summary = "Ex/Sp: Stationary stance for (3 + new Con mod) rounds grants +2 Str, +4 Con, +2 resistance saves, +4 dodge AC (-2 Str winded afterward; +1/day every odd level up to 5/day at L9); Shield of Faith 3/day (CL = class level)." },
+  { level = 2, name = "Magic Circle against Evil & Shield Other 1/day", summary = "Su/Sp: Surrounded by constant Magic Circle against Evil and cast Shield Other 1/day (CL = class level)." },
+  { level = 3, name = "Defensive Stance 2/day", summary = "Defensive Stance usable 2/day." },
+  { level = 4, name = "Blood of the Martyr 1/day", summary = "Sp: Cast Blood of the Martyr 1/day (CL = class level)." },
+  { level = 5, name = "Defensive Stance 3/day", summary = "Defensive Stance usable 3/day." },
+  { level = 6, name = "Protective Aura 1/day", summary = "Sp: Activate Protective Aura (20-ft. double-strength Magic Circle against Evil + Lesser Globe of Invulnerability) 1/day (CL = class level)." },
+  { level = 7, name = "Defensive Stance 4/day", summary = "Defensive Stance usable 4/day." },
+  { level = 8, name = "Glory of the Martyr 1/day", summary = "Sp: Cast Glory of the Martyr 1/day (CL = class level)." },
+  { level = 9, name = "Defensive Stance 5/day", summary = "Defensive Stance usable 5/day." },
+  { level = 10, name = "Protective Aura 3/day", summary = "Protective Aura usable 3/day." },
+]
+
+[[classes]]
+id = "Emissary of Barachiel"
+name = "Emissary of Barachiel"
+zh_name = "巴拉基尔特使"
+description = "10-level Lawful Good herald wielding the Words of Creation to inspire good allies, stun/convert nongood humanoids, sustain the redeemed, and spontaneously cast 1st–4th Cha-based divine spells."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Decipher Script", "Diplomacy", "Gather Information", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Knowledge (The Planes)", "Listen", "Perform (Oratory)", "Perform (String Instruments)", "Profession", "Sense Motive", "Speak Language", "Spellcraft", "Use Magic Device"]
+page = 59
+requirements = [
+  { alignment = { allowed = ["LG"] } },
+  { skill_ranks = { specs = [{ name = "Diplomacy", is_type = false, min_ranks = 8 }, { name = "Knowledge (The Planes)", is_type = false, min_ranks = 4 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Servant of the Heavens" }, { kind = "name", value = "Words of Creation" }], excluded = [], min_count = 2 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Calling & Divine Spellcasting", summary = "Su: 1/day/level full-round 30-ft. Words of Creation call (3d4 nonlethal to self; Will DC = Diplomacy check) inspires LG (+2 morale), blesses NG/CG (+1 morale), enthralls LN, enthralls/disheartens N/CN, and stuns 1 rd + demoralizes (-2) evil humanoids; spontaneous 1st–4th Cha divine spells." },
+  { level = 3, name = "Conversion", summary = "Su: Spend 1 Calling use (taking 5d4 nonlethal) so non-LG humanoids affected by Calling must pass a second Will save or shift one step toward Good for 7 days (permanent after 7 failed daily saves or Atonement)." },
+  { level = 5, name = "Sustenance", summary = "Sp/Su: Spend 1 Calling use by touch to duplicate Atonement, reverse a magical alignment change, or dispel an evil charm/compulsion (1d20 + character level vs. DC 11 + caster level)." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "spontaneous"
+power = "divine"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 2, 0] },
+  { level = 4, slots = [0, 3, 1] },
+  { level = 5, slots = [0, 3, 2, 0] },
+  { level = 6, slots = [0, 3, 3, 1] },
+  { level = 7, slots = [0, 3, 3, 2, 0] },
+  { level = 8, slots = [0, 3, 3, 3, 1] },
+  { level = 9, slots = [0, 3, 3, 3, 2] },
+  { level = 10, slots = [0, 3, 3, 3, 3] },
+]
+known = [
+  { level = 1, slots = [0, 2] },
+  { level = 2, slots = [0, 3] },
+  { level = 3, slots = [0, 3, 2] },
+  { level = 4, slots = [0, 4, 3] },
+  { level = 5, slots = [0, 4, 3, 2] },
+  { level = 6, slots = [0, 4, 4, 3] },
+  { level = 7, slots = [0, 4, 4, 3, 2] },
+  { level = 8, slots = [0, 4, 4, 4, 3] },
+  { level = 9, slots = [0, 4, 4, 4, 3] },
+  { level = 10, slots = [0, 4, 4, 4, 4] },
+]
+[classes.magic]
+first_spell_level = 1
+
+[[classes]]
+id = "Exalted Arcanist"
+name = "Exalted Arcanist"
+zh_name = "崇善奥术师"
+description = "5-level spontaneous arcane prestige class advancing 4/5 arcane spellcasting, expanding the spell list with celestial/holy magic, removing metamagic casting-time increases on Consecrate/Purify Spell, granting 2 bonus Exalted feats, and unlocking spontaneous Sanctified spells."
+kind = "prestige"
+hit_die = 4
+max_level = 5
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Decipher Script", "Diplomacy", "Knowledge (Arcana)", "Knowledge (Religion)", "Perform (Oratory)", "Perform (String Instruments)", "Profession", "Sense Motive", "Spellcraft", "Use Magic Device", "TYPE.Craft", "TYPE.Perform", "TYPE.Profession"]
+page = 61
+pending = ["Spell Knowledge selections, sanctified/exalted spell list and noncasting class actions are descriptive; no automatic acquisition or combat resolution."]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", min_ranks = 9 }, { name = "Knowledge (Religion)", min_ranks = 4 }], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { base_save = { save = "Will", min = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Consecrate Spell" }, { kind = "name", value = "Purify Spell" }], excluded = [], min_count = 2 } },
+]
+feat_pools = [
+  { id = "exalted_arcanist_bonus", name = "Exalted Arcanist Bonus Exalted Feat", levels = [3, 5], allowed_types = ["Exalted"] },
+  { id = "exalted_arcanist_exalted", name = "Exalted Arcanist bonus feats", levels = [3, 5], allowed_types = ["Exalted"] },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Exalted Spell List", summary = "An exalted arcanist gains access to spells that do not normally appear on arcane spellcasters' spell lists. The exalted arcanist's spell list additions appear below. At 1st level, an exalted arcanist adds the spells of up to 3rd level to her spell list, and each additional exalted arcanist level grants her access to two more spell levels on the spell list. She does not automatically know these spells, but can choose them as spells known.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver." },
+  { level = 1, name = "Spell Knowledge", summary = "At 1st level, an exalted arcanist learns two new arcane spells of any level up to the maximum spell level she can cast. These can be spells from her normal spell list or from the exalted spell list that appears below. She does not gain any extra spell slots at this level.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver." },
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Exalted arcanists gain no proficiency with any weapon or armor.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver." },
+  { level = 2, name = "Faster Consecrate", summary = "At 2nd level, an exalted arcanist can spontaneously cast spells with the Consecrate Spell feat without extending the spells' casting time.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver." },
+  { level = 3, name = "Bonus Exalted Feat", summary = "At 3rd level, and again at 5th level, an exalted arcanist gains a bonus feat. This feat must be chosen from the exalted feats that appear in Chapter 4.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver." },
+  { level = 4, name = "Faster Purify", summary = "At 4th level, an exalted arcanist can spontaneously cast spells with the Purify Spell feat without extending the spells' casting time.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver." },
+  { level = 5, name = "Bonus Exalted Feat", summary = "Second bonus exalted feat; first is at level 3, not level 2.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver." },
+  { level = 5, name = "Sanctified Spells", summary = "A 5th-level exalted arcanist can use sanctified spells as though they were among her spells known.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver." },
+]
+[classes.magic]
+entry_states = [
+  "Good alignment; base Will +5; Consecrate Spell and Purify Spell; spontaneous arcane casting",
+]
+
+[[classes]]
+id = "Fist of Raziel"
+name = "Fist of Raziel"
+zh_name = "拉齐尔之拳"
+description = "10-level Lawful Good knightly crusader advancing 9/10 divine spellcasting alongside escalating Smite Evil tiers (Good-Aligned, Confirming, Holy, Fiendsmite, and Chain Smite), Sanctify Martial Strike, Sunder Evil Item, and permanent Holy Martial Strike."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Heal", "Knowledge (Religion)", "Knowledge (The Planes)", "Profession", "Sense Motive"]
+page = 62
+requirements = [
+  { alignment = { allowed = ["LG"] } },
+  { total_bab = { min = 6 } },
+  { skill_ranks = { specs = [{ name = "Diplomacy", is_type = false, min_ranks = 5 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 5 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }, { kind = "name", value = "Servant of the Heavens" }], excluded = [], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, all armor, and shields (except tower shields)." },
+  { level = 1, name = "Magic Circle against Evil & Smite Evil 1/day (Good-Aligned)", summary = "Su: Constant Magic Circle against Evil (CL = character level); Smite Evil 1/day (+Cha attack, +class level damage, stacks with Paladin; counts as good-aligned for DR)." },
+  { level = 2, name = "Spells per Day (+1 Divine)", summary = "Advances existing divine spellcasting class at levels 2–10." },
+  { level = 3, name = "Smite Evil 2/day (Confirming)", summary = "Su: All critical threats during Smite Evil automatically confirm." },
+  { level = 4, name = "Sanctify Martial Strike", summary = "Gain Sanctify Martial Strike as a bonus feat." },
+  { level = 5, name = "Smite Evil 3/day (Holy)", summary = "Su: Smite Evil attacks deal +2d6 holy damage against evil targets." },
+  { level = 6, name = "Sunder Evil Item", summary = "Su: Deal double damage against evil objects and evil constructs." },
+  { level = 7, name = "Smite Evil 4/day (Fiendsmite)", summary = "Su: Smite Evil holy bonus damage rises to +2d8 against evil outsiders and evil undead." },
+  { level = 9, name = "Smite Evil 5/day (Chain)", summary = "Su: Smite Evil arcs holy bolts to up to 5 secondary evil targets within 30 ft. for 2d6 damage (2d8 vs. evil outsiders/undead; Reflex DC 15 + Cha mod half)." },
+  { level = 10, name = "Holy Martial Strike", summary = "Su: Every weapon you wield functions as a holy weapon (+2d6 damage vs. evil, good-aligned for DR) even when not smiting." },
+]
+[classes.magic]
+entry_spells_any = ["Divine Favor"]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Initiate of Pistis Sophia"
+name = "Initiate of Pistis Sophia"
+zh_name = "皮斯蒂斯·索菲亚秘修者"
+description = "10-level Lawful Good celestial ascetic stacking core Monk unarmed/AC/speed/ki abilities, gaining Fist of the Heavens, unarmed Smite Evil, 3 bonus Sacred Vow feats, Improved Evasion, and Native Outsider transformation."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = ["Balance", "Climb", "Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Escape Artist", "Hide", "Jump", "Knowledge (Religion)", "Knowledge (The Planes)", "Listen", "Move Silently", "Perform (Oratory)", "Perform (String Instruments)", "Profession", "Sense Motive", "Spot", "Swim", "Tumble"]
+page = 64
+requirements = [
+  { alignment = { allowed = ["LG"] } },
+  { base_save = { save = "Fortitude", min = 5 } },
+  { base_save = { save = "Reflex", min = 5 } },
+  { base_save = { save = "Will", min = 5 } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 9 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Sacred Vow" }, { kind = "name", value = "Sanctify Ki Strike" }, { kind = "name", value = "Servant of the Heavens" }], excluded = [], min_count = 3 } },
+]
+feat_pools = [
+  { id = "pistis_sophia_vow", name = "Initiate of Pistis Sophia Bonus Vow Feat", levels = [4, 7, 10], allowed_types = ["Exalted"], allowed_feats = ["Vow of Abstinence", "Vow of Chastity", "Vow of Nonviolence", "Vow of Obedience", "Vow of Poverty", "Vow of Purity"] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no weapon or armor proficiencies; suffers Monk penalties if wearing armor." },
+  { level = 1, name = "Fist of the Heavens & Monk Abilities", summary = "Gain Fist of the Heavens as a bonus feat (ignoring Wis prerequisite); class levels stack with Monk for AC bonus, unarmed damage, flurry penalty, unarmored speed, and Ki Strike." },
+  { level = 2, name = "Detect Evil & Smite Evil 1/day", summary = "Sp/Su: Detect Evil at will; unarmed Smite Evil 1/day (+4 attack, +class level damage; 2/day at L5, 3/day at L8)." },
+  { level = 3, name = "Uncanny Dodge", summary = "Ex: Retain Dexterity AC bonus when flat-footed." },
+  { level = 4, name = "Electricity Resistance 5 & Sacred Vow Bonus Feat", summary = "Ex: Gain electricity resistance 5 and one bonus Vow feat." },
+  { level = 5, name = "Smite Evil 2/day", summary = "Unarmed Smite Evil usable 2/day." },
+  { level = 6, name = "Improved Uncanny Dodge", summary = "Ex: Cannot be flanked except by a Rogue at least 4 levels higher than character level." },
+  { level = 7, name = "Electricity Resistance 10 & Sacred Vow Bonus Feat", summary = "Electricity resistance rises to 10; select a second bonus Vow feat." },
+  { level = 8, name = "Smite Evil 3/day", summary = "Unarmed Smite Evil usable 3/day." },
+  { level = 9, name = "Improved Evasion", summary = "Ex: Take no damage on passed Reflex half saves and half damage on failed saves." },
+  { level = 10, name = "Celestial Transformation & Sacred Vow Bonus Feat", summary = "Become a Native Outsider with DR 10/evil and select a third bonus Vow feat." },
+]
+[classes.magic]
+bonus_feats = [{ level = 1, feat = "Fist of the Heavens" }]
+
+[[classes]]
+id = "Lion of Talisid"
+name = "Lion of Talisid"
+zh_name = "塔利西德之狮"
+description = "10-level Neutral Good guardinal-blessed nature champion advancing full 10/10 divine spellcasting and Animal Companion progression alongside fear immunity, Scent, Wild Shape, Exalted Companion, Lion's Pounce, Haste, and Leonal's Roar."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Handle Animal", "Heal", "Knowledge (Nature)", "Listen", "Ride", "Spellcraft", "Spot", "Survival", "Swim"]
+page = 65
+requirements = [
+  { alignment = { allowed = ["NG"] } },
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Nature)", is_type = false, min_ranks = 9 }, { name = "Survival", is_type = false, min_ranks = 9 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Favored of the Companions" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 2 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Animal Companion, Lion's Courage & Spells per Day (+1 Divine)", summary = "Ex: Class levels stack for Animal Companion; immune to fear and +4 sacred Will vs. other mind-affecting effects; +1 divine spellcasting at every level (1–10)." },
+  { level = 2, name = "Scent", summary = "Ex: Gain the Scent special quality." },
+  { level = 3, name = "Wild Shape (1/day)", summary = "Su: Wild Shape into Small/Medium animals 1/day (2/day L4, 3/day L5, Large L6, 4/day L8, Tiny L9; stacks with Druid Wild Shape at class level - 2)." },
+  { level = 4, name = "Exalted Companion & Wild Shape (2/day)", summary = "Gain Exalted Companion as a bonus feat; Wild Shape 2/day." },
+  { level = 5, name = "Lion's Pounce & Wild Shape (3/day)", summary = "Ex: Make a full attack at the end of a charge; Wild Shape 3/day." },
+  { level = 6, name = "Wild Shape (Large)", summary = "Wild Shape includes Large animals." },
+  { level = 7, name = "Lion's Swiftness", summary = "Su: Act as under Haste for up to 1 round per class level per day (nonconsecutive)." },
+  { level = 8, name = "Wild Shape (4/day)", summary = "Wild Shape usable 4/day." },
+  { level = 9, name = "Wild Shape (Tiny)", summary = "Wild Shape includes Tiny animals." },
+  { level = 10, name = "Leonal's Roar 3/day", summary = "Sp: Issue Leonal's Roar 3/day (Fort/Will DC 20 + Cha mod)." },
+]
+[classes.magic]
+entry_spells_any = ["Summon Nature's Ally II"]
+bonus_feats = [{ level = 4, feat = "Exalted Companion" }]
+
+[[classes]]
+id = "Prophet of Erathaol"
+name = "Prophet of Erathaol"
+zh_name = "厄拉萨奥先知"
+description = "10-level Lawful Good visionary seer advancing 9/10 arcane or divine spellcasting, all good saves, and ecstatic celestial channeling for prophetic knowledge, divinations, and commune."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Heal", "Intimidate", "Knowledge (Arcana)", "Knowledge (Religion)", "Knowledge (The Planes)", "Profession", "Spellcraft"]
+page = 66
+requirements = [
+  { alignment = { allowed = ["LG"] } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 5 }, { name = "Spellcraft", is_type = false, min_ranks = 10 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Sacred Vow" }, { kind = "name", value = "Servant of the Heavens" }, { kind = "name", value = "Vow of Chastity" }], excluded = [], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus (Divination)" }, { kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 4 }, { spell_type = "Divine", min_level = 4 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Ecstasy", summary = "Su: 1/day/class level become helpless for 1 round to channel a celestial voice producing Knowledge/Bardic Knowledge (+char level + 5), Divination, Detect Evil, Enthrall, Good Hope, Atonement, Phylactery of Faithfulness, or Commune (500 XP)." },
+  { level = 2, name = "Spells per Day (+1)", summary = "Advances existing arcane or divine spellcasting class at levels 2–10." },
+]
+
+[[classes]]
+id = "Risen Martyr"
+name = "Risen Martyr"
+zh_name = "复活殉道者"
+description = "10-level d12 Deathless prestige class for exalted martyrs returned in corporeal spiritual flesh to fulfill a final holy purpose before ascending bodily to the Upper Planes."
+kind = "prestige"
+hit_die = 12
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Diplomacy", "Gather Information", "Heal", "Knowledge (Religion)", "Knowledge (The Planes)", "Listen", "Sense Motive", "Spot"]
+page = 68
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { base_save = { save = "Fortitude", min = 2 } },
+  { base_save = { save = "Reflex", min = 2 } },
+  { base_save = { save = "Will", min = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Nimbus of Light" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Exalted" }], excluded = [], min_count = 2 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Risen Martyr", min_level = 1 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "book_of_exalted_deeds", reason = "Risen Martyr Charisma +2 (L1)" } } }, source = { source = "book_of_exalted_deeds", reason = "Risen Martyr Charisma +2 (L1)" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Risen Martyr", min_level = 5 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "book_of_exalted_deeds", reason = "Risen Martyr Charisma +2 (L5)" } } }, source = { source = "book_of_exalted_deeds", reason = "Risen Martyr Charisma +2 (L5)" } },
+]
+features = [
+  { level = 1, name = "Spiritual Body, Charisma +2, Deflection AC & Holy Purpose +1", summary = "Become a corporeal Deathless (no Con score, all HD become d12; must take only Risen Martyr levels; destroyed if willfully committing an evil act); +2 Cha, deflection AC = Cha bonus, and +1 sacred bonus on attacks/damage/checks for your holy purpose (+2 L3, +3 L6, +4 L9)." },
+  { level = 2, name = "Bless 3/day & Magic Circle against Evil", summary = "Sp/Su: Cast Bless 3/day and emanate constant Magic Circle against Evil." },
+  { level = 3, name = "Daylight & Holy Purpose +2", summary = "Sp: Use Daylight at will (free action); Holy Purpose rises to +2." },
+  { level = 4, name = "Acid Immunity & Detect Evil", summary = "Ex/Sp: Immunity to acid; Detect Evil at will." },
+  { level = 5, name = "Charisma +2 & Protective Aura", summary = "Su: Gain +2 Cha (total +4) and constant Protective Aura (replaces Magic Circle against Evil)." },
+  { level = 6, name = "Shield Other 3/day & Holy Purpose +3", summary = "Sp: Cast Shield Other 3/day; Holy Purpose rises to +3." },
+  { level = 7, name = "Celestial Brilliance 1/day & Cold Immunity", summary = "Sp/Ex: Cast Celestial Brilliance 1/day; gain immunity to cold." },
+  { level = 8, name = "Holy Aura", summary = "Su: Constant personal Holy Aura in addition to 10-ft. Protective Aura." },
+  { level = 9, name = "Electricity Immunity & Holy Purpose +4", summary = "Ex: Immunity to electricity; Holy Purpose reaches +4." },
+  { level = 10, name = "Perfection & Final Ascension", summary = "Count as Celestial (plus Archon/Guardinal/Eladrin by alignment) for spells and components; upon earning XP for 11th level, ascend bodily to the Upper Planes." },
+]
+
+[[classes]]
+id = "Sentinel of Bharrai"
+name = "Sentinel of Bharrai"
+zh_name = "巴라이守望者"
+description = "10-level bear-totem spellcaster of Great Bear Bharrai advancing full 10/10 spellcasting alongside Nature-Friendly Spells, Track, four Energy Resistances, at-will Bear/Dire Bear Shape, Quickened Call Lightning/Storm, Ursinal's Touch, and Cavalry of Dire Bears."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Concentration", "Craft (Alchemy)", "Decipher Script", "Gather Information", "Handle Animal", "Heal", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Knowledge (The Planes)", "Profession", "Speak Language", "Spellcraft", "Survival", "Use Magic Device"]
+page = 69
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 }, { name = "Knowledge (Nature)", is_type = false, min_ranks = 8 }, { name = "Spellcraft", is_type = false, min_ranks = 8 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Sacred Vow" }, { kind = "name", value = "Vow of Obedience" }], excluded = [], min_count = 2 } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Nature-Friendly Spells, Track & Spells per Day (+1)", summary = "Su: Convert acid/cold/electricity/fire spell damage to nonlethal against animals and plants; gain Track bonus feat; advance existing spellcasting at every level (1–10)." },
+  { level = 2, name = "Energy Resistance 10 (1st)", summary = "Ex: Gain resistance 10 to one chosen energy type (acid, cold, electricity, or fire; choose another at L4, L6, L8)." },
+  { level = 3, name = "Bear Shape & Quickened Call Lightning 1/day", summary = "Su/Sp: Polymorph into black, brown, or polar bear (HD <= character level, retain speech) at will; cast quickened Call Lightning 1/day (CL = character level)." },
+  { level = 4, name = "Energy Resistance 10 (2nd)", summary = "Gain resistance 10 to a second energy type." },
+  { level = 5, name = "Nature's Veil", summary = "Su: Standard action grants +10 insight bonus on Hide checks within 10 ft. of natural terrain." },
+  { level = 6, name = "Energy Resistance 10 (3rd)", summary = "Gain resistance 10 to a third energy type." },
+  { level = 7, name = "Dire Bear Shape & Ursinal's Touch", summary = "Su: Assume Dire Bear form at will; heal damage by touch up to your full normal HP total per day (as Lay on Hands)." },
+  { level = 8, name = "Energy Resistance 10 (4th)", summary = "Gain resistance 10 to the fourth energy type." },
+  { level = 9, name = "Cavalry of Dire Bears 1/week", summary = "Sp: Call 1d6 max-HP (147 hp) dire bears 1/week until battle ends." },
+  { level = 10, name = "Quickened Call Lightning Storm 1/day", summary = "Sp: Cast quickened Call Lightning Storm 1/day (CL = character level)." },
+]
+[classes.magic]
+bonus_feats = [{ level = 1, feat = "Track" }]
+
+[[classes]]
+id = "Skylord"
+name = "Skylord"
+zh_name = "天领骑士"
+description = "10-level elven aerial cavalier calling a celestial giant eagle, giant owl, or pegasus mount, advancing 5/10 spellcasting, mastering hurricane winds, dealing +2d6 aerial charge damage, and summoning a Tempest."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 2
+class_skills = ["Balance", "Handle Animal", "Heal", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Knowledge (The Planes)", "Listen", "Ride", "Spot", "Survival"]
+page = 71
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { race_matches = { specs = [{ kind = "name", value = "Elf" }, { kind = "name", value = "Half-Elf" }, { kind = "subtype", value = "Elf" }], min_count = 1 } },
+  { total_bab = { min = 7 } },
+  { skill_ranks = { specs = [{ name = "Handle Animal", is_type = false, min_ranks = 10 }, { name = "Ride", is_type = false, min_ranks = 10 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Archery" }, { kind = "name", value = "Ride-By Attack" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Exalted" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "SkylordLVL", expression = "ClassLevel_skylord" }, source = { source = "book_of_exalted_deeds", reason = "Skylord Mount progression level" } },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, all armor, and shields." },
+  { level = 1, name = "Call Flying Mount & Eyes of the Eagle", summary = "Sp/Ex: Call a loyal celestial giant eagle, celestial giant owl, or celestial pegasus mount (scaling at L1/L4/L7/L10); +4 insight bonus on Spot checks while airborne." },
+  { level = 2, name = "Ride the Wind & Spells per Day (+1)", summary = "Ex: Reduce wind ranged attack penalties, ignore windstorm Listen penalties and movement checking (half speed in hurricanes); +1 spellcasting at even levels (2, 4, 6, 8, 10)." },
+  { level = 3, name = "Improved Mounted Combat +2", summary = "Ex: +2 bonus on Mounted Combat Ride checks (+4 at L5, +6 at L7, +8 at L9)." },
+  { level = 4, name = "Deadly Charge", summary = "Ex: Deal +2d6 bonus damage on a mounted flying charge attack." },
+  { level = 5, name = "Improved Mounted Combat +4", summary = "Mounted Combat Ride bonus rises to +4." },
+  { level = 6, name = "Storm Kinship", summary = "Ex: Retain full visibility and suffer no weather penalties on Listen, Search, and Spot in rain and storms." },
+  { level = 7, name = "Improved Mounted Combat +6", summary = "Mounted Combat Ride bonus rises to +6." },
+  { level = 9, name = "Improved Mounted Combat +8", summary = "Mounted Combat Ride bonus reaches +8." },
+  { level = 10, name = "Summon Tempest 1/week", summary = "Sp: Summon an elder air tempest (MM2) 1/week (CL = character level)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Slayer of Domiel"
+name = "Slayer of Domiel"
+zh_name = "多米尔诛邪者"
+description = "10-level Lawful Good sanctified assassin of Mercy-Killer Domiel combining +5d6 Sneak Attack, Death Touch against evil foes, Divine Grace, Improved Evasion, and 1st–4th Wis prepared divine spells."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Balance", "Bluff", "Climb", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Disguise", "Gather Information", "Hide", "Intimidate", "Jump", "Listen", "Move Silently", "Open Lock", "Search", "Sense Motive", "Spot", "Tumble", "Use Magic Device", "Use Rope"]
+page = 73
+requirements = [
+  { alignment = { allowed = ["LG"] } },
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 8 }, { name = "Move Silently", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Sanctify Martial Strike" }, { kind = "name", value = "Servant of the Heavens" }], excluded = [], min_count = 2 } },
+  { any = [
+    { variable = { name = "SneakAttackDice", min = 3 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Rogue", min_level = 5 } }], min_count = 1 } },
+  ] },
+]
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "SneakAttackDice", initial = { numerator = 0, denominator = 1 } }, source = { source = "book_of_exalted_deeds", reason = "Slayer of Domiel Sneak Attack dice" } },
+  { phase = "class", action = { action = "modify_variable", names = ["SneakAttackDice"], expression = "floor((ClassLevel_slayer_20of_20domiel+1)/2)", source = { source = "book_of_exalted_deeds", reason = "Slayer of Domiel Sneak Attack (+1d6 odd levels)" } }, source = { source = "book_of_exalted_deeds", reason = "Slayer of Domiel Sneak Attack" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Death Touch 1/day, Detect Evil, Sneak Attack +1d6 & Spells", summary = "Su/Sp/Ex: Melee touch slays living evil foe if (ClassLevel)d6 >= target's current HP (2/day L4, 3/day L8, 4/day L10); Detect Evil at will; +1d6 Sneak Attack at odd levels (+5d6 at L9); 1st–4th Wis prepared divine spells." },
+  { level = 2, name = "Divine Grace", summary = "Su: Add positive Charisma bonus to all saving throws." },
+  { level = 3, name = "Sneak Attack +2d6", summary = "Sneak Attack rises to +2d6." },
+  { level = 4, name = "Death Touch 2/day", summary = "Death Touch usable 2/day." },
+  { level = 5, name = "Sneak Attack +3d6", summary = "Sneak Attack rises to +3d6." },
+  { level = 6, name = "Improved Evasion", summary = "Ex: Take no damage on passed Reflex half saves and half damage on failed saves." },
+  { level = 7, name = "Sneak Attack +4d6", summary = "Sneak Attack rises to +4d6." },
+  { level = 8, name = "Death Touch 3/day", summary = "Death Touch usable 3/day." },
+  { level = 9, name = "Sneak Attack +5d6", summary = "Sneak Attack reaches +5d6." },
+  { level = 10, name = "Death Touch 4/day", summary = "Death Touch usable 4/day." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 1, 0] },
+  { level = 4, slots = [0, 1, 1] },
+  { level = 5, slots = [0, 1, 1, 0] },
+  { level = 6, slots = [0, 1, 1, 1] },
+  { level = 7, slots = [0, 2, 1, 1, 0] },
+  { level = 8, slots = [0, 2, 1, 1, 1] },
+  { level = 9, slots = [0, 2, 2, 1, 1] },
+  { level = 10, slots = [0, 2, 2, 2, 1] },
+]
+[classes.magic]
+prepared_entire_list = true
+first_spell_level = 1
+
+[[classes]]
+id = "Stalker of Kharash"
+name = "Stalker of Kharash"
+zh_name = "卡拉什潜猎者"
+description = "10-level Neutral Good lupine hunter of Guardinal paragon Kharash with full BAB, 6 skill points/level, 1st–4th Wis Ranger divine spellcasting, Scent of Evil, Favored Enemy (Evil), Hide in Plain Sight, Track Evil, and Smite Evil."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = ["Climb", "Concentration", "Handle Animal", "Heal", "Hide", "Jump", "Knowledge (Geography)", "Knowledge (Nature)", "Listen", "Move Silently", "Ride", "Search", "Spot", "Survival", "Swim", "Use Rope"]
+page = 75
+requirements = [
+  { alignment = { allowed = ["NG"] } },
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 8 }, { name = "Move Silently", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Alertness" }, { kind = "name", value = "Favored of the Companions" }, { kind = "name", value = "Track" }], excluded = [], min_count = 3 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all martial weapons, and no armor or shields." },
+  { level = 1, name = "Scent of Evil & Ranger Divine Spellcasting", summary = "Su: Detect evil auras by scent within 30 ft. (60 ft. upwind, 15 ft. downwind; 2x range for strong evil, 3x for overwhelming evil); prepare 1st–4th divine spells from the Ranger list (stacks with prior Ranger spellcasting)." },
+  { level = 2, name = "Favored Enemy — Evil", summary = "Ex: +1 bonus on Bluff, Listen, Sense Motive, Spot, Survival, and weapon damage rolls against all evil creatures (stacks with Ranger Favored Enemy)." },
+  { level = 4, name = "Hide in Plain Sight", summary = "Ex: Use Hide even while observed whenever within 1/4 cover or 1/4 concealment." },
+  { level = 5, name = "Track Evil", summary = "Su: Track evil creatures by their lingering evil aura (base Survival DC 10 regardless of surface or visibility)." },
+  { level = 6, name = "Smite Evil 1/day", summary = "Su: Smite Evil (+4 attack, +class level damage, stacks with Favored Enemy; 2/day at L8, 3/day at L10)." },
+  { level = 8, name = "Smite Evil 2/day", summary = "Smite Evil usable 2/day." },
+  { level = 10, name = "Smite Evil 3/day", summary = "Smite Evil usable 3/day." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 1, 0] },
+  { level = 4, slots = [0, 1, 1] },
+  { level = 5, slots = [0, 1, 1, 0] },
+  { level = 6, slots = [0, 1, 1, 1] },
+  { level = 7, slots = [0, 2, 1, 1, 0] },
+  { level = 8, slots = [0, 2, 1, 1, 1] },
+  { level = 9, slots = [0, 2, 2, 1, 1] },
+  { level = 10, slots = [0, 2, 2, 2, 1] },
+]
+[classes.magic]
+prepared_entire_list = true
+first_spell_level = 1
+list_access = [
+  { at_level = 1, list = "Ranger", divine_unless_on = [], target_class = "Stalker of Kharash", max_spell_level = 4, power = "divine" },
+]
+proficiencies = [
+  { level = 1, weapon_groups = ["Martial"], weapons = [], armor = [], shields = [] },
+]
+
+[[classes]]
+id = "Swanmay"
+name = "Swanmay"
+zh_name = "天鹅仙女"
+description = "10-level woodland sisterhood ranger-druid with full BAB, 9/10 divine spellcasting, Swan Shifting, scaling Spell Resistance, Wild Empathy, Favored Enemy, fey enchantments, and Fey Transformation."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = ["Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Handle Animal", "Heal", "Hide", "Knowledge (Geography)", "Knowledge (Nature)", "Listen", "Profession", "Ride", "Search", "Spellcraft", "Spot", "Survival", "Swim"]
+page = 76
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { gender = { prefix = "Female" } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Nature)", is_type = false, min_ranks = 8 }, { name = "Speak Language", is_type = false, min_ranks = 1 }, { name = "Survival", is_type = false, min_ranks = 8 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Sacred Vow" }, { kind = "name", value = "Vow of Purity" }], excluded = [], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Shifting (1/day), Spell Resistance & Wild Empathy", summary = "Su/Ex: Shift into swan form (as Wild Shape; 2/day L2, 3/day L3, 4/day L6, 5/day L10); gain SR (12 + Swanmay level); stack class level with Druid/Ranger for Wild Empathy (+2 at L4, +4 at L8, +6 at L10)." },
+  { level = 2, name = "Favored Enemy, Shifting (2/day) & Spells per Day (+1 Divine)", summary = "Gain order's Favored Enemy (stacks with Ranger) and +1 Druid/Ranger divine spellcasting at levels 2–10." },
+  { level = 3, name = "Low-Light Vision & Shifting (3/day)", summary = "Ex: Gain low-light vision; Shifting 3/day." },
+  { level = 4, name = "Charm Person 3/day & Wild Empathy +2", summary = "Sp: Cast Charm Person 3/day (CL = class level, DC 13 + Cha mod)." },
+  { level = 5, name = "Speak with Animals", summary = "Sp: Use Speak with Animals at will (CL = class level)." },
+  { level = 6, name = "Speak with Plants & Shifting (4/day)", summary = "Sp: Use Speak with Plants at will (CL = class level); Shifting 4/day." },
+  { level = 7, name = "Charm Monster 2/day", summary = "Sp: Cast Charm Monster 2/day (CL = class level, DC 15 + Cha mod)." },
+  { level = 8, name = "Wild Empathy +4", summary = "Wild Empathy bonus rises to +4." },
+  { level = 10, name = "Fey Transformation, Shifting (5/day) & Wild Empathy +6", summary = "Type becomes Fey with DR 10/cold iron in both humanoid and swan forms." },
+]
+[classes.magic]
+entry_spells_any = ["Speak with Animals"]
+
+[[classes]]
+id = "Sword of Righteousness"
+name = "Sword of Righteousness"
+zh_name = "正义之剑"
+description = "3-level martial exalted prestige class granting full BAB, good Fortitude and Will saves, free Paladin/Monk multiclassing, and a bonus Exalted feat at every level."
+kind = "prestige"
+hit_die = 8
+max_level = 3
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Climb", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Handle Animal", "Intimidate", "Jump", "Knowledge (Nature)", "Knowledge (Religion)", "Profession", "Ride", "Sense Motive", "Swim"]
+page = 77
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Exalted" }], excluded = [], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Favored of the Companions" }, { kind = "name", value = "Knight of Stars" }, { kind = "name", value = "Servant of the Heavens" }], excluded = [], min_count = 1 } },
+]
+feat_pools = [
+  { id = "sword_of_righteousness_exalted", name = "Sword of Righteousness Bonus Exalted Feat", levels = [1, 2, 3], allowed_types = ["Exalted"] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency & Multiclass Note", summary = "Gains no additional proficiencies; Paladins and Lawful Good Monks may multiclass into Sword of Righteousness and return to their base class freely." },
+  { level = 1, name = "Bonus Exalted Feat (1st)", summary = "Select a bonus Exalted feat (must meet prerequisites)." },
+  { level = 2, name = "Bonus Exalted Feat (2nd)", summary = "Select a second bonus Exalted feat." },
+  { level = 3, name = "Bonus Exalted Feat (3rd)", summary = "Select a third bonus Exalted feat." },
+]
+
+[[classes]]
+id = "Troubadour of Stars"
+name = "Troubadour of Stars"
+zh_name = "星辰吟游者"
+description = "10-level Chaotic Good eladrin-blessed arcane minstrel stacking Bardic Music, advancing 5/10 spontaneous arcane spellcasting, singing Holy Cacophony, Song of Hope, and Celestial Symphony, casting Sanctified spells spontaneously, and ascending to Native Outsider."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 6
+class_skills = ["Balance", "Bluff", "Climb", "Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Decipher Script", "Diplomacy", "Disguise", "Escape Artist", "Gather Information", "Hide", "Jump", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Knowledge (The Planes)", "Listen", "Move Silently", "Perform (Oratory)", "Perform (String Instruments)", "Profession", "Sense Motive", "Sleight of Hand", "Speak Language", "Spellcraft", "Swim", "Tumble", "Use Magic Device"]
+page = 78
+requirements = [
+  { alignment = { allowed = ["CG"] } },
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 6 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Knight of Stars" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 4 }], count = 1 } },
+  { casting_type_is = { prepared = false } },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Bardic Music & Detect Evil", summary = "Class levels stack with Bard for Bardic Music uses/abilities and Inspire Courage; Detect Evil at will." },
+  { level = 2, name = "Holy Cacophony, Celestial Spells & Spells per Day (+1 Arcane)", summary = "Su: Bardic music (8+ Perform ranks) forces evil foes within 30 ft. to pass Concentration DC 15 + spell level (DC 20 + spell level w/ Words of Creation, 8d4 nonlethal) to cast spells/SLAs; count as Celestial/Eladrin for spell components; +1 spontaneous arcane spellcasting at even levels." },
+  { level = 3, name = "Starmantle 1/day", summary = "Sp: Cast Starmantle 1/day (CL = character level)." },
+  { level = 5, name = "Song of Hope", summary = "Su: Bardic music (11+ Perform ranks) grants Good Hope (+2 morale, or +4 w/ Words of Creation taking 11d4 nonlethal) to good allies within 30 ft. plus immediate reroll using your Perform result against fear/despair." },
+  { level = 6, name = "Sanctified Spells", summary = "Spontaneously cast any Sanctified spell as if it were among your spells known." },
+  { level = 7, name = "Eladrin Form 1/day", summary = "Sp: Cast Eladrin Form 1/day (CL = class level)." },
+  { level = 9, name = "Celestial Symphony", summary = "Su: Bardic music (15+ Perform ranks) duplicates Holy Word against nongood creatures within 30 ft. (CL = class level; +4 SR check w/ Words of Creation taking 15d4 nonlethal)." },
+  { level = 10, name = "Celestial Ascension", summary = "Become a Native Outsider (raisable normally) with DR 10/evil." },
+]
+
+[[classes]]
+id = "Vassal of Bahamut"
+name = "Vassal of Bahamut"
+zh_name = "巴哈姆特封臣"
+description = "10-level Lawful Good dragon-slaying champion of the Platinum Dragon wearing custom +8 Platinum Scale Armor, casting 1st–4th Wis divine spells, receiving Shared Trove platinum grants, and inflicting permanent HP drain on evil dragons with Dragonwrack."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Heal", "Intimidate", "Knowledge (Arcana)", "Knowledge (Religion)", "Profession", "Search", "Sense Motive", "Spot", "Swim"]
+page = 80
+requirements = [
+  { alignment = { allowed = ["LG"] } },
+  { total_bab = { min = 7 } },
+  { skill_ranks = { specs = [{ name = "Craft (Armorsmithing)", is_type = false, min_ranks = 5 }, { name = "Diplomacy", is_type = false, min_ranks = 5 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Sacred Vow" }, { kind = "name", value = "Vow of Obedience" }], excluded = [], min_count = 2 } },
+]
+feat_pools = [
+  { id = "vassal_of_bahamut_bonus", name = "Vassal of Bahamut Bonus Feat", levels = [3, 6, 9], allowed_types = ["General", "Fighter", "Exalted"], allowed_feats = ["Blind-Fight", "Cleave", "Combat Reflexes", "Exalted Smite", "Gift of Faith", "Gift of Grace", "Great Cleave", "Great Fortitude", "Hands of a Healer", "Holy Radiance", "Improved Bull Rush", "Improved Overrun", "Improved Sunder", "Iron Will", "Lightning Reflexes", "Negotiator", "Nemesis", "Nimbus of Light", "Persuasive", "Power Attack", "Righteous Wrath", "Sanctify Weapon", "Weapon Focus"] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, all armor, and shields (except tower shields)." },
+  { level = 1, name = "Imperious Aura & Platinum Armor", summary = "Ex/Su: +Class level bonus on Charisma-based checks with dragons; forge slain juvenile+ red dragon scales into personal masterwork Platinum Scale Armor (+8 armor, +4 max Dex, -1 ACP, 20% ASF, 25 lb, no speed reduction)." },
+  { level = 2, name = "Dragon Senses, Shared Trove & Divine Spellcasting", summary = "Ex/Su: Gain 120-ft. darkvision and 4x low-light vision; receive (100 x character level) pp from Bahamut's hoard (and again at L5 and L8); prepare 1st–4th Vassal of Bahamut divine spells (Wis-based)." },
+  { level = 3, name = "Bonus Feat", summary = "Select a bonus feat from the Vassal of Bahamut list." },
+  { level = 4, name = "Dragonwrack (+2d6 / 1d6)", summary = "Su: Melee hits deal +2d6 damage to evil dragons and evil dragons striking you in melee take 1d6 backlash; half of all Dragonwrack damage is permanent HP drain." },
+  { level = 5, name = "Shared Trove (2nd)", summary = "Receive (100 x character level) pp from Bahamut's vault." },
+  { level = 6, name = "Bonus Feat", summary = "Select a second bonus feat from the Vassal of Bahamut list." },
+  { level = 7, name = "Dragonwrack (+3d6 / 1d6)", summary = "Dragonwrack melee damage rises to +3d6 (1d6 backlash; half permanent HP drain)." },
+  { level = 8, name = "Shared Trove (3rd)", summary = "Receive (100 x character level) pp from Bahamut's vault." },
+  { level = 9, name = "Bonus Feat", summary = "Select a third bonus feat from the Vassal of Bahamut list." },
+  { level = 10, name = "Dragonwrack (+4d6 / 2d6)", summary = "Dragonwrack reaches +4d6 melee damage and 2d6 backlash against evil dragons (half permanent HP drain)." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 2, slots = [0, 0] },
+  { level = 3, slots = [0, 1, 0] },
+  { level = 4, slots = [0, 1, 1] },
+  { level = 5, slots = [0, 1, 1, 0] },
+  { level = 6, slots = [0, 1, 1, 1] },
+  { level = 7, slots = [0, 2, 1, 1, 0] },
+  { level = 8, slots = [0, 2, 2, 1, 1] },
+  { level = 9, slots = [0, 2, 2, 1, 1] },
+  { level = 10, slots = [0, 2, 2, 2, 1] },
+]
+[classes.magic]
+prepared_entire_list = true
+first_spell_level = 1
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Wonderworker"
+name = "Wonderworker"
+zh_name = "奇术行者"
+description = "3-level exalted spellcaster/manifester prestige class granting a bonus Exalted feat and extra daily spell slots (or psionic power points) at every level."
+kind = "prestige"
+hit_die = 6
+max_level = 3
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Heal", "Knowledge (Arcana)", "Knowledge (Nature)", "Knowledge (Religion)", "Profession", "Sense Motive", "Spellcraft"]
+page = 82
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { base_save = { save = "Will", min = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Exalted" }], excluded = [], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Favored of the Companions" }, { kind = "name", value = "Knight of Stars" }, { kind = "name", value = "Servant of the Heavens" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }, { spell_type = "Divine", min_level = 3 }, { spell_type = "Psionic", min_level = 3 }], count = 1 } },
+]
+feat_pools = [
+  { id = "wonderworker_exalted", name = "Wonderworker Bonus Exalted Feat", levels = [1, 2, 3], allowed_types = ["Exalted"] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Bonus Exalted Feat & Bonus Spells per Day (1st)", summary = "Select a bonus Exalted feat; gain +1 arcane spell slot/day, +2 divine spell slots/day (max 1 at highest castable spell level), or bonus PP equal to floor((Psion + Wonderworker)/2) or floor((Psychic Warrior + Wonderworker)/3)." },
+  { level = 2, name = "Bonus Exalted Feat & Bonus Spells per Day (2nd)", summary = "Select a second bonus Exalted feat and gain a second tier of bonus daily spell slots or power points." },
+  { level = 3, name = "Bonus Exalted Feat & Bonus Spells per Day (3rd)", summary = "Select a third bonus Exalted feat and gain a third tier of bonus daily spell slots or power points." },
+]

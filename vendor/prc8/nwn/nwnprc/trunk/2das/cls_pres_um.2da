@@ -1,0 +1,17 @@
+2DA V2.0
+
+   LABEL       ReqType ReqParam1        ReqParam2 
+0  Lore        SKILL   7                4         
+1  Spellcraft  SKILL   16               8         
+2  ScriptVar   VAR     PRC_PrereqUMagus 0         
+3  ScriptVar   VAR     PRC_AllowUMagus  0         
+4  MMEmpower   FEATOR  11               ****      
+5  MMExtend    FEATOR  12               ****      
+6  MMMaximize  FEATOR  25               ****      
+7  MMQuicken   FEATOR  29               ****      
+8  MMSilent    FEATOR  33               ****      
+9  MMStill     FEATOR  37               ****      
+10 SudEmpower  FEATOR  2830             ****      
+11 SudExtend   FEATOR  2831             ****      
+12 SudMaximize FEATOR  2833             ****      
+13 SudWiden    FEATOR  2833             ****      

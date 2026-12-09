@@ -1,0 +1,231 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Monster Manual (D&D 3.5e) — Skills
+# ==============================================================================
+
+[[skills]]
+id = "Control Shape"
+name = "Control Shape"
+key_stat = "WIS"
+trained_only = false
+armor_check = false
+type_tags = ["Wisdom"]
+page = 303
+
+# ==============================================================================
+# Monster Manual (D&D 3.5e) — Monster Feats (pp. 303-304 + Official Errata)
+# ==============================================================================
+
+[[feats]]
+id = "Ability Focus"
+name = "Ability Focus"
+feat_types = ["General", "Monster"]
+repeatable = true
+summary = "Prereq: Special attack. Add +2 to the DC for all saving throws against one chosen special attack. Special: May be taken multiple times (each time applies to a different special attack; effects do not stack)."
+page = 303
+
+[[feats]]
+id = "Awesome Blow"
+name = "Awesome Blow"
+feat_types = ["General", "Fighter", "Monster"]
+repeatable = false
+requirements = [
+  { stat = { stat = "STR", min = 25 } },
+  { size_at_least = { size = "L" } },
+]
+summary = "Prereq: Str 25, Power Attack, Improved Bull Rush, size Large or larger. As a standard action, take -4 on a melee attack roll; on hitting a corporeal foe smaller than yourself, target makes Reflex save (DC = damage dealt) or is knocked flying 10 ft. and falls prone (+1d6 damage to target and obstacle on collision). Fighter bonus feat."
+page = 303
+
+[[feats]]
+id = "Craft Construct"
+name = "Craft Construct"
+feat_types = ["ItemCreation"]
+repeatable = false
+summary = "Prereq: Craft Magic Arms and Armor, Craft Wondrous Item. Create any construct whose prerequisites you meet (1 day/1,000 gp market price; 1/25 XP, 1/2 raw materials) or repair damaged constructs (up to 20 hp/day at 50 gp/hp)."
+page = 303
+
+[[feats]]
+id = "Empower Spell-Like Ability"
+name = "Empower Spell-Like Ability"
+feat_types = ["General", "Monster"]
+repeatable = true
+summary = "Prereq: Spell-like ability at caster level 6th or higher. Use one chosen SLA (duplicating a spell of level <= floor(CL/2) - 2) as an empowered SLA 3/day (or its normal daily limit if lower), increasing variable numeric effects by one-half (does not affect saving throws or opposed rolls). Special: May be taken multiple times for different SLAs."
+page = 303
+
+[[feats]]
+id = "Flyby Attack"
+name = "Flyby Attack"
+feat_types = ["General", "Monster"]
+repeatable = false
+summary = "Prereq: Fly speed. While flying, take a move action (including a dive) and another standard action at any point during the move (cannot take a second move action that round)."
+page = 303
+
+[[feats]]
+id = "Hover"
+name = "Hover"
+feat_types = ["General", "Monster"]
+repeatable = false
+summary = "Prereq: Fly speed. Halt forward motion and hover in place as a move action (then fly at half speed regardless of maneuverability), or begin turn hovering to take a full-round action without wing attacks. Large+ creatures hovering within 20 ft. of loose debris stir a 60-ft.-radius cloud (extinguishes small open flames, 10-ft. clear sight, 20% concealment at 15-20 ft., 50% total concealment at 25+ ft., Concentration DC 10 + 1/2 HD to cast)."
+page = 304
+
+[[feats]]
+id = "Improved Natural Armor"
+name = "Improved Natural Armor"
+feat_types = ["General", "Monster"]
+repeatable = true
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "stack", source = { source = "Monster Manual, p.304", reason = "Improved Natural Armor" } } }, source = { source = "Monster Manual, p.304", reason = "Improved Natural Armor" } },
+]
+summary = "Prereq: Natural armor, Con 13. Increases natural armor bonus by +1. Special: May be gained multiple times; its effects stack."
+page = 304
+
+[[feats]]
+id = "Improved Natural Attack"
+name = "Improved Natural Attack"
+feat_types = ["General", "Monster"]
+repeatable = true
+requirements = [
+  { total_bab = { min = 4 } },
+]
+summary = "Prereq: Natural weapon, BAB +4. Choose one natural attack form; its damage increases by one size step (1d2 -> 1d3 -> 1d4 -> 1d6 -> 1d8 -> 2d6 -> 3d6 -> 4d6 -> 6d6 -> 8d6 -> 12d6, or 1d10 -> 2d8 -> 3d8 -> 4d8 -> 6d8 -> 8d8 -> 12d8). Special: May be taken for different natural attacks."
+page = 304
+
+[[feats]]
+id = "Multiattack"
+name = "Multiattack"
+feat_types = ["General", "Monster"]
+repeatable = false
+summary = "Prereq: Three or more natural attacks. Secondary attacks with natural weapons take only a -2 penalty instead of the normal -5 penalty."
+page = 304
+
+[[feats]]
+id = "Multiweapon Fighting"
+name = "Multiweapon Fighting"
+feat_types = ["General", "Fighter", "Monster"]
+repeatable = false
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+]
+summary = "Prereq: Dex 13, three or more hands. Reduces penalties for fighting with multiple weapons by 2 with the primary hand and by 6 with off hands (counts as Two-Weapon Fighting for prerequisites). Fighter bonus feat for creatures with 3+ hands."
+page = 304
+
+[[feats]]
+id = "Quicken Spell-Like Ability"
+name = "Quicken Spell-Like Ability"
+feat_types = ["General", "Monster"]
+repeatable = true
+summary = "Prereq: Spell-like ability at caster level 10th or higher. Use one chosen SLA (duplicating a spell of level <= floor(CL/2) - 4 with casting time <= 1 full round) as a quickened SLA 3/day (or its normal daily limit if lower) as a free/swift action without provoking AoOs (max 1 quickened SLA/round). Special: May be taken multiple times for different SLAs."
+page = 304
+
+[[feats]]
+id = "Snatch"
+name = "Snatch"
+feat_types = ["General", "Monster"]
+repeatable = false
+requirements = [
+  { size_at_least = { size = "H" } },
+]
+summary = "Prereq: Size Huge or larger. Start a grapple on hitting with a claw or bite as Improved Grab; automatically deals claw/bite squeeze damage each round to held creatures 3+ sizes smaller (and denies Reflex save against breath weapon if held in mouth); drop as free action or fling 1d6 x 10 ft. as standard action (1d6 damage/10 ft. or falling damage)."
+page = 304
+
+[[feats]]
+id = "Wingover"
+name = "Wingover"
+feat_types = ["General", "Monster"]
+repeatable = false
+summary = "Prereq: Fly speed. Once per round while flying, turn up to 180 degrees as a free action regardless of maneuverability (consumes 10 ft. of flying movement; cannot gain altitude that round, though it can dive)."
+page = 304
+
+# ==============================================================================
+# Monster Manual (D&D 3.5e) — Giant Thrown Rocks (pp. 119-125)
+# ==============================================================================
+
+[[equipment]]
+id = "Giant Rock (Large)"
+name = "Giant Rock (Large)"
+cost_gp = 0.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Bludgeoning", "Giant", "GiantRock"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 1
+slot = "weapon"
+proficiency = "WEAPON|Giant Rock"
+summary = "Thrown boulder (40-50 lb., Small object) hurled by Large giants (Hill, Frost); 2d6 bludgeoning damage (plus 1.5x Str modifier for Rock Throwing), 120-ft. range increment."
+page = 123
+
+[[equipment]]
+id = "Giant Rock (Huge)"
+name = "Giant Rock (Huge)"
+cost_gp = 0.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Bludgeoning", "Giant", "GiantRock"]
+damage = "2d8"
+crit_mult = "x2"
+crit_range = 1
+slot = "weapon"
+proficiency = "WEAPON|Giant Rock"
+summary = "Thrown boulder hurled by Huge giants (Storm Giant); 2d8 bludgeoning damage (plus 1.5x Str modifier for Rock Throwing), 120-ft. range increment."
+page = 125
+
+[[equipment]]
+id = "Giant Rock (Fire Giant)"
+name = "Giant Rock (Fire Giant)"
+cost_gp = 0.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Bludgeoning", "Giant", "GiantRock"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 1
+slot = "weapon"
+proficiency = "WEAPON|Giant Rock"
+summary = "Superheated thrown boulder hurled by Fire Giants; 2d6 bludgeoning damage (plus 1.5x Str modifier) plus +2d6 fire damage, 120-ft. range increment."
+page = 121
+
+[[equipment]]
+id = "Giant Rock (Stone Giant)"
+name = "Giant Rock (Stone Giant)"
+cost_gp = 0.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Bludgeoning", "Giant", "GiantRock"]
+damage = "2d8"
+crit_mult = "x2"
+crit_range = 1
+slot = "weapon"
+proficiency = "WEAPON|Giant Rock"
+summary = "Thrown boulder hurled by Stone Giants; 2d8 bludgeoning damage (plus 1.5x Str modifier for Rock Throwing), 180-ft. range increment."
+page = 124
+
+[[equipment]]
+id = "Giant Rock (Cloud Giant)"
+name = "Giant Rock (Cloud Giant)"
+cost_gp = 0.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Bludgeoning", "Giant", "GiantRock"]
+damage = "2d8"
+crit_mult = "x2"
+crit_range = 1
+slot = "weapon"
+proficiency = "WEAPON|Giant Rock"
+summary = "Thrown boulder hurled by Cloud Giants; 2d8 bludgeoning damage (plus 1.5x Str modifier for Rock Throwing), 140-ft. range increment."
+page = 120
+
+# ==============================================================================
+# Monster Manual (D&D 3.5e) — Companion Modifiers (p. 16)
+# ==============================================================================
+
+[[companion_mods]]
+id = "HoundArchonSpecialMount"
+companion_type = "Special Mount"
+master_variable = "HoundArchonSpecialMount"
+master_level = 1
+hit_dice_bonus = 2
+abilities = ["Improved Evasion"]
+races = ["Dragon (Bronze)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "4", bonus_type = "NaturalArmor", stack_key = "stack" },
+  { target = "STAT.STR", formula = "4" },
+  { target = "MOVEADD.Walk", formula = "10" },
+  { target = "MOVEADD.Swim", formula = "10" },
+  { target = "MOVEADD.Fly", formula = "10" },
+]
+page = 16

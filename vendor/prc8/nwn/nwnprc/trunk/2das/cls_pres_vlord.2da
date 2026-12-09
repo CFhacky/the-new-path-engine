@@ -1,0 +1,16 @@
+2DA V2.0
+
+   LABEL               ReqType  ReqParam1             ReqParam2 
+0  FEAT_PLANT_DEFIANCE FEAT     25992                 ****      
+1  FEAT_PLANT_CONTROL  FEAT     25993                 ****      
+2  Cleric              CLASSOR  2                     ****      
+3  Archivist           CLASSOR  190                   ****      
+4  Shaman              CLASSOR  207                   ****      
+5  Ranger              CLASSOR  7                     ****      
+6  Druid               CLASSOR  3                     ****      
+7  Blighter            CLASSNOT 247                   ****      
+8  Ur-Priest           CLASSNOT 42                    ****      
+9  Heal                SKILL    4                     8         
+10 Lore                SKILL    7                     8         
+11 ScriptVar           VAR      PRC_PrereqVerdantLord 0         
+12 BaseAttackBonus4    BAB      4                     ****      

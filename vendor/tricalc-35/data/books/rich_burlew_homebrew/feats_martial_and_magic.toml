@@ -1,0 +1,340 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Homebrew — Rich Burlew (Giant in the Playground Gaming Articles)
+# Part 2: Fighter Feat Chains (8), Metamagic Feats (5) & Tools of the Trade
+# Equipment-Mastery Feats (17) — 30 Feats Total
+#
+# Homonym Disambiguation Notes:
+#   - Finishing Move (Rich Burlew) (vs. tome_of_battle's Finishing Move)
+#   - Armor Specialization (Rich Burlew) (vs. players_handbook_2)
+#   - Shield Charge (Rich Burlew) (vs. complete_warrior)
+#   - Shield Specialization (Rich Burlew) (vs. players_handbook_2)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Fighter Feat Chains (8)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Accidents Happen"
+name = "Accidents Happen"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { stat = { stat = "WIS", min = 13 } },
+  { total_bab = { min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Reflexes" }, { kind = "name", value = "Dodge" }, { kind = "name", value = "Interference" }, { kind = "name", value = "Mobility" }], excluded = [], min_count = 4 } },
+]
+summary = "1/round (expending 1 AoO): When your designated Dodge target misses you with a standard melee attack (not a disarm/grapple/sunder/trip or AoO), force it to make an immediate attack at the same bonus against another creature in its reach that also threatens you."
+
+[[feats]]
+id = "Combat Momentum"
+name = "Combat Momentum"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { total_bab = { min = 12 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cleave" }, { kind = "name", value = "Great Cleave" }, { kind = "name", value = "Power Attack" }], excluded = [], min_count = 3 } },
+]
+summary = "Each time you drop a foe below 0 HP in melee combat, gain a cumulative +1 circumstance bonus on melee weapon damage rolls until the end of your current action."
+
+[[feats]]
+id = "Disarming Expert"
+name = "Disarming Expert"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+  { total_bab = { min = 7 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }, { kind = "name", value = "Improved Disarm" }], excluded = [], min_count = 2 } },
+]
+summary = "Rolling a natural 20 on an opposed disarm attempt automatically succeeds regardless of the foe's modified roll; take no -4 penalty for wielding a light weapon when making or resisting disarm attempts."
+
+[[feats]]
+id = "Finishing Move (Rich Burlew)"
+name = "Finishing Move (Rich Burlew)"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { stat = { stat = "INT", min = 13 } },
+  { total_bab = { min = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }, { kind = "name", value = "Combat Reflexes" }], excluded = [], min_count = 2 } },
+]
+summary = "1/turn free action when you drop a melee foe below 0 HP without killing it: twist your weapon to deal extra damage equal to your weapon's base damage (forfeits any Cleave attack from dropping that foe)."
+
+[[feats]]
+id = "Flipping Attack"
+name = "Flipping Attack"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Tumble", is_type = false, min_ranks = 1 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }, { kind = "name", value = "Mobility" }, { kind = "name", value = "Spring Attack" }], excluded = [], min_count = 3 } },
+]
+summary = "When charging, continue moving in the same straight line after your charge attack (up to 2x speed total) without provoking an attack of opportunity from the target you attacked."
+
+[[feats]]
+id = "Interference"
+name = "Interference"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }, { kind = "name", value = "Mobility" }], excluded = [], min_count = 2 } },
+]
+summary = "While not flat-footed, gain +1 dodge bonus to AC for every two opponents within 5 ft. threatening you (maximum +4 dodge bonus when surrounded by 8 foes)."
+
+[[feats]]
+id = "Touche"
+name = "Touche"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+  { total_bab = { min = 11 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }, { kind = "name", value = "Disarming Expert" }, { kind = "name", value = "Improved Disarm" }], excluded = [], min_count = 3 } },
+]
+summary = "Whenever you succeed on a disarm attempt, immediately make a melee attack against that opponent at the same attack bonus (cannot be a disarm, sunder, or trip)."
+
+[[feats]]
+id = "Whirling Defense"
+name = "Whirling Defense"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { stat = { stat = "INT", min = 13 } },
+  { total_bab = { min = 11 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }, { kind = "name", value = "Dodge" }, { kind = "name", value = "Mobility" }, { kind = "name", value = "Spring Attack" }, { kind = "name", value = "Whirlwind Attack" }], excluded = [], min_count = 5 } },
+]
+summary = "Whenever you use Whirlwind Attack, gain a +2 dodge bonus to Armor Class until the beginning of your next turn."
+
+# ------------------------------------------------------------------------------
+# Section 2: Zero-Level & Low-Slot Metamagic Feats (5)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Bane Spell"
+name = "Bane Spell"
+feat_types = ["Metamagic", "Wizard"]
+repeatable = true
+metamagic_cost = { slot_increase = 0, casting_only = false }
+summary = "Choose one Ranger favored enemy type (+0 spell slot): bane spells impose +2 save DC and deal +2d6 extra damage (if damaging) against that creature type, but suffer -1 save DC against all other types."
+
+[[feats]]
+id = "Lucky Spell"
+name = "Lucky Spell"
+feat_types = ["Metamagic", "Wizard"]
+metamagic_cost = { slot_increase = 0, casting_only = false }
+summary = "Alter any spell that heals or deals >= 1 die of damage (+0 spell slot): reroll up to [spell level] damage or healing dice once, keeping the new roll even if lower."
+
+[[feats]]
+id = "Seeking Spell"
+name = "Seeking Spell"
+feat_types = ["Metamagic", "Wizard"]
+metamagic_cost = { slot_increase = 0, casting_only = false }
+summary = "Alter any ranged attack or ranged touch spell (+0 spell slot): take no -4 penalty for firing into melee, and reroll concealment miss chance once (excluding incorporeality)."
+
+[[feats]]
+id = "Suppressible Spell"
+name = "Suppressible Spell"
+feat_types = ["Metamagic", "Wizard"]
+metamagic_cost = { slot_increase = 0, casting_only = false }
+summary = "Alter any dismissible spell (+0 spell slot): suppress effects instead of ending the spell (duration still elapses; actions while suppressed cannot break the spell) and reinstate within spell range using the original casting action/components."
+
+[[feats]]
+id = "Vicious Spell"
+name = "Vicious Spell"
+feat_types = ["Metamagic", "Wizard"]
+metamagic_cost = { slot_increase = 1, casting_only = false }
+summary = "Alter an instantaneous spell that heals or deals >= 1 die of damage (+1 spell slot): increase total damage/healing by +25% (applied after other metamagic), suffering unavoidable, unmitigable backlash damage equal to that increase."
+
+# ------------------------------------------------------------------------------
+# Section 3: Tools of the Trade — Equipment & Mount Mastery Feats (17)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Armor Focus"
+name = "Armor Focus"
+feat_types = ["General", "Fighter"]
+repeatable = true
+requirements = [
+  { armor_prof = { categories = ["light"] } },
+]
+summary = "Choose one specific proficient armor type (e.g., chainmail or full plate): reduce its armor check penalty by 1 (min 0, stacks with masterwork) and increase max Dex bonus by +1 if medium or heavy armor."
+
+[[feats]]
+id = "Armor Specialization (Rich Burlew)"
+name = "Armor Specialization (Rich Burlew)"
+feat_types = ["General", "Fighter"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Armor Focus" }], excluded = [], min_count = 1 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Fighter", min_level = 4 } }], min_count = 1 } },
+]
+summary = "Choose an armor type with Armor Focus (Alternate Name: Armor Efficiency): increase its armor bonus to AC by +2 while retaining Dex to AC, and sleep in that armor without fatigue regardless of ACP."
+
+[[feats]]
+id = "Epic Armor Focus"
+name = "Epic Armor Focus"
+feat_types = ["Epic", "Fighter"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Armor Focus" }, { kind = "name", value = "Greater Armor Focus" }], excluded = [], min_count = 2 } },
+]
+summary = "Choose an armor type with Greater Armor Focus: suffer 0 armor check penalty and ignore maximum Dexterity bonus completely while wearing that armor."
+
+[[feats]]
+id = "Epic Armor Specialization"
+name = "Epic Armor Specialization"
+feat_types = ["Epic", "Fighter"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Epic Armor Focus" }, { kind = "name", value = "Greater Armor Specialization" }], excluded = [], min_count = 2 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Fighter", min_level = 20 } }], min_count = 1 } },
+]
+summary = "Choose an armor type with Epic Armor Focus & Greater Armor Specialization: increase its armor bonus to AC by an additional +4 (+8 total with Armor/Greater Armor Specialization) while retaining Dex to AC."
+
+[[feats]]
+id = "Epic Mount Specialization"
+name = "Epic Mount Specialization"
+feat_types = ["Epic", "Fighter"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Ride", is_type = false, min_ranks = 1 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }, { kind = "name", value = "Mount Specialization" }, { kind = "name", value = "Greater Mount Specialization" }], excluded = [], min_count = 3 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Fighter", min_level = 20 } }, { kind = "class", value = { class_id = "Paladin", min_level = 20 } }], min_count = 1 } },
+]
+summary = "Choose a mount type with Greater Mount Specialization: both you and your mount gain an extra +1 attack and +2 damage while mounted (+2 attack / +4 damage total with Mount & Greater Mount Specialization)."
+
+[[feats]]
+id = "Epic Shield Specialization"
+name = "Epic Shield Specialization"
+feat_types = ["Epic", "Fighter"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Shield Specialization (Rich Burlew)" }], excluded = [], min_count = 1 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Fighter", min_level = 20 } }], min_count = 1 } },
+]
+summary = "Choose a shield type with Shield Specialization: increase its shield bonus to AC by an additional +4 (+6 total with Shield Specialization) while retaining Dexterity to AC."
+
+[[feats]]
+id = "Greater Armor Focus"
+name = "Greater Armor Focus"
+feat_types = ["General", "Fighter"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Armor Focus" }], excluded = [], min_count = 1 } },
+]
+summary = "Choose an armor type with Armor Focus: reduce its armor check penalty by an additional 1 (min 0, -2 total with Armor Focus) and increase max Dex bonus by an additional +1 if medium or heavy armor."
+
+[[feats]]
+id = "Greater Armor Specialization"
+name = "Greater Armor Specialization"
+feat_types = ["General", "Fighter"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Greater Armor Focus" }, { kind = "name", value = "Armor Specialization (Rich Burlew)" }], excluded = [], min_count = 2 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Fighter", min_level = 12 } }], min_count = 1 } },
+]
+summary = "Choose an armor type with Greater Armor Focus & Armor Specialization: increase its armor bonus to AC by an additional +2 (+4 total with Armor Specialization) while retaining Dexterity to AC."
+
+[[feats]]
+id = "Greater Mount Specialization"
+name = "Greater Mount Specialization"
+feat_types = ["General", "Fighter"]
+repeatable = true
+requirements = [
+  { skill_ranks = { specs = [{ name = "Ride", is_type = false, min_ranks = 1 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }, { kind = "name", value = "Mount Specialization" }], excluded = [], min_count = 2 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Fighter", min_level = 12 } }, { kind = "class", value = { class_id = "Paladin", min_level = 12 } }], min_count = 1 } },
+]
+summary = "Choose a mount type with Mount Specialization: both you and your mount gain +2 on weapon/natural damage rolls while you are riding it."
+
+[[feats]]
+id = "Mount of Choice"
+name = "Mount of Choice"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Ride", is_type = false, min_ranks = 1 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }, { kind = "name", value = "Mount Specialization" }, { kind = "name", value = "Greater Mount Specialization" }], excluded = [], min_count = 3 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Fighter", min_level = 15 } }, { kind = "class", value = { class_id = "Paladin", min_level = 15 } }], min_count = 1 } },
+]
+summary = "Bond with one specific individual mount: +2 Ride and Handle Animal with that mount, and when starting combat mounted, roll Initiative twice (once with your modifier, once with your mount's) and take the higher result."
+
+[[feats]]
+id = "Mount Specialization"
+name = "Mount Specialization"
+feat_types = ["General", "Fighter"]
+repeatable = true
+requirements = [
+  { skill_ranks = { specs = [{ name = "Ride", is_type = false, min_ranks = 1 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }], excluded = [], min_count = 1 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Fighter", min_level = 6 } }, { kind = "class", value = { class_id = "Paladin", min_level = 6 } }], min_count = 1 } },
+]
+summary = "Choose one kind of mount (e.g., heavy warhorse or griffon): both you and your mount gain +1 on attack rolls while you are riding it."
+
+[[feats]]
+id = "Shield Charge (Rich Burlew)"
+name = "Shield Charge (Rich Burlew)"
+feat_types = ["General", "Fighter"]
+repeatable = true
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Shield Bash" }, { kind = "name", value = "Shield Focus" }], excluded = [], min_count = 2 } },
+]
+summary = "Choose a shield type with Shield Focus: take no -2 AC penalty when charging while wielding that shield, and increase its shield AC bonus by +2 against AoOs provoked during the charge from your charge target."
+
+[[feats]]
+id = "Shield Deflection"
+name = "Shield Deflection"
+feat_types = ["General", "Fighter"]
+repeatable = true
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }, { kind = "name", value = "Shield Focus" }], excluded = [], min_count = 2 } },
+]
+summary = "Choose a shield type with Shield Focus: add that shield's full shield bonus (including feat and magic enhancement increases) to your Touch Armor Class."
+
+[[feats]]
+id = "Shield Focus"
+name = "Shield Focus"
+feat_types = ["General", "Fighter"]
+repeatable = true
+requirements = [
+  { shield_prof = { categories = ["buckler", "light", "heavy"] } },
+]
+summary = "Choose one proficient shield category (buckler, light, heavy, or tower): reduce its armor check penalty by 1 (min 0, stacks with masterwork) and ready that shield as a free action."
+
+[[feats]]
+id = "Shield Mount"
+name = "Shield Mount"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { shield_prof = { categories = ["buckler", "light", "heavy"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }], excluded = [], min_count = 1 } },
+]
+summary = "While mounted and wielding a shield, your mount gains the same shield bonus to AC that you receive (including Shield Specialization increases)."
+
+[[feats]]
+id = "Shield Specialization (Rich Burlew)"
+name = "Shield Specialization (Rich Burlew)"
+feat_types = ["General", "Fighter"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Shield Focus" }], excluded = [], min_count = 1 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Fighter", min_level = 4 } }], min_count = 1 } },
+]
+summary = "Choose a shield type with Shield Focus: increase its shield bonus to AC by +2 while retaining your Dexterity bonus to AC."
+
+[[feats]]
+id = "Weapon of Choice"
+name = "Weapon of Choice"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Greater Weapon Specialization" }, { kind = "type", value = "GreaterWeaponSpecialization" }], excluded = [], min_count = 1 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Fighter", min_level = 16 } }], min_count = 1 } },
+]
+summary = "Bond with one specific owned masterwork/magic weapon matching your Greater Weapon Specialization: gain +4 on opposed rolls vs. disarm/sunder against that weapon and +1 weapon damage (reassignable upon Fighter level-up)."

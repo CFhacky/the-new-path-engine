@@ -1,0 +1,169 @@
+format = "gladius.module"
+
+[[classes]]
+id = "Bone Knight"
+name = "Bone Knight"
+zh_name = "骸骨骑士"
+description = "10-level Karrnathi divine warrior prestige class (9/10 divine casting) forging bonecraft armor and weapons while commanding undead legions."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Handle Animal", "Intimidate", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Ride"]
+page = 117
+requirements = [
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Craft (Armorsmithing)", is_type = false, min_ranks = 6 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 8 }, { name = "Ride", is_type = false, min_ranks = 6 }], min_count = 3 } },
+  { spellcasting_level = { level = 1, scope = "divine" } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "BoneKnightBonecraftArmorReduction", expression = "if(ClassLevel_bone_20knight>=7,3,if(ClassLevel_bone_20knight>=4,2,1))" }, source = { source = "fn_w9", rule_id = "35e:fn_w9:class:bone_knight:boneknightbonecraftarmorreduction", reason = "Five Nations p. 117" } },
+  { phase = "class", action = { action = "define_variable", name = "BoneKnightBoneCraftShieldActive", expression = "if(ClassLevel_bone_20knight>=1,1,0)" }, source = { source = "fn_w9", rule_id = "35e:fn_w9:class:bone_knight:boneknightbonecraftshieldactive", reason = "Five Nations p. 117" } },
+  { phase = "class", action = { action = "define_variable", name = "BoneKnightMasterOfTheWhiteBannerBonus", expression = "if(ClassLevel_bone_20knight>=3,2,0)" }, source = { source = "fn_w9", rule_id = "35e:fn_w9:class:bone_knight:boneknightmasterofthewhitebannerbonus", reason = "Five Nations p. 117" } },
+  { phase = "class", action = { action = "define_variable", name = "BoneKnightFillTheRanksActive", expression = "if(ClassLevel_bone_20knight>=5,1,0)" }, source = { source = "fn_w9", rule_id = "35e:fn_w9:class:bone_knight:boneknightfilltheranksactive", reason = "Five Nations p. 117" } },
+  { phase = "class", action = { action = "define_variable", name = "BoneKnightExoskeletonUndeadImmunities", expression = "if(ClassLevel_bone_20knight>=8,1,0)" }, source = { source = "fn_w9", rule_id = "35e:fn_w9:class:bone_knight:boneknightexoskeletonundeadimmunities", reason = "Five Nations p. 117" } },
+  { phase = "class", action = { action = "define_variable", name = "BoneKnightDeathStrikeSaveOrDie", expression = "if(ClassLevel_bone_20knight>=10,1,0)" }, source = { source = "fn_w9", rule_id = "35e:fn_w9:class:bone_knight:boneknightdeathstrikesaveordie", reason = "Five Nations p. 117" } },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Bone Knight 1: Bone Knight Bonecraft Armor Reduction, Bone Knight Bone Craft Shield Active, Bone Knight Master Of The White Banner Bonus, Bone Knight Fill The Ranks Active, Bone Knight Exoskeleton Undead Immunities, Bone Knight Death Strike Save Or Die", summary = "Five Nations p. 117, level 1: BoneKnightBonecraftArmorReduction = if(1>=7,3,if(1>=4,2,1)); BoneKnightBoneCraftShieldActive = if(1>=1,1,0); BoneKnightMasterOfTheWhiteBannerBonus = if(1>=3,2,0); BoneKnightFillTheRanksActive = if(1>=5,1,0); BoneKnightExoskeletonUndeadImmunities = if(1>=8,1,0); BoneKnightDeathStrikeSaveOrDie = if(1>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Bonecraft gear, undead banner targets, rank filling, immunity categories, death strike and Karrnathi ordination require explicit equipment, target and campaign evidence." },
+  { level = 2, name = "Bone Knight 2: Bone Knight Bonecraft Armor Reduction, Bone Knight Bone Craft Shield Active, Bone Knight Master Of The White Banner Bonus, Bone Knight Fill The Ranks Active, Bone Knight Exoskeleton Undead Immunities, Bone Knight Death Strike Save Or Die / +1 divine", summary = "Five Nations p. 117, level 2: BoneKnightBonecraftArmorReduction = if(2>=7,3,if(2>=4,2,1)); BoneKnightBoneCraftShieldActive = if(2>=1,1,0); BoneKnightMasterOfTheWhiteBannerBonus = if(2>=3,2,0); BoneKnightFillTheRanksActive = if(2>=5,1,0); BoneKnightExoskeletonUndeadImmunities = if(2>=8,1,0); BoneKnightDeathStrikeSaveOrDie = if(2>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Bonecraft gear, undead banner targets, rank filling, immunity categories, death strike and Karrnathi ordination require explicit equipment, target and campaign evidence." },
+  { level = 3, name = "Bone Knight 3: Bone Knight Bonecraft Armor Reduction, Bone Knight Bone Craft Shield Active, Bone Knight Master Of The White Banner Bonus, Bone Knight Fill The Ranks Active, Bone Knight Exoskeleton Undead Immunities, Bone Knight Death Strike Save Or Die / +1 divine", summary = "Five Nations p. 117, level 3: BoneKnightBonecraftArmorReduction = if(3>=7,3,if(3>=4,2,1)); BoneKnightBoneCraftShieldActive = if(3>=1,1,0); BoneKnightMasterOfTheWhiteBannerBonus = if(3>=3,2,0); BoneKnightFillTheRanksActive = if(3>=5,1,0); BoneKnightExoskeletonUndeadImmunities = if(3>=8,1,0); BoneKnightDeathStrikeSaveOrDie = if(3>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Bonecraft gear, undead banner targets, rank filling, immunity categories, death strike and Karrnathi ordination require explicit equipment, target and campaign evidence." },
+  { level = 4, name = "Bone Knight 4: Bone Knight Bonecraft Armor Reduction, Bone Knight Bone Craft Shield Active, Bone Knight Master Of The White Banner Bonus, Bone Knight Fill The Ranks Active, Bone Knight Exoskeleton Undead Immunities, Bone Knight Death Strike Save Or Die / +1 divine", summary = "Five Nations p. 117, level 4: BoneKnightBonecraftArmorReduction = if(4>=7,3,if(4>=4,2,1)); BoneKnightBoneCraftShieldActive = if(4>=1,1,0); BoneKnightMasterOfTheWhiteBannerBonus = if(4>=3,2,0); BoneKnightFillTheRanksActive = if(4>=5,1,0); BoneKnightExoskeletonUndeadImmunities = if(4>=8,1,0); BoneKnightDeathStrikeSaveOrDie = if(4>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Bonecraft gear, undead banner targets, rank filling, immunity categories, death strike and Karrnathi ordination require explicit equipment, target and campaign evidence." },
+  { level = 5, name = "Bone Knight 5: Bone Knight Bonecraft Armor Reduction, Bone Knight Bone Craft Shield Active, Bone Knight Master Of The White Banner Bonus, Bone Knight Fill The Ranks Active, Bone Knight Exoskeleton Undead Immunities, Bone Knight Death Strike Save Or Die / +1 divine", summary = "Five Nations p. 117, level 5: BoneKnightBonecraftArmorReduction = if(5>=7,3,if(5>=4,2,1)); BoneKnightBoneCraftShieldActive = if(5>=1,1,0); BoneKnightMasterOfTheWhiteBannerBonus = if(5>=3,2,0); BoneKnightFillTheRanksActive = if(5>=5,1,0); BoneKnightExoskeletonUndeadImmunities = if(5>=8,1,0); BoneKnightDeathStrikeSaveOrDie = if(5>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Bonecraft gear, undead banner targets, rank filling, immunity categories, death strike and Karrnathi ordination require explicit equipment, target and campaign evidence." },
+  { level = 6, name = "Bone Knight 6: Bone Knight Bonecraft Armor Reduction, Bone Knight Bone Craft Shield Active, Bone Knight Master Of The White Banner Bonus, Bone Knight Fill The Ranks Active, Bone Knight Exoskeleton Undead Immunities, Bone Knight Death Strike Save Or Die / +1 divine", summary = "Five Nations p. 117, level 6: BoneKnightBonecraftArmorReduction = if(6>=7,3,if(6>=4,2,1)); BoneKnightBoneCraftShieldActive = if(6>=1,1,0); BoneKnightMasterOfTheWhiteBannerBonus = if(6>=3,2,0); BoneKnightFillTheRanksActive = if(6>=5,1,0); BoneKnightExoskeletonUndeadImmunities = if(6>=8,1,0); BoneKnightDeathStrikeSaveOrDie = if(6>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Bonecraft gear, undead banner targets, rank filling, immunity categories, death strike and Karrnathi ordination require explicit equipment, target and campaign evidence." },
+  { level = 7, name = "Bone Knight 7: Bone Knight Bonecraft Armor Reduction, Bone Knight Bone Craft Shield Active, Bone Knight Master Of The White Banner Bonus, Bone Knight Fill The Ranks Active, Bone Knight Exoskeleton Undead Immunities, Bone Knight Death Strike Save Or Die / +1 divine", summary = "Five Nations p. 117, level 7: BoneKnightBonecraftArmorReduction = if(7>=7,3,if(7>=4,2,1)); BoneKnightBoneCraftShieldActive = if(7>=1,1,0); BoneKnightMasterOfTheWhiteBannerBonus = if(7>=3,2,0); BoneKnightFillTheRanksActive = if(7>=5,1,0); BoneKnightExoskeletonUndeadImmunities = if(7>=8,1,0); BoneKnightDeathStrikeSaveOrDie = if(7>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Bonecraft gear, undead banner targets, rank filling, immunity categories, death strike and Karrnathi ordination require explicit equipment, target and campaign evidence." },
+  { level = 8, name = "Bone Knight 8: Bone Knight Bonecraft Armor Reduction, Bone Knight Bone Craft Shield Active, Bone Knight Master Of The White Banner Bonus, Bone Knight Fill The Ranks Active, Bone Knight Exoskeleton Undead Immunities, Bone Knight Death Strike Save Or Die / +1 divine", summary = "Five Nations p. 117, level 8: BoneKnightBonecraftArmorReduction = if(8>=7,3,if(8>=4,2,1)); BoneKnightBoneCraftShieldActive = if(8>=1,1,0); BoneKnightMasterOfTheWhiteBannerBonus = if(8>=3,2,0); BoneKnightFillTheRanksActive = if(8>=5,1,0); BoneKnightExoskeletonUndeadImmunities = if(8>=8,1,0); BoneKnightDeathStrikeSaveOrDie = if(8>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Bonecraft gear, undead banner targets, rank filling, immunity categories, death strike and Karrnathi ordination require explicit equipment, target and campaign evidence." },
+  { level = 9, name = "Bone Knight 9: Bone Knight Bonecraft Armor Reduction, Bone Knight Bone Craft Shield Active, Bone Knight Master Of The White Banner Bonus, Bone Knight Fill The Ranks Active, Bone Knight Exoskeleton Undead Immunities, Bone Knight Death Strike Save Or Die / +1 divine", summary = "Five Nations p. 117, level 9: BoneKnightBonecraftArmorReduction = if(9>=7,3,if(9>=4,2,1)); BoneKnightBoneCraftShieldActive = if(9>=1,1,0); BoneKnightMasterOfTheWhiteBannerBonus = if(9>=3,2,0); BoneKnightFillTheRanksActive = if(9>=5,1,0); BoneKnightExoskeletonUndeadImmunities = if(9>=8,1,0); BoneKnightDeathStrikeSaveOrDie = if(9>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Bonecraft gear, undead banner targets, rank filling, immunity categories, death strike and Karrnathi ordination require explicit equipment, target and campaign evidence." },
+  { level = 10, name = "Bone Knight 10: Bone Knight Bonecraft Armor Reduction, Bone Knight Bone Craft Shield Active, Bone Knight Master Of The White Banner Bonus, Bone Knight Fill The Ranks Active, Bone Knight Exoskeleton Undead Immunities, Bone Knight Death Strike Save Or Die / +1 divine", summary = "Five Nations p. 117, level 10: BoneKnightBonecraftArmorReduction = if(10>=7,3,if(10>=4,2,1)); BoneKnightBoneCraftShieldActive = if(10>=1,1,0); BoneKnightMasterOfTheWhiteBannerBonus = if(10>=3,2,0); BoneKnightFillTheRanksActive = if(10>=5,1,0); BoneKnightExoskeletonUndeadImmunities = if(10>=8,1,0); BoneKnightDeathStrikeSaveOrDie = if(10>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Bonecraft gear, undead banner targets, rank filling, immunity categories, death strike and Karrnathi ordination require explicit equipment, target and campaign evidence." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "BoneKnightBonecraftArmorReduction", values = { value = "if(CLASSLEVEL>=7,3,if(CLASSLEVEL>=4,2,1))" } },
+  { at_level = 1, name = "BoneKnightBoneCraftShieldActive", values = { value = "if(CLASSLEVEL>=1,1,0)" } },
+  { at_level = 1, name = "BoneKnightMasterOfTheWhiteBannerBonus", values = { value = "if(CLASSLEVEL>=3,2,0)" } },
+  { at_level = 1, name = "BoneKnightFillTheRanksActive", values = { value = "if(CLASSLEVEL>=5,1,0)" } },
+  { at_level = 1, name = "BoneKnightExoskeletonUndeadImmunities", values = { value = "if(CLASSLEVEL>=8,1,0)" } },
+  { at_level = 1, name = "BoneKnightDeathStrikeSaveOrDie", values = { value = "if(CLASSLEVEL>=10,1,0)" } },
+]
+
+[[classes]]
+id = "Knight Phantom"
+name = "Knight Phantom"
+zh_name = "幻影骑士"
+description = "10-level Aundairian gish prestige class (full BAB, 9/10 arcane casting) riding a Phantom Steed into battle with Aspect of the Phantom."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Climb", "Concentration", "TYPE.Craft", "Diplomacy", "Handle Animal", "Intimidate", "Jump", "Knowledge (Arcana)", "Knowledge (Nobility and Royalty)", "TYPE.Profession", "Ride", "Spellcraft", "Swim"]
+page = 123
+requirements = [
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Ride", is_type = false, min_ranks = 4 }, { name = "Spellcraft", is_type = false, min_ranks = 4 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }], excluded = [], min_count = 1 } },
+  { spellcasting_level = { level = 1, scope = "arcane" } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "KnightPhantomPhantomSteedAspectTier", expression = "floor((ClassLevel_knight_20phantom+2)/3)" }, source = { source = "fn_w11", rule_id = "35e:fn_w11:class:knight_phantom:knightphantomphantomsteedaspecttier", reason = "Five Nations p. 65" } },
+  { phase = "class", action = { action = "define_variable", name = "KnightPhantomBonusFeats", expression = "floor((ClassLevel_knight_20phantom+1)/4)" }, source = { source = "fn_w11", rule_id = "35e:fn_w11:class:knight_phantom:knightphantombonusfeats", reason = "Five Nations p. 65" } },
+  { phase = "class", action = { action = "define_variable", name = "KnightPhantomIncorporealGazeActive", expression = "if(ClassLevel_knight_20phantom>=10,1,0)" }, source = { source = "fn_w11", rule_id = "35e:fn_w11:class:knight_phantom:knightphantomincorporealgazeactive", reason = "Five Nations p. 65" } },
+]
+feat_pools = [
+  { id = "knight_phantom_bonus_feat", name = "Knight Phantom Bonus Feat", levels = [3, 7], allowed_types = ["Fighter"], allowed_feats = [] },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Knight Phantom 1: Knight Phantom Phantom Steed Aspect Tier, Knight Phantom Bonus Feats, Knight Phantom Incorporeal Gaze Active", summary = "Five Nations p. 65, level 1: KnightPhantomPhantomSteedAspectTier = floor((1+2)/3); KnightPhantomBonusFeats = floor((1+1)/4); KnightPhantomIncorporealGazeActive = if(1>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Phantom steed aspects, mount identity, gaze targets, bonus feat choices and Aundairian military membership require explicit choices and encounter context." },
+  { level = 2, name = "Knight Phantom 2: Knight Phantom Phantom Steed Aspect Tier, Knight Phantom Bonus Feats, Knight Phantom Incorporeal Gaze Active / +1 arcane", summary = "Five Nations p. 65, level 2: KnightPhantomPhantomSteedAspectTier = floor((2+2)/3); KnightPhantomBonusFeats = floor((2+1)/4); KnightPhantomIncorporealGazeActive = if(2>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Phantom steed aspects, mount identity, gaze targets, bonus feat choices and Aundairian military membership require explicit choices and encounter context." },
+  { level = 3, name = "Knight Phantom 3: Knight Phantom Phantom Steed Aspect Tier, Knight Phantom Bonus Feats, Knight Phantom Incorporeal Gaze Active / +1 arcane", summary = "Five Nations p. 65, level 3: KnightPhantomPhantomSteedAspectTier = floor((3+2)/3); KnightPhantomBonusFeats = floor((3+1)/4); KnightPhantomIncorporealGazeActive = if(3>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Phantom steed aspects, mount identity, gaze targets, bonus feat choices and Aundairian military membership require explicit choices and encounter context." },
+  { level = 4, name = "Knight Phantom 4: Knight Phantom Phantom Steed Aspect Tier, Knight Phantom Bonus Feats, Knight Phantom Incorporeal Gaze Active / +1 arcane", summary = "Five Nations p. 65, level 4: KnightPhantomPhantomSteedAspectTier = floor((4+2)/3); KnightPhantomBonusFeats = floor((4+1)/4); KnightPhantomIncorporealGazeActive = if(4>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Phantom steed aspects, mount identity, gaze targets, bonus feat choices and Aundairian military membership require explicit choices and encounter context." },
+  { level = 5, name = "Knight Phantom 5: Knight Phantom Phantom Steed Aspect Tier, Knight Phantom Bonus Feats, Knight Phantom Incorporeal Gaze Active / +1 arcane", summary = "Five Nations p. 65, level 5: KnightPhantomPhantomSteedAspectTier = floor((5+2)/3); KnightPhantomBonusFeats = floor((5+1)/4); KnightPhantomIncorporealGazeActive = if(5>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Phantom steed aspects, mount identity, gaze targets, bonus feat choices and Aundairian military membership require explicit choices and encounter context." },
+  { level = 6, name = "Knight Phantom 6: Knight Phantom Phantom Steed Aspect Tier, Knight Phantom Bonus Feats, Knight Phantom Incorporeal Gaze Active / +1 arcane", summary = "Five Nations p. 65, level 6: KnightPhantomPhantomSteedAspectTier = floor((6+2)/3); KnightPhantomBonusFeats = floor((6+1)/4); KnightPhantomIncorporealGazeActive = if(6>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Phantom steed aspects, mount identity, gaze targets, bonus feat choices and Aundairian military membership require explicit choices and encounter context." },
+  { level = 7, name = "Knight Phantom 7: Knight Phantom Phantom Steed Aspect Tier, Knight Phantom Bonus Feats, Knight Phantom Incorporeal Gaze Active / +1 arcane", summary = "Five Nations p. 65, level 7: KnightPhantomPhantomSteedAspectTier = floor((7+2)/3); KnightPhantomBonusFeats = floor((7+1)/4); KnightPhantomIncorporealGazeActive = if(7>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Phantom steed aspects, mount identity, gaze targets, bonus feat choices and Aundairian military membership require explicit choices and encounter context." },
+  { level = 8, name = "Knight Phantom 8: Knight Phantom Phantom Steed Aspect Tier, Knight Phantom Bonus Feats, Knight Phantom Incorporeal Gaze Active / +1 arcane", summary = "Five Nations p. 65, level 8: KnightPhantomPhantomSteedAspectTier = floor((8+2)/3); KnightPhantomBonusFeats = floor((8+1)/4); KnightPhantomIncorporealGazeActive = if(8>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Phantom steed aspects, mount identity, gaze targets, bonus feat choices and Aundairian military membership require explicit choices and encounter context." },
+  { level = 9, name = "Knight Phantom 9: Knight Phantom Phantom Steed Aspect Tier, Knight Phantom Bonus Feats, Knight Phantom Incorporeal Gaze Active / +1 arcane", summary = "Five Nations p. 65, level 9: KnightPhantomPhantomSteedAspectTier = floor((9+2)/3); KnightPhantomBonusFeats = floor((9+1)/4); KnightPhantomIncorporealGazeActive = if(9>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Phantom steed aspects, mount identity, gaze targets, bonus feat choices and Aundairian military membership require explicit choices and encounter context." },
+  { level = 10, name = "Knight Phantom 10: Knight Phantom Phantom Steed Aspect Tier, Knight Phantom Bonus Feats, Knight Phantom Incorporeal Gaze Active / +1 arcane", summary = "Five Nations p. 65, level 10: KnightPhantomPhantomSteedAspectTier = floor((10+2)/3); KnightPhantomBonusFeats = floor((10+1)/4); KnightPhantomIncorporealGazeActive = if(10>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Phantom steed aspects, mount identity, gaze targets, bonus feat choices and Aundairian military membership require explicit choices and encounter context." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "KnightPhantomPhantomSteedAspectTier", values = { value = "floor((CLASSLEVEL+2)/3)" } },
+  { at_level = 1, name = "KnightPhantomBonusFeats", values = { value = "floor((CLASSLEVEL+1)/4)" } },
+  { at_level = 1, name = "KnightPhantomIncorporealGazeActive", values = { value = "if(CLASSLEVEL>=10,1,0)" } },
+]
+
+[[classes]]
+id = "Silver Pyromancer"
+name = "Silver Pyromancer"
+zh_name = "银焰咒师"
+description = "5-level Thrane arcane-divine prestige class (4/5 arcane casting) infusing fire spells with sacred Silver Flame power and Paladin spell access."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "TYPE.Craft", "Diplomacy", "Heal", "Knowledge (Arcana)", "Knowledge (Religion)", "Knowledge (The Planes)", "TYPE.Profession", "Sense Motive", "Spellcraft"]
+page = 128
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 4 }, { name = "Knowledge (The Planes)", is_type = false, min_ranks = 2 }, { name = "Spellcraft", is_type = false, min_ranks = 8 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Purify Spell" }], excluded = [], min_count = 1 } },
+  { spellcasting_level = { level = 3, scope = "arcane" } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "SilverPyromancerSacredFlameCasterLevelBonus", expression = "if(ClassLevel_silver_20pyromancer>=1,1,0)" }, source = { source = "fn_w12", rule_id = "35e:fn_w12:class:silver_pyromancer:silverpyromancersacredflamecasterlevelbonus", reason = "Five Nations p. 122" } },
+  { phase = "class", action = { action = "define_variable", name = "SilverPyromancerTurnUndeadStackLevel", expression = "if(ClassLevel_silver_20pyromancer>=2,ClassLevel_silver_20pyromancer,0)" }, source = { source = "fn_w12", rule_id = "35e:fn_w12:class:silver_pyromancer:silverpyromancerturnundeadstacklevel", reason = "Five Nations p. 122" } },
+  { phase = "class", action = { action = "define_variable", name = "SilverPyromancerSmiteEvilUses", expression = "if(ClassLevel_silver_20pyromancer>=3,1,0)" }, source = { source = "fn_w12", rule_id = "35e:fn_w12:class:silver_pyromancer:silverpyromancersmiteeviluses", reason = "Five Nations p. 122" } },
+  { phase = "class", action = { action = "define_variable", name = "SilverPyromancerHolyFireSacredRatio", expression = "if(ClassLevel_silver_20pyromancer>=5,100,if(ClassLevel_silver_20pyromancer>=4,50,0))" }, source = { source = "fn_w12", rule_id = "35e:fn_w12:class:silver_pyromancer:silverpyromancerholyfiresacredratio", reason = "Five Nations p. 122" } },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Silver Pyromancer 1: Silver Pyromancer Sacred Flame Caster Level Bonus, Silver Pyromancer Turn Undead Stack Level, Silver Pyromancer Smite Evil Uses, Silver Pyromancer Holy Fire Sacred Ratio", summary = "Five Nations p. 122, level 1: SilverPyromancerSacredFlameCasterLevelBonus = if(1>=1,1,0); SilverPyromancerTurnUndeadStackLevel = if(1>=2,1,0); SilverPyromancerSmiteEvilUses = if(1>=3,1,0); SilverPyromancerHolyFireSacredRatio = if(1>=5,100,if(1>=4,50,0)).", qualification = "partial", execution = "partial", note = "Boundary: Silver Flame membership, qualifying fire spells, sacred flame caster level, turning, smites and sacred damage conversion require explicit religious and encounter evidence." },
+  { level = 2, name = "Silver Pyromancer 2: Silver Pyromancer Sacred Flame Caster Level Bonus, Silver Pyromancer Turn Undead Stack Level, Silver Pyromancer Smite Evil Uses, Silver Pyromancer Holy Fire Sacred Ratio / +1 arcane", summary = "Five Nations p. 122, level 2: SilverPyromancerSacredFlameCasterLevelBonus = if(2>=1,1,0); SilverPyromancerTurnUndeadStackLevel = if(2>=2,2,0); SilverPyromancerSmiteEvilUses = if(2>=3,1,0); SilverPyromancerHolyFireSacredRatio = if(2>=5,100,if(2>=4,50,0)).", qualification = "partial", execution = "partial", note = "Boundary: Silver Flame membership, qualifying fire spells, sacred flame caster level, turning, smites and sacred damage conversion require explicit religious and encounter evidence." },
+  { level = 3, name = "Silver Pyromancer 3: Silver Pyromancer Sacred Flame Caster Level Bonus, Silver Pyromancer Turn Undead Stack Level, Silver Pyromancer Smite Evil Uses, Silver Pyromancer Holy Fire Sacred Ratio / +1 arcane", summary = "Five Nations p. 122, level 3: SilverPyromancerSacredFlameCasterLevelBonus = if(3>=1,1,0); SilverPyromancerTurnUndeadStackLevel = if(3>=2,3,0); SilverPyromancerSmiteEvilUses = if(3>=3,1,0); SilverPyromancerHolyFireSacredRatio = if(3>=5,100,if(3>=4,50,0)).", qualification = "partial", execution = "partial", note = "Boundary: Silver Flame membership, qualifying fire spells, sacred flame caster level, turning, smites and sacred damage conversion require explicit religious and encounter evidence." },
+  { level = 4, name = "Silver Pyromancer 4: Silver Pyromancer Sacred Flame Caster Level Bonus, Silver Pyromancer Turn Undead Stack Level, Silver Pyromancer Smite Evil Uses, Silver Pyromancer Holy Fire Sacred Ratio / +1 arcane", summary = "Five Nations p. 122, level 4: SilverPyromancerSacredFlameCasterLevelBonus = if(4>=1,1,0); SilverPyromancerTurnUndeadStackLevel = if(4>=2,4,0); SilverPyromancerSmiteEvilUses = if(4>=3,1,0); SilverPyromancerHolyFireSacredRatio = if(4>=5,100,if(4>=4,50,0)).", qualification = "partial", execution = "partial", note = "Boundary: Silver Flame membership, qualifying fire spells, sacred flame caster level, turning, smites and sacred damage conversion require explicit religious and encounter evidence." },
+  { level = 5, name = "Silver Pyromancer 5: Silver Pyromancer Sacred Flame Caster Level Bonus, Silver Pyromancer Turn Undead Stack Level, Silver Pyromancer Smite Evil Uses, Silver Pyromancer Holy Fire Sacred Ratio / +1 arcane", summary = "Five Nations p. 122, level 5: SilverPyromancerSacredFlameCasterLevelBonus = if(5>=1,1,0); SilverPyromancerTurnUndeadStackLevel = if(5>=2,5,0); SilverPyromancerSmiteEvilUses = if(5>=3,1,0); SilverPyromancerHolyFireSacredRatio = if(5>=5,100,if(5>=4,50,0)).", qualification = "partial", execution = "partial", note = "Boundary: Silver Flame membership, qualifying fire spells, sacred flame caster level, turning, smites and sacred damage conversion require explicit religious and encounter evidence." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "SilverPyromancerSacredFlameCasterLevelBonus", values = { value = "if(CLASSLEVEL>=1,1,0)" } },
+  { at_level = 1, name = "SilverPyromancerTurnUndeadStackLevel", values = { value = "if(CLASSLEVEL>=2,CLASSLEVEL,0)" } },
+  { at_level = 1, name = "SilverPyromancerSmiteEvilUses", values = { value = "if(CLASSLEVEL>=3,1,0)" } },
+  { at_level = 1, name = "SilverPyromancerHolyFireSacredRatio", values = { value = "if(CLASSLEVEL>=5,100,if(CLASSLEVEL>=4,50,0))" } },
+]
+

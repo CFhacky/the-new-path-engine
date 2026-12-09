@@ -1,0 +1,1272 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Specific Magic Armor & Shields (3)
+# ==============================================================================
+
+[[equipment]]
+id = "Crimson Coat of Ilpharaz"
+name = "Crimson Coat of Ilpharaz"
+cost_gp = 35160.0
+weight_lb = 15.0
+armor_bonus = 6
+max_dex_bonus = 6
+armor_check_penalty = 0
+arcane_failure_percent = 10
+type_tags = ["Magic", "Armor", "Light", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Leather"
+proficiency = "Leather"
+page = 142
+summary = "+4 leather armor (AC +6 total). 3/day command: ignite harmlessly in crimson flame (torch illumination) granting +4 deflection bonus to AC and fire resistance 15 for 7 rounds. Moderate abjuration; CL 7th."
+
+[[equipment]]
+id = "Mithralmist Shirt"
+name = "Mithralmist Shirt"
+cost_gp = 26100.0
+weight_lb = 10.0
+armor_bonus = 6
+max_dex_bonus = 6
+armor_check_penalty = 0
+arcane_failure_percent = 10
+type_tags = ["Magic", "Armor", "Light", "Mithral", "Specific"]
+slot = "body"
+base_item = "Chain Shirt"
+material = "Mithral"
+proficiency = "Chain Shirt"
+page = 143
+summary = "+2 mithral chain shirt (AC +6 total). 7/day swift/free action fill own square with silver mist (20% concealment for 1 min); 1/day assume gaseous form for up to 10 minutes. Moderate conjuration/transmutation; CL 7th."
+
+[[equipment]]
+id = "Spiteful Imp"
+name = "Spiteful Imp"
+cost_gp = 35365.0
+weight_lb = 5.0
+armor_bonus = 3
+armor_check_penalty = 0
+arcane_failure_percent = 5
+type_tags = ["Magic", "Shield", "Buckler", "Metal", "Specific"]
+slot = "shield"
+slots = 0
+base_item = "Buckler"
+proficiency = "Buckler"
+page = 144
+summary = "+2 animated steel buckler (AC +3 shield total). 1/day command: carved imp face spits burning venom up to 15 ft. (ranged touch +8) dealing 1d4+6 fire damage plus poison (Fort DC 17, 1d10 Con/1d10 Con). Strong transmutation; CL 12th."
+
+# ==============================================================================
+# Rings (4)
+# ==============================================================================
+
+[[equipment]]
+id = "Ring of Arcane Might"
+name = "Ring of Arcane Might"
+cost_gp = 20000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 144
+summary = "Grants +1 bonus to arcane caster level for caster level checks, spell penetration checks, and level-dependent variables of all arcane spells cast. Moderate abjuration; CL 8th."
+
+[[equipment]]
+id = "Ring of Lore"
+name = "Ring of Lore"
+cost_gp = 23500.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 144
+summary = "Command 1/week each: use legend lore and stone tell (CL 12th); continuously enables using Search to locate magic traps (glyphs, runes, sigils, symbols) as a Rogue. Strong divination; CL 12th."
+
+[[equipment]]
+id = "Ring of Spell-Battle"
+name = "Ring of Spell-Battle"
+cost_gp = 67600.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 144
+summary = "Sense all spellcasting within 60 ft. (Spellcraft DC 15 + spell level to identify unseen casts); 1/day immediate action after identifying a spell, automatically counterspell it or redirect its target/origin within 60 ft. Strong divination; CL 14th."
+
+[[equipment]]
+id = "Ring of Theurgy"
+name = "Ring of Theurgy"
+cost_gp = 20000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 145
+summary = "Stores up to 3 cast spells: prepared arcane casters transfer a stored spell into an intentionally open slot as a move action; spontaneous arcane casters expend a matching slot to cast a stored spell once (expending it from the ring). Moderate universal; CL 12th."
+
+# ==============================================================================
+# Rods & Metamagic Rods (17)
+# ==============================================================================
+
+[[equipment]]
+id = "Rod of Fury"
+name = "Rod of Fury"
+cost_gp = 26800.0
+weight_lb = 5.0
+slot = "none"
+base_item = "Rod"
+type_tags = ["Magic", "Rod"]
+page = 145
+summary = "50 charges. Expend an arcane spell slot (1st–5th) and 1 charge to gain a deflection AC bonus equal to slot level for 10 min, or release a 30-ft. energy ray dealing 2d6 damage per slot level. Moderate abjuration/evocation; CL 9th."
+
+[[equipment]]
+id = "Rod of Interference"
+name = "Rod of Interference"
+cost_gp = 72000.0
+weight_lb = 5.0
+slot = "none"
+base_item = "Rod"
+type_tags = ["Magic", "Rod"]
+page = 145
+summary = "3/day fire a 60-ft. ranged touch ray forcing target to succeed on a DC 19 Will save or lose access to spells, spell-like abilities, and supernatural abilities for 1 minute. Strong abjuration; CL 15th."
+
+[[equipment]]
+id = "Warlock's Scepter"
+name = "Warlock's Scepter"
+cost_gp = 28305.0
+weight_lb = 6.0
+slot = "weapon"
+base_item = "Mace (Light)"
+proficiency = "Mace (Light)"
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+type_tags = ["Magic", "Rod", "Weapon", "Simple", "Melee", "Bludgeoning"]
+page = 146
+summary = "+1 light mace (50 charges) granting +1 profane bonus on Eldritch Blast ranged touch attacks; expend 1–3 charges as a free action to add +1d6, +2d6, or +4d6 damage to next Eldritch Blast. Moderate evocation; CL 11th."
+
+[[equipment]]
+id = "Lesser Metamagic Rod of Cooperation"
+name = "Lesser Metamagic Rod of Cooperation"
+cost_gp = 2700.0
+weight_lb = 5.0
+slot = "none"
+base_item = "Rod"
+type_tags = ["Magic", "Rod"]
+page = 145
+summary = "3/day cast up to 3rd-level spells as though using Cooperative Spell without increasing slot level or casting time. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Metamagic Rod of Cooperation"
+name = "Metamagic Rod of Cooperation"
+cost_gp = 10500.0
+weight_lb = 5.0
+slot = "none"
+base_item = "Rod"
+type_tags = ["Magic", "Rod"]
+page = 145
+summary = "3/day cast up to 6th-level spells as though using Cooperative Spell without increasing slot level or casting time. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Greater Metamagic Rod of Cooperation"
+name = "Greater Metamagic Rod of Cooperation"
+cost_gp = 24300.0
+weight_lb = 5.0
+slot = "none"
+base_item = "Rod"
+type_tags = ["Magic", "Rod"]
+page = 145
+summary = "3/day cast up to 9th-level spells as though using Cooperative Spell without increasing slot level or casting time. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Lesser Metamagic Rod of Sculpting"
+name = "Lesser Metamagic Rod of Sculpting"
+cost_gp = 5400.0
+weight_lb = 5.0
+slot = "none"
+base_item = "Rod"
+type_tags = ["Magic", "Rod"]
+page = 146
+summary = "3/day cast up to 3rd-level area spells as though using Sculpt Spell without increasing slot level or casting time. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Metamagic Rod of Sculpting"
+name = "Metamagic Rod of Sculpting"
+cost_gp = 21600.0
+weight_lb = 5.0
+slot = "none"
+base_item = "Rod"
+type_tags = ["Magic", "Rod"]
+page = 146
+summary = "3/day cast up to 6th-level area spells as though using Sculpt Spell without increasing slot level or casting time. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Greater Metamagic Rod of Sculpting"
+name = "Greater Metamagic Rod of Sculpting"
+cost_gp = 48600.0
+weight_lb = 5.0
+slot = "none"
+base_item = "Rod"
+type_tags = ["Magic", "Rod"]
+page = 146
+summary = "3/day cast up to 9th-level area spells as though using Sculpt Spell without increasing slot level or casting time. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Lesser Metamagic Rod of Substitution (Acid)"
+name = "Lesser Metamagic Rod of Substitution (Acid)"
+cost_gp = 2700.0
+weight_lb = 5.0
+slot = "none"
+base_item = "Rod"
+type_tags = ["Magic", "Rod"]
+page = 146
+summary = "3/day cast up to 3rd-level energy spells substituting acid via Energy Substitution without increasing slot level or casting time. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Metamagic Rod of Substitution (Acid)"
+name = "Metamagic Rod of Substitution (Acid)"
+cost_gp = 10500.0
+weight_lb = 5.0
+slot = "none"
+base_item = "Rod"
+type_tags = ["Magic", "Rod"]
+page = 146
+summary = "3/day cast up to 6th-level energy spells substituting acid via Energy Substitution without increasing slot level or casting time. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Greater Metamagic Rod of Substitution (Acid)"
+name = "Greater Metamagic Rod of Substitution (Acid)"
+cost_gp = 24300.0
+weight_lb = 5.0
+slot = "none"
+base_item = "Rod"
+type_tags = ["Magic", "Rod"]
+page = 146
+summary = "3/day cast up to 9th-level energy spells substituting acid via Energy Substitution without increasing slot level or casting time. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Lesser Metamagic Rod of Substitution (Cold)"
+name = "Lesser Metamagic Rod of Substitution (Cold)"
+cost_gp = 2700.0
+weight_lb = 5.0
+slot = "none"
+base_item = "Rod"
+type_tags = ["Magic", "Rod"]
+page = 146
+summary = "3/day cast up to 3rd-level energy spells substituting cold via Energy Substitution without increasing slot level or casting time. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Metamagic Rod of Substitution (Cold)"
+name = "Metamagic Rod of Substitution (Cold)"
+cost_gp = 10500.0
+weight_lb = 5.0
+slot = "none"
+base_item = "Rod"
+type_tags = ["Magic", "Rod"]
+page = 146
+summary = "3/day cast up to 6th-level energy spells substituting cold via Energy Substitution without increasing slot level or casting time. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Greater Metamagic Rod of Substitution (Cold)"
+name = "Greater Metamagic Rod of Substitution (Cold)"
+cost_gp = 24300.0
+weight_lb = 5.0
+slot = "none"
+base_item = "Rod"
+type_tags = ["Magic", "Rod"]
+page = 146
+summary = "3/day cast up to 9th-level energy spells substituting cold via Energy Substitution without increasing slot level or casting time. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Lesser Metamagic Rod of Substitution (Electricity)"
+name = "Lesser Metamagic Rod of Substitution (Electricity)"
+cost_gp = 2700.0
+weight_lb = 5.0
+slot = "none"
+base_item = "Rod"
+type_tags = ["Magic", "Rod"]
+page = 146
+summary = "3/day cast up to 3rd-level energy spells substituting electricity via Energy Substitution without increasing slot level or casting time. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Metamagic Rod of Substitution (Electricity)"
+name = "Metamagic Rod of Substitution (Electricity)"
+cost_gp = 10500.0
+weight_lb = 5.0
+slot = "none"
+base_item = "Rod"
+type_tags = ["Magic", "Rod"]
+page = 146
+summary = "3/day cast up to 6th-level energy spells substituting electricity via Energy Substitution without increasing slot level or casting time. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Greater Metamagic Rod of Substitution (Electricity)"
+name = "Greater Metamagic Rod of Substitution (Electricity)"
+cost_gp = 24300.0
+weight_lb = 5.0
+slot = "none"
+base_item = "Rod"
+type_tags = ["Magic", "Rod"]
+page = 146
+summary = "3/day cast up to 9th-level energy spells substituting electricity via Energy Substitution without increasing slot level or casting time. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Lesser Metamagic Rod of Substitution (Fire)"
+name = "Lesser Metamagic Rod of Substitution (Fire)"
+cost_gp = 2700.0
+weight_lb = 5.0
+slot = "none"
+base_item = "Rod"
+type_tags = ["Magic", "Rod"]
+page = 146
+summary = "3/day cast up to 3rd-level energy spells substituting fire via Energy Substitution without increasing slot level or casting time. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Metamagic Rod of Substitution (Fire)"
+name = "Metamagic Rod of Substitution (Fire)"
+cost_gp = 10500.0
+weight_lb = 5.0
+slot = "none"
+base_item = "Rod"
+type_tags = ["Magic", "Rod"]
+page = 146
+summary = "3/day cast up to 6th-level energy spells substituting fire via Energy Substitution without increasing slot level or casting time. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Greater Metamagic Rod of Substitution (Fire)"
+name = "Greater Metamagic Rod of Substitution (Fire)"
+cost_gp = 24300.0
+weight_lb = 5.0
+slot = "none"
+base_item = "Rod"
+type_tags = ["Magic", "Rod"]
+page = 146
+summary = "3/day cast up to 9th-level energy spells substituting fire via Energy Substitution without increasing slot level or casting time. Strong universal; CL 17th."
+
+# ==============================================================================
+# Staffs (10)
+# ==============================================================================
+
+[[equipment]]
+id = "Staff of Entrapment"
+name = "Staff of Entrapment"
+cost_gp = 36750.0
+weight_lb = 5.0
+slot = "none"
+base_item = "Staff"
+type_tags = ["Magic", "Staff"]
+page = 146
+summary = "50 charges: bands of steel (1 charge), hold monster (1 charge), forcecage (2 charges, plus ruby dust), dimensional lock (2 charges). Strong conjuration/evocation; CL 15th."
+
+[[equipment]]
+id = "Staff of Ethereal Action"
+name = "Staff of Ethereal Action"
+cost_gp = 57300.0
+weight_lb = 5.0
+slot = "none"
+base_item = "Staff"
+type_tags = ["Magic", "Staff"]
+page = 146
+summary = "50 charges: see invisibility (1 charge), blink (1 charge), ethereal jaunt (2 charges), ghostform (2 charges). Strong transmutation; CL 15th."
+
+[[equipment]]
+id = "Staff of Eyes"
+name = "Staff of Eyes"
+cost_gp = 34700.0
+weight_lb = 5.0
+slot = "none"
+base_item = "Staff"
+type_tags = ["Magic", "Staff"]
+page = 146
+summary = "50 charges: arcane eye (1 charge), prying eyes (1 charge), eyebite (2 charges). Moderate divination/necromancy; CL 11th."
+
+[[equipment]]
+id = "Staff of Fiendish Darkness"
+name = "Staff of Fiendish Darkness"
+cost_gp = 98200.0
+weight_lb = 5.0
+slot = "none"
+base_item = "Staff"
+type_tags = ["Magic", "Staff"]
+page = 147
+summary = "50 charges: darkness (1 charge), enervation (1 charge), fiendform (2 charges), summon monster VII (evil creatures only, 2 charges). Strong conjuration/necromancy; CL 13th."
+
+[[equipment]]
+id = "Staff of Mastery"
+name = "Staff of Mastery"
+cost_gp = 223000.0
+weight_lb = 5.0
+slot = "weapon"
+base_item = "Quarterstaff"
+proficiency = "Quarterstaff"
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+type_tags = ["Magic", "Staff", "Weapon", "Simple", "Melee", "Bludgeoning", "Double"]
+page = 147
+summary = "+4 axiomatic clouting/+1 quarterstaff (50 charges): suggestion (1 charge), charm monster (1 charge), dominate person (1 charge), mass suggestion (2 charges), dominate monster (2 charges). Strong enchantment; CL 17th."
+
+[[equipment]]
+id = "Staff of Night"
+name = "Staff of Night"
+cost_gp = 30000.0
+weight_lb = 5.0
+slot = "none"
+base_item = "Staff"
+type_tags = ["Magic", "Staff"]
+page = 147
+summary = "50 charges: sleep (1 charge), darkvision (1 charge), deep slumber (1 charge), wall of gloom (1 charge), nightmare (2 charges). Moderate enchantment/illusion; CL 9th."
+
+[[equipment]]
+id = "Staff of Opening"
+name = "Staff of Opening"
+cost_gp = 42200.0
+weight_lb = 5.0
+slot = "none"
+base_item = "Staff"
+type_tags = ["Magic", "Staff"]
+page = 147
+summary = "50 charges: knock (1 charge), dispel magic (1 charge), passwall (2 charges), disintegrate (2 charges). Moderate transmutation; CL 11th."
+
+[[equipment]]
+id = "Staff of Skulls"
+name = "Staff of Skulls"
+cost_gp = 39200.0
+weight_lb = 5.0
+slot = "none"
+base_item = "Staff"
+type_tags = ["Magic", "Staff"]
+page = 147
+summary = "50 charges: animate dead (1 charge, plus onyx),waves of fatigue (1 charge), circle of death (2 charges, plus black pearl), finger of death (2 charges). Strong necromancy; CL 13th."
+
+[[equipment]]
+id = "Staff of Transportation"
+name = "Staff of Transportation"
+cost_gp = 67500.0
+weight_lb = 5.0
+slot = "none"
+base_item = "Staff"
+type_tags = ["Magic", "Staff"]
+page = 147
+summary = "50 charges: expeditious retreat (1 charge), fly (1 charge), dimension door (1 charge), teleport (2 charges), greater teleport (3 charges). Strong conjuration; CL 13th."
+
+[[equipment]]
+id = "Staff of Vision"
+name = "Staff of Vision"
+cost_gp = 42800.0
+weight_lb = 5.0
+slot = "none"
+base_item = "Staff"
+type_tags = ["Magic", "Staff"]
+page = 147
+summary = "50 charges: detect secret doors (1 charge), see invisibility (1 charge), clairaudience/clairvoyance (1 charge), scrying (2 charges), true seeing (2 charges, plus ointment). Moderate divination; CL 11th."
+
+# ==============================================================================
+# Wondrous Items & Bardic Instruments (28)
+# ==============================================================================
+
+[[equipment]]
+id = "Aroma of Curdled Death"
+name = "Aroma of Curdled Death"
+cost_gp = 4500.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Consumable"]
+page = 147
+summary = "Single-use shattered flask fills 20-ft. radius for 10 rounds as cloudkill: <=3 HD die (no save), 4–6 HD die (Fort DC 17 or 1d4 Con), 7+ HD take 1d4 Con/round (Fort DC 17 half). Moderate conjuration; CL 9th."
+
+[[equipment]]
+id = "Aroma of Dreams"
+name = "Aroma of Dreams"
+cost_gp = 1500.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Consumable"]
+page = 147
+summary = "Single-use broken vial releases soothing vapor in a 15-ft. radius putting up to 10 HD of living creatures (<=10 HD each) to sleep for 5 minutes (Will DC 14 negates). Faint enchantment; CL 5th."
+
+[[equipment]]
+id = "Belt of Many Pockets"
+name = "Belt of Many Pockets"
+cost_gp = 11000.0
+weight_lb = 1.0
+slot = "waist"
+type_tags = ["Magic", "Wondrous", "Belt", "Container"]
+page = 147
+summary = "Contains 64 small extradimensional pouches (10 lb. / 1 cu. ft. each; 640 lb. total capacity, 1 lb. worn weight); retrieving any stored item is a move action without AoO; includes familiar pouch. Moderate conjuration; CL 9th."
+
+[[equipment]]
+id = "Belt of Spell Resistance"
+name = "Belt of Spell Resistance"
+cost_gp = 90000.0
+weight_lb = 1.0
+slot = "waist"
+type_tags = ["Magic", "Wondrous", "Belt"]
+page = 148
+summary = "Grants wearer spell resistance 21. Strong abjuration; CL 15th."
+
+[[equipment]]
+id = "Book of Blood"
+name = "Book of Blood"
+cost_gp = 21300.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Book", "Spellbook"]
+page = 148
+summary = "Fireproof, waterproof locked 45-page spellbook (1 page per spell regardless of level); 1/day summon a yeth hound for 9 rounds, and 1/day cast finger of death (Fort DC 20) by sacrificing 1 permanent hit point. Strong necromancy; CL 13th."
+
+[[equipment]]
+id = "Chasuble of Fell Power"
+name = "Chasuble of Fell Power"
+cost_gp = 8000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Amulet"]
+page = 148
+summary = "Lesser chasuble worn at throat: adds +1d6 damage to Eldritch Blast or any damaging [Chaotic] spell cast by wearer. Moderate evocation [chaotic]; CL 9th."
+
+[[equipment]]
+id = "Chasuble of Fell Power (Greater)"
+name = "Chasuble of Fell Power (Greater)"
+cost_gp = 18000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Amulet"]
+page = 148
+summary = "Greater chasuble worn at throat: adds +2d6 damage to Eldritch Blast or any damaging [Chaotic] spell cast by wearer. Strong evocation [chaotic]; CL 12th."
+
+[[equipment]]
+id = "Contract of Nepthas"
+name = "Contract of Nepthas"
+cost_gp = 1400.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Consumable"]
+page = 148
+summary = "Single-use golden parchment contract binding two willing signatories: breaking the written terms inflicts lesser geas/blindness-deafness curse (no save) and alerts the other party. Moderate enchantment; CL 9th."
+
+[[equipment]]
+id = "Dust of Dispersion"
+name = "Dust of Dispersion"
+cost_gp = 2100.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Consumable"]
+page = 148
+summary = "Single-use pouch scattered over a 10-ft.-radius area grants 50% miss chance against rays and ranged touch attacks passing through the dust for 5 rounds. Moderate abjuration; CL 7th."
+
+[[equipment]]
+id = "Dyrr's Impervious Vestment"
+name = "Dyrr's Impervious Vestment"
+cost_gp = 123000.0
+weight_lb = 3.0
+armor_bonus = 9
+slot = "body"
+type_tags = ["Magic", "Wondrous", "Robe"]
+page = 148
+summary = "Silk robe granting a +9 armor bonus to AC and 1/day blade barrier on command (CL 15th, Reflex DC 19). Strong abjuration/evocation; CL 15th."
+
+[[equipment]]
+id = "Fochlucan Bandore"
+name = "Fochlucan Bandore"
+cost_gp = 1900.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Instrument"]
+page = 148
+summary = "Masterwork string instrument (+1 competence to Bardic Music checks/DCs; inflicts 1 negative level if <2 Perform ranks). 1/day each: faerie fire, light, mending, flare (CL 3rd). Faint evocation; CL 3rd."
+
+[[equipment]]
+id = "Mac-Fuirmidh Cittern"
+name = "Mac-Fuirmidh Cittern"
+cost_gp = 2900.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Instrument"]
+page = 148
+summary = "Masterwork string instrument (+2 competence to Bardic Music; 1 negative level if <4 Perform ranks). 1/day each: barkskin, cure light wounds, mage armor, sleep (CL 5th). Faint conjuration; CL 5th."
+
+[[equipment]]
+id = "Doss Lute"
+name = "Doss Lute"
+cost_gp = 9800.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Instrument"]
+page = 148
+summary = "Masterwork string instrument (+3 competence to Bardic Music; 1 negative level if <6 Perform ranks). 1/day each: delay poison, hold animal, mirror image, protection from energy (fire) (CL 7th). Moderate abjuration; CL 7th."
+
+[[equipment]]
+id = "Canaith Mandolin"
+name = "Canaith Mandolin"
+cost_gp = 23400.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Instrument"]
+page = 148
+summary = "Masterwork string instrument (+4 competence to Bardic Music; 1 negative level if <8 Perform ranks). 1/day each: cure serious wounds, dispel magic, protection from energy (electricity), sleet storm (CL 9th). Moderate conjuration; CL 9th."
+
+[[equipment]]
+id = "Cli Lyre"
+name = "Cli Lyre"
+cost_gp = 37600.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Instrument"]
+page = 148
+summary = "Masterwork string instrument (+5 competence to Bardic Music; 1 negative level if <10 Perform ranks). 1/day each: control winds, dimension door, stone shape, transmute rock to mud, wall of fire (CL 11th). Moderate transmutation; CL 11th."
+
+[[equipment]]
+id = "Anstruth Harp"
+name = "Anstruth Harp"
+cost_gp = 60000.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Instrument"]
+page = 148
+summary = "Masterwork string instrument (+6 competence to Bardic Music; 1 negative level if <12 Perform ranks). 1/day each: control weather, cure critical wounds, magicjars/speak with plants, wall of thorns (CL 13th). Strong conjuration; CL 13th."
+
+[[equipment]]
+id = "Ollamh Harp"
+name = "Ollamh Harp"
+cost_gp = 83000.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Instrument"]
+page = 148
+summary = "Masterwork string instrument (+7 competence to Bardic Music; 1 negative level if <14 Perform ranks). 1/day each: confusion, control plants, fire storm, Otto's irresistible dance, repulsion (CL 15th). Strong enchantment; CL 15th."
+
+[[equipment]]
+id = "Grimoire Arcanamacha"
+name = "Grimoire Arcanamacha"
+cost_gp = 0.0
+weight_lb = 2.0
+slot = "none"
+type_tags = ["Book"]
+page = 63
+summary = "Ancient Suel martial-arcane treatise written in Ancient Suloise; studying it (or training under an initiate) unlocks entry into the Suel Arcanamach prestige class."
+
+[[equipment]]
+id = "Lenses of Darkness"
+name = "Lenses of Darkness"
+cost_gp = 7700.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Eyegear"]
+page = 149
+summary = "Smoked crystal lenses negate light sensitivity/light blindness and grant a +4 resistance bonus on saves against [Light] spells, pattern illusions, and blinding flashes. Faint abjuration; CL 3rd."
+
+[[equipment]]
+id = "Phoenix Helm"
+name = "Phoenix Helm"
+cost_gp = 53000.0
+weight_lb = 3.0
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Headgear"]
+page = 149
+summary = "Grants low-light vision, endows wearer with endure elements (cold), and if slain by hp damage, consumes and resurrects wearer next round in a 10-ft. burst of 5d6 fire damage (becomes nonmagical afterward). Strong conjuration; CL 13th."
+
+[[equipment]]
+id = "Powder of the Black Veil"
+name = "Powder of the Black Veil"
+cost_gp = 750.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Consumable"]
+page = 149
+summary = "Single-use packet hurled to create a 10-ft. cube of blinding soot: creatures inside are blinded for 1d4 rounds (Fort/Will DC 13 negates) and sight through the cube is blocked for 1 round. Faint conjuration; CL 3rd."
+
+[[equipment]]
+id = "Rug of Welcome"
+name = "Rug of Welcome"
+cost_gp = 30000.0
+weight_lb = 15.0
+slot = "none"
+type_tags = ["Magic", "Wondrous"]
+page = 149
+summary = "6-ft.-by-9-ft. flying carpet (as carpet of flying) that stiffens into a wall-like barrier on command or animates to grapple intruders stepping onto it without speaking the password. Strong transmutation; CL 13th."
+
+[[equipment]]
+id = "Sending Stones"
+name = "Sending Stones"
+cost_gp = 15000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous"]
+page = 149
+summary = "Matched pair of carved stones: 1/day holder of one stone can transmit a 25-word sending (as the spell) to the holder of the mate stone, who may immediately reply in 25 words. Moderate evocation; CL 7th."
+
+[[equipment]]
+id = "Thought Bottle"
+name = "Thought Bottle"
+cost_gp = 20000.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Flask"]
+page = 149
+summary = "Stores memories, up to 3 prepared spells, or current XP total (paying a flat 500 XP fee to record current XP, allowing later restoration after level drain or XP expenditure). Strong conjuration; CL 15th."
+
+[[equipment]]
+id = "Vest of Resistance (+1)"
+name = "Vest of Resistance (+1)"
+cost_gp = 1000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Shirt"]
+page = 149
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Resistance", source = { source = "CAr p.149", reason = "Vest of Resistance (+1)" } } }, source = { source = "CAr p.149", reason = "Vest of Resistance (+1)" } },
+]
+summary = "Torso vest granting a +1 resistance bonus on all saving throws (Fortitude, Reflex, and Will). Faint abjuration; CL 5th."
+
+[[equipment]]
+id = "Vest of Resistance (+2)"
+name = "Vest of Resistance (+2)"
+cost_gp = 4000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Shirt"]
+page = 149
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Resistance", source = { source = "CAr p.149", reason = "Vest of Resistance (+2)" } } }, source = { source = "CAr p.149", reason = "Vest of Resistance (+2)" } },
+]
+summary = "Torso vest granting a +2 resistance bonus on all saving throws (Fortitude, Reflex, and Will). Faint abjuration; CL 5th."
+
+[[equipment]]
+id = "Vest of Resistance (+3)"
+name = "Vest of Resistance (+3)"
+cost_gp = 9000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Shirt"]
+page = 149
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Resistance", source = { source = "CAr p.149", reason = "Vest of Resistance (+3)" } } }, source = { source = "CAr p.149", reason = "Vest of Resistance (+3)" } },
+]
+summary = "Torso vest granting a +3 resistance bonus on all saving throws (Fortitude, Reflex, and Will). Faint abjuration; CL 5th."
+
+[[equipment]]
+id = "Vest of Resistance (+4)"
+name = "Vest of Resistance (+4)"
+cost_gp = 16000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Shirt"]
+page = 149
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Resistance", source = { source = "CAr p.149", reason = "Vest of Resistance (+4)" } } }, source = { source = "CAr p.149", reason = "Vest of Resistance (+4)" } },
+]
+summary = "Torso vest granting a +4 resistance bonus on all saving throws (Fortitude, Reflex, and Will). Faint abjuration; CL 5th."
+
+[[equipment]]
+id = "Vest of Resistance (+5)"
+name = "Vest of Resistance (+5)"
+cost_gp = 25000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Shirt"]
+page = 149
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Resistance", source = { source = "CAr p.149", reason = "Vest of Resistance (+5)" } } }, source = { source = "CAr p.149", reason = "Vest of Resistance (+5)" } },
+]
+summary = "Torso vest granting a +5 resistance bonus on all saving throws (Fortitude, Reflex, and Will). Faint abjuration; CL 5th."
+
+# ==============================================================================
+# Alternative Spellbooks, Tattoos & Spell Tokens (18)
+# ==============================================================================
+
+[[equipment]]
+id = "Spellbook (Book of Geometry)"
+name = "Spellbook (Book of Geometry)"
+cost_gp = 15.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Goods", "Tools", "Spellbook"]
+page = 40
+summary = "100-page Geometer's spellbook: every spell inscribed via Book of Geometry occupies exactly 1 page regardless of spell level."
+
+[[equipment]]
+id = "Spellbook (Parchment)"
+name = "Spellbook (Parchment)"
+cost_gp = 10.0
+weight_lb = 2.0
+slot = "none"
+type_tags = ["Goods", "Tools", "Spellbook"]
+page = 186
+summary = "100-page parchment spellbook (hardness 0, 1 hp)."
+
+[[equipment]]
+id = "Spellbook (Linen Paper)"
+name = "Spellbook (Linen Paper)"
+cost_gp = 20.0
+weight_lb = 2.0
+slot = "none"
+type_tags = ["Goods", "Tools", "Spellbook"]
+page = 186
+summary = "100-page fine linen-paper spellbook (hardness 0, 2 hp)."
+
+[[equipment]]
+id = "Spellbook (Vellum)"
+name = "Spellbook (Vellum)"
+cost_gp = 50.0
+weight_lb = 2.0
+slot = "none"
+type_tags = ["Goods", "Tools", "Spellbook"]
+page = 186
+summary = "100-page calfskin vellum spellbook (hardness 1, 3 hp)."
+
+[[equipment]]
+id = "Spellbook (Bone)"
+name = "Spellbook (Bone)"
+cost_gp = 100.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Goods", "Tools", "Spellbook"]
+page = 186
+summary = "100-plate thin bone spellbook (hardness 6, 4 hp)."
+
+[[equipment]]
+id = "Spellbook (Ivory)"
+name = "Spellbook (Ivory)"
+cost_gp = 100.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Goods", "Tools", "Spellbook"]
+page = 186
+summary = "100-plate carved ivory spellbook (hardness 6, 4 hp)."
+
+[[equipment]]
+id = "Spellbook (Metal Foil)"
+name = "Spellbook (Metal Foil)"
+cost_gp = 500.0
+weight_lb = 20.0
+slot = "none"
+type_tags = ["Goods", "Tools", "Spellbook", "Metal"]
+page = 186
+summary = "100-leaf hammered metal foil spellbook (hardness 10, 10 hp)."
+
+[[equipment]]
+id = "Spellbook Tattoo (Hand or Foot)"
+name = "Spellbook Tattoo (Hand or Foot)"
+cost_gp = 200.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Goods", "Tools", "Spellbook"]
+page = 186
+summary = "Arcane skin-tattoo spellbook region (Craft [Calligraphy/Painting] DC 15, 200 gp/page): holds 1 page equivalent."
+
+[[equipment]]
+id = "Spellbook Tattoo (Face or Posterior Arm)"
+name = "Spellbook Tattoo (Face or Posterior Arm)"
+cost_gp = 400.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Goods", "Tools", "Spellbook"]
+page = 186
+summary = "Arcane skin-tattoo spellbook region (200 gp/page): holds 2 page equivalents."
+
+[[equipment]]
+id = "Spellbook Tattoo (Forearm or Upper Arm)"
+name = "Spellbook Tattoo (Forearm or Upper Arm)"
+cost_gp = 600.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Goods", "Tools", "Spellbook"]
+page = 186
+summary = "Arcane skin-tattoo spellbook region (200 gp/page): holds 3 page equivalents."
+
+[[equipment]]
+id = "Spellbook Tattoo (Scalp, Lower Back, or Posterior Leg)"
+name = "Spellbook Tattoo (Scalp, Lower Back, or Posterior Leg)"
+cost_gp = 800.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Goods", "Tools", "Spellbook"]
+page = 186
+summary = "Arcane skin-tattoo spellbook region (200 gp/page): holds 4 page equivalents (requires mirror to study)."
+
+[[equipment]]
+id = "Spellbook Tattoo (Upper or Lower Leg)"
+name = "Spellbook Tattoo (Upper or Lower Leg)"
+cost_gp = 1000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Goods", "Tools", "Spellbook"]
+page = 186
+summary = "Arcane skin-tattoo spellbook region (200 gp/page): holds 5 page equivalents."
+
+[[equipment]]
+id = "Spellbook Tattoo (Chest or Abdomen)"
+name = "Spellbook Tattoo (Chest or Abdomen)"
+cost_gp = 1200.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Goods", "Tools", "Spellbook"]
+page = 186
+summary = "Arcane skin-tattoo spellbook region (200 gp/page): holds 6 page equivalents."
+
+[[equipment]]
+id = "Spellbook Tattoo (Upper Back)"
+name = "Spellbook Tattoo (Upper Back)"
+cost_gp = 2000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Goods", "Tools", "Spellbook"]
+page = 186
+summary = "Arcane skin-tattoo spellbook region (200 gp/page): holds 10 page equivalents (requires mirrors to study)."
+
+[[equipment]]
+id = "Spellbook Token (Sling Stone)"
+name = "Spellbook Token (Sling Stone)"
+cost_gp = 1.0
+weight_lb = 0.5
+slot = "none"
+type_tags = ["Goods", "Tools", "Spellbook"]
+page = 187
+summary = "Engraved stone token spellbook holding 1 page equivalent (normal 100 gp/page scribing ink cost applies)."
+
+[[equipment]]
+id = "Spellbook Token (Cobblestone or Rod)"
+name = "Spellbook Token (Cobblestone or Rod)"
+cost_gp = 1.0
+weight_lb = 2.0
+slot = "none"
+type_tags = ["Goods", "Tools", "Spellbook"]
+page = 187
+summary = "Engraved cobblestone or rod spellbook holding 4 page equivalents."
+
+[[equipment]]
+id = "Spellbook Token (Club)"
+name = "Spellbook Token (Club)"
+cost_gp = 1.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Goods", "Tools", "Spellbook"]
+page = 187
+summary = "Carved wooden club spellbook holding 6 page equivalents."
+
+[[equipment]]
+id = "Spellbook Token (Staff)"
+name = "Spellbook Token (Staff)"
+cost_gp = 1.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Goods", "Tools", "Spellbook"]
+page = 187
+summary = "Carved wooden staff spellbook holding 9 page equivalents."
+
+# ==============================================================================
+# Equipment Modifiers: Armor, Shield & Weapon Special Abilities (9)
+# ==============================================================================
+
+[[equipment_modifiers]]
+id = "Armor ~ Death Ward"
+name = "Death Ward"
+plus = 1
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "1/day immediate action ignore one death effect, energy drain, or negative energy effect."
+page = 142
+
+[[equipment_modifiers]]
+id = "Shield ~ Death Ward"
+name = "Death Ward"
+plus = 1
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "1/day immediate action ignore one death effect, energy drain, or negative energy effect."
+page = 142
+
+[[equipment_modifiers]]
+id = "Armor ~ Magic-Eating"
+name = "Magic-Eating"
+plus = 3
+spell_resistance = "13"
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Grants SR 13; whenever an enemy spell fails to penetrate this SR, wearer gains 1d8 temporary hit points for 10 minutes."
+page = 143
+
+[[equipment_modifiers]]
+id = "Shield ~ Magic-Eating"
+name = "Magic-Eating"
+plus = 3
+spell_resistance = "13"
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "Grants SR 13; whenever an enemy spell fails to penetrate this SR, wearer gains 1d8 temporary hit points for 10 minutes."
+page = 143
+
+[[equipment_modifiers]]
+id = "Armor ~ Proof against Transmutation"
+name = "Proof against Transmutation"
+plus = 5
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Wearer is immune to involuntary transmutation effects that alter physical form (baleful polymorph, flesh to stone, disintegrate's dust destruction, polymorph any object)."
+page = 143
+
+[[equipment_modifiers]]
+id = "Shield ~ Proof against Transmutation"
+name = "Proof against Transmutation"
+plus = 5
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "Wearer is immune to involuntary transmutation effects that alter physical form (baleful polymorph, flesh to stone, disintegrate's dust destruction, polymorph any object)."
+page = 143
+
+[[equipment_modifiers]]
+id = "Weapon ~ Clouting"
+name = "Clouting"
+plus = 3
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "On hit, target must succeed on a DC 19 Fortitude save or be knocked 10 ft. back (falling prone if blocked) and make a second DC 19 Fortitude save or be stunned for 1 round."
+page = 143
+
+[[equipment_modifiers]]
+id = "Weapon ~ Magebane"
+name = "Magebane"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Against any creature able to cast arcane spells or use invocations, weapon enhancement bonus increases by +2 and attacks deal +2d6 bonus damage."
+page = 143
+
+[[equipment_modifiers]]
+id = "Weapon ~ Skillful"
+name = "Skillful"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee"] }], min_count = 1 } }]
+summary = "Wielder is automatically proficient with this melee weapon, and wielder's base attack bonus with it increases to at least 3/4 of total character level."
+page = 144
+
+# ==============================================================================
+# Equipment Modifiers: Starmetal Special Material (6)
+# ==============================================================================
+
+[[equipment_modifiers]]
+id = "Starmetal (Ammunition)"
+name = "Starmetal (Ammunition)"
+cost_gp = 100.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Ammunition"]
+item_types = ["Metal", "Starmetal", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "CAr p.141", reason = "Starmetal (Ammunition)" } } }, source = { source = "CAr p.141", reason = "Starmetal (Ammunition)" } },
+]
+summary = "Hardness 20, 40 hp/in.; bypasses DR/adamantine and hardness <20, and deals +1d6 extra damage to extraplanar creatures while on the Material Plane (+100 gp per missile, masterwork included)."
+page = 141
+
+[[equipment_modifiers]]
+id = "Starmetal (Armor/Light)"
+name = "Starmetal (Light Armor)"
+cost_gp = 5000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Light"]
+item_types = ["Metal", "Starmetal", "Masterwork"]
+armor_check_penalty_delta = 1
+damage_reduction = ["1/-"]
+summary = "Green meteoric metal (hardness 20, 40 hp/in.): grants DR 1/- and includes masterwork quality (ACP lessened by 1)."
+page = 141
+
+[[equipment_modifiers]]
+id = "Starmetal (Armor/Medium)"
+name = "Starmetal (Medium Armor)"
+cost_gp = 10000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Medium"]
+item_types = ["Metal", "Starmetal", "Masterwork"]
+armor_check_penalty_delta = 1
+damage_reduction = ["2/-"]
+summary = "Green meteoric metal (hardness 20, 40 hp/in.): grants DR 2/- and includes masterwork quality (ACP lessened by 1)."
+page = 141
+
+[[equipment_modifiers]]
+id = "Starmetal (Armor/Heavy)"
+name = "Starmetal (Heavy Armor)"
+cost_gp = 15000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Heavy"]
+item_types = ["Metal", "Starmetal", "Masterwork"]
+armor_check_penalty_delta = 1
+damage_reduction = ["3/-"]
+summary = "Green meteoric metal (hardness 20, 40 hp/in.): grants DR 3/- and includes masterwork quality (ACP lessened by 1)."
+page = 141
+
+[[equipment_modifiers]]
+id = "Starmetal (Shield)"
+name = "Starmetal (Shield)"
+cost_gp = 2000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Shield"]
+item_types = ["Metal", "Starmetal", "Masterwork"]
+armor_check_penalty_delta = 1
+summary = "Green meteoric metal shield (hardness 20, 40 hp/in., +1/3 hp); includes masterwork quality (ACP lessened by 1)."
+page = 141
+
+[[equipment_modifiers]]
+id = "Starmetal (Weapon)"
+name = "Starmetal (Weapon)"
+cost_gp = 5000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon"]
+item_types = ["Metal", "Starmetal", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "CAr p.141", reason = "Starmetal (Weapon)" } } }, source = { source = "CAr p.141", reason = "Starmetal (Weapon)" } },
+]
+summary = "Hardness 20, 40 hp/in.; bypasses DR/adamantine and hardness <20, deals +1d6 extra damage to extraplanar creatures while on the Material Plane, and includes masterwork (+1 attack)."
+page = 141
+
+# ==============================================================================
+# Equipment Modifiers: Spellbook Covers, Locks & Magical Protections (16)
+# ==============================================================================
+
+[[equipment_modifiers]]
+id = "Spellbook ~ Leather Cover"
+name = "Leather Cover"
+cost_gp = 5.0
+weight_lb = 1.0
+type_tags = ["Mundane", "Spellbook"]
+item_types = ["Spellbook"]
+summary = "Standard stitched leather spellbook cover (hardness 2, 5 hp)."
+page = 186
+
+[[equipment_modifiers]]
+id = "Spellbook ~ Thin Wood Cover"
+name = "Thin Wood Cover"
+cost_gp = 20.0
+weight_lb = 1.0
+type_tags = ["Mundane", "Spellbook"]
+item_types = ["Spellbook", "Wooden"]
+summary = "Hardwood spellbook boards (hardness 5, 5 hp)."
+page = 186
+
+[[equipment_modifiers]]
+id = "Spellbook ~ Soft Metal Cover"
+name = "Soft Metal Cover"
+cost_gp = 100.0
+weight_lb = 5.0
+type_tags = ["Mundane", "Spellbook"]
+item_types = ["Spellbook", "Metal"]
+summary = "Copper, brass, or silver spellbook plates (hardness 7, 10 hp)."
+page = 186
+
+[[equipment_modifiers]]
+id = "Spellbook ~ Hard Metal Cover"
+name = "Hard Metal Cover"
+cost_gp = 200.0
+weight_lb = 5.0
+type_tags = ["Mundane", "Spellbook"]
+item_types = ["Spellbook", "Metal"]
+summary = "Iron, steel, or bronze spellbook plates (hardness 10, 20 hp)."
+page = 186
+
+[[equipment_modifiers]]
+id = "Spellbook ~ Dragonhide Cover"
+name = "Dragonhide Cover"
+cost_gp = 200.0
+weight_lb = 2.0
+type_tags = ["MasterworkQuality", "Spellbook"]
+item_types = ["Spellbook", "Dragonhide", "Nonmetal"]
+summary = "Tanned dragonhide spellbook binding (hardness 10, 10 hp)."
+page = 186
+
+[[equipment_modifiers]]
+id = "Spellbook ~ Lock (Very Simple)"
+name = "Lock (Very Simple)"
+cost_gp = 20.0
+type_tags = ["Mundane", "Spellbook"]
+item_types = ["Spellbook"]
+summary = "Clasped spellbook lock (Open Lock DC 20)."
+page = 186
+
+[[equipment_modifiers]]
+id = "Spellbook ~ Lock (Average)"
+name = "Lock (Average)"
+cost_gp = 40.0
+type_tags = ["Mundane", "Spellbook"]
+item_types = ["Spellbook"]
+summary = "Clasped spellbook lock (Open Lock DC 25)."
+page = 186
+
+[[equipment_modifiers]]
+id = "Spellbook ~ Lock (Good)"
+name = "Lock (Good)"
+cost_gp = 80.0
+type_tags = ["Mundane", "Spellbook"]
+item_types = ["Spellbook"]
+summary = "Clasped spellbook lock (Open Lock DC 30)."
+page = 186
+
+[[equipment_modifiers]]
+id = "Spellbook ~ Lock (Amazing)"
+name = "Lock (Amazing)"
+cost_gp = 150.0
+type_tags = ["Mundane", "Spellbook"]
+item_types = ["Spellbook"]
+summary = "Clasped spellbook lock (Open Lock DC 40)."
+page = 186
+
+[[equipment_modifiers]]
+id = "Spellbook ~ Fireproof"
+name = "Fireproof"
+cost_gp = 1000.0
+type_tags = ["Magic", "Spellbook"]
+item_types = ["Spellbook"]
+summary = "Spellbook is completely immune to natural and magical fire damage."
+page = 186
+
+[[equipment_modifiers]]
+id = "Spellbook ~ Waterproof"
+name = "Waterproof"
+cost_gp = 1000.0
+type_tags = ["Magic", "Spellbook"]
+item_types = ["Spellbook"]
+summary = "Spellbook is completely impervious to immersion and water damage."
+page = 186
+
+[[equipment_modifiers]]
+id = "Spellbook ~ Energy Resistant (Minor)"
+name = "Energy Resistant (Minor)"
+cost_gp = 1000.0
+type_tags = ["Magic", "Spellbook"]
+item_types = ["Spellbook"]
+summary = "Spellbook has resistance 5 to acid, cold, electricity, fire, and sonic damage."
+page = 186
+
+[[equipment_modifiers]]
+id = "Spellbook ~ Energy Resistant (Major)"
+name = "Energy Resistant (Major)"
+cost_gp = 3000.0
+replaces = ["Spellbook ~ Energy Resistant (Minor)"]
+type_tags = ["Magic", "Spellbook"]
+item_types = ["Spellbook"]
+summary = "Spellbook has resistance 12 to acid, cold, electricity, fire, and sonic damage."
+page = 186
+
+[[equipment_modifiers]]
+id = "Spellbook ~ Glamered"
+name = "Glamered"
+cost_gp = 2000.0
+type_tags = ["Magic", "Spellbook"]
+item_types = ["Spellbook"]
+summary = "Illusion disguises the spellbook as a mundane book or object of similar size and weight."
+page = 187
+
+[[equipment_modifiers]]
+id = "Spellbook ~ Levitating"
+name = "Levitating"
+cost_gp = 2000.0
+type_tags = ["Magic", "Spellbook"]
+item_types = ["Spellbook"]
+summary = "Command causes the spellbook to hover open at eye level and follow its owner at up to 30 ft./round."
+page = 187
+
+[[equipment_modifiers]]
+id = "Spellbook ~ Pungent"
+name = "Pungent"
+cost_gp = 2000.0
+type_tags = ["Magic", "Spellbook"]
+item_types = ["Spellbook"]
+summary = "Repels bookworms, mold, vermin, and pests automatically."
+page = 187

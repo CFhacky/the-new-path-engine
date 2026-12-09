@@ -1,0 +1,57 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Curated Module — Lightbringer Cleric
+# (Curated from Expedition to Castle Ravenloft, p. 206: Lightbringers Guild
+#  1st-Level Cleric Substitution Level & Component Positive-Energy ACFs)
+# ==============================================================================
+
+[[variants]]
+id = "lightbringer_cleric:sub:lightbringer_cleric"
+name = "Lightbringer Cleric"
+target_class = "Cleric"
+kind = "substitution"
+replaces = ["Turn or Rebuke Undead", "Domain Granted Power"]
+spellcaster_advance = true
+grants = [
+  { level = 1, name = "Destroy Undead", summary = "Su (Replaces Turn Undead): (3 + Cha mod)/day standard action channel positive energy in a 30-ft. burst dealing 1d6 damage per Cleric level to all undead within 30 ft. (Will DC 10 + 1/2 Cleric level + Cha mod halves; turn resistance reduces damage; counts as Turn Undead for feats and prerequisites)." },
+  { level = 1, name = "True Daylight & Positive Healing", summary = "Ex/Su (Replaces Domain Granted Power): Expend 1 daily Turn/Destroy Undead use to empower a cast daylight spell into true sunlight for 1d4 rounds against light-vulnerable creatures (True Daylight), or expend 1 daily use to gain Fast Healing 2 for 5 rounds (Positive Healing)." },
+]
+summary = "Req: Non-evil member of the Lightbringers undead-hunting guild, Knowledge (Religion) 1 rank. 1st-level Cleric substitution level replacing Turn Undead with 30-ft. burst Destroy Undead (1d6/level) and trading Domain Granted Power(s) for True Daylight and/or Positive Healing (Fast Healing 2 for 5 rounds)."
+page = 206
+
+[[variants]]
+id = "lightbringer_cleric:acf:destroy_undead"
+name = "Destroy Undead (Lightbringer Cleric)"
+target_class = "Cleric"
+kind = "acf"
+replaces = ["Turn or Rebuke Undead"]
+grants = [
+  { level = 1, name = "Destroy Undead", summary = "Su: (3 + Cha mod)/day standard action unleash a 30-ft. positive-energy burst dealing 1d6 damage per Cleric level to all undead in range (Will DC 10 + 1/2 Cleric level + Cha mod halves; turn resistance reduces damage; counts as Turn Undead for prerequisites and spending turn attempts)." },
+]
+summary = "Lightbringer Cleric 1st-level positive-energy option replacing standard Turn Undead with a 30-ft. radiant burst dealing 1d6 damage/Cleric level to undead."
+page = 206
+
+[[variants]]
+id = "lightbringer_cleric:acf:true_daylight"
+name = "True Daylight (Lightbringer Cleric)"
+target_class = "Cleric"
+kind = "acf"
+replaces = ["Domain Granted Power"]
+grants = [
+  { level = 1, name = "True Daylight", summary = "Ex: Expend 1 daily Turn/Destroy Undead attempt when casting daylight to infuse its 10-ft. bright radius with true natural sunlight for 1d4 rounds, fully harming or destroying sunlight-vulnerable creatures such as vampires and wraiths." },
+]
+summary = "Lightbringer Cleric 1st-level option trading one Domain's granted power for the ability to spend a Turn/Destroy Undead attempt to turn a cast daylight spell into true sunlight."
+page = 206
+
+[[variants]]
+id = "lightbringer_cleric:acf:positive_healing"
+name = "Positive Healing (Lightbringer Cleric)"
+target_class = "Cleric"
+kind = "acf"
+replaces = ["Domain Granted Power"]
+grants = [
+  { level = 1, name = "Positive Healing", summary = "Su: Expend 1 daily Turn/Destroy Undead attempt as a standard action to gain Fast Healing 2 for 5 rounds (restoring 10 HP total)." },
+]
+summary = "Lightbringer Cleric 1st-level option trading one Domain's granted power for the ability to spend a Turn/Destroy Undead attempt to gain Fast Healing 2 for 5 rounds."
+page = 206

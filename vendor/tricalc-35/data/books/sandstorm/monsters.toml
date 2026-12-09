@@ -1,0 +1,929 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Sandstorm — Chapter 6: Monsters & Creature Templates (pp. 137–195)
+#   - 5 Creature Templates (Dry Lich, Dustform Creature, Half-Janni,
+#     Mirage Mullah, Lycanthrope [Werecrocodile])
+#   - 44 Waste Monsters & Desert Animals (with strict RHD/LA & playability)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Creature Templates (5)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Dry Lich"
+name = "Dry Lich"
+kind = "acquired"
+playable = true
+playability = "playable"
+level_adjustment = 5
+cr_adjustment = 3
+ability_adjustments = { STR = 2, WIS = 4, CHA = 2 }
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Augmented"]
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["10/bludgeoning and magic"]
+type_tags = ["Template", "Acquired", "Undead"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Dry Lich natural armor" } } }, source = { source = "sandstorm", reason = "Dry Lich natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Unholy Toughness (Ex: add Cha bonus x total HD to hit points)" }, source = { source = "sandstorm", reason = "Dry Lich trait" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Five Canopic Jars (rejuvenates in 1d10 days until all 5 jars—hardness 10, 20 HP each—are destroyed)" }, source = { source = "sandstorm", reason = "Dry Lich trait" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Desiccating Touch (Su: 5d6 desiccation + 1d4 Con drain on failed Fort)" }, source = { source = "sandstorm", reason = "Dry Lich special attack" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Aura of Despair (Su: 60 ft., shaken on failed Will) & Turn Resistance +4" }, source = { source = "sandstorm", reason = "Dry Lich special quality" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Fast Healing 2 (in arid areas), Immunities (cold, dehydration, fire, polymorph, mind-affecting, undead traits), Water Vulnerability" }, source = { source = "sandstorm", reason = "Dry Lich special quality" } },
+]
+summary = "Acquired undead template bestowed by the Sere Rite (granted at Walker in the Waste 10). Converts all HD to d12 + Cha bonus HP/HD (Unholy Toughness), +5 natural armor, Str +2 / Wis +4 / Cha +2, DR 10/bludgeoning and magic, Turn Resistance +4, Fast Healing 2 in arid areas, 5 Canopic Jar phylacteries, Desiccating Touch (5d6 + 1d4 Con drain), Aura of Despair, and fire/cold/undead immunities. CR +3; LA +5."
+page = 155
+
+[[templates]]
+id = "Dustform Creature"
+name = "Dustform Creature"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { STR = 4, DEX = -2 }
+hit_die_override = "d10"
+type_override = "Construct"
+subtypes = ["Augmented"]
+vision = ["Blindsight (60 ft.)", "Darkvision (60 ft.)"]
+damage_reduction = ["5/magic"]
+type_tags = ["Template", "Acquired", "Construct"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Dustform natural armor" } } }, source = { source = "sandstorm", reason = "Dustform natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Breath Weapon (Su: 10-ft. cone of blinding sand every 1d4 rounds)" }, source = { source = "sandstorm", reason = "Dustform special attack" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Dust Cloud on Destruction (20-ft. obscuring grit cloud) & Construct Traits (Con —, Int —)" }, source = { source = "sandstorm", reason = "Dustform special quality" } },
+]
+summary = "Acquired template transforming a corporeal living creature into compacted desert sand (Construct [Augmented], mindless Int —, Con —). Gains d10 HD + Construct bonus HP, +5 natural armor, Str +4, Dex -2, DR 5/magic (10/magic at 12+ HD), blindsight 60 ft., 10-ft. sand-breath cone, and collapses into a 20-ft. dust cloud at 0 HP. CR +1 (or +2 at 10+ HD); non-playable."
+page = 161
+
+[[templates]]
+id = "Half-Janni"
+name = "Half-Janni"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 1
+ability_adjustments = { STR = 2, DEX = 2, INT = 2, WIS = 2 }
+type_override = "Outsider"
+subtypes = ["Native"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Inherited", "Outsider"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Half-Janni natural armor" } } }, source = { source = "sandstorm", reason = "Half-Janni natural armor" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "improved initiative" }, ignore_prerequisites = true }, source = { source = "sandstorm", reason = "Half-Janni bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Flight (Su: fly at land speed, good maneuverability, up to Con score rounds/burst)" }, source = { source = "sandstorm", reason = "Half-Janni trait" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Fire Resistance 5 & Scaling Genie SLAs (Enlarge/Reduce Person, Invisibility, Speak with Animals, Create Food and Water, Ethereal Jaunt)" }, source = { source = "sandstorm", reason = "Half-Janni SLAs" } },
+]
+summary = "Inherited template for corporeal humanoids/giants of janni descent (becomes Outsider [Native]). Gains +1 natural armor, +2 Str/Dex/Int/Wis, bonus Improved Initiative feat, Fire Resistance 5, short-burst supernatural flight (good), and HD-scaling genie SLAs (Enlarge/Reduce Person, Speak with Animals, Invisibility, Create Food and Water, Ethereal Jaunt). CR +1 (+2 at 9+ HD); LA +3."
+page = 164
+
+[[templates]]
+id = "Mirage Mullah"
+name = "Mirage Mullah"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 2
+ability_adjustments = { DEX = 2, INT = 2, WIS = 2, CHA = 6 }
+hit_die_override = "d6"
+type_override = "Fey"
+subtypes = ["Augmented"]
+vision = ["Low-Light"]
+damage_reduction = ["10/cold iron"]
+type_tags = ["Template", "Acquired", "Fey"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Mirage Mullah natural armor" } } }, source = { source = "sandstorm", reason = "Mirage Mullah natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Oasis Bound (suffers 1d4 Con drain/hour beyond 300 ft. from home oasis)" }, source = { source = "sandstorm", reason = "Mirage Mullah curse" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Mirage Veil, Fast Healing 5 (in oasis), & Fey Illusion/Thirst SLAs" }, source = { source = "sandstorm", reason = "Mirage Mullah traits" } },
+]
+summary = "Acquired fey template cursing greedy oasis-claimants into treacherous mirage lords (Fey [Augmented]). Gains +2 natural armor, +2 Dex/Int/Wis, +6 Cha, DR 10/cold iron, Fast Healing 5 within bound oasis, Hallucinatory Terrain/Mirage Arcana/Tormenting Thirst SLAs, and Oasis Bound tether. CR +2; non-playable."
+page = 174
+
+[[templates]]
+id = "Lycanthrope (Werecrocodile)"
+name = "Lycanthrope (Werecrocodile)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { WIS = 2 }
+racial_hd = 3
+subtypes = ["Shapechanger"]
+vision = ["Low-Light"]
+damage_reduction = ["10/silver"]
+type_tags = ["Template", "Lycanthrope", "Shapechanger"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Lycanthrope natural armor" } } }, source = { source = "sandstorm", reason = "Lycanthrope natural armor" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "iron will" }, ignore_prerequisites = true }, source = { source = "sandstorm", reason = "Lycanthrope bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Alternate Form (Crocodile & Hybrid: +8 Str, +2 Dex, +4 Con, +4 NA, swim 30 ft., bite 1d8 / tail slap 1d12, Improved Grab, Hold Breath)" }, source = { source = "sandstorm", reason = "Werecrocodile form" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Crocodile Empathy (+4) & Curse of Lycanthropy (Fort DC 15)" }, source = { source = "sandstorm", reason = "Werecrocodile trait" } },
+]
+summary = "Natural (LA +3, DR 10/silver) or Afflicted (LA +2, DR 5/silver) lycanthrope template based on a 3-HD Medium Crocodile. Adds 3 Animal RHD, +2 Wis, +2 natural armor in all forms, bonus Iron Will, Crocodile Empathy, and hybrid/crocodile form (+8 Str, +2 Dex, +4 Con, swim 30 ft., Hold Breath, Improved Grab). CR +2; LA +3."
+page = 167
+
+# ------------------------------------------------------------------------------
+# Section 2: Sandstorm Monsters (37, pp. 138–192; Dire Hawk in races_of_the_wild)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Ashen Husk"
+name = "Ashen Husk"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 4, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Dehydrating Aura (Su: 30 ft., 1d4 nonlethal heat + fatigue, Fort DC 12)" }, source = { source = "sandstorm", reason = "Ashen Husk special attack" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Create Spawn & Undead Traits (Acid/Electricity/Cold Resistance 5)" }, source = { source = "sandstorm", reason = "Ashen Husk special quality" } },
+]
+summary = "CR 3 · 2d12 HD (13 hp) · Medium Undead · Speed 30 ft. · AC 13 (+3 natural) · Slam 1d6+3 · SA: Dehydrating Aura (30 ft., Fort DC 12 or 1d4 nonlethal heat & fatigue), Create Spawn · SQ: Acid/Cold/Electricity Resistance 5, darkvision 60 ft., undead traits."
+page = 138
+
+[[races]]
+id = "Ashworm"
+name = "Ashworm"
+size = "L"
+speed_feet = 30
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 8, CON = 4, INT = -9, CHA = -4 }
+vision = ["Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burrow 30 ft., Climb 10 ft., Evasive Diver (Ex), & Poison Sting (1d4 Str/2d4 Str, Fort DC 13)" }, source = { source = "sandstorm", reason = "Ashworm traits" } },
+]
+summary = "CR 2 · 3d10+6 HD (22 hp) · Large Magical Beast · Speed 30 ft., burrow 30 ft., climb 10 ft. · AC 13 (-1 size, +4 natural) · Bite 1d8+4 and Sting 1d4+2 + poison (Fort DC 13, 1d4 Str/2d4 Str) · SQ: Blind, tremorsense 60 ft., Evasive Diver (leaps 30 ft. out of sand)."
+page = 140
+
+[[races]]
+id = "Camelopardel"
+name = "Camelopardel"
+size = "L"
+speed_feet = 50
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 8, DEX = 4, CON = 6, INT = 2, WIS = 6, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "cohort_only"
+level_adjustment = 2
+racial_hd = 6
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "SLAs (Create Water 3/day, Purify Food and Drink at will, Cure Light Wounds 3/day, Neutralize Poison 1/day)" }, source = { source = "sandstorm", reason = "Camelopardel SLAs" } },
+]
+summary = "CR 4 · 6d10+18 HD (51 hp) · Large Magical Beast (NG) · Speed 50 ft. · AC 16 (-1 size, +2 Dex, +5 natural) · 2 Hooves 1d6+4 and Horns 1d8+2 · SA/SQ: Oasis-guardian SLAs (Create Water, Cure Light Wounds, Neutralize Poison), Heat Protection Level 2, Scent; LA +2 (cohort)."
+page = 143
+
+[[races]]
+id = "Chelicera"
+name = "Chelicera"
+size = "L"
+speed_feet = 40
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 10, DEX = 6, CON = 8, INT = -4, WIS = 4, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Tremorsense (60 ft.)"]
+damage_reduction = ["10/magic"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab, Blood Drain (1d4 Con), Poison (Fort DC 19), & Spell Mimicry / Sound Imitation (Su)" }, source = { source = "sandstorm", reason = "Chelicera abilities" } },
+]
+summary = "CR 8 · 10d10+40 HD (95 hp) · Large Magical Beast · Speed 40 ft., burrow 20 ft., climb 20 ft. · AC 21 (-1 size, +3 Dex, +9 natural) · Bite 2d6+5 + poison and 2 Claws 1d6+2 · SA: Blood Drain, Improved Grab, Voice/Spell Mimicry · SQ: DR 10/magic, SR 19, tremorsense 60 ft."
+page = 144
+
+[[races]]
+id = "Crawling Apocalypse"
+name = "Crawling Apocalypse"
+size = "G"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 20, DEX = -2, WIS = 6, CHA = 8 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+damage_reduction = ["10/-"]
+playability = "non_playable"
+racial_hd = 20
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 16, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Despair (Su: Will DC 24 paralyzes 1d4 rounds), Mummy Rot (Su: Fort DC 24), Improved Grab, Constrict" }, source = { source = "sandstorm", reason = "Crawling Apocalypse attacks" } },
+]
+summary = "CR 11 · 20d12 HD (130 hp) · Gargantuan Undead · Speed 30 ft., burrow 30 ft. · AC 21 (-4 size, -1 Dex, +16 natural) · 2 Tentacles 2d8+10 + mummy rot and 8 Arms 1d6+5 · SA: Despair (Will DC 24), Mummy Rot (Fort DC 24), Constrict · SQ: DR 10/—, tremorsense 60 ft., vulnerability to fire, undead traits."
+page = 145
+
+[[races]]
+id = "Cursed Cold One (Gelun)"
+name = "Cursed Cold One (Gelun)"
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 2, CON = 4, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 1
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Heat Leech Touch (+1d6 cold) & Freeze in Cold (<60°F slows/paralyzes; immune to ambient heat)" }, source = { source = "sandstorm", reason = "Gelun traits" } },
+]
+summary = "CR 2 · 2d8+4 HD (13 hp) · Medium Monstrous Humanoid (Cold) · Speed 30 ft. · AC 12 (+2 natural) · SA: Chilling Touch (+1d6 cold / heat drain) · SQ: Immunity to cold & ambient desert heat, vulnerability to fire, freezes sluggish/helpless below 60°F; Favored Class: Fighter; LA +1."
+page = 147
+
+[[races]]
+id = "Protoceratops"
+name = "Protoceratops"
+size = "M"
+speed_feet = 30
+creature_type = "Animal"
+ability_adjustments = { STR = 6, CON = 8, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Powerful Charge (2d6+6) & Scent" }, source = { source = "sandstorm", reason = "Protoceratops traits" } },
+]
+summary = "CR 3 · 4d8+16 HD (34 hp) · Medium Animal (Dinosaur) · Speed 30 ft. · AC 15 (+5 natural) · Gore/Beak 1d8+4 · SA: Powerful Charge (2d6+6) · SQ: Heat Protection Level 1, low-light vision, scent."
+page = 147
+
+[[races]]
+id = "Diprotodon"
+name = "Diprotodon"
+size = "L"
+speed_feet = 30
+creature_type = "Animal"
+ability_adjustments = { STR = 14, CON = 10, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Trample (2d6+10, Reflex DC 21) & Scent" }, source = { source = "sandstorm", reason = "Diprotodon traits" } },
+]
+summary = "CR 5 · 9d8+45 HD (85 hp) · Large Animal · Speed 30 ft. · AC 15 (-1 size, +6 natural) · Bite 2d6+10 · SA: Trample 2d6+10 (Reflex DC 21 half) · SQ: Low-light vision, scent."
+page = 148
+
+[[races]]
+id = "Dire Hippopotamus"
+name = "Dire Hippopotamus"
+size = "H"
+speed_feet = 30
+creature_type = "Animal"
+ability_adjustments = { STR = 24, DEX = -2, CON = 16, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 18
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab, Swallow Whole, Trample (2d8+18), Capsize, & Hold Breath" }, source = { source = "sandstorm", reason = "Dire Hippopotamus traits" } },
+]
+summary = "CR 14 · 18d8+144 HD (225 hp) · Huge Animal · Speed 30 ft., swim 30 ft. · AC 19 (-2 size, -1 Dex, +12 natural) · Bite 4d8+18 · SA: Improved Grab, Swallow Whole, Trample 2d8+18, Capsize · SQ: Hold Breath, low-light vision, scent."
+page = 149
+
+[[races]]
+id = "Dire Jackal"
+name = "Dire Jackal"
+size = "L"
+speed_feet = 50
+creature_type = "Animal"
+ability_adjustments = { STR = 8, DEX = 6, CON = 6, INT = -8, WIS = 2, CHA = -2 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Trip (Ex) & Scent" }, source = { source = "sandstorm", reason = "Dire Jackal traits" } },
+]
+summary = "CR 2 · 4d8+12 HD (30 hp) · Large Animal · Speed 50 ft. · AC 15 (-1 size, +3 Dex, +3 natural) · Bite 1d8+6 + Trip · SQ: Heat Endurance, low-light vision, scent."
+page = 150
+
+[[races]]
+id = "Dire Puma"
+name = "Dire Puma"
+size = "L"
+speed_feet = 40
+creature_type = "Animal"
+ability_adjustments = { STR = 10, DEX = 8, CON = 6, INT = -8, WIS = 2, CHA = -2 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Pounce, Improved Grab, Rake (1d6+2), & Scent" }, source = { source = "sandstorm", reason = "Dire Puma traits" } },
+]
+summary = "CR 4 · 6d8+18 HD (45 hp) · Large Animal · Speed 40 ft., climb 20 ft. · AC 17 (-1 size, +4 Dex, +4 natural) · 2 Claws 1d6+5 and Bite 1d8+2 · SA: Pounce, Improved Grab, Rake 1d6+2 · SQ: Low-light vision, scent."
+page = 151
+
+[[races]]
+id = "Dire Tortoise"
+name = "Dire Tortoise"
+size = "H"
+speed_feet = 20
+creature_type = "Animal"
+ability_adjustments = { STR = 16, DEX = -4, CON = 14, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Lightning Strike (Ex: always acts in a surprise round) & Trample (2d8+12)" }, source = { source = "sandstorm", reason = "Dire Tortoise traits" } },
+]
+summary = "CR 8 · 14d8+98 HD (161 hp) · Huge Animal · Speed 20 ft., burrow 10 ft. · AC 21 (-2 size, -2 Dex, +15 natural) · Bite 2d8+12 · SA: Lightning Strike (automatically acts in surprise round), Trample 2d8+12 · SQ: Heat Protection Level 2, low-light vision."
+page = 151
+
+[[races]]
+id = "Dire Vulture"
+name = "Dire Vulture"
+size = "L"
+speed_feet = 10
+creature_type = "Animal"
+ability_adjustments = { STR = 12, DEX = 4, CON = 10, INT = -8, WIS = 4, CHA = -4 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 60 ft. (average), Stench/Retch, & Scent" }, source = { source = "sandstorm", reason = "Dire Vulture traits" } },
+]
+summary = "CR 5 · 8d8+40 HD (76 hp) · Large Animal · Speed 10 ft., fly 60 ft. (average) · AC 16 (-1 size, +2 Dex, +5 natural) · Bite 2d6+9 · SQ: +4 saves vs. disease, Heat Endurance, low-light vision, scent."
+page = 152
+
+[[races]]
+id = "Dune Hag"
+name = "Dune Hag"
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 8, DEX = 2, CON = 4, INT = 2, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 2
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Blinding Sand Spit, Mimicry, Mirage SLAs (Change Self, Fog Cloud/Haboob, Whispering Sand), & SR 16" }, source = { source = "sandstorm", reason = "Dune Hag traits" } },
+]
+summary = "CR 4 · 6d8+12 HD (39 hp) · Medium Monstrous Humanoid · Speed 30 ft. · AC 18 (+1 Dex, +7 natural) · 2 Claws 1d4+4 · SA: Scorching/Blinding Grasp, Mirage SLAs · SQ: Darkvision 60 ft., Heat Protection Level 2, SR 16; LA +2."
+page = 158
+
+[[races]]
+id = "Dune Stalker"
+name = "Dune Stalker"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Earth", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 6, DEX = 8, CON = 6, INT = 2, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Kiss of Death (Su: sonic vibration against helpless/pinned or flat-footed quarry, Fort DC 16 death) & Sonic Nose-Blast" }, source = { source = "sandstorm", reason = "Dune Stalker attacks" } },
+]
+summary = "CR 6 · 6d8+18 HD (45 hp) · Medium Outsider (Earth, Evil, Extraplanar) · Speed 40 ft. · AC 20 (+4 Dex, +6 natural) · 2 Claws 1d6+3 · SA: Sonic Reverberation Cone, Kiss of Death (Fort DC 16) · SQ: SR 17, tremorsense 60 ft., faultless tracking."
+page = 159
+
+[[races]]
+id = "Dust Twister"
+name = "Dust Twister"
+size = "L"
+speed_feet = 50
+creature_type = "Elemental"
+subtypes = ["Air", "Earth", "Extraplanar"]
+ability_adjustments = { STR = 8, DEX = 12, CON = 8, INT = -4, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["5/-"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 50 ft. (perfect), Abrasive Vortex (Ex: 2d6 scouring + engulf), & Elemental Traits" }, source = { source = "sandstorm", reason = "Dust Twister traits" } },
+]
+summary = "CR 6 · 8d8+32 HD (68 hp) · Large Elemental (Air, Earth, Extraplanar) · Speed 50 ft., fly 50 ft. (perfect) · AC 20 (-1 size, +6 Dex, +5 natural) · Slam 2d6+6 · SA: Abrasive Whirlwind Vortex · SQ: DR 5/—, darkvision 60 ft., elemental traits."
+page = 160
+
+[[races]]
+id = "Dustblight"
+name = "Dustblight"
+size = "L"
+speed_feet = 40
+creature_type = "Elemental"
+subtypes = ["Earth", "Evil"]
+ability_adjustments = { STR = 10, DEX = 2, CON = 6, INT = -4, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Crumbling Strike (sunders metal/stone), Burrow 40 ft., & Elemental Traits" }, source = { source = "sandstorm", reason = "Dustblight traits" } },
+]
+summary = "CR 4 · 6d8+18 HD (45 hp) · Large Elemental (Earth, Evil) · Speed 40 ft., burrow 40 ft. · AC 16 (-1 size, +1 Dex, +6 natural) · 2 Claws 1d8+5 · SA: Rust/Erode Metal & Stone · SQ: Darkvision 60 ft., tremorsense 60 ft., elemental traits."
+page = 160
+
+[[races]]
+id = "Forlorn Husk"
+name = "Forlorn Husk"
+size = "M"
+speed_feet = 40
+creature_type = "Undead"
+ability_adjustments = { STR = 10, DEX = 6, INT = -2, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["5/slashing"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Drain Moisture (Su: grapple drains 2d6 desiccation + 1d4 Con), Improved Grab, & Create Ashen Husk Spawn" }, source = { source = "sandstorm", reason = "Forlorn Husk attacks" } },
+]
+summary = "CR 5 · 6d12 HD (39 hp) · Medium Undead · Speed 40 ft. · AC 19 (+3 Dex, +6 natural) · 2 Claws 1d6+5 · SA: Improved Grab, Drain Moisture (2d6 desiccation + 1d4 Con), Create Spawn · SQ: DR 5/slashing, Turn Resistance +2, undead traits."
+page = 162
+
+[[races]]
+id = "Sand Golem"
+name = "Sand Golem"
+size = "L"
+speed_feet = 20
+creature_type = "Construct"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 16, DEX = -2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+damage_reduction = ["10/adamantine"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Stifle/Suffocate (Ex), Abrasive Dust Cloud, & Immunity to Magic (Vitrify/Fuse Sand slow/freeze; Transmute Stone to Sand heals)" }, source = { source = "sandstorm", reason = "Sand Golem traits" } },
+]
+summary = "CR 8 · 12d10+30 HD (96 hp) · Large Construct (Earth; Mindless) · Speed 20 ft., burrow 20 ft. · AC 19 (-1 size, -1 Dex, +11 natural) · 2 Slams 2d8+8 · SA: Engulf/Suffocate in Sand, Blinding Dust · SQ: DR 10/adamantine, Immunity to Magic, construct traits."
+page = 163
+
+[[races]]
+id = "Ironthorn"
+name = "Ironthorn"
+size = "L"
+speed_feet = 5
+creature_type = "Plant"
+ability_adjustments = { STR = 14, DEX = -4, CON = 12, INT = -9, CHA = -6 }
+vision = ["Tremorsense (60 ft.)"]
+damage_reduction = ["10/slashing"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Impale (Ex: 2d6+7), Sleep-Paralysis Poison Thorns, & Plant Traits" }, source = { source = "sandstorm", reason = "Ironthorn traits" } },
+]
+summary = "CR 6 · 10d8+60 HD (105 hp) · Large Plant (Mindless) · Speed 5 ft. · AC 17 (-1 size, -2 Dex, +10 natural) · 2 Vines 1d6+7 + Improved Grab + Impale on Thorns · SQ: DR 10/slashing, Electricity/Fire Resistance 10, tremorsense 60 ft., plant traits."
+page = 166
+
+[[races]]
+id = "Marrulurk"
+name = "Marrulurk"
+size = "S"
+speed_feet = 20
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 2, DEX = 6, CON = 4, WIS = 6, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 1
+racial_hd = 3
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide,Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "sandstorm", reason = "Marrulurk stealth" } } }, source = { source = "sandstorm", reason = "Marrulurk stealth" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "point blank shot" }, ignore_prerequisites = true }, source = { source = "sandstorm", reason = "Marrulurk bonus feat" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "rapid shot" }, ignore_prerequisites = true }, source = { source = "sandstorm", reason = "Marrulurk bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Sneak Attack +2d6, Death Attack (Ex, Cha-based), Poison Use, & Nauseating Breath (Su, 1/day 10-ft. cone)" }, source = { source = "sandstorm", reason = "Marrulurk traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Discriminating Hearing & Fire/Desiccation Resistance 5" }, source = { source = "sandstorm", reason = "Marruspawn traits" } },
+]
+summary = "CR 4 · 3d8+6 HD (19 hp) · Small Monstrous Humanoid (Marruspawn) · +2 Str, +6 Dex, +4 Con, +6 Wis, +6 Cha · Speed 20 ft. · +2 natural armor · Bonus Point Blank Shot & Rapid Shot · SA: Sneak Attack +2d6, Death Attack, Nauseating Breath 1/day, Poison Use · SQ: +4 Hide/Move Silently, Fire/Desiccation Resistance 5; Favored Class: Rogue; LA +1."
+page = 170
+
+[[races]]
+id = "Marrusault"
+name = "Marrusault"
+size = "L"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 12, CON = 8, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 2
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Ferocious Howl (Su: 30-ft. shaken/frightened), Trample, & Fire/Desiccation Resistance 5" }, source = { source = "sandstorm", reason = "Marrusault traits" } },
+]
+summary = "CR 5 · 6d8+24 HD (51 hp) · Large Monstrous Humanoid (Marruspawn) · +12 Str, +8 Con, +2 Wis, +2 Cha · Speed 30 ft. · +5 natural armor · SA: Ferocious Howl, Pounce/Trample · SQ: Discriminating Hearing, Fire/Desiccation Resistance 5; Favored Class: Fighter; LA +2."
+page = 171
+
+[[races]]
+id = "Marrutact"
+name = "Marrutact"
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { DEX = 2, CON = 2, INT = 6, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 2
+racial_hd = 7
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Innate 5th-Level Wizard Spellcasting, Tactical Aura (+2 attack/saves to marruspawn), & Fire/Desiccation Resistance 5" }, source = { source = "sandstorm", reason = "Marrutact traits" } },
+]
+summary = "CR 6 · 7d8+7 HD (38 hp) · Medium Monstrous Humanoid (Marruspawn) · +2 Dex, +2 Con, +6 Int, +4 Wis, +4 Cha · Speed 30 ft. · +3 natural armor · Casts spells as 5th-level Wizard · SQ: Tactical Command Aura, Discriminating Hearing, Fire/Desiccation Resistance 5; Favored Class: Wizard; LA +2."
+page = 172
+
+[[races]]
+id = "Mephit (Glass)"
+name = "Mephit (Glass)"
+size = "S"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Earth", "Extraplanar", "Fire"]
+ability_adjustments = { DEX = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["5/magic"]
+playability = "cohort_only"
+level_adjustment = 3
+racial_hd = 3
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 50 ft. (average), Molten Glass Breath (15-ft. cone, 1d4 fire x2 rounds), Blur/Heat Metal SLAs, & Fast Healing 2 (in fire/bright light)" }, source = { source = "sandstorm", reason = "Glass Mephit traits" } },
+]
+summary = "CR 3 · 3d8+3 HD (16 hp) · Small Outsider (Earth, Extraplanar, Fire) · Speed 30 ft., fly 50 ft. (average) · AC 19 (+1 size, +2 Dex, +6 natural) · 2 Claws 1d3 · SA: Molten Glass Breath, Blur & Heat Metal SLAs · SQ: DR 5/magic, Fast Healing 2, immunity to fire, vulnerability to cold; LA +3 (cohort)."
+page = 173
+
+[[races]]
+id = "Mephit (Sulfur)"
+name = "Mephit (Sulfur)"
+size = "S"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Air", "Earth", "Extraplanar"]
+ability_adjustments = { DEX = 6, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["5/magic"]
+playability = "cohort_only"
+level_adjustment = 3
+racial_hd = 3
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 50 ft. (average), Toxic Brimstone Breath (10-ft. cube poison/sicken), Stinking Cloud SLA, & Fast Healing 2" }, source = { source = "sandstorm", reason = "Sulfur Mephit traits" } },
+]
+summary = "CR 3 · 3d8+3 HD (16 hp) · Small Outsider (Air, Earth, Extraplanar) · Speed 30 ft., fly 50 ft. (average) · AC 19 (+1 size, +3 Dex, +5 natural) · 2 Claws 1d3 · SA: Brimstone Gas Breath, Stinking Cloud SLA 1/day · SQ: DR 5/magic, Fast Healing 2, poison immunity; LA +3 (cohort)."
+page = 173
+
+[[races]]
+id = "Mold Wyrm"
+name = "Mold Wyrm"
+size = "H"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 18, CON = 12, INT = -4, WIS = 4, CHA = 2 }
+vision = ["Blindsight (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+damage_reduction = ["10/magic"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burrow 30 ft., Spore Cloud Breath (50-ft. cone yellow-mold Con drain, Fort DC 23), Swallow Whole, & Dragon Traits" }, source = { source = "sandstorm", reason = "Mold Wyrm traits" } },
+]
+summary = "CR 10 · 14d12+84 HD (175 hp) · Huge Dragon (Earth) · Speed 40 ft., burrow 30 ft. · AC 23 (-2 size, +15 natural) · Bite 2d8+9, 2 Claws 2d6+4, Tail Slap 2d6+13 · SA: Spore Breath (1d6/2d6 Con, Fort DC 23), Swallow Whole · SQ: DR 10/magic, dragon traits."
+page = 175
+
+[[races]]
+id = "Brine Ooze"
+name = "Brine Ooze"
+size = "L"
+speed_feet = 20
+creature_type = "Ooze"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 12, DEX = -6, CON = 12, INT = -9, WIS = -9, CHA = -9 }
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Swim 30 ft., Desiccating Slam (+2d6 desiccation & dehydration), Improved Grab, Constrict, & Ooze Traits" }, source = { source = "sandstorm", reason = "Brine Ooze traits" } },
+]
+summary = "CR 5 · 7d10+42 HD (80 hp) · Large Ooze (Aquatic; Mindless) · Speed 20 ft., swim 30 ft. · AC 6 (-1 size, -3 Dex) · Slam 2d4+9 + 2d6 desiccation + dehydration · SA: Improved Grab, Constrict · SQ: Blindsight 60 ft., Split, ooze traits."
+page = 176
+
+[[races]]
+id = "Lava Ooze"
+name = "Lava Ooze"
+size = "L"
+speed_feet = 20
+creature_type = "Ooze"
+subtypes = ["Fire"]
+ability_adjustments = { STR = 14, DEX = -6, CON = 14, INT = -9, WIS = -9, CHA = -9 }
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 10 ft., Molten Heat (+2d6 fire, melts metal/wood on contact), Engulf, & Ooze/Fire Traits" }, source = { source = "sandstorm", reason = "Lava Ooze traits" } },
+]
+summary = "CR 7 · 9d10+63 HD (112 hp) · Large Ooze (Fire; Mindless) · Speed 20 ft., climb 10 ft. · AC 6 (-1 size, -3 Dex) · Slam 2d6+10 + 2d6 fire · SA: Engulf, Radiant Heat, Melt Weapons · SQ: Blindsight 60 ft., immunity to fire, vulnerability to cold, ooze traits."
+page = 177
+
+[[races]]
+id = "Porcupine Cactus"
+name = "Porcupine Cactus"
+size = "M"
+speed_feet = 5
+creature_type = "Plant"
+ability_adjustments = { STR = 4, DEX = 2, CON = 6, INT = -9, CHA = -6 }
+vision = ["Tremorsense (30 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Shoot Needles (30-ft. volley, 1d6 piercing) & Needle Coat (1d6 to melee attackers)" }, source = { source = "sandstorm", reason = "Porcupine Cactus traits" } },
+]
+summary = "CR 2 · 3d8+9 HD (22 hp) · Medium Plant (Mindless) · Speed 5 ft. · AC 15 (+1 Dex, +4 natural) · Ranged Needle Volley 1d6+2 · SA: Needle Burst (15-ft. spread on death), Spiny Defense · SQ: Tremorsense 30 ft., plant traits."
+page = 179
+
+[[races]]
+id = "Saguaro Sentinel"
+name = "Saguaro Sentinel"
+size = "H"
+speed_feet = 20
+creature_type = "Plant"
+ability_adjustments = { STR = 20, DEX = -2, CON = 12, WIS = 4 }
+vision = ["Low-Light"]
+damage_reduction = ["10/slashing"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 13, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Thorny Body (1d8 piercing to melee attackers), Trample (2d8+15), Animate Cacti, & Plant Traits" }, source = { source = "sandstorm", reason = "Saguaro Sentinel traits" } },
+]
+summary = "CR 9 · 12d8+72 HD (126 hp) · Huge Plant · Speed 20 ft. · AC 20 (-2 size, -1 Dex, +13 natural) · 2 Slams 2d6+10 + 1d6 thorns · SA: Trample 2d8+15, Animate Desert Cacti · SQ: DR 10/slashing, Fire Resistance 10, plant traits."
+page = 181
+
+[[races]]
+id = "Sand Hunter"
+name = "Sand Hunter"
+size = "M"
+speed_feet = 30
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 6, DEX = 6, CON = 4, INT = -6, WIS = 4, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burrow 20 ft., Pack Ambush, & Sleep Venom Bite (Fort DC 14)" }, source = { source = "sandstorm", reason = "Sand Hunter traits" } },
+]
+summary = "CR 3 · 5d10+10 HD (37 hp) · Medium Magical Beast · Speed 30 ft., burrow 20 ft. · AC 18 (+3 Dex, +5 natural) · Bite 1d6+4 + sleep venom · SQ: Sand Camouflage, tremorsense 60 ft., darkvision 60 ft."
+page = 182
+
+[[races]]
+id = "Scarab Swarm"
+name = "Scarab Swarm"
+size = "F"
+speed_feet = 20
+creature_type = "Vermin"
+subtypes = ["Swarm"]
+ability_adjustments = { STR = -9, DEX = 6, CON = 2, INT = -9, CHA = -8 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (30 ft.)"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Burrow 20 ft., Fly 10 ft. (poor), Devour Flesh (3d6 + strips armor/shield straps), Distraction (Fort DC 17), & Swarm/Vermin Traits" }, source = { source = "sandstorm", reason = "Scarab Swarm traits" } },
+]
+summary = "CR 8 · 12d8+12 HD (66 hp) · Fine Vermin (Swarm; Mindless) · Speed 20 ft., burrow 20 ft., fly 10 ft. (poor) · Swarm 3d6 + Devour Flesh · SA: Distraction (Fort DC 17), Devour Flesh · SQ: Immune to weapon damage, darkvision 60 ft., swarm & vermin traits."
+page = 184
+
+[[races]]
+id = "Scorpion Swarm"
+name = "Scorpion Swarm"
+size = "D"
+speed_feet = 20
+creature_type = "Vermin"
+subtypes = ["Swarm"]
+ability_adjustments = { STR = -8, DEX = 4, CON = 2, INT = -9, CHA = -8 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (30 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 20 ft., Swarm Sting (2d6 + poison: Fort DC 15, 1d4 Dex/1d4 Dex), Distraction (Fort DC 15), & Swarm/Vermin Traits" }, source = { source = "sandstorm", reason = "Scorpion Swarm traits" } },
+]
+summary = "CR 5 · 9d8+9 HD (49 hp) · Diminutive Vermin (Swarm; Mindless) · Speed 20 ft., climb 20 ft. · Swarm 2d6 + poison (Fort DC 15, 1d4 Dex/1d4 Dex) · SA: Distraction (Fort DC 15), Poison · SQ: Immune to weapon damage, tremorsense 30 ft., swarm & vermin traits."
+page = 185
+
+[[races]]
+id = "Thunderbird"
+name = "Thunderbird"
+size = "G"
+speed_feet = 20
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 20, DEX = 4, CON = 12, INT = 2, WIS = 6, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+damage_reduction = ["10/magic"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 13, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 90 ft. (poor), Thunderclap Wingbeat (Su: sonic/windstorm cone), Lightning Gaze (6d6 electricity), & Control Weather SLA" }, source = { source = "sandstorm", reason = "Thunderbird traits" } },
+]
+summary = "CR 11 · 16d10+96 HD (184 hp) · Gargantuan Magical Beast · Speed 20 ft., fly 90 ft. (poor) · AC 21 (-4 size, +2 Dex, +13 natural) · 2 Talons 2d6+10 and Bite 2d8+5 · SA: Lightning Ray/Gaze, Thunderclap Gust · SQ: DR 10/magic, immunity to electricity & sonic, Control Weather 1/day."
+page = 189
+
+[[races]]
+id = "Wasteland Troll"
+name = "Wasteland Troll"
+size = "L"
+speed_feet = 30
+creature_type = "Giant"
+ability_adjustments = { STR = 14, DEX = 2, CON = 12, INT = -4, WIS = -2, CHA = -4 }
+vision = ["Darkvision (90 ft.)", "Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 5
+racial_hd = 7
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Rend (2d6+10), Regeneration 5 (bypassed by acid and water/cold—NOT fire!), & Heat Protection Level 2" }, source = { source = "sandstorm", reason = "Wasteland Troll traits" } },
+]
+summary = "CR 6 · 7d8+42 HD (73 hp) · Large Giant · +14 Str, +2 Dex, +12 Con, -4 Int, -2 Wis, -4 Cha · Speed 30 ft., burrow 10 ft. (sand) · +7 natural armor · 2 Claws 1d6+7 and Bite 1d6+3 · SA: Rend 2d6+10 · SQ: Regeneration 5 (acid or cold deals lethal; immune to ambient heat), Scent; Favored Class: Fighter; LA +5."
+page = 190
+
+[[races]]
+id = "Tumbling Mound"
+name = "Tumbling Mound"
+size = "L"
+speed_feet = 40
+creature_type = "Plant"
+ability_adjustments = { STR = 12, DEX = 4, CON = 10, INT = -6, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+damage_reduction = ["5/slashing"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab, Engulf & Drain Moisture (1d4 Con/round), Wind-Driven Charge, & Fire Resistance 10" }, source = { source = "sandstorm", reason = "Tumbling Mound traits" } },
+]
+summary = "CR 6 · 9d8+45 HD (85 hp) · Large Plant · Speed 40 ft. · AC 19 (-1 size, +2 Dex, +8 natural) · 2 Tendrils 2d6+6 · SA: Improved Grab, Engulf & Desiccate · SQ: DR 5/slashing, Fire Resistance 10, plant traits."
+page = 191
+
+# ------------------------------------------------------------------------------
+# Section 3: Desert Animals (6, pp. 193–195)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Giant Banded Lizard"
+name = "Giant Banded Lizard"
+size = "L"
+speed_feet = 30
+creature_type = "Animal"
+ability_adjustments = { STR = 10, CON = 8, INT = -8, WIS = 2, CHA = -6 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison Bite (Fort DC 17, 1d6 Dex/2d6 Dex) & Improved Grab" }, source = { source = "sandstorm", reason = "Giant Banded Lizard traits" } },
+]
+summary = "CR 4 · 6d8+24 HD (51 hp) · Large Animal · Speed 30 ft., climb 15 ft. · AC 15 (-1 size, +6 natural) · Bite 1d8+7 + poison (Fort DC 17, 1d6 Dex/2d6 Dex) · SQ: Heat Endurance, low-light vision, scent."
+page = 193
+
+[[races]]
+id = "Hippopotamus"
+name = "Hippopotamus"
+size = "L"
+speed_feet = 30
+creature_type = "Animal"
+ability_adjustments = { STR = 14, DEX = -2, CON = 10, INT = -8, WIS = 2, CHA = -6 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swim 20 ft., Hold Breath, Capsize, & Trample (1d8+10)" }, source = { source = "sandstorm", reason = "Hippopotamus traits" } },
+]
+summary = "CR 5 · 8d8+40 HD (76 hp) · Large Animal · Speed 30 ft., swim 20 ft. · AC 15 (-1 size, -1 Dex, +7 natural) · Bite 2d8+10 · SA: Capsize, Trample 1d8+10 · SQ: Hold Breath, low-light vision, scent."
+page = 193
+
+[[races]]
+id = "Horned Lizard"
+name = "Horned Lizard"
+size = "T"
+speed_feet = 20
+creature_type = "Animal"
+ability_adjustments = { STR = -6, DEX = 4, CON = 2, INT = -9, WIS = 2, CHA = -8 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Squirt Blood (Ex: 10-ft. ocular blood jet sickens canine/feline attacker, Fort DC 11)" }, source = { source = "sandstorm", reason = "Horned Lizard defense" } },
+]
+summary = "CR 1/4 · 1d8+1 HD (5 hp) · Tiny Animal · Speed 20 ft., climb 20 ft. · AC 16 (+2 size, +2 Dex, +2 natural) · Bite 1d3-3 · SA: Squirt Blood (10 ft., Fort DC 11 sickens) · SQ: Heat Endurance, low-light vision."
+page = 194
+
+[[races]]
+id = "Jackal"
+name = "Jackal"
+size = "S"
+speed_feet = 40
+creature_type = "Animal"
+ability_adjustments = { STR = 2, DEX = 4, CON = 4, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Scent & +4 Survival Tracking by Scent" }, source = { source = "sandstorm", reason = "Jackal traits" } },
+]
+summary = "CR 1/2 · 1d8+2 HD (6 hp) · Small Animal · Speed 40 ft. · AC 14 (+1 size, +2 Dex, +1 natural) · Bite 1d4+1 · SQ: Heat Endurance, low-light vision, scent."
+page = 194
+
+[[races]]
+id = "Serval"
+name = "Serval"
+size = "S"
+speed_feet = 40
+creature_type = "Animal"
+ability_adjustments = { STR = 2, DEX = 8, CON = 2, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Pounce, Improved Grab, Rake (1d3), & +8 Jump/Balance" }, source = { source = "sandstorm", reason = "Serval traits" } },
+]
+summary = "CR 1 · 2d8+2 HD (11 hp) · Small Animal (Savannah Cat) · Speed 40 ft., climb 20 ft. · AC 16 (+1 size, +4 Dex, +1 natural) · 2 Claws 1d3+1 and Bite 1d4+1 · SA: Pounce, Improved Grab, Rake 1d3 · SQ: Low-light vision, scent."
+page = 195
+
+[[races]]
+id = "Vulture"
+name = "Vulture"
+size = "S"
+speed_feet = 10
+creature_type = "Animal"
+ability_adjustments = { STR = -2, DEX = 4, CON = 4, INT = -8, WIS = 4, CHA = -6 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Natural armor" } } }, source = { source = "sandstorm", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 50 ft. (average), +4 Saves vs. Disease, & Scent" }, source = { source = "sandstorm", reason = "Vulture traits" } },
+]
+summary = "CR 1/3 · 1d8+2 HD (6 hp) · Small Animal · Speed 10 ft., fly 50 ft. (average) · AC 14 (+1 size, +2 Dex, +1 natural) · Bite 1d4-1 · SQ: +4 saves vs. disease, Heat Endurance, low-light vision, scent."
+page = 195

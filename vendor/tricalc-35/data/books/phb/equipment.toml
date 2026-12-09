@@ -1,0 +1,4198 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Player's Handbook — Chapter 7: Equipment (+ 2006-02 Errata)
+# Tables 7-4 (p. 112), 7-5 (pp. 116-117), 7-6 (p. 123), 7-7 (p. 123), 7-8 (pp. 128-129)
+# ==============================================================================
+
+# --- Simple Weapons (PHB Table 7-5, p. 116) (19) ---
+
+[[equipment]]
+id = "Gauntlet"
+name = "Gauntlet"
+cost_gp = 2.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Simple", "Unarmed", "Bludgeoning", "Finesseable"]
+damage = "1d3"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Gauntlet"
+material = "Steel"
+summary = "Metal glove allowing unarmed strikes to deal lethal damage; cannot be disarmed. Cost and weight are for a single gauntlet; medium and heavy armor (except breastplate) come with gauntlets."
+page = 116
+
+[[equipment]]
+id = "Unarmed Strike"
+name = "Unarmed Strike"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Weapon", "Melee", "Simple", "Unarmed", "Monk", "Bludgeoning", "Nonlethal", "Finesseable"]
+damage = "1d3"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Unarmed Strike"
+summary = "Punch, kick, or headbutt. Provokes attacks of opportunity and deals nonlethal damage unless the wielder has Improved Unarmed Strike or a similar ability."
+page = 116
+
+[[equipment]]
+id = "Dagger"
+name = "Dagger"
+cost_gp = 2.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Slashing", "Finesseable"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Dagger"
+material = "Steel"
+summary = "Range increment 10 ft.; +2 bonus on Sleight of Hand checks to conceal on the body. Favored weapon of Vecna and Wee Jas."
+page = 116
+
+[[equipment]]
+id = "Punching Dagger"
+name = "Punching Dagger"
+cost_gp = 2.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Simple", "Piercing", "Finesseable"]
+damage = "1d4"
+crit_mult = "x3"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Punching Dagger"
+material = "Steel"
+summary = "Thrusting dagger with horizontal grip that puts the hand's full force behind the blade (x3 critical multiplier)."
+page = 116
+
+[[equipment]]
+id = "Spiked Gauntlet"
+name = "Spiked Gauntlet"
+cost_gp = 5.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Simple", "Unarmed", "Piercing", "Finesseable"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Spiked Gauntlet"
+material = "Steel"
+summary = "Armed attack with a spiked metal glove; cannot be disarmed. Cost and weight are for a single spiked gauntlet."
+page = 116
+
+[[equipment]]
+id = "Light Mace"
+name = "Light Mace"
+cost_gp = 5.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Finesseable"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Light Mace"
+material = "Steel"
+summary = "All-metal flanged or spiked club balanced for light one-handed or off-hand use."
+page = 116
+
+[[equipment]]
+id = "Sickle"
+name = "Sickle"
+cost_gp = 6.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Simple", "Slashing", "Trip", "Finesseable"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Sickle"
+material = "Steel"
+summary = "Crescent-bladed weapon that can be used to make trip attacks (if tripped in return, you can drop the sickle to avoid being tripped)."
+page = 116
+
+[[equipment]]
+id = "Club"
+name = "Club"
+cost_gp = 0.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Bludgeoning"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Club"
+material = "Wood"
+summary = "Simple wooden club; range increment 10 ft. when thrown."
+page = 116
+
+[[equipment]]
+id = "Heavy Mace"
+name = "Heavy Mace"
+cost_gp = 12.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Heavy Mace"
+material = "Steel"
+summary = "All-metal heavy mace. Favored weapon of Pelor and St. Cuthbert."
+page = 116
+
+[[equipment]]
+id = "Morningstar"
+name = "Morningstar"
+cost_gp = 8.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Piercing"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Morningstar"
+material = "Steel"
+summary = "Spiked metal ball on a haft; deals both bludgeoning and piercing damage simultaneously. Favored weapon of Erythnul."
+page = 116
+
+[[equipment]]
+id = "Shortspear"
+name = "Shortspear"
+cost_gp = 1.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Shortspear"
+material = "Wood"
+summary = "One-handed spear balanced for throwing; range increment 20 ft."
+page = 116
+
+[[equipment]]
+id = "Longspear"
+name = "Longspear"
+cost_gp = 5.0
+weight_lb = 9.0
+type_tags = ["Weapon", "Melee", "Simple", "Piercing", "Reach", "SetVsCharge"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Longspear"
+material = "Wood"
+summary = "Reach 10 ft. (cannot strike adjacent foes). Ready against a charge to deal double damage on a hit."
+page = 116
+
+[[equipment]]
+id = "Quarterstaff"
+name = "Quarterstaff"
+cost_gp = 0.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Simple", "Double", "Monk", "Bludgeoning"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Quarterstaff"
+material = "Wood"
+summary = "Double weapon (primary 1d6/x2 Bludgeoning; off-hand 1d6/x2 Bludgeoning, treated as light). Special monk weapon. Favored weapon of Boccob, Fharlanghn, and Obad-Hai."
+page = 116
+
+[[equipment]]
+id = "Spear"
+name = "Spear"
+cost_gp = 2.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "SetVsCharge"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Spear"
+material = "Wood"
+summary = "Two-handed spear; range increment 20 ft. when thrown; ready against a charge for double damage. Favored weapon of Gruumsh."
+page = 116
+
+[[equipment]]
+id = "Heavy Crossbow"
+name = "Heavy Crossbow"
+cost_gp = 50.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Ranged", "Simple", "Projectile", "Crossbow", "Piercing"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Heavy Crossbow"
+material = "Wood"
+summary = "Projectile weapon; range increment 120 ft.; uses crossbow bolts. Loading is a full-round action (provokes AoO). Can fire one-handed at -4 penalty."
+page = 116
+
+[[equipment]]
+id = "Light Crossbow"
+name = "Light Crossbow"
+cost_gp = 35.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Ranged", "Simple", "Projectile", "Crossbow", "Piercing"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Light Crossbow"
+material = "Wood"
+summary = "Projectile weapon; range increment 80 ft.; uses crossbow bolts. Loading is a move action (provokes AoO). Can fire one-handed at -2 penalty."
+page = 116
+
+[[equipment]]
+id = "Dart"
+name = "Dart"
+cost_gp = 0.5
+weight_lb = 0.5
+type_tags = ["Weapon", "Ranged", "Thrown", "Simple", "Piercing"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Dart"
+material = "Wood"
+summary = "Thrown weapon; range increment 20 ft. Treated as an improvised light melee weapon (-4 nonproficiency penalty) if used in melee."
+page = 116
+
+[[equipment]]
+id = "Javelin"
+name = "Javelin"
+cost_gp = 1.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Simple", "Piercing"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Javelin"
+material = "Wood"
+summary = "Thrown spear; range increment 30 ft. Treated as an improvised one-handed melee weapon (-4 nonproficiency penalty) if used in melee."
+page = 116
+
+[[equipment]]
+id = "Sling"
+name = "Sling"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Weapon", "Ranged", "Simple", "Projectile", "Sling", "Bludgeoning"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Sling"
+material = "Leather"
+summary = "Projectile weapon; range increment 50 ft.; uses sling bullets (ordinary stones deal damage as one size smaller and take -1 attack). Adds full Strength modifier to damage. Loading is a two-handed move action."
+page = 116
+
+# --- Martial Weapons (PHB Table 7-5, p. 116) (33) ---
+
+[[equipment]]
+id = "Throwing Axe"
+name = "Throwing Axe"
+cost_gp = 8.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Martial", "Slashing", "Finesseable"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Throwing Axe"
+material = "Steel"
+summary = "Balanced light axe suitable for melee or throwing; range increment 10 ft."
+page = 116
+
+[[equipment]]
+id = "Light Hammer"
+name = "Light Hammer"
+cost_gp = 1.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Martial", "Bludgeoning", "Finesseable"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Light Hammer"
+material = "Steel"
+summary = "Small balanced hammer suitable for melee or throwing; range increment 20 ft."
+page = 116
+
+[[equipment]]
+id = "Handaxe"
+name = "Handaxe"
+cost_gp = 6.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Finesseable"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Handaxe"
+material = "Steel"
+summary = "Compact one-handed combat axe suited for off-hand or light melee fighting."
+page = 116
+
+[[equipment]]
+id = "Kukri"
+name = "Kukri"
+cost_gp = 8.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Finesseable"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 3
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Kukri"
+material = "Steel"
+summary = "Heavy curved knife with an 18-20 critical threat range."
+page = 116
+
+[[equipment]]
+id = "Light Pick"
+name = "Light Pick"
+cost_gp = 4.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Finesseable"]
+damage = "1d4"
+crit_mult = "x4"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Light Pick"
+material = "Steel"
+summary = "Light armor-piercing war pick with a x4 critical multiplier."
+page = 116
+
+[[equipment]]
+id = "Sap"
+name = "Sap"
+cost_gp = 1.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Bludgeoning", "Nonlethal", "Finesseable"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Sap"
+material = "Leather"
+summary = "Leather-wrapped lead weight that deals nonlethal bludgeoning damage."
+page = 116
+
+[[equipment]]
+id = "Spiked Armor"
+name = "Spiked Armor"
+cost_gp = 50.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Finesseable"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "none"
+proficiency = "WEAPON|Spiked Armor"
+material = "Steel"
+summary = "Armor fitted with spikes (+50 gp, +10 lb. over base armor). Can be used as a light off-hand weapon or to deal extra 1d6 piercing damage on a successful grapple check; armor enhancement bonuses do not apply to spike attacks."
+page = 116
+
+[[equipment]]
+id = "Light Spiked Shield"
+name = "Light Spiked Shield"
+cost_gp = 10.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Finesseable"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Light Spiked Shield"
+material = "Steel"
+summary = "Light shield fitted with shield spikes (+10 gp, +5 lb. over base shield). Deals 1d4 piercing (x2) on a shield bash; bashing forfeits shield AC until your next action unless you have Improved Shield Bash."
+page = 116
+
+[[equipment]]
+id = "Short Sword"
+name = "Short Sword"
+cost_gp = 10.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Finesseable"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Short Sword"
+material = "Steel"
+summary = "Light thrusting blade (19-20/x2). Favored weapon of Yondalla."
+page = 116
+
+[[equipment]]
+id = "Battleaxe"
+name = "Battleaxe"
+cost_gp = 10.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Battleaxe"
+material = "Steel"
+summary = "Classic single-bladed war axe. Favored weapon of Garl Glittergold."
+page = 116
+
+[[equipment]]
+id = "Flail"
+name = "Flail"
+cost_gp = 8.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Martial", "Bludgeoning", "Disarm", "Trip"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Flail"
+material = "Steel"
+summary = "Grants +2 bonus on opposed disarm rolls; can make trip attacks (drop to avoid counter-trip). Favored weapon of Hextor."
+page = 116
+
+[[equipment]]
+id = "Longsword"
+name = "Longsword"
+cost_gp = 15.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Longsword"
+material = "Steel"
+summary = "Classic straight double-edged knightly sword (19-20/x2). Favored weapon of Corellon Larethian and Heironeous."
+page = 116
+
+[[equipment]]
+id = "Heavy Pick"
+name = "Heavy Pick"
+cost_gp = 8.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing"]
+damage = "1d6"
+crit_mult = "x4"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Heavy Pick"
+material = "Steel"
+summary = "One-handed war pick with a x4 critical multiplier."
+page = 116
+
+[[equipment]]
+id = "Rapier"
+name = "Rapier"
+cost_gp = 20.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Finesseable"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Rapier"
+material = "Steel"
+summary = "Finesseable one-handed piercing blade (18-20/x2). You cannot wield a rapier two-handed to gain 1.5x Strength bonus to damage. Favored weapon of Olidammara."
+page = 116
+
+[[equipment]]
+id = "Scimitar"
+name = "Scimitar"
+cost_gp = 15.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Scimitar"
+material = "Steel"
+summary = "Curved slashing blade with an 18-20 critical threat range."
+page = 116
+
+[[equipment]]
+id = "Heavy Spiked Shield"
+name = "Heavy Spiked Shield"
+cost_gp = 10.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Heavy Spiked Shield"
+material = "Steel"
+summary = "Heavy shield fitted with shield spikes (+10 gp, +5 lb. over base shield). Deals 1d6 piercing (x2) on a shield bash; bashing forfeits shield AC until your next action unless you have Improved Shield Bash."
+page = 116
+
+[[equipment]]
+id = "Trident"
+name = "Trident"
+cost_gp = 15.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Martial", "Piercing", "SetVsCharge"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Trident"
+material = "Steel"
+summary = "Three-pronged spear; range increment 10 ft. when thrown; ready against a charge for double damage."
+page = 116
+
+[[equipment]]
+id = "Warhammer"
+name = "Warhammer"
+cost_gp = 12.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Martial", "Bludgeoning"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Warhammer"
+material = "Steel"
+summary = "Heavy martial warhammer (x3 critical). Favored weapon of Moradin."
+page = 116
+
+[[equipment]]
+id = "Falchion"
+name = "Falchion"
+cost_gp = 75.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing"]
+damage = "2d4"
+crit_mult = "x2"
+crit_range = 3
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Falchion"
+material = "Steel"
+summary = "Heavy two-handed curved blade with an 18-20 critical threat range."
+page = 116
+
+[[equipment]]
+id = "Glaive"
+name = "Glaive"
+cost_gp = 8.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Reach"]
+damage = "1d10"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Glaive"
+material = "Steel"
+summary = "Polearm with 10-ft. reach (cannot strike adjacent foes)."
+page = 116
+
+[[equipment]]
+id = "Greataxe"
+name = "Greataxe"
+cost_gp = 20.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing"]
+damage = "1d12"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Greataxe"
+material = "Steel"
+summary = "Massive two-handed battleaxe (1d12/x3)."
+page = 116
+
+[[equipment]]
+id = "Greatclub"
+name = "Greatclub"
+cost_gp = 5.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Martial", "Bludgeoning"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Greatclub"
+material = "Wood"
+summary = "Two-handed weighted wooden club."
+page = 116
+
+[[equipment]]
+id = "Heavy Flail"
+name = "Heavy Flail"
+cost_gp = 15.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Martial", "Bludgeoning", "Disarm", "Trip"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Heavy Flail"
+material = "Steel"
+summary = "Two-handed flail (19-20/x2); +2 bonus on disarm attempts; can make trip attacks (drop to avoid counter-trip)."
+page = 116
+
+[[equipment]]
+id = "Greatsword"
+name = "Greatsword"
+cost_gp = 50.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Greatsword"
+material = "Steel"
+summary = "Two-handed sword (2d6, 19-20/x2). Favored weapon of Kord."
+page = 116
+
+[[equipment]]
+id = "Guisarme"
+name = "Guisarme"
+cost_gp = 9.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Reach", "Trip"]
+damage = "2d4"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Guisarme"
+material = "Steel"
+summary = "Hooked polearm with 10-ft. reach (cannot strike adjacent foes); can make trip attacks (drop to avoid counter-trip)."
+page = 116
+
+[[equipment]]
+id = "Halberd"
+name = "Halberd"
+cost_gp = 10.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Slashing", "SetVsCharge", "Trip"]
+damage = "1d10"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Halberd"
+material = "Steel"
+summary = "Axe-and-pike polearm (Piercing or Slashing); ready against a charge for double damage; can make trip attacks (drop to avoid counter-trip). Does not have reach."
+page = 116
+
+[[equipment]]
+id = "Lance"
+name = "Lance"
+cost_gp = 10.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Reach"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Lance"
+material = "Wood"
+summary = "Reach 10 ft. (cannot strike adjacent foes). Deals double damage from the back of a charging mount. While mounted, you can wield a lance with one hand (still counts as two-handed for size rules)."
+page = 116
+
+[[equipment]]
+id = "Ranseur"
+name = "Ranseur"
+cost_gp = 10.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Reach", "Disarm"]
+damage = "2d4"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Ranseur"
+material = "Steel"
+summary = "Trident-headed polearm with 10-ft. reach (cannot strike adjacent foes); +2 bonus on opposed disarm attempts."
+page = 116
+
+[[equipment]]
+id = "Scythe"
+name = "Scythe"
+cost_gp = 18.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Slashing", "Trip"]
+damage = "2d4"
+crit_mult = "x4"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Scythe"
+material = "Steel"
+summary = "Two-handed reaping weapon (Piercing or Slashing, x4 critical); can make trip attacks (drop to avoid counter-trip). Favored weapon of Nerull."
+page = 116
+
+[[equipment]]
+id = "Longbow"
+name = "Longbow"
+cost_gp = 75.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Ranged", "Martial", "Projectile", "Bow", "Piercing"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Longbow"
+material = "Wood"
+summary = "Projectile weapon; range increment 100 ft.; uses arrows. Requires two hands; cannot be used while mounted. Strength penalty applies to damage, but positive Strength bonus does not. Favored weapon of Ehlonna."
+page = 116
+
+[[equipment]]
+id = "Composite Longbow"
+name = "Composite Longbow"
+cost_gp = 100.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Ranged", "Martial", "Projectile", "Bow", "Composite", "Piercing"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Longbow"
+material = "Wood"
+summary = "Projectile weapon; range increment 110 ft.; uses arrows; shares Longbow proficiency and feats. Can be used while mounted. Built with a Strength rating (+0 base; +100 gp per +1 rating); applies Strength penalty on damage, or -2 attack penalty if wielder's Strength bonus is below the bow's rating."
+page = 116
+
+[[equipment]]
+id = "Shortbow"
+name = "Shortbow"
+cost_gp = 30.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Martial", "Projectile", "Bow", "Piercing"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Shortbow"
+material = "Wood"
+summary = "Projectile weapon; range increment 60 ft.; uses arrows. Requires two hands; can be used while mounted. Strength penalty applies to damage, but positive Strength bonus does not."
+page = 116
+
+[[equipment]]
+id = "Composite Shortbow"
+name = "Composite Shortbow"
+cost_gp = 75.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Martial", "Projectile", "Bow", "Composite", "Piercing"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Shortbow"
+material = "Wood"
+summary = "Projectile weapon; range increment 70 ft.; uses arrows; shares Shortbow proficiency and feats. Can be used while mounted. Built with a Strength rating (+0 base; +75 gp per +1 rating); applies Strength penalty on damage, or -2 attack penalty if wielder's Strength bonus is below the bow's rating."
+page = 116
+
+# --- Exotic Weapons (PHB Table 7-5, p. 117) (19) ---
+
+[[equipment]]
+id = "Kama"
+name = "Kama"
+cost_gp = 2.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Exotic", "Monk", "Slashing", "Trip", "Finesseable"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Kama"
+material = "Steel"
+summary = "Special monk weapon (flurry eligible); can make trip attacks (drop to avoid counter-trip)."
+page = 117
+
+[[equipment]]
+id = "Nunchaku"
+name = "Nunchaku"
+cost_gp = 2.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Exotic", "Monk", "Bludgeoning", "Disarm", "Finesseable"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Nunchaku"
+material = "Wood"
+summary = "Special monk weapon (flurry eligible); +2 bonus on opposed disarm rolls."
+page = 117
+
+[[equipment]]
+id = "Sai"
+name = "Sai"
+cost_gp = 1.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Exotic", "Monk", "Bludgeoning", "Disarm", "Finesseable"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Sai"
+material = "Steel"
+summary = "Special monk weapon (flurry eligible); range increment 10 ft.; +4 bonus on opposed disarm rolls."
+page = 117
+
+[[equipment]]
+id = "Siangham"
+name = "Siangham"
+cost_gp = 3.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Exotic", "Monk", "Piercing", "Finesseable"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Siangham"
+material = "Steel"
+summary = "Special monk weapon (flurry eligible); handheld piercing spike."
+page = 117
+
+[[equipment]]
+id = "Bastard Sword"
+name = "Bastard Sword"
+cost_gp = 35.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Exotic", "Slashing"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Bastard Sword"
+material = "Steel"
+summary = "Exotic one-handed sword (1d10, 19-20/x2). Any character can wield a bastard sword two-handed as a martial weapon."
+page = 117
+
+[[equipment]]
+id = "Dwarven Waraxe"
+name = "Dwarven Waraxe"
+cost_gp = 30.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Exotic", "Slashing", "Dwarven"]
+damage = "1d10"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Dwarven Waraxe"
+material = "Steel"
+summary = "Exotic one-handed axe (1d10/x3). Dwarves treat it as a martial weapon (Weapon Familiarity); any character can wield it two-handed as a martial weapon."
+page = 117
+
+[[equipment]]
+id = "Whip"
+name = "Whip"
+cost_gp = 1.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Exotic", "Reach", "Slashing", "Nonlethal", "Trip", "Disarm", "Finesseable"]
+damage = "1d3"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Whip"
+material = "Leather"
+summary = "15-ft. reach (can strike adjacent foes); does not threaten squares; provokes AoO as a ranged weapon. Deals nonlethal slashing damage and no damage to creatures with +1+ armor bonus or +3+ natural armor. Can trip (drop if tripped) and +2 disarm; finesseable."
+page = 117
+
+[[equipment]]
+id = "Orc Double Axe"
+name = "Orc Double Axe"
+cost_gp = 60.0
+weight_lb = 15.0
+type_tags = ["Weapon", "Melee", "Exotic", "Double", "Slashing", "Orc"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Orc Double Axe"
+material = "Steel"
+summary = "Double weapon: primary head 1d8 (x3, Slashing); secondary off-hand head 1d8 (x3, crit range 20, Slashing, treated as light). Double-weapon masterwork costs +600 gp."
+page = 117
+
+[[equipment]]
+id = "Spiked Chain"
+name = "Spiked Chain"
+cost_gp = 25.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Exotic", "Reach", "Piercing", "Trip", "Disarm", "Finesseable"]
+damage = "2d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Spiked Chain"
+material = "Steel"
+summary = "10-ft. reach and can strike adjacent foes; finesseable; +2 bonus on opposed disarm rolls; can make trip attacks (drop to avoid counter-trip)."
+page = 117
+
+[[equipment]]
+id = "Dire Flail"
+name = "Dire Flail"
+cost_gp = 90.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Exotic", "Double", "Bludgeoning", "Disarm", "Trip"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Dire Flail"
+material = "Steel"
+summary = "Double weapon: primary head 1d8 (x2, Bludgeoning); secondary off-hand head 1d8 (x2, crit range 20, Bludgeoning, treated as light). +2 disarm; can make trip attacks (drop if tripped)."
+page = 117
+
+[[equipment]]
+id = "Gnome Hooked Hammer"
+name = "Gnome Hooked Hammer"
+cost_gp = 20.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Exotic", "Double", "Bludgeoning", "Piercing", "Trip", "Gnome"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Gnome Hooked Hammer"
+material = "Steel"
+summary = "Double weapon (PHB Table 7-5): hammer head 1d8 (x3, Bludgeoning); hooked pick head 1d6 (x4, crit range 20, Piercing, treated as light). Can make trip attacks (drop if tripped). Gnomes treat as a martial weapon (Weapon Familiarity)."
+page = 117
+
+[[equipment]]
+id = "Two-Bladed Sword"
+name = "Two-Bladed Sword"
+cost_gp = 100.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Exotic", "Double", "Slashing"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Two-Bladed Sword"
+material = "Steel"
+summary = "Double weapon: primary head 1d8 (19-20/x2, Slashing); secondary off-hand head 1d8 (19-20/x2, Slashing, treated as light)."
+page = 117
+
+[[equipment]]
+id = "Dwarven Urgrosh"
+name = "Dwarven Urgrosh"
+cost_gp = 50.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Exotic", "Double", "Slashing", "Piercing", "SetVsCharge", "Dwarven"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Dwarven Urgrosh"
+material = "Steel"
+summary = "Double weapon: axe head 1d8 (x3, Slashing); spear head 1d6 (x3, crit range 20, Piercing, treated as light). Ready spear head vs charge for double damage. Dwarves treat as a martial weapon (Weapon Familiarity)."
+page = 117
+
+[[equipment]]
+id = "Bolas"
+name = "Bolas"
+cost_gp = 5.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Exotic", "Bludgeoning", "Nonlethal", "Trip"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Bolas"
+material = "Leather"
+summary = "Thrown weapon; range increment 10 ft.; deals nonlethal bludgeoning damage; can make ranged trip attacks (cannot be counter-tripped)."
+page = 117
+
+[[equipment]]
+id = "Hand Crossbow"
+name = "Hand Crossbow"
+cost_gp = 100.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Projectile", "Crossbow", "Piercing"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Hand Crossbow"
+material = "Wood"
+summary = "Light projectile weapon (19-20/x2); range increment 30 ft.; fires one-handed with no penalty; loading is a move action (provokes AoO)."
+page = 117
+
+[[equipment]]
+id = "Repeating Heavy Crossbow"
+name = "Repeating Heavy Crossbow"
+cost_gp = 400.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Projectile", "Crossbow", "Piercing"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Repeating Heavy Crossbow"
+material = "Wood"
+summary = "Projectile weapon (19-20/x2); range increment 120 ft.; holds a 5-bolt magazine case. Free action lever reload; full-round two-handed action (provokes AoO) to load a new 5-bolt case. Can fire one-handed at -4 penalty."
+page = 117
+
+[[equipment]]
+id = "Repeating Light Crossbow"
+name = "Repeating Light Crossbow"
+cost_gp = 250.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Projectile", "Crossbow", "Piercing"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Repeating Light Crossbow"
+material = "Wood"
+summary = "Projectile weapon (19-20/x2); range increment 80 ft.; holds a 5-bolt magazine case. Free action lever reload; full-round two-handed action (provokes AoO) to load a new 5-bolt case. Can fire one-handed at -2 penalty."
+page = 117
+
+[[equipment]]
+id = "Net"
+name = "Net"
+cost_gp = 20.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Exotic"]
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Net"
+material = "Rope"
+summary = "Thrown ranged touch weapon; maximum range 10 ft. (no range increments); -4 penalty if folded. Entangles target on hit (-2 attack, -4 Dex, half speed, cannot charge or run, Concentration DC 15 to cast, Escape Artist DC 20, Strength DC 25 to burst, 5 HP, hardness 0)."
+page = 117
+
+[[equipment]]
+id = "Shuriken"
+name = "Shuriken"
+cost_gp = 0.2
+weight_lb = 0.1
+type_tags = ["Weapon", "Ranged", "Thrown", "Exotic", "Monk", "Piercing"]
+damage = "1d2"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Shuriken"
+material = "Steel"
+summary = "Special monk weapon (flurry eligible); range increment 10 ft. PHB Table 7-5 sells 5 shuriken for 1 gp (0.5 lb.), i.e., 0.2 gp / 0.1 lb. each. Treated as ammunition for drawing, masterwork/magic crafting, and 50% miss recovery."
+page = 117
+
+# --- Ammunition (PHB Table 7-5, pp. 116-117) (4) ---
+
+[[equipment]]
+id = "Arrows (20)"
+name = "Arrows (20)"
+cost_gp = 1.0
+weight_lb = 3.0
+type_tags = ["Ammunition", "Arrow", "Package"]
+slot = "none"
+material = "Wood"
+summary = "Leather quiver of 20 arrows (0.05 gp / 0.15 lb. per arrow). Half of missed arrows are recoverable; hit arrows are destroyed. Used as improvised melee weapon (-4 attack, dagger damage, x2 crit)."
+page = 116
+
+[[equipment]]
+id = "Crossbow Bolts (10)"
+name = "Crossbow Bolts (10)"
+cost_gp = 1.0
+weight_lb = 1.0
+type_tags = ["Ammunition", "Bolt", "Package"]
+slot = "none"
+material = "Wood"
+summary = "Wooden case of 10 crossbow bolts for heavy, light, or hand crossbows (0.1 gp / 0.1 lb. per bolt). Half of missed bolts are recoverable; hit bolts are destroyed."
+page = 116
+
+[[equipment]]
+id = "Repeating Crossbow Bolts (5)"
+name = "Repeating Crossbow Bolts (5)"
+cost_gp = 1.0
+weight_lb = 1.0
+type_tags = ["Ammunition", "Repeating Crossbow Bolt", "Bolt", "Package"]
+slot = "none"
+material = "Wood"
+summary = "Spring-loaded 5-bolt magazine case for repeating light or heavy crossbows (0.2 gp / 0.2 lb. per bolt). Half of missed bolts are recoverable."
+page = 117
+
+[[equipment]]
+id = "Sling Bullets (10)"
+name = "Sling Bullets (10)"
+cost_gp = 0.1
+weight_lb = 5.0
+type_tags = ["Ammunition", "Sling Bullet", "Package"]
+slot = "none"
+material = "Iron"
+summary = "Leather pouch of 10 lead sling bullets (0.01 gp / 0.5 lb. per bullet). Half of missed bullets are recoverable; hit bullets are destroyed."
+page = 116
+
+# --- Armor (PHB Table 7-6, p. 123) (12) ---
+
+[[equipment]]
+id = "Padded"
+name = "Padded"
+cost_gp = 5.0
+weight_lb = 10.0
+armor_bonus = 1
+max_dex_bonus = 8
+armor_check_penalty = 0
+arcane_failure_percent = 5
+type_tags = ["Armor", "Light", "Nonmetal"]
+slot = "body"
+proficiency = "ARMOR|Padded"
+material = "Cloth"
+summary = "Light armor; +1 AC, Max Dex +8, ACP 0, 5% arcane spell failure; speed 30 ft. (20 ft. Small)."
+page = 123
+
+[[equipment]]
+id = "Leather"
+name = "Leather"
+cost_gp = 10.0
+weight_lb = 15.0
+armor_bonus = 2
+max_dex_bonus = 6
+armor_check_penalty = 0
+arcane_failure_percent = 10
+type_tags = ["Armor", "Light", "Nonmetal"]
+slot = "body"
+proficiency = "ARMOR|Leather"
+material = "Leather"
+summary = "Light armor; +2 AC, Max Dex +6, ACP 0, 10% arcane spell failure; speed 30 ft. (20 ft. Small)."
+page = 123
+
+[[equipment]]
+id = "Studded Leather"
+name = "Studded Leather"
+cost_gp = 25.0
+weight_lb = 20.0
+armor_bonus = 3
+max_dex_bonus = 5
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Armor", "Light"]
+slot = "body"
+proficiency = "ARMOR|Studded Leather"
+material = "Leather"
+composition = "Leather reinforced with metal studs"
+summary = "Light armor; +3 AC, Max Dex +5, ACP -1, 15% arcane spell failure; speed 30 ft. (20 ft. Small)."
+page = 123
+
+[[equipment]]
+id = "Chain Shirt"
+name = "Chain Shirt"
+cost_gp = 100.0
+weight_lb = 25.0
+armor_bonus = 4
+max_dex_bonus = 4
+armor_check_penalty = -2
+arcane_failure_percent = 20
+type_tags = ["Armor", "Light"]
+slot = "body"
+proficiency = "ARMOR|Chain Shirt"
+material = "Steel"
+summary = "Light armor; +4 AC, Max Dex +4, ACP -2, 20% arcane spell failure; speed 30 ft. (20 ft. Small). Includes leather cap."
+page = 123
+
+[[equipment]]
+id = "Hide"
+name = "Hide"
+cost_gp = 15.0
+weight_lb = 25.0
+armor_bonus = 3
+max_dex_bonus = 4
+armor_check_penalty = -3
+arcane_failure_percent = 20
+type_tags = ["Armor", "Medium", "Nonmetal"]
+slot = "body"
+proficiency = "ARMOR|Hide"
+material = "Hide"
+summary = "Medium armor (nonmetal); +3 AC, Max Dex +4, ACP -3, 20% arcane spell failure; speed 20 ft. (15 ft. Small)."
+page = 123
+
+[[equipment]]
+id = "Scale Mail"
+name = "Scale Mail"
+cost_gp = 50.0
+weight_lb = 30.0
+armor_bonus = 4
+max_dex_bonus = 3
+armor_check_penalty = -4
+arcane_failure_percent = 25
+type_tags = ["Armor", "Medium"]
+slot = "body"
+proficiency = "ARMOR|Scale Mail"
+material = "Steel"
+summary = "Medium armor; +4 AC, Max Dex +3, ACP -4, 25% arcane spell failure; speed 20 ft. (15 ft. Small). Includes gauntlets."
+page = 123
+
+[[equipment]]
+id = "Chainmail"
+name = "Chainmail"
+cost_gp = 150.0
+weight_lb = 40.0
+armor_bonus = 5
+max_dex_bonus = 2
+armor_check_penalty = -5
+arcane_failure_percent = 30
+type_tags = ["Armor", "Medium"]
+slot = "body"
+proficiency = "ARMOR|Chainmail"
+material = "Steel"
+summary = "Medium armor; +5 AC, Max Dex +2, ACP -5, 30% arcane spell failure; speed 20 ft. (15 ft. Small). Includes gauntlets."
+page = 123
+
+[[equipment]]
+id = "Breastplate"
+name = "Breastplate"
+cost_gp = 200.0
+weight_lb = 30.0
+armor_bonus = 5
+max_dex_bonus = 3
+armor_check_penalty = -4
+arcane_failure_percent = 25
+type_tags = ["Armor", "Medium"]
+slot = "body"
+proficiency = "ARMOR|Breastplate"
+material = "Steel"
+summary = "Medium armor; +5 AC, Max Dex +3, ACP -4, 25% arcane spell failure; speed 20 ft. (15 ft. Small). Includes helmet and greaves."
+page = 123
+
+[[equipment]]
+id = "Splint Mail"
+name = "Splint Mail"
+cost_gp = 200.0
+weight_lb = 45.0
+armor_bonus = 6
+max_dex_bonus = 0
+armor_check_penalty = -7
+arcane_failure_percent = 40
+type_tags = ["Armor", "Heavy"]
+slot = "body"
+proficiency = "ARMOR|Splint Mail"
+material = "Steel"
+summary = "Heavy armor; +6 AC, Max Dex +0, ACP -7, 40% arcane spell failure; speed 20 ft. (15 ft. Small, x3 run). Includes gauntlets."
+page = 123
+
+[[equipment]]
+id = "Banded Mail"
+name = "Banded Mail"
+cost_gp = 250.0
+weight_lb = 35.0
+armor_bonus = 6
+max_dex_bonus = 1
+armor_check_penalty = -6
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy"]
+slot = "body"
+proficiency = "ARMOR|Banded Mail"
+material = "Steel"
+summary = "Heavy armor; +6 AC, Max Dex +1, ACP -6, 35% arcane spell failure; speed 20 ft. (15 ft. Small, x3 run). Includes gauntlets."
+page = 123
+
+[[equipment]]
+id = "Half-Plate"
+name = "Half-Plate"
+cost_gp = 600.0
+weight_lb = 50.0
+armor_bonus = 7
+max_dex_bonus = 0
+armor_check_penalty = -7
+arcane_failure_percent = 40
+type_tags = ["Armor", "Heavy"]
+slot = "body"
+proficiency = "ARMOR|Half-Plate"
+material = "Steel"
+summary = "Heavy armor; +7 AC, Max Dex +0, ACP -7, 40% arcane spell failure; speed 20 ft. (15 ft. Small, x3 run). Includes gauntlets."
+page = 123
+
+[[equipment]]
+id = "Full Plate"
+name = "Full Plate"
+cost_gp = 1500.0
+weight_lb = 50.0
+armor_bonus = 8
+max_dex_bonus = 1
+armor_check_penalty = -6
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy"]
+slot = "body"
+proficiency = "ARMOR|Full Plate"
+material = "Steel"
+summary = "Heavy armor; +8 AC, Max Dex +1, ACP -6, 35% arcane spell failure; speed 20 ft. (15 ft. Small, x3 run). Includes gauntlets; must be fitted to wearer (200-800 gp refit)."
+page = 123
+
+# --- Shields (PHB Table 7-6, pp. 123-125) (6) ---
+
+[[equipment]]
+id = "Buckler"
+name = "Buckler"
+cost_gp = 15.0
+weight_lb = 5.0
+armor_bonus = 1
+armor_check_penalty = -1
+arcane_failure_percent = 5
+type_tags = ["Shield", "Buckler"]
+slot = "shield"
+proficiency = "SHIELD|Buckler"
+material = "Steel"
+summary = "Small metal shield worn on the forearm; +1 shield AC, ACP -1, 5% arcane spell failure. Can use a bow/crossbow without penalty; -1 attack penalty with off-hand or two-handed melee weapon and loses buckler AC for the round if that arm attacks. Cannot shield bash."
+page = 123
+
+[[equipment]]
+id = "Light Wooden Shield"
+name = "Light Wooden Shield"
+cost_gp = 3.0
+weight_lb = 5.0
+armor_bonus = 1
+armor_check_penalty = -1
+arcane_failure_percent = 5
+type_tags = ["Shield", "Light", "Nonmetal"]
+slot = "shield"
+proficiency = "SHIELD|Light"
+material = "Wood"
+summary = "Light wooden shield; +1 shield AC, ACP -1, 5% arcane spell failure. Can carry small items (not wield weapons) in shield hand. Bash: 1d3/x2 Bludgeoning (Light Martial weapon; forfeits shield AC until next turn unless Improved Shield Bash)."
+page = 123
+
+[[equipment]]
+id = "Light Steel Shield"
+name = "Light Steel Shield"
+cost_gp = 9.0
+weight_lb = 6.0
+armor_bonus = 1
+armor_check_penalty = -1
+arcane_failure_percent = 5
+type_tags = ["Shield", "Light"]
+slot = "shield"
+proficiency = "SHIELD|Light"
+material = "Steel"
+summary = "Light steel shield; +1 shield AC, ACP -1, 5% arcane spell failure. Can carry small items (not wield weapons) in shield hand. Bash: 1d3/x2 Bludgeoning (Light Martial weapon; forfeits shield AC until next turn unless Improved Shield Bash)."
+page = 123
+
+[[equipment]]
+id = "Heavy Wooden Shield"
+name = "Heavy Wooden Shield"
+cost_gp = 7.0
+weight_lb = 10.0
+armor_bonus = 2
+armor_check_penalty = -2
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy", "Nonmetal"]
+slot = "shield"
+proficiency = "SHIELD|Heavy"
+material = "Wood"
+summary = "Heavy wooden shield; +2 shield AC, ACP -2, 15% arcane spell failure. Shield hand cannot hold anything else. Bash: 1d4/x2 Bludgeoning (OneHanded Martial weapon; forfeits shield AC until next turn unless Improved Shield Bash)."
+page = 123
+
+[[equipment]]
+id = "Heavy Steel Shield"
+name = "Heavy Steel Shield"
+cost_gp = 20.0
+weight_lb = 15.0
+armor_bonus = 2
+armor_check_penalty = -2
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy"]
+slot = "shield"
+proficiency = "SHIELD|Heavy"
+material = "Steel"
+summary = "Heavy steel shield; +2 shield AC, ACP -2, 15% arcane spell failure. Shield hand cannot hold anything else. Bash: 1d4/x2 Bludgeoning (OneHanded Martial weapon; forfeits shield AC until next turn unless Improved Shield Bash)."
+page = 123
+
+[[equipment]]
+id = "Tower Shield"
+name = "Tower Shield"
+cost_gp = 30.0
+weight_lb = 45.0
+armor_bonus = 4
+max_dex_bonus = 2
+armor_check_penalty = -10
+arcane_failure_percent = 50
+type_tags = ["Shield", "Tower", "Nonmetal"]
+slot = "shield"
+proficiency = "SHIELD|Tower Shield"
+material = "Wood"
+summary = "Massive wooden shield; +4 shield AC, Max Dex +2, ACP -10, 50% arcane spell failure. -2 attack penalty in combat; can claim total cover instead of attacking (does not block targeted spells). Cannot shield bash."
+page = 123
+
+# --- Armor & Shield Accessories (PHB Table 7-6, pp. 123-125) (3) ---
+
+[[equipment]]
+id = "Armor Spikes"
+name = "Armor Spikes"
+cost_gp = 50.0
+weight_lb = 10.0
+type_tags = ["Goods", "ArmorAccessory", "Spiked", "Piercing"]
+slot = "none"
+material = "Steel"
+summary = "Metal spikes added to armor (+50 gp, +10 lb.). Allows extra 1d6 piercing (x2) light martial melee or grapple attacks (see Spiked Armor weapon entry)."
+page = 124
+
+[[equipment]]
+id = "Shield Spikes"
+name = "Shield Spikes"
+cost_gp = 10.0
+weight_lb = 5.0
+type_tags = ["Goods", "ShieldAccessory", "Spiked", "Piercing"]
+slot = "none"
+material = "Steel"
+summary = "Spikes attached to a light or heavy shield (+10 gp, +5 lb.; cannot be added to a buckler or tower shield). Increases bash damage and changes type to piercing (Light 1d4/x2, Heavy 1d6/x2)."
+page = 125
+
+[[equipment]]
+id = "Locked Gauntlet"
+name = "Locked Gauntlet"
+cost_gp = 8.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Simple", "Unarmed", "Bludgeoning", "Finesseable", "ArmorAccessory", "Gauntlet"]
+damage = "1d3"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "hands"
+proficiency = "WEAPON|Gauntlet"
+material = "Steel"
+summary = "Heavy armored gauntlet with chains/braces (+10 bonus to resist disarm attempts). Full-round action (provokes AoO) to lock/unlock a weapon; while locked, hand cannot cast spells or use skills. Weight is 0 lb. extra if worn with medium/heavy armor that includes gauntlets."
+page = 124
+
+# --- Mount Barding (PHB p. 131) (12) ---
+
+[[equipment]]
+id = "Barding (Padded)"
+name = "Barding (Padded)"
+cost_gp = 10.0
+weight_lb = 10.0
+armor_bonus = 1
+arcane_failure_percent = 5
+type_tags = ["Barding", "Mount", "Light", "Nonmetal"]
+slot = "none"
+material = "Cloth"
+summary = "Light mount barding (Padded); Medium quadruped stats listed (10 gp, 10 lb.); Large quadruped costs 4x humanoid (20 gp, 20 lb.). Mount AC +1, Max Dex +8, ACP 0, ASF 5%. Does not reduce mount speed."
+page = 131
+
+[[equipment]]
+id = "Barding (Leather)"
+name = "Barding (Leather)"
+cost_gp = 20.0
+weight_lb = 15.0
+armor_bonus = 2
+arcane_failure_percent = 10
+type_tags = ["Barding", "Mount", "Light", "Nonmetal"]
+slot = "none"
+material = "Leather"
+summary = "Light mount barding (Leather); Medium quadruped stats listed (20 gp, 15 lb.); Large quadruped costs 4x humanoid (40 gp, 30 lb.). Mount AC +2, Max Dex +6, ACP 0, ASF 10%. Does not reduce mount speed."
+page = 131
+
+[[equipment]]
+id = "Barding (Studded Leather)"
+name = "Barding (Studded Leather)"
+cost_gp = 50.0
+weight_lb = 20.0
+armor_bonus = 3
+arcane_failure_percent = 15
+type_tags = ["Barding", "Mount", "Light"]
+slot = "none"
+material = "Leather"
+summary = "Light mount barding (Studded Leather); Medium quadruped stats listed (50 gp, 20 lb.); Large quadruped costs 4x humanoid (100 gp, 40 lb.). Mount AC +3, Max Dex +5, ACP -1, ASF 15%. Does not reduce mount speed."
+page = 131
+
+[[equipment]]
+id = "Barding (Chain Shirt)"
+name = "Barding (Chain Shirt)"
+cost_gp = 200.0
+weight_lb = 25.0
+armor_bonus = 4
+arcane_failure_percent = 20
+type_tags = ["Barding", "Mount", "Light"]
+slot = "none"
+material = "Steel"
+summary = "Light mount barding (Chain Shirt); Medium quadruped stats listed (200 gp, 25 lb.); Large quadruped costs 4x humanoid (400 gp, 50 lb.). Mount AC +4, Max Dex +4, ACP -2, ASF 20%. Does not reduce mount speed."
+page = 131
+
+[[equipment]]
+id = "Barding (Hide)"
+name = "Barding (Hide)"
+cost_gp = 30.0
+weight_lb = 25.0
+armor_bonus = 3
+arcane_failure_percent = 20
+type_tags = ["Barding", "Mount", "Medium", "Nonmetal"]
+slot = "none"
+material = "Hide"
+summary = "Medium mount barding (Hide); Medium quadruped stats listed (30 gp, 25 lb.); Large quadruped costs 4x humanoid (60 gp, 50 lb.). Mount AC +3, Max Dex +4, ACP -3, ASF 20%. Reduces mount speed (e.g., 60->40 ft., 50->35 ft., 40->30 ft., 30->20 ft.)."
+page = 131
+
+[[equipment]]
+id = "Barding (Scale Mail)"
+name = "Barding (Scale Mail)"
+cost_gp = 100.0
+weight_lb = 30.0
+armor_bonus = 4
+arcane_failure_percent = 25
+type_tags = ["Barding", "Mount", "Medium"]
+slot = "none"
+material = "Steel"
+summary = "Medium mount barding (Scale Mail); Medium quadruped stats listed (100 gp, 30 lb.); Large quadruped costs 4x humanoid (200 gp, 60 lb.). Mount AC +4, Max Dex +3, ACP -4, ASF 25%. Reduces mount speed (e.g., 60->40 ft., 50->35 ft., 40->30 ft., 30->20 ft.)."
+page = 131
+
+[[equipment]]
+id = "Barding (Chainmail)"
+name = "Barding (Chainmail)"
+cost_gp = 300.0
+weight_lb = 40.0
+armor_bonus = 5
+arcane_failure_percent = 30
+type_tags = ["Barding", "Mount", "Medium"]
+slot = "none"
+material = "Steel"
+summary = "Medium mount barding (Chainmail); Medium quadruped stats listed (300 gp, 40 lb.); Large quadruped costs 4x humanoid (600 gp, 80 lb.). Mount AC +5, Max Dex +2, ACP -5, ASF 30%. Reduces mount speed (e.g., 60->40 ft., 50->35 ft., 40->30 ft., 30->20 ft.)."
+page = 131
+
+[[equipment]]
+id = "Barding (Breastplate)"
+name = "Barding (Breastplate)"
+cost_gp = 400.0
+weight_lb = 30.0
+armor_bonus = 5
+arcane_failure_percent = 25
+type_tags = ["Barding", "Mount", "Medium"]
+slot = "none"
+material = "Steel"
+summary = "Medium mount barding (Breastplate); Medium quadruped stats listed (400 gp, 30 lb.); Large quadruped costs 4x humanoid (800 gp, 60 lb.). Mount AC +5, Max Dex +3, ACP -4, ASF 25%. Reduces mount speed (e.g., 60->40 ft., 50->35 ft., 40->30 ft., 30->20 ft.)."
+page = 131
+
+[[equipment]]
+id = "Barding (Splint Mail)"
+name = "Barding (Splint Mail)"
+cost_gp = 400.0
+weight_lb = 45.0
+armor_bonus = 6
+arcane_failure_percent = 40
+type_tags = ["Barding", "Mount", "Heavy"]
+slot = "none"
+material = "Steel"
+summary = "Heavy mount barding (Splint Mail); Medium quadruped stats listed (400 gp, 45 lb.); Large quadruped costs 4x humanoid (800 gp, 90 lb.). Mount AC +6, Max Dex +0, ACP -7, ASF 40%. Reduces mount speed (e.g., 60->40 ft., 50->35 ft., 40->30 ft., 30->20 ft.)."
+page = 131
+
+[[equipment]]
+id = "Barding (Banded Mail)"
+name = "Barding (Banded Mail)"
+cost_gp = 500.0
+weight_lb = 35.0
+armor_bonus = 6
+arcane_failure_percent = 35
+type_tags = ["Barding", "Mount", "Heavy"]
+slot = "none"
+material = "Steel"
+summary = "Heavy mount barding (Banded Mail); Medium quadruped stats listed (500 gp, 35 lb.); Large quadruped costs 4x humanoid (1000 gp, 70 lb.). Mount AC +6, Max Dex +1, ACP -6, ASF 35%. Reduces mount speed (e.g., 60->40 ft., 50->35 ft., 40->30 ft., 30->20 ft.)."
+page = 131
+
+[[equipment]]
+id = "Barding (Half-Plate)"
+name = "Barding (Half-Plate)"
+cost_gp = 1200.0
+weight_lb = 50.0
+armor_bonus = 7
+arcane_failure_percent = 40
+type_tags = ["Barding", "Mount", "Heavy"]
+slot = "none"
+material = "Steel"
+summary = "Heavy mount barding (Half-Plate); Medium quadruped stats listed (1200 gp, 50 lb.); Large quadruped costs 4x humanoid (2400 gp, 100 lb.). Mount AC +7, Max Dex +0, ACP -7, ASF 40%. Reduces mount speed (e.g., 60->40 ft., 50->35 ft., 40->30 ft., 30->20 ft.)."
+page = 131
+
+[[equipment]]
+id = "Barding (Full Plate)"
+name = "Barding (Full Plate)"
+cost_gp = 3000.0
+weight_lb = 50.0
+armor_bonus = 8
+arcane_failure_percent = 35
+type_tags = ["Barding", "Mount", "Heavy"]
+slot = "none"
+material = "Steel"
+summary = "Heavy mount barding (Full Plate); Medium quadruped stats listed (3000 gp, 50 lb.); Large quadruped costs 4x humanoid (6000 gp, 100 lb.). Mount AC +8, Max Dex +1, ACP -6, ASF 35%. Reduces mount speed (e.g., 60->40 ft., 50->35 ft., 40->30 ft., 30->20 ft.)."
+page = 131
+
+# --- Adventuring Gear (PHB Table 7-8, pp. 126-128) (67) ---
+
+[[equipment]]
+id = "Backpack"
+name = "Backpack"
+cost_gp = 2.0
+weight_lb = 2.0
+type_tags = ["Goods", "Gear", "Container"]
+slot = "none"
+material = "Leather"
+summary = "Leather pack worn on the back; holds up to 1 cubic foot or 60 lb."
+page = 128
+
+[[equipment]]
+id = "Barrel"
+name = "Barrel"
+cost_gp = 2.0
+weight_lb = 30.0
+type_tags = ["Goods", "Gear", "Container"]
+slot = "none"
+material = "Wood"
+summary = "Empty wooden barrel holding up to 10 cubic feet."
+page = 128
+
+[[equipment]]
+id = "Basket"
+name = "Basket"
+cost_gp = 0.4
+weight_lb = 1.0
+type_tags = ["Goods", "Gear", "Container"]
+slot = "none"
+material = "Wood"
+summary = "Empty wicker basket holding up to 2 cubic feet."
+page = 128
+
+[[equipment]]
+id = "Bedroll"
+name = "Bedroll"
+cost_gp = 0.1
+weight_lb = 5.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Cloth"
+summary = "Bedding and thin blanket; can double as an improvised stretcher."
+page = 128
+
+[[equipment]]
+id = "Bell"
+name = "Bell"
+cost_gp = 1.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Brass"
+summary = "Small signaling bell."
+page = 128
+
+[[equipment]]
+id = "Winter Blanket"
+name = "Winter Blanket"
+cost_gp = 0.5
+weight_lb = 3.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Cloth"
+summary = "Thick quilted wool blanket for cold nights."
+page = 128
+
+[[equipment]]
+id = "Block and Tackle"
+name = "Block and Tackle"
+cost_gp = 5.0
+weight_lb = 5.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Wood"
+summary = "Pulley system for hoisting heavy loads."
+page = 128
+
+[[equipment]]
+id = "Glass Bottle (Wine)"
+name = "Glass Bottle (Wine)"
+cost_gp = 2.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gear", "Container"]
+slot = "none"
+material = "Glass"
+summary = "Empty glass wine bottle (1.5 pints capacity)."
+page = 128
+
+[[equipment]]
+id = "Bucket"
+name = "Bucket"
+cost_gp = 0.5
+weight_lb = 2.0
+type_tags = ["Goods", "Gear", "Container"]
+slot = "none"
+material = "Wood"
+summary = "Wooden or metal bucket (1 cubic foot capacity)."
+page = 128
+
+[[equipment]]
+id = "Caltrops"
+name = "Caltrops"
+cost_gp = 1.0
+weight_lb = 2.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Iron"
+summary = "Covers one 5-ft. square; +0 attack (ignores armor, shield, deflection; +2 AC if shod), deals 1 damage and halves speed for 24 hr (Heal DC 15 or 1 HP healing removes)."
+page = 128
+
+[[equipment]]
+id = "Candle"
+name = "Candle"
+cost_gp = 0.01
+weight_lb = 0.0
+type_tags = ["Goods", "Gear", "LightSource"]
+slot = "none"
+material = "Wax"
+summary = "Provides shadowy illumination in a 5-ft. radius for 1 hour."
+page = 128
+
+[[equipment]]
+id = "Canvas (1 sq. yd.)"
+name = "Canvas (1 sq. yd.)"
+cost_gp = 0.1
+weight_lb = 1.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Cloth"
+summary = "Heavy woven cloth (1 square yard)."
+page = 128
+
+[[equipment]]
+id = "Map or Scroll Case"
+name = "Map or Scroll Case"
+cost_gp = 1.0
+weight_lb = 0.5
+type_tags = ["Goods", "Gear", "Container"]
+slot = "none"
+material = "Leather"
+summary = "Capped leather or tin tube for maps or scrolls."
+page = 128
+
+[[equipment]]
+id = "Chain (10 ft.)"
+name = "Chain (10 ft.)"
+cost_gp = 30.0
+weight_lb = 2.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Steel"
+summary = "Hardness 10, 5 HP, Burst Strength DC 26."
+page = 128
+
+[[equipment]]
+id = "Chalk (1 piece)"
+name = "Chalk (1 piece)"
+cost_gp = 0.01
+weight_lb = 0.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Stone"
+summary = "Piece of writing or marking chalk."
+page = 128
+
+[[equipment]]
+id = "Chest"
+name = "Chest"
+cost_gp = 2.0
+weight_lb = 25.0
+type_tags = ["Goods", "Gear", "Container"]
+slot = "none"
+material = "Wood"
+summary = "Wooden chest (2 cubic feet capacity)."
+page = 128
+
+[[equipment]]
+id = "Crowbar"
+name = "Crowbar"
+cost_gp = 2.0
+weight_lb = 5.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Iron"
+summary = "Grants +2 circumstance bonus on Strength checks to force open doors or chests; improvised one-handed club if used in combat."
+page = 128
+
+[[equipment]]
+id = "Firewood (per day)"
+name = "Firewood (per day)"
+cost_gp = 0.01
+weight_lb = 20.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Wood"
+summary = "Sufficient wood for one day's campfire."
+page = 128
+
+[[equipment]]
+id = "Fishhook"
+name = "Fishhook"
+cost_gp = 0.1
+weight_lb = 0.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Steel"
+summary = "Small metal fishhook."
+page = 128
+
+[[equipment]]
+id = "Fishing Net (25 sq. ft.)"
+name = "Fishing Net (25 sq. ft.)"
+cost_gp = 4.0
+weight_lb = 5.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Rope"
+summary = "5 ft. x 5 ft. woven fishing net."
+page = 128
+
+[[equipment]]
+id = "Flask (empty)"
+name = "Flask (empty)"
+cost_gp = 0.03
+weight_lb = 1.5
+type_tags = ["Goods", "Gear", "Container"]
+slot = "none"
+material = "Glass"
+summary = "Tightly stoppered ceramic, glass, or metal flask (1 pint)."
+page = 128
+
+[[equipment]]
+id = "Flint and Steel"
+name = "Flint and Steel"
+cost_gp = 1.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Steel"
+summary = "Strikes sparks to start fires; lighting a torch takes a full-round action."
+page = 128
+
+[[equipment]]
+id = "Grappling Hook"
+name = "Grappling Hook"
+cost_gp = 1.0
+weight_lb = 4.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Iron"
+summary = "Use Rope DC 10 (+2 per 10 ft. of distance) to throw and secure."
+page = 128
+
+[[equipment]]
+id = "Hammer"
+name = "Hammer"
+cost_gp = 0.5
+weight_lb = 2.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Iron"
+summary = "Iron hammer for driving pitons; improvised spiked gauntlet if used in combat."
+page = 128
+
+[[equipment]]
+id = "Ink (1 oz. vial, black)"
+name = "Ink (1 oz. vial, black)"
+cost_gp = 8.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Glass"
+summary = "1-ounce vial of standard black ink."
+page = 128
+
+[[equipment]]
+id = "Ink (1 oz. vial, colored)"
+name = "Ink (1 oz. vial, colored)"
+cost_gp = 16.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Glass"
+summary = "1-ounce vial of colored ink (costs twice as much as black ink)."
+page = 128
+
+[[equipment]]
+id = "Inkpen"
+name = "Inkpen"
+cost_gp = 0.1
+weight_lb = 0.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Wood"
+summary = "Wooden stylus with slit nib for writing with ink."
+page = 128
+
+[[equipment]]
+id = "Clay Jug"
+name = "Clay Jug"
+cost_gp = 0.03
+weight_lb = 9.0
+type_tags = ["Goods", "Gear", "Container"]
+slot = "none"
+material = "Clay"
+summary = "Stoppered ceramic jug (1 gallon capacity)."
+page = 128
+
+[[equipment]]
+id = "Ladder (10-foot)"
+name = "Ladder (10-foot)"
+cost_gp = 0.05
+weight_lb = 20.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Wood"
+summary = "Simple 10-foot wooden ladder."
+page = 128
+
+[[equipment]]
+id = "Common Lamp"
+name = "Common Lamp"
+cost_gp = 0.1
+weight_lb = 1.0
+type_tags = ["Goods", "Gear", "LightSource"]
+slot = "none"
+material = "Clay"
+summary = "Open-flame oil lamp: bright light 15 ft., shadowy 30 ft., burns 6 hours per pint of oil."
+page = 128
+
+[[equipment]]
+id = "Bullseye Lantern"
+name = "Bullseye Lantern"
+cost_gp = 12.0
+weight_lb = 3.0
+type_tags = ["Goods", "Gear", "LightSource"]
+slot = "none"
+material = "Brass"
+summary = "Focuses beam in a 60-ft. cone (bright) and 120-ft. cone (shadowy); burns 6 hours per pint of oil."
+page = 128
+
+[[equipment]]
+id = "Hooded Lantern"
+name = "Hooded Lantern"
+cost_gp = 7.0
+weight_lb = 2.0
+type_tags = ["Goods", "Gear", "LightSource"]
+slot = "none"
+material = "Brass"
+summary = "Bright light 30 ft., shadowy 60 ft., burns 6 hours per pint of oil; shuttered sides."
+page = 128
+
+[[equipment]]
+id = "Lock (Very Simple)"
+name = "Lock (Very Simple)"
+cost_gp = 20.0
+weight_lb = 1.0
+type_tags = ["Goods", "Gear", "Lock"]
+slot = "none"
+material = "Iron"
+summary = "Very simple padlock (Open Lock DC 20)."
+page = 128
+
+[[equipment]]
+id = "Lock (Average)"
+name = "Lock (Average)"
+cost_gp = 40.0
+weight_lb = 1.0
+type_tags = ["Goods", "Gear", "Lock"]
+slot = "none"
+material = "Iron"
+summary = "Average padlock (Open Lock DC 25)."
+page = 128
+
+[[equipment]]
+id = "Lock (Good)"
+name = "Lock (Good)"
+cost_gp = 80.0
+weight_lb = 1.0
+type_tags = ["Goods", "Gear", "Lock"]
+slot = "none"
+material = "Steel"
+summary = "Good padlock (Open Lock DC 30)."
+page = 128
+
+[[equipment]]
+id = "Lock (Amazing)"
+name = "Lock (Amazing)"
+cost_gp = 150.0
+weight_lb = 1.0
+type_tags = ["Goods", "Gear", "Lock"]
+slot = "none"
+material = "Steel"
+summary = "Amazing/superior padlock (Open Lock DC 40)."
+page = 128
+
+[[equipment]]
+id = "Manacles"
+name = "Manacles"
+cost_gp = 15.0
+weight_lb = 2.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Iron"
+summary = "Medium or Small iron restraints (Escape Artist DC 30, Break DC 26, hardness 10, 10 HP; Large 150 gp/8 lb., Huge 1500 gp/32 lb.; lock sold separately)."
+page = 128
+
+[[equipment]]
+id = "Masterwork Manacles"
+name = "Masterwork Manacles"
+cost_gp = 50.0
+weight_lb = 2.0
+type_tags = ["Goods", "Gear", "Masterwork"]
+slot = "none"
+material = "Steel"
+summary = "Medium or Small masterwork restraints (Escape Artist DC 35, Break DC 28, hardness 10, 10 HP; Large 500 gp/8 lb., Huge 5000 gp/32 lb.; lock sold separately)."
+page = 128
+
+[[equipment]]
+id = "Small Steel Mirror"
+name = "Small Steel Mirror"
+cost_gp = 10.0
+weight_lb = 0.5
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Steel"
+summary = "Polished steel hand mirror."
+page = 128
+
+[[equipment]]
+id = "Clay Mug or Tankard"
+name = "Clay Mug or Tankard"
+cost_gp = 0.02
+weight_lb = 1.0
+type_tags = ["Goods", "Gear", "Container"]
+slot = "none"
+material = "Clay"
+summary = "Simple clay drinking mug or tankard (1 pint)."
+page = 128
+
+[[equipment]]
+id = "Oil (1-pint flask)"
+name = "Oil (1-pint flask)"
+cost_gp = 0.1
+weight_lb = 1.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Glass"
+summary = "Burns 6 hours in a lantern. Full-round action to prepare with fuse (50% chance to ignite when thrown), or pour in 5-ft. square and ignite to burn 2 rounds for 1d3 fire damage."
+page = 128
+
+[[equipment]]
+id = "Paper (sheet)"
+name = "Paper (sheet)"
+cost_gp = 0.4
+weight_lb = 0.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Paper"
+summary = "Single sheet of high-quality cloth-fiber paper."
+page = 128
+
+[[equipment]]
+id = "Parchment (sheet)"
+name = "Parchment (sheet)"
+cost_gp = 0.2
+weight_lb = 0.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Parchment"
+summary = "Single sheet of prepared animal-hide parchment."
+page = 128
+
+[[equipment]]
+id = "Miner's Pick"
+name = "Miner's Pick"
+cost_gp = 3.0
+weight_lb = 10.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Iron"
+summary = "Excavation pick (not balanced as a martial weapon)."
+page = 128
+
+[[equipment]]
+id = "Clay Pitcher"
+name = "Clay Pitcher"
+cost_gp = 0.02
+weight_lb = 5.0
+type_tags = ["Goods", "Gear", "Container"]
+slot = "none"
+material = "Clay"
+summary = "Clay pouring pitcher (1/2 gallon)."
+page = 128
+
+[[equipment]]
+id = "Piton"
+name = "Piton"
+cost_gp = 0.1
+weight_lb = 0.5
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Iron"
+summary = "Iron or steel climbing spike with loop eye."
+page = 128
+
+[[equipment]]
+id = "Pole (10-foot)"
+name = "Pole (10-foot)"
+cost_gp = 0.2
+weight_lb = 8.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Wood"
+summary = "10-foot wooden pole for probing floors, traps, and ceilings."
+page = 128
+
+[[equipment]]
+id = "Iron Pot"
+name = "Iron Pot"
+cost_gp = 0.5
+weight_lb = 10.0
+type_tags = ["Goods", "Gear", "Container"]
+slot = "none"
+material = "Iron"
+summary = "Heavy cast-iron cooking pot."
+page = 128
+
+[[equipment]]
+id = "Belt Pouch"
+name = "Belt Pouch"
+cost_gp = 1.0
+weight_lb = 0.5
+type_tags = ["Goods", "Gear", "Container"]
+slot = "none"
+material = "Leather"
+summary = "Small leather pouch worn on a belt (holds up to 1/5 cubic foot or 10 lb.)."
+page = 128
+
+[[equipment]]
+id = "Portable Ram"
+name = "Portable Ram"
+cost_gp = 10.0
+weight_lb = 20.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Wood"
+summary = "Grants +2 circumstance bonus on Strength checks to break down doors (+2 additional if a second character helps)."
+page = 128
+
+[[equipment]]
+id = "Trail Rations (per day)"
+name = "Trail Rations (per day)"
+cost_gp = 0.5
+weight_lb = 1.0
+type_tags = ["Goods", "Gear", "Food"]
+slot = "none"
+summary = "One day's worth of dried fruit, jerky, hardtack, and nuts."
+page = 128
+
+[[equipment]]
+id = "Hempen Rope (50 ft.)"
+name = "Hempen Rope (50 ft.)"
+cost_gp = 1.0
+weight_lb = 10.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Rope"
+summary = "50-ft. hemp rope (2 HP, Burst Strength DC 23)."
+page = 128
+
+[[equipment]]
+id = "Silk Rope (50 ft.)"
+name = "Silk Rope (50 ft.)"
+cost_gp = 10.0
+weight_lb = 5.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Silk"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Use Rope", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Circumstance", source = { source = "PHB", reason = "Silk Rope (+2 circumstance bonus on Use Rope checks)" } } }, source = { source = "PHB", reason = "Silk Rope (+2 circumstance bonus on Use Rope checks)" } },
+]
+summary = "50-ft. silk rope (4 HP, Burst Strength DC 24); grants +2 circumstance bonus on Use Rope checks."
+page = 128
+
+[[equipment]]
+id = "Sack"
+name = "Sack"
+cost_gp = 0.1
+weight_lb = 0.5
+type_tags = ["Goods", "Gear", "Container"]
+slot = "none"
+material = "Cloth"
+summary = "Burlap drawstring sack (holds up to 1 cubic foot or 60 lb.)."
+page = 128
+
+[[equipment]]
+id = "Sealing Wax"
+name = "Sealing Wax"
+cost_gp = 1.0
+weight_lb = 1.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Wax"
+summary = "Wax stick for stamping signet seals on letters or scrolls."
+page = 128
+
+[[equipment]]
+id = "Sewing Needle"
+name = "Sewing Needle"
+cost_gp = 0.5
+weight_lb = 0.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Steel"
+summary = "Fine metal sewing needle."
+page = 128
+
+[[equipment]]
+id = "Signal Whistle"
+name = "Signal Whistle"
+cost_gp = 0.8
+weight_lb = 0.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Brass"
+summary = "Loud signaling whistle."
+page = 128
+
+[[equipment]]
+id = "Signet Ring"
+name = "Signet Ring"
+cost_gp = 5.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Brass"
+summary = "Carved ring bearing a personal or family seal."
+page = 128
+
+[[equipment]]
+id = "Sledge"
+name = "Sledge"
+cost_gp = 1.0
+weight_lb = 10.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Iron"
+summary = "Two-handed iron demolition hammer."
+page = 128
+
+[[equipment]]
+id = "Soap (per lb.)"
+name = "Soap (per lb.)"
+cost_gp = 0.5
+weight_lb = 1.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+summary = "One-pound bar of cleansing soap."
+page = 128
+
+[[equipment]]
+id = "Spade or Shovel"
+name = "Spade or Shovel"
+cost_gp = 2.0
+weight_lb = 8.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Iron"
+summary = "Wooden-handled iron digging spade or shovel."
+page = 128
+
+[[equipment]]
+id = "Spyglass"
+name = "Spyglass"
+cost_gp = 1000.0
+weight_lb = 1.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Brass"
+summary = "2x magnification brass telescope (halves distance penalty on Spot checks)."
+page = 128
+
+[[equipment]]
+id = "Tent"
+name = "Tent"
+cost_gp = 10.0
+weight_lb = 20.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Cloth"
+summary = "Canvas tent sleeping two Medium creatures."
+page = 128
+
+[[equipment]]
+id = "Torch"
+name = "Torch"
+cost_gp = 0.01
+weight_lb = 1.0
+type_tags = ["Goods", "Gear", "LightSource"]
+slot = "none"
+material = "Wood"
+summary = "Bright light 20 ft., shadowy 40 ft. for 1 hour. Improvised one-handed weapon (as gauntlet + 1 fire damage)."
+page = 128
+
+[[equipment]]
+id = "Vial (ink or potion)"
+name = "Vial (ink or potion)"
+cost_gp = 1.0
+weight_lb = 0.1
+type_tags = ["Goods", "Gear", "Container"]
+slot = "none"
+material = "Glass"
+summary = "Stoppered 1-oz. glass or metal vial (0.1 lb. per PHB Table 7-8)."
+page = 128
+
+[[equipment]]
+id = "Waterskin"
+name = "Waterskin"
+cost_gp = 1.0
+weight_lb = 4.0
+type_tags = ["Goods", "Gear", "Container"]
+slot = "none"
+material = "Leather"
+summary = "Leather pouch holding 1/2 gallon (4 lb. when full, 0 lb. empty)."
+page = 128
+
+[[equipment]]
+id = "Whetstone"
+name = "Whetstone"
+cost_gp = 0.02
+weight_lb = 1.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+material = "Stone"
+summary = "Abrasive stone for sharpening edged weapons."
+page = 128
+
+# --- Special Substances & Items (PHB Table 7-8, pp. 128-129) (10) ---
+
+[[equipment]]
+id = "Acid (flask)"
+name = "Acid (flask)"
+cost_gp = 10.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "Substance"]
+slot = "none"
+material = "Glass"
+summary = "Thrown splash weapon (10-ft. range increment, ranged touch): 1d6 acid damage on direct hit, 1 acid splash within 5 ft."
+page = 128
+
+[[equipment]]
+id = "Alchemist's Fire (flask)"
+name = "Alchemist's Fire (flask)"
+cost_gp = 20.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "Substance"]
+slot = "none"
+material = "Glass"
+summary = "Thrown splash weapon (10-ft. range increment, ranged touch): 1d6 fire damage on direct hit plus 1d6 fire on next round (DC 15 Reflex full-round action to extinguish), 1 fire splash within 5 ft."
+page = 128
+
+[[equipment]]
+id = "Antitoxin (vial)"
+name = "Antitoxin (vial)"
+cost_gp = 50.0
+weight_lb = 0.0
+type_tags = ["Goods", "Alchemical", "Substance"]
+slot = "none"
+material = "Glass"
+summary = "Drinking grants +5 alchemical bonus on Fortitude saving throws against poison for 1 hour."
+page = 128
+
+[[equipment]]
+id = "Everburning Torch"
+name = "Everburning Torch"
+cost_gp = 110.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "Substance", "LightSource"]
+slot = "none"
+material = "Wood"
+summary = "Torch enchanted with continual flame: bright light 20 ft., shadowy 40 ft., burns permanently without heat or oxygen."
+page = 128
+
+[[equipment]]
+id = "Holy Water (flask)"
+name = "Holy Water (flask)"
+cost_gp = 25.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "Substance"]
+slot = "none"
+material = "Glass"
+summary = "Thrown splash weapon (10-ft. range increment, ranged touch): 2d4 damage vs. undead and evil outsiders on direct hit, 1 splash within 5 ft."
+page = 128
+
+[[equipment]]
+id = "Smokestick"
+name = "Smokestick"
+cost_gp = 20.0
+weight_lb = 0.5
+type_tags = ["Goods", "Alchemical", "Substance"]
+slot = "none"
+material = "Wood"
+summary = "Ignites instantly to fill a 10-ft. cube with opaque smoke (as fog cloud); moderate wind disperses in 1 round."
+page = 128
+
+[[equipment]]
+id = "Sunrod"
+name = "Sunrod"
+cost_gp = 2.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "Substance", "LightSource"]
+slot = "none"
+material = "Iron"
+summary = "Gold-tipped iron rod: when struck, glows bright 30 ft. / shadowy 60 ft. for 6 hours."
+page = 128
+
+[[equipment]]
+id = "Tanglefoot Bag"
+name = "Tanglefoot Bag"
+cost_gp = 50.0
+weight_lb = 4.0
+type_tags = ["Goods", "Alchemical", "Substance"]
+slot = "none"
+summary = "Thrown ranged touch (10-ft. range increment): entangles target (-2 attack, -4 Dex, half speed) and DC 15 Reflex save or glued to floor/grounded for 2d4 rounds (DC 17 Strength or 15 slashing damage frees)."
+page = 128
+
+[[equipment]]
+id = "Thunderstone"
+name = "Thunderstone"
+cost_gp = 30.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "Substance"]
+slot = "none"
+material = "Stone"
+summary = "Thrown at square (20-ft. range increment, AC 5): creatures in 10-ft. radius make DC 15 Fortitude save or are deafened for 1 hour (-4 initiative, 20% spell failure with verbal components)."
+page = 128
+
+[[equipment]]
+id = "Tindertwig"
+name = "Tindertwig"
+cost_gp = 1.0
+weight_lb = 0.0
+type_tags = ["Goods", "Alchemical", "Substance"]
+slot = "none"
+material = "Wood"
+summary = "Alchemical matchstick; striking lights a flame and can light a torch as a standard action."
+page = 129
+
+# --- Tools & Skill Kits (PHB Table 7-8, pp. 129-131) (22) ---
+
+[[equipment]]
+id = "Alchemist's Lab"
+name = "Alchemist's Lab"
+cost_gp = 500.0
+weight_lb = 40.0
+type_tags = ["Goods", "Tools", "Kit"]
+slot = "none"
+material = "Glass"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Craft (Alchemy)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Circumstance", source = { source = "PHB", reason = "Alchemist's Lab (+2 circumstance bonus on Craft (Alchemy) checks)" } } }, source = { source = "PHB", reason = "Alchemist's Lab (+2 circumstance bonus on Craft (Alchemy) checks)" } },
+]
+summary = "Complete glassware and apparatus granting +2 circumstance bonus on Craft (Alchemy) checks."
+page = 129
+
+[[equipment]]
+id = "Artisan's Tools"
+name = "Artisan's Tools"
+cost_gp = 5.0
+weight_lb = 5.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+material = "Steel"
+summary = "Standard tools required for a specific Craft skill (avoids -2 improvised tool penalty)."
+page = 129
+
+[[equipment]]
+id = "Masterwork Artisan's Tools"
+name = "Masterwork Artisan's Tools"
+cost_gp = 55.0
+weight_lb = 5.0
+type_tags = ["Goods", "Tools", "Masterwork"]
+slot = "none"
+material = "Steel"
+summary = "Fine tools for one chosen Craft skill granting a +2 circumstance bonus on checks with that Craft skill."
+page = 129
+
+[[equipment]]
+id = "Climber's Kit"
+name = "Climber's Kit"
+cost_gp = 80.0
+weight_lb = 5.0
+type_tags = ["Goods", "Tools", "Kit"]
+slot = "none"
+material = "Steel"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Circumstance", source = { source = "PHB", reason = "Climber's Kit (+2 circumstance bonus on Climb checks)" } } }, source = { source = "PHB", reason = "Climber's Kit (+2 circumstance bonus on Climb checks)" } },
+]
+summary = "Crampons, pitons, ropes, and harness granting a +2 circumstance bonus on Climb checks."
+page = 129
+
+[[equipment]]
+id = "Disguise Kit"
+name = "Disguise Kit"
+cost_gp = 50.0
+weight_lb = 8.0
+type_tags = ["Goods", "Tools", "Kit"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Disguise", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Circumstance", source = { source = "PHB", reason = "Disguise Kit (+2 circumstance bonus on Disguise checks)" } } }, source = { source = "PHB", reason = "Disguise Kit (+2 circumstance bonus on Disguise checks)" } },
+]
+summary = "Cosmetics, prosthetics, and hair dyes (10 uses) granting a +2 circumstance bonus on Disguise checks."
+page = 129
+
+[[equipment]]
+id = "Healer's Kit"
+name = "Healer's Kit"
+cost_gp = 50.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools", "Kit"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Heal", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Circumstance", source = { source = "PHB", reason = "Healer's Kit (+2 circumstance bonus on Heal checks)" } } }, source = { source = "PHB", reason = "Healer's Kit (+2 circumstance bonus on Heal checks)" } },
+]
+summary = "Bandages, salves, and splints (10 uses) granting a +2 circumstance bonus on Heal checks."
+page = 129
+
+[[equipment]]
+id = "Holly and Mistletoe"
+name = "Holly and Mistletoe"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Goods", "Tools", "DivineFocus"]
+slot = "none"
+summary = "Druid divine focus gathered in the wild."
+page = 129
+
+[[equipment]]
+id = "Holy Symbol (Wooden)"
+name = "Holy Symbol (Wooden)"
+cost_gp = 1.0
+weight_lb = 0.0
+type_tags = ["Goods", "Tools", "DivineFocus"]
+slot = "none"
+material = "Wood"
+summary = "Carved wooden divine focus for a cleric or paladin."
+page = 129
+
+[[equipment]]
+id = "Holy Symbol (Silver)"
+name = "Holy Symbol (Silver)"
+cost_gp = 25.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools", "DivineFocus"]
+slot = "none"
+material = "Silver"
+summary = "Silver divine focus for a cleric or paladin."
+page = 129
+
+[[equipment]]
+id = "Unholy Symbol (Wooden)"
+name = "Unholy Symbol (Wooden)"
+cost_gp = 1.0
+weight_lb = 0.0
+type_tags = ["Goods", "Tools", "DivineFocus"]
+slot = "none"
+material = "Wood"
+summary = "Carved wooden unholy focus for an evil cleric."
+page = 130
+
+[[equipment]]
+id = "Unholy Symbol (Silver)"
+name = "Unholy Symbol (Silver)"
+cost_gp = 25.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools", "DivineFocus"]
+slot = "none"
+material = "Silver"
+summary = "Silver unholy focus for an evil cleric."
+page = 130
+
+[[equipment]]
+id = "Hourglass"
+name = "Hourglass"
+cost_gp = 25.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+material = "Glass"
+summary = "Glass sand-timer measuring 1 hour."
+page = 129
+
+[[equipment]]
+id = "Magnifying Glass"
+name = "Magnifying Glass"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+material = "Glass"
+summary = "Grants +2 circumstance bonus on Appraise checks for small or highly detailed items; can focus sunlight to light a fire as a full-round action."
+page = 129
+
+[[equipment]]
+id = "Musical Instrument (Common)"
+name = "Musical Instrument (Common)"
+cost_gp = 5.0
+weight_lb = 3.0
+type_tags = ["Goods", "Tools", "Instrument"]
+slot = "none"
+material = "Wood"
+summary = "Standard musical instrument (percussion, string, or wind)."
+page = 129
+
+[[equipment]]
+id = "Musical Instrument (Masterwork)"
+name = "Musical Instrument (Masterwork)"
+cost_gp = 100.0
+weight_lb = 3.0
+type_tags = ["Goods", "Tools", "Instrument", "Masterwork"]
+slot = "none"
+material = "Wood"
+summary = "Masterwork musical instrument granting +2 circumstance bonus on Perform checks made with that instrument."
+page = 129
+
+[[equipment]]
+id = "Merchant's Scale"
+name = "Merchant's Scale"
+cost_gp = 2.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+material = "Brass"
+summary = "Balance scale and weights granting +2 circumstance bonus on Appraise checks for items valued by weight."
+page = 129
+
+[[equipment]]
+id = "Spell Component Pouch"
+name = "Spell Component Pouch"
+cost_gp = 5.0
+weight_lb = 2.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+material = "Leather"
+summary = "Watertight leather belt pouch containing all material components and focuses without listed costs."
+page = 129
+
+[[equipment]]
+id = "Wizard's Spellbook (Blank)"
+name = "Wizard's Spellbook (Blank)"
+cost_gp = 15.0
+weight_lb = 3.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+material = "Parchment"
+summary = "Leather-bound tome of 100 blank parchment pages (1 page per spell level; 0-level spells take 1 page)."
+page = 129
+
+[[equipment]]
+id = "Thieves' Tools"
+name = "Thieves' Tools"
+cost_gp = 30.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+material = "Steel"
+summary = "Lockpicks, files, and tension wrenches required for Disable Device and Open Lock checks (avoids -2 improvised penalty)."
+page = 129
+
+[[equipment]]
+id = "Masterwork Thieves' Tools"
+name = "Masterwork Thieves' Tools"
+cost_gp = 100.0
+weight_lb = 2.0
+type_tags = ["Goods", "Tools", "Masterwork"]
+slot = "none"
+material = "Steel"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Disable Device", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Circumstance", source = { source = "PHB", reason = "Masterwork Thieves' Tools (+2 circumstance bonus on Disable Device)" } } }, source = { source = "PHB", reason = "Masterwork Thieves' Tools (+2 circumstance bonus on Disable Device)" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Open Lock", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Circumstance", source = { source = "PHB", reason = "Masterwork Thieves' Tools (+2 circumstance bonus on Open Lock)" } } }, source = { source = "PHB", reason = "Masterwork Thieves' Tools (+2 circumstance bonus on Open Lock)" } },
+]
+summary = "Extra-fine lockpicks and probes granting a +2 circumstance bonus on Disable Device and Open Lock checks."
+page = 129
+
+[[equipment]]
+id = "Masterwork Tool"
+name = "Masterwork Tool"
+cost_gp = 50.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools", "Masterwork"]
+slot = "none"
+material = "Steel"
+summary = "Generic masterwork tool tailored for a specific skill, granting a +2 circumstance bonus on checks with that skill."
+page = 129
+
+[[equipment]]
+id = "Water Clock"
+name = "Water Clock"
+cost_gp = 1000.0
+weight_lb = 200.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+material = "Brass"
+summary = "Large regulated clepsydra accurate to within half an hour per day."
+page = 129
+
+# --- Clothing (PHB Table 7-8, pp. 129, 131) (12) ---
+
+[[equipment]]
+id = "Artisan's Outfit"
+name = "Artisan's Outfit"
+cost_gp = 1.0
+weight_lb = 4.0
+type_tags = ["Goods", "Clothing", "Outfit"]
+slot = "none"
+material = "Cloth"
+summary = "Button-up shirt, skirt or trousers, apron, and sturdy shoes; eligible free starting outfit."
+page = 129
+
+[[equipment]]
+id = "Cleric's Vestments"
+name = "Cleric's Vestments"
+cost_gp = 5.0
+weight_lb = 6.0
+type_tags = ["Goods", "Clothing", "Outfit"]
+slot = "none"
+material = "Cloth"
+summary = "Ecclesiastical robes and vestments for religious ceremonies."
+page = 129
+
+[[equipment]]
+id = "Cold Weather Outfit"
+name = "Cold Weather Outfit"
+cost_gp = 8.0
+weight_lb = 7.0
+type_tags = ["Goods", "Clothing", "Outfit"]
+slot = "none"
+material = "Cloth"
+summary = "Wool coat, linen shirt, wool cap, cloak, trousers, and boots; +5 circumstance bonus on Fortitude saves vs. exposure to cold weather."
+page = 129
+
+[[equipment]]
+id = "Courtier's Outfit"
+name = "Courtier's Outfit"
+cost_gp = 30.0
+weight_lb = 6.0
+type_tags = ["Goods", "Clothing", "Outfit"]
+slot = "none"
+material = "Cloth"
+summary = "Tailored noble court attire; -2 penalty on Charisma checks with nobles unless paired with at least 50 gp of jewelry."
+page = 129
+
+[[equipment]]
+id = "Entertainer's Outfit"
+name = "Entertainer's Outfit"
+cost_gp = 3.0
+weight_lb = 4.0
+type_tags = ["Goods", "Clothing", "Outfit"]
+slot = "none"
+material = "Cloth"
+summary = "Flashy performer's garments; eligible free starting outfit."
+page = 129
+
+[[equipment]]
+id = "Explorer's Outfit"
+name = "Explorer's Outfit"
+cost_gp = 10.0
+weight_lb = 8.0
+type_tags = ["Goods", "Clothing", "Outfit"]
+slot = "none"
+material = "Cloth"
+summary = "Sturdy boots, breeches, linen shirt, vest, jacket, cloak, and belt; eligible free starting outfit."
+page = 129
+
+[[equipment]]
+id = "Monk's Outfit"
+name = "Monk's Outfit"
+cost_gp = 5.0
+weight_lb = 2.0
+type_tags = ["Goods", "Clothing", "Outfit"]
+slot = "none"
+material = "Cloth"
+summary = "Loose simple shirt, wide trousers, and cloth wraps allowing freedom of movement; eligible free starting outfit."
+page = 129
+
+[[equipment]]
+id = "Noble's Outfit"
+name = "Noble's Outfit"
+cost_gp = 75.0
+weight_lb = 10.0
+type_tags = ["Goods", "Clothing", "Outfit"]
+slot = "none"
+material = "Silk"
+summary = "Silk and velvet garments for high society; requires signet ring and 100+ gp of jewelry."
+page = 129
+
+[[equipment]]
+id = "Peasant's Outfit"
+name = "Peasant's Outfit"
+cost_gp = 0.1
+weight_lb = 2.0
+type_tags = ["Goods", "Clothing", "Outfit"]
+slot = "none"
+material = "Cloth"
+summary = "Loose shirt, baggy breeches or skirt, and cloth-wrapped shoes; eligible free starting outfit."
+page = 129
+
+[[equipment]]
+id = "Royal Outfit"
+name = "Royal Outfit"
+cost_gp = 200.0
+weight_lb = 15.0
+type_tags = ["Goods", "Clothing", "Outfit"]
+slot = "none"
+material = "Silk"
+summary = "Regal silk, velvet, and ermine-trimmed attire (crown, scepter, and gems sold separately)."
+page = 129
+
+[[equipment]]
+id = "Scholar's Outfit"
+name = "Scholar's Outfit"
+cost_gp = 5.0
+weight_lb = 6.0
+type_tags = ["Goods", "Clothing", "Outfit"]
+slot = "none"
+material = "Cloth"
+summary = "Robe, belt, cap, soft shoes, and cloak; eligible free starting outfit."
+page = 129
+
+[[equipment]]
+id = "Traveler's Outfit"
+name = "Traveler's Outfit"
+cost_gp = 1.0
+weight_lb = 5.0
+type_tags = ["Goods", "Clothing", "Outfit"]
+slot = "none"
+material = "Cloth"
+summary = "Boots, wool skirt or breeches, sturdy belt, shirt, and hooded cloak; eligible free starting outfit."
+page = 129
+
+# --- Food, Drink, and Lodging (PHB Table 7-8, p. 129) (14) ---
+
+[[equipment]]
+id = "Ale (gallon)"
+name = "Ale (gallon)"
+cost_gp = 0.2
+weight_lb = 8.0
+type_tags = ["Goods", "FoodAndDrink"]
+slot = "none"
+summary = "One gallon of tavern ale (2 sp)."
+page = 129
+
+[[equipment]]
+id = "Ale (mug)"
+name = "Ale (mug)"
+cost_gp = 0.04
+weight_lb = 1.0
+type_tags = ["Goods", "FoodAndDrink"]
+slot = "none"
+summary = "One mug of tavern ale (4 cp)."
+page = 129
+
+[[equipment]]
+id = "Banquet (per person)"
+name = "Banquet (per person)"
+cost_gp = 10.0
+weight_lb = 0.0
+type_tags = ["Goods", "FoodAndDrink"]
+slot = "none"
+summary = "Lavish multi-course feast with fine drinks per guest."
+page = 129
+
+[[equipment]]
+id = "Bread (per loaf)"
+name = "Bread (per loaf)"
+cost_gp = 0.02
+weight_lb = 0.5
+type_tags = ["Goods", "FoodAndDrink"]
+slot = "none"
+summary = "One loaf of baked bread (2 cp)."
+page = 129
+
+[[equipment]]
+id = "Cheese (hunk)"
+name = "Cheese (hunk)"
+cost_gp = 0.1
+weight_lb = 0.5
+type_tags = ["Goods", "FoodAndDrink"]
+slot = "none"
+summary = "Half-pound hunk of cheese (1 sp)."
+page = 129
+
+[[equipment]]
+id = "Inn Stay (Good, per day)"
+name = "Inn Stay (Good, per day)"
+cost_gp = 2.0
+weight_lb = 0.0
+type_tags = ["Goods", "Lodging"]
+slot = "none"
+summary = "Private room in a good inn for one night."
+page = 129
+
+[[equipment]]
+id = "Inn Stay (Common, per day)"
+name = "Inn Stay (Common, per day)"
+cost_gp = 0.5
+weight_lb = 0.0
+type_tags = ["Goods", "Lodging"]
+slot = "none"
+summary = "Clean small room or shared quarters in a common inn for one night (5 sp)."
+page = 129
+
+[[equipment]]
+id = "Inn Stay (Poor, per day)"
+name = "Inn Stay (Poor, per day)"
+cost_gp = 0.2
+weight_lb = 0.0
+type_tags = ["Goods", "Lodging"]
+slot = "none"
+summary = "Common-room floor pallet in a poor inn for one night (2 sp)."
+page = 129
+
+[[equipment]]
+id = "Meals (Good, per day)"
+name = "Meals (Good, per day)"
+cost_gp = 0.5
+weight_lb = 0.0
+type_tags = ["Goods", "FoodAndDrink"]
+slot = "none"
+summary = "Full day of fine tavern meals (5 sp)."
+page = 129
+
+[[equipment]]
+id = "Meals (Common, per day)"
+name = "Meals (Common, per day)"
+cost_gp = 0.3
+weight_lb = 0.0
+type_tags = ["Goods", "FoodAndDrink"]
+slot = "none"
+summary = "Full day of standard tavern meals (3 sp)."
+page = 129
+
+[[equipment]]
+id = "Meals (Poor, per day)"
+name = "Meals (Poor, per day)"
+cost_gp = 0.1
+weight_lb = 0.0
+type_tags = ["Goods", "FoodAndDrink"]
+slot = "none"
+summary = "Full day of meager gruel and scraps (1 sp)."
+page = 129
+
+[[equipment]]
+id = "Meat (chunk)"
+name = "Meat (chunk)"
+cost_gp = 0.3
+weight_lb = 0.5
+type_tags = ["Goods", "FoodAndDrink"]
+slot = "none"
+summary = "Half-pound chunk of cooked or cured meat (3 sp)."
+page = 129
+
+[[equipment]]
+id = "Wine (Common, pitcher)"
+name = "Wine (Common, pitcher)"
+cost_gp = 0.2
+weight_lb = 6.0
+type_tags = ["Goods", "FoodAndDrink"]
+slot = "none"
+summary = "Pitcher of common table wine (2 sp)."
+page = 129
+
+[[equipment]]
+id = "Wine (Fine, bottle)"
+name = "Wine (Fine, bottle)"
+cost_gp = 10.0
+weight_lb = 1.5
+type_tags = ["Goods", "FoodAndDrink"]
+slot = "none"
+summary = "Bottle of vintage fine wine."
+page = 129
+
+# --- Mounts & Related Gear (PHB Table 7-8, pp. 129, 131-132) (20) ---
+
+[[equipment]]
+id = "Bit and Bridle"
+name = "Bit and Bridle"
+cost_gp = 2.0
+weight_lb = 1.0
+type_tags = ["Goods", "MountGear"]
+slot = "none"
+material = "Leather"
+summary = "Headgear, bit, and reins for controlling a mount."
+page = 129
+
+[[equipment]]
+id = "Guard Dog"
+name = "Guard Dog"
+cost_gp = 25.0
+weight_lb = 0.0
+type_tags = ["Goods", "Mount", "Animal"]
+slot = "none"
+summary = "Trained guard dog (Small animal, not a mount)."
+page = 129
+
+[[equipment]]
+id = "Riding Dog"
+name = "Riding Dog"
+cost_gp = 150.0
+weight_lb = 0.0
+type_tags = ["Goods", "Mount", "Animal"]
+slot = "none"
+summary = "Medium combat-trained mount for Small riders (light load up to 100 lb., medium 200 lb., heavy 300 lb.)."
+page = 129
+
+[[equipment]]
+id = "Donkey"
+name = "Donkey"
+cost_gp = 8.0
+weight_lb = 0.0
+type_tags = ["Goods", "Mount", "Animal"]
+slot = "none"
+summary = "Medium pack animal willing to enter dungeons (light 50 lb., medium 100 lb., heavy 150 lb.)."
+page = 129
+
+[[equipment]]
+id = "Mule"
+name = "Mule"
+cost_gp = 8.0
+weight_lb = 0.0
+type_tags = ["Goods", "Mount", "Animal"]
+slot = "none"
+summary = "Large pack animal willing to enter dungeons (light 230 lb., medium 460 lb., heavy 690 lb.)."
+page = 129
+
+[[equipment]]
+id = "Feed (per day)"
+name = "Feed (per day)"
+cost_gp = 0.05
+weight_lb = 10.0
+type_tags = ["Goods", "MountGear"]
+slot = "none"
+summary = "Daily oats and forage for one horse, pony, or mule."
+page = 129
+
+[[equipment]]
+id = "Heavy Horse"
+name = "Heavy Horse"
+cost_gp = 200.0
+weight_lb = 0.0
+type_tags = ["Goods", "Mount", "Animal"]
+slot = "none"
+summary = "Large draft/riding horse; untrained for combat (light 200 lb., medium 400 lb., heavy 600 lb.)."
+page = 129
+
+[[equipment]]
+id = "Light Horse"
+name = "Light Horse"
+cost_gp = 75.0
+weight_lb = 0.0
+type_tags = ["Goods", "Mount", "Animal"]
+slot = "none"
+summary = "Large swift riding horse; untrained for combat (light 150 lb., medium 300 lb., heavy 450 lb.)."
+page = 129
+
+[[equipment]]
+id = "Heavy Warhorse"
+name = "Heavy Warhorse"
+cost_gp = 400.0
+weight_lb = 0.0
+type_tags = ["Goods", "Mount", "Animal"]
+slot = "none"
+summary = "Large combat-trained heavy warhorse (light 300 lb., medium 600 lb., heavy 900 lb.)."
+page = 129
+
+[[equipment]]
+id = "Light Warhorse"
+name = "Light Warhorse"
+cost_gp = 150.0
+weight_lb = 0.0
+type_tags = ["Goods", "Mount", "Animal"]
+slot = "none"
+summary = "Large combat-trained light warhorse (light 230 lb., medium 460 lb., heavy 690 lb.)."
+page = 129
+
+[[equipment]]
+id = "Pony"
+name = "Pony"
+cost_gp = 30.0
+weight_lb = 0.0
+type_tags = ["Goods", "Mount", "Animal"]
+slot = "none"
+summary = "Medium mount for Small riders; untrained for combat (light 75 lb., medium 150 lb., heavy 225 lb.)."
+page = 129
+
+[[equipment]]
+id = "Warpony"
+name = "Warpony"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Goods", "Mount", "Animal"]
+slot = "none"
+summary = "Medium combat-trained mount for Small riders (100 gp per PHB Table 7-8; light 100 lb., medium 200 lb., heavy 300 lb.)."
+page = 129
+
+[[equipment]]
+id = "Military Saddle"
+name = "Military Saddle"
+cost_gp = 20.0
+weight_lb = 30.0
+type_tags = ["Goods", "MountGear", "Saddle"]
+slot = "none"
+material = "Leather"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Ride", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Circumstance", source = { source = "PHB", reason = "Military Saddle (+2 circumstance bonus on Ride checks to stay in saddle)" } } }, source = { source = "PHB", reason = "Military Saddle (+2 circumstance bonus on Ride checks to stay in saddle)" } },
+]
+summary = "Grants +2 circumstance bonus on Ride checks related to staying in the saddle; 75% chance to stay in saddle if knocked unconscious."
+page = 129
+
+[[equipment]]
+id = "Pack Saddle"
+name = "Pack Saddle"
+cost_gp = 5.0
+weight_lb = 15.0
+type_tags = ["Goods", "MountGear", "Saddle"]
+slot = "none"
+material = "Leather"
+summary = "Wooden frame saddle for securing cargo up to mount carrying capacity."
+page = 129
+
+[[equipment]]
+id = "Riding Saddle"
+name = "Riding Saddle"
+cost_gp = 10.0
+weight_lb = 25.0
+type_tags = ["Goods", "MountGear", "Saddle"]
+slot = "none"
+material = "Leather"
+summary = "Standard horse or pony riding saddle (50% chance to stay in saddle if unconscious)."
+page = 129
+
+[[equipment]]
+id = "Exotic Military Saddle"
+name = "Exotic Military Saddle"
+cost_gp = 60.0
+weight_lb = 40.0
+type_tags = ["Goods", "MountGear", "Saddle"]
+slot = "none"
+material = "Leather"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Ride", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Circumstance", source = { source = "PHB", reason = "Exotic Military Saddle (+2 circumstance bonus on Ride checks to stay in saddle)" } } }, source = { source = "PHB", reason = "Exotic Military Saddle (+2 circumstance bonus on Ride checks to stay in saddle)" } },
+]
+summary = "Military saddle for flying or unusual mounts; +2 circumstance bonus on Ride checks to stay in saddle; 75% chance to stay if unconscious."
+page = 129
+
+[[equipment]]
+id = "Exotic Pack Saddle"
+name = "Exotic Pack Saddle"
+cost_gp = 15.0
+weight_lb = 20.0
+type_tags = ["Goods", "MountGear", "Saddle"]
+slot = "none"
+material = "Leather"
+summary = "Pack saddle adapted for flying or unusual mounts."
+page = 129
+
+[[equipment]]
+id = "Exotic Riding Saddle"
+name = "Exotic Riding Saddle"
+cost_gp = 30.0
+weight_lb = 30.0
+type_tags = ["Goods", "MountGear", "Saddle"]
+slot = "none"
+material = "Leather"
+summary = "Riding saddle adapted for flying or unusual mounts."
+page = 129
+
+[[equipment]]
+id = "Saddlebags"
+name = "Saddlebags"
+cost_gp = 4.0
+weight_lb = 8.0
+type_tags = ["Goods", "MountGear", "Container"]
+slot = "none"
+material = "Leather"
+summary = "Twin leather saddle pouches for storing travel supplies."
+page = 129
+
+[[equipment]]
+id = "Stabling (per day)"
+name = "Stabling (per day)"
+cost_gp = 0.5
+weight_lb = 0.0
+type_tags = ["Goods", "MountGear"]
+slot = "none"
+summary = "One day of stabling, feed, and grooming for a mount."
+page = 129
+
+# --- Transport (PHB Table 7-8, pp. 129, 132) (10) ---
+
+[[equipment]]
+id = "Carriage"
+name = "Carriage"
+cost_gp = 100.0
+weight_lb = 600.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Wood"
+summary = "Four-wheeled enclosed passenger carriage (holds 4 passengers + 2 drivers; drawn by 2 horses; includes harness)."
+page = 129
+
+[[equipment]]
+id = "Cart"
+name = "Cart"
+cost_gp = 15.0
+weight_lb = 200.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Wood"
+summary = "Two-wheeled open cargo cart drawn by 1 horse (includes harness)."
+page = 129
+
+[[equipment]]
+id = "Galley"
+name = "Galley"
+cost_gp = 30000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Wood"
+summary = "130 ft. x 20 ft. oared warship; crew 200, cargo 150 tons or 250 soldiers; 4 mph coastal (+8,000 gp for ram and castles)."
+page = 129
+
+[[equipment]]
+id = "Keelboat"
+name = "Keelboat"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Wood"
+summary = "50-75 ft. x 15-20 ft. river/coastal vessel; crew 8-15, cargo 40-50 tons or 100 soldiers; 1 mph."
+page = 129
+
+[[equipment]]
+id = "Longship"
+name = "Longship"
+cost_gp = 10000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Wood"
+summary = "75 ft. x 15 ft. sea-worthy vessel; crew 50, cargo 50 tons or 120 soldiers; 3 mph."
+page = 129
+
+[[equipment]]
+id = "Rowboat"
+name = "Rowboat"
+cost_gp = 50.0
+weight_lb = 100.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Wood"
+summary = "8-12 ft. flat-bottomed boat holding 2-3 Medium passengers; 1.5 mph (oar: 2 gp, 10 lb.)."
+page = 129
+
+[[equipment]]
+id = "Sailing Ship"
+name = "Sailing Ship"
+cost_gp = 10000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Wood"
+summary = "75-90 ft. x 20 ft. ocean-going vessel; crew 20, cargo 150 tons; 2 mph."
+page = 129
+
+[[equipment]]
+id = "Sled"
+name = "Sled"
+cost_gp = 20.0
+weight_lb = 300.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Wood"
+summary = "Snow/ice runner wagon drawn by 2 horses or team of dogs (includes harness)."
+page = 129
+
+[[equipment]]
+id = "Wagon"
+name = "Wagon"
+cost_gp = 35.0
+weight_lb = 400.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Wood"
+summary = "Four-wheeled open cargo wagon drawn by 2 horses (includes harness)."
+page = 129
+
+[[equipment]]
+id = "Warship"
+name = "Warship"
+cost_gp = 25000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Wood"
+summary = "100 ft. x 20 ft. coastal warship; crew 60-80, cargo 50 tons or 160 soldiers; 2.5 mph."
+page = 129
+
+# --- Spellcasting & Services (PHB Table 7-8, pp. 129, 132) (16) ---
+
+[[equipment]]
+id = "Coach Cab (per mile)"
+name = "Coach Cab (per mile)"
+cost_gp = 0.03
+weight_lb = 0.0
+type_tags = ["Goods", "Service"]
+slot = "none"
+summary = "Inter-town coach fare (3 cp/mile; 1 cp within a city)."
+page = 129
+
+[[equipment]]
+id = "Trained Hireling (per day)"
+name = "Trained Hireling (per day)"
+cost_gp = 0.3
+weight_lb = 0.0
+type_tags = ["Goods", "Service"]
+slot = "none"
+summary = "Minimum daily wage for a skilled mercenary, mason, craftsman, or scribe (3 sp/day)."
+page = 129
+
+[[equipment]]
+id = "Untrained Hireling (per day)"
+name = "Untrained Hireling (per day)"
+cost_gp = 0.1
+weight_lb = 0.0
+type_tags = ["Goods", "Service"]
+slot = "none"
+summary = "Daily wage for a laborer, porter, cook, or maid (1 sp/day)."
+page = 129
+
+[[equipment]]
+id = "Messenger (per mile)"
+name = "Messenger (per mile)"
+cost_gp = 0.02
+weight_lb = 0.0
+type_tags = ["Goods", "Service"]
+slot = "none"
+summary = "Horse-riding messenger or runner (2 cp/mile)."
+page = 129
+
+[[equipment]]
+id = "Road or Gate Toll"
+name = "Road or Gate Toll"
+cost_gp = 0.01
+weight_lb = 0.0
+type_tags = ["Goods", "Service"]
+slot = "none"
+summary = "Standard road, bridge, or city gate toll (1 cp)."
+page = 129
+
+[[equipment]]
+id = "Ship's Passage (per mile)"
+name = "Ship's Passage (per mile)"
+cost_gp = 0.1
+weight_lb = 0.0
+type_tags = ["Goods", "Service"]
+slot = "none"
+summary = "Passenger fare aboard a ship (1 sp/mile; double for Large or difficult passengers)."
+page = 129
+
+[[equipment]]
+id = "Spellcasting Service (0-level)"
+name = "Spellcasting Service (0-level)"
+cost_gp = 5.0
+weight_lb = 0.0
+type_tags = ["Goods", "Service", "Spellcasting"]
+slot = "none"
+summary = "Base cost per caster level for a 0-level spell (5 gp x CL), plus expensive material components, 1/10 of non-divine focus cost, and 5 gp per XP cost."
+page = 129
+
+[[equipment]]
+id = "Spellcasting Service (1st-level)"
+name = "Spellcasting Service (1st-level)"
+cost_gp = 10.0
+weight_lb = 0.0
+type_tags = ["Goods", "Service", "Spellcasting"]
+slot = "none"
+summary = "Base cost per caster level for a 1st-level spell (10 gp x CL), plus expensive material components, 1/10 of non-divine focus cost, and 5 gp per XP cost."
+page = 129
+
+[[equipment]]
+id = "Spellcasting Service (2nd-level)"
+name = "Spellcasting Service (2nd-level)"
+cost_gp = 20.0
+weight_lb = 0.0
+type_tags = ["Goods", "Service", "Spellcasting"]
+slot = "none"
+summary = "Base cost per caster level for a 2nd-level spell (20 gp x CL), plus expensive material components, 1/10 of non-divine focus cost, and 5 gp per XP cost."
+page = 129
+
+[[equipment]]
+id = "Spellcasting Service (3rd-level)"
+name = "Spellcasting Service (3rd-level)"
+cost_gp = 30.0
+weight_lb = 0.0
+type_tags = ["Goods", "Service", "Spellcasting"]
+slot = "none"
+summary = "Base cost per caster level for a 3rd-level spell (30 gp x CL), plus expensive material components, 1/10 of non-divine focus cost, and 5 gp per XP cost."
+page = 129
+
+[[equipment]]
+id = "Spellcasting Service (4th-level)"
+name = "Spellcasting Service (4th-level)"
+cost_gp = 40.0
+weight_lb = 0.0
+type_tags = ["Goods", "Service", "Spellcasting"]
+slot = "none"
+summary = "Base cost per caster level for a 4th-level spell (40 gp x CL), plus expensive material components, 1/10 of non-divine focus cost, and 5 gp per XP cost."
+page = 129
+
+[[equipment]]
+id = "Spellcasting Service (5th-level)"
+name = "Spellcasting Service (5th-level)"
+cost_gp = 50.0
+weight_lb = 0.0
+type_tags = ["Goods", "Service", "Spellcasting"]
+slot = "none"
+summary = "Base cost per caster level for a 5th-level spell (50 gp x CL), plus expensive material components, 1/10 of non-divine focus cost, and 5 gp per XP cost."
+page = 129
+
+[[equipment]]
+id = "Spellcasting Service (6th-level)"
+name = "Spellcasting Service (6th-level)"
+cost_gp = 60.0
+weight_lb = 0.0
+type_tags = ["Goods", "Service", "Spellcasting"]
+slot = "none"
+summary = "Base cost per caster level for a 6th-level spell (60 gp x CL), plus expensive material components, 1/10 of non-divine focus cost, and 5 gp per XP cost."
+page = 129
+
+[[equipment]]
+id = "Spellcasting Service (7th-level)"
+name = "Spellcasting Service (7th-level)"
+cost_gp = 70.0
+weight_lb = 0.0
+type_tags = ["Goods", "Service", "Spellcasting"]
+slot = "none"
+summary = "Base cost per caster level for a 7th-level spell (70 gp x CL), plus expensive material components, 1/10 of non-divine focus cost, and 5 gp per XP cost."
+page = 129
+
+[[equipment]]
+id = "Spellcasting Service (8th-level)"
+name = "Spellcasting Service (8th-level)"
+cost_gp = 80.0
+weight_lb = 0.0
+type_tags = ["Goods", "Service", "Spellcasting"]
+slot = "none"
+summary = "Base cost per caster level for a 8th-level spell (80 gp x CL), plus expensive material components, 1/10 of non-divine focus cost, and 5 gp per XP cost."
+page = 129
+
+[[equipment]]
+id = "Spellcasting Service (9th-level)"
+name = "Spellcasting Service (9th-level)"
+cost_gp = 90.0
+weight_lb = 0.0
+type_tags = ["Goods", "Service", "Spellcasting"]
+slot = "none"
+summary = "Base cost per caster level for a 9th-level spell (90 gp x CL), plus expensive material components, 1/10 of non-divine focus cost, and 5 gp per XP cost."
+page = 129
+
+# --- Trade Goods (PHB Table 7-4, p. 112) (22) ---
+
+[[equipment]]
+id = "Wheat (1 lb.)"
+name = "Wheat (1 lb.)"
+cost_gp = 0.01
+weight_lb = 1.0
+type_tags = ["Goods", "TradeGood"]
+slot = "none"
+summary = "1 lb. of wheat (1 cp)."
+page = 112
+
+[[equipment]]
+id = "Flour (1 lb.)"
+name = "Flour (1 lb.)"
+cost_gp = 0.02
+weight_lb = 1.0
+type_tags = ["Goods", "TradeGood"]
+slot = "none"
+summary = "1 lb. of milled flour (2 cp)."
+page = 112
+
+[[equipment]]
+id = "Chicken"
+name = "Chicken"
+cost_gp = 0.02
+weight_lb = 0.0
+type_tags = ["Goods", "TradeGood", "Animal"]
+slot = "none"
+summary = "Live domestic chicken (2 cp)."
+page = 112
+
+[[equipment]]
+id = "Iron (1 lb.)"
+name = "Iron (1 lb.)"
+cost_gp = 0.1
+weight_lb = 1.0
+type_tags = ["Goods", "TradeGood"]
+slot = "none"
+material = "Iron"
+summary = "1 lb. of raw trade iron (1 sp)."
+page = 112
+
+[[equipment]]
+id = "Tobacco (1 lb.)"
+name = "Tobacco (1 lb.)"
+cost_gp = 0.5
+weight_lb = 1.0
+type_tags = ["Goods", "TradeGood"]
+slot = "none"
+summary = "1 lb. of cured tobacco leaf (5 sp)."
+page = 112
+
+[[equipment]]
+id = "Copper (1 lb.)"
+name = "Copper (1 lb.)"
+cost_gp = 0.5
+weight_lb = 1.0
+type_tags = ["Goods", "TradeGood"]
+slot = "none"
+summary = "1 lb. of trade copper (5 sp)."
+page = 112
+
+[[equipment]]
+id = "Cinnamon (1 lb.)"
+name = "Cinnamon (1 lb.)"
+cost_gp = 1.0
+weight_lb = 1.0
+type_tags = ["Goods", "TradeGood"]
+slot = "none"
+summary = "1 lb. of cinnamon spice."
+page = 112
+
+[[equipment]]
+id = "Goat"
+name = "Goat"
+cost_gp = 1.0
+weight_lb = 0.0
+type_tags = ["Goods", "TradeGood", "Animal"]
+slot = "none"
+summary = "Live domestic goat."
+page = 112
+
+[[equipment]]
+id = "Ginger (1 lb.)"
+name = "Ginger (1 lb.)"
+cost_gp = 2.0
+weight_lb = 1.0
+type_tags = ["Goods", "TradeGood"]
+slot = "none"
+summary = "1 lb. of ginger spice (2 gp per 3.5e PHB Table 7-4)."
+page = 112
+
+[[equipment]]
+id = "Pepper (1 lb.)"
+name = "Pepper (1 lb.)"
+cost_gp = 2.0
+weight_lb = 1.0
+type_tags = ["Goods", "TradeGood"]
+slot = "none"
+summary = "1 lb. of black peppercorn spice (2 gp per 3.5e PHB Table 7-4)."
+page = 112
+
+[[equipment]]
+id = "Sheep"
+name = "Sheep"
+cost_gp = 2.0
+weight_lb = 0.0
+type_tags = ["Goods", "TradeGood", "Animal"]
+slot = "none"
+summary = "Live domestic sheep."
+page = 112
+
+[[equipment]]
+id = "Pig"
+name = "Pig"
+cost_gp = 3.0
+weight_lb = 0.0
+type_tags = ["Goods", "TradeGood", "Animal"]
+slot = "none"
+summary = "Live domestic pig."
+page = 112
+
+[[equipment]]
+id = "Linen (1 sq. yd.)"
+name = "Linen (1 sq. yd.)"
+cost_gp = 4.0
+weight_lb = 1.0
+type_tags = ["Goods", "TradeGood"]
+slot = "none"
+material = "Cloth"
+summary = "1 square yard of woven linen cloth."
+page = 112
+
+[[equipment]]
+id = "Salt (1 lb.)"
+name = "Salt (1 lb.)"
+cost_gp = 5.0
+weight_lb = 1.0
+type_tags = ["Goods", "TradeGood"]
+slot = "none"
+summary = "1 lb. of preserved salt."
+page = 112
+
+[[equipment]]
+id = "Silver (1 lb.)"
+name = "Silver (1 lb.)"
+cost_gp = 5.0
+weight_lb = 1.0
+type_tags = ["Goods", "TradeGood"]
+slot = "none"
+material = "Silver"
+summary = "1 lb. of trade silver bullion."
+page = 112
+
+[[equipment]]
+id = "Silk (1 sq. yd.)"
+name = "Silk (1 sq. yd.)"
+cost_gp = 10.0
+weight_lb = 0.5
+type_tags = ["Goods", "TradeGood"]
+slot = "none"
+material = "Silk"
+summary = "1 square yard of fine woven silk."
+page = 112
+
+[[equipment]]
+id = "Cow"
+name = "Cow"
+cost_gp = 10.0
+weight_lb = 0.0
+type_tags = ["Goods", "TradeGood", "Animal"]
+slot = "none"
+summary = "Live dairy or beef cow."
+page = 112
+
+[[equipment]]
+id = "Saffron (1 lb.)"
+name = "Saffron (1 lb.)"
+cost_gp = 15.0
+weight_lb = 1.0
+type_tags = ["Goods", "TradeGood"]
+slot = "none"
+summary = "1 lb. of saffron threads."
+page = 112
+
+[[equipment]]
+id = "Cloves (1 lb.)"
+name = "Cloves (1 lb.)"
+cost_gp = 15.0
+weight_lb = 1.0
+type_tags = ["Goods", "TradeGood"]
+slot = "none"
+summary = "1 lb. of dried cloves."
+page = 112
+
+[[equipment]]
+id = "Ox"
+name = "Ox"
+cost_gp = 15.0
+weight_lb = 0.0
+type_tags = ["Goods", "TradeGood", "Animal"]
+slot = "none"
+summary = "Live draft ox."
+page = 112
+
+[[equipment]]
+id = "Gold (1 lb.)"
+name = "Gold (1 lb.)"
+cost_gp = 50.0
+weight_lb = 1.0
+type_tags = ["Goods", "TradeGood"]
+slot = "none"
+material = "Gold"
+summary = "1 lb. of trade gold bullion."
+page = 112
+
+[[equipment]]
+id = "Platinum (1 lb.)"
+name = "Platinum (1 lb.)"
+cost_gp = 500.0
+weight_lb = 1.0
+type_tags = ["Goods", "TradeGood"]
+slot = "none"
+summary = "1 lb. of trade platinum bullion."
+page = 112
+
+# --- PHB Equipment Modifiers (38) ---
+
+[[equipment_modifiers]]
+id = "Masterwork (Weapon)"
+name = "Masterwork (Weapon)"
+cost_gp = 300.0
+weight_lb = 0.0
+type_tags = ["Masterwork"]
+item_types = ["Weapon"]
+summary = "Finely crafted weapon (+300 gp; +600 gp for double weapons). Grants +1 enhancement bonus on attack rolls (does not stack with magical enhancement bonuses)."
+page = 122
+
+[[equipment_modifiers]]
+id = "Masterwork (Ammunition)"
+name = "Masterwork (Ammunition)"
+cost_gp = 6.0
+weight_lb = 0.0
+type_tags = ["Masterwork"]
+item_types = ["Ammunition"]
+summary = "Masterwork ammunition (+6 gp per arrow/bolt/bullet/shuriken, or +300 gp per 50). Grants +1 enhancement bonus on attack rolls; destroyed on hit, 50% recovery on miss."
+page = 122
+
+[[equipment_modifiers]]
+id = "Masterwork (Armor and Shield)"
+name = "Masterwork (Armor and Shield)"
+cost_gp = 150.0
+weight_lb = 0.0
+armor_check_penalty_delta = 1
+type_tags = ["Masterwork"]
+item_types = ["Armor", "Shield"]
+summary = "Masterwork armor or shield (+150 gp). Reduces armor check penalty by 1 (toward 0); does not alter AC, Max Dex, or arcane spell failure."
+page = 126
+
+[[equipment_modifiers]]
+id = "Masterwork (Tool)"
+name = "Masterwork (Tool)"
+cost_gp = 50.0
+weight_lb = 0.0
+type_tags = ["Masterwork"]
+item_types = ["Tools"]
+summary = "Masterwork tool (+50 gp over base tool; +70 gp for thieves' tools). Grants +2 circumstance bonus on checks with the associated skill."
+page = 130
+
+[[equipment_modifiers]]
+id = "Masterwork (Musical Instrument)"
+name = "Masterwork (Musical Instrument)"
+cost_gp = 95.0
+weight_lb = 0.0
+type_tags = ["Masterwork"]
+item_types = ["Instrument"]
+summary = "Masterwork musical instrument (+95 gp over 5 gp common instrument = 100 gp total). Grants +2 circumstance bonus on Perform checks using the instrument."
+page = 130
+
+[[equipment_modifiers]]
+id = "Composite Longbow Strength (+1)"
+name = "Composite Longbow Strength (+1)"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Composite", "BowStrength"]
+item_types = ["Longbow", "Composite"]
+replaces = ["Composite Longbow Strength (+2)", "Composite Longbow Strength (+3)", "Composite Longbow Strength (+4)", "Composite Longbow Strength (+5)"]
+summary = "Allows adding up to +1 Strength modifier to Composite Longbow damage rolls (+100 gp). Wielder takes -2 attack penalty if Strength modifier is less than +1."
+page = 119
+
+[[equipment_modifiers]]
+id = "Composite Longbow Strength (+2)"
+name = "Composite Longbow Strength (+2)"
+cost_gp = 200.0
+weight_lb = 0.0
+type_tags = ["Composite", "BowStrength"]
+item_types = ["Longbow", "Composite"]
+replaces = ["Composite Longbow Strength (+1)", "Composite Longbow Strength (+3)", "Composite Longbow Strength (+4)", "Composite Longbow Strength (+5)"]
+summary = "Allows adding up to +2 Strength modifier to Composite Longbow damage rolls (+200 gp). Wielder takes -2 attack penalty if Strength modifier is less than +2."
+page = 119
+
+[[equipment_modifiers]]
+id = "Composite Longbow Strength (+3)"
+name = "Composite Longbow Strength (+3)"
+cost_gp = 300.0
+weight_lb = 0.0
+type_tags = ["Composite", "BowStrength"]
+item_types = ["Longbow", "Composite"]
+replaces = ["Composite Longbow Strength (+1)", "Composite Longbow Strength (+2)", "Composite Longbow Strength (+4)", "Composite Longbow Strength (+5)"]
+summary = "Allows adding up to +3 Strength modifier to Composite Longbow damage rolls (+300 gp). Wielder takes -2 attack penalty if Strength modifier is less than +3."
+page = 119
+
+[[equipment_modifiers]]
+id = "Composite Longbow Strength (+4)"
+name = "Composite Longbow Strength (+4)"
+cost_gp = 400.0
+weight_lb = 0.0
+type_tags = ["Composite", "BowStrength"]
+item_types = ["Longbow", "Composite"]
+replaces = ["Composite Longbow Strength (+1)", "Composite Longbow Strength (+2)", "Composite Longbow Strength (+3)", "Composite Longbow Strength (+5)"]
+summary = "Allows adding up to +4 Strength modifier to Composite Longbow damage rolls (+400 gp). Wielder takes -2 attack penalty if Strength modifier is less than +4."
+page = 119
+
+[[equipment_modifiers]]
+id = "Composite Longbow Strength (+5)"
+name = "Composite Longbow Strength (+5)"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Composite", "BowStrength"]
+item_types = ["Longbow", "Composite"]
+replaces = ["Composite Longbow Strength (+1)", "Composite Longbow Strength (+2)", "Composite Longbow Strength (+3)", "Composite Longbow Strength (+4)"]
+summary = "Allows adding up to +5 Strength modifier to Composite Longbow damage rolls (+500 gp). Wielder takes -2 attack penalty if Strength modifier is less than +5."
+page = 119
+
+[[equipment_modifiers]]
+id = "Composite Shortbow Strength (+1)"
+name = "Composite Shortbow Strength (+1)"
+cost_gp = 75.0
+weight_lb = 0.0
+type_tags = ["Composite", "BowStrength"]
+item_types = ["Shortbow", "Composite"]
+replaces = ["Composite Shortbow Strength (+2)", "Composite Shortbow Strength (+3)", "Composite Shortbow Strength (+4)", "Composite Shortbow Strength (+5)"]
+summary = "Allows adding up to +1 Strength modifier to Composite Shortbow damage rolls (+75 gp). Wielder takes -2 attack penalty if Strength modifier is less than +1."
+page = 120
+
+[[equipment_modifiers]]
+id = "Composite Shortbow Strength (+2)"
+name = "Composite Shortbow Strength (+2)"
+cost_gp = 150.0
+weight_lb = 0.0
+type_tags = ["Composite", "BowStrength"]
+item_types = ["Shortbow", "Composite"]
+replaces = ["Composite Shortbow Strength (+1)", "Composite Shortbow Strength (+3)", "Composite Shortbow Strength (+4)", "Composite Shortbow Strength (+5)"]
+summary = "Allows adding up to +2 Strength modifier to Composite Shortbow damage rolls (+150 gp). Wielder takes -2 attack penalty if Strength modifier is less than +2."
+page = 120
+
+[[equipment_modifiers]]
+id = "Composite Shortbow Strength (+3)"
+name = "Composite Shortbow Strength (+3)"
+cost_gp = 225.0
+weight_lb = 0.0
+type_tags = ["Composite", "BowStrength"]
+item_types = ["Shortbow", "Composite"]
+replaces = ["Composite Shortbow Strength (+1)", "Composite Shortbow Strength (+2)", "Composite Shortbow Strength (+4)", "Composite Shortbow Strength (+5)"]
+summary = "Allows adding up to +3 Strength modifier to Composite Shortbow damage rolls (+225 gp). Wielder takes -2 attack penalty if Strength modifier is less than +3."
+page = 120
+
+[[equipment_modifiers]]
+id = "Composite Shortbow Strength (+4)"
+name = "Composite Shortbow Strength (+4)"
+cost_gp = 300.0
+weight_lb = 0.0
+type_tags = ["Composite", "BowStrength"]
+item_types = ["Shortbow", "Composite"]
+replaces = ["Composite Shortbow Strength (+1)", "Composite Shortbow Strength (+2)", "Composite Shortbow Strength (+3)", "Composite Shortbow Strength (+5)"]
+summary = "Allows adding up to +4 Strength modifier to Composite Shortbow damage rolls (+300 gp). Wielder takes -2 attack penalty if Strength modifier is less than +4."
+page = 120
+
+[[equipment_modifiers]]
+id = "Composite Shortbow Strength (+5)"
+name = "Composite Shortbow Strength (+5)"
+cost_gp = 375.0
+weight_lb = 0.0
+type_tags = ["Composite", "BowStrength"]
+item_types = ["Shortbow", "Composite"]
+replaces = ["Composite Shortbow Strength (+1)", "Composite Shortbow Strength (+2)", "Composite Shortbow Strength (+3)", "Composite Shortbow Strength (+4)"]
+summary = "Allows adding up to +5 Strength modifier to Composite Shortbow damage rolls (+375 gp). Wielder takes -2 attack penalty if Strength modifier is less than +5."
+page = 120
+
+[[equipment_modifiers]]
+id = "Armor Spikes"
+name = "Armor Spikes"
+cost_gp = 50.0
+weight_lb = 10.0
+type_tags = ["Spiked", "Piercing"]
+item_types = ["Armor"]
+summary = "Adds steel spikes to armor (+50 gp, +10 lb.), granting a light martial piercing attack (1d6/x2) and extra damage on grapple checks."
+page = 124
+
+[[equipment_modifiers]]
+id = "Shield Spikes"
+name = "Shield Spikes"
+cost_gp = 10.0
+weight_lb = 5.0
+type_tags = ["Spiked", "Piercing"]
+item_types = ["Shield"]
+summary = "Adds spikes to a light or heavy shield (+10 gp, +5 lb.; forbidden on buckler or tower shield), changing shield bash to piercing and increasing die size (1d4 light, 1d6 heavy)."
+page = 125
+
+[[equipment_modifiers]]
+id = "Locked Gauntlet"
+name = "Locked Gauntlet"
+cost_gp = 8.0
+weight_lb = 5.0
+type_tags = ["Gauntlet"]
+item_types = ["Armor", "Gauntlet"]
+summary = "Adds a locking gauntlet (+8 gp; +5 lb. if base armor lacks gauntlets) granting +10 bonus to resist disarm attempts."
+page = 124
+
+[[equipment_modifiers]]
+id = "Wood"
+name = "Wood"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["BaseMaterial", "Wooden", "Nonmetal"]
+item_types = ["Armor", "Shield", "Weapon", "Ammunition", "Tools", "Goods"]
+summary = "Wooden mundane item construction; vulnerable to warp wood and fire."
+page = 112
+
+[[equipment_modifiers]]
+id = "Steel"
+name = "Steel"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["BaseMaterial", "Metal"]
+item_types = ["Armor", "Shield", "Weapon", "Ammunition", "Tools", "Goods"]
+summary = "Standard forged steel mundane construction; affected by heat metal, chill metal, and rusting grasp."
+page = 112
+
+[[equipment_modifiers]]
+id = "Iron"
+name = "Iron"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["BaseMaterial", "Metal"]
+item_types = ["Armor", "Shield", "Weapon", "Ammunition", "Tools", "Goods"]
+summary = "Standard wrought or cast iron construction; affected by rusting grasp, heat metal, and chill metal."
+page = 112
+
+[[equipment_modifiers]]
+id = "Leather"
+name = "Leather"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["BaseMaterial", "Nonmetal"]
+item_types = ["Armor", "Shield", "Weapon", "Ammunition", "Tools", "Goods"]
+summary = "Tanned animal leather construction; permissible for druids."
+page = 112
+
+[[equipment_modifiers]]
+id = "Cloth"
+name = "Cloth"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["BaseMaterial", "Nonmetal"]
+item_types = ["Armor", "Shield", "Weapon", "Ammunition", "Tools", "Goods"]
+summary = "Woven linen, wool, or canvas cloth construction; permissible for druids."
+page = 112
+
+[[equipment_modifiers]]
+id = "Hide"
+name = "Hide"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["BaseMaterial", "Nonmetal"]
+item_types = ["Armor", "Shield", "Weapon", "Ammunition", "Tools", "Goods"]
+summary = "Thick cured animal hide construction; permissible for druids."
+page = 112
+
+[[equipment_modifiers]]
+id = "Rope"
+name = "Rope"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["BaseMaterial", "Nonmetal"]
+item_types = ["Armor", "Shield", "Weapon", "Ammunition", "Tools", "Goods"]
+summary = "Braided hemp or natural fiber rope construction."
+page = 112
+
+[[equipment_modifiers]]
+id = "Clay"
+name = "Clay"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["BaseMaterial", "Nonmetal"]
+item_types = ["Armor", "Shield", "Weapon", "Ammunition", "Tools", "Goods"]
+summary = "Fired ceramic or clay construction."
+page = 112
+
+[[equipment_modifiers]]
+id = "Glass"
+name = "Glass"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["BaseMaterial", "Nonmetal"]
+item_types = ["Armor", "Shield", "Weapon", "Ammunition", "Tools", "Goods"]
+summary = "Blown or molded glass construction."
+page = 112
+
+[[equipment_modifiers]]
+id = "Paper"
+name = "Paper"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["BaseMaterial", "Nonmetal"]
+item_types = ["Armor", "Shield", "Weapon", "Ammunition", "Tools", "Goods"]
+summary = "Pressed cloth-fiber paper construction."
+page = 112
+
+[[equipment_modifiers]]
+id = "Parchment"
+name = "Parchment"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["BaseMaterial", "Nonmetal"]
+item_types = ["Armor", "Shield", "Weapon", "Ammunition", "Tools", "Goods"]
+summary = "Prepared animal-skin parchment construction."
+page = 112
+
+[[equipment_modifiers]]
+id = "Stone"
+name = "Stone"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["BaseMaterial", "Nonmetal"]
+item_types = ["Armor", "Shield", "Weapon", "Ammunition", "Tools", "Goods"]
+summary = "Carved or natural stone construction."
+page = 112
+
+[[equipment_modifiers]]
+id = "Wax"
+name = "Wax"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["BaseMaterial", "Nonmetal"]
+item_types = ["Armor", "Shield", "Weapon", "Ammunition", "Tools", "Goods"]
+summary = "Beeswax or tallow wax construction."
+page = 112
+
+[[equipment_modifiers]]
+id = "Bone"
+name = "Bone"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["BaseMaterial", "Nonmetal"]
+item_types = ["Armor", "Shield", "Weapon", "Ammunition", "Tools", "Goods"]
+summary = "Carved animal bone construction; permissible for druids."
+page = 112
+
+[[equipment_modifiers]]
+id = "Brass"
+name = "Brass"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["BaseMaterial", "Metal"]
+item_types = ["Armor", "Shield", "Weapon", "Ammunition", "Tools", "Goods"]
+summary = "Brass alloy construction (lanterns, instruments, scales)."
+page = 112
+
+[[equipment_modifiers]]
+id = "Bronze"
+name = "Bronze"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["BaseMaterial", "Metal"]
+item_types = ["Armor", "Shield", "Weapon", "Ammunition", "Tools", "Goods"]
+summary = "Bronze alloy construction."
+page = 112
+
+[[equipment_modifiers]]
+id = "Gold"
+name = "Gold"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["BaseMaterial", "Metal"]
+item_types = ["Armor", "Shield", "Weapon", "Ammunition", "Tools", "Goods"]
+summary = "Gold construction or trim."
+page = 112
+
+[[equipment_modifiers]]
+id = "Silk"
+name = "Silk"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["BaseMaterial", "Nonmetal"]
+item_types = ["Armor", "Shield", "Weapon", "Ammunition", "Tools", "Goods"]
+summary = "Woven silk fiber construction."
+page = 112
+
+[[equipment_modifiers]]
+id = "Silver"
+name = "Silver"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["BaseMaterial", "Metal"]
+item_types = ["Armor", "Shield", "Weapon", "Ammunition", "Tools", "Goods"]
+summary = "Mundane silver construction (such as silver holy symbols and decorative trim)."
+page = 112
+
+[[equipment_modifiers]]
+id = "Ice"
+name = "Ice"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["BaseMaterial", "Nonmetal"]
+item_types = ["Armor", "Shield", "Weapon", "Ammunition", "Tools", "Goods"]
+summary = "Solid ice construction (melts at ambient temperatures above freezing)."
+page = 112

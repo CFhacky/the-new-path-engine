@@ -1,0 +1,424 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Dragon Magazine #336 (October 2005) — Classes, Variants, Feats & Spells
+#   - Section 1: Mystic Ranger Variant Base Class (Class Acts: Ranger, p. 105)
+#   - Section 2: Sorcerer Poltergeist ACFs (4, Class Acts: Sorcerer, pp. 106–107)
+#   - Section 3: Feats (5: Dark Side Druids p. 100, Pressure Point Attacks p. 103,
+#                and Dark Pacts pp. 107–108)
+#   - Section 4: Spells (7, Spellcraft: The Demonomicon of Iggwilv, pp. 76–84)
+#   - Section 5: Mystic Ranger Spell List Extensions (16: 10 0th & 6 5th, p. 105)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Variant Base Class — Mystic Ranger (p. 105)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Mystic Ranger"
+name = "Mystic Ranger"
+zh_name = "秘术巡林客"
+description = "Non-evil animistic wilderness hunter trading Animal Companion, shield/martial-melee proficiencies, and 1st-level Favored Enemy pacing for accelerated 0th–5th-level prepared divine spellcasting from 1st level."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = [
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Handle Animal",
+  "Heal",
+  "Hide",
+  "Jump",
+  "Knowledge (Dungeoneering)",
+  "Knowledge (Geography)",
+  "Knowledge (Nature)",
+  "Listen",
+  "Move Silently",
+  "TYPE.Profession",
+  "Ride",
+  "Search",
+  "Spellcraft",
+  "Spot",
+  "Survival",
+  "Swim",
+  "Use Rope",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG", "LN", "TN", "CN"] } },
+  { not = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Ranger", min_level = 1 } }], min_count = 1 } } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Mystic Ranger", min_level = 7 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "ability", key = "ranger_~_woodland_stride" }, ignore_prerequisites = true }, source = { source = "DM336 p.105", reason = "Mystic Ranger Woodland Stride" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Mystic Ranger", min_level = 8 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "ability", key = "ranger_~_swift_tracker" }, ignore_prerequisites = true }, source = { source = "DM336 p.105", reason = "Mystic Ranger Swift Tracker" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Mystic Ranger", min_level = 13 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "ability", key = "ranger_~_camouflage" }, ignore_prerequisites = true }, source = { source = "DM336 p.105", reason = "Mystic Ranger Camouflage" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Mystic Ranger", min_level = 17 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "ability", key = "ranger_~_hide_in_plain_sight" }, ignore_prerequisites = true }, source = { source = "DM336 p.105", reason = "Mystic Ranger Hide in Plain Sight" } },
+]
+page = 105
+features = [
+  { level = 1, anchor = "proficiencies", name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons, martial ranged weapons (shortbow, composite shortbow, longbow, composite longbow), and light armor; not proficient with martial melee weapons, medium/heavy armor, or shields. Does not gain an Animal Companion." },
+  { level = 1, anchor = "spells", name = "Spells", summary = "Prepares and casts 0th–5th-level Wisdom-based divine spells from the Mystic Ranger list (all 1st–4th-level Ranger spells plus 10 0th-level orisons and 6 5th-level spells; requires Wis 10 + spell level)." },
+  { level = 1, anchor = "track", name = "Track", summary = "Gain Track as a bonus feat." },
+  { level = 1, anchor = "wild_empathy", name = "Wild Empathy", summary = "Improve the attitude of an animal (1d20 + Mystic Ranger level + Cha mod; -4 vs. magical beasts with Int 1–2) (Ex)." },
+  { level = 2, anchor = "favored_enemy_1", name = "1st Favored Enemy", summary = "Select a creature type (+2 bonus on Bluff, Listen, Sense Motive, Spot, and Survival checks and weapon damage rolls against that creature type) (Ex)." },
+  { level = 3, anchor = "combat_style", name = "Combat Style (Archery or Two-Weapon)", summary = "Treated as having Rapid Shot (Archery) or Two-Weapon Fighting (Two-Weapon) while wearing light or no armor without needing prerequisites (Ex)." },
+  { level = 4, anchor = "endurance", name = "Endurance", summary = "Gain Endurance as a bonus feat." },
+  { level = 7, anchor = "woodland_stride", name = "Woodland Stride", summary = "Move through natural thorns, briars, and overgrown areas at normal speed without taking damage (Ex)." },
+  { level = 7, anchor = "improved_combat_style", name = "Improved Combat Style", summary = "Treated as having Manyshot (Archery) or Improved Two-Weapon Fighting (Two-Weapon) while wearing light or no armor (Ex)." },
+  { level = 8, anchor = "favored_enemy_2", name = "2nd Favored Enemy", summary = "Select a second favored enemy (+2) and increase the bonus against any one favored enemy (including the newly selected one) by +2 (Ex)." },
+  { level = 8, anchor = "swift_tracker", name = "Swift Tracker", summary = "Move at normal speed while following tracks without taking the normal -5 penalty (-10 at up to twice normal speed instead of -20) (Ex)." },
+  { level = 9, anchor = "evasion", name = "Evasion", summary = "Take no damage instead of half damage on successful Reflex saves while wearing light or no armor (Ex)." },
+  { level = 12, anchor = "combat_style_mastery", name = "Combat Style Mastery", summary = "Treated as having Improved Precise Shot (Archery) or Greater Two-Weapon Fighting (Two-Weapon) while wearing light or no armor (Ex)." },
+  { level = 13, anchor = "camouflage", name = "Camouflage", summary = "Use the Hide skill in any sort of natural terrain, even if the terrain does not grant cover or concealment (Ex)." },
+  { level = 14, anchor = "favored_enemy_3", name = "3rd Favored Enemy", summary = "Select a third favored enemy (+2) and increase the bonus against any one favored enemy by +2 (Ex)." },
+  { level = 17, anchor = "hide_in_plain_sight", name = "Hide in Plain Sight", summary = "Use the Hide skill in any sort of natural terrain even while being observed (Ex)." },
+  { level = 20, anchor = "favored_enemy_4", name = "4th Favored Enemy", summary = "Select a fourth favored enemy (+2) and increase the bonus against any one favored enemy by +2 (Ex)." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [2] },
+  { level = 2, slots = [2, 1] },
+  { level = 3, slots = [2, 2] },
+  { level = 4, slots = [3, 2, 1] },
+  { level = 5, slots = [3, 2, 2] },
+  { level = 6, slots = [3, 3, 2, 1] },
+  { level = 7, slots = [4, 3, 2, 2] },
+  { level = 8, slots = [4, 3, 3, 2, 1] },
+  { level = 9, slots = [4, 4, 3, 2, 2] },
+  { level = 10, slots = [4, 4, 3, 3, 2, 1] },
+  { level = 11, slots = [4, 4, 4, 3, 2, 2] },
+  { level = 12, slots = [4, 4, 4, 3, 3, 2] },
+  { level = 13, slots = [5, 4, 4, 4, 3, 2] },
+  { level = 14, slots = [5, 4, 4, 4, 3, 3] },
+  { level = 15, slots = [5, 5, 4, 4, 4, 3] },
+  { level = 16, slots = [5, 5, 4, 4, 4, 3] },
+  { level = 17, slots = [5, 5, 5, 4, 4, 4] },
+  { level = 18, slots = [5, 5, 5, 4, 4, 4] },
+  { level = 19, slots = [5, 5, 5, 5, 4, 4] },
+  { level = 20, slots = [5, 5, 5, 5, 4, 4] },
+]
+[classes.magic]
+prepared_entire_list = true
+list_access = [
+  { at_level = 1, list = "Ranger", divine_unless_on = [], target_class = "Mystic Ranger", power = "divine" },
+]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = ["Composite Longbow", "Composite Shortbow", "Longbow", "Shortbow"], armor = ["light"], shields = [] },
+]
+bonus_feats = [
+  { level = 1, feat = "Track" },
+  { level = 4, feat = "Endurance" },
+]
+
+# ------------------------------------------------------------------------------
+# Section 2: Sorcerer Poltergeist Alternate Class Features (4, pp. 106–107)
+# ------------------------------------------------------------------------------
+
+[[variants]]
+id = "dm336:variant:poltergeist_crawling_coins"
+name = "Poltergeist: Crawling Coins"
+target_class = "Sorcerer"
+kind = "acf"
+grants = [
+  { level = 1, name = "Crawling Coins (Su)", summary = "Permanently forfeit two 0-level spells known (begin with 3 cantrips instead of 5; can never learn Open/Close or Prestidigitation): make Sleight of Hand checks untrained to conceal small objects on your body, and foes take a -4 penalty on Sleight of Hand checks to pick your pockets." },
+]
+summary = "1st-level Sorcerer Poltergeist ACF: permanently sacrifice 2 starting cantrips known (barring Open/Close and Prestidigitation) to conceal items untrained with Sleight of Hand and impose -4 on pickpockets."
+page = 106
+
+[[variants]]
+id = "dm336:variant:poltergeist_fanfare"
+name = "Poltergeist: Fanfare"
+target_class = "Sorcerer"
+kind = "acf"
+grants = [
+  { level = 1, name = "Fanfare (Su)", summary = "Permanently forfeit two 0-level spells known (begin with 3 cantrips instead of 5; can never learn Dancing Lights or Ghost Sound): entering a room unleashes dramatic lights and sound (suppressible consciously), granting +2 circumstance bonus on Diplomacy and Intimidate checks for 1 hour against witnesses." },
+]
+summary = "1st-level Sorcerer Poltergeist ACF: permanently sacrifice 2 starting cantrips known (barring Dancing Lights and Ghost Sound) for +2 circumstance Diplomacy and Intimidate for 1 hour upon making an entrance."
+page = 106
+
+[[variants]]
+id = "dm336:variant:poltergeist_frost_fingers"
+name = "Poltergeist: Frost Fingers"
+target_class = "Sorcerer"
+kind = "acf"
+grants = [
+  { level = 1, name = "Frost Fingers (Su)", summary = "Permanently forfeit two 0-level spells known (begin with 3 cantrips instead of 5; can never learn Ray of Frost or Touch of Fatigue): your initial touch deals damage equal to your Charisma modifier to any object of hardness 2 or less (object Fortitude DC 10 + 1/2 character level + Cha mod negates)." },
+]
+summary = "1st-level Sorcerer Poltergeist ACF: permanently sacrifice 2 starting cantrips known (barring Ray of Frost and Touch of Fatigue) so your touch deals Cha mod cold/brittle damage to objects with hardness <= 2."
+page = 107
+
+[[variants]]
+id = "dm336:variant:poltergeist_thatll_leave_a_mark"
+name = "Poltergeist: That'll Leave a Mark!"
+target_class = "Sorcerer"
+kind = "acf"
+grants = [
+  { level = 1, name = "That'll Leave a Mark! (Su)", summary = "Permanently forfeit two 0-level spells known (begin with 3 cantrips instead of 5; can never learn Acid Splash or Arcane Mark): any creature struck by your unarmed strike or melee touch attack develops a custom-shaped bruise (Fortitude DC 10 + 1/2 character level + Cha mod negates) that resists magical healing." },
+]
+summary = "1st-level Sorcerer Poltergeist ACF: permanently sacrifice 2 starting cantrips known (barring Acid Splash and Arcane Mark) to brand foes struck by unarmed/touch attacks with a healing-resistant bruise."
+page = 107
+
+# ------------------------------------------------------------------------------
+# Section 3: Feats (5: Dark Side Druids, Pressure Point Attacks & Dark Pacts)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Sacrificial Divination"
+name = "Sacrificial Divination"
+feat_types = ["Vile"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Sacrificial Mastery" }], excluded = [], min_count = 1 } },
+]
+summary = "1/day when performing a living sacrifice, roll Knowledge (Nature) or Knowledge (Religion) (+4 profane from Sacrificial Mastery applies to Knowledge [Nature]) to emulate Augury (DC 10), Scrying (DC 15), Divination (DC 20), Commune (DC 25), or Greater Scrying (DC 30) at CL = HD."
+page = 100
+
+[[feats]]
+id = "Pressure Point Strike"
+name = "Pressure Point Strike"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { stat = { stat = "WIS", min = 13 } },
+  { total_bab = { min = 8 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Improved Unarmed Strike" },
+    { kind = "name", value = "Stunning Fist" },
+  ], excluded = [], min_count = 2 } },
+  { special_ability = { prefixes = ["Ki Strike"], min_count = 1 } },
+]
+summary = "Expend 1–5 Stunning Fist uses against a giant, humanoid, or monstrous humanoid (Fort DC 10 + 1/2 level + Wis mod on unarmed hit, or touch ally) for 7 ki nodes: White Tiger (1: stun / cure stunned, sickened, fatigued), Red Monkey (2: paralyze 1d4 rds / cure), Water Turtle (2: blind or deafen 1d4 rds / cure), Dragon Soul (3: -/+ 1d6+Wis SR 1 rd), Emerald Snake (3: 1d4 Con poison / delay poison 1d4 hrs), Royal Viper (4: -(1+Wis) poison saves 1d4 rds / neutralize poison), Celestial Dragon (5: block spells & SLAs 1d4 rds / greater dispel condition)."
+page = 103
+
+[[feats]]
+id = "Betrayal of the Spirit-Linked"
+name = "Betrayal of the Spirit-Linked"
+feat_types = ["General", "Wizard"]
+requirements = [
+  { casting_type_is = { prepared = true } },
+  { any = [
+    { known_spell = { names = ["Animate Dead"] } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Cleric", min_level = 5 } },
+      { kind = "class", value = { class_id = "Death Master", min_level = 3 } },
+    ], min_count = 1 } },
+    { domain = { names = ["Death"] } },
+  ] },
+]
+summary = "Dark Pact (requires prepared Animate Dead): Slay your familiar without XP penalty and reanimate it as a skeleton or zombie; loses original familiar bonus and speech, but grants you DR 5/bludgeoning (skeleton) or DR 5/slashing (zombie) while within arm's reach."
+page = 107
+
+[[feats]]
+id = "Excised from the Web of Life"
+name = "Excised from the Web of Life"
+feat_types = ["General"]
+requirements = [
+  { casting_type_is = { prepared = true } },
+  { any = [
+    { known_spell = { names = ["Blight"] } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Druid", min_level = 7 } }], min_count = 1 } },
+  ] },
+]
+summary = "Dark Pact (requires prepared Blight): Take a penalty equal to character level on Cha checks with animals, fey, plants, and Wild Empathy users; spells you cast on animal, fey, or plant targets deal +CL extra damage (negated on passed spell save or Fortitude save)."
+page = 108
+
+[[feats]]
+id = "Verminous Graft"
+name = "Verminous Graft"
+feat_types = ["General", "Wizard"]
+requirements = [
+  { casting_type_is = { prepared = true } },
+  { any = [
+    { known_spell = { names = ["Contagion"] } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Cleric", min_level = 5 } },
+      { kind = "class", value = { class_id = "Druid", min_level = 5 } },
+      { kind = "class", value = { class_id = "Death Master", min_level = 5 } },
+    ], min_count = 1 } },
+    { domain = { names = ["Destruction"] } },
+  ] },
+]
+summary = "Dark Pact (requires prepared Contagion): Permanently replace one hand with an insect-hive nest (losing use of that hand for weapons, somatic components, and hand-dependent skills) to make armed melee touch attacks dealing 1d6 + Int mod damage without provoking AoOs."
+page = 108
+
+# ------------------------------------------------------------------------------
+# Section 4: Spells — The Demonomicon of Iggwilv (7 Spells, pp. 80–83)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Dolor"
+name = "Dolor"
+school = "Evocation"
+descriptors = ["Evil"]
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S; 1 std; Personal/Close (one creature trapped in planar binding); Instantaneous; None, SR No. Inflicts agonizing resonance on an elemental or outsider held in your planar binding, granting +1 per 3 caster levels on opposed Charisma checks to compel service (target seeks vengeance once freed)."
+page = 80
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Ensnarement"
+name = "Ensnarement"
+school = "Abjuration"
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M (1,000 gp powdered onyx); 10 min; Touch (one inward magic circle calling diagram); 10 minutes/level or until discharged; None, SR No. Reinforces a calling diagram before casting planar binding, automatically applying dimensional anchor to the called creature and fortifying the diagram against escape."
+page = 81
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 1000, xp_cost = 0, casting_time = "longer", range = "touch", duration = "10 minutes/level", instantaneous = false, discharged = true, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Exaction"
+name = "Exaction"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "V, S; 1 std; Close (one creature trapped in planar binding); Instantaneous; None, SR No. Offer a tailored material or personal sacrifice while bargaining with a planar-bound creature to gain +5 (+1 per 2 caster levels above 13th; does not stack with dolor) on opposed Charisma checks to compel service."
+page = 81
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Torment"
+name = "Torment"
+school = "Evocation"
+descriptors = ["Evil"]
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "V, S; 1 std; Personal/Close (one creature trapped in planar binding); Instantaneous; None, SR No. Greater counterpart to dolor that wracks a planar-bound outsider with overwhelming agony, granting +1 per 3 caster levels on opposed Charisma checks (does not stack with dolor) and penalizing resistance to subsequent binding."
+page = 82
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Minimus Containment"
+name = "Minimus Containment"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "V, S, F (gem worth 100 gp/HD); 10 min; Close (one elemental or outsider in planar binding); Permanent until triggered; None, SR No. Compels a planar-bound creature via opposed Charisma check to shrink to 1 inch and remain imprisoned inside the gem until a set trigger releases it to perform one service (or crush gem with Spellcraft DC 15 + HD to bind as an item guardian)."
+page = 82
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 100, xp_cost = 0, casting_time = "longer", range = "close", duration = "Permanent until discharged", instantaneous = false, discharged = true, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Imbrue"
+name = "Imbrue"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "V, S; 1 round; Close (one elemental or outsider in planar binding and one living host); 1 day/level (D); None, SR No. Binds a planar-bound creature into a living host body; the entity shares the host's senses and whispers mentally, imposing -4 on Concentration checks and -4 on Will saves vs. mind-affecting effects."
+page = 82
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "close", duration = "1 day/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Implore"
+name = "Implore"
+school = "Conjuration"
+subschool = "Calling"
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "V, S, XP (50 XP/HD of target); 10 min; Close; Instantaneous; Will negates, SR No and Yes (see planar binding). Functions as greater planar binding, except you invoke an elemental or outsider's true name to call and trap a single creature of up to 22 HD."
+page = 83
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 50, casting_time = "longer", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+# ------------------------------------------------------------------------------
+# Section 5: Mystic Ranger 0th-Level & 5th-Level Spell List Extensions (16, p. 105)
+# ------------------------------------------------------------------------------
+
+[[spell_list_extensions]]
+spell = "Create Water"
+source_book = "phb"
+class_levels = { "Mystic Ranger" = 0 }
+page = 105
+
+[[spell_list_extensions]]
+spell = "Cure Minor Wounds"
+source_book = "phb"
+class_levels = { "Mystic Ranger" = 0 }
+page = 105
+
+[[spell_list_extensions]]
+spell = "Flare"
+source_book = "phb"
+class_levels = { "Mystic Ranger" = 0 }
+page = 105
+
+[[spell_list_extensions]]
+spell = "Guidance"
+source_book = "phb"
+class_levels = { "Mystic Ranger" = 0 }
+page = 105
+
+[[spell_list_extensions]]
+spell = "Know Direction"
+source_book = "phb"
+class_levels = { "Mystic Ranger" = 0 }
+page = 105
+
+[[spell_list_extensions]]
+spell = "Light"
+source_book = "phb"
+class_levels = { "Mystic Ranger" = 0 }
+page = 105
+
+[[spell_list_extensions]]
+spell = "Mending"
+source_book = "phb"
+class_levels = { "Mystic Ranger" = 0 }
+page = 105
+
+[[spell_list_extensions]]
+spell = "Purify Food and Drink"
+source_book = "phb"
+class_levels = { "Mystic Ranger" = 0 }
+page = 105
+
+[[spell_list_extensions]]
+spell = "Resistance"
+source_book = "phb"
+class_levels = { "Mystic Ranger" = 0 }
+page = 105
+
+[[spell_list_extensions]]
+spell = "Virtue"
+source_book = "phb"
+class_levels = { "Mystic Ranger" = 0 }
+page = 105
+
+[[spell_list_extensions]]
+spell = "Awaken"
+source_book = "phb"
+class_levels = { "Mystic Ranger" = 5 }
+page = 105
+
+[[spell_list_extensions]]
+spell = "Baleful Polymorph"
+source_book = "phb"
+class_levels = { "Mystic Ranger" = 5 }
+page = 105
+
+[[spell_list_extensions]]
+spell = "Control Winds"
+source_book = "phb"
+class_levels = { "Mystic Ranger" = 5 }
+page = 105
+
+[[spell_list_extensions]]
+spell = "Cure Critical Wounds"
+source_book = "phb"
+class_levels = { "Mystic Ranger" = 5 }
+page = 105
+
+[[spell_list_extensions]]
+spell = "Summon Nature's Ally V"
+source_book = "phb"
+class_levels = { "Mystic Ranger" = 5 }
+page = 105
+
+[[spell_list_extensions]]
+spell = "Wall of Thorns"
+source_book = "phb"
+class_levels = { "Mystic Ranger" = 5 }
+page = 105

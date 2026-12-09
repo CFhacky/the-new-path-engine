@@ -1,0 +1,541 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Magic of Incarnum — Chapter 5: Magic of Incarnum (pp. 96–114) & Chapter 6 Relics
+#   - Cleric Domain (1): Incarnum (p. 96)
+#   - Vancian Spells (37, pp. 98–106; zero overlap with Spell Compendium)
+#   - Psionic Powers (3, p. 107; stored in [[powers]], zero powers in [[spells]])
+#   - MoI-Exclusive Magic Items (9: Pearl of Incarnum Power 1st–9th, p. 147;
+#     Ring of Essentia, Ring of Soulbound Protection, Amulet of Incarnum Shielding,
+#     Cloak of Soulbound Resistance, Essentia Jewel, Gloves of Incarnum Theft,
+#     Incarnum Focus x10, Soulvoid Orb, and Soulbound armor/shield/weapon properties
+#     are canonically defined in magic_item_compendium.)
+# ==============================================================================
+
+[[domains]]
+id = "Incarnum"
+name = "Incarnum"
+granted_power = "Gain Incarnum Spellshaping as a bonus feat. Special: True Neutral clerics (lacking any chaotic, evil, good, or lawful alignment component) cannot choose this domain."
+spells = { "1" = "Detect Incarnum", "2" = "Soul Boon", "3" = "Wall of Incarnum", "4" = "Essentia Lock", "5" = "Incarnum Weapon", "6" = "Incarnum Vigor", "7" = "Incarnum Bladestorm", "8" = "Incarnum Apotheosis", "9" = "Soulmeld Disjunction" }
+page = 96
+
+# ------------------------------------------------------------------------------
+# Chapter 5: Vancian Spells (37, pp. 98–106)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Adept Spirit"
+name = "Adept Spirit"
+school = "Divination"
+descriptors = ["Incarnum Spell"]
+class_levels = { Cleric = 2, Sorcerer = 3, Wizard = 3 }
+summary = "[Incarnum] V, S, DF (E); 1 std; Touch (1 creature); 1 hr./level or until discharged; Will negates (harmless), SR Yes (harmless). Subject activates as immediate action for 1 min: +1 insight to CL and +(2 + E) insight on Will saves, Concentration, and Int checks/skills."
+page = 98
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level or until discharged", discharged = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Adept Spirit (Mass)"
+name = "Adept Spirit, Mass"
+school = "Divination"
+descriptors = ["Incarnum Spell"]
+class_levels = { Cleric = 6, Sorcerer = 7, Wizard = 7 }
+summary = "[Incarnum] V, S, DF (E); 1 std; Close (up to 1 creature/level); 1 hr./level or until discharged; Will negates (harmless), SR Yes (harmless). As adept spirit, affecting up to 1 creature/CL (each activates independently)."
+page = 98
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 hour/level or until discharged", discharged = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Animal Spirit"
+name = "Animal Spirit"
+school = "Divination"
+descriptors = ["Incarnum Spell"]
+class_levels = { Druid = 2, Ranger = 2 }
+summary = "[Incarnum] V, S (E); 1 std; Touch (1 creature); 1 hr./level or until discharged; Will negates (harmless), SR Yes (harmless). Subject activates as immediate action for 1 min: gains low-light vision, scent, and +(2 + 2*E) insight on Wis checks and Wis-based skills."
+page = 98
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 hour/level or until discharged", discharged = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Animal Spirit (Mass)"
+name = "Animal Spirit, Mass"
+school = "Divination"
+descriptors = ["Incarnum Spell"]
+class_levels = { Druid = 6 }
+summary = "[Incarnum] V, S (E); 1 std; Close (up to 1 creature/level); 1 hr./level or until discharged; Will negates (harmless), SR Yes (harmless). As animal spirit, affecting up to 1 creature/CL (each activates independently)."
+page = 99
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "1 hour/level or until discharged", discharged = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Channel the Mishtai"
+name = "Channel the Mishtai"
+school = "Necromancy"
+descriptors = ["Incarnum Spell"]
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "[Incarnum] V, S (E); 1 round; Touch (1 living creature with Int/Wis/Cha 5+); 1 + E min.; Will negates, SR Yes. Invites a random ancestral mishtai spirit (roll 1d6, or 1d10 for Rilkan/Skarn) to confer occupational bonuses and drawbacks."
+page = 99
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "full_round", range = "touch", duration = "1 minute + 1 minute/essentia", targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Channel the Mishtai (Greater)"
+name = "Channel the Mishtai, Greater"
+school = "Necromancy"
+descriptors = ["Incarnum Spell"]
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "[Incarnum] V, S (E); 1 round; Touch (1 living creature with Int/Wis/Cha 5+); 1 + E hr.; Will negates, SR Yes. As channel the mishtai, except you choose which mishtai spirit to channel (1–6, or 1–10 for Rilkan/Skarn; max 1/week per spirit)."
+page = 99
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "full_round", range = "touch", duration = "1 hour + 1 hour/essentia", targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Conjure Greater Midnight Construct"
+name = "Conjure Greater Midnight Construct"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Incarnum Spell"]
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "[Incarnum] V, S, M (E); 1 round; Close; 1 round/level (D); Save None, SR No. Creates 1 greater midnight construct; invest essentia into Combat Power (+E hit/dmg), DR (+2*E), Land Speed (+10*E ft.), Fly Speed (20*E ft. perfect), Deadly Aura (1d6*E dmg), Teleportation (move 20*E ft.), or Soulburning Aura (E Str dmg)."
+page = 100
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "1 round/level (D)", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Conjure Lesser Midnight Construct"
+name = "Conjure Lesser Midnight Construct"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Incarnum Spell"]
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "[Incarnum] V, S, M (E); 1 round; Close; 1 round/level (D); Save None, SR No. Creates 1 lesser midnight construct; invest essentia into Combat Power (+E enhancement hit/dmg), DR (+2*E), or Land Speed (+10*E ft.)."
+page = 100
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "1 round/level (D)", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Conjure Midnight Construct"
+name = "Conjure Midnight Construct"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Incarnum Spell"]
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "[Incarnum] V, S, M (E); 1 round; Close; 1 round/level (D); Save None, SR No. Creates 1 midnight construct; invest essentia into lesser options plus Fly Speed (20*E ft. perfect) or Deadly Aura (1d6*E adjacent damage, Fort DC 10 + HD/2 + E half)."
+page = 100
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "1 round/level (D)", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Detect Incarnum"
+name = "Detect Incarnum"
+school = "Divination"
+class_levels = { Bard = 1, Blackguard = 1, Cleric = 1, Paladin = 1, Sorcerer = 1, Wizard = 1 }
+domains = ["Incarnum"]
+summary = "V, S, DF; 1 std; 60-ft. cone emanation; Concentration, up to 10 min./level (D); Save None, SR No. Detects presence (1st rd), count/strongest strength (2nd rd), and location/strength (3rd rd) of soulmelds, incarnum creatures, and essentia-invested items."
+page = 101
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "fixed", fixed_range_feet = 60, duration = "Concentration, up to 10 minutes/level", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Divest Essentia"
+name = "Divest Essentia"
+school = "Necromancy"
+class_levels = { Assassin = 2, Hexblade = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V; 1 swift; Close (1 creature); Instantaneous; Save None, SR Yes. Forces all swift-reallocatable essentia currently invested by target back into its uninvested essentia pool until target reallocates on its turn."
+page = 101
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "swift", range = "close", duration = "Instantaneous", instantaneous = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Essentia Lock"
+name = "Essentia Lock"
+school = "Abjuration"
+class_levels = { Cleric = 4, Sorcerer = 4, Wizard = 4 }
+domains = ["Incarnum"]
+summary = "V, S, F/DF (10 gp silver padlock); 1 std; Medium (1 creature); 1 round/level (D); Save None, SR Yes. Freezes target's current essentia investments in place, preventing essentia reallocation for the duration."
+page = 101
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level (D)", targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Guardian Spirit"
+name = "Guardian Spirit"
+school = "Divination"
+descriptors = ["Incarnum Spell"]
+class_levels = { Cleric = 3, Ranger = 3, Sorcerer = 4, Wizard = 4 }
+summary = "[Incarnum] V, S, DF (E); 1 std; Touch (1 creature); 1 hr./level or until discharged; Will negates (harmless), SR Yes (harmless). Subject activates as immediate action for 1 min: +(2 + E) insight bonus on AC, Reflex saves, Initiative, and Dex checks/skills."
+page = 101
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level or until discharged", discharged = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Guardian Spirit (Mass)"
+name = "Guardian Spirit, Mass"
+school = "Divination"
+descriptors = ["Incarnum Spell"]
+class_levels = { Cleric = 7, Sorcerer = 8, Wizard = 8 }
+summary = "[Incarnum] V, S, DF (E); 1 std; Close (up to 1 creature/level); 1 hr./level or until discharged; Will negates (harmless), SR Yes (harmless). As guardian spirit, affecting up to 1 creature/CL (each activates independently)."
+page = 101
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 hour/level or until discharged", discharged = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Incarnum Apotheosis"
+name = "Incarnum Apotheosis"
+school = "Transmutation"
+descriptors = ["Incarnum Spell"]
+domains = ["Incarnum"]
+summary = "[Incarnum] V, S (E); 1 std; Touch (1 creature); 1 round/3 levels + E rounds; Will negates (harmless), SR Yes. All soulmelds, incarnum feats, and essentia receptacles on target operate at maximum essentia capacity, and target is immune to essentia drain/reduction and soulmeld unshaping."
+page = 101
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 round/3 levels + 1 round/essentia", harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Incarnum Arc"
+name = "Incarnum Arc"
+school = "Evocation"
+descriptors = ["Incarnum Spell"]
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "[Incarnum] V, S, M (E); 1 std; Close (line between you and drifting rod); 1 round/level (D); Reflex negates, SR Yes. Line deals (1 + E)d6 damage to living creatures at end of each of your turns; move rod up to 20 ft. as a move action."
+page = 102
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/level (D)", hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Incarnum Bladestorm"
+name = "Incarnum Bladestorm"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Incarnum Spell"]
+class_levels = { Sorcerer = 7, Wizard = 7 }
+domains = ["Incarnum"]
+summary = "[Incarnum] V, S, M (E); 1 std; Medium (20-ft.-radius, 40-ft.-high cylinder); 1 round/level; Will half, SR No. Deals 1d6 + E Wisdom damage to living creatures inside at end of turn and on entry; move storm 10 ft. as a move action."
+page = 102
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level", variable_numeric_effect = true, widenable = true, targets_creatures = true, defense = { save = "will", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Incarnum Vigor"
+name = "Incarnum Vigor"
+school = "Transmutation"
+descriptors = ["Incarnum Spell"]
+class_levels = { Cleric = 6, Druid = 7 }
+domains = ["Incarnum"]
+summary = "[Incarnum] V, S (E); 1 std; Close (1 living creature); 1 round/level; Will negates (harmless), SR Yes. Subject gains fast healing (1 + E), and any HP-healing spells subject casts heal +min(CL, 2 * spell level) extra HP per recipient."
+page = 102
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "1 round/level", harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Incarnum Weapon"
+name = "Incarnum Weapon"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Incarnum Spell"]
+class_levels = { Cleric = 5 }
+domains = ["Incarnum"]
+summary = "[Incarnum] V, S (E); 1 std; Medium; 1 round/level (D); Will partial, SR No. Aligned incarnum weapon (BAB + Wis + E to hit, crit 20-E/x2) deals 2d6 + E damage plus 1 Wisdom drain (Will negates Wis drain); redirect as move action."
+page = 102
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "1 round/level (D)", hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Open Greater Chakra"
+name = "Open Greater Chakra"
+school = "Transmutation"
+class_levels = { Cleric = 9, Sorcerer = 9, Wizard = 9 }
+summary = "V, S; 1 std; Touch (1 creature); 24 hours; Will negates (harmless), SR Yes (harmless). Opens 1 crown, feet, hands, arms, brow, shoulders, throat, or waist chakra on subject for binding a soulmeld or magic item."
+page = 103
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "24 hours", harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Open Least Chakra"
+name = "Open Least Chakra"
+school = "Transmutation"
+class_levels = { Cleric = 4, Sorcerer = 4, Wizard = 4 }
+summary = "V, S; 1 std; Touch (1 creature); 24 hours; Will negates (harmless), SR Yes (harmless). Opens 1 crown, feet, or hands chakra on subject for binding a soulmeld or magic item (does not grant double binding)."
+page = 103
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "24 hours", harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Open Lesser Chakra"
+name = "Open Lesser Chakra"
+school = "Transmutation"
+class_levels = { Cleric = 7, Sorcerer = 7, Wizard = 7 }
+summary = "V, S; 1 std; Touch (1 creature); 24 hours; Will negates (harmless), SR Yes (harmless). Opens 1 crown, feet, hands, arms, brow, or shoulders chakra on subject for binding a soulmeld or magic item."
+page = 103
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "24 hours", harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Protection from Incarnum"
+name = "Protection from Incarnum"
+school = "Abjuration"
+class_levels = { Blackguard = 1, Cleric = 1, Paladin = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 std; Touch (1 creature); 1 min./level (D); Will negates (harmless), SR No. Grants +2 deflection AC and +2 resistance on saves against natural attacks of incarnum creatures and soulmeld effects; blocks subject from gaining essentia while warded."
+page = 104
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 minute/level (D)", harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Rend Essentia"
+name = "Rend Essentia"
+school = "Necromancy"
+descriptors = ["Evil", "Incarnum Spell"]
+class_levels = { Assassin = 3, Hexblade = 3, Sorcerer = 4, Wizard = 4 }
+summary = "[Evil, Incarnum] V, S, M (100 gp black pearl); 1 std; Close (1 living creature); Instantaneous; Will negates, SR Yes. Deals 1d4 + min(5, floor(CL/3)) essentia loss (overflow/non-incarnum dealt as Cha damage, min Cha 1); caster gains equal temporary essentia for 1 minute."
+page = 104
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 100, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Soul Blight"
+name = "Soul Blight"
+school = "Necromancy"
+class_levels = { Assassin = 2, Hexblade = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M; 1 std; Medium (1 creature); Instantaneous; Will half, SR Yes. Deals 1d4 + min(3, floor(CL/3)) essentia damage to target's essentia pool (no effect on creatures without an essentia pool)."
+page = 104
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "will", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Soul Boon"
+name = "Soul Boon"
+school = "Necromancy"
+descriptors = ["Incarnum Spell"]
+class_levels = { Cleric = 3, Sorcerer = 2, Wizard = 2 }
+domains = ["Incarnum"]
+summary = "[Incarnum] V, S, M/DF; 1 std; Touch (1 living creature); 1 minute; Will negates (harmless), SR Yes (harmless). Grants target min(5, floor(CL/3)) temporary essentia points for 1 minute."
+page = 104
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 minute", harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Soulbanned Zone"
+name = "Soulbanned Zone"
+school = "Abjuration"
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "V, S; 1 std; Touch (40-ft.-radius immobile emanation); 10 min./level (D); Save None, SR No. Suppresses all soulmelds and invested essentia and blocks essentia allocation for creatures wholly inside the zone."
+page = 104
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "10 minutes/level (D)", widenable = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Soulbleed"
+name = "Soulbleed"
+school = "Necromancy"
+descriptors = ["Evil", "Incarnum Spell"]
+class_levels = { Assassin = 4, Blackguard = 4 }
+summary = "[Evil, Incarnum] V; 1 swift; Touch (1 melee weapon you wield); 1 round/3 levels; Fortitude negates (victim), SR Yes. Each hit on a living foe drains 1 essentia on failed Fort save; caster takes 1d6 damage in any round no foe fails a save."
+page = 105
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "swift", range = "touch", duration = "1 round/3 levels", affects_objects = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Soulmeld Blessing"
+name = "Soulmeld Blessing"
+school = "Evocation"
+descriptors = ["Incarnum Spell"]
+class_levels = { Cleric = 2 }
+summary = "[Incarnum] V, DF; 1 swift; 20-ft.-radius burst centered on you; Instantaneous; Save None (harmless), SR Yes (harmless). Allies within 20 ft. may immediately reallocate swift-reallocatable essentia out of turn with no action cost."
+page = 105
+profile = { verbal = true, somatic = false, material_or_focus = true, casting_time = "swift", range = "fixed", fixed_range_feet = 20, duration = "Instantaneous", instantaneous = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Soulmeld Disjunction"
+name = "Soulmeld Disjunction"
+school = "Abjuration"
+class_levels = { Sorcerer = 9, Wizard = 9 }
+domains = ["Incarnum"]
+summary = "V, S; 1 std; Close (all soulmelds shaped on 1 creature); Instantaneous; Save None, SR No. Roll 1d20 + min(25, CL) against each shaped soulmeld (DC 11 + ML, +4 if chakra-bound) to unshape it (invested essentia returns to pool)."
+page = 105
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Suppress Magic"
+name = "Suppress Magic"
+school = "Abjuration"
+class_levels = { Cleric = 2, Hexblade = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S (E); 1 std; Medium (1 magic item or soulmeld); 1 round/level (D); Save see text, SR No. Caster level check (1d20 + CL + 2*E vs DC 11 + item CL or ML) suppresses all magical properties of target item or soulmeld for 1 round/CL."
+page = 105
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "1 round/level (D)", affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Unbind Chakra"
+name = "Unbind Chakra"
+school = "Necromancy"
+class_levels = { Assassin = 3, Hexblade = 3, Sorcerer = 4, Wizard = 4 }
+summary = "V, S (E); 1 std; Close (1 creature); 1 round/level; Will negates, SR Yes. Temporarily severs up to min(3, floor(CL/4)) chakra binds on target and deals (1 + E)d6 damage per chakra bind severed."
+page = 105
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "1 round/level", hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Unshape Soulmeld"
+name = "Unshape Soulmeld"
+school = "Abjuration"
+class_levels = { Cleric = 4, Sorcerer = 4, Wizard = 4 }
+summary = "V, S; 1 std; Medium (1 creature); Instantaneous; Save None, SR No. Roll 1d20 + min(15, CL) vs DC 11 + ML (+4 if chakra-bound) to unshape 1 soulmeld; if it was chakra-bound, target takes 3d6 + min(15, CL) damage."
+page = 105
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Valiant Spirit"
+name = "Valiant Spirit"
+school = "Divination"
+descriptors = ["Incarnum Spell"]
+class_levels = { Bard = 4, Cleric = 4, Paladin = 4 }
+summary = "[Incarnum] V, S, DF (E); 1 std; Touch (1 creature); 1 hr./level or until discharged; Will negates (harmless), SR Yes (harmless). Subject activates as immediate action for 1 min: +(2 + E) morale bonus on attack rolls, damage rolls, Fortitude saves, and Str checks/skills."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level or until discharged", discharged = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Valiant Spirit (Mass)"
+name = "Valiant Spirit, Mass"
+school = "Divination"
+descriptors = ["Incarnum Spell"]
+class_levels = { Cleric = 8 }
+summary = "[Incarnum] V, S, DF (E); 1 std; Close (up to 1 creature/level); 1 hr./level or until discharged; Will negates (harmless), SR Yes (harmless). As valiant spirit, affecting up to 1 creature/CL (each activates independently)."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 hour/level or until discharged", discharged = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Wall of Incarnum"
+name = "Wall of Incarnum"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Incarnum Spell"]
+class_levels = { Sorcerer = 3, Wizard = 3 }
+domains = ["Incarnum"]
+summary = "[Incarnum] V, S, M (E); 1 std; Medium (up to 1 5-ft. square/level); 1 min./level (D); Will partial, SR No. Opaque spell-blocking incarnum barrier; non-ethereal creatures attempting to cross must pass Will save or be blocked, taking 1d4 (+E on failed save) essentia or Wis damage either way."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 minute/level (D)", variable_numeric_effect = true, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Wrathful Doom"
+name = "Wrathful Doom"
+school = "Necromancy"
+descriptors = ["Evil", "Incarnum Spell"]
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "[Evil, Incarnum] V, S; 1 std; Close (1 creature); 1 round/level (D); Will partial, SR No. Each round on your turn, target takes damage equal to min(CL, target's essentia pool) and is dazed for 1 round (Will save each round halves damage and negates daze)."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "1 round/level (D)", hit_point_damage = true, targets_creatures = true, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = false } }
+
+# ------------------------------------------------------------------------------
+# Chapter 5: Psionic Powers (3, p. 107)
+# ------------------------------------------------------------------------------
+
+[[powers]]
+id = "Incarnum Fusion"
+name = "Incarnum Fusion"
+discipline = "Metacreativity"
+classes = { "Psion (Shaper)" = 4, "Psychic Warrior" = 3 }
+display = "Visual"
+manifesting_time = "1 swift action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 round/level (D)"
+power_resistance = false
+power_points = 5
+summary = "Gain DR (2 + E)/adamantine, natural/manifested claws count as your alignment for overcoming DR, and claws gain +E enhancement bonus on attack and damage rolls per invested essentia (Shaper 4 costs 7 PP; Psychic Warrior 3 costs 5 PP)."
+page = 107
+
+[[powers]]
+id = "Open Chakra (Psionic)"
+name = "Open Chakra, Psionic"
+discipline = "Psychometabolism"
+classes = { Psion = 4, "Psychic Warrior" = 4, Wilder = 4 }
+display = "Auditory, Material"
+manifesting_time = "1 standard action"
+range = "Touch"
+target_or_area = "Creature touched"
+duration = "24 hours"
+saving_throw = "Will negates (harmless)"
+power_resistance = true
+power_points = 7
+augment = "+6 PP opens arms, brow, or shoulders chakra; +10 PP opens throat or waist chakra."
+summary = "Opens 1 crown, feet, or hands chakra on subject for 24 hours, allowing a soulmeld or magic item bind (augmentable for lesser or greater chakras)."
+page = 107
+
+[[powers]]
+id = "Soul Crystal"
+name = "Soul Crystal"
+discipline = "Metacreativity"
+subdiscipline = "Creation"
+classes = { Psion = 7, Wilder = 7 }
+display = "Material"
+manifesting_time = "1 round"
+range = "0 ft."
+target_or_area = "One soul-imbued crystal shard"
+duration = "1 hour/level or until discharged"
+power_resistance = false
+power_points = 13
+summary = "Creates a crystal shard imbued with 1 power you know and up to 2 * ML power points you expend on creation; any bearer can manifest that power (and augment it) at your ML until the crystal's PP reserve is spent or duration expires."
+page = 107
+
+# ------------------------------------------------------------------------------
+# Chapter 6: MoI-Exclusive Relics & Wondrous Items (9, p. 147)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Pearl of Incarnum Power (1st Level)"
+name = "Pearl of Incarnum Power (1st Level)"
+cost_gp = 1500.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Incarnum"]
+page = 147
+summary = "1/day command: Recalls 1 prepared and cast 1st-level spell AND restores any essentia previously invested in that spell (re-preparing it with its invested essentia). Strong transmutation; CL 17th."
+
+[[equipment]]
+id = "Pearl of Incarnum Power (2nd Level)"
+name = "Pearl of Incarnum Power (2nd Level)"
+cost_gp = 6000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Incarnum"]
+page = 147
+summary = "1/day command: Recalls 1 prepared and cast 2nd-level spell AND restores any essentia previously invested in that spell. Strong transmutation; CL 17th."
+
+[[equipment]]
+id = "Pearl of Incarnum Power (3rd Level)"
+name = "Pearl of Incarnum Power (3rd Level)"
+cost_gp = 13500.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Incarnum"]
+page = 147
+summary = "1/day command: Recalls 1 prepared and cast 3rd-level spell AND restores any essentia previously invested in that spell. Strong transmutation; CL 17th."
+
+[[equipment]]
+id = "Pearl of Incarnum Power (4th Level)"
+name = "Pearl of Incarnum Power (4th Level)"
+cost_gp = 24000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Incarnum"]
+page = 147
+summary = "1/day command: Recalls 1 prepared and cast 4th-level spell AND restores any essentia previously invested in that spell. Strong transmutation; CL 17th."
+
+[[equipment]]
+id = "Pearl of Incarnum Power (5th Level)"
+name = "Pearl of Incarnum Power (5th Level)"
+cost_gp = 37500.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Incarnum"]
+page = 147
+summary = "1/day command: Recalls 1 prepared and cast 5th-level spell AND restores any essentia previously invested in that spell. Strong transmutation; CL 17th."
+
+[[equipment]]
+id = "Pearl of Incarnum Power (6th Level)"
+name = "Pearl of Incarnum Power (6th Level)"
+cost_gp = 54000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Incarnum"]
+page = 147
+summary = "1/day command: Recalls 1 prepared and cast 6th-level spell AND restores any essentia previously invested in that spell. Strong transmutation; CL 17th."
+
+[[equipment]]
+id = "Pearl of Incarnum Power (7th Level)"
+name = "Pearl of Incarnum Power (7th Level)"
+cost_gp = 73500.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Incarnum"]
+page = 147
+summary = "1/day command: Recalls 1 prepared and cast 7th-level spell AND restores any essentia previously invested in that spell. Strong transmutation; CL 17th."
+
+[[equipment]]
+id = "Pearl of Incarnum Power (8th Level)"
+name = "Pearl of Incarnum Power (8th Level)"
+cost_gp = 96000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Incarnum"]
+page = 147
+summary = "1/day command: Recalls 1 prepared and cast 8th-level spell AND restores any essentia previously invested in that spell. Strong transmutation; CL 17th."
+
+[[equipment]]
+id = "Pearl of Incarnum Power (9th Level)"
+name = "Pearl of Incarnum Power (9th Level)"
+cost_gp = 121500.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Incarnum"]
+page = 147
+summary = "1/day command: Recalls 1 prepared and cast 9th-level spell AND restores any essentia previously invested in that spell. Strong transmutation; CL 17th."

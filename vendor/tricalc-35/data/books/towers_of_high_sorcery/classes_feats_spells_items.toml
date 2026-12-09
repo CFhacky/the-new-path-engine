@@ -1,0 +1,1065 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Towers of High Sorcery — Krynnish Arcane Prestige Classes, High
+# Sorcery & Wizardry Variants, Arcane & Moon Feats, Spells, Magical Objects,
+# Lunar Artifacts, Griffon Bond Companion Progression, Tower Templates &
+# Guardians (Ch. 1–Ch. 7, pp. 10–159)
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - `Wizard of High Sorcery` (and its 15 Order Secrets), `Moon Magic`,
+#     `Staff of Magius`, `Dagger of Magius`, `Dragon Orb`, and `Dreamwraith`
+#     are canonically authored in `dragonlance` and are NOT redefined here.
+#   - `War Mage` incorporates the official *Towers of High Sorcery* p. 26
+#     errata (Intimidate added as a class skill; Battle Magic limited to
+#     3 + Con modifier uses/day as non-variable bonus damage per die).
+#   - All creatures and templates with RAW `Level Adjustment: —` (`Dread Beast`,
+#     `Eldritch Emissary`, `Eldritch Haunt`, `Fogdrake`, `Huldrefolk`,
+#     `Remnant`, `Thaumavore`) strictly set `playability = "non_playable"`.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Arcane Prestige Classes of Ansalon (9 Prestige Classes, pp. 26–40)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Dark Dwarf Savant"
+name = "Dark Dwarf Savant"
+zh_name = "黑暗矮人贤者"
+description = "10-level d4 evil dwarven arcane artificer prestige class of the subterranean Theiwar and Zhakar clans advancing 7/10 arcane spellcasting while trading healing purity for four Dark Taint mutations, three Innate Magic spell-like conversions, and three Secret of Artifice item creation feats."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Appraise",
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Intimidate",
+  "TYPE.Knowledge",
+  "TYPE.Profession",
+  "Spellcraft",
+  "Use Magic Device",
+]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { race_matches = { specs = [{ kind = "subtype", value = "Dwarf" }, { kind = "name", value = "Dark Dwarf (Zhakar)" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Magical Aptitude" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "ItemCreation" }], excluded = [], min_count = 3 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+]
+feat_pools = [
+  { id = "dark_dwarf_savant_secret_of_artifice", name = "Secret of Artifice Bonus Item Creation Feat", levels = [3, 6, 9], allowed_types = ["ItemCreation"] },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+page = 26
+features = [
+  { level = 1, name = "Dark Taint (1st) & Spells per Day (+1 Arcane)", summary = "Ex: Warp body and mind with subterranean arcane corruption—select a unique Dark Taint trait (such as Odious Might [+2 Str], Thickened Hide [+1 natural armor], or Warped Gaze) accompanied by reduced efficacy of Conjuration (Healing) spells cast on or by you; +1 level of existing arcane spellcasting class at L1, L3, L4, L6, L7, L9, and L10 (7/10 total)." },
+  { level = 2, name = "Innate Magic (1st)", summary = "Sp: Permanently sacrifice one arcane spell slot to convert a known Conjuration, Enchantment, Evocation, or Necromancy spell of that level into a 1/day spell-like ability (2nd at L5, 3rd at L8)." },
+  { level = 3, name = "Secret of Artifice (1st)", summary = "Select a bonus Item Creation feat for which you meet the prerequisites; +1 arcane spellcasting." },
+  { level = 4, name = "Dark Taint (2nd)", summary = "Acquire a 2nd distinct Dark Taint mutation; +1 arcane spellcasting." },
+  { level = 5, name = "Innate Magic (2nd)", summary = "Permanently sacrifice a 2nd arcane spell slot to gain a 1/day Conjuration, Enchantment, Evocation, or Necromancy SLA." },
+  { level = 6, name = "Secret of Artifice (2nd)", summary = "Select a 2nd bonus Item Creation feat; +1 arcane spellcasting." },
+  { level = 7, name = "Dark Taint (3rd)", summary = "Acquire a 3rd distinct Dark Taint mutation; +1 arcane spellcasting." },
+  { level = 8, name = "Innate Magic (3rd)", summary = "Permanently sacrifice a 3rd arcane spell slot to gain a 1/day Conjuration, Enchantment, Evocation, or Necromancy SLA." },
+  { level = 9, name = "Secret of Artifice (3rd)", summary = "Select a 3rd bonus Item Creation feat; +1 arcane spellcasting." },
+  { level = 10, name = "Dark Taint (4th)", summary = "Acquire a 4th distinct Dark Taint mutation; +1 arcane spellcasting." },
+]
+[classes.magic]
+entry_states = ["Evil dwarven arcanist (traditionally Theiwar or Zhakar clan) initiated in subterranean artifice"]
+
+[[classes]]
+id = "Dreamshaper"
+name = "Dreamshaper"
+zh_name = "塑梦师"
+description = "10-level d4 Lunitari-aligned illusionist prestige class advancing 9/10 arcane spellcasting (levels 2–10) while weaving Oneiric Circles in dream-trance, scaling Lucidity saves vs. illusions/mind-affecting, and boosting Phantasmal and Figment caster levels (+1 to +3)."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spellcraft",
+]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 12 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus (Illusion)" }, { kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 5 }], count = 1 } },
+  { known_spell = { names = ["Dream"] } },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+page = 28
+features = [
+  { level = 1, name = "Oneiric Circle & Lucidity", summary = "Ex: Participate in dream-trance circle magic restricted to Divination and Illusion spells; Lucidity grants a bonus equal to your Dreamshaper level on all saving throws against illusion and mind-affecting spells and effects." },
+  { level = 2, name = "Phantasmal Potency +1 & Spells per Day (+1 Arcane L2–L10)", summary = "Ex: +1 effective caster level for level-dependent variables and caster level checks when casting Illusion (Phantasm) spells (+2 at L5, +3 at L8); +1 level of existing arcane spellcasting class at every level from 2nd through 10th (9/10 total)." },
+  { level = 3, name = "Figment Potency +1", summary = "Ex: +1 effective caster level for level-dependent variables and caster level checks when casting Illusion (Figment) spells (+2 at L6, +3 at L9)." },
+  { level = 5, name = "Oneiric Circle Leader & Phantasmal Potency +2", summary = "Ex: Lead an Oneiric Circle of up to 5 sleeping participants to empower, maximize, or heighten Divination and Illusion spells; Phantasmal Potency rises to +2." },
+  { level = 6, name = "Figment Potency +2", summary = "Figment Potency caster level bonus rises to +2." },
+  { level = 8, name = "Phantasmal Potency +3", summary = "Phantasmal Potency caster level bonus reaches +3." },
+  { level = 9, name = "Figment Potency +3", summary = "Figment Potency caster level bonus reaches +3." },
+  { level = 10, name = "Greater Oneiric Circle Leader", summary = "Ex: Lead a Greater Oneiric Circle of up to 9 participants, raising effective circle caster level cap to 40th for shared dreamscapes and Test of High Sorcery illusions." },
+]
+[classes.magic]
+entry_states = ["Patron deity Lunitari; able to prepare and cast 5th-level Illusion spells including dream"]
+
+[[classes]]
+id = "Griffon Wizard"
+name = "Griffon Wizard"
+zh_name = "狮鹫法师"
+description = "5-level d4 aerial cavalry wizard prestige class advancing 3/5 arcane spellcasting (levels 1, 3, 5) while forging a familiar-like Griffon Bond (+3 bonus HD, +5 natural armor, Str 24, 100-ft. flight, magic natural weapons, ferocity, and mount SR)."
+kind = "prestige"
+hit_die = 4
+max_level = 5
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "Handle Animal",
+  "Knowledge (Arcana)",
+  "Listen",
+  "TYPE.Profession",
+  "Ride",
+  "Search",
+  "Spellcraft",
+  "Spot",
+]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Handle Animal", is_type = false, min_ranks = 4 }, { name = "Ride", is_type = false, min_ranks = 4 }], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "GriffonWizardMountLVL", expression = "0" }, source = { source = "towers_of_high_sorcery", reason = "Griffon Wizard bonded mount level" } },
+  { phase = "class", action = { action = "modify_variable", names = ["GriffonWizardMountLVL"], expression = "ClassLevel_griffon_20wizard", source = { source = "towers_of_high_sorcery", reason = "Griffon Wizard bonded mount progression" } }, source = { source = "towers_of_high_sorcery", reason = "Griffon Wizard bonded mount progression" } },
+]
+page = 30
+features = [
+  { level = 1, name = "Griffon Bond & Spells per Day (+1 Arcane L1/L3/L5)", summary = "Su/Ex: +10 competence bonus on Handle Animal checks to train griffons and +5 competence on mounted Concentration; bond one griffon mount gaining +1 bonus d8 HD, +1 natural armor, Str 20, Improved Evasion, 1-mile Empathic Link, Share Spells, and Share Saving Throws; +1 arcane spellcasting at L1, L3, and L5." },
+  { level = 2, name = "Griffon Feat & Improved Flight Speed (90 ft.)", summary = "Ex: Bestow a bonus feat on your bonded griffon; griffon fly speed increases to 90 ft. (average), +2 natural armor, Str 21." },
+  { level = 3, name = "Natural Weapon Enhancement & Ferocity", summary = "Su/Ex: Bonded griffon's natural attacks count as magic weapons for overcoming DR and it fights without penalty while disabled or dying; griffon reaches +2 bonus HD, +3 natural armor, Str 22; +1 arcane spellcasting." },
+  { level = 4, name = "Improved Flight Speed (100 ft.)", summary = "Ex: Bonded griffon's fly speed increases to 100 ft. (average), +4 natural armor, Str 23." },
+  { level = 5, name = "Mount Spell Resistance", summary = "Ex: Bonded griffon gains Spell Resistance equal to your character level + 5 and reaches +3 bonus HD, +5 natural armor, Str 24; +1 arcane spellcasting." },
+]
+[classes.magic]
+entry_states = ["Passed the Test of High Sorcery; must have access to a griffon mount and possess neither a familiar nor a cohort"]
+
+[[classes]]
+id = "Renegade Hunter"
+name = "Renegade Hunter"
+zh_name = "叛法师猎手"
+description = "5-level d4 Lawful Conclave enforcer prestige class advancing 3/5 arcane spellcasting (levels 1, 3, 5) while policing rogue spellcasters with Lunar Rebuke counterspelling, Moon-Sight (+2/+4), Lunar Censure phase suppression, Major Syzygy, and Suppression Field."
+kind = "prestige"
+hit_die = 4
+max_level = 5
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "Gather Information",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Listen",
+  "TYPE.Profession",
+  "Search",
+  "Sense Motive",
+  "Spellcraft",
+  "Spot",
+  "Survival",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { skill_ranks = { specs = [{ name = "Gather Information", is_type = false, min_ranks = 5 }, { name = "Search", is_type = false, min_ranks = 5 }, { name = "Sense Motive", is_type = false, min_ranks = 5 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Counterspell" }, { kind = "name", value = "Track" }], excluded = [], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 4 }], count = 1 } },
+  { known_spell = { names = ["Dispel Magic"] } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+]
+page = 32
+features = [
+  { level = 1, name = "Lunar Rebuke, Tracking Bonus & Spells per Day (+1 Arcane L1/L3/L5)", summary = "Su/Ex: +2 bonus on Spellcraft checks to identify spells for counterspelling and +2 bonus on dispel/counterspell caster level checks; add Renegade Hunter level to Gather Information, Search, and Survival checks to track arcane casters; +1 arcane spellcasting at L1, L3, and L5." },
+  { level = 2, name = "Moon-Sight +2", summary = "Su: Perceive lingering arcane spell residue and gain +2 insight bonus on saving throws against spells cast by renegade or unaffiliated arcane spellcasters (+4 at L5)." },
+  { level = 3, name = "Lunar Censure", summary = "Su: Standard action forces a target arcane caster within 30 ft. (Will DC 10 + class level + Int/Cha mod) into Low Sanction (-1 CL, -1 save DCs) even if normally unaffected by moon magic, or drops a Moon Magic user's lunar phase by one step; +1 arcane spellcasting." },
+  { level = 4, name = "Major Syzygy 1/day", summary = "Su: 1/day invoke personal Night of the Eye alignment regardless of actual lunar phases, gaining full tri-moon conjunction bonuses (+2 CL and +2 spell save DCs) for 1 minute." },
+  { level = 5, name = "Moon-Sight +4 & Suppression Field", summary = "Su: Moon-Sight rises to +4; 1/day project an arcane suppression emanation forcing unauthorized arcane casters within 30 ft. to succeed on caster level checks (DC 15 + class level) or lose cast spells; +1 arcane spellcasting." },
+]
+[classes.magic]
+entry_states = ["Member in good standing of one of the Orders of High Sorcery who has passed the Test"]
+
+[[classes]]
+id = "Sea Mage"
+name = "Sea Mage"
+zh_name = "海洋法师"
+description = "5-level d4 maritime arcane prestige class advancing full 5/5 arcane spellcasting with good Reflex and Will saves, Seamanship (+1/+2), Sea Magic (+1 to +3), two bonus feats, Imbue Boat/Ship spell storage, Water Healing, and Lord of the Oceans."
+kind = "prestige"
+hit_die = 4
+max_level = 5
+attack = "half"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Balance",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "TYPE.Knowledge",
+  "TYPE.Profession",
+  "Spellcraft",
+  "Spot",
+  "Survival",
+  "Swim",
+  "Use Rope",
+]
+requirements = [
+  { base_save = { save = "Reflex", min = 3 } },
+  { skill_ranks = { specs = [{ name = "Balance", is_type = false, min_ranks = 4 }, { name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 }, { name = "Profession (Sailor)", is_type = false, min_ranks = 8 }, { name = "Swim", is_type = false, min_ranks = 4 }], min_count = 4 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+  { known_spell = { names = ["Water Breathing"] } },
+]
+feat_pools = [
+  { id = "sea_mage_bonus_feat", name = "Sea Mage Bonus Feat", levels = [2, 4], allowed_types = ["Metamagic", "ItemCreation"] },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+]
+page = 33
+features = [
+  { level = 1, name = "Seamanship +1, Sea Magic +1 & Spells per Day (+1 Arcane)", summary = "Ex: +1 competence bonus on Balance, Climb, Profession (Sailor), Swim, and Use Rope checks aboard ship (+2 at L5) and halve ship-motion Concentration DCs; +1 caster level on [Water], weather, and nautical spells (+2 at L3, +3 at L5); +1 arcane spellcasting at every level (1–5)." },
+  { level = 2, name = "Bonus Feat & Imbue Boat", summary = "Su: Select a bonus Metamagic or Item Creation feat; store up to (Sea Mage level) prepared arcane spells directly into a watercraft up to 75 ft. long during daily preparation to cast using the vessel as point of origin." },
+  { level = 3, name = "Sea Magic +2 & Master of Waters", summary = "Su: Sea Magic caster level bonus rises to +2; breathe water continuously and move/cast spells underwater without somatic or verbal impediment." },
+  { level = 4, name = "Bonus Feat & Water Healing", summary = "Su: Select a 2nd bonus Metamagic or Item Creation feat; expend arcane spell energy while in contact with seawater to heal living targets (1d8/spell level) or repair hull damage." },
+  { level = 5, name = "Seamanship +2, Sea Magic +3 & Lord of the Oceans", summary = "Su: Seamanship +2 and Sea Magic +3; Imbue Ship scales to full-sized ocean warships of any length and grants 1/day control winds/currents around your vessel." },
+]
+[classes.magic]
+entry_states = ["Served at least one year as a crewmember aboard a seagoing vessel"]
+
+[[classes]]
+id = "Spell Broker"
+name = "Spell Broker"
+zh_name = "法术掮客"
+description = "5-level d4 mercantile artificer prestige class advancing full 5/5 arcane spellcasting while mastering Niche Market specialization, Item of Distinction hallmarks, Trade Secrets cost reductions, a bonus crafting/metamagic feat, Item of Renown, and Master Broker."
+kind = "prestige"
+hit_die = 4
+max_level = 5
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Appraise",
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Gather Information",
+  "TYPE.Knowledge",
+  "TYPE.Profession",
+  "Search",
+  "Sense Motive",
+  "Spellcraft",
+]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Appraise", is_type = false, min_ranks = 4 }, { name = "Bluff", is_type = false, min_ranks = 4 }, { name = "Decipher Script", is_type = false, min_ranks = 4 }, { name = "Knowledge (Arcana)", is_type = false, min_ranks = 4 }], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "ItemCreation" }], excluded = [], min_count = 4 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }], count = 1 } },
+  { known_spell = { names = ["Identify"] } },
+]
+feat_pools = [
+  { id = "spell_broker_bonus_feat", name = "Spell Broker Bonus Feat", levels = [3], allowed_types = ["ItemCreation", "Metamagic"] },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+]
+page = 35
+features = [
+  { level = 1, name = "Niche Market, Item of Distinction & Spells per Day (+1 Arcane)", summary = "Ex: Specialize in one magic item category (potions, scrolls, wands, rings, rods, staves, or wondrous items) for +2 Appraise/Bluff/Gather Information in arcane commerce; imbed a signature arcane hallmark on all crafted items (identifiable via DC 15 Appraise); +1 arcane spellcasting at every level (1–5)." },
+  { level = 2, name = "Trade Secrets", summary = "Ex: Reduce raw material gp crafting cost of magic items in your Niche Market by 10% and halve search time to procure spells or rare components in markets." },
+  { level = 3, name = "Bonus Feat", summary = "Gain one bonus Item Creation or Metamagic feat (or Skill Focus in Appraise, Bluff, Knowledge [Arcana], or Spellcraft)." },
+  { level = 4, name = "Item of Renown", summary = "Ex: Signature hallmark items fetch +10% resale price and reduce XP crafting cost for Niche Market items by 10%." },
+  { level = 5, name = "Master Broker", summary = "Ex: Reduce gp and XP crafting costs across all magic item types by 10% (20% within your Niche Market) and identify magic item properties via DC 25 Appraise/Spellcraft inspection." },
+]
+
+[[classes]]
+id = "Sylvan Mage"
+name = "Sylvan Mage"
+zh_name = "林地法师"
+description = "10-level d4 wilderness-attuned arcane prestige class advancing 5/10 arcane spellcasting (even levels) with good Fortitude and Will saves, Animal/Plant domain spell access, five natural Sylvan Rites, Wild Empathy, Woodland Stride, Venom Immunity, and Timeless Body."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Handle Animal",
+  "Knowledge (Arcana)",
+  "Knowledge (Nature)",
+  "Listen",
+  "TYPE.Profession",
+  "Ride",
+  "Spellcraft",
+  "Spot",
+  "Survival",
+]
+requirements = [
+  { alignment = { allowed = ["NG", "LN", "TN", "CN", "NE"] } },
+  { skill_ranks = { specs = [{ name = "Handle Animal", is_type = false, min_ranks = 4 }, { name = "Knowledge (Arcana)", is_type = false, min_ranks = 6 }, { name = "Knowledge (Nature)", is_type = false, min_ranks = 8 }, { name = "Survival", is_type = false, min_ranks = 4 }], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Self-Sufficient" }, { kind = "name", value = "Track" }], excluded = [], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+page = 36
+features = [
+  { level = 1, name = "Nature Sense, Wild Empathy & Sylvan Rite (1st)", summary = "Ex/Sp: +2 bonus on Knowledge (Nature) and Survival checks; Wild Empathy (1d20 + Sylvan Mage level + Cha mod, as Druid); permanently sacrifice an arcane spell slot to master 1st natural Sylvan Rite; add Animal and Plant domain spells to your arcane spell list whenever gaining spellcasting levels." },
+  { level = 2, name = "Resist Nature's Lure & Spells per Day (+1 Arcane Even Levels)", summary = "Ex: +4 bonus on saving throws against spell-like abilities of fey; +1 level of existing arcane spellcasting class at 2nd, 4th, 6th, 8th, and 10th levels (5/10 total)." },
+  { level = 3, name = "Sylvan Rite (2nd)", summary = "Sp: Permanently sacrifice an equivalent arcane spell slot to master a 2nd Sylvan Rite." },
+  { level = 4, name = "Woodland Stride", summary = "Ex: Move through natural thorns, briars, and undergrowth at normal speed without taking damage; +1 arcane spellcasting." },
+  { level = 5, name = "Sylvan Rite (3rd)", summary = "Sp: Permanently sacrifice an equivalent arcane spell slot to master a 3rd Sylvan Rite." },
+  { level = 6, name = "Trackless Step", summary = "Ex: Leave no trail in natural surroundings and cannot be tracked unless choosing to leave one; +1 arcane spellcasting." },
+  { level = 7, name = "Sylvan Rite (4th)", summary = "Sp: Permanently sacrifice an equivalent arcane spell slot to master a 4th Sylvan Rite." },
+  { level = 8, name = "Venom Immunity", summary = "Ex: Complete immunity to all organic, animal, plant, and magical poisons; +1 arcane spellcasting." },
+  { level = 9, name = "Sylvan Rite (5th)", summary = "Sp: Permanently sacrifice an equivalent arcane spell slot to master a 5th Sylvan Rite." },
+  { level = 10, name = "Timeless Body", summary = "Ex: No longer suffer ability score penalties for aging and cannot be magically aged; +1 arcane spellcasting." },
+]
+[classes.magic]
+entry_states = ["Must speak Sylvan and have spent at least a day and night in peaceful company of wild fey"]
+
+[[classes]]
+id = "Winternorn"
+name = "Winternorn"
+zh_name = "凛冬诺恩"
+description = "10-level d4 Icereach cryomancer-diviner prestige class advancing full 10/10 arcane spellcasting while converting spells via Ice Magic, reading the River of Time with Wyrd (+10 insight 1/day to 4/day), Cold Summoning, scaling Cold Resistance, and Cold Apotheosis."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Knowledge (Arcana)",
+  "Knowledge (Geography)",
+  "Knowledge (History)",
+  "Knowledge (Local)",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spellcraft",
+  "Survival",
+]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 6 }, { name = "Sense Motive", is_type = false, min_ranks = 4 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus (Divination)" }, { kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+page = 39
+features = [
+  { level = 1, name = "Cold Resistance 5, Ice Magic & Spells per Day (+1 Arcane)", summary = "Su/Ex: Gain Cold Resistance 5 (10 at L4, 15 at L7); Ice Magic alters any energy-damaging spell you cast to deal cold damage and gain the [Cold] descriptor at will; +1 level of existing arcane spellcasting class at every level (1–10)." },
+  { level = 2, name = "Wyrd 1/day (+10 Insight)", summary = "Su: Read eddies of the River of Time to gain a +10 insight bonus on a single Initiative, Knowledge, or Sense Motive check 1/day (2/day at L5, 3/day at L8, 4/day at L10)." },
+  { level = 3, name = "Cold Summoning", summary = "Ex: Whenever casting a Summon Monster spell, you may apply the Cold creature template/subtype in place of Celestial or Fiendish." },
+  { level = 4, name = "Cold Resistance 10", summary = "Cold Resistance increases to 10." },
+  { level = 5, name = "Wyrd 2/day", summary = "Wyrd usable 2/day." },
+  { level = 7, name = "Cold Resistance 15", summary = "Cold Resistance increases to 15." },
+  { level = 8, name = "Wyrd 3/day", summary = "Wyrd usable 3/day." },
+  { level = 10, name = "Cold Apotheosis & Wyrd 4/day", summary = "Ex/Su: Gain the [Cold] subtype (complete immunity to cold damage and vulnerability to fire); Wyrd usable 4/day." },
+]
+[classes.magic]
+entry_states = ["Able to cast at least two Divination spells and two [Cold] spells; initiated by an existing Winternorn"]
+
+[[classes]]
+id = "War Mage"
+name = "War Mage"
+zh_name = "战地法师"
+description = "5-level d4 Krynnish battlefield arcanist prestige class (with official Towers of High Sorcery p. 26 errata) advancing full 5/5 arcane spellcasting alongside Battle Magic (+1 to +3 damage/die, 3 + Con mod/day), Arcane Aegis (+Cha morale AC for 1–3 allies), two bonus Metamagic feats, and Armored Spellcasting (-5%/-10% ASF)."
+kind = "prestige"
+hit_die = 4
+max_level = 5
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "TYPE.Profession",
+  "Spellcraft",
+]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 8 }, { name = "Spellcraft", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Casting" }, { kind = "name", value = "Eschew Materials" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 3 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+]
+feat_pools = [
+  { id = "war_mage_bonus_metamagic", name = "War Mage Bonus Metamagic Feat", levels = [2, 4], allowed_types = ["Metamagic"] },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+]
+page = 26
+features = [
+  { level = 1, name = "Arcane Aegis (1 Ally), Battle Magic +1 & Spells per Day (+1 Arcane)", summary = "Su/Ex: Standard action grants +Cha modifier morale bonus to AC to 1 ally within 30 ft. (2 allies at L3, 3 allies at L5); 3 + Con mod times/day add +1 flat non-variable damage per die to a damaging spell (+2/die at L3, +3/die at L5; unaffected by Empower Spell per ToHS p. 26 errata); +1 arcane spellcasting at every level (1–5)." },
+  { level = 2, name = "Bonus Metamagic Feat & Armored Spellcasting (-5% ASF)", summary = "Ex: Select a bonus Metamagic feat and reduce arcane spell failure chance in worn armor by 5% (-10% at L4)." },
+  { level = 3, name = "Arcane Aegis (2 Allies) & Battle Magic +2", summary = "Arcane Aegis shields up to 2 allies; Battle Magic rises to +2 flat bonus damage per die." },
+  { level = 4, name = "Bonus Metamagic Feat & Armored Spellcasting (-10% ASF)", summary = "Select a 2nd bonus Metamagic feat; armor arcane spell failure reduction improves to 10%." },
+  { level = 5, name = "Arcane Aegis (3 Allies) & Battle Magic +3", summary = "Arcane Aegis shields up to 3 allies; Battle Magic reaches +3 flat bonus damage per die." },
+]
+
+# ------------------------------------------------------------------------------
+# Section 2: High Sorcery, Academy & Ambient Sorcery Variants (4 Variants)
+# ------------------------------------------------------------------------------
+
+[[variants]]
+id = "tohs:acf:switching_allegiance"
+name = "Switching Allegiance (Changing Robes)"
+target_class = "Wizard of High Sorcery"
+kind = "acf"
+replaces = ["Order Secret (1st)"]
+grants = [
+  { level = 1, name = "Re-Sanctioned Robe & Progressive Secret Conversion", summary = "Upon changing alignment and gaining Conclave sanction in a new Order (White, Red, or Black Robes), re-attune Moon Magic and Enhanced Specialization to the new patron moon/school immediately, and swap one previously learned Order Secret for a secret of your new Robe at each new Wizard of High Sorcery level gained." },
+]
+summary = "Conclave robe-transition option enabling a Wizard of High Sorcery who changes alignment and Order to progressively replace prior Order Secrets with those of the newly adopted Robe."
+page = 20
+
+[[variants]]
+id = "tohs:acf:conclave_academy_wizard"
+name = "Conclave Academy Apprenticeship"
+target_class = "Wizard"
+kind = "acf"
+replaces = ["Summon Familiar"]
+grants = [
+  { level = 1, name = "Academy Collegium Training", summary = "Add Diplomacy and Knowledge (History/Local) to Wizard class skills, gain +2 competence bonus on Spellcraft checks during cooperative research, and record two extra 1st-level spells from your prospective Order's favored schools in your spellbook in place of summoning a familiar prior to the Test." },
+]
+summary = "Krynnish Conclave Academy option trading early Summon Familiar for collegiate spellbook breadth, Diplomacy, and cooperative Spellcraft bonuses."
+page = 10
+
+[[variants]]
+id = "tohs:acf:tower_extraplanar_familiar"
+name = "Sanctioned Tower Familiar"
+target_class = "Wizard"
+kind = "acf"
+replaces = ["Summon Familiar"]
+grants = [
+  { level = 7, name = "Order-Attuned Extraplanar Familiar", summary = "Inside a Tower of High Sorcery laboratory at arcane CL 7th+ after passing the Test, bind an Order-aligned Krynnish familiar (such as a pseudodragon for White/Red Robes or an imp/quasit/minor dread servant for Black Robes) using your standard familiar bond." },
+]
+summary = "Tower of High Sorcery familiar ritual allowing tested 7th+-level Wizards of High Sorcery to bind an Order-aligned extraplanar or draconic familiar."
+page = 142
+
+[[variants]]
+id = "tohs:acf:krynnish_ambient_sorcerer"
+name = "Fifth Age Ambient Sorcery"
+target_class = "Sorcerer"
+kind = "acf"
+replaces = ["Summon Familiar"]
+grants = [
+  { level = 1, name = "Wild Ambient Channeling", summary = "Draw raw Fifth Age ambient Krynnish magic independent of Solinari, Lunitari, and Nuitari: immune to Low Sanction penalties and Renegade Hunter Lunar Censure, and gain +2 competence bonus on Bluff and Sleight of Hand checks to disguise spellcasting from Conclave scrutiny (cannot benefit from High Sanction)." },
+]
+summary = "Krynnish rival Sorcerer option replacing Summon Familiar with moon-independent ambient magic immunity to Low Sanction and Lunar Censure."
+page = 158
+
+# ------------------------------------------------------------------------------
+# Section 3: Krynnish Wizardry, Moon & Arcane Feats (6 Feats)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Favored of the Moons"
+name = "Favored of the Moons"
+feat_types = ["General", "Wizard"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Elf" }, { kind = "name", value = "Half-Elf" }, { kind = "name", value = "Irda" }], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+]
+summary = "Requires Solinari, Lunitari, or Nuitari as patron deity: Gain the Moon Magic lunar phase benefits and penalties of a Wizard of High Sorcery; if you also take Wizard of High Sorcery, your High Sanction bonus doubles to +2 caster level and +2 spell save DCs even without lunar conjunction (selectable as a Wizard bonus feat)."
+page = 16
+
+[[feats]]
+id = "Woodshaper"
+name = "Woodshaper"
+feat_types = ["General", "Wizard"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Elf" }, { kind = "name", value = "Half-Elf" }], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Knowledge (Nature)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "towers_of_high_sorcery", reason = "Woodshaper" } } }, source = { source = "towers_of_high_sorcery", reason = "Woodshaper" } },
+]
+summary = "Elven/half-elven arcane tradition: Gain +2 bonus on Knowledge (Nature) and Craft checks involving wood or plants, and add Shillelagh (1st), Wood Shape (2nd), Plant Growth (3rd), Antiplant Shell (4th), Awaken [plants only] (5th), and Tree Stride (6th) to your arcane spell list (selectable as a Wizard bonus feat)."
+page = 16
+
+[[feats]]
+id = "Astrological Forecasting"
+name = "Astrological Forecasting"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 1 }], min_count = 1 } },
+]
+summary = "1/week spend 1 hour studying Krynn's night sky and make a Knowledge (Arcana) check to prepare a reading for yourself or a known ally, granting an insight bonus (+1 at DC 15, +2 at DC 20, +3 at DC 25, +4 at DC 30) on one pre-selected roll type (ability check, skill check, attack roll, saving throw, or initiative) usable once within 7 days."
+page = 41
+
+[[feats]]
+id = "Spellcasting Prodigy"
+name = "Spellcasting Prodigy"
+feat_types = ["General"]
+repeatable = true
+summary = "1st-level only: Treat your primary spellcasting ability score for one chosen spellcasting class as 2 points higher for the sole purpose of determining bonus spells per day (may be taken multiple times at 1st level, applying to a different spellcasting class each time)."
+page = 6
+
+[[feats]]
+id = "Arcane Disbelief"
+name = "Arcane Disbelief"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Dwarf" }, { kind = "subtype", value = "Gnome" }], min_count = 1 } },
+]
+summary = "Dwarven/gnomish skepticism: Automatically receive a Will saving throw with a +4 bonus upon encountering any illusion without needing to study or interact with it, and gain a +1 bonus on saves against all spells and spell-like abilities (stacks with racial save bonuses)."
+page = 17
+
+[[feats]]
+id = "Arcane Resistance"
+name = "Arcane Resistance"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Dwarf" }, { kind = "subtype", value = "Gnome" }], min_count = 1 } },
+  { base_save = { save = "Will", min = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Arcane Disbelief" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain innate Spell Resistance equal to 10 + 1/2 your character level."
+page = 17
+
+# ------------------------------------------------------------------------------
+# Section 4: Towers of High Sorcery Spells (8 Spells, pp. 42–43, 98, 144)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Lesser Arcane Staff"
+name = "Arcane Staff, Lesser"
+school = "Transmutation"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, F (masterwork quarterstaff); 10 min.; Touch; Permanent until discharged (D); Will negates (object), SR Yes (object). Attunes a nonmagical masterwork quarterstaff to store 1st- and 2nd-level arcane spells cast into it up to a total combined spell-level pool equal to your primary spellcasting ability modifier (Int or Cha), releasable by you on command."
+page = 42
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "touch", duration = "Permanent until discharged (D)", instantaneous = false, discharged = true, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Arcane Staff"
+name = "Arcane Staff"
+school = "Transmutation"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S, F (masterwork quarterstaff); 10 min.; Touch; Permanent until discharged (D); Will negates (object), SR Yes (object). Attunes a nonmagical masterwork quarterstaff to store 1st- through 4th-level arcane spells cast into it up to a total combined spell-level pool equal to your caster level, releasable by you as standard spell triggers."
+page = 42
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "touch", duration = "Permanent until discharged (D)", instantaneous = false, discharged = true, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Greater Arcane Staff"
+name = "Arcane Staff, Greater"
+school = "Transmutation"
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "V, S, F (masterwork quarterstaff); 10 min.; Touch; Permanent until discharged (D); Will negates (object), SR Yes (object). Attunes a nonmagical masterwork quarterstaff to store 1st- through 6th-level arcane spells cast into it up to a total combined spell-level pool equal to your caster level plus your primary spellcasting ability modifier."
+page = 42
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "touch", duration = "Permanent until discharged (D)", instantaneous = false, discharged = true, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Greater Arcane Eye"
+name = "Greater Arcane Eye"
+school = "Divination"
+subschool = "Scrying"
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "V, S, M (crystal bat figurine); 10 min.; Unlimited; 1 min./level (D); None, SR No. Conjures an invisible mobile sensor (as arcane eye) equipped with Darkvision 60 ft., Low-light vision, and continuous true seeing to perceive invisible, displaced, illusory, polymorphed, and ethereal creatures and objects."
+page = 43
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "unknown", duration = "1 minute/level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Consensus"
+name = "Consensus"
+school = "Divination"
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "V; 1 std; Unlimited; Instantaneous; None, SR Yes (harmless). Conclave communion instantaneously polling every inducted Wizard of High Sorcery on Krynn regarding a single stated policy question or Conclave leadership vote while keeping individual votes anonymous."
+page = 43
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "unknown", duration = "Instantaneous", instantaneous = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Dragon Tongues"
+name = "Dragon Tongues"
+school = "Divination"
+class_levels = { Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 std; 30 ft. (30-ft.-radius emanation centered on you); 1 min./level; None, SR No. Grants all intelligent creatures within 30 ft. temporary fluency to speak and understand spoken Draconic and True Dragon dialects (does not confer literacy in written Draconic)."
+page = 43
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "fixed", fixed_range_feet = 30, duration = "1 minute/level", instantaneous = false, widenable = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Kiss of Night's Guardian"
+name = "Kiss of Night's Guardian"
+school = "Necromancy"
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S; 1 std; Touch; 24 hours or until discharged; Will negates (harmless), SR Yes (harmless). Forehead-kiss ward exclusive to Masters of the Tower (and taught apprentices) inscribing an invisible rune that deters attacks from Shoikan Grove undead guardians and grants +5 profane bonus on saves vs. grove fear (shatters immediately if recipient draws a weapon or casts a spell inside the grove)."
+page = 98
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "24 hours or until discharged", instantaneous = false, discharged = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Create Dread Beast"
+name = "Create Dread Beast"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M (graveyard earth and 50 gp/HD black onyx); 1 hour; Close; Instantaneous; None, SR No. Animates the corpse of an Animal, Magical Beast, or Vermin (up to CL Hit Dice) with the Dread Beast undead template, forging a 50-mile telepathic sensory and speech bond with you (targeting an invalid creature type deals 3d6 arcane backlash, Will half)."
+page = 144
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 50, casting_time = "longer", range = "close", duration = "Instantaneous", instantaneous = true, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+# ------------------------------------------------------------------------------
+# Section 5: Magical Objects & Lunar Artifacts of High Sorcery (11 Items, pp. 55–65)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Charm of Animal Transformation"
+name = "Charm of Animal Transformation"
+cost_gp = 1200.0
+weight_lb = 0.25
+type_tags = ["Magic", "Wondrous"]
+slot = "neck"
+summary = "Apprentice-crafted amulet/bracelet transforming the wearer into a specific pre-set Animal form for up to 3 hours (adopting animal Str/Dex/Con, movement, and natural attacks while retaining Int/Wis/Cha and healing HP as a night's rest); each full hour worn forces a DC 14 Will save or inflicts 1d4 Int damage (permanent animal entrapment at Int 3)."
+page = 55
+
+[[equipment]]
+id = "Cloak of Night"
+name = "Cloak of Night (Shadowcloak)"
+cost_gp = 18000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Cape"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Deflection", source = { source = "towers_of_high_sorcery", reason = "Cloak of Night deflection bonus" } } }, source = { source = "towers_of_high_sorcery", reason = "Cloak of Night deflection bonus" } },
+]
+summary = "Cowled black silk shadowcloak granting +2 deflection bonus to AC; drawing the heavy cowl over the face grants Darkvision 60 ft. and +10 competence bonus on Hide checks in shadowy illumination."
+page = 55
+
+[[equipment]]
+id = "White Robe of High Sorcery"
+name = "White Robe of High Sorcery"
+cost_gp = 75000.0
+weight_lb = 5.0
+armor_bonus = 5
+type_tags = ["Magic", "Wondrous"]
+slot = "body"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.ALL", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Resistance", source = { source = "towers_of_high_sorcery", reason = "White Robe of High Sorcery" } } }, source = { source = "towers_of_high_sorcery", reason = "White Robe of High Sorcery" } },
+]
+summary = "Conclave archmage vestments of Solinari replacing Robe of the Archmagi (+5 armor bonus to AC, SR 18, +4 resistance on all saves, +2 on caster level checks to overcome SR, and +1 effective caster level on Abjuration spells; inflicts 2 unremovable negative levels on neutral/evil wearers and 1 negative level on non-wizards)."
+page = 56
+
+[[equipment]]
+id = "Red Robe of High Sorcery"
+name = "Red Robe of High Sorcery"
+cost_gp = 75000.0
+weight_lb = 5.0
+armor_bonus = 5
+type_tags = ["Magic", "Wondrous"]
+slot = "body"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.ALL", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Resistance", source = { source = "towers_of_high_sorcery", reason = "Red Robe of High Sorcery" } } }, source = { source = "towers_of_high_sorcery", reason = "Red Robe of High Sorcery" } },
+]
+summary = "Conclave archmage vestments of Lunitari replacing Robe of the Archmagi (+5 armor bonus to AC, SR 18, +4 resistance on all saves, +2 on caster level checks to overcome SR, and +1 effective caster level on Illusion spells; inflicts 2 unremovable negative levels on good/evil wearers and 1 negative level on non-wizards)."
+page = 56
+
+[[equipment]]
+id = "Black Robe of High Sorcery"
+name = "Black Robe of High Sorcery"
+cost_gp = 75000.0
+weight_lb = 5.0
+armor_bonus = 5
+type_tags = ["Magic", "Wondrous"]
+slot = "body"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.ALL", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Resistance", source = { source = "towers_of_high_sorcery", reason = "Black Robe of High Sorcery" } } }, source = { source = "towers_of_high_sorcery", reason = "Black Robe of High Sorcery" } },
+]
+summary = "Conclave archmage vestments of Nuitari replacing Robe of the Archmagi (+5 armor bonus to AC, SR 18, +4 resistance on all saves, +2 on caster level checks to overcome SR, and +1 effective caster level on Necromancy spells; inflicts 2 unremovable negative levels on good/neutral wearers and 1 negative level on non-wizards)."
+page = 56
+
+[[equipment]]
+id = "Rod of Destruction"
+name = "Rod of Destruction"
+cost_gp = 7650.0
+weight_lb = 5.0
+type_tags = ["Magic", "Rod", "Consumable"]
+slot = "none"
+summary = "Foot-long cold raw-iron rod: striking a magical barrier, active spell effect, or non-artifact magic item forces a DC 20 Will save or instantly destroys/disjoins the magic (as Mordenkainen's disjunction), shattering the rod itself upon a successful disjunction."
+page = 57
+
+[[equipment]]
+id = "Rose of Sorrow"
+name = "Rose of Sorrow"
+cost_gp = 4500.0
+weight_lb = 0.1
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Closed ice-blue enchanted rosebud that blooms overnight when planted with its command word, exuding a 10-ft.-radius sweet fragrance forcing inhaling creatures to pass a DC 15 Will save or collapse in incapacitated weeping sorrow."
+page = 57
+
+[[equipment]]
+id = "Bracers of Solinari"
+name = "Bracers of Solinari"
+cost_gp = 0.0
+weight_lb = 1.0
+armor_bonus = 5
+type_tags = ["Magic", "Artifact", "Major"]
+slot = "arms"
+summary = "Major Artifact of Solinari (moonstone-and-diamond platinum bracers usable only by White Robe Wizards; non-White Robes suffer 3 negative levels and cursed adherence): +5 armor bonus to AC, Spectral Hand 3/day (CL 20), Dispel Magic 1/day (CL 20), and 1/day lunar surge (+1 CL/+1 DC baseline, +2/+2 at Solinari High Sanction, +3/+3 in conjunction, +5/+5 on Night of the Eye)."
+page = 59
+
+[[equipment]]
+id = "Nuitari's Shroud"
+name = "Nuitari's Shroud"
+cost_gp = 0.0
+weight_lb = 1.0
+type_tags = ["Magic", "Artifact", "Major", "Cape"]
+slot = "none"
+summary = "Major Artifact of Nuitari (obsidian-runed sheer black silk cloak of the Black Robes): Continuous +1 caster level and +1 spell save DCs (+2/+2 at Nuitari High Sanction, +3/+3 in conjunction, +5/+5 on Night of the Eye), complete immunity to hostile Necromancy spells, and tiered Spell Resistance (SR 10 vs. divine, SR 15 vs. Wizards of High Sorcery, SR 20 vs. renegades, sorcerers, and SLAs)."
+page = 62
+
+[[equipment]]
+id = "Portal to the Abyss"
+name = "Portal to the Abyss"
+cost_gp = 0.0
+weight_lb = 5000.0
+type_tags = ["Magic", "Artifact", "Major"]
+slot = "none"
+summary = "Stationary obsidian-and-gold Major Artifact gateway (housed in Daltigoth and the Tower of Palanthas Laboratory): Opens a controllable two-way planar rift between Krynn and the Abyss when unsealed by concerted White Cleric of Paladine and Black Robe Archmage magic, radiating dread and Abyssal corruption."
+page = 63
+
+[[equipment]]
+id = "Shield of Lunitari"
+name = "Shield of Lunitari"
+cost_gp = 0.0
+weight_lb = 2.0
+armor_bonus = 6
+armor_check_penalty = 0
+arcane_failure_percent = 0
+type_tags = ["Magic", "Shield", "Artifact", "Major"]
+slot = "shield"
+proficiency = "SHIELD|Buckler"
+material = "Platinum"
+summary = "Major Artifact of Lunitari (reddish-gleaming platinum half-moon buckler for Red Robe Wizards: +5 enhancement buckler [+6 total shield AC], 0 ACP, 0% ASF; non-Red Robes suffer -1 AC, -2 ACP, and 25% ASF): Reflect targeted spells back at caster 3/day (as Spell Turning, CL 20) and invoke Wall of Force 1/day (CL 20)."
+page = 64
+
+# ------------------------------------------------------------------------------
+# Section 6: Griffon Wizard Bonded Mount Progression (5 Tiers, p. 31)
+# ------------------------------------------------------------------------------
+
+[[companion_mods]]
+id = "GriffonWizardMount_1"
+companion_type = "Griffon Wizard Mount"
+master_variable = "GriffonWizardMountLVL"
+master_level = 1
+hit_dice_bonus = 1
+abilities = ["Empathic Link (1 mile)", "Improved Evasion", "Share Spells", "Share Saving Throws"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "1", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "2" },
+]
+page = 31
+
+[[companion_mods]]
+id = "GriffonWizardMount_2"
+companion_type = "Griffon Wizard Mount"
+master_variable = "GriffonWizardMountLVL"
+master_level = 2
+hit_dice_bonus = 0
+abilities = ["Bonus Griffon Feat", "Improved Flight Speed (90 ft., average)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "1", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 31
+
+[[companion_mods]]
+id = "GriffonWizardMount_3"
+companion_type = "Griffon Wizard Mount"
+master_variable = "GriffonWizardMountLVL"
+master_level = 3
+hit_dice_bonus = 1
+abilities = ["Natural Weapon Enhancement (Magic)", "Ferocity"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "1", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 31
+
+[[companion_mods]]
+id = "GriffonWizardMount_4"
+companion_type = "Griffon Wizard Mount"
+master_variable = "GriffonWizardMountLVL"
+master_level = 4
+hit_dice_bonus = 0
+abilities = ["Improved Flight Speed (100 ft., average)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "1", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 31
+
+[[companion_mods]]
+id = "GriffonWizardMount_5"
+companion_type = "Griffon Wizard Mount"
+master_variable = "GriffonWizardMountLVL"
+master_level = 5
+hit_dice_bonus = 1
+abilities = ["Spell Resistance (Master Character Level + 5)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "1", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 31
+
+# ------------------------------------------------------------------------------
+# Section 7: Tower Mastery, Dream & Guardian Templates (5 Templates, Ch. 3 & Ch. 6)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Master of the Tower"
+name = "Master of the Tower"
+kind = "acquired"
+playable = true
+playability = "playable"
+level_adjustment = 2
+cr_adjustment = 2
+type_tags = ["Template", "Acquired", "HighSorcery"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Tower Sovereignty (Su: absolute command over attuned Tower wards, portals, architecture, and Shoikan/Wayreth guardians; continuous Arcane Sight and See Invisibility within Tower grounds)" }, source = { source = "towers_of_high_sorcery", reason = "Master of the Tower sovereignty" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Vault & Laboratory Mastery (Ex/Sp: unrestricted access to Age of Dreams spell vaults, +2 insight on Spellcraft/item creation inside the Tower, and Kiss of Night's Guardian ward privilege)" }, source = { source = "towers_of_high_sorcery", reason = "Master of the Tower privileges" } },
+]
+summary = "Acquired High Sorcery archmage template for the supreme ruler of a Tower of High Sorcery (such as Wayreth or Palanthas): Commands all Tower wards, shifting corridors, and guardian groves, gains continuous Arcane Sight and See Invisibility within the Tower's domain, +2 insight on Tower research/crafting, and exclusive access to Kiss of Night's Guardian. CR +2; LA +2."
+page = 88
+
+[[templates]]
+id = "Dread Beast"
+name = "Dread Beast"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 2
+hit_die_override = "d12"
+type_override = "Undead"
+vision = ["Darkvision (90 ft.)"]
+damage_reduction = ["5/magic and silver"]
+type_tags = ["Template", "Acquired", "Undead"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Dread Rot (Ex: injury disease on natural attacks, Fort DC 10 + 1/2 HD + Cha mod, incubation 1 hour, 1d6 Con damage) & Stench (Ex: 30-ft. radius, Fort negates or sickened 2d6 rounds)" }, source = { source = "towers_of_high_sorcery", reason = "Dread Beast special attacks" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Telepathic Link (Su: 50-mile sensory and speech bond with creator, +10 Bluff to mask voice), Turn Resistance +4 & Unnatural Aura (30 ft.)" }, source = { source = "towers_of_high_sorcery", reason = "Dread Beast special qualities" } },
+]
+summary = "Acquired Undead guardian template applied to an Animal, Magical Beast, or Vermin via Create Dread Beast: d12 HD, Darkvision 90 ft., DR 5/magic and silver, Turn Resistance +4, Dread Rot disease (1d6 Con), 30-ft. Stench, Unnatural Aura, and 50-mile sensory/speech Telepathic Link with creator. CR +2; LA —."
+page = 143
+
+[[templates]]
+id = "Dreamshadow"
+name = "Dreamshadow"
+kind = "acquired"
+playable = true
+playability = "playable"
+level_adjustment = 1
+cr_adjustment = 1
+subtypes = ["Illusion"]
+type_tags = ["Template", "Acquired", "Dream"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Quasi-Real Oneiric Duplicate (Su: replicates a remembered creature's full statistics, class abilities, and memories; physically real to dreamers/subjects until disbelieved via Will save; automatically fails saves to disbelieve its own illusory existence)" }, source = { source = "towers_of_high_sorcery", reason = "Dreamshadow traits" } },
+]
+summary = "Acquired oneiric Illusion duplicate template manifested in dreamscapes, Lorac's Nightmare, and Tests of High Sorcery: Replicates a base creature's memories and combat/spellcasting statistics with full tactile reality until disbelieved via Will save. CR +1; LA +1."
+page = 146
+
+[[templates]]
+id = "Eldritch Emissary"
+name = "Eldritch Emissary (Eldritch Avatar)"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 2
+hit_die_override = "d10"
+type_override = "Construct"
+spell_resistance = "10 + 1/2 HD + Cha"
+type_tags = ["Template", "Acquired", "Construct"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Place of Power Avatar (Construct traits with intact Intelligence/skills, fluent in Magius; Detect Magic and Read Magic at will, Arcane Sight 3/day, SR 10 + 1/2 HD + Cha mod)" }, source = { source = "towers_of_high_sorcery", reason = "Eldritch Emissary traits" } },
+]
+summary = "Acquired intelligent Construct (Augmented) avatar template manifested by a Tower of High Sorcery or Place of Power to test or parley with mages: Retains mind and class abilities, Construct immunities, SR 10 + 1/2 HD + Cha mod, Detect/Read Magic at will, and Arcane Sight 3/day. CR +2; LA —."
+page = 148
+
+[[templates]]
+id = "Eldritch Haunt"
+name = "Eldritch Haunt (Eldritch Avatar)"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 2
+hit_die_override = "d10"
+type_override = "Construct"
+spell_resistance = "10 + 1/2 HD + Cha"
+type_tags = ["Template", "Acquired", "Construct"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Relic-Bound Avatar (Construct traits with intact Intelligence/skills, fluent in Magius; Detect/Read Magic at will, Arcane Sight 3/day, SR 10 + 1/2 HD + Cha mod; reforms unless bound sentient magic item is destroyed)" }, source = { source = "towers_of_high_sorcery", reason = "Eldritch Haunt traits" } },
+]
+summary = "Acquired intelligent Construct (Augmented) avatar projected by a sentient magic item or Tower relic: Construct immunities, SR 10 + 1/2 HD + Cha mod, Detect/Read Magic at will, Arcane Sight 3/day, and rejuvenation tied to its parent relic. CR +2; LA —."
+page = 149
+
+# ------------------------------------------------------------------------------
+# Section 8: Tower Guardians & Arcane Creatures (4 Monsters, pp. 150–155)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Fogdrake"
+name = "Fogdrake"
+size = "H"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 22, CON = 12, INT = 6, WIS = 6, CHA = 6 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "towers_of_high_sorcery", reason = "Fogdrake natural armor" } } }, source = { source = "towers_of_high_sorcery", reason = "Fogdrake natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Chilling Mist Aura (Su: continuous freezing fog shrouds body, obscuring vision as Obscuring Mist and dealing cold damage to nearby foes), Bite, 2 Wing-Claws & Tail Slap, Cold Immunity & Fire Vulnerability" }, source = { source = "towers_of_high_sorcery", reason = "Fogdrake abilities" } },
+]
+summary = "Huge Dragon (Cold; flightless mist-shrouded draconic predator); 12d12 RHD (150 hp), CR 10, LA —; Str 33, Dex 10, Con 23, Int 16, Wis 17, Cha 16; speed 40 ft.; +14 natural armor; Blindsense 60 ft., Darkvision 120 ft.; bite, 2 clawed wings, and tail slap; continuous Chilling Mist aura, Cold Immunity, and Fire Vulnerability."
+page = 150
+
+[[races]]
+id = "Huldrefolk"
+name = "Huldrefolk"
+size = "S"
+speed_feet = 20
+creature_type = "Fey"
+subtypes = ["Earth"]
+ability_adjustments = { STR = -2, DEX = 6, CON = -2, INT = 6, WIS = 2 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 6
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Light Transparency (Ex: completely invisible in bright sunlight or Daylight spell radius, persisting even when attacking) & Light Sensitivity (Ex: dazzled -1 attack in bright sunlight/Daylight)" }, source = { source = "towers_of_high_sorcery", reason = "Huldrefolk light traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Earth Control (Sp: Earth Merge, Earth Shape into earth elemental form, Earth Speak, and Earth Stride) & Innate Sorcerer Spellcasting" }, source = { source = "towers_of_high_sorcery", reason = "Huldrefolk earth magic" } },
+]
+summary = "Small Fey (Earth; subterranean/stone-bound fey sorcerers); 7d6 RHD (25 hp), CR 8, LA —; Str 9, Dex 16, Con 9, Int 17, Wis 12, Cha 10; speed 20 ft.; Low-light vision; Light Transparency (continuous greater invisibility in bright sunlight/Daylight), Light Sensitivity, Earth Control (Earth Merge/Shape/Speak/Stride), and innate Sorcerer spellcasting."
+page = 151
+
+[[races]]
+id = "Remnant"
+name = "Remnant"
+size = "M"
+speed_feet = 0
+creature_type = "Undead"
+subtypes = ["Incorporeal"]
+ability_adjustments = { DEX = 4, INT = 4, WIS = 6, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Fly", operation = "add", value = { numerator = 40, denominator = 1 }, bonus_type = "Untyped", source = { source = "towers_of_high_sorcery", reason = "Remnant incorporeal flight" } } }, source = { source = "towers_of_high_sorcery", reason = "Remnant incorporeal flight" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Deflection", source = { source = "towers_of_high_sorcery", reason = "Remnant deflection bonus" } } }, source = { source = "towers_of_high_sorcery", reason = "Remnant deflection bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Intelligence Drain (Su: incorporeal touch drains 1d6 Int, Will DC 17 negates, granting +5 temp HP), Create Spawn (slain arcane casters rise as remnants in 1d4 rds), Sunlight Powerlessness & Unnatural Aura (30 ft.)" }, source = { source = "towers_of_high_sorcery", reason = "Remnant traits" } },
+]
+summary = "Medium Undead (Incorporeal; restless spirit of a mage destroyed in the Test or arcane hubris); 9d12 RHD (58 hp), CR 9, LA —; Str —, Dex 15, Con —, Int 15, Wis 16, Cha 17; fly 40 ft. (good); +3 deflection AC; Intelligence Drain touch (1d6 Int + 5 temp HP), Create Spawn from slain arcanists, Sunlight Powerlessness, Unnatural Aura."
+page = 153
+
+[[races]]
+id = "Thaumavore"
+name = "Thaumavore"
+size = "M"
+speed_feet = 0
+creature_type = "Aberration"
+subtypes = ["Extraplanar", "Incorporeal"]
+ability_adjustments = { DEX = 4, CON = 4, INT = 2, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Fly", operation = "add", value = { numerator = 60, denominator = 1 }, bonus_type = "Untyped", source = { source = "towers_of_high_sorcery", reason = "Thaumavore flight" } } }, source = { source = "towers_of_high_sorcery", reason = "Thaumavore flight" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Deflection", source = { source = "towers_of_high_sorcery", reason = "Thaumavore deflection bonus" } } }, source = { source = "towers_of_high_sorcery", reason = "Thaumavore deflection bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Consume Magic (Su: incorporeal touch deals 1d8 damage plus drains prepared spells/spell slots or suppresses/discharges magic items; senses magical auras from the Ethereal border)" }, source = { source = "towers_of_high_sorcery", reason = "Thaumavore magic consumption" } },
+]
+summary = "Medium Aberration (Extraplanar, Incorporeal; Ethereal-border eel feeding on raw dweomers); 9d8+18 RHD (58 hp), CR 7, LA —; Str —, Dex 15, Con 15, Int 12, Wis 14, Cha 16; fly 60 ft. (good), AC 15 (+2 Dex, +3 deflection); incorporeal touch 1d8 plus Consume Magic (drains spell slots and suppresses/feeds upon magic items)."
+page = 154

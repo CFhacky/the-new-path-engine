@@ -1,0 +1,424 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Dragon Magazine #311 (September 2003 — Special Update Series #2 of 3)
+# Module 2: Cleric Variants (6), Druid Variants (4), & Bard Prestige Classes (5)
+#
+# Articles Covered:
+#   - "Faces of Faith" by Ari Marmell (pp. 47–53): 6 Cleric Class Variants
+#   - "Changing Nature's Design" by Matthew Sernett (pp. 55–61): 4 Druid Variants
+#   - "Musical Masters" by Jeff Quick & Patrick Younts (pp. 64–75): 5 Bard PrCs
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: "Faces of Faith" — Cleric Class Variants (6 Variants, pp. 47–53)
+# ------------------------------------------------------------------------------
+
+[[variants]]
+id = "dm311:variant:ancestral_speaker"
+name = "Ancestral Speaker"
+target_class = "Cleric"
+kind = "class_variant"
+add_class_skills = ["Knowledge (Local)", "TYPE.Perform", "Sense Motive"]
+replaces = ["Domains", "Turn or Rebuke Undead"]
+grants = [
+  { level = 1, name = "Holy Presence, Good Reflex Save & Ancestral Skills", summary = "Serves ancestral spirits rather than a deity; Reflex save becomes good (all three saves good); acts as own divine focus without a physical holy symbol; adds Knowledge (Local), Perform, Sense Motive, and any 2 chosen skills (loses Knowledge [The Planes])." },
+  { level = 1, name = "Guidance of the Ancestors (1/day)", summary = "Ex: 1/day add Cleric level + Cha modifier as a competence bonus on a single skill check (scales additional daily uses at higher levels)." },
+]
+summary = "Shamanic ancestor-revering Cleric variant trading Domains and Turn/Rebuke Undead for good Reflex saves, self-embodied divine focus, expanded social/local skills, and Guidance of the Ancestors."
+page = 47
+
+[[variants]]
+id = "dm311:variant:arcane_disciple"
+name = "Arcane Disciple (Cleric Variant)"
+target_class = "Cleric"
+kind = "class_variant"
+override_hit_die = 6
+add_class_skills = ["Decipher Script", "Use Magic Device"]
+replaces = ["Armor & Shield Proficiency", "Domains", "Turn or Rebuke Undead"]
+grants = [
+  { level = 1, name = "Light Armor Only, Magic Domain List & Arcane Integration", summary = "Hit Die becomes d6; proficient with light armor only (no shields); adds all Magic domain spells to Cleric spell list; at each level permanently adds 1 Sorcerer/Wizard spell (at least 1 level below highest castable Cleric spell level) to divine spell list." },
+  { level = 1, name = "Scribe Scroll & Wizard Bonus Feats", summary = "Gains Scribe Scroll at 1st level and Wizard bonus metamagic/item creation feats at 5th, 10th, 15th, and 20th levels." },
+]
+summary = "Scholarly d6 theurgic Cleric trading heavy/medium armor, Domains, and Turn/Rebuke Undead for Use Magic Device, Wizard bonus feats, Magic domain spells, and 1 arcane spell/level cast as divine."
+page = 49
+
+[[variants]]
+id = "dm311:variant:aspirant"
+name = "Aspirant"
+target_class = "Cleric"
+kind = "class_variant"
+override_skill_points = 4
+replaces = ["Domains", "Spontaneous Casting", "Turn or Rebuke Undead"]
+grants = [
+  { level = 1, name = "Flexible Spontaneous Prayer", summary = "Trades Domains, Turn/Rebuke Undead, and Spontaneous Cure/Inflict for 4 skill points/level and the ability 1/day (scaling up to 5/day by 17th level) to convert a prepared Cleric slot into any spell on the Cleric list of that level or lower." },
+]
+summary = "Mystic pilgrim Cleric trading Domains, Turn/Rebuke Undead, and Spontaneous Cure/Inflict for 4 skill points/level and limited spontaneous access to any spell on the Cleric spell list."
+page = 49
+
+[[variants]]
+id = "dm311:variant:benevolent"
+name = "Benevolent"
+target_class = "Cleric"
+kind = "class_variant"
+override_hit_die = 6
+override_attack = "half"
+replaces = ["Armor & Shield Proficiency", "Domains", "Turn or Rebuke Undead"]
+grants = [
+  { level = 1, name = "Merciful Healer, Healing/Protection Mastery & Bestow Luck", summary = "Requires Good alignment; d6 HD, 1/2 BAB, light armor only; casts Conjuration (Healing) and Abjuration spells at enhanced potency and grants allies protective rerolls/luck boons in place of offensive martial features, Domains, and Turn Undead." },
+]
+summary = "Good-aligned merciful Cleric (d6 HD, 1/2 BAB, light armor) trading martial durability, Domains, and Turn Undead for amplified healing, abjuration wards, and protective ally rerolls."
+page = 50
+
+[[variants]]
+id = "dm311:variant:crusader"
+name = "Crusader (Cleric Variant)"
+target_class = "Cleric"
+kind = "class_variant"
+add_class_skills = ["Handle Animal", "Intimidate", "Ride"]
+replaces = ["Domains", "Spontaneous Casting", "Turn or Rebuke Undead"]
+grants = [
+  { level = 1, name = "Deity's Martial Weapon, Combat Casting & Militant Smite", summary = "Loses Diplomacy and Knowledge (The Planes); gains martial proficiency with deity's favored weapon, Combat Casting, scaling Smite Infidel against foes opposing deity's alignment, and Fighter bonus feats at milestone levels." },
+]
+summary = "Militant holy-warrior Cleric trading Domains, Spontaneous Cure/Inflict, and Turn/Rebuke Undead for favored weapon proficiency, Ride/Intimidate, Smite, and Fighter bonus feats."
+page = 50
+
+[[variants]]
+id = "dm311:variant:evangelist"
+name = "Evangelist (Cleric Variant)"
+target_class = "Cleric"
+kind = "class_variant"
+replaces = ["Domains", "Spontaneous Casting", "Turn or Rebuke Undead"]
+grants = [
+  { level = 1, name = "Spontaneous Divine Casting & Two Starting Domains", summary = "Casts Cleric spells spontaneously using Sorcerer spells-known progression (Wis-based); chooses 2 deity Domains at 1st level, gaining their granted powers and adding all domain spells (1st–9th) directly to spells known." },
+  { level = 5, name = "Expanded Portfolio Domains (5th, 10th, 15th, 20th)", summary = "Gains 1 additional Domain (granted power + domain spells added to spells known) at 5th, 10th, 15th, and 20th levels (up to 6 Domains total)." },
+]
+summary = "Charismatic spontaneous-casting Cleric trading prepared casting, Spontaneous Cure/Inflict, and Turn/Rebuke Undead for Sorcerer-style divine casting and up to 6 Domains across levels 1–20."
+page = 52
+
+# ------------------------------------------------------------------------------
+# Section 2: "Changing Nature's Design" — Druid Variants (4 Variants, pp. 55–61)
+# ------------------------------------------------------------------------------
+
+[[variants]]
+id = "dm311:variant:wild_reaper"
+name = "Wild Reaper"
+target_class = "Druid"
+kind = "class_variant"
+override_skill_points = 2
+add_class_skills = ["Intimidate"]
+replaces = ["Resist Nature's Lure", "Spontaneous Casting", "Venom Immunity", "Wild Shape (Plant)", "Wild Shape (Elemental 1/day)", "Wild Shape (6/day & Elemental 2/day)", "Wild Shape (Elemental 3/day, Huge)", "Timeless Body"]
+grants = [
+  { level = 1, name = "Cycle of Decay & Spontaneous Inflict/Blight Casting", summary = "2 skill points/level + Intimidate; spontaneously converts prepared Druid slots into Inflict spells and decay/reaping spells (up to Finger of Death at high levels) instead of Summon Nature's Ally; Animal Companion and Wild Shape shifted by 1 level." },
+  { level = 12, name = "Turn or Destroy Undead", summary = "Su: Turn or destroy undead as a Cleric of Druid level - 2 (3 + Cha mod/day)." },
+  { level = 13, name = "Resist Death's Lure (+4)", summary = "Ex: +4 bonus on saving throws against death effects and energy drain." },
+  { level = 17, name = "Fast Healing & Ability Decay Mastery", summary = "Ex: Gains supernatural cellular regeneration/fast healing in place of Plant/Elemental Wild Shape and Timeless Body." },
+]
+summary = "Grim cycle-of-decay Druid (2 skill pts/lvl, Intimidate) trading Spontaneous Summoning, Venom Immunity, and Plant/Elemental Wild Shape for spontaneous Inflict/decay spells, Turn Undead (L12), and +4 vs. death/energy drain."
+page = 55
+
+[[variants]]
+id = "dm311:variant:wind_walker"
+name = "Wind Walker"
+target_class = "Druid"
+kind = "class_variant"
+replaces = ["Animal Companion", "Nature Sense", "Woodland Stride", "Trackless Step", "Resist Nature's Lure", "Venom Immunity"]
+grants = [
+  { level = 1, name = "Good Reflex Save, Aerial Companion, Aerial Empathy & Zephyr Casting", summary = "Reflex save becomes good (Fortitude becomes poor); gains Aerial Companion (flying animals/magical beasts only), Wild Empathy with flying/[Air] creatures without magical beast penalty, and +1 CL / +1 save DC on all [Air] spells." },
+  { level = 5, name = "Soaring Wild Shape & Air Elemental Mastery", summary = "Wild Shape is dedicated to winged/flying animal forms and [Air] elemental forms, plus windborne movement and [Air] spell resistance at higher levels." },
+]
+summary = "Sky-bound Druid with good Reflex (poor Fortitude), flying Aerial Companion, +1 CL and +1 DC on [Air] spells, and avian/air-elemental Wild Shape."
+page = 57
+
+[[variants]]
+id = "dm311:variant:metal_master"
+name = "Metal Master"
+target_class = "Druid"
+kind = "class_variant"
+override_hit_die = 10
+override_skill_points = 2
+add_class_skills = ["Appraise", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)"]
+replaces = ["Weapon & Armor Proficiency (Nonmetal Oath)", "Animal Companion", "Nature Sense", "Spontaneous Casting", "Woodland Stride", "Trackless Step", "Venom Immunity", "Wild Shape (1/day, Small/Medium Animal)", "Wild Shape (Plant)"]
+grants = [
+  { level = 1, name = "Metal Armor Mastery, Mine Sense (+2) & Spontaneous Metalcraft Spells", summary = "d10 HD, 2 skill pts/lvl, bonus language Terran; proficient with light/medium/heavy metal armor and shields without losing Druid spells; +2 Knowledge (Dungeoneering/Architecture); spontaneously casts metal-shaping spells (Heat/Chill Metal, Rusting Grasp, Ironwood, Repel Metal or Stone, Iron Body)." },
+  { level = 9, name = "Metallic Damage Reduction", summary = "Ex: Gains scaling metallic skin toughness culminating in DR 5/adamantine and Earth/Mineral elemental affinity." },
+]
+summary = "Subterranean ore-and-forge Druid (d10 HD, heavy metal armor allowed, Terran) trading Animal Companion, forest traits, and animal Wild Shape for Mine Sense, spontaneous metal spells, and scaling DR/adamantine."
+page = 59
+
+[[variants]]
+id = "dm311:variant:winter_warden"
+name = "Winter Warden"
+target_class = "Druid"
+kind = "class_variant"
+replaces = ["Woodland Stride", "Trackless Step", "Resist Nature's Lure", "Venom Immunity", "Wild Shape (Plant)", "Wild Shape (Elemental 1/day)"]
+grants = [
+  { level = 1, name = "Cold Casting (+1 CL/+1 DC) & Drift Stride", summary = "Casts all [Cold] spells and SLAs at +1 caster level and +1 save DC; moves across natural snowdrifts at full speed without sinking." },
+  { level = 4, name = "Ice Stride", summary = "Ex: Move across natural ice at full speed without Balance or Climb checks and without losing Dexterity bonus to AC." },
+  { level = 9, name = "Arctic Endurance, Cold Resistance & Polar Wild Shape", summary = "Ex/Su: Gains scaling cold resistance culminating in Cold Immunity and arctic/polar animal Wild Shape specialization." },
+]
+summary = "Permafrost Druid casting [Cold] spells at +1 CL/+1 DC and trading temperate woodland/plant/elemental abilities for Drift Stride, Ice Stride, polar Wild Shape, and scaling Cold Immunity."
+page = 60
+
+# ------------------------------------------------------------------------------
+# Section 3: "Musical Masters" — Bardic Prestige Classes (5 PrCs, pp. 64–75)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Worldspeaker"
+name = "Worldspeaker"
+zh_name = "万物语者"
+description = "5-level d6 polyglot bardic diplomat (3/4 BAB, Good Fort/Will) advancing 5/5 Bard spellcasting and Bardic Music while unlocking Tongues, Speak with Animals, Speak with Plants, enhanced Bardic Knowledge, and Stone Tell."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 6
+class_skills = [
+  "Appraise",
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Diplomacy",
+  "Gather Information",
+  "TYPE.Knowledge",
+  "Listen",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Speak Language",
+  "Spellcraft",
+  "Survival",
+]
+page = 65
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 8 }, { name = "Decipher Script", is_type = false, min_ranks = 8 }, { name = "Knowledge (History)", is_type = false, min_ranks = 4 }, { name = "Knowledge (Nature)", is_type = false, min_ranks = 4 }], min_count = 4 } },
+  { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Bardic Music, Bardic Knowledge & Tongues (1/day)", summary = "Stack Worldspeaker levels with Bard levels for Bardic Music and Bardic Knowledge; Sp: Use Tongues 1/day (CL = character level)." },
+  { level = 2, name = "Animal Speech (1/day)", summary = "Sp: Use Speak with Animals 1/day (CL = character level)." },
+  { level = 3, name = "Plant Speech (1/day)", summary = "Sp: Use Speak with Plants 1/day (CL = character level)." },
+  { level = 4, name = "Voice of Lore (+2 Bardic Knowledge) & Elemental Speech", summary = "Ex/Su: +2 competence bonus on Bardic Knowledge and Diplomacy checks; converse with raw air, earth, fire, and water elements." },
+  { level = 5, name = "Mineral Speech (Stone Tell 1/day)", summary = "Sp: Use Stone Tell 1/day (CL = character level) to converse with natural or worked stone and metal." },
+]
+[classes.magic]
+entry_states = ["Must speak, read, and write at least three non-racial bonus languages"]
+
+[[classes]]
+id = "Mourner"
+name = "Mourner"
+zh_name = "挽歌行者"
+description = "5-level d6 funerary bardic prestige class (3/4 BAB, Good Fort/Will) advancing 5/5 Bard spellcasting and Bardic Music while adding Charisma to saves vs. necromancy/fear and wielding dirges that disrupt, halt, or lay undead to rest."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Heal",
+  "Knowledge (Arcana)",
+  "Knowledge (History)",
+  "Knowledge (Religion)",
+  "Listen",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spellcraft",
+]
+page = 67
+requirements = [
+  { skill_ranks = { specs = [{ name = "Diplomacy", is_type = false, min_ranks = 8 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 5 }, { name = "Perform", is_type = true, min_ranks = 8 }], min_count = 3 } },
+  { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Bardic Music & Grief's Resilience", summary = "Stack Mourner levels with Bard levels for Bardic Music; Su: Add Charisma bonus (min +1) on saving throws against fear and Necromancy spells/effects." },
+  { level = 2, name = "Lament of the Fallen (Halt Undead Song)", summary = "Su: Spend 1 Bardic Music use to immobilize undead within 30 ft. (as Halt Undead, Will DC 10 + Perform ranks or class level + Cha mod)." },
+  { level = 3, name = "Song of Solace", summary = "Su: Spend 1 Bardic Music use to suppress fear, despair, and negative-morale effects on allies within 30 ft. and grant +4 sacred/insight save bonus vs. energy drain." },
+  { level = 4, name = "Grave Ward", summary = "Su: Gain immunity to fear and +4 bonus on saves against death effects and negative levels." },
+  { level = 5, name = "Dirge of Final Rest", summary = "Su: Spend 2 Bardic Music uses to unleash a funerary requiem dealing 1d6 positive/sonic disruption damage per character level to undead within 30 ft. (Will half)." },
+]
+
+[[classes]]
+id = "Memory Smith"
+name = "Memory Smith"
+zh_name = "铸忆铁卫"
+description = "5-level full-BAB d8 Moradin-devoted dwarven battle-smith bard (Good Fort/Will, 4/5 arcane casting, full armor/axe/hammer proficiency) weaving ancestral forge-lore into Bardic Music, magic arms, and martial buffs."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Appraise",
+  "Concentration",
+  "TYPE.Craft",
+  "Knowledge (Arcana)",
+  "Knowledge (History)",
+  "Knowledge (Religion)",
+  "Listen",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Spellcraft",
+  "Use Magic Device",
+]
+page = 68
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 3 }, { name = "Perform", is_type = true, min_ranks = 8 }, { name = "Use Magic Device", is_type = false, min_ranks = 5 }], min_count = 3 } },
+  { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Forge Proficiencies, Bardic Music & Smith's Spell Lore", summary = "Proficient with simple weapons, all martial axes/hammers/picks, and all armor/shields (including tower shields); stacks for Bardic Music; adds Moradin forge/protection spells (Magic Weapon, Greater Magic Weapon, Keen Edge, Magic Vestment, Divine Power) to Bard spells known options." },
+  { level = 2, name = "Ancestral Steel Chant", summary = "Su: Spend 1 Bardic Music use to imbue allies' manufactured metal weapons within 30 ft. with +1 enhancement (or +1d6 ancestral strike) while singing." },
+  { level = 3, name = "Memory of the Anvil", summary = "Ex: Add Memory Smith level on Appraise, Craft (Armorsmithing/Weaponsmithing), and Bardic Knowledge checks regarding weapons, armor, and dwarven history; cast Bard spells in medium armor without ASF." },
+  { level = 4, name = "Soulforged Resilience", summary = "Su: Allies under your Inspire Courage also gain +2 sacred bonus to AC and Fortitude saves." },
+  { level = 5, name = "Song of the Soul Forger", summary = "Su: 1/day spend 2 Bardic Music uses to cast Bard spells in heavy armor without ASF and grant allies' weapons within 30 ft. lawful/good alignment and +2 enhancement for 1 round/level." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = ["Battleaxe", "Greataxe", "Handaxe", "Throwing Axe", "Light Hammer", "Warhammer", "Heavy Pick", "Light Pick"], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy", "tower"] },
+]
+entry_states = ["Craft (Armorsmithing or Weaponsmithing) 5 ranks and patron deity Moradin"]
+
+[[classes]]
+id = "Battle Howler of Gruumsh"
+name = "Battle Howler of Gruumsh"
+zh_name = "格乌什战嚎者"
+description = "5-level full-BAB d8 chaotic orcish war-chanter (Good Fort/Will, 5/5 Bard spellcasting and Bardic Music) combining Barbarian Rage with amplified War Cry Inspire Courage and Howling Rage music-while-raging."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Religion)",
+  "Listen",
+  "TYPE.Perform",
+  "Ride",
+  "Spellcraft",
+  "Survival",
+  "Swim",
+]
+page = 69
+requirements = [
+  { alignment = { allowed = ["CG", "CN", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 2 }, { name = "Perform", is_type = true, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cleave" }, { kind = "name", value = "Power Attack" }], excluded = [], min_count = 2 } },
+  { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Martial Proficiencies & Bardic Music", summary = "Proficient with all simple and martial weapons, light/medium armor, and shields (except tower shields); stacks with Bard levels for Bardic Music and 5/5 arcane spellcasting." },
+  { level = 2, name = "Rage (1/day)", summary = "Ex: Gain Barbarian Rage 1/day (or +1/day if you already possess Rage; stacks with Barbarian levels for daily Rage uses)." },
+  { level = 3, name = "War Cry (+1 Inspire Courage)", summary = "Su: Increase the morale bonus on attack rolls, weapon damage rolls, and saves vs. charm/fear granted by your Inspire Courage by +1." },
+  { level = 4, name = "Howling Rage", summary = "Ex: Activate and maintain Inspire Courage, Inspire Greatness, and Inspire Heroics Bardic Music abilities freely while raging." },
+  { level = 5, name = "Rage (2/day) & Bloodcurdling Bellow", summary = "Ex: Gain a second daily Rage use (+2/day total from Battle Howler) and demoralize foes within 30 ft. as a free action when initiating War Cry." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+entry_states = ["Patron deity Gruumsh"]
+
+[[classes]]
+id = "Green Whisperer"
+name = "Green Whisperer"
+zh_name = "翠林低语者"
+description = "5-level d6 sylvan Bard/Druid theurge prestige class (3/4 BAB, Good Fort/Will) advancing BOTH existing Arcane (Bard) and Divine (Druid) spellcasting 5/5 alongside Bardic Music, Nature's Song, Woodland Stride, Trackless Step, Resist Nature's Lure, and Venom Immunity."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Handle Animal",
+  "Heal",
+  "Hide",
+  "Knowledge (Nature)",
+  "Listen",
+  "Move Silently",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Spellcraft",
+  "Spot",
+  "Survival",
+  "Swim",
+]
+page = 70
+requirements = [
+  { alignment = { allowed = ["NG", "TN", "CN", "NE"] } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Nature)", is_type = false, min_ranks = 8 }, { name = "Perform", is_type = true, min_ranks = 8 }, { name = "Survival", is_type = false, min_ranks = 5 }], min_count = 3 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "arcane" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "arcane" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "arcane" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "arcane" },
+  { level = 5, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Dual Spellcasting (+1 Bard/+1 Druid), Bardic Music, Woodland Stride & Nature's Song", summary = "Advances both existing Bard (arcane) and Druid (divine) spellcasting at all 5 levels; stacks for Bardic Music and Bardic Knowledge; gains Woodland Stride and Nature's Song (mind-affecting Bardic Music affects animals and plants)." },
+  { level = 2, name = "Trackless Step", summary = "Ex: Leave no trail in natural surroundings and cannot be tracked unless you choose to." },
+  { level = 3, name = "Resist Nature's Lure", summary = "Ex: +4 bonus on saving throws against the spell-like abilities of fey." },
+  { level = 4, name = "Venom Immunity", summary = "Ex: Gain immunity to all poisons." },
+  { level = 5, name = "Sylvan Harmony (Timeless Body & Wild Empathy Synergy)", summary = "Ex: No longer take ability score penalties for aging (Timeless Body) and add Perform ranks as a synergy bonus (+2) on Wild Empathy checks." },
+]

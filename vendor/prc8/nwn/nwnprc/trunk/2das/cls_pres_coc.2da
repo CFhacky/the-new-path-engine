@@ -1,0 +1,29 @@
+2DA V2.0
+
+   LABEL           ReqType ReqParam1     ReqParam2 
+0  Persuade        SKILL   12            4         
+1  Lore            SKILL   7             2         
+2  WeapProfMar     FEAT    45            ****      
+3  ArmProfHvy      FEAT    2             ****      
+4  Expertise       FEAT    389           ****      
+5  WeapProfThinbld FEATOR  7936          ****      
+6  WeapFocLSw      FEATOR  106           ****      
+7  WeapProfCrtbld  FEATOR  7937          ****      
+8  Elf             RACE    1             ****      
+9  HalfElf         RACE    4             ****      
+10 FrstlrdElf      RACE    107           ****      
+11 Aquatic_Elf     RACE    161           ****      
+12 Avariel         RACE    162           ****      
+13 Drow_female     RACE    163           ****      
+14 Drow_male       RACE    164           ****      
+15 SnowElf         RACE    165           ****      
+16 Sun_Elf         RACE    166           ****      
+17 Wild_Elf        RACE    167           ****      
+18 Wood_Elf        RACE    168           ****      
+19 Half_Drow       RACE    183           ****      
+20 Feyri           RACE    201           ****      
+21 Grey_Elf        RACE    169           ****      
+22 Base_Attack     BAB     7             ****      
+23 ScriptVar       VAR     PRC_AllowCoC  0         
+24 ScriptVar       VAR     PRC_PrereqCoC 0         
+25 MountedCombat   FEAT    1087          0         

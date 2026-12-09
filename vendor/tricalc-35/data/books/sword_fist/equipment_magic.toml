@@ -1,0 +1,196 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Sword & Fist (3.0e) — Chapter 5: Magic Special Abilities, Weapons, Potions,
+# Rings & Wondrous Items (pp. 75–77)
+# Skips identical 3.5e DMG reprints (`Arrow Catching`, `Ki Focus`, `Merciful`,
+# `Seeking`, `Vicious`, `Shatterspike`, `Amulet of Mighty Fists +1..+5`).
+# ==============================================================================
+
+# --- Shield & Weapon Special Abilities (2, p. 76) ---
+
+[[equipment_modifiers]]
+id = "Dancing (Shield)"
+name = "Dancing (Shield)"
+plus = 3
+type_tags = ["SpecialAbility", "Magic", "Shield"]
+item_types = ["Enhancement", "Shield", "Magic"]
+summary = "3.0e Exclusive Shield Ability (+3 bonus): Standard action looses shield for 4 rounds to float before a chosen Medium/Small character, granting cover equal to shield's total armor+enhancement bonus against 1 foe/round (half cover bonus for Large; unusable for Huge+)."
+page = 76
+
+[[equipment_modifiers]]
+id = "Sure Striking"
+name = "Sure Striking"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Thrown"]
+item_types = ["Enhancement", "Weapon", "Magic"]
+summary = "3.0e Weapon Ability (+1 bonus; melee or thrown weapons only — bows, crossbows, and slings excluded): Harms creatures with 3.0e damage reduction as though the weapon had a +5 enhancement bonus."
+page = 76
+
+# --- Specific Magic Weapons (2, p. 76) ---
+
+[[equipment]]
+id = "Bow of True Arrows"
+name = "Bow of True Arrows"
+cost_gp = 4000.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Ranged", "Martial", "Projectile", "Bow", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Longbow"
+base_item = "Composite Longbow Strength (+1)"
+material = "Wood"
+summary = "+1 mighty composite longbow (+1 Str bonus) storing unlimited True Strike activations via spell trigger (as a wand) that apply only to arrows shot from this bow."
+page = 76
+
+[[equipment]]
+id = "Shuriken of Tremendous Shock"
+name = "Shuriken of Tremendous Shock"
+cost_gp = 28700.0
+weight_lb = 0.1
+type_tags = ["Weapon", "Ranged", "Thrown", "Exotic", "Monk", "Piercing", "Magic", "Specific"]
+damage = "1"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Shuriken"
+material = "Steel"
+summary = "Matched set of three +1 shuriken: hitting a foe with 1 deals +1d6 electricity, hitting with 2 simultaneously deals +1d6 and +2d6 electricity, and hitting with all 3 deals +1d6, +2d6, and +3d6 electricity."
+page = 76
+
+# --- Potions & Rings (4, p. 77) ---
+
+[[equipment]]
+id = "Potion of False Life"
+name = "Potion of False Life"
+cost_gp = 300.0
+weight_lb = 0.0
+type_tags = ["Magic", "Potion", "Consumable"]
+slot = "none"
+summary = "Imbiber gains 1d10+3 temporary hit points lasting 3 hours."
+page = 77
+
+[[equipment]]
+id = "Potion of Flaming Fists"
+name = "Potion of Flaming Fists"
+cost_gp = 300.0
+weight_lb = 0.0
+type_tags = ["Magic", "Potion", "Consumable"]
+slot = "none"
+summary = "Imbiber's hands burst into harmless flame for 3 minutes, adding +1d6 bonus fire damage to unarmed attacks."
+page = 77
+
+[[equipment]]
+id = "Ring of Mage Armor"
+name = "Ring of Mage Armor"
+cost_gp = 12000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Armor", source = { source = "sword_fist", reason = "Ring of Mage Armor" } } }, source = { source = "sword_fist", reason = "Ring of Mage Armor" } },
+]
+summary = "Continuously protects the wearer with Mage Armor (+4 armor bonus to AC)."
+page = 77
+
+[[equipment]]
+id = "Ring of Shocking Blows"
+name = "Ring of Shocking Blows"
+cost_gp = 13000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "On command, imbues the wearer's hands with electrical energy so touch attacks deal 1d8+3 electricity damage."
+page = 77
+
+# --- Wondrous Items (7, p. 77) ---
+
+[[equipment]]
+id = "Belt of Mighty Prowess"
+name = "Belt of Mighty Prowess"
+cost_gp = 108000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Belt"]
+slot = "waist"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Enhancement", source = { source = "sword_fist", reason = "Belt of Mighty Prowess" } } }, source = { source = "sword_fist", reason = "Belt of Mighty Prowess" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CON", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Enhancement", source = { source = "sword_fist", reason = "Belt of Mighty Prowess" } } }, source = { source = "sword_fist", reason = "Belt of Mighty Prowess" } },
+]
+summary = "Wide adamantine-studded leather belt granting a +6 enhancement bonus to Strength and Constitution."
+page = 77
+
+[[equipment]]
+id = "Gloves of Fearsome Grip"
+name = "Gloves of Fearsome Grip"
+cost_gp = 15000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Glove"]
+slot = "hands"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Enhancement", source = { source = "sword_fist", reason = "Gloves of Fearsome Grip" } } }, source = { source = "sword_fist", reason = "Gloves of Fearsome Grip" } },
+]
+summary = "Flexible leather gloves granting a +5 enhancement bonus on Climb checks, grapple checks, and offensive or defensive opposed disarm rolls."
+page = 77
+
+[[equipment]]
+id = "Headband of Ferocity"
+name = "Headband of Ferocity"
+cost_gp = 2000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Headgear"]
+slot = "head"
+summary = "Wild boar leather headband allowing wearer to act normally from 0 down to -9 hp (still losing 1 hp/round if unstabilized) and ignoring staggering/unconsciousness from subdual damage until it exceeds current hp by 10+."
+page = 77
+
+[[equipment]]
+id = "Headband of Perfect Excellence"
+name = "Headband of Perfect Excellence"
+cost_gp = 180000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Headgear"]
+slot = "head"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Enhancement", source = { source = "sword_fist", reason = "Headband of Perfect Excellence" } } }, source = { source = "sword_fist", reason = "Headband of Perfect Excellence" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.DEX", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Enhancement", source = { source = "sword_fist", reason = "Headband of Perfect Excellence" } } }, source = { source = "sword_fist", reason = "Headband of Perfect Excellence" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.WIS", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Enhancement", source = { source = "sword_fist", reason = "Headband of Perfect Excellence" } } }, source = { source = "sword_fist", reason = "Headband of Perfect Excellence" } },
+]
+summary = "Pure silk headband granting a +6 enhancement bonus to Strength, Dexterity, and Wisdom."
+page = 77
+
+[[equipment]]
+id = "Ki Straps (3.0e)"
+name = "Ki Straps (3.0e)"
+cost_gp = 5000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Glove"]
+slot = "hands"
+summary = "3.0e Printing: Hand-wrapped leather straps occupying the gloves slot that grant a +5 enhancement bonus to the save DC of a monk's stunning attack or Stunning Fist feat."
+page = 77
+
+[[equipment]]
+id = "Sandals of the Tiger's Leap"
+name = "Sandals of the Tiger's Leap"
+cost_gp = 3500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Boot"]
+slot = "feet"
+summary = "Requires 5 ranks in Jump or Tumble; allows the wearer to deliver a flying kick on a charge that deals double normal unarmed damage."
+page = 77
+
+[[equipment]]
+id = "Vest of False Life"
+name = "Vest of False Life"
+cost_gp = 12000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Shirt"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "HP.CURRENTMAX", operation = "add", value = { numerator = 10, denominator = 1 }, source = { source = "sword_fist", reason = "Vest of False Life" } } }, source = { source = "sword_fist", reason = "Vest of False Life" } },
+]
+summary = "Grants +10 hit points while worn (lost immediately when the vest is removed; not temporary hp)."
+page = 77

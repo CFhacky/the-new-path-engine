@@ -1,0 +1,9 @@
+format = "gladius.module"
+
+[[feats]]
+id = "Wand Surge"
+name = "Wand Surge"
+feat_types = ["General"]
+summary = "Spend an action point instead of expending a charge when activating a wand or staff."
+page = 50
+

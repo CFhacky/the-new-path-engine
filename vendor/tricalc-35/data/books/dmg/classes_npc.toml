@@ -1,0 +1,148 @@
+format = "gladius.module"
+
+[[classes]]
+id = "Adept"
+name = "Adept"
+zh_name = "魔导士"
+description = "NPC divine spellcaster preparing 0th–5th-level spells from the adept list and gaining Summon Familiar at 2nd level."
+kind = "npc"
+hit_die = 6
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft", "Handle Animal", "Heal", "Knowledge", "Profession", "Spellcraft", "Survival"]
+page = 107
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "FamiliarLVL", initial = { numerator = 0, denominator = 1 } }, source = { source = "dmg", reason = "Adept Summon Familiar progression" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Adept", min_level = 2 } }], min_count = 1 } }, action = { action = "modify_variable", names = ["FamiliarLVL"], expression = "ClassLevel_adept", source = { source = "dmg", reason = "Adept 2nd-level Summon Familiar" } }, source = { source = "dmg", reason = "Adept Summon Familiar" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Skilled with all simple weapons; not proficient with any type of armor nor with shields." },
+  { level = 1, name = "Spells", summary = "Prepares Wisdom-based divine spells (0th–5th level) from the Adept spell list; cannot spontaneously cast Cure or Inflict spells." },
+  { level = 2, name = "Summon Familiar", summary = "At 2nd level, call a familiar just as a Sorcerer or Wizard of equal level." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [3, 1] },
+  { level = 2, slots = [3, 1] },
+  { level = 3, slots = [3, 2] },
+  { level = 4, slots = [3, 2, 0] },
+  { level = 5, slots = [3, 2, 1] },
+  { level = 6, slots = [3, 2, 1] },
+  { level = 7, slots = [3, 3, 2] },
+  { level = 8, slots = [3, 3, 2, 0] },
+  { level = 9, slots = [3, 3, 2, 1] },
+  { level = 10, slots = [3, 3, 2, 1] },
+  { level = 11, slots = [3, 3, 3, 2] },
+  { level = 12, slots = [3, 3, 3, 2, 0] },
+  { level = 13, slots = [3, 3, 3, 2, 1] },
+  { level = 14, slots = [3, 3, 3, 2, 1] },
+  { level = 15, slots = [3, 3, 3, 3, 2] },
+  { level = 16, slots = [3, 3, 3, 3, 2, 0] },
+  { level = 17, slots = [3, 3, 3, 3, 2, 1] },
+  { level = 18, slots = [3, 3, 3, 3, 2, 1] },
+  { level = 19, slots = [3, 3, 3, 3, 3, 2] },
+  { level = 20, slots = [3, 3, 3, 3, 3, 2] },
+]
+[classes.magic]
+prepared_entire_list = true
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = [], shields = [] },
+]
+
+[[classes]]
+id = "Aristocrat"
+name = "Aristocrat"
+zh_name = "贵族"
+description = "NPC noble and courtier class with broad martial training, full armor and shield proficiencies (excluding tower shields), and diverse diplomatic/knowledge skills."
+kind = "npc"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Appraise", "Bluff", "Diplomacy", "Disguise", "Forgery", "Gather Information", "Handle Animal", "Intimidate", "Knowledge", "Listen", "Perform", "Ride", "Sense Motive", "Speak Language", "Spot", "Survival", "Swim"]
+page = 108
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient in the use of all simple and martial weapons, all types of armor (light, medium, heavy), and shields (except tower shields)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Commoner"
+name = "Commoner"
+zh_name = "平民"
+description = "Basic NPC tradesperson and laborer class with d4 Hit Die, poor saves, and proficiency with one chosen simple weapon."
+kind = "npc"
+hit_die = 4
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Climb", "Craft", "Handle Animal", "Jump", "Listen", "Profession", "Ride", "Spot", "Swim", "Use Rope"]
+page = 108
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with one simple weapon selected at 1st level; not proficient with any other weapons, nor with any type of armor or shields." },
+]
+pending = ["Commoner: choose one simple weapon proficiency at 1st level (kept non-blocking so default evaluations emit no unresolved-choice diagnostic)."]
+
+[[classes]]
+id = "Expert"
+name = "Expert"
+zh_name = "专家"
+description = "Skilled NPC specialist class (6 skill points/level) choosing any ten skills as class skills at 1st level, with simple weapon and light armor proficiency."
+kind = "npc"
+hit_die = 6
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 6
+class_skills = []
+page = 109
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons and light armor, but not with shields." },
+  { level = 1, name = "Class Skills (Any Ten)", summary = "At 1st level, an expert chooses any ten skills to be class skills (DMG p.109)." },
+]
+pending = ["Expert: choose any 10 class skills at 1st level (class_skills left empty rather than expanding all skills)."]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Warrior"
+name = "Warrior"
+zh_name = "武者"
+description = "Martial NPC combatant with full BAB, d8 Hit Die, good Fortitude, and full proficiency with all simple/martial weapons, all armor, and all shields including tower shields."
+kind = "npc"
+hit_die = 8
+max_level = 20
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Climb", "Handle Animal", "Intimidate", "Jump", "Ride", "Swim"]
+page = 109
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient in the use of all simple and martial weapons, all armor (light, medium, heavy), and all shields (including tower shields)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy", "tower"] },
+]

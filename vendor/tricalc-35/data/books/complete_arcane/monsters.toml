@@ -1,0 +1,284 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Complete Arcane Chapter 5 Monsters (9)
+# ==============================================================================
+
+[[races]]
+id = "Animated Rug of Welcome"
+name = "Animated Rug of Welcome"
+size = "L"
+speed_feet = 0
+creature_type = "Construct"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 20, CHA = -10 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 13
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CAr p.150", reason = "Natural armor" } } }, source = { source = "CAr p.150", reason = "Natural armor" } },
+]
+summary = "Large mindless construct (CR 5; fly 40 ft. average). Natural attack: slam 1d6+15 plus improved grab, constrict (1d6+15), and smother. Space/Reach: 10 ft./5 ft. Construct traits."
+page = 150
+
+[[races]]
+id = "Elemental Grue (Chaggrin)"
+name = "Chaggrin (Earth Grue)"
+size = "M"
+speed_feet = 30
+creature_type = "Elemental"
+subtypes = ["Earth", "Elemental Grue", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 6, CON = 6, INT = -6, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (30 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CAr p.153", reason = "Natural armor" } } }, source = { source = "CAr p.153", reason = "Natural armor" } },
+]
+summary = "Medium earth evil extraplanar elemental (CR 2; burrow 20 ft.). Attacks: 2 claws (1d6+3). Suppresses [Earth] spells within 20 ft.; immune to acid/earth spell damage. Languages: Terran."
+page = 153
+
+[[races]]
+id = "Elemental Grue (Harginn)"
+name = "Harginn (Fire Grue)"
+size = "M"
+speed_feet = 40
+creature_type = "Elemental"
+subtypes = ["Elemental Grue", "Evil", "Extraplanar", "Fire"]
+ability_adjustments = { DEX = 6, CON = 2, INT = -2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CAr p.154", reason = "Natural armor" } } }, source = { source = "CAr p.154", reason = "Natural armor" } },
+]
+summary = "Medium fire evil extraplanar elemental (CR 2). Attack: slam (1d4 plus 1d4 fire); 30-ft. cone breath weapon (2d6 fire, Reflex DC 12 half). Suppresses [Fire] spells within 20 ft.; fire immunity, cold vulnerability. Languages: Ignan."
+page = 154
+
+[[races]]
+id = "Elemental Grue (Ildriss)"
+name = "Ildriss (Air Grue)"
+size = "M"
+speed_feet = 0
+creature_type = "Elemental"
+subtypes = ["Air", "Elemental Grue", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 2, DEX = 6, INT = -2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CAr p.155", reason = "Natural armor" } } }, source = { source = "CAr p.155", reason = "Natural armor" } },
+]
+summary = "Medium air evil extraplanar elemental (CR 2; fly 40 ft. perfect). Attack: slam (1d6+1). Suppresses [Air] and [Electricity] spells within 20 ft.; immune to electricity. Languages: Auran."
+page = 155
+
+[[races]]
+id = "Elemental Grue (Vardigg)"
+name = "Vardigg (Water Grue)"
+size = "M"
+speed_feet = 30
+creature_type = "Elemental"
+subtypes = ["Elemental Grue", "Evil", "Extraplanar", "Water"]
+ability_adjustments = { STR = 4, DEX = 2, CON = 4, INT = -4, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CAr p.155", reason = "Natural armor" } } }, source = { source = "CAr p.155", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "CAr p.155", reason = "Racial Swim bonus" } } }, source = { source = "CAr p.155", reason = "Racial Swim bonus" } },
+]
+summary = "Medium water evil extraplanar elemental (CR 2; swim 60 ft.). Attack: slam (1d6+3); 30-ft. line acid/water jet (2d6 acid, Reflex DC 13 half). Suppresses [Water] and [Cold] spells within 20 ft. Languages: Aquan."
+page = 155
+
+[[races]]
+id = "Elemental Monolith (Air)"
+name = "Air Monolith"
+size = "G"
+speed_feet = 0
+creature_type = "Elemental"
+subtypes = ["Air", "Extraplanar"]
+ability_adjustments = { STR = 22, DEX = 22, CON = 12, INT = 2, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 36
+racial_hit_die = 8
+damage_reduction = ["15/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CAr p.156", reason = "Natural armor" } } }, source = { source = "CAr p.156", reason = "Natural armor" } },
+]
+summary = "Gargantuan air extraplanar elemental (CR 17; fly 100 ft. perfect; Space/Reach 20 ft./20 ft.). Attacks: 2 slams (6d6+11). Air mastery, whirlwind (4d8, DC 39), DR 15/-, elemental traits."
+page = 156
+
+[[races]]
+id = "Elemental Monolith (Earth)"
+name = "Earth Monolith"
+size = "G"
+speed_feet = 30
+creature_type = "Elemental"
+subtypes = ["Earth", "Extraplanar"]
+ability_adjustments = { STR = 32, DEX = -4, CON = 14, INT = 2, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 36
+racial_hit_die = 8
+damage_reduction = ["15/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 21, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CAr p.157", reason = "Natural armor" } } }, source = { source = "CAr p.157", reason = "Natural armor" } },
+]
+summary = "Gargantuan earth extraplanar elemental (CR 17; Space/Reach 20 ft./20 ft.). Attacks: 2 slams (6d8+16). Earth mastery, earth glide, push, DR 15/-, elemental traits."
+page = 157
+
+[[races]]
+id = "Elemental Monolith (Fire)"
+name = "Fire Monolith"
+size = "G"
+speed_feet = 60
+creature_type = "Elemental"
+subtypes = ["Extraplanar", "Fire"]
+ability_adjustments = { STR = 22, DEX = 18, CON = 12, INT = 2, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 36
+racial_hit_die = 8
+damage_reduction = ["15/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CAr p.158", reason = "Natural armor" } } }, source = { source = "CAr p.158", reason = "Natural armor" } },
+]
+summary = "Gargantuan fire extraplanar elemental (CR 17; Space/Reach 20 ft./20 ft.). Attacks: 2 slams (6d6+11 plus 4d8 fire). Burn (DC 34), fire immunity, cold vulnerability, DR 15/-, elemental traits."
+page = 158
+
+[[races]]
+id = "Elemental Monolith (Water)"
+name = "Water Monolith"
+size = "G"
+speed_feet = 30
+creature_type = "Elemental"
+subtypes = ["Extraplanar", "Water"]
+ability_adjustments = { STR = 28, DEX = 12, CON = 14, INT = 2, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 36
+racial_hit_die = 8
+damage_reduction = ["15/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CAr p.158", reason = "Natural armor" } } }, source = { source = "CAr p.158", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "CAr p.158", reason = "Racial Swim bonus" } } }, source = { source = "CAr p.158", reason = "Racial Swim bonus" } },
+]
+summary = "Gargantuan water extraplanar elemental (CR 17; swim 120 ft.; Space/Reach 20 ft./20 ft.). Attacks: 2 slams (6d8+14). Water mastery, drench, vortex (4d8, DC 41), DR 15/-, elemental traits."
+page = 158
+
+# ==============================================================================
+# Complete Arcane Chapter 5 Monster Templates (3)
+# ==============================================================================
+
+[[templates]]
+id = "Effigy"
+name = "Effigy"
+kind = "inherited"
+playability = "non_playable"
+cr_adjustment = 1
+type_override = "Construct"
+hit_die_override = "10"
+ability_adjustments = { STR = 4, DEX = -2 }
+damage_reduction = [
+  { value = "1/adamantine", condition = { hit_dice = { max = 3 } } },
+  { value = "3/adamantine", condition = { hit_dice = { min = 4, max = 6 } } },
+  { value = "5/adamantine", condition = { hit_dice = { min = 7, max = 10 } } },
+  { value = "7/adamantine", condition = { hit_dice = { min = 11, max = 15 } } },
+  { value = "10/adamantine", condition = { hit_dice = { min = 16, max = 20 } } },
+  { value = "15/adamantine", condition = { hit_dice = { min = 21 } } },
+]
+type_tags = ["Template", "Inherited", "Construct"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CAr p.151", reason = "Effigy natural armor" } } }, source = { source = "CAr p.151", reason = "Effigy natural armor" } },
+]
+summary = "Clockwork construct replica of a corporeal aberration, animal, dragon, giant, humanoid, magical beast, monstrous humanoid, or vermin: Construct type (Con —, Int —, Wis 11, Cha 1), +2 natural armor, +4 Str, -2 Dex, scaling DR/adamantine."
+page = 151
+
+[[templates]]
+id = "Pseudonatural"
+name = "Pseudonatural"
+kind = "inherited"
+playability = "non_playable"
+type_override = "Outsider"
+subtypes = ["Extraplanar"]
+stat_minimums = { INT = 3 }
+damage_reduction = [
+  { value = "5/magic", condition = { hit_dice = { min = 4, max = 11 } } },
+  { value = "10/magic", condition = { hit_dice = { min = 12 } } },
+]
+spell_resistance = "min(25,HD+10)"
+type_tags = ["Template", "Inherited", "Outsider"]
+summary = "Far Realm template for corporeal creatures: becomes Outsider (Extraplanar), gains acid/electricity resistance 5–15 by HD, DR 5/magic (4–11 HD) or 10/magic (12+ HD), SR 10 + HD (max 25), true strike 1/day, and grotesque tentacled Alternate Form (-1 morale attack penalty to foes)."
+page = 160
+
+[[templates]]
+id = "Spellstitched"
+name = "Spellstitched"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+damage_reduction = [
+  { value = "5/magic or silver", condition = { hit_dice = { min = 4, max = 11 } } },
+  { value = "5/magic and silver", condition = { hit_dice = { min = 12 } } },
+]
+spell_resistance = "10+CHA"
+type_tags = ["Template", "Acquired", "Undead"]
+requirements = [
+  { race_type = { type_tag = "Undead" } },
+  { stat = { stat = "WIS", min = 10 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Profane", source = { source = "CAr p.161", reason = "Spellstitched profane save bonus" } } }, source = { source = "CAr p.161", reason = "Spellstitched profane save bonus" } },
+]
+summary = "Rune-carved corporeal Undead (Wis 10+): gains +2 profane bonus on all saves, +2 turn resistance, SR 10 + Cha mod, scaling DR/magic & silver, and Conjuration/Evocation/Necromancy SLAs keyed to Wisdom score."
+page = 161
+
+# ==============================================================================
+# Complete Arcane Blood Magus Homunculus Companion Progression (5)
+# ==============================================================================
+
+[[companion_mods]]
+id = "Homunculus_1"
+companion_type = "Homunculus"
+master_variable = "HomunculusLVL"
+master_level = 1
+hit_dice_bonus = 1
+page = 28
+
+[[companion_mods]]
+id = "Homunculus_2"
+companion_type = "Homunculus"
+master_variable = "HomunculusLVL"
+master_level = 2
+hit_dice_bonus = 1
+page = 28
+
+[[companion_mods]]
+id = "Homunculus_3"
+companion_type = "Homunculus"
+master_variable = "HomunculusLVL"
+master_level = 3
+hit_dice_bonus = 1
+page = 28
+
+[[companion_mods]]
+id = "Homunculus_4"
+companion_type = "Homunculus"
+master_variable = "HomunculusLVL"
+master_level = 4
+hit_dice_bonus = 1
+page = 28
+
+[[companion_mods]]
+id = "Homunculus_5"
+companion_type = "Homunculus"
+master_variable = "HomunculusLVL"
+master_level = 5
+hit_dice_bonus = 1
+page = 28

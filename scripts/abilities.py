@@ -2,6 +2,7 @@
 Authority: Talent Catalog 37ce821484b081d3ab92fb245a10f9a1. Definitions are inputs.
 """
 
+import contextlib
 from copy import deepcopy
 from dataclasses import asdict
 import hashlib
@@ -14,13 +15,13 @@ import secrets
 if __package__:
     from . import event_trace
     from . import fused_round as f, skill_check, transcribed, qualification, tactics, field_spells, combat_spells
-    from . import d35e_import
+    from . import d35e_import, opentemple_import, importers, noncombat
     from .sheets import integer
 else:
     import event_trace
     import fused_round as f
     import skill_check, transcribed, qualification, tactics, field_spells, combat_spells
-    import d35e_import
+    import d35e_import, opentemple_import, importers, noncombat
     from sheets import integer
 
 TIMES = {
@@ -57,7 +58,8 @@ def action_evidence(name):
 
 
 def availability_blocker(name, rule, unit, card):
-    spent = name in unit["spent"]
+    # A recharge-on-roll ability waiting for its roll counts as spent.
+    spent = name in unit["spent"] or name in unit.get("recharging", ())
     cooldown = unit["cool"].get(name, 0)
     costs = rule.get("cost", {})
     required = card.get("reactions", 1) if rule.get("lock_prepared") else None
@@ -273,6 +275,58 @@ def commit_ability(name, rule, unit):
         unit["cool"][name] = expiry
 
 
+# Recharge (rule key "recharge"), two shapes:
+#
+# {"roll": "1d6", "min": 5}: 5e "Recharge 5-6". The 5e SRD monster record
+# carries it as usage {"type": "recharge on roll", "dice": "1d6",
+# "min_value": 5} (vendor/5e-database/src/2014/en/5e-SRD-Monsters.json:794-798).
+# Using the ability empties it; at the start of each of the owner's turns
+# the dice are rolled for each empty one, and a roll of at least min
+# regains it. It starts the encounter charged.
+#
+# {"rounds": "1d4"}: the 3.5 breath weapon lock. PRC8 rolls the lock's die
+# when the breath is used (vendor/prc8/nwn/nwnprc/trunk/include/
+# prc_inc_breath.nss:233-243, nBaseRecharge defaults to d4) and lifts it
+# that many rounds later (spells/nw_s1_dragfire.nss:94-103, DelayCommand of
+# RoundsToSeconds(nRoundsUntilRecharge)): used on the owner's turn t, it is
+# usable again from turn t + rolled rounds. D35E's item record carries the
+# same formula ({"enabled": true, "formula": "1d4"} on the Dragon Turtle's
+# Breath Weapon item, vendor/d35e/packs/bestiary.db.gz line 554).
+def validate_recharge(spec):
+    r = spec["recharge"]
+    require(isinstance(r, dict) and set(r) in ({"roll", "min"}, {"rounds"}), "invalid recharge")
+    for k in ("roll", "rounds"):
+        if k in r:
+            require(isinstance(r[k], str) and DICE.fullmatch(r[k]), "invalid recharge dice")
+    if "min" in r:
+        integer(r["min"], 1)
+    require(not spec.get("cooldown"), "recharge and cooldown together")
+
+
+def recharge_after_use(i, name, rule, unit, events):
+    """Empty a recharge-on-roll ability, or roll a 3.5 lock, after its use."""
+    r = rule.get("recharge")
+    if not r:
+        return
+    if "rounds" in r:
+        n = roll(r["rounds"])
+        unit["cool"][name] = unit["turns"] + n
+        events.append(dict(actor=i, recharge=name, rounds=n))
+    else:
+        unit.setdefault("recharging", []).append(name)
+
+
+def recharge_rolls(i, rules, unit, events):
+    """Start of the owner's turn: one roll per empty recharge-on-roll ability."""
+    for name in list(unit.get("recharging", ())):
+        r = rules[name]["recharge"]
+        value = roll(r["roll"])
+        recharged = value >= r["min"]
+        events.append(dict(actor=i, recharge=name, roll=value, recharged=recharged))
+        if recharged:
+            unit["recharging"].remove(name)
+
+
 def power_exchange(amount, e):
     if not amount or e.get("ranged"):
         return 0, 0
@@ -303,9 +357,389 @@ MODS = {
     "ref",
     "will",
     "skip",
+    "dazed",
     "phase",
     "extra",
+    # Initiative modifiers (Improved Initiative): read once, when the
+    # encounter rolls initiative (initiative()); initial effects only.
+    "initiative",
+    "dr",
+    "concealment",
+    # d100 points (D100_TEST): Fate points to spend on re-rolls, and the
+    # Insanity and Corruption points a fight hands out.
+    "fate",
+    "insanity",
+    "corruption",
 }
+# DAZED: {op: "mod", stat: "dazed", value: 1} is the SRD dazed condition: its
+# holder takes no actions (its own turn, abilities, reactions and attacks of
+# opportunity are refused, as under "skip") but keeps its defenses: no All-Out
+# (active defense still rolls), no lost Dexterity bonus and evasion still
+# applies. OpenTemple's sp-Daze (vendor/opentemple/Core/Systems/D20/Conditions/
+# SpellEffects.cs:1046-1063) empties the turn (CommonConditionCallbacks.cs:
+# 992-1000 turnBasedStatusInitNoActions), answers QUE_AOOPossible false and
+# QUE_CannotCast true, and has no GetAC handler and no QUE_Helpless, where
+# Stunned (StatusEffects.cs:559-573) adds Helpless and AcBonusCapper; D35E's
+# Dazed journal (vendor/d35e/packs/conditions.db:35) reads "can take no
+# actions, but has no penalty to AC". "skip" stays the helpless-style
+# suppression (no active defense, no evasion).
+# DR_MOD: {op: "mod", stat: "dr", value: N} adds N (an integer, 0 or more) to
+# the damage reduction a strike's damage and physical energy meet, for the
+# modifier's duration. Several active "dr" modifiers and the card's own DR
+# add: OpenTemple keeps every DR entry apart (DamagePacket.AddPhysicalDR and
+# AddDR, vendor/opentemple/Core/Systems/D20/Damage.cs:142-171), each reduces
+# the damage by its amount (CalcDamageModFromDR, :345-360) and the reductions
+# sum (GetOverallDamageByType, :260-297), as GCS sums a sheet's dr_bonus
+# features into one DR per location (gcs_gurps). An optional
+# "dr_bypass" string records the source's bypass (adamantine, magic, ...)
+# verbatim. Which attacks bypass is an owner ruling not yet made: the engine
+# never reads the label and applies the DR to every physical strike.
+# CONCEALMENT_MOD: {op: "mod", stat: "concealment", value: N} gives its holder
+# an N% miss chance (1..100) against every strike, rolled per attack after the
+# hit like any concealment (Blur 20, Displacement 50). Several do not stack:
+# the highest applies (TemplePlus to_hit_processing.py:120-123 takes the
+# highest miss chance, and the higher of attacker's and defender's,
+# :170-173; OpenTemple D20CombatSystem.cs:1172-1177). The holder's attacker
+# ignores it with true sight in range or a seeing sense such as blindsight
+# (OpenTemple SpellEffectCallbacks2.cs:3776-3783, Blur and Displacement's
+# handler skipped for a true-seeing attacker, SpellEffects.cs:362 and 1607;
+# D20CombatSystem.cs:1107-1110 blindsight) and while faerie fire outlines
+# the holder (roster.Turn.concealment). A Blind-Fight reroll applies in
+# melee (D20CombatSystem.cs:1194-1207).
+# Skill and ability-check modifiers: {op: "mod", stat: S, value: N} where S is
+# "skill.<name>", "skill.*" (every skill), "check.<ability>" or "check.*" (every
+# ability check). The names and each skill's key ability are D35E's
+# (Rughalt/D35E@54b36da4: module/config.js:765-815 keys, lang/en.json:227-271
+# and 889-892 labels, template.json:608 Actor.templates.common.skills
+# abilities; Speak Languages has none). A name is the casefolded label with
+# spaces and parentheses as "_". Truespeak and Martial Lore are the PRC8 skills
+# with no D35E key (vendor/prc8/nwn/nwnprc/trunk/2das/skills.2da rows 29 and
+# 31, tlk/prc8_consortium.tlk.xml). A roll adds the named stat and the "*"
+# stat, the way D35E adds every subtarget's consolidated change into one
+# changeBonus (module/actor/entity.js:3058-3059, 3100); skill changes never
+# reach ability checks and check changes never reach skills (entity.js:5740).
+# A mod op may carry a bonus type ("bonus"): active modifiers to one stat
+# consolidate by type the way D35E's _parseChange does across every source
+# (module/actor/entity.js:338-346, called per subtarget at 1788-1810):
+# untyped, dodge and penalty values add; any other type keeps its highest
+# bonus and its lowest penalty (mod_total). A modifier without one is untyped,
+# so modifiers without bonus types sum as before. "<type>/<pool>" consolidates
+# apart from plain "<type>": D35E consolidates each change subtarget on its own
+# and adds the subtargets, so a converter names the subtarget as the pool when
+# several subtargets reach one engine stat (d35e_import.change_bonus). A
+# source replaces its own group.
+# The table itself is skill_check.D35E_SKILLS (a leaf module the converters
+# import without the engine).
+D35E_SKILLS = skill_check.D35E_SKILLS
+ABILITIES = skill_check.ABILITIES
+SKILL_NAMES = skill_check.SKILL_NAMES
+SKILL_ABILITY = skill_check.SKILL_ABILITY
+D35E_SKILL_KEYS = skill_check.D35E_SKILL_KEYS
+skill_name = skill_check.skill_name
+skill_of = skill_check.skill_of
+
+
+def modifier_stat(stat):
+    """Whether a mod op may name this stat."""
+    if stat in MODS or stat in SPELL_STATS:
+        return True
+    head, dot, tail = str(stat).partition(".")
+    if not dot:
+        return False
+    if head == "skill":
+        return tail == "*" or tail in SKILL_NAMES
+    if head == "check":
+        return tail == "*" or tail in ABILITIES
+    if head in SPELL_STATS:
+        return tail in SPELL_TAGS
+    if head == "char":
+        return tail in CHARACTERISTICS or tail in CHARACTERISTIC_BONUSES
+    if head in TEST_STATS:
+        return TEST_NAME.fullmatch(tail) is not None
+    return False
+
+
+# Spellcasting modifiers (migration/SPELLCASTING.md). A spell's effects carry
+# "spell": [tags] (its class of magic, school, subschool and descriptors); a
+# caster's "spell_dc" modifiers add to the save DC of any such effect and
+# "spell_penetration" modifiers to its caster level check against spell
+# resistance (Spell Penetration, SRD 3.5 feats). "spell_dc.<tag>" and
+# "spell_penetration.<tag>" apply only to effects that carry the tag (Spell
+# Focus names a school, Draconic Power an energy descriptor). Each roll adds
+# the plain stat and every matching tagged stat, as skill modifiers add the
+# named skill and "skill.*".
+SPELL_STATS = ("spell_dc", "spell_penetration")
+SPELL_TAGS = frozenset(
+    # class of magic
+    "arcane divine psionic "
+    # schools (SRD 3.5) and psionic disciplines (Expanded Psionics Handbook)
+    "abjuration conjuration divination enchantment evocation illusion necromancy transmutation "
+    "universal clairsentience metacreativity psychokinesis psychometabolism psychoportation "
+    "telepathy "
+    # subschools
+    "calling creation healing summoning teleportation scrying charm compulsion figment glamer "
+    "pattern phantasm shadow "
+    # descriptors
+    "acid air chaotic cold darkness death earth electricity evil fear fire force good "
+    "language_dependent lawful light mind_affecting sonic water".split()
+)
+
+
+# Bonus types that add (D35E _parseChange, entity.js:340 and 344).
+STACKING_BONUSES = ("untyped", "dodge", "penalty")
+BONUS = re.compile(r"[a-z][a-zA-Z_]*(?:/[A-Za-z][A-Za-z.]*)?")
+
+
+def mod_concealment(mods):
+    """The highest active "concealment" modifier (CONCEALMENT_MOD), else 0."""
+    return max((m["value"] for m in mods if m["stat"] == "concealment"), default=0)
+
+
+def mod_total(mods):
+    """The value of one stat's active modifiers (MODS, bonus types)."""
+    plain, typed = 0, {}
+    for m in mods:
+        kind = m.get("bonus", "untyped")
+        if kind.partition("/")[0] in STACKING_BONUSES:
+            plain += m["value"]
+        else:
+            pos, neg = typed.get(kind, (0, 0))
+            typed[kind] = (max(pos, m["value"]), min(neg, m["value"]))
+    return plain + sum(pos + neg for pos, neg in typed.values())
+# Ability-score modifiers (migration/D35E_IMPORT.md, "Ability scores"). A
+# ``<ability>`` record adds to the score; a ``<ability>_set`` record replaces
+# it (D35E change type "replace", module/actor/entity.js:2990-2992 at the
+# pinned commit: total = replace + the other changes to the total).
+ABILITY_SET = tuple(k + "_set" for k in ABILITIES)
+MODS.update(ABILITIES, ABILITY_SET)
+# D35E module/config.js:61-65 savingThrowMods.
+SAVE_ABILITY = {"fort": "con", "ref": "dex", "will": "wis"}
+MISSING_SCORE = "missing base score"
+
+
+def score_modifier(score):
+    """D35E entity.js:2999-3002: floor((total - 10) / 2), never below -5."""
+    return max(-5, (score - 10) // 2)
+
+
+def ability_rows(mods, k):
+    return [m for m in mods if m["stat"] in (k, k + "_set")]
+
+
+def base_score(card, k):
+    score = card.get("attributes", {}).get(k)
+    require(type(score) is int, MISSING_SCORE)
+    return score
+
+
+def effective_score(card, mods, k):
+    """The score under its active modifiers. Several replacements of one
+    score keep the highest, as D35E's _parseChange keeps the largest typed
+    change (entity.js:323-350); added changes consolidate by bonus type
+    (mod_total), so an untyped change adds and two enhancement bonuses keep
+    the higher."""
+    rows = ability_rows(mods, k)
+    base = base_score(card, k)
+    sets = [m["value"] for m in rows if m["stat"] == k + "_set"]
+    return (max(sets) if sets else base) + mod_total([m for m in rows if m["stat"] == k])
+
+
+def dex_stand_in(card):
+    """The Dexterity modifier a card without a Dexterity score already
+    carries: its initiative, the total its Dexterity feeds (SRD Initiative:
+    the Dexterity modifier). OpenTemple's entangle penalty is a -4 on the
+    creature's Dexterity as its stats derive it (SpellEffectCallbacks.cs:
+    2086-2094 EntangleAttributeMalus, AbilityScoreLevel). None when the card
+    has a score, or no integer initiative to read."""
+    if type(card.get("attributes", {}).get("dex")) is int:
+        return None
+    x = card.get("initiative")
+    return x if type(x) is int else None
+
+
+# Every combatant's way out of an entanglement: OpenTemple offers Break
+# Free (a standard action, D20ActionDef.cs:478-483) to any creature whose
+# condition answers QUE_Is_BreakFree_Possible (SpellEffects.cs:1012,
+# CommonConditionCallbacks.cs:37-47), which rolls the condition's own check
+# (EntangleBreakFree, SpellEffectCallbacks.cs:1424). Here the check is the
+# record's ``escape`` spec (Turn.escape); a turn adds this rule for a unit so
+# entangled whose sheet has no release rule of its own (with_break_free).
+BREAK_FREE = "Break Free"
+BREAK_FREE_RULE = dict(time="main", held=True, cost={}, effects=[dict(op="release")])
+
+
+def with_break_free(rules, unit):
+    """``rules`` with BREAK_FREE added when ``unit`` is entangled with a way
+    out (an escape spec, or a grapple by an effect), is not held by a
+    creature, and has neither a release rule nor a rule of that name."""
+    r = unit.get("entangled")
+    if (not r or "held_by" in unit or not ("grapple" in r or r.get("escape"))
+            or BREAK_FREE in rules
+            or any(e["op"] == "release" for x in rules.values() for e in x["effects"])):
+        return rules
+    return {**rules, BREAK_FREE: BREAK_FREE_RULE}
+
+
+def score_modifiers(card, mods, k):
+    """(base, current) modifier of ability k under its active modifiers. A
+    card without a Dexterity score stands in its initiative (dex_stand_in)
+    for the base Dexterity modifier; only Dexterity added in even amounts
+    moves it there, which changes the modifier by half that amount whatever
+    the unknown score. No score is supplied: anything else is refused."""
+    if k == "dex" and type(card.get("attributes", {}).get("dex")) is not int:
+        base = dex_stand_in(card)
+        rows = ability_rows(mods, k)
+        total = mod_total([m for m in rows if m["stat"] == k])
+        require(base is not None and all(m["stat"] == k for m in rows) and total % 2 == 0,
+                MISSING_SCORE)
+        return base, max(-5, base + total // 2)
+    return score_modifier(base_score(card, k)), score_modifier(effective_score(card, mods, k))
+
+
+def ability_delta(card, mods, k):
+    """D35E entity.js:3004 modDiffs: the change in the ability modifier that
+    the derived values (attack, damage, AC, saves, initiative, HP) take as a
+    delta of the card's fused totals. Zero, and no base score needed, while
+    no modifier to the score is active."""
+    if not ability_rows(mods, k):
+        return 0
+    base, now = score_modifiers(card, mods, k)
+    return now - base
+
+
+def con_hp(card, mods):
+    """D35E entity.js:776-779: Constitution adds con.mod x racial and class
+    HD to maximum HP. The card's HP already holds the base modifier."""
+    if not ability_rows(mods, "con"):
+        return 0
+    hd = card.get("hd")
+    require(type(hd) is int and hd >= 0, MISSING_SCORE)
+    return ability_delta(card, mods, "con") * hd
+
+
+def check_ability_mod(card, stat):
+    """An ability modifier needs the base score it changes (and HD for
+    Constitution) when it is applied, never a default of 10."""
+    k = stat.removesuffix("_set")
+    if k in ABILITIES:
+        base_score(card, k)
+        if k == "con":
+            hd = card.get("hd")
+            require(type(hd) is int and hd >= 0, MISSING_SCORE)
+    k = characteristic_of(stat)
+    if k:
+        base_characteristic(card, k)
+
+
+def sync_con_hp(card, unit, d):
+    """D35E entity.js:2008-2014: a change of maximum HP moves current HP by
+    the same amount, capped by the new maximum. ``con_hp`` records the
+    offset applied so far, so an expiry reverses it."""
+    want = con_hp(card, unit["mods"])
+    diff = want - unit.get("con_hp", 0)
+    if not diff:
+        return
+    d.max_hp += diff
+    d.hp = min(d.max_hp, d.hp + diff)
+    if want:
+        unit["con_hp"] = want
+    else:
+        unit.pop("con_hp", None)
+
+
+def dex_ac_term(card, modifier, denied):
+    """D35E entity.js:1991-2003: Dexterity adds to AC (capped by max_dex)
+    unless the defender loses it; a negative modifier always applies."""
+    if denied:
+        return min(0, modifier)
+    cap = card.get("max_dex")
+    return modifier if cap is None else min(cap, modifier)
+
+
+def dex_ac_delta(card, mods, denied):
+    if not ability_rows(mods, "dex"):
+        return 0
+    base, now = score_modifiers(card, mods, "dex")
+    return dex_ac_term(card, now, denied) - dex_ac_term(card, base, denied)
+
+
+def ability_damage(modifier, halves):
+    """D35E module/item/entity.js:2616-2619: floor(mod x damageMult); a
+    negative modifier is never multiplied."""
+    return modifier if modifier < 0 else modifier * halves // 2
+
+
+# WFRP 2e / 40K Roleplay characteristics (tests/test_wfrp_characteristics.py).
+# ``{op: mod, stat: "char.<k>", value: N}`` adds N to the d100 characteristic
+# k (a "characteristic" modifier in vendor/deathwatch-foundry, e.g.
+# src/packs-source/armor/histories/arm.json:14-17; a talent's "bonus"
+# target in vendor/wfrp2e-foundry/packs/talents.db:51, Very Strong +5 S);
+# "char.sb" / "char.tb" add to the Strength or Toughness Bonus itself. The
+# bonus is the characteristic's tens digit ("a creature with Strength 41
+# normally has a 4 Strength Bonus", vendor/deathwatch-foundry/src/
+# packs-source/enemies/chaos/apostate-paragon.json:134 and :157). The card
+# carries fused totals, as for ability scores: a WFRP profile's damage
+# already holds the base Strength Bonus and the card's DR the base Toughness
+# Bonus with its Armour Points (Wounds lost are "calculated after any
+# deductions for Toughness Bonus or Armour Points", Old World Bestiary p.112,
+# Treemen), so each moves by the change of its bonus. The other six change
+# only d100 tests (D100_TEST below). Perception ("per") is the 40K
+# Roleplay characteristic WFRP 2e folds into Intelligence (Dark Heresy core
+# p. 23: WS, BS, S, T, Ag, Int, Per, WP, Fel).
+CHARACTERISTICS = ("ws", "bs", "s", "t", "ag", "int", "per", "wp", "fel")
+CHARACTERISTIC_BONUSES = ("sb", "tb")
+MISSING_CHARACTERISTIC = "missing base characteristic"
+
+
+def characteristic_of(stat):
+    """The characteristic a "char.<k>" (or "char.sb"/"char.tb") stat changes."""
+    head, dot, tail = str(stat).partition(".")
+    if head != "char" or not dot:
+        return None
+    return {"sb": "s", "tb": "t"}.get(tail, tail if tail in CHARACTERISTICS else None)
+
+
+def base_characteristic(card, k):
+    value = card.get("characteristics", {}).get(k)
+    require(type(value) is int, MISSING_CHARACTERISTIC)
+    return value
+
+
+def characteristic_bonus_delta(card, mods, k):
+    """The change of the Strength (k="s") or Toughness (k="t") Bonus: the
+    tens digit of the characteristic under its modifiers plus the modifiers
+    to the bonus itself, less the base tens digit. Zero, and no base needed,
+    while neither is modified."""
+    value = [m for m in mods if m["stat"] == "char." + k]
+    bonus = [m for m in mods if m["stat"] == "char." + k + "b"]
+    if not value and not bonus:
+        return 0
+    base = base_characteristic(card, k)
+    # A characteristic and its bonus are never below 0 (a percentage and its
+    # tens digit); a change that would take either there is refused rather
+    # than given a negative bonus the fused DR or damage never held.
+    total = base + mod_total(value)
+    now = total // 10 + mod_total(bonus)
+    require(total >= 0 and now >= 0, "characteristic below 0")
+    return now - base // 10
+
+
+def sync_tb_dr(card, unit, d):
+    """A Toughness Bonus change moves the defender's DR, as a Constitution
+    change moves HP (sync_con_hp); ``tb_dr`` records the offset applied so
+    an expiry reverses it."""
+    want = characteristic_bonus_delta(card, unit["mods"], "t")
+    diff = want - unit.get("tb_dr", 0)
+    if not diff:
+        return
+    require(d.dr + diff >= 0, "damage reduction below 0")
+    d.dr += diff
+    if want:
+        unit["tb_dr"] = want
+    else:
+        unit.pop("tb_dr", None)
+
+
 DICE = re.compile(r"([1-9][0-9]?)d([1-9][0-9]{0,3})([+-][0-9]{1,5})?")
 BUILTINS = {
     # Initial effects represent explicitly active conditions at initiative.
@@ -439,6 +873,10 @@ KEYS = {
     "prepared",
     "free",
     "cooldown",
+    "recharge",
+    "seconds",
+    "ready_time",
+    "cast_concentration",
     "when",
     "requires",
     "source",
@@ -463,6 +901,7 @@ OPS = {
     "adapt",
     "energy",
     "native_check",
+    "quick_contest",
     "opposed",
     "heal",
     "mod",
@@ -480,10 +919,131 @@ OPS = {
     "relocate",
     "summon",
     "dismiss",
+    "area",
+    "dot",
+    "entangle",
+    "test",
+    "power_roll",
 }
-COMMON = {"reflect_tag", "condition", "contexts", "op", "target", "save", "dc", "half", "sr", "cl"}
+COMMON = {"reflect_tag", "condition", "contexts", "op", "target", "save", "dc", "half", "sr", "cl",
+          "only", "except", "by_type", "spell"}
+# Creature types: OpenTemple's MonsterCategory
+# (vendor/opentemple/Core/Systems/D20/MonsterCategory.cs:3-20), the enum its
+# spell scripts test with IsMonsterCategory (ScriptExtensions.cs:1048-1058).
+# "beast" and "shapechanger" are its 3.0 leftovers, kept so its data loads.
+CREATURE_TYPES = frozenset(
+    "aberration animal beast construct dragon elemental fey giant humanoid magical_beast "
+    "monstrous_humanoid ooze outsider plant shapechanger undead vermin".split()
+)
+# Subtypes are open (OpenTemple MonsterSubtype.cs:6-35 lists 28, the D35E
+# bestiary records more: swarm, native, psionic ...): lower-case snake names.
+SUBTYPE = re.compile(r"[a-z][a-z_]*")
+TYPE_FILTERS = ("only", "except", "by_type")
+# Alignments: OpenTemple's Alignment enum (vendor/opentemple/Core/Systems/D20/
+# Alignment.cs:14-22), lower-cased, and 5e's "unaligned". A card's
+# "alignment" is one of them. A card without one, or "unaligned", sets no
+# component flag: neutral on both axes, as true_neutral (the 3.5 alignment
+# spells define their neutral arm, HolySmite.cs:44-49; 5e "unaligned" is
+# neither good nor evil, lawful nor chaotic).
+ALIGNMENTS = ("lawful_good", "neutral_good", "chaotic_good", "lawful_neutral", "true_neutral",
+              "chaotic_neutral", "lawful_evil", "neutral_evil", "chaotic_evil", "unaligned")
+# What a filter's "alignments" may list: the four flags its spell scripts test
+# (AlignmentExtensions.cs:33-51 IsLawful, IsChaotic, IsGood, IsEvil). A neutral
+# target has none of a pair; a filter reaches it by its order (HolySmite.cs:44-49
+# tests good, then evil, and leaves neutral to the last arm).
+ALIGNMENT_COMPONENTS = ("lawful", "chaotic", "good", "evil")
+
+
+def validate_creature_type(record):
+    """A card's "type": {"type": <CREATURE_TYPES>, "subtypes": [names]}."""
+    require(
+        isinstance(record, dict)
+        and set(record) == {"type", "subtypes"}
+        and record["type"] in CREATURE_TYPES
+        and isinstance(record["subtypes"], list)
+        and all(isinstance(x, str) and SUBTYPE.fullmatch(x) for x in record["subtypes"])
+        and len(set(record["subtypes"])) == len(record["subtypes"]),
+        "invalid creature type",
+    )
+
+
+def validate_armour(card):
+    """A card's "armour": {"points": n | {head, arms, body, legs: n},
+    "table": "40k" | "wfrp" (with a map), "primitive": bool}. The card's
+    "dr" already counts the body's points (fused_round.location_armour);
+    a profile's pen and primitive act on them."""
+    a = card["armour"]
+    require(isinstance(a, dict) and "points" in a
+            and set(a) <= {"points", "table", "primitive"}, "invalid armour record")
+    points = a["points"]
+    if isinstance(points, dict):
+        require(set(points) == set(f.ARMOUR_LOCATIONS), "armour map names head, arms, body, legs")
+        for value in points.values():
+            integer(value, 0)
+        require(a.get("table") in f.HIT_LOCATION_TABLES, "location armour needs a hit location table")
+        reference = points["body"]
+    else:
+        integer(points, 0)
+        require("table" not in a, "uniform armour takes no hit location table")
+        reference = points
+    require(type(a.get("primitive", False)) is bool, "primitive must be boolean")
+    require(integer(card.get("dr", 0), 0) >= reference, "dr must count the body's Armour Points")
+
+
+def validate_alignment(value):
+    """A card's "alignment": one of ALIGNMENTS."""
+    require(isinstance(value, str) and value in ALIGNMENTS, "invalid alignment")
+
+
+def validate_type_match(m):
+    """{"types": [...], "subtypes": [...], "alignments": [...]}: not all empty."""
+    require(
+        isinstance(m, dict)
+        and set(m) <= {"types", "subtypes", "alignments"}
+        and all(isinstance(m.get(k, []), list) for k in ("types", "subtypes", "alignments"))
+        and (m.get("types") or m.get("subtypes") or m.get("alignments"))
+        and all(x in CREATURE_TYPES for x in m.get("types", []))
+        and all(isinstance(x, str) and SUBTYPE.fullmatch(x) for x in m.get("subtypes", []))
+        and all(x in ALIGNMENT_COMPONENTS for x in m.get("alignments", [])),
+        "invalid creature type match",
+    )
+
+
+def type_matches(record, m):
+    """spell_utils.checkCategoryType (TemplePlus scr/spell_utils.py:284) is an
+    any-of: the type is listed, or any of the creature's subtypes is."""
+    return record["type"] in m.get("types", ()) or any(
+        x in m.get("subtypes", ()) for x in record["subtypes"]
+    )
+
+
+def alignment_components(alignment):
+    """The flags an alignment sets (Alignment.cs:8-12): "lawful_evil" is
+    lawful and evil, "true_neutral" none."""
+    return [x for x in alignment.split("_") if x in ALIGNMENT_COMPONENTS]
+
+
+def match_parts(m):
+    """(tests the creature type, tests the alignment) of one match."""
+    return bool(m.get("types") or m.get("subtypes")), bool(m.get("alignments"))
+
+
+def target_matches(card, m):
+    """A match's parts all hold: the creature type test (any-of, above) and
+    the alignment test, any listed flag set (HolySmite.cs:44 alignment.IsGood();
+    OpenTemple ItemEffects.cs:1579 alignment & EVIL)."""
+    by_type, by_alignment = match_parts(m)
+    return (not by_type or type_matches(card["type"], m)) and (
+        not by_alignment
+        or any(x in m["alignments"] for x in alignment_components(card.get("alignment") or "")))
 EXTRA = {
-    "summon": {"duration"},
+    "summon": {"duration", "count", "concentration"},
+    "area": {"radius", "rounds", "center", "effects", "tags", "max_range", "pulse", "enter", "drift",
+             "seek"},
+    # Damage over time (Turn.afflict, Turn.dot_tick).
+    "dot": {"value", "kind", "rounds", "now", "saved_rounds", "ends", "group"},
+    # The entangled condition, or a grapple by an effect (Turn.entangle).
+    "entangle": {"rounds", "escape", "anchored", "grapple", "pulse", "partial", "group"},
     "dismiss": {"rule", "range"},
     "hold": {"bonus", "escape", "pulse", "recharge"},
     "trip": {"bonus", "follow"},
@@ -494,6 +1054,8 @@ EXTRA = {
     "adapt": {"group"},
     "energy": {
         "value",
+        "empower",
+        "maximize",
         "kind",
         "bypass",
         "radius",
@@ -503,14 +1065,20 @@ EXTRA = {
         "ignore_immunity",
         "packets",
         "cone",
+        "line",
+        "line_width",
         "max_range",
     },
     "native_check": {"skill", "modifier", "effects"},
+    "quick_contest": {"skill", "modifier", "resist", "resist_modifier", "effects"},
     "opposed": {"modifier", "opponent", "effects"},
-    "heal": {"value", "from_pool"},
-    "mod": {"stat", "value", "until", "turns", "stack", "group"},
+    "heal": {"value", "from_pool", "empower", "maximize"},
+    "mod": {"stat", "value", "until", "turns", "stack", "group", "bonus", "empower", "maximize",
+            "dr_bypass"},
     "restore": {"pool", "value"},
     "profile": {
+        "ability_terms",
+        "sb_damage",
         "contact",
         "flurry_slots",
         "power_category",
@@ -530,6 +1098,7 @@ EXTRA = {
         "max_range",
         "close_range",
         "riders",
+        "crit_riders",
         "ray_cl",
         "damage_kind",
         "nonlethal_packets",
@@ -550,10 +1119,16 @@ EXTRA = {
         "confirm",
         "once",
         "requires_limb",
+        "pen",
+        "primitive",
+        "drop_lowest",
     },
     "replace_ac": {"value"},
     "dodge_ac": {"value"},
     "check": {"modifier", "effects"},
+    "test": {"stat", "modifier", "kind", "dos", "effects", "fail", "degrees", "fail_degrees",
+             "opposed", "fail_on"},
+    "power_roll": {"dice", "bonus", "threshold", "step", "effects", "fail", "degrees"},
     "remove": {"group"},
     "relocate": {
         "destination",
@@ -570,11 +1145,506 @@ def require(ok, msg):
         raise ValueError(msg)
 
 
-def amount(x):
+def amount(x, negative=False):
+    """An integer or a dice expression; ``negative`` also accepts "-NdS+K"
+    (ability damage: a mod that lowers a score by a roll)."""
     if isinstance(x, int):
         return integer(x)
-    require(isinstance(x, str) and DICE.fullmatch(x), "invalid dice " + str(x))
+    text = x[1:] if negative and isinstance(x, str) and x.startswith("-") else x
+    require(isinstance(text, str) and DICE.fullmatch(text), "invalid dice " + str(x))
     return x
+
+
+def effect_value(e):
+    """The rolled value of an effect: an int as is, else its dice. "-NdS+K"
+    rolls NdS+K and negates the total. "empower" adds half the rolled dice
+    (not the flat bonus), rounded down: PRC8's PRCMaximizeOrEmpower
+    (vendor/prc8/nwn/nwnprc/trunk/include/prc_inc_spells.nss:1918-1933).
+    "maximize" with "empower" is the dice maximum plus half the normally
+    rolled dice (SRD 3.5 Empower Spell; a maximized spell alone compiles to
+    an integer, scripts/metamagic.py)."""
+    x = e.get("value", 0)
+    if isinstance(x, int):
+        return x
+    sign = -1 if x.startswith("-") else 1
+    total, rolls, flat, sides = f.roll_dice_expr(x.lstrip("-"))
+    if e.get("empower"):
+        dice = total - flat
+        top = len(rolls) * sides if e.get("maximize") else dice
+        total = top + dice // 2 + flat
+    return sign * total
+
+
+def validate_type_filters(e, pools, depth):
+    """only / except / by_type: the target's creature type decides whether,
+    and which, effect lands (see Turn.effect)."""
+    require(e["op"] not in ("guard", "summon", "dismiss", "disarm"),
+            "creature type filters need a targeted effect")
+    profile = e["op"] == "profile"
+    for key in ("only", "except"):
+        if key in e:
+            validate_type_match(e[key])
+    if "by_type" in e:
+        require("cone" not in e and "line" not in e,
+                "by_type cannot ride a cone or line: one roll covers every target")
+        branches = e["by_type"]
+        require(isinstance(branches, list) and branches, "by_type needs a list of branches")
+        for branch in branches:
+            require(isinstance(branch, dict) and isinstance(branch.get("effect"), dict),
+                    "by_type branch needs an effect")
+            validate_type_match({k: v for k, v in branch.items() if k != "effect"})
+            alt = branch["effect"]
+            require(
+                isinstance(alt.get("op"), str)
+                and (alt["op"] == "profile") == profile
+                and alt["op"] not in ("guard", "summon", "dismiss", "disarm", "dream_call")
+                and not set(alt) & {"radius", "cone", "line", "reflect_tag", *TYPE_FILTERS}
+                and alt.get("target", "self") == e.get("target", "self"),
+                "by_type replaces the effect on the same target",
+            )
+            validate_effect(alt, pools, depth + 1)
+
+
+# Effects a persistent area applies to each creature in it each round
+# (roster.Turn.area): damage, modifiers and entanglement on that creature.
+AREA_EFFECTS = ("energy", "mod", "entangle")
+
+
+def validate_area(e, pools, depth):
+    """A persistent area of effect: a sphere of ``radius`` feet, fixed where
+    it is cast (on the caster, or on its target with center "other"), that
+    lasts ``rounds`` rounds and applies ``effects`` to each enemy inside it
+    when cast and again at each of its caster's turn starts (SRD Acid Fog:
+    "each round on your turn, starting when you cast the spell"; the
+    heartbeat of NWN areas, vendor/prc8 .../spells/nw_s0_acidfogc.nss).
+    With ``pulse: "occupant"`` it acts instead on each enemy that starts
+    its own turn inside it while it lasts, never on the cast (the 5e
+    "starts its turn in the area"). Saves, spell resistance and type
+    filters ride each inner effect.
+
+    ``enter`` also applies the effects to an enemy whose own movement
+    carries it into the area from outside: "each" on every entry (the
+    OnEnter script of NWN areas, vendor/prc8 .../spells/nw_s0_inccloudA.nss,
+    whose OpenTemple twin is the OnEnterAoE event,
+    Core/Systems/D20/Conditions/SpellEffectCallbacks2.cs:3399), "turn" on
+    its first entry of a turn (5e: "enters the area for the first time on a
+    turn").
+
+    An area can move at each of its caster's later turn starts, before it
+    acts: ``drift`` feet farther, along the ground, from where its caster
+    stood when it was cast (SRD Cloudkill: each round its point of origin
+    moves 10 ft. farther from where it was cast, along the ground), or,
+    with ``seek``, up to that many feet along the ground toward the nearest
+    living creature when none is inside (Spell Compendium Fire Spiders, left
+    undirected).
+
+    With no ``effects`` the area is a cloud: a zone of its ``tags`` (at
+    least one) with no owner, no pulse and nothing applied, read by sight
+    and movement (terrain.OBSCURING, terrain.SOLID_FOG): Fog Cloud and
+    Obscuring Mist ["obscuring"], Solid Fog ["obscuring", "solid_fog"],
+    Darkness ["dark", "shadowy"] (field_spells)."""
+    integer(e["radius"], 1)
+    integer(e["rounds"], 1)
+    require(e.get("target") == "other" and e.get("center", "self") in ("self", "other"),
+            "area origin")
+    require(not set(e) & (COMMON - {"op", "target"}),
+            "put saves, spell resistance and filters on the area's effects")
+    if "max_range" in e:
+        integer(e["max_range"], 1)
+    require(e.get("pulse", "owner") in ("owner", "occupant"), "invalid area pulse")
+    require(e.get("enter", "turn") in ("each", "turn"), "invalid area entry")
+    for key in ("drift", "seek"):
+        if key in e:
+            integer(e[key], 1)
+    require(not ("drift" in e and "seek" in e), "an area drifts or seeks, not both")
+    require("drift" not in e or e.get("center") == "other",
+            "a drifting area moves away from its caster")
+    tags = e.get("tags", [])
+    require(isinstance(tags, list) and all(isinstance(t, str) and t for t in tags),
+            "invalid area tags")
+    inner = e["effects"]
+    require(isinstance(inner, list)
+            and (inner or (tags and not set(e) & {"pulse", "enter", "drift", "seek"})),
+            "an area needs effects")
+    for sub in inner:
+        require(
+            isinstance(sub, dict) and sub.get("op") in AREA_EFFECTS
+            and sub.get("target") == "other"
+            and not set(sub) & {"radius", "cone", "line", "packets", "max_range", "reflect_tag"},
+            "an area applies damage or modifiers to each creature in it",
+        )
+        validate_effect(sub, pools, depth + 1)
+
+
+DOT_SAVES = ("fort", "ref", "will")
+
+
+def validate_dot(e):
+    """Damage over time: ``value`` of ``kind`` dealt at the start of each of
+    the target's turns for ``rounds`` turns (PRC8 nw_s0_acidarrow.nss:96-148,
+    OpenTemple D20ActionSystem.cs:3505-3510 with SpellEffectCallbacks.cs:4681).
+    ``now`` deals one packet on application (OpenTemple SpellEffects.cs:3249,
+    AcidDamage at ConditionAdd). ``saved_rounds`` is the duration a successful
+    application save leaves (the save is partial, not negating). ``ends``
+    {"save", "dc"} is a save each tick, before the damage, that ends the effect
+    on a success (pcgen-rsrd psionics/rsrd_spells.lst:378); without ``rounds``
+    only that save ends it."""
+    amount(e["value"])
+    require(isinstance(e.get("kind"), str) and e["kind"], "damage over time requires a type")
+    require(e.get("target") == "other", "damage over time requires an opponent")
+    require(not e.get("half"), "damage over time cannot be halved")
+    require("rounds" in e or "ends" in e, "damage over time requires rounds or an ending save")
+    if "rounds" in e:
+        integer(e["rounds"], 0)
+    require(type(e.get("now", False)) is bool, "now must be boolean")
+    if "saved_rounds" in e:
+        require("save" in e and "rounds" in e, "saved_rounds requires a save and rounds")
+        integer(e["saved_rounds"], 0, e["rounds"])
+    if "ends" in e:
+        ends = e["ends"]
+        require(isinstance(ends, dict) and set(ends) == {"save", "dc"}
+                and ends["save"] in DOT_SAVES, "invalid ending save")
+        integer(ends["dc"])
+    require(isinstance(e.get("group", "dot"), str) and e.get("group", "dot"), "invalid group")
+
+
+# The entangled condition and grapples by effects (Turn.entangle). An
+# entanglement is escaped by a check against a DC (ESCAPES); a grapple by an
+# effect by an opposed grapple check.
+ESCAPES = ("str", "escape_artist", "grapple")
+
+
+def validate_escape(x):
+    require(isinstance(x, dict) and x and set(x) <= set(ESCAPES), "invalid escape checks")
+    for dc in x.values():
+        integer(dc, 1)
+
+
+def validate_entangle(e, pools, depth):
+    """The entangled condition on the target: -2 on attack rolls and -4
+    Dexterity while it lasts (OpenTemple sp-Entangle On and sp-Web On,
+    vendor/opentemple/Core/Systems/D20/Conditions/SpellEffects.cs:1970-1994
+    and 4798-4822: ToHitBonus2 sub_100C6200 with 2, SpellEffectCallbacks2.cs:
+    3758-3762; EntangleAttributeMalus, SpellEffectCallbacks.cs:2086-2095), and
+    half speed (SRD Entangled), or no movement at all when ``anchored``
+    (entangleMoveRestrict caps the move speed at 0, SpellEffectCallbacks2.cs:
+    5193-5202; WebOnSpeedNull SpellEffectCallbacks.cs:3902). ``escape`` names
+    the checks that end it and their DCs (a Strength check: EntangleBreakFree
+    SpellEffectCallbacks.cs:1424-1446 and TurnBasedStatus_web_Callback
+    :868-890 roll d20 + Strength modifier against the DC); ``partial`` is
+    what a successful save leaves instead of nothing (anchored, escape).
+    With ``grapple`` the effect grapples instead: an opposed grapple check on
+    application and, with ``pulse``, a grapple check each round that applies
+    the pulse when it succeeds (PRC8 Evard's Black Tentacles heartbeat,
+    vendor/prc8/nwn/nwnprc/trunk/spells/nw_s0_evardsc.nss:56-72); the
+    target cannot move and escapes by an opposed grapple check. ``rounds``
+    counts the source's turn starts; without it an entanglement lasts until
+    escaped, or while the persistent area that laid it lasts."""
+    require(e.get("target") == "other", "entanglement requires an opponent")
+    require(not e.get("half"), "entanglement cannot be halved")
+    if "rounds" in e:
+        integer(e["rounds"], 1)
+    require(isinstance(e.get("group", "entangle"), str) and e.get("group", "entangle"),
+            "invalid group")
+    if "grapple" in e:
+        integer(e["grapple"])
+        require(not set(e) & {"escape", "anchored", "partial"},
+                "a grapple by an effect is escaped by an opposed grapple check")
+        if "pulse" in e:
+            require(isinstance(e["pulse"], dict), "invalid grapple pulse")
+            validate_effect(e["pulse"], pools, depth + 1)
+        return
+    require("pulse" not in e, "a pulse needs a grapple")
+    require(type(e.get("anchored", False)) is bool, "anchored must be boolean")
+    if "escape" in e:
+        validate_escape(e["escape"])
+    if "partial" in e:
+        partial = e["partial"]
+        require("save" in e and isinstance(partial, dict) and partial
+                and set(partial) <= {"anchored", "escape"}, "invalid partial entanglement")
+        require(type(partial.get("anchored", False)) is bool, "anchored must be boolean")
+        if "escape" in partial:
+            validate_escape(partial["escape"])
+
+
+def grappled(u):
+    """Held by a creature or grappled by an effect (Turn.entangle)."""
+    return "held_by" in u or "grapple" in (u.get("entangled") or {})
+
+
+def immobile(u):
+    """Held in a grapple, or anchored or grappled by an effect (Turn.entangle)."""
+    r = u.get("entangled") or {}
+    return "held_by" in u or bool(r.get("anchored") or "grapple" in r)
+
+
+# GURPS resisted spells (quick_contest): the caster's spell skill against the
+# subject's resisting attribute, read from the card's native_attributes. Will
+# is its own score when the card has one, else IQ (GCS Basic Set attribute
+# "will" has base "$iq": vendor/gcs-library/Library/Basic Set/Characters/
+# C31R07.gcs:252-256; GCS spell rows name the resisting attribute in "resist",
+# vendor/gcs-library/Library/Magic/Magic Spells.spl:484).
+RESIST = ("st", "dx", "iq", "ht", "will")
+QUICK_CONTEST_KEYS = {"op", "target", "skill", "modifier", "resist", "resist_modifier", "effects"}
+
+
+def validate_quick_contest(e):
+    require(set(e) <= QUICK_CONTEST_KEYS and e.get("target") == "other",
+            "a quick contest names only its subject, skill, resistance and effects")
+    integer(e["skill"])
+    integer(e.get("resist_modifier", 0))
+    require(e["resist"] in RESIST, "invalid resisting attribute")
+
+
+def gurps_success(total, target):
+    """A 3d6 success roll (GURPS Basic Set 3e revised): a roll of 17 or 18
+    always fails (p. 45); 3 or 4 is always a critical success, 5 at effective
+    skill 15+, 6 at 16+ (p. 86)."""
+    success = total <= 4 or (total <= 16 and total <= target)
+    critical = total <= 4 or (total == 5 and target >= 15) or (total == 6 and target >= 16)
+    return success, critical
+
+
+# D100_TEST: a WFRP 2e / 40K Roleplay percentile test. ``{op: "test",
+# target: "self"|"other", stat: <characteristic>, modifier: N, kind: name,
+# dos: "tens"|"plus_one", effects: [...], fail: [...], degrees: [{min, effects}],
+# fail_degrees: [{min, effects}], opposed: {stat, modifier, kind}}``.
+# The tester is the effect's target: the actor ("self") or its opponent
+# ("other"). It rolls d100 against its characteristic under its "char.<k>"
+# modifiers, plus the test's modifier and its "test.all", "test.<k>" and
+# "test.<kind>" modifiers; a roll equal to or under the total succeeds (Dark
+# Heresy core p. 13; Black Crusade core p. 36). Nothing here reads a d20 skill
+# or converts between the two dice: a card without the characteristic is
+# refused. Degrees of Success and Failure: "tens" is Dark Heresy, Rogue Trader
+# and Deathwatch, one per full 10 points (Deathwatch core p. 18, "for each full
+# 10 points ... one Degree of Success"); "plus_one" is Only War and Black
+# Crusade, one for the success or failure itself and one more per further 10
+# points (Only War core p. 23). A failed test is re-rolled once (a test is
+# never re-rolled twice): free when the tester holds a "test_reroll.<k>" or
+# "test_reroll.<kind>" modifier (a talent's re-roll), else by spending a Fate
+# point (the card's "fate" plus "fate" modifiers, less those spent). A
+# "test_pass.<kind>" (or ".<k>") modifier passes the test unrolled with no
+# Degrees (immunity: Fearless). An opposed test (Black Crusade core p. 37,
+# Opposed Tests) has the other party roll its own characteristic: the tester
+# wins when it succeeds and the other fails, or both succeed and it has more
+# Degrees of Success; equal Degrees go to the higher Characteristic Bonus,
+# then the lower roll; both failing is a stalemate, which the tester does not
+# win. ``fail_on``: a roll of that or more always fails, whatever the target
+# (Deathwatch core p. 186: "A Focus Power roll of 91-00 always fails").
+# Success applies ``effects`` and then the one ``degrees`` tier with the
+# highest ``min`` the Degrees reach; failure applies ``fail`` and the one
+# ``fail_degrees`` tier. Tiers are alternatives, not cumulative, so a rule
+# whose effect grows with Degrees lists each step whole (a tier of min 0 is
+# the whole outcome at no Degrees, beside an empty ``effects``).
+TEST_STATS = ("test", "test_reroll", "test_pass")
+TEST_NAME = re.compile(r"[a-z][a-z_]*")
+DOS_STYLES = ("tens", "plus_one")
+TEST_KEYS = {"op", "target", "stat", "modifier", "kind", "dos", "effects", "fail", "degrees",
+             "fail_degrees", "opposed", "fail_on"}
+
+
+def validate_tiers(tiers, pools, depth):
+    require(isinstance(tiers, list) and tiers, "degree tiers are a non-empty list")
+    last = -1
+    for tier in tiers:
+        require(isinstance(tier, dict) and set(tier) == {"min", "effects"}, "a tier is min and effects")
+        integer(tier["min"], last + 1, 100)
+        last = tier["min"]
+        require(isinstance(tier["effects"], list) and tier["effects"], "a tier has effects")
+        for sub in tier["effects"]:
+            validate_effect(sub, pools, depth + 1)
+
+
+def validate_test(e, pools, depth):
+    require(set(e) <= TEST_KEYS, "a test names its tester, characteristic, modifier and effects")
+    require(e["stat"] in CHARACTERISTICS, "a test rolls against a characteristic")
+    integer(e.get("modifier", 0), -200, 200)
+    if "kind" in e:
+        require(isinstance(e["kind"], str) and TEST_NAME.fullmatch(e["kind"]) is not None
+                and e["kind"] not in CHARACTERISTICS and e["kind"] != "all", "invalid test kind")
+    require(e.get("dos", "tens") in DOS_STYLES, "invalid Degrees of Success style")
+    integer(e.get("fail_on", 100), 2, 100)
+    require(any(k in e for k in ("effects", "fail", "degrees", "fail_degrees")), "a test has an outcome")
+    for key in ("effects", "fail"):
+        require(isinstance(e.get(key, []), list), key + " is a list")
+        for sub in e.get(key, []):
+            validate_effect(sub, pools, depth + 1)
+    for key in ("degrees", "fail_degrees"):
+        if key in e:
+            validate_tiers(e[key], pools, depth)
+    if "opposed" in e:
+        o = e["opposed"]
+        require(isinstance(o, dict) and set(o) <= {"stat", "modifier", "kind"} and o.get("stat") in CHARACTERISTICS
+                and e.get("target", "self") == "self",
+                "an opposed test is the actor's, against the other party's characteristic")
+        integer(o.get("modifier", 0), -200, 200)
+        if "kind" in o:
+            require(isinstance(o["kind"], str) and TEST_NAME.fullmatch(o["kind"]) is not None
+                    and o["kind"] not in CHARACTERISTICS and o["kind"] != "all", "invalid test kind")
+
+
+# POWER_ROLL: the Dark Heresy (1st edition) Power Roll (core p. 158-159):
+# the psyker rolls Psy Rating d10 (the rule's "dice") and adds Willpower Bonus
+# ("bonus"); a total equal to or over the power's Threshold manifests it.
+# Overbleed ("degrees" with "step"): for every full ``step`` points the total
+# exceeds the Threshold the power grows; the tier with the highest ``min``
+# reached applies, as for a test's Degrees. Native dice only: no d20 check.
+def validate_power_roll(e, pools, depth):
+    require(set(e) <= {"op", "target", "dice", "bonus", "threshold", "step", "effects", "fail", "degrees"}
+            and e.get("target", "self") == "self", "a Power Roll is the psyker's own")
+    m = DICE.fullmatch(str(e["dice"]))
+    require(m is not None and not m[3], "a Power Roll is plain dice")
+    integer(e.get("bonus", 0), 0, 100)
+    integer(e["threshold"], 1, 1000)
+    require(any(k in e for k in ("effects", "degrees")), "a Power Roll has an outcome")
+    for key in ("effects", "fail"):
+        require(isinstance(e.get(key, []), list), key + " is a list")
+        for sub in e.get(key, []):
+            validate_effect(sub, pools, depth + 1)
+    require(("degrees" in e) == ("step" in e), "Overbleed tiers need their step")
+    if "degrees" in e:
+        integer(e["step"], 1, 100)
+        validate_tiers(e["degrees"], pools, depth)
+
+
+def degrees_of(style, target, roll, fail_on=101):
+    """(success, degrees) of a d100 roll against a target number (D100_TEST)."""
+    success = roll <= target and roll < fail_on
+    # An automatic failure under the target (fail_on) has no margin.
+    margin = (target - roll) if success else max(0, roll - target)
+    degrees = margin // 10
+    if style == "plus_one":
+        degrees += 1
+    return success, degrees
+
+
+def tier(tiers, degrees):
+    """The tier with the highest min the degrees reach, else None."""
+    chosen = None
+    for t in tiers or ():
+        if degrees >= t["min"]:
+            chosen = t
+    return chosen
+
+
+# Multi-second casting (rule key "seconds": N >= 2): a GURPS spell that takes
+# N seconds to cast is N consecutive Concentrate maneuvers, the skill roll at
+# the end of the last (GURPS Basic Set 4e p. B236 "Time Required"; 3e revised
+# p. 148). One engine turn of a GURPS fighter is one second, as a one-second
+# spell is one main action (gcs_gurps.compile_spell). The first main action
+# starts the casting (unit record "casting"), each later own turn's main
+# action continues it, and the Nth fires the rule: its costs, fatigue and
+# effects are paid only then. Declaring another main action aborts at no
+# cost; a passed or lost turn breaks the concentration. Injury, or a rolled
+# active defense, while concentrating calls for a Will-3 roll on the next
+# second (Concentrate, B366): a failure loses the spell, which must start
+# over. Will is the card's native_attributes "will", else IQ. With
+# "ready_time": true the seconds are Ready maneuvers, not Concentrate (a GURPS
+# 4e attack with Takes Extra Time, p. B117): no Will-3 roll is owed.
+#
+# A D&D 3.5 spell with a casting time of N rounds (SRD 3.5 "Casting Time":
+# 1 minute is 10 rounds) is the same record with "seconds": N, one engine
+# turn of a D&D fighter being one round, and "cast_concentration":
+# {"bonus": B, "spell_level": L}. The distraction is then the SRD 3.5
+# Concentration check for injury while casting ("Concentration", Damage
+# During the Action): d20 + B + the caster's Concentration modifiers against
+# DC 10 + the damage taken since the last turn + L. A rolled active defense
+# is not a distraction. A failure loses the spell: its costs are paid ("you
+# lose the spell"), as roster.Turn.concentration_check pays them. As the
+# engine's full-round casting does, the effect lands on the main action of
+# the last round of casting.
+CONCENTRATION_PENALTY = 3
+
+
+def validate_seconds(spec):
+    integer(spec["seconds"], 2, 3600)
+    require(spec["time"] == "main" and not spec.get("full_round"),
+            "multi-second casting is a main action")
+    require(type(spec.get("ready_time", False)) is bool, "ready_time is a flag")
+    if "cast_concentration" in spec:
+        c = spec["cast_concentration"]
+        require(isinstance(c, dict) and set(c) == {"bonus", "spell_level"},
+                "cast_concentration names bonus and spell_level")
+        integer(c["bonus"])
+        integer(c["spell_level"], 0, 10)
+        require(not spec.get("ready_time"), "a D&D casting is not a Ready maneuver")
+
+
+# BLOCKING SPELL: a GURPS Blocking spell (Basic Set 3e revised p. 149; 4e
+# p. B241) is cast as a defense against one attack about to land: a "before"
+# rule whose only effect is a native_check (the spell roll against skill)
+# holding exactly {"op": "cancel"}. On a success the attack misses, as any
+# cancel does (the window's "cancel"); on a failure it lands. The rule pays
+# its fatigue either way and spends the defender's reaction, so one blocking
+# spell answers one attack per turn (Basic Set 3e revised p. 149, "only one
+# Blocking spell per turn"). This is the one place a window-only effect may be
+# nested: inside the spell roll that gates it.
+def blocking_cancel(parent, sub):
+    return parent.get("op") == "native_check" and sub == {"op": "cancel"}
+
+
+def blocking_rule(effects):
+    """A before rule's effects are one spell roll gating a cancel."""
+    return (len(effects) == 1 and effects[0].get("op") == "native_check"
+            and bool(effects[0].get("effects"))
+            and all(blocking_cancel(effects[0], s) for s in effects[0]["effects"]))
+
+
+# BLOCKING SPELL: a GURPS Blocking spell (Basic Set 3e revised p. 149; 4e
+# p. B241) is cast as a defense against one attack about to land: a "before"
+# rule whose only effect is a native_check (the spell roll against skill)
+# holding exactly {"op": "cancel"}. On a success the attack misses, as any
+# cancel does (the window's "cancel"); on a failure it lands. The rule pays
+# its fatigue either way and spends the defender's reaction, so one blocking
+# spell answers one attack per turn (Basic Set 3e revised p. 149, "only one
+# Blocking spell per turn"). This is the one place a window-only effect may be
+# nested: inside the spell roll that gates it.
+def blocking_cancel(parent, sub):
+    return parent.get("op") == "native_check" and sub == {"op": "cancel"}
+
+
+def blocking_rule(effects):
+    """A before rule's effects are one spell roll gating a cancel."""
+    return (len(effects) == 1 and effects[0].get("op") == "native_check"
+            and bool(effects[0].get("effects"))
+            and all(blocking_cancel(effects[0], s) for s in effects[0]["effects"]))
+
+
+# CRIT_RIDERS: a profile's "crit_riders" are typed damage packets that land
+# only on a confirmed critical hit, after the profile's other riders: the
+# 3.5 burst properties (DMG v3.5 p. 225, Flaming Burst: "+1d10 points of
+# bonus fire damage on a successful critical hit. If the weapon's critical
+# multiplier is x3, add an extra 2d10 points of fire damage instead, and if
+# the multiplier is x4, add an extra 3d10"; Thundering, Icy and Shocking
+# Burst the same). ``{kind, value}`` rolls value as written; with
+# ``per_multiplier`` the value is plain dice "NdS" rolled (multiplier - 1)
+# times N dice, the profile's own critical multiplier (2 when unset). A
+# creature immune to critical hits never takes them (no confirmed critical).
+# Each packet carries "critical": true in the strike's "riders".
+def validate_crit_riders(e):
+    riders = e.get("crit_riders", [])
+    require(isinstance(riders, list), "crit_riders is a list")
+    for rider in riders:
+        require(isinstance(rider, dict) and set(rider) in ({"kind", "value"}, {"kind", "value", "per_multiplier"})
+                and isinstance(rider["kind"], str) and rider["kind"], "invalid critical rider")
+        amount(rider["value"])
+        if "per_multiplier" in rider:
+            m = DICE.fullmatch(str(rider["value"]))
+            require(rider["per_multiplier"] is True and m is not None and not m[3]
+                    and e.get("multiplier", 2) >= 2,
+                    "a per-multiplier critical rider is plain dice on a multiplier of 2 or more")
+
+
+def crit_rider_parts(e):
+    """The packets a confirmed critical adds (CRIT_RIDERS), in order."""
+    parts = []
+    for rider in e.get("crit_riders", []):
+        value = rider["value"]
+        if rider.get("per_multiplier"):
+            n, sides = value.split("d")
+            value = f"{int(n) * (e.get('multiplier', 2) - 1)}d{sides}"
+        parts.append(dict(kind=rider["kind"], value=value, critical=True))
+    return parts
 
 
 def validate_effect(e, pools, depth=0):
@@ -605,11 +1675,36 @@ def validate_effect(e, pools, depth=0):
         integer(e["dc"])
     if op == "summon":
         integer(e["duration"], 1)
+        # SUMMON_COUNT: how many declared creatures one casting brings, an
+        # int or dice (D35E summoning-roll-tables formulas "1d3", "1d4+1").
+        if "count" in e:
+            require(type(e["count"]) is not int or e["count"] >= 1, "invalid summon count")
+            amount(e["count"])
+            if isinstance(e["count"], str):
+                # The lowest roll must bring a creature: "1d4-5" could roll
+                # nothing (or less), which no summoning table offers.
+                n, _, k = DICE.fullmatch(e["count"]).groups()
+                require(int(n) + int(k or 0) >= 1, "invalid summon count")
+        # SUMMON_CONCENTRATION: rounds the creatures stay once the caster
+        # stops concentrating (Turn.release_concentration).
+        if "concentration" in e:
+            integer(e["concentration"], 0)
+    if TYPE_FILTERS[0] in e or TYPE_FILTERS[1] in e or TYPE_FILTERS[2] in e:
+        validate_type_filters(e, pools, depth)
     if op == "dismiss":
         require(isinstance(e.get("rule"), str) and e["rule"], "dismissal names its summoning rule")
         integer(e["range"], 0)
     if e.get("sr"):
         integer(e["cl"])
+    if "spell" in e:
+        require(isinstance(e["spell"], list) and len(set(e["spell"])) == len(e["spell"])
+                and all(t in SPELL_TAGS for t in e["spell"]), "invalid spell tags")
+    if "empower" in e:
+        require(e["empower"] is True and isinstance(e.get("value"), str),
+                "empower requires a dice value")
+    if "maximize" in e:
+        require(e["maximize"] is True and e.get("empower") is True,
+                "a maximized value without empower is an integer")
     if e.get("half"):
         require(
             "save" in e and op in ("heal", "mod", "restore", "energy"),
@@ -659,7 +1754,11 @@ def validate_effect(e, pools, depth=0):
     if op == "restore":
         require(e.get("target", "self") == "self", "restore only supports own pools")
     if op in ("heal", "mod", "restore", "replace_ac", "dodge_ac", "energy"):
-        amount(e["value"])
+        amount(e["value"], negative=op == "mod")
+        # halve() floors: -7 would halve to -4, where 3.5 halves ability damage
+        # to 3. Not needed by any converted row, so refused rather than guessed.
+        require(not (e.get("half") and isinstance(e["value"], str) and e["value"].startswith("-")),
+                "half of a negative dice value (ability damage) is not supported")
     if op == "dodge_ac":
         integer(e["value"], 1)
     if op == "heal" and "from_pool" in e:
@@ -672,9 +1771,26 @@ def validate_effect(e, pools, depth=0):
             integer(e["cone"], 1)
             require(e.get("target") == "other" and "radius" not in e and "max_range" not in e,
                     "cone requires an aim target and an independent length")
+        # LINE_AREA: {op: "energy", target: "other", line: N} is the SRD 3.5
+        # line shape ("A line-shaped spell shoots away from you in a line in
+        # the direction you designate", SRD Aiming a Spell; a line breath
+        # weapon is 5 feet high and 5 feet wide, SRD Dragon, Breath Weapon):
+        # N feet from the user toward its opponent, 5 feet wide unless
+        # "line_width" says otherwise (a 5e ancient dragon's "90-foot line
+        # that is 10 feet wide", SRD 5.1 Ancient Black Dragon). As a cone,
+        # it hits every present creature in it but the user (allies too),
+        # with one damage roll for them all (roster.Turn.line_effect,
+        # terrain.within_line).
+        if "line" in e:
+            integer(e["line"], 1)
+            require(e.get("target") == "other" and not {"radius", "max_range", "cone"} & e.keys(),
+                    "line requires an aim target and an independent length")
+        if "line_width" in e:
+            require("line" in e, "a line width needs a line")
+            integer(e["line_width"], 1)
         if "packets" in e:
             integer(e["packets"], 1, 100)
-            require(not ({"radius", "cone", "save"} & e.keys()),
+            require(not ({"radius", "cone", "line", "save"} & e.keys()),
                     "packet volley requires a single target without a save")
         if "radius" in e:
             integer(e["radius"], 0)
@@ -685,6 +1801,8 @@ def validate_effect(e, pools, depth=0):
             integer(e.get("limit", 999), 1)
             if "secondary" in e:
                 amount(e["secondary"])
+    if op == "area":
+        validate_area(e, pools, depth)
     if op == "relocate":
         destination = e.get("destination")
         require(
@@ -723,11 +1841,33 @@ def validate_effect(e, pools, depth=0):
         )
     if op == "remove":
         require(bool(e["group"]), "missing group")
+    if op == "dot":
+        validate_dot(e)
+    if op == "entangle":
+        validate_entangle(e, pools, depth)
     if op == "mod":
-        require(e["stat"] in MODS, "unknown modifier")
+        require(isinstance(e["stat"], str) and modifier_stat(e["stat"]), "unknown modifier")
+        if e["stat"] in ABILITY_SET:
+            integer(e["value"], 0)
+            require(not e.get("half"), "a score replacement cannot be halved")
+        if e["stat"] == "dr":
+            integer(e["value"], 0)
+        if e["stat"] == "concealment":
+            integer(e["value"], 1, 100)
+        if "dr_bypass" in e:
+            require(e["stat"] == "dr" and isinstance(e["dr_bypass"], str)
+                    and bool(e["dr_bypass"].strip()), "invalid DR bypass label")
         require(e.get("until", "start") in ("start", "end", "encounter"), "invalid expiry")
         integer(e.get("turns", 1), 1)
-    if op in ("check", "opposed", "native_check"):
+        require(BONUS.fullmatch(str(e.get("bonus", "untyped"))) is not None
+                and isinstance(e.get("bonus", ""), str), "invalid bonus type")
+    if op == "quick_contest":
+        validate_quick_contest(e)
+    if op == "test":
+        validate_test(e, pools, depth)
+    if op == "power_roll":
+        validate_power_roll(e, pools, depth)
+    if op in ("check", "opposed", "native_check", "quick_contest"):
         integer(e.get("modifier", 0))
         if op == "check":
             integer(e["dc"])
@@ -736,6 +1876,8 @@ def validate_effect(e, pools, depth=0):
         if op == "native_check":
             integer(e["skill"])
         for sub in e["effects"]:
+            if blocking_cancel(e, sub):
+                continue
             validate_effect(sub, pools, depth + 1)
     if op == "profile":
         if "power_category" in e:
@@ -750,6 +1892,18 @@ def validate_effect(e, pools, depth=0):
             "precision_when must be " + PRECISION_WHEN,
         )
         integer(e["accuracy"])
+        if "ability_terms" in e:
+            terms = e["ability_terms"]
+            require(
+                isinstance(terms, dict)
+                and set(terms) <= {"attack", "damage", "halves"}
+                and all(terms.get(k) in (None, *ABILITIES) for k in ("attack", "damage"))
+                and (terms.get("damage") is None
+                     or type(terms.get("halves")) is int and -20 <= terms["halves"] <= 20),
+                "ability_terms names an attack and damage ability with whole damage halves",
+            )
+        require(isinstance(e.get("sb_damage", False), bool),
+                "sb_damage says whether damage adds the Strength Bonus")
         amount(e["dice"])
         require(isinstance(e["dice"], str), "profile needs dice")
         integer(e.get("critical", 20), 1, 20)
@@ -777,6 +1931,7 @@ def validate_effect(e, pools, depth=0):
                 set(rider) == {"kind", "value"} and isinstance(rider["kind"], str), "invalid rider"
             )
             amount(rider["value"])
+        validate_crit_riders(e)
         if "max_range" in e:
             integer(e["max_range"], 1)
         if "close_range" in e:
@@ -788,8 +1943,26 @@ def validate_effect(e, pools, depth=0):
         if "nonlethal_packets" in e:
             require(e["nonlethal_packets"] in (["base"], ["base", "fury"]),
                     "specify nonlethal base and optional Fury")
+        if "drop_lowest" in e:
+            # 40K Tearing and WFRP 2e Impact: roll extra damage dice, drop
+            # that many of the lowest.
+            integer(e["drop_lowest"], 1, 10)
+            require("check_bonus" not in e and not e.get("best_pair"),
+                    "dropped dice need an ordinary damage roll")
+        if "pen" in e or "primitive" in e:
+            # 40K Roleplay Penetration and the Primitive quality act on the
+            # target card's "armour" (validate_armour), so not on a packet
+            # that skips armour.
+            integer(e.get("pen", 0), 0)
+            require(type(e.get("primitive", False)) is bool, "primitive must be boolean")
+            require("ray_cl" not in e and "damage_kind" not in e,
+                    "penetration and Primitive act on armour; this profile skips it")
         if "damage_kind" in e:
-            require(e["damage_kind"] in {"acid", "cold", "electricity", "fire", "force", "sonic"},
+            # positive / negative: OpenTemple DamageType PositiveEnergy and
+            # NegativeEnergy (Core/Systems/D20/DamageType.cs:22,25), the
+            # energy op's kinds "positive" and "negative".
+            require(e["damage_kind"] in {"acid", "cold", "electricity", "fire", "force", "sonic",
+                                         "positive", "negative"},
                     "unsupported attack damage type")
         if "ray_cl" in e:
             integer(e["ray_cl"], 1)
@@ -868,6 +2041,44 @@ def bind(value, params):
     return value
 
 
+INERT_ITEM_KEYS = {"name", "family", "edition", "book", "page", "cost", "weight", "availability",
+                   "encumbrance", "fields", "text"}
+INERT_TEXT_KEYS = {"export", "family", "book", "name", "sha256"}
+
+
+def validate_inert_item(record, label):
+    """An inert item record (scripts/importers/inert_items.py): a converted
+    Codex row with no combat rule. It names its source row and points at the
+    row's text in the private export by digest; it holds no rule, pool or
+    effect, so carrying it changes nothing in a fight (D35E ``loot``)."""
+    require(isinstance(record, dict) and set(record) == INERT_ITEM_KEYS,
+            "invalid inert item " + label)
+    for key in ("name", "family", "edition"):
+        require(isinstance(record[key], str) and bool(record[key].strip()),
+                "invalid inert item " + key + " " + label)
+    for key in ("book", "page", "cost", "weight", "availability", "encumbrance"):
+        require(record[key] is None or isinstance(record[key], str),
+                "invalid inert item " + key + " " + label)
+    fields = record["fields"]
+    require(
+        isinstance(fields, dict)
+        and all(isinstance(k, str) and (v is None or type(v) in (str, bool, int, float))
+                for k, v in fields.items()),
+        "invalid inert item fields " + label,
+    )
+    pointer = record["text"]
+    require(
+        isinstance(pointer, dict)
+        and set(pointer) == INERT_TEXT_KEYS
+        and pointer["export"] == "codex"
+        and (pointer["family"], pointer["book"], pointer["name"])
+        == (record["family"], record["book"], record["name"])
+        and isinstance(pointer["sha256"], str)
+        and bool(re.fullmatch(r"[0-9a-f]{64}", pointer["sha256"])),
+        "invalid inert item text pointer " + label,
+    )
+
+
 def validate_inventory(inventory):
     """Validate sourced property without turning it into encounter state."""
     require(isinstance(inventory, dict), "inventory must be a named object")
@@ -875,9 +2086,11 @@ def validate_inventory(inventory):
         require(isinstance(item, str) and item.strip(), "invalid inventory item name")
         require(
             isinstance(record, dict)
-            and not set(record) - {"state", "location", "sources", "counters"},
+            and not set(record) - {"state", "location", "sources", "counters", "item"},
             "invalid inventory record " + item,
         )
+        if "item" in record:
+            validate_inert_item(record["item"], item)
         require(
             record.get("state")
             in {"carried", "held", "worn", "integrated", "stored", "lost"},
@@ -887,8 +2100,11 @@ def validate_inventory(inventory):
             isinstance(record.get("location"), str) and bool(record["location"].strip()),
             "inventory location required " + item,
         )
-        sources = record.get("sources")
-        require(isinstance(sources, list) and bool(sources), "inventory sources required " + item)
+        sources = record.get("sources", [] if "item" in record else None)
+        require(
+            isinstance(sources, list) and (bool(sources) or "item" in record),
+            "inventory sources required " + item,
+        )
         for receipt in sources:
             require(
                 isinstance(receipt, dict)
@@ -1071,6 +2287,17 @@ def validate(report):
     requested = {}
     try:
         integer(c.get("stunned_dex_loss", 0), 0)
+        if "max_dex" in c:
+            integer(c["max_dex"], 0)
+        if "characteristics" in c:
+            require(isinstance(c["characteristics"], dict)
+                    and set(c["characteristics"]) <= set(CHARACTERISTICS),
+                    "characteristics names WS, BS, S, T, Ag, Int, Per, WP and Fel")
+            for value in c["characteristics"].values():
+                integer(value, 0)
+        if "fate" in c:
+            # Fate (or Infamy) points (D100_TEST): re-rolls of failed tests.
+            integer(c["fate"], 0, 100)
         features = c.get("warblade_features", [])
         require(isinstance(features, list), "expected Warblade feature list")
         for feature in features:
@@ -1099,13 +2326,39 @@ def validate(report):
         if "warblade_preparation" in c:
             repertoire_sources = qualification.prepare_repertoire(c, c["warblade_preparation"])
         for label, raw in list(c.get("abilities", {}).items()):
-            if not (isinstance(raw, dict) and "d35e" in raw):
+            if isinstance(raw, dict) and "opentemple" in raw:
+                require(c.get("system") in ("35", "hybrid"), "3.5 spell requires native target")
+                require(not set(raw) - {"opentemple", "params"}, "unexpected OpenTemple override")
+                rule, receipt, casting = opentemple_import.compile_entry(
+                    raw["opentemple"], **raw.get("params", {})
+                )
+            elif isinstance(raw, dict) and "d35e" in raw:
+                require(c.get("system") in ("35", "hybrid"), "3.5 spell requires native target")
+                require(not set(raw) - {"d35e", "pack", "params"}, "unexpected D35E override")
+                rule, receipt, casting = d35e_import.compile_entry(
+                    raw.get("pack", "spells"), raw["d35e"], **raw.get("params", {})
+                )
+            elif importers.sheet_key(raw):
+                # Converters in scripts/importers/ (PRC8, TemplePlus, 5e, GCS).
+                try:
+                    rules, receipt, casting = importers.compile_sheet_entry(
+                        label, raw, c.get("system")
+                    )
+                except (KeyError, ValueError) as exc:
+                    raise ValueError(f"{label}: {exc}") from None
+                # Keep sheet order: it is the automatic fighter's priority.
+                c["abilities"] = {
+                    k2: v2
+                    for k, v in c["abilities"].items()
+                    for k2, v2 in (rules.items() if k == label else [(k, v)])
+                }
+                report.setdefault("spell_sources", []).append(receipt)
+                if casting:
+                    for name in rules:
+                        report.setdefault("castings", {})[name] = casting
                 continue
-            require(c.get("system") in ("35", "hybrid"), "3.5 spell requires native target")
-            require(not set(raw) - {"d35e", "pack", "params"}, "unexpected D35E override")
-            rule, receipt, casting = d35e_import.compile_entry(
-                raw.get("pack", "spells"), raw["d35e"], **raw.get("params", {})
-            )
+            else:
+                continue
             c["abilities"][label] = rule
             report.setdefault("spell_sources", []).append(receipt)
             if casting:
@@ -1171,10 +2424,25 @@ def validate(report):
         integer(value, 0)
     integer(c.get("dex_denial_loss", 0), 0)
     require(isinstance(c.get("effect_immunities", []), list), "invalid effect immunities")
+    if "type" in c:
+        validate_creature_type(c["type"])
+    if "armour" in c:
+        try:
+            validate_armour(c)
+        except (ValueError, KeyError, TypeError) as exc:
+            errors.append("armour: " + str(exc))
+    if "alignment" in c:
+        validate_alignment(c["alignment"])
     try:
         validate_inventory(c.get("inventory", {}))
     except (ValueError, KeyError, TypeError) as exc:
         errors.append("inventory: " + str(exc))
+    if "noncombat" in c:
+        # Out-of-fight records (scripts/noncombat.py): validated, never compiled.
+        try:
+            noncombat.validate_noncombat(c["noncombat"])
+        except (ValueError, KeyError, TypeError) as exc:
+            errors.append("noncombat: " + str(exc))
     try:
         validate_displacement_protections(c)
     except (ValueError, KeyError, TypeError) as exc:
@@ -1411,6 +2679,13 @@ def validate(report):
                 "unknown condition",
             )
             integer(spec.get("cooldown", 0), 0)
+            if "recharge" in spec:
+                validate_recharge(spec)
+            if "seconds" in spec:
+                validate_seconds(spec)
+            require("ready_time" not in spec or "seconds" in spec, "ready_time needs seconds")
+            require("cast_concentration" not in spec or "seconds" in spec,
+                    "cast_concentration needs seconds")
             if "max_current_hp" in spec:
                 integer(spec["max_current_hp"], 1)
             require(isinstance(spec["effects"], list) and spec["effects"], "empty effects")
@@ -1435,7 +2710,7 @@ def validate(report):
                 for e in spec["effects"]:
                     require(
                         e.get("op") == "mod"
-                        and not set(e) - {"op", "stat", "value", "until", "turns", "group"}
+                        and not set(e) - {"op", "stat", "value", "until", "turns", "group", "bonus", "dr_bypass"}
                         and type(e.get("value")) is int
                         and e.get("until") in ("end", "encounter"),
                         "initial effects require fixed self modifiers with explicit expiry",
@@ -1459,12 +2734,16 @@ def validate(report):
                     )
                 if e["op"] in ("pass", "reroll"):
                     require(spec["time"] == "save", "save window required")
-                if e["op"] in ("replace_ac", "dodge_ac", "cancel", "guard"):
+                if e["op"] in ("replace_ac", "dodge_ac", "cancel", "guard") or (
+                    e["op"] == "native_check"
+                    and any(blocking_cancel(e, sub) for sub in e["effects"])
+                ):
                     require(spec["time"] == "before", "before window required")
             if (
                 spec.get("free")
                 and spec.get("time") in ("before", "save", "hurt")
-                and not (spec.get("cost") or spec.get("prepared") or spec.get("cooldown"))
+                and not (spec.get("cost") or spec.get("prepared") or spec.get("cooldown")
+                         or spec.get("recharge"))
             ):
                 raise ValueError("free reactive effects need a limit")
             rules[name] = spec
@@ -1545,7 +2824,7 @@ def validate(report):
             errors.append("self prerequisite " + name)
         if a.get("group"):
             errors.append("use group on modifier effects only")
-        if a["time"] == "before" and any(
+        if a["time"] == "before" and not blocking_rule(a["effects"]) and any(
             e["op"] not in ("replace_ac", "dodge_ac", "cancel", "guard") for e in a["effects"]
         ):
             errors.append("before window accepts only AC replacement or cancellation")
@@ -1635,9 +2914,25 @@ def unit(report):
         ),
         None,
     )
+    mods = [
+        dict(
+            stat=e["stat"],
+            value=e["value"],
+            group=e.get("group", e["stat"]),
+            until=e["until"],
+            expiry=e.get("turns", 1),
+        )
+        for rule in report["rules"].values()
+        if rule["time"] == "initial"
+        for e in rule["effects"]
+    ]
+    for m in mods:
+        check_ability_mod(c, m["stat"])
     dexterity = c.get("attributes", {}).get("dex", 10)
+    if ability_rows(mods, "dex"):
+        dexterity = effective_score(c, mods, "dex")
     opportunity_max = 1 + max(0, (dexterity - 10) // 2) if reflexes else 1
-    return dict(
+    unit = dict(
         form=c.get("initial_form"),
         fatigue=0,
         committed=False,
@@ -1645,18 +2940,7 @@ def unit(report):
         left={k: v.get("current", v["max"]) for k, v in c.get("pools", {}).items()},
         spent=[],
         cool={},
-        mods=[
-            dict(
-                stat=e["stat"],
-                value=e["value"],
-                group=e.get("group", e["stat"]),
-                until=e["until"],
-                expiry=e.get("turns", 1),
-            )
-            for rule in report["rules"].values()
-            if rule["time"] == "initial"
-            for e in rule["effects"]
-        ],
+        mods=mods,
         swift_debt=False,
         reactions=c.get("reactions", 1),
         opportunity_max=opportunity_max,
@@ -1668,6 +2952,20 @@ def unit(report):
         conceded=False,
         turns=0,
     )
+    # An initial Constitution modifier moves HP before the encounter opens,
+    # an initial Toughness change DR.
+    sync_con_hp(c, unit, base)
+    sync_tb_dr(c, unit, base)
+    unit["native"] = asdict(base)
+    return unit
+
+
+def initiative(report, unit):
+    """The card's fused initiative plus an initial Dexterity change (D35E
+    entity.js:3051: init.total += modDiffs.dex) and initial "initiative"
+    modifiers (consolidated by bonus type, mod_total)."""
+    return (report["card"]["initiative"] + ability_delta(report["card"], unit["mods"], "dex")
+            + mod_total([m for m in unit["mods"] if m["stat"] == "initiative"]))
 
 
 def start(reports, seed=None):
@@ -1679,13 +2977,15 @@ def start(reports, seed=None):
     names = [x["card"]["name"] for x in reports]
     require(len(set(names)) == 2, "duplicate participant")
     seed = secrets.randbits(53) if seed is None else seed
+    units = [unit(x) for x in reports]
+    bonus = [initiative(x, u) for x, u in zip(reports, units)]
     rng = random.Random(f"{seed}/initiative")
     rolls = [rng.randint(1, 20) for _ in reports]
     order = sorted(
         range(2),
         key=lambda i: (
-            rolls[i] + reports[i]["card"]["initiative"],
-            reports[i]["card"]["initiative"],
+            rolls[i] + bonus[i],
+            bonus[i],
             rng.random(),
         ),
         reverse=True,
@@ -1695,7 +2995,7 @@ def start(reports, seed=None):
         index=0,
         initiative=rolls,
         order=order,
-        units=[unit(x) for x in reports],
+        units=units,
         sheets=deepcopy(reports),
         score=[0, 0],
         winner=None,
@@ -1715,7 +3015,7 @@ class Turn:
         self.i = state["order"][state["index"] % len(state["order"])]
         self.u = state["units"]
         self.c = [x["card"] for x in state["sheets"]]
-        self.rules = [x["rules"] for x in state["sheets"]]
+        self.rules = [with_break_free(x["rules"], u) for x, u in zip(state["sheets"], self.u)]
         self.d = [f.Defender(**x["native"]) for x in self.u]
         self.events = []
         self.dice = []
@@ -1732,9 +3032,72 @@ class Turn:
         return x
 
     def mod(self, i, k):
-        return sum(m["value"] for m in self.u[i]["mods"] if m["stat"] == k)
+        return mod_total([m for m in self.u[i]["mods"] if m["stat"] == k])
+
+    def spell_mod(self, i, e, stat):
+        """Caster i's spellcasting modifiers (SPELL_STATS) that apply to
+        effect e: the plain stat and each of the effect's spell tags."""
+        if "spell" not in e:
+            return 0
+        return self.mod(i, stat) + sum(self.mod(i, f"{stat}.{t}") for t in e["spell"])
+
+    def dr(self, j):
+        """j's damage reduction: the card's plus its active "dr" modifiers
+        (DR_MOD)."""
+        return self.d[j].dr + self.mod(j, "dr")
+
+    def skill_mod(self, i, name):
+        """Active modifiers to one skill: its own and every skill's (MODS)."""
+        return self.mod(i, "skill." + name) + self.mod(i, "skill.*")
+
+    def check_mod(self, i, ability):
+        """Active modifiers to one ability check: its own and every check's."""
+        return self.mod(i, "check." + ability) + self.mod(i, "check.*")
+
+    def ability(self, i, k):
+        """The change in i's ability modifier k (ability_delta)."""
+        return ability_delta(self.c[i], self.u[i]["mods"], k)
+
+    def ability_attack(self, i, e):
+        """The attack roll's ability delta: the profile's recorded attack
+        ability (D35E item.ability.attack, module/item/entity.js:2445-2450),
+        else Strength in melee and Dexterity at range (SRD Attack Bonus)."""
+        terms = e.get("ability_terms")
+        k = terms.get("attack") if terms is not None else ("dex" if e.get("ranged") else "str")
+        return self.ability(i, k) if k else 0
+
+    def ability_damage(self, i, e):
+        """The damage bonus's ability delta under the profile's recorded
+        damage ability and multiplier (module/item/entity.js:2616-2619).
+        A profile without them is refused while Strength is modified."""
+        terms = e.get("ability_terms")
+        k = terms.get("damage") if terms is not None else "str"
+        if not k or not ability_rows(self.u[i]["mods"], k):
+            return 0
+        require(terms is not None, "missing damage ability")
+        base, now = score_modifiers(self.c[i], self.u[i]["mods"], k)
+        return ability_damage(now, terms["halves"]) - ability_damage(base, terms["halves"])
+
+    def sync_scores(self, i):
+        sync_con_hp(self.c[i], self.u[i], self.d[i])
+        sync_tb_dr(self.c[i], self.u[i], self.d[i])
+
+    def characteristic_damage(self, i, e):
+        """The Strength Bonus delta a WFRP profile's damage takes
+        (characteristic_bonus_delta). A profile that does not say whether
+        it adds the Strength Bonus is refused while Strength is modified."""
+        mods = self.u[i]["mods"]
+        if not any(m["stat"] in ("char.s", "char.sb") for m in mods):
+            return 0
+        require("sb_damage" in e, "missing damage characteristic")
+        return characteristic_bonus_delta(self.c[i], mods, "s") if e["sb_damage"] else 0
 
     def disabled(self, i):
+        """No actions: helpless, or dazed (DAZED above)."""
+        return self.helpless(i) or self.mod(i, "dazed") > 0
+
+    def helpless(self, i):
+        """Turn suppression that also takes the defenses (evasion)."""
         return (self.d[i].incapacitated or self.mod(i, "skip") > 0
                 or self.d[i].nonlethal_condition() == "unconscious")
 
@@ -1748,7 +3111,8 @@ class Turn:
         """Hook after a strike resolves. The pair engine has no sensing."""
 
     def concealment(self, i, j):
-        return 0
+        """The pair engine has no sight: only j's concealment modifiers."""
+        return mod_concealment(self.u[j]["mods"])
 
     def distance(self, i):
         return self.s.get("distance_ft", 0)
@@ -1788,6 +3152,7 @@ class Turn:
             if m["stat"] == "sovereignty" and not kept:
                 u["fatigue"] += 3
         u["mods"] = [m for m, kept in zip(u["mods"], keep) if kept]
+        self.sync_scores(i)
 
     def form(self, i):
         return self.c[i].get("forms", {}).get(self.u[i].get("form"), {})
@@ -1874,9 +3239,9 @@ class Turn:
             return self.reject("recovery lock")
         if a.get("holding") and u.get("holding", {}).get("target") != self.other(i):
             return self.reject("holding target")
-        if a.get("held") and "held_by" not in u:
+        if a.get("held") and not self.escapable(i):
             return self.reject("not held")
-        if a.get("requires_free") and ("held_by" in u or "holding" in u):
+        if a.get("requires_free") and (grappled(u) or "holding" in u):
             return self.reject("grapple restriction")
         if a.get("stride") and not getattr(self, "paying_stride", False):
             return self.reject("movement declaration required")
@@ -1915,7 +3280,7 @@ class Turn:
         if (self.disabled(i) and not (w in ("save", "pre_save") and a.get("free"))) or self.done():
             if self.d[i].incapacitated:
                 return self.reject("critical turn suppression")
-            if self.mod(i, "skip"):
+            if self.mod(i, "skip") or self.mod(i, "dazed"):
                 return self.reject("turn suppressed by active effect")
             return self.reject("encounter ended")
         if any(e.get("from_pool") and not u["left"][e["from_pool"]] for e in a["effects"]):
@@ -2045,8 +3410,77 @@ class Turn:
     def round_start(self):
         return self.s["index"] % len(self.u) == 0
 
+    def casting_lost(self, i, reason):
+        casting = self.u[i].pop("casting")
+        self.events.append(dict(actor=i, casting_lost=casting["rule"], reason=reason))
+
+    def concentrate(self, i, chosen):
+        """The main action of a caster in the middle of a multi-second
+        casting (validate_seconds). Returns True when the main action is
+        spent, or the rule name to fire when the casting completes; None
+        when another declared action aborted it."""
+        u = self.u[i]
+        casting = u["casting"]
+        name = casting["rule"]
+        if chosen is not None and chosen != name:
+            self.casting_lost(i, "aborted")
+            return None
+        distracted = casting.pop("distracted", False) or self.d[i].hp < casting["hp"]
+        spec = self.rules[i][name]
+        if "cast_concentration" in spec:
+            damage = casting["hp"] - self.d[i].hp
+            if damage > 0:
+                check = spec["cast_concentration"]
+                dc = 10 + damage + check["spell_level"]
+                skill_mod = self.skill_mod(i, "concentration")
+                total = self.die(20) + check["bonus"] + skill_mod
+                event = dict(actor=i, concentration=total, dc=dc, interrupted=name)
+                self.events.append(dict(event, skill_mod=skill_mod) if skill_mod else event)
+                if total < dc:
+                    for pool, n in spec.get("cost", {}).items():
+                        u["left"][pool] -= n
+                    self.casting_lost(i, "concentration")
+                    return True
+        elif distracted and not spec.get("ready_time"):
+            attrs = self.c[i].get("native_attributes", {})
+            will = attrs.get("will", attrs.get("iq"))
+            require(type(will) is int, "concentration needs the caster's Will")
+            target = will - CONCENTRATION_PENALTY
+            rolls = [self.die(6) for _ in range(3)]
+            kept, _ = gurps_success(sum(rolls), target)
+            self.events.append(dict(actor=i, concentration_roll=name, will=target, rolls=rolls,
+                                    kept=kept))
+            if not kept:
+                self.casting_lost(i, "concentration")
+                return True
+        casting.update(left=casting["left"] - 1, hp=self.d[i].hp, turn=u["turns"])
+        if casting["left"] > 0:
+            self.events.append(dict(actor=i, concentrating=name, left=casting["left"]))
+            return True
+        del u["casting"]
+        previous = self.window.get("manual", None)
+        self.window["manual"] = True
+        ready = self.eligible(i, name)
+        if previous is None:
+            self.window.pop("manual", None)
+        else:
+            self.window["manual"] = previous
+        if not ready:
+            self.events.append(dict(actor=i, casting_lost=name, reason=self.rejection))
+            return True
+        return name
+
     def fire(self, i, w, chosen=None):
+        completing = None
+        if w == "main" and i == self.i and "casting" in self.u[i]:
+            outcome = self.concentrate(i, chosen)
+            if outcome is True:
+                return True
+            if outcome is not None:
+                chosen = completing = outcome
         policy = self.c[i].get("policy", list(self.rules[i]))
+        if BREAK_FREE in self.rules[i] and BREAK_FREE not in policy:
+            policy = [*policy, BREAK_FREE]
         previous = self.window.get("manual", None)
         self.window["manual"] = chosen is not None
         entries = []
@@ -2098,6 +3532,11 @@ class Turn:
             return False
         a = self.rules[i][name]
         u = self.u[i]
+        if w == "main" and i == self.i and a.get("seconds", 1) > 1 and completing is None:
+            u["casting"] = dict(rule=name, left=a["seconds"] - 1, hp=self.d[i].hp, turn=u["turns"])
+            self.events.append(dict(actor=i, casting=name, seconds=a["seconds"],
+                                    left=a["seconds"] - 1))
+            return True
         purge_group = self.selected_purge_group(i, name)
         if purge_group is not None and not any(m["group"] == purge_group for m in u["mods"]):
             self.events.append(dict(actor=i, cancelled=name, reason="selected condition expired"))
@@ -2150,6 +3589,7 @@ class Turn:
                 w, bool(a.get("free")), i == self.i, bool(self.swift), bool(u["swift_debt"]),
                 u["reactions"])
         commit_ability(name, a, u)
+        recharge_after_use(i, name, a, u, self.events)
         if a.get("lock_prepared"):
             self.lock = True
         self.events.append(dict(actor=i, ability=name, time=w, cost=a.get("cost", {})))
@@ -2163,6 +3603,10 @@ class Turn:
                 break
             if purge_group is not None and e["op"] == "purge":
                 e = dict(e, groups=[purge_group])
+            if e["op"] == "summon":
+                # The record keeps the rule that fired: its spell level sets
+                # the casting's Concentration DC and a dismissal names it.
+                e = dict(e, _rule=name)
             self.effect(i, dict(e, _spent_slot=True) if "opening" in a else e)
         if a.get("fatigue"):
             u["fatigue"] = u.get("fatigue", 0) + a["fatigue"]
@@ -2223,7 +3667,7 @@ class Turn:
         c = self.c[i]
         if feature not in c.get("warblade_features", []):
             return 0
-        intelligence = max(0, (c["attributes"]["int"] - 10) // 2)
+        intelligence = max(0, (c["attributes"]["int"] - 10) // 2 + self.ability(i, "int"))
         if feature == "Battle Clarity":
             return (
                 0 if self.u[i].get("flat_footed") else min(intelligence, c["classes"]["warblade"])
@@ -2250,7 +3694,7 @@ class Turn:
         return 0
 
     def save(self, j, k, dc, contexts=()):
-        bonus = self.c[j]["saves"][k] + self.mod(j, k)
+        bonus = self.c[j]["saves"][k] + self.mod(j, k) + self.ability(j, SAVE_ABILITY[k])
         if k == "ref":
             bonus += self.warblade_bonus(j, "Battle Clarity")
 
@@ -2287,7 +3731,8 @@ class Turn:
         return result
 
     def effect(self, i, e):
-        require("cone" not in e, "use roster for area geometry")
+        require("cone" not in e and "line" not in e and e["op"] != "area",
+                "use roster for area geometry")
         op = e["op"]
         require(op != "disarm", "weapon disarm requires the spatial roster")
         require(op not in ("summon", "dismiss"), "summoning requires the spatial roster")
@@ -2311,18 +3756,49 @@ class Turn:
         if (e.get("condition") or e.get("kind")) in self.c[j].get("effect_immunities", []):
             self.events.append(dict(actor=j, immune=e.get("condition") or e.get("kind")))
             return
+        if op != "profile" and ("only" in e or "except" in e or "by_type" in e):
+            # The target's creature type, before spell resistance and the
+            # save (OpenTemple HoldPerson.cs:122-155, CureLightWounds.cs:46-109):
+            # an unaffected target draws no dice. A profile is gated in profile.
+            go, alt = self.creature_type_gate(j, e)
+            if not go:
+                if alt is not None:
+                    self.effect(i, dict(alt, target=e.get("target", "self")))
+                return
+        if op == "entangle" and "entangled" in u:
+            # One entanglement at a time: a creature already entangled is
+            # not entangled again and rolls nothing (an area's later pulse).
+            return
         if op == "inspect_resistance":
             known = knowledge(self.c[j], self.form(j), d.critical_immune, self.mod(j, "sovereignty"))
             self.u[i].setdefault("assessed", {})[str(j)] = known
             self.events.append(dict(actor=i, assessed=j, private_to=i, knowledge=known))
             return
         if op == "release":
+            if "held_by" not in u:
+                self.escape(j)
+                return
             owner = u["held_by"]
-            total = f.roll_d20() + (self.c[j].get("attributes", {}).get("str", 10) - 10) // 2
-            dc = self.u[owner]["holding"]["escape"]
-            self.events.append(dict(escape=total, dc=dc))
+            # An escape is a Strength check: check.str and check.* apply.
+            check_mod = self.check_mod(j, "str")
+            total = (f.roll_d20() + (self.c[j].get("attributes", {}).get("str", 10) - 10) // 2
+                     + self.ability(j, "str") + check_mod)
+            # The holder's DC moves with its Strength like D35E's CMD
+            # (module/actor/entity.js:3043, modDiffs.str).
+            dc = self.u[owner]["holding"]["escape"] + self.ability(owner, "str")
+            event = dict(escape=total, dc=dc)
+            self.events.append(dict(event, check_mod=check_mod) if check_mod else event)
             if total >= dc:
                 self.release(owner)
+            return
+        if op == "quick_contest":
+            self.quick_contest(i, j, e)
+            return
+        if op == "test":
+            self.d100_test(i, j, e)
+            return
+        if op == "power_roll":
+            self.power_roll(i, e)
             return
         if op in ("hold", "trip"):
             own = self.u[i]
@@ -2331,17 +3807,32 @@ class Turn:
             ):
                 return
             attrs = self.c[j].get("attributes", {})
-            strength = (attrs.get("str", 10) - 10) // 2
+            strength = (attrs.get("str", 10) - 10) // 2 + self.ability(j, "str")
             if op == "trip":
                 if "trip" in self.c[j].get("effect_immunities", []):
                     return
-                defense = max(strength, (attrs.get("dex", 10) - 10) // 2)
+                # SRD Trip: an opposed Strength or Dexterity check, the
+                # defender's better, each with its own check modifiers.
+                dexterity = (attrs.get("dex", 10) - 10) // 2 + self.ability(j, "dex")
+                plain = max(strength, dexterity)
+                defense = max(strength + self.check_mod(j, "str"),
+                              dexterity + self.check_mod(j, "dex"))
             else:
-                defense = self.c[j].get("grapple", self.c[j]["bab"] + strength)
+                defense = self.grapple_defense(j)
                 own["hold_until"] = own["turns"] + roll(e["recharge"]) + 1
-            x = f.roll_d20() + e["bonus"]
+            # The fused bonus moves with the attacker's Strength like D35E's
+            # CMB (module/actor/entity.js:3041-3042, modDiffs.str). The trip
+            # attempt is the attacker's Strength check; a grapple check is not
+            # an ability check.
+            check_mod = self.check_mod(i, "str") if op == "trip" else 0
+            x = f.roll_d20() + e["bonus"] + self.ability(i, "str") + check_mod
             y = f.roll_d20() + defense
-            self.events.append(dict(actor=i, contest=op, total=x, opposed=y))
+            event = dict(actor=i, contest=op, total=x, opposed=y)
+            if check_mod:
+                event["check_mod"] = check_mod
+            if op == "trip" and defense != plain:
+                event["opposed_check_mod"] = defense - plain
+            self.events.append(event)
             if x > y:
                 if op == "hold":
                     own["holding"] = dict(target=j, escape=e["escape"], pulse=e["pulse"])
@@ -2364,10 +3855,19 @@ class Turn:
             if self.mod(i, "sovereignty"):
                 x = max(x, f.roll_d20())
             sr = self.c[j].get("sr", 0)
-            self.events.append(dict(sr=sr, roll=x, cl=e["cl"]))
-            if not f.d20_success(x, x + e["cl"], sr, False):
+            penetration = self.spell_mod(i, e, "spell_penetration")
+            event = dict(sr=sr, roll=x, cl=e["cl"])
+            self.events.append(dict(event, penetration=penetration) if penetration else event)
+            if not f.d20_success(x, x + e["cl"] + penetration, sr, False):
                 return
-        saved = "save" in e and self.save(j, e["save"], e["dc"], e.get("contexts", ()))
+        saved = "save" in e and self.save(j, e["save"], e["dc"] + self.spell_mod(i, e, "spell_dc"),
+                                          e.get("contexts", ()))
+        if op == "dot":
+            self.afflict(i, j, e, bool(saved))
+            return
+        if op == "entangle":
+            self.entangle(i, j, e, bool(saved))
+            return
         if op == "adapt":
             if saved:
                 self.u[i]["mods"].append(
@@ -2376,7 +3876,7 @@ class Turn:
             self.events.append(dict(actor=i, adapted=saved))
             return
         window = bool(op == "energy" and e.get("half") and e.get("save") == "ref"
-                      and not self.disabled(j))
+                      and not self.helpless(j))
         outcome = save_outcome(bool(saved), bool(e.get("half")), window,
                                window and self.mod(j, "evasion") > 0,
                                window and self.mod(j, "improved_evasion") > 0)
@@ -2392,12 +3892,12 @@ class Turn:
             for _ in range(e["packets"]):
                 self.effect(i, packet)
             return
-        value = halve(roll(e.get("value", 0)), halved)
+        value = halve(effect_value(e), halved)
         if op in ("heal", "restore", "energy"):
             require(value >= 0, "negative restoration")
         if op == "energy":
             if e["kind"] == "physical":
-                value = f.armor_damage(value, d.dr, False, 1)[1]
+                value = f.armor_damage(value, self.dr(j), False, 1)[1]
             resistance = 0 if e.get("bypass") else self.c[j].get("resistance", {}).get(e["kind"], 0)
             if resistance == "immune" and e.get("ignore_immunity"):
                 resistance = 0
@@ -2433,6 +3933,7 @@ class Turn:
         elif op == "purge":
             group = next(k for k in e["groups"] if any(m["group"] == k for m in u["mods"]))
             u["mods"] = [m for m in u["mods"] if m["group"] != group]
+            self.sync_scores(j)
             self.events.append(dict(actor=i, removed=group))
         elif op == "recover":
             self.pending_recovery = True
@@ -2463,18 +3964,380 @@ class Turn:
             self.profile(i, e)
         elif op in ("mod", "remove"):
             group = e.get("group", e.get("stat"))
+            if op == "mod" and not e.get("_stand_in"):
+                check_ability_mod(self.c[j], e["stat"])
             if not e.get("stack"):
                 u["mods"] = [m for m in u["mods"] if m["group"] != group]
             if op == "mod":
                 until = e.get("until", "start")
                 expiry = mod_expiry(u["turns"], e.get("turns", 1), until, j == self.i)
-                u["mods"].append(
-                    dict(stat=e["stat"], value=value, group=group, until=until, expiry=expiry)
-                )
+                record = dict(stat=e["stat"], value=value, group=group, until=until, expiry=expiry)
+                if "bonus" in e:
+                    record["bonus"] = e["bonus"]
+                u["mods"].append(record)
+            self.sync_scores(j)
         self.events.append(dict(actor=i, target=j, effect=op, value=value))
+
+    def afflict(self, i, j, e, saved):
+        """Damage over time on j. A successful save negates it, or leaves
+        ``saved_rounds``. One record per group: a second application replaces
+        the first, as an unstacked modifier does."""
+        rounds = e.get("rounds")
+        if saved:
+            if "saved_rounds" not in e:
+                return
+            rounds = e["saved_rounds"]
+        group = e.get("group", "dot")
+        record = dict(group=group, kind=e["kind"], left=rounds, source=i, value=e["value"])
+        if "ends" in e:
+            # Keys in sorted order: the kernel's records print the same.
+            record = dict(ends=dict(dc=e["ends"]["dc"], save=e["ends"]["save"]), **record)
+        dots = [r for r in self.u[j].get("dots", []) if r["group"] != group]
+        if rounds is None or rounds > 0:
+            dots.append(record)
+        if dots:
+            self.u[j]["dots"] = dots
+        else:
+            self.u[j].pop("dots", None)
+        self.events.append(dict(actor=i, target=j, effect="dot", group=group, rounds=rounds))
+        if e.get("now"):
+            self.effect(i, dict(op="energy", target="other", value=e["value"], kind=e["kind"]))
+
+    def grapple_defense(self, j):
+        """j's grapple check modifier: the card's grapple bonus, else its base
+        attack bonus and Strength modifier, either moving with its Strength
+        like D35E's CMD (module/actor/entity.js:3043, modDiffs.str)."""
+        if "grapple" in self.c[j]:
+            return self.c[j]["grapple"] + self.ability(j, "str")
+        strength = (self.c[j].get("attributes", {}).get("str", 10) - 10) // 2
+        return self.c[j]["bab"] + strength + self.ability(j, "str")
+
+    def sheet_skill(self, i, skill):
+        matches = [v for k, v in self.c[i].get("skills", {}).items()
+                   if k.strip().casefold() == skill.casefold()]
+        require(len(matches) <= 1, "ambiguous " + skill + " totals")
+        return integer(matches[0]) if matches else None
+
+    def entangle(self, i, j, e, saved):
+        """The entangled condition, or a grapple by an effect, on j
+        (validate_entangle). A successful save negates it, or leaves
+        ``partial``. A grapple lands on an opposed grapple check: the
+        effect's bonus against j's grapple modifier, j winning ties as a
+        defender does against a hold. The record is kept in sorted key
+        order (the kernel's)."""
+        if saved and "partial" not in e:
+            return
+        group = e.get("group", "entangle")
+        left = None if "zone" in e else e.get("rounds")
+        if "grapple" in e:
+            x = f.roll_d20() + e["grapple"]
+            y = f.roll_d20() + self.grapple_defense(j)
+            self.events.append(dict(actor=i, contest="entangle", target=j, total=x, opposed=y))
+            if x <= y:
+                return
+            record = dict(grapple=e["grapple"], group=group, left=left)
+            if "pulse" in e:
+                # The kernel's record keeps serde_json's sorted key order.
+                record["pulse"] = json.loads(json.dumps(e["pulse"], sort_keys=True))
+        else:
+            spec = dict(e, **e["partial"]) if saved else e
+            record = dict(anchored=spec.get("anchored", False))
+            if "escape" in spec:
+                record["escape"] = dict(sorted(spec["escape"].items()))
+            record.update(group=group, left=left)
+        record["source"] = i
+        if "zone" in e:
+            record["zone"] = e["zone"]
+        self.u[j]["entangled"] = record
+        self.events.append(dict(actor=i, target=j, effect="entangle", group=group,
+                                anchored=bool(record.get("anchored") or "grapple" in record),
+                                rounds=left))
+        if "grapple" not in record:
+            # The condition's attack and Dexterity penalties, as modifiers of
+            # its group that its end removes. A card without a Dexterity
+            # score takes the penalty on the modifier its initiative carries
+            # (dex_stand_in); with neither, the Dexterity part is recorded
+            # as not applied and the rest of the condition stands.
+            for stat, value in (("accuracy", -2), ("dex", -4)):
+                m = dict(op="mod", target="other", stat=stat, value=value, group=group,
+                         until="encounter", stack=True)
+                if stat == "dex" and type(self.c[j].get("attributes", {}).get("dex")) is not int:
+                    if dex_stand_in(self.c[j]) is None:
+                        self.events.append(dict(actor=i, target=j, effect="mod", stat=stat,
+                                                not_applied=MISSING_SCORE))
+                        continue
+                    m["_stand_in"] = True
+                self.effect(i, m)
+
+    def escapable(self, i):
+        """Whether i is held, or entangled with a way out (Turn.escape)."""
+        r = self.u[i].get("entangled")
+        return "held_by" in self.u[i] or bool(r and ("grapple" in r or r.get("escape")))
+
+    def escape_bonus(self, j, k):
+        """j's modifier on one escape check (ESCAPES): a Strength check, with
+        its check modifiers; Escape Artist, the sheet's total (untrained, the
+        Dexterity modifier) with its skill modifiers; a grapple check."""
+        attrs = self.c[j].get("attributes", {})
+        if k == "str":
+            return ((attrs.get("str", 10) - 10) // 2 + self.ability(j, "str")
+                    + self.check_mod(j, "str"))
+        if k == "escape_artist":
+            total = self.sheet_skill(j, "Escape Artist")
+            if total is None:
+                total = (attrs.get("dex", 10) - 10) // 2
+            return total + self.ability(j, "dex") + self.skill_mod(j, "escape_artist")
+        return self.grapple_defense(j)
+
+    def escape(self, j):
+        """j's escape from its entanglement (a release rule's effect). From a
+        grapple by an effect, an opposed grapple check that j wins outright;
+        otherwise one d20 on the listed check with the best margin over its DC
+        (ties to the earlier of ESCAPES), succeeding at the DC or more."""
+        r = self.u[j]["entangled"]
+        if "grapple" in r:
+            x = f.roll_d20() + self.grapple_defense(j)
+            y = f.roll_d20() + r["grapple"]
+            self.events.append(dict(actor=j, escape=x, opposed=y))
+            if x > y:
+                self.end_entangle(j)
+            return
+        best = None
+        for k in ESCAPES:
+            if k in r.get("escape", {}):
+                bonus = self.escape_bonus(j, k)
+                if best is None or bonus - r["escape"][k] > best[1] - best[2]:
+                    best = (k, bonus, r["escape"][k])
+        k, bonus, dc = best
+        total = f.roll_d20() + bonus
+        self.events.append(dict(actor=j, escape=total, dc=dc, check=k))
+        if total >= dc:
+            self.end_entangle(j)
+
+    def end_entangle(self, j):
+        r = self.u[j].pop("entangled")
+        self.u[j]["mods"] = [m for m in self.u[j]["mods"] if m["group"] != r["group"]]
+        self.sync_scores(j)
+        self.events.append(dict(actor=j, entangle_ended=r["group"]))
+
+    def entangle_tick(self, i, absent=False):
+        """Start of i's turn, before its persistent areas act: each
+        entanglement i laid counts down, or ends with the area that laid it,
+        and each grapple by an effect makes its grapple check, applying its
+        pulse when the check succeeds (SRD Black Tentacles, "each round on
+        your turn"; PRC8 nw_s0_evardsc.nss:56-72). Creatures in index
+        order; nothing acts once the fight is over. On an ``absent`` turn
+        (the source is down or gone) the durations still run out on its
+        count, but no grapple check is made."""
+        for j, u in enumerate(self.u):
+            r = u.get("entangled")
+            if not r or r["source"] != i or self.done() or not self.present(j):
+                continue
+            if "zone" in r:
+                ended = self.s["zones"][r["zone"]]["end"] < self.round
+            elif r["left"] is not None:
+                r["left"] -= 1
+                ended = r["left"] == 0
+            else:
+                ended = False
+            if ended:
+                self.end_entangle(j)
+                continue
+            if "pulse" in r and not absent:
+                with self.paired(i, j):
+                    x = f.roll_d20() + r["grapple"]
+                    y = f.roll_d20() + self.grapple_defense(j)
+                    self.events.append(dict(actor=i, contest="entangle", target=j, total=x,
+                                            opposed=y))
+                    if x > y:
+                        self.effect(i, r["pulse"])
+
+    def paired(self, i, j):
+        """Bind i and j as each other's opponent for a damage-over-time tick."""
+        return contextlib.nullcontext()
+
+    def dot_tick(self, j):
+        """Start of j's turn: each damage-over-time record, in order, rolls its
+        ending save, then deals its packet as the source's energy and counts
+        down. Nothing ticks once the fight is over."""
+        dots = self.u[j].pop("dots", [])
+        keep = []
+        for record in dots:
+            if self.done() or not self.present(j):
+                keep.append(record)
+                continue
+            source = record["source"]
+            with self.paired(source, j):
+                ends = record.get("ends")
+                if ends and self.save(j, ends["save"], ends["dc"]):
+                    self.events.append(dict(actor=j, dot_ended=record["group"]))
+                    continue
+                left = record["left"]
+                left = None if left is None else left - 1
+                self.events.append(dict(actor=j, dot=record["group"], source=source, left=left))
+                self.effect(source, dict(op="energy", target="other", value=record["value"],
+                                         kind=record["kind"]))
+            if left is None or left > 0:
+                keep.append(dict(record, left=left))
+        keep += self.u[j].pop("dots", [])
+        if keep:
+            self.u[j]["dots"] = keep
+
+    def quick_contest(self, i, j, e):
+        """A resisted spell (GURPS Basic Set 3e revised p. 150-151, Resisted
+        Spells): the caster rolls the spell skill; a failure is the end of it
+        and a critical success works without resistance. Over 16 the caster
+        rolls against 16 or the subject's resistance, whichever is higher
+        (the rule names a living subject; the turn has no living flag, so
+        the cap applies to every subject). Otherwise the subject rolls the
+        resisting attribute and resists when he makes it by as much as or
+        more than the caster's margin: ties go to the subject (the Quick
+        Contest of p. 87). The effects land on the subject when it does not
+        resist."""
+        key = e["resist"]
+        attrs = self.c[j].get("native_attributes", {})
+        score = attrs.get(key, attrs.get("iq") if key == "will" else None)
+        require(type(score) is int, "quick contest needs the subject's " + key.upper())
+        skill = e["skill"] + e.get("modifier", 0)
+        resistance = score + e.get("resist_modifier", 0)
+        target = min(skill, max(16, resistance))
+        rolls = [self.die(6) for _ in range(3)]
+        success, critical = gurps_success(sum(rolls), target)
+        event = dict(actor=i, target=j, quick_contest=key, skill=target, rolls=rolls,
+                     margin=target - sum(rolls))
+        if target != skill:
+            event["capped_from"] = skill
+        if not success:
+            event["result"] = "failed"
+        elif critical:
+            event["result"] = "critical"
+        else:
+            against = [self.die(6) for _ in range(3)]
+            resisted, _ = gurps_success(sum(against), resistance)
+            resisted = resisted and resistance - sum(against) >= target - sum(rolls)
+            event.update(resistance=resistance, resist_rolls=against,
+                         resist_margin=resistance - sum(against),
+                         result="resisted" if resisted else "overcome")
+        self.events.append(event)
+        if event["result"] in ("critical", "overcome"):
+            for sub in e["effects"]:
+                self.effect(i, sub)
+
+    def characteristic(self, j, k):
+        """j's characteristic k under its "char.<k>" modifiers (D100_TEST)."""
+        return base_characteristic(self.c[j], k) + self.mod(j, "char." + k)
+
+    def fate_left(self, j):
+        return self.c[j].get("fate", 0) + self.mod(j, "fate") - self.u[j].get("fate_spent", 0)
+
+    def d100_roll(self, j, k, kind, modifier, style, event, prefix="", fail_on=101):
+        """One tester's d100 test (D100_TEST): (success, degrees, target, roll)."""
+        names = [k] + ([kind] if kind else [])
+        total = modifier + self.mod(j, "test.all") + sum(self.mod(j, "test." + n) for n in names)
+        value = self.characteristic(j, k)
+        target = value + total
+        event[prefix + "characteristic"] = value
+        event[prefix + "target_number"] = target
+        if any(self.mod(j, "test_pass." + n) > 0 for n in names):
+            event[prefix + "result"] = "passed"
+            return True, 0, target, None
+        face = self.die(100)
+        success, degrees = degrees_of(style, target, face, fail_on)
+        if not success:
+            free = any(self.mod(j, "test_reroll." + n) > 0 for n in names)
+            if free or self.fate_left(j) > 0:
+                if not free:
+                    self.u[j]["fate_spent"] = self.u[j].get("fate_spent", 0) + 1
+                event[prefix + "first_roll"] = face
+                event[prefix + "reroll"] = "talent" if free else "fate"
+                face = self.die(100)
+                success, degrees = degrees_of(style, target, face, fail_on)
+        event[prefix + "roll"] = face
+        event[prefix + "result"] = "success" if success else "failure"
+        event[prefix + "degrees"] = degrees
+        return success, degrees, target, face
+
+    def d100_test(self, i, j, e):
+        """A d100 test by j (D100_TEST); outcomes act from i."""
+        style = e.get("dos", "tens")
+        event = dict(actor=i, tester=j, test=e["stat"])
+        if "kind" in e:
+            event["kind"] = e["kind"]
+        success, degrees, target, face = self.d100_roll(
+            j, e["stat"], e.get("kind"), e.get("modifier", 0), style, event, "", e.get("fail_on", 101))
+        if "opposed" in e:
+            o = e["opposed"]
+            k = self.other(i)
+            event["opponent"] = k
+            won, against, other_target, other_face = self.d100_roll(
+                k, o["stat"], o.get("kind"), o.get("modifier", 0), style, event, "opposed_")
+            if success and won:
+                mine = (degrees, self.characteristic(j, e["stat"]) // 10, -(face or 0))
+                theirs = (against, self.characteristic(k, o["stat"]) // 10, -(other_face or 0))
+                success = mine > theirs
+            else:
+                success = success and not won
+            event["winner"] = j if success else (k if won else None)
+        self.events.append(event)
+        for sub in e.get("effects" if success else "fail", []):
+            self.effect(i, sub)
+        chosen = tier(e.get("degrees" if success else "fail_degrees"), degrees)
+        for sub in chosen["effects"] if chosen else ():
+            self.effect(i, sub)
+
+    def power_roll(self, i, e):
+        """The Dark Heresy Power Roll (POWER_ROLL)."""
+        n, faces = (int(x) for x in e["dice"].split("d"))
+        rolls = [self.die(faces) for _ in range(n)]
+        total = sum(rolls) + e.get("bonus", 0)
+        success = total >= e["threshold"]
+        event = dict(actor=i, power_roll=rolls, total=total, threshold=e["threshold"],
+                     result="manifested" if success else "failed")
+        steps = 0
+        if success and "step" in e:
+            steps = (total - e["threshold"]) // e["step"]
+            event["overbleed"] = steps
+        self.events.append(event)
+        for sub in e.get("effects" if success else "fail", []):
+            self.effect(i, sub)
+        chosen = tier(e.get("degrees") if success else None, steps)
+        for sub in chosen["effects"] if chosen else ():
+            self.effect(i, sub)
+
+    def creature_type_gate(self, j, e):
+        """only / except / by_type against creature j: (go on, replacement).
+        A card is refused when a filter tests what it does not record: its
+        creature type. A card without an alignment is neutral on both axes
+        (ALIGNMENTS)."""
+        card = self.c[j]
+        parts = [match_parts(m) for m in [e[k] for k in ("only", "except") if k in e]
+                 + list(e.get("by_type", ()))]
+        if any(t for t, _ in parts):
+            require(card.get("type") is not None,
+                    "creature type filter needs the target's creature type")
+        if "only" in e and not target_matches(card, e["only"]):
+            self.events.append(dict(actor=j, unaffected="only"))
+            return False, None
+        if "except" in e and target_matches(card, e["except"]):
+            self.events.append(dict(actor=j, unaffected="except"))
+            return False, None
+        for n, branch in enumerate(e.get("by_type", ())):
+            if target_matches(card, branch):
+                self.events.append(dict(actor=j, by_type=n))
+                return False, branch["effect"]
+        return True, None
 
     def profile(self, i, e):
         j = self.other(i)
+        if "only" in e or "except" in e or "by_type" in e:
+            # Disrupt Undead tests the type before its touch attack
+            # (TemplePlus Spell135); Searing Light picks its dice by type
+            # (Spell412), a diceless choice, so it is made before the roll.
+            go, alt = self.creature_type_gate(j, e)
+            if not go:
+                if alt is not None:
+                    self.profile(i, alt)
+                return
         t = self.d[j]
         u = self.u[j]
         c = self.c[j]
@@ -2605,6 +4468,7 @@ class Turn:
             ac = (
                 base
                 + self.mod(j, "ac")
+                + dex_ac_delta(c, u["mods"], loses_dodge)
                 + dodge_bonus
                 - denied
                 + ((4 if e.get("ranged") else -4) if u.get("prone") else 0)
@@ -2615,18 +4479,19 @@ class Turn:
             if "nightmare" in e:
                 gate = e["nightmare"]
                 face = f.roll_d20()
-                success = face + gate["concentration"] >= ac
-                self.events.append(
-                    dict(
-                        actor=i,
-                        target=j,
-                        check="Nightmare Blade",
-                        face=face,
-                        bonus=gate["concentration"],
-                        dc=ac,
-                        success=success,
-                    )
+                # A Concentration check: skill.concentration and skill.* apply.
+                skill_mod = self.skill_mod(i, "concentration")
+                success = face + gate["concentration"] + skill_mod >= ac
+                event = dict(
+                    actor=i,
+                    target=j,
+                    check="Nightmare Blade",
+                    face=face,
+                    bonus=gate["concentration"],
+                    dc=ac,
+                    success=success,
                 )
+                self.events.append(dict(event, skill_mod=skill_mod) if skill_mod else event)
                 if success:
                     focus_multiplier = gate["multiplier"]
                     if focus_multiplier == 1:
@@ -2640,6 +4505,8 @@ class Turn:
                             )
                             ac -= (
                                 loss
+                                + dex_ac_delta(c, u["mods"], False)
+                                - dex_ac_delta(c, u["mods"], True)
                                 + dodge_bonus
                                 + sum(
                                     m["value"]
@@ -2653,11 +4520,14 @@ class Turn:
                 else:
                     focus_penalty = 2
             dex_denied = self.dex_denied(j, loses_dodge)
+            # melee_contact lets a melee-only reaction (a Blocking spell
+            # that parries, blocking_cancel) answer the before window too.
             self.window = dict(
                 ac=ac,
                 ranged=e.get("ranged", False),
                 deflectable=e.get("deflectable", False),
                 loses_dodge=dex_denied,
+                melee_contact=not e.get("ranged"),
             )
 
             def precision_applies():
@@ -2727,22 +4597,61 @@ class Turn:
                 )
 
             precision = 0
+            armour_hit = None
+            standing_dr = self.dr(j)
+
+            def location_armour():
+                # The target's Armour Points at the hit (a d100 location when
+                # they differ by location), after Primitive and Penetration;
+                # the strike's DR swaps the body's points for them.
+                nonlocal armour_hit
+                armour = c.get("armour")
+                if armour is None or "ray_cl" in e or "damage_kind" in e:
+                    return
+                points = armour["points"]
+                face = f.roll_die(100) if isinstance(points, dict) else None
+                location, ap, reference = f.location_armour(
+                    points, armour.get("table"), face, e.get("pen", 0),
+                    bool(e.get("primitive")), bool(armour.get("primitive")))
+                t.dr = max(0, standing_dr - reference + ap)
+                armour_hit = dict(points=ap, dr=t.dr)
+                if face is not None:
+                    armour_hit.update(location=location, location_d100=face)
+
+            dropped = []
+
+            def drop_lowest(total, dice):
+                # Roll drop_lowest more dice of the same size, then remove
+                # the lowest that many times (earliest first on a tie).
+                sides = int(e["dice"].split("d", 1)[1].split("+")[0].split("-")[0])
+                kept = list(dice) + [f.roll_die(sides) for _ in range(e["drop_lowest"])]
+                for _ in range(e["drop_lowest"]):
+                    low = kept.index(min(kept))
+                    dropped.append(kept.pop(low))
+                return total - sum(dice) + sum(kept), kept
 
             def damage(total, dice):
                 nonlocal precision
                 if substituted:
-                    return (sum(dice) + e["check_bonus"]) * e.get("scale", 1), dice
+                    # Insightful Strike: d20 + Concentration, with its modifiers.
+                    check = e["check_bonus"] + self.skill_mod(i, "concentration")
+                    location_armour()
+                    return (sum(dice) + check) * e.get("scale", 1), dice
+                if e.get("drop_lowest"):
+                    total, dice = drop_lowest(total, dice)
                 if precision_applies():
                     precision = roll(e["precision"])
                 if e.get("best_pair"):
                     alt, faces, _, _ = f.roll_dice_expr(e["dice"])
-                    alt += e.get("bonus", 0) + self.mod(i, "bonus") + extra_damage + cunning
+                    alt += (e.get("bonus", 0) + self.mod(i, "bonus") + strength_damage
+                            + extra_damage + cunning)
                     extra = roll(e["precision"]) if precision_applies() else 0
                     self.events.append(
                         dict(actor=i, damage_pairs=[[total, precision], [alt, extra]])
                     )
                     if alt + extra > total + precision:
                         total, dice, precision = alt, faces, extra
+                location_armour()
                 return total * e.get("scale", 1), dice
 
             beyond_close = "close_range" in e and self.distance(i) > e["close_range"]
@@ -2773,6 +4682,8 @@ class Turn:
                     dream["precision"] = False
                 if self.mod(i, "sovereignty") and e.get("primary"):
                     parts.append(dict(kind="negative", value="4d6"))
+                if hooks.confirmed_crit:
+                    parts += crit_rider_parts(e)
                 for part in parts:
                     kind = part["kind"]
                     raw = max(0, roll(part["value"]) - int(beyond_close and part is e["riders"][0]))
@@ -2785,13 +4696,10 @@ class Turn:
                         resistance = 0
                     if self.mod(j, "sovereignty") and kind not in ("radiant", "force", "divine"):
                         resistance = "immune"
-                    packets.append(
-                        dict(
-                            kind=kind,
-                            raw=raw,
-                            applied=f.typed_damage(raw, resistance),
-                        )
-                    )
+                    packet = dict(kind=kind, raw=raw, applied=f.typed_damage(raw, resistance))
+                    if part.get("critical"):
+                        packet["critical"] = True
+                    packets.append(packet)
                 return packets
 
             phase = max(self.mod(j, "phase"), self.form(j).get("phase", 0))
@@ -2810,6 +4718,8 @@ class Turn:
                     precise = self.feat_receipt(i, "Precise Shot")
                 except ValueError:
                     melee_penalty = 4
+            strength_damage = (0 if substituted
+                               else self.ability_damage(i, e) + self.characteristic_damage(i, e))
             bonus = (
                 close
                 + e["accuracy"]
@@ -2817,6 +4727,7 @@ class Turn:
                 - self.u[i].get("expertise", 0)
                 + delta
                 + self.mod(i, "accuracy")
+                + self.ability_attack(i, e)
                 - penalty
                 - int(beyond_close)
                 - melee_penalty
@@ -2854,6 +4765,7 @@ class Turn:
                     and (
                         punishing
                         or e.get("riders")
+                        or e.get("crit_riders")
                         or e.get("precision")
                         or self.mod(i, "sovereignty")
                         or dream.get("precision")
@@ -2877,18 +4789,11 @@ class Turn:
                     face = f.roll_d20()
                     if self.mod(i, "sovereignty"):
                         face = max(face, f.roll_d20())
-                    failed = not f.d20_success(face, face + e["ray_cl"], sr, False)
-                    self.events.append(
-                        dict(
-                            actor=i,
-                            target=j,
-                            ray=True,
-                            sr=sr,
-                            roll=face,
-                            cl=e["ray_cl"],
-                            resisted=failed,
-                        )
-                    )
+                    penetration = self.spell_mod(i, e, "spell_penetration")
+                    failed = not f.d20_success(face, face + e["ray_cl"] + penetration, sr, False)
+                    event = dict(actor=i, target=j, ray=True, sr=sr, roll=face, cl=e["ray_cl"],
+                                 resisted=failed)
+                    self.events.append(dict(event, penetration=penetration) if penetration else event)
                     return failed
 
                 hooks.after_defense = resisted
@@ -2898,7 +4803,8 @@ class Turn:
                 (
                     0
                     if substituted
-                    else close + e.get("bonus", 0) + self.mod(i, "bonus") + extra_damage + cunning
+                    else close + e.get("bonus", 0) + self.mod(i, "bonus") + strength_damage
+                    + extra_damage + cunning
                 ),
                 e.get("critical", 20),
                 # Owner ruling 2026-12-07: substituted damage keeps the
@@ -2923,13 +4829,24 @@ class Turn:
             t.critical_immune = old_immune or self.form(j).get("critical_immune", False)
             was = t.all_out
             t.all_out = was or bool(self.mod(j, "skip"))
-            event = f.resolve_strike(
-                actor,
-                t,
-                f.Strike(t.name, bonus, e.get("deceptive", 0)),
-                f.STANCES["Guarded"],
-                hooks,
-            )
+            # resolve_strike reads the defender's DR; an active "dr"
+            # modifier raises it for this strike only.
+            card_dr = t.dr
+            t.dr = self.dr(j)
+            try:
+                event = f.resolve_strike(
+                    actor,
+                    t,
+                    f.Strike(t.name, bonus, e.get("deceptive", 0)),
+                    f.STANCES["Guarded"],
+                    hooks,
+                )
+            finally:
+                t.dr = card_dr
+            if armour_hit is not None:
+                event["armour"] = armour_hit
+            if dropped:
+                event["dropped_dice"] = dropped
             if cunning:
                 event["battle_cunning"] = cunning
             if mobility:
@@ -2959,6 +4876,8 @@ class Turn:
             reply = self.window.get("reply")
             self.window = old
             self.events.append(event)
+            if event.get("defense_rolled") and "casting" in self.u[j]:
+                self.u[j]["casting"]["distracted"] = True
             self.struck(i, j, event, e)
             if self.adaptive(j):
                 u["incoming"] = u.get("incoming", 0) + 1
@@ -3173,6 +5092,7 @@ class Turn:
                     for k, n in zip(owned, upkeep["pools"]):
                         unit_state["left"][k] = n
             if not self.present(i):
+                self.entangle_tick(i, absent=True)
                 self.s["index"] += 1
                 return dict(actor=i, absent=True, dice=self.dice, events=self.events)
             dream = u.get("dream", {})
@@ -3200,15 +5120,18 @@ class Turn:
             u["swift_debt"] = upkeep["swift_debt"]
             for k, n in zip(owned, upkeep["pools"]):
                 u["left"][k] = n
+            recharge_rolls(i, self.rules[i], u, self.events)
             skipped = actor.begin_own_turn() or self.disabled(i) or bool(self.mod(i, "forgo_turn"))
             if skipped and self.s.get("trace_choices"):
                 causes = ["incapacitated"] if actor.incapacitated else []
                 causes.extend(
                     m["group"]
                     for m in u["mods"]
-                    if m["stat"] in ("skip", "forgo_turn") and m["value"] > 0
+                    if m["stat"] in ("skip", "dazed", "forgo_turn") and m["value"] > 0
                 )
                 self.events.append(dict(actor=i, turn_suppression=sorted(set(causes))))
+            if skipped and "casting" in u:
+                self.casting_lost(i, "turn lost")
             self.pending_expertise = None
             expertise = integer(
                 plan.get("expertise", 0), 0, min(5, max(0, self.c[i].get("bab", 0)))
@@ -3239,6 +5162,7 @@ class Turn:
                 receipt = self.feat_receipt(i, "Power Attack")
                 u["power_attack"] = deepcopy(amount)
                 self.events.append(dict(actor=i, power_attack_declaration=amount, source=receipt))
+            self.entangle_tick(i)
             self.start_effects(i)
             hold = u.get("holding")
             if hold:
@@ -3250,6 +5174,7 @@ class Turn:
                     self.effect(i, hold["pulse"])
                 else:
                     self.effect(i, hold["pulse"])
+            self.dot_tick(i)
             if not skipped and not self.done():
                 spent_main = self.prepare_action(plan)
                 desired = plan.get("form", self.form(i).get("auto"))
@@ -3300,6 +5225,8 @@ class Turn:
                         "recovery requires a main action",
                     )
                     u["spent"].clear()
+                if "casting" in u and u["casting"]["turn"] != u["turns"]:
+                    self.casting_lost(i, "no concentration")
                 self.fire(i, "end")
             self.opposing_windows(i)
             self.expire(i, "end")

@@ -1,0 +1,413 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Faiths and Pantheons — Deities, Feats, Items, Templates & Companions
+#   - Section 1: Chultan & Monster Deities Not in Prior Books (17, pp. 144, 220–221)
+#   - Section 2: F&P-Exclusive Appendix Feat (1, p. 214)
+#   - Section 3: F&P Ceremonial & Divine Items (2, pp. 185, 197)
+#   - Section 4: Acquired & Transcendence Templates (2, pp. 184, 191)
+#   - Section 5: Techsmith Gondsman Construct Statblocks (2, p. 206)
+#   - Section 6: Elemental Archon & Techsmith Companion Scaling (9, pp. 190, 206)
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - Faerunian, Mulhorandi, Drow, Dwarven, Elven, Gnome, Halfling, Orc, Dead,
+#     and core Monster deities already authored in `frcs`, `phb`, `complete_divine`,
+#     `races_of_stone`, `races_of_the_wild`, `races_of_the_dragon`, `stormwrack`,
+#     `frostburn`, `lords_of_madness`, `libris_mortis`, `book_of_vile_darkness`,
+#     and `lost_empires_of_faerun` are omitted here.
+#   - Repose domain (`sandstorm`), Surelife (`sandstorm`), Undeath to Death (`phb`),
+#     and the 10 reprinted Appendix feats (Divine Might, Divine Vengeance,
+#     Empower Turning, Eschew Materials, Heighten Turning, Jack of All Trades,
+#     Quicken Turning, Reach Spell, Sacred Spell, Superior Expertise — already in
+#     `phb`, `complete_divine`, `complete_warrior`, `complete_adventurer`,
+#     `libris_mortis`, `oriental_adventures`, and `deites_and_demigods`) are
+#     omitted to preserve global ID uniqueness.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Chultan & Appendix Monster Deities (17, pp. 144, 220–221)
+# ------------------------------------------------------------------------------
+
+[[deities]]
+id = "Sseth"
+name = "Sseth"
+alignment = "CE"
+domains = ["Air", "Animal", "Chaos", "Evil", "Knowledge", "Magic", "Planning", "Scalykind", "Trickery"]
+favored_weapon = "Longsword"
+pantheon = "Chultan"
+page = 144
+
+[[deities]]
+id = "Baphomet"
+name = "Baphomet"
+alignment = "CE"
+domains = ["Animal", "Chaos", "Evil", "Hatred", "Retribution", "Strength"]
+favored_weapon = "Glaive"
+pantheon = "Monster"
+page = 220
+
+[[deities]]
+id = "Diinkarazan"
+name = "Diinkarazan"
+alignment = "CE"
+domains = ["Chaos", "Destruction", "Evil", "Madness", "Trickery"]
+favored_weapon = "Heavy Mace"
+pantheon = "Monster"
+page = 220
+
+[[deities]]
+id = "Gzemnid"
+name = "Gzemnid"
+alignment = "CE"
+domains = ["Air", "Chaos", "Evil", "Illusion", "Trickery"]
+favored_weapon = "Unarmed Strike"
+pantheon = "Monster"
+page = 220
+
+[[deities]]
+id = "Ilxendren"
+name = "Ilxendren"
+alignment = "CE"
+domains = ["Chaos", "Destruction", "Evil", "Hatred", "Ocean"]
+favored_weapon = "Short Sword"
+pantheon = "Monster"
+page = 221
+
+[[deities]]
+id = "Karontor"
+name = "Karontor"
+alignment = "NE"
+domains = ["Animal", "Destruction", "Evil", "Hatred", "Strength"]
+favored_weapon = "Heavy Flail"
+pantheon = "Monster"
+page = 221
+
+[[deities]]
+id = "Khurgorbaeyag"
+name = "Khurgorbaeyag"
+alignment = "LE"
+domains = ["Domination", "Evil", "Hatred", "Law", "War"]
+favored_weapon = "Whip"
+pantheon = "Monster"
+page = 221
+
+[[deities]]
+id = "Kostchtchie"
+name = "Kostchtchie"
+alignment = "CE"
+domains = ["Chaos", "Evil", "Fury", "Strength", "War", "Winter"]
+favored_weapon = "Maul"
+pantheon = "Monster"
+page = 221
+
+[[deities]]
+id = "Kuraulyek"
+name = "Kuraulyek"
+alignment = "NE"
+domains = ["Air", "Evil", "Kobold", "Trickery"]
+favored_weapon = "Spear"
+pantheon = "Monster"
+page = 221
+
+[[deities]]
+id = "Nomog-Geaya"
+name = "Nomog-Geaya"
+alignment = "LE"
+domains = ["Evil", "Law", "Strength", "Tyranny", "War"]
+favored_weapon = "Longsword"
+pantheon = "Monster"
+page = 221
+
+[[deities]]
+id = "Null"
+name = "Null"
+alignment = "LN"
+domains = ["Death", "Fate", "Knowledge", "Law", "Repose", "Scalykind"]
+favored_weapon = "Unarmed Strike"
+pantheon = "Monster"
+page = 221
+
+[[deities]]
+id = "Parrafaire"
+name = "Parrafaire"
+alignment = "CN"
+domains = ["Cavern", "Chaos", "Craft", "Knowledge", "Protection"]
+favored_weapon = "Heavy Mace"
+pantheon = "Monster"
+page = 221
+
+[[deities]]
+id = "Pazrael"
+name = "Pazrael (Pazuzu)"
+alignment = "CE"
+domains = ["Air", "Animal", "Chaos", "Evil", "Pestilence"]
+favored_weapon = "Quarterstaff"
+pantheon = "Monster"
+page = 221
+
+[[deities]]
+id = "Persana"
+name = "Persana"
+alignment = "TN"
+domains = ["Celerity", "Craft", "Liberation", "Protection", "Water"]
+favored_weapon = "Trident"
+pantheon = "Monster"
+page = 221
+
+[[deities]]
+id = "Psilofyr"
+name = "Psilofyr"
+alignment = "LN"
+domains = ["Cavern", "Community", "Healing", "Law", "Plant", "Protection"]
+favored_weapon = "Unarmed Strike"
+pantheon = "Monster"
+page = 221
+
+[[deities]]
+id = "Ramenos"
+name = "Ramenos"
+alignment = "CE"
+domains = ["Animal", "Chaos", "Destruction", "Evil", "Water"]
+favored_weapon = "Greatclub"
+pantheon = "Monster"
+page = 221
+
+[[deities]]
+id = "Sess'innek"
+name = "Sess'innek"
+alignment = "CE"
+domains = ["Chaos", "Destruction", "Domination", "Evil", "Scalykind", "Trickery"]
+favored_weapon = "Heavy Flail"
+pantheon = "Monster"
+page = 221
+
+# ------------------------------------------------------------------------------
+# Section 2: Faiths and Pantheons-Exclusive Appendix Feat (1, p. 214)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Lycanthropic Spell"
+name = "Lycanthropic Spell"
+feat_types = ["Metamagic"]
+requirements = [
+  { any = [
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Control Shape" }], excluded = [], min_count = 1 } },
+    { skill_ranks = { specs = [{ name = "Control Shape", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  ] },
+]
+summary = "Req: Lycanthrope, and either Improved Control Shape or Control Shape 8 ranks. Complete verbal and somatic components and cast any known spells normally while in your lycanthropic animal form (+0 slot adjustment)."
+page = 214
+
+# ------------------------------------------------------------------------------
+# Section 3: Ceremonial & Divine Items (2, pp. 185, 197)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Tyche's Blood"
+name = "Tyche's Blood"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+summary = "Ingested sacred ordeal poison used for initiation into the Auspician order (Fort DC 22; Initial: 2d6 Con; Secondary: 1d6 Con and 1d6 Str; candidates may use the Luck domain granted power reroll but no magical poison protections)."
+page = 185
+
+[[equipment]]
+id = "Tears of Evergold"
+name = "Tears of Evergold"
+cost_gp = 150.0
+weight_lb = 1.0
+type_tags = ["Magic", "Potion", "Consumable"]
+slot = "none"
+summary = "Faint enchantment/transmutation, CL 8th. Vial of golden Sunite tears distilled by an 8th-level Heartwarder, functioning either as holy water against undead and evil outsiders or as an elixir of love (Will DC 14)."
+page = 197
+
+# ------------------------------------------------------------------------------
+# Section 4: Templates (2, pp. 184, 191)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Zin-Carla"
+name = "Zin-Carla (Spirit-Wraith)"
+kind = "acquired"
+playability = "non_playable"
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Augmented"]
+vision = ["Darkvision (120 ft.)"]
+type_tags = ["Template", "Acquired", "Undead"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Lolth's Puppet (Bound to Creator's Mental Command)" }, source = { source = "F&P p.184", reason = "Zin-Carla thralldom" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Turn Immunity (Cannot Be Turned or Rebuked)" }, source = { source = "F&P p.184", reason = "Zin-Carla divine warding" } },
+]
+summary = "Acquired undead spirit-wraith template bestowed by Lolth onto a slain drow warrior's corpse for a Matron Mother or 9th-level Arachne (LA —, non-playable thrall). Type becomes Undead (Augmented), alignment becomes True Neutral, and all current/future HD become d12s (Con —) while retaining all living class levels, feats, skills, and combat prowess; immune to turning/rebuking and mind-affecting effects, crumbling to irrecoverable dust once its single divine task is fulfilled."
+page = 184
+
+[[templates]]
+id = "Elemental Archon Transcendence"
+name = "Elemental Archon Transcendence"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 0
+type_override = "Elemental"
+subtypes = ["Augmented"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired", "Elemental"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Elemental Immunities (Poison, Sleep, Paralysis, Stunning, Critical Hits & Flanking)" }, source = { source = "F&P p.191", reason = "Elemental Archon 10th-level Transcendence" } },
+]
+summary = "10th-level Elemental Archon apotheosis template: creature type becomes Elemental (with [Air], [Earth], [Fire], or [Water] subtype matching patron deity), granting Darkvision 60 ft. and full elemental immunities to poison, sleep, paralysis, stunning, flanking, and critical hits."
+page = 191
+
+# ------------------------------------------------------------------------------
+# Section 5: Techsmith Gondsman Construct Statblocks (2, p. 206)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Gondsman (Small)"
+name = "Gondsman, Small"
+size = "S"
+speed_feet = 20
+creature_type = "Construct"
+ability_adjustments = { STR = 2, DEX = 4, INT = -6, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Construct Traits" }, source = { source = "F&P p.206", reason = "Gondsman construct" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "F&P p.206", reason = "Small Gondsman chassis" } } }, source = { source = "F&P p.206", reason = "Gondsman (Small)" } },
+]
+summary = "Small mechanical wood-and-iron construct companion built by a Techsmith of Gond (LA —). Base 4d10 HD (scales to Techsmith level + 3 HD); Str 13, Dex 14, Con —, Int 4, Wis 13, Cha 6; speed 20 ft.; +5 natural armor; slam 1d4+1 (or proficient with weapons/armor known by its Techsmith); Construct traits; vulnerable to rusting grasp and warp wood; repaired for 1d8 hp via 1 hour and 10 gp materials."
+page = 206
+
+[[races]]
+id = "Gondsman (Medium)"
+name = "Gondsman, Medium"
+size = "M"
+speed_feet = 30
+creature_type = "Construct"
+ability_adjustments = { STR = 4, DEX = 2, INT = -6, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Construct Traits" }, source = { source = "F&P p.206", reason = "Gondsman construct" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "F&P p.206", reason = "Medium Gondsman chassis" } } }, source = { source = "F&P p.206", reason = "Gondsman (Medium)" } },
+]
+summary = "Medium mechanical wood-and-iron construct companion built by a Techsmith of Gond (LA —). Base 4d10 HD (scales to Techsmith level + 3 HD); Str 15, Dex 12, Con —, Int 4, Wis 13, Cha 6; speed 30 ft.; +5 natural armor; slam 1d6+2 (or proficient with weapons/armor known by its Techsmith); Construct traits; vulnerable to rusting grasp and warp wood; repaired for 1d8 hp via 1 hour and 10 gp materials."
+page = 206
+
+# ------------------------------------------------------------------------------
+# Section 6: Companion Progression (Elemental Archon & Techsmith, pp. 190, 206)
+# ------------------------------------------------------------------------------
+
+[[companion_mods]]
+id = "MephitUnderling_1"
+companion_type = "Mephit Underling"
+master_variable = "MephitUnderlingLVL"
+master_level = 1
+hit_dice_bonus = 0
+abilities = ["Empathic Link (1 mile)", "Improved Evasion", "Shared Saving Throws"]
+page = 190
+
+[[companion_mods]]
+id = "MephitUnderling_3"
+companion_type = "Mephit Underling"
+master_variable = "MephitUnderlingLVL"
+master_level = 3
+hit_dice_bonus = 2
+abilities = ["Sycophantic Fawning (+1 morale per mephit)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 190
+
+[[companion_mods]]
+id = "MephitUnderling_6"
+companion_type = "Mephit Underling"
+master_variable = "MephitUnderlingLVL"
+master_level = 6
+hit_dice_bonus = 2
+abilities = ["Improved Empathic Link (20 miles)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 190
+
+[[companion_mods]]
+id = "MephitUnderling_9"
+companion_type = "Mephit Underling"
+master_variable = "MephitUnderlingLVL"
+master_level = 9
+hit_dice_bonus = 2
+abilities = ["Slavish Sacrifice (absorb lethal blow within 100 ft.)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 190
+
+[[companion_mods]]
+id = "Gondsman_1"
+companion_type = "Gondsman"
+master_variable = "GondsmanLVL"
+master_level = 1
+hit_dice_bonus = 0
+abilities = ["Shared Weapon & Armor Proficiencies", "Loyal Bodyguard"]
+page = 206
+
+[[companion_mods]]
+id = "Gondsman_3"
+companion_type = "Gondsman"
+master_variable = "GondsmanLVL"
+master_level = 3
+hit_dice_bonus = 2
+abilities = ["Chassis Upgrade (+2 HD, +1 Natural Armor, +1 Str)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "1", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 206
+
+[[companion_mods]]
+id = "Gondsman_5"
+companion_type = "Gondsman"
+master_variable = "GondsmanLVL"
+master_level = 5
+hit_dice_bonus = 2
+abilities = ["Telepathic Link (1 mile)", "Chassis Upgrade (+4 HD)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "1", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 206
+
+[[companion_mods]]
+id = "Gondsman_7"
+companion_type = "Gondsman"
+master_variable = "GondsmanLVL"
+master_level = 7
+hit_dice_bonus = 2
+abilities = ["Chassis Upgrade (+6 HD)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "1", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 206
+
+[[companion_mods]]
+id = "Gondsman_10"
+companion_type = "Gondsman"
+master_variable = "GondsmanLVL"
+master_level = 10
+hit_dice_bonus = 3
+abilities = ["Masterwork Chassis (+9 HD total = 13d10 HD)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 206

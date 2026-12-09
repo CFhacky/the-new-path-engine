@@ -1,0 +1,743 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Races of the Dragon — Chapters 1–4 & 6: Playable Races, Templates, Rites &
+# Racial Substitution Levels
+#
+# Governance & Cross-Book Deduplication Notes:
+# - Base `Kobold` is authored in `mm` (updated with Dragonblood subtype & Web
+#   Enhancement traits via `rotd:acf:kobold_dragonblood_and_slight_build` below).
+# - Environmental Kobold variants (`Aquatic Kobold`, `Arctic Kobold`,
+#   `Desert Kobold`, `Earth Kobold`, `Jungle Kobold`) belong to `unearthed_arcana`.
+# - Core Chromatic & Metallic `Half-Dragon` templates (10) belong to `mm`;
+#   Chapter 4's 30 expanded Gem, Planar, Lung, and Regional `Half-Dragon`
+#   varieties (Table 4-4, pp. 69–72) are authored below.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Chapter 2: Playable Race — Spellscale (pp. 21–25)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Spellscale"
+name = "Spellscale"
+branch_axis = "base"
+counts_as = ["Dragonblood"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Dragonblood"]
+ability_adjustments = { CON = -2, CHA = 2 }
+favored_class = "Sorcerer"
+vision = ["Low-light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Blood-Quickening Meditations (Ex/Su, 1 hr daily meditation -> 24-hr draconic deity boon)" }, source = { source = "races_of_the_dragon", reason = "Spellscale racial trait" } },
+]
+summary = "Medium Humanoid (Dragonblood); +2 Cha, -2 Con; speed 30 ft.; Low-light vision; automatic languages Common and Draconic; Blood-Quickening Meditations (1 hr daily meditation attunes blood to 1 of 11 draconic deities for 24 hrs: Aasterinian [+1/2 lvl Disguise, 3/day Improved Counterspell], Astilabor [+1/2 lvl Appraise, continuous Eschew Materials], Bahamut [3/day +2d6 good damage on damaging spell vs. evil], Chronepsis [+1/2 lvl Listen & Spot, 3/day Silent Spell at +0 slot/time], Falazure [1/day inflict light wounds SLA or +1 Necromancy DC], Garyx [3/day Widen Spell at +0 slot/time], Hlal [+1/2 lvl Perform (Storytelling), 3/day Heighten Spell +1 at +0 slot/time], Io [+1/2 lvl Spellcraft, 3/day Empower Spell at +1 slot], Lendys [+1/2 lvl Concentration, 3/day Still Spell at +0 slot/time], Tamara [use cure spell-trigger items & +2 Heal], Tiamat [3/day +2d6 evil damage on damaging spell vs. good]); Favored Class: Sorcerer; LA +0."
+page = 21
+
+# ------------------------------------------------------------------------------
+# Chapter 1 & Chapter 4: Playable Templates (Dragonborn, Draconic, Half-Dragons)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Dragonborn"
+name = "Dragonborn of Bahamut"
+kind = "acquired"
+playable = true
+playability = "playable"
+level_adjustment = 0
+cr_adjustment = 0
+ability_adjustments = { DEX = -2, CON = 2 }
+subtypes = ["Dragonblood"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG", "LN", "TN", "CN"] } },
+  { race_matches = { specs = [{ kind = "creature_type", value = "Humanoid" }], min_count = 1 } },
+  { stat = { stat = "INT", min = 3 } },
+]
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Dragonblood & Dual Racial Identity (counts as Dragon and original race)" }, source = { source = "races_of_the_dragon", reason = "Dragonborn template" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Dodge Bonus vs. Dragons (+2 dodge AC vs. Dragon type)" }, source = { source = "races_of_the_dragon", reason = "Dragonborn template" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Frightful Presence (Ex)" }, source = { source = "races_of_the_dragon", reason = "Dragonborn template" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Draconic Aspect (Heart [line breath 1d8 + 1d8/3 HD], Mind [sleep/paralysis immunity + scaling darkvision/blindsense], or Wings [+10 Jump, glide 30 ft., fly 30 ft. at 6 HD])" }, source = { source = "races_of_the_dragon", reason = "Dragonborn template" } },
+]
+summary = "Acquired LA +0 template via Rite of Rebirth (non-evil Humanoid, Int >= 3; 24-hr fast + 24-hr sleep in 100 gp metallic egg): retains original size, base speeds, subtypes, ability adjustments, and automatic languages while losing other racial traits; +2 Con, -2 Dex; gains Dragonblood subtype, Draconic language, +2 dodge AC vs. Dragons, immunity to dragon frightful presence, Fighter favored class (plus free Paladin multiclassing), and permanent choice of 1 Draconic Aspect — Heart (Su: 5 ft./HD [max 100 ft.] line breath every 1d4 rds dealing 1d8 + 1d8/3 HD acid, cold, electricity, or fire chosen per use, Ref DC 10 + 1/2 HD + Con mod half), Mind (Ex: immune magic sleep/paralysis, +2 racial Listen/Search/Spot, Low-light 2x [3x at 9 HD, 4x at 12 HD], Darkvision 30/60/90/120 ft. at 1/6/9/12 HD, Blindsense 30 ft. at 15 HD), or Wings (Ex: +10 racial Jump, glide 30 ft. average, fly 30 ft. average at 6 HD [Con mod rds, tireless at 12 HD] + piercing dive double damage)."
+page = 8
+
+[[templates]]
+id = "Draconic Creature"
+name = "Draconic Creature"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 1
+cr_adjustment = 1
+ability_adjustments = { STR = 2, CON = 2, CHA = 2 }
+subtypes = ["Dragonblood"]
+vision = ["Darkvision (60 ft.)", "Low-light"]
+natural_attacks = [
+  { name = "Claw", count = 2, damage = "1d3", types = ["Weapon", "Natural", "Melee", "Slashing", "Piercing"] },
+]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Draconic Creature natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Draconic Creature natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Intimidate,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_the_dragon", reason = "Draconic Creature skills" } } }, source = { source = "races_of_the_dragon", reason = "Draconic Creature skills" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Draconic Saves (+4 racial vs. magic sleep and paralysis)" }, source = { source = "races_of_the_dragon", reason = "Draconic Creature trait" } },
+]
+summary = "Inherited template for any corporeal living non-dragon creature (Animals become Magical Beasts): gains Dragonblood subtype, +2 Str, +2 Con, +2 Cha, +1 natural armor, Darkvision 60 ft., Low-light vision, 2 claw attacks (1d3 Medium), +4 racial bonus on saves vs. magic sleep and paralysis, +2 racial Intimidate and Spot; CR +1, LA +1."
+page = 74
+
+# Expanded Non-MM Half-Dragon Varieties (Table 4-4, pp. 69–72)
+
+[[templates]]
+id = "Half-Dragon (Amethyst)"
+name = "Half-Dragon (Amethyst)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } },
+]
+summary = "Inherited template (any neutral alignment): Dragon type (d12 RHD), +8 Str, +2 Con, +2 Int, +2 Cha, +4 NA, claws (1d4 M) & bite (1d6 M), wings if Large+ (fly 2x land, max 120 ft. avg), Darkvision 60 ft., Low-light vision, immune sleep, paralysis, and poison; 1/day 60-ft. line of 6d8 force (Ref DC 10 + 1/2 HD + Con mod half); CR +2, LA +3."
+page = 70
+
+[[templates]]
+id = "Half-Dragon (Battle)"
+name = "Half-Dragon (Battle)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } },
+]
+summary = "Inherited template (any good alignment): Dragon type, +8 Str, +2 Con, +2 Int, +2 Cha, +4 NA, claws & bite, wings if Large+, Darkvision 60 ft., Low-light vision, immune sleep, paralysis, and sonic; 1/day 30-ft. cone of 6d8 sonic energy (Ref half); CR +2, LA +3."
+page = 70
+
+[[templates]]
+id = "Half-Dragon (Brown)"
+name = "Half-Dragon (Brown)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } },
+]
+summary = "Inherited template (any evil alignment): Dragon type, +8 Str, +2 Con, +2 Int, +2 Cha, +4 NA, claws & bite (wingless), Darkvision 60 ft., Low-light vision, immune sleep, paralysis, and acid; 1/day 60-ft. line of 6d8 acid (Ref half); CR +2, LA +3."
+page = 70
+
+[[templates]]
+id = "Half-Dragon (Chaos)"
+name = "Half-Dragon (Chaos)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } },
+]
+summary = "Inherited template (any chaotic alignment): Dragon type, +8 Str, +2 Con, +2 Int, +2 Cha, +4 NA, claws & bite, wings if Large+, Darkvision 60 ft., Low-light vision, immune sleep, paralysis, and confusion/insanity; 1/day 60-ft. line of 6d8 random energy (acid, cold, electricity, fire, or sonic, Ref half); CR +2, LA +3."
+page = 70
+
+[[templates]]
+id = "Half-Dragon (Chiang Lung)"
+name = "Half-Dragon (Chiang Lung)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } },
+]
+summary = "Inherited template (any lawful alignment): Dragon type, +8 Str, +2 Con, +2 Int, +2 Cha, +4 NA, claws & bite (wingless), water breathing, Darkvision 60 ft., Low-light vision, immune sleep, paralysis, and water/drowning effects (1/dayobscuring mist/rain breath); CR +2, LA +3."
+page = 70
+
+[[templates]]
+id = "Half-Dragon (Crystal)"
+name = "Half-Dragon (Crystal)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } },
+]
+summary = "Inherited template (chaotic neutral): Dragon type, +8 Str, +2 Con, +2 Int, +2 Cha, +4 NA, claws & bite, wings if Large+, Darkvision 60 ft., Low-light vision, immune sleep, paralysis, and cold; 1/day 30-ft. cone of 6d8 brilliant light (Ref half, Fort negates 1d4-rd blindness); CR +2, LA +3."
+page = 70
+
+[[templates]]
+id = "Half-Dragon (Deep)"
+name = "Half-Dragon (Deep)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } },
+]
+summary = "Inherited template (chaotic evil): Dragon type, +8 Str, +2 Con, +2 Int, +2 Cha, +4 NA, claws & bite, wings if Large+, Darkvision 60 ft., Low-light vision, immune sleep, paralysis, and charm; 1/day 30-ft. cone of 6d8 flesh-corrosive acid gas (Fort half); CR +2, LA +3."
+page = 70
+
+[[templates]]
+id = "Half-Dragon (Emerald)"
+name = "Half-Dragon (Emerald)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } },
+]
+summary = "Inherited template (lawful neutral): Dragon type, +8 Str, +2 Con, +2 Int, +2 Cha, +4 NA, claws & bite, wings if Large+, Darkvision 60 ft., Low-light vision, immune sleep, paralysis, and sonic; 1/day 30-ft. cone of 6d8 keening sonic energy (Ref half); CR +2, LA +3."
+page = 70
+
+[[templates]]
+id = "Half-Dragon (Ethereal)"
+name = "Half-Dragon (Ethereal)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } },
+]
+summary = "Inherited template (any neutral alignment): Dragon type, +8 Str, +2 Con, +2 Int, +2 Cha, +4 NA, claws & bite, wings if Large+, Darkvision 60 ft., Low-light vision, immune sleep, paralysis, and ether cyclones; 1/day 30-ft. cone of 6d8 force affecting Material and Ethereal creatures (Ref half); CR +2, LA +3."
+page = 70
+
+[[templates]]
+id = "Half-Dragon (Fang)"
+name = "Half-Dragon (Fang)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } },
+]
+summary = "Inherited template (chaotic neutral or chaotic evil): Dragon type, +8 Str, +2 Con, +2 Int, +2 Cha, +4 NA, claws & bite deal damage as one size larger (1d6/1d8 M; replaces breath weapon), wings if Large+, Darkvision 60 ft., Low-light vision, immune sleep, paralysis, and ability drain; CR +2, LA +3."
+page = 71
+
+[[templates]]
+id = "Half-Dragon (Force)"
+name = "Half-Dragon (Force)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } },
+]
+summary = "Inherited template (any neutral alignment): Dragon type, +8 Str, +2 Con, +2 Int, +2 Cha, +4 NA, claws & bite, wings if Large+, Darkvision 60 ft., Low-light vision, immune sleep, paralysis, and force effects; 1/day 30-ft. cone of 6d8 force (Ref half); CR +2, LA +3."
+page = 71
+
+[[templates]]
+id = "Half-Dragon (Howling)"
+name = "Half-Dragon (Howling)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } },
+]
+summary = "Inherited template (chaotic evil or chaotic neutral): Dragon type, +8 Str, +2 Con, +2 Int, +2 Cha, +4 NA, claws & bite, wings if Large+, Darkvision 60 ft., Low-light vision, immune sleep, paralysis, and sonic; 1/day 30-ft. cone of 6d8 howling sonic energy (Ref half); CR +2, LA +3."
+page = 71
+
+[[templates]]
+id = "Half-Dragon (Li Lung)"
+name = "Half-Dragon (Li Lung)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } },
+]
+summary = "Inherited template (any neutral alignment): Dragon type, +8 Str, +2 Con, +2 Int, +2 Cha, +4 NA, claws & bite (wingless), Darkvision 60 ft., Low-light vision, immune sleep, paralysis, andsonic/deafening roar; 1/day 30-ft. concussive roar cone dealing 4d8 sonic/bludgeoning (Ref half); CR +2, LA +3."
+page = 71
+
+[[templates]]
+id = "Half-Dragon (Lung Wang)"
+name = "Half-Dragon (Lung Wang)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } },
+]
+summary = "Inherited template (any neutral alignment): Dragon type, +8 Str, +2 Con, +2 Int, +2 Cha, +4 NA, claws & bite (wingless), water breathing, Darkvision 60 ft., Low-light vision, immune sleep, paralysis, and fire; 1/day 30-ft. cone of 6d8 scalding steam (fire, Ref half, works underwater); CR +2, LA +3."
+page = 71
+
+[[templates]]
+id = "Half-Dragon (Oceanus)"
+name = "Half-Dragon (Oceanus)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } },
+]
+summary = "Inherited template (neutral good): Dragon type, +8 Str, +2 Con, +2 Int, +2 Cha, +4 NA, claws & bite, wings if Large+, amphibious, Darkvision 60 ft., Low-light vision, immune sleep, paralysis, and electricity; 1/day 60-ft. line of 6d8 lightning (Ref half); CR +2, LA +3."
+page = 71
+
+[[templates]]
+id = "Half-Dragon (Pan Lung)"
+name = "Half-Dragon (Pan Lung)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } },
+]
+summary = "Inherited template (lawful neutral): Dragon type, +8 Str, +2 Con, +2 Int, +2 Cha, +4 NA, claws & bite (wingless), water breathing, Darkvision 60 ft., Low-light vision, immune sleep, paralysis, and poison; 3/day charm monster / water walk SLA equivalent in place of breath weapon; CR +2, LA +3."
+page = 71
+
+[[templates]]
+id = "Half-Dragon (Prismatic)"
+name = "Half-Dragon (Prismatic)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } },
+]
+summary = "Inherited template (any neutral alignment): Dragon type, +8 Str, +2 Con, +2 Int, +2 Cha, +4 NA, claws & bite, wings if Large+, Darkvision 60 ft., Low-light vision, immune sleep, paralysis, and blindness; 1/day breath ray functioning as searing light (CL 8th, 60-ft. range); CR +2, LA +3."
+page = 71
+
+[[templates]]
+id = "Half-Dragon (Pyroclastic)"
+name = "Half-Dragon (Pyroclastic)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } },
+]
+summary = "Inherited template (lawful evil or neutral evil): Dragon type, +8 Str, +2 Con, +2 Int, +2 Cha, +4 NA, claws & bite, wings if Large+, Darkvision 60 ft., Low-light vision, immune sleep, paralysis, and choice of fire or sonic; 1/day 30-ft. cone of 6d8 pyroclastic ash (half fire, half sonic, Ref half); CR +2, LA +3."
+page = 71
+
+[[templates]]
+id = "Half-Dragon (Radiant)"
+name = "Half-Dragon (Radiant)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } },
+]
+summary = "Inherited template (lawful good): Dragon type, +8 Str, +2 Con, +2 Int, +2 Cha, +4 NA, claws & bite, wings if Large+, Darkvision 60 ft., Low-light vision, immune sleep, paralysis, and blindness/light; 1/day 60-ft. line of 6d8 radiant force (Ref half); CR +2, LA +3."
+page = 71
+
+[[templates]]
+id = "Half-Dragon (Rust)"
+name = "Half-Dragon (Rust)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } },
+]
+summary = "Inherited template (lawful neutral or lawful evil): Dragon type, +8 Str, +2 Con, +2 Int, +2 Cha, +4 NA, claws & bite, wings if Large+, Darkvision 60 ft., Low-light vision, immune sleep, paralysis, and acid; 1/day 60-ft. line of 6d8 acid (Ref half); CR +2, LA +3."
+page = 71
+
+[[templates]]
+id = "Half-Dragon (Sand)"
+name = "Half-Dragon (Sand)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } },
+]
+summary = "Inherited template (chaotic neutral): Dragon type, +8 Str, +2 Con, +2 Int, +2 Cha, +4 NA, claws & bite, wings if Large+, Darkvision 60 ft., Low-light vision, immune sleep, paralysis, and fire; 1/day 30-ft. cone of 6d8 flaying grit (slashing, Ref half); CR +2, LA +3."
+page = 71
+
+[[templates]]
+id = "Half-Dragon (Sapphire)"
+name = "Half-Dragon (Sapphire)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } },
+]
+summary = "Inherited template (lawful neutral): Dragon type, +8 Str, +2 Con, +2 Int, +2 Cha, +4 NA, claws & bite, wings if Large+, Darkvision 60 ft., Low-light vision, immune sleep, paralysis, and electricity; 1/day 30-ft. cone of 6d8 sonic energy (Ref half); CR +2, LA +3."
+page = 72
+
+[[templates]]
+id = "Half-Dragon (Shadow)"
+name = "Half-Dragon (Shadow)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } },
+]
+summary = "Inherited template (chaotic evil): Dragon type, +8 Str, +2 Con, +2 Int, +2 Cha, +4 NA, claws & bite, wings if Large+, Darkvision 60 ft., Low-light vision, immune sleep, paralysis, and energy drain; 1/day 30-ft. cone of billowing shadows bestowing 1 negative level (Ref DC 10 + 1/2 HD + Con mod negates); CR +2, LA +3."
+page = 72
+
+[[templates]]
+id = "Half-Dragon (Shen Lung)"
+name = "Half-Dragon (Shen Lung)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } },
+]
+summary = "Inherited template (lawful neutral, neutral, or chaotic neutral): Dragon type, +8 Str, +2 Con, +2 Int, +2 Cha, +4 NA, claws & bite (wingless), water breathing, Darkvision 60 ft., Low-light vision, immune sleep, paralysis, electricity, and poison (1/day bless/protection from evil aura); CR +2, LA +3."
+page = 72
+
+[[templates]]
+id = "Half-Dragon (Song)"
+name = "Half-Dragon (Song)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } },
+]
+summary = "Inherited template (chaotic good or chaotic neutral): Dragon type, +8 Str, +2 Con, +2 Int, +2 Cha, +4 NA, claws & bite, wings if Large+, Darkvision 60 ft., Low-light vision, immune sleep, paralysis, electricity, and poison; 1/day 30-ft. cone of 6d8 electrically charged gas (Ref half); CR +2, LA +3."
+page = 72
+
+[[templates]]
+id = "Half-Dragon (Styx)"
+name = "Half-Dragon (Styx)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } },
+]
+summary = "Inherited template (neutral evil): Dragon type, +8 Str, +2 Con, +2 Int, +2 Cha, +4 NA, claws & bite, wings if Large+, amphibious, Darkvision 60 ft., Low-light vision, immune sleep, paralysis, disease, and poison; 1/day 60-ft. line of 6d8 Stygian acid (Ref half); CR +2, LA +3."
+page = 72
+
+[[templates]]
+id = "Half-Dragon (Tarterian)"
+name = "Half-Dragon (Tarterian)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } },
+]
+summary = "Inherited template (neutral evil or chaotic evil): Dragon type, +8 Str, +2 Con, +2 Int, +2 Cha, +4 NA, claws & bite, wings if Large+, Darkvision 60 ft., Low-light vision, immune sleep, paralysis, and compulsion; 1/day 60-ft. line of 6d8 concussive force (Ref half); CR +2, LA +3."
+page = 72
+
+[[templates]]
+id = "Half-Dragon (T'ien Lung)"
+name = "Half-Dragon (T'ien Lung)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } },
+]
+summary = "Inherited template (lawful good, lawful neutral, or lawful evil): Dragon type, +8 Str, +2 Con, +2 Int, +2 Cha, +4 NA, claws & bite (wingless), water breathing, Darkvision 60 ft., Low-light vision, immune sleep, paralysis, and fire; 1/day 30-ft. cone of 6d8 celestial fire (Ref half); CR +2, LA +3."
+page = 72
+
+[[templates]]
+id = "Half-Dragon (Topaz)"
+name = "Half-Dragon (Topaz)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } },
+]
+summary = "Inherited template (chaotic neutral): Dragon type, +8 Str, +2 Con, +2 Int, +2 Cha, +4 NA, claws & bite, wings if Large+, amphibious, Darkvision 60 ft., Low-light vision, immune sleep, paralysis, and cold; 1/day 30-ft. cone of 6d8 dehydration (Fort half); CR +2, LA +3."
+page = 72
+
+[[templates]]
+id = "Half-Dragon (Tun Mi Lung)"
+name = "Half-Dragon (Tun Mi Lung)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Half-Dragon natural armor" } },
+]
+summary = "Inherited template (neutral evil or chaotic evil): Dragon type, +8 Str, +2 Con, +2 Int, +2 Cha, +4 NA, claws & bite (wingless), water breathing, Darkvision 60 ft., Low-light vision, immune sleep, paralysis, and electricity; 1/day 30-ft. cone of 6d8 storm wind/bludgeoning (Ref half); CR +2, LA +3."
+page = 72
+
+# ==============================================================================
+# Chapter 6 & Web Enhancements: Racial Substitution Levels & Kobold Rites
+# ==============================================================================
+
+[[variants]]
+id = "rotd:sub:dragonblood_cleric"
+name = "Dragonblood Cleric"
+target_class = "Cleric"
+kind = "substitution"
+replaces = ["Turn or Rebuke Undead", "5th-level 3rd-level Cleric spell slot", "9th-level 5th-level Cleric spell slot"]
+spellcaster_advance = true
+grants = [
+  { level = 1, name = "Turn Energy", summary = "Su, 3 + Cha mod/day (std, no AoO): Self and allies within 30 ft. gain temporary energy immunity to a chosen energy type until absorbing 5 points/Cleric level or 1 min/Cleric level; counts as Turn/Rebuke Undead for feats and prerequisites." },
+  { level = 5, name = "Energy Barrier", summary = "Su: Expend 1 Turn Energy/Undead use to form a 10-ft.-by-10-ft. opaque energy wall for 1d4 rds dealing 1d6 energy damage per 2 Cleric levels (Ref DC 10 + 1/2 Cleric level + Con mod half); permanently reduces daily 3rd-level Cleric spell slots by 1." },
+  { level = 9, name = "Energy Sustenance", summary = "Su: Immediate action expend 1 Turn Energy/Undead use against incoming chosen energy damage (willingly failing save) to heal 1 HP per 3 damage the attack would deal (excess becomes 1-hr temp HP); permanently reduces daily 5th-level Cleric spell slots by 1." },
+]
+summary = "Req: Dragonblood subtype, Knowledge (Arcana) 1 rank. Substitution levels at 1st, 5th, and 9th trade Turn/Rebuke Undead and one 3rd-/5th-level spell slot for Turn Energy, Energy Barrier, and Energy Sustenance."
+page = 106
+
+[[variants]]
+id = "rotd:sub:dragonblood_sorcerer"
+name = "Dragonblood Sorcerer"
+target_class = "Sorcerer"
+kind = "substitution"
+replaces = ["Summon Familiar", "Craft and Profession class skills", "4th-level spell known & two spell slots", "7th-level standard new spells known (1st/2nd/3rd)"]
+add_class_skills = ["Use Magic Device"]
+override_hit_die = 4
+spellcaster_advance = true
+grants = [
+  { level = 1, name = "Arcane Insight (+2) & Draconic Heritage", summary = "Gain Draconic Heritage as a bonus feat (replaces Familiar) and a cumulative +2 insight bonus on Knowledge (Arcana) per Dragonblood Sorcerer substitution level taken." },
+  { level = 4, name = "Arcane Insight (+4) & Spell-Like Ability (3/day)", summary = "Convert 1 known non-costly/focus-free Sorcerer spell below highest castable level into a 3/day SLA (CL = Sorcerer level), sacrificing that spell known plus 1 slot of its level and 1 slot one level higher (reselectable when unlocking a new spell level)." },
+  { level = 7, name = "Arcane Insight (+6) & Heritage Bonus Spells Known", summary = "Replaces normal 7th-level spells known (1st/2nd/3rd) with 4 alignment/heritage spells: Good (1st bless; 2nd fog cloud, resist energy; 3rd fly) or Evil (1st charm person; 2nd darkness, resist energy; 3rd suggestion)." },
+]
+summary = "Req: Dragonblood subtype or Half-Dragon, Speak Language (Draconic). Substitution levels at 1st, 4th, and 7th add Use Magic Device, grant Draconic Heritage + cumulative +2/+4/+6 Knowledge (Arcana), a 3/day SLA conversion at 4th, and 4 thematic spells known at 7th."
+page = 107
+
+[[variants]]
+id = "rotd:sub:dragonborn_paladin"
+name = "Dragonborn Paladin"
+target_class = "Paladin"
+kind = "substitution"
+replaces = ["Detect Evil", "Turn Undead", "5th-level +1 Base Attack Bonus"]
+grants = [
+  { level = 1, name = "Detect Dragonblood", summary = "Sp: At-will 60-ft. cone divination detecting presence, count, and exact location of dragonblood creatures over 3 rounds (equivalent to 2nd-level spell; replaces Detect Evil)." },
+  { level = 4, name = "Bahamut's Blessing", summary = "Su: Smite Evil against evil dragons and evil dragonblood creatures gains an additional +2 attack bonus and +1 extra damage per 2 Paladin levels (replaces Turn Undead)." },
+  { level = 5, name = "Fearless Special Mount", summary = "Sp: Special Mount gains immunity to dragon frightful presence; Paladin BAB is permanently 1 lower from 5th level onward." },
+]
+summary = "Req: Dragonborn of Bahamut. Substitution levels at 1st, 4th, and 5th trade Detect Evil, Turn Undead, and +1 BAB at 5th for at-will Detect Dragonblood, Bahamut's Blessing anti-dragon Smite boost, and a Fearless Special Mount."
+page = 108
+
+[[variants]]
+id = "rotd:sub:kobold_fighter"
+name = "Kobold Fighter"
+target_class = "Fighter"
+kind = "substitution"
+replaces = ["Medium and Heavy Armor Proficiency", "1st-level Fighter Bonus Feat", "2nd-level Fighter Bonus Feat", "4th-level Fighter Bonus Feat"]
+grants = [
+  { level = 1, name = "Spear Focus & Dodge", summary = "Ex: Gain +1 attack with spear, shortspear, and longspear (counts as Weapon Focus for prerequisites; replaces 1st bonus feat and medium armor proficiency) and Dodge as a bonus feat (replaces heavy armor proficiency)." },
+  { level = 2, name = "Constitution Boost (+2 Con)", summary = "Ex: Permanently increase Constitution by +2 (replaces 2nd-level Fighter bonus feat)." },
+  { level = 4, name = "Strength Boost (+2 Str)", summary = "Ex: Permanently increase Strength by +2 (replaces 4th-level Fighter bonus feat)." },
+]
+summary = "Req: Kobold, Profession (Miner) 1 rank. Substitution levels at 1st, 2nd, and 4th trade medium/heavy armor and 1st/2nd/4th Fighter bonus feats for Spear Focus, Dodge, +2 Con at 2nd, and +2 Str at 4th."
+page = 108
+
+[[variants]]
+id = "rotd:sub:kobold_ranger"
+name = "Kobold Ranger"
+target_class = "Ranger"
+kind = "substitution"
+replaces = ["Standard Favored Enemy skills", "Standard Animal Companion list & effective level", "Plant-themed Ranger spells", "Woodland Stride"]
+grants = [
+  { level = 1, name = "Kobold Favored Enemy", summary = "Ex: Favored Enemy applies to Hide, Listen, Move Silently, Spot, and Survival; choosing Dwarf, Gnome, or Fey grants +3 base bonus and +3 per subsequent boost instead of +2." },
+  { level = 4, name = "Dire Weasel Companion & Subterranean Ranger Spells", summary = "Ex: Gain a Dire Weasel companion at effective Druid level = 1/2 Ranger level (instead of level - 3); swap plant Ranger spells for 1st steal size, 2nd local tremor & soften earth and stone, 3rd meld into stone, spike stones, stone shape & stoneskin, 4th stone tell." },
+  { level = 7, name = "Subterranean Stride", summary = "Ex: Move across dense rubble and natural stone floors at full speed without terrain penalties (replaces Woodland Stride)." },
+]
+summary = "Req: Kobold. Substitution levels at 1st, 4th, and 7th tailor Favored Enemy (+3 step vs. Dwarf/Gnome/Fey on stealth/perception skills), grant a Dire Weasel companion at 1/2 Ranger level + subterranean spells, and replace Woodland Stride with Subterranean Stride."
+page = 109
+
+[[variants]]
+id = "rotd:sub:kobold_rogue"
+name = "Kobold Rogue"
+target_class = "Rogue"
+kind = "substitution"
+replaces = ["Standard Trapfinding (augmented)", "Standard Trap Sense +1 (augmented)", "Improved Uncanny Dodge"]
+grants = [
+  { level = 1, name = "Rapid Retreat & Shrewd Trapfinding (+2/sub-level)", summary = "Ex: +5 ft. speed when taking the withdraw action; gain cumulative +2 competence on Search and Disable Device checks for traps per Kobold Rogue substitution level (requires Craft [Trapmaking] ranks >= Rogue level)." },
+  { level = 3, name = "Improved Trap Sense (+2 Base)", summary = "Ex: Trap Sense starts at +2 Reflex/AC at 3rd level and scales normally (+3 at 6th, +4 at 9th, etc.) while Craft (Trapmaking) ranks >= Rogue level." },
+  { level = 8, name = "Evasive Skitter", summary = "Ex: On a successful Reflex save against an area spell/effect, immediately move out of the area up to your speed along the shortest path (provokes AoOs normally; replaces Improved Uncanny Dodge)." },
+]
+summary = "Req: Kobold, Craft (Trapmaking) ranks >= Rogue level. Substitution levels at 1st, 3rd, and 8th grant Rapid Retreat, cumulative +2/+4/+6 Shrewd Trapfinding, +1 extra Trap Sense, and Evasive Skitter."
+page = 109
+
+[[variants]]
+id = "rotd:sub:spellscale_bard"
+name = "Spellscale Bard"
+target_class = "Bard"
+kind = "substitution"
+replaces = ["Standard Bardic Knowledge (augmented)", "Inspire Competence", "6th-level 2nd-level Bard spell slot"]
+spellcaster_advance = true
+grants = [
+  { level = 1, name = "Draconic Bardic Knowledge (+5)", summary = "Ex: Gain +5 competence bonus on Bardic Knowledge checks regarding dragons while Knowledge (Arcana) ranks >= Bard level." },
+  { level = 3, name = "Inspire Arcana (+1 CL)", summary = "Su [Mind-Affecting]: Spend 1 Bardic Music use (Perform 3 ranks, Knowledge [Arcana] >= Bard level) to grant 1 other arcane caster within 30 ft. +1 caster level on arcane spells for Concentration up to 2 minutes (replaces Inspire Competence)." },
+  { level = 6, name = "Superior Suggestion (+2 DC)", summary = "Sp: Gain +2 bonus to Bardic Music Suggestion save DC while Knowledge (Arcana) ranks >= Bard level; permanently reduces daily 2nd-level Bard spell slots by 1." },
+]
+summary = "Req: Spellscale, Knowledge (Arcana) ranks >= Bard level. Substitution levels at 1st, 3rd, and 6th grant +5 dragon Bardic Knowledge, Inspire Arcana (+1 ally arcane CL), and +2 Suggestion DC."
+page = 110
+
+[[variants]]
+id = "rotd:acf:draconic_rite_of_passage"
+name = "Draconic Rite of Passage"
+target_class = "Sorcerer"
+kind = "acf"
+grants = [
+  { level = 1, name = "Draconic Rite of Passage (1/day 1st-Level Sorcerer SLA)", summary = "Sp: Solitary kobold ritual (9 days fasting, DC 10 Concentration 24-hr trance, 100 gp gem sacrifice, permanent -1 HP) awakens 1 chosen 1st-level Sorcerer spell usable 1/day as an SLA at CL = character level (recharged via 15-min Searching for the Dragon meditation)." },
+]
+summary = "Kobold solitary draconic ritual (p. 43; 100 gp gem, permanent -1 HP): grants 1 chosen 1st-level Sorcerer spell as a 1/day SLA (CL = character level) and qualifies for Draconic Reservoir."
+page = 43
+
+[[variants]]
+id = "rotd:acf:greater_draconic_rite_of_passage"
+name = "Greater Draconic Rite of Passage"
+target_class = "Sorcerer"
+kind = "acf"
+spellcaster_advance = true
+grants = [
+  { level = 6, name = "Greater Draconic Rite of Passage (+1 Sorcerer Spellcasting Level)", summary = "Req: Kobold, 6 HD, Sorcerer 1st, Draconic Rite of Passage, Draconic Reservoir. Solitary ritual (9 days fasting, DC 20 Concentration 24-hr trance, 1,000 gp gem sacrifice, permanent -3 HP) permanently grants +1 effective Sorcerer level for spells per day, caster level, and spells known." },
+]
+summary = "Web Enhancement ('Kobolds: Playing to Their Strengths'): Kobold 6+ HD Sorcerer with Draconic Rite of Passage and Draconic Reservoir sacrifices 1,000 gp gem and 3 permanent HP to gain +1 effective Sorcerer spellcasting level (spells/day, CL, and spells known)."
+page = 43
+
+[[variants]]
+id = "rotd:acf:kobold_dragonblood_and_slight_build"
+name = "Kobold Dragonblood, Slight Build & Natural Weapons"
+target_class = "Sorcerer"
+kind = "acf"
+grants = [
+  { level = 1, name = "Dragonblood Subtype, Slight Build & Claw/Bite Routine", summary = "Ex: Base Kobold gains the Dragonblood subtype (RotD p. 39); Web Enhancement ('Playing to Their Strengths') adds Slight Build (counts as Tiny whenever advantageous on opposed checks, +4 Hide, and squeezing without Tiny weapon/space penalties), 2 primary claws (1d3) + secondary bite (1d3), and Weapon Familiarity (heavy pick and greatpick treated as martial weapons)." },
+]
+summary = "RotD p. 39 & Web Enhancement ('Kobolds: Playing to Their Strengths') racial update for MM Kobolds: adds Dragonblood subtype, Slight Build, 2 claws (1d3) + bite (1d3), and heavy/greatpick Weapon Familiarity."
+page = 39

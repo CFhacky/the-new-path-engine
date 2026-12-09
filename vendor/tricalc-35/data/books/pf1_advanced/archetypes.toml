@@ -1,0 +1,87 @@
+format = "gladius.module"
+
+# Pathfinder 1e Iconic Advanced Archetypes (6):
+# Flying Blade, Eldritch Scoundrel, Primalist, Bladebound, Crossblooded, Zen Archer
+
+[[variants]]
+id = "pf1_advanced:archetype:flying_blade"
+name = "Flying Blade"
+target_class = "Swashbuckler"
+kind = "archetype"
+replaces = ["Swashbuckler Weapon Training +1", "Swashbuckler Weapon Training +2", "Swashbuckler Weapon Training +3", "Swashbuckler Weapon Training +4", "Swashbuckler Weapon Mastery"]
+grants = [
+  { level = 1, name = "Flying Blade Panache & Precise Throw", summary = "Applies Swashbuckler Finesse, Panache, and Precise Strike to thrown and melee daggers and starknives while preserving off-turn Opportune Parry and Riposte." },
+  { level = 3, name = "Disrupting Counter", summary = "Immediate action spends 1 panache to make a melee attack of opportunity against an adjacent foe whose melee strike misses." },
+  { level = 5, name = "Flying Blade Training", summary = "+1 attack and damage with daggers and starknives (melee and thrown) plus +5 ft. range increment (+1 and +5 ft. every 4 levels)." },
+  { level = 7, name = "Subtle Throw", summary = "Does not provoke attacks of opportunity when throwing a dagger or starknife while threatened." },
+  { level = 20, name = "Flying Blade Mastery", summary = "Auto-confirms critical threats and increases critical multiplier by +1 with daggers and starknives." },
+]
+summary = "Multi-modal Swashbuckler archetype specializing in thrown and melee daggers and starknives with Disrupting Counter, Flying Blade Training, and preserved off-turn Opportune Parry."
+page = 125
+
+[[variants]]
+id = "pf1_advanced:archetype:eldritch_scoundrel"
+name = "Eldritch Scoundrel"
+target_class = "Rogue (Unchained)"
+kind = "archetype"
+replaces = ["Finesse Training (Melee Dexterity to Damage)", "Rogue's Edge (Skill Unlock)"]
+grants = [
+  { level = 1, name = "Arcane Spellcasting (6-Level Wizard List)", summary = "Prepares and casts Wizard spells up to 6th level from a spellbook using Intelligence (Magus slot progression)." },
+  { level = 3, name = "Delayed Sneak Attack", summary = "Sneak Attack scales at 3rd level and every 4 levels thereafter (1d6 -> 5d6 at L19)." },
+  { level = 4, name = "Ninja Trick Access", summary = "May select Ninja Tricks or Rogue Talents at levels 4, 8, 12, 16, and 20." },
+]
+summary = "Arcane Unchained Rogue archetype gaining 6-level prepared Wizard spellcasting in exchange for reduced Sneak Attack and talent cadence."
+page = 9
+
+[[variants]]
+id = "pf1_advanced:archetype:primalist"
+name = "Primalist"
+target_class = "Bloodrager"
+kind = "archetype"
+replaces = ["Bloodline Power (4th)", "Bloodline Power (8th)", "Bloodline Power (12th)", "Bloodline Power (16th)", "Bloodline Power (20th)"]
+grants = [
+  { level = 4, name = "Primal Choices (Rage Powers)", summary = "At levels 4, 8, 12, 16, and 20 may either retain the Bloodline Power or trade it for two Barbarian Rage Powers usable during Bloodrage." },
+]
+summary = "Bloodrager archetype permitting any post-1st Bloodline Power to be exchanged for two Barbarian Rage Powers."
+page = 84
+
+[[variants]]
+id = "pf1_advanced:archetype:bladebound"
+name = "Bladebound"
+target_class = "Magus"
+kind = "archetype"
+replaces = ["Magus Arcana (3rd)"]
+grants = [
+  { level = 3, name = "Black Blade", summary = "Bonds an intelligent, unbreakable one-handed slashing weapon (or rapier) with independent scaling enhancement (+1 to +5) and Arcane Pool." },
+  { level = 5, name = "Black Blade Strike & Telepathy", summary = "Black Blade spends its own Arcane Pool to boost weapon damage; telepathic communication with wielder." },
+  { level = 13, name = "Transfer Arcana & Life Drinker", summary = "Transfers Arcane Pool points between Magus and Black Blade; recharges points on killing blows." },
+]
+summary = "Magus archetype replacing the 3rd-level Magus Arcana with a sentient, self-scaling Black Blade."
+page = 47
+
+[[variants]]
+id = "pf1_advanced:archetype:crossblooded"
+name = "Crossblooded"
+target_class = "Sorcerer"
+kind = "archetype"
+replaces = ["Bloodline Spell"]
+grants = [
+  { level = 1, name = "Dual Bloodline Arcana & Drawbacks", summary = "Selects two Sorcerer bloodlines, gaining both Bloodline Arcana and choosing powers/spells from either list (-1 spell known per level, -2 Will saves)." },
+]
+summary = "Sorcerer archetype combining two Sorcerer bloodlines' arcana and power choices at the cost of one fewer spell known per level and -2 Will."
+page = 70
+
+[[variants]]
+id = "pf1_advanced:archetype:zen_archer"
+name = "Zen Archer"
+target_class = "Monk"
+kind = "archetype"
+replaces = ["Flurry of Blows", "Still Mind"]
+grants = [
+  { level = 1, name = "Flurry of Bows & Perfect Strike", summary = "Executes Flurry of Blows exclusively with bows (treating Monk level as full BAB); gains Perfect Strike with bows." },
+  { level = 2, name = "Weapon Focus (Bow)", summary = "Gains Weapon Focus with a chosen bow." },
+  { level = 3, name = "Point-Blank Master & Zen Archery", summary = "Uses Wisdom modifier instead of Dexterity modifier on ranged attack rolls with bows; firing a bow does not provoke AoOs." },
+  { level = 5, name = "Ki Arrows", summary = "Spends 1 ki point to deal Unarmed Strike damage die with bow arrows for 1 round." },
+]
+summary = "Wisdom-driven archer Monk archetype replacing melee Flurry of Blows with Flurry of Bows, Point-Blank Master, Zen Archery, and Ki Arrows."
+page = 115

@@ -1,0 +1,313 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Races of Faerûn — Ch. 7 & Ch. 8: Beasts, Mounts, Familiars,
+# Lycanthropes of Faerûn & Companion Progressions (pp. 142–147, 165, 174–178, 183)
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - Lycanthrope (Werecrocodile) is omitted (canonically defined in sandstorm).
+#   - Core MM Lycanthropes (Natural, Afflicted, Werebear, Wereboar, Wererat,
+#     Weretiger, Werewolf) are omitted (canonically defined in mm).
+#   - Shade template is omitted (canonically updated in players_guide_to_faerun).
+#   - Yuan-ti (Broodguard) and Yuan-ti (Tainted One) are omitted (defined in ghostwalk).
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Animals, Mounts & Beasts of Faerûn (8, pp. 174–178)
+#   (All RAW Level Adjustment: — -> playability = "non_playable")
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Cavvekan"
+name = "Cavvekan"
+size = "S"
+speed_feet = 50
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 2, DEX = 6, CON = 4, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Blindsight (120 ft.)", "Darkvision (10 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_faerun", reason = "Cavvekan natural armor" } } }, source = { source = "races_of_faerun", reason = "Cavvekan natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Cavvekan echolocation and stealth" } } }, source = { source = "races_of_faerun", reason = "Cavvekan skill bonuses" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "alertness" }, ignore_prerequisites = true }, source = { source = "races_of_faerun", reason = "Cavvekan bonus feat" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "track" }, ignore_prerequisites = true }, source = { source = "races_of_faerun", reason = "Cavvekan bonus feat" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "races_of_faerun", reason = "Cavvekan bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Blindsight 120 ft. (negated by silence/deafness), Nearsighted (10-ft. visual limit), Light Blindness & Scent (+8 Survival by scent)" }, source = { source = "races_of_faerun", reason = "Cavvekan sensory traits" } },
+]
+summary = "CR 1/2, LA —. Small Magical Beast (subterranean cavedog; 1d10+2 HD); speed 50 ft.; NA +1; Bite 1d4+1; Blindsight 120 ft. (sonar), Nearsighted (10-ft. visual/darkvision limit), Light Blindness, Scent (+8 racial Survival tracking by scent); +4 racial Listen and Move Silently; Alertness, Track, Weapon Finesse."
+page = 175
+
+[[races]]
+id = "Deathfang"
+name = "Deathfang"
+size = "S"
+speed_feet = 20
+creature_type = "Undead"
+ability_adjustments = { STR = -4, DEX = 6, INT = -9, WIS = 2, CHA = -8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_faerun", reason = "Deathfang natural armor" } } }, source = { source = "races_of_faerun", reason = "Deathfang natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance,Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Deathfang climbing" } } }, source = { source = "races_of_faerun", reason = "Deathfang Balance and Climb" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide,Listen,Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Deathfang stealth" } } }, source = { source = "races_of_faerun", reason = "Deathfang skill bonuses" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "alertness" }, ignore_prerequisites = true }, source = { source = "races_of_faerun", reason = "Deathfang bonus feat" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "races_of_faerun", reason = "Deathfang bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 20 ft., Fly 20 ft. (Average), Chilling Bite (Su: 1 negative level, Fort DC 11), Improved Grab & Constrict (1d3-2 vs. Tiny or smaller)" }, source = { source = "races_of_faerun", reason = "Deathfang attacks" } },
+]
+summary = "CR 3, LA —. Small Undead (undead flying snake; 1d12 HD, NE); Walk 20 ft., Climb 20 ft., Fly 20 ft. (average); NA +3; Bite 1d3-2 plus Chilling Bite (Su: bestows 1 negative level, Fort DC 11 to remove), Improved Grab, and Constrict (1d3-2 vs. Tiny or smaller); Darkvision 60 ft., Undead traits; +8 Balance and Climb (uses Dex), +4 Hide, Listen, and Spot."
+page = 175
+
+[[races]]
+id = "Flying Snake"
+name = "Flying Snake"
+size = "S"
+speed_feet = 20
+creature_type = "Magical Beast"
+ability_adjustments = { STR = -4, DEX = 6, INT = -9, WIS = 2, CHA = -8 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_faerun", reason = "Flying Snake natural armor" } } }, source = { source = "races_of_faerun", reason = "Flying Snake natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance,Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Flying Snake climbing" } } }, source = { source = "races_of_faerun", reason = "Flying Snake Balance and Climb" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide,Listen,Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Flying Snake senses" } } }, source = { source = "races_of_faerun", reason = "Flying Snake skill bonuses" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "alertness" }, ignore_prerequisites = true }, source = { source = "races_of_faerun", reason = "Flying Snake bonus feat" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "races_of_faerun", reason = "Flying Snake bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 20 ft., Fly 20 ft. (Average), Acid Spit (Ex: 1/round ranged touch 1 acid dmg; +1 acid on bite), Improved Grab & Constrict (1d3-2 vs. Tiny or smaller)" }, source = { source = "races_of_faerun", reason = "Flying Snake traits" } },
+]
+summary = "CR 1/2, LA —. Small Magical Beast (flying fang; 1d10 HD); Walk 20 ft., Climb 20 ft., Fly 20 ft. (average); NA +3; Bite 1d3-2 + 1 acid, Acid Spit (1/round ranged touch dealing 1 acid damage), Improved Grab, Constrict (1d3-2 vs. Tiny or smaller); Darkvision 60 ft., Low-light vision; +8 Balance and Climb (uses Dex), +4 Hide, Listen, and Spot."
+page = 177
+
+[[races]]
+id = "Ibis"
+name = "Ibis"
+size = "T"
+speed_feet = 20
+creature_type = "Animal"
+ability_adjustments = { STR = -4, DEX = 6, INT = -8, WIS = 6, CHA = -4 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_faerun", reason = "Ibis natural armor" } } }, source = { source = "races_of_faerun", reason = "Ibis natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Ibis keen sight" } } }, source = { source = "races_of_faerun", reason = "Ibis Spot bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "alertness" }, ignore_prerequisites = true }, source = { source = "races_of_faerun", reason = "Ibis bonus feat" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "races_of_faerun", reason = "Ibis bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 50 ft. (Poor) & Wading (Ex: no movement penalty in shallow water)" }, source = { source = "races_of_faerun", reason = "Ibis traits" } },
+]
+summary = "CR 1/4, LA —. Tiny Animal (sacred Mulhorandi wading bird; 1/4 d8 HD); Walk 20 ft., Fly 50 ft. (poor); Space/Reach 2.5 ft./0 ft.; NA +1; Bite 1d3-2; Low-light vision; Wading (ignores shallow-water movement penalties); +4 racial Spot; Alertness, Weapon Finesse."
+page = 174
+
+[[races]]
+id = "Lynx"
+name = "Lynx"
+size = "S"
+speed_feet = 40
+creature_type = "Animal"
+ability_adjustments = { STR = -4, DEX = 6, CON = 2, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Lynx balance" } } }, source = { source = "races_of_faerun", reason = "Lynx Balance bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide,Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Lynx stealth" } } }, source = { source = "races_of_faerun", reason = "Lynx stealth bonuses" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "alertness" }, ignore_prerequisites = true }, source = { source = "races_of_faerun", reason = "Lynx bonus feat" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "races_of_faerun", reason = "Lynx bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Pounce (Ex), Scent (Ex) & +8 Racial Hide in Tall Grass or Heavy Undergrowth" }, source = { source = "races_of_faerun", reason = "Lynx traits" } },
+]
+summary = "CR 1/2, LA —. Small Animal (1d8+1 HD); speed 40 ft.; 2 Claws 1d3-2 and Bite 1d4-2; Low-light vision, Scent, Pounce; +8 racial Balance, Dex modifier to Climb, +4 racial Hide and Move Silently (+8 Hide in tall grass or heavy undergrowth); Alertness, Weapon Finesse."
+page = 174
+
+[[races]]
+id = "Mastiff"
+name = "Hound, Mastiff"
+size = "M"
+speed_feet = 40
+creature_type = "Animal"
+ability_adjustments = { STR = 4, DEX = 4, CON = 6, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_faerun", reason = "Mastiff natural armor" } } }, source = { source = "races_of_faerun", reason = "Mastiff natural armor" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "track" }, ignore_prerequisites = true }, source = { source = "races_of_faerun", reason = "Mastiff bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Scent (Ex) & +8 Racial Survival When Tracking by Scent" }, source = { source = "races_of_faerun", reason = "Mastiff tracking" } },
+]
+summary = "CR 1, LA —. Medium Animal (halflings' war-mount and hunting hound; 2d8+6 HD); speed 40 ft.; NA +4; Bite 1d6+3; Low-light vision, Scent (+8 racial bonus on Survival checks when tracking by scent); Track, Weapon Focus (bite)."
+page = 174
+
+[[races]]
+id = "Osquip"
+name = "Osquip"
+size = "S"
+speed_feet = 40
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 4, DEX = 2, CON = 8, INT = -8, WIS = 2, CHA = -8 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_faerun", reason = "Osquip natural armor" } } }, source = { source = "races_of_faerun", reason = "Osquip natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide,Listen,Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Osquip stealth" } } }, source = { source = "races_of_faerun", reason = "Osquip stealth bonuses" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot,Swim", operation = "add", value = { numerator = -4, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Osquip poor eyesight and swimming" } } }, source = { source = "races_of_faerun", reason = "Osquip penalties" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burrow 5 ft. (gnaws tunnels even through solid stone) & Scent (Ex)" }, source = { source = "races_of_faerun", reason = "Osquip burrowing" } },
+]
+summary = "CR 1, LA —. Small Magical Beast (six-legged stone-gnawing subterranean rodent; 1d10+4 HD); Walk 40 ft., Burrow 5 ft. (including solid rock); NA +3; Bite 1d6+3; Darkvision 60 ft., Low-light vision, Scent; +4 racial Hide, Listen, and Move Silently; -4 Spot and Swim; Weapon Focus (bite)."
+page = 176
+
+[[races]]
+id = "Steeder"
+name = "Steeder"
+size = "L"
+speed_feet = 40
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 8, DEX = 2, CON = 6, INT = -6, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_faerun", reason = "Steeder chitin" } } }, source = { source = "races_of_faerun", reason = "Steeder natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb,Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Steeder tarsal pads and eyes" } } }, source = { source = "races_of_faerun", reason = "Steeder Climb and Spot" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide,Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Steeder stealth" } } }, source = { source = "races_of_faerun", reason = "Steeder stealth" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 20 ft. (sticky tarsal pads cling to walls/ceilings), Poison Bite (Fort DC 16, 1d6/1d6 Str), Invisibility (Su, 1/day, CL 12th) & Scent" }, source = { source = "races_of_faerun", reason = "Steeder special abilities" } },
+]
+summary = "CR 4, LA —. Large Magical Beast (duergar spider-mount; 6d10+18 HD); Walk 40 ft., Climb 20 ft.; Space/Reach 10 ft./5 ft.; NA +4; Bite 1d8+6 plus Poison (Fort DC 16, 1d6/1d6 Str); Invisibility (Su: 1/day as invisibility, CL 12th), Darkvision 60 ft., Low-light vision, Scent; +8 Climb and Spot, +4 Hide and Move Silently; Improved Bull Rush, Iron Will, Power Attack."
+page = 177
+
+# ------------------------------------------------------------------------------
+# Section 2: Faerûnian Lycanthrope Animal-Layer Templates (2, pp. 145–147)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Lycanthrope (Werebat)"
+name = "Lycanthrope (Werebat)"
+kind = "inherited"
+playability = "playable"
+cr_adjustment = 3
+racial_hd = 4
+ability_adjustments = { STR = 6, DEX = 12, CON = 6, WIS = 4 }
+natural_attacks = [
+  { name = "Bite", count = 1, damage = "1d8", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"] },
+]
+type_tags = ["Template", "Lycanthrope"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_faerun", reason = "Dire bat animal/hybrid natural armor" } } }, source = { source = "races_of_faerun", reason = "Werebat natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Listen,Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Werebat blindsense hearing" } } }, source = { source = "races_of_faerun", reason = "Werebat sensory bonus" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "alertness" }, ignore_prerequisites = true }, source = { source = "races_of_faerun", reason = "Dire bat bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Bat Empathy (Ex), Flight 40 ft. (Good) & Blindsense 40 ft. in Bat/Hybrid Form" }, source = { source = "races_of_faerun", reason = "Werebat special qualities" } },
+]
+summary = "Dire bat animal/hybrid form layer for Lycanthrope (combine with Lycanthrope (Natural) LA +3 or Lycanthrope (Afflicted) LA +2; Neutral Evil). Adds 4d8 Animal Hit Dice (CR +3); in dire bat (Large, Fly 40 ft. good) or hybrid form grants Str +6, Dex +12, Con +6, +5 animal natural armor (+7 total), Bite 1d8 (Medium hybrid: Bite 1d6), Blindsense 40 ft., +4 Listen/Spot, Bat Empathy, Alertness, and Stealthy/Flyby Attack."
+page = 145
+
+[[templates]]
+id = "Lycanthrope (Wereshark)"
+name = "Lycanthrope (Wereshark)"
+kind = "inherited"
+playability = "playable"
+cr_adjustment = 4
+racial_hd = 7
+ability_adjustments = { STR = 6, DEX = 4, CON = 2 }
+natural_attacks = [
+  { name = "Bite", count = 1, damage = "1d8", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"] },
+]
+type_tags = ["Template", "Lycanthrope"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_faerun", reason = "Large shark animal/hybrid natural armor" } } }, source = { source = "races_of_faerun", reason = "Wereshark natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Shark swim speed" } } }, source = { source = "races_of_faerun", reason = "Wereshark Swim bonus" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "alertness" }, ignore_prerequisites = true }, source = { source = "races_of_faerun", reason = "Shark bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Shark Empathy (Ex), Swim 60 ft., Water Breathing (Shark/Hybrid) & Keen Scent (180 ft. in water, blood up to 1 mile)" }, source = { source = "races_of_faerun", reason = "Wereshark special qualities" } },
+]
+summary = "Large shark animal/hybrid form layer for Lycanthrope (combine with Lycanthrope (Natural) LA +3 or Lycanthrope (Afflicted) LA +2; Neutral Evil). Adds 7d8 Animal Hit Dice (CR +4); in Large shark (Swim 60 ft.) or hybrid form (Walk 30 ft., Swim 30 ft.) grants Str +6, Dex +4, Con +2, +4 animal natural armor (+6 total), Bite 1d8 (Large hybrid: 2 Claws 1d6 and Bite 1d8), Blindsense 30 ft. underwater, Keen Scent, Water Breathing, Shark Empathy, Alertness, Great Fortitude, and Improved Initiative."
+page = 146
+
+# ------------------------------------------------------------------------------
+# Section 3: Skyguard Mount & Faerûnian Familiar Companion Mods (7, pp. 165, 183)
+# ------------------------------------------------------------------------------
+
+[[companion_mods]]
+id = "SkyguardMountLevel=2"
+companion_type = "Skyguard Mount"
+master_variable = "SkyguardMountLevel"
+master_level = 2
+hit_dice_bonus = 2
+abilities = ["Empathic Link", "Improved Evasion", "Share Spells", "Share Saving Throws", "Int 6"]
+races = ["Hippogriff"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "4", bonus_type = "NaturalArmor.STACK" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 183
+
+[[companion_mods]]
+id = "SkyguardMountLevel=5"
+companion_type = "Skyguard Mount"
+master_variable = "SkyguardMountLevel"
+master_level = 5
+hit_dice_bonus = 2
+abilities = ["Fly +10 ft.", "Int 7"]
+races = ["Hippogriff"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor.STACK" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 183
+
+[[companion_mods]]
+id = "SkyguardMountLevel=8"
+companion_type = "Skyguard Mount"
+master_variable = "SkyguardMountLevel"
+master_level = 8
+hit_dice_bonus = 2
+abilities = ["DR 5/magic", "SR 20", "Int 8"]
+races = ["Hippogriff"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor.STACK" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 183
+
+[[companion_mods]]
+id = "Familiar_Flying_Snake"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 1
+races = ["Flying Snake"]
+abilities = ["Master: +2 bonus on saves vs. acid"]
+page = 165
+
+[[companion_mods]]
+id = "Familiar_Ibis"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 1
+races = ["Ibis"]
+abilities = ["Master: +2 Spot"]
+page = 174
+
+[[companion_mods]]
+id = "Familiar_Lynx"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 1
+races = ["Lynx"]
+abilities = ["Master: +3 Move Silently"]
+page = 165
+
+[[companion_mods]]
+id = "Familiar_Osquip"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 1
+races = ["Osquip"]
+abilities = ["Master: +2 Hide and +2 Listen"]
+page = 165

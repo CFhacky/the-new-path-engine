@@ -1,0 +1,15 @@
+format = "gladius.book"
+id = "shining_south"
+title = "Shining South"
+zh_title = "闪耀南境"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_setting"
+setting = "Forgotten Realms"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/campaign_settings/forgotten_realms/shining_south/_shining_south.pcc"
+includes = [
+  "classes_and_feats.toml",
+  "spells_and_items.toml",
+  "monsters.toml",
+]

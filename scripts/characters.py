@@ -190,6 +190,13 @@ def render(r):
             limits.append("prepared")
         if rule.get("cooldown"):
             limits.append(str(rule["cooldown"]) + " turns")
+        recharge = rule.get("recharge")
+        if recharge:
+            limits.append(
+                "recharge " + recharge["roll"] + " >= " + str(recharge["min"])
+                if "roll" in recharge
+                else "recharge " + recharge["rounds"] + " rounds"
+            )
         if rule.get("when"):
             limits.append(rule["when"])
         lines.append(

@@ -1,0 +1,407 @@
+format = "gladius.module"
+
+# Pathfinder 1e Core Class Subsystem Pools:
+# - Sorcerer/Bloodrager Bloodlines (7)
+# - Cleric/Inquisitor Domains (9)
+# - Oracle Mysteries (5) & Oracle Curses (4)
+# - Witch Hexes & Major Hexes (additions to feats.toml: 4)
+# - Alchemist Discoveries (6)
+# - Arcanist Exploits (additions to feats.toml: 2)
+# - Magus Arcana (additions to feats.toml: 4)
+# - Shaman Spirits (6)
+# - Cavalier Orders (4)
+
+# ============================================================================
+# Sorcerer / Bloodrager Bloodlines (7)
+# ============================================================================
+
+[[feats]]
+id = "Bloodline: Arcane"
+name = "Bloodline: Arcane"
+feat_types = ["ClassFeature", "Bloodline"]
+summary = "Arcane Bloodline (Sorcerer/Bloodrager): Arcana (+1 DC on metamagic spells); Arcane Bond, Metamagic Adept, New Arcana, School Power, Arcane Apotheosis (or Bloodrager Disruptive/Arcane Bloodrage)."
+page = 73
+
+[[feats]]
+id = "Bloodline: Draconic"
+name = "Bloodline: Draconic"
+feat_types = ["ClassFeature", "Bloodline"]
+summary = "Draconic Bloodline (Sorcerer/Bloodrager): Arcana (+1 damage per die on energy spells matching dragon type); Claws, Dragon Resistances, Breath Weapon, Wings, Power of Wyrms."
+page = 75
+
+[[feats]]
+id = "Bloodline: Fey"
+name = "Bloodline: Fey"
+feat_types = ["ClassFeature", "Bloodline"]
+summary = "Fey Bloodline (Sorcerer/Bloodrager): Arcana (+2 DC on compulsion subschool spells); Laughing Touch, Woodland Stride, Fleeting Glance, Fey Magic, Soul of the Fey."
+page = 76
+
+[[feats]]
+id = "Bloodline: Abyssal"
+name = "Bloodline: Abyssal"
+feat_types = ["ClassFeature", "Bloodline"]
+summary = "Abyssal Bloodline (Sorcerer/Bloodrager): Arcana (summoned creatures gain DR/good equal to half level); Claws, Demon Resistances, Strength of the Abyss (+2/+4/+6 inherent Str), Added Summonings, Demonic Might."
+page = 73
+
+[[feats]]
+id = "Bloodline: Celestial"
+name = "Bloodline: Celestial"
+feat_types = ["ClassFeature", "Bloodline"]
+summary = "Celestial Bloodline (Sorcerer/Bloodrager): Arcana (summoned creatures gain DR/evil equal to half level); Heavenly Fire, Celestial Resistances, Wings of Heaven, Conviction, Ascension."
+page = 74
+
+[[feats]]
+id = "Bloodline: Infernal"
+name = "Bloodline: Infernal"
+feat_types = ["ClassFeature", "Bloodline"]
+summary = "Infernal Bloodline (Sorcerer/Bloodrager): Arcana (+2 DC on charm subschool spells); Corrupting Touch, Infernal Resistances, Hellfire, On Dark Wings, Power of the Pit."
+page = 77
+
+[[feats]]
+id = "Bloodline: Destined"
+name = "Bloodline: Destined"
+feat_types = ["ClassFeature", "Bloodline"]
+summary = "Destined Bloodline (Sorcerer/Bloodrager): Arcana (luck bonus to saves equal to spell level when casting personal-range spells); Touch of Destiny, Fated, It Was Meant to Be, Within Reach, Destiny Realized."
+page = 74
+
+# ============================================================================
+# Cleric / Inquisitor Domains (9)
+# ============================================================================
+
+[[feats]]
+id = "Domain: Liberation"
+name = "Domain: Liberation"
+feat_types = ["ClassFeature", "Domain"]
+summary = "PF1 Liberation Domain: Liberation (act as freedom of movement 1 round/level per day as free action) and Freedom's Call (30-ft aura suppressing confused/grappled/paralyzed/staggered); spells include remove fear, remove paralysis, freedom of movement."
+page = 45
+
+[[feats]]
+id = "Domain: Travel"
+name = "Domain: Travel"
+feat_types = ["ClassFeature", "Domain"]
+summary = "PF1 Travel Domain: +10 ft. base speed, Agile Feet (ignore difficult terrain 3 + Wis/day), Dimensional Hop (move-action teleport 10 ft./level per day); spells include longstrider, fly, dimension door, teleport."
+page = 47
+
+[[feats]]
+id = "Domain: Luck"
+name = "Domain: Luck"
+feat_types = ["ClassFeature", "Domain"]
+summary = "PF1 Luck Domain: Bit of Luck (touch ally to roll every d20 twice and take better for 1 round, 3 + Wis/day) and Good Fortune (1/day reroll any d20 before result); spells include true strike, freedom of movement, miracle."
+page = 45
+
+[[feats]]
+id = "Domain: Trickery"
+name = "Domain: Trickery"
+feat_types = ["ClassFeature", "Domain"]
+summary = "PF1 Trickery Domain: Bluff, Disguise, and Stealth are class skills; Copycat (mirror image decoy 3 + Wis/day) and Master's Illusion (veil aura); spells include disguise self, invisibility, nondetection, time stop."
+page = 47
+
+[[feats]]
+id = "Domain: War"
+name = "Domain: War"
+feat_types = ["ClassFeature", "Domain"]
+summary = "PF1 War Domain: Battle Rage (touch grants +1/2 level melee damage for 1 round) and Weapon Master (gain any combat feat for 1 round/level per day as swift action); spells include magic weapon, divine power, power word kill."
+page = 48
+
+[[feats]]
+id = "Domain: Sun"
+name = "Domain: Sun"
+feat_types = ["ClassFeature", "Domain"]
+summary = "PF1 Sun Domain: Sun's Blessing (add Cleric level to channel positive energy damage vs. undead and ignore channel resistance) and Nimbus of Light (30-ft sunlight aura); spells include enduring elements, searing light, sunbeam, sunburst."
+page = 47
+
+[[feats]]
+id = "Domain: Healing"
+name = "Domain: Healing"
+feat_types = ["ClassFeature", "Domain"]
+summary = "PF1 Healing Domain: Rebuke Death (touch heals 1d4 + 1/2 level to creature below 0 HP) and Healer's Blessing (all cure spells automatically Empowered); spells include cure light wounds, breath of life, heal, mass heal."
+page = 44
+
+[[feats]]
+id = "Domain: Magic"
+name = "Domain: Magic"
+feat_types = ["ClassFeature", "Domain"]
+summary = "PF1 Magic Domain: Hand of the Acolyte (throw melee weapon up to 30 ft. using Wisdom for attack) and Dispelling Touch (targeted dispel magic on touch); spells include identify, dispel magic, spell turning, antimagic field."
+page = 45
+
+[[feats]]
+id = "Domain: Destruction"
+name = "Domain: Destruction"
+feat_types = ["ClassFeature", "Domain"]
+summary = "PF1 Destruction Domain: Destructive Smite (+1/2 level morale damage on one melee attack, 3 + Wis/day) and Destructive Aura (30-ft aura granting +1/2 level damage and auto-confirmed crits); spells include true strike, shatter, disintegrate, implosion."
+page = 43
+
+# ============================================================================
+# Oracle Mysteries (5) & Oracle Curses (4)
+# ============================================================================
+
+[[feats]]
+id = "Oracle Mystery: Life"
+name = "Oracle Mystery: Life"
+feat_types = ["ClassFeature", "OracleMystery"]
+summary = "Life Mystery: Adds Diplomacy, Handle Animal, Knowledge (Nature), and Survival to class skills; iconic revelations include Channel (positive energy), Life Link, Safe Curing, Lifesense, and Energy Body."
+page = 48
+
+[[feats]]
+id = "Oracle Mystery: Battle"
+name = "Oracle Mystery: Battle"
+feat_types = ["ClassFeature", "OracleMystery"]
+summary = "Battle Mystery: Adds Intimidate, Knowledge (Engineering), Perception, and Ride to class skills; iconic revelations include Skill at Arms, War Sight, Maneuver Mastery, Weapon Mastery, and Iron Skin."
+page = 45
+
+[[feats]]
+id = "Oracle Mystery: Lore"
+name = "Oracle Mystery: Lore"
+feat_types = ["ClassFeature", "OracleMystery"]
+summary = "Lore Mystery: Adds Appraise, all Knowledge skills, and Spellcraft to class skills; iconic revelations include Sidestep Secret (Charisma to AC and Reflex), Lore Keeper (Charisma on Knowledge), Focused Trance, and Mental Acuity."
+page = 48
+
+[[feats]]
+id = "Oracle Mystery: Heavens"
+name = "Oracle Mystery: Heavens"
+feat_types = ["ClassFeature", "OracleMystery"]
+summary = "Heavens Mystery: Adds Fly, Knowledge (Arcana), Perception, and Survival to class skills; iconic revelations include Awesome Display (reduce effective HD vs. illusion patterns by Cha mod), Coat of Many Stars, Moonlight Bridge, and Star Chart."
+page = 47
+
+[[feats]]
+id = "Oracle Mystery: Nature"
+name = "Oracle Mystery: Nature"
+feat_types = ["ClassFeature", "OracleMystery"]
+summary = "Nature Mystery: Adds Climb, Fly, Handle Animal, Knowledge (Nature), Ride, and Swim to class skills; iconic revelations include Nature's Whispers (Charisma to AC and CMD), Bonded Mount, Friend to the Animals, and Spirit of Nature."
+page = 49
+
+[[feats]]
+id = "Oracle Curse: Lame"
+name = "Oracle Curse: Lame"
+feat_types = ["ClassFeature", "OracleCurse"]
+summary = "Lame Curse: Base speed reduced by 10 ft. (or 5 ft. if 20 ft.), never reduced by encumbrance; at 5th level immune to fatigue (enabling rage cycling); at 10th level speed never reduced by armor; at 15th level immune to exhaustion."
+page = 44
+
+[[feats]]
+id = "Oracle Curse: Blackened"
+name = "Oracle Curse: Blackened"
+feat_types = ["ClassFeature", "OracleCurse"]
+summary = "Blackened Curse: -4 penalty on weapon attack rolls; adds burning hands at 1st, scorching ray and flaming sphere at 5th, wall of fire at 10th (-2 attack penalty), and delayed blast fireball at 15th."
+page = 148
+
+[[feats]]
+id = "Oracle Curse: Tongues"
+name = "Oracle Curse: Tongues"
+feat_types = ["ClassFeature", "OracleCurse"]
+summary = "Tongues Curse: In combat speak and understand only one chosen outsider/elemental language; at 5th gain a second bonus language; at 10th understand any spoken language as tongues; at 15th speak and understand any language."
+page = 44
+
+[[feats]]
+id = "Oracle Curse: Legalistic"
+name = "Oracle Curse: Legalistic"
+feat_types = ["ClassFeature", "OracleCurse"]
+summary = "Legalistic Curse: Sickened for 24 hours upon breaking a sworn word; 1/day +4 morale bonus on one roll to keep a vow; at 5th +3 Diplomacy/Intimidate/Sense Motive while talking; at 10th commune 1/day; at 15th +4 save vs. compulsions."
+page = 148
+
+# ============================================================================
+# Witch Hexes & Major Hexes (additions to Evil Eye, Cackle, Misfortune, Slumber, Protective Luck in feats.toml)
+# ============================================================================
+
+[[feats]]
+id = "Fortune"
+name = "Fortune"
+feat_types = ["General", "WitchHex"]
+summary = "Standard action grants one ally within 30 ft. the ability to roll any one ability check, attack roll, saving throw, or skill check twice per round and take the better result for 1 round (+1 round at L8 and L16; extendable via Cackle)."
+page = 66
+
+[[feats]]
+id = "Flight"
+name = "Flight"
+feat_types = ["General", "WitchHex"]
+summary = "Gain +4 Swim; at 1st level cast feather fall at will; at 3rd cast levitate 1/day; at 5th fly as the fly spell for 1 minute per Witch level per day (usable in 1-minute increments)."
+page = 66
+
+[[feats]]
+id = "Ice Tomb"
+name = "Ice Tomb"
+feat_types = ["General", "WitchMajorHex"]
+summary = "Major Hex: Standard action freezes a creature within 30 ft. for 3d8 cold damage and paralyzes it in ice (Fortitude half damage and negates paralysis)."
+page = 68
+
+[[feats]]
+id = "Agony"
+name = "Agony"
+feat_types = ["General", "WitchMajorHex"]
+summary = "Major Hex: Standard action nauseates a creature within 60 ft. for a number of rounds equal to Witch level (Fortitude negates; new save each round; extendable via Cackle)."
+page = 67
+
+# ============================================================================
+# Alchemist Discoveries (6)
+# ============================================================================
+
+[[feats]]
+id = "Infusion"
+name = "Infusion"
+feat_types = ["ClassFeature", "AlchemistDiscovery"]
+summary = "Created Alchemist extracts persist when handed to allies, allowing other creatures to drink and benefit from personal-range extracts."
+page = 31
+
+[[feats]]
+id = "Frost Bomb"
+name = "Frost Bomb"
+feat_types = ["ClassFeature", "AlchemistDiscovery"]
+summary = "Alchemist bombs deal cold damage instead of fire damage; creatures taking a direct hit are staggered on their next turn unless they succeed at a Fortitude save."
+page = 30
+
+[[feats]]
+id = "Precise Bombs"
+name = "Precise Bombs"
+feat_types = ["ClassFeature", "AlchemistDiscovery"]
+summary = "Whenever throwing a bomb, select a number of squares equal to Intelligence modifier that are completely unaffected by the bomb's splash damage."
+page = 31
+
+[[feats]]
+id = "Feral Mutagen"
+name = "Feral Mutagen"
+feat_types = ["ClassFeature", "AlchemistDiscovery"]
+summary = "While under the effects of a mutagen, gain two primary claw attacks (1d6) and one primary bite attack (1d8), plus a +2 competence bonus on Intimidate checks."
+page = 30
+
+[[feats]]
+id = "Preserve Organs"
+name = "Preserve Organs"
+feat_types = ["ClassFeature", "AlchemistDiscovery"]
+summary = "Gain a 25% chance to negate critical hits and sneak attacks (stackable up to three times for 75% fortification)."
+page = 16
+repeatable = true
+
+[[feats]]
+id = "Fast Bombs"
+name = "Fast Bombs"
+feat_types = ["ClassFeature", "AlchemistDiscovery"]
+summary = "Requires Alchemist 8th: Create and throw multiple bombs during a full-attack action (compatible with Rapid Shot and Two-Weapon Fighting)."
+page = 30
+
+# ============================================================================
+# Arcanist Exploits (additions to Quick Study, Metamixing, Potent Magic, Dimensional Slide in feats.toml)
+# ============================================================================
+
+[[feats]]
+id = "Counterspell"
+name = "Counterspell"
+feat_types = ["General", "ArcanistExploit"]
+summary = "Immediate action spends 1 Arcane Reservoir point and an available spell slot of at least one level higher than an observed spell to attempt an immediate dispel check to counter it."
+page = 9
+
+[[feats]]
+id = "Arcane Barrier"
+name = "Arcane Barrier"
+feat_types = ["General", "ArcanistExploit"]
+summary = "Swift action spends 1 Arcane Reservoir point to gain temporary hit points equal to Arcanist level + Charisma modifier for 1 minute per level."
+page = 9
+
+# ============================================================================
+# Magus Arcana (additions to Arcane Accuracy, Empowered Magic in feats.toml)
+# ============================================================================
+
+[[feats]]
+id = "Spell Blending"
+name = "Spell Blending"
+feat_types = ["General", "MagusArcana"]
+summary = "Add one spell from the Wizard spell list of a level you can cast (or two spells at least 1 level below your maximum castable level) to your Magus spellbook and class spell list."
+page = 12
+repeatable = true
+
+[[feats]]
+id = "Hasted Assault"
+name = "Hasted Assault"
+feat_types = ["General", "MagusArcana"]
+summary = "Requires Magus 9th: Swift action spends 1 Arcane Pool point to move faster as haste for a number of rounds equal to Intelligence modifier."
+page = 12
+
+[[feats]]
+id = "Broad Study"
+name = "Broad Study"
+feat_types = ["General", "MagusArcana"]
+summary = "Requires Magus 6th: Select another spellcasting class; use Spell Combat and Spellstrike with spells prepared or known from that class."
+page = 11
+
+[[feats]]
+id = "Bane Blade"
+name = "Bane Blade"
+feat_types = ["General", "MagusArcana"]
+summary = "Requires Magus 15th: When enhancing a weapon with Arcane Pool, spend 1 extra point to add the bane special ability against one chosen creature type."
+page = 11
+
+# ============================================================================
+# Shaman Spirits (6)
+# ============================================================================
+
+[[feats]]
+id = "Shaman Spirit: Life"
+name = "Shaman Spirit: Life"
+feat_types = ["ClassFeature", "ShamanSpirit"]
+summary = "Shaman Life Spirit: Channel positive energy as a Cleric; Spirit Magic includes detect undead, lesser restoration, neutralize poison, restoration, breath of life, heal, and mass heal."
+page = 40
+
+[[feats]]
+id = "Shaman Spirit: Battle"
+name = "Shaman Spirit: Battle"
+feat_types = ["ClassFeature", "ShamanSpirit"]
+summary = "Shaman Battle Spirit: Battle Spirit aura (+1 morale attack and weapon damage to allies within 30 ft.); Battle Master hex (AoO + Weapon Specialization); Spirit Magic includes enlarge person, fog cloud, magic vestment, righteous might."
+page = 38
+
+[[feats]]
+id = "Shaman Spirit: Lore"
+name = "Shaman Spirit: Lore"
+feat_types = ["ClassFeature", "ShamanSpirit"]
+summary = "Shaman Lore Spirit: Monstrous Insight (+2 insight attack/AC vs. identified foe); Arcane Enlightenment hex (add Charisma-modifier Wizard spells to Shaman spell list daily); Spirit Magic includes identify, tongues, legend lore."
+page = 41
+
+[[feats]]
+id = "Shaman Spirit: Wind"
+name = "Shaman Spirit: Wind"
+feat_types = ["ClassFeature", "ShamanSpirit"]
+summary = "Shaman Wind Spirit: Air Barrier hex (+4 scaling armor bonus and 50% miss chance vs. ranged attacks); Wind Ward; Spirit Magic includes alter winds, gust of wind, cloak of winds, control winds, chain lightning."
+page = 43
+
+[[feats]]
+id = "Shaman Spirit: Heavens"
+name = "Shaman Spirit: Heavens"
+feat_types = ["ClassFeature", "ShamanSpirit"]
+summary = "Shaman Heavens Spirit: Stardust (dazzle and negate concealment/invisibility); Heaven's Leap hex (ally teleport); Spirit Magic includes color spray, hypnotic pattern, daylight, rainbow pattern, overland flight."
+page = 40
+
+[[feats]]
+id = "Shaman Spirit: Stone"
+name = "Shaman Spirit: Stone"
+feat_types = ["ClassFeature", "ShamanSpirit"]
+summary = "Shaman Stone Spirit: Touch of Acid, Stone Stability (+4 CMD vs. bull rush/trip), Metal Curse hex; Spirit Magic includes magic stone, stone call, meld into stone, wall of stone, earthquake."
+page = 42
+
+# ============================================================================
+# Cavalier Orders (4)
+# ============================================================================
+
+[[feats]]
+id = "Order of the Lion"
+name = "Order of the Lion"
+feat_types = ["ClassFeature", "CavalierOrder"]
+summary = "Cavalier Order of the Lion: Challenge grants +1 dodge AC (+1 per 4 levels) vs. target; Lion's Call (standard action grants allies within 60 ft. competence bonus on saves vs. fear and attack rolls); For the King (add Cha mod to ally attacks/damage)."
+page = 37
+
+[[feats]]
+id = "Order of the Dragon"
+name = "Order of the Dragon"
+feat_types = ["ClassFeature", "CavalierOrder"]
+summary = "Cavalier Order of the Dragon: Challenge grants allies +1 circumstance bonus (+1 per 4 levels) on melee attacks vs. target; Aid Allies (+3/+4/+5/+6 Aid Another bonus); Strategy; Act as One."
+page = 36
+
+[[feats]]
+id = "Order of the Sword"
+name = "Order of the Sword"
+feat_types = ["ClassFeature", "CavalierOrder"]
+summary = "Cavalier Order of the Sword: Challenge grants +1 morale bonus (+1 per 4 levels) on attack rolls vs. target while mounted; By My Honor; Mounted Mastery (add mount's Str mod to lance/mounted charge damage); Knight's Challenge."
+page = 38
+
+[[feats]]
+id = "Order of the Cockatrice"
+name = "Order of the Cockatrice"
+feat_types = ["ClassFeature", "CavalierOrder"]
+summary = "Cavalier Order of the Cockatrice: Challenge grants +1 morale damage (+1 per 4 levels) when no allies threaten target; Bragging Rights (Dazzling Display as bonus feat, standard action); Steal Glory; Moment of Triumph."
+page = 35

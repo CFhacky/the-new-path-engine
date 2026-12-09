@@ -1,0 +1,317 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Fiendish Codex II: Tyrants of the Nine Hells — Chapter 3 Feats
+#   - 6 Devil-Touched Feats (pp. 81–83)
+#   - 5 Divine Feats (pp. 83–85; Divine Justice disambiguated as "Divine Justice (FC2)")
+#   - 1 Metamagic Feat: Disrupting Spell (p. 83)
+#   - 10 Brand & Mark of the Nine Hells Feats (pp. 81, 84–85)
+#   - 5 General Feats (pp. 83, 85)
+#   Total: 27 Feats
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Devil-Touched Feats (6, pp. 81–83)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Devil's Favor"
+name = "Devil's Favor"
+feat_types = ["Devil-Touched", "General"]
+summary = "Requires a pact with a devil (or Hellbred race). Gain a +2 bonus on any attack roll, saving throw, or check 1/day per Devil-Touched feat you possess (including this one)."
+page = 81
+
+[[feats]]
+id = "Devil's Aura"
+name = "Devil's Aura"
+feat_types = ["Devil-Touched", "General"]
+requirements = [
+  { stat = { stat = "CHA", min = 13 } },
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 9 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Devil's Favor" }], excluded = [], min_count = 1 } },
+]
+summary = "1/day per Devil-Touched feat you possess, activate a 10-ft. fear aura for 1 round as a swift action; living creatures within 10 ft. must pass Will DC 10 + 1/2 HD + Cha mod or become shaken for 1d3 rounds (nonstacking)."
+page = 81
+
+[[feats]]
+id = "Devil's Flesh"
+name = "Devil's Flesh"
+feat_types = ["Devil-Touched", "General"]
+requirements = [
+  { stat = { stat = "CON", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Devil's Favor" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain +1 natural armor bonus (or improve existing natural armor) and +1 on Intimidate checks per 2 Devil-Touched feats you possess (including this one), while taking an equal penalty on Diplomacy checks against good creatures."
+page = 82
+
+[[feats]]
+id = "Devil's Sight"
+name = "Devil's Sight"
+feat_types = ["Devil-Touched", "General"]
+requirements = [
+  { stat = { stat = "WIS", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Devil's Favor" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain Darkvision 60 ft. (or +60 ft. to existing darkvision); 1/day per Devil-Touched feat you possess, activate Blindsight 30 ft. for 5 rounds as a swift action."
+page = 83
+
+[[feats]]
+id = "Devil's Stamina"
+name = "Devil's Stamina"
+feat_types = ["Devil-Touched", "General"]
+requirements = [
+  { base_save = { save = "Fortitude", min = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Devil's Favor" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain +2 maximum hit points per Devil-Touched feat you possess (including this one); 1/day gain fast healing equal to your Devil-Touched feat count for 5 rounds."
+page = 83
+
+[[feats]]
+id = "Devil's Tongue"
+name = "Devil's Tongue"
+feat_types = ["Devil-Touched", "General"]
+requirements = [
+  { stat = { stat = "CHA", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Devil's Favor" }], excluded = [], min_count = 1 } },
+]
+summary = "Su (mind-affecting, language-dependent), 1/day per Devil-Touched feat you possess: standard action (or spend 2 uses as a swift action) targeting 1 foe within 60 ft. who hears and understands you; Will DC 10 + 1/2 HD + Cha mod negates, or dazed and flat-footed for 1 round."
+page = 83
+
+# ------------------------------------------------------------------------------
+# Section 2: Divine Feats (5, pp. 83–85)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Divine Censure"
+name = "Divine Censure"
+feat_types = ["Divine"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { any = [
+    { special_ability = { prefixes = ["Turn Undead", "Turn or Rebuke Undead"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 1 } }, { kind = "class", value = { class_id = "Paladin", min_level = 4 } }], min_count = 1 } },
+  ] },
+]
+summary = "Standard action, expend 1 Turn Undead attempt to condemn all evil outsiders within 30 ft.: Will DC 10 + 1/2 character level + Cha mod or become shaken for Cha mod rounds (minimum 1 round)."
+page = 83
+
+[[feats]]
+id = "Divine Defiance"
+name = "Divine Defiance"
+feat_types = ["Divine"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 2 }], count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Turn or Rebuke Undead", "Turn Undead", "Rebuke Undead"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 3 } }, { kind = "class", value = { class_id = "Paladin", min_level = 6 } }], min_count = 1 } },
+  ] },
+]
+summary = "Requires divine caster level 3rd. Spend 1 Turn or Rebuke Undead attempt as an immediate action to counterspell a spell or SLA without readying an action (still requires Spellcraft identification and expending the matching spell or dispel magic)."
+page = 83
+
+[[feats]]
+id = "Divine Justice (FC2)"
+name = "Divine Justice"
+feat_types = ["Divine"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Turn or Rebuke Undead", "Turn Undead", "Rebuke Undead"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 1 } }, { kind = "class", value = { class_id = "Paladin", min_level = 4 } }], min_count = 1 } },
+  ] },
+]
+summary = "Swift action, expend 1 Turn or Rebuke Undead attempt: until end of round, all melee hits against evil outsiders deal +2d6 damage and force a Will save (DC 10 + 1/2 character level + Cha mod) or leave the fiend shaken for 1 minute."
+page = 83
+
+[[feats]]
+id = "Persistent Refusal"
+name = "Persistent Refusal"
+feat_types = ["Divine"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Turn or Rebuke Undead", "Turn Undead", "Rebuke Undead"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 1 } }, { kind = "class", value = { class_id = "Paladin", min_level = 4 } }], min_count = 1 } },
+  ] },
+]
+summary = "Swift action, expend 1 Turn or Rebuke Undead attempt to immediately attempt a new saving throw against any ongoing effect that specifically targets you."
+page = 85
+
+[[feats]]
+id = "Pious Defiance"
+name = "Pious Defiance"
+feat_types = ["Divine"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Turn or Rebuke Undead", "Turn Undead", "Rebuke Undead"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 1 } }, { kind = "class", value = { class_id = "Paladin", min_level = 4 } }], min_count = 1 } },
+  ] },
+]
+summary = "Immediate action, expend 1 Turn or Rebuke Undead attempt to gain a bonus on Will saves equal to 1/2 your character level for 1 round."
+page = 85
+
+# ------------------------------------------------------------------------------
+# Section 3: Metamagic Feat (1, p. 83)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Disrupting Spell"
+name = "Disrupting Spell"
+feat_types = ["Metamagic"]
+metamagic_cost = { slot_increase = 2, casting_only = false }
+summary = "+2 spell slot level. Affected creatures take a -2 penalty to the save DCs of all spells, SLAs, and supernatural abilities they use for a number of rounds equal to the spell's unmodified level (nonstacking; ignores magic items)."
+page = 83
+
+# ------------------------------------------------------------------------------
+# Section 4: Brand & Mark of the Nine Hells Feats (10, pp. 81, 84–85)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Brand of the Nine Hells"
+name = "Brand of the Nine Hells"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LE"] } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "Fiendish Codex II p.81", reason = "Brand of the Nine Hells" } } }, source = { source = "Fiendish Codex II p.81", reason = "Brand of the Nine Hells" } },
+]
+summary = "Req: LE devil (or exceptional service to an archduke; 1 brand max). Gain +2 Intimidate, +2 Bluff/Diplomacy/Sense Motive vs. chosen lord's layer (-2 vs. other layers), plus lord benefit: Bel (proficient cold iron longsword/greatsword +1d6 vs. good, +2d6 vs. demons), Dispater (cannot be flanked or caught flat-footed), Mammon (30-ft. Will DC 10 + 1/2 HD + Cha aura: -2 attack vs. you if >HD, or shaken if <HD or <=50% HP), Fierna & Belial (1/1d4 rds touch daze 1 rd, Will negates), Levistus (1/day swift 10 min cold resist 20 & +1d6 cold natural attacks), Glasya (1/day swift fast healing 3 for 1 min), Baalzebul (+4 grapple/Escape Artist, +1d6 acid natural attacks), Mephistopheles (3/day swift 1 rd +1d6 fire natural/grapple/adjacent), Asmodeus (3/day swift command SLA)."
+page = 81
+
+[[feats]]
+id = "Mark of Avernus"
+name = "Mark of Avernus"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Brand of the Nine Hells" }], excluded = [], min_count = 1 } },
+]
+summary = "Requires Brand of the Nine Hells (allegiance to Bel). 1/encounter make a single melee attack, ranged attack, or SLA use as an immediate action; readied-action attacks gain +4 attack, +4 damage, and automatic critical confirmation."
+page = 84
+
+[[feats]]
+id = "Mark of Cania"
+name = "Mark of Cania"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Brand of the Nine Hells" }], excluded = [], min_count = 1 } },
+]
+summary = "Requires Brand of the Nine Hells (allegiance to Mephistopheles). Each round you miss an attack or a foe saves against your spell/SLA/Su, gain a cumulative +1 on attacks, damage, saves, and checks alongside -1 AC until you hit a foe or a target fails a save against you."
+page = 84
+
+[[feats]]
+id = "Mark of Dis"
+name = "Mark of Dis"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Brand of the Nine Hells" }], excluded = [], min_count = 1 } },
+]
+summary = "Requires Brand of the Nine Hells (allegiance to Dispater). When moving, your starting square is not considered threatened; 1/round as an immediate action, gain +4 AC OR +4 on a single saving throw."
+page = 84
+
+[[feats]]
+id = "Mark of Maladomini"
+name = "Mark of Maladomini"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Brand of the Nine Hells" }], excluded = [], min_count = 1 } },
+]
+summary = "Requires Brand of the Nine Hells (allegiance to Baalzebul). Foes entering/leaving adjacent squares must pass Balance DC 10 + 1/2 HD + Con mod or stop (falling prone if continuing); living creatures within 10 ft. must pass Fort DC 10 + 1/2 HD + Con mod or be sickened 10 rounds (24-hr immunity)."
+page = 84
+
+[[feats]]
+id = "Mark of Malbolge"
+name = "Mark of Malbolge"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Brand of the Nine Hells" }], excluded = [], min_count = 1 } },
+]
+summary = "Requires Brand of the Nine Hells (allegiance to Glasya). Maintain 3 + Con mod (min 3) tumors (regrow in 10 rds); 1/round swift action spends 1 tumor for +10-ft. enhancement speed (1 rd), heal 2d6 + HD HP, +5-ft. melee reach (1 rd), or sicken adjacent foe 1 rd (Fort DC 10 + 1/2 HD + Con mod)."
+page = 84
+
+[[feats]]
+id = "Mark of Minauros"
+name = "Mark of Minauros"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Brand of the Nine Hells" }], excluded = [], min_count = 1 } },
+]
+summary = "Requires Brand of the Nine Hells (allegiance to Mammon). Gain +2 attack per 10 ft. moved on a charge (stacking with standard +2 charge bonus), and your starting square is not considered threatened when you move."
+page = 84
+
+[[feats]]
+id = "Mark of Nessus"
+name = "Mark of Nessus"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Brand of the Nine Hells" }], excluded = [], min_count = 1 } },
+]
+summary = "Requires Brand of the Nine Hells (allegiance to Asmodeus). Any foe attempting to attack or target you with a spell/SLA/Su must first pass Will DC 10 + 1/2 HD + Cha mod or choose another target/action (24-hr immunity on pass); 1/round swift action infuses 1 natural attack with +1d6 hellfire damage."
+page = 84
+
+[[feats]]
+id = "Mark of Phlegethos"
+name = "Mark of Phlegethos"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Brand of the Nine Hells" }], excluded = [], min_count = 1 } },
+]
+summary = "Requires Brand of the Nine Hells (allegiance to Belial or Fierna). Gain 1 pleasure point whenever you take or deal damage (reset at end of encounter); spend 1 pleasure point as a swift action for +4 on your next attack roll, save, ability check, or skill check."
+page = 85
+
+[[feats]]
+id = "Mark of Stygia"
+name = "Mark of Stygia"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Brand of the Nine Hells" }], excluded = [], min_count = 1 } },
+]
+summary = "Requires Brand of the Nine Hells (allegiance to Levistus). Move at full speed across slippery/Balance terrain without Balance checks; +4 attack and damage when both you and foe stand on ice; 1/round swift action adds +1d6 cold damage to a wielded weapon for 1 round (+2d6 cold if Baatorian green steel)."
+page = 85
+
+# ------------------------------------------------------------------------------
+# Section 5: General Feats (5, pp. 83, 85)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Dilate Aura"
+name = "Dilate Aura"
+feat_types = ["General"]
+summary = "Requires an aura ability. 1/encounter double the range of your aura for a number of rounds equal to your Charisma modifier (minimum 1 round)."
+page = 83
+
+[[feats]]
+id = "Rapid Regeneration"
+name = "Rapid Regeneration"
+feat_types = ["General"]
+repeatable = true
+summary = "Requires regeneration ability. Increase the nonlethal damage healed per round by your regeneration ability by +1 (stackable when selected multiple times)."
+page = 85
+
+[[feats]]
+id = "Supernatural Instincts"
+name = "Supernatural Instincts"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Reflexes" }], excluded = [], min_count = 1 } },
+]
+summary = "Threatened foes provoke an attack of opportunity from you when using a supernatural ability (hitting does not force a Concentration check to complete the supernatural ability)."
+page = 85
+
+[[feats]]
+id = "Undo Resistance"
+name = "Undo Resistance"
+feat_types = ["General"]
+requirements = [
+  { special_ability = { prefixes = ["Sneak Attack", "Sudden Strike", "Skirmish"], min_count = 1 } },
+]
+summary = "Dealing sneak attack, sudden strike, or skirmish damage with a cold iron weapon reduces the target's spell resistance by 1 per precision damage die (stackable down to SR 0; recovers 1 hour after the last precision hit)."
+page = 85
+
+[[feats]]
+id = "Vengeful Surge"
+name = "Vengeful Surge"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+]
+summary = "Whenever you succeed on a saving throw against a spell, spell-like ability, or supernatural effect, gain a +2 bonus on damage rolls against the creature that targeted you for 1 round."
+page = 85

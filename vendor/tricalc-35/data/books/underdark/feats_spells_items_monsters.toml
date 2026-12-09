@@ -1,0 +1,1559 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Forgotten Realms: Underdark (2003) — Feats, Domains, Spells,
+# Equipment Modifiers, Weapons/Armors/Items/Grafts, Templates & Monsters
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - Feats (6 omitted; 0 PGtF reprints): Exotic Armor Proficiency (races_of_stone),
+#     Extra Wild Shape (complete_divine), Highborn Drow & Improved Levitation
+#     (races_of_faerun), Strong Mind (eberron_campaign_setting), and generic
+#     Graft Flesh (lords_of_madness) are canonically owned elsewhere;
+#     Underdark's non-epic Spell Mastery feat Familiar Spell is disambiguated as
+#     id = "Familiar Spell (Underdark)" from epic_level_handbook's Epic feat.
+#     Verified against _players_guide_to_faerun.pcc (pg_feats.lst): zero overlap.
+#   - Domains (6 omitted): Balance, Cavern, Drow, Portal, Slime, and Spider are
+#     canonically defined in spell_compendium; Sea Mother Whip's Prestige Domain
+#     is preserved as id = "Watery Death (Underdark)" (3rd-level Control Water).
+#   - Spells (29 omitted): Amorphous Form, Analyze Portal, Burrow, Burrow (Mass),
+#     Clarity of Mind, Contagious Fog, Deeper Darkvision, Dehydrate, Drown,
+#     Drown (Mass), Eradicate Earth, Excavate, Hail of Stone, Mark of the Outcast,
+#     Reflective Disguise, Reflective Disguise (Mass), Rushing Waters,
+#     Sanctuary (Mass), Spiderskin, Stick, Stone Shape (Greater), Stone Sphere,
+#     Tremorsense, Tunnel Swallow, Undermaster, Viscid Glob, Wall of Dispel Magic,
+#     Wall of Greater Dispel Magic, Weighed in the Balance, and Word of Balance
+#     are canonically defined in spell_compendium. All 13 Underdark-exclusive
+#     spells (fixing .lst typo Mineralize Water -> Mineralize Warrior) are below.
+#   - Equipment & Modifiers: Heavy Plate (races_of_stone), Nekode (oriental_adventures),
+#     Pincer Staff (stormwrack), Sizing (complete_adventurer), Blindsighted /
+#     Metalline / Morphing / Daylight Pellet / Ring of Antivenom
+#     (magic_item_compendium), Brainmate (lords_of_madness), and Fiend Folio
+#     illithid grafts are omitted.
+#   - Templates & Monsters: Half-Illithid (fiend_folio) and Elder Brain
+#     (lords_of_madness) are omitted.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Chapter 2 Earth Node, Portal & Underdark Feats (19 Feats, pp. 24–27)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Axeshield"
+name = "Axeshield"
+feat_types = ["General", "Fighter"]
+summary = "Grimlock or Underdark axe warrior: when fighting defensively or using total defense while wielding a battleaxe or greataxe, gain an extra +2 dodge bonus to Armor Class."
+page = 24
+
+[[feats]]
+id = "Bowslinger"
+name = "Bowslinger"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 1 } },
+]
+summary = "Gain a +2 bonus on ranged weapon attack rolls made against flat-footed opponents during the first round of combat."
+page = 24
+
+[[feats]]
+id = "Caustic Adaptation"
+name = "Caustic Adaptation"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Kuo-Toa" }, { kind = "name", value = "Kuo-toa" }], min_count = 1 } },
+]
+summary = "Kuo-toa only: gain a natural primary/secondary bite attack (1d4 + Str) dealing +1d4 acid damage, and any creature damaging you with a natural bite attack takes 1d4 acid damage from your caustic blood."
+page = 24
+
+[[feats]]
+id = "Caver"
+name = "Caver"
+feat_types = ["General"]
+summary = "Gain a +2 bonus on Climb, Heal, and Survival checks made in subterranean caves and tunnels."
+page = 25
+
+[[feats]]
+id = "Elfhunter"
+name = "Elfhunter"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Drow" }, { kind = "subtype", value = "Drow" }], min_count = 1 } },
+]
+summary = "Drow only: against surface elves, gain +1 bonus on ranged attack rolls within 30 ft., +1d6 bonus weapon damage on melee and <=30-ft. ranged hits, and doubled weapon critical threat range (does not stack with Improved Critical/keen)."
+page = 25
+
+[[feats]]
+id = "Enhanced Adhesive"
+name = "Enhanced Adhesive"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Kuo-Toa" }, { kind = "name", value = "Kuo-toa" }], min_count = 1 } },
+]
+summary = "Kuo-toa only: increase the Reflex save DC and Strength/Escape Artist check DCs to avoid or pry free from your shield or body adhesive by +4."
+page = 25
+
+[[feats]]
+id = "Familiar Spell (Underdark)"
+name = "Familiar Spell"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Mastery" }], excluded = [], min_count = 1 } },
+]
+summary = "Requires Spell Mastery and a familiar: prepare 1 mastered spell inside your familiar's mind as an extra daily spell slot, castable by you whenever your familiar is within 5 ft. (familiar cannot cast it itself)."
+page = 25
+
+[[feats]]
+id = "Graft Illithid Flesh"
+name = "Graft Illithid Flesh"
+feat_types = ["ItemCreation", "GraftFlesh"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Heal", is_type = false, min_ranks = 10 }], min_count = 1 } },
+]
+summary = "Illithid or half-illithid only: create and surgically attach biological illithid grafts (1 day per 1,000 gp market price, 1/2 price raw materials, 1/25 price XP)."
+page = 26
+
+[[feats]]
+id = "Lolth's Meat"
+name = "Lolth's Meat"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Drow" }, { kind = "subtype", value = "Drow" }], min_count = 1 } },
+]
+summary = "Drow only: slaying a living creature (Int 3+) in melee grants +1 morale bonus on attack rolls, damage rolls, and saves for the rest of the encounter (+2 if slain via coup de grace or touch spell)."
+page = 26
+
+[[feats]]
+id = "Metanode Spell"
+name = "Metanode Spell"
+feat_types = ["Metamagic", "Node"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Node Spellcasting" }], excluded = [], min_count = 1 } },
+]
+summary = "While inside an earth node (or connected via Node Charge), reduce the total spell-slot level increase of metamagic feats applied to a cast spell by up to the class of the earth node layer you occupy (minimum +0 adjustment)."
+page = 26
+
+[[feats]]
+id = "Node Defense"
+name = "Node Defense"
+feat_types = ["General", "Node"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Node Spellcasting" }], excluded = [], min_count = 1 } },
+]
+summary = "While inside an earth node (or connected via Node Charge), channel ambient node power to gain an insight bonus to AC and saving throws equal to one-half the node layer's class (minimum +1)."
+page = 26
+
+[[feats]]
+id = "Node Sensitive"
+name = "Node Sensitive"
+feat_types = ["General", "Node"]
+summary = "Automatically sense the presence of any earth node's outermost layer when passing within 30 feet (no DC 20 Intelligence check required)."
+page = 26
+
+[[feats]]
+id = "Node Spellcasting"
+name = "Node Spellcasting"
+feat_types = ["General", "Node"]
+summary = "CL 1st+: unlock earth node magic — substitute Spellcraft checks for Intelligence checks to detect/attune earth nodes, add node class bonus on caster level checks within an attuned node, and cast node-stored or node-descriptor spells."
+page = 26
+
+[[feats]]
+id = "Node Store"
+name = "Node Store"
+feat_types = ["General", "Node"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Node Spellcasting" }], excluded = [], min_count = 1 } },
+]
+summary = "Store up to 2 spells per instance of this feat (each spell level <= earth node class) inside an attuned earth node, casting them later while within the node without expending your daily spell slots."
+page = 26
+
+[[feats]]
+id = "Portal Sensitive"
+name = "Portal Sensitive"
+feat_types = ["General"]
+summary = "Automatically detect any active or inactive magical portal when passing within 60 feet, and gain a +2 competence bonus on Search/Spellcraft checks to discern portal keys, destinations, and malfunctions."
+page = 27
+
+[[feats]]
+id = "Stone Soul"
+name = "Stone Soul"
+feat_types = ["General"]
+summary = "Deep Imaskari or slyth heritage: gain a +2 bonus on Search checks to notice unusual stonework and an automatic Search check whenever passing within 10 feet of stonework traps or hidden masonry."
+page = 27
+
+[[feats]]
+id = "Tunnelfighter"
+name = "Tunnelfighter"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Tunnelrunner" }], excluded = [], min_count = 1 } },
+]
+summary = "Ignore the normal attack roll penalties and retain your Dexterity bonus to Armor Class when fighting in narrow or low cramped tunnel spaces (at least half your normal space)."
+page = 27
+
+[[feats]]
+id = "Tunnelrunner"
+name = "Tunnelrunner"
+feat_types = ["General"]
+summary = "Ignore the hampered-movement speed reduction (moving at full speed rather than half speed) when squeezing through narrow subterranean spaces at least half as wide as your normal space."
+page = 27
+
+[[feats]]
+id = "Wisdom Breeds Caution"
+name = "Wisdom Breeds Caution"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Slyth" }, { kind = "name", value = "Svirfneblin" }], min_count = 1 } },
+]
+summary = "1st-level Slyth or Svirfneblin only: use your Wisdom modifier instead of Constitution modifier to determine bonus hit points at 1st level, and gain +1 HP for each permanent point of Wisdom gained thereafter."
+page = 27
+
+# ------------------------------------------------------------------------------
+# Section 2: Chapter 4 Prestige Domain, Exclusive Spells & Spell List Extensions
+# ------------------------------------------------------------------------------
+
+[[domains]]
+id = "Watery Death (Underdark)"
+name = "Watery Death"
+granted_power = "1/day smite a nonaquatic creature with one normal melee attack, adding your Wisdom bonus on the attack roll and +1 damage per divine spellcaster level."
+spells = { "1" = "Entangle", "2" = "Mark of the Outcast", "3" = "Control Water", "4" = "Rushing Waters", "5" = "Dehydrate", "6" = "Drown", "7" = "Contagious Fog", "8" = "Horrid Wilting", "9" = "Drown (Mass)" }
+page = 53
+
+# --- 13 Underdark-Exclusive Vancian Spells (pp. 57–61) ---
+
+[[spells]]
+id = "Changestones"
+name = "Changestones"
+school = "Transmutation"
+class_levels = { Druid = 7, Sorcerer = 7, Wizard = 7 }
+summary = "V, S, F; 1 full round; Touch (prepared stones); 1 hour/level (D); None, SR No. Animates up to 1 prepared stone/4 CL into Lith stone-guardians that obey your spoken commands for the duration."
+page = 57
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "touch", duration = "1 hour/level (D)", instantaneous = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Locate Node"
+name = "Locate Node"
+school = "Divination"
+descriptors = ["Earth"]
+class_levels = { Cleric = 3, Druid = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, F/DF (pebble from an earth node); 1 std; 1 mile/level radius circle centered on you; 1 min/level; None, SR No. Senses the direction and approximate distance to the nearest earth node within 1 mile/CL (blocked by a thin sheet of lead)."
+page = 58
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "long", duration = "1 min./level", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Mineralize Warrior"
+name = "Mineralize Warrior"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M (500 gp/HD gems & minerals), XP (250 XP/HD); 1 hour; Touch (1 humanoid of HD <= CL sealed in stone); Instantaneous; None, SR No. Permanently infuses target humanoid with the Mineral Warrior template and binds it to serve you loyally for 1 year and 1 day (cannot target self)."
+page = 59
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "touch", duration = "Instantaneous", instantaneous = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Node Door"
+name = "Node Door"
+school = "Conjuration"
+subschool = "Teleportation"
+descriptors = ["Earth"]
+class_levels = { Druid = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V (requires Node Spellcasting); 1 std; Touch (you + willing creatures/gear); Instantaneous; None and Will negates (object), SR No and Yes (object). Instantly teleports you from inside one earth node to any other known earth node on the same plane."
+page = 59
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Node Genesis"
+name = "Node Genesis"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Earth"]
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "V, S, XP (5,000 XP; requires Node Spellcasting); 1 tenday (8 hr/day); Touch; Instantaneous; None, SR No. Creates a permanent new 20-ft.-diameter Class 1 earth node underground (expands in class/diameter over centuries or repeated castings)."
+page = 59
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "longer", range = "touch", duration = "Instantaneous", instantaneous = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Node Lock"
+name = "Node Lock"
+school = "Abjuration"
+descriptors = ["Earth"]
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "V, S (requires Node Spellcasting); 1 std; Close (1 earth node); Permanent; None, SR No. Wards an earth node so only you and designated creatures can tap its node powers, stored spells, or Node Door transit without passing a Spellcraft check (DC 25 + CL)."
+page = 60
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "Permanent", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Portal Barricade"
+name = "Portal Barricade"
+school = "Transmutation"
+domains = ["Portal"]
+summary = "V, S, DF; 1 std; Close (1 portal); 1 hour/level (D); None, SR No. Temporarily seals a magical portal against passage from either side unless bypassed by a successful caster level check (DC 11 + CL)."
+page = 60
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 hour/level (D)", instantaneous = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Portal Reformat"
+name = "Portal Reformat"
+school = "Transmutation"
+domains = ["Portal"]
+summary = "V, S, DF, XP; 10 min; Close (1 previously analyzed portal); Instantaneous; None, SR No. Permanently adds, removes, or alters the activation key, schedule, or one-way/two-way condition of a magical portal."
+page = 60
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "close", duration = "Instantaneous", instantaneous = true, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Portal Stabilization"
+name = "Portal Stabilization"
+school = "Transmutation"
+domains = ["Portal"]
+summary = "V, S, DF; 1 round; Close (1 malfunctioning portal); 1 min/level; None, SR No. Temporarily stabilizes a malfunctioning portal, adding +30% on the portal malfunction d% roll for travelers."
+page = 60
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "1 min./level", instantaneous = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Portal View"
+name = "Portal View"
+school = "Divination"
+subschool = "Scrying"
+class_levels = { Bard = 4, Sorcerer = 4, Wizard = 4 }
+domains = ["Portal"]
+summary = "V, S, F/DF; 10 min; Close (1 active or keyed portal); 1 min/level; None, SR No. Renders a portal's event horizon transparent from your side, letting you see and hear the area immediately surrounding its destination exit."
+page = 60
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "close", duration = "1 min./level", instantaneous = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Portal-to-Portal Redirect"
+name = "Portal-to-Portal Redirect"
+school = "Transmutation"
+domains = ["Portal"]
+summary = "V, S, DF; 10 min; Close (1 portal); 1 hour/level; None, SR No. Temporarily redirects a portal's exit destination to another portal on the same plane that you have personally traversed and analyzed."
+page = 60
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "close", duration = "1 hour/level", instantaneous = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Stone Metamorphosis"
+name = "Stone Metamorphosis"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Cleric = 4, Druid = 4, Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M/DF (sample of target rock); 1 std; Touch (up to 10 + CL cu. ft. of nonmagical stone); Instantaneous; None, SR No. Permanently transmutes touched rock from one natural nonprecious stone type (shale, limestone, granite, marble, obsidian) into another."
+page = 61
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Stone Metamorphosis (Greater)"
+name = "Stone Metamorphosis, Greater"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Cleric = 6, Druid = 6, Sorcerer = 8, Wizard = 8 }
+summary = "V, S, M/DF; 1 std; Touch (up to 10 + 10/CL cu. ft. of nonmagical stone); Instantaneous; None, SR No. Functions as Stone Metamorphosis over a much larger volume of stone (10 + 10 cu. ft. per caster level)."
+page = 61
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+# --- Prime Underdark Guide Spell List Extensions (pp. 41, 56–62) ---
+
+[[spell_list_extensions]]
+spell = "Stick"
+source_book = "spell_compendium"
+class_levels = { "Prime Underdark Guide" = 1 }
+page = 61
+
+[[spell_list_extensions]]
+spell = "Burrow"
+source_book = "spell_compendium"
+class_levels = { "Prime Underdark Guide" = 2 }
+page = 56
+
+[[spell_list_extensions]]
+spell = "Reflective Disguise"
+source_book = "spell_compendium"
+class_levels = { "Prime Underdark Guide" = 2 }
+page = 60
+
+[[spell_list_extensions]]
+spell = "Amorphous Form"
+source_book = "spell_compendium"
+class_levels = { "Prime Underdark Guide" = 3 }
+page = 56
+
+[[spell_list_extensions]]
+spell = "Tremorsense"
+source_book = "spell_compendium"
+class_levels = { "Prime Underdark Guide" = 3 }
+page = 62
+
+[[spell_list_extensions]]
+spell = "Burrow (Mass)"
+source_book = "spell_compendium"
+class_levels = { "Prime Underdark Guide" = 4 }
+page = 56
+
+[[spell_list_extensions]]
+spell = "Deeper Darkvision"
+source_book = "spell_compendium"
+class_levels = { "Prime Underdark Guide" = 4 }
+page = 58
+
+# ------------------------------------------------------------------------------
+# Section 3: Chapter 5 Armor Accessories, Craft Qualities & Magic Item Modifiers
+#            (16 Modifiers, pp. 66, 68–71)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Armor Razors"
+name = "Armor Razors"
+cost_gp = 50.0
+type_tags = ["Mundane", "Armor", "Shield"]
+item_types = ["Armor", "Shield"]
+summary = "+50 gp, +10 lb: outfits armor or shield with razor-edged blades dealing slashing damage (1d6 armor/heavy shield, 1d4 light shield) on grapple checks or off-hand/bash attacks."
+page = 66
+
+[[equipment_modifiers]]
+id = "Buoyant (Mundane)"
+name = "Buoyant"
+cost_gp = 50.0
+type_tags = ["Mundane", "Armor"]
+item_types = ["Armor"]
+armor_check_penalty_delta = -1
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "Underdark p.66", reason = "Buoyant armor" } } }, source = { source = "Underdark p.66", reason = "Buoyant armor" } },
+]
+summary = "+50 gp, +5 lb (worsens ACP by -1): buoyant bladder/cork lining grants +2 bonus on Swim checks and helps prevent sinking."
+page = 66
+
+[[equipment_modifiers]]
+id = "Armor ~ Camouflage"
+name = "Camouflage"
+cost_gp = 300.0
+type_tags = ["Mundane", "Armor"]
+item_types = ["Armor"]
+summary = "+300 gp, +2 lb: pigments and stone/fungal texturing tuned to one specific terrain grant +2 circumstance bonus on Hide checks in that terrain."
+page = 66
+
+[[equipment_modifiers]]
+id = "Armor ~ Muffling"
+name = "Muffling"
+cost_gp = 300.0
+type_tags = ["Mundane", "Armor"]
+item_types = ["Armor"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "Underdark p.66", reason = "Muffling armor" } } }, source = { source = "Underdark p.66", reason = "Muffling armor" } },
+]
+summary = "+300 gp, +2 lb: padded joint-wraps dampen armor clatter, granting +2 bonus on Move Silently checks."
+page = 66
+
+[[equipment_modifiers]]
+id = "Stability Weights"
+name = "Stability Weights"
+cost_gp = 160.0
+type_tags = ["Mundane", "Armor"]
+item_types = ["Armor"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "Underdark p.66", reason = "Stability Weights" } } }, source = { source = "Underdark p.66", reason = "Stability Weights" } },
+]
+summary = "+160 gp, +30 lb (Max Dex -1, +10% ASF, shifts Light->Medium or Medium->Heavy): low-slung lead weights grant +2 Balance and +2 circumstance bonus on Strength checks to resist bull rush and trip."
+page = 66
+
+[[equipment_modifiers]]
+id = "Drowcraft (Weapon)"
+name = "Drowcraft (Weapon)"
+plus = 1
+type_tags = ["Magic", "Weapon", "Drowcraft"]
+item_types = ["Weapon"]
+summary = "Faerzress-forged adamant/drow weapon (+1 bonus): in faerzress or an earth node, grants an extra +2 luck bonus on attack/damage rolls and +2 luck on Will saves; dissolves on a failed Fort save if exposed to direct sunlight (unless protected by Darkoil)."
+page = 68
+
+[[equipment_modifiers]]
+id = "Drowcraft (Armor)"
+name = "Drowcraft (Armor)"
+plus = 1
+type_tags = ["Magic", "Armor", "Shield", "Drowcraft"]
+item_types = ["Armor", "Shield"]
+summary = "Faerzress-forged drow armor/shield (+1 bonus): in faerzress or an earth node, grants an extra +2 luck bonus to AC and +2 luck on Fortitude/Will saves; risks dissolving in direct sunlight unless coated with Darkoil."
+page = 70
+
+[[equipment_modifiers]]
+id = "Illithidwrought (Weapon)"
+name = "Illithidwrought (Weapon)"
+plus = 2
+type_tags = ["Magic", "Psionic", "Weapon"]
+item_types = ["Weapon"]
+summary = "Moderate transmutation/telepathy (+2 bonus): psionically resonant weapon granting +2 insight bonus on attack and damage rolls when wielded by a creature with psionic abilities or >=1 power point."
+page = 69
+
+[[equipment_modifiers]]
+id = "Illithidwrought (Armor)"
+name = "Illithidwrought (Armor)"
+plus = 2
+type_tags = ["Magic", "Psionic", "Armor"]
+item_types = ["Armor"]
+summary = "Moderate abjuration/telepathy (+2 bonus): psionically resonant armor granting +2 insight bonus to Armor Class when worn by a creature with psionic abilities or >=1 power point."
+page = 70
+
+[[equipment_modifiers]]
+id = "Bloodthirsty"
+name = "Bloodthirsty"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Weapon", "Melee"]
+summary = "Moderate necromancy, CL 7th (+1 bonus; slashing/piercing melee): after dealing damage to a living bleeding foe, grants wielder +2 morale bonus on weapon damage rolls (at -2 AC) for 5 rounds."
+page = 68
+
+[[equipment_modifiers]]
+id = "Stalactite"
+name = "Stalactite"
+plus = 3
+type_tags = ["Magic", "Weapon"]
+item_types = ["Weapon", "Melee"]
+summary = "Strong transmutation, CL 12th (+3 bonus; piercing melee): on a confirmed critical hit, target must pass a DC 16 Fortitude save or be petrified into stone (as Flesh to Stone)."
+page = 69
+
+[[equipment_modifiers]]
+id = "Tentacle (Weapon)"
+name = "Tentacle"
+plus = 3
+type_tags = ["Magic", "Weapon"]
+item_types = ["Weapon", "Melee"]
+summary = "Moderate transmutation, CL 9th (+3 bonus; melee): flexible illithid-crafted weapon extending natural reach by +5 ft. on command and granting +4 bonus on disarm/grapple checks."
+page = 69
+
+[[equipment_modifiers]]
+id = "Finder"
+name = "Finder"
+cost_gp = 4800.0
+type_tags = ["Magic", "Weapon"]
+item_types = ["Weapon"]
+summary = "Faint divination, CL 5th (+4,800 gp): grants wielder a +4 insight bonus on Search, Spot, and Survival checks made underground."
+page = 69
+
+[[equipment_modifiers]]
+id = "Malleable"
+name = "Malleable"
+plus = 1
+type_tags = ["Magic", "Armor"]
+item_types = ["Armor"]
+summary = "Faint transmutation, CL 5th (+1 bonus): reshapes on command to fit any Small, Medium, or Large humanoid or monstrous humanoid wearer regardless of unusual limbs or anatomy."
+page = 70
+
+[[equipment_modifiers]]
+id = "Halfweight"
+name = "Halfweight"
+plus = 3
+type_tags = ["Magic", "Armor"]
+item_types = ["Armor"]
+summary = "Moderate transmutation, CL 9th (+3 bonus): halves the armor's physical weight and treats medium or heavy armor as Light Armor for movement speed, proficiency, and class features."
+page = 70
+
+[[equipment_modifiers]]
+id = "Armor ~ Xorn Movement"
+name = "Xorn Movement"
+cost_gp = 36000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Armor"]
+summary = "Strong transmutation, CL 13th (+36,000 gp): allows wearer to Earth Glide through natural stone and earth (leaving no tunnel) at base land speed for up to 10 rounds per day."
+page = 71
+
+# ------------------------------------------------------------------------------
+# Section 4: Chapter 5 Weapons, Armors, Gear, Poisons, Magic Items, Minor
+#            Artifacts & Illithid Grafts (52 Items, pp. 64–77)
+# ------------------------------------------------------------------------------
+
+# --- Weapons & Armors (12 Underdark-Exclusive, pp. 64–66) ---
+
+[[equipment]]
+id = "Razored Armor"
+name = "Razored Armor"
+cost_gp = 50.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Martial", "Melee", "Light", "Slashing"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "none"
+proficiency = "Spiked Armor"
+summary = "Martial light melee armor-razor attachment: deals 1d6 slashing damage (Medium) on a successful grapple check or as an off-hand/regular melee attack."
+page = 64
+
+[[equipment]]
+id = "Razored Shield (Heavy)"
+name = "Razored Shield, Heavy"
+cost_gp = 50.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Martial", "Melee", "OneHanded", "Slashing", "Shieldbash"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "shield"
+proficiency = "Shieldbash"
+summary = "Heavy shield outfitted with razor-edged rims dealing 1d6 slashing damage (Medium) on shield bash attacks."
+page = 64
+
+[[equipment]]
+id = "Razored Shield (Light)"
+name = "Razored Shield, Light"
+cost_gp = 50.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Martial", "Melee", "Light", "Slashing", "Shieldbash"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "shield"
+proficiency = "Shieldbash"
+summary = "Light shield outfitted with razor-edged rims dealing 1d4 slashing damage (Medium; Weapon Finesse eligible) on shield bash attacks."
+page = 64
+
+[[equipment]]
+id = "Dart Thruster"
+name = "Dart Thruster"
+cost_gp = 40.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Martial", "Ranged", "Piercing", "Projectile"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Dart Thruster"
+summary = "Svirfneblin spring-loaded martial projectile launcher (40-ft. range increment, 19–20/x2, no Str modifier to damage): holds up to 3 darts for iterative full attacks; reloading takes a move action that provokes AoOs."
+page = 64
+
+[[equipment]]
+id = "Steel Fins"
+name = "Steel Fins"
+cost_gp = 10.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Exotic", "Melee", "Light", "Monk", "Slashing", "Gauntlet"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "Steel Fins"
+summary = "Kuo-toa monitor exotic light melee weapon and special monk weapon: clawed rubbery gauntlet dealing 1d4 slashing damage (Medium) that cannot be disarmed."
+page = 64
+
+[[equipment]]
+id = "Flutter Blade"
+name = "Flutter Blade"
+cost_gp = 15.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Exotic", "Melee", "OneHanded", "Piercing", "Slashing", "Sword"]
+damage = "1d4"
+crit_mult = "x3"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Flutter Blade"
+summary = "Slyth center-hinged exotic one-handed blade (Martial for Slyths; 1d4 damage, 19–20/x3): deals piercing damage when folded or slashing damage when unfolded (move action to fold/unfold)."
+page = 64
+
+[[equipment]]
+id = "Feeler Plate"
+name = "Feeler Plate"
+cost_gp = 2500.0
+weight_lb = 65.0
+armor_bonus = 8
+max_dex_bonus = 1
+armor_check_penalty = -6
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Exotic"]
+slot = "body"
+proficiency = "ARMOR|Feeler Plate"
+material = "Steel"
+summary = "Exotic heavy steel armor bristling with sensory wires (+8 AC, Max Dex +1, ACP -6, 35% ASF): reduces concealment miss chance against adjacent foes by 10%."
+page = 66
+
+[[equipment]]
+id = "Nightscale"
+name = "Nightscale"
+cost_gp = 1000.0
+weight_lb = 3.0
+armor_bonus = 2
+max_dex_bonus = 10
+armor_check_penalty = 0
+arcane_failure_percent = 5
+type_tags = ["Armor", "Light", "Nonmetal"]
+slot = "body"
+proficiency = "ARMOR|Leather"
+material = "Leather"
+summary = "Supple alchemically steeped dark snakeskin light armor (+2 AC, Max Dex +10, ACP 0, 5% ASF)."
+page = 66
+
+[[equipment]]
+id = "Chitine Web Armor"
+name = "Chitine Web Armor"
+cost_gp = 75.0
+weight_lb = 10.0
+armor_bonus = 3
+max_dex_bonus = 6
+armor_check_penalty = -1
+arcane_failure_percent = 10
+type_tags = ["Armor", "Light", "Nonmetal"]
+slot = "body"
+proficiency = "ARMOR|Leather"
+summary = "Hardened chitine-silk light nonmetal armor (+3 AC, Max Dex +6, ACP -1, 10% ASF); chitines craft/maintain it freely, whereas non-chitines must have a chitine oil-refresh it every 3 months (5 gp) or lose 1 AC/month."
+page = 66
+
+[[equipment]]
+id = "Spidersilk Armor"
+name = "Spidersilk Armor"
+cost_gp = 750.0
+weight_lb = 5.0
+armor_bonus = 3
+max_dex_bonus = 8
+armor_check_penalty = -1
+arcane_failure_percent = 10
+type_tags = ["Armor", "Light", "Nonmetal"]
+slot = "body"
+proficiency = "ARMOR|Leather"
+summary = "Lightweight treated aranea/drider silk light nonmetal armor (+3 AC, Max Dex +8, ACP -1, 10% ASF, 5 lb)."
+page = 66
+
+[[equipment]]
+id = "Stonemail"
+name = "Stonemail"
+cost_gp = 180.0
+weight_lb = 35.0
+armor_bonus = 5
+max_dex_bonus = 2
+armor_check_penalty = -5
+arcane_failure_percent = 30
+type_tags = ["Armor", "Heavy", "Nonmetal"]
+slot = "body"
+proficiency = "ARMOR|Hide"
+summary = "Interlocking carved stone plates over cured hide (+5 AC, Max Dex +2, ACP -5, 30% ASF; nonmetal, usable by Druids without breaking oath)."
+page = 66
+
+[[equipment]]
+id = "Tentacled Hide"
+name = "Tentacled Hide"
+cost_gp = 315.0
+weight_lb = 30.0
+armor_bonus = 3
+max_dex_bonus = 5
+armor_check_penalty = -3
+arcane_failure_percent = 20
+type_tags = ["Armor", "Medium", "Exotic", "Nonmetal"]
+slot = "body"
+proficiency = "ARMOR|Tentacled Hide"
+summary = "Exotic medium rubbery hide armor fringed with sweeping tentacles (+3 AC, Max Dex +5, ACP -3, 20% ASF): grants a proficient wearer +2 bonus on Strength checks to trip."
+page = 66
+
+# --- Table 5–4: Special Items & Alchemical Gear (7 Items, p. 67) ---
+
+[[equipment]]
+id = "Alchemist's Mineral Acid"
+name = "Alchemist's Mineral Acid"
+cost_gp = 20.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "SplashWeapon", "Consumable"]
+slot = "none"
+summary = "Splash flask (10-ft. range increment): deals 2d6 acid damage ignoring hardness to stone objects and [Earth]/stone creatures (1 splash within 5 ft.; harmless to flesh, wood, and metal)."
+page = 67
+
+[[equipment]]
+id = "Blackwater (Flask)"
+name = "Blackwater"
+cost_gp = 100.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Alchemical oil flask that fouls a 10-ft. cube of water for 10 minutes, clogging gills and forcing water-breathing creatures inside to hold their breath or suffocate."
+page = 67
+
+[[equipment]]
+id = "Caveharp"
+name = "Caveharp"
+cost_gp = 150.0
+weight_lb = 3.0
+type_tags = ["Goods", "MusicalInstrument"]
+slot = "none"
+summary = "Acoustic stone-and-gut harp tuned to cavern resonance, granting +2 circumstance bonus on Perform (string instruments) checks underground."
+page = 67
+
+[[equipment]]
+id = "Darkoil"
+name = "Darkoil"
+cost_gp = 25.0
+weight_lb = 0.0
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Alchemical protective oil: 1 vial coats one Medium weapon or armor piece, shielding drowcraft gear from sunlight deterioration for 24 hours."
+page = 67
+
+[[equipment]]
+id = "Darkvision-Invisible Paint"
+name = "Darkvision-Invisible Paint"
+cost_gp = 20.0
+weight_lb = 0.5
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Alchemical pigment jar covering 10 sq. ft.: markings painted with it are invisible to darkvision while remaining plainly legible under normal or low-light illumination."
+page = 67
+
+[[equipment]]
+id = "Shriek Paste"
+name = "Shriek Paste"
+cost_gp = 50.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Distilled shrieker-fungus paste smeared over a 5-ft. surface (remains potent 3 days): emits a piercing shriek audible 300 ft. away whenever exposed to light within 30 ft., consuming the paste."
+page = 67
+
+[[equipment]]
+id = "Spelunker's Kit"
+name = "Spelunker's Kit"
+cost_gp = 80.0
+weight_lb = 5.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+summary = "Caving harness, pitons, chalk, line, and sounding hammer granting +2 circumstance bonus on Climb, Search, and Survival checks underground."
+page = 67
+
+# --- Table 5–5: Underdark Poisons (5 Items, p. 68) ---
+
+[[equipment]]
+id = "Cave Terror"
+name = "Cave Terror"
+cost_gp = 200.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+summary = "Ingested fungal poison (Fort DC 20). Initial: confusion for 1d4 minutes. Secondary: 1d4 Intelligence damage."
+page = 68
+
+[[equipment]]
+id = "Drow Knockout Poison"
+name = "Drow Knockout Poison"
+cost_gp = 75.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+summary = "Injury poison (Fort DC 13). Initial: unconsciousness for 1 minute. Secondary: unconsciousness for 2d4 hours."
+page = 68
+
+[[equipment]]
+id = "Sickstone Unguent"
+name = "Sickstone Unguent"
+cost_gp = 1500.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+summary = "Injury mineral-toxin unguent (Fort DC 19). Initial: 1d4 Constitution damage. Secondary: 1d4 Constitution drain."
+page = 68
+
+[[equipment]]
+id = "Stun Gas"
+name = "Stun Gas"
+cost_gp = 40.0
+weight_lb = 0.5
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+summary = "Inhaled gas vial (Fort DC 12). Initial: stunned for 1 round. Secondary: stunned for 1d4 rounds."
+page = 68
+
+[[equipment]]
+id = "Virile Madness"
+name = "Virile Madness"
+cost_gp = 1200.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+summary = "Ingested berserker toxin (Fort DC 20). Initial: +1d2 alchemical Str/Con (1 hr) plus 1d4 Int and 1d4 Wis damage. Secondary: +1d2 Str (1 hr) plus 1d4 Int and 1d4 Wis damage."
+page = 68
+
+# --- Specific Magic Weapons, Armors, Rods, Staffs, Wondrous Items, Artifacts & Grafts (28 Items, pp. 69–77) ---
+
+[[equipment]]
+id = "Drow Mission Blade"
+name = "Drow Mission Blade"
+cost_gp = 15270.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Magic", "Martial", "Melee", "Light", "Piercing"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Short Sword"
+summary = "+1 drowcraft finder short sword (+3 luck attack/damage in faerzress, +4 insight underground Search/Spot/Survival) that grants Blindsight 30 ft. (CL 3rd) 1/day on command."
+page = 69
+
+[[equipment]]
+id = "Spiderbane"
+name = "Spiderbane"
+cost_gp = 18325.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Magic", "Exotic", "Melee", "TwoHanded", "Piercing"]
+damage = "2d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Chain (Spiked)"
+summary = "+2 spiderkind-bane spiked chain (+4 enhancement and +2d6 damage vs. spiders and spiderkind) granting wielder Webwalking immunity to magical and mundane webs."
+page = 69
+
+[[equipment]]
+id = "Trespasser"
+name = "Trespasser"
+cost_gp = 22315.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Magic", "Martial", "Melee", "OneHanded", "Slashing"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+summary = "+2 longsword forged for deep breaching that casts Knock and Passwall 1/day on subterranean stone barriers."
+page = 69
+
+[[equipment]]
+id = "Death Armor (Suit)"
+name = "Death Armor"
+cost_gp = 75730.0
+weight_lb = 15.0
+armor_bonus = 8
+max_dex_bonus = 6
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Armor", "Magic", "Light"]
+slot = "body"
+proficiency = "ARMOR|Chain Shirt"
+summary = "+3 drowcraft silent moves shadow mithral chain shirt (+4 AC/+7 in faerzress) sheathing the wearer in necrotic aura dealing 1d4+5 negative energy damage to melee attackers."
+page = 71
+
+[[equipment]]
+id = "Exoarmor"
+name = "Exoarmor"
+cost_gp = 81650.0
+weight_lb = 50.0
+armor_bonus = 11
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Magic", "Heavy"]
+slot = "body"
+proficiency = "ARMOR|Full Plate"
+summary = "+3 carapace-plated full plate granting the wearer a +4 enhancement bonus to Strength and Constitution and Tunnelrunner squeezing mobility."
+page = 71
+
+[[equipment]]
+id = "Cortical Armor"
+name = "Cortical Armor"
+cost_gp = 146650.0
+weight_lb = 25.0
+armor_bonus = 11
+max_dex_bonus = 3
+armor_check_penalty = -3
+arcane_failure_percent = 25
+type_tags = ["Armor", "Magic", "Psionic", "Heavy"]
+slot = "body"
+proficiency = "ARMOR|Full Plate"
+summary = "+3 illithidwrought halfweight full plate granting continuous Mind Blank protection while worn."
+page = 71
+
+[[equipment]]
+id = "Dowsing Rod"
+name = "Dowsing Rod"
+cost_gp = 7500.0
+weight_lb = 5.0
+type_tags = ["Magic", "Rod"]
+slot = "none"
+summary = "Divination rod that tugs toward the nearest source of potable water within 1,000 feet and purifies up to 8 gallons of water 3/day (as Purify Food and Drink)."
+page = 72
+
+[[equipment]]
+id = "Portal Finder"
+name = "Portal Finder"
+cost_gp = 36000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Rod"]
+slot = "none"
+summary = "Divination rod pulsing to indicate the direction of the nearest portal within 60 feet and casting Analyze Portal 1/day on command."
+page = 72
+
+[[equipment]]
+id = "Staff of the Spider"
+name = "Staff of the Spider"
+cost_gp = 33000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "50-charge staff (CL 8th): Spider Climb (1 charge), Web (1 charge), Spiderskin (1 charge), Poison (2 charges), Summon Swarm [spiders] (1 charge), Giant Vermin [spiders] (2 charges)."
+page = 72
+
+[[equipment]]
+id = "Staff of Shadow, Lesser"
+name = "Staff of Shadow, Lesser"
+cost_gp = 48500.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "50-charge staff (CL 8th): Darkness (1 charge), Mirror Image (1 charge), Deeper Darkness (1 charge), Shadow Conjuration (2 charges)."
+page = 72
+
+[[equipment]]
+id = "Staff of the Underdark"
+name = "Staff of the Underdark"
+cost_gp = 48500.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "50-charge staff (CL 9th): Darkvision (1 charge), Deeper Darkvision (1 charge), Tremorsense (1 charge), Stone Shape (2 charges), Passwall (2 charges)."
+page = 72
+
+[[equipment]]
+id = "Staff of Stone"
+name = "Staff of Stone"
+cost_gp = 71250.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "50-charge staff (CL 11th): Meld into Stone (1 charge), Stone Shape (1 charge), Stone Sphere (2 charges), Wall of Stone (2 charges), Flesh to Stone (3 charges)."
+page = 72
+
+[[equipment]]
+id = "Staff of the Watery Grave"
+name = "Staff of the Watery Grave"
+cost_gp = 100000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "50-charge kuo-toa staff (CL 13th): Control Water (1 charge), Rushing Waters (1 charge), Dehydrate (2 charges), Drown (2 charges), Contagious Fog (3 charges)."
+page = 72
+
+[[equipment]]
+id = "Staff of Shadow, Greater"
+name = "Staff of Shadow, Greater"
+cost_gp = 113000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "50-charge staff (CL 13th): Shadow Conjuration (1 charge), Shadow Evocation (1 charge), Shadow Walk (2 charges), Greater Shadow Conjuration (2 charges), Greater Shadow Evocation (3 charges)."
+page = 72
+
+[[equipment]]
+id = "Staff of Portals"
+name = "Staff of Portals"
+cost_gp = 120000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "50-charge staff (CL 15th): Portal Stabilization (1 charge), Analyze Portal (1 charge), Portal View (1 charge), Dimension Door (1 charge), Portal Barricade (2 charges), Portal-to-Portal Redirect (2 charges)."
+page = 72
+
+[[equipment]]
+id = "Web Choker"
+name = "Web Choker"
+cost_gp = 2700.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "neck"
+summary = "Black web necklace bearing 9 gray spheres; plucking and throwing a sphere up to 70 ft. creates a Web spell effect (Ref DC 14) on impact."
+page = 73
+
+[[equipment]]
+id = "Rope of Climbing, Superior"
+name = "Rope of Climbing, Superior"
+cost_gp = 5500.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "100-ft. spidersilk rope supporting up to 5,000 lb (hardness 4, 12 hp) that animates on command at 20 ft./round to knot, climb, or fasten itself."
+page = 73
+
+[[equipment]]
+id = "Sun Flash Pellet"
+name = "Sun Flash Pellet"
+cost_gp = 6000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Single-use thrown crystal pellet detonating on impact as a Sunburst spell (CL 15th, Ref DC 22; 6d6 damage + permanent blindness in 80-ft. burst, extra lethal to undead/oozes/fungi)."
+page = 73
+
+[[equipment]]
+id = "Figurine of Illusory Escort"
+name = "Figurine of Illusory Escort"
+cost_gp = 6500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "1-inch statuette that projects a mobile Major Image of an armed humanoid/monstrous humanoid guard or chained slave 1/day on command."
+page = 73
+
+[[equipment]]
+id = "Underdark Map (Lesser)"
+name = "Underdark Map, Lesser"
+cost_gp = 14000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Self-updating parchment mapping all natural tunnels and caverns within a 250-ft. radius across one attuned depth tier (Upperdark, Middledark, or Lowerdark)."
+page = 74
+
+[[equipment]]
+id = "Tentacle Extensions"
+name = "Tentacle Extensions"
+cost_gp = 18000.0
+weight_lb = 4.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Set of 4 enzyme-conducting illithid tentacle sheaths attaching psionically to facial tentacles: grants +5 ft. tentacle reach (stacking with Reaching Tentacle) and +1 enhancement on tentacle attack and damage rolls while preserving brain extraction."
+page = 74
+
+[[equipment]]
+id = "Book of Perfect Balance"
+name = "Book of Perfect Balance"
+cost_gp = 0.0
+weight_lb = 5.0
+type_tags = ["Magic", "Artifact", "MinorArtifact"]
+slot = "none"
+summary = "Minor Artifact: 1-week study grants a True Neutral divine spellcaster +1 inherent Wisdom and XP to reach the midpoint of the next level, while draining/harming nonneutral or arcane readers."
+page = 75
+
+[[equipment]]
+id = "Portal Demolisher"
+name = "Portal Demolisher"
+cost_gp = 0.0
+weight_lb = 15.0
+type_tags = ["Magic", "Artifact", "MinorArtifact"]
+slot = "none"
+summary = "Minor Artifact: miniature adamantine ram that forces any touched magical portal to pass a DC 20 Fortitude save or shatter permanently."
+page = 75
+
+[[equipment]]
+id = "Talisman of Pure Neutrality"
+name = "Talisman of Pure Neutrality"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Magic", "Artifact", "MinorArtifact"]
+slot = "neck"
+summary = "Minor Artifact (7 charges): True Neutral divine caster opens a swallowing fissure beneath an extreme-aligned (LG/CG/LE/CE) foe (Ref DC 20); deals 6d6/8d6 damage to nonneutral handlers."
+page = 75
+
+[[equipment]]
+id = "Underdark Map (Greater)"
+name = "Underdark Map, Greater"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Magic", "Artifact", "MinorArtifact"]
+slot = "none"
+summary = "Minor Artifact: self-updating map revealing all natural/artificial caverns, portals, earth nodes, faerzress, and dead-magic zones within a 1-mile radius at any Underdark depth."
+page = 75
+
+[[equipment]]
+id = "Universal Key"
+name = "Universal Key"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Magic", "Artifact", "MinorArtifact"]
+slot = "none"
+summary = "Minor Artifact: master skeleton key opening any mundane or Arcane Locked lock on touch and satisfying every key requirement for any keyed Underdark portal."
+page = 75
+
+[[equipment]]
+id = "Extracting Tentacle"
+name = "Extracting Tentacle"
+cost_gp = 45000.0
+weight_lb = 0.0
+type_tags = ["Graft", "IllithidGraft"]
+slot = "arms"
+summary = "Illithid Graft (replaces 1 arm; -4 Will vs. illithid powers): grants a 10-ft.-reach primary tentacle attack (1d6) with Improved Grab and Extract (pinned target passes Fort DC 19 or brain/heart is extracted, killing it instantly)."
+page = 76
+
+[[equipment]]
+id = "Grabbing Tentacle"
+name = "Grabbing Tentacle"
+cost_gp = 25000.0
+weight_lb = 0.0
+type_tags = ["Graft", "IllithidGraft"]
+slot = "arms"
+summary = "Illithid Graft (replaces 1 arm; -4 Will vs. illithid powers): grants a 10-ft.-reach sucker-lined tentacle attack (1d6 bludgeoning) with Improved Grab and +4 racial grapple bonus."
+page = 76
+
+[[equipment]]
+id = "Humanoid Skin"
+name = "Humanoid Skin"
+cost_gp = 4000.0
+weight_lb = 0.0
+type_tags = ["Graft", "IllithidGraft"]
+slot = "body"
+summary = "Illithid Graft (-2 Will vs. illithid powers): surgically grafted donor skin granting +10 enhancement bonus on Disguise checks to pass as a member of that humanoid race (-2 Cha)."
+page = 76
+
+# ------------------------------------------------------------------------------
+# Section 5: Chapter 6 Creature Templates (4 Templates, pp. 80, 83, 86, 96)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Arachnoid Creature"
+name = "Arachnoid Creature"
+kind = "inherited"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { DEX = 4, INT = -2, CHA = 2 }
+type_override = "Aberration"
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Inherited"]
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Animal" }, { kind = "creature_type", value = "Magical Beast" }], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Underdark p.81", reason = "Arachnoid stealth" } } }, source = { source = "Underdark p.81", reason = "Arachnoid stealth" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Racial", source = { source = "Underdark p.81", reason = "Arachnoid leaping" } } }, source = { source = "Underdark p.81", reason = "Arachnoid leaping" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Underdark p.81", reason = "Arachnoid eyes" } } }, source = { source = "Underdark p.81", reason = "Arachnoid eyes" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Climb Speed (1/2 land speed), Size-Scaled Natural Armor (+0 to +15), Venomous Bite & Mind-Affecting Immunity" }, source = { source = "Underdark p.80", reason = "Arachnoid Creature traits" } },
+]
+summary = "Inherited Aberration template for Animals and Magical Beasts (CR +1; LA —). Grants climb speed = 1/2 base land speed, +4 Dex, -2 Int (min 2), +2 Cha, size-scaled natural armor bonus (+1 Medium, +2 Large, +5 Huge, +9 Gargantuan, +15 Colossal), poisonous bite (Str poison, Fort DC 10 + 1/2 HD + Con mod), immunity to mind-affecting effects, +4 Hide, +6 Jump, and +8 Spot."
+page = 80
+
+[[templates]]
+id = "Chameleon Creature"
+name = "Chameleon Creature"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+cr_adjustment = 1
+vision = ["Low-light"]
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Racial", source = { source = "Underdark p.83", reason = "Chameleon skin" } } }, source = { source = "Underdark p.83", reason = "Chameleon skin" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Underdark p.83", reason = "Chameleon stealth" } } }, source = { source = "Underdark p.83", reason = "Chameleon stealth" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Climb Speed (1/2 land, min 10 ft.) & Sticky Tongue 15 ft. (Ex: disarm/trip/drag without AoO)" }, source = { source = "Underdark p.83", reason = "Chameleon Creature traits" } },
+]
+summary = "Inherited template for corporeal living non-elemental creatures (Humanoids gain Reptilian subtype; CR +1, LA +1). Grants climb speed = 1/2 land speed (min 10 ft.; +8 Climb, always take 10), Low-light vision, +10 racial Hide, +4 racial Move Silently, and a 15-ft. sticky Tongue touch attack (disarm, trip, or drag foes >=1 size smaller without provoking AoOs)."
+page = 83
+
+[[templates]]
+id = "Faerzress-Infused Creature"
+name = "Faerzress-Infused Creature"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+type_tags = ["Template", "Acquired"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Detect Faerzress (Ex), Infused Power (+2 deflection AC & +2 luck attack/damage in faerzress/nodes) (Su) & +4 Will vs. Divination" }, source = { source = "Underdark p.87", reason = "Faerzress-Infused traits" } },
+]
+summary = "Template for corporeal Underdark creatures steeped in magical radiation (CR +1; LA —). Automatically senses faerzress (Ex), gains +4 bonus on Will saves against divinations, and gains +2 deflection AC plus +2 luck on attack and damage rolls while inside faerzress or an earth node (Su)."
+page = 86
+
+[[templates]]
+id = "Mineral Warrior"
+name = "Mineral Warrior"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 1
+cr_adjustment = 1
+ability_adjustments = { STR = 2, CON = 4, INT = -2, WIS = -2, CHA = -2 }
+subtypes = ["Earth"]
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["8/adamantine"]
+type_tags = ["Template", "Acquired"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "MineralWarriorNA", source = { source = "Underdark p.96", reason = "Mineral Warrior natural armor" } } }, source = { source = "Underdark p.96", reason = "Mineral Warrior natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Earth Strike 1/day (Ex: +Con to attack and +1 damage/HD vs. grounded foe)" }, source = { source = "Underdark p.96", reason = "Mineral Warrior Earth Strike" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Burrow Speed (1/2 highest speed; loses fly speed)" }, source = { source = "Underdark p.96", reason = "Mineral Warrior burrow" } },
+]
+summary = "Acquired [Earth] template bestowed via Mineralize Warrior on any corporeal living non-elemental creature (CR +1, LA +1). Grants +2 Str, +4 Con, -2 Int/Wis/Cha (min 1), +3 natural armor bonus, DR 8/adamantine, Darkvision 60 ft., burrow speed = 1/2 highest speed (loses any fly speed), and Earth Strike 1/day (Ex: +Con mod on 1 melee attack roll and +1 damage/HD when both attacker and target touch earth/stone)."
+page = 96
+
+# ------------------------------------------------------------------------------
+# Section 6: Chapter 6 Underdark Monsters (15 Monsters, pp. 78–99)
+# ------------------------------------------------------------------------------
+
+# --- Playable & Cohort Monsters (7, pp. 82, 88, 93, 95, 97–99) ---
+
+[[races]]
+id = "Baphitaur"
+name = "Baphitaur"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Native"]
+ability_adjustments = { STR = 4, DEX = 2, CON = 2, CHA = -2 }
+favored_class = "Barbarian"
+vision = ["Darkvision (60 ft.)"]
+playability = "playable"
+racial_hd = 3
+racial_hit_die = 8
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Underdark p.82", reason = "Baphitaur natural armor" } } }, source = { source = "Underdark p.82", reason = "Baphitaur natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Search,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Underdark p.82", reason = "Baphitaur senses" } } }, source = { source = "Underdark p.82", reason = "Baphitaur senses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Powerful Charge (2d6+3 gore), Rage 1/day (Ex), Natural Cunning (Ex) & Darkness 1/day (Sp)" }, source = { source = "Underdark p.82", reason = "Baphitaur traits" } },
+]
+summary = "Medium Outsider (Native) (CR 2; 3d8 RHD + LA +2; speed 30 ft.). Tiefling-minotaur hybrid with +4 Str, +2 Dex, +2 Con, -2 Cha, +3 natural armor, Gore (1d6) + Powerful Charge (2d6+3), Rage 1/day (as 1st-level Barbarian), Darkness 1/day, Natural Cunning (immune to Maze, never lost or flat-footed, Track), and +2 Listen/Search/Spot. Favored Class: Barbarian."
+page = 82
+
+[[races]]
+id = "Gloura"
+name = "Gloura"
+size = "M"
+speed_feet = 30
+creature_type = "Fey"
+ability_adjustments = { DEX = 10, CON = 4, WIS = 2, CHA = 6 }
+favored_class = "Bard"
+vision = ["Darkvision (120 ft.)", "Low-light"]
+playability = "playable"
+racial_hd = 7
+racial_hit_die = 6
+level_adjustment = 2
+damage_reduction = ["10/cold iron"]
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Flight 60 ft. (good), Unearthly Grace (+Cha deflection AC & saves) (Su) & 7th-Level Bard Spellcasting" }, source = { source = "Underdark p.88", reason = "Gloura fey traits" } },
+]
+summary = "Medium Fey (CR 7; 7d6 RHD + LA +2; land 30 ft., fly 60 ft. [good]). Moth-winged subterranean fey with +10 Dex, +4 Con, +2 Wis, +6 Cha, Darkvision 120 ft., DR 10/cold iron, Unearthly Grace (adds Cha modifier as deflection bonus to AC and bonus on all saves), and innate arcane spellcasting as a 7th-level Bard (stacks with Bard levels). Favored Class: Bard."
+page = 88
+
+[[races]]
+id = "Lith"
+name = "Lith"
+size = "M"
+speed_feet = 40
+creature_type = "Magical Beast"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 6, DEX = 4, CON = 10, INT = -4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "playable"
+racial_hd = 4
+racial_hit_die = 10
+level_adjustment = 5
+damage_reduction = ["10/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Underdark p.93", reason = "Lith stone hide" } } }, source = { source = "Underdark p.93", reason = "Lith stone hide" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Freeze (DC 20 Spot), SR 17 & Stone Psionics/SLAs (Meld into Stone, Passwall, Wall of Stone, Flesh to Stone, Stone Sphere)" }, source = { source = "Underdark p.93", reason = "Lith traits" } },
+]
+summary = "Medium Magical Beast (Earth) (CR 6; 4d10 RHD + LA +5; speed 40 ft.). Living stone sentinel with +6 Str, +4 Dex, +10 Con, -4 Int, +4 Cha, +8 natural armor, DR 10/adamantine, SR 17, claw/bite/gore attacks, Freeze (DC 20 Spot), +8 Hide against worked stone, and SLAs (CL 6th: at will Meld into Stone; 3/day Passwall, Wall of Stone; 1/day Flesh to Stone, Stone Sphere)."
+page = 93
+
+[[races]]
+id = "Maur"
+name = "Maur (Hunched Giant)"
+size = "L"
+speed_feet = 40
+creature_type = "Giant"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 14, CON = 10, INT = 6, WIS = 6, CHA = 6 }
+favored_class = "Cleric"
+vision = ["Darkvision (90 ft.)", "Low-light"]
+playability = "playable"
+racial_hd = 12
+racial_hit_die = 8
+level_adjustment = 5
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Underdark p.95", reason = "Maur natural armor" } } }, source = { source = "Underdark p.95", reason = "Maur natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Oversized Weapon (Ex), Tunnel Scream 1/day (10d6 sonic + stun/deafen) (Su) & Unfurled Might (Huge, +6 Str/+6 Con/+4 AC & saves, 10 rd/day) (Su)" }, source = { source = "Underdark p.95", reason = "Maur giant traits" } },
+]
+summary = "Large Giant (Earth) (CR 11; 12d8 RHD + LA +5; land 40 ft., burrow 5 ft.; Space/Reach 10 ft./10 ft.). Stooped ancient titan-kin with +14 Str, +10 Con, +6 Int/Wis/Cha, +9 natural armor, Oversized Weapon (wields two-handed weapons in one hand), Tunnel Scream 1/day (60-ft. cone 10d6 sonic + 1-rd stun + 4d6-rd deafen, Fort DC 21), SLAs 2/day (Meld into Stone, Move Earth, Spider Climb), and Unfurled Might (10 rd/day grows to Huge in >=20-ft. ceiling: +6 Str, +6 Con, +4 morale AC/saves, Call/Chain Lightning 1/day)."
+page = 95
+
+[[races]]
+id = "Phaerlock"
+name = "Phaerlock"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Reptilian"]
+ability_adjustments = { STR = 4, CON = 4, INT = -2, CHA = 4 }
+favored_class = "Fighter"
+vision = ["All-around vision", "Darkvision (60 ft.)"]
+playability = "playable"
+racial_hd = 2
+racial_hit_die = 8
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Underdark p.97", reason = "Phaerlock scales" } } }, source = { source = "Underdark p.97", reason = "Phaerlock scales" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance,Jump,Swim", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Underdark p.97", reason = "Phaerlock tail" } } }, source = { source = "Underdark p.97", reason = "Phaerlock tail" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Search,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Underdark p.97", reason = "Phaerlock All-Around Vision" } } }, source = { source = "Underdark p.97", reason = "Phaerlock All-Around Vision" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Share Pain Gaze 30 ft. (Su: 1-rd paralysis + 2d4-rd shaken, Fort DC 13) & All-Around Vision (unflankable)" }, source = { source = "Underdark p.97", reason = "Phaerlock traits" } },
+]
+summary = "Medium Humanoid (Reptilian) (CR 2; 2d8 RHD + LA +2; speed 30 ft.). Phaerimm-warped multi-eyed lizardfolk with +4 Str, +4 Con, -2 Int, +4 Cha, +7 natural armor, 2 claws (1d4) + bite (1d4), All-Around Vision (+2 Search/Spot, cannot be flanked), Hold Breath (4x Con), +4 Balance/Jump/Swim, and standard-action Share Pain gaze (30 ft., paralyzes 1 rd + shaken 2d4 rd, Fort DC 10 + 1/2 HD + Cha)."
+page = 97
+
+[[races]]
+id = "Portal Drake"
+name = "Portal Drake"
+size = "S"
+speed_feet = 40
+creature_type = "Dragon"
+ability_adjustments = { STR = 2, DEX = 4, CON = 2, INT = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "playable"
+racial_hd = 5
+racial_hit_die = 12
+level_adjustment = 3
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Underdark p.98", reason = "Portal Drake scales" } } }, source = { source = "Underdark p.98", reason = "Portal Drake scales" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burrow 20 ft., Fly 90 ft. (poor), Breath Weapon (40-ft. cone 1d4 Str + unconsciousness), Portal Sight & Portal Jump" }, source = { source = "Underdark p.98", reason = "Portal Drake traits" } },
+]
+summary = "Small Dragon (CR 5; 5d12 RHD + LA +3; land 40 ft., burrow 20 ft., fly 90 ft. [poor]). Portal-lairing drake with +2 Str, +4 Dex, +2 Con, +4 Int, +4 Cha, +5 natural armor, Portal Sensitive (bonus), bite (1d6) + 2 claws (1d4), Breath Weapon (5/day every 1d4 rd: 40-ft. gas cone dealing 1d4 Str initial and unconsciousness secondary, Fort DC 13), Portal Sight, and Portal Jump (shunt self or foes through nearby portals ignoring keys)."
+page = 98
+
+[[races]]
+id = "Stone Flyer"
+name = "Stone Flyer"
+size = "L"
+speed_feet = 50
+creature_type = "Magical Beast"
+subtypes = ["Earth", "Extraplanar"]
+ability_adjustments = { STR = 10, DEX = 2, CON = 6, INT = -6, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-light", "Tremorsense (60 ft.)"]
+playability = "cohort_only"
+racial_hd = 5
+racial_hit_die = 10
+level_adjustment = 5
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Underdark p.99", reason = "Stone Flyer natural armor" } } }, source = { source = "Underdark p.99", reason = "Stone Flyer natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 60 ft. (poor), Earth Glide (Ex) & Earth Glide Rider (Su: carries rider + medium load through solid stone)" }, source = { source = "Underdark p.99", reason = "Stone Flyer mount traits" } },
+]
+summary = "Large Magical Beast (Earth, Extraplanar) (CR 3; 5d10 RHD + LA +5 [cohort]; land 50 ft., fly 60 ft. [poor]; Space/Reach 10 ft./5 ft.). Winged granite wolf-mount with +10 Str, +2 Dex, +6 Con, -6 Int, -2 Cha, +6 natural armor, Tremorsense 60 ft., bite (1d8+7), Earth Glide, and Earth Glide Rider (extends Earth Glide to its rider and up to a medium load)."
+page = 99
+
+# --- Non-Playable Chapter 6 Monsters (8, pp. 78–94; Level Adjustment: —) ---
+
+[[races]]
+id = "All-Consuming Hunger"
+name = "All-Consuming Hunger"
+size = "D"
+speed_feet = 40
+creature_type = "Undead"
+subtypes = ["Swarm"]
+ability_adjustments = { STR = -10, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 12
+summary = "Diminutive Undead (Swarm) (CR 8; 16d12 HD; land 40 ft., climb 20 ft.; Space/Reach 10 ft./0 ft.; LA —). Ravenous undead swarm dealing 4d6 swarm damage + Distraction (Fort DC 21) + All-Consuming Wasting supernatural disease (Fort DC 21, 1d6 Con/day until cured), 60-ft. Fear Aura (Will DC 21), and Create Spawn (slain victims rise as new All-Consuming Hungers in 1d4 rounds)."
+page = 78
+
+[[races]]
+id = "Annihilator"
+name = "Annihilator"
+size = "M"
+speed_feet = 40
+creature_type = "Aberration"
+ability_adjustments = { DEX = 10, CON = 2, INT = -8, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 20
+racial_hit_die = 8
+damage_reduction = ["15/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Underdark p.79", reason = "Annihilator natural armor" } } }, source = { source = "Underdark p.79", reason = "Annihilator natural armor" } },
+]
+summary = "Medium Aberration (CR 15; 20d8+20 HD; speed 40 ft.; LA —). Four-legged rust-monster-like apex predator with +10 natural armor, DR 15/magic, SR 31, Scent, and Disintegration antennae touch (Su: disintegrates creatures and magic items on touch; Fort DC 21 deals 5d6 damage instead)."
+page = 79
+
+[[races]]
+id = "Earth Glider"
+name = "Earth Glider"
+size = "L"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Earth", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 18, DEX = 4, CON = 10 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 8
+damage_reduction = ["10/magic and good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 18, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Underdark p.84", reason = "Earth Glider natural armor" } } }, source = { source = "Underdark p.84", reason = "Earth Glider natural armor" } },
+]
+summary = "Large Outsider (Earth, Evil, Extraplanar) (CR 12; 15d8+75 HD; land 20 ft., burrow 50 ft.; Space/Reach 10 ft./5 ft.; LA —). Predatory earth-swimming fiend with +18 natural armor, DR 10/magic and good, Tremorsense 60 ft., Earth Glide, 2 claws (1d4+9), and petrifying bite (1d6+4 + supernatural poison: Fort DC 22, 1d6/1d6 Cha damage; 0 Cha petrifies as Flesh to Stone)."
+page = 84
+
+[[races]]
+id = "Giant Cockroach"
+name = "Giant Cockroach"
+size = "M"
+speed_feet = 40
+creature_type = "Vermin"
+ability_adjustments = { STR = 10, DEX = 8, CON = 6, CHA = -8 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Underdark p.87", reason = "Giant Cockroach carapace" } } }, source = { source = "Underdark p.87", reason = "Giant Cockroach carapace" } },
+]
+summary = "Medium Vermin (CR 2; 4d8+12 HD; land 40 ft., climb 40 ft.; Mindless; LA —). Scuttling subterranean scavenger with +6 natural armor, Tremorsense 60 ft., bite (1d6+7), 30-ft. Stench aura (Fort DC 15 or nauseated 1d4 rounds), +12 Climb, +10 Hide, and +6 Move Silently."
+page = 87
+
+[[races]]
+id = "Giant Maggot"
+name = "Giant Maggot"
+size = "S"
+speed_feet = 20
+creature_type = "Vermin"
+ability_adjustments = { STR = -4, DEX = 2, CON = 2, CHA = -8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Underdark p.88", reason = "Giant Maggot hide" } } }, source = { source = "Underdark p.88", reason = "Giant Maggot hide" } },
+]
+summary = "Small Vermin (CR 1/2; 2d8+2 HD; speed 20 ft.; Mindless; LA —). Carrion-feeding Underdark larva with +1 natural armor, Weapon Finesse (bonus), and bite (1d6-2)."
+page = 88
+
+[[races]]
+id = "Ineffable Horror"
+name = "Ineffable Horror"
+size = "L"
+speed_feet = 30
+creature_type = "Aberration"
+ability_adjustments = { STR = 8, DEX = 2, CON = 6, INT = -2, CHA = -6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Underdark p.91", reason = "Ineffable Horror natural armor" } } }, source = { source = "Underdark p.91", reason = "Ineffable Horror natural armor" } },
+]
+summary = "Large Aberration (CR 5; 5d8+15 HD; land 30 ft., fly 60 ft. [good]; Space/Reach 10 ft./10 ft.; LA —). Disemboweled flying horror with +8 natural armor, 2 slams (1d4+4) + Improved Grab, Attaching Intestines, and Blood Drain (1d4+1 Con damage per round attached)."
+page = 91
+
+[[races]]
+id = "Kuo-Toa Leviathan"
+name = "Kuo-Toa Leviathan"
+size = "H"
+speed_feet = 20
+creature_type = "Monstrous Humanoid"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 16, DEX = 2, CON = 10, INT = 4, WIS = 10 }
+vision = ["Darkvision (60 ft.)", "Keen Sight"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Underdark p.92", reason = "Kuo-Toa Leviathan natural armor" } } }, source = { source = "Underdark p.92", reason = "Kuo-Toa Leviathan natural armor" } },
+]
+summary = "Huge Monstrous Humanoid (Aquatic) (CR 15; 15d8+75 HD; land 20 ft., swim 50 ft.; Space/Reach 15 ft./15 ft.; LA —). Colossal temple-guardian kuo-toa with +14 natural armor, Sea Mother Blessing (+Wis to AC including touch/flat-footed), Amphibious, Keen Sight (spots moving invisible/ethereal foes), Slippery, Improved Evasion, Uncanny Dodge, poison/paralysis immunity, Stun 5/day (Fort DC 22), 2 claws + bite + Improved Grab + Swallow Whole (2d8+12 + 2d6 acid)."
+page = 92
+
+[[races]]
+id = "Lurker"
+name = "Lurker"
+size = "L"
+speed_feet = 10
+creature_type = "Aberration"
+ability_adjustments = { STR = 8, DEX = 2, CON = 6, INT = -8, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Underdark p.94", reason = "Lurker natural armor" } } }, source = { source = "Underdark p.94", reason = "Lurker natural armor" } },
+]
+summary = "Large Aberration (CR 3; 6d8+18 HD; land 10 ft., fly 30 ft. [poor]; Space/Reach 10 ft./5 ft.; LA —). Ceiling-clinging manta-like ambush predator (+12 Hide on rocky ceilings) with +5 natural armor, slam + Improved Grab + Constrict (1d6+6), and damage-sharing wrap (attacks hitting a grappling lurker deal half damage to it and half to its engulfed victim)."
+page = 94

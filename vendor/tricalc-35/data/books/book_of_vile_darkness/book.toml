@@ -1,0 +1,18 @@
+format = "gladius.book"
+id = "book_of_vile_darkness"
+title = "Book of Vile Darkness"
+zh_title = "秽暗之书"
+publisher = "Wizards of the Coast"
+edition = "3.0e_adapted"
+tier = "wotc_legacy"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/book_of_vile_darkness/_book_of_vile_darkness.pcc"
+includes = [
+  "classes.toml",
+  "feats_and_domains.toml",
+  "spells_a_m.toml",
+  "spells_n_z.toml",
+  "equipment_mundane.toml",
+  "equipment_magic.toml",
+  "monsters.toml",
+]
