@@ -24,7 +24,9 @@ full combat-log page with dice breakdowns). ``--count N`` runs seeds
 """
 
 import argparse
+import contextlib
 import copy
+import io
 import math
 import re
 import sys
@@ -320,6 +322,52 @@ def no_dodge(name, report):
     NO_DODGE.add(card["name"])
 
 
+def summon_list(report, called):
+    """The creatures a fighter's summoning spells bring: the names after
+    ``@`` (``arik+codex-spell-summon-undead-i@skeleton-human``), else, for a
+    spell whose name names a known creature (Summon Hound Archon), that
+    creature. A spell with a fixed count (Spider Plague: 5) declares that
+    many of each named creature. A summoning spell with no creature to
+    bring is refused with the way to name one."""
+    spells = {name: e for name, rule in report["rules"].items()
+              for e in rule.get("effects", []) if e.get("op") == "summon"}
+    if not spells:
+        if called:
+            raise SystemExit(f"{report['card']['name']} has no summoning spell for {', '.join(called)}")
+        return []
+    count = max((e["count"] for e in spells.values() if isinstance(e.get("count"), int)), default=1)
+    if not called:
+        for name in spells:
+            words = slug(name).split("-")
+            if words[0] == "summon":
+                words = words[1:]
+            for k in range(len(words), 0, -1):
+                guess = "-".join(words[:k])
+                try:
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        sheet(guess, {})
+                except (SystemExit, KeyError):
+                    continue
+                called.append(guess)
+                break
+        if not called:
+            raise SystemExit(f"say what {', '.join(spells)} brings: add @<creature> after the name, "
+                             f"for example <fighter>+<spell>@dire-rat (any name from fight.py --list)")
+    # Each summoning spell can be cast as many times as there are groups to
+    # bring; the cast spends a "summons" pool, so once every declared
+    # creature is called the spell is unaffordable and the policy moves on.
+    casts = len(called)
+    for name in spells:
+        rule = report["rules"][name]
+        rule["cost"] = dict(rule.get("cost") or {}, **{"summons": 1})
+        ability = report["card"]["abilities"].get(name)
+        if isinstance(ability, dict) and "effects" in ability:
+            ability["cost"] = dict(rule["cost"])
+    report["card"]["pools"] = dict(report["card"].get("pools") or {},
+                                   summons={"max": casts, "reset": "day"})
+    return [c for c in called for _ in range(count)]
+
+
 def teams(fighters):
     if "vs" in fighters:
         k = fighters.index("vs")
@@ -333,20 +381,34 @@ def teams(fighters):
 
 def build(side_a, side_b, seed, gap=5):
     """The opening state, and the effects left out for want of a ruling."""
-    pit_cards = campaign() if {n.split("+")[0] for n in side_a + side_b} & set(CAMPAIGN) else {}
+    pit_cards = campaign() if {n.split("+")[0].split("@")[0] for n in side_a + side_b} & set(CAMPAIGN) else {}
     reports, people, seen = [], [], Counter()
     for team, side, x in (("a", side_a, 0), ("b", side_b, gap)):
-        for row, name in enumerate(side):
+        row = 0
+        for spec in side:
+            name, *called = spec.split("@")
             report, actor = sheet(name, pit_cards)
-            no_dodge(name, report)
-            base = report["card"]["name"]
-            seen[base] += 1
-            label = base + (f" {seen[base]}" if seen[base] > 1 else "")
-            actor.update(id=label, team=team, position=[x, 5 * row, 0])
-            actor.pop("dodge_target", None)  # the pit names its opponent
-            actor.setdefault("speed", 30)
-            reports.append(report)
-            people.append(actor)
+            called = summon_list(report, called)
+            entries = [(name, report, actor, None)]
+            for creature in called:
+                entries.append((creature, *sheet(creature, pit_cards), True))
+            caster = None
+            for who, report, actor, summoned in entries:
+                no_dodge(who, report)
+                base = report["card"]["name"]
+                seen[base] += 1
+                label = base + (f" {seen[base]}" if seen[base] > 1 else "")
+                actor.update(id=label, team=team, position=[x, 5 * row, 0])
+                actor.pop("dodge_target", None)  # the pit names its opponent
+                actor.setdefault("speed", 30)
+                if summoned:
+                    # Waits off the field until its caster's summoning brings it.
+                    actor["summoned_by"] = caster
+                else:
+                    caster = label
+                row += 1
+                reports.append(report)
+                people.append(actor)
     skipped = []
     for report, actor in zip(reports, people):
         bound = actor.setdefault("lethal_bindings", {})
@@ -380,6 +442,8 @@ def approach(state, history):
     """Each sheet's own policy, after stepping toward the nearest enemy it can see."""
     t = r.Turn(copy.deepcopy(state))
     i, people = t.i, t.people
+    if not t.present(i):
+        return [{}]  # a creature waiting to be summoned has no turn yet
     here = people[i]["position"]
     enemies = [
         j for j in range(len(people))

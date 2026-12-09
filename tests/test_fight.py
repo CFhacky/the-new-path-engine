@@ -144,6 +144,19 @@ class Fight(unittest.TestCase):
         self.assertIsNotNone(fight.winner(trace, final))
         fight.prose(trace)
 
+    def test_summoning_brings_the_named_creature(self):
+        trace, final, _skipped, _engine = fight.run(
+            ["arik+codex-spell-summon-undead-i@dire-rat"], ["troll"], 0, python=True)
+        self.assertIn("summoned Dire Rat", fight.prose(trace))
+        self.assertEqual(fight.winner(trace, final), "Arik with Summon Undead I and Dire Rat")
+        # A spell that names its creature brings it without @.
+        trace, _final, _skipped, _engine = fight.run(
+            ["codex-spell-summon-bearded-devil"], ["troll"], 0, python=True)
+        self.assertIn("summoned Bearded Devil", fight.prose(trace))
+        with self.assertRaises(SystemExit) as caught:
+            fight.build(["arik+codex-spell-summon-undead-i"], ["troll"], 0)
+        self.assertIn("@", str(caught.exception))
+
     def test_only_codex_entries_can_be_given(self):
         with self.assertRaises(SystemExit) as caught:
             fight.sheet("owlbear+troll", {})
