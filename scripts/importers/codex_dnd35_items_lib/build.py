@@ -72,8 +72,14 @@ def weapon_rule(reading, spec_weapon, omit):
         raise Gap("needs primitive: weapon property " + " ".join(w["unknown"]))
     riders = [dict(kind=k, value=v) for k, v in w.get("riders", [])]
     crit_riders = []
+    aligned, overcomes = [], []
     for prop in w.get("properties", []):
-        if prop in parse.RIDERS:
+        if prop in parse.ALIGNED:
+            against, counts_as = parse.ALIGNED[prop]
+            aligned.append(dict(alignments=list(against), value="2d6"))
+            if counts_as:
+                overcomes.append(counts_as)
+        elif prop in parse.RIDERS:
             kind, value = parse.RIDERS[prop]
             riders.append(dict(kind=kind, value=value))
         elif prop in parse.BURSTS:
@@ -98,6 +104,10 @@ def weapon_rule(reading, spec_weapon, omit):
         effect["riders"] = riders
     if crit_riders:
         effect["crit_riders"] = crit_riders
+    if aligned:
+        effect["aligned_dice"] = aligned
+    if overcomes:
+        effect["overcomes"] = sorted(set(overcomes))
     if w.get("on_hit"):
         effect["on_hit"] = copy.deepcopy(w["on_hit"])
     label = f"+{w['enhancement']} {base}"

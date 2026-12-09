@@ -65,7 +65,16 @@ class Unsupported(ValueError):
 DR_VALUE = r"(\d+/[^\s;,]+(?:\s+iron)?(?:\s+(?:and|or)\s+[^\s;,]+(?:\s+iron)?)?)"
 ENERGY = ("acid", "cold", "electricity", "fire", "sonic", "force")
 ENERGY_ALIASES = {"electrical": "electricity", "lightning": "electricity", "electric": "electricity"}
-ALIGNED = {"holy", "unholy", "axiomatic", "anarchic", "good", "evil", "lawful", "chaotic"}
+# Damage dice against an alignment (abilities ALIGNED_DICE; owner ruling
+# 2026-12-09, added before DR): the word names the damage, the dice land on
+# the opposed alignment (DMG v3.5 p. 225: holy +2d6 against evil). A holy,
+# unholy, axiomatic or anarchic weapon also counts as good, evil, lawful or
+# chaotic against DR.
+ALIGNED_AGAINST = {"holy": "evil", "good": "evil", "unholy": "good", "evil": "good",
+                   "axiomatic": "chaotic", "lawful": "chaotic", "anarchic": "lawful",
+                   "chaotic": "lawful"}
+ALIGNED_COUNTS = {"holy": "good", "unholy": "evil", "axiomatic": "lawful", "anarchic": "chaotic"}
+ALIGNED = set(ALIGNED_AGAINST)
 ABILITY_WORDS = {"str", "dex", "con", "int", "wis", "cha", "strength", "dexterity",
                  "constitution", "intelligence", "wisdom", "charisma"}
 NATURAL = {"bite", "claw", "slam", "gore", "sting", "tail", "tail slap", "tentacle", "wing",
@@ -289,7 +298,7 @@ def parse_damage(text, omitted, label):
             pass
         else:
             raise Unsupported("attack damage type " + low.split()[0])
-    riders = []
+    riders, aligned, overcomes = [], [], []
     for piece in pieces[1:]:
         r = DICE.match(piece)
         word = piece[r.end():].strip(" .*").lower() if r else piece.lower()
@@ -298,13 +307,23 @@ def parse_damage(text, omitted, label):
             value = f"{r['n']}d{r['s']}" + (r["b"] or "")
             riders.append(dict(kind=kind, value=value))
         elif r and word.split()[:1] and word.split()[0] in ALIGNED:
-            omitted.append(f"{label}: {piece} (untyped damage against an alignment; DR treatment awaits an owner ruling)")
+            name = word.split()[0]
+            aligned.append(dict(alignments=[ALIGNED_AGAINST[name]],
+                                value=f"{r['n']}d{r['s']}" + (r["b"] or "")))
+            if name in ALIGNED_COUNTS:
+                overcomes.append(ALIGNED_COUNTS[name])
         elif r and word.split()[:1] and word.split()[0] in ABILITY_WORDS:
             omitted.append(f"{label}: {piece} (ability damage)")
         else:
             omitted.append(f"{label}: plus {piece}")
     if riders:
         out["riders"] = riders
+    if aligned:
+        if "damage_kind" in out:
+            raise Unsupported("needs primitive: dice against an alignment on an energy attack")
+        out["aligned_dice"] = aligned
+    if overcomes:
+        out["overcomes"] = sorted(set(overcomes))
     return out
 
 
@@ -376,7 +395,8 @@ def profile(item, damage_text, omitted, ranges=None):
     elif base in NATURAL or base.split()[-1:] and base.split()[-1] in NATURAL:
         effect["power_category"] = "natural"
     order = ["op", "accuracy", "dice", "bonus", "critical", "multiplier", "damage_kind",
-             "nonlethal_packets", "riders", "touch", "power_category", "ranged", "max_range",
+             "nonlethal_packets", "riders", "aligned_dice", "overcomes", "touch", "power_category",
+             "ranged", "max_range",
              "offsets"]
     return {k: effect[k] for k in order if k in effect}
 

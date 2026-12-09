@@ -99,7 +99,7 @@
   "sha256": "f79969d4c5a997a0978783fa91d351ec44ce84c66cd733438b4add5f4c8516a0"
  },
  "epic_item|Epic Level Handbook|Chaosbringer": {
-  "gap": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling) (chaotic power); needs feature: barbarian rage",
+  "gap": "needs primitive: dice against an alignment that grow on a critical hit (chaotic power) and negative levels; needs feature: barbarian rage",
   "sha256": "610f10386beb51b90ff89463516c3ed45bbe8b41c70cc0ab090883bd96950d90"
  },
  "epic_item|Epic Level Handbook|Chaotic fury": {
@@ -107,7 +107,7 @@
   "sha256": "b25fd0643df6462934daade553d54268a88229fe6b199f09a9cfc35ec48b5123"
  },
  "epic_item|Epic Level Handbook|Chaotic power": {
-  "gap": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling) (chaotic power, +3d6 against the opposed alignment); needs primitive: negative levels (one on a hit, more on a critical hit; three on a wielder of the opposed alignment)",
+  "gap": "needs primitive: dice against an alignment that grow on a critical hit (chaotic power, +3d6, +6d6 to +12d6 on a critical hit); needs primitive: negative levels (one on a hit, more on a critical hit; three on a wielder of the opposed alignment)",
   "sha256": "f07bc0ff84f78c1e6cb976f55d838160f759406b285363d20ab8d103e14edd15"
  },
  "epic_item|Epic Level Handbook|Cloak of epic charisma": {
@@ -407,11 +407,11 @@
   "sha256": "06c356ffa8c273cb3ab349fbb7c6c9989773622331d8801a6ee5760a7d80b6d2"
  },
  "epic_item|Epic Level Handbook|Holy devastator": {
-  "gap": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling) (holy power); needs feature: smite evil",
+  "gap": "needs feature: paladin wielder (holy power only in a paladin's hands) and smite evil",
   "sha256": "de1ba085bdd02c865d21e8bc1821181f6788cb16bcc36bf93590574d310f0515"
  },
  "epic_item|Epic Level Handbook|Holy power": {
-  "gap": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling) (holy power, +3d6 against the opposed alignment); needs primitive: negative levels (one on a hit, more on a critical hit; three on a wielder of the opposed alignment)",
+  "gap": "needs primitive: dice against an alignment that grow on a critical hit (holy power, +3d6, +6d6 to +12d6 on a critical hit); needs primitive: negative levels (one on a hit, more on a critical hit; three on a wielder of the opposed alignment)",
   "sha256": "5072066a2d6fd373f0929f5ce5636e5abc07c6e0ef3be634b34d2706344faddc"
  },
  "epic_item|Epic Level Handbook|Horseshoes of the peerless steed": {
@@ -474,7 +474,7 @@
   "sha256": "efb95df089ee7592aa427f03e0b0c5dee2149dafe368aed61229901b1f3b84a6"
  },
  "epic_item|Epic Level Handbook|Lawful power": {
-  "gap": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling) (lawful power, +3d6 against the opposed alignment); needs primitive: negative levels (one on a hit, more on a critical hit; three on a wielder of the opposed alignment)",
+  "gap": "needs primitive: dice against an alignment that grow on a critical hit (lawful power, +3d6, +6d6 to +12d6 on a critical hit); needs primitive: negative levels (one on a hit, more on a critical hit; three on a wielder of the opposed alignment)",
   "sha256": "97f32403ff3dffa05f744cedd81369591638bf755a1e3ae649ee2cde85970717"
  },
  "epic_item|Epic Level Handbook|Lightning blast": {
@@ -787,11 +787,11 @@
   "sha256": "4e95a606c112577370d5042bd6ede6d0a3d1d50e90980877658b0debb1462dae"
  },
  "epic_item|Epic Level Handbook|Unholy despoiler": {
-  "gap": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling) (unholy power); needs feature: smite good",
+  "gap": "needs feature: blackguard wielder (unholy power only in a blackguard's hands) and smite good",
   "sha256": "4a2f581a499a836fa69578078e185ba810ae4cbf8edb6f00856b0489d56a2b71"
  },
  "epic_item|Epic Level Handbook|Unholy power": {
-  "gap": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling) (unholy power, +3d6 against the opposed alignment); needs primitive: negative levels (one on a hit, more on a critical hit; three on a wielder of the opposed alignment)",
+  "gap": "needs primitive: dice against an alignment that grow on a critical hit (unholy power, +3d6, +6d6 to +12d6 on a critical hit); needs primitive: negative levels (one on a hit, more on a critical hit; three on a wielder of the opposed alignment)",
   "sha256": "def1ede3861b63fad7cb57900f30a20ba867db05c155fded14295df29e83ed93"
  },
  "epic_item|Epic Level Handbook|Universal elemental immunity": {
@@ -1382,9 +1382,7 @@
   },
   "enhancement": 5,
   "kind": "weapon",
-  "omitted": [
-   "unholy: +2d6 against good targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))"
-  ],
+  "omitted": [],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -1395,11 +1393,22 @@
     "effects": [
      {
       "accuracy": "$accuracy",
+      "aligned_dice": [
+       {
+        "alignments": [
+         "good"
+        ],
+        "value": "2d6"
+       }
+      ],
       "bonus": "$bonus",
       "critical": 19,
       "dice": "2d8",
       "multiplier": 2,
       "op": "profile",
+      "overcomes": [
+       "evil"
+      ],
       "power_category": "one_hand"
      }
     ],
@@ -3392,9 +3401,7 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [
-   "unholy: +2d6 against good targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))"
-  ],
+  "omitted": [],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -3405,11 +3412,22 @@
     "effects": [
      {
       "accuracy": "$accuracy",
+      "aligned_dice": [
+       {
+        "alignments": [
+         "good"
+        ],
+        "value": "2d6"
+       }
+      ],
       "bonus": "$bonus",
       "critical": 20,
       "dice": "1d8",
       "multiplier": 2,
       "op": "profile",
+      "overcomes": [
+       "evil"
+      ],
       "power_category": "one_hand"
      }
     ],
@@ -4550,9 +4568,7 @@
   },
   "enhancement": 3,
   "kind": "weapon",
-  "omitted": [
-   "chaotic: +2d6 against lawful targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))"
-  ],
+  "omitted": [],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -4563,6 +4579,14 @@
     "effects": [
      {
       "accuracy": "$accuracy",
+      "aligned_dice": [
+       {
+        "alignments": [
+         "lawful"
+        ],
+        "value": "2d6"
+       }
+      ],
       "bonus": "$bonus",
       "critical": 19,
       "dice": "1d12",
@@ -4690,7 +4714,6 @@
   "enhancement": 4,
   "kind": "weapon",
   "omitted": [
-   "holy: +2d6 against evil (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))",
    "light in a 30-foot radius for a chaotic good wielder (no combat effect)"
   ],
   "params": {
@@ -4703,11 +4726,22 @@
     "effects": [
      {
       "accuracy": "$accuracy",
+      "aligned_dice": [
+       {
+        "alignments": [
+         "evil"
+        ],
+        "value": "2d6"
+       }
+      ],
       "bonus": "$bonus",
       "critical": 19,
       "dice": "2d6",
       "multiplier": 2,
       "op": "profile",
+      "overcomes": [
+       "good"
+      ],
       "power_category": "two_hand"
      }
     ],
@@ -7078,9 +7112,7 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [
-   "lawful: +2d6 against chaotic targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))"
-  ],
+  "omitted": [],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -7091,6 +7123,14 @@
     "effects": [
      {
       "accuracy": "$accuracy",
+      "aligned_dice": [
+       {
+        "alignments": [
+         "chaotic"
+        ],
+        "value": "2d6"
+       }
+      ],
       "bonus": "$bonus",
       "critical": 20,
       "dice": "1d6",
@@ -7379,9 +7419,7 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [
-   "holy: +2d6 against evil targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))"
-  ],
+  "omitted": [],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -7392,11 +7430,22 @@
     "effects": [
      {
       "accuracy": "$accuracy",
+      "aligned_dice": [
+       {
+        "alignments": [
+         "evil"
+        ],
+        "value": "2d6"
+       }
+      ],
       "bonus": "$bonus",
       "critical": 19,
       "dice": "1d8",
       "multiplier": 2,
       "op": "profile",
+      "overcomes": [
+       "good"
+      ],
       "power_category": "one_hand"
      }
     ],
@@ -7492,9 +7541,7 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [
-   "lawful: +2d6 against chaotic targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))"
-  ],
+  "omitted": [],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -7505,6 +7552,14 @@
     "effects": [
      {
       "accuracy": "$accuracy",
+      "aligned_dice": [
+       {
+        "alignments": [
+         "chaotic"
+        ],
+        "value": "2d6"
+       }
+      ],
       "bonus": "$bonus",
       "critical": 19,
       "dice": "1d8",
@@ -7605,9 +7660,7 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [
-   "holy: +2d6 against evil targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))"
-  ],
+  "omitted": [],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -7618,11 +7671,22 @@
     "effects": [
      {
       "accuracy": "$accuracy",
+      "aligned_dice": [
+       {
+        "alignments": [
+         "evil"
+        ],
+        "value": "2d6"
+       }
+      ],
       "bonus": "$bonus",
       "critical": 19,
       "dice": "1d10",
       "multiplier": 2,
       "op": "profile",
+      "overcomes": [
+       "good"
+      ],
       "power_category": "one_hand"
      }
     ],
@@ -7813,9 +7877,7 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [
-   "lawful: +2d6 against chaotic targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))"
-  ],
+  "omitted": [],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -7826,6 +7888,14 @@
     "effects": [
      {
       "accuracy": "$accuracy",
+      "aligned_dice": [
+       {
+        "alignments": [
+         "chaotic"
+        ],
+        "value": "2d6"
+       }
+      ],
       "bonus": "$bonus",
       "critical": 20,
       "dice": "1d8",
@@ -8090,7 +8160,7 @@
   "sha256": "5642e44c1ab77d957139eaf69dd2e3aaca1127682cee1abe1e5861f25c5cb5ad"
  },
  "magic_item|Arms and Equipment Guide|Vicious": {
-  "gap": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling); damage to the wielder on a hit",
+  "gap": "needs owner ruling: DR treatment of untyped weapon damage dice not keyed to alignment; damage to the wielder on a hit",
   "sha256": "b71fb0d688b36aed4695aa30e2cbd32e176f57db0d5a812838c519dfbbcc34b0"
  },
  "magic_item|Arms and Equipment Guide|Vigilant Halberd": {
@@ -13025,9 +13095,7 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [
-   "unholy: +2d6 against good targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))"
-  ],
+  "omitted": [],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -13038,11 +13106,22 @@
     "effects": [
      {
       "accuracy": "$accuracy",
+      "aligned_dice": [
+       {
+        "alignments": [
+         "good"
+        ],
+        "value": "2d6"
+       }
+      ],
       "bonus": "$bonus",
       "critical": 20,
       "dice": "2d4",
       "multiplier": 2,
       "op": "profile",
+      "overcomes": [
+       "evil"
+      ],
       "power_category": "two_hand"
      }
     ],
@@ -13355,7 +13434,7 @@
   "sha256": "0f6009f5ceca22e27182eef8f53a8dadacc9cca9bca5d98fe7a4ea9fb1d4bc41"
  },
  "magic_item|Magic Item Compendium|Consumptive": {
-  "gap": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling) (+1d8 against living creatures; damage rider limited by target type)",
+  "gap": "needs owner ruling: DR treatment of untyped weapon damage dice not keyed to alignment (+1d8 against living creatures; damage rider limited by target type)",
   "sha256": "3333c6292de5cd18eff12016a5ed2e8b8629a2557f65cc514472164002b6c28c"
  },
  "magic_item|Magic Item Compendium|Contact Medallion": {
@@ -14321,7 +14400,7 @@
   "sha256": "87c6ee1f646b1a8d0bf428cfe7434839be1ca7f64b08d3ced94cf2ec786a4036"
  },
  "magic_item|Magic Item Compendium|Fiercebane": {
-  "gap": "needs primitive: damage rider limited by target type (bane) and untyped critical-hit dice (DR treatment awaits an owner ruling)",
+  "gap": "needs primitive: damage rider limited by target type (bane); needs owner ruling: DR treatment of untyped weapon damage dice not keyed to alignment (on a critical hit)",
   "sha256": "510b19cd6b176257110ec77ddf684bdbce91912dfe5045b9ce7a3a94ef65cd93"
  },
  "magic_item|Magic Item Compendium|Fiery Tunic": {
@@ -16061,7 +16140,7 @@
   "sha256": "5e0daf30bf9af38d19c7b96ea55e781716a782a5f36818fa98c6449d2f75e3ce"
  },
  "magic_item|Magic Item Compendium|Maiming": {
-  "gap": "needs primitive: untyped critical-hit damage rider (DR treatment awaits an owner ruling)",
+  "gap": "needs owner ruling: DR treatment of untyped weapon damage dice not keyed to alignment (on a critical hit)",
   "sha256": "58a190b05d058403b76ca5bc79c90484d319e27befcaec92fd1a24fed9275cca"
  },
  "magic_item|Magic Item Compendium|Manifester": {
@@ -16880,7 +16959,7 @@
    "Improved Disarm (needs primitive: disarm feats)",
    "deflecting ranged attacks for 2 rounds, 3/day (needs primitive: deflecting ranged attacks with a Reflex save)",
    "speed on both ends for 5 rounds, 1/day (needs primitive: extra attack from a speed weapon)",
-   "battlestrike 1/day: +2d6 (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling)), prone and stunned 1 round, Fort DC 22 (needs primitive: damage bonus on the next attack only)"
+   "battlestrike 1/day: +2d6 (needs owner ruling: DR treatment of untyped weapon damage dice not keyed to alignment), prone and stunned 1 round, Fort DC 22 (needs primitive: damage bonus on the next attack only)"
   ],
   "params": {
    "attack": 5,
@@ -20161,9 +20240,7 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [
-   "holy: +2d6 against evil targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))"
-  ],
+  "omitted": [],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -20174,11 +20251,22 @@
     "effects": [
      {
       "accuracy": "$accuracy",
+      "aligned_dice": [
+       {
+        "alignments": [
+         "evil"
+        ],
+        "value": "2d6"
+       }
+      ],
       "bonus": "$bonus",
       "critical": 19,
       "dice": "1d8",
       "multiplier": 2,
       "op": "profile",
+      "overcomes": [
+       "good"
+      ],
       "power_category": "one_hand"
      }
     ],
@@ -20783,7 +20871,7 @@
   "sha256": "f25776fe97a927a8df4dff3bb495f17f81c47b0312d302385012f6ecad8d5405"
  },
  "magic_item|Magic Item Compendium|Vampiric": {
-  "gap": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling) (+1d6 against living creatures); needs primitive: healing equal to damage dealt",
+  "gap": "needs owner ruling: DR treatment of untyped weapon damage dice not keyed to alignment (+1d6 against living creatures); needs primitive: healing equal to damage dealt",
   "sha256": "0cce197746a60c0fda55e6b43d79b5cfbe323a37d725d9e5e009e0edbf597d57"
  },
  "magic_item|Magic Item Compendium|Vanguard Treads": {

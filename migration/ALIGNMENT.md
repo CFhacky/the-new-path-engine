@@ -29,7 +29,15 @@ The type check runs before the alignment check, over every match on the effect.
 
 ## Holy and unholy weapons
 
-A holy weapon is a profile with a `by_type` branch on `{"alignments": ["evil"]}` whose effect is the profile plus the extra damage rider. This follows vendor/opentemple/Core/Systems/D20/Conditions/ItemEffects.cs:1571-1586 (+2d6 to an evil victim). A rider typed by the source (for example 5e radiant) converts. An untyped rider stays a gap, "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling)", because no rule here says how it interacts with damage reduction.
+A holy, unholy, axiomatic or anarchic weapon is a profile with `"aligned_dice": [{"alignments": ["evil"], "value": "2d6"}]` (abilities ALIGNED_DICE). The dice apply only when the target's alignment sets a listed flag; a target without an alignment, or a true_neutral one, takes none. This follows vendor/opentemple/Core/Systems/D20/Conditions/ItemEffects.cs:1571-1586 (+2d6 to an evil victim).
+
+Owner ruling (2026-12-09): such dice are "added before DR (3.5 RAW)". They join the weapon's damage and DR subtracts once from the total: the DR the base damage left comes off the dice (fused_round `extra_weapon_damage`). A critical hit does not multiply them. The strike event lists each applied entry with its roll (`aligned_dice`) and the extra damage before and after DR (`extra_weapon_damage`); the log line reads "+2d6 against evil (7) before DR".
+
+The property also makes the weapon good-, evil-, lawful- or chaotic-aligned against DR (DMG v3.5 p. 225), which is the profile's `overcomes` (DR_BYPASS).
+
+A wielder's `aligned_d6.<alignment>` modifier (Holy Strike, Unholy Strike: "any weapon you wield is treated as a holy weapon") adds that many d6 against the alignment to every weapon profile. The largest such modifier applies, and it does not stack with a profile entry for the same alignment.
+
+Rider dice typed by the source (for example 5e radiant) stay typed `riders`. Untyped dice keyed to something other than alignment (Vicious, Vampiric, Consumptive, Maiming, Fiercebane) still wait on an owner ruling.
 
 ## Converters
 

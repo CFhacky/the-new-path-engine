@@ -83,6 +83,15 @@ add("epic_feat|Epic Level Handbook|Epic Weapon Specialization",
     weapon("Epic Weapon Specialization", ("bonus", 4),
            omits="ranged weapons get the bonus only within 30 feet"))
 add("feat|Complete_Warrior|POWER CRITICAL", weapon("Power Critical", ("confirm", 4)))
+# Holy Strike (ELH; Complete Divine reprint): "any weapon you wield is treated
+# as a holy weapon": +2d6 against evil (abilities ALIGNED_DICE, owner ruling
+# 2026-12-09: added before DR) and good-aligned against DR (DR_BYPASS).
+for _key in ("epic_feat|Epic Level Handbook|Holy Strike", "feat|Complete_Divine|Holy Strike"):
+    add(_key, modifier("Holy Strike", ("aligned_d6.evil", 2), ("overcome.good", 1),
+                       omits="the weapon is also blessed (special effects on certain creatures)"))
+# Unholy Strike (ELH): any weapon you wield is treated as an unholy weapon.
+add("epic_feat|Epic Level Handbook|Unholy Strike",
+    modifier("Unholy Strike", ("aligned_d6.good", 2), ("overcome.evil", 1)))
 
 # ---------------------------------------------------------------- defence
 add("feat|SRD 3.5|Dodge", modifier("Dodge", ("ac", 1), scope="duel",
@@ -709,7 +718,7 @@ add("feat|Complete_Champion|BATTLE BLESSING",
                              "a full-round spell becomes standard (not swift)"))
 
 _PHB2_FOCUS = "needs primitive: combat focus state (PHB2 combat form feats)"
-_DR = "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling)"
+_UNARMED_ALIGNED = "needs primitive: dice against an alignment on unarmed strikes only"
 _BARD = "needs primitive: bardic music"
 _WILD = "needs primitive: wild shape"
 _DEFLECT = "needs primitive: Deflect Arrows (deflecting ranged attacks)"
@@ -772,7 +781,8 @@ G.update({
         "needs primitive: metamagic applied automatically to low-level spells",
     "epic_feat|Epic Level Handbook|Automatic Still Spell":
         "needs primitive: metamagic applied automatically to low-level spells",
-    "epic_feat|Epic Level Handbook|Bane of Enemies": _DR + "; favored enemies only",
+    "epic_feat|Epic Level Handbook|Bane of Enemies":
+        "needs feature: ranger favored enemy (a bane weapon against favored enemies)",
     "epic_feat|Epic Level Handbook|Beast Companion": "needs primitive: companion or summoned creature",
     "epic_feat|Epic Level Handbook|Beast Wild Shape": _WILD,
     "epic_feat|Epic Level Handbook|Blinding Speed":
@@ -807,7 +817,6 @@ G.update({
     "epic_feat|Epic Level Handbook|Gargantuan Wild Shape": _WILD,
     "epic_feat|Epic Level Handbook|Group Inspiration": _BARD,
     "epic_feat|Epic Level Handbook|Hindering Song": _BARD,
-    "epic_feat|Epic Level Handbook|Holy Strike": _DR,
     "epic_feat|Epic Level Handbook|Ignore Material Components":
         "needs primitive: material components",
     "epic_feat|Epic Level Handbook|Improved Alignment-Based Casting":
@@ -876,7 +885,9 @@ G.update({
     "epic_feat|Epic Level Handbook|Rapid Inspiration": _BARD,
     "epic_feat|Epic Level Handbook|Reactive Countersong": _BARD,
     "epic_feat|Epic Level Handbook|Reflect Arrows": _DEFLECT,
-    "epic_feat|Epic Level Handbook|Righteous Strike": _DR,
+    "epic_feat|Epic Level Handbook|Chaotic Rage":
+        "needs feature: barbarian rage (weapons count as chaotic, +2d6 against lawful, while raging)",
+    "epic_feat|Epic Level Handbook|Righteous Strike": _UNARMED_ALIGNED + " (+3d6 against chaotic)",
 })
 
 
@@ -1408,8 +1419,7 @@ G.update({
     "feat|Complete_Champion|Healing Hymn": "needs primitive: bardic music (bonus on allies' healing spells)",
     "feat|Complete_Scoundrel|Hidden Blade": "needs primitive: concealed weapon (Sleight of Hand) and flat-footed first attack",
     "feat|Complete_Champion|Holy Stalker": "needs primitive: sneak attack dice as positive energy against undead",
-    "feat|Complete_Champion|Holy Strike": "needs primitive: extra damage and good alignment against evil foes only",
-    "feat|Complete_Divine|Holy Strike": _DR,
+    "feat|Complete_Champion|Holy Strike": _UNARMED_ALIGNED + " and monk weapons (+1d6 against evil, good-aligned)",
     "feat|Complete_Psionic|House Celare have the Wild Talent": "source: row is a fragment of the House Celare sidebar, not a whole feat",
     "feat|Complete_Champion|Hymn of Fortification": "needs primitive: bardic music (protection from evil on one ally)",
     "feat|Complete_Psionic|ILLITHID BLAST": "needs primitive: psionic focus spent on a stun cone (1d4 rounds; power points unstated)",
