@@ -339,11 +339,12 @@ State records the merged zones, perception, relocate/plane, sustain and roster p
 
 Scope: **input guard**.
 
-Card records the merged perception, flags and relocate ports read, in a shape the sheet compiler rejects: card senses sensing.py:79-91 (validate_senses, called by sheets.py:584); native traits abilities.py:1268-1271 ('unsupported native traits'); displacement protection record abilities.py:916-948 (validate_displacement_protections); slow fall other than a number abilities.py:1069-1071 (a.integer on slow_fall_ft).
+Card records the merged perception, flags and relocate ports read, in a shape the sheet compiler rejects: card senses sensing.py:79-91 (validate_senses, called by sheets.py:584); native traits abilities.py:1268-1271 ('unsupported native traits'); displacement protection record abilities.py:916-948 (validate_displacement_protections); slow fall other than a number abilities.py:1069-1071 (a.integer on slow_fall_ft); card noncombat noncombat.py validate_noncombat (called by abilities.validate).
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
 | `check_sheet` | `card senses` | 1 | no |
+| `check_sheet` | `card noncombat` | 1 | no |
 | `check_sheet` | `native traits` | 1 | no |
 | `relocate` | `displacement protection record` | 2 | no |
 | `check_landing` | `slow fall other than a number` | 1 | no |
@@ -732,10 +733,10 @@ Shapes abilities.py validation rejects before a fight: validate_seconds (a main-
 
 ## Totals
 
-Sites: 302.
+Sites: 303.
 
 - M2 port: 1
 - M2 explicit refusal: 16
-- input guard: 272
+- input guard: 273
 - per value: 5
 - reference failure: 8

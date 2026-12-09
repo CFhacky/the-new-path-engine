@@ -15,13 +15,13 @@ import secrets
 if __package__:
     from . import event_trace
     from . import fused_round as f, skill_check, transcribed, qualification, tactics, field_spells, combat_spells
-    from . import d35e_import, opentemple_import, importers
+    from . import d35e_import, opentemple_import, importers, noncombat
     from .sheets import integer
 else:
     import event_trace
     import fused_round as f
     import skill_check, transcribed, qualification, tactics, field_spells, combat_spells
-    import d35e_import, opentemple_import, importers
+    import d35e_import, opentemple_import, importers, noncombat
     from sheets import integer
 
 TIMES = {
@@ -2417,6 +2417,12 @@ def validate(report):
         validate_inventory(c.get("inventory", {}))
     except (ValueError, KeyError, TypeError) as exc:
         errors.append("inventory: " + str(exc))
+    if "noncombat" in c:
+        # Out-of-fight records (scripts/noncombat.py): validated, never compiled.
+        try:
+            noncombat.validate_noncombat(c["noncombat"])
+        except (ValueError, KeyError, TypeError) as exc:
+            errors.append("noncombat: " + str(exc))
     try:
         validate_displacement_protections(c)
     except (ValueError, KeyError, TypeError) as exc:

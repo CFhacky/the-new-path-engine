@@ -416,7 +416,7 @@ def covered_elsewhere(family, book, name):
     if d35e_import.codex_converted(family, book, name):
         return True
     for module in converters():
-        if module.NAME == NAME:
+        if module.NAME == NAME or getattr(module, "SECONDARY", False):
             continue
         if module.codex_converted(EDITION, family, book, name):
             return True
