@@ -61,10 +61,11 @@ class Tables(unittest.TestCase):
             self.assertTrue(tag, k)
         tags = Counter(gaps_table().values())
         # Persistent areas are in the engine: an area spell names its
-        # untranslated effect instead.
+        # untranslated effect instead (since corpus-translator batch 3 every
+        # Area spell row carries a named verdict or a translation).
         self.assertNotIn("needs primitive: persistent area of effect", tags)
-        self.assertIn("source: area spell effect only in the description (no hand translation; "
-                      "persistent areas are supported)", tags)
+        self.assertNotIn("source: area spell effect only in the description (no hand "
+                         "translation; persistent areas are supported)", tags)
 
     def test_no_row_is_in_two_tables(self):
         a, b, gaps = set(creatures_table()), set(rules_table()), set(gaps_table())
@@ -194,6 +195,17 @@ class Contract(unittest.TestCase):
         move = rule["effects"][0]["effects"][0]
         self.assertEqual((move["op"], move["boundary"], move["voluntary"]),
                          ("relocate", "planar", True))
+
+    def test_deflect(self):
+        """Corpus-translator batch 3: Deflect's Defense Bonus, from the fight's start."""
+        rules, receipt = c.compile_spell("Deflect", db=3)
+        rule = rules["Deflect"]
+        self.assertEqual(rule["time"], "initial")
+        mod = rule["effects"][0]
+        self.assertEqual((mod["op"], mod["stat"], mod["value"]), ("mod", "defense", 3))
+        self.assertTrue(any("enchanting energy" in o for o in receipt["omitted"]))
+        with self.assertRaises(Exception):
+            c.compile_spell("Deflect", db=6)
 
     def test_named_verdicts(self):
         from importers.codex_gurps4_lib import translations

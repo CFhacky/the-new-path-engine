@@ -820,3 +820,178 @@ _SPELL_VERDICTS = {
     "Prepare Game": NC + "dresses out a slain animal",
 }
 VERDICTS.update({("gurps_spell", name): v for name, v in _SPELL_VERDICTS.items()})
+
+
+# ---------------------------------------------------------------------------
+# Corpus-translator pass (batch 3): GURPS Magic spells, Projection through
+# Zombie Summoning, three Martial Arts techniques, and the first re-checked
+# Enchantment and utility rows, read from each row's full text.
+# ---------------------------------------------------------------------------
+
+SPELLS.update({
+    # Enchantment: a Defense Bonus on armor, clothing, a shield or a weapon,
+    # added to every active defense of the user (a ``defense`` modifier).
+    "Deflect": spell(
+        dict(time="initial", effects=[_mod("defense", "{db}", group="deflect")]),
+        params=("db",), sample=dict(db=1), limits=dict(db=[1, 5]),
+        omitted=["an enchanted item: its bonus is active from the start of the fight; the "
+                 "enchanting energy (100 to 20,000 by DB) is not charged",
+                 "recasting at a higher level"]),
+})
+
+SKILL_MOD = "needs primitive: GURPS skill modifier"
+BARRIER = "needs primitive: barrier"
+_SPELL_VERDICTS_3 = {
+    "Projection": NC + "the caster's insubstantial viewpoint can only perceive; his body is "
+        "catatonic",
+    "Protect Animal": "needs primitive: area protection limited to one kind of animal (DB +3 "
+        "and DR 5; 1 minute to cast)",
+    "Pull": "needs primitive: forced movement toward a point (ST twice the energy, -1 per "
+        "yard, resisted by a Quick Contest of ST each second)",
+    "Purify Air": NC + "removes impurities and gas from the air",
+    "Purify Earth": NC + "purifies soil (30 seconds to cast)",
+    "Quick March": NC + "doubles long-distance travel speed; no effect on Move in combat",
+    "Rain": NC + "creates or prevents an inch of rain (1 minute to cast)",
+    "Rain of Nuts": SKILL_MOD + " on everyone in an area (-1 to skill, including combat and "
+        "spellcasting; -2 at double cost) and a visibility penalty to missiles by distance",
+    "Raise Cone of Power": NC + "an energy reserve raised by an hours-long ceremony",
+    "Rapid Journey": NC + "a teleport with an immediate return (as Teleport; travel)",
+    "Recall": NC + "recalls a forgotten fact",
+    "Relieve Addiction": NC + "replaces a daily dose of a drug",
+    "Relieve Madness": NC + "relieves a Delusion, Phobia or Compulsion for 10 minutes",
+    "Relieve Paralysis": NC + "temporary use of crippled limbs (10 seconds to cast; the "
+        "penalties are left to the GM)",
+    "Remember Path": NC + "the subject remembers any path he treads",
+    "Remove Contagion": NC + "sterilizes an area of disease agents",
+    "Repel (Animal)": "needs primitive: area that expels animals of one kind (Quick Contest "
+        "of the caster's skill against the animal's ST each second)",
+    "Repel Hybrids": "needs primitive: area that expels hybrids (Quick Contest of the "
+        "caster's skill against the beast's ST each second)",
+    "Repel Spirits": "needs primitive: area that expels spirits and insubstantial beings "
+        "(Regular Contest of Will against the caster's skill)",
+    "Reshape": NC + "molds inanimate material by hand; weapons the subject wields do half "
+        "damage (a drawback of the spell)",
+    "Resilient Vegetation": NC + "protects plants of chosen species (1 minute to cast)",
+    "Resist Disease": NC + "Immunity to Disease for an hour",
+    "Resist Poison": "needs primitive: immunity to poisons",
+    "Restore": NC + "makes a broken object look whole",
+    "Restore Hearing": NC + "temporarily restores lost hearing",
+    "Restore Mana": NC + "restores mana to a no-mana zone",
+    "Restore Memory": NC + "restores one forgotten fact or skill",
+    "Restore Sight": NC + "temporarily restores lost sight",
+    "Restore Speech": NC + "temporarily restores lost speech",
+    "Resurrection": NC + "brings the dead back to life at 0 HP and FP (2 hours to cast)",
+    "Rider Within": NC + "the caster senses through an animal",
+    "Rive": NC + "affects inanimate objects only",
+    "Scents of the Past": NC + "plays back past scents",
+    "Scry Gate": NC + "sees through a gate",
+    "Season": NC + "seasons food",
+    "See Secrets": NC + "hidden things stand out in the subject's vision",
+    "Sense Observation": NC + "alerts the caster to spying on an area",
+    "Shade": NC + "an invisible parasol against sun and heat",
+    "Shape Darkness": NC + "moves darkness made by other spells and reshapes shadows",
+    "Shape Fire": "source: the shaped flame's damage is its fire's, which the text does not "
+        "state (half damage spread over twice the area)",
+    "Shape Plant": "needs primitive: damage to a foe's weapon (2d to wooden weapons, Striking "
+        "at Weapons)",
+    "Shape Water": BARRIER + " (a wall of water that stops fire attacks and Fireballs)",
+    "Shatter": NC + "affects inanimate objects only",
+    "Shatterproof": NC + "makes an object resistant to breakage",
+    "Shrink Object": NC + "shrinks an object",
+    "Silence": "needs primitive: area in which no one hears and spoken spells fail",
+    "Simple Illusion": NC + "a visual image with no physical effect",
+    "Slow Fire": "needs primitive: fire damage reduced by a fraction, and Slow on fire "
+        "beings",
+    "Small Vision": NC + "microscopic vision; its only combat term is -2 to the subject's own "
+        "melee attacks while it lasts",
+    "Snow": NC + "creates or prevents snow",
+    "Snow Shoes": NC + "crosses ice and snow without penalty",
+    "Soilproof": NC + "keeps the subject clean",
+    "Spark Storm": "needs primitive: a lightning strike on one random victim in an area "
+        "each turn, inside a Windstorm (knockdown and DX penalties)",
+    "Spying Blossom": NC + "a flower transmits what it perceives",
+    "Steal Beauty": NC + "transfers appearance levels",
+    "Steal Power/TL": NC + "restores FP from a battery",
+    "Stench": "needs primitive: suffocation, and a once-a-minute HT roll against 1d in a gas "
+        "cloud",
+    "Stone to Flesh": NC + "reverses Flesh to Stone (5 seconds to cast)",
+    "Stop Power": NC + "powered devices stop working",
+    "Storm": NC + "creates or dispels a storm whose effects the GM decides",
+    "Summon Demon": "source: the demon's statistics are left to the GM (no statblock to "
+        "summon; 5 minutes to cast)",
+    "Summoning/TL": NC + "calls a machine, which does not attack",
+    "Sunlight": "needs primitive: sunlight area (its harm to sunlight-susceptible beings is "
+        "their own trait's, not stated)",
+    "Suspend Mana": NC + "makes an area no-mana (10 minutes to cast)",
+    "Swim": NC + "swimming at full Move; removes underwater combat penalties",
+    "Telecast": NC + "casts spells through a distant Wizard Eye (1 minute to cast)",
+    "Telepathy": NC + "two-way thought communication",
+    "Teleport Shield": NC + "penalizes teleporting into or out of an area",
+    "Toughen": NC + "raises an object's DR; no effect on armor",
+    "Toxic Plant": "needs primitive: affliction trap (a plant's vapor resisted by HT; 1 "
+        "minute to cast)",
+    "Trace": NC + "the caster knows where the subject is",
+    "Transfer Water": NC + "moves water between two places",
+    "Transform Body": "needs primitive: alternate form (another race's physical traits)",
+    "Transparency": NC + "makes an object transparent",
+    "Trapped Light": "needs primitive: blinding attack resisted by HT (a trap released when "
+        "the object is cracked)",
+    "Umbrella": NC + "keeps rain off",
+    "Utter Dome": BARRIER + " (Force Dome and Pentagram combined)",
+    "Walk Through Water": NC + "passes through water and ice",
+    "Walk on Water": NC + "Walk on Liquid",
+    "Wall of Light": "needs primitive: wall that blocks line of sight both ways",
+    "Wall of Lightning": "needs primitive: wall that damages those crossing or touching it "
+        "(1d-1 burning per 2 energy each turn)",
+    "Wall of Silence": NC + "sound does not pass a wall; spells are unaffected",
+    "Wall of Wind": "needs primitive: wall that penalizes missiles per yard crossed (-10) "
+        "and knocks back those within it (2d)",
+    "Warm": NC + "raises the air temperature (1 minute per application)",
+    "Warmth": NC + "protection from cold weather; none from cold attacks",
+    "Watchdog": NC + "warns of hostile intruders",
+    "Water to Wine": NC + "turns water into wine",
+    "Weaken": NC + "affects inanimate objects only",
+    "Weather Dome": NC + "repels bad weather",
+    "Windstorm": "needs primitive: knockdown roll each second (ST) with -5 to DX-based skills "
+        "and -10 per yard to ranged attacks through the storm",
+    "Wizard Ear": NC + "a remote ear",
+    "Wizard Eye": NC + "a remote eye",
+    "Wizard Hand": NC + "a remote hand with ST 2 that cannot strike",
+    "Wizard Mouth": NC + "a remote mouth that cannot bite",
+    "Wizard Nose": NC + "a remote nose",
+    "Woodfall": "source: spell range not stated (1d-3 crushing +2 per pound, from a plant "
+        "part directly over the subject)",
+    "Zombie": "source: the zombie's abilities are left to the GM (no statblock to summon; 1 "
+        "minute to cast)",
+    "Zombie Summoning": NC + "calls the nearest zombie, which neither attacks nor obeys",
+    # Re-checked rows (their class verdict named a combat term in the text).
+    "Accuracy": SKILL_MOD + " (+1 to +3 weapon skill from an enchanted weapon)",
+    "Air Vision": NC + "sees through smoke, fog and dust",
+    "Aura": NC + "Information spell (a glowing aura shows the subject's nature)",
+    "Beast Seeker": NC + "Information spell (finds an animal)",
+    "Beast Summoning": NC + "calls an animal, which stays without attacking",
+    "Beast-Rouser": NC + "worsens an animal's reaction rolls",
+    "Bright Vision": "needs primitive: immunity to blinding (Flash and Vision-based attacks)",
+    "Cloud-Vaulting": NC + "travel of 100 miles per casting",
+    "Cloud-Walking": NC + "walks on clouds",
+    "Colors": NC + "changes the colour of a light",
+    "Converse": NC + "a private conversation",
+    "Create Ice": NC + "creates ice or snow",
+    "Create Water": NC + "creates water; cannot drown a foe",
+    "Decay": NC + "rots food",
+    "Defending Shield": "needs primitive: Block-only bonus (+1 to +3 to Block from an "
+        "enchanted shield)",
+    "Earth to Water": "source: the mud's effect on those bogged down in it is not stated",
+    "Encrypt": NC + "makes writing unreadable",
+    "Essential Acid": "source: triple the damage of ordinary acid, whose damage the text "
+        "does not state",
+}
+VERDICTS.update({("gurps_spell", name): v for name, v in _SPELL_VERDICTS_3.items()})
+_TA = ("needs primitive: GURPS hit-location attack (a Targeted Attack buys off the hit "
+       "location penalty; the engine has no GURPS hit locations)")
+VERDICTS.update({
+    ("gurps_technique", "Close Combat \u2013 Ranged"): "needs primitive: close-combat Bulk "
+        "penalty for ranged weapons (the technique buys it off)",
+    ("gurps_technique", "TA \u2013 Grab, Strike, or Throw"): _TA,
+    ("gurps_technique", "TA \u2013 Grapple"): _TA,
+})
