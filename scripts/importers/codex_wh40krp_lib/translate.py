@@ -130,7 +130,8 @@ TALENT_GAPS = [
      "no engine effect alone: grants psychic powers or Psy Rating (powers are separate rows)"),
     (r"Fate Point|Infamy", "needs primitive: Fate or Infamy points"),
     (r"\bHordes?\b|Magnitude", "needs primitive: Hordes (magnitude damage)"),
-    (r"Called Shot|Hit Location|\blocation\b", "needs primitive: hit locations"),
+    (r"Called Shot|Hit Location|\blocation\b",
+     "needs primitive: called shots (choosing the hit location; random locations exist)"),
     (r"Critical", "needs primitive: 40K critical damage"),
     (r"Charg", "needs primitive: charge action"),
     (r"Initiative|Surprise", "needs primitive: initiative modifier"),
@@ -138,7 +139,8 @@ TALENT_GAPS = [
     (r"Parry|Dodge|Reaction", "needs primitive: 40K reaction economy (extra or modified Parry and Dodge)"),
     (r"Degrees? of Success", "needs primitive: degrees-of-success riders"),
     (r"Fatigue", "needs primitive: fatigue levels"),
-    (r"\bPen(etration)?\b", "needs primitive: armour penetration (Pen)"),
+    (r"\bPen(etration)?\b", "needs converter: situational Penetration change (profile pen exists; "
+     "All Out Attack, vehicle targets and once-per-combat rounds are not modelled)"),
     (r"\bWounds?\b|Damage", "needs primitive: wound or damage rule outside the attack profile"),
     (r"Toughness Bonus|Armour", "needs primitive: armour or Toughness Bonus modifier"),
     (r"Fellowship|Fel Tests?|Interaction|Intimidate|Charm|Command|Inquiry|Lore|Tech-Use|Medicae|Logic",
@@ -147,7 +149,9 @@ TALENT_GAPS = [
 ]
 PSYCHIC_GAPS = [
     (r"Overbleed: (For|Every|Each)", "needs primitive: overbleed (effects scaled by the Power Roll margin)"),
-    (r"\bPen(etration)?\s*(of\s*|:\s*|value\s*)?(equal|[1-9]|\d+\s*x)", "needs primitive: armour penetration (Pen)"),
+    (r"\bPen(etration)?\s*(of\s*|:\s*|value\s*)?(equal|[1-9]|\d+\s*x)",
+     "needs converter: power with Penetration awaiting hand translation (profile pen exists; "
+     "sustained, multi-hit and area powers do not fit one rule)"),
     (r"Degrees? of (Success|Failure)", "needs primitive: degrees-of-success riders"),
     (r"\bHordes?\b|Magnitude", "needs primitive: Hordes (magnitude damage)"),
     (r"Stun", "needs primitive: 40K stun with Toughness test and duration"),

@@ -128,6 +128,14 @@ enum Transition {
         ignores_armor: bool,
         multiplier: i64,
     },
+    LocationArmour {
+        points: Value,
+        table: Option<String>,
+        roll: Option<i64>,
+        pen: i64,
+        primitive_weapon: bool,
+        primitive_armour: bool,
+    },
     ActionWindow {
         window: String,
         free: bool,
@@ -510,6 +518,14 @@ pub fn apply(transition: Value) -> Result<Value, String> {
             let total = after.checked_mul(multiplier).ok_or("damage overflow")?;
             json!({"dr_applied": applied, "after_dr": after, "final": total})
         }
+        Transition::LocationArmour {
+            points,
+            table,
+            roll,
+            pen,
+            primitive_weapon,
+            primitive_armour,
+        } => location_armour(&points, table.as_deref(), roll, pen, primitive_weapon, primitive_armour)?,
         Transition::ActionWindow {
             window,
             free,
@@ -707,4 +723,56 @@ pub fn apply(transition: Value) -> Result<Value, String> {
         }
     };
     Ok(value)
+}
+
+/// fused_round.HIT_LOCATION_TABLES: (location, highest d100 roll).
+fn hit_location_table(table: &str) -> Option<&'static [(&'static str, i64)]> {
+    match table {
+        "40k" => Some(&[("head", 10), ("arms", 30), ("body", 70), ("legs", 100)]),
+        "wfrp" => Some(&[("head", 15), ("arms", 55), ("body", 80), ("legs", 100)]),
+        _ => None,
+    }
+}
+
+/// fused_round.location_armour: the Armour Points standing against one hit
+/// (location roll, Primitive doubling or halving, then Penetration).
+fn location_armour(
+    points: &Value,
+    table: Option<&str>,
+    roll: Option<i64>,
+    pen: i64,
+    primitive_weapon: bool,
+    primitive_armour: bool,
+) -> Result<Value, String> {
+    if pen < 0 {
+        return Err("invalid penetration".into());
+    }
+    let int = |v: &Value| v.as_i64().filter(|n| *n >= 0 && (v.is_i64() || v.is_u64()));
+    let (location, mut ap, reference) = match points {
+        Value::Object(map) => {
+            let rows = table.and_then(hit_location_table).ok_or("invalid location armour")?;
+            let names = ["head", "arms", "body", "legs"];
+            if map.len() != names.len() || !names.iter().all(|k| map.contains_key(*k)) {
+                return Err("invalid location armour".into());
+            }
+            let roll = roll.filter(|r| (1..=100).contains(r)).ok_or("invalid hit location roll")?;
+            let name = rows.iter().find(|(_, top)| roll <= *top).map(|(n, _)| *n).unwrap_or("legs");
+            let ap = int(&map[name]).ok_or("invalid armour points")?;
+            let reference = int(&map["body"]).ok_or("invalid armour points")?;
+            (json!(name), ap, reference)
+        }
+        other => {
+            if roll.is_some() {
+                return Err("uniform armour takes no location roll".into());
+            }
+            let ap = int(other).ok_or("invalid armour points")?;
+            (Value::Null, ap, ap)
+        }
+    };
+    if primitive_weapon && !primitive_armour {
+        ap *= 2;
+    } else if primitive_armour && !primitive_weapon {
+        ap = (ap + 1) / 2;
+    }
+    Ok(json!({"location": location, "points": (ap - pen).max(0), "reference": reference}))
 }

@@ -868,6 +868,29 @@ def validate_creature_type(record):
     )
 
 
+def validate_armour(card):
+    """A card's "armour": {"points": n | {head, arms, body, legs: n},
+    "table": "40k" | "wfrp" (with a map), "primitive": bool}. The card's
+    "dr" already counts the body's points (fused_round.location_armour);
+    a profile's pen and primitive act on them."""
+    a = card["armour"]
+    require(isinstance(a, dict) and "points" in a
+            and set(a) <= {"points", "table", "primitive"}, "invalid armour record")
+    points = a["points"]
+    if isinstance(points, dict):
+        require(set(points) == set(f.ARMOUR_LOCATIONS), "armour map names head, arms, body, legs")
+        for value in points.values():
+            integer(value, 0)
+        require(a.get("table") in f.HIT_LOCATION_TABLES, "location armour needs a hit location table")
+        reference = points["body"]
+    else:
+        integer(points, 0)
+        require("table" not in a, "uniform armour takes no hit location table")
+        reference = points
+    require(type(a.get("primitive", False)) is bool, "primitive must be boolean")
+    require(integer(card.get("dr", 0), 0) >= reference, "dr must count the body's Armour Points")
+
+
 def validate_alignment(value):
     """A card's "alignment": one of ALIGNMENTS."""
     require(isinstance(value, str) and value in ALIGNMENTS, "invalid alignment")
@@ -991,6 +1014,9 @@ EXTRA = {
         "confirm",
         "once",
         "requires_limb",
+        "pen",
+        "primitive",
+        "drop_lowest",
     },
     "replace_ac": {"value"},
     "dodge_ac": {"value"},
@@ -1525,6 +1551,20 @@ def validate_effect(e, pools, depth=0):
         if "nonlethal_packets" in e:
             require(e["nonlethal_packets"] in (["base"], ["base", "fury"]),
                     "specify nonlethal base and optional Fury")
+        if "drop_lowest" in e:
+            # 40K Tearing and WFRP 2e Impact: roll extra damage dice, drop
+            # that many of the lowest.
+            integer(e["drop_lowest"], 1, 10)
+            require("check_bonus" not in e and not e.get("best_pair"),
+                    "dropped dice need an ordinary damage roll")
+        if "pen" in e or "primitive" in e:
+            # 40K Roleplay Penetration and the Primitive quality act on the
+            # target card's "armour" (validate_armour), so not on a packet
+            # that skips armour.
+            integer(e.get("pen", 0), 0)
+            require(type(e.get("primitive", False)) is bool, "primitive must be boolean")
+            require("ray_cl" not in e and "damage_kind" not in e,
+                    "penetration and Primitive act on armour; this profile skips it")
         if "damage_kind" in e:
             # positive / negative: OpenTemple DamageType PositiveEnergy and
             # NegativeEnergy (Core/Systems/D20/DamageType.cs:22,25), the
@@ -1991,6 +2031,11 @@ def validate(report):
     require(isinstance(c.get("effect_immunities", []), list), "invalid effect immunities")
     if "type" in c:
         validate_creature_type(c["type"])
+    if "armour" in c:
+        try:
+            validate_armour(c)
+        except (ValueError, KeyError, TypeError) as exc:
+            errors.append("armour: " + str(exc))
     if "alignment" in c:
         validate_alignment(c["alignment"])
     try:
@@ -4019,13 +4064,48 @@ class Turn:
                 )
 
             precision = 0
+            armour_hit = None
+            standing_dr = self.dr(j)
+
+            def location_armour():
+                # The target's Armour Points at the hit (a d100 location when
+                # they differ by location), after Primitive and Penetration;
+                # the strike's DR swaps the body's points for them.
+                nonlocal armour_hit
+                armour = c.get("armour")
+                if armour is None or "ray_cl" in e or "damage_kind" in e:
+                    return
+                points = armour["points"]
+                face = f.roll_die(100) if isinstance(points, dict) else None
+                location, ap, reference = f.location_armour(
+                    points, armour.get("table"), face, e.get("pen", 0),
+                    bool(e.get("primitive")), bool(armour.get("primitive")))
+                t.dr = max(0, standing_dr - reference + ap)
+                armour_hit = dict(points=ap, dr=t.dr)
+                if face is not None:
+                    armour_hit.update(location=location, location_d100=face)
+
+            dropped = []
+
+            def drop_lowest(total, dice):
+                # Roll drop_lowest more dice of the same size, then remove
+                # the lowest that many times (earliest first on a tie).
+                sides = int(e["dice"].split("d", 1)[1].split("+")[0].split("-")[0])
+                kept = list(dice) + [f.roll_die(sides) for _ in range(e["drop_lowest"])]
+                for _ in range(e["drop_lowest"]):
+                    low = kept.index(min(kept))
+                    dropped.append(kept.pop(low))
+                return total - sum(dice) + sum(kept), kept
 
             def damage(total, dice):
                 nonlocal precision
                 if substituted:
                     # Insightful Strike: d20 + Concentration, with its modifiers.
                     check = e["check_bonus"] + self.skill_mod(i, "concentration")
+                    location_armour()
                     return (sum(dice) + check) * e.get("scale", 1), dice
+                if e.get("drop_lowest"):
+                    total, dice = drop_lowest(total, dice)
                 if precision_applies():
                     precision = roll(e["precision"])
                 if e.get("best_pair"):
@@ -4038,6 +4118,7 @@ class Turn:
                     )
                     if alt + extra > total + precision:
                         total, dice, precision = alt, faces, extra
+                location_armour()
                 return total * e.get("scale", 1), dice
 
             beyond_close = "close_range" in e and self.distance(i) > e["close_range"]
@@ -4236,6 +4317,10 @@ class Turn:
                 )
             finally:
                 t.dr = card_dr
+            if armour_hit is not None:
+                event["armour"] = armour_hit
+            if dropped:
+                event["dropped_dice"] = dropped
             if cunning:
                 event["battle_cunning"] = cunning
             if mobility:
