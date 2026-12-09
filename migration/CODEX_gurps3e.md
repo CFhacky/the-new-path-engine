@@ -92,6 +92,22 @@ another spell's, were read in the sourcebook PDF):
   divisor, forced All-Out Attack, damage on a failed HT roll, encumbrance,
   time rate in an area and so on) or the missing source value.
 
+Corpus-translator batch 2 (the next 120 spells in rank order, Independence
+to Suspend Time, each read in the full-text export; `_BATCH2` in
+`codex_gurps3e_lib/translate.py`):
+
+- **Translated:** none. No row's text states a fight effect the engine's
+  primitives express as written (Sharpen's damage bonus is limited to cutting
+  and impaling weapons and costs by weapon size).
+- **No-combat verdicts:** 79 spells (illusions, travel, memory, weather,
+  senses, crafts and so on) say what they do instead.
+- **Named gaps:** 41 name the primitive they need: alternate form, time rate
+  in an area, area expelling a creature type, disabling machines, penalty to
+  healing received, spell-resisting areas and walls, summons from random
+  demon tables, skill loans, fright check and so on.
+- GURPS Magic (3e) rows whose text came from the sourcebook recovery keep the
+  recovered_gurps converter's own tag beside this verdict.
+
 ## How rows are converted
 
 - **Creatures.** `codex_gurps3e_lib/statblock.py` reads ST, DX, IQ, HT, HP,
