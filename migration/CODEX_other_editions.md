@@ -38,8 +38,8 @@ of 8 December 2026 (13:33).
 
 | Family | Rows | Converted before | Converted after | Gaps |
 |---|---:|---:|---:|---:|
-| dnd5e_creature | 517 | 19 (dnd5e.py, SRD 5.1) | 400 (19 + 381) | 117 |
-| dnd5e_item | 575 | 0 | 104 | 471 |
+| dnd5e_creature | 517 | 19 (dnd5e.py, SRD 5.1) | 454 (19 + 435) | 63 |
+| dnd5e_item | 575 | 0 | 118 | 457 |
 | dnd5e_spell | 102 | 0 | 15 | 87 |
 | ad2e_psionic | 150 | 0 | 5 | 145 |
 | ad2e_spell | 72 | 0 | 3 | 69 |
@@ -60,25 +60,57 @@ weapon profile plus the magic bonus and energy riders), 36 worn items
 (AC or save bonus for the encounter), 6 activated items with uses per day and
 one reaction item.
 
+## Corpus-translator batch 1 (8 December 2026)
+
+The first batch of the corpus-translator pass over this lane (120 rows in
+rank order) moved the counts above to **435 converted creatures** (was
+381 after #237) and **118 converted items** (was 104):
+
+* **Stat-block reader.** Scores printed on one line after the STR ... CHA
+  header ("11 (+0) 18 (+4) ...", each modifier checked against its score),
+  a soft hyphen at a line break (a word split across two lines), a hit
+  line with no average
+  ("Hit: (1d10 + 3)"), an alternative bonus after the attack bonus ("+2 to
+  hit (+5 to hit with shillelagh)", noted as not applied) and "two melee
+  weapon attacks" in a multiattack. 14 more creatures convert from their own
+  row text.
+* **Source repairs.** OCR-damaged or truncated stat blocks are re-read from
+  a private clean copy (`scripts/importers/_source_repair.py`, store
+  `private/source-repairs/codex_other_editions.json`): the sourcebook page
+  (PDF text layer or the page image) or the row's own misread digits
+  corrected where the row's totals confirm them ("21dd8" as 21d8 when
+  21d8 + 147 averages the printed 241 HP). `creatures.json` keeps only the
+  repair's sha256 and place (`"repair": {"sha256", "source"}`); 41 creatures
+  carry one (40 of them convert; the Breath Drinker still needs a necrotic
+  attack profile). A creature keeps the fighter name it already had when an
+  earlier-sorting row newly converts.
+* **Items.** Eleven worn items that add to spell save DCs carry a
+  `spell_dc` modifier (the item's spell attack bonus is listed as omitted:
+  the engine has no spell-attack-only modifier); Twin Moons is a thrown
+  dagger with its Full Moon radiant rider; Wings of the Fallen a 40-foot
+  `flight` modifier.
+* **Precise gaps.** Item summons wait on "needs primitive: summoning from
+  an item" (the summon primitive runs through a spell casting's level and
+  concentration), summoning tables whose count depends on the creature
+  rolled, spell bonuses limited to some spells, 5e conditions (frightened,
+  poisoned, paralysed) and the pending DR-bypass ruling.
+
 ## Top gaps
 
 `python scripts/importers/codex_other_editions.py --gaps` lists all of them.
 
 | Rows | Reason |
 |---:|---|
-| 357 | source: no combat effect |
-| 65 | source: ability scores not in the row (OCR lost the score line) |
+| 343 | source: no combat effect |
 | 62 | needs primitive: casting a spell from an item |
 | 52 | needs primitive: advantage or disadvantage |
 | 39 | needs primitive: 2e psionic combat (contact, attack and defense modes) |
 | 31 | needs primitive: halving damage resistance |
-| 26 | source: summoned creature's stat block is not in the entry |
-| 26 | needs primitive: attack damage type necrotic |
+| 30 | source: ability scores not in the row (OCR lost the score line) |
+| 27 | needs primitive: attack damage type necrotic |
 | 17 | needs primitive: damage rider on own weapon attacks |
-| 14 | applies to the sheet's spell attack or save DC |
-| 11 | source: no attack or save-damage action in the stat block |
+| 11 | source: summoned creature's stat block is not in the entry |
 | 10 | needs primitive: summoned ally scaled by spell level |
-| 9 | source: hit dice not in the stat block |
 | 8 | needs primitive: conjured weapon over a duration |
 | 8 | needs primitive: frightened condition |
 
@@ -96,7 +128,8 @@ X-6" action carries the engine's recharge-on-roll rule. The fight prints the lis
   the overlay from dnd5e.py's own pieces (attack_profile, save_action,
   multiattack, saves, base attack) and compiles it through the srd51
   creature layout. Hybrid defense 10 is the same labelled fixture dnd5e.py
-  uses. `--build --export PATH` regenerates `data/codex_other_editions/creatures.json`.
+  uses. `--build --export PATH` regenerates `data/codex_other_editions/creatures.json`,
+  parsing a row from its private source repair when one applies.
 * **Spells, items, powers.** Hand translations in
   `data/codex_other_editions/rules.json`, keyed `family|book|name`, each
   with `sha256`, `rule`, `params`, `activation`, `scope` and `omitted`.
