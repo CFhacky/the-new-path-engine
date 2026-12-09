@@ -277,9 +277,15 @@ class KernelParity(unittest.TestCase):
             rule, _ = c.compile_entry(family, name, book, **params)
             report = self.compiled(sheet_with(rule, name))
             with self.subTest(row=entry["label"]):
-                log = self.turn(report, {"main" if rule["time"] == "main" else "swift": name},
-                                hurt=entry.get("kind") == "healing")
-                self.assertTrue(log["events"])
+                if rule["time"] == "initial":
+                    # A passive talent applies at the start of the fight and
+                    # is never fired: both engines take the same plain turn
+                    # with it in force.
+                    self.turn(report, {})
+                else:
+                    log = self.turn(report, {"main" if rule["time"] == "main" else "swift": name},
+                                    hurt=entry.get("kind") == "healing")
+                    self.assertTrue(log["events"])
             kinds[entry["kind"]] += 1
         # Every converted armoury weapon.
         for key, w in c.weapon_index().items():

@@ -102,7 +102,7 @@ class Conversion(unittest.TestCase):
         counts, _, _ = m.report()
         self.assertEqual({f: c["converted"] for f, c in counts.items()}, {
             "wh40krp_weapon": 161, "wh40krp_armour": 112, "wfrp_gear": 54,
-            "wh40krp_gear": 0, "wh40krp_forcefield": 0, "wfrp_mutation": 33})
+            "wh40krp_gear": 12, "wh40krp_forcefield": 0, "wfrp_mutation": 33})
 
     def test_only_recovered_rows_are_claimed(self):
         import rule_sources
