@@ -212,7 +212,9 @@ def build(arik, rilvyr, mode):
         rules["Cosmic Assertion"] = dict(
             template="Cosmic Assertion",
             fatigue=1,
-            forms=["tempest", "storm"],
+            # Owner ruling 2026-12-08: Assertion comes from the body, not the
+            # blade; a disarm that leaves Storm Form keeps it.
+            forms=["tempest", "storm", "storm talons"],
             effects=[
                 mod(
                     "skip",
@@ -272,7 +274,9 @@ def build(arik, rilvyr, mode):
         if name in ("monk", "talons", "storm talons"):
             routine["extra_slots"] = 2
         effects = [routine]
-        if name in ("storm", "tempest"):
+        # Owner ruling 2026-12-08: storm Balor comes from Arik's body, not the
+        # blade, so Storm Form keeps it through a disarm with the Talons.
+        if name in ("storm", "tempest", "storm talons"):
             if mode in ("dream", "command", "open"):
                 rules[name + " Balor"] = rule(
                     "main",
@@ -283,6 +287,7 @@ def build(arik, rilvyr, mode):
                     cost=dict(balor=1, sovereign=1),
                     fatigue=1,
                 )
+        if name in ("storm", "tempest"):
             effects = [
                 dict(main, offsets=[0, -5, -10, -15]),
                 dict(claw, offsets=[0, 0]),
@@ -372,7 +377,9 @@ def build(arik, rilvyr, mode):
             ),
             cost={"pact": 1},
         )
-        for name in ("tempest", "storm"):
+        # Owner ruling 2026-12-08: storm Wave comes from the body, so
+        # Storm Form keeps it through a disarm with the Talons.
+        for name in ("tempest", "storm", "storm talons"):
             wave = cp(rules[name + " response"]["effects"][0])
             wave["offsets"] = [0] * 6
             rules[name + " Wave (one action)"] = rule("main", wave, forms=[name], manual=True)
