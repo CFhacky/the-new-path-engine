@@ -766,7 +766,7 @@
  "gurps3e_item|GURPS Magic Items 2 (3e)|Juggling Gloves": {
   "sha256": "d3e9b020cf381a8d485df00d74d084d8770803721926cf013d37b80218f3b058",
   "page": "101",
-  "gap": "needs primitive: GURPS attribute or skill modifier"
+  "gap": "needs primitive: GURPS attribute or skill modifier (no approved conversion to the d20 ability-score or skill modifier)"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Knowing Rose": {
   "sha256": "cc6fd4af40bcd39044111ea88b7af7d03bfc6e051a96d142660e9c8be5c0b086",
@@ -999,7 +999,7 @@
  "gurps3e_item|GURPS Magic Items 2 (3e)|Nimble Plate": {
   "sha256": "b91145364665e1f0eb1e6267383a8a2566835e350de059f7771b40ac622f1c46",
   "page": "23",
-  "gap": "needs primitive: GURPS attribute or skill modifier"
+  "gap": "needs primitive: GURPS attribute or skill modifier (no approved conversion to the d20 ability-score or skill modifier)"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Nosferatu\u2019s Nightmare": {
   "sha256": "014fa4d2a86b91e4e2485915579e1a0d3c6689dea286477cc6c4544a1af2e02d",
@@ -1449,7 +1449,7 @@
  "gurps3e_item|GURPS Magic Items 2 (3e)|Stalker\u2019s Hat": {
   "sha256": "d3fa541fad3cc9261a604fa85ff13121c440028678b35aa0a670d6968f8c42d2",
   "page": "16",
-  "gap": "needs primitive: GURPS attribute or skill modifier"
+  "gap": "needs primitive: GURPS attribute or skill modifier (no approved conversion to the d20 ability-score or skill modifier)"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Staminamulet": {
   "sha256": "42b37aa71f43a0afd9bf7a0d58d347ec3df2432d0ca52a12e3b13f7770dc79e4",
@@ -1469,7 +1469,7 @@
  "gurps3e_item|GURPS Magic Items 2 (3e)|Stealthy Greens": {
   "sha256": "9222b4ae49af374cfb68089a8c8bdee101b3e9068d424f9005d05335177a3fe5",
   "page": "16",
-  "gap": "needs primitive: GURPS attribute or skill modifier"
+  "gap": "needs primitive: GURPS attribute or skill modifier (no approved conversion to the d20 ability-score or skill modifier)"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Stomping Boots": {
   "sha256": "86e0a347841a5f9973f5c759d009140de00590047aecbecef479d9c88771e5e8",
@@ -1605,7 +1605,7 @@
  "gurps3e_item|GURPS Magic Items 2 (3e)|Thrombolli\u2019s Tamed Giant": {
   "sha256": "e4a3f5e829363c4aa70b8da9686df3c0446ab0109601b19817203994f1f0fd76",
   "page": "66",
-  "gap": "needs primitive: GURPS attribute or skill modifier"
+  "gap": "needs primitive: GURPS attribute or skill modifier (no approved conversion to the d20 ability-score or skill modifier)"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Throne of Influence": {
   "sha256": "16fa2c436fdb7a40a974e250adeb0a03a892e75965eac204789922b918853737",
@@ -1966,7 +1966,7 @@
  "gurps3e_item|GURPS Magic Items 3 (3e)|Heddsmann's Axe": {
   "sha256": "797c098f3539027200385450f03e8ebf56960a2cdddf4f4a5b0be6e703f4151a",
   "page": "108",
-  "gap": "needs primitive: GURPS attribute or skill modifier"
+  "gap": "needs primitive: GURPS attribute or skill modifier (no approved conversion to the d20 ability-score or skill modifier)"
  },
  "gurps3e_item|GURPS Magic Items 3 (3e)|Hell Razor": {
   "sha256": "e7a857f58c09bcc4cd6ab9972235226ed28af52a727ea1535815dec97a897b12",
@@ -2360,13 +2360,13 @@
  "gurps3e_spell|GURPS Magic (3e)|Alter Body": {
   "sha256": "568acfefe14c6ba63f10a3d151dde996205585248535a3fc8346985ae9c5bb39",
   "page": "29",
-  "gap": "needs primitive: casting longer than a fight turn",
+  "gap": "source: effect only in the description (no hand translation; the 2 minutes casting time is supported)",
   "detail": "2 minutes"
  },
  "gurps3e_spell|GURPS Magic (3e)|Alter Visage": {
   "sha256": "cd16f94bb4f9edd230612064420d1855163c25f354cf0689ae99bd8694ae9f24",
   "page": "29",
-  "gap": "needs primitive: casting longer than a fight turn",
+  "gap": "source: effect only in the description (no hand translation; the 1 minute casting time is supported)",
   "detail": "1 minute"
  },
  "gurps3e_spell|GURPS Magic (3e)|Ancient History": {
@@ -2406,13 +2406,13 @@
  "gurps3e_spell|GURPS Magic (3e)|Avoid": {
   "sha256": "ac5ccbbb44e439752eebefe8c178b4109ae998d9c06de68f9cdbb50ca980dac0",
   "page": "68",
-  "gap": "needs primitive: casting longer than a fight turn",
+  "gap": "source: effect only in the description (no hand translation; the 1 minute casting time is supported)",
   "detail": "1 minute"
  },
  "gurps3e_spell|GURPS Magic (3e)|Awaken": {
   "sha256": "7cbd24774699e943e814aa5cde284035f9581956f8be20f405fd8de211c9ea95",
   "page": "50",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Bane": {
   "sha256": "6d7a06810ca4ef36a9b99a7133833dc658d43a91047f25c87e4e74af6f219e6b",
@@ -2439,7 +2439,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Beast Possession": {
   "sha256": "055ac843b337b8b27a2c5717fdddf467839c5895b29296abc7dab540a132b2a2",
   "page": "25",
-  "gap": "needs primitive: multi-second casting (5 seconds)",
+  "gap": "source: effect only in the description (no hand translation; the 5 seconds casting time is supported)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Beast Seeker": {
@@ -2468,7 +2468,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Berserker": {
   "sha256": "176fdb89dab1c9c1f4d12c540c83c7eddd2d4d12375cfc00e4038c4581fa7189",
   "page": "66",
-  "gap": "needs primitive: multi-second casting (4 seconds)",
+  "gap": "source: effect only in the description (no hand translation; the 4 seconds casting time is supported)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Bird Control": {
@@ -2480,13 +2480,13 @@
  "gurps3e_spell|GURPS Magic (3e)|Bless": {
   "sha256": "900b5427262432498fcfaa4c0bcf8dd098283574a3f34d9b9c1aa882471d2aff",
   "page": "63",
-  "gap": "needs primitive: casting longer than a fight turn",
+  "gap": "needs primitive: casting time that varies with the energy or subject (fixed multi-second casting is supported)",
   "detail": "1 minute for every point of energy in the spell"
  },
  "gurps3e_spell|GURPS Magic (3e)|Bless Plants": {
   "sha256": "9c09a372c9bf8d6482fc3e233c85bf263003d5f291f36c96a1119f863c569b79",
   "page": "76",
-  "gap": "needs primitive: casting longer than a fight turn",
+  "gap": "source: effect only in the description (no hand translation; the 5 minutes casting time is supported)",
   "detail": "5 minutes"
  },
  "gurps3e_spell|GURPS Magic (3e)|Blink": {
@@ -2503,19 +2503,19 @@
  "gurps3e_spell|GURPS Magic (3e)|Body of Air": {
   "sha256": "30631f844697c05d5f5a06c75cec1d51070b72b4b3c21f0d2f79c83431824af7",
   "page": "35",
-  "gap": "needs primitive: multi-second casting (5 seconds)",
+  "gap": "source: effect only in the description (no hand translation; the 5 seconds casting time is supported)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Body of Stone": {
   "sha256": "a090567ab36b421cc5e7691bca91579a9c8d673767d44ee093780488f28b0072",
   "page": "33",
-  "gap": "needs primitive: multi-second casting (5 seconds)",
+  "gap": "source: effect only in the description (no hand translation; the 5 seconds casting time is supported)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Body of Water": {
   "sha256": "df4abd309f0817c145d45d1d41786406b33b5902779a85e3da765102062dc816",
   "page": "41",
-  "gap": "needs primitive: multi-second casting (5 seconds)",
+  "gap": "source: effect only in the description (no hand translation; the 5 seconds casting time is supported)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Borrow Language": {
@@ -2533,7 +2533,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Bravery": {
   "sha256": "72375839c10b594f4649ee490aeb8814fdeba66e5b4c64ac9792185b16de2f7a",
   "page": "66",
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
   "detail": "Resisted by IQ-1"
  },
  "gurps3e_spell|GURPS Magic (3e)|Breathe Air": {
@@ -2557,13 +2557,13 @@
  "gurps3e_spell|GURPS Magic (3e)|Charm": {
   "sha256": "79de6b25b5d8f01185cf58333c1554737d18f0176e697c3378869cccb264dd5c",
   "page": "69",
-  "gap": "needs primitive: multi-second casting (3 seconds)",
+  "gap": "source: effect only in the description (no hand translation; the 3 seconds casting time is supported)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Clean": {
   "sha256": "bbd42fbfbe84d75ee6a27657af5bb44ec7ac823f606b6748c5ce135ca6dbd034",
   "page": "61",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Climbing": {
   "sha256": "71dd0f0938f56a0eb1a1397e60d9770147c296e06a0c5b0bb048bb9b37a6f084",
@@ -2574,13 +2574,12 @@
  "gurps3e_spell|GURPS Magic (3e)|Clouds": {
   "sha256": "2ff0bea24f9e3ec9e47281b3abe2e4f124ea49d0fce17e61c15a7807e9281c91",
   "page": "36",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Clumsiness": {
   "sha256": "a342cbc0ae7da5b54513001285e1d131ff4246bfd407f05deae32016cf1be4bd",
   "page": "27",
-  "gap": "needs primitive: GURPS attribute modifier",
-  "detail": "DX"
+  "gap": "needs primitive: GURPS attribute modifier (DX; no approved conversion to the d20 ability-score modifier)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Cold": {
   "sha256": "ef87020ae490cd0be9e5db73ccc9923200da276872610a627805785496ff2cf8",
@@ -2602,7 +2601,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Complex Illusion": {
   "sha256": "45f04cdc0f76d3c383d874e96011d99c615310e16df017e194c28ea6b6503845",
   "page": "52",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Conceal Magic": {
   "sha256": "3908b2571434f1f571e6a849e11f3b5f5b2c4352d5b8e750bd53ec6d0027958a",
@@ -2683,7 +2682,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Create Plant": {
   "sha256": "1cfed2df7526df504540f1b747b445a5c260abea037d3a1eb2e7442024a8e21a",
   "page": "76",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Create Servant": {
   "sha256": "0541dd53129bcd5644195a383828a9e656f903b1b6387e207687e3b837bbdae6",
@@ -2711,7 +2710,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Cure Disease": {
   "sha256": "3e10a8029a63d6e0b34b73a65d1ecae050a069c6d85f400adb5bd13a01366540",
   "page": "51",
-  "gap": "needs primitive: casting longer than a fight turn",
+  "gap": "needs primitive: casting time that varies with the energy or subject (fixed multi-second casting is supported)",
   "detail": "10 minutes. One try"
  },
  "gurps3e_spell|GURPS Magic (3e)|Curse": {
@@ -2740,12 +2739,12 @@
  "gurps3e_spell|GURPS Magic (3e)|Darkness": {
   "sha256": "f200fa6010c2a2059b2cabd8c0da333f608a7c911af47270e2da32f294bbd832",
   "page": "59",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Daze": {
   "sha256": "ec49abb512105bc66f3c9a4658faa399b438e0a74cee6293a03a5779cac9f8ee",
   "page": "67",
-  "gap": "needs primitive: multi-second casting (2 seconds)",
+  "gap": "needs primitive: helplessness that ends when the subject is struck",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Death Vision": {
@@ -2774,23 +2773,23 @@
  "gurps3e_spell|GURPS Magic (3e)|Dehydrate": {
   "sha256": "6f7752b378ff71dbcc1216da652edd43e95f98cdb42787c9686d27ce447732bb",
   "page": "40",
-  "gap": "needs primitive: multi-second casting (2 seconds)",
+  "gap": "source: effect only in the description (no hand translation; the 2 seconds casting time is supported)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Delayed Message": {
   "sha256": "7a06ba481f817a23afe3d182267a25e7dd432bd203c66b573339472c651208c6",
   "page": "80",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Destroy Air": {
   "sha256": "637ae88ef6ba83485f22725272fae11dd77a377b9488a6e309111644c16d7319",
   "page": "36",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Destroy Water": {
   "sha256": "8d9b9e78d82b196fa04a0a2796a8497e2e833c216e24ae484112658116408be3",
   "page": "40",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Detect Magic": {
   "sha256": "04d9b37fb5ddd35387a11c8b551cd07575ceb540ff7f4032cc770d8f908951f8",
@@ -2801,8 +2800,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Dexterity": {
   "sha256": "f88627eef4016e5d71666b741320334f839b787a65c4120f160ee3aed9471145",
   "page": "27",
-  "gap": "needs primitive: GURPS attribute modifier",
-  "detail": "DX"
+  "gap": "needs primitive: GURPS attribute modifier (DX; no approved conversion to the d20 ability-score modifier)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Disintegrate": {
   "sha256": "185b389a063277a75ae99e7ed598f5741d0fb4b9198dcb3f4c0e78bb3fefb491",
@@ -2841,14 +2839,13 @@
  "gurps3e_spell|GURPS Magic (3e)|Drain Mana": {
   "sha256": "98951eddb4b4171960090da7e5ce154b387c40278c249961172d73e3644b3d1b",
   "page": "64",
-  "gap": "needs primitive: casting longer than a fight turn",
+  "gap": "source: effect only in the description (no hand translation; the 1 hour casting time is supported)",
   "detail": "1 hour"
  },
  "gurps3e_spell|GURPS Magic (3e)|Drunkenness": {
   "sha256": "8ff9b65e32953c2bd7c1eb00fcb0e43ed2a520aa4dc312b246bc7e6f385f894e",
   "page": "67",
-  "gap": "needs primitive: GURPS attribute modifier",
-  "detail": "IQ"
+  "gap": "needs primitive: GURPS attribute modifier (IQ; no approved conversion to the d20 ability-score modifier)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Dye": {
   "sha256": "19bd49cecd9d80e6751f3e392f3fb3a8c3f773e894b96d79b1f30e21d685fc58",
@@ -2883,12 +2880,12 @@
  "gurps3e_spell|GURPS Magic (3e)|Earthquake": {
   "sha256": "5bdfe2e42eae5ded84fc6e5307a4c358ae8510c432b990fe7827226839bc60e5",
   "page": "34",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Emotion Control": {
   "sha256": "da29f97b34bbbcace3e00e5e1c298e6b28015730f6a35ad99f97473f5d248aad",
   "page": "69",
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Enchant": {
@@ -2905,13 +2902,13 @@
  "gurps3e_spell|GURPS Magic (3e)|Entombment": {
   "sha256": "d8efcba15c0380e34d5388966d6768ed2d4b39d5b83d27efda63d2964a8badd3",
   "page": "33",
-  "gap": "needs primitive: multi-second casting (3 seconds)",
+  "gap": "source: effect only in the description (no hand translation; the 3 seconds casting time is supported)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Essential Flame": {
   "sha256": "ba0b504b2d1afb5fc1ce214c823a7690e4f4d4153246e6e5767778dfee23345f",
   "page": "39",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Essential Water": {
   "sha256": "a63fa5be419c747e5e41e94194db24959df1a431307fc4e3df5c9d3517d91a3b",
@@ -2928,7 +2925,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Exchange Bodies": {
   "sha256": "06ea19570e715d9076ea4ea20c67ffe05d90d60a93ac86f3993a3ccf02384818",
   "page": "31",
-  "gap": "needs primitive: casting longer than a fight turn",
+  "gap": "source: effect only in the description (no hand translation; the 1 hour casting time is supported)",
   "detail": "1 hour"
  },
  "gurps3e_spell|GURPS Magic (3e)|Exorcism": {
@@ -2951,7 +2948,7 @@
  "gurps3e_spell|GURPS Magic (3e)|False Memory": {
   "sha256": "cfebe1e6136b6d1139803df8c1eeb22875daee73cd5170bc359bdbb52b87b637",
   "page": "68",
-  "gap": "needs primitive: multi-second casting (5 seconds)",
+  "gap": "source: effect only in the description (no hand translation; the 5 seconds casting time is supported)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Far-Hearing": {
@@ -2962,13 +2959,12 @@
  "gurps3e_spell|GURPS Magic (3e)|Fatigue": {
   "sha256": "fad3f083c9e199c0c48d19bc31b343ac9af6df0759ff4e0dae513c05ba5523e9",
   "page": "28",
-  "gap": "needs primitive: GURPS attribute modifier",
-  "detail": "ST"
+  "gap": "needs primitive: GURPS attribute modifier (ST; no approved conversion to the d20 ability-score modifier)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Fear": {
   "sha256": "d81b2c9b65847917fd3b3b281cf5e03fe4c7968b6a37fe3ab10a54a9ee2f8fd4",
   "page": "66",
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Ferment": {
@@ -3007,7 +3003,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Fireproof": {
   "sha256": "f4e0b6543ee41451131f71672316144f0b448c00eed22f83d858a63f3e5f67db",
   "page": "38",
-  "gap": "needs primitive: casting longer than a fight turn",
+  "gap": "source: effect only in the description (no hand translation; the 5 minutes casting time is supported)",
   "detail": "5 minutes"
  },
  "gurps3e_spell|GURPS Magic (3e)|Fish Control": {
@@ -3053,7 +3049,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Flesh to Stone": {
   "sha256": "8ba428448478500fc881a574acc6cd4d0936a18733a829478dc3f5e550f18739",
   "page": "33",
-  "gap": "needs primitive: multi-second casting (2 seconds)",
+  "gap": "source: effect only in the description (no hand translation; the 2 seconds casting time is supported)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Flight": {
@@ -3065,23 +3061,22 @@
  "gurps3e_spell|GURPS Magic (3e)|Fog": {
   "sha256": "ad8f1f853414902fff5ae98ad0a655e262398543a18dc8618c8d3981ef5088ed",
   "page": "41",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Foolishness": {
   "sha256": "2c05d691298cf11c0843836d403143d79ba5e57154e9846e0126b2ac7992718f",
   "page": "67",
-  "gap": "needs primitive: GURPS attribute modifier",
-  "detail": "IQ"
+  "gap": "needs primitive: GURPS attribute modifier (IQ; no approved conversion to the d20 ability-score modifier)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Force Dome": {
   "sha256": "4ca095d867930167ad82af6ca26648deb8359196ec69ad30371a2a831766091f",
   "page": "79",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Forest Warning": {
   "sha256": "650f020ad87f8b3cfc9df9f8c79589301808aaf54ff0a5c57638f5bd65aabc79",
   "page": "77",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Forgetfulness": {
   "sha256": "5bf6be298cb7f7fa678df30cf5e8ee7938b94861ab610464fc307c00098c5ffa",
@@ -3103,18 +3098,18 @@
  "gurps3e_spell|GURPS Magic (3e)|Frost": {
   "sha256": "220273eaba756fd00bd8d3e671bd6863a1b074716b11d2bb3fa4998c22ba7d34",
   "page": "42",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Frostbite": {
   "sha256": "faea374478c01a5bb0b572cce75fd30c6ba38bd31f9de0f994f133f91e2a4de6",
   "page": "43",
-  "gap": "needs primitive: multi-second casting (3 seconds)",
+  "gap": "source: converted from the hand translation (codex_gurps3e), not this parser",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Geyser": {
   "sha256": "739b2c9e221431c3dcc7d971d8bf5d2aa8807c49c4e1c2411165ff2bb7aa36a7",
   "page": "43",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Gift of Letters": {
   "sha256": "49d4c94c0581a90a0a0141051900d3926afefc6074476d4ab33202cd4f08a2c7",
@@ -3137,7 +3132,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Glue": {
   "sha256": "5a9baa79be55af8327447e6d5f799fd095ffb7b10c66eb7b2163908650ac3cd2",
   "page": "70",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Golem": {
   "sha256": "04f1e82a6d9627fe11391f2a2cbd8f5bce261a0be04876a84550e0107739c291",
@@ -3147,7 +3142,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Great Geas": {
   "sha256": "38515170689971e8deae1da46c0d1d6a01cab101a0fd1c6624834dfcfe096657",
   "page": "69",
-  "gap": "needs primitive: casting longer than a fight turn",
+  "gap": "source: effect only in the description (no hand translation; the 1 minute casting time is supported)",
   "detail": "1 minute"
  },
  "gurps3e_spell|GURPS Magic (3e)|Great Haste": {
@@ -3175,7 +3170,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Hail": {
   "sha256": "6f7f5eb1018c3e5fe29964b230958415e90dbcbb4ad2277f94c353eeab3dac14",
   "page": "43",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Halt Aging": {
   "sha256": "348f96d8231fbbc4a492f3792289e26b049ac680aa891b705bf864641ee9ecef",
@@ -3204,13 +3199,13 @@
  "gurps3e_spell|GURPS Magic (3e)|Heal Plant": {
   "sha256": "0b659ce58f0068c775484584ad6584dc9a3215e6df97ac355212208f53a8e879",
   "page": "76",
-  "gap": "needs primitive: casting longer than a fight turn",
+  "gap": "source: effect only in the description (no hand translation; the 1 minute casting time is supported)",
   "detail": "1 minute"
  },
  "gurps3e_spell|GURPS Magic (3e)|Heat": {
   "sha256": "9fbfd31013eefc9bda0422350adc9ffb837a819b06abf1d4846394425593790e",
   "page": "38",
-  "gap": "needs primitive: casting longer than a fight turn",
+  "gap": "needs primitive: casting time that varies with the energy or subject (fixed multi-second casting is supported)",
   "detail": "1 minute. Each minute raises the target\u2019s temperature by"
  },
  "gurps3e_spell|GURPS Magic (3e)|Hex": {
@@ -3255,7 +3250,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Hush": {
   "sha256": "7820ab0456053a5819d239a433fe81399650707247a72991d5336f4d9e8d1815",
   "page": "80",
-  "gap": "needs primitive: multi-second casting (2 seconds)",
+  "gap": "source: effect only in the description (no hand translation; the 2 seconds casting time is supported)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Ice Dagger": {
@@ -3278,7 +3273,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Ice Slick": {
   "sha256": "46466b994cb1190b755b67a49185f83839ff27c9c834a754ce0f669d14b18357",
   "page": "42",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Ice Sphere": {
   "sha256": "76c26585254b42310ad5c75fa078b22ff430fff37d6fec8807cf26ae884cc418",
@@ -3340,7 +3335,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Independence": {
   "sha256": "526deb7c43383f179f379f23d8d55806ebf8f87b14188c5086a0a802368bd055",
   "page": "54",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Infravision": {
   "sha256": "c6b7da25fb28d5865379a00d0217a517a382527318a9583bb3f62179641286bf",
@@ -3392,7 +3387,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Itch": {
   "sha256": "c35efdb4335207b04ef2bf6ffa20e0887adadb609af4d527749fe53ac32060cb",
   "page": "26",
-  "gap": "needs primitive: GURPS attribute modifier (DX)",
+  "gap": "needs primitive: GURPS attribute modifier (DX; no approved conversion to the d20 ability-score modifier)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Keen Ears": {
@@ -3448,7 +3443,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Lesser Geas": {
   "sha256": "44ba3df5ec7bcf9e0d27b31e5671ec3e0ba13e7fc6889dbbc0dcb2bad10eb980",
   "page": "69",
-  "gap": "needs primitive: multi-second casting (30 seconds)",
+  "gap": "source: effect only in the description (no hand translation; the 30 seconds casting time is supported)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Lesser Wish": {
@@ -3459,7 +3454,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Levitation": {
   "sha256": "d80866cc8302793a1a4c73942f29441f289292135b0211b4d73374101199a851",
   "page": "71",
-  "gap": "needs primitive: multi-second casting (2 seconds)",
+  "gap": "source: effect only in the description (no hand translation; the 2 seconds casting time is supported)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Light": {
@@ -3532,13 +3527,13 @@
  "gurps3e_spell|GURPS Magic (3e)|Loyalty": {
   "sha256": "7d5182c70b22640935549871fb59f5378b091b345d4d0bc762c7aaac91bc2c09",
   "page": "69",
-  "gap": "needs primitive: multi-second casting (2 seconds)",
+  "gap": "source: effect only in the description (no hand translation; the 2 seconds casting time is supported)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Madness": {
   "sha256": "92538b933bac6341918d59ca9b587f298ca57f7077d2bb81433a3cf33fca056a",
   "page": "68",
-  "gap": "needs primitive: multi-second casting (2 seconds)",
+  "gap": "source: effect only in the description (no hand translation; the 2 seconds casting time is supported)",
   "detail": "Resisted by IQ-2"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mage Sense": {
@@ -3591,19 +3586,19 @@
  "gurps3e_spell|GURPS Magic (3e)|Mass Daze": {
   "sha256": "b9db86f507bcfebb957fa8f39185bbdf09d23d905d244eaa6d4bfa01262b5e45",
   "page": "67",
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mass Sleep": {
   "sha256": "52b38fe114638ccfbfe81900971416072f07d46f7412e599df427d72b5396944",
   "page": "68",
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mass Suggestion": {
   "sha256": "df63296dc3b0149c3f5f2c96e439a028db680a35aae8a9942af4cda55c6eb04e",
   "page": "69",
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Measurement": {
@@ -3615,7 +3610,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Melt Ice": {
   "sha256": "24f5e8e150af0143757e08ef23f4f90d9d8e5a3851e4fba1060a9947f303ffdc",
   "page": "42",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mental Stun": {
   "sha256": "59f9dd1b4d3577f310ad1ce22e4fde8acc25bb9129a940635fc98442573d967c",
@@ -3626,13 +3621,12 @@
  "gurps3e_spell|GURPS Magic (3e)|Might": {
   "sha256": "1d1604f11467ac3d8a09b2cf0b9eeb1806252d69e249394cfb14dbb1267f0e6e",
   "page": "27",
-  "gap": "needs primitive: GURPS attribute modifier",
-  "detail": "ST"
+  "gap": "needs primitive: GURPS attribute modifier (ST; no approved conversion to the d20 ability-score modifier)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mind-Reading": {
   "sha256": "db15e2d61dc8f3b87e605b5b3cc06b7d21cec869aefa8ef35962f2e91e22cb0d",
   "page": "29",
-  "gap": "needs primitive: multi-second casting (10 seconds)",
+  "gap": "source: effect only in the description (no hand translation; the 10 seconds casting time is supported)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mind-Sending": {
@@ -3644,7 +3638,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Mindlessness": {
   "sha256": "079f4515161072a954393f0520b8447a8a19ccc59a2616aaee17b59817c2a43a",
   "page": "68",
-  "gap": "needs primitive: multi-second casting (5 seconds)",
+  "gap": "source: effect only in the description (no hand translation; the 5 seconds casting time is supported)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Minor Healing": {
@@ -3674,7 +3668,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Mystic Mist": {
   "sha256": "3c0e462b28ae6e717d494dd69caee83ed2682e94d0c4166a6d0a6f68328db1f8",
   "page": "78",
-  "gap": "needs primitive: casting longer than a fight turn",
+  "gap": "source: effect only in the description (no hand translation; the 5 minutes casting time is supported)",
   "detail": "5 minutes"
  },
  "gurps3e_spell|GURPS Magic (3e)|Name": {
@@ -3697,12 +3691,12 @@
  "gurps3e_spell|GURPS Magic (3e)|Nightingale": {
   "sha256": "32602e0f24a6d247837b1fe933809e24827865851ab2dbbad666263b5f0258ae",
   "page": "78",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Nightmare": {
   "sha256": "15e414c183606357cda0b027ced6946c1c07e9062a9a3c142270f7ebd51daeaa",
   "page": "68",
-  "gap": "needs primitive: casting longer than a fight turn",
+  "gap": "source: effect only in the description (no hand translation; the 1 minute casting time is supported)",
   "detail": "1 minute"
  },
  "gurps3e_spell|GURPS Magic (3e)|No-Smell": {
@@ -3714,23 +3708,23 @@
  "gurps3e_spell|GURPS Magic (3e)|Noise": {
   "sha256": "638952fe67e73408d5b7df8917c8a2e3f66fb28291340d15d97b0e4a0c194f97",
   "page": "80",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Odor": {
   "sha256": "8f33c2dcfe4de105898706217cc9ac2140131d09de0813af590e88d4d75a72ff",
   "page": "36",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Pain": {
   "sha256": "fb3b7228560230f397b28ac16729d30516e9a4bbc1efe6d8a1c65b4dd798a2a3",
   "page": "27",
-  "gap": "needs primitive: multi-second casting (2 seconds)",
+  "gap": "source: effect only in the description (no hand translation; the 2 seconds casting time is supported)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Panic": {
   "sha256": "05719f122d70402291810bedca24c316044b049a577792d78d8434f5c85ba168",
   "page": "66",
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Paralyze Limb": {
@@ -3763,7 +3757,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Perfect Illusion": {
   "sha256": "9f739f22fbf827d38fd14085f8de63b1fc6a699ee158f0b90651a488cfeac048",
   "page": "52",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Pestilence": {
   "sha256": "eaab42d9667e4c1c2e675694064b85be29e3a6ccac12f0c7bd1549f7dc8a7465",
@@ -3774,7 +3768,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Phantom Flame": {
   "sha256": "ce3507348a586d36f4414216ce57ddf0c92541d8aae8412a6a07c4e4150fc042",
   "page": "39",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Planar Summons": {
   "sha256": "7001fe42741bf4bcc1ab2bd67e5bc2f1deb20b90ea78a12f4dddc34c0687dbc9",
@@ -3789,7 +3783,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Plant Growth": {
   "sha256": "ee3343f83ac89fa0ebb964e9a349f05db6a57500f7cc449b07a3b628a589cc8f",
   "page": "76",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Plant Sense": {
   "sha256": "507c36ad81dcc0e378c5808c1a31705a8b1986117f882cfd2b4831fb016c6a63",
@@ -3812,7 +3806,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Possession": {
   "sha256": "2f252e5ebcee8fb15ea2c2b4ffc1f1bb3119e2a1e60de4ad41836159e107bc3d",
   "page": "31",
-  "gap": "needs primitive: casting longer than a fight turn",
+  "gap": "source: effect only in the description (no hand translation; the 1 minute casting time is supported)",
   "detail": "1 minute"
  },
  "gurps3e_spell|GURPS Magic (3e)|Power": {
@@ -3839,7 +3833,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Purify Air": {
   "sha256": "829072b793600196b478f782b363855b53701d4f16ef9147dbb6193cb357fd8b",
   "page": "35",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Purify Food": {
   "sha256": "5bb8e8175e19b84f4a03cc9195fc322c4e9f5814e16dc36d277017949b6378e8",
@@ -3855,7 +3849,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Quick March": {
   "sha256": "a511d3b063ea4ea6845a4e4d1bf04d830ef08d146da24902e1356cb3b19f7c53",
   "page": "70",
-  "gap": "needs primitive: casting longer than a fight turn",
+  "gap": "source: effect only in the description (no hand translation; the 1 minute casting time is supported)",
   "detail": "1 minute"
  },
  "gurps3e_spell|GURPS Magic (3e)|Quick-Draw": {
@@ -3866,7 +3860,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Rain": {
   "sha256": "5fa72307126e95b9b8ca1895c88cd8f5670f1b17ef9c912fd8dba9c44a06b778",
   "page": "36",
-  "gap": "needs primitive: casting longer than a fight turn",
+  "gap": "source: effect only in the description (no hand translation; the 1 minute casting time is supported)",
   "detail": "1 minute"
  },
  "gurps3e_spell|GURPS Magic (3e)|Rear Vision": {
@@ -3888,7 +3882,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Regeneration": {
   "sha256": "a48d188948d7bb624eb8028853951c994bb9ef4c90813ed1fa8ddbc3c81acbdf",
   "page": "52",
-  "gap": "needs primitive: casting longer than a fight turn",
+  "gap": "needs primitive: casting time that varies with the energy or subject (fixed multi-second casting is supported)",
   "detail": "a minute to cast the spell; a month before the process of"
  },
  "gurps3e_spell|GURPS Magic (3e)|Rejoin": {
@@ -3900,7 +3894,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Remove Curse": {
   "sha256": "d1a1dfe6271030f0c70b6d8e25e73a97ca64db7c5c08f695419d9e3a32a0103b",
   "page": "64",
-  "gap": "needs primitive: casting longer than a fight turn",
+  "gap": "source: effect only in the description (no hand translation; the 1 hour casting time is supported)",
   "detail": "1 hour"
  },
  "gurps3e_spell|GURPS Magic (3e)|Remove Enchantment": {
@@ -3953,7 +3947,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Restoration": {
   "sha256": "2502115c98ce9a41f20041e14165996896a155c4bbb0758e5b0f93484e97d4e2",
   "page": "52",
-  "gap": "needs primitive: casting longer than a fight turn",
+  "gap": "needs primitive: casting time that varies with the energy or subject (fixed multi-second casting is supported)",
   "detail": "a minute to cast the spell: a month before the process of"
  },
  "gurps3e_spell|GURPS Magic (3e)|Restore": {
@@ -3965,7 +3959,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Resurrection": {
   "sha256": "5de1321f47c8bee8c2f8a12d0628de18356666228047c9c889076cb3d656cf79",
   "page": "52",
-  "gap": "needs primitive: casting longer than a fight turn",
+  "gap": "source: effect only in the description (no hand translation; the 2 hours casting time is supported)",
   "detail": "2 hours"
  },
  "gurps3e_spell|GURPS Magic (3e)|Reverse Missiles": {
@@ -4104,7 +4098,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Shape Darkness": {
   "sha256": "62fcbad2f15f1671ecb6e35d4435eb923305f9d5ba62441415b7e728ab827bd4",
   "page": "59",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Shape Earth": {
   "sha256": "69deb2e119335bf7d41a17e8b2ad9bf19876036ad3f513b7a6c45d9e0fbf7184",
@@ -4115,7 +4109,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Shape Fire": {
   "sha256": "b81bad5b5dc3103a73b6f2b3b32759d27bde5c32f0790250a731f9ec853efd23",
   "page": "38",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Shape Plant": {
   "sha256": "ce14978467c926a3c6fb859315ea92c9bfa1049e08946219a0bc542355e8b677",
@@ -4177,18 +4171,18 @@
  "gurps3e_spell|GURPS Magic (3e)|Sickness": {
   "sha256": "a086f53231a956737094b1abd42bc3065e39629708749937776094d7e73917ce",
   "page": "67",
-  "gap": "needs primitive: multi-second casting (4 seconds)",
+  "gap": "source: converted from the hand translation (codex_gurps3e), not this parser",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Silence": {
   "sha256": "f9524aaeeb07595679329a53abeaa330c90c79fe8603f4281a5949ee15bb7e64",
   "page": "79",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Simple Illusion": {
   "sha256": "468bb40f5c50bb903a353d8699b6aeb306f9e19c5ad23af1566206307fe22b99",
   "page": "52",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Skull-Spirit": {
   "sha256": "da5e824e692b36b476a131463d9237316503881db11c04798edb4c5f935d5a8f",
@@ -4199,7 +4193,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Sleep": {
   "sha256": "9c6a6b8ee3feb617a6cab53ccb648bc5889b9dc81f9db858d833dc9d985aca9a",
   "page": "67",
-  "gap": "needs primitive: multi-second casting (3 seconds)",
+  "gap": "needs primitive: helplessness that ends when the subject is struck",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Slow Fall": {
@@ -4211,7 +4205,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Snow": {
   "sha256": "4cb9347875caa379bc1ccd62ba53803bcd49ca770fc956eb845d0c27615bb098",
   "page": "43",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Snow Shoes": {
   "sha256": "ffe44cb741a8a88f57e6d9ed143e50a5f74255187ad573902d04677fc432bda9",
@@ -4222,13 +4216,13 @@
  "gurps3e_spell|GURPS Magic (3e)|Soul Jar": {
   "sha256": "28457b37d045066294e8b11ca4ce2a57520861747030231fe233447de9e2d203",
   "page": "74",
-  "gap": "needs primitive: casting longer than a fight turn",
+  "gap": "source: effect only in the description (no hand translation; the 1 minute casting time is supported)",
   "detail": "1 minute"
  },
  "gurps3e_spell|GURPS Magic (3e)|Soul Rider": {
   "sha256": "5bb8f1fd11f4cfab2aeb43bd4f43a2330ef0b05074f988c7d5082479ac41a0b1",
   "page": "30",
-  "gap": "needs primitive: multi-second casting (3 seconds)",
+  "gap": "source: effect only in the description (no hand translation; the 3 seconds casting time is supported)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Sound": {
@@ -4274,30 +4268,30 @@
  "gurps3e_spell|GURPS Magic (3e)|Steal Health": {
   "sha256": "61b3a6b15faf7be388289590d25fbd308a8a576a182df123a2443a6a26c53999",
   "page": "75",
-  "gap": "needs primitive: casting longer than a fight turn",
+  "gap": "needs primitive: casting time that varies with the energy or subject (fixed multi-second casting is supported)",
   "detail": "1 minute for every 3 HT drained from the subject"
  },
  "gurps3e_spell|GURPS Magic (3e)|Steal Strength": {
   "sha256": "a864708f38275ac8741ff15903a574798d2b157bf7bb5dfa42c6eef921499de4",
   "page": "74",
-  "gap": "needs primitive: casting longer than a fight turn",
+  "gap": "needs primitive: casting time that varies with the energy or subject (fixed multi-second casting is supported)",
   "detail": "1 minute for every 3 ST drained from the subject"
  },
  "gurps3e_spell|GURPS Magic (3e)|Steal Youth": {
   "sha256": "0b73596a71540497e5cdd069e8650d1950f68fec0d5b24f1e8c5f150e4d7a38f",
   "page": "75",
-  "gap": "needs primitive: casting longer than a fight turn",
+  "gap": "source: effect only in the description (no hand translation; the 1 hour casting time is supported)",
   "detail": "1 hour"
  },
  "gurps3e_spell|GURPS Magic (3e)|Stench": {
   "sha256": "6b2f6a2ee6185badfdd371ffdb3f11ae39450b264b6732e563c22b3d8589f0ff",
   "page": "36",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Sterilize": {
   "sha256": "3b262c15294994b8f2325a671e29528f5e20c38c839a3c139ac16ecd5adedf33",
   "page": "51",
-  "gap": "needs primitive: casting longer than a fight turn",
+  "gap": "needs primitive: casting time that varies with the energy or subject (fixed multi-second casting is supported)",
   "detail": "2 seconds for an object; 5 minutes for a living being"
  },
  "gurps3e_spell|GURPS Magic (3e)|Stiffen": {
@@ -4362,7 +4356,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Suggestion": {
   "sha256": "338400b8c70fad20e9a99fa6a62c7e5e31ccd297307afd07f84a7a5b1237359f",
   "page": "69",
-  "gap": "needs primitive: multi-second casting (10 seconds)",
+  "gap": "source: effect only in the description (no hand translation; the 10 seconds casting time is supported)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Summon (Earth) Elemental": {
@@ -4388,7 +4382,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Suspended Animation": {
   "sha256": "b5ecb3f21562e79ccdccbd16debbec91657252dc9b4f862dc4c85370e0cdfa08",
   "page": "51",
-  "gap": "needs primitive: multi-second casting (30 seconds)",
+  "gap": "source: effect only in the description (no hand translation; the 30 seconds casting time is supported)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Swim": {
@@ -4400,7 +4394,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Tangle Growth": {
   "sha256": "cb4cc279260901da4f704721998e5cada700cd7661a14e2e0759995333fb5a2a",
   "page": "77",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Tanglefoot": {
   "sha256": "f3408b974717577f3ee670fd152a410c37a9367b87fa5e62946b3607240e9f07",
@@ -4423,7 +4417,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Teleport Shield": {
   "sha256": "58ee2642d75a157575e1b2097f6fd3211338f1aa29931495460587d37a276c7f",
   "page": "79",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Tell Time": {
   "sha256": "38c29056f6ef249dff62cee3951848c496ebfe6f16c4d03d0099281e70ab9d2d",
@@ -4433,7 +4427,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Terror": {
   "sha256": "0942be730f90f07e20df222e5c07290662226e6067112073daf2117cfeeee05e",
   "page": "66",
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Test Food": {
@@ -4456,7 +4450,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Trace": {
   "sha256": "710bf0ac01a5e77cd4b75b4212c7cfa69469b4282e3b301dce2a5ac4b0f69228",
   "page": "55",
-  "gap": "needs primitive: casting longer than a fight turn",
+  "gap": "source: effect only in the description (no hand translation; the 1 minute casting time is supported)",
   "detail": "1 minute"
  },
  "gurps3e_spell|GURPS Magic (3e)|Truthsayer": {
@@ -4467,7 +4461,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Turn Zombie": {
   "sha256": "ee404e0935cda04b07633be30ee67fb2abaa3112c67ad4ff318eff65c8f69977",
   "page": "74",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Umbrella": {
   "sha256": "2f5ff7880cca6a67ea1daad0c29ade54046624ddd35a154bfed26aa0ee7dc42a",
@@ -4484,13 +4478,12 @@
  "gurps3e_spell|GURPS Magic (3e)|Utter Dome": {
   "sha256": "b46de85e6c839b294e9dfac067039a8b931bc1929eb5342900ad8ace30a3c357",
   "page": "79",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Vigor": {
   "sha256": "a14bbf7693e5ef3155fbd9ad2af9f3ed1aff83033bf269880a02c8b0eac4a636",
   "page": "27",
-  "gap": "needs primitive: GURPS attribute modifier",
-  "detail": "HT"
+  "gap": "needs primitive: GURPS attribute modifier (HT; no approved conversion to the d20 ability-score modifier)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Voices": {
   "sha256": "7c68802be51fb7c53f4c963c8f1b9e5bd07de136d0efcdceaee989b09b9b64ff",
@@ -4501,7 +4494,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Volcano": {
   "sha256": "124306350d60ec45893f15fe6d3250ef8dc56509c3673d5a6b74d2a825eff34c",
   "page": "34",
-  "gap": "needs primitive: casting longer than a fight turn",
+  "gap": "needs primitive: casting time that varies with the energy or subject (fixed multi-second casting is supported)",
   "detail": "One hour until the first effects are visible. Continued"
  },
  "gurps3e_spell|GURPS Magic (3e)|Walk Through Earth": {
@@ -4525,7 +4518,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Wall of Silence": {
   "sha256": "165780f7fbd8ca5a7b5f2a4238d10ac74c3fda3860f1ec69b57d406ffd22e1b9",
   "page": "80",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Wallwalker": {
   "sha256": "28dc6e69b9f8de17cbd3d369fdb845a55bfe4d96bbbdfedfb3528bebc9128ca9",
@@ -4541,7 +4534,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Watchdog": {
   "sha256": "56da72c5c27da2885f5b3433322bbb641f0b8c29ad4cba085de113cdc9592e10",
   "page": "78",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Water Jet": {
   "sha256": "0c1ef15edfa89fc60bbb746a1b9231d1eabade50d68649f44bfbaf9b4a853986",
@@ -4568,17 +4561,17 @@
  "gurps3e_spell|GURPS Magic (3e)|Weather Dome": {
   "sha256": "0d1c0a90ba1793dd93ddf2268b0640340a261028979427269684e0d522ca86e8",
   "page": "79",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Whirlwind": {
   "sha256": "ff331da37b1bb3f0f0e5dc945e00978b4fcb1b224130a207552d66a817afe308",
   "page": "36",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Windstorm": {
   "sha256": "bb0d383bd5871b274021fdf02972194baeab755ef0c51270e790621c34dc917a",
   "page": "36",
-  "gap": "needs primitive: area spell effect"
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Winged Knife": {
   "sha256": "21192e67a821c972bfc7a2e26978a7217afd45b1a19d4d5797c8c968b0dd1fef",
@@ -4589,8 +4582,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Wisdom": {
   "sha256": "ade81cee59735a1411f095b09c067664b3d74fd0841ac0be7aea516d6ac591b7",
   "page": "69",
-  "gap": "needs primitive: GURPS attribute modifier",
-  "detail": "IQ"
+  "gap": "needs primitive: GURPS attribute modifier (IQ; no approved conversion to the d20 ability-score modifier)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Wish": {
   "sha256": "e3bcec15b0bc005d832ce7bd7002e51923c673638ceda2c23e492c120a154cd5",
@@ -4606,7 +4598,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Wither Plant": {
   "sha256": "5f2d51aa180c246ab408c54975f7a683f0949051e25cab8b7d1a6b8ed5152d0a",
   "page": "77",
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Wizard Ear": {
@@ -4630,7 +4622,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Zombie": {
   "sha256": "bcad308405317a58eeaf91e31e91b9293c333f967126584e732dce20a84e3581",
   "page": "74",
-  "gap": "needs primitive: casting longer than a fight turn",
+  "gap": "source: effect only in the description (no hand translation; the 1 minute casting time is supported)",
   "detail": "1 minute"
  },
  "gurps_creature|GURPS Creatures of the Night 3|Chronochaotic Spider": {

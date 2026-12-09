@@ -116,14 +116,19 @@ def spell_gap(row):
     if k == "Enchantment":
         return "no fight-turn effect: item enchantment"
     if k == "Area":
-        return "needs primitive: persistent area of effect"
+        return ("source: area spell effect only in the description (no hand translation; "
+                "persistent areas are supported)")
     if k == "Blocking":
         return "needs primitive: spell roll as an active defense"
     t = cast_time(row.get("full"))
     if t.casefold() not in ONE_SECOND:
         # only a bare duration is kept; anything longer is the source's prose
         m = DURATION.fullmatch(t.strip())
-        return f"needs primitive: multi-second casting ({m[0] if m else 'variable'})"
+        if not m:
+            return ("needs primitive: casting time that varies with the energy or subject "
+                    "(fixed multi-second casting is supported)")
+        return (f"source: effect only in the description (no hand translation; the {m[0]} "
+                "casting time is supported)")
     return SPELL_REASON.get(name, "no fight-turn effect (utility spell)")
 
 

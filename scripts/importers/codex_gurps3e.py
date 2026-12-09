@@ -127,6 +127,7 @@ def rule_entry(row):
             entry["spell"] = copy.deepcopy(spec)
             entry["params"] = dict(buff=["skill"], level_buff=["skill", "level"],
                                    heal=["skill", "energy"],
+                                   area=["skill", "rings", "level"],
                                    resisted=["skill", "energy"] if "energy" in spec
                                    else ["skill"]).get(spec["kind"],
                                                                  ["skill", "energy", "attack"])
@@ -463,16 +464,50 @@ def validate_rule(rule):
         raise ValueError("invalid window")
     if "fatigue" in rule and (type(rule["fatigue"]) is not int or rule["fatigue"] < 0):
         raise ValueError("invalid fatigue")
+    if "seconds" in rule:
+        abilities.validate_seconds(rule)
     for e in rule["effects"]:
         abilities.validate_effect(e, set(rule.get("cost", {})))
 
 
-def spell_rule(name, spec, *, skill, energy=None, level=None, attack=0):
+def _timed(rule, spec):
+    """A multi-second casting time on the rule (abilities.validate_seconds)."""
+    if spec.get("seconds"):
+        rule["seconds"] = spec["seconds"]
+    validate_rule(rule)
+    return rule
+
+
+def area_rule(name, spec, *, skill, rings, level):
+    """(rule, energy, omitted) for an area spell: a persistent area on the
+    subject's hex dealing the stated damage to each creature in it at the
+    start of its own turns, for the spell's duration in seconds."""
+    if type(rings) is not int or not 1 <= rings <= 20:
+        raise ValueError("rings must be 1 to 20")
+    lo, hi = spec["intensity"]
+    level = lo if level is None else level
+    if type(level) is not int or not lo <= level <= hi:
+        raise ValueError(f"level must be {lo} to {hi}")
+    energy = max(spec["base"] * level * rings, spec["min_cost"])
+    dice, adds = spec["damage"]
+    packet = dict(op="energy", target="other", kind="physical",
+                  value=f"{dice * level}d6{adds * level:+d}" if adds else f"{dice * level}d6")
+    area = dict(op="area", target="other", center="other", radius=max(1, 3 * (rings - 1)),
+                rounds=spec["rounds"], pulse="occupant", effects=[packet])
+    rule = dict(time="main", manual=True, fatigue=energy,
+                effects=[dict(op="native_check", skill=skill, effects=[area])])
+    return _timed(rule, spec), energy, list(spec.get("omitted", [])) + [
+        "skill -1 per hex of distance to the area (fold into skill)"]
+
+
+def spell_rule(name, spec, *, skill, energy=None, level=None, attack=0, rings=None):
     """(rule, energy spent, omitted) for one translated spell spec."""
     if type(skill) is not int:
         raise ValueError("spell skill required")
     omitted = list(spec.get("omitted", []))
     kind = spec["kind"]
+    if kind == "area":
+        return area_rule(name, spec, skill=skill, rings=rings, level=level)
     if kind == "resisted":
         # The quick contest is the spell roll: skill against the subject's
         # resisting attribute (translate.py, Resisted Spells).
@@ -486,11 +521,14 @@ def spell_rule(name, spec, *, skill, energy=None, level=None, attack=0):
             energy = spec["cost"]
         effects = [dict(op="mod", target="other", stat=stat, value=value * scale, until="encounter",
                         group=f"g3.{slug(name)}.{stat}") for stat, value in spec["effects"]]
+        if "damage" in spec:
+            dice, adds, dkind = spec["damage"]
+            value = f"{dice * scale}d6" + (f"{adds * scale:+d}" if adds else "")
+            effects.append(dict(op="energy", target="other", kind=dkind, value=value))
         rule = dict(time="main", manual=True, fatigue=energy,
                     effects=[dict(op="quick_contest", target="other", skill=skill,
                                   resist=spec["resist"], effects=effects)])
-        validate_rule(rule)
-        return rule, energy, omitted
+        return _timed(rule, spec), energy, omitted
     if kind == "buff":
         energy = spec["cost"]
         effects = [dict(op="mod", stat=stat, value=value, until="encounter",
@@ -515,24 +553,24 @@ def spell_rule(name, spec, *, skill, energy=None, level=None, attack=0):
             if spec.get("dtype"):
                 effect["damage_kind"] = spec["dtype"]
             if kind == "jet":
-                effect.update(ranged=True, max_range=3 * dice * energy)
+                effect.update(ranged=True,
+                              max_range=3 * spec.get("hexes_per", dice) * energy)
             elif kind == "missile":
                 effect.update(ranged=True, max_range=3 * spec["max_yards"])
             effects = [effect]
     rule = dict(time="main", manual=True, fatigue=energy,
                 effects=[dict(op="native_check", skill=skill, effects=effects)])
-    validate_rule(rule)
-    return rule, energy, omitted
+    return _timed(rule, spec), energy, omitted
 
 
-def compile_spell(name, *, skill, energy=None, level=None, attack=0, book=None):
+def compile_spell(name, *, skill, energy=None, level=None, attack=0, rings=None, book=None):
     """({label: rule}, receipt) for a translated GURPS 3e spell: a 3d6 check
     against ``skill`` paying ``energy`` (or ``level`` for Shield) as fatigue."""
     k, entry = _rule_entry("gurps3e_spell", name, book)
     if "gap" in entry:
         raise Unsupported(entry["gap"])
     rule, energy, omitted = spell_rule(name, entry["spell"], skill=skill, energy=energy,
-                                       level=level, attack=attack)
+                                       level=level, attack=attack, rings=rings)
     _, book_name, row_name = k.split("|", 2)
     receipt = dict(source=f"{book_name} (Codex export sha256 {entry['sha256']})",
                    sha256=entry["sha256"], name=row_name, energy=energy, omitted=omitted)
@@ -629,7 +667,7 @@ def convert_row(family, book, name):
         if kind == "spell":
             rules, receipt = compile_spell(name, book=book, skill=SAMPLE["skill"],
                                            energy=_sample_energy(name, book), level=1,
-                                           attack=SAMPLE["attack"])
+                                           attack=SAMPLE["attack"], rings=1)
         else:
             rules, receipt = compile_item(name, book=book, st=SAMPLE["st"],
                                           attack=SAMPLE["attack"])

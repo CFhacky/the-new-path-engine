@@ -34,7 +34,9 @@ d100 and d20 is applied, because none is ratified):
 * mutations (wfrp_mutation) whose every sentence is a melee natural attack
   with a stated damage (SB+N, or a Damage N hit: 1d10+N) or the Natural
   Weapons talent (a hand weapon, SB: vendor/wfrp2e-foundry/packs/
-  talents.db:108 and weapons.db:18), Armour Points on all locations, a
+  talents.db:108 and weapons.db:18), a natural ranged attack with a stated
+  range and damage (a full action takes the whole turn; a rolled wait between
+  uses is the engine's recharge lock), Armour Points on all locations, a
   rolled or fixed change to a main-profile characteristic (WS, BS, S, T, Ag,
   Int, WP, Fel), a repeat-gain rule for these, or plain description, and that
   carry no Fear points, become a card fragment: the attack is a profile as
@@ -155,11 +157,33 @@ SB_RANGE = re.compile(r"^SB\s*x\s*(\d+)$", re.I)
 # 40K qualities whose rule concerns only something the engine never models in
 # a profile (aiming bonus, jamming on a natural 100, Ogryn wielders).
 NO_ENGINE_EFFECT = {"reliable", "accurate", "inaccurate", "innacurate", "ogryn proof"}
+# Qualities the profile carries (abilities.py "primitive"; Armour Piercing is
+# Penetration 1, "ignore 1 Armour Point", Old World Armoury p.37).
+APPLIED = {"primitive": ("primitive", True), "armour piercing": ("pen", 1),
+           "tearing": ("drop_lowest", 1), "impact": ("drop_lowest", 1)}
+FORTY_K_ONLY = {"primitive", "tearing"}
+# Lines whose Primitive quality is the Dark Heresy (1st edition) rule: the
+# target's Armour Points doubled unless its armour is Primitive too (Rogue
+# Trader and Deathwatch core word it the same way), and whose Primitive
+# armour gives half its AP (rounding up) against other weapons. Only War and
+# Black Crusade instead print "Primitive (X)", a cap on each damage die, and
+# give Primitive armour no halving rule.
+PRIMITIVE_AP_LINES = ("dark heresy", "rogue trader", "deathwatch")
+PRIMITIVE_CAP = re.compile(r"\bprimitive\s*[(\[]\s*\d", re.I)
+# A weapon's description paragraph that states a rule of its own (a test, a
+# penalty or bonus imposed, a quality granted, an effect ignored).
+WEAPON_SIDE_RULE = re.compile(
+    r"\bmust make\b|\bignor(?:es|ing)\b|\bstunned\b|\bFatigue\b|\bhalved\b"
+    r"|\bha(?:s|ve) the \w+ Quality\b|\bimposes? a [–-]\s?\d+ penalty\b"
+    r"|\bgrants? a \+\s?\d+ to\b", re.I)
+
+
+def primitive_ap_line(row):
+    """True when the row's book uses the Armour-Points form of Primitive."""
+    return fold(row.get("book")).startswith(PRIMITIVE_AP_LINES)
 FORTY_K_QUALITY = {
-    "primitive": "needs primitive: target armour doubled against Primitive weapons",
-    "tearing": "needs primitive: keep-highest damage dice (Tearing)",
-    "razor sharp": "needs primitive: armour penetration (Pen)",
-    "melta": "needs primitive: armour penetration (Pen)",
+    "razor sharp": "needs primitive: degrees-of-success riders (Razor Sharp doubles Pen)",
+    "melta": "needs primitive: Penetration doubled at Short Range (Melta)",
     "balanced": "needs primitive: d100 Parry test modifier",
     "unbalanced": "needs primitive: d100 Parry test modifier",
     "defensive": "needs primitive: d100 Parry test modifier",
@@ -193,15 +217,14 @@ FORTY_K_QUALITY = {
     "holy": "needs primitive: bonus damage against daemons (Holy)",
     "howling": "needs primitive: fear on hit (Howling)",
     "unstable": "needs primitive: variable damage multiplier (Unstable)",
-    "piercing": "needs primitive: armour penetration (Pen)",
+    "piercing": "needs primitive: 40K critical damage (Piercing daemon weapon)",
     "special": "source: weapon rule given only in its text (Special)",
     "smoke": "needs primitive: smoke cloud (Smoke)",
     "haywire": "needs primitive: machine disruption field (Haywire)",
     "living weapon": "needs primitive: living weapon (Living Weapon)",
+    "sanctified": "needs primitive: bonus damage against daemons (Sanctified)",
 }
 WFRP_QUALITY = {
-    "impact": "needs primitive: keep-highest damage dice (Impact)",
-    "armour piercing": "needs primitive: ignore 1 Armour Point (Armour Piercing)",
     "fast": "needs primitive: d100 Parry and Dodge modifier (Fast)",
     "slow": "needs primitive: d100 Parry and Dodge modifier (Slow)",
     "defensive": "needs primitive: d100 Parry test modifier (Defensive)",
@@ -229,7 +252,7 @@ def _quality_names(cell, separator):
 def _split_joined(names, table):
     """Qualities an OCR row ran together with spaces ("flexible shocking")
     are split when every word or word pair is a known quality."""
-    known = set(table) | NO_ENGINE_EFFECT
+    known = set(table) | NO_ENGINE_EFFECT | set(APPLIED)
     out = []
     for q in names:
         if q in known:
@@ -258,6 +281,9 @@ def _check_qualities(names, table):
         if q in NO_ENGINE_EFFECT and table is FORTY_K_QUALITY:
             kept.append(q)
             continue
+        if q in APPLIED and (q in FORTY_K_ONLY) == (table is FORTY_K_QUALITY):
+            kept.append(q)
+            continue
         if q in table:
             raise Unsupported(table[q], q)
         raise Unsupported("source: weapon quality cell not a known quality", q)
@@ -267,21 +293,44 @@ def _check_qualities(names, table):
 def _entry_block(row):
     """The entry's own table row in the recovered text: the blank-line
     separated chunk that starts with its name, plus every "Class:" line."""
-    chunks = [c for c in re.split(r"\n\s*\n", row["full"]) if c.strip()]
-    name = fold(row["name"])
-    block = [c for c in chunks[1:] if fold(c.split("\n", 1)[0]) == name][:1]
+    block = _entry_chunk(row)
     block += re.findall(r"(?m)^\s*Class:.*$", row["full"])
     return "\n".join(block)
 
 
+def _chunks(row):
+    return [c for c in re.split(r"\n\s*\n", row["full"]) if c.strip()]
+
+
+def _entry_chunk(row):
+    """The entry's own table row: the first chunk after the header whose text
+    starts with its name (a long name can wrap over several lines)."""
+    name = fold(row["name"])
+    return [c for c in _chunks(row)[1:] if fold(c) == name or fold(c).startswith(name + " ")][:1]
+
+
+def weapon_side_rule(row):
+    """A rule the weapon's description paragraphs state beyond its table row
+    (a test, an imposed penalty or bonus, a quality granted, an effect
+    ignored), or None."""
+    entry = _entry_chunk(row)
+    prose = " ".join(" ".join(c.split()) for c in _chunks(row)[1:] if c not in entry)
+    return WEAPON_SIDE_RULE.search(prose)
+
+
 def text_qualities(row):
-    """40K qualities named in the entry's table row or class line."""
+    """40K qualities named in the entry's table row or class line. A
+    "Class: Melee (Primitive)" line names the weapon group a Weapon Training
+    talent covers, not the Primitive quality, so Primitive counts only from
+    the table row."""
     block = fold(_entry_block(row))
+    row_text = fold("\n".join(_entry_chunk(row)))
     found = []
-    for q in sorted(set(FORTY_K_QUALITY) | NO_ENGINE_EFFECT):
+    for q in sorted(set(FORTY_K_QUALITY) | NO_ENGINE_EFFECT | FORTY_K_ONLY):
         if q == "special":
             continue
-        if re.search(r"(?<![a-z])" + re.escape(q) + r"(?![a-z])", block):
+        where = row_text if q == "primitive" else block
+        if re.search(r"(?<![a-z])" + re.escape(q) + r"(?![a-z])", where):
             found.append(q)
     return found
 
@@ -301,8 +350,6 @@ def forty_k_weapon(row):
     klass = fold(f.get("weapon_class"))
     if klass in ("vehicle", "mounted"):
         raise Unsupported("needs primitive: vehicle-mounted weapon", klass)
-    if klass == "heavy":
-        raise Unsupported("needs primitive: braced Heavy weapon", klass)
     if "melee" in klass and "thrown" in klass:
         raise Unsupported("needs converter: weapon with both melee and thrown profiles", klass)
     damage = clean(f.get("damage")).replace("†", "")
@@ -314,8 +361,6 @@ def forty_k_weapon(row):
     pen = clean(f.get("pen"))
     if not pen.isdigit():
         raise Unsupported("source: Pen cell not a number", pen)
-    if int(pen):
-        raise Unsupported("needs primitive: armour penetration (Pen)", pen)
     named = _quality_names(f.get("special"), r",\s*")
     # An OCR row can run the weight column and the next table rows into the
     # special cell ("Reliable, 1.5 N/A, Launchers, ..."): no quality name has
@@ -329,9 +374,21 @@ def forty_k_weapon(row):
     # "Class:" line shows but the special cell lacks (an OCR split) applies.
     missing = [q for q in text_qualities(row) if q not in _split_joined(named, FORTY_K_QUALITY)]
     kept += _check_qualities(missing, FORTY_K_QUALITY)
+    if "primitive" in kept and (not primitive_ap_line(row) or PRIMITIVE_CAP.search(
+            clean(f.get("special")) + " " + _entry_block(row))):
+        raise Unsupported("needs primitive: damage die cap (Primitive X)", clean(f.get("special")))
+    side = weapon_side_rule(row)
+    if side:
+        raise Unsupported("needs primitive: weapon side rule in its text", side[0].casefold())
     bonus = int(m[4] or 0) * (-1 if m[3] == "-" else 1)
+    if "tearing" in kept and int(m[1]) > 1 and fold(row.get("book")).startswith("dark heresy"):
+        # Dark Heresy (1st edition) words Tearing "roll two dice for Damage
+        # and choose the highest", which says nothing for a multi-die weapon.
+        raise Unsupported("source: Tearing on a multi-die weapon (Dark Heresy wording)", damage)
     out = dict(dice=f"{int(m[1])}d{int(m[2])}", bonus=bonus, kept=kept,
-               damage_type=(m[5] or "").upper() or None)
+               damage_type=(m[5] or "").upper() or None, pen=int(pen),
+               primitive="primitive" in kept, braced=klass == "heavy",
+               drop_lowest=int("tearing" in kept))
     rng = clean(f.get("rng"))
     if klass == "melee" or (klass == "exotic" and rng in ("", "-")):
         out.update(ranged=False, strength_bonus=True)
@@ -375,9 +432,11 @@ def wfrp_weapon(row):
     qualities = clean(f.get("qualities"))
     if " or " in qualities:
         raise Unsupported("needs converter: qualities depend on grip (one or two hands)", qualities)
-    _check_qualities(_quality_names(qualities, r";\s*"), WFRP_QUALITY)
     n = int(m[5]) if m[5] else int(m[3] or 0) * (-1 if m[2] == "-" else 1)
-    out = dict(dice="1d10", bonus=n, kept=[], damage_type=None, strength_bonus=bool(m[1]))
+    kept = _check_qualities(_quality_names(qualities, r";\s*"), WFRP_QUALITY)
+    out = dict(dice="1d10", bonus=n, kept=kept, damage_type=None, strength_bonus=bool(m[1]),
+               pen=1 if "armour piercing" in kept else 0, primitive=False, braced=False,
+               drop_lowest=int("impact" in kept))
     rng = clean(f.get("reach_or_range"))
     if not rng:
         out["ranged"] = False
@@ -403,6 +462,12 @@ def _profile(parsed, attack, strength_bonus):
     # moves it (abilities.characteristic_bonus_delta).
     effect = dict(op="profile", accuracy=attack, dice=parsed["dice"], bonus=bonus, multiplier=1,
                   sb_damage=bool(parsed["strength_bonus"]))
+    if parsed.get("pen"):
+        effect["pen"] = parsed["pen"]
+    if parsed.get("primitive"):
+        effect["primitive"] = True
+    if parsed.get("drop_lowest"):
+        effect["drop_lowest"] = parsed["drop_lowest"]
     if parsed["ranged"]:
         feet = parsed.get("range_feet")
         if feet is None:  # thrown: SB x N metres, four times for the maximum
@@ -420,16 +485,32 @@ def _profile(parsed, attack, strength_bonus):
 ALL_LOCATIONS = {"head", "arms", "body", "legs"}
 ARMOUR_SIDE_RULE = re.compile(
     r"\b(tests?|penalty|bonus|agility|movement|halved?|doubled?|ignores?|counts as|"
-    r"strength|toughness|instead|except|only)\b", re.I)
+    r"strength|toughness|instead|except|only|warp weapon)\b", re.I)
+# A table caption naming Primitive armour (Dark Heresy: The Inquisitor's
+# Handbook prints its feral armour under "Feral And Feudal (Primitive) Armour"
+# with no category cell).
+PRIMITIVE_ARMOUR_TABLE = re.compile(r"primitive\)?\s*armour", re.I)
+
+
+ONE_LOCATION_EXCEPTION = re.compile(r"^(\d+)\s*\((\d+) on (head|arms|body|legs)\)$", re.I)
 
 
 def _armour(row):
+    """The card's "armour" record (abilities.validate_armour) of an armour
+    row: Armour Points on the locations it covers (0 elsewhere), the hit
+    location table of its system, and the Primitive quality of Primitive
+    armour (40K: half its points, rounded up, against non-Primitive weapons).
+    """
     f = row["f"]
     ap = f.get("armour_points")
+    exception = None
     if isinstance(ap, str):
-        ap = ap.strip()
+        ap = clean(ap)
+        exception = ONE_LOCATION_EXCEPTION.match(ap)
+        if exception:
+            ap = exception[1]
         if not ap.isdigit():
-            raise Unsupported("needs primitive: per-location armour points", ap)
+            raise Unsupported("needs converter: Armour Points cell not one number", ap)
         ap = int(ap)
     if type(ap) is not int:
         raise Unsupported("source: no Armour Points value", repr(ap))
@@ -437,11 +518,11 @@ def _armour(row):
         raise Unsupported("source: Armour Points 0 (utility item)", str(ap))
     locations = clean(f.get("locations")).casefold()
     named = {x for x in re.split(r"[^a-z]+", locations) if x and x != "and"}
-    if named != {"all"} and named != ALL_LOCATIONS:
-        raise Unsupported("needs primitive: per-location armour points (partial coverage)",
+    if named == {"all"}:
+        named = set(ALL_LOCATIONS)
+    if not named or not named <= ALL_LOCATIONS:
+        raise Unsupported("source: armour locations cell not head, arms, body, legs",
                           f.get("locations") or "")
-    if fold(f.get("category")) == "primitive armour":
-        raise Unsupported("needs primitive: Primitive armour halved against non-Primitive weapons")
     if f.get("notes") and not str(f["notes"]).startswith("AP/weight/availability recovered"):
         raise Unsupported("source: armour carries a further rule in its notes")
     if not _in_text(row["name"], row["full"]):
@@ -449,9 +530,39 @@ def _armour(row):
     # Text beyond the table row (a description paragraph) may add a rule:
     # anything naming a test, modifier or exception is not plain Armour Points.
     side = ARMOUR_SIDE_RULE.search(row["full"])
-    if side:
+    # Only the Dark Heresy, Rogue Trader and Deathwatch lines give Primitive
+    # armour its half-AP rule; in Only War and Black Crusade it is ordinary
+    # armour.
+    caption = row["full"].lstrip().split("\n", 1)[0]
+    primitive = (row["fam"] == "wh40krp_armour" and primitive_ap_line(row)
+                 and (fold(f.get("category")) == "primitive armour"
+                      or bool(PRIMITIVE_ARMOUR_TABLE.search(caption[:120]))))
+    if side and not (primitive and _primitive_armour_text_only(row["full"])):
         raise Unsupported("needs primitive: armour side rule in its text", side[0].casefold())
-    return ap
+    points = {loc: ap if loc in named else 0 for loc in ("head", "arms", "body", "legs")}
+    if exception:
+        points[exception[3].casefold()] = int(exception[2])
+    record = {}
+    if len(set(points.values())) == 1:
+        record["points"] = ap
+    else:
+        record.update(points=points, table="40k" if row["fam"] == "wh40krp_armour" else "wfrp")
+    if primitive:
+        record["primitive"] = True
+    return record
+
+
+def _primitive_armour_text_only(text):
+    """Every side-rule word in a Primitive armour row's text belongs to the
+    Primitive armour rule itself (half protection against other weapons)."""
+    rest = re.sub(r"(?is)primitive[^.]{0,200}?\b(?:half|halved?)\b[^.]*\.?", " ", text)
+    return not ARMOUR_SIDE_RULE.search(rest)
+
+
+def armour_dr(record):
+    """What the card's "dr" counts of an armour record: the body's points."""
+    points = record["points"]
+    return points["body"] if isinstance(points, dict) else points
 
 
 # --------------------------------------------------------------------------
@@ -574,11 +685,28 @@ GAME_TERM = re.compile(
     r"minions?|warhounds?|hounds|spawn|slain|dies?|death|NPC)\b", re.I)
 MUT_DAMAGE_LEAD = re.compile(
     r"\b(?:on )?(?:a|an|each) (?:successful )?(?:hit|attack),?(?: you)?(?=\s|$)", re.I)
+# A natural ranged attack: the bearer spits or hurls something at an
+# opponent within a stated number of yards, resolved with Ballistic Skill.
+# The range is that maximum in feet (1 yd = 3 ft, as for weapons); a full
+# action takes the whole turn (WFRP 2e's two half actions), the rule's
+# full_round.
+MUT_RANGED = re.compile(
+    r"\b(?:as an? (full|half) action, )?you (?:can|may) (?:spit|hurl|throw|spray) [^.]*?"
+    r"\bat an opponent up to (\d+) yards(?: \(\d+ squares?\))? away", re.I)
+MUT_BALLISTIC = re.compile(r"\buse Ballistic Skill to resolve the attack", re.I)
+# A rolled wait between uses (NdM rounds): the rolled lock of the engine's
+# recharge ({"rounds": dice}, abilities.validate_recharge, ported from
+# PRC8's breath weapon lock, vendor/prc8/nwn/nwnprc/trunk/include/
+# prc_inc_breath.nss:233-243), rolled on use and lifted that many of the
+# bearer's turns later.
+MUT_WAIT = re.compile(
+    r"\b(?:you )?must wait (\d+d\d+) rounds (?:between uses|before you can [^.]*)", re.I)
 MUT_REFERENCE = re.compile(r"\b(?i:gain) the ([A-Z][\w'-]*(?: [A-Z][\w'-]*)*) mutation\b")
 MUT_QUALITY = re.compile(r"\b([A-Z][a-z]+(?: [A-Z][a-z]+)?) Quality\b")
 # The gap of the sentences the converter does not read, first match first.
 MUT_RESIDUE_GAPS = (
-    (r"\bignores? (?:all )?Armour Points|\bregardless of (?:armour|toughness)",
+    (r"\bignores? (?:all )?Armour Points|\bregardless of (?:armour|toughness)|"
+     r"\bbypass(?:es)? armour",
      "needs primitive: damage that ignores Armour Points"),
     (r"\b(?:once every|wait) \d+d\d+ rounds|\b\d+d\d+ rounds before",
      "needs primitive: attack recharge after a random number of rounds"),
@@ -728,6 +856,7 @@ def parse_mutation(row, _seen=()):
         if re.search(pattern, text):
             raise Unsupported(tag)
     dr, attack, damage, per_gain, residue, changes = 0, False, None, 0, [], []
+    ranged, full_round, recharge, ballistic = None, False, None, False
     for sentence in _sentences(text):
         repeat = MUT_REPEAT.match(sentence)
         if repeat:
@@ -741,6 +870,20 @@ def parse_mutation(row, _seen=()):
         if MUT_ATTACK.search(rest):
             attack = True
             rest = MUT_ATTACK.sub(" ", rest)
+        m = MUT_RANGED.search(rest)
+        if m:
+            if ranged is not None:
+                raise Unsupported("needs converter: mutation states two ranged attacks")
+            attack, ranged = True, int(m[2]) * FEET_PER_YARD
+            full_round = (m[1] or "").casefold() == "full"
+            rest = MUT_RANGED.sub(" ", rest)
+        if MUT_BALLISTIC.search(rest):
+            ballistic = True
+            rest = MUT_BALLISTIC.sub(" ", rest)
+        m = MUT_WAIT.search(rest)
+        if m:
+            recharge = m[1]
+            rest = MUT_WAIT.sub(" ", rest)
         m = MUT_DAMAGE.search(rest)
         if m:
             if damage is not None:
@@ -759,6 +902,10 @@ def parse_mutation(row, _seen=()):
                 raise Unsupported(WFRP_QUALITY[quality], quality)
         raise Unsupported(_first_gap(joined, MUT_RESIDUE_GAPS,
                                      "needs converter: mutation rule sentence not read"))
+    if ballistic and ranged is None:
+        raise Unsupported("needs converter: natural ranged attack")
+    if recharge and damage is None:
+        raise Unsupported("needs converter: attack recharge without a stated attack")
     if natural:
         if damage is not None:
             raise Unsupported("needs converter: Natural Weapons talent with a stated damage")
@@ -776,6 +923,16 @@ def parse_mutation(row, _seen=()):
         raise Unsupported("no combat rule: descriptive or roleplaying effect")
     if damage is not None:
         damage["per_gain"] = per_gain
+        if ranged is not None:
+            if damage["strength_bonus"]:
+                # Ranged weapons add no Strength Bonus (module docstring).
+                raise Unsupported(
+                    "needs converter: natural ranged attack with Strength Bonus damage")
+            damage["range_feet"] = ranged
+        if full_round:
+            damage["full_round"] = True
+        if recharge:
+            damage["recharge"] = recharge
     return dict(dr=dr, attack=damage, characteristics=changes)
 
 
@@ -818,12 +975,20 @@ def _mutation(row, attack, strength_bonus, gains, rolls):
         fragment["dr"] = parsed["dr"]
     if parsed["attack"]:
         a = parsed["attack"]
-        weapon = dict(dice="1d10", bonus=a["bonus"] + a["per_gain"] * (gains - 1), ranged=False,
-                      strength_bonus=a["strength_bonus"])
+        weapon = dict(dice="1d10", bonus=a["bonus"] + a["per_gain"] * (gains - 1),
+                      ranged="range_feet" in a, strength_bonus=a["strength_bonus"])
+        if "range_feet" in a:
+            weapon["range_feet"] = a["range_feet"]
         rule = dict(time="main", effects=[_profile(weapon, attack, strength_bonus)])
+        if a.get("full_round"):
+            rule["full_round"] = True
+        if a.get("recharge"):
+            rule["recharge"] = dict(rounds=a["recharge"])
         _validate(rule)
         fragment["abilities"] = {row["name"]: rule}
         omitted += ["d100 attack test and hit location", "Ulric's Fury (the engine's Fury applies)"]
+        if "range_feet" in a:
+            omitted.append("range-band test modifiers")
         if parsed["attack"] == dict(NATURAL_WEAPON, per_gain=0):
             omitted.append("natural weapons cannot parry or be disarmed (Natural Weapons talent)")
     if applied:
@@ -894,16 +1059,26 @@ def compile_row(row, *, attack=None, strength_bonus=None, gains=1, rolls=None):
         parsed = parse_weapon(row)
         effect = _profile(parsed, attack, strength_bonus)
         rule = dict(time="main", effects=[effect])
+        if parsed.get("braced"):
+            # Heavy weapons fire braced: bracing is a Half Action and "once
+            # braced the firer cannot move" (Dark Heresy core, Bracing), so
+            # the turn it fires is a full round without movement. Unbraced
+            # fire (-30) is not offered.
+            rule["full_round"] = True
         _validate(rule)
-        omitted = ["d100 attack test and hit location", "Righteous Fury (the engine's Fury applies)"]
+        omitted = ["d100 attack test", "Righteous Fury (the engine's Fury applies)"]
+        if parsed.get("braced"):
+            omitted.append("unbraced fire at -30 (the profile always braces)")
         if parsed["ranged"]:
             omitted.append("range-band test modifiers")
             if row["fam"] == "wh40krp_weapon":
                 omitted.append("semi- and full-auto modes, clip and reload")
         return rule, receipt(row, kind="attack", damage_type=parsed["damage_type"],
-                             no_engine_effect=parsed["kept"], omitted=omitted)
+                             no_engine_effect=[q for q in parsed["kept"] if q not in APPLIED],
+                             omitted=omitted)
     if k == "armour":
-        return dict(dr=_armour(row)), receipt(row, kind="armour")
+        record = _armour(row)
+        return dict(dr=armour_dr(record), armour=record), receipt(row, kind="armour")
     if row["fam"] == "wh40krp_forcefield":
         raise Unsupported(forcefield_gap(row))
     raise Unsupported(gear_gap(row))
@@ -911,10 +1086,12 @@ def compile_row(row, *, attack=None, strength_bonus=None, gains=1, rolls=None):
 
 def _validate(rule):
     sys.path.insert(0, str(ROOT / "scripts"))
-    from abilities import validate_effect
+    from abilities import validate_effect, validate_recharge
 
     for effect in rule["effects"]:
         validate_effect(effect, {})
+    if "recharge" in rule:
+        validate_recharge(rule)
 
 
 SAMPLE = dict(attack=5, strength_bonus=3)

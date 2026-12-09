@@ -322,7 +322,7 @@
  "spell|Complete Champion|Aligned Aura": {
   "sha256": "b06ff7eb18289a2621d692dc0c3c89385ded1d43f82deddf619a7c359cc2fffd",
   "spell_level": 4,
-  "gap": "needs primitive: aura by alignment",
+  "gap": "needs primitive: emanation that moves with the caster (modifiers end on leaving the area)",
   "tags": [
    "abjuration"
   ]
@@ -871,7 +871,7 @@
  "spell|Complete Champion|Weight Of Sin": {
   "sha256": "f93a4779dd60b29a9b4fce300a9011edb973c4a1a395118068d220a2dc2083fd",
   "spell_level": 6,
-  "gap": "needs primitive: effect by alignment",
+  "gap": "needs primitive: effect by the target's alignment compared with the caster's",
   "tags": [
    "evocation",
    "chaotic",
@@ -1069,7 +1069,7 @@
  "spell|Complete Mage|Caustic Smoke": {
   "sha256": "04275c89b06ccc9066be3ccb1f03787ed7ffaf932e6310f2a593cfeea8b86467",
   "spell_level": 3,
-  "gap": "needs primitive: concealment inside an area",
+  "gap": "needs primitive: a penalty that lasts while inside an area and 2 rounds after",
   "tags": [
    "conjuration",
    "creation"
@@ -1130,7 +1130,7 @@
  "spell|Complete Mage|Choking Cobwebs": {
   "sha256": "31494d0f7c9b3223d6273d87eb3501d3000fbcca0b5c9d0ef5af8bc650e80155",
   "spell_level": 7,
-  "gap": "needs primitive: concealment inside an area",
+  "gap": "needs primitive: a condition that lasts while inside an area and 1 round after",
   "tags": [
    "conjuration",
    "creation"
@@ -1628,10 +1628,61 @@
  "spell|Complete Mage|Lingering Flames": {
   "sha256": "6adb5406cc666ad810dcbf8b095edcc736a9db452b6144b9bde314303ad91ba7",
   "spell_level": 6,
-  "gap": "needs primitive: area effect on entering creatures",
   "tags": [
    "evocation",
    "fire"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "needs_sight": true,
+   "effects": [
+    {
+     "op": "area",
+     "target": "other",
+     "center": "other",
+     "radius": 20,
+     "rounds": 3,
+     "enter": "each",
+     "max_range": {
+      "$range": "medium"
+     },
+     "effects": [
+      {
+       "op": "energy",
+       "value": {
+        "$dice": {
+         "n": {
+          "$per": {
+           "per": 1,
+           "every": 1,
+           "max": 15
+          }
+         },
+         "d": 6
+        }
+       },
+       "kind": "fire",
+       "target": "other",
+       "save": "ref",
+       "dc": "$dc",
+       "half": true,
+       "sr": true,
+       "cl": "$level"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "dc"
+  ],
+  "omitted": [
+   "allies of the caster in the area are not affected"
   ]
  },
  "spell|Complete Mage|Luminous Swarm": {
@@ -1797,7 +1848,7 @@
  "spell|Complete Mage|Rain Of Spines": {
   "sha256": "e949f2fe0c0a40957f41875c5b0abc5bb2b7cf9b70f41e2c4b5954549fc87759",
   "spell_level": 4,
-  "gap": "needs primitive: entangled condition",
+  "gap": "needs primitive: physical spell damage",
   "tags": [
    "conjuration",
    "creation",
@@ -2059,7 +2110,7 @@
  "spell|Complete Mage|Towering Thunderhead": {
   "sha256": "ac3acf98221b3f0a6299b0d9f935cc85ed22aeb1a412024be4183543abbf6d04",
   "spell_level": 9,
-  "gap": "needs primitive: concealment inside an area",
+  "gap": "needs primitive: wind wall inside an area",
   "tags": [
    "conjuration",
    "creation",
@@ -2869,7 +2920,7 @@
  "spell|Races of the Dragon|Gnome Blight": {
   "sha256": "91ebf1c44bef773f0e573d3e31cd1c0d0c6409c199c5fa78308991b8923e5834",
   "spell_level": 2,
-  "gap": "needs primitive: concealment inside an area",
+  "gap": "needs primitive: a condition that lasts while inside an area and 1d4+1 rounds after",
   "tags": [
    "conjuration",
    "creation"
@@ -3054,7 +3105,7 @@
  "spell|Races of the Dragon|Sticky Floor": {
   "sha256": "9c50d138f457c33217d690b947d9cd4c133078e872ac55d520b1d065766cd4bb",
   "spell_level": 1,
-  "gap": "needs primitive: entangled or grappled condition",
+  "gap": "needs primitive: square area",
   "tags": [
    "conjuration",
    "creation"
@@ -3063,11 +3114,36 @@
  "spell|Races of the Dragon|Summon Aspect Of Bahamut": {
   "sha256": "9bcf6b536935c05fe608adbe58be1462e3b49fd7c25e688e4851c5848a23ba65",
   "spell_level": 7,
-  "gap": "summon: duration is concentration",
   "tags": [
    "conjuration",
    "summoning",
    "good"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "full_round": true,
+   "effects": [
+    {
+     "op": "summon",
+     "duration": {
+      "$per": {
+       "per": 1,
+       "every": 1
+      }
+     },
+     "concentration": 1
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "only a good caster can cast it (not checked)"
   ]
  },
  "spell|Races of the Dragon|Tail Slap": {
@@ -3126,7 +3202,7 @@
  "spell|Races of the Dragon|Unfettered Grasp": {
   "sha256": "c70ca402d9604ecfedc1bc07a92e13907f2485c99fd40f843a09edc4f4a26c3d",
   "spell_level": 2,
-  "gap": "needs primitive: entangled or grappled condition",
+  "gap": "needs primitive: grapple check that frees an ally",
   "tags": [
    "enchantment",
    "compulsion"
@@ -3232,7 +3308,7 @@
  "spell|SRD 3.5|Acid Fog": {
   "sha256": "5e4ae634fbb8bf8a06f1e0b36274b9b1ca1f896cd9697676bff857c3a7fc71f7",
   "spell_level": 6,
-  "gap": "needs primitive: solid fog (5-ft. speed and concealment)",
+  "gap": "needs primitive: solid fog's -2 melee attack and damage and its block on ranged weapon attacks",
   "tags": [
    "conjuration",
    "creation",
@@ -3536,7 +3612,7 @@
  "spell|SRD 3.5|Black Tentacles": {
   "sha256": "d39c56350b5347d7bc06fe9a99917de1161d5de70855fd7b16145b3174596702",
   "spell_level": 4,
-  "gap": "needs primitive: entangled or grappled condition",
+  "gap": "needs primitive: physical spell damage",
   "tags": [
    "conjuration",
    "creation"
@@ -3792,7 +3868,7 @@
  "spell|SRD 3.5|Chaos Hammer": {
   "sha256": "642885296ac714cd12050b5ea06d7075df602108393ea7608145607f53a8dafe",
   "spell_level": 4,
-  "gap": "needs primitive: damage by alignment",
+  "gap": "needs primitive: one save for damage and a condition; half damage before the save on a neutral target",
   "tags": [
    "evocation",
    "chaotic"
@@ -3969,7 +4045,7 @@
  "spell|SRD 3.5|Cloudkill": {
   "sha256": "5a1c77ceb6c8fc9a62415628d410801f774ee3a24b13ce580a78f71e2f198a7e",
   "spell_level": 5,
-  "gap": "needs primitive: moving area (drifts 10 ft. a round)",
+  "gap": "needs primitive: Hit Dice comparison",
   "tags": [
    "conjuration",
    "creation"
@@ -4192,7 +4268,7 @@
  "spell|SRD 3.5|Creeping Doom": {
   "sha256": "82a720474b695fd11235065145375ae6bc633c06103017aed178d94540d0cdb0",
   "spell_level": 7,
-  "gap": "summon: several creatures per casting",
+  "gap": "summon: swarms stay where they appear unless commanded (a standard action)",
   "tags": [
    "conjuration",
    "summoning"
@@ -4780,9 +4856,9 @@
    "effects": [
     {
      "op": "mod",
-     "stat": "phase",
+     "stat": "concealment",
      "value": 50,
-     "group": "codex.displacement.phase",
+     "group": "codex.displacement.concealment",
      "until": "end",
      "turns": {
       "$turns": {
@@ -4945,9 +5021,56 @@
  "spell|SRD 3.5|Entangle": {
   "sha256": "1c8f41cecaae66ea75e603522bd3ba6729f158d4818d7b6bdef54e5b6c44384b",
   "spell_level": 1,
-  "gap": "needs primitive: entangled or grappled condition",
   "tags": [
    "transmutation"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "area",
+     "target": "other",
+     "radius": 40,
+     "center": "other",
+     "max_range": {
+      "$range": "long"
+     },
+     "rounds": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     },
+     "effects": [
+      {
+       "op": "entangle",
+       "target": "other",
+       "save": "ref",
+       "dc": "$dc",
+       "anchored": true,
+       "escape": {
+        "str": 20,
+        "escape_artist": 20
+       },
+       "group": "codex.entangle"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "dc"
+  ],
+  "omitted": [
+   "half speed through the area after a successful save",
+   "entangling a creature as it enters (the plants try again each turn)",
+   "the plants' nature altering the effect"
   ]
  },
  "spell|SRD 3.5|Enthrall": {
@@ -5254,10 +5377,45 @@
  "spell|SRD 3.5|Fog Cloud": {
   "sha256": "c5d6134801e037143213f4f49895607d177765dbe0a2401e3cbec2392a32ebb4",
   "spell_level": 2,
-  "gap": "needs primitive: concealment inside an area",
   "tags": [
    "conjuration",
    "creation"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "area",
+     "target": "other",
+     "radius": 20,
+     "rounds": {
+      "$turns": {
+       "per": 10,
+       "every": 1,
+       "unit": 10
+      }
+     },
+     "center": "other",
+     "effects": [],
+     "tags": [
+      "obscuring"
+     ],
+     "max_range": {
+      "$range": "medium"
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "a centre at any point in range: the fog is centred on the target",
+   "dispersal by wind"
   ]
  },
  "spell|SRD 3.5|Forbiddance": {
@@ -5575,7 +5733,7 @@
  "spell|SRD 3.5|Grasping Hand": {
   "sha256": "9e195af3c3187c2be379101a4951ebb5a456ed759dbf8bcdd6e0b777751a4043",
   "spell_level": 7,
-  "gap": "needs primitive: entangled or grappled condition",
+  "gap": "needs primitive: interposing hand creature",
   "tags": [
    "evocation",
    "force"
@@ -5962,7 +6120,7 @@
  "spell|SRD 3.5|Holy Smite": {
   "sha256": "1214241d29f309f9e45751e6f0cd59ca15dcd65a1b6ada399460d0baeae568fb",
   "spell_level": 4,
-  "gap": "needs primitive: damage by alignment",
+  "gap": "needs primitive: one save for damage and a condition; half damage before the save on a neutral target",
   "tags": [
    "evocation",
    "good"
@@ -6116,7 +6274,7 @@
  "spell|SRD 3.5|Incendiary Cloud": {
   "sha256": "8f649aa2674d2a1c3f680a0735565dab4eef45fc360eda715efef2e373e8a28d",
   "spell_level": 8,
-  "gap": "needs primitive: moving area (drifts 10 ft. a round)",
+  "gap": "needs primitive: concealment inside an area",
   "tags": [
    "conjuration",
    "creation",
@@ -6208,7 +6366,7 @@
  "spell|SRD 3.5|Insect Plague": {
   "sha256": "0b2ce78a7839f22e42b3ebd6bc8014a8803deef58e45b1edb394e2582b15342e",
   "spell_level": 5,
-  "gap": "summon: several creatures per casting",
+  "gap": "summon: swarms stay where they appear and do not pursue",
   "tags": [
    "conjuration",
    "summoning"
@@ -6999,10 +7157,41 @@
  "spell|SRD 3.5|Obscuring Mist": {
   "sha256": "3252ea69835057e1adcadf1645a297c19802b9c17e70dead713c2bd606c29386",
   "spell_level": 1,
-  "gap": "needs primitive: concealment inside an area",
   "tags": [
    "conjuration",
    "creation"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "area",
+     "target": "other",
+     "radius": 20,
+     "rounds": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     },
+     "center": "self",
+     "effects": [],
+     "tags": [
+      "obscuring"
+     ]
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "dispersal by wind and burning away by fire"
   ]
  },
  "spell|SRD 3.5|Open/Close": {
@@ -7016,7 +7205,7 @@
  "spell|SRD 3.5|Order's Wrath": {
   "sha256": "dad164d89b501e12b497b874dfccd1e78b3a6db3872af85a940ea30e59ff4e52",
   "spell_level": 4,
-  "gap": "needs primitive: damage by alignment",
+  "gap": "needs primitive: one save for damage and a condition; half damage before the save on a neutral target",
   "tags": [
    "evocation",
    "lawful"
@@ -7824,7 +8013,7 @@
  "spell|SRD 3.5|Shambler": {
   "sha256": "60d4ea3b3174aff0bf75a7d6d9c5cd20b4b87b1f321cb2c22776e561944d4908",
   "spell_level": 9,
-  "gap": "summon: several creatures per casting",
+  "gap": "summon: creatures created at once by a standard action (no 1-round casting)",
   "tags": [
    "conjuration",
    "creation"
@@ -8265,7 +8454,7 @@
  "spell|SRD 3.5|Summon Swarm": {
   "sha256": "e7b2d9cf85d89072155e641fd85b0de32047099c7817d41717ab787fd833d665",
   "spell_level": 2,
-  "gap": "summon: duration is concentration + 2 rounds",
+  "gap": "summon: the caster has no control over the summoned swarm",
   "tags": [
    "conjuration",
    "summoning"
@@ -8677,7 +8866,7 @@
  "spell|SRD 3.5|Unholy Blight": {
   "sha256": "eb6b130c77cdd817a20954d0d72c3b3092be40bfca6e9075e6f504276000fe26",
   "spell_level": 4,
-  "gap": "needs primitive: damage by alignment",
+  "gap": "needs primitive: one save for damage and a condition; half damage before the save on a neutral target",
   "tags": [
    "evocation",
    "evil"
@@ -8843,7 +9032,7 @@
  "spell|SRD 3.5|Web": {
   "sha256": "6cd09c309c0a468607a366b0d37dccc7bc17e9579c681d2f6c1d2e4e3d42d935",
   "spell_level": 2,
-  "gap": "needs primitive: entangled or grappled condition",
+  "gap": "needs primitive: movement by check through an area (5 ft. per 5 points over 10) and cover",
   "tags": [
    "conjuration",
    "creation"
@@ -9034,7 +9223,7 @@
  "spell|Spell Compendium|Acid Sheath": {
   "sha256": "8fafe8f02d062d9b504f63a08329abd9a05b216d3e4e13ca3bc77c62652bf2ac",
   "spell_level": 5,
-  "gap": "needs primitive: entangled or grappled condition",
+  "gap": "needs primitive: damage to attackers",
   "tags": [
    "conjuration",
    "creation",
@@ -9134,7 +9323,7 @@
  "spell|Spell Compendium|Anarchic Storm": {
   "sha256": "25c38906ef7d039b2a552956bf8a58bad14e410393b42e91b0620363550b8516",
   "spell_level": 3,
-  "gap": "needs primitive: damage by alignment",
+  "gap": "needs primitive: doubled damage roll (aligned outsiders take double damage)",
   "tags": [
    "conjuration",
    "creation",
@@ -9505,7 +9694,7 @@
  "spell|Spell Compendium|Axiomatic Storm": {
   "sha256": "a8acc07845f0ea165b0a9fcc210822f48f550074a5dce05e15cdca31579badf5",
   "spell_level": 3,
-  "gap": "needs primitive: damage by alignment",
+  "gap": "needs primitive: doubled damage roll (aligned outsiders take double damage)",
   "tags": [
    "conjuration",
    "creation",
@@ -9583,7 +9772,7 @@
  "spell|Spell Compendium|Bands Of Steel": {
   "sha256": "84b30eb9b7031ec4f3fd8cb41802b181def2eae915670344e9e1a49f4e1c9866",
   "spell_level": 3,
-  "gap": "needs primitive: entangled or grappled condition",
+  "gap": "needs primitive: target size limit",
   "tags": [
    "conjuration",
    "creation"
@@ -9783,7 +9972,7 @@
  "spell|Spell Compendium|Bladeweave": {
   "sha256": "aee4216f64f49d3b47bbdd9b21313dbf28d261c4922b9445a995a49d2a2f6cf2",
   "spell_level": 2,
-  "gap": "needs primitive: daze on weapon hits",
+  "gap": "needs primitive: rider on the caster's weapon hits (once per round)",
   "tags": [
    "illusion",
    "pattern"
@@ -9929,7 +10118,7 @@
  "spell|Spell Compendium|Body Blades": {
   "sha256": "53dd1a67eae71facb6de9b5651f7a9d466370ba939f6f1716e49f261c44d9ea6",
   "spell_level": 2,
-  "gap": "needs primitive: entangled or grappled condition",
+  "gap": "needs primitive: grapple damage",
   "tags": [
    "transmutation"
   ]
@@ -9962,7 +10151,7 @@
  "spell|Spell Compendium|Bolt Of Glory": {
   "sha256": "c2756a8812ff18ea4a994e3e997c6b9a25fb6bf8bd26639fa63fa8df99273125",
   "spell_level": 6,
-  "gap": "needs primitive: damage by creature type or alignment",
+  "gap": "needs primitive: damage by the target's native plane",
   "tags": [
    "evocation",
    "good"
@@ -10109,7 +10298,7 @@
  "spell|Spell Compendium|Briar Web": {
   "sha256": "ada7462d82156388be54fb3838ecc4c779b1a7029655561722e178050aec58e9",
   "spell_level": 2,
-  "gap": "needs primitive: entangled or grappled condition",
+  "gap": "needs primitive: damage per 5 ft. moved through an area",
   "tags": [
    "transmutation"
   ]
@@ -10256,7 +10445,7 @@
  "spell|Spell Compendium|Castigate": {
   "sha256": "2b73644f0f9cea4fef0b13cab22de0cb09fea4565051f702e6732f1cad70bfda",
   "spell_level": 4,
-  "gap": "needs primitive: damage by alignment",
+  "gap": "needs primitive: damage by the target's alignment compared with the caster's",
   "tags": [
    "evocation",
    "sonic"
@@ -11457,7 +11646,7 @@
  "spell|Spell Compendium|Doomtide": {
   "sha256": "215acb97856a351bb131316c9b5185c1ea9b08457ab9069db026751a71d60d63",
   "spell_level": 5,
-  "gap": "needs primitive: dazed condition",
+  "gap": "needs primitive: line of 10-ft. cubes area (movable, with concealment)",
   "tags": [
    "illusion",
    "pattern"
@@ -11608,7 +11797,7 @@
  "spell|Spell Compendium|Earthen Grasp": {
   "sha256": "61f20cc83395bc1a34e31959e6fabdfdc44a16b4096bf2af116dcb96d830a5e3",
   "spell_level": 2,
-  "gap": "needs primitive: entangled or grappled condition",
+  "gap": "needs primitive: animated grappling object with hit points and pins",
   "tags": [
    "transmutation",
    "earth"
@@ -12219,11 +12408,60 @@
  "spell|Spell Compendium|Fire Spiders": {
   "sha256": "08beb17c5eb7f10bc42a8bb1b8db8886058e22dcf98a2e5d8650ae45bc470df4",
   "spell_level": 6,
-  "gap": "needs primitive: moving area (directed 30 ft. a round)",
   "tags": [
    "conjuration",
    "summoning",
    "fire"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "needs_sight": true,
+   "effects": [
+    {
+     "op": "area",
+     "target": "other",
+     "center": "other",
+     "radius": 10,
+     "rounds": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "pulse": "occupant",
+     "seek": 15,
+     "max_range": {
+      "$range": "close"
+     },
+     "effects": [
+      {
+       "op": "energy",
+       "value": "4d6",
+       "kind": "fire",
+       "target": "other",
+       "save": "ref",
+       "dc": "$dc",
+       "half": true,
+       "sr": true,
+       "cl": "$level"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "dc"
+  ],
+  "omitted": [
+   "directing the spiders 30 ft. as a move action (they move undirected)",
+   "allies of the caster in the area are not affected",
+   "dispersal by a cold spell of 3rd level or higher"
   ]
  },
  "spell|Spell Compendium|Fire Stride": {
@@ -13133,7 +13371,7 @@
  "spell|Spell Compendium|Holy Storm": {
   "sha256": "d18bfeda55334f692a133e54e6b60f3b7b982ddcc91a8a9978441a33e5fcc3cf",
   "spell_level": 3,
-  "gap": "needs primitive: damage by alignment",
+  "gap": "needs primitive: doubled damage roll (aligned outsiders take double damage)",
   "tags": [
    "conjuration",
    "creation",
@@ -13325,7 +13563,7 @@
  "spell|Spell Compendium|Illusory Feast": {
   "sha256": "b1d2f9fdf9f8d9a4a32ec7e947f50fa2580b9ff70dd35f5931bcc6d1680702c3",
   "spell_level": 5,
-  "gap": "needs primitive: dazed condition",
+  "gap": "needs primitive: condition ended by an attack on the creature",
   "tags": [
    "illusion",
    "pattern",
@@ -13671,7 +13909,7 @@
  "spell|Spell Compendium|Kelpstrand": {
   "sha256": "f66ad96eb55f25027d0399b21a6678add7bc59f9338f073996b5897ce6da3ebe",
   "spell_level": 2,
-  "gap": "needs primitive: entangled or grappled condition",
+  "gap": "needs primitive: several targets each with a ranged touch attack and a caster-level grapple check",
   "tags": [
    "conjuration",
    "creation"
@@ -14286,7 +14524,7 @@
  "spell|Spell Compendium|Maw Of Chaos": {
   "sha256": "f49314996b6e5628c65012e2915eb9167bf09683893d532a1e4d455cf85e815e",
   "spell_level": 9,
-  "gap": "needs primitive: dazed condition",
+  "gap": "needs primitive: Concentration check for actions inside an area",
   "tags": [
    "abjuration",
    "chaotic"
@@ -14551,7 +14789,7 @@
  "spell|Spell Compendium|Mountain Stance": {
   "sha256": "63161aabee24296104cbccd7719a7cc88cffd49958afe10b838b2367460c58fa",
   "spell_level": 2,
-  "gap": "needs primitive: entangled or grappled condition",
+  "gap": "needs primitive: bonus against forced movement",
   "tags": [
    "transmutation"
   ]
@@ -14777,7 +15015,7 @@
  "spell|Spell Compendium|Orb Of Electricity": {
   "sha256": "064fc0d3019247174c94ca8c529b9c6f4dc2613e34f529a68dc12cc3c36b6fec",
   "spell_level": 4,
-  "gap": "needs primitive: entangled or grappled condition",
+  "gap": "needs primitive: condition only on a target wearing metal armor",
   "tags": [
    "conjuration",
    "creation",
@@ -14797,7 +15035,7 @@
  "spell|Spell Compendium|Otyugh Swarm": {
   "sha256": "32ee9ade33c6915a61e29c5ea40594e8732901b39ad13dac4c0dba8f68bbd148",
   "spell_level": 9,
-  "gap": "summon: several creatures per casting",
+  "gap": "summon: creatures created at once by a standard action (no 1-round casting)",
   "tags": [
    "conjuration",
    "creation"
@@ -14880,7 +15118,7 @@
  "spell|Spell Compendium|Phantom Bear": {
   "sha256": "4f5e4159a465e3122dc33f16a3e755df412348afc1be2d24c216132ecc0a3bcf",
   "spell_level": 9,
-  "gap": "summon: duration is concentration",
+  "gap": "summon: the spell ends when the creature leaves the spell's range",
   "tags": [
    "conjuration",
    "summoning"
@@ -14918,7 +15156,7 @@
  "spell|Spell Compendium|Phantom Wolf": {
   "sha256": "5cb7de4da7890271ea399c85b651930669da604e791240190bb58b00fac50eb6",
   "spell_level": 8,
-  "gap": "summon: duration is concentration",
+  "gap": "summon: the spell ends when the creature leaves the spell's range",
   "tags": [
    "conjuration",
    "summoning"
@@ -14927,7 +15165,7 @@
  "spell|Spell Compendium|Plague Of Rats": {
   "sha256": "dfcee8b5ceed2be938d116192387a461e6748f5495561ff988c0b62bf833c0b4",
   "spell_level": 5,
-  "gap": "summon: several creatures per casting",
+  "gap": "summon: the caster has no control over the summoned swarms",
   "tags": [
    "conjuration",
    "summoning"
@@ -16086,10 +16324,55 @@
  "spell|Spell Compendium|Shadow Binding": {
   "sha256": "f37b660af9ef9f4eda2e368ea24fb4b467c34f0a0e6858ea0856f70306183417",
   "spell_level": 3,
-  "gap": "needs primitive: entangled or grappled condition",
   "tags": [
    "illusion",
    "shadow"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "area",
+     "target": "other",
+     "radius": 10,
+     "center": "other",
+     "max_range": {
+      "$range": "close"
+     },
+     "rounds": 1,
+     "effects": [
+      {
+       "op": "entangle",
+       "target": "other",
+       "save": "will",
+       "dc": "$dc",
+       "sr": true,
+       "cl": "$level",
+       "anchored": true,
+       "escape": {
+        "str": 20,
+        "escape_artist": 20
+       },
+       "rounds": {
+        "$turns": {
+         "per": 1,
+         "every": 1,
+         "unit": 1
+        }
+       },
+       "group": "codex.shadow_binding"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "dc"
   ]
  },
  "spell|Spell Compendium|Shadow Cache": {
@@ -16110,9 +16393,9 @@
    "effects": [
     {
      "op": "mod",
-     "stat": "phase",
+     "stat": "concealment",
      "value": 20,
-     "group": "codex.shadow_form.phase",
+     "group": "codex.shadow_form.concealment",
      "until": "end",
      "turns": {
       "$turns": {
@@ -16881,10 +17164,32 @@
  "spell|Spell Compendium|Spider Plague": {
   "sha256": "b1e5b80a7e0f40f80725979f323addc57492cf6309c4dce35ba6ca4d6d343bf5",
   "spell_level": 6,
-  "gap": "summon: several creatures per casting",
   "tags": [
    "conjuration",
    "summoning"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "full_round": true,
+   "effects": [
+    {
+     "op": "summon",
+     "duration": {
+      "$per": {
+       "per": 1,
+       "every": 1
+      }
+     },
+     "count": 5
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Spider Poison": {
@@ -17192,7 +17497,7 @@
  "spell|Spell Compendium|Stonehold": {
   "sha256": "3d4132c49332d47855eb40baf4d8c2ea32fdd2a4b8f4b9ecdb03c53dc07e5730",
   "spell_level": 6,
-  "gap": "needs primitive: area effect on entering creatures",
+  "gap": "needs primitive: immobilized condition",
   "tags": [
    "conjuration",
    "creation",
@@ -17307,52 +17612,162 @@
  "spell|Spell Compendium|Summon Babau Demon": {
   "sha256": "42e04f6d608a08a7bdb402206c6c03416ecf5ea6fae84a69319598f85e3b3b56",
   "spell_level": 6,
-  "gap": "summon: duration is concentration",
   "tags": [
    "conjuration",
    "summoning",
    "chaotic",
    "evil"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "full_round": true,
+   "effects": [
+    {
+     "op": "summon",
+     "duration": {
+      "$per": {
+       "per": 1,
+       "every": 1
+      }
+     },
+     "concentration": 1
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Summon Bearded Devil": {
   "sha256": "d55e936718ed5118a180831d4268d016c0cb2edc6b263bde1dd787b0ba9c774a",
   "spell_level": 5,
-  "gap": "summon: duration is concentration",
   "tags": [
    "conjuration",
    "summoning",
    "evil",
    "lawful"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "full_round": true,
+   "effects": [
+    {
+     "op": "summon",
+     "duration": {
+      "$per": {
+       "per": 1,
+       "every": 1
+      }
+     },
+     "concentration": 1
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Summon Bralani Eladrin": {
   "sha256": "81fb9da3b6a8e3ded1b8d7dddbd869402ba88d5b6f2048a64dd4ec4c8657861b",
   "spell_level": 5,
-  "gap": "summon: duration is concentration",
   "tags": [
    "conjuration",
    "summoning",
    "chaotic",
    "good"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "full_round": true,
+   "effects": [
+    {
+     "op": "summon",
+     "duration": {
+      "$per": {
+       "per": 1,
+       "every": 1
+      }
+     },
+     "concentration": 1
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Summon Elemental Monolith": {
   "sha256": "6dd8720541189eec43296b785bc085caad487042404fbf9578b87f21d5096ab5",
   "spell_level": 9,
-  "gap": "summon: duration is concentration",
   "tags": [
    "conjuration",
    "summoning"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "full_round": true,
+   "effects": [
+    {
+     "op": "summon",
+     "duration": {
+      "$per": {
+       "per": 1,
+       "every": 1
+      }
+     },
+     "concentration": 0
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Summon Elementite Swarm": {
   "sha256": "9f4e8c01e26b18dc19b3b6a65c1878541f582faa0d402a1078225a93e1647c06",
   "spell_level": 4,
-  "gap": "summon: duration is concentration",
   "tags": [
    "conjuration",
    "summoning"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "full_round": true,
+   "effects": [
+    {
+     "op": "summon",
+     "duration": {
+      "$per": {
+       "per": 1,
+       "every": 1
+      }
+     },
+     "concentration": 1
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Summon Elysian Thrush": {
@@ -17368,21 +17783,65 @@
  "spell|Spell Compendium|Summon Greater Elemental": {
   "sha256": "3e8608c87f1c24b90d37b5f7f2052761d590a28b025f62cd31209a3aa87028a4",
   "spell_level": 6,
-  "gap": "summon: duration is concentration",
   "tags": [
    "conjuration",
    "summoning"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "full_round": true,
+   "effects": [
+    {
+     "op": "summon",
+     "duration": {
+      "$per": {
+       "per": 1,
+       "every": 1
+      }
+     },
+     "concentration": 1
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Summon Hound Archon": {
   "sha256": "7b32e967d4c888c930311272536044562c8d00c28141ffc4f7f3f244c3046170",
   "spell_level": 4,
-  "gap": "summon: duration is concentration",
   "tags": [
    "conjuration",
    "summoning",
    "good",
    "lawful"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "full_round": true,
+   "effects": [
+    {
+     "op": "summon",
+     "duration": {
+      "$per": {
+       "per": 1,
+       "every": 1
+      }
+     },
+     "concentration": 1
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Summon Undead I": {
@@ -17596,7 +18055,7 @@
  "spell|Spell Compendium|Swim": {
   "sha256": "c0c2e5dc7185516e3286a182838b76cc474332e980b82534dd78b57fb042e71b",
   "spell_level": 2,
-  "gap": "needs primitive: entangled or grappled condition",
+  "gap": "no combat effect: movement only",
   "tags": [
    "transmutation",
    "water"
@@ -17971,7 +18430,7 @@
  "spell|Spell Compendium|Unholy Storm": {
   "sha256": "e66aa8230e9c52d1a62ae184da5891b2f5a580f7829a55f813b43e255748a11b",
   "spell_level": 3,
-  "gap": "needs primitive: damage by alignment",
+  "gap": "needs primitive: doubled damage roll (aligned outsiders take double damage)",
   "tags": [
    "conjuration",
    "creation",
@@ -18087,7 +18546,7 @@
  "spell|Spell Compendium|Vipergout": {
   "sha256": "6333e652c9f64c4850657eb8fa2293de98b5c14e8a16be9af76ff2c474531f26",
   "spell_level": 3,
-  "gap": "summon: several creatures per casting",
+  "gap": "summon: creatures released over later actions (spat vipers)",
   "tags": [
    "conjuration",
    "summoning"
@@ -18432,7 +18891,7 @@
  "spell|Spell Compendium|Whirlwind, Greater": {
   "sha256": "8cd4446b218288b8121ea745d1636474556f48a975a78d92a3cab88ec50081c3",
   "spell_level": 9,
-  "gap": "needs primitive: moving area (directed 60 ft. a round)",
+  "gap": "needs primitive: forced movement toward the area centre",
   "tags": [
    "evocation",
    "air"
@@ -18498,7 +18957,7 @@
  "spell|Spell Compendium|Wings Of The Sea": {
   "sha256": "95f36c6f942a76afa971f5e18dc1fdc43fc9b416fd3806b583406d834d5d21e6",
   "spell_level": 1,
-  "gap": "needs primitive: entangled or grappled condition",
+  "gap": "no combat effect: movement only",
   "tags": [
    "transmutation"
   ]

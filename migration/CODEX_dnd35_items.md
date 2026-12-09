@@ -86,22 +86,22 @@ be identical on the Python reference and the Rust kernel. With
 <!-- generated: python scripts/importers/codex_dnd35_items.py -->
 | Family | Distinct rows | Converted here | Kept by other_editions | Gap named |
 |---|---:|---:|---:|---:|
-| magic_item | 1449 | 276 | 74 | 1099 |
+| magic_item | 1449 | 280 | 74 | 1095 |
 | epic_item | 130 | 4 | 12 | 114 |
 
 | Rule kind | Rows |
 |---|---:|
 | weapon | 201 |
 | worn | 36 |
-| activated | 26 |
+| activated | 30 |
 | property | 14 |
 | staff | 11 |
 
 | Gap | Rows |
 |---|---:|
-| source: no combat effect found (keyword triage) | 547 |
+| source: no combat effect found (keyword triage) | 544 |
 | needs converter: spell effect not in a converted spell record | 158 |
-| armor item (max Dex and check penalty) | 85 |
+| armor item (max Dex and check penalty) | 83 |
 | needs primitive: skill modifier | 63 |
 | needs primitive: critical-hit damage rider | 54 |
 | needs primitive: speed modifier | 43 |
@@ -109,7 +109,7 @@ be identical on the Python reference and the Rust kernel. With
 | needs primitive: summoned creature | 32 |
 | needs primitive: line area | 24 |
 | needs primitive: ability damage or drain | 24 |
-| needs primitive: condition on the target | 24 |
+| needs primitive: condition on the target | 23 |
 | source: full text unreadable (OCR) | 17 |
 | needs primitive: damage to a creature that strikes the wearer | 17 |
 | source: no listed staff spell converts | 15 |

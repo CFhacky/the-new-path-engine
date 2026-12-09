@@ -199,11 +199,29 @@ def scope_of(rule):
     for e in rule["effects"]:
         who = "enemy" if e.get("target") == "other" else "caster"
         if e["op"] == "summon":
-            parts.append("one creature the encounter declares")
+            n = e.get("count", 1)
+            parts.append(("one creature" if n == 1 else f"{n} creatures") + " the encounter declares"
+                         + (" while the caster concentrates" if "concentration" in e else ""))
         elif e["op"] == "profile":
             n = len(e.get("offsets", [0]))
             kind = "ranged touch" if e.get("ranged") else "melee touch"
             parts.append(f"{kind} attack" + (f" x{n}" if n > 1 else ""))
+        elif e["op"] == "area":
+            # abilities.validate_area: what it lays, when it acts, how it moves.
+            kind = "area" if e["effects"] else "cloud (" + ", ".join(e["tags"]) + ")"
+            ops = ", ".join(dict.fromkeys(x["op"] for x in e["effects"]))
+            when = ("on each enemy that starts its turn inside" if e.get("pulse") == "occupant"
+                    else "on each enemy inside when cast and at each of the caster's turn starts")
+            if e.get("enter"):
+                when += ", and on each enemy that enters it"
+            moves = (f"; drifts {e['drift']} ft. a round" if "drift" in e
+                     else f"; moves {e['seek']} ft. a round toward the nearest living creature"
+                     if "seek" in e else "")
+            parts.append(f"{e['radius']}-ft.-radius {kind} on the "
+                         + ("enemy" if e.get("center") == "other" else "caster")
+                         + (f" ({ops})" if ops else "")
+                         + (f" for {e['rounds']} rounds" if "rounds" in e else "")
+                         + (", " + when + moves if ops else ""))
         elif "cone" in e:
             parts.append(f"{e['cone']}-ft. cone")
         elif "radius" in e:
@@ -244,6 +262,18 @@ def tag_effects(effects, tags):
         for k in ("on_hit", "contact"):
             if isinstance(e.get(k), list):
                 tag_effects(e[k], tags)
+
+
+def lasting(e):
+    """An effect's duration in rounds: its ``turns``; an entanglement's
+    ``rounds``; a persistent area's ``rounds``, or longer when an effect it
+    lays outlasts it (Shadow Binding: a one-round burst whose entanglement
+    lasts 1 round/level)."""
+    if e["op"] == "area":
+        return max([e.get("rounds", 0)] + [lasting(x) for x in e["effects"]])
+    if e["op"] == "entangle":
+        return e.get("rounds", 0)
+    return e.get("turns", 0)
 
 
 def compile_entry(name, level, *, spell_level, concentration, cost, attack=None, dc=None,
@@ -292,7 +322,7 @@ def compile_entry(name, level, *, spell_level, concentration, cost, attack=None,
     tag_effects(rule["effects"], tags)
     validate_rule(rule, cost)
     family_, book_, name_ = k.split("|", 2)
-    rounds = max([e.get("turns", 0) for e in rule["effects"]] + [0])
+    rounds = max([lasting(e) for e in rule["effects"]] + [0])
     receipt = dict(
         name=name_,
         book=book_,

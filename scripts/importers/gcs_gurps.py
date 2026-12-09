@@ -53,6 +53,7 @@ Idioms (all code, applied to every record alike):
 """
 
 import argparse
+import copy
 import importlib
 import json
 import re
@@ -63,9 +64,11 @@ from pathlib import Path
 
 if __package__:
     from . import gcs_gurps_lib as lib
+    from .codex_gurps3e_lib import translate
 else:  # pragma: no cover - script use
     sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1])]
     import gcs_gurps_lib as lib
+    from codex_gurps3e_lib import translate
 
 
 def _scripts(name):
@@ -398,7 +401,7 @@ def feature_effects(row, level, group):
             elif attribute in SENSES:
                 omitted.append(f"{attribute} {amount:+}")
             else:
-                raise Unsupported("needs primitive: GURPS attribute modifier (" + str(attribute) + ")")
+                raise Unsupported(translate.attribute_gap(str(attribute)))
         elif kind == "dr_bonus":
             torso, note = dr_feature(feature, amount)
             if note:
@@ -437,7 +440,7 @@ def feature_effects(row, level, group):
 
 # What a feature the fight turn does not use would need to matter there.
 WANTS = (
-    ("skill bonus", "needs primitive: skill modifier"),
+    ("skill bonus", translate.SKILL_GAP),
     ("spell skill bonus", "needs primitive: spell skill modifier"),
     ("reaction modifier", "needs primitive: reaction modifier"),
     ("situational modifier", "needs primitive: situational modifier"),
@@ -463,10 +466,12 @@ def no_rule(row, omitted):
 
 
 def _validate(rules):
-    validate_effect = _scripts("abilities").validate_effect
+    abilities = _scripts("abilities")
     for rule in rules.values():
+        if "seconds" in rule:
+            abilities.validate_seconds(rule)
         for e in rule["effects"]:
-            validate_effect(e, set())
+            abilities.validate_effect(e, set())
 
 
 def _group(name):
@@ -478,7 +483,140 @@ def _group(name):
 # ---------------------------------------------------------------------------
 
 
-def compile_trait(name, *, level=None, st=10, attack=0, usage=None, book=None):
+# ---------------------------------------------------------------------------
+# GURPS 4e power modifiers on an attack (Basic Set: Characters pp. B101-B117)
+# ---------------------------------------------------------------------------
+#
+# A sheet names them on a trait with an attack: params {"modifiers": [{"name":
+# "Takes Extra Time", "level": 1}, ...]}. Each changes the attack rule the way
+# its Basic Set entry changes the attack in play; a modifier's point cost is
+# not modelled (the engine has no character-point builder). One engine turn
+# of a GURPS fighter is one second (abilities.validate_seconds).
+#
+#   Takes Extra Time (B117)   level L: a Ready of 1 second, doubled for each
+#                             level after the first, then the attack: rule
+#                             "seconds" 2^(L-1) + 1 with "ready_time" (a Ready
+#                             is not Concentrate: no Will-3 roll)
+#   Increased Range (B106)    level L: Max x2, x5, x10, x20, ... (2-5-10)
+#   Reduced Range (B117)      level 1-3: Max /2, /5, /10
+#   Costs Fatigue (B113)      fp N: N fatigue every use of an instantaneous
+#                             ability such as Innate Attack
+#   Reduced Fatigue Cost (B110) level L: L fatigue less per use (not below 0)
+#   Takes Recharge (B117)     level 1-3: unavailable for 5 s, 15 s or 1 hour
+#                             between uses, or 2, 5 or 10 times the time the
+#                             ability takes, if longer (rule "cooldown": the
+#                             turns between uses less the turn of use)
+#   Unreliable (B117)         activation 5, 8, 11 or 14: a 3d6 roll at or
+#                             under it each use, else nothing happens
+#   Melee Attack (B112)       reach "C", "1", "C, 1" or "1, 2": the attack is
+#                             melee (no range); longer reaches are refused
+RANGE_STEPS = (2, 5, 10)
+RANGE_DIVISORS = {1: 2, 2: 5, 3: 10}
+RECHARGE = {1: (5, 2), 2: (15, 5), 3: (3600, 10)}
+ACTIVATION = (5, 8, 11, 14)
+MELEE_REACH = {"C": "close combat", "1": "reach 1", "C, 1": "reach C or 1",
+               "1, 2": "reach 1 or 2"}
+POWER_MODIFIERS = ("Takes Extra Time", "Increased Range", "Reduced Range", "Costs Fatigue",
+                   "Reduced Fatigue Cost", "Takes Recharge", "Unreliable", "Melee Attack")
+# What each other modifier of the Basic Set lists would need (codex rows).
+POWER_MODIFIER_GAPS = {
+    "Armor Divisor": ("needs primitive: DR bypass (armor divisor divides the target's "
+                      "DR; owner ruling pending)"),
+    "Accurate": "needs primitive: Aim maneuver (Accuracy adds only when aiming)",
+    "Inaccurate": "needs primitive: Aim maneuver (Accuracy adds only when aiming)",
+    "Area Effect": "needs primitive: area attack dodged by diving out (innate attack area)",
+    "Cone": "needs primitive: cone attack dodged by diving out (innate attack area)",
+    "Jet": "needs primitive: jet attack (range in yards set by damage, parryable)",
+    "Aura": "needs primitive: damage aura on contact",
+    "Emanation": "needs primitive: area attack centred on the user (innate attack area)",
+    "Rapid Fire": "needs primitive: rate of fire (extra hits by margin of success)",
+    "Follow-Up": "needs primitive: follow-up attack carried by another attack",
+    "Limited Use": "needs primitive: uses per day as a card pool on a GCS trait",
+    "Reduced Time": "source: not allowed on attack powers (halves an activation the "
+                    "engine models as already active)",
+    "Resistible": "needs primitive: resistance roll against a fixed attribute penalty",
+}
+
+
+def range_multiple(level):
+    return RANGE_STEPS[(level - 1) % 3] * 10 ** ((level - 1) // 3)
+
+
+def _level(m, low=1, high=99):
+    level = m.get("level")
+    if type(level) is not int or not low <= level <= high:
+        raise ValueError(f"{m['name']} level must be {low} to {high}")
+    return level
+
+
+def apply_power_modifiers(rule, modifiers):
+    """(rule, omitted) for an attack rule with GURPS 4e power modifiers."""
+    if not isinstance(modifiers, list):
+        raise ValueError("modifiers must be a list")
+    rule = copy.deepcopy(rule)
+    profiles = [e for e in rule.get("effects", []) if e.get("op") == "profile"]
+    if rule.get("time") != "main" or len(profiles) != 1 or len(rule["effects"]) != 1:
+        raise Unsupported("source: power modifiers apply to an attack (one main-action profile)")
+    effect = profiles[0]
+    omitted, unreliable = [], None
+    names = [m.get("name") if isinstance(m, dict) else None for m in modifiers]
+    if len(set(names)) != len(names):
+        raise ValueError("a power modifier is named twice")
+    for m in modifiers:
+        if not isinstance(m, dict) or m.get("name") not in POWER_MODIFIERS:
+            name = m.get("name") if isinstance(m, dict) else m
+            raise Unsupported(POWER_MODIFIER_GAPS.get(name, "source: power modifier with no "
+                                                      "rule for the fight turn"), str(name))
+        name = m["name"]
+        allowed = {"name", {"Costs Fatigue": "fp", "Unreliable": "activation",
+                            "Melee Attack": "reach"}.get(name, "level")}
+        if set(m) - allowed:
+            raise ValueError(f"unexpected {name} field " + ", ".join(sorted(set(m) - allowed)))
+        if name == "Takes Extra Time":
+            level = _level(m, 1, 10)
+            rule.update(seconds=2 ** (level - 1) + 1, ready_time=True)
+        elif name in ("Increased Range", "Reduced Range"):
+            if not effect.get("ranged"):
+                raise ValueError(name + " needs a ranged attack")
+            if name == "Increased Range":
+                effect["max_range"] = effect["max_range"] * range_multiple(_level(m, 1, 12))
+            else:
+                effect["max_range"] = max(1, effect["max_range"] // RANGE_DIVISORS[_level(m, 1, 3)])
+            omitted.append("1/2D range scales with Max (the engine keeps no 1/2D)")
+        elif name == "Costs Fatigue":
+            fp = m.get("fp")
+            if type(fp) is not int or not 1 <= fp <= 20:
+                raise ValueError("Costs Fatigue fp must be 1 to 20")
+            rule["fatigue"] = rule.get("fatigue", 0) + fp
+        elif name == "Reduced Fatigue Cost":
+            rule["fatigue"] = max(0, rule.get("fatigue", 0) - _level(m, 1, 20))
+        elif name == "Takes Recharge":
+            least, times = RECHARGE[_level(m, 1, 3)]
+            rule["cooldown"] = max(least, times * rule.get("seconds", 1)) - 1
+        elif name == "Unreliable":
+            unreliable = m.get("activation")
+            if unreliable not in ACTIVATION:
+                raise ValueError("Unreliable activation must be 5, 8, 11 or 14")
+            omitted.append("a failed activation may be retried each second for 1 FP")
+        elif name == "Melee Attack":
+            reach = m.get("reach")
+            if reach not in MELEE_REACH:
+                raise ValueError("Melee Attack reach must be " + ", ".join(MELEE_REACH))
+            for k in ("ranged", "max_range", "close_range"):
+                effect.pop(k, None)
+            if reach != "C":
+                omitted.append(f"{MELEE_REACH[reach]} (the engine uses the card's reach)")
+            omitted.append("the attack may parry")
+    if rule.get("fatigue") == 0:
+        del rule["fatigue"]
+    if unreliable is not None:
+        rule["effects"] = [dict(op="native_check", skill=unreliable, effects=rule["effects"])]
+    if "Reduced Fatigue Cost" in names and not rule.get("fatigue") and "Costs Fatigue" not in names:
+        raise ValueError("Reduced Fatigue Cost needs an ability that costs FP")
+    return rule, omitted
+
+
+def compile_trait(name, *, level=None, st=10, attack=0, usage=None, book=None, modifiers=None):
     path, row = find("trait", name, book)
     if level is None:
         level = int(row.get("levels") or 1)
@@ -492,12 +630,19 @@ def compile_trait(name, *, level=None, st=10, attack=0, usage=None, book=None):
     if row.get("weapons"):
         weapon = choose_weapon(row, usage)
         effect, notes = weapon_effect(weapon, st=st, attack=attack, level=level)
-        rules[label + (" (attack)" if effects else "")] = _attack_rule(effect)
+        attack_rule = _attack_rule(effect)
+        if modifiers:
+            attack_rule, notes2 = apply_power_modifiers(attack_rule, modifiers)
+            notes = notes + notes2
+        rules[label + (" (attack)" if effects else "")] = attack_rule
         omitted += notes + other_modes(row, weapon)
+    elif modifiers:
+        raise Unsupported("source: power modifiers apply to an attack (one main-action profile)")
     if not rules:
         no_rule(row, omitted)
     _validate(rules)
-    return rules, receipt(path, row, level=level, omitted=omitted)
+    extra = dict(modifiers=copy.deepcopy(modifiers)) if modifiers else {}
+    return rules, receipt(path, row, level=level, omitted=omitted, **extra)
 
 
 def compile_gear(name, *, st=10, attack=0, usage=None, book=None):
@@ -582,6 +727,24 @@ def compile_technique(name, *, base, points=0, book=None):
 
 COST_RANGE = re.compile(r"^(\d+)\s*-\s*(\d+|magery)$", re.I)
 CAST_TIMES = {"1 sec", "1-3 sec"}
+# A fixed casting time of two or more seconds: the rule's "seconds".
+MULTI_SECOND = re.compile(r"([2-9]|[1-9]\d+) sec")
+# What the GURPS Magic (4e) description of a multi-second attack spell states
+# beyond its GCS weapon record, recorded on the receipt so a dropped rider is
+# named (Magic pp. 78, 194, 200).
+FACING = "the caster must face the target (no facing in the engine)"
+JET_RANGE = "jet range in yards set by the energy (the GCS record is a reach weapon)"
+SPELL_NOTES = {
+    "Breathe Fire": [FACING, JET_RANGE, "cast without hand gestures"],
+    "Breathe Steam": [FACING, JET_RANGE, "cast without hand gestures",
+                      "knockback and blinding on a face hit (as Steam Jet)",
+                      "double damage to creatures of flame or ice (as Steam Jet)"],
+    "Spit Acid": [FACING, JET_RANGE, "cast without hand gestures",
+                  "knockback and blinding on a face hit (as Acid Jet)",
+                  "cannot be parried"],
+    "Lightning Stare": [FACING, "range 2 yards per energy (the GCS record is a reach weapon)",
+                        "cast without hand gestures"],
+}
 
 
 def compile_spell(name, *, level, energy=1, attack=0, magery=0, st=10, book=None):
@@ -595,8 +758,9 @@ def compile_spell(name, *, level, energy=1, attack=0, magery=0, st=10, book=None
     if type(level) is not int or type(energy) is not int or energy < 1:
         raise ValueError("spell level and energy required")
     time = (row.get("casting_time") or "").strip().casefold()
-    if time not in CAST_TIMES:
-        raise Unsupported("needs primitive: multi-second casting (" + time + ")")
+    seconds = MULTI_SECOND.fullmatch(time)
+    if time not in CAST_TIMES and not seconds:
+        raise Unsupported("source: casting time " + time + " (not a fixed number of seconds)")
     cost = (row.get("casting_cost") or "").strip()
     m = COST_RANGE.match(cost)
     if m:
@@ -611,8 +775,13 @@ def compile_spell(name, *, level, energy=1, attack=0, magery=0, st=10, book=None
     effect, omitted = weapon_effect(choose_weapon(row), st=st, attack=attack, energy=energy)
     rule = dict(time="main", manual=True, fatigue=energy,
                 effects=[dict(op="native_check", skill=level, effects=[effect])])
+    if seconds:
+        # Multi-second casting (abilities.validate_seconds): one main action
+        # per second of Concentrate, the roll at the end of the last.
+        rule["seconds"] = int(seconds[1])
     if time == "1-3 sec":
         omitted.append("missile charged and thrown in one main action")
+    omitted += [n for n in SPELL_NOTES.get(row.get("name"), []) if n not in omitted]
     rules = {lib.row_name(row): rule}
     _validate(rules)
     return rules, receipt(path, row, energy=energy, omitted=omitted)

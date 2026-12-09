@@ -194,7 +194,11 @@ ENERGY = {"DAMAGE_TYPE_FIRE": "fire", "DAMAGE_TYPE_COLD": "cold", "DAMAGE_TYPE_A
 UNTYPED = {"DAMAGE_TYPE_MAGICAL": "untyped", "DAMAGE_TYPE_UNTYPED": "untyped"}
 PHYSICAL = {"DAMAGE_TYPE_BLUDGEONING", "DAMAGE_TYPE_PIERCING", "DAMAGE_TYPE_SLASHING"}
 SAVES = {"SAVING_THROW_FORT": "fort", "SAVING_THROW_REFLEX": "ref", "SAVING_THROW_WILL": "will"}
-BUFF_STATS = {"ACIncrease": "ac", "AttackIncrease": "accuracy", "DamageIncrease": "bonus"}
+# EffectConcealment(nPercentage[, nMissType]) is a miss chance on the holder
+# (prc_inc_effect.nss:414-418), the engine's "concealment" modifier
+# (abilities.CONCEALMENT_MOD).
+BUFF_STATS = {"ACIncrease": "ac", "AttackIncrease": "accuracy", "DamageIncrease": "bonus",
+              "Concealment": "concealment"}
 # nwscript.nss EffectAbilityIncrease(nAbility, nModifyBy): one score's
 # ability modifier (abilities.py ABILITIES).
 ABILITY_STATS = {"ABILITY_STRENGTH": "str", "ABILITY_DEXTERITY": "dex", "ABILITY_CONSTITUTION": "con",
@@ -580,6 +584,9 @@ def compile_effects(record, variant, setup, attack, rule_name):
                 value, stats = int(m[1]), ["bonus"]
             else:
                 value, stats = e.args[0], [BUFF_STATS[e.name]]
+                if e.name == "Concealment" and len(e.args) > 1 and e.args[1] != 0 and \
+                        _sym(e.args[1]) != "MISS_CHANCE_TYPE_NORMAL":
+                    raise Unsupported("needs primitive: miss chance against one attack kind")
                 if e.name == "AttackIncrease" and len(e.args) > 1 and \
                         _sym(e.args[1]) != "ATTACK_BONUS_MISC":
                     raise Unsupported("idiom: attack bonus for one hand")

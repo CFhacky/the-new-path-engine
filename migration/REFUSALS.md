@@ -166,6 +166,23 @@ Persistent area abilities run on the kernel (roster.Turn.area and area_tick, ros
 | --- | --- | --- | --- |
 | `check_effects` | `area record on {name}` | 1 | no |
 | `area_tick` | `area zone` | 1 | no |
+| `enter_areas` | `area zone` | 1 | no |
+| `move_area` | `area zone` | 3 | no |
+
+### entangle-records
+
+Scope: **input guard**.
+
+The entangle op runs on the kernel (abilities.Turn.entangle, escape and entangle_tick, abilities.py:3300-3440). abilities.validate_entangle rejects an entangle effect with keys or values the engine never runs (abilities.py:1064), and the unit's entangled record is only ever built by Turn.entangle; the kernel refuses a malformed effect, a malformed record, and a zone-bound record whose zone has no end.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_effects` | `entangle record on {name}` | 1 | no |
+| `check_unit` | `entanglement record` | 1 | no |
+| `entangle` | `entangle grapple` | 1 | no |
+| `escape` | `entanglement record` | 1 | no |
+| `entangle_tick` | `entanglement zone` | 1 | no |
+| `entangle_tick` | `entanglement record` | 1 | no |
 
 ### field-without-target
 
@@ -607,7 +624,6 @@ Records the turn reads while resolving (effects, profiles, holds, Ready triggers
 | `effect` | `disarm without an opponent` | 1 | no |
 | `base_effect` | `{op} effect without a target` | 1 | no |
 | `base_effect` | `release without a hold` | 2 | no |
-| `base_effect` | `grapple bonus` | 1 | no |
 | `base_effect` | `hold recharge` | 1 | no |
 | `base_effect` | `{op} bonus` | 1 | no |
 | `base_effect` | `trip follow-up` | 1 | no |
@@ -622,6 +638,8 @@ Records the turn reads while resolving (effects, profiles, holds, Ready triggers
 | `base_effect` | `purge without a matching condition` | 1 | no |
 | `base_effect` | `{op} record` | 4 | no |
 | `profile_offsets` | `profile offsets` | 1 | no |
+| `grapple_defense` | `grapple bonus` | 1 | no |
+| `escape` | `release without a hold` | 2 | no |
 | `profile` | `profile without a target` | 1 | no |
 | `profile` | `profile key {key}` | 1 | no |
 | `swing` | `profile dice` | 1 | no |
@@ -645,6 +663,16 @@ Shapes abilities.py validation rejects before a fight: validate_creature_type (a
 | `creature_type_gate` | `by_type branch` | 2 | no |
 | `base_effect` | `creature type filter on {op}` | 1 | no |
 
+### card-alignment-shape
+
+Scope: **input guard**.
+
+abilities.validate_alignment rejects a card alignment outside abilities.ALIGNMENTS ('invalid alignment') before a fight. A card without an alignment is a rule outcome, not this class: both engines reject 'alignment filter needs the target's alignment' when an alignment test meets it.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `creature_type_gate` | `card alignment` | 1 | no |
+
 ### by-type-cone
 
 Scope: **M2 explicit refusal**.
@@ -666,12 +694,23 @@ Shapes abilities.py validation rejects before a fight: validate_quick_contest (a
 | `check_effects` | `quick_contest record on {name}` | 1 | no |
 | `quick_contest` | `quick_contest record` | 1 | no |
 
+### multi-second-casting-shapes
+
+Scope: **input guard**.
+
+Shapes abilities.py validation rejects before a fight: validate_seconds (a main-action rule of 2 to 3600 seconds, not full_round, an optional boolean ready_time, which needs seconds), and the unit's casting record that abilities.Turn.fire writes (rule name, seconds left >= 1, hp, turn, optional distracted flag). A caster without Will or IQ owing a concentration roll is a rule outcome, not this class: both engines reject 'concentration needs the caster's Will'.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_sheet` | `multi-second casting on {name}` | 2 | no |
+| `check_unit` | `casting record` | 1 | no |
+
 ## Totals
 
-Sites: 277.
+Sites: 293.
 
 - M2 port: 1
 - M2 explicit refusal: 16
-- input guard: 247
+- input guard: 263
 - per value: 5
 - reference failure: 8

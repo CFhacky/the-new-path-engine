@@ -66,11 +66,11 @@ Metadata supplies the delivery:
 
 Conditions come from `templeplus_lib/conditions.py`:
 
-- **TemplePlus and Sagenlicht Python modifiers.** These are `PythonModifier`/`SpellPythonModifier` hooks and the spell_utils helpers (`AddAcBonus`, `AddSaveBonus`, `AddToHitBonus`, ...). `ET_OnGetAC` becomes `ac`, `ET_OnToHitBonus2` becomes `accuracy`, `ET_OnSaveThrowLevel` becomes `fort`/`ref`/`will` (all three, or the one named by the event key), and `ET_OnDealingDamage` becomes damage `bonus`. A turn-status hook that empties the action hourglass becomes `skip`.
+- **TemplePlus and Sagenlicht Python modifiers.** These are `PythonModifier`/`SpellPythonModifier` hooks and the spell_utils helpers (`AddAcBonus`, `AddSaveBonus`, `AddToHitBonus`, ...). `ET_OnGetAC` becomes `ac`, `ET_OnToHitBonus2` becomes `accuracy`, `ET_OnSaveThrowLevel` becomes `fort`/`ref`/`will` (all three, or the one named by the event key), and `ET_OnDealingDamage` becomes damage `bonus`. A turn-status hook that empties the action hourglass becomes `dazed` (no actions, defenses kept; a condition that is also helpless gaps on its other hooks).
 - **Bookkeeping hooks.** Tooltips, countdowns, dispel and teleport handlers, and death signals are ignored after their bodies are checked to hold no bonus.
 - **Ability scores.** `ET_OnAbilityScoreLevel` hooks keyed `EK_STAT_*` and the `AddAbilityBonus`/`AddAbilityPenalty` helpers become `mod` on `str` ... `cha` (see migration/D35E_IMPORT.md "Ability scores"). A penalty that stops at a score of 1 is a gap (`ability score floor of 1`).
 - **Bonus values.** A value is a constant or a condition argument (`args.get_arg(n)`). It is resolved from the `condition_add_with_args` call.
-- **Base-game conditions.** These come from OpenTemple's C# port. Handlers that only keep books, and callbacks whose bodies only float text, are ignored. `turnBasedStatusInitNoActions` becomes `skip`. Every other C# callback is a gap.
+- **Base-game conditions.** These come from OpenTemple's C# port. Handlers that only keep books, and callbacks whose bodies only float text, are ignored. `turnBasedStatusInitNoActions` becomes `dazed` (no actions, defenses kept, as sp-Daze; `QUE_Helpless` and `GetAC` handlers are gaps). Every other C# callback is a gap.
 
 A condition converts only when every hook maps. A partial condition is refused. When a save or SR roll would cover more than one engine modifier, the conversion is refused, because the engine would roll once for each modifier.
 

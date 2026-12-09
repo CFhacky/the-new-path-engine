@@ -269,7 +269,10 @@ class KernelParity(unittest.TestCase):
                             u["native"]["hp"] = 60
                         log = same_turn(self, self.exe, state, plan)
                         if plan:
-                            self.assertTrue(any(e.get("ability") == plan["main"]
+                            # A multi-second spell starts its casting on the
+                            # first turn (abilities.validate_seconds).
+                            key = "casting" if rule.get("seconds") else "ability"
+                            self.assertTrue(any(e.get(key) == plan["main"]
                                                 for e in log["events"]))
                         else:
                             groups = {m["group"] for m in state["units"][1]["mods"]}

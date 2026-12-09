@@ -467,10 +467,10 @@
      "on_hit": [
       {
        "dc": "{15+str}",
-       "group": "daze.skip",
+       "group": "daze.dazed",
        "op": "mod",
        "save": "fort",
-       "stat": "skip",
+       "stat": "dazed",
        "target": "other",
        "until": "end",
        "value": 1
@@ -2056,11 +2056,11 @@
     {
      "cl": "{level}",
      "dc": "{11+key}",
-     "group": "daze.skip",
+     "group": "daze.dazed",
      "op": "mod",
      "save": "will",
      "sr": true,
-     "stat": "skip",
+     "stat": "dazed",
      "target": "other",
      "until": "end",
      "value": 1
@@ -2928,11 +2928,11 @@
     {
      "cl": "{level}",
      "dc": "{12+key}",
-     "group": "daze.skip",
+     "group": "daze.dazed",
      "op": "mod",
      "save": "will",
      "sr": true,
-     "stat": "skip",
+     "stat": "dazed",
      "target": "other",
      "turns": 2,
      "until": "end",
@@ -3230,11 +3230,11 @@
     {
      "cl": "{level}",
      "dc": "{12+key}",
-     "group": "daze.skip",
+     "group": "daze.dazed",
      "op": "mod",
      "save": "will",
      "sr": true,
-     "stat": "skip",
+     "stat": "dazed",
      "target": "other",
      "until": "end",
      "value": 1
@@ -3399,7 +3399,7 @@
  "power|Expanded Psionics Handbook|Entangling Ectoplasm": {
   "omits": [
    "the ranged touch attack",
-   "entangled movement limits"
+   "Medium or smaller targets only"
   ],
   "params": [],
   "rule": {
@@ -3408,22 +3408,10 @@
    },
    "effects": [
     {
-     "group": "entangled.accuracy",
-     "op": "mod",
-     "stat": "accuracy",
-     "target": "other",
-     "turns": 5,
-     "until": "end",
-     "value": -2
-    },
-    {
-     "group": "entangled.ac",
-     "op": "mod",
-     "stat": "ac",
-     "target": "other",
-     "turns": 5,
-     "until": "end",
-     "value": -2
+     "group": "entangling_ectoplasm",
+     "op": "entangle",
+     "rounds": 5,
+     "target": "other"
     }
    ],
    "manual": true,
@@ -3688,11 +3676,11 @@
     {
      "cl": "{level}",
      "dc": "{12+key}",
-     "group": "daze.skip",
+     "group": "daze.dazed",
      "op": "mod",
      "save": "will",
      "sr": true,
-     "stat": "skip",
+     "stat": "dazed",
      "target": "other",
      "until": "end",
      "value": 1
@@ -4463,7 +4451,7 @@
     "effects": [
      {
       "op": "mod",
-      "stat": "phase",
+      "stat": "concealment",
       "until": "encounter",
       "value": 50
      }
@@ -4502,7 +4490,7 @@
     "effects": [
      {
       "op": "mod",
-      "stat": "phase",
+      "stat": "concealment",
       "until": "encounter",
       "value": 20
      }

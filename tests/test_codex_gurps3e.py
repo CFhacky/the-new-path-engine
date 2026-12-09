@@ -243,7 +243,7 @@ class Conversion(unittest.TestCase):
         self.assertEqual(g.codex_gap("gurps 3e", "gurps3e_spell", "GURPS Magic (3e)", "Stun"),
                          "needs primitive: GURPS stun (a roll each turn to recover)")
         self.assertEqual(g.codex_gap("gurps 3e", "gurps3e_spell", "GURPS Magic (3e)", "Sleep"),
-                         "needs primitive: multi-second casting (3 seconds)")
+                         "needs primitive: helplessness that ends when the subject is struck")
         for family, book, name in g.codex_rows():
             gap = g.codex_gap("gurps 3e", family, book, name) or ""
             self.assertNotIn("quick contest", gap)
@@ -252,7 +252,8 @@ class Conversion(unittest.TestCase):
         self.assertEqual(g.codex_gap("gurps 3e", "gurps3e_item", "GURPS Magic Items 2 (3e)",
                                      "Medusa Helm"), "needs primitive: hit-location DR (head)")
         self.assertEqual(g.codex_gap("gurps 3e", "gurps3e_spell", "GURPS Magic (3e)", "Wisdom"),
-                         "needs primitive: GURPS attribute modifier (IQ)")
+                         "needs primitive: GURPS attribute modifier (IQ; no approved conversion to "
+                         "the d20 ability-score modifier)")
 
     def test_plugin_contract(self):
         self.assertTrue(g.codex_converted("gurps 3e", "gurps3e_creature", "GURPS Bestiary (3e)", "Wolf"))
@@ -331,7 +332,10 @@ class KernelParity(unittest.TestCase):
                         state["sheets"][0]["card"]["native_attributes"] = dict(ht=11, iq=12)
                         log = same_turn(self, self.exe, state, plan)
                         if not passive:
-                            self.assertTrue(any(e.get("ability") == plan["main"]
+                            # A multi-second spell starts its casting on the
+                            # first turn (abilities.validate_seconds).
+                            key = "casting" if rule.get("seconds") else "ability"
+                            self.assertTrue(any(e.get(key) == plan["main"]
                                                 for e in log["events"]))
                 kinds[x["kind"]] += 1
                 inner = rule["effects"][0]

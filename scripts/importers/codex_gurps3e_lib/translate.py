@@ -25,7 +25,24 @@ Spell table fields:
   resist    resisting attribute of a "resisted" spell (abilities.RESIST)
   effects   [(stat, value)] modifiers a resisted spell puts on the subject;
             with ``energy``, the value is per point of energy spent
+  seconds   casting time of two or more seconds: the rule's ``seconds``
+            (abilities.validate_seconds, one main action of Concentrate per
+            second, the roll at the end of the last)
+  hexes_per jet range in hexes per point of energy (default: the dice per
+            point, "range equal to the number of dice")
+  damage    (dice, adds, engine kind) per point of energy a resisted spell
+            deals as an ``energy`` packet when it overcomes the subject
   omitted   what the text states that the rule leaves out
+
+An "area" spell (kind "area") is a persistent ``area`` (scripts/abilities.py)
+cast on the subject's hex: ``rings`` rings of hexes cost the base cost times
+the rings (GURPS Basic Set 3e revised p. 149, The Area of Effect), at least
+``min_cost``; ``intensity`` scales base cost and damage where the text
+offers it ("for double base cost ... 2d-2"). A creature in ring k stands
+3k feet from the centre, so the area's radius is 3(rings-1) feet (1 foot for
+a single hex). Damage that "armor protects in the usual fashion" is a
+``physical`` packet (DR applies). One engine turn is one second, so a
+duration of one minute is 60 rounds.
 
 A "resisted" spell is a ``quick_contest`` (scripts/abilities.py) of the spell
 skill against the subject's attribute, by the Resisted Spells rule of GURPS
@@ -37,6 +54,26 @@ the caller folds into ``skill``, as with weapon Accuracy.
 """
 
 import re
+
+# Gap tags for rows the engine's d20 modifiers do not cover. The ability-score
+# modifier (abilities.ABILITIES, D35E modDiffs) moves d20 values derived from
+# a card's D&D scores, and the skill modifier names D35E skills
+# (skill_check.SKILL_NAMES); GURPS attributes and skills derive other values
+# (thrust and swing damage, hit points, Basic Speed, skill levels), native
+# checks read no modifier, and no GURPS-to-d20 attribute or skill conversion
+# is approved (migration/GM_RULINGS_REQUIRED.md).
+def attribute_gap(names):
+    return ("needs primitive: GURPS attribute modifier (" + names
+            + "; no approved conversion to the d20 ability-score modifier)")
+
+
+SKILL_GAP = ("needs primitive: GURPS skill modifier (the d20 skill modifier names D35E skills; "
+             "GURPS native checks read no modifier)")
+# Area-class spells: the area is bought per hex of radius and lasts GURPS
+# seconds or minutes; the persistent-area primitive ticks once per engine
+# turn, and there is no GURPS second to engine turn mapping.
+AREA_GAP = ("needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine "
+            "turn mapping for its duration)")
 
 SPELLS = {
     # Grimoire (3e). Touch spells: "Caster must touch the subject"; damage
@@ -122,6 +159,62 @@ SPELLS = {
     # Magic (3e) p. 28: Move and Dodge each drop 1 per energy point spent;
     # cost 1 to 4; 1 minute. Dodge is the hybrid
     # ``dodge`` modifier; the engine has no Move modifier.
+    # Magic and Grimoire (3e): breath spells. "Similar to" the jet named, each point of
+    # energy buying the dice stated; rolls to hit against DX-2 or Magic Breath
+    # (the caller's ``attack``); 2 seconds to cast; cost 1 to 4, cannot be
+    # maintained. Range: the jet's, equal to the number of dice.
+    "Breathe Fire": dict(kind="jet", seconds=2, energy=(1, 4), per=(1, 1), dtype="fire",
+                         omitted=["the caster must face the target (no facing in the engine)",
+                                  "cast without hand gestures"]),
+    "Breathe Steam": dict(kind="jet", seconds=2, energy=(1, 4), per=(1, 0), dtype=None,
+                          omitted=["the caster must face the target (no facing in the engine)",
+                                   "cast without hand gestures",
+                                   "scalding damage carries no engine damage kind",
+                                   "knockback (Steam Jet, as Snow Jet)",
+                                   "blinding on a face hit (no hit locations)"]),
+    "Spit Acid": dict(kind="jet", seconds=2, energy=(1, 4), per=(1, 0), dtype="acid",
+                      omitted=["the caster must face the target (no facing in the engine)",
+                               "cast without hand gestures",
+                               "knockback (Acid Jet, as Snow Jet)",
+                               "blinding on a face hit (no hit locations)"]),
+    # 1d per point of energy, 2 hexes of range per point; electricity.
+    "Lightning Stare": dict(kind="jet", seconds=2, energy=(1, 4), per=(1, 0),
+                            dtype="electricity", hexes_per=2,
+                            omitted=["the caster must face the target with both eyes (no facing)",
+                                     "cast without hand gestures"]),
+    # Magic (3e): resisted by HT; 1 energy per die of damage, up to 3; 3
+    # seconds; armor does not protect (a cold packet ignores DR).
+    "Frostbite": dict(kind="resisted", resist="ht", seconds=3, energy=(1, 3),
+                      damage=(1, 0, "cold"), effects=[],
+                      omitted=["damage limited to the part touched when cast by Mage's Touch",
+                               "skill -1 per hex to a subject the caster cannot touch (fold into skill)",
+                               "the subject's Magic Resistance and Strong or Weak Will",
+                               "critical failure (backfire)"]),
+    # Magic (3e) Sickness: resisted by HT; the subject may run but do nothing
+    # else (the ``forgo_turn`` modifier: no actions, defenses kept); 1 minute;
+    # cost 3; 4 seconds to cast.
+    "Sickness": dict(kind="resisted", resist="ht", seconds=4, cost=3, effects=[("forgo_turn", 1)],
+                     omitted=["the subject may run at half speed (no movement on a forgone turn)",
+                              "the subject may maintain existing spells",
+                              "1 minute duration taken as the whole encounter",
+                              "skill -1 per hex to a subject the caster cannot touch (fold into skill)",
+                              "the subject's Magic Resistance and Strong or Weak Will",
+                              "critical failure (backfire)"]),
+    # Grimoire (3e) Rain of Stones: 1d-1 crushing per turn to all in the area,
+    # on their own turns; armor protects; base cost 1 (minimum 2), double base
+    # cost for 2d-2; 1 minute.
+    "Rain of Stones": dict(kind="area", base=1, min_cost=2, damage=(1, -1), intensity=(1, 2),
+                           rounds=60,
+                           omitted=["outdoors only", "half damage for less than a whole turn in "
+                                    "the area", "a shield held overhead blocks it",
+                                    "damage to objects and buildings", "maintenance"]),
+    # Magic (3e) Hail: big hailstones for 5 times the cost (base cost 1),
+    # 1d-2 crushing per turn; 1 minute.
+    "Hail": dict(kind="area", base=1, min_cost=1, damage=(1, -2), intensity=(1, 1), rounds=60,
+                 omitted=["outdoors, above freezing", "Will roll each turn for concentrating "
+                          "wizards in the hail (the engine's Will-3 roll applies only to injury "
+                          "and active defense)", "the ordinary hail at 1/5 cost (distraction only)",
+                          "maintenance"]),
     "Hinder": dict(kind="resisted", resist="ht", energy=(1, 4), effects=[("dodge", -1)],
                    omitted=["Move reduced by 1 per point of energy (no Move modifier)",
                             "1 minute duration taken as the whole encounter",
@@ -136,17 +229,23 @@ SPELL_GAPS = {
     "Explode": "source: affects objects only",
     "Rive": "source: affects objects only",
     "Toughen": "source: affects objects only",
-    "Lightning Whip": "needs primitive: multi-second casting (2 seconds)",
-    "Electric Weapon": "needs primitive: multi-second casting (2 seconds)",
-    "Electric Missiles": "needs primitive: multi-second casting (3 seconds)",
-    "Icy Missiles": "needs primitive: multi-second casting (3 seconds)",
-    "Lightning Stare": "needs primitive: multi-second casting (2 seconds)",
-    "Icy Breath": "needs primitive: multi-second casting (2 seconds)",
-    "Breathe Steam": "needs primitive: multi-second casting (2 seconds)",
-    "Spit Acid": "needs primitive: multi-second casting (2 seconds)",
+    "Lightning Whip": "needs primitive: weapon created by a spell",
+    "Electric Weapon": "needs primitive: per-weapon modifier (electrical damage rider)",
+    "Electric Missiles": "needs primitive: per-weapon modifier (electrical damage rider)",
+    "Icy Missiles": "needs primitive: per-weapon modifier (damage rider on missiles)",
+    "Flaming Weapon": "needs primitive: per-weapon modifier (burning damage rider)",
+    "Flaming Missiles": "needs primitive: per-weapon modifier (damage rider on missiles)",
+    "Icy Weapon": "needs primitive: per-weapon modifier (damage rider)",
+    "Burning Death": "needs primitive: damage each turn on a failed HT roll (GURPS roll, not a d20 save)",
+    "Rotting Death": "needs primitive: damage each turn on a failed HT roll (GURPS roll, not a d20 save)",
+    "Dehydrate": "needs primitive: untyped damage armor does not stop",
+    "Rain of Fire": "needs primitive: burning damage that armor protects against (typed packet with DR)",
+    "Rain of Acid": "needs primitive: burning damage that armor protects against (typed packet with DR)",
+    "Icy Breath": "source: range not stated",
     "Breathe Radiation": "needs primitive: radiation dose",
     "Radiation Jet": "needs primitive: radiation dose",
-    "Ball of Lightning": "needs primitive: persistent area of effect",
+    "Ball of Lightning": ("needs primitive: moving area steered by the caster "
+                          "(explodes on contact or command)"),
     "Mud Jet": "needs primitive: knockback",
     "Snow Jet": "needs primitive: knockback",
     "Flaming Armor": "needs primitive: damage aura (backlash on melee hit)",
@@ -156,7 +255,7 @@ SPELL_GAPS = {
     "Strengthen Will": "needs primitive: Will modifier against spells",
     "Stop Bleeding": "needs primitive: bleeding",
     "Initiative": "source: acts on the caster's creations, no combat effect of its own",
-    "Distant Blow": "needs primitive: multi-second casting (3 seconds)",
+    "Distant Blow": "needs primitive: weapon reach extended by a spell (infinite reach to one subject)",
     "Hardiness": "needs primitive: blocking spell (single-attack defense behind a spell roll)",
     "Block": "needs primitive: blocking spell (single-attack defense behind a spell roll)",
     "Deathtouch": "needs primitive: damage that ignores PD and DR",
@@ -168,14 +267,14 @@ SPELL_GAPS = {
     "Sound Jet": "needs primitive: stun on a failed HT roll",
     "Thunderclap": "needs primitive: deafening on a failed HT roll",
     "Missile Shield": "needs primitive: immunity to missiles",
-    "Might": "needs primitive: GURPS attribute modifier (ST)",
-    "Dexterity": "needs primitive: GURPS attribute modifier (DX)",
-    "Vigor": "needs primitive: GURPS attribute modifier (HT)",
+    "Might": attribute_gap("ST"),
+    "Dexterity": attribute_gap("DX"),
+    "Vigor": attribute_gap("HT"),
     "Resist Pain": "needs primitive: stun and shock immunity",
     "Shatter": "source: affects objects only",
     "Curse-Missile": "needs primitive: missile carrying another spell (thrown before the resistance roll)",
     # Recovered-text rows of GURPS Magic (3e) the class/time fallback calls utility.
-    "Wisdom": "needs primitive: GURPS attribute modifier (IQ)",
+    "Wisdom": attribute_gap("IQ"),
     "Alertness": "needs primitive: sense roll modifier",
     "Reverse Missiles": "needs primitive: missile reflection",
     "Winged Knife": "source: damage and energy depend on the thrown weapon",
@@ -331,18 +430,18 @@ ITEM_GAPS = {
     "Bomb-Prodd": "needs primitive: thrown missile with an area burst",
     "Gremlin Gems": "needs primitive: thrown missile with an area burst",
     "Animate Armor": "needs primitive: animated servant (Golem)",
-    "Demon Armor": "needs primitive: GURPS attribute modifier (ST, HT)",
-    "Equestrian Armor": "needs primitive: GURPS attribute modifier (ST, HT, DX)",
+    "Demon Armor": attribute_gap("ST, HT"),
+    "Equestrian Armor": attribute_gap("ST, HT, DX"),
     "Evasive Armor": "needs primitive: DR against one damage type (chainmail vs. impaling)",
-    "Sun King's Armor": "needs primitive: GURPS attribute modifier (ST)",
+    "Sun King's Armor": attribute_gap("ST"),
     "Scabbard": "source: component spells only (PD and DR not stated)",
     "Dragonhide": "source: PD and DR set by the source dragon's age",
     "Elven Silversilk": "needs primitive: DR against one damage type (chainmail vs. impaling)",
-    "Satyr's Feet": "needs primitive: GURPS attribute modifier (DX)",
-    "Brawler's Gauntlets": "needs primitive: GURPS attribute modifier (ST)",
-    "Gawain's Belt": "needs primitive: GURPS attribute modifier (ST, HT)",
-    "Pugilist's Gloves": "needs primitive: skill modifier",
-    "Kickboxer's Shirt": "needs primitive: skill modifier",
+    "Satyr's Feet": attribute_gap("DX"),
+    "Brawler's Gauntlets": attribute_gap("ST"),
+    "Gawain's Belt": attribute_gap("ST, HT"),
+    "Pugilist's Gloves": SKILL_GAP,
+    "Kickboxer's Shirt": SKILL_GAP,
     "Stonefist Bracers": "needs primitive: per-weapon modifier (unarmed damage by ST)",
     "Hotfinger Ring": "needs primitive: per-weapon modifier (unarmed burning damage)",
     "Frenzy": "needs primitive: forced All-Out Attack (no active defense)",
@@ -355,23 +454,23 @@ ITEM_GAPS = {
     "Swashbuckler’s Boots": "needs primitive: per-weapon modifier (kick)",
     "Bowsword": "source: Accuracy and Puissance not quantified",
     "Tortoise Shell": "needs primitive: PD bonus capped at a maximum",
-    "Cruel Cesti": "needs primitive: GURPS attribute modifier (ST)",
-    "Bearclaw Cesti": "needs primitive: GURPS attribute modifier (ST)",
-    "Heddsmann's Axe": "needs primitive: GURPS attribute modifier (DX, ST)",
+    "Cruel Cesti": attribute_gap("ST"),
+    "Bearclaw Cesti": attribute_gap("ST"),
+    "Heddsmann's Axe": attribute_gap("DX, ST"),
     "Magical Masks": "source: three different masks in one entry",
     # Recovered-text rows of Magic Items 2 and 3 (3e): armor and helms whose PD
     # and DR come with more than ARMOR converts.
     "Armor of the Grand Caliph": "needs primitive: energy resistance (fire and heat)",
-    "Nimble Plate": "needs primitive: GURPS attribute modifier (DX)",
+    "Nimble Plate": attribute_gap("DX"),
     "Rainbow Chainmail": "needs primitive: DR against one damage type (chainmail vs. impaling)",
     "Rubber Armor": "needs primitive: attack rebound (swinging attacks turned on the attacker)",
-    "Strombolt’s Armor": "needs primitive: GURPS attribute modifier (ST, HT)",
+    "Strombolt’s Armor": attribute_gap("ST, HT"),
     "Helm of Awareness": "needs primitive: hit-location DR (head)",
     "Helm of Command": "needs primitive: hit-location DR (head)",
     "Helm of Fortitude": "needs primitive: hit-location DR (head)",
     "Medusa Helm": "needs primitive: hit-location DR (head)",
     "Wondrous Waterhelm": "needs primitive: hit-location DR (head)",
-    "Ogre’s Shoulders": "needs primitive: GURPS attribute modifier (ST)",
+    "Ogre’s Shoulders": attribute_gap("ST"),
     "Chainmail Bikini": "source: protection given as chainmail (PD and DR not stated)",
     "Watch Spider": "needs primitive: animated servant (Golem)",
     "Animate Furniture": "needs primitive: animated servant (Golem)",
@@ -388,13 +487,13 @@ ITEM_GAPS = {
     "Quantrill's Pistol": "source: base firearm not in the GCS Basic Set records",
     "Orcbalm": "source: healing amount not stated (energy of the Major Healing effect)",
     "Cesti of Giant Fists": "needs primitive: doubled swing damage",
-    "Staff of Cursing": "needs primitive: multi-second casting (Curse)",
+    "Staff of Cursing": "source: casts Curse, which has no hand translation",
     "Explosive Arrows": "needs primitive: explosion (damage in adjacent hexes)",
     "One-Stroke Axe": "source: damage applies to plants only",
     "Peacemaker’s Staff": "needs primitive: forced Pacifism over an area (Contest of Wills)",
     "Centaur’s Bow": "needs primitive: mounted-combat modifiers",
-    "Swashbuckler’s Cloak": "needs primitive: skill modifier",
-    "Juggling Gloves": "needs primitive: skill modifier",
+    "Swashbuckler’s Cloak": SKILL_GAP,
+    "Juggling Gloves": SKILL_GAP,
 }
 
 
@@ -416,15 +515,34 @@ def spell_gap(name, fields):
     if "resist" in resist:
         return resisted_gap(name, f)
     if "area" in klass or "area" in resist:
-        return "needs primitive: persistent area of effect"
-    if any(w in time for w in ("minute", "hour")) or (
-            "second" in time and not time.startswith("1 ")):
-        # Only a plain "<n> <unit>" casting time goes into the tag; any longer
-        # field (a scaled time or a note) is book text and stays out of Git.
-        plain = re.fullmatch(r"(\d+ (?:seconds?|minutes?|hours?))\.?", time)
-        return "needs primitive: multi-second casting (" + (
-            plain[1] if plain else "scaled or variable time") + ")"
+        return AREA_GAP
+    if long_cast(time):
+        return casting_gap(time)
     return "source: no combat rule in the text (utility spell)"
+
+
+# Persistent areas and multi-second casting are in the engine (abilities.py
+# "area", rule key "seconds"); a row of either kind still needs its effect
+# translated from the text.
+AREA_GAP = ("source: area spell effect only in the description (no hand translation; "
+            "persistent areas are supported)")
+
+
+def long_cast(time):
+    return any(w in time for w in ("minute", "hour")) or (
+        "second" in time and not time.startswith("1 "))
+
+
+def casting_gap(time):
+    """The gap of a multi-second spell without a translation. Only a plain
+    "<n> <unit>" casting time goes into the tag; any longer field (a scaled
+    time or a note) is book text and stays out of Git."""
+    plain = re.fullmatch(r"(\d+ (?:seconds?|minutes?|hours?))\.?", time)
+    if not plain:
+        return ("needs primitive: casting time that varies with the energy or subject "
+                "(fixed multi-second casting is supported)")
+    return ("source: effect only in the description (no hand translation; the "
+            + plain[1] + " casting time is supported)")
 
 
 # Resisted spells: the quick contest is in the engine; what each row still
@@ -432,6 +550,8 @@ def spell_gap(name, fields):
 STUN = "needs primitive: GURPS stun (a roll each turn to recover)"
 CONTROL = "needs primitive: control of the subject's actions by the caster"
 RESISTED_GAPS = {
+    "Sleep": "needs primitive: helplessness that ends when the subject is struck",
+    "Daze": "needs primitive: helplessness that ends when the subject is struck",
     "Stun": STUN,
     "Mental Stun": STUN,
     "Enslave": CONTROL,
@@ -443,11 +563,11 @@ RESISTED_GAPS = {
     "Reptile Control": CONTROL,
     "Hybrid Control": CONTROL,
     "Plant Control": CONTROL,
-    "Clumsiness": "needs primitive: GURPS attribute modifier (DX)",
-    "Fatigue": "needs primitive: GURPS attribute modifier (ST)",
-    "Foolishness": "needs primitive: GURPS attribute modifier (IQ)",
-    "Frailty": "needs primitive: GURPS attribute modifier (HT)",
-    "Itch": "needs primitive: GURPS attribute modifier (DX)",
+    "Clumsiness": attribute_gap("DX"),
+    "Fatigue": attribute_gap("ST"),
+    "Foolishness": attribute_gap("IQ"),
+    "Frailty": attribute_gap("HT"),
+    "Itch": attribute_gap("DX"),
     "Weaken Will": "needs primitive: Will modifier against spells",
     "Weaken Blood": "needs primitive: bleeding",
     "Rooted Feet": "needs primitive: resistance roll each turn to break free",
@@ -511,12 +631,9 @@ def resisted_gap(name, fields):
             return "needs primitive: resistance by a choice or sum of attributes"
         return "source: resisting attribute not named"
     if "area" in klass or "area" in resist:
-        return "needs primitive: persistent area of effect"
-    if any(w in time for w in ("minute", "hour")) or (
-            "second" in time and not time.startswith("1 ")):
-        plain = re.fullmatch(r"(\d+ (?:seconds?|minutes?|hours?))\.?", time)
-        return "needs primitive: multi-second casting (" + (
-            plain[1] if plain else "scaled or variable time") + ")"
+        return AREA_GAP
+    if long_cast(time):
+        return casting_gap(time)
     if klass != "regular":
         return "source: " + (klass or "unknown") + " class resisted spell (effect only in the text)"
     if re.fullmatch(r"\d+ seconds?\.?", duration):

@@ -60,7 +60,11 @@ class Tables(unittest.TestCase):
         for k, tag in gaps_table().items():
             self.assertTrue(tag, k)
         tags = Counter(gaps_table().values())
-        self.assertIn("needs primitive: persistent area of effect", tags)
+        # Persistent areas are in the engine: an area spell names its
+        # untranslated effect instead.
+        self.assertNotIn("needs primitive: persistent area of effect", tags)
+        self.assertIn("source: area spell effect only in the description (no hand translation; "
+                      "persistent areas are supported)", tags)
 
     def test_no_row_is_in_two_tables(self):
         a, b, gaps = set(creatures_table()), set(rules_table()), set(gaps_table())

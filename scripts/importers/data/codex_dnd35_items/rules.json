@@ -1125,7 +1125,7 @@
   "enhancement": 5,
   "kind": "weapon",
   "omitted": [
-   "unholy: +2d6 against good targets (needs primitive: damage rider limited by target alignment)"
+   "unholy: +2d6 against good targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))"
   ],
   "params": {
    "attack": 5,
@@ -2735,7 +2735,7 @@
   "enhancement": 2,
   "kind": "weapon",
   "omitted": [
-   "unholy: +2d6 against good targets (needs primitive: damage rider limited by target alignment)"
+   "unholy: +2d6 against good targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))"
   ],
   "params": {
    "attack": 5,
@@ -3712,7 +3712,7 @@
   "enhancement": 3,
   "kind": "weapon",
   "omitted": [
-   "chaotic: +2d6 against lawful targets (needs primitive: damage rider limited by target alignment)"
+   "chaotic: +2d6 against lawful targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))"
   ],
   "params": {
    "attack": 5,
@@ -6013,7 +6013,7 @@
   "enhancement": 2,
   "kind": "weapon",
   "omitted": [
-   "lawful: +2d6 against chaotic targets (needs primitive: damage rider limited by target alignment)"
+   "lawful: +2d6 against chaotic targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))"
   ],
   "params": {
    "attack": 5,
@@ -6314,7 +6314,7 @@
   "enhancement": 2,
   "kind": "weapon",
   "omitted": [
-   "holy: +2d6 against evil targets (needs primitive: damage rider limited by target alignment)"
+   "holy: +2d6 against evil targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))"
   ],
   "params": {
    "attack": 5,
@@ -6427,7 +6427,7 @@
   "enhancement": 2,
   "kind": "weapon",
   "omitted": [
-   "lawful: +2d6 against chaotic targets (needs primitive: damage rider limited by target alignment)"
+   "lawful: +2d6 against chaotic targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))"
   ],
   "params": {
    "attack": 5,
@@ -6540,7 +6540,7 @@
   "enhancement": 2,
   "kind": "weapon",
   "omitted": [
-   "holy: +2d6 against evil targets (needs primitive: damage rider limited by target alignment)"
+   "holy: +2d6 against evil targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))"
   ],
   "params": {
    "attack": 5,
@@ -6748,7 +6748,7 @@
   "enhancement": 2,
   "kind": "weapon",
   "omitted": [
-   "lawful: +2d6 against chaotic targets (needs primitive: damage rider limited by target alignment)"
+   "lawful: +2d6 against chaotic targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))"
   ],
   "params": {
    "attack": 5,
@@ -7493,7 +7493,38 @@
   "sha256": "62a8c048c40c4a1b9b83f027b3212b611cf927dc7a0962cf12184bf625580aac"
  },
  "magic_item|Dungeon Master's Guide v3.5|Cloak of Displacement, Major": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [
+   "dividing the 15 rounds a day into shorter activations"
+  ],
+  "params": {},
+  "pools": {
+   "cx_cloak_of_displacement_major": {
+    "max": 1,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Displacement": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_cloak_of_displacement_major": 1
+    },
+    "effects": [
+     {
+      "group": "cx.cloak_of_displacement_major.concealment",
+      "op": "mod",
+      "stat": "concealment",
+      "turns": 15,
+      "until": "end",
+      "value": 50
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "8440afcca866fc9f71bf722f208569e6293b784035256e2150ea63ee88394a6c"
  },
  "magic_item|Dungeon Master's Guide v3.5|Cloak of Etherealness": {
@@ -10174,11 +10205,40 @@
   "sha256": "7c9ea442c7f3cf395ff843c71fd16713cb41b12a0642984d3aee9487cc7f6da5"
  },
  "magic_item|Magic Item Compendium|Blurring": {
-  "gap": "armor item (max Dex and check penalty)",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [],
+  "params": {},
+  "pools": {
+   "cx_blurring": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Blurring": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_blurring": 1
+    },
+    "effects": [
+     {
+      "group": "cx.blurring.concealment",
+      "op": "mod",
+      "stat": "concealment",
+      "turns": 5,
+      "until": "end",
+      "value": 20
+     }
+    ],
+    "manual": true,
+    "time": "swift"
+   }
+  },
   "sha256": "a59a00ca8a02aa0a79b36feaa8201fe74906f5ed02f98b4888ba97b2be360570"
  },
  "magic_item|Magic Item Compendium|Blurring, Greater": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: an activated power with no daily limit",
   "sha256": "b3c4de8c3ed5980fffb74106d09dbdbf01ab14982b28042115fae45532fcb124"
  },
  "magic_item|Magic Item Compendium|Blurstrike": {
@@ -10535,7 +10595,7 @@
   "enhancement": 1,
   "kind": "weapon",
   "omitted": [
-   "unholy: +2d6 against good targets (needs primitive: damage rider limited by target alignment)"
+   "unholy: +2d6 against good targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))"
   ],
   "params": {
    "attack": 5,
@@ -11239,7 +11299,36 @@
   "sha256": "16bec50714fb3cfc7541a260ed2ba9f88df662145c8266bf69571ac927862262"
  },
  "magic_item|Magic Item Compendium|Displacement": {
-  "gap": "armor item (max Dex and check penalty)",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [],
+  "params": {},
+  "pools": {
+   "cx_displacement": {
+    "max": 1,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Displacement": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_displacement": 1
+    },
+    "effects": [
+     {
+      "group": "cx.displacement.concealment",
+      "op": "mod",
+      "stat": "concealment",
+      "turns": 5,
+      "until": "end",
+      "value": 50
+     }
+    ],
+    "manual": true,
+    "time": "swift"
+   }
+  },
   "sha256": "4fee539a2ea222e9985c726fdac89a5b310dc69f49b7502c94ba9eb400f33db9"
  },
  "magic_item|Magic Item Compendium|Divine Wrath": {
@@ -13102,7 +13191,7 @@
   "sha256": "906c73789134af672d1e9b1eec9adeb6bf504c5a643196dbe6c0c9b9fdaafa5d"
  },
  "magic_item|Magic Item Compendium|Pearl Of Brain Lock": {
-  "gap": "needs primitive: condition on the target",
+  "gap": "needs primitive: ranged touch attack without damage",
   "sha256": "e5b7f5c4ac6f4e03a0eb100ce1c2211694bf4b17210d070401f3bd235b5dd17d"
  },
  "magic_item|Magic Item Compendium|Pearl Of Breath Crisis": {
@@ -15104,7 +15193,7 @@
   "enhancement": 1,
   "kind": "weapon",
   "omitted": [
-   "holy: +2d6 against evil targets (needs primitive: damage rider limited by target alignment)"
+   "holy: +2d6 against evil targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))"
   ],
   "params": {
    "attack": 5,
@@ -15356,7 +15445,39 @@
   "sha256": "17afec6c4eb883d20fe3d5ad55e57514d4da4b302cfa6707dc2d601bcd401762"
  },
  "magic_item|Magic Item Compendium|Torc Of Displacement": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [
+   "2 and 3 charges for 30% and 40% (a power spends one charge)",
+   "activation outside the wearer's turn (immediate action; swift here)"
+  ],
+  "params": {},
+  "pools": {
+   "cx_torc_of_displacement": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Displace": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_torc_of_displacement": 1
+    },
+    "effects": [
+     {
+      "group": "cx.torc_of_displacement.concealment",
+      "op": "mod",
+      "stat": "concealment",
+      "turns": 1,
+      "until": "start",
+      "value": 20
+     }
+    ],
+    "manual": true,
+    "time": "swift"
+   }
+  },
   "sha256": "ae1b70a69fa107d93b039dc8106a4958dc739d5ce62211202e975f2bc3cbc9a1"
  },
  "magic_item|Magic Item Compendium|Torc Of Heroic Sacrifice": {

@@ -175,10 +175,15 @@ class KernelParity(unittest.TestCase):
                 plan = ({"main": label} if time == "main" else
                         {"swift": label, "main": "Longsword"} if time == "swift" else {})
                 low = rule.get("when") == "critical_hp"
+                target = copy.deepcopy(evoker)
+                if any(e["op"] == "entangle" for e in rule["effects"]):
+                    # Fixture scores: an entanglement's Dexterity penalty needs a
+                    # base score (abilities.check_ability_mod); the control has none.
+                    target["card"]["attributes"] = dict(str=10, dex=12, con=12, int=16, wis=10, cha=10)
                 for seed in range(2):
                     with self.subTest(row=key, seed=seed):
                         state = r.start(
-                            [copy.deepcopy(evoker), copy.deepcopy(report)],
+                            [copy.deepcopy(target), copy.deepcopy(report)],
                             [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30,
                                   living=True, flat_footed=True,
                                   dodge_override=dict(value=0, label="fixture: no Dodge")),

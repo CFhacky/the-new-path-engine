@@ -66,18 +66,19 @@ descriptions or OCR text with no usable mechanics.
 <!-- generated: python scripts/importers/codex_dnd35_spell.py --markdown -->
 | Family | Rows | Converted | Gap |
 |---|---:|---:|---:|
-| spell | 1755 | 81 | 1674 |
+| spell | 1754 | 95 | 1659 |
 | epic_spell | 64 | 0 | 64 |
 
 | Effect kind | Effects |
 |---|---:|
-| buff | 85 |
+| buff | 84 |
+| summon | 13 |
 | ray | 7 |
 | energy single | 7 |
+| area | 6 |
 | energy burst | 6 |
 | energy cone | 5 |
 | heal | 5 |
-| summon | 4 |
 | debuff | 3 |
 | dot | 1 |
 
@@ -106,6 +107,6 @@ descriptions or OCR text with no usable mechanics.
 | needs primitive: fear conditions | 20 |
 | needs primitive: illusion | 19 |
 | casting time: immediate action | 18 |
-| needs primitive: entangled or grappled condition | 17 |
 | needs primitive: healing another creature | 16 |
+| needs primitive: one save or SR roll for several effects | 16 |
 <!-- end generated -->

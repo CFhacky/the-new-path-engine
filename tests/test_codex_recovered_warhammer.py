@@ -70,11 +70,39 @@ class Conversion(unittest.TestCase):
             if not ok:
                 self.assertTrue(gap and gap.startswith(GAP_PREFIXES), (row["name"], gap))
 
+    def test_primitive_follows_each_line_and_text_riders_gap(self):
+        """Primitive doubles Armour Points only in Dark Heresy, Rogue Trader
+        and Deathwatch; Only War and Black Crusade print Primitive (X), a
+        damage die cap. A quality or rule in a weapon's full text but not its
+        cells gaps it, in both 40K converters."""
+        from importers import codex_wh40krp as c
+        rows = {(r["book"], r["name"]): r for r in m.rows() if r["fam"] in ("wh40krp_weapon", "wh40krp_armour")}
+
+        def result(book, name):
+            return m.row_result(rows[book, name])
+
+        self.assertEqual(result("Only War — Core Rulebook", "Spear"),
+                         (False, "needs primitive: damage die cap (Primitive X)"))
+        self.assertTrue(result("Rogue Trader — Core Rulebook", "Spear")[0])
+        rule, _ = m.compile_row(rows["Only War — Core Rulebook", "Chainmail Suit"])
+        self.assertNotIn("primitive", rule["armour"])
+        rule, _ = m.compile_row(rows["Dark Heresy — The Inquisitor's Handbook", "Bone"])
+        self.assertIs(rule["armour"]["primitive"], True)  # "(Primitive) Armour" table
+        rule, _ = m.compile_row(rows["Dark Heresy — The Inquisitor's Handbook", "Bolo Knife"], **FIXTURE)
+        self.assertNotIn("primitive", rule["effects"][0])  # "Class: Melee (Primitive)" is a group
+        for book, name in (("Dark Heresy — The Radical's Handbook", "Mace of Judgement"),
+                           ("Dark Heresy — Ascension", "Executor Pistol (Needle)"),
+                           ("Dark Heresy — Ascension", "Neuro-Gauntlet"),
+                           ("Black Crusade — Core Rulebook", "Hand Cannon")):
+            with self.subTest(name=name):
+                self.assertFalse(result(book, name)[0])
+                self.assertFalse(c._result("wh40krp_weapon", book, name)[0])
+
     def test_converted_counts(self):
         counts, _, _ = m.report()
         self.assertEqual({f: c["converted"] for f, c in counts.items()}, {
-            "wh40krp_weapon": 59, "wh40krp_armour": 29, "wfrp_gear": 17,
-            "wh40krp_gear": 0, "wh40krp_forcefield": 0, "wfrp_mutation": 31})
+            "wh40krp_weapon": 161, "wh40krp_armour": 112, "wfrp_gear": 54,
+            "wh40krp_gear": 0, "wh40krp_forcefield": 0, "wfrp_mutation": 33})
 
     def test_only_recovered_rows_are_claimed(self):
         import rule_sources
@@ -105,7 +133,7 @@ class Conversion(unittest.TestCase):
         self.assertEqual(rule["effects"], [dict(op="profile", accuracy=5, dice="1d10", bonus=3,
                                                 multiplier=1, sb_damage=True)])
         plate = next(x for x in m.rows() if x["name"] == "Full Plate Armour")
-        self.assertEqual(m.compile_row(plate)[0], {"dr": 5})
+        self.assertEqual(m.compile_row(plate)[0], {"dr": 5, "armour": {"points": 5}})
 
     def test_inert_gear_is_an_inert_item_record(self):
         # The row keeps its tag here; scripts/importers/inert_items.py
@@ -123,7 +151,7 @@ class Conversion(unittest.TestCase):
         base = json.loads((CONTROLS / "hobgoblin-warrior.json").read_text(encoding="utf8"))
         tmp = ROOT / "tests" / "_recovered_mutant.json"
         rows = list(converted("mutation"))
-        self.assertEqual(len(rows), 31)
+        self.assertEqual(len(rows), 33)
         try:
             for row in rows:
                 fragment, receipt = m.compile_row(row, **FIXTURE, rolls=least_rolls(row))
@@ -191,6 +219,17 @@ class KernelParity(unittest.TestCase):
     def setUpClass(cls):
         cls.exe = kernel()
         cls.evoker = characters.compile_files([CONTROLS / "evoker.json"])
+        # The target of the weapon fights wears 40K location armour (labelled
+        # fixture: Arms 3, Body 4, Legs 3), so Pen and Primitive act.
+        sheet = json.loads((CONTROLS / "evoker.json").read_text(encoding="utf8"))
+        sheet.update(dr=sheet.get("dr", 0) + 4, armour=dict(
+            points=dict(head=0, arms=3, body=4, legs=3), table="40k"))
+        path = ROOT / "tests" / "_recovered_armoured.json"
+        try:
+            path.write_text(json.dumps(sheet), encoding="utf8")
+            cls.armoured = characters.compile_files([path])
+        finally:
+            path.unlink(missing_ok=True)
         cls.base = json.loads((CONTROLS / "hobgoblin-warrior.json").read_text(encoding="utf8"))
 
     def fight(self, reports, plans, seed, rounds=3):
@@ -238,14 +277,14 @@ class KernelParity(unittest.TestCase):
                 self.assertTrue(hob["ready"], hob["errors"])
                 for seed in range(2):
                     with self.subTest(weapon=row["name"], book=row["book"], seed=seed):
-                        logs = self.fight([copy.deepcopy(self.evoker), hob],
+                        logs = self.fight([copy.deepcopy(self.armoured), hob],
                                           [{"main": label}, {}], seed)
                         self.assertTrue(any(e.get("ability") == label
                                             for e in logs[0]["events"]), label)
                 count += 1
         finally:
             tmp.unlink(missing_ok=True)
-        self.assertEqual(count, 69)
+        self.assertEqual(count, 174)
 
     def test_converted_armour_fights_identically(self):
         """The evoker wears each armour (its DR) against the hobgoblin's
@@ -267,7 +306,7 @@ class KernelParity(unittest.TestCase):
                 count += 1
         finally:
             tmp.unlink(missing_ok=True)
-        self.assertEqual(count, 36)
+        self.assertEqual(count, 153)
 
     def test_converted_mutations_fight_identically(self):
         """The hobgoblin bears each converted mutation: its natural attack is
@@ -283,14 +322,17 @@ class KernelParity(unittest.TestCase):
                 self.assertTrue(hob["ready"], hob["errors"])
                 label = next((k for k, rule in fragment.get("abilities", {}).items()
                               if rule["time"] == "main"), "Longsword")
+                # A recharging attack is locked after its use: one round.
+                rounds = 1 if fragment.get("abilities", {}).get(label, {}).get("recharge") else 3
                 with self.subTest(mutation=row["name"], book=row["book"]):
-                    logs = self.fight([copy.deepcopy(self.evoker), hob], [{"main": label}, {}], 0)
+                    logs = self.fight([copy.deepcopy(self.evoker), hob], [{"main": label}, {}], 0,
+                                      rounds=rounds)
                     self.assertTrue(any(e.get("ability") == label for e in logs[0]["events"]),
                                     label)
                 count += 1
         finally:
             tmp.unlink(missing_ok=True)
-        self.assertEqual(count, 31)
+        self.assertEqual(count, 33)
 
 
 def invented(effect, fear="0"):

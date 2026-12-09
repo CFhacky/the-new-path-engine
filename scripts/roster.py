@@ -505,12 +505,76 @@ class Turn(a.Turn):
         self.watch_castings()
 
     def watch_castings(self):
-        for record in self.s.get("summons", {}).values():
-            if record["state"] == "casting":
+        for key, record in self.s.get("summons", {}).items():
+            if record["state"] == "casting" or self.held(key):
                 self.d[self.ids.index(record["by"])].watch = []
 
+    def held(self, key):
+        """A creature its caster is still concentrating on: active, within
+        the concentration rounds (its last ``concentration`` rounds are the
+        linger after the limit, when nobody concentrates), and not yet
+        released (SUMMON_CONCENTRATION)."""
+        record = self.s.get("summons", {}).get(key)
+        return bool(
+            record and record["state"] == "active" and record.get("concentration") is not None
+            and record["from"] <= self.round < record["until"] - record["concentration"]
+        )
+
+    def release_summons(self, i, key, reason):
+        """The caster stops concentrating: the creature stays the summoning
+        rule's ``concentration`` rounds more, within its limit."""
+        record = self.s["summons"][key]
+        record["until"] = min(record["until"], self.round + record["concentration"])
+        record["concentration"] = None
+        self.events.append(dict(actor=i, released=key, until=record["until"], reason=reason))
+
+    def release_concentration(self):
+        """OpenTemple's sp-Concentrating ends when its caster is killed
+        (SpellEffects.cs:68 SIG_Killed) or takes an action that breaks
+        concentration (SpellEffectCallbacks2.cs:4369-4407, OnSequenceConcentrating):
+        casting a spell or attacking, which TemplePlus flags because
+        "active concentration requires a standard action", not moving
+        (D20ActionDef.cs:842-849). Here: a main-time rule its caster fires
+        on its own turn."""
+        acted = any(
+            e.get("actor") == self.i and "ability" in e and e.get("time") == "main"
+            for e in self.events
+        )
+        for key, record in self.s.get("summons", {}).items():
+            if not self.held(key):
+                continue
+            i = self.ids.index(record["by"])
+            if not self.alive(i):
+                self.release_summons(i, key, "killed")
+            elif i == self.i and acted:
+                self.release_summons(i, key, "action")
+
+    def held_concentration(self):
+        """Damage to a concentrating caster: a Concentration check against
+        DC 10 + damage + spell level, failure ending its concentration on
+        every creature it holds (SpellEffectCallbacks.cs:4047-4066,
+        ConcentratingOnDamage2)."""
+        for key, record in self.s.get("summons", {}).items():
+            if not self.held(key):
+                continue
+            i = self.ids.index(record["by"])
+            spell = self.people[i]["spells"][record["rule"]]
+            for damage in vars(self.d[i]).pop("watch", []):
+                dc = 10 + damage + spell["level"]
+                skill_mod = self.skill_mod(i, "concentration")
+                total = self.die(20) + spell["concentration"] + skill_mod
+                event = dict(actor=i, concentration=total, dc=dc, maintained=record["rule"])
+                self.events.append(dict(event, skill_mod=skill_mod) if skill_mod else event)
+                if total < dc:
+                    for other, held in self.s["summons"].items():
+                        if held["by"] == record["by"] and self.held(other):
+                            self.release_summons(i, other, "concentration")
+                    break
+
     def casting_concentration(self):
-        """Damage while a 1-round casting is under way: DC 10 + damage + spell level."""
+        """Damage while a 1-round casting is under way: DC 10 + damage + spell
+        level. A failure loses the casting and every creature it brings."""
+        self.release_concentration()
         for key, record in self.s.get("summons", {}).items():
             if record["state"] != "casting":
                 continue
@@ -523,9 +587,12 @@ class Turn(a.Turn):
                 event = dict(actor=i, concentration=total, dc=dc, interrupted=record["rule"])
                 self.events.append(dict(event, skill_mod=skill_mod) if skill_mod else event)
                 if total < dc:
-                    record["state"] = "failed"
-                    self.events.append(dict(actor=i, summon_failed=key, reason="concentration"))
+                    for other, lost in self.s["summons"].items():
+                        if lost["by"] == record["by"] and lost["state"] == "casting":
+                            lost["state"] = "failed"
+                            self.events.append(dict(actor=i, summon_failed=other, reason="concentration"))
                     break
+        self.held_concentration()
         self.watch_castings()
 
     def die(self, n):
@@ -552,18 +619,28 @@ class Turn(a.Turn):
         )
 
     def summon(self, i, e):
+        """The casting brings the first ``count`` pending creatures declared
+        for this caster (SUMMON_COUNT; one by default), in the encounter's
+        summons order; fewer when fewer are left."""
         pending = [k for k, v in self.s.get("summons", {}).items()
                    if v["by"] == self.ids[i] and v["state"] == "pending"]
         require(pending, "no declared creature to summon")
-        record = self.s["summons"][pending[0]]
         # The rule that fired (abilities.Turn.fire names it), else the
         # sheet's first summoning rule.
         rule = e.get("_rule") or next(n for n, r in self.rules[i].items()
                                       if any(x["op"] == "summon" for x in r["effects"]))
-        record.update(state="casting", rule=rule, **{"from": self.round + 1},
-                      duration=e["duration"])
+        count = 1
+        if "count" in e:
+            count = a.roll(e["count"])
+            self.events.append(dict(actor=i, summon_count=count))
+        for key in pending[:count]:
+            record = self.s["summons"][key]
+            record.update(state="casting", rule=rule, **{"from": self.round + 1},
+                          duration=e["duration"])
+            if "concentration" in e:
+                record["concentration"] = e["concentration"]
+            self.events.append(dict(actor=i, summoning=key, arrives=record["from"]))
         self.d[i].watch = []
-        self.events.append(dict(actor=i, summoning=pending[0], arrives=record["from"]))
 
     def dismiss(self, i, e):
         """End the caster's active creature from rule ``e["rule"]``: the first
@@ -586,7 +663,8 @@ class Turn(a.Turn):
             if record["from"] > self.round:
                 continue
             if self.present(i) and not self.disabled(i):
-                record.update(state="active", until=record["from"] + record["duration"])
+                record.update(state="active", until=record["from"] + record["duration"]
+                              + (record.get("concentration") or 0))
                 self.events.append(dict(actor=i, summoned=key, until=record["until"]))
             else:
                 record["state"] = "failed"
@@ -603,11 +681,45 @@ class Turn(a.Turn):
         return any(m["group"] == "faerie fire" for m in self.u[j]["mods"])
 
     def concealment(self, i, j):
+        """The miss chance on i's strike at j. Total when located but unseen;
+        else the highest of: 20 when an obscuring zone lies between them
+        within 5 feet, j's concealment modifiers unless outlined (both
+        ignored by an attacker that sees through them, ``sees_through``),
+        and 20 in shadowy terrain unless outlined. Concealment does not
+        stack (TemplePlus to_hit_processing.py:120-123, the highest)."""
         if not self.sees(i, j) and self.pinpointed(i, j):
             return 50  # total concealment: located but unseen (DMG 3.5 p.296)
+        chance = 0
+        if not self.sees_through(i, j):
+            if self.obscured(i, j):
+                chance = terrain.OBSCURED_CHANCE
+            if not self.outlined(j):
+                chance = max(chance, a.mod_concealment(self.u[j]["mods"]))
         if self.outlined(j):
-            return 0
-        return 20 if "shadowy" in terrain.tags(self.zones, self.people[j]["position"]) else 0
+            return chance
+        return max(chance, 20 if "shadowy" in terrain.tags(self.zones, self.people[j]["position"]) else 0)
+
+    def sees_through(self, i, j):
+        """i's true sight reaches j, or a seeing sense (blindsight) finds it:
+        fog and concealment modifiers give j nothing against i (OpenTemple
+        SpellEffectCallbacks2.cs:707-722, 3776-3783 skip a true-seeing
+        attacker; D20CombatSystem.cs:1107-1110 blindsight)."""
+        return (math.dist(self.people[i]["position"], self.people[j]["position"])
+                <= self.people[i].get("true_sight", -1)) or self.sense_sees(i, j)
+
+    def obscured(self, i, j):
+        """An obscuring zone meets the line from i to j, 5 feet or less long
+        (terrain.OBSCURING; beyond that the zone blocks sight)."""
+        a_, b_ = self.people[i]["position"], self.people[j]["position"]
+        return (i != j and math.dist(a_, b_) <= terrain.OBSCURED_REACH
+                and not terrain.clear(self.zones, a_, b_, {terrain.OBSCURING}))
+
+    def fogbound(self, at, speed):
+        """A movement speed from point ``at``: 5 feet at most inside solid fog
+        (terrain.SOLID_FOG)."""
+        if terrain.SOLID_FOG in terrain.tags(self.zones, at):
+            return min(speed, terrain.SOLID_FOG_SPEED)
+        return speed
 
     def pinpointed(self, i, j):
         """``i`` knows ``j``'s square: a fix valid until ``j`` moves, or a locating sense."""
@@ -678,12 +790,6 @@ class Turn(a.Turn):
             ):
                 return True
         return False
-
-    def sheet_skill(self, i, skill):
-        matches = [v for k, v in self.c[i].get("skills", {}).items()
-                   if k.strip().casefold() == skill.casefold()]
-        require(len(matches) <= 1, "ambiguous " + skill + " totals")
-        return a.integer(matches[0]) if matches else None
 
     def listen(self, i):
         """Free Listen check each round against unseen enemies (SRD Invisibility)."""
@@ -1139,7 +1245,7 @@ class Turn(a.Turn):
             else:
                 self.flanking_pair = (i, j)
                 self.events.append(dict(actor=i, adjudicated_flank=self.ids[j]))
-        if "held_by" in self.u[i] or "holding" in self.u[i]:
+        if a.immobile(self.u[i]) or "holding" in self.u[i]:
             require(not set(plan).intersection({"path", "move", "shadow"}), "held movement")
         if self.u[i].get("prone", False):
             require(
@@ -1160,18 +1266,22 @@ class Turn(a.Turn):
                 not set(plan).intersection({"move", "path", "shadow", "stride"}), "choose one route"
             )
             require(
-                "held_by" not in self.u[i] and "holding" not in self.u[i] and not self.moved,
+                not a.immobile(self.u[i]) and "holding" not in self.u[i] and not self.moved,
                 "movement unavailable",
             )
             speed = travel.get("speed", x.get("speed", 0))
             if any(m["group"] == "haste.extra" for m in self.u[i]["mods"]):
                 speed += min(speed, 30)
+            fly = travel.get("fly", x.get("fly", 0))
+            if "entangled" in self.u[i]:
+                # SRD Entangled: half speed.
+                speed, fly = speed / 2, fly / 2
             plan["path"] = terrain.advance(
                 self.zones,
                 x["position"],
                 point(plan["toward"]),
-                speed,
-                travel.get("fly", x.get("fly", 0)),
+                self.fogbound(x["position"], speed),
+                self.fogbound(x["position"], fly),
             )
         stride = plan.get("stride")
         stride_used_for_route = False
@@ -1267,6 +1377,9 @@ class Turn(a.Turn):
                 speed = travel.get(mode, x.get(mode, 0))
                 if mode == "speed" and any(m["group"] == "haste.extra" for m in self.u[i]["mods"]):
                     speed += min(speed, 30)
+                if "entangled" in self.u[i]:
+                    speed = speed / 2
+                speed = self.fogbound(prev, speed)
                 feet = terrain.cost(self.zones, prev, dest)
                 require(speed or not feet, "unavailable movement")
                 budget += feet / (speed or 1)
@@ -1293,6 +1406,9 @@ class Turn(a.Turn):
                 if self.timeline and feet and self.ready_crossing(i, prev, dest):
                     return True
                 x["position"] = list(dest)
+                if self.enter_areas(i, prev, dest) and self.movement_interrupted(i, x["position"]):
+                    self.moved = True
+                    return True
                 if self.timeline:
                     self.target = i
                     if not self.before_action(i, "move", "@move"):
@@ -1743,9 +1859,21 @@ class Turn(a.Turn):
         # reads the same from either engine.
         effects = json.loads(json.dumps(e["effects"], sort_keys=True))
         occupant = e.get("pulse") == "occupant"
+        field = dict(half=[radius] * 3, rounds=e["rounds"], tags=e.get("tags", []), radius=radius)
+        if not effects:
+            # A cloud (abilities.validate_area): its tags only, no owner or pulse.
+            self.lay_zone(i, at, field)
+            return
+        extra = {"pulse": "occupant"} if occupant else {}
+        if "enter" in e:
+            extra["enter"] = e["enter"]
+        if "drift" in e:
+            extra.update(drift=e["drift"], away=list(self.people[i]["position"]))
+        if "seek" in e:
+            extra["seek"] = e["seek"]
         index = self.lay_zone(
-            i, at, dict(half=[radius] * 3, rounds=e["rounds"], tags=e.get("tags", []), radius=radius),
-            owner=i, effects=effects, **({"pulse": "occupant"} if occupant else {}),
+            i, at, field,
+            owner=i, effects=effects, **extra,
         )
         if not occupant:
             self.area_tick(i, index)
@@ -1768,15 +1896,91 @@ class Turn(a.Turn):
             return
         targets.sort(key=lambda j: math.dist(center, self.people[j]["position"]))
         self.events.append(dict(actor=i, area=index, targets=[self.ids[j] for j in targets]))
+        self.area_apply(i, index, targets)
+
+    def area_apply(self, i, index, targets):
+        """Each target, in turn, takes each of the area's effects from its
+        owner ``i`` while it is present."""
+        zone = self.s["zones"][index]
         prior = getattr(self, "pair", None)
         try:
             for j in targets:
                 for effect in zone["effects"]:
                     if self.present(j):
                         self.pair = {i: j, j: i}
+                        if effect["op"] == "entangle" and "rounds" not in effect:
+                            # It lasts while the area does (Turn.entangle_tick).
+                            effect = dict(effect, zone=index)
                         super().effect(i, effect)
         finally:
             self.pair = prior
+
+    def enter_areas(self, i, prev, dest):
+        """A move segment from ``prev`` to ``dest`` that carries creature
+        ``i`` into an entry area of a present enemy from outside it: the
+        owner applies the area's effects to ``i`` (abilities.validate_area
+        ``enter``), once per area and creature for "turn" in this turn. The entry point
+        needs a clear line from the area's centre, as a pulse's targets do.
+        Returns whether any area acted."""
+        entered = self.__dict__.setdefault("entered_areas", set())
+        acted = False
+        for index, zone in enumerate(self.s.get("zones", [])):
+            owner = zone.get("owner")
+            mode = zone.get("enter")
+            if (
+                mode is None or not zone["start"] <= self.round <= zone["end"]
+                or not self.present(owner) or i not in self.enemies(owner) or not self.present(i)
+                or (mode == "turn" and (index, i) in entered)
+            ):
+                continue
+            center = [(l + h) / 2 for l, h in zip(zone["min"], zone["max"])]
+            if math.dist(center, prev) <= zone["radius"]:
+                continue
+            span = terrain.interval(prev, dest, zone)
+            if span is None:
+                continue
+            at = [a_ + span[0] * (b - a_) for a_, b in zip(prev, dest)]
+            if not terrain.clear(self.zones, center, at, {"solid", "barrier"}):
+                continue
+            entered.add((index, i))
+            acted = True
+            self.events.append(dict(actor=owner, area=index, entered=self.ids[i]))
+            self.area_apply(owner, index, [i])
+        return acted
+
+    def move_area(self, i, index):
+        """A drifting or seeking area moves along the ground before it acts
+        at its owner's turn start (abilities.validate_area)."""
+        zone = self.s["zones"][index]
+        center = [(l + h) / 2 for l, h in zip(zone["min"], zone["max"])]
+        here = [center[0], center[1], 0]
+        if "drift" in zone:
+            toward = zone["away"]
+            length = math.dist(here, [toward[0], toward[1], 0])
+            if not length:
+                return
+            scale = zone["drift"] / length
+            # Away from where the caster stood: the far side of the centre.
+            offset = [center[0] - toward[0], center[1] - toward[1]]
+        else:
+            living = [j for j in range(len(self.people))
+                      if self.present(j) and self.people[j].get("living") is True]
+            if not living or any(
+                math.dist(center, self.people[j]["position"]) <= zone["radius"] for j in living
+            ):
+                return
+            j = min(living, key=lambda j: math.dist(center, self.people[j]["position"]))
+            spot = self.people[j]["position"]
+            length = math.dist(here, [spot[0], spot[1], 0])
+            if not length:
+                return
+            scale = min(zone["seek"], length) / length
+            offset = [spot[0] - center[0], spot[1] - center[1]]
+        step = [offset[0] * scale, offset[1] * scale, 0.0]
+        zone["min"] = [v + d for v, d in zip(zone["min"], step)]
+        zone["max"] = [v + d for v, d in zip(zone["max"], step)]
+        self.events.append(dict(actor=i, area=index,
+                                moved=[(l + h) / 2 for l, h in zip(zone["min"], zone["max"])]))
 
     def start_effects(self, i):
         pending = self.u[i].pop("ongoing", [])
@@ -1812,6 +2016,9 @@ class Turn(a.Turn):
             owner = zone.get("owner")
             if owner is None:
                 continue
+            if (owner == i and zone["start"] < self.round <= zone["end"]
+                    and ("drift" in zone or "seek" in zone)):
+                self.move_area(i, index)
             if zone.get("pulse") == "occupant":
                 if owner != i and self.present(owner) and zone["start"] <= self.round <= zone["end"]:
                     self.area_tick(owner, index, only=i)
@@ -1883,7 +2090,7 @@ class Turn(a.Turn):
             if damage > 0 and not self.concentration_check(i, name, damage):
                 return False
             if w == "move":
-                if "held_by" in self.u[i] or self.u[i].get("prone"):
+                if a.immobile(self.u[i]) or self.u[i].get("prone"):
                     return False
                 continue
             old_manual = self.window.get("manual", False)
@@ -2248,7 +2455,7 @@ class Turn(a.Turn):
                 saved = self.save(k, binding["save"], binding["dc"])
                 evade = False
                 halve = saved
-                if binding["success"] == "half" and binding["save"] == "ref" and not self.disabled(k):
+                if binding["success"] == "half" and binding["save"] == "ref" and not self.helpless(k):
                     improved = self.mod(k, "improved_evasion") > 0
                     evade = saved and (improved or self.mod(k, "evasion") > 0)
                     halve = saved or improved

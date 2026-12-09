@@ -85,7 +85,7 @@ class StatBlock(unittest.TestCase):
 
     def test_card(self):
         fields = dict(ws="35", bs="40", s="30", t="35", ag="30", int="20", per="30", wp="30", fel="20")
-        entry = dict(name="Test Trooper", book="Constructed", page=1, sha256="0" * 64,
+        entry = dict(name="Test Trooper", book="Dark Heresy: Constructed", page=1, sha256="0" * 64,
                      stats=json.loads(json.dumps(statblock.parse(fields, self.BLOCK))))
         card, actor = c.creature_card(entry)
         self.assertEqual(card["hp"], 60)
@@ -94,7 +94,17 @@ class StatBlock(unittest.TestCase):
                          dict(op="profile", accuracy=idioms.attack(40), dice="2d10", bonus=6,
                               ranged=True, max_range=328))
         self.assertEqual(card["abilities"]["Knife"]["effects"][0]["offsets"], [0, 0])
-        self.assertTrue(any("Pen 4" in x for x in card["omitted"]))
+        # Pen 4 and the Flak armour's locations reach the card (test_warhammer_primitives).
+        self.assertEqual(card["armour"], {"points": dict(head=0, arms=3, body=4, legs=0),
+                                          "table": "40k"})
+        self.assertFalse(any("Pen" in x for x in card["omitted"]))
+        self.assertEqual(card["abilities"]["Bolt pistol"]["effects"][0]["pen"], 4)
+        self.assertIs(card["abilities"]["Knife"]["effects"][0]["primitive"], True)
+        # Only War and Black Crusade print Primitive (X), a damage die cap:
+        # their Primitive weapons do not double Armour Points.
+        other, _ = c.creature_card(dict(entry, book="Black Crusade: Constructed"))
+        self.assertNotIn("primitive", other["abilities"]["Knife"]["effects"][0])
+        self.assertIn("Knife: Primitive (X) damage die cap not applied", other["omitted"])
         self.assertEqual(card["dodge"], idioms.defense(40))
         self.assertEqual(actor, dict(speed=20))
 
@@ -126,10 +136,10 @@ class Weapons(unittest.TestCase):
                                                   ranged=True, max_range=328))
         self.assertEqual(receipt["no_engine_effect"], ["reliable"])
 
-    def test_pen_is_a_gap(self):
-        with self.assertRaises(c.Unsupported) as e:
-            c.compile_weapon("Boltgun", characteristic=40)
-        self.assertEqual(e.exception.tag, "needs primitive: armour penetration (Pen)")
+    def test_pen_reaches_the_profile(self):
+        rule, receipt = c.compile_weapon("Boltgun", characteristic=40)
+        self.assertEqual(rule["effects"][0]["pen"], 4)
+        self.assertNotIn("primitive", rule["effects"][0])
 
 
 class Rows(unittest.TestCase):
