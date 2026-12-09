@@ -528,6 +528,17 @@ abilities.validate_aligned_dice checks a profile's aligned_dice (ALIGNED_DICE, o
 | --- | --- | --- | --- |
 | `check_effects` | `aligned dice on {name}` | 1 | no |
 
+### extra-dice
+
+Scope: **input guard**.
+
+abilities.validate_extra_dice checks a profile's extra_dice (EXTRA_DICE, owner ruling 2026-12-09: untyped dice before DR) when the sheet compiles, per_multiplier entries as plain dice (tests/test_extra_dice.py); the kernel refuses a profile the reference never accepts.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_effects` | `extra dice on {name}` | 1 | no |
+| `swing` | `extra dice` | 2 | no |
+
 ### state-shape
 
 Scope: **input guard**.
@@ -799,10 +810,10 @@ Shapes abilities.py validation rejects before a fight: validate_seconds (a main-
 
 ## Totals
 
-Sites: 315.
+Sites: 318.
 
 - M2 port: 2
 - M2 explicit refusal: 17
-- input guard: 281
+- input guard: 284
 - per value: 5
 - reference failure: 10

@@ -1193,6 +1193,19 @@ fn line(ids: &[String], e: &Value, bound: Option<&(String, String)>) -> Option<S
                 .collect();
             bits.push(format!("{} before DR", parts.join(", ")));
         }
+        if !defended && truthy(get("extra_dice")) {
+            // Untyped extra dice, before DR (abilities EXTRA_DICE).
+            let parts: Vec<String> = e["extra_dice"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .map(|x| format!("+{} ({})", text(x, "value"), text(x, "raw")))
+                .collect();
+            bits.push(format!("{} before DR", parts.join(", ")));
+        }
+        if !defended && truthy(get("drained")) {
+            bits.push(format!("wielder heals {}", text(e, "drained")));
+        }
         if !defended && truthy(get("dropped_dice")) {
             let dropped: Vec<String> = e["dropped_dice"].as_array().into_iter().flatten().map(py_str).collect();
             bits.push(format!("dropped die {}", dropped.join(", ")));

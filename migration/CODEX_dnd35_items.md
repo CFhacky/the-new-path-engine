@@ -98,7 +98,7 @@ be identical on the Python reference and the Rust kernel. With
 <!-- generated: python scripts/importers/codex_dnd35_items.py -->
 | Family | Distinct rows | Converted here | Kept by other_editions | Gap named |
 |---|---:|---:|---:|---:|
-| magic_item | 1449 | 410 | 74 | 965 |
+| magic_item | 1449 | 414 | 74 | 961 |
 | epic_item | 130 | 9 | 12 | 109 |
 
 | Rule kind | Rows |
@@ -106,7 +106,7 @@ be identical on the Python reference and the Rust kernel. With
 | weapon | 219 |
 | worn | 66 |
 | activated | 62 |
-| property | 27 |
+| property | 31 |
 | spell | 24 |
 | metamagic | 18 |
 | staff | 17 |

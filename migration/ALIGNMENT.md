@@ -37,7 +37,7 @@ The property also makes the weapon good-, evil-, lawful- or chaotic-aligned agai
 
 A wielder's `aligned_d6.<alignment>` modifier (Holy Strike, Unholy Strike: "any weapon you wield is treated as a holy weapon") adds that many d6 against the alignment to every weapon profile. The largest such modifier applies, and it does not stack with a profile entry for the same alignment.
 
-Rider dice typed by the source (for example 5e radiant) stay typed `riders`. Untyped dice keyed to something other than alignment (Vicious, Vampiric, Consumptive, Maiming, Fiercebane) still wait on an owner ruling.
+Rider dice typed by the source (for example 5e radiant) stay typed `riders`. Untyped extra dice keyed on anything else are `extra_dice` (abilities EXTRA_DICE, owner ruling 2026-12-09: "yes, before DR (3.5 RAW)"). They join the weapon damage after the aligned dice, and DR subtracts once. An entry can be `living` (no dice against undead or constructs), `per_multiplier` (only on a confirmed critical, N x (multiplier - 1) dice) or `drain` (the wielder heals the roll, at most the extra damage that got past DR). Vicious (+2d6, and 1d6 to the wielder through an on_hit energy effect without a target), Vampiric, Consumptive and Maiming convert this way. Fiercebane still needs bane (bonuses against one creature type).
 
 ## Converters
 

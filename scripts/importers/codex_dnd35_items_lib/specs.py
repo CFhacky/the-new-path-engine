@@ -35,11 +35,12 @@ CRIT = "needs primitive: effect replaced or added on a confirmed critical hit"
 CRIT_IMMUNE = ("the burst against creatures immune to critical hits (needs primitive: "
                "critical-hit rider on a creature immune to critical hits)")
 CRIT_CONDITION = "needs primitive: condition on a confirmed critical hit"
-# Owner ruling 2026-12-09 ("added before DR, 3.5 RAW") covers extra dice
-# against an alignment (abilities ALIGNED_DICE); untyped dice keyed on
-# anything else still wait on a ruling.
-UNTYPED = ("needs owner ruling: DR treatment of untyped weapon damage dice not keyed to "
-           "alignment")
+# Owner rulings 2026-12-09 ("added before DR, 3.5 RAW"): extra dice against
+# an alignment (abilities ALIGNED_DICE) and untyped extra dice (EXTRA_DICE)
+# join the weapon damage and DR subtracts once.
+# Damage to the wielder on a hit (Vicious): an on_hit energy effect without a
+# target lands on the wielder; untyped, so no resistance applies.
+WIELDER_1D6 = dict(op="energy", kind="untyped", value="1d6", bypass=True)
 CRIT_GROWS = "needs primitive: dice against an alignment that grow on a critical hit"
 STONESKIN = ("spell Stoneskin: needs primitive: damage reduction that ends after absorbing a "
              "damage total (10/adamantine, 10 points per caster level, at most 150)")
@@ -333,8 +334,10 @@ SPECS = {
     MIC + "Prismatic Burst": dict(gap=CRIT_CONDITION + " (prismatic spray, DC 20)"),
     MIC + "Heavenly Burst": dict(gap="needs primitive: critical-hit rider limited by target "
                                  "alignment (evil) with blindness"),
-    MIC + "Maiming": dict(gap=UNTYPED + " (on a critical hit)"),
-    MIC + "Fiercebane": dict(gap=TYPE + " (bane); " + UNTYPED + " (on a critical hit)"),
+    MIC + "Maiming": dict(property=dict(profile=dict(extra_dice=[
+        dict(value="1d6", per_multiplier=True)]))),
+    MIC + "Fiercebane": dict(gap=TYPE + " (bane, its synergy prerequisite: +2 enhancement and "
+                             "+2d6 against one type); critical dice against that type only"),
     MIC + "Dragonhunter": dict(gap="needs primitive: critical multiplier and ability damage limited "
                                "by target type (dragons)"),
     MIC + "Flesh Ring Of Scorn": dict(gap="needs primitive: automatic critical confirmation with "
@@ -1609,7 +1612,8 @@ BATCH4 = {
                                      "yellow ray); the row's activated power is cut off"),
     AEG + "Vermin": dict(gap="needs primitive: immunity to mind-affecting effects; the row is a "
                              "fragment of a larger entry"),
-    AEG + "Vicious": dict(gap=UNTYPED + "; damage to the wielder on a hit"),
+    AEG + "Vicious": dict(property=dict(profile=dict(ranged=False, extra_dice=[dict(value="2d6")]),
+                                        on_hit=[WIELDER_1D6])),
     MIC + "Water Cloak": dict(gap="needs primitive: save bonus and evasion against one energy "
                                   "type; " + COUNTER),
     AEG + "Wave has a special purpose": dict(gap=CRIT + " (horrid wilting against a "
@@ -1733,7 +1737,7 @@ BATCH5 = {
               "deflecting ranged attacks for 2 rounds, 3/day (" + DEFLECT + ")",
               "speed on both ends for 5 rounds, 1/day (needs primitive: extra attack from a "
               "speed weapon)",
-              "battlestrike 1/day: +2d6 (" + UNTYPED + "), prone and stunned 1 round, Fort DC 22 "
+              "battlestrike 1/day: +2d6, prone and stunned 1 round, Fort DC 22 "
               "(" + NEXT_HIT + ")"]),
     AEG + "Changeling Spear": dict(
         weapon=dict(base="shortspear", enhancement=2),
@@ -1833,7 +1837,8 @@ BATCH5 = {
     AEG + "Buffering": dict(gap="needs primitive: absorbing ability damage and energy drain"),
     MIC + "Changeling": dict(gap=FORMS + " (spear, shortspear, longspear)"),
     MIC + "Charging": dict(gap="needs feature: mounted combat (+2d6 on a mounted charge)"),
-    MIC + "Consumptive": dict(gap=UNTYPED + " (+1d8 against living creatures; " + TYPE[17:] + ")"),
+    MIC + "Consumptive": dict(property=dict(profile=dict(extra_dice=[dict(value="1d8", living=True)])),
+                              omit=["activated and ended by command (on for the whole fight)"]),
     MIC + "Cursespewing": dict(gap=CRIT_CONDITION + " (-4 on attacks, saves and checks for 1 "
                                                     "minute)"),
     MIC + "Defensive Surge": dict(gap="needs primitive: AC bonus after a hit while fighting "
@@ -1892,8 +1897,8 @@ BATCH5 = {
     MIC + "Shielding": dict(gap=ARMOR + " (the weapon becomes a heavy steel shield)"),
     MIC + "Sizing": dict(gap="needs primitive: weapon size category changed in the fight"),
     MIC + "Sundering": dict(gap=HARDNESS + " (Improved Sunder and +1d6 on a sunder)"),
-    MIC + "Vampiric": dict(gap=UNTYPED + " (+1d6 against living creatures); needs primitive: "
-                                       "healing equal to damage dealt"),
+    MIC + "Vampiric": dict(property=dict(profile=dict(ranged=False, extra_dice=[
+        dict(value="1d6", living=True, drain=True)]))),
     MIC + "Venomous": dict(gap=POISON + " (injury poison, Fort DC 14, 1d4 Str)"),
     MIC + "Weakening": dict(gap=CRIT_CONDITION + " (-4 Strength for 10 minutes)"),
     MIC + "Whirling": dict(gap="needs primitive: one attack against each opponent in reach "
