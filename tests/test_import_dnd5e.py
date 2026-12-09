@@ -75,9 +75,17 @@ class Spells(unittest.TestCase):
         with self.assertRaises(ValueError):
             d.compile_spell("Cure Wounds", cost={"slot1": 1})
 
+    def test_line_spell_reads_its_width(self):
+        row = d.records("Spells")[d.key("Lightning Bolt")]
+        rule, receipt = d.compile_spell("Lightning Bolt", **d.sample_spell_params(row))
+        (effect,) = rule["effects"]
+        self.assertEqual((effect["line"], effect["kind"], effect["save"], effect.get("half")),
+                         (100, "electricity", "ref", True))
+        self.assertNotIn("line_width", effect)
+        self.assertEqual(receipt["scope"], "visible aim anchor, line from the caster")
+
     def test_gaps_are_named(self):
-        for name, tag in (("Lightning Bolt", "needs primitive: line area"),
-                          ("Thunderwave", "needs primitive: cube area"),
+        for name, tag in (("Thunderwave", "needs primitive: cube area"),
                           ("Inflict Wounds", "needs primitive: attack damage type necrotic"),
                           ("Hellish Rebuke", "casting time 1 reaction"),
                           ("Magic Missile", "source: delivery only in description"),
