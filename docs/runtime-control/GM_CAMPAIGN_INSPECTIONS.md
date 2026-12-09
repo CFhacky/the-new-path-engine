@@ -1,6 +1,6 @@
 # Read-only campaign inspections
 
-Use `route_campaign_inspection` in the private live Universe 2 GM connection. Pass the player's original wording. The route identifies the inspection, opens the established campaign lane and record authorities through the project's authenticated Notion connector, and delivers the pinned campaign instructions. The twelve typed evaluators also have individual MCP and CLI entry points in the private desktop toolkit.
+Use `route_campaign_inspection` in the private live Universe 2 GM connection. Pass the player's original wording. The route identifies the inspection, opens the established campaign lane and record authorities through the project's authenticated Notion connector, and delivers the pinned campaign instructions. The private desktop toolkit also exposes the 32 typed evaluators as individual MCP and CLI entry points.
 
 The inspection never opens a new turn, rolls dice, moves a clock, applies an effect, files a close, charges a ledger, or makes a player choice. Hosting uses the existing live private scope. The public witness and synthetic acceptance clients have separate registration and transport authorization.
 
@@ -18,14 +18,40 @@ The inspection never opens a new turn, rolls dice, moves a clock, applies an eff
 | Recover an interrupted close | `inspect_partial_close` | Handoff, Session-End, original review packet and shared close register |
 | Reconcile earned, awarded or applied advancement | `inspect_advancement` | Resume, accepted grant ledger, close and Canon Change Log |
 | Compare two counterfactual branches | `compare_hypothetical_branches` | Resume, existing declaration, budget, clock, treasury and knowledge checks |
+| List actual installed operations, scope and verification | `inspect_installed_capabilities` | Installed FastMCP registry and release-matched verification receipt |
+| Resume the current point of a named lane | `inspect_multi_lane_resume` | Campaign Lane Router, controlling card or close, and linked owner rulings |
+| Test a route's source access | `inspect_source_bindings` | Authoritative deployment bindings, private Notion credential and native mounts |
+| Resolve the exact NPC identity and aliases | `inspect_npc_identity` | Civilian NPC procedure, NPC register, canonical page and scoped Nemesis evidence |
+| Compare the same private read in both actual projects | `compare_project_regression` | Same input digest, ruling sources, visibility, effects and approved project receipts |
+| Inspect translation and executable ability binding | `inspect_ability_bindings` | Encounter procedure, fused chassis, Conversion Dictionary and ratified sheet |
+| Replay a fixed combat ledger on both engines | `compare_combat_parity` | Fixed recorded dice, event costs and outcomes in Python and Rust |
+| Find overlapping events or clock obligations | `inspect_event_collisions` | Downtime forecast, clock sync, trigger and consequence registers |
+| Check deferred triggers and eligibility | `inspect_deferred_check_queue` | Trigger and consequence records, exact clock and authorized phase |
+| Explain conflicting canon claims | `inspect_authority_discrepancies` | Ruling workflow, exact claim excerpts and authority order |
+| Find a permitted substitute for an NPC's obligation | `inspect_npc_substitutions` | Delegation, organizational operations, NPC roles and crew availability |
+| Recover the accepted handoff after an interruption | `inspect_interrupted_handoff` | Same branch, first pending choice and shared register receipts |
+| Preview witness briefing delivery | `preview_debrief_delivery` | Dispatch, Knowledge Propagation and delivered witness evidence |
+| Prepare a redacted player recap | `build_redacted_player_recap` | Played canon, disclosure receipts and knowledge audit |
+| Walk dependencies of a proposed correction | `inspect_retcon_impacts` | Ruling, canon change records, Trigger register and knowledge evidence |
+| Evaluate placements across itinerary legs | `inspect_adventure_itinerary` | Downtime and atlas authorities, clocks and the 94-entry adventure catalog |
+| Bind scene geometry to a movement or witness check | `inspect_atlas_geometry` | Logistics, atlas revision, existing Locations register and scene geometry |
+| Inspect a live paper-doll loadout | `inspect_live_loadout` | Ratified sheet, equipped inventory, recorded conditions and paper-doll calculator |
+| Check a proposed response against governing procedure | `inspect_pre_response_procedure` | Pinned source excerpts, reopened receipts, knowledge, player choice and stop |
+| Replay disclosure of a rumor and its correction | `replay_npc_belief_corrections` | Dispatch, NPC register, Knowledge Propagation and Faction Beliefs |
 
 ## Hosted continuation
 
-1. Call the route with `scope: "universe-2-readonly"` and the original wording. If context is unresolved, open the current lane router in the same project and pass the exact `source_readback.context` with `universe`, `lane` and checkpoint `id`. If the wording selects several inspections, choose the applicable `inspection` identified by the intent. Keep the same wording on subsequent calls.
+1. Call the route with `scope: "universe-2-readonly"` and the original wording. The installed manifest works on the authenticated scope alone. A resume request with one named lane has the route resolve its checkpoint from the current authorities. For another request with unresolved context, open the current lane router in the same project and pass the exact `source_readback.context` with `universe`, `lane` and checkpoint `id`. If the wording selects several inspections, choose the applicable `inspection` identified by the intent. Keep the same wording on subsequent calls.
 2. Fetch the `next_reads` through the existing authenticated Notion connector. Send each complete original result as `source_readback.pages[exact_url]` under the returned `inspection_id`. Preserve page identity, metadata, Markdown, and original child links. Use a single call per large page. Leave a missing route or original source unresolved.
 3. Read each `reading_skills` segment, then execute `next_call`. All segment bytes are from the pinned files. The receipt records delivery and hashes. A delivered skill does not certify that a client applied its procedure.
 4. At `inputs_required`, use the returned `input_fields` and operation procedure to prepare the cited packet. For each operation source, pass its exact opened excerpt as `source_readback.bindings[source_id]`. Include the returned `preparation` digest. Fetch additional requested evidence in the project and submit the same packet and bindings again. The service checks the evidence binding. The operation reports unknown, unsupported, pending, conflict or complete coverage at the field or action level.
 5. A configured Arik–Hell S076 historical route parses the exact ratified sheet, lane ruling, recovered close and resume card without asking the player to transcribe fields. It retains unknown current resources and full loadout gaps when those records do not establish them.
+
+The source-binding report can diagnose an inaccessible dependency by name or authorized locator instead of making a successful project fetch a prerequisite. Results distinguish the credential used by the serving installation from the existing signed-in project Notion route. A native save or model probe reports its configured source and digest without returning its contents.
+
+The manifest distinguishes registered MCP actions from backend evaluators reachable through the router and labels the serving installation. A verification receipt must match the live release, scope and client. The cross-project runner keeps an absent project receipt pending and identifies supplied transcripts that have yet to be independently attested.
+
+For an automatic lane resume, read the active lane card or accepted close and its exact linked rulings. The Arik–Span route recovers the accepted close, the linked trigger state and any pending decisions in the controlling record. Keep the lane's own clock and explicitly governed roles distinct from other Arik lanes.
 
 For an interrupted close, the original approved packet stored at the designated source must match the submitted packet. Reopen each exact reviewed destination. The resulting plan is advisory and carries no write authorization. Native recorder evidence, already-applied effects, and the milestone retain their original IDs and receipts.
 
