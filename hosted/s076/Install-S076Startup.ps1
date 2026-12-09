@@ -27,11 +27,11 @@ foreach ($mode in @('Tunnel', 'Claude')) {
     $arguments = '-NoProfile -WindowStyle Hidden -File "{0}" -Mode {1}' -f $supervisor, $mode
     $action = New-ScheduledTaskAction -Execute $powershell -Argument $arguments -WorkingDirectory $PSScriptRoot
     $existing = Get-ScheduledTask -TaskName $name -TaskPath '\' -ErrorAction SilentlyContinue
-    if ($existing -and ((@($existing.Actions)).Count -ne 1
-                -or $existing.Actions[0].Execute -ne $action.Execute
-                -or $existing.Actions[0].Arguments -ne $action.Arguments
-                -or $existing.Actions[0].WorkingDirectory -ne $action.WorkingDirectory
-                -or $existing.Principal.UserId -notin @($identity.Name, $identity.User.Value))) {
+    if ($existing -and ((@($existing.Actions)).Count -ne 1 -or
+                $existing.Actions[0].Execute -ne $action.Execute -or
+                $existing.Actions[0].Arguments -ne $action.Arguments -or
+                $existing.Actions[0].WorkingDirectory -ne $action.WorkingDirectory -or
+                $existing.Principal.UserId -notin @($identity.Name, $identity.User.Value))) {
         throw "Existing task '$name' is not owned by this candidate. It was not changed."
     }
     $startup += [pscustomobject]@{Name = $name; Action = $action; Existing = $existing}
@@ -65,12 +65,12 @@ try {
     $evidence = foreach ($spec in $startup) {
         $actual = Get-ScheduledTask -TaskName $spec.Name -TaskPath '\'
         $triggers = @($actual.Triggers)
-        if ($actual.Principal.LogonType.ToString() -ne 'Interactive' -or $actual.Principal.RunLevel.ToString() -ne 'Limited'
-                -or $triggers.Count -ne 1 -or $triggers[0].CimClass.CimClassName -ne 'MSFT_TaskLogonTrigger'
-                -or $triggers[0].UserId -notin @($identity.Name, $identity.User.Value)
-                -or !$triggers[0].Enabled -or !$actual.Settings.Enabled
-                -or $actual.Settings.RestartCount -ne 3 -or $actual.Settings.RestartInterval -ne 'PT1M'
-                -or $actual.Settings.MultipleInstances.ToString() -ne 'IgnoreNew') {
+        if ($actual.Principal.LogonType.ToString() -ne 'Interactive' -or $actual.Principal.RunLevel.ToString() -ne 'Limited' -or
+                $triggers.Count -ne 1 -or $triggers[0].CimClass.CimClassName -ne 'MSFT_TaskLogonTrigger' -or
+                $triggers[0].UserId -notin @($identity.Name, $identity.User.Value) -or
+                !$triggers[0].Enabled -or !$actual.Settings.Enabled -or
+                $actual.Settings.RestartCount -ne 3 -or $actual.Settings.RestartInterval -ne 'PT1M' -or
+                $actual.Settings.MultipleInstances.ToString() -ne 'IgnoreNew') {
             throw "Task '$($spec.Name)' did not retain the same-user logon and restart settings."
         }
         [pscustomobject]@{
