@@ -26,8 +26,9 @@ full combat-log page with dice breakdowns). ``--count N`` runs seeds
 file (private/fighters). With those files the Rust command
 ``native/target/release/new-path-fight A B --seed N`` runs the same fight and
 prints the same text with no Python, ``+`` additions, ``@`` summons,
-``--list``, ``--markdown`` and ``--gm`` included. A sheet .json file fights
-there once ``python fight.py --export-fighters --sheet PATH`` has written it.
+``--list``, ``--markdown``, ``--gm`` and the scripted Arik against Rilvyr pit
+included. A sheet .json file fights there once
+``python fight.py --export-fighters --sheet PATH`` has written it.
 """
 
 import argparse
@@ -850,7 +851,7 @@ def export_fighters(directory, only=None):
     (directory / ADDITIONS).mkdir(parents=True, exist_ok=True)
     pit_cards = campaign()
     index = dict(format=FIGHTER_FORMAT, fighters={}, additions={}, aliases={}, failed={}, python_only=(
-        "Arik against Rilvyr (the scripted pit), --python, and fights the kernel refuses: use "
+        "--python, and fights the kernel refuses: use "
         "python fight.py. A sheet .json path: python fight.py --export-fighters --sheet PATH first"))
     extra, aliases = unlisted()
     if only is None:

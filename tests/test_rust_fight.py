@@ -62,6 +62,9 @@ ADDED = [
     "hobgoblin+5e-spell-acid-arrow troll",
     "owlbear+prc8-heal troll",
     "hobgoblin+templeplus-acid-splash troll",
+    # A ray that hits and is then stopped by spell resistance: the strike
+    # is "negated after defense" (fight.py used to stop with a KeyError).
+    "hobgoblin+prc8-ray-of-frost pseudodragon",
     # Several chained, from different converters.
     "hobgoblin+prc8-heal+tob-steely-strike troll",
     "hobgoblin+codex-spell-haste+psionic-energy-ray troll",
@@ -274,7 +277,7 @@ class RustFight(unittest.TestCase):
         for options in ((), ("--markdown",)):
             text = python(RESISTED.split(), 0, *options)
             self.assertIn(": hit; ", text)
-            self.assertIn("; stopped by spell resistance", text)
+            self.assertIn("; negated after defense", text)
             self.assertNotIn("None HP", text)
             self.assertEqual(self.compare(RESISTED, (0,), options), 1)
 
@@ -458,8 +461,8 @@ class RustFight(unittest.TestCase):
         self.assertIn(str(stopped.exception), done.stderr.decode("utf8"))
 
     def test_what_stays_with_python_is_refused_by_name(self):
-        for words, said in ((["arik", "rilvyr"], "python fight.py arik rilvyr"),
-                            (["hobgoblin", "dire-rat", "--python"], "python fight.py"),
+        # Arik against Rilvyr, the scripted pit, runs here: tests/test_rust_pit.py.
+        for words, said in ((["hobgoblin", "dire-rat", "--python"], "python fight.py"),
                             (["no-such-fighter", "hobgoblin"], "unknown fighter")):
             done = self.rust(words)
             self.assertEqual(done.returncode, 2, words)

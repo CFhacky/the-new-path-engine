@@ -372,10 +372,6 @@ def line(trace, entry, bound=None):
         if e.get("defense_rolled"):
             bits.append(f"{e.get('active_defense') or 'defense'} {e['defense_total']} vs "
                         f"{e['defense_target']}: {'defended' if e.get('defended') else 'failed'}")
-        if e.get("result") == "negated after defense":
-            # A ray that got past the defense and lost its caster level check
-            # (the Spell resistance line above): no damage was rolled.
-            return f"{who} — " + "; ".join(bits + ["stopped by spell resistance"])
         if not e.get("defended") and e.get("armour"):
             # Armour Points at the hit (location, Pen and Primitive applied).
             a = e["armour"]
@@ -397,7 +393,12 @@ def line(trace, entry, bound=None):
             bits.append(f"wielder heals {e['drained']}")
         if not e.get("defended") and e.get("dropped_dice"):
             bits.append("dropped die " + ", ".join(map(str, e["dropped_dice"])))
-        if not e.get("defended"):
+        if not e.get("defended") and e.get("result") == "negated after defense":
+            # The strike hit and was then negated (a ray's spell resistance
+            # held, abilities.Turn.profile after_defense): nothing lands, so
+            # the event has no damage roll and no HP after it.
+            bits.append("negated after defense")
+        elif not e.get("defended"):
             bonus = (e.get("fury") or {}).get("bonus_damage", 0)
             subdued = f"{e['nonlethal_damage']} nonlethal; " if e.get("nonlethal_damage") else ""
             bits.append(f"{e['damage_dealt'] + bonus} damage ({subdued}{target} "

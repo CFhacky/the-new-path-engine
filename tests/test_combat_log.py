@@ -64,9 +64,9 @@ class Exchange(unittest.TestCase):
                  "defended": False, "result": "negated after defense", "damage_dealt": 0}
         self.assertEqual(cl.line({}, {"event": event}),
                          "Arik → Balor: attack — 18+5=23 vs AC 9: hit; Dodge 7 vs 0: failed; "
-                         "stopped by spell resistance")
+                         "negated after defense")
         self.assertEqual(cl.line({}, {"event": dict(event, defense_rolled=False, confirmed_crit=True)}),
-                         "Arik → Balor: attack — 18+5=23 vs AC 9: hit; critical; stopped by spell resistance")
+                         "Arik → Balor: attack — 18+5=23 vs AC 9: hit; critical; negated after defense")
 
     def test_rejections_consume_no_dice_or_resources(self):
         clean, costly = [a for a in TRACE["attempts"] if a["kind"] == "rejected"]
