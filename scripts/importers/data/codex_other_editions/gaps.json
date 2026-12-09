@@ -13,7 +13,7 @@
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|All-Round Vision": {
   "sha256": "ba0a38c7bd0271094e7de981d9908c55625444e239c9dfae7eba727f2ba8651b",
-  "gap": "source: no combat effect"
+  "gap": "needs primitive: penalty on saves against gaze attacks only"
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Animal Affinity": {
   "sha256": "556b8199d799ab6daf3029416ff6624409424c045dca741e0aa1533ef6660c5b",
@@ -89,7 +89,7 @@
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Chemical Simulation": {
   "sha256": "f439b53cc9b9ab42c8f7445e44275a9c2073c21092d98141c3975604c38a6ce3",
-  "gap": "source: affects objects only"
+  "gap": "source: affects objects; used as a weapon the text gives no damage roll"
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Clairaudience": {
   "sha256": "22eb4edc1aeade7280e2f2fd87a53997825248d6b9073965913a8864977a9815",
@@ -125,7 +125,7 @@
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Control Light": {
   "sha256": "3db32e5e0d7aa736af8bbd713d21eaaeca800b6b3e61ba38dfc0fa34c1d2e42d",
-  "gap": "source: no combat effect"
+  "gap": "source: needs an existing light source"
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Control Sound": {
   "sha256": "c79cf3f4f4048edd31f92313b0a0de108c4d511a90c91f4fc0d00eb70fc37322",
@@ -133,7 +133,7 @@
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Control Wind": {
   "sha256": "53e6aa0c4aee0defdbad94ac4390eff440d8841763e8a5109a795611d2c62eb1",
-  "gap": "source: no combat effect"
+  "gap": "source: needs an existing wind"
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Convergence": {
   "sha256": "551a0ebb6656c498476932f0c5746569129a4d530e8b9ad9673a5218c9f41241",
@@ -161,7 +161,7 @@
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Detonate": {
   "sha256": "3f4f53c6da192034761e81b84c6095e4539aa8c089fff72a07d6fa28e3047e2b",
-  "gap": "source: affects objects only"
+  "gap": "needs primitive: damage only to objects and mindless animated undead (a type filter cannot tell undead with free will apart)"
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Dimension Walk": {
   "sha256": "7226d4a39b020986bcd0ae724876ae2dc778581048f7e529a2e291290c2c49d4",
@@ -169,7 +169,7 @@
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Dimensional Door": {
   "sha256": "df8b52e4b355da788dfba85eef6a94e8b15039f7d49b4a9c88671510c50766c2",
-  "gap": "source: no combat effect"
+  "gap": "needs primitive: paired portals (traveller dazed a round, -4 to attacks through the portal)"
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Disintegrate": {
   "sha256": "67a2b282464f2ea004d57a2aec66cbbb54bbd5fcb147097c13505c25920e7ad7",
@@ -237,11 +237,11 @@
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Feel Light": {
   "sha256": "94ba6a6d487b18ea048553cabf888e9d78a30581e73f7c086454858e25e36fa5",
-  "gap": "source: no combat effect"
+  "gap": "needs primitive: save bonus against gaze attacks only"
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Feel Sound": {
   "sha256": "8e654f8c82a9c88df2dbd5a108994a86f2db211acef605052bb7489a94767bc8",
-  "gap": "source: no combat effect"
+  "gap": "needs primitive: save bonus against sonic attacks and effects only"
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Flesh Armor": {
   "sha256": "f79355cc78c29f1632e165435181c8b959b1680e95a0fae42bf5a8877692b610",
@@ -289,7 +289,7 @@
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Intensify": {
   "sha256": "95dcd2a16c11957561dd01c29209193de42beef737d1c546d7cdecd49db4286d",
-  "gap": "source: no combat effect"
+  "gap": "needs primitive: AD&D 2e ability-score changes (raise one for psionics, lower two for all purposes)"
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Invincible Foes": {
   "sha256": "627b996d7f18b1144e35b8d43aff7024f2194f2e1a7dd01464ae3f15d27614db",
@@ -325,7 +325,7 @@
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Magnify": {
   "sha256": "b425193d6a7ff0c25577489dd707f8d4f4cca2faa40897fd9e5992f4d6d1fbc4",
-  "gap": "source: no combat effect"
+  "gap": "needs primitive: multiplier applied to another psionic power"
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Martial Trance": {
   "sha256": "93bfbebf9269ecd5d8124e27e7deb06d22a001b8c123d54a91cba965ea0157f4",
@@ -373,7 +373,7 @@
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Molecular Manipulation": {
   "sha256": "f12b358c0eb35576aa37e9349ce304db62f8c2452cea30db5d1949740ea2df94",
-  "gap": "source: no combat effect"
+  "gap": "needs primitive: weakening an opponent's weapon or shield until it breaks"
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Molecular Rearrangement": {
   "sha256": "248e97254a3a56ab4eab5d7eadd3ba2637476f3bf84fd14ca9122829f2f9ad76",
@@ -417,7 +417,7 @@
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Psychic Clone": {
   "sha256": "f7179d4ff432298a17e06d2030c8e1875805f16af3467c158c294ee3d709845f",
-  "gap": "source: no combat effect"
+  "gap": "needs primitive: an impervious proxy using the caster's powers while the caster is helpless"
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Psychic Crush": {
   "sha256": "b564cd7338166aee9f348be88e5cec0c0281694dd2eaba4f677cf8b7d05ceb22",
@@ -477,7 +477,7 @@
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Share Strength": {
   "sha256": "44925cdce6b78ce1bc8f7ac2db2bd7258a9d28f38b0d5af922fceff792b68e33",
-  "gap": "source: no combat effect"
+  "gap": "needs primitive: transfer of Strength points to another creature"
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Sight Link": {
   "sha256": "1ff9c347f840a1da138288aad07542189a255120ae67439219cdbee8ba2ca2ed",
@@ -485,7 +485,7 @@
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Soften": {
   "sha256": "e7f9b1893689b024d27131e5b40ad3d27c7fe49db625547e7b7005fc686d8546",
-  "gap": "source: affects objects only"
+  "gap": "needs primitive: penalty on an opponent's weapon or armour that grows each maintained round"
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Sound Link": {
   "sha256": "efa2ffa6b6836973beb7514b6b0a4b2959070a27f6a7bd97e8debeadaeaadfa1",
@@ -505,7 +505,7 @@
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Stasis Field": {
   "sha256": "f59f13d2f61109e8a1528e467c2e3eeecb1b0e13882f74cb4ff0b0664874ecdf",
-  "gap": "source: no combat effect"
+  "gap": "needs primitive: field where energy spells fizzle, missiles fail and movement is halved"
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Summon Planar Creature": {
   "sha256": "c92a083e8c5c9557e26ba59b4ca5d3f012a6d154d06fe407213be47765db727a",
@@ -549,7 +549,7 @@
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Teleport Trigger": {
   "sha256": "9930b1d9ea88063b0b400175e8f2c56ed4647ae65ab393a74fdc733bd439cde2",
-  "gap": "source: no combat effect"
+  "gap": "needs primitive: contingent teleport out of the fight"
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Thought Shield": {
   "sha256": "278245dd4af05d7802dcb95b789fda6a65a0558d804a22cff01545189e890f35",
@@ -693,7 +693,7 @@
  },
  "ad2e_spell|FOR5 Elves of Evermeet (2e)|Gift of Life": {
   "sha256": "b31f3e5b8e250100048df5feca36fbdaf873e4605abdefd7fdd4fe61d82aa57a",
-  "gap": "source: affects undead out of combat"
+  "gap": "needs primitive: restoring an undead creature to life (stunned 1d4 turns)"
  },
  "ad2e_spell|FOR5 Elves of Evermeet (2e)|Gullship": {
   "sha256": "ae66e351efb0ef2568dce025808d8d18788cd149e61392980521ce5ce98e0f1c",
@@ -2643,10 +2643,6 @@
   "sha256": "1521cdc3f4947fdaba7b30136e0fe93512006c2dde36c5dad1832749ed9c7722",
   "gap": "needs primitive: disarm by Strength save"
  },
- "dnd5e_spell|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Mystic Lash": {
-  "sha256": "1df402cca94be03ee4151c0b0c0af8bae31a81fb6fc753363c4b2af9c707b993",
-  "gap": "needs primitive: conjured weapon over a duration"
- },
  "dnd5e_spell|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Theft of Tongue": {
   "sha256": "1381e6e7aceaeba98b54fdc0440209d6457d256a6ffb191a552af0b4fcd3b2fe",
   "gap": "needs primitive: a creature unable to cast verbal spells (the engine suppresses verbal components only in a silent zone)"
@@ -2759,17 +2755,9 @@
   "sha256": "41df5764fe967d992aa06972ae506c89f8f727a18686008f43c1e2ecb4c3afad",
   "gap": "needs primitive: charmed condition"
  },
- "dnd5e_spell|Diabolical Designs (5e, 3pp)|Infernal Rebuke": {
-  "sha256": "8dd1f6a0e9ca07382d3aea3e1299adac6a2c7e0218685e39ca3db57dab8c61d5",
-  "gap": "needs primitive: reaction damage to the attacker"
- },
  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Lesser Soul Absorption": {
   "sha256": "ee3333fe68d275dec38819aa61f41d10bc3ab44d1267270ef5269a6ee6bff781",
   "gap": "needs primitive: damage rider on the next weapon hit"
- },
- "dnd5e_spell|Diabolical Designs (5e, 3pp)|Lesser Soul Leech": {
-  "sha256": "92a4f6d83243906ca8c7aa38a47e6e7858a4ef350d46cd933585ad93a9ccd832",
-  "gap": "needs primitive: healing equal to damage dealt"
  },
  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Malefic Shroud": {
   "sha256": "c2d2a85a999a97260555d80c95a1b4ff9a657d5e59cb8115f776166ca3ebe524",
@@ -2786,10 +2774,6 @@
  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Unholy Beacon": {
   "sha256": "368f568814541f42b5caaad7ba0f0911db065a694220a24055a3d3c843414d97",
   "gap": "needs primitive: frightened condition"
- },
- "dnd5e_spell|Diabolical Designs (5e, 3pp)|Unholy Dominion": {
-  "sha256": "b4df5b0618284295edd8acedc8165972f02cfedbd9e44fbe087b271f08a5e9bb",
-  "gap": "needs primitive: advantage or disadvantage"
  },
  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Vile Blood": {
   "sha256": "96d09b90803185f5c88b9ae227a3b483be827f9ab16b787c0fb55747938c4ef0",
@@ -2879,13 +2863,9 @@
   "sha256": "2d4c60dded475ae92390ab1de4ff40296ccc58e3bbe10ec2285284534c6ddc0d",
   "gap": "needs primitive: damage rider on own weapon attacks"
  },
- "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Riposte": {
-  "sha256": "285dc0d7e0b745bf3147f5cdbc6ad5211aaac299a93b17fe8c9124e3db7b4f25",
-  "gap": "needs primitive: reaction damage to the attacker"
- },
  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Saintly Aid": {
   "sha256": "77d9b838e1bb2d58273187021a469dc9f76b8ca7d963305304cab37042ba293f",
-  "gap": "needs primitive: summoned ally scaled by spell level"
+  "gap": "source: the saintly avatar's stat block is not in the entry"
  },
  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Saintly Favor": {
   "sha256": "21283f9a1e6ff731fe051db409cbe5d1226a8afe2df72d2a0b0954f7445ba7cf",

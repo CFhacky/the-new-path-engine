@@ -5,7 +5,101 @@
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|2 EE ee eee ee": {
   "sha256": "7c85107aed2a62715965d5a4f4ec51353f1cfb4ee86846593e4a0fc2a08fb704",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "d0eec59c2a819c90b3c2435ca155f531f5bb18932c867a434895fa1717514264",
+   "source": "D&D 5e/Official/Baldurs Gate - Descent into Avernus.pdf page 98 (page image): scores"
+  },
+  "record": {
+   "size": "Tiny",
+   "type": "fiend",
+   "alignment": "chaotic evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 13
+    }
+   ],
+   "hit_points": 10,
+   "hit_dice": "3d4",
+   "strength": 6,
+   "dexterity": 14,
+   "constitution": 13,
+   "intelligence": 4,
+   "wisdom": 9,
+   "charisma": 5,
+   "proficiency_bonus": 2,
+   "challenge_rating": "1/4",
+   "speed": {
+    "walk": "30 ft.",
+    "fly": "30 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [
+    "poison"
+   ],
+   "damage_resistances": [
+    "cold",
+    "fire",
+    "lightning"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "blinded"
+    },
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target.",
+     "attack_bonus": 4,
+     "damage": [
+      {
+       "damage_dice": "1d4+2",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Claws",
+     "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target.",
+     "attack_bonus": 4,
+     "damage": [
+      {
+       "damage_dice": "1d6+2",
+       "damage_type": {
+        "index": "slashing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Bite",
+       "count": 1,
+       "type": "melee"
+      },
+      {
+       "action_name": "Claws",
+       "count": 1,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Bad Flier: special ability"
+   ]
+  },
+  "fighter": "5e-2-ee-ee-eee-ee"
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|AMNIZU": {
   "sha256": "5b2f43ff731ceff5c5a4a14062e0785e99349b7eb1e1557fcbe30a5c83cb9652",
@@ -299,7 +393,61 @@
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|BONE WHELK": {
   "sha256": "16bbf48c1f1bcd0e7e6843905b7cd68df8aa3293f68b43927b60b9e37ddfd259",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "cf9d27c409708b2dbeff3bdffe057f73b2ce9dffeee55c2e3ec37d210bc2ad1f",
+   "source": "D&D 5e/Official/Baldurs Gate - Descent into Avernus.pdf page 120 (page image): scores"
+  },
+  "record": {
+   "size": "Large",
+   "type": "monstrosity",
+   "alignment": "unaligned",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 12
+    }
+   ],
+   "hit_points": 27,
+   "hit_dice": "5d10",
+   "strength": 10,
+   "dexterity": 5,
+   "constitution": 11,
+   "intelligence": 6,
+   "wisdom": 9,
+   "charisma": 3,
+   "proficiency_bonus": 2,
+   "challenge_rating": "1/4",
+   "speed": {
+    "walk": "15 ft.",
+    "climb": "15 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Bite",
+     "desc": "Melee Weapon Attack: +2 to hit, reach 5 ft., one target.",
+     "attack_bonus": 2,
+     "damage": [
+      {
+       "damage_dice": "1d8",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Adhesive: special ability",
+    "Death Scream: special ability",
+    "Spider Climb: special ability"
+   ]
+  },
+  "fighter": "5e-bone-whelk"
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|CROKEK’TOECK": {
   "sha256": "f57253a6c46dde917829696cdecba807efc905ec12e2772d9a6ec67ab2a04be0",
@@ -402,7 +550,75 @@
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|FisT OF BANE": {
   "sha256": "fd5d9a4b75a958e45c061dc64a1d22ea30438bd5afe7be77d48861ff2397a03f",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "56196dc6e7f19aa70e20cbecc0392b340a28cd8c599f583db13624f461c29ecb",
+   "source": "D&D 5e/Official/Baldurs Gate - Descent into Avernus.pdf page 233 (page image): scores"
+  },
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "lawful evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 18
+    }
+   ],
+   "hit_points": 22,
+   "hit_dice": "4d8",
+   "strength": 16,
+   "dexterity": 11,
+   "constitution": 13,
+   "intelligence": 10,
+   "wisdom": 12,
+   "charisma": 11,
+   "proficiency_bonus": 2,
+   "challenge_rating": "1/2",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "frightened |"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mace",
+     "desc": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target.",
+     "attack_bonus": 5,
+     "damage": [
+      {
+       "damage_dice": "1d6+3",
+       "damage_type": {
+        "index": "bludgeoning"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Longbow",
+     "desc": "Ranged Weapon Attack: +2 to hit, range 150/600 ft., one target.",
+     "attack_bonus": 2,
+     "damage": [
+      {
+       "damage_dice": "1d8",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Tactical Discipline: special ability"
+   ]
+  },
+  "fighter": "5e-fist-of-bane"
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|GIDEON LIGHTWARD": {
   "sha256": "c68f8e4800ce07098e5730c0dbf449c722ac4dd09eabc100ad47b18ebcb21711",
@@ -511,19 +727,357 @@
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|HELLWASP": {
   "sha256": "77136de3d0e508f969a8c26122402ace3b698575f9d43811cd2b7b001c63ff5b",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "34808054368cf56b98c49eff094eb9b1088bb61d971648a9698a6c2a01df8134",
+   "source": "D&D 5e/Official/Baldurs Gate - Descent into Avernus.pdf page 237 (page image): scores; HP 52 (8d10 + 8); colons"
+  },
+  "record": {
+   "size": "Large",
+   "type": "fiend",
+   "alignment": "lawful evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 19
+    }
+   ],
+   "hit_points": 52,
+   "hit_dice": "8d10",
+   "strength": 18,
+   "dexterity": 15,
+   "constitution": 12,
+   "intelligence": 10,
+   "wisdom": 10,
+   "charisma": 7,
+   "proficiency_bonus": 3,
+   "challenge_rating": "5",
+   "speed": {
+    "walk": "10 ft.",
+    "fly": "60 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-dex"
+     },
+     "value": 5
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 3
+    }
+   ],
+   "damage_immunities": [
+    "fire"
+   ],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [
+    "cold"
+   ],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Sting",
+     "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target.",
+     "attack_bonus": 7,
+     "damage": [
+      {
+       "damage_dice": "1d8+4",
+       "damage_type": {
+        "index": "piercing"
+       }
+      },
+      {
+       "damage_dice": "2d6",
+       "damage_type": {
+        "index": "fire"
+       }
+      }
+     ],
+     "dc": {
+      "dc_type": {
+       "index": "con"
+      },
+      "dc_value": 12,
+      "success_type": "none"
+     }
+    },
+    {
+     "name": "Sword Talons",
+     "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target.",
+     "attack_bonus": 7,
+     "damage": [
+      {
+       "damage_dice": "2d6+4",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Sting",
+       "count": 1,
+       "type": "melee"
+      },
+      {
+       "action_name": "Sword Talons",
+       "count": 1,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Magic Weapons: special ability"
+   ]
+  },
+  "fighter": "hellwasp-5ex"
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|HOLLYPHANT": {
   "sha256": "2026cd71af6b433084aff11b5f0d1451724d3910515d5f44fd533aa93381c0ac",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "e8ad1eac917764f286600a7811debefc67a24e88801087754f92ecc937f1af65",
+   "source": "D&D 5e/Official/Baldurs Gate - Descent into Avernus.pdf page 238 (page image): scores"
+  },
+  "record": {
+   "size": "Small",
+   "type": "celestial",
+   "alignment": "lawful good",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 18
+    }
+   ],
+   "hit_points": 36,
+   "hit_dice": "8d6",
+   "strength": 10,
+   "dexterity": 11,
+   "constitution": 12,
+   "intelligence": 16,
+   "wisdom": 19,
+   "charisma": 16,
+   "proficiency_bonus": 3,
+   "challenge_rating": "5",
+   "speed": {
+    "walk": "20 ft.",
+    "fly": "120 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-dex"
+     },
+     "value": 3
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-con"
+     },
+     "value": 4
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-cha"
+     },
+     "value": 6
+    }
+   ],
+   "damage_immunities": [
+    "poison"
+   ],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Tusks",
+     "desc": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target.",
+     "attack_bonus": 3,
+     "damage": [
+      {
+       "damage_dice": "1d6",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Trumpet: effect only in the action's prose",
+    "Trumpet of Blasting: effect only in the action's prose",
+    "Aura of Invulnerability: special ability",
+    "Innate Spellcasting: special ability",
+    "At will: special ability",
+    "Magic Weapons: special ability"
+   ]
+  },
+  "fighter": "5e-hollyphant"
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|IRON CONSUL": {
   "sha256": "858a3240a1a4ca069758aaa49848ac96a00f01d4f7a10b1f5265fb15c1297acd",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "b13d588d1e0a0c72cf8293b4bc20c8aed605b171b1013cec80a894c5e71a3dd1",
+   "source": "D&D 5e/Official/Baldurs Gate - Descent into Avernus.pdf page 233 (page image): scores; HP 45 (6d8 + 18)"
+  },
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "lawful evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 16
+    }
+   ],
+   "hit_points": 45,
+   "hit_dice": "6d8",
+   "strength": 17,
+   "dexterity": 11,
+   "constitution": 16,
+   "intelligence": 12,
+   "wisdom": 15,
+   "charisma": 16,
+   "proficiency_bonus": 2,
+   "challenge_rating": "2",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 4
+    }
+   ],
+   "damage_immunities": [],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "frightened"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Spear",
+     "desc": "Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target.",
+     "attack_bonus": 5,
+     "damage": [
+      {
+       "damage_dice": "1d6+3",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Spear",
+       "count": 1,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Voice of Command: effect only in the action's prose",
+    "Tactical Discipline: special ability"
+   ]
+  },
+  "fighter": "5e-iron-consul"
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|KRULL": {
   "sha256": "266414ab0d411ad99b50aded7d6d9cf20dd8997eae43d1e0890834bca967accc",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "71f735f7e293af7838b7962a314f087d90b127429cccdf86aa60079b75ad1e93",
+   "source": "D&D 5e/Official/Baldurs Gate - Descent into Avernus.pdf page 111 (page image): scores"
+  },
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "lawful evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 17
+    }
+   ],
+   "hit_points": 117,
+   "hit_dice": "18d8",
+   "strength": 20,
+   "dexterity": 14,
+   "constitution": 15,
+   "intelligence": 12,
+   "wisdom": 20,
+   "charisma": 12,
+   "proficiency_bonus": 3,
+   "challenge_rating": "6",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 8
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-cha"
+     },
+     "value": 4
+    }
+   ],
+   "damage_immunities": [],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Claws",
+     "desc": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target.",
+     "attack_bonus": 8,
+     "damage": [
+      {
+       "damage_dice": "1d4+5",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Shell Defense: effect only in the action's prose",
+    "Hold Breath: special ability",
+    "Spellcasting: special ability",
+    "Cantrips: special ability"
+   ]
+  },
+  "fighter": "5e-krull"
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|MAHADI THE RAKSHASA": {
   "sha256": "99de6ecc281db4c3c9afff35424076e7341f086cd366f0844cc086c53fcba84e",
@@ -535,11 +1089,153 @@
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|MERREGON": {
   "sha256": "4a74a3428d653a073d59a981bb40c36f6249c1aa5a052c882b3fed0e9c449472",
-  "gap": "source: hit dice not in the stat block"
+  "repair": {
+   "sha256": "1ef64871bef3c551a82b9f98062da55197dcf83546826484702c0dc4f696e118",
+   "source": "D&D 5e/Official/Baldurs Gate - Descent into Avernus.pdf page 239 (page image): scores; HP 45 (6d8 + 18)"
+  },
+  "record": {
+   "size": "Medium",
+   "type": "fiend",
+   "alignment": "lawful evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 16
+    }
+   ],
+   "hit_points": 45,
+   "hit_dice": "6d8",
+   "strength": 18,
+   "dexterity": 14,
+   "constitution": 17,
+   "intelligence": 6,
+   "wisdom": 12,
+   "charisma": 8,
+   "proficiency_bonus": 2,
+   "challenge_rating": "4",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [
+    "fire",
+    "poison"
+   ],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "cold",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Heavy Crossbow",
+     "desc": "Ranged Weapon Attack: +4 to hit, range 100/400 ft., one target.",
+     "attack_bonus": 4,
+     "damage": [
+      {
+       "damage_dice": "1d10+2",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Multiattack: source: multiattack text not in the stat-block form",
+    "Loyal Bodyguard: reaction",
+    "Devil's Sight: special ability",
+    "Magic Resistance: special ability"
+   ]
+  },
+  "fighter": "merregon-5ex-2"
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|MORTLOCK VANTHAMPUR": {
   "sha256": "6c3b689a020eb39ee3f92d8b2465d8ec10c47afc9a614164fb1b0c074654a579",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "0db964bc0cfcbb163efd6288b441aecc724d8cc12d4a5551918fbe1adc95a79b",
+   "source": "D&D 5e/Official/Baldurs Gate - Descent into Avernus.pdf page 27 (page image): scores"
+  },
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "lawful evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 12
+    }
+   ],
+   "hit_points": 90,
+   "hit_dice": "12d8",
+   "strength": 18,
+   "dexterity": 14,
+   "constitution": 17,
+   "intelligence": 10,
+   "wisdom": 12,
+   "charisma": 13,
+   "proficiency_bonus": 2,
+   "challenge_rating": "3",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Greatclub",
+     "desc": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target.",
+     "attack_bonus": 6,
+     "damage": [
+      {
+       "damage_dice": "2d4+4",
+       "damage_type": {
+        "index": "bludgeoning"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Heavy Crossbow",
+     "desc": "Ranged Weapon Attack: +4 to hit, range 100/400 ft., one target.",
+     "attack_bonus": 4,
+     "damage": [
+      {
+       "damage_dice": "1d10+2",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Greatclub",
+       "count": 2,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": []
+  },
+  "fighter": "5e-mortlock-vanthampur"
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|NARZUGON": {
   "sha256": "fefe899dbd550bdb084adb12ff5e014e06cc392f399929322cf335d76d969489",
@@ -551,15 +1247,206 @@
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|NIGHT BLADE": {
   "sha256": "ac9e66ad438c6498b8345d397406316e8faf3e496a7b25cc02f2dd10611dac22",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "d8d138c01e26cf5d0a7d52caaf0b143d24574d8f649125c05ad4990e41dbf777",
+   "source": "D&D 5e/Official/Baldurs Gate - Descent into Avernus.pdf page 234 (page image): scores; dagger lines; HP 11 (2d8 + 2)"
+  },
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "chaotic evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 12
+    }
+   ],
+   "hit_points": 11,
+   "hit_dice": "2d8",
+   "strength": 11,
+   "dexterity": 15,
+   "constitution": 12,
+   "intelligence": 10,
+   "wisdom": 11,
+   "charisma": 14,
+   "proficiency_bonus": 2,
+   "challenge_rating": "1/4",
+   "speed": {
+    "walk": "40 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Dagger",
+     "desc": "Melee or Ranged Weapon Attack: +4 to hit, reach 5 ft. or range 20/60 ft., one target.",
+     "attack_bonus": 4,
+     "damage": [
+      {
+       "damage_dice": "1d4+2",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Aura of Murder: special ability"
+   ]
+  },
+  "fighter": "5e-night-blade"
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|NINE-FINGERS KEENE": {
   "sha256": "1f9f978c40e2b111d4330803b0687f94b516d924050e6f479ae4ffed0d1b9728",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "288a6350df86d32ffbb91ced8bf730d0795ccca61bfa9d1d50aa24c5ffc3e2d2",
+   "source": "D&D 5e/Official/Baldurs Gate - Descent into Avernus.pdf page 171 (page image): scores"
+  },
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "neutral",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 15
+    }
+   ],
+   "hit_points": 84,
+   "hit_dice": "13d8",
+   "strength": 12,
+   "dexterity": 18,
+   "constitution": 14,
+   "intelligence": 13,
+   "wisdom": 17,
+   "charisma": 14,
+   "proficiency_bonus": 3,
+   "challenge_rating": "5",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-dex"
+     },
+     "value": 7
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-int"
+     },
+     "value": 4
+    }
+   ],
+   "damage_immunities": [],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Dagger",
+     "desc": "Melee or Ranged Weapon Attack: +7 to hit, reach 5 ft. or range 20/60 ft., one target.",
+     "attack_bonus": 7,
+     "damage": [
+      {
+       "damage_dice": "1d4+4",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Uncanny Dodge: reaction",
+    "Cunning Action: special ability",
+    "Dagger Thrower: special ability"
+   ]
+  },
+  "fighter": "5e-nine-fingers-keene"
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|NUPPERIBO": {
   "sha256": "e702c07edc55e39f12662c8927baa928966c40b87223e2b1ff81808561807379",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "e3c4f720c0c671076c1cf76c26c9f785d6bfe70bfe8bf7b11a9c6bef78e92825",
+   "source": "D&D 5e/Official/Baldurs Gate - Descent into Avernus.pdf page 240 (page image): scores; bite hit line; HP 11 (2d8 + 2)"
+  },
+  "record": {
+   "size": "Medium",
+   "type": "fiend",
+   "alignment": "lawful evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 13
+    }
+   ],
+   "hit_points": 11,
+   "hit_dice": "2d8",
+   "strength": 16,
+   "dexterity": 11,
+   "constitution": 13,
+   "intelligence": 3,
+   "wisdom": 8,
+   "charisma": 1,
+   "proficiency_bonus": 2,
+   "challenge_rating": "1/2",
+   "speed": {
+    "walk": "20 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [
+    "fire",
+    "poison"
+   ],
+   "damage_resistances": [
+    "acid",
+    "bludgeoning from nonmagical attacks",
+    "cold",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "blinded"
+    },
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "desc": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target.",
+     "attack_bonus": 5,
+     "damage": [
+      {
+       "damage_dice": "1d6+3",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Cloud of Vermin: special ability",
+    "Hunger-Driven: special ability"
+   ]
+  },
+  "fighter": "nupperibo-5ex-2"
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|Pas AMRIK VANTHAMPUR": {
   "sha256": "a6c18c3ec83b19c764c804412aee391cad103d3c8abebbb9166bddcb84893530",
@@ -762,27 +1649,455 @@
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|THURSTWELL VANTHAMPUR": {
   "sha256": "9ee5d86801caf37e9d3f5d25e4747cff92a1644e579ef617f248a3768cb6853d",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "9381334b4781a95b2d432486529946e05114f0f33ffa098ebbaa75aeaf0e7711",
+   "source": "D&D 5e/Official/Baldurs Gate - Descent into Avernus.pdf page 35 (page image): scores; CR 1/8"
+  },
+  "gap": "source: no attack or save-damage action in the stat block"
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|TRESSYM": {
   "sha256": "30cb7ea3b69f0d2f853419a191d0040c17f03b564715cfcb9030405a66399003",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "c445a034d0c5f4fad2cdf755451fb810163863549ca0aa822e6641b6f4f3c43b",
+   "source": "D&D 5e/Official/Baldurs Gate - Descent into Avernus.pdf page 242 (page image): scores; claw hit line"
+  },
+  "gap": "source: no attack or save-damage action in the stat block"
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|ULDER RAVENGARD": {
   "sha256": "6bc67f51376d3772e1e81d2e440c2734baba7948c7dad05da72ba1240743c8a9",
-  "gap": "source: hit dice not in the stat block"
+  "repair": {
+   "sha256": "e68b9b1f8043af487b0cd24d170b7bcec65f38ba1b51be2dd129565bdb9e5630",
+   "source": "D&D 5e/Official/Baldurs Gate - Descent into Avernus.pdf page 71 (page image): scores; HP 112 (15d8 + 45)"
+  },
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "neutral",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 20
+    }
+   ],
+   "hit_points": 112,
+   "hit_dice": "15d8",
+   "strength": 17,
+   "dexterity": 14,
+   "constitution": 16,
+   "intelligence": 11,
+   "wisdom": 10,
+   "charisma": 17,
+   "proficiency_bonus": 3,
+   "challenge_rating": "5",
+   "speed": {
+    "walk": "25 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-con"
+     },
+     "value": 6
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 3
+    }
+   ],
+   "damage_immunities": [],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Shield",
+     "desc": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target.",
+     "attack_bonus": 6,
+     "damage": [
+      {
+       "damage_dice": "1d6+3",
+       "damage_type": {
+        "index": "bludgeoning"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Multiattack: multiattack choice between options",
+    "Guardian Strike: reaction"
+   ]
+  },
+  "fighter": "5e-ulder-ravengard"
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|WHITE ABISHAI": {
   "sha256": "4c091b52edc399138b1077f0351eb98d8ef4f42271cb78def498cad515263601",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "51b8e98660593f2ac3d39882cf37018bef389e54e9ba0e06347a4b0d50b2bffa",
+   "source": "D&D 5e/Official/Baldurs Gate - Descent into Avernus.pdf page 242 (page image): scores"
+  },
+  "record": {
+   "size": "Medium",
+   "type": "fiend",
+   "alignment": "lawful evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 15
+    }
+   ],
+   "hit_points": 68,
+   "hit_dice": "8d8",
+   "strength": 16,
+   "dexterity": 11,
+   "constitution": 18,
+   "intelligence": 11,
+   "wisdom": 12,
+   "charisma": 13,
+   "proficiency_bonus": 3,
+   "challenge_rating": "6",
+   "speed": {
+    "walk": "30 ft.",
+    "fly": "40 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-str"
+     },
+     "value": 6
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-con"
+     },
+     "value": 7
+    }
+   ],
+   "damage_immunities": [
+    "cold",
+    "fire",
+    "poison"
+   ],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Longsword",
+     "desc": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target.",
+     "attack_bonus": 6,
+     "damage": [
+      {
+       "damage_dice": "1d8+3",
+       "damage_type": {
+        "index": "slashing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Claw",
+     "desc": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target.",
+     "attack_bonus": 6,
+     "damage": [
+      {
+       "damage_dice": "1d10+3",
+       "damage_type": {
+        "index": "slashing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Claw",
+       "count": 1,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Bite: needs primitive: flat or unparsed hit damage",
+    "Vicious Reprisal: reaction",
+    "Devil's Sight: special ability",
+    "Magic Resistance: special ability",
+    "Magic Weapons: special ability",
+    "Reckless: special ability"
+   ]
+  },
+  "fighter": "white-abishai-5ex"
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|YEENOGHU": {
   "sha256": "5af364be3d176b7d2fb1c711389696d5c4461be9497f34af448a9422f1a07cac",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "197e031d38b7677e5c4cd8e16341012d4d74901cafef628fbaa48d7d14553b12",
+   "source": "D&D 5e/Official/Baldurs Gate - Descent into Avernus.pdf page 243 (page image): scores; colons"
+  },
+  "record": {
+   "size": "Huge",
+   "type": "fiend",
+   "alignment": "chaotic evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 20
+    }
+   ],
+   "hit_points": 333,
+   "hit_dice": "23d12",
+   "strength": 29,
+   "dexterity": 16,
+   "constitution": 23,
+   "intelligence": 15,
+   "wisdom": 24,
+   "charisma": 15,
+   "proficiency_bonus": 7,
+   "challenge_rating": "24",
+   "speed": {
+    "walk": "50 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-dex"
+     },
+     "value": 10
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-con"
+     },
+     "value": 15
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 14
+    }
+   ],
+   "damage_immunities": [
+    "bludgeoning from nonmagical attacks",
+    "piercing from nonmagical attacks",
+    "poison",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_resistances": [
+    "cold",
+    "fire",
+    "lightning"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "exhaustion"
+    },
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Flail",
+     "desc": "Melee Weapon Attack: +16 to hit, reach 15 ft., one target.",
+     "attack_bonus": 16,
+     "damage": [
+      {
+       "damage_dice": "1d12+9",
+       "damage_type": {
+        "index": "bludgeoning"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Flail",
+       "count": 3,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Bite: needs primitive: flat or unparsed hit damage",
+    "Charge: legendary action",
+    "Swat Away: legendary action",
+    "Savage: legendary action",
+    "Innate Spelilcasting: special ability",
+    "At will: special ability",
+    "Magic Resistance: special ability",
+    "Magic Weapons: special ability",
+    "Rampage: special ability"
+   ]
+  },
+  "fighter": "5e-yeenoghu"
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|a  — SEL": {
   "sha256": "d06ba84ecd894dac9ef796d3a72aeec77c50743c5e67756420bda1a5205ef96c",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "70a5e61fae7ffab0e3ccea3373c846c4edea93b3c0006fcbdb4086f7e96ba859",
+   "source": "D&D 5e/Official/Baldurs Gate - Descent into Avernus.pdf page 152 (page image): scores; claw and tail lines"
+  },
+  "record": {
+   "size": "Gargantuan",
+   "type": "fiend",
+   "alignment": "chaotic evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 25
+    }
+   ],
+   "hit_points": 615,
+   "hit_dice": "30d20",
+   "strength": 30,
+   "dexterity": 10,
+   "constitution": 30,
+   "intelligence": 26,
+   "wisdom": 26,
+   "charisma": 28,
+   "proficiency_bonus": 9,
+   "challenge_rating": "30",
+   "speed": {},
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-str"
+     },
+     "value": 19
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-dex"
+     },
+     "value": 9
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 17
+    }
+   ],
+   "damage_immunities": [
+    "acid",
+    "bludgeoning from nonmagical attacks",
+    "cold",
+    "fire",
+    "lightning",
+    "piercing from nonmagical attacks",
+    "poison",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "blinded"
+    },
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "deafened"
+    },
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "poisoned"
+    },
+    {
+     "name": "stunned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Claw",
+     "desc": "Melee Weapon Attack: +19 to hit, reach 15 ft., one target.",
+     "attack_bonus": 19,
+     "damage": [
+      {
+       "damage_dice": "4d6+10",
+       "damage_type": {
+        "index": "slashing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Tail",
+     "desc": "Melee Weapon Attack: +19 to hit, reach 25 ft., one target.",
+     "attack_bonus": 19,
+     "damage": [
+      {
+       "damage_dice": "4d8+10",
+       "damage_type": {
+        "index": "bludgeoning"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Claw",
+       "count": 2,
+       "type": "melee"
+      },
+      {
+       "action_name": "Tail",
+       "count": 1,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Frightful Presence: effect only in the action's prose",
+    "Bite: legendary action",
+    "Black Dragon Head: legendary action",
+    "Blue Dragon Head: legendary action",
+    "Green Dragon Head: legendary action",
+    "Red Dragon Head: legendary action",
+    "White Dragon Head: legendary action",
+    "Discorporation: special ability",
+    "Innate Spellcasting: special ability",
+    "Legendary Resistance: special ability",
+    "Limited Magic Immunity: special ability",
+    "Magic Weapons: special ability",
+    "Multiple Heads: special ability",
+    "Regeneration: special ability"
+   ]
+  },
+  "fighter": "5e-a-sel"
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|ii ae. SS eee Eee": {
   "sha256": "a71597c5f977cf864237fb8af988e28d57bebfbdaaa801ea4210245bbfe28201",
@@ -880,7 +2195,58 @@
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|‘THAVIUS KREEG": {
   "sha256": "177e9fa1fc199e39c25167b96ce97786113a83a5ec96c7bb4338caf679369c87",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "a3525731006582e04114bba885950ab9691776aa051db744771308277881fffa",
+   "source": "D&D 5e/Official/Baldurs Gate - Descent into Avernus.pdf page 43 (page image): scores; mace line; HP 40 (9d8)"
+  },
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "lawful evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 10
+    }
+   ],
+   "hit_points": 40,
+   "hit_dice": "9d8",
+   "strength": 12,
+   "dexterity": 10,
+   "constitution": 11,
+   "intelligence": 15,
+   "wisdom": 18,
+   "charisma": 16,
+   "proficiency_bonus": 2,
+   "challenge_rating": "1/2",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Mace",
+     "desc": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target.",
+     "attack_bonus": 3,
+     "damage": [
+      {
+       "damage_dice": "1d6+1",
+       "damage_type": {
+        "index": "bludgeoning"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Shadow of Guilt: special ability"
+   ]
+  },
+  "fighter": "5e-thavius-kreeg"
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|‘TOROGAR STEELFIST": {
   "sha256": "5096f4d4559f484360e4b8e6b3d9d6146d0dec6e19faa6a94a333d958b33b167",
