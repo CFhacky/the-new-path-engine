@@ -43,6 +43,11 @@ import roster as r  # noqa: E402
 from divergence import difference  # noqa: E402
 
 FORMAT = "new-path-combat-trace/2"
+
+
+class Rejected(ValueError):
+    """No declaration the planner offered for a turn was legal: the fight
+    cannot go on. The message names each rule's reason once."""
 # Keys of a checkpoint state that are bookkeeping, not table state.
 QUIET = {"cursor", "seed", "trace_choices", "adaptive", "tactics_revision", "caution", "index"}
 
@@ -208,14 +213,16 @@ def record(state, planner, *, setup=None, limit=200, step=None, retained=False):
         plans = planner(state, entries)
         if plans is None:
             break
+        reasons = []
         for plan in plans:
             entry, new = attempt(state, plan, cursor, step)
             entries.append(entry)
             if new is not None:
                 state, cursor, turns = new, cursor + len(entry["dice"]), turns + 1
                 break
+            reasons.append(str(entry.get("reason")))
         else:
-            raise ValueError("every declaration was rejected")
+            raise Rejected("every declaration was rejected: " + "; ".join(dict.fromkeys(reasons)))
     trace = dict(
         format=FORMAT,
         setup=setup,
