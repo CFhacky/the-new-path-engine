@@ -1,0 +1,513 @@
+format = "gladius.module"
+
+# ==============================================================================
+# World of Warcraft: The Roleplaying Game (Revised / 2nd Edition, 2005)
+#   - Chapter 4: Prestige Classes (10, pp. 92–111)
+#   - Appendix / NPC Classes: Soldier (Warcraft) (1, p. 367)
+#   - Companion Progressions: Hunter Companion & Superior Mount (9, pp. 76, 110)
+#
+# Semantic RAW & Disambiguation Notes:
+#   - Homonym prestige & NPC classes (`Assassin (Warcraft)`,
+#     `Beastmaster (Warcraft)`, `Berserker (Warcraft)`, `Duelist (Warcraft)`,
+#     `Gladiator (Warcraft)`, `Infiltrator (Warcraft)`, `Soldier (Warcraft)`)
+#     are disambiguated with ` (Warcraft)`.
+#   - Corrected `Mounted Warrior` `max_level = 10` per RAW Chapter 4 p. 108
+#     (fixing `MAXLEVEL:20` typo in `wow_classes.lst`).
+#   - Stripped all 23 PCGen monster HD / `Companion` pseudo-classes and verbatim
+#     DMG NPC reprints (`Aristocrat`, `Commoner`, `Expert`).
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Chapter 4 Prestige Classes (10, pp. 92–111)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Archmage of Kirin Tor"
+name = "Archmage of Kirin Tor"
+zh_name = "肯瑞托大法师"
+description = "5-level elite Dalaran wizard of the Kirin Tor advancing full arcane spellcasting (5/5) while trading spell slots for High Arcana (Arcane Fire, Arcane Reach, Mastery of Counterspelling, Mastery of Energies, Mastery of Shaping, Spell Power, Spell-Like Ability)."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft (Alchemy)", "Knowledge", "Profession", "Search", "Spellcraft"]
+page = 92
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 15 }, { name = "Spellcraft", is_type = false, min_ranks = 15 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Skill Focus" }, { kind = "name", value = "Spell Focus" }], excluded = [], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 7 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Spells per Day & High Arcana", summary = "Gain +1 level of existing arcane spellcasting class at every level (1st–5th; Necromancer and Warlock path arcanists are barred from the Kirin Tor). At each level (1st–5th), permanently expend one existing spell slot to gain a High Arcana: Arcane Fire (9th slot: ranged touch 1d6/Archmage lvl + 1d6/spell lvl), Arcane Reach (7th slot: 30-ft. or 60-ft. touch spells), Mastery of Counterspelling (7th slot: reflect countered spells as spell turning), Mastery of Energies (8th slot: swap acid/cold/electricity/fire/sonic descriptor on the fly), Mastery of Shaping (6th slot: sculpt 5-ft. safe cubes), Spell Power (5th slot: +1 effective CL), or Spell-Like Ability (5th+ slot: 2–6/day arcane SLA)." },
+]
+
+[[classes]]
+id = "Assassin (Warcraft)"
+name = "Assassin (Warcraft)"
+zh_name = "刺客 (魔兽)"
+description = "10-level Evil contract killer of Azeroth preparing Intellect-based 1st–4th-level arcane spells while advancing Backstab (+5d6), Death Attack, Poison Use, Uncanny Dodge, and Hide in Plain Sight."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Balance", "Bluff", "Climb", "Craft", "Decipher Script", "Diplomacy", "Disable Device", "Disguise", "Escape Artist", "Forgery", "Gather Information", "Intimidate", "Jump", "Listen", "Open Lock", "Search", "Sense Motive", "Sleight of Hand", "Spot", "Stealth", "Swim", "Tumble", "Use Rope"]
+page = 93
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Disguise", is_type = false, min_ranks = 4 }, { name = "Stealth", is_type = false, min_ranks = 10 }], min_count = 2 } },
+]
+features = [
+  { level = 1, name = "Backstab +1d6, Death Attack, Poison Use & Spells", summary = "Backstab +1d6 at 1st (+1d6 every odd level to +5d6 at 9th; stacks with Rogue); Death Attack (study 3 rounds -> Fort DC 10 + Assassin lvl + Int mod or die/paralyzed 1d6 + lvl rounds); Poison Use; prepare Int-based 1st–4th-level arcane spells from the Assassin list." },
+  { level = 2, name = "+1 Save vs. Poison & Uncanny Dodge", summary = "+1 save bonus vs. poison (+1 every even level to +5 at 10th); retain Agility bonus to AC when flat-footed." },
+  { level = 5, name = "Improved Uncanny Dodge", summary = "Cannot be flanked except by a rogue at least 4 levels higher." },
+  { level = 8, name = "Hide in Plain Sight", summary = "Su: Use Stealth even while observed whenever within 10 ft. of any shadow other than your own." },
+]
+[classes.casting]
+ability = "INT"
+mode = "prepared"
+power = "arcane"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 2, 0] },
+  { level = 4, slots = [0, 3, 1] },
+  { level = 5, slots = [0, 3, 2, 0] },
+  { level = 6, slots = [0, 3, 3, 1] },
+  { level = 7, slots = [0, 3, 3, 2, 0] },
+  { level = 8, slots = [0, 3, 3, 3, 1] },
+  { level = 9, slots = [0, 3, 3, 3, 2] },
+  { level = 10, slots = [0, 3, 3, 3, 3] },
+]
+[classes.magic]
+first_spell_level = 1
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = ["Dagger", "Dart", "Hand Crossbow", "Heavy Crossbow", "Light Crossbow", "Rapier", "Sap", "Short Sword", "Shortbow"], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Beastmaster (Warcraft)"
+name = "Beastmaster (Warcraft)"
+zh_name = "兽王 (魔兽)"
+description = "10-level Horde or Night Elf primal champion with d12 Hit Die, Animal Companion, Wild Empathy over animals/vermin/magical beasts, ritual Natural Weaponry (claws, fangs, or horns), and beast-bonding SLAs."
+kind = "prestige"
+hit_die = 12
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = ["Climb", "Craft", "Handle Animal", "Heal", "Intimidate", "Jump", "Knowledge (Nature)", "Spot", "Survival", "Swim"]
+page = 95
+requirements = [
+  { skill_ranks = { specs = [{ name = "Handle Animal", is_type = false, min_ranks = 5 }, { name = "Survival", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Skill Focus" }, { kind = "name", value = "Toughness" }], excluded = [], min_count = 2 } },
+]
+features = [
+  { level = 1, name = "Animal Companion & Wild Empathy", summary = "Gain a Druid-equivalent Animal Companion and Wild Empathy (influencing animals, vermin, and Int <= 5 magical beasts [-4])." },
+  { level = 2, name = "Charm Animal", summary = "Sp: Cast charm animal 1/day (+1/day every even level to 5/day at 10th; CL = Beastmaster level)." },
+  { level = 3, name = "Empathic Link", summary = "Su: 1-mile empathic link with Animal Companion (extends to all befriended animals at 7th level)." },
+  { level = 4, name = "Natural Weaponry", summary = "Su: 3-day ritual grows permanent claws (two 1d4 Medium), fangs (1d6), or horns (1d6) usable in light/no armor (+2 circumstance Intimidate); 5-day ritual at 7th adds a 2nd natural weapon or upgrades existing (1d6 claws / 1d8 bite or gore, +4 Intimidate)." },
+  { level = 5, name = "Speak with Animals", summary = "Su: Communicate at will with all animals, magical beasts, and vermin." },
+  { level = 6, name = "Magic Fang & Greater Magic Fang", summary = "Sp: Cast magic fang on companion 1/day at 6th, 2/day at 8th, 3/day at 10th; at 10th, also cast greater magic fang 1/day on self or companion." },
+  { level = 9, name = "Scry on Companion", summary = "Sp: Cast scrying on Animal Companion 1/day." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = [] },
+]
+
+[[classes]]
+id = "Berserker (Warcraft)"
+name = "Berserker (Warcraft)"
+zh_name = "狂暴者 (魔兽)"
+description = "10-level Horde Orc or Troll rage juggernaut with d12 Hit Die, Ferocity, Undying Rage, and 5 Berserk abilities (Rancor, Ogre's Grip, Burst of Speed, Fury, Surge, Superior Rage)."
+kind = "prestige"
+hit_die = 12
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = ["Climb", "Craft", "Intimidate", "Jump", "Listen", "Survival", "Swim"]
+page = 97
+requirements = [
+  { not = { alignment = { allowed = ["LG", "LN", "LE"] } } },
+  { total_bab = { min = 6 } },
+  { race_matches = { specs = [{ kind = "name", value = "Orc (Warcraft)" }, { kind = "name", value = "Troll (Warcraft)" }, { kind = "subtype", value = "Orc" }, { kind = "subtype", value = "Troll" }], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Rage (3–6/day)", summary = "Ex: Rage 3/day (or higher existing daily limit), +1/day every 3 levels up to max 6/day." },
+  { level = 2, name = "Ferocity & Berserk Abilities", summary = "Ex: Continue fighting without penalty while disabled or dying; select 1 Berserk ability at 2nd, 4th, 6th, 8th, and 10th level from Rancor (+1 extra attack at -5, +2 extra Str/Sta, -4 extra AC), Ogre's Grip (wield two-handed melee weapons one-handed and one-handed melee weapons as light), Burst of Speed (+5 ft./lvl charge distance, +2 damage/5 ft., 1d4 Agy post-rage damage), Fury (indiscriminate Whirlwind Attack while raging, 1d4 Sta post-rage damage), Surge (straight-line full-move attacks up to Berserker lvl targets, 1d4 Str post-rage damage), or Superior Rage (6th+: +6 Str/Sta, +3 Will, no base AC penalty)." },
+  { level = 8, name = "Undying Rage", summary = "Ex: No longer fatigued after raging, and Berserk post-rage ability damage is reduced to 1 point." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Duelist (Warcraft)"
+name = "Duelist (Warcraft)"
+zh_name = "决斗者 (魔兽)"
+description = "10-level unarmored swashbuckler with Canny Defense, Improved Reaction (+2/+4), Enhanced Mobility, Grace, Precise Strike (+1d6/+2d6), Acrobatic Charge, Elaborate Parry, and Deflect Arrows."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Balance", "Bluff", "Escape Artist", "Jump", "Listen", "Perform", "Sense Motive", "Spot", "Tumble"]
+page = 99
+requirements = [
+  { total_bab = { min = 6 } },
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 3 }, { name = "Tumble", is_type = false, min_ranks = 5 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }, { kind = "name", value = "Mobility" }, { kind = "name", value = "Weapon Finesse" }], excluded = [], min_count = 3 } },
+]
+features = [
+  { level = 1, name = "Canny Defense", summary = "Ex: When unarmored and shieldless with a melee weapon, add up to 1 point of Int bonus per Duelist level to AC." },
+  { level = 2, name = "Improved Reaction +2", summary = "+2 bonus on initiative checks (+4 at 8th level; stacks with Improved Initiative)." },
+  { level = 3, name = "Enhanced Mobility", summary = "+4 dodge bonus to AC against movement AoOs while unarmored and shieldless." },
+  { level = 4, name = "Grace", summary = "+2 competence bonus on Reflex saves while unarmored and shieldless." },
+  { level = 5, name = "Precise Strike +1d6", summary = "+1d6 damage with a light or one-handed piercing weapon with free off-hand (+2d6 at 10th level)." },
+  { level = 6, name = "Acrobatic Charge", summary = "Charge over difficult terrain that normally slows movement." },
+  { level = 7, name = "Elaborate Parry", summary = "+1 additional dodge AC per Duelist level when fighting defensively or taking total defense." },
+  { level = 9, name = "Deflect Arrows", summary = "Gain Deflect Arrows benefit while wielding a light or one-handed piercing weapon." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = [], shields = [] },
+]
+
+[[classes]]
+id = "Elven Ranger"
+name = "Elven Ranger"
+zh_name = "精灵游侠"
+description = "10-level Alliance High Elf or Night Elf master archer casting 1st–4th-level divine spells while gaining Extended Range (+10 ft./lvl), Favored Enemy (2x ranged damage within 30 ft.), Archery Combat Style, Keen Arrows, Bow Strike, Anticipation, and Arrow Cleave."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Climb", "Concentration", "Craft", "Heal", "Jump", "Knowledge (Geography)", "Knowledge (Military Tactics)", "Knowledge (Nature)", "Listen", "Spot", "Stealth", "Survival", "Swim", "Use Rope"]
+page = 100
+requirements = [
+  { total_bab = { min = 5 } },
+  { race_matches = { specs = [{ kind = "name", value = "High Elf (Warcraft)" }, { kind = "name", value = "Night Elf" }, { kind = "subtype", value = "Elf" }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Nature)", is_type = false, min_ranks = 6 }, { name = "Survival", is_type = false, min_ranks = 6 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }, { kind = "name", value = "Track" }], excluded = [], min_count = 2 } },
+]
+features = [
+  { level = 1, name = "Extended Range, Favored Enemy, Archery Combat Style & Spells", summary = "Proficient with arrows in melee without -4 penalty; +10 ft./level to bow/crossbow range increment after multipliers; Favored Enemy at 1st/3rd/5th/7th/9th (+2 skills & damage, doubled to +4 ranged damage within 30 ft.); Rapid Shot (1st), Manyshot (6th), and Improved Precise Shot (10th) in light/no armor; Spirit-based 1st–4th-level divine spells." },
+  { level = 2, name = "Heightened Perception & Woodland Stride", summary = "+1/2 Elven Ranger level on non-Favored-Enemy Listen and Spot checks; move unimpeded through natural undergrowth." },
+  { level = 4, name = "Keen Arrows", summary = "Ex: All arrows and bolts fired gain the keen property (doubling threat range)." },
+  { level = 5, name = "Swift Tracker", summary = "Track at normal speed without penalty and at 2x speed at -10 (-2/-5 if already possessing Swift Tracker)." },
+  { level = 6, name = "Bow Strike", summary = "Ex: Strike in melee with longbow (as quarterstaff) or shortbow (as club) without damaging the bow." },
+  { level = 8, name = "Anticipation", summary = "Ex: +4 competence on initiative; designate 1 foe/round unable to flank or make AoOs against you." },
+  { level = 10, name = "Arrow Cleave", summary = "Ex: Dropping a foe below 0 hp with a projectile grants an extra ranged attack against another target within 1/2 range increment (chaining at 1/4, 1/8, etc. on further drops)." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 1, 0] },
+  { level = 4, slots = [0, 1, 1] },
+  { level = 5, slots = [0, 1, 1, 0] },
+  { level = 6, slots = [0, 1, 1, 1] },
+  { level = 7, slots = [0, 2, 1, 1, 0] },
+  { level = 8, slots = [0, 2, 1, 1, 1] },
+  { level = 9, slots = [0, 2, 2, 1, 1] },
+  { level = 10, slots = [0, 2, 2, 2, 1] },
+]
+[classes.magic]
+prepared_entire_list = true
+first_spell_level = 1
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = [] },
+]
+
+[[classes]]
+id = "Fel-Sworn"
+name = "Fel-Sworn"
+zh_name = "邪誓者"
+description = "5-level demonic mutation prestige class for mortals exposed to fel energy or Warlock pacts, shifting alignment toward Evil while mutating with 5 Fel Boons (Fel Breath, Fel Wings, Hellish Growth, Scabrous Hide, Talons, Fangs, Horns, Tail)."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Bluff", "Diplomacy", "Disguise", "Escape Artist", "Gather Information", "Intimidate", "Knowledge (Local)", "Listen", "Perform", "Search", "Sense Motive", "Spot", "Stealth"]
+page = 103
+features = [
+  { level = 1, name = "Fel Corruption & Fel Boon (1st–5th)", summary = "Req: Warlock level or exposure to fel poison/spells. Alignment shifts 1 step toward Evil per Fel-Sworn level. At each level (1st–5th), select 1 Fel Boon (fel natural weapons count as magic for DR): Fel Breath (cone 1d4/lvl fel fire, Ref DC 10 + lvl + Cha half), Fel Fangs (1d4 + Str), Fel Talons (1d6 + Str), Fel Wings (fly 20 ft. clumsy; +10 ft. or +1 maneuverability per repeat), Hellish Growth (+1 size category, +4 Str, +2 Sta, -2 Spt), Horns (1d6 + Str), Scabrous Hide (+3 enhancement NA, -3 non-Intimidate Cha checks), Spiny Tail (1d6 + Str, +2 Balance), Darkvision 60 ft., or Sworn." },
+]
+
+[[classes]]
+id = "Gladiator (Warcraft)"
+name = "Gladiator (Warcraft)"
+zh_name = "角斗士 (魔兽)"
+description = "10-level arena champion with Supreme Cleave, Command (+1 to +5), Two-Handed Mastery (2x Strength damage), Critical Strike (+1d4 to +4d4), Maximize Blow, 4 melee Exotic Weapon Proficiencies, and bonus Weapon Focus/Specialization/Spring/Whirlwind feats."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Bluff", "Climb", "Craft", "Intimidate", "Jump", "Knowledge (Military Tactics)", "Perform", "Sense Motive", "Swim"]
+page = 104
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 2 }, { name = "Intimidate", is_type = false, min_ranks = 5 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cleave" }, { kind = "name", value = "Dodge" }, { kind = "name", value = "Power Attack" }], excluded = [], min_count = 3 } },
+]
+features = [
+  { level = 1, name = "Supreme Cleave", summary = "Ex: Take a 5-ft. step between Cleave or Great Cleave attacks once per round." },
+  { level = 2, name = "Command (+1 to +5)", summary = "Ex: 1/day grant allies within 20 ft. +1 morale on attack rolls (+1 every even level to +5 at 10th) for 1 + Cha bonus rounds." },
+  { level = 3, name = "Two-Handed Mastery, Critical Strike & Weapon Focus", summary = "Ex: Add 2x Strength modifier to damage with two-handed weapons; Critical Strike 1/day (+1d4 confirmed crit damage, rising to 2/day +2d4 at 5th, 3/day +3d4 at 7th, 4/day +4d4 at 9th); bonus Weapon Focus at 3rd, 6th, and 9th." },
+  { level = 4, name = "Exotic Weapon Proficiency & Mobility", summary = "Gain Mobility at 4th and bonus Exotic Weapon Proficiency (melee) at 4th, 6th, 8th, and 10th." },
+  { level = 5, name = "Weapon Specialization", summary = "Gain bonus Weapon Specialization at 5th and 10th level." },
+  { level = 6, name = "Maximize Blow", summary = "Ex: Declare maximum weapon base damage before rolling to hit 1/day at 6th, 2/day at 8th, and 3/day at 10th." },
+  { level = 7, name = "Spring Attack", summary = "Gain Spring Attack as a bonus feat." },
+  { level = 10, name = "Whirlwind Attack", summary = "Gain Whirlwind Attack as a bonus feat." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 4, feat = "Mobility" },
+  { level = 7, feat = "Spring Attack" },
+  { level = 10, feat = "Whirlwind Attack" },
+]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = [] },
+]
+
+[[classes]]
+id = "Infiltrator (Warcraft)"
+name = "Infiltrator (Warcraft)"
+zh_name = "渗透者 (魔兽)"
+description = "10-level Alliance spymaster combining Canny Defense, Connections, Smooth Talker, Flawless Disguise, Improvisation, Slippery Mind, Hide in Plain Sight, and Suggestion / Mass Suggestion / Dominate Monster SLAs."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 6
+class_skills = ["Appraise", "Balance", "Bluff", "Climb", "Craft", "Decipher Script", "Diplomacy", "Disguise", "Escape Artist", "Forgery", "Gather Information", "Intimidate", "Jump", "Listen", "Open Lock", "Perform", "Profession", "Search", "Sense Motive", "Sleight of Hand", "Speak Language", "Spot", "Stealth", "Swim", "Tumble", "Use Magic Device", "Use Rope", "Use Technological Device"]
+page = 106
+requirements = [
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 5 }, { name = "Diplomacy", is_type = false, min_ranks = 5 }, { name = "Disguise", is_type = false, min_ranks = 5 }, { name = "Gather Information", is_type = false, min_ranks = 5 }, { name = "Listen", is_type = false, min_ranks = 5 }, { name = "Sense Motive", is_type = false, min_ranks = 5 }], min_count = 6 } },
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 8 }, { name = "Diplomacy", is_type = false, min_ranks = 8 }, { name = "Disguise", is_type = false, min_ranks = 8 }, { name = "Gather Information", is_type = false, min_ranks = 8 }, { name = "Listen", is_type = false, min_ranks = 8 }, { name = "Sense Motive", is_type = false, min_ranks = 8 }], min_count = 2 } },
+]
+features = [
+  { level = 1, name = "Canny Defense & Connections", summary = "Req: Alliance affiliation. Unarmored +1 Int bonus/level to AC with melee weapon; 1/day check (1d20 + Infiltrator lvl + Cha) locates local contacts from commoners (DC 10) to famous legends (DC 35)." },
+  { level = 2, name = "Smooth Talker & Uncanny Dodge", summary = "Gain +1 competence per level from 2nd onward (max = Cha bonus) on Bluff, Diplomacy, Gather Information, Intimidate, or Perform; Uncanny Dodge." },
+  { level = 3, name = "Flawless Disguise", summary = "+4 competence on Disguise checks and always able to take 10 on Disguise." },
+  { level = 4, name = "Suggestion & Mass Suggestion", summary = "Sp: Cast suggestion 1/day at 4th (2/day at 6th; Will DC 13 + Cha) and mass suggestion 1/day at 8th." },
+  { level = 5, name = "Improved Uncanny Dodge & Improvisation", summary = "Cannot be flanked; Cha bonus/day force Will save (DC Perform ranks + Infiltrator lvl + Cha) to bluff a convincing answer to unknown questions." },
+  { level = 7, name = "Slippery Mind", summary = "Retry failed Enchantment saves once each subsequent round up to Spirit modifier times." },
+  { level = 9, name = "Hide in Plain Sight", summary = "Ex: Use Stealth while observed within 10 ft. of a shadow other than your own." },
+  { level = 10, name = "Dominate", summary = "Sp: Cast dominate monster 1/day (CL 10th, Will DC 19 + Cha bonus)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = ["Longbow", "Shortbow"], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Mounted Warrior"
+name = "Mounted Warrior"
+zh_name = "骑兵勇士"
+description = "10-level elite cavalry commander bonded to an intelligent Superior Mount with Mounted Expertise, Improved Mounted Combat, Mounted Command over up to 10 allied steeds, Woodland Ride, and double-threat-range Shock Charge."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Balance", "Climb", "Concentration", "Craft", "Handle Animal", "Heal", "Jump", "Knowledge (Military Tactics)", "Profession", "Ride", "Spot", "Swim"]
+page = 108
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Ride", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "SuperiorMountLVL", initial = { numerator = 0, denominator = 1 } }, source = { source = "WoW p.109", reason = "Superior Mount tracker" } },
+  { phase = "class", action = { action = "modify_variable", names = ["SuperiorMountLVL"], expression = "ClassLevel_mounted_20warrior", source = { source = "WoW p.109", reason = "Mounted Warrior Superior Mount level" } }, source = { source = "WoW p.109", reason = "Mounted Warrior Superior Mount" } },
+]
+feat_pools = [
+  { id = "mounted_warrior_bonus", name = "Mounted Warrior Bonus Feat", levels = [3, 6, 9], allowed_types = [], allowed_feats = ["Expert Rider", "Mounted Archery", "Mounted Sharpshooter", "Ride-By Attack", "Skill Focus", "Spirited Charge", "Trample"] },
+]
+features = [
+  { level = 1, name = "Superior Mount", summary = "Ex: Call an intelligent (Int 6+) Superior Mount gaining bonus HD, natural armor, Strength, Extra Tricks, Improved Evasion, Share Saving Throws, and Blood Bond." },
+  { level = 2, name = "Mounted Expertise", summary = "Ex: Shift up to BAB points between melee attack rolls and dodge AC while riding Superior Mount." },
+  { level = 3, name = "Bonus Feats (3rd, 6th, 9th)", summary = "Select a mounted bonus feat at 3rd, 6th, and 9th level." },
+  { level = 4, name = "Improved Mounted Combat", summary = "Negate hits on mount via Ride check 2/round at 4th and 3/round at 8th." },
+  { level = 5, name = "Mounted Command", summary = "Ex: 1 + Cha/day direct up to Mounted Warrior level allied mounts of the same species within 100 ft." },
+  { level = 7, name = "Woodland Ride", summary = "Ex: Ride any mount through natural undergrowth at full speed without damage or impairment." },
+  { level = 10, name = "Shock Charge", summary = "Ex: Mounted charge on Superior Mount grants +2 attack and doubles threat range (stacks with other modifiers)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+# ------------------------------------------------------------------------------
+# Section 2: Azeroth NPC Class — Soldier (Warcraft) (1, p. 367)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Soldier (Warcraft)"
+name = "Soldier (Warcraft)"
+zh_name = "士兵 (魔兽)"
+description = "20-level NPC rank-and-file military combatant of the Alliance and Horde with d8 Hit Die, full BAB, good Fortitude save, and proficiency with all simple/martial weapons, all armor, and all shields (including tower shields)."
+kind = "npc"
+hit_die = 8
+max_level = 20
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Climb", "Handle Animal", "Intimidate", "Jump", "Ride", "Swim"]
+page = 367
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient in the use of all simple and martial weapons and all armor and shields (including tower shields)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy", "tower"] },
+]
+
+# ------------------------------------------------------------------------------
+# Section 3: Warcraft Companion Progressions (9, pp. 76, 110)
+# ------------------------------------------------------------------------------
+
+[[companion_mods]]
+id = "HunterCompanion_5"
+companion_type = "Hunter Companion"
+master_variable = "HunterCompanionLVL"
+master_level = 5
+hit_dice_bonus = 0
+abilities = ["Evasion", "Link (+4 Handle Animal, handle free / push move)"]
+page = 76
+
+[[companion_mods]]
+id = "HunterCompanion_7"
+companion_type = "Hunter Companion"
+master_variable = "HunterCompanionLVL"
+master_level = 7
+hit_dice_bonus = 0
+abilities = ["Devotion (+4 morale Will vs. Enchantment)", "Share Aspect"]
+page = 76
+
+[[companion_mods]]
+id = "HunterCompanion_9"
+companion_type = "Hunter Companion"
+master_variable = "HunterCompanionLVL"
+master_level = 9
+hit_dice_bonus = 1
+abilities = ["Multiattack"]
+page = 76
+
+[[companion_mods]]
+id = "HunterCompanion_15"
+companion_type = "Hunter Companion"
+master_variable = "HunterCompanionLVL"
+master_level = 15
+hit_dice_bonus = 0
+abilities = ["Improved Evasion"]
+page = 76
+
+[[companion_mods]]
+id = "HunterCompanion_18"
+companion_type = "Hunter Companion"
+master_variable = "HunterCompanionLVL"
+master_level = 18
+hit_dice_bonus = 1
+abilities = []
+page = 76
+
+[[companion_mods]]
+id = "SuperiorMount_1"
+companion_type = "Superior Mount"
+master_variable = "SuperiorMountLVL"
+master_level = 1
+hit_dice_bonus = 2
+abilities = ["Extra Tricks (1 free trick/Mounted Warrior level)", "Intelligence 6"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 110
+
+[[companion_mods]]
+id = "SuperiorMount_3"
+companion_type = "Superior Mount"
+master_variable = "SuperiorMountLVL"
+master_level = 3
+hit_dice_bonus = 2
+abilities = ["Improved Evasion", "Intelligence 7"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 110
+
+[[companion_mods]]
+id = "SuperiorMount_5"
+companion_type = "Superior Mount"
+master_variable = "SuperiorMountLVL"
+master_level = 5
+hit_dice_bonus = 2
+abilities = ["Share Saving Throws", "Intelligence 8"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 110
+
+[[companion_mods]]
+id = "SuperiorMount_8"
+companion_type = "Superior Mount"
+master_variable = "SuperiorMountLVL"
+master_level = 8
+hit_dice_bonus = 2
+abilities = ["Blood Bond (+2 attacks, checks, and saves when rider is threatened)", "Intelligence 9"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 110

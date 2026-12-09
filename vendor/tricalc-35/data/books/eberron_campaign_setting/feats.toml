@@ -1,0 +1,1157 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Eberron Campaign Setting (2006-02 Errata) — Chapter 3: Feats (pp. 47–66)
+#
+# Cross-Book Canonical Deduplication Note:
+#   - Extend Rage (complete_warrior), Extra Music (complete_adventurer),
+#     Greater Powerful Charge (miniatures), Haunting Melody (heroes_of_horror),
+#     Improved Natural Attack (mm), Powerful Charge (miniatures), and
+#     Urban Tracking (unearthed_arcana) are canonically defined in their
+#     core/supplement rulebooks and omitted here to prevent duplicate IDs.
+#   - Errata 2006-02 (p. 49): Exceptional Artisan, Extraordinary Artisan, and
+#     Legendary Artisan are NOT repeatable (each may be selected only once).
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Action Point Feats (6)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Action Boost"
+name = "Action Boost"
+feat_types = ["General"]
+summary = "When spending an action point to modify an attack roll, skill check, ability check, level check, or saving throw, roll d8s instead of d6s."
+page = 47
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "ActionBoostDieStepBonus", expression = "2" }, source = { source = "ecs_w13", rule_id = "35e:ecs_w13:feat:action_boost:actionboostdiestepbonus", reason = "Eberron Campaign Setting p. 50" } },
+]
+
+[[feats]]
+id = "Action Surge"
+name = "Action Surge"
+feat_types = ["General"]
+requirements = [
+  { total_bab = { min = 3 } },
+]
+summary = "Req: BAB +3. Spend 2 action points to take an extra move action or standard action during your turn, either before or after your regular actions."
+page = 50
+
+[[feats]]
+id = "Heroic Spirit"
+name = "Heroic Spirit"
+feat_types = ["General"]
+summary = "Maximum action points per character level increases by +3 (to 8 + 1/2 character level; grants NPCs 3 action points per level)."
+page = 55
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "HeroicSpiritExtraActionPoints", expression = "3" }, source = { source = "ecs_w13", rule_id = "35e:ecs_w13:feat:heroic_spirit:heroicspiritextraactionpoints", reason = "Eberron Campaign Setting p. 55" } },
+]
+
+[[feats]]
+id = "Pursue"
+name = "Pursue"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Reflexes" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Combat Reflexes. When an adjacent foe takes a 5-ft. step into a square you do not threaten, spend 1 action point to immediately move into the square they vacated without provoking AoOs."
+page = 58
+
+[[feats]]
+id = "Raging Luck"
+name = "Raging Luck"
+feat_types = ["General"]
+summary = "Req: Ability to rage or frenzy. Gain 1 temporary action point each time you enter a rage or frenzy (lost when rage ends if unspent)."
+page = 58
+
+[[feats]]
+id = "Spontaneous Casting"
+name = "Spontaneous Casting"
+feat_types = ["General"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 5 } }], min_count = 1 } },
+]
+summary = "Req: Caster level 5th. Spend 2 action points to swap a prepared spell on the fly for another same-level spell on your class spell list (or in your spellbook, for Wizards)."
+page = 61
+
+# ------------------------------------------------------------------------------
+# Section 2: Artificer & Item Creation Feats (7)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Attune Magic Weapon"
+name = "Attune Magic Weapon"
+feat_types = ["ItemCreation"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Magic Arms and Armor" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Craft Magic Arms and Armor, CL 5th. After spending 24 hours attuning to a magic weapon, gain a +1 insight bonus on attack rolls and damage rolls when wielding it."
+page = 50
+
+[[feats]]
+id = "Bind Elemental"
+name = "Bind Elemental"
+feat_types = ["ItemCreation"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Wondrous Item" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Craft Wondrous Item, CL 9th. Craft bound-elemental magic items, weapons, armor, airships, and elemental galleons using a Khyber dragonshard and planar binding (Artificers may emulate planar binding via UMD DC 20 + CL)."
+page = 51
+
+[[feats]]
+id = "Exceptional Artisan"
+name = "Exceptional Artisan"
+feat_types = ["ItemCreation"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "ItemCreation" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Any item creation feat. Reduce the base crafting time required to create any magic item by 25% (Errata 2006-02: not repeatable)."
+page = 52
+
+[[feats]]
+id = "Extra Rings"
+name = "Extra Rings"
+feat_types = ["ItemCreation"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Forge Ring" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Forge Ring, CL 12th. Wear and gain the benefits of up to four magic rings simultaneously (two on each hand) instead of two."
+page = 53
+
+[[feats]]
+id = "Extraordinary Artisan"
+name = "Extraordinary Artisan"
+feat_types = ["ItemCreation", "General"]
+summary = "Req: Any item creation feat. Reduce the raw-material gold piece cost required to craft any magic item by 25% (Errata 2006-02: not repeatable)."
+page = 53
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "ItemCreation" }], excluded = [], min_count = 1 } },
+]
+
+[[feats]]
+id = "Legendary Artisan"
+name = "Legendary Artisan"
+feat_types = ["ItemCreation", "General"]
+summary = "Req: Any item creation feat. Reduce the base XP cost required to craft any magic item by 25% (Errata 2006-02: not repeatable)."
+page = 56
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "ItemCreation" }], excluded = [], min_count = 1 } },
+]
+
+[[feats]]
+id = "Wand Mastery"
+name = "Wand Mastery"
+feat_types = ["ItemCreation"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Wand" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Craft Wand, CL 9th. Wands activated by you gain +2 to saving throw DCs and +2 effective caster level."
+page = 62
+
+# ------------------------------------------------------------------------------
+# Section 3: Druid Sect, Totem & Vermin Feats (11)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Ashbound"
+name = "Ashbound"
+feat_types = ["General"]
+summary = "Req: Spontaneous summon nature's ally. Double the duration of all summon nature's ally spells you cast, and creatures summoned by them gain a +3 luck bonus on attack rolls."
+page = 50
+
+[[feats]]
+id = "Beast Totem"
+name = "Beast Totem"
+feat_types = ["General"]
+summary = "Req: Wild Empathy. Choose 1 magical beast totem for a +4 circumstance bonus on saves against its signature hazard: Chimera (breath weapons), Digester (acid), Displacer Beast (targeted spells), Gorgon (petrification), Krenshar (fear), Unicorn (poison), Winter Wolf (cold), or Yrthak (sonic)."
+page = 51
+
+[[feats]]
+id = "Beast Shape"
+name = "Beast Shape"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Beast Totem" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Wild Empathy, Beast Totem, Wild Shape (Huge animal). 1/day use Wild Shape as an extra daily form to assume the form of your Beast Totem magical beast, gaining both its extraordinary and supernatural abilities."
+page = 50
+
+[[feats]]
+id = "Child of Winter"
+name = "Child of Winter"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LN", "LE", "TN", "NE", "CN", "CE"] } },
+]
+summary = "Req: Nongood, spontaneous summon nature's ally. Target vermin with animal-targeting druid spells and Wild Empathy (treating mindless vermin as Int 2), and add monstrous centipedes/scorpions/spiders, locust/centipede swarms, giant stag beetles, andgiant wasps to summon nature's ally lists."
+page = 51
+
+[[feats]]
+id = "Gatekeeper Initiate"
+name = "Gatekeeper Initiate"
+feat_types = ["General"]
+summary = "Req: Spontaneous summon nature's ally. Gain +2 save bonus vs. aberration Sp/Su abilities, add Knowledge (The Planes) as a Druid class skill (usable to identify aberrations), and add to Druid spell list: 1 protection from evil, 2 zone of natural purity, 3 dimensional anchor, 4 nature's wrath, 5 banishment, 6 dimensional lock, 7 return to nature, 8 mind blank, 9 imprisonment."
+page = 54
+
+[[feats]]
+id = "Greensinger Initiate"
+name = "Greensinger Initiate"
+feat_types = ["General"]
+summary = "Req: Spontaneous summon nature's ally. Add Bluff, Hide, and Perform as Druid class skills, and add to Druid spell list: 1 charm person, 2 daze monster, 3 displacement, 4 charm monster, 5 hold monster, 6 mass cat's grace, 7 ethereal jaunt, 8 mass charm monster, 9 etherealness."
+page = 54
+
+[[feats]]
+id = "Repel Aberration"
+name = "Repel Aberration"
+feat_types = ["General"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Druid", min_level = 3 } }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Gatekeeper Initiate" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Druid 3rd, Gatekeeper Initiate. (3 + Cha mod)/day turn check (Druid level, 2d6 + Druid lvl + Cha mod HD within 60 ft.) holds affected aberrations at bay while you maintain concentration."
+page = 58
+
+[[feats]]
+id = "Totem Companion"
+name = "Totem Companion"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Beast Totem" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Wild Empathy, Beast Totem, animal companion. Acquire a magical beast matching your Beast Totem as your animal companion (effective Druid level adjustments: Krenshar -3, Winter Wolf/Unicorn -6, Displacer Beast -9, Chimera/Digester/Gorgon -12, Yrthak -15; counts as animal for your spells)."
+page = 61
+
+[[feats]]
+id = "Vermin Companion"
+name = "Vermin Companion"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LN", "LE", "TN", "NE", "CN", "CE"] } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Druid", min_level = 3 } }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Child of Winter" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Nongood, Druid 3rd, Child of Winter. Select a monstrous vermin as your animal companion (gains Int 1 without skills/feats and counts as an animal for your spells; level adjustments per PHB alternative companions)."
+page = 62
+
+[[feats]]
+id = "Vermin Shape"
+name = "Vermin Shape"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LN", "LE", "TN", "NE", "CN", "CE"] } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Druid", min_level = 5 } }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Child of Winter" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Nongood, Druid 5th, Child of Winter. Wild Shape transforms you into vermin instead of animals: Small/Medium (5th), Large (8th), Tiny (11th), and Huge (15th); replaces animal Wild Shape."
+page = 62
+
+[[feats]]
+id = "Warden Initiate"
+name = "Warden Initiate"
+feat_types = ["General"]
+summary = "Req: Spontaneous summon nature's ally. Gain +2 deflection AC when fighting in forests, add Climb and Jump as Druid class skills, and add to Druid spell list: 1 protection from evil, 2 detect thoughts, 3 displacement, 4 locate creature, 5 hold monster, 6 repulsion, 7 banishment, 8 screen, 9 mass hold monster."
+page = 62
+
+# ------------------------------------------------------------------------------
+# Section 4: Music of Creation / Bardic Feats (4)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Music of Growth"
+name = "Music of Growth"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "TYPE.Perform", is_type = true, min_ranks = 12 }], min_count = 1 } },
+]
+summary = "Req: Bardic Music, Perform 12 ranks. Spend 1 Bardic Music use to grant all animal and plant creatures within 30 ft. a +4 enhancement bonus to Strength and Constitution (+6 with Song of the Heart) while you continue performing."
+page = 57
+
+[[feats]]
+id = "Music of Making"
+name = "Music of Making"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "TYPE.Perform", is_type = true, min_ranks = 9 }], min_count = 1 } },
+]
+summary = "Req: Bardic Music, Perform 9 ranks. Spend 1 Bardic Music use while casting a non-instantaneous Conjuration (Creation) spell to double its duration without raising slot level, or while crafting to gain a +4 sacred bonus (+6 with Song of the Heart) on the Craft check."
+page = 57
+
+[[feats]]
+id = "Song of the Heart"
+name = "Song of the Heart"
+feat_types = ["General"]
+summary = "Req: Bardic Music, Inspire Competence, Perform 6 ranks. Increase bonuses granted by Inspire Courage, Inspire Competence, Inspire Greatness (+1 bonus HD/+1 attack/+1 Fort), and Inspire Heroics by +1; +1 save DC on Fascinate, Suggestion, Mass Suggestion, and Haunting Melody; +2 on Music of Growth, Music of Making, and Soothe the Beast."
+page = 60
+requirements = [
+  { skill_ranks = { specs = [{ name = "Perform (Act)", is_type = false, min_ranks = 6 }, { name = "Perform (Comedy)", is_type = false, min_ranks = 6 }, { name = "Perform (Dance)", is_type = false, min_ranks = 6 }, { name = "Perform (Keyboard Instruments)", is_type = false, min_ranks = 6 }, { name = "Perform (Oratory)", is_type = false, min_ranks = 6 }, { name = "Perform (Percussion Instruments)", is_type = false, min_ranks = 6 }, { name = "Perform (Sing)", is_type = false, min_ranks = 6 }, { name = "Perform (String Instruments)", is_type = false, min_ranks = 6 }, { name = "Perform (Wind Instruments)", is_type = false, min_ranks = 6 }], min_count = 1 } },
+]
+
+[[feats]]
+id = "Soothe the Beast"
+name = "Soothe the Beast"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "TYPE.Perform", is_type = true, min_ranks = 6 }], min_count = 1 } },
+]
+summary = "Req: Bardic Music, Perform 6 ranks. Spend 1 Bardic Music use (1 minute within 30 ft.) to improve the attitude of an animal (or Int 1–2 magical beast at -4) as Wild Empathy, rolling Perform in place of Diplomacy."
+page = 60
+
+# ------------------------------------------------------------------------------
+# Section 5: Monk, Paladin, Investigation & Regional/Cultural Feats (19)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Double Steel Strike"
+name = "Double Steel Strike"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Exotic Weapon Proficiency" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 2 } },
+]
+summary = "Req: EWP (two-bladed sword), Weapon Focus (two-bladed sword), Flurry of Blows. Treat the two-bladed sword as a special monk weapon usable with Flurry of Blows."
+page = 52
+
+[[feats]]
+id = "Dragon Totem"
+name = "Dragon Totem"
+feat_types = ["General"]
+requirements = [
+  { total_bab = { min = 1 } },
+]
+summary = "Req: BAB +1, Argonnessen or Seren origin. Choose one true dragon kind as your totem and gain energy resistance 5 to its associated energy type."
+page = 52
+
+[[feats]]
+id = "Dragon Rage"
+name = "Dragon Rage"
+feat_types = ["General"]
+requirements = [
+  { total_bab = { min = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragon Totem" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: BAB +4, Dragon Totem, rage/frenzy, Argonnessen/Seren origin. While raging or frenzied, gain +2 natural armor bonus and +10 additional energy resistance to your Dragon Totem's energy type (total resistance 15)."
+page = 52
+
+[[feats]]
+id = "Ecclesiarch"
+name = "Ecclesiarch"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 6 }], min_count = 1 } },
+]
+summary = "Req: Knowledge (Religion) 6 ranks. Add Gather Information and Knowledge (Local) as class skills, and gain a +2 bonus to your Leadership score if you have Leadership."
+page = 52
+
+[[feats]]
+id = "Education (Eberron)"
+name = "Education"
+feat_types = ["General"]
+requirements = [
+  { character_level = { max = 1 } },
+]
+summary = "1st level only: All Knowledge skills are permanent class skills for you, and you gain a +1 bonus on checks with two chosen Knowledge skills."
+page = 52
+supersedes = ["ghostwalk:feat:Education"]
+
+[[feats]]
+id = "Favored in House"
+name = "Favored in House"
+feat_types = ["General"]
+summary = "Req: Member of dragonmarked race and house. Up to floor(character level / 2)/week (min 1/week, max 1/contact/week), roll a Favor check (1d20 + +1 [1st–2nd], +2 [3rd–6th], +3 [7th–11th], +4 [12th–15th], or +5 [16th+] vs. DC 10–25) to call in house favors, information, or equipment loans."
+page = 53
+
+[[feats]]
+id = "Flensing Strike"
+name = "Flensing Strike"
+feat_types = ["General", "Monk"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Proficiency and Weapon Focus (kama) (selectable as Evil Monk 2nd/6th bonus feat). Full-round single kama melee attack: living corporeal target (not immune to crits/pain) must pass Fort save (DC 10 + 1/2 character lvl + Wis mod, +2 if dual-wielding kamas; target adds natural armor to save) or take -4 on attacks, saves, and checks for 1 minute."
+page = 53
+
+[[feats]]
+id = "Investigate"
+name = "Investigate"
+feat_types = ["General"]
+summary = "Use Search (full-round action, take 10 allowed) to locate physical crime-scene clues and make a followup secret DC 15+ Search analysis check to deduce objective facts (+2 synergy with 5+ ranks in a relevant Knowledge skill)."
+page = 55
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "InvestigateSearchClueActive", expression = "1" }, source = { source = "ecs_w13", rule_id = "35e:ecs_w13:feat:investigate:investigatesearchclueactive", reason = "Eberron Campaign Setting p. 55" } },
+]
+
+[[feats]]
+id = "Knight Training"
+name = "Knight Training"
+feat_types = ["General"]
+repeatable = true
+summary = "Choose one character class: multiclassing into that class allows you to continue advancing as a Paladin freely (and vice versa if the chosen class also restricts multiclassing)."
+page = 56
+
+[[feats]]
+id = "Monastic Training"
+name = "Monastic Training"
+feat_types = ["General", "Monk"]
+repeatable = true
+summary = "Choose one character class (selectable as a Monk 1st/2nd/6th bonus feat): multiclassing into that class allows you to continue advancing as a Monk freely (and vice versa)."
+page = 57
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "MonasticTrainingMulticlassMonkActive", expression = "1" }, source = { source = "ecs_w9", rule_id = "35e:ecs_w9:feat:monastic_training:monastictrainingmulticlassmonkactive", reason = "Eberron Campaign Setting p. 57" } },
+]
+
+[[feats]]
+id = "Precise Swing"
+name = "Precise Swing"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 5 } },
+]
+summary = "Req: BAB +5. Ignore all cover bonuses (except total cover) when making melee attacks, including melee attacks with reach weapons."
+page = 58
+
+[[feats]]
+id = "Recognize Impostor"
+name = "Recognize Impostor"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Sense Motive", is_type = false, min_ranks = 3 }, { name = "Spot", is_type = false, min_ranks = 3 }], min_count = 2 } },
+]
+summary = "Req: Sense Motive 3 ranks, Spot 3 ranks. Gain a +4 bonus on Spot checks opposed by Disguise checks and on Sense Motive checks opposed by Bluff checks."
+page = 58
+
+[[feats]]
+id = "Research"
+name = "Research"
+feat_types = ["General"]
+summary = "Use Knowledge checks in libraries, archives, or coded ledgers (1d4+ hours, take 10/20 allowed; +1/+2/+4/+6 library quality bonus against DC 10–30+) to extract general or specific historical/factual records."
+page = 59
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "ResearchKnowledgeCheckActive", expression = "1" }, source = { source = "ecs_w13", rule_id = "35e:ecs_w13:feat:research:researchknowledgecheckactive", reason = "Eberron Campaign Setting p. 59" } },
+]
+
+[[feats]]
+id = "Right of Counsel"
+name = "Right of Counsel"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Elf" }, { kind = "subtype", value = "Elf" }], min_count = 1 } },
+]
+summary = "Req: Elf. Up to 1/month in Aerenal's City of the Dead, consult an Undying Councilor ancestor to cast 1 of its SLAs (such as dispel evil, dispel magic, or heal), answer lore questions, or provide XP-free commune (CL = your character level)."
+page = 59
+
+[[feats]]
+id = "Serpent Strike"
+name = "Serpent Strike"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Simple Weapon Proficiency (longspear), Weapon Focus (longspear), Flurry of Blows. Treat the longspear as a special monk weapon usable with Flurry of Blows."
+page = 60
+
+[[feats]]
+id = "Silver Smite"
+name = "Silver Smite"
+feat_types = ["General"]
+summary = "Req: Follower of the Silver Flame, Smite Evil ability. Whenever you use Smite Evil, deal an extra +1d6 points of sacred damage on a hit."
+page = 60
+
+[[feats]]
+id = "Strong Mind"
+name = "Strong Mind"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "WIS", min = 11 } },
+]
+summary = "Req: Wis 11. Gain +3 bonus on saving throws against psionic powers/psi-like abilities and supernatural mind-blast attacks (exception to magic-psionics transparency: does not apply to arcane/divine spells)."
+page = 61
+
+[[feats]]
+id = "Undead Empathy"
+name = "Undead Empathy"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CHA", min = 13 } },
+]
+summary = "Req: Cha 13. Gain +4 bonus on Diplomacy checks with intelligent undead, and use Diplomacy (1 minute within 30 ft., without the +4 bonus) to influence the attitude of mindless undead."
+page = 61
+
+[[feats]]
+id = "Whirling Steel Strike"
+name = "Whirling Steel Strike"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Martial Weapon Proficiency (longsword), Weapon Focus (longsword), Flurry of Blows. Treat the longsword as a special monk weapon usable with Flurry of Blows."
+page = 62
+
+# ------------------------------------------------------------------------------
+# Section 6: Shifter Feats (11)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Beasthide Elite"
+name = "Beasthide Elite"
+feat_types = ["Shifter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Shifter" }], min_count = 1 } },
+]
+summary = "Req: Shifter (Beasthide trait). Natural armor bonus granted while shifting increases from +2 to +4 (+1 shifting round; counts toward extra daily shifts)."
+page = 51
+
+[[feats]]
+id = "Cliffwalk Elite"
+name = "Cliffwalk Elite"
+feat_types = ["Shifter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Shifter" }], min_count = 1 } },
+]
+summary = "Req: Shifter (Cliffwalk trait). Climb speed granted while shifting increases by +10 ft. (to 30 ft. total)."
+page = 52
+
+[[feats]]
+id = "Extra Shifter Trait"
+name = "Extra Shifter Trait"
+feat_types = ["Shifter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Shifter" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Shifter" }], excluded = [], min_count = 2 } },
+]
+summary = "Req: Shifter, 2 other Shifter feats. Select a second ECS Shifter trait and manifest all of its non-ability-score benefits whenever you shift."
+page = 53
+
+[[feats]]
+id = "Great Bite"
+name = "Great Bite"
+feat_types = ["Shifter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Shifter" }], min_count = 1 } },
+  { total_bab = { min = 6 } },
+]
+summary = "Req: Shifter (Longtooth trait), BAB +6. Critical multiplier of your Longtooth fang bite attack increases from x2 to x3."
+page = 54
+
+[[feats]]
+id = "Great Rend"
+name = "Great Rend"
+feat_types = ["Shifter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Shifter" }], min_count = 1 } },
+  { total_bab = { min = 4 } },
+]
+summary = "Req: Shifter (Razorclaw trait), BAB +4. Hitting with both Razorclaw attacks in the same round rends for 1d4 + 1/2 Str mod + floor(character level / 4) extra damage."
+page = 54
+
+[[feats]]
+id = "Healing Factor"
+name = "Healing Factor"
+feat_types = ["Shifter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Shifter" }], min_count = 1 } },
+  { stat = { stat = "CON", min = 13 } },
+]
+summary = "Req: Shifter, Con 13. Whenever your shifting ends (provided you are above -10 hp), immediately heal hit points equal to your character level."
+page = 55
+
+[[feats]]
+id = "Longstride Elite"
+name = "Longstride Elite"
+feat_types = ["Shifter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Shifter" }], min_count = 1 } },
+]
+summary = "Req: Shifter (Longstride trait). Base land speed bonus granted while shifting increases by +10 ft. (to +20 ft. total)."
+page = 57
+
+[[feats]]
+id = "Shifter Defense"
+name = "Shifter Defense"
+feat_types = ["Shifter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Shifter" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Shifter" }], excluded = [], min_count = 2 } },
+]
+summary = "Req: Shifter, 2 other Shifter feats. While shifting, gain damage reduction 2/silver."
+page = 60
+
+[[feats]]
+id = "Greater Shifter Defense"
+name = "Greater Shifter Defense"
+feat_types = ["Shifter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Shifter" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Shifter Defense" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Shifter" }], excluded = [], min_count = 4 } },
+]
+summary = "Req: Shifter, Shifter Defense, 3 other Shifter feats. Damage reduction while shifting improves to DR 4/silver."
+page = 54
+
+[[feats]]
+id = "Shifter Ferocity"
+name = "Shifter Ferocity"
+feat_types = ["Shifter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Shifter" }], min_count = 1 } },
+  { stat = { stat = "WIS", min = 13 } },
+]
+summary = "Req: Shifter, Wis 13. While shifting, continue fighting without penalty while disabled (0 hp) or dying (-1 to -9 hp)."
+page = 60
+
+[[feats]]
+id = "Shifter Multiattack"
+name = "Shifter Multiattack"
+feat_types = ["Shifter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Shifter" }], min_count = 1 } },
+  { total_bab = { min = 6 } },
+]
+summary = "Req: Shifter (Longtooth or Razorclaw trait), BAB +6. Secondary attacks with your natural weapons take only a -2 penalty instead of -5."
+page = 60
+
+# ------------------------------------------------------------------------------
+# Section 7: Warforged Feats (5)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Adamantine Body"
+name = "Adamantine Body"
+feat_types = ["Warforged"]
+requirements = [
+  { character_level = { max = 1 } },
+  { race_matches = { specs = [{ kind = "name", value = "Warforged" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [], excluded = ["Mithral Body"], min_count = 0 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Armor", source = { source = "ECS p.50", reason = "Adamantine Body (+8 AC replaces +2 Composite Plating)" } } }, source = { source = "ECS p.50", reason = "Adamantine Body" } },
+]
+summary = "1st level only, Warforged: Plating armor bonus becomes +8 (counts as wearing heavy metal armor: speed 20 ft., Max Dex +1, ACP -5, ASF 35%) and grants DR 2/adamantine."
+page = 50
+
+[[feats]]
+id = "Improved Damage Reduction"
+name = "Improved Damage Reduction"
+feat_types = ["Warforged"]
+repeatable = true
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Warforged" }], min_count = 1 } },
+]
+summary = "Req: Warforged. Gain DR 1/adamantine, or increase existing Warforged adamantine DR by +1 (repeatable only if you have Adamantine Body)."
+page = 55
+
+[[feats]]
+id = "Improved Fortification"
+name = "Improved Fortification"
+feat_types = ["Warforged"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Warforged" }], min_count = 1 } },
+  { total_bab = { min = 6 } },
+]
+summary = "Req: Warforged, BAB +6. Gain 100% immunity to critical hit extra damage and sneak attacks, at the cost of losing all healing from Conjuration (Healing) spells."
+page = 55
+
+[[feats]]
+id = "Mithral Body"
+name = "Mithral Body"
+feat_types = ["Warforged"]
+requirements = [
+  { character_level = { max = 1 } },
+  { race_matches = { specs = [{ kind = "name", value = "Warforged" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [], excluded = ["Adamantine Body"], min_count = 0 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Armor", source = { source = "ECS p.57", reason = "Mithral Body (+5 AC replaces +2 Composite Plating)" } } }, source = { source = "ECS p.57", reason = "Mithral Body" } },
+]
+summary = "1st level only, Warforged: Plating armor bonus becomes +5 (counts as wearing light metal armor: Max Dex +5, ACP -2, ASF 15%, full 30-ft. speed)."
+page = 57
+
+[[feats]]
+id = "Mithral Fluidity"
+name = "Mithral Fluidity"
+feat_types = ["Warforged"]
+repeatable = true
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Warforged" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mithral Body" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Warforged, Mithral Body. Increase Mithral Body's maximum Dexterity bonus to AC by +1 and lessen its armor check penalty by 1 (min ACP 0; repeatable)."
+page = 57
+
+# ------------------------------------------------------------------------------
+# Section 8: Aberrant & True Dragonmark Feats (40: Base + All 12 Houses, pp. 47, 54, 56, 62–66)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Aberrant Dragonmark"
+name = "Aberrant Dragonmark"
+feat_types = ["General", "Dragonmark"]
+requirements = [
+  { race_matches = { specs = [
+    { kind = "name", value = "Human" }, { kind = "name", value = "Dwarf" }, { kind = "name", value = "Elf" },
+    { kind = "name", value = "Gnome" }, { kind = "name", value = "Half-Elf" }, { kind = "name", value = "Half-Orc" },
+    { kind = "name", value = "Halfling" }, { kind = "subtype", value = "Human" }, { kind = "subtype", value = "Dwarf" },
+    { kind = "subtype", value = "Elf" }, { kind = "subtype", value = "Gnome" }, { kind = "subtype", value = "Orc" },
+    { kind = "subtype", value = "Halfling" },
+  ], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [], excluded = ["Least Dragonmark", "Lesser Dragonmark", "Greater Dragonmark"], min_count = 0 } },
+]
+summary = "Req: Dragonmarked race, no True Dragonmark. Gain 1/day SLA (CL = 1/2 character level min 1st, save DC 11 + Cha mod) chosen from: burning hands, cause fear, charm person, chill touch, detect secret doors, feather fall, inflict light wounds, jump, light, pass without trace, produce flame, shield, or Tenser's floating disk. Mutually exclusive with all True Dragonmarks and Heir of Siberys."
+page = 47
+
+[[feats]]
+id = "Least Dragonmark"
+name = "Least Dragonmark"
+feat_types = ["General", "Dragonmark", "LeastDragonmark"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [], excluded = ["Aberrant Dragonmark"], min_count = 0 } },
+]
+summary = "Req: Member of appropriate dragonmarked race and house. Manifest one of the 12 True Least Dragonmarks (Detection, Finding, Handling, Healing, Hospitality, Making, Passage, Scribing, Sentinel, Shadow, Storm, or Warding), gaining its +2 skill bonus and 1 Least SLA (CL = 1 + Dragonmark Heir level, save DC 10 + spell lvl + Cha mod)."
+page = 56
+
+[[feats]]
+id = "Lesser Dragonmark"
+name = "Lesser Dragonmark"
+feat_types = ["General", "Dragonmark", "LesserDragonmark"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Least Dragonmark" }, { kind = "type", value = "LeastDragonmark" }], excluded = ["Aberrant Dragonmark"], min_count = 1 } },
+]
+summary = "Req: Least Dragonmark of same house, 9 ranks in any two skills. Gain 1 Lesser SLA of your house's mark, +1/day use of your Least Dragonmark SLA, and raise all true dragonmark CL to 6 + Dragonmark Heir level."
+page = 56
+
+[[feats]]
+id = "Greater Dragonmark"
+name = "Greater Dragonmark"
+feat_types = ["General", "Dragonmark", "GreaterDragonmark"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Lesser Dragonmark" }, { kind = "type", value = "LesserDragonmark" }], excluded = ["Aberrant Dragonmark"], min_count = 1 } },
+]
+summary = "Req: Least & Lesser Dragonmark of same house, 12 ranks in any two skills. Gain 1 Greater SLA of your house's mark, +1/day use of your Least and Lesser Dragonmark SLAs, and raise all true dragonmark CL to 10 + Dragonmark Heir level."
+page = 54
+
+# --- 1. House Medani: Mark of Detection (Half-Elf, p. 63) ---
+
+[[feats]]
+id = "Least Dragonmark (Mark of Detection)"
+name = "Least Dragonmark (Mark of Detection)"
+feat_types = ["General", "Dragonmark", "LeastDragonmark"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Half-Elf" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [], excluded = ["Aberrant Dragonmark"], min_count = 0 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "ECS p.63", reason = "Mark of Detection" } } }, source = { source = "ECS p.63", reason = "Mark of Detection" } },
+]
+summary = "House Medani (Half-Elf): +2 bonus on Spot checks; choose 1 SLA (CL 1 + Dragonmark Heir lvl): detect magic 2/day, detect poison 2/day, or see invisibility 1/day."
+page = 63
+
+[[feats]]
+id = "Lesser Dragonmark (Mark of Detection)"
+name = "Lesser Dragonmark (Mark of Detection)"
+feat_types = ["General", "Dragonmark", "LesserDragonmark"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Least Dragonmark (Mark of Detection)" }], excluded = [], min_count = 1 } },
+]
+summary = "House Medani (9 ranks in any 2 skills): +1/day Least SLA, CL 6 + Dragonmark Heir lvl; choose 1 SLA: arcane sight 1/day or locate object 1/day."
+page = 63
+
+[[feats]]
+id = "Greater Dragonmark (Mark of Detection)"
+name = "Greater Dragonmark (Mark of Detection)"
+feat_types = ["General", "Dragonmark", "GreaterDragonmark"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Lesser Dragonmark (Mark of Detection)" }], excluded = [], min_count = 1 } },
+]
+summary = "House Medani (12 ranks in any 2 skills): +1/day Least & Lesser SLAs, CL 10 + Dragonmark Heir lvl; gain true seeing 1/day."
+page = 63
+
+# --- 2. House Tharashk: Mark of Finding (Half-Orc or Human, p. 64) ---
+
+[[feats]]
+id = "Least Dragonmark (Mark of Finding)"
+name = "Least Dragonmark (Mark of Finding)"
+feat_types = ["General", "Dragonmark", "LeastDragonmark"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Half-Orc" }, { kind = "name", value = "Human" }, { kind = "subtype", value = "Orc" }, { kind = "subtype", value = "Human" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [], excluded = ["Aberrant Dragonmark"], min_count = 0 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "ECS p.64", reason = "Mark of Finding" } } }, source = { source = "ECS p.64", reason = "Mark of Finding" } },
+]
+summary = "House Tharashk (Half-Orc or Human): +2 bonus on Search checks; choose 1 SLA (CL 1 + Dragonmark Heir lvl): identify 1/day, know direction 2/day, or locate object 1/day."
+page = 64
+
+[[feats]]
+id = "Lesser Dragonmark (Mark of Finding)"
+name = "Lesser Dragonmark (Mark of Finding)"
+feat_types = ["General", "Dragonmark", "LesserDragonmark"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Least Dragonmark (Mark of Finding)" }], excluded = [], min_count = 1 } },
+]
+summary = "House Tharashk (9 ranks in any 2 skills): +1/day Least SLA, CL 6 + Dragonmark Heir lvl; choose 1 SLA: helping hand 1/day or locate creature 1/day."
+page = 64
+
+[[feats]]
+id = "Greater Dragonmark (Mark of Finding)"
+name = "Greater Dragonmark (Mark of Finding)"
+feat_types = ["General", "Dragonmark", "GreaterDragonmark"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Lesser Dragonmark (Mark of Finding)" }], excluded = [], min_count = 1 } },
+]
+summary = "House Tharashk (12 ranks in any 2 skills): +1/day Least & Lesser SLAs, CL 10 + Dragonmark Heir lvl; gain find the path 1/day."
+page = 64
+
+# --- 3. House Vadalis: Mark of Handling (Human, p. 64) ---
+
+[[feats]]
+id = "Least Dragonmark (Mark of Handling)"
+name = "Least Dragonmark (Mark of Handling)"
+feat_types = ["General", "Dragonmark", "LeastDragonmark"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Human" }, { kind = "subtype", value = "Human" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [], excluded = ["Aberrant Dragonmark"], min_count = 0 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Handle Animal", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "ECS p.64", reason = "Mark of Handling" } } }, source = { source = "ECS p.64", reason = "Mark of Handling" } },
+]
+summary = "House Vadalis (Human): +2 bonus on Handle Animal checks; choose 1 SLA (CL 1 + Dragonmark Heir lvl): calm animals 1/day, charm animal 1/day, or speak with animals 1/day."
+page = 64
+
+[[feats]]
+id = "Lesser Dragonmark (Mark of Handling)"
+name = "Lesser Dragonmark (Mark of Handling)"
+feat_types = ["General", "Dragonmark", "LesserDragonmark"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Least Dragonmark (Mark of Handling)" }], excluded = [], min_count = 1 } },
+]
+summary = "House Vadalis (9 ranks in any 2 skills): +1/day Least SLA, CL 6 + Dragonmark Heir lvl; choose 1 SLA: dominate animal 1/day or greater magic fang 1/day."
+page = 64
+
+[[feats]]
+id = "Greater Dragonmark (Mark of Handling)"
+name = "Greater Dragonmark (Mark of Handling)"
+feat_types = ["General", "Dragonmark", "GreaterDragonmark"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Lesser Dragonmark (Mark of Handling)" }], excluded = [], min_count = 1 } },
+]
+summary = "House Vadalis (12 ranks in any 2 skills): +1/day Least & Lesser SLAs, CL 10 + Dragonmark Heir lvl; choose 1 SLA: animal growth 1/day or summon nature's ally V 1/day."
+page = 64
+
+# --- 4. House Jorasco: Mark of Healing (Halfling, p. 64) ---
+
+[[feats]]
+id = "Least Dragonmark (Mark of Healing)"
+name = "Least Dragonmark (Mark of Healing)"
+feat_types = ["General", "Dragonmark", "LeastDragonmark"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Halfling" }, { kind = "subtype", value = "Halfling" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [], excluded = ["Aberrant Dragonmark"], min_count = 0 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Heal", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "ECS p.64", reason = "Mark of Healing" } } }, source = { source = "ECS p.64", reason = "Mark of Healing" } },
+]
+summary = "House Jorasco (Halfling): +2 bonus on Heal checks; choose 1 SLA (CL 1 + Dragonmark Heir lvl): cure light wounds 1/day or lesser restoration 1/day."
+page = 64
+
+[[feats]]
+id = "Lesser Dragonmark (Mark of Healing)"
+name = "Lesser Dragonmark (Mark of Healing)"
+feat_types = ["General", "Dragonmark", "LesserDragonmark"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Least Dragonmark (Mark of Healing)" }], excluded = [], min_count = 1 } },
+]
+summary = "House Jorasco (9 ranks in any 2 skills): +1/day Least SLA, CL 6 + Dragonmark Heir lvl; choose 1 SLA: cure serious wounds 1/day, neutralize poison 1/day, remove disease 1/day, or restoration 1/day."
+page = 64
+
+[[feats]]
+id = "Greater Dragonmark (Mark of Healing)"
+name = "Greater Dragonmark (Mark of Healing)"
+feat_types = ["General", "Dragonmark", "GreaterDragonmark"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Lesser Dragonmark (Mark of Healing)" }], excluded = [], min_count = 1 } },
+]
+summary = "House Jorasco (12 ranks in any 2 skills): +1/day Least & Lesser SLAs, CL 10 + Dragonmark Heir lvl; gain heal 1/day."
+page = 64
+
+# --- 5. House Ghallanda: Mark of Hospitality (Halfling, p. 64) ---
+
+[[feats]]
+id = "Least Dragonmark (Mark of Hospitality)"
+name = "Least Dragonmark (Mark of Hospitality)"
+feat_types = ["General", "Dragonmark", "LeastDragonmark"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Halfling" }, { kind = "subtype", value = "Halfling" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [], excluded = ["Aberrant Dragonmark"], min_count = 0 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "ECS p.64", reason = "Mark of Hospitality" } } }, source = { source = "ECS p.64", reason = "Mark of Hospitality" } },
+]
+summary = "House Ghallanda (Halfling): +2 bonus on Diplomacy checks; choose 1 SLA (CL 1 + Dragonmark Heir lvl): purify food and drink 2/day, prestidigitation 2/day, or unseen servant 1/day."
+page = 64
+
+[[feats]]
+id = "Lesser Dragonmark (Mark of Hospitality)"
+name = "Lesser Dragonmark (Mark of Hospitality)"
+feat_types = ["General", "Dragonmark", "LesserDragonmark"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Least Dragonmark (Mark of Hospitality)" }], excluded = [], min_count = 1 } },
+]
+summary = "House Ghallanda (9 ranks in any 2 skills): +1/day Least SLA, CL 6 + Dragonmark Heir lvl; choose 1 SLA: create food and water 1/day or Leomund's secure shelter 1/day."
+page = 64
+
+[[feats]]
+id = "Greater Dragonmark (Mark of Hospitality)"
+name = "Greater Dragonmark (Mark of Hospitality)"
+feat_types = ["General", "Dragonmark", "GreaterDragonmark"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Lesser Dragonmark (Mark of Hospitality)" }], excluded = [], min_count = 1 } },
+]
+summary = "House Ghallanda (12 ranks in any 2 skills): +1/day Least & Lesser SLAs, CL 10 + Dragonmark Heir lvl; choose 1 SLA: heroes' feast 1/day or Mordenkainen's magnificent mansion 1/day."
+page = 64
+
+# --- 6. House Cannith: Mark of Making (Human, p. 65) ---
+
+[[feats]]
+id = "Least Dragonmark (Mark of Making)"
+name = "Least Dragonmark (Mark of Making)"
+feat_types = ["General", "Dragonmark", "LeastDragonmark"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Human" }, { kind = "subtype", value = "Human" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [], excluded = ["Aberrant Dragonmark"], min_count = 0 } },
+]
+summary = "House Cannith (Human): +2 bonus on any one Craft skill; choose 1 SLA (CL 1 + Dragonmark Heir lvl): make whole 1/day, mending 2/day, or repair light damage 1/day."
+page = 65
+
+[[feats]]
+id = "Lesser Dragonmark (Mark of Making)"
+name = "Lesser Dragonmark (Mark of Making)"
+feat_types = ["General", "Dragonmark", "LesserDragonmark"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Least Dragonmark (Mark of Making)" }], excluded = [], min_count = 1 } },
+]
+summary = "House Cannith (9 ranks in any 2 skills): +1/day Least SLA, CL 6 + Dragonmark Heir lvl; choose 1 SLA: minor creation 1/day or repair serious damage 1/day."
+page = 65
+
+[[feats]]
+id = "Greater Dragonmark (Mark of Making)"
+name = "Greater Dragonmark (Mark of Making)"
+feat_types = ["General", "Dragonmark", "GreaterDragonmark"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Lesser Dragonmark (Mark of Making)" }], excluded = [], min_count = 1 } },
+]
+summary = "House Cannith (12 ranks in any 2 skills): +1/day Least & Lesser SLAs, CL 10 + Dragonmark Heir lvl; choose 1 SLA: fabricate 1/day or major creation 1/day."
+page = 65
+
+# --- 7. House Orien: Mark of Passage (Human, p. 65) ---
+
+[[feats]]
+id = "Least Dragonmark (Mark of Passage)"
+name = "Least Dragonmark (Mark of Passage)"
+feat_types = ["General", "Dragonmark", "LeastDragonmark"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Human" }, { kind = "subtype", value = "Human" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [], excluded = ["Aberrant Dragonmark"], min_count = 0 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Survival", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "ECS p.65", reason = "Mark of Passage" } } }, source = { source = "ECS p.65", reason = "Mark of Passage" } },
+]
+summary = "House Orien (Human): +2 bonus on Survival checks; choose 1 SLA (CL 1 + Dragonmark Heir lvl): dimension leap (teleport 10 ft./CL, 1/day), expeditious retreat 1/day, or mount 1/day."
+page = 65
+
+[[feats]]
+id = "Lesser Dragonmark (Mark of Passage)"
+name = "Lesser Dragonmark (Mark of Passage)"
+feat_types = ["General", "Dragonmark", "LesserDragonmark"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Least Dragonmark (Mark of Passage)" }], excluded = [], min_count = 1 } },
+]
+summary = "House Orien (9 ranks in any 2 skills): +1/day Least SLA, CL 6 + Dragonmark Heir lvl; choose 1 SLA: dimension door 1/day or phantom steed 1/day."
+page = 65
+
+[[feats]]
+id = "Greater Dragonmark (Mark of Passage)"
+name = "Greater Dragonmark (Mark of Passage)"
+feat_types = ["General", "Dragonmark", "GreaterDragonmark"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Lesser Dragonmark (Mark of Passage)" }], excluded = [], min_count = 1 } },
+]
+summary = "House Orien (12 ranks in any 2 skills): +1/day Least & Lesser SLAs, CL 10 + Dragonmark Heir lvl; choose 1 SLA: overland flight 1/day or teleport 1/day."
+page = 65
+
+# --- 8. House Sivis: Mark of Scribing (Gnome, p. 65) ---
+
+[[feats]]
+id = "Least Dragonmark (Mark of Scribing)"
+name = "Least Dragonmark (Mark of Scribing)"
+feat_types = ["General", "Dragonmark", "LeastDragonmark"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Gnome" }, { kind = "subtype", value = "Gnome" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [], excluded = ["Aberrant Dragonmark"], min_count = 0 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Decipher Script", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "ECS p.65", reason = "Mark of Scribing" } } }, source = { source = "ECS p.65", reason = "Mark of Scribing" } },
+]
+summary = "House Sivis (Gnome): +2 bonus on Decipher Script checks; choose 1 SLA (CL 1 + Dragonmark Heir lvl): arcane mark 2/day, comprehend languages 1/day, or whispering wind 1/day."
+page = 65
+
+[[feats]]
+id = "Lesser Dragonmark (Mark of Scribing)"
+name = "Lesser Dragonmark (Mark of Scribing)"
+feat_types = ["General", "Dragonmark", "LesserDragonmark"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Least Dragonmark (Mark of Scribing)" }], excluded = [], min_count = 1 } },
+]
+summary = "House Sivis (9 ranks in any 2 skills): +1/day Least SLA, CL 6 + Dragonmark Heir lvl; choose 1 SLA: illusory script 1/day, secret page 1/day, or tongues 1/day."
+page = 65
+
+[[feats]]
+id = "Greater Dragonmark (Mark of Scribing)"
+name = "Greater Dragonmark (Mark of Scribing)"
+feat_types = ["General", "Dragonmark", "GreaterDragonmark"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Lesser Dragonmark (Mark of Scribing)" }], excluded = [], min_count = 1 } },
+]
+summary = "House Sivis (12 ranks in any 2 skills): +1/day Least & Lesser SLAs, CL 10 + Dragonmark Heir lvl; gain sending 1/day."
+page = 65
+
+# --- 9. House Deneith: Mark of Sentinel (Human, p. 65) ---
+
+[[feats]]
+id = "Least Dragonmark (Mark of Sentinel)"
+name = "Least Dragonmark (Mark of Sentinel)"
+feat_types = ["General", "Dragonmark", "LeastDragonmark"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Human" }, { kind = "subtype", value = "Human" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [], excluded = ["Aberrant Dragonmark"], min_count = 0 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Sense Motive", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "ECS p.65", reason = "Mark of Sentinel" } } }, source = { source = "ECS p.65", reason = "Mark of Sentinel" } },
+]
+summary = "House Deneith (Human): +2 bonus on Sense Motive checks; choose 1 SLA (CL 1 + Dragonmark Heir lvl): mage armor 1/day, protection from arrows 1/day, shield of faith 1/day, or shield other 1/day."
+page = 65
+
+[[feats]]
+id = "Lesser Dragonmark (Mark of Sentinel)"
+name = "Lesser Dragonmark (Mark of Sentinel)"
+feat_types = ["General", "Dragonmark", "LesserDragonmark"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Least Dragonmark (Mark of Sentinel)" }], excluded = [], min_count = 1 } },
+]
+summary = "House Deneith (9 ranks in any 2 skills): +1/day Least SLA, CL 6 + Dragonmark Heir lvl; choose 1 SLA: lesser globe of invulnerability 1/day or protection from energy 1/day."
+page = 65
+
+[[feats]]
+id = "Greater Dragonmark (Mark of Sentinel)"
+name = "Greater Dragonmark (Mark of Sentinel)"
+feat_types = ["General", "Dragonmark", "GreaterDragonmark"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Lesser Dragonmark (Mark of Sentinel)" }], excluded = [], min_count = 1 } },
+]
+summary = "House Deneith (12 ranks in any 2 skills): +1/day Least & Lesser SLAs, CL 10 + Dragonmark Heir lvl; gain globe of invulnerability 1/day."
+page = 65
+
+# --- 10. House Phiarlan / Thuranni: Mark of Shadow (Elf, p. 66) ---
+
+[[feats]]
+id = "Least Dragonmark (Mark of Shadow)"
+name = "Least Dragonmark (Mark of Shadow)"
+feat_types = ["General", "Dragonmark", "LeastDragonmark"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Elf" }, { kind = "subtype", value = "Elf" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [], excluded = ["Aberrant Dragonmark"], min_count = 0 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Gather Information", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "ECS p.66", reason = "Mark of Shadow" } } }, source = { source = "ECS p.66", reason = "Mark of Shadow" } },
+]
+summary = "House Phiarlan/Thuranni (Elf): +2 bonus on Gather Information checks; choose 1 SLA (CL 1 + Dragonmark Heir lvl): darkness 1/day, disguise self 1/day, or minor image 1/day."
+page = 66
+
+[[feats]]
+id = "Lesser Dragonmark (Mark of Shadow)"
+name = "Lesser Dragonmark (Mark of Shadow)"
+feat_types = ["General", "Dragonmark", "LesserDragonmark"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Least Dragonmark (Mark of Shadow)" }], excluded = [], min_count = 1 } },
+]
+summary = "House Phiarlan/Thuranni (9 ranks in any 2 skills): +1/day Least SLA, CL 6 + Dragonmark Heir lvl; choose 1 SLA: clairaudience/clairvoyance 1/day, scrying 1/day, or shadow conjuration 1/day."
+page = 66
+
+[[feats]]
+id = "Greater Dragonmark (Mark of Shadow)"
+name = "Greater Dragonmark (Mark of Shadow)"
+feat_types = ["General", "Dragonmark", "GreaterDragonmark"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Lesser Dragonmark (Mark of Shadow)" }], excluded = [], min_count = 1 } },
+]
+summary = "House Phiarlan/Thuranni (12 ranks in any 2 skills): +1/day Least & Lesser SLAs, CL 10 + Dragonmark Heir lvl; choose 1 SLA: prying eyes 1/day, shadow evocation 1/day, or shadow walk 1/day."
+page = 66
+
+# --- 11. House Lyrandar: Mark of Storm (Half-Elf, p. 66) ---
+
+[[feats]]
+id = "Least Dragonmark (Mark of Storm)"
+name = "Least Dragonmark (Mark of Storm)"
+feat_types = ["General", "Dragonmark", "LeastDragonmark"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Half-Elf" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [], excluded = ["Aberrant Dragonmark"], min_count = 0 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "ECS p.66", reason = "Mark of Storm" } } }, source = { source = "ECS p.66", reason = "Mark of Storm" } },
+]
+summary = "House Lyrandar (Half-Elf): +2 bonus on Balance checks; choose 1 SLA (CL 1 + Dragonmark Heir lvl): endure elements 1/day, fog cloud 1/day, or gust of wind 1/day."
+page = 66
+
+[[feats]]
+id = "Lesser Dragonmark (Mark of Storm)"
+name = "Lesser Dragonmark (Mark of Storm)"
+feat_types = ["General", "Dragonmark", "LesserDragonmark"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Least Dragonmark (Mark of Storm)" }], excluded = [], min_count = 1 } },
+]
+summary = "House Lyrandar (9 ranks in any 2 skills): +1/day Least SLA, CL 6 + Dragonmark Heir lvl; choose 1 SLA: sleet storm 1/day, wind wall 1/day, or wind's favor (30-ft.-wide sustained wind 10–50 mph for 1 hr/CL, 1/day)."
+page = 66
+
+[[feats]]
+id = "Greater Dragonmark (Mark of Storm)"
+name = "Greater Dragonmark (Mark of Storm)"
+feat_types = ["General", "Dragonmark", "GreaterDragonmark"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Lesser Dragonmark (Mark of Storm)" }], excluded = [], min_count = 1 } },
+]
+summary = "House Lyrandar (12 ranks in any 2 skills): +1/day Least & Lesser SLAs, CL 10 + Dragonmark Heir lvl; choose 1 SLA: control weather 1/day or control winds 1/day."
+page = 66
+
+# --- 12. House Kundarak: Mark of Warding (Dwarf, p. 66) ---
+
+[[feats]]
+id = "Least Dragonmark (Mark of Warding)"
+name = "Least Dragonmark (Mark of Warding)"
+feat_types = ["General", "Dragonmark", "LeastDragonmark"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Dwarf" }, { kind = "subtype", value = "Dwarf" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [], excluded = ["Aberrant Dragonmark"], min_count = 0 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "ECS p.66", reason = "Mark of Warding" } } }, source = { source = "ECS p.66", reason = "Mark of Warding" } },
+]
+summary = "House Kundarak (Dwarf): +2 bonus on Search checks; choose 1 SLA (CL 1 + Dragonmark Heir lvl): alarm 1/day, arcane lock 1/day, fire trap 1/day, or misdirection 1/day."
+page = 66
+
+[[feats]]
+id = "Lesser Dragonmark (Mark of Warding)"
+name = "Lesser Dragonmark (Mark of Warding)"
+feat_types = ["General", "Dragonmark", "LesserDragonmark"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Least Dragonmark (Mark of Warding)" }], excluded = [], min_count = 1 } },
+]
+summary = "House Kundarak (9 ranks in any 2 skills): +1/day Least SLA, CL 6 + Dragonmark Heir lvl; choose 1 SLA: explosive runes 1/day, glyph of warding 1/day, or nondetection 1/day."
+page = 66
+
+[[feats]]
+id = "Greater Dragonmark (Mark of Warding)"
+name = "Greater Dragonmark (Mark of Warding)"
+feat_types = ["General", "Dragonmark", "GreaterDragonmark"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Lesser Dragonmark (Mark of Warding)" }], excluded = [], min_count = 1 } },
+]
+summary = "House Kundarak (12 ranks in any 2 skills): +1/day Least & Lesser SLAs, CL 10 + Dragonmark Heir lvl; choose 1 SLA: greater glyph of warding 1/day, guards and wards 1/day, or Mordenkainen's faithful hound 1/day."
+page = 66

@@ -1,0 +1,359 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e Dungeon Master's Guide — Chapter 2: Core Prestige Classes (6)
+# Preserves authentic 3.0e RAW rules prior to the 3.5e DMG overhaul:
+# - `Arcane Archer (3.0e)`: Enhance Arrow stacks with magical bow enhancement!
+# - `Assassin (3.0e)`: Spellbook-prepared Intelligence arcane casting (not spontaneous),
+#   3.0e Uncanny Dodge trap scaling (+1 at 7th, +2 at 10th), no Hide in Plain Sight.
+# - `Blackguard (3.0e)`: Sunder feat prerequisite, Smite Good restricted to Fallen
+#   Paladins (1–2 former Paladin levels), 3.0e skills & spell list.
+# - `Dwarven Defender (3.0e)`: Defensive Awareness I/II/III (2nd/6th/10th), stationary
+#   Defensive Stance (no 8th-level Mobile Defense).
+# - `Loremaster (3.0e)`: Alchemy & Scry class skills, Table 2–3 Secrets.
+# - `Shadowdancer (3.0e)`: Pick Pocket & Read Lips class skills, non-stacking 60-ft.
+#   Darkvision, 3.0e Uncanny Dodge trap scaling (+1/+2/+3 at 7th/9th/10th).
+# ==============================================================================
+
+[[classes]]
+id = "Arcane Archer (3.0e)"
+name = "Arcane Archer (3.0e)"
+zh_name = "奥法射手 (3.0e)"
+description = "3.0e Printing: 10-level elven archer prestige class with Intuit Direction and Wilderness Lore class skills whose Enhance Arrow (+1 to +5) bonus stacks with a magical bow's enhancement bonus under 3.0e launcher+ammunition stacking rules."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Craft", "Hide", "Intuit Direction", "Listen", "Move Silently", "Ride", "Spot", "Use Rope", "Wilderness Lore"]
+page = 31
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Elf" }, { kind = "name", value = "Elf (3.0e)" }, { kind = "name", value = "Half-Elf" }, { kind = "name", value = "Half-Elf (3.0e)" }, { kind = "subtype", value = "Elf" }], min_count = 1 } },
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Precise Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Longbow)" }, { kind = "name", value = "Weapon Focus (Composite Longbow)" }, { kind = "name", value = "Weapon Focus (Shortbow)" }, { kind = "name", value = "Weapon Focus (Composite Shortbow)" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, light armor, medium armor, and shields." },
+  { level = 1, name = "Enhance Arrow +1", summary = "Every nonmagical arrow nocked and loosed becomes magical (+1 enhancement bonus on attack and damage rolls; under 3.0e rules, arrow enhancement bonuses stack with bow enhancement bonuses)." },
+  { level = 2, name = "Imbue Arrow", summary = "Place an area spell upon an arrow so the spell's area is centered where the arrow lands (using the bow's range; casting + firing takes a standard action)." },
+  { level = 3, name = "Enhance Arrow +2", summary = "Arrow enhancement bonus rises to +2." },
+  { level = 4, name = "Seeker Arrow 1/day", summary = "Launch an arrow once per day that travels around corners to a known target within range, negating cover and concealment." },
+  { level = 5, name = "Enhance Arrow +3", summary = "Arrow enhancement bonus rises to +3." },
+  { level = 6, name = "Phase Arrow 1/day", summary = "Launch an arrow once per day in a straight path passing through nonmagical barriers, negating cover, concealment, and armor/shield AC bonuses." },
+  { level = 7, name = "Enhance Arrow +4", summary = "Arrow enhancement bonus rises to +4." },
+  { level = 8, name = "Hail of Arrows 1/day", summary = "In place of regular attacks once per day, fire an arrow at highest attack bonus at each target within range (maximum 1 target per Arcane Archer level)." },
+  { level = 9, name = "Enhance Arrow +5", summary = "Arrow enhancement bonus reaches +5." },
+  { level = 10, name = "Arrow of Death 1/day", summary = "Craft one slaying arrow of death per day (takes 1 day, lasts up to 1 year, only 1 may exist at a time) forcing a DC 20 Fortitude save or instant death on hit." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+feature_values = [
+  { at_level = 1, name = "Enhance Arrow", values = { enhancement = "floor((CLASSLEVEL+1)/2)" }, classification = { kind = "supernatural", source = "DMG 3.0e p.31" } },
+  { at_level = 4, name = "Seeker Arrow", values = { uses = "1" }, daily_uses = "1", classification = { kind = "spell_like", source = "DMG 3.0e p.31" } },
+  { at_level = 6, name = "Phase Arrow", values = { uses = "1" }, daily_uses = "1", classification = { kind = "spell_like", source = "DMG 3.0e p.31" } },
+  { at_level = 8, name = "Hail of Arrows", values = { max_targets = "CLASSLEVEL" }, daily_uses = "1", classification = { kind = "spell_like", source = "DMG 3.0e p.31" } },
+  { at_level = 10, name = "Arrow of Death", values = { save_dc = "20" }, daily_uses = "1", classification = { kind = "spell_like", source = "DMG 3.0e p.32" } },
+]
+
+[[classes]]
+id = "Assassin (3.0e)"
+name = "Assassin (3.0e)"
+zh_name = "刺客 (3.0e)"
+description = "3.0e Printing: 10-level executioner prestige class preparing Intelligence-based arcane spells from a spellbook (like a Wizard, with normal armor ASF), 3.0e Uncanny Dodge trap scaling (+1 at 7th, +2 at 10th), and no 8th-level Hide in Plain Sight."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Balance", "Bluff", "Climb", "Craft", "Decipher Script", "Diplomacy", "Disable Device", "Disguise", "Escape Artist", "Forgery", "Gather Information", "Hide", "Innuendo", "Intimidate", "Jump", "Listen", "Move Silently", "Open Lock", "Pick Pocket", "Read Lips", "Search", "Sense Motive", "Spot", "Swim", "Tumble", "Use Magic Device", "Use Rope"]
+page = 32
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Disguise", is_type = false, min_ranks = 4 }, { name = "Hide", is_type = false, min_ranks = 8 }, { name = "Move Silently", is_type = false, min_ranks = 8 }], min_count = 3 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with crossbow (hand, light, heavy), dagger (any type), dart, rapier, sap, shortbow (normal and composite), short sword, and light armor; not proficient with shields." },
+  { level = 1, name = "Sneak Attack +1d6", summary = "Stacks with other Sneak Attack sources (+1d6 at 1st, 3rd, 5th, 7th, and 9th level)." },
+  { level = 1, name = "Death Attack", summary = "Study victim 3 rounds, then deliver a melee sneak attack forcing a Fortitude save (DC 10 + Assassin level + Int mod) or die / be paralyzed for 1d6 + Assassin level rounds." },
+  { level = 1, name = "Poison Use", summary = "Never risk accidentally poisoning yourself when applying poison to a blade." },
+  { level = 1, name = "Spells (Spellbook)", summary = "3.0e printing: Prepares Intelligence-based arcane spells (1st–4th level) from a spellbook just as a Wizard does (incurs normal arcane spell failure in armor; special entry requirement: kill someone for no other reason than to join the assassins)." },
+  { level = 2, name = "+1 Save against Poison & Uncanny Dodge (Dex Bonus to AC)", summary = "+1 saving throw bonus against poison (+1 every even level) and retain Dexterity bonus to AC while flat-footed or struck by an invisible attacker." },
+  { level = 3, name = "Sneak Attack +2d6", summary = "Assassin Sneak Attack increases to +2d6." },
+  { level = 4, name = "+2 Save against Poison", summary = "Saving throw bonus against poison increases to +2." },
+  { level = 5, name = "Sneak Attack +3d6 & Uncanny Dodge (Can't Be Flanked)", summary = "Sneak Attack rises to +3d6; cannot be flanked except by a Rogue at least 4 levels higher." },
+  { level = 6, name = "+3 Save against Poison", summary = "Saving throw bonus against poison increases to +3." },
+  { level = 7, name = "Sneak Attack +4d6 & Uncanny Dodge (+1 against Traps)", summary = "Sneak Attack rises to +4d6; +1 Reflex save and +1 dodge AC against traps." },
+  { level = 8, name = "+4 Save against Poison", summary = "Saving throw bonus against poison increases to +4 (no Hide in Plain Sight in 3.0e)." },
+  { level = 9, name = "Sneak Attack +5d6", summary = "Assassin Sneak Attack reaches +5d6." },
+  { level = 10, name = "+5 Save against Poison & Uncanny Dodge (+2 against Traps)", summary = "Poison save bonus reaches +5; trap defense rises to +2 Reflex and +2 dodge AC." },
+]
+[classes.casting]
+ability = "INT"
+mode = "prepared"
+power = "arcane"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 2, 0] },
+  { level = 4, slots = [0, 3, 1] },
+  { level = 5, slots = [0, 3, 2, 0] },
+  { level = 6, slots = [0, 3, 3, 1] },
+  { level = 7, slots = [0, 3, 3, 2, 0] },
+  { level = 8, slots = [0, 3, 3, 3, 1] },
+  { level = 9, slots = [0, 3, 3, 3, 2] },
+  { level = 10, slots = [0, 3, 3, 3, 3] },
+]
+[classes.magic]
+first_spell_level = 1
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = ["Hand Crossbow", "Light Crossbow", "Heavy Crossbow", "Dagger", "Punching Dagger", "Dart", "Rapier", "Sap", "Shortbow", "Composite Shortbow", "Short Sword"], armor = ["light"], shields = [] },
+]
+feature_values = [
+  { at_level = 1, name = "Sneak Attack", values = { dice_d6 = "floor((CLASSLEVEL+1)/2)" }, classification = { kind = "extraordinary", source = "DMG 3.0e p.33" } },
+  { at_level = 1, name = "Death Attack", values = { save_dc = "10+CLASSLEVEL+INT" }, classification = { kind = "extraordinary", source = "DMG 3.0e p.33" } },
+  { at_level = 2, name = "Save Bonus against Poison", values = { bonus = "floor(CLASSLEVEL/2)" }, classification = { kind = "extraordinary", source = "DMG 3.0e p.33" } },
+]
+
+[[classes]]
+id = "Blackguard (3.0e)"
+name = "Blackguard (3.0e)"
+zh_name = "黑卫士 (3.0e)"
+description = "3.0e Printing: 10-level evil antipaladin prestige class requiring the 3.0e Sunder feat, granting Detect Good, Poison Use, Dark Blessing, Command Undead, Aura of Despair, Sneak Attack (+1d6 to +3d6), Fiendish Servant, Fallen Paladin bonuses (where Smite Good resides exclusively in 3.0e), and 1st–4th-level divine spells."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Concentration", "Craft", "Diplomacy", "Handle Animal", "Heal", "Hide", "Intimidate", "Knowledge (Religion)", "Profession", "Ride"]
+page = 34
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { total_bab = { min = 6 } },
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 5 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 2 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cleave" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Sunder" }, { kind = "name", value = "Improved Sunder" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "FiendishServant30eLVL", expression = "if(ClassLevel_blackguard_20_283.0e_29>=5,CharacterLevel,0)" }, source = { source = "DMG 3.0e p.36", reason = "Blackguard (3.0e) Fiendish Servant progression" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, all types of armor (light, medium, heavy), and all shields." },
+  { level = 1, name = "Detect Good & Poison Use", summary = "Use Detect Good at will (Sp); never risk accidentally poisoning yourself when applying poison to a blade. Special entry: peaceful contact with a summoned evil outsider." },
+  { level = 1, name = "Spells", summary = "Prepares Wisdom-based divine spells (1st–4th level) from the 3.0e Blackguard spell list." },
+  { level = 1, name = "Fallen Paladins", summary = "Ex-Paladins gain cumulative benefits by former Paladin level: 1–2 Smite Good 1/day (+Cha attack, +Blackguard level damage; in 3.0e non-fallen Blackguards do not gain Smite Good); 3–4 Lay on Hands 1/day (heals Blackguard or Fiendish Servant for Cha bonus x Blackguard level); 5–6 Sneak Attack +1d6; 7–8 Fiendish Summoning 1/day (Summon Monster I evil); 9–10 Undead Companion (Medium skeleton or zombie); 11+ trade up to 10 Paladin levels 1-for-1 for Blackguard levels." },
+  { level = 2, name = "Dark Blessing", summary = "Apply Charisma bonus (if positive) as a bonus on all saving throws." },
+  { level = 3, name = "Command Undead & Aura of Despair", summary = "Rebuke or command undead as an evil Cleric of (Blackguard level - 2); enemies within 10 ft. suffer a -2 morale penalty on all saving throws." },
+  { level = 4, name = "Sneak Attack +1d6", summary = "Stacks with other Sneak Attack sources (+2d6 at 7th, +3d6 at 10th)." },
+  { level = 5, name = "Fiendish Servant", summary = "Call a fiendish bat, cat, dire rat, horse, pony, raven, or toad servant scaling by total character level (DMG 3.0e p.36)." },
+  { level = 7, name = "Sneak Attack +2d6", summary = "Blackguard Sneak Attack increases to +2d6." },
+  { level = 10, name = "Sneak Attack +3d6", summary = "Blackguard Sneak Attack reaches +3d6." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 1, 0] },
+  { level = 4, slots = [0, 1, 1] },
+  { level = 5, slots = [0, 1, 1, 0] },
+  { level = 6, slots = [0, 1, 1, 1] },
+  { level = 7, slots = [0, 2, 1, 1, 0] },
+  { level = 8, slots = [0, 2, 1, 1, 1] },
+  { level = 9, slots = [0, 2, 2, 1, 1] },
+  { level = 10, slots = [0, 2, 2, 2, 1] },
+]
+[classes.magic]
+prepared_entire_list = true
+first_spell_level = 1
+turning_from_level = 3
+turning_mode = "rebuke"
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy", "tower"] },
+]
+feature_values = [
+  { at_level = 3, name = "Aura of Despair", values = { radius_feet = "10", morale_save_penalty = "-2" }, classification = { kind = "supernatural", source = "DMG 3.0e p.35" } },
+  { at_level = 4, name = "Sneak Attack", values = { dice_d6 = "floor((CLASSLEVEL-1)/3)" }, classification = { kind = "extraordinary", source = "DMG 3.0e p.35" } },
+]
+
+[[classes]]
+id = "Dwarven Defender (3.0e)"
+name = "Dwarven Defender (3.0e)"
+zh_name = "矮人防御者 (3.0e)"
+description = "3.0e Printing: 10-level d12 lawful dwarven bastion with stationary Defensive Stance (no 8th-level Mobile Defense 5-ft. step), AC Bonus (+1 to +4), Damage Reduction 3/— and 6/—, and three-stage Defensive Awareness (2nd/6th/10th)."
+kind = "prestige"
+hit_die = 12
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Craft", "Listen", "Sense Motive", "Spot"]
+page = 37
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Dwarf" }, { kind = "name", value = "Dwarf (3.0e)" }, { kind = "subtype", value = "Dwarf" }], min_count = 1 } },
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { total_bab = { min = 7 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }, { kind = "name", value = "Dodge (3.0e)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Toughness" }, { kind = "name", value = "Toughness (3.0e)" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, all types of armor (light, medium, heavy), and all shields." },
+  { level = 1, name = "AC Bonus +1 & Defensive Stance 1/day", summary = "+1 dodge bonus to AC (+2 at 4th, +3 at 7th, +4 at 10th); Defensive Stance grants +2 Str, +4 Con, +2 resistance on all saves, and +4 dodge AC for 3 + newly improved Con mod rounds while remaining completely stationary (even a 5-ft. step ends the stance in 3.0e; winded -2 Str afterward)." },
+  { level = 2, name = "Defensive Awareness (Dex Bonus to AC)", summary = "Retains Dexterity bonus to AC even if caught flat-footed or struck by an invisible attacker." },
+  { level = 3, name = "Defensive Stance 2/day", summary = "Defensive Stance usable twice per day." },
+  { level = 4, name = "AC Bonus +2", summary = "Class dodge bonus to AC increases to +2." },
+  { level = 5, name = "Defensive Stance 3/day", summary = "Defensive Stance usable three times per day." },
+  { level = 6, name = "Damage Reduction 3/— & Defensive Awareness (Can't Be Flanked)", summary = "Subtract 3 from weapon/natural attack damage; can no longer be flanked (except by a Rogue at least 4 levels higher)." },
+  { level = 7, name = "AC Bonus +3 & Defensive Stance 4/day", summary = "Class dodge AC bonus rises to +3; Defensive Stance usable 4/day." },
+  { level = 9, name = "Defensive Stance 5/day", summary = "Defensive Stance usable five times per day." },
+  { level = 10, name = "AC Bonus +4, Damage Reduction 6/— & Defensive Awareness (+1 vs. Traps)", summary = "Class dodge AC bonus reaches +4, Damage Reduction rises to 6/—, and gain +1 Reflex save and avoid flat-footedness against traps." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy", "tower"] },
+]
+feature_values = [
+  { at_level = 1, name = "AC Bonus", values = { dodge_ac = "floor((CLASSLEVEL+2)/3)" }, classification = { kind = "extraordinary", source = "DMG 3.0e p.37" } },
+  { at_level = 1, name = "Defensive Stance", values = { str = "2", con = "4", save_resistance = "2", dodge_ac = "4" }, daily_uses = "floor((CLASSLEVEL+1)/2)", classification = { kind = "extraordinary", source = "DMG 3.0e p.37" } },
+  { at_level = 6, name = "Damage Reduction", values = { dr = "if(CLASSLEVEL>=10,6,3)" }, classification = { kind = "extraordinary", source = "DMG 3.0e p.38" } },
+]
+
+[[classes]]
+id = "Loremaster (3.0e)"
+name = "Loremaster (3.0e)"
+zh_name = "博学士 (3.0e)"
+description = "3.0e Printing: 10-level divination and lore scholar advancing full spellcasting alongside Alchemy and Scry class skills, Lore, 5 Secrets from Table 2–3, Bonus Languages, Greater Lore, and True Lore."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Alchemy", "Appraise", "Concentration", "Decipher Script", "Gather Information", "Handle Animal", "Heal", "Knowledge", "Perform", "Profession", "Scry", "Speak Language", "Spellcraft", "Use Magic Device"]
+page = 39
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 10 },
+    { name = "Knowledge (Architecture and Engineering)", is_type = false, min_ranks = 10 },
+    { name = "Knowledge (Dungeoneering)", is_type = false, min_ranks = 10 },
+    { name = "Knowledge (Geography)", is_type = false, min_ranks = 10 },
+    { name = "Knowledge (History)", is_type = false, min_ranks = 10 },
+    { name = "Knowledge (Local)", is_type = false, min_ranks = 10 },
+    { name = "Knowledge (Nature)", is_type = false, min_ranks = 10 },
+    { name = "Knowledge (Nobility and Royalty)", is_type = false, min_ranks = 10 },
+    { name = "Knowledge (Religion)", is_type = false, min_ranks = 10 },
+    { name = "Knowledge (The Planes)", is_type = false, min_ranks = 10 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Skill Focus (3.0e)" },
+    { kind = "name", value = "Skill Focus (Knowledge (Arcana))" },
+    { kind = "name", value = "Skill Focus (Knowledge (Architecture and Engineering))" },
+    { kind = "name", value = "Skill Focus (Knowledge (Dungeoneering))" },
+    { kind = "name", value = "Skill Focus (Knowledge (Geography))" },
+    { kind = "name", value = "Skill Focus (Knowledge (History))" },
+    { kind = "name", value = "Skill Focus (Knowledge (Local))" },
+    { kind = "name", value = "Skill Focus (Knowledge (Nature))" },
+    { kind = "name", value = "Skill Focus (Knowledge (Nobility and Royalty))" },
+    { kind = "name", value = "Skill Focus (Knowledge (Religion))" },
+    { kind = "name", value = "Skill Focus (Knowledge (The Planes))" },
+  ], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }, { kind = "type", value = "ItemCreation" }], excluded = [], min_count = 3 } },
+  { all = [
+    { spell_school = { specs = [{ school = "Divination", min_level = 0 }], count = 7 } },
+    { spell_school = { specs = [{ school = "Divination", min_level = 3 }], count = 1 } },
+  ] },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Loremasters gain no proficiency with any weapon or armor." },
+  { level = 1, name = "Spells per Day/Spells Known", summary = "Every Loremaster level (1–10) advances spells per day, spells known (if applicable), and caster level in an existing spellcasting class." },
+  { level = 1, name = "Secret (1st)", summary = "Select one Secret from DMG 3.0e Table 2–3 (max order = Loremaster level + Int mod): 1 Instant Mastery (+4 ranks in a 0-rank skill), 2 Secret Health (+3 HP), 3 Secrets of Inner Strength (+2 Will), 4 The Lore of True Stamina (+2 Fort), 5 Secret Knowledge of Avoidance (+2 Ref), 6 Weapon Trick (+1 attack), 7 Dodge Trick (+1 dodge AC), 8 Applicable Knowledge (any 1 feat), 9 Newfound Arcana (+1 1st-lvl spell), 10 More Newfound Arcana (+1 2nd-lvl spell)." },
+  { level = 2, name = "Lore", summary = "Bardic Knowledge-equivalent check (1d20 + Loremaster level + Int modifier)." },
+  { level = 3, name = "Secret (2nd)", summary = "Select a second Secret from Table 2–3." },
+  { level = 4, name = "Bonus Language (1st)", summary = "Learn any new language." },
+  { level = 5, name = "Secret (3rd)", summary = "Select a third Secret from Table 2–3." },
+  { level = 6, name = "Greater Lore", summary = "Understand magic items upon inspection as the Identify spell." },
+  { level = 7, name = "Secret (4th)", summary = "Select a fourth Secret from Table 2–3." },
+  { level = 8, name = "Bonus Language (2nd)", summary = "Learn a second bonus language." },
+  { level = 9, name = "Secret (5th)", summary = "Select a fifth Secret from Table 2–3." },
+  { level = 10, name = "True Lore", summary = "Once per day examine an item or legend as Legend Lore or Analyze Dweomer." },
+]
+
+[[classes]]
+id = "Shadowdancer (3.0e)"
+name = "Shadowdancer (3.0e)"
+zh_name = "影舞者 (3.0e)"
+description = "3.0e Printing: 10-level shadow-stepping rogue prestige class with Pick Pocket and Read Lips class skills, Hide in Plain Sight, non-stacking 60-ft. Darkvision, Shadow Illusion, Summon Shadow, Shadow Jump, Defensive Roll, Slippery Mind, and 3.0e Uncanny Dodge trap scaling."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = ["Balance", "Bluff", "Decipher Script", "Diplomacy", "Disguise", "Escape Artist", "Hide", "Jump", "Listen", "Move Silently", "Perform", "Pick Pocket", "Profession", "Read Lips", "Search", "Spot", "Tumble", "Use Rope"]
+page = 40
+requirements = [
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 10 }, { name = "Move Silently", is_type = false, min_ranks = 8 }, { name = "Perform", is_type = true, min_ranks = 5 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Reflexes" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }, { kind = "name", value = "Dodge (3.0e)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mobility" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "ShadowCompanion30eLVL", expression = "if(ClassLevel_shadowdancer_20_283.0e_29>=3,ClassLevel_shadowdancer_20_283.0e_29,0)" }, source = { source = "DMG 3.0e p.41", reason = "Shadowdancer (3.0e) Summon Shadow progression" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with club, crossbow (hand, light, heavy), dagger (any type), dart, mace, morningstar, quarterstaff, rapier, sap, shortbow (normal and composite), short sword, and light armor; not proficient with shields." },
+  { level = 1, name = "Hide in Plain Sight (Su)", summary = "Use the Hide skill even while being observed whenever within 10 ft. of any shadow other than your own." },
+  { level = 2, name = "Evasion, Darkvision & Uncanny Dodge (Dex Bonus to AC)", summary = "Take no damage on successful Reflex save for half in light/no armor; gain 60-ft. darkvision (does not extend existing racial darkvision in 3.0e); retain Dexterity bonus to AC when flat-footed." },
+  { level = 3, name = "Shadow Illusion & Summon Shadow", summary = "Create visual illusions 1/day as Silent Image; summon an undead shadow companion matching your alignment (+2 HD at 6th and +2 HD at 9th; cannot create spawn or be turned/commanded)." },
+  { level = 4, name = "Shadow Jump 20 ft.", summary = "Step through shadows as Dimension Door in 10-ft. increments up to 20 ft./day (40 ft. at 6th, 80 ft. at 8th, 160 ft. at 10th)." },
+  { level = 5, name = "Defensive Roll 1/day & Uncanny Dodge (Can't Be Flanked)", summary = "Once per day attempt Reflex save (DC = damage dealt) to take half damage from a lethal blow; cannot be flanked except by a Rogue 4+ levels higher." },
+  { level = 6, name = "Shadow Jump 40 ft. & Summon Shadow +2 HD", summary = "Shadow Jump increases to 40 ft./day; shadow companion gains +2 HD." },
+  { level = 7, name = "Slippery Mind & Uncanny Dodge (+1 vs. Traps)", summary = "Attempt a second save 1 round later against failed Enchantment effects; +1 Reflex save and +1 dodge AC against traps." },
+  { level = 8, name = "Shadow Jump 80 ft.", summary = "Shadow Jump increases to 80 ft./day." },
+  { level = 9, name = "Summon Shadow +4 HD & Uncanny Dodge (+2 vs. Traps)", summary = "Shadow companion reaches +4 bonus HD; trap defense rises to +2." },
+  { level = 10, name = "Shadow Jump 160 ft., Improved Evasion & Uncanny Dodge (+3 vs. Traps)", summary = "Shadow Jump reaches 160 ft./day; take half damage even on failed Reflex saves; trap defense reaches +3." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = ["Club", "Hand Crossbow", "Light Crossbow", "Heavy Crossbow", "Dagger", "Punching Dagger", "Dart", "Light Mace", "Heavy Mace", "Morningstar", "Quarterstaff", "Rapier", "Sap", "Shortbow", "Composite Shortbow", "Short Sword"], armor = ["light"], shields = [] },
+]
+feature_values = [
+  { at_level = 3, name = "Shadow Illusion", values = { caster_level = "CLASSLEVEL" }, daily_uses = "1", classification = { kind = "spell_like", source = "DMG 3.0e p.41" } },
+  { at_level = 4, name = "Shadow Jump", values = { daily_feet = "if(CLASSLEVEL>=10,160,if(CLASSLEVEL>=8,80,if(CLASSLEVEL>=6,40,20)))" }, classification = { kind = "supernatural", source = "DMG 3.0e p.41" } },
+  { at_level = 5, name = "Defensive Roll", values = { uses = "1" }, daily_uses = "1", classification = { kind = "extraordinary", source = "DMG 3.0e p.41" } },
+]

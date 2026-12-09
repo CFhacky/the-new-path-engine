@@ -1,0 +1,366 @@
+format = "gladius.module"
+
+[[classes]]
+id = "Bard"
+name = "Bard"
+zh_name = "吟游诗人"
+description = "Spontaneous arcane performer with Bardic Knowledge, Bardic Music inspirations, armored light-armor casting, and 6-level arcane spells."
+kind = "base"
+hit_die = 6
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 6
+class_skills = ["Appraise", "Balance", "Bluff", "Climb", "Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Decipher Script", "Diplomacy", "Disguise", "Escape Artist", "Gather Information", "Hide", "Jump", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Knowledge (The Planes)", "Listen", "Move Silently", "Perform (Oratory)", "Perform (String Instruments)", "Profession", "Sense Motive", "Sleight of Hand", "Speak Language", "Spellcraft", "Swim", "Tumble", "Use Magic Device", "TYPE.Craft", "TYPE.Knowledge", "TYPE.Perform", "TYPE.Profession"]
+page = 26
+requirements = [
+  { alignment = { allowed = ["NG", "CG", "TN", "CN", "NE", "CE"] } },
+]
+features = [
+  { level = 1, name = "Bardic music, bardic knowledge, countersong, fascinate, inspire courage +1", summary = "Bardic music has a shared daily allowance equal to bard level; starting is a standard action and maintaining concentration costs a standard action each round. While using music the bard cannot cast spells or activate command-word, spell-trigger or spell-completion items. Deafness gives a 20% failure chance and still spends the use. Bardic knowledge uses d20 + bard level + Intelligence modifier (+2 with 5 Knowledge (history) ranks), cannot take 10/20, and uses DC 10/20/25/30 for increasing obscurity; it may hint at an item but does not identify its powers. With 3 Perform ranks, countersong protects listeners within 30 feet (including self) for up to 10 rounds: use the round's Perform check instead of a lower save against sonic/language-dependent attacks; ongoing effects allow a new save each round using that check, and no-save effects are unaffected. Fascinate (Sp) requires mutual sight, hearing and attention within 90 feet, no combat/danger, and concentration for up to 1 round/bard level; target count is 1 + floor((level-1)/3). Will against the Perform check negates and prevents another attempt for 24 hours; fascination imposes -4 on reactive skill checks, possible threats allow another check/save and obvious threats end it. Inspire courage (Su; 3 ranks) grants hearing allies including self +1 morale on attack/weapon damage and saves against charm/fear, lasting through the performance and 5 rounds afterward; it is mind-affecting. Bard spells use Charisma (minimum 10 + spell level; DC 10 + spell level + modifier), always have a verbal component, and ignore arcane failure from light armor only for bard spells. Known spells are fixed by level, not Charisma; at level 5 and every three levels afterward one known spell may be exchanged for another of the same level, at least two below the highest castable level. A lawful bard retains abilities but cannot advance.", qualification = "partial", execution = "partial", note = "Source: https://www.d20srd.org/srd/classes/bard.htm — Bardic Knowledge; Bardic Music; Countersong; Fascinate; Inspire Courage; Spells; Weapon and Armor Proficiency; Ex-Bards. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Imported level grants are retained; Perform ranks, hearing, shared music uses, target selection, concentration and lingering effects need separate encounter validation. Spell replacement and alignment transitions are not certified. Native bard.rs now implements BardicKnowledgeRequest/Result with an explicit rolled d20, Bard level plus current Intelligence modifier, and +2 for at least 5 Knowledge (History) ranks. Natural 1/20 are not automatic failure/success; no take-10/take-20 mode exists. Web class ability forms expose this check. core_bardic_knowledge_uses_ranks_and_has_no_automatic_success verifies rank threshold, outcome boundaries, invalid dice, no Bard level, and unchanged character state. Boundary: GM supplies difficulty and lore, never automatic item-power identification; prestige-class lore stacking and extra bonus sources are not covered. Music, countersong, fascination and inspire courage in this composite row remain pending.", anchor = "bardic_music" },
+  { level = 3, name = "Inspire competence", summary = "Bardic music has a shared daily allowance equal to bard level; starting is a standard action and maintaining concentration costs a standard action each round. While using music the bard cannot cast spells or activate command-word, spell-trigger or spell-completion items. Deafness gives a 20% failure chance and still spends the use. Inspire competence (Su) requires 6 Perform ranks and one ally within 30 feet who can see/hear the bard (the bard must also see the ally); it gives +2 competence on one appropriate skill for as long as concentration continues, at most 2 minutes. It cannot affect the bard and is mind-affecting.", qualification = "partial", execution = "not_assessed", note = "Source: https://www.d20srd.org/srd/classes/bard.htm — Bardic Music; Inspire Competence. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Imported level grants are retained; Perform ranks, hearing, shared music uses, target selection, concentration and lingering effects need separate encounter validation." },
+  { level = 6, name = "Suggestion", summary = "Suggestion (Sp) requires 9 Perform ranks and a creature already fascinated by the bard. It uses the suggestion spell rules, costs no additional music use and does not break concentration on fascinate or grant a new fascinate save. Will DC 10 + floor(bard level/2) + Charisma modifier negates; this is a language-dependent, mind-affecting enchantment (compulsion).", qualification = "partial", execution = "not_assessed", note = "Source: https://www.d20srd.org/srd/classes/bard.htm — Bardic Music; Suggestion. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Imported level grants are retained; Perform ranks, hearing, shared music uses, target selection, concentration and lingering effects need separate encounter validation. Suggested actions and spell duration require the suggestion spell rules." },
+  { level = 8, name = "Inspire courage +2", summary = "Inspire courage (Su) increases to +2 morale on attack rolls, weapon damage and saves against charm/fear for hearing allies, including the bard. It still requires 3 Perform ranks, consumes the shared bardic-music allowance, is mind-affecting, and lasts during the performance plus 5 rounds; this replaces the lower bonus.", qualification = "partial", execution = "not_assessed", note = "Source: https://www.d20srd.org/srd/classes/bard.htm — Bardic Music; Inspire Courage. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Imported level grants are retained; Perform ranks, hearing, shared music uses, target selection, concentration and lingering effects need separate encounter validation." },
+  { level = 9, name = "Inspire greatness", summary = "Inspire greatness (Su; 12 Perform ranks) affects the bard or one willing ally within 30 feet, plus one creature per three bard levels beyond 9. Hearing the song grants 2 bonus d10 Hit Dice with Constitution applied to each (temporary HP), +2 competence on attacks and +1 competence on Fortitude saves, lasting during the song and 5 rounds afterward. Bonus HD count for HD-dependent effects; this is mind-affecting and uses the shared music pool.", qualification = "partial", execution = "not_assessed", note = "Source: https://www.d20srd.org/srd/classes/bard.htm — Bardic Music; Inspire Greatness. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Imported level grants are retained; Perform ranks, hearing, shared music uses, target selection, concentration and lingering effects need separate encounter validation. Bonus HD and temporary HP must be distinguished from ordinary healing." },
+  { level = 12, name = "Song of freedom", summary = "Song of freedom (Sp; 15 Perform ranks) produces break enchantment at caster level equal to bard level after 1 minute of uninterrupted concentration and music. It affects one other creature within 30 feet, cannot target the bard, and uses bardic music.", qualification = "partial", execution = "not_assessed", note = "Source: https://www.d20srd.org/srd/classes/bard.htm — Bardic Music; Song of Freedom. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Imported level grants are retained; Perform ranks, hearing, shared music uses, target selection, concentration and lingering effects need separate encounter validation. Break-enchantment checks and removable effects are not certified." },
+  { level = 14, name = "Inspire courage +3", summary = "Inspire courage (Su) increases to +3 morale on attack rolls, weapon damage and saves against charm/fear for hearing allies, including the bard. It still requires 3 Perform ranks, consumes the shared bardic-music allowance, is mind-affecting, and lasts during the performance plus 5 rounds; this replaces the lower bonus.", qualification = "partial", execution = "not_assessed", note = "Source: https://www.d20srd.org/srd/classes/bard.htm — Bardic Music; Inspire Courage. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Imported level grants are retained; Perform ranks, hearing, shared music uses, target selection, concentration and lingering effects need separate encounter validation." },
+  { level = 15, name = "Inspire heroics", summary = "Inspire heroics (Su; 18 Perform ranks) affects the bard or one willing ally within 30 feet, plus one per three bard levels beyond 15. After hearing a full round of song, each gains +4 morale on saves and +4 dodge AC, continuing during the performance and 5 rounds afterward. This mind-affecting effect uses the shared music pool.", qualification = "partial", execution = "not_assessed", note = "Source: https://www.d20srd.org/srd/classes/bard.htm — Bardic Music; Inspire Heroics. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Imported level grants are retained; Perform ranks, hearing, shared music uses, target selection, concentration and lingering effects need separate encounter validation." },
+  { level = 18, name = "Mass suggestion", summary = "Mass suggestion (Sp; 21 Perform ranks) applies suggestion simultaneously to any number of creatures already fascinated by the bard. Each has Will DC 10 + floor(bard level/2) + Charisma modifier; the language-dependent, mind-affecting compulsion costs no extra music use and follows suggestion, including its spell limits.", qualification = "partial", execution = "not_assessed", note = "Source: https://www.d20srd.org/srd/classes/bard.htm — Bardic Music; Suggestion; Mass Suggestion. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Imported level grants are retained; Perform ranks, hearing, shared music uses, target selection, concentration and lingering effects need separate encounter validation." },
+  { level = 20, name = "Inspire courage +4", summary = "Inspire courage (Su) increases to +4 morale on attack rolls, weapon damage and saves against charm/fear for hearing allies, including the bard. It still requires 3 Perform ranks, consumes the shared bardic-music allowance, is mind-affecting, and lasts during the performance plus 5 rounds; this replaces the lower bonus.", qualification = "partial", execution = "not_assessed", note = "Source: https://www.d20srd.org/srd/classes/bard.htm — Bardic Music; Inspire Courage. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Imported level grants are retained; Perform ranks, hearing, shared music uses, target selection, concentration and lingering effects need separate encounter validation." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "spontaneous"
+power = "arcane"
+slots = [
+  { level = 1, slots = [2] },
+  { level = 2, slots = [3, 0] },
+  { level = 3, slots = [3, 1] },
+  { level = 4, slots = [3, 2, 0] },
+  { level = 5, slots = [3, 3, 1] },
+  { level = 6, slots = [3, 3, 2] },
+  { level = 7, slots = [3, 3, 2, 0] },
+  { level = 8, slots = [3, 3, 3, 1] },
+  { level = 9, slots = [3, 3, 3, 2] },
+  { level = 10, slots = [3, 3, 3, 2, 0] },
+  { level = 11, slots = [3, 3, 3, 3, 1] },
+  { level = 12, slots = [3, 3, 3, 3, 2] },
+  { level = 13, slots = [3, 3, 3, 3, 2, 0] },
+  { level = 14, slots = [4, 3, 3, 3, 3, 1] },
+  { level = 15, slots = [4, 4, 3, 3, 3, 2] },
+  { level = 16, slots = [4, 4, 4, 3, 3, 2, 0] },
+  { level = 17, slots = [4, 4, 4, 4, 3, 3, 1] },
+  { level = 18, slots = [4, 4, 4, 4, 4, 3, 2] },
+  { level = 19, slots = [4, 4, 4, 4, 4, 4, 3] },
+  { level = 20, slots = [4, 4, 4, 4, 4, 4, 4] },
+]
+known = [
+  { level = 1, slots = [4] },
+  { level = 2, slots = [5, 2] },
+  { level = 3, slots = [6, 3] },
+  { level = 4, slots = [6, 3, 2] },
+  { level = 5, slots = [6, 4, 3] },
+  { level = 6, slots = [6, 4, 3] },
+  { level = 7, slots = [6, 4, 4, 2] },
+  { level = 8, slots = [6, 4, 4, 3] },
+  { level = 9, slots = [6, 4, 4, 3] },
+  { level = 10, slots = [6, 4, 4, 4, 2] },
+  { level = 11, slots = [6, 4, 4, 4, 3] },
+  { level = 12, slots = [6, 4, 4, 4, 3] },
+  { level = 13, slots = [6, 4, 4, 4, 4, 2] },
+  { level = 14, slots = [6, 4, 4, 4, 4, 3] },
+  { level = 15, slots = [6, 4, 4, 4, 4, 3] },
+  { level = 16, slots = [6, 5, 4, 4, 4, 4, 2] },
+  { level = 17, slots = [6, 5, 5, 4, 4, 4, 3] },
+  { level = 18, slots = [6, 5, 5, 5, 4, 4, 3] },
+  { level = 19, slots = [6, 5, 5, 5, 5, 4, 4] },
+  { level = 20, slots = [6, 5, 5, 5, 5, 5, 4] },
+]
+[classes.magic]
+armored_casting = { light_from_level = 1, medium_from_level = 99, light_shield = false }
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = ["Longsword", "Rapier", "Sap", "Short Sword", "Shortbow", "Whip"], armor = ["light"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Cleric"
+name = "Cleric"
+zh_name = "牧师"
+description = "Prepared 9-level divine spellcaster granted two Deity/Ideal Domains, Spontaneous Cure/Inflict conversion, and Turn or Rebuke Undead."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Heal", "Knowledge (Arcana)", "Knowledge (History)", "Knowledge (Religion)", "Knowledge (The Planes)", "Profession", "Spellcraft", "TYPE.Craft", "TYPE.Profession"]
+page = 30
+features = [
+  { level = 1, anchor = "domains", name = "Aura, Two Domains & Spontaneous Casting", summary = "Choose two deity/ideal domains (+1 domain spell slot at each spell level 1-9 and two granted powers); spontaneously convert non-domain slots into Cure or Inflict spells." },
+  { level = 1, anchor = "turn_or_rebuke", name = "Turn or Rebuke Undead", summary = "Channel positive or negative energy 3 + Charisma modifier times per day (also fuels Divine Metamagic and Devotion feats)." },
+  { level = 1, name = "Turn or rebuke undead", summary = "Turn or rebuke undead (Su) requires presenting a holy/unholy symbol and has 3 + Charisma modifier daily uses; 5 ranks in Knowledge (religion) give +2 on the turning check. Good clerics and neutral clerics of good deities turn/destroy; evil clerics and neutral clerics of evil deities rebuke/command. Other neutral clerics permanently choose the mode, linked to spontaneous cure/inflict casting. Turning is a standard action without provoking, requires a presented symbol and line of effect, and affects nearest eligible undead within 60 feet, excluding total cover. A d20 + Charisma turning check sets maximum individual HD using the turning table (effective cleric level -4 through +4); 2d6 + effective cleric level + Charisma modifier sets the total HD affected. Turned undead flee or cower for 10 rounds; approaching within 10 feet breaks turning. An effective cleric level at least twice the target HD destroys instead. Rebuking causes 10 rounds of cowering; commanding substitutes for destruction, with controlled HD capped at cleric level and mental orders requiring a standard action. Negative channeling can also dispel turning or bolster undead under the turning rules. Clerics prepare Wisdom-based divine spells (Wisdom at least 10 + spell level; save DC 10 + spell level + Wisdom modifier) during 1 hour of prayer at a chosen daily time. Select two deity domains, or two reflecting beliefs without a deity; alignment domains must match the cleric. Both granted powers apply and each accessible spell level from 1st has one additional domain-only slot; off-list domain spells can only occupy that slot. Spontaneous cure/inflict conversion consumes a non-domain prepared spell of the same or higher level. Spells opposed to the cleric's or deity's alignment are forbidden; a deity's alignment must be within one step, and a neutral cleric requires a neutral deity. An aligned deity (or an alignment domain without a deity) determines the strong aura. Grossly violating the deity's code removes spells and features except armor/shield/simple-weapon proficiency until atonement.", qualification = "partial", execution = "partial", note = "Source: https://www.d20srd.org/srd/classes/cleric.htm — Turn or Rebuke Undead; Spontaneous Casting; Spells; Deity, Domains, and Domain Spells; Chaotic, Evil, Good, and Lawful Spells; Alignment; Aura; Ex-Clerics. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Existing spell preparation and class grants remain; this summary does not certify the complete turning encounter, every domain power, opposed-alignment enforcement or atonement transition. Additional source: https://www.d20srd.org/srd/combat/specialAttacks.htm — Turn Or Rebuke Undead; Turning Checks; Evil Clerics and Undead. Verified turning snapshot and repaired execution: necromancy.rs now supports positive turn/destroy alongside rebuke/command using nearest eligible undead, range/line-of-effect, effective HD and daily resource limits. Knowledge (religion) ranks >=5 add +2 to the turning check, not the HD budget. The web form exposes the action for Turn mode. core_positive_turning_and_religion_synergy tests the synergy threshold, turning versus destruction, Paladin level-minus-three and mode rejection. Scene updates now cancel turning when self approaches to within 10 feet; unchanged position and undead movement do not cancel it (core_turning_ends_only_when_caster_approaches). Only movement endpoints through save_scene_actor are checked; paths and external turning casters are not modeled. Remaining: symbol possession/action economy, forced fleeing/cowering behavior and persistent neutral-mode choice are not fully enforced; other spell/domain rules in this row remain separately scoped.", anchor = "proficiencies" },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [3, 1] },
+  { level = 2, slots = [4, 2] },
+  { level = 3, slots = [4, 2, 1] },
+  { level = 4, slots = [5, 3, 2] },
+  { level = 5, slots = [5, 3, 2, 1] },
+  { level = 6, slots = [5, 3, 3, 2] },
+  { level = 7, slots = [6, 4, 3, 2, 1] },
+  { level = 8, slots = [6, 4, 3, 3, 2] },
+  { level = 9, slots = [6, 4, 4, 3, 2, 1] },
+  { level = 10, slots = [6, 4, 4, 3, 3, 2] },
+  { level = 11, slots = [6, 5, 4, 4, 3, 2, 1] },
+  { level = 12, slots = [6, 5, 4, 4, 3, 3, 2] },
+  { level = 13, slots = [6, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 14, slots = [6, 5, 5, 4, 4, 3, 3, 2] },
+  { level = 15, slots = [6, 5, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 16, slots = [6, 5, 5, 5, 4, 4, 3, 3, 2] },
+  { level = 17, slots = [6, 5, 5, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 18, slots = [6, 5, 5, 5, 5, 4, 4, 3, 3, 2] },
+  { level = 19, slots = [6, 5, 5, 5, 5, 5, 4, 4, 3, 3] },
+  { level = 20, slots = [6, 5, 5, 5, 5, 5, 4, 4, 4, 4] },
+]
+[classes.magic]
+prepared_entire_list = true
+turning_from_level = 1
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Druid"
+name = "Druid"
+zh_name = "德鲁伊"
+description = "Prepared 9-level primal divine caster with Animal Companion, Spontaneous Summon Nature's Ally, and scaling Wild Shape."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Handle Animal", "Heal", "Knowledge (Nature)", "Listen", "Profession", "Ride", "Spellcraft", "Spot", "Survival", "Swim", "TYPE.Craft", "TYPE.Profession"]
+page = 33
+requirements = [
+  { alignment = { allowed = ["NG", "LN", "TN", "CN", "NE"] } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "AnimalCompanionLVL", expression = "0" }, source = { source = "PHB p.35", reason = "Druid Animal Companion base level" } },
+  { phase = "class", action = { action = "modify_variable", names = ["AnimalCompanionLVL"], expression = "ClassLevel_druid", source = { source = "PHB p.35", reason = "Druid Animal Companion" } }, source = { source = "PHB p.35", reason = "Druid Animal Companion" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Druid", min_level = 1 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "ability", key = "druid_~_nature_sense" }, ignore_prerequisites = true }, source = { source = "PHB p.35", reason = "Druid Nature Sense" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Druid", min_level = 2 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "ability", key = "druid_~_woodland_stride" }, ignore_prerequisites = true }, source = { source = "PHB p.35", reason = "Druid Woodland Stride" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Druid", min_level = 3 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "ability", key = "druid_~_trackless_step" }, ignore_prerequisites = true }, source = { source = "PHB p.35", reason = "Druid Trackless Step" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Druid", min_level = 4 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "ability", key = "druid_~_resist_nature's_lure" }, ignore_prerequisites = true }, source = { source = "PHB p.35", reason = "Druid Resist Nature's Lure" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Druid", min_level = 9 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "ability", key = "druid_~_venom_immunity" }, ignore_prerequisites = true }, source = { source = "PHB p.36", reason = "Druid Venom Immunity" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Druid", min_level = 15 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "ability", key = "druid_~_timeless_body" }, ignore_prerequisites = true }, source = { source = "PHB p.36", reason = "Druid Timeless Body" } },
+  { phase = "class", action = { action = "define_variable", name = "WildShapeTimes", expression = "if(ClassLevel_druid>=18,6,if(ClassLevel_druid>=14,5,if(ClassLevel_druid>=10,4,if(ClassLevel_druid>=7,3,if(ClassLevel_druid>=6,2,if(ClassLevel_druid>=5,1,0))))))" }, source = { source = "PHB p.37", reason = "Druid Wild Shape daily uses" } },
+  { phase = "class", action = { action = "define_variable", name = "WildShapeElementalTimes", expression = "if(ClassLevel_druid>=20,3,if(ClassLevel_druid>=18,2,if(ClassLevel_druid>=16,1,0)))" }, source = { source = "PHB p.37", reason = "Druid Wild Shape elemental daily uses" } },
+]
+features = [
+  { level = 1, name = "Animal companion, nature sense, wild empathy", summary = "Animal companion starts with one animal from the listed basic choices; replacement requires 24 hours of uninterrupted prayer, and advanced choices from level 4 subtract the listed adjustment from effective druid level, which must remain at least 1. Nature sense (Ex) gives +2 Knowledge (nature) and Survival. Wild empathy (Ex) is d20 + druid level + Charisma modifier, normally within 30 feet for 1 minute; magical beasts with Intelligence 1 or 2 impose -4. Druidic is a free secret language that cannot be taught to nondruids. Divine spells are Wisdom-based, prepared from the druid list, with minimum Wisdom 10 + spell level and save DC 10 + spell level + Wisdom modifier; a prepared spell may become summon nature's ally of the same or lower level, and opposed-alignment spells are forbidden. Metal armor or prohibited shields suppress spellcasting and supernatural/spell-like abilities while worn and for 24 hours afterward. Ceasing to revere nature, adopting a prohibited alignment or teaching Druidic removes spells, companion and other abilities except proficiencies until atonement.", qualification = "partial", execution = "partial", note = "Source: https://www.d20srd.org/srd/classes/druid.htm — Animal Companion; Nature Sense; Wild Empathy; Bonus Languages; Spells; Spontaneous Casting; Chaotic, Evil, Good, and Lawful Spells; Weapon and Armor Proficiency; Ex-Druids. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Companion/follower and spell systems retain imported data; replacement rituals, all companion choices, behavior checks, equipment prohibitions and ex-druid transitions are not certified by this record. Native social.rs implements ordinary completed Wild Empathy interactions: selected class level plus Charisma, Handle Animal 5-rank synergy, animal eligibility, Intelligence 1-2 magical beasts at -4, conscious participants, mutual observation and 30-foot range. The SRD Diplomacy table changes the saved native Attitude without changing allegiance or granting control. Sources: https://www.d20srd.org/srd/skills/diplomacy.htm#influencingNpcAttitudes and https://www.d20srd.org/srd/skills/handleAnimal.htm#synergy. Tests cover attitude thresholds, separate Druid/Ranger levels, synergy, target restrictions and atomic rejection. Boundary: no automatic class-level stacking, rushed/special-duration ruling, retry adjudication, ex-Druid suppression or extra bonus sources; interaction time is confirmed as already completed, not advanced automatically. Nature Sense correction: the imported grant contained only descriptive text; native skill evaluation now adds +2 once to Knowledge (Nature) and Survival, without changing ranks or unlocking trained-only tasks. Test: core_druid_nature_sense_reaches_skill_totals_once covers levels 1/4/20, unrelated skills and zero-rank behavior. Ex-Druid suppression remains pending. Other components in this row remain separately unaudited. Web integration: social_forms.rs provides per-target ordinary-interaction forms, acquired-class choices, saved initial attitudes and explicit observation/time confirmation. The shared class-play route persists successful resolution states (including worsening attitudes) and rejects stale revisions. Form parsing and rendering are tested; live browser interaction remains unverified.", anchor = "animal_companion" },
+  { level = 1, anchor = "druidic", name = "Druidic", summary = "Secret Druid bonus language; teaching it to nondruids violates the Druid oath." },
+  { level = 1, anchor = "nature_sense", name = "Nature Sense", summary = "+2 bonus on Knowledge (Nature) and Survival checks." },
+  { level = 1, anchor = "spontaneous_casting", name = "Spontaneous Casting", summary = "Convert any prepared Druid spell into a Summon Nature's Ally spell of the same or lower level." },
+  { level = 1, anchor = "druid_proficiencies", name = "Weapon & Armor Proficiency (Nonmetal Oath)", summary = "Proficient with club, dagger, dart, quarterstaff, scimitar, sickle, shortspear, sling, spear, plus light and medium nonmetal armor and nonmetal shields (except tower shields). Wearing prohibited metal armor or shields strips spells and supernatural/spell-like abilities while worn and for 24 hours after." },
+  { level = 1, anchor = "wild_empathy", name = "Wild Empathy", summary = "Improve the attitude of an animal (1d20 + Druid level + Cha mod; -4 vs. magical beasts with Int 1-2)." },
+  { level = 2, name = "Woodland stride", summary = "Woodland stride (Ex) permits normal-speed movement through natural thorns, briars, overgrowth and similar terrain without their damage or impairment; magically manipulated growth still impedes the druid.", qualification = "partial", execution = "not_assessed", note = "Source: https://www.d20srd.org/srd/classes/druid.htm — Woodland Stride. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Imported grant only establishes availability; terrain origin and movement/damage exceptions need encounter adjudication." },
+  { level = 3, name = "Trackless step", summary = "Trackless step (Ex) leaves no trail in natural surroundings and prevents tracking there, but the druid may choose to leave a trail.", qualification = "partial", execution = "not_assessed", note = "Source: https://www.d20srd.org/srd/classes/druid.htm — Trackless Step. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Availability is recorded; terrain-sensitive tracking immunity and the voluntary trail choice are not verified." },
+  { level = 4, name = "Resist nature’s lure", summary = "Resist nature's lure (Ex) grants +4 on saves against spell-like abilities of fey; it is not a general bonus against all fey attacks or all spells.", qualification = "partial", execution = "partial", note = "Source: https://www.d20srd.org/srd/classes/druid.htm — Resist Nature’s Lure. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Native EffectOrigin records spell versus SLA, source actor and creature type at creation. record_spell_like_effect freezes the registered source type; resolve_spell_defenses applies +4 only to self with the active class grant against a fey SLA, for any saving throw. Test: core_resist_natures_lure_uses_frozen_sla_origin covers level 3/4, origin distinctions, changed source types, save kinds and a changed save outcome. Current native continuation: Druid standing/alignment and unresolved fall gate this extraordinary bonus; armor/shield spell/Su/Sp lockout is separate. The source-sensitive bonus also participates in selected Loyal Beyond Death/loyalty and delayed enchantment saves. Creature SLA acquisition/use limits, all targeting/action paths, source overrides and complete external-actor qualification remain incomplete. No new tests, compilation checks or audits were run; the named test is historical evidence only, not a current verification result. Existing serialized effects default to ordinary spells." },
+  { level = 5, name = "Wild shape (1/day)", summary = "Wild shape (Su) uses alternate form, not an unrestricted polymorph effect: a familiar animal form has HD no greater than druid level, lasts 1 hour/druid level or until reversion, and changing either way is a standard action without an attack of opportunity. A use heals as a night of rest. Carried equipment melds and becomes inactive; equipment acquired in the form falls off on reversion. Animal form permits only its normal sounds, not ordinary speech. The ordinary wild-shape pool is now 1/day. Only Small or Medium animals are available at this level.", qualification = "partial", execution = "not_assessed", note = "Source: https://www.d20srd.org/srd/classes/druid.htm — Wild Shape. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Imported WildShapeTimes/ElementalTimes and level grants provide progression data; form legality, replacement statistics, equipment melding, healing, speech and reversion are not fully verified as an executable transformation.", anchor = "wild_shape" },
+  { level = 6, name = "Wild shape (2/day)", summary = "Wild shape (Su) uses alternate form, not an unrestricted polymorph effect: a familiar animal form has HD no greater than druid level, lasts 1 hour/druid level or until reversion, and changing either way is a standard action without an attack of opportunity. A use heals as a night of rest. Carried equipment melds and becomes inactive; equipment acquired in the form falls off on reversion. Animal form permits only its normal sounds, not ordinary speech. The ordinary wild-shape pool is now 2/day. Only Small or Medium animals are available at this level.", qualification = "partial", execution = "not_assessed", note = "Source: https://www.d20srd.org/srd/classes/druid.htm — Wild Shape. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Imported WildShapeTimes/ElementalTimes and level grants provide progression data; form legality, replacement statistics, equipment melding, healing, speech and reversion are not fully verified as an executable transformation." },
+  { level = 7, name = "Wild shape (3/day)", summary = "Wild shape (Su) uses alternate form, not an unrestricted polymorph effect: a familiar animal form has HD no greater than druid level, lasts 1 hour/druid level or until reversion, and changing either way is a standard action without an attack of opportunity. A use heals as a night of rest. Carried equipment melds and becomes inactive; equipment acquired in the form falls off on reversion. Animal form permits only its normal sounds, not ordinary speech. The ordinary wild-shape pool is now 3/day. Only Small or Medium animals are available at this level.", qualification = "partial", execution = "not_assessed", note = "Source: https://www.d20srd.org/srd/classes/druid.htm — Wild Shape. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Imported WildShapeTimes/ElementalTimes and level grants provide progression data; form legality, replacement statistics, equipment melding, healing, speech and reversion are not fully verified as an executable transformation." },
+  { level = 8, name = "Wild shape (Large)", summary = "Wild shape (Su) uses alternate form, not an unrestricted polymorph effect: a familiar animal form has HD no greater than druid level, lasts 1 hour/druid level or until reversion, and changing either way is a standard action without an attack of opportunity. A use heals as a night of rest. Carried equipment melds and becomes inactive; equipment acquired in the form falls off on reversion. Animal form permits only its normal sounds, not ordinary speech. Large animal forms are now allowed in addition to Small/Medium; the ordinary pool remains 3/day and the HD limit still applies.", qualification = "partial", execution = "not_assessed", note = "Source: https://www.d20srd.org/srd/classes/druid.htm — Wild Shape. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Imported WildShapeTimes/ElementalTimes and level grants provide progression data; form legality, replacement statistics, equipment melding, healing, speech and reversion are not fully verified as an executable transformation." },
+  { level = 9, name = "Venom immunity", summary = "Venom immunity (Ex) makes the druid immune to all poisons. It does not itself remove other diseases, ability damage or unrelated conditions.", qualification = "partial", execution = "partial", note = "Source: https://www.d20srd.org/srd/classes/druid.htm — Venom Immunity. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Poison immunity is recorded; application to each poison delivery and any already incurred damage is not certified. Class immunity query now resolves imported grants at runtime via necromancy.rs::class_affliction_immunity. DiseaseOrigin distinguishes ordinary, magical and supernatural disease: Purity of Body only covers ordinary disease; Divine Health covers all three. The existing supernatural disease-touch path consults this query. Venom Immunity/Diamond Body poison eligibility is available to callers but a general poison-exposure resolver is not yet implemented. Test: core_class_affliction_immunity_respects_disease_origin verifies level thresholds, origins and target isolation. Other features in composite rows remain separate." },
+  { level = 10, name = "Wild shape (4/day)", summary = "Wild shape (Su) uses alternate form, not an unrestricted polymorph effect: a familiar animal form has HD no greater than druid level, lasts 1 hour/druid level or until reversion, and changing either way is a standard action without an attack of opportunity. A use heals as a night of rest. Carried equipment melds and becomes inactive; equipment acquired in the form falls off on reversion. Animal form permits only its normal sounds, not ordinary speech. The ordinary wild-shape pool is now 4/day. Existing size/type unlocks remain; this increase does not add elemental uses.", qualification = "partial", execution = "not_assessed", note = "Source: https://www.d20srd.org/srd/classes/druid.htm — Wild Shape. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Imported WildShapeTimes/ElementalTimes and level grants provide progression data; form legality, replacement statistics, equipment melding, healing, speech and reversion are not fully verified as an executable transformation." },
+  { level = 11, name = "Wild shape (Tiny)", summary = "Wild shape (Su) uses alternate form, not an unrestricted polymorph effect: a familiar animal form has HD no greater than druid level, lasts 1 hour/druid level or until reversion, and changing either way is a standard action without an attack of opportunity. A use heals as a night of rest. Carried equipment melds and becomes inactive; equipment acquired in the form falls off on reversion. Animal form permits only its normal sounds, not ordinary speech. Tiny animal forms are now allowed; the ordinary pool remains 4/day, with previously unlocked sizes still available.", qualification = "partial", execution = "not_assessed", note = "Source: https://www.d20srd.org/srd/classes/druid.htm — Wild Shape. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Imported WildShapeTimes/ElementalTimes and level grants provide progression data; form legality, replacement statistics, equipment melding, healing, speech and reversion are not fully verified as an executable transformation." },
+  { level = 12, name = "Wild shape (plant)", summary = "Wild shape (Su) uses alternate form, not an unrestricted polymorph effect: a familiar animal form has HD no greater than druid level, lasts 1 hour/druid level or until reversion, and changing either way is a standard action without an attack of opportunity. A use heals as a night of rest. Carried equipment melds and becomes inactive; equipment acquired in the form falls off on reversion. Animal form permits only its normal sounds, not ordinary speech. Plant creatures become valid forms under the same size limits as animal forms and share the ordinary 4/day pool. Ordinary noncreature plants are not legal forms.", qualification = "partial", execution = "not_assessed", note = "Source: https://www.d20srd.org/srd/classes/druid.htm — Wild Shape. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Imported WildShapeTimes/ElementalTimes and level grants provide progression data; form legality, replacement statistics, equipment melding, healing, speech and reversion are not fully verified as an executable transformation." },
+  { level = 13, name = "A thousand faces", summary = "A thousand faces (Su) permits changing appearance at will only in normal form, following disguise self except that the body physically changes rather than being covered by an illusion; possessions are unaffected.", qualification = "partial", execution = "not_assessed", note = "Source: https://www.d20srd.org/srd/classes/druid.htm — A Thousand Faces. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. The availability of this ability is recorded; physical appearance changes, normal-form eligibility and interaction with disguise checks are not certified." },
+  { level = 14, name = "Wild shape (5/day)", summary = "Wild shape (Su) uses alternate form, not an unrestricted polymorph effect: a familiar animal form has HD no greater than druid level, lasts 1 hour/druid level or until reversion, and changing either way is a standard action without an attack of opportunity. A use heals as a night of rest. Carried equipment melds and becomes inactive; equipment acquired in the form falls off on reversion. Animal form permits only its normal sounds, not ordinary speech. The ordinary wild-shape pool is now 5/day. Existing size/type unlocks remain; this increase does not add elemental uses.", qualification = "partial", execution = "not_assessed", note = "Source: https://www.d20srd.org/srd/classes/druid.htm — Wild Shape. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Imported WildShapeTimes/ElementalTimes and level grants provide progression data; form legality, replacement statistics, equipment melding, healing, speech and reversion are not fully verified as an executable transformation." },
+  { level = 15, name = "Timeless body, wild shape (Huge)", summary = "Wild shape (Su) uses alternate form, not an unrestricted polymorph effect: a familiar animal form has HD no greater than druid level, lasts 1 hour/druid level or until reversion, and changing either way is a standard action without an attack of opportunity. A use heals as a night of rest. Carried equipment melds and becomes inactive; equipment acquired in the form falls off on reversion. Animal form permits only its normal sounds, not ordinary speech. Huge animal forms are now available (and plant forms follow the same size limits); ordinary uses remain 5/day. Timeless body (Ex) prevents future aging penalties and magical aging; existing penalties remain, ability bonuses from aging still accrue, and death from old age still occurs.", qualification = "partial", execution = "not_assessed", note = "Source: https://www.d20srd.org/srd/classes/druid.htm — Wild Shape; Timeless Body. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Imported WildShapeTimes/ElementalTimes and level grants provide progression data; form legality, replacement statistics, equipment melding, healing, speech and reversion are not fully verified as an executable transformation. Aging bookkeeping requires separate validation." },
+  { level = 16, name = "Wild shape (elemental 1/day)", summary = "Wild shape (Su) uses alternate form, not an unrestricted polymorph effect: a familiar animal form has HD no greater than druid level, lasts 1 hour/druid level or until reversion, and changing either way is a standard action without an attack of opportunity. A use heals as a night of rest. Carried equipment melds and becomes inactive; equipment acquired in the form falls off on reversion. Animal form permits only its normal sounds, not ordinary speech. Elemental shape has its own 1/day allowance in addition to 5 ordinary wild shapes. It permits Small, Medium or Large air, earth, fire or water elementals. Elemental forms grant their extraordinary, supernatural and spell-like abilities and feats while the druid retains its own creature type.", qualification = "partial", execution = "not_assessed", note = "Source: https://www.d20srd.org/srd/classes/druid.htm — Wild Shape. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Imported WildShapeTimes/ElementalTimes and level grants provide progression data; form legality, replacement statistics, equipment melding, healing, speech and reversion are not fully verified as an executable transformation." },
+  { level = 18, name = "Wild shape (6/day, elemental 2/day)", summary = "Wild shape (Su) uses alternate form, not an unrestricted polymorph effect: a familiar animal form has HD no greater than druid level, lasts 1 hour/druid level or until reversion, and changing either way is a standard action without an attack of opportunity. A use heals as a night of rest. Carried equipment melds and becomes inactive; equipment acquired in the form falls off on reversion. Animal form permits only its normal sounds, not ordinary speech. Elemental shape has its own 2/day allowance in addition to 6 ordinary wild shapes. It permits Small, Medium or Large air, earth, fire or water elementals. Elemental forms grant their extraordinary, supernatural and spell-like abilities and feats while the druid retains its own creature type.", qualification = "partial", execution = "not_assessed", note = "Source: https://www.d20srd.org/srd/classes/druid.htm — Wild Shape. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Imported WildShapeTimes/ElementalTimes and level grants provide progression data; form legality, replacement statistics, equipment melding, healing, speech and reversion are not fully verified as an executable transformation." },
+  { level = 20, name = "Wild shape (elemental 3/day, Huge elemental)", summary = "Wild shape (Su) uses alternate form, not an unrestricted polymorph effect: a familiar animal form has HD no greater than druid level, lasts 1 hour/druid level or until reversion, and changing either way is a standard action without an attack of opportunity. A use heals as a night of rest. Carried equipment melds and becomes inactive; equipment acquired in the form falls off on reversion. Animal form permits only its normal sounds, not ordinary speech. Elemental shape has its own 3/day allowance in addition to 6 ordinary wild shapes. It permits Small, Medium or Large air, earth, fire or water elementals and now Huge elementals. Elemental forms grant their extraordinary, supernatural and spell-like abilities and feats while the druid retains its own creature type.", qualification = "partial", execution = "not_assessed", note = "Source: https://www.d20srd.org/srd/classes/druid.htm — Wild Shape. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Imported WildShapeTimes/ElementalTimes and level grants provide progression data; form legality, replacement statistics, equipment melding, healing, speech and reversion are not fully verified as an executable transformation." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [3, 1] },
+  { level = 2, slots = [4, 2] },
+  { level = 3, slots = [4, 2, 1] },
+  { level = 4, slots = [5, 3, 2] },
+  { level = 5, slots = [5, 3, 2, 1] },
+  { level = 6, slots = [5, 3, 3, 2] },
+  { level = 7, slots = [6, 4, 3, 2, 1] },
+  { level = 8, slots = [6, 4, 3, 3, 2] },
+  { level = 9, slots = [6, 4, 4, 3, 2, 1] },
+  { level = 10, slots = [6, 4, 4, 3, 3, 2] },
+  { level = 11, slots = [6, 5, 4, 4, 3, 2, 1] },
+  { level = 12, slots = [6, 5, 4, 4, 3, 3, 2] },
+  { level = 13, slots = [6, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 14, slots = [6, 5, 5, 4, 4, 3, 3, 2] },
+  { level = 15, slots = [6, 5, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 16, slots = [6, 5, 5, 5, 4, 4, 3, 3, 2] },
+  { level = 17, slots = [6, 5, 5, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 18, slots = [6, 5, 5, 5, 5, 4, 4, 3, 3, 2] },
+  { level = 19, slots = [6, 5, 5, 5, 5, 5, 4, 4, 3, 3] },
+  { level = 20, slots = [6, 5, 5, 5, 5, 5, 4, 4, 4, 4] },
+]
+[classes.magic]
+prepared_entire_list = true
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = ["Club", "Dagger", "Dart", "Quarterstaff", "Scimitar", "Sickle", "Shortspear", "Sling", "Spear"], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Sorcerer"
+name = "Sorcerer"
+zh_name = "术士"
+description = "High-capacity 9-level spontaneous arcane caster with Summon Familiar and even-level spell knowledge swaps."
+kind = "base"
+hit_die = 4
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Knowledge (Arcana)", "Profession", "Spellcraft", "TYPE.Craft", "TYPE.Profession"]
+page = 51
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "FamiliarLVL", expression = "0" }, source = { source = "PHB p.52", reason = "Sorcerer Summon Familiar base level" } },
+  { phase = "class", action = { action = "modify_variable", names = ["FamiliarLVL"], expression = "ClassLevel_sorcerer", source = { source = "PHB p.52", reason = "Sorcerer Summon Familiar" } }, source = { source = "PHB p.52", reason = "Sorcerer Summon Familiar" } },
+]
+features = [
+  { level = 1, name = "Summon familiar", summary = "Summoning a familiar takes 24 hours and 100 gp of materials; select an eligible normal Small or Tiny animal, thereafter treated as a magical beast for type-dependent effects. Only one familiar is allowed even with multiple granting classes, whose levels stack for familiar-dependent abilities. If it dies or is dismissed, Fortitude DC 15 limits XP loss to 100 per class level instead of 200 (never below 0 XP); replacement requires a year and a day. Raising it causes no level/Constitution loss. Use the familiar table and animal choice for statistics and special benefits. Sorcerer spells are spontaneous and Charisma-based (minimum 10 + spell level; save DC 10 + spell level + modifier). Begin with four 0-level and two 1st-level known spells; subsequent known spells follow the fixed table without Charisma additions. At level 4 and every even level afterward one known spell may be replaced by one of the same level, at least two levels below the highest castable level, when gaining new known spells. Familiar animal-choice benefits require the master and familiar to be within 1 mile; an animal companion cannot also be a familiar. Familiar HP are half the master's non-temporary total, rounded down; use the master's character level or normal familiar HD, whichever is higher, for HD-dependent effects.", qualification = "partial", execution = "partial", note = "Source: https://www.d20srd.org/srd/classes/sorcererWizard.htm — Sorcerer: Familiar; Sorcerer: Spells; Familiars. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Follower resolution combines familiar class levels; this summary does not certify the ritual, XP loss, replacement calendar or every familiar ability. Known-spell replacement eligibility is not certified.", anchor = "familiar" },
+  { level = 4, anchor = "spell_swap", name = "Known Spell Exchange", summary = "At 4th level and every even Sorcerer level thereafter (6, 8, ..., 20), replace one known spell at least 2 levels below highest castable spell level." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "spontaneous"
+power = "arcane"
+slots = [
+  { level = 1, slots = [5, 3] },
+  { level = 2, slots = [6, 4] },
+  { level = 3, slots = [6, 5] },
+  { level = 4, slots = [6, 6, 3] },
+  { level = 5, slots = [6, 6, 4] },
+  { level = 6, slots = [6, 6, 5, 3] },
+  { level = 7, slots = [6, 6, 6, 4] },
+  { level = 8, slots = [6, 6, 6, 5, 3] },
+  { level = 9, slots = [6, 6, 6, 6, 4] },
+  { level = 10, slots = [6, 6, 6, 6, 5, 3] },
+  { level = 11, slots = [6, 6, 6, 6, 6, 4] },
+  { level = 12, slots = [6, 6, 6, 6, 6, 5, 3] },
+  { level = 13, slots = [6, 6, 6, 6, 6, 6, 4] },
+  { level = 14, slots = [6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 15, slots = [6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 16, slots = [6, 6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 17, slots = [6, 6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 18, slots = [6, 6, 6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 19, slots = [6, 6, 6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 20, slots = [6, 6, 6, 6, 6, 6, 6, 6, 6, 6] },
+]
+known = [
+  { level = 1, slots = [4, 2] },
+  { level = 2, slots = [5, 2] },
+  { level = 3, slots = [5, 3] },
+  { level = 4, slots = [6, 3, 1] },
+  { level = 5, slots = [6, 4, 2] },
+  { level = 6, slots = [7, 4, 2, 1] },
+  { level = 7, slots = [7, 5, 3, 2] },
+  { level = 8, slots = [8, 5, 3, 2, 1] },
+  { level = 9, slots = [8, 5, 4, 3, 2] },
+  { level = 10, slots = [9, 5, 4, 3, 2, 1] },
+  { level = 11, slots = [9, 5, 5, 4, 3, 2] },
+  { level = 12, slots = [9, 5, 5, 4, 3, 2, 1] },
+  { level = 13, slots = [9, 5, 5, 4, 4, 3, 2] },
+  { level = 14, slots = [9, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 15, slots = [9, 5, 5, 4, 4, 4, 3, 2] },
+  { level = 16, slots = [9, 5, 5, 4, 4, 4, 3, 2, 1] },
+  { level = 17, slots = [9, 5, 5, 4, 4, 4, 3, 3, 2] },
+  { level = 18, slots = [9, 5, 5, 4, 4, 4, 3, 3, 2, 1] },
+  { level = 19, slots = [9, 5, 5, 4, 4, 4, 3, 3, 3, 2] },
+  { level = 20, slots = [9, 5, 5, 4, 4, 4, 3, 3, 3, 3] },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = [], shields = [] },
+]
+
+[[classes]]
+id = "Wizard"
+name = "Wizard"
+zh_name = "法师"
+description = "Prepared 9-level spellbook arcane scholar with Scribe Scroll, School Specialization option, Summon Familiar, and bonus Metamagic/Item Creation feats every 5 levels."
+kind = "base"
+requires_spellbook = true
+hit_die = 4
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Decipher Script", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Knowledge (The Planes)", "Profession", "Spellcraft", "TYPE.Craft", "TYPE.Knowledge", "TYPE.Profession"]
+page = 55
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "FamiliarLVL", expression = "0" }, source = { source = "PHB p.55", reason = "Wizard Summon Familiar base level" } },
+  { phase = "class", action = { action = "modify_variable", names = ["FamiliarLVL"], expression = "ClassLevel_wizard", source = { source = "PHB p.55", reason = "Wizard Summon Familiar" } }, source = { source = "PHB p.55", reason = "Wizard Summon Familiar" } },
+]
+feat_pools = [
+  { id = "wizard_feat", name = "Wizard Feat", levels = [5, 10, 15, 20], allowed_types = ["Metamagic", "ItemCreation", "Wizard"] },
+]
+features = [
+  { level = 1, name = "Summon familiar, Scribe Scroll", summary = "Summoning a familiar takes 24 hours and 100 gp of materials; select an eligible normal Small or Tiny animal, thereafter treated as a magical beast for type-dependent effects. Only one familiar is allowed even with multiple granting classes, whose levels stack for familiar-dependent abilities. If it dies or is dismissed, Fortitude DC 15 limits XP loss to 100 per class level instead of 200 (never below 0 XP); replacement requires a year and a day. Raising it causes no level/Constitution loss. Use the familiar table and animal choice for statistics and special benefits. Gain Scribe Scroll as a bonus feat. Wizard spells are prepared from a spellbook using Intelligence (minimum 10 + spell level; save DC 10 + spell level + modifier); read magic may be prepared from memory. The starting book contains all nonprohibited 0-level spells and three 1st-level spells plus Intelligence bonus additional 1st-level spells; add two legal spells on each later wizard level and copy others under the spellbook rules. A specialist selects a school and two prohibited schools (a diviner prohibits one; divination cannot be prohibited); universal spells are not a specialty. Specialization grants one extra school-only prepared slot per castable spell level and +2 Spellcraft to learn that school; prohibited spells are unavailable even through wands/scrolls. School choices are permanent. Familiar animal-choice benefits require the master and familiar to be within 1 mile; an animal companion cannot also be a familiar. Familiar HP are half the master's non-temporary total, rounded down; use the master's character level or normal familiar HD, whichever is higher, for HD-dependent effects.", qualification = "partial", execution = "partial", note = "Source: https://www.d20srd.org/srd/classes/sorcererWizard.htm — Wizard: Familiar; Scribe Scroll; Spells; Spellbooks; School Specialization; Familiars. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Follower resolution combines familiar class levels; this summary does not certify the ritual, XP loss, replacement calendar or every familiar ability. Spellbook copying, specialty-slot restrictions and prohibited item use require separate verification.", anchor = "familiar" },
+  { level = 5, name = "Bonus feat", summary = "Gain one wizard bonus feat at level 5, for 1 such selections in addition to Scribe Scroll. Choose a metamagic feat, item creation feat or Spell Mastery, meeting every prerequisite including caster level. This is separate from the normal character-level feats, which are not restricted to these categories.", qualification = "partial", execution = "partial", note = "Source: https://www.d20srd.org/srd/classes/sorcererWizard.htm — Wizard: Bonus Feats. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Imported feat pools and prerequisite data remain; this record does not grant an unrestricted feat or certify every chosen feat execution.", anchor = "wizard_bonus_5" },
+  { level = 10, name = "Bonus feat", summary = "Gain one wizard bonus feat at level 10, for 2 such selections in addition to Scribe Scroll. Choose a metamagic feat, item creation feat or Spell Mastery, meeting every prerequisite including caster level. This is separate from the normal character-level feats, which are not restricted to these categories.", qualification = "partial", execution = "partial", note = "Source: https://www.d20srd.org/srd/classes/sorcererWizard.htm — Wizard: Bonus Feats. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Imported feat pools and prerequisite data remain; this record does not grant an unrestricted feat or certify every chosen feat execution.", anchor = "wizard_bonus_10" },
+  { level = 15, name = "Bonus feat", summary = "Gain one wizard bonus feat at level 15, for 3 such selections in addition to Scribe Scroll. Choose a metamagic feat, item creation feat or Spell Mastery, meeting every prerequisite including caster level. This is separate from the normal character-level feats, which are not restricted to these categories.", qualification = "partial", execution = "partial", note = "Source: https://www.d20srd.org/srd/classes/sorcererWizard.htm — Wizard: Bonus Feats. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Imported feat pools and prerequisite data remain; this record does not grant an unrestricted feat or certify every chosen feat execution.", anchor = "wizard_bonus_15" },
+  { level = 20, name = "Bonus feat", summary = "Gain one wizard bonus feat at level 20, for 4 such selections in addition to Scribe Scroll. Choose a metamagic feat, item creation feat or Spell Mastery, meeting every prerequisite including caster level. This is separate from the normal character-level feats, which are not restricted to these categories.", qualification = "partial", execution = "partial", note = "Source: https://www.d20srd.org/srd/classes/sorcererWizard.htm — Wizard: Bonus Feats. Boundary: Level-based grants remain imported from RSRD; conditional qualification is not fully audited. Imported feat pools and prerequisite data remain; this record does not grant an unrestricted feat or certify every chosen feat execution.", anchor = "wizard_bonus_20" },
+]
+[classes.casting]
+ability = "INT"
+mode = "prepared"
+power = "arcane"
+slots = [
+  { level = 1, slots = [3, 1] },
+  { level = 2, slots = [4, 2] },
+  { level = 3, slots = [4, 2, 1] },
+  { level = 4, slots = [4, 3, 2] },
+  { level = 5, slots = [4, 3, 2, 1] },
+  { level = 6, slots = [4, 3, 3, 2] },
+  { level = 7, slots = [4, 4, 3, 2, 1] },
+  { level = 8, slots = [4, 4, 3, 3, 2] },
+  { level = 9, slots = [4, 4, 4, 3, 2, 1] },
+  { level = 10, slots = [4, 4, 4, 3, 3, 2] },
+  { level = 11, slots = [4, 4, 4, 4, 3, 2, 1] },
+  { level = 12, slots = [4, 4, 4, 4, 3, 3, 2] },
+  { level = 13, slots = [4, 4, 4, 4, 4, 3, 2, 1] },
+  { level = 14, slots = [4, 4, 4, 4, 4, 3, 3, 2] },
+  { level = 15, slots = [4, 4, 4, 4, 4, 4, 3, 2, 1] },
+  { level = 16, slots = [4, 4, 4, 4, 4, 4, 3, 3, 2] },
+  { level = 17, slots = [4, 4, 4, 4, 4, 4, 4, 3, 2, 1] },
+  { level = 18, slots = [4, 4, 4, 4, 4, 4, 4, 3, 3, 2] },
+  { level = 19, slots = [4, 4, 4, 4, 4, 4, 4, 4, 3, 3] },
+  { level = 20, slots = [4, 4, 4, 4, 4, 4, 4, 4, 4, 4] },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 1, feat = "Scribe Scroll" },
+]
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = ["Club", "Dagger", "Heavy Crossbow", "Light Crossbow", "Quarterstaff"], armor = [], shields = [] },
+]
+

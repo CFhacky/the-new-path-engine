@@ -1,0 +1,15 @@
+format = "gladius.book"
+id = "dragon_compendium_1"
+title = "Dragon Compendium, Vol 1"
+zh_title = "龙杂志精粹：第一卷"
+publisher = "Paizo Publishing (Official Licensed)"
+edition = "3.5e"
+tier = "dragon_magazine"
+stage = "rewritten"
+errata = "2006-02"
+bahamut_pcc = "data/35e/paizo/dragon_compendium_vol_1/_dragon_compendium_1.pcc"
+includes = [
+  "races_and_classes.toml",
+  "feats_and_spells.toml",
+  "items_and_monsters.toml",
+]

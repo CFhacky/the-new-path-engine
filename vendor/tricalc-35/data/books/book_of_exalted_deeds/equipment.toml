@@ -1,0 +1,1120 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Book of Exalted Deeds — Ch. 3 & Ch. 7: Exalted Equipment, Special
+# Materials, Ravages, Magic Modifiers, Items & Artifacts (pp. 32–38, 112–120)
+#
+# Cross-Book Canonical Deduplication Note:
+#   - Modifiers canonically defined in magic_item_compendium/equipment_modifiers.toml:
+#     Armor ~ Twilight, Weapon ~ Banishing, Weapon ~ Blessed,
+#     Weapon ~ Heavenly Burst, Weapon ~ Paralyzing.
+#   - Items canonically defined in magic_item_compendium / complete_mage:
+#     Ring of Adamantine Touch, Ring of Vengeance, Retributive Amulet,
+#     Shackles of Silence, Angel Down, Fairy Dust.
+#   All BoED-exclusive special materials, modifiers, nonlethal weapons, ravages,
+#   optional components, specific arms/armor, rods, staffs, wondrous items,
+#   intelligent items, redeemed items, and artifacts are defined below.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Special Materials & Nonmagical Enhancements (9, pp. 33, 38)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Aurorum (Weapon)"
+name = "Aurorum (Weapon)"
+cost_gp = 4000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon"]
+item_types = ["Metal", "Aurorum", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "book_of_exalted_deeds", reason = "Aurorum (Weapon)" } } }, source = { source = "book_of_exalted_deeds", reason = "Aurorum (Weapon)" } },
+]
+summary = "Luminous pink-indigo steel: if sundered, bringing its broken fragments together (full-round action) seamlessly reforms the weapon intact; includes masterwork (+4,000 gp)."
+page = 38
+
+[[equipment_modifiers]]
+id = "Aurorum (Armor)"
+name = "Aurorum (Armor)"
+cost_gp = 4000.0
+armor_check_penalty_delta = 1
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor"]
+item_types = ["Metal", "Aurorum", "Masterwork"]
+summary = "Luminous pink-indigo steel: if sundered, bringing its broken fragments together (full-round action) seamlessly reforms the armor intact; includes masterwork (+4,000 gp)."
+page = 38
+
+[[equipment_modifiers]]
+id = "Aurorum (Shield)"
+name = "Aurorum (Shield)"
+cost_gp = 4000.0
+armor_check_penalty_delta = 1
+type_tags = ["BaseMaterial", "MasterworkQuality", "Shield"]
+item_types = ["Metal", "Aurorum", "Masterwork"]
+summary = "Luminous pink-indigo steel: if sundered, bringing its broken fragments together (full-round action) seamlessly reforms the shield intact; includes masterwork (+4,000 gp)."
+page = 38
+
+[[equipment_modifiers]]
+id = "Frystalline (Weapon)"
+name = "Frystalline (Weapon)"
+cost_gp = 2000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon"]
+item_types = ["Crystal", "Frystalline", "Good", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "book_of_exalted_deeds", reason = "Frystalline (Weapon)" } } }, source = { source = "book_of_exalted_deeds", reason = "Frystalline (Weapon)" } },
+]
+summary = "Translucent golden Elysian crystal: weapon counts as good-aligned for overcoming damage reduction; includes masterwork (+2,000 gp)."
+page = 38
+
+[[equipment_modifiers]]
+id = "Serren (Bow)"
+name = "Serren (Bow)"
+cost_gp = 4000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon", "Bow"]
+item_types = ["Wood", "Serren", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "book_of_exalted_deeds", reason = "Serren (Bow)" } } }, source = { source = "book_of_exalted_deeds", reason = "Serren (Bow)" } },
+]
+summary = "Arvandor spirit-wood bow: imparts nonmagical Ghost Touch against incorporeal foes; includes masterwork (+4,000 gp)."
+page = 38
+
+[[equipment_modifiers]]
+id = "Serren (Ammunition)"
+name = "Serren (Ammunition)"
+cost_gp = 80.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Ammunition"]
+item_types = ["Wood", "Serren", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "book_of_exalted_deeds", reason = "Serren (Ammunition)" } } }, source = { source = "book_of_exalted_deeds", reason = "Serren (Ammunition)" } },
+]
+summary = "Arvandor spirit-wood arrow or bolt: possesses nonmagical Ghost Touch against incorporeal foes; includes masterwork (+4,000 gp per 50 = +80 gp each)."
+page = 38
+
+[[equipment_modifiers]]
+id = "Solarian Truesteel (Weapon)"
+name = "Solarian Truesteel (Weapon)"
+cost_gp = 1000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon"]
+item_types = ["Metal", "SolarianTruesteel", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "book_of_exalted_deeds", reason = "Solarian Truesteel (Weapon)" } } }, source = { source = "book_of_exalted_deeds", reason = "Solarian Truesteel (Weapon)" } },
+]
+summary = "Pure silvery Solanian iron (hardness 11, 25 hp/in.): grants +1 bonus on critical hit confirmation rolls; includes masterwork (+1,000 gp)."
+page = 38
+
+[[equipment_modifiers]]
+id = "Ysgardian Heartwire (Armor)"
+name = "Ysgardian Heartwire (Armor)"
+cost_gp = 1500.0
+type_tags = ["Armor"]
+item_types = ["Metal"]
+summary = "Fine Nidavellir wire reinforcement woven into chain shirt, chainmail, or heavy armor (+0 lb): grants +2 AC bonus solely against critical hit confirmation rolls (+1,500 gp)."
+page = 38
+
+[[equipment_modifiers]]
+id = "Sanctified (Weapon)"
+name = "Sanctified (Weapon)"
+cost_gp = 50.0
+type_tags = ["Weapon"]
+item_types = ["Good"]
+summary = "Nonmagical consecrated weapon radiating faint good: deals +1 holy damage vs. evil creatures (+1d4 vs. evil outsiders and evil undead); damage cannot be healed naturally or via fast healing by corrupted creatures."
+page = 33
+
+# ------------------------------------------------------------------------------
+# Section 2: Magic Armor, Shield & Weapon Properties (14, pp. 112–114)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Armor ~ Angelic"
+name = "Angelic"
+plus = 2
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Continuous: +1 sacred AC bonus against attacks by evil creatures and +4 sacred bonus on saving throws against [Evil] spells."
+page = 112
+
+[[equipment_modifiers]]
+id = "Shield ~ Angelic"
+name = "Angelic"
+plus = 2
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "Continuous: +1 sacred AC bonus against attacks by evil creatures and +4 sacred bonus on saving throws against [Evil] spells."
+page = 112
+
+[[equipment_modifiers]]
+id = "Armor ~ Empyreal"
+name = "Empyreal"
+plus = 2
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Free action on your turn: transfer part or all of the armor's enhancement bonus into an equal sacred bonus on all saving throws until the start of your next turn."
+page = 112
+
+[[equipment_modifiers]]
+id = "Shield ~ Empyreal"
+name = "Empyreal"
+plus = 2
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "Free action on your turn: transfer part or all of the shield's enhancement bonus into an equal sacred bonus on all saving throws until the start of your next turn."
+page = 112
+
+[[equipment_modifiers]]
+id = "Armor ~ Exalted"
+name = "Exalted"
+plus = 3
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Continuous: Constant Protection from Evil, halve bonus damage from unholy weapons (1d6 instead of 2d6), and convert physical vile damage into normal damage."
+page = 112
+
+[[equipment_modifiers]]
+id = "Shield ~ Exalted"
+name = "Exalted"
+plus = 3
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "Continuous: Constant Protection from Evil, halve bonus damage from unholy weapons (1d6 instead of 2d6), and convert physical vile damage into normal damage."
+page = 112
+
+[[equipment_modifiers]]
+id = "Armor ~ Sacred"
+name = "Sacred"
+plus = 2
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Continuous: Grants +2 sacred bonus to effective Cleric level for Turn Undead checks and turning damage."
+page = 112
+
+[[equipment_modifiers]]
+id = "Shield ~ Sacred"
+name = "Sacred"
+plus = 2
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "Continuous: Grants +2 sacred bonus to effective Cleric level for Turn Undead checks and turning damage."
+page = 112
+
+[[equipment_modifiers]]
+id = "Armor ~ Soulfire"
+name = "Soulfire"
+plus = 4
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Continuous: Complete immunity to all death spells, magical death effects, energy drain, and negative energy effects."
+page = 112
+
+[[equipment_modifiers]]
+id = "Shield ~ Soulfire"
+name = "Soulfire"
+plus = 4
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "Continuous: Complete immunity to all death spells, magical death effects, energy drain, and negative energy effects."
+page = 112
+
+[[equipment_modifiers]]
+id = "Weapon ~ Enfeebling"
+name = "Enfeebling"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "On critical hit: target takes 1d6+2 temporary Strength damage (SR applies; no save)."
+page = 113
+
+[[equipment_modifiers]]
+id = "Weapon ~ Righteous"
+name = "Righteous"
+plus = 4
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous Detect Evil while held; gains +2 attack and +2 damage beyond normal enhancement against foes with a strong or overwhelming evil aura."
+page = 114
+
+[[equipment_modifiers]]
+id = "Weapon ~ Roaring"
+name = "Roaring"
+plus = 3
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Evil creature struck must pass Will DC 22 or become shaken; critical hits deal +2d6 bonus sonic/divine damage."
+page = 114
+
+[[equipment_modifiers]]
+id = "Weapon ~ Subjugating"
+name = "Subjugating"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Deals nonlethal damage at no attack penalty on command; any living creature dealt nonlethal damage by the weapon must pass Will DC 20 or be shaken for 5 rounds."
+page = 114
+
+# ------------------------------------------------------------------------------
+# Section 3: Nonlethal & Capture Weapons (4, p. 33)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Truncheon"
+name = "Truncheon"
+cost_gp = 2.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Martial", "Bludgeoning", "Nonlethal"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Truncheon"
+material = "Wood"
+summary = "One-handed martial club dealing 1d8 nonlethal bludgeoning damage; proficient Rogues may deal nonlethal Sneak Attack damage with a truncheon."
+page = 33
+
+[[equipment]]
+id = "Entangling Pole"
+name = "Entangling Pole"
+cost_gp = 4.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Exotic", "Reach", "Piercing"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Entangling Pole"
+material = "Steel"
+summary = "10-ft. reach exotic polearm (cannot strike adjacent): melee touch vs. clothed/furry non-heavy-armored foe initiates a grapple at 10-ft. distance (+4 two-handed size mod, no AoO, 0 damage, cannot pin)."
+page = 33
+
+[[equipment]]
+id = "Grasping Pole"
+name = "Grasping Pole"
+cost_gp = 8.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Exotic", "Reach", "Bludgeoning", "Nonlethal"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Grasping Pole"
+material = "Steel"
+summary = "10-ft. reach exotic capture pole (1d4 nonlethal, cannot strike adjacent): hitting a Small or Medium target lets you initiate a grapple as a free action without AoO and trip the grappled target."
+page = 33
+
+[[equipment]]
+id = "Lasso"
+name = "Lasso"
+cost_gp = 1.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Thrown", "Trip"]
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Lasso"
+material = "Rope"
+summary = "Exotic thrown rope (10-ft. range increment, 30-ft. max, 0 damage): ranged touch partially entangles target (-2 attack, -4 Dex, Concentration DC 15; Escape Artist DC 20 or Str DC 23 break, 2 hp) or makes trip attacks."
+page = 33
+
+# ------------------------------------------------------------------------------
+# Section 4: Ravages, Warpaint & Optional Spell Components (12, pp. 34–38)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Golden Ice"
+name = "Golden Ice"
+cost_gp = 1200.0
+weight_lb = 0.0
+type_tags = ["Goods", "Consumable", "Ravage"]
+slot = "none"
+summary = "Ravage (harms evil creatures only; +Cha mod damage, +1 evil elemental/undead, +2 evil outsider/cleric, bypasses poison immunity): Contact Fort DC 14, primary 1d6 Dex, secondary 2d6 Dex."
+page = 35
+
+[[equipment]]
+id = "Celestial Lightsblood"
+name = "Celestial Lightsblood"
+cost_gp = 2500.0
+weight_lb = 0.0
+type_tags = ["Goods", "Consumable", "Ravage"]
+slot = "none"
+summary = "Ravage (harms evil creatures only; +Cha/+1/+2 ravage scaling): Ingested Fort DC 20, primary 1d4 Dex, secondary 1d4 Con."
+page = 35
+
+[[equipment]]
+id = "Jade Water"
+name = "Jade Water"
+cost_gp = 350.0
+weight_lb = 0.5
+type_tags = ["Goods", "Consumable", "Ravage"]
+slot = "none"
+summary = "Ravage (holy water with suspended jade; harms evil creatures only, +Cha/+1/+2 ravage scaling): Injury Fort DC 14, primary 1d4 Wis, secondary 1d4 Int and 1d4 Wis."
+page = 35
+
+[[equipment]]
+id = "Purified Couatl Venom"
+name = "Purified Couatl Venom"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Consumable", "Ravage"]
+slot = "none"
+summary = "Ravage (harms evil creatures only, including poison-immune devils; +Cha/+1/+2 ravage scaling): Injury Fort DC 16, primary 2d4 Str, secondary 4d4 Str."
+page = 36
+
+[[equipment]]
+id = "Unicorn Blood"
+name = "Unicorn Blood"
+cost_gp = 500.0
+weight_lb = 0.5
+type_tags = ["Goods", "Consumable", "Ravage"]
+slot = "none"
+summary = "Ravage (drawn from a willing living unicorn; harms evil creatures only, +Cha/+1/+2 ravage scaling): Injury Fort DC 17, primary 1d3 Str, secondary 1d4 Str."
+page = 36
+
+[[equipment]]
+id = "Moonblood"
+name = "Moonblood"
+cost_gp = 1500.0
+weight_lb = 0.5
+type_tags = ["Goods", "Consumable"]
+slot = "none"
+summary = "Celestial silvery warpaint (1-hr application, Craft [Painting] DC 22): grants +2 sacred bonus to AC for 24 hours; deals 1d6 damage to any evil creature touching it."
+page = 34
+
+[[equipment]]
+id = "Ambrosia"
+name = "Ambrosia"
+cost_gp = 100.0
+weight_lb = 0.1
+type_tags = ["Goods", "Component", "Consumable"]
+slot = "none"
+summary = "Distilled essence of pure joy: provides 2 XP toward crafting good magic items, +1 caster level as optional component for [Good] spells, or cures 1 HP and soothes grief for 1d4+1 hours when drunk."
+page = 38
+
+[[equipment]]
+id = "Couatl Scale"
+name = "Couatl Scale"
+cost_gp = 50.0
+weight_lb = 0.0
+type_tags = ["Goods", "Component"]
+slot = "none"
+summary = "Optional material component (freely given couatl scale): +1 caster level on a [Good] Abjuration spell."
+page = 37
+
+[[equipment]]
+id = "Lillend Scale"
+name = "Lillend Scale"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Goods", "Component"]
+slot = "none"
+summary = "Optional material component (freely given lillend scale): doubles area of a [Good] Sonic or Bardic spell as Widen Spell without increasing slot level."
+page = 38
+
+[[equipment]]
+id = "Phoenix Ash"
+name = "Phoenix Ash"
+cost_gp = 250.0
+weight_lb = 0.0
+type_tags = ["Goods", "Component"]
+slot = "none"
+summary = "Optional material component: increases variable numeric effects of a [Good] [Fire] spell by +50% as Empower Spell without increasing slot level."
+page = 38
+
+[[equipment]]
+id = "Storm Tears"
+name = "Storm Tears"
+cost_gp = 750.0
+weight_lb = 0.1
+type_tags = ["Goods", "Consumable"]
+slot = "none"
+summary = "Nonmagical milky rain collected on the Upper Planes: drinking one vial duplicates the effects of Heart's Ease."
+page = 38
+
+[[equipment]]
+id = "Unicorn Horn Sliver"
+name = "Unicorn Horn Sliver"
+cost_gp = 150.0
+weight_lb = 0.0
+type_tags = ["Goods", "Component"]
+slot = "none"
+summary = "Optional material component (shed/freely given unicorn horn shaving, never poached): +2 save DC on a [Good] Abjuration or Conjuration (Healing) spell."
+page = 38
+
+# ------------------------------------------------------------------------------
+# Section 5: Specific Magic Armors & Shields (3, pp. 112–113)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Asura Shield"
+name = "Asura Shield"
+cost_gp = 27180.0
+weight_lb = 15.0
+armor_bonus = 4
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy", "Magic", "Metal", "Specific"]
+slot = "shield"
+proficiency = "SHIELD|Shield (Heavy)"
+base_item = "Heavy Steel Shield"
+material = "Steel"
+summary = "Holy-flamed +2 bashing heavy spiked steel shield: shield bashes deal 2d6+2 plus 1d6 fire plus 1d6 divine damage vs. evil; touching the shield deals 1d6 fire (+1d6 divine to evil creatures)."
+page = 112
+
+[[equipment]]
+id = "Devilhusk"
+name = "Devilhusk"
+cost_gp = 33165.0
+weight_lb = 25.0
+armor_bonus = 8
+max_dex_bonus = 4
+armor_check_penalty = -2
+arcane_failure_percent = 20
+type_tags = ["Armor", "Medium", "Magic", "Nonmetal", "Specific"]
+slot = "body"
+proficiency = "ARMOR|Hide"
+base_item = "Hide"
+summary = "+5 hide armor crafted from a slain barbed devil's hide: wearer deals 3d8 + 1.5x Str mod piercing damage on a successful grapple check."
+page = 112
+
+[[equipment]]
+id = "Vassal Armor"
+name = "Vassal Armor"
+cost_gp = 38250.0
+weight_lb = 50.0
+armor_bonus = 10
+max_dex_bonus = 0
+armor_check_penalty = -6
+arcane_failure_percent = 40
+type_tags = ["Armor", "Heavy", "Magic", "Metal", "Specific"]
+slot = "body"
+proficiency = "ARMOR|Half-Plate"
+base_item = "Half-Plate"
+material = "Steel"
+summary = "+3 exalted half-plate reinforced with Ysgardian heartwire (+2 AC vs. critical confirmations, constant Protection from Evil, half unholy bonus damage, negates physical vile damage)."
+page = 113
+
+# ------------------------------------------------------------------------------
+# Section 6: Specific Magic Weapons & Ammunition (7, pp. 114–115)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Bow of the Solars"
+name = "Bow of the Solars"
+cost_gp = 100100.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Ranged", "Martial", "Projectile", "Bow", "Composite", "Piercing", "Magic", "Specific"]
+damage = "2d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Longbow"
+base_item = "Composite Longbow"
+summary = "Large +2 composite longbow (+4 Str rating): turns every arrow fired into a Slaying Arrow keyed to any creature type chosen by the wielder."
+page = 114
+
+[[equipment]]
+id = "Celestial Blade"
+name = "Celestial Blade"
+cost_gp = 18335.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Exotic", "Martial", "Slashing", "Magic", "Specific"]
+damage = "2d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Bastard Sword"
+base_item = "Bastard Sword"
+summary = "Favored planetar weapon: Large +3 bastard sword shedding constant torchlight (20-ft. bright, 40-ft. shadowy)."
+page = 114
+
+[[equipment]]
+id = "Celestial Mace"
+name = "Celestial Mace"
+cost_gp = 50312.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Heavy Mace"
+base_item = "Heavy Mace"
+summary = "Favored astral deva weapon: Medium +3 disruption heavy mace shedding constant torchlight (20-ft. bright, 40-ft. shadowy)."
+page = 114
+
+[[equipment]]
+id = "Dart of the Phoenix"
+name = "Dart of the Phoenix"
+cost_gp = 99400.5
+weight_lb = 0.5
+type_tags = ["Weapon", "Ranged", "Simple", "Thrown", "Piercing", "Magic", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Dart"
+base_item = "Dart"
+summary = "+1 returning phoenix-fletched dart: throwing costs 1d4 temp Str damage; target struck must pass Fort DC 20 or be incinerated to ash (13d6 fire on save), reforming 2d6 rounds later with all fire damage restored."
+page = 114
+
+[[equipment]]
+id = "Demondoom"
+name = "Demondoom"
+cost_gp = 51512.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Martial", "Bludgeoning", "ColdIron", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Warhammer"
+base_item = "Warhammer"
+material = "Cold Iron"
+summary = "Cold iron +2 holy demon-bane warhammer: 1/day declare Blinding Strike before attacking a demon; on hit and SR check (1d20+15), blinds the demon as Power Word Blind."
+page = 115
+
+[[equipment]]
+id = "Hellpiercer"
+name = "Hellpiercer"
+cost_gp = 4007.0
+weight_lb = 0.1
+type_tags = ["Ammunition", "Piercing", "Silver", "Magic", "Specific"]
+slot = "none"
+summary = "Silvered +3 shocking burst arrow or bolt carrying a reservoir of Purified Couatl Venom ravage (Injury Fort DC 16, 2d4/4d4 Str to evil creatures, bypassing devil poison immunity)."
+page = 115
+
+[[equipment]]
+id = "Nightblade of Arvandor"
+name = "Nightblade of Arvandor"
+cost_gp = 44315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Longsword"
+base_item = "Longsword"
+summary = "Star-lit black steel +2 longsword: standard action fires ranged touch force stars equal to iterative ranged attacks (provokes AoO), each dealing 1d8 force damage (lethal to evil, half nonlethal to nonevil)."
+page = 115
+
+# ------------------------------------------------------------------------------
+# Section 7: Rings, Metamagic Rods & Staffs (10, p. 115)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Ring of Affliction"
+name = "Ring of Affliction"
+cost_gp = 72000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Feathered-serpent mithral ring: every natural or unarmed attack by the wearer forces an evil target to pass Fort DC 17 or contract a chosen BoED affliction (as the Affliction spell)."
+page = 115
+
+[[equipment]]
+id = "Ring of Solar Wings"
+name = "Ring of Solar Wings"
+cost_gp = 118000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Celestial-inscribed gold ring: wearer sprouts gleaming solar wings granting Fly 150 ft. (good); removing the ring in midair grants Feather Fall."
+page = 115
+
+[[equipment]]
+id = "Lesser Metamagic Rod of Consecrate"
+name = "Lesser Metamagic Rod of Consecrate"
+cost_gp = 3000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Rod"]
+slot = "none"
+summary = "3/day apply Consecrate Spell ([Good], half damage divine power) to spells up to 3rd level without increasing spell slot level."
+page = 115
+
+[[equipment]]
+id = "Metamagic Rod of Consecrate"
+name = "Metamagic Rod of Consecrate"
+cost_gp = 11000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Rod"]
+slot = "none"
+summary = "3/day apply Consecrate Spell ([Good], half damage divine power) to spells up to 6th level without increasing spell slot level."
+page = 115
+
+[[equipment]]
+id = "Greater Metamagic Rod of Consecrate"
+name = "Greater Metamagic Rod of Consecrate"
+cost_gp = 24500.0
+weight_lb = 5.0
+type_tags = ["Magic", "Rod"]
+slot = "none"
+summary = "3/day apply Consecrate Spell ([Good], half damage divine power) to spells up to 9th level without increasing spell slot level."
+page = 115
+
+[[equipment]]
+id = "Lesser Metamagic Rod of Purify"
+name = "Lesser Metamagic Rod of Purify"
+cost_gp = 3000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Rod"]
+slot = "none"
+summary = "3/day apply Purify Spell ([Good], 0 damage to good, half to neutral, +1 die step vs. evil outsiders) to spells up to 3rd level without increasing spell slot level."
+page = 115
+
+[[equipment]]
+id = "Metamagic Rod of Purify"
+name = "Metamagic Rod of Purify"
+cost_gp = 11000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Rod"]
+slot = "none"
+summary = "3/day apply Purify Spell ([Good], 0 damage to good, half to neutral, +1 die step vs. evil outsiders) to spells up to 6th level without increasing spell slot level."
+page = 115
+
+[[equipment]]
+id = "Greater Metamagic Rod of Purify"
+name = "Greater Metamagic Rod of Purify"
+cost_gp = 24500.0
+weight_lb = 5.0
+type_tags = ["Magic", "Rod"]
+slot = "none"
+summary = "3/day apply Purify Spell ([Good], 0 damage to good, half to neutral, +1 die step vs. evil outsiders) to spells up to 9th level without increasing spell slot level."
+page = 115
+
+[[equipment]]
+id = "Staff of Rapture"
+name = "Staff of Rapture"
+cost_gp = 73800.0
+weight_lb = 4.0
+type_tags = ["Magic", "Staff", "Weapon", "Melee", "Simple", "Double", "Bludgeoning", "Nonlethal"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Quarterstaff"
+base_item = "Quarterstaff"
+summary = "CL 12th ash staff (+1 nonlethal quarterstaff; 17-20 threat range vs. evil, glows like torch in a Cleric's hands): casts Divination (1 chg), Elation (1 chg), Vision of Heaven (1 chg), Atonement (2 chg), and Sword of Conscience (2 chg)."
+page = 115
+
+[[equipment]]
+id = "Sunstaff"
+name = "Sunstaff"
+cost_gp = 173300.0
+weight_lb = 2.0
+type_tags = ["Magic", "Staff", "Weapon", "Melee", "Simple", "Double", "Bludgeoning"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Quarterstaff"
+base_item = "Quarterstaff"
+material = "Darkwood"
+summary = "CL 16th bleached darkwood staff: free action transforms into +3 brilliant energy quarterstaff or back into staff form casting Bless (1 chg), Searing Light (1 chg), Shield Other (1 chg), and Crown of Flame (2 chg)."
+page = 115
+
+# ------------------------------------------------------------------------------
+# Section 8: Wondrous Items (7, p. 116)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Antimagic Shackles"
+name = "Antimagic Shackles"
+cost_gp = 132000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous"]
+slot = "wrist"
+summary = "Adamantine manacles fitting Small–Large creatures: project a 5-ft. Antimagic Field when fastened (Escape Artist DC 28, Break Str DC 40)."
+page = 116
+
+[[equipment]]
+id = "Incense of Consecration"
+name = "Incense of Consecration"
+cost_gp = 300.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Consumable incense: when burned in a censer or thurible, radiates a mobile 20-ft. Consecrate emanation for 6 hours."
+page = 116
+
+[[equipment]]
+id = "Starmantle Cloak"
+name = "Starmantle Cloak"
+cost_gp = 132000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Cloak"]
+slot = "body"
+summary = "Cascading starry mantle: sheds torchlight, renders wearer immune to nonmagical weapon attacks (destroying nonmagical weapons/missiles on contact), and grants Reflex DC 15 for half damage against magic weapon hits."
+page = 116
+
+[[equipment]]
+id = "Thurible of Consecration"
+name = "Thurible of Consecration"
+cost_gp = 5000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Deity-consecrated golden censer: when a Cleric of that deity burns Incense of Consecration inside it, doubles the Consecrate bonuses as if an altar were present."
+page = 116
+
+[[equipment]]
+id = "Trumpet of Doom"
+name = "Trumpet of Doom"
+cost_gp = 7185.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Instrument"]
+slot = "none"
+summary = "Engraved brass trumpet: 3/day sound a blare forcing all evil creatures within 100 ft. that hear it to pass Will DC 14 or be shaken for 1 minute."
+page = 116
+
+[[equipment]]
+id = "Trumpet of Healing"
+name = "Trumpet of Healing"
+cost_gp = 115440.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Instrument"]
+slot = "none"
+summary = "Full-round play (Perform [Wind] DC 15, affects nonevil allies other than player within 360 ft.): 3/day Cure Serious Wounds, Neutralize Poison, Remove Blindness/Deafness, or Remove Disease on all within 360 ft., plus 1/day Heal on one listener."
+page = 116
+
+[[equipment]]
+id = "Vambraces of Evil's Warding"
+name = "Vambraces of Evil's Warding"
+cost_gp = 18000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Bracer"]
+slot = "wrist"
+summary = "Rune-engraved golden bracers: ranged attacks by evil creatures against wearer take -4 penalty; deals 2d6 damage/round if donned by an evil creature."
+page = 116
+
+# ------------------------------------------------------------------------------
+# Section 9: Intelligent Magic Items (9, pp. 116–118)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Barsolidor, the Tyrant Bane"
+name = "Barsolidor, the Tyrant Bane"
+cost_gp = 52515.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific", "Intelligent"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Longsword"
+base_item = "Longsword"
+summary = "CG intelligent +3 longsword dedicated to overthrowing tyrants (speech/telepathy, Detect Evil, Magic Circle against Evil, Break Enchantment)."
+page = 116
+
+[[equipment]]
+id = "Caduceus"
+name = "Caduceus"
+cost_gp = 34950.0
+weight_lb = 4.0
+type_tags = ["Magic", "Staff", "Specific", "Intelligent"]
+slot = "weapon"
+summary = "NG intelligent Staff of Healing dedicated to relieving suffering and curing plagues."
+page = 117
+
+[[equipment]]
+id = "Ezrylon"
+name = "Ezrylon"
+cost_gp = 64810.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Magic", "Specific", "Intelligent"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Short Sword"
+base_item = "Short Sword"
+summary = "CG intelligent +2 demon-bane short sword paired with a +4 deflection AC ward."
+page = 117
+
+[[equipment]]
+id = "Hwyrr, the Clarion Harp"
+name = "Hwyrr, the Clarion Harp"
+cost_gp = 84000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Wondrous", "Instrument", "Specific", "Intelligent"]
+slot = "none"
+summary = "CG intelligent Harp of Charming imbued with celestial song and persuasion powers."
+page = 117
+
+[[equipment]]
+id = "Iasalas, the Watershod"
+name = "Iasalas, the Watershod"
+cost_gp = 48100.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Simple", "Double", "Bludgeoning", "Magic", "Specific", "Intelligent"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Quarterstaff"
+base_item = "Quarterstaff"
+summary = "LG intelligent +1/+1 ki focus quarterstaff granting Water Walk and aquatic mobility."
+page = 117
+
+[[equipment]]
+id = "Lunistra, the Heartstar"
+name = "Lunistra, the Heartstar"
+cost_gp = 71850.0
+weight_lb = 30.0
+armor_bonus = 9
+max_dex_bonus = 3
+armor_check_penalty = -3
+arcane_failure_percent = 25
+type_tags = ["Armor", "Medium", "Magic", "Metal", "Specific", "Intelligent"]
+slot = "body"
+proficiency = "ARMOR|Breastplate"
+base_item = "Breastplate"
+summary = "NG intelligent +4 soulfire breastplate guarding the wearer against death and negative energy."
+page = 117
+
+[[equipment]]
+id = "Seryl"
+name = "Seryl"
+cost_gp = 38900.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Ranged", "Martial", "Projectile", "Bow", "Composite", "Piercing", "Magic", "Specific", "Intelligent"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Longbow"
+base_item = "Composite Longbow"
+summary = "NG intelligent +2 merciful composite longbow (+4 Str rating) sworn to subdue foes without killing."
+page = 117
+
+[[equipment]]
+id = "Torvion, the Fifth Shield"
+name = "Torvion, the Fifth Shield"
+cost_gp = 49659.0
+weight_lb = 6.0
+armor_bonus = 5
+armor_check_penalty = 0
+arcane_failure_percent = 5
+type_tags = ["Shield", "Light", "Magic", "Metal", "Specific", "Intelligent"]
+slot = "shield"
+proficiency = "SHIELD|Shield (Light)"
+base_item = "Light Steel Shield"
+summary = "LG intelligent +4 angelic light steel shield forged in service of the Celestial Hebdomad."
+page = 118
+
+[[equipment]]
+id = "Zaethwar, the Sinflayer"
+name = "Zaethwar, the Sinflayer"
+cost_gp = 134025.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Exotic", "Reach", "Piercing", "Adamantine", "Magic", "Specific", "Intelligent"]
+damage = "2d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Spiked Chain"
+base_item = "Spiked Chain"
+material = "Adamantine"
+summary = "LG intelligent adamantine +5 holy spiked chain dedicated to scourging fiends."
+page = 118
+
+# ------------------------------------------------------------------------------
+# Section 10: Redeemed Magic Items (7, pp. 119–120)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Redeemed Demon Armor"
+name = "Redeemed Demon Armor"
+cost_gp = 52260.0
+weight_lb = 50.0
+armor_bonus = 12
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Metal", "Specific"]
+slot = "body"
+proficiency = "ARMOR|Full Plate"
+base_item = "Full Plate"
+summary = "Sanctified Demon Armor reshaped into archon/guardinal visage: +4 full plate granting +1 claw attacks (1d10) that inflict Sword of Conscience (Will DC 16); bestows 1 negative level on nongood wearers."
+page = 119
+
+[[equipment]]
+id = "Redeemed Unholy Weapon"
+name = "Redeemed Unholy Weapon"
+cost_gp = 18315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Longsword"
+base_item = "Longsword"
+summary = "Unholy weapon purified by exalted ritual into an equivalent Holy weapon (+2d6 holy damage vs. evil, 1 negative level on evil wielders)."
+page = 120
+
+[[equipment]]
+id = "Redeemed Nine Lives Stealer"
+name = "Redeemed Nine Lives Stealer"
+cost_gp = 23057.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Longsword"
+base_item = "Longsword"
+summary = "Nine Lives Saver: +2 longsword with 9 charges able to touch-cast Heal, Neutralize Poison, or Remove Disease on a living creature (1 negative level on evil wielders)."
+page = 120
+
+[[equipment]]
+id = "Redeemed Rod of the Viper"
+name = "Redeemed Rod of the Viper"
+cost_gp = 19000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Rod", "Weapon", "Melee", "Simple", "Bludgeoning", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Heavy Mace"
+base_item = "Heavy Mace"
+summary = "Rod of the Couatl: +2 heavy mace usable by good wielders; 1/day for 10 min head becomes a couatl delivering Purified Couatl Venom ravage (Fort DC 16, 2d4/4d4 Str to evil targets)."
+page = 120
+
+[[equipment]]
+id = "Redeemed Darkskull"
+name = "Redeemed Darkskull"
+cost_gp = 60000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Radiant alabaster skull projecting a continuous mobile 40-ft. Hallow emanation centered on the skull."
+page = 120
+
+[[equipment]]
+id = "Redeemed Robe of the Archmagi"
+name = "Redeemed Robe of the Archmagi"
+cost_gp = 75000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Robe"]
+slot = "body"
+summary = "Black Robe of the Archmagi purified into a gleaming white Robe of the Archmagi (+5 armor AC, SR 18, +4 resistance saves, +2 spell penetration) attuned to good arcane spellcasters."
+page = 120
+
+[[equipment]]
+id = "Redeemed Mace of Blood"
+name = "Redeemed Mace of Blood"
+cost_gp = 16012.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Heavy Mace"
+base_item = "Heavy Mace"
+summary = "Mace of Penitence: +3 heavy mace that upgrades to +4 merciful for 1 round whenever the good wielder sacrifices 1 hit point of self-inflicted blood."
+page = 120
+
+# ------------------------------------------------------------------------------
+# Section 11: Major Artifacts (5, pp. 118–119)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Cup of Al'Akbar"
+name = "Cup of Al'Akbar"
+cost_gp = 0.0
+weight_lb = 2.0
+type_tags = ["Magic", "Artifact"]
+slot = "none"
+summary = "Major Artifact: gem-set gold chalice turning water into Cure Light Wounds 7/day and casting Bless 1/day (CL 20th); inflicts 1 permanent Con drain/day on nongood keepers; paired with Talisman of Al'Akbar casts component-free Resurrection 3/week."
+page = 118
+
+[[equipment]]
+id = "Talisman of Al'Akbar"
+name = "Talisman of Al'Akbar"
+cost_gp = 0.0
+weight_lb = 0.5
+type_tags = ["Magic", "Artifact"]
+slot = "neck"
+summary = "Major Artifact: eight-pointed platinum star granting Remove Disease at will and Remove Curse 1/day (CL 20th); inflicts 1 permanent Con drain/day on nongood keepers; paired with Cup of Al'Akbar casts Resurrection 3/week."
+page = 118
+
+[[equipment]]
+id = "The Regalia of Good (Crown)"
+name = "The Regalia of Good (Crown)"
+cost_gp = 0.0
+weight_lb = 1.0
+type_tags = ["Magic", "Artifact"]
+slot = "head"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.WIS", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "book_of_exalted_deeds", reason = "Crown of Good" } } }, source = { source = "book_of_exalted_deeds", reason = "Crown of Good" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Deflection", source = { source = "book_of_exalted_deeds", reason = "Crown of Good" } } }, source = { source = "book_of_exalted_deeds", reason = "Crown of Good" } },
+]
+summary = "Major Artifact: mithral ray-crown granting +4 enhancement Wis, +4 deflection AC, SR 20, electricity immunity, Guidance at will, Heroes' Feast/Sending/Greater Status 3/day, and Globe of Invulnerability 1/day (CL 20th; wearer cannot lie; resonates with Orb/Scepter)."
+page = 119
+
+[[equipment]]
+id = "The Regalia of Good (Orb)"
+name = "The Regalia of Good (Orb)"
+cost_gp = 0.0
+weight_lb = 3.0
+type_tags = ["Magic", "Artifact"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.INT", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "book_of_exalted_deeds", reason = "Orb of Good" } } }, source = { source = "book_of_exalted_deeds", reason = "Orb of Good" } },
+]
+summary = "Major Artifact: mithral-caged crystal orb granting +4 enhancement Int, Turn Undead as 15th-level Cleric, Crystal Ball with Telepathy scrying, and Heal 1/day (CL 20th; resonates with Crown/Scepter)."
+page = 119
+
+[[equipment]]
+id = "The Regalia of Good (Scepter)"
+name = "The Regalia of Good (Scepter)"
+cost_gp = 0.0
+weight_lb = 5.0
+type_tags = ["Magic", "Artifact", "Rod"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "book_of_exalted_deeds", reason = "Scepter of Good" } } }, source = { source = "book_of_exalted_deeds", reason = "Scepter of Good" } },
+]
+summary = "Major Artifact: leaf-wreathed mithral scepter granting +4 enhancement Cha, mind-affecting immunity, unlimited Rod of Rulership, and Holy Smite (DC 19) & Searing Light 3/day each (CL 20th; resonates with Crown/Orb)."
+page = 119

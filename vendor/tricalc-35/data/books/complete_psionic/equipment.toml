@@ -1,0 +1,587 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Specific Psionic Weapons (Chapter 4, pp. 106–107)
+# ==============================================================================
+
+[[equipment]]
+id = "Chain of Convolution"
+name = "Chain of Convolution"
+cost_gp = 30705.0
+weight_lb = 10.0
+type_tags = ["Psionic", "Weapon", "Exotic", "Melee", "TwoHanded", "Piercing", "Reach"]
+damage = "2d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+base_item = "Chain (Spiked)"
+slot = "weapon"
+proficiency = "Chain (Spiked)"
+page = 106
+summary = "+2 crystalline spiked chain; standard action mental command 2/day grants Telekinetic Maneuver (bull rush, disarm, or trip only; ML 11th)."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "complete_psionic", reason = "Chain of Convolution" } } }, source = { source = "complete_psionic", reason = "Chain of Convolution" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "complete_psionic", reason = "Chain of Convolution" } } }, source = { source = "complete_psionic", reason = "Chain of Convolution" } },
+]
+
+[[equipment]]
+id = "Earth Hammer"
+name = "Earth Hammer"
+cost_gp = 12300.0
+weight_lb = 5.0
+type_tags = ["Psionic", "Weapon", "Martial", "Melee", "OneHanded", "Bludgeoning"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+base_item = "Warhammer"
+slot = "weapon"
+proficiency = "Warhammer"
+page = 106
+summary = "+1 thundering warhammer set with green crystals; strike ground as a standard action 3/day to trigger Stomp (20-ft. cone, Reflex DC 11 or prone + 1d4 nonlethal; ML 5th)."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "complete_psionic", reason = "Earth Hammer" } } }, source = { source = "complete_psionic", reason = "Earth Hammer" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "complete_psionic", reason = "Earth Hammer" } } }, source = { source = "complete_psionic", reason = "Earth Hammer" } },
+]
+
+[[equipment]]
+id = "Ethereal Reaver"
+name = "Ethereal Reaver"
+cost_gp = 40000.0
+weight_lb = 4.0
+type_tags = ["Psionic", "Weapon", "Martial", "Melee", "OneHanded", "Slashing"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+base_item = "Longsword"
+slot = "weapon"
+proficiency = "Longsword"
+page = 106
+summary = "+2 ghost touch longsword whose blade coexists on the Material and Ethereal Planes; wielder sees ethereal creatures within 60 ft. while drawn and strikes across both planes without miss chance (ML 11th)."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "complete_psionic", reason = "Ethereal Reaver" } } }, source = { source = "complete_psionic", reason = "Ethereal Reaver" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "complete_psionic", reason = "Ethereal Reaver" } } }, source = { source = "complete_psionic", reason = "Ethereal Reaver" } },
+]
+
+[[equipment]]
+id = "Flayer"
+name = "Flayer"
+cost_gp = 98315.0
+weight_lb = 10.0
+type_tags = ["Psionic", "Weapon", "Martial", "Melee", "TwoHanded", "Bludgeoning", "Adamantine"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+base_item = "Flail (Heavy)"
+slot = "weapon"
+proficiency = "Flail (Heavy)"
+material = "Adamantine"
+page = 106
+summary = "+2 adamantine heavy flail with four tentacle-like chains; deals +1d4 Intelligence damage on critical hits (or on hit by expending psionic focus, max 1/round) and bypasses hardness <20 and DR/adamantine (ML 15th)."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "complete_psionic", reason = "Flayer" } } }, source = { source = "complete_psionic", reason = "Flayer" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "complete_psionic", reason = "Flayer" } } }, source = { source = "complete_psionic", reason = "Flayer" } },
+]
+
+[[equipment]]
+id = "Lifequencher"
+name = "Lifequencher"
+cost_gp = 14800.0
+weight_lb = 6.0
+type_tags = ["Psionic", "Weapon", "Exotic", "Martial", "Melee", "OneHanded", "Slashing"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+base_item = "Sword (Bastard)"
+slot = "weapon"
+proficiency = "Sword (Bastard)"
+page = 107
+summary = "+1 sundering bastard sword; grants Improved Sunder while wielded and swift-action Stygian Weapon 3/day (next hit bestows 1d4 negative levels for 1 round; ML 7th)."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "complete_psionic", reason = "Lifequencher" } } }, source = { source = "complete_psionic", reason = "Lifequencher" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "complete_psionic", reason = "Lifequencher" } } }, source = { source = "complete_psionic", reason = "Lifequencher" } },
+]
+
+[[equipment]]
+id = "Quietus Stiletto"
+name = "Quietus Stiletto"
+cost_gp = 50308.0
+weight_lb = 2.0
+type_tags = ["Psionic", "Weapon", "Martial", "Melee", "Light", "Slashing"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 3
+wield = "Light"
+base_item = "Kukri"
+slot = "weapon"
+proficiency = "Kukri"
+page = 107
+summary = "+1 keen jade kukri; glows within 60 ft. of undead and functions as an undead disruption weapon despite slashing type (undead struck must make DC 14 Will save or be destroyed; ML 12th)."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "complete_psionic", reason = "Quietus Stiletto" } } }, source = { source = "complete_psionic", reason = "Quietus Stiletto" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "complete_psionic", reason = "Quietus Stiletto" } } }, source = { source = "complete_psionic", reason = "Quietus Stiletto" } },
+]
+
+[[equipment]]
+id = "Soul in Iron"
+name = "Soul in Iron"
+cost_gp = 52500.0
+weight_lb = 8.0
+type_tags = ["Psionic", "Weapon", "Martial", "Melee", "TwoHanded", "Slashing"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+base_item = "Greatsword"
+slot = "weapon"
+proficiency = "Greatsword"
+page = 107
+summary = "+2 collision undead bane greatsword (+5 planar damage; +4 enh and +2d6+5 damage vs. undead); sheds bright light and grants 1/day Stygian Erasure on wielder (remove 1 negative level; ML 11th)."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "complete_psionic", reason = "Soul in Iron" } } }, source = { source = "complete_psionic", reason = "Soul in Iron" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "Enhancement", source = { source = "complete_psionic", reason = "Soul in Iron (+2 enh +5 collision)" } } }, source = { source = "complete_psionic", reason = "Soul in Iron" } },
+]
+
+# ==============================================================================
+# Psicrowns (Chapter 4, pp. 107–108)
+# ==============================================================================
+
+[[equipment]]
+id = "Gossamer Assailant"
+name = "Psicrown of the Gossamer Assailant"
+cost_gp = 80438.0
+weight_lb = 0.5
+type_tags = ["Psionic", "Psicrown", "Head"]
+slot = "head"
+page = 107
+summary = "Jade-and-ectoplasm psicrown storing 550 PP; manifests Entangling Ectoplasm, Ectoplasmic Cocoon, Ectoplasmic Swarm, and Catapsi (ML 11th)."
+
+[[equipment]]
+id = "Stygian Diabolist"
+name = "Psicrown of the Stygian Diabolist"
+cost_gp = 75900.0
+weight_lb = 0.5
+type_tags = ["Psionic", "Psicrown", "Head"]
+slot = "head"
+page = 108
+summary = "Obsidian-and-ruby psicrown storing 550 PP; manifests Stygian Ray, Stygian Dominion, and Stygian Bolt (ML 11th)."
+
+# ==============================================================================
+# Crystal Masks (Chapter 4, pp. 108–109)
+# ==============================================================================
+
+[[equipment]]
+id = "Crystal Mask of Terror"
+name = "Crystal Mask of Terror"
+cost_gp = 5400.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Universal", "Crystal Mask", "Head"]
+slot = "head"
+page = 108
+summary = "Standard action 1/day (100-ft. line of sight): target suffers Cerebral Phantasm (Will DC 14 negates, or 3d6 nonlethal damage + dazed 1d4 rounds; ML 5th)."
+
+[[equipment]]
+id = "Crystal Mask of Visual Insight"
+name = "Crystal Mask of Visual Insight"
+cost_gp = 10800.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Universal", "Crystal Mask", "Head"]
+slot = "head"
+page = 109
+summary = "Swift action 3/day: ignore non-invisibility concealment (fog, darkness, shadow) of creatures within 30 ft. for 1 round as Moment of Insight (ML 3rd)."
+
+[[equipment]]
+id = "Crystal Mask of Otherworldly Gaze"
+name = "Crystal Mask of Otherworldly Gaze"
+cost_gp = 16200.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Universal", "Crystal Mask", "Head"]
+slot = "head"
+page = 109
+summary = "10-minute activation 1/day: project an Ethereal Agent sensor onto the Ethereal Plane to observe the Material Plane for up to 90 minutes (ML 9th)."
+
+[[equipment]]
+id = "Crystal Mask of Psychometry"
+name = "Crystal Mask of Psychometry"
+cost_gp = 23760.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Universal", "Crystal Mask", "Head"]
+slot = "head"
+page = 109
+summary = "1-minute activation 1/day: read psychic impressions in a 10-ft. radius for up to 11 minutes as Psychometry (ML 11th)."
+
+[[equipment]]
+id = "Crystal Mask of Deluded Perception"
+name = "Crystal Mask of Deluded Perception"
+cost_gp = 120000.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Universal", "Crystal Mask", "Cursed", "Head"]
+slot = "head"
+page = 108
+summary = "Hazardous parasitic crystal mask; grafts to face on donning (1d6 piercing; hardness 10, 50 hp shared with wearer) and inflicts recurring Cerebral Phantasm horrors unless removed via Bend Reality or Psychic Chirurgery."
+
+[[equipment]]
+id = "Crystal Mask of Entrenched Psyche"
+name = "Crystal Mask of Entrenched Psyche"
+cost_gp = 120000.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Universal", "Crystal Mask", "Cursed", "Head"]
+slot = "head"
+page = 108
+summary = "Hazardous restraint crystal mask; grafts onto wearer's face on donning and suppresses all psionic power and psi-like ability use as continuous Psychic Containment until removed."
+
+# ==============================================================================
+# Psychoactive Skins (Chapter 4, pp. 109–111)
+# ==============================================================================
+
+[[equipment]]
+id = "Skin of Ectoplasmic Armor"
+name = "Skin of Ectoplasmic Armor"
+cost_gp = 3000.0
+weight_lb = 2.0
+armor_bonus = 8
+max_dex_bonus = 2
+armor_check_penalty = -6
+arcane_failure_percent = 25
+type_tags = ["Psionic", "Universal", "Psychoactive Skin", "Armor", "Body"]
+slot = "body"
+page = 110
+summary = "Psychoactive skin granting +8 armor bonus to AC (max Dex +2, ACP -6, ASF 25%) with zero speed reduction; standard action to deploy or retract (ML 14th)."
+
+[[equipment]]
+id = "Skin of the Celestial"
+name = "Skin of the Celestial"
+cost_gp = 10000.0
+weight_lb = 2.0
+type_tags = ["Psionic", "Universal", "Psychoactive Skin", "Body"]
+slot = "body"
+page = 110
+summary = "Standard action 1/day for 7 rounds: gain celestial Planar Apotheosis (darkvision 60 ft., PR 12, acid/cold/electricity resist 10, smite evil 1/use +7 damage; ML 7th)."
+
+[[equipment]]
+id = "Skin of the Fiend"
+name = "Skin of the Fiend"
+cost_gp = 10000.0
+weight_lb = 2.0
+type_tags = ["Psionic", "Universal", "Psychoactive Skin", "Body"]
+slot = "body"
+page = 110
+summary = "Standard action 1/day for 7 rounds: gain fiendish Planar Apotheosis (darkvision 60 ft., PR 12, cold/fire resist 10, smite good 1/use +7 damage; ML 7th)."
+
+[[equipment]]
+id = "Skin of Power Damping"
+name = "Skin of Power Damping"
+cost_gp = 10800.0
+weight_lb = 2.0
+type_tags = ["Psionic", "Universal", "Psychoactive Skin", "Body"]
+slot = "body"
+page = 110
+summary = "Immediate action 3/day: minimize all variable numeric effects of the next power, PLA, spell, or SLA affecting wearer before end of next turn as Damp Power (ML 3rd)."
+
+[[equipment]]
+id = "Skin of Celestial Embrace"
+name = "Skin of Celestial Embrace"
+cost_gp = 48000.0
+weight_lb = 2.0
+type_tags = ["Psionic", "Universal", "Psychoactive Skin", "Body"]
+slot = "body"
+page = 109
+summary = "1-round activation 1/day for 15 rounds: gain celestial Planar Embrace (wings with fly speed = 2x land speed [good] and half-celestial SLAs for 7 HD; ML 15th)."
+
+[[equipment]]
+id = "Skin of Fiendish Embrace"
+name = "Skin of Fiendish Embrace"
+cost_gp = 48000.0
+weight_lb = 2.0
+type_tags = ["Psionic", "Universal", "Psychoactive Skin", "Body"]
+slot = "body"
+page = 110
+summary = "1-round activation 1/day for 15 rounds: gain fiendish Planar Embrace (wings with fly speed = land speed [average] and half-fiend SLAs for 7 HD; ML 15th)."
+
+# ==============================================================================
+# Stacked Psionatrices (Chapter 4, pp. 111–112)
+# ==============================================================================
+
+[[equipment]]
+id = "Psionatrix of Air Control"
+name = "Psionatrix of Air Control"
+cost_gp = 1620.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Psionatrix", "Neck"]
+slot = "neck"
+page = 111
+summary = "Stackable crystal disc (attaches to a Psychokinesis psionatrix, max 6 discs/stack); standard action 1/day manifests Control Air (ML 3rd)."
+
+[[equipment]]
+id = "Psionatrix of Animal Affinity"
+name = "Psionatrix of Animal Affinity"
+cost_gp = 1620.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Psionatrix", "Neck"]
+slot = "neck"
+page = 111
+summary = "Stackable crystal disc (Psychometabolism foundation); standard action 1/day manifests Animal Affinity (+4 enhancement to one ability for 3 min; ML 3rd)."
+
+[[equipment]]
+id = "Psionatrix of the Chameleon"
+name = "Psionatrix of the Chameleon"
+cost_gp = 1620.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Psionatrix", "Neck"]
+slot = "neck"
+page = 111
+summary = "Stackable crystal disc (Psychometabolism foundation); standard action 1/day manifests Chameleon (+10 enhancement to Hide for 30 min; ML 3rd)."
+
+[[equipment]]
+id = "Psionatrix of Clairvoyant Sense"
+name = "Psionatrix of Clairvoyant Sense"
+cost_gp = 1620.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Psionatrix", "Neck"]
+slot = "neck"
+page = 111
+summary = "Stackable crystal disc (Clairsentience foundation); standard action 1/day manifests Clairvoyant Sense (ML 3rd)."
+
+[[equipment]]
+id = "Psionatrix of Concealing Amorpha"
+name = "Psionatrix of Concealing Amorpha"
+cost_gp = 4050.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Psionatrix", "Neck"]
+slot = "neck"
+page = 111
+summary = "Stackable crystal disc (Metacreativity foundation); standard action 1/day manifests Greater Concealing Amorpha (50% concealment for 5 rounds; ML 5th)."
+
+[[equipment]]
+id = "Psionatrix of Damage Repair"
+name = "Psionatrix of Damage Repair"
+cost_gp = 1620.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Psionatrix", "Neck"]
+slot = "neck"
+page = 111
+summary = "Stackable crystal disc (Metacreativity foundation); standard action 1/day manifests Psionic Repair Damage (heals construct 3d8+3 hp; ML 3rd)."
+
+[[equipment]]
+id = "Psionatrix of Dimension Swap"
+name = "Psionatrix of Dimension Swap"
+cost_gp = 1620.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Psionatrix", "Neck"]
+slot = "neck"
+page = 112
+summary = "Stackable crystal disc (Psychoportation foundation); standard action 1/day manifests Dimension Swap (ML 3rd)."
+
+[[equipment]]
+id = "Psionatrix of False Sensory Input"
+name = "Psionatrix of False Sensory Input"
+cost_gp = 4050.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Psionatrix", "Neck"]
+slot = "neck"
+page = 112
+summary = "Stackable crystal disc (Telepathy foundation); standard action 1/day manifests False Sensory Input (Will DC 14; ML 5th)."
+
+[[equipment]]
+id = "Psionatrix of Levitation"
+name = "Psionatrix of Levitation"
+cost_gp = 1620.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Psionatrix", "Neck"]
+slot = "neck"
+page = 112
+summary = "Stackable crystal disc (Psychoportation foundation); standard action 1/day manifests Psionic Levitate (30 min; ML 3rd)."
+
+[[equipment]]
+id = "Psionatrix of Psychic Sensitivity"
+name = "Psionatrix of Psychic Sensitivity"
+cost_gp = 1620.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Psionatrix", "Neck"]
+slot = "neck"
+page = 112
+summary = "Stackable crystal disc (Clairsentience foundation); standard action 1/day manifests Sensitivity to Psychic Impressions (ML 3rd)."
+
+[[equipment]]
+id = "Psionatrix of Stunning Energy"
+name = "Psionatrix of Stunning Energy"
+cost_gp = 1620.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Psionatrix", "Neck"]
+slot = "neck"
+page = 112
+summary = "Stackable crystal disc (Psychokinesis foundation); standard action 1/day manifests Energy Stun (5-ft. burst, 2d6 energy + stun, DC 13; ML 3rd)."
+
+[[equipment]]
+id = "Psionatrix of Thought Reading"
+name = "Psionatrix of Thought Reading"
+cost_gp = 1620.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Psionatrix", "Neck"]
+slot = "neck"
+page = 112
+summary = "Stackable crystal disc (Telepathy foundation); standard action 1/day manifests Read Thoughts (Will DC 13; ML 3rd)."
+
+# ==============================================================================
+# Psionic Bands (Chapter 4, pp. 112–113)
+# ==============================================================================
+
+[[equipment]]
+id = "Bands of Extended Range"
+name = "Bands of Extended Range"
+cost_gp = 2000.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Universal", "Psionic Bands", "Wrist"]
+slot = "wrist"
+page = 112
+summary = "Continuous wrist bands that double the base range increment of all thrown weapons wielded by the wearer (ML 3rd)."
+
+[[equipment]]
+id = "Bands of the Blazing Arc"
+name = "Bands of the Blazing Arc"
+cost_gp = 6300.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Universal", "Psionic Bands", "Wrist"]
+slot = "wrist"
+page = 112
+summary = "Standard action 3/day: project a 15-ft. cone of fire dealing 3d4+3 fire damage (Reflex DC 13 half) as augmented Energy Arc (ML 5th)."
+
+[[equipment]]
+id = "Bands of the Electric Arc"
+name = "Bands of the Electric Arc"
+cost_gp = 6300.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Universal", "Psionic Bands", "Wrist"]
+slot = "wrist"
+page = 112
+summary = "Standard action 3/day: project a 15-ft. cone of electricity dealing 3d4 electricity damage (Reflex DC 15 half, +2 ML vs. PR) as augmented Energy Arc (ML 5th)."
+
+[[equipment]]
+id = "Bands of the Frozen Arc"
+name = "Bands of the Frozen Arc"
+cost_gp = 6300.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Universal", "Psionic Bands", "Wrist"]
+slot = "wrist"
+page = 112
+summary = "Standard action 3/day: project a 15-ft. cone of cold dealing 3d4+3 cold damage (Reflex DC 13 half) as augmented Energy Arc (ML 5th)."
+
+[[equipment]]
+id = "Bands of the Thundering Arc"
+name = "Bands of the Thundering Arc"
+cost_gp = 6300.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Universal", "Psionic Bands", "Wrist"]
+slot = "wrist"
+page = 112
+summary = "Standard action 3/day: project a 15-ft. cone of sonic energy dealing 3d4-3 sonic damage ignoring hardness (Reflex DC 13 half) as augmented Energy Arc (ML 5th)."
+
+[[equipment]]
+id = "Bands of Mindfire"
+name = "Bands of Mindfire"
+cost_gp = 11000.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Universal", "Psionic Bands", "Wrist"]
+slot = "wrist"
+page = 113
+summary = "Standard action melee touch 3/day: infect living target with Mindfire disease (Fort DC 14 negates, 1d4 Int damage immediately and daily; ML 5th)."
+
+[[equipment]]
+id = "Bands of Ethereal Abduction"
+name = "Bands of Ethereal Abduction"
+cost_gp = 47530.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Universal", "Psionic Bands", "Wrist"]
+slot = "wrist"
+page = 112
+summary = "Standard action 1/day: force target within Close range onto the Ethereal Plane for 11 rounds (Will DC 19 negates) as Ethereal Abduction (ML 11th)."
+
+# ==============================================================================
+# Other Universal Psionic Items (Chapter 4, pp. 113–115)
+# ==============================================================================
+
+[[equipment]]
+id = "Crystalline Spider Bead"
+name = "Crystalline Spider Bead"
+cost_gp = 1400.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Consumable"]
+slot = "none"
+page = 113
+summary = "Single-use thrown crystal bead (range up to 35 ft.); shatters at start of next round to summon an Ectoplasmic Swarm for 7 rounds (ML 7th)."
+
+[[equipment]]
+id = "Saddle of the Inspired Mount"
+name = "Saddle of the Inspired Mount"
+cost_gp = 5400.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Mount"]
+slot = "none"
+page = 114
+summary = "Resizing weightless saddle; activate 3/day for 3 minutes as Inspire Mount (+20 ft. mount speed, and rider may make a Mounted Combat Ride check once [+10 competence if possessing Mounted Combat] to negate a hit; ML 3rd)."
+
+[[equipment]]
+id = "Sandals of Springing"
+name = "Sandals of Springing"
+cost_gp = 6000.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Universal", "Feet", "Boot"]
+slot = "feet"
+page = 114
+summary = "Resizing leather sandals granting a continuous +15 enhancement bonus on Jump checks (ML 3rd)."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "Enhancement", source = { source = "complete_psionic", reason = "Sandals of Springing" } } }, source = { source = "complete_psionic", reason = "Sandals of Springing" } },
+]
+
+[[equipment]]
+id = "Crystal Anchor of Alertness"
+name = "Crystal Anchor of Alertness"
+cost_gp = 10000.0
+weight_lb = 8.0
+type_tags = ["Psionic", "Universal"]
+slot = "none"
+page = 113
+summary = "4-ft. crystal shaft; plant in ground (standard action) to grant all creatures within 30 ft. a +5 competence bonus on Listen and Spot checks (and shared alertness against flat-footedness; ML 7th)."
+
+[[equipment]]
+id = "Quiver of Energy"
+name = "Quiver of Energy"
+cost_gp = 15750.0
+weight_lb = 2.0
+type_tags = ["Psionic", "Universal", "Container"]
+slot = "none"
+page = 114
+summary = "Holds up to 20 arrows or bolts; projectiles stored for >=1 round deal +1d6 energy damage (cold, electricity, fire, or sonic, fixed at creation) on hit (ML 7th)."
+
+[[equipment]]
+id = "Quiver of Etherealness"
+name = "Quiver of Etherealness"
+cost_gp = 15750.0
+weight_lb = 2.0
+type_tags = ["Psionic", "Universal", "Container"]
+slot = "none"
+page = 114
+summary = "Holds up to 20 arrows or bolts; projectiles stored for >=1 round gain the Ghost Touch Force property as Ethereal Volley (ML 7th)."
+
+[[equipment]]
+id = "Shroud of Oblivion"
+name = "Shroud of Oblivion"
+cost_gp = 23700.0
+weight_lb = 3.0
+type_tags = ["Psionic", "Universal", "Body"]
+slot = "body"
+page = 115
+summary = "Standard action 1/day (spend 15 PP or DC 35 Use Psionic Device check): grants undead-like immunities and negative-energy affinity for 15 minutes as Stygian Veil (ML 15th)."
+
+[[equipment]]
+id = "Elemental Effigy"
+name = "Elemental Effigy"
+cost_gp = 25000.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Universal"]
+slot = "none"
+page = 113
+summary = "Stone statuette of an elemental steward (arctine, emberling, geodite, or tempestan); animates on command for up to 12 hours/week (reverts for 24 hours if slain; ML 11th)."

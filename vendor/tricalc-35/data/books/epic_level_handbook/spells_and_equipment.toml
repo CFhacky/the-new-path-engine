@@ -1,0 +1,3320 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Epic Level Handbook — Chapter 2: Epic Spells & Spell Seeds (pp. 71–117)
+# and Chapter 4: Epic Magic Items & Artifacts (pp. 123–154)
+#
+# Cross-Book Canonical Deduplication & Disambiguation Note:
+#   - Ring of Universal Energy Resistance (Minor / Greater) -> omitted (canonically
+#     reprinted and authored in magic_item_compendium).
+#   - Staff of Necromancy (Epic), Staff of Rapid Barrage (Epic), and Staff of
+#     Winter (Epic) -> disambiguated with "(Epic)" from non-epic staffs of the
+#     same base name in dmg, miniatures, and frostburn.
+#   - Virtual monster/item pseudo-weapons (Armor of the Abyssal Horde Claw Attack,
+#     Battleaxe/Longsword/Longspear/Shortspear (Epic Might), Leshay Weapon, Boulder)
+#     are stripped per .lst hygiene rules.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Epic Spells & 9th-Level Genesis (48 spells, ELH pp. 73–88, 117, 228)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Animus Blast"
+name = "Animus Blast"
+school = "Evocation"
+descriptors = ["Cold"]
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 50 (Seeds: Energy [cold], Animate Dead). 20-ft.-radius hemisphere burst deals 10d6 cold damage to enemies; up to 20 victims slain by the blast animate immediately as Medium skeletons under your indefinite control."
+page = 73
+profile = { casting_time = "standard", verbal = true, somatic = true, material_or_focus = false, range = "fixed", fixed_range_feet = 300, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Animus Blizzard"
+name = "Animus Blizzard"
+school = "Evocation"
+descriptors = ["Cold"]
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 78 (Seeds: Energy [cold], Animate Dead). 1-minute casting; 20-ft.-radius hemisphere burst deals 20d6 cold damage, and up to 5 victims slain by the blast animate immediately as wights under your control."
+page = 73
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "fixed", fixed_range_feet = 300, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Contingent Resurrection"
+name = "Contingent Resurrection"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 52 (Seeds: Life, Foresee; divine focus). Sets a contingent True Resurrection on a touched creature that triggers automatically 1 minute after the subject is slain (so long as remains exist), restoring full HP and prepared spells without level loss."
+page = 74
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = true, range = "touch", duration = "Contingent until expended, then instantaneous", instantaneous = false, discharged = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Create Living Vault"
+name = "Create Living Vault"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 58 (Seeds: Conjure, Animate, Transport; ritual + 10,000 XP, 100 days 11 minutes). Creates a Colossal sentient construct vault (50 ft. x 50 ft. x 10 ft. interior) attuned to your commands and capable of dimensional safekeeping."
+page = 74
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, xp_cost = 10000, range = "personal", duration = "Instantaneous", instantaneous = true, discharged = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Crown of Vermin"
+name = "Crown of Vermin"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 56 (Seeds: Summon, Slay). Surrounds you with a 10-ft.-radius aura of 1,000 venomous vermin that moves with you (granting concealment/cover at your option) and bites creatures entering the aura for 1 point of damage per insect expended (up to 1,000 total; Fortitude half)."
+page = 74
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "personal", duration = "20 rounds (D)", instantaneous = false, discharged = true, hit_point_damage = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Damnation"
+name = "Damnation"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting", "Teleportation"]
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 97 (Seeds: Transport, Compel, Afflict; 2,000 XP + melee touch attack). Hurls touched foe into the Abyss or Nine Hells (Will negates), inflicting -4 morale penalty against fiends and compelling it for 20 hours to believe it cannot leave."
+page = 75
+profile = { casting_time = "standard", verbal = true, somatic = true, material_or_focus = false, xp_cost = 2000, range = "touch", duration = "Instantaneous (20 hours for compulsion)", instantaneous = true, discharged = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Demise Unseen"
+name = "Demise Unseen"
+school = "Necromancy"
+subschool = "Figment"
+descriptors = ["Death", "Evil"]
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 80 (Seeds: Slay, Animate Dead, Delude; Dual Necromancy/Illusion). Instantly slays one target of up to 80 HD within 300 ft. (Fortitude negates) and animates it as a silent, illusory-clothed ghoul mimicking its living behavior so allies do not notice its death."
+page = 75
+profile = { casting_time = "standard", verbal = true, somatic = true, material_or_focus = false, range = "fixed", fixed_range_feet = 300, duration = "Instantaneous", instantaneous = true, discharged = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Dire Winter"
+name = "Dire Winter"
+school = "Evocation"
+descriptors = ["Cold"]
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 319 (Seed: Energy [weather/cold]; 10,000 XP). Unleashes a 1,000-ft.-radius blizzard emanation for 20 hours that deals 2d6 cold damage per round to all creatures and objects within the area (no save, no SR)."
+page = 76
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, xp_cost = 10000, range = "fixed", fixed_range_feet = 1000, duration = "20 hours", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Dragon Knight"
+name = "Dragon Knight"
+school = "Conjuration"
+subschool = "Summoning"
+descriptors = ["Fire"]
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 38 (Seed: Summon; ritual with 1 assistant expending a 5th-level slot). Summons one loyal adult red dragon within 75 ft. to fight or carry you for 20 rounds (D)."
+page = 76
+profile = { casting_time = "standard", verbal = true, somatic = true, material_or_focus = false, range = "fixed", fixed_range_feet = 75, duration = "20 rounds (D)", instantaneous = false, discharged = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Dragon Strike"
+name = "Dragon Strike"
+school = "Conjuration"
+subschool = "Summoning"
+descriptors = ["Fire"]
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 50 (Seed: Summon; ritual + 2,000 XP). Summons ten adult red dragons within 75 ft. to obey your commands and fight your enemies for 20 rounds (D)."
+page = 76
+profile = { casting_time = "standard", verbal = true, somatic = true, material_or_focus = false, xp_cost = 2000, range = "fixed", fixed_range_feet = 75, duration = "20 rounds (D)", instantaneous = false, discharged = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Dreamscape"
+name = "Dreamscape"
+school = "Conjuration"
+subschool = "Teleportation"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 29 (Seed: Transport). Transports you and up to 1,000 lb. of touched willing creatures physically into the Region of Dreams to travel rapidly to another waking destination."
+page = 76
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "touch", duration = "Instantaneous (D)", instantaneous = true, discharged = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Eclipse"
+name = "Eclipse"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 42 (Seeds: Conjure, Animate, Transport; 2,000 XP, 10 minutes). Conjures an orbital disc in space that casts a 5-mile-radius solar eclipse centered on you (moving with you) for up to 8 hours (D)."
+page = 77
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, xp_cost = 2000, range = "fixed", fixed_range_feet = 1056000, duration = "Up to 8 hours (D)", instantaneous = false, discharged = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Eidolon"
+name = "Eidolon"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 79 (Seeds: Conjure, Transform, Contact; 2,500 XP + 10 temporary negative levels while active). Creates an autonomous 21st-level duplicate of yourself (with copies of non-epic gear and spells) that obeys you telepathically for 8 hours."
+page = 77
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, xp_cost = 2500, range = "fixed", fixed_range_feet = 5, duration = "8 hours", instantaneous = false, discharged = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Enslave"
+name = "Enslave"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 80 (Seed: Compel; ritual + 2,500 XP). Permanently enslaves one living creature within 75 ft. as Dominate Monster with permanent telepathic bond across any distance on the same plane (Will negates)."
+page = 77
+profile = { casting_time = "standard", verbal = true, somatic = true, material_or_focus = false, xp_cost = 2500, range = "fixed", fixed_range_feet = 75, duration = "Permanent", instantaneous = false, discharged = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Epic Counterspell"
+name = "Epic Counterspell"
+school = "Abjuration"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 69 (Seed: Dispel). Ready to automatically counterspell any non-epic spell (or dispel check +30 against an epic spell) cast by a target within 300 ft. without needing to identify or match the spell."
+page = 78
+profile = { casting_time = "standard", verbal = true, somatic = true, material_or_focus = false, range = "fixed", fixed_range_feet = 300, duration = "Instantaneous", instantaneous = true, discharged = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Epic Mage Armor"
+name = "Epic Mage Armor"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Force"]
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 46 (Seed: Armor). Surrounds touched creature with an intangible force field granting a +20 armor bonus to AC (effective against incorporeal touch attacks, with 0 ACP and 0% ASF) for 24 hours (D)."
+page = 78
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "touch", duration = "24 hours (D)", instantaneous = false, discharged = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Epic Repulsion"
+name = "Epic Repulsion"
+school = "Abjuration"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 52 (Seed: Ward). Permanently wards a touched creature or object against one designated creature type (such as dragons, undead, or evil outsiders); creatures of that type cannot approach or attack the warded subject unless they overcome SR."
+page = 78
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "touch", duration = "Permanent", instantaneous = false, discharged = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Epic Spell Reflection"
+name = "Epic Spell Reflection"
+school = "Abjuration"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 68 (Seed: Reflect; 10,000 XP, 41 days 11 minutes). Permanently wards a touched creature or object to automatically reflect all 1st- through 9th-level spells targeted at the subject back upon their caster."
+page = 79
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, xp_cost = 10000, range = "touch", duration = "Permanent", instantaneous = false, discharged = false, harmless_or_willing = true, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Eternal Freedom"
+name = "Eternal Freedom"
+school = "Abjuration"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 150 (Seed: Ward; ritual + 3,000 XP). Touched creature or object (up to 2,000 lb.) becomes permanently immune to Entangle, Hold, Imprisonment, Paralysis, Petrification, Sleep, Slow, Stunning, Temporal Stasis, and Web."
+page = 79
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, xp_cost = 3000, range = "touch", duration = "Permanent", instantaneous = false, discharged = false, harmless_or_willing = true, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Gathering of Maggots"
+name = "Gathering of Maggots"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 49 (Seeds: Life, Transform, Summon; 7 days, divine focus). Reincarnates/transforms a deceased evil spellcaster's corpse in a swarm-filled grave into a Worm that Walks retaining all spellcasting and memories."
+page = 228
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = true, range = "touch", duration = "Permanent", instantaneous = false, discharged = false, harmless_or_willing = true, defense = { save = "fortitude", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Genesis"
+name = "Genesis"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 9, Wizard = 9 }
+domains = ["Creation"]
+is_psionic = false
+summary = "Cast on the Ethereal Plane (1 week casting; crystalline sphere material component + 5,000 XP) to nucleate a finite demiplane that grows 1 ft./day to a 180-ft. radius (or enlarges an existing demiplane by +180 ft. radius) with caster-defined atmosphere, temperature, water, and terrain."
+page = 117
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = true, xp_cost = 5000, range = "fixed", fixed_range_feet = 180, duration = "Instantaneous", instantaneous = true, discharged = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Greater Ruin"
+name = "Greater Ruin"
+school = "Transmutation"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 59 (Seed: Destroy; 2,000 XP). Disintegrates one target creature or 10-ft. cube within 12,000 ft. for 35d6 damage (Fortitude half; reduced to dust at 0 HP)."
+page = 79
+profile = { casting_time = "standard", verbal = true, somatic = true, material_or_focus = false, xp_cost = 2000, range = "fixed", fixed_range_feet = 12000, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, affects_objects = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Greater Spell Resistance"
+name = "Greater Spell Resistance"
+school = "Transmutation"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 45 (Seed: Fortify; ritual). Grants touched creature Spell Resistance 35 for 20 hours."
+page = 80
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "touch", duration = "20 hours", instantaneous = false, discharged = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Hellball"
+name = "Hellball"
+school = "Evocation"
+descriptors = ["Acid", "Electricity", "Fire", "Sonic"]
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 90 (Seed: Energy; 200 XP + 10d6 backlash damage to caster). 40-ft.-radius spread within 300 ft. deals 10d6 acid + 10d6 fire + 10d6 electricity + 10d6 sonic damage (40d6 total; Reflex half)."
+page = 80
+profile = { casting_time = "standard", verbal = true, somatic = true, material_or_focus = false, xp_cost = 200, range = "fixed", fixed_range_feet = 300, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Kinetic Control"
+name = "Kinetic Control"
+school = "Abjuration"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 100 (Seeds: Ward, Reflect). Absorbs up to 150 points of bludgeoning/piercing/slashing physical melee or ranged damage (DR 50/— until 150 absorbed) and lets you discharge stored kinetic points on melee touch attacks."
+page = 80
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "personal", duration = "12 hours or until discharged", instantaneous = false, discharged = true, hit_point_damage = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Let Go of Me"
+name = "Let Go of Me"
+school = "Transmutation"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 43 (Seed: Destroy; no verbal or somatic components, cast as a free/quickened action while grappled or pinned). Deals 20d6 damage to one creature or force grappling you (Fortitude half)."
+page = 81
+profile = { casting_time = "swift", verbal = false, somatic = false, material_or_focus = false, range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Living Lightning"
+name = "Living Lightning"
+school = "Evocation"
+descriptors = ["Electricity"]
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 140 (Seeds: Energy, Animate, Sentience/Contact; no components). Creates a sentient 10d6 lightning bolt that can cast itself repeatedly using your Spellcraft ranks (capable of casting other epic spells you know until your epic slots are exhausted)."
+page = 81
+profile = { casting_time = "standard", verbal = false, somatic = false, material_or_focus = false, range = "fixed", fixed_range_feet = 300, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Lord of Nightmares"
+name = "Lord of Nightmares"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 50 (Seeds: Summon, Transform; 1,000 XP). Summons a Dream Larva abomination's avatar/aspect or transforms you/summoned horror within 75 ft. for 20 rounds."
+page = 81
+profile = { casting_time = "standard", verbal = true, somatic = true, material_or_focus = false, xp_cost = 1000, range = "fixed", fixed_range_feet = 75, duration = "20 rounds", instantaneous = false, discharged = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Mass Frog"
+name = "Mass Frog"
+school = "Transmutation"
+subschool = "Polymorph"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 55 (Seed: Transform). Permanently transforms all Medium or smaller living foes within a 40-ft.-radius hemisphere (within 300 ft.) into harmless frogs as Baleful Polymorph (Fortitude negates)."
+page = 81
+profile = { casting_time = "standard", verbal = true, somatic = true, material_or_focus = false, range = "fixed", fixed_range_feet = 300, duration = "Permanent", instantaneous = false, discharged = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Momento Mori"
+name = "Momento Mori"
+school = "Necromancy"
+descriptors = ["Death"]
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 86 (Seed: Slay; quickened, no verbal or somatic components). Thought-cast death spell slaying one living creature of up to 160 HD within 300 ft. (Fortitude partial: 3d6+20 damage on a successful save)."
+page = 82
+profile = { casting_time = "swift", verbal = false, somatic = false, material_or_focus = false, range = "fixed", fixed_range_feet = 300, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Mummy Dust"
+name = "Mummy Dust"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 35 (Seed: Animate Dead; mummy dust material component + 2,000 XP). Sprinkled dust instantaneously creates two 18-HD Large mummies adjacent to you under your permanent spoken command."
+page = 82
+profile = { casting_time = "standard", verbal = true, somatic = true, material_or_focus = true, xp_cost = 2000, range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Nailed to the Sky"
+name = "Nailed to the Sky"
+school = "Conjuration"
+subschool = "Teleportation"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 62 (Seed: Transport; 1,000 XP). Teleports a target creature or object (up to 1,000 lb.) within 300 ft. into high vacuum orbit around the planet (Will negates), dealing 2d6 cold and 1d4 vacuum damage per round plus suffocation."
+page = 82
+profile = { casting_time = "standard", verbal = true, somatic = true, material_or_focus = false, xp_cost = 1000, range = "fixed", fixed_range_feet = 300, duration = "Instantaneous", instantaneous = true, discharged = false, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Origin of Species: Achaierai"
+name = "Origin of Species: Achaierai"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 38 (Seeds: Conjure, Life, Fortify; divine focus + 10,000 XP, 100 days 11 minutes). Creates a true breeding specimen of a new permanent species (exemplified by an Achaierai)."
+page = 83
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = true, xp_cost = 10000, range = "personal", duration = "Permanent", instantaneous = false, discharged = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Peripety"
+name = "Peripety"
+school = "Abjuration"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 27 (Seed: Reflect). For 12 hours, ranged weapon attacks (arrows, bolts, thrown weapons) aimed at you automatically rebound back upon the attacker at the same attack roll."
+page = 83
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "personal", duration = "12 hours", instantaneous = false, discharged = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Pestilence"
+name = "Pestilence"
+school = "Conjuration/Necromancy"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 104 (Seeds: Afflict, Destroy; ritual + 2,000 XP, 10 minutes). Infects every living creature and plant within a 1,000-ft.-radius hemisphere with slimy doom disease (Fortitude negates; 1d4 Con damage/day, no incubation period)."
+page = 84
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, xp_cost = 2000, range = "personal", duration = "Instantaneous", instantaneous = true, discharged = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Rain of Fire"
+name = "Rain of Fire"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 50 (Seed: Energy [weather/fire]). Calls down a blazing firestorm across a 2-mile-radius emanation for 20 hours, dealing 1 point of fire damage per round to everything in the open (Reflex negates each round; ignites combustibles)."
+page = 84
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "personal", duration = "20 hours", instantaneous = false, discharged = false, hit_point_damage = true, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Raise Island"
+name = "Raise Island"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 38 (Seed: Conjure; ritual + 10,000 XP, 65 days 11 minutes). Permanently raises a new 100-ft.-radius hemispherical stone/soil island from the seabed to rise above the waves."
+page = 84
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, xp_cost = 10000, range = "personal", duration = "Permanent", instantaneous = false, discharged = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Ruin"
+name = "Ruin"
+school = "Transmutation"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 27 (Seed: Destroy; 2,000 XP, 1 full round). Disintegrates one target creature or up to a 10-ft. cube of nonliving matter within 12,000 ft. for 20d6 damage (Fortitude half)."
+page = 85
+profile = { casting_time = "full_round", verbal = true, somatic = true, material_or_focus = false, xp_cost = 2000, range = "fixed", fixed_range_feet = 12000, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, affects_objects = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Safe Time"
+name = "Safe Time"
+school = "Conjuration"
+subschool = "Teleportation"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 64 (Seeds: Transport, Foresee). Contingent ward on you or a touched creature that automatically shifts the subject out of the timestream into static time for 1 round when a lethal or catastrophic trigger occurs."
+page = 85
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "touch", duration = "Contingent until expended, then 1 round", instantaneous = false, discharged = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Soul Dominion"
+name = "Soul Dominion"
+school = "Divination"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 72 (Seeds: Reveal, Contact, Compel; Dual Divination/Enchantment). Scry a living creature anywhere on the plane and take complete Magic Jar-style control of its body for 20 minutes (D) while your own body lies in a trance (Will negates)."
+page = 85
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "unknown", duration = "20 minutes (D)", instantaneous = false, discharged = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Soul Scry"
+name = "Soul Scry"
+school = "Divination"
+subschool = "Scrying"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 55 (Seeds: Reveal, Contact). Perceive directly through a distant creature's senses (sight, hearing, touch, and surface thoughts) for 20 minutes (D) without creating a detectable scrying sensor (Will negates)."
+page = 86
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "unknown", duration = "20 minutes (D)", instantaneous = false, discharged = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Spell Worm"
+name = "Spell Worm"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 45 (Seed: Compel). Plants a subtle mental compulsion in a target within 75 ft. (Will negates) forcing it to quietly expend one highest-available spell slot per round each round for up to 20 hours."
+page = 86
+profile = { casting_time = "standard", verbal = true, somatic = true, material_or_focus = false, range = "fixed", fixed_range_feet = 75, duration = "20 hours or until completed", instantaneous = false, discharged = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Summon Behemoth"
+name = "Summon Behemoth"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 72 (Seed: Summon). Summons one Behemoth Eagle or Behemoth Gorilla within 75 ft. to attack your opponents to the best of its ability for 20 rounds (D)."
+page = 86
+profile = { casting_time = "standard", verbal = true, somatic = true, material_or_focus = false, range = "fixed", fixed_range_feet = 75, duration = "20 rounds (D)", instantaneous = false, discharged = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Superb Dispelling"
+name = "Superb Dispelling"
+school = "Abjuration"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 59 (Seed: Dispel; 10d6 backlash damage to caster). Targeted Greater Dispel Magic within 300 ft. with a maximum dispel check bonus of +40 (1d20 + min(CL, 40))."
+page = 86
+profile = { casting_time = "standard", verbal = true, somatic = true, material_or_focus = false, range = "fixed", fixed_range_feet = 300, duration = "Instantaneous", instantaneous = true, discharged = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Time Duplicate"
+name = "Time Duplicate"
+school = "Conjuration"
+subschool = "Teleportation"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 71 (Seed: Transport; quickened/free action). Snatches your own self from 1 round in the future so two versions of you act together this round; you then spend the next round absent because you were pulled back in time."
+page = 87
+profile = { casting_time = "swift", verbal = true, somatic = true, material_or_focus = false, range = "personal", duration = "1 round", instantaneous = false, discharged = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Vengeful Gaze of God"
+name = "Vengeful Gaze of God"
+school = "Transmutation"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 419 (Seed: Destroy; 200d6 backlash damage to caster). Deals 305d6 disintegration damage to one target creature or 10-ft. cube in line of sight within 12,000 ft. (Fortitude half)."
+page = 87
+profile = { casting_time = "standard", verbal = true, somatic = true, material_or_focus = false, range = "fixed", fixed_range_feet = 12000, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, affects_objects = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Verdigris"
+name = "Verdigris"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 58 (Seed: Conjure). Tsunami of sudden plant growth across a 100-ft.-radius hemisphere within 300 ft. deals 10d6 crushing/slashing damage to creatures and structures (Reflex half) and leaves dense jungle for 24 hours."
+page = 87
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "fixed", fixed_range_feet = 300, duration = "24 hours", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, affects_objects = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Verdigris Tsunami"
+name = "Verdigris Tsunami"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 170 (Seed: Conjure; ritual + 2,000 XP, 10 minutes). Permanent 1,000-ft.-radius hemisphere of colossal forest growth within 1,500 ft. dealing 40d6 damage to all creatures and buildings in the area (Reflex half)."
+page = 88
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, xp_cost = 2000, range = "fixed", fixed_range_feet = 1500, duration = "Permanent", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, affects_objects = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = false } }
+
+# ------------------------------------------------------------------------------
+# Section 2: Epic Spell Seeds (24 seeds, ELH pp. 90–106)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Seed: Afflict"
+name = "Seed: Afflict"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Base Spellcraft DC 14 (1-minute casting, range 300 ft., 20-hr duration, Will negates, SR yes). Imposes a -2 morale penalty on attacks, saves, and checks, blinds/deafens a sense, or inflicts ability/level/SR penalties (+2 to +4 DC per extra point)."
+page = 90
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "fixed", fixed_range_feet = 300, duration = "20 hours", instantaneous = false, discharged = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Seed: Animate"
+name = "Seed: Animate"
+school = "Transmutation"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Base Spellcraft DC 25 (1-minute casting, range 300 ft., 20 rounds). Animates up to 20 cu. ft. (or 1 Medium animated object / elemental matter) to obey your commands (+2 DC per +1 HD or size step)."
+page = 91
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "fixed", fixed_range_feet = 300, duration = "20 rounds", instantaneous = false, discharged = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Seed: Animate Dead"
+name = "Seed: Animate Dead"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Base Spellcraft DC 23 (1-minute casting, touch, instantaneous). Creates up to 20 HD of skeletons/zombies (or higher-tier undead such as ghouls, shadows, wights, wraiths, mummies, spectres, mohrgs, devourers at increased DC)."
+page = 91
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Seed: Armor"
+name = "Seed: Armor"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Force"]
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Base Spellcraft DC 14 (1-minute casting, touch, 24 hours). Grants a +4 armor bonus (made of force) or +2 natural armor bonus to AC (+2 DC per additional +1 armor bonus)."
+page = 92
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "touch", duration = "24 hours (D)", instantaneous = false, discharged = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Seed: Banish"
+name = "Seed: Banish"
+school = "Abjuration"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Base Spellcraft DC 27 (1-minute casting, range 75 ft., instantaneous, Will negates, SR yes). Forces extraplanar creatures totaling up to 14 HD back to their home planes (+1 DC per additional +1 HD)."
+page = 93
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "fixed", fixed_range_feet = 75, duration = "Instantaneous", instantaneous = true, discharged = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Seed: Compel"
+name = "Seed: Compel"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Base Spellcraft DC 19 (1-minute casting, range 75 ft., 20 hours, Will negates, SR yes). Compels a living creature to follow a reasonable course of action as Suggestion (or full Dominate/unreasonable commands at +6/+10 DC)."
+page = 93
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "fixed", fixed_range_feet = 75, duration = "20 hours", instantaneous = false, discharged = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Seed: Conceal"
+name = "Seed: Conceal"
+school = "Illusion"
+subschool = "Glamer"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Base Spellcraft DC 17 (1-minute casting, touch, 200 minutes [D]). Renders subject invisible as Greater Invisibility, blocks divination scrying, or hides locations from magical detection."
+page = 94
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "touch", duration = "200 minutes (D)", instantaneous = false, discharged = false, harmless_or_willing = true, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Seed: Conjure"
+name = "Seed: Conjure"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Base Spellcraft DC 21 (1-minute casting, range 0 ft., 8 hours). Creates up to 20 cu. ft. of nonmagical unattended matter (vegetable, stone, base/precious metal, or plant terrain)."
+page = 95
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "personal", duration = "8 hours", instantaneous = false, discharged = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Seed: Contact"
+name = "Seed: Contact"
+school = "Divination"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Base Spellcraft DC 23 (1-minute casting, telepathic bond across planes, 200 minutes). Forges two-way telepathic communication (or bestows sentience/mental link when combined with other seeds)."
+page = 95
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "unknown", duration = "200 minutes", instantaneous = false, discharged = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Seed: Delude"
+name = "Seed: Delude"
+school = "Illusion"
+subschool = "Figment"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Base Spellcraft DC 14 (1-minute casting, range 1,200 ft., 20 hours, Will disbelief). Creates full-sensory visual, auditory, olfactory, thermal, and tactile illusions."
+page = 96
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "fixed", fixed_range_feet = 1200, duration = "20 hours (D)", instantaneous = false, discharged = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Seed: Destroy"
+name = "Seed: Destroy"
+school = "Transmutation"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Base Spellcraft DC 29 (1-minute casting, range 1,200 ft., instantaneous, Fortitude half, SR yes). Deals 20d6 disintegration damage to one target or 10-ft. cube (+2 DC per +1d6 damage)."
+page = 96
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "fixed", fixed_range_feet = 1200, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, affects_objects = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Seed: Dispel"
+name = "Seed: Dispel"
+school = "Abjuration"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Base Spellcraft DC 19 (1-minute casting, range 300 ft., instantaneous). Targeted/counterspell dispel with 1d20 + 10 dispel check (+1 DC per +1 to maximum dispel check modifier)."
+page = 97
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "fixed", fixed_range_feet = 300, duration = "Instantaneous", instantaneous = true, discharged = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Seed: Energy"
+name = "Seed: Energy"
+school = "Evocation"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Base Spellcraft DC 19 (acid, cold, electricity, fire, or sonic; Reflex half, SR yes). Unleashes a 10d6 bolt/cone/burst, imbues weapons/emanations with energy, or shapes epic weather (base DC 25)."
+page = 97
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "fixed", fixed_range_feet = 300, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Seed: Foresee"
+name = "Seed: Foresee"
+school = "Divination"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Base Spellcraft DC 17 (1-minute casting, personal). Receives prophetic answers as Commune/Foresight or triggers contingent epic spells upon specified conditions."
+page = 99
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "personal", duration = "Instantaneous", instantaneous = true, discharged = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Seed: Fortify"
+name = "Seed: Fortify"
+school = "Transmutation"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Base Spellcraft DC 17 (1-minute casting, touch, 20 hours). Grants +1 enhancement to an ability score/save, temporary HP, spell resistance (base DC 27 for SR 25), damage reduction, or age-category/hardness increases."
+page = 99
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "touch", duration = "20 hours", instantaneous = false, discharged = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Seed: Heal"
+name = "Seed: Heal"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Base Spellcraft DC 25 (1-minute casting, touch, instantaneous, divine focus). Channels positive energy as Heal (restoring up to 200 HP and curing conditions; harms undead on Will half)."
+page = 100
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = true, range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, harmless_or_willing = true, defense = { save = "will", on_save = "half", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Seed: Life"
+name = "Seed: Life"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Base Spellcraft DC 27 (1-minute casting, touch, instantaneous, divine focus). Restores life and full vigor to a creature dead up to 200 years as Resurrection (or bestows true life on conjured matter)."
+page = 101
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = true, range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Seed: Reflect"
+name = "Seed: Reflect"
+school = "Abjuration"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Base Spellcraft DC 27 (1-minute casting, personal, 12 hours). Reflects targeted spells (1st level base, +4 DC per additional spell level), ranged attacks, or melee attacks back upon the attacker."
+page = 101
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "personal", duration = "12 hours", instantaneous = false, discharged = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Seed: Reveal"
+name = "Seed: Reveal"
+school = "Divination"
+subschool = "Scrying"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Base Spellcraft DC 19 (1-minute casting). Pierces illusions as True Seeing or scries remote locations and creatures across planar boundaries."
+page = 102
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "unknown", duration = "20 minutes (D)", instantaneous = false, discharged = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Seed: Slay"
+name = "Seed: Slay"
+school = "Necromancy"
+descriptors = ["Death"]
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Base Spellcraft DC 25 (1-minute casting, range 300 ft., instantaneous, Fortitude partial, SR yes). Snuffs out life force of one living creature up to 80 HD (3d6+20 damage on save) or inflicts 2d4 negative levels."
+page = 102
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "fixed", fixed_range_feet = 300, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Seed: Summon"
+name = "Seed: Summon"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Base Spellcraft DC 14 (1-minute casting, range 75 ft., 20 rounds [D]). Summons a CR 2 outsider/creature (+2 DC per +1 CR, or doubles summoned count at +4/+8 DC)."
+page = 103
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "fixed", fixed_range_feet = 75, duration = "20 rounds (D)", instantaneous = false, discharged = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Seed: Transform"
+name = "Seed: Transform"
+school = "Transmutation"
+subschool = "Polymorph"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Base Spellcraft DC 21 (1-minute casting, range 300 ft., permanent, Fortitude negates, SR yes). Transforms a creature or inanimate object into another form of up to 15 HD (+2 DC per +1 HD; +5/+10 DC for Ex/Su abilities)."
+page = 103
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "fixed", fixed_range_feet = 300, duration = "Permanent (D)", instantaneous = false, discharged = false, affects_objects = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Seed: Transport"
+name = "Seed: Transport"
+school = "Conjuration"
+subschool = "Teleportation"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Base Spellcraft DC 27 (1-minute casting, touch, instantaneous). Teleports caster and up to 50 lb. anywhere on the same plane without error (+2 DC for interplanar travel, +4 DC for time-stream travel)."
+page = 105
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, harmless_or_willing = true, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Seed: Ward"
+name = "Seed: Ward"
+school = "Abjuration"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Base Spellcraft DC 14 (1-minute casting, touch, 24 hours). Protects against physical damage (DR 5/magic), energy damage (5/round), designated creature types, or specific spell levels/ranges."
+page = 105
+profile = { casting_time = "longer", verbal = true, somatic = true, material_or_focus = false, range = "touch", duration = "24 hours", instantaneous = false, discharged = false, harmless_or_willing = true, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+# ------------------------------------------------------------------------------
+# Section 3: Epic Armor, Shield & Weapon Modifiers (45, ELH pp. 124–131)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "PLUS6A"
+name = "+6 (Enhancement to Armor)"
+plus = 6
+cost_gp = 360000.0
+type_tags = ["Enhancement", "Magic", "Epic", "Armor"]
+item_types = ["Masterwork", "Enhancement", "Magic", "Epic", "Plus6"]
+replaces = ["PLUS1A", "PLUS2A", "PLUS3A", "PLUS4A", "PLUS5A", "PLUS7A", "PLUS8A", "PLUS9A", "PLUS10A"]
+page = 125
+summary = "+6 epic enhancement bonus to armor AC (epic armor pricing = 10,000 gp x effective bonus squared; requires masterwork armor)."
+
+[[equipment_modifiers]]
+id = "PLUS7A"
+name = "+7 (Enhancement to Armor)"
+plus = 7
+cost_gp = 490000.0
+type_tags = ["Enhancement", "Magic", "Epic", "Armor"]
+item_types = ["Masterwork", "Enhancement", "Magic", "Epic", "Plus7"]
+replaces = ["PLUS1A", "PLUS2A", "PLUS3A", "PLUS4A", "PLUS5A", "PLUS6A", "PLUS8A", "PLUS9A", "PLUS10A"]
+page = 125
+summary = "+7 epic enhancement bonus to armor AC (490,000 gp base; requires masterwork armor)."
+
+[[equipment_modifiers]]
+id = "PLUS8A"
+name = "+8 (Enhancement to Armor)"
+plus = 8
+cost_gp = 640000.0
+type_tags = ["Enhancement", "Magic", "Epic", "Armor"]
+item_types = ["Masterwork", "Enhancement", "Magic", "Epic", "Plus8"]
+replaces = ["PLUS1A", "PLUS2A", "PLUS3A", "PLUS4A", "PLUS5A", "PLUS6A", "PLUS7A", "PLUS9A", "PLUS10A"]
+page = 125
+summary = "+8 epic enhancement bonus to armor AC (640,000 gp base; requires masterwork armor)."
+
+[[equipment_modifiers]]
+id = "PLUS9A"
+name = "+9 (Enhancement to Armor)"
+plus = 9
+cost_gp = 810000.0
+type_tags = ["Enhancement", "Magic", "Epic", "Armor"]
+item_types = ["Masterwork", "Enhancement", "Magic", "Epic", "Plus9"]
+replaces = ["PLUS1A", "PLUS2A", "PLUS3A", "PLUS4A", "PLUS5A", "PLUS6A", "PLUS7A", "PLUS8A", "PLUS10A"]
+page = 125
+summary = "+9 epic enhancement bonus to armor AC (810,000 gp base; requires masterwork armor)."
+
+[[equipment_modifiers]]
+id = "PLUS10A"
+name = "+10 (Enhancement to Armor)"
+plus = 10
+cost_gp = 1000000.0
+type_tags = ["Enhancement", "Magic", "Epic", "Armor"]
+item_types = ["Masterwork", "Enhancement", "Magic", "Epic", "Plus10"]
+replaces = ["PLUS1A", "PLUS2A", "PLUS3A", "PLUS4A", "PLUS5A", "PLUS6A", "PLUS7A", "PLUS8A", "PLUS9A"]
+page = 125
+summary = "+10 epic enhancement bonus to armor AC (1,000,000 gp base; requires masterwork armor)."
+
+[[equipment_modifiers]]
+id = "PLUS6S"
+name = "+6 (Enhancement to Shield)"
+plus = 6
+cost_gp = 360000.0
+type_tags = ["Enhancement", "Magic", "Epic", "Shield"]
+item_types = ["Masterwork", "Enhancement", "Magic", "Epic", "Plus6"]
+replaces = ["PLUS1S", "PLUS2S", "PLUS3S", "PLUS4S", "PLUS5S", "PLUS7S", "PLUS8S", "PLUS9S", "PLUS10S"]
+page = 125
+summary = "+6 epic enhancement bonus to shield AC (360,000 gp base; requires masterwork shield)."
+
+[[equipment_modifiers]]
+id = "PLUS7S"
+name = "+7 (Enhancement to Shield)"
+plus = 7
+cost_gp = 490000.0
+type_tags = ["Enhancement", "Magic", "Epic", "Shield"]
+item_types = ["Masterwork", "Enhancement", "Magic", "Epic", "Plus7"]
+replaces = ["PLUS1S", "PLUS2S", "PLUS3S", "PLUS4S", "PLUS5S", "PLUS6S", "PLUS8S", "PLUS9S", "PLUS10S"]
+page = 125
+summary = "+7 epic enhancement bonus to shield AC (490,000 gp base; requires masterwork shield)."
+
+[[equipment_modifiers]]
+id = "PLUS8S"
+name = "+8 (Enhancement to Shield)"
+plus = 8
+cost_gp = 640000.0
+type_tags = ["Enhancement", "Magic", "Epic", "Shield"]
+item_types = ["Masterwork", "Enhancement", "Magic", "Epic", "Plus8"]
+replaces = ["PLUS1S", "PLUS2S", "PLUS3S", "PLUS4S", "PLUS5S", "PLUS6S", "PLUS7S", "PLUS9S", "PLUS10S"]
+page = 125
+summary = "+8 epic enhancement bonus to shield AC (640,000 gp base; requires masterwork shield)."
+
+[[equipment_modifiers]]
+id = "PLUS9S"
+name = "+9 (Enhancement to Shield)"
+plus = 9
+cost_gp = 810000.0
+type_tags = ["Enhancement", "Magic", "Epic", "Shield"]
+item_types = ["Masterwork", "Enhancement", "Magic", "Epic", "Plus9"]
+replaces = ["PLUS1S", "PLUS2S", "PLUS3S", "PLUS4S", "PLUS5S", "PLUS6S", "PLUS7S", "PLUS8S", "PLUS10S"]
+page = 125
+summary = "+9 epic enhancement bonus to shield AC (810,000 gp base; requires masterwork shield)."
+
+[[equipment_modifiers]]
+id = "PLUS10S"
+name = "+10 (Enhancement to Shield)"
+plus = 10
+cost_gp = 1000000.0
+type_tags = ["Enhancement", "Magic", "Epic", "Shield"]
+item_types = ["Masterwork", "Enhancement", "Magic", "Epic", "Plus10"]
+replaces = ["PLUS1S", "PLUS2S", "PLUS3S", "PLUS4S", "PLUS5S", "PLUS6S", "PLUS7S", "PLUS8S", "PLUS9S"]
+page = 125
+summary = "+10 epic enhancement bonus to shield AC (1,000,000 gp base; requires masterwork shield)."
+
+[[equipment_modifiers]]
+id = "PLUS6W"
+name = "+6 (Enhancement to Weapon or Ammunition)"
+plus = 6
+cost_gp = 720000.0
+type_tags = ["Enhancement", "Magic", "Epic", "Weapon", "Ammunition"]
+item_types = ["Masterwork", "Enhancement", "Magic", "Epic", "Plus6"]
+replaces = ["PLUS1W", "PLUS2W", "PLUS3W", "PLUS4W", "PLUS5W", "PLUS7W", "PLUS8W", "PLUS9W", "PLUS10W"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "+6 Weapon Enhancement" } } }, source = { source = "epic_level_handbook", reason = "+6 Weapon Enhancement" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "+6 Weapon Enhancement" } } }, source = { source = "epic_level_handbook", reason = "+6 Weapon Enhancement" } },
+]
+page = 127
+summary = "+6 epic enhancement bonus on attack and damage rolls; bypasses DR/epic (epic weapon pricing = 20,000 gp x effective bonus squared; 720,000 gp per weapon or 50 ammunition)."
+
+[[equipment_modifiers]]
+id = "PLUS7W"
+name = "+7 (Enhancement to Weapon or Ammunition)"
+plus = 7
+cost_gp = 980000.0
+type_tags = ["Enhancement", "Magic", "Epic", "Weapon", "Ammunition"]
+item_types = ["Masterwork", "Enhancement", "Magic", "Epic", "Plus7"]
+replaces = ["PLUS1W", "PLUS2W", "PLUS3W", "PLUS4W", "PLUS5W", "PLUS6W", "PLUS8W", "PLUS9W", "PLUS10W"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "+7 Weapon Enhancement" } } }, source = { source = "epic_level_handbook", reason = "+7 Weapon Enhancement" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "+7 Weapon Enhancement" } } }, source = { source = "epic_level_handbook", reason = "+7 Weapon Enhancement" } },
+]
+page = 127
+summary = "+7 epic enhancement bonus on attack and damage rolls; bypasses DR/epic (980,000 gp per weapon or 50 ammunition)."
+
+[[equipment_modifiers]]
+id = "PLUS8W"
+name = "+8 (Enhancement to Weapon or Ammunition)"
+plus = 8
+cost_gp = 1280000.0
+type_tags = ["Enhancement", "Magic", "Epic", "Weapon", "Ammunition"]
+item_types = ["Masterwork", "Enhancement", "Magic", "Epic", "Plus8"]
+replaces = ["PLUS1W", "PLUS2W", "PLUS3W", "PLUS4W", "PLUS5W", "PLUS6W", "PLUS7W", "PLUS9W", "PLUS10W"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "+8 Weapon Enhancement" } } }, source = { source = "epic_level_handbook", reason = "+8 Weapon Enhancement" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "+8 Weapon Enhancement" } } }, source = { source = "epic_level_handbook", reason = "+8 Weapon Enhancement" } },
+]
+page = 127
+summary = "+8 epic enhancement bonus on attack and damage rolls; bypasses DR/epic (1,280,000 gp per weapon or 50 ammunition)."
+
+[[equipment_modifiers]]
+id = "PLUS9W"
+name = "+9 (Enhancement to Weapon or Ammunition)"
+plus = 9
+cost_gp = 1620000.0
+type_tags = ["Enhancement", "Magic", "Epic", "Weapon", "Ammunition"]
+item_types = ["Masterwork", "Enhancement", "Magic", "Epic", "Plus9"]
+replaces = ["PLUS1W", "PLUS2W", "PLUS3W", "PLUS4W", "PLUS5W", "PLUS6W", "PLUS7W", "PLUS8W", "PLUS10W"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "+9 Weapon Enhancement" } } }, source = { source = "epic_level_handbook", reason = "+9 Weapon Enhancement" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "+9 Weapon Enhancement" } } }, source = { source = "epic_level_handbook", reason = "+9 Weapon Enhancement" } },
+]
+page = 127
+summary = "+9 epic enhancement bonus on attack and damage rolls; bypasses DR/epic (1,620,000 gp per weapon or 50 ammunition)."
+
+[[equipment_modifiers]]
+id = "PLUS10W"
+name = "+10 (Enhancement to Weapon or Ammunition)"
+plus = 10
+cost_gp = 2000000.0
+type_tags = ["Enhancement", "Magic", "Epic", "Weapon", "Ammunition"]
+item_types = ["Masterwork", "Enhancement", "Magic", "Epic", "Plus10"]
+replaces = ["PLUS1W", "PLUS2W", "PLUS3W", "PLUS4W", "PLUS5W", "PLUS6W", "PLUS7W", "PLUS8W", "PLUS9W"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "+10 Weapon Enhancement" } } }, source = { source = "epic_level_handbook", reason = "+10 Weapon Enhancement" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "+10 Weapon Enhancement" } } }, source = { source = "epic_level_handbook", reason = "+10 Weapon Enhancement" } },
+]
+page = 127
+summary = "+10 epic enhancement bonus on attack and damage rolls; bypasses DR/epic (2,000,000 gp per weapon or 50 ammunition)."
+
+# --- Epic Armor & Shield Special Abilities (15) ---
+
+[[equipment_modifiers]]
+id = "Acid Warding"
+name = "Acid Warding"
+plus = 6
+type_tags = ["SpecialAbility", "Magic", "Epic", "Armor", "Shield"]
+item_types = ["Magic", "Epic"]
+page = 126
+summary = "+6 bonus equivalent; grants the wearer resistance to acid 50 (CL 20th)."
+
+[[equipment_modifiers]]
+id = "Cold Warding"
+name = "Cold Warding"
+plus = 6
+type_tags = ["SpecialAbility", "Magic", "Epic", "Armor", "Shield"]
+item_types = ["Magic", "Epic"]
+page = 126
+summary = "+6 bonus equivalent; grants the wearer resistance to cold 50 (CL 20th)."
+
+[[equipment_modifiers]]
+id = "Exceptional Arrow Deflection"
+name = "Exceptional Arrow Deflection"
+plus = 6
+type_tags = ["SpecialAbility", "Magic", "Epic", "Shield"]
+item_types = ["Magic", "Epic"]
+page = 126
+summary = "+6 shield bonus equivalent (3.5e update); once per round deflects any ranged attack (including boulders and ranged touch spells) on Reflex DC 20 + weapon enhancement or spell level, as Exceptional Deflection (CL 20th)."
+
+[[equipment_modifiers]]
+id = "Fire Warding"
+name = "Fire Warding"
+plus = 6
+type_tags = ["SpecialAbility", "Magic", "Epic", "Armor", "Shield"]
+item_types = ["Magic", "Epic"]
+page = 126
+summary = "+6 bonus equivalent; grants the wearer resistance to fire 50 (CL 20th)."
+
+[[equipment_modifiers]]
+id = "Greater Invulnerability (5/epic)"
+name = "Greater Invulnerability (5/epic)"
+plus = 4
+damage_reduction = ["5/epic"]
+type_tags = ["SpecialAbility", "Magic", "Epic", "Armor"]
+item_types = ["Magic", "Epic"]
+page = 126
+summary = "+4 epic armor bonus equivalent (3.5e update); grants the wearer DR 5/epic (CL 21st)."
+
+[[equipment_modifiers]]
+id = "Greater Invulnerability (10/epic)"
+name = "Greater Invulnerability (10/epic)"
+plus = 6
+damage_reduction = ["10/epic"]
+type_tags = ["SpecialAbility", "Magic", "Epic", "Armor"]
+item_types = ["Magic", "Epic"]
+page = 126
+summary = "+6 epic armor bonus equivalent; grants the wearer DR 10/epic (CL 23rd)."
+
+[[equipment_modifiers]]
+id = "Greater Reflection"
+name = "Greater Reflection"
+plus = 10
+type_tags = ["SpecialAbility", "Magic", "Epic", "Shield"]
+item_types = ["Magic", "Epic"]
+page = 126
+summary = "+10 shield bonus equivalent; continuously rebounds targeted spells back upon the caster as Spell Turning (CL 25th)."
+
+[[equipment_modifiers]]
+id = "Greater Spell Resistance (21)"
+name = "Greater Spell Resistance (21)"
+plus = 6
+spell_resistance = "21"
+type_tags = ["SpecialAbility", "Magic", "Epic", "Armor", "Shield"]
+item_types = ["Magic", "Epic"]
+page = 126
+summary = "+6 bonus equivalent; grants the wearer Spell Resistance 21 (CL 21st)."
+
+[[equipment_modifiers]]
+id = "Greater Spell Resistance (23)"
+name = "Greater Spell Resistance (23)"
+plus = 7
+spell_resistance = "23"
+type_tags = ["SpecialAbility", "Magic", "Epic", "Armor", "Shield"]
+item_types = ["Magic", "Epic"]
+page = 126
+summary = "+7 bonus equivalent; grants the wearer Spell Resistance 23 (CL 21st)."
+
+[[equipment_modifiers]]
+id = "Greater Spell Resistance (25)"
+name = "Greater Spell Resistance (25)"
+plus = 8
+spell_resistance = "25"
+type_tags = ["SpecialAbility", "Magic", "Epic", "Armor", "Shield"]
+item_types = ["Magic", "Epic"]
+page = 126
+summary = "+8 bonus equivalent; grants the wearer Spell Resistance 25 (CL 21st)."
+
+[[equipment_modifiers]]
+id = "Greater Spell Resistance (27)"
+name = "Greater Spell Resistance (27)"
+plus = 9
+spell_resistance = "27"
+type_tags = ["SpecialAbility", "Magic", "Epic", "Armor", "Shield"]
+item_types = ["Magic", "Epic"]
+page = 126
+summary = "+9 bonus equivalent; grants the wearer Spell Resistance 27 (CL 21st)."
+
+[[equipment_modifiers]]
+id = "Infinite Arrow Deflection"
+name = "Infinite Arrow Deflection"
+plus = 6
+type_tags = ["SpecialAbility", "Magic", "Epic", "Shield"]
+item_types = ["Magic", "Epic"]
+page = 126
+summary = "+6 shield bonus equivalent (3.5e update); deflects any number of normal ranged weapons per round on Reflex DC 20 + weapon enhancement bonus, as Infinite Deflection (CL 20th)."
+
+[[equipment_modifiers]]
+id = "Lightning Warding"
+name = "Lightning Warding"
+plus = 6
+type_tags = ["SpecialAbility", "Magic", "Epic", "Armor", "Shield"]
+item_types = ["Magic", "Epic"]
+page = 126
+summary = "+6 bonus equivalent; grants the wearer resistance to electricity 50 (CL 20th)."
+
+[[equipment_modifiers]]
+id = "Negating"
+name = "Negating"
+plus = 5
+type_tags = ["SpecialAbility", "Magic", "Epic", "Armor"]
+item_types = ["Magic", "Epic"]
+page = 126
+summary = "+5 epic armor bonus equivalent; immediately casts targeted Greater Dispel Magic (CL 20th) on any magic weapon that strikes the wearer, suppressing the weapon for 1d4 rounds if successful."
+
+[[equipment_modifiers]]
+id = "Sonic Warding"
+name = "Sonic Warding"
+plus = 6
+type_tags = ["SpecialAbility", "Magic", "Epic", "Armor", "Shield"]
+item_types = ["Magic", "Epic"]
+page = 126
+summary = "+6 bonus equivalent; grants the wearer resistance to sonic 50 (CL 20th)."
+
+# --- Epic Weapon Special Abilities (15) ---
+
+[[equipment_modifiers]]
+id = "Acidic Blast"
+name = "Acidic Blast"
+plus = 6
+type_tags = ["SpecialAbility", "Magic", "Epic", "Weapon", "Ammunition"]
+item_types = ["Magic", "Epic"]
+page = 128
+summary = "+6 bonus equivalent; weapon deals +3d6 acid damage on every hit, plus an extra +6d6 (x2 crit), +9d6 (x3 crit), or +12d6 (x4 crit) acid damage on a critical hit (CL 20th)."
+
+[[equipment_modifiers]]
+id = "Anarchic Power"
+name = "Anarchic Power"
+plus = 8
+type_tags = ["SpecialAbility", "Magic", "Epic", "Weapon", "Ammunition"]
+item_types = ["Magic", "Epic", "Chaotic"]
+page = 128
+summary = "+8 bonus equivalent; chaos-aligned weapon deals +3d6 chaotic damage and bestows 1 negative level on lawful targets per hit (+6d6/+9d6/+12d6 and +1/+2/+3 negative levels on x2/x3/x4 crit; Fort DC 23 after 24 hr). Bestows 3 negative levels on lawful wielders."
+
+[[equipment_modifiers]]
+id = "Axiomatic Power"
+name = "Axiomatic Power"
+plus = 8
+type_tags = ["SpecialAbility", "Magic", "Epic", "Weapon", "Ammunition"]
+item_types = ["Magic", "Epic", "Lawful"]
+page = 129
+summary = "+8 bonus equivalent; law-aligned weapon deals +3d6 lawful damage and bestows 1 negative level on chaotic targets per hit (+6d6/+9d6/+12d6 and +1/+2/+3 negative levels on x2/x3/x4 crit; Fort DC 23 after 24 hr). Bestows 3 negative levels on chaotic wielders."
+
+[[equipment_modifiers]]
+id = "Distant Shot"
+name = "Distant Shot"
+plus = 6
+type_tags = ["SpecialAbility", "Magic", "Epic", "Weapon", "Ranged"]
+item_types = ["Magic", "Epic"]
+page = 129
+summary = "+6 ranged weapon bonus equivalent; attacks against any target within line of sight take no range increment penalties (CL 20th)."
+
+[[equipment_modifiers]]
+id = "Dread"
+name = "Dread"
+plus = 7
+type_tags = ["SpecialAbility", "Magic", "Epic", "Weapon", "Ammunition"]
+item_types = ["Magic", "Epic"]
+page = 129
+summary = "+7 bonus equivalent; against a designated creature type/subtype, weapon's enhancement bonus is +4 higher, deals +4d6 bonus damage, and forces Fortitude DC 27 on a critical hit or instantly destroys/slays the target (even if immune to crits; CL 20th)."
+
+[[equipment_modifiers]]
+id = "Everdancing"
+name = "Everdancing"
+plus = 8
+type_tags = ["SpecialAbility", "Magic", "Epic", "Weapon", "Melee"]
+item_types = ["Magic", "Epic"]
+page = 129
+summary = "+8 melee weapon bonus equivalent; loosed as a free action to fight autonomously for an unlimited duration using your base attack bonus while remaining within 60 ft. (CL 21st)."
+
+[[equipment_modifiers]]
+id = "Fiery Blast"
+name = "Fiery Blast"
+plus = 6
+type_tags = ["SpecialAbility", "Magic", "Epic", "Weapon", "Ammunition"]
+item_types = ["Magic", "Epic"]
+page = 130
+summary = "+6 bonus equivalent; weapon deals +3d6 fire damage on every hit, plus an extra +6d6 (x2 crit), +9d6 (x3 crit), or +12d6 (x4 crit) fire damage on a critical hit (CL 20th)."
+
+[[equipment_modifiers]]
+id = "Holy Power"
+name = "Holy Power"
+plus = 8
+type_tags = ["SpecialAbility", "Magic", "Epic", "Weapon", "Ammunition"]
+item_types = ["Magic", "Epic", "Good"]
+page = 130
+summary = "+8 bonus equivalent; good-aligned weapon deals +3d6 holy damage and bestows 1 negative level on evil targets per hit (+6d6/+9d6/+12d6 and +1/+2/+3 negative levels on x2/x3/x4 crit; Fort DC 23 after 24 hr). Bestows 3 negative levels on evil wielders."
+
+[[equipment_modifiers]]
+id = "Icy Blast"
+name = "Icy Blast"
+plus = 6
+type_tags = ["SpecialAbility", "Magic", "Epic", "Weapon", "Ammunition"]
+item_types = ["Magic", "Epic"]
+page = 130
+summary = "+6 bonus equivalent; weapon deals +3d6 cold damage on every hit, plus an extra +6d6 (x2 crit), +9d6 (x3 crit), or +12d6 (x4 crit) cold damage on a critical hit (CL 20th)."
+
+[[equipment_modifiers]]
+id = "Lightning Blast"
+name = "Lightning Blast"
+plus = 6
+type_tags = ["SpecialAbility", "Magic", "Epic", "Weapon", "Ammunition"]
+item_types = ["Magic", "Epic"]
+page = 130
+summary = "+6 bonus equivalent; weapon deals +3d6 electricity damage on every hit, plus an extra +6d6 (x2 crit), +9d6 (x3 crit), or +12d6 (x4 crit) electricity damage on a critical hit (CL 20th)."
+
+[[equipment_modifiers]]
+id = "Mighty Disruption"
+name = "Mighty Disruption"
+plus = 6
+type_tags = ["SpecialAbility", "Magic", "Epic", "Weapon", "Melee", "Bludgeoning"]
+item_types = ["Magic", "Epic"]
+page = 130
+summary = "+6 bludgeoning melee weapon bonus equivalent; any undead creature struck must succeed on a DC 21 Will save or be destroyed instantly (CL 20th)."
+
+[[equipment_modifiers]]
+id = "Sonic Blast"
+name = "Sonic Blast"
+plus = 6
+type_tags = ["SpecialAbility", "Magic", "Epic", "Weapon", "Ammunition"]
+item_types = ["Magic", "Epic"]
+page = 130
+summary = "+6 bonus equivalent; weapon deals +3d6 sonic damage on every hit, plus an extra +6d6 (x2 crit), +9d6 (x3 crit), or +12d6 (x4 crit) sonic damage on a critical hit (CL 20th)."
+
+[[equipment_modifiers]]
+id = "Triple-Throw"
+name = "Triple-Throw"
+plus = 6
+type_tags = ["SpecialAbility", "Magic", "Epic", "Weapon", "Thrown"]
+item_types = ["Magic", "Epic"]
+page = 131
+summary = "+6 thrown weapon bonus equivalent; splits in midair into three identical copies that attack up to three targets within 30 ft. of one another at the same attack bonus (duplicates vanish after resolving; CL 20th)."
+
+[[equipment_modifiers]]
+id = "Unerring Accuracy"
+name = "Unerring Accuracy"
+plus = 6
+type_tags = ["SpecialAbility", "Magic", "Epic", "Weapon", "Ranged"]
+item_types = ["Magic", "Epic"]
+page = 131
+summary = "+6 ranged weapon bonus equivalent; ranged attacks ignore AC bonuses from cover short of total cover and ignore all miss chances from concealment, including total concealment (CL 20th)."
+
+[[equipment_modifiers]]
+id = "Unholy Power"
+name = "Unholy Power"
+plus = 8
+type_tags = ["SpecialAbility", "Magic", "Epic", "Weapon", "Ammunition"]
+item_types = ["Magic", "Epic", "Evil"]
+page = 131
+summary = "+8 bonus equivalent; evil-aligned weapon deals +3d6 unholy damage and bestows 1 negative level on good targets per hit (+6d6/+9d6/+12d6 and +1/+2/+3 negative levels on x2/x3/x4 crit; Fort DC 23 after 24 hr). Bestows 3 negative levels on good wielders."
+
+# ------------------------------------------------------------------------------
+# Section 4: Specific Epic Armor, Shields & Weapons (37, ELH pp. 126–134)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Antimagic Armor"
+name = "Antimagic Armor"
+cost_gp = 871500.0
+weight_lb = 50.0
+armor_bonus = 8
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Epic", "Adamantine", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+material = "Adamantine"
+page = 126
+summary = "+1 negating adamantine full plate of invulnerability (DR 3/— and DR 5/magic); imposes a -5 penalty on dispel checks made against the armor or its wearer. CL 21st."
+
+[[equipment]]
+id = "Armor of the Abyssal Horde"
+name = "Armor of the Abyssal Horde"
+cost_gp = 768260.0
+weight_lb = 50.0
+armor_bonus = 8
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Epic", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+page = 127
+summary = "+6 full plate whose clawed gauntlets act as +4 keen melee weapons (1d10, 19–20/x2) that inflict 2d4 negative levels on hit as Energy Drain (Fort DC 23 after 24 hr); bestows 2 negative levels on non-evil wearers. CL 20th."
+
+[[equipment]]
+id = "Armor of the Celestial Battalion"
+name = "Armor of the Celestial Battalion"
+cost_gp = 616300.0
+weight_lb = 20.0
+armor_bonus = 5
+max_dex_bonus = 10
+armor_check_penalty = 0
+arcane_failure_percent = 10
+type_tags = ["Armor", "Light", "Magic", "Epic", "Specific"]
+slot = "body"
+base_item = "Chainmail"
+page = 127
+summary = "+7 ultra-light chainmail (treated as light armor; Max Dex +10, ACP 0, ASF 10%; wearable under clothing); grants Fly at will and continuous Magic Circle against Evil (re-activatable as a free action if dispelled). CL 20th."
+
+[[equipment]]
+id = "Dragonskin Armor (Black)"
+name = "Dragonskin Armor (Black)"
+cost_gp = 564550.0
+weight_lb = 50.0
+armor_bonus = 8
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Epic", "Dragonhide", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+material = "Dragonhide"
+page = 127
+summary = "+5 black great wyrm dragonhide full plate; grants immunity to acid, wing flight 90 ft. (clumsy) for up to 4 hr/day, and +4 Intimidate / -4 Diplomacy with dragons. CL 24th."
+
+[[equipment]]
+id = "Dragonskin Armor (Blue)"
+name = "Dragonskin Armor (Blue)"
+cost_gp = 564550.0
+weight_lb = 50.0
+armor_bonus = 8
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Epic", "Dragonhide", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+material = "Dragonhide"
+page = 127
+summary = "+5 blue great wyrm dragonhide full plate; grants immunity to electricity, wing flight 90 ft. (clumsy) for up to 4 hr/day, and +4 Intimidate / -4 Diplomacy with dragons. CL 24th."
+
+[[equipment]]
+id = "Dragonskin Armor (Brass)"
+name = "Dragonskin Armor (Brass)"
+cost_gp = 564550.0
+weight_lb = 50.0
+armor_bonus = 8
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Epic", "Dragonhide", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+material = "Dragonhide"
+page = 127
+summary = "+5 brass great wyrm dragonhide full plate; grants immunity to fire, wing flight 90 ft. (clumsy) for up to 4 hr/day, and +4 Intimidate / -4 Diplomacy with dragons. CL 24th."
+
+[[equipment]]
+id = "Dragonskin Armor (Bronze)"
+name = "Dragonskin Armor (Bronze)"
+cost_gp = 564550.0
+weight_lb = 50.0
+armor_bonus = 8
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Epic", "Dragonhide", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+material = "Dragonhide"
+page = 127
+summary = "+5 bronze great wyrm dragonhide full plate; grants immunity to electricity, wing flight 90 ft. (clumsy) for up to 4 hr/day, and +4 Intimidate / -4 Diplomacy with dragons. CL 24th."
+
+[[equipment]]
+id = "Dragonskin Armor (Copper)"
+name = "Dragonskin Armor (Copper)"
+cost_gp = 564550.0
+weight_lb = 50.0
+armor_bonus = 8
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Epic", "Dragonhide", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+material = "Dragonhide"
+page = 127
+summary = "+5 copper great wyrm dragonhide full plate; grants immunity to acid, wing flight 90 ft. (clumsy) for up to 4 hr/day, and +4 Intimidate / -4 Diplomacy with dragons. CL 24th."
+
+[[equipment]]
+id = "Dragonskin Armor (Gold)"
+name = "Dragonskin Armor (Gold)"
+cost_gp = 564550.0
+weight_lb = 50.0
+armor_bonus = 8
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Epic", "Dragonhide", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+material = "Dragonhide"
+page = 127
+summary = "+5 gold great wyrm dragonhide full plate; grants immunity to fire, wing flight 90 ft. (clumsy) for up to 4 hr/day, and +4 Intimidate / -4 Diplomacy with dragons. CL 24th."
+
+[[equipment]]
+id = "Dragonskin Armor (Green)"
+name = "Dragonskin Armor (Green)"
+cost_gp = 564550.0
+weight_lb = 50.0
+armor_bonus = 8
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Epic", "Dragonhide", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+material = "Dragonhide"
+page = 127
+summary = "+5 green great wyrm dragonhide full plate; grants immunity to acid, wing flight 90 ft. (clumsy) for up to 4 hr/day, and +4 Intimidate / -4 Diplomacy with dragons. CL 24th."
+
+[[equipment]]
+id = "Dragonskin Armor (Red)"
+name = "Dragonskin Armor (Red)"
+cost_gp = 564550.0
+weight_lb = 50.0
+armor_bonus = 8
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Epic", "Dragonhide", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+material = "Dragonhide"
+page = 127
+summary = "+5 red great wyrm dragonhide full plate; grants immunity to fire, wing flight 90 ft. (clumsy) for up to 4 hr/day, and +4 Intimidate / -4 Diplomacy with dragons. CL 24th."
+
+[[equipment]]
+id = "Dragonskin Armor (Silver)"
+name = "Dragonskin Armor (Silver)"
+cost_gp = 564550.0
+weight_lb = 50.0
+armor_bonus = 8
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Epic", "Dragonhide", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+material = "Dragonhide"
+page = 127
+summary = "+5 silver great wyrm dragonhide full plate; grants immunity to cold, wing flight 90 ft. (clumsy) for up to 4 hr/day, and +4 Intimidate / -4 Diplomacy with dragons. CL 24th."
+
+[[equipment]]
+id = "Dragonskin Armor (White)"
+name = "Dragonskin Armor (White)"
+cost_gp = 564550.0
+weight_lb = 50.0
+armor_bonus = 8
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Epic", "Dragonhide", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+material = "Dragonhide"
+page = 127
+summary = "+5 white great wyrm dragonhide full plate; grants immunity to cold, wing flight 90 ft. (clumsy) for up to 4 hr/day, and +4 Intimidate / -4 Diplomacy with dragons. CL 24th."
+
+[[equipment]]
+id = "Shapeshifter's Armor"
+name = "Shapeshifter's Armor"
+cost_gp = 400165.0
+weight_lb = 25.0
+armor_bonus = 3
+max_dex_bonus = 4
+armor_check_penalty = -2
+arcane_failure_percent = 20
+type_tags = ["Armor", "Medium", "Magic", "Epic", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Hide"
+page = 127
+summary = "+6 hide armor (+9 total armor bonus) that retains its full AC bonus regardless of any form the wearer assumes via Polymorph, Shapechange, Wild Shape, or similar abilities. CL 21st."
+
+[[equipment]]
+id = "Warlord's Breastplate"
+name = "Warlord's Breastplate"
+cost_gp = 416200.0
+weight_lb = 15.0
+armor_bonus = 5
+max_dex_bonus = 5
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Armor", "Light", "Magic", "Epic", "Mithral", "Specific"]
+slot = "body"
+base_item = "Breastplate"
+material = "Mithral"
+page = 127
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "Warlord's Breastplate" } } }, source = { source = "epic_level_handbook", reason = "Warlord's Breastplate" } },
+]
+summary = "+6 mithral breastplate (light armor; 15 lb.) granting a +4 enhancement bonus to Charisma and attracting cohort/followers as if the wearer had the Leadership feat. CL 21st."
+
+[[equipment]]
+id = "Bulwark of the Great Dragon (Black)"
+name = "Bulwark of the Great Dragon (Black)"
+cost_gp = 1612970.0
+weight_lb = 15.0
+armor_bonus = 2
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy", "Magic", "Epic", "Specific"]
+slot = "shield"
+base_item = "Heavy Steel Shield"
+page = 127
+summary = "+6 heavy shield sculpted with a black dragon's head; grants acid resistance 50 and breathes an 80-ft. line of acid (20d6, Reflex DC 25 half) 3/day. CL 24th."
+
+[[equipment]]
+id = "Bulwark of the Great Dragon (Blue)"
+name = "Bulwark of the Great Dragon (Blue)"
+cost_gp = 1612970.0
+weight_lb = 15.0
+armor_bonus = 2
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy", "Magic", "Epic", "Specific"]
+slot = "shield"
+base_item = "Heavy Steel Shield"
+page = 127
+summary = "+6 heavy shield sculpted with a blue dragon's head; grants electricity resistance 50 and breathes an 80-ft. line of lightning (20d6, Reflex DC 25 half) 3/day. CL 24th."
+
+[[equipment]]
+id = "Bulwark of the Great Dragon (Brass)"
+name = "Bulwark of the Great Dragon (Brass)"
+cost_gp = 1612970.0
+weight_lb = 15.0
+armor_bonus = 2
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy", "Magic", "Epic", "Specific"]
+slot = "shield"
+base_item = "Heavy Steel Shield"
+page = 127
+summary = "+6 heavy shield sculpted with a brass dragon's head; grants fire resistance 50 and breathes an 80-ft. line of fire (20d6, Reflex DC 25 half) 3/day. CL 24th."
+
+[[equipment]]
+id = "Bulwark of the Great Dragon (Bronze)"
+name = "Bulwark of the Great Dragon (Bronze)"
+cost_gp = 1612970.0
+weight_lb = 15.0
+armor_bonus = 2
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy", "Magic", "Epic", "Specific"]
+slot = "shield"
+base_item = "Heavy Steel Shield"
+page = 127
+summary = "+6 heavy shield sculpted with a bronze dragon's head; grants electricity resistance 50 and breathes an 80-ft. line of lightning (20d6, Reflex DC 25 half) 3/day. CL 24th."
+
+[[equipment]]
+id = "Bulwark of the Great Dragon (Copper)"
+name = "Bulwark of the Great Dragon (Copper)"
+cost_gp = 1612970.0
+weight_lb = 15.0
+armor_bonus = 2
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy", "Magic", "Epic", "Specific"]
+slot = "shield"
+base_item = "Heavy Steel Shield"
+page = 127
+summary = "+6 heavy shield sculpted with a copper dragon's head; grants acid resistance 50 and breathes an 80-ft. line of acid (20d6, Reflex DC 25 half) 3/day. CL 24th."
+
+[[equipment]]
+id = "Bulwark of the Great Dragon (Gold)"
+name = "Bulwark of the Great Dragon (Gold)"
+cost_gp = 1612970.0
+weight_lb = 15.0
+armor_bonus = 2
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy", "Magic", "Epic", "Specific"]
+slot = "shield"
+base_item = "Heavy Steel Shield"
+page = 127
+summary = "+6 heavy shield sculpted with a gold dragon's head; grants fire resistance 50 and breathes a 40-ft. cone of fire (20d6, Reflex DC 25 half) 3/day. CL 24th."
+
+[[equipment]]
+id = "Bulwark of the Great Dragon (Green)"
+name = "Bulwark of the Great Dragon (Green)"
+cost_gp = 1612970.0
+weight_lb = 15.0
+armor_bonus = 2
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy", "Magic", "Epic", "Specific"]
+slot = "shield"
+base_item = "Heavy Steel Shield"
+page = 127
+summary = "+6 heavy shield sculpted with a green dragon's head; grants acid resistance 50 and breathes a 40-ft. cone of corrosive acid gas (20d6, Reflex DC 25 half) 3/day. CL 24th."
+
+[[equipment]]
+id = "Bulwark of the Great Dragon (Red)"
+name = "Bulwark of the Great Dragon (Red)"
+cost_gp = 1612970.0
+weight_lb = 15.0
+armor_bonus = 2
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy", "Magic", "Epic", "Specific"]
+slot = "shield"
+base_item = "Heavy Steel Shield"
+page = 127
+summary = "+6 heavy shield sculpted with a red dragon's head; grants fire resistance 50 and breathes a 40-ft. cone of fire (20d6, Reflex DC 25 half) 3/day. CL 24th."
+
+[[equipment]]
+id = "Bulwark of the Great Dragon (Silver)"
+name = "Bulwark of the Great Dragon (Silver)"
+cost_gp = 1612970.0
+weight_lb = 15.0
+armor_bonus = 2
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy", "Magic", "Epic", "Specific"]
+slot = "shield"
+base_item = "Heavy Steel Shield"
+page = 127
+summary = "+6 heavy shield sculpted with a silver dragon's head; grants cold resistance 50 and breathes a 40-ft. cone of cold (20d6, Reflex DC 25 half) 3/day. CL 24th."
+
+[[equipment]]
+id = "Bulwark of the Great Dragon (White)"
+name = "Bulwark of the Great Dragon (White)"
+cost_gp = 1612970.0
+weight_lb = 15.0
+armor_bonus = 2
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy", "Magic", "Epic", "Specific"]
+slot = "shield"
+base_item = "Heavy Steel Shield"
+page = 127
+summary = "+6 heavy shield sculpted with a white dragon's head; grants cold resistance 50 and breathes a 40-ft. cone of cold (20d6, Reflex DC 25 half) 3/day. CL 24th."
+
+[[equipment]]
+id = "Backstabber"
+name = "Backstabber"
+cost_gp = 770310.0
+weight_lb = 2.0
+damage = "1d6"
+crit_range = 2
+crit_mult = "x2"
+wield = "Light"
+proficiency = "Short Sword"
+type_tags = ["Weapon", "Melee", "Martial", "Light", "Piercing", "Magic", "Epic", "Specific"]
+slot = "weapon"
+base_item = "Short Sword"
+page = 131
+summary = "+6 short sword that adds +2d6 to the wielder's Sneak Attack damage (does not grant Sneak Attack if the wielder lacks it). CL 21st."
+
+[[equipment]]
+id = "Chaosbringer"
+name = "Chaosbringer"
+cost_gp = 4025350.0
+weight_lb = 12.0
+damage = "1d12"
+crit_range = 1
+crit_mult = "x3"
+wield = "TwoHanded"
+proficiency = "Greataxe"
+type_tags = ["Weapon", "Melee", "Martial", "TwoHanded", "Slashing", "Magic", "Epic", "Specific"]
+slot = "weapon"
+base_item = "Greataxe"
+page = 131
+summary = "+6 greataxe of anarchic power granting Rage 1/day (or +1/day to an existing Rage ability) and granting the Incite Rage epic feat if the wielder has Greater Rage. CL 23rd."
+
+[[equipment]]
+id = "Elven Greatbow"
+name = "Elven Greatbow"
+cost_gp = 2900400.0
+weight_lb = 3.0
+damage = "1d8"
+crit_range = 1
+crit_mult = "x3"
+wield = "TwoHanded"
+proficiency = "Longbow"
+type_tags = ["Weapon", "Ranged", "Martial", "Piercing", "Magic", "Epic", "Specific"]
+slot = "weapon"
+base_item = "Composite Longbow"
+page = 131
+summary = "+2 keen composite longbow; in an elf's hands, functions as a +7 keen unerring accuracy composite longbow that automatically adjusts to apply the wielder's full Strength bonus to damage. CL 21st."
+
+[[equipment]]
+id = "Everwhirling Chain"
+name = "Everwhirling Chain"
+cost_gp = 5220325.0
+weight_lb = 10.0
+damage = "2d4"
+crit_range = 1
+crit_mult = "x2"
+wield = "TwoHanded"
+proficiency = "Spiked Chain"
+type_tags = ["Weapon", "Melee", "Exotic", "TwoHanded", "Piercing", "Reach", "Magic", "Epic", "Specific"]
+slot = "weapon"
+base_item = "Spiked Chain"
+page = 132
+summary = "+4 defending everdancing spiked chain of speed that grants the wielder Improved Combat Reflexes while held (and uses it autonomously when everdancing). CL 21st."
+
+[[equipment]]
+id = "Finaldeath"
+name = "Finaldeath"
+cost_gp = 3580308.0
+weight_lb = 6.0
+damage = "1d8"
+crit_range = 1
+crit_mult = "x2"
+wield = "OneHanded"
+proficiency = "Morningstar"
+type_tags = ["Weapon", "Melee", "Simple", "OneHanded", "Bludgeoning", "Piercing", "Magic", "Epic", "Specific"]
+slot = "weapon"
+base_item = "Morningstar"
+page = 132
+summary = "+5 undead-dread ghost touch morningstar that grants immunity to energy drain and grants the Positive Energy Aura epic feat if the wielder can turn undead. CL 22nd."
+
+[[equipment]]
+id = "Gripsoul"
+name = "Gripsoul"
+cost_gp = 1856500.0
+weight_lb = 4.0
+damage = "1d8"
+crit_range = 2
+crit_mult = "x2"
+wield = "OneHanded"
+proficiency = "Longsword"
+type_tags = ["Weapon", "Melee", "Martial", "OneHanded", "Slashing", "Magic", "Epic", "Specific"]
+slot = "weapon"
+base_item = "Longsword"
+page = 132
+summary = "+6 keen longsword; on a critical hit (in place of extra crit damage) or any blow reducing a foe to 0 or fewer HP, imprisons the victim's soul in the pommel gem as heightened Binding (Will DC 30; max 1 soul held). CL 25th."
+
+[[equipment]]
+id = "Holy Devastator"
+name = "Holy Devastator"
+cost_gp = 4620315.0
+weight_lb = 4.0
+damage = "1d8"
+crit_range = 2
+crit_mult = "x2"
+wield = "OneHanded"
+proficiency = "Longsword"
+type_tags = ["Weapon", "Melee", "Martial", "OneHanded", "Slashing", "Magic", "Epic", "Specific"]
+slot = "weapon"
+base_item = "Longsword"
+page = 133
+summary = "+3 holy longsword; in a Paladin's hands, becomes a +7 longsword of holy power granting +5 sacred bonus on saves vs. evil spells/casters and adding +2x Paladin level on Smite Evil damage (stacks with Great Smiting). CL 23rd."
+
+[[equipment]]
+id = "Mace of Ruin"
+name = "Mace of Ruin"
+cost_gp = 1000312.0
+weight_lb = 8.0
+damage = "1d8"
+crit_range = 1
+crit_mult = "x2"
+wield = "OneHanded"
+proficiency = "Heavy Mace"
+type_tags = ["Weapon", "Melee", "Simple", "OneHanded", "Bludgeoning", "Magic", "Epic", "Specific"]
+slot = "weapon"
+base_item = "Heavy Mace"
+page = 133
+summary = "+7 heavy mace that completely ignores hardness of objects and damage reduction of creatures, and scores critical hits against constructs and objects as if they were living creatures. CL 22nd."
+
+[[equipment]]
+id = "Quarterstaff of Alacrity"
+name = "Quarterstaff of Alacrity"
+cost_gp = 462600.0
+weight_lb = 4.0
+damage = "1d6"
+crit_range = 1
+crit_mult = "x2"
+wield = "TwoHanded"
+proficiency = "Quarterstaff"
+type_tags = ["Weapon", "Melee", "Simple", "Double", "Bludgeoning", "Magic", "Epic", "Specific"]
+slot = "weapon"
+base_item = "Quarterstaff"
+page = 133
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Reflex", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Resistance", source = { source = "epic_level_handbook", reason = "Quarterstaff of Alacrity" } } }, source = { source = "epic_level_handbook", reason = "Quarterstaff of Alacrity" } },
+]
+summary = "+5/+5 quarterstaff of speed (both ends) granting +5 resistance bonus on Reflex saves and deflecting ranged weapons as Deflect Arrows + Infinite Deflection while held. CL 21st."
+
+[[equipment]]
+id = "Souldrinker"
+name = "Souldrinker"
+cost_gp = 478335.0
+weight_lb = 6.0
+damage = "1d10"
+crit_range = 2
+crit_mult = "x2"
+wield = "OneHanded"
+proficiency = "Bastard Sword"
+type_tags = ["Weapon", "Melee", "Exotic", "OneHanded", "Slashing", "Magic", "Epic", "Specific"]
+slot = "weapon"
+base_item = "Bastard Sword"
+page = 133
+summary = "+5 bastard sword that inflicts 2d4 negative levels on every damaging hit as Energy Drain (Fort DC 25 after 24 hr), granting the wielder 5 temporary HP per negative level bestowed (+10 if slain) for 1 hour. CL 22nd."
+
+[[equipment]]
+id = "Stormbrand"
+name = "Stormbrand"
+cost_gp = 235350.0
+weight_lb = 8.0
+damage = "2d6"
+crit_range = 2
+crit_mult = "x2"
+wield = "TwoHanded"
+proficiency = "Greatsword"
+type_tags = ["Weapon", "Melee", "Martial", "TwoHanded", "Slashing", "Magic", "Epic", "Specific"]
+slot = "weapon"
+base_item = "Greatsword"
+page = 133
+summary = "+4 shocking burst thundering greatsword granting Fly at will, unhindered movement in any wind, and resistance 30 to electricity and sonic while drawn. CL 21st."
+
+[[equipment]]
+id = "Unholy Despoiler"
+name = "Unholy Despoiler"
+cost_gp = 4620315.0
+weight_lb = 4.0
+damage = "1d8"
+crit_range = 2
+crit_mult = "x2"
+wield = "OneHanded"
+proficiency = "Longsword"
+type_tags = ["Weapon", "Melee", "Martial", "OneHanded", "Slashing", "Magic", "Epic", "Specific"]
+slot = "weapon"
+base_item = "Longsword"
+page = 133
+summary = "+3 unholy longsword; in a Blackguard's hands, becomes a +7 longsword of unholy power granting +5 profane bonus on saves vs. good spells/casters and adding +2x Blackguard level on Smite Good damage (stacks with Great Smiting). CL 23rd."
+
+# ------------------------------------------------------------------------------
+# Section 5: Epic Rings & Rods (54, ELH pp. 135–140)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Ring of Adamant Law"
+name = "Ring of Adamant Law"
+cost_gp = 250000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Ring"]
+page = 135
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Deflection", source = { source = "epic_level_handbook", reason = "Ring of Adamant Law" } } }, source = { source = "epic_level_handbook", reason = "Ring of Adamant Law" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Resistance", source = { source = "epic_level_handbook", reason = "Ring of Adamant Law" } } }, source = { source = "epic_level_handbook", reason = "Ring of Adamant Law" } },
+]
+summary = "Continually grants Shield of Law (+4 deflection AC, +4 resistance saves, SR 25 vs. chaotic spells/casters, mental ward, and Slow [Will DC 22] on chaotic melee attackers) and makes wearer's weapons law-aligned; 1 negative level to chaotic wearers. CL 20th."
+
+[[equipment]]
+id = "Ring of Chaotic Fury"
+name = "Ring of Chaotic Fury"
+cost_gp = 250000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Ring"]
+page = 135
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Deflection", source = { source = "epic_level_handbook", reason = "Ring of Chaotic Fury" } } }, source = { source = "epic_level_handbook", reason = "Ring of Chaotic Fury" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Resistance", source = { source = "epic_level_handbook", reason = "Ring of Chaotic Fury" } } }, source = { source = "epic_level_handbook", reason = "Ring of Chaotic Fury" } },
+]
+summary = "Continually grants Cloak of Chaos (+4 deflection AC, +4 resistance saves, SR 25 vs. lawful spells/casters, mental ward, and Confuse for 1 round [Will DC 22] on lawful melee attackers) and makes wearer's weapons chaos-aligned; 1 negative level to lawful wearers. CL 20th."
+
+[[equipment]]
+id = "Ring of Energy Immunity (Acid)"
+name = "Ring of Energy Immunity (Acid)"
+cost_gp = 240000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Ring"]
+page = 135
+summary = "Continually grants complete immunity to acid damage. CL 20th."
+
+[[equipment]]
+id = "Ring of Energy Immunity (Cold)"
+name = "Ring of Energy Immunity (Cold)"
+cost_gp = 240000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Ring"]
+page = 135
+summary = "Continually grants complete immunity to cold damage. CL 20th."
+
+[[equipment]]
+id = "Ring of Energy Immunity (Electricity)"
+name = "Ring of Energy Immunity (Electricity)"
+cost_gp = 240000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Ring"]
+page = 135
+summary = "Continually grants complete immunity to electricity damage. CL 20th."
+
+[[equipment]]
+id = "Ring of Energy Immunity (Fire)"
+name = "Ring of Energy Immunity (Fire)"
+cost_gp = 240000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Ring"]
+page = 135
+summary = "Continually grants complete immunity to fire damage. CL 20th."
+
+[[equipment]]
+id = "Ring of Energy Immunity (Sonic)"
+name = "Ring of Energy Immunity (Sonic)"
+cost_gp = 240000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Ring"]
+page = 135
+summary = "Continually grants complete immunity to sonic damage. CL 20th."
+
+[[equipment]]
+id = "Ring of Epic Psionics V"
+name = "Ring of Epic Psionics V"
+cost_gp = 250000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Psionic", "Epic", "Ring"]
+page = 135
+summary = "Grants +43 bonus power points to a psionic wearer's daily reserve. ML 20th."
+
+[[equipment]]
+id = "Ring of Epic Psionics VI"
+name = "Ring of Epic Psionics VI"
+cost_gp = 360000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Psionic", "Epic", "Ring"]
+page = 135
+summary = "Grants +63 bonus power points to a psionic wearer's daily reserve. ML 20th."
+
+[[equipment]]
+id = "Ring of Epic Psionics VII"
+name = "Ring of Epic Psionics VII"
+cost_gp = 490000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Psionic", "Epic", "Ring"]
+page = 135
+summary = "Grants +87 bonus power points to a psionic wearer's daily reserve. ML 20th."
+
+[[equipment]]
+id = "Ring of Epic Psionics VIII"
+name = "Ring of Epic Psionics VIII"
+cost_gp = 640000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Psionic", "Epic", "Ring"]
+page = 135
+summary = "Grants +115 bonus power points to a psionic wearer's daily reserve. ML 20th."
+
+[[equipment]]
+id = "Ring of Epic Psionics IX"
+name = "Ring of Epic Psionics IX"
+cost_gp = 810000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Psionic", "Epic", "Ring"]
+page = 135
+summary = "Grants +147 bonus power points to a psionic wearer's daily reserve. ML 20th."
+
+[[equipment]]
+id = "Ring of Ineffable Evil"
+name = "Ring of Ineffable Evil"
+cost_gp = 250000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Ring"]
+page = 135
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Deflection", source = { source = "epic_level_handbook", reason = "Ring of Ineffable Evil" } } }, source = { source = "epic_level_handbook", reason = "Ring of Ineffable Evil" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Resistance", source = { source = "epic_level_handbook", reason = "Ring of Ineffable Evil" } } }, source = { source = "epic_level_handbook", reason = "Ring of Ineffable Evil" } },
+]
+summary = "Continually grants Unholy Aura (+4 deflection AC, +4 resistance saves, SR 25 vs. good spells/casters, mental ward, and 1d6 Str damage [Fort DC 22] on good melee attackers) and makes wearer's weapons evil-aligned; 1 negative level to good wearers. CL 20th."
+
+[[equipment]]
+id = "Ring of Ironskin"
+name = "Ring of Ironskin"
+cost_gp = 400000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Ring"]
+page = 135
+summary = "Continually grants the wearer damage reduction 15/adamantine. CL 20th."
+
+[[equipment]]
+id = "Ring of Protection +6"
+name = "Ring of Protection +6"
+cost_gp = 720000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Ring"]
+page = 135
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Deflection", source = { source = "epic_level_handbook", reason = "Ring of Protection +6" } } }, source = { source = "epic_level_handbook", reason = "Ring of Protection +6" } },
+]
+summary = "Continually grants a +6 deflection bonus to Armor Class. CL 20th."
+
+[[equipment]]
+id = "Ring of Protection +7"
+name = "Ring of Protection +7"
+cost_gp = 980000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Ring"]
+page = 135
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "Deflection", source = { source = "epic_level_handbook", reason = "Ring of Protection +7" } } }, source = { source = "epic_level_handbook", reason = "Ring of Protection +7" } },
+]
+summary = "Continually grants a +7 deflection bonus to Armor Class. CL 21st."
+
+[[equipment]]
+id = "Ring of Protection +8"
+name = "Ring of Protection +8"
+cost_gp = 1280000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Ring"]
+page = 135
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Deflection", source = { source = "epic_level_handbook", reason = "Ring of Protection +8" } } }, source = { source = "epic_level_handbook", reason = "Ring of Protection +8" } },
+]
+summary = "Continually grants a +8 deflection bonus to Armor Class. CL 24th."
+
+[[equipment]]
+id = "Ring of Protection +9"
+name = "Ring of Protection +9"
+cost_gp = 1620000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Ring"]
+page = 135
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "Deflection", source = { source = "epic_level_handbook", reason = "Ring of Protection +9" } } }, source = { source = "epic_level_handbook", reason = "Ring of Protection +9" } },
+]
+summary = "Continually grants a +9 deflection bonus to Armor Class. CL 27th."
+
+[[equipment]]
+id = "Ring of Protection +10"
+name = "Ring of Protection +10"
+cost_gp = 2000000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Ring"]
+page = 135
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Deflection", source = { source = "epic_level_handbook", reason = "Ring of Protection +10" } } }, source = { source = "epic_level_handbook", reason = "Ring of Protection +10" } },
+]
+summary = "Continually grants a +10 deflection bonus to Armor Class. CL 30th."
+
+[[equipment]]
+id = "Ring of Rapid Healing"
+name = "Ring of Rapid Healing"
+cost_gp = 300000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Ring"]
+page = 136
+summary = "Continually grants Fast Healing 3 (and regrows lost limbs/organs as Regeneration). CL 20th."
+
+[[equipment]]
+id = "Ring of Sequestering"
+name = "Ring of Sequestering"
+cost_gp = 300000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Ring"]
+page = 136
+summary = "On command, grants the invisibility and total divination-blocking benefits of Sequester while allowing the wearer to remain fully conscious and act normally. CL 20th."
+
+[[equipment]]
+id = "Ring of Universal Energy Immunity"
+name = "Ring of Universal Energy Immunity"
+cost_gp = 2160000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Ring"]
+page = 136
+summary = "Continually grants complete immunity to all five energy types (acid, cold, electricity, fire, and sonic). CL 20th."
+
+[[equipment]]
+id = "Ring of Virtuous Good"
+name = "Ring of Virtuous Good"
+cost_gp = 250000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Ring"]
+page = 136
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Deflection", source = { source = "epic_level_handbook", reason = "Ring of Virtuous Good" } } }, source = { source = "epic_level_handbook", reason = "Ring of Virtuous Good" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Resistance", source = { source = "epic_level_handbook", reason = "Ring of Virtuous Good" } } }, source = { source = "epic_level_handbook", reason = "Ring of Virtuous Good" } },
+]
+summary = "Continually grants Holy Aura (+4 deflection AC, +4 resistance saves, SR 25 vs. evil spells/casters, mental ward, and Blindness [Fort DC 22] on evil melee attackers) and makes wearer's weapons good-aligned; 1 negative level to evil wearers. CL 20th."
+
+[[equipment]]
+id = "Ring of Weaponbreaking"
+name = "Ring of Weaponbreaking"
+cost_gp = 600000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Ring"]
+page = 136
+summary = "Grants DR 15/adamantine, and any manufactured melee weapon striking the wearer must succeed on a DC 20 Fortitude save or shatter into pieces (epic weapons are immune). CL 20th."
+
+[[equipment]]
+id = "Ring of Wizardry V"
+name = "Ring of Wizardry V"
+cost_gp = 250000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Ring"]
+page = 136
+summary = "Doubles the wearer's base arcane spells per day of 5th level (bonus spells from high ability score or school specialization are not doubled). CL 20th."
+
+[[equipment]]
+id = "Ring of Wizardry VI"
+name = "Ring of Wizardry VI"
+cost_gp = 360000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Ring"]
+page = 136
+summary = "Doubles the wearer's base arcane spells per day of 6th level (bonus spells from high ability score or specialization are not doubled). CL 20th."
+
+[[equipment]]
+id = "Ring of Wizardry VII"
+name = "Ring of Wizardry VII"
+cost_gp = 490000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Ring"]
+page = 136
+summary = "Doubles the wearer's base arcane spells per day of 7th level (bonus spells from high ability score or specialization are not doubled). CL 20th."
+
+[[equipment]]
+id = "Ring of Wizardry VIII"
+name = "Ring of Wizardry VIII"
+cost_gp = 640000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Ring"]
+page = 136
+summary = "Doubles the wearer's base arcane spells per day of 8th level (bonus spells from high ability score or specialization are not doubled). CL 23rd."
+
+[[equipment]]
+id = "Ring of Wizardry IX"
+name = "Ring of Wizardry IX"
+cost_gp = 810000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Ring"]
+page = 136
+summary = "Doubles the wearer's base arcane spells per day of 9th level (bonus spells from high ability score or specialization are not doubled). CL 25th."
+
+[[equipment]]
+id = "Rod of Besiegement"
+name = "Rod of Besiegement"
+cost_gp = 447745.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Rod"]
+page = 137
+summary = "Functions as a +3 light mace or +3/+3 quarterstaff that deals double damage to structures; summons siege engines (catapult, trebuchet, ram) 1/week, casts Transmute Rock to Mud 3/day, and Earthquake 1/day. CL 24th."
+
+[[equipment]]
+id = "Rod of Epic Absorption"
+name = "Rod of Epic Absorption"
+cost_gp = 1500000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Rod"]
+page = 137
+summary = "Absorbs up to 150 spell levels of single-target or ray spells (including epic spells, treated as 10th level), converting absorbed levels to cast prepared/known spells or epic spells without slot loss. CL 23rd."
+
+[[equipment]]
+id = "Rod of Epic Cancellation"
+name = "Rod of Epic Cancellation"
+cost_gp = 330000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Rod"]
+page = 138
+summary = "3 charges: melee touch drains all magical properties from a magic item (Will DC 30 negates; epic items get +5 bonus, artifacts are immune), expending 1 charge per item drained. CL 25th."
+
+[[equipment]]
+id = "Rod of Epic Might"
+name = "Rod of Epic Might"
+cost_gp = 4290432.0
+weight_lb = 10.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Rod", "Adamantine"]
+page = 138
+summary = "Adamantine +6 heavy mace transforming on command into a +3 fiery blast longsword, +8 battleaxe, +10 longspear/shortspear, climbing pole, force ram, compass, or 1/day Disintegrate / Heal / Paralyze ray-touch. CL 25th."
+
+[[equipment]]
+id = "Rod of Epic Negation"
+name = "Rod of Epic Negation"
+cost_gp = 446000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Rod"]
+page = 139
+summary = "3/day pale beam (ranged touch) suppresses all functions of a magic item for 2d4 rounds via an opposed check (1d20 + 25 vs. DC 11 + item CL; affects epic items, not artifacts). CL 25th."
+
+[[equipment]]
+id = "Rod of Epic Rulership"
+name = "Rod of Epic Rulership"
+cost_gp = 575000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Rod"]
+page = 139
+summary = "5,000 total minutes of command: bends up to 1,500 HD of creatures within 300 ft. into absolute obedience as Mass Charm Monster (Will DC 32 negates for creatures with Int 15+). CL 25th."
+
+[[equipment]]
+id = "Rod of Epic Splendor"
+name = "Rod of Epic Splendor"
+cost_gp = 297400.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Rod"]
+page = 139
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "Rod of Epic Splendor" } } }, source = { source = "epic_level_handbook", reason = "Rod of Epic Splendor" } },
+]
+summary = "Grants +8 enhancement bonus to Charisma while held, garbs wielder in 20,000 gp royal attire 1/day, and creates a palatial silk pavilion with banquet for 200 people 1/week. CL 20th."
+
+[[equipment]]
+id = "Rod of Excellent Magic"
+name = "Rod of Excellent Magic"
+cost_gp = 650000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Rod"]
+page = 139
+summary = "Once per day supplies up to 2,000 XP toward the XP component of casting a spell or developing/casting an epic spell (cannot supply item creation XP). CL 21st."
+
+[[equipment]]
+id = "Rod of Fortification"
+name = "Rod of Fortification"
+cost_gp = 465665.0
+weight_lb = 6.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Rod"]
+page = 139
+summary = "+3 light mace; plant in the ground to raise a stone fortress wall (Wall of Stone/Iron), cast Guards and Wards + Forbiddance 1/week, and conjure rations/ammunition for defenders. CL 22nd."
+
+[[equipment]]
+id = "Rod of Invulnerability"
+name = "Rod of Invulnerability"
+cost_gp = 600000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Rod"]
+page = 140
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "epic_level_handbook", reason = "Rod of Invulnerability" } } }, source = { source = "epic_level_handbook", reason = "Rod of Invulnerability" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Resistance", source = { source = "epic_level_handbook", reason = "Rod of Invulnerability" } } }, source = { source = "epic_level_handbook", reason = "Rod of Invulnerability" } },
+]
+summary = "While held, grants +5 natural armor bonus, +5 resistance on all saves, DR 15/adamantine, Spell Resistance 32, and complete immunity to critical hits. CL 20th."
+
+[[equipment]]
+id = "Rod of Nightmares"
+name = "Rod of Nightmares"
+cost_gp = 284000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Rod"]
+page = 140
+summary = "Casts Nightmare 3/day (Will DC 22), Weird 1/day (DC 28), and grants continuous Detect Thoughts (Will DC 17) while held. CL 21st."
+
+[[equipment]]
+id = "Rod of Paradise"
+name = "Rod of Paradise"
+cost_gp = 610000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Rod"]
+page = 140
+summary = "Radiates a 60-ft. Sanctuary/Calm Emotions aura (Will DC 25), casts Mass Heal 1/day (CL 25th), and hedges out evil outsiders within 60 ft. CL 25th."
+
+[[equipment]]
+id = "Rod of Restless Death"
+name = "Rod of Restless Death"
+cost_gp = 625000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Rod"]
+page = 140
+summary = "Grants +4 effective level and +4 HD on Rebuke/Command Undead checks, casts Create Greater Undead 3/day and Wail of the Banshee (Fort DC 28) 1/day. CL 22nd."
+
+[[equipment]]
+id = "Rod of the Black Wyrm"
+name = "Rod of the Black Wyrm"
+cost_gp = 1562600.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Rod"]
+page = 140
+summary = "+5/+5 quarterstaff (CE wielder); grants acid immunity and transforms wielder into a Great Wyrm Black Dragon for up to 10 rounds/day (1/day). CL 27th."
+
+[[equipment]]
+id = "Rod of the Blue Wyrm"
+name = "Rod of the Blue Wyrm"
+cost_gp = 1782200.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Rod"]
+page = 140
+summary = "+5/+5 quarterstaff (LE wielder); grants electricity immunity and transforms wielder into a Great Wyrm Blue Dragon for up to 10 rounds/day (1/day). CL 29th."
+
+[[equipment]]
+id = "Rod of the Brass Wyrm"
+name = "Rod of the Brass Wyrm"
+cost_gp = 1458200.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Rod"]
+page = 140
+summary = "+5/+5 quarterstaff (CG wielder); grants fire immunity and transforms wielder into a Great Wyrm Brass Dragon for up to 10 rounds/day (1/day). CL 26th."
+
+[[equipment]]
+id = "Rod of the Bronze Wyrm"
+name = "Rod of the Bronze Wyrm"
+cost_gp = 1670600.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Rod"]
+page = 140
+summary = "+5/+5 quarterstaff (LG wielder); grants electricity immunity and transforms wielder into a Great Wyrm Bronze Dragon for up to 10 rounds/day (1/day). CL 28th."
+
+[[equipment]]
+id = "Rod of the Copper Wyrm"
+name = "Rod of the Copper Wyrm"
+cost_gp = 1562600.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Rod"]
+page = 140
+summary = "+5/+5 quarterstaff (CG wielder); grants acid immunity and transforms wielder into a Great Wyrm Copper Dragon for up to 10 rounds/day (1/day). CL 27th."
+
+[[equipment]]
+id = "Rod of the Epic Spellcaster"
+name = "Rod of the Epic Spellcaster"
+cost_gp = 245400.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Rod"]
+page = 139
+summary = "Grants +10 competence bonus on Spellcraft checks to cast epic spells 1/day and reduces backlash damage from epic spells by 10d6 while held. CL 21st."
+
+[[equipment]]
+id = "Rod of the Gold Wyrm"
+name = "Rod of the Gold Wyrm"
+cost_gp = 1897400.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Rod"]
+page = 140
+summary = "+5/+5 quarterstaff (LG wielder); grants fire immunity and transforms wielder into a Great Wyrm Gold Dragon for up to 10 rounds/day (1/day). CL 30th."
+
+[[equipment]]
+id = "Rod of the Green Wyrm"
+name = "Rod of the Green Wyrm"
+cost_gp = 1670600.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Rod"]
+page = 140
+summary = "+5/+5 quarterstaff (LE wielder); grants acid immunity and transforms wielder into a Great Wyrm Green Dragon for up to 10 rounds/day (1/day). CL 28th."
+
+[[equipment]]
+id = "Rod of the Path"
+name = "Rod of the Path"
+cost_gp = 306870.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Rod"]
+page = 140
+summary = "Grants continuous Know Direction, Find the Path 3/day, Overland Flight at will, Passwall 3/day, and Greater Teleport 1/day. CL 21st."
+
+[[equipment]]
+id = "Rod of the Red Wyrm"
+name = "Rod of the Red Wyrm"
+cost_gp = 1897400.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Rod"]
+page = 140
+summary = "+5/+5 quarterstaff (CE wielder); grants fire immunity and transforms wielder into a Great Wyrm Red Dragon for up to 10 rounds/day (1/day). CL 30th."
+
+[[equipment]]
+id = "Rod of the Silver Wyrm"
+name = "Rod of the Silver Wyrm"
+cost_gp = 1782200.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Rod"]
+page = 140
+summary = "+5/+5 quarterstaff (LG wielder); grants cold immunity and transforms wielder into a Great Wyrm Silver Dragon for up to 10 rounds/day (1/day). CL 29th."
+
+[[equipment]]
+id = "Rod of the White Wyrm"
+name = "Rod of the White Wyrm"
+cost_gp = 1458200.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Rod"]
+page = 140
+summary = "+5/+5 quarterstaff (CE wielder); grants cold immunity and transforms wielder into a Great Wyrm White Dragon for up to 10 rounds/day (1/day). CL 26th."
+
+# ------------------------------------------------------------------------------
+# Section 6: Epic Staffs (16, ELH pp. 141–143)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Staff of Domination"
+name = "Staff of Domination"
+cost_gp = 464400.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Staff", "Charged"]
+page = 141
+summary = "50 charges: Charm Person (1 charge), Suggestion (1 charge), Dominate Person (2 charges), Mass Suggestion (2 charges), Geas/Quest (2 charges), Demand (3 charges), Dominate Monster (3 charges). CL 20th."
+
+[[equipment]]
+id = "Staff of Fiery Power"
+name = "Staff of Fiery Power"
+cost_gp = 500000.0
+weight_lb = 4.0
+slot = "weapon"
+type_tags = ["Magic", "Epic", "Staff", "Charged"]
+page = 141
+summary = "+5 flaming/+5 quarterstaff granting fire resistance 30; 50 charges: Fireball (1 charge), Wall of Fire (1 charge), Delayed Blast Fireball (2 charges),Meteor Swarm (3 charges), Summon Monster IX [Elder Fire Elemental] (3 charges). CL 20th."
+
+[[equipment]]
+id = "Staff of Mighty Force"
+name = "Staff of Mighty Force"
+cost_gp = 265000.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Staff", "Charged"]
+page = 141
+summary = "50 charges: Magic Missile (1 charge), Resilient Sphere (1 charge), Wall of Force (2 charges), Forceful Hand (2 charges), Forcecage (3 charges), Crushing Hand (3 charges). CL 20th."
+
+[[equipment]]
+id = "Staff of Nature's Fury"
+name = "Staff of Nature's Fury"
+cost_gp = 500000.0
+weight_lb = 4.0
+slot = "weapon"
+type_tags = ["Magic", "Epic", "Staff", "Charged"]
+page = 141
+summary = "+5 aberration-bane/+5 quarterstaff; 50 charges: Call Lightning Storm (1 charge), Control Winds (1 charge), Fire Storm (2 charges), Whirlwind (2 charges), Earthquake (3 charges), Shambler (3 charges), Storm of Vengeance (3 charges). CL 20th."
+
+[[equipment]]
+id = "Staff of Necromancy (Epic)"
+name = "Staff of Necromancy (Epic)"
+cost_gp = 1505312.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Staff", "Charged"]
+page = 142
+summary = "50 charges: Enervation (1 charge), Waves of Exhaustion (1 charge), Circle of Death (2 charges), Finger of Death (2 charges), Create Greater Undead (3 charges), Horrid Wilting (3 charges), Energy Drain (3 charges), Wail of the Banshee (3 charges). CL 21st."
+
+[[equipment]]
+id = "Staff of Planar Might (Chaotic Outsider Bane)"
+name = "Staff of Planar Might (Chaotic Outsider Bane)"
+cost_gp = 460000.0
+weight_lb = 4.0
+slot = "weapon"
+type_tags = ["Magic", "Epic", "Staff", "Charged"]
+page = 142
+summary = "+5 chaotic-outsider-bane/+5 quarterstaff; 50 charges: Dimensional Anchor (1 charge), Dismissal (1 charge), Plane Shift (2 charges), Dictum (2 charges), Banishment (2 charges), Gate (3 charges). CL 20th."
+
+[[equipment]]
+id = "Staff of Planar Might (Evil Outsider Bane)"
+name = "Staff of Planar Might (Evil Outsider Bane)"
+cost_gp = 460000.0
+weight_lb = 4.0
+slot = "weapon"
+type_tags = ["Magic", "Epic", "Staff", "Charged"]
+page = 142
+summary = "+5 evil-outsider-bane/+5 quarterstaff; 50 charges: Dimensional Anchor (1 charge), Dismissal (1 charge), Plane Shift (2 charges), Holy Word (2 charges), Banishment (2 charges), Gate (3 charges). CL 20th."
+
+[[equipment]]
+id = "Staff of Planar Might (Good Outsider Bane)"
+name = "Staff of Planar Might (Good Outsider Bane)"
+cost_gp = 460000.0
+weight_lb = 4.0
+slot = "weapon"
+type_tags = ["Magic", "Epic", "Staff", "Charged"]
+page = 142
+summary = "+5 good-outsider-bane/+5 quarterstaff; 50 charges: Dimensional Anchor (1 charge), Dismissal (1 charge), Plane Shift (2 charges), Blasphemy (2 charges), Banishment (2 charges), Gate (3 charges). CL 20th."
+
+[[equipment]]
+id = "Staff of Planar Might (Lawful Outsider Bane)"
+name = "Staff of Planar Might (Lawful Outsider Bane)"
+cost_gp = 460000.0
+weight_lb = 4.0
+slot = "weapon"
+type_tags = ["Magic", "Epic", "Staff", "Charged"]
+page = 142
+summary = "+5 lawful-outsider-bane/+5 quarterstaff; 50 charges: Dimensional Anchor (1 charge), Dismissal (1 charge), Plane Shift (2 charges), Word of Chaos (2 charges), Banishment (2 charges), Gate (3 charges). CL 20th."
+
+[[equipment]]
+id = "Staff of Rapid Barrage (Epic)"
+name = "Staff of Rapid Barrage (Epic)"
+cost_gp = 417750.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Staff", "Charged"]
+page = 142
+summary = "50 charges: Quickened Magic Missile (1 charge), Quickened Melf's Acid Arrow (1 charge), Quickened Fireball (2 charges), Quickened Cone of Cold (2 charges), Quickened Chain Lightning (3 charges). CL 20th."
+
+[[equipment]]
+id = "Staff of Spheres"
+name = "Staff of Spheres"
+cost_gp = 228375.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Staff", "Charged"]
+page = 142
+summary = "50 charges: Flaming Sphere (1 charge), Invisibility Sphere (1 charge), Resilient Sphere (1 charge), Freezing Sphere (2 charges), Telekinetic Sphere (2 charges), Prismatic Sphere (3 charges). CL 20th."
+
+[[equipment]]
+id = "Staff of the Cosmos"
+name = "Staff of the Cosmos"
+cost_gp = 683437.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Staff", "Charged"]
+page = 141
+summary = "50 charges: Greater Teleport (1 charge), Plane Shift (1 charge), Astral Projection (2 charges), Gate (3 charges), Meteor Swarm (3 charges), Time Stop (3 charges). CL 22nd."
+
+[[equipment]]
+id = "Staff of the Hierophants"
+name = "Staff of the Hierophants"
+cost_gp = 501187.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Staff", "Charged"]
+page = 141
+summary = "50 charges: Flame Strike (1 charge), Heal (1 charge), Regenerate (2 charges), Earthquake (2 charges), Mass Heal (3 charges), True Resurrection (4 charges). CL 21st."
+
+[[equipment]]
+id = "Staff of the Prism"
+name = "Staff of the Prism"
+cost_gp = 326812.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Staff", "Charged"]
+page = 142
+summary = "50 charges: Color Spray (1 charge),Hypnotic Pattern (1 charge), Rainbow Pattern (1 charge), Prismatic Spray (2 charges), Prismatic Wall (2 charges), Prismatic Sphere (3 charges). CL 20th."
+
+[[equipment]]
+id = "Staff of Walls"
+name = "Staff of Walls"
+cost_gp = 275625.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Staff", "Charged"]
+page = 143
+summary = "50 charges: Wall of Fire (1 charge), Wall of Ice (1 charge), Wall of Force (2 charges), Wall of Stone (2 charges), Wall of Iron (2 charges), Prismatic Wall (3 charges). CL 20th."
+
+[[equipment]]
+id = "Staff of Winter (Epic)"
+name = "Staff of Winter (Epic)"
+cost_gp = 292500.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Staff", "Charged"]
+page = 143
+summary = "50 charges: Ice Storm (1 charge), Wall of Ice (1 charge), Cone of Cold (1 charge), Freezing Sphere (2 charges), Polar Ray (2 charges), Summon Monster IX [Elder Water/Ice Elemental] (3 charges). CL 20th."
+
+# ------------------------------------------------------------------------------
+# Section 7: Epic Wondrous Items (41, ELH pp. 143–149 & p. 170)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Amulet of Epic Natural Armor +6"
+name = "Amulet of Epic Natural Armor +6"
+cost_gp = 720000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Epic", "Wondrous", "Amulet"]
+page = 143
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmorEnhancement", source = { source = "epic_level_handbook", reason = "Amulet of Epic Natural Armor +6" } } }, source = { source = "epic_level_handbook", reason = "Amulet of Epic Natural Armor +6" } },
+]
+summary = "Grants a +6 enhancement bonus to natural armor. CL 20th."
+
+[[equipment]]
+id = "Amulet of Epic Natural Armor +7"
+name = "Amulet of Epic Natural Armor +7"
+cost_gp = 980000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Epic", "Wondrous", "Amulet"]
+page = 143
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmorEnhancement", source = { source = "epic_level_handbook", reason = "Amulet of Epic Natural Armor +7" } } }, source = { source = "epic_level_handbook", reason = "Amulet of Epic Natural Armor +7" } },
+]
+summary = "Grants a +7 enhancement bonus to natural armor. CL 21st."
+
+[[equipment]]
+id = "Amulet of Epic Natural Armor +8"
+name = "Amulet of Epic Natural Armor +8"
+cost_gp = 1280000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Epic", "Wondrous", "Amulet"]
+page = 143
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmorEnhancement", source = { source = "epic_level_handbook", reason = "Amulet of Epic Natural Armor +8" } } }, source = { source = "epic_level_handbook", reason = "Amulet of Epic Natural Armor +8" } },
+]
+summary = "Grants a +8 enhancement bonus to natural armor. CL 24th."
+
+[[equipment]]
+id = "Amulet of Epic Natural Armor +9"
+name = "Amulet of Epic Natural Armor +9"
+cost_gp = 1620000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Epic", "Wondrous", "Amulet"]
+page = 143
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmorEnhancement", source = { source = "epic_level_handbook", reason = "Amulet of Epic Natural Armor +9" } } }, source = { source = "epic_level_handbook", reason = "Amulet of Epic Natural Armor +9" } },
+]
+summary = "Grants a +9 enhancement bonus to natural armor. CL 27th."
+
+[[equipment]]
+id = "Amulet of Epic Natural Armor +10"
+name = "Amulet of Epic Natural Armor +10"
+cost_gp = 2000000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Epic", "Wondrous", "Amulet"]
+page = 143
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmorEnhancement", source = { source = "epic_level_handbook", reason = "Amulet of Epic Natural Armor +10" } } }, source = { source = "epic_level_handbook", reason = "Amulet of Epic Natural Armor +10" } },
+]
+summary = "Grants a +10 enhancement bonus to natural armor. CL 30th."
+
+[[equipment]]
+id = "Belt of Epic Strength +8"
+name = "Belt of Epic Strength +8"
+cost_gp = 640000.0
+weight_lb = 1.0
+slot = "waist"
+type_tags = ["Magic", "Epic", "Wondrous", "Belt"]
+page = 145
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "Belt of Epic Strength +8" } } }, source = { source = "epic_level_handbook", reason = "Belt of Epic Strength +8" } },
+]
+summary = "Grants a +8 enhancement bonus to Strength. CL 20th."
+
+[[equipment]]
+id = "Belt of Epic Strength +10"
+name = "Belt of Epic Strength +10"
+cost_gp = 1000000.0
+weight_lb = 1.0
+slot = "waist"
+type_tags = ["Magic", "Epic", "Wondrous", "Belt"]
+page = 145
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "Belt of Epic Strength +10" } } }, source = { source = "epic_level_handbook", reason = "Belt of Epic Strength +10" } },
+]
+summary = "Grants a +10 enhancement bonus to Strength. CL 20th."
+
+[[equipment]]
+id = "Belt of Epic Strength +12"
+name = "Belt of Epic Strength +12"
+cost_gp = 1440000.0
+weight_lb = 1.0
+slot = "waist"
+type_tags = ["Magic", "Epic", "Wondrous", "Belt"]
+page = 145
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "Belt of Epic Strength +12" } } }, source = { source = "epic_level_handbook", reason = "Belt of Epic Strength +12" } },
+]
+summary = "Grants a +12 enhancement bonus to Strength. CL 20th."
+
+[[equipment]]
+id = "Boots of Swiftness"
+name = "Boots of Swiftness"
+cost_gp = 256000.0
+weight_lb = 1.0
+slot = "feet"
+type_tags = ["Magic", "Epic", "Wondrous", "Boot"]
+page = 145
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.DEX", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "Boots of Swiftness" } } }, source = { source = "epic_level_handbook", reason = "Boots of Swiftness" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "Competence", source = { source = "epic_level_handbook", reason = "Boots of Swiftness" } } }, source = { source = "epic_level_handbook", reason = "Boots of Swiftness" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "Competence", source = { source = "epic_level_handbook", reason = "Boots of Swiftness" } } }, source = { source = "epic_level_handbook", reason = "Boots of Swiftness" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "Competence", source = { source = "epic_level_handbook", reason = "Boots of Swiftness" } } }, source = { source = "epic_level_handbook", reason = "Boots of Swiftness" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Tumble", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "Competence", source = { source = "epic_level_handbook", reason = "Boots of Swiftness" } } }, source = { source = "epic_level_handbook", reason = "Boots of Swiftness" } },
+]
+summary = "Doubles wearer's base land speed, grants Evasion, +6 enhancement to Dexterity, +20 competence on Balance/Climb/Jump/Tumble (with no running start needed on jumps), and Haste 3/day (20 rounds each). CL 20th."
+
+[[equipment]]
+id = "Bracers of Epic Armor +11"
+name = "Bracers of Epic Armor +11"
+cost_gp = 1210000.0
+weight_lb = 1.0
+slot = "arms"
+type_tags = ["Magic", "Epic", "Wondrous", "Bracer"]
+page = 145
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "Armor", source = { source = "epic_level_handbook", reason = "Bracers of Epic Armor +11" } } }, source = { source = "epic_level_handbook", reason = "Bracers of Epic Armor +11" } },
+]
+summary = "Surrounds wearer with an intangible force field granting a +11 armor bonus to AC (applies against incorporeal touch attacks). CL 22nd."
+
+[[equipment]]
+id = "Bracers of Epic Armor +12"
+name = "Bracers of Epic Armor +12"
+cost_gp = 1440000.0
+weight_lb = 1.0
+slot = "arms"
+type_tags = ["Magic", "Epic", "Wondrous", "Bracer"]
+page = 145
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "Armor", source = { source = "epic_level_handbook", reason = "Bracers of Epic Armor +12" } } }, source = { source = "epic_level_handbook", reason = "Bracers of Epic Armor +12" } },
+]
+summary = "Surrounds wearer with an intangible force field granting a +12 armor bonus to AC. CL 24th."
+
+[[equipment]]
+id = "Bracers of Epic Armor +13"
+name = "Bracers of Epic Armor +13"
+cost_gp = 1690000.0
+weight_lb = 1.0
+slot = "arms"
+type_tags = ["Magic", "Epic", "Wondrous", "Bracer"]
+page = 145
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 13, denominator = 1 }, bonus_type = "Armor", source = { source = "epic_level_handbook", reason = "Bracers of Epic Armor +13" } } }, source = { source = "epic_level_handbook", reason = "Bracers of Epic Armor +13" } },
+]
+summary = "Surrounds wearer with an intangible force field granting a +13 armor bonus to AC. CL 26th."
+
+[[equipment]]
+id = "Bracers of Epic Armor +14"
+name = "Bracers of Epic Armor +14"
+cost_gp = 1960000.0
+weight_lb = 1.0
+slot = "arms"
+type_tags = ["Magic", "Epic", "Wondrous", "Bracer"]
+page = 145
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "Armor", source = { source = "epic_level_handbook", reason = "Bracers of Epic Armor +14" } } }, source = { source = "epic_level_handbook", reason = "Bracers of Epic Armor +14" } },
+]
+summary = "Surrounds wearer with an intangible force field granting a +14 armor bonus to AC. CL 28th."
+
+[[equipment]]
+id = "Bracers of Epic Armor +15"
+name = "Bracers of Epic Armor +15"
+cost_gp = 2250000.0
+weight_lb = 1.0
+slot = "arms"
+type_tags = ["Magic", "Epic", "Wondrous", "Bracer"]
+page = 145
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "Armor", source = { source = "epic_level_handbook", reason = "Bracers of Epic Armor +15" } } }, source = { source = "epic_level_handbook", reason = "Bracers of Epic Armor +15" } },
+]
+summary = "Surrounds wearer with an intangible force field granting a +15 armor bonus to AC. CL 30th."
+
+[[equipment]]
+id = "Bracers of Epic Health +8"
+name = "Bracers of Epic Health +8"
+cost_gp = 640000.0
+weight_lb = 1.0
+slot = "arms"
+type_tags = ["Magic", "Epic", "Wondrous", "Bracer"]
+page = 145
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CON", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "Bracers of Epic Health +8" } } }, source = { source = "epic_level_handbook", reason = "Bracers of Epic Health +8" } },
+]
+summary = "Grants a +8 enhancement bonus to Constitution. CL 20th."
+
+[[equipment]]
+id = "Bracers of Epic Health +10"
+name = "Bracers of Epic Health +10"
+cost_gp = 1000000.0
+weight_lb = 1.0
+slot = "arms"
+type_tags = ["Magic", "Epic", "Wondrous", "Bracer"]
+page = 145
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CON", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "Bracers of Epic Health +10" } } }, source = { source = "epic_level_handbook", reason = "Bracers of Epic Health +10" } },
+]
+summary = "Grants a +10 enhancement bonus to Constitution. CL 20th."
+
+[[equipment]]
+id = "Bracers of Epic Health +12"
+name = "Bracers of Epic Health +12"
+cost_gp = 1440000.0
+weight_lb = 1.0
+slot = "arms"
+type_tags = ["Magic", "Epic", "Wondrous", "Bracer"]
+page = 145
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CON", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "Bracers of Epic Health +12" } } }, source = { source = "epic_level_handbook", reason = "Bracers of Epic Health +12" } },
+]
+summary = "Grants a +12 enhancement bonus to Constitution. CL 20th."
+
+[[equipment]]
+id = "Bracers of Relentless Might"
+name = "Bracers of Relentless Might"
+cost_gp = 4384000.0
+weight_lb = 1.0
+slot = "arms"
+type_tags = ["Magic", "Epic", "Wondrous", "Bracer"]
+page = 146
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "Bracers of Relentless Might" } } }, source = { source = "epic_level_handbook", reason = "Bracers of Relentless Might" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CON", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "Bracers of Relentless Might" } } }, source = { source = "epic_level_handbook", reason = "Bracers of Relentless Might" } },
+]
+summary = "Grants +12 enhancement to Strength and +12 enhancement to Constitution, and treats wearer as two size categories larger (up to Colossal) for opposed combat checks (bull rush, grapple, overrun, trip) and carrying capacity. CL 20th."
+
+[[equipment]]
+id = "Cabinet of Feasting"
+name = "Cabinet of Feasting"
+cost_gp = 288000.0
+weight_lb = 20.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Wondrous"]
+page = 146
+summary = "Ornate wooden cabinet that produces a Heroes' Feast (serving up to 40 creatures at CL 40th) up to 3 times per day when opened. CL 20th."
+
+[[equipment]]
+id = "Circlet of Eyes"
+name = "Circlet of Eyes"
+cost_gp = 120000.0
+weight_lb = 0.0
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Headgear"]
+page = 170
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "epic_level_handbook", reason = "Circlet of Eyes" } } }, source = { source = "epic_level_handbook", reason = "Circlet of Eyes" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "epic_level_handbook", reason = "Circlet of Eyes" } } }, source = { source = "epic_level_handbook", reason = "Circlet of Eyes" } },
+]
+summary = "Headgear variant of Robe of Eyes: all-around vision (retains Dex to AC and cannot be flanked), Darkvision 120 ft., See Invisibility/Ethereal 120 ft., +10 competence on Search and Spot checks (cannot avert eyes from gaze attacks). CL 11th."
+
+[[equipment]]
+id = "Cloak of Epic Charisma +8"
+name = "Cloak of Epic Charisma +8"
+cost_gp = 640000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Wondrous", "Cape"]
+page = 146
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "Cloak of Epic Charisma +8" } } }, source = { source = "epic_level_handbook", reason = "Cloak of Epic Charisma +8" } },
+]
+summary = "Grants a +8 enhancement bonus to Charisma. CL 20th."
+
+[[equipment]]
+id = "Cloak of Epic Charisma +10"
+name = "Cloak of Epic Charisma +10"
+cost_gp = 1000000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Wondrous", "Cape"]
+page = 146
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "Cloak of Epic Charisma +10" } } }, source = { source = "epic_level_handbook", reason = "Cloak of Epic Charisma +10" } },
+]
+summary = "Grants a +10 enhancement bonus to Charisma. CL 20th."
+
+[[equipment]]
+id = "Cloak of Epic Charisma +12"
+name = "Cloak of Epic Charisma +12"
+cost_gp = 1440000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Wondrous", "Cape"]
+page = 146
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "Cloak of Epic Charisma +12" } } }, source = { source = "epic_level_handbook", reason = "Cloak of Epic Charisma +12" } },
+]
+summary = "Grants a +12 enhancement bonus to Charisma. CL 20th."
+
+[[equipment]]
+id = "Cloak of Epic Resistance +6"
+name = "Cloak of Epic Resistance +6"
+cost_gp = 360000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Wondrous", "Cape"]
+page = 146
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Resistance", source = { source = "epic_level_handbook", reason = "Cloak of Epic Resistance +6" } } }, source = { source = "epic_level_handbook", reason = "Cloak of Epic Resistance +6" } },
+]
+summary = "Grants a +6 resistance bonus on all saving throws. CL 20th."
+
+[[equipment]]
+id = "Cloak of Epic Resistance +7"
+name = "Cloak of Epic Resistance +7"
+cost_gp = 490000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Wondrous", "Cape"]
+page = 146
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "Resistance", source = { source = "epic_level_handbook", reason = "Cloak of Epic Resistance +7" } } }, source = { source = "epic_level_handbook", reason = "Cloak of Epic Resistance +7" } },
+]
+summary = "Grants a +7 resistance bonus on all saving throws. CL 21st."
+
+[[equipment]]
+id = "Cloak of Epic Resistance +8"
+name = "Cloak of Epic Resistance +8"
+cost_gp = 640000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Wondrous", "Cape"]
+page = 146
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Resistance", source = { source = "epic_level_handbook", reason = "Cloak of Epic Resistance +8" } } }, source = { source = "epic_level_handbook", reason = "Cloak of Epic Resistance +8" } },
+]
+summary = "Grants a +8 resistance bonus on all saving throws. CL 24th."
+
+[[equipment]]
+id = "Cloak of Epic Resistance +9"
+name = "Cloak of Epic Resistance +9"
+cost_gp = 810000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Wondrous", "Cape"]
+page = 146
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "Resistance", source = { source = "epic_level_handbook", reason = "Cloak of Epic Resistance +9" } } }, source = { source = "epic_level_handbook", reason = "Cloak of Epic Resistance +9" } },
+]
+summary = "Grants a +9 resistance bonus on all saving throws. CL 27th."
+
+[[equipment]]
+id = "Cloak of Epic Resistance +10"
+name = "Cloak of Epic Resistance +10"
+cost_gp = 1000000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Wondrous", "Cape"]
+page = 146
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Resistance", source = { source = "epic_level_handbook", reason = "Cloak of Epic Resistance +10" } } }, source = { source = "epic_level_handbook", reason = "Cloak of Epic Resistance +10" } },
+]
+summary = "Grants a +10 resistance bonus on all saving throws. CL 30th."
+
+[[equipment]]
+id = "Gate Key"
+name = "Gate Key"
+cost_gp = 378000.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Wondrous", "Charged"]
+page = 146
+summary = "60 charges: turn in empty air to open a Dimension Door (1 charge), Greater Teleport (2 charges), or interplanar Gate for planar travel (3 charges; cannot call creatures). CL 20th."
+
+[[equipment]]
+id = "Gloves of Epic Dexterity +8"
+name = "Gloves of Epic Dexterity +8"
+cost_gp = 640000.0
+weight_lb = 0.0
+slot = "hands"
+type_tags = ["Magic", "Epic", "Wondrous", "Glove"]
+page = 146
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.DEX", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "Gloves of Epic Dexterity +8" } } }, source = { source = "epic_level_handbook", reason = "Gloves of Epic Dexterity +8" } },
+]
+summary = "Grants a +8 enhancement bonus to Dexterity. CL 20th."
+
+[[equipment]]
+id = "Gloves of Epic Dexterity +10"
+name = "Gloves of Epic Dexterity +10"
+cost_gp = 1000000.0
+weight_lb = 0.0
+slot = "hands"
+type_tags = ["Magic", "Epic", "Wondrous", "Glove"]
+page = 146
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.DEX", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "Gloves of Epic Dexterity +10" } } }, source = { source = "epic_level_handbook", reason = "Gloves of Epic Dexterity +10" } },
+]
+summary = "Grants a +10 enhancement bonus to Dexterity. CL 20th."
+
+[[equipment]]
+id = "Gloves of Epic Dexterity +12"
+name = "Gloves of Epic Dexterity +12"
+cost_gp = 1440000.0
+weight_lb = 0.0
+slot = "hands"
+type_tags = ["Magic", "Epic", "Wondrous", "Glove"]
+page = 146
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.DEX", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "Gloves of Epic Dexterity +12" } } }, source = { source = "epic_level_handbook", reason = "Gloves of Epic Dexterity +12" } },
+]
+summary = "Grants a +12 enhancement bonus to Dexterity. CL 20th."
+
+[[equipment]]
+id = "Headband of Epic Intellect +8"
+name = "Headband of Epic Intellect +8"
+cost_gp = 640000.0
+weight_lb = 0.0
+slot = "head"
+type_tags = ["Magic", "Epic", "Wondrous", "Headgear"]
+page = 147
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.INT", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "Headband of Epic Intellect +8" } } }, source = { source = "epic_level_handbook", reason = "Headband of Epic Intellect +8" } },
+]
+summary = "Grants a +8 enhancement bonus to Intelligence (does not retroactively grant skill points). CL 20th."
+
+[[equipment]]
+id = "Headband of Epic Intellect +10"
+name = "Headband of Epic Intellect +10"
+cost_gp = 1000000.0
+weight_lb = 0.0
+slot = "head"
+type_tags = ["Magic", "Epic", "Wondrous", "Headgear"]
+page = 147
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.INT", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "Headband of Epic Intellect +10" } } }, source = { source = "epic_level_handbook", reason = "Headband of Epic Intellect +10" } },
+]
+summary = "Grants a +10 enhancement bonus to Intelligence (does not retroactively grant skill points). CL 20th."
+
+[[equipment]]
+id = "Headband of Epic Intellect +12"
+name = "Headband of Epic Intellect +12"
+cost_gp = 1440000.0
+weight_lb = 0.0
+slot = "head"
+type_tags = ["Magic", "Epic", "Wondrous", "Headgear"]
+page = 147
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.INT", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "Headband of Epic Intellect +12" } } }, source = { source = "epic_level_handbook", reason = "Headband of Epic Intellect +12" } },
+]
+summary = "Grants a +12 enhancement bonus to Intelligence (does not retroactively grant skill points). CL 20th."
+
+[[equipment]]
+id = "Horseshoes of the Peerless Steed"
+name = "Horseshoes of the Peerless Steed"
+cost_gp = 217000.0
+weight_lb = 4.0
+slot = "feet"
+type_tags = ["Magic", "Epic", "Wondrous"]
+page = 147
+summary = "Set of 4 horseshoes doubling a mount's land speed, granting Air Walk at will, SR 32 against enchantment effects, and granting the rider +10 competence on Ride checks plus Mounted Combat, Ride-By Attack, Spirited Charge, and Trample. CL 20th."
+
+[[equipment]]
+id = "Mantle of Epic Spell Resistance"
+name = "Mantle of Epic Spell Resistance"
+cost_gp = 290000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Wondrous", "Cape"]
+page = 147
+summary = "Garment worn over armor/clothing that continually grants Spell Resistance 40. CL 21st."
+
+[[equipment]]
+id = "Mantle of Great Stealth"
+name = "Mantle of Great Stealth"
+cost_gp = 242000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Wondrous", "Cape"]
+page = 147
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "Competence", source = { source = "epic_level_handbook", reason = "Mantle of Great Stealth" } } }, source = { source = "epic_level_handbook", reason = "Mantle of Great Stealth" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "Competence", source = { source = "epic_level_handbook", reason = "Mantle of Great Stealth" } } }, source = { source = "epic_level_handbook", reason = "Mantle of Great Stealth" } },
+]
+summary = "Grants +30 competence bonus on Hide and Move Silently checks and continuous 20% concealment (as Blur) plus Nondetection (DC 35). CL 20th."
+
+[[equipment]]
+id = "Periapt of Epic Wisdom +8"
+name = "Periapt of Epic Wisdom +8"
+cost_gp = 640000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Epic", "Wondrous", "Amulet"]
+page = 148
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.WIS", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "Periapt of Epic Wisdom +8" } } }, source = { source = "epic_level_handbook", reason = "Periapt of Epic Wisdom +8" } },
+]
+summary = "Grants a +8 enhancement bonus to Wisdom. CL 20th."
+
+[[equipment]]
+id = "Periapt of Epic Wisdom +10"
+name = "Periapt of Epic Wisdom +10"
+cost_gp = 1000000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Epic", "Wondrous", "Amulet"]
+page = 148
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.WIS", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "Periapt of Epic Wisdom +10" } } }, source = { source = "epic_level_handbook", reason = "Periapt of Epic Wisdom +10" } },
+]
+summary = "Grants a +10 enhancement bonus to Wisdom. CL 20th."
+
+[[equipment]]
+id = "Periapt of Epic Wisdom +12"
+name = "Periapt of Epic Wisdom +12"
+cost_gp = 1440000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Epic", "Wondrous", "Amulet"]
+page = 148
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.WIS", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "Periapt of Epic Wisdom +12" } } }, source = { source = "epic_level_handbook", reason = "Periapt of Epic Wisdom +12" } },
+]
+summary = "Grants a +12 enhancement bonus to Wisdom. CL 20th."
+
+# ------------------------------------------------------------------------------
+# Section 8: Epic Minor & Major Artifacts (16, ELH pp. 150–154)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Everfull Purse"
+name = "Everfull Purse"
+cost_gp = 0.0
+weight_lb = 0.5
+slot = "none"
+type_tags = ["Magic", "Epic", "Artifact", "Minor"]
+page = 151
+summary = "Minor Artifact: Leather pouch that replenishes 25 gp (90% chance), 25 pp (9% chance), or 25 gems worth 100 gp each (1% chance) every dawn if at least one coin is left inside. CL 20th."
+
+[[equipment]]
+id = "Libram of Gainful Conjuration"
+name = "Libram of Gainful Conjuration"
+cost_gp = 0.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Artifact", "Minor", "Book"]
+page = 151
+summary = "Minor Artifact: Neutral arcane spellcaster spending 1 week studying this tome gains enough XP to advance to the midpoint of the next experience level (non-neutral arcane readers lose 20,000–80,000 XP; disappears for 10 years after reading). CL 21st."
+
+[[equipment]]
+id = "Libram of Ineffable Damnation"
+name = "Libram of Ineffable Damnation"
+cost_gp = 0.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Artifact", "Minor", "Book"]
+page = 151
+summary = "Minor Artifact: Evil arcane spellcaster spending 1 week studying this tome gains enough XP to advance to the midpoint of the next experience level (non-evil arcane readers suffer level/XP loss; disappears after reading). CL 21st."
+
+[[equipment]]
+id = "Libram of Silver Magic"
+name = "Libram of Silver Magic"
+cost_gp = 0.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Artifact", "Minor", "Book"]
+page = 151
+summary = "Minor Artifact: Good arcane spellcaster spending 1 week studying this tome gains enough XP to advance to the midpoint of the next experience level (non-good arcane readers suffer level/XP loss; disappears after reading). CL 21st."
+
+[[equipment]]
+id = "Manual of Puissant Skill at Arms"
+name = "Manual of Puissant Skill at Arms"
+cost_gp = 0.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Artifact", "Minor", "Book"]
+page = 152
+summary = "Minor Artifact: Fighter, Barbarian, Paladin, or Ranger studying for 1 week gains enough XP to reach the midpoint of the next experience level and +1 inherent bonus to Strength (other readers suffer XP penalties). CL 21st."
+
+[[equipment]]
+id = "Manual of Stealthy Pilfering"
+name = "Manual of Stealthy Pilfering"
+cost_gp = 0.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Artifact", "Minor", "Book"]
+page = 152
+summary = "Minor Artifact: Rogue (or stealth specialist) studying for 1 week gains enough XP to reach the midpoint of the next experience level and +1 inherent bonus to Dexterity (non-rogues take 5d6 damage + XP loss). CL 21st."
+
+[[equipment]]
+id = "Rogue's Dice"
+name = "Rogue's Dice"
+cost_gp = 0.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Artifact", "Minor"]
+page = 152
+summary = "Minor Artifact: Pair of ivory dice rollable up to 1/day to grant temporary luck/wealth boons (+2 to +6 luck on attacks/saves/skills, extra Sneak Attack dice, or gems) — or severe curses/loss of wealth on poor rolls. CL 20th."
+
+[[equipment]]
+id = "Axe of the Dwarvish Lords"
+name = "Axe of the Dwarvish Lords"
+cost_gp = 0.0
+weight_lb = 15.0
+damage = "1d10"
+crit_range = 2
+crit_mult = "x3"
+wield = "OneHanded"
+proficiency = "Dwarven Waraxe"
+type_tags = ["Weapon", "Melee", "Exotic", "OneHanded", "Slashing", "Magic", "Epic", "Artifact", "Major", "Specific"]
+slot = "weapon"
+base_item = "Dwarven Waraxe"
+page = 152
+summary = "Major Artifact: +6 keen throwing goblinoid-bane dwarven waraxe (also acts as Sword of Sharpness + Belt of Dwarvenkind; doubles darkvision for dwarves, +10 competence on metal/stone/gem Craft checks, summons an Elder Earth Elemental 1/week). CL 25th."
+
+[[equipment]]
+id = "Codex of the Infinite Planes"
+name = "Codex of the Infinite Planes"
+cost_gp = 0.0
+weight_lb = 100.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Artifact", "Major", "Book"]
+page = 153
+summary = "Major Artifact: 100-lb. obsidian-and-lead tome; opening triggers Destruction (Fort DC 30) and studying requires Spellcraft/Knowledge (The Planes) checks (risking Insanity or planar disasters) to unlock Astral Projection, Gate, Plane Shift, Elemental Swarm, and Greater Planar Binding at will. CL 30th."
+
+[[equipment]]
+id = "Cup of the Demigod"
+name = "Cup of the Demigod"
+cost_gp = 0.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Artifact", "Major"]
+page = 153
+summary = "Major Artifact (Cup and Talisman of Al'Akbar): Holy chalice creating Cure Light Wounds water at will and Cure Serious Wounds/Neutralize Poison 3/day; when united with the Talisman, performs Resurrection 1/week and Mass Heal 1/day. CL 20th."
+
+[[equipment]]
+id = "Eye of the Orc"
+name = "Eye of the Orc"
+cost_gp = 0.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Epic", "Artifact", "Major"]
+page = 153
+summary = "Major Artifact (Eye of Gruumsh): Bloodstone orb grafted into an empty eye socket; grants an orc/half-orc +6 Str, +6 Cha, +60 ft. darkvision, True Seeing, and Blasphemy 3/day (grants non-orcs +2 Str, -2 Int, -2 Cha). CL 22nd."
+
+[[equipment]]
+id = "Golem Armor"
+name = "Golem Armor"
+cost_gp = 0.0
+weight_lb = 50.0
+armor_bonus = 8
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Epic", "Artifact", "Major", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+page = 153
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "Golem Armor" } } }, source = { source = "epic_level_handbook", reason = "Golem Armor" } },
+]
+summary = "Major Artifact: +10 full plate (1 hr to don/remove) increasing wearer's size by 1 step and granting +10 enhancement to Str, DR 15/adamantine, construct immunities (mind-affecting, poison, disease, crits, energy drain), and spell immunity (cannot heal HP by any means while worn). CL 25th."
+
+[[equipment]]
+id = "Invulnerable Coat"
+name = "Invulnerable Coat"
+cost_gp = 0.0
+weight_lb = 25.0
+armor_bonus = 4
+max_dex_bonus = 4
+armor_check_penalty = -1
+arcane_failure_percent = 20
+type_tags = ["Armor", "Light", "Magic", "Epic", "Artifact", "Major", "Specific"]
+slot = "body"
+base_item = "Chain Shirt"
+page = 154
+summary = "Major Artifact (Invulnerable Coat of Arnd): +5 heavy-fortification chain shirt granting DR 10/epic, resistance 20 to all 5 energy types (acid, cold, electricity, fire, sonic), and +4 effective Paladin/Cleric level for Turn Undead, Lay on Hands, and Smite Evil. CL 23rd."
+
+[[equipment]]
+id = "Iron Gauntlet of War"
+name = "Iron Gauntlet of War"
+cost_gp = 0.0
+weight_lb = 1.0
+slot = "hands"
+type_tags = ["Magic", "Epic", "Artifact", "Major", "Glove"]
+page = 154
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "Iron Gauntlet of War" } } }, source = { source = "epic_level_handbook", reason = "Iron Gauntlet of War" } },
+]
+summary = "Major Artifact: Intelligent LE iron gauntlet (Int 13, Wis 18, Cha 24, Ego 24; telepathy) granting +8 enhancement to Strength, +4 Leadership score, doubled smite damage bonus, and Implosion 1/day (Fort DC 23). CL 22nd."
+
+[[equipment]]
+id = "Ring of Nine Facets"
+name = "Ring of Nine Facets"
+cost_gp = 0.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Epic", "Artifact", "Major", "Ring"]
+page = 154
+summary = "Major Artifact: Nine-faceted gemstone ring shifting active facet (each corresponding to one of the 9 alignments, granting potent defensive/spell-like powers and imposing mental/physical tolls when switching facets). CL 25th."
+
+[[equipment]]
+id = "Talisman of the Demigod"
+name = "Talisman of the Demigod"
+cost_gp = 0.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Epic", "Artifact", "Major", "Amulet"]
+page = 153
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Enhancement", source = { source = "epic_level_handbook", reason = "Talisman of the Demigod" } } }, source = { source = "epic_level_handbook", reason = "Talisman of the Demigod" } },
+]
+summary = "Major Artifact (Cup and Talisman of Al'Akbar): Sacred amulet granting +6 enhancement to Charisma and Remove Blindness/Deafness, Remove Curse, and Remove Disease at will; unlocks Resurrection and Mass Heal when paired with the Cup. CL 20th."

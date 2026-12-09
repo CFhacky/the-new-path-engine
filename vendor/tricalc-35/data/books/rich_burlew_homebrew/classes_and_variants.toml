@@ -1,0 +1,413 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Homebrew — Rich Burlew (Giant in the Playground Gaming Articles)
+# Base Class, Prestige Classes & Polymorph Class Variant (5 Classes, 1 Variant)
+#
+# Semantic RAW & Disambiguation Notes:
+#   - Champion (Rich Burlew) is disambiguated from dm311's Champion base class.
+#     Incorporates Rich Burlew's official "Champion Revisited" updates (Avatar
+#     Weapon at 8th, Greater Avatar Weapon at 16th, and normal-form spillover
+#     for Energy Resistance and Damage Reduction).
+#   - Bearer of the Ancestral Weapon corrects Bahamut's .lst draft copy-paste
+#     progression to Rich Burlew's RAW 3/4 BAB, Good Fort & Will saves, and
+#     6/10 any-spellcaster advancement (1st and even levels).
+#   - Halfling Rock-Skipping Champion, Divine Trickster, and Elemental
+#     Infiltrator are authored from Rich Burlew's full article rules in
+#     rb_class_wip.lst.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Base Class (1)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Champion (Rich Burlew)"
+name = "Champion (Rich Burlew)"
+zh_name = "神选勇士 (Rich Burlew)"
+description = "Good-aligned 20-level vessel of holy might (d8, 3/4 BAB, Good Fort/Will, 4 skill points, Paladin-progression Wis divine spells) who speaks a magic word to transform into a separate Medium Good Native Outsider Avatar (Hero Form: d12 HD, full BAB, all Good saves, scaling flight, energy resistance/immunity, DR, and shapeshifting Avatar Weapon)."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Bluff",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Disguise",
+  "Jump",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "Listen",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spellcraft",
+  "Spot",
+  "Swim",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+]
+effects = [
+  { phase = "class", action = { action = "grant_special_ability", name = "Hero Form" }, source = { source = "rich_burlew_homebrew", reason = "Champion Avatar / Hero Form class ability" } },
+  { phase = "class", action = { action = "grant_special_ability", name = "Avatar" }, source = { source = "rich_burlew_homebrew", reason = "Champion Avatar class ability" } },
+]
+feat_pools = [
+  { id = "champion_bonus_feat", name = "Champion Shared Bonus Feat", levels = [2], allowed_types = [], allowed_feats = ["Acrobatic", "Agile", "Alertness", "Animal Affinity", "Armor Proficiency (Heavy)", "Athletic", "Deceitful", "Deft Hands", "Diligent", "Endurance", "Great Fortitude", "Improved Initiative", "Investigator", "Iron Will", "Lightning Reflexes", "Magical Aptitude", "Negotiator", "Nimble Fingers", "Persuasive", "Self-Sufficient", "Skill Focus", "Stealthy", "Toughness"] },
+]
+features = [
+  { level = 1, anchor = "proficiencies", name = "Weapon and Armor Proficiency", summary = "Proficient (in both normal and avatar forms) with all simple and martial weapons, light and medium armor, and shields (except tower shields)." },
+  { level = 1, anchor = "avatar", name = "Avatar (Hero Form) 1/day", summary = "Su: Free action (spoken magic word; ruins Hide, +10 Spot to notice, +10 Disguise) for 3 + Cha bonus min/use (fatigued for equal time afterward; +1/day at L6, L11, L16): become a Medium Outsider (Good, Native; darkvision 60 ft., immune to ability damage/drain, disease, energy drain, poison, and polymorph) with rearranged base stats (+4 stat boosts at L1 and +1/Champion level), separate d12 HD pool, full BAB, all Good saves, 1 feat/3 character levels, and 2 + Int skill points/level (Climb, Intimidate, Jump, Listen, Spot, Swim)." },
+  { level = 1, anchor = "restrictions", name = "Code & Alignment Restrictions", summary = "Must remain Good-aligned; straying to Neutral requires Cha check (DC 10 + Champion level) per transformation until atoned, and becoming Evil or having the Avatar slain suspends Hero Form until atoned or raised." },
+  { level = 2, anchor = "bonus_feat", name = "Bonus Feat", summary = "Gain one bonus feat from the Champion shared list usable in both normal and avatar forms." },
+  { level = 3, anchor = "energy_resistance_1", name = "Energy Resistance (1st)", summary = "Su: Choose acid, cold, electricity, fire, or sonic; Avatar gains resistance 5 to that energy (+5 or new energy at L7, L11, L15, L19; resist 20 can upgrade to immunity instead of 25; normal form gains resist 5 to any energy in which Avatar has resist 10+)." },
+  { level = 4, anchor = "spells_and_domain_1", name = "Spells & Domain (1st)", summary = "Prepare Wis-based 1st–4th divine spells from the Champion list in normal form (CL = 1/2 Champion level); select one deity domain (adding its spells to Champion list and using its granted power in both forms)." },
+  { level = 6, anchor = "avatar_flight_1", name = "Avatar Flight (30 ft.) & Hero Form 2/day", summary = "Su: Avatar gains fly 30 ft. (perfect maneuverability); Hero Form usable 2/day." },
+  { level = 7, anchor = "energy_resistance_2", name = "Energy Resistance (2nd)", summary = "Su: Avatar gains resistance 5 to a new energy type or +5 to an existing energy resistance." },
+  { level = 8, anchor = "avatar_weapon", name = "Avatar Weapon", summary = "Su: Bond one magic weapon via 8 hours of meditation; when entering Avatar form, it transforms into a chosen simple or martial weapon while retaining all enchantments and special materials." },
+  { level = 9, anchor = "damage_reduction_1", name = "Damage Reduction 5", summary = "Su: Avatar gains DR 5/evil or silver (LG) or cold iron (CG; DM-chosen metal if NG); normal form gains DR 1 with the same bypass." },
+  { level = 11, anchor = "energy_resistance_3", name = "Energy Resistance (3rd) & Hero Form 3/day", summary = "Su: Third Avatar energy resistance step; Hero Form usable 3/day." },
+  { level = 12, anchor = "domain_2_flight_2", name = "Domain (2nd) & Improved Avatar Flight", summary = "Select a second deity domain (spells added to Champion list, granted power usable in both forms); Avatar fly speed increases (60 ft., perfect)." },
+  { level = 15, anchor = "energy_resistance_4", name = "Energy Resistance (4th)", summary = "Su: Fourth Avatar energy resistance step (may convert resistance 20 to complete immunity)." },
+  { level = 16, anchor = "greater_avatar_weapon", name = "Greater Avatar Weapon & Hero Form 4/day", summary = "Su: While in Avatar form, your Avatar Weapon gains +3 worth of chosen weapon special abilities (not raw enhancement bonus, ignoring normal total cap); Hero Form usable 4/day." },
+  { level = 17, anchor = "damage_reduction_2", name = "Damage Reduction 10", summary = "Su: Avatar DR increases to 10/evil and silver or cold iron; normal form DR increases to 5/evil or silver/cold iron." },
+  { level = 18, anchor = "avatar_flight_3", name = "Greater Avatar Flight", summary = "Su: Avatar fly speed increases again (90 ft., perfect maneuverability)." },
+  { level = 19, anchor = "energy_resistance_5", name = "Energy Resistance (5th)", summary = "Su: Fifth Avatar energy resistance step." },
+  { level = 20, anchor = "perfect_transformation", name = "Perfect Transformation", summary = "Su: Avatar increases resistance to all five energy types by +5 (upgrading any resistance reaching 25 to immunity) and always manifests at full hit points regardless of prior damage." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 4, slots = [0, 0] },
+  { level = 5, slots = [0, 0] },
+  { level = 6, slots = [0, 1] },
+  { level = 7, slots = [0, 1] },
+  { level = 8, slots = [0, 1, 0] },
+  { level = 9, slots = [0, 1, 0] },
+  { level = 10, slots = [0, 1, 1] },
+  { level = 11, slots = [0, 1, 1, 0] },
+  { level = 12, slots = [0, 1, 1, 1] },
+  { level = 13, slots = [0, 1, 1, 1] },
+  { level = 14, slots = [0, 2, 1, 1, 0] },
+  { level = 15, slots = [0, 2, 1, 1, 1] },
+  { level = 16, slots = [0, 2, 2, 1, 1] },
+  { level = 17, slots = [0, 2, 2, 2, 1] },
+  { level = 18, slots = [0, 3, 2, 2, 1] },
+  { level = 19, slots = [0, 3, 3, 3, 2] },
+  { level = 20, slots = [0, 3, 3, 3, 3] },
+]
+[classes.magic]
+save_dc_ability = "WIS"
+prepared_entire_list = true
+first_spell_level = 1
+caster_level_formula = "if(CASTINGLEVEL>=4,floor(CASTINGLEVEL/2),0)"
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+
+# ------------------------------------------------------------------------------
+# Section 2: Prestige Classes (4)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Bearer of the Ancestral Weapon"
+name = "Bearer of the Ancestral Weapon"
+zh_name = "祖传神兵执持者"
+description = "10-level heirloom-bonding spellblade prestige class (d8, 3/4 BAB, Good Fort/Will, 6/10 spellcasting) that meditates to awaken an ancestor's intelligent spirit inside a family masterwork weapon and enchant it up to +10 without gold or XP."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Knowledge (Arcana)",
+  "Knowledge (History)",
+  "Knowledge (Religion)",
+  "Listen",
+  "TYPE.Profession",
+  "Spellcraft",
+  "Spot",
+  "Use Magic Device",
+]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Craft (Weaponsmithing)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Magic Arms and Armor" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }, { kind = "type", value = "WeaponFocus" }], excluded = [], min_count = 1 } },
+  { known_spell = { names = ["Greater Magic Weapon"] } },
+]
+effects = [
+  { phase = "class", action = { action = "grant_special_ability", name = "Ancestral Weapon" }, source = { source = "rich_burlew_homebrew", reason = "Bearer of the Ancestral Weapon core bond" } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, anchor = "proficiencies", name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon or armor proficiencies (entry requires proficiency and Weapon Focus in an ancestral masterwork weapon)." },
+  { level = 1, anchor = "ancestral_weapon", name = "Ancestral Weapon, Unity of Purpose & +1 Spellcasting", summary = "Su: Meditate to permanently enchant your ancestral weapon up to +ClassLevel total bonus equivalent with 0 gp/XP cost (normal crafting time and prerequisites); +ClassLevel to resist disarm and weapon cannot be sundered while wielded; +1 level of existing spellcasting class at L1 and every even level (L2, L4, L6, L8, L10)." },
+  { level = 2, anchor = "spirit_of_the_ancestor", name = "Spirit of the Ancestor (Empathy & Senses)", summary = "Su/Ex: Ancestor's spirit awakens inside the weapon as an intelligent item (alignment within 1 step; two mental stats 12, one 10; Int bonus skill points/level in Bluff, Decipher Script, Diplomacy, Intimidate, Knowledge [any], Listen, Search, Sense Motive, Spellcraft, Spot; max ranks ClassLevel + 3) with Empathy and 30 ft. vision/hearing." },
+  { level = 3, anchor = "spirit_lesser_1", name = "Spirit Score Increase & Lesser Power (1st)", summary = "Ex/Sp: Ancestor spirit increases two mental ability scores by +1 and gains a 1st- or 2nd-level spell-like ability usable 3/day (CL = class level, save DC from spirit's highest mental stat)." },
+  { level = 4, anchor = "spirit_speech", name = "Spirit Speech & Darkvision", summary = "Su/Ex: Ancestor spirit speaks aloud (1 language per Int bonus) and gains darkvision 60 ft." },
+  { level = 5, anchor = "weapon_crafter", name = "Weapon Crafter & Spirit Score Increase", summary = "Craft magic weapons of your Ancestral Weapon's type (and matching ammunition) at 50% gp/XP cost and all other magic weapons at 75% gp/XP cost using character level as effective caster level; spirit increases two mental scores by +1." },
+  { level = 6, anchor = "spirit_lesser_2", name = "Spirit Lesser Power (2nd)", summary = "Sp: Ancestor spirit gains a second 3/day 1st- or 2nd-level spell-like ability and expanded senses." },
+  { level = 7, anchor = "greater_unity", name = "Greater Unity, Score Increase & Greater Power (1st)", summary = "Su/Sp: Concentrate 1 full round to sense direction to your separated Ancestral Weapon on the same plane; spirit increases two mental scores by +1 and gains a Greater Power (3rd–4th spell 3/day, or 1st–2nd spell at will)." },
+  { level = 8, anchor = "spirit_telepathy", name = "Spirit Telepathy & Blindsense", summary = "Su/Ex: Ancestor spirit communicates telepathically with bearer within 30 ft. (free action) and gains blindsense." },
+  { level = 9, anchor = "spirit_lesser_3", name = "Spirit Score Increase & Lesser Power (3rd)", summary = "Ex/Sp: Ancestor spirit increases two mental ability scores by +1 and gains a third Lesser Power." },
+  { level = 10, anchor = "spirit_greater_2", name = "Spirit Greater Power (2nd)", summary = "Sp: Ancestor spirit gains its second Greater Power (3rd–4th spell 3/day, or 1st–2nd spell at will) and perfected senses." },
+]
+
+[[classes]]
+id = "Halfling Rock-Skipping Champion"
+name = "Halfling Rock-Skipping Champion"
+zh_name = "半身人打水漂冠军"
+description = "5-level Halfling tournament stone-slinging prestige class (d8, full BAB, Good Reflex) ricocheting thrown or slung stones across multiple targets via Skipping Strike, 7 customizable Skip Tricks, and Halfling Sports Star fame."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Balance",
+  "Bluff",
+  "Climb",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Jump",
+  "Knowledge (Local)",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Sleight of Hand",
+  "Spot",
+]
+requirements = [
+  { total_bab = { min = 6 } },
+  { race_matches = { specs = [{ kind = "name", value = "Halfling" }, { kind = "subtype", value = "Halfling" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Precise Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Sling)" }, { kind = "name", value = "Weapon Focus (Halfling Throwing Stone)" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, anchor = "proficiencies", name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons and light armor; treats sling and halfling throwing stone as the same weapon for Weapon Focus and similar feats." },
+  { level = 1, anchor = "skipping", name = "Skipping (1 Skip, 10 ft.) & Skipping Strike", summary = "Ex: Standard action (cannot combine with Rapid Shot or multi-stone throws; precision damage applies only to first hit within 30 ft.): on hitting with a thrown or slung stone, ricochet to secondary targets within skip distance at cumulative -3 circumstance penalty per skip (declare all targets/tricks before rolling; missing stops flight)." },
+  { level = 2, anchor = "skip_trick_1", name = "Skip Trick (1st) & Skip Distance 15 ft.", summary = "Ex: Learn one Skip Trick (Returning, Ba-Bump, Bank Shot, Ping Pong [requires 2+ skips], Between the Eyes, Soft Skip, or Lucky Bounce); maximum skip distance increases to 15 ft." },
+  { level = 3, anchor = "skip_trick_2", name = "Skip Trick (2nd) & 2 Skips", summary = "Ex: Learn a second Skip Trick; may make up to 2 skips per standard-action throw." },
+  { level = 4, anchor = "skip_trick_3", name = "Skip Trick (3rd) & Skip Distance 20 ft.", summary = "Ex: Learn a third Skip Trick; maximum skip distance increases to 20 ft." },
+  { level = 5, anchor = "sports_star", name = "Skip Trick (4th), 3 Skips & Sports Star", summary = "Ex: Learn a fourth Skip Trick and make up to 3 skips per throw; gain +2 circumstance bonus on Diplomacy checks with fellow Halflings (+4 if opposite gender) when recognized or after demonstrating rock-skipping prowess." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Divine Trickster"
+name = "Divine Trickster"
+zh_name = "神圣诡术师"
+description = "10-level nonlawful divine rogue-cleric prestige class (d6, 3/4 BAB, Good Ref/Will, 4 skill points, 10/10 divine spellcasting) channeling Turn Undead into undead-piercing Sneak Attacks (+5d6), Wisdom-guided trapcraft, spontaneous Chaos/Luck/Trickery domain casting, and supernatural Hide in Plain Sight."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Appraise",
+  "Balance",
+  "Bluff",
+  "Climb",
+  "Concentration",
+  "Disable Device",
+  "Disguise",
+  "Escape Artist",
+  "Gather Information",
+  "Heal",
+  "Hide",
+  "Jump",
+  "Knowledge (Religion)",
+  "Listen",
+  "Move Silently",
+  "Open Lock",
+  "TYPE.Profession",
+  "Search",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Speak Language",
+  "Spellcraft",
+  "Spot",
+  "Swim",
+  "Tumble",
+  "Use Rope",
+]
+requirements = [
+  { alignment = { allowed = ["NG", "CG", "TN", "CN", "NE", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 9 }, { name = "Hide", is_type = false, min_ranks = 9 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 4 }, { name = "Disable Device", is_type = false, min_ranks = 4 }], min_count = 4 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 2 }], count = 1 } },
+  { domain = { names = ["Chaos", "Luck", "Trickery"] } },
+  { any = [
+    { variable = { name = "SneakAttackDice", min = 2 } },
+    { special_ability = { prefixes = ["Sneak Attack"], min_count = 1 } },
+  ] },
+  { special_ability = { prefixes = ["Turn Undead"], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "SneakAttackDice", initial = { numerator = 0, denominator = 1 } }, source = { source = "rich_burlew_homebrew", reason = "Divine Trickster Sneak Attack dice" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Divine Trickster", min_level = 2 } }], min_count = 1 } }, action = { action = "modify_variable", names = ["SneakAttackDice"], expression = "floor(ClassLevel_divine_20trickster/2)", source = { source = "rich_burlew_homebrew", reason = "Divine Trickster Sneak Attack (+1d6 even levels)" } }, source = { source = "rich_burlew_homebrew", reason = "Divine Trickster Sneak Attack" } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, anchor = "proficiencies", name = "Weapon and Armor Proficiency & Restrictions", summary = "Gains no additional weapon or armor proficiencies; violating patron deity's mandates suspends supernatural class features alongside divine spellcasting." },
+  { level = 1, anchor = "surprise_for_the_dead", name = "Surprise for the Dead & +1 Divine Spellcasting", summary = "Su: Free action: expend 1 daily Turn Undead use to deal sneak attacks and critical hits against undead for Cha bonus rounds (min 1 round; incorporeal undead require a ghost touch weapon or incorporeality); +1 level of existing divine spellcasting class at every level (L1–L10)." },
+  { level = 2, anchor = "sneak_attack_1", name = "Sneak Attack +1d6", summary = "Ex: Sneak attack extra damage increases by +1d6 (+2d6 at L4, +3d6 at L6, +4d6 at L8, +5d6 at L10; stacks with other sources)." },
+  { level = 3, anchor = "trap_guidance", name = "Trap Guidance", summary = "Su: Add Wisdom bonus on Search, Spellcraft, and Disable Device checks to find, identify, or remove magical traps." },
+  { level = 4, anchor = "sneak_attack_2", name = "Sneak Attack +2d6", summary = "Ex: Prestige Sneak Attack increases to +2d6." },
+  { level = 5, anchor = "domain_flexibility", name = "Domain Flexibility", summary = "Su: Choose one possessed domain from Chaos, Luck, or Trickery; spontaneously convert any prepared non-domain Cleric spell into a spell of the same or lower level from that domain." },
+  { level = 6, anchor = "sneak_attack_3", name = "Sneak Attack +3d6", summary = "Ex: Prestige Sneak Attack increases to +3d6." },
+  { level = 7, anchor = "hide_in_plain_sight", name = "Hide in Plain Sight", summary = "Su: Subtle divine distraction lets you use the Hide skill even while being observed." },
+  { level = 8, anchor = "sneak_attack_4", name = "Sneak Attack +4d6", summary = "Ex: Prestige Sneak Attack increases to +4d6." },
+  { level = 9, anchor = "slippery_mind", name = "Slippery Mind", summary = "Su: Supernatural equivalent of Rogue Slippery Mind (retry failed Will save against enchantment 1 round later)." },
+  { level = 10, anchor = "sneak_attack_5", name = "Sneak Attack +5d6", summary = "Ex: Prestige Sneak Attack reaches +5d6." },
+]
+
+[[classes]]
+id = "Elemental Infiltrator"
+name = "Elemental Infiltrator"
+zh_name = "元素潜行者"
+description = "10-level neutral planar stealth prestige class (d6, 3/4 BAB, Good Reflex, 6 skill points) pledged to Air, Earth, Fire, or Water, bypassing elemental crit immunity via Find Flaw, adding +4d6 Sneak Attack, and transmuting permanently into a true Elemental."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = [
+  "Appraise",
+  "Balance",
+  "Bluff",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Hide",
+  "Jump",
+  "Knowledge (Local)",
+  "Knowledge (The Planes)",
+  "Listen",
+  "Move Silently",
+  "TYPE.Profession",
+  "Search",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Spot",
+  "Use Rope",
+]
+requirements = [
+  { alignment = { allowed = ["NG", "LN", "TN", "CN", "NE"] } },
+  { total_bab = { min = 4 } },
+  { any = [
+    { variable = { name = "SneakAttackDice", min = 1 } },
+    { special_ability = { prefixes = ["Sneak Attack"], min_count = 1 } },
+  ] },
+  { any = [
+    { skill_ranks = { specs = [{ name = "Knowledge (The Planes)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+    { race_matches = { specs = [{ kind = "subtype", value = "Air" }, { kind = "subtype", value = "Earth" }, { kind = "subtype", value = "Fire" }, { kind = "subtype", value = "Water" }], min_count = 1 } },
+  ] },
+  { any = [
+    { all = [
+      { skill_ranks = { specs = [{ name = "Balance", is_type = false, min_ranks = 4 }, { name = "Escape Artist", is_type = false, min_ranks = 8 }, { name = "Tumble", is_type = false, min_ranks = 8 }], min_count = 3 } },
+      { language = { names = ["Auran"] } },
+      { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Reflexes" }, { kind = "name", value = "Dodge" }], excluded = [], min_count = 2 } },
+    ] },
+    { all = [
+      { skill_ranks = { specs = [{ name = "Appraise", is_type = false, min_ranks = 8 }, { name = "Disable Device", is_type = false, min_ranks = 8 }, { name = "Open Lock", is_type = false, min_ranks = 4 }], min_count = 3 } },
+      { language = { names = ["Terran"] } },
+      { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Great Fortitude" }, { kind = "name", value = "Power Attack" }], excluded = [], min_count = 2 } },
+    ] },
+    { all = [
+      { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 8 }, { name = "Sleight of Hand", is_type = false, min_ranks = 8 }, { name = "Use Magic Device", is_type = false, min_ranks = 4 }], min_count = 3 } },
+      { language = { names = ["Ignan"] } },
+      { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }, { kind = "name", value = "Improved Feint" }], excluded = [], min_count = 2 } },
+    ] },
+    { all = [
+      { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 8 }, { name = "Disguise", is_type = false, min_ranks = 8 }, { name = "Swim", is_type = false, min_ranks = 4 }], min_count = 3 } },
+      { language = { names = ["Aquan"] } },
+      { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Initiative" }, { kind = "name", value = "Iron Will" }], excluded = [], min_count = 2 } },
+    ] },
+  ] },
+]
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "SneakAttackDice", initial = { numerator = 0, denominator = 1 } }, source = { source = "rich_burlew_homebrew", reason = "Elemental Infiltrator Sneak Attack dice" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Elemental Infiltrator", min_level = 2 } }], min_count = 1 } }, action = { action = "modify_variable", names = ["SneakAttackDice"], expression = "min(4,floor(ClassLevel_elemental_20infiltrator/2))", source = { source = "rich_burlew_homebrew", reason = "Elemental Infiltrator Sneak Attack (+1d6 at L2, L4, L6, L8)" } }, source = { source = "rich_burlew_homebrew", reason = "Elemental Infiltrator Sneak Attack" } },
+]
+features = [
+  { level = 1, anchor = "proficiencies", name = "Weapon and Armor Proficiency", summary = "Gains no new weapon proficiencies; Earth Infiltrators gain medium armor and shield proficiency." },
+  { level = 1, anchor = "elemental_transition_1", name = "Elemental Transition I", summary = "Ex: Immune to sleep effects (4-hour elemental meditation replaces sleep); 25% fortification against critical hits and sneak attacks." },
+  { level = 2, anchor = "sneak_attack_1", name = "Sneak Attack +1d6", summary = "Ex: Sneak attack extra damage increases by +1d6 (+2d6 at L4, +3d6 at L6, +4d6 at L8; stacks with other sources)." },
+  { level = 3, anchor = "elemental_transition_2", name = "Elemental Transition II & Find Flaw", summary = "Ex: Deal sneak attacks and critical hits to Elementals (and ignore Elemental Infiltrator fortification); immune to paralysis, +4 saves vs. poison, +2 Cha skills with elementals/elemental outsiders, plus elemental mobility (Air: fly = speed [good]; Earth: burrow = speed through dirt; Fire: fire resistance +10; Water: swim = 2x speed, +8 Swim, 4x breath-holding)." },
+  { level = 4, anchor = "sneak_attack_2", name = "Sneak Attack +2d6", summary = "Ex: Prestige Sneak Attack increases to +2d6." },
+  { level = 5, anchor = "elemental_transition_3", name = "Elemental Transition III", summary = "Ex/Sp: Immune to stunning, gain darkvision 60 ft., and cast element SLA 3/day (Air: fog cloud; Earth: stone shape; Fire: pyrotechnics [Cha-based DC]; Water: alter self)." },
+  { level = 6, anchor = "sneak_attack_3", name = "Sneak Attack +3d6", summary = "Ex: Prestige Sneak Attack increases to +3d6." },
+  { level = 7, anchor = "elemental_transition_4", name = "Elemental Transition IV", summary = "Ex: Immune to poison; fortification against critical hits and sneak attacks increases to 50%." },
+  { level = 8, anchor = "sneak_attack_4", name = "Sneak Attack +4d6", summary = "Ex: Prestige Sneak Attack reaches +4d6." },
+  { level = 9, anchor = "elemental_escape", name = "Elemental Escape", summary = "Sp: Plane shift self (and bonded companion/familiar) 1/day to your pledged Elemental Plane and 1/day back to your native plane (5d100 miles off target)." },
+  { level = 10, anchor = "elemental_perfection", name = "Elemental Perfection", summary = "Ex: Permanently become an Elemental (Air/Earth/Fire/Water, Augmented; still raisable as original type): immune to flanking, critical hits, starvation, suffocation, fatigue, and exhaustion; +4 Cha skills with home-plane natives (-4 vs. opposed element); gain elemental traits/attacks (Air: air mastery, fly 100 ft. perfect, slam, whirlwind; Earth: earth glide, earth mastery, push, slam; Fire: burn, fire immunity, cold vulnerability, slam; Water: drench, slam, vortex, water mastery)." },
+]
+[classes.magic]
+choices = [
+  { key = "element", label = "Elemental Allegiance", at_level = 1, options = [
+    { value = "Air", alignments = ["NG", "LN", "TN", "CN", "NE"], class_skills = ["Escape Artist", "Tumble"] },
+    { value = "Earth", alignments = ["NG", "LN", "TN", "CN", "NE"], class_skills = ["Disable Device", "Open Lock"] },
+    { value = "Fire", alignments = ["NG", "LN", "TN", "CN", "NE"], class_skills = ["Intimidate", "Use Magic Device"] },
+    { value = "Water", alignments = ["NG", "LN", "TN", "CN", "NE"], class_skills = ["Disguise", "Forgery", "Swim"] },
+  ] },
+]
+
+# ------------------------------------------------------------------------------
+# Section 3: Polymorph Rework Class Variant (1)
+# ------------------------------------------------------------------------------
+
+[[variants]]
+id = "rb:acf:druid_polymorph_rework"
+name = "Druid Polymorph Rework (Rich Burlew)"
+target_class = "Druid"
+kind = "acf"
+replaces = ["Wild Shape", "A Thousand Faces", "Wild Shape (Elemental)"]
+grants = [
+  { level = 5, name = "Wild Shape (Polymorphed Template)", summary = "Su (Replaces Wild Shape): Apply the Polymorphed template as animorph (CL = Druid + stacking Wild Shape class levels, 1 hr/Druid level, standard action without AoO): 1/day Small/Medium Animal at L5 (+uses at L6, L7, L10, L14, L18; Large L8, Tiny L11, Plant or Vermin L12, Huge L15, Diminutive L17, Animal/Vermin Swarm L19)." },
+  { level = 13, name = "A Thousand Faces (Alter)", summary = "Su (Replaces A Thousand Faces): Change appearance at will as a standard action as if casting alter on yourself, usable only while you do not currently possess the Polymorphed template." },
+  { level = 16, name = "Elemental Shape (Polymorphed Template)", summary = "Su (Replaces Elemental Wild Shape): 1/day (2/day L18, 3/day L20) for 10 min./level, apply the Polymorphed template to assume Small, Medium, or Large Air/Earth/Fire/Water Elemental form (Huge at L20)." },
+]
+summary = "Rich Burlew's Polymorphing overhaul for Druids: replaces PHB Wild Shape, A Thousand Faces, and Elemental Wild Shape with Polymorphed-template Wild Shape (including Vermin at 12th and Animal/Vermin Swarms at 19th), Alter-based A Thousand Faces, and Polymorphed-template Elemental Shape."

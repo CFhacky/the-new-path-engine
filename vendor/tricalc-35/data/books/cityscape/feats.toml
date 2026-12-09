@@ -1,0 +1,151 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Cityscape — Chapter 2: Urban Feats (pp. 59–64)
+#   - 12 New Canonical Feats (General, Metamagic, Organization/Contacts, Tactical)
+#   - Omitted Cross-Book Reprints (canonically defined in earlier books):
+#     * Sculpt Spell (p. 63) -> complete_arcane (p. 83)
+#     * Urban Tracking (p. 64) -> unearthed_arcana (p. 56)
+#   - Stripped .lst Choice-Split Artifacts:
+#     * Favored Mystery (*), Path Focus (*), Greater Path Focus (*), * Bonus ->
+#       generic repeatable feats canonically defined in tome_of_magic (pp. 136–137)
+# ==============================================================================
+
+[[feats]]
+id = "City Magic"
+name = "City Magic"
+feat_types = ["Metamagic"]
+metamagic_cost = { slot_increase = 0, casting_only = false }
+requirements = [
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 3 } }], min_count = 1 } },
+]
+summary = "When casting an offensive energy-subtype spell (acid, cold, electricity, fire, or sonic) inside an urban community (larger than a small town) at +0 slot adjustment, half of the damage dealt becomes untyped city/urban-detritus energy damage that bypasses energy resistance and immunity."
+page = 59
+
+[[feats]]
+id = "Deceptive Spell"
+name = "Deceptive Spell"
+feat_types = ["Metamagic"]
+metamagic_cost = { slot_increase = 1, casting_only = false }
+summary = "Cast any non-touch, non-personal spell (+1 spell level) so its effect visually originates from any chosen point or direction within range rather than from you; confers no attack, flanking, or cover mechanical bypass, but conceals your identity as caster from observers who did not notice your casting."
+page = 60
+
+[[feats]]
+id = "Efficient Defender"
+name = "Efficient Defender"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Armor Proficiency (Heavy)" }], excluded = [], min_count = 1 } },
+]
+summary = "Choose when donning light or medium armor whether to adjust its coverage for +1 additional armor bonus to AC at the cost of worsening its armor check penalty by 1 (Fighter bonus feat)."
+page = 60
+
+[[feats]]
+id = "Extra Contacts"
+name = "Extra Contacts"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { stat = { stat = "CHA", min = 11 } },
+]
+effects = [
+  { phase = "feat", action = { action = "declare_variable", name = "MaxNumberOfContacts", initial = { numerator = 0, denominator = 1 } }, source = { source = "Cityscape p.61", reason = "Extra Contacts pool" } },
+  { phase = "feat", action = { action = "modify_variable", names = ["MaxNumberOfContacts"], expression = "4", source = { source = "Cityscape p.61", reason = "Extra Contacts (+4 maximum contacts)" } }, source = { source = "Cityscape p.61", reason = "Extra Contacts" } },
+]
+summary = "Increase your maximum number of urban contacts by +4 (repeatable; benefits stack)."
+page = 61
+
+[[feats]]
+id = "Favored"
+name = "Favored"
+feat_types = ["General"]
+repeatable = true
+summary = "Requires active membership in a guild, church, noble house, or civic organization. Gain a +2 competence bonus on checks with one chosen organization-associated skill plus that organization's specific Favored benefit while in good standing (repeatable for distinct organizations)."
+page = 61
+
+[[feats]]
+id = "Invisible Spell"
+name = "Invisible Spell"
+feat_types = ["Metamagic"]
+summary = "Modify any spell (+0 slot adjustment) to suppress all visual manifestations of its magical effect while keeping range, area, targets, components, and secondary nonmagical consequences unchanged; creatures using detect magic, see invisibility, or true seeing perceive the spell normally."
+page = 61
+metamagic_cost = { slot_increase = 0, casting_only = false }
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+]
+
+[[feats]]
+id = "Primary Contact"
+name = "Primary Contact"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Favored" }], excluded = [], min_count = 1 } },
+]
+summary = "Designate one existing contact as your primary contact: gain 1 bonus rank in one skill associated with that contact's organization (which may exceed your normal maximum skill ranks by 1) and double the frequency of that contact's no-charge favors."
+page = 61
+
+[[feats]]
+id = "Roof-Jumper"
+name = "Roof-Jumper"
+feat_types = ["Tactical"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Dodge" },
+    { kind = "name", value = "Mobility" },
+    { kind = "name", value = "Roofwalker" },
+  ], excluded = [], min_count = 3 } },
+  { skill_ranks = { specs = [
+    { name = "Balance", is_type = false, min_ranks = 7 },
+    { name = "Jump", is_type = false, min_ranks = 7 },
+  ], min_count = 2 } },
+]
+summary = "Unlocks 2 rooftop tactical maneuvers (max 1/round): Death from Above (deliberately leap down >= 20 ft. onto a foe as a charge attack dealing +1d6 damage per 10 ft. dropped beyond the first 10 ft.; normal falling damage applies, reducible via Jump/Tumble, and slow fall/feather fall cannot be used); Urban Acrobatics (while adjacent to a wall/facade, move up to 5 ft. horizontally per 10 ft. intentionally jumped down, or per 20 ft. accidentally fallen, up to your base speed)."
+page = 62
+
+[[feats]]
+id = "Roofwalker"
+name = "Roofwalker"
+feat_types = ["Tactical"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Dodge" },
+    { kind = "name", value = "Mobility" },
+  ], excluded = [], min_count = 2 } },
+  { skill_ranks = { specs = [
+    { name = "Balance", is_type = false, min_ranks = 5 },
+    { name = "Jump", is_type = false, min_ranks = 5 },
+  ], min_count = 2 } },
+]
+summary = "Unlocks 3 rooftop tactical maneuvers: Fleet of Feet (move across precarious surfaces at full speed without the -5 Balance penalty); Graceful Drop (successful Jump check on an intentional downward jump subtracts 20 ft. from falling distance instead of 10 ft.); Master of the Roof (+1 dodge bonus to AC against any opponent at a different elevation)."
+page = 63
+
+[[feats]]
+id = "Special Dispensation"
+name = "Special Dispensation"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Favored" }], excluded = [], min_count = 1 } },
+]
+summary = "Official civic authorization (represented by a seal, badge, or tattoo) earned through your organization permits you to wear and carry restricted armor, weapons, and adventuring gear regardless of local municipal arms-and-armor prohibitions."
+page = 63
+
+[[feats]]
+id = "Strong Stomach"
+name = "Strong Stomach"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }], excluded = [], min_count = 1 } },
+]
+summary = "Reduce sickening and nausea effects by one step: effects that would sicken you are negated completely, and effects that would make you nauseated instead render you sickened."
+page = 64
+
+[[feats]]
+id = "Swift Tumbler"
+name = "Swift Tumbler"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Tumble", is_type = false, min_ranks = 7 }], min_count = 1 } },
+]
+summary = "Move at half your base land speed + 10 ft. (instead of half speed) when tumbling without penalty."
+page = 64

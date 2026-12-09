@@ -1,0 +1,96 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Hamunaptra: The Book of Days — Khemti Clerical Domains (13, pp. 75–78)
+# ==============================================================================
+
+[[domains]]
+id = "Community (Book of Days)"
+name = "Community (Book of Days)"
+granted_power = "Ex: Excel at cooperative spellcasting (p. 73); when casting an extended rite with multiple casters, assisting casters may expend any spell of the same spell level rather than the exact spell being cast (primary caster must still have the subject spell)."
+spells = { "1" = "Bless", "2" = "Status", "3" = "Prayer", "4" = "Tongues", "5" = "Break Enchantment", "6" = "Heroes' Feast", "7" = "Minor Miracle", "8" = "Screen", "9" = "Miracle" }
+page = 75
+
+[[domains]]
+id = "Creation (Book of Days)"
+name = "Creation (Book of Days)"
+granted_power = "Gain a +2 divine bonus on all Craft and Profession checks, and cast all Conjuration (Creation) spells at +1 caster level."
+spells = { "1" = "Unseen Servant", "2" = "Create Water", "3" = "Shape Sand", "4" = "Create Food and Water", "5" = "Major Creation", "6" = "Blade Barrier", "7" = "Temporary Oasis", "8" = "Barge of Ra", "9" = "Gate" }
+page = 75
+
+[[domains]]
+id = "Darkness (Book of Days)"
+name = "Darkness (Book of Days)"
+granted_power = "Gain darkvision out to 60 feet (or +60 feet stacking with any darkvision you already possess)."
+spells = { "1" = "Blessing of Shade", "2" = "Darkness", "3" = "Deeper Darkness", "4" = "Shadow Step", "5" = "Shadow Evocation", "6" = "Shadow Walk", "7" = "Greater Shadow Conjuration", "8" = "Greater Shadow Evocation", "9" = "Shades" }
+page = 76
+
+[[domains]]
+id = "Death (Book of Days)"
+name = "Death (Book of Days)"
+granted_power = "Su: You may rebuke or command undead in addition to turning them, usable a total number of times per day equal to 3 + your Charisma modifier."
+spells = { "1" = "Detect Undead", "2" = "Death Knell", "3" = "Halt Undead", "4" = "Death Ward", "5" = "Slay Living", "6" = "Undeath to Death", "7" = "Destruction", "8" = "Horrid Wilting", "9" = "Wail of the Banshee" }
+page = 76
+
+[[domains]]
+id = "Doorways"
+name = "Doorways"
+granted_power = "Su: 1/day silently invoke the ability to see and hear all ethereal creatures (including nearby spirits of the dead) for 10 minutes per priest level, functioning otherwise as see invisibility."
+spells = { "1" = "Hold Portal", "2" = "Rope Trick", "3" = "Speak with Dead", "4" = "Dismissal", "5" = "Plane Shift", "6" = "Word of Recall", "7" = "Ethereal Jaunt", "8" = "Dimensional Lock", "9" = "Etherealness" }
+page = 76
+
+[[domains]]
+id = "Fate (Book of Days)"
+name = "Fate (Book of Days)"
+granted_power = "Ex: 1/day the Hand of Fate lets you reroll one roll you have just made before the GM declares success or failure; you must accept the reroll result even if worse."
+spells = { "1" = "Divine Favor", "2" = "Aid", "3" = "Protection from Energy", "4" = "Freedom of Movement", "5" = "Spell Resistance", "6" = "Greater Heroism", "7" = "Renenutet's Whisper", "8" = "Greater Spell Immunity", "9" = "Miracle" }
+page = 76
+
+[[domains]]
+id = "Judgement"
+name = "Judgement"
+granted_power = "Sense Motive is a class skill. Su: 1/day invoke an aura of occlusion for 1 minute/priest level; anyone attempting to strike or directly harm you must pass a Will save (DC 11 + Wis modifier) or lose the attack and be unable to attack you for the aura's duration (ends immediately if you attack or cast a damaging spell)."
+spells = { "1" = "Comprehend Languages", "2" = "Zone of Truth", "3" = "Bestow Curse", "4" = "Discern Lies", "5" = "Righteous Might", "6" = "Geas/Quest", "7" = "Forcecage", "8" = "Moment of Prescience", "9" = "Soul Bind" }
+page = 76
+
+[[domains]]
+id = "Life (Book of Days)"
+name = "Life (Book of Days)"
+granted_power = "1/day reroll any failed Fortitude save against an effect that would disrupt your life force (such as poison, paralysis, finger of death, or phantasmal killer, excluding HP damage or non-damaging effects); you must accept the reroll."
+spells = { "1" = "Locate Water (Book of Days)", "2" = "Lesser Restoration", "3" = "Remove Disease", "4" = "Restoration", "5" = "Disrupting Weapon", "6" = "Antilife Shell", "7" = "Greater Restoration", "8" = "Mass Cure Critical Wounds", "9" = "True Resurrection" }
+page = 77
+
+[[domains]]
+id = "Prophecy (Book of Days)"
+name = "Prophecy (Book of Days)"
+granted_power = "All your divination spells require only a verbal component to cast (or silent mental will if they lack a verbal component); XP and non-material costs still apply."
+spells = { "1" = "Locate Water (Book of Days)", "2" = "Augury", "3" = "Locate Object", "4" = "Divination", "5" = "Scrying", "6" = "Greater Scrying", "7" = "Vision", "8" = "Discern Location", "9" = "Call Sphinx" }
+page = 77
+
+[[domains]]
+id = "Secrets"
+name = "Secrets"
+granted_power = "Gain a +2 divine bonus on all Bluff and Sense Motive checks and a +2 divine bonus on saves to resist mind-reading or mind-altering effects."
+spells = { "1" = "Know Superior", "2" = "Detect Thoughts", "3" = "Nondetection", "4" = "Arcane Eye", "5" = "Modify Memory", "6" = "Mislead", "7" = "Greater Arcane Sight", "8" = "Mind Blank", "9" = "Foresight" }
+page = 77
+
+[[domains]]
+id = "Survival (Book of Days)"
+name = "Survival (Book of Days)"
+granted_power = "Survival is a class skill. Gain a +2 divine bonus on all Constitution checks and Fortitude saves to resist damage or fatigue from cold, heat, hunger, or thirst (stacks with Endurance)."
+spells = { "1" = "Locate Water (Book of Days)", "2" = "Revive", "3" = "Quench Thirst", "4" = "Neutralize Poison", "5" = "Sand-Swim", "6" = "Find the Path", "7" = "Control Weather", "8" = "Iron Body", "9" = "Clone" }
+page = 77
+
+[[domains]]
+id = "Time (Book of Days)"
+name = "Time (Book of Days)"
+granted_power = "Whenever you apply the Extend Spell or Quicken Spell metamagic feat to a spell, the modified spell occupies a spell slot one level lower than normal."
+spells = { "1" = "Sanctuary", "2" = "Delay Poison", "3" = "Slow", "4" = "Haste", "5" = "Rusting Grasp", "6" = "Contingency", "7" = "Delayed Blast Fireball", "8" = "Temporal Stasis", "9" = "Time Stop" }
+page = 78
+
+[[domains]]
+id = "Vengeance"
+name = "Vengeance"
+granted_power = "Su: 1/day make a necromantic retributive melee touch attack; roll 1d6 per priest level, and if the total equals or exceeds the target's current hit points, the target dies with no save (against undead, you must also expend a Turn Undead attempt to destroy it)."
+spells = { "1" = "True Strike", "2" = "Spiritual Weapon", "3" = "Searing Light", "4" = "Divine Power", "5" = "Flame Strike", "6" = "Harm", "7" = "Flesh to Salt (Book of Days)", "8" = "Fire Storm", "9" = "Storm of Vengeance" }
+page = 78

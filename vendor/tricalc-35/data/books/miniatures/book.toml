@@ -1,0 +1,14 @@
+format = "gladius.book"
+id = "miniatures"
+title = "Miniatures Handbook"
+zh_title = "微缩模型手册"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+errata = "2004-03"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/miniatures_handbook/_miniatures.pcc"
+includes = [
+  "classes.toml",
+  "feats_spells_items_monsters.toml",
+]

@@ -1,0 +1,18 @@
+format = "gladius.book"
+id = "deites_and_demigods"
+title = "Deities and Demigods"
+zh_title = "神祇与半神"
+publisher = "Wizards of the Coast"
+edition = "3.0e_adapted"
+tier = "wotc_legacy"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/deities_and_demigods/_deites_and_demigods.pcc"
+includes = [
+  "classes_and_spells.toml",
+  "salient_abilities_a_d.toml",
+  "salient_abilities_e_w.toml",
+  "pantheons_olympian_pharaonic.toml",
+  "pantheons_asgardian_and_faiths.toml",
+  "artifacts_and_equipment.toml",
+  "races_and_templates.toml",
+]

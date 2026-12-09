@@ -25,6 +25,12 @@ jobs:
       - run: python -m unittest discover -s tests -p test_native_combat.py -v
       - run: python -m unittest discover -s tests -p test_native_turn.py -v
       - run: python -m unittest discover -s tests -p test_native_pit.py -v
+      - run: python -m unittest discover -s tests -p test_persistent_area.py -v
+      - run: python -m unittest discover -s tests -p test_entangle.py -v
+      - run: python -m unittest discover -s tests -p test_dazed.py -v
+      - run: python -m unittest discover -s tests -p test_area_entry.py -v
+      - run: python -m unittest discover -s tests -p test_concealment.py -v
+      - run: python -m unittest discover -s tests -p test_skill_sweep.py -v
       - run: python -m unittest discover -s tests -p test_kernel_default.py -v
       - run: python -m unittest discover -s tests -p test_native_ratchet.py -v
       - run: python -m unittest discover -s tests -p test_native_contracts.py -v
@@ -35,11 +41,27 @@ jobs:
       - run: python -m unittest discover -s tests -p test_body_storm.py -v
       - run: python -m unittest discover -s tests -p test_native_translation.py -v
       - run: python -m unittest discover -s tests -p test_fight.py -v
+      - run: python -m unittest discover -s tests -p test_rust_fight.py -v
       - run: python -m unittest discover -s tests -p test_edition_intake.py -v
       - run: python -m unittest discover -s tests -p test_encounter_handoff.py -v
       - run: python -m unittest discover -s tests -p test_creature_templates.py -v
       - run: python -m unittest discover -s tests -p test_campaign_summons.py -v
       - run: python -m unittest discover -s tests -p test_d35e_import.py -v
+      - run: python -m unittest discover -s tests -p test_opentemple_import.py -v
+      - run: python -m unittest discover -s tests -p test_skill_mods.py -v
+      - run: python -m unittest discover -s tests -p test_creature_type.py -v
+      - run: python -m unittest discover -s tests -p test_alignment.py -v
+      - run: python -m unittest discover -s tests -p test_ability_scores.py -v
+      - run: python -m unittest discover -s tests -p test_dot.py -v
+      - run: python -m unittest discover -s tests -p test_summon_converters.py -v
+      - run: python -m unittest discover -s tests -p test_multi_summon.py -v
+      - run: python -m unittest discover -s tests -p test_recharge.py -v
+      - run: python -m unittest discover -s tests -p test_dr_mod.py -v
+      - run: python -m unittest discover -s tests -p test_quick_contest.py -v
+      - run: python -m unittest discover -s tests -p test_wfrp_characteristics.py -v
+      - run: python -m unittest discover -s tests -p test_crit_riders.py -v
+      - run: python -m unittest discover -s tests -p test_line_area.py -v
+      - run: python -m unittest discover -s tests -p test_inert_items.py -v
       - run: python migration/compare_pits.py native/target/release/new-path-kernel.exe --count 10
       - run: python migration/compare_pits.py native/target/release/new-path-kernel.exe --count 10 --weapon-disarm
       - run: python migration/release_check.py native/target/release/new-path-kernel.exe --count 10 --repeats 2

@@ -1,0 +1,230 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Tome of Battle — Chapter 1: Base Classes & Class Adaptations (pp. 8–26) + 2007-03 Errata
+# ==============================================================================
+
+[[classes]]
+id = "Crusader"
+name = "Crusader"
+zh_name = "圣战者"
+description = "Devoted d10 full-BAB martial champion channeling Devoted Spirit, Stone Dragon, and White Raven through divine inspiration, Steely Resolve delayed damage, Furious Counterstrike, Indomitable Soul, Smite, and Mettle."
+kind = "base"
+hit_die = 10
+max_level = 20
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = ["Balance", "Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Intimidate", "Jump", "Knowledge (History)", "Knowledge (Religion)", "Martial Lore", "Ride", "TYPE.Craft"]
+page = 8
+pending = ["Full class progression and numeric tiers recorded. The martial stress replay executes the Shadow Pounce case; other class-specific encounter abilities are descriptive until their own resolver is provided."]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG", "LN", "CN", "LE", "NE", "CE"] } },
+]
+features = [
+  { level = 1, name = "Furious Counterstrike", summary = "You can channel the pain of your injuries into a boiling rage that lets you lash out at your enemies with renewed vigor and power. Each attack that strikes you only pushes you onward to greater glory. During your turn, you gain a bonus on attack rolls and damage rolls equal to the current value of your delayed damage pool (see steely resolve, above) divided by 5, and rounding down (minimum +1). You can only gain a maximum bonus on attack rolls and damage rolls of +6 from furious counterstrike. Use the table below to quickly determine the attack bonus and damage bonus from furious counterstrike, based on the amount of damage in your delayed damage pool. This ability's benefits last until the end of your turn.", anchor = "steely_resolve" },
+  { level = 1, name = "Maneuvers", summary = "You begin your career with knowledge of five martial maneuvers. The disciplines available to you are Devoted Spirit, Stone Dragon, and White Raven. Once you know a maneuver, you must ready it before you can use it (see Maneuvers Readied, below). A maneuver usable by crusaders is considered an extraordinary ability unless otherwise noted in its description. Your maneuvers are not affected by spell resistance, and you do not provoke attacks of opportunity when you initiate one. You learn additional maneuvers at higher levels, as shown on Table 1-1. You must meet a maneuver's prerequisite to learn it. See Table 3-1, page 39, to determine the highest-level maneuvers you can learn. Upon reaching 4th level, and at every even-numbered crusader level after that (6th, 8th, 10th, and so on), you can choose to learn a new maneuver in place of one you already know. In effect, you lose the old maneuver in exchange for the new one. You can choose a new maneuver of any level you like, as long as you observe your restriction on the highest-level maneuvers you know; you need not replace the old maneuver with a maneuver of the same level. For example, upon reaching 10th level, you could trade in a single 1st-, 2nd-, 3rd- or 4th-level maneuver for a maneuver of 5th level or lower, as long as you meet the prerequisite of the new maneuver. You can swap only a single maneuver at any given level." },
+  { level = 1, name = "Maneuvers Readied", summary = "You can ready all five maneuvers you know at 1st level, but as you advance in level and learn more maneuvers, you must choose which maneuvers to ready. You ready maneuvers by praying for 5 minutes. The maneuvers you choose remain readied until you decide to pray again and change them. You need not sleep or rest for any long period of time in order to ready your maneuvers; any time you spend 5 minutes in prayer, you can change your readied maneuvers. You begin an encounter with all your readied maneuvers unexpended, regardless of how many times you might have already used them since you chose them. When you initiate a maneuver, you expend it for the current encounter, so each of your readied maneuvers can be used once per encounter (unless you recover them, as described below). Crusaders are unique among martial adepts, relying on f lashes of divine inspiration to use their martial maneuvers. As such, you do not control access to your readied maneuvers. Before you take your first action in an encounter, two of your readied maneuvers (randomly determined) are granted to you. The rest of your readied maneuvers are withheld, currently inaccessible. At the end of each turn, one previously withheld maneuver (again, randomly determined) is granted to you, and thus becomes accessible for your next turn and subsequent turns. You can freely choose to initiate any maneuver that is currently granted when your turn begins, but you cannot initiate a withheld maneuver. If you choose not to employ a maneuver in a given round, your currently granted maneuvers remain available, and a previously withheld maneuver is granted, as described above. In other words, it doesn't matter if you use your maneuvers or not-at the end of each of your turns, one withheld maneuver from your  selection of readied maneuvers is granted to you. Over the course of a few rounds, all your maneuvers will eventually be granted. If, at the end of your turn, you cannot be granted a maneuver because you have no withheld maneuvers remaining, you recover all expended maneuvers, and a new pair of readied maneuvers is granted to you. Randomly determine which of your maneuvers are granted and which are withheld. At the end of your next turn, a withheld maneuver is granted to you, and the whole process of divine inspiration begins again. You begin an encounter with an additional granted maneuver at 10th level (bringing your total to three), and again at 20th level (bringing your total to four)." },
+  { level = 1, name = "Stances Known", summary = "You begin play with knowledge of one 1st-level stance from the Devoted Spirit, Stone Dragon, or White Raven discipline. At 2nd, 8th, and 14th level, you can choose an additional stance. Unlike maneuvers, stances are not expended, and you do not have to ready them. All the stances you know are available to you at all times, and you can change the stance you currently use as a swift action. A stance is an extraordinary ability unless otherwise stated in the stance description. Unlike with maneuvers, you cannot learn a new stance at higher levels in place of one you already know." },
+  { level = 1, name = "Steely Resolve", summary = "Your supreme dedication and intense focus allow you to temporarily set aside the pain and hindering effects of injuries. When an opponent strikes you, the injury does not immediately affect you. You have a delayed damage pool that allows you to forestall the effects of many injuries. This pool begins at 0 with each encounter. When you are attacked, any hit point damage the blow deals is added to your delayed damage pool. At the end of your next turn, you take damage equal to the total stored in your delayed damage pool, which then resets to 0. Any healing you receive can either increase your current hit point total as normal or reduce the total damage in your delayed damage pool. When you receive healing, you choose whether it affects your damage pool, your hit points, or both (you can split the amount of healing as you wish). Most crusaders opt to keep as much damage in their delayed damage pool as possible to maximize the benefit of their furious counterstrike ability (see below). Special effects tied to an attack, such as energy drain, stun, and so forth, still affect you as normal, and their effects are not delayed by this ability. For example, if you are bitten by a venomous spider, you must still attempt a Fortitude save against the poison immediately, even though the bite damage shifts into your delayed damage pool. By the same token, any other special attack that imposes a condition, such as a medusa's petrifying gaze, takes immediate effect on you. At 1st level, your delayed damage pool can hold up to 5 points of damage. Any damage beyond that comes off your hit points as normal. The maximum damage your pool holds increases by 5 at 4th, 8th, 12th, 16th, and 20th level." },
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "As a crusader, you are proficient with simple weapons, martial weapons, light, medium, and heavy armor, and all shields." },
+  { level = 2, name = "Indomitable Soul", summary = "Beginning at 2nd level, you draw upon the power of your unwavering faith to steel yourself against the enemies you face. Your personality, energy, and dedication to your faith make it possible for you to shrug off attacks that target your willpower. You add your Charisma bonus (if any) as a bonus on Will saves. This bonus does not stack with that from a paladin's divine grace ability.", anchor = "indomitable_soul" },
+  { level = 3, name = "Zealous Surge", summary = "Your boundless energy and dedication to your cause allow you to throw off the effect of a special attack, spell, or other attack that would otherwise hinder or harm you. Once per day, from 3rd level on, you can opt to reroll a single saving throw. You must abide by the result of the new, second saving throw, even if it is lower than the first. This ability does not require an action. You simply decide to use it after seeing the result of your saving throw roll but before the DM tells you if it fails or succeeds.", anchor = "zealous_surge" },
+  { level = 4, name = "Steely Resolve", summary = "Delayed damage capacity 10." },
+  { level = 6, name = "Smite", summary = "Driven by the courage of your convictions and the ironclad strength of your beliefs, you can strike back at those who dare stand against your cause. Starting at 6th level, once per day, you can concentrate all your anger, hatred, and determination into a single attack. On the next melee attack you make, you gain a bonus on your attack roll equal to your Charisma bonus (if any) and a bonus on damage equal to your crusader level. At 18th level, you gain an additional use of smite per day.", anchor = "smite" },
+  { level = 8, name = "Steely Resolve", summary = "Delayed damage capacity 15." },
+  { level = 10, name = "Die Hard", summary = "At 10th level, you gain Die Hard as a bonus feat." },
+  { level = 10, anchor = "diehard", name = "Diehard & 3 Granted Maneuvers", summary = "Gain Diehard as a bonus feat; initial granted maneuvers per encounter/refresh increase to 3." },
+  { level = 12, name = "Steely Resolve", summary = "Delayed damage capacity 20." },
+  { level = 13, name = "Mettle", summary = "You can resist magical attacks with greater effectiveness than other warriors. Beginning at 13th level, by drawing on your boundless energy and dedication to your cause, you can shrug off effects that would hinder even the toughest warrior. If you succeed on a Fortitude or Will save against an attack that would normally produce a lesser effect on a successful save (such as a spell with a saving throw entry of Will half or Fortitude partial), you instead negate the effect. You do not gain the benefit of mettle when you are unconscious or sleeping.", anchor = "mettle" },
+  { level = 16, name = "Steely Resolve", summary = "Delayed damage capacity 25." },
+  { level = 18, name = "Smite", summary = "Two uses per day." },
+  { level = 20, name = "Steely Resolve", summary = "Delayed damage capacity 30." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy", "tower"] },
+]
+bonus_feats = [
+  { level = 10, feat = "Diehard" },
+]
+feature_values = [
+  { at_level = 1, name = "Steely Resolve", values = { capacity = "5+5*floor(CLASSLEVEL/4)" } },
+  { at_level = 6, name = "Smite", values = { damage = "CLASSLEVEL", uses = "1+floor(CLASSLEVEL/18)" } },
+]
+[classes.magic.martial]
+disciplines = ["Devoted Spirit", "Stone Dragon", "White Raven"]
+prestige = false
+[classes.magic.martial.levels]
+1 = { known = 5, readied = 5, granted = 2, stances = 1 }
+2 = { known = 5, readied = 5, granted = 2, stances = 2 }
+3 = { known = 6, readied = 5, granted = 2, stances = 2 }
+4 = { known = 6, readied = 5, granted = 2, stances = 2 }
+5 = { known = 7, readied = 5, granted = 2, stances = 2 }
+6 = { known = 7, readied = 5, granted = 2, stances = 2 }
+7 = { known = 8, readied = 5, granted = 2, stances = 2 }
+8 = { known = 8, readied = 5, granted = 2, stances = 3 }
+9 = { known = 9, readied = 5, granted = 2, stances = 3 }
+10 = { known = 9, readied = 6, granted = 3, stances = 3 }
+11 = { known = 10, readied = 6, granted = 3, stances = 3 }
+12 = { known = 10, readied = 6, granted = 3, stances = 3 }
+13 = { known = 11, readied = 6, granted = 3, stances = 3 }
+14 = { known = 11, readied = 6, granted = 3, stances = 4 }
+15 = { known = 12, readied = 6, granted = 3, stances = 4 }
+16 = { known = 12, readied = 6, granted = 3, stances = 4 }
+17 = { known = 13, readied = 6, granted = 3, stances = 4 }
+18 = { known = 13, readied = 6, granted = 3, stances = 4 }
+19 = { known = 14, readied = 6, granted = 3, stances = 4 }
+20 = { known = 14, readied = 7, granted = 4, stances = 4 }
+
+[[classes]]
+id = "Swordsage"
+name = "Swordsage"
+zh_name = "剑圣"
+description = "Mystical martial adept mastering six disciplines (Desert Wind, Diamond Mind, Setting Sun, Shadow Hand, Stone Dragon, Tiger Claw) with Quick to Act, Discipline Focus, and Wisdom to light-armor AC."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 6
+class_skills = ["Balance", "Climb", "Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Heal", "Hide", "Intimidate", "Jump", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Listen", "Martial Lore", "Move Silently", "Profession", "Ride", "Sense Motive", "Swim", "Tumble", "TYPE.Craft", "TYPE.Profession"]
+page = 15
+pending = ["Full class progression and numeric tiers recorded. The martial stress replay executes the Shadow Pounce case; other class-specific encounter abilities are descriptive until their own resolver is provided."]
+features = [
+  { level = 1, name = "Discipline Focus", summary = "As a swordsage, you can focus your training to take advantage of each discipline's fighting style. Each time you gain the discipline focus ability, select one of the six swordsage disciplines to which that focus applies. You can select a different discipline each time you gain discipline focus, but you must know at least one martial maneuver from the selected discipline. Even if you select a different discipline at higher levels, your discipline choice for earlier abilities does not change. This focus manifests in the following ways.  Weapon Focus: At 1st level, you gain the benefit of the Weapon Focus feat for weapons associated with the chosen discipline. See the discipline descriptions in Chapter 4.  Insightful Strikes: At 4th level, you can add your Wisdom modifier as a bonus on damage rolls whenever you execute a strike from the chosen discipline. At 12th level, you can choose a second discipline to which this ability applies.  Defensive Stance: At 8th level, you gain a +2 bonus on saving throws whenever you adopt a stance from the chosen discipline. At 16th level, you can choose a second discipline to which this ability applies. You gain a +2 bonus on Martial Lore checks made regarding a maneuver in a discipline in which you have discipline focus.", anchor = "light_armor_proficiency" },
+  { level = 1, name = "Maneuvers", summary = "You begin your career with knowledge of six martial maneuvers. The disciplines available to you are Desert Wind, Diamond Mind, Setting Sun, Shadow Hand, Stone Dragon, and Tiger Claw. Once you know a maneuver, you must ready it before you can use it (see Maneuvers Readied, below). A maneuver usable by swordsages is considered an extraordinary ability unless otherwise noted in its description. Your maneuvers are not affected by spell resistance, and you do not provoke attacks of opportunity when you initiate one. You learn additional maneuvers at higher levels, as shown on Table 1-2. You must meet a maneuver's prerequisite to learn it. See Table 3-1, page 39, to determine the highest-level maneuvers you can learn. Upon reaching 4th level, and at every even-numbered swordsage level after that (6th, 8th, 10th, and so on), you can choose to learn a new maneuver in place of one you already know. In effect, you lose the old maneuver in exchange for the new one. You can choose a new maneuver of any level you like, as long as you observe your restriction on the highest- level maneuvers you know; you need not replace the old maneuver with a maneuver of the same level. For example, upon reaching 10th level, you could trade in a single 1st-, 2nd-, 3rd- or 4th-level maneuver for a maneuver of 5th level or lower, as long as you meet the prerequisite of the new maneuver. You can swap only a single maneuver at any given level." },
+  { level = 1, name = "Maneuvers Readied", summary = "You can ready four of your six maneuvers known at 1st level, and as you advance in level and learn more maneuvers, you are able to ready more, but you must still choose which maneuvers to ready. You ready your maneuvers by meditating and exercising for 5 minutes. The maneuvers you choose remain readied until you decide to meditate again and change them. You need not sleep or rest for any long period of time to ready your maneuvers; any time you spend 5 minutes in meditation, you can change your readied maneuvers. You begin an encounter with all your readied maneuvers unexpended, regardless of how many times you might have already used them since you chose them. When you initiate a maneuver, you expend it for the current encounter, so each of your readied maneuvers can be used once per encounter (unless you recover them, as described below). You can recover an expended maneuver by using a fullround action to quickly meditate. Doing this does not provoke attacks of opportunity. If you complete your meditation, you can choose one expended maneuver to refresh. It is now available for use in a subsequent round." },
+  { level = 1, name = "Quick to Act", summary = "You gain a +%1 bonus on initiative checks.|QuickToActBonus" },
+  { level = 1, name = "Stances Known", summary = "You begin play with knowledge of one 1st-level stance from any discipline open to you. At 2nd, 5th, 9th, 14th, and 20th level, you can choose additional stances. Unlike maneuvers, stances are not expended, and you do not have to ready them. All the stances you know are available to you at all times, and you can change the stance you currently use as a swift action. A stance is an extraordinary ability unless otherwise stated in the stance description. Unlike with maneuvers, you cannot learn a new stance at higher levels in place of one you already know." },
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "As a swordsage, you are proficient with simple weapons, martial melee weapons (including those that can be used as thrown weapons), and light armor, but not with shields." },
+  { level = 2, name = "AC Bonus", summary = "Starting at 2nd level, you can add your Wisdom modifier as a bonus to Armor Class, so long as you wear light armor, are unencumbered, and do not use a shield. This bonus to AC applies even against touch attacks or when you are flat-footed. However, you lose this bonus when you are immobilized or helpless.", anchor = "ac_bonus" },
+  { level = 4, name = "Discipline Focus", summary = "Select a discipline: Wisdom damage on strikes at 4/12; +2 saves while in its stance at 8/16." },
+  { level = 5, name = "Quick to Act", summary = "Initiative +2." },
+  { level = 7, name = "Sense Magic", summary = "Beginning at 7th level, you can spend 10 minutes focusing upon a weapon or suit of armor. If you succeed on a level check (DC 10 + the caster level of the weapon or armor), you can identify the properties of that item, including its enhancement bonus and special abilities. This ability does not reveal the properties of artifacts or legacy weapons, though it does indicate that such items are significantly powerful.", anchor = "sense_magic" },
+  { level = 8, name = "Discipline Focus", summary = "Select a discipline: Wisdom damage on strikes at 4/12; +2 saves while in its stance at 8/16." },
+  { level = 9, name = "Evasion", summary = "At 9th level, you can avoid even magical and unusual attacks with great agility. If you make a successful Reflex saving throw against an attack that normally deals damage on a successful save, you instead take no damage. Evasion can be used only if you are wearing light armor or no armor. If you are helpless, you do not gain the benefit of evasion.", anchor = "evasion" },
+  { level = 10, name = "Quick to Act", summary = "Initiative +3." },
+  { level = 12, name = "Discipline Focus", summary = "Select a discipline: Wisdom damage on strikes at 4/12; +2 saves while in its stance at 8/16." },
+  { level = 15, name = "Quick to Act", summary = "Initiative +4." },
+  { level = 16, name = "Discipline Focus", summary = "Select a discipline: Wisdom damage on strikes at 4/12; +2 saves while in its stance at 8/16." },
+  { level = 17, name = "Improved Evasion", summary = "From 17th level on, you gain the benefit of improved evasion. You still take no damage if you make a successful Reflex save against an attack, and even if you fail the Reflex save, you take only half damage from the attack. If you are helpless, you do not gain the benefit of improved evasion.", anchor = "improved_evasion" },
+  { level = 20, name = "Dual Boost", summary = "When you reach 20th level, you can use two boost maneuvers simultaneously. Whenever you initiate a boost maneuver, you can also initiate any other boost maneuver that you know as a free action. Both boosts you initiate are expended normally. You can use this ability three times per day." },
+  { level = 20, name = "Quick to Act", summary = "Initiative +5.", anchor = "dual_boost" },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = ["Throwing Axe", "Light Hammer", "Handaxe", "Kukri", "Light Pick", "Sap", "Short Sword", "Battleaxe", "Flail", "Longsword", "Heavy Pick", "Rapier", "Scimitar", "Trident", "Warhammer", "Falchion", "Glaive", "Greataxe", "Greatclub", "Heavy Flail", "Greatsword", "Guisarme", "Halberd", "Lance", "Ranseur", "Scythe"], armor = ["light"], shields = [] },
+]
+feature_values = [
+  { at_level = 1, name = "Quick to Act", values = { initiative = "1+floor(CLASSLEVEL/5)" } },
+  { at_level = 20, name = "Dual Boost", values = { uses = "3" } },
+]
+[classes.magic.martial]
+disciplines = ["Desert Wind", "Diamond Mind", "Setting Sun", "Shadow Hand", "Stone Dragon", "Tiger Claw"]
+prestige = false
+[classes.magic.martial.levels]
+1 = { known = 6, readied = 4, stances = 1 }
+2 = { known = 7, readied = 4, stances = 2 }
+3 = { known = 8, readied = 5, stances = 2 }
+4 = { known = 9, readied = 5, stances = 2 }
+5 = { known = 10, readied = 6, stances = 3 }
+6 = { known = 11, readied = 6, stances = 3 }
+7 = { known = 12, readied = 6, stances = 3 }
+8 = { known = 13, readied = 7, stances = 3 }
+9 = { known = 14, readied = 7, stances = 4 }
+10 = { known = 15, readied = 8, stances = 4 }
+11 = { known = 16, readied = 8, stances = 4 }
+12 = { known = 17, readied = 8, stances = 4 }
+13 = { known = 18, readied = 9, stances = 4 }
+14 = { known = 19, readied = 9, stances = 5 }
+15 = { known = 20, readied = 10, stances = 5 }
+16 = { known = 21, readied = 10, stances = 5 }
+17 = { known = 22, readied = 10, stances = 5 }
+18 = { known = 23, readied = 11, stances = 5 }
+19 = { known = 24, readied = 11, stances = 5 }
+20 = { known = 25, readied = 12, stances = 6 }
+
+[[classes]]
+id = "Warblade"
+name = "Warblade"
+zh_name = "战剑士"
+description = "d12 full-BAB martial virtuoso adding Intelligence insight bonuses to Reflex saves, critical confirmations, flanking damage, combat maneuvers, and AoOs while recovering all expended maneuvers with a swift flourish plus melee attack."
+kind = "base"
+hit_die = 12
+max_level = 20
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = ["Balance", "Climb", "Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Intimidate", "Jump", "Knowledge (History)", "Knowledge (Local)", "Martial Lore", "Swim", "Tumble", "TYPE.Craft"]
+page = 20
+pending = ["Level tables and investment eligibility are complete. Target-dependent class effects outside the bounded incarnum replay are descriptive, not automatic encounter effects."]
+feat_pools = [
+  { id = "warblade_bonus", name = "Warblade Bonus Feat", levels = [5, 9, 13, 17], allowed_types = [], allowed_feats = ["Acrobatic", "Agile", "Athletic", "Blade Meditation", "Blind-Fight", "Combat Reflexes", "Diehard", "Endurance", "Great Fortitude", "Improved Initiative", "Iron Will", "Ironheart Aura", "Lightning Reflexes", "Quick Draw", "Run", "Stone Power", "Tiger Blooded", "Unnerving Calm", "White Raven Defense"] },
+]
+features = [
+  { level = 1, name = "Battle Clarity", summary = "You can enter a state of almost mystical awareness of the battlefield around you. As long as you are not flat-footed, you gain an insight bonus equal to your Intelligence bonus (maximum equals your warblade level) on your Reflex saves.", anchor = "battle_clarity" },
+  { level = 1, name = "Maneuvers", summary = "You begin your career with knowledge of three martial maneuvers. The disciplines available to you are Diamond Mind, Iron Heart, Stone Dragon, Tiger Claw, and White Raven. Once you know a maneuver, you must ready it before you can use it (see Maneuvers Readied, below). A maneuver usable by warblades is considered an extraordinary ability unless otherwise noted in its description. Your maneuvers are not affected by spell resistance, and you do not provoke attacks of opportunity when you initiate one. You learn additional maneuvers at higher levels, as shown on Table 1-3. You must meet a maneuver's prerequisite to learn it. See Table 3-1, page 39, to determine the highest-level maneuvers you can learn. Upon reaching 4th level, and at every even-numbered warblade level after that (6th, 8th, 10th, and so on), you can choose to learn a new maneuver in place of one you already know. In effect, you lose the old maneuver in exchange for the new one. You can choose a new maneuver of any level you like, as long as you observe your restriction on the highest-level maneuvers you know; you need not replace the old maneuver with a maneuver of the same level. For example, upon reaching 10th level, you could trade in a single 1st-, 2nd-, 3rd- or 4th-level maneuver for a maneuver of 5th level or lower, as long as you meet the prerequisite of the new maneuver. You can swap only a single maneuver at any given level." },
+  { level = 1, name = "Maneuvers Readied", summary = "You can ready all three of the maneuvers you know at 1st level, but as you advance in level and learn more maneuvers, you must choose which maneuvers to ready. You ready your maneuvers by exercising for 5 minutes. The maneuvers you choose remain readied until you decide to exercise again and change them. You need not sleep or rest for any long period of time to ready your maneuvers; any time you spend 5 minutes in practice, you can change your readied maneuvers. You begin an encounter with all your readied maneuvers unexpended, regardless of how many times you might have already used them since you chose them. When you initiate a maneuver, you expend it for the current encounter, so each of your readied maneuvers can be used once per encounter (until you recover them, as described below). You can recover all expended maneuvers with a single swift action, which must be immediately followed in the same round with a melee attack or using a standard action to do nothing else in the round (such as executing a quick, harmless flourish with your weapon). You cannot initiate a maneuver or change your stance while you are recovering your expended maneuvers, but you can remain in a stance in which you began your turn." },
+  { level = 1, name = "Stances Known", summary = "You begin play with knowledge of one 1st level stance from any discipline open to warblades. At 4th, 10th, and 16th level, you can choose additional stances. Unlike maneuvers, stances are not expended, and you do not have to ready them. All the stances you know are available to you at all times, and you can change the stance you are currently using as a swift action. A stance is an extraordinary ability unless otherwise stated in the stance description. Unlike with maneuvers, you cannot learn a new stance at higher levels in place of one you already know." },
+  { level = 1, name = "Weapon Aptitude", summary = "Your training with a wide range of weaponry and tactics gives you great skill with particular weapons. You qualify for feats that usually require a minimum number of fighter levels (such as Weapon Specialization) as if you had a fighter level equal to your warblade level -2. For example, as a 6th-level warblade, you could take Weapon Specialization, since you're treated as being a 4th-level fighter for this purpose. These effective fighter levels stack with any actual fighter levels you have. Thus, a fighter 2/warblade 4 would also qualify for Weapon Specialization. You also have the flexibility to adjust your weapon training. Each morning, you can spend 1 hour in weapon practice to change the designated weapon for any feat you have that applies only to a single weapon (such as Weapon Focus). You must have the newly designated weapon available during your practice session to make this change. For example, if you wish to change the designated weapon for your Weapon Focus feat from greatsword to longsword, you must have a longsword available to practice with during your practice session. You can adjust any number of your feats in this way, and you don't have to adjust them all in the same way. However, you can't change the weapon choices in such a way that you no longer meet the prerequisite for some other feat you possess. For instance, if you have both Weapon Focus (longsword) and Weapon Specialization (longsword), you can't change the designated weapon for Weapon Focus unless you also change the weapon for Weapon Specialization in the same way." },
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "You are proficient with simple and martial melee weapons (including those that can be used as thrown weapons), light and medium armor, and all shields except tower shields." },
+  { level = 2, name = "Uncanny Dodge", summary = "At 2nd level, you gain the ability to react to danger before your senses would normally allow you to do so. You retain your Dexterity bonus to AC (if any) even if you are caught flat-footed or struck by an invisible attacker. However, you still lose your Dexterity bonus to AC if you are immobilized. If you already have uncanny dodge from a different class (barbarian or rogue, for example), you automatically gain improved uncanny dodge (see below) instead.", anchor = "uncanny_dodge" },
+  { level = 3, name = "Battle Ardor", summary = "The sheer love of battle lends uncanny strength to your blows. Starting at 3rd level, you gain an insight bonus equal to your Intelligence bonus on rolls made to confirm critical hits.", anchor = "battle_ardor" },
+  { level = 5, name = "Bonus Feat", summary = "At 5th level, you gain a bonus feat from the list given below. You must meet the prerequisite for the feat you select. Every four levels thereafter (at 9th, 13th, and 17th level), you choose another bonus feat from the list. Bonus Feat List: Acrobatic, Agile, Athletic, Blade Meditation*, Blind-Fight, Combat Reflexes, Diehard, Endurance, Great Fortitude, Improved Initiative, Iron Will, Ironheart*, Lightning Reflexes, Quick Draw, Run, Stone Power*, Tiger Blooded*, Unnerving Calm*, White Raven Defense*. *New feats described in Chapter 2.", anchor = "bonus_feat_5" },
+  { level = 6, name = "Improved Uncanny Dodge", summary = "At 6th level and higher, you can no longer be flanked; you can react to opponents on opposite sides of you as easily as you can react to a single attacker. See the barbarian class feature (PH 26) for more information.", anchor = "improved_uncanny_dodge" },
+  { level = 7, name = "Battle Cunning", summary = "Your instinct for seizing the moment gives you a significant advantage over foes unprepared for your attack. At 7th level, you gain an insight bonus equal to your Intelligence bonus on melee damage rolls against flat-footed or flanked opponents.", anchor = "battle_cunning" },
+  { level = 9, name = "Bonus Feat", summary = "Select from the Warblade bonus feat list.", anchor = "bonus_feat_9" },
+  { level = 11, name = "Battle Skill", summary = "You anticipate your enemies' ploys and tactics. At 11th level, you gain an insight bonus equal to your Intelligence bonus on any check made to oppose an enemy's bull rush, disarm, feint, overrun, sunder, or trip attempt.", anchor = "battle_skill" },
+  { level = 13, name = "Bonus Feat", summary = "Select from the Warblade bonus feat list.", anchor = "bonus_feat_13" },
+  { level = 15, name = "Battle Mastery", summary = "You notice the most subtle openings and cues offered by your opponents. At 15th level, you gain an insight bonus equal to your Intelligence bonus on melee attack rolls and melee damage rolls made whenever you make an attack of opportunity.", anchor = "battle_mastery" },
+  { level = 17, name = "Bonus Feat", summary = "Select from the Warblade bonus feat list.", anchor = "bonus_feat_17" },
+  { level = 20, name = "Stance Mastery", summary = "At 20th level, you can have two stances active simultaneously. When you use a swift action to initiate or change your stance, you can initiate or change one or both stances.", anchor = "stance_mastery" },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = ["Throwing Axe", "Light Hammer", "Handaxe", "Kukri", "Light Pick", "Sap", "Light Shield", "Spiked Armor", "Light Spiked Shield", "Short Sword", "Battleaxe", "Flail", "Longsword", "Heavy Pick", "Rapier", "Scimitar", "Heavy Shield", "Heavy Spiked Shield", "Trident", "Warhammer", "Falchion", "Glaive", "Greataxe", "Greatclub", "Heavy Flail", "Greatsword", "Guisarme", "Halberd", "Lance", "Ranseur", "Scythe"], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+[classes.magic.martial]
+disciplines = ["Diamond Mind", "Iron Heart", "Stone Dragon", "Tiger Claw", "White Raven"]
+prestige = false
+[classes.magic.martial.levels]
+1 = { known = 3, readied = 3, stances = 1, granted = 0 }
+2 = { known = 4, readied = 3, stances = 1, granted = 0 }
+3 = { known = 5, readied = 3, stances = 1, granted = 0 }
+4 = { known = 5, readied = 4, stances = 2, granted = 0 }
+5 = { known = 6, readied = 4, stances = 2, granted = 0 }
+6 = { known = 6, readied = 4, stances = 2, granted = 0 }
+7 = { known = 7, readied = 4, stances = 2, granted = 0 }
+8 = { known = 7, readied = 4, stances = 2, granted = 0 }
+9 = { known = 8, readied = 4, stances = 2, granted = 0 }
+10 = { known = 8, readied = 5, stances = 3, granted = 0 }
+11 = { known = 9, readied = 5, stances = 3, granted = 0 }
+12 = { known = 9, readied = 5, stances = 3, granted = 0 }
+13 = { known = 10, readied = 5, stances = 3, granted = 0 }
+14 = { known = 10, readied = 5, stances = 3, granted = 0 }
+15 = { known = 11, readied = 6, stances = 3, granted = 0 }
+16 = { known = 11, readied = 6, stances = 4, granted = 0 }
+17 = { known = 12, readied = 6, stances = 4, granted = 0 }
+18 = { known = 12, readied = 6, stances = 4, granted = 0 }
+19 = { known = 13, readied = 6, stances = 4, granted = 0 }
+20 = { known = 13, readied = 7, stances = 4, granted = 0 }
+
+[[variants]]
+id = "tob:variant:unarmed_swordsage"
+name = "Unarmed Swordsage"
+target_class = "Swordsage"
+kind = "class_variant"
+replaces = ["light_armor_proficiency"]
+grants = [
+  { level = 1, name = "Monk Unarmed Strike Progression", summary = "Lose light armor proficiency; gain Improved Unarmed Strike and Monk unarmed strike damage progression (1d6 at 1st, 1d8 at 4th, 1d10 at 8th, 2d6 at 12th, 2d8 at 16th, 2d10 at 20th for Medium)." },
+  { level = 2, name = "Unarmored AC Bonus", summary = "Swordsage Wisdom AC Bonus applies while unarmored, unencumbered, and carrying no shield." },
+]
+summary = "Official Swordsage adaptation (ToB p.20): trades light armor proficiency for Monk unarmed strike progression and unarmored Wisdom to AC."
+page = 20

@@ -1,0 +1,497 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e OGL — Advanced Player's Manual (Green Ronin Publishing, 2005)
+# Chapter 3: Base Classes (6 Classes, pp. 17–41)
+#
+# Cross-Book Disambiguation & RAW Correction Notes:
+#   - Evangelist (Advanced Player's Manual) (pp. 21–25, 20-level divine preacher)
+#     is disambiguated from complete_divine's 5-level Evangelist prestige class.
+#   - Scout (Advanced Player's Manual) (pp. 25–28, 20-level martial reconnaissance
+#     skirmisher) is disambiguated from complete_adventurer's Scout and corrected
+#     from Bahamut's .lst copy-paste bug to RAW d8 HD, 3/4 BAB, and Good Reflex.
+#   - Warpriest (Advanced Player's Manual) (pp. 38–41, 20-level spontaneous divine
+#     battle-priest) is disambiguated from complete_divine's Warpriest PrC.
+#   - All PCGen internal monster-HD pseudo-classes (`APM HD ~ *`) are omitted.
+# ==============================================================================
+
+[[classes]]
+id = "Eldritch Weaver"
+name = "Eldritch Weaver"
+zh_name = "秘法织者"
+description = "Prepared Int-based 9-level arcane spellcaster (d4, 1/2 BAB, Good Will, 4 skill points) who learns magic along thematic Arcane Threads, unlocking Wis-fueled Minor and Major Thread Powers and five tiers of Eldritch Weaving specialization."
+kind = "base"
+hit_die = 4
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Diplomacy",
+  "TYPE.Knowledge",
+  "TYPE.Profession",
+  "Spellcraft",
+  "Use Magic Device",
+]
+page = 17
+features = [
+  { level = 1, anchor = "proficiencies", name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons; not proficient with any armor or shields (normal arcane spell failure applies)." },
+  { level = 1, anchor = "arcane_threads", name = "Arcane Threads & Spellbook", summary = "Prepare Int-based 0–9 arcane spells organized into 40 thematic Threads (plus Thread of Cantrips); begin knowing all cantrips and initial 1st-level thread spells, unlocking additional threads as spells are inscribed." },
+  { level = 1, anchor = "summon_familiar", name = "Summon Familiar", summary = "Obtain and bond an arcane familiar exactly as a Sorcerer or Wizard." },
+  { level = 3, anchor = "eldritch_weaving_cl", name = "Eldritch Weaving (+1 Caster Level)", summary = "Select one known Thread: cast all spells from that Thread at +1 effective caster level." },
+  { level = 4, anchor = "minor_thread_power", name = "Minor Thread Power", summary = "Su: Wis mod times/day (min 1/day), invoke the Minor Thread Power of any Thread from which you know at least one spell of 2nd level or higher." },
+  { level = 7, anchor = "eldritch_weaving_spontaneous", name = "Eldritch Weaving (Spontaneous Thread)", summary = "Select one Thread with at least one 3rd-level spell known: spontaneously convert any prepared higher-level spell slot into a known lower-level spell of that Thread." },
+  { level = 11, anchor = "eldritch_weaving_dc", name = "Eldritch Weaving (+1 Save DC)", summary = "Select one known Thread: add +1 to the saving throw DC of spells cast from that Thread (superseded by Spell Focus / Greater Spell Focus)." },
+  { level = 12, anchor = "major_thread_power", name = "Major Thread Power", summary = "Su: Wis mod times/day (min 1/day, tracked separately from Minor Thread Power), invoke the Major Thread Power of any Thread from which you know at least one spell of 4th level or higher." },
+  { level = 15, anchor = "eldritch_weaving_lesser_meta", name = "Eldritch Weaving (Lesser Thread Metamagic)", summary = "Select one known Thread: Wis mod times/day (min 1/day), freely apply known Enlarge, Extend, Silent, or Still Spell to <=3rd-level spells of that Thread with +0 slot increase." },
+  { level = 19, anchor = "eldritch_weaving_greater_meta", name = "Eldritch Weaving (Greater Thread Metamagic)", summary = "Select one known Thread: Wis mod times/day (min 1/day), freely apply known Empower, Enlarge, Extend, Silent, Still, or Widen Spell to <=6th-level spells of that Thread with +0 slot increase." },
+]
+[classes.casting]
+ability = "INT"
+mode = "prepared"
+power = "arcane"
+slots = [
+  { level = 1, slots = [5, 1] },
+  { level = 2, slots = [6, 2] },
+  { level = 3, slots = [6, 2, 0] },
+  { level = 4, slots = [6, 2, 1] },
+  { level = 5, slots = [6, 3, 2, 0] },
+  { level = 6, slots = [6, 3, 2, 1] },
+  { level = 7, slots = [6, 3, 2, 2, 0] },
+  { level = 8, slots = [6, 4, 3, 2, 1] },
+  { level = 9, slots = [6, 4, 3, 2, 2, 0] },
+  { level = 10, slots = [6, 4, 3, 3, 2, 1] },
+  { level = 11, slots = [6, 4, 4, 3, 2, 2, 0] },
+  { level = 12, slots = [6, 4, 4, 3, 3, 2, 1] },
+  { level = 13, slots = [6, 4, 4, 4, 3, 3, 2, 0] },
+  { level = 14, slots = [6, 4, 4, 4, 3, 3, 2, 1] },
+  { level = 15, slots = [6, 4, 4, 4, 4, 3, 3, 2, 0] },
+  { level = 16, slots = [6, 4, 4, 4, 4, 4, 3, 3, 1] },
+  { level = 17, slots = [6, 4, 4, 4, 4, 4, 3, 3, 2, 0] },
+  { level = 18, slots = [6, 4, 4, 4, 4, 4, 4, 4, 3, 1] },
+  { level = 19, slots = [6, 4, 4, 4, 4, 4, 4, 4, 3, 2] },
+  { level = 20, slots = [6, 4, 4, 4, 4, 4, 4, 4, 4, 3] },
+]
+[classes.magic]
+save_dc_ability = "INT"
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = [], shields = [] },
+]
+
+[[classes]]
+id = "Evangelist (Advanced Player's Manual)"
+name = "Evangelist (Advanced Player's Manual)"
+zh_name = "传道者 (Green Ronin)"
+description = "Charismatic 6-level prepared Wis-based divine preacher and battlefield orator (d6, 3/4 BAB, Good Will, 6 skill points) wielding Divine Touch I–V, Embolden the Faithful, Shake the Infidel, Turn/Rebuke Undead, Divine Voice, and Shielding Prayer."
+kind = "base"
+hit_die = 6
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 6
+class_skills = [
+  "Bluff",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Diplomacy",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Religion)",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Ride",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Spellcraft",
+  "Swim",
+  "Use Magic Device",
+  "Use Rope",
+]
+page = 21
+features = [
+  { level = 1, anchor = "proficiencies", name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons, all armor (light, medium, heavy), and shields (except tower shields)." },
+  { level = 1, anchor = "aura", name = "Aura", summary = "Ex: Radiate a powerful alignment aura matching your deity's alignment (or your own alignment / positive-or-negative Divine Touch choice if serving a neutral or no deity)." },
+  { level = 1, anchor = "divine_touch", name = "Divine Touch I (Cure/Inflict Light)", summary = "Sp: 3 + Cha mod/day (Wis-based save DC), channel Cure Light Wounds (good) or Inflict Light Wounds (evil); upgrades at L5, L10, L15, and L20." },
+  { level = 2, anchor = "detect_infidel", name = "Detect Infidel", summary = "Sp: At will, detect one alignment aura opposing your own (as Detect Chaos/Evil/Good/Law)." },
+  { level = 3, anchor = "embolden_shake", name = "Embolden the Faithful (+1) & Shake the Infidel", summary = "Su (requires 5+ ranks Knowledge [religion]): Cha mod/day (min 1/day) each as a full-round sermon in a 50-ft. emanation (concentration + Cha mod rounds), grant compatible allies +1 morale on attacks/saves/checks (+2 at L8, +3 at L13, +4 at L18) or force opposing-alignment foes to pass Will DC 10 + 1/2 level + Cha mod or be shaken." },
+  { level = 4, anchor = "turn_rebuke", name = "Turn or Rebuke Undead", summary = "Su: 3 + Cha mod/day turn or rebuke undead as a Cleric of Evangelist level - 3 (+2 synergy with 5+ ranks Knowledge [religion])." },
+  { level = 5, name = "Divine Touch II", summary = "Sp: Divine Touch upgrades to Cure/Inflict Moderate Wounds, or substitute Remove/Bestow Curse, Remove Disease/Contagion, or Remove/Cause Blindness/Deafness." },
+  { level = 7, anchor = "divine_voice", name = "Divine Voice (Suggestion)", summary = "Sp (9+ ranks Knowledge [religion]): Cha mod/day (min 1/day) cast Suggestion (Will DC 10 + spell level; unlocks Greater Command at L11, Mass Charm Monster at L15, Dominate Monster at L19)." },
+  { level = 8, name = "Embolden the Faithful (+2) & Shake the Infidel (Daze)", summary = "Requires 10+ ranks Knowledge (religion): Embolden grants +2 morale; Shake the Infidel dazes failed foes for 1 round then leaves them shaken." },
+  { level = 10, name = "Divine Touch III", summary = "Sp: Divine Touch upgrades to Cure/Inflict Serious Wounds (or L5 condition-removal/affliction substitutions)." },
+  { level = 11, name = "Divine Voice (Greater Command)", summary = "Requires 13+ ranks Knowledge (religion): Divine Voice adds Greater Command." },
+  { level = 13, name = "Embolden the Faithful (+3) & Shake the Infidel (Blind)", summary = "Requires 15+ ranks Knowledge (religion): Embolden grants +3 morale; Shake the Infidel dazes 1 round, blinds 1 round, then shakes foes." },
+  { level = 14, anchor = "shielding_prayer", name = "Shielding Prayer (1/day)", summary = "Su (16+ ranks Knowledge [religion]): 1/day (2/day at L17, 3/day at L20) for Cha mod rounds in a 50-ft. emanation, you and allies may substitute your Knowledge (religion) check result for any saving throw." },
+  { level = 15, name = "Divine Touch IV & Divine Voice (Mass Charm Monster)", summary = "Divine Touch upgrades to Cure/Inflict Critical Wounds; Divine Voice (17+ ranks) adds Mass Charm Monster." },
+  { level = 16, anchor = "cast_out", name = "Cast Out", summary = "Sp (16+ ranks Knowledge [religion]): 1/day cast Dispel Chaos/Evil/Good/Law matching your aura." },
+  { level = 17, name = "Shielding Prayer (2/day)", summary = "Shielding Prayer usable 2/day." },
+  { level = 18, name = "Embolden the Faithful (+4) & Shake the Infidel (Stun)", summary = "Requires 20+ ranks Knowledge (religion): Embolden grants +4 morale; Shake the Infidel stuns 1 round, dazes 1 round, blinds 1 round, then shakes foes." },
+  { level = 19, name = "Divine Voice (Dominate Monster)", summary = "Requires 21+ ranks Knowledge (religion): Divine Voice adds Dominate Monster." },
+  { level = 20, name = "Divine Touch V & Shielding Prayer (3/day)", summary = "Divine Touch upgrades to Heal/Harm; Shielding Prayer usable 3/day." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [2] },
+  { level = 2, slots = [3, 0] },
+  { level = 3, slots = [3, 1] },
+  { level = 4, slots = [3, 2, 0] },
+  { level = 5, slots = [3, 3, 1] },
+  { level = 6, slots = [3, 3, 2] },
+  { level = 7, slots = [3, 3, 2, 0] },
+  { level = 8, slots = [3, 3, 3, 1] },
+  { level = 9, slots = [3, 3, 3, 2] },
+  { level = 10, slots = [3, 3, 3, 2, 0] },
+  { level = 11, slots = [3, 3, 3, 3, 1] },
+  { level = 12, slots = [3, 3, 3, 3, 2] },
+  { level = 13, slots = [3, 3, 3, 3, 2, 0] },
+  { level = 14, slots = [4, 3, 3, 3, 3, 1] },
+  { level = 15, slots = [4, 4, 3, 3, 3, 2] },
+  { level = 16, slots = [4, 4, 4, 3, 3, 2, 0] },
+  { level = 17, slots = [4, 4, 4, 4, 3, 3, 1] },
+  { level = 18, slots = [4, 4, 4, 4, 4, 3, 2] },
+  { level = 19, slots = [4, 4, 4, 4, 4, 4, 3] },
+  { level = 20, slots = [4, 4, 4, 4, 4, 4, 4] },
+]
+[classes.magic]
+save_dc_ability = "WIS"
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Scout (Advanced Player's Manual)"
+name = "Scout (Advanced Player's Manual)"
+zh_name = "斥候 (Green Ronin)"
+description = "Agile outrider and reconnaissance skirmisher (d8, 3/4 BAB, Good Reflex, 6 skill points) combining Favored Weapon accuracy, Sharp Senses / Blindsense, Uncanny & Preternatural Dodge, and seven customizable Scout Special Abilities."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = [
+  "Balance",
+  "Bluff",
+  "Climb",
+  "Diplomacy",
+  "Disguise",
+  "Escape Artist",
+  "Gather Information",
+  "Handle Animal",
+  "Heal",
+  "Hide",
+  "Jump",
+  "TYPE.Knowledge",
+  "Listen",
+  "Move Silently",
+  "TYPE.Profession",
+  "Search",
+  "Sense Motive",
+  "Spot",
+  "Survival",
+  "Swim",
+  "Tumble",
+  "Use Rope",
+]
+page = 25
+features = [
+  { level = 1, anchor = "proficiencies", name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons, all light martial weapons, all bows, light armor, bucklers, and light shields." },
+  { level = 1, anchor = "favored_weapon", name = "Favored Weapon (+1)", summary = "Ex: Select one proficient weapon to gain +1 bonus on attack rolls (stacks with Weapon Focus); gain an additional +1 at L7, L13, and L19 (assignable to the same or another proficient weapon)." },
+  { level = 1, anchor = "sharp_senses", name = "Sharp Senses", summary = "Ex: Gain +1 bonus on Listen, Search, and Spot checks (and Survival checks to follow tracks if you have Track)." },
+  { level = 2, anchor = "scout_special_ability", name = "Scout Special Ability", summary = "Select a Scout Special Ability at L2, L5, L8, L11, L14, L17, and L20: Bonus Feat (Combat Expertise, Deceitful, Dodge, Endurance, Improved Overrun, Mobility, Spring Attack, Stealthy, Track), Canny Fighting / Greater Canny Fighting, Lesser / Standard / Greater Self-Healing, Cunning Stealth / Greater Cunning Stealth, Mobile Fighting (+10 ft. speed) / Greater Mobile Fighting (+Wis to melee after moving >10 ft.), Wildcraft / Greater Wildcraft, or Discern Lies (L10+)." },
+  { level = 4, anchor = "improved_sharp_senses", name = "Improved Sharp Senses", summary = "Ex: Sharp Senses bonus rises to +2 and applies to Sense Motive; range penalty on Listen and Spot drops to -1 per 20 ft." },
+  { level = 5, name = "Scout Special Ability (2nd)", summary = "Select a second Scout Special Ability." },
+  { level = 6, anchor = "uncanny_dodge", name = "Uncanny Dodge", summary = "Ex: Retain Dexterity bonus to AC when flat-footed or struck by an invisible attacker (upgrades to Improved Uncanny Dodge if already possessed)." },
+  { level = 7, name = "Favored Weapon (+2)", summary = "Ex: Assign a second +1 Favored Weapon attack bonus." },
+  { level = 8, name = "Scout Special Ability (3rd)", summary = "Select a third Scout Special Ability." },
+  { level = 10, anchor = "greater_sharp_senses", name = "Greater Sharp Senses (Blindsense)", summary = "Ex: Gain Blindsense out to 10 ft. + 5 ft. per point of Wisdom bonus (min 10 ft.)." },
+  { level = 11, name = "Scout Special Ability (4th)", summary = "Select a fourth Scout Special Ability." },
+  { level = 13, name = "Favored Weapon (+3)", summary = "Ex: Assign a third +1 Favored Weapon attack bonus." },
+  { level = 14, name = "Scout Special Ability (5th)", summary = "Select a fifth Scout Special Ability." },
+  { level = 16, anchor = "improved_uncanny_dodge", name = "Improved Uncanny Dodge", summary = "Ex: Cannot be flanked except by a Rogue at least 4 levels higher than your Scout level." },
+  { level = 17, name = "Scout Special Ability (6th)", summary = "Select a sixth Scout Special Ability." },
+  { level = 19, anchor = "preternatural_dodge", name = "Preternatural Dodge & Favored Weapon (+4)", summary = "Ex: Designate 1 foe for +4 dodge AC (or split +4 dodge AC across 2 foes); assign fourth +1 Favored Weapon attack bonus." },
+  { level = 20, name = "Scout Special Ability (7th)", summary = "Select a seventh Scout Special Ability." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = ["Longbow", "Shortbow"], armor = ["light"], shields = ["buckler", "light"] },
+]
+
+[[classes]]
+id = "Spellmaster"
+name = "Spellmaster"
+zh_name = "驭咒师"
+description = "Ambient-leyline arcane savant (d6, 3/4 BAB, Good Will, 4 skill points) who gathers raw magical energy across arcane and divine traditions, holds powered spells in reserve, and masters Counterspell, Spell Resistance, Turn Spell, and Absorb Spell."
+kind = "base"
+hit_die = 6
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Diplomacy",
+  "TYPE.Knowledge",
+  "TYPE.Profession",
+  "Spellcraft",
+  "Use Magic Device",
+]
+page = 29
+features = [
+  { level = 1, anchor = "proficiencies", name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons and light armor (normal arcane spell failure applies)." },
+  { level = 1, anchor = "hold_spell", name = "Hold Spell & Ambient Spellcasting", summary = "Ex: Gather ambient magic to power known 0–6 spells drawn across arcane/divine lists (Wis-based save DC; no bonus slots from high ability); hold up to 1 + (CL - 1)/4 powered spells (1 at L1, 2 at L5, 3 at L9, 4 at L13, 5 at L17) for up to 10 minutes/CL." },
+  { level = 1, anchor = "sense_magic", name = "Sense Magic", summary = "Ex: Full-round action check (1d20 + Spellmaster level [max +20] + Wis mod) inspects magical auras in a 10-ft. cube or visible/touched object or creature." },
+  { level = 2, anchor = "counterspell", name = "Counterspell", summary = "Su: Expend any held spell to counterspell via an opposed check of 1d20 + max(held spell level, Spellmaster level) vs. opponent's caster level check." },
+  { level = 4, anchor = "magic_savant", name = "Magic Savant", summary = "Ex: May use Wisdom modifier instead of Charisma modifier on Use Magic Device checks." },
+  { level = 7, anchor = "spell_resistance", name = "Spell Resistance", summary = "Ex: Gain Spell Resistance equal to 10 + 1/2 Spellmaster level + Wisdom modifier (increases by an additional +5 at L11)." },
+  { level = 8, anchor = "improved_magic_savant", name = "Improved Magic Savant", summary = "Ex: Add Wisdom modifier (if positive) in addition to Charisma modifier on Use Magic Device checks." },
+  { level = 11, name = "Improved Spell Resistance (+5)", summary = "Ex: Spellmaster Spell Resistance increases to 15 + 1/2 Spellmaster level + Wisdom modifier." },
+  { level = 12, anchor = "greater_magic_savant", name = "Greater Magic Savant", summary = "Ex: Gain +2 competence/class bonus on Knowledge (arcana), Spellcraft, and Use Magic Device checks." },
+  { level = 14, anchor = "dispel_magic", name = "Dispel Magic", summary = "Su: Expend any held spell as Greater Dispel Magic after winning an opposed check of 1d20 + max(held spell level, Spellmaster level) vs. target CL." },
+  { level = 15, anchor = "turn_spell", name = "Turn Spell", summary = "Su: When a targeted (non-touch, non-area) spell fails to penetrate your SR, win an opposed CL check to rebound it onto the caster." },
+  { level = 19, anchor = "master_magic_savant", name = "Master Magic Savant", summary = "Ex: Roll twice and take the better result on all Knowledge (arcana), Spellcraft, and Use Magic Device checks." },
+  { level = 20, anchor = "absorb_spell", name = "Absorb Spell", summary = "Su: When a targeted spell fails to penetrate your SR, win an opposed CL check to absorb and hold it ready to cast yourself (even if not known)." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "spontaneous"
+power = "arcane"
+slots = [
+  { level = 1, slots = [2, 1] },
+  { level = 2, slots = [3, 1] },
+  { level = 3, slots = [3, 2] },
+  { level = 4, slots = [3, 2, 1] },
+  { level = 5, slots = [3, 3, 1] },
+  { level = 6, slots = [3, 3, 2] },
+  { level = 7, slots = [3, 3, 2, 1] },
+  { level = 8, slots = [3, 3, 3, 1] },
+  { level = 9, slots = [3, 3, 3, 2] },
+  { level = 10, slots = [3, 3, 3, 2, 1] },
+  { level = 11, slots = [3, 3, 3, 3, 1] },
+  { level = 12, slots = [3, 3, 3, 3, 2, 1] },
+  { level = 13, slots = [3, 3, 3, 3, 2, 1] },
+  { level = 14, slots = [4, 3, 3, 3, 3, 2, 1] },
+  { level = 15, slots = [4, 4, 3, 3, 3, 2, 1] },
+  { level = 16, slots = [4, 4, 4, 3, 3, 3, 2] },
+  { level = 17, slots = [4, 4, 4, 4, 3, 3, 2] },
+  { level = 18, slots = [4, 4, 4, 4, 4, 3, 3] },
+  { level = 19, slots = [4, 4, 4, 4, 4, 4, 3] },
+  { level = 20, slots = [4, 4, 4, 4, 4, 4, 4] },
+]
+known = [
+  { level = 1, slots = [4, 2] },
+  { level = 2, slots = [5, 3] },
+  { level = 3, slots = [5, 4] },
+  { level = 4, slots = [6, 4, 2] },
+  { level = 5, slots = [6, 5, 3] },
+  { level = 6, slots = [7, 5, 4] },
+  { level = 7, slots = [7, 6, 4, 2] },
+  { level = 8, slots = [8, 6, 5, 3] },
+  { level = 9, slots = [8, 6, 5, 4] },
+  { level = 10, slots = [9, 6, 6, 4, 2] },
+  { level = 11, slots = [9, 6, 6, 5, 3] },
+  { level = 12, slots = [9, 6, 6, 5, 4, 2] },
+  { level = 13, slots = [9, 6, 6, 6, 4, 3] },
+  { level = 14, slots = [9, 6, 6, 6, 5, 3, 2] },
+  { level = 15, slots = [9, 6, 6, 6, 5, 4, 3] },
+  { level = 16, slots = [9, 6, 6, 6, 6, 4, 3] },
+  { level = 17, slots = [9, 6, 6, 6, 6, 5, 4] },
+  { level = 18, slots = [9, 6, 6, 6, 6, 5, 4] },
+  { level = 19, slots = [9, 6, 6, 6, 6, 6, 5] },
+  { level = 20, slots = [9, 6, 6, 6, 6, 6, 5] },
+]
+[classes.magic]
+save_dc_ability = "WIS"
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Thanemage"
+name = "Thanemage"
+zh_name = "领主魔剑士"
+description = "Full-BAB arcane warrior-mage (d8, Full BAB, Good Reflex & Good Will, 4 skill points) combining prepared 0–4 Int-based arcane magic, Evasion/Improved Evasion, Uncanny Dodge, six combat/metamagic bonus feats, and five tiers of Spiritstrike, Spiritshield, or Aura of Dread mastery."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Handle Animal",
+  "Heal",
+  "Jump",
+  "Knowledge (Arcana)",
+  "TYPE.Profession",
+  "Ride",
+  "Spellcraft",
+  "Survival",
+  "Swim",
+  "Use Rope",
+]
+page = 33
+features = [
+  { level = 1, anchor = "proficiencies", name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, light armor, and shields (except tower shields; normal arcane spell failure applies)." },
+  { level = 1, anchor = "apprentice_ability", name = "Apprentice Ability", summary = "Choose one Apprentice path: Aura of Dread (Sp, 3 + Int mod/day 30-ft. emanation repelling chosen elemental/aligned/undead subtype), Spiritstrike (Su, 3 + Cha mod/day +1d6 touch/weapon strike bypassing incorporeal miss & magic DR, +1d10/+2d10/+3d10 on crit), or Lesser Spiritshield (Su, 3 + Wis mod/day +Wis deflection AC vs. chosen type)." },
+  { level = 2, anchor = "evasion", name = "Evasion", summary = "Ex: Take no damage on successful Reflex saves against half-damage effects in light or no armor." },
+  { level = 3, anchor = "bonus_feat", name = "Bonus Feat (3rd, 6th, 9th, 12th, 15th, 18th)", summary = "Gain a Thanemage bonus feat: L3 (Armored Caster, Combat Expertise, or Weapon Focus), L6 (Still Spell or Spell Penetration), L9 (Blind-Fight or any Item Creation/Metamagic), L12 (Improved Counterspell or Improved Feint), L15 (Spring Attack or Item Creation/Metamagic), L18 (Whirlwind Attack or Item Creation/Metamagic)." },
+  { level = 5, anchor = "initiate_ability", name = "Initiate Ability", summary = "Upgrade your path or gain a lower ability/+3 uses: Aura of Doom (10-rd flee + -2 attacks/saves/checks), Spiritbolt (2d6 melee or 30-ft. ranged touch/weapon), or Spiritshield (10-ft. aura granting allies +Wis deflection AC & resistance saves)." },
+  { level = 6, name = "Bonus Feat (6th)", summary = "Select Still Spell or Spell Penetration." },
+  { level = 7, anchor = "uncanny_dodge", name = "Uncanny Dodge", summary = "Ex: Retain Dexterity bonus to AC when flat-footed or struck by an invisible attacker." },
+  { level = 9, name = "Bonus Feat (9th)", summary = "Select Blind-Fight or any Item Creation or Metamagic feat." },
+  { level = 10, anchor = "adept_ability", name = "Adept Ability", summary = "Upgrade path: Scourging Aura (deals 1d6 + Int mod Cha damage), Spiritlash (60-ft. range; binds to foe for 1 + Cha mod rounds making autonomous BAB attacks), or Spiritfield (25% miss chance for susceptible foes inside aura)." },
+  { level = 12, name = "Bonus Feat (12th)", summary = "Select Improved Counterspell or Improved Feint." },
+  { level = 13, anchor = "improved_evasion", name = "Improved Evasion", summary = "Ex: Take no damage on passed Reflex saves and half damage on failed Reflex saves in light/no armor." },
+  { level = 15, anchor = "master_ability", name = "Master Ability & Bonus Feat (15th)", summary = "Upgrade path: Expelling Aura (hurls foes out taking 1d6/10 ft.), Spiritbind (2d8 damage + entangles), or Spiritbarrier (2d8 backlash damage on melee hit vs. allies); plus L15 Bonus Feat." },
+  { level = 16, anchor = "improved_uncanny_dodge", name = "Improved Uncanny Dodge", summary = "Ex: Cannot be flanked except by a Rogue at least 4 levels higher than your Thanemage level." },
+  { level = 18, name = "Bonus Feat (18th)", summary = "Select Whirlwind Attack or any Item Creation or Metamagic feat." },
+  { level = 20, anchor = "grand_master_ability", name = "Grand Master Ability", summary = "Capstone path upgrade: Devastating Aura (utterly destroys susceptible foes failing Will save), Greater Spiritbind (3d6 damage, 90-ft. range, pins on failed Reflex save), or Greater Spiritbarrier (50% miss chance + 3d6 melee backlash)." },
+]
+[classes.casting]
+ability = "INT"
+mode = "prepared"
+power = "arcane"
+slots = [
+  { level = 1, slots = [2] },
+  { level = 2, slots = [2] },
+  { level = 3, slots = [2] },
+  { level = 4, slots = [3, 0] },
+  { level = 5, slots = [3, 0] },
+  { level = 6, slots = [3, 1] },
+  { level = 7, slots = [3, 1] },
+  { level = 8, slots = [3, 1, 0] },
+  { level = 9, slots = [3, 1, 0] },
+  { level = 10, slots = [3, 1, 1] },
+  { level = 11, slots = [3, 1, 1, 0] },
+  { level = 12, slots = [3, 1, 1, 1] },
+  { level = 13, slots = [3, 1, 1, 1] },
+  { level = 14, slots = [4, 2, 1, 1, 0] },
+  { level = 15, slots = [4, 2, 1, 1, 1] },
+  { level = 16, slots = [4, 2, 2, 1, 1] },
+  { level = 17, slots = [4, 2, 2, 2, 1] },
+  { level = 18, slots = [4, 3, 2, 2, 1] },
+  { level = 19, slots = [4, 3, 3, 3, 2] },
+  { level = 20, slots = [4, 3, 3, 3, 3] },
+]
+[classes.magic]
+save_dc_ability = "INT"
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Warpriest (Advanced Player's Manual)"
+name = "Warpriest (Advanced Player's Manual)"
+zh_name = "战祭司 (Green Ronin)"
+description = "Frontline spontaneous Wis-based 6-level divine battle-priest (d10, 3/4 BAB, Good Fortitude & Will, 2 skill points) projecting a scaling positive/negative Divine Power healing/harming aura, +1 to +7 Divine Deflection AC, Turn/Rebuke Undead, and Weapon Specialization in a deity's favored weapon."
+kind = "base"
+hit_die = 10
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "Concentration",
+  "Handle Animal",
+  "Heal",
+  "Jump",
+  "Knowledge (Religion)",
+  "Ride",
+  "Spellcraft",
+]
+page = 38
+features = [
+  { level = 1, anchor = "proficiencies", name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, light and medium armor, and shields (except tower shields)." },
+  { level = 1, anchor = "aura", name = "Aura", summary = "Ex: Radiate a strong alignment aura corresponding to your deity's alignment (or your chosen positive/negative Divine Power alignment)." },
+  { level = 1, anchor = "divine_power", name = "Divine Power (Positive/Negative Aura)", summary = "Su: Free action (1/day at L1, scaling uses & potency up to Critical Healing/Harming 4d8 + 2x Cha mod): surround yourself with positive or negative energy allowing you or touching allies/foes to heal or suffer damage." },
+  { level = 2, anchor = "divine_deflection", name = "Divine Deflection (+1 to +7)", summary = "Su: While Divine Power is active (and not in heavy armor or using a tower shield), gain +1 deflection AC vs. evil/good foes (+2 at L5, +3 at L8, +4 at L11, +5 at L14, +6 at L17, +7 at L20)." },
+  { level = 5, name = "Divine Deflection (+2) & Light Healing", summary = "Divine Deflection rises to +2; Divine Power heals/inflicts 1d8 + Cha mod." },
+  { level = 7, anchor = "turn_rebuke", name = "Turn or Rebuke Undead", summary = "Su: 3 + Cha mod/day turn or rebuke undead as a Cleric of Warpriest level - 6." },
+  { level = 8, name = "Divine Deflection (+3) & Moderate Healing", summary = "Divine Deflection rises to +3; Divine Power heals/inflicts 2d8 + 2x Cha mod." },
+  { level = 10, anchor = "weapon_specialization", name = "Weapon Specialization (Deity's Favored Weapon)", summary = "Gain Weapon Specialization in your deity's favored weapon as a bonus feat without needing Fighter levels or Weapon Focus (or any qualifying feat if already possessed)." },
+  { level = 11, name = "Divine Deflection (+4)", summary = "Divine Deflection rises to +4." },
+  { level = 14, name = "Divine Deflection (+5) & Serious Healing", summary = "Divine Deflection rises to +5; Divine Power heals/inflicts 3d8 + 2x Cha mod." },
+  { level = 17, name = "Divine Deflection (+6)", summary = "Divine Deflection rises to +6." },
+  { level = 20, name = "Divine Deflection (+7) & Critical Healing", summary = "Divine Deflection reaches +7; Divine Power heals/inflicts 4d8 + 2x Cha mod." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "spontaneous"
+power = "divine"
+slots = [
+  { level = 1, slots = [2, 0] },
+  { level = 2, slots = [4, 1] },
+  { level = 3, slots = [4, 2, 0] },
+  { level = 4, slots = [4, 3, 1] },
+  { level = 5, slots = [4, 4, 2] },
+  { level = 6, slots = [4, 4, 3, 0] },
+  { level = 7, slots = [4, 4, 3, 1] },
+  { level = 8, slots = [4, 4, 4, 2] },
+  { level = 9, slots = [4, 4, 4, 3, 0] },
+  { level = 10, slots = [4, 4, 4, 3, 1] },
+  { level = 11, slots = [4, 4, 4, 4, 2] },
+  { level = 12, slots = [4, 4, 4, 4, 3, 0] },
+  { level = 13, slots = [4, 4, 4, 4, 3, 1] },
+  { level = 14, slots = [5, 4, 4, 4, 4, 2] },
+  { level = 15, slots = [5, 5, 4, 4, 4, 3, 0] },
+  { level = 16, slots = [5, 5, 5, 4, 4, 3, 1] },
+  { level = 17, slots = [5, 5, 5, 5, 4, 4, 2] },
+  { level = 18, slots = [5, 5, 5, 5, 5, 4, 3] },
+  { level = 19, slots = [5, 5, 5, 5, 5, 5, 4] },
+  { level = 20, slots = [5, 5, 5, 5, 5, 5, 5] },
+]
+known = [
+  { level = 1, slots = [5, 3] },
+  { level = 2, slots = [5, 4] },
+  { level = 3, slots = [7, 5, 3] },
+  { level = 4, slots = [7, 6, 4] },
+  { level = 5, slots = [7, 6, 5] },
+  { level = 6, slots = [7, 7, 5, 3] },
+  { level = 7, slots = [7, 7, 6, 4] },
+  { level = 8, slots = [7, 7, 6, 5] },
+  { level = 9, slots = [8, 7, 6, 5, 3] },
+  { level = 10, slots = [8, 7, 6, 6, 4] },
+  { level = 11, slots = [8, 7, 7, 6, 4] },
+  { level = 12, slots = [8, 8, 7, 6, 5, 3] },
+  { level = 13, slots = [8, 8, 7, 6, 6, 4] },
+  { level = 14, slots = [8, 8, 7, 6, 6, 5] },
+  { level = 15, slots = [8, 8, 7, 7, 6, 6, 3] },
+  { level = 16, slots = [8, 8, 7, 7, 7, 6, 4] },
+  { level = 17, slots = [8, 8, 8, 7, 7, 6, 5] },
+  { level = 18, slots = [8, 8, 8, 8, 7, 7, 6] },
+  { level = 19, slots = [8, 8, 8, 8, 8, 7, 7] },
+  { level = 20, slots = [8, 8, 8, 8, 8, 8, 8] },
+]
+[classes.magic]
+save_dc_ability = "WIS"
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]

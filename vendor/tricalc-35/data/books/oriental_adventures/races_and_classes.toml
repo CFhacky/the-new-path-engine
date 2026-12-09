@@ -1,0 +1,1656 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Oriental Adventures (+ Dragon #318 3.5e OA Update)
+#   - Chapter 1: Playable Races of the East (7, pp. 9–17; Dragon #318 p. 34)
+#   - Chapter 2: Base Classes (3, pp. 20–29; Dragon #318 pp. 34–35)
+#   - Chapters 3 & 13: Exclusive Prestige Classes (24, pp. 34–57, 217–233)
+#
+# Cross-Book Canonical Deduplication Note:
+#   - Shugenja (complete_divine) and Wu Jen (complete_arcane) are omitted here
+#     because their canonical 3.5e base classes reside in Complete Divine / Arcane.
+#   - Samurai (OA) is disambiguated from Complete Warrior's Samurai because OA
+#     Samurai has distinct mechanics (good Will save, 4 skill pts/lvl, Iaijutsu
+#     Focus class skill, Ancestral Daisho sacrifice enchantment, and Clan bonus feats).
+#   - Bear Warrior (complete_warrior), Tattooed Monk (complete_warrior), and
+#     Void Disciple (complete_divine) are omitted as 3.5e Complete reprints.
+#   - Weapon Master (Kensei) is disambiguated from Complete Warrior's Kensai
+#     (oath-bound signature weapon imbuer vs. OA Ki Damage / Ki Critical master).
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Playable OA Races (7, pp. 9–17 + Dragon #318 p. 34)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Hengeyokai"
+name = "Hengeyokai"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Shapechanger", "Hengeyokai"]
+ability_adjustments = { WIS = -2 }
+favored_class = "Wu Jen"
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Hengeyokai" }, source = { source = "Oriental Adventures p.10", reason = "Hengeyokai automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Alternate Form (Su)" }, source = { source = "Oriental Adventures p.10 / Dragon #318 p.34", reason = "Hengeyokai 3-form shapeshifting" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Animal Empathy / Speak with Own Animal Kind (Su)" }, source = { source = "Oriental Adventures p.10", reason = "Hengeyokai animal speech in hybrid/animal form" } },
+]
+summary = "Medium Humanoid (Shapechanger, Hengeyokai) [Dragon #318 3.5e update: LA +0]; -2 Wis in human form; speed 30 ft. Choose one fixed animal lineage at creation (Badger, Carp, Cat, Crab, Crane, Dog, Drake, Fox, Hare, Monkey, Raccoon Dog, Rat, Sparrow, or Weasel). Alternate Form (Su: full-round action provoking AoO, 1 + character level/day): shift between Human, Hybrid (Low-Light Vision, light/medium armor, lineage +2 physical stat/movement/+4 skill), and Animal (Small–Fine animal size/physical scores, +10 Disguise as animal, Low-Light Vision, Speak with Animals of own kind). Favored Class: Wu Jen."
+page = 10
+
+[[races]]
+id = "Korobokuru"
+name = "Korobokuru"
+species_family = "Dwarf"
+branch_axis = "subrace"
+counts_as = ["Dwarf"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Dwarf"]
+ability_adjustments = { CON = 2, INT = -2 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Barbarian"
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Korobokuru" }, source = { source = "Oriental Adventures p.12", reason = "Korobokuru automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison Save Bonus (+2)" }, source = { source = "Oriental Adventures p.12", reason = "Korobokuru racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell Save Bonus (+2)" }, source = { source = "Oriental Adventures p.12", reason = "Korobokuru racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Goblinoid/Bakemono Hatred (+1 attack)" }, source = { source = "Oriental Adventures p.12", reason = "Korobokuru racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Oni and Giant Dodge (+4 dodge AC)" }, source = { source = "Oriental Adventures p.12", reason = "Korobokuru racial trait" } },
+]
+summary = "Small Humanoid (Dwarf); +2 Con, -2 Int; speed 20 ft. (not reduced by medium/heavy armor or load per Dragon #318); Darkvision 60 ft. +1 size bonus to AC/attack and +4 Hide; +2 racial bonus on saves against poison and against spells/spell-like effects; +1 racial attack bonus vs. goblinoids (including bakemono); +4 dodge AC vs. giants and oni; +2 racial Appraise and Craft checks with stone or metal. Favored Class: Barbarian."
+page = 11
+
+[[races]]
+id = "Nezumi"
+name = "Nezumi"
+branch_axis = "base"
+size = "M"
+speed_feet = 40
+creature_type = "Humanoid"
+subtypes = ["Nezumi"]
+ability_adjustments = { CON = 2, CHA = -2 }
+vision = ["Low-Light"]
+favored_class = "Rogue"
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Oriental Adventures p.14", reason = "Nezumi stealth" } } }, source = { source = "Oriental Adventures p.14", reason = "Nezumi stealth" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Oriental Adventures p.14", reason = "Nezumi stealth" } } }, source = { source = "Oriental Adventures p.14", reason = "Nezumi stealth" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Nezumi" }, source = { source = "Oriental Adventures p.14", reason = "Nezumi automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Shadowlands Taint (Ex)" }, source = { source = "Oriental Adventures p.14", reason = "Nezumi Taint immunity" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison and Disease Fortitude Bonus (+2)" }, source = { source = "Oriental Adventures p.14", reason = "Nezumi resilience" } },
+]
+summary = "Medium Humanoid (Nezumi); +2 Con, -2 Cha; speed 40 ft.; Low-Light Vision. Ratling survivors with +2 racial bonus on Hide and Move Silently checks, +2 racial bonus on Fortitude saves against poison and disease, natural bite (1d4) and claw (1d4) attacks, and complete immunity to acquiring Shadowlands Taint. Favored Class: Rogue."
+page = 13
+
+[[races]]
+id = "Spirit Folk (Bamboo)"
+name = "Spirit Folk (Bamboo)"
+species_family = "Spirit Folk"
+branch_axis = "heritage"
+counts_as = ["Spirit Folk"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Spirit"]
+vision = ["Low-Light"]
+favored_class = "Any"
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Survival", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Oriental Adventures p.15 / Dragon #318", reason = "Bamboo Spirit Folk Survival" } } }, source = { source = "Oriental Adventures p.15 / Dragon #318", reason = "Bamboo Spirit Folk Survival" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Spirit Tongue" }, source = { source = "Oriental Adventures p.15", reason = "Spirit Folk automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Trackless Step (Ex)" }, source = { source = "Oriental Adventures p.15", reason = "Bamboo Spirit Folk Trackless Step" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Speak with Animals 1/day (Sp)" }, source = { source = "Oriental Adventures p.15", reason = "Bamboo Spirit Folk SLA" } },
+]
+summary = "Medium Humanoid (Spirit); speed 30 ft.; Low-Light Vision. Descendants of mortals and woodland nature spirits: Trackless Step (Ex, leave no trail in natural surroundings), Speak with Animals 1/day (Sp, CL 1st), +2 racial bonus on Survival checks, +4 racial Hide bonus in woods or forests, and +2 racial save bonus against earth/stone/rock/wood spells and effects. Favored Class: Any."
+page = 14
+
+[[races]]
+id = "Spirit Folk (River)"
+name = "Spirit Folk (River)"
+species_family = "Spirit Folk"
+branch_axis = "heritage"
+counts_as = ["Spirit Folk"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Spirit"]
+vision = ["Low-Light"]
+favored_class = "Any"
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Oriental Adventures p.15", reason = "River Spirit Folk swim speed" } } }, source = { source = "Oriental Adventures p.15", reason = "River Spirit Folk swim speed" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Spirit Tongue" }, source = { source = "Oriental Adventures p.15", reason = "Spirit Folk automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Water Breathing (Ex)" }, source = { source = "Oriental Adventures p.15", reason = "River Spirit Folk Water Breathing" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Speak with Animals (Fish) 1/day (Sp)" }, source = { source = "Oriental Adventures p.15", reason = "River Spirit Folk SLA" } },
+]
+summary = "Medium Humanoid (Spirit); speed 30 ft., swim 30 ft. (+8 racial Swim bonus, can always take 10 on Swim); Low-Light Vision. Water Breathing (Ex), Speak with Animals (fish only) 1/day (Sp, CL 1st), and +2 racial bonus on saves against water spells and effects. Favored Class: Any."
+page = 14
+
+[[races]]
+id = "Spirit Folk (Sea)"
+name = "Spirit Folk (Sea)"
+species_family = "Spirit Folk"
+branch_axis = "heritage"
+counts_as = ["Spirit Folk"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Spirit"]
+vision = ["Low-Light"]
+favored_class = "Any"
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Oriental Adventures p.16", reason = "Sea Spirit Folk swim speed" } } }, source = { source = "Oriental Adventures p.16", reason = "Sea Spirit Folk swim speed" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Spirit Tongue" }, source = { source = "Oriental Adventures p.16", reason = "Spirit Folk automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Water Breathing (Ex)" }, source = { source = "Oriental Adventures p.16", reason = "Sea Spirit Folk Water Breathing" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fire Save Bonus (+2)" }, source = { source = "Oriental Adventures p.16", reason = "Sea Spirit Folk fire resistance" } },
+]
+summary = "Medium Humanoid (Spirit); speed 30 ft., swim 30 ft. (+8 racial Swim bonus, can always take 10 on Swim); Low-Light Vision. Ocean-blooded spirit kin with Water Breathing (Ex), Darkvision-like adaptation to ocean depths, and +2 racial bonus on saving throws against spells and effects with the [Fire] descriptor. Favored Class: Any."
+page = 14
+
+[[races]]
+id = "Vanara"
+name = "Vanara"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Vanara"]
+vision = ["Low-Light"]
+favored_class = "Shaman"
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Oriental Adventures p.17", reason = "Vanara agility" } } }, source = { source = "Oriental Adventures p.17", reason = "Vanara agility" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Oriental Adventures p.17", reason = "Vanara climb speed" } } }, source = { source = "Oriental Adventures p.17", reason = "Vanara climb speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Oriental Adventures p.17", reason = "Vanara agility" } } }, source = { source = "Oriental Adventures p.17", reason = "Vanara agility" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Oriental Adventures p.17", reason = "Vanara stealth" } } }, source = { source = "Oriental Adventures p.17", reason = "Vanara stealth" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Oriental Adventures p.17", reason = "Vanara stealth" } } }, source = { source = "Oriental Adventures p.17", reason = "Vanara stealth" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Vanara" }, source = { source = "Oriental Adventures p.17", reason = "Vanara automatic languages" } },
+]
+summary = "Medium Humanoid (Vanara) [Dragon #318 3.5e update: +0 ability adjustments, LA +0]; speed 30 ft., climb 20 ft. (+8 racial Climb bonus, always take 10 on Climb, retain Dex bonus to AC while climbing); Low-Light Vision. Inquisitive monkey-like forest folk with +4 racial bonus on Balance and Jump checks and +2 racial bonus on Hide and Move Silently checks. Favored Class: Shaman."
+page = 16
+
+# ------------------------------------------------------------------------------
+# Section 2: OA Base Classes (3, pp. 20–29 + Dragon #318 pp. 34–35)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Samurai (OA)"
+name = "Samurai (OA)"
+zh_name = "东方武士"
+description = "Lawful noble bushi combining full BAB, good Fortitude and Will saves, 4 skill points/level (including Iaijutsu Focus), ritual Ancestral Daisho enchantment (+1 to +10), and seven Clan Bonus Feats."
+kind = "base"
+hit_die = 10
+max_level = 20
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Climb",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Iaijutsu Focus",
+  "Intimidate",
+  "Jump",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Ride",
+  "Sense Motive",
+  "Swim",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+]
+feat_pools = [
+  { id = "samurai_oa_clan_bonus", name = "Samurai Clan Bonus Feat", levels = [2, 4, 7, 10, 13, 16, 19], allowed_types = ["General", "Fighter"], allowed_feats = ["Alertness", "Armor Proficiency (Heavy)", "Blind-Fight", "Choke Hold", "Cleave", "Combat Expertise", "Combat Reflexes", "Defensive Throw", "Deflect Arrows", "Diehard", "Dodge", "Endurance", "Exotic Weapon Proficiency", "Far Shot", "Grappling Block", "Great Cleave", "Great Fortitude", "Great Throw", "Improved Bull Rush", "Improved Disarm", "Improved Grapple", "Improved Initiative", "Improved Sunder", "Improved Trip", "Improved Unarmed Strike", "Iron Will", "Ki Shout", "Mobility", "Mounted Archery", "Mounted Combat", "Point Blank Shot", "Power Attack", "Precise Shot", "Prone Attack", "Quick Draw", "Rapid Shot", "Remain Conscious", "Ride-By Attack", "Run", "Shot on the Run", "Skill Focus", "Spirited Charge", "Spring Attack", "Stunning Fist", "Toughness", "Trample", "Weapon Focus", "Whirlwind Attack"] },
+]
+page = 20
+features = [
+  { level = 1, anchor = "proficiencies", name = "Weapon & Armor Proficiency", summary = "Proficient with all simple and martial weapons, and with light, medium, and heavy armor (Dragon #318 3.5e update; no shields). Adds one Clan skill to class skills in Rokugan (Crab: Knowledge [Shadowlands]; Crane: Diplomacy; Dragon: Knowledge [History]; Lion: Intimidate; Phoenix: Knowledge [Arcana]; Scorpion: Bluff; Unicorn: Ride)." },
+  { level = 1, anchor = "ancestral_daisho", name = "Ancestral Daisho & Code of Bushido", summary = "Begins play with masterwork katana (bastard sword) and masterwork wakizashi (short sword). May sacrifice wealth/items at a shrine (1,000 gp/day prayer) to awaken up to +10 total enhancement/special abilities on either blade (total sacrifice = 2,000 gp x bonus^2 / 2: +1 at L4 [2,000 gp], +2 at L6 [8,000 gp], +3 at L8 [18,000 gp], ..., +10 at L20 [200,000 gp]). Ex-Samurai who turn nonlawful or violate Bushido cannot advance until atoned." },
+  { level = 2, anchor = "clan_feat_2", name = "Bonus Clan Feat", summary = "Select a bonus feat from your Samurai Clan's martial tradition list (must meet prerequisites)." },
+  { level = 4, anchor = "clan_feat_4", name = "Bonus Clan Feat & Honorable Daisho", summary = "Second Clan bonus feat; awakened Ancestral Daisho counts as lawful/honorable for overcoming damage reduction (Dragon #318)." },
+  { level = 7, anchor = "clan_feat_7", name = "Bonus Clan Feat", summary = "Third Clan bonus feat." },
+  { level = 10, anchor = "clan_feat_10", name = "Bonus Clan Feat", summary = "Fourth Clan bonus feat." },
+  { level = 13, anchor = "clan_feat_13", name = "Bonus Clan Feat", summary = "Fifth Clan bonus feat." },
+  { level = 16, anchor = "clan_feat_16", name = "Bonus Clan Feat", summary = "Sixth Clan bonus feat." },
+  { level = 19, anchor = "clan_feat_19", name = "Bonus Clan Feat", summary = "Seventh Clan bonus feat." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = [] },
+]
+
+[[classes]]
+id = "Shaman"
+name = "Shaman"
+zh_name = "萨满"
+description = "Prepared 9-level Wisdom divine spirit-mediator combining two Spirit Domains (three at 11th level), Animal Companion, scaling Unarmed Strike, Spirit Sight, Turn/Rebuke Undead, Martial Arts Bonus Feats, and Charisma-to-saves Spirits' Favor."
+kind = "base"
+hit_die = 6
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Handle Animal",
+  "Heal",
+  "Knowledge (Arcana)",
+  "Knowledge (Religion)",
+  "Knowledge (Spirits)",
+  "TYPE.Profession",
+  "Spellcraft",
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "AnimalCompanionLVL", expression = "0" }, source = { source = "Dragon #318 p.35", reason = "Shaman 3.5e Animal Companion base level" } },
+  { phase = "class", action = { action = "modify_variable", names = ["AnimalCompanionLVL"], expression = "ClassLevel_shaman", source = { source = "Dragon #318 p.35", reason = "Shaman 3.5e Animal Companion" } }, source = { source = "Dragon #318 p.35", reason = "Shaman 3.5e Animal Companion" } },
+]
+feat_pools = [
+  { id = "shaman_martial_arts", name = "Shaman Martial Arts Bonus Feat", levels = [4, 8, 12, 16, 20], allowed_types = ["General", "Fighter"], allowed_feats = ["Blind-Fight", "Choke Hold", "Combat Expertise", "Combat Reflexes", "Defensive Strike", "Defensive Throw", "Deflect Arrows", "Dodge", "Earth's Embrace", "Falling Star Strike", "Freezing the Lifeblood", "Grappling Block", "Great Ki Shout", "Great Throw", "Improved Disarm", "Improved Grapple", "Improved Trip", "Iron Will", "Karmic Strike", "Ki Shout", "Pain Touch", "Stunning Fist", "Superior Expertise", "Unbalancing Strike"] },
+]
+page = 22
+features = [
+  { level = 1, anchor = "proficiencies", name = "Weapon & Armor Proficiency", summary = "Proficient with all simple weapons and light armor (no shields)." },
+  { level = 1, anchor = "spirit_domains", name = "Divine Spells, Two Spirit Domains & Spontaneous Casting", summary = "Prepares 0th–9th level Wisdom-based divine spells from the Shaman list; chooses two Spirit Domains (+1 domain spell slot per spell level and both granted powers); spontaneously converts prepared non-domain spells into Cure (good/neutral) or Inflict (evil/neutral) spells." },
+  { level = 1, anchor = "unarmed_and_companion", name = "Unarmed Strike & Animal Companion", summary = "Gains Improved Unarmed Strike and scaling unarmed damage (Medium: 1d6 L1–3, 1d8 L4–7, 1d10 L8–11, 2d6 L12–15, 2d8 L16–20); gains a Druid-progression Animal Companion (Dragon #318 3.5e update)." },
+  { level = 2, anchor = "spirit_sight", name = "Spirit Sight", summary = "Su: See ethereal creatures (including spirits) within normal vision range as easily as material creatures, distinguishing translucent ethereal forms instantly." },
+  { level = 3, anchor = "turn_or_rebuke", name = "Turn or Rebuke Undead", summary = "Su: Channel positive or negative energy 3 + Charisma modifier times per day as a Cleric of (Shaman level - 2)." },
+  { level = 4, anchor = "bonus_feat_4", name = "Bonus Martial Arts Feat", summary = "Select a Shaman martial arts bonus feat (must meet prerequisites; additional feats at 8th, 12th, 16th, and 20th level)." },
+  { level = 5, anchor = "spirits_favor", name = "Spirits' Favor", summary = "Su: Apply positive Charisma modifier as a bonus on all Fortitude, Reflex, and Will saving throws." },
+  { level = 8, anchor = "bonus_feat_8", name = "Bonus Martial Arts Feat", summary = "Second Shaman martial arts bonus feat." },
+  { level = 11, anchor = "third_domain", name = "Third Spirit Domain", summary = "Choose a third Spirit Domain, gaining its granted power and access to its domain spells (+2 daily domain spell slots at lower spell levels per Table 2-3)." },
+  { level = 12, anchor = "bonus_feat_12", name = "Bonus Martial Arts Feat", summary = "Third Shaman martial arts bonus feat." },
+  { level = 16, anchor = "bonus_feat_16", name = "Bonus Martial Arts Feat", summary = "Fourth Shaman martial arts bonus feat." },
+  { level = 20, anchor = "bonus_feat_20", name = "Bonus Martial Arts Feat", summary = "Fifth Shaman martial arts bonus feat." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [3, 1] },
+  { level = 2, slots = [4, 2] },
+  { level = 3, slots = [4, 2, 1] },
+  { level = 4, slots = [5, 3, 2] },
+  { level = 5, slots = [5, 3, 2, 1] },
+  { level = 6, slots = [5, 3, 3, 2] },
+  { level = 7, slots = [6, 4, 3, 2, 1] },
+  { level = 8, slots = [6, 4, 3, 3, 2] },
+  { level = 9, slots = [6, 4, 4, 3, 2, 1] },
+  { level = 10, slots = [6, 4, 4, 3, 3, 2] },
+  { level = 11, slots = [6, 4, 4, 4, 3, 2, 1] },
+  { level = 12, slots = [6, 4, 4, 4, 3, 3, 2] },
+  { level = 13, slots = [6, 4, 4, 4, 4, 3, 2, 1] },
+  { level = 14, slots = [6, 4, 4, 4, 4, 3, 3, 2] },
+  { level = 15, slots = [6, 4, 4, 4, 4, 4, 3, 2, 1] },
+  { level = 16, slots = [6, 4, 4, 4, 4, 4, 3, 3, 2] },
+  { level = 17, slots = [6, 4, 4, 4, 4, 4, 4, 3, 2, 1] },
+  { level = 18, slots = [6, 4, 4, 4, 4, 4, 4, 3, 3, 2] },
+  { level = 19, slots = [6, 4, 4, 4, 4, 4, 4, 4, 3, 3] },
+  { level = 20, slots = [6, 4, 4, 4, 4, 4, 4, 4, 4, 4] },
+]
+[classes.magic]
+prepared_entire_list = true
+turning_from_level = 3
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]
+bonus_feats = [
+  { level = 1, feat = "Improved Unarmed Strike" },
+]
+feature_values = [
+  { at_level = 5, name = "Spirits' Favor", values = { save_bonus = "max(CHA,0)" }, classification = { kind = "supernatural", source = "Oriental Adventures p.24" } },
+]
+
+[[classes]]
+id = "Sohei"
+name = "Sohei"
+zh_name = "僧兵"
+description = "Lawful warrior-monk temple guardian wielding Ki Frenzy (+2 Str/Dex, +10 ft. speed, weapon flurry), Weapon Focus, Deflect Arrows, Strength of Mind, Defensive Strike, Mettle, Damage Reduction, and 1st–4th-level divine spells."
+kind = "base"
+hit_die = 10
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Heal",
+  "Iaijutsu Focus",
+  "Knowledge (Religion)",
+  "TYPE.Profession",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+]
+feat_pools = [
+  { id = "sohei_weapon_focus", name = "Sohei Weapon Focus", levels = [1], allowed_types = ["General", "Fighter"], allowed_feats = ["Weapon Focus"] },
+]
+page = 27
+features = [
+  { level = 1, anchor = "ki_frenzy", name = "Weapon Focus & Ki Frenzy 1/day", summary = "Proficient with all simple and martial weapons and all armor (no shields); bonus Weapon Focus feat. Ki Frenzy (Ex, free action on turn, 1/day + 1/day at L3, L6, L9, L12, L15, L18): +2 Str, +2 Dex, +10 ft. speed, and melee weapon flurry (+1 extra attack at highest BAB, -2 to all attacks) for 3 + Con mod rounds; fatigued afterward. Ex-Sohei who cease to be lawful lose Ki Frenzy and spellcasting." },
+  { level = 3, anchor = "deflect_arrows", name = "Deflect Arrows & Ki Frenzy 2/day", summary = "Gains Deflect Arrows as a bonus feat without needing prerequisites; 2nd daily Ki Frenzy." },
+  { level = 4, anchor = "spells", name = "Divine Spellcasting", summary = "Prepares 1st–4th level Wisdom-based divine spells from the Sohei spell list (caster level = 1/2 Sohei level)." },
+  { level = 5, anchor = "strength_of_mind", name = "Strength of Mind & Diehard", summary = "Ex: Immunity to stunning and sleep spells/effects; gains Diehard (Dragon #318 3.5e replacement for Remain Conscious) without needing prerequisites." },
+  { level = 6, name = "Ki Frenzy 3/day", summary = "Third daily use of Ki Frenzy." },
+  { level = 7, anchor = "defensive_strike", name = "Defensive Strike", summary = "Gains Defensive Strike as a bonus feat without needing prerequisites." },
+  { level = 9, anchor = "mettle", name = "Mettle & Ki Frenzy 4/day", summary = "Ex: Suffer no effect instead of reduced/partial effect on a successful Fortitude or Will save against Fortitude-partial or Will-partial effects; 4th daily Ki Frenzy." },
+  { level = 11, anchor = "damage_reduction", name = "Damage Reduction 1/—", summary = "Ex: Subtract 1 from weapon and natural attack damage taken (rises to 2/— at 14th, 3/— at 17th, and 4/— at 20th level)." },
+  { level = 12, name = "Ki Frenzy 5/day", summary = "Fifth daily use of Ki Frenzy." },
+  { level = 14, name = "Damage Reduction 2/—", summary = "Damage reduction increases to 2/—." },
+  { level = 15, name = "Ki Frenzy 6/day", summary = "Sixth daily use of Ki Frenzy." },
+  { level = 17, name = "Damage Reduction 3/— & Whirlwind/Tireless Frenzy", summary = "Damage reduction increases to 3/—; no longer fatigued at the end of a Ki Frenzy (Dragon #318)." },
+  { level = 18, name = "Ki Frenzy 7/day", summary = "Seventh daily use of Ki Frenzy." },
+  { level = 20, name = "Damage Reduction 4/—", summary = "Damage reduction reaches 4/—." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 4, slots = [0, 0] },
+  { level = 5, slots = [0, 0] },
+  { level = 6, slots = [0, 1] },
+  { level = 7, slots = [0, 1] },
+  { level = 8, slots = [0, 1, 0] },
+  { level = 9, slots = [0, 1, 0] },
+  { level = 10, slots = [0, 1, 1] },
+  { level = 11, slots = [0, 1, 1, 0] },
+  { level = 12, slots = [0, 1, 1, 1] },
+  { level = 13, slots = [0, 1, 1, 1] },
+  { level = 14, slots = [0, 2, 1, 1, 0] },
+  { level = 15, slots = [0, 2, 1, 1, 1] },
+  { level = 16, slots = [0, 2, 2, 1, 1] },
+  { level = 17, slots = [0, 2, 2, 2, 1] },
+  { level = 18, slots = [0, 3, 2, 2, 1] },
+  { level = 19, slots = [0, 3, 3, 3, 2] },
+  { level = 20, slots = [0, 3, 3, 3, 3] },
+]
+[classes.magic]
+prepared_entire_list = true
+first_spell_level = 1
+caster_level_formula = "if(CASTINGLEVEL>=4,floor(CASTINGLEVEL/2),0)"
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = [] },
+]
+bonus_feats = [
+  { level = 3, feat = "Deflect Arrows" },
+  { level = 5, feat = "Diehard" },
+  { level = 7, feat = "Defensive Strike" },
+]
+feature_values = [
+  { at_level = 1, name = "Ki Frenzy", values = { str_bonus = "2", dex_bonus = "2", speed_bonus_feet = "10", duration_rounds = "3+CON" }, daily_uses = "1+floor(CLASSLEVEL/3)", classification = { kind = "extraordinary", source = "Oriental Adventures p.28" } },
+  { at_level = 11, name = "Damage Reduction", values = { dr = "1+floor((CLASSLEVEL-11)/3)" }, classification = { kind = "extraordinary", source = "Oriental Adventures p.28" } },
+]
+
+# ------------------------------------------------------------------------------
+# Section 3: Exclusive OA Prestige Classes (24, Ch. 3 pp. 34–57 & Ch. 13 pp. 217–233)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Battle Maiden"
+name = "Battle Maiden"
+zh_name = "战斗少女"
+description = "10-level elite female Unicorn mounted cavalier bonding a celestial-touched Special Mount and mastering Mounted Mobility, Empathy, Burst of Speed, Defensive Riding, and Deadly Charge."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Handle Animal",
+  "Heal",
+  "Iaijutsu Focus",
+  "Knowledge (Nobility and Royalty)",
+  "Knowledge (Religion)",
+  "Listen",
+  "Ride",
+  "Sense Motive",
+  "Spot",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "LN"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Handle Animal", min_ranks = 4 }, { name = "Ride", min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ride-By Attack" }], excluded = [], min_count = 1 } },
+]
+page = 34
+features = [
+  { level = 1, name = "Special Mount & Ride Bonus +1", summary = "Calls an unusually intelligent, loyal warhorse Special Mount (stacks with Paladin mount levels; Female entry requirement); +1 competence bonus on Ride checks (+1 every odd level to +5 at 9th)." },
+  { level = 2, name = "Empathy with Mount & Mounted Mobility", summary = "Ex: Telepathic-like empathic link with mount (+4 AC vs. AoOs provoked by mount's movement)." },
+  { level = 3, name = "Ride Bonus +2 & Maximum Mount Speed", summary = "Ex: Urge mount to double overland movement or +20 ft. tactical speed for Con rounds without harming mount." },
+  { level = 4, name = "Defensive Riding", summary = "Ex: Mount gains +2 dodge AC and uses Battle Maiden's Ride check in place of AC against up to two attacks per round." },
+  { level = 5, name = "Ride Bonus +3 & Mounted Spring Attack", summary = "Ex: Split mount's movement before and after a full melee attack without provoking AoOs from the target." },
+  { level = 6, name = "Share Saving Throws", summary = "Ex: Special Mount uses the Battle Maiden's base saving throws whenever higher." },
+  { level = 7, name = "Ride Bonus +4 & Burst of Speed", summary = "Ex: Mount charges up to 4x its speed (instead of 2x) 1/day (+1/day at 9th)." },
+  { level = 8, name = "Command Equines", summary = "Su: Rebuke/command horses and equine creatures as a Cleric of class level." },
+  { level = 9, name = "Ride Bonus +5", summary = "Ride competence bonus increases to +5." },
+  { level = 10, name = "Deadly Charge", summary = "Ex: Deal triple damage (quadruple with a lance and Spirited Charge) on a mounted charge." },
+]
+[classes.magic]
+entry_states = ["Female character sworn to the Utaku Battle Maidens (or equivalent order)"]
+
+[[classes]]
+id = "Blade Dancer"
+name = "Blade Dancer"
+zh_name = "剑舞者"
+description = "10-level lawful spell-touched sword acrobat leaping effortlessly across battlefields at up to triple speed while enchanting blades with elemental, defending, keen, and axiomatic properties."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Balance",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Escape Artist",
+  "Jump",
+  "Listen",
+  "Move Silently",
+  "TYPE.Perform",
+  "Spot",
+  "Tumble",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { total_bab = { min = 7 } },
+  { skill_ranks = { specs = [{ name = "Balance", min_ranks = 4 }, { name = "Jump", min_ranks = 12 }, { name = "Tumble", min_ranks = 12 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mobility" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spring Attack" }], excluded = [], min_count = 1 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { kind = "Any", min_level = 1 } }], min_count = 1 } },
+]
+page = 37
+features = [
+  { level = 1, name = "Acrobatics (+10), Fast Movement (x2) & Leap of the Clouds", summary = "Ex: +10 competence bonus on Balance, Jump, and Tumble (+20 at L5, +30 at L10); base land speed doubles in light/no armor; Jump distance has no height/running-start cap." },
+  { level = 2, name = "Enchanted Blade I & Acrobatic Attack", summary = "Su/Ex: 1/day for 1 min/level imbue sword with Defending, Ghost Touch, or Keen; +2 attack and damage after jumping/tumbling at least 5 ft." },
+  { level = 4, name = "Fast Movement (x2.5)", summary = "Ex: Unarmored/light-armored land speed increases to 2.5x normal base speed." },
+  { level = 5, name = "Acrobatics (+20) & Ride the Wind", summary = "Ex/Sp: Balance/Jump/Tumble competence bonus rises to +20; cast Air Walk 1/day (CL = Blade Dancer level)." },
+  { level = 6, name = "Enchanted Blade II", summary = "Su: 1/day imbue sword with Flaming, Frost, or Shock (or two Enchanted Blade I properties)." },
+  { level = 7, name = "Acrobatic Mastery", summary = "Ex: Can always take 10 on Balance, Jump, and Tumble checks even while rushed or threatened." },
+  { level = 8, name = "Fast Movement (x3)", summary = "Ex: Unarmored/light-armored land speed triples (3x normal base speed)." },
+  { level = 10, name = "Acrobatics (+30) & Enchanted Blade III", summary = "Ex/Su: Balance/Jump/Tumble competence bonus rises to +30; 1/day imbue sword with Axiomatic, Dancing, or Speed." },
+]
+
+[[classes]]
+id = "Eunuch Warlock"
+name = "Eunuch Warlock"
+zh_name = "宦官术士"
+description = "10-level imperial court arcane vizier advancing full 10/10 arcane spellcasting while unlocking cross-list Power Word secrets and Potent Spell caster-level/DC amplification."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Gather Information",
+  "Intimidate",
+  "TYPE.Knowledge",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spellcraft",
+]
+requirements = [
+  { alignment = { allowed = ["LN", "LE"] } },
+  { skill_ranks = { specs = [{ name = "Concentration", min_ranks = 8 }, { name = "Intimidate", min_ranks = 4 }, { name = "Knowledge (Arcana)", min_ranks = 8 }, { name = "Knowledge (Nobility and Royalty)", min_ranks = 4 }, { name = "Spellcraft", min_ranks = 8 }], min_count = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+page = 38
+features = [
+  { level = 1, name = "Power Word (1st)", summary = "Ex: Permanently add any one arcane spell up to highest castable level to spells known/spellbook and cast it at +1 caster level (additional secrets at L3, L5, L7, L9)." },
+  { level = 2, name = "Potent Spell (+1)", summary = "Su: 3/day increase the save DC and caster level of a chosen signature arcane spell by +1 (rises to +2 at L4, +3 at L6, +4 at L8, +5 at L10)." },
+  { level = 3, name = "Power Word (2nd)", summary = "Learn a second Power Word signature spell." },
+  { level = 4, name = "Potent Spell (+2)", summary = "Potent Spell bonus increases to +2." },
+  { level = 5, name = "Power Word (3rd)", summary = "Learn a third Power Word signature spell." },
+  { level = 6, name = "Potent Spell (+3)", summary = "Potent Spell bonus increases to +3." },
+  { level = 7, name = "Power Word (4th)", summary = "Learn a fourth Power Word signature spell." },
+  { level = 8, name = "Potent Spell (+4)", summary = "Potent Spell bonus increases to +4." },
+  { level = 9, name = "Power Word (5th)", summary = "Learn a fifth Power Word signature spell." },
+  { level = 10, name = "Potent Spell (+5)", summary = "Potent Spell bonus reaches +5." },
+]
+[classes.magic]
+entry_states = ["Ritually castrated male court arcanist"]
+
+[[classes]]
+id = "Henshin Mystic"
+name = "Henshin Mystic"
+zh_name = "变身秘僧"
+description = "10-level lawful riddle-monk stacking Monk unarmed/AC/speed progression while solving cosmic riddles to walk through mountains, walk on fire and clouds, and achieve Outsider Transcendence."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Escape Artist",
+  "Jump",
+  "Knowledge (Arcana)",
+  "Knowledge (Religion)",
+  "Listen",
+  "Perform (Oratory)",
+  "TYPE.Profession",
+  "Search",
+  "Sense Motive",
+  "Spot",
+  "Swim",
+  "Tumble",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", min_ranks = 4 }, { name = "Knowledge (Religion)", min_ranks = 9 }], min_count = 2 } },
+  { special_ability = { prefixes = ["Purity of Body"], min_count = 1 } },
+]
+page = 39
+features = [
+  { level = 1, name = "Monk Abilities & Riddle of Awareness", summary = "Stacks with Monk levels for unarmed strike damage, AC bonus, and unarmored speed; +4 insight Listen/Search/Spot and Scrying 1/day (Sp)." },
+  { level = 2, name = "Happo Zanshin & Blind-Fight", summary = "Ex: All-around awareness prevents being flanked; gains Blind-Fight as a bonus feat." },
+  { level = 3, name = "Walk Through the Mountains", summary = "Su: Become ethereal to pass through earth and stone for up to 2 rounds/level per day." },
+  { level = 4, name = "Riddle of Interaction & Diamond Body", summary = "Sp/Ex: Charm Monster 1/day + +4 insight Bluff/Diplomacy/Sense Motive; immunity to all poisons." },
+  { level = 5, name = "Hitting the Nerve", summary = "Su: Unarmed touch 1/day forces Fortitude DC (10 + class level + Wis mod) or target is dazed/paralyzed in agony for 1d4 rounds." },
+  { level = 6, name = "Walk on Fire", summary = "Su: Gain Immunity to Fire and conjure Wall of Fire 1/day (Sp, CL = character level)." },
+  { level = 7, name = "Riddle of Flame", summary = "Su: Fiery gaze or unarmed touch deals +2d6 fire damage (gaze 30 ft. 4d6 fire 3/day, Ref DC 10 + class level + Cha mod half)." },
+  { level = 8, name = "Timeless Body", summary = "Ex: No longer takes ability penalties from aging and cannot be magically aged." },
+  { level = 9, name = "Walk on the Clouds", summary = "Su: Continuous Air Walk at will." },
+  { level = 10, name = "Transcendence", summary = "Ex: Type becomes Outsider (Native) with Darkvision 60 ft. and DR 10/magic (Dragon #318 3.5e update)." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 2, feat = "Blind-Fight" },
+]
+
+[[classes]]
+id = "Iaijutsu Master"
+name = "Iaijutsu Master"
+zh_name = "居合大师"
+description = "10-level lawful katana quick-draw duelist adding Dex to katana attacks, Int to unarmored AC, Cha to initiative, Cha per Iaijutsu Focus damage die, two-cut standard strikes, and Strike With No Thought."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Climb",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Iaijutsu Focus",
+  "Intimidate",
+  "Jump",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Ride",
+  "Sense Motive",
+  "Swim",
+  "Tumble",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { total_bab = { min = 6 } },
+  { skill_ranks = { specs = [{ name = "Iaijutsu Focus", min_ranks = 9 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Initiative" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Quick Draw" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Katana)" }, { kind = "name", value = "Weapon Focus (Bastard Sword)" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+feat_pools = [
+  { id = "iaijutsu_master_bonus", name = "Iaijutsu Master Bonus Feat", levels = [4, 7], allowed_types = ["General", "Fighter"], allowed_feats = ["Combat Expertise", "Combat Reflexes", "Dodge", "Improved Disarm", "Improved Trip", "Iron Will", "Mobility", "Skill Focus", "Spring Attack", "Whirlwind Attack"] },
+]
+page = 41
+features = [
+  { level = 1, name = "Weapon Finesse (Katana) & Canny Defense", summary = "Ex: Apply Dexterity instead of Strength on katana attack rolls (one- or two-handed); while unarmored and wielding a katana, add Intelligence bonus (up to Iaijutsu Master level per Dragon #318) to AC." },
+  { level = 2, name = "Lightning Blade", summary = "Ex: Add Charisma modifier (in addition to Dexterity) as a bonus on initiative checks." },
+  { level = 4, anchor = "bonus_feat_4", name = "Bonus Feat", summary = "Select an Iaijutsu Master bonus feat." },
+  { level = 5, name = "Strike From the Void", summary = "Ex: Add Charisma modifier (if positive) to EACH extra d6 of damage rolled on an Iaijutsu Focus strike." },
+  { level = 7, anchor = "bonus_feat_7", name = "Bonus Feat", summary = "Second Iaijutsu Master bonus feat." },
+  { level = 8, name = "One Strike, Two Cuts", summary = "Ex: Make two melee attacks with a katana as a single standard action." },
+  { level = 10, name = "Strike With No Thought", summary = "Ex: When attacked in melee while katana is sheathed, immediately draw and resolve an iaijutsu strike against the flat-footed attacker as a free/immediate interrupt before their attack resolves." },
+]
+
+[[classes]]
+id = "Kishi Charger"
+name = "Kishi Charger"
+zh_name = "骑死突击兵"
+description = "10-level elite shock cavalryman riding armored steeds at full speed while executing Full Mounted Attacks after full movement and devastating Unstoppable Charges."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "TYPE.Craft",
+  "Handle Animal",
+  "Intimidate",
+  "Jump",
+  "Ride",
+  "Spot",
+  "Swim",
+]
+requirements = [
+  { total_bab = { min = 6 } },
+  { skill_ranks = { specs = [{ name = "Handle Animal", min_ranks = 4 }, { name = "Ride", min_ranks = 9 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ride-By Attack" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spirited Charge" }], excluded = [], min_count = 1 } },
+]
+page = 42
+features = [
+  { level = 1, name = "Burdenless Mount & Ride Bonus +1", summary = "Ex: Mount suffers no speed reduction from medium/heavy barding or rider's armor; +1 competence Ride bonus (+1 odd levels to +5 at 9th)." },
+  { level = 2, name = "Quick Mount", summary = "Ex: Mount or dismount as a free action without a Ride check." },
+  { level = 3, name = "Ride Bonus +2", summary = "Ride competence bonus rises to +2." },
+  { level = 4, name = "Burst of Speed", summary = "Ex: Mount moves up to 4x speed on a charge 1/day (+1/day at 8th)." },
+  { level = 5, name = "Ride Bonus +3", summary = "Ride competence bonus rises to +3." },
+  { level = 6, name = "Full Mounted Attack", summary = "Ex: Make a full melee attack even when your mount moves more than 5 ft. (up to its single move speed)." },
+  { level = 7, name = "Ride Bonus +4", summary = "Ride competence bonus rises to +4." },
+  { level = 8, name = "Unstoppable Charge", summary = "Ex: Charge through difficult terrain, undergrowth, and allied squares while mounted without penalty; 2nd daily Burst of Speed." },
+  { level = 9, name = "Ride Bonus +5", summary = "Ride competence bonus reaches +5." },
+  { level = 10, name = "Supreme Mounted Charge", summary = "Ex: Gain +4 attack bonus (instead of +2) and +1x extra damage multiplier on all mounted melee charges." },
+]
+
+[[classes]]
+id = "Mantis Mercenary"
+name = "Mantis Mercenary"
+zh_name = "螳螂佣兵"
+description = "10-level seafaring Mantis Clan dual-weapon fighter mastering peasant/exotic weapons, Riding the Waves deck balance, Two-Weapon Fighting, and Osano-Wo's Voice of the Storm Strength surge."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Climb",
+  "TYPE.Craft",
+  "Intimidate",
+  "Jump",
+  "Profession",
+  "Spot",
+  "Survival",
+  "Swim",
+  "Tumble",
+  "Use Rope",
+]
+requirements = [
+  { total_bab = { min = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+feat_pools = [
+  { id = "mantis_mercenary_bonus", name = "Mantis Mercenary Bonus Feat", levels = [2, 5, 8], allowed_types = ["General", "Fighter"] },
+]
+page = 225
+features = [
+  { level = 1, name = "Peasant Weapon Proficiency, Riding the Waves & Two-Weapon Fighting", summary = "Proficient with butterfly sword, jitte, kama, kusari-gama, lajatang, nekode, nunchaku, sai, sang kauw, three-section staff, and tonfa; +5 competence Balance on ships/unstable surfaces; gains Two-Weapon Fighting in light/no armor." },
+  { level = 2, anchor = "bonus_feat_2", name = "Bonus Feat", summary = "Select a Fighter/martial bonus feat." },
+  { level = 3, name = "Voice of the Storm 1/day", summary = "Su: Free action 1/day invokes Osano-Wo to gain an enhancement bonus to Strength equal to Mantis Mercenary level for 1 round/level (2/day at L6, 3/day at L9)." },
+  { level = 4, name = "Improved Two-Weapon Fighting", summary = "Ex: Treated as having Improved Two-Weapon Fighting in light or no armor." },
+  { level = 5, anchor = "bonus_feat_5", name = "Bonus Feat", summary = "Second Mantis Mercenary bonus feat." },
+  { level = 6, name = "Voice of the Storm 2/day", summary = "Second daily use of Voice of the Storm." },
+  { level = 7, name = "Eye of the Storm", summary = "Ex: Suffer no ranged attack penalties from high winds or pitching ship decks." },
+  { level = 8, anchor = "bonus_feat_8", name = "Bonus Feat", summary = "Third Mantis Mercenary bonus feat." },
+  { level = 9, name = "Voice of the Storm 3/day", summary = "Third daily use of Voice of the Storm." },
+  { level = 10, name = "Greater Two-Weapon Fighting & Fury of the Storm", summary = "Ex/Su: Treated as having Greater Two-Weapon Fighting in light/no armor; melee weapons deal +1d6 electricity damage during Voice of the Storm." },
+]
+
+[[classes]]
+id = "Mirumoto Niten Master"
+name = "Mirumoto Niten Master"
+zh_name = "水本二天剑圣"
+description = "10-level Dragon Clan katana-and-wakizashi swordmaster gaining +2 to +5 shield-equivalent Niten Technique AC without off-hand attack penalties, Aid Shugenja metamagic channeling, and Diamond Soul SR."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Iaijutsu Focus",
+  "Intimidate",
+  "Jump",
+  "Knowledge (History)",
+  "Ride",
+  "Sense Motive",
+  "Spellcraft",
+  "Swim",
+]
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Iaijutsu Focus", min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Quick Draw" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Katana)" }, { kind = "name", value = "Weapon Focus (Bastard Sword)" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+page = 218
+features = [
+  { level = 1, name = "Niten Technique (+2 AC)", summary = "Ex: While wielding katana in primary hand and wakizashi defensively in off-hand, suffer no dual-wielding attack penalties on katana and gain +2 armor/shield AC bonus (rises to +3 at L4, +4 at L7, +5 at L10)." },
+  { level = 3, name = "Aid Shugenja (Empower 1/day)", summary = "Su: 1/day channel personal ki so a friendly Shugenja's spell cast upon you gains Empower Spell without increasing slot level (2/day at L5, 3/day at L7, 4/day at L9)." },
+  { level = 4, name = "Niten Technique (+3 AC)", summary = "Niten Technique AC bonus increases to +3." },
+  { level = 5, name = "Aid Shugenja 2/day", summary = "Second daily use of Aid Shugenja." },
+  { level = 7, name = "Niten Technique (+4 AC) & Aid Shugenja 3/day", summary = "Niten Technique AC bonus increases to +4; third daily Aid Shugenja." },
+  { level = 8, name = "Diamond Soul", summary = "Ex: Gain Spell Resistance equal to 20 + Charisma modifier." },
+  { level = 9, name = "Aid Shugenja (Maximize or Empower, 4/day)", summary = "Su: Aid Shugenja usable 4/day and may apply Maximize Spell instead of Empower Spell." },
+  { level = 10, name = "Niten Technique (+5 AC)", summary = "Niten Technique AC bonus reaches +5." },
+]
+
+[[classes]]
+id = "Moto Avenger"
+name = "Moto Avenger"
+zh_name = "摩托复仇者"
+description = "10-level Unicorn Clan Shadowlands crusader combining d12 toughness, Smite Shadowlands, Favored Enemy (Shadowlands), Resist Taint, and righteous anti-Taint battle fury."
+kind = "prestige"
+hit_die = 12
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "TYPE.Craft",
+  "Handle Animal",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Religion)",
+  "Knowledge (Shadowlands)",
+  "Listen",
+  "Ride",
+  "Spot",
+  "Survival",
+  "Swim",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "NG"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Ride", min_ranks = 8 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spirited Charge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Trample" }], excluded = [], min_count = 1 } },
+]
+page = 227
+features = [
+  { level = 1, name = "Smite Shadowlands 1/day & Favored Enemy (Shadowlands +2)", summary = "Su/Ex: 1/day add Cha bonus to attack and +Moto Avenger level damage vs. Tainted/Shadowlands foes (+1/day at L4, L7, L10); +2 Bluff/Listen/Sense Motive/Spot/Survival and weapon damage vs. Shadowlands (+4 at L5, +6 at L9)." },
+  { level = 2, name = "Resist Taint", summary = "Gains Resist Taint (+4 Fortitude vs. Taint) as a bonus feat." },
+  { level = 3, name = "Vengeful Fury 1/day", summary = "Ex: Enter righteous fury (+4 Str, +4 Con, +2 morale Will, -2 AC; stacks uses with Barbarian Rage; +2 extra Str/Will vs. Shadowlands foes; 2/day at L6, 3/day at L9)." },
+  { level = 4, name = "Smite Shadowlands 2/day", summary = "Second daily use of Smite Shadowlands." },
+  { level = 5, name = "Favored Enemy (Shadowlands +4) & Fearless Charge", summary = "Shadowlands favored enemy bonus rises to +4; immune to fear while charging." },
+  { level = 6, name = "Vengeful Fury 2/day", summary = "Second daily use of Vengeful Fury." },
+  { level = 7, name = "Smite Shadowlands 3/day", summary = "Third daily use of Smite Shadowlands." },
+  { level = 8, name = "Jade Weapon", summary = "Su: Melee weapons wielded by the Moto Avenger overcome damage reduction as if made of sacred jade and good-aligned." },
+  { level = 9, name = "Favored Enemy (Shadowlands +6) & Vengeful Fury 3/day", summary = "Shadowlands favored enemy bonus rises to +6; third daily Vengeful Fury." },
+  { level = 10, name = "Smite Shadowlands 4/day & Pure Soul", summary = "Fourth daily Smite Shadowlands; complete immunity to acquiring Shadowlands Taint." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 2, feat = "Resist Taint" },
+]
+
+[[classes]]
+id = "Ninja Spy"
+name = "Ninja Spy"
+zh_name = "忍谍"
+description = "10-level covert shinobi operative combining Poison Use, Sneak Attack (+3d6), Evasion/Improved Evasion, Leap of the Clouds, Water Walk, Thousand Faces, Slippery Mind, and Hide in Plain Sight."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 8
+class_skills = [
+  "Balance",
+  "Bluff",
+  "Climb",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Diplomacy",
+  "Disable Device",
+  "Disguise",
+  "Escape Artist",
+  "Forgery",
+  "Gather Information",
+  "Hide",
+  "Innuendo",
+  "Jump",
+  "Listen",
+  "Move Silently",
+  "Open Lock",
+  "TYPE.Perform",
+  "Search",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Speak Language",
+  "Spot",
+  "Swim",
+  "Tumble",
+  "Use Rope",
+]
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "LE", "NE"] } },
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Bluff", min_ranks = 8 }, { name = "Disguise", min_ranks = 8 }, { name = "Hide", min_ranks = 8 }, { name = "Move Silently", min_ranks = 8 }], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+  { special_ability = { prefixes = ["Evasion"], min_count = 1 } },
+]
+page = 46
+features = [
+  { level = 1, name = "Exotic Weapon Proficiency & Poison Use", summary = "Proficient with fukimi-bari, kama, kawanaga, kusari-gama, kyoketsu-shoge, nekode, ninja-to, nunchaku, sai, shikomi-zue, shuriken, and tube arrow shooter; never risks accidental self-poisoning." },
+  { level = 2, name = "Slow Fall (20 ft.) & Improved Evasion", summary = "Ex: Slow Fall 20 ft. near a wall (40 ft. at L5, 60 ft. at L9; stacks with Monk); Improved Evasion (half damage even on failed Reflex save)." },
+  { level = 3, name = "Sneak Attack +1d6 & Acrobatics (+5)", summary = "Ex: +1d6 Sneak Attack (stacks; +2d6 at L6, +3d6 at L9) and +5 competence on Balance, Climb, Jump, and Tumble (+10 at L5, +15 at L8)." },
+  { level = 4, name = "Leap of the Clouds", summary = "Ex: Jump distance is not limited by character height or running start." },
+  { level = 5, name = "Acrobatics (+10), Slow Fall (40 ft.) & Water Walk", summary = "Ex/Su: Acrobatics rises to +10; Slow Fall 40 ft.; move across water/snow/ice as Water Walk for class level rounds/day." },
+  { level = 6, name = "Sneak Attack +2d6 & Ki Breath", summary = "Ex: Sneak Attack +2d6; hold breath 6 rounds per Con point and feign death (Heal DC 30)." },
+  { level = 7, name = "Thousand Faces", summary = "Su: Change facial/bodily appearance at will as Alter Self." },
+  { level = 8, name = "Acrobatics (+15) & Hide in Plain Sight", summary = "Ex/Su: Acrobatics rises to +15; use Hide even while observed within 10 ft. of any shadow." },
+  { level = 9, name = "Sneak Attack +3d6 & Slow Fall (60 ft.)", summary = "Sneak Attack rises to +3d6; Slow Fall increases to 60 ft." },
+  { level = 10, name = "Slippery Mind & Abundant Step", summary = "Ex/Sp: Reroll failed Enchantment Will save 1 round later; slip through shadows as Dimension Door 1/day." },
+]
+
+[[classes]]
+id = "Shadow Scout"
+name = "Shadow Scout"
+zh_name = "暗影斥候"
+description = "10-level full-BAB Shadowlands reconnaissance ranger mastering Favored Enemy (Shadowlands), Smite Shadowlands, Resist Taint, Evasion, Trackless Step, Camouflage, and Hide in Plain Sight."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Climb",
+  "TYPE.Craft",
+  "Heal",
+  "Hide",
+  "Jump",
+  "Knowledge (Nature)",
+  "Knowledge (Shadowlands)",
+  "Listen",
+  "Move Silently",
+  "Search",
+  "Spot",
+  "Survival",
+  "Swim",
+  "Use Rope",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG", "LN", "TN", "CN"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Hide", min_ranks = 8 }, { name = "Knowledge (Shadowlands)", min_ranks = 4 }, { name = "Move Silently", min_ranks = 8 }, { name = "Survival", min_ranks = 8 }], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Track" }], excluded = [], min_count = 1 } },
+]
+page = 48
+features = [
+  { level = 1, name = "Detect Taint & Favored Enemy (Shadowlands +2)", summary = "Sp/Ex: Detect Taint at will; +2 bonus on Bluff, Listen, Sense Motive, Spot, Survival, and weapon damage vs. Shadowlands creatures (+4 at L5, +6 at L9; stacks with Ranger)." },
+  { level = 2, name = "Resist Taint & Trackless Step", summary = "Gains Resist Taint as a bonus feat and leaves no trail in natural or blighted terrain." },
+  { level = 3, name = "Smite Shadowlands 1/day", summary = "Su: 1/day add Wis or Cha bonus to attack and +Shadow Scout level to damage against a Tainted/Shadowlands foe (2/day at L6, 3/day at L9)." },
+  { level = 4, name = "Evasion", summary = "Ex: Take no damage on a successful Reflex save against half-damage effects in light/no armor." },
+  { level = 5, name = "Favored Enemy (Shadowlands +4) & Blind-Fight", summary = "Shadowlands favored enemy bonus rises to +4; gains Blind-Fight as a bonus feat." },
+  { level = 6, name = "Smite Shadowlands 2/day", summary = "Second daily use of Smite Shadowlands." },
+  { level = 7, name = "Uncanny Dodge", summary = "Ex: Retain Dexterity bonus to AC when flat-footed (upgrades to Improved Uncanny Dodge if already possessed)." },
+  { level = 8, name = "Camouflage", summary = "Ex: Use Hide in any natural or blighted outdoor terrain even without cover or concealment." },
+  { level = 9, name = "Favored Enemy (Shadowlands +6) & Smite Shadowlands 3/day", summary = "Shadowlands favored enemy bonus rises to +6; third daily Smite Shadowlands." },
+  { level = 10, name = "Hide in Plain Sight", summary = "Ex: Use Hide in natural or Shadowlands terrain even while directly observed." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 2, feat = "Resist Taint" },
+  { level = 5, feat = "Blind-Fight" },
+]
+
+[[classes]]
+id = "Shapeshifter"
+name = "Shapeshifter"
+zh_name = "化形师"
+description = "10-level primal shapechanger (ideal for Hengeyokai and Shamans) advancing 5/10 existing spellcasting while expanding Wild Shape through Tiny–Huge Animals, Magical Beasts, Dire Beasts, Plants, Elementals, and at-will Evershifting Form."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Disguise",
+  "Escape Artist",
+  "Hide",
+  "Jump",
+  "Knowledge (Nature)",
+  "Listen",
+  "Spot",
+  "Survival",
+  "Swim",
+]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", min_ranks = 4 }, { name = "Disguise", min_ranks = 4 }, { name = "Knowledge (Nature)", min_ranks = 8 }], min_count = 3 } },
+  { any = [
+    { race_matches = { specs = [{ kind = "subtype", value = "Shapechanger" }], min_count = 1 } },
+    { special_ability = { prefixes = ["Wild Shape", "Alternate Form"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "spellcaster", value = { kind = "Any", min_level = 5 } }], min_count = 1 } },
+  ] },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 10, scope = "any" },
+]
+page = 49
+features = [
+  { level = 1, name = "Wild Shape (1/day, Small/Medium Animal) & Natural Spell Synergy", summary = "Su: Assume Small or Medium Animal form up to character HD (stacks with Druid Wild Shape and Hengeyokai Alternate Form; Dragon #318 3.5e Wild Shape rules)." },
+  { level = 2, name = "Wild Shape (2/day)", summary = "Two daily uses of Wild Shape; +1 level of existing spellcasting class." },
+  { level = 3, name = "Wild Shape (Large, Tiny, Dire)", summary = "Su: May assume Large, Tiny, and Dire Animal forms with Wild Shape." },
+  { level = 4, name = "Wild Shape (3/day)", summary = "Three daily uses of Wild Shape; +1 level of existing spellcasting class." },
+  { level = 5, name = "Wild Shape (Magical Beast) & Thousand Faces", summary = "Su: May assume Magical Beast forms (gaining Ex attacks per 3.5e update) and Alter Self appearance at will." },
+  { level = 6, name = "Wild Shape (4/day, Huge)", summary = "Four daily Wild Shapes and Huge forms; +1 level of existing spellcasting class." },
+  { level = 7, name = "Wild Shape (Plant & Giant)", summary = "Su: May assume Plant and Giant forms with Wild Shape." },
+  { level = 8, name = "Wild Shape (5/day)", summary = "Five daily uses of Wild Shape; +1 level of existing spellcasting class." },
+  { level = 9, name = "Wild Shape (Elemental)", summary = "Su: May assume Small to Huge Air, Earth, Fire, or Water Elemental forms." },
+  { level = 10, name = "Evershifting Form", summary = "Su: Type gains Shapechanger subtype if not already possessed, ceases aging penalties, and uses Wild Shape at will as a move action; +1 level of existing spellcasting class." },
+]
+
+[[classes]]
+id = "Shintao Monk"
+name = "Shintao Monk"
+zh_name = "神道武僧"
+description = "10-level Lawful Good Shinsei ascetic stacking Monk abilities and gaining five bonus martial arts feats plus koan powers: Touch the Void Dragon, Speak to the Soul, Grasp the Earth Dragon, Great Silence, Steal the Fire, and Kobo-Ichi-Kai."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Escape Artist",
+  "Hide",
+  "Jump",
+  "Knowledge (Arcana)",
+  "Knowledge (Religion)",
+  "Knowledge (Shadowlands)",
+  "Listen",
+  "Move Silently",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Swim",
+  "Tumble",
+]
+requirements = [
+  { alignment = { allowed = ["LG"] } },
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Concentration", min_ranks = 8 }, { name = "Knowledge (Religion)", min_ranks = 8 }], min_count = 2 } },
+  { special_ability = { prefixes = ["Still Mind"], min_count = 1 } },
+]
+feat_pools = [
+  { id = "shintao_martial_arts", name = "Shintao Monk Martial Arts Bonus Feat", levels = [2, 4, 6, 8, 10], allowed_types = ["General", "Fighter"], allowed_feats = ["Blind-Fight", "Choke Hold", "Combat Expertise", "Combat Reflexes", "Defensive Strike", "Defensive Throw", "Deflect Arrows", "Dodge", "Eagle Claw Attack", "Earth's Embrace", "Falling Star Strike", "Fists of Iron", "Flying Kick", "Freezing the Lifeblood", "Grappling Block", "Great Ki Shout", "Great Throw", "Improved Disarm", "Improved Grapple", "Improved Trip", "Iron Will", "Karmic Strike", "Ki Shout", "Meditation of War Mastery", "Pain Touch", "Prone Attack", "Roundabout Kick", "Stunning Fist", "Superior Expertise", "The Gentle Way Mastery", "Unbalancing Strike"] },
+]
+page = 50
+features = [
+  { level = 1, name = "Monk Abilities, Detect Taint & Touch the Void Dragon", summary = "Stacks with Monk levels for unarmed damage, AC bonus, and unarmored speed; Detect Taint at will (Sp); Touch the Void Dragon 1/day (Su: grant touched creature +1d4+1 enhancement bonus to one ability score for 1 hr/level)." },
+  { level = 2, anchor = "bonus_feat_2", name = "Bonus Martial Arts Feat & Speak to the Soul", summary = "Select a martial arts bonus feat; Smite Tainted/Evil 1/day (+Cha attack, +character level damage) and Detect Magic at will." },
+  { level = 3, name = "Grasp the Earth Dragon", summary = "Ex: Immunity to stunning, sleep, and slow spells/effects; unarmed strikes count as sacred jade and good-aligned against Shadowlands DR." },
+  { level = 4, anchor = "bonus_feat_4", name = "Bonus Martial Arts Feat", summary = "Second Shintao Monk martial arts bonus feat." },
+  { level = 5, name = "Purity of Shinsei", summary = "Ex: Complete immunity to acquiring Shadowlands Taint and +2 sacred AC/saves vs. Tainted creatures." },
+  { level = 6, anchor = "bonus_feat_6", name = "Bonus Martial Arts Feat & Great Silence", summary = "Third martial arts bonus feat; Great Silence gaze 1/day (Su, 30 ft., Will DC 10 + class level + Wis mod silences target for 2d6 rounds)." },
+  { level = 7, name = "Steal the Fire", summary = "Su: Spell Resistance equal to 15 + character level (supersedes Monk Diamond Soul if higher)." },
+  { level = 8, anchor = "bonus_feat_8", name = "Bonus Martial Arts Feat", summary = "Fourth Shintao Monk martial arts bonus feat." },
+  { level = 9, name = "Kobo-Ichi-Kai", summary = "Su: Free action 1/round take a 5-ft. step immediately after hitting an opponent with an unarmed strike." },
+  { level = 10, anchor = "bonus_feat_10", name = "Bonus Martial Arts Feat & Ancestral Guidance", summary = "Fifth martial arts bonus feat; Commune 1/week with Shinsei's enlightened spirits (no XP cost)." },
+]
+
+[[classes]]
+id = "Singh Rager"
+name = "Singh Rager"
+zh_name = "狮吼狂武者"
+description = "10-level Lawful lion-totem warrior channeling disciplined Rage alongside Lion's Roar panic shouts, Lion's Pounce full-attack charges, Damage Reduction 4/—, and self-Haste."
+kind = "prestige"
+hit_die = 12
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "TYPE.Craft",
+  "Intimidate",
+  "Jump",
+  "Listen",
+  "Ride",
+  "Sense Motive",
+  "Spot",
+  "Swim",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { total_bab = { min = 7 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ki Shout" }], excluded = [], min_count = 1 } },
+]
+page = 51
+features = [
+  { level = 1, name = "Lion's Courage, Lion's Roar & Disciplined Rage 1/day", summary = "Ex: Immune to fear (+4 morale fear save to allies within 10 ft.); Rage 1/day (+4 Str, +4 Con, +2 morale Will, -2 AC; usable while Lawful; 2/day at L4, 3/day at L8) and Ki Shout shaken effect applies to all enemies within 30 ft." },
+  { level = 2, name = "Great Ki Shout", summary = "Gains Great Ki Shout as a bonus feat without needing prerequisites." },
+  { level = 3, name = "Damage Reduction 1/—", summary = "Ex: Subtract 1 from weapon/natural attack damage (rises to 2/— at L5, 3/— at L7, 4/— at L9)." },
+  { level = 4, name = "Disciplined Rage 2/day & Lion's Pounce", summary = "Ex: Second daily Rage; make a full melee attack at the end of a charge." },
+  { level = 5, name = "Damage Reduction 2/—", summary = "Damage reduction increases to 2/—." },
+  { level = 6, name = "Fury of the Lion (Haste)", summary = "Su: 1/day while raging gain Haste (+1 extra attack, +1 attack/dodge AC/Reflex, +30 ft. speed) for the duration of the rage." },
+  { level = 7, name = "Damage Reduction 3/—", summary = "Damage reduction increases to 3/—." },
+  { level = 8, name = "Disciplined Rage 3/day", summary = "Third daily use of Disciplined Rage." },
+  { level = 9, name = "Damage Reduction 4/—", summary = "Damage reduction increases to 4/—." },
+  { level = 10, name = "Greater Rage", summary = "Ex: Rage bonuses increase to +6 Str, +6 Con, and +3 morale bonus on Will saves." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 2, feat = "Great Ki Shout" },
+]
+
+[[classes]]
+id = "Weapon Master (Kensei)"
+name = "Weapon Master (Kensei)"
+zh_name = "剑圣"
+description = "10-level devoted master of a single melee Weapon of Choice wielding maximized Ki Damage, Increased Critical Multiplier, Superior Weapon Focus, Superior Combat Reflexes, +2 threat-range Ki Critical, and Ki Whirlwind Attack."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Balance",
+  "Climb",
+  "TYPE.Craft",
+  "Intimidate",
+  "Jump",
+  "Listen",
+  "Sense Motive",
+  "Spot",
+  "Swim",
+  "Tumble",
+]
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Intimidate", min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Reflexes" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mobility" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spring Attack" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Whirlwind Attack" }], excluded = [], min_count = 1 } },
+]
+page = 55
+features = [
+  { level = 1, name = "Weapon of Choice & Ki Damage 1/day", summary = "Su: Select one melee Weapon Focus weapon; after hitting with it, spend 1 use (1/day per class level up to Wis mod, or 1/day at L1, 2/day L3, 4/day L6, 5/day L9) to deal automatic maximum base weapon damage instead of rolling." },
+  { level = 2, name = "Increased Multiplier 1/day", summary = "Ex: Declare before confirming a critical threat with Weapon of Choice to increase its critical multiplier by +1 (e.g., x2 to x3; 2/day at L4, 3/day at L6, 4/day at L8, 5/day at L10)." },
+  { level = 3, name = "Superior Weapon Focus (+1)", summary = "Ex: Gain an additional +1 bonus on attack rolls with your Weapon of Choice (stacks with Weapon Focus and Greater Weapon Focus)." },
+  { level = 5, name = "Superior Combat Reflexes", summary = "Ex: Make an additional number of attacks of opportunity per round equal to your Wisdom bonus (stacks with Combat Reflexes Dexterity bonus)." },
+  { level = 7, name = "Ki Critical", summary = "Ex: Gains Improved Critical with Weapon of Choice (if not already possessed) AND expands its threat range by an additional +2 (applied after Improved Critical/Keen, per Dragon #318)." },
+  { level = 10, name = "Ki Whirlwind Attack", summary = "Ex: Execute a Whirlwind Attack with your Weapon of Choice as a standard action instead of a full-round action." },
+]
+
+[[classes]]
+id = "Witch Hunter"
+name = "Witch Hunter"
+zh_name = "猎巫审判官"
+description = "10-level full-BAB inquisitor of maho-tsukai, oni, and evil spirits advancing 5/10 existing spellcasting while gaining Kami's Grace (Cha to saves), Smite Tainted, Slippery Mind, Mettle, and Dispel Taint."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Gather Information",
+  "Heal",
+  "Hide",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (Religion)",
+  "Knowledge (Shadowlands)",
+  "Listen",
+  "Move Silently",
+  "Search",
+  "Sense Motive",
+  "Spellcraft",
+  "Spot",
+  "Survival",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG", "LN", "TN", "CN"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", min_ranks = 4 }, { name = "Knowledge (Shadowlands)", min_ranks = 4 }, { name = "Sense Motive", min_ranks = 4 }, { name = "Survival", min_ranks = 4 }], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Track" }], excluded = [], min_count = 1 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { kind = "Any", min_level = 1 } }], min_count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+page = 56
+features = [
+  { level = 1, name = "Detect Taint & Kami's Grace", summary = "Sp/Su: Detect Taint at will; add positive Charisma modifier to all saving throws (does not stack with Divine Grace or Spirits' Favor)." },
+  { level = 2, name = "Slippery Mind", summary = "Ex: Reroll a failed Enchantment Will save 1 round later; +1 level of existing spellcasting class." },
+  { level = 3, name = "Smite Tainted 1/day", summary = "Su: 1/day add Cha bonus to attack and +Witch Hunter level damage against any creature with a Taint score or Evil Outsider/Undead (2/day at L6, 3/day at L9)." },
+  { level = 4, name = "Aura of Courage & Blind-Fight", summary = "Su: Immune to fear (+4 morale fear save to allies within 10 ft.); gains Blind-Fight as a bonus feat." },
+  { level = 5, name = "Resist Taint", summary = "Gains Resist Taint as a bonus feat; +1 level of existing spellcasting class." },
+  { level = 6, name = "Smite Tainted 2/day & Trackless Step", summary = "Second daily Smite Tainted; leaves no trail in natural surroundings." },
+  { level = 7, name = "Mettle", summary = "Ex: Suffer no effect on a successful Fortitude or Will save against partial/half effects; +1 level of existing spellcasting class." },
+  { level = 8, name = "Dispel Taint 1/day", summary = "Sp: Cast Dispel Taint 1/day at caster level equal to character level." },
+  { level = 9, name = "Smite Tainted 3/day", summary = "Third daily Smite Tainted; +1 level of existing spellcasting class." },
+  { level = 10, name = "Pure Body & True Sight of Corruption", summary = "Su: Complete immunity to Taint and see invisible/shapechanged Tainted foes within 30 ft.; +1 level of existing spellcasting class." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 4, feat = "Blind-Fight" },
+  { level = 5, feat = "Resist Taint" },
+]
+
+[[classes]]
+id = "Yakuza"
+name = "Yakuza"
+zh_name = "极道侠客"
+description = "10-level nonchaotic urban syndicate enforcer combining Uncanny Dodge, Inspire Fear staredowns, stunning Ki Block counter-strikes, and underworld Contacts."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 6
+class_skills = [
+  "Appraise",
+  "Bluff",
+  "Climb",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Disable Device",
+  "Disguise",
+  "Escape Artist",
+  "Forgery",
+  "Gather Information",
+  "Hide",
+  "Iaijutsu Focus",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Local)",
+  "Listen",
+  "Move Silently",
+  "Open Lock",
+  "Profession",
+  "Search",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Spot",
+  "Swim",
+  "Tumble",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE", "NG", "TN", "NE"] } },
+  { skill_ranks = { specs = [{ name = "Bluff", min_ranks = 10 }, { name = "Gather Information", min_ranks = 10 }, { name = "Hide", min_ranks = 7 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+]
+page = 57
+features = [
+  { level = 1, name = "Uncanny Dodge & Improved Unarmed Strike", summary = "Ex: Retain Dexterity bonus to AC when flat-footed (stacks with Rogue/Barbarian); gains Improved Unarmed Strike." },
+  { level = 2, name = "Inspire Fear 1/day & Ki Block 1/day", summary = "Ex/Su: 1/day gaze within 30 ft. shakes foes with fewer HD (Will DC 10 + class level + Cha mod; 2/day L5, 3/day L8); Ki Block 1/day forces attacking foe to pass Will DC (10 + class level + Wis mod) or fail to strike you for 1 round." },
+  { level = 3, name = "Contacts (1st)", summary = "Ex: Establish a loyal underworld network in a city (+4 Gather Information/Diplomacy, fencing, safe houses; expands at L6 and L9)." },
+  { level = 4, name = "Improved Uncanny Dodge", summary = "Ex: Cannot be flanked except by a Rogue at least 4 levels higher." },
+  { level = 5, name = "Inspire Fear 2/day & Ki Block 2/day", summary = "Second daily uses of Inspire Fear and Ki Block." },
+  { level = 6, name = "Contacts (2nd)", summary = "Expand underworld syndicate network to a second city/province." },
+  { level = 7, name = "Trap Sense +1", summary = "Ex: +1 Reflex save and dodge AC against traps." },
+  { level = 8, name = "Inspire Fear 3/day & Ki Block 3/day", summary = "Third daily uses of Inspire Fear and Ki Block." },
+  { level = 9, name = "Contacts (3rd)", summary = "Expand underworld syndicate network to a third city/province." },
+  { level = 10, name = "Oyabun's Authority", summary = "Ex: +2 bonus to Leadership score and +4 competence bonus on Intimidate and Sense Motive checks." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 1, feat = "Improved Unarmed Strike" },
+]
+
+[[classes]]
+id = "Akodo Champion"
+name = "Akodo Champion"
+zh_name = "赤堂冠军武士"
+description = "10-level Lion Clan battlefield commander wielding Detect Evil, Ancestral Favor (Cha to saves), bonus Leadership, Smite Evil 1–4/day, Aura of Courage, and Inspire Greatness."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Iaijutsu Focus",
+  "Intimidate",
+  "Jump",
+  "Knowledge (History)",
+  "Knowledge (Nobility and Royalty)",
+  "Knowledge (War)",
+  "Ride",
+  "Sense Motive",
+  "Swim",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "LN"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Diplomacy", min_ranks = 4 }, { name = "Knowledge (War)", min_ranks = 4 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+page = 217
+features = [
+  { level = 1, name = "Detect Evil", summary = "Sp: Use Detect Evil at will." },
+  { level = 2, name = "Ancestral Favor, Leadership & Smite Evil 1/day", summary = "Su/Ex: Add positive Charisma modifier to all saves; gain Leadership as a bonus feat; Smite Evil 1/day (+Cha attack, +class level damage; 2/day L6, 3/day L8, 4/day L10)." },
+  { level = 3, name = "Aura of Courage", summary = "Su: Immune to fear; allies within 10 ft. gain +4 morale bonus on saves against fear." },
+  { level = 4, name = "Great Leader (+1)", summary = "Ex: +1 bonus to Leadership score (+2 at L7, +3 at L10)." },
+  { level = 5, name = "Inspire Greatness (1 Ally)", summary = "Su: Standard action battle roar grants 1 ally within 30 ft. +2 bonus d10 HD, +2 competence attack, and +1 Fortitude for 5 rounds (2 allies at L7, 3 allies at L9)." },
+  { level = 6, name = "Smite Evil 2/day", summary = "Second daily use of Smite Evil." },
+  { level = 7, name = "Great Leader (+2) & Inspire Greatness (2 Allies)", summary = "Leadership bonus rises to +2; Inspire Greatness affects 2 allies." },
+  { level = 8, name = "Smite Evil 3/day", summary = "Third daily use of Smite Evil." },
+  { level = 9, name = "Inspire Greatness (3 Allies)", summary = "Inspire Greatness affects 3 allies." },
+  { level = 10, name = "Great Leader (+3) & Smite Evil 4/day", summary = "Leadership bonus rises to +3; fourth daily Smite Evil." },
+]
+
+[[classes]]
+id = "Bayushi Deceiver"
+name = "Bayushi Deceiver"
+zh_name = "场牛氏欺诈者"
+description = "10-level Scorpion Clan courtly infiltrator and duelist combining +5d6 Sneak Attack, swift feints, illusion piercing, and lethal social manipulation."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 6
+class_skills = [
+  "Appraise",
+  "Bluff",
+  "Diplomacy",
+  "Disguise",
+  "Forgery",
+  "Gather Information",
+  "Hide",
+  "Iaijutsu Focus",
+  "Intimidate",
+  "Knowledge (Local)",
+  "Knowledge (Nobility and Royalty)",
+  "Listen",
+  "Move Silently",
+  "Perform",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Spot",
+  "Tumble",
+]
+requirements = [
+  { total_bab = { min = 3 } },
+  { skill_ranks = { specs = [{ name = "Bluff", min_ranks = 8 }, { name = "Diplomacy", min_ranks = 4 }, { name = "Sense Motive", min_ranks = 4 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Initiative" }], excluded = [], min_count = 1 } },
+]
+page = 219
+features = [
+  { level = 1, name = "Sneak Attack +1d6", summary = "Ex: +1d6 precision Sneak Attack damage (+1d6 every odd level to +5d6 at 9th; stacks with Rogue)." },
+  { level = 2, name = "Pierce Deception (+2)", summary = "Ex: +2 insight bonus on Sense Motive checks and Will saves to disbelieve illusions (+4 at L6, +6 at L10)." },
+  { level = 3, name = "Sneak Attack +2d6", summary = "Sneak Attack increases to +2d6." },
+  { level = 4, name = "Swift Feint", summary = "Ex: Feint in combat with Bluff as a move action (as Improved Feint; swift action 1/encounter at L8)." },
+  { level = 5, name = "Sneak Attack +3d6", summary = "Sneak Attack increases to +3d6." },
+  { level = 6, name = "Pierce Deception (+4)", summary = "Pierce Deception insight bonus increases to +4." },
+  { level = 7, name = "Sneak Attack +4d6", summary = "Sneak Attack increases to +4d6." },
+  { level = 8, name = "Striking Viper", summary = "Ex: Feint in combat as a swift action 1/round against a target within melee reach." },
+  { level = 9, name = "Sneak Attack +5d6", summary = "Sneak Attack increases to +5d6." },
+  { level = 10, name = "Pierce Deception (+6) & Mask of Lies", summary = "Su: Continuous Undetectable Alignment and Glibness 1/day." },
+]
+
+[[classes]]
+id = "Daidoji Bodyguard"
+name = "Daidoji Bodyguard"
+zh_name = "大道寺护卫"
+description = "10-level Crane Clan Iron Warrior bodyguard shielding sworn charges via Harm's Way interception, Uncanny Dodge, Evasion, and Defensive Refocus."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Iaijutsu Focus",
+  "Intimidate",
+  "Jump",
+  "Listen",
+  "Ride",
+  "Sense Motive",
+  "Spot",
+  "Swim",
+]
+requirements = [
+  { total_bab = { min = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Reflexes" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+]
+page = 221
+features = [
+  { level = 1, name = "Harm's Way & Defensive Refocus", summary = "Ex: Swap places or intercept attacks targeting an adjacent sworn charge; taking Total Defense sets next round's initiative count to 20 + initiative modifier." },
+  { level = 2, name = "Uncanny Dodge", summary = "Ex: Retain Dexterity bonus to AC when flat-footed." },
+  { level = 3, name = "Evasion", summary = "Ex: Take no damage on a successful Reflex save against half-damage area effects (works in light/medium armor)." },
+  { level = 4, name = "Shield Charge (+2 AC)", summary = "Ex: Grant adjacent guarded ally +2 cover bonus to AC and Reflex saves (+4 at L8)." },
+  { level = 5, name = "Improved Uncanny Dodge", summary = "Ex: Cannot be flanked except by a Rogue at least 4 levels higher." },
+  { level = 6, name = "Defensive Strike", summary = "Gains Defensive Strike as a bonus feat." },
+  { level = 8, name = "Shield Charge (+4 AC)", summary = "Guarded ally's cover bonus to AC and Reflex saves increases to +4." },
+  { level = 10, name = "Iron Wall of the Crane", summary = "Ex: Gain DR 3/— while adjacent to a sworn charge and counterattack immediately when intercepting a blow." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 6, feat = "Defensive Strike" },
+]
+
+[[classes]]
+id = "Hida Defender"
+name = "Hida Defender"
+zh_name = "日田防卫者"
+description = "10-level Crab Clan heavy-armored Kaiu Wall juggernaut wielding +1 Critical Focus weapon multipliers, Smite Shadowlands, 1–5/day Rage in heavy armor, and unyielding Damage Reduction."
+kind = "prestige"
+hit_die = 12
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "TYPE.Craft",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Shadowlands)",
+  "Listen",
+  "Spot",
+  "Swim",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG", "LN", "TN", "CN"] } },
+  { total_bab = { min = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Armor Proficiency (Heavy)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+page = 223
+features = [
+  { level = 1, name = "Critical Focus (+1 Multiplier) & Smite 1/day", summary = "Ex/Su: Chosen heavy bludgeoning/axe Weapon Focus weapon (tetsubo, greatclub, warhammer, battleaxe, or ono) increases its critical multiplier by +1; Smite 1/day (+4 attack, +class level damage)." },
+  { level = 2, name = "Crab Rage 1/day", summary = "Ex: Rage 1/day (+4 Str, +4 Con, +2 morale Will, -2 AC; usable regardless of Lawful alignment; 2/day L4, 3/day L6, 4/day L8, 5/day L10; stacks with Barbarian)." },
+  { level = 3, name = "Heavy Armor Mastery", summary = "Ex: Move at full base land speed while wearing heavy armor (including Great Armor)." },
+  { level = 4, name = "Crab Rage 2/day", summary = "Second daily use of Crab Rage." },
+  { level = 5, name = "Damage Reduction 2/—", summary = "Ex: Gain Damage Reduction 2/— (increases to 4/— at 9th level; stacks with Barbarian DR)." },
+  { level = 6, name = "Crab Rage 3/day", summary = "Third daily use of Crab Rage." },
+  { level = 7, name = "Smite 2/day & Resist Taint", summary = "Second daily Smite; gains Resist Taint as a bonus feat." },
+  { level = 8, name = "Crab Rage 4/day", summary = "Fourth daily use of Crab Rage." },
+  { level = 9, name = "Damage Reduction 4/—", summary = "Damage reduction increases to 4/—." },
+  { level = 10, name = "Crab Rage 5/day & Mountain Does Not Fall", summary = "Fifth daily Crab Rage; remain conscious and fighting without penalty down to -10 HP while raging." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 7, feat = "Resist Taint" },
+]
+
+[[classes]]
+id = "Shiba Protector"
+name = "Shiba Protector"
+zh_name = "芝氏守护者"
+description = "10-level Phoenix Clan mystic yojimbo adding Wisdom to melee attack and damage (No Thought), empowering/maximizing allied Shugenja spells, gaining +6 spell saves, and achieving Diamond Soul SR."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Heal",
+  "Iaijutsu Focus",
+  "Jump",
+  "Knowledge (Arcana)",
+  "Knowledge (Religion)",
+  "Listen",
+  "Ride",
+  "Sense Motive",
+  "Spellcraft",
+  "Spot",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "LN", "TN"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Alertness" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+]
+page = 228
+features = [
+  { level = 1, name = "No Thought", summary = "Ex: Add positive Wisdom modifier as an insight bonus on all melee attack rolls AND melee weapon damage rolls." },
+  { level = 2, name = "Aid Shugenja (Empower 1/day)", summary = "Su: DC 10 Spellcraft check empowers a friendly Shugenja's spell targeting you without raising slot level (2/day L4, 3/day L6, 4/day + Maximize [DC 15] at L8)." },
+  { level = 3, name = "Dancing with the Elements (+2)", summary = "Su: +2 sacred/insight bonus on all saving throws against spells and spell-like effects (+4 at L5, +6 at L7)." },
+  { level = 4, name = "Aid Shugenja 2/day", summary = "Second daily use of Aid Shugenja." },
+  { level = 5, name = "Dancing with the Elements (+4)", summary = "Save bonus vs. spells and SLAs increases to +4." },
+  { level = 6, name = "Aid Shugenja 3/day & One with Nothing 3/day", summary = "Su: 3/day gain Haste for 1 round as a free action." },
+  { level = 7, name = "Dancing with the Elements (+6)", summary = "Save bonus vs. spells and SLAs increases to +6." },
+  { level = 8, name = "Aid Shugenja (Maximize or Empower, 4/day)", summary = "Fourth daily Aid Shugenja; may apply Maximize Spell (Spellcraft DC 15)." },
+  { level = 9, name = "Diamond Soul", summary = "Ex: Gain Spell Resistance equal to 20 + Wisdom modifier." },
+  { level = 10, name = "One with All and Nothing", summary = "Su: Add Wisdom modifier to AC (when unarmored or in light armor) and to all saving throws 3/day for 1 minute." },
+]
+
+[[classes]]
+id = "Maho-Bujin"
+name = "Maho-Bujin"
+zh_name = "魔法武人"
+description = "10-level Tainted Shadowlands blood-warrior suppressing Constitution Taint penalties while unleashing -3 iterative Crimson Road flurries, Death Knell siphons, +1/2 Taint to attack, and DR 10/jade."
+kind = "prestige"
+hit_die = 12
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "Concentration",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Shadowlands)",
+  "Listen",
+  "Spot",
+  "Survival",
+  "Swim",
+]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Intimidate", min_ranks = 4 }, { name = "Knowledge (Shadowlands)", min_ranks = 2 }], min_count = 2 } },
+]
+page = 230
+features = [
+  { level = 1, name = "Shadowlands Subtype & Taint Suppression", summary = "Ex: Gains Shadowlands subtype (vulnerable to jade/crystal); ignores Taint penalties to Constitution and halves Taint penalties to Wisdom." },
+  { level = 2, name = "Crimson Road", summary = "Ex: Iterative full-attack penalties decrease from -5 steps to -3 steps (e.g., +15/+12/+9/+6/+3)." },
+  { level = 4, name = "Death Knell", summary = "Su: Slaying a living foe in melee grants +1d8 temporary HP and +2 profane Strength for 10 minutes." },
+  { level = 6, name = "Blood Armor (+4 Natural Armor)", summary = "Ex: Corrupted hide grants +4 natural armor bonus to AC." },
+  { level = 7, name = "Unbounded Corruption", summary = "Ex: Add half of your Taint score as a profane bonus on all melee attack rolls." },
+  { level = 10, name = "Damage Reduction 10/jade or good", summary = "Su: Gain Damage Reduction 10/jade or good (Dragon #318 3.5e Shadowlands DR update)." },
+]
+[classes.magic]
+entry_states = ["Taint score 10+ and pilgrimage to the Festering Pit of Fu Leng"]
+
+[[classes]]
+id = "Maho-Tsukai"
+name = "Maho-Tsukai"
+zh_name = "魔法使"
+description = "10-level Shadowlands bloodspeaker casting 0th–9th level spontaneous Maho spells fueled by blood sacrifice and Taint, converting prior caster levels and applying metamagic via Constitution/HP loss."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Disguise",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (Religion)",
+  "Knowledge (Shadowlands)",
+  "Spellcraft",
+]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Concentration", min_ranks = 8 }, { name = "Knowledge (Shadowlands)", min_ranks = 4 }], min_count = 2 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { kind = "Any", min_level = 1 } }], min_count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+page = 232
+features = [
+  { level = 1, name = "Maho Blood Magic, Spell Conversion & Taint Save DCs", summary = "Casts Maho/Wu Jen necromancy, conjuration, and corruption spells spontaneously (merges prior spellcaster levels; save DC = 10 + spell level + Taint score); replaces material components with 1 point of self/victim blood damage per spell level." },
+  { level = 2, name = "Taint Suppression", summary = "Ex: No longer suffers Constitution penalties from Shadowlands Taint and halves Wisdom Taint penalties." },
+  { level = 4, name = "Animate Dead (Blood)", summary = "Sp: Animate slain victims touched by spilled blood as zombies/skeletons (up to 4 HD/level controlled)." },
+  { level = 6, name = "Maho Metamagic", summary = "Su: Apply metamagic feats spontaneously without raising spell slot level by taking 2 points of Constitution damage per slot-level adjustment." },
+  { level = 8, name = "Summon Shadowlands Oni", summary = "Sp: Call and bind Shadowlands oni via Spirit Binding at +2 save DC." },
+  { level = 10, name = "Shadowlands Apotheosis", summary = "Ex: Type becomes Outsider (Evil, Native, Shadowlands) with DR 10/jade or good and immunity to cold, acid, and poison." },
+]
+[classes.magic]
+entry_states = ["Taint score 4+ and tutelage under a Bloodspeaker or Shadowlands spirit"]

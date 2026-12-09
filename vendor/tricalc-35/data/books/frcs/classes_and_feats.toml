@@ -1,0 +1,395 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Forgotten Realms Campaign Setting — Prestige Classes & Feats
+#   - Chapter 1: FRCS-Exclusive Prestige Classes (6, pp. 41–47)
+#   - Chapters 1 & 2: FRCS-Exclusive Non-Regional Feats (3, pp. 47, 54, 61)
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - Archmage, Hierophant, and Red Wizard are canonically defined in `dmg`
+#     and omitted here.
+#   - Purple Dragon Knight is canonically defined in `complete_warrior`
+#     and omitted here.
+#   - Hathran, Runecaster, and Shadow Adept are updated and reprinted in
+#     `players_guide_to_faerun` and omitted here.
+#   - Playable Faerunian subraces and regional/Shadow Weave/Initiate/general
+#     feats reprinted in `players_guide_to_faerun` or `races_of_faerun` are
+#     authored in those books; hidden `Ex Harper Scout` pseudo-class is stripped.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: FRCS-Exclusive Prestige Classes (6, pp. 41–47)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Arcane Devotee"
+name = "Arcane Devotee"
+zh_name = "奥术虔徒"
+description = "5-level arcane spellcaster sworn to a Faerunian patron deity, advancing full arcane spellcasting while channeling Reach of the Holy, Sacred Defense, Divine Synergy, and a protective Divine Shroud."
+kind = "prestige"
+hit_die = 4
+max_level = 5
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "TYPE.Knowledge",
+  "TYPE.Profession",
+  "Spellcraft",
+]
+page = 41
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 8 }, { name = "Spellcraft", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Enlarge Spell" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 4 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (requires a patron deity)." },
+  { level = 1, name = "Spells per Day/Spells Known", summary = "At each Arcane Devotee level, gain +1 level of existing arcane spellcasting class for spells per day, spells known, and caster level." },
+  { level = 1, name = "Reach of the Holy", summary = "(1 + Cha mod)/day (min 1/day) apply Enlarge Spell to any arcane spell you cast without increasing its spell slot level or casting time." },
+  { level = 2, name = "Sacred Defense +1", summary = "+1 bonus on saving throws against divine spells and against spell-like and supernatural abilities of outsiders (+2 at 4th level)." },
+  { level = 3, name = "Divine Synergy", summary = "Choose one spell school or Cleric domain associated with your patron deity; 1/day cast an arcane spell from that school or domain list at +1 effective caster level (or learn one spell from that domain onto your arcane class list)." },
+  { level = 4, name = "Sacred Defense +2", summary = "Sacred Defense bonus on saves against divine spells and outsider Sp/Su abilities increases to +2." },
+  { level = 5, name = "Divine Shroud", summary = "Su: 1/day as a standard action surround yourself with divine warding granting spell resistance equal to 12 + total arcane caster level for (5 + Cha mod) rounds." },
+]
+
+[[classes]]
+id = "Divine Champion"
+name = "Divine Champion"
+zh_name = "神圣勇士"
+description = "5-level full-BAB martial crusader of any Faerunian deity, wielding Lay on Hands, Fighter bonus feats, Sacred Defense, Smite Infidel, and climatic Divine Wrath."
+kind = "prestige"
+hit_die = 10
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "TYPE.Craft",
+  "Handle Animal",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Religion)",
+  "Ride",
+  "Swim",
+]
+page = 43
+requirements = [
+  { total_bab = { min = 7 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 3 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+feat_pools = [
+  { id = "divine_champion_bonus_feat", name = "Divine Champion Bonus Feat", levels = [2, 4], allowed_types = ["Fighter"], allowed_feats = [] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons; gains no new armor or shield proficiencies (requires a patron deity and Weapon Focus in that deity's favored weapon)." },
+  { level = 1, name = "Lay on Hands", summary = "Su: Heal wounds by touch up to (Divine Champion level x Cha bonus) hit points per day, divided among any number of uses (stacks with Paladin Lay on Hands)." },
+  { level = 2, name = "Bonus Feat (2nd)", summary = "Select a bonus combat feat from the Fighter bonus feat list." },
+  { level = 2, name = "Sacred Defense +1", summary = "+1 bonus on saving throws against divine spells and against spell-like and supernatural abilities of outsiders (+2 at 4th level)." },
+  { level = 3, name = "Smite Infidel", summary = "Su: 1/day make a single melee attack against a creature that does not worship your patron deity with +Cha bonus on the attack roll and +Divine Champion level bonus damage." },
+  { level = 4, name = "Bonus Feat (4th) & Sacred Defense +2", summary = "Select a second Fighter bonus feat, and Sacred Defense increases to +2." },
+  { level = 5, name = "Divine Wrath", summary = "Su: 1/day as a free action channel your deity's fury for Cha modifier rounds (min 1 round), gaining +3 bonus on attack rolls, weapon damage rolls, and all saving throws, plus DR 5/—." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = [], shields = [] },
+]
+
+[[classes]]
+id = "Divine Disciple"
+name = "Divine Disciple"
+zh_name = "神圣门徒"
+description = "5-level exemplar priest advancing full divine spellcasting while gaining planar telepathy, Sacred Defense, Imbue with Spell Ability, a third patron domain, and Outsider Transcendence."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Heal",
+  "Knowledge (Arcana)",
+  "Knowledge (History)",
+  "Knowledge (Nature)",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "TYPE.Profession",
+  "Spellcraft",
+  "Survival",
+]
+page = 44
+requirements = [
+  { skill_ranks = { specs = [{ name = "Diplomacy", is_type = false, min_ranks = 5 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 4 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (requires a patron deity)." },
+  { level = 1, name = "Spells per Day/Spells Known", summary = "At each Divine Disciple level, gain +1 level of existing divine spellcasting class for spells per day, spells known, and caster level." },
+  { level = 1, name = "Divine Emissary", summary = "Su: Communicate telepathically with any outsider within 60 ft. that serves your patron deity or shares your patron deity's alignment." },
+  { level = 2, name = "Sacred Defense +1", summary = "+1 bonus on saving throws against divine spells and against spell-like and supernatural abilities of outsiders (+2 at 4th level)." },
+  { level = 3, name = "Imbue with Spell Ability", summary = "Sp: Cast imbue with spell ability 1/day at your divine caster level without expending a prepared 4th-level spell slot (transferred 1st/2nd-level spells still use their own slots)." },
+  { level = 4, name = "New Domain & Sacred Defense +2", summary = "Select an additional Cleric domain from your patron deity's domain list (gaining its granted power and domain spell list), and Sacred Defense increases to +2." },
+  { level = 5, name = "Transcendence", summary = "Creature type permanently becomes Outsider (Native) with alignment subtypes matching your patron deity: gain Darkvision 60 ft., +2 sacred/profane Diplomacy with aligned planar servitors, and immunity to humanoid-only spells, while remaining raisable normally." },
+]
+
+[[classes]]
+id = "Divine Seeker"
+name = "Divine Seeker"
+zh_name = "神圣觅踪者"
+description = "5-level temple infiltrator and relic retriever combining Sacred Stealth, Thwart Glyph, Sneak Attack, Sacred Defense, Divine Perseverance, and divination spell-like abilities."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Climb",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Disable Device",
+  "Hide",
+  "Jump",
+  "Knowledge (Geography)",
+  "Knowledge (Religion)",
+  "Listen",
+  "Move Silently",
+  "Open Lock",
+  "TYPE.Profession",
+  "Ride",
+  "Search",
+  "Spot",
+  "Survival",
+  "Swim",
+  "Use Rope",
+]
+page = 45
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Hide", is_type = false, min_ranks = 8 },
+    { name = "Knowledge (Religion)", is_type = false, min_ranks = 3 },
+    { name = "Move Silently", is_type = false, min_ranks = 10 },
+    { name = "Spot", is_type = false, min_ranks = 5 },
+  ], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Stealthy" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons and light armor; no shield proficiency (requires a patron deity)." },
+  { level = 1, name = "Sacred Stealth", summary = "Su: 2/day as a standard action grant yourself and/or touched allies a +4 sacred bonus on Hide and Move Silently checks for 5 minutes x Cha modifier (min 5 minutes)." },
+  { level = 1, name = "Thwart Glyph", summary = "Ex: Add 1/2 Divine Seeker level (min +1) on Search checks to locate and Disable Device checks to disarm magical glyphs, runes, and symbols." },
+  { level = 2, name = "Locate Object, Sacred Defense +1 & Sneak Attack +1d6", summary = "Use locate object 1/day (Sp, CL = character level), gain Sacred Defense +1 vs. divine spells and outsider Sp/Su abilities (+2 at 4th), and gain +1d6 Sneak Attack (stacks with other sources; +2d6 at 5th)." },
+  { level = 3, name = "Divine Perseverance", summary = "Su: 1/day when reduced to 0 or fewer hit points (without being killed outright at -10 or lower), immediately heal 3d8 + 5 hit points." },
+  { level = 4, name = "Locate Creature & Sacred Defense +2", summary = "Use locate creature 1/day (Sp, CL = character level), and Sacred Defense increases to +2." },
+  { level = 5, name = "Find the Path & Sneak Attack +2d6", summary = "Use find the path 1/day (Sp, CL = character level), and Sneak Attack increases to +2d6." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Guild Thief"
+name = "Guild Thief"
+zh_name = "盗贼公会成员"
+description = "5-level organized-underworld rogue gaining +3d6 Sneak Attack, Uncanny Dodge, Improved Uncanny Dodge, underworld Reputation, and specialized scoundrel bonus feats."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = [
+  "Appraise",
+  "Balance",
+  "Bluff",
+  "Climb",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Disable Device",
+  "Disguise",
+  "Escape Artist",
+  "Forgery",
+  "Gather Information",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Local)",
+  "Listen",
+  "Move Silently",
+  "Open Lock",
+  "TYPE.Profession",
+  "Search",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Spot",
+  "Swim",
+  "Tumble",
+  "Use Rope",
+]
+page = 46
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Gather Information", is_type = false, min_ranks = 3 },
+    { name = "Hide", is_type = false, min_ranks = 8 },
+    { name = "Intimidate", is_type = false, min_ranks = 3 },
+    { name = "Move Silently", is_type = false, min_ranks = 3 },
+  ], min_count = 4 } },
+]
+feat_pools = [
+  { id = "guild_thief_bonus_feat", name = "Guild Thief Bonus Feat", levels = [2, 4], allowed_types = [], allowed_feats = ["Agile", "Alertness", "Combat Expertise", "Deceitful", "Deft Hands", "Improved Feint", "Improved Initiative", "Nimble Fingers", "Persuasive", "Quick Draw", "Skill Focus", "Stealthy", "Weapon Finesse"] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons and light armor; no shield proficiency (entry requires membership in an established thieves' guild)." },
+  { level = 1, name = "Sneak Attack +1d6", summary = "+1d6 Sneak Attack damage (stacks with Rogue and other Sneak Attack sources; rises to +2d6 at 3rd and +3d6 at 5th)." },
+  { level = 2, name = "Bonus Feat (2nd) & Uncanny Dodge", summary = "Select a Guild Thief bonus feat, and retain Dexterity bonus to AC when flat-footed or struck by an invisible attacker (upgrades to Improved Uncanny Dodge if already possessed)." },
+  { level = 3, name = "Reputation +1 & Sneak Attack +2d6", summary = "+1 circumstance bonus on Bluff, Diplomacy, Gather Information, and Intimidate checks with guild members and underworld contacts (+2 at 4th, +3 at 5th); Sneak Attack rises to +2d6." },
+  { level = 4, name = "Bonus Feat (4th) & Reputation +2", summary = "Select a second Guild Thief bonus feat, and underworld Reputation rises to +2." },
+  { level = 5, name = "Improved Uncanny Dodge, Reputation +3 & Sneak Attack +3d6", summary = "Cannot be flanked except by a Rogue at least 4 levels higher, Reputation rises to +3, and Sneak Attack rises to +3d6." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Harper Scout"
+name = "Harper Scout"
+zh_name = "竖琴手斥候"
+description = "5-level wandering agent of Those Who Harp casting spontaneous Charisma-based 1st–3rd-level arcane spells while wielding Harper Knowledge, Favored Enemy, divine blessings of Deneir, Tymora, and Lliira, and Craft Harper Item."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Appraise",
+  "Bluff",
+  "Climb",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Disguise",
+  "Escape Artist",
+  "Gather Information",
+  "Hide",
+  "Jump",
+  "TYPE.Knowledge",
+  "Listen",
+  "Move Silently",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Speak Language",
+  "Survival",
+  "Swim",
+  "Tumble",
+]
+page = 47
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "NG", "TN", "CG", "CN"] } },
+  { skill_ranks = { specs = [
+    { name = "Bluff", is_type = false, min_ranks = 4 },
+    { name = "Diplomacy", is_type = false, min_ranks = 8 },
+    { name = "Knowledge (Local)", is_type = false, min_ranks = 4 },
+    { name = "Perform", is_type = true, min_ranks = 5 },
+    { name = "Sense Motive", is_type = false, min_ranks = 2 },
+    { name = "Survival", is_type = false, min_ranks = 2 },
+  ], min_count = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Alertness" }, { kind = "name", value = "Iron Will" }], excluded = [], min_count = 2 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons and light armor; no shield proficiency (requires sponsorship by the Harpers and High Harper approval)." },
+  { level = 1, name = "Spells", summary = "Cast spontaneous Charisma-based arcane spells (1st–3rd level; knows entire Harper Scout spell list; 0 base slots grant spells only if Charisma bonus provides bonus slots)." },
+  { level = 1, name = "Harper Knowledge", summary = "Make lore checks (1d20 + Harper Scout level + Int mod) as Bardic Knowledge; Harper Scout levels stack with Bardic Knowledge or Loremaster Lore." },
+  { level = 1, name = "Favored Enemy (1st)", summary = "Gain +2 bonus on Bluff, Listen, Sense Motive, Spot, and Survival checks and weapon damage rolls against one anti-Harper organization or threat (Zhentarim, Red Wizards of Thay, Cult of the Dragon, Church of Bane, or Malaugrym); select a second at 4th (+4/+2 as 3.5e Ranger)." },
+  { level = 2, name = "Deneir's Eye & Skill Focus", summary = "Su: +3 sacred bonus on saving throws against glyphs, runes, and symbols; also gain Skill Focus as a bonus feat in any one Harper Scout class skill." },
+  { level = 3, name = "Tymora's Smile", summary = "Su: 1/day add a +2 luck bonus to any single saving throw (may be declared after rolling, before the outcome is revealed)." },
+  { level = 4, name = "Lliira's Heart & Favored Enemy (2nd)", summary = "Su: +2 sacred bonus on saving throws against compulsion and fear effects; also select a second Harper Favored Enemy." },
+  { level = 5, name = "Craft Harper Item", summary = "Gain Craft Harper Item as a bonus feat to brew Harper potions, salves, musical instruments, and lesser Harper pins." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "spontaneous"
+power = "arcane"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 1, 0] },
+  { level = 4, slots = [0, 1, 1] },
+  { level = 5, slots = [0, 1, 1, 0] },
+]
+[classes.magic]
+knows_entire_list = true
+first_spell_level = 1
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]
+
+# ------------------------------------------------------------------------------
+# Section 2: FRCS-Exclusive Non-Regional Feats (3, pp. 47, 54, 61)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Craft Harper Item"
+name = "Craft Harper Item"
+feat_types = ["ItemCreation"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Harper Scout", min_level = 5 } }], min_count = 1 } },
+]
+summary = "Req: Harper Scout 5th. Create special Harper magic items including Harper pins, enchanted musical instruments (such as Ashenelli's harp and Methild's harp), and potions of charisma/eagle's splendor, glibness, tongues, truth, detect thoughts, memory loss, and undetectable alignment by meeting spell, gold, and XP costs."
+page = 47
+
+[[feats]]
+id = "Create Portal"
+name = "Create Portal"
+feat_types = ["ItemCreation"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Wondrous Item" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Craft Wondrous Item. Construct permanent one-way or two-way magical portals in Faerun (base cost 50,000 gp for a 10-ft.-diameter one-way portal on the same plane, +50% for two-way, reduced by keyed conditions or limited uses; requires teleport, teleportation circle, or gate)."
+page = 61
+
+[[feats]]
+id = "Spellfire Wielder"
+name = "Spellfire Wielder"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CON", min = 11 } },
+]
+summary = "1st-level only, Req: Con 11. Absorb targeted magical spells via readied action (as rod of absorption) to store up to Constitution score spellfire energy levels (safe up to Con; excess forces Concentration checks), expending stored levels as a standard action for 60-ft. ranged touch blasts (1d6 half fire/half raw magic per level expended, Ref DC 20 half) or touch healing (2 hp per level expended)."
+page = 54

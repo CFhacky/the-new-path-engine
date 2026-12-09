@@ -1,0 +1,19 @@
+format = "gladius.book"
+id = "expanded_psionics_handbook"
+title = "Expanded Psionics Handbook"
+zh_title = "扩展心灵异能手册"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+errata = "2006-02"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/expanded_psionics_handbook/_expanded_psionics_handbook.pcc"
+includes = [
+  "classes_base.toml",
+  "classes_prestige.toml",
+  "races_and_monsters.toml",
+  "feats_and_skills.toml",
+  "powers_a_m.toml",
+  "powers_n_z.toml",
+  "equipment.toml",
+]

@@ -1,0 +1,311 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Chapter Seven: Creatures (5, pp. 147–172)
+# ==============================================================================
+
+[[races]]
+id = "Angel (Celestial Cherub)"
+name = "Celestial Cherub"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Angel", "Extraplanar", "Good"]
+ability_adjustments = { STR = 2, DEX = 6, CON = 2, INT = 4, WIS = 6, CHA = 10 }
+vision = ["Darkvision (60 ft.)", "Low-Light Vision"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Special Arrows (Ex), Wing Slam 1d6, Fly 50 ft. (good), Immunity to Electricity and Petrification, Acid/Cold Resistance 20, +4 Saves vs. Poison, and SLAs (CL 12th)" }, source = { source = "book_of_erotic_fantasy", reason = "Celestial Cherub traits" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Sense Motive,Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "book_of_erotic_fantasy", reason = "Celestial Cherub senses" } } }, source = { source = "book_of_erotic_fantasy", reason = "Celestial Cherub senses" } },
+]
+summary = "Medium good extraplanar outsider (5d8 RHD, CR 7; speed 30 ft., fly 50 ft. good). Enchantment-arrow celestial archer; immune to electricity and petrification, acid/cold resistance 20, +4 saves vs. poison, +8 racial Sense Motive and Spot, innate charm/aid/teleport SLAs (CL 12th)."
+page = 149
+
+[[races]]
+id = "Bliss Mote"
+name = "Bliss Mote"
+size = "F"
+speed_feet = 10
+creature_type = "Fey"
+subtypes = ["Swarm"]
+ability_adjustments = { STR = -8, DEX = 8, CON = -2, INT = -4, CHA = 4 }
+vision = ["Low-Light Vision"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 6
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Swarm Attack 1d4, Distraction (Ex), Hypnotic Pattern (Su), Hive Mind (Ex), Soothing Touch (Su), Fly 60 ft. (good), and Fey SLAs (CL 8th)" }, source = { source = "book_of_erotic_fantasy", reason = "Bliss Mote traits" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "book_of_erotic_fantasy", reason = "Bliss Mote senses" } } }, source = { source = "book_of_erotic_fantasy", reason = "Bliss Mote senses" } },
+]
+summary = "Fine fey swarm (4d6 RHD, CR 2; speed 10 ft., fly 60 ft. good, reach 0 ft.). Luminescent fey swarm with 1d4 swarm attack, Distraction (Ex), Hive Mind (Ex), Hypnotic Pattern (Su), dazing touch (Su), and 1/day confusion/faerie fire/dancing lights SLAs (CL 8th)."
+page = 147
+
+[[races]]
+id = "Demon (Fallen Cherub)"
+name = "Fallen Cherub"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Demon", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 2, DEX = 6, CON = 2, INT = 4, WIS = 6, CHA = 8 }
+vision = ["Darkvision (60 ft.)", "Low-Light Vision"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Special Arrows (Ex), Wing Slam 1d6, Fly 50 ft. (good), Summon Demon (Sp), Immunity to Electricity and Poison, Acid/Cold/Fire Resistance 10, Tongues (Su), and SLAs (CL 12th)" }, source = { source = "book_of_erotic_fantasy", reason = "Fallen Cherub traits" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Sense Motive,Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "book_of_erotic_fantasy", reason = "Fallen Cherub senses" } } }, source = { source = "book_of_erotic_fantasy", reason = "Fallen Cherub senses" } },
+]
+summary = "Medium chaotic evil extraplanar demon (6d8 RHD, CR 7; speed 30 ft., fly 50 ft. good). Corrupted fiendish archer with compulsion-imbued arrows, immunity to electricity and poison, acid/cold/fire resistance 10, +8 racial Sense Motive and Spot, tongues (Su), and innate charm/doom/despair/teleport SLAs (CL 12th)."
+page = 151
+
+[[races]]
+id = "Demon (Greater Succubus)"
+name = "Greater Succubus"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Demon", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 2, DEX = 6, CON = 6, INT = 10, WIS = 8, CHA = 20 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 8
+damage_reduction = ["10/silver or good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "book_of_erotic_fantasy", reason = "Greater Succubus natural armor" } } }, source = { source = "book_of_erotic_fantasy", reason = "Greater Succubus natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "2 Claws 1d6, Improved Grab (Ex), Energy Drain (Su), Poison (Ex), Alternate Form (Su), Tongues (Su), Summon Demon (Sp), SR 18, Immunity to Electricity and Poison, Acid/Cold/Fire Resistance 10, Fly 50 ft. (average), and SLAs (CL 20th)" }, source = { source = "book_of_erotic_fantasy", reason = "Greater Succubus traits" } },
+]
+summary = "Medium chaotic evil extraplanar demon (14d8 RHD, CR 12; speed 30 ft., fly 50 ft. average, +14 natural armor). DR 10/silver or good, SR 18, immunity to electricity and poison, acid/cold/fire resistance 10, 2 claws (1d6), Improved Grab, Energy Drain (Su), Poison (Ex), Alternate Form (Su), Tongues (Su), and at-will SLAs (CL 20th)."
+page = 170
+
+[[races]]
+id = "Golem (Pleasure)"
+name = "Pleasure Golem"
+size = "M"
+speed_feet = 30
+creature_type = "Construct"
+ability_adjustments = { DEX = 4, INT = -6, WIS = -4, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-Light Vision"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Construct Traits, Slam 1d4, Immunity to Magic (Ex), Disguise Self (Su), and Calming Pheromones (Ex)" }, source = { source = "book_of_erotic_fantasy", reason = "Pleasure Golem traits" } },
+]
+summary = "Medium construct (2d10 RHD, CR 1; speed 30 ft.). Arcane humanoid construct with Construct immunities, Immunity to Magic (Ex), 1d4 slam, Disguise Self (Su), and calming pheromone aura (Ex)."
+page = 167
+
+# ==============================================================================
+# Chapter Seven & Chapter Two: Inherited Ancestry & Acquired Condition Templates (11)
+# ==============================================================================
+
+[[templates]]
+id = "Demonbred"
+name = "Demonbred"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 1
+cr_adjustment = 1
+type_override = "Outsider"
+subtypes = ["Native"]
+vision = ["Darkvision (60 ft.)"]
+natural_attacks = [
+  { name = "Claw", count = 2, damage = "1d3", types = ["Weapon", "Natural", "Melee", "Piercing", "Slashing"] },
+]
+type_tags = ["Template", "Inherited", "Outsider", "Planetouched"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Abyssal Heritage (Ex/Sp: Acid/Cold/Electricity/Fire Resistance 2, +4 racial save bonus vs. electricity and poison, Limited Telepathy 1/day, scaling Summon Monster I–IX and Detect Law SLAs by HD, Unlimited Telepathy at 10+ HD)" }, source = { source = "book_of_erotic_fantasy", reason = "Demonbred template" } },
+]
+summary = "Inherited Abyssal-descended template: type becomes Outsider (Native) with Darkvision 60 ft., 2 claws (1d3 Medium), acid/cold/electricity/fire resistance 2, +4 racial saves vs. electricity and poison, scaling Summon Monster/telepathy SLAs, and Unlimited Telepathy at 10+ HD; CR +1, LA +1."
+page = 153
+
+[[templates]]
+id = "Devilblooded"
+name = "Devilblooded"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 1
+cr_adjustment = 1
+type_override = "Outsider"
+subtypes = ["Native"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Inherited", "Outsider", "Planetouched"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Perform (Sexual Techniques)", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "book_of_erotic_fantasy", reason = "Devilblooded template" } } }, source = { source = "book_of_erotic_fantasy", reason = "Devilblooded template" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Infernal Heritage (Ex/Su/Sp: Immunity to fear, Acid/Cold Resistance 2, +4 racial save bonus vs. fire and poison, See in Darkness and Detect Good at will at 5+ HD, Unlimited Telepathy at 10+ HD)" }, source = { source = "book_of_erotic_fantasy", reason = "Devilblooded template" } },
+]
+summary = "Inherited Infernal-descended template: type becomes Outsider (Native) with Darkvision 60 ft., immunity to fear (Su), acid/cold resistance 2, +4 racial saves vs. fire and poison, +4 racial Perform (Sexual Techniques), See in Darkness & Detect Good at 5+ HD, and Unlimited Telepathy at 10+ HD; CR +1, LA +1."
+page = 156
+
+[[templates]]
+id = "Felid"
+name = "Felid"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 0
+cr_adjustment = 0
+ability_adjustments = { STR = -2, DEX = 2, WIS = -2, CHA = 2 }
+vision = ["Low-Light Vision"]
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "book_of_erotic_fantasy", reason = "Felid balance" } } }, source = { source = "book_of_erotic_fantasy", reason = "Felid balance" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Climb,Hide,Jump,Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "book_of_erotic_fantasy", reason = "Felid agility" } } }, source = { source = "book_of_erotic_fantasy", reason = "Felid agility" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Feline Grace (Ex: Slow Fall at 5+ HD; bonus agility/reflex feat at 10+ HD)" }, source = { source = "book_of_erotic_fantasy", reason = "Felid traits" } },
+]
+summary = "Inherited feline-crossbreed template: -2 Str, +2 Dex, -2 Wis, +2 Cha (or Appearance); Low-Light Vision; +4 racial Balance and +2 racial Climb, Hide, Jump, and Move Silently; Slow Fall (Ex) at 5+ HD and 1 bonus agility feat at 10+ HD; CR +0, LA +0."
+page = 158
+
+[[templates]]
+id = "Feykissed"
+name = "Feykissed"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 1
+cr_adjustment = 0
+type_override = "Fey"
+ability_adjustments = { STR = -2, CON = -2, CHA = 2 }
+vision = ["Low-Light Vision"]
+damage_reduction = ["1/cold iron"]
+type_tags = ["Template", "Inherited", "Fey"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Escape Artist,Hide,Listen,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "book_of_erotic_fantasy", reason = "Feykissed senses" } } }, source = { source = "book_of_erotic_fantasy", reason = "Feykissed senses" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Fey Bloodline (Ex/Sp: Universal Appeal; DR rises to 5/cold iron at 6+ HD, 10/cold iron at 11+ HD, 15/cold iron at 16+ HD; Fascinate at 10+ HD; Charm Monster 1/day at 11+ HD)" }, source = { source = "book_of_erotic_fantasy", reason = "Feykissed traits" } },
+]
+summary = "Inherited fey-crossbreed template: type becomes Fey with Low-Light Vision; -2 Str, -2 Con, +2 Cha (+2 optional Appearance); +2 racial Escape Artist, Hide, Listen, and Spot; scaling DR 1–15/cold iron, Fascinate at 10+ HD, and Charm Monster 1/day at 11+ HD; CR +0, LA +1."
+page = 160
+
+[[templates]]
+id = "Giantborn"
+name = "Giantborn"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 2
+cr_adjustment = 1
+ability_adjustments = { STR = 2, CON = 2, CHA = -2 }
+vision = ["Low-Light Vision"]
+type_tags = ["Template", "Inherited", "Giant"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Giant Lineage (Ex/Sp: Bonus Toughness feat, +1 racial attack bonus with thrown weapons, Change Size [Sp] at 5+ HD, and +1 size category increase at 10+ HD)" }, source = { source = "book_of_erotic_fantasy", reason = "Giantborn traits" } },
+]
+summary = "Inherited giant-crossbreed template: +2 Str, +2 Con, -2 Cha (-2 optional Appearance); Low-Light Vision; bonus Toughness feat, +1 racial attack with thrown weapons, Change Size (Sp) at 5+ HD, and +1 permanent size category at 10+ HD; CR +1, LA +2."
+page = 160
+
+[[templates]]
+id = "Half-Demon"
+name = "Half-Demon"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 2
+cr_adjustment = 2
+type_override = "Outsider"
+subtypes = ["Chaotic", "Evil", "Native"]
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["5/cold iron or good"]
+spell_resistance = "min(35,TL+8)"
+natural_attacks = [
+  { name = "Claw", count = 2, damage = "1d4", types = ["Weapon", "Natural", "Melee", "Piercing", "Slashing"] },
+  { name = "Bite", count = 1, damage = "1d6", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"] },
+]
+type_tags = ["Template", "Inherited", "Outsider", "Demon"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Half-Demon Traits (Ex/Su/Sp: Natural armor +HD, immunity to electricity and poison, acid/cold/fire resistance 10, DR 10/cold iron or good at 6+ HD and 10/cold iron and good at 11+ HD, Unlimited Telepathy, Detect Good/Law at will, scaling Summon Monster I–IX; optional batlike wings add +1 LA)" }, source = { source = "book_of_erotic_fantasy", reason = "Half-Demon template" } },
+]
+summary = "Inherited demon-offspring template: type becomes Outsider (Chaotic, Evil, Native), Darkvision 60 ft., 2 claws (1d4) & bite (1d6), +HD natural armor, immunity to electricity/poison, acid/cold/fire resistance 10, scaling DR 5–10/cold iron & good, SR min(35, HD+8), Unlimited Telepathy, and Summon Monster SLAs; CR +2, LA +2 (+3 winged)."
+page = 162
+
+[[templates]]
+id = "Half-Devil"
+name = "Half-Devil"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 2
+cr_adjustment = 2
+type_override = "Outsider"
+subtypes = ["Evil", "Lawful", "Native"]
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+damage_reduction = ["5/silver or good"]
+spell_resistance = "min(35,TL+11)"
+natural_attacks = [
+  { name = "Claw", count = 2, damage = "1d4", types = ["Weapon", "Natural", "Melee", "Piercing", "Slashing"] },
+  { name = "Bite", count = 1, damage = "1d6", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"] },
+]
+type_tags = ["Template", "Inherited", "Outsider", "Devil"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Half-Devil Traits (Ex/Su/Sp: Natural armor +HD, See in Darkness, immunity to fire and poison, acid/cold resistance 10, DR 10/silver or good at 6+ HD and 10/silver and good at 11+ HD, Unlimited Telepathy, Detect Chaos/Good at will, scaling Summon Monster I–IX; optional batlike wings add +1 LA)" }, source = { source = "book_of_erotic_fantasy", reason = "Half-Devil template" } },
+]
+summary = "Inherited devil-offspring template: type becomes Outsider (Evil, Lawful, Native), See in Darkness, 2 claws (1d4) & bite (1d6), +HD natural armor, immunity to fire/poison, acid/cold resistance 10, scaling DR 5–10/silver & good, SR min(35, HD+11), Unlimited Telepathy, and Summon Monster SLAs; CR +2, LA +2 (+3 winged)."
+page = 164
+
+[[templates]]
+id = "Serpentine"
+name = "Serpentine"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 0
+cr_adjustment = 0
+ability_adjustments = { STR = 2, INT = -2 }
+type_tags = ["Template", "Inherited", "Reptilian"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Escape Artist,Hide,Listen,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "book_of_erotic_fantasy", reason = "Serpentine senses" } } }, source = { source = "book_of_erotic_fantasy", reason = "Serpentine senses" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Ophidian Affinity (Ex: +2 bonus on Charisma-based checks with snakelike creatures; Scent at 5+ HD)" }, source = { source = "book_of_erotic_fantasy", reason = "Serpentine traits" } },
+]
+summary = "Inherited ophidian-crossbreed template: +2 Str, -2 Int (-2 Cha/+2 optional Appearance); +2 racial Escape Artist, Hide, Listen, and Spot; +2 social bonus with snakelike creatures; Scent (Ex) at 5+ HD; CR +0, LA +0."
+page = 169
+
+[[templates]]
+id = "Pregnant (1st Trimester)"
+name = "Pregnant (1st Trimester)"
+kind = "acquired"
+playable = true
+playability = "playable"
+level_adjustment = 0
+cr_adjustment = 0
+requirements = [
+  { gender = { prefix = "F" } },
+]
+type_tags = ["Template", "Acquired", "Condition"]
+summary = "Acquired physiological condition (1st trimester): no ability score or movement speed penalties."
+page = 47
+
+[[templates]]
+id = "Pregnant (2nd Trimester)"
+name = "Pregnant (2nd Trimester)"
+kind = "acquired"
+playable = true
+playability = "playable"
+level_adjustment = 0
+cr_adjustment = 0
+ability_adjustments = { DEX = -2 }
+requirements = [
+  { gender = { prefix = "F" } },
+]
+type_tags = ["Template", "Acquired", "Condition"]
+summary = "Acquired physiological condition (2nd trimester): -2 Dexterity penalty and base land speed reduced to three-quarters normal."
+page = 47
+
+[[templates]]
+id = "Pregnant (3rd Trimester)"
+name = "Pregnant (3rd Trimester)"
+kind = "acquired"
+playable = true
+playability = "playable"
+level_adjustment = 0
+cr_adjustment = 0
+ability_adjustments = { STR = -2, DEX = -2 }
+requirements = [
+  { gender = { prefix = "F" } },
+]
+type_tags = ["Template", "Acquired", "Condition"]
+summary = "Acquired physiological condition (3rd trimester): -2 Strength penalty, -2 Dexterity penalty, and base land speed reduced to half normal."
+page = 47

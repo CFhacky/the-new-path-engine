@@ -1,0 +1,193 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Complete Warrior — Chapter 1: Base Classes (pp. 5–12) + 2004-09 Errata
+# ==============================================================================
+
+[[classes]]
+id = "Hexblade"
+name = "Hexblade"
+zh_name = "咒剑士"
+description = "Nongood martial-arcane warrior combining full BAB, Hexblade's Curse, Cha-to-saves Arcane Resistance, Mettle, Aura of Unluck, familiar, and 1st–4th-level spontaneous arcane casting in light armor."
+kind = "base"
+hit_die = 10
+max_level = 20
+attack = "full"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Concentration", "Craft", "Diplomacy", "Intimidate", "Knowledge (Arcana)", "Profession", "Ride", "Spellcraft", "TYPE.Craft", "TYPE.Profession"]
+page = 5
+pending = ["Native primary-book spell list and current-level spell acquisition/exchange. Phantom Threat has native Will/SR resolution, timed effect and effect-bound one-attack melee flanking with separately confirmed anti-flanking defenses; general actor attacks and automatic anti-flanking derivation remain incomplete. Augment Familiar has own-familiar eligibility, Fortitude/SR defense, DR 5/magic, sourced enhancement/resistance baseline stacking, self concentration/stop/tail sessions, native injury checks, environment/spell distractions and grappled/pinned upkeep. Ordinary familiar encounter HP has sourced explicit half-master-maximum synchronization excluding temporary/extra Constitution-derived HP; automatic healing/lifecycle/special-familiar synchronization remains unfinished. Extend/Persistent are rejected under the native concentration/close-range profile. Familiar attacks, automatic baseline/source expiry, partial-only distractions, magical weather, historical modifier replay, effect-theft timing and external caster upkeep remain unfinished. Hound of Doom and Cursed Blade remain list identities without effect execution. Historical acquisition, remaining familiar lifecycle integration, curse/Mettle entry points, bonus feat history and complete miss-chance/suppression coverage remain unfinished. Good alignment removes spells and supernatural powers; extraordinary benefits remain."]
+requirements = [
+  { alignment = { allowed = ["LN", "LE", "N", "NE", "CN", "CE"] } },
+]
+feat_pools = [
+  { id = "hexblade_bonus", name = "Hexblade Bonus Feat", levels = [5, 10, 15, 20], allowed_types = ["General", "Wizard"], allowed_feats = ["Combat Casting", "Spell Focus", "Greater Spell Focus", "Spell Penetration", "Greater Spell Penetration"] },
+]
+features = [
+  { level = 1, name = "Hexblade Curse", summary = "Curse a visible foe within 60 feet as a free action; Will negates; one-hour nonstacking penalties. Full execution pending.", qualification = "partial", execution = "partial", note = "Native free-action curse, daily capacity, visible 60-foot targeting, native Will save, one-hour nonstacking 2/4/6 penalties and 24-hour successful-save immunity. Core attack/save/skill and melee weapon damage consumers plus Remove Curse are connected; ability checks, full ranged damage and remaining curse-removal paths remain unfinished.", anchor = "hexblades_curse" },
+  { level = 2, name = "Arcane Resistance", summary = "Charisma bonus, minimum +1, on saves against spells and spell-like effects; supernatural.", qualification = "partial", execution = "partial", note = "Native source data. Spell/save execution and actual implementation boundaries are recorded separately; progression is not proof of full class execution.", anchor = "arcane_resistance" },
+  { level = 3, name = "Mettle", summary = "Successful Fortitude/Will saves negate normally partial effects while conscious and awake; extraordinary.", qualification = "partial", execution = "partial", note = "Native Fortitude/Will half-or-partial successful-save negation for awake conscious Hexblade 3. Extraordinary benefit retained after loss of supernatural powers. Partial spell profile coverage and unusual nonspell effects remain unfinished.", anchor = "mettle" },
+  { level = 4, name = "Familiar", summary = "At Hexblade 4, familiar powers progress as a sorcerer three levels lower; only one familiar across granting classes.", qualification = "partial", execution = "partial", note = "Native familiar growth/acquisition/payment/loss/replacement/resurrection, actor/death binding, explicit HP/save-base/INT/natural-armor synchronization, attack terms, Improved Evasion, progression SR, nearby Alertness and one-cost Share Spells. Touch designation binds one charge at casting; willing and ordinary corporeal unwilling delivery retain caster parameters, resolve native defenses and retain misses with external action evidence. Finesse requires the familiar own feat. Verified ineligible-object contact and unavailable/orphan designation are handled. Exceptional defenses, full familiar turns, automatic synchronization/typed components, epic/unusual/player familiar profiles, historical replay, multi-class ownership and full body/resurrection statistics remain unfinished.", anchor = "summon_familiar" },
+  { level = 5, name = "Bonus Feat", summary = "Restricted bonus feat at 5, 10, 15 and 20; selection implementation pending.", qualification = "partial", execution = "partial", note = "Recorded dedicated 5/10/15/20 acquisitions for all printed feat families with same-school Spell Focus prerequisites and restricted typed school bindings. Current native effects/DC integration is connected; historical/retraining and mixed legacy repeat bindings remain unfinished.", anchor = "bonus_feat_5" },
+  { level = 7, name = "Greater Hexblade Curse", summary = "Curse penalty increases to four.", qualification = "partial", execution = "partial", note = "Native free-action curse, daily capacity, visible 60-foot targeting, native Will save, one-hour nonstacking 2/4/6 penalties and 24-hour successful-save immunity. Core attack/save/skill and melee weapon damage consumers plus Remove Curse are connected; ability checks, full ranged damage and remaining curse-removal paths remain unfinished.", anchor = "greater_hexblades_curse" },
+  { level = 10, anchor = "bonus_feat_10", name = "Bonus Feat", summary = "Second Hexblade bonus feat." },
+  { level = 12, name = "Aura of Unluck", summary = "Free-action supernatural attack miss chance; full execution pending.", qualification = "partial", execution = "partial", note = "Recorded free-action activation, daily uses, duration and frozen nonvisual 20% miss chance on incoming weapon and registered external ranged spell attacks. Shared miss resolution prevents damage before the check; full incoming spell/touch and suppression coverage remain unfinished.", anchor = "aura_of_unluck" },
+  { level = 15, anchor = "bonus_feat_15", name = "Bonus Feat", summary = "Third Hexblade bonus feat." },
+  { level = 19, name = "Dire Hexblade Curse", summary = "Curse penalty increases to six.", qualification = "partial", execution = "partial", note = "Native free-action curse, daily capacity, visible 60-foot targeting, native Will save, one-hour nonstacking 2/4/6 penalties and 24-hour successful-save immunity. Core attack/save/skill and melee weapon damage consumers plus Remove Curse are connected; ability checks, full ranged damage and remaining curse-removal paths remain unfinished.", anchor = "dire_hexblades_curse" },
+  { level = 20, anchor = "bonus_feat_20", name = "Bonus Feat & Aura of Unluck 3/day", summary = "Fourth Hexblade bonus feat and third daily use of Aura of Unluck." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "spontaneous"
+power = "arcane"
+slots = [
+  { level = 4, slots = [0, 0] },
+  { level = 5, slots = [0, 0] },
+  { level = 6, slots = [0, 1] },
+  { level = 7, slots = [0, 1] },
+  { level = 8, slots = [0, 1, 0] },
+  { level = 9, slots = [0, 1, 0] },
+  { level = 10, slots = [0, 1, 1] },
+  { level = 11, slots = [0, 1, 1, 0] },
+  { level = 12, slots = [0, 1, 1, 1] },
+  { level = 13, slots = [0, 1, 1, 1] },
+  { level = 14, slots = [0, 2, 1, 1, 0] },
+  { level = 15, slots = [0, 2, 1, 1, 1] },
+  { level = 16, slots = [0, 2, 2, 1, 1] },
+  { level = 17, slots = [0, 2, 2, 2, 1] },
+  { level = 18, slots = [0, 3, 2, 2, 1] },
+  { level = 19, slots = [0, 3, 3, 3, 2] },
+  { level = 20, slots = [0, 3, 3, 3, 3] },
+]
+known = [
+  { level = 4, slots = [0, 2] },
+  { level = 5, slots = [0, 2] },
+  { level = 6, slots = [0, 3] },
+  { level = 7, slots = [0, 3] },
+  { level = 8, slots = [0, 4, 2] },
+  { level = 9, slots = [0, 4, 2] },
+  { level = 10, slots = [0, 4, 3] },
+  { level = 11, slots = [0, 4, 3, 2] },
+  { level = 12, slots = [0, 4, 4, 3] },
+  { level = 13, slots = [0, 4, 4, 3] },
+  { level = 14, slots = [0, 4, 4, 4, 2] },
+  { level = 15, slots = [0, 4, 4, 4, 3] },
+  { level = 16, slots = [0, 4, 4, 4, 3] },
+  { level = 17, slots = [0, 5, 4, 4, 4] },
+  { level = 18, slots = [0, 5, 5, 4, 4] },
+  { level = 19, slots = [0, 5, 5, 5, 4] },
+  { level = 20, slots = [0, 5, 5, 5, 5] },
+]
+[classes.magic]
+first_spell_level = 1
+caster_level_formula = "floor(CASTINGLEVEL/2)*floor(min(CASTINGLEVEL,4)/4)"
+armored_casting = { light_from_level = 1, medium_from_level = 100, light_shield = false }
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light"], shields = [] },
+]
+feature_values = [
+  { at_level = 1, name = "Hexblade's Curse", values = { save_dc = "10+floor(CLASSLEVEL/2)+CHA", penalty = "if(CLASSLEVEL>=19,-6,if(CLASSLEVEL>=7,-4,-2))" }, daily_uses = "1+floor((CLASSLEVEL-1)/4)", classification = { kind = "supernatural", source = "CW p.6" } },
+  { at_level = 2, name = "Arcane Resistance", values = { save_bonus = "max(CHA,1)" }, classification = { kind = "supernatural", source = "CW p.7" } },
+  { at_level = 12, name = "Aura of Unluck", values = { miss_chance_percent = "20", duration_rounds = "3+max(CHA,0)" }, daily_uses = "1+floor((CLASSLEVEL-12)/4)", classification = { kind = "supernatural", source = "CW p.7" } },
+]
+
+[[classes]]
+id = "Samurai"
+name = "Samurai"
+zh_name = "武士"
+description = "Lawful armored warrior fighting with paired katana and wakizashi (daisho), Kiai Smite, iaijutsu speed, and Intimidate staredowns culminating in Frightful Presence."
+kind = "base"
+hit_die = 10
+max_level = 20
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Concentration", "Craft", "Diplomacy", "Intimidate", "Knowledge (History)", "Knowledge (Nobility and Royalty)", "Ride", "Sense Motive", "TYPE.Craft"]
+page = 8
+pending = ["Recorded. Complete bonus-feat prerequisite identity, physical ranged Kiai, fear overlaps, automatic weapon draw/sheath state, native Atonement ritual casting, historical advancement reconstruction and Ronin recovery remain unfinished. Daisho full attacks, Kiai, Staredown, sourced Frightful Presence and standing/DM prestige-exception controls have partial native execution."]
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+]
+features = [
+  { level = 1, name = "Daisho Proficiency", summary = "Gain Exotic Weapon Proficiency (bastard sword). Conditional daisho weapon identity and bonus-feat choice execution remain unfinished.", qualification = "partial", execution = "partial", note = "Native bastard-sword proficiency and one-handed setup eligibility at Samurai 1. Uses canonical weapon proficiency identity, including supported katana equivalents. Full bonus-feat prerequisite identity and daisho pair attack routines remain unfinished.", anchor = "daisho_proficiency" },
+  { level = 2, name = "Two Swords as One", summary = "Treat as Two-Weapon Fighting only while wielding katana and wakizashi; ignore feat prerequisites.", qualification = "partial", execution = "partial", note = "Native daisho full-round engine and per-strike form: restricted weapon identities, conditional off-hand counts, -2 two-weapon penalties, per-hand iteratives and off-hand Strength damage. Extra attacks, automatic draw/hand state and full per-strike precision declarations remain unfinished.", anchor = "two_swords_as_one" },
+  { level = 3, name = "Kiai Smite", summary = "Free-action shout empowers the next attack and damage by positive Charisma bonus, minimum +1; once daily.", qualification = "partial", execution = "partial", note = "Native engine and scene controls. Kiai supports native melee/touch/rays; physical ranged weapons remain unsupported. Staredown resolves sourced opposing level checks, actual size, immunities and one-round shaken; existing fear overlaps and complete external modifier decomposition remain unfinished. Lawful alignment and grave dishonor gate Charisma-dependent abilities.", anchor = "kiai_smite" },
+  { level = 5, name = "Iaijutsu Master", summary = "Treat as Quick Draw only when drawing katana or wakizashi.", qualification = "partial", execution = "partial", note = "Native one-time readiness initialization and actual-turn draw/sheath forms. Samurai 5 free-draw privilege is conditional on sourced daisho identity; sheathing remains a move action. Native level-20 drawing creates Frightful Presence. Automatic full hand occupancy, disarm/drop synchronization, general Quick Draw and drawing during movement remain unfinished.", anchor = "iaijutsu_master" },
+  { level = 6, name = "Staredown", summary = "Gain +4 on Intimidate checks and use the normal demoralize rules.", qualification = "partial", execution = "partial", note = "Native engine and scene controls. Kiai supports native melee/touch/rays; physical ranged weapons remain unsupported. Staredown resolves sourced opposing level checks, actual size, immunities and one-round shaken; existing fear overlaps and complete external modifier decomposition remain unfinished. Lawful alignment and grave dishonor gate Charisma-dependent abilities.", anchor = "staredown" },
+  { level = 7, name = "Kiai Smite", summary = "Two daily uses.", qualification = "partial", execution = "partial", note = "Native engine and scene controls. Kiai supports native melee/touch/rays; physical ranged weapons remain unsupported. Staredown resolves sourced opposing level checks, actual size, immunities and one-round shaken; existing fear overlaps and complete external modifier decomposition remain unfinished. Lawful alignment and grave dishonor gate Charisma-dependent abilities." },
+  { level = 8, name = "Improved Initiative", summary = "Gain Improved Initiative.", qualification = "partial", execution = "partial", note = "Native class addition. Progression does not prove ability execution. Staredown skill bonus observes lawful alignment and recorded dishonor; other abilities and advancement restrictions remain unfinished.", anchor = "improved_initiative" },
+  { level = 10, name = "Mass Staredown", summary = "One Intimidate check demoralizes all opponents within 30 feet as one standard action.", qualification = "partial", execution = "partial", note = "Native engine and scene controls. Kiai supports native melee/touch/rays; physical ranged weapons remain unsupported. Staredown resolves sourced opposing level checks, actual size, immunities and one-round shaken; existing fear overlaps and complete external modifier decomposition remain unfinished. Lawful alignment and grave dishonor gate Charisma-dependent abilities.", anchor = "mass_staredown" },
+  { level = 11, name = "Improved Two Swords as One", summary = "Treat as Improved Two-Weapon Fighting only with katana and wakizashi.", qualification = "partial", execution = "partial", note = "Native daisho full-round engine and per-strike form: restricted weapon identities, conditional off-hand counts, -2 two-weapon penalties, per-hand iteratives and off-hand Strength damage. Extra attacks, automatic draw/hand state and full per-strike precision declarations remain unfinished.", anchor = "improved_two_swords_as_one" },
+  { level = 12, name = "Kiai Smite", summary = "Three daily uses.", qualification = "partial", execution = "partial", note = "Native engine and scene controls. Kiai supports native melee/touch/rays; physical ranged weapons remain unsupported. Staredown resolves sourced opposing level checks, actual size, immunities and one-round shaken; existing fear overlaps and complete external modifier decomposition remain unfinished. Lawful alignment and grave dishonor gate Charisma-dependent abilities." },
+  { level = 14, name = "Improved Staredown", summary = "Demoralize opponents within 30 feet as a move action.", qualification = "partial", execution = "partial", note = "Native engine and scene controls. Kiai supports native melee/touch/rays; physical ranged weapons remain unsupported. Staredown resolves sourced opposing level checks, actual size, immunities and one-round shaken; existing fear overlaps and complete external modifier decomposition remain unfinished. Lawful alignment and grave dishonor gate Charisma-dependent abilities.", anchor = "improved_staredown" },
+  { level = 16, name = "Greater Two Swords as One", summary = "Treat as Greater Two-Weapon Fighting only with katana and wakizashi.", qualification = "partial", execution = "partial", note = "Native daisho full-round engine and per-strike form: restricted weapon identities, conditional off-hand counts, -2 two-weapon penalties, per-hand iteratives and off-hand Strength damage. Extra attacks, automatic draw/hand state and full per-strike precision declarations remain unfinished.", anchor = "greater_two_swords_as_one" },
+  { level = 17, name = "Kiai Smite", summary = "Four daily uses.", qualification = "partial", execution = "partial", note = "Native engine and scene controls. Kiai supports native melee/touch/rays; physical ranged weapons remain unsupported. Staredown resolves sourced opposing level checks, actual size, immunities and one-round shaken; existing fear overlaps and complete external modifier decomposition remain unfinished. Lawful alignment and grave dishonor gate Charisma-dependent abilities." },
+  { level = 20, name = "Frightful Presence", summary = "Drawing a blade triggers Will DC 20 + Charisma modifier within 30 feet. Foes of 4 HD or less panic, 5–19 HD become shaken, for 4d6 rounds; 20+ HD immune. Successful saves protect against this Samurai for 24 hours.", qualification = "partial", execution = "partial", note = "Native blade-draw trigger, frozen HD/DC/recipient set and consecutive per-recipient fear saves/4d6 outcomes with same-source 24-hour immunity. Actual equipment draw action is externally sourced; existing fear overlap and full draw/sheath state remain unfinished.", anchor = "frightful_presence" },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = ["Bastard Sword"], armor = ["light", "medium", "heavy"], shields = [] },
+]
+bonus_feats = [
+  { level = 8, feat = "Improved Initiative" },
+]
+feature_values = [
+  { at_level = 3, name = "Kiai Smite", values = { bonus = "max(CHA,1)" }, daily_uses = "if(CLASSLEVEL>=17,4,if(CLASSLEVEL>=12,3,if(CLASSLEVEL>=7,2,1)))", classification = { kind = "extraordinary", source = "CW p.9" } },
+  { at_level = 6, name = "Staredown", values = { intimidate_bonus = "4", range_feet = "30" }, classification = { kind = "extraordinary", source = "CW p.10" } },
+  { at_level = 20, name = "Frightful Presence", values = { save_dc = "20+CHA", radius_feet = "30" }, classification = { kind = "extraordinary", source = "CW p.10" } },
+]
+
+[[classes]]
+id = "Swashbuckler"
+name = "Swashbuckler"
+zh_name = "游荡剑客"
+description = "Agile, lightly armored duelist combining full BAB, bonus Weapon Finesse, Int-to-damage Insightful Strike, scaling Grace and Dodge bonuses, Acrobatic Charge, and ability-damaging criticals."
+kind = "base"
+hit_die = 10
+max_level = 20
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = ["Balance", "Bluff", "Climb", "Craft", "Diplomacy", "Escape Artist", "Jump", "Profession", "Sense Motive", "Swim", "Tumble", "Use Rope", "TYPE.Craft", "TYPE.Profession"]
+page = 11
+pending = ["Native class features now have supported execution paths, including equipped-weapon land Acrobatic Charge. This is not complete class execution: failed traversal, other charge modes, other saves and physical-ranged Lucky, situational checks/tasks, full attack-aware AC, per-strike full-attack/charge-flank choices, custom finesse/precision immunity data and nonspell Enchantment retries remain incomplete."]
+features = [
+  { level = 1, name = "Weapon Finesse", summary = "Gain Weapon Finesse at class level 1 without its usual prerequisites.", anchor = "weapon_finesse" },
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Simple and martial weapons, light armor; no shield proficiency." },
+  { level = 2, name = "Grace", summary = "Competence Reflex bonus +1/+2/+3 at class levels 2/11/20; requires light or no armor and a light load.", qualification = "partial", execution = "partial", note = "Native execution: Grace uses typed competence stacking and recorded armor/load eligibility; critical riders use the shared melee and ability-damage path; Slippery Mind shares one source-bound retry with Rogue grants. Ranged critical delivery, nonspell Enchantment retries and complete class execution remain pending.", anchor = "grace" },
+  { level = 3, name = "Insightful Strike", summary = "Add positive Intelligence to finesse-eligible weapon damage; precision-immune targets and restrictive armor/load exclude it.", qualification = "partial", execution = "partial", note = "Native Insightful Strike uses positive Intelligence, recorded armor/load eligibility, standard finesse-compatible melee/natural weapon profiles and target immunity; it shares critical/DR damage calculation. Acrobatic Skill Mastery permits stressed Jump/Tumble take 10 through the common skill resolver. Custom finesse/precision immunity data, ranged delivery and complete class execution remain pending.", anchor = "insightful_strike" },
+  { level = 5, name = "Dodge Bonus", summary = "During an action, choose one opponent for a melee-only dodge AC bonus of +1 per five class levels; armor/load limits apply.", qualification = "partial", execution = "partial", note = "Native opponent designation and attack-specific melee dodge contribution enforce armor/load, Dexterity and current-state restrictions. It is separate from a Dodge feat target. Full hit/miss resolution and externally included AC provenance remain pending.", anchor = "dodge_bonus" },
+  { level = 7, name = "Acrobatic Charge", summary = "Charge through qualifying difficult terrain or allied obstructions; required movement skill checks still apply.", qualification = "partial", execution = "partial", note = "Native full-round land charge executes movement, one equipped-weapon attack with +2 and -2 AC until next actual own turn. Swashbuckler 7 permits declared difficult terrain/allied obstructions. Route geometry, successful traversal/reaction facts, failed movement, other charge modes and full action budgeting remain incomplete.", anchor = "acrobatic_charge" },
+  { level = 8, name = "Improved Flanking", summary = "While flanking, use +4 attack instead of +2; the flanking partner does not inherit this increase.", qualification = "partial", execution = "partial", note = "Recorded next-melee flank facts replace the ordinary +2 with +4 for Swashbuckler 8 on native weapon/natural and unwilling touch attack/confirmation rolls. Partner geometry, threat, anti-flanking defenses and full-attack per-strike inputs remain explicit boundaries.", anchor = "improved_flanking" },
+  { level = 10, name = "Dodge Bonus", summary = "During an action, choose one opponent for a melee-only dodge AC bonus of +1 per five class levels; armor/load limits apply.", qualification = "partial", execution = "partial", note = "Native opponent designation and attack-specific melee dodge contribution enforce armor/load, Dexterity and current-state restrictions. It is separate from a Dodge feat target. Full hit/miss resolution and externally included AC provenance remain pending." },
+  { level = 11, name = "Grace", summary = "Competence Reflex bonus +1/+2/+3 at class levels 2/11/20; requires light or no armor and a light load.", qualification = "partial", execution = "partial", note = "Native execution: Grace uses typed competence stacking and recorded armor/load eligibility; critical riders use the shared melee and ability-damage path; Slippery Mind shares one source-bound retry with Rogue grants. Ranged critical delivery, nonspell Enchantment retries and complete class execution remain pending.", anchor = "lucky" },
+  { level = 11, name = "Lucky", summary = "Once daily, replace a failed attack, skill, ability or saving throw with a mandatory reroll.", qualification = "partial", execution = "partial", note = "Recorded Lucky supports native melee/touch/single-ray/Eldritch Blast attacks, main spell saves, supported poison stages, Slippery Mind retries and source-identified skill/ordinary ability checks, sharing one daily use and mandatory replacement. Other saves, physical ranged weapons, multiple rays, situational modifiers, task consequences, ordering and after-commit replacement remain incomplete." },
+  { level = 13, name = "Acrobatic Skill Mastery", summary = "At class level 13, Jump and Tumble may use take 10 despite stress or distractions.", qualification = "partial", execution = "partial", note = "Native Insightful Strike uses positive Intelligence, recorded armor/load eligibility, standard finesse-compatible melee/natural weapon profiles and target immunity; it shares critical/DR damage calculation. Acrobatic Skill Mastery permits stressed Jump/Tumble take 10 through the common skill resolver. Custom finesse/precision immunity data, ranged delivery and complete class execution remain pending.", anchor = "acrobatic_skill_mastery" },
+  { level = 14, name = "Weakening Critical", summary = "A confirmed critical adds two Strength damage, subject to critical-hit immunity.", qualification = "partial", execution = "partial", note = "Native execution: Grace uses typed competence stacking and recorded armor/load eligibility; critical riders use the shared melee and ability-damage path; Slippery Mind shares one source-bound retry with Rogue grants. Ranged critical delivery, nonspell Enchantment retries and complete class execution remain pending.", anchor = "weakening_critical" },
+  { level = 15, name = "Dodge Bonus", summary = "During an action, choose one opponent for a melee-only dodge AC bonus of +1 per five class levels; armor/load limits apply.", qualification = "partial", execution = "partial", note = "Native opponent designation and attack-specific melee dodge contribution enforce armor/load, Dexterity and current-state restrictions. It is separate from a Dodge feat target. Full hit/miss resolution and externally included AC provenance remain pending." },
+  { level = 17, name = "Slippery Mind", summary = "After failing against Enchantment, gain one retry one round later at the same DC.", qualification = "partial", execution = "partial", note = "Native Swashbuckler/Rogue Slippery Mind grants share one source-bound, delayed spell-save retry. Current save bonuses, eligible Countersong, optional failed-save Lucky replacement, survival checks and source cleanup apply. Nonspell Enchantment and other effect representations remain incomplete.", anchor = "slippery_mind" },
+  { level = 19, name = "Wounding Critical", summary = "A confirmed critical adds two Constitution damage alongside Weakening Critical, subject to critical-hit immunity.", qualification = "partial", execution = "partial", note = "Native execution: Grace uses typed competence stacking and recorded armor/load eligibility; critical riders use the shared melee and ability-damage path; Slippery Mind shares one source-bound retry with Rogue grants. Ranged critical delivery, nonspell Enchantment retries and complete class execution remain pending.", anchor = "wounding_critical" },
+  { level = 20, name = "Dodge Bonus", summary = "During an action, choose one opponent for a melee-only dodge AC bonus of +1 per five class levels; armor/load limits apply.", qualification = "partial", execution = "partial", note = "Native opponent designation and attack-specific melee dodge contribution enforce armor/load, Dexterity and current-state restrictions. It is separate from a Dodge feat target. Full hit/miss resolution and externally included AC provenance remain pending." },
+  { level = 20, name = "Grace", summary = "Competence Reflex bonus +1/+2/+3 at class levels 2/11/20; requires light or no armor and a light load.", qualification = "partial", execution = "partial", note = "Native execution: Grace uses typed competence stacking and recorded armor/load eligibility; critical riders use the shared melee and ability-damage path; Slippery Mind shares one source-bound retry with Rogue grants. Ranged critical delivery, nonspell Enchantment retries and complete class execution remain pending." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light"], shields = [] },
+]
+bonus_feats = [
+  { level = 1, feat = "Weapon Finesse" },
+]
+feature_values = [
+  { at_level = 2, name = "Grace", values = { reflex_bonus = "if(CLASSLEVEL>=20,3,if(CLASSLEVEL>=11,2,1))", reflex = "1+floor(CLASSLEVEL/11)+floor(CLASSLEVEL/20)" }, classification = { kind = "extraordinary", source = "CW p.12" } },
+  { at_level = 3, name = "Insightful Strike", values = { damage_bonus = "max(INT,0)" }, classification = { kind = "extraordinary", source = "CW p.12" } },
+  { at_level = 5, name = "Dodge Bonus", values = { dodge_ac = "floor(CLASSLEVEL/5)", ac = "floor(CLASSLEVEL/5)" }, classification = { kind = "extraordinary", source = "CW p.12" } },
+  { at_level = 11, name = "Lucky", values = { rerolls = "1" }, daily_uses = "1", classification = { kind = "extraordinary", source = "CW p.12" } },
+]
+

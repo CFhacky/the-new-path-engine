@@ -1,0 +1,199 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Pool of Radiance: Attack on Myth Drannor (WotC 2000) — Appendices 3 & 4
+# Mythal Template, Magic Items & Relics
+#
+# Cross-Book Canonical 3.5e Deduplication Notes (Omitted Reprints):
+#   - Monsters (Appendix 4, pp. 82–85):
+#       * `Alhoon` -> `lords_of_madness/races_and_monsters.toml`
+#       * `Deepspawn` -> `lost_empires_of_faerun/spells_items_monsters.toml`
+#       * `Dragonkin` -> `draconomicon/monsters.toml`
+#   - Magic Items (Appendix 3, pp. 77–81):
+#       * `Claw Bracer` -> `frcs/equipment_and_monsters.toml`
+#       * `Dragonskull Talisman`, `Knife of the Bowyer`, `Mirror Mask` ->
+#         `magic_of_faerun/wondrous_a_m.toml`
+#       * `Ring of Dragons` -> `magic_of_faerun/rings_rods_staves_and_artifacts.toml`
+#       * `Scimitar of the Fool` -> `magic_of_faerun/specific_arms.toml`
+#       * `Hammer of the Weaponsmith`, `Tongs of the Armorer` ->
+#         `races_of_faerun/spells_and_equipment.toml`
+#       * `Dove's Harp` -> `magic_item_compendium/items_wondrous_a_d.toml`
+#       * `Fanged Mask` -> `magic_item_compendium/items_wondrous_e_m.toml`
+#       * `Staff of Night`, `Staff of Vision` -> `complete_arcane/equipment.toml`
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Myth Drannor Template (1 Entry, pp. 84–85)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Mythal Ghost"
+name = "Mythal Ghost"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Augmented"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired", "Ghost"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "Racial", source = { source = "Pool of Radiance: Attack on Myth Drannor, p.85", reason = "Mythal Ghost silent glide" } } }, source = { source = "Pool of Radiance: Attack on Myth Drannor, p.85", reason = "Mythal Ghost Move Silently" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Fly 50 ft. (Average), Full Base Creature HP & Physical Weapon/Item Manipulation (Cannot Speak or Cast Spells)" }, source = { source = "Pool of Radiance: Attack on Myth Drannor, p.84", reason = "Mythal Ghost projection traits" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Mind-Affecting, Cold, Fire, Negative Energy, Level Drain, and Turn/Undead-Targeting Effects (Requires no Air or Food)" }, source = { source = "Pool of Radiance: Attack on Myth Drannor, p.85", reason = "Mythal Ghost immunities" } },
+]
+summary = "Acquired Undead (Augmented) soul-echo template projected by a creature that has spent >9 consecutive days inside Myth Drannor's mythal when reduced below 10% HP or immobilized. Retains base attacks, physical gear use, and full normal HP; gains Fly 50 ft. (average), +20 racial Move Silently, cannot speak or cast spells, and is immune to mind-affecting, cold, fire, negative energy, energy drain, and Turn Undead. CR +1; LA —."
+page = 84
+
+# ------------------------------------------------------------------------------
+# Section 2: Myth Drannor Magic Items, Weapons & Relics (12 Entries, pp. 77–81)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Blueglow Moss"
+name = "Blueglow Moss"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Mythal-sustained luminescent moss of Myth Drannor (cannot survive outside a mythal). Glows with blue faerie fire at night and heals 1d4 hp per continuous hour of rest; 6+ continuous hours cure disease and grant (while remaining inside the mythal) at-will darkvision, levitate (self + 25 lb./interval up to 1,000 lb.), detect poison + immediate awareness of bodily afflictions, and +2 resistance on saves vs. petrification and polymorph, plus regenerate after 12 cumulative hours."
+page = 77
+
+[[equipment]]
+id = "Bracers of Immobility"
+name = "Bracers of Immobility"
+cost_gp = 4000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Cursed"]
+slot = "wrist"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Resistance", source = { source = "Pool of Radiance: Attack on Myth Drannor, p.77", reason = "Bracers of Immobility" } } }, source = { source = "Pool of Radiance: Attack on Myth Drannor, p.77", reason = "Bracers of Immobility saves" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = -2, denominator = 1 }, bonus_type = "Penalty", source = { source = "Pool of Radiance: Attack on Myth Drannor, p.77", reason = "Bracers of Immobility curse" } } }, source = { source = "Pool of Radiance: Attack on Myth Drannor, p.77", reason = "Bracers of Immobility AC penalty" } },
+]
+summary = "Moderate abjuration, CL 6th (Cursed). Pair of bracers granting a +2 resistance bonus on all saving throws while imposing a -2 penalty to Armor Class; once donned, cannot be removed without remove curse."
+page = 77
+
+[[equipment]]
+id = "Orbakh's Bone Mantle"
+name = "Orbakh's Bone Mantle"
+cost_gp = 27000.0
+weight_lb = 5.0
+armor_bonus = 4
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Moderate abjuration [Evil], CL 8th. Wired harness of engraved bone disks and spheres worn over clothing with 0% arcane spell failure, granting a continuous +4 armor bonus to AC and 1/day protection from good (bestows 1 persistent negative level on good wearers)."
+page = 78
+
+[[equipment]]
+id = "Orbakh's Ivory Scepter"
+name = "Orbakh's Ivory Scepter"
+cost_gp = 50000.0
+weight_lb = 4.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "Strong necromancy [Evil], CL 12th (50 charges; 41 charges in Orbakh's crypt). Skull-topped elephant-ivory short staff casting detect undead (1 charge), maximized disrupt undead (1 charge), heightened 6th-level shatter DC 19 (2 charges), halt undead (2 charges), and maximized vampiric touch (2 charges); bestows 1 persistent negative level on good holders."
+page = 78
+
+[[equipment]]
+id = "Potion of Dracolich Transformation"
+name = "Potion of Dracolich Transformation"
+cost_gp = 10000.0
+weight_lb = 8.0
+type_tags = ["Magic", "Potion", "Consumable"]
+slot = "none"
+summary = "Moderate necromancy [Evil], CL 9th. Cult of the Dragon elixir brewed from seven arcane ingredients (including vampire blood and ghost ichor) that transforms an evil dragon with a prepared phylactery into a Dracolich; acts as a lethal ingested poison (Fort DC 25, 2d6 Con / 2d6 Con) to any non-dragon."
+page = 78
+
+[[equipment]]
+id = "Rothilion's Staff of Justice"
+name = "Rothilion's Staff of Justice"
+cost_gp = 30000.0
+weight_lb = 4.0
+type_tags = ["Magic", "Staff", "Weapon", "Simple", "Melee", "Bludgeoning", "Double", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Quarterstaff"
+summary = "Strong conjuration/evocation [Good], CL 12th (50 charges; 12 charges in Rothilion's crypt). Unassuming +2 quarterstaff casting light (1 charge), 5-missile magic missile (1 charge), see invisibility (1 charge), and dimension door (2 charges); bestows 1 persistent negative level on evil holders."
+page = 78
+
+[[equipment]]
+id = "Spectral Blade"
+name = "Spectral Blade"
+cost_gp = 10000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "Slashing", "Specific", "Sword"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Longsword"
+summary = "Faint necromancy, CL 5th. Bone sword hilt carved from a creature that died violently; when grasped, projects a faerie fire-bright blade of light resolving attacks as melee touch attacks that deliver a chill touch spell."
+page = 79
+
+[[equipment]]
+id = "Winged Mask"
+name = "Winged Mask"
+cost_gp = 36000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "head"
+summary = "Faint transmutation, CL 5th. Feathered full-face mask granting fly at will (carrying the wearer plus up to 50 lb. while glowing with white light); if grappled or overloaded in mid-flight, bears the wearer safely to the ground via feather fall."
+page = 79
+
+[[equipment]]
+id = "Winter's Eye"
+name = "Winter's Eye"
+cost_gp = 18315.0
+weight_lb = 4.0
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "Slashing", "Specific", "Sword"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Longsword"
+summary = "Moderate evocation, CL 8th. Cult of the Dragon commander Ellis's +2 frost longsword (+1d6 cold damage) layered with harmless continual flame spells so its illusory fire tricks foes into warding against fire rather than cold."
+page = 79
+
+[[equipment]]
+id = "The Testament of Jade"
+name = "The Testament of Jade"
+cost_gp = 0.0
+weight_lb = 5.0
+type_tags = ["Magic", "Artifact", "Wondrous"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.WIS,CHA", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "Pool of Radiance: Attack on Myth Drannor, p.79", reason = "The Testament of Jade" } } }, source = { source = "Pool of Radiance: Attack on Myth Drannor, p.79", reason = "The Testament of Jade Wis/Cha" } },
+]
+summary = "Strong conjuration [Good], CL 20th (Minor Artifact of Lathander). Jade-encrusted green leather holy tome granting a good cleric bearer (when all pages are intact) +1 enhancement to Wisdom and Charisma, protection from evil 1/day, cure light wounds 3/day, cure moderate wounds 2/day, cure serious wounds 1/day, heal 1/tenday, and (for NG clerics sacrificing 5 hp) raise dead 1/tenday; inflicts 2 negative levels on evil bearers."
+page = 79
+
+[[equipment]]
+id = "Jump Dagger"
+name = "Jump Dagger"
+cost_gp = 16052.0
+weight_lb = 1.0
+type_tags = ["Magic", "Weapon", "Simple", "Melee", "Ranged", "Thrown", "Piercing", "Slashing", "Finesseable", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Dagger"
+summary = "Faint transmutation, CL 5th. +1 dagger that functions continuously as a ring of feather falling while grasped, grants jump once every other round, and can gently propel a touched object weighing <=5 lb. up to 30 feet in any direction (held items require a Strike a Weapon touch, Will DC 11 and Str DC 15 to retain)."
+page = 81
+
+[[equipment]]
+id = "Skull Mask"
+name = "Skull Mask"
+cost_gp = 50000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "head"
+summary = "Faint abjuration/necromancy, CL 5th (Myth Drannor precursor to Magic of Faerun's White Skull Mask). Black-eyed skull mask transforming the wearer's visage into a skull, granting +4 morale bonus on saves vs. disease, fear, and paralysis, immunity to life-draining attacks, instant recognition of whether any viewed target is alive, dead, undead, or inanimate, and causing undead to attack the wearer preferentially."
+page = 81

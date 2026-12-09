@@ -1,0 +1,577 @@
+"""40K Roleplay Codex rows made executable (scripts/importers/codex_wh40krp.py).
+
+Runs without the private Codex export: the committed tables carry the parsed
+stat-block numbers, the hand translations and a sha256 of each row's full
+text. When the export is present (CODEX_EXPORT or the default private path),
+the receipts and the stat-block parse are checked against it.
+"""
+
+import copy
+import json
+import os
+import sys
+import unittest
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "scripts"), str(ROOT / "tests")]
+
+import characters  # noqa: E402
+import kernel_bridge as bridge  # noqa: E402
+import roster as r  # noqa: E402
+from native_gate import NATIVE, kernel  # noqa: E402
+
+from scripts.importers import codex_wh40krp as c  # noqa: E402
+from scripts.importers.codex_wh40krp_lib import hand, idioms, statblock, translate  # noqa: E402
+
+CONTROLS = ROOT / "examples" / "characters" / "controls"
+EXPORT = Path(os.environ.get("CODEX_EXPORT", ROOT.parent / "private" / "codex-build" / "engine_data.json"))
+
+
+def dumps(x):
+    return json.dumps(x, sort_keys=True)
+
+
+class Idioms(unittest.TestCase):
+    def test_hit_and_test_chances_match_the_d100_source(self):
+        # Standard Attack (+10) at WS 30 hits 40% of the time: d20 + 3 >= 15.
+        self.assertEqual(idioms.attack(30), 2)
+        self.assertEqual((21 - (idioms.AC - idioms.attack(30))) * 5, 40)
+        # A Challenging test at 50 succeeds 50%: d20 + 4 >= 15.
+        self.assertEqual(idioms.save(50), 4)
+        self.assertEqual((21 - (idioms.REFERENCE_DC - idioms.save(50))) * 5, 50)
+
+    def test_scales(self):
+        self.assertEqual(idioms.hp(12), 60)
+        self.assertEqual(idioms.damage(1, 10, 3), ("2d10", 6))
+        self.assertEqual(idioms.defense(50), 10)
+        self.assertEqual(idioms.defense(0), 0)
+        self.assertEqual(idioms.feet(100), 328)
+        self.assertEqual(idioms.speed(6), 20)
+
+    def test_power_roll_threshold(self):
+        # Psy Rating 1, WP Bonus 3, Threshold 6: d10 >= 3 is 80%, 16/20 on d20.
+        self.assertEqual(c.threshold(1, 3, 6), 16 - 6)
+        self.assertEqual(c.focus(40, 3, 0), 55 // 5 - 6)
+
+
+class StatBlock(unittest.TestCase):
+    # A constructed block in the published layout (not book text).
+    BLOCK = ("Test Trooper Profile\nMove: 3/6/9/18\nWounds: 12\n"
+             "Skills: Awareness (Per), Dodge (Ag) +10.\nTalents: Swift Attack.\n"
+             "Traits: Unnatural Toughness (x2).\n"
+             "Armour: Flak armour (Body 4, Arms 3).\n"
+             "Weapons: Lasgun (100m; S/3/–; 1d10+3 E; Pen 0; Clip 60; Reliable), "
+             "knife (1d5+3† R; Primitive) or bolt pistol (30m; S/2/–; 1d10+5 X; Pen 4).\n"
+             "Gear: Nothing.\n")
+
+    def test_reads_every_field(self):
+        fields = dict(ws="35", bs="40", s="30", t="35", ag="30", int="20", per="30", wp="30", fel="20")
+        s = statblock.parse(fields, self.BLOCK)
+        self.assertEqual(s["wounds"], 12)
+        self.assertEqual(s["move"], [3.0, 6.0])
+        self.assertEqual(s["armour"], 4)
+        self.assertEqual(s["unnatural"]["t"], ("x", 2))
+        self.assertEqual(s["dodge"], 10)
+        self.assertTrue(s["swift_attack"])
+        names = [w["name"] for w in s["weapons"]]
+        self.assertEqual(names, ["Lasgun", "knife", "bolt pistol"])
+        las, knife, bolt = s["weapons"]
+        self.assertEqual((las["dice"], las["faces"], las["bonus"], las["range"], las["single"]),
+                         (1, 10, 3, 100.0, True))
+        self.assertTrue(knife["melee"])
+        self.assertEqual(bolt["pen"], 4)
+
+    def test_card(self):
+        fields = dict(ws="35", bs="40", s="30", t="35", ag="30", int="20", per="30", wp="30", fel="20")
+        entry = dict(name="Test Trooper", book="Dark Heresy: Constructed", page=1, sha256="0" * 64,
+                     stats=json.loads(json.dumps(statblock.parse(fields, self.BLOCK))))
+        card, actor = c.creature_card(entry)
+        self.assertEqual(card["hp"], 60)
+        self.assertEqual(card["dr"], 4 + 6)  # AP 4 + TB 3 x 2
+        self.assertEqual(card["abilities"]["Lasgun"]["effects"][0],
+                         dict(op="profile", accuracy=idioms.attack(40), dice="2d10", bonus=6,
+                              ranged=True, max_range=328))
+        self.assertEqual(card["abilities"]["Knife"]["effects"][0]["offsets"], [0, 0])
+        # Pen 4 and the Flak armour's locations reach the card (test_warhammer_primitives).
+        self.assertEqual(card["armour"], {"points": dict(head=0, arms=3, body=4, legs=0),
+                                          "table": "40k"})
+        self.assertFalse(any("Pen" in x for x in card["omitted"]))
+        self.assertEqual(card["abilities"]["Bolt pistol"]["effects"][0]["pen"], 4)
+        self.assertIs(card["abilities"]["Knife"]["effects"][0]["primitive"], True)
+        # Only War and Black Crusade print Primitive (X), a damage die cap:
+        # their Primitive weapons do not double Armour Points.
+        other, _ = c.creature_card(dict(entry, book="Black Crusade: Constructed"))
+        self.assertNotIn("primitive", other["abilities"]["Knife"]["effects"][0])
+        self.assertIn("Knife: Primitive (X) damage die cap not applied", other["omitted"])
+        self.assertEqual(card["dodge"], idioms.defense(40))
+        self.assertEqual(actor, dict(speed=20))
+
+    def test_daemonic_tb_without_total_tb_line(self):
+        block = self.BLOCK.replace("Traits: Unnatural Toughness (x2).", "Traits: Daemonic (TB 14), Fear 4.")
+        fields = dict(ws="81", bs="42", s="65", t="72", ag="69", int="65", per="75", wp="75", fel="75")
+        self.assertEqual(statblock.parse(fields, block)["total_tb"], 14)
+
+    def test_split_characteristic_row_is_refused(self):
+        # "22 2 3 24 ..." : a two-digit cell split in two shifts every later column.
+        fields = dict(ws="22", bs="2", s="3", t="24", ag="34", int="26", per="29", wp="25", fel="22")
+        s = statblock.parse(fields, self.BLOCK)
+        self.assertEqual(s["split_cells"], ["bs", "s"])
+        self.assertIsNone(s["characteristics"]["t"])
+        entry = dict(name="Split", book="Constructed", page=1, sha256="0" * 64, stats=s)
+        with self.assertRaises(c.Unsupported):
+            c.creature_card(entry)
+        # A split Fel cell (the last column) is blanked but does not block the card.
+        fields.update(bs="23", s="24", t="34", fel="4")
+        s = statblock.parse(fields, self.BLOCK)
+        self.assertIsNone(s["characteristics"]["fel"])
+        c.creature_card(dict(entry, stats=s))
+
+
+class HandRead(unittest.TestCase):
+    """Adversaries, weapons and powers read by hand (codex_wh40krp_lib/hand.py,
+    WEAPON_HAND, translate.GAPS)."""
+
+    def test_unarmed_only_block_fights_with_the_core_unarmed_attack(self):
+        fields = dict(ws="30", bs="30", s="40", t="30", ag="30", int="30", per="30", wp="30", fel="30")
+        stats = statblock.parse(fields, "Movement: 3/6/9/18\nWounds: 8\nWeapons: None.\n")
+        entry = dict(name="Clerk", book="Dark Heresy: Constructed", page=1, sha256="0" * 64, stats=stats)
+        with self.assertRaises(c.Unsupported):
+            c.creature_card(entry)
+        card, _ = c.creature_card(dict(entry, stats=dict(stats, unarmed_only=True),
+                                       hand=dict(source="constructed", omitted=["x not applied"])))
+        unarmed = card["abilities"]["Unarmed"]["effects"][0]
+        self.assertEqual((unarmed["dice"], unarmed["bonus"], unarmed["primitive"]), ("2d5", 2, True))
+        self.assertIn("x not applied", card["omitted"])
+
+    def test_hand_entries_reach_the_committed_table(self):
+        for key, item in hand.HAND.items():
+            entry = c.adversaries()[key]
+            self.assertEqual(entry["hand"]["source"], item["source"])
+            for k, v in item["stats"].items():
+                self.assertEqual(json.loads(json.dumps(entry["stats"][k])), json.loads(json.dumps(v)), key)
+        self.assertTrue(c._result("wh40krp_adversary", "Only War: Enemies of the Imperium",
+                                  "Adult Cuyavale Drakon")[0])
+        self.assertEqual(c._result("wh40krp_adversary", "Deathwatch: The Jericho Reach", "Adept Bhrawk"),
+                         (False, hand.BLOCKED["wh40krp_adversary|deathwatch the jericho reach|adept bhrawk"]))
+
+    def test_thrown_range_and_single_shot_weapons(self):
+        rule, _ = c.compile_weapon("Krak", characteristic=40, book="Rogue Trader — Core Rulebook",
+                                   strength_bonus=3)
+        self.assertEqual(rule["effects"][0]["max_range"], idioms.feet(9))
+        with self.assertRaises(ValueError):
+            c.compile_weapon("Krak", characteristic=40, book="Rogue Trader — Core Rulebook")
+        rule, _ = c.compile_weapon("Digi-las", characteristic=40, book="Dark Heresy — Ascension")
+        self.assertIs(rule["effects"][0]["once"], True)
+        self.assertEqual(c._result("wh40krp_weapon", "Rogue Trader — Core Rulebook", "Frag")[1],
+                         c.QUALITY_GAPS["blast"])
+
+    def test_harrier_imps_is_a_focus_power_test(self):
+        rule, receipt = c.compile_entry("wh40krp_psychic", "Harrier Imps",
+                                        "Black Crusade — Tome of Fate (WH40K Roleplay)", pr=3)
+        test = rule["effects"][0]
+        self.assertEqual((test["op"], test["stat"], test["modifier"], test["dos"]),
+                         ("test", "wp", 25, "plus_one"))
+        self.assertEqual({e["stat"]: e["value"] for e in test["effects"]},
+                         {"test.all": -10, "accuracy": -2, "defense": -1, "dodge": -1})
+        self.assertTrue(receipt["omitted"])
+
+    def test_verdicts_name_the_missing_mechanic(self):
+        gap = translate.verdict("wh40krp_psychic", "Only War — Core Rulebook (WH40K Roleplay)", "Assail")
+        self.assertEqual(gap, translate.PSY_PEN)
+        self.assertTrue(translate.verdict("wh40krp_psychic", "Dark Heresy — Core Rulebook (WH40K Roleplay)",
+                                          "Knack").startswith(translate.NO_FIGHT))
+
+    def test_batch_two_rows(self):
+        # Mind's Shadow: Psy Rating x 3, capped at +30, on Concealment and Silent Move.
+        for pr, bonus in ((3, 9), (12, 30)):
+            rule, _ = c.compile_entry("wh40krp_psychic", "Mind’s Shadow",
+                                      "Rogue Trader — The Navis Primer (WH40K Roleplay)", pr=pr)
+            test = rule["effects"][0]
+            self.assertEqual((test["modifier"], test["dos"]), (5 * pr, "tens"))
+            self.assertEqual({e["stat"]: e["value"] for e in test["effects"]},
+                             {"test.concealment": bonus, "test.silent_move": bonus})
+        # Flagellant is read from the OCR paragraph: the receipt pins it.
+        rule, receipt = c.compile_entry("wh40krp_talent", "Flagellant", "Dark Heresy Core Rulebook")
+        self.assertEqual({e["stat"] for e in rule["effects"]},
+                         {"test.mind_control", "test.malignancy"})
+        self.assertRegex(receipt["text_sha256"], r"^[0-9a-f]{64}$")
+        rule, _ = c.compile_entry("wh40krp_talent", "Heightened Senses", "Only War Core Rulebook",
+                                  sense="sound")
+        self.assertEqual(rule["effects"][0]["stat"], "test.sound")
+        self.assertEqual(translate.verdict("wh40krp_talent", "Only War Core Rulebook", "Gunslinger"),
+                         translate.TWO_WEAPON)
+        self.assertTrue(translate.verdict("wh40krp_talent", "Black Crusade Core Rulebook",
+                                          "Ferric Summons").startswith(translate.NO_FIGHT))
+
+    def test_batch_three_rows(self):
+        # Unarmed Warrior: 1d10-3+SB, Primitive; Unarmed Master (OW, BC):
+        # Deadly Natural Weapons, 1d10+SB without Primitive (OCR receipt).
+        rule, _ = c.compile_entry("wh40krp_talent", "Unarmed Warrior", "Rogue Trader Core Rulebook",
+                                  accuracy=3, sb=4)
+        p = rule["effects"][0]
+        self.assertEqual((p["dice"], p["bonus"], p.get("primitive")), ("2d10", 2, True))
+        rule, receipt = c.compile_entry("wh40krp_talent", "Unarmed Master", "Only War Core Rulebook",
+                                        accuracy=3, sb=4)
+        p = rule["effects"][0]
+        self.assertEqual((p["dice"], p["bonus"], p.get("primitive")), ("2d10", 8, None))
+        self.assertRegex(receipt["text_sha256"], r"^[0-9a-f]{64}$")
+        rule, _ = c.compile_entry("wh40krp_talent", "Rite of Pure Thought", "Deathwatch Core Rulebook")
+        self.assertEqual({e["stat"] for e in rule["effects"]}, {"test_pass.fear", "test_pass.pinning"})
+        rule, _ = c.compile_entry("wh40krp_talent", "Resistance", "Black Crusade Core Rulebook",
+                                  kind="fear")
+        self.assertEqual(rule["effects"][0]["stat"], "test.fear")
+        self.assertEqual(translate.verdict("wh40krp_talent", "Only War Core Rulebook", "Sidearm"),
+                         translate.TWO_WEAPON)
+        self.assertTrue(translate.verdict("wh40krp_talent", "Black Crusade Core Rulebook",
+                                          "Weapon Training").startswith(translate.PROFICIENCY))
+        self.assertTrue(translate.verdict("wh40krp_talent", "Only War Core Rulebook",
+                                          "Unarmed Warrior").startswith(
+            "needs primitive: damage die cap (Primitive X)"))
+
+    def test_batch_four_rows(self):
+        # Bio-lightning: the Dark Heresy Power Roll (Psy Rating d10 + WP Bonus
+        # against Threshold 14), 1d10 + WP Bonus Energy (doubled scale), one
+        # more bolt per 10 points of Overbleed.
+        rule, _ = c.compile_entry("wh40krp_psychic", "Bio-lightning", "Dark Heresy — Core Rulebook (WH40K Roleplay)",
+                                  pr=3, wpb=4)
+        roll = rule["effects"][0]
+        self.assertEqual((roll["op"], roll["dice"], roll["bonus"], roll["threshold"], roll["step"]),
+                         ("power_roll", "3d10", 4, 14, 10))
+        self.assertEqual(roll["effects"][0]["value"], "2d10+8")
+        self.assertEqual([t["effects"][0]["packets"] for t in roll["degrees"]], [1, 2])
+        # Fire Bolt: each Overbleed bolt (per 5 points) makes its own
+        # Willpower Test to strike.
+        rule, _ = c.compile_entry("wh40krp_psychic", "Fire Bolt", "Dark Heresy — Core Rulebook (WH40K Roleplay)",
+                                  pr=3, wpb=4)
+        tiers = rule["effects"][0]["degrees"]
+        self.assertEqual([len(t["effects"]) for t in tiers], [1, 2, 3, 4])
+        self.assertTrue(all(e["op"] == "test" for t in tiers for e in t["effects"]))
+        # Flesh Like Iron: TB +2, +1 per 5 Overbleed, at most double the bonus added.
+        rule, _ = c.compile_entry("wh40krp_psychic", "Flesh Like Iron",
+                                  "Dark Heresy — Disciples of the Dark Gods (WH40K Roleplay)", pr=3, wpb=4, tb=2)
+        self.assertEqual([t["effects"][0]["value"] for t in rule["effects"][0]["degrees"]],
+                         [2, 3, 4, 4])
+        # Chaos Mind: an Opposed Willpower Test, damage ignoring Armour and TB.
+        rule, _ = c.compile_entry("wh40krp_psychic", "Chaos Mind", "Rogue Trader — Into the Storm (WH40K Roleplay)",
+                                  pr=2)
+        test = rule["effects"][0]
+        self.assertEqual(test["opposed"], {"stat": "wp"})
+        self.assertNotEqual(test["effects"][0]["kind"], "physical")
+        # Cursed Oracle: the split characteristic row read by hand.
+        self.assertTrue(c._result("wh40krp_adversary", "Black Crusade: Core Rulebook",
+                                  "Cursed Oracle")[0])
+        self.assertEqual(translate.verdict("wh40krp_psychic", "Only War — Core Rulebook",
+                                           "Dominate"), translate.CONTROL)
+        self.assertTrue(translate.verdict("wh40krp_talent", "Dark Heresy Core Rulebook",
+                                          "Psychic Power").startswith("no combat effect"))
+
+
+    def test_batch_five_rows(self):
+        dh = "Dark Heresy — Core Rulebook (WH40K Roleplay)"
+        # Force Bolt: a Willpower Test hits for 1d10 + WP Bonus Impact
+        # (doubled scale), +1 per 5 points of Overbleed; range 10 m x WPB.
+        rule, _ = c.compile_entry("wh40krp_psychic", "Force Bolt", dh, pr=3, wpb=4)
+        roll = rule["effects"][0]
+        self.assertEqual((roll["threshold"], roll["step"]), (13, 5))
+        self.assertEqual([t["effects"][0]["effects"][0]["value"] for t in roll["degrees"]],
+                         ["2d10+8", "2d10+10", "2d10+12", "2d10+14", "2d10+16"])
+        # Force Barrage: one bolt per WP Bonus, one more per 5 Overbleed.
+        rule, _ = c.compile_entry("wh40krp_psychic", "Force Barrage", dh, pr=3, wpb=4)
+        self.assertEqual([len(t["effects"]) for t in rule["effects"][0]["degrees"]], [4, 5, 6])
+        # Psychic Crush: Opposed Willpower against Toughness, +2 per Degree.
+        rule, _ = c.compile_entry("wh40krp_psychic", "Psychic Crush", dh, pr=3, wpb=4)
+        test = rule["effects"][0]["effects"][0]
+        self.assertEqual(test["opposed"], {"stat": "t"})
+        self.assertEqual([t["effects"][0]["value"] for t in test["degrees"][:3]],
+                         ["2d10+8", "2d10+12", "2d10+16"])
+        # Inflict Pain: the target's failed Willpower Test, -10 to all Tests.
+        rule, _ = c.compile_entry("wh40krp_psychic", "Inflict Pain", dh, pr=3, wpb=4)
+        test = rule["effects"][0]["effects"][0]
+        self.assertEqual((test["target"], test["stat"]), ("other", "wp"))
+        self.assertEqual(test["fail"][0]["stat"], "test.all")
+        # Iron Arm (Only War): Unnatural S and T of half Psy Rating, rounded up.
+        rule, _ = c.compile_entry("wh40krp_psychic", "Iron Arm", "Only War — Core Rulebook (WH40K Roleplay)",
+                                  pr=3)
+        self.assertEqual([(e["stat"], e["value"]) for e in rule["effects"][0]["effects"]],
+                         [("char.tb", 2), ("char.sb", 2), ("char.ag", -10)])
+        # Might of Heroes: Strength + 5 x Psy Rating, at most 95.
+        rule, _ = c.compile_entry("wh40krp_psychic", "Might of Heroes",
+                                  "Deathwatch — Core Rulebook (WH40K Roleplay)", pr=8, s=70)
+        self.assertEqual(rule["effects"][0]["effects"][0]["value"], 25)
+        self.assertEqual(translate.verdict("wh40krp_psychic", "Rogue Trader — Core Rulebook",
+                                           "Force Bolt"), translate.BOLT_DODGE
+                         + "; knocked prone 1d5 m back on 3 Degrees")
+        self.assertTrue(translate.verdict("wh40krp_psychic", "Deathwatch — Core Rulebook",
+                                          "Mind Probe").startswith("source: no combat rule"))
+
+    def test_batch_six_rows(self):
+        dh = "Dark Heresy — Core Rulebook (WH40K Roleplay)"
+        rt = "Rogue Trader — Core Rulebook (WH40K Roleplay)"
+        # Seal Wounds: 1d10 + WP Bonus Damage removed (x 5 HP), another roll
+        # per 5 points of Overbleed.
+        rule, _ = c.compile_entry("wh40krp_psychic", "Seal Wounds", dh, pr=3, wpb=4)
+        roll = rule["effects"][0]
+        self.assertEqual((roll["threshold"], roll["step"]), (10, 5))
+        self.assertEqual([t["effects"][0]["value"] for t in roll["degrees"][:3]],
+                         ["5d10+20", "10d10+40", "15d10+60"])
+        # Telekinetic Crush: Opposed Willpower against Toughness, 1d10 + 2 per
+        # Psy Rating Impact (doubled), 10 m x Psy Rating.
+        rule, receipt = c.compile_entry("wh40krp_psychic", "Telekinetic Crush", rt, pr=3)
+        test = rule["effects"][0]
+        self.assertEqual(test["opposed"], {"stat": "t"})
+        self.assertEqual(test["effects"][0]["value"], "2d10+12")
+        self.assertIn("grappling", receipt["omitted"][0])
+        # Unnatural Healing: a Challenging Focus Power Test heals 1d10 + PR.
+        rule, _ = c.compile_entry("wh40krp_psychic", "Unnatural Healing",
+                                  "Black Crusade — Tome of Fate (WH40K Roleplay)", pr=4)
+        self.assertEqual(rule["effects"][0]["modifier"], 20)
+        self.assertEqual(rule["effects"][0]["effects"][0], {"op": "heal", "value": "5d10+20"})
+        # Time Distortion: -20 to hit the sorcerer (+4 AC) and a 50% miss.
+        rule, _ = c.compile_entry("wh40krp_psychic", "Time Distortion",
+                                  "Dark Heresy — Disciples of the Dark Gods (WH40K Roleplay)",
+                                  pr=3, wpb=4)
+        self.assertEqual([(e["stat"], e["value"]) for e in rule["effects"][0]["effects"]],
+                         [("ac", 4), ("concealment", 50)])
+        # Walking the Path: +10 to WS and BS Tests (attacks and Parry).
+        rule, _ = c.compile_entry("wh40krp_psychic", "Walking the Path", rt, pr=3)
+        self.assertEqual([(e["stat"], e["value"]) for e in rule["effects"][0]["effects"]],
+                         [("accuracy", 2), ("defense", 1)])
+        self.assertTrue(translate.verdict("wh40krp_psychic", "Only War", "Shockwave")
+                        .startswith(translate.BLAST_DODGE))
+        self.assertTrue(translate.verdict("wh40krp_psychic", "Dark Heresy — Core Rulebook",
+                                          "Torch").startswith("source: no combat rule"))
+
+    def test_batch_seven_rows(self):
+        # Combat Sense: Perception Bonus in place of Agility Bonus, only when higher.
+        rule, _ = c.compile_entry("wh40krp_talent", "Combat Sense", "Rogue Trader Core Rulebook",
+                                  agb=3, perb=5)
+        self.assertEqual(rule["effects"][0]["stat"], "initiative")
+        self.assertEqual(rule["effects"][0]["value"], 2)
+        rule, _ = c.compile_entry("wh40krp_talent", "Combat Sense", "Only War Core Rulebook",
+                                  agb=5, perb=3)
+        self.assertEqual(rule["effects"][0]["value"], 0)
+        # Combat Formation (OW): +1, and the Intelligence Bonus when higher.
+        rule, receipt = c.compile_entry("wh40krp_talent", "Combat Formation",
+                                        "Only War Core Rulebook", agb=3, intb=4)
+        self.assertEqual(rule["effects"][0]["value"], 2)
+        self.assertIn("allies", receipt["omitted"][0])
+        # Consumed by Spite: +10 Fear and mind control, +30 Intimidation.
+        rule, _ = c.compile_entry("wh40krp_talent", "Consumed by Spite",
+                                  "Dark Heresy: Disciples of the Dark Gods")
+        self.assertEqual({e["stat"]: e["value"] for e in rule["effects"]},
+                         {"test.fear": 10, "test.mind_control": 10, "test.intimidation": 30})
+        # Favoured by Fate: one more Fate Point.
+        rule, _ = c.compile_entry("wh40krp_talent", "Favoured by Fate", "Dark Heresy: Ascension")
+        self.assertEqual(rule["effects"][0], dict(op="mod", stat="fate", value=1,
+                                                  until="encounter",
+                                                  group="favoured-by-fate.fate"))
+        self.assertTrue(translate.verdict("wh40krp_talent", "Rogue Trader Core Rulebook",
+                                          "Berserk Charge").startswith("needs primitive: the 40K "
+                                                                       "Charge action"))
+        self.assertTrue(translate.verdict("wh40krp_talent", "Black Crusade Core Rulebook",
+                                          "Cold Hearted").startswith("source: no combat rule"))
+
+
+class Weapons(unittest.TestCase):
+    def test_lasgun(self):
+        rule, receipt = c.compile_weapon("Lasgun", characteristic=40, book="Dark Heresy — Core Rulebook")
+        self.assertEqual(rule["effects"][0], dict(op="profile", accuracy=4, dice="2d10", bonus=6,
+                                                  ranged=True, max_range=328))
+        self.assertEqual(receipt["no_engine_effect"], ["reliable"])
+
+    def test_pen_reaches_the_profile(self):
+        rule, receipt = c.compile_weapon("Boltgun", characteristic=40)
+        self.assertEqual(rule["effects"][0]["pen"], 4)
+        self.assertNotIn("primitive", rule["effects"][0])
+
+
+class Rows(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.counts, cls.gaps, _ = c.report()
+
+    def test_counts(self):
+        self.assertGreaterEqual(self.counts["wh40krp_adversary", True], 500)
+        self.assertGreaterEqual(self.counts["wh40krp_weapon", True], 60)
+        self.assertGreaterEqual(self.counts["wh40krp_talent", True], 25)
+        self.assertGreaterEqual(self.counts["wh40krp_psychic", True], 3)
+
+    def test_every_unconverted_row_names_a_gap(self):
+        for family, book, name in c.codex_rows():
+            ok, gap = c._result(family, book, name)
+            self.assertTrue(ok or gap, (family, name))
+
+    def test_registry_routes_to_this_converter(self):
+        from scripts import importers
+        # This converter claims the row; another converter that sorts first
+        # (the recovered-text one) may take it in the registry instead.
+        self.assertTrue(c.codex_converted("wh40k roleplay", "wh40krp_weapon",
+                                          "Dark Heresy — Core Rulebook", "Lasgun"))
+        self.assertTrue(importers.status("wh40k roleplay", "wh40krp_weapon",
+                                         "Dark Heresy — Core Rulebook", "Lasgun")[0]
+                        .endswith("_converted"))
+        self.assertFalse(c.codex_converted("35", "creature", "SRD 3.5", "Owlbear"))
+
+    def test_translated_rules_validate_and_have_receipts(self):
+        for label, entry in c.rules_table().items():
+            self.assertRegex(entry["sha256"], r"^[0-9a-f]{64}$")
+            if "rule" in entry:
+                family, book, name = entry["label"].split("|", 2)
+                rule, _ = c.compile_entry(family, name, book,
+                                          **{p: c.SAMPLE[p] for p in entry["params"]})
+                self.assertTrue(rule["effects"])
+            else:
+                self.assertTrue(entry["gap"])
+
+    def test_fighter_names(self):
+        names = c.creature_names()
+        self.assertGreaterEqual(len(names), 500)
+        self.assertIn("imperial-guardsman-40k", names)
+        report, actor, notes = c.fight_sheet("imperial-guardsman-40k")
+        self.assertTrue(report["ready"], report["errors"])
+        self.assertIn(c.FIXTURE_LABEL, notes)
+
+
+@unittest.skipUnless(EXPORT.is_file(), "private Codex export not present")
+class PrivateExport(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from scripts import rule_sources
+        cls.rows = list(rule_sources.exported(EXPORT))
+
+    def test_receipts_match_the_export(self):
+        self.assertEqual(c.check_receipts(self.rows), [])
+
+    def test_committed_parse_matches_the_export(self):
+        built = json.loads(json.dumps(c.build_adversaries(self.rows)))
+        want = c.adversaries()
+        if not c._source_repair.load(c.NAME):  # the private repair store is not here
+            built = {k: v for k, v in built.items() if "repair" not in want.get(k, {})}
+            want = {k: v for k, v in want.items() if "repair" not in v}
+        self.assertEqual(built, want)
+
+    def test_committed_rules_match_the_translator(self):
+        table = translate.build(self.rows, c.digest)
+        self.assertEqual(json.loads(json.dumps(table)), json.loads(c.RULES.read_text(encoding="utf8")))
+
+
+def sheet_with(rule, label):
+    base = json.loads((CONTROLS / "hobgoblin-warrior.json").read_text(encoding="utf8"))
+    # The control's longsword stays as the sheet's plain main action.
+    base.update(name="40K Tester", hp=60, abilities={label: rule, **base["abilities"]}, omitted=[])
+    base["pools"] = {k: {"max": 3, "reset": "day"} for k in rule.get("cost", {})}
+    if any(e["op"] in ("test", "power_roll") for e in rule["effects"]):
+        # A d100 test rolls against the tester's own characteristics.
+        base["characteristics"] = {k: c.SAMPLE.get(k, 40) for k in statblock.CHARACTERISTICS}
+    return base
+
+
+@unittest.skipUnless(NATIVE, "Rust unavailable")
+class KernelParity(unittest.TestCase):
+    """Converted rows, spread over every effect kind, take the same first turn
+    against the control hobgoblin on the Python reference and the kernel."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.exe = kernel()
+        cls.hob = characters.compile_files([CONTROLS / "hobgoblin-warrior.json"])
+        # An opposed d100 test rolls the opponent's own characteristic: the
+        # same control hobgoblin, given the sample 40K characteristics.
+        hob = json.loads((CONTROLS / "hobgoblin-warrior.json").read_text(encoding="utf8"))
+        hob["characteristics"] = {k: c.SAMPLE.get(k, 40) for k in statblock.CHARACTERISTICS}
+        tmp = ROOT / "tests" / "_wh40krp_hob.json"
+        try:
+            tmp.write_text(json.dumps(hob), encoding="utf8")
+            cls.hob_d100 = characters.compile_files([tmp])
+        finally:
+            tmp.unlink(missing_ok=True)
+
+    def turn(self, report, plan, hurt=False, opponent=None):
+        state = r.start(
+            [report, copy.deepcopy(opponent or self.hob)],
+            [dict(id="Tester", team="a", position=[0, 0, 0], speed=30, living=True),
+             dict(id="Hob", team="b", position=[5, 0, 0], speed=30, standard=["Longsword"],
+                  dodge_override=dict(value=8, label="parity fixture"))],
+            0, scoped=True,
+        )
+        state["order"] = [0, 1]
+        state["units"][1]["native"]["hp"] = 200
+        if hurt:
+            state["units"][0]["native"]["hp"] = 10
+        _, live = r.step(copy.deepcopy(state), plan)
+        state["tape"], state["cursor"] = [list(f) for f in live["dice"]], 0
+        a, la = r.step(copy.deepcopy(state), plan)
+        with bridge.native(self.exe, "replay"):
+            b, lb = bridge.turn(copy.deepcopy(state), plan)
+        self.assertEqual(dumps(la), dumps(lb))
+        self.assertEqual(dumps(a), dumps(b))
+        return la
+
+    def compiled(self, card):
+        tmp = ROOT / "tests" / "_wh40krp_sheet.json"
+        try:
+            card = dict(card, reviewed=True)
+            tmp.write_text(json.dumps(card), encoding="utf8")
+            report = characters.compile_files([tmp])
+        finally:
+            tmp.unlink(missing_ok=True)
+        self.assertTrue(report["ready"], report["errors"])
+        return report
+
+    def test_converted_rows_match_on_the_kernel(self):
+        kinds = Counter()
+        # Every translated talent and psychic power.
+        for entry in c.rules_table().values():
+            if "rule" not in entry or entry["kind"] == "disarm":
+                # Disarm runs only between sheets with weapon forms (the
+                # roster's disarm_profiles); tests/test_weapon_disarm.py covers
+                # the engine's disarm contest on both engines.
+                continue
+            family, book, name = entry["label"].split("|", 2)
+            params = {p: c.SAMPLE[p] for p in entry["params"]}
+            params["max_range"] = 30
+            rule, _ = c.compile_entry(family, name, book, **params)
+            report = self.compiled(sheet_with(rule, name))
+            with self.subTest(row=entry["label"]):
+                if rule["time"] == "initial":
+                    # A passive talent applies at the start of the fight and
+                    # is never fired: both engines take the same plain turn
+                    # with it in force.
+                    self.turn(report, {})
+                else:
+                    # An opposed test, or a test the opponent makes (a
+                    # resisting Willpower Test), rolls its characteristics.
+                    text = json.dumps(rule)
+                    opposed = '"opposed"' in text or '"target": "other", "stat"' in text
+                    log = self.turn(report, {"main" if rule["time"] == "main" else "swift": name},
+                                    hurt=entry.get("kind") == "healing",
+                                    opponent=self.hob_d100 if opposed else None)
+                    self.assertTrue(log["events"])
+            kinds[entry["kind"]] += 1
+        # Every converted armoury weapon.
+        for key, w in c.weapon_index().items():
+            if not c._result("wh40krp_weapon", w["book"], w["name"])[0]:
+                continue
+            rule, _ = c.compile_weapon(w["name"], characteristic=40, book=w["book"],
+                                       strength_bonus=c.SAMPLE["sb"])
+            if rule["effects"][0].get("ranged"):
+                rule["effects"][0]["max_range"] = max(rule["effects"][0]["max_range"], 5)
+            with self.subTest(weapon=w["name"]):
+                self.turn(self.compiled(sheet_with(rule, w["name"])), {"main": w["name"]})
+            kinds["weapon " + ("ranged" if rule["effects"][0].get("ranged") else "melee")] += 1
+        # A spread of adversary cards: each card's best attack.
+        names = sorted(c.creature_names().items())
+        for fighter, key in names[:: max(1, len(names) // 40)]:
+            report, _ = c.creature_report(key, reviewed=True)
+            label = next(iter(report["card"]["abilities"]))
+            with self.subTest(adversary=fighter):
+                self.turn(report, {"main": label})
+            kinds["adversary card"] += 1
+        self.assertGreaterEqual(sum(kinds.values()), 40)
+        self.assertGreaterEqual(len(kinds), 8, kinds)
+
+
+if __name__ == "__main__":
+    unittest.main()

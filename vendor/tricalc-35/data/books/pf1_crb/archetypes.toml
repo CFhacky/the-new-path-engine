@@ -1,0 +1,93 @@
+format = "gladius.module"
+
+# Pathfinder 1e Core Archetypes (6)
+
+[[variants]]
+id = "pf1_crb:archetype:scaled_fist"
+name = "Scaled Fist"
+target_class = "Monk (Unchained)"
+kind = "archetype"
+replaces = ["AC Bonus (Wisdom)", "Ki Pool (Wisdom)", "Still Mind"]
+grants = [
+  { level = 1, name = "Draconic AC Bonus (Charisma)", summary = "Uses Charisma modifier instead of Wisdom modifier for unarmored Monk AC Bonus and Monk class ability DCs." },
+  { level = 3, name = "Draconic Mettle", summary = "+2 saving throw bonus against paralysis, sleep, and stunning effects (replaces Still Mind)." },
+  { level = 4, name = "Draconic Might (Charisma Ki Pool)", summary = "Uses Charisma modifier instead of Wisdom for Ki Pool capacity and Stunning Fist DC." },
+  { level = 4, name = "Draconic Fury", summary = "Spend 1 ki point as a swift action to add 1d6 elemental energy damage matching draconic heritage to unarmed strikes for 1 round/level." },
+]
+summary = "Draconic Monk archetype replacing Wisdom-based AC Bonus and Ki Pool with Charisma, granting Draconic Mettle and Draconic Fury."
+page = 12
+
+[[variants]]
+id = "pf1_crb:archetype:eldritch_scion"
+name = "Eldritch Scion"
+target_class = "Magus"
+kind = "archetype"
+replaces = ["Arcane Pool", "Spell Recall", "Improved Spell Recall"]
+grants = [
+  { level = 1, name = "Spontaneous Charisma Spellcasting", summary = "Casts Magus spells spontaneously using Charisma instead of preparing spells from a spellbook using Intelligence." },
+  { level = 1, name = "Eldritch Pool & Bloodrager Bloodline", summary = "Selects a Bloodrager bloodline and gains a Charisma-based Eldritch Pool (1/2 Magus level + Cha mod) enabling Mystic Focus." },
+  { level = 4, name = "Bloodline Power & Mystic Focus", summary = "Spends Eldritch Pool points to enter Mystic Focus and activate Bloodrager bloodline powers." },
+]
+summary = "Spontaneous Charisma-based Magus archetype drawing on a Bloodrager bloodline and Eldritch Pool."
+page = 100
+
+[[variants]]
+id = "pf1_crb:archetype:two_handed_fighter"
+name = "Two-Handed Fighter"
+target_class = "Fighter"
+kind = "archetype"
+replaces = ["Bravery", "Armor Training 1", "Armor Training 2", "Armor Training 3", "Armor Training 4", "Armor Mastery"]
+grants = [
+  { level = 2, name = "Shattering Strike", summary = "+1 bonus to CMB and CMD on sunder attempts and weapon damage rolls against objects (+1 every 4 levels thereafter)." },
+  { level = 3, name = "Overhand Chop", summary = "When making a single attack with a two-handed weapon, adds double Strength bonus on damage rolls." },
+  { level = 5, name = "Weapon Training (Two-Handed Weapons)", summary = "Weapon Training applies specifically to two-handed melee weapons." },
+  { level = 7, name = "Backswing", summary = "On a full attack with a two-handed weapon, attacks after the first add double Strength bonus on damage rolls." },
+  { level = 11, name = "Piledriver", summary = "Standard action single two-handed melee attack that also grants a free bull rush or trip attempt without provoking." },
+  { level = 15, name = "Greater Power Attack", summary = "When using Power Attack with a two-handed weapon, bonus damage increases to +100% (instead of +50%)." },
+]
+summary = "Heavy-weapon Fighter archetype trading Armor Training and Bravery for Overhand Chop, Backswing, Shattering Strike, and Greater Power Attack."
+page = 108
+
+[[variants]]
+id = "pf1_crb:archetype:tower_shield_specialist"
+name = "Tower Shield Specialist"
+target_class = "Fighter"
+kind = "archetype"
+replaces = ["Bravery", "Weapon Training 1", "Weapon Training 2", "Weapon Training 3", "Weapon Training 4", "Weapon Mastery"]
+grants = [
+  { level = 2, name = "Burst Barrier", summary = "Uses tower shield cover bonus on Reflex saves against burst spells and effects." },
+  { level = 3, name = "Tower Shield Training", summary = "Reduces tower shield armor check penalty by 3 and increases max Dex bonus by 2; scales at levels 7, 11, and 15." },
+  { level = 5, name = "Tower Shield Specialist", summary = "Eliminates the -2 attack roll penalty when fighting with a tower shield." },
+  { level = 9, name = "Tower Shield Defense", summary = "Adds shield bonus to touch AC while employing a tower shield." },
+  { level = 13, name = "Immediate Repositioning", summary = "Immediate action to reposition tower shield facing to grant total cover against an attack." },
+]
+summary = "Defensive bulwark Fighter archetype specializing in Tower Shield Training, negating the -2 attack penalty, and applying shield bonus to touch AC."
+page = 107
+
+[[variants]]
+id = "pf1_crb:archetype:sacred_huntsmaster"
+name = "Sacred Huntsmaster"
+target_class = "Inquisitor"
+kind = "archetype"
+replaces = ["Judgment", "Second Judgment", "Third Judgment", "True Judgment"]
+grants = [
+  { level = 1, name = "Animal Companion", summary = "Gains a full-progression Animal Companion using effective druid level equal to Inquisitor level (coalescing per-frame rate at 1)." },
+  { level = 3, name = "Hunter Tactics", summary = "Automatically grants all Inquisitor teamwork feats to the Animal Companion in place of Solo Tactics." },
+  { level = 4, name = "Animal Focus", summary = "Applies swift-action animal aspects to self and animal companion for minutes/day equal to Inquisitor level." },
+]
+summary = "Inquisitor archetype trading Judgments for a full-scaling Animal Companion, Hunter Tactics, and Animal Focus."
+page = 99
+
+[[variants]]
+id = "pf1_crb:archetype:ravener_hunter"
+name = "Ravener Hunter"
+target_class = "Inquisitor"
+kind = "archetype"
+replaces = ["Domain", "Solo Tactics"]
+grants = [
+  { level = 1, name = "Holy Magic & Mystery Revelations", summary = "Selects a righteous Oracle Mystery (Battle, Flame, Heavens, Life, Lunar, Nature, Solar, or Volcano) gaining Revelations at 1st and 8th levels." },
+  { level = 3, name = "Demon Hunter", summary = "Gains +2 morale bonus on attack rolls and caster level checks to overcome spell resistance against evil outsiders." },
+  { level = 4, name = "Mystery Companion / Primal Bond", summary = "Lunar or Nature mystery revelations grant an Animal Companion track coalesced via PerFrameRateCap = 1 (never double-scaling with Sacred Huntsmaster)." },
+]
+summary = "Demon-hunting Inquisitor archetype replacing Domain for Oracle Mystery Revelations; cleanly stackable with Sacred Huntsmaster without 2xLvl companion scaling."
+page = 47

@@ -1,0 +1,260 @@
+"""Non-combat effect records: what an entry with no fight rule does outside a fight.
+
+A Codex row that every converter finds free of combat rules (utility and
+plot items, utility spells, divinations, social, knowledge and technical
+tests, sensory and background traits, weapon proficiencies) converts to a
+non-combat record (scripts/importers/noncombat.py). The record holds only
+what the row's text or structured fields state:
+
+* ``timing``: the row's own header cells (casting time, range, area, target,
+  effect, duration, saving throw, spell resistance), verbatim and short;
+* ``effects``: typed effects, each read from a sentence of the row:
+
+  - ``check_mod``: ``{"check", "skill", "value"}``: a stated number added to
+    a named check or test ("+2 bonus on Hide checks", "+10 to Awareness
+    Tests", "+1 to Carousing"). ``skill`` is the engine skill name
+    (skill_check.skill_of) when the check is a 3.5 skill, else None;
+  - ``reaction_mod``: ``{"value"}``: a stated number on reaction rolls (GURPS);
+  - ``sense``: ``{"sense", "range_ft"}``: a named sense and its stated range;
+  - ``movement``: ``{"mode", "speed_ft"}``: a movement mode and stated speed;
+  - ``uses``: ``{"count", "per"}``: stated uses per period;
+  - ``charges``: ``{"count"}``: stated charges;
+  - ``information``: ``{"reveals"}``: what a divination or information
+    effect tells (fixed vocabulary, each word present in the row's text);
+  - ``proficiency``: ``{"grant"}``: the proficiency the row is (its name);
+
+* ``text``: a pointer to the row's text in the private export (sha256), as
+  scripts/importers/inert_items.py does. No book text is written anywhere.
+
+A row whose text states none of these is still a record (``effects`` empty):
+name, source, fields and digest, the inert record of #246 widened to spells,
+traits and talents.
+
+A sheet carries records under ``noncombat`` (label -> record). They compile no
+rule, pool or effect: the reference turn and the kernel turn run the same
+fight with them and without them, and the kernel validates the same shape
+(native/src/turn.rs valid_noncombat) and echoes the card unchanged.
+Out of a fight ``check(card, label, ...)`` applies the stated check modifiers
+to skill_check's d20 or 3d6 check.
+"""
+
+import re
+
+RECORD_KEYS = {"name", "family", "edition", "book", "page", "category", "verdict", "fields",
+               "timing", "effects", "text"}
+TEXT_KEYS = {"export", "family", "book", "name", "sha256"}
+CATEGORIES = ("utility", "divination", "information", "social", "knowledge", "technical",
+              "test_modifier", "sensory", "movement", "proficiency", "background", "descriptive",
+              "item", "table_resolved")
+TIMING = ("casting_time", "range", "area", "target", "effect", "duration", "saving_throw",
+          "spell_resistance")
+SENSES = ("darkvision", "low-light vision", "see invisibility", "true seeing", "see in darkness",
+          "infravision", "ultravision", "night vision", "dark sight", "telescopic vision",
+          "microscopic vision", "detect magic", "lifesense", "deathwatch", "x-ray vision",
+          "hyperspectral vision", "peripheral vision", "360 vision", "discriminatory smell",
+          "acute hearing", "acute vision", "acute taste and smell", "acute touch", "parabolic hearing",
+          "ultrahearing", "subsonic hearing", "sonar", "radar", "psychic sight", "witch sight",
+          "unnatural senses", "danger sense", "empathy", "mindsight", "detect")
+MODES = ("fly", "swim", "climb", "burrow", "walk", "glide", "jump", "teleport", "plane shift",
+         "water walking", "spider climb", "levitate")
+PERIODS = ("day", "week", "month", "year", "hour", "minute", "round", "session", "encounter",
+           "use")
+REVEALS = ("alignment", "aura", "magic", "location", "direction", "distance", "presence", "number",
+           "strength", "school", "thoughts", "emotions", "intent", "lies", "truth", "answers",
+           "questions", "names", "identity", "history", "past", "future", "omens", "properties",
+           "creature type", "map", "path", "languages", "meaning", "secrets", "dreams", "events",
+           "condition", "contents", "traps", "doors", "weather", "time", "illusions", "invisible",
+           "life", "death", "mana", "enchantment", "spells", "owner", "origin", "value")
+OPS = {
+    "check_mod": {"check", "skill", "value"},
+    "reaction_mod": {"value"},
+    "sense": {"sense", "range_ft"},
+    "movement": {"mode", "speed_ft"},
+    "uses": {"count", "per"},
+    "charges": {"count"},
+    "information": {"reveals"},
+    "proficiency": {"grant"},
+}
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def _text(value):
+    return isinstance(value, str) and bool(value.strip()) and len(value) <= 160
+
+
+def _int(value, low, high):
+    return type(value) is int and low <= value <= high
+
+
+def validate_effect(effect, label):
+    require(isinstance(effect, dict) and effect.get("op") in OPS
+            and set(effect) == OPS[effect["op"]] | {"op"},
+            "invalid non-combat effect " + label)
+    op = effect["op"]
+    bad = "invalid non-combat " + op + " " + label
+    if op == "check_mod":
+        require(_text(effect["check"]) and _int(effect["value"], -100, 100) and effect["value"] != 0
+                and (effect["skill"] is None or _text(effect["skill"])), bad)
+    elif op == "reaction_mod":
+        require(_int(effect["value"], -100, 100) and effect["value"] != 0, bad)
+    elif op == "sense":
+        require(effect["sense"] in SENSES
+                and (effect["range_ft"] is None or _int(effect["range_ft"], 1, 1000000)), bad)
+    elif op == "movement":
+        require(effect["mode"] in MODES
+                and (effect["speed_ft"] is None or _int(effect["speed_ft"], 1, 100000)), bad)
+    elif op == "uses":
+        require(_int(effect["count"], 1, 1000) and effect["per"] in PERIODS, bad)
+    elif op == "charges":
+        require(_int(effect["count"], 1, 1000), bad)
+    elif op == "information":
+        reveals = effect["reveals"]
+        require(isinstance(reveals, list) and reveals and all(r in REVEALS for r in reveals)
+                and reveals == sorted(set(reveals)), bad)
+    elif op == "proficiency":
+        require(_text(effect["grant"]), bad)
+
+
+def validate_record(record, label):
+    """A non-combat record (module docstring). Raises ValueError."""
+    require(isinstance(record, dict) and set(record) == RECORD_KEYS,
+            "invalid non-combat record " + label)
+    for key in ("name", "family", "edition"):
+        require(isinstance(record[key], str) and bool(record[key].strip()),
+                "invalid non-combat " + key + " " + label)
+    for key in ("book", "page"):
+        require(record[key] is None or isinstance(record[key], str),
+                "invalid non-combat " + key + " " + label)
+    require(record["category"] in CATEGORIES, "invalid non-combat category " + label)
+    verdict = record["verdict"]
+    require(isinstance(verdict, list) and verdict and all(
+        isinstance(v, str) and bool(v.strip()) and len(v) <= 400 for v in verdict),
+        "invalid non-combat verdict " + label)
+    fields = record["fields"]
+    require(isinstance(fields, dict) and all(
+        isinstance(k, str) and (v is None or type(v) in (str, bool, int, float))
+        for k, v in fields.items()), "invalid non-combat fields " + label)
+    timing = record["timing"]
+    require(isinstance(timing, dict) and set(timing) <= set(TIMING)
+            and all(_text(v) for v in timing.values()), "invalid non-combat timing " + label)
+    effects = record["effects"]
+    require(isinstance(effects, list) and len(effects) <= 64, "invalid non-combat effects " + label)
+    for effect in effects:
+        validate_effect(effect, label)
+    pointer = record["text"]
+    require(
+        isinstance(pointer, dict) and set(pointer) == TEXT_KEYS and pointer["export"] == "codex"
+        and (pointer["family"], pointer["book"], pointer["name"])
+        == (record["family"], record["book"], record["name"])
+        and isinstance(pointer["sha256"], str)
+        and bool(re.fullmatch(r"[0-9a-f]{64}", pointer["sha256"])),
+        "invalid non-combat text pointer " + label)
+
+
+def validate_noncombat(records):
+    """A card's ``noncombat`` mapping: label -> record."""
+    require(isinstance(records, dict), "noncombat must be a named object")
+    for label, record in records.items():
+        require(isinstance(label, str) and bool(label.strip()), "invalid non-combat label")
+        validate_record(record, label)
+
+
+def carry(sheet, record, label=None):
+    """Add a non-combat record to a sheet under its name (or ``label``)."""
+    held = sheet.setdefault("noncombat", {})
+    label = label or record["name"]
+    if label in held:
+        raise ValueError("sheet already holds non-combat " + label)
+    validate_record(record, label)
+    held[label] = record
+    return sheet
+
+
+def _fold(text):
+    return " ".join(re.sub(r"[^0-9a-z]+", " ", str(text).casefold()).split())
+
+
+# Each roll's system and the editions whose stated modifiers it takes. A
+# modifier is never carried across systems (no exchange rate between d20,
+# 3d6 and d100 is ratified).
+SYSTEMS = {"3.5e": {"35"}, "5e": {"5e"}, "GURPS": {"gurps4", "gurps 3e"},
+           "d100": {"wh40k roleplay", "wfrp"}}
+
+
+def modifier(card, check, system=None):
+    """The sum of the card's stated non-combat modifiers on a check (by name,
+    case and punctuation folded, or by engine skill name), with the records
+    that gave them; only records of ``system``'s editions when it is given.
+    ``check`` "reaction" sums reaction-roll modifiers."""
+    total, sources = 0, []
+    want = _fold(check)
+    editions = SYSTEMS[system] if system else None
+    for label, record in (card.get("noncombat") or {}).items():
+        if editions is not None and record["edition"] not in editions:
+            continue
+        for effect in record["effects"]:
+            if effect["op"] == "check_mod" and want in (_fold(effect["check"]),
+                                                         _fold(effect["skill"] or "")):
+                total += effect["value"]
+                sources.append(label)
+            elif effect["op"] == "reaction_mod" and want == "reaction":
+                total += effect["value"]
+                sources.append(label)
+    return total, sources
+
+
+def check(card, label, target, system="3.5e", base=0):
+    """Roll an out-of-fight check with the card's non-combat modifiers of the
+    same system: 3.5e and 5e d20 + base + modifiers against DC ``target``;
+    GURPS 3d6 against ``target`` (effective skill) + modifiers; d100 (40K
+    Roleplay, WFRP) a percentile roll at or under ``target`` (the
+    characteristic or skill) + modifiers."""
+    try:
+        from . import skill_check
+    except ImportError:
+        import skill_check
+
+    if system not in SYSTEMS:
+        raise ValueError("unknown check system " + str(system))
+    mod, sources = modifier(card, label, system)
+    if system == "GURPS":
+        result = skill_check.check_gurps(label, target, mod)
+    elif system == "d100":
+        roll = skill_check.roll_die(100)
+        goal = target + mod
+        result = dict(mode="check", system="d100", label=label, target=target, modifier=mod,
+                      roll_d100=roll, success=roll <= goal,
+                      degrees=(goal - roll) // 10 if roll <= goal else (roll - goal) // 10)
+        result["header"] = (f"{label}: d100 {roll} vs {goal} ({target}{mod:+d}): "
+                            + ("SUCCESS" if roll <= goal else "FAILURE"))
+    else:
+        result = skill_check.check_35e(label, target, base + mod)
+        result["system"] = system
+    result["noncombat_sources"] = sources
+    return result
+
+
+def senses(card):
+    """{sense: longest stated range (None when unstated)} over the records."""
+    out = {}
+    for record in (card.get("noncombat") or {}).values():
+        for effect in record["effects"]:
+            if effect["op"] == "sense":
+                old, new = out.get(effect["sense"]), effect["range_ft"]
+                out[effect["sense"]] = new if old is None else (old if new is None else max(old, new))
+    return out
+
+
+def movement(card):
+    """{mode: fastest stated speed (None when unstated)} over the records."""
+    out = {}
+    for record in (card.get("noncombat") or {}).values():
+        for effect in record["effects"]:
+            if effect["op"] == "movement":
+                old, new = out.get(effect["mode"]), effect["speed_ft"]
+                out[effect["mode"]] = new if old is None else (old if new is None else max(old, new))
+    return out

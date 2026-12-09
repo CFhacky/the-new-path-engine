@@ -1,0 +1,54 @@
+format = "gladius.module"
+
+# Pathfinder 1e Advanced Prestige Class: Evangelist (Inner Sea Gods)
+
+[[classes]]
+id = "Evangelist"
+name = "Evangelist"
+zh_name = "福音传道者"
+description = "PF1 10-level divine prestige class advancing an Aligned Class's class features and spellcasting at levels 2-10 while retaining Evangelist d8 HD, 3/4 BAB, good Reflex, 6 skill points/level, Protective Grace, Divine Boons, and Spiritual Form."
+kind = "prestige"
+class_family = "evangelist"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = ["Acrobatics", "Appraise", "Climb", "Craft (Alchemy)", "Diplomacy", "Disguise", "Escape Artist", "Fly", "Heal", "Intimidate", "Knowledge (Arcana)", "Knowledge (Dungeoneering)", "Knowledge (Engineering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility)", "Knowledge (Planes)", "Knowledge (Religion)", "Linguistics", "Perception", "Perform (Oratory)", "Profession", "Ride", "Sense Motive", "Sleight of Hand", "Spellcraft", "Stealth", "Survival", "Swim"]
+page = 198
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Deific Obedience" }], excluded = [], min_count = 1 } },
+  { any = [{ total_bab = { min = 5 } }, { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }, { spell_type = "Divine", min_level = 3 }], count = 1 } }, { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 5 }, { name = "Diplomacy", is_type = false, min_ranks = 5 }, { name = "Perception", is_type = false, min_ranks = 5 }, { name = "Spellcraft", is_type = false, min_ranks = 5 }], min_count = 1 } }] },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Evangelist", min_level = 2 } }], min_count = 1 } }, action = { action = "modify_formula", target = "COMBAT.AC", expression = "if(ClassLevel_evangelist>=7,2,1)", bonus_type = "Dodge", source = { source = "pf1_advanced", reason = "Evangelist Protective Grace" } }, source = { source = "pf1_advanced", reason = "Evangelist Protective Grace" } },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, anchor = "obedience", name = "Obedience & Skilled", summary = "Performs daily deific obedience to unlock Evangelist boons; selects two permanent class skills." },
+  { level = 2, anchor = "aligned_class", name = "Aligned Class & Protective Grace +1", summary = "Selects one existing class as Aligned Class: Evangelist levels 2-10 advance that class's features.* and spellcasting while keeping Evangelist chassis.*; +1 dodge AC." },
+  { level = 3, anchor = "divine_boon_1", name = "Divine Boon 1", summary = "Gains the first Evangelist boon of the patron deity." },
+  { level = 4, anchor = "gift_of_tongues_1", name = "Gift of Tongues (1st)", summary = "Learns an additional language and shares linguistic inspiration." },
+  { level = 5, anchor = "multitude_of_talents", name = "Multitude of Talents", summary = "Treats untrained skills as trained and gains +4 insight bonus on untrained skill checks." },
+  { level = 6, anchor = "divine_boon_2", name = "Divine Boon 2", summary = "Gains the second Evangelist boon of the patron deity." },
+  { level = 7, anchor = "protective_grace_2", name = "Protective Grace +2", summary = "Dodge bonus to AC increases to +2." },
+  { level = 8, anchor = "gift_of_tongues_2", name = "Gift of Tongues (2nd)", summary = "Learns a second bonus language." },
+  { level = 9, anchor = "divine_boon_3", name = "Divine Boon 3", summary = "Gains the third and pinnacle Evangelist boon of the patron deity." },
+  { level = 10, anchor = "spiritual_form", name = "Spiritual Form", summary = "Assumes a divine avatar form for level minutes/day gaining +4 to one ability score and a fly speed or telepathy." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]

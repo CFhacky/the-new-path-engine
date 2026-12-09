@@ -29,7 +29,14 @@ CONES = {
     "Burning Hands": ("fire", 4, 5, 15),
     "Cone of Cold": ("cold", 6, 15, 60),
 }
-SUMMONS = {"Summon Monster I": 1}
+# Summoning spells and their listed level (Sor/Wiz, Drd). From II on each
+# "functions like" the first of its series (SRD text), so its casting time,
+# duration, range and components are the first spell's: BASES.
+NUMERALS = ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX")
+SUMMONS = {f"{series} {numeral}": level
+           for series in ("Summon Monster", "Summon Nature's Ally")
+           for level, numeral in enumerate(NUMERALS, 1)}
+BASES = {name: name.rsplit(" ", 1)[0] + " I" for name in SUMMONS if not name.endswith(" I")}
 SUPPORTED = CURES.keys() | RAYS.keys() | VOLLEYS | CONES.keys() | SUMMONS.keys()
 DISMISSALS = {"Dismiss " + name: name for name in SUMMONS}
 
@@ -47,8 +54,24 @@ def evidence(name):
     return digest
 
 
-def compile_spell(name, level, *, spell_level, concentration, cost, attack=None, dc=None):
-    """Require explicit cast parameters and payment. Never infer spell ownership."""
+def base_text(name):
+    """The SRD text a summoning spell's header lines come from: its own, or,
+    for a spell that "functions like" the first of its series, that one's."""
+    base = BASES.get(name, name)
+    if base != name:
+        evidence(base)
+        text = field_spells.records()[name.casefold()]["text"]
+        if "functions like " + base.casefold() not in text.casefold():
+            raise ValueError(f"{name} no longer functions like {base}")
+    return field_spells.records()[base.casefold()]["text"]
+
+
+def compile_spell(name, level, *, spell_level, concentration, cost, attack=None, dc=None,
+                  count=None):
+    """Require explicit cast parameters and payment. Never infer spell ownership.
+
+    ``count`` picks a summoning spell's lower-level option by its dice
+    ("1d3" or "1d4+1"), which the spell's own SRD text must offer."""
     digest = evidence(name)
     if name in CURES:
         evidence("Cure Light Wounds")
@@ -66,6 +89,8 @@ def compile_spell(name, level, *, spell_level, concentration, cost, attack=None,
         raise ValueError("explicit positive casting cost required")
     if dc is not None and name not in CONES:
         raise ValueError("this spell does not accept a save DC")
+    if count is not None and name not in BASES:
+        raise ValueError("this spell has no lower-level summoning option")
     rule = dict(
         time="main",
         manual=True,
@@ -104,12 +129,32 @@ def compile_spell(name, level, *, spell_level, concentration, cost, attack=None,
             raise ValueError("a summoning spell does not use an attack bonus")
         if spell_level < SUMMONS[name]:
             raise ValueError("summoning spell below its listed level")
+        import re
+
+        text = base_text(name)
+        if (re.search(r"^Casting Time: (.+)$", text, re.M)[1] != "1 round"
+                or re.search(r"^Duration: (.+)$", text, re.M)[1] != "1 round/level (D)"):
+            raise ValueError("unmapped casting time or duration for " + name)
         # Casting time 1 round is a full-round action that still provokes as
         # casting does. The creature appears at the start of the caster's next
         # turn, acts on that turn and lasts one round per caster level.
         effect = dict(op="summon", duration=level)
         rule["full_round"] = True
         scope = "one creature the encounter declares from the spell's list"
+        if name in BASES:
+            # "one creature from the Nth-level list, 1d3 creatures ... or
+            # 1d4+1 creatures ...": each option is its own rule; ``count``
+            # takes a lower-level one (SUMMON_COUNT).
+            options = re.findall(r"\b(1d3|1d4\+1) (?:\w+-level )?creatures\b",
+                                 field_spells.records()[name.casefold()]["text"])
+            if count is None:
+                scope = "one creature the encounter declares from the spell's own-level list"
+            elif count in options:
+                effect["count"] = count
+                scope = (f"{count} creatures of one kind the encounter declares"
+                         " from a lower-level list")
+            else:
+                raise ValueError(f"{name} offers no {count} option")
     elif name in VOLLEYS:
         if attack is not None:
             raise ValueError("Magic Missile does not use an attack bonus")
@@ -173,7 +218,7 @@ def compile_dismissal(name, level, *, rule):
 
     spell = DISMISSALS[name]
     digest = evidence(spell)
-    text = field_spells.records()[spell.casefold()]["text"]
+    text = base_text(spell)
     if type(level) is not int or level < 1:
         raise ValueError("invalid caster level")
     if not isinstance(rule, str) or not rule:

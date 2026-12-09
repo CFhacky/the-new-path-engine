@@ -1,0 +1,521 @@
+format = "gladius.module"
+
+[[spells]]
+id = "Acid Fog"
+name = "Acid Fog"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Acid"]
+class_levels = { Sorcerer = 6, Wizard = 6 }
+domains = ["Water"]
+summary = "V, S, M/DF; 1 std; Medium (20-ft. radius, 20 ft. high); 1 round/level; None, SR No. Billowing vapor slows movement (5 ft., no 5-ft. steps), obscures sight like solid fog, and deals 2d6 acid damage per round on caster's turn starting when cast."
+page = 196
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, widenable = true, targets_creatures = true, affects_objects = true, energy = "acid", damage_kind = { kind = "energy", energy = "acid" }, damage = { dice = "2", die_sides = 6, flat = "0", packets = "1", area = true }, recurring_rounds = "CASTERLEVEL", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Acid Splash"
+name = "Acid Splash"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Acid"]
+class_levels = { Sorcerer = 0, Wizard = 0 }
+summary = "V, S; 1 std; Close (one missile); Instantaneous; None, SR No. Ranged touch attack launches an orb of acid dealing 1d3 acid damage to a creature or object."
+page = 196
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = true, energy = "acid", damage_kind = { kind = "energy", energy = "acid" }, damage = { dice = "1", die_sides = 3, flat = "0", packets = "1", area = false }, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Aid"
+name = "Aid"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Cleric = 2 }
+domains = ["Good", "Luck"]
+summary = "V, S, DF; 1 std; Touch (living creature); 1 minute/level; None, SR Yes (harmless). Grants +1 morale bonus on attack rolls and saves against fear, plus 1d8 + caster level (max +10) temporary hit points."
+page = 196
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level", instantaneous = false, discharged = false, spellguard_defensive = true, hit_point_damage = false, variable_numeric_effect = true, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Air Walk"
+name = "Air Walk"
+school = "Transmutation"
+descriptors = ["Air"]
+class_levels = { Cleric = 4, Druid = 4 }
+domains = ["Air"]
+summary = "V, S, DF; 1 std; Touch (Gargantuan or smaller creature); 10 minutes/level; None, SR Yes (harmless). Subject treads on air up to 45-degree angle at half normal speed; wind affects movement; floats down 60 ft./round for 1d6 rounds on expiration or dispel."
+page = 196
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "10 minutes/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Alarm"
+name = "Alarm"
+school = "Abjuration"
+class_levels = { Bard = 1, Ranger = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S, F/DF; 1 std; Close (20-ft.-radius emanation); 2 hours/level (D); None, SR No. Alerts caster mentally (within 1 mile) or audibly (hand bell, 60 ft.) when a Tiny or larger creature enters or touches the warded area without speaking the password."
+page = 197
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "2 hours/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, widenable = true, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Align Weapon"
+name = "Align Weapon"
+school = "Transmutation"
+descriptors = ["See text"]
+class_levels = { Cleric = 2 }
+summary = "V, S, DF; 1 std; Touch (weapon or 50 projectiles); 1 minute/level; Will negates (harmless, object), SR Yes (harmless, object). Makes weapon chaotic, evil, good, or lawful to bypass DR; gains Chaotic, Evil, Good, or Lawful descriptor matching chosen alignment; no effect on natural or already-aligned weapons."
+page = 197
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = false, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Alter Self"
+name = "Alter Self"
+school = "Transmutation"
+class_levels = { Bard = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; Personal; 10 minutes/level (D); None, SR No. Assume form of a creature of the same type within one size category (max HD equal to caster level, max 5 HD), gaining physical qualities and +10 Disguise bonus while retaining class features, HP, saves, and ability scores."
+page = 197
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "10 minutes/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Analyze Dweomer"
+name = "Analyze Dweomer"
+school = "Divination"
+class_levels = { Bard = 6, Sorcerer = 6, Wizard = 6 }
+summary = "V, S, F (1,500 gp ruby/sapphire lens); 1 std; Close (1 object or creature/level); 1 round/level (D); None or Will negates (attended object), SR No. Reveals all spells and magical properties of one visible creature or object per round as a free action; fails on artifacts."
+page = 197
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 1500, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Animal Growth"
+name = "Animal Growth"
+school = "Transmutation"
+class_levels = { Druid = 5, Ranger = 4, Sorcerer = 5, Wizard = 5 }
+summary = "V, S; 1 std; Medium (1 animal/2 levels <=30 ft. apart); 1 minute/level; Fortitude negates, SR Yes. Animals grow one size category (+8 size Str, +4 size Con, -2 size Dex, +2 natural armor, DR 10/magic, +4 resistance to saves)."
+page = 198
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 minute/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true }, targeting = { maximum_size = "gargantuan", living_only = false, allied_only = false, creature_types = ["animal"], max_pair_distance_feet = 30, choices = [] } }
+
+[[spells]]
+id = "Animal Messenger"
+name = "Animal Messenger"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 2, Druid = 2, Ranger = 1 }
+summary = "V, S, M; 1 std; Close (one Tiny untamed animal); 1 day/level; None (see text), SR Yes. Compels a Tiny wild animal to travel to a designated familiar place or landmark carrying a small item or note."
+page = 198
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 day/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Animal Shapes"
+name = "Animal Shapes"
+school = "Transmutation"
+class_levels = { Druid = 8 }
+domains = ["Animal"]
+summary = "V, S, DF; 1 std; Close (1 willing creature/level <=30 ft. apart); 1 hour/level (D); None (see text), SR Yes (harmless). Errata 2006-02: Transforms willing creatures only into the same chosen animal using Alternate Form (max HD equal to subject's HD or CL, max 20 HD); subjects may resume normal form individually as a full-round action."
+page = 198
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 hour/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Animal Trance"
+name = "Animal Trance"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting", "Sonic"]
+class_levels = { Bard = 2, Druid = 2 }
+summary = "V, S; 1 std; Close (animals/magical beasts Int 1-2); Concentration; Will negates (see text), SR Yes. Fascinates 2d6 HD of closest eligible creatures; magical beasts, dire animals, and trained attack/guard animals receive a Will save."
+page = 198
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Concentration", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Animate Dead"
+name = "Animate Dead"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Cleric = 3, Sorcerer = 4, Wizard = 4 }
+domains = ["Death"]
+summary = "V, S, M (25 gp/HD black onyx); 1 std; Touch (corpses); Instantaneous; None, SR No. Animates skeletons or zombies up to 2x CL HD per casting and controls up to 4x CL HD total; requires black onyx gem worth at least 25 gp per HD of undead."
+page = 198
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Animate Objects"
+name = "Animate Objects"
+school = "Transmutation"
+class_levels = { Bard = 6, Cleric = 6 }
+domains = ["Chaos"]
+summary = "V, S; 1 std; Medium (1 Small unattended nonmagical object/level); 1 round/level; None, SR No. Imbues nonmagical objects with mobility to attack designated targets (Medium = 2 Small, Large = 4, Huge = 8, Gargantuan = 16, Colossal = 32); redirect as move action."
+page = 199
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Animate Plants"
+name = "Animate Plants"
+school = "Transmutation"
+class_levels = { Druid = 7 }
+domains = ["Plant"]
+summary = "V; 1 std; Close (1 Large plant/3 levels or all plants in range); 1 round/level or 1 hour/level (see text); None, SR No. Animates inanimate plants to attack as animated objects (1 round/level), or duplicates entangle for 1 hour/level (ignoring SR)."
+page = 199
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level or 1 hour/level; see text", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Animate Rope"
+name = "Animate Rope"
+school = "Transmutation"
+class_levels = { Bard = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 std; Medium (1 ropelike object up to 50 ft. + 5 ft./level); 1 round/level; None, SR No. Animates nonliving rope (coils, knots, entangles target within 1 ft. if thrown via ranged touch with Reflex save); grants +2 Use Rope bonus."
+page = 199
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Antilife Shell"
+name = "Antilife Shell"
+school = "Abjuration"
+class_levels = { Cleric = 6, Druid = 6 }
+domains = ["Animal"]
+summary = "V, S, DF; 1 round; 10 ft. (10-ft.-radius emanation centered on you); 10 minutes/level (D); None, SR Yes. Mobile barrier hedges out living creatures (animals, aberrations, dragons, fey, giants, humanoids, magical beasts, monstrous humanoids, oozes, plants, vermin), but not constructs, elementals, outsiders, or undead."
+page = 199
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "fixed", fixed_range_feet = 10, duration = "10 minutes/level (D)", instantaneous = false, discharged = false, spellguard_defensive = true, hit_point_damage = false, variable_numeric_effect = false, widenable = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Antimagic Field"
+name = "Antimagic Field"
+school = "Abjuration"
+class_levels = { Cleric = 8, Sorcerer = 6, Wizard = 6 }
+domains = ["Magic", "Protection"]
+summary = "V, S, M/DF; 1 std; 10 ft. (10-ft.-radius emanation centered on you); 10 minutes/level (D); None, SR See text. Suppresses all spells, magic items, SLAs, and supernatural abilities within 10 ft.; summoned creatures and incorporeal undead wink out (CL check vs SR if cast on summoned creature)."
+page = 200
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 10, duration = "10 minutes/level (D)", instantaneous = false, discharged = false, spellguard_defensive = true, hit_point_damage = false, variable_numeric_effect = false, widenable = true, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Antipathy"
+name = "Antipathy"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Druid = 9, Sorcerer = 8, Wizard = 8 }
+summary = "V, S, M/DF; 1 hour; Close (location up to 10-ft. cube/level or 1 object); 2 hours/level (D); Will partial, SR Yes. Repels named creature kind or alignment; successful save permits staying with -4 Dexterity penalty. Counters and dispels sympathy."
+page = 200
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "close", duration = "2 hours/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = true, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Antiplant Shell"
+name = "Antiplant Shell"
+school = "Abjuration"
+class_levels = { Druid = 4 }
+summary = "V, S, DF; 1 std; 10 ft. (10-ft.-radius emanation centered on you); 10 minutes/level (D); None, SR Yes. Invisible mobile barrier keeps out plant creatures and animated plants; forcing it against warded creatures collapses the shell."
+page = 200
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 10, duration = "10 minutes/level (D)", instantaneous = false, discharged = false, spellguard_defensive = true, hit_point_damage = false, variable_numeric_effect = false, widenable = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Arcane Eye"
+name = "Arcane Eye"
+school = "Divination"
+subschool = "Scrying"
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M; 10 min; Unlimited (magical sensor); 1 minute/level (D); None, SR No. Invisible sensor moves 30 ft./round (10 ft./round scanning ceiling/walls) while you concentrate, passing through 1-in. openings on the same plane."
+page = 200
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "unknown", duration = "1 minute/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Arcane Lock"
+name = "Arcane Lock"
+school = "Abjuration"
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M (25 gp gold dust); 1 std; Touch (door, chest, or portal up to 30 sq. ft./level); Permanent; None, SR No. Magically locks portal (+10 break DC); caster passes freely; suppressed 10 minutes by knock or removed by dispel magic."
+page = 200
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 25, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Permanent", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Arcane Mark"
+name = "Arcane Mark"
+school = "Universal"
+class_levels = { Sorcerer = 0, Wizard = 0 }
+summary = "V, S; 1 std; Touch; Permanent; None, SR No. Inscribes visible or invisible personal rune (up to 6 characters) within 1 sq. ft.; cannot be dispelled (removed by caster or erase); fades in ~1 month on living creature; required before Drawmij's instant summons."
+page = 201
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Permanent", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Arcane Sight"
+name = "Arcane Sight"
+school = "Divination"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 std; Personal; 1 minute/level (D); None, SR No. Eyes glow blue, revealing location and strength of all magical auras within 120 ft. (Spellcraft DC 15 + spell level for school); standard action concentration reveals creature's arcane/divine casting and highest available spell."
+page = 201
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 minute/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Astral Projection"
+name = "Astral Projection"
+school = "Necromancy"
+class_levels = { Cleric = 9, Sorcerer = 9, Wizard = 9 }
+domains = ["Travel"]
+summary = "V, S, M (1,000 gp jacinth + 5 gp silver bar per person); 30 min; Touch (you + 1 willing creature/2 levels); See text; None, SR Yes. Projects astral bodies connected by silver cords onto the Astral Plane and other planes while physical bodies wait in suspended animation."
+page = 201
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 1000, xp_cost = 0, casting_time = "longer", range = "touch", duration = "See text", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Atonement"
+name = "Atonement"
+school = "Abjuration"
+class_levels = { Cleric = 5, Druid = 5 }
+summary = "V, S, M, F (500 gp prayer beads), DF, XP (500 XP if deliberate misdeed; 0 XP if unwitting/compelled/magical alignment reversal); 1 hour; Touch (living creature); Instantaneous; None, SR Yes. Removes burden of misdeeds, restores paladinhood or cleric/druid spellcasting, reverses magical alignment change, or offers voluntary alignment shift."
+page = 201
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 500, xp_cost = 500, casting_time = "longer", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Augury"
+name = "Augury"
+school = "Divination"
+class_levels = { Cleric = 2 }
+summary = "V, S, M (25 gp incense), F (25 gp sticks/bones); 1 min; Personal; Instantaneous; None, SR No. Foresees whether a particular action within the next half hour brings weal, woe, both, or nothing (70% + 1%/level chance, max 90%)."
+page = 202
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 25, xp_cost = 0, casting_time = "longer", range = "personal", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Awaken"
+name = "Awaken"
+school = "Transmutation"
+class_levels = { Druid = 5 }
+summary = "V, S, DF, XP (250 XP); 24 hours; Touch (animal or tree); Instantaneous; Will negates, SR Yes. Grants humanlike sentience (tree becomes plant with 3d6 Int/Wis/Cha; animal becomes magical beast [augmented animal] with 3d6 Int, +1d3 Cha, +2 HD); requires Will save DC 10 + HD."
+page = 202
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 250, casting_time = "longer", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Baleful Polymorph"
+name = "Baleful Polymorph"
+school = "Transmutation"
+class_levels = { Druid = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S; 1 std; Close (one creature); Permanent; Fortitude negates, Will partial (see text), SR Yes. Errata 2006-02 (p.202-203): Transforms subject into Small or smaller animal <=1 HD; retains alignment, shapechanger subtype, HP, base HD for HD-dependent effects, and language comprehension (not speech) while replacing stats/BAB/saves and losing class features/SAs/SQs; gear falls; +4 save if fatal form; Will save after 24h or loses memories/language and HD/HP become average of new form; incorporeal/gaseous immune; shapechanger can revert as standard action."
+page = 202
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Permanent", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Bane"
+name = "Bane"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Fear", "Mind-Affecting"]
+class_levels = { Cleric = 1 }
+summary = "V, S, DF; 1 std; 50 ft. (50-ft.-radius burst centered on you); 1 minute/level; Will negates, SR Yes. Enemies take -1 penalty on attack rolls and saving throws against fear effects; counters and dispels bless."
+page = 203
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 50, duration = "1 minute/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, widenable = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Banishment"
+name = "Banishment"
+school = "Abjuration"
+class_levels = { Cleric = 6, Sorcerer = 7, Wizard = 7 }
+summary = "V, S, F; 1 std; Close (extraplanar creatures <=30 ft. apart); Instantaneous; Will negates, SR Yes. Forces up to 2 HD/level of extraplanar creatures back to their home plane; presenting distasteful items grants +1 CL vs SR and +2 DC per item (+2/+4 for rare items)."
+page = 203
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Barkskin"
+name = "Barkskin"
+school = "Transmutation"
+class_levels = { Druid = 2, Ranger = 2 }
+domains = ["Plant"]
+summary = "V, S, DF; 1 std; Touch (living creature); 10 minutes/level; None, SR Yes (harmless). Grants +2 enhancement bonus to natural armor (+1 per 3 caster levels above 3rd, maximum +5 at CL 12th)."
+page = 203
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "10 minutes/level", instantaneous = false, discharged = false, spellguard_defensive = true, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Bear's Endurance"
+name = "Bear's Endurance"
+school = "Transmutation"
+class_levels = { Cleric = 2, Druid = 2, Ranger = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, DF; 1 std; Touch (creature); 1 minute/level; Will negates (harmless), SR Yes. Grants +4 enhancement bonus to Constitution, adding +2 HP/HD, Fortitude save bonus, and Constitution check bonus."
+page = 203
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level", instantaneous = false, discharged = false, spellguard_defensive = true, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Bestow Curse"
+name = "Bestow Curse"
+school = "Necromancy"
+class_levels = { Cleric = 3, Sorcerer = 4, Wizard = 4 }
+summary = "V, S; 1 std; Touch (creature); Permanent; Will negates, SR Yes. Inflicts -6 to an ability score (minimum 1), -4 penalty on attacks/saves/ability checks/skill checks, or 50% chance each turn to take no action; cannot be dispelled (removed by break enchantment, limited wish, miracle, remove curse, or wish); counters remove curse."
+page = 203
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Permanent", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Bigby's Clenched Fist"
+name = "Bigby's Clenched Fist"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 8, Wizard = 8 }
+domains = ["Strength"]
+summary = "V, S, F/DF; 1 std; Medium (10-ft. hand); 1 round/level (D); None (Fortitude vs stun), SR Yes. Large force hand interposes (+4 cover AC), bull rushes (+15), or strikes once/round (attack = CL + key mod + 11 Str 33 - 1 Large) for 1d8+11 damage and Fortitude save or 1-round stun."
+page = 203
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, discharged = false, spellguard_defensive = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = false, damage_kind = { kind = "untyped" }, damage = { dice = "1", die_sides = 8, flat = "11", packets = "1", area = false }, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Bigby's Crushing Hand"
+name = "Bigby's Crushing Hand"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 9, Wizard = 9 }
+domains = ["Strength"]
+summary = "V, S, M, F/DF; 1 std; Medium (10-ft. hand); 1 round/level (D); None, SR Yes. Large force hand interposes (+4 cover AC), bull rushes (+18), or grapples (grapple = CL + key mod + 12 Str 35 + 4 Large) dealing 2d6+12 lethal damage per successful grapple check."
+page = 203
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, discharged = false, spellguard_defensive = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = false, damage_kind = { kind = "untyped" }, damage = { dice = "2", die_sides = 6, flat = "12", packets = "1", area = false }, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Bigby's Forceful Hand"
+name = "Bigby's Forceful Hand"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S, F; 1 std; Medium (10-ft. hand); 1 round/level (D); None, SR Yes. Large force hand interposes (+4 cover AC) or pursues and bull rushes designated opponent (+14 Strength check: +8 Str 27, +4 Large, +2 charging)."
+page = 204
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, discharged = false, spellguard_defensive = true, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Bigby's Grasping Hand"
+name = "Bigby's Grasping Hand"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 7, Wizard = 7 }
+domains = ["Strength"]
+summary = "V, S, F/DF; 1 std; Medium (10-ft. hand); 1 round/level (D); None, SR Yes. Large force hand interposes (+4 cover AC), bull rushes (+16 Strength check: +10 Str 31, +4 Large, +2 charging), or grapples once/round (touch CL + key mod + 10 Str 31 - 1 Large; grapple +10 Str 31 + 4 Large)."
+page = 204
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, discharged = false, spellguard_defensive = true, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Bigby's Interposing Hand"
+name = "Bigby's Interposing Hand"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S, F; 1 std; Medium (10-ft. hand); 1 round/level (D); None, SR Yes. Creates a 10-ft. force hand (AC 20, HP equal to caster's full HP) between you and one opponent providing +4 cover AC and halving speed of creatures <=2,000 lb. pushing past."
+page = 204
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, discharged = false, spellguard_defensive = true, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Binding"
+name = "Binding"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "V, S, M (500 gp props + 500 gp/HD opals + vellum/statuette); 1 min; Close (1 living creature); See text (D); Will negates (see text), SR Yes. Imprisons creature via Chaining, Slumber, Bound Slumber, Hedged Prison, Metamorphosis, or Minimus Containment; no initial save if target HD < CL/2; up to 6 assistants can boost CL."
+page = 204
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 500, xp_cost = 0, casting_time = "longer", range = "close", duration = "See text (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Blade Barrier"
+name = "Blade Barrier"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Cleric = 6 }
+domains = ["Good", "War"]
+summary = "V, S; 1 std; Medium (wall up to 20 ft./level long or ringed wall radius up to 5 ft. per two levels [5 * floor(CL/2)], 20 ft. high); 1 minute/level (D); Reflex half or Reflex negates (see text), SR Yes. Whirling force blades deal 1d6/caster level (max 15d6) damage and grant cover (+4 AC, +2 Reflex)."
+page = 205
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 minute/level (D)", instantaneous = false, discharged = false, spellguard_defensive = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = false, damage_kind = { kind = "untyped" }, damage = { dice = "min(CASTERLEVEL,15)", die_sides = 6, flat = "0", packets = "1", area = true }, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Blasphemy"
+name = "Blasphemy"
+school = "Evocation"
+descriptors = ["Evil", "Sonic"]
+class_levels = { Cleric = 7 }
+domains = ["Evil"]
+summary = "V; 1 std; 40 ft. (Errata 2006-02: 40-ft.-radius spread centered on you); Instantaneous; None or Will negates (see text), SR Yes. Nonevil creatures with HD <= CL suffer cumulative dazed (1 round), weakened (-2d6 Str for 2d4 rounds, HD <= CL-1), paralyzed (1d10 min, HD <= CL-5), and killed/destroyed (HD <= CL-10) with no save; nonevil extraplanar creatures on your home plane are banished for 24h (Will -4 negates)."
+page = 205
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 40, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = true, widenable = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Bless"
+name = "Bless"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Cleric = 1, Paladin = 1 }
+summary = "V, S, DF; 1 std; 50 ft. (50-ft. burst centered on caster); 1 minute/level; None, SR Yes (harmless). Allies gain +1 morale bonus on attack rolls and saving throws against fear effects; counters and dispels bane."
+page = 205
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 50, duration = "1 minute/level", instantaneous = false, discharged = false, spellguard_defensive = true, hit_point_damage = false, variable_numeric_effect = false, widenable = true, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Bless Water"
+name = "Bless Water"
+school = "Transmutation"
+descriptors = ["Good"]
+class_levels = { Cleric = 1, Paladin = 1 }
+summary = "V, S, M (25 gp powdered silver); 1 min; Touch (1-pint flask of water); Instantaneous; Will negates (object), SR Yes (object). Imbues a flask of water with positive energy, creating holy water."
+page = 205
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 25, xp_cost = 0, casting_time = "longer", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = false, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Bless Weapon"
+name = "Bless Weapon"
+school = "Transmutation"
+class_levels = { Paladin = 1 }
+summary = "V, S; 1 std; Touch (weapon); 1 minute/level; None, SR No. Weapon becomes good-aligned, counts as +1 to bypass evil DR or strike evil incorporeal foes, and auto-confirms critical threats against evil foes unless it already has a crit-related magic effect."
+page = 205
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Blight"
+name = "Blight"
+school = "Necromancy"
+class_levels = { Druid = 4, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, DF (arcane V, S); 1 std; Touch (one plant or plant creature); Instantaneous; Fortitude half (see text), SR Yes. Withers and kills a noncreature plant (no save), or deals 1d6/caster level (maximum 15d6) damage to a plant creature (Fortitude half)."
+page = 206
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = true, damage_kind = { kind = "untyped" }, damage = { dice = "min(CASTERLEVEL,15)", die_sides = 6, flat = "0", packets = "1", area = false }, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Blindness/Deafness"
+name = "Blindness/Deafness"
+school = "Necromancy"
+class_levels = { Bard = 2, Cleric = 3, Sorcerer = 2, Wizard = 2 }
+summary = "V; 1 std; Medium (one living creature); Permanent (D); Fortitude negates, SR Yes. Renders the subject permanently blinded or deafened, as chosen."
+page = 206
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Permanent (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Blink"
+name = "Blink"
+school = "Transmutation"
+class_levels = { Bard = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 std; Personal; 1 round/level (D); None, SR No. Rapidly shifts between Material and Ethereal Planes: 50% miss chance vs physical/targeted spells (20% if attacker sees/hits ethereal), half area damage, strike as invisible (+2 attack), 3/4 speed, 20% own attack/spell miss chance."
+page = 206
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level (D)", instantaneous = false, discharged = false, spellguard_defensive = true, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Blur"
+name = "Blur"
+school = "Illusion"
+subschool = "Glamer"
+class_levels = { Bard = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V; 1 std; Touch (creature); 1 minute/level (D); Will negates (harmless), SR Yes (harmless). Subject's outline shifts and wavers, granting concealment (20% miss chance) negated by true seeing or blind opponents."
+page = 206
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level (D)", instantaneous = false, discharged = false, spellguard_defensive = true, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Break Enchantment"
+name = "Break Enchantment"
+school = "Abjuration"
+class_levels = { Bard = 4, Cleric = 5, Paladin = 4, Sorcerer = 5, Wizard = 5 }
+domains = ["Luck"]
+summary = "V, S; 1 min; Close (1 creature/level <=30 ft. apart); Instantaneous; See text, SR No. Frees victims from enchantments, transmutations, curses, and petrification (even instantaneous effects) via CL check (1d20 + CL, max +15) vs DC 11 + effect CL (DC 25 for cursed items); non-dispellable spells must be <=5th level."
+page = 207
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Bull's Strength"
+name = "Bull's Strength"
+school = "Transmutation"
+class_levels = { Cleric = 2, Druid = 2, Paladin = 2, Sorcerer = 2, Wizard = 2 }
+domains = ["Strength"]
+summary = "V, S, M/DF; 1 std; Touch (creature); 1 minute/level; Will negates (harmless), SR Yes (harmless). Grants +4 enhancement bonus to Strength, adding usual benefits to melee attacks, melee damage, and Strength-based checks."
+page = 207
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level", instantaneous = false, discharged = false, spellguard_defensive = true, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true }, targeting = { living_only = false, allied_only = false, creature_types = [], choices = [], requires_willing = false } }
+
+[[spells]]
+id = "Burning Hands"
+name = "Burning Hands"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { Sorcerer = 1, Wizard = 1 }
+domains = ["Fire"]
+summary = "V, S; 1 std; 15 ft. (cone-shaped burst); Instantaneous; Reflex half, SR Yes. Cone of searing flame deals 1d4 fire damage per caster level (maximum 5d4) and ignites flammable materials."
+page = 207
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 15, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, widenable = true, targets_creatures = false, affects_objects = true, energy = "fire", damage_kind = { kind = "energy", energy = "fire" }, damage = { dice = "min(CASTERLEVEL,5)", die_sides = 6, flat = "0", packets = "1", area = true }, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true }, harmless_or_willing = false }
+

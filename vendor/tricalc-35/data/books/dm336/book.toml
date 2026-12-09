@@ -1,0 +1,13 @@
+format = "gladius.book"
+id = "dm336"
+title = "Dragon Magazine 336"
+zh_title = "龙杂志第336期"
+publisher = "Paizo Publishing (Official Licensed)"
+edition = "3.5e"
+tier = "dragon_magazine"
+stage = "rewritten"
+bahamut_pcc = "data/35e/paizo/dragon_magazine/336/dm336.pcc"
+includes = [
+  "classes_feats_and_spells.toml",
+  "items_and_monsters.toml",
+]

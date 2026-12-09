@@ -1,0 +1,1156 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Monster Manual - Core Rulebook III v.3.0 (2000)
+# Materially Distinct 3.0e Monsters (A-L)
+# Preserves 3.0e Beast & Shapechanger creature types, non-square 3.0e Face/Reach,
+# 3.0e Damage Reduction (X/+1..+5 and X/silver), zero Construct bonus HP + Magic
+# Immunity, and original 3.0e Hit Dice & Outsider/Dragon/Elemental progressions.
+# ==============================================================================
+
+[[races]]
+id = "Aboleth (3.0e)"
+name = "Aboleth (3.0e)"
+size = "H"
+speed_feet = 10
+creature_type = "Aberration"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 16, DEX = 2, CON = 10, INT = 4, WIS = 6, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.15", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.15", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Enslave (Su), Psionics (Sp), Slime (Ex) & Mucus Cloud (Ex)" }, source = { source = "Monster Manual v.3.0, p.15", reason = "3.0e Aboleth traits" } },
+]
+summary = "3.0e Huge Aberration (Aquatic) (MM v.3.0 p. 15; CR 7, LA —). 8d8+40 HD (76 hp); Swim 60 ft. 3.0e Face/Reach: 10 ft. by 20 ft./10 ft. (non-square Huge long facing). 4 tentacles (1d6+8 plus slime, Fort DC 19). Enslave 3/day (Will DC 17), Psionics at will (CL 16th), Mucus Cloud (1-ft. radius, Fort DC 19)."
+page = 15
+
+[[races]]
+id = "Ankheg (3.0e)"
+name = "Ankheg (3.0e)"
+size = "L"
+speed_feet = 30
+creature_type = "Beast"
+ability_adjustments = { STR = 10, CON = 6, INT = -9, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.18", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.18", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spit Acid (Ex: 30-ft. line, 4d4 acid, 1/6 hours) & Improved Grab (Ex)" }, source = { source = "Monster Manual v.3.0, p.18", reason = "3.0e Ankheg traits" } },
+]
+summary = "3.0e Large Beast (MM v.3.0 p. 18; CR 3, LA —; reclassified to Magical Beast in 3.5e). 3d10+9 HD (25 hp); Burrow 20 ft. 3.0e Face/Reach: 5 ft. by 10 ft./5 ft. Bite 2d6+7 plus 1d4 acid and Improved Grab; Spit Acid 30-ft. line (4d4 acid, Reflex DC 14 half); Tremorsense 60 ft."
+page = 18
+
+[[races]]
+id = "Aranea (3.0e)"
+name = "Aranea (3.0e)"
+size = "M"
+speed_feet = 50
+creature_type = "Shapechanger"
+ability_adjustments = { DEX = 4, CON = 4, INT = 4, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.19", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.19", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Alternate Form (Su), Sorcerer 3rd Spellcasting, Web (Ex) & Poison (1d6/2d6 Str)" }, source = { source = "Monster Manual v.3.0, p.19", reason = "3.0e Aranea traits" } },
+]
+summary = "3.0e Medium-Size Shapechanger (MM v.3.0 p. 19; CR 4, LA —; 3d8+6 HD [19 hp] with Shapechanger d8 HD and all good saves in 3.0e, vs. Magical Beast 3d10 in 3.5e). Climb 25 ft.; bite 1d6 plus poison (Fort DC 13, 1d6/2d6 Str), Web (6/day), Alternate Form (spider, spider-humanoid hybrid, Medium humanoid), casts spells as a 3rd-level Sorcerer."
+page = 19
+
+[[races]]
+id = "Archon (Hound) (3.0e)"
+name = "Archon, Hound (3.0e)"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Good", "Lawful"]
+ability_adjustments = { STR = 4, CON = 2, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Scent"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+damage_reduction = ["10/+1"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.31", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.31", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Aura of Menace (Su), Alternate Form (Canine), Teleport Without Error at Will & Tongues" }, source = { source = "Monster Manual v.3.0, p.31", reason = "3.0e Hound Archon traits" } },
+]
+summary = "3.0e Medium-Size Outsider (Good, Lawful) (MM v.3.0 p. 31, Celestial entry; CR 4, LA —). 6d8+6 HD (33 hp); DR 10/+1 (vs. 10/evil in 3.5e); SR 16; Electricity and Petrification Immunity; Magic Circle against Evil, Teleport Without Error at will, Aura of Menace (Will DC 14), canine Alternate Form."
+page = 31
+
+[[races]]
+id = "Archon (Lantern) (3.0e)"
+name = "Archon, Lantern (3.0e)"
+size = "S"
+speed_feet = 0
+creature_type = "Outsider"
+subtypes = ["Good", "Lawful"]
+ability_adjustments = { STR = -9, INT = -4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+damage_reduction = ["10/+1"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.30", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.30", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Light Rays (Ex: 2 ranged touch 1d6 ignoring armor), Aura of Menace & Teleport Without Error" }, source = { source = "Monster Manual v.3.0, p.30", reason = "3.0e Lantern Archon traits" } },
+]
+summary = "3.0e Small Outsider (Good, Lawful) (MM v.3.0 p. 30, Celestial entry; CR 2, LA —). 1d8 HD (4 hp); Fly 60 ft. (perfect); DR 10/+1 (vs. 10/evil and magic in 3.5e); Electricity/Petrification Immunity; 2 Light Rays (30 ft. ranged touch, 1d6 damage ignoring all armor); Aid, Continual Flame, Detect Evil, Magic Circle against Evil, Teleport Without Error at will."
+page = 30
+
+[[races]]
+id = "Archon (Trumpet) (3.0e)"
+name = "Archon, Trumpet (3.0e)"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Good", "Lawful"]
+ability_adjustments = { STR = 10, DEX = 6, CON = 12, INT = 6, WIS = 6, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+damage_reduction = ["10/+2"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.33", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.33", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Trumpet (Su: 100-ft. paralysis 1d4 rounds or +4 greatsword), Cleric 14th Spellcasting & Aura of Menace" }, source = { source = "Monster Manual v.3.0, p.33", reason = "3.0e Trumpet Archon traits" } },
+]
+summary = "3.0e Medium-Size Outsider (Good, Lawful) (MM v.3.0 p. 33, Celestial entry; CR 14, LA —). 12d8+60 HD (114 hp); Fly 90 ft. (good); DR 10/+2 (vs. 10/evil in 3.5e); SR 29; Cleric 14th spellcasting; silver Trumpet paralyzes foes within 100 ft. (Fort DC 19) and transforms into a +4 greatsword."
+page = 33
+
+[[races]]
+id = "Astral Deva (3.0e)"
+name = "Astral Deva (3.0e)"
+size = "M"
+speed_feet = 50
+creature_type = "Outsider"
+subtypes = ["Good"]
+ability_adjustments = { STR = 12, DEX = 8, CON = 8, INT = 8, WIS = 8, CHA = 10 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+damage_reduction = ["10/+2"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.33", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.33", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Stun (+3 Heavy Mace of Disruption double-hit Fort DC 22), Protective Aura, Uncanny Dodge & SLAs" }, source = { source = "Monster Manual v.3.0, p.33", reason = "3.0e Astral Deva traits" } },
+]
+summary = "3.0e Medium-Size Outsider (Good) (MM v.3.0 p. 33, Celestial entry; CR 14, LA —). 12d8+48 HD (102 hp); Fly 100 ft. (good); DR 10/+2 (vs. 10/evil in 3.5e); SR 30; Acid/Cold/Electricity/Fire/Petrification Immunity in 3.0e; Protective Aura (+4 deflection/resistance within 20 ft. + lesser globe of invulnerability); +3 heavy mace of disruption (stuns on two hits in a round)."
+page = 33
+
+[[races]]
+id = "Avoral (3.0e)"
+name = "Avoral (3.0e)"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Good"]
+ability_adjustments = { STR = 4, DEX = 12, CON = 10, INT = 4, WIS = 6, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 8
+damage_reduction = ["10/+1"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.31", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.31", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fear Aura (Su), Lay on Hands (38 hp/day), True Seeing (Ex) & +8 Racial Spot" }, source = { source = "Monster Manual v.3.0, p.31", reason = "3.0e Avoral traits" } },
+]
+summary = "3.0e Medium-Size Outsider (Good) (MM v.3.0 p. 31, Celestial entry; CR 9, LA —). 7d8+35 HD (66 hp); Fly 90 ft. (good); DR 10/+1 (vs. 10/evil or silver in 3.5e); SR 25; Electricity/Petrification Immunity, Cold/Acid Resistance 20; continuous True Seeing (Ex), Lay on Hands (equals full hp), Fear Aura, Empowered Magic Missile at will."
+page = 31
+
+[[races]]
+id = "Balor (3.0e)"
+name = "Balor (3.0e)"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil"]
+ability_adjustments = { STR = 24, DEX = 14, CON = 18, INT = 14, WIS = 14, CHA = 16 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 13
+racial_hit_die = 8
+damage_reduction = ["30/+3"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 18, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.51", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.51", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Death Throes (Ex: 50 dmg in 100 ft.), Entangling Flaming Whip, Body Flames (4d6), Vorpal Sword & Summon Tanar'ri" }, source = { source = "Monster Manual v.3.0, p.51", reason = "3.0e Balor traits" } },
+]
+summary = "3.0e Large Outsider (Chaotic, Evil) (MM v.3.0 p. 51; CR 18, LA —; 13d8+117 HD [175 hp] in 3.0e vs. 20d8 CR 20 in 3.5e). Fly 90 ft. (good). 3.0e Face/Reach: 5 ft. by 5 ft./10 ft. DR 30/+3 (vs. 15/cold iron and good in 3.5e); SR 28; Cold/Acid/Fire Resistance 20, Electricity/Poison Immunity; +1 vorpal greatsword + +1 flaming whip (entangles & pulls into 4d6 body flames); Blasphemy, Domination, Fire Storm, Implosion at will; Death Throes (50 dmg)."
+page = 51
+
+[[races]]
+id = "Barbazu (3.0e)"
+name = "Barbazu (3.0e)"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Evil", "Lawful"]
+ability_adjustments = { STR = 4, DEX = 4, CON = 6, INT = -4, WIS = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+damage_reduction = ["10/+1"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.55", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.55", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Saw-Toothed Glaive Wounding (2 bleed/round), Beard (1d8 + Devil Chills) & Battle Frenzy (+2 Str/Con)" }, source = { source = "Monster Manual v.3.0, p.55", reason = "3.0e Barbazu traits" } },
+]
+summary = "3.0e Medium-Size Outsider (Evil, Lawful) (MM v.3.0 p. 55, Devil entry; CR 5, LA —). 6d8+18 HD (45 hp); DR 10/+1 (or silver; vs. 5/silver or good in 3.5e); SR 17; Cold/Acid Resistance 20, Fire/Poison Immunity, See in Darkness; saw-toothed glaive deals cumulative 2 hp/round infernal bleeding, beard 1d8 + Devil Chills, Battle Frenzy."
+page = 55
+
+[[races]]
+id = "Barghest (3.0e)"
+name = "Barghest (3.0e)"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Evil", "Lawful", "Shapechanger"]
+ability_adjustments = { STR = 6, DEX = 4, CON = 2, INT = 4, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Scent"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+damage_reduction = ["10/+1"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.22", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.22", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Feed (Su: Devours corpses to advance HD into Greater Barghest at 9 HD), Change Shape & SLAs" }, source = { source = "Monster Manual v.3.0, p.22", reason = "3.0e Barghest traits" } },
+]
+summary = "3.0e Medium-Size Outsider (Evil, Lawful, Shapechanger) (MM v.3.0 p. 22; CR 4, LA —). 6d8+6 HD (33 hp); DR 10/+1 (vs. 5/magic in 3.5e); 3.0e Face/Reach: 5 ft. by 5 ft./5 ft. (goblin) or 5 ft. by 10 ft./5 ft. (Large dire wolf, 60 ft. speed); Feed advances HD up to 9 HD (Greater Barghest, DR 15/+2)."
+page = 22
+
+[[races]]
+id = "Bebilith (3.0e)"
+name = "Bebilith (3.0e)"
+size = "H"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil"]
+ability_adjustments = { STR = 16, DEX = 2, CON = 14, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Scent"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+damage_reduction = ["10/+2"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 13, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.48", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.48", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Rend Armor (Ex: Destroys opponent armor on 2 claw hits), Poison (2d6/2d6 Con), Web & Plane Shift" }, source = { source = "Monster Manual v.3.0, p.48", reason = "3.0e Bebilith traits" } },
+]
+summary = "3.0e Huge Outsider (Chaotic, Evil) (MM v.3.0 p. 48; CR 9, LA —; 9d8+63 HD [103 hp] in 3.0e vs. 12d8 CR 10 in 3.5e). Climb 20 ft. 3.0e Face/Reach: 10 ft. by 10 ft./10 ft. DR 10/+2 (vs. 10/good in 3.5e); Bite 2d6+8 + lethal 2d6/2d6 Con poison, 2 claws 2d4+4 (Rend Armor destroys target's shield/armor), Web, Plane Shift."
+page = 48
+
+[[races]]
+id = "Behir (3.0e)"
+name = "Behir (3.0e)"
+size = "H"
+speed_feet = 40
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 16, DEX = 2, CON = 10, INT = -4, WIS = 4, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.23", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.23", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Breath Weapon (20-ft. Lightning Line 7d6, 1/minute), Constrict, Rake (6 Claws), Swallow Whole & Trip Immunity" }, source = { source = "Monster Manual v.3.0, p.23", reason = "3.0e Behir traits" } },
+]
+summary = "3.0e Huge Magical Beast (MM v.3.0 p. 23; CR 8, LA —). 9d10+45 HD (94 hp); Climb 15 ft. 3.0e Face/Reach: 10 ft. by 20 ft./10 ft. (non-square Huge long facing). Bite 2d4+12 + Improved Grab, Constrict 2d8+8 + 6 claw rakes (1d4+4 each), Swallow Whole, 20-ft. lightning breath (7d6, 1/10 rounds), Electricity Immunity, Can't Be Tripped."
+page = 23
+
+[[races]]
+id = "Beholder (3.0e)"
+name = "Beholder (3.0e)"
+size = "L"
+speed_feet = 5
+creature_type = "Aberration"
+ability_adjustments = { DEX = 4, CON = 8, INT = 6, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "All-Around Vision"]
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.24", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.24", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "10 Eye Rays by 90-Degree Firing Arc (Max 3/Arc, Free Action, Save DC 18) & 150-ft. Antimagic Cone" }, source = { source = "Monster Manual v.3.0, p.24", reason = "3.0e Beholder quadrant eye rays" } },
+]
+summary = "3.0e Large Aberration (MM v.3.0 p. 24; CR 13, LA —). 11d8+44 HD (93 hp); Fly 20 ft. (good). 3.0e Face/Reach: 5 ft. by 5 ft./5 ft. (3.0e spherical Large facing!). All-Around Vision (+4 Spot/Search, can't be flanked), 150-ft. Central Eye Antimagic Cone, 10 Eye Rays limited to 3 rays per 90-degree firing arc/above/below (Charm Person, Charm Monster, Sleep, Flesh to Stone, Disintegrate, Fear, Slow, Inflict Moderate Wounds, Finger of Death, Telekinesis; DC 18)."
+page = 24
+
+[[races]]
+id = "Bodak (3.0e)"
+name = "Bodak (3.0e)"
+size = "M"
+speed_feet = 20
+creature_type = "Undead"
+ability_adjustments = { STR = 2, DEX = 4, INT = -4, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 12
+damage_reduction = ["15/silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.28", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.28", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Death Gaze (Su: 30 ft., Fort DC 15), Electricity Immunity, Acid/Fire Resistance 20 & Sunlight Vulnerability" }, source = { source = "Monster Manual v.3.0, p.28", reason = "3.0e Bodak traits" } },
+]
+summary = "3.0e Medium-Size Undead (MM v.3.0 p. 28; CR 8, LA —). 9d12 HD (58 hp); DR 15/silver (vs. 10/cold iron in 3.5e); Electricity Immunity, Acid and Fire Resistance 20 (vs. 10 in 3.5e); Death Gaze (30 ft., Fort DC 15 or die instantly and rise as a bodak in 24 hours); Flashbacks (-2 AC for 1 round), Sunlight Vulnerability (1 dmg/round)."
+page = 28
+
+[[races]]
+id = "Bralani (3.0e)"
+name = "Bralani (3.0e)"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Good"]
+ability_adjustments = { STR = 8, DEX = 8, CON = 6, INT = 2, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+damage_reduction = ["10/+1"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.74", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.74", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Whirlwind Form (Fly 100 ft. Perfect, 20-ft. Blast 2d6), Electricity/Petrification Immunity & SLAs" }, source = { source = "Monster Manual v.3.0, p.74", reason = "3.0e Bralani Eladrin traits" } },
+]
+summary = "3.0e Medium-Size Outsider (Chaotic, Good) (MM v.3.0 p. 74, Eladrin entry; CR 6, LA —). 6d8+18 HD (45 hp); Fly 100 ft. (perfect) in whirlwind form; DR 10/+1 (vs. 10/cold iron or evil in 3.5e); SR 17; Cold/Fire Resistance 20, Electricity/Petrification Immunity; +1 holy scimitar + +1 holy composite longbow; Blur, Charm Person, Gust of Wind, Mirror Image, Wind Wall at will; Lightning Bolt and Cure Serious Wounds 2/day."
+page = 74
+
+[[races]]
+id = "Bulette (3.0e)"
+name = "Bulette (3.0e)"
+size = "H"
+speed_feet = 40
+creature_type = "Beast"
+ability_adjustments = { STR = 16, DEX = 4, CON = 10, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.29", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.29", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Leap (Ex: Jumps into air attacking with all 4 claws at +12, 2d6+4 each) & Scent (Ex)" }, source = { source = "Monster Manual v.3.0, p.29", reason = "3.0e Bulette traits" } },
+]
+summary = "3.0e Huge Beast (MM v.3.0 p. 29; CR 7, LA —; Beast type in 3.0e vs. Magical Beast in 3.5e). 9d10+45 HD (94 hp); Burrow 10 ft. 3.0e Face/Reach: 10 ft. by 20 ft./10 ft. Bite 2d8+8 and 2 claws 2d6+4; Leap allows four Simultaneous claw attacks; Tremorsense 60 ft."
+page = 29
+
+[[races]]
+id = "Centaur (3.0e)"
+name = "Centaur (3.0e)"
+size = "L"
+speed_feet = 50
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 8, DEX = 4, CON = 4, INT = -2, WIS = 2 }
+favored_class = "Ranger"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 2
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.36", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.36", reason = "Natural armor" } },
+]
+summary = "3.0e Large Monstrous Humanoid (MM v.3.0 p. 36; CR 3, LA +2). 4d8+8 HD (26 hp); Speed 50 ft. 3.0e Face/Reach: 5 ft. by 10 ft./5 ft. (non-square Large long quadruped facing; Medium-Size upper torso uses Medium weapons in 3.0e rather than Large weapons!). 2 hooves 1d6+4; Favored Class: Ranger."
+page = 36
+
+[[races]]
+id = "Chimera (3.0e)"
+name = "Chimera (3.0e)"
+size = "L"
+speed_feet = 30
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 8, DEX = 2, CON = 6, INT = -6, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.38", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.38", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Dragon Head Breath Weapon (Su: 3d8 every 1d4 rounds by head color) & +2 Racial Listen/Spot" }, source = { source = "Monster Manual v.3.0, p.38", reason = "3.0e Chimera traits" } },
+]
+summary = "3.0e Large Magical Beast (MM v.3.0 p. 38; CR 7, LA —). 9d10+27 HD (76 hp); Fly 50 ft. (poor). 3.0e Face/Reach: 5 ft. by 10 ft./5 ft. Dragon bite 2d6+4, lion bite 1d8+4, goat horns 1d8+4, 2 claws 1d6+2; Dragon Breath Weapon 3d8 every 1d4 rounds (cone or line matching chromatic dragon head)."
+page = 38
+
+[[races]]
+id = "Cornugon (3.0e)"
+name = "Cornugon (3.0e)"
+size = "L"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Evil", "Lawful"]
+ability_adjustments = { STR = 12, DEX = 6, CON = 10, INT = 4, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 8
+damage_reduction = ["20/+2"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.56", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.56", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Stun (Spiked Chain Fort DC 21), Wounding Tail (1 bleed/round), Fear Aura, Regeneration 5 & SLAs" }, source = { source = "Monster Manual v.3.0, p.56", reason = "3.0e Cornugon traits" } },
+]
+summary = "3.0e Large Outsider (Evil, Lawful) (MM v.3.0 p. 56, Devil entry; CR 13, LA —; 11d8+55 HD [104 hp] in 3.0e vs. 15d8 CR 16 in 3.5e). Fly 50 ft. (average). 3.0e Face/Reach: 5 ft. by 5 ft./10 ft. DR 20/+2 (vs. 10/good and silver in 3.5e); Regeneration 5 (good/blessed or silver); SR 24; Cold/Acid Resistance 20, Fire/Poison Immunity; spiked chain stuns 1d4 rounds; Lightning Bolt and Fireball 3/day."
+page = 56
+
+[[races]]
+id = "Couatl (3.0e)"
+name = "Couatl (3.0e)"
+size = "L"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Good", "Lawful"]
+ability_adjustments = { STR = 8, DEX = 6, CON = 4, INT = 6, WIS = 8, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.41", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.41", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Sorcerer 9th Spellcasting (Includes Cleric + Air/Good/Law Spells), Psionics (Sp), Poison & Ethereal Jaunt" }, source = { source = "Monster Manual v.3.0, p.41", reason = "3.0e Couatl traits" } },
+]
+summary = "3.0e Large Outsider (Good, Lawful) (MM v.3.0 p. 41; CR 10, LA —). 9d8+18 HD (58 hp); Fly 60 ft. (good). 3.0e Face/Reach: 5 ft. by 5 ft. (coiled)/10 ft. Bite 1d3+6 plus poison (2d4/4d4 Str) and Improved Grab + Constrict 2d8+6; Sorcerer 9th casting (can choose Cleric and Air/Good/Law domain spells), Psionics at will (Detect Thoughts, Invisibility, Plane Shift, Polymorph Self), Telepathy 90 ft."
+page = 41
+
+[[races]]
+id = "Dinosaur (Deinonychus) (3.0e)"
+name = "Dinosaur, Deinonychus (3.0e)"
+size = "M"
+speed_feet = 60
+creature_type = "Beast"
+ability_adjustments = { STR = 8, DEX = 4, CON = 6, INT = -8, WIS = 2 }
+vision = ["Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.59", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.59", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Rake (2d6+4 Talons) & +8 Racial Jump/Listen/Spot" }, source = { source = "Monster Manual v.3.0, p.59", reason = "3.0e Deinonychus traits" } },
+]
+summary = "3.0e Medium-Size Beast (MM v.3.0 p. 59; CR 3, LA —; Medium-Size Beast with 4d10+12 HD [34 hp] in 3.0e, vs. Large Animal 4d8 in 3.5e). Speed 60 ft.; rake 2d6+4, 2 foreclaws 1d3+2, bite 2d4+2; +8 racial bonus on Jump, Listen, and Spot."
+page = 59
+
+[[races]]
+id = "Dinosaur (Elasmosaurus) (3.0e)"
+name = "Dinosaur, Elasmosaurus (3.0e)"
+size = "H"
+speed_feet = 20
+creature_type = "Beast"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 16, DEX = 2, CON = 10, INT = -8, WIS = 2, CHA = -2 }
+vision = ["Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.59", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.59", reason = "Natural armor" } },
+]
+summary = "3.0e Huge Beast (Aquatic) (MM v.3.0 p. 59; CR 4, LA —; 5d10+25 HD [52 hp] Beast in 3.0e, vs. 10d8 Animal CR 7 in 3.5e). Swim 50 ft. 3.0e Face/Reach: 10 ft. by 20 ft./10 ft. Bite 2d8+12."
+page = 59
+
+[[races]]
+id = "Dinosaur (Megaraptor) (3.0e)"
+name = "Dinosaur, Megaraptor (3.0e)"
+size = "L"
+speed_feet = 60
+creature_type = "Beast"
+ability_adjustments = { STR = 10, DEX = 4, CON = 10, INT = -8, WIS = 4 }
+vision = ["Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.60", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.60", reason = "Natural armor" } },
+]
+summary = "3.0e Large Beast (MM v.3.0 p. 60; CR 6, LA —; 8d10+40 HD [84 hp] Beast in 3.0e, vs. 8d8 Animal in 3.5e). Speed 60 ft. 3.0e Face/Reach: 5 ft. by 10 ft./5 ft. Talons 2d8+5, 2 foreclaws 1d4+2, bite 2d6+2; +8 Jump/Listen/Spot."
+page = 60
+
+[[races]]
+id = "Dinosaur (Triceratops) (3.0e)"
+name = "Dinosaur, Triceratops (3.0e)"
+size = "H"
+speed_feet = 30
+creature_type = "Beast"
+ability_adjustments = { STR = 10, DEX = -2, CON = 14, INT = -9, WIS = 2, CHA = -4 }
+vision = ["Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.60", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.60", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Charge (2x Gore Damage) & Trample (2d12+7, Reflex DC 23)" }, source = { source = "Monster Manual v.3.0, p.60", reason = "3.0e Triceratops traits" } },
+]
+summary = "3.0e Huge Beast (MM v.3.0 p. 60; CR 9, LA —; 16d10+112 HD [200 hp] Beast in 3.0e, vs. 16d8 Animal in 3.5e). 3.0e Face/Reach: 10 ft. by 20 ft./10 ft. Gore 2d8+7 (4d8+14 on charge), Trample 2d12+7."
+page = 60
+
+[[races]]
+id = "Dinosaur (Tyrannosaurus) (3.0e)"
+name = "Dinosaur, Tyrannosaurus (3.0e)"
+size = "H"
+speed_feet = 40
+creature_type = "Beast"
+ability_adjustments = { STR = 18, DEX = 2, CON = 10, INT = -8, WIS = 4 }
+vision = ["Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 18
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.60", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.60", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab (Ex) & Swallow Whole (Ex: 2d8+8 bludgeoning + 8 acid/round)" }, source = { source = "Monster Manual v.3.0, p.60", reason = "3.0e Tyrannosaurus traits" } },
+]
+summary = "3.0e Huge Beast (MM v.3.0 p. 60; CR 8, LA —; 18d10+90 HD [189 hp] Beast in 3.0e, vs. 18d8 Animal in 3.5e). 3.0e Face/Reach: 10 ft. by 10 ft./15 ft. (Huge tall biped!). Bite 3d6+13 plus Improved Grab and Swallow Whole."
+page = 60
+
+[[races]]
+id = "Displacer Beast (3.0e)"
+name = "Displacer Beast (3.0e)"
+size = "L"
+speed_feet = 40
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 8, DEX = 4, CON = 6, INT = -6, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.60", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.60", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Displacement (Su: 50% Miss Chance) & Resistance to Ranged Attacks (Su: +2 All Saves)" }, source = { source = "Monster Manual v.3.0, p.60", reason = "3.0e Displacer Beast traits" } },
+]
+summary = "3.0e Large Magical Beast (MM v.3.0 p. 60; CR 4, LA —). 6d10+18 HD (51 hp). 3.0e Face/Reach: 5 ft. by 10 ft./5 ft. (10 ft. with tentacles). 2 tentacles (1d6+4), bite (1d8+2); Displacement (50% miss chance), +2 resistance bonus on all saves against ranged magical attacks, +8 Hide."
+page = 60
+
+[[races]]
+id = "Doppelganger (3.0e)"
+name = "Doppelganger (3.0e)"
+size = "M"
+speed_feet = 30
+creature_type = "Shapechanger"
+ability_adjustments = { STR = 2, DEX = 2, CON = 2, INT = 2, WIS = 4, CHA = 2 }
+favored_class = "Rogue"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 4
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.61", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.61", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Alter Self at Will (Su), Detect Thoughts Continuously (Su: DC 13) & Sleep/Charm Immunity" }, source = { source = "Monster Manual v.3.0, p.61", reason = "3.0e Doppelganger traits" } },
+]
+summary = "3.0e Medium-Size Shapechanger (MM v.3.0 p. 61; CR 3, LA +4; standalone Shapechanger creature type with all good saves in 3.0e, vs. Monstrous Humanoid in 3.5e). 4d8+4 HD (22 hp); +4 natural armor; continuous Detect Thoughts (+4 Bluff/Disguise, +20 total Disguise when shifted via Alter Self); immunity to sleep and charm."
+page = 61
+
+[[races]]
+id = "Dragon (Gold, Adult) (3.0e)"
+name = "Dragon, Gold, Adult (3.0e)"
+size = "H"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Fire"]
+ability_adjustments = { STR = 20, CON = 12, INT = 10, WIS = 12, CHA = 10 }
+vision = ["Blindsight (180 ft.)", "Darkvision (600 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 23
+racial_hit_die = 12
+damage_reduction = ["5/+1"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 22, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.71", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.71", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Breath Weapon (50-ft. Cone: 12d10 Fire or 6 Str Weakening Gas), Polymorph Self 3/day, Sorcerer 9th & Luck Bonus" }, source = { source = "Monster Manual v.3.0, p.71", reason = "3.0e Adult Gold Dragon traits" } },
+]
+summary = "3.0e Huge Dragon (Fire) (MM v.3.0 p. 71; CR 15, LA —). 23d12+138 HD (287 hp); Fly 200 ft. (poor), Swim 60 ft. 3.0e Face/Reach: 10 ft. by 20 ft./10 ft. DR 5/+1 (vs. 5/magic in 3.5e); SR 23; Frightful Presence (180 ft., Will DC 26); Sorcerer 9th casting (includes Cleric/Law/Good/Luck spells); Scry class skill; Bless 3/day, Luck Bonus."
+page = 71
+
+[[races]]
+id = "Dragon (Gold, Great Wyrm) (3.0e)"
+name = "Dragon, Gold, Great Wyrm (3.0e)"
+size = "C"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Fire"]
+ability_adjustments = { STR = 36, CON = 22, INT = 22, WIS = 22, CHA = 22 }
+vision = ["Blindsight (360 ft.)", "Darkvision (1200 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 41
+racial_hit_die = 12
+damage_reduction = ["20/+3"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 40, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.71", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.71", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Breath Weapon (70-ft. Cone: 24d10 Fire or 12 Str Weakening Gas), Sorcerer 21st, Foresight & Sunburst" }, source = { source = "Monster Manual v.3.0, p.71", reason = "3.0e Great Wyrm Gold Dragon traits" } },
+]
+summary = "3.0e Colossal Dragon (Fire) (MM v.3.0 p. 71; CR 26, LA —). 41d12+451 HD (717 hp); Fly 250 ft. (clumsy), Swim 60 ft. 3.0e Face/Reach: 40 ft. by 80 ft./15 ft. (non-square Colossal long facing!). DR 20/+3 (vs. 20/magic in 3.5e); SR 33; Crush 4d8+27, Tail Sweep 2d8+27; Sorcerer 21st casting; Sunburst and Foresight 1/day."
+page = 71
+
+[[races]]
+id = "Dragon (Red, Adult) (3.0e)"
+name = "Dragon, Red, Adult (3.0e)"
+size = "H"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Fire"]
+ability_adjustments = { STR = 22, CON = 10, INT = 6, WIS = 8, CHA = 6 }
+vision = ["Blindsight (180 ft.)", "Darkvision (600 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 22
+racial_hit_die = 12
+damage_reduction = ["5/+1"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 21, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.67", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.67", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Breath Weapon (50-ft. Cone: 12d10 Fire), Sorcerer 7th, Locate Object 6/day & Pyrotechnics" }, source = { source = "Monster Manual v.3.0, p.67", reason = "3.0e Adult Red Dragon traits" } },
+]
+summary = "3.0e Huge Dragon (Fire) (MM v.3.0 p. 67; CR 14, LA —). 22d12+110 HD (253 hp); Fly 150 ft. (poor). 3.0e Face/Reach: 10 ft. by 20 ft./10 ft. DR 5/+1 (vs. 5/magic in 3.5e); SR 21; Frightful Presence (180 ft., Will DC 24); Sorcerer 7th casting (includes Cleric/Chaos/Evil/Fire spells); Scry class skill."
+page = 67
+
+[[races]]
+id = "Dragon (Red, Great Wyrm) (3.0e)"
+name = "Dragon, Red, Great Wyrm (3.0e)"
+size = "C"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Fire"]
+ability_adjustments = { STR = 34, CON = 20, INT = 16, WIS = 16, CHA = 16 }
+vision = ["Blindsight (360 ft.)", "Darkvision (1200 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 40
+racial_hit_die = 12
+damage_reduction = ["20/+3"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 39, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.67", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.67", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Breath Weapon (70-ft. Cone: 24d10 Fire), Sorcerer 19th, Discern Location & Find the Path" }, source = { source = "Monster Manual v.3.0, p.67", reason = "3.0e Great Wyrm Red Dragon traits" } },
+]
+summary = "3.0e Colossal Dragon (Fire) (MM v.3.0 p. 67; CR 25, LA —). 40d12+400 HD (660 hp); Fly 200 ft. (clumsy). 3.0e Face/Reach: 40 ft. by 80 ft./15 ft. DR 20/+3 (vs. 20/magic in 3.5e); SR 32; Crush 4d8+25, Tail Sweep 2d8+25; Sorcerer 19th casting; Suggestion, Find the Path, Discern Location."
+page = 67
+
+[[races]]
+id = "Dretch (3.0e)"
+name = "Dretch (3.0e)"
+size = "S"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil"]
+ability_adjustments = { STR = 2, CON = 4, INT = -6, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+damage_reduction = ["5/+1"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.47", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.47", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Scare & Stinking Cloud 1/day (Sp), Electricity/Poison Immunity, Cold/Acid/Fire Resistance 20 & Telepathy" }, source = { source = "Monster Manual v.3.0, p.47", reason = "3.0e Dretch traits" } },
+]
+summary = "3.0e Small Outsider (Chaotic, Evil) (MM v.3.0 p. 47; CR 2, LA —). 2d8+4 HD (13 hp); DR 5/+1 (vs. 5/cold iron or good in 3.5e); Cold, Acid, and Fire Resistance 20 (vs. 10 in 3.5e), Electricity and Poison Immunity; Scare and Stinking Cloud 1/day, Telepathy 100 ft."
+page = 47
+
+[[races]]
+id = "Drider (3.0e)"
+name = "Drider (3.0e)"
+size = "L"
+speed_feet = 30
+creature_type = "Aberration"
+ability_adjustments = { STR = 4, DEX = 4, CON = 6, INT = 4, WIS = 6, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.72", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.72", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "6th-Level Cleric, Wizard, or Sorcerer Spellcasting, Poison Bite (1d4/1d4 Str) & SLAs" }, source = { source = "Monster Manual v.3.0, p.72", reason = "3.0e Drider traits" } },
+]
+summary = "3.0e Large Aberration (MM v.3.0 p. 72; CR 7, LA —). 6d8+18 HD (45 hp); Climb 15 ft. 3.0e Face/Reach: 5 ft. by 10 ft./5 ft. SR 17; casts spells as 6th-level Cleric, Wizard, or Sorcerer; Dancing Lights, Darkness, Detect Good/Law/Magic, Faerie Fire, Levitate 1/day."
+page = 72
+
+[[races]]
+id = "Elemental (Earth, Elder) (3.0e)"
+name = "Elemental, Earth, Elder (3.0e)"
+size = "H"
+speed_feet = 20
+creature_type = "Elemental"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 22, DEX = -2, CON = 10, INT = 0 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 24
+racial_hit_die = 8
+damage_reduction = ["15/+3"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.81", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.81", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Earth Mastery (Ex), Earth Glide (Ex), Push (Ex) & Elemental Traits" }, source = { source = "Monster Manual v.3.0, p.81", reason = "3.0e Elder Earth Elemental traits" } },
+]
+summary = "3.0e Huge Elemental (Earth) (MM v.3.0 p. 81; CR 11, LA —). 24d8+120 HD (228 hp). 3.0e Face/Reach: 10 ft. by 10 ft./15 ft. DR 15/+3 (vs. 10/— in 3.5e; 3.0e Large elementals have DR 10/+1, Huge/Greater 10/+2, Elder 15/+3); Slam 2d10+16 (single Huge slam in 3.0e vs. 2 slams in 3.5e), Earth Mastery, Earth Glide."
+page = 81
+
+[[races]]
+id = "Elemental (Fire, Elder) (3.0e)"
+name = "Elemental, Fire, Elder (3.0e)"
+size = "H"
+speed_feet = 60
+creature_type = "Elemental"
+subtypes = ["Fire"]
+ability_adjustments = { STR = 12, DEX = 18, CON = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 24
+racial_hit_die = 8
+damage_reduction = ["15/+3"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.82", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.82", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burn (Ex: +2d8 Fire + Ignite Reflex DC 24), Fire Immunity & Cold Double Damage" }, source = { source = "Monster Manual v.3.0, p.82", reason = "3.0e Elder Fire Elemental traits" } },
+]
+summary = "3.0e Huge Elemental (Fire) (MM v.3.0 p. 82; CR 11, LA —). 24d8+96 HD (204 hp); Speed 60 ft. 3.0e Face/Reach: 10 ft. by 10 ft./15 ft. DR 15/+3 (vs. 10/— in 3.5e); Burn (2d8+9 plus 2d8 fire and catch fire 1d4 rounds, Reflex DC 24); double damage from cold."
+page = 82
+
+[[races]]
+id = "Erinyes (3.0e)"
+name = "Erinyes (3.0e)"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Evil", "Lawful"]
+ability_adjustments = { STR = 4, DEX = 2, CON = 4, INT = 4, WIS = 4, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+damage_reduction = ["10/+1"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.55", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.55", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Entangle Rope (Ex), Charm Person & Suggestion at Will, True Seeing & See in Darkness" }, source = { source = "Monster Manual v.3.0, p.55", reason = "3.0e Erinyes traits" } },
+]
+summary = "3.0e Medium-Size Outsider (Evil, Lawful) (MM v.3.0 p. 55, Devil entry; CR 6, LA —; 6d8+12 HD [39 hp] in 3.0e vs. 9d8 CR 8 in 3.5e). Fly 50 ft. (good); DR 10/+1 (vs. 5/good in 3.5e); SR 18; Cold/Acid Resistance 20, Fire/Poison Immunity; Rope of Entanglement, Charm Person & Suggestion at will, continuous True Seeing."
+page = 55
+
+[[races]]
+id = "Ettin (3.0e)"
+name = "Ettin (3.0e)"
+size = "L"
+speed_feet = 40
+creature_type = "Giant"
+ability_adjustments = { STR = 12, DEX = -2, CON = 4, INT = -4, CHA = 0 }
+vision = ["Darkvision (90 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.87", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.87", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Superior Two-Weapon Fighting (Ex: Zero TWF/Off-Hand Penalties) & +2 Listen/Search/Spot" }, source = { source = "Monster Manual v.3.0, p.87", reason = "3.0e Ettin traits" } },
+]
+summary = "3.0e Large Giant (MM v.3.0 p. 87; CR 5, LA —). 10d8+20 HD (65 hp). 3.0e Face/Reach: 5 ft. by 5 ft./10 ft. (Large tall 5x5 facing!). Superior Two-Weapon Fighting eliminates all two-weapon and off-hand penalties across two Huge greatclubs (1d10+6 each) and two Huge longspears."
+page = 87
+
+[[races]]
+id = "Gargoyle (3.0e)"
+name = "Gargoyle (3.0e)"
+size = "M"
+speed_feet = 45
+creature_type = "Magical Beast"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 0, DEX = 4, CON = 8, INT = -4, CHA = -4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 10
+damage_reduction = ["15/+1"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.95", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.95", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Freeze (Ex: Spot DC 20 to notice as statue) & +8 Hide Against Stone" }, source = { source = "Monster Manual v.3.0, p.95", reason = "3.0e Gargoyle traits" } },
+]
+summary = "3.0e Medium-Size Magical Beast (Earth) (MM v.3.0 p. 95; CR 4, LA —; Magical Beast 4d10+16 [38 hp] with DR 15/+1 in 3.0e, vs. Monstrous Humanoid 4d8 with DR 10/magic in 3.5e). Speed 45 ft., Fly 75 ft. (average); 2 claws 1d4, bite 1d6, gore 1d6; Freeze."
+page = 95
+
+[[races]]
+id = "Gelugon (3.0e)"
+name = "Gelugon (3.0e)"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Evil", "Lawful"]
+ability_adjustments = { STR = 12, DEX = 10, CON = 12, INT = 12, WIS = 12, CHA = 10 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+damage_reduction = ["20/+2"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 18, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.57", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.57", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Numbing Cold (Su: Slow on Spear/Tail Hit, Fort DC 22), Fear Aura, Regeneration 5 & Ice Storm/Cone of Cold" }, source = { source = "Monster Manual v.3.0, p.57", reason = "3.0e Gelugon traits" } },
+]
+summary = "3.0e Large Outsider (Evil, Lawful) (MM v.3.0 p. 57, Devil entry; CR 13, LA —; 12d8+72 HD [126 hp] in 3.0e vs. 14d8 in 3.5e). 3.0e Face/Reach: 5 ft. by 5 ft./10 ft. DR 20/+2 (vs. 10/good in 3.5e); Regeneration 5; SR 25; Cold/Fire/Poison Immunity, Acid Resistance 20; Cone of Cold, Ice Storm, Wall of Ice at will."
+page = 57
+
+[[races]]
+id = "Ghaele (3.0e)"
+name = "Ghaele (3.0e)"
+size = "M"
+speed_feet = 50
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Good"]
+ability_adjustments = { STR = 14, DEX = 2, CON = 4, INT = 6, WIS = 6, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+damage_reduction = ["10/+2"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 13, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.32", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.32", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cleric 14th Spellcasting, Gaze (Slays Evil <=5 HD), Incorporeal Globe Form (2 Light Rays 2d12) & Protective Aura" }, source = { source = "Monster Manual v.3.0, p.32", reason = "3.0e Ghaele traits" } },
+]
+summary = "3.0e Medium-Size Outsider (Chaotic, Good) (MM v.3.0 p. 32, Celestial entry; CR 13, LA —). 10d8+20 HD (65 hp); Fly 150 ft. (perfect) in globe form; DR 10/+2 (vs. 10/evil and cold iron in 3.5e); SR 28; Cleric 14th spellcasting, +4 holy greatsword, Gaze slays <=5 HD evil creatures (Will DC 18), 2 light rays (2d12 ignoring armor)."
+page = 32
+
+[[races]]
+id = "Giant (Cloud) (3.0e)"
+name = "Giant, Cloud (3.0e)"
+size = "H"
+speed_feet = 50
+creature_type = "Giant"
+subtypes = ["Air"]
+ability_adjustments = { STR = 24, DEX = 2, CON = 12, INT = 2, WIS = 6, CHA = 2 }
+vision = ["Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 17
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.98", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.98", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Rock Throwing (2d8+12, 140 ft.), Rock Catching & Levitate/Obscuring Mist/Fog Cloud SLAs" }, source = { source = "Monster Manual v.3.0, p.98", reason = "3.0e Cloud Giant traits" } },
+]
+summary = "3.0e Huge Giant (Air) (MM v.3.0 p. 98; CR 11, LA —). 17d8+102 HD (178 hp). 3.0e Face/Reach: 10 ft. by 10 ft./15 ft. Gargantuan morningstar (4d6+18), Rock Throwing (140 ft., 2d8+12), Rock Catching, Scent, Levitate & Obscuring Mist 3/day, Fog Cloud 1/day."
+page = 98
+
+[[races]]
+id = "Giant (Fire) (3.0e)"
+name = "Giant, Fire (3.0e)"
+size = "L"
+speed_feet = 30
+creature_type = "Giant"
+subtypes = ["Fire"]
+ability_adjustments = { STR = 20, DEX = -2, CON = 10, WIS = 4 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.99", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.99", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Heated Rock Throwing (2d6+10 + 2d6 Fire), Rock Catching, Fire Immunity & Cold Double Damage" }, source = { source = "Monster Manual v.3.0, p.99", reason = "3.0e Fire Giant traits" } },
+]
+summary = "3.0e Large Giant (Fire) (MM v.3.0 p. 99; CR 10, LA —). 15d8+75 HD (142 hp). 3.0e Face/Reach: 5 ft. by 5 ft./10 ft. (Large tall 5x5 facing!). Huge greatsword (2d8+15), Heated Rock Throwing (2d6+10 + 2d6 fire), Fire Immunity, double damage from cold in 3.0e (vs. +50% in 3.5e)."
+page = 99
+
+[[races]]
+id = "Giant (Frost) (3.0e)"
+name = "Giant, Frost (3.0e)"
+size = "L"
+speed_feet = 40
+creature_type = "Giant"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 18, DEX = -2, CON = 10, WIS = 4 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.99", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.99", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Rock Throwing (2d6+9), Rock Catching, Cold Immunity & Fire Double Damage" }, source = { source = "Monster Manual v.3.0, p.99", reason = "3.0e Frost Giant traits" } },
+]
+summary = "3.0e Large Giant (Cold) (MM v.3.0 p. 99; CR 9, LA —). 14d8+70 HD (133 hp). 3.0e Face/Reach: 5 ft. by 5 ft./10 ft. Huge greataxe (2d8+13), Rock Throwing (120 ft., 2d6+9), Cold Immunity, double damage from fire in 3.0e."
+page = 99
+
+[[races]]
+id = "Giant (Hill) (3.0e)"
+name = "Giant, Hill (3.0e)"
+size = "L"
+speed_feet = 40
+creature_type = "Giant"
+ability_adjustments = { STR = 14, DEX = -2, CON = 8, INT = -4, CHA = -4 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.100", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.100", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Rock Throwing (2d6+7, 120 ft.) & Rock Catching" }, source = { source = "Monster Manual v.3.0, p.100", reason = "3.0e Hill Giant traits" } },
+]
+summary = "3.0e Large Giant (MM v.3.0 p. 100; CR 7, LA —). 12d8+48 HD (102 hp). 3.0e Face/Reach: 5 ft. by 5 ft./10 ft. Huge greatclub (2d6+10), Rock Throwing (120 ft., 2d6+7), Rock Catching."
+page = 100
+
+[[races]]
+id = "Giant (Storm) (3.0e)"
+name = "Giant, Storm (3.0e)"
+size = "H"
+speed_feet = 50
+creature_type = "Giant"
+ability_adjustments = { STR = 28, DEX = 4, CON = 12, INT = 6, WIS = 10, CHA = 4 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 19
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.100", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.100", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Electricity Immunity, Freedom of Movement, Water Breathing & Control Weather/Chain Lightning/Call Lightning" }, source = { source = "Monster Manual v.3.0, p.100", reason = "3.0e Storm Giant traits" } },
+]
+summary = "3.0e Huge Giant (MM v.3.0 p. 100; CR 13, LA —). 19d8+114 HD (199 hp); Swim 40 ft. 3.0e Face/Reach: 10 ft. by 10 ft./15 ft. Gargantuan greatsword (4d6+21), Gargantuan composite longbow (2d6+14), Electricity Immunity, continuous Freedom of Movement, Call Lightning, Chain Lightning, Control Weather, Levitate."
+page = 100
+
+[[races]]
+id = "Girallon (3.0e)"
+name = "Girallon (3.0e)"
+size = "L"
+speed_feet = 40
+creature_type = "Beast"
+ability_adjustments = { STR = 12, DEX = 6, CON = 4, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.104", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.104", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Rend (Ex: 2d8+9 on 2+ Claw Hits) & 4 Claws" }, source = { source = "Monster Manual v.3.0, p.104", reason = "3.0e Girallon traits" } },
+]
+summary = "3.0e Large Beast (MM v.3.0 p. 104; CR 6, LA —; Beast type in 3.0e vs. Magical Beast in 3.5e). 7d10+14 HD (52 hp); Climb 40 ft. 3.0e Face/Reach: 5 ft. by 5 ft./10 ft. 4 claws (1d4+6) and bite (1d8+3); Rend 2d8+9 when two or more claws hit."
+page = 104
+
+[[races]]
+id = "Glabrezu (3.0e)"
+name = "Glabrezu (3.0e)"
+size = "H"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil"]
+ability_adjustments = { STR = 20, CON = 20, INT = 6, WIS = 6, CHA = 10 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+damage_reduction = ["20/+2"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 19, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.50", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.50", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab (Pincers), Continuous True Seeing, Reverse Gravity/Power Word Stun & Wish 1/month" }, source = { source = "Monster Manual v.3.0, p.50", reason = "3.0e Glabrezu traits" } },
+]
+summary = "3.0e Huge Outsider (Chaotic, Evil) (MM v.3.0 p. 50; CR 15, LA —; 10d8+100 HD [145 hp] in 3.0e vs. 12d8 CR 13 in 3.5e). 3.0e Face/Reach: 10 ft. by 10 ft./15 ft. DR 20/+2 (vs. 10/good in 3.5e); SR 21; 2 pincers (2d8+10), 2 claws (1d6+5), bite (1d8+5); Chaos Hammer, Confusion, Dispel Magic, Mirror Image, Reverse Gravity at will; Power Word Stun 1/day; Wish (for mortals) 1/month."
+page = 50
+
+[[races]]
+id = "Golem (Clay) (3.0e)"
+name = "Golem, Clay (3.0e)"
+size = "L"
+speed_feet = 20
+creature_type = "Construct"
+ability_adjustments = { STR = 14, DEX = -2, WIS = 0, CHA = -9 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 10
+damage_reduction = ["20/+1"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.108", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.108", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "3.0e Magic Immunity (Ex), Piercing/Slashing Immunity, Haste (3 rounds/day, Extra Partial Action) & Cursed Wound" }, source = { source = "Monster Manual v.3.0, p.108", reason = "3.0e Clay Golem traits" } },
+]
+summary = "3.0e Large Construct (MM v.3.0 p. 108; CR 10, LA —). 11d10 HD (60 hp — zero Construct size bonus HP in 3.0e!). 3.0e Face/Reach: 5 ft. by 5 ft./10 ft. DR 20/+1 AND complete immunity to piercing and slashing weapons (bludgeoning +1+ only, vs. DR 10/adamantine and bludgeoning in 3.5e); blanket Magic Immunity (affected only by Move Earth, Disintegrate, Earthquake; Acid heals it); Haste (+4 AC + extra partial action), Cursed Wound."
+page = 108
+
+[[races]]
+id = "Golem (Flesh) (3.0e)"
+name = "Golem, Flesh (3.0e)"
+size = "L"
+speed_feet = 30
+creature_type = "Construct"
+ability_adjustments = { STR = 10, DEX = -2, WIS = 0, CHA = -9 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 10
+damage_reduction = ["15/+1"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.108", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.108", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "3.0e Magic Immunity (Ex: Slowed by Cold/Fire, Healed by Electricity) & Berserk (Ex)" }, source = { source = "Monster Manual v.3.0, p.108", reason = "3.0e Flesh Golem traits" } },
+]
+summary = "3.0e Large Construct (MM v.3.0 p. 108; CR 7, LA —). 9d10 HD (49 hp — zero Construct size bonus HP in 3.0e!). 3.0e Face/Reach: 5 ft. by 5 ft./10 ft. DR 15/+1 (vs. 5/adamantine in 3.5e); blanket Magic Immunity (Cold/Fire slows 2d6 rounds, Electricity heals 1 hp per 3 points); 2 slams 2d8+5; Berserk."
+page = 108
+
+[[races]]
+id = "Golem (Iron) (3.0e)"
+name = "Golem, Iron (3.0e)"
+size = "L"
+speed_feet = 20
+creature_type = "Construct"
+ability_adjustments = { STR = 22, DEX = -2, WIS = 0, CHA = -9 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 18
+racial_hit_die = 10
+damage_reduction = ["50/+3"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 22, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.110", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.110", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "3.0e Magic Immunity (Slowed by Electricity, Healed by Fire), Poison Breath (1d4/3d4 Con Death) & Rust Vulnerability" }, source = { source = "Monster Manual v.3.0, p.110", reason = "3.0e Iron Golem traits" } },
+]
+summary = "3.0e Large Construct (MM v.3.0 p. 110; CR 13, LA —). 18d10 HD (99 hp — zero Construct size bonus HP in 3.0e!). 3.0e Face/Reach: 5 ft. by 5 ft./10 ft. Iconic 3.0e DR 50/+3 (vs. 15/adamantine in 3.5e); blanket Magic Immunity (Electricity slows, Fire heals, Rust Monster/Rusting Grasp damages); 2 slams 2d10+11; 10-ft. Poison Gas Cube (free action every 1d4+1 rounds, Fort DC 17, 1d4 Con / death!)."
+page = 110
+
+[[races]]
+id = "Golem (Stone) (3.0e)"
+name = "Golem, Stone (3.0e)"
+size = "L"
+speed_feet = 20
+creature_type = "Construct"
+ability_adjustments = { STR = 18, DEX = -2, WIS = 0, CHA = -9 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 10
+damage_reduction = ["30/+2"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 18, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.109", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.109", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "3.0e Magic Immunity (Transmute Rock to Mud Slows, Stone to Flesh Suppresses DR/Immunity) & Slow (Su)" }, source = { source = "Monster Manual v.3.0, p.109", reason = "3.0e Stone Golem traits" } },
+]
+summary = "3.0e Large Construct (MM v.3.0 p. 109; CR 11, LA —). 14d10 HD (77 hp — zero Construct size bonus HP in 3.0e!). 3.0e Face/Reach: 5 ft. by 5 ft./10 ft. DR 30/+2 (vs. 10/adamantine in 3.5e); blanket Magic Immunity; Slow (Su, free action every 1d4+1 rounds, 10 ft., Will DC 17); 2 slams 2d10+9."
+page = 109
+
+[[races]]
+id = "Gray Render (3.0e)"
+name = "Gray Render (3.0e)"
+size = "L"
+speed_feet = 30
+creature_type = "Beast"
+ability_adjustments = { STR = 12, CON = 14, INT = -8, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.112", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.112", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab (Bite), Rend (2d6+9) & Double Damage Against Objects" }, source = { source = "Monster Manual v.3.0, p.112", reason = "3.0e Gray Render traits" } },
+]
+summary = "3.0e Large Beast (MM v.3.0 p. 112; CR 8, LA —; Beast type in 3.0e vs. Magical Beast in 3.5e). 10d10+70 HD (125 hp). 3.0e Face/Reach: 5 ft. by 5 ft./10 ft. Bite 2d6+6 + Improved Grab, 2 claws 1d6+3 + Rend (2d6+9), deals double damage against weapons and objects."
+page = 112
+
+[[races]]
+id = "Grick (3.0e)"
+name = "Grick (3.0e)"
+size = "M"
+speed_feet = 30
+creature_type = "Aberration"
+ability_adjustments = { STR = 4, DEX = 4, INT = -8, WIS = 4, CHA = -6 }
+vision = ["Darkvision (60 ft.)", "Scent"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+damage_reduction = ["15/+1"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.113", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.113", reason = "Natural armor" } },
+]
+summary = "3.0e Medium-Size Aberration (MM v.3.0 p. 113; CR 3, LA —). 2d8 HD (9 hp); Climb 20 ft.; notorious low-level 3.0e DR 15/+1 (vs. 10/magic in 3.5e); 4 tentacles (1d4+2) and bite (1); +8 Hide in natural rock."
+page = 113
+
+[[races]]
+id = "Griffon (3.0e)"
+name = "Griffon (3.0e)"
+size = "L"
+speed_feet = 30
+creature_type = "Beast"
+ability_adjustments = { STR = 8, DEX = 4, CON = 6, INT = -6, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.113", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.113", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Pounce (Ex), Rake (1d6+2) & +4 Racial Jump/Spot" }, source = { source = "Monster Manual v.3.0, p.113", reason = "3.0e Griffon traits" } },
+]
+summary = "3.0e Large Beast (MM v.3.0 p. 113; CR 4, LA —; Beast type in 3.0e vs. Magical Beast in 3.5e). 7d10+21 HD (59 hp); Fly 80 ft. (average). 3.0e Face/Reach: 5 ft. by 10 ft./5 ft. Bite 2d6+4 and 2 claws 1d4+2; Pounce, 2 rakes (1d6+2)."
+page = 113
+
+[[races]]
+id = "Hezrou (3.0e)"
+name = "Hezrou (3.0e)"
+size = "L"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil"]
+ability_adjustments = { STR = 10, CON = 18, INT = 4, WIS = 4, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+damage_reduction = ["20/+2"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 13, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.50", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.50", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Stench (Ex: 10 ft., Fort DC 23 Nauseated), Improved Grab & Blasphemy/Chaos Hammer/Unholy Blight" }, source = { source = "Monster Manual v.3.0, p.50", reason = "3.0e Hezrou traits" } },
+]
+summary = "3.0e Large Outsider (Chaotic, Evil) (MM v.3.0 p. 50; CR 11, LA —; 9d8+81 HD [121 hp] in 3.0e vs. 10d8 in 3.5e). 3.0e Face/Reach: 5 ft. by 5 ft./10 ft. DR 20/+2 (vs. 10/good in 3.5e); SR 24; Cold/Acid/Fire Resistance 20, Electricity/Poison Immunity; Bite 4d4+5 + 2 claws 1d8+2 + Improved Grab; Stench, Blasphemy 3/day."
+page = 50
+
+[[races]]
+id = "Hippogriff (3.0e)"
+name = "Hippogriff (3.0e)"
+size = "L"
+speed_feet = 50
+creature_type = "Beast"
+ability_adjustments = { STR = 8, DEX = 4, CON = 6, INT = -8, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.118", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.118", reason = "Natural armor" } },
+]
+summary = "3.0e Large Beast (MM v.3.0 p. 118; CR 2, LA —; Beast type in 3.0e vs. Magical Beast in 3.5e). 3d10+9 HD (25 hp); Fly 100 ft. (average). 3.0e Face/Reach: 5 ft. by 10 ft./5 ft. 2 claws (1d4+4) and bite (1d8+2); +4 Spot."
+page = 118
+
+[[races]]
+id = "Imp (3.0e)"
+name = "Imp (3.0e)"
+size = "T"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Evil", "Lawful"]
+ability_adjustments = { DEX = 6, INT = 0, WIS = 2, CHA = 0 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+damage_reduction = ["5/silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.54", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.54", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison Sting (1d4/2d4 Dex), Regeneration 2 (Acid/Holy), Polymorph Self & Invisibility/Suggestion" }, source = { source = "Monster Manual v.3.0, p.54", reason = "3.0e Imp traits" } },
+]
+summary = "3.0e Tiny Outsider (Evil, Lawful) (MM v.3.0 p. 54, Devil entry; CR 2, LA —). 3d8 HD (13 hp); Fly 50 ft. (perfect); DR 5/silver (vs. 5/good or silver in 3.5e); Regeneration 2 (vs. Fast Healing 2 in 3.5e); Cold/Acid Resistance 20, Fire/Poison Immunity; Sting 1d4 + poison (Fort DC 13, 1d4/2d4 Dex); Polymorph Self, Invisibility at will, Suggestion 1/day."
+page = 54
+
+[[races]]
+id = "Kyton (3.0e)"
+name = "Kyton (3.0e)"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Evil", "Lawful"]
+ability_adjustments = { STR = 4, DEX = 4, CON = 4, INT = -4, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+damage_reduction = ["15/silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.54", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.54", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Dancing Chains (Su: Controls 4 Chains in 20 ft.), Unnerving Gaze (Will DC 15) & Regeneration 2" }, source = { source = "Monster Manual v.3.0, p.54", reason = "3.0e Kyton traits" } },
+]
+summary = "3.0e Medium-Size Outsider (Evil, Lawful) (MM v.3.0 p. 54, Devil entry; CR 6, LA —). 8d8+16 HD (52 hp); DR 15/silver (or +1; vs. 5/silver or good in 3.5e); Regeneration 2 (blessed/silver/acid); SR 17; Cold Immunity; Dancing Chains (animates up to 4 chains within 20 ft., 15-ft. reach), Unnerving Gaze."
+page = 54
+
+[[races]]
+id = "Lemure (3.0e)"
+name = "Lemure (3.0e)"
+size = "M"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Evil", "Lawful"]
+ability_adjustments = { WIS = 0, CHA = -6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+damage_reduction = ["5/silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.53", reason = "Natural armor" } } }, source = { source = "Monster Manual v.3.0, p.53", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Mindless (Int —), Cold/Acid Resistance 20, Fire/Poison Immunity & See in Darkness" }, source = { source = "Monster Manual v.3.0, p.53", reason = "3.0e Lemure traits" } },
+]
+summary = "3.0e Medium-Size Outsider (Evil, Lawful) (MM v.3.0 p. 53, Devil entry; CR 1, LA —). 2d8 HD (9 hp); Int — (mindless); DR 5/silver (vs. 5/good or silver in 3.5e); Cold/Acid Resistance 20, Fire/Poison Immunity, See in Darkness; 2 claws 1d4."
+page = 53

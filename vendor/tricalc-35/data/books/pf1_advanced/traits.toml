@@ -1,0 +1,205 @@
+format = "gladius.module"
+
+# Pathfinder 1e Background Traits (Advanced Player's Guide & Ultimate Campaign)
+# Typed `[[feats]]` entries tagged with `Trait` and their trait category
+# (`Combat`, `Magic`, `Faith`, `Social`, `Religion`, `Region`, `Equipment`).
+# Note: `Magical Knack`, `Fate's Favored`, and `Reactionary` live in `feats.toml`.
+
+[[feats]]
+id = "Magical Lineage"
+name = "Magical Lineage"
+feat_types = ["Trait", "Magic"]
+summary = "Pick one spell when choosing this trait; when applying metamagic feats to that spell (other than Heighten Spell), treat its actual level as 1 lower for determining final adjusted spell level."
+page = 329
+
+[[feats]]
+id = "Wayang Spellhunter"
+name = "Wayang Spellhunter"
+feat_types = ["Trait", "Region", "Magic"]
+summary = "Select one spell of 3rd level or below; when using a metamagic feat on that spell, use a spell slot one level lower than normal (minimum the spell's original level)."
+page = 14
+
+[[feats]]
+id = "Indomitable Faith"
+name = "Indomitable Faith"
+feat_types = ["Trait", "Faith"]
+summary = "Gain a +1 trait bonus on Will saving throws."
+page = 328
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Trait", source = { source = "PF1 APG", reason = "Indomitable Faith trait" } } }, source = { source = "PF1 APG", reason = "Indomitable Faith trait" } },
+]
+
+[[feats]]
+id = "Armor Expert"
+name = "Armor Expert"
+feat_types = ["Trait", "Combat"]
+summary = "When wearing armor of any sort, reduce its armor check penalty by 1, to a minimum check penalty of 0."
+page = 327
+
+[[feats]]
+id = "Rich Parents"
+name = "Rich Parents"
+feat_types = ["Trait", "Social"]
+summary = "Starting character wealth increases to 900 gp at 1st level."
+page = 330
+
+[[feats]]
+id = "Defender of the Society"
+name = "Defender of the Society"
+feat_types = ["Trait", "Combat"]
+summary = "Gain a +1 trait bonus to Armor Class when wearing medium or heavy armor."
+page = 17
+
+[[feats]]
+id = "Pragmatic Activator"
+name = "Pragmatic Activator"
+feat_types = ["Trait", "Magic"]
+summary = "Use Intelligence modifier instead of Charisma modifier when making Use Magic Device checks."
+page = 58
+
+[[feats]]
+id = "Clever Wordplay"
+name = "Clever Wordplay"
+feat_types = ["Trait", "Social"]
+summary = "Choose one Charisma-based skill; attempt checks with that skill using Intelligence modifier instead of Charisma modifier."
+page = 59
+
+[[feats]]
+id = "Bruising Intellect"
+name = "Bruising Intellect"
+feat_types = ["Trait", "Social"]
+summary = "Intimidate is always a class skill, and you may use Intelligence modifier instead of Charisma modifier when making Intimidate checks."
+page = 59
+
+[[feats]]
+id = "Seeker"
+name = "Seeker"
+feat_types = ["Trait", "Social"]
+summary = "Gain a +1 trait bonus on Perception checks, and Perception is always a class skill."
+page = 330
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Perception", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Trait", source = { source = "PF1 APG", reason = "Seeker trait" } } }, source = { source = "PF1 APG", reason = "Seeker trait" } },
+]
+
+[[feats]]
+id = "Heirloom Weapon"
+name = "Heirloom Weapon"
+feat_types = ["Trait", "Equipment"]
+summary = "Begin play with a non-masterwork simple or martial weapon granting proficiency with that specific weapon and +2 trait bonus on one chosen combat maneuver with it."
+page = 29
+
+[[feats]]
+id = "Birthmark"
+name = "Birthmark"
+feat_types = ["Trait", "Faith"]
+summary = "A divine birthmark serves as a divine focus for spellcasting and grants a +2 trait bonus on all saving throws against charm and compulsion effects."
+page = 328
+
+[[feats]]
+id = "Student of Philosophy"
+name = "Student of Philosophy"
+feat_types = ["Trait", "Social"]
+summary = "Use Intelligence modifier instead of Charisma modifier on Diplomacy checks to persuade others and on Bluff checks to convince others that a lie is true."
+page = 60
+
+[[feats]]
+id = "Savant"
+name = "Savant"
+feat_types = ["Trait", "Social"]
+summary = "Choose one Perform category; gain a +2 trait bonus on checks with that Perform skill, and Perform is always a class skill."
+page = 330
+
+[[feats]]
+id = "Dangerously Curious"
+name = "Dangerously Curious"
+feat_types = ["Trait", "Magic"]
+summary = "Gain a +1 trait bonus on Use Magic Device checks, and Use Magic Device is always a class skill."
+page = 329
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Use Magic Device", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Trait", source = { source = "PF1 APG", reason = "Dangerously Curious trait" } } }, source = { source = "PF1 APG", reason = "Dangerously Curious trait" } },
+]
+
+[[feats]]
+id = "Sacred Conduit"
+name = "Sacred Conduit"
+feat_types = ["Trait", "Faith"]
+summary = "Whenever you channel energy, gain a +1 trait bonus to the save DC of your channeled energy."
+page = 328
+
+[[feats]]
+id = "Observant"
+name = "Observant"
+feat_types = ["Trait", "Social"]
+summary = "Gain a +1 trait bonus on Perception checks, and Perception is always a class skill."
+page = 60
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Perception", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Trait", source = { source = "PF1 UCmp", reason = "Observant trait" } } }, source = { source = "PF1 UCmp", reason = "Observant trait" } },
+]
+
+[[feats]]
+id = "Resilient"
+name = "Resilient"
+feat_types = ["Trait", "Combat"]
+summary = "Gain a +1 trait bonus on Fortitude saving throws."
+page = 328
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Fortitude", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Trait", source = { source = "PF1 APG", reason = "Resilient trait" } } }, source = { source = "PF1 APG", reason = "Resilient trait" } },
+]
+
+[[feats]]
+id = "Deft Dodger"
+name = "Deft Dodger"
+feat_types = ["Trait", "Combat"]
+summary = "Gain a +1 trait bonus on Reflex saving throws."
+page = 328
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Reflex", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Trait", source = { source = "PF1 APG", reason = "Deft Dodger trait" } } }, source = { source = "PF1 APG", reason = "Deft Dodger trait" } },
+]
+
+[[feats]]
+id = "Focused Mind"
+name = "Focused Mind"
+feat_types = ["Trait", "Magic"]
+summary = "Gain a +2 trait bonus on concentration checks."
+page = 329
+
+[[feats]]
+id = "Desperate Focus"
+name = "Desperate Focus"
+feat_types = ["Trait", "Magic"]
+summary = "Gain a +2 trait bonus on concentration checks."
+page = 57
+
+[[feats]]
+id = "Blade of Mercy"
+name = "Blade of Mercy"
+feat_types = ["Trait", "Religion"]
+summary = "When dealing nonlethal damage with a slashing weapon, take no -4 penalty on the attack roll and gain a +1 trait bonus on nonlethal damage rolls."
+page = 31
+
+[[feats]]
+id = "Tactician"
+name = "Tactician"
+feat_types = ["Trait", "Combat"]
+summary = "Gain a +1 trait bonus on initiative checks, and once per day gain a +2 trait bonus on any attack of opportunity roll."
+page = 55
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "COMBAT.INITIATIVE", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Trait", source = { source = "PF1 UCmp", reason = "Tactician trait" } } }, source = { source = "PF1 UCmp", reason = "Tactician trait" } },
+]
+
+[[feats]]
+id = "Anatomist"
+name = "Anatomist"
+feat_types = ["Trait", "Combat"]
+summary = "Gain a +1 trait bonus on all rolls made to confirm critical hits."
+page = 327
+
+[[feats]]
+id = "Scholar of the Great Beyond"
+name = "Scholar of the Great Beyond"
+feat_types = ["Trait", "Faith"]
+summary = "Gain a +1 trait bonus on Knowledge (History) and Knowledge (Planes) checks, and one of these skills becomes a class skill."
+page = 328
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Knowledge (Planes)", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Trait", source = { source = "PF1 APG", reason = "Scholar of the Great Beyond trait" } } }, source = { source = "PF1 APG", reason = "Scholar of the Great Beyond trait" } },
+]

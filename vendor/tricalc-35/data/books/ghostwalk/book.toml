@@ -1,0 +1,15 @@
+format = "gladius.book"
+id = "ghostwalk"
+title = "Ghostwalk (35e conversion)"
+zh_title = "幽魂漫步"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_setting"
+setting = "Ghostwalk"
+stage = "rewritten"
+errata = "2003-11"
+bahamut_pcc = "data/35e/wizards_of_the_coast/campaign_settings/ghostwalk/_ghostwalk.pcc"
+includes = [
+  "classes_and_feats.toml",
+  "spells_deities_items_monsters.toml",
+]

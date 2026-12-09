@@ -1,0 +1,585 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Chapter Three: Prestige Classes (12, pp. 66–92)
+# ==============================================================================
+
+[[classes]]
+id = "Disciple of Aaluran"
+name = "Disciple of Aaluran"
+description = "5-level follower of Aaluran (d8 HD, 1/2 BAB, good Fort/Will, 2+Int skills, 5/5 spellcasting progression) granting the Pleasure (BoEF) domain, bonus feats, Aura of Good Will, and Smoldering Glance."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Heal",
+  "Listen",
+  "Perform (Sexual Techniques)",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spellcraft",
+  "Spot",
+]
+requirements = [
+  { alignment = { allowed = ["NG", "TN", "CG", "CN"] } },
+  { deity = { names = ["Aaluran"], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Diplomacy", is_type = false, min_ranks = 5 }, { name = "Perform (Sexual Techniques)", is_type = false, min_ranks = 5 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Seductive" }], excluded = [], min_count = 1 } },
+]
+feat_pools = [
+  { id = "DiscipleOfAaluranBonusFeat", name = "Disciple of Aaluran Bonus Feat", levels = [2, 4], allowed_types = ["Metamagic"], allowed_feats = ["Improved Initiative", "Kundalini", "Seductive", "Tantric"] },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+]
+page = 66
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Pleasure Domain, Disguise Self & Spells per Day (+1)", summary = "Gain the Pleasure (BoEF) bonus domain, disguise self 1/day (Sp, CL = class level), and +1 level of existing spellcasting class at every level (1–5)." },
+  { level = 2, name = "Bonus Feat (2nd)", summary = "Select Improved Initiative, Kundalini, Seductive, Tantric, or any Metamagic feat." },
+  { level = 3, name = "Aura of Good Will & Sanctuary", summary = "Su/Sp: Allies and neutral bystanders within 10 ft. shift attitude favorably (+2 circumstance on Diplomacy); cast sanctuary 1/day (CL = class level)." },
+  { level = 4, name = "Bonus Feat (4th)", summary = "Select an additional Disciple of Aaluran bonus feat." },
+  { level = 5, name = "Smoldering Glance", summary = "Su: Standard action gaze/charm effect (Will DC 10 + class level + Cha mod negates)." },
+]
+
+[[classes]]
+id = "Divine Celibate"
+name = "Divine Celibate"
+description = "5-level good-aligned mounted champion (d8 HD, full BAB, good Fort/Will, 2+Int skills) bonding a Unicorn Mount, casting 3-level Cha divine spells, and gaining Enchantment/disease wards and Turn Evil Outsiders."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "Concentration",
+  "Diplomacy",
+  "Heal",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Religion)",
+  "Ride",
+  "Sense Motive",
+  "Spot",
+  "Survival",
+  "Swim",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 4 }, { name = "Ride", is_type = false, min_ranks = 5 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }, { kind = "name", value = "Ride-By Attack" }], excluded = [], min_count = 2 } },
+]
+page = 67
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Unicorn Mount, Spell Resistance vs. [Sexual] & Spells", summary = "Gain a loyal unicorn special mount, +4 sacred save bonus against [Sexual] spells and effects, and 1st–3rd level Cha-based spontaneous divine spellcasting." },
+  { level = 2, name = "Virtuous Mind", summary = "Ex: +4 sacred bonus on saving throws against mind-affecting charms and compulsions." },
+  { level = 3, name = "Virtuous Body", summary = "Ex: Immunity to all natural and magical diseases." },
+  { level = 4, name = "Maintaining Purity of Purpose", summary = "Su: 1/day reroll a failed Will saving throw against an enchantment effect." },
+  { level = 5, name = "Turn Evil Outsiders & Immunity to [Sexual] Spells", summary = "Su: Turn evil outsiders as a Cleric of equal class level; complete immunity to spells and effects with the [Sexual] descriptor." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "spontaneous"
+power = "divine"
+slots = [
+  { level = 1, slots = [0, 1] },
+  { level = 2, slots = [0, 2, 0] },
+  { level = 3, slots = [0, 3, 1] },
+  { level = 4, slots = [0, 3, 2, 0] },
+  { level = 5, slots = [0, 3, 2, 1] },
+]
+[classes.magic]
+list_access = [
+  { at_level = 1, list = "Cleric", max_spell_level = 3, divine_unless_on = [], target_class = "Divine Celibate", power = "divine" },
+]
+
+[[classes]]
+id = "Dominator"
+name = "Dominator"
+description = "10-level lawful authority caster (d8 HD, 1/2 BAB, good Will, 2+Int skills, 10/10 spellcasting progression) commanding cohorts via Aura of Authority, Dominate Person, and tiered Mastery Secrets."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Escape Artist",
+  "Handle Animal",
+  "Heal",
+  "Intimidate",
+  "Perform (Sexual Techniques)",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Use Rope",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { base_save = { save = "Will", min = 4 } },
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }, { kind = "name", value = "Leadership" }, { kind = "name", value = "Mentor" }], excluded = [], min_count = 3 } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+page = 69
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Secret of the Strict Master & Spells per Day (+1)", summary = "Ex: Command discipline grants cohorts/followers +2 morale bonus on Will saves against third-party compulsions; +1 level of existing spellcasting class at every level (1–10)." },
+  { level = 2, name = "Aura of Authority +2", summary = "Su: +2 bonus on Intimidate checks and Leadership score (+3 at 5th level, +4 at 8th level)." },
+  { level = 3, name = "Dominate Person 1/day", summary = "Sp: Cast dominate person 1/day (CL = class level)." },
+  { level = 4, name = "Secret of the Harsh Master", summary = "Su: Impose -2 Will save penalty on subjects against your compulsion spells and abilities." },
+  { level = 5, name = "Aura of Authority +3", summary = "Su: Aura of Authority bonus rises to +3." },
+  { level = 7, name = "Secret of the Severe Master", summary = "Su: Extend duration of your charm and compulsion effects on bound subjects." },
+  { level = 8, name = "Aura of Authority +4", summary = "Su: Aura of Authority bonus rises to +4." },
+  { level = 10, name = "Secret of the Cruel Master", summary = "Su: Compulsion save DC increases by +2 and bypasses target morale bonuses against compulsions." },
+]
+
+[[classes]]
+id = "Fey Enticer"
+name = "Fey Enticer"
+description = "5-level fey racial prestige class (d6 HD, 1/2 BAB, good Ref/Will, 6+Int skills, 2/5 spellcasting progression) boosting innate SLA and supernatural save DCs, Charisma, and projecting an Enticing Aura."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "half"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 6
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Disguise",
+  "Escape Artist",
+  "Handle Animal",
+  "Knowledge (Nature)",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spellcraft",
+]
+requirements = [
+  { race_type = { type_tag = "Fey" } },
+  { skill_ranks = { specs = [{ name = "Escape Artist", is_type = false, min_ranks = 8 }], min_count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 4, scope = "any" },
+]
+page = 72
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Enhanced Spell-Like Abilities +1", summary = "Su: +1 bonus to the saving throw DCs of all racial spell-like abilities (+2 at 3rd level)." },
+  { level = 2, name = "Enhanced Supernatural Abilities +1 & Spells per Day (+1)", summary = "Su: +1 bonus to the saving throw DCs of racial supernatural abilities, +1 inherent bonus to Charisma/appearance, and +1 level of existing spellcasting class (also at 4th level)." },
+  { level = 3, name = "Enhanced Spell-Like Abilities +2", summary = "Su: Racial SLA save DC bonus increases to +2." },
+  { level = 4, name = "Enhanced Supernatural Abilities +2 & Spells per Day (+1)", summary = "Su: Racial supernatural ability save DC bonus and inherent Charisma/appearance bonus increase to +2; +1 spellcasting level." },
+  { level = 5, name = "Enticing Aura", summary = "Su: 30-ft. fascinate/charm aura (Will DC 10 + class level + Cha mod negates)." },
+]
+
+[[classes]]
+id = "Frenzied Disciple"
+name = "Frenzied Disciple"
+description = "10-level chaotic war-dancer (d10 HD, 3/4 BAB, good Fortitude, 4+Int skills) wielding improvised weapons, scaling natural claw attacks, and supernatural Mesmerizing, Fearsome, Ecstatic, and Frenzied Dances."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Climb",
+  "Escape Artist",
+  "Handle Animal",
+  "Intimidate",
+  "Jump",
+  "Listen",
+  "Ride",
+  "Survival",
+  "Swim",
+]
+requirements = [
+  { alignment = { allowed = ["CG", "CN", "CE"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Perform (Dance)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }], excluded = [], min_count = 1 } },
+]
+page = 73
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional armor or shield proficiencies." },
+  { level = 1, name = "Improvised Weapons", summary = "Ex: Wield improvised melee weapons without the standard -4 nonproficiency penalty." },
+  { level = 2, name = "Mesmerizing Dance", summary = "Su: Perform dance fascinates enemies within 30 ft. (Will DC 10 + class level + Cha mod negates)." },
+  { level = 3, name = "Claws (1d4)", summary = "Ex: Manifest 2 natural claw attacks dealing 1d4 piercing/slashing damage (Medium; rises to 2d4 at 7th level and 4d4 at 9th level)." },
+  { level = 5, name = "Distracting Dance", summary = "Su: Dance imposes -2 penalty on attack rolls, skill checks, and saves on foes within 30 ft. (Will DC 10 + class level + Cha mod negates)." },
+  { level = 6, name = "Fearsome Dance", summary = "Su: Dance renders foes within 30 ft. shaken or frightened (Will DC 10 + class level + Cha mod negates)." },
+  { level = 7, name = "Claws (2d4)", summary = "Ex: Natural claw damage increases to 2d4 (Medium)." },
+  { level = 8, name = "Ecstatic Dance", summary = "Su: Dance grants allies within 30 ft. a +2 morale bonus on attack rolls and saving throws." },
+  { level = 9, name = "Claws (4d4)", summary = "Ex: Natural claw damage increases to 4d4 (Medium)." },
+  { level = 10, name = "Frenzied Dance", summary = "Su: Enter a combat frenzy (+4 Str, +4 Con, +2 morale on Will saves, extra claw attack on full attack)." },
+]
+
+[[classes]]
+id = "Harem Protector"
+name = "Harem Protector"
+description = "10-level lawful bodyguard (d10 HD, full BAB, good Fort/Will, 2+Int skills) gaining Vigilance, scaling Enchantment save bonus culminating in Enchantment immunity, Shield Other, Uncanny Dodge, and bonus combat feats."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "TYPE.Craft",
+  "Handle Animal",
+  "Intimidate",
+  "Jump",
+  "Listen",
+  "Ride",
+  "Search",
+  "Sense Motive",
+  "Spot",
+  "Swim",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Alertness" }, { kind = "name", value = "Sterile" }], excluded = [], min_count = 2 } },
+]
+feat_pools = [
+  { id = "HaremProtectorBonusFeat", name = "Harem Protector Bonus Feat", levels = [4, 6, 8], allowed_types = [], allowed_feats = ["Athletic", "Blind-Fight", "Combat Expertise", "Combat Reflexes", "Dodge", "Great Fortitude", "Improved Disarm", "Improved Grapple", "Improved Unarmed Strike", "Iron Will", "Mobility", "Power Attack", "Toughness", "Weapon Focus"] },
+]
+page = 76
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons." },
+  { level = 1, name = "Spurn Seduction & Vigilance", summary = "Ex: Immune to Diplomacy/Bluff persuasion attempts aimed at abandoning post; gain competence bonus equal to class level on Listen and Spot checks." },
+  { level = 2, name = "Resist Enchantments", summary = "Su: Gain bonus equal to class level on saving throws against Enchantment spells and effects." },
+  { level = 3, name = "Shield Other", summary = "Sp: Use shield other on designated ward (CL = class level)." },
+  { level = 4, name = "Bonus Feat (4th)", summary = "Select a bonus combat feat from the Harem Protector list." },
+  { level = 5, name = "Uncanny Dodge", summary = "Ex: Retain Dexterity bonus to AC even if caught flat-footed or struck by an invisible attacker." },
+  { level = 6, name = "Bonus Feat (6th)", summary = "Select an additional Harem Protector bonus feat." },
+  { level = 7, name = "Immunity to Enchantments", summary = "Su: Complete immunity to all Enchantment spells and effects." },
+  { level = 8, name = "Bonus Feat (8th)", summary = "Select an additional Harem Protector bonus feat." },
+  { level = 9, name = "Improved Uncanny Dodge", summary = "Ex: Cannot be flanked except by a Rogue at least 4 levels higher." },
+  { level = 10, name = "Shield Wards", summary = "Sp: Extend shield other simultaneously across all designated wards within range." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = [], shields = [] },
+]
+
+[[classes]]
+id = "Knot Binder of Kaladis"
+name = "Knot Binder of Kaladis"
+description = "5-level oath-keeping magistrate of Kaladis (d8 HD, 3/4 BAB, good Fort/Will, 2+Int skills, 5/5 spellcasting progression) wielding Discern Lies, Find a Soulmate, Seek the Broken Vow, Zone of Truth, and Inviolate Oath."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Heal",
+  "Knowledge (Arcana)",
+  "Knowledge (History)",
+  "Knowledge (Local)",
+  "Knowledge (Religion)",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spellcraft",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "LN", "TN"] } },
+  { deity = { names = ["Kaladis"], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Diplomacy", is_type = false, min_ranks = 8 }, { name = "Sense Motive", is_type = false, min_ranks = 2 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Negotiator" }], excluded = [], min_count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+]
+page = 78
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Witness, Discern Lies & Spells per Day (+1)", summary = "Ex/Sp: Officiate legally and magically recognized oaths (+4 Sense Motive during rites), use discern lies 1/day, and gain +1 level of existing spellcasting class at every level (1–5)." },
+  { level = 2, name = "Find a Soulmate 1/day", summary = "Sp: Cast find a soulmate 1/day." },
+  { level = 3, name = "Seek the Broken Vow", summary = "Su: Intuit direction and distance to any creature that has broken a vow witnessed by you." },
+  { level = 4, name = "Zone of Truth 3/day", summary = "Sp: Cast zone of truth 3/day." },
+  { level = 5, name = "Inviolate Oath", summary = "Su: Seal witnessed mutual oaths with a binding geas/quest effect." },
+]
+
+[[classes]]
+id = "Metaphysical Spellshaper"
+name = "Metaphysical Spellshaper"
+description = "3-level metamagic specialist (d4 HD, 1/2 BAB, good Will, 2+Int skills, 3/3 spellcasting progression) paying ability damage in place of metamagic slot increases, gaining a bonus Metamagic feat, and reducing metamagic slot costs by 1."
+kind = "prestige"
+hit_die = 4
+max_level = 3
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "TYPE.Profession",
+  "Spellcraft",
+]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }, { spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+feat_pools = [
+  { id = "MetaphysicalSpellshaperBonusFeat", name = "Metaphysical Spellshaper Bonus Feat", levels = [2], allowed_types = ["Metamagic"], allowed_feats = [] },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+]
+page = 82
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Metamagic Manipulation & Spells per Day (+1)", summary = "Su: Apply metamagic feats without increasing spell slot level by taking 1 point of chosen ability score damage per slot level increase; +1 level of existing spellcasting class at every level (1–3)." },
+  { level = 2, name = "Bonus Metamagic Feat", summary = "Select any one Metamagic feat for which you meet the prerequisites." },
+  { level = 3, name = "Metamagic Mastery", summary = "Ex: Reduce the spell-slot level adjustment of all Metamagic feats you apply by 1 (to a minimum adjustment of +1 level)." },
+]
+
+[[classes]]
+id = "Pierced Mystic"
+name = "Pierced Mystic"
+description = "5-level somatic rune-crafter (d4 HD, 3/4 BAB, good Fort/Will, 2+Int skills, 5/5 spellcasting progression) enchanting body piercings as wondrous items and unlocking an extra magic item body slot."
+kind = "prestige"
+hit_die = 4
+max_level = 5
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Knowledge (Arcana)",
+  "TYPE.Profession",
+  "Spellcraft",
+]
+requirements = [
+  { total_bab = { min = 2 } },
+  { skill_ranks = { specs = [{ name = "Heal", is_type = false, min_ranks = 4 }, { name = "Profession (Piercer)", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Great Fortitude" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }, { spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+]
+page = 84
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Imbue Piercing (1) & Spells per Day (+1)", summary = "Su: Craft and wear 1 magical piercing duplicating wondrous item effects without occupying standard item slots (rises to 2 at 3rd level and 3 at 5th level); +1 level of existing spellcasting class (1–5)." },
+  { level = 2, name = "Pierce Other", summary = "Su: Craft imbued magical piercings for willing creatures." },
+  { level = 3, name = "Imbue Piercing (2)", summary = "Su: Maintain up to 2 active imbued piercings." },
+  { level = 4, name = "Additional Body Slot", summary = "Ex: Wear one extra magic ring or neck-slot item simultaneously." },
+  { level = 5, name = "Imbue Piercing (3)", summary = "Su: Maintain up to 3 active imbued piercings." },
+]
+
+[[classes]]
+id = "Rake (BoEF)"
+name = "Rake (BoEF)"
+description = "10-level social infiltrator and duelist (d8 HD, 3/4 BAB, good Reflex, 6+Int skills) combining Sneak Attack (+2d6), Charm Monster, memory-altering touch, and True Persuasion."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = [
+  "Appraise",
+  "Bluff",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Disguise",
+  "Forgery",
+  "Gather Information",
+  "Intimidate",
+  "TYPE.Knowledge",
+  "Listen",
+  "Move Silently",
+  "Perform (Sexual Techniques)",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Spot",
+]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 8 }, { name = "Diplomacy", is_type = false, min_ranks = 8 }, { name = "Intimidate", is_type = false, min_ranks = 8 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Seductive" }], excluded = [], min_count = 1 } },
+]
+page = 86
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Persuasive Charm & Inquiry", summary = "Su: Shift attitude of charmed or friendly targets and compel candid answers (Will save penalty -2 at 4th level, -4 at 8th level)." },
+  { level = 2, name = "Persuasive Art +1 & Sneak Attack +1d6", summary = "Ex: +1 competence bonus on Bluff, Diplomacy, and Gather Information checks (+2 at 5th, +3 at 8th); +1d6 Sneak Attack (+2d6 at 7th)." },
+  { level = 3, name = "Charm Monster 1/day", summary = "Sp: Cast charm monster 1/day (CL = class level)." },
+  { level = 4, name = "Inquiry Save Penalty -2", summary = "Su: Targets suffer a -2 penalty on Will saves against Persuasive Inquiry." },
+  { level = 5, name = "Persuasive Art +2 & Forgetful Touch", summary = "Ex/Su: Persuasive Art rises to +2; touch alters recent memories as modify memory (Will DC 10 + class level + Cha mod negates)." },
+  { level = 7, name = "Sneak Attack +2d6", summary = "Ex: Prestige Sneak Attack increases to +2d6." },
+  { level = 8, name = "Persuasive Art +3 & Inquiry Save Penalty -4", summary = "Ex/Su: Persuasive Art rises to +3; Inquiry Will save penalty increases to -4." },
+  { level = 10, name = "True Persuasion", summary = "Su: Affect any living creature with charm/dominate persuasion 1/day regardless of creature type (Will DC 10 + class level + Cha mod negates)." },
+]
+
+[[classes]]
+id = "Sacred Prostitute"
+name = "Sacred Prostitute"
+description = "5-level temple emissary (d6 HD, 1/2 BAB, good Will, 6+Int skills) casting 0th–2nd level spontaneous arcane Bard spells alongside calming aura, healing, divination, and restoration abilities."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 6
+class_skills = [
+  "Appraise",
+  "Bluff",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Heal",
+  "Listen",
+  "Perform (Sexual Techniques)",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Spot",
+  "Use Rope",
+]
+requirements = [
+  { total_bab = { min = 3 } },
+  { stat = { stat = "CHA", min = 13 } },
+  { skill_ranks = { specs = [{ name = "Diplomacy", is_type = false, min_ranks = 8 }, { name = "Perform (Sexual Techniques)", is_type = false, min_ranks = 8 }, { name = "Profession (Prostitute)", is_type = false, min_ranks = 8 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Sexually Open Society" }], excluded = [], min_count = 1 } },
+]
+page = 89
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Aura of Calm & Arcane Spellcasting", summary = "Su: 10-ft. calming aura grants +2 circumstance bonus on Diplomacy checks; spontaneously cast 0th–2nd level spells from the Bard spell list (Cha-based)." },
+  { level = 2, name = "Ritual Healing 1/day", summary = "Su: Restore hit points (as cure moderate wounds, CL = class level) 1/day (2/day at 4th level)." },
+  { level = 3, name = "Ritual Communion", summary = "Sp: Use divination 1/day (CL = class level)." },
+  { level = 4, name = "Ritual Healing 2/day", summary = "Su: Ritual Healing usable twice per day." },
+  { level = 5, name = "Restorative Ritual", summary = "Sp: Cast restoration 1/day without material component cost." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "spontaneous"
+power = "arcane"
+slots = [
+  { level = 1, slots = [0] },
+  { level = 2, slots = [1] },
+  { level = 3, slots = [1, 0] },
+  { level = 4, slots = [1, 1] },
+  { level = 5, slots = [1, 1, 0] },
+]
+[classes.magic]
+list_access = [
+  { at_level = 1, list = "Bard", max_spell_level = 2, divine_unless_on = [], target_class = "Sacred Prostitute", power = "arcane" },
+]
+
+[[classes]]
+id = "Voyeuristic Seer"
+name = "Voyeuristic Seer"
+description = "3-level scrying specialist (d6 HD, 1/2 BAB, good Will, 2+Int skills, 3/3 spellcasting progression) granting the Voyeur domain, +2 Divination caster level, portable scrying focus, and 1-round scrying."
+kind = "prestige"
+hit_die = 6
+max_level = 3
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Knowledge (Arcana)",
+  "Knowledge (Local)",
+  "Knowledge (Nobility and Royalty)",
+  "Listen",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spellcraft",
+  "Spot",
+]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus (Divination)" }, { kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+  { known_spell = { names = ["Scrying"] } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+]
+page = 91
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Divination Expert, Superior Scrying, Voyeur Domain & Spells per Day (+1)", summary = "Ex/Sp: +2 caster level on Divination spells, scrying 1/day (Sp), bonus Voyeur domain, and +1 level of existing spellcasting class at every level (1–3)." },
+  { level = 2, name = "Portable Scrying Focus", summary = "Su: Attune a handheld mirror or small reflective object to serve in place of a 1,000-gp scrying focus." },
+  { level = 3, name = "Reduced Scrying Casting Time", summary = "Su: Cast scrying as a 1-round action instead of 1 hour." },
+]

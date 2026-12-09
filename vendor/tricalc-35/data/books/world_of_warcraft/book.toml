@@ -1,0 +1,22 @@
+format = "gladius.book"
+id = "world_of_warcraft"
+title = "World of Warcraft (Revised)"
+zh_title = "魔兽世界 d20 核心规则 (修订版)"
+publisher = "Sword and Sorcery"
+edition = "3.5e"
+tier = "third_party"
+setting = "Warcraft"
+stage = "rewritten"
+bahamut_pcc = "data/35e/sword_and_sorcery/campaign_setting/world_of_warcraft/core/world_of_warcraft.pcc"
+includes = [
+  "races_and_racial_classes.toml",
+  "classes_base.toml",
+  "classes_prestige_and_npc.toml",
+  "skills_and_feats.toml",
+  "spells_a_l.toml",
+  "spells_m_z.toml",
+  "spell_lists_a_h.toml",
+  "spell_lists_i_r.toml",
+  "spell_lists_s_z_domains_deities.toml",
+  "equipment_and_technology.toml",
+]

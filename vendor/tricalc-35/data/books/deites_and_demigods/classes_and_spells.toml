@@ -1,0 +1,513 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e (3.5e-Adapted) Deities and Demigods — Prestige Classes (3),
+# Divine Feat (1), Creation Spell (1), and Class Spell Lists (47)
+# (pp. 52, 57, 201–209, + July 2003 D&D v.3.5 Accessory Update)
+#
+# Semantic Authority & .LST Hygiene Notes:
+#   - Stripped hidden `Ex Justiciar of Taiia` and `Ex Soldier of Light` pseudo-classes
+#     from `dd_classes.lst`; ex-member rules are documented in class features.
+#   - Fixed `.lst` typos (`Bersek`, `JusticiarOfTaiia/3` missing `LVL`, duplicate
+#     `Death Ward` at 3rd and 4th for Soldier of Light).
+#   - Omitted `Greater Status` (`Status, Greater`), which is already canonically
+#     authored in `book_of_exalted_deeds/spells_and_domains.toml` (`Community = 4`).
+#   - Authored `Minor Servitor` (D&Dg p. 57, Creation 5 / Sor/Wiz 5), which was
+#     never reprinted in Complete Divine or Spell Compendium.
+#   - Omitted Ch. 2 mortal/divine feats already canonically authored in Complete
+#     Warrior / Complete Divine / Complete Arcane / Complete Adventurer / Sword
+#     and Fist; authored `Divine Vengeance` (D&Dg p. 52 & `dd_feats.lst`, granted
+#     at 5th level by `Soldier of Light`).
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Prestige Classes (3, pp. 201–209)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Berserk"
+name = "Berserk"
+zh_name = "狂暴武士"
+description = "Asgardian primal warrior brotherhood initiating into uncontrollable Battle Fury (+6 Str/+6 Con/+3 Will/-2 AC), +10-ft. speed, physical Damage Reduction (up to 4/—), and supernatural totem Beast Shape (bear, boar, eagle, raven, whale, or wolf)."
+kind = "prestige"
+hit_die = 12
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Climb", "Handle Animal", "Intimidate", "Jump", "Listen", "Spot", "Survival", "Swim"]
+page = 201
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+  { total_bab = { min = 3 } },
+  { armor_prof = { categories = ["medium"] } },
+  { shield_prof = { categories = ["light", "heavy"] } },
+  { weapon_prof = { names = ["battleaxe", "longsword", "warhammer"] } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, light and medium armor, and shields (except tower shields)." },
+  { level = 1, name = "Battle Fury 1/day", summary = "Standard action (+6 Str, +6 Con, +3 morale Will, -2 AC for 3 + improved Con mod rounds; cannot end early, must attack nearest visible creature unless passing Will DC 15 + rounds in fury to spare allies; fatigued afterward; cannot combine with Beast Shape)." },
+  { level = 1, name = "Movement Bonus (+10 ft.)", summary = "+10 ft. enhancement bonus to land speed in human and hybrid forms." },
+  { level = 2, name = "Damage Reduction 1/—", summary = "Subtract 1 point from weapon and natural attack damage taken (+1 every 2 levels to 4/— at 8th)." },
+  { level = 3, name = "Beast Shape 1/day", summary = "Choose one permanent totem animal (brown bear, boar, eagle, raven, cachalot whale, or wolf); assume animal or hybrid form 1/day (Su; cannot use simultaneously with Battle Fury)." },
+  { level = 4, name = "Damage Reduction 2/—", summary = "Damage reduction increases to 2/—." },
+  { level = 5, name = "Battle Fury 2/day", summary = "Second daily use of Battle Fury." },
+  { level = 6, name = "Beast Shape 2/day & Damage Reduction 3/—", summary = "Second daily use of Beast Shape; damage reduction increases to 3/—." },
+  { level = 8, name = "Damage Reduction 4/—", summary = "Damage reduction reaches 4/—." },
+  { level = 9, name = "Battle Fury 3/day & Beast Shape 3/day", summary = "Third daily use of both Battle Fury and Beast Shape." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+feature_values = [
+  { at_level = 1, name = "Battle Fury", values = { str_bonus = "6", con_bonus = "6", will_bonus = "3", ac_penalty = "-2" }, daily_uses = "floor((CLASSLEVEL+3)/4)", classification = { kind = "extraordinary", source = "Deities and Demigods p.201" } },
+  { at_level = 1, name = "Movement Bonus", values = { speed_bonus_feet = "10" }, classification = { kind = "extraordinary", source = "Deities and Demigods p.201" } },
+  { at_level = 2, name = "Damage Reduction", values = { dr_untyped = "min(4,floor(CLASSLEVEL/2))" }, classification = { kind = "extraordinary", source = "Deities and Demigods p.201" } },
+  { at_level = 3, name = "Beast Shape", values = { uses = "floor(CLASSLEVEL/3)" }, daily_uses = "floor(CLASSLEVEL/3)", classification = { kind = "supernatural", source = "Deities and Demigods p.201" } },
+]
+
+[[classes]]
+id = "Justiciar of Taiia"
+name = "Justiciar of Taiia"
+zh_name = "泰娅判官"
+description = "Holy inquisitor and divine executioner of the Purifying Flame sect of Taiia, combining 1st–4th-level Wisdom divine spellcasting, +1d6 to +4d6 Sneak Attack, designated-foe Combat Sense (+2 to +6 insight AC/attack), and Augury/Divination spell-like abilities."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 6
+class_skills = ["Concentration", "Diplomacy", "Gather Information", "Hide", "Intimidate", "Knowledge (Religion)", "Listen", "Move Silently", "Search", "Sense Motive", "Spellcraft", "Spot"]
+page = 205
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 6 }], min_count = 1 } },
+  { deity = { names = ["Taiia (The Creator)", "Taiia (The Destroyer)"], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon Proficiency Bonus Feat", summary = "Gain one Weapon Proficiency feat (Simple, Martial, or Exotic with one chosen weapon) as a bonus feat; must belong to the Purifying Flame sect." },
+  { level = 1, name = "Sneak Attack +1d6", summary = "Stacks with Sneak Attack from other classes (+1d6 at 1st, 4th, 7th, and 10th level)." },
+  { level = 1, name = "Spells & Ex-Justiciars", summary = "Prepares Wisdom-based divine spells (1st–4th level) from the Justiciar of Taiia list. Ex-Justiciars who become Good-aligned or betray the Purifying Flame lose spells and Augury/Divination SLAs until they atone." },
+  { level = 2, name = "Combat Sense +2", summary = "Designate one opponent in combat (Ex): gain +2 insight bonus to AC and +2 insight bonus on attack rolls against that foe (+4 at 5th, +6 at 8th)." },
+  { level = 3, name = "Augury 1/day", summary = "Use Augury once per day as a spell-like ability (CL = class level; 2/day at 6th, 3/day at 9th)." },
+  { level = 4, name = "Sneak Attack +2d6", summary = "Justiciar Sneak Attack increases to +2d6." },
+  { level = 5, name = "Combat Sense +4 & Divination 1/day", summary = "Combat Sense increases to +4 insight AC/attack; use Divination 1/day as a spell-like ability (2/day at 10th)." },
+  { level = 6, name = "Augury 2/day", summary = "Second daily use of Augury." },
+  { level = 7, name = "Sneak Attack +3d6", summary = "Justiciar Sneak Attack increases to +3d6." },
+  { level = 8, name = "Combat Sense +6", summary = "Combat Sense reaches +6 insight AC and +6 insight attack against the designated opponent." },
+  { level = 9, name = "Augury 3/day", summary = "Third daily use of Augury." },
+  { level = 10, name = "Sneak Attack +4d6 & Divination 2/day", summary = "Justiciar Sneak Attack reaches +4d6; second daily use of Divination." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 1, 0] },
+  { level = 4, slots = [0, 1, 1] },
+  { level = 5, slots = [0, 1, 1, 0] },
+  { level = 6, slots = [0, 1, 1, 1] },
+  { level = 7, slots = [0, 2, 1, 1, 0] },
+  { level = 8, slots = [0, 2, 1, 1, 1] },
+  { level = 9, slots = [0, 2, 2, 1, 1] },
+  { level = 10, slots = [0, 2, 2, 2, 1] },
+]
+[classes.magic]
+prepared_entire_list = true
+first_spell_level = 1
+feature_values = [
+  { at_level = 1, name = "Sneak Attack", values = { dice_d6 = "floor((CLASSLEVEL+2)/3)" }, classification = { kind = "extraordinary", source = "Deities and Demigods p.205" } },
+  { at_level = 2, name = "Combat Sense", values = { insight_bonus = "min(6,floor((CLASSLEVEL+1)/3)*2)" }, classification = { kind = "extraordinary", source = "Deities and Demigods p.206" } },
+  { at_level = 3, name = "Augury", values = { uses = "floor(CLASSLEVEL/3)" }, daily_uses = "floor(CLASSLEVEL/3)", classification = { kind = "spell_like", source = "Deities and Demigods p.206" } },
+  { at_level = 5, name = "Divination", values = { uses = "floor(CLASSLEVEL/5)" }, daily_uses = "floor(CLASSLEVEL/5)", classification = { kind = "spell_like", source = "Deities and Demigods p.206" } },
+]
+
+[[classes]]
+id = "Soldier of Light"
+name = "Soldier of Light"
+zh_name = "光之战士"
+description = "Neutral Good positive-energy crusader of Elishar wielding Turn Undead, spontaneous Cure spellcasting (1st–4th), Divine Grace, Smite Undead, Positive Fortitude, Xag-Ya Energon Companions, Divine Vengeance, Fast Healing, and Positive Energy Burst."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Concentration", "Craft", "Diplomacy", "Heal", "Knowledge (Religion)", "Profession", "Sense Motive", "Spellcraft"]
+page = 208
+requirements = [
+  { alignment = { allowed = ["NG"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { deity = { names = ["Elishar"], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "EnergonCompanionLVL", expression = "if(ClassLevel_soldier_20of_20light>=4,ClassLevel_soldier_20of_20light,0)" }, source = { source = "Deities and Demigods p.208", reason = "Soldier of Light Energon Companion progression" } },
+  { phase = "class", action = { action = "modify_formula", target = "SAVE.ALL", expression = "if(ClassLevel_soldier_20of_20light>=2,max(0,CHA),0)", source = { source = "Deities and Demigods p.208", reason = "Soldier of Light Divine Grace" } }, source = { source = "Deities and Demigods p.208", reason = "Soldier of Light Divine Grace" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, all types of armor (light, medium, heavy), and all shields." },
+  { level = 1, name = "Detect Undead, Turn Undead & Spontaneous Cure Spells", summary = "Detect Undead at will (Sp); Turn Undead as a Cleric of Soldier of Light level (stacks with other turning classes); prepares 1st–4th Wis divine spells and spontaneously converts prepared spells into Cure spells. Ex-Soldiers who cease to be NG lose all supernatural/spell abilities until atoning." },
+  { level = 2, name = "Divine Grace & Smite Undead 1/day", summary = "Add positive Charisma bonus to all saving throws; 1/day melee attack against undead adds +Wis bonus to attack and +Soldier of Light level to damage." },
+  { level = 3, name = "Positive Fortitude", summary = "+2 sacred bonus on all saving throws against necromantic spells/effects and energy drain attacks." },
+  { level = 4, name = "Energon Companion", summary = "Summon a loyal Xag-Ya positive-energy energon companion with 1-mile empathic link (dismissal or death costs 200 XP/level, Fort DC 15 halves to 100 XP/level, replaceable after a year and a day)." },
+  { level = 5, name = "Divine Vengeance", summary = "Gain Divine Vengeance as a bonus feat (spend 1 turn undead attempt to add +2d6 sacred energy damage to melee attacks against undead until end of next action)." },
+  { level = 7, name = "Fast Healing 1", summary = "Heal 1 hit point per round at the start of each turn (Su; increases to Fast Healing 2 at 10th level)." },
+  { level = 8, name = "Positive Energy Burst & Second Energon Companion", summary = "Spend 2 turn undead attempts to unleash a 100-ft.-radius burst dealing 1d6 positive energy damage per class level to all undead (Ref DC 10 + class level half); summon a second Xag-Ya companion (+2 bonus HD)." },
+  { level = 10, name = "Fast Healing 2", summary = "Fast Healing increases to 2 hit points per round." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 1, 0] },
+  { level = 4, slots = [0, 1, 1] },
+  { level = 5, slots = [0, 1, 1, 0] },
+  { level = 6, slots = [0, 1, 1, 1] },
+  { level = 7, slots = [0, 2, 1, 1, 0] },
+  { level = 8, slots = [0, 2, 1, 1, 1] },
+  { level = 9, slots = [0, 2, 2, 1, 1] },
+  { level = 10, slots = [0, 2, 2, 2, 1] },
+]
+[classes.magic]
+prepared_entire_list = true
+first_spell_level = 1
+turning_from_level = 1
+turning_mode = "turn"
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy", "tower"] },
+]
+feature_values = [
+  { at_level = 2, name = "Smite Undead", values = { attack_bonus = "max(0,WIS)", damage_bonus = "CLASSLEVEL" }, daily_uses = "1", classification = { kind = "supernatural", source = "Deities and Demigods p.208" } },
+  { at_level = 3, name = "Positive Fortitude", values = { sacred_save_bonus = "2" }, classification = { kind = "supernatural", source = "Deities and Demigods p.208" } },
+  { at_level = 7, name = "Fast Healing", values = { fast_healing = "if(CLASSLEVEL>=10,2,1)" }, classification = { kind = "supernatural", source = "Deities and Demigods p.208" } },
+  { at_level = 8, name = "Positive Energy Burst", values = { dice_d6 = "CLASSLEVEL", reflex_dc = "10+CLASSLEVEL", radius_feet = "100" }, classification = { kind = "supernatural", source = "Deities and Demigods p.208" } },
+]
+
+# ------------------------------------------------------------------------------
+# Section 2: Divine Feat (1, p. 52)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Divine Vengeance"
+name = "Divine Vengeance"
+feat_types = ["Divine"]
+requirements = [
+  { special_ability = { prefixes = ["Turn Undead"], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Extra Turning" }], excluded = [], min_count = 1 } },
+]
+summary = "Spend one Turn Undead attempt as a standard/free channel (Su) to add +2d6 points of sacred energy damage to all your successful melee attacks against undead until the end of your next action."
+page = 52
+
+# ------------------------------------------------------------------------------
+# Section 3: Deities and Demigods Exclusive Vancian Spell (1, p. 57)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Minor Servitor"
+name = "Minor Servitor"
+school = "Transmutation"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+domains = ["Creation (Deities and Demigods)"]
+summary = "V, S, M (100 gp incense & unguents), XP (500 XP); 1 round; Touch (one Tiny or Small nonmagical object); Permanent; None, SR No. Permanently animates a Tiny or Small object into an intelligent (Int 3d6, Wis 3d6, Cha 1d6), loyal animated object speaking your languages."
+page = 57
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 100, xp_cost = 500, casting_time = "full_round", range = "touch", duration = "Permanent", instantaneous = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+# ------------------------------------------------------------------------------
+# Section 4: Prestige Class Spell List Extensions (41 PHB Spells, pp. 206, 209)
+# ------------------------------------------------------------------------------
+
+[[spell_list_extensions]]
+spell = "Aid"
+source_book = "phb"
+class_levels = { "Justiciar of Taiia" = 2, "Soldier of Light" = 2 }
+page = 206
+
+[[spell_list_extensions]]
+spell = "Bane"
+source_book = "phb"
+class_levels = { "Justiciar of Taiia" = 1 }
+page = 206
+
+[[spell_list_extensions]]
+spell = "Bestow Curse"
+source_book = "phb"
+class_levels = { "Justiciar of Taiia" = 3 }
+page = 206
+
+[[spell_list_extensions]]
+spell = "Bless"
+source_book = "phb"
+class_levels = { "Soldier of Light" = 1 }
+page = 209
+
+[[spell_list_extensions]]
+spell = "Bless Water"
+source_book = "phb"
+class_levels = { "Soldier of Light" = 1 }
+page = 209
+
+[[spell_list_extensions]]
+spell = "Bless Weapon"
+source_book = "phb"
+class_levels = { "Soldier of Light" = 1 }
+page = 209
+
+[[spell_list_extensions]]
+spell = "Blindness/Deafness"
+source_book = "phb"
+class_levels = { "Justiciar of Taiia" = 3 }
+page = 206
+
+[[spell_list_extensions]]
+spell = "Bull's Strength"
+source_book = "phb"
+class_levels = { "Justiciar of Taiia" = 2 }
+page = 206
+
+[[spell_list_extensions]]
+spell = "Cause Fear"
+source_book = "phb"
+class_levels = { "Justiciar of Taiia" = 1 }
+page = 206
+
+[[spell_list_extensions]]
+spell = "Command"
+source_book = "phb"
+class_levels = { "Justiciar of Taiia" = 1 }
+page = 206
+
+[[spell_list_extensions]]
+spell = "Commune"
+source_book = "phb"
+class_levels = { "Justiciar of Taiia" = 4 }
+page = 206
+
+[[spell_list_extensions]]
+spell = "Consecrate"
+source_book = "phb"
+class_levels = { "Soldier of Light" = 2 }
+page = 209
+
+[[spell_list_extensions]]
+spell = "Contagion"
+source_book = "phb"
+class_levels = { "Justiciar of Taiia" = 3 }
+page = 206
+
+[[spell_list_extensions]]
+spell = "Cure Critical Wounds"
+source_book = "phb"
+class_levels = { "Soldier of Light" = 4 }
+page = 209
+
+[[spell_list_extensions]]
+spell = "Cure Light Wounds"
+source_book = "phb"
+class_levels = { "Soldier of Light" = 1 }
+page = 209
+
+[[spell_list_extensions]]
+spell = "Cure Moderate Wounds"
+source_book = "phb"
+class_levels = { "Soldier of Light" = 2 }
+page = 209
+
+[[spell_list_extensions]]
+spell = "Cure Serious Wounds"
+source_book = "phb"
+class_levels = { "Soldier of Light" = 3 }
+page = 209
+
+[[spell_list_extensions]]
+spell = "Daylight"
+source_book = "phb"
+class_levels = { "Soldier of Light" = 2 }
+page = 209
+
+[[spell_list_extensions]]
+spell = "Death Ward"
+source_book = "phb"
+class_levels = { "Soldier of Light" = 3 }
+page = 209
+
+[[spell_list_extensions]]
+spell = "Deathwatch"
+source_book = "phb"
+class_levels = { "Justiciar of Taiia" = 1 }
+page = 206
+
+[[spell_list_extensions]]
+spell = "Detect Evil"
+source_book = "phb"
+class_levels = { "Soldier of Light" = 1 }
+page = 209
+
+[[spell_list_extensions]]
+spell = "Discern Lies"
+source_book = "phb"
+class_levels = { "Justiciar of Taiia" = 4 }
+page = 206
+
+[[spell_list_extensions]]
+spell = "Divine Favor"
+source_book = "phb"
+class_levels = { "Justiciar of Taiia" = 1 }
+page = 206
+
+[[spell_list_extensions]]
+spell = "Divine Power"
+source_book = "phb"
+class_levels = { "Justiciar of Taiia" = 4 }
+page = 206
+
+[[spell_list_extensions]]
+spell = "Doom"
+source_book = "phb"
+class_levels = { "Justiciar of Taiia" = 1 }
+page = 206
+
+[[spell_list_extensions]]
+spell = "Enthrall"
+source_book = "phb"
+class_levels = { "Justiciar of Taiia" = 2 }
+page = 206
+
+[[spell_list_extensions]]
+spell = "Greater Magic Weapon"
+source_book = "phb"
+class_levels = { "Justiciar of Taiia" = 4, "Soldier of Light" = 3 }
+page = 206
+
+[[spell_list_extensions]]
+spell = "Hide from Undead"
+source_book = "phb"
+class_levels = { "Soldier of Light" = 1 }
+page = 209
+
+[[spell_list_extensions]]
+spell = "Hold Person"
+source_book = "phb"
+class_levels = { "Justiciar of Taiia" = 2 }
+page = 206
+
+[[spell_list_extensions]]
+spell = "Holy Smite"
+source_book = "phb"
+class_levels = { "Soldier of Light" = 4 }
+page = 209
+
+[[spell_list_extensions]]
+spell = "Holy Sword"
+source_book = "phb"
+class_levels = { "Soldier of Light" = 4 }
+page = 209
+
+[[spell_list_extensions]]
+spell = "Lesser Planar Ally"
+source_book = "phb"
+class_levels = { "Soldier of Light" = 4 }
+page = 209
+
+[[spell_list_extensions]]
+spell = "Lesser Restoration"
+source_book = "phb"
+class_levels = { "Soldier of Light" = 2 }
+page = 209
+
+[[spell_list_extensions]]
+spell = "Light"
+source_book = "phb"
+class_levels = { "Soldier of Light" = 1 }
+page = 209
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Evil"
+source_book = "phb"
+class_levels = { "Soldier of Light" = 3 }
+page = 209
+
+[[spell_list_extensions]]
+spell = "Magic Vestment"
+source_book = "phb"
+class_levels = { "Justiciar of Taiia" = 3 }
+page = 206
+
+[[spell_list_extensions]]
+spell = "Magic Weapon"
+source_book = "phb"
+class_levels = { "Justiciar of Taiia" = 1, "Soldier of Light" = 1 }
+page = 206
+
+[[spell_list_extensions]]
+spell = "Make Whole"
+source_book = "phb"
+class_levels = { "Soldier of Light" = 2 }
+page = 209
+
+[[spell_list_extensions]]
+spell = "Prayer"
+source_book = "phb"
+class_levels = { "Justiciar of Taiia" = 3, "Soldier of Light" = 3 }
+page = 206
+
+[[spell_list_extensions]]
+spell = "Protection from Evil"
+source_book = "phb"
+class_levels = { "Soldier of Light" = 1 }
+page = 209
+
+[[spell_list_extensions]]
+spell = "Remove Disease"
+source_book = "phb"
+class_levels = { "Soldier of Light" = 3 }
+page = 209
+
+[[spell_list_extensions]]
+spell = "Restoration"
+source_book = "phb"
+class_levels = { "Soldier of Light" = 4 }
+page = 209
+
+[[spell_list_extensions]]
+spell = "Searing Light"
+source_book = "phb"
+class_levels = { "Justiciar of Taiia" = 3, "Soldier of Light" = 3 }
+page = 206
+
+[[spell_list_extensions]]
+spell = "Shield of Faith"
+source_book = "phb"
+class_levels = { "Soldier of Light" = 1 }
+page = 209
+
+[[spell_list_extensions]]
+spell = "Shield Other"
+source_book = "phb"
+class_levels = { "Soldier of Light" = 2 }
+page = 209
+
+[[spell_list_extensions]]
+spell = "Spiritual Weapon"
+source_book = "phb"
+class_levels = { "Justiciar of Taiia" = 2 }
+page = 206
+
+[[spell_list_extensions]]
+spell = "Zone of Truth"
+source_book = "phb"
+class_levels = { "Justiciar of Taiia" = 2 }
+page = 206

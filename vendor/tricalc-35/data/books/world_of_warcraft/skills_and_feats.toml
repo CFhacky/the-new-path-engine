@@ -1,0 +1,606 @@
+format = "gladius.module"
+
+# ==============================================================================
+# World of Warcraft: The Roleplaying Game (Revised / 2nd Edition, 2005)
+#   - Chapter 5: Warcraft-Exclusive Skills & War-Drum Perform Subskill (8, pp. 118–137)
+#   - Chapter 6: Warcraft Martial, Shout, Metamagic, Leadership & Technology Feats
+#     (52, pp. 142–161)
+#
+# Semantic RAW & Disambiguation Notes:
+#   - Homonym feats `Furious Charge` (`players_guide_to_faerun`) and `Storm Bolt`
+#     (`complete_mage`) use `Furious Charge (Warcraft)` and `Storm Bolt (Warcraft)`.
+#   - Verbatim OGL SRD core feats already defined in `phb`, `dmg`, and `mm`
+#     (`Power Attack`, `Cleave`, `Dodge`, `Exotic Weapon Proficiency (Firearms)`,
+#     `Multiattack`, etc.) are omitted to prevent duplicate IDs.
+#   - Added `Mounted Sharpshooter` (p. 153), referenced by `Mounted Warrior`
+#     bonus feats (`wow_abilities.lst`) and omitted from `wow_feats.lst`.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Warcraft Skills & War-Drum Perform Subskill (8, pp. 118–137)
+# ------------------------------------------------------------------------------
+
+[[skills]]
+id = "Craft (Technological Device)"
+name = "Craft (Technological Device)"
+key_stat = "INT"
+type_tags = ["Craft"]
+page = 118
+
+[[skills]]
+id = "Craft (Trade Skill)"
+name = "Craft (Trade Skill)"
+key_stat = "INT"
+type_tags = ["Craft"]
+page = 118
+
+[[skills]]
+id = "Knowledge (Engineering)"
+name = "Knowledge (Engineering)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 126
+
+[[skills]]
+id = "Knowledge (Military Tactics)"
+name = "Knowledge (Military Tactics)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 126
+
+[[skills]]
+id = "Perform (Percussion Instruments)"
+name = "Perform (Percussion Instruments)"
+key_stat = "CHA"
+type_tags = ["Perform"]
+page = 127
+
+[[skills]]
+id = "Profession (Military Commander)"
+name = "Profession (Military Commander)"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Profession"]
+page = 128
+
+[[skills]]
+id = "Stealth"
+name = "Stealth"
+key_stat = "DEX"
+armor_check = true
+page = 132
+
+[[skills]]
+id = "Use Technological Device"
+name = "Use Technological Device"
+key_stat = "INT"
+trained_only = true
+page = 137
+
+# ------------------------------------------------------------------------------
+# Section 2: Warcraft Feats — Martial, Shout, Metamagic, Leadership & Technology
+# (52 Feats, pp. 142–161)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Bash"
+name = "Bash"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { total_bab = { min = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Str 13, Power Attack, BAB +4. Full-attack action with a bludgeoning weapon (1/round, max 1/level per day): roll damage without dealing hp damage; struck foe must pass Fortitude DC (10 + damage rolled) or be stunned for 1 round."
+page = 142
+
+[[feats]]
+id = "Battle Language"
+name = "Battle Language"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 3 }], min_count = 1 } },
+]
+summary = "Req: Bluff 3 ranks. Use the Aid Another action at up to 30 ft. toward an ally who also has Battle Language by passing a DC 15 Bluff check (+2 synergy with 5+ ranks in Knowledge [Military Tactics])."
+page = 142
+
+[[feats]]
+id = "Battle Shout"
+name = "Battle Shout"
+feat_types = ["Shout", "Fighter"]
+summary = "Shout feat: Standard action battle cry (usable 1 + Sta mod/day across all Shout feats, lasting 3 + Cha mod rounds) grants you and all allies within 30 ft. a +2 morale bonus on weapon damage rolls."
+page = 142
+
+[[feats]]
+id = "Block Spell"
+name = "Block Spell"
+feat_types = ["Metamagic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }, { kind = "name", value = "Magic Energy Control" }], excluded = [], min_count = 2 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 5 } }], min_count = 1 } },
+]
+summary = "Req: Iron Will, Magic Energy Control, CL 5th. When targeted by a spell, make a free-action Spellcraft check (DC 15 + spell level) without needing a readied action to identify and counterspell it."
+page = 143
+
+[[feats]]
+id = "Bloodletter"
+name = "Bloodletter"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 3 } },
+]
+summary = "Req: BAB +3. Whenever you score a melee critical hit against a creature vulnerable to critical hits, inflict 2 points of ongoing bleed damage per round until stopped by magical healing or a DC 15 Heal check."
+page = 143
+
+[[feats]]
+id = "Brilliant Leadership"
+name = "Brilliant Leadership"
+feat_types = ["Metamagic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Leadership" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Leadership, able to cast 3rd-level spells. Each day, every spellcasting follower you lead gains 1 bonus spell slot of up to (your highest castable spell level - 2)."
+page = 143
+
+[[feats]]
+id = "Careful Strike"
+name = "Careful Strike"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+]
+summary = "Req: Spt (Wis) 13. Spend a move action studying one target within 30 ft. to gain a +4 bonus on attack and damage rolls against that foe until the start of your next turn."
+page = 144
+
+[[feats]]
+id = "Challenging Shout"
+name = "Challenging Shout"
+feat_types = ["Shout", "Fighter"]
+summary = "Shout feat: Adjacent foes must pass Will DC (10 + 1/2 character level + Cha mod) or be unable to make melee attacks against your allies (may only melee attack you)."
+page = 144
+
+[[feats]]
+id = "Close Shot"
+name = "Close Shot"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { total_bab = { min = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }, { kind = "name", value = "Point Blank Shot" }, { kind = "name", value = "Precise Shot" }], excluded = [], min_count = 3 } },
+]
+summary = "Req: Agy (Dex) 13, Dodge, Point Blank Shot, Precise Shot, BAB +4. Fire a ranged weapon while threatened in melee without provoking attacks of opportunity."
+page = 144
+
+[[feats]]
+id = "Collective Fury"
+name = "Collective Fury"
+feat_types = ["Shout"]
+requirements = [
+  { stat = { stat = "CHA", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Intimidating Shout" }, { kind = "name", value = "Leadership" }], excluded = [], min_count = 2 } },
+]
+summary = "Req: Cha 13, ability to rage, Intimidating Shout, Leadership. While you rage, raging allies within 30 ft. gain the Intimidating Shout feat."
+page = 144
+
+[[feats]]
+id = "Counterattack"
+name = "Counterattack"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Agy (Dex) 13, Dodge. 1/round when your designated Dodge target misses you with a melee or melee touch attack, make an immediate attack of opportunity against them at -4."
+page = 144
+
+[[feats]]
+id = "Crafty Leader"
+name = "Crafty Leader"
+feat_types = ["Technology"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Craft", is_type = true, min_ranks = 6 }], min_count = 1 } },
+]
+summary = "Req: Craft (any) 6 ranks. When assisted on a Craft check by 3+ helpers with 1+ rank in that Craft skill, each successful helper grants +4 instead of +2."
+page = 146
+
+[[feats]]
+id = "Deflect Spell"
+name = "Deflect Spell"
+feat_types = ["Metamagic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Block Spell" }, { kind = "name", value = "Iron Will" }, { kind = "name", value = "Magic Energy Control" }, { kind = "name", value = "Mirror Spell" }, { kind = "name", value = "Reflect Spell" }], excluded = [], min_count = 5 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 9 } }], min_count = 1 } },
+]
+summary = "Req: Block Spell, Iron Will, Magic Energy Control, Mirror Spell, Reflect Spell, CL 9th. When you counter a spell, expend an additional spell slot of >= countered spell level to redirect the spell onto any legal new target(s) within range."
+page = 146
+
+[[feats]]
+id = "Defend"
+name = "Defend"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Shield Proficiency" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Shield Proficiency, BAB +2. While wielding a shield larger than a buckler, adjacent allies gain +1 shield bonus to AC (or +1 circumstance AC if already using a shield) while you keep your shield bonus."
+page = 146
+
+[[feats]]
+id = "Delay Malfunction"
+name = "Delay Malfunction"
+feat_types = ["Technology"]
+summary = "Technology feat: When a device malfunctions, pass a Craft (Technological Device) check (DC 15 + device MR) to keep it operating normally for 1d3 rounds (natural 20 averts the malfunction completely)."
+page = 146
+
+[[feats]]
+id = "Demoralizing Shout"
+name = "Demoralizing Shout"
+feat_types = ["Shout", "Fighter"]
+summary = "Shout feat (Fear): Foes within 30 ft. suffer a -2 morale penalty on weapon damage rolls."
+page = 147
+
+[[feats]]
+id = "Devoted Leadership"
+name = "Devoted Leadership"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { stat = { stat = "CHA", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Leadership" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Cha 13, Spt (Wis) 13, Leadership. Followers within 30 ft. of you gain a +1 morale bonus on all saving throws."
+page = 147
+
+[[feats]]
+id = "Drums of Courage"
+name = "Drums of Courage"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Perform (Percussion Instruments)", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+summary = "Req: Perform (Percussion Instruments) 5 ranks. Standard-action concentration with war drums (DC 20 Perform check) grants allies within 30 ft. +2 morale on attack rolls, weapon damage rolls, and saves vs. charm and fear while playing + 5 rounds."
+page = 147
+
+[[feats]]
+id = "Emergency Repair"
+name = "Emergency Repair"
+feat_types = ["Technology"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Delay Malfunction" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Spt (Wis) 13, Delay Malfunction. Full-round Craft (Technological Device) check (DC 20 + 2 x MR) restores a malfunctioning/broken device to safe operation for 1 hour before shutting down (natural 20 permanently repairs it)."
+page = 147
+
+[[feats]]
+id = "Enduring Leadership"
+name = "Enduring Leadership"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }, { kind = "name", value = "Leadership" }], excluded = [], min_count = 2 } },
+]
+summary = "Req: Endurance, Leadership. Free action 1/day for 1 + Cha mod rounds (min 1): followers gain +4 morale on initiative, +10 ft. enhancement to fastest speed, and suffer no post-rage fatigue."
+page = 147
+
+[[feats]]
+id = "Exotic Weapon Proficiency (Thorium Weapons)"
+name = "Exotic Weapon Proficiency (Thorium Weapons)"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 15 } },
+  { total_bab = { min = 1 } },
+]
+summary = "Req: Str 15, Simple Weapon Proficiency, BAB +1. Wield heavy thorium versions of proficient weapons without -4 penalty and add +0.5x Strength bonus on melee damage rolls (1.5x Str one-handed, 2x Str two-handed)."
+page = 148
+
+[[feats]]
+id = "Expert Rider"
+name = "Expert Rider"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { skill_ranks = { specs = [{ name = "Ride", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Ride", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "WoW p.148", reason = "Expert Rider" } } }, source = { source = "WoW p.148", reason = "Expert Rider" } },
+]
+summary = "Req: Agy (Dex) 13, Ride 4 ranks. Gain +2 on Ride checks and take 10 on Ride checks for mounted combat maneuvers even when threatened or distracted."
+page = 148
+
+[[feats]]
+id = "Firearm Knack"
+name = "Firearm Knack"
+feat_types = ["Technology"]
+summary = "Technology feat: +2 on Craft (Technological Device) checks to build firearms, +2 Technological Limit for firearms, and +1 competence on attack rolls with firearms you built."
+page = 148
+
+[[feats]]
+id = "Follower of the Totem"
+name = "Follower of the Totem"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+]
+summary = "Req: Spt (Wis) 13, Orc or Tauren or character level 8+. Free action 1/day gain a +2 sacred bonus to any one ability score for 1d6 + Spt mod rounds."
+page = 148
+
+[[feats]]
+id = "Furious Charge (Warcraft)"
+name = "Furious Charge (Warcraft)"
+feat_types = ["General", "Fighter"]
+summary = "Gain +2 damage on a charge and trigger one known Shout feat at the end of the charge without expending daily shouts (1-round duration; spending a hero point grants +4 attack/damage, negates AC penalty, and restores full Shout duration)."
+page = 149
+
+[[feats]]
+id = "Inner Rage"
+name = "Inner Rage"
+feat_types = ["Shout"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Shout" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Ability to rage, 1 Shout feat. Whenever you enter a rage, trigger a Shout feat without expending daily shouts (at half normal duration)."
+page = 152
+
+[[feats]]
+id = "Intimidating Shout"
+name = "Intimidating Shout"
+feat_types = ["Shout", "Fighter"]
+summary = "Shout feat (Fear): Foes within 30 ft. must pass Will DC (10 + 1/2 character level + Cha mod; +2 DC with 5+ Intimidate ranks) or become shaken (panicked 1d6 rounds if you spend a hero point)."
+page = 152
+
+[[feats]]
+id = "Lightning Reload"
+name = "Lightning Reload"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Exotic Weapon Proficiency (Firearms)" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Agy (Dex) 13, Exotic Weapon Proficiency (Firearms). Reduce firearm reload times: move -> free action, standard -> move action, >1 round -> half normal time."
+page = 152
+
+[[feats]]
+id = "Magic Energy Control"
+name = "Magic Energy Control"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Untyped", source = { source = "WoW p.152", reason = "Magic Energy Control" } } }, source = { source = "WoW p.152", reason = "Magic Energy Control" } },
+]
+summary = "Prepare spells in half the normal time, gain +1 on Will saves, and High Elves no longer suffer Magic Addiction penalties."
+page = 152
+
+[[feats]]
+id = "Mighty Lungs"
+name = "Mighty Lungs"
+feat_types = ["General", "Fighter"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Shout" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: 1 Shout feat. Gain +2 daily uses of Shout feats (repeatable; stacks)."
+page = 153
+
+[[feats]]
+id = "Mirror Spell"
+name = "Mirror Spell"
+feat_types = ["Metamagic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }, { kind = "name", value = "Magic Energy Control" }], excluded = [], min_count = 2 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 3 } }], min_count = 1 } },
+]
+summary = "Req: Iron Will, Magic Energy Control, CL 3rd. Cast two simultaneous copies of the same spell (same or different targets); uses a spell slot equal to (2 x original spell level + 1)."
+page = 153
+
+[[feats]]
+id = "Mounted Sharpshooter"
+name = "Mounted Sharpshooter"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Ride", is_type = false, min_ranks = 1 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Archery" }, { kind = "name", value = "Mounted Combat" }], excluded = [], min_count = 2 } },
+]
+summary = "Req: Ride 1 rank, Mounted Archery, Mounted Combat. Take no penalty on ranged attacks when your mount takes a double move, and only a -2 penalty when your mount runs."
+page = 153
+
+[[feats]]
+id = "Pistol Whip"
+name = "Pistol Whip"
+feat_types = ["General", "Fighter"]
+summary = "Strike proficiently in melee with any firearm without damaging the firearm (Medium damage: light 1d4, one-handed 1d6, two-handed 1d8 bludgeoning)."
+page = 154
+
+[[feats]]
+id = "Precision Leadership"
+name = "Precision Leadership"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Leadership" }, { kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 2 } },
+]
+summary = "Req: Leadership, Point Blank Shot. Followers firing simultaneously at the same target each gain +1 damage per other volleying follower, and identical-weapon volley hits sum their damage before applying DR."
+page = 154
+
+[[feats]]
+id = "Pulverize"
+name = "Pulverize"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 15 } },
+  { stat = { stat = "WIS", min = 13 } },
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Follower of the Totem" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Str 15, Spt (Wis) 13, proficiency with tauren totem, Follower of the Totem, BAB +6. Critical hits with a tauren totem unleash a shockwave dealing 1d6 + 1/2 Str bonus bludgeoning damage to all creatures adjacent to the target."
+page = 154
+
+[[feats]]
+id = "Punishing Blow"
+name = "Punishing Blow"
+feat_types = ["General", "Fighter"]
+repeatable = true
+requirements = [
+  { total_bab = { min = 4 } },
+]
+summary = "Req: Weapon proficiency, BAB +4. Deal +1d6 precision damage (stacks with Backstab) with one chosen melee weapon whenever the target is flanked or denied Agility to AC."
+page = 154
+
+[[feats]]
+id = "Reckless Attack"
+name = "Reckless Attack"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+]
+summary = "Req: Str 13. Before attacking, take up to -BAB penalty to AC until next turn to add +1 melee damage per point (+2 per point with two-handed weapons; no bonus with light weapons other than unarmed/natural)."
+page = 156
+
+[[feats]]
+id = "Reflect Spell"
+name = "Reflect Spell"
+feat_types = ["Metamagic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Block Spell" }, { kind = "name", value = "Iron Will" }, { kind = "name", value = "Magic Energy Control" }, { kind = "name", value = "Mirror Spell" }], excluded = [], min_count = 4 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 7 } }], min_count = 1 } },
+]
+summary = "Req: Block Spell, Iron Will, Magic Energy Control, Mirror Spell, CL 7th. When you counter a spell, expend an additional spell slot of >= countered spell level to reflect the spell back onto its original caster."
+page = 156
+
+[[feats]]
+id = "Ride Bareback"
+name = "Ride Bareback"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Ride", is_type = false, min_ranks = 1 }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Ride", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Untyped", source = { source = "WoW p.156", reason = "Ride Bareback" } } }, source = { source = "WoW p.156", reason = "Ride Bareback" } },
+]
+summary = "Req: Ride 1 rank. Suffer no -5 penalty when riding without saddle or bridle, and gain +1 on all Ride checks."
+page = 156
+
+[[feats]]
+id = "Scavenge Materials"
+name = "Scavenge Materials"
+feat_types = ["Technology"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Craft", is_type = true, min_ranks = 8 }], min_count = 1 } },
+]
+summary = "Req: Craft 8 ranks. Craft items using raw materials worth only 1/10 market value by increasing the Craft DC by +10."
+page = 156
+
+[[feats]]
+id = "Siege Weapon Knack"
+name = "Siege Weapon Knack"
+feat_types = ["Technology"]
+summary = "Technology feat: +2 Craft (Technological Device) to build catapults, cannons, mortars, and siege engines, +2 Disable Device to sabotage them, and +2 Technological Limit for siege weapons."
+page = 157
+
+[[feats]]
+id = "Skilled"
+name = "Skilled"
+feat_types = ["General"]
+repeatable = true
+summary = "Choose two skills in which you have at least 1 rank; gain a +2 untyped bonus on checks with both skills (repeatable for new skill pairs)."
+page = 157
+
+[[feats]]
+id = "Small Device Knack"
+name = "Small Device Knack"
+feat_types = ["Technology"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+]
+summary = "Req: Agy (Dex) 13. +2 Craft (Technological Device) and +2 Technological Limit on Tiny/Diminutive/Fine devices, and disguise miniature devices as mundane objects (Spot / Use Technological Device DC 10 + Craft [Technological Device] ranks)."
+page = 157
+
+[[feats]]
+id = "Sniper Shot"
+name = "Sniper Shot"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Point Blank Shot, BAB +4. Full-round single ranged shot increases range increment by +50% and deals +1d6 bonus damage."
+page = 158
+
+[[feats]]
+id = "Storm Bolt (Warcraft)"
+name = "Storm Bolt (Warcraft)"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { total_bab = { min = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Bash" }, { kind = "name", value = "Power Attack" }], excluded = [], min_count = 2 } },
+]
+summary = "Req: Str 13, Bash, Power Attack, BAB +4. Use Bash with a ranged bludgeoning weapon and gain +1 additional Bash use per day."
+page = 158
+
+[[feats]]
+id = "Thunderous Blow"
+name = "Thunderous Blow"
+feat_types = ["General", "Fighter"]
+repeatable = true
+requirements = [
+  { stat = { stat = "STR", min = 15 } },
+  { total_bab = { min = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Bash" }, { kind = "name", value = "Power Attack" }], excluded = [], min_count = 2 } },
+]
+summary = "Req: Str 15, Bash, Power Attack, BAB +4. 1/day (+1/day per repeat) declare a melee strike that triggers a thunderclap spell centered on a hit target (CL = character level, Fort DC 10 + 1/2 level + Cha mod)."
+page = 158
+
+[[feats]]
+id = "Trick Shot"
+name = "Trick Shot"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }, { kind = "name", value = "Precise Shot" }], excluded = [], min_count = 2 } },
+]
+summary = "Req: Point Blank Shot, Precise Shot. Ricochet a ranged attack off a solid surface within 10 ft. of the target to ignore cover at -2 attack and -2 damage (no penalty when proficiently throwing a moonglaive)."
+page = 160
+
+[[feats]]
+id = "Triumphant Yell"
+name = "Triumphant Yell"
+feat_types = ["Shout"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Shout" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: 1 Shout feat, character level 6th. Dropping a foe in melee lets you immediately trigger a Shout feat at half duration without expending a daily shout."
+page = 160
+
+[[feats]]
+id = "Vehicle Knack"
+name = "Vehicle Knack"
+feat_types = ["Technology"]
+summary = "Technology feat: +2 Craft (Technological Device) and +2 Use Technological Device when building or operating vehicles, plus +2 Technological Limit for vehicles."
+page = 161
+
+[[feats]]
+id = "Vehicle Proficiency"
+name = "Vehicle Proficiency"
+feat_types = ["Technology"]
+repeatable = true
+summary = "Technology feat: Operate one chosen vehicle category (land, water, or air) via Use Technological Device without the -4 nonproficiency penalty."
+page = 161
+
+[[feats]]
+id = "Wand Specialization"
+name = "Wand Specialization"
+feat_types = ["General"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 1 } }], min_count = 1 } },
+]
+summary = "Req: Caster level 1st. Damage-dealing spells cast from wands deal +1 point of damage per damage die."
+page = 161
+
+[[feats]]
+id = "War Stomp"
+name = "War Stomp"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "STR", min = 19 } },
+]
+summary = "Req: Str 19, Tauren or Large+ size. Standard action ground slam forces smaller creatures (or non-tauren Medium or smaller creatures, for Tauren) within 10 ft. to pass Balance DC (10 + Str mod) or fall prone."
+page = 161

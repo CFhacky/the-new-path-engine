@@ -200,13 +200,14 @@ class KernelSummonsRoster(unittest.TestCase):
                 self.assertEqual(list(final["summons"]), ["Zed", "Abe"])
         self.assertGreater(hob_first, 0)
 
-    def test_the_first_summoning_rule_in_sheet_order(self):
+    def test_the_summoning_rule_that_fired_is_recorded(self):
         for seed in range(4):
             with self.subTest(seed=seed):
                 final, events = self.parity(summoner(seed, gap=5, rats=1, second_rule=True),
                                             casting(SUMMON, 1), limit=24)
-                # roster.Turn.summon records the sheet's first summoning rule.
-                self.assertEqual(final["summons"]["Rat1"]["rule"], SECOND)
+                # roster.Turn.summon records the rule that fired, not the
+                # sheet's first summoning rule.
+                self.assertEqual(final["summons"]["Rat1"]["rule"], SUMMON)
 
     def test_summoning_order_refusals_are_named(self):
         state = summoner(0, rats=1, second_rule=True)
@@ -227,12 +228,13 @@ class KernelSummonsRoster(unittest.TestCase):
                 reply = json.loads(proc.stdout.readline())
                 with self.subTest(order=order):
                     self.assertEqual(reply.get("unsupported"), why)
-            # Without the sheet order, two summoning rules are refused by name.
+            # Without the sheet order, the rule that fired still names the
+            # record: two summoning rules are no longer ambiguous.
             line = json.dumps(dict(version=1, scope=scope, turn=dict(
                 state=copy.deepcopy(state), plan={"main": SUMMON}, checkpoints=False)))
             print(line, file=proc.stdin, flush=True)
             reply = json.loads(proc.stdout.readline())
-            self.assertEqual(reply.get("unsupported"), "summoning rules without their sheet order")
+            self.assertNotIn("unsupported", reply)
 
     def test_a_summon_nested_below_the_rule_is_refused_by_name(self):
         # roster.Turn.summon looks for the summoning rule among the rules'

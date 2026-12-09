@@ -1,0 +1,539 @@
+format = "gladius.module"
+
+# Spell Compendium Cleric Domains (pp. 271–284)
+# 67 Standard Domains (Balance .. Wrath) + 8 Planar Domains (Abyss .. Mechanus)
+
+# ============================================================================
+# Standard Domains (67, pp. 271–282)
+# ============================================================================
+
+[[domains]]
+id = "Balance"
+name = "Balance"
+granted_power = "Once per day, as a free action, you may add your Wisdom modifier to your Armor Class. This supernatural bonus lasts for 1 round per cleric level."
+spells = { "1" = "Make Whole", "2" = "Calm Emotions", "3" = "Clarity of Mind", "4" = "Dismissal", "5" = "Sanctuary (Mass)", "6" = "Banishment", "7" = "Word of Balance", "8" = "Protection from Spells", "9" = "Weighed in the Balance" }
+page = 271
+
+[[domains]]
+id = "Cavern"
+name = "Cavern"
+granted_power = "You gain the dwarf ability of stonecunning (+2 bonus on Search checks to notice unusual stonework; automatic check within 10 feet), or a +4 bonus if you already possess stonecunning."
+spells = { "1" = "Detect Secret Doors", "2" = "Darkness", "3" = "Meld into Stone", "4" = "Leomund's Secure Shelter", "5" = "Passwall", "6" = "Find the Path", "7" = "Maw of Stone", "8" = "Earthquake", "9" = "Imprisonment" }
+page = 271
+
+[[domains]]
+id = "Celerity"
+name = "Celerity"
+granted_power = "Your land speed is faster than the normal for your race by +10 feet. This benefit is lost if you are wearing medium or heavy armor or carrying a medium or heavy load. This granted power is a supernatural ability."
+spells = { "1" = "Expeditious Retreat", "2" = "Cat's Grace", "3" = "Blur", "4" = "Haste", "5" = "Tree Stride", "6" = "Wind Walk", "7" = "Mass Cat's Grace", "8" = "Blink (Greater)", "9" = "Time Stop" }
+page = 271
+
+[[domains]]
+id = "Charm"
+name = "Charm"
+granted_power = "You can boost your Charisma by 4 points once per day. Activating this power is a free action, and the Charisma increase lasts for 1 minute."
+spells = { "1" = "Charm Person", "2" = "Calm Emotions", "3" = "Suggestion", "4" = "Good Hope", "5" = "Charm Monster", "6" = "Geas/Quest", "7" = "Insanity", "8" = "Demand", "9" = "Dominate Monster" }
+page = 271
+
+[[domains]]
+id = "Cold"
+name = "Cold"
+granted_power = "Turn or destroy fire creatures as a good cleric turns undead. Rebuke, command, or bolster cold creatures as an evil cleric rebukes undead. Use these abilities a total number of times per day equal to 3 + your Charisma modifier. This granted power is a supernatural ability."
+spells = { "1" = "Chill Touch", "2" = "Chill Metal", "3" = "Sleet Storm", "4" = "Ice Storm", "5" = "Wall of Ice", "6" = "Cone of Cold", "7" = "Control Weather", "8" = "Polar Ray", "9" = "Obedient Avalanche" }
+page = 271
+
+[[domains]]
+id = "Community"
+name = "Community"
+granted_power = "You can use calm emotions as a spell-like ability once per day, and you gain a +2 bonus on Diplomacy checks."
+spells = { "1" = "Bless", "2" = "Status", "3" = "Prayer", "4" = "Tongues", "5" = "Rary's Telepathic Bond", "6" = "Heroes' Feast", "7" = "Refuge", "8" = "Mordenkainen's Magnificent Mansion", "9" = "Mass Heal" }
+page = 271
+
+[[domains]]
+id = "Competition"
+name = "Competition"
+granted_power = "You relish the chance to prove yourself against your foes. As an extraordinary ability, you gain a +1 bonus on all opposed checks you make."
+spells = { "1" = "Remove Fear", "2" = "Zeal", "3" = "Prayer", "4" = "Divine Power", "5" = "Righteous Might", "6" = "Zealot Pact", "7" = "Regenerate", "8" = "Moment of Prescience", "9" = "Visage of the Deity (Greater)" }
+page = 272
+
+[[domains]]
+id = "Courage"
+name = "Courage"
+granted_power = "You radiate an aura of courage that grants all allies within 10 feet (including yourself) a +4 morale bonus on saving throws against fear effects. This ability only functions while you are conscious."
+spells = { "1" = "Remove Fear", "2" = "Aid", "3" = "Cloak of Bravery", "4" = "Heroism", "5" = "Valiant Fury", "6" = "Heroes' Feast", "7" = "Greater Heroism", "8" = "Lion's Roar", "9" = "Cloak of Bravery (Greater)" }
+page = 272
+
+[[domains]]
+id = "Craft"
+name = "Craft"
+granted_power = "You cast conjuration (creation) spells at +1 caster level, and you gain Skill Focus (a +3 bonus) in the Craft skill of your choice as a bonus feat."
+spells = { "1" = "Animate Rope", "2" = "Wood Shape", "3" = "Stone Shape", "4" = "Minor Creation", "5" = "Wall of Stone", "6" = "Fantastic Machine", "7" = "Major Creation", "8" = "Forcecage", "9" = "Fantastic Machine (Greater)" }
+page = 272
+
+[[domains]]
+id = "Creation"
+name = "Creation"
+granted_power = "You cast conjuration (creation) spells at +1 caster level."
+spells = { "1" = "Create Water", "2" = "Minor Image", "3" = "Create Food and Water", "4" = "Minor Creation", "5" = "Major Creation", "6" = "Heroes' Feast", "7" = "Permanent Image", "8" = "True Creation", "9" = "Pavilion of Grandeur" }
+page = 272
+
+[[domains]]
+id = "Darkness"
+name = "Darkness"
+granted_power = "You gain Blind-Fight as a bonus feat."
+spells = { "1" = "Obscuring Mist", "2" = "Blindness/Deafness", "3" = "Blacklight", "4" = "Armor of Darkness", "5" = "Darkbolt", "6" = "Prying Eyes", "7" = "Nightmare", "8" = "Power Word Blind", "9" = "Power Word Kill" }
+page = 272
+
+[[domains]]
+id = "Deathbound"
+name = "Deathbound"
+granted_power = "Your limit for creating undead animated with spells increases to three times your caster level instead of the normal two times your caster level."
+spells = { "1" = "Chill of the Grave", "2" = "Blade of Pain and Fear", "3" = "Fangs of the Vampire King", "4" = "Wither Limb", "5" = "Revive Undead", "6" = "Awaken Undead", "7" = "Avasculate", "8" = "Avascular Mass", "9" = "Wail of the Banshee" }
+page = 272
+
+[[domains]]
+id = "Domination"
+name = "Domination"
+granted_power = "You gain Spell Focus (Enchantment) as a bonus feat."
+spells = { "1" = "Command", "2" = "Enthrall", "3" = "Suggestion", "4" = "Dominate Person", "5" = "Greater Command", "6" = "Geas/Quest", "7" = "Mass Suggestion", "8" = "True Domination", "9" = "Monstrous Thrall" }
+page = 273
+
+[[domains]]
+id = "Dragon"
+name = "Dragon"
+granted_power = "Add Bluff & Intimidate to your list of cleric class skills."
+spells = { "1" = "Magic Fang", "2" = "Resist Energy", "3" = "Greater Magic Fang", "4" = "Voice of the Dragon", "5" = "True Seeing", "6" = "Stoneskin", "7" = "Dragon Ally", "8" = "Mass Suggestion", "9" = "Dominate Monster" }
+page = 273
+
+[[domains]]
+id = "Dream"
+name = "Dream"
+granted_power = "Because you have long delved into dreams and nightmares, you are immune to fear effects."
+spells = { "1" = "Sleep", "2" = "Augury", "3" = "Deep Slumber", "4" = "Phantasmal Killer", "5" = "Nightmare", "6" = "Dreamsight", "7" = "Greater Scrying", "8" = "Power Word Stun", "9" = "Weird" }
+page = 273
+
+[[domains]]
+id = "Drow"
+name = "Drow"
+granted_power = "You gain Lightning Reflexes as a bonus feat."
+spells = { "1" = "Cloak of Dark Power", "2" = "Clairaudience/Clairvoyance", "3" = "Suggestion", "4" = "Discern Lies", "5" = "Spiderform", "6" = "Dispelling Screen (Greater)", "7" = "Word of Chaos", "8" = "Greater Planar Ally", "9" = "Gate" }
+page = 273
+
+[[domains]]
+id = "Dwarf"
+name = "Dwarf"
+granted_power = "You gain Great Fortitude as a bonus feat."
+spells = { "1" = "Magic Weapon", "2" = "Bear's Endurance", "3" = "Glyph of Warding", "4" = "Greater Magic Weapon", "5" = "Fabricate", "6" = "Stone Tell", "7" = "Dictum", "8" = "Protection from Spells", "9" = "Elemental Swarm" }
+page = 273
+
+[[domains]]
+id = "Elf"
+name = "Elf"
+granted_power = "You gain Point Blank Shot as a bonus feat."
+spells = { "1" = "True Strike", "2" = "Cat's Grace", "3" = "Snare", "4" = "Tree Stride", "5" = "Commune with Nature", "6" = "Find the Path", "7" = "Liveoak", "8" = "Sunburst", "9" = "Antipathy" }
+page = 273
+
+[[domains]]
+id = "Envy"
+name = "Envy"
+granted_power = "Add Bluff to your list of cleric class skills. You cast any spell that damages or drains ability scores or bestows negative levels at +1 caster level."
+spells = { "1" = "Disguise Self", "2" = "Ray of Enfeeblement", "3" = "Touch of Idiocy", "4" = "Vampiric Touch", "5" = "Crushing Despair", "6" = "Magic Jar", "7" = "Limited Wish", "8" = "Simulacrum", "9" = "Wish" }
+page = 273
+
+[[domains]]
+id = "Family"
+name = "Family"
+granted_power = "Once per day as a free action, you may protect a number of creatures equal to your Charisma modifier (minimum one creature) with a +4 dodge bonus to AC. This is a supernatural ability, and the effect lasts for 1 round per cleric level. An affected creature loses this protection if it moves more than 10 feet from you. You may also affect yourself with this ability."
+spells = { "1" = "Bless", "2" = "Shield Other", "3" = "Helping Hand", "4" = "Imbue with Spell Ability", "5" = "Rary's Telepathic Bond", "6" = "Heroes' Feast", "7" = "Refuge", "8" = "Protection from Spells", "9" = "Prismatic Sphere" }
+page = 274
+
+[[domains]]
+id = "Fate"
+name = "Fate"
+granted_power = "You gain the uncanny dodge ability. If you already have uncanny dodge from another class, you gain improved uncanny dodge instead. These abilities are identical to those described in the barbarian and rogue class descriptions in the Player's Handbook."
+spells = { "1" = "True Strike", "2" = "Augury", "3" = "Bestow Curse", "4" = "Status", "5" = "Mark of Justice", "6" = "Geas/Quest", "7" = "Vision", "8" = "Mind Blank", "9" = "Foresight" }
+page = 274
+
+[[domains]]
+id = "Force"
+name = "Force"
+granted_power = "Once per day, you can reroll any damage roll (for a weapon, a spell, or an ability). You must take the result of the reroll, even if it is worse than the original roll. This is a supernatural ability."
+spells = { "1" = "Mage Armor", "2" = "Magic Missile", "3" = "Blast of Force", "4" = "Otiluke's Resilient Sphere", "5" = "Wall of Force", "6" = "Repulsion", "7" = "Forcecage", "8" = "Otiluke's Telekinetic Sphere", "9" = "Bigby's Crushing Hand" }
+page = 274
+
+[[domains]]
+id = "Glory"
+name = "Glory"
+granted_power = "You turn undead with a +2 bonus on the turning check and +1d6 on the turning damage roll."
+spells = { "1" = "Disrupt Undead", "2" = "Bless Weapon", "3" = "Searing Light", "4" = "Holy Smite", "5" = "Holy Sword", "6" = "Bolt of Glory", "7" = "Sunbeam", "8" = "Crown of Glory", "9" = "Gate" }
+page = 274
+
+[[domains]]
+id = "Gluttony"
+name = "Gluttony"
+granted_power = "For a total time per day of 1 round per cleric level you possess, you can increase your size as if affected by an enlarge person spell. Activating or ending this power is a free action."
+spells = { "1" = "Goodberry", "2" = "Death Knell", "3" = "Create Food and Water", "4" = "Vampiric Touch", "5" = "Baleful Polymorph", "6" = "Heroes' Feast", "7" = "Stone to Flesh", "8" = "Bite of the King", "9" = "Trap the Soul" }
+page = 274
+
+[[domains]]
+id = "Gnome"
+name = "Gnome"
+granted_power = "You cast all illusion spells at +1 caster level."
+spells = { "1" = "Silent Image", "2" = "Gembomb", "3" = "Minor Image", "4" = "Minor Creation", "5" = "Hallucinatory Terrain", "6" = "Fantastic Machine", "7" = "Screen", "8" = "Otto's Irresistible Dance", "9" = "Summon Nature's Ally IX" }
+page = 275
+
+[[domains]]
+id = "Greed"
+name = "Greed"
+granted_power = "You gain a +2 competence bonus on Appraise, Open Lock, and Sleight of Hand checks."
+spells = { "1" = "Cheat", "2" = "Entice Gift", "3" = "Knock", "4" = "Fire Trap", "5" = "Fabricate", "6" = "Guards and Wards", "7" = "Teleport Object", "8" = "Phantasmal Thief", "9" = "Sympathy" }
+page = 275
+
+[[domains]]
+id = "Halfling"
+name = "Halfling"
+granted_power = "Once per day, you can add your Charisma modifier to your Climb, Jump, Move Silently, and Hide checks. Using this extraordinary ability is a free action, and the effect lasts for 10 minutes."
+spells = { "1" = "Magic Stone", "2" = "Cat's Grace", "3" = "Magic Vestment", "4" = "Freedom of Movement", "5" = "Mordenkainen's Faithful Hound", "6" = "Move Earth", "7" = "Shadow Walk", "8" = "Word of Recall", "9" = "Foresight" }
+page = 275
+
+[[domains]]
+id = "Hatred"
+name = "Hatred"
+granted_power = "Once per day as a free action, you can choose one opponent. Against that opponent, you gain a +2 profane bonus on attack rolls, saving throws, and Armor Class for 1 minute. This is a supernatural ability."
+spells = { "1" = "Doom", "2" = "Scare", "3" = "Bestow Curse", "4" = "Rage", "5" = "Righteous Might", "6" = "Forbiddance", "7" = "Blasphemy", "8" = "Antipathy", "9" = "Wail of the Banshee" }
+page = 275
+
+[[domains]]
+id = "Hunger"
+name = "Hunger"
+granted_power = "You gain a bite attack as a natural weapon with which you are proficient (1d4 damage if Small, 1d6 if Medium, 1d8 if Large); if you already have a natural bite attack, use whichever damage value is higher."
+spells = { "1" = "Ghoul Light", "2" = "Ghoul Glyph", "3" = "Ghoul Gesture", "4" = "Enervation", "5" = "Ghoul Gauntlet", "6" = "Eyes of the King", "7" = "Field of Ghouls", "8" = "Bite of the King", "9" = "Energy Drain" }
+page = 275
+
+[[domains]]
+id = "Illusion"
+name = "Illusion"
+granted_power = "You cast illusion spells at +1 caster level."
+spells = { "1" = "Silent Image", "2" = "Minor Image", "3" = "Displacement", "4" = "Phantasmal Killer", "5" = "Persistent Image", "6" = "Mislead", "7" = "Project Image", "8" = "Screen", "9" = "Weird" }
+page = 275
+
+[[domains]]
+id = "Inquisition"
+name = "Inquisition"
+granted_power = "You gain a +4 bonus on all dispel checks."
+spells = { "1" = "Detect Chaos", "2" = "Zone of Truth", "3" = "Detect Thoughts", "4" = "Discern Lies", "5" = "True Seeing", "6" = "Geas/Quest", "7" = "Dictum", "8" = "Shield of Law", "9" = "Imprisonment" }
+page = 275
+
+[[domains]]
+id = "Liberation"
+name = "Liberation"
+granted_power = "If you are affected by a charm, compulsion, or fear effect and fail your saving throw, you can attempt it again 1 round later at the same DC. You get only this one extra chance to succeed on your saving throw. This granted power is a supernatural ability."
+spells = { "1" = "Omen of Peril", "2" = "Undetectable Alignment", "3" = "Rage", "4" = "Freedom of Movement", "5" = "Break Enchantment", "6" = "Greater Dispel Magic", "7" = "Refuge", "8" = "Mind Blank", "9" = "Unbinding" }
+page = 276
+
+[[domains]]
+id = "Lust"
+name = "Lust"
+granted_power = "Once per day as a free action, you gain an enhancement bonus to Charisma equal to your cleric level. This supernatural ability lasts for 1 round."
+spells = { "1" = "Charm Person", "2" = "Invisibility", "3" = "Clairaudience/Clairvoyance", "4" = "Lesser Planar Ally", "5" = "Scrying", "6" = "Symbol of Persuasion", "7" = "Refuge", "8" = "Sympathy", "9" = "Trap the Soul" }
+page = 276
+
+[[domains]]
+id = "Madness"
+name = "Madness"
+granted_power = "Your insanity gives you insight. You subtract 1 from all Wisdom-based skill checks and all Will saves. However, once per day, you can see and act with the clarity of true madness, adding one-half your cleric level to a single Wisdom-based skill check or Will save (chosen before the check or save is rolled)."
+spells = { "1" = "Lesser Confusion", "2" = "Touch of Madness", "3" = "Rage", "4" = "Confusion", "5" = "Bolts of Bedevilment", "6" = "Phantasmal Killer", "7" = "Insanity", "8" = "Maddening Scream", "9" = "Weird" }
+page = 276
+
+[[domains]]
+id = "Mentalism"
+name = "Mentalism"
+granted_power = "Once per day as a standard action, you can touch a creature to grant it a resistance bonus on its next Will saving throw equal to your cleric level + 2. The effect lasts for 1 hour."
+spells = { "1" = "Lesser Confusion", "2" = "Detect Thoughts", "3" = "Clairaudience/Clairvoyance", "4" = "Modify Memory", "5" = "Mind Fog", "6" = "Rary's Telepathic Bond", "7" = "Antipathy", "8" = "Mind Blank", "9" = "Astral Projection" }
+page = 276
+
+[[domains]]
+id = "Metal"
+name = "Metal"
+granted_power = "You gain Martial Weapon Proficiency or Exotic Weapon Proficiency (as appropriate) and Weapon Focus with your choice of hammer (light hammer, warhammer, etc.) as bonus feats. You need not meet the prerequisites for these feats."
+spells = { "1" = "Magic Weapon", "2" = "Heat Metal", "3" = "Keen Edge", "4" = "Rusting Grasp", "5" = "Wall of Iron", "6" = "Blade Barrier", "7" = "Transmute Metal to Wood", "8" = "Iron Body", "9" = "Repel Metal or Stone" }
+page = 276
+
+[[domains]]
+id = "Mind"
+name = "Mind"
+granted_power = "You gain a +2 bonus on Bluff, Diplomacy, and Sense Motive checks."
+spells = { "1" = "Comprehend Languages", "2" = "Detect Thoughts", "3" = "Telepathic Bond (Lesser)", "4" = "Discern Lies", "5" = "Rary's Telepathic Bond", "6" = "Probe Thoughts", "7" = "Brain Spider", "8" = "Mind Blank", "9" = "Weird" }
+page = 276
+
+[[domains]]
+id = "Moon"
+name = "Moon"
+granted_power = "You can turn or destroy lycanthropes as a good cleric turns or destroys undead. This supernatural ability is usable a number of times per day equal to 3 + your Charisma modifier."
+spells = { "1" = "Faerie Fire", "2" = "Moonbeam", "3" = "Moon Blade", "4" = "Fear", "5" = "Moon Path", "6" = "Permanent Image", "7" = "Insanity", "8" = "Animal Shapes", "9" = "Moonfire" }
+page = 277
+
+[[domains]]
+id = "Mysticism"
+name = "Mysticism"
+granted_power = "Once per day as a free action, you may channel your deity's power to grant yourself a luck bonus on saving throws equal to your Charisma modifier (minimum +1) for 1 round per cleric level. This is a supernatural ability. (Alignment choice: good clerics gain Holy Word at 7th level and Holy Aura at 8th level; evil clerics gain Blasphemy at 7th level and Unholy Aura at 8th level; neutral clerics choose one option upon taking the domain.)"
+spells = { "1" = "Divine Favor", "2" = "Spiritual Weapon", "3" = "Visage of the Deity (Lesser)", "4" = "Weapon of the Deity", "5" = "Righteous Might", "6" = "Visage of the Deity", "7" = "Blasphemy, Holy Word", "8" = "Holy Aura, Unholy Aura", "9" = "Visage of the Deity (Greater)" }
+page = 277
+
+[[domains]]
+id = "Nobility"
+name = "Nobility"
+granted_power = "Once per day as a standard action, you have the spell-like ability to inspire allies who can hear you speak for 1 round, granting them a +2 morale bonus on saving throws, attack rolls, ability checks, skill checks, and weapon damage rolls for a number of rounds equal to your Charisma bonus."
+spells = { "1" = "Divine Favor", "2" = "Enthrall", "3" = "Magic Vestment", "4" = "Discern Lies", "5" = "Greater Command", "6" = "Geas/Quest", "7" = "Repulsion", "8" = "Demand", "9" = "Storm of Vengeance" }
+page = 277
+
+[[domains]]
+id = "Ocean"
+name = "Ocean"
+granted_power = "You have the supernatural ability to breathe water as if under the effect of a water breathing spell for up to 1 minute per cleric level per day, used as needed."
+spells = { "1" = "Endure Elements", "2" = "Sound Burst", "3" = "Water Breathing", "4" = "Freedom of Movement", "5" = "Wall of Ice", "6" = "Otiluke's Freezing Sphere", "7" = "Waterspout", "8" = "Maelstrom", "9" = "Elemental Swarm" }
+page = 277
+
+[[domains]]
+id = "Oracle"
+name = "Oracle"
+granted_power = "You cast divination spells at +2 caster level."
+spells = { "1" = "Identify", "2" = "Augury", "3" = "Divination", "4" = "Scrying", "5" = "Commune", "6" = "Legend Lore", "7" = "Greater Scrying", "8" = "Discern Location", "9" = "Foresight" }
+page = 277
+
+[[domains]]
+id = "Orc"
+name = "Orc"
+granted_power = "Once per day, you gain the supernatural smite power to make a single melee attack with a bonus on the damage roll equal to your cleric level (if you hit). If you use this ability against a dwarf or an elf, you also gain a +4 bonus on the attack roll. You must declare the smite before making the attack."
+spells = { "1" = "Cause Fear", "2" = "Produce Flame", "3" = "Prayer", "4" = "Divine Power", "5" = "Prying Eyes", "6" = "Eyebite", "7" = "Blasphemy", "8" = "Cloak of Chaos", "9" = "Power Word Kill" }
+page = 278
+
+[[domains]]
+id = "Pact"
+name = "Pact"
+granted_power = "Add Appraise, Intimidate, and Sense Motive to your list of cleric class skills."
+spells = { "1" = "Command", "2" = "Shield Other", "3" = "Speak with Dead", "4" = "Divination", "5" = "Stalwart Pact", "6" = "Zealot Pact", "7" = "Renewal Pact", "8" = "Death Pact", "9" = "Gate" }
+page = 278
+
+[[domains]]
+id = "Pestilence"
+name = "Pestilence"
+granted_power = "You are immune to the effects of all diseases, though you can still carry infectious diseases."
+spells = { "1" = "Doom", "2" = "Summon Swarm", "3" = "Contagion", "4" = "Poison", "5" = "Plague of Rats", "6" = "Curse of Lycanthropy", "7" = "Scourge", "8" = "Create Greater Undead", "9" = "Otyugh Swarm" }
+page = 278
+
+[[domains]]
+id = "Planning"
+name = "Planning"
+granted_power = "You gain Extend Spell as a bonus feat."
+spells = { "1" = "Deathwatch", "2" = "Augury", "3" = "Clairaudience/Clairvoyance", "4" = "Status", "5" = "Detect Scrying", "6" = "Heroes' Feast", "7" = "Greater Scrying", "8" = "Discern Location", "9" = "Time Stop" }
+page = 278
+
+[[domains]]
+id = "Portal"
+name = "Portal"
+granted_power = "You can detect an active or inactive portal as if it were a normal secret door (requiring a Search check with a DC of 20)."
+spells = { "1" = "Summon Monster I", "2" = "Analyze Portal", "3" = "Dimensional Anchor", "4" = "Dimension Door", "5" = "Teleport", "6" = "Banishment", "7" = "Etherealness", "8" = "Maze", "9" = "Gate" }
+page = 278
+
+[[domains]]
+id = "Pride"
+name = "Pride"
+granted_power = "Whenever you roll a natural 1 on a saving throw, you can reroll the saving throw once. You must take the result of the reroll, even if it is another natural 1."
+spells = { "1" = "Hypnotism", "2" = "Eagle's Splendor", "3" = "Heroism", "4" = "Divine Power", "5" = "Mass Reduce Person", "6" = "Forbiddance", "7" = "Greater Heroism", "8" = "Greater Spell Immunity", "9" = "Mass Charm Monster" }
+page = 278
+
+[[domains]]
+id = "Purification"
+name = "Purification"
+granted_power = "You cast abjuration spells at +1 caster level."
+spells = { "1" = "Nimbus of Light", "2" = "Deific Vengeance", "3" = "Recitation", "4" = "Castigate", "5" = "Dance of the Unicorn", "6" = "Fires of Purity", "7" = "Righteous Wrath of the Faithful", "8" = "Sunburst", "9" = "Visage of the Deity (Greater)" }
+page = 279
+
+[[domains]]
+id = "Renewal"
+name = "Renewal"
+granted_power = "Once per day, if you fall below 0 hit points, you regain a number of hit points equal to 1d8 + your Charisma modifier. If an attack brings you to -10 or fewer hit points, you die before this supernatural ability takes effect."
+spells = { "1" = "Charm Person", "2" = "Lesser Restoration", "3" = "Remove Disease", "4" = "Reincarnate", "5" = "Atonement", "6" = "Heroes' Feast", "7" = "Greater Restoration", "8" = "Polymorph Any Object", "9" = "Freedom" }
+page = 279
+
+[[domains]]
+id = "Retribution"
+name = "Retribution"
+granted_power = "Once per day, if you have been harmed by someone in combat, you may make a strike of vengeance with a melee or ranged weapon against that individual on your next action. If the attack hits, you deal maximum damage."
+spells = { "1" = "Shield of Faith", "2" = "Bear's Endurance", "3" = "Speak with Dead", "4" = "Fire Shield", "5" = "Mark of Justice", "6" = "Banishment", "7" = "Spell Turning", "8" = "Discern Location", "9" = "Storm of Vengeance" }
+page = 279
+
+[[domains]]
+id = "Rune"
+name = "Rune"
+granted_power = "You gain Scribe Scroll as a bonus feat."
+spells = { "1" = "Erase", "2" = "Secret Page", "3" = "Glyph of Warding", "4" = "Explosive Runes", "5" = "Lesser Planar Binding", "6" = "Greater Glyph of Warding", "7" = "Drawmij's Instant Summons", "8" = "Symbol of Death", "9" = "Teleportation Circle" }
+page = 279
+
+[[domains]]
+id = "Scalykind"
+name = "Scalykind"
+granted_power = "You can rebuke or command animals (reptilian creatures and snakes only) as an evil cleric rebukes or commands undead. This supernatural ability is usable a number of times per day equal to 3 + your Charisma modifier."
+spells = { "1" = "Magic Fang", "2" = "Animal Trance", "3" = "Greater Magic Fang", "4" = "Poison", "5" = "Animal Growth", "6" = "Eyebite", "7" = "Creeping Doom", "8" = "Animal Shapes", "9" = "Shapechange" }
+page = 279
+
+[[domains]]
+id = "Slime"
+name = "Slime"
+granted_power = "You can rebuke or command oozes as an evil cleric rebukes or commands undead. This supernatural ability is usable a number of times per day equal to 3 + your Charisma modifier."
+spells = { "1" = "Grease", "2" = "Melf's Acid Arrow", "3" = "Poison", "4" = "Rusting Grasp", "5" = "Evard's Black Tentacles", "6" = "Transmute Rock to Mud", "7" = "Destruction", "8" = "Power Word Blind", "9" = "Implosion" }
+page = 280
+
+[[domains]]
+id = "Sloth"
+name = "Sloth"
+granted_power = "You take no penalty to Armor Class against melee attacks while prone."
+spells = { "1" = "Touch of Fatigue", "2" = "Unseen Servant", "3" = "Deep Slumber", "4" = "Slow", "5" = "Symbol of Sleep", "6" = "Waves of Fatigue", "7" = "Shadow Walk", "8" = "Waves of Exhaustion", "9" = "Astral Projection" }
+page = 280
+
+[[domains]]
+id = "Spell"
+name = "Spell"
+granted_power = "You gain a +2 bonus on Concentration and Spellcraft checks."
+spells = { "1" = "Mage Armor", "2" = "Silence", "3" = "Anyspell", "4" = "Rary's Mnemonic Enhancer", "5" = "Break Enchantment", "6" = "Anyspell (Greater)", "7" = "Limited Wish", "8" = "Antimagic Field", "9" = "Mordenkainen's Disjunction" }
+page = 280
+
+[[domains]]
+id = "Spider"
+name = "Spider"
+granted_power = "You can rebuke or command spiders as an evil cleric rebukes or commands undead. This supernatural ability is usable a number of times per day equal to 3 + your Charisma modifier."
+spells = { "1" = "Spider Climb", "2" = "Summon Swarm", "3" = "Phantom Steed", "4" = "Giant Vermin", "5" = "Insect Plague", "6" = "Spider Curse", "7" = "Stone Spiders", "8" = "Creeping Doom", "9" = "Spider Shapes" }
+page = 280
+
+[[domains]]
+id = "Storm"
+name = "Storm"
+granted_power = "You gain resistance to electricity 5."
+spells = { "1" = "Entropic Shield", "2" = "Gust of Wind", "3" = "Call Lightning", "4" = "Sleet Storm", "5" = "Ice Storm", "6" = "Summon Monster VI", "7" = "Control Weather", "8" = "Whirlwind", "9" = "Storm of Vengeance" }
+page = 280
+
+[[domains]]
+id = "Suffering"
+name = "Suffering"
+granted_power = "Once per day as a spell-like ability, you can use a pain touch. Make a melee touch attack against a living creature; on a successful hit, the target takes a -2 penalty to Strength and Dexterity for 1 minute. This ability does not affect creatures immune to extra damage from critical hits."
+spells = { "1" = "Bane", "2" = "Bear's Endurance", "3" = "Bestow Curse", "4" = "Enervation", "5" = "Feeblemind", "6" = "Harm", "7" = "Eyebite", "8" = "Symbol of Pain", "9" = "Horrid Wilting" }
+page = 280
+
+[[domains]]
+id = "Summoner"
+name = "Summoner"
+granted_power = "You add +2 to your caster level for all conjuration (summoning) and conjuration (calling) spells."
+spells = { "1" = "Summon Monster I", "2" = "Summon Monster II", "3" = "Summon Monster III", "4" = "Lesser Planar Ally", "5" = "Summon Monster V", "6" = "Planar Ally", "7" = "Summon Monster VII", "8" = "Greater Planar Ally", "9" = "Gate" }
+page = 281
+
+[[domains]]
+id = "Time"
+name = "Time"
+granted_power = "You gain Improved Initiative as a bonus feat."
+spells = { "1" = "True Strike", "2" = "Gentle Repose", "3" = "Haste", "4" = "Freedom of Movement", "5" = "Permanency", "6" = "Contingency", "7" = "Legend Lore", "8" = "Foresight", "9" = "Time Stop" }
+page = 281
+
+[[domains]]
+id = "Trade"
+name = "Trade"
+granted_power = "Once per day as a free action, you can use detect thoughts as a spell-like ability, affecting one subject and lasting a number of minutes equal to your Charisma bonus (minimum 1 minute)."
+spells = { "1" = "Message", "2" = "Gembomb", "3" = "Eagle's Splendor", "4" = "Sending", "5" = "Fabricate", "6" = "True Seeing", "7" = "Mordenkainen's Magnificent Mansion", "8" = "Mind Blank", "9" = "Discern Location" }
+page = 281
+
+[[domains]]
+id = "Tyranny"
+name = "Tyranny"
+granted_power = "Add +1 to the Difficulty Class for all saving throws against compulsion spells you cast."
+spells = { "1" = "Command", "2" = "Enthrall", "3" = "Discern Lies", "4" = "Fear", "5" = "Greater Command", "6" = "Geas/Quest", "7" = "Bigby's Grasping Hand", "8" = "Mass Charm Monster", "9" = "Dominate Monster" }
+page = 281
+
+[[domains]]
+id = "Undeath"
+name = "Undeath"
+granted_power = "You gain Extra Turning as a bonus feat."
+spells = { "1" = "Detect Undead", "2" = "Desecrate", "3" = "Animate Dead", "4" = "Death Ward", "5" = "Circle of Death", "6" = "Create Undead", "7" = "Control Undead", "8" = "Create Greater Undead", "9" = "Energy Drain" }
+page = 281
+
+[[domains]]
+id = "Wealth"
+name = "Wealth"
+granted_power = "Add Appraise to your list of cleric class skills."
+spells = { "1" = "Alarm", "2" = "Obscure Object", "3" = "Glyph of Warding", "4" = "Detect Scrying", "5" = "Leomund's Secret Chest", "6" = "Forbiddance", "7" = "Sequester", "8" = "Discern Location", "9" = "Antipathy" }
+page = 281
+
+[[domains]]
+id = "Windstorm"
+name = "Windstorm"
+granted_power = "Inclement weather has less effect on you: you suffer no penalties on Spot and Search checks and no movement penalties due to inclement weather."
+spells = { "1" = "Obscuring Mist", "2" = "Binding Winds", "3" = "Call Lightning", "4" = "Ice Storm", "5" = "Arc of Lightning", "6" = "Cloud-Walkers", "7" = "Control Weather", "8" = "Whirlwind", "9" = "Whirlwind (Greater)" }
+page = 282
+
+[[domains]]
+id = "Wrath"
+name = "Wrath"
+granted_power = "Once per day, you can subtract a number of points from your Wisdom score equal to or less than your cleric level. For every 2 points you subtract, add 1 point to your Strength score. You suffer all the effects of reduced Wisdom (including access to spells and bonus spells, reduction of Will saves, and penalties on Wisdom-based skills). This trade lasts for 1 round per cleric level and cannot be ended prematurely."
+spells = { "1" = "Rhino's Rush", "2" = "Bull's Strength", "3" = "Rage", "4" = "Shout", "5" = "Righteous Might", "6" = "Song of Discord", "7" = "Tenser's Transformation", "8" = "Greater Shout", "9" = "Storm of Vengeance" }
+page = 282
+
+# ============================================================================
+# Planar Domains (8, pp. 282–284)
+# Each Planar Domain occupies both cleric domain slots, enforces exact
+# alignment, and grants two spells per spell level (1st–9th).
+# ============================================================================
+
+[[domains]]
+id = "Abyss"
+name = "Abyss"
+granted_power = "Planar Domain (occupies both cleric domain slots; requires Chaotic Evil [CE] alignment). Granted Power (Su): Once per day as a free action, you can channel the furious power of the demons, granting yourself a +4 bonus to Strength and a -2 penalty to Armor Class for 5 rounds (cannot be ended prematurely). Add Intimidate to your list of cleric class skills."
+spells = { "1" = "Align Weapon, Cause Fear", "2" = "Bull's Strength, Death Knell", "3" = "Babau Slime, Summon Monster III (Chaotic Evil Creatures Only)", "4" = "Balor Nimbus, Poison", "5" = "Slay Living, Summon Monster V (Chaotic Evil Creatures Only)", "6" = "Mass Bull's Strength, Harm", "7" = "Destruction, Summon Monster VII (Chaotic Evil Creatures Only)", "8" = "Bodak's Glare, Finger of Death", "9" = "Implosion, Summon Monster IX (Chaotic Evil Creatures Only)" }
+page = 282
+
+[[domains]]
+id = "Arborea"
+name = "Arborea"
+granted_power = "Planar Domain (occupies both cleric domain slots; requires Chaotic Good [CG] alignment). Granted Power (Su): Once per day as a free action, you can channel the glory of the eladrin to grant yourself a morale bonus on weapon damage rolls and saving throws against charm and fear effects equal to your Charisma bonus (if any) for 1 minute. Add Survival to your list of cleric class skills."
+spells = { "1" = "Endure Elements, Longstrider", "2" = "Aid, Eagle's Splendor", "3" = "Heroism, Summon Monster III (Chaotic Good Creatures Only)", "4" = "Neutralize Poison, Opalescent Glare", "5" = "Break Enchantment, Summon Monster V (Chaotic Good Creatures Only)", "6" = "Mass Eagle's Splendor, Heroes' Feast", "7" = "Spell Turning, Summon Monster VII (Chaotic Good Creatures Only)", "8" = "Greater Heroism, Mind Blank", "9" = "Freedom, Summon Monster IX (Chaotic Good Creatures Only)" }
+page = 282
+
+[[domains]]
+id = "Baator"
+name = "Baator"
+granted_power = "Planar Domain (occupies both cleric domain slots; requires Lawful Evil [LE] alignment). Granted Power (Su): You gain the ability to see perfectly in darkness of any kind, even that created by a deeper darkness spell. Add Bluff to your list of cleric class skills."
+spells = { "1" = "Bane, Disguise Self", "2" = "Darkness, Fox's Cunning", "3" = "Detect Thoughts, Summon Monster III (Lawful Evil Creatures Only)", "4" = "Deeper Darkness, Suggestion", "5" = "Spell Resistance, Summon Monster V (Lawful Evil Creatures Only)", "6" = "Dominate Person, Mass Fox's Cunning", "7" = "Repulsion, Summon Monster VII (Lawful Evil Creatures Only)", "8" = "Demand, Spell Turning", "9" = "Imprisonment, Summon Monster IX (Lawful Evil Creatures Only)" }
+page = 283
+
+[[domains]]
+id = "Celestia"
+name = "Celestia"
+granted_power = "Planar Domain (occupies both cleric domain slots; requires Lawful Good [LG] alignment). Granted Power (Su): Once per day as a free action, you can generate an aura of menace similar to that of the archons for 1 minute. Any hostile enemy within a 20-foot radius of you must succeed on a Will save (DC 10 + 1/2 your cleric level + your Cha modifier) or take a -2 penalty on attack rolls, Armor Class, and saving throws for 24 hours or until it successfully hits you; a creature that resists or breaks the effect cannot be affected again by your aura for 24 hours. Add Sense Motive to your list of cleric class skills."
+spells = { "1" = "Light of Lunia, Shield of Faith", "2" = "Bear's Endurance, Shield Other", "3" = "Magic Vestment, Summon Monster III (Lawful Good Creatures Only)", "4" = "Divine Power, Greater Magic Weapon", "5" = "Righteous Might, Summon Monster V (Lawful Good Creatures Only)", "6" = "Mass Bear's Endurance, Blade Barrier", "7" = "Regenerate, Summon Monster VII (Lawful Good Creatures Only)", "8" = "Power Word Stun, Shield of Law", "9" = "Foresight, Summon Monster IX (Lawful Good Creatures Only)" }
+page = 283
+
+[[domains]]
+id = "Elysium"
+name = "Elysium"
+granted_power = "Planar Domain (occupies both cleric domain slots; requires Neutral Good [NG] alignment). Granted Power (Su): You gain the ability to smite evil with a single melee attack once per day, adding your Charisma bonus (if any) to the attack roll and dealing an extra 1 point of damage per cleric level; this smite attack is treated as good-aligned for overcoming damage reduction. At 5th level and every five levels thereafter, you can use this smite attack one additional time per day."
+spells = { "1" = "Charm Person, Protection from Evil", "2" = "Enthrall, Planar Tolerance", "3" = "Magic Circle against Evil, Mantle of Good", "4" = "Charm Monster, Holy Smite", "5" = "Mass Cure Light Wounds, Dispel Evil", "6" = "Find the Path, Mind Fog", "7" = "Control Weather, Holy Word", "8" = "Holy Aura, Sunburst", "9" = "Mass Heal, Moment of Prescience" }
+page = 283
+
+[[domains]]
+id = "Hades"
+name = "Hades"
+granted_power = "Planar Domain (occupies both cleric domain slots; requires Neutral Evil [NE] alignment). Granted Power (Su): You gain the ability to smite good with a single melee attack once per day, adding your Charisma bonus (if any) to the attack roll and dealing an extra 1 point of damage per cleric level; this smite attack is treated as evil-aligned for overcoming damage reduction. At 5th level and every five levels thereafter, you can use this smite attack one additional time per day."
+spells = { "1" = "Doom, Protection from Good", "2" = "Rebuke, Resist Planar Alignment", "3" = "Magic Circle against Good, Mantle of Evil", "4" = "Contagion, Unholy Blight", "5" = "Crushing Despair, Dispel Good", "6" = "Mind Fog, Waves of Fatigue", "7" = "Blasphemy, Plane Shift", "8" = "Unholy Aura, Waves of Exhaustion", "9" = "Energy Drain, Gate" }
+page = 284
+
+[[domains]]
+id = "Limbo"
+name = "Limbo"
+granted_power = "Planar Domain (occupies both cleric domain slots; requires True Neutral [TN] alignment). Granted Power (Su): You gain the ability to smite law with a single melee attack once per day, adding your Charisma bonus (if any) to the attack roll and dealing an extra 1 point of damage per cleric level; this smite attack is treated as chaotic-aligned for overcoming damage reduction. At 5th level and every five levels thereafter, you can use this smite attack one additional time per day."
+spells = { "1" = "Lesser Confusion, Protection from Law", "2" = "Entropic Shield, Resist Planar Alignment", "3" = "Magic Circle against Law, Mantle of Chaos", "4" = "Chaos Hammer, Perinarch", "5" = "Baleful Polymorph, Dispel Law", "6" = "Animate Objects, Insanity", "7" = "Song of Discord, Word of Chaos", "8" = "Cloak of Chaos, Otto's Irresistible Dance", "9" = "Perinarch (Planar), Shapechange" }
+page = 284
+
+[[domains]]
+id = "Mechanus"
+name = "Mechanus"
+granted_power = "Planar Domain (occupies both cleric domain slots; requires Lawful Neutral [LN] alignment). Granted Power (Su): You gain the ability to smite chaos with a single melee attack once per day, adding your Charisma bonus (if any) to the attack roll and dealing an extra 1 point of damage per cleric level; this smite attack is treated as lawful-aligned for overcoming damage reduction. At 5th level and every five levels thereafter, you can use this smite attack one additional time per day."
+spells = { "1" = "Command, Protection from Chaos", "2" = "Calm Emotions, Mechanus Mind", "3" = "Magic Circle against Chaos, Mantle of Law", "4" = "Discern Lies, Order's Wrath", "5" = "Dispel Chaos, Mark of Justice", "6" = "Hold Monster, Wall of Gears", "7" = "Dictum, Mass Hold Person", "8" = "Iron Body, Shield of Law", "9" = "Call Marut, Mordenkainen's Disjunction" }
+page = 284

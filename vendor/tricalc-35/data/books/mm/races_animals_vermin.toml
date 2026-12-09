@@ -1,0 +1,1644 @@
+format = "gladius.module"
+
+# Appendix I: Animals (63 entries, MM1 pp. 268-283)
+
+[[races]]
+id = "Ape"
+name = "Ape"
+branch_axis = "base"
+size = "L"
+speed_feet = 30
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+ability_adjustments = { STR = 10, DEX = 4, CON = 4, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.268", reason = "Ape natural armor" } } }, source = { source = "Monster Manual, p.268", reason = "Ape natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.268", reason = "Ape racial skill bonus" } } }, source = { source = "Monster Manual, p.268", reason = "Ape racial skill bonus" } },
+]
+page = 268
+summary = "Large Animal; Hit Dice: 4d8+12 (29 hp); Speed: 30 ft., climb 30 ft.; AC: 14 (-1 size, +2 Dex, +3 natural), touch 11, flat-footed 12; Attacks: 2 claws +7 melee (1d6+5), bite +2 melee (1d6+2); Space/Reach: 10 ft./10 ft.; SQ: Low-light vision, scent; Saves: Fort +6, Ref +6, Will +2; Abilities: Str 21, Dex 15, Con 14, Int 2, Wis 12, Cha 7; Skills: Climb +14 (+8 racial, take 10), Listen +6, Spot +6; Feats: Alertness, Toughness; CR 2; Advancement: 5-8 HD (Large)."
+
+[[races]]
+id = "Baboon"
+name = "Baboon"
+branch_axis = "base"
+size = "M"
+speed_feet = 40
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+ability_adjustments = { STR = 4, DEX = 4, CON = 2, INT = -8, WIS = 2, CHA = -6 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.268", reason = "Baboon natural armor" } } }, source = { source = "Monster Manual, p.268", reason = "Baboon natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.268", reason = "Baboon racial skill bonus" } } }, source = { source = "Monster Manual, p.268", reason = "Baboon racial skill bonus" } },
+]
+page = 268
+summary = "Medium Animal; Hit Dice: 1d8+1 (5 hp); Speed: 40 ft., climb 30 ft.; AC: 13 (+2 Dex, +1 natural), touch 12, flat-footed 11; Attacks: Bite +2 melee (1d6+3); Space/Reach: 5 ft./5 ft.; SQ: Low-light vision, scent; Saves: Fort +3, Ref +4, Will +1; Abilities: Str 15, Dex 14, Con 12, Int 2, Wis 12, Cha 4; Skills: Climb +10 (+8 racial, take 10), Listen +5, Spot +5; Feats: Alertness; CR 1/2; Advancement: 2-3 HD (Medium)."
+
+[[races]]
+id = "Badger"
+name = "Badger"
+branch_axis = "base"
+size = "S"
+speed_feet = 30
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+ability_adjustments = { STR = -2, DEX = 6, CON = 4, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.268", reason = "Badger natural armor" } } }, source = { source = "Monster Manual, p.268", reason = "Badger natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Escape Artist", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.268", reason = "Badger racial skill bonus" } } }, source = { source = "Monster Manual, p.268", reason = "Badger racial skill bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "track" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.268", reason = "Badger racial bonus feat" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.268", reason = "Badger racial bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Rage" }, source = { source = "Monster Manual, p.268", reason = "Badger special ability" } },
+]
+page = 268
+summary = "Small Animal; Hit Dice: 1d8+2 (6 hp); Speed: 30 ft., burrow 10 ft.; AC: 15 (+1 size, +3 Dex, +1 natural), touch 14, flat-footed 12; Attacks: 2 claws +4 melee (1d2-1), bite -1 melee (1d3-1); Space/Reach: 5 ft./5 ft.; SA: Rage (+4 Str, +4 Con, -2 AC when damaged, cannot end voluntarily); SQ: Low-light vision, scent; Saves: Fort +4, Ref +5, Will +1; Abilities: Str 8, Dex 17, Con 15, Int 2, Wis 12, Cha 6; Skills: Escape Artist +7 (+4 racial), Listen +3, Spot +3; Feats: Agile, Track (B), Weapon Finesse (B); CR 1/2; Advancement: 2 HD (Small)."
+
+[[races]]
+id = "Bat"
+name = "Bat"
+branch_axis = "base"
+size = "D"
+speed_feet = 5
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+ability_adjustments = { STR = -9, DEX = 4, INT = -8, WIS = 4, CHA = -6 }
+vision = ["Low-Light", "Blindsense (20 ft.)"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.268", reason = "Bat racial skill bonus" } } }, source = { source = "Monster Manual, p.268", reason = "Bat racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.268", reason = "Bat racial skill bonus" } } }, source = { source = "Monster Manual, p.268", reason = "Bat racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Blindsense (20 ft.)" }, source = { source = "Monster Manual, p.268", reason = "Bat special ability" } },
+]
+page = 268
+summary = "Diminutive Animal; Hit Dice: 1/4 d8 (1 hp); Speed: 5 ft., fly 40 ft. (good); AC: 16 (+4 size, +2 Dex), touch 16, flat-footed 14; Attacks: —; Space/Reach: 1 ft./0 ft.; SQ: Blindsense 20 ft., low-light vision; Saves: Fort +2, Ref +4, Will +2; Abilities: Str 1, Dex 15, Con 10, Int 2, Wis 14, Cha 4; Skills: Hide +14, Listen +8* (+4 racial), Move Silently +6, Spot +8* (+4 racial; Listen/Spot bonuses lost if blindsense negated); Feats: Alertness; CR 1/10; Advancement: —."
+
+[[races]]
+id = "Bear (Black)"
+name = "Black Bear"
+species_family = "Bear"
+branch_axis = "subrace"
+counts_as = ["Bear"]
+size = "M"
+speed_feet = 40
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+ability_adjustments = { STR = 8, DEX = 2, CON = 4, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.269", reason = "Black Bear natural armor" } } }, source = { source = "Monster Manual, p.269", reason = "Black Bear natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.269", reason = "Black Bear racial skill bonus" } } }, source = { source = "Monster Manual, p.269", reason = "Black Bear racial skill bonus" } },
+]
+page = 269
+summary = "Medium Animal; Hit Dice: 3d8+6 (19 hp); Speed: 40 ft.; AC: 13 (+1 Dex, +2 natural), touch 11, flat-footed 12; Attacks: 2 claws +6 melee (1d4+4), bite +1 melee (1d6+2); Space/Reach: 5 ft./5 ft.; SQ: Low-light vision, scent; Saves: Fort +5, Ref +4, Will +2; Abilities: Str 19, Dex 13, Con 15, Int 2, Wis 12, Cha 6; Skills: Climb +4, Listen +4, Spot +4, Swim +8 (+4 racial); Feats: Endurance, Run; CR 2; Advancement: 4-5 HD (Medium)."
+
+[[races]]
+id = "Bear (Brown)"
+name = "Brown Bear"
+species_family = "Bear"
+branch_axis = "subrace"
+counts_as = ["Bear"]
+size = "L"
+speed_feet = 40
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+ability_adjustments = { STR = 16, DEX = 2, CON = 8, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.269", reason = "Brown Bear natural armor" } } }, source = { source = "Monster Manual, p.269", reason = "Brown Bear natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.269", reason = "Brown Bear racial skill bonus" } } }, source = { source = "Monster Manual, p.269", reason = "Brown Bear racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab" }, source = { source = "Monster Manual, p.269", reason = "Brown Bear special ability" } },
+]
+page = 269
+summary = "Large Animal; Hit Dice: 6d8+24 (51 hp); Speed: 40 ft.; AC: 15 (-1 size, +1 Dex, +5 natural), touch 10, flat-footed 14; Attacks: 2 claws +11 melee (1d8+8), bite +6 melee (2d6+4); Space/Reach: 10 ft./5 ft.; SA: Improved grab; SQ: Low-light vision, scent; Saves: Fort +9, Ref +6, Will +3; Abilities: Str 27, Dex 13, Con 19, Int 2, Wis 12, Cha 6; Skills: Listen +4, Spot +7, Swim +12 (+4 racial); Feats: Endurance, Run, Track; CR 4; Advancement: 7-10 HD (Large)."
+
+[[races]]
+id = "Bear (Polar)"
+name = "Polar Bear"
+species_family = "Bear"
+branch_axis = "subrace"
+counts_as = ["Bear"]
+size = "L"
+speed_feet = 40
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+ability_adjustments = { STR = 16, DEX = 2, CON = 8, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.269", reason = "Polar Bear natural armor" } } }, source = { source = "Monster Manual, p.269", reason = "Polar Bear natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.269", reason = "Polar Bear racial skill bonus" } } }, source = { source = "Monster Manual, p.269", reason = "Polar Bear racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab" }, source = { source = "Monster Manual, p.269", reason = "Polar Bear special ability" } },
+]
+page = 269
+summary = "Large Animal; Hit Dice: 8d8+32 (68 hp); Speed: 40 ft., swim 30 ft.; AC: 15 (-1 size, +1 Dex, +5 natural), touch 10, flat-footed 14; Attacks: 2 claws +13 melee (1d8+8), bite +8 melee (2d6+4); Space/Reach: 10 ft./5 ft.; SA: Improved grab; SQ: Low-light vision, scent; Saves: Fort +10, Ref +7, Will +3; Abilities: Str 27, Dex 13, Con 19, Int 2, Wis 12, Cha 6; Skills: Hide -2* (+12 in snowy areas), Listen +5, Spot +7, Swim +16 (+8 racial, take 10); Feats: Endurance, Run, Track; CR 4; Advancement: 9-12 HD (Large)."
+
+[[races]]
+id = "Bison"
+name = "Bison"
+branch_axis = "base"
+size = "L"
+speed_feet = 40
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+ability_adjustments = { STR = 12, CON = 6, INT = -8, CHA = -6 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.269", reason = "Bison natural armor" } } }, source = { source = "Monster Manual, p.269", reason = "Bison natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Stampede" }, source = { source = "Monster Manual, p.269", reason = "Bison special ability" } },
+]
+page = 269
+summary = "Large Animal; Hit Dice: 5d8+15 (37 hp); Speed: 40 ft.; AC: 13 (-1 size, +4 natural), touch 9, flat-footed 13; Attacks: Gore +8 melee (1d8+9); Space/Reach: 10 ft./5 ft.; SA: Stampede (1d12 per 5 bison, Ref DC 18 half); SQ: Low-light vision, scent; Saves: Fort +7, Ref +4, Will +1; Abilities: Str 22, Dex 10, Con 16, Int 2, Wis 11, Cha 4; Skills: Listen +5, Spot +3; Feats: Alertness, Endurance; CR 2; Advancement: 6-7 HD (Large)."
+
+[[races]]
+id = "Boar"
+name = "Boar"
+branch_axis = "base"
+size = "M"
+speed_feet = 40
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+ability_adjustments = { STR = 4, CON = 6, INT = -8, WIS = 2, CHA = -6 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.270", reason = "Boar natural armor" } } }, source = { source = "Monster Manual, p.270", reason = "Boar natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Ferocity" }, source = { source = "Monster Manual, p.270", reason = "Boar special ability" } },
+]
+page = 270
+summary = "Medium Animal; Hit Dice: 3d8+12 (25 hp); Speed: 40 ft.; AC: 16 (+6 natural), touch 10, flat-footed 16; Attacks: Gore +4 melee (1d8+3); Space/Reach: 5 ft./5 ft.; SA: Ferocity (fights without penalty while disabled or dying); SQ: Low-light vision, scent; Saves: Fort +6, Ref +3, Will +2; Abilities: Str 15, Dex 10, Con 17, Int 2, Wis 13, Cha 4; Skills: Listen +7, Spot +5; Feats: Alertness, Toughness; CR 2; Advancement: 4-5 HD (Medium)."
+
+[[races]]
+id = "Camel"
+name = "Camel"
+branch_axis = "base"
+size = "L"
+speed_feet = 50
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+ability_adjustments = { STR = 8, DEX = 6, CON = 4, INT = -8, CHA = -6 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.270", reason = "Camel natural armor" } } }, source = { source = "Monster Manual, p.270", reason = "Camel natural armor" } },
+]
+page = 270
+summary = "Large Animal (Dromedary); Hit Dice: 3d8+6 (19 hp); Speed: 50 ft.; AC: 13 (-1 size, +3 Dex, +1 natural), touch 12, flat-footed 10; Attacks: Bite +0 melee (1d4+2; secondary natural attack); Space/Reach: 10 ft./5 ft.; SQ: Low-light vision, scent; Saves: Fort +5, Ref +6, Will +1; Abilities: Str 18, Dex 16, Con 14, Int 2, Wis 11, Cha 4; Skills: Listen +5, Spot +5; Feats: Alertness, Endurance; CR 1; Advancement: —."
+
+[[races]]
+id = "Camel (Bactrian)"
+name = "Bactrian Camel"
+species_family = "Camel"
+branch_axis = "subrace"
+counts_as = ["Camel"]
+size = "L"
+speed_feet = 40
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+ability_adjustments = { STR = 8, DEX = 6, CON = 6, INT = -8, CHA = -6 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.270", reason = "Bactrian Camel natural armor" } } }, source = { source = "Monster Manual, p.270", reason = "Bactrian Camel natural armor" } },
+]
+page = 270
+summary = "Large Animal (Two-Humped Bactrian Variant); Hit Dice: 3d8+9 (22 hp); Speed: 40 ft.; AC: 13 (-1 size, +3 Dex, +1 natural), touch 12, flat-footed 10; Attacks: Bite +0 melee (1d4+2; secondary natural attack); Space/Reach: 10 ft./5 ft.; SQ: Low-light vision, scent; Saves: Fort +6, Ref +6, Will +1; Abilities: Str 18, Dex 16, Con 16, Int 2, Wis 11, Cha 4; Skills: Listen +5, Spot +5; Feats: Alertness, Endurance; CR 1; Advancement: —."
+
+[[races]]
+id = "Cat"
+name = "Cat"
+branch_axis = "base"
+size = "T"
+speed_feet = 30
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+ability_adjustments = { STR = -8, DEX = 4, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.270", reason = "Cat racial skill bonus" } } }, source = { source = "Monster Manual, p.270", reason = "Cat racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.270", reason = "Cat racial skill bonus" } } }, source = { source = "Monster Manual, p.270", reason = "Cat racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.270", reason = "Cat racial skill bonus" } } }, source = { source = "Monster Manual, p.270", reason = "Cat racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.270", reason = "Cat racial skill bonus" } } }, source = { source = "Monster Manual, p.270", reason = "Cat racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.270", reason = "Cat racial skill bonus" } } }, source = { source = "Monster Manual, p.270", reason = "Cat racial skill bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.270", reason = "Cat racial bonus feat" } },
+]
+page = 270
+summary = "Tiny Animal; Hit Dice: 1/2 d8 (2 hp); Speed: 30 ft.; AC: 14 (+2 size, +2 Dex), touch 14, flat-footed 12; Attacks: 2 claws +4 melee (1d2-4), bite -1 melee (1d3-4); Space/Reach: 2-1/2 ft./0 ft.; SQ: Low-light vision, scent; Saves: Fort +2, Ref +4, Will +1; Abilities: Str 3, Dex 15, Con 10, Int 2, Wis 12, Cha 7; Skills: Balance +10 (+8 racial), Climb +6 (+4 racial, Dex-based), Hide +14* (+4 racial, +8 in tall grass/undergrowth), Jump +10 (+8 racial, Dex-based), Listen +3, Move Silently +6 (+4 racial), Spot +3; Feats: Stealthy, Weapon Finesse (B); CR 1/4; Advancement: —."
+
+[[races]]
+id = "Cheetah"
+name = "Cheetah"
+branch_axis = "base"
+size = "M"
+speed_feet = 50
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+ability_adjustments = { STR = 6, DEX = 8, CON = 4, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.271", reason = "Cheetah natural armor" } } }, source = { source = "Monster Manual, p.271", reason = "Cheetah natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Sprint" }, source = { source = "Monster Manual, p.271", reason = "Cheetah special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Trip" }, source = { source = "Monster Manual, p.271", reason = "Cheetah special ability" } },
+]
+page = 271
+summary = "Medium Animal; Hit Dice: 3d8+6 (19 hp); Speed: 50 ft.; AC: 15 (+4 Dex, +1 natural), touch 14, flat-footed 11; Attacks: Bite +6 melee (1d6+3), 2 claws +1 melee (1d2+1); Space/Reach: 5 ft./5 ft.; SA: Trip (+3 check modifier); SQ: Low-light vision, scent, sprint (500 ft. charge once/hour); Saves: Fort +5, Ref +7, Will +2; Abilities: Str 16, Dex 19, Con 15, Int 2, Wis 12, Cha 6; Skills: Hide +6, Listen +4, Move Silently +6, Spot +4; Feats: Alertness, Weapon Finesse; CR 2; Advancement: 4-5 HD (Medium)."
+
+[[races]]
+id = "Crocodile"
+name = "Crocodile"
+branch_axis = "base"
+size = "M"
+speed_feet = 20
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+ability_adjustments = { STR = 8, DEX = 2, CON = 6, INT = -9, WIS = 2, CHA = -8 }
+vision = ["Low-Light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.271", reason = "Crocodile natural armor" } } }, source = { source = "Monster Manual, p.271", reason = "Crocodile natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.271", reason = "Crocodile racial skill bonus" } } }, source = { source = "Monster Manual, p.271", reason = "Crocodile racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Hold Breath" }, source = { source = "Monster Manual, p.271", reason = "Crocodile special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab" }, source = { source = "Monster Manual, p.271", reason = "Crocodile special ability" } },
+]
+page = 271
+summary = "Medium Animal; Hit Dice: 3d8+9 (22 hp); Speed: 20 ft., swim 30 ft.; AC: 15 (+1 Dex, +4 natural), touch 11, flat-footed 14; Attacks: Bite +6 melee (1d8+6) or tail slap +6 melee (1d12+6); Space/Reach: 5 ft./5 ft.; SA: Improved grab; SQ: Hold breath (4 x Con rounds), low-light vision; Saves: Fort +6, Ref +4, Will +2; Abilities: Str 19, Dex 12, Con 17, Int 1, Wis 12, Cha 2; Skills: Hide +7* (+4 in water, +10 cover when submerged), Listen +4, Spot +4, Swim +12 (+8 racial, take 10); Feats: Alertness, Skill Focus (Hide); CR 2; Advancement: 4-5 HD (Medium)."
+
+[[races]]
+id = "Crocodile (Giant)"
+name = "Giant Crocodile"
+species_family = "Crocodile"
+branch_axis = "subrace"
+counts_as = ["Crocodile"]
+size = "H"
+speed_feet = 20
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 8
+ability_adjustments = { STR = 16, DEX = 2, CON = 8, INT = -9, WIS = 2, CHA = -8 }
+vision = ["Low-Light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.271", reason = "Giant Crocodile natural armor" } } }, source = { source = "Monster Manual, p.271", reason = "Giant Crocodile natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.271", reason = "Giant Crocodile racial skill bonus" } } }, source = { source = "Monster Manual, p.271", reason = "Giant Crocodile racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Hold Breath" }, source = { source = "Monster Manual, p.271", reason = "Giant Crocodile special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab" }, source = { source = "Monster Manual, p.271", reason = "Giant Crocodile special ability" } },
+]
+page = 271
+summary = "Huge Animal; Hit Dice: 7d8+28 (59 hp); Speed: 20 ft., swim 30 ft.; AC: 16 (-2 size, +1 Dex, +7 natural), touch 9, flat-footed 15; Attacks: Bite +11 melee (2d8+12) or tail slap +11 melee (1d12+12); Space/Reach: 15 ft./10 ft.; SA: Improved grab; SQ: Hold breath (4 x Con rounds), low-light vision; Saves: Fort +9, Ref +6, Will +3; Abilities: Str 27, Dex 12, Con 19, Int 1, Wis 12, Cha 2; Skills: Hide +1* (+4 in water, +10 cover when submerged), Listen +5, Spot +5, Swim +16 (+8 racial, take 10); Feats: Alertness, Endurance, Skill Focus (Hide); CR 4; Advancement: 8-14 HD (Huge)."
+
+[[races]]
+id = "Dog"
+name = "Dog"
+branch_axis = "base"
+size = "S"
+speed_feet = 40
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+ability_adjustments = { STR = 2, DEX = 6, CON = 4, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.271", reason = "Dog natural armor" } } }, source = { source = "Monster Manual, p.271", reason = "Dog natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.271", reason = "Dog racial skill bonus" } } }, source = { source = "Monster Manual, p.271", reason = "Dog racial skill bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "track" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.271", reason = "Dog racial bonus feat" } },
+]
+page = 271
+summary = "Small Animal; Hit Dice: 1d8+2 (6 hp); Speed: 40 ft.; AC: 15 (+1 size, +3 Dex, +1 natural), touch 14, flat-footed 12; Attacks: Bite +2 melee (1d4+1); Space/Reach: 5 ft./5 ft.; SQ: Low-light vision, scent; Saves: Fort +4, Ref +5, Will +1; Abilities: Str 13, Dex 17, Con 15, Int 2, Wis 12, Cha 6; Skills: Jump +7 (+4 racial), Listen +5, Spot +5, Survival +1* (+4 tracking by scent); Feats: Alertness, Track (B); CR 1/3; Advancement: —."
+
+[[races]]
+id = "Dog (Riding)"
+name = "Riding Dog"
+species_family = "Dog"
+branch_axis = "subrace"
+counts_as = ["Dog"]
+size = "M"
+speed_feet = 40
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+ability_adjustments = { STR = 4, DEX = 4, CON = 4, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.272", reason = "Riding Dog natural armor" } } }, source = { source = "Monster Manual, p.272", reason = "Riding Dog natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.272", reason = "Riding Dog racial skill bonus" } } }, source = { source = "Monster Manual, p.272", reason = "Riding Dog racial skill bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "track" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.272", reason = "Riding Dog racial bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Trip" }, source = { source = "Monster Manual, p.272", reason = "Riding Dog special ability" } },
+]
+page = 272
+summary = "Medium Animal; Hit Dice: 2d8+4 (13 hp); Speed: 40 ft.; AC: 16 (+2 Dex, +4 natural), touch 12, flat-footed 14; Attacks: Bite +3 melee (1d6+3); Space/Reach: 5 ft./5 ft.; SA: Trip (if trained for war); SQ: Low-light vision, scent; Saves: Fort +5, Ref +5, Will +1; Abilities: Str 15, Dex 15, Con 15, Int 2, Wis 12, Cha 6; Skills: Jump +8 (+4 racial), Listen +5, Spot +5, Swim +3, Survival +1* (+4 tracking by scent); Feats: Alertness, Track (B); CR 1; Advancement: —."
+
+[[races]]
+id = "Donkey"
+name = "Donkey"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+ability_adjustments = { DEX = 2, CON = 2, INT = -8, CHA = -6 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.272", reason = "Donkey natural armor" } } }, source = { source = "Monster Manual, p.272", reason = "Donkey natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.272", reason = "Donkey racial skill bonus" } } }, source = { source = "Monster Manual, p.272", reason = "Donkey racial skill bonus" } },
+]
+page = 272
+summary = "Medium Animal; Hit Dice: 2d8+2 (11 hp); Speed: 30 ft.; AC: 13 (+1 Dex, +2 natural), touch 11, flat-footed 12; Attacks: Bite +1 melee (1d2); Space/Reach: 5 ft./5 ft.; SQ: Low-light vision, scent; Saves: Fort +4, Ref +4, Will +0; Abilities: Str 10, Dex 13, Con 12, Int 2, Wis 11, Cha 4; Skills: Balance +3 (+2 racial), Listen +5, Spot +4; Feats: Endurance; CR 1/6; Advancement: —."
+
+[[races]]
+id = "Eagle"
+name = "Eagle"
+branch_axis = "base"
+size = "S"
+speed_feet = 10
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+ability_adjustments = { DEX = 4, CON = 2, INT = -8, WIS = 4, CHA = -4 }
+vision = ["Low-Light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.272", reason = "Eagle natural armor" } } }, source = { source = "Monster Manual, p.272", reason = "Eagle natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.272", reason = "Eagle racial skill bonus" } } }, source = { source = "Monster Manual, p.272", reason = "Eagle racial skill bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.272", reason = "Eagle racial bonus feat" } },
+]
+page = 272
+summary = "Small Animal; Hit Dice: 1d8+1 (5 hp); Speed: 10 ft., fly 80 ft. (average); AC: 14 (+1 size, +2 Dex, +1 natural), touch 13, flat-footed 12; Attacks: 2 talons +3 melee (1d4), bite -2 melee (1d4); Space/Reach: 5 ft./5 ft.; SQ: Low-light vision; Saves: Fort +3, Ref +4, Will +2; Abilities: Str 10, Dex 15, Con 12, Int 2, Wis 14, Cha 6; Skills: Listen +4, Spot +16 (+8 racial); Feats: Alertness, Weapon Finesse (B); CR 1/2; Advancement: 2-3 HD (Medium)."
+
+[[races]]
+id = "Elephant"
+name = "Elephant"
+branch_axis = "base"
+size = "H"
+speed_feet = 40
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 8
+ability_adjustments = { STR = 20, CON = 10, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.272", reason = "Elephant natural armor" } } }, source = { source = "Monster Manual, p.272", reason = "Elephant natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Trample" }, source = { source = "Monster Manual, p.272", reason = "Elephant special ability" } },
+]
+page = 272
+summary = "Huge Animal; Hit Dice: 11d8+55 (104 hp); Speed: 40 ft.; AC: 15 (-2 size, +7 natural), touch 8, flat-footed 15; Attacks: Slam +16 melee (2d6+10), 2 stamps +11 melee (2d6+5), or gore +16 melee (2d8+15); Space/Reach: 15 ft./10 ft.; SA: Trample 2d8+15 (Ref DC 25 half); SQ: Low-light vision, scent; Saves: Fort +12, Ref +7, Will +4; Abilities: Str 30, Dex 10, Con 21, Int 2, Wis 13, Cha 7; Skills: Listen +12, Spot +10; Feats: Alertness, Endurance, Iron Will, Skill Focus (Listen); CR 7; Advancement: 12-22 HD (Huge)."
+
+[[races]]
+id = "Elephant (Indian)"
+name = "Indian Elephant"
+species_family = "Elephant"
+branch_axis = "subrace"
+counts_as = ["Elephant"]
+size = "H"
+speed_feet = 40
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 8
+ability_adjustments = { STR = 18, CON = 10, INT = -8, WIS = 4, CHA = -4 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.273", reason = "Indian Elephant natural armor" } } }, source = { source = "Monster Manual, p.273", reason = "Indian Elephant natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Trample" }, source = { source = "Monster Manual, p.273", reason = "Indian Elephant special ability" } },
+]
+page = 273
+summary = "Huge Animal (Indian Elephant Variant); Hit Dice: 11d8+55 (104 hp); Speed: 40 ft.; AC: 15 (-2 size, +7 natural), touch 8, flat-footed 15; Attacks: Slam +15 melee (2d6+9), 2 stamps +10 melee (2d6+4), or gore +15 melee (2d8+13); Space/Reach: 15 ft./10 ft.; SA: Trample 2d8+13 (Ref DC 24 half); SQ: Low-light vision, scent; Saves: Fort +12, Ref +7, Will +5; Abilities: Str 28, Dex 10, Con 21, Int 2, Wis 15, Cha 7; Skills: Listen +13, Spot +11; Feats: Alertness, Endurance, Iron Will, Skill Focus (Listen); CR 7; Advancement: 12-22 HD (Huge)."
+
+[[races]]
+id = "Hawk"
+name = "Hawk"
+branch_axis = "base"
+size = "T"
+speed_feet = 10
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+ability_adjustments = { STR = -4, DEX = 6, INT = -8, WIS = 4, CHA = -4 }
+vision = ["Low-Light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.273", reason = "Hawk natural armor" } } }, source = { source = "Monster Manual, p.273", reason = "Hawk natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.273", reason = "Hawk racial skill bonus" } } }, source = { source = "Monster Manual, p.273", reason = "Hawk racial skill bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.273", reason = "Hawk racial bonus feat" } },
+]
+page = 273
+summary = "Tiny Animal; Hit Dice: 1d8 (4 hp); Speed: 10 ft., fly 60 ft. (average); AC: 17 (+2 size, +3 Dex, +2 natural), touch 15, flat-footed 14; Attacks: Talons +5 melee (1d4-2); Space/Reach: 2-1/2 ft./0 ft.; SQ: Low-light vision; Saves: Fort +2, Ref +5, Will +2; Abilities: Str 6, Dex 17, Con 10, Int 2, Wis 14, Cha 6; Skills: Listen +2, Spot +14 (+8 racial); Feats: Alertness, Weapon Finesse (B); CR 1/3; Advancement: —."
+
+[[races]]
+id = "Horse (Heavy)"
+name = "Horse, Heavy"
+species_family = "Horse"
+branch_axis = "subrace"
+counts_as = ["Horse"]
+size = "L"
+speed_feet = 50
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+ability_adjustments = { STR = 6, DEX = 2, CON = 4, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.273", reason = "Horse, Heavy natural armor" } } }, source = { source = "Monster Manual, p.273", reason = "Horse, Heavy natural armor" } },
+]
+page = 273
+summary = "Large Animal; Hit Dice: 3d8+6 (19 hp); Speed: 50 ft.; AC: 13 (-1 size, +1 Dex, +3 natural), touch 10, flat-footed 12; Attacks: 2 hooves -1 melee (1d6+1; secondary attack); Space/Reach: 10 ft./5 ft.; SQ: Low-light vision, scent; Saves: Fort +5, Ref +4, Will +2; Abilities: Str 16, Dex 13, Con 15, Int 2, Wis 12, Cha 6; Skills: Listen +4, Spot +4; Feats: Endurance, Run; CR 1; Advancement: —."
+
+[[races]]
+id = "Horse (Light)"
+name = "Horse, Light"
+species_family = "Horse"
+branch_axis = "subrace"
+counts_as = ["Horse"]
+size = "L"
+speed_feet = 60
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+ability_adjustments = { STR = 4, DEX = 2, CON = 4, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.273", reason = "Horse, Light natural armor" } } }, source = { source = "Monster Manual, p.273", reason = "Horse, Light natural armor" } },
+]
+page = 273
+summary = "Large Animal; Hit Dice: 3d8+6 (19 hp); Speed: 60 ft.; AC: 13 (-1 size, +1 Dex, +3 natural), touch 10, flat-footed 12; Attacks: 2 hooves -2 melee (1d4+1; secondary attack); Space/Reach: 10 ft./5 ft.; SQ: Low-light vision, scent; Saves: Fort +5, Ref +4, Will +2; Abilities: Str 14, Dex 13, Con 15, Int 2, Wis 12, Cha 6; Skills: Listen +4, Spot +4; Feats: Endurance, Run; CR 1; Advancement: —."
+
+[[races]]
+id = "Horse (Warhorse Heavy)"
+name = "Warhorse, Heavy"
+species_family = "Horse"
+branch_axis = "subrace"
+counts_as = ["Horse"]
+size = "L"
+speed_feet = 50
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+ability_adjustments = { STR = 8, DEX = 2, CON = 6, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.273", reason = "Warhorse, Heavy natural armor" } } }, source = { source = "Monster Manual, p.273", reason = "Warhorse, Heavy natural armor" } },
+]
+page = 273
+summary = "Large Animal; Hit Dice: 4d8+12 (30 hp); Speed: 50 ft.; AC: 14 (-1 size, +1 Dex, +4 natural), touch 10, flat-footed 13; Attacks: 2 hooves +6 melee (1d6+4), bite +1 melee (1d4+2); Space/Reach: 10 ft./5 ft.; SQ: Low-light vision, scent; Saves: Fort +7, Ref +5, Will +2; Abilities: Str 18, Dex 13, Con 17, Int 2, Wis 13, Cha 6; Skills: Listen +5, Spot +4; Feats: Endurance, Run; CR 2; Advancement: —."
+
+[[races]]
+id = "Horse (Warhorse Light)"
+name = "Warhorse, Light"
+species_family = "Horse"
+branch_axis = "subrace"
+counts_as = ["Horse"]
+size = "L"
+speed_feet = 60
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+ability_adjustments = { STR = 6, DEX = 2, CON = 6, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.274", reason = "Warhorse, Light natural armor" } } }, source = { source = "Monster Manual, p.274", reason = "Warhorse, Light natural armor" } },
+]
+page = 274
+summary = "Large Animal; Hit Dice: 3d8+9 (22 hp); Speed: 60 ft.; AC: 14 (-1 size, +1 Dex, +4 natural), touch 10, flat-footed 13; Attacks: 2 hooves +4 melee (1d4+3), bite -1 melee (1d3+1); Space/Reach: 10 ft./5 ft.; SQ: Low-light vision, scent; Saves: Fort +6, Ref +4, Will +2; Abilities: Str 16, Dex 13, Con 17, Int 2, Wis 13, Cha 6; Skills: Listen +4, Spot +4; Feats: Endurance, Run; CR 1; Advancement: —."
+
+[[races]]
+id = "Hyena"
+name = "Hyena"
+branch_axis = "base"
+size = "M"
+speed_feet = 50
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+ability_adjustments = { STR = 4, DEX = 4, CON = 4, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.274", reason = "Hyena natural armor" } } }, source = { source = "Monster Manual, p.274", reason = "Hyena natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Trip" }, source = { source = "Monster Manual, p.274", reason = "Hyena special ability" } },
+]
+page = 274
+summary = "Medium Animal; Hit Dice: 2d8+4 (13 hp); Speed: 50 ft.; AC: 14 (+2 Dex, +2 natural), touch 12, flat-footed 12; Attacks: Bite +3 melee (1d6+3); Space/Reach: 5 ft./5 ft.; SA: Trip (+2 check modifier); SQ: Low-light vision, scent; Saves: Fort +5, Ref +5, Will +1; Abilities: Str 14, Dex 15, Con 15, Int 2, Wis 13, Cha 6; Skills: Hide +3* (+4 in tall grass/heavy undergrowth), Listen +6, Spot +4; Feats: Alertness; CR 1; Advancement: 3 HD (Medium); 4-5 HD (Large)."
+
+[[races]]
+id = "Leopard"
+name = "Leopard"
+branch_axis = "base"
+size = "M"
+speed_feet = 40
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+ability_adjustments = { STR = 6, DEX = 8, CON = 4, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.274", reason = "Leopard natural armor" } } }, source = { source = "Monster Manual, p.274", reason = "Leopard natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.274", reason = "Leopard racial skill bonus" } } }, source = { source = "Monster Manual, p.274", reason = "Leopard racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.274", reason = "Leopard racial skill bonus" } } }, source = { source = "Monster Manual, p.274", reason = "Leopard racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.274", reason = "Leopard racial skill bonus" } } }, source = { source = "Monster Manual, p.274", reason = "Leopard racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.274", reason = "Leopard racial skill bonus" } } }, source = { source = "Monster Manual, p.274", reason = "Leopard racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.274", reason = "Leopard racial skill bonus" } } }, source = { source = "Monster Manual, p.274", reason = "Leopard racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab" }, source = { source = "Monster Manual, p.274", reason = "Leopard special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Pounce" }, source = { source = "Monster Manual, p.274", reason = "Leopard special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Rake" }, source = { source = "Monster Manual, p.274", reason = "Leopard special ability" } },
+]
+page = 274
+summary = "Medium Animal; Hit Dice: 3d8+6 (19 hp); Speed: 40 ft., climb 20 ft.; AC: 15 (+4 Dex, +1 natural), touch 14, flat-footed 11; Attacks: Bite +6 melee (1d6+3), 2 claws +1 melee (1d3+1); Space/Reach: 5 ft./5 ft.; SA: Improved grab, pounce, rake (2 claws +6, 1d3+1); SQ: Low-light vision, scent; Saves: Fort +5, Ref +7, Will +2; Abilities: Str 16, Dex 19, Con 15, Int 2, Wis 12, Cha 6; Skills: Balance +12 (+8 racial), Climb +11 (+8 racial, take 10), Hide +8* (+4 racial, +8 in tall grass/undergrowth), Jump +11 (+8 racial), Listen +6, Move Silently +8 (+4 racial), Spot +6; Feats: Alertness, Weapon Finesse; CR 2; Advancement: 4-5 HD (Medium)."
+
+[[races]]
+id = "Lion"
+name = "Lion"
+branch_axis = "base"
+size = "L"
+speed_feet = 40
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+ability_adjustments = { STR = 10, DEX = 6, CON = 4, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.274", reason = "Lion natural armor" } } }, source = { source = "Monster Manual, p.274", reason = "Lion natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.274", reason = "Lion racial skill bonus" } } }, source = { source = "Monster Manual, p.274", reason = "Lion racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.274", reason = "Lion racial skill bonus" } } }, source = { source = "Monster Manual, p.274", reason = "Lion racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.274", reason = "Lion racial skill bonus" } } }, source = { source = "Monster Manual, p.274", reason = "Lion racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab" }, source = { source = "Monster Manual, p.274", reason = "Lion special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Pounce" }, source = { source = "Monster Manual, p.274", reason = "Lion special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Rake" }, source = { source = "Monster Manual, p.274", reason = "Lion special ability" } },
+]
+page = 274
+summary = "Large Animal; Hit Dice: 5d8+10 (32 hp); Speed: 40 ft.; AC: 15 (-1 size, +3 Dex, +3 natural), touch 12, flat-footed 12; Attacks: 2 claws +7 melee (1d4+5), bite +2 melee (1d8+2); Space/Reach: 10 ft./5 ft.; SA: Improved grab, pounce, rake (2 claws +7, 1d4+2); SQ: Low-light vision, scent; Saves: Fort +6, Ref +7, Will +2; Abilities: Str 21, Dex 17, Con 15, Int 2, Wis 12, Cha 6; Skills: Balance +7 (+4 racial), Hide +3* (+4 racial, +12 in tall grass/undergrowth), Listen +5, Move Silently +11 (+4 racial), Spot +5; Feats: Alertness, Run; CR 3; Advancement: 6-8 HD (Large)."
+
+[[races]]
+id = "Lizard"
+name = "Lizard"
+branch_axis = "base"
+size = "T"
+speed_feet = 20
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+ability_adjustments = { STR = -8, DEX = 4, INT = -9, WIS = 2, CHA = -8 }
+vision = ["Low-Light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.275", reason = "Lizard racial skill bonus" } } }, source = { source = "Monster Manual, p.275", reason = "Lizard racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.275", reason = "Lizard racial skill bonus" } } }, source = { source = "Monster Manual, p.275", reason = "Lizard racial skill bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.275", reason = "Lizard racial bonus feat" } },
+]
+page = 275
+summary = "Tiny Animal; Hit Dice: 1/2 d8 (2 hp); Speed: 20 ft., climb 20 ft.; AC: 14 (+2 size, +2 Dex), touch 14, flat-footed 12; Attacks: Bite +4 melee (1d4-4); Space/Reach: 2-1/2 ft./0 ft.; SQ: Low-light vision; Saves: Fort +2, Ref +4, Will +1; Abilities: Str 3, Dex 15, Con 10, Int 1, Wis 12, Cha 2; Skills: Balance +10 (+8 racial), Climb +10 (+8 racial, take 10, Dex-based), Hide +12, Listen +3, Spot +3; Feats: Stealthy, Weapon Finesse (B); CR 1/6; Advancement: —."
+
+[[races]]
+id = "Lizard (Monitor)"
+name = "Monitor Lizard"
+species_family = "Lizard"
+branch_axis = "subrace"
+counts_as = ["Lizard"]
+size = "M"
+speed_feet = 30
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+ability_adjustments = { STR = 6, DEX = 4, CON = 6, INT = -9, WIS = 2, CHA = -8 }
+vision = ["Low-Light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.275", reason = "Monitor Lizard natural armor" } } }, source = { source = "Monster Manual, p.275", reason = "Monitor Lizard natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.275", reason = "Monitor Lizard racial skill bonus" } } }, source = { source = "Monster Manual, p.275", reason = "Monitor Lizard racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.275", reason = "Monitor Lizard racial skill bonus" } } }, source = { source = "Monster Manual, p.275", reason = "Monitor Lizard racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.275", reason = "Monitor Lizard racial skill bonus" } } }, source = { source = "Monster Manual, p.275", reason = "Monitor Lizard racial skill bonus" } },
+]
+page = 275
+summary = "Medium Animal; Hit Dice: 3d8+9 (22 hp); Speed: 30 ft., swim 30 ft.; AC: 15 (+2 Dex, +3 natural), touch 12, flat-footed 13; Attacks: Bite +5 melee (1d8+4); Space/Reach: 5 ft./5 ft.; SQ: Low-light vision; Saves: Fort +6, Ref +5, Will +2; Abilities: Str 17, Dex 15, Con 17, Int 1, Wis 12, Cha 2; Skills: Climb +7, Hide +6* (+4 racial, +8 in forested/overgrown areas), Listen +4, Move Silently +6 (+4 racial), Spot +4, Swim +11 (+8 racial, take 10); Feats: Alertness, Great Fortitude; CR 2; Advancement: 4-5 HD (Medium)."
+
+[[races]]
+id = "Manta Ray"
+name = "Manta Ray"
+branch_axis = "base"
+size = "L"
+speed_feet = 0
+creature_type = "Animal"
+subtypes = ["Aquatic"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+ability_adjustments = { STR = 4, INT = -9, WIS = 2, CHA = -8 }
+vision = ["Low-Light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.275", reason = "Manta Ray natural armor" } } }, source = { source = "Monster Manual, p.275", reason = "Manta Ray natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.275", reason = "Manta Ray racial skill bonus" } } }, source = { source = "Monster Manual, p.275", reason = "Manta Ray racial skill bonus" } },
+]
+page = 275
+summary = "Large Animal (Aquatic); Hit Dice: 4d8 (18 hp); Speed: Swim 30 ft.; AC: 12 (-1 size, +3 natural), touch 9, flat-footed 12; Attacks: Ram +0 melee (1d6+1; secondary attack when threatened); Space/Reach: 10 ft./5 ft.; SQ: Low-light vision; Saves: Fort +4, Ref +4, Will +2; Abilities: Str 15, Dex 11, Con 10, Int 1, Wis 12, Cha 2; Skills: Listen +7, Spot +6, Swim +10 (+8 racial, take 10); Feats: Alertness, Endurance; CR 1; Advancement: 5-6 HD (Large)."
+
+[[races]]
+id = "Monkey"
+name = "Monkey"
+branch_axis = "base"
+size = "T"
+speed_feet = 30
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+ability_adjustments = { STR = -8, DEX = 4, INT = -8, WIS = 2, CHA = -6 }
+vision = ["Low-Light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.276", reason = "Monkey racial skill bonus" } } }, source = { source = "Monster Manual, p.276", reason = "Monkey racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.276", reason = "Monkey racial skill bonus" } } }, source = { source = "Monster Manual, p.276", reason = "Monkey racial skill bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.276", reason = "Monkey racial bonus feat" } },
+]
+page = 276
+summary = "Tiny Animal; Hit Dice: 1d8 (4 hp); Speed: 30 ft., climb 30 ft.; AC: 14 (+2 size, +2 Dex), touch 14, flat-footed 12; Attacks: Bite +4 melee (1d3-4); Space/Reach: 2-1/2 ft./0 ft.; SQ: Low-light vision; Saves: Fort +2, Ref +4, Will +1; Abilities: Str 3, Dex 15, Con 10, Int 2, Wis 12, Cha 5; Skills: Balance +10 (+8 racial), Climb +10 (+8 racial, take 10, Dex-based), Hide +10, Listen +3, Spot +3; Feats: Weapon Finesse (B); CR 1/6; Advancement: 2-3 HD (Small)."
+
+[[races]]
+id = "Mule"
+name = "Mule"
+branch_axis = "base"
+size = "L"
+speed_feet = 30
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+ability_adjustments = { STR = 6, DEX = 2, CON = 6, INT = -8, CHA = -4 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.276", reason = "Mule natural armor" } } }, source = { source = "Monster Manual, p.276", reason = "Mule natural armor" } },
+]
+page = 276
+summary = "Large Animal; Hit Dice: 3d8+9 (22 hp); Speed: 30 ft.; AC: 13 (-1 size, +1 Dex, +3 natural), touch 10, flat-footed 12; Attacks: 2 hooves +4 melee (1d4+3); Space/Reach: 10 ft./5 ft.; SQ: Low-light vision, scent, sure-footed (+2 racial bonus on Dex checks to avoid slipping or falling); Saves: Fort +6, Ref +4, Will +1; Abilities: Str 16, Dex 13, Con 17, Int 2, Wis 11, Cha 6; Skills: Listen +6, Spot +6; Feats: Alertness, Endurance; CR 1; Advancement: —."
+
+[[races]]
+id = "Octopus"
+name = "Octopus"
+branch_axis = "base"
+size = "S"
+speed_feet = 20
+creature_type = "Animal"
+subtypes = ["Aquatic"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+ability_adjustments = { STR = 2, DEX = 6, INT = -8, WIS = 2, CHA = -8 }
+vision = ["Low-Light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.276", reason = "Octopus natural armor" } } }, source = { source = "Monster Manual, p.276", reason = "Octopus natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Escape Artist", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.276", reason = "Octopus racial skill bonus" } } }, source = { source = "Monster Manual, p.276", reason = "Octopus racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.276", reason = "Octopus racial skill bonus" } } }, source = { source = "Monster Manual, p.276", reason = "Octopus racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.276", reason = "Octopus racial skill bonus" } } }, source = { source = "Monster Manual, p.276", reason = "Octopus racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab" }, source = { source = "Monster Manual, p.276", reason = "Octopus special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Ink Cloud" }, source = { source = "Monster Manual, p.276", reason = "Octopus special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Jet" }, source = { source = "Monster Manual, p.276", reason = "Octopus special ability" } },
+]
+page = 276
+summary = "Small Animal (Aquatic); Hit Dice: 2d8 (9 hp); Speed: 20 ft., swim 30 ft.; AC: 16 (+1 size, +3 Dex, +2 natural), touch 14, flat-footed 13; Attacks: Arms +5 melee (0 nonlethal), bite +0 melee (1d3); Space/Reach: 5 ft./5 ft.; SA: Improved grab; SQ: Ink cloud (10-ft. cube, 1/min), jet (200 ft.), low-light vision; Saves: Fort +3, Ref +6, Will +1; Abilities: Str 12, Dex 17, Con 11, Int 2, Wis 12, Cha 3; Skills: Escape Artist +13 (+10 racial), Hide +12 (+4 racial), Listen +4, Spot +6, Swim +9 (+8 racial, take 10); Feats: Weapon Finesse; CR 1; Advancement: 3-6 HD (Medium)."
+
+[[races]]
+id = "Octopus (Giant)"
+name = "Giant Octopus"
+species_family = "Octopus"
+branch_axis = "subrace"
+counts_as = ["Octopus"]
+size = "L"
+speed_feet = 20
+creature_type = "Animal"
+subtypes = ["Aquatic"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+ability_adjustments = { STR = 10, DEX = 4, CON = 2, INT = -8, WIS = 2, CHA = -8 }
+vision = ["Low-Light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.276", reason = "Giant Octopus natural armor" } } }, source = { source = "Monster Manual, p.276", reason = "Giant Octopus natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Escape Artist", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.276", reason = "Giant Octopus racial skill bonus" } } }, source = { source = "Monster Manual, p.276", reason = "Giant Octopus racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.276", reason = "Giant Octopus racial skill bonus" } } }, source = { source = "Monster Manual, p.276", reason = "Giant Octopus racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.276", reason = "Giant Octopus racial skill bonus" } } }, source = { source = "Monster Manual, p.276", reason = "Giant Octopus racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab" }, source = { source = "Monster Manual, p.276", reason = "Giant Octopus special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Constrict" }, source = { source = "Monster Manual, p.276", reason = "Giant Octopus special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Ink Cloud" }, source = { source = "Monster Manual, p.276", reason = "Giant Octopus special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Jet" }, source = { source = "Monster Manual, p.276", reason = "Giant Octopus special ability" } },
+]
+page = 276
+summary = "Large Animal (Aquatic); Hit Dice: 8d8+11 (47 hp); Speed: 20 ft., swim 30 ft.; AC: 18 (-1 size, +2 Dex, +7 natural), touch 11, flat-footed 16; Attacks: 8 tentacles +10 melee (1d4+5), bite +5 melee (1d8+2); Space/Reach: 10 ft./10 ft. (20 ft. with tentacles); SA: Improved grab, constrict (2d8+6); SQ: Ink cloud (20-ft. cube, 1/min), jet (200 ft.), low-light vision; Saves: Fort +7, Ref +8, Will +3; Abilities: Str 20, Dex 15, Con 13, Int 2, Wis 12, Cha 3; Skills: Escape Artist +12 (+10 racial), Hide +9 (+4 racial), Listen +4, Spot +6, Swim +13 (+8 racial, take 10); Feats: Alertness, Skill Focus (Hide), Toughness; CR 8; Advancement: 9-12 HD (Large); 13-24 HD (Huge)."
+
+[[races]]
+id = "Owl"
+name = "Owl"
+branch_axis = "base"
+size = "T"
+speed_feet = 10
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+ability_adjustments = { STR = -6, DEX = 6, INT = -8, WIS = 4, CHA = -6 }
+vision = ["Low-Light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.277", reason = "Owl natural armor" } } }, source = { source = "Monster Manual, p.277", reason = "Owl natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.277", reason = "Owl racial skill bonus" } } }, source = { source = "Monster Manual, p.277", reason = "Owl racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.277", reason = "Owl racial skill bonus" } } }, source = { source = "Monster Manual, p.277", reason = "Owl racial skill bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.277", reason = "Owl racial bonus feat" } },
+]
+page = 277
+summary = "Tiny Animal; Hit Dice: 1d8 (4 hp); Speed: 10 ft., fly 40 ft. (average); AC: 17 (+2 size, +3 Dex, +2 natural), touch 15, flat-footed 14; Attacks: Talons +5 melee (1d4-3); Space/Reach: 2-1/2 ft./0 ft.; SQ: Low-light vision; Saves: Fort +2, Ref +5, Will +2; Abilities: Str 4, Dex 17, Con 10, Int 2, Wis 14, Cha 4; Skills: Listen +14 (+8 racial), Move Silently +17 (+14 racial), Spot +6* (+8 in shadowy illumination); Feats: Alertness, Weapon Finesse (B); CR 1/4; Advancement: 2 HD (Small)."
+
+[[races]]
+id = "Pony"
+name = "Pony"
+branch_axis = "base"
+size = "M"
+speed_feet = 40
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+ability_adjustments = { STR = 2, DEX = 2, CON = 2, INT = -8, CHA = -6 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.277", reason = "Pony natural armor" } } }, source = { source = "Monster Manual, p.277", reason = "Pony natural armor" } },
+]
+page = 277
+summary = "Medium Animal; Hit Dice: 2d8+2 (11 hp); Speed: 40 ft.; AC: 13 (+1 Dex, +2 natural), touch 11, flat-footed 12; Attacks: 2 hooves -3 melee (1d3; secondary attack); Space/Reach: 5 ft./5 ft.; SQ: Low-light vision, scent; Saves: Fort +4, Ref +4, Will +0; Abilities: Str 13, Dex 13, Con 12, Int 2, Wis 11, Cha 4; Skills: Listen +5, Spot +5; Feats: Endurance; CR 1/4; Advancement: —."
+
+[[races]]
+id = "Pony (War)"
+name = "Pony, War"
+species_family = "Pony"
+branch_axis = "subrace"
+counts_as = ["Pony"]
+size = "M"
+speed_feet = 40
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+ability_adjustments = { STR = 4, DEX = 2, CON = 4, INT = -8, CHA = -6 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.277", reason = "Pony, War natural armor" } } }, source = { source = "Monster Manual, p.277", reason = "Pony, War natural armor" } },
+]
+page = 277
+summary = "Medium Animal; Hit Dice: 2d8+4 (13 hp); Speed: 40 ft.; AC: 13 (+1 Dex, +2 natural), touch 11, flat-footed 12; Attacks: 2 hooves +3 melee (1d3+2); Space/Reach: 5 ft./5 ft.; SQ: Low-light vision, scent; Saves: Fort +5, Ref +4, Will +0; Abilities: Str 15, Dex 13, Con 14, Int 2, Wis 11, Cha 4; Skills: Listen +5, Spot +5; Feats: Endurance; CR 1/2; Advancement: —."
+
+[[races]]
+id = "Porpoise"
+name = "Porpoise"
+branch_axis = "base"
+size = "M"
+speed_feet = 0
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+ability_adjustments = { DEX = 6, CON = 2, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light", "Blindsight (120 ft.)"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.278", reason = "Porpoise natural armor" } } }, source = { source = "Monster Manual, p.278", reason = "Porpoise natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.278", reason = "Porpoise racial skill bonus" } } }, source = { source = "Monster Manual, p.278", reason = "Porpoise racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.278", reason = "Porpoise racial skill bonus" } } }, source = { source = "Monster Manual, p.278", reason = "Porpoise racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.278", reason = "Porpoise racial skill bonus" } } }, source = { source = "Monster Manual, p.278", reason = "Porpoise racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Blindsight (120 ft.)" }, source = { source = "Monster Manual, p.278", reason = "Porpoise special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Hold Breath" }, source = { source = "Monster Manual, p.278", reason = "Porpoise special ability" } },
+]
+page = 278
+summary = "Medium Animal; Hit Dice: 2d8+2 (11 hp); Speed: Swim 80 ft.; AC: 15 (+3 Dex, +2 natural), touch 13, flat-footed 12; Attacks: Slam +4 melee (2d4); Space/Reach: 5 ft./5 ft.; SQ: Blindsight 120 ft., hold breath (6 x Con rounds), low-light vision; Saves: Fort +4, Ref +6, Will +1; Abilities: Str 11, Dex 17, Con 13, Int 2, Wis 12, Cha 6; Skills: Listen +8* (+4 racial), Spot +7* (+4 racial; Listen/Spot bonuses lost if blindsight negated), Swim +8 (+8 racial, take 10); Feats: Weapon Finesse; CR 1/2; Advancement: 3-4 HD (Medium); 5-6 HD (Large)."
+
+[[races]]
+id = "Rat"
+name = "Rat"
+branch_axis = "base"
+size = "T"
+speed_feet = 15
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+ability_adjustments = { STR = -8, DEX = 4, INT = -8, WIS = 2, CHA = -8 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.278", reason = "Rat racial skill bonus" } } }, source = { source = "Monster Manual, p.278", reason = "Rat racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.278", reason = "Rat racial skill bonus" } } }, source = { source = "Monster Manual, p.278", reason = "Rat racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.278", reason = "Rat racial skill bonus" } } }, source = { source = "Monster Manual, p.278", reason = "Rat racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.278", reason = "Rat racial skill bonus" } } }, source = { source = "Monster Manual, p.278", reason = "Rat racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.278", reason = "Rat racial skill bonus" } } }, source = { source = "Monster Manual, p.278", reason = "Rat racial skill bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.278", reason = "Rat racial bonus feat" } },
+]
+page = 278
+summary = "Tiny Animal; Hit Dice: 1/4 d8 (1 hp); Speed: 15 ft., climb 15 ft., swim 15 ft.; AC: 14 (+2 size, +2 Dex), touch 14, flat-footed 12; Attacks: Bite +4 melee (1d3-4); Space/Reach: 2-1/2 ft./0 ft.; SQ: Low-light vision, scent; Saves: Fort +2, Ref +4, Will +1; Abilities: Str 2, Dex 15, Con 10, Int 2, Wis 12, Cha 2; Skills: Balance +10 (+8 racial), Climb +12 (+8 racial, take 10, Dex-based), Hide +14 (+4 racial), Move Silently +8 (+4 racial), Swim +10 (+8 racial, take 10, Dex-based); Feats: Stealthy, Weapon Finesse (B); CR 1/8; Advancement: —."
+
+[[races]]
+id = "Raven"
+name = "Raven"
+branch_axis = "base"
+size = "T"
+speed_feet = 10
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+ability_adjustments = { STR = -9, DEX = 4, INT = -8, WIS = 4, CHA = -4 }
+vision = ["Low-Light"]
+effects = [
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.278", reason = "Raven racial bonus feat" } },
+]
+page = 278
+summary = "Tiny Animal; Hit Dice: 1/4 d8 (1 hp); Speed: 10 ft., fly 40 ft. (average); AC: 14 (+2 size, +2 Dex), touch 14, flat-footed 12; Attacks: Claws +4 melee (1d2-5); Space/Reach: 2-1/2 ft./0 ft.; SQ: Low-light vision; Saves: Fort +2, Ref +4, Will +2; Abilities: Str 1, Dex 15, Con 10, Int 2, Wis 14, Cha 6; Skills: Listen +5, Spot +7; Feats: Alertness, Weapon Finesse (B); CR 1/6; Advancement: —."
+
+[[races]]
+id = "Rhinoceros"
+name = "Rhinoceros"
+branch_axis = "base"
+size = "L"
+speed_feet = 30
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+ability_adjustments = { STR = 16, CON = 10, INT = -8, WIS = 2, CHA = -8 }
+vision = ["Low-Light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.278", reason = "Rhinoceros natural armor" } } }, source = { source = "Monster Manual, p.278", reason = "Rhinoceros natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Powerful Charge" }, source = { source = "Monster Manual, p.278", reason = "Rhinoceros special ability" } },
+]
+page = 278
+summary = "Large Animal; Hit Dice: 8d8+40 (76 hp); Speed: 30 ft.; AC: 16 (-1 size, +7 natural), touch 9, flat-footed 16; Attacks: Gore +13 melee (2d6+12); Space/Reach: 10 ft./5 ft.; SA: Powerful charge (4d6+24); SQ: Low-light vision; Saves: Fort +11, Ref +6, Will +3; Abilities: Str 26, Dex 10, Con 21, Int 2, Wis 13, Cha 2; Skills: Listen +14, Spot +3; Feats: Alertness, Endurance, Improved Natural Attack (gore); CR 4; Advancement: 9-12 HD (Large); 13-24 HD (Huge)."
+
+[[tiered_species]]
+species_id = "shark"
+species_family = "Shark"
+chassis = "size_tier"
+creature_type = "Animal"
+subtypes = ["Aquatic"]
+counts_as = ["Shark"]
+speed_feet = 0
+racial_hit_die = 8
+vision = ["Low-Light", "Blindsense (30 ft.)", "Keen Scent (180 ft.)"]
+natural_armor_reason = "{name} natural armor"
+page = 279
+source_book = "Monster Manual"
+base_effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "{source}", reason = "{name} racial skill bonus" } } }, source = { source = "{source}", reason = "{name} racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Blindsense (30 ft.)" }, source = { source = "{source}", reason = "{name} special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Keen Scent (180 ft.)" }, source = { source = "{source}", reason = "{name} special ability" } },
+]
+tiers = [
+  { id = "Shark (Medium)", name = "Medium Shark", tier_label = "Medium", size = "M", racial_hd = 3, natural_armor = 3, ability_adjustments = { STR = 2, DEX = 4, CON = 2, INT = -9, WIS = 2, CHA = -8 }, summary = "Medium Animal (Aquatic); Hit Dice: 3d8+3 (16 hp); Speed: Swim 60 ft.; AC: 15 (+2 Dex, +3 natural), touch 12, flat-footed 13; Attacks: Bite +4 melee (1d6+1); Space/Reach: 5 ft./5 ft.; SQ: Blindsense 30 ft. (underwater), keen scent 180 ft. (blood 1 mile), low-light vision; Saves: Fort +4, Ref +5, Will +2; Abilities: Str 13, Dex 15, Con 13, Int 1, Wis 12, Cha 2; Skills: Listen +6, Spot +6, Swim +9 (+8 racial, take 10); Feats: Alertness, Weapon Finesse; CR 1; Advancement: 4-6 HD (Medium)." },
+  { id = "Shark (Large)", name = "Large Shark", tier_label = "Large", size = "L", racial_hd = 7, natural_armor = 4, ability_adjustments = { STR = 6, DEX = 4, CON = 2, INT = -9, WIS = 2, CHA = -8 }, summary = "Large Animal (Aquatic); Hit Dice: 7d8+7 (38 hp); Speed: Swim 60 ft.; AC: 15 (-1 size, +2 Dex, +4 natural), touch 11, flat-footed 13; Attacks: Bite +7 melee (1d8+4); Space/Reach: 10 ft./5 ft.; SQ: Blindsense 30 ft. (underwater), keen scent 180 ft. (blood 1 mile), low-light vision; Saves: Fort +8, Ref +7, Will +3; Abilities: Str 17, Dex 15, Con 13, Int 1, Wis 12, Cha 2; Skills: Listen +8, Spot +7, Swim +11 (+8 racial, take 10); Feats: Alertness, Great Fortitude, Improved Initiative; CR 2; Advancement: 8-9 HD (Large)." },
+  { id = "Shark (Huge)", name = "Huge Shark", tier_label = "Huge", size = "H", racial_hd = 10, natural_armor = 5, ability_adjustments = { STR = 10, DEX = 4, CON = 4, INT = -9, WIS = 2, CHA = -8 }, summary = "Huge Animal (Aquatic); Hit Dice: 10d8+20 (65 hp); Speed: Swim 60 ft.; AC: 15 (-2 size, +2 Dex, +5 natural), touch 10, flat-footed 13; Attacks: Bite +10 melee (2d6+7); Space/Reach: 15 ft./10 ft.; SQ: Blindsense 30 ft. (underwater), keen scent 180 ft. (blood 1 mile), low-light vision; Saves: Fort +11, Ref +9, Will +6; Abilities: Str 21, Dex 15, Con 15, Int 1, Wis 12, Cha 2; Skills: Listen +10, Spot +10, Swim +13 (+8 racial, take 10); Feats: Alertness, Great Fortitude, Improved Initiative, Iron Will; CR 4; Advancement: 11-17 HD (Huge)." },
+]
+
+[[races]]
+id = "Snake (Constrictor)"
+name = "Constrictor Snake"
+species_family = "Snake"
+branch_axis = "subrace"
+counts_as = ["Snake"]
+size = "M"
+speed_feet = 20
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+ability_adjustments = { STR = 6, DEX = 6, CON = 2, INT = -9, WIS = 2, CHA = -8 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.279", reason = "Constrictor Snake natural armor" } } }, source = { source = "Monster Manual, p.279", reason = "Constrictor Snake natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.279", reason = "Constrictor Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.279", reason = "Constrictor Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.279", reason = "Constrictor Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.279", reason = "Constrictor Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.279", reason = "Constrictor Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.279", reason = "Constrictor Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.279", reason = "Constrictor Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.279", reason = "Constrictor Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.279", reason = "Constrictor Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.279", reason = "Constrictor Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.279", reason = "Constrictor Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.279", reason = "Constrictor Snake racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Constrict" }, source = { source = "Monster Manual, p.279", reason = "Constrictor Snake special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab" }, source = { source = "Monster Manual, p.279", reason = "Constrictor Snake special ability" } },
+]
+page = 279
+summary = "Medium Animal; Hit Dice: 3d8+6 (19 hp); Speed: 20 ft., climb 20 ft., swim 20 ft.; AC: 15 (+3 Dex, +2 natural), touch 13, flat-footed 12; Attacks: Bite +5 melee (1d3+4); Space/Reach: 5 ft./5 ft.; SA: Constrict (1d3+4), improved grab; SQ: Low-light vision, scent; Saves: Fort +4, Ref +6, Will +2; Abilities: Str 17, Dex 17, Con 13, Int 1, Wis 12, Cha 2; Skills: Balance +11 (+8 racial), Climb +14 (+8 racial, Str or Dex), Hide +10 (+4 racial), Listen +7 (+4 racial), Spot +7 (+4 racial), Swim +11 (+8 racial, take 10); Feats: Alertness, Toughness; CR 2; Advancement: 4-5 HD (Medium); 6-10 HD (Large)."
+
+[[races]]
+id = "Snake (Giant Constrictor)"
+name = "Giant Constrictor Snake"
+species_family = "Snake"
+branch_axis = "subrace"
+counts_as = ["Snake"]
+size = "H"
+speed_feet = 20
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 8
+ability_adjustments = { STR = 14, DEX = 6, CON = 2, INT = -9, WIS = 2, CHA = -8 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.280", reason = "Giant Constrictor Snake natural armor" } } }, source = { source = "Monster Manual, p.280", reason = "Giant Constrictor Snake natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.280", reason = "Giant Constrictor Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.280", reason = "Giant Constrictor Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.280", reason = "Giant Constrictor Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.280", reason = "Giant Constrictor Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.280", reason = "Giant Constrictor Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.280", reason = "Giant Constrictor Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.280", reason = "Giant Constrictor Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.280", reason = "Giant Constrictor Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.280", reason = "Giant Constrictor Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.280", reason = "Giant Constrictor Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.280", reason = "Giant Constrictor Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.280", reason = "Giant Constrictor Snake racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Constrict" }, source = { source = "Monster Manual, p.280", reason = "Giant Constrictor Snake special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab" }, source = { source = "Monster Manual, p.280", reason = "Giant Constrictor Snake special ability" } },
+]
+page = 280
+summary = "Huge Animal; Hit Dice: 11d8+14 (63 hp); Speed: 20 ft., climb 20 ft., swim 20 ft.; AC: 15 (-2 size, +3 Dex, +4 natural), touch 11, flat-footed 12; Attacks: Bite +13 melee (1d8+10); Space/Reach: 15 ft./10 ft.; SA: Constrict (1d8+10), improved grab; SQ: Low-light vision, scent; Saves: Fort +8, Ref +10, Will +4; Abilities: Str 25, Dex 17, Con 13, Int 1, Wis 12, Cha 2; Skills: Balance +11 (+8 racial), Climb +17 (+8 racial, Str or Dex), Hide +6 (+4 racial), Listen +9 (+4 racial), Spot +9 (+4 racial), Swim +15 (+8 racial, take 10); Feats: Alertness, Endurance, Skill Focus (Hide), Toughness; CR 5; Advancement: 12-16 HD (Huge); 17-33 HD (Gargantuan)."
+
+[[races]]
+id = "Snake (Tiny Viper)"
+name = "Tiny Viper Snake"
+species_family = "Snake"
+branch_axis = "subrace"
+counts_as = ["Snake"]
+size = "T"
+speed_feet = 15
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+ability_adjustments = { STR = -6, DEX = 6, INT = -9, WIS = 2, CHA = -8 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.281", reason = "Tiny Viper Snake natural armor" } } }, source = { source = "Monster Manual, p.281", reason = "Tiny Viper Snake natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Tiny Viper Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Tiny Viper Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Tiny Viper Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Tiny Viper Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Tiny Viper Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Tiny Viper Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Tiny Viper Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Tiny Viper Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Tiny Viper Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Tiny Viper Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Tiny Viper Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Tiny Viper Snake racial skill bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.281", reason = "Tiny Viper Snake racial bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison" }, source = { source = "Monster Manual, p.281", reason = "Tiny Viper Snake special ability" } },
+]
+page = 281
+summary = "Tiny Animal; Hit Dice: 1/4 d8 (1 hp); Speed: 15 ft., climb 15 ft., swim 15 ft.; AC: 17 (+2 size, +3 Dex, +2 natural), touch 15, flat-footed 14; Attacks: Bite +5 melee (1 plus poison); Space/Reach: 2-1/2 ft./0 ft.; SA: Poison (Fort DC 10, 1d6 Con/1d6 Con); SQ: Low-light vision, scent; Saves: Fort +2, Ref +5, Will +1; Abilities: Str 4, Dex 17, Con 11, Int 1, Wis 12, Cha 2; Skills: Balance +11 (+8 racial), Climb +11 (+8 racial, Dex or Str), Hide +15 (+4 racial), Listen +6 (+4 racial), Spot +6 (+4 racial), Swim +11 (+8 racial, take 10); Feats: Improved Initiative, Weapon Finesse (B); CR 1/3; Advancement: —."
+
+[[races]]
+id = "Snake (Small Viper)"
+name = "Small Viper Snake"
+species_family = "Snake"
+branch_axis = "subrace"
+counts_as = ["Snake"]
+size = "S"
+speed_feet = 20
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+ability_adjustments = { STR = -4, DEX = 6, INT = -9, WIS = 2, CHA = -8 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.281", reason = "Small Viper Snake natural armor" } } }, source = { source = "Monster Manual, p.281", reason = "Small Viper Snake natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Small Viper Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Small Viper Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Small Viper Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Small Viper Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Small Viper Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Small Viper Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Small Viper Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Small Viper Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Small Viper Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Small Viper Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Small Viper Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Small Viper Snake racial skill bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.281", reason = "Small Viper Snake racial bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison" }, source = { source = "Monster Manual, p.281", reason = "Small Viper Snake special ability" } },
+]
+page = 281
+summary = "Small Animal; Hit Dice: 1d8 (4 hp); Speed: 20 ft., climb 20 ft., swim 20 ft.; AC: 17 (+1 size, +3 Dex, +3 natural), touch 14, flat-footed 14; Attacks: Bite +4 melee (1d2-2 plus poison); Space/Reach: 5 ft./5 ft.; SA: Poison (Fort DC 10, 1d6 Con/1d6 Con); SQ: Low-light vision, scent; Saves: Fort +2, Ref +5, Will +1; Abilities: Str 6, Dex 17, Con 11, Int 1, Wis 12, Cha 2; Skills: Balance +11 (+8 racial), Climb +11 (+8 racial, Dex or Str), Hide +11 (+4 racial), Listen +7 (+4 racial), Spot +7 (+4 racial), Swim +11 (+8 racial, take 10); Feats: Improved Initiative, Weapon Finesse (B); CR 1/2; Advancement: —."
+
+[[races]]
+id = "Snake (Medium Viper)"
+name = "Medium Viper Snake"
+species_family = "Snake"
+branch_axis = "subrace"
+counts_as = ["Snake"]
+size = "M"
+speed_feet = 20
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+ability_adjustments = { STR = -2, DEX = 6, INT = -9, WIS = 2, CHA = -8 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.281", reason = "Medium Viper Snake natural armor" } } }, source = { source = "Monster Manual, p.281", reason = "Medium Viper Snake natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Medium Viper Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Medium Viper Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Medium Viper Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Medium Viper Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Medium Viper Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Medium Viper Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Medium Viper Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Medium Viper Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Medium Viper Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Medium Viper Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Medium Viper Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Medium Viper Snake racial skill bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.281", reason = "Medium Viper Snake racial bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison" }, source = { source = "Monster Manual, p.281", reason = "Medium Viper Snake special ability" } },
+]
+page = 281
+summary = "Medium Animal; Hit Dice: 2d8 (9 hp); Speed: 20 ft., climb 20 ft., swim 20 ft.; AC: 16 (+3 Dex, +3 natural), touch 13, flat-footed 13; Attacks: Bite +4 melee (1d4-1 plus poison); Space/Reach: 5 ft./5 ft.; SA: Poison (Fort DC 11, 1d6 Con/1d6 Con); SQ: Low-light vision, scent; Saves: Fort +3, Ref +6, Will +1; Abilities: Str 8, Dex 17, Con 11, Int 1, Wis 12, Cha 2; Skills: Balance +11 (+8 racial), Climb +11 (+8 racial, Dex or Str), Hide +12 (+4 racial), Listen +5 (+4 racial), Spot +5 (+4 racial), Swim +11 (+8 racial, take 10); Feats: Improved Initiative, Weapon Finesse (B); CR 1; Advancement: —."
+
+[[races]]
+id = "Snake (Large Viper)"
+name = "Large Viper Snake"
+species_family = "Snake"
+branch_axis = "subrace"
+counts_as = ["Snake"]
+size = "L"
+speed_feet = 20
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+ability_adjustments = { DEX = 6, INT = -9, WIS = 2, CHA = -8 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.281", reason = "Large Viper Snake natural armor" } } }, source = { source = "Monster Manual, p.281", reason = "Large Viper Snake natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Large Viper Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Large Viper Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Large Viper Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Large Viper Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Large Viper Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Large Viper Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Large Viper Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Large Viper Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Large Viper Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Large Viper Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Large Viper Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Large Viper Snake racial skill bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.281", reason = "Large Viper Snake racial bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison" }, source = { source = "Monster Manual, p.281", reason = "Large Viper Snake special ability" } },
+]
+page = 281
+summary = "Large Animal; Hit Dice: 3d8 (13 hp); Speed: 20 ft., climb 20 ft., swim 20 ft.; AC: 15 (-1 size, +3 Dex, +3 natural), touch 12, flat-footed 12; Attacks: Bite +4 melee (1d4 plus poison); Space/Reach: 10 ft./5 ft.; SA: Poison (Fort DC 11, 1d6 Con/1d6 Con); SQ: Low-light vision, scent; Saves: Fort +3, Ref +6, Will +2; Abilities: Str 10, Dex 17, Con 11, Int 1, Wis 12, Cha 2; Skills: Balance +11 (+8 racial), Climb +11 (+8 racial, Dex or Str), Hide +8 (+4 racial), Listen +5 (+4 racial), Spot +6 (+4 racial), Swim +11 (+8 racial, take 10); Feats: Improved Initiative, Weapon Finesse (B); CR 2; Advancement: —."
+
+[[races]]
+id = "Snake (Huge Viper)"
+name = "Huge Viper Snake"
+species_family = "Snake"
+branch_axis = "subrace"
+counts_as = ["Snake"]
+size = "H"
+speed_feet = 20
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+ability_adjustments = { STR = 6, DEX = 4, CON = 2, INT = -9, WIS = 2, CHA = -8 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.281", reason = "Huge Viper Snake natural armor" } } }, source = { source = "Monster Manual, p.281", reason = "Huge Viper Snake natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Huge Viper Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Huge Viper Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Huge Viper Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Huge Viper Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Huge Viper Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Huge Viper Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Huge Viper Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Huge Viper Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Huge Viper Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Huge Viper Snake racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Huge Viper Snake racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Huge Viper Snake racial skill bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.281", reason = "Huge Viper Snake racial bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison" }, source = { source = "Monster Manual, p.281", reason = "Huge Viper Snake special ability" } },
+]
+page = 281
+summary = "Huge Animal; Hit Dice: 6d8+6 (33 hp); Speed: 20 ft., climb 20 ft., swim 20 ft.; AC: 15 (-2 size, +2 Dex, +5 natural), touch 10, flat-footed 13; Attacks: Bite +6 melee (1d6+4 plus poison); Space/Reach: 15 ft./10 ft.; SA: Poison (Fort DC 14, 1d6 Con/1d6 Con); SQ: Low-light vision, scent; Saves: Fort +6, Ref +7, Will +3; Abilities: Str 16, Dex 15, Con 13, Int 1, Wis 12, Cha 2; Skills: Balance +10 (+8 racial), Climb +11 (+8 racial, Str or Dex), Hide +5 (+4 racial), Listen +7 (+4 racial), Spot +7 (+4 racial), Swim +11 (+8 racial, take 10); Feats: Improved Initiative, Run, Weapon Focus (bite), Weapon Finesse (B); CR 3; Advancement: 7-18 HD (Huge)."
+
+[[races]]
+id = "Squid"
+name = "Squid"
+branch_axis = "base"
+size = "M"
+speed_feet = 0
+creature_type = "Animal"
+subtypes = ["Aquatic"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+ability_adjustments = { STR = 4, DEX = 6, INT = -9, WIS = 2, CHA = -8 }
+vision = ["Low-Light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.281", reason = "Squid natural armor" } } }, source = { source = "Monster Manual, p.281", reason = "Squid natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.TOHIT.GRAPPLE", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Squid racial grapple bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Squid racial grapple bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Squid racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Squid racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab" }, source = { source = "Monster Manual, p.281", reason = "Squid special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Ink Cloud" }, source = { source = "Monster Manual, p.281", reason = "Squid special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Jet" }, source = { source = "Monster Manual, p.281", reason = "Squid special ability" } },
+]
+page = 281
+summary = "Medium Animal (Aquatic); Hit Dice: 3d8 (13 hp); Speed: Swim 60 ft.; AC: 16 (+3 Dex, +3 natural), touch 13, flat-footed 13; Attacks: Arms +4 melee (0 nonlethal), bite -1 melee (1d6+1); Space/Reach: 5 ft./5 ft.; SA: Improved grab (+4 racial grapple bonus); SQ: Ink cloud (10-ft. cube, 1/min), jet (240 ft.), low-light vision; Saves: Fort +3, Ref +6, Will +2; Abilities: Str 14, Dex 17, Con 11, Int 1, Wis 12, Cha 2; Skills: Listen +7, Spot +7, Swim +10 (+8 racial, take 10); Feats: Alertness, Endurance; CR 1; Advancement: 4-6 HD (Medium); 7-11 HD (Large)."
+
+[[races]]
+id = "Squid (Giant)"
+name = "Giant Squid"
+species_family = "Squid"
+branch_axis = "subrace"
+counts_as = ["Squid"]
+size = "H"
+speed_feet = 0
+creature_type = "Animal"
+subtypes = ["Aquatic"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+ability_adjustments = { STR = 16, DEX = 6, CON = 2, INT = -9, WIS = 2, CHA = -8 }
+vision = ["Low-Light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.281", reason = "Giant Squid natural armor" } } }, source = { source = "Monster Manual, p.281", reason = "Giant Squid natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.TOHIT.GRAPPLE", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Giant Squid racial grapple bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Giant Squid racial grapple bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Giant Squid racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Giant Squid racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab" }, source = { source = "Monster Manual, p.281", reason = "Giant Squid special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Constrict" }, source = { source = "Monster Manual, p.281", reason = "Giant Squid special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Ink Cloud" }, source = { source = "Monster Manual, p.281", reason = "Giant Squid special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Jet" }, source = { source = "Monster Manual, p.281", reason = "Giant Squid special ability" } },
+]
+page = 281
+summary = "Huge Animal (Aquatic); Hit Dice: 12d8+12 (66 hp); Speed: Swim 80 ft.; AC: 17 (-2 size, +3 Dex, +6 natural), touch 11, flat-footed 14; Attacks: 10 tentacles +15 melee (1d6+8), bite +10 melee (2d8+4); Space/Reach: 15 ft./15 ft. (30 ft. with tentacles); SA: Improved grab (+4 racial grapple bonus), constrict (1d6+8); SQ: Ink cloud (20-ft. cube, 1/min), jet (320 ft.), low-light vision; Saves: Fort +9, Ref +11, Will +5; Abilities: Str 26, Dex 17, Con 13, Int 1, Wis 12, Cha 2; Skills: Listen +10, Spot +11, Swim +16 (+8 racial, take 10); Feats: Alertness, Diehard, Endurance, Toughness (x2); CR 9; Advancement: 13-18 HD (Huge); 19-36 HD (Gargantuan)."
+
+[[races]]
+id = "Tiger"
+name = "Tiger"
+branch_axis = "base"
+size = "L"
+speed_feet = 40
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+ability_adjustments = { STR = 12, DEX = 4, CON = 6, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.281", reason = "Tiger natural armor" } } }, source = { source = "Monster Manual, p.281", reason = "Tiger natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Tiger racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Tiger racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Tiger racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Tiger racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.281", reason = "Tiger racial skill bonus" } } }, source = { source = "Monster Manual, p.281", reason = "Tiger racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab" }, source = { source = "Monster Manual, p.281", reason = "Tiger special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Pounce" }, source = { source = "Monster Manual, p.281", reason = "Tiger special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Rake" }, source = { source = "Monster Manual, p.281", reason = "Tiger special ability" } },
+]
+page = 281
+summary = "Large Animal; Hit Dice: 6d8+18 (45 hp); Speed: 40 ft.; AC: 14 (-1 size, +2 Dex, +3 natural), touch 11, flat-footed 12; Attacks: 2 claws +9 melee (1d8+6), bite +4 melee (2d6+3); Space/Reach: 10 ft./5 ft.; SA: Improved grab, pounce, rake (2 claws +9, 1d8+3); SQ: Low-light vision, scent; Saves: Fort +8, Ref +7, Will +3; Abilities: Str 23, Dex 15, Con 17, Int 2, Wis 12, Cha 6; Skills: Balance +6 (+4 racial), Hide +3* (+4 racial, +8 in tall grass/undergrowth), Listen +3, Move Silently +9 (+4 racial), Spot +3, Swim +11; Feats: Alertness, Improved Natural Attack (bite), Improved Natural Attack (claw); CR 4; Advancement: 7-12 HD (Large); 13-18 HD (Huge)."
+
+[[races]]
+id = "Toad"
+name = "Toad"
+branch_axis = "base"
+size = "D"
+speed_feet = 5
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+ability_adjustments = { STR = -9, DEX = 2, INT = -9, WIS = 4, CHA = -6 }
+vision = ["Low-Light"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.282", reason = "Toad racial skill bonus" } } }, source = { source = "Monster Manual, p.282", reason = "Toad racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Amphibious" }, source = { source = "Monster Manual, p.282", reason = "Toad special ability" } },
+]
+page = 282
+summary = "Diminutive Animal; Hit Dice: 1/4 d8 (1 hp); Speed: 5 ft.; AC: 15 (+4 size, +1 Dex), touch 15, flat-footed 14; Attacks: —; Space/Reach: 1 ft./0 ft.; SQ: Amphibious, low-light vision; Saves: Fort +2, Ref +3, Will +2; Abilities: Str 1, Dex 12, Con 11, Int 1, Wis 14, Cha 4; Skills: Hide +21 (+4 racial), Listen +4, Spot +4; Feats: Alertness; CR 1/10; Advancement: —."
+
+[[races]]
+id = "Weasel"
+name = "Weasel"
+branch_axis = "base"
+size = "T"
+speed_feet = 20
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+ability_adjustments = { STR = -8, DEX = 4, INT = -8, WIS = 2, CHA = -6 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.282", reason = "Weasel racial skill bonus" } } }, source = { source = "Monster Manual, p.282", reason = "Weasel racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.282", reason = "Weasel racial skill bonus" } } }, source = { source = "Monster Manual, p.282", reason = "Weasel racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.282", reason = "Weasel racial skill bonus" } } }, source = { source = "Monster Manual, p.282", reason = "Weasel racial skill bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.282", reason = "Weasel racial bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Attach" }, source = { source = "Monster Manual, p.282", reason = "Weasel special ability" } },
+]
+page = 282
+summary = "Tiny Animal; Hit Dice: 1/2 d8 (2 hp); Speed: 20 ft., climb 20 ft.; AC: 14 (+2 size, +2 Dex), touch 14, flat-footed 12; Attacks: Bite +4 melee (1d3-4); Space/Reach: 2-1/2 ft./0 ft.; SA: Attach; SQ: Low-light vision, scent; Saves: Fort +2, Ref +4, Will +1; Abilities: Str 3, Dex 15, Con 10, Int 2, Wis 12, Cha 5; Skills: Balance +10 (+8 racial), Climb +10 (+8 racial, take 10, Dex-based), Escape Artist +4, Hide +11, Move Silently +8 (+4 racial), Spot +3; Feats: Agile, Weapon Finesse (B); CR 1/4; Advancement: —."
+
+[[races]]
+id = "Whale (Baleen)"
+name = "Baleen Whale"
+species_family = "Whale"
+branch_axis = "subrace"
+counts_as = ["Whale"]
+size = "G"
+speed_feet = 0
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+ability_adjustments = { STR = 24, DEX = 2, CON = 12, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light", "Blindsight (120 ft.)"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.282", reason = "Baleen Whale natural armor" } } }, source = { source = "Monster Manual, p.282", reason = "Baleen Whale natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.282", reason = "Baleen Whale racial skill bonus" } } }, source = { source = "Monster Manual, p.282", reason = "Baleen Whale racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.282", reason = "Baleen Whale racial skill bonus" } } }, source = { source = "Monster Manual, p.282", reason = "Baleen Whale racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.282", reason = "Baleen Whale racial skill bonus" } } }, source = { source = "Monster Manual, p.282", reason = "Baleen Whale racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Blindsight (120 ft.)" }, source = { source = "Monster Manual, p.282", reason = "Baleen Whale special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Hold Breath" }, source = { source = "Monster Manual, p.282", reason = "Baleen Whale special ability" } },
+]
+page = 282
+summary = "Gargantuan Animal; Hit Dice: 12d8+72 (126 hp); Speed: Swim 40 ft.; AC: 16 (-4 size, +1 Dex, +9 natural), touch 7, flat-footed 15; Attacks: Tail slap +17 melee (1d8+18); Space/Reach: 20 ft./15 ft.; SQ: Blindsight 120 ft., hold breath (8 x Con rounds), low-light vision; Saves: Fort +14, Ref +9, Will +5; Abilities: Str 35, Dex 13, Con 22, Int 2, Wis 12, Cha 6; Skills: Listen +15* (+4 racial), Spot +14* (+4 racial; Listen/Spot bonuses lost if blindsight negated), Swim +20 (+8 racial, take 10); Feats: Alertness, Diehard, Endurance, Toughness (x2); CR 6; Advancement: 13-18 HD (Gargantuan); 19-36 HD (Colossal)."
+
+[[races]]
+id = "Whale (Cachalot)"
+name = "Cachalot Whale"
+species_family = "Whale"
+branch_axis = "subrace"
+counts_as = ["Whale"]
+size = "G"
+speed_feet = 0
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+ability_adjustments = { STR = 24, DEX = 2, CON = 14, INT = -8, WIS = 4, CHA = -4 }
+vision = ["Low-Light", "Blindsight (120 ft.)"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.283", reason = "Cachalot Whale natural armor" } } }, source = { source = "Monster Manual, p.283", reason = "Cachalot Whale natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.283", reason = "Cachalot Whale racial skill bonus" } } }, source = { source = "Monster Manual, p.283", reason = "Cachalot Whale racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.283", reason = "Cachalot Whale racial skill bonus" } } }, source = { source = "Monster Manual, p.283", reason = "Cachalot Whale racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.283", reason = "Cachalot Whale racial skill bonus" } } }, source = { source = "Monster Manual, p.283", reason = "Cachalot Whale racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Blindsight (120 ft.)" }, source = { source = "Monster Manual, p.283", reason = "Cachalot Whale special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Hold Breath" }, source = { source = "Monster Manual, p.283", reason = "Cachalot Whale special ability" } },
+]
+page = 283
+summary = "Gargantuan Animal; Hit Dice: 12d8+84 (138 hp); Speed: Swim 40 ft.; AC: 16 (-4 size, +1 Dex, +9 natural), touch 7, flat-footed 15; Attacks: Bite +17 melee (4d6+12), tail slap +12 melee (1d8+6); Space/Reach: 20 ft./15 ft.; SQ: Blindsight 120 ft., hold breath (8 x Con rounds), low-light vision; Saves: Fort +15, Ref +9, Will +6; Abilities: Str 35, Dex 13, Con 24, Int 2, Wis 14, Cha 6; Skills: Listen +15* (+4 racial), Spot +14* (+4 racial; Listen/Spot bonuses lost if blindsight negated), Swim +20 (+8 racial, take 10); Feats: Alertness, Diehard, Endurance, Improved Natural Attack (bite), Toughness; CR 7; Advancement: 13-18 HD (Gargantuan); 19-36 HD (Colossal)."
+
+[[races]]
+id = "Whale (Orca)"
+name = "Orca Whale"
+species_family = "Whale"
+branch_axis = "subrace"
+counts_as = ["Whale"]
+size = "H"
+speed_feet = 0
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+ability_adjustments = { STR = 16, DEX = 4, CON = 10, INT = -8, WIS = 4, CHA = -4 }
+vision = ["Low-Light", "Blindsight (120 ft.)"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.283", reason = "Orca Whale natural armor" } } }, source = { source = "Monster Manual, p.283", reason = "Orca Whale natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.283", reason = "Orca Whale racial skill bonus" } } }, source = { source = "Monster Manual, p.283", reason = "Orca Whale racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.283", reason = "Orca Whale racial skill bonus" } } }, source = { source = "Monster Manual, p.283", reason = "Orca Whale racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.283", reason = "Orca Whale racial skill bonus" } } }, source = { source = "Monster Manual, p.283", reason = "Orca Whale racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Blindsight (120 ft.)" }, source = { source = "Monster Manual, p.283", reason = "Orca Whale special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Hold Breath" }, source = { source = "Monster Manual, p.283", reason = "Orca Whale special ability" } },
+]
+page = 283
+summary = "Huge Animal; Hit Dice: 9d8+45 (85 hp); Speed: Swim 50 ft.; AC: 16 (-2 size, +2 Dex, +6 natural), touch 10, flat-footed 14; Attacks: Bite +12 melee (2d6+12); Space/Reach: 15 ft./10 ft.; SQ: Blindsight 120 ft., hold breath (8 x Con rounds), low-light vision; Saves: Fort +11, Ref +8, Will +5; Abilities: Str 27, Dex 15, Con 21, Int 2, Wis 14, Cha 6; Skills: Listen +14* (+4 racial), Spot +14* (+4 racial; Listen/Spot bonuses lost if blindsight negated), Swim +16 (+8 racial, take 10); Feats: Alertness, Endurance, Run, Toughness; CR 5; Advancement: 10-13 HD (Huge); 14-27 HD (Gargantuan)."
+
+[[races]]
+id = "Wolf"
+name = "Wolf"
+branch_axis = "base"
+size = "M"
+speed_feet = 50
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+ability_adjustments = { STR = 2, DEX = 4, CON = 4, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.283", reason = "Wolf natural armor" } } }, source = { source = "Monster Manual, p.283", reason = "Wolf natural armor" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "track" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.283", reason = "Wolf racial bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Trip" }, source = { source = "Monster Manual, p.283", reason = "Wolf special ability" } },
+]
+page = 283
+summary = "Medium Animal; Hit Dice: 2d8+4 (13 hp); Speed: 50 ft.; AC: 14 (+2 Dex, +2 natural), touch 12, flat-footed 12; Attacks: Bite +3 melee (1d6+1); Space/Reach: 5 ft./5 ft.; SA: Trip (+1 check modifier); SQ: Low-light vision, scent; Saves: Fort +5, Ref +5, Will +1; Abilities: Str 13, Dex 15, Con 15, Int 2, Wis 12, Cha 6; Skills: Hide +2, Listen +3, Move Silently +3, Spot +3, Survival +1* (+4 tracking by scent); Feats: Track (B), Weapon Focus (bite); CR 1; Advancement: 3 HD (Medium); 4-6 HD (Large)."
+
+[[races]]
+id = "Wolverine"
+name = "Wolverine"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Animal"
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+ability_adjustments = { STR = 4, DEX = 4, CON = 8, INT = -8, WIS = 2 }
+vision = ["Low-Light", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.283", reason = "Wolverine natural armor" } } }, source = { source = "Monster Manual, p.283", reason = "Wolverine natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.283", reason = "Wolverine racial skill bonus" } } }, source = { source = "Monster Manual, p.283", reason = "Wolverine racial skill bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "track" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.283", reason = "Wolverine racial bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Rage" }, source = { source = "Monster Manual, p.283", reason = "Wolverine special ability" } },
+]
+page = 283
+summary = "Medium Animal; Hit Dice: 3d8+12 (25 hp); Speed: 30 ft., burrow 10 ft., climb 10 ft.; AC: 14 (+2 Dex, +2 natural), touch 12, flat-footed 12; Attacks: 2 claws +4 melee (1d4+2), bite -1 melee (1d6+1); Space/Reach: 5 ft./5 ft.; SA: Rage (+4 Str, +4 Con, -2 AC when damaged, cannot end voluntarily); SQ: Low-light vision, scent; Saves: Fort +7, Ref +5, Will +2; Abilities: Str 14, Dex 15, Con 19, Int 2, Wis 12, Cha 10; Skills: Climb +10 (+8 racial, take 10), Listen +6, Spot +6; Feats: Alertness, Toughness, Track (B); CR 2; Advancement: 4-5 HD (Medium)."
+
+# Appendix II: Vermin (30 entries, MM1 pp. 284-288)
+
+[[races]]
+id = "Giant Ant (Worker)"
+name = "Giant Ant, Worker"
+species_family = "Giant Ant"
+branch_axis = "subrace"
+counts_as = ["Giant Ant"]
+size = "M"
+speed_feet = 50
+creature_type = "Vermin"
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+ability_adjustments = { CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.284", reason = "Giant Ant, Worker natural armor" } } }, source = { source = "Monster Manual, p.284", reason = "Giant Ant, Worker natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.284", reason = "Giant Ant, Worker racial skill bonus" } } }, source = { source = "Monster Manual, p.284", reason = "Giant Ant, Worker racial skill bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "track" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.284", reason = "Giant Ant, Worker racial bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab" }, source = { source = "Monster Manual, p.284", reason = "Giant Ant, Worker special ability" } },
+]
+page = 284
+summary = "Medium Vermin (Mindless); Hit Dice: 2d8 (9 hp); Speed: 50 ft., climb 20 ft.; AC: 17 (+7 natural), touch 10, flat-footed 17; Attacks: Bite +1 melee (1d6); Space/Reach: 5 ft./5 ft.; SA: Improved grab; SQ: Darkvision 60 ft., scent, vermin traits (immune to mind-affecting effects, Int —); Saves: Fort +3, Ref +0, Will +0; Abilities: Str 10, Dex 10, Con 10, Int —, Wis 11, Cha 9; Skills: Climb +8 (+8 racial, take 10), Survival +0* (+4 tracking by scent); Feats: Track (B); CR 1; Advancement: 3-4 HD (Medium); 5-6 HD (Large)."
+
+[[races]]
+id = "Giant Ant (Soldier)"
+name = "Giant Ant, Soldier"
+species_family = "Giant Ant"
+branch_axis = "subrace"
+counts_as = ["Giant Ant"]
+size = "M"
+speed_feet = 50
+creature_type = "Vermin"
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+ability_adjustments = { STR = 4, CON = 2, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.284", reason = "Giant Ant, Soldier natural armor" } } }, source = { source = "Monster Manual, p.284", reason = "Giant Ant, Soldier natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.284", reason = "Giant Ant, Soldier racial skill bonus" } } }, source = { source = "Monster Manual, p.284", reason = "Giant Ant, Soldier racial skill bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "track" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.284", reason = "Giant Ant, Soldier racial bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Acid Sting" }, source = { source = "Monster Manual, p.284", reason = "Giant Ant, Soldier special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab" }, source = { source = "Monster Manual, p.284", reason = "Giant Ant, Soldier special ability" } },
+]
+page = 284
+summary = "Medium Vermin (Mindless); Hit Dice: 2d8+2 (11 hp); Speed: 50 ft., climb 20 ft.; AC: 17 (+7 natural), touch 10, flat-footed 17; Attacks: Bite +3 melee (2d4+3); Space/Reach: 5 ft./5 ft.; SA: Improved grab, acid sting (+3 grapple sting, 1d4+1 piercing + 1d4 acid); SQ: Darkvision 60 ft., scent, vermin traits (immune to mind-affecting effects, Int —); Saves: Fort +4, Ref +0, Will +1; Abilities: Str 14, Dex 10, Con 13, Int —, Wis 13, Cha 11; Skills: Climb +10 (+8 racial, take 10), Survival +1* (+4 tracking by scent); Feats: Track (B); CR 2; Advancement: 3-4 HD (Medium); 5-6 HD (Large)."
+
+[[races]]
+id = "Giant Ant (Queen)"
+name = "Giant Ant, Queen"
+species_family = "Giant Ant"
+branch_axis = "subrace"
+counts_as = ["Giant Ant"]
+size = "L"
+speed_feet = 40
+creature_type = "Vermin"
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+ability_adjustments = { STR = 6, DEX = -2, CON = 2, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Scent"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.284", reason = "Giant Ant, Queen natural armor" } } }, source = { source = "Monster Manual, p.284", reason = "Giant Ant, Queen natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.284", reason = "Giant Ant, Queen racial skill bonus" } } }, source = { source = "Monster Manual, p.284", reason = "Giant Ant, Queen racial skill bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "track" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.284", reason = "Giant Ant, Queen racial bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab" }, source = { source = "Monster Manual, p.284", reason = "Giant Ant, Queen special ability" } },
+]
+page = 284
+summary = "Large Vermin (Mindless); Hit Dice: 4d8+8 (26 hp); Speed: 40 ft.; AC: 17 (-1 size, -1 Dex, +9 natural), touch 8, flat-footed 17; Attacks: Bite +5 melee (2d6+4); Space/Reach: 10 ft./5 ft.; SA: Improved grab; SQ: Darkvision 60 ft., scent, vermin traits (immune to mind-affecting effects, Int —); Saves: Fort +5, Ref +0, Will +2; Abilities: Str 16, Dex 9, Con 13, Int —, Wis 13, Cha 11; Skills: Climb +11 (+8 racial, take 10), Survival +1* (+4 tracking by scent); Feats: Track (B); CR 2; Advancement: 5-6 HD (Large); 7-8 HD (Huge)."
+
+[[races]]
+id = "Giant Bee"
+name = "Giant Bee"
+branch_axis = "base"
+size = "M"
+speed_feet = 20
+creature_type = "Vermin"
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+ability_adjustments = { DEX = 4, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.284", reason = "Giant Bee natural armor" } } }, source = { source = "Monster Manual, p.284", reason = "Giant Bee natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.284", reason = "Giant Bee racial skill bonus" } } }, source = { source = "Monster Manual, p.284", reason = "Giant Bee racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison" }, source = { source = "Monster Manual, p.284", reason = "Giant Bee special ability" } },
+]
+page = 284
+summary = "Medium Vermin (Mindless); Hit Dice: 3d8 (13 hp); Speed: 20 ft., fly 80 ft. (good); AC: 14 (+2 Dex, +2 natural), touch 12, flat-footed 12; Attacks: Sting +2 melee (1d4 plus poison); Space/Reach: 5 ft./5 ft.; SA: Poison (Fort DC 11, 1d4 Con/1d4 Con; bee dies after stinging); SQ: Darkvision 60 ft., vermin traits (immune to mind-affecting effects, Int —); Saves: Fort +3, Ref +3, Will +2; Abilities: Str 11, Dex 14, Con 11, Int —, Wis 12, Cha 9; Skills: Spot +5 (+4 racial), Survival +1* (+4 orientation); Feats: —; CR 1; Advancement: 4-6 HD (Medium); 7-9 HD (Large)."
+
+[[races]]
+id = "Giant Bombardier Beetle"
+name = "Giant Bombardier Beetle"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Vermin"
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+ability_adjustments = { STR = 2, CON = 4, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.284", reason = "Giant Bombardier Beetle natural armor" } } }, source = { source = "Monster Manual, p.284", reason = "Giant Bombardier Beetle natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Acid Spray" }, source = { source = "Monster Manual, p.284", reason = "Giant Bombardier Beetle special ability" } },
+]
+page = 284
+summary = "Medium Vermin (Mindless); Hit Dice: 2d8+4 (13 hp); Speed: 30 ft.; AC: 16 (+6 natural), touch 10, flat-footed 16; Attacks: Bite +2 melee (1d4+1); Space/Reach: 5 ft./5 ft.; SA: Acid spray (10-ft. cone, 1d4+2 acid, Fort DC 13 half); SQ: Darkvision 60 ft., vermin traits (immune to mind-affecting effects, Int —); Saves: Fort +5, Ref +0, Will +0; Abilities: Str 13, Dex 10, Con 14, Int —, Wis 10, Cha 9; Skills: —; Feats: —; CR 2; Advancement: 3-4 HD (Medium); 5-6 HD (Large)."
+
+[[races]]
+id = "Giant Fire Beetle"
+name = "Giant Fire Beetle"
+branch_axis = "base"
+size = "S"
+speed_feet = 30
+creature_type = "Vermin"
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+ability_adjustments = { CHA = -4 }
+vision = ["Darkvision (60 ft.)"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.285", reason = "Giant Fire Beetle natural armor" } } }, source = { source = "Monster Manual, p.285", reason = "Giant Fire Beetle natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Luminous Glands" }, source = { source = "Monster Manual, p.285", reason = "Giant Fire Beetle special ability" } },
+]
+page = 285
+summary = "Small Vermin (Mindless); Hit Dice: 1d8 (4 hp); Speed: 30 ft.; AC: 16 (+1 size, +5 natural), touch 11, flat-footed 16; Attacks: Bite +1 melee (2d4); Space/Reach: 5 ft./5 ft.; SQ: Darkvision 60 ft., luminous glands (10-ft. light radius, persists 1d6 days after death), vermin traits (immune to mind-affecting effects, Int —); Saves: Fort +2, Ref +0, Will +0; Abilities: Str 10, Dex 11, Con 11, Int —, Wis 10, Cha 7; Skills: —; Feats: —; CR 1/3; Advancement: 2-3 HD (Small)."
+
+[[races]]
+id = "Giant Stag Beetle"
+name = "Giant Stag Beetle"
+branch_axis = "base"
+size = "L"
+speed_feet = 20
+creature_type = "Vermin"
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 8
+ability_adjustments = { STR = 12, CON = 6, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.285", reason = "Giant Stag Beetle natural armor" } } }, source = { source = "Monster Manual, p.285", reason = "Giant Stag Beetle natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Trample" }, source = { source = "Monster Manual, p.285", reason = "Giant Stag Beetle special ability" } },
+]
+page = 285
+summary = "Large Vermin (Mindless); Hit Dice: 7d8+21 (52 hp); Speed: 20 ft.; AC: 19 (-1 size, +10 natural), touch 9, flat-footed 19; Attacks: Bite +10 melee (4d6+9); Space/Reach: 10 ft./5 ft.; SA: Trample 2d8+9 (Ref DC 19 half); SQ: Darkvision 60 ft., vermin traits (immune to mind-affecting effects, Int —); Saves: Fort +8, Ref +2, Will +2; Abilities: Str 23, Dex 10, Con 17, Int —, Wis 10, Cha 9; Skills: —; Feats: —; CR 4; Advancement: 8-10 HD (Large); 11-21 HD (Huge)."
+
+[[races]]
+id = "Giant Praying Mantis"
+name = "Giant Praying Mantis"
+branch_axis = "base"
+size = "L"
+speed_feet = 20
+creature_type = "Vermin"
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+ability_adjustments = { STR = 8, DEX = -2, CON = 4, WIS = 4 }
+vision = ["Darkvision (60 ft.)"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.285", reason = "Giant Praying Mantis natural armor" } } }, source = { source = "Monster Manual, p.285", reason = "Giant Praying Mantis natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.285", reason = "Giant Praying Mantis racial skill bonus" } } }, source = { source = "Monster Manual, p.285", reason = "Giant Praying Mantis racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.285", reason = "Giant Praying Mantis racial skill bonus" } } }, source = { source = "Monster Manual, p.285", reason = "Giant Praying Mantis racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab" }, source = { source = "Monster Manual, p.285", reason = "Giant Praying Mantis special ability" } },
+]
+page = 285
+summary = "Large Vermin (Mindless); Hit Dice: 4d8+8 (26 hp); Speed: 20 ft., fly 40 ft. (poor); AC: 14 (-1 size, -1 Dex, +6 natural), touch 8, flat-footed 14; Attacks: Claws +6 melee (1d8+4), bite +1 melee (1d6+2); Space/Reach: 10 ft./5 ft.; SA: Improved grab; SQ: Darkvision 60 ft., vermin traits (immune to mind-affecting effects, Int —); Saves: Fort +6, Ref +0, Will +3; Abilities: Str 19, Dex 8, Con 15, Int —, Wis 14, Cha 11; Skills: Hide -1* (+4 racial, +12 in foliage), Spot +6 (+4 racial); Feats: —; CR 3; Advancement: 5-8 HD (Large); 9-12 HD (Huge)."
+
+[[races]]
+id = "Giant Wasp"
+name = "Giant Wasp"
+branch_axis = "base"
+size = "L"
+speed_feet = 20
+creature_type = "Vermin"
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+ability_adjustments = { STR = 8, DEX = 2, CON = 4, WIS = 2 }
+vision = ["Darkvision (60 ft.)"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.285", reason = "Giant Wasp natural armor" } } }, source = { source = "Monster Manual, p.285", reason = "Giant Wasp natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.285", reason = "Giant Wasp racial skill bonus" } } }, source = { source = "Monster Manual, p.285", reason = "Giant Wasp racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison" }, source = { source = "Monster Manual, p.285", reason = "Giant Wasp special ability" } },
+]
+page = 285
+summary = "Large Vermin (Mindless); Hit Dice: 5d8+10 (32 hp); Speed: 20 ft., fly 60 ft. (good); AC: 14 (-1 size, +1 Dex, +4 natural), touch 10, flat-footed 13; Attacks: Sting +6 melee (1d3+6 plus poison); Space/Reach: 10 ft./5 ft.; SA: Poison (Fort DC 14, 1d6 Dex/1d6 Dex); SQ: Darkvision 60 ft., vermin traits (immune to mind-affecting effects, Int —); Saves: Fort +6, Ref +2, Will +2; Abilities: Str 19, Dex 12, Con 14, Int —, Wis 13, Cha 11; Skills: Spot +9 (+8 racial), Survival +1* (+4 orientation); Feats: —; CR 3; Advancement: 6-8 HD (Large); 9-15 HD (Huge)."
+
+[[tiered_species]]
+species_id = "monstrous_centipede"
+species_family = "Monstrous Centipede"
+chassis = "size_tier"
+creature_type = "Vermin"
+counts_as = ["Monstrous Centipede"]
+speed_feet = 40
+racial_hit_die = 8
+vision = ["Darkvision (60 ft.)"]
+natural_armor_reason = "{name} natural armor"
+page = 287
+source_book = "Monster Manual"
+base_effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "{source}", reason = "{name} racial skill bonus" } } }, source = { source = "{source}", reason = "{name} racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "{source}", reason = "{name} racial skill bonus" } } }, source = { source = "{source}", reason = "{name} racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "{source}", reason = "{name} racial skill bonus" } } }, source = { source = "{source}", reason = "{name} racial skill bonus" } },
+]
+scoped_effects = [
+  { min_tier = 0, max_tier = 3, effect = { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "{source}", reason = "{name} racial bonus feat" } } },
+]
+post_effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison" }, source = { source = "{source}", reason = "{name} special ability" } },
+]
+tiers = [
+  { id = "Monstrous Centipede (Tiny)", name = "Monstrous Centipede, Tiny", tier_label = "Tiny", size = "T", racial_hd = 1, speed_feet = 20, ability_adjustments = { STR = -9, DEX = 4, CHA = -8 }, summary = "Tiny Vermin (Mindless); Hit Dice: 1/4 d8 (1 hp); Speed: 20 ft., climb 20 ft.; AC: 14 (+2 size, +2 Dex), touch 14, flat-footed 12; Attacks: Bite +4 melee (1d3-5 plus poison); Space/Reach: 2-1/2 ft./0 ft.; SA: Poison (Fort DC 10, 1d2 Dex/1d2 Dex); SQ: Darkvision 60 ft., vermin traits (immune to mind-affecting effects, Int —); Saves: Fort +2, Ref +2, Will +0; Abilities: Str 1, Dex 15, Con 10, Int —, Wis 10, Cha 2; Skills: Climb +10 (+8 racial, take 10, Str or Dex), Hide +18 (+8 racial), Spot +4 (+4 racial); Feats: Weapon Finesse (B); CR 1/8; Advancement: —." },
+  { id = "Monstrous Centipede (Small)", name = "Monstrous Centipede, Small", tier_label = "Small", size = "S", racial_hd = 1, speed_feet = 30, natural_armor = 1, ability_adjustments = { STR = -6, DEX = 4, CHA = -8 }, summary = "Small Vermin (Mindless); Hit Dice: 1/2 d8 (2 hp); Speed: 30 ft., climb 30 ft.; AC: 14 (+1 size, +2 Dex, +1 natural), touch 13, flat-footed 12; Attacks: Bite +3 melee (1d4-3 plus poison); Space/Reach: 5 ft./5 ft.; SA: Poison (Fort DC 10, 1d2 Dex/1d2 Dex); SQ: Darkvision 60 ft., vermin traits (immune to mind-affecting effects, Int —); Saves: Fort +2, Ref +2, Will +0; Abilities: Str 5, Dex 15, Con 10, Int —, Wis 10, Cha 2; Skills: Climb +10 (+8 racial, take 10, Str or Dex), Hide +14 (+8 racial), Spot +4 (+4 racial); Feats: Weapon Finesse (B); CR 1/4; Advancement: —." },
+  { id = "Monstrous Centipede (Medium)", name = "Monstrous Centipede, Medium", tier_label = "Medium", size = "M", racial_hd = 1, natural_armor = 2, ability_adjustments = { STR = -2, DEX = 4, CHA = -8 }, summary = "Medium Vermin (Mindless); Hit Dice: 1d8 (4 hp); Speed: 40 ft., climb 40 ft.; AC: 14 (+2 Dex, +2 natural), touch 12, flat-footed 12; Attacks: Bite +2 melee (1d6-1 plus poison); Space/Reach: 5 ft./5 ft.; SA: Poison (Fort DC 10, 1d3 Dex/1d3 Dex); SQ: Darkvision 60 ft., vermin traits (immune to mind-affecting effects, Int —); Saves: Fort +2, Ref +2, Will +0; Abilities: Str 9, Dex 15, Con 10, Int —, Wis 10, Cha 2; Skills: Climb +10 (+8 racial, take 10, Str or Dex), Hide +10 (+8 racial), Spot +4 (+4 racial); Feats: Weapon Finesse (B); CR 1/2; Advancement: 2 HD (Medium)." },
+  { id = "Monstrous Centipede (Large)", name = "Monstrous Centipede, Large", tier_label = "Large", size = "L", racial_hd = 3, natural_armor = 3, ability_adjustments = { STR = 2, DEX = 4, CHA = -8 }, summary = "Large Vermin (Mindless); Hit Dice: 3d8 (13 hp); Speed: 40 ft., climb 40 ft.; AC: 14 (-1 size, +2 Dex, +3 natural), touch 11, flat-footed 12; Attacks: Bite +3 melee (1d8+1 plus poison); Space/Reach: 10 ft./5 ft.; SA: Poison (Fort DC 11, 1d4 Dex/1d4 Dex); SQ: Darkvision 60 ft., vermin traits (immune to mind-affecting effects, Int —); Saves: Fort +3, Ref +3, Will +1; Abilities: Str 13, Dex 15, Con 10, Int —, Wis 10, Cha 2; Skills: Climb +10 (+8 racial, take 10, Str or Dex), Hide +6 (+8 racial), Spot +4 (+4 racial); Feats: Weapon Finesse (B); CR 1; Advancement: 4-5 HD (Large)." },
+  { id = "Monstrous Centipede (Huge)", name = "Monstrous Centipede, Huge", tier_label = "Huge", size = "H", racial_hd = 6, natural_armor = 6, ability_adjustments = { STR = 6, DEX = 4, CON = 2, CHA = -8 }, summary = "Huge Vermin (Mindless); Hit Dice: 6d8+6 (33 hp); Speed: 40 ft., climb 40 ft.; AC: 16 (-2 size, +2 Dex, +6 natural), touch 10, flat-footed 14; Attacks: Bite +5 melee (2d6+4 plus poison); Space/Reach: 15 ft./10 ft.; SA: Poison (Fort DC 14, 1d6 Dex/1d6 Dex); SQ: Darkvision 60 ft., vermin traits (immune to mind-affecting effects, Int —); Saves: Fort +6, Ref +4, Will +2; Abilities: Str 17, Dex 15, Con 12, Int —, Wis 10, Cha 2; Skills: Climb +11 (+8 racial, take 10, Str or Dex), Hide +2 (+8 racial), Spot +4 (+4 racial); Feats: —; CR 2; Advancement: 7-11 HD (Huge)." },
+  { id = "Monstrous Centipede (Gargantuan)", name = "Monstrous Centipede, Gargantuan", tier_label = "Gargantuan", size = "G", racial_hd = 12, natural_armor = 10, ability_adjustments = { STR = 12, DEX = 4, CON = 2, CHA = -8 }, summary = "Gargantuan Vermin (Mindless); Hit Dice: 12d8+12 (66 hp); Speed: 40 ft., climb 40 ft.; AC: 18 (-4 size, +2 Dex, +10 natural), touch 8, flat-footed 16; Attacks: Bite +11 melee (2d8+9 plus poison); Space/Reach: 20 ft./15 ft.; SA: Poison (Fort DC 17, 1d8 Dex/1d8 Dex); SQ: Darkvision 60 ft., vermin traits (immune to mind-affecting effects, Int —); Saves: Fort +9, Ref +6, Will +4; Abilities: Str 23, Dex 15, Con 12, Int —, Wis 10, Cha 2; Skills: Climb +14 (+8 racial, take 10, Str or Dex), Hide -2 (+8 racial), Spot +4 (+4 racial); Feats: —; CR 6; Advancement: 13-23 HD (Gargantuan)." },
+  { id = "Monstrous Centipede (Colossal)", name = "Monstrous Centipede, Colossal", tier_label = "Colossal", size = "C", racial_hd = 24, natural_armor = 16, ability_adjustments = { STR = 16, DEX = 2, CON = 2, CHA = -8 }, summary = "Colossal Vermin (Mindless); Hit Dice: 24d8+24 (132 hp); Speed: 40 ft., climb 40 ft.; AC: 19 (-8 size, +1 Dex, +16 natural), touch 3, flat-footed 18; Attacks: Bite +18 melee (4d6+12 plus poison); Space/Reach: 30 ft./20 ft.; SA: Poison (Fort DC 23, 2d6 Dex/2d6 Dex); SQ: Darkvision 60 ft., vermin traits (immune to mind-affecting effects, Int —); Saves: Fort +15, Ref +9, Will +8; Abilities: Str 27, Dex 13, Con 12, Int —, Wis 10, Cha 2; Skills: Climb +16 (+8 racial, take 10, Str or Dex), Hide -7 (+8 racial), Spot +4 (+4 racial); Feats: —; CR 9; Advancement: 25-48 HD (Colossal)." },
+]
+
+[[tiered_species]]
+species_id = "monstrous_scorpion"
+species_family = "Monstrous Scorpion"
+chassis = "size_tier"
+creature_type = "Vermin"
+counts_as = ["Monstrous Scorpion"]
+speed_feet = 50
+racial_hit_die = 8
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+natural_armor_reason = "{name} natural armor"
+page = 287
+source_book = "Monster Manual"
+base_effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "{source}", reason = "{name} racial skill bonus" } } }, source = { source = "{source}", reason = "{name} racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "{source}", reason = "{name} racial skill bonus" } } }, source = { source = "{source}", reason = "{name} racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "{source}", reason = "{name} racial skill bonus" } } }, source = { source = "{source}", reason = "{name} racial skill bonus" } },
+]
+scoped_effects = [
+  { min_tier = 0, max_tier = 1, effect = { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "{source}", reason = "{name} racial bonus feat" } } },
+]
+post_effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Constrict" }, source = { source = "{source}", reason = "{name} special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab" }, source = { source = "{source}", reason = "{name} special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison" }, source = { source = "{source}", reason = "{name} special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Tremorsense (60 ft.)" }, source = { source = "{source}", reason = "{name} special ability" } },
+]
+tiers = [
+  { id = "Monstrous Scorpion (Tiny)", name = "Monstrous Scorpion, Tiny", tier_label = "Tiny", size = "T", racial_hd = 1, speed_feet = 20, natural_armor = 2, ability_adjustments = { STR = -8, CON = 4, CHA = -8 }, summary = "Tiny Vermin (Mindless); Hit Dice: 1/2 d8+2 (4 hp); Speed: 20 ft.; AC: 14 (+2 size, +2 natural), touch 12, flat-footed 14; Attacks: 2 claws +2 melee (1d2-4), sting -3 melee (1d2-4 plus poison); Space/Reach: 2-1/2 ft./0 ft.; SA: Constrict (1d2-4), improved grab (Str or Dex for grapple), poison (Fort DC 12, 1d2 Con/1d2 Con); SQ: Darkvision 60 ft., tremorsense 60 ft., vermin traits (immune to mind-affecting effects, Int —); Saves: Fort +4, Ref +0, Will +0; Abilities: Str 3, Dex 10, Con 14, Int —, Wis 10, Cha 2; Skills: Climb +0 (+4 racial), Hide +12 (+4 racial), Spot +4 (+4 racial); Feats: Weapon Finesse (B); CR 1/4; Advancement: —." },
+  { id = "Monstrous Scorpion (Small)", name = "Monstrous Scorpion, Small", tier_label = "Small", size = "S", racial_hd = 1, speed_feet = 30, natural_armor = 3, ability_adjustments = { STR = -2, CON = 4, CHA = -8 }, summary = "Small Vermin (Mindless); Hit Dice: 1d8+2 (6 hp); Speed: 30 ft.; AC: 14 (+1 size, +3 natural), touch 11, flat-footed 14; Attacks: 2 claws +1 melee (1d3-1), sting -4 melee (1d3-1 plus poison); Space/Reach: 5 ft./5 ft.; SA: Constrict (1d3-1), improved grab (Str or Dex for grapple), poison (Fort DC 12, 1d2 Con/1d2 Con); SQ: Darkvision 60 ft., tremorsense 60 ft., vermin traits (immune to mind-affecting effects, Int —); Saves: Fort +4, Ref +0, Will +0; Abilities: Str 9, Dex 10, Con 14, Int —, Wis 10, Cha 2; Skills: Climb +3 (+4 racial), Hide +8 (+4 racial), Spot +4 (+4 racial); Feats: Weapon Finesse (B); CR 1/2; Advancement: —." },
+  { id = "Monstrous Scorpion (Medium)", name = "Monstrous Scorpion, Medium", tier_label = "Medium", size = "M", racial_hd = 2, speed_feet = 40, natural_armor = 4, ability_adjustments = { STR = 2, CON = 4, CHA = -8 }, summary = "Medium Vermin (Mindless); Hit Dice: 2d8+4 (13 hp); Speed: 40 ft.; AC: 14 (+4 natural), touch 10, flat-footed 14; Attacks: 2 claws +2 melee (1d4+1), sting -3 melee (1d4 plus poison); Space/Reach: 5 ft./5 ft.; SA: Constrict (1d4+1), improved grab (Str or Dex for grapple), poison (Fort DC 13, 1d3 Con/1d3 Con); SQ: Darkvision 60 ft., tremorsense 60 ft., vermin traits (immune to mind-affecting effects, Int —); Saves: Fort +5, Ref +0, Will +0; Abilities: Str 13, Dex 10, Con 14, Int —, Wis 10, Cha 2; Skills: Climb +5 (+4 racial), Hide +4 (+4 racial), Spot +4 (+4 racial); Feats: —; CR 1; Advancement: 3-4 HD (Medium)." },
+  { id = "Monstrous Scorpion (Large)", name = "Monstrous Scorpion, Large", tier_label = "Large", size = "L", racial_hd = 5, natural_armor = 7, ability_adjustments = { STR = 8, CON = 4, CHA = -8 }, summary = "Large Vermin (Mindless); Hit Dice: 5d8+10 (32 hp); Speed: 50 ft.; AC: 16 (-1 size, +7 natural), touch 9, flat-footed 16; Attacks: 2 claws +6 melee (1d6+4), sting +1 melee (1d6+2 plus poison); Space/Reach: 10 ft./5 ft.; SA: Constrict (1d6+4), improved grab (Str or Dex for grapple), poison (Fort DC 14, 1d4 Con/1d4 Con); SQ: Darkvision 60 ft., tremorsense 60 ft., vermin traits (immune to mind-affecting effects, Int —); Saves: Fort +6, Ref +1, Will +1; Abilities: Str 19, Dex 10, Con 14, Int —, Wis 10, Cha 2; Skills: Climb +8 (+4 racial), Hide +0 (+4 racial), Spot +4 (+4 racial); Feats: —; CR 3; Advancement: 6-9 HD (Large)." },
+  { id = "Monstrous Scorpion (Huge)", name = "Monstrous Scorpion, Huge", tier_label = "Huge", size = "H", racial_hd = 10, natural_armor = 12, ability_adjustments = { STR = 12, CON = 6, CHA = -8 }, summary = "Huge Vermin (Mindless); Hit Dice: 10d8+30 (75 hp); Speed: 50 ft.; AC: 20 (-2 size, +12 natural), touch 8, flat-footed 20; Attacks: 2 claws +11 melee (1d8+6), sting +6 melee (2d4+3 plus poison); Space/Reach: 15 ft./10 ft.; SA: Constrict (1d8+6), improved grab (Str or Dex for grapple), poison (Fort DC 18, 1d6 Con/1d6 Con); SQ: Darkvision 60 ft., tremorsense 60 ft., vermin traits (immune to mind-affecting effects, Int —); Saves: Fort +10, Ref +3, Will +3; Abilities: Str 23, Dex 10, Con 16, Int —, Wis 10, Cha 2; Skills: Climb +10 (+4 racial), Hide -4 (+4 racial), Spot +4 (+4 racial); Feats: —; CR 7; Advancement: 11-19 HD (Huge)." },
+  { id = "Monstrous Scorpion (Gargantuan)", name = "Monstrous Scorpion, Gargantuan", tier_label = "Gargantuan", size = "G", racial_hd = 20, natural_armor = 18, ability_adjustments = { STR = 20, CON = 6, CHA = -8 }, summary = "Gargantuan Vermin (Mindless); Hit Dice: 20d8+60 (150 hp); Speed: 50 ft.; AC: 24 (-4 size, +18 natural), touch 6, flat-footed 24; Attacks: 2 claws +21 melee (2d6+10), sting +16 melee (2d6+5 plus poison); Space/Reach: 20 ft./15 ft.; SA: Constrict (2d6+10), improved grab (Str or Dex for grapple), poison (Fort DC 23, 1d8 Con/1d8 Con); SQ: Darkvision 60 ft., tremorsense 60 ft., vermin traits (immune to mind-affecting effects, Int —); Saves: Fort +15, Ref +6, Will +6; Abilities: Str 31, Dex 10, Con 16, Int —, Wis 10, Cha 2; Skills: Climb +14 (+4 racial), Hide -8 (+4 racial), Spot +4 (+4 racial); Feats: —; CR 10; Advancement: 21-39 HD (Gargantuan)." },
+  { id = "Monstrous Scorpion (Colossal)", name = "Monstrous Scorpion, Colossal", tier_label = "Colossal", size = "C", racial_hd = 40, natural_armor = 25, ability_adjustments = { STR = 24, DEX = -2, CON = 6, CHA = -8 }, summary = "Colossal Vermin (Mindless); Hit Dice: 40d8+120 (300 hp); Speed: 50 ft.; AC: 26 (-8 size, -1 Dex, +25 natural), touch 1, flat-footed 26; Attacks: 2 claws +34 melee (2d8+12), sting +29 melee (2d8+6 plus poison); Space/Reach: 40 ft./30 ft.; SA: Constrict (2d8+12), improved grab (Str or Dex for grapple), poison (Fort DC 33, 2d6 Con/2d6 Con); SQ: Darkvision 60 ft., tremorsense 60 ft., vermin traits (immune to mind-affecting effects, Int —); Saves: Fort +25, Ref +12, Will +13; Abilities: Str 35, Dex 8, Con 16, Int —, Wis 10, Cha 2; Skills: Climb +16 (+4 racial), Hide -13 (+4 racial), Spot +4 (+4 racial); Feats: —; CR 12; Advancement: 41-60 HD (Colossal)." },
+]
+
+[[tiered_species]]
+species_id = "monstrous_spider"
+species_family = "Monstrous Spider"
+chassis = "size_tier"
+creature_type = "Vermin"
+counts_as = ["Monstrous Spider"]
+speed_feet = 30
+racial_hit_die = 8
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+natural_armor_reason = "{name} natural armor"
+page = 288
+source_book = "Monster Manual"
+base_effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "{source}", reason = "{name} racial skill bonus" } } }, source = { source = "{source}", reason = "{name} racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "{source}", reason = "{name} racial skill bonus" } } }, source = { source = "{source}", reason = "{name} racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "{source}", reason = "{name} racial skill bonus" } } }, source = { source = "{source}", reason = "{name} racial skill bonus" } },
+]
+scoped_effects = [
+  { min_tier = 0, max_tier = 2, effect = { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "{source}", reason = "{name} racial bonus feat" } } },
+]
+post_effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison" }, source = { source = "{source}", reason = "{name} special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Tremorsense (60 ft.)" }, source = { source = "{source}", reason = "{name} special ability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Web" }, source = { source = "{source}", reason = "{name} special ability" } },
+]
+tiers = [
+  { id = "Monstrous Spider (Tiny)", name = "Monstrous Spider, Tiny", tier_label = "Tiny", size = "T", racial_hd = 1, speed_feet = 20, ability_adjustments = { STR = -8, DEX = 6, CHA = -8 }, summary = "Tiny Vermin (Mindless); Hit Dice: 1/2 d8 (2 hp); Speed: 20 ft. (30 ft. hunting), climb 10 ft.; AC: 15 (+2 size, +3 Dex), touch 15, flat-footed 12; Attacks: Bite +5 melee (1d3-4 plus poison); Space/Reach: 2-1/2 ft./0 ft.; SA: Poison (Fort DC 10, 1d2 Str/1d2 Str), web (web-spinning variant: Escape DC 6, Break DC 10, 2 hp); SQ: Darkvision 60 ft., tremorsense 60 ft. (unlimited on webs), vermin traits (immune to mind-affecting effects, Int —); Saves: Fort +2, Ref +3, Will +0; Abilities: Str 3, Dex 17, Con 10, Int —, Wis 10, Cha 2; Skills: Climb +11 (+8 racial, take 10, Str or Dex), Hide +15 (+4 racial; +8 in webs for web-spinning), Jump +6* (+10 racial for hunting), Move Silently +3* (+8 in webs for web-spinning), Spot +4 (+4 racial; +8 racial for hunting); Feats: Weapon Finesse (B); Variants: Hunting (+10 ft. speed, +10 Jump, +8 Spot, no web) vs Web-Spinning (web attack, +8 Hide/Move Silently in webs); CR 1/4; Advancement: —." },
+  { id = "Monstrous Spider (Small)", name = "Monstrous Spider, Small", tier_label = "Small", size = "S", racial_hd = 1, ability_adjustments = { STR = -4, DEX = 6, CHA = -8 }, summary = "Small Vermin (Mindless); Hit Dice: 1d8 (4 hp); Speed: 30 ft. (40 ft. hunting), climb 20 ft.; AC: 14 (+1 size, +3 Dex), touch 14, flat-footed 11; Attacks: Bite +4 melee (1d4-2 plus poison); Space/Reach: 5 ft./5 ft.; SA: Poison (Fort DC 10, 1d3 Str/1d3 Str), web (web-spinning variant: Escape DC 8, Break DC 12, 4 hp); SQ: Darkvision 60 ft., tremorsense 60 ft. (unlimited on webs), vermin traits (immune to mind-affecting effects, Int —); Saves: Fort +2, Ref +3, Will +0; Abilities: Str 7, Dex 17, Con 10, Int —, Wis 10, Cha 2; Skills: Climb +11 (+8 racial, take 10, Str or Dex), Hide +11 (+4 racial; +8 in webs for web-spinning), Jump -2* (+10 racial for hunting), Move Silently +3* (+8 in webs for web-spinning), Spot +4 (+4 racial; +8 racial for hunting); Feats: Weapon Finesse (B); Variants: Hunting (+10 ft. speed, +10 Jump, +8 Spot, no web) vs Web-Spinning (web attack, +8 Hide/Move Silently in webs); CR 1/2; Advancement: —." },
+  { id = "Monstrous Spider (Medium)", name = "Monstrous Spider, Medium", tier_label = "Medium", size = "M", racial_hd = 2, natural_armor = 1, ability_adjustments = { DEX = 6, CON = 2, CHA = -8 }, summary = "Medium Vermin (Mindless); Hit Dice: 2d8+2 (11 hp); Speed: 30 ft. (40 ft. hunting), climb 20 ft.; AC: 14 (+3 Dex, +1 natural), touch 13, flat-footed 11; Attacks: Bite +4 melee (1d6 plus poison); Space/Reach: 5 ft./5 ft.; SA: Poison (Fort DC 12, 1d4 Str/1d4 Str), web (web-spinning variant: Escape DC 10, Break DC 14, 6 hp); SQ: Darkvision 60 ft., tremorsense 60 ft. (unlimited on webs), vermin traits (immune to mind-affecting effects, Int —); Saves: Fort +4, Ref +3, Will +0; Abilities: Str 11, Dex 17, Con 12, Int —, Wis 10, Cha 2; Skills: Climb +11 (+8 racial, take 10, Str or Dex), Hide +7 (+4 racial; +8 in webs for web-spinning), Jump +0* (+10 racial for hunting), Move Silently +3* (+8 in webs for web-spinning), Spot +4 (+4 racial; +8 racial for hunting); Feats: Weapon Finesse (B); Variants: Hunting (+10 ft. speed, +10 Jump, +8 Spot, no web) vs Web-Spinning (web attack, +8 Hide/Move Silently in webs); CR 1; Advancement: 3 HD (Medium)." },
+  { id = "Monstrous Spider (Large)", name = "Monstrous Spider, Large", tier_label = "Large", size = "L", racial_hd = 4, natural_armor = 2, ability_adjustments = { STR = 4, DEX = 6, CON = 2, CHA = -8 }, summary = "Large Vermin (Mindless); Hit Dice: 4d8+4 (22 hp); Speed: 30 ft. (40 ft. hunting), climb 20 ft.; AC: 14 (-1 size, +3 Dex, +2 natural), touch 12, flat-footed 11; Attacks: Bite +4 melee (1d8+3 plus poison); Space/Reach: 10 ft./5 ft.; SA: Poison (Fort DC 13, 1d6 Str/1d6 Str), web (web-spinning variant: Escape DC 12, Break DC 16, 12 hp); SQ: Darkvision 60 ft., tremorsense 60 ft. (unlimited on webs), vermin traits (immune to mind-affecting effects, Int —); Saves: Fort +5, Ref +4, Will +1; Abilities: Str 15, Dex 17, Con 12, Int —, Wis 10, Cha 2; Skills: Climb +11 (+8 racial, take 10, Str or Dex), Hide +3 (+4 racial; +8 in webs for web-spinning), Jump +2* (+10 racial for hunting), Move Silently +3* (+8 in webs for web-spinning), Spot +4 (+4 racial; +8 racial for hunting); Feats: —; Variants: Hunting (+10 ft. speed, +10 Jump, +8 Spot, no web) vs Web-Spinning (web attack, +8 Hide/Move Silently in webs); CR 2; Advancement: 5-7 HD (Large)." },
+  { id = "Monstrous Spider (Huge)", name = "Monstrous Spider, Huge", tier_label = "Huge", size = "H", racial_hd = 8, natural_armor = 5, ability_adjustments = { STR = 8, DEX = 6, CON = 4, CHA = -8 }, summary = "Huge Vermin (Mindless); Hit Dice: 8d8+16 (52 hp); Speed: 30 ft. (40 ft. hunting), climb 20 ft.; AC: 16 (-2 size, +3 Dex, +5 natural), touch 11, flat-footed 13; Attacks: Bite +9 melee (2d6+6 plus poison); Space/Reach: 15 ft./10 ft.; SA: Poison (Fort DC 16, 1d8 Str/1d8 Str), web (web-spinning variant: Escape DC 16, Break DC 20, 14 hp); SQ: Darkvision 60 ft., tremorsense 60 ft. (unlimited on webs), vermin traits (immune to mind-affecting effects, Int —); Saves: Fort +8, Ref +5, Will +2; Abilities: Str 19, Dex 17, Con 14, Int —, Wis 10, Cha 2; Skills: Climb +12 (+8 racial, take 10, Str or Dex), Hide -1 (+4 racial; +8 in webs for web-spinning), Jump +4* (+10 racial for hunting), Move Silently +3* (+8 in webs for web-spinning), Spot +4 (+4 racial; +8 racial for hunting); Feats: —; Variants: Hunting (+10 ft. speed, +10 Jump, +8 Spot, no web) vs Web-Spinning (web attack, +8 Hide/Move Silently in webs); CR 5; Advancement: 9-15 HD (Huge)." },
+  { id = "Monstrous Spider (Gargantuan)", name = "Monstrous Spider, Gargantuan", tier_label = "Gargantuan", size = "G", racial_hd = 16, natural_armor = 10, ability_adjustments = { STR = 14, DEX = 6, CON = 4, CHA = -8 }, summary = "Gargantuan Vermin (Mindless); Hit Dice: 16d8+32 (104 hp); Speed: 30 ft. (40 ft. hunting), climb 20 ft.; AC: 19 (-4 size, +3 Dex, +10 natural), touch 9, flat-footed 16; Attacks: Bite +15 melee (2d8+10 plus poison); Space/Reach: 20 ft./15 ft.; SA: Poison (Fort DC 20, 2d6 Str/2d6 Str), web (web-spinning variant: Escape DC 20, Break DC 24, 16 hp); SQ: Darkvision 60 ft., tremorsense 60 ft. (unlimited on webs), vermin traits (immune to mind-affecting effects, Int —); Saves: Fort +12, Ref +8, Will +5; Abilities: Str 25, Dex 17, Con 14, Int —, Wis 10, Cha 2; Skills: Climb +15 (+8 racial, take 10, Str or Dex), Hide -5 (+4 racial; +8 in webs for web-spinning), Jump +7* (+10 racial for hunting), Move Silently +3* (+8 in webs for web-spinning), Spot +4 (+4 racial; +8 racial for hunting); Feats: —; Variants: Hunting (+10 ft. speed, +10 Jump, +8 Spot, no web) vs Web-Spinning (web attack, +8 Hide/Move Silently in webs); CR 8; Advancement: 17-31 HD (Gargantuan)." },
+  { id = "Monstrous Spider (Colossal)", name = "Monstrous Spider, Colossal", tier_label = "Colossal", size = "C", racial_hd = 32, natural_armor = 18, ability_adjustments = { STR = 20, DEX = 4, CON = 4, CHA = -8 }, summary = "Colossal Vermin (Mindless); Hit Dice: 32d8+64 (208 hp); Speed: 30 ft. (40 ft. hunting), climb 20 ft.; AC: 22 (-8 size, +2 Dex, +18 natural), touch 4, flat-footed 20; Attacks: Bite +26 melee (4d6+15 plus poison); Space/Reach: 40 ft./30 ft.; SA: Poison (Fort DC 28, 2d8 Str/2d8 Str), web (web-spinning variant: Escape DC 28, Break DC 32, 18 hp); SQ: Darkvision 60 ft., tremorsense 60 ft. (unlimited on webs), vermin traits (immune to mind-affecting effects, Int —); Saves: Fort +20, Ref +12, Will +10; Abilities: Str 31, Dex 15, Con 14, Int —, Wis 10, Cha 2; Skills: Climb +18 (+8 racial, take 10, Str or Dex), Hide -9 (+4 racial; +8 in webs for web-spinning), Jump +10* (+10 racial for hunting), Move Silently +2* (+8 in webs for web-spinning), Spot +4 (+4 racial; +8 racial for hunting); Feats: —; Variants: Hunting (+10 ft. speed, +10 Jump, +8 Spot, no web) vs Web-Spinning (web attack, +8 Hide/Move Silently in webs); CR 11; Advancement: 33-60 HD (Colossal)." },
+]

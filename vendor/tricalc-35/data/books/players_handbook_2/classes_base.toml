@@ -1,0 +1,298 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Player's Handbook II Base Classes (4):
+#   1. Beguiler (pp. 6-11; Errata 2006-06 p. 1)
+#   2. Dragon Shaman (pp. 11-18; Errata 2006-06 p. 1)
+#   3. Duskblade (pp. 19-24; Errata 2006-06 p. 1)
+#   4. Knight (pp. 24-30)
+# ==============================================================================
+
+[[classes]]
+id = "Beguiler"
+name = "Beguiler"
+zh_name = "诡术师"
+description = "Int-based spontaneous 9-level fixed-list arcane trickster combining Trapfinding, light Armored Mage, Cloaked Casting, Surprise Casting, and Enchantment/Illusion Advanced Learning."
+kind = "base"
+hit_die = 6
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 6
+class_skills = ["Appraise", "Balance", "Bluff", "Climb", "Concentration", "Decipher Script", "Diplomacy", "Disable Device", "Disguise", "Escape Artist", "Forgery", "Gather Information", "Hide", "Jump", "Knowledge (Arcana)", "Knowledge (Local)", "Listen", "Move Silently", "Open Lock", "Profession", "Search", "Sense Motive", "Sleight of Hand", "Speak Language", "Spellcraft", "Spot", "Swim", "Tumble", "Use Magic Device", "TYPE.Profession"]
+page = 6
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Beguiler", min_level = 1 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "ability", key = "rogue_~_trapfinding" }, ignore_prerequisites = true }, source = { source = "PHB II p.7", reason = "Beguiler Trapfinding" } },
+]
+features = [
+  { level = 1, name = "Armored Mage; Trapfinding", summary = "", anchor = "armored_mage" },
+  { level = 1, anchor = "trapfinding", name = "Trapfinding", summary = "Use Search to find traps with DC > 20 and Disable Device to disarm magic traps (DC 25 + spell level)." },
+  { level = 2, name = "Cloaked Casting +1 DC; Surprise Casting", summary = "", anchor = "cloaked_casting" },
+  { level = 2, anchor = "surprise_casting", name = "Surprise Casting", summary = "Ex: Successful Bluff combat feint denies target its Dex bonus to AC against your next melee attack OR next spell cast while remaining in melee on or before your next turn." },
+  { level = 3, name = "Advanced Learning", summary = "", anchor = "advanced_learning_3" },
+  { level = 5, name = "Silent Spell", summary = "", anchor = "silent_spell" },
+  { level = 6, name = "Surprise Casting: move / swift with Improved Feint", summary = "", anchor = "surprise_casting_move" },
+  { level = 7, name = "Advanced Learning", summary = "", anchor = "advanced_learning_7" },
+  { level = 8, name = "Cloaked Casting +2 SR check", summary = "", anchor = "cloaked_casting_sr" },
+  { level = 10, name = "Still Spell", summary = "", anchor = "still_spell" },
+  { level = 11, name = "Advanced Learning", summary = "", anchor = "advanced_learning_11" },
+  { level = 14, name = "Cloaked Casting +2 DC", summary = "", anchor = "cloaked_casting_dc2" },
+  { level = 15, name = "Advanced Learning", summary = "", anchor = "advanced_learning_15" },
+  { level = 19, name = "Advanced Learning", summary = "", anchor = "advanced_learning_19" },
+  { level = 20, name = "Cloaked Casting bypasses SR", summary = "", anchor = "cloaked_casting_bypass_sr" },
+]
+[classes.casting]
+ability = "INT"
+mode = "spontaneous"
+power = "arcane"
+slots = [
+  { level = 1, slots = [5, 3] },
+  { level = 2, slots = [6, 4] },
+  { level = 3, slots = [6, 5] },
+  { level = 4, slots = [6, 6, 3] },
+  { level = 5, slots = [6, 6, 4] },
+  { level = 6, slots = [6, 6, 5, 3] },
+  { level = 7, slots = [6, 6, 6, 4] },
+  { level = 8, slots = [6, 6, 6, 5, 3] },
+  { level = 9, slots = [6, 6, 6, 6, 4] },
+  { level = 10, slots = [6, 6, 6, 6, 5, 3] },
+  { level = 11, slots = [6, 6, 6, 6, 6, 4] },
+  { level = 12, slots = [6, 6, 6, 6, 6, 5, 3] },
+  { level = 13, slots = [6, 6, 6, 6, 6, 6, 4] },
+  { level = 14, slots = [6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 15, slots = [6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 16, slots = [6, 6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 17, slots = [6, 6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 18, slots = [6, 6, 6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 19, slots = [6, 6, 6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 20, slots = [6, 6, 6, 6, 6, 6, 6, 6, 6, 5] },
+]
+[classes.magic]
+knows_entire_list = true
+cloaked_casting = true
+advanced_learning = { levels = [3, 7, 11, 15, 19], lists = ["Wizard", "Sorcerer"], schools = ["Enchantment", "Illusion"] }
+armored_casting = { light_from_level = 1, medium_from_level = 21, light_shield = false }
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = ["Hand Crossbow", "Rapier", "Shortbow", "Short Sword"], armor = ["light"], shields = [] },
+]
+bonus_feats = [
+  { level = 5, feat = "Silent Spell" },
+  { level = 10, feat = "Still Spell" },
+]
+feature_values = [
+  { at_level = 1, name = "Armored Mage", values = {  }, classification = { kind = "extraordinary", source = "Player's Handbook II, printed p.6, Armored Mage: https://dtdnd.neocities.org/books/player/PlayersHandbookII.pdf" } },
+  { at_level = 2, name = "Cloaked Casting", values = { save_dc_bonus = "if(CLASSLEVEL>=14,2,1)", penetration_bonus = "if(CLASSLEVEL>=8,2,0)", bypass_sr = "if(CLASSLEVEL>=20,1,0)" }, classification = { kind = "extraordinary", source = "Player's Handbook II, printed p.6, Cloaked Casting: https://dtdnd.neocities.org/books/player/PlayersHandbookII.pdf" } },
+  { at_level = 2, name = "Surprise Casting", values = { feint_move_action = "if(CLASSLEVEL>=6,1,0)" }, resolution = { kind = "surprise_feint" }, classification = { kind = "extraordinary", source = "Player's Handbook II, printed p.7, Surprise Casting: https://dtdnd.neocities.org/books/player/PlayersHandbookII.pdf" } },
+  { at_level = 3, name = "Advanced Learning", values = {  }, classification = { kind = "extraordinary", source = "Player's Handbook II, printed p.7, Advanced Learning: https://dtdnd.neocities.org/books/player/PlayersHandbookII.pdf" } },
+]
+
+[[classes]]
+id = "Dragon Shaman"
+name = "Dragon Shaman"
+zh_name = "龙萨满"
+description = "Totem-aligned martial support warrior projecting 30-ft. Draconic Auras (+1 to +5), scaling Breath Weapon (2d6 to 10d6), Touch of Vitality healing/condition removal, Energy Immunity, and Draconic Wings."
+kind = "base"
+hit_die = 10
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Climb", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Taxidermy)", "Craft (Weaponsmithing)", "Intimidate", "Knowledge (Arcana)", "Knowledge (Nature)", "Search", "TYPE.Craft"]
+page = 11
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE", "NG", "NE", "CG", "CN", "CE"] } },
+]
+bonus_feat_tracks = [
+  { id = "dragon_shaman_skill_focus", name = "Dragon Shaman Skill Focus (Totem Skills)", levels = [2, 8, 16], allowed_feats = ["Skill Focus"] },
+]
+features = [
+  { level = 1, name = "Draconic aura +1; totem dragon", summary = "PHB II pp.12-13,18. Proficient with simple weapons, light/medium armor and shields except tower shields. Draconic Aura (Su): activate or switch one known aura as a swift action; dismiss as a free action. Affects self and allies within 30 ft with line of effect; ends on unconsciousness or death, otherwise persists even when unable to act. Know 3 auras at level 1, then one more at 3,5,7,9; bonus +1, increasing at 5,10,15,20. Energy Shield deals 2 x bonus energy damage to a creature hitting a recipient with a natural attack or nonreach melee weapon; energy matches the totem. Power adds bonus to melee damage. Presence adds bonus to Bluff, Diplomacy and Intimidate. Resistance grants 5 x bonus energy resistance matching the totem. Senses adds bonus to Listen, Spot and initiative. Toughness grants DR bonus/magic. Vigor grants fast healing equal to bonus only while the recipient is at or below half normal maximum HP. Choose one of ten totems; its alignment must be within one step, and it supplies three class skills and breath energy/shape. An incompatible alignment immediately removes all class abilities. Changing totem requires a willing higher-level shaman of the new totem to spend all Touch of Vitality on the character daily for one week; class-granted Skill Focus choices change with the totem. The same process allows a voluntary compatible totem change. PHB II Errata p.1 (correction to p.12) adds Knowledge (Arcana) as a class skill, independent of totem.", qualification = "partial", execution = "not_implemented", note = "Source-checked description and level; formulas and existing resolvers cover only part of this grouped row. Aura selection/effects, adaptations, Skill Focus selection, condition removal, and ex-class transitions are not fully automated.", anchor = "totem_dragon" },
+  { level = 2, name = "Skill Focus", summary = "PHB II p.13. Gain Skill Focus for one of the three class skills supplied by the totem. At levels 8 and 16 select another; if all three already have Skill Focus, choose another dragon shaman class skill.", qualification = "partial", execution = "not_implemented", note = "Source-checked description and level; formulas and existing resolvers cover only part of this grouped row. Aura selection/effects, adaptations, Skill Focus selection, condition removal, and ex-class transitions are not fully automated.", anchor = "skill_focus_2" },
+  { level = 3, name = "Draconic adaptation; fourth aura known", summary = "PHB II p.13. Learn a fourth aura. Draconic Adaptation: black, bronze, gold and green grant continuous extraordinary underwater breathing and unrestricted underwater spell/ability use; blue grants at-will Ventriloquism; brass at-will self-only Endure Elements; copper at-will self-only Spider Climb; silver at-will self-only Feather Fall. Red grants a continuous +5 competence bonus to Appraise and Search; white permits movement on ice without slowing or Balance checks. Spell-like adaptations use class level as caster level and DC 10 + spell level + Charisma modifier. PHB II p.13 also grants sharing at level 13: as a swift action share the adaptation with any or all allies within 30 ft; spell-like sharing must be chosen when activating the ability. Sharing lasts until rescinded as a free action or the limited-duration effect ends, whichever comes first. Red Treasure Seeker and white Icewalker are explicitly extraordinary and always active.", qualification = "partial", execution = "partial", note = "Native known-aura lifecycle, Red competence bonuses and Brass/Copper at-will SLA activation/sharing have partial unverified consumers. Activation now accepts canonical native/weapon injuries and typed actual environmental Concentration, retaining action costs on executed failure. Water-breathing and ice-walking capabilities retain their separate consumers. Blue/Silver SLA execution, remaining environmental/effect coverage, historical totems and additional source-specific DC overrides remain incomplete. Equivalent-spell SLA activation now uses fixed entanglement DC 15 through the shared consumer, with documented source interpretation.", anchor = "draconic_adaptation" },
+  { level = 4, name = "Breath weapon 2d6 (15-ft cone or 30-ft line); draconic resolve", summary = "PHB II pp.13-14. Breath Weapon (Su): totem determines energy and cone/line; 2d6 damage, +1d6 per two further class levels. Reflex DC 10 + floor(class level/2) + Constitution modifier halves damage; recharge 1d4 rounds. Cone 15 ft / line 30 ft, doubled at level 12 and again at 20. Draconic Resolve (Ex) grants immunity to paralysis, sleep and dragons' frightful presence.", qualification = "partial", execution = "partial", note = "Native breath resolution spends one standard action per area, including empty or immune areas; shared action guards and same-plane target filtering apply. Existing energy protections, Reflex/Evasion and native HP updates remain. Cardinal-only geometry, five-foot origin, vertical placement and actual-turn recharge ordering remain partial; this grouped row does not certify every Draconic Resolve interaction.", anchor = "breath_weapon" },
+  { level = 5, name = "Draconic aura +2; fifth aura known", summary = "PHB II pp.12-13. Aura bonus increases to +2; learn a fifth aura. Apply the same aura activation, recipient and effect rules as at level 1.", qualification = "partial", execution = "not_implemented", note = "Source-checked description and level; formulas and existing resolvers cover only part of this grouped row. Aura selection/effects, adaptations, Skill Focus selection, condition removal, and ex-class transitions are not fully automated." },
+  { level = 6, name = "Breath weapon 3d6; touch of vitality (heal wounds)", summary = "PHB II p.14. Breath damage becomes 3d6. Touch of Vitality (Su): standard-action touch heals living creatures, including self; no effect on undead. Daily healing pool is 2 x class level x Charisma bonus; divide points between uses and recipients.", qualification = "partial", execution = "partial", note = "Source-checked description and level; formulas and existing resolvers cover only part of this grouped row. Aura selection/effects, adaptations, Skill Focus selection, condition removal, and ex-class transitions are not fully automated.", anchor = "touch_of_vitality" },
+  { level = 7, name = "Natural armor +1; sixth aura known", summary = "PHB II pp.12-14. Learn a sixth aura. Natural Armor (Ex) improves existing natural armor by +1, rising to +2 at level 12 and +3 at level 17.", qualification = "partial", execution = "partial", note = "Native natural-armor improvement now contributes +1/+2/+3 at Dragon Shaman 7/12/17 with compatible-totem standing. Known compatibility AC sources are suppressed to avoid duplicate class bonuses. Aura lifecycle is native; unknown aliases, inline root effects, effective-level interactions and complete ex-class coverage remain open.", anchor = "natural_armor" },
+  { level = 8, name = "Breath weapon 4d6; Skill Focus", summary = "PHB II pp.13-14. Breath damage becomes 4d6. Gain the second totem-skill Skill Focus using the selection and fallback rules from level 2.", qualification = "partial", execution = "partial", note = "Source-checked description and level; formulas and existing resolvers cover only part of this grouped row. Aura selection/effects, adaptations, Skill Focus selection, condition removal, and ex-class transitions are not fully automated.", anchor = "skill_focus_8" },
+  { level = 9, name = "Energy immunity; seventh aura known", summary = "PHB II pp.12-14. Learn the seventh and last aura. Energy Immunity (Ex) grants immunity to the energy type of the totem breath weapon.", qualification = "partial", execution = "not_implemented", note = "Source-checked description and level; formulas and existing resolvers cover only part of this grouped row. Aura selection/effects, adaptations, Skill Focus selection, condition removal, and ex-class transitions are not fully automated.", anchor = "energy_immunity" },
+  { level = 10, name = "Breath weapon 5d6; draconic aura +3", summary = "PHB II pp.12-14. Breath damage becomes 5d6 and aura bonus increases to +3.", qualification = "partial", execution = "partial", note = "Source-checked description and level; formulas and existing resolvers cover only part of this grouped row. Aura selection/effects, adaptations, Skill Focus selection, condition removal, and ex-class transitions are not fully automated." },
+  { level = 11, name = "Touch of vitality (remove conditions)", summary = "PHB II p.14. Touch of Vitality may also spend 5 points per point of ability damage or per dazed/fatigued/sickened condition; 10 per exhausted/nauseated/poisoned/stunned condition; 20 per negative level or blinded/deafened/diseased condition. One touch may combine multiple removals and HP healing; add all costs against the same daily pool.", qualification = "partial", execution = "partial", note = "Native combined-touch operation and web form remove current dazed, fatigued, sickened, exhausted, nauseated, stunned, blinded and deafened conditions, adding their costs to optional HP healing in one standard action against the shared daily pool. Ability damage recovery is supported per selected ability at five pool points per damage point, including recorded Constitution HP recovery; permanent drain is unchanged. Poison removal closes pending native exposure stages without erasing exposure history; disease removal deletes ordinary native disease cases while retaining recorded special cure restrictions. Prior damage and drain remain. Current negative levels can be removed at 20 points each, restoring their recorded HP and capacity penalties; energy-drain records are removed before timed levels. Living constructs receive half allocated HP healing, rounded down, and actual ability damage recovery costs double; condition removal costs are unchanged. Permanent experience-level loss and source-specific continuous reapplication remain unsupported.", anchor = "touch_of_vitality_conditions" },
+  { level = 12, name = "Breath weapon 6d6 (30-ft cone or 60-ft line); natural armor +2", summary = "PHB II p.14. Breath damage becomes 6d6; cone increases to 30 ft or line to 60 ft. Natural armor improvement becomes +2.", qualification = "partial", execution = "partial", note = "Source-checked description and level; formulas and existing resolvers cover only part of this grouped row. Aura selection/effects, adaptations, Skill Focus selection, condition removal, and ex-class transitions are not fully automated." },
+  { level = 13, name = "Draconic adaptation (share with allies)", summary = "PHB II p.13. As a swift action, share Draconic Adaptation with any selected allies within 30 ft. For spell-like adaptations choose recipients when activating the ability. Sharing ends on free-action revocation or expiry of the effect, whichever happens first.", qualification = "partial", execution = "not_implemented", note = "Recorded Brass/Copper SLA sharing uses original activation CL/DC/expiry, selected actual allies within 30 feet on the same plane, one extra swift action and separate recipient defenses. Canonical injury and typed environment checks now share the actual SLA activation transaction; executed failure spends selected standard/swift costs without creating effects. Other adaptation types, every effect consumer, source-loss/history and additional source-specific DC overrides remain incomplete; shared equivalent-spell activation uses fixed entanglement DC 15.", anchor = "share_adaptation" },
+  { level = 14, name = "Breath weapon 7d6; commune with dragon spirit", summary = "PHB II p.14. Breath damage becomes 7d6. Commune with Dragon Spirit (Sp) functions as Commune, with no material component, focus or XP cost; ask floor(class level/3) questions. Cannot use again for seven days.", qualification = "partial", execution = "partial", note = "Recorded commune sessions enforce question limits, ten-minute casting with full-round continuation at six-second boundaries, injury Concentration gates, recorded endings and seven-day cooldown. Native forms record adjudicated sourced answers. Other distractions, legacy action paths and interrupted-use cooldown handling remain partial; breath weapon follows its existing independent resolver.", anchor = "commune_spirit" },
+  { level = 15, name = "Draconic aura +4", summary = "PHB II pp.12-13. Aura bonus increases to +4.", qualification = "partial", execution = "not_implemented", note = "Source-checked description and level; formulas and existing resolvers cover only part of this grouped row. Aura selection/effects, adaptations, Skill Focus selection, condition removal, and ex-class transitions are not fully automated." },
+  { level = 16, name = "Breath weapon 8d6; Skill Focus", summary = "PHB II pp.13-14. Breath damage becomes 8d6. Gain the third totem-skill Skill Focus using the selection and fallback rules from level 2.", qualification = "partial", execution = "partial", note = "Source-checked description and level; formulas and existing resolvers cover only part of this grouped row. Aura selection/effects, adaptations, Skill Focus selection, condition removal, and ex-class transitions are not fully automated.", anchor = "skill_focus_16" },
+  { level = 17, name = "Natural armor +3", summary = "PHB II p.14. Natural armor improvement becomes +3.", qualification = "partial", execution = "not_implemented", note = "Source-checked description and level; formulas and existing resolvers cover only part of this grouped row. Aura selection/effects, adaptations, Skill Focus selection, condition removal, and ex-class transitions are not fully automated." },
+  { level = 18, name = "Breath weapon 9d6", summary = "PHB II p.14. Breath damage becomes 9d6.", qualification = "partial", execution = "partial", note = "Source-checked description and level; formulas and existing resolvers cover only part of this grouped row. Aura selection/effects, adaptations, Skill Focus selection, condition removal, and ex-class transitions are not fully automated." },
+  { level = 19, name = "Draconic wings", summary = "PHB II p.14. Draconic Wings (Ex): fly speed 60 ft with good maneuverability, or 40 ft carrying a medium load. If already winged, choose whether these wings replace the existing wings.", qualification = "partial", execution = "partial", note = "Recorded typed native flight query derives 60-foot light-load or 40-foot medium-load flight with good maneuverability and reports heavy-load flight unavailable. Explicit load facts are required. UI displays the result and snapshot movement takes the maximum with independent flight speeds before blindness reduction; missing load facts produce a diagnostic. Aerial travel and existing-wing replacement remain unimplemented.", anchor = "draconic_wings" },
+  { level = 20, name = "Breath weapon 10d6 (60-ft cone or 120-ft line); draconic aura +5", summary = "PHB II pp.12-14. Breath damage becomes 10d6; cone increases to 60 ft or line to 120 ft. Aura bonus increases to +5.", qualification = "partial", execution = "partial", note = "Source-checked description and level; formulas and existing resolvers cover only part of this grouped row. Aura selection/effects, adaptations, Skill Focus selection, condition removal, and ex-class transitions are not fully automated." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+feature_values = [
+  { at_level = 1, name = "Draconic Aura", values = { bonus = "1+floor(CLASSLEVEL/5)", auras_known = "min(7,3+floor((CLASSLEVEL-1)/2))", radius_feet = "30", energy_shield_damage = "2*(1+floor(CLASSLEVEL/5))", energy_resistance = "5*(1+floor(CLASSLEVEL/5))", fast_healing = "1+floor(CLASSLEVEL/5)", damage_reduction = "1+floor(CLASSLEVEL/5)" } },
+  { at_level = 2, name = "Skill Focus (Totem Skills)", values = { grants = "if(CLASSLEVEL>=16,3,if(CLASSLEVEL>=8,2,1))" } },
+  { at_level = 3, name = "Draconic Adaptation", values = { caster_level = "CLASSLEVEL", save_dc_base = "10+CHA", share_radius_feet = "if(CLASSLEVEL>=13,30,0)" } },
+  { at_level = 4, name = "Breath Weapon", values = { damage_d6 = "floor(CLASSLEVEL/2)", reflex_dc = "10+floor(CLASSLEVEL/2)+CON", cone_feet = "if(CLASSLEVEL>=20,60,if(CLASSLEVEL>=12,30,15))", line_feet = "if(CLASSLEVEL>=20,120,if(CLASSLEVEL>=12,60,30))", cooldown_die = "4" }, resolution = { kind = "breath_weapon" }, classification = { kind = "supernatural", source = "PHB II printed pp.13-14, Dragon Shaman: https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/Dungeons%20%26%20Dragons%20%5Bmulti%5D/D%26D%203.5/Core/Player%27s%20Handbook%20II.pdf" } },
+  { at_level = 4, name = "Draconic Resolve", values = { paralysis_immunity = "1", sleep_immunity = "1", dragon_frightful_presence_immunity = "1" } },
+  { at_level = 6, name = "Touch of Vitality", values = {  }, daily_uses = "2*CLASSLEVEL*max(CHA,0)", resolution = { kind = "vitality", energy = "living_healing", self_only = false, touch = true, save = "none", points = true, cap_half = false }, classification = { kind = "supernatural", source = "PHB II printed pp.13-14, Dragon Shaman: https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/Dungeons%20%26%20Dragons%20%5Bmulti%5D/D%26D%203.5/Core/Player%27s%20Handbook%20II.pdf" } },
+  { at_level = 7, name = "Natural Armor", values = { bonus = "1+floor((CLASSLEVEL-7)/5)" }, classification = { kind = "extraordinary", source = "PHB II printed pp.13-14, Dragon Shaman: https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/Dungeons%20%26%20Dragons%20%5Bmulti%5D/D%26D%203.5/Core/Player%27s%20Handbook%20II.pdf" } },
+  { at_level = 9, name = "Energy Immunity", values = { totem_energy_immunity = "1" } },
+  { at_level = 11, name = "Touch of Vitality (Remove Conditions)", values = { ability_damage_point_cost = "5", dazed_cost = "5", fatigued_cost = "5", sickened_cost = "5", exhausted_cost = "10", nauseated_cost = "10", poisoned_cost = "10", stunned_cost = "10", negative_level_cost = "20", blinded_cost = "20", deafened_cost = "20", diseased_cost = "20" } },
+  { at_level = 14, name = "Commune with Dragon Spirit", values = { questions = "floor(CLASSLEVEL/3)", recovery_days = "7" }, classification = { kind = "spell_like", source = "PHB II printed pp.13-14, Dragon Shaman: https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/Dungeons%20%26%20Dragons%20%5Bmulti%5D/D%26D%203.5/Core/Player%27s%20Handbook%20II.pdf" } },
+  { at_level = 19, name = "Draconic Wings", values = { speed_feet = "60", medium_load_speed_feet = "40" }, classification = { kind = "extraordinary", source = "PHB II printed pp.13-14, Dragon Shaman: https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/Dungeons%20%26%20Dragons%20%5Bmulti%5D/D%26D%203.5/Core/Player%27s%20Handbook%20II.pdf" } },
+]
+choices = [
+  { key = "Dragon Shaman.Totem", label = "Totem dragon", at_level = 1, options = [{ value = "Black", alignments = ["NE", "CE", "CN"], class_skills = ["Hide", "Move Silently", "Swim"], breath = { energy = "acid", cone = false } }, { value = "Blue", alignments = ["NE", "LE", "LN"], class_skills = ["Bluff", "Hide", "Spellcraft"], breath = { energy = "electricity", cone = false } }, { value = "Brass", alignments = ["NG", "CG", "CN"], class_skills = ["Bluff", "Gather Information", "Survival"], breath = { energy = "fire", cone = false } }, { value = "Bronze", alignments = ["NG", "LG", "LN"], class_skills = ["Disguise", "Survival", "Swim"], breath = { energy = "electricity", cone = false } }, { value = "Copper", alignments = ["NG", "CG", "CN"], class_skills = ["Bluff", "Hide", "Jump"], breath = { energy = "acid", cone = false } }, { value = "Gold", alignments = ["NG", "LG", "LN"], class_skills = ["Disguise", "Heal", "Swim"], breath = { energy = "fire", cone = true } }, { value = "Green", alignments = ["NE", "LE", "LN"], class_skills = ["Bluff", "Hide", "Move Silently"], breath = { energy = "acid", cone = true } }, { value = "Red", alignments = ["NE", "CE", "CN"], class_skills = ["Appraise", "Bluff", "Jump"], breath = { energy = "fire", cone = true } }, { value = "Silver", alignments = ["NG", "LG", "LN"], class_skills = ["Bluff", "Disguise", "Jump"], breath = { energy = "cold", cone = true } }, { value = "White", alignments = ["NE", "CE", "CN"], class_skills = ["Hide", "Move Silently", "Swim"], breath = { energy = "cold", cone = true } }] },
+]
+
+[[classes]]
+id = "Duskblade"
+name = "Duskblade"
+zh_name = "暮光剑士"
+description = "Full-BAB Int-based spontaneous 5-level arcane warrior channeling touch spells through melee weapons (Arcane Channeling), casting in medium armor and heavy shields, and accelerating spells via Quick Cast."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Climb", "Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Taxidermy)", "Craft (Weaponsmithing)", "Decipher Script", "Jump", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Knowledge (The Planes)", "Ride", "Sense Motive", "Spellcraft", "Swim", "TYPE.Craft", "TYPE.Knowledge"]
+page = 19
+features = [
+  { level = 1, name = "Arcane attunement; armored mage (light armor and light shields)", summary = "", anchor = "arcane_attunement" },
+  { level = 2, name = "Combat Casting", summary = "", anchor = "combat_casting" },
+  { level = 3, name = "Arcane channeling", summary = "", anchor = "arcane_channeling" },
+  { level = 4, name = "Armored mage (medium armor)", summary = "", anchor = "armored_mage_medium" },
+  { level = 5, name = "Quick cast 1/day", summary = "", anchor = "quick_cast_1" },
+  { level = 6, name = "Spell power +2", summary = "", anchor = "spell_power_2" },
+  { level = 7, name = "Armored mage (heavy shields)", summary = "", anchor = "armored_mage_heavy_shield" },
+  { level = 8, name = "No new class ability", summary = "" },
+  { level = 9, name = "No new class ability", summary = "" },
+  { level = 10, name = "Quick cast 2/day", summary = "" },
+  { level = 11, name = "Spell power +3", summary = "" },
+  { level = 12, name = "No new class ability", summary = "" },
+  { level = 13, name = "Arcane channeling (full attack)", summary = "", anchor = "arcane_channeling_full" },
+  { level = 14, name = "No new class ability", summary = "" },
+  { level = 15, name = "Quick cast 3/day", summary = "" },
+  { level = 16, name = "Spell power +4", summary = "" },
+  { level = 17, name = "No new class ability", summary = "" },
+  { level = 18, name = "Spell power +5", summary = "" },
+  { level = 19, name = "No new class ability", summary = "" },
+  { level = 20, name = "Quick cast 4/day", summary = "" },
+]
+[classes.casting]
+ability = "INT"
+mode = "spontaneous"
+power = "arcane"
+slots = [
+  { level = 1, slots = [3, 2] },
+  { level = 2, slots = [4, 3] },
+  { level = 3, slots = [5, 4] },
+  { level = 4, slots = [6, 5] },
+  { level = 5, slots = [6, 5, 2] },
+  { level = 6, slots = [6, 6, 3] },
+  { level = 7, slots = [6, 6, 5] },
+  { level = 8, slots = [6, 7, 6] },
+  { level = 9, slots = [6, 7, 6, 2] },
+  { level = 10, slots = [6, 8, 7, 3] },
+  { level = 11, slots = [6, 8, 7, 5] },
+  { level = 12, slots = [6, 8, 8, 6] },
+  { level = 13, slots = [6, 9, 8, 6, 2] },
+  { level = 14, slots = [6, 9, 8, 7, 3] },
+  { level = 15, slots = [6, 9, 8, 7, 5] },
+  { level = 16, slots = [6, 9, 9, 8, 6] },
+  { level = 17, slots = [6, 10, 9, 8, 6, 2] },
+  { level = 18, slots = [6, 10, 9, 8, 7, 3] },
+  { level = 19, slots = [6, 10, 10, 9, 7, 5] },
+  { level = 20, slots = [6, 10, 10, 10, 8, 6] },
+]
+[classes.magic]
+armored_casting = { light_from_level = 1, medium_from_level = 4, light_shield = true, heavy_shield_from_level = 7 }
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+bonus_feats = [
+  { level = 2, feat = "Combat Casting" },
+]
+feature_values = [
+  { at_level = 1, name = "Arcane Attunement", values = { caster_level = "CLASSLEVEL" }, daily_uses = "max(0,3+INT)", classification = { kind = "spell_like", source = "Player's Handbook II, printed p.24, Arcane Attunement: https://dtdnd.neocities.org/books/player/PlayersHandbookII.pdf" } },
+  { at_level = 3, name = "Arcane Channeling", values = { full_attack = "if(CLASSLEVEL>=13,1,0)" }, classification = { kind = "supernatural", source = "Player's Handbook II, printed p.24, Arcane Channeling: https://dtdnd.neocities.org/books/player/PlayersHandbookII.pdf" } },
+  { at_level = 5, name = "Quick Cast", values = {  }, daily_uses = "floor(CLASSLEVEL/5)", resolution = { kind = "quick_cast" } },
+  { at_level = 6, name = "Spell Power", values = { penetration_bonus = "if(CLASSLEVEL>=18,5,if(CLASSLEVEL>=16,4,if(CLASSLEVEL>=11,3,2)))" }, classification = { kind = "extraordinary", source = "Player's Handbook II, printed p.24, Spell Power: https://dtdnd.neocities.org/books/player/PlayersHandbookII.pdf" } },
+]
+
+[[classes]]
+id = "Knight"
+name = "Knight"
+zh_name = "骑士"
+description = "Lawful d12 frontline defender controlling enemy movement and targeting via Knight's Challenge (Test of Mettle), Bulwark of Defense, Vigilant Defender, Shield Block, and Shield Ally."
+kind = "base"
+hit_die = 12
+max_level = 20
+attack = "full"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Climb", "Handle Animal", "Intimidate", "Jump", "Knowledge (Nobility and Royalty)", "Ride", "Swim"]
+page = 24
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+]
+feat_pools = [
+  { id = "knight_bonus_feat", name = "Knight bonus feat", levels = [5, 10, 15], allowed_types = [], allowed_feats = ["Animal Affinity", "Diehard", "Endurance", "Great Fortitude", "Iron Will", "Quick Draw", "Ride-By Attack", "Spirited Charge", "Trample", "Weapon Focus"], choice_restrictions = { "Weapon Focus" = ["Lance"] } },
+]
+features = [
+  { level = 1, name = "Fighting challenge +1; knight's challenge; knight's code", summary = "PHB II pp.25,27,30. Proficient with simple/martial weapons, all armor and shields except tower shields. Knight's Challenge shares a daily pool of max(1, floor(class level/2) + Charisma bonus); a shared language is unnecessary. Fighting Challenge (Ex): swift action, one foe with Intelligence >=5, some language and CR >= character level-2; an ineligible foe still consumes a use. Gain +1 morale to Will saves and to attacks/damage against that foe for 5 + Charisma bonus rounds; bonus rises at 7,13,19. Cannot switch while the original foe remains active; defeat or flight permits a new challenge. If that foe reduces the knight to <=0 HP, lose two further challenge uses. Code: forgo your flanking attack bonus (allies keep theirs), never strike a flat-footed foe, never deal lethal damage to a helpless foe. Each violation costs one challenge use; with no uses available, suffer -2 attacks and saves for the rest of the day. Nonlawful ex-knights lose challenge and features spending it, and no longer suffer code penalties; lawful alignment restores status.", qualification = "partial", execution = "partial", note = "Source-checked description and level; challenge and feat infrastructure is partial. Code, ally damage sharing, save rerolls, armor movement and ex-knight transitions are not fully automated. Daunting duration requires an explicit ruling.", anchor = "knights_challenge" },
+  { level = 2, name = "Mounted Combat; shield block +1", summary = "PHB II p.27. Gain Mounted Combat as a bonus feat. Shield Block (Ex): during your action designate one opponent; increase shield AC bonus against that opponent by +1, rising to +2 at level 11 and +3 at 20.", qualification = "partial", execution = "partial", note = "Native Shield Block designation and AC query apply +1/+2/+3 only against the chosen opponent with an available shield; ordinary touch AC excludes it. Mounted Combat now has a pending weapon-hit reaction using Ride, a six-second reuse interval and cancellation enforced by damage resolution. Ride ranks and feat activation are required. Own-action timing and incoming attack facts are supplied by the scene. Flat-footed queries, NPC attack generation, coupled mounted movement and nonweapon reactions remain incomplete.", anchor = "shield_block" },
+  { level = 3, name = "Bulwark of defense", summary = "PHB II p.28. Bulwark of Defense (Ex): a foe starting its turn in your threatened area treats every square you threaten as difficult terrain. Merely entering your reach later in its turn does not meet the starting condition.", qualification = "partial", execution = "partial", note = "Native opponent turns now have explicit end state, actual start evidence and nonreusable identity history. The ordinary adjacent-square land path applies Bulwark to actual movement cost, uses fifteen-foot difficult diagonal entry, retains ordinary diagonal alternation across connected moves, and checks the current Hinder-adjusted speed budget before moving once. Existing difficult terrain of the same category does not stack a second multiplier. Starting/current threat and route/action circumstances remain sourced facts; full footprints/reach geometry, other occupied actors, Explicit pre-roll mixed walking/Tumble plans now fix segment choices and charge only actual tumbling portions at half-speed; unprotected walking-out-of-threat interruptions and complete initiative enforcement remain pending; recorded half/full-speed Tumble routes now apply the proper budget and accelerated check penalty.", anchor = "bulwark_of_defense" },
+  { level = 4, name = "Armor mastery (medium); test of mettle", summary = "PHB II pp.26,28. Armor Mastery (Ex) removes the normal speed reduction for medium armor. Test of Mettle (Ex): swift action and one challenge use; enemies within 100 ft with line of sight/effect, Intelligence >=5, a language and CR >= character level-2 save Will DC 10 + floor(class level/2) + Charisma modifier. Failure requires preferring the knight for melee/ranged attacks, or targeting/including the knight with spells and supernatural attacks, for 5 + Charisma bonus rounds. No requirement to provoke attacks of opportunity to reach the knight; otherwise may use ranged attacks or attack threatened foes. Anyone else attacking a target ends that target's compulsion. Each target can be affected by an attempt only once per day, even on a successful save. A compelled foe reducing the knight to <=0 HP grants one extra challenge use that day, at most once daily; unused extra use expires next day.", qualification = "partial", execution = "partial", note = "Native land-movement conditions now feed snapshot walk speed. Knight 4 ignores medium armor's standard speed reduction; medium/heavy carried load remains separate and penalties are not multiplied together. Load classification, material/racial exceptions and unusual-speed rulings are explicit facts. Max Dexterity, check penalties, nonland movement and full movement paths remain separate incomplete components. Test of Mettle retains its own execution boundaries.", anchor = "test_of_mettle" },
+  { level = 5, name = "Bonus feat; vigilant defender", summary = "PHB II p.28. Gain a bonus feat from Animal Affinity, Diehard, Endurance, Great Fortitude, Iron Will, Quick Draw, Ride-By Attack, Spirited Charge, Trample or Weapon Focus (lance); prerequisites still apply. Repeat at 10 and 15. Vigilant Defender (Ex) increases by class level the Tumble DC to avoid your attacks of opportunity when crossing your threatened area or space.", qualification = "partial", execution = "partial", note = "Native Vigilant Defender now records an actual trained opponent Tumble check with unique movement/AoO identity, current opponent turn, original positions/plane/time, sourced base DC/modifier/ranks and Knight-level increase. Successful matching results block native AoO even if the caller omits the successful-Tumble marker; a marker alone cannot bypass the boosted DC. Opponent turns end explicitly and retain nonreusable history. A separate ordinary land-route consumer now applies Bulwark costs to the current Hinder-adjusted movement budget, retains within-turn diagonal counts and actual path evidence, and prevents the old ordinary entry from bypassing active start-of-turn Bulwark. Base DC, full external modifier and task/armor/load/threat circumstances remain sourced scene inputs; Half/full-speed Tumble routes now preserve the pre-roll mode, apply the full-speed -10 separately and charge half-speed terrain cost against the same movement budget. A separate pre-roll DC-25 occupied-knight-space task now permits passage on success and stops the route before entry on failure, retaining intended versus entered steps. Mixed segments now require an immutable sourced pre-roll route, original task/speed/context and per-step budget. Unprotected walking-out-of-threat interruptions, other occupied actors, full footprints and complete geometry remain incomplete. Native bonus feat slots now restrict the printed list, retain recording-time prerequisite inputs and spend no general feat slot; lance focus has a fixed binding and melee bonus. Historical qualification, changing prerequisites, multiple Weapon Focus targets and mounted/action effects remain incomplete.", anchor = "vigilant_defender" },
+  { level = 6, name = "Shield ally", summary = "PHB II p.28. Shield Ally (Ex): immediate action selects an adjacent ally until your next turn. For each physical melee or ranged attack damaging that ally, optionally take half its damage; the ally takes the remainder. Spells and other effects do not qualify.", qualification = "partial", execution = "partial", note = "Native Shield Ally activation records one adjacent allied recipient, spends the actual immediate/swift ledger and binds protection to the next actual own turn. Legacy records retain their timestamp fallback without invented historical turns. Each confirmed physical weapon hit can commit half absorption before damage dice; independent HP and massive-damage resolution applies to both recipients. An explicit table ruling chooses DR ordering. Odd split remainders stay with the ally. Actual absorbed HP defeat retains the original foe and ally target, can apply Fighting Challenge loss, and does not grant a Test of Mettle reward for an attack aimed at the ally. An explicit next-turn operation ends protection. Native own-turn start ends new protection and preserves already committed hit choices. Full initiative scheduling, automatic incoming attack generation and nonphysical damage channels remain outside this implementation.", anchor = "shield_ally" },
+  { level = 7, name = "Fighting challenge +2", summary = "PHB II p.25. Fighting Challenge morale bonus increases to +2; eligibility, duration and shared resource rules remain unchanged.", qualification = "partial", execution = "partial", note = "Source-checked description and level; challenge and feat infrastructure is partial. Code, ally damage sharing, save rerolls, armor movement and ex-knight transitions are not fully automated. Daunting duration requires an explicit ruling." },
+  { level = 8, name = "Call to battle", summary = "PHB II p.26. Call to Battle (Ex): swift action and one challenge use grants an ally another save against a fear effect, adding your Charisma bonus if positive. Success applies the original effect's successful-save outcome. The class text supplies no numeric range.", qualification = "partial", execution = "not_implemented", note = "Source-checked description and level; challenge and feat infrastructure is partial. Code, ally damage sharing, save rerolls, armor movement and ex-knight transitions are not fully automated. Daunting duration requires an explicit ruling.", anchor = "call_to_battle" },
+  { level = 9, name = "Armor mastery (heavy)", summary = "PHB II p.28. Armor Mastery now also removes the normal speed reduction for heavy armor.", qualification = "partial", execution = "not_implemented", note = "Native land-speed calculation extends Armor Mastery to heavy armor at Knight 9. It does not waive carried-load reduction, heavy-armor running limits or an independent speed cap. With explicit movement conditions recorded, snapshot walk speed uses the result. Inventory weight classification, nonland movement and complete encumbrance effects remain pending." },
+  { level = 10, name = "Bonus feat", summary = "PHB II p.28. Gain the second bonus feat from the level-5 list, meeting its prerequisites.", qualification = "partial", execution = "partial", note = "Native Knight 10 bonus slot uses the printed restricted list, current recording-time prerequisites and independent class expenditure. Selected feat effects join ability execution; native lance focus is bound to Lance. Historical acquisition evidence, prerequisite loss, multiple target feats and complete mounted/action effects remain pending.", anchor = "knight_bonus_10" },
+  { level = 11, name = "Shield block +2", summary = "PHB II pp.27-28. Shield Block increases the shield AC bonus by +2 against the one designated foe.", qualification = "partial", execution = "partial", note = "Source-checked description and level; challenge and feat infrastructure is partial. Code, ally damage sharing, save rerolls, armor movement and ex-knight transitions are not fully automated. Daunting duration requires an explicit ruling." },
+  { level = 12, name = "Daunting challenge", summary = "PHB II pp.26-27. Daunting Challenge (Ex): swift action and one challenge use; creatures within 100 ft, able to hear, Intelligence >=5, understanding or speaking a language, and CR < character level-2 save Will DC 10 + floor(class level/2) + Charisma modifier or become shaken. Each creature may be targeted only once per day regardless of save result. The printed rule does not specify duration; a table ruling is required instead of borrowing another challenge's duration.", qualification = "partial", execution = "partial", note = "Source-checked description and level; challenge and feat infrastructure is partial. Code, ally damage sharing, save rerolls, armor movement and ex-knight transitions are not fully automated. Daunting duration requires an explicit ruling.", anchor = "daunting_challenge" },
+  { level = 13, name = "Fighting challenge +3", summary = "PHB II p.25. Fighting Challenge morale bonus increases to +3.", qualification = "partial", execution = "partial", note = "Source-checked description and level; challenge and feat infrastructure is partial. Code, ally damage sharing, save rerolls, armor movement and ex-knight transitions are not fully automated. Daunting duration requires an explicit ruling." },
+  { level = 14, name = "Improved shield ally", summary = "PHB II p.28. Improved Shield Ally (Ex): once per round absorb all damage from one attack against an adjacent ally, and optionally half from other physical attacks as before. Choose after the hit is established but before damage is rolled; retain Shield Ally's physical-attack scope.", qualification = "partial", execution = "partial", note = "Native full absorption requires Knight 14 and an unused actual own-turn cycle for the supported once-per-round interpretation. The choice is committed after a confirmed physical weapon hit and before damage dice; later hits may still choose half absorption. The event retains the chosen DR-ordering table ruling and applies separate recipient HP/massive-damage resolution. Native immediate/swift expenditure and next-own-turn protection expiry are connected. Extra-turn/delayed initiative round semantics, automatic hit generation and other damage channels remain incomplete; legacy time debt is retained.", anchor = "improved_shield_ally" },
+  { level = 15, name = "Bonus feat", summary = "PHB II p.28. Gain the third bonus feat from the level-5 list, meeting its prerequisites.", qualification = "partial", execution = "partial", note = "Native Knight 15 bonus slot uses the printed restricted list, current recording-time prerequisites and independent class expenditure. Selected feat effects join ability execution; native lance focus is bound to Lance. Historical acquisition evidence, prerequisite loss, multiple target feats and complete mounted/action effects remain pending.", anchor = "knight_bonus_15" },
+  { level = 16, name = "Bond of loyalty", summary = "PHB II p.27. Bond of Loyalty (Ex): once per round as a free action, spend one challenge use for another save against a mind-affecting spell or ability, even while it controls your actions.", qualification = "partial", execution = "partial", note = "Native Bond of Loyalty spends one shared daily challenge use on success or failure and records once-per-open-own-turn use when turn tracking exists, with a six-second fallback for untracked scenes. Native spell retries require a mind-affecting descriptor, original save/DC and an ongoing condition on self; success performs source-aware cleanup only for that casting recipient, including pending stolen-effect return. Source-specific spell save bonuses and Impetuous Endurance apply. Separate typed external ability records preserve source, original save/DC and expiration; success ends only the selected record, with consequences synchronized externally. Use remains possible while controlled. Off-turn exceptions, partial successful-save outcomes, automatic nonspell effect binding/removal and effects without an original saving throw remain outside this implementation.", anchor = "bond_of_loyalty" },
+  { level = 17, name = "Impetuous endurance", summary = "PHB II p.28. Impetuous Endurance (Ex): a natural 1 no longer automatically fails a saving throw; the total must still meet the DC.", qualification = "partial", execution = "partial", note = "Recorded shared saving-throw predicate removes natural-1 automatic failure for self at Knight 17 while retaining DC comparison and natural-20 success. Integrated with shared feature saves, spell defenses, environmental saves, monk effects, rogue retries/Defensive Roll, bard saves, disease/negative-level saves and native HP massive-damage saves. Other registered actors do not inherit the knight feature. Attack rolls and ability checks retain their own rules. Standalone incarnum fact-only saves and any other separate save consumers remain outside this integration; no compilation, tests or audit have run.", anchor = "impetuous_endurance" },
+  { level = 18, name = "No new class ability", summary = "PHB II table 1-4 p.26. No new named class feature at this level; level-dependent statistics continue to advance.", qualification = "partial", execution = "not_implemented", note = "Source-checked description and level; challenge and feat infrastructure is partial. Code, ally damage sharing, save rerolls, armor movement and ex-knight transitions are not fully automated. Daunting duration requires an explicit ruling." },
+  { level = 19, name = "Fighting challenge +4", summary = "PHB II p.25. Fighting Challenge morale bonus increases to +4.", qualification = "partial", execution = "partial", note = "Source-checked description and level; challenge and feat infrastructure is partial. Code, ally damage sharing, save rerolls, armor movement and ex-knight transitions are not fully automated. Daunting duration requires an explicit ruling." },
+  { level = 20, name = "Loyal beyond death; shield block +3", summary = "PHB II p.27. Loyal Beyond Death (Ex): at <=0 HP with body intact, spend one challenge use to remain conscious and act for another round, even at <=-10 HP; repeat each round while uses remain. Destruction of the body prevents further action. If healing raises HP above -10 before stopping, survive (unconscious if appropriate); otherwise die when uses run out. Shield Block increases its shield AC bonus to +3 against the designated foe.", qualification = "partial", execution = "partial", note = "Shield Block +3 has a native designated-opponent AC consumer with actual own-turn designation and usable-shield restrictions. Loyal Beyond Death now has a sourced pre-damage direct incoming-weapon, committed Shield Ally packet or native HP-spell declaration with original source/split or casting/round/contact/CL/DC identity, actual shared challenge expenditure, paid one-round survival records, native HP-threshold death/unconsciousness deferral, explicit continuation/cessation and body-destruction settlement. Deadlines gate clock advancement and further actions/damage. Source-bound native weapon/spell HP defeat now records Fighting Challenge losses and the daily Test of Mettle reward; simultaneous survival-payment ordering uses an explicit immutable pre-damage ruling rather than a guessed default; other event channels remain incomplete. Native HP healing and Physical Power Constitution expiry respect the paid survival period; HP imports and ordinary edits cannot overwrite it. Initial damage outside the connected native weapon/spell paths, postmortem activation, disintegration/alternate bodies, additional healing/body-changing consumers and independent death-effect interactions remain incomplete. The combined row retains partial execution;", anchor = "loyal_beyond_death" },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+bonus_feats = [
+  { level = 2, feat = "Mounted Combat" },
+]
+feature_values = [
+  { at_level = 1, name = "Knight's Challenge", values = { will_dc = "10+floor(CLASSLEVEL/2)+CHA", duration_rounds = "5+max(CHA,0)", fighting_bonus = "1+floor((CLASSLEVEL-1)/6)" }, daily_uses = "max(1,floor(CLASSLEVEL/2)+max(CHA,0))" },
+  { at_level = 1, name = "Fighting Challenge", values = { will_dc = "10+floor(CLASSLEVEL/2)+CHA", duration_rounds = "5+max(CHA,0)", fighting_bonus = "1+floor((CLASSLEVEL-1)/6)" }, resolution = { kind = "knight_challenge", mode = "fighting" } },
+  { at_level = 2, name = "Shield Block", values = { shield_bonus = "if(CLASSLEVEL>=20,3,if(CLASSLEVEL>=11,2,1))" } },
+  { at_level = 3, name = "Bulwark of Defense", values = { requires_start_in_threatened_area = "1" } },
+  { at_level = 4, name = "Armor Mastery", values = { ignore_medium_speed_reduction = "1", ignore_heavy_speed_reduction = "if(CLASSLEVEL>=9,1,0)" } },
+  { at_level = 4, name = "Test of Mettle", values = { will_dc = "10+floor(CLASSLEVEL/2)+CHA", duration_rounds = "5+max(CHA,0)", fighting_bonus = "1+floor((CLASSLEVEL-1)/6)" }, resolution = { kind = "knight_challenge", mode = "mettle" } },
+  { at_level = 5, name = "Vigilant Defender", values = { tumble_dc_increase = "CLASSLEVEL" } },
+  { at_level = 6, name = "Shield Ally", values = { physical_damage_divisor = "2", full_damage_attacks_per_round = "if(CLASSLEVEL>=14,1,0)" } },
+  { at_level = 8, name = "Call to Battle", values = { challenge_cost = "1", fear_save_bonus = "max(CHA,0)" } },
+  { at_level = 12, name = "Daunting Challenge", values = { will_dc = "10+floor(CLASSLEVEL/2)+CHA", fighting_bonus = "1+floor((CLASSLEVEL-1)/6)", radius_feet = "100" }, resolution = { kind = "knight_challenge", mode = "daunting" } },
+  { at_level = 16, name = "Bond of Loyalty", values = { challenge_cost = "1", uses_per_round = "1" } },
+  { at_level = 17, name = "Impetuous Endurance", values = { natural_one_auto_fail = "0" } },
+  { at_level = 20, name = "Loyal Beyond Death", values = { challenge_cost_per_round = "1", survival_hp_threshold = "-10" } },
+]
+

@@ -1,0 +1,251 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Complete Psionic Base Classes (Chapter 1, pp. 5–16) & Erudite (Chapter 6, pp. 153–156)
+# ==============================================================================
+
+[[classes]]
+id = "Ardent"
+name = "Ardent"
+zh_name = "热诚使"
+description = "20-level Wisdom-based philosophical psionic manifester who assumes 2 primary mantles at 1st level and 4 secondary mantles across levels 2–15, learning mantle powers up to 9th level gated by manifester level."
+kind = "base"
+psionic = true
+hit_die = 6
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Autohypnosis", "Concentration", "Craft", "Diplomacy", "Heal", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Knowledge (Psionics)", "Knowledge (Religion)", "Knowledge (The Planes)", "Profession", "Psicraft", "TYPE.Craft", "TYPE.Knowledge", "TYPE.Profession"]
+page = 5
+pending = ["Ardent learning uses native independent acquisition records. Earlier choices require sourced earlier Wisdom and character-level evidence; current higher stats are not substituted. Baseline manifester level equals actual Ardent class level. Practiced Manifester, prestige advancement, other ML changes and power-cost exceptions require separate source-aware integration.", "Primary membership transcription covers the thirty printed CPsi mantle lists independently of runnable power effects. Generic SRD costs are derived from printed mantle level. Specific exceptions, extra feats, online substitute-power options and missing granted-ability consumers are not silently invented.", "No spell slots or prepared spell track are granted. Full manifestation, augmentation, PP recovery and campaign effects of aligned manifestations remain separate. Native supported power effects can use an acquired power once their own entry point integrates this source identity. These additions have not been compiled, tested, formatted or audited."]
+features = [
+  { level = 1, name = "Assume Psionic Mantles: Two Primary; Powers Known; Power Points", summary = "Choose two primary mantles and two one-PP powers; acquire one new power at every later Ardent level. Wisdom controls learning and bonus PP. Baseline PP and manifesting levels use actual Ardent levels.", qualification = "partial", execution = "partial", note = "Native sourced level contexts, mantle and power selection, duplicate prevention and class progression exist. Power selection does not imply a complete manifestation engine or every mantle granted ability." },
+  { level = 2, name = "Assume Psionic Mantle: Secondary", summary = "Acquire a third mantle; secondary known-power counts are limited by both primary mantles unless only otherwise-illegal choices remain.", qualification = "partial", execution = "partial", note = "Native ordered acquisition and complete printed-list learning alternatives; effect implementation availability does not manufacture an exhausted-choice exception." },
+  { level = 5, name = "Assume Psionic Mantle: Secondary", summary = "Acquire a fourth distinct mantle.", qualification = "partial", execution = "partial", note = "Native acquisition preserves its actual class and character learning level, source and primary/secondary role." },
+  { level = 8, name = "Optional Mantle Priority Swap", summary = "Swap one primary and one secondary mantle, or decline; a newly promoted mantle with fewer powers creates mandatory subsequent learning until it exceeds every other mantle.", qualification = "partial", execution = "partial", note = "Native once-per-level swap/decline before or after that level's power choice, with persistent catch-up completion. Overlapping unfinished swap obligations require separate resolution." },
+  { level = 10, name = "Assume Psionic Mantle: Secondary", summary = "Acquire a fifth distinct mantle.", qualification = "partial", execution = "partial", note = "Native ordered mantle and known-power acquisition; a mantle does not automatically grant every listed power." },
+  { level = 15, name = "Assume Psionic Mantle: Secondary; Optional Mantle Priority Swap", summary = "Acquire a sixth mantle and a second opportunity to swap one primary and secondary mantle.", qualification = "partial", execution = "partial", note = "Native distinct mantle choice and sourced optional swap or decline; powers keep their actual selected mantle attribution." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+feature_values = [
+  { at_level = 1, name = "Assume Psionic Mantle", values = { total_mantles = "2 + if(CLASSLEVEL>=2,1,0) + if(CLASSLEVEL>=5,1,0) + if(CLASSLEVEL>=10,1,0) + if(CLASSLEVEL>=15,1,0)" }, classification = { kind = "supernatural", source = "CPsi p.7" } },
+]
+[classes.magic.psionic]
+ability = "WIS"
+repertoire_mode = "mantle"
+power_points_by_level = { 1 = 2, 2 = 6, 3 = 11, 4 = 17, 5 = 25, 6 = 35, 7 = 46, 8 = 58, 9 = 72, 10 = 88, 11 = 106, 12 = 126, 13 = 147, 14 = 170, 15 = 195, 16 = 221, 17 = 250, 18 = 280, 19 = 311, 20 = 343 }
+powers_known_by_level = { 1 = 2, 2 = 3, 3 = 4, 4 = 5, 5 = 6, 6 = 7, 7 = 8, 8 = 9, 9 = 10, 10 = 11, 11 = 12, 12 = 13, 13 = 14, 14 = 15, 15 = 16, 16 = 17, 17 = 18, 18 = 19, 19 = 20, 20 = 21 }
+max_power_level_by_level = { 1 = 1, 2 = 1, 3 = 2, 4 = 2, 5 = 3, 6 = 3, 7 = 4, 8 = 4, 9 = 5, 10 = 5, 11 = 6, 12 = 6, 13 = 7, 14 = 7, 15 = 8, 16 = 8, 17 = 9, 18 = 9, 19 = 9, 20 = 9 }
+
+[[classes]]
+id = "Divine Mind"
+name = "Divine Mind"
+zh_name = "神圣心魂"
+description = "20-level martial/psionic champion of a deity projecting scaling Psychic Auras (5–50 ft., up to 3 active), Divine Grace (+Cha to saves), 3 deity-linked Psionic Mantles, and Wisdom-based manifesting (1st–6th level) from 5th level."
+kind = "base"
+psionic = true
+hit_die = 10
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Autohypnosis", "Climb", "Concentration", "Craft", "Jump", "Knowledge (Psionics)", "Knowledge (Religion)", "Profession", "Psicraft", "Ride", "Swim", "TYPE.Craft", "TYPE.Profession"]
+page = 9
+pending = ["Recorded implementation. Native patron and mantle choices, reduced manifester-level/power-point capacities, acquired known-power records, actual psionic focus, aura meditation/action changes, suppression and several granted/aura consumers now exist. No spell-slot casting is granted. The prose rather than conflicting early table entries controls levels 1-4 class power points.", "Fate uses a sourced campaign day and per-recipient consumed-roll ledger; only hooked melee attack/confirmation, spell saves and psionic-focus checks receive it. Corruption and Madness resolves original source spell/SLA/power Concentration and resource loss. Source-bound external power attempts debit actual PP; Consumption transfers its level-based amount or prevents the attempt with no PP debit/transfer, spending the native immediate action and focus. A paid power still has effects pending. Destruction halves hardness in the native single standard-action manufactured-weapon sunder path; the mantle focus expenditure subtracts four hardness. Combined hardness effects and the focus timing require explicit sourced rulings rather than an inferred order.", "Complete Wild Talent feat identity, historical acquisitions, general power manifestation/augmentation and recovery, psi-like execution, additional d20 consumers, mixed object-damage packets, external independent aura emitters and campaign-wide creature identities remain boundary-scoped."]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Divine Mind", min_level = 4 } }], min_count = 1 } }, action = { action = "modify_formula", target = "SAVE.ALL", operation = "add", expression = "max(CHA, 0)", bonus_type = "Untyped", source = { source = "complete_psionic", reason = "Divine Mind Divine Grace (+Cha to saves)" } }, source = { source = "complete_psionic", reason = "Divine Mind Divine Grace" } },
+]
+features = [
+  { level = 1, name = "Mantle; Psychic Aura; Wild Talent", summary = "Primary-book feature acquisition; execution coverage is recorded separately.", qualification = "partial", execution = "partial", note = "Native patron/mantle selection, aura activation and several effect consumers exist. Fate supports selected native d20 consumers; Corruption and Madness consumes original spell/SLA/power resources; Consumption resolves source-bound PP transfer or prevention with immediate action and focus; Destruction modifies native sunder hardness. Wild Talent identity, historical acquisition, remaining effect consumers and complete manifestation/recovery remain incomplete. See the source-specific continuation documents; implementation is unverified." },
+  { level = 4, name = "Divine Grace", summary = "Primary-book feature acquisition; execution coverage is recorded separately.", qualification = "partial", execution = "partial", note = "Native Divine Grace saves; other feature execution remains incomplete." },
+  { level = 6, name = "Second Mantle", summary = "Primary-book feature acquisition; execution coverage is recorded separately.", qualification = "partial", execution = "partial", note = "Native acquired mantle slots use current class level, patron and source records. Complete advancement history and all mantle consumers remain incomplete; implementation is unverified." },
+  { level = 8, name = "Change Aura: Standard Action", summary = "Primary-book feature acquisition; execution coverage is recorded separately.", qualification = "partial", execution = "partial", note = "Native aura changes enforce the acquired action tier and record the corresponding actual action. Meditation has a recorded session and interruption history. Complete encounter-wide action interactions remain incomplete; implementation is unverified." },
+  { level = 10, name = "Second Simultaneous Aura", summary = "Primary-book feature acquisition; execution coverage is recorded separately.", qualification = "partial", execution = "partial", note = "Native active aura capacity is enforced from class level and rechecked by aura recipients. Coverage remains partial across individual effects and campaign-wide independent emitters; implementation is unverified." },
+  { level = 12, name = "Third Mantle", summary = "Primary-book feature acquisition; execution coverage is recorded separately.", qualification = "partial", execution = "partial", note = "Native acquired mantle slots use current class level, patron and source records. Complete advancement history and all mantle consumers remain incomplete; implementation is unverified." },
+  { level = 14, name = "Change Aura: Move Action", summary = "Primary-book feature acquisition; execution coverage is recorded separately.", qualification = "partial", execution = "partial", note = "Native aura changes enforce the acquired action tier and record the corresponding actual action. Meditation has a recorded session and interruption history. Complete encounter-wide action interactions remain incomplete; implementation is unverified." },
+  { level = 18, name = "Change Aura: Swift Action", summary = "Primary-book feature acquisition; execution coverage is recorded separately.", qualification = "partial", execution = "partial", note = "Native aura changes enforce the acquired action tier and record the corresponding actual action. Meditation has a recorded session and interruption history. Complete encounter-wide action interactions remain incomplete; implementation is unverified." },
+  { level = 20, name = "Third Simultaneous Aura", summary = "Primary-book feature acquisition; execution coverage is recorded separately.", qualification = "partial", execution = "partial", note = "Native active aura capacity is enforced from class level and rechecked by aura recipients. Coverage remains partial across individual effects and campaign-wide independent emitters; implementation is unverified." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+bonus_feats = [
+  { level = 1, feat = "Wild Talent" },
+]
+feature_values = [
+  { at_level = 1, name = "Psychic Aura", values = { radius_feet = "floor((CLASSLEVEL+1)/2)*5", active_auras = "1 + if(CLASSLEVEL>=10,1,0) + if(CLASSLEVEL>=20,1,0)", basic_bonus = "1 + floor(CLASSLEVEL/5)" }, classification = { kind = "supernatural", source = "CPsi p.10" } },
+  { at_level = 4, name = "Divine Grace", values = { save_bonus = "max(CHA,0)" }, classification = { kind = "supernatural", source = "CPsi p.12" } },
+  { at_level = 8, name = "Change Aura", values = { tier = "1 + if(CLASSLEVEL>=14,1,0) + if(CLASSLEVEL>=18,1,0)" }, classification = { kind = "extraordinary", source = "CPsi p.12" } },
+]
+[classes.magic.psionic]
+ability = "WIS"
+repertoire_mode = "mantle"
+manifester_level_offset = 4
+bonus_pp_wild_talent = true
+power_points_by_level = { 1 = 0, 2 = 0, 3 = 0, 4 = 0, 5 = 4, 6 = 6, 7 = 8, 8 = 10, 9 = 12, 10 = 14, 11 = 18, 12 = 22, 13 = 26, 14 = 30, 15 = 35, 16 = 40, 17 = 45, 18 = 50, 19 = 55, 20 = 62 }
+powers_known_by_level = { 1 = 0, 2 = 0, 3 = 0, 4 = 0, 5 = 1, 6 = 2, 7 = 2, 8 = 3, 9 = 3, 10 = 4, 11 = 4, 12 = 5, 13 = 5, 14 = 6, 15 = 6, 16 = 7, 17 = 7, 18 = 8, 19 = 8, 20 = 9 }
+max_power_level_by_level = { 1 = 0, 2 = 0, 3 = 0, 4 = 0, 5 = 1, 6 = 1, 7 = 1, 8 = 2, 9 = 2, 10 = 2, 11 = 3, 12 = 3, 13 = 3, 14 = 4, 15 = 4, 16 = 4, 17 = 5, 18 = 5, 19 = 5, 20 = 6 }
+
+[[classes]]
+id = "Lurk"
+name = "Lurk"
+zh_name = "潜伏者"
+description = "20-level stealth psionic skirmisher with Intelligence-based 1st–6th-level manifesting, swift-action Lurk Augments, focused Psionic Sneak Attack (+4d6), Initiative Boost (+Int), Evasion, and Slippery Mind."
+kind = "base"
+psionic = true
+hit_die = 6
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = ["Autohypnosis", "Bluff", "Climb", "Concentration", "Craft", "Disguise", "Escape Artist", "Hide", "Jump", "Knowledge (Psionics)", "Listen", "Move Silently", "Profession", "Psicraft", "Sleight of Hand", "Spot", "Swim", "Tumble", "Use Psionic Device", "TYPE.Craft", "TYPE.Profession"]
+page = 13
+pending = ["No spell slots or prepared spell track are granted. Native PP capacity uses the printed Lurk table. Known-power acquisition, daily recovery and manifestation integration remain incomplete.", "Native swift-action payment, daily augment counts and selected attack consumers are present. Individual augmentation is capped at actual Lurk level; combined totals use the native Lurk manifester-level projection. External ML increases remain unsupported by the baseline projection. Power Drain and Greater Power Drain now have standalone/combined activation, native melee transfer, delayed proceeds and selected payment consumers; external payment remains incomplete. Stygian Weapon now has standalone/combined melee activation, sourced impact/resistance input and shared timed-level/stun consumers; native resistance calculation remains incomplete. Lurk Augment is extraordinary, including its PP-powered options; Synaptic Disconnect must not treat it as a manifested power.", "Psionic Sneak Attack requires maintained focus. Evasion at nine and Slippery Mind at fifteen now use supported shared-defense consumers. External effects and complete power-based equivalents remain unfinished; catalog entries alone do not establish execution."]
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "PsionicSneakAttackDice", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_psionic", reason = "Lurk Psionic Sneak Attack dice" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Lurk", min_level = 2 } }], min_count = 1 } }, action = { action = "modify_variable", names = ["PsionicSneakAttackDice"], expression = "floor((ClassLevel_lurk+3)/5)", source = { source = "complete_psionic", reason = "Lurk Psionic Sneak Attack (+1d6 at 2, 7, 12, 17)" } }, source = { source = "complete_psionic", reason = "Lurk Psionic Sneak Attack" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Lurk", min_level = 6 } }], min_count = 1 } }, action = { action = "modify_formula", target = "COMBAT.INITIATIVE", operation = "add", expression = "max(INT, 0)", bonus_type = "Untyped", source = { source = "complete_psionic", reason = "Lurk Initiative Boost (+Int)" } }, source = { source = "complete_psionic", reason = "Lurk Initiative Boost" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Lurk", min_level = 9 } }], min_count = 1 } }, action = { action = "grant_special_ability", name = "Evasion" }, source = { source = "complete_psionic", reason = "Lurk 9th-level Evasion" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Lurk", min_level = 15 } }], min_count = 1 } }, action = { action = "grant_special_ability", name = "Slippery Mind" }, source = { source = "complete_psionic", reason = "Lurk 15th-level Slippery Mind" } },
+]
+features = [
+  { level = 1, name = "Lurk Augment", summary = "Base power points 1; total powers known 1; maximum power level 1. Intelligence governs powers. Native base PP capacity is projected; known-power acquisition and manifestations remain incomplete. No prepared spell track is granted.", qualification = "partial", execution = "partial", note = "Native chassis and Initiative Boost are present. Native PP capacity, Initiative Boost, focused precision and selected defenses are connected. Power learning/recovery and augment execution remain incomplete." },
+  { level = 2, name = "Psionic Sneak Attack +1d6", summary = "Base power points 2; total powers known 2; maximum power level 1. Intelligence governs powers. Native base PP capacity is projected; known-power acquisition and manifestations remain incomplete. No prepared spell track is granted.", qualification = "partial", execution = "partial", note = "Native chassis and Initiative Boost are present. Native PP capacity, Initiative Boost, focused precision and selected defenses are connected. Power learning/recovery and augment execution remain incomplete." },
+  { level = 3, name = "Psionic Progression", summary = "Base power points 3; total powers known 3; maximum power level 1. Intelligence governs powers. Native base PP capacity is projected; known-power acquisition and manifestations remain incomplete. No prepared spell track is granted.", qualification = "partial", execution = "partial", note = "Native chassis and Initiative Boost are present. Native PP capacity, Initiative Boost, focused precision and selected defenses are connected. Power learning/recovery and augment execution remain incomplete." },
+  { level = 4, name = "Psionic Progression", summary = "Base power points 5; total powers known 4; maximum power level 2. Intelligence governs powers. Native base PP capacity is projected; known-power acquisition and manifestations remain incomplete. No prepared spell track is granted.", qualification = "partial", execution = "partial", note = "Native chassis and Initiative Boost are present. Native PP capacity, Initiative Boost, focused precision and selected defenses are connected. Power learning/recovery and augment execution remain incomplete." },
+  { level = 5, name = "Psionic Progression", summary = "Base power points 7; total powers known 5; maximum power level 2. Intelligence governs powers. Native base PP capacity is projected; known-power acquisition and manifestations remain incomplete. No prepared spell track is granted.", qualification = "partial", execution = "partial", note = "Native chassis and Initiative Boost are present. Native PP capacity, Initiative Boost, focused precision and selected defenses are connected. Power learning/recovery and augment execution remain incomplete." },
+  { level = 6, name = "Initiative Boost", summary = "Base power points 11; total powers known 6; maximum power level 2. Intelligence governs powers. Initiative Boost adds the Intelligence bonus without requiring focus.", qualification = "partial", execution = "partial", note = "Native chassis and Initiative Boost are present. Native PP capacity, Initiative Boost, focused precision and selected defenses are connected. Power learning/recovery and augment execution remain incomplete." },
+  { level = 7, name = "Psionic Sneak Attack +2d6", summary = "Base power points 15; total powers known 7; maximum power level 3. Intelligence governs powers. Native base PP capacity is projected; known-power acquisition and manifestations remain incomplete. No prepared spell track is granted.", qualification = "partial", execution = "partial", note = "Native chassis and Initiative Boost are present. Native PP capacity, Initiative Boost, focused precision and selected defenses are connected. Power learning/recovery and augment execution remain incomplete." },
+  { level = 8, name = "Psionic Progression", summary = "Base power points 19; total powers known 8; maximum power level 3. Intelligence governs powers. Native base PP capacity is projected; known-power acquisition and manifestations remain incomplete. No prepared spell track is granted.", qualification = "partial", execution = "partial", note = "Native chassis and Initiative Boost are present. Native PP capacity, Initiative Boost, focused precision and selected defenses are connected. Power learning/recovery and augment execution remain incomplete." },
+  { level = 9, name = "Evasion", summary = "Base power points 23; total powers known 9; maximum power level 3. Intelligence governs powers. Native base PP capacity is projected; known-power acquisition and manifestations remain incomplete. No prepared spell track is granted.", qualification = "partial", execution = "partial", note = "Native chassis and Initiative Boost are present. Native PP capacity, Initiative Boost, focused precision and selected defenses are connected. Power learning/recovery and augment execution remain incomplete." },
+  { level = 10, name = "Lurk Augment: Two at Once", summary = "Base power points 27; total powers known 10; maximum power level 4. Intelligence governs powers. Native base PP capacity is projected; known-power acquisition and manifestations remain incomplete. No prepared spell track is granted.", qualification = "partial", execution = "partial", note = "Native chassis and Initiative Boost are present. Native PP capacity, Initiative Boost, focused precision and selected defenses are connected. Power learning/recovery and augment execution remain incomplete." },
+  { level = 11, name = "Psionic Progression", summary = "Base power points 35; total powers known 11; maximum power level 4. Intelligence governs powers. Native base PP capacity is projected; known-power acquisition and manifestations remain incomplete. No prepared spell track is granted.", qualification = "partial", execution = "partial", note = "Native chassis and Initiative Boost are present. Native PP capacity, Initiative Boost, focused precision and selected defenses are connected. Power learning/recovery and augment execution remain incomplete." },
+  { level = 12, name = "Psionic Sneak Attack +3d6", summary = "Base power points 43; total powers known 12; maximum power level 4. Intelligence governs powers. Native base PP capacity is projected; known-power acquisition and manifestations remain incomplete. No prepared spell track is granted.", qualification = "partial", execution = "partial", note = "Native chassis and Initiative Boost are present. Native PP capacity, Initiative Boost, focused precision and selected defenses are connected. Power learning/recovery and augment execution remain incomplete." },
+  { level = 13, name = "Psionic Progression", summary = "Base power points 51; total powers known 13; maximum power level 5. Intelligence governs powers. Native base PP capacity is projected; known-power acquisition and manifestations remain incomplete. No prepared spell track is granted.", qualification = "partial", execution = "partial", note = "Native chassis and Initiative Boost are present. Native PP capacity, Initiative Boost, focused precision and selected defenses are connected. Power learning/recovery and augment execution remain incomplete." },
+  { level = 14, name = "Psionic Progression", summary = "Base power points 59; total powers known 14; maximum power level 5. Intelligence governs powers. Native base PP capacity is projected; known-power acquisition and manifestations remain incomplete. No prepared spell track is granted.", qualification = "partial", execution = "partial", note = "Native chassis and Initiative Boost are present. Native PP capacity, Initiative Boost, focused precision and selected defenses are connected. Power learning/recovery and augment execution remain incomplete." },
+  { level = 15, name = "Slippery Mind", summary = "Base power points 67; total powers known 15; maximum power level 5. Intelligence governs powers. Native base PP capacity is projected; known-power acquisition and manifestations remain incomplete. No prepared spell track is granted.", qualification = "partial", execution = "partial", note = "Native chassis and Initiative Boost are present. Native PP capacity, Initiative Boost, focused precision and selected defenses are connected. Power learning/recovery and augment execution remain incomplete." },
+  { level = 16, name = "Psionic Progression", summary = "Base power points 79; total powers known 16; maximum power level 6. Intelligence governs powers. Native base PP capacity is projected; known-power acquisition and manifestations remain incomplete. No prepared spell track is granted.", qualification = "partial", execution = "partial", note = "Native chassis and Initiative Boost are present. Native PP capacity, Initiative Boost, focused precision and selected defenses are connected. Power learning/recovery and augment execution remain incomplete." },
+  { level = 17, name = "Psionic Sneak Attack +4d6", summary = "Base power points 91; total powers known 17; maximum power level 6. Intelligence governs powers. Native base PP capacity is projected; known-power acquisition and manifestations remain incomplete. No prepared spell track is granted.", qualification = "partial", execution = "partial", note = "Native chassis and Initiative Boost are present. Native PP capacity, Initiative Boost, focused precision and selected defenses are connected. Power learning/recovery and augment execution remain incomplete." },
+  { level = 18, name = "Lurk Augment: Three at Once", summary = "Base power points 103; total powers known 18; maximum power level 6. Intelligence governs powers. Native base PP capacity is projected; known-power acquisition and manifestations remain incomplete. No prepared spell track is granted.", qualification = "partial", execution = "partial", note = "Native chassis and Initiative Boost are present. Native PP capacity, Initiative Boost, focused precision and selected defenses are connected. Power learning/recovery and augment execution remain incomplete." },
+  { level = 19, name = "Psionic Progression", summary = "Base power points 115; total powers known 19; maximum power level 6. Intelligence governs powers. Native base PP capacity is projected; known-power acquisition and manifestations remain incomplete. No prepared spell track is granted.", qualification = "partial", execution = "partial", note = "Native chassis and Initiative Boost are present. Native PP capacity, Initiative Boost, focused precision and selected defenses are connected. Power learning/recovery and augment execution remain incomplete." },
+  { level = 20, name = "Psionic Progression", summary = "Base power points 127; total powers known 20; maximum power level 6. Intelligence governs powers. Native base PP capacity is projected; known-power acquisition and manifestations remain incomplete. No prepared spell track is granted.", qualification = "partial", execution = "partial", note = "Native chassis and Initiative Boost are present. Native PP capacity, Initiative Boost, focused precision and selected defenses are connected. Power learning/recovery and augment execution remain incomplete." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light"], shields = ["buckler", "light", "heavy"] },
+]
+feature_values = [
+  { at_level = 1, name = "Lurk Augment", values = { max_simultaneous = "1 + if(CLASSLEVEL>=10,1,0) + if(CLASSLEVEL>=18,1,0)" }, daily_uses = "CLASSLEVEL + max(INT,0)", classification = { kind = "extraordinary", source = "Complete Psionic, printed p.14, Lurk Augment: https://dtdnd.neocities.org/books/player/CompletePsionic.pdf" } },
+  { at_level = 2, name = "Psionic Sneak Attack", values = { dice_d6 = "floor((CLASSLEVEL+3)/5)" }, classification = { kind = "extraordinary", source = "Complete Psionic, printed p.16, Psionic Sneak Attack: https://dtdnd.neocities.org/books/player/CompletePsionic.pdf" } },
+  { at_level = 6, name = "Initiative Boost", values = { bonus = "max(INT,0)" }, classification = { kind = "extraordinary", source = "Complete Psionic, printed p.16, Initiative Boost: https://dtdnd.neocities.org/books/player/CompletePsionic.pdf" } },
+  { at_level = 9, name = "Evasion", values = {  }, classification = { kind = "extraordinary", source = "Complete Psionic, printed p.16, Evasion: https://dtdnd.neocities.org/books/player/CompletePsionic.pdf" } },
+  { at_level = 15, name = "Slippery Mind", values = {  }, classification = { kind = "extraordinary", source = "Complete Psionic, printed p.16, Slippery Mind: https://dtdnd.neocities.org/books/player/CompletePsionic.pdf" } },
+]
+[classes.magic.psionic]
+ability = "INT"
+repertoire_mode = "known_list"
+power_points_by_level = { 1 = 1, 2 = 2, 3 = 3, 4 = 5, 5 = 7, 6 = 11, 7 = 15, 8 = 19, 9 = 23, 10 = 27, 11 = 35, 12 = 43, 13 = 51, 14 = 59, 15 = 67, 16 = 79, 17 = 91, 18 = 103, 19 = 115, 20 = 127 }
+powers_known_by_level = { 1 = 1, 2 = 2, 3 = 3, 4 = 4, 5 = 5, 6 = 6, 7 = 7, 8 = 8, 9 = 9, 10 = 10, 11 = 11, 12 = 12, 13 = 13, 14 = 14, 15 = 15, 16 = 16, 17 = 17, 18 = 18, 19 = 19, 20 = 20 }
+max_power_level_by_level = { 1 = 1, 2 = 1, 3 = 1, 4 = 2, 5 = 2, 6 = 2, 7 = 3, 8 = 3, 9 = 3, 10 = 4, 11 = 4, 12 = 4, 13 = 5, 14 = 5, 15 = 5, 16 = 6, 17 = 6, 18 = 6, 19 = 6, 20 = 6 }
+
+[[classes]]
+id = "Erudite"
+name = "Erudite"
+zh_name = "博学者"
+description = "20-level Intelligence-based scholarly psion variant building an expandable repertoire of psion/wilder powers (plus studied power stones and minds) while limited to 1–11 unique powers per day, granting Psicrystal Affinity and 5 bonus psionic feats."
+kind = "base"
+psionic = true
+hit_die = 4
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft", "Decipher Script", "Gather Information", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Knowledge (Psionics)", "Knowledge (Religion)", "Knowledge (The Planes)", "Profession", "Psicraft", "TYPE.Craft", "TYPE.Knowledge", "TYPE.Profession"]
+page = 153
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "EruditeUniquePowersPerDay", expression = "1+floor(ClassLevel_erudite/2)" }, source = { source = "erudite_w6", rule_id = "35e:erudite_w6:class:erudite:eruditeuniquepowersperday", reason = "Erudite p. 153: EruditeUniquePowersPerDay" } },
+  { phase = "class", action = { action = "define_variable", name = "EruditeMaxPowerLevel", expression = "min(9,floor((ClassLevel_erudite+1)/2))" }, source = { source = "erudite_w6", rule_id = "35e:erudite_w6:class:erudite:eruditemaxpowerlevel", reason = "Erudite p. 153: EruditeMaxPowerLevel" } },
+  { phase = "class", action = { action = "define_variable", name = "EruditeBonusFeatsCount", expression = "1+floor(ClassLevel_erudite/5)" }, source = { source = "erudite_w6", rule_id = "35e:erudite_w6:class:erudite:eruditebonusfeatscount", reason = "Erudite p. 153: EruditeBonusFeatsCount" } },
+]
+feat_pools = [
+  { id = "EruditeBonusFeat", name = "Erudite Bonus Feat", levels = [1, 5, 10, 15, 20], allowed_types = ["Psionic", "Metapsionic", "ItemCreation", "PsionicItemCreation"] },
+  { id = "erudite_bonus_feat", name = "Erudite Bonus Feat", levels = [1, 5, 10, 15, 20], allowed_types = ["Psionic", "Metapsionic"], allowed_feats = [] },
+]
+features = [
+  { level = 1, name = "Power points; repertoire; unique powers per day; bonus feat", summary = "Complete Psionic p. 153, class level 1: Power points; repertoire; unique powers per day; bonus feat; EruditeUniquePowersPerDay = 1+floor(1/2); EruditeMaxPowerLevel = min(9,floor((1+1)/2)); EruditeBonusFeatsCount = 1+floor(1/5).", qualification = "partial", execution = "partial", note = "Boundary: Repertoire learning, daily unique-power selection, discipline restrictions and spell-to-power conversion require explicitly adjudicated acquisitions.", anchor = "erudite_bonus_feat_1" },
+  { level = 2, name = "Continuing Erudite features", summary = "Complete Psionic p. 153, class level 2: Continuing Erudite features; EruditeUniquePowersPerDay = 1+floor(2/2); EruditeMaxPowerLevel = min(9,floor((2+1)/2)); EruditeBonusFeatsCount = 1+floor(2/5).", qualification = "partial", execution = "partial", note = "Boundary: Repertoire learning, daily unique-power selection, discipline restrictions and spell-to-power conversion require explicitly adjudicated acquisitions." },
+  { level = 3, name = "Continuing Erudite features", summary = "Complete Psionic p. 153, class level 3: Continuing Erudite features; EruditeUniquePowersPerDay = 1+floor(3/2); EruditeMaxPowerLevel = min(9,floor((3+1)/2)); EruditeBonusFeatsCount = 1+floor(3/5).", qualification = "partial", execution = "partial", note = "Boundary: Repertoire learning, daily unique-power selection, discipline restrictions and spell-to-power conversion require explicitly adjudicated acquisitions." },
+  { level = 4, name = "Continuing Erudite features", summary = "Complete Psionic p. 153, class level 4: Continuing Erudite features; EruditeUniquePowersPerDay = 1+floor(4/2); EruditeMaxPowerLevel = min(9,floor((4+1)/2)); EruditeBonusFeatsCount = 1+floor(4/5).", qualification = "partial", execution = "partial", note = "Boundary: Repertoire learning, daily unique-power selection, discipline restrictions and spell-to-power conversion require explicitly adjudicated acquisitions." },
+  { level = 5, name = "Bonus feat", summary = "Complete Psionic p. 153, class level 5: Bonus feat; EruditeUniquePowersPerDay = 1+floor(5/2); EruditeMaxPowerLevel = min(9,floor((5+1)/2)); EruditeBonusFeatsCount = 1+floor(5/5).", qualification = "partial", execution = "partial", note = "Boundary: Repertoire learning, daily unique-power selection, discipline restrictions and spell-to-power conversion require explicitly adjudicated acquisitions." },
+  { level = 6, name = "Continuing Erudite features", summary = "Complete Psionic p. 153, class level 6: Continuing Erudite features; EruditeUniquePowersPerDay = 1+floor(6/2); EruditeMaxPowerLevel = min(9,floor((6+1)/2)); EruditeBonusFeatsCount = 1+floor(6/5).", qualification = "partial", execution = "partial", note = "Boundary: Repertoire learning, daily unique-power selection, discipline restrictions and spell-to-power conversion require explicitly adjudicated acquisitions." },
+  { level = 7, name = "Continuing Erudite features", summary = "Complete Psionic p. 153, class level 7: Continuing Erudite features; EruditeUniquePowersPerDay = 1+floor(7/2); EruditeMaxPowerLevel = min(9,floor((7+1)/2)); EruditeBonusFeatsCount = 1+floor(7/5).", qualification = "partial", execution = "partial", note = "Boundary: Repertoire learning, daily unique-power selection, discipline restrictions and spell-to-power conversion require explicitly adjudicated acquisitions." },
+  { level = 8, name = "Continuing Erudite features", summary = "Complete Psionic p. 153, class level 8: Continuing Erudite features; EruditeUniquePowersPerDay = 1+floor(8/2); EruditeMaxPowerLevel = min(9,floor((8+1)/2)); EruditeBonusFeatsCount = 1+floor(8/5).", qualification = "partial", execution = "partial", note = "Boundary: Repertoire learning, daily unique-power selection, discipline restrictions and spell-to-power conversion require explicitly adjudicated acquisitions." },
+  { level = 9, name = "Continuing Erudite features", summary = "Complete Psionic p. 153, class level 9: Continuing Erudite features; EruditeUniquePowersPerDay = 1+floor(9/2); EruditeMaxPowerLevel = min(9,floor((9+1)/2)); EruditeBonusFeatsCount = 1+floor(9/5).", qualification = "partial", execution = "partial", note = "Boundary: Repertoire learning, daily unique-power selection, discipline restrictions and spell-to-power conversion require explicitly adjudicated acquisitions." },
+  { level = 10, name = "Bonus feat", summary = "Complete Psionic p. 153, class level 10: Bonus feat; EruditeUniquePowersPerDay = 1+floor(10/2); EruditeMaxPowerLevel = min(9,floor((10+1)/2)); EruditeBonusFeatsCount = 1+floor(10/5).", qualification = "partial", execution = "partial", note = "Boundary: Repertoire learning, daily unique-power selection, discipline restrictions and spell-to-power conversion require explicitly adjudicated acquisitions." },
+  { level = 11, name = "Continuing Erudite features", summary = "Complete Psionic p. 153, class level 11: Continuing Erudite features; EruditeUniquePowersPerDay = 1+floor(11/2); EruditeMaxPowerLevel = min(9,floor((11+1)/2)); EruditeBonusFeatsCount = 1+floor(11/5).", qualification = "partial", execution = "partial", note = "Boundary: Repertoire learning, daily unique-power selection, discipline restrictions and spell-to-power conversion require explicitly adjudicated acquisitions." },
+  { level = 12, name = "Continuing Erudite features", summary = "Complete Psionic p. 153, class level 12: Continuing Erudite features; EruditeUniquePowersPerDay = 1+floor(12/2); EruditeMaxPowerLevel = min(9,floor((12+1)/2)); EruditeBonusFeatsCount = 1+floor(12/5).", qualification = "partial", execution = "partial", note = "Boundary: Repertoire learning, daily unique-power selection, discipline restrictions and spell-to-power conversion require explicitly adjudicated acquisitions." },
+  { level = 13, name = "Continuing Erudite features", summary = "Complete Psionic p. 153, class level 13: Continuing Erudite features; EruditeUniquePowersPerDay = 1+floor(13/2); EruditeMaxPowerLevel = min(9,floor((13+1)/2)); EruditeBonusFeatsCount = 1+floor(13/5).", qualification = "partial", execution = "partial", note = "Boundary: Repertoire learning, daily unique-power selection, discipline restrictions and spell-to-power conversion require explicitly adjudicated acquisitions." },
+  { level = 14, name = "Continuing Erudite features", summary = "Complete Psionic p. 153, class level 14: Continuing Erudite features; EruditeUniquePowersPerDay = 1+floor(14/2); EruditeMaxPowerLevel = min(9,floor((14+1)/2)); EruditeBonusFeatsCount = 1+floor(14/5).", qualification = "partial", execution = "partial", note = "Boundary: Repertoire learning, daily unique-power selection, discipline restrictions and spell-to-power conversion require explicitly adjudicated acquisitions." },
+  { level = 15, name = "Bonus feat", summary = "Complete Psionic p. 153, class level 15: Bonus feat; EruditeUniquePowersPerDay = 1+floor(15/2); EruditeMaxPowerLevel = min(9,floor((15+1)/2)); EruditeBonusFeatsCount = 1+floor(15/5).", qualification = "partial", execution = "partial", note = "Boundary: Repertoire learning, daily unique-power selection, discipline restrictions and spell-to-power conversion require explicitly adjudicated acquisitions." },
+  { level = 16, name = "Continuing Erudite features", summary = "Complete Psionic p. 153, class level 16: Continuing Erudite features; EruditeUniquePowersPerDay = 1+floor(16/2); EruditeMaxPowerLevel = min(9,floor((16+1)/2)); EruditeBonusFeatsCount = 1+floor(16/5).", qualification = "partial", execution = "partial", note = "Boundary: Repertoire learning, daily unique-power selection, discipline restrictions and spell-to-power conversion require explicitly adjudicated acquisitions." },
+  { level = 17, name = "Continuing Erudite features", summary = "Complete Psionic p. 153, class level 17: Continuing Erudite features; EruditeUniquePowersPerDay = 1+floor(17/2); EruditeMaxPowerLevel = min(9,floor((17+1)/2)); EruditeBonusFeatsCount = 1+floor(17/5).", qualification = "partial", execution = "partial", note = "Boundary: Repertoire learning, daily unique-power selection, discipline restrictions and spell-to-power conversion require explicitly adjudicated acquisitions." },
+  { level = 18, name = "Continuing Erudite features", summary = "Complete Psionic p. 153, class level 18: Continuing Erudite features; EruditeUniquePowersPerDay = 1+floor(18/2); EruditeMaxPowerLevel = min(9,floor((18+1)/2)); EruditeBonusFeatsCount = 1+floor(18/5).", qualification = "partial", execution = "partial", note = "Boundary: Repertoire learning, daily unique-power selection, discipline restrictions and spell-to-power conversion require explicitly adjudicated acquisitions." },
+  { level = 19, name = "Continuing Erudite features", summary = "Complete Psionic p. 153, class level 19: Continuing Erudite features; EruditeUniquePowersPerDay = 1+floor(19/2); EruditeMaxPowerLevel = min(9,floor((19+1)/2)); EruditeBonusFeatsCount = 1+floor(19/5).", qualification = "partial", execution = "partial", note = "Boundary: Repertoire learning, daily unique-power selection, discipline restrictions and spell-to-power conversion require explicitly adjudicated acquisitions." },
+  { level = 20, name = "Bonus feat", summary = "Complete Psionic p. 153, class level 20: Bonus feat; EruditeUniquePowersPerDay = 1+floor(20/2); EruditeMaxPowerLevel = min(9,floor((20+1)/2)); EruditeBonusFeatsCount = 1+floor(20/5).", qualification = "partial", execution = "partial", note = "Boundary: Repertoire learning, daily unique-power selection, discipline restrictions and spell-to-power conversion require explicitly adjudicated acquisitions." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = ["Club", "Dagger", "Heavy Crossbow", "Light Crossbow", "Quarterstaff", "Shortspear"], armor = [], shields = [] },
+]
+bonus_feats = [
+  { level = 1, feat = "Psicrystal Affinity" },
+]
+feature_values = [
+  { at_level = 1, name = "Unique Powers per Day", values = { unique_powers = "1 + floor(CLASSLEVEL/2)" }, classification = { kind = "extraordinary", source = "CPsi p.154" } },
+  { at_level = 1, name = "EruditeUniquePowersPerDay", values = { value = "1+floor(CLASSLEVEL/2)" } },
+  { at_level = 1, name = "EruditeMaxPowerLevel", values = { value = "min(9,floor((CLASSLEVEL+1)/2))" } },
+  { at_level = 1, name = "EruditeBonusFeatsCount", values = { value = "1+floor(CLASSLEVEL/5)" } },
+]
+[classes.magic.psionic]
+ability = "INT"
+repertoire_mode = "known_list"
+power_points_by_level = { 1 = 2, 2 = 6, 3 = 11, 4 = 17, 5 = 25, 6 = 35, 7 = 46, 8 = 58, 9 = 72, 10 = 88, 11 = 106, 12 = 126, 13 = 147, 14 = 170, 15 = 195, 16 = 221, 17 = 250, 18 = 280, 19 = 311, 20 = 343 }
+powers_known_by_level = { 1 = 2, 2 = 4, 3 = 6, 4 = 8, 5 = 10, 6 = 12, 7 = 14, 8 = 16, 9 = 18, 10 = 20, 11 = 22, 12 = 24, 13 = 26, 14 = 28, 15 = 30, 16 = 32, 17 = 34, 18 = 36, 19 = 38, 20 = 40 }
+max_power_level_by_level = { 1 = 1, 2 = 1, 3 = 2, 4 = 2, 5 = 3, 6 = 3, 7 = 4, 8 = 4, 9 = 5, 10 = 5, 11 = 6, 12 = 6, 13 = 7, 14 = 7, 15 = 8, 16 = 8, 17 = 9, 18 = 9, 19 = 9, 20 = 9 }
+
+[[variants]]
+id = "complete_psionic:variant:erudite_favored_discipline"
+name = "Favored Discipline"
+target_class = "Erudite"
+kind = "acf"
+replaces = ["Bonus Feat (1st)"]
+grants = [
+  { level = 1, name = "Favored Discipline", summary = "Choose one psion discipline; treat all powers on that discipline's restricted list as general psion/wilder powers (discoverable at normal max power level) and add that discipline's class skills to Erudite class skills." },
+]
+summary = "Sacrifices 1st-level Erudite Bonus Feat to treat one chosen psion discipline's powers as general psion/wilder powers and gain its class skills."
+page = 156
+
+[[variants]]
+id = "complete_psionic:variant:mantled_erudite"
+name = "Mantled Erudite"
+target_class = "Erudite"
+kind = "acf"
+replaces = ["Bonus Feat (1st)"]
+grants = [
+  { level = 1, name = "Subsidiary Mantle", summary = "Choose one psionic mantle; gain its granted ability and treat all powers in that mantle as general psion/wilder powers for repertoire discovery." },
+]
+summary = "Sacrifices 1st-level Erudite Bonus Feat to gain one psionic mantle's granted ability and add its powers to the general Erudite repertoire list."
+page = 156

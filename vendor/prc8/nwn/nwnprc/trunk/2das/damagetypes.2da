@@ -1,0 +1,31 @@
+2DA V2.0
+
+           Label         CharsheetStrref DamageTypeGroup DamageRangedProjectile 
+0          Bludgeoning   58345           0               0                      
+1          Piercing      58341           0               0                      
+2          Slashing      58344           0               0                      
+3          Magical       58302           1               0                      
+4          Acid          58303           2               1                      
+5          Cold          58304           3               2                      
+6          Divine        58305           4               0                      
+7          Electrical    58306           5               3                      
+8          Fire          58308           6               4                      
+9          Negative      58309           7               0                      
+10         Positive      58310           8               0                      
+11         Sonic         58311           9               5                      
+12         Base          58301           0               0                      
+13         CEP3_RESERVED ****            ****            ****                   
+14         Poison        16820368        11              0                      
+15         CEP3_RESERVED ****            ****            ****                   
+16         Psychic       16820370        13              0                      
+17         CEP3_RESERVED ****            ****            ****                   
+18         Radiant       16820372        15              0                      
+19         Force         16820373        16              0                      
+20         Untyped       16820355        17              0                      
+21         Vile          16820358        18              0                      
+22         Sanctified    16820337        19              0                      
+23         Holy          16820340        20              0                      
+24         Unholy        16820343        21              0                      
+25         Falling       16820346        0               0                      
+26         Ballistic     16820349        0               0                      
+27         Desiccation   16820352        24              0                      

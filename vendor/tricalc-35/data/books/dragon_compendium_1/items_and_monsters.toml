@@ -1,0 +1,1445 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Dragon Compendium, Volume 1 (October 2005) + Official Errata (2006-02)
+# Chapter 5/6: Weapon Modifiers (1), Mundane/Alchemical/Magic Equipment &
+# Classics (62), Companion Progressions (5), and Chapter 7: Templates (8) &
+# Bestiary Monsters / Gen Familiars (26)
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - Equipment already in prior books omitted: Flight Arrow & Signal Arrow
+#     (races_of_faerun), Catstink (complete_adventurer), Liquid Ice (frostburn),
+#     Spinning Sword (secrets_of_sarlona), Kusari-gama (dmg), Flindbar
+#     (monster_manual_3), and River Sandals (deleted per Official Errata p. 131).
+#   - All monsters and templates with RAW Level Adjustment: — strictly set
+#     playability = "non_playable".
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Chapter 5 Weapon Special Ability (Table 5-6, p. 124)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Suppressing"
+name = "Suppressing"
+plus = 5
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "+5 weapon enhancement (CL 15th; Antimagic Field): Any creature damaged by a suppressing weapon must pass a DC 22 Will save or lose its Spell Resistance for 1 round."
+page = 124
+
+# ------------------------------------------------------------------------------
+# Section 2: Chapter 5/6 Weapons, Armor, Alchemical Items & Magic Gear (62 Items)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Blunt Arrow"
+name = "Arrow, Blunt (20)"
+cost_gp = 2.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Ammunition", "Arrow", "Bludgeoning"]
+slot = "none"
+summary = "Quiver of 20 flat-headed wooden arrows dealing nonlethal bludgeoning damage without the normal -4 attack penalty (halves bow range increment)."
+page = 111
+
+[[equipment]]
+id = "Smoke Arrow"
+name = "Arrow, Smoke (1)"
+cost_gp = 25.0
+weight_lb = 0.2
+type_tags = ["Weapon", "Ammunition", "Arrow", "Alchemical"]
+slot = "none"
+summary = "Alchemical smokestick-tipped arrow (halved range increment) filling a 10-ft. cube on impact with opaque smoke (20% concealment for 1 minute)."
+page = 111
+
+[[equipment]]
+id = "Thunder Arrow"
+name = "Arrow, Thunder (1)"
+cost_gp = 35.0
+weight_lb = 0.2
+type_tags = ["Weapon", "Ammunition", "Arrow", "Alchemical"]
+slot = "none"
+summary = "Thunderstone-tipped arrow detonating on a DC 10 ranged touch against a square: creatures within 10 ft. must pass Fortitude DC 15 or be deafened for 1 hour."
+page = 111
+
+[[equipment]]
+id = "Shatter Bolt"
+name = "Bolt, Shatter (1)"
+cost_gp = 20.0
+weight_lb = 0.2
+type_tags = ["Weapon", "Ammunition", "Bolt", "Piercing"]
+slot = "none"
+summary = "Splintering ceramic-glass crossbow bolt bursting on impact to deal 1d6 piercing damage to target plus 1 point of splash damage to adjacent creatures."
+page = 111
+
+[[equipment]]
+id = "Disguised Dagger"
+name = "Dagger, Disguised"
+cost_gp = 20.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Simple", "Concealed", "Piercing"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Dagger"
+material = "Steel"
+summary = "Simple light blade concealed inside a fan, comb, hairpiece, or walking accessory (+4 circumstance bonus on Sleight of Hand checks to hide)."
+page = 111
+
+[[equipment]]
+id = "Poison Ring"
+name = "Poison Ring"
+cost_gp = 45.0
+weight_lb = 0.1
+type_tags = ["Weapon", "Melee", "Simple", "Concealed", "Piercing"]
+damage = "1"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Poison Ring"
+material = "Steel"
+summary = "Signet ring housing a hidden spring-needle reservoir (1 injury-poison dose): melee touch attack deals 1 piercing damage and injects stored poison (+4 Sleight of Hand to conceal)."
+page = 114
+
+[[equipment]]
+id = "Fauchard"
+name = "Fauchard"
+cost_gp = 7.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Simple", "Reach", "Slashing"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Fauchard"
+material = "Steel"
+summary = "Simple two-handed curved-blade 10-ft.-reach polearm (1d8 slashing, 19–20/x2) capable of making trip attacks (can be dropped to avoid counter-trip)."
+page = 113
+
+[[equipment]]
+id = "Awl Pike"
+name = "Awl Pike"
+cost_gp = 10.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Martial", "Reach", "Piercing"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Awl Pike"
+material = "Steel"
+summary = "Martial two-handed 15-ft.-reach pike (strikes targets 15 ft. away, not 5–10 ft.); deals double damage when set against a charge."
+page = 112
+
+[[equipment]]
+id = "Bardiche"
+name = "Bardiche"
+cost_gp = 14.0
+weight_lb = 14.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing"]
+damage = "1d10"
+crit_mult = "x3"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Bardiche"
+material = "Steel"
+summary = "Martial two-handed long-cleaver poleaxe (1d10 slashing, 19–20/x3) granting +2 bonus on sunder attempts against wooden shields and hafts."
+page = 112
+
+[[equipment]]
+id = "Bec de Corbin"
+name = "Bec de Corbin"
+cost_gp = 15.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Martial", "Reach", "Bludgeoning", "Piercing"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Bec de Corbin"
+material = "Steel"
+summary = "Martial two-handed 10-ft.-reach 'crow's beak' warhammer-pike (1d8 B or P, x3) granting +2 bonus to sunder medium or heavy armor."
+page = 112
+
+[[equipment]]
+id = "Duom"
+name = "Duom"
+cost_gp = 20.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Martial", "Reach", "Piercing"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Duom"
+material = "Steel"
+summary = "Martial two-handed spear with twin backward-curving hooks: attacks both 10-ft. reach AND adjacent 5-ft. foes (-2 penalty against subsequent adjacent attacks in same round)."
+page = 113
+
+[[equipment]]
+id = "Lucerne Hammer"
+name = "Lucerne Hammer"
+cost_gp = 12.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Martial", "Reach", "Bludgeoning", "Piercing"]
+damage = "2d4"
+crit_mult = "x4"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Lucerne Hammer"
+material = "Steel"
+summary = "Martial two-handed 10-ft.-reach pole-hammer (2d4 B or P, x4); deals double damage when set against a charge and +2 bonus to sunder armor."
+page = 114
+
+[[equipment]]
+id = "Partisan"
+name = "Partisan"
+cost_gp = 12.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Martial", "Reach", "Piercing", "Slashing"]
+damage = "2d4"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Partisan"
+material = "Steel"
+summary = "Martial two-handed 10-ft.-reach winged spear (2d4 P or S, x3); deals double damage when set against a charge and +2 bonus on disarm attempts."
+page = 114
+
+[[equipment]]
+id = "Ankus"
+name = "Ankus"
+cost_gp = 8.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Exotic", "Bludgeoning", "Piercing"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Ankus"
+material = "Steel"
+summary = "Exotic one-handed elephant-goad (1d6 B/P) capable of tripping and disarming (+2 circumstance Handle Animal/Ride on Huge+ mounts)."
+page = 112
+
+[[equipment]]
+id = "Garrote Ring"
+name = "Garrote Ring"
+cost_gp = 50.0
+weight_lb = 0.1
+type_tags = ["Weapon", "Melee", "Exotic", "Concealed", "Slashing"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Garrote Ring"
+material = "Steel"
+summary = "Exotic concealed wire-strangler ring (1d6/round slashing, 18–20/x2 on grappled/flat-footed target, blocks speech/verbal components; full-round action to rewind)."
+page = 113
+
+[[equipment]]
+id = "Hydraflail"
+name = "Hydraflail"
+cost_gp = 40.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Exotic", "Bludgeoning"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Hydraflail"
+material = "Steel"
+summary = "Exotic one-handed three-headed flail (1d8 B, x3) granting +4 bonus on disarm checks (including avoiding counter-disarm) and trip capability."
+page = 113
+
+[[equipment]]
+id = "Panther Claw"
+name = "Panther Claw"
+cost_gp = 75.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Exotic", "Piercing", "Slashing"]
+damage = "1d4"
+crit_mult = "x3"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Panther Claw"
+material = "Steel"
+summary = "Exotic three-bladed punch-katar (1d4 P/S, x3) granting +4 competence bonus on disarm checks and immunity to being disarmed while worn."
+page = 114
+
+[[equipment]]
+id = "Spring Dart Boots"
+name = "Spring Dart Boots"
+cost_gp = 65.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Concealed", "Piercing"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "feet"
+proficiency = "WEAPON|Spring Dart Boots"
+material = "Leather"
+summary = "Leather boots housing heel-triggered spring darts (1d4 piercing, 10-ft. range increment; heel-click fires against flat-footed target on opposed Bluff vs. Sense Motive)."
+page = 115
+
+[[equipment]]
+id = "Swordbreaker"
+name = "Swordbreaker"
+cost_gp = 50.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Exotic", "Slashing"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Swordbreaker"
+material = "Steel"
+summary = "Exotic notched parrying blade (1d8 S, 19–20/x2) granting +4 bonus to disarm or sunder bladed weapons."
+page = 115
+
+[[equipment]]
+id = "Retarius Armor"
+name = "Retarius Armor"
+cost_gp = 20.0
+weight_lb = 10.0
+armor_bonus = 2
+max_dex_bonus = 6
+armor_check_penalty = 0
+arcane_failure_percent = 10
+type_tags = ["Armor", "Light"]
+slot = "body"
+proficiency = "ARMOR|Leather"
+material = "Leather"
+summary = "Gladiatorial net-fighter's shoulder galerus and arm guard (+2 armor bonus, +6 max Dex, 0 ACP, 10% ASF)."
+page = 116
+
+[[equipment]]
+id = "Samite Armor"
+name = "Samite Armor"
+cost_gp = 75.0
+weight_lb = 25.0
+armor_bonus = 4
+max_dex_bonus = 4
+armor_check_penalty = -2
+arcane_failure_percent = 20
+type_tags = ["Armor", "Medium"]
+slot = "body"
+proficiency = "ARMOR|Hide"
+material = "Steel"
+summary = "Bronzed gladiatorial greave-and-pectoral harness (+4 armor bonus, +4 max Dex, -2 ACP, 20% ASF)."
+page = 116
+
+[[equipment]]
+id = "Secutor Armor"
+name = "Secutor Armor"
+cost_gp = 120.0
+weight_lb = 30.0
+armor_bonus = 5
+max_dex_bonus = 3
+armor_check_penalty = -4
+arcane_failure_percent = 25
+type_tags = ["Armor", "Medium"]
+slot = "body"
+proficiency = "ARMOR|Scale Mail"
+material = "Steel"
+summary = "Smooth-helmed gladiatorial pursuit armor (+5 armor bonus, +3 max Dex, -4 ACP; +2 bonus vs. net entangle checks)."
+page = 116
+
+[[equipment]]
+id = "Silk Armor"
+name = "Silk Armor"
+cost_gp = 150.0
+weight_lb = 8.0
+armor_bonus = 2
+max_dex_bonus = 8
+armor_check_penalty = 0
+arcane_failure_percent = 5
+type_tags = ["Armor", "Light"]
+slot = "body"
+proficiency = "ARMOR|Padded"
+material = "Cloth"
+summary = "Layered spider/worm-silk quilted tunic (+2 armor bonus, +8 max Dex, 0 ACP, 5% ASF; +2 circumstance bonus vs. barbed arrow extraction damage)."
+page = 117
+
+[[equipment]]
+id = "Thracian Armor"
+name = "Thracian Armor"
+cost_gp = 45.0
+weight_lb = 15.0
+armor_bonus = 3
+max_dex_bonus = 5
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Armor", "Light"]
+slot = "body"
+proficiency = "ARMOR|Studded Leather"
+material = "Steel"
+summary = "Crested gladiatorial helm and high greaves (+3 armor bonus, +5 max Dex, -1 ACP, 15% ASF)."
+page = 117
+
+[[equipment]]
+id = "Alchemist's Mercy"
+name = "Alchemist's Mercy"
+cost_gp = 1.0
+weight_lb = 0.1
+type_tags = ["Goods", "Consumable", "Alchemical"]
+slot = "none"
+summary = "Effervescent alchemical powder eliminating nausea/hangovers and granting +2 alchemical bonus on saves vs. ingested sickening effects for 1 hour."
+page = 118
+
+[[equipment]]
+id = "Armor Soft"
+name = "Armor Soft"
+cost_gp = 50.0
+weight_lb = 1.0
+type_tags = ["Goods", "Consumable", "Alchemical"]
+slot = "none"
+summary = "Lubricating alchemical oil reducing a metal armor's armor check penalty on Move Silently checks by 2 for 1 hour."
+page = 118
+
+[[equipment]]
+id = "Blackwater"
+name = "Blackwater"
+cost_gp = 100.0
+weight_lb = 1.0
+type_tags = ["Goods", "Consumable", "Alchemical"]
+slot = "none"
+summary = "Vial of light-drinking fluid fouling a 10-ft. cube of water into ink-black opacity and negating underwater light sources for 10 minutes."
+page = 118
+
+[[equipment]]
+id = "Cooling Gel"
+name = "Cooling Gel"
+cost_gp = 100.0
+weight_lb = 1.0
+type_tags = ["Goods", "Consumable", "Alchemical"]
+slot = "none"
+summary = "Endothermic salve granting Fire Resistance 5 (absorbing up to 15 fire damage) and +4 bonus on Fortitude checks vs. ambient heat for 1 hour."
+page = 118
+
+[[equipment]]
+id = "Courier's Ink"
+name = "Courier's Ink"
+cost_gp = 20.0
+weight_lb = 0.1
+type_tags = ["Goods", "Consumable", "Alchemical"]
+slot = "none"
+summary = "Invisible sympathetic ink legible only when treated with its paired reagent wash."
+page = 118
+
+[[equipment]]
+id = "Firestone"
+name = "Firestone"
+cost_gp = 50.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Ranged", "Splash", "Consumable", "Alchemical", "Fire"]
+slot = "none"
+summary = "Thrown incendiary ceramic stone (10-ft. range increment) dealing 1d6+2 fire damage on direct hit (plus 1d6 burn next round) and 2 fire splash damage."
+page = 119
+
+[[equipment]]
+id = "Flash Powder"
+name = "Flash Powder"
+cost_gp = 20.0
+weight_lb = 0.2
+type_tags = ["Goods", "Consumable", "Alchemical"]
+slot = "none"
+summary = "Ignited pinch flares brightly, dazzling creatures within 10 ft. for 1d3 rounds (Fortitude DC 13 negates)."
+page = 119
+
+[[equipment]]
+id = "Flashstone"
+name = "Flashstone"
+cost_gp = 100.0
+weight_lb = 0.5
+type_tags = ["Weapon", "Ranged", "Splash", "Consumable", "Alchemical"]
+slot = "none"
+summary = "Thrown blinding grenade (20-ft. range increment): creatures within 10 ft. must pass Fortitude DC 15 or be blinded for 1 round (dazzled 1d4 rounds on pass)."
+page = 119
+
+[[equipment]]
+id = "Free Foot"
+name = "Free Foot"
+cost_gp = 30.0
+weight_lb = 0.5
+type_tags = ["Goods", "Consumable", "Alchemical"]
+slot = "none"
+summary = "Solvent dissolving tanglefoot goo, webs, or adhesives as a standard action (+4 Escape Artist vs. sticky restraints)."
+page = 119
+
+[[equipment]]
+id = "Holdfast"
+name = "Holdfast"
+cost_gp = 25.0
+weight_lb = 0.5
+type_tags = ["Goods", "Consumable", "Alchemical"]
+slot = "none"
+summary = "Rapid-curing alchemical resin bonding two surfaces in 1 round (Strength DC 22 to break)."
+page = 119
+
+[[equipment]]
+id = "Ice Crystal"
+name = "Ice Crystal"
+cost_gp = 50.0
+weight_lb = 0.5
+type_tags = ["Weapon", "Ranged", "Splash", "Consumable", "Alchemical", "Cold"]
+slot = "none"
+summary = "Thrown alchemical shard dealing 1d6 cold damage on direct hit and freezing a 5-ft. square of water solid."
+page = 119
+
+[[equipment]]
+id = "Insect Repellent"
+name = "Insect Repellent"
+cost_gp = 5.0
+weight_lb = 0.5
+type_tags = ["Goods", "Consumable", "Alchemical"]
+slot = "none"
+summary = "Pungent herbal salve forcing Fine/Diminutive vermin swarms to pass Fortitude DC 12 to enter wearer's square for 4 hours."
+page = 120
+
+[[equipment]]
+id = "Night Eyes"
+name = "Night Eyes"
+cost_gp = 5.0
+weight_lb = 0.1
+type_tags = ["Goods", "Consumable", "Alchemical"]
+slot = "none"
+summary = "Alchemical eyedrops granting Low-Light Vision for 20 minutes (-2 saves vs. bright light/flare effects while active)."
+page = 120
+
+[[equipment]]
+id = "Drachensgaard"
+name = "Drachensgaard"
+cost_gp = 18650.0
+weight_lb = 50.0
+armor_bonus = 10
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Magic", "Armor", "Heavy", "Specific"]
+slot = "body"
+proficiency = "ARMOR|Full Plate"
+material = "Steel"
+summary = "+2 dragon-slayer full plate granting +4 resistance bonus on Reflex saves vs. breath weapons and immunity to dragon Frightful Presence."
+page = 120
+
+[[equipment]]
+id = "Truedeath Armor"
+name = "Truedeath Armor"
+cost_gp = 16175.0
+weight_lb = 15.0
+armor_bonus = 5
+max_dex_bonus = 5
+armor_check_penalty = 0
+arcane_failure_percent = 15
+type_tags = ["Magic", "Armor", "Light", "Specific"]
+slot = "body"
+proficiency = "ARMOR|Studded Leather"
+material = "Leather"
+summary = "+1 ghost touch death ward studded leather granting +4 sacred bonus to AC against incorporeal touch attacks and 1/day Undeath to Death ward."
+page = 121
+
+[[equipment]]
+id = "Spellcease"
+name = "Spellcease"
+cost_gp = 25300.0
+weight_lb = 25.0
+armor_bonus = 7
+max_dex_bonus = 4
+armor_check_penalty = -1
+arcane_failure_percent = 20
+type_tags = ["Magic", "Armor", "Light", "Specific"]
+slot = "body"
+proficiency = "ARMOR|Chain Shirt"
+material = "Mithral"
+summary = "+3 mithral chain shirt absorbing up to 3 levels/day of targeted ray/single-target spells (as Rod of Absorption)."
+page = 122
+
+[[equipment]]
+id = "Bolt of Discord"
+name = "Bolt of Discord"
+cost_gp = 2200.0
+weight_lb = 0.1
+type_tags = ["Magic", "Weapon", "Ammunition", "Specific"]
+slot = "none"
+summary = "+1 screaming crossbow bolt bursting on hit with a 20-ft. Song of Discord effect (Will DC 17 or 50% chance to attack nearest creature for 4 rounds)."
+page = 123
+
+[[equipment]]
+id = "Quiet Dagger"
+name = "Quiet Dagger (Master)"
+cost_gp = 18302.0
+weight_lb = 1.0
+type_tags = ["Magic", "Weapon", "Melee", "Simple", "Specific", "Piercing", "Slashing"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Dagger"
+material = "Steel"
+summary = "+2 assassin's dagger enveloping struck sneak-attack victims in personal Silence for 3 rounds (no save on flat-footed hit) and granting +5 competence Move Silently."
+page = 123
+
+[[equipment]]
+id = "Staff of the Crushing Breeze"
+name = "Staff of the Crushing Breeze"
+cost_gp = 22600.0
+weight_lb = 4.0
+type_tags = ["Magic", "Weapon", "Melee", "Simple", "Double", "Specific", "Bludgeoning"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Quarterstaff"
+material = "Wood"
+summary = "+2/+2 thundering quarterstaff unleashing Gust of Wind 3/day and Feather Fall at will."
+page = 124
+
+[[equipment]]
+id = "Thornblade"
+name = "Thornblade"
+cost_gp = 14315.0
+weight_lb = 4.0
+type_tags = ["Magic", "Weapon", "Melee", "Martial", "Specific", "Slashing"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Longsword"
+material = "Wood"
+summary = "+2 ironwood-briar longsword dealing +1d6 piercing bleed thorns on critical hits and casting Entangle 2/day."
+page = 124
+
+[[equipment]]
+id = "Quarterstaff of Law"
+name = "Quarterstaff of Law"
+cost_gp = 32600.0
+weight_lb = 4.0
+type_tags = ["Magic", "Weapon", "Melee", "Simple", "Double", "Specific", "Bludgeoning"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Quarterstaff"
+material = "Steel"
+summary = "+2/+2 axiomatic quarterstaff treated as a Monk weapon that grants +2 sacred bonus on disarm/trip checks."
+page = 124
+
+[[equipment]]
+id = "Ring of the Evil Eye"
+name = "Ring of the Evil Eye"
+cost_gp = 6000.0
+weight_lb = 0.1
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "3/day gaze imposes -2 profane penalty on a foe's attack rolls and saves within 30 ft. for 1 minute (Will DC 13 negates)."
+page = 127
+
+[[equipment]]
+id = "Ring of Earth's Grasp"
+name = "Ring of Earth's Grasp"
+cost_gp = 10000.0
+weight_lb = 0.1
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Grants +4 stability bonus vs. bull rush/trip on ground and 2/day earthen hand grapple against a grounded foe within 30 ft."
+page = 127
+
+[[equipment]]
+id = "Ring of Scry Detection"
+name = "Ring of Scry Detection"
+cost_gp = 28000.0
+weight_lb = 0.1
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Continuous Detect Scrying alerting wearer mentally to any scrying sensor within 40 ft. (+4 bonus on opposed caster level check to trace scryer)."
+page = 127
+
+[[equipment]]
+id = "Rod of the Wild"
+name = "Rod of the Wild"
+cost_gp = 35145.0
+weight_lb = 5.0
+type_tags = ["Magic", "Rod"]
+slot = "none"
+summary = "Grants +1 extra Wild Shape use/day, +4 competence Handle Animal/Wild Empathy, and functions as a +1 club/spear."
+page = 128
+
+[[equipment]]
+id = "Staff of Earthen Might"
+name = "Staff of Earthen Might"
+cost_gp = 46406.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "50-charge geomantic staff (+2 heavy mace): Spike Stones (1 chg), Stone Shape (1 chg), Wall of Stone (2 chg), Stoneskin (2 chg), Move Earth (3 chg)."
+page = 129
+
+[[equipment]]
+id = "Briar Staff"
+name = "Briar Staff"
+cost_gp = 139500.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "50-charge elder druid staff (+3/+3 quarterstaff): Entangle (1 chg), Barkskin (1 chg), Wall of Thorns (2 chg), Liveoak (3 chg), Shambler (4 chg)."
+page = 130
+
+[[equipment]]
+id = "Scarab Charm"
+name = "Scarab Charm"
+cost_gp = 300.0
+weight_lb = 0.1
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "neck"
+summary = "Single-use lapis scarab granting +4 resistance bonus on the wearer's next saving throw against a curse, swarm, or death effect before crumbling."
+page = 131
+
+[[equipment]]
+id = "Amulet of Deception"
+name = "Amulet of Deception"
+cost_gp = 1200.0
+weight_lb = 0.1
+type_tags = ["Magic", "Wondrous"]
+slot = "neck"
+effects = [{ phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Competence", source = { source = "dragon_compendium_1", reason = "Amulet of Deception" } } }, source = { source = "dragon_compendium_1", reason = "Amulet of Deception" } }]
+summary = "Silver-masked pendant granting a +3 competence bonus on Bluff checks and 1/day Undetectable Alignment."
+page = 131
+
+[[equipment]]
+id = "Scorpion Bracers"
+name = "Scorpion Bracers"
+cost_gp = 3000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "arms"
+summary = "Chitinous bracers granting +2 competence bonus on Grapple checks and 1/day +1d4 poison sting on an unarmed strike (Fort DC 13, 1d2 Str)."
+page = 131
+
+[[equipment]]
+id = "Thespian's Mask"
+name = "Thespian's Mask"
+cost_gp = 3000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "head"
+effects = [{ phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Disguise,Perform (Act)", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "dragon_compendium_1", reason = "Thespian's Mask" } } }, source = { source = "dragon_compendium_1", reason = "Thespian's Mask" } }]
+summary = "Porcelain stage mask granting +5 competence bonus on Disguise and Perform (act) checks and Disguise Self 2/day."
+page = 131
+
+[[equipment]]
+id = "Scout Goggles"
+name = "Scout Goggles"
+cost_gp = 15000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "head"
+effects = [{ phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Search,Spot", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "dragon_compendium_1", reason = "Scout Goggles" } } }, source = { source = "dragon_compendium_1", reason = "Scout Goggles" } }]
+summary = "Crystal-lensed leather goggles granting Darkvision 60 ft., Low-Light Vision, and +5 competence bonus on Search and Spot checks."
+page = 131
+
+[[equipment]]
+id = "Boots of the Woodland"
+name = "Boots of the Woodland"
+cost_gp = 16000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "feet"
+summary = "Soft green leather boots granting Woodland Stride, Trackless Step, Pass without Trace at will, and +5 competence Move Silently in forests."
+page = 131
+
+[[equipment]]
+id = "Girdle of Hate"
+name = "Girdle of Hate"
+cost_gp = 16000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous"]
+slot = "waist"
+summary = "Iron-spiked belt: choose 1 Ranger favored enemy creature type when donned (24-hr attunement) to gain Favored Enemy +4 (or double existing Favored Enemy bonus) against it."
+page = 131
+
+[[equipment]]
+id = "Quiver of Plenty"
+name = "Quiver of Plenty"
+cost_gp = 18000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Endless quiver generating unlimited mundane wooden, steel-tipped, blunt, silver, or cold iron arrows/bolts on draw (up to 5 masterwork adamantine arrows/day; vanish 1 round after firing)."
+page = 131
+
+[[equipment]]
+id = "Mask of the Reaper"
+name = "Mask of the Reaper"
+cost_gp = 30000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "head"
+summary = "Skull-faced obsidian mask granting Deathwatch continuously, +2 profane DC on Necromancy spells, and Finger of Death 1/day (Fort DC 20)."
+page = 131
+
+[[equipment]]
+id = "Runestone"
+name = "Runestone (Minor, 1st–3rd Level)"
+cost_gp = 1000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Classic"]
+slot = "none"
+summary = "Ch. 6 Classics (Ed Greenwood): Carved touch-activated rune tablet storing a 1st–3rd level spell usable 1/day (or single-use charged variant) by any toucher speaking or tracing its glyph."
+page = 153
+
+[[equipment]]
+id = "Tesseract"
+name = "Tesseract (Dimensional Cube Chamber)"
+cost_gp = 36000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Classic"]
+slot = "none"
+summary = "Ch. 6 Classics: Non-Euclidean 8-cubed hyperdimensional dungeon/sanctuary module folding 8 interconnected cubical rooms into the footprint of a single cube, looping gravity and exits across faces."
+page = 160
+
+# ------------------------------------------------------------------------------
+# Section 3: Undead Minion & Urban Companion Progressions (5 Companion Mods)
+# ------------------------------------------------------------------------------
+
+[[companion_mods]]
+id = "DeathMasterUndeadMinion_1"
+companion_type = "Undead Minion"
+master_variable = "DeathMasterMinionLVL"
+master_level = 1
+hit_dice_bonus = 0
+abilities = ["Grave Link (empathic command 100 ft.)", "Share Spells (including Inflict/Necromancy)", "Turn Resistance +2"]
+bonuses = [{ target = "COMBAT.AC", formula = "1", bonus_type = "NaturalArmor" }]
+page = 32
+
+[[companion_mods]]
+id = "DeathMasterUndeadMinion_6"
+companion_type = "Undead Minion"
+master_variable = "DeathMasterMinionLVL"
+master_level = 6
+hit_dice_bonus = 4
+abilities = ["Deliver Touch Spells", "Unholy Might (+Cha to HP/saves)", "Turn Resistance +4"]
+bonuses = [{ target = "COMBAT.AC", formula = "4", bonus_type = "NaturalArmor" }, { target = "STAT.STR", formula = "2" }, { target = "STAT.DEX", formula = "2" }]
+page = 32
+
+[[companion_mods]]
+id = "DeathMasterUndeadMinion_12"
+companion_type = "Undead Minion"
+master_variable = "DeathMasterMinionLVL"
+master_level = 12
+hit_dice_bonus = 8
+abilities = ["Persistent Corruption (DR 5/good or bludgeoning/slashing)", "Speak with Master", "Turn Resistance +6"]
+bonuses = [{ target = "COMBAT.AC", formula = "8", bonus_type = "NaturalArmor" }, { target = "STAT.STR", formula = "4" }, { target = "STAT.DEX", formula = "4" }]
+page = 32
+
+[[companion_mods]]
+id = "DeathMasterUndeadMinion_18"
+companion_type = "Undead Minion"
+master_variable = "DeathMasterMinionLVL"
+master_level = 18
+hit_dice_bonus = 12
+abilities = ["Relentless Undead (Fast Healing 5, SR 5 + master level)", "Turn Immunity"]
+bonuses = [{ target = "COMBAT.AC", formula = "12", bonus_type = "NaturalArmor" }, { target = "STAT.STR", formula = "6" }, { target = "STAT.DEX", formula = "6" }]
+page = 32
+
+[[companion_mods]]
+id = "UrbanDruidCompanion_1"
+companion_type = "Urban Companion"
+master_variable = "UrbanDruidCompanionLVL"
+master_level = 1
+hit_dice_bonus = 2
+abilities = ["Link", "Share Spells (including Repair Damage)", "Evasion (L3)", "Devotion (L6)", "Multiattack (L9)", "Improved Evasion (L15)"]
+bonuses = [{ target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" }, { target = "STAT.STR", formula = "1" }, { target = "STAT.DEX", formula = "1" }]
+page = 59
+
+# ------------------------------------------------------------------------------
+# Section 4: Chapter 7 Templates (8 Templates, pp. 179–226)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Bodak Creature"
+name = "Bodak Creature"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 2
+ability_adjustments = { DEX = 4, CHA = 2 }
+hit_die_override = "d12"
+type_override = "Undead"
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["10/cold iron"]
+type_tags = ["Template", "Acquired", "Undead"]
+effects = [{ phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_compendium_1", reason = "Bodak Creature natural armor" } } }, source = { source = "dragon_compendium_1", reason = "Bodak Creature natural armor" } }, { phase = "template", action = { action = "grant_special_ability", name = "Death Gaze (Su: 30 ft., Fort DC 10 + 1/2 HD + Cha mod or die), Acid/Fire Resistance 10, Electricity Immunity & Sunlight Vulnerability (1 dmg/rd in direct sunlight)" }, source = { source = "dragon_compendium_1", reason = "Bodak Creature traits" } }]
+summary = "Acquired Undead template for living creatures slain by Abyssal death energy: d12 HD, +4 Dex, +2 Cha, +3 natural armor, DR 10/cold iron, Electricity Immunity, Acid/Fire Resistance 10, Sunlight Vulnerability, and 30-ft. Death Gaze (Fort negates). CR +2; LA —."
+page = 179
+
+[[templates]]
+id = "Demonically Fused Elemental"
+name = "Demonically Fused Elemental"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 2
+ability_adjustments = { STR = 4, CON = 4, INT = 4, CHA = 4 }
+type_override = "Outsider"
+subtypes = ["Chaotic", "Elemental", "Evil", "Extraplanar", "Tanar'ri"]
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["10/good"]
+spell_resistance = "10 + HD"
+type_tags = ["Template", "Acquired", "Outsider", "Demon"]
+effects = [{ phase = "template", action = { action = "grant_special_ability", name = "Tanar'ri Immunities (electricity & poison), Acid/Cold/Fire Resistance 10, Telepathy 100 ft., Summon Tanar'ri & Vile Elemental Slam (+1d6 profane damage)" }, source = { source = "dragon_compendium_1", reason = "Demonically Fused Elemental traits" } }]
+summary = "Acquired Outsider (Chaotic, Elemental, Evil, Tanar'ri) template binding a demon soul into an elemental: +4 Str, +4 Con, +4 Int, +4 Cha, DR 10/good, SR 10 + HD, electricity/poison immunity, acid/cold/fire resistance 10, Telepathy 100 ft., +1d6 profane slam. CR +2; LA —."
+page = 191
+
+[[templates]]
+id = "Ghastly Creature"
+name = "Ghastly Creature"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { STR = 2, DEX = 4, INT = 2, WIS = 4, CHA = 6 }
+hit_die_override = "d12"
+type_override = "Undead"
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired", "Undead"]
+effects = [{ phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_compendium_1", reason = "Ghastly Creature hide" } } }, source = { source = "dragon_compendium_1", reason = "Ghastly Creature hide" } }, { phase = "template", action = { action = "grant_special_ability", name = "Bite & 2 Claws, Paralysis (1d4+1 rounds, Fort DC 10 + 1/2 HD + Cha mod; elves NOT immune), Ghoul Fever, Stench (10-ft. radius, sickened 1d6+4 min) & Turn Resistance +2" }, source = { source = "dragon_compendium_1", reason = "Ghastly Creature traits" } }]
+summary = "Acquired Undead template transforming 4+ HD aberrations, fey, giants, humanoids, or monstrous humanoids into ghast-tier predators: d12 HD, +2 Str, +4 Dex, +2 Int, +4 Wis, +6 Cha, +4 natural armor, Turn Resistance +2, Stench, Ghoul Fever, and elf-affecting Paralysis. CR +1; LA —."
+page = 198
+
+[[templates]]
+id = "Ghoulish Creature"
+name = "Ghoulish Creature"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { STR = 2, DEX = 4, INT = 2, WIS = 4, CHA = 2 }
+hit_die_override = "d12"
+type_override = "Undead"
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired", "Undead"]
+effects = [{ phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_compendium_1", reason = "Ghoulish Creature hide" } } }, source = { source = "dragon_compendium_1", reason = "Ghoulish Creature hide" } }, { phase = "template", action = { action = "grant_special_ability", name = "Bite & 2 Claws, Paralysis (1d4+1 rounds, Fort DC 10 + 1/2 HD + Cha mod; elves immune), Ghoul Fever & Turn Resistance +2" }, source = { source = "dragon_compendium_1", reason = "Ghoulish Creature traits" } }]
+summary = "Acquired Undead template transforming living creatures into ghoul-kin: d12 HD, +2 Str, +4 Dex, +2 Int, +4 Wis, +2 Cha, +2 natural armor, Turn Resistance +2, bite + 2 claws, Ghoul Fever, and Paralysis (elves immune). CR +1; LA —."
+page = 200
+
+[[templates]]
+id = "Ravenous Creature"
+name = "Ravenous Creature"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { STR = 4, DEX = 2, CHA = 2 }
+hit_die_override = "d12"
+type_override = "Undead"
+vision = ["Darkvision (60 ft.)", "Scent"]
+damage_reduction = ["5/slashing"]
+type_tags = ["Template", "Acquired", "Undead"]
+effects = [{ phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_compendium_1", reason = "Ravenous Creature hide" } } }, source = { source = "dragon_compendium_1", reason = "Ravenous Creature hide" } }, { phase = "template", action = { action = "grant_special_ability", name = "Voracious Bite, Cannibalistic Feeding Frenzy (+2 Str/+2 temporary HP per round of flesh-eating) & Starvation Madness" }, source = { source = "dragon_compendium_1", reason = "Ravenous Creature traits" } }]
+summary = "Acquired Undead template for insatiably starving corpses: d12 HD, +4 Str, +2 Dex, +2 Cha, +2 natural armor, DR 5/slashing, Scent, voracious bite, and flesh-devouring frenzy. CR +1; LA —."
+page = 212
+
+[[templates]]
+id = "Seelie Court Fey"
+name = "Seelie Court Fey"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 2
+cr_adjustment = 1
+ability_adjustments = { STR = -2, DEX = 2, CON = -2, CHA = 4 }
+hit_die_override = "d6"
+type_override = "Fey"
+vision = ["Low-Light"]
+damage_reduction = ["5/cold iron"]
+type_tags = ["Template", "Inherited", "Fey"]
+effects = [{ phase = "template", action = { action = "grant_special_ability", name = "Vernal Touch (Su: heal living or turn undead as Paladin/Cleric), Aura of Glory, Fey Wings (50% chance; fly 2x land speed, average), Iron Vulnerability (+1d6 contact dmg from cold iron) & Enchantment SLAs (Charm Person, Tasha's Hideous Laughter, Sanctuary)" }, source = { source = "dragon_compendium_1", reason = "Seelie Court Fey traits" } }]
+summary = "Inherited Fey template for scions of Titania's Summer Court: d6 HD, -2 Str, +2 Dex, -2 Con, +4 Cha, DR 5/cold iron (scaling to 10/15 at higher HD), Vernal Touch, optional wings, Charm/Sanctuary SLAs, Iron Vulnerability. CR +1; LA +2."
+page = 214
+
+[[templates]]
+id = "Trap Haunt"
+name = "Trap Haunt"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 2
+ability_adjustments = { DEX = 4, CHA = 4 }
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Incorporeal"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired", "Undead", "Incorporeal"]
+effects = [{ phase = "template", action = { action = "grant_special_ability", name = "Bound to Fatal Trap (triggers and resets host trap at will, +4 trap attack/save DC), Ghostly Lure (illusion/telekinetic bait), Rejuvenation (until trap is destroyed) & Turn Resistance +4" }, source = { source = "dragon_compendium_1", reason = "Trap Haunt traits" } }]
+summary = "Acquired Incorporeal Undead template for victims slain by dungeon traps: d12 HD, +4 Dex, +4 Cha, Incorporeal deflection +Cha, Turn Resistance +4, triggers/resets its bound mechanical or magical trap (+4 attack/DC), Rejuvenation until trap is destroyed. CR +2; LA —."
+page = 220
+
+[[templates]]
+id = "Unseelie Fey"
+name = "Unseelie Fey"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 0
+cr_adjustment = 1
+ability_adjustments = { STR = -2, DEX = 2, CON = -2, CHA = 2 }
+hit_die_override = "d6"
+type_override = "Fey"
+vision = ["Low-Light"]
+damage_reduction = ["5/cold iron"]
+type_tags = ["Template", "Inherited", "Fey"]
+effects = [{ phase = "template", action = { action = "grant_special_ability", name = "Seasonal Power (Su: choose Spring [Vernal Touch], Summer [Magic Circle vs. Nature], Autumn [Dispel buffs], or Winter [Winter Chill: adjacent non-fey take -Cha penalty on all saves!]), Fey Wings (fly 2x land, average) & Iron Vulnerability (1d6 acid/burn on iron touch)" }, source = { source = "dragon_compendium_1", reason = "Unseelie Fey traits" } }]
+summary = "Inherited Fey template of the Queen of Air and Darkness (Errata CR +1; sample LA +0): d6 HD, -2 Str, +2 Dex, -2 Con, +2 Cha, DR 5/cold iron (10/cold iron at 8+ HD, 15/cold iron at 12+ HD), Seasonal Power (including Winter Chill -Cha save aura), optional wings, Iron Vulnerability."
+page = 222
+
+# ------------------------------------------------------------------------------
+# Section 5: Sha'ir Gen Familiars (4) & Chapter 7 Bestiary Monsters (22)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Air Gen"
+name = "Gen, Air (Djinnling)"
+size = "T"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Air", "Extraplanar"]
+ability_adjustments = { STR = -6, DEX = 6, INT = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [{ phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Fly", operation = "add", value = { numerator = 60, denominator = 1 }, bonus_type = "Untyped", source = { source = "dragon_compendium_1", reason = "Air Gen flight" } } }, source = { source = "dragon_compendium_1", reason = "Air Gen flight" } }, { phase = "race", action = { action = "grant_special_ability", name = "2 Slams (1d2-3), Fetch Spells (Sha'ir familiar), Air Mastery (+1 attack/dmg vs. airborne), Electricity Immunity & Elemental Endurance" }, source = { source = "dragon_compendium_1", reason = "Air Gen traits" } }]
+summary = "Tiny Outsider (Air, Extraplanar; Sha'ir Djinni-kin familiar); 1d8 RHD, CR 1/2, LA —; land 20 ft., fly 60 ft. (perfect); Electricity Immunity, Air Mastery, Elemental Endurance, and Fetch Spells."
+page = 55
+
+[[races]]
+id = "Earth Gen"
+name = "Gen, Earth (Daolanin)"
+size = "T"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Earth", "Extraplanar"]
+ability_adjustments = { STR = -2, DEX = 2, CON = 4, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [{ phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_compendium_1", reason = "Earth Gen stone skin" } } }, source = { source = "dragon_compendium_1", reason = "Earth Gen stone skin" } }, { phase = "race", action = { action = "grant_special_ability", name = "Burrow 20 ft., 2 Slams (1d3-1), Fetch Spells (Sha'ir familiar), Earth Mastery (+1 attack/dmg vs. grounded), Acid Immunity & Elemental Endurance" }, source = { source = "dragon_compendium_1", reason = "Earth Gen traits" } }]
+summary = "Tiny Outsider (Earth, Extraplanar; Sha'ir Dao-kin familiar); 1d8 RHD, CR 1/2, LA —; land 20 ft., burrow 20 ft.; +3 natural armor; Acid Immunity, Earth Mastery, Elemental Endurance, and Fetch Spells."
+page = 55
+
+[[races]]
+id = "Fire Gen"
+name = "Gen, Fire (Efreetkin)"
+size = "T"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Extraplanar", "Fire"]
+ability_adjustments = { STR = -4, DEX = 4, INT = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [{ phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Fly", operation = "add", value = { numerator = 40, denominator = 1 }, bonus_type = "Untyped", source = { source = "dragon_compendium_1", reason = "Fire Gen flight" } } }, source = { source = "dragon_compendium_1", reason = "Fire Gen flight" } }, { phase = "race", action = { action = "grant_special_ability", name = "2 Slams (1d2-2 + 1 fire), Fetch Spells (Sha'ir familiar), Fire Immunity, Cold Vulnerability & Elemental Endurance" }, source = { source = "dragon_compendium_1", reason = "Fire Gen traits" } }]
+summary = "Tiny Outsider (Extraplanar, Fire; Sha'ir Efreeti-kin familiar; Errata 1d8 HD); CR 1/2, LA —; land 30 ft., fly 40 ft. (good); 2 slams + 1 fire, Fire Immunity, Cold Vulnerability, Fetch Spells."
+page = 56
+
+[[races]]
+id = "Water Gen"
+name = "Gen, Water (Maridan)"
+size = "T"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Extraplanar", "Water"]
+ability_adjustments = { STR = -4, DEX = 4, CON = 4, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [{ phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 50, denominator = 1 }, bonus_type = "Untyped", source = { source = "dragon_compendium_1", reason = "Water Gen swim" } } }, source = { source = "dragon_compendium_1", reason = "Water Gen swim" } }, { phase = "race", action = { action = "grant_special_ability", name = "2 Slams (1d2-2), Fetch Spells (Sha'ir familiar), Water Mastery (+1 attack/dmg in water), Cold Immunity, Amphibious & Elemental Endurance" }, source = { source = "dragon_compendium_1", reason = "Water Gen traits" } }]
+summary = "Tiny Outsider (Extraplanar, Water; Sha'ir Marid-kin familiar; Errata 1d8+2 HD); CR 1/2, LA —; land 20 ft., swim 50 ft.; Cold Immunity, Amphibious, Water Mastery, Fetch Spells."
+page = 56
+
+[[races]]
+id = "Blackroot Marauder"
+name = "Blackroot Marauder"
+size = "M"
+speed_feet = 30
+creature_type = "Construct"
+ability_adjustments = { STR = 8, DEX = 4, WIS = 2, CHA = -8 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 10
+effects = [{ phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_compendium_1", reason = "Blackroot Marauder iron-bark" } } }, source = { source = "dragon_compendium_1", reason = "Blackroot Marauder iron-bark" } }, { phase = "race", action = { action = "grant_special_ability", name = "2 Thorny Slams (1d6+4) & Volley of Poisoned Needles (60-ft. range, 1d4+4 + blackroot sap Fort DC 16, 1d4 Dex/1d4 Con), DR 5/slashing & Construct Traits" }, source = { source = "dragon_compendium_1", reason = "Blackroot Marauder traits" } }]
+summary = "Medium Construct (thorn-wood effigy of Iuz); 8d10+20 HD (64 hp), CR 5, LA —; speed 30 ft.; +7 natural armor, DR 5/slashing; 2 slams 1d6+4 and venomous thorn volleys (Fort DC 16, 1d4 Dex/Con)."
+page = 177
+
+[[races]]
+id = "Bleeder"
+name = "Bleeder (Death Kiss)"
+size = "L"
+speed_feet = 5
+creature_type = "Aberration"
+ability_adjustments = { STR = 10, DEX = 4, CON = 8, INT = 4, WIS = 4, CHA = 4 }
+vision = ["All-Around Vision", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_compendium_1", reason = "Bleeder rubbery hide" } } }, source = { source = "dragon_compendium_1", reason = "Bleeder rubbery hide" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Fly", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "Untyped", source = { source = "dragon_compendium_1", reason = "Bleeder levitation" } } }, source = { source = "dragon_compendium_1", reason = "Bleeder levitation" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "10 Bloodsucking Tentacles (1d4+5, 15-ft. reach, Improved Grab, Blood Drain 1d4 Con/rd healing 5 HP), Electrical Discharge (Electricity heals/charges melee jolts) & All-Around Vision" }, source = { source = "dragon_compendium_1", reason = "Bleeder traits" } },
+]
+summary = "Large Aberration (vampiric beholder-kin 'Death Kiss'); 12d8+48 HD, CR 8, LA —; land 5 ft., fly 20 ft. (good); +9 natural armor; All-Around Vision; 10 hooked tentacles (15-ft. reach, Improved Grab, 1d4 Con Blood Drain) and Electricity Absorption/Jolt."
+page = 178
+
+[[races]]
+id = "Bonespitter"
+name = "Bonespitter"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 4, DEX = 6, INT = -4, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 12
+effects = [{ phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_compendium_1", reason = "Bonespitter fused ribs" } } }, source = { source = "dragon_compendium_1", reason = "Bonespitter fused ribs" } }, { phase = "race", action = { action = "grant_special_ability", name = "Bone Shard Spit (30-ft. ranged 1d8+2 piercing + marrow rot disease, Fort DC 14), 2 Claws (1d6+2) & DR 5/bludgeoning" }, source = { source = "dragon_compendium_1", reason = "Bonespitter traits" } }]
+summary = "Medium Undead; 5d12 HD, CR 3, LA —; speed 30 ft.; +4 natural armor, DR 5/bludgeoning; fires jagged rib-shards (30 ft., 1d8+2 + marrow rot) and 2 claws 1d6+2."
+page = 181
+
+[[races]]
+id = "Bonetree"
+name = "Bonetree"
+size = "H"
+speed_feet = 5
+creature_type = "Plant"
+ability_adjustments = { STR = 14, DEX = -4, CON = 8, INT = -6, WIS = 2, CHA = -4 }
+vision = ["Low-Light", "Tremorsense (30 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+effects = [{ phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_compendium_1", reason = "Bonetree calcified bark" } } }, source = { source = "dragon_compendium_1", reason = "Bonetree calcified bark" } }, { phase = "race", action = { action = "grant_special_ability", name = "4 Ossified Branches (1d8+7, Improved Grab, Constrict 1d8+7), Bone Assimilation, DR 10/bludgeoning & Plant Traits" }, source = { source = "dragon_compendium_1", reason = "Bonetree traits" } }]
+summary = "Huge Plant (carnivorous bone-encrusted tree); 8d8+32 HD, CR 5, LA —; speed 5 ft.; +10 natural armor, DR 10/bludgeoning; 4 branches 1d8+7 with Improved Grab and Constrict."
+page = 182
+
+[[races]]
+id = "Casurua"
+name = "Casurua"
+size = "L"
+speed_feet = 0
+creature_type = "Undead"
+subtypes = ["Incorporeal"]
+ability_adjustments = { DEX = 8, INT = 6, WIS = 6, CHA = 10 }
+vision = ["Darkvision (60 ft.)", "Lifesense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 12
+effects = [{ phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Fly", operation = "add", value = { numerator = 60, denominator = 1 }, bonus_type = "Untyped", source = { source = "dragon_compendium_1", reason = "Casurua incorporeal flight" } } }, source = { source = "dragon_compendium_1", reason = "Casurua incorporeal flight" } }, { phase = "race", action = { action = "grant_special_ability", name = "Desiccating Touch (2d6 negative energy + 1d6 Con drain, Fort DC 23), Howl of Despair (60-ft. cone panic/paralyze), Turn Resistance +4 & SR 22" }, source = { source = "dragon_compendium_1", reason = "Casurua traits" } }]
+summary = "Large Undead (Incorporeal); 16d12 HD, CR 12, LA —; fly 60 ft. (perfect); Incorporeal deflection +5, SR 22, Turn Resistance +4; touch deals 2d6 negative + 1d6 Con drain and 60-ft. Howl of Despair."
+page = 184
+
+[[races]]
+id = "Chaoswyrd"
+name = "Chaoswyrd"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Extraplanar"]
+ability_adjustments = { STR = 12, DEX = 6, CON = 10, INT = 4, WIS = 4, CHA = 6 }
+vision = ["All-Around Vision", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 8
+effects = [{ phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_compendium_1", reason = "Chaoswyrd shifting hide" } } }, source = { source = "dragon_compendium_1", reason = "Chaoswyrd shifting hide" } }, { phase = "race", action = { action = "grant_special_ability", name = "4 Writhing Tentacles (1d8+6, Improved Grab, Constrict 2d6+9), Warp Reality Aura (random Limbo distortion), DR 10/lawful, Fast Healing 5 & SR 23" }, source = { source = "dragon_compendium_1", reason = "Chaoswyrd traits" } }]
+summary = "Large Outsider (Chaotic, Extraplanar; Limbo horror); 15d8+75 HD, CR 12, LA —; speed 40 ft.; +11 natural armor, DR 10/lawful, SR 23, Fast Healing 5; 4 tentacles (Improved Grab, Constrict 2d6+9) and Warp Reality Aura."
+page = 185
+
+[[races]]
+id = "Ciruja Plant"
+name = "Ciruja Plant"
+size = "M"
+speed_feet = 0
+creature_type = "Plant"
+ability_adjustments = { STR = 4, DEX = 4, CON = 6, WIS = 2, CHA = -6 }
+vision = ["Blindsight (30 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [{ phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_compendium_1", reason = "Ciruja Plant fibrous rind" } } }, source = { source = "dragon_compendium_1", reason = "Ciruja Plant fibrous rind" } }, { phase = "race", action = { action = "grant_special_ability", name = "2 Scalpel Fronds (1d6+2, 18–20/x2 + Anesthetic Sap Fort DC 15 numbing victim so wounds go unnoticed) & Plant Traits" }, source = { source = "dragon_compendium_1", reason = "Ciruja Plant traits" } }]
+summary = "Medium Plant ('Surgeon Plant' of subterranean fissures); 4d8+12 HD, CR 3, LA —; immobile, Blindsight 30 ft.; +5 natural armor; 2 razor-fronds (18–20/x2) secreting pain-masking anesthetic sap."
+page = 187
+
+[[races]]
+id = "Air Elemental Demon"
+name = "Demon, Air Elemental"
+size = "L"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Air", "Chaotic", "Evil", "Extraplanar", "Tanar'ri"]
+ability_adjustments = { STR = 8, DEX = 12, CON = 6, INT = 2, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+effects = [{ phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Fly", operation = "add", value = { numerator = 90, denominator = 1 }, bonus_type = "Untyped", source = { source = "dragon_compendium_1", reason = "Air Elemental Demon flight" } } }, source = { source = "dragon_compendium_1", reason = "Air Elemental Demon flight" } }, { phase = "race", action = { action = "grant_special_ability", name = "2 Claws (1d8+4) & Bite, Razor Whirlwind, Tanar'ri Immunities, DR 10/good & SR 18" }, source = { source = "dragon_compendium_1", reason = "Air Elemental Demon traits" } }]
+summary = "Large Outsider (Air, Chaotic, Evil, Tanar'ri); 10d8+30 HD, CR 8, LA —; land 30 ft., fly 90 ft. (perfect); DR 10/good, SR 18, Razor Whirlwind, Tanar'ri immunities."
+page = 188
+
+[[races]]
+id = "Ash Elemental Demon"
+name = "Demon, Ash Elemental"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar", "Fire", "Tanar'ri"]
+ability_adjustments = { STR = 10, DEX = 6, CON = 8, INT = 2, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 8
+effects = [{ phase = "race", action = { action = "grant_special_ability", name = "Choking Cinder Cloud (20-ft. blindness/suffocation aura), 2 Burning Claws (1d8+5 + 1d6 fire), Fire/Electricity/Poison Immunity, DR 10/good & SR 19" }, source = { source = "dragon_compendium_1", reason = "Ash Elemental Demon traits" } }]
+summary = "Large Outsider (Chaotic, Evil, Fire, Tanar'ri); 11d8+44 HD, CR 9, LA —; speed 40 ft.; DR 10/good, SR 19, Fire Immunity, Choking Cinder Cloud, burning claws."
+page = 188
+
+[[races]]
+id = "Earth Elemental Demon"
+name = "Demon, Earth Elemental"
+size = "L"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Earth", "Evil", "Extraplanar", "Tanar'ri"]
+ability_adjustments = { STR = 16, DEX = -2, CON = 12, INT = 0, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+effects = [{ phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_compendium_1", reason = "Earth Elemental Demon granite hide" } } }, source = { source = "dragon_compendium_1", reason = "Earth Elemental Demon granite hide" } }, { phase = "race", action = { action = "grant_special_ability", name = "Earth Glide, 2 Crushing Slams (2d8+8), Awesome Blow, DR 10/good & SR 20" }, source = { source = "dragon_compendium_1", reason = "Earth Elemental Demon traits" } }]
+summary = "Large Outsider (Chaotic, Earth, Evil, Tanar'ri); 12d8+72 HD, CR 10, LA —; speed 20 ft. (Earth Glide); +12 natural armor, DR 10/good, SR 20, Tremorsense 60 ft., 2 slams 2d8+8."
+page = 189
+
+[[races]]
+id = "Fire Elemental Demon"
+name = "Demon, Fire Elemental"
+size = "L"
+speed_feet = 50
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar", "Fire", "Tanar'ri"]
+ability_adjustments = { STR = 10, DEX = 8, CON = 8, INT = 2, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+effects = [{ phase = "race", action = { action = "grant_special_ability", name = "Abyssal Burn (2d6 fire on hit/contact, Reflex DC 20), Fireball/Wall of Fire SLAs, Fire Immunity, Cold Vulnerability, DR 10/good & SR 20" }, source = { source = "dragon_compendium_1", reason = "Fire Elemental Demon traits" } }]
+summary = "Large Outsider (Chaotic, Evil, Fire, Tanar'ri); 12d8+48 HD, CR 10, LA —; speed 50 ft.; DR 10/good, SR 20, Fire Immunity, Abyssal Burn (+2d6 fire), Fireball SLA."
+page = 189
+
+[[races]]
+id = "Ice Elemental Demon"
+name = "Demon, Ice Elemental"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Cold", "Evil", "Extraplanar", "Tanar'ri"]
+ability_adjustments = { STR = 12, DEX = 4, CON = 10, INT = 2, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 8
+effects = [{ phase = "race", action = { action = "grant_special_ability", name = "2 Ice Claws (1d8+6 + 1d6 cold), Cone of Cold Breath (6d6 cold), Icewalking, Cold Immunity, Fire Vulnerability, DR 10/good & SR 19" }, source = { source = "dragon_compendium_1", reason = "Ice Elemental Demon traits" } }]
+summary = "Large Outsider (Chaotic, Cold, Evil, Tanar'ri); 11d8+55 HD, CR 9, LA —; speed 40 ft. (Icewalking); DR 10/good, SR 19, Cold Immunity, 6d6 frost breath, +1d6 cold claws."
+page = 190
+
+[[races]]
+id = "Water Elemental Demon"
+name = "Demon, Water Elemental"
+size = "L"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar", "Tanar'ri", "Water"]
+ability_adjustments = { STR = 12, DEX = 6, CON = 10, INT = 2, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 8
+effects = [{ phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 90, denominator = 1 }, bonus_type = "Untyped", source = { source = "dragon_compendium_1", reason = "Water Elemental Demon swim" } } }, source = { source = "dragon_compendium_1", reason = "Water Elemental Demon swim" } }, { phase = "race", action = { action = "grant_special_ability", name = "Abyssal Vortex (drowning whirlpool), Drench, 2 Slams (2d6+6), DR 10/good & SR 19" }, source = { source = "dragon_compendium_1", reason = "Water Elemental Demon traits" } }]
+summary = "Large Outsider (Chaotic, Evil, Tanar'ri, Water); 11d8+55 HD, CR 9, LA —; land 20 ft., swim 90 ft.; DR 10/good, SR 19, Abyssal Vortex whirlpool, Water Mastery."
+page = 190
+
+[[races]]
+id = "Orange Dragon"
+name = "Dragon, Orange (Young Adult)"
+size = "L"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Water"]
+ability_adjustments = { STR = 12, CON = 8, INT = 4, WIS = 4, CHA = 4 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_compendium_1", reason = "Orange Dragon scales" } } }, source = { source = "dragon_compendium_1", reason = "Orange Dragon scales" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Fly", operation = "add", value = { numerator = 150, denominator = 1 }, bonus_type = "Untyped", source = { source = "dragon_compendium_1", reason = "Orange Dragon flight" } } }, source = { source = "dragon_compendium_1", reason = "Orange Dragon flight" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 60, denominator = 1 }, bonus_type = "Untyped", source = { source = "dragon_compendium_1", reason = "Orange Dragon swim" } } }, source = { source = "dragon_compendium_1", reason = "Orange Dragon swim" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Explosive Sodium Breath (line of volatile liquid sodium igniting 2 rounds later on air/immediately on water for 10d4–24d4 explosive fire; Reflex halves), Water Breathing, Sodium Immunity, DR 5/magic & Frightful Presence" }, source = { source = "dragon_compendium_1", reason = "Orange Dragon traits" } },
+]
+summary = "NE Jungle/River Chromatic Dragon (Water; Wyrmling CR 3 to Great Wyrm CR 22; Young Adult 16d12 HD, CR 11 shown), LA —; land 40 ft., fly 150 ft. (poor), swim 60 ft.; +15 natural armor; breathes volatile liquid sodium exploding on contact with water or air."
+page = 192
+
+[[races]]
+id = "Yellow Dragon"
+name = "Dragon, Yellow (Young Adult)"
+size = "L"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Air"]
+ability_adjustments = { STR = 10, DEX = 4, CON = 6, INT = 4, WIS = 6, CHA = 4 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_compendium_1", reason = "Yellow Dragon scales" } } }, source = { source = "dragon_compendium_1", reason = "Yellow Dragon scales" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Fly", operation = "add", value = { numerator = 150, denominator = 1 }, bonus_type = "Untyped", source = { source = "dragon_compendium_1", reason = "Yellow Dragon flight" } } }, source = { source = "dragon_compendium_1", reason = "Yellow Dragon flight" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Blistering Salt-Spray Cone Breath (10d4–24d4 desiccating salt damage + 1d4 rounds blindness on failed Reflex; rusts/corrodes iron), Burrow 20 ft., Electricity/Desiccation Immunity, DR 5/magic & Frightful Presence" }, source = { source = "dragon_compendium_1", reason = "Yellow Dragon traits" } },
+]
+summary = "CE Coastal/Salt-Desert Chromatic Dragon (Air; Wyrmling CR 3 to Great Wyrm CR 21; Young Adult 15d12 HD, CR 10 shown), LA —; land 40 ft., burrow 20 ft., fly 150 ft.; +14 natural armor; breathes blinding, desiccating high-velocity salt cones."
+page = 194
+
+[[races]]
+id = "Purple Dragon"
+name = "Dragon, Purple (Deep Dragon, Young Adult)"
+size = "L"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 14, CON = 8, INT = 6, WIS = 6, CHA = 6 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 17
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 16, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_compendium_1", reason = "Purple Dragon scales" } } }, source = { source = "dragon_compendium_1", reason = "Purple Dragon scales" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Fly", operation = "add", value = { numerator = 150, denominator = 1 }, bonus_type = "Untyped", source = { source = "dragon_compendium_1", reason = "Purple Dragon flight" } } }, source = { source = "dragon_compendium_1", reason = "Purple Dragon flight" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Dual Plasma Breath (searing cone of pure energy 10d6–24d6 OR blinding flash flare cone blinding 1d6+5 rounds), Burrow 30 ft., Light Sensitivity, Energy Immunity (force/plasma), DR 5/magic & Frightful Presence" }, source = { source = "dragon_compendium_1", reason = "Purple Dragon traits" } },
+]
+summary = "LE Underdark Chromatic Dragon (Earth; Wyrmling CR 4 to Great Wyrm CR 24; Young Adult 17d12 HD, CR 12 shown), LA —; land 40 ft., burrow 30 ft., fly 150 ft.; +16 natural armor; unleashes searing violet plasma cones or blinding flare blasts."
+page = 196
+
+[[races]]
+id = "Glasspane Horror"
+name = "Glasspane Horror"
+size = "L"
+speed_feet = 20
+creature_type = "Aberration"
+ability_adjustments = { STR = 8, DEX = 6, CON = 6, INT = -6, WIS = 2, CHA = -4 }
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+effects = [{ phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_compendium_1", reason = "Glasspane Horror crystalline body" } } }, source = { source = "dragon_compendium_1", reason = "Glasspane Horror crystalline body" } }, { phase = "race", action = { action = "grant_special_ability", name = "Transparency (DC 25 Spot to notice inside window/corridor), 2 Razor Pseudopods (2d6+4, 19–20/x2), Spell Reflection (rays/light spells) & Sonic Vulnerability" }, source = { source = "dragon_compendium_1", reason = "Glasspane Horror traits" } }]
+summary = "Large Aberration (transparent window-mimicking predator); 9d8+27 HD, CR 6, LA —; speed 20 ft., climb 20 ft.; +8 natural armor; nearly invisible in frames (Spot DC 25), 2 razor-glass pseudopods, reflects light/rays, Sonic Vulnerability."
+page = 202
+
+[[races]]
+id = "Grandfather Plaque"
+name = "Grandfather Plaque"
+size = "M"
+speed_feet = 0
+creature_type = "Construct"
+ability_adjustments = { STR = -10, DEX = -10, INT = 4, WIS = 6, CHA = 6 }
+vision = ["Blindsight (60 ft.)", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 10
+effects = [{ phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_compendium_1", reason = "Grandfather Plaque carved stone/oak" } } }, source = { source = "dragon_compendium_1", reason = "Grandfather Plaque carved stone/oak" } }, { phase = "race", action = { action = "grant_special_ability", name = "Telekinesis & Animate Objects Defense, Bardic Knowledge (+10), Suggestion/Confusion Gaze & Construct Traits" }, source = { source = "dragon_compendium_1", reason = "Grandfather Plaque traits" } }]
+summary = "Medium Construct (sentient wall-mounted ancestral relief); 6d10+20 HD, CR 4, LA —; immobile, Blindsight 60 ft.; +8 natural armor; guards halls with Telekinesis, Suggestion, and +10 ancestral lore."
+page = 204
+
+[[races]]
+id = "Bog Mummy"
+name = "Mummy, Bog"
+size = "M"
+speed_feet = 20
+creature_type = "Undead"
+ability_adjustments = { STR = 12, CON = 0, INT = -2, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 12
+effects = [{ phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_compendium_1", reason = "Bog Mummy peat-tanned hide" } } }, source = { source = "dragon_compendium_1", reason = "Bog Mummy peat-tanned hide" } }, { phase = "race", action = { action = "grant_special_ability", name = "Slam (1d8+9 + Bog Rot disease, Fort DC 18), Despair (30 ft. paralysis 1d4 rounds, Will DC 18), Marsh Stride, Acid/Cold Resistance 10, DR 5/— & Electricity Vulnerability" }, source = { source = "dragon_compendium_1", reason = "Bog Mummy traits" } }]
+summary = "Medium Undead (peat-preserved sacrificial corpse); 10d12 HD, CR 8, LA —; speed 20 ft. (Marsh Stride); +10 natural armor, DR 5/—, Acid/Cold Resistance 10; slam + Bog Rot, 30-ft. paralyzing Despair."
+page = 206
+
+[[races]]
+id = "Ragewing"
+name = "Ragewing"
+size = "T"
+speed_feet = 10
+creature_type = "Aberration"
+ability_adjustments = { STR = -4, DEX = 8, CON = 4, INT = -8, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [{ phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Fly", operation = "add", value = { numerator = 50, denominator = 1 }, bonus_type = "Untyped", source = { source = "dragon_compendium_1", reason = "Ragewing flight" } } }, source = { source = "dragon_compendium_1", reason = "Ragewing flight" } }, { phase = "race", action = { action = "grant_special_ability", name = "Psychic Rage Aura (Su: 30-ft. radius forces living creatures to pass Will DC 14 or attack nearest creature in blind fury) & Razor Bite (1d4-2)" }, source = { source = "dragon_compendium_1", reason = "Ragewing traits" } }]
+summary = "Tiny Aberration (blood-moth instigator); 4d8+8 HD, CR 3, LA —; land 10 ft., fly 50 ft. (good); radiates 30-ft. Psychic Rage Aura driving creatures into indiscriminate melee."
+page = 210
+
+[[races]]
+id = "Spiritus Anime"
+name = "Spiritus Anime"
+size = "T"
+speed_feet = 0
+creature_type = "Undead"
+subtypes = ["Incorporeal"]
+ability_adjustments = { DEX = 6, INT = 2, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 12
+effects = [{ phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Fly", operation = "add", value = { numerator = 40, denominator = 1 }, bonus_type = "Untyped", source = { source = "dragon_compendium_1", reason = "Spiritus Anime flight" } } }, source = { source = "dragon_compendium_1", reason = "Spiritus Anime flight" } }, { phase = "race", action = { action = "grant_special_ability", name = "Possess Corpse or Object (Su: animates skeletons, corpses, or statues from within as Malevolence/Animate Objects) & Chilling Touch (1d4 Wis damage)" }, source = { source = "dragon_compendium_1", reason = "Spiritus Anime traits" } }]
+summary = "Tiny Undead (Incorporeal; corpse-puppeteering spirit); 4d12 HD, CR 3, LA —; fly 40 ft. (perfect); inhabits corpses or objects to animate them from within, touch deals 1d4 Wis damage."
+page = 218
+
+[[races]]
+id = "Fire Troll"
+name = "Troll, Fire"
+size = "L"
+speed_feet = 30
+creature_type = "Giant"
+subtypes = ["Fire"]
+ability_adjustments = { STR = 14, DEX = 4, CON = 12, INT = -4, WIS = -2, CHA = -4 }
+vision = ["Darkvision (90 ft.)", "Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+effects = [{ phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_compendium_1", reason = "Fire Troll magma hide" } } }, source = { source = "dragon_compendium_1", reason = "Fire Troll magma hide" } }, { phase = "race", action = { action = "grant_special_ability", name = "2 Claws (1d6+7 + 1d6 fire), Bite (1d6+3) & Rend (2d6+10 + 2d6 fire), Regeneration 5 (overcome by cold and acid; immune to fire!), Cold Vulnerability & Scent" }, source = { source = "dragon_compendium_1", reason = "Fire Troll traits" } }]
+summary = "Large Giant (Fire; magma-blooded troll bred immune to fire); 10d8+60 HD, CR 9, LA —; speed 30 ft.; +8 natural armor; 2 claws (+1d6 fire) + bite + Rend (2d6+10 + 2d6 fire), Regeneration 5 (bypassed by cold or acid, NOT fire), Fire Immunity, Cold Vulnerability."
+page = 221

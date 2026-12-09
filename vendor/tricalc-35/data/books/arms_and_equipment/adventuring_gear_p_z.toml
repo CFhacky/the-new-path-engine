@@ -1,0 +1,463 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Arms and Equipment Guide — Chapter 2: Adventuring Gear P–Z, Outfits, and
+# Specialized Garments (pp. 24–30)
+# ==============================================================================
+
+[[equipment]]
+id = "Percolator"
+name = "Percolator"
+cost_gp = 1.0
+weight_lb = 1.0
+type_tags = ["Goods", "General"]
+slot = "none"
+material = "Steel"
+summary = "Camp coffee boiler; in desperation, splashing boiling contents deals 1d3 fire damage (max range 5 ft.)."
+page = 24
+
+[[equipment]]
+id = "Pestle and Mortar"
+name = "Pestle and Mortar"
+cost_gp = 5.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tool"]
+slot = "none"
+material = "Stone"
+summary = "Stone bowl and grinder used to pulverize ingredients for Craft (alchemy) and potion brewing."
+page = 24
+
+[[equipment]]
+id = "Pulley"
+name = "Pulley"
+cost_gp = 5.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tool"]
+slot = "none"
+material = "Wood"
+summary = "Sturdy wooden pulley with iron hook-and-eye rated up to 750 lb."
+page = 24
+
+[[equipment]]
+id = "Quiver Scabbard"
+name = "Quiver Scabbard"
+cost_gp = 10.0
+weight_lb = 2.0
+type_tags = ["Goods", "Container"]
+slot = "none"
+material = "Leather"
+summary = "Arrow or bolt quiver with a concealed compartment for one flat Small or smaller weapon (short sword, handaxe, or dagger); increases Search DC to find the hidden weapon by +6."
+page = 24
+
+[[equipment]]
+id = "Elven Rope (20 ft.)"
+name = "Elven Rope (20 ft.)"
+cost_gp = 50.0
+weight_lb = 5.0
+type_tags = ["Goods", "General"]
+slot = "none"
+material = "Rope"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Use Rope", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Circumstance", source = { source = "arms_and_equipment", reason = "Elven Rope" } } }, source = { source = "arms_and_equipment", reason = "Elven Rope" } },
+]
+summary = "20-ft. coil of supple elven cord finer than silk (4 hp, Burst Str DC 25); grants +3 circumstance bonus on Use Rope checks."
+page = 24
+
+[[equipment]]
+id = "Folding Saw"
+name = "Folding Saw"
+cost_gp = 2.0
+weight_lb = 2.0
+type_tags = ["Goods", "Tool"]
+slot = "none"
+material = "Steel"
+summary = "Collapsible camp saw that cuts 4 in. of soft wood or 2 in. of hard wood per round."
+page = 24
+
+[[equipment]]
+id = "Silent Shoes"
+name = "Silent Shoes"
+cost_gp = 10.0
+weight_lb = 1.0
+type_tags = ["Goods", "Clothing"]
+slot = "feet"
+material = "Leather"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Circumstance", source = { source = "arms_and_equipment", reason = "Silent Shoes" } } }, source = { source = "arms_and_equipment", reason = "Silent Shoes" } },
+]
+summary = "Sound-absorbing padded leather shoes granting +1 circumstance bonus on Move Silently checks."
+page = 24
+
+[[equipment]]
+id = "Shriek Rock"
+name = "Shriek Rock"
+cost_gp = 3.0
+weight_lb = 0.25
+type_tags = ["Goods", "General"]
+slot = "none"
+material = "Stone"
+summary = "Drilled halfling signal stone that emits a shrill scream in flight when thrown hard (Listen DC -5, 50% chance of destruction or loss per throw)."
+page = 24
+
+[[equipment]]
+id = "Slate Board"
+name = "Slate Board"
+cost_gp = 5.0
+weight_lb = 1.0
+type_tags = ["Goods", "General"]
+slot = "none"
+material = "Stone"
+summary = "1-ft.-square slate tablet for reusable chalk writing."
+page = 25
+
+[[equipment]]
+id = "Snorkel"
+name = "Snorkel"
+cost_gp = 1.0
+weight_lb = 0.5
+type_tags = ["Goods", "General"]
+slot = "none"
+material = "Wood"
+summary = "1-ft. breathing tube allowing indefinite breathing while submerged just beneath the water's surface."
+page = 25
+
+[[equipment]]
+id = "Sparker"
+name = "Sparker"
+cost_gp = 2.0
+weight_lb = 0.0
+type_tags = ["Goods", "General", "Consumable"]
+slot = "none"
+material = "Steel"
+summary = "Hinged flint-and-steel striker that lights a torch as a standard action (10 uses)."
+page = 25
+
+[[equipment]]
+id = "Spider Poles"
+name = "Spider Poles"
+cost_gp = 35.0
+weight_lb = 8.0
+type_tags = ["Goods", "Tool"]
+slot = "none"
+material = "Steel"
+summary = "Collapsible hollow metal rods snapping into a 10-ft. ladder or 5-ft. square frame (supports up to 200 lb.); grants +1 circumstance bonus on Climb checks when used as a ladder."
+page = 25
+
+[[equipment]]
+id = "Sprayer"
+name = "Sprayer"
+cost_gp = 15.0
+weight_lb = 4.0
+type_tags = ["Goods", "General"]
+slot = "none"
+material = "Steel"
+summary = "Hand-pumped drum holding 3 charges of water, oil, or holy water (acid ruins it in rounds); standard action projects a momentary 10-ft. vapor cloud."
+page = 25
+
+[[equipment]]
+id = "Springwall"
+name = "Springwall"
+cost_gp = 60.0
+weight_lb = 1.0
+type_tags = ["Goods", "General", "Consumable"]
+slot = "none"
+material = "Steel"
+summary = "Single-use gnome wire-mesh ball that springs open on impact into a 10-ft.-by-10-ft. barrier (hardness 0, 5 hp, Spot DC 20); creatures walking or running into it must pass Reflex DC 15 or become entangled as by a net."
+page = 25
+
+[[equipment]]
+id = "Stilts"
+name = "Stilts"
+cost_gp = 5.0
+weight_lb = 8.0
+type_tags = ["Goods", "General"]
+slot = "none"
+material = "Wood"
+summary = "Leg-strapped wooden stilts adding +2 ft. height (+10 gp and +5 Balance DC per extra foot): require Balance DC 5, set base land speed to 20 ft., and prevent running."
+page = 26
+
+[[equipment]]
+id = "Folding Table Case"
+name = "Folding Table Case"
+cost_gp = 5.0
+weight_lb = 5.0
+type_tags = ["Goods", "Container"]
+slot = "none"
+material = "Wood"
+summary = "2-ft.-by-2-ft. carrying case that unfolds into a portable street-vendor or performer's table."
+page = 26
+
+[[equipment]]
+id = "Tarp"
+name = "Tarp"
+cost_gp = 5.0
+weight_lb = 30.0
+type_tags = ["Goods", "General"]
+slot = "none"
+material = "Cloth"
+summary = "10-ft.-square heavy canvas sheet fitted with corner and edge metal eyelets."
+page = 26
+
+[[equipment]]
+id = "Teepee"
+name = "Teepee"
+cost_gp = 60.0
+weight_lb = 100.0
+type_tags = ["Goods", "General"]
+slot = "none"
+material = "Hide"
+summary = "Conical nomad shelter housing 8 Medium humanoids (1 hour to pitch, 30 minutes to strike)."
+page = 26
+
+[[equipment]]
+id = "One-Person Tent"
+name = "One-Person Tent"
+cost_gp = 5.0
+weight_lb = 10.0
+type_tags = ["Goods", "General"]
+slot = "none"
+material = "Cloth"
+summary = "Compact camp tent sheltering 1 Medium humanoid."
+page = 26
+
+[[equipment]]
+id = "Four-Person Tent"
+name = "Four-Person Tent"
+cost_gp = 20.0
+weight_lb = 40.0
+type_tags = ["Goods", "General"]
+slot = "none"
+material = "Cloth"
+summary = "Large camp tent comfortably sheltering 4 Medium humanoids."
+page = 26
+
+[[equipment]]
+id = "Pavilion Tent"
+name = "Pavilion Tent"
+cost_gp = 100.0
+weight_lb = 300.0
+type_tags = ["Goods", "General"]
+slot = "none"
+material = "Cloth"
+summary = "Huge open-air canopy with poles, ropes, and stakes sheltering 20 Medium humanoids."
+page = 26
+
+[[equipment]]
+id = "Thieving Helmet"
+name = "Thieving Helmet"
+cost_gp = 10.0
+weight_lb = 1.0
+type_tags = ["Goods", "Clothing"]
+slot = "head"
+material = "Steel"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Circumstance", source = { source = "arms_and_equipment", reason = "Thieving Helmet" } } }, source = { source = "arms_and_equipment", reason = "Thieving Helmet" } },
+]
+summary = "Ear-funneled cap granting +1 circumstance bonus on Listen checks."
+page = 26
+
+[[equipment]]
+id = "Metal Tongs"
+name = "Metal Tongs"
+cost_gp = 3.0
+weight_lb = 4.0
+type_tags = ["Goods", "Tool"]
+slot = "none"
+material = "Steel"
+summary = "1-ft. iron tongs for handling hot, caustic, or hazardous objects safely."
+page = 26
+
+[[equipment]]
+id = "Tree Stand"
+name = "Tree Stand"
+cost_gp = 15.0
+weight_lb = 5.0
+type_tags = ["Goods", "General"]
+slot = "none"
+material = "Wood"
+summary = "Portable hunter's perch; in dense foliage, grants +2 circumstance bonus on Hide checks against observers on the ground and doubles visual range."
+page = 26
+
+[[equipment]]
+id = "Elven Tree Tent"
+name = "Elven Tree Tent"
+cost_gp = 30.0
+weight_lb = 5.0
+type_tags = ["Goods", "General"]
+slot = "none"
+material = "Cloth"
+summary = "Camouflaged suspended canopy one-person tent granting +1 circumstance bonus on Hide checks against observers on the ground."
+page = 26
+
+[[equipment]]
+id = "Lawful Water (Flask)"
+name = "Lawful Water (Flask)"
+cost_gp = 25.0
+weight_lb = 1.0
+type_tags = ["Goods", "Splash", "Consumable"]
+slot = "none"
+summary = "Axiomatically blessed water (10-ft. range increment splash weapon): deals 2d4 damage on a direct hit (1 splash damage) to chaotic outsiders."
+page = 26
+
+[[equipment]]
+id = "Chaotic Water (Flask)"
+name = "Chaotic Water (Flask)"
+cost_gp = 25.0
+weight_lb = 1.0
+type_tags = ["Goods", "Splash", "Consumable"]
+slot = "none"
+summary = "Anarchically blessed frothing water (10-ft. range increment splash weapon): deals 2d4 damage on a direct hit (1 splash damage) to lawful outsiders."
+page = 26
+
+[[equipment]]
+id = "Candle Wick (50 ft.)"
+name = "Candle Wick (50 ft.)"
+cost_gp = 0.2
+weight_lb = 0.0
+type_tags = ["Goods", "General"]
+slot = "none"
+material = "Cloth"
+summary = "50-ft. spool of treated candle wick usable as a slow fuse (burns at 1 inch per 30 seconds)."
+page = 27
+
+[[equipment]]
+id = "Portable Winch (Str 18)"
+name = "Portable Winch (Str 18)"
+cost_gp = 20.0
+weight_lb = 20.0
+type_tags = ["Goods", "Tool"]
+slot = "none"
+summary = "Anchored hand-cranked winch with 50 ft. of rope/wire and hook providing effective Strength 18 (lift/drag up to 600 lb.)."
+page = 27
+
+[[equipment]]
+id = "Portable Winch (Str 20)"
+name = "Portable Winch (Str 20)"
+cost_gp = 40.0
+weight_lb = 40.0
+type_tags = ["Goods", "Tool"]
+slot = "none"
+summary = "Anchored hand-cranked winch with 50 ft. of rope/wire and hook providing effective Strength 20 (lift/drag up to 800 lb.)."
+page = 27
+
+[[equipment]]
+id = "Portable Winch (Str 22)"
+name = "Portable Winch (Str 22)"
+cost_gp = 80.0
+weight_lb = 80.0
+type_tags = ["Goods", "Tool"]
+slot = "none"
+summary = "Anchored hand-cranked winch with 50 ft. of rope/wire and hook providing effective Strength 22 (lift/drag up to 1,040 lb.)."
+page = 27
+
+# --- Outfits & Specialized Functional Garments (10, pp. 29–30) ---
+
+[[equipment]]
+id = "Animal Training Outfit"
+name = "Animal Training Outfit"
+cost_gp = 10.0
+weight_lb = 20.0
+type_tags = ["Goods", "Clothing", "Outfit"]
+slot = "none"
+material = "Cloth"
+summary = "Thick head-to-toe quilted suit for training attack beasts; if worn as improvised armor, provides +2 AC, Max Dex +1, ACP -7, 40% ASF, speed 20 ft./15 ft."
+page = 29
+
+[[equipment]]
+id = "Beekeeper's Outfit"
+name = "Beekeeper's Outfit"
+cost_gp = 9.0
+weight_lb = 4.0
+type_tags = ["Goods", "Clothing", "Outfit"]
+slot = "none"
+material = "Leather"
+summary = "Sealed leather suit and netted helm preventing damage from ordinary nonmonstrous vermin and granting +6 armor bonus to AC against Fine biting/stinging creatures."
+page = 29
+
+[[equipment]]
+id = "Heatsuit Outfit"
+name = "Heatsuit Outfit"
+cost_gp = 20.0
+weight_lb = 15.0
+type_tags = ["Goods", "Clothing", "Outfit"]
+slot = "none"
+material = "Leather"
+summary = "Insulated forge/volcano suit preventing 3 points of lethal fire/heat damage per round and negating the -4 Fortitude save penalty for heavy clothing in extreme heat."
+page = 29
+
+[[equipment]]
+id = "Spelunker's Outfit"
+name = "Spelunker's Outfit"
+cost_gp = 5.0
+weight_lb = 9.0
+type_tags = ["Goods", "Clothing", "Outfit"]
+slot = "none"
+material = "Cloth"
+summary = "Underground exploration outfit with water-resistant woolens, leather coat, boots, bandoleer, knee/elbow pads, and miner's helmet."
+page = 30
+
+[[equipment]]
+id = "Black Bodysuit"
+name = "Black Bodysuit"
+cost_gp = 30.0
+weight_lb = 1.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+material = "Silk"
+summary = "Skintight black silk suit granting +2 circumstance bonus on Hide checks in conditions providing at least one-half concealment (no benefit if worn under armor or outer clothing)."
+page = 29
+
+[[equipment]]
+id = "Smuggler's Boots"
+name = "Smuggler's Boots"
+cost_gp = 10.0
+weight_lb = 1.0
+type_tags = ["Goods", "Clothing", "Container"]
+slot = "feet"
+material = "Leather"
+summary = "High leather boots with hinged hollow heels (holding 1-2 Fine items each) and removable lining for flat items (Search DC 30 to detect)."
+page = 29
+
+[[equipment]]
+id = "Winter Fullcloth"
+name = "Winter Fullcloth"
+cost_gp = 4.0
+weight_lb = 2.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+material = "Cloth"
+summary = "Quilted thermal undergarment; when worn without a full cold-weather outfit, grants +1 circumstance bonus on Fortitude saves against cold weather exposure."
+page = 30
+
+[[equipment]]
+id = "Miner's Helmet"
+name = "Miner's Helmet"
+cost_gp = 1.0
+weight_lb = 1.0
+type_tags = ["Goods", "Clothing", "LightSource"]
+slot = "head"
+material = "Steel"
+summary = "Metal pot helm with a front lantern enclosure holding 1 candle to illuminate a 10-ft. cone."
+page = 30
+
+[[equipment]]
+id = "Knife Vest"
+name = "Knife Vest"
+cost_gp = 25.0
+weight_lb = 2.0
+type_tags = ["Goods", "Clothing", "Container"]
+slot = "none"
+material = "Leather"
+summary = "Chest-sheath vest comfortably holding up to 10 daggers for rapid drawing."
+page = 30
+
+[[equipment]]
+id = "Spiked Collar"
+name = "Spiked Collar"
+cost_gp = 10.0
+weight_lb = 0.0
+type_tags = ["Goods", "Clothing"]
+slot = "neck"
+material = "Leather"
+summary = "Studded and spiked heavy leather throat collar."
+page = 29

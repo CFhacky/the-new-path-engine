@@ -1,0 +1,12 @@
+format = "gladius.module"
+
+[[feats]]
+id = "Phantom Spark"
+name = "Phantom Spark"
+feat_types = ["General"]
+summary = "Grants +10 ft. speed bonus to your summoned Phantom Steed and enhances phantom-themed movement abilities."
+page = 41
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "PhantomSparkSpeedBonusFeet", expression = "10" }, source = { source = "fn_w13", rule_id = "35e:fn_w13:feat:phantom_spark:phantomsparkspeedbonusfeet", reason = "Five Nations p. 41" } },
+]
+

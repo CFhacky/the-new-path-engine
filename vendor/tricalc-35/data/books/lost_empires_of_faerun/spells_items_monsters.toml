@@ -1,0 +1,1348 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Lost Empires of Faerun (2005-02) — Ancient Spells, Epic Magic &
+# Mythal Seed, Fallen Deities, Magic Items, Scepters, Artifacts, Templates &
+# Chapter 11 Monsters of the Ancient Lands
+#
+# Cross-Book Canonical Disambiguation & Deduplication Notes:
+#   - Spells: LEoF's 6th-level Sorcerer/Wizard Evocation [Earth] spell Sandblast
+#     (p. 33) uses `id = "Sandblast (Lost Empires)"` so it does not collide with
+#     Complete Divine / Spell Compendium's 1st-level Druid spell `Sandblast`.
+#   - Equipment Modifiers: LEoF's +4 weapon special ability Sending (p. 152)
+#     uses `id = "Sending (Weapon)"` for unambiguous scoping alongside PHB's
+#     spell `Sending`.
+#   - Templates & Monsters omitted in favor of canonical 3.5e sourcebooks:
+#     * `Baneguard`, `Nishruu`, `Tomb Tapper`, and `Tressym` -> canonically
+#       defined in `frcs` / `players_guide_to_faerun` (LEoF's upgraded
+#       `Direguard` is authored below).
+#     * `Dread Warrior` (p. 169) -> canonically defined in `unapproachable_east`.
+#     * `Lycanthrope (Werecrocodile)` (p. 181) -> canonically defined in
+#       `sandstorm`.
+#     * `Lycanthrope (Wereshark)` (p. 183) -> canonically defined in
+#       `races_of_faerun` (LEoF's distinct `Lycanthrope (Drow Werebat)` and
+#       `Lycanthrope (Werecat)` are authored below).
+#   - Stripped .LST Artifacts:
+#     * Zero-mechanic lore pseudo-template `Bhaalspawn` and hidden TEMPBONUS
+#       pseudo-templates (`Casting in Moonlight`, `Battle Cursed (Netherese)`).
+#     * Customizer dummy shell `Scepter` (`MODS:REQUIRED COST:0`) and PCGen
+#       PREITEM trinkets (`Holy Symbol of Amaunator`, `Arcane Histories of the
+#       Athalantaran Magelords`).
+#   - Playability & Level Adjustment Hygiene:
+#     * All monsters with RAW `Level Adjustment: —` set
+#       `playability = "non_playable"`; `Phaerimm (Hatchling)` sets
+#       `playability = "playable"`, `level_adjustment = 2` per p. 188 ("Phaerimm
+#       as Characters"); `Greenbound Creature` (`level_adjustment = 8`) and
+#       `Curst` (`level_adjustment = 3`) carry their exact RAW LAs.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Chapter 1 Ancient Spells & Chapter 2 Epic Spells / Mythal Seed
+#            (26 Spells, pp. 30–35 & pp. 43–50)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Aura of the Sun"
+name = "Aura of the Sun"
+school = "Abjuration"
+descriptors = ["Light"]
+class_levels = { Cleric = 4, Paladin = 4 }
+summary = "V, S, DF; 1 std; 10-ft.-radius emanation centered on you; 1 round/level (D); None, SR No (Yes for undead damage). Sheds bright natural sunlight (-4 Hide on caster), suppresses/dispels <=4th-level darkness spells, and deals 2d6 damage/round to undead inside the aura (4d6 to sunlight-vulnerable undead)."
+page = 30
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "fixed", fixed_range_feet = 10, duration = "1 round/level (D)", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Backblast"
+name = "Backblast"
+school = "Abjuration"
+descriptors = ["Fire"]
+class_levels = { "Cultist of the Shattered Peak" = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 std; Personal; 10 min/level or until expended (D); None, SR No. Grants Fire Resistance 10 and turns 1d4+3 spell levels of targeted [Fire] spells back upon their caster as spell turning."
+page = 30
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "10 min./level or until expended (D)", instantaneous = false, discharged = true, variable_numeric_effect = true, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Bloodbriars"
+name = "Bloodbriars"
+school = "Evocation"
+class_levels = { Druid = 4, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M (thorn); 1 std; Medium (1 creature); 1 min/level (D); Will negates, SR Yes. Invisible briars wrap subject, dealing 1d8 piercing damage at the end of any round in which the victim moves or takes any physical action other than speaking or standing completely still."
+page = 30
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 min./level (D)", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Clearstone"
+name = "Clearstone"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M (glass shard); 1 std; Touch (stone or stone object up to 1 cu. ft./level); 1 min/level (D); None, SR No. Renders unworked or worked nonmagical rock/stone transparent as clear glass from both sides while retaining its solid hardness and structure."
+page = 31
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 min./level (D)", instantaneous = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Crushing Sphere"
+name = "Crushing Sphere"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M (hollow glass bead); 1 std; Medium (1-ft./CL-diameter force sphere around 1 creature); 1 round/level (D); Reflex negates, SR Yes. Resilient sphere of force traps target and constricts each round for 3d6 nonlethal damage (or lethal once nonlethal >= current HP)."
+page = 31
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Ebon Ray of Doom"
+name = "Ebon Ray of Doom"
+school = "Necromancy"
+class_levels = { Assassin = 3, Sorcerer = 4, Wizard = 4 }
+summary = "V, S; 1 std; Close (ray); 1 round/level; Fortitude partial, SR Yes. Ranged touch ray blocks natural healing, fast healing, and regeneration, and forces any healer casting conjuration (healing) on the victim to pass a caster level check (DC 15 + your CL) on a failed Fortitude save (even on a successful save, magical healing restores only half HP)."
+page = 31
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, targets_creatures = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Ghost Pipes"
+name = "Ghost Pipes"
+school = "Transmutation"
+class_levels = { Bard = 1 }
+summary = "V, F (masterwork musical instrument); 1 std; Touch (1 instrument); 1 min/level (D); Will negates (object), SR Yes (object). Instrument floats alongside you and plays itself (granting +2 circumstance bonus on Perform if accompanying your own performance, or sustaining basic melody hands-free)."
+page = 31
+profile = { verbal = true, somatic = false, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 min./level (D)", instantaneous = false, affects_objects = true, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Know Bloodline"
+name = "Know Bloodline"
+school = "Divination"
+class_levels = { Cleric = 3 }
+summary = "V, S, DF; 1 std; Close (1 creature); Instantaneous; Will negates, SR Yes. Reveals target's exact creature type, race, subrace, human ethnicity, all subtypes, and any planar/draconic/fiendish/celestial bloodline or template heritage."
+page = 32
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Mailed Might of the Magelords"
+name = "Mailed Might of the Magelords"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M (250 gp powdered silver/mithral mail link); 1 std; Touch (creature touched); 1 min/level; Will negates (harmless), SR Yes (harmless). Force armor grants +8 armor bonus to AC (applies vs. incorporeal touch, zero ACP/ASF), DR 5/magic, and immunity to 2nd-level and lower [Force] spells."
+page = 32
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 250, casting_time = "standard", range = "touch", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Nar Fiendbond"
+name = "Nar Fiendbond"
+school = "Transmutation"
+descriptors = ["Evil"]
+class_levels = { Cleric = 7, Sorcerer = 7, Wizard = 7 }
+summary = "V, S, M/DF (1,000 gp unholy unguents), XP (500 XP per HD of target); 1 hour; Touch (1 humanoid with Int >= 4); Instantaneous; Will negates, SR Yes. Permanently transforms target humanoid into a Half-Fiend (acquiring the Half-Fiend template)."
+page = 32
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 1000, xp_cost = 500, casting_time = "longer", range = "touch", duration = "Instantaneous", instantaneous = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Nezram's Amethyst Aura"
+name = "Nezram's Amethyst Aura"
+school = "Abjuration"
+class_levels = { "Cultist of the Shattered Peak" = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M (tiny amethyst); 1 std; Touch (creature touched); 10 min/level (D); None, SR No. Violet ward grants temporary immunity to all poisons and diseases (magical and mundane; suppresses active poisons/diseases for the duration without curing pre-existing damage)."
+page = 32
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "10 min./level (D)", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Nezram's Emerald Energy Shield"
+name = "Nezram's Emerald Energy Shield"
+school = "Abjuration"
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M (pinch of powdered emerald); 1 std; Touch (creature touched); 1 min/level (D); Will negates (harmless), SR Yes (harmless). Grants Sonic Resistance 10, immunity to deafness and language-dependent mind-affecting effects, and +4 bonus on saves against all other [Sonic] spells and effects."
+page = 32
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 min./level (D)", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Nezram's Sapphire Screen of Shielding"
+name = "Nezram's Sapphire Screen of Shielding"
+school = "Abjuration"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S, F (250 gp star sapphire); 1 std; Personal; 1 round/level (D); None, SR No. Hovering sapphire force disk grants +4 shield bonus to AC against ranged attacks (including ranged touch/incorporeal) and DR 10/magic against melee and natural attacks."
+page = 33
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 250, casting_time = "standard", range = "personal", duration = "1 round/level (D)", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Ray of Resurgence"
+name = "Ray of Resurgence"
+school = "Evocation"
+class_levels = { Cleric = 1, Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; Close (ray, 1 creature); Instantaneous; Fortitude negates (harmless), SR Yes (harmless). Golden ray restores 1 point/CL (max 5) of Strength damage, removes magical Strength penalties (up to 1d6 + min[CL, 5]), and reduces exhaustion to fatigue or removes fatigue."
+page = 33
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, variable_numeric_effect = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "fortitude", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Sakkratar's Triple Strike"
+name = "Sakkratar's Triple Strike"
+school = "Transmutation"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M (ash twig); 1 std; Close (1 creature/level, all within 30 ft.); 1 round; Fortitude negates (harmless), SR Yes (harmless). Each subject gains two extra melee attacks at highest BAB on a full attack (does not stack with haste/speed), and held melee weapons temporarily gain keen and flaming burst."
+page = 33
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round", instantaneous = false, harmless_or_willing = true, targets_creatures = true, defense = { save = "fortitude", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Sandblast (Lost Empires)"
+name = "Sandblast"
+school = "Evocation"
+descriptors = ["Earth"]
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M (handful of sand); 1 std; 60-ft. cone-shaped burst; Instantaneous; Fortitude partial, SR Yes. Scouring Netherese sandstorm deals 6d8 piercing/abrasive damage and blows Medium or smaller creatures away (knocking Large prone, Huge checked; successful Fortitude save halves damage and negates wind knockdown)."
+page = 33
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "fixed", fixed_range_feet = 60, duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, widenable = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Shalantha's Delicate Disk"
+name = "Shalantha's Delicate Disk"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M (200 gp mercury/eggshell/clay); 1 std; Touch (1 fragile 3-in. ceramic disk, hardness 0, 1 hp); Permanent until discharged (D); See text, SR See text. Stores one <=5th-level spell cast into it within 1 round; breaking the disk (std action, thrown touch, or damage) releases the stored spell on the breaker or impact square."
+page = 33
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 200, casting_time = "standard", range = "touch", duration = "Permanent until discharged (D)", instantaneous = false, discharged = true, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Srinshee's Spell Shift"
+name = "Srinshee's Spell Shift"
+school = "Abjuration"
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "V, S, M (platinum wire loop and tiny glass prism); 1 std; Personal; 1 round/level (D); None, SR No. Grants +4 insight on Spellcraft counterspell checks; when readying to counterspell, you may instead redirect a foe's spell to a new target, stun the enemy caster 1 round (Will negates), or apply Empower/Enlarge/Extend/Maximize/Widen to an ally's spell."
+page = 34
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 round/level (D)", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Storm Shield"
+name = "Storm Shield"
+school = "Abjuration"
+class_levels = { Cleric = 3, Druid = 3 }
+summary = "V, S, DF; 1 std; Medium (30-ft.-radius emanation); 1 min/level or until discharged (D); None, SR No. Glowing sphere intercepts and absorbs up to 20 points/CL of electricity damage from any lightning or [Electricity] effect entering or originating within 30 ft."
+page = 34
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 min./level or until discharged (D)", instantaneous = false, discharged = true, variable_numeric_effect = true, spellguard_defensive = true, widenable = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Sun Scepter"
+name = "Sun Scepter"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Lawful", "Light"]
+class_levels = { Cleric = 6 }
+summary = "V, S, DF; 1 std; 0 ft. (conjured light mace in hand); 1 round/level (D); None, SR No. Creates a golden solar light mace (+1 enhancement per 4 CL, max +5 at CL 20th) possessing the axiomatic, disruption (Will DC 14), and flaming burst weapon special abilities while shedding bright torchlight."
+page = 34
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 round/level (D)", instantaneous = false, hit_point_damage = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Theskyn's Hearty Heave"
+name = "Theskyn's Hearty Heave"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; 10 ft. (up to 1 adjacent/nearby creature per 3 CL); Instantaneous; None, SR Yes. Radial blast of force bull-rushes targeted creatures away from you as a Large creature with Strength equal to 20 + min(CL, 10) without provoking AoOs."
+page = 35
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "fixed", fixed_range_feet = 10, duration = "Instantaneous", instantaneous = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Toothed Tentacle"
+name = "Toothed Tentacle"
+school = "Evocation"
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M (dried eel skin); 1 std; Personal (30-ft.-reach shadowy tentacle from hand); Concentration, up to 1 round/level; None, SR Yes. Three fanged mouths (AC 15, 2 HP/CL) make independent melee attacks (attack bonus = CL + Int/Cha mod) against targets within 10 ft. of each other for 2d6 piercing/slashing damage each."
+page = 35
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "Concentration, up to 1 round/level", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Tyche's Touch"
+name = "Tyche's Touch"
+school = "Abjuration"
+class_levels = { Cleric = 2 }
+summary = "S, DF; 1 std; Touch (1 living creature); 24 hours or until discharged; Will negates, SR Yes. Bestows Tyche's fickle weal or woe (chosen at casting): grants +4, +3, +2, then +1 sacred bonus (or -4, -3, -2, then -1 penalty) across the subject's next four saving throws."
+page = 35
+profile = { verbal = false, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "24 hours or until discharged", instantaneous = false, discharged = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+# --- Chapter 2 Epic Spells & Mythal Seed (3, pp. 43–50) ---
+
+[[spells]]
+id = "Ioulaum's Longevity"
+name = "Ioulaum's Longevity"
+school = "Transmutation"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Spellcraft DC 152 (Seeds: Destroy, Fortify; V, S; 1 round; 12,000 ft. range, 120-ft.-radius sphere; Fortitude half, SR Yes). Netherese archwizard epic spell dealing 20d6 disintegration damage to all creatures inside the sphere; every living creature slain (disintegrated at <= 0 HP) permanently extends the caster's maximum lifespan by 1 year."
+page = 43
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "longer", range = "fixed", fixed_range_feet = 12000, duration = "Instantaneous (permanent lifespan extension)", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Seed: Mythal"
+name = "Seed: Mythal"
+school = "Evocation"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Base Spellcraft DC 25 (V, S; 10-minute casting; 30-ft. range; 100-ft.-radius permanent emanation; unique). Establishes an enduring Elven High Magic or wizard mythal ward suffused with prevalent buffs, vanguard/keyed spell access, and arointed (barred) schools or descriptors across a city or stronghold."
+page = 44
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "longer", range = "fixed", fixed_range_feet = 30, duration = "Permanent", instantaneous = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Wards of Silverymoon"
+name = "Wards of Silverymoon"
+school = "Evocation"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Sample Wizard Mythal Epic Spell (Seed: Mythal; raised by Elue Dualen's conclave). Permanent city-wide mythal emanation barring [Death] and [Evil] spells, barring [Teleportation], Conjuration (Summoning), and Evocation [Fire] spells except to Spellguard ward-token holders, and projecting continuous antipathy against evil creatures (demons, devils, drow, orcs)."
+page = 50
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "longer", range = "fixed", fixed_range_feet = 5280, duration = "Permanent", instantaneous = false, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = false } }
+
+# ------------------------------------------------------------------------------
+# Section 2: Chapter 2 Ancient & Fallen Deities (10, pp. 41–43)
+# ------------------------------------------------------------------------------
+
+[[deities]]
+id = "Amaunator"
+name = "Amaunator"
+alignment = "LN"
+domains = ["Law", "Nobility", "Planning", "Sun", "Time"]
+favored_weapon = "Light Mace"
+pantheon = "Faerunian (Fallen)"
+page = 41
+
+[[deities]]
+id = "Auppenser"
+name = "Auppenser"
+alignment = "TN"
+domains = ["Balance", "Mentalism", "Protection", "Strength"]
+favored_weapon = "Kukri"
+pantheon = "Jhaamdathan (Fallen)"
+page = 41
+
+[[deities]]
+id = "Bhaal"
+name = "Bhaal"
+alignment = "LE"
+domains = ["Death", "Destruction", "Evil", "Retribution"]
+favored_weapon = "Dagger"
+pantheon = "Faerunian (Fallen)"
+page = 42
+
+[[deities]]
+id = "Gilgeam"
+name = "Gilgeam"
+alignment = "LE"
+domains = ["Air", "Strength", "Tyranny", "War"]
+favored_weapon = "Heavy Mace"
+pantheon = "Untheric (Fallen)"
+page = 42
+
+[[deities]]
+id = "Ibrandul"
+name = "Ibrandul"
+alignment = "CN"
+domains = ["Cavern", "Darkness", "Scalykind", "Travel"]
+favored_weapon = "Greatclub"
+pantheon = "Faerunian (Fallen)"
+page = 42
+
+[[deities]]
+id = "Leira"
+name = "Leira"
+alignment = "CN"
+domains = ["Charm", "Illusion", "Spell", "Trickery"]
+favored_weapon = "Dagger"
+pantheon = "Faerunian (Fallen)"
+page = 42
+
+[[deities]]
+id = "Moander"
+name = "Moander"
+alignment = "CE"
+domains = ["Corruption", "Destruction", "Evil", "Slime"]
+favored_weapon = "Heavy Mace"
+pantheon = "Faerunian (Fallen)"
+page = 42
+
+[[deities]]
+id = "Myrkul"
+name = "Myrkul"
+alignment = "NE"
+domains = ["Death", "Evil", "Suffering", "Undeath"]
+favored_weapon = "Scythe"
+pantheon = "Faerunian (Fallen)"
+page = 42
+
+[[deities]]
+id = "Ramman"
+name = "Ramman"
+alignment = "LN"
+domains = ["Law", "Planning", "Protection", "War"]
+favored_weapon = "Khopesh"
+pantheon = "Untheric (Fallen)"
+page = 43
+
+[[deities]]
+id = "Tchazzar"
+name = "Tchazzar"
+alignment = "CE"
+domains = ["Scalykind", "Strength", "War"]
+favored_weapon = "Longsword"
+pantheon = "Chessentan (Fallen)"
+page = 43
+
+# ------------------------------------------------------------------------------
+# Section 3: Chapter 10 Magic Weapon Properties, Magic Items, Scepters &
+#            Artifacts of the Past (2 Modifiers & 34 Items, pp. 100, 151–159)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Powerleech"
+name = "Powerleech"
+cost_gp = 8000.0
+type_tags = ["SpecialAbility", "Magic", "Psionic", "Weapon"]
+item_types = ["Weapon"]
+summary = "Faint psychometabolism, ML 5th (+8,000 gp). Ancient Jhaamdathan weapon property: each hit drains 1 psionic power point from a psionic target; if the wielder possesses a power point reserve, the wielder gains that 1 PP (up to normal daily maximum)."
+page = 151
+
+[[equipment_modifiers]]
+id = "Sending (Weapon)"
+name = "Sending"
+plus = 4
+type_tags = ["SpecialAbility", "Magic", "Weapon"]
+item_types = ["Weapon"]
+summary = "Moderate conjuration [teleportation], CL 9th (+4 bonus). Ancient Imaskari weapon property: on a natural 20 attack roll that hits, teleports the struck foe (Will DC 17 negates) as teleport to any same-plane location personally visited or seen by the wielder."
+page = 152
+
+# --- Specific Magic Weapons (4, p. 152) ---
+
+[[equipment]]
+id = "Armathor's Sling Stones"
+name = "Armathor's Sling Stones"
+cost_gp = 12305.0
+weight_lb = 25.0
+type_tags = ["Magic", "Ammunition", "Bullet"]
+slot = "none"
+summary = "Faint transmutation, CL 5th (batch of 50 +1 sling bullets). Each stone subjects any struck creature to a slow effect for 5 rounds (Will DC 14 negates)."
+page = 152
+
+[[equipment]]
+id = "Delimbiyra's Shining Bow"
+name = "Delimbiyra's Shining Bow"
+cost_gp = 6800.0
+weight_lb = 3.0
+type_tags = ["Magic", "Weapon", "Martial", "Ranged", "Piercing", "Bow"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+base_item = "Longbow"
+wield = "TwoHanded"
+slot = "weapon"
+summary = "Faint evocation, CL 4th. +1 composite longbow (+4 Str rating); arrows fired become silvered in flight against DR and outline any struck foe in silver faerie fire for 4 minutes."
+page = 152
+
+[[equipment]]
+id = "Nimblestep"
+name = "Nimblestep"
+cost_gp = 18310.0
+weight_lb = 2.0
+type_tags = ["Magic", "Psionic", "Weapon", "Martial", "Melee", "Light", "Piercing"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+summary = "Faint psychometabolism, ML 5th. Jhaamdathan +1 short sword: a psionic wielder can gain psionic focus as a move action, gains Up the Walls as a bonus feat while holding the blade, and may expend psionic focus for +10 on a Jump check."
+page = 152
+
+[[equipment]]
+id = "Spear of Morgur"
+name = "Spear of Morgur"
+cost_gp = 52305.0
+weight_lb = 6.0
+type_tags = ["Magic", "Weapon", "Simple", "Melee", "TwoHanded", "Piercing"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+base_item = "Spear"
+wield = "TwoHanded"
+slot = "weapon"
+summary = "Strong transmutation, CL 16th. +1 brilliant energy spear from ancient Illusk; any creature struck or touched is outlined in rose-hued faerie fire for 1 round."
+page = 152
+
+# --- Magic Rings (3, p. 152) ---
+
+[[equipment]]
+id = "Ring of Creation"
+name = "Ring of Creation"
+cost_gp = 33000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Moderate conjuration, CL 9th. Allows wearer to use minor creation 3/day and major creation 1/day."
+page = 152
+
+[[equipment]]
+id = "Fiendring"
+name = "Fiendring"
+cost_gp = 30000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Moderate transmutation, CL 12th. Narfell demonbinder ring allowing the wearer to cast fiendform at will."
+page = 152
+
+[[equipment]]
+id = "Ring of Whispered Thoughts"
+name = "Ring of Whispered Thoughts"
+cost_gp = 50000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Moderate enchantment, CL 11th. Grants whispering wind 3/day, suggestion 1/day (Will DC 14), and mass suggestion 1/week (Will DC 19)."
+page = 152
+
+# --- Magic Scepters (2, p. 153) ---
+
+[[equipment]]
+id = "Netherese Blast Scepter"
+name = "Netherese Blast Scepter"
+cost_gp = 48000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Scepter", "SpellTrigger"]
+slot = "none"
+summary = "Moderate evocation, CL 10th (50 charges; Craft Scepter). Spell-trigger scepter discharging Empowered lightning bolt (CL 10th, 15d6 electricity, Reflex DC 16, 2 charges) or Maximized shocking grasp (CL 7th, 30 electricity damage, 1 charge)."
+page = 153
+
+[[equipment]]
+id = "Silver Ankh of Ra"
+name = "Silver Ankh of Ra"
+cost_gp = 33750.0
+weight_lb = 1.0
+type_tags = ["Magic", "Scepter", "SpellTrigger"]
+slot = "none"
+summary = "Moderate evocation and conjuration, CL 10th (50 charges; Craft Scepter). Mulhorandi solar scepter discharging searing light (CL 10th, 5d8 / 10d6 undead / 10d8 light-vulnerable undead, 1 charge) or cure serious wounds (CL 10th, 3d8+10, 1 charge)."
+page = 153
+
+# --- Magic Staffs (2, p. 154) ---
+
+[[equipment]]
+id = "Lesser Staff of Silverymoon"
+name = "Lesser Staff of Silverymoon"
+cost_gp = 70000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff", "SpellTrigger"]
+slot = "none"
+summary = "Strong evocation, CL 15th (50 charges). Discharges arcane sight (1), fly (1), dimension door (2), lesser globe of invulnerability (2), animate objects (3), chain lightning (3), hold monster (3), passwall (3), wall of force (3), and forcecage (4)."
+page = 154
+
+[[equipment]]
+id = "Thyrsus of the Druid"
+name = "Thyrsus of the Druid"
+cost_gp = 53000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff", "SpellTrigger"]
+slot = "none"
+summary = "Strong transmutation, CL 15th (50 charges). Ancient High Forest druidic staff discharging plant growth (1), speak with plants (1), animate plants (2), thorn spray (2), and control plants (3)."
+page = 154
+
+# --- Wondrous Items (16, pp. 154–155) ---
+
+[[equipment]]
+id = "Aoxar's Helm"
+name = "Aoxar's Helm"
+cost_gp = 15400.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Headgear"]
+slot = "head"
+summary = "Faint necromancy, CL 5th. Raumathari battle-helm granting continuous deathwatch at will and speak with dead 1/day (Will DC 14)."
+page = 154
+
+[[equipment]]
+id = "Battlecloak of Vycaena"
+name = "Battlecloak of Vycaena"
+cost_gp = 38000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Cape"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Armor", source = { source = "LEoF p.154", reason = "Battlecloak of Vycaena" } } }, source = { source = "LEoF p.154", reason = "Battlecloak of Vycaena" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Resistance", source = { source = "LEoF p.154", reason = "Battlecloak of Vycaena" } } }, source = { source = "LEoF p.154", reason = "Battlecloak of Vycaena" } },
+]
+summary = "Moderate transmutation, CL 8th. Grants +4 armor bonus to AC and +1 resistance bonus on all saving throws; each of its two shoulder clasps stores and retrieves 1 handheld item (up to 20 lb) as a glove of storing."
+page = 154
+
+[[equipment]]
+id = "Chylnoth's Coronet"
+name = "Chylnoth's Coronet"
+cost_gp = 100000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Headgear"]
+slot = "head"
+summary = "Moderate transmutation, CL 11th. Functions as a helm of underwater action, grants freedom of movement up to 1 hour/day (divisible into rounds/minutes), and its detachable sea-cat figurine summons a loyal sea cat 2/week for up to 6 hours."
+page = 155
+
+[[equipment]]
+id = "Giiraegisir (1/day)"
+name = "Giiraegisir (1/day)"
+cost_gp = 10800.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Amulet"]
+slot = "neck"
+summary = "Moderate abjuration, CL 10th. Ancient elven ward-pendant: activate as a free action 1/day to gain a +5 deflection bonus to AC for 1 minute."
+page = 155
+
+[[equipment]]
+id = "Giiraegisir (3/day)"
+name = "Giiraegisir (3/day)"
+cost_gp = 21600.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Amulet"]
+slot = "neck"
+summary = "Moderate abjuration, CL 10th. Greater elven ward-pendant: activate as a free action 3/day to gain a +5 deflection bonus to AC for 1 minute."
+page = 155
+
+[[equipment]]
+id = "Golden Orb of Siluvanede"
+name = "Golden Orb of Siluvanede"
+cost_gp = 30600.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Amulet"]
+slot = "neck"
+summary = "Strong abjuration, CL 17th. Sun-elf pendant that absorbs and completely negates 1 spell or spell-like ability of any level targeting its wearer 1/day at the wearer's immediate choice."
+page = 155
+
+[[equipment]]
+id = "Harness of Armor +1"
+name = "Harness of Armor +1"
+cost_gp = 1500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Shirt"]
+slot = "body"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Armor", source = { source = "LEoF p.155", reason = "Harness of Armor +1" } } }, source = { source = "LEoF p.155", reason = "Harness of Armor +1" } },
+]
+summary = "Moderate conjuration, CL 7th. Leather chest-strap harness worn in the shirt/vest slot granting a +1 armor bonus to AC."
+page = 155
+
+[[equipment]]
+id = "Harness of Armor +2"
+name = "Harness of Armor +2"
+cost_gp = 6000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Shirt"]
+slot = "body"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Armor", source = { source = "LEoF p.155", reason = "Harness of Armor +2" } } }, source = { source = "LEoF p.155", reason = "Harness of Armor +2" } },
+]
+summary = "Moderate conjuration, CL 7th. Torso harness granting a +2 armor bonus to AC."
+page = 155
+
+[[equipment]]
+id = "Harness of Armor +3"
+name = "Harness of Armor +3"
+cost_gp = 12500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Shirt"]
+slot = "body"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Armor", source = { source = "LEoF p.155", reason = "Harness of Armor +3" } } }, source = { source = "LEoF p.155", reason = "Harness of Armor +3" } },
+]
+summary = "Moderate conjuration, CL 7th. Torso harness granting a +3 armor bonus to AC."
+page = 155
+
+[[equipment]]
+id = "Harness of Armor +4"
+name = "Harness of Armor +4"
+cost_gp = 24000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Shirt"]
+slot = "body"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Armor", source = { source = "LEoF p.155", reason = "Harness of Armor +4" } } }, source = { source = "LEoF p.155", reason = "Harness of Armor +4" } },
+]
+summary = "Moderate conjuration, CL 8th. Torso harness granting a +4 armor bonus to AC."
+page = 155
+
+[[equipment]]
+id = "Harness of Armor +5"
+name = "Harness of Armor +5"
+cost_gp = 37500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Shirt"]
+slot = "body"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Armor", source = { source = "LEoF p.155", reason = "Harness of Armor +5" } } }, source = { source = "LEoF p.155", reason = "Harness of Armor +5" } },
+]
+summary = "Moderate conjuration, CL 10th. Torso harness granting a +5 armor bonus to AC."
+page = 155
+
+[[equipment]]
+id = "Harness of Armor +6"
+name = "Harness of Armor +6"
+cost_gp = 54000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Shirt"]
+slot = "body"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Armor", source = { source = "LEoF p.155", reason = "Harness of Armor +6" } } }, source = { source = "LEoF p.155", reason = "Harness of Armor +6" } },
+]
+summary = "Strong conjuration, CL 12th. Torso harness granting a +6 armor bonus to AC."
+page = 155
+
+[[equipment]]
+id = "Harness of Armor +7"
+name = "Harness of Armor +7"
+cost_gp = 73500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Shirt"]
+slot = "body"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "Armor", source = { source = "LEoF p.155", reason = "Harness of Armor +7" } } }, source = { source = "LEoF p.155", reason = "Harness of Armor +7" } },
+]
+summary = "Strong conjuration, CL 14th. Torso harness granting a +7 armor bonus to AC."
+page = 155
+
+[[equipment]]
+id = "Harness of Armor +8"
+name = "Harness of Armor +8"
+cost_gp = 96000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Shirt"]
+slot = "body"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Armor", source = { source = "LEoF p.155", reason = "Harness of Armor +8" } } }, source = { source = "LEoF p.155", reason = "Harness of Armor +8" } },
+]
+summary = "Strong conjuration, CL 16th. Torso harness granting a +8 armor bonus to AC."
+page = 155
+
+[[equipment]]
+id = "Orb of Tempests"
+name = "Orb of Tempests"
+cost_gp = 85000.0
+weight_lb = 7.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Strong transmutation, CL 13th. Functions as a crystal ball (scrying, Will DC 16) and enables the viewer 1/day to cast control weather centered on the scried subject or locale."
+page = 155
+
+[[equipment]]
+id = "Telkiira"
+name = "Telkiira"
+cost_gp = 100000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Headgear", "Spellbook"]
+slot = "head"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.INT", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "LEoF p.155", reason = "Telkiira" } } }, source = { source = "LEoF p.155", reason = "Telkiira" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Insight", source = { source = "LEoF p.155", reason = "Telkiira" } } }, source = { source = "LEoF p.155", reason = "Telkiira" } },
+]
+summary = "Strong transmutation, CL 20th. Elven house loregem bonding to the forehead: +4 enhancement to Int, +4 insight on Will saves, 10 virtual skill ranks in Decipher Script, Knowledge (Arcana), Knowledge (History), and Spellcraft, mental 200-page spellbook, and 10 one-hour memory slots (bestows 2 negative levels on non-elf/non-half-elf wearers)."
+page = 155
+
+# --- Minor & Major Artifacts (7, pp. 100, 156–159) ---
+
+[[equipment]]
+id = "Mythallar"
+name = "Mythallar"
+cost_gp = 0.0
+weight_lb = 5000.0
+type_tags = ["Magic", "Artifact", "Major"]
+slot = "none"
+summary = "Overwhelming (all schools), CL 30th. 150-ft.-diameter Netherese crystal Weave-tap sphere created via Ioulaum's epic artifice: levitates entire mountain enclaves (up to 1 mile across) and continuously powers quasi-magical items within 1 mile without XP cost during crafting; direct living contact inflicts disintegration (Fort DC 40 partial, 40d6 on save) and disjoins magic items."
+page = 100
+
+[[equipment]]
+id = "The Nether Scrolls"
+name = "The Nether Scrolls"
+cost_gp = 0.0
+weight_lb = 25.0
+type_tags = ["Magic", "Artifact", "Minor", "Book"]
+slot = "none"
+summary = "Overwhelming (all schools), CL 30th. Fifty indestructible golden Sarrukh/Netherese plates in five 10-scroll chapters: Arcanus Fundare (+30 competence Spellcraft, +1 inherent Int, bonus metamagic feats), Magicus Creare (+25% item crafting discount, bonus item creation feats), Maior Creare (construct/golem mastery), Planus Mechanus (planar SR/warding), and Ars Factum (artifact/mythal lore; 1 month study/scroll)."
+page = 156
+
+[[equipment]]
+id = "The First Imaskarcana"
+name = "The First Imaskarcana"
+cost_gp = 0.0
+weight_lb = 4.0
+type_tags = ["Magic", "Artifact", "Minor", "Headgear"]
+slot = "head"
+summary = "Overwhelming divination and abjuration, CL 20th. Lavender-metal star-sapphire crown of Imperial Imaskar: when commanded in Roushoum, grants SR 25, +6 competence on Knowledge (Arcana, Architecture, History) and Spellcraft, and daily legend lore, tongues, and vision."
+page = 156
+
+[[equipment]]
+id = "The Fifth Imaskarcana"
+name = "The Fifth Imaskarcana"
+cost_gp = 0.0
+weight_lb = 8.0
+type_tags = ["Magic", "Artifact", "Minor", "Weapon", "Simple", "Melee", "OneHanded", "Bludgeoning"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+summary = "Overwhelming conjuration, CL 20th. Pitted 2-ft. amethyst-crowned Imaskari scepter functioning as a +3 heavy mace; when commanded in Roushoum, unleashes dimensional anchor at will, plane shift 3/day, and gate 1/week while imparting planar/portal lore."
+page = 157
+
+[[equipment]]
+id = "Arcor Kerym (The Crownblade)"
+name = "Arcor Kerym, the Crownblade"
+cost_gp = 0.0
+weight_lb = 4.0
+type_tags = ["Magic", "Artifact", "Major", "Weapon", "Martial", "Melee", "OneHanded", "Slashing"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+summary = "Overwhelming abjuration and divination, CL 25th. Supreme Elfblade of Cormanthyr's Coronal: +5 keen defending longsword granting +6 enhancement to Wisdom, continuous true seeing and foresight, direct attunement to Myth Drannor's mythal, and lethal fiery judgment upon unworthy or non-elven claimants."
+page = 157
+
+[[equipment]]
+id = "Aryfaern Kerym (The Artblade)"
+name = "Aryfaern Kerym, the Artblade"
+cost_gp = 0.0
+weight_lb = 4.0
+type_tags = ["Magic", "Artifact", "Major", "Weapon", "Martial", "Melee", "OneHanded", "Slashing"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+summary = "Overwhelming abjuration and transmutation, CL 25th. Elfblade of Cormanthyr's Spell-Major: +5 spell storing greater dispelling longsword granting +6 enhancement to Intelligence, SR 28, spell absorption as rod of absorption, and High Magic ritual channeling."
+page = 158
+
+[[equipment]]
+id = "Aryvelahr Kerym (The Warblade)"
+name = "Aryvelahr Kerym, the Warblade"
+cost_gp = 0.0
+weight_lb = 4.0
+type_tags = ["Magic", "Artifact", "Major", "Weapon", "Martial", "Melee", "OneHanded", "Slashing"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+summary = "Overwhelming evocation and transmutation, CL 25th. Elfblade of Cormanthyr's Arms-Major: +5 holy speed longsword granting +6 enhancement to Strength and Charisma, 60-ft. fear-immunity and +4 morale aura for elven allies, mass haste 3/day, and heroes' feast 1/day."
+page = 158
+
+# ------------------------------------------------------------------------------
+# Section 4: Chapter 11 Creature Templates (4, pp. 163–164, 173–175, 178–180)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Curst"
+name = "Curst"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 1
+ability_adjustments = { STR = 2, DEX = 2, INT = -4, WIS = -4 }
+hit_die_override = "d12"
+type_override = "Undead"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+spell_resistance = "HD+12"
+type_tags = ["Template", "Acquired", "Undead"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LEoF p.163", reason = "Curst natural armor" } } }, source = { source = "LEoF p.163", reason = "Curst natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Turn Immunity (Ex)" }, source = { source = "LEoF p.164", reason = "Curst turn immunity" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Unkillable & Fast Healing 1 (Ex)" }, source = { source = "LEoF p.164", reason = "Curst cursed immortality" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Cold, Fire & Mind-Affecting (Ex)" }, source = { source = "LEoF p.164", reason = "Curst immunities" } },
+]
+summary = "Humanoid cursed by bestow curse + wish/miracle into undying infamy (CR +1, LA +3; Chaotic Neutral): becomes Undead (d12 HD, Con —), +3 natural armor, Str +2, Dex +2, Int -4 (min 3), Wis -4 (min 3), SR 12 + HD, Turn Immunity, Cold & Fire Immunity, Fast Healing 1, Unkillable (reforms even from 0 HP unless destroyed by disintegration or freed via remove curse), and sporadic Madness."
+page = 163
+
+[[templates]]
+id = "Greenbound Creature"
+name = "Greenbound Creature"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 8
+cr_adjustment = 2
+ability_adjustments = { STR = 6, DEX = 2, CON = 4, CHA = 4 }
+type_override = "Plant"
+vision = ["Low-light", "Tremorsense (60 ft.)"]
+damage_reduction = ["10/magic and slashing"]
+natural_attacks = [
+  { name = "Slam", count = 1, damage = "1d6", types = ["Weapon", "Natural", "Melee", "Bludgeoning"], special_property = "Improved Grab" },
+]
+type_tags = ["Template", "Acquired", "Plant"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LEoF p.174", reason = "Greenbound bark/vine hide" } } }, source = { source = "LEoF p.174", reason = "Greenbound natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Fast Healing 3 (Ex)" }, source = { source = "LEoF p.174", reason = "Greenbound fast healing" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Resistance to Cold 10 & Electricity 10 (Ex)" }, source = { source = "LEoF p.174", reason = "Greenbound energy resistances" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Greenbound SLAs (At-Will Entangle/Pass without Trace/Speak with Plants; 1/day Wall of Thorns) (Sp)" }, source = { source = "LEoF p.174", reason = "Greenbound SLAs" } },
+]
+summary = "Eaerlanni/High Forest plant-infused template for Animal, Fey, Giant, Humanoid, Monstrous Humanoid, or Vermin (CR +2, LA +8): type becomes Plant, +6 natural armor, Str +6, Dex +2, Con +4, Cha +4, slam attack + Improved Grab (+4 racial grapple), DR 10/magic and slashing, Fast Healing 3, Cold/Electricity Resistance 10, Tremorsense 60 ft., +16 Hide/Move Silently in forests, and SLAs (CL = HD, Cha-based: at-will entangle, pass without trace, speak with plants; 1/day wall of thorns)."
+page = 173
+
+[[templates]]
+id = "Lycanthrope (Drow Werebat)"
+name = "Lycanthrope (Drow Werebat)"
+kind = "inherited"
+playability = "playable"
+cr_adjustment = 3
+racial_hd = 4
+ability_adjustments = { STR = 6, DEX = 12, CON = 6, WIS = 4 }
+vision = ["Blindsense (40 ft.)", "Low-light"]
+natural_attacks = [
+  { name = "Bite", count = 1, damage = "1d8", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"] },
+]
+type_tags = ["Template", "Lycanthrope"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LEoF p.178", reason = "Dire bat animal/hybrid natural armor" } } }, source = { source = "LEoF p.178", reason = "Drow Werebat natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Bat Empathy (Ex)" }, source = { source = "LEoF p.178", reason = "Drow Werebat empathy" } },
+]
+summary = "Dire bat / Underdark hunting bat animal/hybrid form layer for Lycanthrope (combine with Natural LA +3 or Afflicted LA +2; classic Drow lineage). Adds 4d8 Animal HD (CR +3); in bat (Large, fly 40 ft. [good]) or hybrid form grants Str +6, Dex +12, Con +6, Wis +4, +5 animal natural armor (+7 total), Blindsense 40 ft., bite 1d8, DR 10/silver (5/silver afflicted), and Bat Empathy."
+page = 178
+
+[[templates]]
+id = "Lycanthrope (Werecat)"
+name = "Lycanthrope (Werecat)"
+kind = "inherited"
+playability = "playable"
+cr_adjustment = 2
+racial_hd = 1
+ability_adjustments = { DEX = 4 }
+vision = ["Low-light"]
+natural_attacks = [
+  { name = "Claw", count = 2, damage = "1d2", types = ["Weapon", "Natural", "Melee", "Piercing", "Slashing"] },
+  { name = "Bite", count = 1, damage = "1d3", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"] },
+]
+type_tags = ["Template", "Lycanthrope"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Balance,Climb,Hide,Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "LEoF p.179", reason = "Cat stealth and agility" } } }, source = { source = "LEoF p.179", reason = "Werecat skills" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "LEoF p.179", reason = "Cat bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Cat Empathy (Ex)" }, source = { source = "LEoF p.179", reason = "Werecat empathy" } },
+]
+summary = "Cat animal/hybrid form layer for Lycanthrope (combine with Natural LA +3 or Afflicted LA +2; neutral good/chaotic neutral/Sharessan lineage). Adds 1d8 Animal HD (CR +2); in Tiny cat (30 ft.) or Medium hybrid form grants Dex +4 (Str -8 in Tiny cat form only), +2 lycanthrope natural armor, 2 claws and bite, Weapon Finesse, +4 Climb/Hide/Move Silently/+8 Balance, DR 10/silver (5/silver afflicted), and Cat Empathy."
+page = 179
+
+# ------------------------------------------------------------------------------
+# Section 5: Chapter 11 Monsters of the Ancient Lands (24 Stat Blocks, pp. 160–192)
+# ------------------------------------------------------------------------------
+
+# --- Giant Arachnids (3, pp. 160–162) ---
+
+[[races]]
+id = "Giant Whip Scorpion"
+name = "Giant Whip Scorpion"
+size = "L"
+speed_feet = 50
+creature_type = "Vermin"
+ability_adjustments = { STR = 6, DEX = 2, CON = 4, CHA = -8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LEoF p.160", reason = "Giant Whip Scorpion chitin" } } }, source = { source = "LEoF p.160", reason = "Giant Whip Scorpion natural armor" } },
+]
+summary = "Large Vermin (CR 2; LA —; Mindless; Space/Reach 10 ft./5 ft.). Tomb-prowling uropygid arachnid with 2 pincer claws (1d6+3 + Improved Grab + Squeeze 1d6+3), bite (1d4+1), and Defensive Spray (3/day 10-ft. acid-vinegar mist blinding/sickening for 1d4 rounds, Fort DC 14)."
+page = 160
+
+[[races]]
+id = "Giant Whip Spider"
+name = "Giant Whip Spider"
+size = "M"
+speed_feet = 40
+creature_type = "Vermin"
+ability_adjustments = { STR = 2, DEX = 6, CON = 4, CHA = -8 }
+vision = ["Blindsense (15 ft.)", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LEoF p.161", reason = "Giant Whip Spider carapace" } } }, source = { source = "LEoF p.161", reason = "Giant Whip Spider natural armor" } },
+]
+summary = "Medium Vermin (CR 1; LA —; Mindless; climb 20 ft.). Tailless whip arachnid with 15-ft. sensory feelers (Blindsense 15 ft., +4 Spot), venomous bite (1d6+1 plus 1d4 Dex/1d4 Dex poison, Fort DC 13), and 2 spiny pedipalps (1d4 + Improved Grab)."
+page = 161
+
+[[races]]
+id = "Giant Sun Spider"
+name = "Giant Sun Spider"
+size = "L"
+speed_feet = 50
+creature_type = "Vermin"
+ability_adjustments = { STR = 8, DEX = 4, CON = 4, CHA = -8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LEoF p.161", reason = "Giant Sun Spider carapace" } } }, source = { source = "LEoF p.161", reason = "Giant Sun Spider natural armor" } },
+]
+summary = "Large Vermin (CR 2; LA —; Mindless; Space/Reach 10 ft./5 ft.). Fast Anauroch and Raurin desert solifugid predator delivering a shearing mandible bite (2d6+6 + Improved Grab) and 2 pedipalp claws (1d6+2)."
+page = 161
+
+# --- Ancient Guardians, Horrors, Aberrations & Undead (14, pp. 162–185, 191–192) ---
+
+[[races]]
+id = "Direguard"
+name = "Direguard"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 4, DEX = 6, INT = 0, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "See Invisibility"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 12
+damage_reduction = ["5/bludgeoning and magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LEoF p.162", reason = "Direguard natural armor" } } }, source = { source = "LEoF p.162", reason = "Direguard natural armor" } },
+]
+summary = "Medium Undead (CR 4; LA —; DR 5/bludgeoning and magic; Turn Resistance +2). Crimson-shrouded elite Baneguard commander with continuous See Invisibility (Su), +1 deflection AC, Blink (Su), and Magic Missile (Sp, 3 missiles every 3 rounds at CL 6th)."
+page = 162
+
+[[races]]
+id = "Crawling Claw Swarm"
+name = "Crawling Claw Swarm"
+size = "D"
+speed_feet = 20
+creature_type = "Construct"
+subtypes = ["Swarm"]
+ability_adjustments = { DEX = 0, WIS = 0, CHA = -8 }
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 10
+summary = "Diminutive Construct (Swarm) (CR 2; LA —; Mindless; climb 20 ft.; half damage from slashing/piercing weapons; Swarm & Construct traits). Scuttling carpet of severed animated hands leaping 10 ft. to deal 1d6 swarm bludgeoning damage plus Distraction (Fort DC 12)."
+page = 163
+
+[[races]]
+id = "Deepspawn"
+name = "Deepspawn"
+size = "L"
+speed_feet = 20
+creature_type = "Aberration"
+ability_adjustments = { STR = 8, DEX = 2, CON = 8, INT = 6, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LEoF p.164", reason = "Deepspawn rubbery hide" } } }, source = { source = "LEoF p.164", reason = "Deepspawn natural armor" } },
+]
+summary = "Large Aberration (CR 10; LA —; swim 20 ft.; Space/Reach 10 ft./15 ft.; Immunity to Poison). Multi-tentacled Underdark horror (3 jawed tentacles 1d8+4, 3 constricting arms 1d4+4 + Improved Grab/Constrict, detect thoughts/water breathing at will, hold monster 3/day, heal 1/day) that spawns loyal living duplicates of any native creature it has devoured."
+page = 164
+
+[[races]]
+id = "Demon, Ghour"
+name = "Demon, Ghour"
+size = "H"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar", "Tanar'ri"]
+ability_adjustments = { STR = 18, DEX = -2, CON = 16, INT = 2, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+damage_reduction = ["10/cold iron or good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LEoF p.165", reason = "Ghour demon hide" } } }, source = { source = "LEoF p.165", reason = "Ghour natural armor" } },
+]
+summary = "Huge Outsider (Chaotic, Evil, Extraplanar, Tanar'ri) (CR 12; LA —; Space/Reach 15 ft./15 ft.; DR 10/cold iron or good; SR 22). Minotaur-formed Narfell demon of Baphomet with gore (2d6+9 + Powerful Charge 4d6+13), 2 claws, Stunning Roar (30-ft. cone, Fort DC 22), Noxious Breath (10-ft. cube 1d6 Str poison, Fort DC 22), and maze/confusion/telekinesis SLAs."
+page = 165
+
+[[races]]
+id = "Dread"
+name = "Dread"
+size = "S"
+speed_feet = 0
+creature_type = "Undead"
+ability_adjustments = { STR = 2, DEX = 6, INT = -6, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LEoF p.167", reason = "Dread skeletal ring" } } }, source = { source = "LEoF p.167", reason = "Dread natural armor" } },
+]
+summary = "Small Undead (CR 3; LA —; fly 30 ft. [perfect]; Turn Resistance +2). Floating wheel of six skeletal arms guarding Myth Drannor and Netherese crypts, striking with 6 claws (1d3+1), radiating a 30-ft. Fear Aura (Will DC 14 shaken), and combining grapple checks with nearby dreads."
+page = 167
+
+[[races]]
+id = "Flameskull"
+name = "Flameskull"
+size = "T"
+speed_feet = 0
+creature_type = "Undead"
+ability_adjustments = { STR = -8, DEX = 8, INT = 6, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 12
+damage_reduction = ["5/bludgeoning"]
+summary = "Tiny Undead (CR 4; LA —; fly 50 ft. [good]; DR 5/bludgeoning; SR 19; Fast Healing 2; Turn Resistance +4; Immunity to Cold, Fire, and Polymorph). Emerald-wreathed Netherese mage skull firing twin Fire Rays (1d8 fire ranged touch each), casting as a 5th-level Wizard, and Rejuvenating in 1 hour unless consecrated with holy water or dispel evil/remove curse."
+page = 170
+
+[[races]]
+id = "Foulwing"
+name = "Foulwing"
+size = "L"
+speed_feet = 20
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 8, DEX = 4, CON = 6, INT = -6, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LEoF p.172", reason = "Foulwing hide" } } }, source = { source = "LEoF p.172", reason = "Foulwing natural armor" } },
+]
+summary = "Large Magical Beast (CR 4; LA —; fly 60 ft. [average]; Space/Reach 10 ft./5 ft.). Four-winged, nocturnal carrion-bat horror of the High Forest and Anauroch with bite (1d8+4), 2 claws, 2 wing buffets, Stench (30 ft., Fort DC 15 sickened), and Blood Drain (1d4 Con on pinned prey)."
+page = 172
+
+[[races]]
+id = "Gorynych"
+name = "Gorynych"
+size = "H"
+speed_feet = 30
+creature_type = "Dragon"
+ability_adjustments = { STR = 16, DEX = 0, CON = 12, INT = -4, WIS = 2, CHA = 0 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 17
+racial_hit_die = 12
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LEoF p.172", reason = "Gorynych dragon scales" } } }, source = { source = "LEoF p.172", reason = "Gorynych natural armor" } },
+]
+summary = "Huge Dragon (CR 12; LA —; fly 60 ft. [poor]; Space/Reach 15 ft./10 ft.; DR 10/magic; SR 21; Fast Healing 5). Three-headed, three-tailed Raumathari/Narfell waste-wyrm with All-Around Vision, 3 bites (2d6+8), 2 claws, and 3 barbed tail stings (1d8+4 plus 1d6 Con/1d6 Con poison, Fort DC 24)."
+page = 172
+
+[[races]]
+id = "Helmed Horror"
+name = "Helmed Horror"
+size = "M"
+speed_feet = 30
+creature_type = "Construct"
+ability_adjustments = { STR = 8, DEX = 4, INT = 2, WIS = 6, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-light", "See Invisibility"]
+playability = "non_playable"
+racial_hd = 13
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Armor", source = { source = "LEoF p.175", reason = "Helmed Horror plate body" } } }, source = { source = "LEoF p.175", reason = "Helmed Horror plate body" } },
+]
+summary = "Medium Construct (CR 8; LA —; continuous air walk and see invisibility; intelligent Int 13). Sentient animated plate-armor guardian immune to 3 chosen spells (typically fireball, lightning bolt, and magic missile) and imbuing its held melee weapon or crossbow bolts with +1d6 flaming, frost, or shock damage."
+page = 175
+
+[[races]]
+id = "Battle Horror"
+name = "Battle Horror"
+size = "M"
+speed_feet = 30
+creature_type = "Construct"
+ability_adjustments = { STR = 12, DEX = 4, INT = 4, WIS = 6, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-light", "See Invisibility"]
+playability = "non_playable"
+racial_hd = 20
+racial_hit_die = 10
+damage_reduction = ["10/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "Armor", source = { source = "LEoF p.176", reason = "Battle Horror adamantine-wrought armor" } } }, source = { source = "LEoF p.176", reason = "Battle Horror armor" } },
+]
+summary = "Medium Construct (CR 12; LA —; DR 10/adamantine; SR 22; continuous air walk and see invisibility). Greater Netherese/Cormanthyran Helmed Horror captain retaining 3 chosen Spell Immunities and elemental Weapon Power while adding at-will magic missile (CL 9th) and 3/day blink and dimension door."
+page = 176
+
+[[races]]
+id = "Ixzan"
+name = "Ixzan"
+size = "M"
+speed_feet = 5
+creature_type = "Aberration"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 2, DEX = 4, CON = 2, INT = 2, WIS = 2, CHA = 0 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LEoF p.177", reason = "Ixzan hide" } } }, source = { source = "LEoF p.177", reason = "Ixzan natural armor" } },
+]
+summary = "Medium Aberration (Aquatic) (CR 4; LA —; swim 40 ft., glide/fly 15 ft. [clumsy]). Intelligent Underdark manta-ray cousin of the ixitxachitl dwelling in subterranean sunless seas, with barbed tail sting, bite, Amphibious air-gliding, and Cleric/Wizard spellcasting."
+page = 177
+
+[[races]]
+id = "Metalmaster"
+name = "Metalmaster"
+size = "L"
+speed_feet = 20
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 8, DEX = 0, CON = 6, INT = -6, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 10
+damage_reduction = ["5/bludgeoning"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LEoF p.184", reason = "Metalmaster hide" } } }, source = { source = "LEoF p.184", reason = "Metalmaster natural armor" } },
+]
+summary = "Large Magical Beast (CR 5; LA —; burrow 10 ft.; DR 5/bludgeoning). Subterranean 'sword slug' projecting a 30-ft. Magnetic Pulse (Su: disarms metal weapons or drags metal-armored creatures into its 2d6+6 maw) and mimicking metallic clinking/speech sounds to lure delves."
+page = 184
+
+[[races]]
+id = "Nighthaunt"
+name = "Nighthaunt"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 10, DEX = 6, INT = 6, WIS = 6, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 12
+damage_reduction = ["15/silver and magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LEoF p.185", reason = "Nighthaunt shadow-stone hide" } } }, source = { source = "LEoF p.185", reason = "Nighthaunt natural armor" } },
+]
+summary = "Medium Undead (Extraplanar) (CR 12; LA —; fly 60 ft. [good]; DR 15/silver and magic; SR 24; Cold Immunity). Gargoyle-sized lesser nightshade from the Plane of Shadow radiating a Desecrating Aura (+6 Turn Resistance), Aversion to Daylight, Energy Drain slam (1 negative level), Summon Undead, and nightshade SLAs (cone of cold, contagion, deeper darkness, greater dispel magic, haste, invisibility, unholy blight)."
+page = 185
+
+[[races]]
+id = "Giant Velvet Worm"
+name = "Giant Velvet Worm"
+size = "H"
+speed_feet = 30
+creature_type = "Vermin"
+ability_adjustments = { STR = 12, DEX = 2, CON = 8, CHA = -8 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LEoF p.191", reason = "Giant Velvet Worm hide" } } }, source = { source = "LEoF p.191", reason = "Giant Velvet Worm natural armor" } },
+]
+summary = "Huge Vermin (CR 5; LA —; Mindless; climb 20 ft.; Space/Reach 15 ft./10 ft.). 30-ft. subterranean onychophoran worm firing 30-ft. Adhesive Slime Strands (ranged touch entangles and glues prey fast, Str/Escape Artist DC 22) before closing with a venomous bite (2d6+9 plus 1d6 Con/2d6 Con poison, Fort DC 20)."
+page = 191
+
+# --- Phaerimm Lifecycle Age Categories (7, pp. 187–189) ---
+
+[[races]]
+id = "Phaerimm (Hatchling)"
+name = "Phaerimm, Hatchling"
+size = "T"
+speed_feet = 10
+creature_type = "Aberration"
+ability_adjustments = { STR = -4, DEX = 4, CON = 2, INT = 4, WIS = 4, CHA = 6 }
+favored_class = "Sorcerer"
+vision = ["Darkvision (60 ft.)", "True Seeing (120 ft.)"]
+playability = "playable"
+racial_hd = 1
+racial_hit_die = 8
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LEoF p.187", reason = "Phaerimm Hatchling hide" } } }, source = { source = "LEoF p.187", reason = "Phaerimm Hatchling natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell Resistance (11 + HD) & Sorcerer SLA Casting (Sp/Ex)" }, source = { source = "LEoF p.188", reason = "Phaerimm innate traits" } },
+]
+summary = "Tiny Aberration (CR 1; 1d8 RHD + LA +2; fly 30 ft. [good]; SR 11 + HD; True Seeing 120 ft.; Telepathy 100 ft.). Conical magic-devouring Netheril nemesis with 4 claws, bite, and ovipositor sting (paralytic/levitating poison); casts Sorcerer spells natively as componentless spell-like abilities at CL = total HD/character level (stacking with Sorcerer class levels). Favored Class: Sorcerer."
+page = 187
+
+[[races]]
+id = "Phaerimm (Juvenile)"
+name = "Phaerimm, Juvenile"
+size = "S"
+speed_feet = 10
+creature_type = "Aberration"
+ability_adjustments = { STR = 0, DEX = 2, CON = 4, INT = 6, WIS = 6, CHA = 8 }
+vision = ["Darkvision (60 ft.)", "True Seeing (120 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LEoF p.187", reason = "Phaerimm Juvenile hide" } } }, source = { source = "LEoF p.187", reason = "Phaerimm Juvenile natural armor" } },
+]
+summary = "Small Aberration (CR 5; LA —; 4d8 RHD; fly 30 ft. [good]; SR 15; True Seeing 120 ft.; Telepathy 100 ft.). 2–50-year-old phaerimm casting 4th-level Sorcerer spells as componentless SLAs, with 4 claws, bite, and paralytic/levitating tail sting."
+page = 187
+
+[[races]]
+id = "Phaerimm (Young Adult)"
+name = "Phaerimm, Young Adult"
+size = "M"
+speed_feet = 10
+creature_type = "Aberration"
+ability_adjustments = { STR = 4, DEX = 2, CON = 6, INT = 8, WIS = 6, CHA = 10 }
+vision = ["Darkvision (60 ft.)", "True Seeing (120 ft.)"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 8
+damage_reduction = ["5/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LEoF p.187", reason = "Phaerimm Young Adult hide" } } }, source = { source = "LEoF p.187", reason = "Phaerimm Young Adult natural armor" } },
+]
+summary = "Medium Aberration (CR 9; LA —; 7d8 RHD; fly 30 ft. [good]; DR 5/magic; SR 18; True Seeing 120 ft.). 51–150-year-old phaerimm casting 7th-level Sorcerer spells as componentless SLAs."
+page = 187
+
+[[races]]
+id = "Phaerimm (Adult)"
+name = "Phaerimm, Adult"
+size = "L"
+speed_feet = 10
+creature_type = "Aberration"
+ability_adjustments = { STR = 8, DEX = 0, CON = 8, INT = 8, WIS = 8, CHA = 12 }
+vision = ["Darkvision (60 ft.)", "True Seeing (120 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+damage_reduction = ["5/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LEoF p.187", reason = "Phaerimm Adult hide" } } }, source = { source = "LEoF p.187", reason = "Phaerimm Adult natural armor" } },
+]
+summary = "Large Aberration (CR 12; LA —; 10d8 RHD; fly 30 ft. [good]; Space/Reach 10 ft./5 ft.; DR 5/magic; SR 21; True Seeing 120 ft.). 151–300-year-old phaerimm casting 10th-level Sorcerer spells as componentless SLAs."
+page = 187
+
+[[races]]
+id = "Phaerimm (Mature Adult)"
+name = "Phaerimm, Mature Adult"
+size = "L"
+speed_feet = 10
+creature_type = "Aberration"
+ability_adjustments = { STR = 10, DEX = 0, CON = 10, INT = 10, WIS = 8, CHA = 14 }
+vision = ["Darkvision (60 ft.)", "True Seeing (120 ft.)"]
+playability = "non_playable"
+racial_hd = 13
+racial_hit_die = 8
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LEoF p.187", reason = "Phaerimm Mature Adult hide" } } }, source = { source = "LEoF p.187", reason = "Phaerimm Mature Adult natural armor" } },
+]
+summary = "Large Aberration (CR 15; LA —; 13d8 RHD; fly 30 ft. [good]; DR 10/magic; SR 24; True Seeing 120 ft.). 301–500-year-old phaerimm casting 13th-level Sorcerer spells as componentless SLAs."
+page = 187
+
+[[races]]
+id = "Phaerimm (Elder)"
+name = "Phaerimm, Elder"
+size = "L"
+speed_feet = 10
+creature_type = "Aberration"
+ability_adjustments = { STR = 12, DEX = 0, CON = 12, INT = 10, WIS = 10, CHA = 16 }
+vision = ["Darkvision (60 ft.)", "True Seeing (120 ft.)"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 8
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LEoF p.187", reason = "Phaerimm Elder hide" } } }, source = { source = "LEoF p.187", reason = "Phaerimm Elder natural armor" } },
+]
+summary = "Large Aberration (CR 18; LA —; 16d8 RHD; fly 30 ft. [good]; DR 10/magic; SR 27; True Seeing 120 ft.). 501–700-year-old phaerimm casting 16th-level Sorcerer spells as componentless SLAs."
+page = 187
+
+[[races]]
+id = "Phaerimm (Revered Elder)"
+name = "Phaerimm, Revered Elder"
+size = "H"
+speed_feet = 10
+creature_type = "Aberration"
+ability_adjustments = { STR = 16, DEX = -2, CON = 14, INT = 12, WIS = 12, CHA = 18 }
+vision = ["Darkvision (60 ft.)", "True Seeing (120 ft.)"]
+playability = "non_playable"
+racial_hd = 19
+racial_hit_die = 8
+damage_reduction = ["15/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LEoF p.187", reason = "Phaerimm Revered Elder hide" } } }, source = { source = "LEoF p.187", reason = "Phaerimm Revered Elder natural armor" } },
+]
+summary = "Huge Aberration (CR 21; LA —; 19d8 RHD; fly 30 ft. [good]; Space/Reach 15 ft./10 ft.; DR 15/magic; SR 30; True Seeing 120 ft.). Ancient 701+-year-old phaerimm arch-sorcerer casting 19th-level Sorcerer spells as componentless SLAs, architects of the Lifedrain magic that turned Netheril into Anauroch."
+page = 187

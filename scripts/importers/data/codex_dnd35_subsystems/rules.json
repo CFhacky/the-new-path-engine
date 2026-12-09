@@ -1,0 +1,5115 @@
+{
+ "maneuver|Tome of Battle|Adamantine Hurricane": {
+  "omits": [
+   "every adjacent foe: one foe in a duel"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack+4}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "offsets": [
+      0,
+      0
+     ],
+     "op": "profile"
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "4147a7c3cf605ba4e2b017981fd1cbaa694b4430bd9d2043c0aed9f2528dd761"
+ },
+ "maneuver|Tome of Battle|Ancient Mountain Hammer": {
+  "omits": [
+   "overcomes DR and hardness"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "op": "profile",
+     "riders": [
+      {
+       "kind": "physical",
+       "value": "12d6"
+      }
+     ]
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "66201a4ed9e8cb852289113cf35947afab8ffe687d58f635c07a7faf90d7d1a9"
+ },
+ "maneuver|Tome of Battle|Baffling Defense": {
+  "params": [
+   "sense_motive"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "op": "replace_ac",
+     "value": "{dice(1,20,sense_motive)}"
+    }
+   ],
+   "prepared": true,
+   "time": "before"
+  },
+  "sha256": "25318a5c027daea80ee5c17e557b8989c58217225834f3e7a80dcceb3d73a329"
+ },
+ "maneuver|Tome of Battle|Balance on the Sky": {
+  "omits": [
+   "air walk at land speed: a 30 ft. fly speed"
+  ],
+  "params": [],
+  "rule": {
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "flight",
+     "until": "encounter",
+     "value": 30
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "0bbfd9b44b28ac7ce84665ff16c8282ad2de7dfdfe3d15af867319a1b063d0b2"
+ },
+ "maneuver|Tome of Battle|Ballista Throw": {
+  "omits": [
+   "the melee touch attack before the trip",
+   "60 ft. line throw"
+  ],
+  "params": [
+   "dex",
+   "str"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "bonus": "{max(str,dex)+4}",
+     "follow": {
+      "kind": "physical",
+      "op": "energy",
+      "target": "other",
+      "value": "6d6"
+     },
+     "op": "trip",
+     "target": "other"
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "313d2dc900816027f70a2b3e0677d476a1f31e8d79f8e6b130494c283e52e947"
+ },
+ "maneuver|Tome of Battle|Battle Leader’s Charge": {
+  "omits": [
+   "charge movement"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack+2}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "op": "profile",
+     "riders": [
+      {
+       "kind": "physical",
+       "value": 10
+      }
+     ]
+    },
+    {
+     "group": "charge.ac",
+     "op": "mod",
+     "stat": "ac",
+     "until": "start",
+     "value": -2
+    }
+   ],
+   "full_round": true,
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "805e09012af3754f3cafd4864b33acecc97c70c72bb87909db3634c42aa7c888"
+ },
+ "maneuver|Tome of Battle|Blistering Flourish": {
+  "params": [
+   "wis"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "dc": "{11+wis}",
+     "group": "dazzled.accuracy",
+     "op": "mod",
+     "save": "fort",
+     "stat": "accuracy",
+     "target": "other",
+     "turns": 10,
+     "until": "end",
+     "value": -1
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "a899108c682f819572fb85b84df2840ef1942b0128c6509fca6ce06cac77500c"
+ },
+ "maneuver|Tome of Battle|Bonecrusher": {
+  "omits": [
+   "+10 to confirm criticals on a failed save"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "op": "profile",
+     "riders": [
+      {
+       "kind": "physical",
+       "value": "4d6"
+      }
+     ]
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "2856d763ec3c37f53ef90a29aa5c42d5f430f57595ac96f11b21eb5ffefc7e62"
+ },
+ "maneuver|Tome of Battle|Bounding Assault": {
+  "omits": [
+   "double move"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack+2}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "op": "profile"
+    }
+   ],
+   "full_round": true,
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "24e2b5b4bd6122b93cf5d2fa37e6ecdfab7ad4a6bafe8761b1d73338bf1aad09"
+ },
+ "maneuver|Tome of Battle|Castigating Strike": {
+  "omits": [
+   "alignment condition (assumed met)",
+   "30 ft. burst on other foes"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "cha",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "on_hit": [
+      {
+       "dc": "{17+cha}",
+       "group": "castigating.accuracy",
+       "op": "mod",
+       "save": "fort",
+       "stat": "accuracy",
+       "target": "other",
+       "turns": 10,
+       "until": "end",
+       "value": -2
+      }
+     ],
+     "op": "profile",
+     "riders": [
+      {
+       "kind": "divine",
+       "value": "8d6"
+      }
+     ]
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "93c57dc9ad1ddc22ba81ef85b134136bbaba8faff18f4af4782cc45381c677d1"
+ },
+ "maneuver|Tome of Battle|Clinging Shadow Strike": {
+  "omits": [
+   "20% miss chance on a failed save"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "op": "profile",
+     "riders": [
+      {
+       "kind": "physical",
+       "value": "1d6"
+      }
+     ]
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "ff3c773af4aa70e14db946b15fccce658276524e9f5a1b1330fb249581193965"
+ },
+ "maneuver|Tome of Battle|Colossus Strike": {
+  "omits": [
+   "hurled 1d4 squares and prone on a failed save"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "op": "profile",
+     "riders": [
+      {
+       "kind": "physical",
+       "value": "6d6"
+      }
+     ]
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "0bc2270b4e8e2282fafbe955e19e6c9c0876a18a5139a840740040b15f71f878"
+ },
+ "maneuver|Tome of Battle|Comet Throw": {
+  "omits": [
+   "the melee touch attack before the trip",
+   "throw distance"
+  ],
+  "params": [
+   "dex",
+   "str"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "bonus": "{max(str,dex)+4}",
+     "follow": {
+      "kind": "physical",
+      "op": "energy",
+      "target": "other",
+      "value": "4d6"
+     },
+     "op": "trip",
+     "target": "other"
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "819d38f1f0b5078cfc2b11c0f89d10c1a1b4bd48dd014b2511a1da72ca273804"
+ },
+ "maneuver|Tome of Battle|Crusader’s Strike": {
+  "omits": [
+   "alignment condition (assumed met)",
+   "may heal an ally instead"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "level",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "on_hit": [
+      {
+       "op": "heal",
+       "value": "{dice(1,6,min(level,5))}"
+      }
+     ],
+     "op": "profile"
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "7d8ff8aab3e74a81c7d5c147a927123632fa87658a3564cb3969718d1f17d62e"
+ },
+ "maneuver|Tome of Battle|Dancing Mongoose": {
+  "omits": [
+   "one extra attack with a second weapon"
+  ],
+  "params": [],
+  "rule": {
+   "effects": [
+    {
+     "group": "mongoose.extra",
+     "op": "mod",
+     "stat": "extra",
+     "until": "end",
+     "value": 1
+    }
+   ],
+   "prepared": true,
+   "time": "swift"
+  },
+  "sha256": "2049ff745f5684e53b061e8359cb7440663aa20a40bb67d0da4c45fe461d94b0"
+ },
+ "maneuver|Tome of Battle|Dazing Strike": {
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier",
+   "str"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "on_hit": [
+      {
+       "dc": "{15+str}",
+       "group": "daze.dazed",
+       "op": "mod",
+       "save": "fort",
+       "stat": "dazed",
+       "target": "other",
+       "until": "end",
+       "value": 1
+      }
+     ],
+     "op": "profile"
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "0732a1fc33e0e38a6c5cb07da297eb84e447ef7b0670019e259aa2c80634d8ad"
+ },
+ "maneuver|Tome of Battle|Death From Above": {
+  "omits": [
+   "target flat-footed against the attack",
+   "landing square"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "jump",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "dc": 20,
+     "effects": [
+      {
+       "accuracy": "{attack}",
+       "bonus": "{bonus}",
+       "critical": "{critical}",
+       "dice": "{dice}",
+       "multiplier": "{multiplier}",
+       "op": "profile",
+       "riders": [
+        {
+         "kind": "physical",
+         "value": "4d6"
+        }
+       ]
+      }
+     ],
+     "modifier": "{jump}",
+     "op": "check"
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "942fc40a5bbad821f952c4e94020441ff3a2f6165b6689e00255b5ebacd11b6e"
+ },
+ "maneuver|Tome of Battle|Death Mark": {
+  "omits": [
+   "spread radius by size on other creatures"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier",
+   "wis"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "on_hit": [
+      {
+       "dc": "{13+wis}",
+       "half": true,
+       "kind": "fire",
+       "op": "energy",
+       "save": "ref",
+       "target": "other",
+       "value": "6d6"
+      }
+     ],
+     "op": "profile"
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "dcd2994f28331c94bd5ad1268a1be3bd4603367c97478d44f992a7d6e0f9a41e"
+ },
+ "maneuver|Tome of Battle|Death in the Dark": {
+  "omits": [
+   "only against creatures vulnerable to critical hits"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier",
+   "wis"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "on_hit": [
+      {
+       "kind": "physical",
+       "op": "energy",
+       "target": "other",
+       "value": "5d6"
+      },
+      {
+       "dc": "{17+wis}",
+       "kind": "physical",
+       "op": "energy",
+       "save": "fort",
+       "target": "other",
+       "value": "10d6"
+      }
+     ],
+     "op": "profile"
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "ecd8d74cb1e8fe79e1f9237797d7cbbde3c4da61085a6b4d7f1c2312612f8d8d"
+ },
+ "maneuver|Tome of Battle|Desert Tempest": {
+  "omits": [
+   "movement; one attack per adjacent foe"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "op": "profile"
+    }
+   ],
+   "full_round": true,
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "2fb98daeb988095ffec562d03754061b7c2b062dd00921acd87bf0f034a63b89"
+ },
+ "maneuver|Tome of Battle|Devastating Throw": {
+  "omits": [
+   "the melee touch attack before the trip",
+   "throw distance"
+  ],
+  "params": [
+   "dex",
+   "str"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "bonus": "{max(str,dex)+4}",
+     "follow": {
+      "kind": "physical",
+      "op": "energy",
+      "target": "other",
+      "value": "2d6"
+     },
+     "op": "trip",
+     "target": "other"
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "c6d0ee6e70d0737a78bc108322decc5f673952f9c930087d2b1c6532e924cc42"
+ },
+ "maneuver|Tome of Battle|Doom Charge": {
+  "omits": [
+   "only against good targets (assumed)",
+   "DR 10/- for 1 round"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack+2}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "op": "profile",
+     "riders": [
+      {
+       "kind": "physical",
+       "value": "6d6"
+      }
+     ]
+    },
+    {
+     "group": "charge.ac",
+     "op": "mod",
+     "stat": "ac",
+     "until": "start",
+     "value": -2
+    }
+   ],
+   "full_round": true,
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "f9b0da6971381b65d4186fbf480350b96adf5cd28523e16e8972f4261809ed3c"
+ },
+ "maneuver|Tome of Battle|Elder Mountain Hammer": {
+  "omits": [
+   "overcomes DR and hardness"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "op": "profile",
+     "riders": [
+      {
+       "kind": "physical",
+       "value": "6d6"
+      }
+     ]
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "f9a7f97e4e4bad690723c8e8d16c4796f0059c6b8194dc8e23b576dafe57d346"
+ },
+ "maneuver|Tome of Battle|Entangling Blade": {
+  "omits": [
+   "-20 ft. speed"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "op": "profile",
+     "riders": [
+      {
+       "kind": "physical",
+       "value": "2d6"
+      }
+     ]
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "fe7167ad328b09b45192c8656742a5f3fb378771f0cd4a9334d0efcfc2b062f7"
+ },
+ "maneuver|Tome of Battle|Fan the Flames": {
+  "params": [
+   "ranged"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{ranged}",
+     "bonus": 0,
+     "damage_kind": "fire",
+     "dice": "6d6",
+     "max_range": 30,
+     "op": "profile",
+     "ranged": true,
+     "touch": true
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "5533bd8042f1e894826df303591d6f056e0c94cd610c0c58ec8b447436947ef2"
+ },
+ "maneuver|Tome of Battle|Fire Riposte": {
+  "omits": [
+   "only a melee or natural weapon hit triggers it (any melee hit in the engine)"
+  ],
+  "params": [
+   "attack"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": 0,
+     "damage_kind": "fire",
+     "dice": "4d6",
+     "op": "profile",
+     "touch": true
+    }
+   ],
+   "melee_trigger": true,
+   "prepared": true,
+   "time": "hurt"
+  },
+  "sha256": "072eb774e9bf31450be83141bd76167d510669dfa5fb6875cb8a0f2ea03a5af4"
+ },
+ "maneuver|Tome of Battle|Firesnake": {
+  "params": [
+   "wis"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "dc": "{14+wis}",
+     "half": true,
+     "kind": "fire",
+     "max_range": 60,
+     "op": "energy",
+     "save": "ref",
+     "target": "other",
+     "value": "6d6"
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "054b889727fe7d3b8a419784abc5fe83bd0edb4834ed6a74f11d5b383a05c7a2"
+ },
+ "maneuver|Tome of Battle|Foehammer": {
+  "omits": [
+   "overcomes DR"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "op": "profile",
+     "riders": [
+      {
+       "kind": "physical",
+       "value": "2d6"
+      }
+     ]
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "4d96abfeb9e8dc2b088eee2e37407f0d32ea8c977b53e9df55df239ba19c82a3"
+ },
+ "maneuver|Tome of Battle|Hand of Death": {
+  "omits": [
+   "the melee touch attack before the save",
+   "1d3 rounds taken as 2"
+  ],
+  "params": [
+   "wis"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "dc": "{14+wis}",
+     "group": "paralysis.skip",
+     "op": "mod",
+     "save": "fort",
+     "stat": "skip",
+     "target": "other",
+     "turns": 2,
+     "until": "end",
+     "value": 1
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "a5917d993ee74759bf986e1be6334ee7f6afbe505905b0ed2505d83e43dc619e"
+ },
+ "maneuver|Tome of Battle|Iron Heart Endurance": {
+  "omits": [
+   "character level taken as initiator level",
+   "usable at one quarter hit points (the engine's threshold), not half"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "op": "heal",
+     "value": "{2*level}"
+    }
+   ],
+   "prepared": true,
+   "time": "swift",
+   "when": "critical_hp"
+  },
+  "sha256": "64a7cf1ff31692e4aaf37d2e880155a598cdd5832a15d4037d5c41bc8acda7fb"
+ },
+ "maneuver|Tome of Battle|Irresistible Mountain Strike": {
+  "omits": [
+   "no standard action for 1 round on a failed save"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "op": "profile",
+     "riders": [
+      {
+       "kind": "physical",
+       "value": "4d6"
+      }
+     ]
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "eb69858802ed21aeec682bf307de8c53ff9e383b2bdf9518d3d3868cc01fbb2f"
+ },
+ "maneuver|Tome of Battle|Law Bearer": {
+  "omits": [
+   "only against chaotic targets (assumed)",
+   "after-hit protection"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack+10}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "op": "profile",
+     "riders": [
+      {
+       "kind": "physical",
+       "value": "4d6"
+      }
+     ]
+    },
+    {
+     "group": "charge.ac",
+     "op": "mod",
+     "stat": "ac",
+     "until": "start",
+     "value": -2
+    }
+   ],
+   "full_round": true,
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "3a3fdf359ddfa2646224ae46d509922a22e05aa6a0c7e61d5c47b991a53fd683"
+ },
+ "maneuver|Tome of Battle|Lightning Throw": {
+  "omits": [
+   "30 ft. line on other creatures",
+   "Reflex save for half"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "op": "profile",
+     "riders": [
+      {
+       "kind": "physical",
+       "value": "12d6"
+      }
+     ]
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "5cd90e8399641c81096b8ecac7affe8ca1be3c8c204b8a099fe50ad34e0c5e67"
+ },
+ "maneuver|Tome of Battle|Lingering Inferno": {
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "on_hit": [
+      {
+       "group": "lingering inferno",
+       "kind": "fire",
+       "op": "dot",
+       "rounds": 3,
+       "target": "other",
+       "value": "2d6"
+      }
+     ],
+     "op": "profile",
+     "riders": [
+      {
+       "kind": "fire",
+       "value": "2d6"
+      }
+     ]
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "fd1b0b85667a716494930f87261538f6f29ff9b27b4c495c1629294ed181e3d4"
+ },
+ "maneuver|Tome of Battle|Mighty Throw": {
+  "omits": [
+   "the melee touch attack before the trip",
+   "throw distance"
+  ],
+  "params": [
+   "dex",
+   "str"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "bonus": "{max(str,dex)+4}",
+     "follow": {
+      "kind": "physical",
+      "op": "energy",
+      "target": "other",
+      "value": 0
+     },
+     "op": "trip",
+     "target": "other"
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "27a297af719d0060d6bae4acfb8849b49c46cf898163209df1f805ac1910dc09"
+ },
+ "maneuver|Tome of Battle|Mithral Tornado": {
+  "omits": [
+   "every adjacent foe: one foe in a duel"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack+2}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "op": "profile"
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "b78f63a6fc2a6f3456992dd429907a3cd8b4c4836b126dd5f8990d9ee9817e36"
+ },
+ "maneuver|Tome of Battle|Mountain Hammer": {
+  "omits": [
+   "overcomes DR and hardness"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "op": "profile",
+     "riders": [
+      {
+       "kind": "physical",
+       "value": "2d6"
+      }
+     ]
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "6eb123be983fb47d305bd21e0095853b49bac2e196c803671bd8534373d8cd05"
+ },
+ "maneuver|Tome of Battle|Obscuring Shadow Veil": {
+  "omits": [
+   "50% miss chance on a failed save"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "op": "profile",
+     "riders": [
+      {
+       "kind": "physical",
+       "value": "5d6"
+      }
+     ]
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "e308e289db749ca78aeccf276ba96df1417011e42e2df530f6e413f293cfcf63"
+ },
+ "maneuver|Tome of Battle|Overwhelming Mountain Strike": {
+  "omits": [
+   "no move action for 1 round on a failed save"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "op": "profile",
+     "riders": [
+      {
+       "kind": "physical",
+       "value": "2d6"
+      }
+     ]
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "549c59fac111e15d2c0ac0e4ea5c2ce56084ddf08a0b5e535f9692ab75562e26"
+ },
+ "maneuver|Tome of Battle|Pouncing Charge": {
+  "omits": [
+   "charge movement"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack+2}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "offsets": "iterative",
+     "op": "profile"
+    },
+    {
+     "group": "charge.ac",
+     "op": "mod",
+     "stat": "ac",
+     "until": "start",
+     "value": -2
+    }
+   ],
+   "full_round": true,
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "352d37b0c7a2253e6d5977a7b34297cd97803067ff6bbea036ee86b7fc5fdd20"
+ },
+ "maneuver|Tome of Battle|Radiant Charge": {
+  "omits": [
+   "only against evil targets (assumed)",
+   "DR 10/- for 1 round"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack+2}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "op": "profile",
+     "riders": [
+      {
+       "kind": "physical",
+       "value": "6d6"
+      }
+     ]
+    },
+    {
+     "group": "charge.ac",
+     "op": "mod",
+     "stat": "ac",
+     "until": "start",
+     "value": -2
+    }
+   ],
+   "full_round": true,
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "1979864b9dbe79af52badbe1bc7aa87b6d1c576479f2735746ee667e9b0702bd"
+ },
+ "maneuver|Tome of Battle|Raging Mongoose": {
+  "omits": [
+   "only one of the two extra attacks: the engine grants one"
+  ],
+  "params": [],
+  "rule": {
+   "effects": [
+    {
+     "group": "mongoose.extra",
+     "op": "mod",
+     "stat": "extra",
+     "until": "end",
+     "value": 1
+    }
+   ],
+   "prepared": true,
+   "time": "swift"
+  },
+  "sha256": "10045906df8fe032f8caa89ea2c576013fb6a5fc131011a1eb99a413edb63022"
+ },
+ "maneuver|Tome of Battle|Rallying Strike": {
+  "omits": [
+   "alignment condition (assumed met)",
+   "allies within 30 ft."
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "level",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "on_hit": [
+      {
+       "op": "heal",
+       "value": "{dice(3,6,level)}"
+      }
+     ],
+     "op": "profile"
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "139f355dd845209e0ef71a0a739362df25bafb574f3e87cf5ed8cccd614d57c0"
+ },
+ "maneuver|Tome of Battle|Revitalizing Strike": {
+  "omits": [
+   "may heal an ally instead"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "level",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "on_hit": [
+      {
+       "op": "heal",
+       "value": "{dice(3,6,min(level,10))}"
+      }
+     ],
+     "op": "profile"
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "193ba9a3a9379eb87e75d8c62c670b1da5d721ff16d3d26c1c941c5ca59ae3d2"
+ },
+ "maneuver|Tome of Battle|Rising Phoenix": {
+  "omits": [
+   "fly speed equal to land speed (30 ft.)",
+   "3d6 fire column on a hovering full attack"
+  ],
+  "params": [],
+  "rule": {
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "flight",
+     "until": "encounter",
+     "value": 30
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "cd97c6cb0ecccbe42e24e4c6a20da15e4e55e7d386aad7371b6e6e8db8e4e7fa"
+ },
+ "maneuver|Tome of Battle|Roots of the Mountain": {
+  "omits": [
+   "+10 on checks to resist bull rush, overrun, trip and grapple",
+   "-10 on Tumble checks of creatures moving through your threatened area",
+   "the stance ends if you move more than 5 ft."
+  ],
+  "params": [],
+  "rule": {
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "until": "encounter",
+     "value": 2
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "3d9f4882eda9e169ddf28119c358034b184424b633fdbf419720b3959a40c940"
+ },
+ "maneuver|Tome of Battle|Searing Charge": {
+  "omits": [
+   "flight while charging"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack+2}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "op": "profile",
+     "riders": [
+      {
+       "kind": "fire",
+       "value": "5d6"
+      }
+     ]
+    },
+    {
+     "group": "charge.ac",
+     "op": "mod",
+     "stat": "ac",
+     "until": "start",
+     "value": -2
+    }
+   ],
+   "full_round": true,
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "e65265a44e4e728637066f9e1c672d64ac0f429ffc5a3998151299bb9ad157a9"
+ },
+ "maneuver|Tome of Battle|Shadow Garrote": {
+  "omits": [
+   "flat-footed on a failed save",
+   "no effect on nonliving creatures"
+  ],
+  "params": [
+   "ranged"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{ranged}",
+     "bonus": 0,
+     "dice": "5d6",
+     "max_range": 60,
+     "op": "profile",
+     "ranged": true,
+     "touch": true
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "bc53df50534c2e0bd1b9e40be5c39fc06078602bf0c5e05acff5fbc638e7c837"
+ },
+ "maneuver|Tome of Battle|Shadow Noose": {
+  "omits": [
+   "only against a flat-footed target",
+   "no effect on nonliving creatures"
+  ],
+  "params": [
+   "ranged",
+   "wis"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{ranged}",
+     "bonus": 0,
+     "dice": "8d6",
+     "max_range": 60,
+     "on_hit": [
+      {
+       "dc": "{16+wis}",
+       "group": "stun.skip",
+       "op": "mod",
+       "save": "fort",
+       "stat": "skip",
+       "target": "other",
+       "until": "end",
+       "value": 1
+      }
+     ],
+     "op": "profile",
+     "ranged": true,
+     "touch": true
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "016a142c82d16cf5baa491dad5ae02de053547e669cc40d4fd1be5b37d531d2c"
+ },
+ "maneuver|Tome of Battle|Soaring Throw": {
+  "omits": [
+   "the melee touch attack before the trip",
+   "throw distance"
+  ],
+  "params": [
+   "dex",
+   "str"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "bonus": "{max(str,dex)+4}",
+     "follow": {
+      "kind": "physical",
+      "op": "energy",
+      "target": "other",
+      "value": "8d6"
+     },
+     "op": "trip",
+     "target": "other"
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "80c506bf2ed2825491ec2cbcbab179e3a9161c1d811c7dcb903ed3dc8f82ca97"
+ },
+ "maneuver|Tome of Battle|Stalker in the Night": {
+  "omits": [
+   "movement and hiding"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "op": "profile"
+    }
+   ],
+   "full_round": true,
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "8e0b6fe2900636bda0c8d12057052531152bd1bf8a067f1f500f6a1a1750057c"
+ },
+ "maneuver|Tome of Battle|Stance of Clarity": {
+  "omits": [
+   "-2 AC against other opponents (none in a duel)"
+  ],
+  "params": [],
+  "rule": {
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "until": "encounter",
+     "value": 2
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "8881ae1d9d0946a6a0771d042c0e511abe2c18572a5f95c64286753acfbcbba3"
+ },
+ "maneuver|Tome of Battle|Steel Wind": {
+  "omits": [
+   "second attack needs a second foe"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "op": "profile"
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "349352cc1ef713d0f1cd157f0b291a5046d23e288f1af1fa32ca0c7bf03b8087"
+ },
+ "maneuver|Tome of Battle|Stone Dragon’s Fury": {
+  "omits": [
+   "objects and sunder",
+   "the extra 4d6 meets damage reduction apart from the weapon damage"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "on_hit": [
+      {
+       "kind": "physical",
+       "only": {
+        "types": [
+         "construct"
+        ]
+       },
+       "op": "energy",
+       "target": "other",
+       "value": "4d6"
+      }
+     ],
+     "op": "profile"
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "b6cea4fad841b368ada7488ab685321734f419f82c4f7ea5c7dd210bf53e9b75"
+ },
+ "maneuver|Tome of Battle|Stone Vise": {
+  "omits": [
+   "speed 0 for 1 round on a failed save"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "op": "profile",
+     "riders": [
+      {
+       "kind": "physical",
+       "value": "1d6"
+      }
+     ]
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "4f81f3abacfa56753392131567e906f8029ecc40af6638a9c22ebb3bd3ecbc90"
+ },
+ "maneuver|Tome of Battle|Strike of the Broken Shield": {
+  "omits": [
+   "flat-footed on a failed save"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "op": "profile",
+     "riders": [
+      {
+       "kind": "physical",
+       "value": "4d6"
+      }
+     ]
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "7210fe2317f66bb0e2fe4476b5c723a19cfe4f23aa35dcebe028a08d48a33086"
+ },
+ "maneuver|Tome of Battle|Supreme Blade Parry": {
+  "omits": [
+   "no damage reduction against an opponent that catches you flat-footed",
+   "the weapon proficiency requirement"
+  ],
+  "params": [],
+  "rule": {
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "until": "encounter",
+     "value": 5
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "f5971845e1d679167336f0572cff2ce75e2c0c59fb3b489eb3911bdc11068243"
+ },
+ "maneuver|Tome of Battle|Tactical Strike": {
+  "omits": [
+   "allies' 5-foot steps"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "op": "profile",
+     "riders": [
+      {
+       "kind": "physical",
+       "value": "2d6"
+      }
+     ]
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "fe675965c7856e57b9148307acb646bfbfef6ae8115eed81139910bff7895676"
+ },
+ "maneuver|Tome of Battle|Tide of Chaos": {
+  "omits": [
+   "only against lawful targets (assumed)",
+   "after-hit concealment"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack+10}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "op": "profile",
+     "riders": [
+      {
+       "kind": "physical",
+       "value": "4d6"
+      }
+     ]
+    },
+    {
+     "group": "charge.ac",
+     "op": "mod",
+     "stat": "ac",
+     "until": "start",
+     "value": -2
+    }
+   ],
+   "full_round": true,
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "3ad10999ab1682c6ab07e58d8b617476110fc602402efaf53b4352eaf573a81b"
+ },
+ "maneuver|Tome of Battle|Time Stands Still": {
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "offsets": "iterative",
+     "op": "profile"
+    },
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "offsets": "iterative",
+     "op": "profile"
+    }
+   ],
+   "full_round": true,
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "c67e1a834ef8fa7c7cf456b34713c146db5f8c818aa35ce98ae55680a5eec526"
+ },
+ "maneuver|Tome of Battle|War Leader’s Charge": {
+  "omits": [
+   "charge movement"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack+2}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "op": "profile",
+     "riders": [
+      {
+       "kind": "physical",
+       "value": 35
+      }
+     ]
+    },
+    {
+     "group": "charge.ac",
+     "op": "mod",
+     "stat": "ac",
+     "until": "start",
+     "value": -2
+    }
+   ],
+   "full_round": true,
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "428f21b5beeff2942d035233dfe394db4bd2d22ba86ab3bc5b8ceb844f68788d"
+ },
+ "maneuver|Tome of Battle|War Master’s Charge": {
+  "omits": [
+   "allied charges; +2 for the initiator alone"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack+4}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "op": "profile",
+     "riders": [
+      {
+       "kind": "physical",
+       "value": 50
+      }
+     ]
+    },
+    {
+     "group": "charge.ac",
+     "op": "mod",
+     "stat": "ac",
+     "until": "start",
+     "value": -2
+    }
+   ],
+   "full_round": true,
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "cb39ba37be3ed23615aaf0163c209d734c1c17673351a2a96f5c7cfba3baab77"
+ },
+ "maneuver|Tome of Battle|White Raven Hammer": {
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "on_hit": [
+      {
+       "group": "stun.skip",
+       "op": "mod",
+       "stat": "skip",
+       "target": "other",
+       "until": "end",
+       "value": 1
+      }
+     ],
+     "op": "profile",
+     "riders": [
+      {
+       "kind": "physical",
+       "value": "6d6"
+      }
+     ]
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "2046efc0da8c2fe0759a5f80f23f5644bc942f6077d6ce1b70009ba768dbbde4"
+ },
+ "maneuver|Tome of Battle|White Raven Strike": {
+  "omits": [
+   "flat-footed until its next turn"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "op": "profile",
+     "riders": [
+      {
+       "kind": "physical",
+       "value": "4d6"
+      }
+     ]
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "34d78da5f3162b780fb76d7695322f14b7531de55b368ab6fae9628f4d13632c"
+ },
+ "maneuver|Tome of Battle|Wolf Climbs the Mountain": {
+  "omits": [
+   "cover while in the target's space"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "op": "profile",
+     "riders": [
+      {
+       "kind": "physical",
+       "value": "5d6"
+      }
+     ]
+    }
+   ],
+   "full_round": true,
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "4dd5187684d24894d38ff8d85d8654d1a4dc3d99eb4906aecabf1b6551e68169"
+ },
+ "maneuver|Tome of Battle|Wolf Fang Strike": {
+  "omits": [
+   "second attack is with the off-hand weapon; same weapon used"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack-2}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "offsets": [
+      0,
+      0
+     ],
+     "op": "profile"
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "c0df5e008ae06dc032904018bb98e275faeb2beb2a802b56679325221c601384"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Caul of Shadow": {
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "mystery": 1
+   },
+   "effects": [
+    {
+     "group": "deflection.ac",
+     "op": "mod",
+     "stat": "ac",
+     "turns": "{10*level}",
+     "until": "end",
+     "value": "{min(1+level//6,4)}"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "f0ba632c57d472c0dc6864b7128c531b871d3bec67c3daba6d154327d95f5939",
+  "spell_level": 1
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Dusk and Dawn": {
+  "omits": [
+   "a point in space within close range: centered on the caster",
+   "creatures with darkvision see through the area normally",
+   "lightening a dark area"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "mystery": 1
+   },
+   "effects": [
+    {
+     "center": "self",
+     "effects": [],
+     "op": "area",
+     "radius": 20,
+     "rounds": "{100*level}",
+     "tags": [
+      "shadowy"
+     ],
+     "target": "other"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "cf0a683651d9c98b546b15cc83326064f3dc0d3b8cb6294c50b5e7ce0d748561",
+  "spell_level": 1
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Killing Shadows": {
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "mystery": 1
+   },
+   "effects": [
+    {
+     "cl": "{level}",
+     "cone": 30,
+     "dc": "{13+key}",
+     "half": true,
+     "kind": "physical",
+     "op": "energy",
+     "save": "will",
+     "sr": true,
+     "target": "other",
+     "value": "{min(level,10)}d8"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "dbdb7b160e8fbf434da1a36ee74c545e7fbf7492cc90b5f52d2079a9d36424c0",
+  "spell_level": 3
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Mesmerizing Shade": {
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "mystery": 1
+   },
+   "effects": [
+    {
+     "cl": "{level}",
+     "dc": "{11+key}",
+     "group": "daze.dazed",
+     "op": "mod",
+     "save": "will",
+     "sr": true,
+     "stat": "dazed",
+     "target": "other",
+     "until": "end",
+     "value": 1
+    },
+    {
+     "cl": "{level}",
+     "group": "mesmerizing.accuracy",
+     "op": "mod",
+     "sr": true,
+     "stat": "accuracy",
+     "target": "other",
+     "until": "end",
+     "value": -1
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "e0d98a5a5c29ee89da985abf40614d35f8a5b1995a6276c673dce46b4721edd8",
+  "spell_level": 1
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Reflections of Things to Come": {
+  "omits": [
+   "uncanny dodge",
+   "+10 initiative",
+   "discharge to make a hit miss"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "mystery": 1
+   },
+   "effects": [
+    {
+     "group": "insight.ac",
+     "op": "mod",
+     "stat": "ac",
+     "turns": "{10*level}",
+     "until": "end",
+     "value": 4
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "675b3089e4ccf5871cfd3b13815b0df48c4fd6e12b581d953041bd50435e860c",
+  "spell_level": 9
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Shadow Hood": {
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "mystery": 1
+   },
+   "effects": [
+    {
+     "dc": "{10+key}",
+     "group": "shadow_hood.accuracy",
+     "op": "mod",
+     "save": "will",
+     "stat": "accuracy",
+     "target": "other",
+     "turns": "{level}",
+     "until": "end",
+     "value": -1
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "da74814305c635a6f5218db58414c8a892301c8c3f362fd7c4e32d4e02598173",
+  "spell_level": 0
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Sight Obscured": {
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "mystery": 1
+   },
+   "effects": [
+    {
+     "group": "sight_obscured.hide",
+     "op": "mod",
+     "stat": "skill.hide",
+     "turns": "{level}",
+     "until": "end",
+     "value": 5
+    },
+    {
+     "group": "sight_obscured.sleight_of_hand",
+     "op": "mod",
+     "stat": "skill.sleight_of_hand",
+     "turns": "{level}",
+     "until": "end",
+     "value": 5
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "4647f922515628794d8dd3600a879530477aca66519a8f3fe017c16ca250d47e",
+  "spell_level": 0
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Umbral Touch": {
+  "omits": [
+   "slowed on a failed Fortitude save",
+   "the touch lasts 1 minute/level; the engine resolves one touch per casting"
+  ],
+  "params": [
+   "attack"
+  ],
+  "rule": {
+   "cost": {
+    "mystery": 1
+   },
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": 0,
+     "dice": "5d6",
+     "op": "profile",
+     "touch": true
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "73dd7cb0b597dffdd7083a4bbf7beb270fe63b43ead2077cf54c08719e628348",
+  "spell_level": 3
+ },
+ "power|Complete Psionic|Burrowing Bonds": {
+  "omits": [
+   "1d6 each later round and the binding"
+  ],
+  "params": [
+   "key"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 7
+   },
+   "effects": [
+    {
+     "dc": "{14+key}",
+     "kind": "physical",
+     "op": "energy",
+     "save": "ref",
+     "target": "other",
+     "value": "3d6"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "1e7885fec41b0f87345bcf0f423ec9dcfc58a5a893bc05659308406a42e568ed",
+  "spell_level": 4,
+  "tags": [
+   "creation",
+   "metacreativity"
+  ]
+ },
+ "power|Complete Psionic|Celestial Conduit": {
+  "omits": [
+   "extra damage to undead"
+  ],
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 9
+   },
+   "effects": [
+    {
+     "cl": "{level}",
+     "dc": "{15+key}",
+     "half": true,
+     "kind": "untyped",
+     "max_range": 120,
+     "op": "energy",
+     "save": "ref",
+     "sr": true,
+     "target": "other",
+     "value": "9d6"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "2311e504927400c4b0c9c39eb50df2ff6d16e99395b0a2382b16837ef9f74f37",
+  "spell_level": 5,
+  "tags": [
+   "psychokinesis"
+  ]
+ },
+ "power|Complete Psionic|Concussive Detonation": {
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 11
+   },
+   "effects": [
+    {
+     "center": "other",
+     "cl": "{level}",
+     "dc": "{16+key}",
+     "half": true,
+     "kind": "force",
+     "op": "energy",
+     "radius": 20,
+     "save": "ref",
+     "sr": true,
+     "target": "other",
+     "value": "6d6"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "0d91a6c908cd53f9d2547708426622c737d275b170960e447b2e0b08a151d3f4",
+  "spell_level": 6,
+  "tags": [
+   "force",
+   "psychokinesis"
+  ]
+ },
+ "power|Complete Psionic|Cranial Deluge": {
+  "omits": [
+   "resolves when the 1-round manifestation completes"
+  ],
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 11
+   },
+   "effects": [
+    {
+     "cl": "{level}",
+     "dc": "{16+key}",
+     "kind": "untyped",
+     "op": "energy",
+     "save": "fort",
+     "sr": true,
+     "target": "other",
+     "value": "18d6"
+    }
+   ],
+   "full_round": true,
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "b435203d37782a1ffc79bf9943b3fb1b4b4e89a2ae3461e9681a96552e004372",
+  "spell_level": 6,
+  "tags": [
+   "psychometabolism"
+  ]
+ },
+ "power|Complete Psionic|Crystalstorm": {
+  "omits": [
+   "1d4 Con damage to a living target"
+  ],
+  "params": [
+   "ranged"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 3
+   },
+   "effects": [
+    {
+     "accuracy": "{ranged}",
+     "bonus": 0,
+     "dice": "2d4",
+     "op": "profile",
+     "ranged": true,
+     "touch": true
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "1e7bb349888a0d6a5680965e22cc3818fee300caf538df7ce56ff7a5c9272326",
+  "spell_level": 2,
+  "tags": [
+   "creation",
+   "metacreativity"
+  ]
+ },
+ "power|Complete Psionic|Deflection Field": {
+  "omits": [
+   "concentration upkeep: 2 rounds"
+  ],
+  "params": [],
+  "rule": {
+   "cost": {
+    "pp": 1
+   },
+   "effects": [
+    {
+     "group": "deflection.ac",
+     "op": "mod",
+     "stat": "ac",
+     "turns": 2,
+     "until": "start",
+     "value": 4
+    }
+   ],
+   "manual": true,
+   "time": "swift"
+  },
+  "sha256": "166d607eaa57a66a47392939d3045bbfe34de4fa79f0ca78431443366c7824da",
+  "spell_level": 1,
+  "tags": [
+   "force",
+   "psychokinesis"
+  ]
+ },
+ "power|Complete Psionic|Dimension Twister": {
+  "omits": [
+   "Medium or smaller targets only",
+   "the displacement within close range"
+  ],
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 5
+   },
+   "effects": [
+    {
+     "cl": "{level}",
+     "dc": "{13+key}",
+     "kind": "untyped",
+     "op": "energy",
+     "save": "will",
+     "sr": true,
+     "target": "other",
+     "value": "5d6"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "1f2bcdcaf67ca7537cc1c11ebd6c2cb144de3865b08c2498d36edf5b1f3dd820",
+  "spell_level": 3,
+  "tags": [
+   "teleportation",
+   "psychoportation"
+  ]
+ },
+ "power|Complete Psionic|Energy Arc": {
+  "omits": [
+   "energy type chosen: electricity"
+  ],
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 1
+   },
+   "effects": [
+    {
+     "cl": "{level+2}",
+     "cone": 15,
+     "dc": "{13+key}",
+     "half": true,
+     "kind": "electricity",
+     "op": "energy",
+     "save": "ref",
+     "sr": true,
+     "target": "other",
+     "value": "1d4"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "e3ca3e3f0093cba404ca157682559fc18085ff2423dc1270835da1350a55c3d3",
+  "spell_level": 1,
+  "tags": [
+   "psychokinesis"
+  ]
+ },
+ "power|Complete Psionic|Energy Barrage": {
+  "omits": [
+   "energy type chosen: electricity",
+   "one of the three spreads"
+  ],
+  "params": [
+   "key"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 11
+   },
+   "effects": [
+    {
+     "center": "other",
+     "dc": "{18+key}",
+     "half": true,
+     "kind": "electricity",
+     "op": "energy",
+     "radius": 10,
+     "save": "ref",
+     "target": "other",
+     "value": "5d6"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "e38dc63e7ee042caec2646dbc93c53041867b2991096464bf26d87bc7779ecea",
+  "spell_level": 6,
+  "tags": [
+   "psychokinesis"
+  ]
+ },
+ "power|Complete Psionic|Energy Emanation": {
+  "omits": [
+   "energy type chosen: electricity",
+   "the emanation moves with the manifester: the engine's area stays where it was manifested",
+   "the area harms enemies only (the text: all creatures)"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 3
+   },
+   "effects": [
+    {
+     "center": "self",
+     "effects": [
+      {
+       "cl": "{level+2}",
+       "kind": "electricity",
+       "op": "energy",
+       "sr": true,
+       "target": "other",
+       "value": "1d6"
+      }
+     ],
+     "op": "area",
+     "radius": 5,
+     "rounds": "{level}",
+     "target": "other"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "4a9ced6579a69ecefa32c694e2f4f250ad3a810b3d5339ace106fef5a5ec00e7",
+  "spell_level": 2,
+  "tags": [
+   "psychokinesis"
+  ]
+ },
+ "power|Complete Psionic|Energy Flash": {
+  "omits": [
+   "energy type chosen: electricity",
+   "the touch attack",
+   "dazed 1 round on the same failed save"
+  ],
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 7
+   },
+   "effects": [
+    {
+     "cl": "{level+2}",
+     "dc": "{16+key}",
+     "half": true,
+     "kind": "electricity",
+     "op": "energy",
+     "save": "fort",
+     "sr": true,
+     "target": "other",
+     "value": "5d6"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "4e3d87d4fe9f02ba88cdbd0a24dd58f229d09800e960a311fe3b71063d3e31f3",
+  "spell_level": 4,
+  "tags": [
+   "psychokinesis"
+  ]
+ },
+ "power|Complete Psionic|Energy Lance": {
+  "omits": [
+   "energy type chosen: electricity",
+   "the electricity rider"
+  ],
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 5
+   },
+   "effects": [
+    {
+     "cl": "{level+2}",
+     "dc": "{15+key}",
+     "half": true,
+     "kind": "electricity",
+     "op": "energy",
+     "save": "fort",
+     "sr": true,
+     "target": "other",
+     "value": "5d6"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "f7d0f52cef0a0932e1102d75a953415ef51984cb723c0ec0fd7cc5fb0324436c",
+  "spell_level": 3,
+  "tags": [
+   "psychokinesis"
+  ]
+ },
+ "power|Complete Psionic|Energy Stun": {
+  "omits": [
+   "energy type chosen: electricity",
+   "stun on a failed save (second save)"
+  ],
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 3
+   },
+   "effects": [
+    {
+     "center": "other",
+     "cl": "{level+2}",
+     "dc": "{14+key}",
+     "half": true,
+     "kind": "electricity",
+     "op": "energy",
+     "radius": 5,
+     "save": "ref",
+     "sr": true,
+     "target": "other",
+     "value": "1d6"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "409b42426a8e5cacd05ad88b257248af49d0c3122d9c3907d0af6379f801f9cf",
+  "spell_level": 2,
+  "tags": [
+   "psychokinesis"
+  ]
+ },
+ "power|Complete Psionic|Hungry Touch": {
+  "omits": [
+   "the touch attack",
+   "temporary hit points equal to the damage"
+  ],
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 1
+   },
+   "effects": [
+    {
+     "cl": "{level}",
+     "dc": "{11+key}",
+     "half": true,
+     "kind": "untyped",
+     "op": "energy",
+     "save": "fort",
+     "sr": true,
+     "target": "other",
+     "value": "1d6"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "dabf0e524fe05055d1682ad6a770310409d9773cf2aa04f7ca1cc22ed0013e68",
+  "spell_level": 1,
+  "tags": [
+   "psychometabolism"
+  ]
+ },
+ "power|Complete Psionic|Light Beam": {
+  "omits": [
+   "beam type chosen: light",
+   "dazzled on a failed save"
+  ],
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 7
+   },
+   "effects": [
+    {
+     "cl": "{level}",
+     "dc": "{14+key}",
+     "half": true,
+     "kind": "light",
+     "max_range": 120,
+     "op": "energy",
+     "save": "ref",
+     "sr": true,
+     "target": "other",
+     "value": "5d6"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "131b7199243c0a6b94250489313055a488df67c12e4622b811ac4a4a56eed2cb",
+  "spell_level": 4,
+  "tags": [
+   "psychokinesis"
+  ]
+ },
+ "power|Complete Psionic|Light Burst": {
+  "omits": [
+   "blinded on a failed save",
+   "15d6 against undead"
+  ],
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 15
+   },
+   "effects": [
+    {
+     "center": "other",
+     "cl": "{level}",
+     "dc": "{18+key}",
+     "half": true,
+     "kind": "light",
+     "op": "energy",
+     "radius": 80,
+     "save": "ref",
+     "sr": true,
+     "target": "other",
+     "value": "6d6"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "d413a9c43b2797102bf562f986b94b08ad9923bd0ffb449ceab61401cc3dd901",
+  "spell_level": 8,
+  "tags": [
+   "psychokinesis"
+  ]
+ },
+ "power|Complete Psionic|Mend Wounds": {
+  "omits": [
+   "damage to undead"
+  ],
+  "params": [],
+  "rule": {
+   "cost": {
+    "pp": 11
+   },
+   "effects": [
+    {
+     "op": "heal",
+     "value": 55
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "69082f6433c5c4509f20477b87b5604e09c911aa4baaf624284c2f659634e752",
+  "spell_level": 6,
+  "tags": [
+   "healing",
+   "psychometabolism"
+  ]
+ },
+ "power|Complete Psionic|Mighty Spring": {
+  "omits": [
+   "the +10 applies to every Jump check that round (the text: one Jump check)"
+  ],
+  "params": [],
+  "rule": {
+   "cost": {
+    "pp": 1
+   },
+   "effects": [
+    {
+     "group": "mighty_spring.jump",
+     "op": "mod",
+     "stat": "skill.jump",
+     "until": "start",
+     "value": 10
+    }
+   ],
+   "manual": true,
+   "time": "swift"
+  },
+  "sha256": "039abce6d93facd0b0a750e69de196fbe98272e1282b2dfb4ad18aec53e5352b",
+  "spell_level": 1,
+  "tags": [
+   "psychokinesis"
+  ]
+ },
+ "power|Complete Psionic|Realized Potential": {
+  "omits": [
+   "+2 on skill checks"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 5
+   },
+   "effects": [
+    {
+     "group": "realized.accuracy",
+     "op": "mod",
+     "stat": "accuracy",
+     "turns": "{level}",
+     "until": "start",
+     "value": 1
+    },
+    {
+     "group": "realized.fort",
+     "op": "mod",
+     "stat": "fort",
+     "turns": "{level}",
+     "until": "start",
+     "value": 1
+    },
+    {
+     "group": "realized.ref",
+     "op": "mod",
+     "stat": "ref",
+     "turns": "{level}",
+     "until": "start",
+     "value": 1
+    },
+    {
+     "group": "realized.will",
+     "op": "mod",
+     "stat": "will",
+     "turns": "{level}",
+     "until": "start",
+     "value": 1
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "0f8b66508a3ed777d397d963cbeda2e352dd4a7b81521dc43aa566139f3a69d1",
+  "spell_level": 3,
+  "tags": [
+   "clairsentience"
+  ]
+ },
+ "power|Complete Psionic|Spirit Of War": {
+  "omits": [
+   "allies in the aura",
+   "one +10 save",
+   "one automatic critical confirmation"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 15
+   },
+   "effects": [
+    {
+     "group": "spirit_of_war.accuracy",
+     "op": "mod",
+     "stat": "accuracy",
+     "turns": "{level}",
+     "until": "start",
+     "value": 4
+    },
+    {
+     "group": "spirit_of_war.bonus",
+     "op": "mod",
+     "stat": "bonus",
+     "turns": "{level}",
+     "until": "start",
+     "value": 4
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "a879c28fe930b304d1730e70c9c5a2aa1728370d9465b85785b717891bad0c1f",
+  "spell_level": 8,
+  "tags": [
+   "telepathy"
+  ]
+ },
+ "power|Complete Psionic|Stomp, Greater": {
+  "omits": [
+   "prone on a failed save"
+  ],
+  "params": [
+   "key"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 9
+   },
+   "effects": [
+    {
+     "dc": "{15+key}",
+     "kind": "physical",
+     "max_range": 120,
+     "op": "energy",
+     "save": "ref",
+     "target": "other",
+     "value": "7d6"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "f40e0f00ff3e8e06605563259097b38fae90bffd7ca14d8f51ee22e2fda79120",
+  "spell_level": 5,
+  "tags": [
+   "psychokinesis"
+  ]
+ },
+ "power|Complete Psionic|Telekinetic Buffer": {
+  "omits": [
+   "creatures of Large or smaller size moving through the field are slowed to half speed",
+   "the buffer radius (0 to 15 ft.)"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 9
+   },
+   "effects": [
+    {
+     "group": "telekinetic_buffer.ac",
+     "op": "mod",
+     "stat": "ac",
+     "turns": "{level}",
+     "until": "start",
+     "value": 4
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "536fcd5313101d06fa4c290eb0f86a874796ce2f30e8458a4ba64a5a920ce371",
+  "spell_level": 5,
+  "tags": [
+   "psychokinesis"
+  ]
+ },
+ "power|Complete Psionic|Touch Of Health": {
+  "omits": [
+   "damage to undead"
+  ],
+  "params": [],
+  "rule": {
+   "cost": {
+    "pp": 1
+   },
+   "effects": [
+    {
+     "op": "heal",
+     "value": 2
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "9ebd3d47e58925ba5b417cbedbbc63a435c1b0500f0224420af94796f7d43dcb",
+  "spell_level": 1,
+  "tags": [
+   "healing",
+   "psychometabolism"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Assimilate": {
+  "omits": [
+   "the melee touch attack before the save",
+   "assimilation on death"
+  ],
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 17
+   },
+   "effects": [
+    {
+     "cl": "{level}",
+     "dc": "{19+key}",
+     "half": true,
+     "kind": "untyped",
+     "op": "energy",
+     "save": "fort",
+     "sr": true,
+     "target": "other",
+     "value": "20d6"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "93c295a000bf31a2a35421798b0afc8c17e4cf2561024cc7b713059ecea9f5f8",
+  "spell_level": 9,
+  "tags": [
+   "psychometabolism"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Baleful Teleport": {
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 9
+   },
+   "effects": [
+    {
+     "cl": "{level}",
+     "dc": "{15+key}",
+     "half": true,
+     "kind": "untyped",
+     "op": "energy",
+     "save": "fort",
+     "sr": true,
+     "target": "other",
+     "value": "9d6"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "976d879d2986889b26cea191ff270e17a089416e4624cde90c891c8aefb85fd8",
+  "spell_level": 5,
+  "tags": [
+   "teleportation",
+   "psychoportation"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Biofeedback": {
+  "omits": [
+   "the psychic warrior cost (1 power point)"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 3
+   },
+   "effects": [
+    {
+     "group": "biofeedback.dr",
+     "op": "mod",
+     "stat": "dr",
+     "turns": "{10*level}",
+     "until": "start",
+     "value": 2
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "230e3ffd39ef0135faff242056c87ffb9ce8091b15a429c48373bab300248b50",
+  "spell_level": 2,
+  "tags": [
+   "psychometabolism"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Brain Lock": {
+  "omits": [
+   "concentration upkeep: dazed for 2 rounds",
+   "humanoids only"
+  ],
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 3
+   },
+   "effects": [
+    {
+     "cl": "{level}",
+     "dc": "{12+key}",
+     "group": "daze.dazed",
+     "op": "mod",
+     "save": "will",
+     "sr": true,
+     "stat": "dazed",
+     "target": "other",
+     "turns": 2,
+     "until": "end",
+     "value": 1
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "52245a34d46869363db0e11bdac2702406026e8934a760a86e6712a466276e9f",
+  "spell_level": 2,
+  "tags": [
+   "compulsion",
+   "telepathy"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Control Sound": {
+  "omits": [
+   "the bonus on the manifester only (the text allows any creature)",
+   "concentration upkeep: up to 1 min./level",
+   "substituted sounds and the shattering of crystal and glass objects"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 3
+   },
+   "effects": [
+    {
+     "group": "control_sound.move_silently",
+     "op": "mod",
+     "stat": "skill.move_silently",
+     "turns": "{10*level}",
+     "until": "start",
+     "value": 4
+    },
+    {
+     "group": "control_sound.listen",
+     "op": "mod",
+     "stat": "skill.listen",
+     "turns": "{10*level}",
+     "until": "start",
+     "value": 4
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "e45dd809293f4d43f642c4ba6fb51183b7ac032a9ced440466b9c68be425db60",
+  "spell_level": 2,
+  "tags": [
+   "sonic",
+   "psychokinesis"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Crystals": {
+  "params": [],
+  "rule": {
+   "cost": {
+    "pp": 3
+   },
+   "effects": [
+    {
+     "cone": 15,
+     "kind": "physical",
+     "op": "energy",
+     "target": "other",
+     "value": "3d4"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "f754d6dc168e87275050210aeba991e944e0df1007e81fc02309add66b231c49",
+  "spell_level": 2,
+  "tags": [
+   "creation",
+   "metacreativity"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Destiny Dissonance": {
+  "omits": [
+   "the melee touch attack",
+   "power resistance"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 1
+   },
+   "effects": [
+    {
+     "group": "sickened.accuracy",
+     "op": "mod",
+     "stat": "accuracy",
+     "target": "other",
+     "turns": "{level}",
+     "until": "end",
+     "value": -2
+    },
+    {
+     "group": "sickened.bonus",
+     "op": "mod",
+     "stat": "bonus",
+     "target": "other",
+     "turns": "{level}",
+     "until": "end",
+     "value": -2
+    },
+    {
+     "group": "sickened.fort",
+     "op": "mod",
+     "stat": "fort",
+     "target": "other",
+     "turns": "{level}",
+     "until": "end",
+     "value": -2
+    },
+    {
+     "group": "sickened.ref",
+     "op": "mod",
+     "stat": "ref",
+     "target": "other",
+     "turns": "{level}",
+     "until": "end",
+     "value": -2
+    },
+    {
+     "group": "sickened.will",
+     "op": "mod",
+     "stat": "will",
+     "target": "other",
+     "turns": "{level}",
+     "until": "end",
+     "value": -2
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "e39a5346a85d27fce83927ccdd278dc8213a0fc05b8df0bfc961f9d7c4b70e32",
+  "spell_level": 1,
+  "tags": [
+   "clairsentience"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Disintegrate, Psionic": {
+  "omits": [
+   "disintegration at 0 hit points"
+  ],
+  "params": [
+   "key",
+   "level",
+   "ranged"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 11
+   },
+   "effects": [
+    {
+     "accuracy": "{ranged}",
+     "bonus": 0,
+     "dice": "5d6",
+     "on_hit": [
+      {
+       "dc": "{16+key}",
+       "kind": "untyped",
+       "op": "energy",
+       "save": "fort",
+       "target": "other",
+       "value": "17d6"
+      }
+     ],
+     "op": "profile",
+     "ranged": true,
+     "ray_cl": "{level}",
+     "touch": true
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "7ca96f802d10bba0624036b26b6d6d6a48e32cf0bf9a4e8c100070587c29ba81",
+  "spell_level": 6,
+  "tags": [
+   "psychoportation"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Dissipating Touch": {
+  "omits": [
+   "power resistance"
+  ],
+  "params": [
+   "attack"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 1
+   },
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": 0,
+     "dice": "1d6",
+     "op": "profile",
+     "touch": true
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "939758605db7159275c1df906da5afde2c38da425d5c7fae6498e9b822d62e69",
+  "spell_level": 1,
+  "tags": [
+   "teleportation",
+   "psychoportation"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Ectoplasmic Cocoon": {
+  "omits": [
+   "helpless (coup de grace)",
+   "cutting the cocoon frees the subject"
+  ],
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 5
+   },
+   "effects": [
+    {
+     "dc": "{13+key}",
+     "group": "cocoon.skip",
+     "op": "mod",
+     "save": "ref",
+     "stat": "skip",
+     "target": "other",
+     "turns": "{level}",
+     "until": "end",
+     "value": 1
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "febdf29c842dbf30428f5d227a981dffae424072ba2028d22442ae49e506f8f3",
+  "spell_level": 3,
+  "tags": [
+   "metacreativity"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Ego Whip": {
+  "omits": [
+   "1d4 Cha damage"
+  ],
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 3
+   },
+   "effects": [
+    {
+     "cl": "{level}",
+     "dc": "{12+key}",
+     "group": "daze.dazed",
+     "op": "mod",
+     "save": "will",
+     "sr": true,
+     "stat": "dazed",
+     "target": "other",
+     "until": "end",
+     "value": 1
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "dabb674cffc704799e62c310ae11f25d362522b2096e985a4da3928986efc0d0",
+  "spell_level": 2,
+  "tags": [
+   "telepathy"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Empathy": {
+  "omits": [
+   "the bonus applies in the round the manifester stops concentrating: the engine applies it on manifesting",
+   "sensing surface emotions"
+  ],
+  "params": [],
+  "rule": {
+   "cost": {
+    "pp": 1
+   },
+   "effects": [
+    {
+     "group": "empathy.bluff",
+     "op": "mod",
+     "stat": "skill.bluff",
+     "until": "start",
+     "value": 2
+    },
+    {
+     "group": "empathy.diplomacy",
+     "op": "mod",
+     "stat": "skill.diplomacy",
+     "until": "start",
+     "value": 2
+    },
+    {
+     "group": "empathy.intimidate",
+     "op": "mod",
+     "stat": "skill.intimidate",
+     "until": "start",
+     "value": 2
+    },
+    {
+     "group": "empathy.sense_motive",
+     "op": "mod",
+     "stat": "skill.sense_motive",
+     "until": "start",
+     "value": 2
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "94fd1a5c111fb8681a56b3e8944f94e35a6c55db5e5dc4f0d7b619980f02b075",
+  "spell_level": 1,
+  "tags": [
+   "telepathy",
+   "mind_affecting"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Energy Bolt": {
+  "omits": [
+   "energy type chosen: electricity"
+  ],
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 5
+   },
+   "effects": [
+    {
+     "cl": "{level+2}",
+     "dc": "{15+key}",
+     "half": true,
+     "kind": "electricity",
+     "max_range": 120,
+     "op": "energy",
+     "save": "ref",
+     "sr": true,
+     "target": "other",
+     "value": "5d6"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "abf7c478546fd6328362bce60b8093ab403cc0334dce1fae4906c7ff14d03499",
+  "spell_level": 3,
+  "tags": [
+   "psychokinesis"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Energy Current": {
+  "omits": [
+   "energy type chosen: electricity",
+   "later rounds and the arc to a second foe"
+  ],
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 9
+   },
+   "effects": [
+    {
+     "cl": "{level+2}",
+     "dc": "{17+key}",
+     "half": true,
+     "kind": "electricity",
+     "op": "energy",
+     "save": "ref",
+     "sr": true,
+     "target": "other",
+     "value": "9d6"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "650c402c1848d2fc66b9851735ebf60dec2538f90f55c9c3587e795c864ac298",
+  "spell_level": 5,
+  "tags": [
+   "psychokinesis"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Energy Stun": {
+  "omits": [
+   "energy type chosen: electricity",
+   "stun on a failed save (second save)"
+  ],
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 3
+   },
+   "effects": [
+    {
+     "center": "other",
+     "cl": "{level+2}",
+     "dc": "{14+key}",
+     "half": true,
+     "kind": "electricity",
+     "op": "energy",
+     "radius": 5,
+     "save": "ref",
+     "sr": true,
+     "target": "other",
+     "value": "1d6"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "d478207d1d0df09e24bec8b42a27834cfac7c4d774fedc4856bb31203d6f7c1f",
+  "spell_level": 2,
+  "tags": [
+   "psychokinesis"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Enerqy Wave": {
+  "omits": [
+   "energy type chosen: electricity"
+  ],
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 13
+   },
+   "effects": [
+    {
+     "cl": "{level+2}",
+     "cone": 120,
+     "dc": "{19+key}",
+     "half": true,
+     "kind": "electricity",
+     "op": "energy",
+     "save": "ref",
+     "sr": true,
+     "target": "other",
+     "value": "13d6"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "48a3be7550fdbb5bf67a02709a75487e8ac5951a4cfa5f2b3f1626df52193a5e",
+  "spell_level": 7,
+  "tags": [
+   "psychokinesis"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Entangling Ectoplasm": {
+  "omits": [
+   "the ranged touch attack",
+   "Medium or smaller targets only"
+  ],
+  "params": [],
+  "rule": {
+   "cost": {
+    "pp": 1
+   },
+   "effects": [
+    {
+     "group": "entangling_ectoplasm",
+     "op": "entangle",
+     "rounds": 5,
+     "target": "other"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "f84fccc33cd1202012709c580f3b0dc20d114494e58e18452c304f2f43a8f406",
+  "spell_level": 1,
+  "tags": [
+   "creation",
+   "metacreativity"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Exhalation of the Black Dragon": {
+  "params": [
+   "level",
+   "ranged"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 5
+   },
+   "effects": [
+    {
+     "accuracy": "{ranged}",
+     "bonus": 0,
+     "damage_kind": "acid",
+     "dice": "3d6",
+     "op": "profile",
+     "ranged": true,
+     "ray_cl": "{level}",
+     "touch": true
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "8680213456aab3f50a46ff53e86b7bcbc1d9575299c12961b582af7db02dee3b",
+  "spell_level": 3,
+  "tags": [
+   "acid",
+   "psychometabolism"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Fate of One": {
+  "omits": [
+   "attack and skill rerolls"
+  ],
+  "params": [],
+  "rule": {
+   "cost": {
+    "pp": 13
+   },
+   "effects": [
+    {
+     "op": "reroll"
+    }
+   ],
+   "manual": true,
+   "time": "save"
+  },
+  "sha256": "23cfff21549bb5b3a5199d5e84394267d566c39764a84f8599ef64ea423444ba",
+  "spell_level": 7,
+  "tags": [
+   "clairsentience"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Fly, Psionic": {
+  "omits": [
+   "good maneuverability"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 7
+   },
+   "effects": [
+    {
+     "group": "fly.flight",
+     "op": "mod",
+     "stat": "flight",
+     "turns": "{10*level}",
+     "until": "start",
+     "value": 60
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "49fe7da350e22829b9bf8c21b137a29879ad884d8ac850ec3dec36fada751e6b",
+  "spell_level": 4,
+  "tags": [
+   "psychoportation"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Form of Doom": {
+  "omits": [
+   "+4 Strength",
+   "four tentacle attacks (2d8 + half Strength) on a full attack",
+   "frightful presence on a charge",
+   "+10 ft. land speed"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 11
+   },
+   "effects": [
+    {
+     "group": "form_of_doom.ac",
+     "op": "mod",
+     "stat": "ac",
+     "turns": "{level}",
+     "until": "start",
+     "value": 5
+    },
+    {
+     "group": "form_of_doom.dr",
+     "op": "mod",
+     "stat": "dr",
+     "turns": "{level}",
+     "until": "start",
+     "value": 5
+    },
+    {
+     "group": "form_of_doom.climb",
+     "op": "mod",
+     "stat": "skill.climb",
+     "turns": "{level}",
+     "until": "start",
+     "value": 10
+    },
+    {
+     "group": "form_of_doom.jump",
+     "op": "mod",
+     "stat": "skill.jump",
+     "turns": "{level}",
+     "until": "start",
+     "value": 10
+    },
+    {
+     "group": "form_of_doom.disguise",
+     "op": "mod",
+     "stat": "skill.disguise",
+     "turns": "{level}",
+     "until": "start",
+     "value": 10
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "fe328ad7678a3baddad230b4058b9b7b99d82a028b4ceabc2accaa4d65b612c2",
+  "spell_level": 6,
+  "tags": [
+   "psychometabolism"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Graft Weapon": {
+  "params": [],
+  "rule": {
+   "cost": {
+    "pp": 5
+   },
+   "effects": [
+    {
+     "group": "graft.accuracy",
+     "op": "mod",
+     "stat": "accuracy",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "graft.bonus",
+     "op": "mod",
+     "stat": "bonus",
+     "until": "encounter",
+     "value": 1
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "82a4c0a9a95e1c1dadb16a840142effd896b8c0b66198c7911fe50438e869212",
+  "spell_level": 3,
+  "tags": [
+   "psychometabolism"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Hail of Crystals": {
+  "params": [
+   "key",
+   "ranged"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 9
+   },
+   "effects": [
+    {
+     "accuracy": "{ranged}",
+     "bonus": 0,
+     "dice": "5d4",
+     "op": "profile",
+     "ranged": true,
+     "touch": true
+    },
+    {
+     "center": "other",
+     "dc": "{15+key}",
+     "half": true,
+     "kind": "physical",
+     "op": "energy",
+     "radius": 20,
+     "save": "ref",
+     "target": "other",
+     "value": "9d4"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "4fb30ae2346984bc68ec4ffe3b88e8891abcb82af56044cabd72cc03f1fb365a",
+  "spell_level": 5,
+  "tags": [
+   "creation",
+   "metacreativity"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Hammer": {
+  "params": [
+   "attack"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 1
+   },
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": 0,
+     "dice": "1d8",
+     "op": "profile",
+     "touch": true
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "81c046c0040b386d53a125f13aaf55018a65f5d7bea3fc1ca5b3226587a366d7",
+  "spell_level": 1,
+  "tags": [
+   "psychometabolism"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Inertial Barrier": {
+  "omits": [
+   "half damage from falls"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 7
+   },
+   "effects": [
+    {
+     "group": "inertial_barrier.dr",
+     "op": "mod",
+     "stat": "dr",
+     "turns": "{100*level}",
+     "until": "start",
+     "value": 5
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "2f5e818624101590a3f6812fb419de62b485ab4eeb297c5d18265c5795182277",
+  "spell_level": 4,
+  "tags": [
+   "psychokinesis"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Inflict Pain": {
+  "omits": [
+   "skill and ability check penalties"
+  ],
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 3
+   },
+   "effects": [
+    {
+     "cl": "{level}",
+     "group": "inflict_pain.accuracy",
+     "op": "mod",
+     "sr": true,
+     "stat": "accuracy",
+     "target": "other",
+     "turns": "{level}",
+     "until": "end",
+     "value": -2
+    },
+    {
+     "cl": "{level}",
+     "dc": "{12+key}",
+     "group": "inflict_pain.failed",
+     "op": "mod",
+     "save": "will",
+     "sr": true,
+     "stat": "accuracy",
+     "target": "other",
+     "turns": "{level}",
+     "until": "end",
+     "value": -2
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "9a506a64770664bb97262c5e5025aa8f7136bc0d911b9f4d7b991718d88044eb",
+  "spell_level": 2,
+  "tags": [
+   "telepathy",
+   "mind_affecting"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Mental Disruption": {
+  "omits": [
+   "10 ft. radius around you (range not checked)"
+  ],
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 3
+   },
+   "effects": [
+    {
+     "cl": "{level}",
+     "dc": "{12+key}",
+     "group": "daze.dazed",
+     "op": "mod",
+     "save": "will",
+     "sr": true,
+     "stat": "dazed",
+     "target": "other",
+     "until": "end",
+     "value": 1
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "72e87342ed7ff99237c69d67887e9a51f8711d78feed8a7d599f940d70ed76f6",
+  "spell_level": 2,
+  "tags": [
+   "telepathy",
+   "mind_affecting"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Metaphysical Claw": {
+  "omits": [
+   "needs a claw or bite attack: the +1 applies to every attack the fighter makes (the text: one natural weapon)"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 1
+   },
+   "effects": [
+    {
+     "group": "metaphysical_claw.accuracy",
+     "op": "mod",
+     "stat": "accuracy",
+     "turns": "{10*level}",
+     "until": "start",
+     "value": 1
+    },
+    {
+     "group": "metaphysical_claw.bonus",
+     "op": "mod",
+     "stat": "bonus",
+     "turns": "{10*level}",
+     "until": "start",
+     "value": 1
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "f932a47297dfb2ffab6cb3a3b95c6cba8abdac346eec323b905d644ad357f8f7",
+  "spell_level": 1,
+  "tags": [
+   "psychometabolism"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Metaphysical Weapon": {
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 1
+   },
+   "effects": [
+    {
+     "group": "metaphysical.accuracy",
+     "op": "mod",
+     "stat": "accuracy",
+     "turns": "{10*level}",
+     "until": "start",
+     "value": 1
+    },
+    {
+     "group": "metaphysical.bonus",
+     "op": "mod",
+     "stat": "bonus",
+     "turns": "{10*level}",
+     "until": "start",
+     "value": 1
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "32e8c617aea0c2892c499b8352a828e3d306df4c91a5ca413fa154156a5ec92c",
+  "spell_level": 1,
+  "tags": [
+   "metacreativity"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Oak Body": {
+  "omits": [
+   "DR 10/slashing",
+   "immunities",
+   "other oak body traits"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 13
+   },
+   "effects": [
+    {
+     "group": "oak_body.ac",
+     "op": "mod",
+     "stat": "ac",
+     "turns": "{10*level}",
+     "until": "start",
+     "value": 5
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "2ef8d515353010536fb2d46a0774a1245f2afb1baf6857b0897d2b226e07609e",
+  "spell_level": 7,
+  "tags": [
+   "psychometabolism"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Prescience, Offensive": {
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 1
+   },
+   "effects": [
+    {
+     "group": "prescience.bonus",
+     "op": "mod",
+     "stat": "bonus",
+     "turns": "{10*level}",
+     "until": "start",
+     "value": 2
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "dc18b79b1fc09fbab7b264ec85b021fac5c4128025d72eb498bf1afc1e656b6a",
+  "spell_level": 1,
+  "tags": [
+   "clairsentience"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Psionic Blast": {
+  "omits": [
+   "30 ft. cone (range not checked)"
+  ],
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 5
+   },
+   "effects": [
+    {
+     "cl": "{level}",
+     "dc": "{13+key}",
+     "group": "stun.skip",
+     "op": "mod",
+     "save": "will",
+     "sr": true,
+     "stat": "skip",
+     "target": "other",
+     "until": "end",
+     "value": 1
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "833a9e4452c45f3edc3bf3fa45c6660a8e545c8e4da9a94a940b59188dd3d1a6",
+  "spell_level": 3,
+  "tags": [
+   "telepathy",
+   "mind_affecting"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Steadfast Perception": {
+  "omits": [
+   "immunity to figments and glamers (such as invisibility)",
+   "a new saving throw against false sensory input"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 7
+   },
+   "effects": [
+    {
+     "group": "steadfast.spot",
+     "op": "mod",
+     "stat": "skill.spot",
+     "turns": "{100*level}",
+     "until": "start",
+     "value": 6
+    },
+    {
+     "group": "steadfast.search",
+     "op": "mod",
+     "stat": "skill.search",
+     "turns": "{100*level}",
+     "until": "start",
+     "value": 6
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "9209f87f570a9fae39fa7764b3bb8343cd636cd6682b233ce013ab11e58050ff",
+  "spell_level": 4,
+  "tags": [
+   "clairsentience"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Synesthete": {
+  "omits": [
+   "sense chosen: feeling light (the +4 Listen mode and the swift-action shift between senses)",
+   "sight while blinded, and immunity to gaze attacks"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 1
+   },
+   "effects": [
+    {
+     "group": "synesthete.spot",
+     "op": "mod",
+     "stat": "skill.spot",
+     "turns": "{100*level}",
+     "until": "start",
+     "value": 4
+    },
+    {
+     "group": "synesthete.search",
+     "op": "mod",
+     "stat": "skill.search",
+     "turns": "{100*level}",
+     "until": "start",
+     "value": 4
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "a5f8800847c960e5f9c1c1724fcdac0b823ca5d975945654fbbe90e825a9122a",
+  "spell_level": 1,
+  "tags": [
+   "psychometabolism"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Telekinetic Maneuver": {
+  "omits": [
+   "bull rush, disarm and grapple options",
+   "power resistance",
+   "repeat each round while concentrating"
+  ],
+  "params": [
+   "key"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 7
+   },
+   "effects": [
+    {
+     "bonus": "{key}",
+     "follow": {
+      "kind": "physical",
+      "op": "energy",
+      "target": "other",
+      "value": 0
+     },
+     "op": "trip",
+     "target": "other"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "1b020700d5fe50f9c080a9c059c1f4467861e2847e7ccacccbd8cdc62e561ad4",
+  "spell_level": 4,
+  "tags": [
+   "force",
+   "psychokinesis"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Tornado Blast": {
+  "omits": [
+   "relocation 1d4 x 10 ft."
+  ],
+  "params": [
+   "key",
+   "ranged"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 17
+   },
+   "effects": [
+    {
+     "accuracy": "{ranged}",
+     "bonus": 0,
+     "dice": "8d6",
+     "op": "profile",
+     "ranged": true,
+     "touch": true
+    },
+    {
+     "center": "other",
+     "dc": "{19+key}",
+     "half": true,
+     "kind": "physical",
+     "op": "energy",
+     "radius": 40,
+     "save": "ref",
+     "target": "other",
+     "value": "17d6"
+    }
+   ],
+   "full_round": true,
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "a73ab0ab80a2250767a5f99c83f9722850e722e956191d1c76e7fb0426b2db22",
+  "spell_level": 9,
+  "tags": [
+   "psychokinesis"
+  ]
+ },
+ "soulmeld|Magic of Incarnum|Armguards of Disruption": {
+  "params": [
+   "essentia"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "until": "encounter",
+     "value": "{essentia}"
+    },
+    {
+     "op": "mod",
+     "stat": "fort",
+     "until": "encounter",
+     "value": "{essentia}"
+    },
+    {
+     "op": "mod",
+     "stat": "ref",
+     "until": "encounter",
+     "value": "{essentia}"
+    },
+    {
+     "op": "mod",
+     "stat": "will",
+     "until": "encounter",
+     "value": "{essentia}"
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "cae026af5be275444b316a8295e60040ed60e4b8520aab98bbf54996b1288db1"
+ },
+ "soulmeld|Magic of Incarnum|Bluesteel Bracers": {
+  "params": [
+   "essentia"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "bonus",
+     "until": "encounter",
+     "value": "{essentia}"
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "a20e7d789c1fedea23b6bee9aca74c9aa503d385e66350d60ae5a6c2a5aed1e9"
+ },
+ "soulmeld|Magic of Incarnum|Crystal Helm": {
+  "omits": [
+   "+2 Will saves against charm and compulsion"
+  ],
+  "params": [
+   "essentia"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "until": "encounter",
+     "value": "{essentia}"
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "e6e2a9f2845a2fbd110b879081c3ce02034306ff115cf1fa1ebaebf38b433c8a"
+ },
+ "soulmeld|Magic of Incarnum|Dissolving Spittle": {
+  "omits": [
+   "provokes attacks of opportunity",
+   "chakra bind"
+  ],
+  "params": [
+   "essentia",
+   "ranged"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{ranged}",
+     "bonus": 0,
+     "damage_kind": "acid",
+     "dice": "{essentia+1}d6",
+     "max_range": 30,
+     "op": "profile",
+     "ranged": true,
+     "touch": true
+    }
+   ],
+   "time": "main"
+  },
+  "sha256": "e972dfc41fc1d7303ce8e9fa52b175548630389803814c262b1ae21f7cdfe2e1"
+ },
+ "soulmeld|Magic of Incarnum|Impulse Boots": {
+  "omits": [
+   "the shaped benefit"
+  ],
+  "params": [
+   "essentia"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ref",
+     "until": "encounter",
+     "value": "{essentia}"
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "f3810d2b74e47634c9788d1aa99c17c83f7fa0460acff0c2c22152798030f7b8"
+ },
+ "soulmeld|Magic of Incarnum|Incarnate Weapon": {
+  "omits": [
+   "the weapon's alignment descriptor and DR penetration"
+  ],
+  "params": [
+   "essentia"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "accuracy",
+     "until": "encounter",
+     "value": "{essentia}"
+    },
+    {
+     "op": "mod",
+     "stat": "bonus",
+     "until": "encounter",
+     "value": "{essentia}"
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "70adecf156561277b8fb10c919bd70a684611fb0c56be11022e0dda563c63f67"
+ },
+ "soulmeld|Magic of Incarnum|Lightning Gauntlets": {
+  "omits": [
+   "chakra bind"
+  ],
+  "params": [
+   "attack",
+   "essentia"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": 0,
+     "damage_kind": "electricity",
+     "dice": "{essentia+1}d6",
+     "op": "profile",
+     "touch": true
+    }
+   ],
+   "time": "main"
+  },
+  "sha256": "68f75856ecb628681da44e08f3ae650f555fec1223c35c7b9854fcf7cfaba99d"
+ },
+ "soulmeld|Magic of Incarnum|Pauldrons of Health": {
+  "omits": [
+   "the shaped benefit"
+  ],
+  "params": [
+   "essentia"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "fort",
+     "until": "encounter",
+     "value": "{essentia}"
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "56296e974e1807e11c7ec8e25b14495807c6f5d6629f85acd281f1e70896b24a"
+ },
+ "soulmeld|Magic of Incarnum|Pegasus Cloak": {
+  "omits": [
+   "feather fall at all times",
+   "chakra bind (shoulders): flight",
+   "chakra bind (totem): limited flight"
+  ],
+  "params": [
+   "essentia"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "bonus": "enhancement",
+     "op": "mod",
+     "stat": "skill.jump",
+     "until": "encounter",
+     "value": "{2+2*essentia}"
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "3acf211a6228d2e47a3981fe4e48fb4d10234af249d4f771be8ce82e71f27775"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Mystic Rampart": {
+  "omits": [
+   "damage reduction 5/-"
+  ],
+  "params": [
+   "level",
+   "truespeak"
+  ],
+  "rule": {
+   "cooldown": 5,
+   "effects": [
+    {
+     "dc": "{15+2*level}",
+     "effects": [
+      {
+       "group": "mystic_rampart.fort",
+       "op": "mod",
+       "stat": "fort",
+       "turns": 5,
+       "until": "end",
+       "value": 5
+      },
+      {
+       "group": "mystic_rampart.ref",
+       "op": "mod",
+       "stat": "ref",
+       "turns": 5,
+       "until": "end",
+       "value": 5
+      },
+      {
+       "group": "mystic_rampart.will",
+       "op": "mod",
+       "stat": "will",
+       "turns": 5,
+       "until": "end",
+       "value": 5
+      }
+     ],
+     "modifier": "{truespeak}",
+     "op": "check"
+    }
+   ],
+   "manual": true,
+   "provokes": "use spell-like ability",
+   "time": "main"
+  },
+  "sha256": "952b6b9adb809a66d6fd030f726b86b3783208214ad72a4e19e46d631dc5c24b",
+  "spell_level": 6
+ },
+ "utterance|Tome of Magic (Truename Magic)|Seek the Sky, Greater": {
+  "omits": [
+   "perfect maneuverability"
+  ],
+  "params": [
+   "level",
+   "truespeak"
+  ],
+  "rule": {
+   "cooldown": 5,
+   "effects": [
+    {
+     "dc": "{15+2*level}",
+     "effects": [
+      {
+       "group": "seek_the_sky.flight",
+       "op": "mod",
+       "stat": "flight",
+       "turns": 5,
+       "until": "end",
+       "value": 120
+      }
+     ],
+     "modifier": "{truespeak}",
+     "op": "check"
+    }
+   ],
+   "manual": true,
+   "provokes": "use spell-like ability",
+   "time": "main"
+  },
+  "sha256": "fe9b5fbf698a7b705cc672d6a9f1be131402a002b2dbeda5b565dc55461a4251",
+  "spell_level": 5
+ },
+ "utterance|Tome of Magic (Truename Magic)|Strike of Might": {
+  "omits": [
+   "applies to the next weapon damage roll only, not multiplied on a crit"
+  ],
+  "params": [
+   "level",
+   "truespeak"
+  ],
+  "rule": {
+   "cooldown": 1,
+   "effects": [
+    {
+     "dc": "{15+2*level}",
+     "effects": [
+      {
+       "group": "strike_of_might.bonus",
+       "op": "mod",
+       "stat": "bonus",
+       "until": "end",
+       "value": 10
+      }
+     ],
+     "modifier": "{truespeak}",
+     "op": "check"
+    }
+   ],
+   "manual": true,
+   "provokes": "use spell-like ability",
+   "time": "main"
+  },
+  "sha256": "aab4f378d984cec2578bee42e504f113b77a2897b52037a9d14be21cb08b7ebd",
+  "spell_level": 2
+ },
+ "vestige|Tome of Magic (Pact Magic)|Amon": {
+  "omits": [
+   "line area (one target in the engine)",
+   "darkvision",
+   "ram attack"
+  ],
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "Fire Breath": {
+    "cooldown": 5,
+    "effects": [
+     {
+      "dc": "{10+level//2+key}",
+      "half": true,
+      "kind": "fire",
+      "op": "energy",
+      "save": "ref",
+      "target": "other",
+      "value": "{level}d6"
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
+  "sha256": "28c15af1b275339155da8576696fffe453da66879db2d095abeca499bf5040ff"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Balam": {
+  "omits": [
+   "Balam's Cunning on attacks and skill checks",
+   "Prescience on initiative",
+   "Weapon Finesse"
+  ],
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "Balam's Cunning": {
+    "cooldown": 5,
+    "effects": [
+     {
+      "op": "reroll"
+     }
+    ],
+    "prepared": true,
+    "time": "save"
+   },
+   "Icy Glare": {
+    "effects": [
+     {
+      "dc": "{10+level//2+key}",
+      "kind": "cold",
+      "op": "energy",
+      "save": "will",
+      "target": "other",
+      "value": "2d6"
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   },
+   "Prescience": {
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "ref",
+      "until": "encounter",
+      "value": "{level//4}"
+     },
+     {
+      "op": "mod",
+      "stat": "ac",
+      "until": "encounter",
+      "value": "{level//4}"
+     }
+    ],
+    "time": "initial"
+   }
+  },
+  "sha256": "ae6c93c62832523f65f94fd26aaf154dee5da3529ea1d4c3a424c950af28fb29"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Buer": {
+  "omits": [
+   "healing another creature by touch",
+   "the at-will 1-point cure",
+   "fast healing",
+   "Track"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "Healing Gift": {
+    "cooldown": 5,
+    "effects": [
+     {
+      "op": "heal",
+      "value": "{dice(1,8,min(level,10))}"
+     }
+    ],
+    "full_round": true,
+    "manual": true,
+    "time": "main"
+   }
+  },
+  "sha256": "7d87108e96373ded0d42e68c3f640de4a84c3a5513380b14d238cf8bbadb5858"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Dahlver-Nar": {
+  "omits": [
+   "Maddening Moan (area daze)",
+   "Shield Self",
+   "Mad Soul immunities"
+  ],
+  "params": [
+   "con"
+  ],
+  "rule": {
+   "Natural Armor": {
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "ac",
+      "until": "encounter",
+      "value": "{max(con,0)//2}"
+     }
+    ],
+    "time": "initial"
+   }
+  },
+  "sha256": "a8c8d844019b89f8cb623e6481edccafc75bd912106cb4baf8db9a57626d6b43"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Eligor": {
+  "omits": [
+   "Chromatic Strike",
+   "+4 Strength",
+   "mounted feats"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "Eligor's Resilience": {
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "ac",
+      "until": "encounter",
+      "value": "{min(3+level//16+level//20,5)}"
+     }
+    ],
+    "time": "initial"
+   }
+  },
+  "sha256": "8977ae69557a4e60c6f1f36a676155f7dc182c1a0fe30f2044992e7707c206ba"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Focalor": {
+  "omits": [
+   "Aura of Sadness",
+   "Focalor's Breath",
+   "water breathing"
+  ],
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "Lightning Strike": {
+    "effects": [
+     {
+      "dc": "{10+level//2+key}",
+      "half": true,
+      "kind": "electricity",
+      "max_range": "{10*level}",
+      "op": "energy",
+      "save": "ref",
+      "target": "other",
+      "value": "{3+max(level-5,0)//3}d6"
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
+  "sha256": "4e6fcc09fa9db873a233ee19dddd75a9be31735336e7af9108b37f984ada4689"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Geryon": {
+  "omits": [
+   "All-Around Vision",
+   "See in Darkness",
+   "Swift Flight"
+  ],
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "Acidic Gaze": {
+    "effects": [
+     {
+      "center": "other",
+      "dc": "{10+level//2+key}",
+      "kind": "acid",
+      "op": "energy",
+      "radius": 30,
+      "save": "will",
+      "target": "other",
+      "value": "2d6"
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
+  "sha256": "d5a2c3b28c415848264d8176737a73541c49d0503a639f9dd46368abbc7d5b36"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Orthos": {
+  "omits": [
+   "displacement does not apply to attackers that locate you without sight",
+   "whirlwind breath knockdown and push",
+   "Blindsight",
+   "Whispering Wind"
+  ],
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "Displacement": {
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "concealment",
+      "until": "encounter",
+      "value": 50
+     }
+    ],
+    "time": "initial"
+   },
+   "Whirlwind Breath": {
+    "cooldown": 5,
+    "effects": [
+     {
+      "cone": 60,
+      "dc": "{10+level//2+key}",
+      "half": true,
+      "kind": "physical",
+      "op": "energy",
+      "save": "ref",
+      "target": "other",
+      "value": "{level}d6"
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
+  "sha256": "d02679e6ebc4fdba200bb65ac6d50746f671d9c2fc8a24af7b42d855dfb8a148"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Otiax": {
+  "omits": [
+   "Air Blast",
+   "Open Portal",
+   "Unlock"
+  ],
+  "params": [],
+  "rule": {
+   "Concealing Mist": {
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "concealment",
+      "until": "encounter",
+      "value": 20
+     }
+    ],
+    "time": "initial"
+   }
+  },
+  "sha256": "bec6947068e43c4fd0b93a8e6d9cf4558aa90f7b2118207dd692869eee646f2f"
+ }
+}

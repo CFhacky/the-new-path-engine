@@ -1,0 +1,2770 @@
+format = "gladius.module"
+# Magic Item Compendium (D&D 3.5e RAW + 2007-04 Official Errata)
+# Specific Armors (27), Specific Shields (7), Specific Weapons (69),
+# Armor/Shield Augment Crystals (50), Weapon Augment Crystals (46) = 199 items
+
+# ============================================================================
+# Specific Armors (27)
+# ============================================================================
+
+[[equipment]]
+id = "Armor of the Fallen Leaves"
+name = "Armor of the Fallen Leaves"
+cost_gp = 17350.0
+weight_lb = 15.0
+armor_bonus = 6
+max_dex_bonus = 3
+armor_check_penalty = -3
+arcane_failure_percent = 25
+type_tags = ["Armor", "Medium", "Magic", "Nonmetal", "Specific", "Relic"]
+slot = "body"
+base_item = "Breastplate"
+page = 16
+summary = "+1 wild breastplate (nonmetal, usable by druids); functions for NG, LN, N, CN, or NE wearers. Relic of Obad-Hai or Ehlonna (True Believer + 11 HD or 6th-level divine spell slot): 1/day scatter leaves and move as gaseous form for up to 30 minutes."
+
+[[equipment]]
+id = "Bearskin Armor"
+name = "Bearskin Armor"
+cost_gp = 14350.0
+weight_lb = 30.0
+armor_bonus = 6
+max_dex_bonus = 3
+armor_check_penalty = -3
+arcane_failure_percent = 25
+type_tags = ["Armor", "Medium", "Magic", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Breastplate"
+page = 16
+summary = "+1 breastplate (nonmetal, usable by druids); +2 competence bonus on grapple checks; 1/day +4 enhancement bonus to Constitution for 9 minutes; 2/day scent for 5 rounds; 3/day sprout claws dealing 1d6 damage (Medium) with +5 ft. reach for 5 rounds."
+
+[[equipment]]
+id = "Dragonrider Armor (Black)"
+name = "Dragonrider Armor (Black)"
+cost_gp = 18300.0
+weight_lb = 50.0
+armor_bonus = 9
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Dragonhide", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+material = "Dragonhide"
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Resistance to Acid 10" }, source = { source = "Magic Item Compendium, p.17", reason = "Dragonrider Armor (Black)" } },
+]
+page = 17
+summary = "+1 dragonhide full plate (nonmetal, usable by druids); grants resistance to acid 10, +5 competence bonus on Ride checks when riding a black dragon, and continuous feather fall if falling more than 5 ft."
+
+[[equipment]]
+id = "Dragonrider Armor (Blue)"
+name = "Dragonrider Armor (Blue)"
+cost_gp = 18300.0
+weight_lb = 50.0
+armor_bonus = 9
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Dragonhide", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+material = "Dragonhide"
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Resistance to Electricity 10" }, source = { source = "Magic Item Compendium, p.17", reason = "Dragonrider Armor (Blue)" } },
+]
+page = 17
+summary = "+1 dragonhide full plate (nonmetal, usable by druids); grants resistance to electricity 10, +5 competence bonus on Ride checks when riding a blue dragon, and continuous feather fall if falling more than 5 ft."
+
+[[equipment]]
+id = "Dragonrider Armor (Green)"
+name = "Dragonrider Armor (Green)"
+cost_gp = 18300.0
+weight_lb = 50.0
+armor_bonus = 9
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Dragonhide", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+material = "Dragonhide"
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Resistance to Acid 10" }, source = { source = "Magic Item Compendium, p.17", reason = "Dragonrider Armor (Green)" } },
+]
+page = 17
+summary = "+1 dragonhide full plate (nonmetal, usable by druids); grants resistance to acid 10, +5 competence bonus on Ride checks when riding a green dragon, and continuous feather fall if falling more than 5 ft."
+
+[[equipment]]
+id = "Dragonrider Armor (Red)"
+name = "Dragonrider Armor (Red)"
+cost_gp = 18300.0
+weight_lb = 50.0
+armor_bonus = 9
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Dragonhide", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+material = "Dragonhide"
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Resistance to Fire 10" }, source = { source = "Magic Item Compendium, p.17", reason = "Dragonrider Armor (Red)" } },
+]
+page = 17
+summary = "+1 dragonhide full plate (nonmetal, usable by druids); grants resistance to fire 10, +5 competence bonus on Ride checks when riding a red dragon, and continuous feather fall if falling more than 5 ft."
+
+[[equipment]]
+id = "Dragonrider Armor (White)"
+name = "Dragonrider Armor (White)"
+cost_gp = 18300.0
+weight_lb = 50.0
+armor_bonus = 9
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Dragonhide", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+material = "Dragonhide"
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Resistance to Cold 10" }, source = { source = "Magic Item Compendium, p.17", reason = "Dragonrider Armor (White)" } },
+]
+page = 17
+summary = "+1 dragonhide full plate (nonmetal, usable by druids); grants resistance to cold 10, +5 competence bonus on Ride checks when riding a white dragon, and continuous feather fall if falling more than 5 ft."
+
+[[equipment]]
+id = "Dragonrider Armor (Brass)"
+name = "Dragonrider Armor (Brass)"
+cost_gp = 18300.0
+weight_lb = 50.0
+armor_bonus = 9
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Dragonhide", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+material = "Dragonhide"
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Resistance to Fire 10" }, source = { source = "Magic Item Compendium, p.17", reason = "Dragonrider Armor (Brass)" } },
+]
+page = 17
+summary = "+1 dragonhide full plate (nonmetal, usable by druids); grants resistance to fire 10, +5 competence bonus on Ride checks when riding a brass dragon, and continuous feather fall if falling more than 5 ft."
+
+[[equipment]]
+id = "Dragonrider Armor (Bronze)"
+name = "Dragonrider Armor (Bronze)"
+cost_gp = 18300.0
+weight_lb = 50.0
+armor_bonus = 9
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Dragonhide", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+material = "Dragonhide"
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Resistance to Electricity 10" }, source = { source = "Magic Item Compendium, p.17", reason = "Dragonrider Armor (Bronze)" } },
+]
+page = 17
+summary = "+1 dragonhide full plate (nonmetal, usable by druids); grants resistance to electricity 10, +5 competence bonus on Ride checks when riding a bronze dragon, and continuous feather fall if falling more than 5 ft."
+
+[[equipment]]
+id = "Dragonrider Armor (Copper)"
+name = "Dragonrider Armor (Copper)"
+cost_gp = 18300.0
+weight_lb = 50.0
+armor_bonus = 9
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Dragonhide", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+material = "Dragonhide"
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Resistance to Acid 10" }, source = { source = "Magic Item Compendium, p.17", reason = "Dragonrider Armor (Copper)" } },
+]
+page = 17
+summary = "+1 dragonhide full plate (nonmetal, usable by druids); grants resistance to acid 10, +5 competence bonus on Ride checks when riding a copper dragon, and continuous feather fall if falling more than 5 ft."
+
+[[equipment]]
+id = "Dragonrider Armor (Gold)"
+name = "Dragonrider Armor (Gold)"
+cost_gp = 18300.0
+weight_lb = 50.0
+armor_bonus = 9
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Dragonhide", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+material = "Dragonhide"
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Resistance to Fire 10" }, source = { source = "Magic Item Compendium, p.17", reason = "Dragonrider Armor (Gold)" } },
+]
+page = 17
+summary = "+1 dragonhide full plate (nonmetal, usable by druids); grants resistance to fire 10, +5 competence bonus on Ride checks when riding a gold dragon, and continuous feather fall if falling more than 5 ft."
+
+[[equipment]]
+id = "Dragonrider Armor (Silver)"
+name = "Dragonrider Armor (Silver)"
+cost_gp = 18300.0
+weight_lb = 50.0
+armor_bonus = 9
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Dragonhide", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+material = "Dragonhide"
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Resistance to Cold 10" }, source = { source = "Magic Item Compendium, p.17", reason = "Dragonrider Armor (Silver)" } },
+]
+page = 17
+summary = "+1 dragonhide full plate (nonmetal, usable by druids); grants resistance to cold 10, +5 competence bonus on Ride checks when riding a silver dragon, and continuous feather fall if falling more than 5 ft."
+
+[[equipment]]
+id = "Earthplate Armor"
+name = "Earthplate Armor"
+cost_gp = 41650.0
+weight_lb = 70.0
+armor_bonus = 9
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+page = 17
+summary = "+1 full plate (stone/earthplate, 70 lb); 1/day activate to gain stoneskin (CL 9th) and tremorsense 5 ft. for 90 minutes."
+
+[[equipment]]
+id = "Electric Eel Hide"
+name = "Electric Eel Hide"
+cost_gp = 14165.0
+weight_lb = 25.0
+armor_bonus = 4
+max_dex_bonus = 4
+armor_check_penalty = -2
+arcane_failure_percent = 20
+type_tags = ["Armor", "Medium", "Magic", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Hide"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "Magic Item Compendium, p.17", reason = "Electric Eel Hide" }, bonus_type = "Competence" } }, source = { source = "Magic Item Compendium, p.17", reason = "Electric Eel Hide" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Escape Artist", operation = "add", value = { numerator = 5, denominator = 1 }, source = { source = "Magic Item Compendium, p.17", reason = "Electric Eel Hide" }, bonus_type = "Competence" } }, source = { source = "Magic Item Compendium, p.17", reason = "Electric Eel Hide" } },
+]
+page = 17
+summary = "+1 buoyant slick hide armor (nonmetal; no armor check penalty on Swim checks, +2 competence on Swim, +5 competence on Escape Artist); 3/day surround yourself with an electricity field for 5 rounds dealing 1d6 electricity damage to melee attackers, or discharge to deal 5d6 electricity on a touch attack or 2d6 underwater adjacent burst."
+
+[[equipment]]
+id = "Exoskeleton Armor"
+name = "Exoskeleton Armor"
+cost_gp = 21350.0
+weight_lb = 30.0
+armor_bonus = 6
+max_dex_bonus = 3
+armor_check_penalty = -3
+arcane_failure_percent = 25
+type_tags = ["Armor", "Medium", "Magic", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Breastplate"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "DR.bludgeoning", operation = "add", value = { numerator = 5, denominator = 1 }, source = { source = "Magic Item Compendium, p.18", reason = "Exoskeleton Armor" } } }, source = { source = "Magic Item Compendium, p.18", reason = "Exoskeleton Armor" } },
+]
+page = 18
+summary = "+1 breastplate (bone, nonmetal); grants damage reduction 5/bludgeoning."
+
+[[equipment]]
+id = "Foxhide Armor"
+name = "Foxhide Armor"
+cost_gp = 10160.0
+weight_lb = 15.0
+armor_bonus = 3
+max_dex_bonus = 6
+armor_check_penalty = 0
+arcane_failure_percent = 10
+type_tags = ["Armor", "Light", "Magic", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Leather"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "Magic Item Compendium, p.18", reason = "Foxhide Armor" }, bonus_type = "Competence" } }, source = { source = "Magic Item Compendium, p.18", reason = "Foxhide Armor" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "Magic Item Compendium, p.18", reason = "Foxhide Armor" }, bonus_type = "Competence" } }, source = { source = "Magic Item Compendium, p.18", reason = "Foxhide Armor" } },
+]
+page = 18
+summary = "+1 leather armor (nonmetal); +2 competence bonus on Hide and Move Silently checks; 1/day fox's cunning (CL 9th); 3/day pass without trace (CL 9th); 2/day scent for 5 rounds."
+
+[[equipment]]
+id = "Ghoul Shell Armor"
+name = "Ghoul Shell Armor"
+cost_gp = 10160.0
+weight_lb = 15.0
+armor_bonus = 3
+max_dex_bonus = 6
+armor_check_penalty = 0
+arcane_failure_percent = 10
+type_tags = ["Armor", "Light", "Magic", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Leather"
+page = 18
+summary = "+1 leather armor (nonmetal); 3/day make a touch attack replicating ghoul touch (CL 12th, Fortitude DC 15 negates)."
+
+[[equipment]]
+id = "Hawkfeather Armor"
+name = "Hawkfeather Armor"
+cost_gp = 12175.0
+weight_lb = 20.0
+armor_bonus = 4
+max_dex_bonus = 5
+armor_check_penalty = 0
+arcane_failure_percent = 15
+type_tags = ["Armor", "Light", "Magic", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Studded Leather"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 5, denominator = 1 }, source = { source = "Magic Item Compendium, p.19", reason = "Hawkfeather Armor" }, bonus_type = "Competence" } }, source = { source = "Magic Item Compendium, p.19", reason = "Hawkfeather Armor" } },
+]
+page = 19
+summary = "+1 studded leather armor (nonmetal); +5 competence bonus on Spot checks; 1/day eagle's splendor (CL 9th); 3/day sprout wings granting a 60-ft. fly speed (good) for 5 rounds."
+
+[[equipment]]
+id = "Kyton Armor"
+name = "Kyton Armor"
+cost_gp = 13100.0
+weight_lb = 12.0
+armor_bonus = 5
+max_dex_bonus = 6
+armor_check_penalty = 0
+arcane_failure_percent = 10
+type_tags = ["Armor", "Light", "Mithral", "Magic", "Specific"]
+slot = "body"
+base_item = "Chain Shirt"
+material = "Mithral"
+page = 19
+summary = "+1 mithral shirt; 1/round as a swift command action animate one of its five chains to make a melee attack at full BAB (+1 magic enhancement, 1d6 bludgeoning damage, no Str bonus)."
+
+[[equipment]]
+id = "Millennial Chainmail"
+name = "Millennial Chainmail"
+cost_gp = 8150.0
+weight_lb = 20.0
+armor_bonus = 6
+max_dex_bonus = 4
+armor_check_penalty = -2
+arcane_failure_percent = 20
+type_tags = ["Armor", "Light", "Mithral", "Magic", "Specific", "Relic"]
+slot = "body"
+base_item = "Chainmail"
+material = "Mithral"
+page = 20
+summary = "+1 mithral chainmail (treated as light armor); functions for CG, NG, or CN wearers. Relic of Corellon Larethian (True Believer + 7 HD or 4th-level divine spell slot): grants fast healing 3 while in brighter than shadowy illumination."
+
+[[equipment]]
+id = "Mithralmist Shirt"
+name = "Mithralmist Shirt"
+cost_gp = 3400.0
+weight_lb = 10.0
+armor_bonus = 5
+max_dex_bonus = 6
+armor_check_penalty = 0
+arcane_failure_percent = 10
+type_tags = ["Armor", "Light", "Mithral", "Magic", "Specific"]
+slot = "body"
+base_item = "Chain Shirt"
+material = "Mithral"
+page = 20
+summary = "+1 mithral shirt; 7/day as a swift mental action fill your space with silver mist granting concealment (20% miss chance) for 1 minute without obscuring your own vision."
+
+[[equipment]]
+id = "Owlfeather Armor"
+name = "Owlfeather Armor"
+cost_gp = 8160.0
+weight_lb = 15.0
+armor_bonus = 3
+max_dex_bonus = 6
+armor_check_penalty = 0
+arcane_failure_percent = 10
+type_tags = ["Armor", "Light", "Magic", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Leather"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "Magic Item Compendium, p.20", reason = "Owlfeather Armor" }, bonus_type = "Competence" } }, source = { source = "Magic Item Compendium, p.20", reason = "Owlfeather Armor" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "Magic Item Compendium, p.20", reason = "Owlfeather Armor" }, bonus_type = "Competence" } }, source = { source = "Magic Item Compendium, p.20", reason = "Owlfeather Armor" } },
+]
+page = 20
+summary = "+1 leather armor (nonmetal); +2 competence bonus on Listen and Move Silently checks; 1/day owl's wisdom (CL 9th); 2/day +5 competence bonus on Spot checks in shadowy illumination for 10 minutes; 3/day sprout wings granting a 40-ft. fly speed (good) for 5 rounds."
+
+[[equipment]]
+id = "Serpent Armor"
+name = "Serpent Armor"
+cost_gp = 12160.0
+weight_lb = 15.0
+armor_bonus = 3
+max_dex_bonus = 6
+armor_check_penalty = 0
+arcane_failure_percent = 10
+type_tags = ["Armor", "Light", "Magic", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Leather"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Reflex", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Magic Item Compendium, p.20", reason = "Serpent Armor" }, bonus_type = "Resistance" } }, source = { source = "Magic Item Compendium, p.20", reason = "Serpent Armor" } },
+  { phase = "equipment", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "combat_reflexes" }, ignore_prerequisites = true }, source = { source = "Magic Item Compendium, p.20", reason = "Serpent Armor" } },
+]
+page = 20
+summary = "+1 leather armor (nonmetal); grants a +1 resistance bonus on Reflex saves and the benefit of the Combat Reflexes feat while worn."
+
+[[equipment]]
+id = "Tigerskin Armor"
+name = "Tigerskin Armor"
+cost_gp = 17100.0
+weight_lb = 25.0
+armor_bonus = 5
+max_dex_bonus = 6
+armor_check_penalty = 0
+arcane_failure_percent = 10
+type_tags = ["Armor", "Light", "Mithral", "Magic", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Chain Shirt"
+material = "Mithral"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "Magic Item Compendium, p.22", reason = "Tigerskin Armor" }, bonus_type = "Competence" } }, source = { source = "Magic Item Compendium, p.22", reason = "Tigerskin Armor" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "Magic Item Compendium, p.22", reason = "Tigerskin Armor" }, bonus_type = "Competence" } }, source = { source = "Magic Item Compendium, p.22", reason = "Tigerskin Armor" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "Magic Item Compendium, p.22", reason = "Tigerskin Armor" }, bonus_type = "Competence" } }, source = { source = "Magic Item Compendium, p.22", reason = "Tigerskin Armor" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "Magic Item Compendium, p.22", reason = "Tigerskin Armor" }, bonus_type = "Competence" } }, source = { source = "Magic Item Compendium, p.22", reason = "Tigerskin Armor" } },
+]
+page = 22
+summary = "+1 mithral shirt covered in tiger pelt (usable by druids); +2 competence bonus on Climb, Hide, Jump, and Move Silently checks; 1/day +4 enhancement bonus to Dexterity for 9 minutes; 2/day scent for 5 rounds; 3/day sprout claws dealing 1d4 damage (Medium) with +5 ft. reach for 5 rounds; special properties function in wild shape (except armor bonus)."
+
+[[equipment]]
+id = "Vampire Hide Armor"
+name = "Vampire Hide Armor"
+cost_gp = 21175.0
+weight_lb = 30.0
+armor_bonus = 4
+max_dex_bonus = 5
+armor_check_penalty = 0
+arcane_failure_percent = 15
+type_tags = ["Armor", "Light", "Magic", "Specific"]
+slot = "body"
+base_item = "Studded Leather"
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Damage Reduction 5/silver or magic" }, source = { source = "Magic Item Compendium, p.22", reason = "Vampire Hide Armor" } },
+]
+page = 22
+summary = "+1 studded leather armor; grants damage reduction 5/silver or magic."
+
+[[equipment]]
+id = "Wight Armor"
+name = "Wight Armor"
+cost_gp = 14175.0
+weight_lb = 20.0
+armor_bonus = 4
+max_dex_bonus = 5
+armor_check_penalty = 0
+arcane_failure_percent = 15
+type_tags = ["Armor", "Light", "Magic", "Specific"]
+slot = "body"
+base_item = "Studded Leather"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 5, denominator = 1 }, source = { source = "Magic Item Compendium, p.22", reason = "Wight Armor" }, bonus_type = "Competence" } }, source = { source = "Magic Item Compendium, p.22", reason = "Wight Armor" } },
+]
+page = 22
+summary = "+1 shadow studded leather armor (+5 competence bonus on Hide checks); 3/day touched creature gains hide from undead and darkvision 60 ft. for 1 hour."
+
+[[equipment]]
+id = "Zombie Hide Armor"
+name = "Zombie Hide Armor"
+cost_gp = 16165.0
+weight_lb = 25.0
+armor_bonus = 4
+max_dex_bonus = 4
+armor_check_penalty = -2
+arcane_failure_percent = 20
+type_tags = ["Armor", "Medium", "Magic", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Hide"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "DR.slashing", operation = "add", value = { numerator = 5, denominator = 1 }, source = { source = "Magic Item Compendium, p.23", reason = "Zombie Hide Armor" } } }, source = { source = "Magic Item Compendium, p.23", reason = "Zombie Hide Armor" } },
+]
+page = 23
+summary = "+1 hide armor (nonmetal); grants damage reduction 5/slashing."
+
+# ============================================================================
+# Specific Shields (7)
+# ============================================================================
+
+[[equipment]]
+id = "Barricade Buckler"
+name = "Barricade Buckler"
+cost_gp = 4165.0
+weight_lb = 5.0
+armor_bonus = 2
+armor_check_penalty = 0
+arcane_failure_percent = 5
+type_tags = ["Shield", "Buckler", "Magic", "Specific"]
+slots = 0
+slot = "shield"
+base_item = "Buckler"
+page = 16
+summary = "+1 buckler; 3/day creates a vertical 10-ft.-square wall of force (CL 9th) within 30 ft. for 1 minute or until dismissed as a swift action."
+
+[[equipment]]
+id = "Overhead Shield"
+name = "Overhead Shield"
+cost_gp = 24170.0
+weight_lb = 15.0
+armor_bonus = 3
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy", "Magic", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "shield"
+base_item = "Heavy Steel Shield"
+page = 20
+summary = "+1 heavy steel shield; 1/day hold overhead to create a horizontal 20-ft.-radius wall of force (CL 10th) hovering 5 ft. above for up to 10 rounds while concentrating with your shield arm raised."
+
+[[equipment]]
+id = "Shield of Mercy"
+name = "Shield of Mercy"
+cost_gp = 2170.0
+weight_lb = 15.0
+armor_bonus = 3
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy", "Magic", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "shield"
+base_item = "Heavy Steel Shield"
+page = 21
+summary = "+1 heavy steel shield; expend a smite attempt to heal a touched creature for damage equal to your smite bonus damage (plus any Wisdom item enhancement bonus you wear)."
+
+[[equipment]]
+id = "Shield of the Resolute"
+name = "Shield of the Resolute"
+cost_gp = 5520.0
+weight_lb = 7.0
+armor_bonus = 3
+armor_check_penalty = 0
+arcane_failure_percent = 5
+type_tags = ["Shield", "Heavy", "Mithral", "Magic", "Specific", "Relic"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "shield"
+base_item = "Heavy Steel Shield"
+material = "Mithral"
+page = 21
+summary = "+1 light fortification mithral heavy shield; functions for LG, LN, or NG wearers. Relic of Moradin (True Believer + 7 HD or 4th-level divine spell slot): gaze attack against goblinoids and giants within 30 ft. (Will DC 17 or shaken if HD >= yours, else frightened for 2 rounds; 24-hour immunity on save)."
+
+[[equipment]]
+id = "Shield of the Severed Hand"
+name = "Shield of the Severed Hand"
+cost_gp = 4657.0
+weight_lb = 10.0
+armor_bonus = 4
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy", "Magic", "Nonmetal", "Specific", "Relic"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "shield"
+base_item = "Heavy Wooden Shield"
+page = 22
+summary = "+2 heavy wooden shield; functions for CE, NE, or CN wearers. Relic of Gruumsh (True Believer + 7 HD or 4th-level divine spell slot): immediate bull rush (+4 Str, cannot fall prone on failure) against an adjacent melee attacker."
+
+[[equipment]]
+id = "Wight Hide Shield"
+name = "Wight Hide Shield"
+cost_gp = 9159.0
+weight_lb = 6.0
+armor_bonus = 2
+armor_check_penalty = 0
+arcane_failure_percent = 5
+type_tags = ["Shield", "Light", "Magic", "Specific"]
+damage = "1d3"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "shield"
+base_item = "Light Steel Shield"
+page = 23
+summary = "+1 light steel shield; shield bash target must succeed on Fortitude DC 14 or gain 1 negative level (max 3/day)."
+
+[[equipment]]
+id = "Wrapped Tower"
+name = "Wrapped Tower"
+cost_gp = 6180.0
+weight_lb = 45.0
+armor_bonus = 5
+max_dex_bonus = 2
+armor_check_penalty = -9
+arcane_failure_percent = 50
+type_tags = ["Shield", "Tower", "Magic", "Specific"]
+slot = "shield"
+base_item = "Tower Shield"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT.MELEE", operation = "add", value = { numerator = -2, denominator = 1 }, source = { source = "Magic Item Compendium, p.24", reason = "Wrapped Tower" } } }, source = { source = "Magic Item Compendium, p.24", reason = "Wrapped Tower" } },
+]
+page = 24
+summary = "+1 tower shield (-2 penalty on melee attack rolls); 1/day when used for total cover, creatures in front of it must succeed on Will DC 16 or be paralyzed with fear for 1d4 rounds."
+
+# ============================================================================
+# Specific Weapons (69)
+# ============================================================================
+
+[[equipment]]
+id = "Arrow of Biting"
+name = "Arrow of Biting"
+cost_gp = 506.0
+weight_lb = 0.15
+type_tags = ["Ammunition", "Arrow", "Magic", "Specific", "Individual"]
+slot = "none"
+base_item = "Arrow"
+page = 46
+summary = "+1 arrow; delivers injury poison on hit (Fortitude DC 16, 1d6 Con/1d6 Con)."
+
+[[equipment]]
+id = "Bolt of Biting"
+name = "Bolt of Biting"
+cost_gp = 506.0
+weight_lb = 0.1
+type_tags = ["Ammunition", "Bolt", "Magic", "Specific", "Individual"]
+slot = "none"
+base_item = "Crossbow Bolt"
+page = 46
+summary = "+1 crossbow bolt; delivers injury poison on hit (Fortitude DC 16, 1d6 Con/1d6 Con)."
+
+[[equipment]]
+id = "Fountainhead Arrow"
+name = "Fountainhead Arrow"
+cost_gp = 306.0
+weight_lb = 0.15
+type_tags = ["Ammunition", "Arrow", "Magic", "Specific", "Individual"]
+slot = "none"
+base_item = "Arrow"
+page = 52
+summary = "Arrow aimed at a flat surface (AC 5); creates an acid geyser dealing 2d8 acid damage in a 10-ft.-radius burst each round for 3 rounds (Reflex DC 14 half)."
+
+[[equipment]]
+id = "Fountainhead Bolt"
+name = "Fountainhead Bolt"
+cost_gp = 306.0
+weight_lb = 0.1
+type_tags = ["Ammunition", "Bolt", "Magic", "Specific", "Individual"]
+slot = "none"
+base_item = "Crossbow Bolt"
+page = 52
+summary = "Crossbow bolt aimed at a flat surface (AC 5); creates an acid geyser dealing 2d8 acid damage in a 10-ft.-radius burst each round for 3 rounds (Reflex DC 14 half)."
+
+[[equipment]]
+id = "Raptor Arrow"
+name = "Raptor Arrow"
+cost_gp = 6006.0
+weight_lb = 0.15
+type_tags = ["Ammunition", "Arrow", "Magic", "Specific", "Individual", "Relic"]
+slot = "none"
+base_item = "Arrow"
+page = 56
+summary = "+1 returning arrow (never destroyed, flies back to bow); functions for LG, NG, CG, or N wielders. Relic of Ehlonna (True Believer + 7 HD or 4th-level divine spell slot): gains the bane property against any creature at which it is fired."
+
+[[equipment]]
+id = "Assassin Whip"
+name = "Assassin Whip"
+cost_gp = 5301.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Exotic", "Reach", "Finesseable", "Slashing", "Nonlethal", "Magic", "Specific"]
+damage = "1d3"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Whip"
+base_item = "Whip"
+page = 46
+summary = "+1 whip (15-ft. reach); 2/day free action on hit against a Medium or smaller grounded target entangles it with vegetation dealing 2d6 damage/round for 3 rounds (DC 20 Str or Escape Artist full-round action ends)."
+
+[[equipment]]
+id = "Axe of Ancestral Virtue"
+name = "Axe of Ancestral Virtue"
+cost_gp = 8530.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Exotic", "Martial", "Slashing", "Adamantine", "Magic", "Specific", "Relic"]
+damage = "1d10"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Dwarven Waraxe"
+base_item = "Dwarven Waraxe"
+material = "Adamantine"
+page = 46
+summary = "+1 keen adamantine dwarven waraxe (can be wielded one-handed with Exotic Weapon Proficiency and Str 13); functions for LG, LN, or NG wielders. Relic of Moradin (True Believer + 11 HD or 6th-level divine spell slot): intelligent (LN; Int 10, Wis 17, Cha 17; speech, telepathy, darkvision 120 ft., Ego 17), casts bless, cure moderate wounds (wielder), and faerie fire 3/day each."
+
+[[equipment]]
+id = "Axe of the Sea Reavers"
+name = "Axe of the Sea Reavers"
+cost_gp = 10320.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d12"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Greataxe"
+base_item = "Greataxe"
+page = 47
+summary = "+1 greataxe; wielder floats on water regardless of load; 1/day +2 morale bonus on attacks, damage, saves, skill checks, and ability checks to you and allies within 15 ft. for 1 round; 1/day panic enemies within 15 ft. (Will DC 16 negates)."
+
+[[equipment]]
+id = "Bladed Crossbow"
+name = "Bladed Crossbow"
+cost_gp = 4660.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Ranged", "Melee", "Simple", "Martial", "Piercing", "Slashing", "Magic", "Specific"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Heavy Crossbow"
+base_item = "Heavy Crossbow"
+page = 47
+summary = "+1 heavy crossbow (120-ft. range increment) also usable as a +1 battleaxe (1d8, x3, slashing) in melee with no penalties."
+
+[[equipment]]
+id = "Blazing Skylance"
+name = "Blazing Skylance"
+cost_gp = 8310.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Martial", "Reach", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Lance"
+base_item = "Lance"
+page = 47
+summary = "+1 lance (10-ft. reach); 3 charges/day to fire a 15-ft. cone of flame dealing 5d4 fire damage (Reflex DC 13 half)."
+
+[[equipment]]
+id = "Bow of Songs"
+name = "Bow of Songs"
+cost_gp = 12330.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Martial", "Projectile", "Bow", "Piercing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Shortbow"
+base_item = "Shortbow"
+page = 48
+summary = "+1 shortbow (60-ft. range increment); expend 1 use of bardic music as a swift action to add your Charisma modifier to the attack and damage roll of your next shot."
+
+[[equipment]]
+id = "Bow of the Wintermoon"
+name = "Bow of the Wintermoon"
+cost_gp = 3400.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Ranged", "Martial", "Projectile", "Bow", "Composite", "Piercing", "Magic", "Specific", "Relic"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Longbow"
+base_item = "Composite Longbow"
+page = 48
+summary = "+1 composite longbow (110-ft. range increment; Strength rating automatically adjusts to your Str modifier); functions for NG, CG, or CN wielders. Relic of Corellon Larethian (True Believer + 7 HD or 4th-level divine spell slot): gains the frost and drow bane properties."
+
+[[equipment]]
+id = "Bowstaff"
+name = "Bowstaff"
+cost_gp = 4600.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Ranged", "Melee", "Martial", "Projectile", "Bow", "Piercing", "Bludgeoning", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Longbow"
+base_item = "Longbow"
+page = 48
+summary = "+1 longbow (100-ft. range increment) that transforms into a +1/+1 quarterstaff (1d6/1d6, x2, bludgeoning) and back as a swift action."
+
+[[equipment]]
+id = "Chain of Obeisance"
+name = "Chain of Obeisance"
+cost_gp = 35600.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Exotic", "Reach", "Finesseable", "Piercing", "Magic", "Specific", "Relic"]
+damage = "2d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Spiked Chain"
+base_item = "Spiked Chain"
+page = 48
+summary = "+1 unholy spiked chain (10-ft. reach); functions for LE, NE, or LN wielders. Relic of Hextor (True Believer + 13 HD or 7th-level divine spell slot): wielded as a light weapon in a grapple; pinned opponent must succeed on Will DC 22 or be dominated as dominate monster (max 1 creature)."
+
+[[equipment]]
+id = "Chromatic Rod"
+name = "Chromatic Rod"
+cost_gp = 12308.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Piercing", "Rod", "Magic", "Specific", "Relic"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Morningstar"
+base_item = "Morningstar"
+page = 49
+summary = "+1 morningstar; functions for CE, NE, or CN wielders; switch between corrosive, frost, flaming, or shock at will. Relic of Tiamat (True Believer + 13 HD or 7th-level divine spell slot): wall of ice, insect plague, dominate person, find the path, and veil 1/day each."
+
+[[equipment]]
+id = "Crystal Echoblade"
+name = "Crystal Echoblade"
+cost_gp = 4310.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+base_item = "Longsword"
+page = 49
+summary = "+1 longsword; deals extra sonic damage equal to half your bard level while you are using bardic music."
+
+[[equipment]]
+id = "Cudgel That Never Forgets"
+name = "Cudgel That Never Forgets"
+cost_gp = 20312.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Magic", "Specific", "Relic"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Heavy Mace"
+base_item = "Heavy Mace"
+page = 49
+summary = "+1 axiomatic heavy mace; functions for LG, LN, or N wielders. Relic of St. Cuthbert (True Believer + 13 HD or 7th-level divine spell slot): intelligent (LN; Int 16, Wis 10, Cha 16; Ego 12; darkvision 60 ft., Intimidate +13; casts cure moderate wounds 3/day); functions with +2 higher enhancement and +2d6 damage against foes that previously struck you."
+
+[[equipment]]
+id = "Dagger of Defiance"
+name = "Dagger of Defiance"
+cost_gp = 6302.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Slashing", "Finesseable", "Magic", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Dagger"
+base_item = "Dagger"
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "+3 resistance bonus on saves vs. enchantments and fear" }, source = { source = "Magic Item Compendium, p.50", reason = "Dagger of Defiance" } },
+]
+page = 50
+summary = "+1 dagger (10-ft. thrown range increment); grants a +3 resistance bonus on saving throws against enchantment and fear effects."
+
+[[equipment]]
+id = "Dagger of Denial"
+name = "Dagger of Denial"
+cost_gp = 20302.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Slashing", "Finesseable", "Magic", "Specific", "Relic"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Dagger"
+base_item = "Dagger"
+page = 50
+summary = "+1 unholy dagger (10-ft. thrown range increment); functions for LE, NE, CE, or N wielders. Relic of Vecna (True Believer + 15 HD or 8th-level divine spell slot): intelligent (NE; Int 18, Wis 10, Cha 18; Ego 26; darkvision 120 ft., blindsense, Bluff +14, Intimidate +13, Spellcraft +14); detect magic at will and greater dispel magic 1/day."
+
+[[equipment]]
+id = "Dawnstar"
+name = "Dawnstar"
+cost_gp = 9308.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Piercing", "Adamantine", "Magic", "Specific", "Relic"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Morningstar"
+base_item = "Morningstar"
+material = "Adamantine"
+page = 50
+summary = "+2 adamantine morningstar; functions for LG, NG, CG, or N wielders. Relic of Pelor (True Believer + 13 HD or 7th-level divine spell slot): gains the brilliant energy property; if sundered or broken, explodes for 200 (10 ft.), 150 (20 ft.), or 100 (30 ft.) damage (Reflex DC 17 or DC 24 half; wielder unharmed)."
+
+[[equipment]]
+id = "Death Spike"
+name = "Death Spike"
+cost_gp = 6304.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Cold Iron", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Spear"
+base_item = "Spear"
+material = "Cold Iron"
+page = 50
+summary = "+1 cold iron spear (20-ft. thrown range increment); when you reduce a creature below -1 hp in melee, gain 1d8 (+ Cha item enhancement bonus) temporary hp and a +2 morale bonus on damage rolls for 1 hour."
+
+[[equipment]]
+id = "Dwarf Crusher"
+name = "Dwarf Crusher"
+cost_gp = 9010.0
+weight_lb = 16.0
+type_tags = ["Weapon", "Melee", "Martial", "Bludgeoning", "Adamantine", "Large", "Magic", "Specific"]
+damage = "2d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Greatclub"
+base_item = "Greatclub"
+material = "Adamantine"
+page = 51
+summary = "Large +1 adamantine greatclub (16 lb, 2d8 damage); requires Str 21 and Power Attack; 3 charges/day when taking at least a -5 Power Attack penalty to resolve your next attack against a dwarf, construct, or earth-subtype creature as a touch attack."
+
+[[equipment]]
+id = "Explosive Sling"
+name = "Explosive Sling"
+cost_gp = 36300.0
+weight_lb = 0.0
+type_tags = ["Weapon", "Ranged", "Simple", "Projectile", "Sling", "Bludgeoning", "Magic", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Sling"
+base_item = "Sling"
+page = 51
+summary = "+1 sling (50-ft. range increment); hit deals +2d6 fire damage to the target (no save) and 2d6 fire damage to creatures within 10 ft. (Reflex DC 22 negates)."
+
+[[equipment]]
+id = "Forceful Skylance"
+name = "Forceful Skylance"
+cost_gp = 8310.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Martial", "Reach", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Lance"
+base_item = "Lance"
+page = 52
+summary = "+1 lance (10-ft. reach); 3 charges/day to fire 3 magic missiles (150-ft. range)."
+
+[[equipment]]
+id = "Galeb Duhr Hammer"
+name = "Galeb Duhr Hammer"
+cost_gp = 5312.0
+weight_lb = 15.0
+type_tags = ["Weapon", "Melee", "Martial", "Bludgeoning", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Warhammer"
+base_item = "Warhammer"
+page = 52
+summary = "+1 warhammer (15 lb); if you have the stonecunning ability, a critical hit reduces a grounded target's speed to 5 ft. and imposes a -2 penalty on attack rolls and AC for 5 rounds."
+
+[[equipment]]
+id = "Ghost Net"
+name = "Ghost Net"
+cost_gp = 8320.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Exotic", "Magic", "Specific"]
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Net"
+base_item = "Net"
+page = 52
+summary = "Masterwork net (10-ft. maximum range; no effect on corporeal targets); ranged touch attack entangles incorporeal creatures, forces them to become corporeal, and prevents turning ethereal (Escape Artist DC 20 as a full-round action to escape)."
+
+[[equipment]]
+id = "Hooked Hammer of the Hearthfire"
+name = "Hooked Hammer of the Hearthfire"
+cost_gp = 5120.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Exotic", "Double", "Bludgeoning", "Piercing", "Magic", "Specific", "Relic"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Gnome Hooked Hammer"
+base_item = "Gnome Hooked Hammer"
+page = 52
+summary = "+1/+1 gnome hooked hammer (1d8/x3 bludgeoning, 1d6/x4 piercing); functions for LG, NG, CG, or N wielders. Relic of Garl Glittergold (True Believer + 5 HD or 3rd-level divine spell slot): gains the flaming property on both ends and deals +1d6 extra fire damage to kobolds and goblinoids."
+
+[[equipment]]
+id = "Lash of Sands"
+name = "Lash of Sands"
+cost_gp = 22301.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Exotic", "Reach", "Finesseable", "Slashing", "Magic", "Specific"]
+damage = "1d3"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Whip"
+base_item = "Whip"
+page = 53
+summary = "+1 desiccating burst whip (15-ft. reach); 1/day entangles a struck target as a net for 3 rounds, dealing 1d4 desiccation damage/round (1d8 vs. plant or water subtype)."
+
+[[equipment]]
+id = "Living Chain"
+name = "Living Chain"
+cost_gp = 4325.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Exotic", "Reach", "Finesseable", "Piercing", "Magic", "Specific"]
+damage = "2d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Spiked Chain"
+base_item = "Spiked Chain"
+page = 53
+summary = "+1 spiked chain (10-ft. reach); grants a +2 bonus on Strength checks made to trip opponents."
+
+[[equipment]]
+id = "Mace of the Dark Children"
+name = "Mace of the Dark Children"
+cost_gp = 8012.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Adamantine", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Heavy Mace"
+base_item = "Heavy Mace"
+material = "Adamantine"
+page = 53
+summary = "+1 adamantine heavy mace; grants a +3 profane bonus on rebuke undead checks and +2 effective cleric level for maximum HD of undead rebuked."
+
+[[equipment]]
+id = "Manticore Greatsword"
+name = "Manticore Greatsword"
+cost_gp = 5350.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Greatsword"
+base_item = "Greatsword"
+page = 53
+summary = "+1 greatsword; generates 6 spikes/day launched as ranged attacks (20-ft. range increment, 1d6 damage +1 enhancement; launching 1 spike is a standard action, 2-6 is a full-round action, provoking attacks of opportunity)."
+
+[[equipment]]
+id = "Meteoric Knife"
+name = "Meteoric Knife"
+cost_gp = 2802.0
+weight_lb = 0.5
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Slashing", "Finesseable", "Magic", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Dagger"
+base_item = "Dagger"
+page = 53
+summary = "+1 dagger (10-ft. thrown range increment); 3 charges/day for 1 round: 1 charge grants returning; 2 charges grant flaming and returning; 3 charges grant flaming, returning, and 3d6 fire splash damage to the target and adjacent creatures (Reflex DC 14 half)."
+
+[[equipment]]
+id = "Morningstar of the Many"
+name = "Morningstar of the Many"
+cost_gp = 7308.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Piercing", "Magic", "Specific", "Relic"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Morningstar"
+base_item = "Morningstar"
+page = 54
+summary = "+1 morningstar; functions for CE, NE, or CN wielders. Relic of Erythnul (True Believer + 9 HD or 5th-level divine spell slot): 5 charges/day cycling through weapon forms over consecutive rounds (1st: +1 vicious morningstar; 2nd: +1 flaming burst shortspear; 3rd: +1 anarchic morningstar; 4th: +1 wounding battleaxe; 5th: +1 unholy morningstar; 6th: +1 vorpal longsword)."
+
+[[equipment]]
+id = "Pick of Piercing"
+name = "Pick of Piercing"
+cost_gp = 9308.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x4"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Heavy Pick"
+base_item = "Heavy Pick"
+page = 54
+summary = "+1 heavy pick; 3 charges/day to make a melee touch attack against a force effect, disintegrating it on a hit."
+
+[[equipment]]
+id = "Quarterstaff of Battle"
+name = "Quarterstaff of Battle"
+cost_gp = 24600.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Simple", "Double", "Monk", "Bludgeoning", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Quarterstaff"
+base_item = "Quarterstaff"
+effects = [
+  { phase = "equipment", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "improved_disarm" }, ignore_prerequisites = true }, source = { source = "Magic Item Compendium, p.54", reason = "Quarterstaff of Battle" } },
+]
+page = 54
+summary = "+1/+1 quarterstaff (1d6/1d6, x2); grants Improved Disarm while wielded; 3/day automatically deflect ranged attacks from Medium or smaller foes for 2 rounds; 1/day both ends gain speed for 5 rounds; 1/day next strike deals +2d6 damage and knocks target prone and stunned for 1 round (Fortitude DC 22 negates prone and stun)."
+
+[[equipment]]
+id = "Rapier of Desperate Measures"
+name = "Rapier of Desperate Measures"
+cost_gp = 9320.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Finesseable", "Piercing", "Magic", "Specific", "Relic"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Rapier"
+base_item = "Rapier"
+page = 55
+summary = "+2 rapier; functions for CG, CN, CE, or N wielders. Relic of Olidammara (True Believer + 9 HD or 5th-level divine spell slot): gains keen while below full hp and speed while below half hp."
+
+[[equipment]]
+id = "Rapier of Unerring Direction"
+name = "Rapier of Unerring Direction"
+cost_gp = 9320.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Finesseable", "Piercing", "Magic", "Specific", "Relic"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Rapier"
+base_item = "Rapier"
+page = 55
+summary = "+1 ghost touch rapier; functions for NG, LN, N, CN, or NE wielders. Relic of Fharlanghn (True Believer + 9 HD or 5th-level divine spell slot): attacks ignore all miss chances regardless of source."
+
+[[equipment]]
+id = "Rod of Celestial Might"
+name = "Rod of Celestial Might"
+cost_gp = 38600.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Simple", "Double", "Bludgeoning", "Rod", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Quarterstaff"
+base_item = "Quarterstaff"
+page = 56
+summary = "+1/+1 quarterstaff (1d6/1d6, x2); 3/day trigger holy smite on a successful hit against an evil outsider; 1/day while within 60 ft. of an evil outsider summon an avoral guardinal (as summon monster VII, CL 13th)."
+
+[[equipment]]
+id = "Rod of Defiance"
+name = "Rod of Defiance"
+cost_gp = 7312.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Rod", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Heavy Mace"
+base_item = "Heavy Mace"
+page = 56
+summary = "+1 heavy mace; undead within 30 ft. of the wielder are treated as having 4 fewer Hit Dice for turn undead checks."
+
+[[equipment]]
+id = "Rod of Enervating Strike"
+name = "Rod of Enervating Strike"
+cost_gp = 18312.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Rod", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Heavy Mace"
+base_item = "Heavy Mace"
+page = 57
+summary = "+1 heavy mace; living target struck suffers inflict light wounds (1d8+5, Will DC 11 half) or inflict serious wounds on a critical hit (3d8+15, Will DC 14 half); empowered on a minor negative-dominant plane and maximized on a major negative-dominant plane."
+
+[[equipment]]
+id = "Rod of Freedom"
+name = "Rod of Freedom"
+cost_gp = 18402.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Silver", "Rod", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Heavy Mace"
+base_item = "Heavy Mace"
+material = "Alchemical Silver"
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "+4 morale bonus on saves vs. charms or compulsions" }, source = { source = "Magic Item Compendium, p.57", reason = "Rod of Freedom" } },
+]
+page = 57
+summary = "+1 alchemical silver heavy mace; +4 morale bonus on saves vs. charms and compulsions; deal nonlethal damage without the -4 penalty; 5/day attempt a dispel check (1d20+9) against a charm or compulsion affecting a struck creature."
+
+[[equipment]]
+id = "Rod of Surprises"
+name = "Rod of Surprises"
+cost_gp = 6000.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Simple", "Piercing", "Slashing", "Bludgeoning", "Rod", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Short Sword"
+base_item = "Short Sword"
+page = 58
+summary = "+1 weapon configurable as a standard action into a javelin, kama, longspear, quarterstaff, scythe, shortspear, short sword, or spear; holds a reprogrammable 25-word magic mouth; can extend up to 60 ft. supporting 800 lb."
+
+[[equipment]]
+id = "Rod of the Recluse"
+name = "Rod of the Recluse"
+cost_gp = 9305.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Finesseable", "Rod", "Magic", "Specific", "Relic"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "Light Mace"
+base_item = "Light Mace"
+page = 57
+summary = "+2 light mace; functions for CE, NE, or CN wielders. Relic of Lolth (True Believer + 9 HD or 5th-level divine spell slot): 5/day deliver poison on next melee hit (Fortitude DC 20, 2d6 Str/2d6 Str; becomes Str drain on a critical hit)."
+
+[[equipment]]
+id = "Rod of Whips"
+name = "Rod of Whips"
+cost_gp = 15000.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Exotic", "Reach", "Finesseable", "Slashing", "Nonlethal", "Rod", "Magic", "Specific"]
+damage = "1d3"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Whip"
+base_item = "Whip"
+page = 58
+summary = "+1 whip (15-ft. reach); 3/day create a +1 dancing whip of force that fights autonomously for 10 rounds."
+
+[[equipment]]
+id = "Rogue Blade"
+name = "Rogue Blade"
+cost_gp = 12320.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Finesseable", "Piercing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Rapier"
+base_item = "Rapier"
+page = 58
+summary = "+1 rapier; 2/day gain the effect of blink for 6 rounds."
+
+[[equipment]]
+id = "Ruby Blade"
+name = "Ruby Blade"
+cost_gp = 20302.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Slashing", "Finesseable", "Magic", "Specific", "Relic"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Dagger"
+base_item = "Dagger"
+page = 58
+summary = "+1 axiomatic dagger (10-ft. thrown range increment); functions for LG, LN, LE, or N wielders. Relic of Wee Jas (True Believer + 11 HD or 6th-level divine spell slot): rebuke undead at +4 effective cleric level; 1/day status."
+
+[[equipment]]
+id = "Scourge of Pain"
+name = "Scourge of Pain"
+cost_gp = 26320.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Exotic", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Scourge"
+base_item = "Scourge"
+page = 59
+summary = "+1 scourge; deals +1d8 nonlethal damage per hit and imposes a -4 penalty on attack rolls, saving throws, and checks for 1d4 rounds (Fortitude DC 17 negates; subsequent hits extend duration)."
+
+[[equipment]]
+id = "Skewer-of-Gnomes"
+name = "Skewer-of-Gnomes"
+cost_gp = 9302.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Small", "Magic", "Specific", "Relic"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Spear"
+base_item = "Spear"
+page = 59
+summary = "Small +1 gnome-bane spear (3 lb, 20-ft. thrown range increment); functions for LE, LN, or NE wielders. Relic of Kurtulmak (True Believer + 11 HD or 6th-level divine spell slot): gains the unholy property and automatically sets itself against charges, dealing double damage."
+
+[[equipment]]
+id = "Spear of Retribution"
+name = "Spear of Retribution"
+cost_gp = 9302.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Magic", "Specific", "Relic"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Spear"
+base_item = "Spear"
+page = 59
+summary = "+1 returning spear (20-ft. thrown range increment); functions for CE, NE, or CN wielders. Relic of Gruumsh (True Believer + 9 HD or 5th-level divine spell slot): +2 bonus on attack and damage rolls against any foe that damaged you in the previous round (plus keen if that foe scored a critical hit on you)."
+
+[[equipment]]
+id = "Spear of the Wild"
+name = "Spear of the Wild"
+cost_gp = 24302.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Spear"
+base_item = "Spear"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Knowledge (Nature)", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "Magic Item Compendium, p.59", reason = "Spear of the Wild" }, bonus_type = "Competence" } }, source = { source = "Magic Item Compendium, p.59", reason = "Spear of the Wild" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Survival", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "Magic Item Compendium, p.59", reason = "Spear of the Wild" }, bonus_type = "Competence" } }, source = { source = "Magic Item Compendium, p.59", reason = "Spear of the Wild" } },
+]
+page = 59
+summary = "+1 spear (20-ft. thrown range increment); +2 competence bonus on Knowledge (Nature) and Survival checks; a druid, ranger, or cleric with the Animal domain triggers baleful polymorph on a critical hit up to 3/day (Fortitude DC 15 + Wis modifier negates)."
+
+[[equipment]]
+id = "Spectral Dagger"
+name = "Spectral Dagger"
+cost_gp = 6000.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Simple", "Finesseable", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "Dagger"
+base_item = "Dagger"
+page = 59
+summary = "Hilt projects an immaterial blade; attacks resolve as melee touch attacks inflicting chill touch (1d6 negative energy + 1 Str damage, Fortitude DC 11 negates Str; undead flee 1d4 rounds, Will DC 11 negates)."
+
+[[equipment]]
+id = "Spider Fang"
+name = "Spider Fang"
+cost_gp = 5302.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Slashing", "Finesseable", "Magic", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Dagger"
+base_item = "Dagger"
+page = 60
+summary = "+1 dagger (10-ft. thrown range increment); cuts through webs effortlessly and allows half-speed movement through web spells; 1/day create a freestanding 10x10-ft. vertical cobweb curtain granting concealment and dealing 2d4 acid damage when touched."
+
+[[equipment]]
+id = "Staff of the Unyielding Oak"
+name = "Staff of the Unyielding Oak"
+cost_gp = 5600.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Simple", "Double", "Bludgeoning", "Staff", "Magic", "Specific", "Relic"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Quarterstaff"
+base_item = "Quarterstaff"
+page = 60
+summary = "+1/+1 quarterstaff (1d6/1d6, x2); functions for N, NG, NE, LN, or CN wielders. Relic of Obad-Hai (True Believer + 15 HD or 8th-level divine spell slot): transform into a treant at will (up to 12 hours/day total; 28-day cooldown if reduced to 0 hp)."
+
+[[equipment]]
+id = "Staff of the Vagabond"
+name = "Staff of the Vagabond"
+cost_gp = 3600.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Simple", "Double", "Bludgeoning", "Staff", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Quarterstaff"
+base_item = "Quarterstaff"
+page = 60
+summary = "Masterwork quarterstaff (1d6/1d6, x2) that functions as a +1/+1 quarterstaff whenever you carry no other weapons."
+
+[[equipment]]
+id = "Stonereaver"
+name = "Stonereaver"
+cost_gp = 6320.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d12"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Greataxe"
+base_item = "Greataxe"
+page = 60
+summary = "+1 greataxe; gains the bane property against earth and metal creatures when wielded by a dwarf."
+
+[[equipment]]
+id = "Stunshot Sling"
+name = "Stunshot Sling"
+cost_gp = 7800.0
+weight_lb = 0.0
+type_tags = ["Weapon", "Ranged", "Simple", "Projectile", "Sling", "Bludgeoning", "Magic", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Sling"
+base_item = "Sling"
+page = 60
+summary = "+1 sling (50-ft. range increment); 3 charges/day: next target struck on your current turn must succeed on a Fortitude save (DC = your attack roll) or be stunned for 1 round."
+
+[[equipment]]
+id = "Sword of Mighty Thews"
+name = "Sword of Mighty Thews"
+cost_gp = 9350.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific", "Relic"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Greatsword"
+base_item = "Greatsword"
+page = 61
+summary = "+1 dragon-bane greatsword; functions for CG, NG, or CN wielders. Relic of Kord (True Believer + 9 HD or 5th-level divine spell slot): grants the frightful presence of dragons and a +5 luck bonus on Reflex saves against dragon breath weapons."
+
+[[equipment]]
+id = "Sword of Virtue Beyond Reproach"
+name = "Sword of Virtue Beyond Reproach"
+cost_gp = 9315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific", "Relic"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+base_item = "Longsword"
+page = 61
+summary = "+1 holy longsword; functions for LG, NG, or LN wielders. Relic of Heironeous (True Believer + 9 HD or 5th-level divine spell slot): if you fail a saving throw against an enemy's charm or compulsion effect, the effect is suppressed for 1d4 rounds before taking effect."
+
+[[equipment]]
+id = "Swordbow"
+name = "Swordbow"
+cost_gp = 6375.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Ranged", "Melee", "Martial", "Projectile", "Bow", "Piercing", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Longbow"
+base_item = "Longbow"
+page = 61
+summary = "+1 longbow (100-ft. range increment) that transforms into a +1 longsword (1d8, 19-20/x2, slashing) and back as a free action; each form is enhanced separately."
+
+[[equipment]]
+id = "Swordbow (Great)"
+name = "Swordbow (Great)"
+cost_gp = 6775.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Ranged", "Melee", "Martial", "Projectile", "Bow", "Composite", "Piercing", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Longbow"
+base_item = "Composite Longbow"
+page = 61
+summary = "+1 composite longbow (+4 Str rating, 110-ft. range increment) that transforms into a +1 greatsword (2d6, 19-20/x2, slashing) and back as a free action; each form is enhanced separately."
+
+[[equipment]]
+id = "Swordbow (Light)"
+name = "Swordbow (Light)"
+cost_gp = 6330.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Melee", "Martial", "Projectile", "Bow", "Piercing", "Slashing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Shortbow"
+base_item = "Shortbow"
+page = 61
+summary = "+1 shortbow (60-ft. range increment) that transforms into a +1 rapier (1d6, 18-20/x2, piercing) and back as a free action; each form is enhanced separately."
+
+[[equipment]]
+id = "Tentacle Rod"
+name = "Tentacle Rod"
+cost_gp = 14000.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Rod", "Magic", "Specific"]
+damage = "6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Club"
+base_item = "Club"
+page = 61
+summary = "Makes 3 tentacle attacks at +12 against a single target within reach, dealing 6 bludgeoning damage each (counts as magic for DR); if all 3 strike, target must succeed on Fortitude DC 14 or be slowed for 5 rounds."
+
+[[equipment]]
+id = "Tentacle Rod (Greater)"
+name = "Tentacle Rod (Greater)"
+cost_gp = 36000.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Rod", "Magic", "Specific"]
+damage = "9"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Club"
+base_item = "Club"
+page = 63
+summary = "Makes 6 tentacle attacks at +18 against a single target within reach, dealing 9 bludgeoning damage each; if 3 or more strike, target must succeed on Fortitude DC 20 or be fatigued, or exhausted if all 6 strike."
+
+[[equipment]]
+id = "The Fist"
+name = "The Fist"
+cost_gp = 7005.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Simple", "Unarmed", "Piercing", "Finesseable", "Adamantine", "Magic", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "Spiked Gauntlet"
+base_item = "Spiked Gauntlet"
+material = "Adamantine"
+page = 51
+summary = "+1 adamantine spiked gauntlet; protects wearer from chill metal and heat metal; 1/day next attack deals +2d6 damage and knocks target prone and stunned for 1 round (Fortitude DC 22 negates stun and prone)."
+
+[[equipment]]
+id = "Trident of Serenity"
+name = "Trident of Serenity"
+cost_gp = 5315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Martial", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Trident"
+base_item = "Trident"
+page = 62
+summary = "+1 trident (10-ft. thrown range increment); 3/day trigger a calm emotions effect for 5 rounds (Will DC 16 negates)."
+
+[[equipment]]
+id = "Viperblade"
+name = "Viperblade"
+cost_gp = 6302.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Slashing", "Finesseable", "Magic", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Dagger"
+base_item = "Dagger"
+page = 63
+summary = "+1 dagger (10-ft. thrown range increment); 5 charges/day: spend 1, 2, or 3 charges to envenom your next attack (1d6 Con/1d6 Con; Fortitude DC 12, DC 15, or DC 18)."
+
+[[equipment]]
+id = "Warlock's Scepter"
+name = "Warlock's Scepter"
+cost_gp = 8305.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Finesseable", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "Light Mace"
+base_item = "Light Mace"
+page = 63
+summary = "+1 light mace; +1 profane bonus on ranged touch attack rolls while charged; 5 charges/day: spend 1, 3, or 5 charges to add +1d6, +2d6, or +4d6 damage to your next eldritch blast."
+
+[[equipment]]
+id = "Water Whip"
+name = "Water Whip"
+cost_gp = 20301.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Exotic", "Reach", "Finesseable", "Slashing", "Magic", "Specific"]
+damage = "1d3"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Whip"
+base_item = "Whip"
+page = 63
+summary = "+1 whip (15-ft. reach); deals lethal damage and damages armored foes; returns to hand if disarmed; draw as a free action; switch between flaming and frost at will."
+
+[[equipment]]
+id = "Whip of Webs"
+name = "Whip of Webs"
+cost_gp = 6301.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Exotic", "Reach", "Finesseable", "Slashing", "Nonlethal", "Magic", "Specific"]
+damage = "1d3"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Whip"
+base_item = "Whip"
+page = 63
+summary = "+1 whip (15-ft. reach); 3/day free action on hit entangles target in webbing (as a net) for 3 rounds or until it escapes."
+
+# ============================================================================
+# Armor and Shield Augment Crystals (50)
+# ============================================================================
+
+[[equipment]]
+id = "Clasp of Acid Protection (Least)"
+name = "Clasp of Acid Protection (Least)"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ShieldCrystal", "Least"]
+slot = "special"
+page = 24
+summary = "Least shield crystal (attaches to masterwork or better shield): grants acid resistance 5, becoming inert after absorbing 25 points of acid damage in a day."
+
+[[equipment]]
+id = "Clasp of Acid Protection (Lesser)"
+name = "Clasp of Acid Protection (Lesser)"
+cost_gp = 1500.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ShieldCrystal", "Lesser"]
+slot = "special"
+page = 24
+summary = "Lesser shield crystal (attaches to +1 or better shield): grants acid resistance 10, becoming inert after absorbing 50 points of acid damage in a day."
+
+[[equipment]]
+id = "Clasp of Acid Protection (Greater)"
+name = "Clasp of Acid Protection (Greater)"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ShieldCrystal", "Greater"]
+slot = "special"
+page = 24
+summary = "Greater shield crystal (attaches to +3 or better shield): grants acid resistance 15, becoming inert after absorbing 75 points of acid damage in a day."
+
+[[equipment]]
+id = "Clasp of Cold Protection (Least)"
+name = "Clasp of Cold Protection (Least)"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ShieldCrystal", "Least"]
+slot = "special"
+page = 24
+summary = "Least shield crystal (attaches to masterwork or better shield): grants cold resistance 5, becoming inert after absorbing 25 points of cold damage in a day."
+
+[[equipment]]
+id = "Clasp of Cold Protection (Lesser)"
+name = "Clasp of Cold Protection (Lesser)"
+cost_gp = 1500.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ShieldCrystal", "Lesser"]
+slot = "special"
+page = 24
+summary = "Lesser shield crystal (attaches to +1 or better shield): grants cold resistance 10, becoming inert after absorbing 50 points of cold damage in a day."
+
+[[equipment]]
+id = "Clasp of Cold Protection (Greater)"
+name = "Clasp of Cold Protection (Greater)"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ShieldCrystal", "Greater"]
+slot = "special"
+page = 24
+summary = "Greater shield crystal (attaches to +3 or better shield): grants cold resistance 15, becoming inert after absorbing 75 points of cold damage in a day."
+
+[[equipment]]
+id = "Clasp of Electricity Protection (Least)"
+name = "Clasp of Electricity Protection (Least)"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ShieldCrystal", "Least"]
+slot = "special"
+page = 24
+summary = "Least shield crystal (attaches to masterwork or better shield): grants electricity resistance 5, becoming inert after absorbing 25 points of electricity damage in a day."
+
+[[equipment]]
+id = "Clasp of Electricity Protection (Lesser)"
+name = "Clasp of Electricity Protection (Lesser)"
+cost_gp = 1500.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ShieldCrystal", "Lesser"]
+slot = "special"
+page = 24
+summary = "Lesser shield crystal (attaches to +1 or better shield): grants electricity resistance 10, becoming inert after absorbing 50 points of electricity damage in a day."
+
+[[equipment]]
+id = "Clasp of Electricity Protection (Greater)"
+name = "Clasp of Electricity Protection (Greater)"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ShieldCrystal", "Greater"]
+slot = "special"
+page = 24
+summary = "Greater shield crystal (attaches to +3 or better shield): grants electricity resistance 15, becoming inert after absorbing 75 points of electricity damage in a day."
+
+[[equipment]]
+id = "Clasp of Fire Protection (Least)"
+name = "Clasp of Fire Protection (Least)"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ShieldCrystal", "Least"]
+slot = "special"
+page = 24
+summary = "Least shield crystal (attaches to masterwork or better shield): grants fire resistance 5, becoming inert after absorbing 25 points of fire damage in a day."
+
+[[equipment]]
+id = "Clasp of Fire Protection (Lesser)"
+name = "Clasp of Fire Protection (Lesser)"
+cost_gp = 1500.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ShieldCrystal", "Lesser"]
+slot = "special"
+page = 24
+summary = "Lesser shield crystal (attaches to +1 or better shield): grants fire resistance 10, becoming inert after absorbing 50 points of fire damage in a day."
+
+[[equipment]]
+id = "Clasp of Fire Protection (Greater)"
+name = "Clasp of Fire Protection (Greater)"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ShieldCrystal", "Greater"]
+slot = "special"
+page = 24
+summary = "Greater shield crystal (attaches to +3 or better shield): grants fire resistance 15, becoming inert after absorbing 75 points of fire damage in a day."
+
+[[equipment]]
+id = "Clasp of Sonic Protection (Least)"
+name = "Clasp of Sonic Protection (Least)"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ShieldCrystal", "Least"]
+slot = "special"
+page = 24
+summary = "Least shield crystal (attaches to masterwork or better shield): grants sonic resistance 5, becoming inert after absorbing 25 points of sonic damage in a day."
+
+[[equipment]]
+id = "Clasp of Sonic Protection (Lesser)"
+name = "Clasp of Sonic Protection (Lesser)"
+cost_gp = 1500.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ShieldCrystal", "Lesser"]
+slot = "special"
+page = 24
+summary = "Lesser shield crystal (attaches to +1 or better shield): grants sonic resistance 10, becoming inert after absorbing 50 points of sonic damage in a day."
+
+[[equipment]]
+id = "Clasp of Sonic Protection (Greater)"
+name = "Clasp of Sonic Protection (Greater)"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ShieldCrystal", "Greater"]
+slot = "special"
+page = 24
+summary = "Greater shield crystal (attaches to +3 or better shield): grants sonic resistance 15, becoming inert after absorbing 75 points of sonic damage in a day."
+
+[[equipment]]
+id = "Crystal of Adamant Armor (Least)"
+name = "Crystal of Adamant Armor (Least)"
+cost_gp = 300.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "ShieldCrystal", "Least"]
+slot = "special"
+page = 24
+summary = "Least armor or shield crystal (attaches to masterwork or better armor or shield): increases the hardness of the paired armor or shield by 2."
+
+[[equipment]]
+id = "Crystal of Adamant Armor (Lesser)"
+name = "Crystal of Adamant Armor (Lesser)"
+cost_gp = 1400.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "ShieldCrystal", "Lesser"]
+slot = "special"
+page = 24
+summary = "Lesser armor or shield crystal (attaches to +1 or better armor or shield): increases the hardness of the paired armor or shield by 5."
+
+[[equipment]]
+id = "Crystal of Adamant Armor (Greater)"
+name = "Crystal of Adamant Armor (Greater)"
+cost_gp = 3400.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "ShieldCrystal", "Greater"]
+slot = "special"
+page = 24
+summary = "Greater armor or shield crystal (attaches to +3 or better armor or shield): increases the hardness of the paired armor or shield by 10."
+
+[[equipment]]
+id = "Crystal of Adaptation (Least)"
+name = "Crystal of Adaptation (Least)"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "Least"]
+slot = "special"
+page = 24
+summary = "Least armor crystal (attaches to masterwork or better armor): protects you from hostile temperature extremes as an endure elements spell."
+
+[[equipment]]
+id = "Crystal of Adaptation (Lesser)"
+name = "Crystal of Adaptation (Lesser)"
+cost_gp = 1500.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "Lesser"]
+slot = "special"
+page = 24
+summary = "Lesser armor crystal (attaches to +1 or better armor): protects you as endure elements and shields you from all alignment traits of any plane."
+
+[[equipment]]
+id = "Crystal of Adaptation (Greater)"
+name = "Crystal of Adaptation (Greater)"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "Greater"]
+slot = "special"
+page = 24
+summary = "Greater armor crystal (attaches to +3 or better armor): protects you as endure elements and shields you from all alignment traits as well as positive-dominant and negative-dominant energy traits of any plane."
+
+[[equipment]]
+id = "Crystal of Aquatic Action (Least)"
+name = "Crystal of Aquatic Action (Least)"
+cost_gp = 250.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "Least"]
+slot = "special"
+page = 25
+summary = "Least armor crystal (attaches to masterwork or better armor): negates the paired armor's armor check penalty on Swim checks."
+
+[[equipment]]
+id = "Crystal of Aquatic Action (Lesser)"
+name = "Crystal of Aquatic Action (Lesser)"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "Lesser"]
+slot = "special"
+page = 25
+summary = "Lesser armor crystal (attaches to +1 or better armor): negates armor check penalty on Swim checks and grants a swim speed equal to one-half your land speed (rounded down to the next 5-ft. increment)."
+
+[[equipment]]
+id = "Crystal of Aquatic Action (Greater)"
+name = "Crystal of Aquatic Action (Greater)"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "Greater"]
+slot = "special"
+page = 25
+summary = "Greater armor crystal (attaches to +3 or better armor): negates armor check penalty on Swim checks, grants a swim speed equal to one-half your land speed, lets you breathe water as easily as air, and removes penalties on attacks and movement underwater (as freedom of movement)."
+
+[[equipment]]
+id = "Crystal of Arrow Deflection (Least)"
+name = "Crystal of Arrow Deflection (Least)"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ShieldCrystal", "Least"]
+slot = "special"
+page = 25
+summary = "Least shield crystal (attaches to masterwork or better shield): grants a +2 enhancement bonus to AC against ranged weapon attacks."
+
+[[equipment]]
+id = "Crystal of Arrow Deflection (Lesser)"
+name = "Crystal of Arrow Deflection (Lesser)"
+cost_gp = 2500.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ShieldCrystal", "Lesser"]
+slot = "special"
+page = 25
+summary = "Lesser shield crystal (attaches to +1 or better shield): grants a +5 enhancement bonus to AC against ranged weapon attacks."
+
+[[equipment]]
+id = "Crystal of Arrow Deflection (Greater)"
+name = "Crystal of Arrow Deflection (Greater)"
+cost_gp = 5000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ShieldCrystal", "Greater"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "deflect_arrows" }, ignore_prerequisites = true }, source = { source = "Magic Item Compendium, p.25", reason = "Crystal of Arrow Deflection (Greater)" } },
+]
+page = 25
+summary = "Greater shield crystal (attaches to +3 or better shield): grants a +5 enhancement bonus to AC against ranged weapon attacks and lets you deflect 1 ranged weapon attack per round as if you had the Deflect Arrows feat."
+
+[[equipment]]
+id = "Crystal of Bent Sight"
+name = "Crystal of Bent Sight"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ShieldCrystal", "Least"]
+slot = "special"
+page = 25
+summary = "Least shield crystal (attaches to masterwork or better shield): allows you to avert your eyes from a creature's gaze attack without suffering any miss chance on your attacks against it."
+
+[[equipment]]
+id = "Crystal of Glancing Blows (Least)"
+name = "Crystal of Glancing Blows (Least)"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "Least"]
+slot = "special"
+page = 25
+summary = "Least armor crystal (attaches to masterwork or better armor): grants a +2 competence bonus on grapple checks made to resist an opponent's grapple attempt (not to initiate, pin, or escape)."
+
+[[equipment]]
+id = "Crystal of Glancing Blows (Lesser)"
+name = "Crystal of Glancing Blows (Lesser)"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "Lesser"]
+slot = "special"
+page = 25
+summary = "Lesser armor crystal (attaches to +1 or better armor): grants a +5 competence bonus on grapple checks made to resist an opponent's grapple attempt (not to initiate, pin, or escape)."
+
+[[equipment]]
+id = "Crystal of Glancing Blows (Greater)"
+name = "Crystal of Glancing Blows (Greater)"
+cost_gp = 5000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "Greater"]
+slot = "special"
+page = 25
+summary = "Greater armor crystal (attaches to +3 or better armor): grants a +10 competence bonus on grapple checks made to resist an opponent's grapple attempt (not to initiate, pin, or escape)."
+
+[[equipment]]
+id = "Crystal of Lifekeeping (Least)"
+name = "Crystal of Lifekeeping (Least)"
+cost_gp = 200.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "Least"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Magic Item Compendium, p.25", reason = "Crystal of Lifekeeping (Least)" }, bonus_type = "Competence" } }, source = { source = "Magic Item Compendium, p.25", reason = "Crystal of Lifekeeping (Least)" }, condition = { active_state = { states = ["vs. death, energy drain, or inflict"] } } },
+]
+page = 25
+summary = "Least armor crystal (attaches to masterwork or better armor): grants a +1 competence bonus on saving throws against death spells, death effects, energy drain, and inflict spells."
+
+[[equipment]]
+id = "Crystal of Lifekeeping (Lesser)"
+name = "Crystal of Lifekeeping (Lesser)"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "Lesser"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 3, denominator = 1 }, source = { source = "Magic Item Compendium, p.25", reason = "Crystal of Lifekeeping (Lesser)" }, bonus_type = "Competence" } }, source = { source = "Magic Item Compendium, p.25", reason = "Crystal of Lifekeeping (Lesser)" }, condition = { active_state = { states = ["vs. death, energy drain, or inflict"] } } },
+]
+page = 25
+summary = "Lesser armor crystal (attaches to +1 or better armor): grants a +3 competence bonus on saving throws against death spells, death effects, energy drain, and inflict spells."
+
+[[equipment]]
+id = "Crystal of Lifekeeping (Greater)"
+name = "Crystal of Lifekeeping (Greater)"
+cost_gp = 5000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "Greater"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 5, denominator = 1 }, source = { source = "Magic Item Compendium, p.25", reason = "Crystal of Lifekeeping (Greater)" }, bonus_type = "Competence" } }, source = { source = "Magic Item Compendium, p.25", reason = "Crystal of Lifekeeping (Greater)" }, condition = { active_state = { states = ["vs. death, energy drain, or inflict"] } } },
+]
+page = 25
+summary = "Greater armor crystal (attaches to +3 or better armor): grants a +5 competence bonus on saving throws against death spells, death effects, energy drain, and inflict spells; 1/day you may reroll a failed save against one of these effects as an immediate action."
+
+[[equipment]]
+id = "Crystal of Mind Cloaking (Least)"
+name = "Crystal of Mind Cloaking (Least)"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "Least"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Magic Item Compendium, p.25", reason = "Crystal of Mind Cloaking (Least)" }, bonus_type = "Competence" } }, source = { source = "Magic Item Compendium, p.25", reason = "Crystal of Mind Cloaking (Least)" }, condition = { active_state = { states = ["vs. mind-affecting"] } } },
+]
+page = 25
+summary = "Least armor crystal (attaches to masterwork or better armor): grants a +1 competence bonus on saving throws against mind-affecting spells and abilities."
+
+[[equipment]]
+id = "Crystal of Mind Cloaking (Lesser)"
+name = "Crystal of Mind Cloaking (Lesser)"
+cost_gp = 4000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "Lesser"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 3, denominator = 1 }, source = { source = "Magic Item Compendium, p.25", reason = "Crystal of Mind Cloaking (Lesser)" }, bonus_type = "Competence" } }, source = { source = "Magic Item Compendium, p.25", reason = "Crystal of Mind Cloaking (Lesser)" }, condition = { active_state = { states = ["vs. mind-affecting"] } } },
+]
+page = 25
+summary = "Lesser armor crystal (attaches to +1 or better armor): grants a +3 competence bonus on saving throws against mind-affecting spells and abilities."
+
+[[equipment]]
+id = "Crystal of Mind Cloaking (Greater)"
+name = "Crystal of Mind Cloaking (Greater)"
+cost_gp = 10000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "Greater"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 5, denominator = 1 }, source = { source = "Magic Item Compendium, p.25", reason = "Crystal of Mind Cloaking (Greater)" }, bonus_type = "Competence" } }, source = { source = "Magic Item Compendium, p.25", reason = "Crystal of Mind Cloaking (Greater)" }, condition = { active_state = { states = ["vs. mind-affecting"] } } },
+]
+page = 25
+summary = "Greater armor crystal (attaches to +3 or better armor): grants a +5 competence bonus on saving throws against mind-affecting spells and abilities; 1/day you may reroll a failed save against one of these effects as an immediate action."
+
+[[equipment]]
+id = "Crystal of Screening (Least)"
+name = "Crystal of Screening (Least)"
+cost_gp = 400.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "Least"]
+slot = "special"
+page = 26
+summary = "Least armor crystal (attaches to masterwork or better armor): imposes a -2 penalty on touch attack rolls made against you by incorporeal creatures."
+
+[[equipment]]
+id = "Crystal of Screening (Lesser)"
+name = "Crystal of Screening (Lesser)"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "Lesser"]
+slot = "special"
+page = 26
+summary = "Lesser armor crystal (attaches to +1 or better armor): imposes a -5 penalty on touch attack rolls made against you by incorporeal creatures."
+
+[[equipment]]
+id = "Crystal of Screening (Greater)"
+name = "Crystal of Screening (Greater)"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "Greater"]
+slot = "special"
+page = 26
+summary = "Greater armor crystal (attaches to +3 or better armor): imposes a -10 penalty on touch attack rolls made against you by incorporeal creatures."
+
+[[equipment]]
+id = "Crystal of Stamina (Least)"
+name = "Crystal of Stamina (Least)"
+cost_gp = 300.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "Least"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Magic Item Compendium, p.26", reason = "Crystal of Stamina (Least)" }, bonus_type = "Competence" } }, source = { source = "Magic Item Compendium, p.26", reason = "Crystal of Stamina (Least)" }, condition = { active_state = { states = ["vs. disease or poison"] } } },
+]
+page = 26
+summary = "Least armor crystal (attaches to masterwork or better armor): grants a +1 competence bonus on saving throws against disease and poison."
+
+[[equipment]]
+id = "Crystal of Stamina (Lesser)"
+name = "Crystal of Stamina (Lesser)"
+cost_gp = 900.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "Lesser"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 3, denominator = 1 }, source = { source = "Magic Item Compendium, p.26", reason = "Crystal of Stamina (Lesser)" }, bonus_type = "Competence" } }, source = { source = "Magic Item Compendium, p.26", reason = "Crystal of Stamina (Lesser)" }, condition = { active_state = { states = ["vs. disease or poison"] } } },
+]
+page = 26
+summary = "Lesser armor crystal (attaches to +1 or better armor): grants a +3 competence bonus on saving throws against disease and poison."
+
+[[equipment]]
+id = "Crystal of Stamina (Greater)"
+name = "Crystal of Stamina (Greater)"
+cost_gp = 2700.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "Greater"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 5, denominator = 1 }, source = { source = "Magic Item Compendium, p.26", reason = "Crystal of Stamina (Greater)" }, bonus_type = "Competence" } }, source = { source = "Magic Item Compendium, p.26", reason = "Crystal of Stamina (Greater)" }, condition = { active_state = { states = ["vs. disease or poison"] } } },
+]
+page = 26
+summary = "Greater armor crystal (attaches to +3 or better armor): grants a +5 competence bonus on saving throws against disease and poison; 1/day you may reroll a failed save against one of these effects as an immediate action."
+
+[[equipment]]
+id = "Iron Ward Diamond (Least)"
+name = "Iron Ward Diamond (Least)"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "Least"]
+slot = "special"
+page = 26
+summary = "Least armor crystal (attaches to masterwork or better armor): grants DR 1/- (stacking with other DR), becoming inert after preventing 10 points of damage in a day."
+
+[[equipment]]
+id = "Iron Ward Diamond (Lesser)"
+name = "Iron Ward Diamond (Lesser)"
+cost_gp = 2000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "Lesser"]
+slot = "special"
+page = 26
+summary = "Lesser armor crystal (attaches to +1 or better medium or heavy armor): grants DR 3/- (stacking with other DR), becoming inert after preventing 30 points of damage in a day."
+
+[[equipment]]
+id = "Iron Ward Diamond (Greater)"
+name = "Iron Ward Diamond (Greater)"
+cost_gp = 8000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "Greater"]
+slot = "special"
+page = 26
+summary = "Greater armor crystal (attaches to +3 or better heavy armor): grants DR 5/- (stacking with other DR), becoming inert after preventing 50 points of damage in a day."
+
+[[equipment]]
+id = "Restful Crystal"
+name = "Restful Crystal"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "Least"]
+slot = "special"
+page = 26
+summary = "Least armor crystal (attaches to masterwork or better armor): allows you to sleep in the paired armor (including medium or heavy armor) without becoming fatigued."
+
+[[equipment]]
+id = "Rubicund Frenzy (Least)"
+name = "Rubicund Frenzy (Least)"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "Least"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "WEAPON.DAMAGE", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Magic Item Compendium, p.26", reason = "Rubicund Frenzy (Least)" }, bonus_type = "Morale" } }, source = { source = "Magic Item Compendium, p.26", reason = "Rubicund Frenzy (Least)" }, condition = { active_state = { states = ["half HP or less"] } } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Magic Item Compendium, p.26", reason = "Rubicund Frenzy (Least)" }, bonus_type = "Morale" } }, source = { source = "Magic Item Compendium, p.26", reason = "Rubicund Frenzy (Least)" }, condition = { all = [{ active_state = { states = ["half HP or less"] } }, { active_state = { states = ["vs. fear"] } }] } },
+]
+page = 26
+summary = "Least armor crystal (attaches to masterwork or better armor): while your current hp is half your normal maximum or fewer, grants a +1 morale bonus on weapon damage rolls and saving throws against fear."
+
+[[equipment]]
+id = "Rubicund Frenzy (Lesser)"
+name = "Rubicund Frenzy (Lesser)"
+cost_gp = 2000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "Lesser"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "WEAPON.DAMAGE", operation = "add", value = { numerator = 3, denominator = 1 }, source = { source = "Magic Item Compendium, p.26", reason = "Rubicund Frenzy (Lesser)" }, bonus_type = "Morale" } }, source = { source = "Magic Item Compendium, p.26", reason = "Rubicund Frenzy (Lesser)" }, condition = { active_state = { states = ["half HP or less"] } } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 3, denominator = 1 }, source = { source = "Magic Item Compendium, p.26", reason = "Rubicund Frenzy (Lesser)" }, bonus_type = "Morale" } }, source = { source = "Magic Item Compendium, p.26", reason = "Rubicund Frenzy (Lesser)" }, condition = { all = [{ active_state = { states = ["half HP or less"] } }, { active_state = { states = ["vs. fear"] } }] } },
+]
+page = 26
+summary = "Lesser armor crystal (attaches to +1 or better armor): while your current hp is half your normal maximum or fewer, grants a +3 morale bonus on weapon damage rolls and saving throws against fear."
+
+[[equipment]]
+id = "Rubicund Frenzy (Greater)"
+name = "Rubicund Frenzy (Greater)"
+cost_gp = 6000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "ArmorCrystal", "Greater"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "WEAPON.DAMAGE", operation = "add", value = { numerator = 5, denominator = 1 }, source = { source = "Magic Item Compendium, p.26", reason = "Rubicund Frenzy (Greater)" }, bonus_type = "Morale" } }, source = { source = "Magic Item Compendium, p.26", reason = "Rubicund Frenzy (Greater)" }, condition = { active_state = { states = ["half HP or less"] } } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 5, denominator = 1 }, source = { source = "Magic Item Compendium, p.26", reason = "Rubicund Frenzy (Greater)" }, bonus_type = "Morale" } }, source = { source = "Magic Item Compendium, p.26", reason = "Rubicund Frenzy (Greater)" }, condition = { all = [{ active_state = { states = ["half HP or less"] } }, { active_state = { states = ["vs. fear"] } }] } },
+]
+page = 26
+summary = "Greater armor crystal (attaches to +3 or better armor): while your current hp is half your normal maximum or fewer, grants a +5 morale bonus on weapon damage rolls and saving throws against fear."
+
+# ============================================================================
+# Weapon Augment Crystals (46)
+# ============================================================================
+
+[[equipment]]
+id = "Crystal of Adamant Weaponry (Least)"
+name = "Crystal of Adamant Weaponry (Least)"
+cost_gp = 300.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Least"]
+slot = "special"
+page = 64
+summary = "Least weapon crystal (attaches to masterwork or better weapon): increases the paired weapon's hardness by 2."
+
+[[equipment]]
+id = "Crystal of Adamant Weaponry (Lesser)"
+name = "Crystal of Adamant Weaponry (Lesser)"
+cost_gp = 1400.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Lesser"]
+slot = "special"
+page = 64
+summary = "Lesser weapon crystal (attaches to +1 or better weapon): increases the paired weapon's hardness by 5."
+
+[[equipment]]
+id = "Crystal of Adamant Weaponry (Greater)"
+name = "Crystal of Adamant Weaponry (Greater)"
+cost_gp = 3400.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Greater"]
+slot = "special"
+page = 64
+summary = "Greater weapon crystal (attaches to +3 or better weapon): increases the paired weapon's hardness by 10."
+
+[[equipment]]
+id = "Crystal of Arcane Steel (Least)"
+name = "Crystal of Arcane Steel (Least)"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Least"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "WEAPON.DAMAGE", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Magic Item Compendium, p.64", reason = "Crystal of Arcane Steel (Least)" }, bonus_type = "Insight" } }, source = { source = "Magic Item Compendium, p.64", reason = "Crystal of Arcane Steel (Least)" }, condition = { active_state = { states = ["delivering spell or SLA via melee"] } } },
+]
+page = 64
+summary = "Least weapon crystal (attaches to masterwork or better melee weapon): grants a +1 insight bonus on weapon damage rolls when delivering a spell or spell-like ability through a melee attack."
+
+[[equipment]]
+id = "Crystal of Arcane Steel (Lesser)"
+name = "Crystal of Arcane Steel (Lesser)"
+cost_gp = 2000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Lesser"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT.MELEE", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Magic Item Compendium, p.64", reason = "Crystal of Arcane Steel (Lesser)" }, bonus_type = "Insight" } }, source = { source = "Magic Item Compendium, p.64", reason = "Crystal of Arcane Steel (Lesser)" }, condition = { active_state = { states = ["delivering spell or SLA via melee"] } } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "WEAPON.DAMAGE", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Magic Item Compendium, p.64", reason = "Crystal of Arcane Steel (Lesser)" }, bonus_type = "Insight" } }, source = { source = "Magic Item Compendium, p.64", reason = "Crystal of Arcane Steel (Lesser)" }, condition = { active_state = { states = ["delivering spell or SLA via melee"] } } },
+]
+page = 64
+summary = "Lesser weapon crystal (attaches to +1 or better melee weapon): grants a +1 insight bonus on weapon attack and damage rolls when delivering a spell or spell-like ability through a melee attack."
+
+[[equipment]]
+id = "Crystal of Arcane Steel (Greater)"
+name = "Crystal of Arcane Steel (Greater)"
+cost_gp = 6000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Greater"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT.MELEE", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Magic Item Compendium, p.64", reason = "Crystal of Arcane Steel (Greater)" }, bonus_type = "Insight" } }, source = { source = "Magic Item Compendium, p.64", reason = "Crystal of Arcane Steel (Greater)" }, condition = { active_state = { states = ["delivering spell or SLA via melee"] } } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "WEAPON.DAMAGE", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Magic Item Compendium, p.64", reason = "Crystal of Arcane Steel (Greater)" }, bonus_type = "Insight" } }, source = { source = "Magic Item Compendium, p.64", reason = "Crystal of Arcane Steel (Greater)" }, condition = { active_state = { states = ["delivering spell or SLA via melee"] } } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SPELLDC", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Magic Item Compendium, p.64", reason = "Crystal of Arcane Steel (Greater)" }, bonus_type = "Insight" } }, source = { source = "Magic Item Compendium, p.64", reason = "Crystal of Arcane Steel (Greater)" }, condition = { active_state = { states = ["delivering spell or SLA via melee"] } } },
+]
+page = 64
+summary = "Greater weapon crystal (attaches to +3 or better melee weapon): grants a +1 insight bonus on weapon attack and damage rolls and +1 to the spell or SLA's save DC when delivering a spell or spell-like ability through a melee attack."
+
+[[equipment]]
+id = "Crystal of Acid Assault (Least)"
+name = "Crystal of Acid Assault (Least)"
+cost_gp = 600.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Least"]
+slot = "special"
+page = 64
+summary = "Least weapon crystal (attaches to masterwork or better weapon; Errata aura Conjuration): deals +1 acid damage per hit (does not stack with existing acid damage from the weapon)."
+
+[[equipment]]
+id = "Crystal of Acid Assault (Lesser)"
+name = "Crystal of Acid Assault (Lesser)"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Lesser"]
+slot = "special"
+page = 64
+summary = "Lesser weapon crystal (attaches to +1 or better weapon; Errata aura Conjuration): deals +1d6 acid damage per hit (does not stack with existing acid damage from the weapon)."
+
+[[equipment]]
+id = "Crystal of Acid Assault (Greater)"
+name = "Crystal of Acid Assault (Greater)"
+cost_gp = 6000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Greater"]
+slot = "special"
+page = 64
+summary = "Greater weapon crystal (attaches to +3 or better weapon; Errata aura Conjuration): deals +1d6 acid damage per hit (does not stack with existing acid damage from the weapon) and imposes a -1 penalty to the target's AC for 1 round (non-stacking on multiple hits)."
+
+[[equipment]]
+id = "Crystal of Cold Assault (Least)"
+name = "Crystal of Cold Assault (Least)"
+cost_gp = 600.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Least"]
+slot = "special"
+page = 64
+summary = "Least weapon crystal (attaches to masterwork or better weapon; Errata aura Evocation): deals +1 cold damage per hit (does not stack with existing cold damage from the weapon)."
+
+[[equipment]]
+id = "Crystal of Cold Assault (Lesser)"
+name = "Crystal of Cold Assault (Lesser)"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Lesser"]
+slot = "special"
+page = 64
+summary = "Lesser weapon crystal (attaches to +1 or better weapon; Errata aura Evocation): deals +1d6 cold damage per hit (does not stack with existing cold damage from the weapon)."
+
+[[equipment]]
+id = "Crystal of Cold Assault (Greater)"
+name = "Crystal of Cold Assault (Greater)"
+cost_gp = 6000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Greater"]
+slot = "special"
+page = 64
+summary = "Greater weapon crystal (attaches to +3 or better weapon; Errata aura Evocation): deals +1d6 cold damage per hit (does not stack with existing cold damage from the weapon) and reduces the target's speed by 10 ft. (minimum 5 ft.) for 1 round (non-stacking on multiple hits)."
+
+[[equipment]]
+id = "Crystal of Electricity Assault (Least)"
+name = "Crystal of Electricity Assault (Least)"
+cost_gp = 600.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Least"]
+slot = "special"
+page = 64
+summary = "Least weapon crystal (attaches to masterwork or better weapon; Errata aura Evocation): deals +1 electricity damage per hit (does not stack with existing electricity damage from the weapon)."
+
+[[equipment]]
+id = "Crystal of Electricity Assault (Lesser)"
+name = "Crystal of Electricity Assault (Lesser)"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Lesser"]
+slot = "special"
+page = 64
+summary = "Lesser weapon crystal (attaches to +1 or better weapon; Errata aura Evocation): deals +1d6 electricity damage per hit (does not stack with existing electricity damage from the weapon)."
+
+[[equipment]]
+id = "Crystal of Electricity Assault (Greater)"
+name = "Crystal of Electricity Assault (Greater)"
+cost_gp = 6000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Greater"]
+slot = "special"
+page = 64
+summary = "Greater weapon crystal (attaches to +3 or better weapon; Errata aura Evocation): deals +1d6 electricity damage per hit (does not stack with existing electricity damage from the weapon) and dazzles the target for 1 round (non-stacking)."
+
+[[equipment]]
+id = "Crystal of Fire Assault (Least)"
+name = "Crystal of Fire Assault (Least)"
+cost_gp = 600.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Least"]
+slot = "special"
+page = 64
+summary = "Least weapon crystal (attaches to masterwork or better weapon; Errata aura Evocation): deals +1 fire damage per hit (does not stack with existing fire damage from the weapon)."
+
+[[equipment]]
+id = "Crystal of Fire Assault (Lesser)"
+name = "Crystal of Fire Assault (Lesser)"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Lesser"]
+slot = "special"
+page = 64
+summary = "Lesser weapon crystal (attaches to +1 or better weapon; Errata aura Evocation): deals +1d6 fire damage per hit (does not stack with existing fire damage from the weapon)."
+
+[[equipment]]
+id = "Crystal of Fire Assault (Greater)"
+name = "Crystal of Fire Assault (Greater)"
+cost_gp = 6000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Greater"]
+slot = "special"
+page = 64
+summary = "Greater weapon crystal (attaches to +3 or better weapon; Errata aura Evocation): deals +1d6 fire damage per hit (does not stack with existing fire damage from the weapon) and deals an extra 1d6 fire damage to the target 1 round later (non-stacking on multiple hits)."
+
+[[equipment]]
+id = "Crystal of Illumination (Least)"
+name = "Crystal of Illumination (Least)"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Least"]
+slot = "special"
+page = 64
+summary = "Least weapon crystal (attaches to masterwork or better weapon): sheds bright illumination out to 5 ft. and shadowy illumination out to 10 ft. when activated."
+
+[[equipment]]
+id = "Crystal of Illumination (Lesser)"
+name = "Crystal of Illumination (Lesser)"
+cost_gp = 400.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Lesser"]
+slot = "special"
+page = 64
+summary = "Lesser weapon crystal (attaches to +1 or better weapon): sheds bright illumination out to 20 ft. and shadowy illumination out to 40 ft. when activated."
+
+[[equipment]]
+id = "Crystal of Illumination (Greater)"
+name = "Crystal of Illumination (Greater)"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Greater"]
+slot = "special"
+page = 64
+summary = "Greater weapon crystal (attaches to +3 or better weapon): sheds bright illumination out to 60 ft. and shadowy illumination out to 120 ft. when activated."
+
+[[equipment]]
+id = "Crystal of Life Drinking (Least)"
+name = "Crystal of Life Drinking (Least)"
+cost_gp = 400.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Least"]
+slot = "special"
+page = 64
+summary = "Least weapon crystal (attaches to masterwork or better weapon): each time you damage a living creature with the paired weapon, you heal 1 hp (up to 10 hp/day, after which it becomes inert until the next day)."
+
+[[equipment]]
+id = "Crystal of Life Drinking (Lesser)"
+name = "Crystal of Life Drinking (Lesser)"
+cost_gp = 1500.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Lesser"]
+slot = "special"
+page = 64
+summary = "Lesser weapon crystal (attaches to +1 or better weapon): each time you damage a living creature with the paired weapon, you heal 3 hp (up to 30 hp/day, after which it becomes inert until the next day)."
+
+[[equipment]]
+id = "Crystal of Life Drinking (Greater)"
+name = "Crystal of Life Drinking (Greater)"
+cost_gp = 6000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Greater"]
+slot = "special"
+page = 64
+summary = "Greater weapon crystal (attaches to +3 or better weapon): each time you damage a living creature with the paired weapon, you heal 5 hp (up to 50 hp/day, after which it becomes inert until the next day)."
+
+[[equipment]]
+id = "Crystal of Return (Least)"
+name = "Crystal of Return (Least)"
+cost_gp = 300.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Least"]
+slot = "special"
+page = 65
+summary = "Least weapon crystal (attaches to masterwork or better weapon): allows you to draw the paired weapon as a free action."
+
+[[equipment]]
+id = "Crystal of Return (Lesser)"
+name = "Crystal of Return (Lesser)"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Lesser"]
+slot = "special"
+page = 65
+summary = "Lesser weapon crystal (attaches to +1 or better weapon): allows you to draw the paired weapon as a free action and call the unattended weapon to your hand from up to 30 ft. away as a move action."
+
+[[equipment]]
+id = "Crystal of Return (Greater)"
+name = "Crystal of Return (Greater)"
+cost_gp = 4000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Greater"]
+slot = "special"
+page = 65
+summary = "Greater weapon crystal (attaches to +3 or better weapon): allows you to draw the paired weapon as a free action, call it from up to 30 ft. away as a move action, and grants the returning property (thrown weapon returns just before your next turn)."
+
+[[equipment]]
+id = "Crystal of Security (Least)"
+name = "Crystal of Security (Least)"
+cost_gp = 300.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Least"]
+slot = "special"
+page = 65
+summary = "Least weapon crystal (attaches to masterwork or better weapon): grants a +2 untyped bonus on checks to draw the weapon or keep it in hand (including resisting disarm attempts)."
+
+[[equipment]]
+id = "Crystal of Security (Lesser)"
+name = "Crystal of Security (Lesser)"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Lesser"]
+slot = "special"
+page = 65
+summary = "Lesser weapon crystal (attaches to +1 or better weapon): grants a +5 untyped bonus on checks to draw the weapon or keep it in hand (including resisting disarm attempts)."
+
+[[equipment]]
+id = "Crystal of Security (Greater)"
+name = "Crystal of Security (Greater)"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Greater"]
+slot = "special"
+page = 65
+summary = "Greater weapon crystal (attaches to +3 or better weapon): grants a +10 untyped bonus on checks to draw the weapon or keep it in hand (including resisting disarm attempts)."
+
+[[equipment]]
+id = "Demolition Crystal (Least)"
+name = "Demolition Crystal (Least)"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Least"]
+slot = "special"
+page = 65
+summary = "Least weapon crystal (attaches to masterwork or better weapon): paired weapon deals +1d6 damage against constructs."
+
+[[equipment]]
+id = "Demolition Crystal (Lesser)"
+name = "Demolition Crystal (Lesser)"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Lesser"]
+slot = "special"
+page = 65
+summary = "Lesser weapon crystal (attaches to +1 or better weapon): paired weapon deals +1d6 damage against constructs and counts as adamantine for overcoming construct damage reduction."
+
+[[equipment]]
+id = "Demolition Crystal (Greater)"
+name = "Demolition Crystal (Greater)"
+cost_gp = 6000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Greater"]
+slot = "special"
+page = 65
+summary = "Greater weapon crystal (attaches to +3 or better weapon): paired weapon deals +1d6 damage against constructs, overcomes construct DR as adamantine, and can deliver sneak attacks and critical hits against constructs."
+
+[[equipment]]
+id = "Fiendslayer Crystal (Least)"
+name = "Fiendslayer Crystal (Least)"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Least"]
+slot = "special"
+page = 65
+summary = "Least weapon crystal (attaches to masterwork or better weapon): paired weapon deals +1d6 damage against evil outsiders."
+
+[[equipment]]
+id = "Fiendslayer Crystal (Lesser)"
+name = "Fiendslayer Crystal (Lesser)"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Lesser"]
+slot = "special"
+page = 65
+summary = "Lesser weapon crystal (attaches to +1 or better weapon): paired weapon deals +1d6 damage against evil outsiders and counts as good-aligned for overcoming damage reduction."
+
+[[equipment]]
+id = "Fiendslayer Crystal (Greater)"
+name = "Fiendslayer Crystal (Greater)"
+cost_gp = 5000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Greater"]
+slot = "special"
+page = 65
+summary = "Greater weapon crystal (attaches to +3 or better weapon): paired weapon deals +1d6 damage against evil outsiders, counts as good-aligned for DR, and prevents a critically hit evil outsider from using teleportation or dimensional travel effects for 1 round (no save)."
+
+[[equipment]]
+id = "Phoenix Ash Threat (Least)"
+name = "Phoenix Ash Threat (Least)"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Least"]
+slot = "special"
+page = 65
+summary = "Least weapon crystal (attaches to masterwork or better weapon): struck target takes 1 point of fire damage at the start of your next turn (multiple hits in one round do not stack)."
+
+[[equipment]]
+id = "Phoenix Ash Threat (Lesser)"
+name = "Phoenix Ash Threat (Lesser)"
+cost_gp = 2000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Lesser"]
+slot = "special"
+page = 65
+summary = "Lesser weapon crystal (attaches to +1 or better weapon): struck target takes 3 points of fire damage at the start of your next turn (multiple hits in one round do not stack)."
+
+[[equipment]]
+id = "Phoenix Ash Threat (Greater)"
+name = "Phoenix Ash Threat (Greater)"
+cost_gp = 6000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Greater"]
+slot = "special"
+page = 65
+summary = "Greater weapon crystal (attaches to +3 or better weapon): struck target takes 5 points of fire damage at the start of your next turn (multiple hits in one round do not stack)."
+
+[[equipment]]
+id = "Revelation Crystal (Least)"
+name = "Revelation Crystal (Least)"
+cost_gp = 400.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Least"]
+slot = "special"
+page = 66
+summary = "Least weapon crystal (attaches to masterwork or better weapon): hitting an invisible creature outlines it in a golden aura for 1 round, revealing its square (does not remove concealment miss chance)."
+
+[[equipment]]
+id = "Revelation Crystal (Lesser)"
+name = "Revelation Crystal (Lesser)"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Lesser"]
+slot = "special"
+page = 66
+summary = "Lesser weapon crystal (attaches to +1 or better weapon): outlines a struck invisible creature in a golden aura for 1 round and suppresses its invisibility for 1 round (no save)."
+
+[[equipment]]
+id = "Revelation Crystal (Greater)"
+name = "Revelation Crystal (Greater)"
+cost_gp = 5000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Greater"]
+slot = "special"
+page = 66
+summary = "Greater weapon crystal (attaches to +3 or better weapon): outlines a struck target in a golden aura for 1 round and suppresses invisibility, blur, displacement, and similar concealment effects for 1 round (no save)."
+
+[[equipment]]
+id = "Truedeath Crystal (Least)"
+name = "Truedeath Crystal (Least)"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Least"]
+slot = "special"
+page = 66
+summary = "Least weapon crystal (attaches to masterwork or better weapon): paired weapon deals +1d6 damage against undead."
+
+[[equipment]]
+id = "Truedeath Crystal (Lesser)"
+name = "Truedeath Crystal (Lesser)"
+cost_gp = 5000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Lesser"]
+slot = "special"
+page = 66
+summary = "Lesser weapon crystal (attaches to +1 or better weapon): paired weapon deals +1d6 damage against undead and functions as a ghost touch weapon."
+
+[[equipment]]
+id = "Truedeath Crystal (Greater)"
+name = "Truedeath Crystal (Greater)"
+cost_gp = 10000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Greater"]
+slot = "special"
+page = 66
+summary = "Greater weapon crystal (attaches to +3 or better weapon): paired weapon deals +1d6 damage against undead, functions as ghost touch, and can deliver sneak attacks and critical hits against undead."
+
+[[equipment]]
+id = "Witchlight Reservoir"
+name = "Witchlight Reservoir"
+cost_gp = 5000.0
+weight_lb = 0.0
+type_tags = ["Magic", "AugmentCrystal", "WeaponCrystal", "Greater"]
+slot = "special"
+page = 66
+summary = "Greater weapon crystal (attaches to +3 or better melee weapon): expose for 8 hours to sunlight (+2d6 fire, or +4d6 vs. undead), moonlight (+2d6 electricity, or +4d6 vs. lycanthropes), blood (+2d6 damage vs. living creatures), or wine (Will DC 14 or -2 penalty on Will saves for 1 round) to charge for the next 5 melee hits (swift mental activation per hit)."

@@ -1,0 +1,4686 @@
+{
+ "wfrp_gear|Old World Armoury|Claymore": {
+  "sha256": [
+   "1e7e281845b8c4930d3497f12414f7d63c0f779bc8c53a8cb01f2cc83bea2158"
+  ],
+  "gap": "needs primitive: d100 Parry and Dodge modifier (Slow)"
+ },
+ "wfrp_gear|Old World Armoury|Duck-Foot": {
+  "sha256": [
+   "a3651ebc6ab16cc2ad1654f5611cf2e6b877165f00aed7e06aa5fec2572d8a72"
+  ],
+  "gap": "needs primitive: reload taking a Full Action or more"
+ },
+ "wfrp_gear|Old World Armoury|Incendiary": {
+  "sha256": [
+   "1a0df9b551476fa9d3119409a42b23727c1c15ff47c06f84c6383502f23a5690"
+  ],
+  "gap": "needs primitive: thrown-weapon miss scatter (Bomb and Incendiary Miss Locations table)"
+ },
+ "wfrp_gear|Old World Armoury|Orc Choppa": {
+  "sha256": [
+   "533394fab47630680dd4ec0fde66a7770113f41c94e9c5d20a0b9dc2e54803e2"
+  ],
+  "gap": "needs primitive: damage bonus only in the first round of melee, by wielder race (Orc Choppa)"
+ },
+ "wfrp_gear|Old World Armoury|White Wolf Hammer": {
+  "sha256": [
+   "9c69540d8980ec23efb4c3bc420e908f63427041e4584315f96b00bc188328de"
+  ],
+  "gap": "needs primitive: Impact only in the first round (Tiring)"
+ },
+ "wfrp_mutation|WFRP: Night's Dark Masters -- Lost Bloodlines|Bend Mortal Minds": {
+  "sha256": [
+   "da933ab478f7de8234971e833d86926cc6da961f8e3f5f3b927d9fe3d08fee40"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (Charm test audience multiplied by ten)"
+ },
+ "wfrp_mutation|WFRP: Night's Dark Masters -- Lost Bloodlines|Call Sandstorm": {
+  "sha256": [
+   "fa83f6ea808f9617d7d3a191177248316abc423f5afa075499f7096ed8def42c"
+  ],
+  "gap": "needs primitive: area that bars missile weapons (sandstorm, 100-yard diameter, -20% Perception Tests inside)"
+ },
+ "wfrp_mutation|WFRP: Night's Dark Masters -- Lost Bloodlines|Dust to Dust": {
+  "sha256": [
+   "6b7e0df3b28db7fbffd5ed78e07fe3f3b538fa4fec0fd0614ac39c9dfd78b6bf"
+  ],
+  "gap": "needs primitive: dust form (Ethereal and Hoverer Traits, once per day)"
+ },
+ "wfrp_mutation|WFRP: Night's Dark Masters -- Lost Bloodlines|Walk as the Wind": {
+  "sha256": [
+   "69c479c04aa0616ed56f64d7e2f22994a5cd54e1f7b64822c4781b7ad686905f"
+  ],
+  "gap": "needs primitive: WFRP Flier or Hoverer movement (Hoverer Trait)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Addiction": {
+  "sha256": [
+   "d05957befae8114336156d28ec414092a75e7117db36da871396e7f79e9a9257",
+   "ff7526019f80f163fcf2661ebbf0edfa4ddcb47ab9b14ddfe1564ba13c11756f"
+  ],
+  "gap": "needs primitive: Stinking Drunk condition, always on (WFRP core p.115)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Additional Eye": {
+  "sha256": [
+   "0169d6fa90b308ef9fb1dc209e72fe90f6b8e4d83811d0fbebca134bd8ead221",
+   "527d19e8dd2d99bc925394974929b0ea27eaff6a07dfce7d12c3499cf028ab4d"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Aggression Bonus": {
+  "sha256": [
+   "b43133f5007a5ed8a72feaf5ed025674246b0dc0f742dec8bcfd549782a27032"
+  ],
+  "mutation": {
+   "dr": 0,
+   "attack": null,
+   "characteristics": [
+    {
+     "k": "ws",
+     "least": 1,
+     "most": 10,
+     "repeat": false
+    },
+    {
+     "k": "bs",
+     "least": 1,
+     "most": 10,
+     "repeat": false
+    },
+    {
+     "k": "s",
+     "least": 1,
+     "most": 10,
+     "repeat": false
+    }
+   ]
+  }
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Albino": {
+  "sha256": [
+   "4deda267d316d0695d8c406fce89325ad46663c9d062330fe91a6fb1fe47b8ae",
+   "b56cdb4e9a5018e06c5d70a32bd7ba4df2dce072adef1182191bc3a80abf6eee"
+  ],
+  "mutation": {
+   "dr": 0,
+   "attack": null,
+   "characteristics": [
+    {
+     "k": "t",
+     "least": -10,
+     "most": -1,
+     "repeat": false
+    }
+   ]
+  },
+  "omitted": [
+   "-5% to vision-based Perception Tests in bright light (no light condition)"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Alluring": {
+  "sha256": [
+   "6b16fdf3df671b5cf41b16226a388f33006479bdd99c7ace8a7d5d35a7e53043",
+   "c9180f69f11662f33accf3d2f6a879e4e74d37b57e5b5967217336ca71ca6aa7"
+  ],
+  "mutation": {
+   "dr": 0,
+   "attack": null,
+   "characteristics": [
+    {
+     "k": "fel",
+     "least": 1,
+     "most": 10,
+     "repeat": true
+    }
+   ]
+  },
+  "omitted": [
+   "+5% Charm Tests per gain (social test)"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Beweaponed Extremities": {
+  "sha256": [
+   "02611b710fa5938366f6d93c3ae6cf1cf98d1ae390d660af85283df4fa9e10f3",
+   "272a56637c7d211346b6045d1a61d0afce611d5c3111d700047ca6fb6594865f"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Biting Tongue": {
+  "sha256": [
+   "46296bebd73b9fc8a436996163de190f12f156b45c92b7cf932be069a04a1729"
+  ],
+  "mutation": {
+   "dr": 0,
+   "attack": {
+    "strength_bonus": false,
+    "bonus": 1,
+    "per_gain": 1
+   },
+   "characteristics": []
+  }
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Bizarre Coloration": {
+  "sha256": [
+   "133967ff891212abe1ef6db71f26878c86fea65f104970b7bed95111b4dde2df",
+   "4930abf902e62a115018fe97681e2d7777bc36eb3ceade4e70a12745a1d035d8",
+   "d910286b492532c9e029019cafced2ea51664b306fab162dc34639852d1b41b9",
+   "e9d35ba8cc3e61056a1ad09fb1c51fef6644659f0b3832fc55dc1227143bc659",
+   "ffbd18e70215461e33d966d050c66dedbaf2d7e73c7f17477019de13f712c631"
+  ],
+  "gap": "no combat rule: descriptive or roleplaying effect"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Brightly Patterned Skin": {
+  "sha256": [
+   "452cf92589b872e142e2d472543048df44adc0a5ec6288b5f5c98f33b9bc4fc2",
+   "80327a4df1fc08d2b5056f6a32b9ee50e66992d4688bfd0df0e585823044461b"
+  ],
+  "gap": "no combat rule: descriptive or roleplaying effect",
+  "repair": "export text runs into the Blood Substitution table; pattern table read from the book OCR (Tome of Corruption p.34)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Burning Body": {
+  "sha256": [
+   "09917e6e5deb6e1ee3f3339e84ea08ecef783f3b3721df398bc2bd910bc4cbc1",
+   "6beeb821e5a4bb480564638b6ad44fe1e240328ac8d9f8da5c74928841a55590"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Centauroid": {
+  "sha256": [
+   "8484149f4278a17775384a830e25aac355680ce4771ca523a639c73f1882ea61",
+   "b5e626df433cf7774e323fa8ce49042dbd58a91d8efc696eb7b6b5c9072cf4e4"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Changing of the Ways": {
+  "sha256": [
+   "31d6f49ffac5d6ee8bee2068efa5994abf66db10fb9aa080a82a6f32ee5da982"
+  ],
+  "gap": "needs primitive: re-roll of the starting characteristic profile"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Chaos Armour": {
+  "sha256": [
+   "00e00e85e20fa214c9d6666ea41df248684a9e7391641e69f7842fde6c142824"
+  ],
+  "gap": "source: rule given in another chapter (Chaos Armour, Chapter XIV)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Chaos Mutation": {
+  "sha256": [
+   "096446f67dab21cb01f2cd6e108c0e684440c1d72de5be810905b9a74a37e6f6",
+   "40b3e03254b287e7fd9c9de33c4f25d77787c7216f498773377f7212f6363fb4",
+   "b971c2dfee919da956fb1b8235215b61628926af9d9dc938a359c8e1bca08ef1",
+   "bff0d82d95643304815e9c748c82034fa0c64ad3358190132c0adeaaf5850ddd",
+   "cfb1cf4812aa9b372a6541be0c8f098887ede8353911d2277edc123271708b3c"
+  ],
+  "gap": "needs primitive: random mutation table roll (grants another mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Chaos Organ": {
+  "sha256": [
+   "1321d75045e71b7112c0e27b100e9dea3a8c3c89be73bd9ad89c3f6a4c2af39d",
+   "1d1efbb3533aab206f0c322bb95ee6d2ecc381352840502de9ba132d4b260814"
+  ],
+  "gap": "needs primitive: WFRP secondary characteristic (Wounds +2 per gain)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Chaos Spawn": {
+  "sha256": [
+   "44903a5024b8c40fc6efac8457c3baed606a1bacc8708ae8f2e226e43575dc71",
+   "bbd2bab487a3f4c512dba1d1575f43bb60df84812988333b5ff50d5068e9ed57"
+  ],
+  "gap": "needs primitive: bearer becomes a Chaos Spawn NPC; granted Chaos Spawn followers"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Chaos Steed": {
+  "sha256": [
+   "447a82afe208fe2524c1c8eff459ffa854438df36c29ab68b849613cedf0f87f"
+  ],
+  "gap": "needs primitive: granted steed (Chaos Steed, Table 13-2)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Chaos Weapon": {
+  "sha256": [
+   "7340595abe27c1806e183ccd5626e78b813bbc681d59e214fa419e2a61d3a364"
+  ],
+  "gap": "needs primitive: granted Chaos Weapon with rolled properties (Chapter XIV)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Chaos Were": {
+  "sha256": [
+   "300475aeedc30f9a01b3289ab87503d3d38c7efa49757b38a7f9e160b977e84d",
+   "a109a1bf702ff196dadc6ca887fc1cee4bc4818ba8cd19b533cc388f83fbffaa"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Cloud of Flies": {
+  "sha256": [
+   "15a4c7d934a39118c2fb172770622a736415ae358dbf1c73e3962c08d61f78a6",
+   "d60860e182d75fd9aaa9b0a0ae6c6a7a24df0f4c3b31fbb4742273cb08244f86"
+  ],
+  "gap": "needs primitive: d100 penalty on opponents' melee Weapon Skill Tests (-10%)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Cowardice": {
+  "sha256": [
+   "161e31c3ad402f7de0c5602de549cd808c2d3b08f35b29411c8fca55c7b2d4b9",
+   "c093e455e18f561ffd6790a0c0e032515e99e4050eceadeeb38ec934250cfc24"
+  ],
+  "gap": "needs primitive: Will Power Test before each melee attack (Cowardice)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Cross-Breed": {
+  "sha256": [
+   "40fc5623f58911b227ddf05a676876364cf03c5d475ffebbb8ae639d1179a205",
+   "4dadfd614f6080491c893f1b1d8c4beaf38839e90470ea37c9b9a4b1d7258865",
+   "ba1dd4fbc8151764fdc7f1ec6df09936f9b709ff25d303054656a316594bf42e",
+   "d85248a34ca4b51e988534c61ea6dbd6d2a4503b95bfe4ccbde4d11c14768646"
+  ],
+  "gap": "needs primitive: profile averaged with a Fleshhound's (Chapter XVIII) and a granted Gift (Face of a Fleshhound)",
+  "repair": "export text cut by the Daemon Princes sidebar; rule read from the book OCR (Tome of Corruption p.172)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Crossbreed": {
+  "sha256": [
+   "61e59b1c3e41d35ec77eee9bf8fb43eba3d2c01aa7e078400d7016b7b5864ec8",
+   "f3965fa6f56eaa50167cd7ba9f3f84f53174c205d0e8a108309af3ce5d8e30a6"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Crown of Flesh": {
+  "sha256": [
+   "a6c9759acbd93237a288be21e141604ffd8278011102cf379ed516b7fa998282",
+   "c1b288e9e0978b8cae49db86d4ac44a425936db7d2421e6a63b2ecfe023f3491"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Crystalline Body": {
+  "sha256": [
+   "93610cd08cca2a5d4665722501db8d053f3f0a07e715339653df853a1dfeb799",
+   "bc7d404b2e4b244caf44d2249fbcb43f3eed5c4a88e83d3fbf26775545f31b29"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Curious Eruptions": {
+  "sha256": [
+   "b30eb97ef05feb6ac84981c743ccd53c5548e28a6e71b39be310a65a1f152876"
+  ],
+  "gap": "needs primitive: grants another Gift's effect (Sadist-Masochist) to whoever drinks, for 1d10 rounds"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Cyclops": {
+  "sha256": [
+   "bedde0773b5b7b62ecef608e1502c94c16519a6148db9c3a7f1de61df98369c5",
+   "d3e884e3700184a82416189a58c56c3889f091e153cb1ff7fb75ad669c0e6670"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Daemon Steed": {
+  "sha256": [
+   "6a4bd42226f5c14d7e85ba17e908328d4b60aee5c5cf15476dfdcb2dc9a8f881"
+  ],
+  "gap": "needs primitive: granted daemonic steed (Chapter XVIII)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Daemon Weapon": {
+  "sha256": [
+   "81dad4bbc1daa70a2a070524676bc7c67733231f4264456ae6a403da03b86cc4"
+  ],
+  "gap": "source: rule given in another chapter (Daemon Weapons, Chapter XIV)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Daemonic Name": {
+  "sha256": [
+   "466de42494234c70fd1ff4b1c51351342a35068d9def7ef106ed8d2a2cd6160f",
+   "5b3c41b5a85da3d817131e3645dc05592fc224bb2c0fae19a052bb35fd593290",
+   "68ceb9bf6d9f4c7f397b5042ffb074a796f0daa5cae12debfa379f8efa114681",
+   "f5066ad72b5ba76d07c9cf66b783551b26a897c7df1d882292f0d469fa6ae67a"
+  ],
+  "gap": "source: rule given in another chapter (Daemonic Names, Chapter XVIII p.239)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Dimensional Instability": {
+  "sha256": [
+   "63ef6bc6839dd8efa078bc838f8722c164854f44d1d62f15effe51419dd5505c",
+   "e3e80a23e39c3d849eb89201c9f133f5921a751b2f132afe80d25075382c3b4a"
+  ],
+  "gap": "needs primitive: banishment on a failed Will Power Test (a round wounded in melee without wounding back)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Duplication": {
+  "sha256": [
+   "614bd1b43e6fb7fbb72b5eb3827544b3051e6644b32d7b13457bcba38d6b28e6",
+   "c80fcbeada5d95387870ea20123a75e5e59324ce0a661267cc30b38715e6266e"
+  ],
+  "gap": "needs primitive: duplicate character splitting off half the Wounds"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Ecstatic Duplication": {
+  "sha256": [
+   "850b318794f4b07828992776a13c95df9027201bb7298573179216ba1ad6b731"
+  ],
+  "gap": "needs primitive: summon on the bearer's death (Blue Horrors)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Elastic Limbs": {
+  "sha256": [
+   "30649eda912a666f488581622f710732e8f8c784f460d71ed195d9c0e516363f",
+   "df5b64aa1640b110339f9f7e81d503e403a499494633dd9fbd7177c1001e2699"
+  ],
+  "gap": "needs primitive: rolled melee reach extension (1d10 x 2 yards per round, hits only the arms)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Ensnaring Tongue": {
+  "sha256": [
+   "96d436798aa334dc5d33b975930c6c2e9f37e3b4c6c69aa5ac540da4f694f36e"
+  ],
+  "gap": "needs primitive: grapple on a ranged hit, with a Strength-Test drag (6 yards)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Evil Eye": {
+  "sha256": [
+   "48f4121ccadd372b11f3fc5ac47d8aa4c75ceddb9900736de5ff0746114c9d21",
+   "5dadb9b50e258aed444062f1a095be7f2be4adb76e710563ebcffa5b4196dc06"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Extra Ear": {
+  "sha256": [
+   "7edc53871d407a1169a67e38bfa7553054801dfb5610c12de04ca2b45a345b11",
+   "8d63582deb493c4aaf923cab903c60b0b34f7bc6ea98bf6d8d36d4a8fcc3a06e",
+   "e1b557dfbcf6ceb2cb3737c89583f13308ecec03bbbbba2d4e8500cac58aab10",
+   "e8545d653fc4382dba38fd0e0e695cb5aaf21135f611ef9aef73f17e96a88353",
+   "fc51dd05e5ac0ea8683395dd713f75581163669596e2f6f6e14e6657780c329e"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (Acute Hearing Talent: hearing Perception Tests)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Extra Fingers or Toes": {
+  "sha256": [
+   "92006c8d8f87da52d5a31c7f7818397128278bc819e27a1f6afa0a27f57d5b59",
+   "92db52771cfd8f20afb11caad851b594e5461cadf9816399066f1ca873f37a09",
+   "c48540b055e1182739cdb03c27f5eb23932827cecc288a8b4799e185d9bf9514",
+   "cdbb258985db095802244931807bc208d8f9d49be4a12af62a16b47196b715cc",
+   "d5f31f7b38147f3212de02939d67ba688b30cedcb9e5bc9db0e9fb039fe6806a"
+  ],
+  "gap": "no combat rule: descriptive or roleplaying effect"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Extra Joints": {
+  "sha256": [
+   "1dd43b22f76611e068ae87fa477218ca730fc954b31e9f544c9fa879e7422ec1",
+   "77747b74fdf781b9020024249de176cb34816b13f348ea0e93fb9af44a351bdc",
+   "8a9a265b78ac1cc51bed0d138f52c074d2fb5b4a52664da6af7e412a0cfbcf87",
+   "eb336c4ea0cc9187d2614afbd459cb9483789b3ddf1cb3aa8e83bd0bdc405eb0",
+   "ff1b2cb4b399e1b86a78a9c5c834acd8e43a3a5bf72733294900e35de354c6d0"
+  ],
+  "gap": "needs primitive: WFRP secondary characteristic (Movement) in two of the three rolled forms"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Extra Limb": {
+  "sha256": [
+   "2285ba0b8d0b919c30e98c687aff2240f336293d814d5d61cd9457cb0cc46260",
+   "2702504f35e76f11d100db89070924d8989f147d39004a202fa102cb227f30dc",
+   "9424bbdad536cb91a92d6ffde347a55d9d3268f3cd9e4005ad7e04637ee65f75",
+   "ad87c334212e298b56be79e33f19c757cad9601e9e0e247d7bef684001d25fce",
+   "f8d658c8393d5b9600cc7112bee03e44df904c2e3ec2cbf1f96a656e920c4134"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Extra Mouth": {
+  "sha256": [
+   "1447d3f3ebac2e5eda9438e00b78c33d109500b21505c5041ef5abc3a98e0b6e",
+   "1ae3ef38729d49b5ae6b956d2523d7c98c75c345cebfef2bb48afae75351ae7e",
+   "97d565c939965233cb7a2e7d038d2b3acc2620be2871cc75dae78c255c4a4644",
+   "d8e50e074991ff19c03664f2d949b7239ea2ea14ae5a7ad10347e061a2e76ac4",
+   "de1e5fc9104b913fda78be88f94712b0d838d68cbb3a4c887769248e04550cdf"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Extra Nose": {
+  "sha256": [
+   "067c3f0305cb0218b9a37bd3ca6c44c04ed0e92870458370136adb8ee2c3d5a5",
+   "16a4844903bc17bcf2378dba10f1a32adaa0fd1901719b221083a0e6d8c263b6",
+   "20751f53555c24bb64dd6dd4a889beaff9e38b53911eb436a713f59d564148db",
+   "56766f3e7fc48e662b9ccb544e08a17c351438dde2393ad11a39376c83f1a4ab",
+   "6f258a1fe5f8fefa783940985088a2563771f5f2b25da0e34c3f1b88323a990d"
+  ],
+  "gap": "source: Fear points cell not a single number"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Face of a Beast": {
+  "sha256": [
+   "1da7343d5f1555d11e8ca656523680a05982bb90ff0595e13c592db05b6cca7d"
+  ],
+  "gap": "needs primitive: paralysis on a failed Toughness Test after a natural-weapon hit (1d10 rounds), Unsettling Talent"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Face of a Bloodletter": {
+  "sha256": [
+   "45c370487f1b3988ee4dc9347e55e1c6c05622ecbcc87e5f856eeeeb12e5f414"
+  ],
+  "gap": "needs primitive: grants another mutation (Poisonous Bite) and the Unsettling Talent"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Face of a Daemonette": {
+  "sha256": [
+   "1ad0b3b57f7d60dd870ed90912647a1584c48658431bb81c9baa183bba7d7f29"
+  ],
+  "gap": "no combat rule: descriptive or roleplaying effect"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Face of a Fiend": {
+  "sha256": [
+   "237ed6c5c9144ecc520ddd457dde86afe7275cd4bcfd118770658e6829f8e360"
+  ],
+  "gap": "needs primitive: Bewilder condition on a failed Toughness Test after a lick attack (1d10 hours)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Face of a Fleshhound": {
+  "sha256": [
+   "de86ae0d5edf660c327d8b460b4524b6cefcd74e59772ebd1ed736a818e61a4c"
+  ],
+  "gap": "needs primitive: grants another mutation (Poisonous Bite)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Face of a Juggernaut": {
+  "sha256": [
+   "1edc80074d05c0ac73d993a2508022faf76b545e7624917af2267397db516ba3"
+  ],
+  "gap": "needs converter: mutation Armour Points on one location (Head) merged into the bearer's armour record"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Face of a Keeper of Secrets": {
+  "sha256": [
+   "636e6d636cf60daa6d761ba57303d26f2812554822ea801b711531668af38422"
+  ],
+  "gap": "needs primitive: Fear or Terror (Frightening Talent)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Face of a Lord of Change": {
+  "sha256": [
+   "296f24202236a46c4dff0388c3fbcdda114b9479ab0bdd73865e265c5dabb718"
+  ],
+  "gap": "needs primitive: Fear or Terror (Frightening Talent)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Familiar": {
+  "sha256": [
+   "24cbc302105f46fc4f87ff165c6f6f26eb49adde9c6bcada6e749ceec8e4b9f4",
+   "740ee415961bc2e863bc930e3c07a9e2b30c285fe552dea09877cf26882d5595"
+  ],
+  "gap": "source: rule given in another chapter (Daemonic Familiars, Chapter XVII)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Flaming Arm": {
+  "sha256": [
+   "bd31058cc803cc1b5bba29378265ecf2a5606c5f84fc9cca93752921a53fcba7"
+  ],
+  "gap": "needs converter: mutation states two attacks (Natural Weapons bite and a 12-yard fire ball of three Damage 3 hits)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Foetid Touch": {
+  "sha256": [
+   "1f2ceaaa83c312bfd87f9f03ee8cfc0eedd7d8a98daa8cc9426adaab48773676",
+   "f1dad6beb18da7124b137e21c34e59ac7f40c20b226b3d40679f441184403f38"
+  ],
+  "gap": "needs primitive: disease (The Galloping Trots, spread through touched food)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Foul Stench": {
+  "sha256": [
+   "84bf658f402def0d70a1069d4bfb854f375714acec82958c7a8e6681ac1fec80",
+   "b8f714eef7cc8fe50e0b34687c6196dffefbf140707a3ba0f973336e18196add"
+  ],
+  "gap": "needs primitive: d100 penalty on the Weapon Skill Tests of everyone within 2 yards (-5%)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Frenzy": {
+  "sha256": [
+   "02baa5939b1120b36cb6d34f4f617bfb61fa1d3f20c2adb4752bee93351abd22",
+   "3cc79df4b4e0fa055377fb2eb4dc895f59bb3973af1d5597f384c62badd56449"
+  ],
+  "gap": "needs primitive: WFRP talent grant (Frenzy)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Gift of Magic": {
+  "sha256": [
+   "dbc91d37a6907966dd174b008e33b15cd73c2522b3bd5bf6164aa4557b0c2d32"
+  ],
+  "gap": "needs primitive: WFRP secondary characteristic (Magic +1 per gain)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Gift of the Gods": {
+  "sha256": [
+   "ddf5f8736abd175f107021437dc5859d1da5e3fd4039c6b2cadaf91ed45ab5a5"
+  ],
+  "gap": "needs primitive: random reward table roll (Tables 13-3 to 13-6)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Growth": {
+  "sha256": [
+   "1dec739cbdf7b0f113979c94239119d51a694843ea9b5f48f7a80f867e692b2a",
+   "24bb4ee99a1ed0e1672fc12100cfd8ac6a55b15f3356915e9d3197c83adc0516",
+   "d9d15c7007d42ae6b21dd56db3a5623afd19bd58ea48f6341932725bd6a31817"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Hand of Tzeentch": {
+  "sha256": [
+   "b5c8a310f1e4f813135c64e40059df7a90ae3fba5e8d426200885d0478432fb1"
+  ],
+  "mutation": {
+   "dr": 0,
+   "attack": {
+    "strength_bonus": true,
+    "bonus": 0
+   },
+   "characteristics": []
+  },
+  "omitted": [
+   "the hand can no longer wield anything; further gains change another hand"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Headless": {
+  "sha256": [
+   "b95c45f9be0c5b3c860d5a36312b8695ad7b8e81031efd578c963fe44aa8ca3e",
+   "ee98a3a30cd13895c60d70ceebd826e8f436bbac36fd93e259bc60bdddd4136d"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Hide of Nurgle": {
+  "sha256": [
+   "5825347c9a8496cadbf06940dbd0b0b8b73e589b3541f28b6856ec900555870f"
+  ],
+  "gap": "needs primitive: d100 penalty on opponents' melee Weapon Skill Tests (-10% per gain) and no natural healing"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Horns": {
+  "sha256": [
+   "0d99255244d9e38916f5816a42cdf3ac64cd0616f803123c2e7bda5f61ce9888",
+   "6c4540091277de5199137347621bebe90000b1a2afd4ba3d978ffd453eb343c2",
+   "fd1ef60b69a248f38e1e23be0a1fb8418eb631dd9022a6d0e86a4b909e4d97c5"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Horns of Nurgle": {
+  "sha256": [
+   "d447feb02eef67eb7669262599820649e12abbdb00f30a971dafb49c2dba85d3"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Horns of Slaanesh": {
+  "sha256": [
+   "5127f86b34b4ff0fe502c59d5dc1ca3a06ead2c4b6f92af6755e28c649c25267"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Hunchback": {
+  "sha256": [
+   "8e6899605d1070bd67497a3d5b617e9e14137ee17fa2a1768fdc6efe64424612",
+   "c940fb1de2befbdf7dd5dad7b1bfa93bb3ddb76d8623247a21a2bfa64c8fef88"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Hypnotic Gaze": {
+  "sha256": [
+   "9809bee2d13ab0cad12315aa29675b226cb12a7d6134bc7a003225b625cdb484",
+   "9efdc79fb4bf300cdc52349440f64d324734eac57e4465835b5cc296de03c9b0",
+   "bca7f64c0b9084fd7ce1f34ef4a639d140cedf8d0049f1dacc5e14da0911d088"
+  ],
+  "gap": "needs primitive: gaze that holds the target without actions while maintained (Will Power Test each round)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Illusion of Normality": {
+  "sha256": [
+   "71a96b44b2c964c97ce10514c90c1d43e0eb6da9d0a967326c78a66195c4f015",
+   "9e1f6e6f1a6dfe2a41e8a418ebd81a3942bcda2849d9e6be10a26710c48bb744",
+   "b7a6514f22653d476c3d3a9e61de224e1b23c9b990855a751b7ec37db4e0e2da"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Immensity": {
+  "sha256": [
+   "2ae36cbdb7e5b353a141fd65c61a778233b2b279acf2b047fe7c60a2c2bb778b"
+  ],
+  "mutation": {
+   "dr": 0,
+   "attack": null,
+   "characteristics": [
+    {
+     "k": "t",
+     "least": 10,
+     "most": 10,
+     "repeat": true
+    },
+    {
+     "k": "ag",
+     "least": -10,
+     "most": -10,
+     "repeat": true
+    }
+   ]
+  }
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Invisibility": {
+  "sha256": [
+   "4d79300fba7934af154b350118735e295febe7a803eb2b9210594ef7149678a2",
+   "6197ad1ddd7fb78c6b4977e5aae49ed581d7cc3c37c41362b084807a2b99f19c"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Irrational Hatred": {
+  "sha256": [
+   "2085bc68f46e30b40126c95e63a3bf7fba38ec7d4c823bc6a1f002e0249707d7",
+   "40b8b5b45c02613c1e4876e3d985f9badaff3ea27888bff070b850d85f5dbd58"
+  ],
+  "gap": "needs primitive: WFRP talent grant (Frenzy on meeting a rolled hated subject)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Large Ears": {
+  "sha256": [
+   "10df4dd59411a05c24ee40f2e7568a05ec237201acf996f241393d2f7b034700",
+   "74ed2ffe521d9fe567d41edc1ae26b65a10a7cb56a6ca105ff4836b7d7f32da9"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (Acute Hearing Talent: hearing Perception Tests)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Limb Loss": {
+  "sha256": [
+   "0ba600f4d9026a6962bbb3ac60a6bc36541e08f85bee8447c40e20d57048023b",
+   "371c779cce1cc6b3f9ad701c30c143b11b5386e9c18d0843046f5c53f38ece99",
+   "df3f96b05e56bac838343aa67e0804423ff8f9f507c727432a354a9f1310e948"
+  ],
+  "gap": "needs primitive: lost limb effects (WFRP p.134), rolled location"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Long Nose": {
+  "sha256": [
+   "6240973efe343681c6d0d3b8287c3ab2274245369c4e70b731efd1987379fba0",
+   "afef01837a3cc8c116299103ea45c820aa49305eaa663df3228a786577006e66"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+10% scent Perception Tests, Follow Trails Skill)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Long Spines": {
+  "sha256": [
+   "81ea98b967433db9674d23198fa8333b3892ab76fe04338427461e86274f7a69",
+   "c80cb7cfd8d0c5bd16e9534a226a2a8ecc32fe6eb4ccf6f047914ee85d29f16c"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Magic Immune": {
+  "sha256": [
+   "bc7e47449dcb0685ad357d2ed50d9a9f8dc9e313bb6790079ee2ae0cbfb1ca2c",
+   "d2f8d96186f4f5fc902fb185ca324da79afc778d7183c80bed44c3dc02256cda"
+  ],
+  "gap": "needs primitive: immunity to spells of named WFRP lores (Petty, Lesser, Arcane Lore)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Magic Resistant": {
+  "sha256": [
+   "98c6ef8ebcd470f9ad812b2940414b6a23008ee259b72640731bc3e7696c184c",
+   "e69849d883c79183a764d225f41bb00fd17da0396a569397fb79304beca752c8"
+  ],
+  "gap": "needs primitive: d100 bonus on Will Power Tests against magic (+20%)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Magic of Tzeentch": {
+  "sha256": [
+   "bc4b66c2b79abbc4925d73a50d5c2f47edcb072a0573870984262cf65eb4dc57"
+  ],
+  "gap": "needs primitive: granted magic item holding a GM-chosen spell (Casting Roll of three dice)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Malign Sorcerer": {
+  "sha256": [
+   "6425c622e5ce3d4874774dcb27432f68668c04f680adb10a8aaa3eb22836dd3c",
+   "b11fa3eab03c26995cd8447c97a00b11ccdd3586f1acea9bca537a3c71402c3c"
+  ],
+  "gap": "needs primitive: WFRP secondary characteristic (Magic +1)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Mane of Hair": {
+  "sha256": [
+   "105209796b51f23ef89df271a2e6c5391e2a5296005851ce5c7bdd092aae243b",
+   "bda75391a81df4308ba5a4ea5fccd77866f4fc42e513301219996a302ac15dd5"
+  ],
+  "gap": "needs primitive: armour restriction (no helmet except Chaos Armour)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Manic Fighter": {
+  "sha256": [
+   "2bfc8f3773b406a6a2fba5ab2859f8da70d8614bc8998121698df655426e4d34",
+   "e854a73e151df00b729dd6858fed89f61b1e32b14df311d9a2ca116db978a70d"
+  ],
+  "gap": "needs primitive: WFRP talent grant (Frenzy on a failed Will Power Test on meeting anyone)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Mark of Khorne": {
+  "sha256": [
+   "d1ca78f8af66251621321232f69f129acb72932ae2f885b21fe9ed09517b76d7"
+  ],
+  "gap": "needs primitive: grants another mutation and a suit of Chaos Armour (Chapter XIV)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Mark of Nurgle": {
+  "sha256": [
+   "7f2c16f0422cd8d1c00d69056c4ab79a2d5707dd0d8f9e051f225545e1bd8d25"
+  ],
+  "gap": "needs primitive: grants another mutation (random roll)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Mark of Slaanesh": {
+  "sha256": [
+   "7418510a6b3aa3bbb69c860ad12094fabde3f79e006c022f7b75d9d806080b7c"
+  ],
+  "gap": "needs primitive: grants another mutation (random roll)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Mark of Tzeentch": {
+  "sha256": [
+   "1897ee57e1fc5b10ef26edfc82779da2bf736311da2664c1f85ceac4cebaae57"
+  ],
+  "gap": "needs primitive: grants 1d10/2 further mutations (random roll)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Mechanoid": {
+  "sha256": [
+   "0177e19966101eb08e993bc2c2845b6ad8b0b79cde6f85c6f0b907d3e96ab90c",
+   "29e1e5edef160cce3c8fe43ca381f6e239325c3931a3aa4b41fff442c3bb856c"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Metal Body": {
+  "sha256": [
+   "5e1b249b4bd087fab25c9872a798ea358232fa603747cc6efceb15dec466892a",
+   "7d262171569ed9ce0bf0976a1e8f0edb726fc415d6cbbc24d5836f698b9c3ef8"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Midnight Skin": {
+  "sha256": [
+   "3d698952442a2d78342f8670c736957246c0e033b59dc000b42e8fa2727c36eb",
+   "67c19b9f7f9abc9b2e04eeedc5722b897aa32f4e41c38967eed23643cf4039c8"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Might of Chaos": {
+  "sha256": [
+   "5faaac96817398a0c04b157488aff65d96edb0f7c51ef5e3acae328c8d1c648e"
+  ],
+  "gap": "needs converter: player-distributed characteristic points (1d10 total, at most half in one)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Mindless": {
+  "sha256": [
+   "ad9fd24e66d8d9545b38ce258dc91542b2f95fa0f42aec48657c8eba1864e045",
+   "ae43fe68b065e39e53f1ff02c276fca98c1337101ed7e15749cdfac3d0e8a9ab",
+   "d47dc4c5091222f11240a6b99b06e276a5fc4f12587ff0ddf9c4e73b7c594408"
+  ],
+  "gap": "needs primitive: obeys spoken commands of any spellcaster (Intelligence falls to 0)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Multiplication": {
+  "sha256": [
+   "056de0a7251925c5a8824fc8946ccd9d935a22d0baa0846791e8d6f5e9e5605f",
+   "6e6ff4b27601259f16dfa59ccfcbe9c5ff75edf98516236f6907d2fbc328a587"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Musk": {
+  "sha256": [
+   "f06ef09f592d9f11a0b697cc694cfa36894f1335530034e8a8553149177083f4"
+  ],
+  "gap": "needs primitive: compelled approach and hold (Will Power Test, 8 yards, +2 yards per gain)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Musk of Hate": {
+  "sha256": [
+   "f02e408938024d1020ed24cf949651f4347a66e92cfdb191388a6f26ede16673"
+  ],
+  "gap": "needs primitive: WFRP talent grant (Frenzy) and forced Frenzy on adjacent creatures (1d10 rounds)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Neiglish Rot": {
+  "sha256": [
+   "358fa7368c5a1dfbb279f6422c1222379bbc989123426c3dd30531b3f8640633"
+  ],
+  "gap": "needs primitive: disease (Neiglish Rot)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Nurgling Familiar": {
+  "sha256": [
+   "3bf1086fd7806ae0e95f11e31332be53438e88f1ecf862aef8ebd960b07734c2"
+  ],
+  "gap": "source: rule given in another chapter (Daemonic Familiars, Chapter XVII)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Nurgling Infestation": {
+  "sha256": [
+   "bdd4515a062635f5afa2d598b147b4d97b87244ea862e13bd00b9c68582ba7e3"
+  ],
+  "gap": "needs primitive: granted companions (1d10 Nurglings per gain join melee; profile in Chapter XVIII)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Overgrown Body Part": {
+  "sha256": [
+   "17ef564f7359921b7d8ae362c956a1817b4a2c10e16200f8f7677ee2d1ac70e1",
+   "5c312c23099050fb7c00fed49f5b5eec55bf5e98467103dd956c283079bdbb13",
+   "7447bc3a93e71b1ef76ba0379bc895b209be0f1d823aed45bcc72b28d4fdb297",
+   "cca2a32befa26018564e1b8e3992fa9b7b27d5a89358a74e6ef8875f2f176084",
+   "d75311ff5499e5a04420ee88c4e56a255a4a4e2e08499af1a306cbbb0fd80be0"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Personality Loss": {
+  "sha256": [
+   "657725ccd193bfe5991c151d2165ee91daa5a6eead070cc72405e52444dd5610"
+  ],
+  "mutation": {
+   "dr": 0,
+   "attack": null,
+   "characteristics": [
+    {
+     "k": "int",
+     "least": -20,
+     "most": -2,
+     "repeat": true
+    },
+    {
+     "k": "wp",
+     "least": -20,
+     "most": -2,
+     "repeat": true
+    },
+    {
+     "k": "fel",
+     "least": -20,
+     "most": -2,
+     "repeat": true
+    }
+   ]
+  },
+  "omitted": [
+   "becoming a Chaos Spawn when a reduced characteristic reaches 0% (a sheet outside the fight)"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Pin Head": {
+  "sha256": [
+   "d67fa17c05ae158640d065a3753499feea652b5934337cda4837cdf34dab6bb7",
+   "db74d41002a6bf45ba03d7a31fc677085c0c1edb2591a7eda541fc66ff9205ef"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Pincer Hand": {
+  "sha256": [
+   "3d50def2fe00f2e4c725cc25666c7401fae34fda8b40dbd43d1f11d7d9824566",
+   "4997714cdc339e8063d75bf410257c1e5acc097683d298cdd4dd8805dee9735b"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Plague": {
+  "sha256": [
+   "314011f8afd6b96f498b5b0aaa747104a341045bdc292ef3897ca3d48afa7852"
+  ],
+  "gap": "needs primitive: disease (rolled plague)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Plague Bearer": {
+  "sha256": [
+   "8bf73559296eac1ed0bb95980f68d91d1c9260076a9b431e3a144e47b07baf74",
+   "c91f05d69861883b1e0d4586ebfa5d759cee102ccd0fc4992e8b545be64608b5"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Pointed Head": {
+  "sha256": [
+   "9e41bf619c54920be1c94bd0e7fae44f99821b885f4f8771b09468cd6f5f12bf",
+   "a61bc7ad15f25f1b886549887b7d8461ddd7019a620821d25564de95f508f60a"
+  ],
+  "mutation": {
+   "dr": 0,
+   "attack": null,
+   "characteristics": [
+    {
+     "k": "int",
+     "least": -10,
+     "most": -1,
+     "repeat": false
+    }
+   ]
+  },
+  "omitted": [
+   "only specially made headgear, at twice the price (Chaos Armour excepted)"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Powerful Legs": {
+  "sha256": [
+   "5c5db165cf4dd05faf8ba8cdbf539b0d038771e24ab63ee0e8f371a65c484167",
+   "9afd982fc2920bae6c547dd0d651aa608d21a0579f5d4ac9f6435b362db426bd"
+  ],
+  "gap": "needs primitive: senses, climbing or non-combat movement (leap distance from Movement and Strength Bonus)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Prehensile Tail": {
+  "sha256": [
+   "7f20507ff35e0482acac2134706b654e8d87dc1c93b6e992572e9981e988f53b",
+   "abd2a95a27a6701615eee588510bba3d77475b40fd01f8db12cb37570be729ac",
+   "e8c55d3d61a299115711e8aad13fa8a57cbc3cabaa768bc7f52234e853796326"
+  ],
+  "gap": "needs primitive: extra limb wielding an additional weapon (Prehensile Tail)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Pseudo-Daemonhood": {
+  "sha256": [
+   "05b43ec61c43f7c23d0123d45dc617359e7fe961383db318bfac1e421442e49b",
+   "346ee34f425b20763442e82e8869853543ed50a2f7a896871f39a5a90871c30a",
+   "5646960ca1dd4833acc5aed4712edc909d44e9ed284fc67eddaed4bd23e73f45",
+   "624e2990bff765fbdab0e6c53062ef3c03bc34107ad25d75fb54b4fd98e30eff",
+   "6f19a0ef1a63a9582ff63ef5ff84b81944033f89237393237e15fe83ee953ed2"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Puny": {
+  "sha256": [
+   "2a0cc57c338ea035f9ca64ac984551a7210f75d25fdf218d4691d475068989a3",
+   "2d675990a7d86a619a6b616b1ca3940336be5025aba85e7b4810108b1aaab075"
+  ],
+  "gap": "needs converter: characteristic divided by a factor (S and T divided by four)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Quadruped/Biped": {
+  "sha256": [
+   "1c869ecfd3179a1d4458af3cec0ceda33644e099633f2dcb29723b8e8ae652ae",
+   "373f4392eab93f40e4797a209435dd9d0ae2550d72afccc4032ef1e8d7cc2db3"
+  ],
+  "gap": "needs primitive: WFRP secondary characteristic (Movement) and loss of weapon use"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Razor-Edged Tail": {
+  "sha256": [
+   "dccfe05f1fe347958c17e361e4d16133164ccd05442e22fc5196a2aa4b5950c8"
+  ],
+  "mutation": {
+   "dr": 0,
+   "attack": {
+    "strength_bonus": true,
+    "bonus": 0
+   },
+   "characteristics": []
+  },
+  "omitted": [
+   "further gains pass to a member of the retinue"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Rearranged Face": {
+  "sha256": [
+   "2bb5e925d8f9ca2cdf650d4e2452956a69e062a5d0a284c8a38594416a549b73",
+   "9f694968d2df24624e78cd0808cb9dcafaf506d7bbf59d2789a5b3a0400450ca"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Reckoning of Tzeentch": {
+  "sha256": [
+   "a1ebf9f36ad7250940c7a48fb61cd606474e728b303d53abf53a2ef0d6a151bf"
+  ],
+  "gap": "needs primitive: random mutation table roll (grants another mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Regeneration": {
+  "sha256": [
+   "788e8a8078fbb0032815bba668ef5dac7090e980733e2c3d7d3a3b10467e898e",
+   "b8b45fcad053ded039049c07465b7ecc281ed3580ca6224411a71ce778347990",
+   "c95a70be21cea1c197b24539798ba9a1cddce3ecc88637c42f64d4a2f5824afd"
+  ],
+  "gap": "needs primitive: grants another mutation (Regeneration)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Rotting Flesh": {
+  "sha256": [
+   "49e81b04a8c18623cb66b187fd32595c96f17e5ed61ca98a82b2613a3852e038",
+   "763eb48fdc03b70d927e3fec0a0197229e7e87759b96a3a172d32792ec2f02d3"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Sadomasochist": {
+  "sha256": [
+   "2f89b647fe7e052946d42335ce541d4a3981221e2a1daa6487e4ddd392a95842"
+  ],
+  "gap": "needs primitive: d100 test bonus triggered by dealing or taking a Wound (+10% S, T, WP for 1d10 rounds)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Scorpion Tail": {
+  "sha256": [
+   "d163f991d8446231d004a8d71e48fc75a5b9f19712b32a1c5453063de064abef",
+   "f9f93894ab48ae14c56e62f435c9a0e9a2e8a3119fea01cdfec461e761fa0cfd"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Sensory Loss": {
+  "sha256": [
+   "8bef76e47cff6112c8f187c2f183b8326f5089f10a98f7ffc6e0d30d9fc8dac1",
+   "ca90f581caef6d2101c14ed4abb7837d57a776ead9c8d69a7de118ac6228a836"
+  ],
+  "gap": "needs primitive: rolled sense loss with automatic test failures (Sensory Loss table)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Shrink": {
+  "sha256": [
+   "87e6c8e5553a1f2a4dd6cc2de1e139497d47b33c168d82f47984c2e7c47455fd",
+   "b318258183ff6f315ea55a10e01602af2245af155b5522772e7a0d45698ef168"
+  ],
+  "gap": "source: Fear points cell not a single number"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Skeleton": {
+  "sha256": [
+   "25497189d5cd0f2929d93ade0207f530d9810d38a63e8fad92abcd040acaf760",
+   "5ef2f2c2f79991643069d15a5166a1e45d981f3d6b9f3da5f65acd3a90b6b445"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Skin of Khorne": {
+  "sha256": [
+   "5f7753ba2d453a7317c1ce95e574fc934948cb2eaffb539a9fc703e57d909717"
+  ],
+  "mutation": {
+   "dr": 0,
+   "attack": null,
+   "characteristics": [
+    {
+     "k": "t",
+     "least": 0,
+     "most": 10,
+     "repeat": false
+    }
+   ]
+  },
+  "omitted": [
+   "skin colour roll (only Brass, 9-10 on 1d10, raises Toughness; the sheet supplies 0 otherwise)"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Snout": {
+  "sha256": [
+   "5adbfae0191b609c05034f83e890b340627787453d754af7984c940df536c302",
+   "73d481fca3400153c8b037087976a86d99d57462e1390bdc45412481b901ae90"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (Follow Trail Skill)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Soul Destruction": {
+  "sha256": [
+   "17559a12f29bc62b207056797f1fb340e23abd3647e4d0b3b25c053633f48fef",
+   "3d73b9d0e7b7ec6d303f6005a2006ef5340da45cff623f9bba167c345d7da35f",
+   "7c441d12ede7f745d551f40571491ae75b11109b40b0e03f1b2fa97f317067e0",
+   "d300bd50e4f08cffbe717bae7b137ee16375a423947a8851e7c28362010d9a6c"
+  ],
+  "gap": "needs primitive: character replaced by a new one (Starting Careers roll, new Skills and Talents, 2d10 x 100 XP) and 1d10/2 Insanity Points"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Spores": {
+  "sha256": [
+   "aa360d0bacc34aabfbd42cd441865300b89da38a9eef8fad1968be0ecbe34f1f",
+   "f5ca2233c7ad6aa6197fc318a01cbc7e3675fed623a166118fef6fbc1d973a5b"
+  ],
+  "gap": "needs primitive: lost action on a failed Toughness Test for a melee attacker who hits the bearer (breathing creatures only)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Strange Voice": {
+  "sha256": [
+   "4b32b3953edd339dfc5bbaca4cfb1b5215578404be820b8f68576cccdd208952",
+   "807a073237654b41b1fa788126c07acbbbce9605de9c94fa501c89339dfcea95",
+   "9d2f2188cb174b105098d2168792ae3f73b2e00198af45fe8fc9ec1a8f6e1342"
+  ],
+  "mutation": {
+   "dr": 0,
+   "attack": null,
+   "characteristics": [
+    {
+     "k": "fel",
+     "least": -10,
+     "most": -1,
+     "repeat": false
+    }
+   ]
+  },
+  "omitted": [
+   "voice table (cosmetic)"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Suckers": {
+  "sha256": [
+   "12156f6bfdb80809e9be1f4e8633f8e31f547dccfceda0508c54476e4393f349",
+   "9fe5e0965bb38daf8bf42320d347e6312f2d5a52f0f8818d3adef9908127ca01"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Telekinesis": {
+  "sha256": [
+   "3fcac4641b58b90ff6bae781c23dde6417f1dea0c9c998e9675d8a78e7c3f72f",
+   "7f9e917843380dd26ac1577c5121c5b9b5e17579aefaff86c6a89f5d72f08d4a"
+  ],
+  "gap": "needs primitive: telekinetic object handling (Will Power Test each round, 10 yards, at half WS, BS, S and Ag)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Telepathy": {
+  "sha256": [
+   "942512fc5b66246a8ba69a9f9df252568677c8b67074ee24b211fa52ab5b9bb7",
+   "c640b72cb5d4ad32554daeef3fe5d0b2e2500af082866dea505247fcab74d918"
+  ],
+  "gap": "needs primitive: divination or information (telepathic message and surface-thought reading by Will Power Tests, with Insanity Points)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Teleport": {
+  "sha256": [
+   "1d734d639664e4f3ee93212423b596583b18c49e5e85a9d0fd1fe0177debc2e0",
+   "7e3da9342759eef6cc7ad4b3db547729733e0b9d204160b6b084d1e80509baad"
+  ],
+  "gap": "needs primitive: teleport in line of sight (24 yards, Will Power Test, Full Action) with mishap scatter"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Temporal Instability": {
+  "sha256": [
+   "6104a7ce040334ed1af270c0946dd3865c1f7a958f59247be931029aabbc5f12",
+   "c3e6d534b8ee3f6a6e1631189f05c4b698abdd23a77b6d82cd2a2839fe4ccb61"
+  ],
+  "gap": "needs primitive: vanishing from the fight on a rolled 10 (1d10 rounds), rolled Controllable or Uncontrollable form"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Tentacle Fingers": {
+  "sha256": [
+   "30903bd83be0288382e538e174bec0de97ba4853006dc9837b12d2fa6ed3461b",
+   "6dcab49a97814d73619d4c0486b3fcd4e4668844a02852ff92841257892e1591",
+   "d3f557e60acecf5251a2ba67153ebacd6611ec7458de6cfd9a097bbbc83f24da"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (-10% fine manipulation Tests)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Tentacle-like Arm": {
+  "sha256": [
+   "2a4e43bbd34a59114d4d6ae50cd67f85c93605b91decfd0eb462cee1732760f8",
+   "b68d689e3c1be05958dc05953d6c16d7573f4178c3a722bdd45038528df7bfae",
+   "ff9a54312556027afee6479284a63d5dfae8fc85cc8068bd7f55f050d46a9436"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|The Eye of God": {
+  "sha256": [
+   "daa49d2739c00bcca3affa66b3bc94012a0c0cfac1610f84e81e466117d447ed"
+  ],
+  "gap": "needs primitive: reward decided by gift and mutation counts (Daemon Prince, Chaos Spawn, or Chaos Armour and a Daemonic Weapon)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Thorns": {
+  "sha256": [
+   "1e16d39c96b8c8116bf39c2c0e3d055044be5b719ee12a21027f546c6ebe8974",
+   "a0dba2474bc66dad1acf6ab71bc64af6064fb8a0d0a5261c2cdc5568e02079f9"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Trail of Slime": {
+  "sha256": [
+   "6f17077d08317984f6073df7081b76a798cd11398d11e3cea0727206a651e5e1"
+  ],
+  "gap": "needs primitive: disease (Neiglish Rot, from stepping in the slime trail)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Trails of Slime": {
+  "sha256": [
+   "0a7d0521b846da90ce8d894c1e8a9ae6676c25299c592fb254723e1342664556",
+   "8f46e9b42c49272da6f050b18f856a7a8fe3d7d0bd5896dc5b29db4830df87ab"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Trance": {
+  "sha256": [
+   "10df78071ba135f38ec10c0c5169b788df2578904f1fa9d1ca44eab91c90a0b6",
+   "bc6562fc11190636897f29ef422baa7f26d90e34c9bf0e3719fd1a8895a5daa5"
+  ],
+  "gap": "needs primitive: Fear or Terror Tests replaced by a random 1d10 x 2-yard move"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Turnskin": {
+  "sha256": [
+   "3b4d7b953d436fc655cd11c2598badd8ed7e8db21d29a4cd0a81c94dd8fd717c",
+   "6cd666f2e89e21fea4f50413890bea8f2f72969880ce3e6b51c06a45bfa00472",
+   "7690c219437e385328e8aaff2e6b746ec2e7fa7a6d0ddfa2c8b5e125183cf80d",
+   "c35d310a5f0a42e72ae05303b22b8c91373c0c2887e300a1348ede96d0c2814f",
+   "f608ce8baec1f6bc7642cca17c78510db0298cd754de86e0f2c3e69a8bff6313"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Uncontrollable Flatulence": {
+  "sha256": [
+   "5ea83ccc0e44be453e93f70cc5555010f63f8cd03ae9e39411d88d7ea372bbef",
+   "c31a47107d875bd0ac19926999b5d9dd4b245171fc9859cad46ab619b205335e"
+  ],
+  "gap": "needs primitive: rolled gas cloud (small template, drifting, 1d10/2 rounds) released when attacked or testing Fear"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Unnatural Appetite": {
+  "sha256": [
+   "72122e35b2bdca927b4bab42b93d2db073a34e07fac3352eb298da88857479e1",
+   "9ab907958a1ec763631b3d4b2944f718424ca59136567abbbe25f31d1ad2377c"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Upside-down": {
+  "sha256": [
+   "624dab20d22956c510aa971719754ff794e4835777a141a4e83a687d67ddf4ce",
+   "91e45565461c22cadeeb980b08cb208e1da706912ee1b2122e715892ee17a9e1"
+  ],
+  "gap": "needs primitive: d100 Weapon Skill and Ballistic Skill Test penalty (-20%) for 1d10/5 weeks, and two-handed weapons only when seated"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Vampire": {
+  "sha256": [
+   "0159284ec4b58b0c0b9978c944ffb8db0076ead5587c712a90b20efa98b7aeea",
+   "f57b8dd46dcc2f1bf9a27777253a4128992ce3288e2364338f832b480a5164b3"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Vestigial/Parasitic Twin": {
+  "sha256": [
+   "1867d640e8bceabd5287e82df60244879764c9c1890566210a3a91e7700247c4",
+   "3aedb5dbb54ecbf84e8bdc89d0921825feced632ac8bbe2369bee6b049701dd5"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Vile": {
+  "sha256": [
+   "2ba44dd09a6dc19a94c7d08ef415dca7dbedd9046487fe5e034a56edc38791d3",
+   "bdc7c6fe22e4ec2e3965ef97038f0b1e216354a432be3f380f8a47f9c2e925b7",
+   "ecfa344b9b3c7fc6ae62a249f0ee6a3479c8218ca963850d102d706de65fc1d6"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Warp Frenzy": {
+  "sha256": [
+   "a0fa9c79ed3e5fd319b32956454c6a63f58a2996bb8e92493a0d41fbdf0bca5d",
+   "e09ba35490179b4e9fbdaea80c8018939ede462d96edbf603f707cdefab05c1b"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Weapon Hand": {
+  "sha256": [
+   "ff22d106b2315b7d7e26ad46fb00a238c9eedb938e3f7f7f354d3fee91ea492f"
+  ],
+  "gap": "needs primitive: immunity to Disarm and extra Initiative Test dice per further gain"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Weapon Master": {
+  "sha256": [
+   "27c3acd2ef555c1b1fe97b1325efa85c7d04d3eae111d604085ba32dc968c0f7",
+   "af58e58f4ddc76b32267744cc000eccafad07d7c8c3c16a2c7e148ab8af3679c"
+  ],
+  "gap": "needs converter: characteristic chosen by the player (Weapon Skill or Ballistic Skill +1d10% per gain)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Were": {
+  "sha256": [
+   "24234e965703cfbf2cf742e38535970fa5cd593e64ceda11ccfd9ae1c558a9c4",
+   "4966c73688f1c0260ff536d9cf576485f56cfdcc1354a08df09ed17de57271b6"
+  ],
+  "gap": "needs primitive: WFRP talent grant (Frenzy) and hybrid-form profile changes while frenzied"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Wings": {
+  "sha256": [
+   "19d667ae900f7c7048ad62244b1b55043e2d68a1123c6003b98018abee36c7e7",
+   "25bac75b3c1df0a9fb5b898907e0cf60dba3f0e58d73c17d3332de0b23573878",
+   "3904d2477c36fdc39512277d3a07500bc2379345c7ceb06d3896d508b965a96d",
+   "cf9cdae0aa7aa4760a7c295980f8015039e5305ad05e7c5a6be069a5beed16d1"
+  ],
+  "gap": "needs primitive: WFRP Flier or Hoverer movement (rolled wing size)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Withering Gaze": {
+  "sha256": [
+   "9061e14ce2eff7fee89aed0651eeefae698292d074edbd2bce6badaf75df5ec9"
+  ],
+  "gap": "needs primitive: Will Power Test for melee opponents or -10% on their Weapon Skill Tests against the bearer"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Zoological Mutation": {
+  "sha256": [
+   "0fd7749ac1bcbc6fec0693b6569c0a763c5a28ac2474310197330c26b9bde05a",
+   "30c486512fc4124dd4e893440292574e42bc737cff73102c918462fa631e6eb4",
+   "66196efcdca9ce6c467194763d897ae704cf3d443dd096afd62671b334b0ed27",
+   "710bd4eb18fdc68de03ed656f1789db01e57dfe9c9687e680d611b6d29a0087b"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wh40krp_armour|Black Crusade — Core Rulebook|Obsidian Armour": {
+  "sha256": [
+   "84779adf1f6489b6189619345eaca286fb007d13cb49af224bad5e865ece7fcf"
+  ],
+  "gap": "needs primitive: negates the Force quality of weapons used against the wearer"
+ },
+ "wh40krp_armour|Black Crusade — Tome of Blood|Mantle of Hate": {
+  "sha256": [
+   "4c6d064b3d6cc047985fc1e7a2b4d781b54fb73bf80f852f63bf50fb3acce138"
+  ],
+  "gap": "source: Legion Power Armour abilities given in another section (Mantle of Hate is that armour with upgrades)"
+ },
+ "wh40krp_armour|Black Crusade — Tome of Blood|Talax Hide Armour": {
+  "sha256": [
+   "9431d7c026ffc64a2f5a0bd4d53c196efaae8daf316c7d5934b270c77e2d91b2"
+  ],
+  "gap": "needs primitive: d100 test bonus against the Concussive quality (+10)"
+ },
+ "wh40krp_armour|Dark Heresy — Blood of Martyrs|Hospitaller Carapace": {
+  "sha256": [
+   "5c3edcf5ae7dfa59bbeade32216b66ce134ebcba2d2a3f51de55301d986dde16"
+  ],
+  "gap": "needs primitive: d100 test bonus against toxins and diseases (+20) and olfactory Fear Tests (+10)"
+ },
+ "wh40krp_armour|Dark Heresy — Blood of Martyrs|Sanctif ed Chain Coat": {
+  "sha256": [
+   "7c941f6ef8e983481de6159c651d23c8de1b83fae1ddf2c9400a55e18ba9d83a"
+  ],
+  "gap": "needs primitive: armour that counts against psychic force, warp energy and Warp Weapon attacks"
+ },
+ "wh40krp_armour|Dark Heresy — Core Rulebook|Power Armour": {
+  "sha256": [
+   "fedbabb7277c7f39d6b3677ba800ea335df4fcd4a13b7356970a7450227eaf57"
+  ],
+  "gap": "needs primitive: armour Strength bonus (+20) and size increase by one step"
+ },
+ "wh40krp_armour|Dark Heresy — The Inquisitor's Handbook|Environmental Body Glove": {
+  "sha256": [
+   "1d41cf843765286bb4251ff773853a02a921a7d75a85a3da19769060c470c7f3"
+  ],
+  "armour": {
+   "points": 1
+  },
+  "omitted": [
+   "+10 Survival Tests, re-breather, comm-bead and photo-contacts (no fight rule)"
+  ]
+ },
+ "wh40krp_armour|Dark Heresy — The Inquisitor's Handbook|Hardened Body Glove": {
+  "sha256": [
+   "f828bb465579cc9bbb7dd11ca7825c2a167c9596a97371224deb28dabe457aad"
+  ],
+  "armour": {
+   "points": {
+    "head": 0,
+    "arms": 3,
+    "body": 3,
+    "legs": 3
+   },
+   "table": "40k"
+  },
+  "omitted": [
+   "sealable hood and stealth version at three times the cost (-20 to notice the wearer), not the listed item"
+  ]
+ },
+ "wh40krp_armour|Dark Heresy — The Inquisitor's Handbook|Heavy Plate": {
+  "sha256": [
+   "1279b2ecc0058cea23932373e4d5b977072ba61b51f4d3cd7bd24cec148e749c"
+  ],
+  "armour": {
+   "points": 6,
+   "primitive": true
+  }
+ },
+ "wh40krp_armour|Dark Heresy — The Inquisitor's Handbook|Scale Armour": {
+  "sha256": [
+   "648e0d0943e40a8b06e71277db5ceb0a4e81b9324214885a9af7f52783396fbe"
+  ],
+  "gap": "needs primitive: d100 test bonus against catching fire (+10), and the text sets aside the Primitive armour rule"
+ },
+ "wh40krp_armour|Dark Heresy — The Inquisitor's Handbook|Scrag Furs": {
+  "sha256": [
+   "bdf893ac43932c9eccf569d5d44e880ba3391032c8d2e0f7a8a6d087aa2188c3"
+  ],
+  "armour": {
+   "points": {
+    "head": 0,
+    "arms": 0,
+    "body": 2,
+    "legs": 0
+   },
+   "table": "40k",
+   "primitive": true
+  },
+  "omitted": [
+   "-10 on all Fellowship Tests (social)"
+  ]
+ },
+ "wh40krp_armour|Dark Heresy — The Inquisitor's Handbook|Slither Boots": {
+  "sha256": [
+   "1f2303074748c2d1b52cd8cd68799988cb8ae4288bc327ad649b45efa534c4b2"
+  ],
+  "gap": "needs primitive: Armour Points against one damage source (6 AP on the Legs versus corrosives)"
+ },
+ "wh40krp_armour|Dark Heresy — The Inquisitor's Handbook|Volcanis Shroud": {
+  "sha256": [
+   "01f65cd6239d17ea970ebc1b51751ba29944cd819820b936467a7413e95194f4"
+  ],
+  "gap": "needs primitive: armour doubled against fire, acids and corrosives"
+ },
+ "wh40krp_armour|Dark Heresy — The Radical's Handbook|Cameleoline Combat Armour": {
+  "sha256": [
+   "4db438a5a5505f257fe1690dee9f14555d6ef7d0ce4e627df87accbc3956f63a"
+  ],
+  "gap": "needs primitive: ranged attacks against a stationary wearer count one range bracket further (cameleoline)"
+ },
+ "wh40krp_armour|Dark Heresy — The Radical's Handbook|Holo-Armour": {
+  "sha256": [
+   "76dba253254c7ff4f9a5027bbe40da50f75459d45bb11236d382821b2e1c3754"
+  ],
+  "gap": "needs primitive: d100 attack test penalty against the wearer while it moves (-30)"
+ },
+ "wh40krp_armour|Dark Heresy — The Radical's Handbook|Mask Bodyglove": {
+  "sha256": [
+   "740cf31ad994a1c8b62d1741741eaaba1bc9c03a5f046961c847f6162e7402c8"
+  ],
+  "armour": {
+   "points": {
+    "head": 0,
+    "arms": 2,
+    "body": 2,
+    "legs": 2
+   },
+   "table": "40k"
+  },
+  "omitted": [
+   "+20 Concealment Tests against infrared and heat sight (stealth, no fight rule)"
+  ]
+ },
+ "wh40krp_armour|Dark Heresy — The Radical's Handbook|Shock Carapace": {
+  "sha256": [
+   "af72ef54c31a29481ee163b3527fa13a08d2b54fe6f8f5550dbd4b6a7703f4ba"
+  ],
+  "gap": "needs primitive: Shocking effect on a melee attacker who hits the wearer with a conductive weapon"
+ },
+ "wh40krp_armour|Deathwatch — Core Rulebook|Astartes Power Armour": {
+  "sha256": [
+   "148853d79c2ca055f6c183c34f545b86073feb8597af9ccf809f8480242cf0eb"
+  ],
+  "gap": "source: Armour Points cell 8/10 without its location split in the recovered text"
+ },
+ "wh40krp_armour|Deathwatch — Core Rulebook|Diagnostor Helmet": {
+  "sha256": [
+   "044fac3b4bc4e5f6a3107a1a5b93d20abc5bb15700e474077438046c95948d73"
+  ],
+  "gap": "needs primitive: Preysense sight (vision mode) beside the helmet's Head Armour Points"
+ },
+ "wh40krp_armour|Deathwatch — Core Rulebook|Masking Screen": {
+  "sha256": [
+   "e7bc5333abceb83100031eeb875bd10aadd90a564bf054c0af0a04eece3627ea"
+  ],
+  "gap": "needs primitive: d100 attack test penalty against the wearer (range-dependent)"
+ },
+ "wh40krp_armour|Deathwatch — Core Rulebook|Primitive Armour": {
+  "sha256": [
+   "0d7f3341bb8b4c17f6022df567fbd79c6202e2ee9d56d70fed28659dc5249e54"
+  ],
+  "gap": "source: Armour Points Varies (category row, no values)"
+ },
+ "wh40krp_armour|Deathwatch — First Founding|Great Wolf Pelt": {
+  "sha256": [
+   "6549c0e86ca838e37dce41498ea541de173e246f708053e5158c174d431ad4a7"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (counts as a Wolf Pelt: Intimidate, Fellowship with Space Marines, Follower Loyalty)",
+  "repair": "export row holds only its table cells; rule read from the book PDF (Deathwatch: First Founding p.101)"
+ },
+ "wh40krp_armour|Deathwatch — First Founding|Salamanders’ Mantle": {
+  "sha256": [
+   "98e51adf1b141fe0c1d1df5be663de7d1a139d1162600b24309956a1a0b03404"
+  ],
+  "gap": "needs primitive: Armour Penetration reduction on incoming attacks (counts as an Adamantine Mantle) and immunity to catching fire",
+  "repair": "export row holds only its table cells; rule read from the book PDF (Deathwatch: First Founding p.101)"
+ },
+ "wh40krp_armour|Rogue Trader — Core Rulebook|Advanced Helmet Systems": {
+  "sha256": [
+   "0c4dc5cd4266c2067e56d48947a31e6bc0f54145c4fb8a4053ac7701a6338424"
+  ],
+  "gap": "needs primitive: 40K Roleplay talent or trait grant (Heightened Senses, Dark Sight)"
+ },
+ "wh40krp_armour|Rogue Trader — Core Rulebook|Power Armour": {
+  "sha256": [
+   "52d1b6f99761a4271c2fdbbda07db47cb0065c79dd6341179bbe83443c7c2c3b"
+  ],
+  "gap": "needs primitive: armour Strength bonus (+20, light power armour +10) and size increase by one step"
+ },
+ "wh40krp_armour|Rogue Trader — Hostile Acquisitions|Augmetic Engine-Plate": {
+  "sha256": [
+   "7f7503cb8610055d7d7d60b773d349136744be1ec99f01c8b1bdd54f629fe49d"
+  ],
+  "gap": "needs primitive: armour Agility penalty (-10), immunity to Flame weapons and AP 10 against Energy weapons"
+ },
+ "wh40krp_armour|Rogue Trader — Hostile Acquisitions|Mesh-Weave Clothing": {
+  "sha256": [
+   "3e3ec76dfb9cfc47a6933c193f01374a1925e5cebb9db085f680873728c3c9f7"
+  ],
+  "armour": {
+   "points": {
+    "head": 0,
+    "arms": 3,
+    "body": 3,
+    "legs": 3
+   },
+   "table": "40k"
+  }
+ },
+ "wh40krp_armour|Rogue Trader — Hostile Acquisitions|Pressure Carapace": {
+  "sha256": [
+   "351e89713acf77a1cae5ca4f93e2c44553b2a6fef3f380ab80d0e2d788f59404"
+  ],
+  "armour": {
+   "points": 6
+  },
+  "omitted": [
+   "suit puncture roll in vacuum (6+ on 1d10 holds; Good or Best cannot be breached)"
+  ]
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Auspex/Scanner": {
+  "sha256": [
+   "6e33beb671d4c01341ee2a05da8a69f858364806a62895fc8bebcb0a775eb387"
+  ],
+  "tests": [
+   [
+    "test.awareness",
+    20
+   ]
+  ],
+  "omitted": [
+   "Tech-Use Test to detect gases, life signs and radiation (50 m)",
+   "Good Craftsmanship raises the bonus to +30 (the Common item is converted)"
+  ]
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Ballistic Mechadendrite": {
+  "sha256": [
+   "68099b833f8f819fea3553f31cfb98f7cab970da7b9fbc12c0747cbcf551844a"
+  ],
+  "gap": "needs primitive: extra ranged attack as a Reaction (mechadendrite Compact pistol)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Barbed Ring/Venom Nail": {
+  "sha256": [
+   "9703136a76db8290f135564dcef32ea23c2abbf5d7c62be04d74a2e123e0cb0b"
+  ],
+  "gap": "needs primitive: toxin on hit (Very Hard Toughness Test or 2d10 wounds ignoring Armour and Toughness Bonus)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Bionic Arm": {
+  "sha256": [
+   "56f0afb15037be3e6eb53992390b1bc0e766757cd0309e46c6de00e38bd45203"
+  ],
+  "gap": "needs converter: implant effect depends on Craftsmanship grade"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Bionic Respiratory System": {
+  "sha256": [
+   "9f1c21fe68f60c1fa900c6730043419b44946f9a2be70a022bf578d5bbbe3b10"
+  ],
+  "gap": "needs primitive: d100 test modifier against one source (Toughness Tests against airborne toxins and gas weapons, +20)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Black Blood": {
+  "sha256": [
+   "ee5bdfb2f37d83217f059e3bdaa8bf74e2e0190fb2ebcdc35f618f825d22c318"
+  ],
+  "gap": "needs primitive: Wounds healing on the d100 sheet (2 Damage a day, always Lightly Wounded)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Blade-tines": {
+  "sha256": [
+   "89633ccd3087be20580f3118e72cd128a744192e5c01ecb36ac4eaa5d61f75cc"
+  ],
+  "gap": "needs converter: weapon damage type not stated (1d5+2 plus SB, Pen 2) and Craftsmanship variants"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Cameleoline Cloak": {
+  "sha256": [
+   "a859489f99e31734a48c4dc8b79310a7e9eb59cbc1acb584e119dcd01c9d2f5e"
+  ],
+  "gap": "needs primitive: d100 attack test penalty against a stationary wearer (-30 Ballistic Skill)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Cartograph": {
+  "sha256": [
+   "f02121dad5e2192bf7aafe71307cc9d855c37b30820d229b26a3d90325afa7e5"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+5 Navigation (Surface) Tests, +10 at Good Craftsmanship)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Cerebral Implants": {
+  "sha256": [
+   "a49a9270fb4a94aed9036f668d718ec8b20e8805525d95b8fee075815473fd39"
+  ],
+  "gap": "needs converter: implant effect depends on Craftsmanship grade"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Chem Injector": {
+  "sha256": [
+   "df273d42bb33bd2b806983c567168ccb802efa9a32171b373859d601086ed7ac"
+  ],
+  "gap": "needs primitive: drug doses (self-injection as a Half Action)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Cranial Armour": {
+  "sha256": [
+   "f8eb09dea95ada2d3fb5e9c816f87903443da513df9817aca96e358248f007f7"
+  ],
+  "gap": "needs converter: implant Armour Points on one location (Head) added to worn armour, and Craftsmanship variants (Poor -1 Intelligence, Good -1 to head Critical Effects)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Cybernetic Senses": {
+  "sha256": [
+   "912215bf62da26ff7e58405c281a5c6c0881e5db09859147f35494e720097569"
+  ],
+  "gap": "needs converter: implant effect depends on Craftsmanship grade"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Demolition Charge": {
+  "sha256": [
+   "1f931cdf45ce0313d057f5725f0fc74eea1a7512640301ec9f30274a8e839243"
+  ],
+  "gap": "needs converter: demolition charge blast sized by the charge's weight (3d10 Explosive plus 1d10 per kg, 5 m radius per kg)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Explosive Collar & Controller": {
+  "sha256": [
+   "60a393e645ef39c65e6671721e409e2a972954eda1e11a11ee41151aefad585e"
+  ],
+  "gap": "needs primitive: remote-detonated collar (kills the wearer, 1d10 Explosive Damage within 3 m)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Ferric Lure Implants": {
+  "sha256": [
+   "55c823238fed2adb76212dbdee2f283cbb1624593b328e9f3915605212eab976"
+  ],
+  "gap": "needs primitive: pull an unsecured metal object to hand at range (Willpower test, 20 m)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Filtration Plugs": {
+  "sha256": [
+   "fa8a6403d4ec21fd81d9da31e10a5000a43ffd0f9b9a3858091b5f781bf6215e"
+  ],
+  "gap": "needs primitive: d100 test modifier against one source (Toughness Tests against gas, +20)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Flesh Replenishment": {
+  "sha256": [
+   "b4a5253a4cfd9f17157537fafce087b6f66ac6d9fd48fb7fdd5e56cc73ce209d"
+  ],
+  "gap": "needs primitive: Fatigue levels (removed by a +10 Toughness Test drawing on a power source)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Grapnel & Line": {
+  "sha256": [
+   "9d9b10e3f9de91538277726e0990a5d320a282d9c939b3366d2a0917d439d73f"
+  ],
+  "gap": "needs primitive: damage die cap (Primitive X) (fires as a single-shot crossbow)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Grav Chute": {
+  "sha256": [
+   "2e650f92f716d8422ef073ce08794013fe2b72d1f2809472b844a2bfd761cd6c"
+  ],
+  "gap": "needs primitive: senses, climbing or non-combat movement (grav chute descent, a badly failed landing deals 1d10 I to the legs)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Helmet Augmentations": {
+  "sha256": [
+   "647587c7f6be031300f1a1b8dc0c49169afa269526e63ad794a48501a8d3d742"
+  ],
+  "gap": "needs converter: bundle of other items' benefits (preysense goggles, rebreather, photo-visor, vox-caster, micro-bead) by Craftsmanship"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Interface Port": {
+  "sha256": [
+   "5bca40eda58641c203a47c4a7fcfb8ecd793ac82857851c097eb53894f498a7a"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+10 Common Lore, Inquiry or Tech-Use Tests while connected)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Internal Reservoir": {
+  "sha256": [
+   "b83c8561a27cbb0db06dfcea61f5d994dcddd9e8fbf6e30fba21da47c3d9d6bf"
+  ],
+  "gap": "needs primitive: Fatigue levels (no Fatigue from Luminen Capacitors while charged)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Jump Pack": {
+  "sha256": [
+   "a12d1edd507a1c7ca7ed77ae3d74a331b35a8bd842fca6831ec1f1d83931bac3"
+  ],
+  "gap": "needs primitive: 40K Flyer (12) movement trait and jump movement (jump pack)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Lascutter": {
+  "sha256": [
+   "be09d34c8cde5cb7a20782836e54469eff66304e07dad893585e8122f12f0aff"
+  ],
+  "gap": "needs primitive: attack only against stationary targets"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Maglev Coils": {
+  "sha256": [
+   "75757b33330dfc3e915c8a893351ba2221ab69fa0e373229151a786696a7ef69"
+  ],
+  "gap": "needs primitive: senses, climbing or non-combat movement (hover 20-30 cm and slowed falls (falling Damage 1d10+3 I))"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Manipulator Mechadendrite": {
+  "sha256": [
+   "8e6a589fb1cf3c073287aeefa269f3585df975d3029a4d03495dfec277bc5e89"
+  ],
+  "gap": "needs primitive: extra melee attack as a Reaction (manipulator mechadendrite 1d10+2 I), with +20 Strength Tests"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Mechanicus Assimilation": {
+  "sha256": [
+   "fa1ddbe1e8d4349e81d9b6ebf1c70bb976e9250c25e7aa28fbcac1a2195e9d1d"
+  ],
+  "gap": "needs primitive: Machine trait with Armour Points equal to the times the upgrade is taken"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Medi-kit": {
+  "sha256": [
+   "e939ef919e64e253ec11b5b23c83b9c0ff11731172aa7320e85de4b70da2bacf"
+  ],
+  "tests": [
+   [
+    "test.medicae",
+    20
+   ]
+  ],
+  "omitted": [
+   "advanced models give the bonus without the Medicae Skill (+3 kg, Rare)"
+  ]
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Medicae/Torture Mechadendrite": {
+  "sha256": [
+   "41b7dee6793bb25c7d12921c635379ca93bd34f553ec844c77cb8df0206b2bed"
+  ],
+  "gap": "needs converter: one gear row with d100 test modifiers and an improvised weapon (+10 Medicae, chainscalpel 1d5 R), the recovered text stops mid-sentence"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Mind Impulse Unit (MIU)": {
+  "sha256": [
+   "c641a1ed3b25486514682af94242951d355612c7342c49eb95bc751a192c96dd"
+  ],
+  "gap": "needs converter: implant effect depends on Craftsmanship grade"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Multikey": {
+  "sha256": [
+   "21b1eb2a42c2dd14ed3d6581e41c69865356b7a67638aaea32e3cfd579b7fb8d"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+20 Security Tests to open locks)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Nerve Induction Tines": {
+  "sha256": [
+   "40ff26a206efd1c7accccde6b0d44bbf5292ea2552d1a20c411111d2c69ccfeb"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+20 Interrogation or Charm Tests against a restrained subject)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Null Rod": {
+  "sha256": [
+   "a88c03b1249cdade587c0dd708da7dedace2b53a386bc390715338e26338e4ec"
+  ],
+  "gap": "needs primitive: psychic power test penalty aura (2d10 m) and bonus to resist psychic powers"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Optical Mechadendrite": {
+  "sha256": [
+   "cb5655afe97961aada168527321df6b11e6a50755d0dbd04a94f8f04bc49a7b4"
+  ],
+  "gap": "needs primitive: darkness penalties ignored and +20 vision-based Perception at night, with +10 Perception-based Tests and a telescopic sight"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Pheromone Generator": {
+  "sha256": [
+   "5b221b480c3a8a4ea13ad9e31118a95a73b19be0b9d4e807456fec91aed81d5a"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+10 Charm Tests, +20 in an enclosed area, on a Routine Willpower Test)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Promethium": {
+  "sha256": [
+   "61b955cd4c656bf817813c30f9839d6cbcf878fa5197673218782c41fa4adead"
+  ],
+  "gap": "needs primitive: improvised explosive (1d10 E per kg, Blast radius by kilograms, catch fire)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Recoil Glove": {
+  "sha256": [
+   "45e535c37116a5d1221b75369ad7a4b2cd235f28573eb70ce56e591787e03416"
+  ],
+  "gap": "needs primitive: one-handed firing penalty for Basic weapons (-20), which the glove removes"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Blood|Bloodskull Pendant": {
+  "sha256": [
+   "ed87c17b6295e213576d78eb411b76ba557bf80b9fc1def261c641d36f984716"
+  ],
+  "gap": "needs primitive: area burst (4 m radius) of Energy Damage reduced by Willpower Bonus instead of TB and Armour"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Blood|Horn of Chaos": {
+  "sha256": [
+   "e7d4d9b9eafd9f28ab24d424a3480fe2a744ca3cf0c483c86064f18bfd413ef3"
+  ],
+  "gap": "needs primitive: Fatigue levels (Full Action horn, Opposed Difficult Willpower Test for foes sanctified against Chaos)"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Blood|Skull Mask of Ang’grath": {
+  "sha256": [
+   "3edbe98dc2eda3242376c90dba3a73f7cb23a2bc879847d2abd422306bf46ee6"
+  ],
+  "gap": "needs primitive: Fear trait and Unnatural Weapon Skill trait (Skull Mask)"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Blood|Talisman of Burning Blood": {
+  "sha256": [
+   "c07df1886b1b7acd6b10e4b5d5d46554de26a1fbc056734852e79f47571d3328"
+  ],
+  "gap": "needs primitive: Willpower test whose degrees grant melee Damage re-roll, Zealous Hatred and Penetration to self and allies"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Excess|Barkweed Juice": {
+  "sha256": [
+   "c6a4e22c81b6ff20c39d00c27e025192ec0c3f695961d3ca0f168904fc904732"
+  ],
+  "gap": "needs primitive: drug granting talents and Unnatural Agility and Willpower (1) for TB rounds, then Toughness Damage"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Excess|Barrage": {
+  "sha256": [
+   "04f3467cc397f28622bc849b4fd9c5f1f4f7df3c8175f32abc5e5d82ba95a3dd"
+  ],
+  "gap": "needs primitive: drug granting Unnatural Strength and Toughness (5) for TB rounds, then characteristic Damage and Stunned"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Excess|Beguiling Gem": {
+  "sha256": [
+   "3ffae07ad69d889be16ffb3c07f3bfe2c336868546dcfdd945252d8d5f5f91c6"
+  ],
+  "gap": "needs primitive: Willpower test aura on melee opponents (no actions on failure, reactions kept, ends once passed)"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Excess|Blasphemous Texts": {
+  "sha256": [
+   "b63572491067460f5fae73459793bb86ef544ac1b29341e1e9bda5062fbe50a2"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+20 Social Skill Tests, by the text's content)"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Excess|Cursewine": {
+  "sha256": [
+   "409c21a6560829f13e5b4ef9d2e1126adbf9d4e52399b1f8b9c9d1c5a425cb68"
+  ],
+  "gap": "needs primitive: drug side effect of 1d5 Energy Damage with Toxic (3) ignoring Armour, and a +30 bonus to performing a Curse"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Excess|Final Kiss": {
+  "sha256": [
+   "2d633a592cf247d884416a357986eb4f2b71fc9d348e9eef7cd78812d8f96244"
+  ],
+  "gap": "needs primitive: re-roll of failed Toughness Tests for half Toughness Bonus hours (drug)"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Excess|Glimmerdust": {
+  "sha256": [
+   "3030523be05bbcbabec91158606c3e6bad5fd720160418dea56247f51b7c4841"
+  ],
+  "gap": "needs primitive: Resistance (Psychic Powers) talent for Willpower Bonus hours (drug), with -30 Perception Tests"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Excess|Icon of Silence": {
+  "sha256": [
+   "b6cf23a301aad0f29cfd94860be4f74e2143e9ec1a8a89271da005f15ec479cd"
+  ],
+  "gap": "needs primitive: aura (WP Bonus x10 m) halving sonic Damage, with a Willpower test each turn against -10 to all Tests"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Excess|Manic": {
+  "sha256": [
+   "94e0820cac8a69a8655fc72889919cf7e05c90c74ff3c69ba6581e01389e017c"
+  ],
+  "gap": "needs primitive: immunity to Stunned and Pinning with Fatigue ignored for 3d10 minutes (drug), and +30 Willpower Tests"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Excess|Nightmare Choir": {
+  "sha256": [
+   "5cf0ac50b60986ad26217bb590a57ec836a926122e5d6c48c80fea86b757d6aa"
+  ],
+  "gap": "needs primitive: rolled-radius area (6d10 m) Willpower test, Stunned one Round per degree of failure"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Excess|Pendant of Slaanesh": {
+  "sha256": [
+   "7abec4aa51ac5c351ae522d149f664665af74aab6cf40c8f6baad454917a317b"
+  ],
+  "gap": "needs primitive: characteristic gain on taking Damage (+1d5 Agility each time, Fatigue after the fight)"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Excess|Rapturous Standard": {
+  "sha256": [
+   "5a3ed82c248a9418188f325c0a81bfed91be4417a11d84d8506f607addd4560e"
+  ],
+  "gap": "needs primitive: banner aura for allies dedicated to Slaanesh (re-roll failed Willpower Tests, Damage taken -1)"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Excess|Sweep": {
+  "sha256": [
+   "8ea430653f4ea2305446ac4cae59e1c47dd96228969feaaa607cec8389fdeb01"
+  ],
+  "tests": [
+   [
+    "test.ag",
+    -10
+   ],
+   [
+    "test.per",
+    -10
+   ]
+  ],
+  "omitted": [
+   "removing addictions (no addiction rule in the engine)",
+   "the side effect lasts 1d5 hours, longer than any fight"
+  ]
+ },
+ "wh40krp_gear|Black Crusade — Tome of Excess|Sweetmeats": {
+  "sha256": [
+   "be29c35dc1d7fe1346a3ce3d715d2ef618545559f4dd5506657b402d78ad8d60"
+  ],
+  "gap": "needs primitive: Regeneration trait (rule in the core rulebook)"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Fate|Castirian Soul Cage": {
+  "sha256": [
+   "eb95af516b4c6a73a55d471e0862176f166e1c5e60d673ff6813ace3d0cb6237"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (daemon-summoning ritual tests)"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Fate|Crown of Prospero": {
+  "sha256": [
+   "069095de773b961a72297b1717b56b705f9ed80328c7ddd6153d25b9c9795115"
+  ],
+  "gap": "needs primitive: percentile hit negation (Protection Rating 30, 60 against psychic attacks) with overload roll (01-05), and the Psychic Hood it counts as"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Fate|Glimmerstone": {
+  "sha256": [
+   "7d9e093b9e86db3abf6237ff5c2d95a8e3577158cd8060f9b1c135d5afcc2206"
+  ],
+  "gap": "needs primitive: thrown dust cloud (Smoke) with psychic test modifiers inside it"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Fate|Golden Eye of Tzeentch": {
+  "sha256": [
+   "97a6dbce2bd82d3ce20bf22abbd572aedcb58045eb9ac5011b71507e9fd7170d"
+  ],
+  "gap": "needs primitive: d100 Evasion bonus scaled by degrees of success on a Willpower Test (+10 per degree, Free Action, until the next Turn)"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Fate|Q’Sal Crystal Spire": {
+  "sha256": [
+   "f5aba7a96d6365342a1d09a93823f2c413b5d76b9fd881cd902b7c7ebd8aff36"
+  ],
+  "gap": "needs primitive: Focus Power and Ritual test difficulty aura (20 m) and Psychic Phenomena roll modifier"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Fate|Talisman of Tzeentch": {
+  "sha256": [
+   "3650a073a9cfb5cb5d33c865d07baebe9c29fade55cf19d683d49896dd95899a"
+  ],
+  "gap": "needs primitive: aura forcing a Willpower test that lowers Psy Rating per degree of failure"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Fate|Vortex Pendant": {
+  "sha256": [
+   "228c50eab8b34d9496e48fd9a2da95ea8ad5682c93123a56535480348666ff56"
+  ],
+  "gap": "needs primitive: opposed test removing psychic powers per degree of success"
+ },
+ "wh40krp_gear|Dark Heresy — Ascension|Spoor Targeter": {
+  "sha256": [
+   "5e94c064efa93bb9faaee29c7ee9680a69518b891a7ba77e90df3e1e9ea3dfdc"
+  ],
+  "gap": "needs primitive: firing into melee without penalty or hits on loaded allies"
+ },
+ "wh40krp_gear|Dark Heresy — Ascension|Vindicare Spy Mask": {
+  "sha256": [
+   "f3f175353e53a570a0b56885a7eee0a70f6ed1551c2ed1da2bb5d4062e90324f"
+  ],
+  "gap": "needs primitive: 40K Roleplay talent or trait grant (Dark Sight), immunity to photon flash, re-roll of failed Perception Tests"
+ },
+ "wh40krp_gear|Dark Heresy — Blood of Martyrs|Cilice": {
+  "sha256": [
+   "77c076d441ddd41bbc6ce91791c2e160262f59f43fae4a73ef065ec915aafcf9"
+  ],
+  "gap": "needs primitive: d100 test modifier against one source (Willpower Tests to resist Fear, Charm, Intimidation and social manipulation, +10)"
+ },
+ "wh40krp_gear|Dark Heresy — Blood of Martyrs|Dialogous Staff": {
+  "sha256": [
+   "4c6c0a01577af4097d719b66751308dbe1451c414cb283eb33ce633ad496c522"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier (counts as a Staff: Balanced)"
+ },
+ "wh40krp_gear|Dark Heresy — Blood of Martyrs|Hospitaller Medicae Tools": {
+  "sha256": [
+   "49f6d4d8cc14c22d911a9f0c63acc831edf0ca33a41d2a22cf8fc3b06744ff55"
+  ],
+  "gap": "needs primitive: limb amputation removing the limb's Critical effects and healing 1d5 Wounds (Hard Medicae Test)"
+ },
+ "wh40krp_gear|Dark Heresy — Blood of Martyrs|Liber Heresius": {
+  "sha256": [
+   "844a2b1cd57079fe2cd16835138dd231790f2214537ad04f572510a3a997eabd"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+20 Research Tests on Forbidden Lore (Cults, Heresy))"
+ },
+ "wh40krp_gear|Dark Heresy — Blood of Martyrs|Litanies of Faith": {
+  "sha256": [
+   "710843cf806efcab49fe011d30e266dcc3ae0a48a79286b6630cf39213babab1"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+20 Research Tests on Common Lore (Ecclesiarchy) and Scholastic Lore (Imperial Creed))"
+ },
+ "wh40krp_gear|Dark Heresy — Blood of Martyrs|Sarissa": {
+  "sha256": [
+   "316fe53bbd8283c7bd77bf785a5758463233c32db4a4096eef7870e3a555d29c"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier (counts as an Axe: Unbalanced)"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Amasec": {
+  "sha256": [
+   "6cae30a21ef1c75e8b948f6264c7e649e61d72bacde67c9a93cb43fbc2c85158"
+  ],
+  "gap": "no combat rule: inert item (name, weight, cost, availability)",
+  "repair": "export text runs into the De-Tox and Frenzon entries; Amasec's own entry is its first paragraph"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Auspex/Scanner": {
+  "sha256": [
+   "220b23582d8982773528e178af7110f8981f4d97e278e0e2d410b80588dc186c"
+  ],
+  "tests": [
+   [
+    "test.awareness",
+    20
+   ]
+  ],
+  "omitted": [
+   "Tech-Use Test to detect gases, life signs and radiation (50 m)"
+  ]
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Auto Quill": {
+  "sha256": [
+   "51f5c37fa6ef86ca8f0a3cb257621922fff5ab64e9b4a4d8a8decc70f480e29c"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+10 Trade (Copyist) Tests)"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Ballistic Mechadendrite": {
+  "sha256": [
+   "266451c151f070f1613888ad86c550dd8386c29753d747e44e22cb944aea16ad"
+  ],
+  "gap": "needs primitive: extra ranged attack as a Reaction (mechadendrite laspistol, Compact)"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Bionic Arm": {
+  "sha256": [
+   "24ec7f31e73ca6b36940e3ed1df21ec6c358e90a4fbb59e85a267d55b6e790b8"
+  ],
+  "gap": "needs converter: implant effect depends on Craftsmanship grade"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Bionic Respiratory System": {
+  "sha256": [
+   "b41d3ca659af81b7f9897d9e2a4ba8dcc0bc84c80e0a186f05ace3a1ad49186f"
+  ],
+  "gap": "needs primitive: d100 test modifier against one source (Toughness Tests against airborne toxins and gas weapons, +20)"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Cameleoline Cloak": {
+  "sha256": [
+   "0124d5d89d29aed7793590708577aeb315f5c762df32ec867a9e7c38b41ab35c"
+  ],
+  "gap": "needs primitive: ranged attacks against a stationary wearer count as Extreme Range (cameleoline)"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Cortex Implants": {
+  "sha256": [
+   "ef63c6a81e9f3dea25d50f1c75f9fabd77506f6ae037d92966bb882bf6a6a0e4"
+  ],
+  "gap": "needs converter: implant effect depends on Craftsmanship grade"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Cybernetic Senses": {
+  "sha256": [
+   "ef046138ad06264e476c186958c9e932bca755d202013f65ed531fe2948a5152"
+  ],
+  "gap": "needs converter: implant effect depends on Craftsmanship grade"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|De-Tox": {
+  "sha256": [
+   "af2dd09331efdb5de1fa2151ee60464fa5bd7f536e0761d7955f260ab203d3f5"
+  ],
+  "gap": "needs primitive: ending every ongoing drug, toxin and gas effect (de-tox), with Stunned for 1d10 minus Toughness Bonus Rounds"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Demolition Charge": {
+  "sha256": [
+   "4e05a04f9268563544285dc8bbd128a517e037936ca48d6b99bf8eedd292f76e"
+  ],
+  "gap": "needs converter: demolition charge blast sized by the charge's weight (3d10 Explosive plus 2 per kg, 5 m radius per kg)"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Explosive collar": {
+  "sha256": [
+   "c19763a2c6d71e4efb28aebb3d59ed7db295a44a51e67f20e505f3d4e37dc541"
+  ],
+  "gap": "needs primitive: remote-detonated collar (kills the wearer, 1d10 Explosive Damage within 3 m)"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Filtration Plugs": {
+  "sha256": [
+   "1c499a56b0fe78ddcb6055b0d49748db15b8bdbcddd8c45865a3d8e1a5544272"
+  ],
+  "gap": "needs primitive: d100 test modifier against one source (Toughness Tests against gas, +20)"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Frenzon": {
+  "sha256": [
+   "9a546cf0306b33329871f26540ad7866e82070a060e27c3c03be3074d37669ee"
+  ],
+  "gap": "needs primitive: Frenzy talent and immunity to Fear for 1d10 minutes (drug)"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Infra-Red Goggles": {
+  "sha256": [
+   "b0f32b765508b5e61750d07dd23ac243aa2b3740ea9ba17a3ecd1417f2759da6"
+  ],
+  "gap": "needs primitive: darkness penalties ignored, and a d100 test modifier at night (+20 vision-based Perception)"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Manipulator Mechadendrite": {
+  "sha256": [
+   "df2470ef01f9cc6bf093332f64f71d913852dbec2efdf46ec0386f7adf8dc968"
+  ],
+  "gap": "needs converter: one gear row with a d100 test modifier and a weapon (+20 Strength Tests, club 1d5+2 I, Primitive)"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Medicae Mechadendrite": {
+  "sha256": [
+   "212c9246c8b39b90f693c16d44a85d5d7eab06a230c94adf6de11f5b85518332"
+  ],
+  "gap": "needs converter: one gear row with d100 test modifiers and an improvised weapon (+10 Medicae and Interrogation, chainscalpel 1d5 R)"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Medikit": {
+  "sha256": [
+   "b872eb5f224fb46cf6f9607f5fb3a8e66fe1a7680868ef94467422f197dc4a28"
+  ],
+  "tests": [
+   [
+    "test.medicae",
+    20
+   ]
+  ],
+  "omitted": [
+   "6 doses of stimm (a separate item)",
+   "the text runs on into the Obscura entry"
+  ]
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Mind Impulse Unit": {
+  "sha256": [
+   "6cabdfaebd74391754e4f229b95bc037fda40520d3cc0fe486c5fcb68592e35f"
+  ],
+  "gap": "needs converter: implant effect depends on Craftsmanship grade"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Multikey": {
+  "sha256": [
+   "472548a5efe1c19b3b5cd03af881579e1bb37912db2f510aad2fd15e439d7ffd"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+30 Security Tests to open locks)"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Obscura": {
+  "sha256": [
+   "828aece419ba61df5be9b0202636813e81c5d38fd4fae455b6ff58be11c121f4"
+  ],
+  "gap": "needs primitive: hallucinogen grenade effects on the user in combat (given by another row)"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Optical Mechadendrite": {
+  "sha256": [
+   "a66957c31e6bda9f1f1888f806d2c48e5aa7abc0b6b750495b51577b11958a4e"
+  ],
+  "gap": "needs primitive: darkness penalties ignored and +20 vision-based Perception at night, with +10 Perception-based Tests and a telescopic sight"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Screamers": {
+  "sha256": [
+   "25c0e0408ed342ebf41032fb602c0ce5286389c26c9461d97263c2d9862e39df"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (proximity alarm)"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Spook": {
+  "sha256": [
+   "fe3a90caf9d655e65197b67220bd243c7f76fd50da23aea07c0826607ca7ea4a"
+  ],
+  "gap": "needs primitive: drug granting a random psychic power (Spook)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Axe-Rake": {
+  "sha256": [
+   "82d07883b171f6a7e1244b699a8bd48cc4f69e273a3182a233ba25619055c42c"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier (Unbalanced) (melee 1d10+2 I or R, Primitive)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Braid Cloak": {
+  "sha256": [
+   "bffd837fb97e78ab3d26226620dca6beb034236a05655b0d65b8bf450237bdd6"
+  ],
+  "gap": "needs converter: cloak Armour Points on one location (Body, Primitive) added to worn armour"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Calixis Survival Kit": {
+  "sha256": [
+   "eab86e65ca5d75c9f147856db71788b8bb94ea94bcf19fcd259765b7df590287"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+10 Survival Tests)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Cast Spray": {
+  "sha256": [
+   "4a0b933366040d81007a970f8ce181d4e5043666664ff2af70ea02646b75aff2"
+  ],
+  "gap": "needs primitive: Blood Loss condition (Medicae test difficulty)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Feral Healer’s Kit": {
+  "sha256": [
+   "2a77603c7967465d9990c77222f193bea23d92ea997b6467878c17fa98cc00a6"
+  ],
+  "gap": "source: no combat rule in the text (healer's kit contents only)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Feudal Healer’s Kit": {
+  "sha256": [
+   "c3a56f07818876675fca9ffca5c5ec794a864c0369b1332d8491cae7adfe27e3"
+  ],
+  "gap": "source: no combat rule in the text (healer's kit contents only)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Halo": {
+  "sha256": [
+   "a805f428fa7f6528e0af24ee746f98721042d335035cb62811cb12e0d893cb31"
+  ],
+  "gap": "needs primitive: d100 test modifier against one source (tests to resist Fear and Pinning, +10) with -10 Perception for 1d10 hours"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Hermetic Infusion": {
+  "sha256": [
+   "aa861487f7325c2d9baedb16b4ca388654603aeb9e17aa456a0fc4e950412150"
+  ],
+  "gap": "needs primitive: Die Hard talent and a d100 test modifier against toxins, disease and radiation (+10, Good: +20 and Regeneration)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Hyper-Density Penetrators": {
+  "sha256": [
+   "b98975dba5735d2f40a3be3e9494783518fe416648690688f6c8b9a9aae2be25"
+  ],
+  "gap": "needs primitive: ammunition modifying the loaded weapon's profile (half range, Pen +2, Tearing, knock-down test)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Isotropic Fuel Rods": {
+  "sha256": [
+   "8282021c2d122bee074d1285e3a80f2c5ec36a5134d33d47443194979a03b81d"
+  ],
+  "gap": "source: no combat rule in the text (power cell for settlements, the rest of the row is the Lathe Blade and Opus Machina entries)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Jump Pack": {
+  "sha256": [
+   "33e445bd8b0564e26484df9b1715743a7f6bb49fe81e7c9e58f32253e945516e"
+  ],
+  "gap": "needs primitive: 40K Flyer (12) movement trait and jump movement (jump pack)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Kick": {
+  "sha256": [
+   "b4f6ca67bf7bc02abbbbfbed7cd10628f323c2cd30f3f2498f755bc81c903bd2"
+  ],
+  "gap": "needs primitive: Fatigue levels (removes all, immunity for 2d10 Rounds, then 1d5 levels)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Lathe Blade": {
+  "sha256": [
+   "9495661ac7a0f0706ca7936bbd7be881148bbbcc7ce62f0af2d6f3cf283710f2"
+  ],
+  "gap": "needs converter: weapon upgrade applied to another weapon's profile (+2 Damage, +3 Pen, loses Primitive, +10 Weapon Skill Tests)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Melta Gel": {
+  "sha256": [
+   "f3f2e41c2e8afa139475018b348942de9d422347c03c9f2e981dfa9e0ea36e91"
+  ],
+  "gap": "needs primitive: placed demolition charge (melta bomb Damage over about a minute)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Mining Helot Augmetics": {
+  "sha256": [
+   "28fdbb454c1ef9864402bb688c53569ec27fe157141753c05c4d542bcf5fa6f4"
+  ],
+  "gap": "needs primitive: extra limb carrying a weapon (breacher)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Night Dust": {
+  "sha256": [
+   "c25932a957bc3b128d07f62245fbac1f9821835741872b26e9c02477324feaff"
+  ],
+  "gap": "needs primitive: drug imposing -20 on all Tests, then sleep and Insanity Points"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Ocular Catechizer": {
+  "sha256": [
+   "a672044c2f766d4e3cc9bc337434cf4d79d82daddfd3fbd1d2ccc67975bd22d4"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+10 Literacy, Lore and Search Tests on close examination)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Poi-Savant": {
+  "sha256": [
+   "361b1c37f125251ee37ed33020ec0f4af55fd1f7de78a26ee2937a378fc19148"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (Routine Tech-Use Test to find toxins in food)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Polygum": {
+  "sha256": [
+   "8ad668c50dacac37605d9fbdd84f0bc941d8bbeaa530b97cd152c6f5e9cb087b"
+  ],
+  "gap": "needs primitive: Blood Loss (d100 critical effect) staunched without a Test"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Sleep Dust": {
+  "sha256": [
+   "d28597449485c01bb452ce025018fe641fbb79c49006d2e98e6cbd9e9b86ea24"
+  ],
+  "gap": "needs primitive: toxin with delayed sleep (1d10 minutes)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Syckle Oil": {
+  "sha256": [
+   "928a4390a32bd278cdd68baae53d2e61855e541e598498edd937d9105989c83f"
+  ],
+  "gap": "needs primitive: weapon jam and breakage tests (re-roll)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Verita": {
+  "sha256": [
+   "f859959f755299098ff303220fe24ea8dc5a84303fd4b398fd9cabc6383eaf61"
+  ],
+  "tests": [
+   [
+    "test.wp",
+    -10
+   ],
+   [
+    "test.per",
+    -20
+   ]
+  ],
+  "omitted": [
+   "Willpower test for 1d5 Insanity (and 20% chance of 1d5 Corruption) once the drug has run its course, after 3d10 minutes",
+   "visions (GM)"
+  ],
+  "repair": "export text cut by an OCR sidebar; rule read from the book OCR (Inquisitor's Handbook p.132)"
+ },
+ "wh40krp_gear|Dark Heresy — The Radical's Handbook|Immateria Ward": {
+  "sha256": [
+   "ef92f44a7c7f3bcfc888b7f1950c9a261d5629b0ddc936901dd0b6a0a5077734"
+  ],
+  "gap": "needs primitive: damage reduction against one source (blocks 6 Damage from a psychic power, +6 Armour Points on its location against daemonic attacks, force weapons and warp energy), and Corruption Points blocked",
+  "repair": "export text omits the ward's rule box, rule read from the book PDF (Radical's Handbook, Protections of an immateria ward)"
+ },
+ "wh40krp_gear|Dark Heresy — The Radical's Handbook|Intrusion Spirit": {
+  "sha256": [
+   "e6f15edcaf4f2ee603e0f26301ba53a5daee086496e57933929b342c75a2c294"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (one-time +30 Security or Tech-Use Test against a lock or security system)"
+ },
+ "wh40krp_gear|Dark Heresy — The Radical's Handbook|Ork Pulsa-Mine": {
+  "sha256": [
+   "b434d1881aa637e6badf3f7a403e4f9e5d2d3d5baab3e17d5423c8a0a59fce83"
+  ],
+  "gap": "needs primitive: repeating blast (1d10 Energy, Blast (10), Unstable, pulsing every 1d10 Rounds until a 91+ on d100) with knockdown"
+ },
+ "wh40krp_gear|Deathwatch — Core Rulebook|Astartes Harness": {
+  "sha256": [
+   "6b5f5d86dd8bd19bdf8bcd9025a7bc01978279e4646f65d75d964aaa88f84f68"
+  ],
+  "gap": "needs primitive: senses, climbing or non-combat movement (+30 Climb Tests, no fall on a failure)"
+ },
+ "wh40krp_gear|Deathwatch — Core Rulebook|Astartes Psychic Hood": {
+  "sha256": [
+   "2bc6d5379edb07a4c308cfbbc5e247c5cde8d21b212f1b3f53ea11a0d6cb5faa"
+  ],
+  "gap": "needs primitive: psychic nullification as a Reaction (Focus Power Test, -10 per degree on the enemy's test)"
+ },
+ "wh40krp_gear|Deathwatch — Core Rulebook|Astartes Servo-Arm": {
+  "sha256": [
+   "66b3fc2194cfeb433e77d41f3ba0ea67cbacf973f3dc204b73f9b66a33b42789"
+  ],
+  "gap": "needs primitive: extra limb attack as a Reaction (2d10+14 I, Pen 10, Strength 75 with Unnatural Strength x2)"
+ },
+ "wh40krp_gear|Deathwatch — Core Rulebook|Astartes Signum": {
+  "sha256": [
+   "f20ded1d96dad3fc167ad896acbb1b0db167aa1122d1857b587faede389e11d8"
+  ],
+  "gap": "needs primitive: Deathwatch Cohesion and Squad Mode (+5 Ballistic Skill Tests in Squad Mode)"
+ },
+ "wh40krp_gear|Deathwatch — Core Rulebook|Bionic Heart": {
+  "sha256": [
+   "fa3ab8b008e865550f842092429cbf73ebd049b93d8b775faa65af869c968a59"
+  ],
+  "gap": "needs primitive: Toughness Bonus +1 on the Body location and the Sprint Talent (Exceptional craftsmanship)"
+ },
+ "wh40krp_gear|Deathwatch — Core Rulebook|Bionic Locomotion (Legs etc)": {
+  "sha256": [
+   "5d26315da99ed262282a036bb0119b36ab617fe60b42348be16277bdd9504002"
+  ],
+  "gap": "needs converter: implant effect depends on Craftsmanship grade"
+ },
+ "wh40krp_gear|Deathwatch — Core Rulebook|Bionic Respiratory System": {
+  "sha256": [
+   "884d7dae5b9c1f9ff41c19375e1c877aab566f994a7b2012b29718dabc1623fb"
+  ],
+  "gap": "needs primitive: d100 test modifier against one source (Toughness Tests against airborne toxins and gas weapons, +20)"
+ },
+ "wh40krp_gear|Deathwatch — Core Rulebook|Combi Tool": {
+  "sha256": [
+   "e906d039184e3c9f84b20009dfc6351d15e8928a24dbda4d0a6fec3ac1fcc892"
+  ],
+  "tests": [
+   [
+    "test.tech_use",
+    10
+   ]
+  ],
+  "omitted": [
+   "the text runs on into the data-slate entry (no fight rule)"
+  ]
+ },
+ "wh40krp_gear|Deathwatch — Core Rulebook|Cybernetic Senses": {
+  "sha256": [
+   "bd19cb8358eb1e4b7b3d1a2adca1f5332b04c9ff7d353b520f990df9ecbea58d"
+  ],
+  "gap": "needs converter: implant effect depends on Craftsmanship grade"
+ },
+ "wh40krp_gear|Deathwatch — Core Rulebook|De-Tox": {
+  "sha256": [
+   "50ff46af0849b13aa33c3770ceb50c4cde1c4bf3ca7e5a83c64d01070b20c6b5"
+  ],
+  "gap": "needs primitive: ends ongoing drug, toxin and gas effects, then immunity to them for 1d10 Rounds"
+ },
+ "wh40krp_gear|Deathwatch — Core Rulebook|Deadlock (Toxin)": {
+  "sha256": [
+   "7916a0d049472899f8f30551dabfa48dc324079a33646b1f51fe95ff2952f513"
+  ],
+  "gap": "needs primitive: toxin (Difficult Toughness Test or 1d10 Strength Damage plus 1d10 per degree of failure, paralysed at 0 Strength)"
+ },
+ "wh40krp_gear|Deathwatch — Core Rulebook|Delay Agent (Toxin)": {
+  "sha256": [
+   "157b418b2335ca18111e8455e80b5fcc4f07e20fc4c015974d9e75fec94d1b6f"
+  ],
+  "gap": "source: no combat rule in the text (delay agent postpones a drug or toxin by 1d5 hours)"
+ },
+ "wh40krp_gear|Deathwatch — Core Rulebook|Dilation Field": {
+  "sha256": [
+   "a1788fc09a2f1e40b10bcce5d8645f3e9164f349a8f2349b2c41f1c4c2a4207b"
+  ],
+  "gap": "needs primitive: Unnatural Agility and Unnatural Speed traits for 1d10 Rounds (dilation field), with -10 WS and BS on the first and last Turn"
+ },
+ "wh40krp_gear|Deathwatch — Core Rulebook|Multikey": {
+  "sha256": [
+   "1bcb9716d7b5a6fba4a322f6c162e31f2fd619c73763330d870d6b88a5c458aa"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+30 Security Tests to open locks)"
+ },
+ "wh40krp_gear|Deathwatch — Core Rulebook|Narthecium": {
+  "sha256": [
+   "15c0b94f85ab5f9f34fee733fca3494d3744f64e7918803f9a51daf41e2a30ad"
+  ],
+  "gap": "needs primitive: Wounds healing on the d100 sheet (first aid doubled, Lightly Damaged threshold 3 x Toughness Bonus)"
+ },
+ "wh40krp_gear|Deathwatch — First Founding|Astartes Omni-Tool": {
+  "sha256": [
+   "64da9e57b0b730877bffc748b7dd7a291bcf99f0e1d284e37350ea7d02e05dba"
+  ],
+  "gap": "needs primitive: servitor Damage repair (1d5 as a Full Action) beside a Tech-Use bonus (+20)"
+ },
+ "wh40krp_gear|Deathwatch — First Founding|Blood Chalice": {
+  "sha256": [
+   "a065db0542d18bf77fe037052fa9d83fff2d3e87ecb2787e321590a20fbe8ad0"
+  ],
+  "gap": "needs primitive: full Wounds, Fatigue and Critical Damage restoration as a Full Action for a Fate Point"
+ },
+ "wh40krp_gear|Deathwatch — First Founding|Blood of Heroes": {
+  "sha256": [
+   "f2ac7369afe00b495fe80e4c0578fdeb37221077e6884170a337d9fed26b49d9"
+  ],
+  "gap": "needs primitive: Deathwatch Cohesion and Squad Mode"
+ },
+ "wh40krp_gear|Deathwatch — First Founding|Death Mask": {
+  "sha256": [
+   "c67ebef95b819a74192f3fb5643f696390062ded4a58d63810520c7278c23c71"
+  ],
+  "gap": "needs primitive: Fear trait (Fear Rating 1, cumulative with other sources)",
+  "repair": "export text cut at a page break; rule read from the book PDF (Deathwatch: First Founding p.103)"
+ },
+ "wh40krp_gear|Deathwatch — First Founding|Digital Housing": {
+  "sha256": [
+   "7fe0708b78489961d559ff218a38a1f87f197e4db7c766ce55849dc23500eb14"
+  ],
+  "gap": "needs converter: per-mission choice of Digital Flamer, Laser or Melta (Deathwatch core p.153) fitted to a bionic arm"
+ },
+ "wh40krp_gear|Deathwatch — First Founding|Exsanguinator": {
+  "sha256": [
+   "4acb07129ca9cddb3697c51e85fdd98a8e832c3cf17724ea5e2e8573aa1cdbfe"
+  ],
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "kept": [],
+   "damage_type": "R",
+   "pen": 2,
+   "primitive": false,
+   "braced": false,
+   "drop_lowest": 0,
+   "ranged": false,
+   "strength_bonus": true
+  },
+  "of": "Deathwatch core Astartes Combat Knife: 1d10+2 R, Pen 2",
+  "omitted": [
+   "counts as a Narthecium (Deathwatch core p.173: Medicae and healing, outside the fight engine)",
+   "+5 Renown for harvesting gene-seed"
+  ]
+ },
+ "wh40krp_gear|Deathwatch — First Founding|Pain Glove": {
+  "sha256": [
+   "5c1671c1a87b18f2e79fd88d7bbbcecb8daa03eb8eb3f9a81421974cbb09c9d6"
+  ],
+  "gap": "source: no combat rule in the text (downtime removal of Insanity and Corruption Points)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Accordion Wire": {
+  "sha256": [
+   "e89871c8492cef067ed23077de9e5e43b3f35a90be7c9fb522deee69d2069810"
+  ],
+  "gap": "needs primitive: placed hazard (Hard Acrobatics Test to cross or 1d5 R Damage +1 per degree of failure)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Auspex/Scanner": {
+  "sha256": [
+   "babd77e716e34a4ad768096aba9b9053563998785661f1a29865ad99069fc476"
+  ],
+  "tests": [
+   [
+    "test.awareness",
+    20
+   ]
+  ],
+  "omitted": [
+   "Tech-Use Test to detect gases, life signs and radiation (50 m)",
+   "Good Craftsmanship raises the bonus to +30 (the Common item is converted)"
+  ]
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Auto Quill": {
+  "sha256": [
+   "14e9cec42a9b97bac095f6cbd76e4d941ce21d151046c470deef36fb0cde9c18"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+10 Trade Tests)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Autosanguine": {
+  "sha256": [
+   "91f608b152ad0bf5f93d49fdfd729a14501ccca4b0120f4e7c2003f6dc91750f"
+  ],
+  "gap": "needs primitive: Wounds healing on the d100 sheet (2 Damage a day, always Lightly Damaged)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Baleful Eye": {
+  "sha256": [
+   "088cac50de1c6c88f02efd72d790f456f2f627fc6ad2d662f75dc459854f794c"
+  ],
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 4,
+   "kept": [],
+   "damage_type": "E",
+   "pen": 7,
+   "primitive": false,
+   "braced": false,
+   "drop_lowest": 0,
+   "ranged": true,
+   "strength_bonus": false,
+   "range_m": 10
+  },
+  "of": "Only War core Hot-shot Laspistol: 1d10+4 E, Pen 7",
+  "omitted": [
+   "fires with hands full and as a Pistol in melee",
+   "a Jam blinds the eye for the degrees of failure (no d100 attack roll, so no Jam)"
+  ]
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Ballistic Mechadendrite": {
+  "sha256": [
+   "e116173100786b817035a699325ccef54604660b80f1cf28587a2aa52c529339"
+  ],
+  "gap": "needs primitive: extra ranged attack as a Reaction (mechadendrite Compact pistol)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Bionic Arm": {
+  "sha256": [
+   "6068efa92cecd7b1b8275adae6f24240c12744ec681d1c6094805ea2af54812f"
+  ],
+  "gap": "needs converter: implant effect depends on Craftsmanship grade"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Bionic Heart": {
+  "sha256": [
+   "cbaa3659c1dd21de272c92aaae305f17350ab8be3d580e0c6a527851775b03f2"
+  ],
+  "gap": "needs converter: implant Armour Points on one location (Body) added to worn armour, and the Sprint Talent"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Bionic Legs": {
+  "sha256": [
+   "48a5584845aa461e2d88b3b2227d1bb1473e7cbf8a6de27dbf27fe14d729c206"
+  ],
+  "gap": "needs converter: implant effect depends on Craftsmanship grade"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Bionic Respiratory System": {
+  "sha256": [
+   "2e794318e8a2cb9ca939b2405c9f5ef680f572f17422c82dc1728523e31b01b9"
+  ],
+  "gap": "needs primitive: d100 test modifier against one source (Toughness Tests against airborne toxins and gas weapons, +20)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Chameleoline Cloak": {
+  "sha256": [
+   "fc62b5c4706c8bb63ac1052482b4f9e8eb529a8a3b6a29f90770ddda448def7d"
+  ],
+  "gap": "needs primitive: d100 attack test penalty against a stationary wearer (-30 Ballistic Skill)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Clip/Drop Harness": {
+  "sha256": [
+   "2156057f51b9e6a7d03b961f5bd8b287efdc093375080b757331c6cf31314296"
+  ],
+  "gap": "needs primitive: senses, climbing or non-combat movement (+30 Climb Tests descending a vertical surface, cannot fall on a failure)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Cranial Armour": {
+  "sha256": [
+   "c2fe3f3b9426ee991d8d4da0cbf95b5c2d4563d6aa499997e4977c8cfaefb638"
+  ],
+  "gap": "needs converter: implant Armour Points on one location (Head) added to worn armour"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Cybernetic Senses": {
+  "sha256": [
+   "dbac33b36789ba6e801eb2680dfcf315712a28a1eec7b6ff331bf19b6969fc77"
+  ],
+  "gap": "needs converter: implant effect depends on Craftsmanship grade"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|De-Tox": {
+  "sha256": [
+   "744edf81a28930edaa4e5baeb9df124acb764438383b32b260cdb360e10a1abb"
+  ],
+  "gap": "needs primitive: ends ongoing drug, toxin and gas effects (the dose also Stuns for 1d10 minus Toughness Bonus Rounds)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Deadspace Earpiece": {
+  "sha256": [
+   "ea3ea463870de634466b47e6c129b8c2f54aa5a927094c1e8ecba5c650dea944"
+  ],
+  "gap": "needs primitive: d100 test modifier against one source (Toughness Tests against sonic and Concussive effects)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Demolition Charge": {
+  "sha256": [
+   "b6c87f2e6ee59b89edf4373b15f79f37571330a49dca794266f4953e5febc453"
+  ],
+  "gap": "needs converter: demolition charge blast sized by the charge's weight (3d10 Explosive plus 2 per kg, 5 m radius per kg)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Diagnostor": {
+  "sha256": [
+   "fae1d44ab7e89f38722927f9ba0269915d4db2ddec9fb5199d8988eeac6caa34"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+20 Medicae or Perception Tests to diagnose an ailment)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Ferric Lure Implants": {
+  "sha256": [
+   "ea5ddc03052d81f0a5f200f24ecbd49def6a6778dce07777837e6f1cc34f59a1"
+  ],
+  "gap": "needs primitive: pull an unsecured metal object to hand at range (Willpower test, 20 m)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Field Suture": {
+  "sha256": [
+   "50653574d9ca9ee4f343296b51bc038e51f7791d2e9f8a2a9359ad206d2ccd27"
+  ],
+  "gap": "needs primitive: Blood Loss (d100 critical effect) and the Medicae Test to staunch it (+30)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Filtration Plugs": {
+  "sha256": [
+   "ccdde9f05e5f026b917c9075bd494c40c54afcef010fda1af53b1f23d9883509"
+  ],
+  "gap": "needs primitive: d100 test modifier against one source (Toughness Tests against gas, +20)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Frenzon": {
+  "sha256": [
+   "b95b4e917f8d210852daa786e178f45e9c529dd05a2105ce91dbb8c4fc9d5f2f"
+  ],
+  "gap": "needs primitive: Frenzy talent and immunity to Fear for 1d10 minutes (drug)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Grav Chute": {
+  "sha256": [
+   "df0a2fcb7978a45a5565e465b0bc52190308984e49cb1d97bc212e142ce2d7e5"
+  ],
+  "gap": "needs primitive: senses, climbing or non-combat movement (grav chute safe descent, a failed Test counts as a fall of 2 m per degree of failure)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Hand-Held Targeter": {
+  "sha256": [
+   "b49811ca67b998185b30799216f44ec577a9ff3ea3a53b78ffe29455da940c12"
+  ],
+  "gap": "needs primitive: d100 attack bonus granted to another character (Half Action, +20 Ballistic Skill with an Indirect weapon)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Interface Port": {
+  "sha256": [
+   "9fdec878858e3657fc5eec2daf8993ba7b7065360170b8efed6ab063ef87513c"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+10 Common Lore, Inquiry or Tech-Use Tests while connected)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Internal Reservoir": {
+  "sha256": [
+   "6ebc86c8f3d2c8fc2a074cc9dc0881496a3eae92310181bb67c076921c25d630"
+  ],
+  "gap": "needs primitive: Fatigue levels (no Fatigue from Luminen Capacitors while charged)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Lascutter": {
+  "sha256": [
+   "41fd8e78d8604c9e7d9d44dabccada06238d465a57874c3a5921dcdde3939d97"
+  ],
+  "gap": "needs primitive: attack only against stationary targets"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|MIU Weapon Interface": {
+  "sha256": [
+   "1a9d9c626389a523f03e29511e8f896dcbb2728545b936d9c867159a84d7b204"
+  ],
+  "gap": "needs primitive: extra ranged attack as a Free Action (linked weapon)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Maglev Coils": {
+  "sha256": [
+   "652527dbee9e3dd07deb875bab7b1ba02fa660cbeda0777da3e28b5b896e2d3f"
+  ],
+  "gap": "needs primitive: senses, climbing or non-combat movement (hover 20-30 cm and slowed falls (falling Damage 1d10+3 I))"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Manipulator Mechadendrite": {
+  "sha256": [
+   "3d4aabd1d186fc838671a58f2add40c912001a9e9b9ab9209b2bec5abb3b8cbc"
+  ],
+  "gap": "needs primitive: extra melee attack as a Reaction (manipulator mechadendrite 1d10+2 I), with +20 Strength Tests"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Mantrap": {
+  "sha256": [
+   "c340f65da05ed6fa1f497092b767211ebbc900a2acda9285005fb9cb419dfbe3"
+  ],
+  "gap": "needs converter: placed trap (area entry trigger: 1d10 Rending Damage and Immobilised, Difficult Strength Test to escape)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Medicae Mechadendrite": {
+  "sha256": [
+   "3f80958dee6a229008aced6a6593a6d855ee79ffec59f8c2dc1a4dddf06f2d2e"
+  ],
+  "gap": "needs converter: one gear row with d100 test modifiers and an improvised weapon (+10 Medicae and Interrogation, chainscalpel 1d5 R)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Memorance Implant": {
+  "sha256": [
+   "0993f18c5b3418aa3ec1e979307bf01eeedc1e8a29eebda164e4aa374cf188b3"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+10 Trade (Remembrancer) and leveraged social Tests, Total Recall talent)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Mind Impulse Unit": {
+  "sha256": [
+   "d664fbbeb2b5c2301b9c72dd8afcfb87d2b3d6cfe13d116ccb441229a6a3962a"
+  ],
+  "gap": "needs converter: implant effect depends on Craftsmanship grade"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Multikey": {
+  "sha256": [
+   "09dc6c8cf8d80c961ed5dc849adccbcccfa748e6f09b925eb73a4003bb8e9e68"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+30 Security Tests to open locks)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Obscura": {
+  "sha256": [
+   "5ed498fda825a72aff6b9ae059f1d12b984ac2db648358a8e1c818b586bef9f7"
+  ],
+  "gap": "needs primitive: hallucinogen grenade effects on the user in combat (given by another row)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Optical Mechadendrite": {
+  "sha256": [
+   "a996b462968567a9f2c82566eb8e831e753ac590421b57f3df2ec7f5a170808a"
+  ],
+  "gap": "needs primitive: darkness penalties ignored and +20 vision-based Perception at night, with +10 Perception-based Tests and a telescopic sight"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Photo-Visors/Contacts": {
+  "sha256": [
+   "584c5dee57ba91d799065a482bc785b1e3ffc5bc05fab2bc6b9f2fd936ebd9ce"
+  ],
+  "gap": "needs primitive: Dark Sight trait (Good Craftsmanship: immune to photon flash grenades)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Recoil Gloves": {
+  "sha256": [
+   "958c809a588a2127cb3d2c196d4628e4075823c014b6d6ef6e897e1f3fa7b4a5"
+  ],
+  "gap": "needs primitive: one-handed firing penalty for Basic weapons (-20), which the glove removes"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Sacred Unguents": {
+  "sha256": [
+   "6098107030fe540cea8f6e0d14b0555fec47788112bdba3265d3301e3f6b115f"
+  ],
+  "gap": "needs primitive: weapon jam"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Spook": {
+  "sha256": [
+   "e27333267e4a8b39fd1e37e2ec2ded30eba64580f990168dc7880cafa6d7446e"
+  ],
+  "gap": "needs primitive: drug granting a random psychic power (Spook)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Synthmuscle": {
+  "sha256": [
+   "3f21c3adef6b2eb0b1f1b3a7648d3eaddf11ae65e44c177094352cfc4d79bc41"
+  ],
+  "gap": "needs primitive: Unnatural Strength trait"
+ },
+ "wh40krp_gear|Only War — Hammer of the Emperor|Explosive Collar": {
+  "sha256": [
+   "4be602d22bb4ce76a3d7321fc61fe3bb6b0e2f9c956a5bd101e9c33cab0652d1"
+  ],
+  "gap": "needs primitive: remote-detonated collar (kills the wearer, 1d10 Explosive Damage within 3 m)"
+ },
+ "wh40krp_gear|Only War — Hammer of the Emperor|Narthecium": {
+  "sha256": [
+   "3bc8bc69cb7b6db0b9e78a9ca13301cbfec70bcd38548a4945a48db7ea70c023"
+  ],
+  "gap": "needs primitive: weapon cannot parry (Unwieldy) (melee as a chain knife)"
+ },
+ "wh40krp_gear|Only War — Hammer of the Emperor|Ocular Sight": {
+  "sha256": [
+   "edeee196292b35964359bb266a9822c0767b67369852a639a2ec9a2aa6ea1348"
+  ],
+  "gap": "needs primitive: Unnatural Ballistic Skill trait toggled as a Half Action"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Amasec": {
+  "sha256": [
+   "31b2b3e9afbfc4784645fe4b392367f24c4c3b26283df0070bee3b4e8903c945"
+  ],
+  "gap": "no combat rule: inert item (name, weight, cost, availability)",
+  "repair": "export text runs into the De-Tox and Frenzon entries; Amasec's own entry is its first paragraph"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Auspex/Scanner": {
+  "sha256": [
+   "08572733aa63ad192b60bf54f42938be7f02df7402c60384990d0229d74ac956"
+  ],
+  "tests": [
+   [
+    "test.awareness",
+    20
+   ]
+  ],
+  "omitted": [
+   "Tech-Use Test to detect gases, life signs and radiation (50 m)"
+  ]
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Baleful Eye": {
+  "sha256": [
+   "c785ecc5880c8e904139727d6b71744bb5610467fcc421887fc85d5a1d49d375"
+  ],
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 4,
+   "kept": [],
+   "damage_type": "E",
+   "pen": 7,
+   "primitive": false,
+   "braced": false,
+   "drop_lowest": 0,
+   "ranged": true,
+   "strength_bonus": false,
+   "range_m": 10
+  },
+  "of": "Rogue Trader core Hellpistol (Lucius): 1d10+4 E, Pen 7",
+  "omitted": [
+   "fires with hands full and as a Pistol in melee"
+  ]
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Ballistic Mechadendrite": {
+  "sha256": [
+   "45daa470d4ffa6fdda81f9c984a61013fc3469a4a8519304dd694ea2f8660450"
+  ],
+  "gap": "needs primitive: extra ranged attack as a Reaction (mechadendrite laspistol, Compact)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Bionic Heart": {
+  "sha256": [
+   "820b96ef74e9dda6078baf91458dda01d4425cd48ac9ad58cb09f76add15ffba"
+  ],
+  "gap": "needs converter: implant Armour Points on one location (Body) added to worn armour, and the Sprint Talent"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Bionic Respiratory System": {
+  "sha256": [
+   "2227c2ab21e2b503a615ec55b1bd4ef08cbbc6bbc3efd32080a52f103de7f3e7"
+  ],
+  "gap": "needs primitive: d100 test modifier against one source (Toughness Tests against airborne toxins and gas weapons, +20)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Cameleoline Cloak": {
+  "sha256": [
+   "888f74ebf54cbc3e0b117173626b3bbec6251284adbe47b027e668f643cd2e14"
+  ],
+  "gap": "needs primitive: ranged attacks against a stationary wearer count one range bracket further (cameleoline)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Clip Harness/Drop Harness": {
+  "sha256": [
+   "84193504a11b7e67c8cd746abf4d2dc4051e2a8fefb199f4b3942e78919d3f2f"
+  ],
+  "gap": "needs primitive: senses, climbing or non-combat movement (+30 Climb Tests descending a vertical surface, cannot fall on a failure)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Cortex Implants": {
+  "sha256": [
+   "f00d8b8628a5e06b8078fda437ef45f46a998429478a962f610ca97ab9958150"
+  ],
+  "gap": "needs converter: implant effect depends on Craftsmanship grade"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Cranial Armour": {
+  "sha256": [
+   "71f6263e10e2e4527cff4dc72fec23d5e90857ac7c15161ab20aff36e38ea1fa"
+  ],
+  "gap": "needs converter: implant Armour Points on one location (Head) added to worn armour"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|De-tox": {
+  "sha256": [
+   "a0f56ad801390d5c53eda9bc21922abaa5ba3770e897869287d696ffbe5fd71a"
+  ],
+  "gap": "needs primitive: ending every ongoing drug, toxin and gas effect (de-tox), with Stunned for 1d10 minus Toughness Bonus Rounds"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Demolition Charge": {
+  "sha256": [
+   "153aa4c6ade6949b3dec6634677046308762a1216c903700ce9e26083b14f4a6"
+  ],
+  "gap": "needs converter: demolition charge blast sized by the charge's weight (3d10 Explosive plus 2 per kg, 5 m radius per kg)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Diagnostor": {
+  "sha256": [
+   "804f26d21d82aefb7486128c15ebba0e26c08f448e30d0462b2c1c242af9ace0"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+20 Medicae or Perception Tests to diagnose an ailment)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Filtration Plugs": {
+  "sha256": [
+   "77c49efb9083bfbff7c2102e3300790008c7f4ddfea4a28a84ddaaa2736dedc0"
+  ],
+  "gap": "needs primitive: d100 test modifier against one source (Toughness Tests against gas, +20)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Frenzon": {
+  "sha256": [
+   "c4d19707e5da166bdb9c0665dc10e338e0c0611a40565937941635ff911d7ccf"
+  ],
+  "gap": "needs primitive: Frenzy talent and immunity to Fear for 1d10 minutes (drug)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Grapplehawk": {
+  "sha256": [
+   "f45067dbd177f1915d16022324a783145bec8fd86f3896b8167e863142413f94"
+  ],
+  "gap": "source: rule given in another chapter (Grapplehawk, p.375)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|MIU Weapon Interface": {
+  "sha256": [
+   "95a6e4d14d5d0ccaaf3fad16a2708e21fb2c9cfda09deb1f36bd187423e07555"
+  ],
+  "gap": "needs primitive: extra ranged attack as a Free Action (linked weapon)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Manipulator Mechadendrite": {
+  "sha256": [
+   "6da74ca5849c184164c27a3dea58151b1d7b61eb5618bbfbaf1abe6d9f6bb836"
+  ],
+  "gap": "needs converter: one gear row with a d100 test modifier and a weapon (+20 Strength Tests, club 1d5+2 I, Primitive)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Medicae Mechadendrite": {
+  "sha256": [
+   "d59b3d756a7627884ca420f2ddd8c8d1abf8399344598ff8c7aeed178656f4fb"
+  ],
+  "gap": "needs converter: one gear row with d100 test modifiers and an improvised weapon (+10 Medicae and Interrogation, chainscalpel 1d5 R)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Medikit": {
+  "sha256": [
+   "3d2fe959f7c9c28fa1b464eacd28474aebb9215a2aa447d1fb1aec0274024e61"
+  ],
+  "tests": [
+   [
+    "test.medicae",
+    20
+   ]
+  ],
+  "repair": "export text holds the Medikit (Advanced) entry, the Medikit's own rule (+20 Medicae with a medikit at hand) read from the book PDF (Rogue Trader core, Drugs and Consumables)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Medikit (Advanced)": {
+  "sha256": [
+   "f29762e922266a4dfdd1226a9cbae84fd4caa4cf12c062b2282c8e222d8601a0"
+  ],
+  "tests": [
+   [
+    "test.medicae",
+    20
+   ]
+  ],
+  "omitted": [
+   "Medicae may be used untrained (as a Basic Skill)"
+  ]
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Mefonte’s Orthodoxy": {
+  "sha256": [
+   "5b11dae25ab8f98b87991fa781f16dd2cce4988f9c7830e14e78b1fb2074e474"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+10 Charm Tests in religious oratory to an Imperial audience)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Memorance Implant": {
+  "sha256": [
+   "c1db6cd3d47c1cc3f8123b5786bcb52a794edbcb2bb7b206932b2acbce77f068"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+10 Trade (Remembrancer) and leveraged social Tests, Total Recall talent)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Mind Impulse Unit": {
+  "sha256": [
+   "a29db5ff46cd771050bffabd8a80cf1a913b73981258c348ab18a29ec7a02747"
+  ],
+  "gap": "needs converter: implant effect depends on Craftsmanship grade"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Multikey": {
+  "sha256": [
+   "8b2630d89194f77ae32964ccb9f9b2529c34f79ac6a7720ea20c80ebde926c1c"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+30 Security Tests to open locks)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Navis Prima": {
+  "sha256": [
+   "d81970034d77bf1f3ccef9c645667eb3e9c2600a568e8a22c44fd0a831edaf1b"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (Good Craftsmanship +10 Navigation (Stellar or Warp) Tests, Best +20)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Night Cloak": {
+  "sha256": [
+   "bd73a5397d8ec40d49b90d0eac792846df7cc9a34c7af58b28264cf986505a19"
+  ],
+  "gap": "needs primitive: d100 test modifier in darkness (+30 Concealment) and Fatigue levels (Toughness Test per hour of exertion)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Obscura": {
+  "sha256": [
+   "7ae1a530a83acb8082c1d55ce7b543230a11a8f4bc55c5a15ac4ca0b07d58754"
+  ],
+  "gap": "needs primitive: hallucinogen grenade effects on the user in combat (given by another row)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Optical Mechadendrite": {
+  "sha256": [
+   "4fbdb2228ab9af01f89dd561c88748c36f6f19ee3774d2a6a8ab30959569f600"
+  ],
+  "gap": "needs primitive: darkness penalties ignored and +20 vision-based Perception at night, with +10 Perception-based Tests and a telescopic sight"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Photo-visors/Photo-contacts": {
+  "sha256": [
+   "43108b4d5bfe4a5e993f0c6bfefe00f6955c5143b1ae61893924d91ffb9888e9"
+  ],
+  "gap": "needs primitive: Dark Sight trait (Good Craftsmanship: immune to photon flash grenades)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Recoil Gloves": {
+  "sha256": [
+   "81d35a68bbe4a3dde78b6430252953a5adce9f863080c0ddde093a43b13217fe"
+  ],
+  "gap": "needs primitive: one-handed firing penalty for Basic weapons (-20), which the glove removes"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Servitor (Combat)": {
+  "sha256": [
+   "b88cd32ebed7cc721cf4a24a587ba48aaeb866dd0779165d48189aec9dabd842"
+  ],
+  "gap": "source: row holds only its table cells (combat servitor profile given in another chapter)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Subskin Armour": {
+  "sha256": [
+   "68e5fecc039499c2a6d6f3f6b2b59a54f3693e2cc2c68acde234a2dc391f4b0b"
+  ],
+  "gap": "needs converter: implant Armour Points on locations (Arms, Body, Legs) added to worn armour"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Synthetic Muscle Grafts": {
+  "sha256": [
+   "93ae937eb04710b716e47581add9d7479adb6419b0eb54cf0dc67d0ec640ffdb"
+  ],
+  "gap": "needs converter: implant effect depends on Craftsmanship grade"
+ },
+ "wh40krp_gear|Rogue Trader — Hostile Acquisitions|Aetherscrye Goggles": {
+  "sha256": [
+   "e3ea3d5998dd9872f8fcf496340a2f51a41f8ec4de7653ca5ae1653ab559540d"
+  ],
+  "gap": "needs primitive: sight through darkness, smoke and solid objects, and a Psyniscience Test bonus (+10)"
+ },
+ "wh40krp_gear|Rogue Trader — Hostile Acquisitions|Barrage": {
+  "sha256": [
+   "a3caa6b81d033f44731b3b4ebe47d7776746223782b93eeefa3dc363ad025415"
+  ],
+  "gap": "needs primitive: drug granting Unnatural Perception, Strength and Toughness (x2) for 1d5 rounds, with permanent characteristic loss"
+ },
+ "wh40krp_gear|Rogue Trader — Hostile Acquisitions|Burnscour Rain": {
+  "sha256": [
+   "f813cdc157314baf3ff657c1bfdff83472dbd4573960c516e2142646177c84ca"
+  ],
+  "gap": "needs primitive: poison (Difficult Toughness Test or 1d5 Strength and Toughness Damage, more per degree of failure)"
+ },
+ "wh40krp_gear|Rogue Trader — Hostile Acquisitions|Eldar Grav-platform": {
+  "sha256": [
+   "55a89d365e76e28eb10809f5f6081342054d0242d7f9babd0f939cbbf403a21e"
+  ],
+  "gap": "needs primitive: weapon platform (mounted heavy weapon always braced, moves 6 m as a Half Action, 15 AP)"
+ },
+ "wh40krp_gear|Rogue Trader — Hostile Acquisitions|Elseways Charts": {
+  "sha256": [
+   "53c5b7918d8104fc96f1dda0e2af08945f2545fec2c68734c695ee8ea93a23cd"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (Navigation (Warp) by a Forbidden Lore (Warp) Test)"
+ },
+ "wh40krp_gear|Rogue Trader — Hostile Acquisitions|Geist": {
+  "sha256": [
+   "17797743cf4273afd6a0621dcd1ce4cd5c360027aec0cd70548ee37724975f47"
+  ],
+  "gap": "needs primitive: Psy Rating increase (+2 for 1d5+1 minutes) and Psychic Phenomena roll modifier",
+  "repair": "export text cut by OCR page furniture; rule read from the book PDF (Hostile Acquisitions p.68)"
+ },
+ "wh40krp_gear|Rogue Trader — Hostile Acquisitions|Glimmer": {
+  "sha256": [
+   "c1da203b5575a1ebc21f87e0d3ccaae5057184114a0dec8c5c8fd31323ecd5aa"
+  ],
+  "gap": "needs primitive: drug imposing -1d10 Perception and Willpower, with a Toughness Test against unconsciousness"
+ },
+ "wh40krp_gear|Rogue Trader — Hostile Acquisitions|Haze": {
+  "sha256": [
+   "08e9ad30773d6501f48d9bdf845351670638c6093752685da7d6a1fbd5ca34ac"
+  ],
+  "gap": "needs primitive: characteristic Damage from a drug (1d5 Intelligence, Perception and Willpower)"
+ },
+ "wh40krp_gear|Rogue Trader — Hostile Acquisitions|Interkeratic Implants": {
+  "sha256": [
+   "ad9a4fb1837a54e6d5afa5e3be5519df1bb3e08e27e0012502bbcf4f636b178d"
+  ],
+  "gap": "needs primitive: Dark Sight trait and immunity to photon flash grenades"
+ },
+ "wh40krp_gear|Rogue Trader — Hostile Acquisitions|Prognosticator": {
+  "sha256": [
+   "7f5a221a5e5415b0f526a86db0e3c2e6a1b7e35721965ec23ff89c3e3bf6a569"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (warp navigation tests)"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Flamer": {
+  "sha256": [
+   "6d22e26875dad3152a5850983e2c8017a1d56f51de163283b12f8a65e5f03ca6"
+  ],
+  "gap": "needs primitive: area weapon (Spray)"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Hand Flamer": {
+  "sha256": [
+   "0e86339e806faab880e0a3d0cefbb256d9cf2bf55891ad7c7ba08e203780f89a"
+  ],
+  "gap": "needs primitive: area weapon (Spray)"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Heavy Flamer": {
+  "sha256": [
+   "607560f4c346881e07e5a085c1bea1cac8d4a27d381d7eecad21d3010e0738e7"
+  ],
+  "gap": "needs primitive: area weapon (Spray)"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Legion Flamer": {
+  "sha256": [
+   "4c29f796bebb84a3f6c002a2f5c76c2dd9a4e92963d911fcb192f49f1b8d75a8"
+  ],
+  "gap": "needs primitive: area weapon (Spray)"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Legion Heavy Flamer": {
+  "sha256": [
+   "4be6e59511181291747878c331095d0dbfa6ea448cac4541ebfa9c310e7a792d"
+  ],
+  "gap": "needs primitive: area weapon (Spray)"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Legion Plasma Gun": {
+  "sha256": [
+   "e9f2711e4690a3f24448cf88708c3eb4fd92dbc923fda28f62e1772efe3b8674"
+  ],
+  "gap": "needs primitive: alternate fire mode (Maximal)"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Legion Plasma Pistol": {
+  "sha256": [
+   "f01e6abf0079a83b8d3edbfca9aaf12a4adab1a1b25a5865d20d977272bbd847"
+  ],
+  "gap": "needs primitive: alternate fire mode (Maximal)"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Plasma Cannon": {
+  "sha256": [
+   "44932fd72578ec32e40b95b863c4e8dbe23d797df81dc998a90fa357f4626272"
+  ],
+  "gap": "needs primitive: area weapon (Blast)"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Plasma Gun": {
+  "sha256": [
+   "54f11f6927be311fbbd5ba39178ae0d2628de2a10b5a6223b4138290b6a5def1"
+  ],
+  "gap": "needs primitive: alternate fire mode (Maximal)"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Plasma Pistol": {
+  "sha256": [
+   "9b90731c74dbd73d5ba3ada8b0dceb506807c5bd9f93ea8583d057c0ef1982f4"
+  ],
+  "gap": "needs primitive: alternate fire mode (Maximal)"
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Excess|Æthéme Blade": {
+  "sha256": [
+   "d3bf5c150a0026a476d43961fb16beb77c2bd7e6e7ac0355b1c9cb3815f7e3d2"
+  ],
+  "gap": "needs primitive: toxin on hit (loaded toxins)"
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Fate|Gauss Cannon": {
+  "sha256": [
+   "c4f1b55c31ea70d5fde36dd41b163261c3aa35fb606c67fbf80b4cd14af1d231"
+  ],
+  "gap": "source: Gauss quality rule not in the recovered text"
+ },
+ "wh40krp_weapon|Dark Heresy — Ascension|Daemonhammer": {
+  "sha256": [
+   "42e5d3d824f2f6deda4e700a21caf43ff3d71699bdfd98989498a55d14ab28eb"
+  ],
+  "gap": "needs primitive: weapon destruction on parry (Power Field)"
+ },
+ "wh40krp_weapon|Dark Heresy — Blood of Martyrs|Fire Lance": {
+  "sha256": [
+   "720d17b074423e7e46b5438b39a96572f273d8fb027f4b8eed29d115d60a826d"
+  ],
+  "gap": "needs primitive: damage that ignores Toughness Bonus (3 points)"
+ },
+ "wh40krp_weapon|Dark Heresy — Blood of Martyrs|Issued Only Eviscerator": {
+  "sha256": [
+   "cd46d4cfc1396d16bfb9144b5f5cfea126c4cc59b2a962dcfdad26a7116ee31d"
+  ],
+  "gap": "needs primitive: weapon cannot parry (Unwieldy)"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Breacher": {
+  "sha256": [
+   "fe3a9dab424003c605a2433186ef4a3f23301bca9bac31bd39b8bcdae90becdf"
+  ],
+  "gap": "needs primitive: weapon cannot parry (Unwieldy)"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Eviscerator": {
+  "sha256": [
+   "481ecd05c45f985bacfa9fcf95d32905e5204318109f880d93b0805119c185ad"
+  ],
+  "gap": "needs primitive: weapon cannot parry (Unwieldy)"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Flick Bow": {
+  "sha256": [
+   "00bfe36fdfd269b18c60844a1a37998744927551bbe6251f817bf9e0998587db"
+  ],
+  "gap": "needs primitive: reload taking a Full Action or more"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Spectre": {
+  "sha256": [
+   "f5b9eeb89220ccf733f320ed85c34bd962397d395852204a7984a7011e139327"
+  ],
+  "gap": "needs primitive: automatic fire (degrees of success)"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Toxic Shock Blaster": {
+  "sha256": [
+   "3efa2729e74449073fa732c8b260615f5b1b2e1335ac3258950340d3aba8be67"
+  ],
+  "gap": "source: Shock quality rule not in the recovered text"
+ },
+ "wh40krp_weapon|Dark Heresy — The Radical's Handbook|Hesht": {
+  "sha256": [
+   "96d2f5f8edc50f6d9af70a369afa824c4f2d53d4a4288520aca6f8d16192ab9b"
+  ],
+  "gap": "needs primitive: daemon weapon qualities (Aetheric Render, Heart Seeker)"
+ },
+ "wh40krp_weapon|Dark Heresy — The Radical's Handbook|Midnight": {
+  "sha256": [
+   "fd4bff305289bbab38020aae13abd76adbaa74b3dcf2beeb6c0b2e843d310610"
+  ],
+  "gap": "needs primitive: daemon weapon qualities (Void Chill, Dark Fire, Warp Touched, Light Eater)"
+ },
+ "wh40krp_weapon|Dark Heresy — The Radical's Handbook|Sceptre of a Thousand Moons": {
+  "sha256": [
+   "a41fc1b39b31b0f7ae216927d35a14aa63d6b7996780697c5ae66f0520fb6078"
+  ],
+  "gap": "needs primitive: daemon weapon qualities (Null, Incandescent Blast)"
+ },
+ "wh40krp_weapon|Deathwatch — First Founding|Artifcer Omnissian Axe": {
+  "sha256": [
+   "667bf11e2d53ea012462b8862cd2855a342315525e4d566ce76665905071a543"
+  ],
+  "gap": "needs primitive: weapon destruction on parry (Power Field)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Preysense Goggles": {
+  "sha256": [
+   "29c9e58e1505c66890260c9141627235e6e32d1959cc0f4290fac32a521fed25"
+  ],
+  "gap": "needs primitive: darkness penalties ignored, and a d100 test modifier at night (+20 vision-based Perception)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Preysense Goggles": {
+  "sha256": [
+   "3888a4588d4e8ccab56a2f15f7abd5a67cb1de9fec35623d8fa71d5d27a02d08"
+  ],
+  "gap": "needs primitive: darkness penalties ignored, and a d100 test modifier at night (+20 vision-based Perception)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Preysense Goggles": {
+  "sha256": [
+   "c1caa690b71f07d0bf8e9d4b20ab950e0a31ca31aba736b2256f87ed668f5b41"
+  ],
+  "gap": "needs primitive: darkness penalties ignored, and a d100 test modifier at night (+20 vision-based Perception)"
+ },
+ "wh40krp_gear|Deathwatch — Core Rulebook|Psy-Focus": {
+  "sha256": [
+   "8fcc20e006c87e4ceba60229c1e66ddbcfda984ec03bb4738f707f8e17a1ffaa"
+  ],
+  "tests": [
+   [
+    "test.invocation",
+    10
+   ]
+  ],
+  "omitted": [
+   "only a psyker benefits",
+   "the text runs on into the reductor entry (a separate item)"
+  ]
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Psychic Hood": {
+  "sha256": [
+   "f7cb9824ee5660140e0b6ab39c51ad13e7a59f902299867b68de45cc71bd4174"
+  ],
+  "gap": "needs primitive: psychic nullification as a Reaction (Focus Power Test, -10 per degree on the enemy's test), with +5 Focus Power Tests"
+ },
+ "wh40krp_gear|Only War — Hammer of the Emperor|Psychic Hood": {
+  "sha256": [
+   "ec6b5f28a288bcf66ae33c45030aa0815baa18c16b22d30476191780f94d11cd"
+  ],
+  "gap": "needs primitive: psychic nullification as a Reaction (Focus Power Test, -10 per degree on the enemy's test), with +5 Focus Power Tests"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Rainbow": {
+  "sha256": [
+   "bc8acc3a841c4467c591485abe8b28fa6c941e99dcdffd86d6fb370a467184ba"
+  ],
+  "gap": "needs primitive: re-roll of failed Tests against disease and toxins and Blood Loss stopped (drug), with a Toughness Test or 1d5 Damage ignoring Armour and Toughness Bonus"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Re-Breather": {
+  "sha256": [
+   "b6205a64785c178c7e3382a56680ec1584cd787cee1b04936e4b96c6f401f094"
+  ],
+  "gap": "needs primitive: immunity to gas effects (gas weapons and toxic atmospheres)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Rebreather": {
+  "sha256": [
+   "680059ef094eeb3daa8e2531713dd249295e7640f76099618854240cba73e6fb"
+  ],
+  "gap": "needs primitive: immunity to gas effects (gas weapons and toxic atmospheres)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Rebreather": {
+  "sha256": [
+   "0d9dd433a32844926cccea25c54280a2c405480956b26625123020d117839d8b"
+  ],
+  "gap": "needs primitive: immunity to gas effects (gas weapons and toxic atmospheres)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Rebreather": {
+  "sha256": [
+   "7e5ed6b26de59c74b36ab888cdd2fe17ddedcedcefce4137e83806680c36e9ab"
+  ],
+  "gap": "needs primitive: immunity to gas effects (gas weapons and toxic atmospheres)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Rendering Apothecarium": {
+  "sha256": [
+   "0500d5c5a4751e06f0151b6bf7dddba257635b2234466a4965d8d2a67d6793ee"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+20 Focus Power Tests requiring sacrifice or profane symbols, from a rendered corpse)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Respirator/Gas Mask": {
+  "sha256": [
+   "03a41e16c10dfb65c56432e2244cc6f51762b3334f391fde88d50e319f183f8b"
+  ],
+  "gap": "needs primitive: d100 test modifier against one source (Toughness Tests against gas, +30, failed results re-rolled)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Respirator/Gas Mask": {
+  "sha256": [
+   "3ee65313b4112c9120f638740de36e0661df6751202ab00c3b96398f38d0d6d7"
+  ],
+  "gap": "needs primitive: d100 test modifier against one source (Toughness Tests against gas, +30, failed results re-rolled)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Respirator/Gas Mask": {
+  "sha256": [
+   "07300c6edeaf5b53627eb27dac088c465d658780d4f59c2119cf8b72c222d78c"
+  ],
+  "gap": "needs primitive: d100 test modifier against one source (Toughness Tests against gas, +30, failed results re-rolled)",
+  "repair": "export text cut by the Clothing of a Heretic sidebar; rule read from the book OCR (Black Crusade core p.181)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Respiratory Filter Implant": {
+  "sha256": [
+   "707b25f676364c1c107da1d924eafa68a348ebe093a69f0fc9b0723aa55f61fd"
+  ],
+  "gap": "needs primitive: immunity to inhaled toxic gases"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Respiratory Filter Implant": {
+  "sha256": [
+   "c6d824434e221536c0590662877c1ff7356b3c582cd0dfe1ef3d2f0ffd3a6861"
+  ],
+  "gap": "needs primitive: immunity to inhaled toxic gases"
+ },
+ "wh40krp_gear|Deathwatch — Core Rulebook|Restraints": {
+  "sha256": [
+   "c36a0f44fac24507303892c198cc00ceb801412cb540af54b0926de65388dc6c"
+  ],
+  "gap": "source: no combat rule in the text (restraints hold a captive; the text that follows is the screamer and stummer entries)"
+ },
+ "wh40krp_gear|Deathwatch — Core Rulebook|Resuscitex": {
+  "sha256": [
+   "d5c90e6432e41cf8fbd681f14d696293aaabf653ce5d14df2a558e6b45649a85"
+  ],
+  "gap": "needs primitive: Fatigue levels and unconsciousness (wakes an unconscious character, Fatigue reduced to Toughness Bonus)"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Excess|Ritual Kit": {
+  "sha256": [
+   "454e8cef1ea04af6b5520d31ba79ff3e574c027058d781427c2e5e8bbea9d7dd"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+20 Focus Power Tests requiring profane symbols, +10 to Tests made as part of a Ritual)"
+ },
+ "wh40krp_gear|Dark Heresy — Blood of Martyrs|Rule of Sororitas": {
+  "sha256": [
+   "f0d19f9d82f74956add43dc3cd8ec930b45b91920cb0328b84fde09bf32134a0"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+10 Common Lore Tests on the Ecclesiarchy, Heretics, Mutants or the Adepta Sororitas)"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Sacred Machine Oil": {
+  "sha256": [
+   "76090ae3c7e807f59e7a3fc5ef133244064a674d650bd74fed78b3e4bb666ee2"
+  ],
+  "gap": "needs primitive: weapon jam (immunity for one clip, or unjams a Jammed weapon)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Sacred Unguents": {
+  "sha256": [
+   "6e35c1ccf2bf7fc29cc8e9ddf27a2a90600a63330d5244e4308a0bb226f2db17"
+  ],
+  "gap": "needs primitive: weapon jam (immunity for one clip, or unjams a Jammed weapon)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Sandbags": {
+  "sha256": [
+   "b9c58914bee7850527f3658d4626cd5d91e9a31c85d7590fb0d110a6a2b8eb7a"
+  ],
+  "gap": "source: no combat rule in the text (sandbags filled for protection or as a pillow, no cover value stated)"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Excess|Satrophine": {
+  "sha256": [
+   "1983f2d142e2d50e28984be16e471ae3309671f696dc68e7e16188835bb6a49c"
+  ],
+  "tests": [
+   [
+    "test.ag",
+    30
+   ],
+   [
+    "test.per",
+    30
+   ],
+   [
+    "test.s",
+    30
+   ],
+   [
+    "test.t",
+    30
+   ]
+  ],
+  "omitted": [
+   "the dose lasts 1 hour, longer than any fight",
+   "addiction: 1d5 Corruption Points a day instead of withdrawal Fatigue"
+  ]
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Screamer": {
+  "sha256": [
+   "e5d24181201f930211a77eb628ef1566ce1b6485626664f2a5c8894c660cf80e"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (proximity alarm with Perception 75, set by a Tech-Use Test)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Screamer": {
+  "sha256": [
+   "d96cb7a9df184da632de08a22e7429cc233ff163659ce500f7cdde32586a05a2"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (proximity alarm with Perception 75, set by a Tech-Use Test)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Screamer": {
+  "sha256": [
+   "bc3569271a327d815b677dc0b37a09902eaa24b80bc405778eab150489824a1e"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (proximity alarm with Perception 75, set by a Tech-Use Test)"
+ },
+ "wh40krp_gear|Dark Heresy — Ascension|Sentinel Array": {
+  "sha256": [
+   "cce80df77a950ae0dd0363b4c955e9cbccc589d7fbf9dcadd855c0e5bcb404bc"
+  ],
+  "gap": "needs primitive: Fatigue levels (1d5 on a failed Ordinary Willpower Test at activation) and Unnatural Senses (50 m), with +30 Awareness Tests; the export text stops mid-sentence"
+ },
+ "wh40krp_gear|Dark Heresy — Blood of Martyrs|Seraphim Jump Pack": {
+  "sha256": [
+   "157d199799059f270cb46b8cd9140d2f0082f3470846cdaac0f68f426c0c7aed"
+  ],
+  "gap": "needs primitive: 40K Flyer (12) movement trait and jump movement (jump pack)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Servo-Arm": {
+  "sha256": [
+   "2d61f2e2a962996e2263c462769978be7a3a72ddc61f37403393b6ea522b3398"
+  ],
+  "gap": "needs primitive: extra limb attack as a Reaction (2d10+14 I, Pen 10, fixed Strength 75 with Unnatural Strength +7)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Shade-Servitor": {
+  "sha256": [
+   "edd326fc2634728070690999218b66a6ad4a71684e8ba282af5513ca63731113"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (heat penalties and heat Fatigue fended off at the GM's discretion)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Shipboard Emergency Kit": {
+  "sha256": [
+   "bf69504cbb8aa997a7ef9ea926731dbb0326495f687703a7f3270def885570ad"
+  ],
+  "gap": "source: no combat rule in the text (emergency kit contents: light, power cell, rations, vox, air bottle, anti-radiation tablets, hull sealant)"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Excess|Shrieking Soul": {
+  "sha256": [
+   "b68861f7db3cd373e41a677c6cf4aa6d16699b096dd70bdf121ba8a846fdf2a3"
+  ],
+  "gap": "needs primitive: immunity to Fatigue, Stunning and non-lethal Critical effects, and a soul-charged psychosonic blast; the export text stops mid-sentence"
+ },
+ "wh40krp_gear|Rogue Trader — Hostile Acquisitions|Silver Anathema": {
+  "sha256": [
+   "1c1441efd507b732465b39117ec56d7c3d0096c1134519a99a06ee9215f08d69"
+  ],
+  "gap": "needs primitive: toxin (Hard Toughness Test or 3d10 wounds ignoring Armour and Toughness Bonus)"
+ },
+ "wh40krp_gear|Dark Heresy — Blood of Martyrs|Simulacrum Imperialis": {
+  "sha256": [
+   "a50d42727644ed6759f5e5cf3ff213545e5bd6f4ce9908a5b873301952f2e052"
+  ],
+  "gap": "needs primitive: Fate Point recovery (8-10 on 1d10) within 20 m, barred above 20 Corruption Points"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Skeletal Petrifaction": {
+  "sha256": [
+   "a4d495ff70f30e08f4bfb8efb0a02a6fb9ee1368c8ef753682fe9309be4fe52b"
+  ],
+  "gap": "needs primitive: 40K Roleplay talent grant (Bulging Biceps, Iron Jaw) and unarmed damage bonus (+2)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Skem Net": {
+  "sha256": [
+   "00c235c166e03c7a273b6823e2758f7ff65203654c74169bb76dea15f85fc149"
+  ],
+  "gap": "needs primitive: toxin and entangle on hit (Toxic, Snare)"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Blood|Skull Totem": {
+  "sha256": [
+   "811c769236c5f3e096eba4d3440167999fc237358a4a0698a127480f6df39070"
+  ],
+  "gap": "needs primitive: Charge movement bonus (Willpower Bonus) and +10 Weapon Skill on a Charge for Khorne-dedicated allies who see the totem"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Sky Eye": {
+  "sha256": [
+   "52631d61a8415808032ab22ec9d7bc8d71327bb4e05b44fe4a42201c61842201"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (scouting drone with holomaps, -30 to detect it)"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Slaught": {
+  "sha256": [
+   "37f5fa50b775e1e484ef682805e3b9b33780857403846f6bce49d43a13e17673"
+  ],
+  "gap": "needs primitive: characteristic Bonus increase (Agility and Perception Bonus +3 for 2d10 minutes), then a Toughness Test or -20 Agility and Perception Tests for 1d5 hours"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Slaught": {
+  "sha256": [
+   "ca01417c9a9cae35156ea4666d9f6d97dbadf1caab89bfc14b57442189bc693e"
+  ],
+  "gap": "needs primitive: characteristic Bonus increase (Agility and Perception Bonus +3 for 2d10 minutes), then a Toughness Test or -20 Agility and Perception Tests for 1d5 hours",
+  "repair": "export text cut by the Excessive Drug Use sidebar; rule read from the book OCR (Rogue Trader core p.143)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Slaught": {
+  "sha256": [
+   "04daa71b3b81908a5ca86419a9b4a8f629cb2f9d19424e8437de210c999b973c"
+  ],
+  "gap": "needs primitive: characteristic Bonus increase (Agility and Perception Bonus +3 for 2d10 minutes), then a Toughness Test or -20 Agility and Perception Tests for 1d5 hours"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Sour Mud": {
+  "sha256": [
+   "25b2c1f0b6b0129d0a877a8d431b3bcee3733a9e700f633e372d52f9237d8943"
+  ],
+  "gap": "needs primitive: Blood Loss (d100 critical effect) stopped as a Full Action, with +10 Medicae Tests against disease and fever"
+ },
+ "wh40krp_gear|Dark Heresy — The Radical's Handbook|Spider Pads": {
+  "sha256": [
+   "af156174a79a94704c4cc3f82c0f80c85068495bc3d808fd93f387e1d98b71d6"
+  ],
+  "gap": "needs primitive: senses, climbing or non-combat movement (+30 Climb Tests on regular surfaces, +10 on scree)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Spine Pick": {
+  "sha256": [
+   "9d53542277805761001c37706ba9bd10b8dda84c177540e00e0517e574a3c56b"
+  ],
+  "gap": "needs converter: one gear row with a d100 test modifier and an improvised weapon (+10 Climb Tests; basic improvised weapon)"
+ },
+ "wh40krp_gear|Rogue Trader — Hostile Acquisitions|Spinebark Sap": {
+  "sha256": [
+   "df056f95db6478574324291a04972c85cbc08b6d7fbee4d1f369175bf218c61d"
+  ],
+  "gap": "needs primitive: toxin (Hard Toughness Test or 1d10 Strength Damage plus 1d10 per degree of failure)"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Stimm": {
+  "sha256": [
+   "324db25d8206fbcc6d571b657364afb40ec8067074ffe3780ba7676e9c768a68"
+  ],
+  "gap": "needs primitive: immunity to Stunning and to Characteristic penalties from Damage and Critical Damage for 3d10 Rounds (drug), then -20 Strength, Toughness and Agility Tests for an hour"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Stimm": {
+  "sha256": [
+   "302fa208bfcf5b96a597cc97c341ea2d3ac8a35899fbf5801e29320bad344c98"
+  ],
+  "gap": "needs primitive: immunity to Stunning and to Characteristic penalties from Damage and Critical Damage for 3d10 Rounds (drug), then -20 Strength, Toughness and Agility Tests for an hour"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Stimm": {
+  "sha256": [
+   "60e181ebc5359ee7ec13c730ce970244bf6f048fa7eb89e3fe59d26bbdc3b128"
+  ],
+  "gap": "needs primitive: immunity to Stunning and to Characteristic penalties from Damage and Critical Damage for 3d10 Rounds (drug), then -20 Strength, Toughness and Agility Tests for an hour"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Stummer": {
+  "sha256": [
+   "6ffb8759fd86bc69bb7a145a770ca1c61f40ab621a79c23a302b5d930e2d567d"
+  ],
+  "tests": [
+   [
+    "test.silent_move",
+    30
+   ]
+  ],
+  "omitted": [
+   "20 minutes of power, then an hour to recharge"
+  ]
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Stummer": {
+  "sha256": [
+   "bc3d79e1d7a8e11f9bbd1e6750f90fdd376ee26e1aef8919bf8cb80a19a4227d"
+  ],
+  "tests": [
+   [
+    "test.stealth",
+    30
+   ]
+  ],
+  "omitted": [
+   "20 minutes of power, then an hour to recharge"
+  ]
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Stummer": {
+  "sha256": [
+   "88b6bc8b32592a4b9373113cade874ba4dc10e821cfa184aef5ef0f8cb489151"
+  ],
+  "tests": [
+   [
+    "test.silent_move",
+    30
+   ]
+  ],
+  "omitted": [
+   "20 minutes of power, then an hour to recharge"
+  ]
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Stummers": {
+  "sha256": [
+   "f5844725c4cf42b903c62532362f0d1bdfd97679045eb353cfce134f5fc8aa8a"
+  ],
+  "tests": [
+   [
+    "test.silent_move",
+    30
+   ]
+  ],
+  "omitted": [
+   "20 minutes of power, then an hour to recharge"
+  ]
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Subskin Armour": {
+  "sha256": [
+   "070713533e28c441e9936aaa52d7201abdc7adc6b2a12d1a0837aa73e9c652ca"
+  ],
+  "gap": "needs converter: implant Armour Points on Arms, Body and Legs (+2) added to worn armour"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Survival Suit": {
+  "sha256": [
+   "42f3da7254b4bc5af10cc91e5dcef408d04756b311af5d62e4d247bb986e7037"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+20 Toughness Tests against extreme environments)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Survival Suit": {
+  "sha256": [
+   "db10a2cb74eba3461c4a4fd2106a5527d18cd761437a748ed7411972680ac4ea"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+20 Toughness Tests against extreme environments)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Survival Suit": {
+  "sha256": [
+   "b4b66917964f6063d31ef73e8dfaf09a4a488c5b98587fee9b1234c4e5eccf7d"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+20 Toughness Tests against extreme environments)"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Synskin": {
+  "sha256": [
+   "b7c79aeb9e38888674a953a531b4569b193d2740bada046209016679f90e619e"
+  ],
+  "gap": "needs converter: gear row with Armour Points on all locations (2) and d100 test modifiers (+10 Concealment and Silent Move), plus invisibility to infra-red sight and Dark Sight"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Synskin": {
+  "sha256": [
+   "5519a0f62e1f143c79da0e9270ace2c35111fb4f2c6d9f6a438f56f86ae2cdf9"
+  ],
+  "gap": "needs converter: gear row with Armour Points on all locations (2) and d100 test modifiers (+10 Concealment and Silent Move), plus invisibility to infra-red sight and Dark Sight"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Synskin": {
+  "sha256": [
+   "ae8a66ccb3588466c4c3fa4c9a572371121e94eef10a688e20e1a39c324ce265"
+  ],
+  "gap": "needs converter: gear row with Armour Points on unarmoured locations (2) and a d100 test modifier (+10 Stealth), plus invisibility to infra-red sight and Dark Sight"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Synskin": {
+  "sha256": [
+   "efd6686ef4202ab0e7bf52d9cf2bb3cc4740e6078a7cf4ae6ea3bb092acb2c41"
+  ],
+  "gap": "needs converter: gear row with Armour Points on unarmoured locations (2) and a d100 test modifier (+10 Stealth), plus invisibility to infra-red sight and Dark Sight"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Synth-Skin": {
+  "sha256": [
+   "74c2096fdbe27d3c203ccbc6d1a02871697770e7eb2daf27303430330a942e50"
+  ],
+  "gap": "needs primitive: Blood Loss (d100 critical effect) stopped as a Full Action"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Synthmuscle": {
+  "sha256": [
+   "5c07b160cf30a04e1f1f8b9fcf8ad95d59ab29017b09f5a71167632b9fe56df5"
+  ],
+  "gap": "needs primitive: Unnatural Characteristic trait (Unnatural Strength 1; Best Craftsmanship 4 with -10 Agility Tests)"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Fate|Tarnor Mimic-Mask": {
+  "sha256": [
+   "68891f49eea10245dbb85cfca67409ccd36f2f02155480d791fe5f70d8672eb0"
+  ],
+  "gap": "needs primitive: Fear or Terror (Fear (1) trait as a Half Action on a Difficult Willpower Test), with +20 Charm, Deceive and Intimidate Tests for a Psyker"
+ },
+ "wh40krp_gear|Deathwatch — First Founding|The Heart of Iron": {
+  "sha256": [
+   "a9965729fc4aacfa220573273a9b15169239f60f563578361ea94d244a4fbc82"
+  ],
+  "gap": "needs primitive: Regeneration (5) trait and immunity to Fatigue, with temporary Toughness damage per mission"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|The Rite of Setesh": {
+  "sha256": [
+   "fed2030f6295977729e9e8652ed189bbb54faf77ecd1ae3f215390b47bbfd506"
+  ],
+  "gap": "needs primitive: Machine (4) and Regeneration traits, with Weapon Skill, Ballistic Skill and Agility halved and +5 to Critical Effects against the bearer"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|The Tears of the Dragon": {
+  "sha256": [
+   "b10f96659dc8d09750ef988cadb7a072da1191ecc1e6dd95ba7ad9001a908d6d"
+  ],
+  "gap": "needs primitive: 40K Roleplay talent grant (Fearless, on a Difficult Willpower Test after infection), with 1d10+10 Insanity Points on failure and -1d10 Fellowship"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Thermal Gloves": {
+  "sha256": [
+   "e8811d8e0e847aee34efaa2675bbc2db60ffadd82cc9ee43ce9d99f69e9a387a"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+10 Tech-Use Tests to restart generators; recharges 1d5 las shots)"
+ },
+ "wh40krp_gear|Rogue Trader — Hostile Acquisitions|Thief ’s Light": {
+  "sha256": [
+   "68143d5ef836cf74b70b7c99280052fba63722ad259ebc9f625534672d36986f"
+  ],
+  "gap": "source: no combat rule in the text (palm light for intricate tasks; the text that follows is the servo-limb entry)"
+ },
+ "wh40krp_gear|Deathwatch — First Founding|Totem of Subetai": {
+  "sha256": [
+   "5bc172789660f0bb6b6e4c37b94ed1d7cacf72389e374fe553c097d00b3f3d06"
+  ],
+  "gap": "needs primitive: Perils of the Warp roll adjusted by up to 10 (White Scars Librarian)"
+ },
+ "wh40krp_gear|Rogue Trader — Hostile Acquisitions|Tox-Mister": {
+  "sha256": [
+   "54091a004f28e33a251247220cf27fc728480017013b515a4b46c55ba1097d40"
+  ],
+  "gap": "needs primitive: toxin delivery (1 m spray, Weapon Skill Test, dodged but not parried; the poison is a separate item)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Toxin Wands": {
+  "sha256": [
+   "2fdf06e2a0977c12176918583980fe257f56b8c857bcfeb42e99c297e963e847"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (detects poisoning on a Perception or Routine Medicae Test)"
+ },
+ "wh40krp_gear|Dark Heresy — The Radical's Handbook|Transgenic Grafting": {
+  "sha256": [
+   "816faf712d5609aa7a7393066cae0b4a1fd7d65af04621f29e2abe3e49a59073"
+  ],
+  "gap": "source: no combat rule in the text (surgery between fights; a successful graft grants a trait or talent the sheet records)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Trophy Rack": {
+  "sha256": [
+   "df5e71da20a3e8ac08867faacfba79d187586f9323aef7489601157d2eef6740"
+  ],
+  "gap": "needs primitive: d100 attack test penalty for melee attackers (-5 Weapon Skill, foes immune to Fear excepted), with +10 Intimidation and -10 Stealth Tests"
+ },
+ "wh40krp_gear|Rogue Trader — Hostile Acquisitions|Twitch-mask": {
+  "sha256": [
+   "3f0e760b3e4577b77cc24557833b03b9ac2b652d880a6c27073fb48339bb7803"
+  ],
+  "gap": "needs primitive: disguised appearance (+10 Disguise Tests; Good Craftsmanship +20, Poor costs a Fatigue level per change)"
+ },
+ "wh40krp_gear|Dark Heresy — The Radical's Handbook|Umbrae": {
+  "sha256": [
+   "ff55062253cc4959c9e62e1498f8e362c1058cd92e9183099b330444997e7315"
+  ],
+  "gap": "needs primitive: Corruption Points (1d10 within 25 m) and a summoned-shade table; the export text begins mid-entry"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Unholy Icon": {
+  "sha256": [
+   "fd7ca87416e4489390de2922c163be7223a9913b467c257b97cd518ff453b888"
+  ],
+  "gap": "needs primitive: Hatred and Frenzy triggered in Imperial servants who find it, with +20 Charm Tests with fellow Heretics"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Utility Mechadendrite": {
+  "sha256": [
+   "206657d9dfadd5bb58d2c14d6278f540ad81da4926458800ab9daa87aecc4ca5"
+  ],
+  "gap": "needs converter: one gear row with a d100 test modifier, a smoke censer and a weapon (+10 Tech-Use; -5 Weapon Skill Tests for living creatures within 2 m for a Round as a Half Action; knife with Defensive and Mono)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Utility Mechadendrite": {
+  "sha256": [
+   "d549f4ca67bda5ebacc6888d2e3fb5336676c6f3b7bb2f8a58fd643d0156748d"
+  ],
+  "gap": "needs converter: one gear row with a d100 test modifier, a smoke censer and a weapon (+10 Tech-Use; -5 Weapon Skill Tests for living creatures within 2 m for a Round as a Half Action; knife with Defensive and Mono)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Utility Mechadendrite": {
+  "sha256": [
+   "a2ed965eaec02721b251a5176344fedc9d4dda228f873e527de21c545a3cfae9"
+  ],
+  "gap": "needs converter: one gear row with a d100 test modifier, a smoke censer and a weapon (+10 Tech-Use; -5 Weapon Skill Tests for living creatures within 2 m for a Round as a Half Action; knife with Defensive and Mono)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Utility Mechadendrite": {
+  "sha256": [
+   "e3c02db6e86eebc6c6e1c0c9ba9f39f9447e394fd3e1dda8c2271ea7f9e041a0"
+  ],
+  "gap": "needs converter: one gear row with a d100 test modifier, a smoke censer and a weapon (+10 Tech-Use; -5 Weapon Skill Tests for living creatures within 2 m for a Round as a Half Action; knife with Defensive and Mono)"
+ },
+ "wh40krp_gear|Dark Heresy — Ascension|Vindicare Stealth Suit": {
+  "sha256": [
+   "5e1756523f50f08bf0eb13b2b0dddc174a2ec3f75f777e29e7e341a66ec4207c"
+  ],
+  "gap": "needs primitive: ranged attacks against a stationary wearer count one range bracket further, with 3 Armour Points on all locations, +10 Dodge and toxin Toughness Tests, +20 Concealment and Silent Move, and synskin invisibility"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Void Suit (Selenite-pattern)": {
+  "sha256": [
+   "6a1e8717e4a400da44dc1af93be8bbb68f4facfe9164195b6288298732ad6217"
+  ],
+  "gap": "needs converter: gear row with per-location Armour Points (Head 4; Body, Arms and Legs 3) and a d100 test modifier (-10 Agility Tests); the export text stops mid-sentence"
+ },
+ "wh40krp_gear|Deathwatch — First Founding|Winged Jump Pack": {
+  "sha256": [
+   "f3a4e9396f2c510a779a3ecb73e07634061252c55db4bf478957fb3e9b2e8aed"
+  ],
+  "gap": "needs primitive: Fear or Terror (Fear Rating 1), with Astartes Jump Pack movement and +10 Command Tests"
+ },
+ "wh40krp_gear|Deathwatch — First Founding|Wings of the Raven": {
+  "sha256": [
+   "f8b95d12b7f323651653eac1160875a57020bc3db3dea916dacefdde68cc8de5"
+  ],
+  "gap": "needs primitive: 40K Flyer (18) movement trait and jump movement (jump pack)"
+ },
+ "wh40krp_gear|Dark Heresy — Blood of Martyrs|Witch Cage": {
+  "sha256": [
+   "95c411ce93db625310cf530ec951e97d1377466cdb5bbc99ed52738ade0e985c"
+  ],
+  "gap": "needs primitive: Psy Rating reduction (-4) and Blind and Deaf conditions, with -40 Invocation Tests"
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Excess|Accursed Crozius": {
+  "sha256": [
+   "7f1807e660f3cbfdfedc86d590ee64a5426508e034920608987cdc7129aea438"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Rogue Trader — Hostile Acquisitions|Aetherfare": {
+  "sha256": [
+   "a09f3f886b2cec9c120b2742d76b20d8acae10e668c27c64c46587ff6229252f"
+  ],
+  "gap": "needs primitive: area weapon (Blast)"
+ },
+ "wh40krp_weapon|Dark Heresy — The Radical's Handbook|Anguish": {
+  "sha256": [
+   "b3e99f5ff4665256e0a4a2eee56ff045d20918c799b01ee64d6290e7cc44cf42"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Dark Heresy — The Radical's Handbook|Apostatic Matrix": {
+  "sha256": [
+   "00e02140df3271e02a8fb37902fd47170315d8e847c7395fc4cf6118237dbf0d"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Dark Heresy — Ascension|Arbites Ultima-pattern Power Maul (High Power)": {
+  "sha256": [
+   "ee19784733cfecb95b73883e15bf56a9bb7a5683c7f89375a6432686cdb10403"
+  ],
+  "gap": "needs primitive: weapon destruction on parry (Power Field)"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Armoured Gauntlet": {
+  "sha256": [
+   "ca8ec03b3b35801f0c98d4eebcc477c40d4a93312158723f4e321e68985d1708"
+  ],
+  "gap": "needs primitive: damage die cap (Primitive X)"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Assault Cannon": {
+  "sha256": [
+   "5ba9b3ff4938f5be460a757a9663ba83cbb8cbae850dfef2cce3333dad531ff2"
+  ],
+  "gap": "needs primitive: weapon jam"
+ },
+ "wh40krp_weapon|Rogue Trader — Into the Storm (Explorer's Handbook)|Assault Flamer": {
+  "sha256": [
+   "323f8a8df6aba67e04be4bc9b08f4711e000c80cb8efb9825d8c87dd8b49a711"
+  ],
+  "gap": "needs primitive: area weapon and burning (Flame)"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Assault Shotgun": {
+  "sha256": [
+   "9a7cdada2f5dbc74c9ea275ab1b6d3e3398fc76faba9de5137305fff24b13b1b"
+  ],
+  "gap": "needs primitive: range-dependent damage (Scatter)"
+ },
+ "wh40krp_weapon|Rogue Trader — Into the Storm (Explorer's Handbook)|Assault Stubber": {
+  "sha256": [
+   "90810076b86f6a439e23013bddc7350ea6911bff345a9a90fb918292f1bb124b"
+  ],
+  "gap": "needs primitive: two hits per success (Storm)"
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Chainfist": {
+  "sha256": [
+   "2076dbbefeafffd45d0ea262ba89d639d25fad906b20b7ad5d350c8a6ba12950"
+  ],
+  "gap": "needs primitive: weapon destruction on parry (Power Field); a Terminator-armour glove whose damage cell carries a footnote mark (2d10 E)"
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Chainsword": {
+  "sha256": [
+   "e1aa0c0f75b37d3bc84784763668d76ddb6241b16eff68e5943e4895dfab1427"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Flamer": {
+  "sha256": [
+   "7b4f12ca7664c7e4b1c49887f028dd5cb1611b27744cced4c589c9a05b2bcd68"
+  ],
+  "gap": "needs primitive: area weapon and burning (Flame)"
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Force Sword": {
+  "sha256": [
+   "ca0cd14ea2465522ab89283723aa4871993811cb2c96db7d4504327477c7f5e4"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Hand Flamer": {
+  "sha256": [
+   "9892f9cdb259ab1ade25dfa24b9aed9e50675eb8291670223c91c4c3a81f7321"
+  ],
+  "gap": "needs primitive: area weapon and burning (Flame)"
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Heavy Flamer": {
+  "sha256": [
+   "b364b3dfb450fa013986b9111b9517db4772cc3bb15821247578d515f22c6021"
+  ],
+  "gap": "needs primitive: area weapon and burning (Flame)"
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Lightning Claw": {
+  "sha256": [
+   "d516c979ecb106a535cbea35e344ad55016eb178d69d85eb370c53cc734afa39"
+  ],
+  "gap": "needs primitive: weapon destruction on parry (Power Field)"
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Multi-melta (Maxima)": {
+  "sha256": [
+   "e118974fed932fa54dadb96a17ead9c91c279290bd7314605cd25ee01553b923"
+  ],
+  "gap": "needs primitive: area weapon (Blast)"
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Plasma Gun (Ragefire)": {
+  "sha256": [
+   "a60bfcfb4ce199679b022b7611e43963274b20c370728ca1fb2f0130faf8cb8f"
+  ],
+  "gap": "needs primitive: extra damage on Righteous Fury (Volatile)"
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Plasma Pistol": {
+  "sha256": [
+   "914dfaf629c2f01e9219557f03fec949f039c26bc35adc5a834bdb1ace0c6f04"
+  ],
+  "gap": "needs primitive: extra damage on Righteous Fury (Volatile)"
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Shotgun": {
+  "sha256": [
+   "3db5cb96016d5b8176e2bc863c0534861737b3ff5f8f391494a767e785dd4fbf"
+  ],
+  "gap": "needs primitive: range-dependent damage (Scatter)"
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Storm Bolter": {
+  "sha256": [
+   "7e3b5b7249d38c5fd0d9e5dbfc3ff712780a816f49e6bf0f1ba007efe9734051"
+  ],
+  "gap": "needs primitive: two hits per success (Storm)"
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Thunder Hammer": {
+  "sha256": [
+   "bab6061748d79c5376a2adc1a2673030be258ecb981b185ad607fdaf4e4fa705"
+  ],
+  "gap": "needs primitive: weapon destruction on parry (Power Field)"
+ },
+ "wh40krp_weapon|Rogue Trader — Hostile Acquisitions|Auto-Stubber": {
+  "sha256": [
+   "f0a49320373851cf1390f52f9d9de6398bdebc31a9289552717e053dd6663d2c"
+  ],
+  "gap": "needs primitive: weapon jam"
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Axe": {
+  "sha256": [
+   "d8ff84067e858202e6a7a16aec7ee0b52913e62ed0ead7276d8af8df3a84ceb7"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Axe": {
+  "sha256": [
+   "2e5d6ba428c6b1250f5a2fe276e1532e22358e0d53b0df579d4bf546c070d797"
+  ],
+  "gap": "needs primitive: weapon cannot parry (Unwieldy)"
+ },
+ "wh40krp_weapon|Only War — Hammer of the Emperor|Axe": {
+  "sha256": [
+   "0415c2c79e32fa14b2772537c810f2e09bcdec743d96ecb02331084b0f6b8b42"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Axon Razor": {
+  "sha256": [
+   "45318922f2a09db9b8927d81c45626928be49ec949715b51d1b2e7e4a4debb3d"
+  ],
+  "gap": "needs primitive: post-hit wound damage (Crippling)"
+ },
+ "wh40krp_weapon|Rogue Trader — Into the Storm (Explorer's Handbook)|Big Choppa": {
+  "sha256": [
+   "bbad636eba78d428fa14b7dc8afed1d7c419f008db1dd5f00da2df364b645d93"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Rogue Trader — Into the Storm (Explorer's Handbook)|Big Shoota": {
+  "sha256": [
+   "11201929e5bb2b74b444e40162889503ddd3b1c5a3ef999efb20a05766fa85ad"
+  ],
+  "gap": "needs primitive: weapon jam"
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Blind Grenade": {
+  "sha256": [
+   "84eb3114c680b3028b33e64ce48abd65440c9dc24b853d616f958478a77639d7"
+  ],
+  "gap": "needs primitive: smoke cloud (Smoke)"
+ },
+ "wh40krp_weapon|Only War — Hammer of the Emperor|Blowgun": {
+  "sha256": [
+   "46fcce6fd2669b519ae7cd4035c18c611c78408d5ee9ff3108dcdc26e790bebb"
+  ],
+  "gap": "needs primitive: toxin on hit (Toxic)"
+ },
+ "wh40krp_weapon|Rogue Trader — Into the Storm (Explorer's Handbook)|Blunderbuss": {
+  "sha256": [
+   "ef4874a09cd2e0f603a1cd75d1eedb96d261b6cd0ce7700c7e1cd56cad64bbb0"
+  ],
+  "gap": "needs primitive: weapon jam"
+ },
+ "wh40krp_weapon|Rogue Trader — Hostile Acquisitions|Boarding Gun": {
+  "sha256": [
+   "f7c3275170959c91a3f868880810d2675a6a4749a94b0e4f77539407591bc118"
+  ],
+  "gap": "needs primitive: range-dependent damage (Scatter)"
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Blood|Boiler Cannon": {
+  "sha256": [
+   "51aafa07eeb6c4ef4c4a23be04b0a548db45d4ca1fb0daea9389d530ef105bf5"
+  ],
+  "gap": "needs primitive: weapon jam"
+ },
+ "wh40krp_weapon|Rogue Trader — Into the Storm (Explorer's Handbook)|Bola Launcher": {
+  "sha256": [
+   "13207799eb40aa20125fa5364cf3cce169dfdfd91d05d1a5849370f530e71760"
+  ],
+  "gap": "needs primitive: entangle on hit (Snare)"
+ },
+ "wh40krp_weapon|Rogue Trader — Into the Storm (Explorer's Handbook)|Bolter Cane": {
+  "sha256": [
+   "a86394f3ab279aa661f2b7b553dd7cacd4a0906d980a9b8e93963c99bd41bbc1"
+  ],
+  "gap": "needs primitive: reload taking a Full Action or more"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Bone Maul": {
+  "sha256": [
+   "f6108fb964d4ffec97c79eb2139697c5e5bb766f663492effc1e14ca102621df"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Bow": {
+  "sha256": [
+   "a28e9de9c5cc3fe5c8397022189b5e62b3b7f7d3af6d03370153910b1231a013"
+  ],
+  "gap": "needs primitive: damage die cap (Primitive X)"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Buckler": {
+  "sha256": [
+   "4936d4ffb75ef5b26abaca7c9b36efbb3960da45ae196512ad484e7614f23ebb"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Blood|Buggy Busta": {
+  "sha256": [
+   "6916a634d65d4fb4add057fe4176b3af44aa3ff0b2d036e019b63d904f490565"
+  ],
+  "gap": "needs primitive: area weapon (Blast)"
+ },
+ "wh40krp_weapon|Rogue Trader — Into the Storm (Explorer's Handbook)|Burna": {
+  "sha256": [
+   "0a1237145ef6522a984423653eb684adc80cf77a12c3ef40599bb377085f72e7"
+  ],
+  "gap": "needs primitive: weapon jam"
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Blood|Buzza Bomb": {
+  "sha256": [
+   "67fbf22c9c23163d821406f75c08316a7ef2f0f9dc4eebf4a5466602b1498362"
+  ],
+  "gap": "needs primitive: area weapon (Blast)"
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Fate|Castir Lightning Khopesh": {
+  "sha256": [
+   "ee7922cd3b65e3671206ab2322a60a4f13379040fdae7b77414eb4485d14f637"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Only War — Hammer of the Emperor|Cavalry Sabre": {
+  "sha256": [
+   "6ca33aa5aa9a44003ca186b01db8fdacb05d1a4fb004cfd420f5dd08390a2703"
+  ],
+  "gap": "needs primitive: weapon destruction on parry (Power Field)"
+ },
+ "wh40krp_weapon|Only War — Hammer of the Emperor|Cavalry Spear": {
+  "sha256": [
+   "589ade1e0460e5499fd901db7bf05b3db49a9da6f9b5f58a5296e24f468ee424"
+  ],
+  "gap": "needs primitive: minimum damage die (Proven)"
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Ceremonial Sword": {
+  "sha256": [
+   "e3e8ef96d603cee1570da7b15ceef3b6d67b1d2053c8603fc9c6a242608e95ab"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Only War — Hammer of the Emperor|Chain Glaive": {
+  "sha256": [
+   "d3deedae58b41a852da403dbc27e3c0b599a8c8ff5ab0a9546f1e516e36a9c16"
+  ],
+  "gap": "needs primitive: degrees-of-success riders (Razor Sharp doubles Pen)"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Chain Greatsword": {
+  "sha256": [
+   "0f3cd4a6be4b61738dc4e92bcecd986ab7f73d4fceba7bcad2ce9c3343e1f3ac"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Chain-Stick": {
+  "sha256": [
+   "c722bcfef66a2a3c4df63c36387d081ee57ebb993bcab28b1d8a9ebbc4eec124"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Only War — Hammer of the Emperor|Chainaxe": {
+  "sha256": [
+   "f9c9c2b50834c0294d82b58d4df57f1d693444aa0db9cceabe334127645ba193"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Only War — Hammer of the Emperor|Chainflail": {
+  "sha256": [
+   "4316a18d94f50c1fb77e3d55b266f92012b6cd51bcd1a1d233108577f4f63080"
+  ],
+  "gap": "needs primitive: unparryable attack (Flexible)"
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Chainsword": {
+  "sha256": [
+   "3db23a5510ba7874481db178ad8449dec6caade0842303b12cedc02a80d9a835"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Chainsword": {
+  "sha256": [
+   "258ca234ceea81ff056ffc7be008cd694934f89ee4ccc668468899fb85150880"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Rogue Trader — Hostile Acquisitions|Chainsword (Eldar)": {
+  "sha256": [
+   "1c9bca8fea863824c603e54034306b7c749039f7922fac01a4aabf64f0e55e87"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Chainsword (Hecate)": {
+  "sha256": [
+   "60876dfa09b88eb5a6efaeea5d0650c7f5cf3f87889e2d0edb28c779fba2411d"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Chainsword (Legion)": {
+  "sha256": [
+   "f6abca77a737dc8815db895024eea6ebd739c530c820499e60ef47df08939998"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Chainsword (human)": {
+  "sha256": [
+   "7a2bec38dae5a2fb4363dbb560bda36279daac2967cbdb7cccc0566dc83d32b3"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Deathwatch — First Founding|Chogoris Lightning Blade": {
+  "sha256": [
+   "862d290d32181f5396e48dc74f7c7f0c0550c05b67fbc1b335a2e272acf952e7"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Rogue Trader — Into the Storm (Explorer's Handbook)|Clovis Plasma Gun": {
+  "sha256": [
+   "c6157794b2438a4e57115eed39027db589f343510431f9a64cd9d809c48300d1"
+  ],
+  "gap": "needs primitive: weapon jam"
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Combat Shotgun": {
+  "sha256": [
+   "0f38f587093ac52f13d513e607fdd33ac46cfda712d18e0738256e7fc061569f"
+  ],
+  "gap": "needs primitive: range-dependent damage (Scatter)"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Combi-Bolter": {
+  "sha256": [
+   "83e27af42469d37d0701b967baaeaf978297beea7afef446ca007a38882241f0"
+  ],
+  "gap": "needs primitive: two hits per success (Twin-Linked)"
+ },
+ "wh40krp_weapon|Only War — Hammer of the Emperor|Command Baton": {
+  "sha256": [
+   "5e6972cbfa3714f9777e199ac8dd78705492d22c8a916292710dcb47044e84d9"
+  ],
+  "gap": "needs primitive: stun on hit (Shocking)"
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Crossbow": {
+  "sha256": [
+   "6e21073627a64dd137fa7fd797aef9624d955e9a21d63d3c1b5bb819054e8e9c"
+  ],
+  "gap": "needs primitive: damage die cap (Primitive X)"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Crossbow": {
+  "sha256": [
+   "867e81bd7f6485dd3b42f1269c942894d896ff61e348449c78055c53e369a182"
+  ],
+  "gap": "needs primitive: damage die cap (Primitive X)"
+ },
+ "wh40krp_weapon|Deathwatch — First Founding|Cruciform of the Crusade": {
+  "sha256": [
+   "47bbbc0f88e65a21a5fee691eb0cac932100bb3ba990b242699f94bda74bf8b2"
+  ],
+  "gap": "needs primitive: stun on hit (Concussive)"
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Crux Beam Gun": {
+  "sha256": [
+   "e264ad01b31f7c23cc8597b9e465392904b50ed04cc168e0949f1961b0831ef5"
+  ],
+  "gap": "needs primitive: range-dependent damage (Scatter)"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Cutlass": {
+  "sha256": [
+   "d027a77d5fb17c11b7e49c006b1c9a5a0241c3bc3b0215d2b5f9ffc2599184e9"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Dark Heresy — Blood of Martyrs|Daemon Pike": {
+  "sha256": [
+   "027c132e4ea591eeb1613d9a97687ad96ca165bbea35d74c6ef0be9ccce63cfc"
+  ],
+  "gap": "needs primitive: bonus damage against daemons (Holy)"
+ },
+ "wh40krp_weapon|Rogue Trader — Hostile Acquisitions|Dark Eldar Scissorhand": {
+  "sha256": [
+   "70b0ceae94be28736a29ae98ab406b696d4dd65b82b8ccc987630878603af37e"
+  ],
+  "gap": "needs primitive: toxin on damage (Toughness Test at -5 per point of damage; failure stuns for 1 round and gives a level of Fatigue per degree of failure)"
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Dartcaster": {
+  "sha256": [
+   "1da6a20044f82b2f0a05bc2989abdcb76ff2a2095e9b805010f4d735b6386505"
+  ],
+  "gap": "needs primitive: toxin on hit (Toxic)"
+ },
+ "wh40krp_weapon|Rogue Trader — Into the Storm (Explorer's Handbook)|Deffgun": {
+  "sha256": [
+   "05cf9a28026499a08311766868d2e63fdf30745721d008089b6e86dce6c9635e"
+  ],
+  "gap": "needs primitive: weapon jam"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Destroyer": {
+  "sha256": [
+   "250416e2d4b929a4d6717c2c9db02825d19d3d503ee400a7776beeb8bcb040d2"
+  ],
+  "gap": "needs primitive: area weapon and burning (Flame)"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Deuce Pistol": {
+  "sha256": [
+   "4ca506ca35d29223a71333e125d1b33a2f45b0d5b2ae74d9f82b3b874a4c98de"
+  ],
+  "gap": "needs primitive: weapon jam"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Devil’s Kiss": {
+  "sha256": [
+   "7a5c9f23bf47f1f5201fe3d1857d8bee1e3e4cc844c85a520b42bacf2a42fae5"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Digi-flame": {
+  "sha256": [
+   "f8d9db9224d71569d35ab80e2a44caeab83c74be00420cf0d7710bb32db77008"
+  ],
+  "gap": "needs primitive: area weapon and burning (Flame)"
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Digi-melta": {
+  "sha256": [
+   "226bcb73f825a1554e563c59da6f7ca8bdf7c16e78fafcb377c0b1f37a8a8659"
+  ],
+  "gap": "needs primitive: reload taking a Full Action or more",
+  "note": "no Melta quality in its Special cell; the name alone does not state the rule"
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Digi-needler": {
+  "sha256": [
+   "733fd56cf003565d7a48287d288fa78703cd453c35edc83d1d08d7c3151a13b7"
+  ],
+  "gap": "needs primitive: toxin on hit (Toxic)"
+ },
+ "wh40krp_weapon|Dark Heresy — Ascension|Digital Explosive": {
+  "sha256": [
+   "f588a9a31fdbcb7bc20550531d73a2c7a2a92679396c8f8f1cbd242b0a231db1"
+  ],
+  "gap": "needs primitive: area weapon (Blast)"
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Fate|Dispersion Shield": {
+  "sha256": [
+   "8488df06e8d73f637eef81d907a2ff516fe25eeba0b209b99f5acfa38ca93758"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Rogue Trader — Into the Storm (Explorer's Handbook)|Disposable Handgun": {
+  "sha256": [
+   "50912c42759b703c6ecab3194dba030e31631d224d65981c226ab9465f67e523"
+  ],
+  "gap": "needs primitive: weapon jam"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Double Flail": {
+  "sha256": [
+   "e3d56ce22525e9d05257c745b09d95c153c8099ea16de28d786cbc5444b68e23"
+  ],
+  "gap": "needs primitive: unparryable attack (Flexible)"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Drive Nailer": {
+  "sha256": [
+   "360e4846589050bdd17f48e52c118adb6e219cbaf28bba690785ced8197ea7bd"
+  ],
+  "gap": "needs primitive: automatic fire (degrees of success)"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Duelling Las": {
+  "sha256": [
+   "3ec7c2744f6c46ae2d8b0ac7f50d80dff07523ab130e754d71c63b952976e1aa"
+  ],
+  "gap": "needs primitive: reload taking a Full Action or more"
+ },
+ "wh40krp_weapon|Deathwatch — First Founding|Duelling Tulwar": {
+  "sha256": [
+   "de6560d1bea6a906a139e44bb301e099d7e2352d2c1031ff46f37ed64b630315"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Dark Heresy — Blood of Martyrs|Ecclesiarchy Corsesque": {
+  "sha256": [
+   "687ba306140206383c2017dae99b829a4a97e35fbe66cfb0d6951cde24564859"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Rogue Trader — Hostile Acquisitions|Eldar Biting Blade": {
+  "sha256": [
+   "86290064a9d45b9a5b0818ed77312ad679f91433c4122108c9a1e1aa6f2bbe64"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Rogue Trader — Hostile Acquisitions|Eldar Mirrorswords": {
+  "sha256": [
+   "8a6e86739105e1aa66879a7c8ded490590832a47ff38f9a02f96e84963314645"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Electro-Flail": {
+  "sha256": [
+   "002b02e07ff340fecbacfd1eeee8cbe8b2eb3caee79722eb1affdba4441606db"
+  ],
+  "gap": "needs primitive: unparryable attack (Flexible)"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Electro-Flail": {
+  "sha256": [
+   "e9a49d62e09667abc542900a8af949be0293649ee0aee76aa227e02d277a90a3"
+  ],
+  "gap": "needs primitive: unparryable attack (Flexible)"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Emperor’s Whisper": {
+  "sha256": [
+   "bd5f14c03b5605ec4762af027af2ba4fe70285fd752038be66d0d3d2521b566b"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Dark Heresy — The Radical's Handbook|Empyric Conduit Blade": {
+  "sha256": [
+   "8b52362a72588b6040b94d0de71568a78e92e00bc2475959373c3428bc76a500"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Energy Blade": {
+  "sha256": [
+   "4209356d3d5e9f29834eef91627c4d13f147e55a18e5ae6a8ae42f8a4af2fd6e"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Eviscerator": {
+  "sha256": [
+   "1162698cc0dea78db03ea7f7d8bf6c2c1f2bc6207e2f94f5df02174281758489"
+  ],
+  "gap": "needs primitive: degrees-of-success riders (Razor Sharp doubles Pen)"
+ },
+ "wh40krp_weapon|Dark Heresy — Ascension|Executor Pistol (Needle)": {
+  "sha256": [
+   "5a5d63c0bc35c3b617d9ef0887842f6b5c9c461d32a514dee30d4366b03aa25c"
+  ],
+  "gap": "needs primitive: toxin on hit (Toxic)"
+ },
+ "wh40krp_weapon|Dark Heresy — Ascension|Exitus Rifle": {
+  "sha256": [
+   "051af497f9a6b75821a620177ac1fb950b1a40ea9a010c17e9aaf5152e604c81"
+  ],
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 2,
+   "kept": [
+    "accurate"
+   ],
+   "damage_type": "I",
+   "pen": 9,
+   "primitive": false,
+   "braced": false,
+   "drop_lowest": 0,
+   "ranged": true,
+   "strength_bonus": false,
+   "range_m": 200
+  },
+  "omitted": [
+   "the export's 'Melta Weapons' line is the next table section's heading, not a quality of this rifle",
+   "Best craftsmanship, telescopic sight, silencer and selector switch",
+   "one round loaded as a Half Action (special-issue ammunition)"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Fallen Magos Power Axe": {
+  "sha256": [
+   "52709e4cf85b3951926d1bf1d6f82643b2cf37ba66ee1385f09767f587715aa8"
+  ],
+  "gap": "needs primitive: weapon destruction on parry (Power Field)"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Fang Dagger": {
+  "sha256": [
+   "042a9a263f2759d2e69ec2a630a64c84edb00cf92726a7e5d2ade8da54e0b7f3"
+  ],
+  "gap": "needs primitive: ignore mundane armour (Warp Weapon)"
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Filament": {
+  "sha256": [
+   "5d5bf4ef2df309d76f8829d36d30be958d5e35dc78a0de832270c100d5c51a0b"
+  ],
+  "gap": "needs primitive: area weapon (Blast)"
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Fire Bomb": {
+  "sha256": [
+   "0f7bb8a9972e715719b8bad0f6d912ee448df0b80edd0d691d3b119e6a8a3a89"
+  ],
+  "gap": "needs primitive: area weapon (Blast)"
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Fire Bomb Grenade": {
+  "sha256": [
+   "b2f8f5b1c979c8ac9e7dcd9d9c39b22f3fa53431736f4e5ebbf2ac6523efff7e"
+  ],
+  "gap": "needs primitive: area weapon (Blast)"
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Blood|Firestorm Blade (Ranged)": {
+  "sha256": [
+   "83016096c148ec54721dbd8924087df20508de5750825cb535f90fdddf6792a3"
+  ],
+  "gap": "needs primitive: area weapon and burning (Flame)"
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Flail": {
+  "sha256": [
+   "ccff47abba3462bbf8153dcaf45c90a2540582bc12e6ad6b6f24c44632160406"
+  ],
+  "gap": "needs primitive: unparryable attack (Flexible)"
+ },
+ "wh40krp_weapon|Dark Heresy — Blood of Martyrs|Flame Hammer": {
+  "sha256": [
+   "01e1b3b9dadec5aaf7dd4f984ba4f9289ac97c8c41b93e7757b7c82e0c6b44dd"
+  ],
+  "gap": "needs primitive: weapon cannot parry (Unwieldy)"
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Flamer": {
+  "sha256": [
+   "1c3ea6ccf16467a1fa7d64b1ac1f0a1d1df09e6374a77f573a6995ffe0c1ce0e"
+  ],
+  "gap": "needs primitive: area weapon and burning (Flame)"
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Flamer (Mezoa)": {
+  "sha256": [
+   "aeb805b12905b3d29f2f7a16cf9f528a0b6f1e47167a1b9af61216f2c19a26f7"
+  ],
+  "gap": "needs primitive: area weapon and burning (Flame)"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Flensing Blade": {
+  "sha256": [
+   "0318e99344368b88a45a008326d253f4deea5c054a723cbd17dffee63c058e92"
+  ],
+  "gap": "needs primitive: degrees-of-success riders (Razor Sharp doubles Pen)"
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Flintlock Musket": {
+  "sha256": [
+   "f554ddde9e2097a3fe9df57a184a72c9262b80fce369f6c8c26225500c0f3969"
+  ],
+  "gap": "needs primitive: weapon jam"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Flintlock Musket": {
+  "sha256": [
+   "1a05b83a1801a0e759a9f60d29a2605a997786188f2377281b6fa502576b9a38"
+  ],
+  "gap": "needs primitive: weapon jam"
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Flintlock Pistol": {
+  "sha256": [
+   "f1d3591fd03905ac97e769f0009008d0a52fd9246ed8275d267f03b5b75c14fd"
+  ],
+  "gap": "needs primitive: weapon jam"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Flintlock Pistol": {
+  "sha256": [
+   "1154be60d61d403ce6af49155e47ea038b1200ac558468b66a8443de4462110d"
+  ],
+  "gap": "needs primitive: weapon jam"
+ },
+ "wh40krp_weapon|Only War — Hammer of the Emperor|Force Dagger": {
+  "sha256": [
+   "8d4ea57b0970971f9bc51392483443f9f46df6ce8ee9ef074bd904080b2069c4"
+  ],
+  "gap": "needs primitive: psychic channelling (Force)"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Force Scythe": {
+  "sha256": [
+   "e44fd68edac8a4ec7258199b3011e68d6dd819219803f4ec9fc667745b574e9c"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Force Staff": {
+  "sha256": [
+   "f00683477e22f148076387d982ab03bf206105ccddd1ccbefc4eb77e2c407699"
+  ],
+  "gap": "needs primitive: psychic channelling (Force)"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Force Staff": {
+  "sha256": [
+   "613622c5e8007968bbc3d759008883eb5a04b70cdbf3cb3f6931b57aa3642532"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Force Staff": {
+  "sha256": [
+   "d3313af6540fb55b39bbc6a6b1d83bcdc5dde45dea8af3c8d6270265146c3b63"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Force Sword": {
+  "sha256": [
+   "e58534771e9291310ef2b2cdb8cd813c6456e0dd72318708ab4196fe8621b6d9"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Force Sword": {
+  "sha256": [
+   "d9968af1cdbab16a696a061b532eab62423d0d15b789391584e617bb3579206a"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Force Sword": {
+  "sha256": [
+   "024c74bfcb29c33820f4497f076b4aad558ae0df9a4d532186f43006a8a14a13"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Rogue Trader — Hostile Acquisitions|Foul Sceptre": {
+  "sha256": [
+   "414c7de68c095a744cc53bdd028b3f0cc4e0b689ed74bfa7a0e4f0c7b2d85289"
+  ],
+  "gap": "needs primitive: fire every other round (Recharge)"
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Fractal Blade": {
+  "sha256": [
+   "1ac83172eb1f8fbb67a187d3f7a8d6a9480b2fe26c42496d03ac3375042aaccd"
+  ],
+  "gap": "needs primitive: weapon destruction on parry (Power Field)"
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Frag": {
+  "sha256": [
+   "97e23e153cf6db6d4a316afcb199191af84cc96f4884d302b8b608b1a1df7e44"
+  ],
+  "gap": "needs primitive: area weapon (Blast)"
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Frag Grenade": {
+  "sha256": [
+   "c7640b4bee648bcb76f690157d01eb086edc93b62b67ba4a4199985eb825822b"
+  ],
+  "gap": "needs primitive: area weapon (Blast)"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Frozen Shard": {
+  "sha256": [
+   "a66dd1f9178a5634c35794b2944912e78bfe41c9fe8683103798074605cd59e9"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Galvian Needler": {
+  "sha256": [
+   "a3c7e068c7953551a52df1cfc3961c35c6380483300622587b3493743757aeff"
+  ],
+  "gap": "needs primitive: toxin on hit (Toxic)"
+ },
+ "wh40krp_weapon|Dark Heresy — The Radical's Handbook|Garrotte": {
+  "sha256": [
+   "7aec655b248b5695e1dca287da1e784f5b613ff9267b923573fca53fa211799e"
+  ],
+  "gap": "needs primitive: unparryable attack (Flexible)"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Gas Torch": {
+  "sha256": [
+   "f84a8093543c122228eca5b36081ab623ce1112954bd4706f9d82334031b19cd"
+  ],
+  "gap": "needs primitive: area weapon and burning (Flame)"
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Fate|Gauntlet of Fire (Melee)": {
+  "sha256": [
+   "1c95a482230395c5878ccf8d680bcec9f133826a3e14e403305fecbd5d8622fc"
+  ],
+  "gap": "needs primitive: area weapon and burning (Flame)"
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Fate|Gauntlet of Fire (Ranged)": {
+  "sha256": [
+   "214b8d822fcde51454b732bc06c05be0f4547ddb9017ff155a0ab28f289537d0"
+  ],
+  "gap": "needs primitive: area weapon and burning (Flame)"
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Geode": {
+  "sha256": [
+   "acb52b8a87dfe7f95a7bd182c9f7cca9e067f56a304b4cbdc3b92ac30e8f400e"
+  ],
+  "gap": "needs primitive: area weapon (Blast)"
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Excess|Ghibelline Howler Rifle": {
+  "sha256": [
+   "7de42bb49729070874b00026214e263961380e5a8c5de76e1a32e72066af9d5c"
+  ],
+  "gap": "needs primitive: stun on hit (Concussive)"
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Excess|Ghibelline Hyperwave Clarion Cannon": {
+  "sha256": [
+   "2a7e4ba7c04cc2e86c8101ffc9ff47063fdbc13aa376281f81b5aa90ebcd63d7"
+  ],
+  "gap": "needs primitive: stun on hit (Concussive)"
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Excess|Ghibelline Shrieking Pistol": {
+  "sha256": [
+   "17278b18e6fe7c71b2d541b9e1c18b9273c8ee2d9869ec4f05cc3959855a543c"
+  ],
+  "gap": "needs primitive: stun on hit (Concussive)"
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Ghost Sword": {
+  "sha256": [
+   "fb5e0d25f877577f896a335c9331273194c321513295108ba384713463c78a75"
+  ],
+  "gap": "needs primitive: weapon destruction on parry (Power Field)"
+ },
+ "wh40krp_weapon|Deathwatch — First Founding|Glaive Encarmine": {
+  "sha256": [
+   "c1b6e52938ffe967630931acf6ca20f5873930a28cfc3216d5ff5684a0988bd8"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Dark Heresy — Blood of Martyrs|Godwyn-De'az Storm Bolter": {
+  "sha256": [
+   "b548be4603d616966dcef78bf796345462a7d7e793a64e7e47d8a117f4dded25"
+  ],
+  "gap": "needs primitive: two hits per success (Storm)"
+ },
+ "wh40krp_weapon|Dark Heresy — The Radical's Handbook|Gore Thirster": {
+  "sha256": [
+   "d95b63568e0742fb84a553bc90685c7a73085a2abbc11b3aebda586f0886dec8"
+  ],
+  "gap": "needs primitive: daemon weapon qualities (Hell Spite, Life Bane, Demand for Blood)"
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Great Weapon": {
+  "sha256": [
+   "b35726e09397edaffc7cef9074e400f12d7fc904a7994ab381af6de784cccede"
+  ],
+  "gap": "needs primitive: weapon cannot parry (Unwieldy)"
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Great Weapon": {
+  "sha256": [
+   "73b637ca5a80eca30b1f9b6d47be8287741d9f90cc56f01944648317db858e89"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Great Weapon": {
+  "sha256": [
+   "1391ce3250ada09c295b33587e2a6bee224d1f6b2b35a3243f9a8a6ac8d0f199"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Great Weapon": {
+  "sha256": [
+   "771f23088a3fa487eaaff67d41420a768ead2767992c7d5a4990104c980a13a1"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Groxwhip": {
+  "sha256": [
+   "c32f71a0bff79d68fe192a290f35f9c992890c1b8fec5af99bd171085daadd90"
+  ],
+  "gap": "needs primitive: unparryable attack (Flexible)"
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Groxwhip": {
+  "sha256": [
+   "e2f5440f67382c59cda599c9dacdea02fc67d3e9eaa0296ce4c35b3c0f48dd63"
+  ],
+  "gap": "needs primitive: unparryable attack (Flexible)"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Guard Shield": {
+  "sha256": [
+   "b2548b2e13eac9c83beda735f3b47e173e8f667be828769e65aa8164aaafb208"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Hack Shotgun": {
+  "sha256": [
+   "9f9c6769cfe0365c34fe254bac65162644f2fe7591f1f0ef4c2719e37a71e5a6"
+  ],
+  "gap": "needs primitive: range-dependent damage (Scatter)"
+ },
+ "wh40krp_weapon|Only War — Hammer of the Emperor|Hades Assault Flamer": {
+  "sha256": [
+   "e38a6652b717fc9c619de9629c6d1c2972a36e4da299462bfd30b477e9690aab"
+  ],
+  "gap": "needs primitive: area weapon and burning (Flame)"
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Hammer": {
+  "sha256": [
+   "1dad0074321c61e1f24f51345b050265d23489c3e5a049140ef45229fe3a0bb9"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Hammer": {
+  "sha256": [
+   "0b7edd82aa872e6ca74c0128b940faf850a22d433b9e827e2ee5d1b682cd3562"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Hand Bow": {
+  "sha256": [
+   "c237ac0337b99d9409f3884e3333f36d708f6c6404b959ba9c02094828735cf9"
+  ],
+  "gap": "needs primitive: damage die cap (Primitive X)"
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Hand Cannon": {
+  "sha256": [
+   "a6ba2a0d4cb7997ecb0c78cf36b4ad47822ace444128c05360802481d9fa9b43"
+  ],
+  "gap": "needs primitive: one-handed recoil penalty on the attack test (-10 Ballistic Skill unless fired two-handed or with a Recoil Glove)"
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Hand Cannon": {
+  "sha256": [
+   "4c8156ef786c3c22aaa084b465a9c02112ed0867d668ecf1c8e9c79ff7739b0b"
+  ],
+  "gap": "needs primitive: one-handed recoil penalty on the attack test (-10 Ballistic Skill unless fired two-handed or with a Recoil Glove)"
+ }
+}

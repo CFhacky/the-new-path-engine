@@ -1,0 +1,902 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Dragon Magic — Chapter 3: Vancian Spells (42 Spells, pp. 64–75)
+# ==============================================================================
+
+[[spells]]
+id = "Adoration of the Frightful"
+name = "Adoration of the Frightful"
+school = "Enchantment"
+subschool = "Charm"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 3, Cleric = 3, Hexblade = 2, Sorcerer = 3, Wizard = 3 }
+summary = "V; 1 std; 60-ft.-radius emanation centered on you; 1 min/level; Will negates, SR Yes. Shifts attitude of shaken, frightened, or panicked creatures in the aura to friendly until fear ends or you/allies act hostilely toward them (learning grants +1 competence Diplomacy)."
+page = 64
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "fixed", fixed_range_feet = 60, duration = "1 minute/level", instantaneous = false, targets_creatures = true, widenable = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Arcane Spellsurge"
+name = "Arcane Spellsurge"
+school = "Universal"
+class_levels = { Sorcerer = 7, Wizard = 7, "Wu Jen" = 7 }
+summary = "V, S; 1 std (1 swift if Dragonblood); Personal; 1 round/level; None, SR No. Reduces casting time of your arcane spells (1 std -> 1 swift, 1 full round -> 1 std, 2–10 rounds -> -1 round; mandatory while active; non-stacking)."
+page = 64
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Aspect of the Chromatic Dragon"
+name = "Aspect of the Chromatic Dragon"
+school = "Transmutation"
+subschool = "Polymorph"
+descriptors = ["Evil"]
+class_levels = { Sorcerer = 8 }
+summary = "V, S (Evil casters only); 1 swift; Personal; 1 round/level (D); None, SR No. Polymorph into a Huge Aspect of Tiamat (five heads, five chromatic breath weapons, DR 10/epic) and gain 100 temporary hit points."
+page = 64
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 round/level (D)", instantaneous = false, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Aspect of the Platinum Dragon"
+name = "Aspect of the Platinum Dragon"
+school = "Transmutation"
+subschool = "Polymorph"
+descriptors = ["Good"]
+class_levels = { Sorcerer = 7 }
+summary = "V, S (Good casters only); 1 swift; Personal; 1 round/level (D); None, SR No. Polymorph into a Huge Aspect of Bahamut (12d6 cold cone breath, DR 5/epic, fly 100 ft.) and gain 110 temporary hit points."
+page = 64
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 round/level (D)", instantaneous = false, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Burst of Glacial Wrath"
+name = "Burst of Glacial Wrath"
+school = "Evocation/Transmutation"
+descriptors = ["Cold"]
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "V, S; 1 std; 30-ft. cone; Instantaneous; Fortitude half, SR Yes. Deals 1d6 cold damage/CL (max 25d6) and freezes living creatures reduced to <=-1 HP into solid ice at -9 HP instead of killing them (learning grants stacking Cold Resistance 5)."
+page = 64
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "fixed", fixed_range_feet = 30, duration = "Instantaneous", instantaneous = true, energy = "cold", hit_point_damage = true, variable_numeric_effect = true, widenable = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Call of the Twilight Defender"
+name = "Call of the Twilight Defender"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Druid = 6, Sorcerer = 6, Wizard = 6 }
+summary = "V; 1 full round; Close; 1 round/level; None, SR No. Summons 1 Twilight Guardian to fight for you; as a standard action it can sacrifice itself by touching you to heal you for half its remaining HP (learning grants +1 competence Knowledge [Nature])."
+page = 65
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "full_round", range = "close", duration = "1 round/level", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Channel the Dragon"
+name = "Channel the Dragon"
+school = "Transmutation"
+class_levels = { "Wu Jen" = 7 }
+summary = "V, S; 1 full round; Personal; 1 round/level; None, SR No. Channel elemental dragon matching favored element for a 15-ft. cone breath weapon (1d4 rds, SR No) and defense: Earth (slow 1d6 rds, DR 5/adamantine), Fire (7d6 fire, fire resist 30), Metal (paralysis 1 rd, DR 5/adamantine), Water (7d6 cold, cold resist 30), Wood (7d6 acid, acid resist 30)."
+page = 65
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "full_round", range = "personal", duration = "1 round/level", instantaneous = false, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Curse of the Elemental Lords"
+name = "Curse of the Elemental Lords"
+school = "Necromancy"
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S; 1 swift; Medium (1 creature/4 levels); 24 hours; Will negates, SR Yes. Choose acid, cold, electricity, or fire: cursed foes take +1d6 damage from your spells (and breath weapon if Dragonblood) of that energy (+1 extra damage per level of an optional sacrificed Sorcerer slot)."
+page = 65
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "swift", range = "medium", duration = "24 hours", instantaneous = false, variable_numeric_effect = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Detect Dragonblood"
+name = "Detect Dragonblood"
+school = "Divination"
+class_levels = { Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 std; 60-ft. cone emanation; Concentration, up to 10 min/level (D); None, SR No. Detects presence, count, aura strength, and location of dragon and dragonblood creatures (Knowledge [Arcana] DC 10 + HD distinguishes true dragon vs. dragonblood)."
+page = 65
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "fixed", fixed_range_feet = 60, duration = "Concentration, up to 10 min./level (D)", instantaneous = false, widenable = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Dragoneye Rune"
+name = "Dragoneye Rune"
+school = "Universal"
+class_levels = { Sorcerer = 2, Wizard = 2, "Wu Jen" = 2 }
+summary = "V, S; 1 std; Touch (object or creature); Permanent; None, SR No. Brands an invisible personal rune treating target as familiar for scrying and allowing 3/day swift detection of same-plane direction/distance (+2 save vs. dragonblood scrying if caster is Dragonblood)."
+page = 66
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "Permanent", instantaneous = false, targets_creatures = true, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Dragonshape, Least"
+name = "Dragonshape, Least"
+school = "Transmutation"
+subschool = "Polymorph"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 swift; Personal; 1 round/level (D); None, SR No. Polymorph into a Tiny pseudodragon (fly 60 ft. good, sting + sleep poison, blindsense 60 ft., telepathy)."
+page = 66
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 round/level (D)", instantaneous = false, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Dragonshape, Lesser"
+name = "Dragonshape, Lesser"
+school = "Transmutation"
+subschool = "Polymorph"
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S; 1 swift; Personal; 1 round/level (D); None, SR No. Polymorph into a Large young red dragon (6d10 fire cone breath, fly 150 ft. poor, fire immunity) and gain 60 temporary hit points."
+page = 66
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 round/level (D)", instantaneous = false, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Eyes of the Oracle"
+name = "Eyes of the Oracle"
+school = "Divination"
+class_levels = { Cleric = 6, Sorcerer = 6, Wizard = 6, "Wu Jen" = 6 }
+summary = "V, S, M; 1 std; Personal; 1 round/level or until expended; None, SR No. Gain +2 insight bonus (+3 if Dragonblood) to AC and Reflex saves, plus ready 1 extra standard action at the end of your turn (taking the readied action ends the spell)."
+page = 66
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 round/level or until expended", instantaneous = false, discharged = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Ferocity of Sanguine Rage"
+name = "Ferocity of Sanguine Rage"
+school = "Transmutation/Divination"
+class_levels = { Assassin = 4, Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 std; Personal; 1 round/level or until expended; None, SR No. Gain morale bonus on melee weapon/natural damage equal to 1/2 CL (+1 CL if Dragonblood); discharge as 1 std to gain true strike on your next single attack."
+page = 67
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 round/level or until expended", instantaneous = false, discharged = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Firestride Exhalation"
+name = "Firestride Exhalation"
+school = "Conjuration/Evocation"
+subschool = "Teleportation"
+descriptors = ["Fire"]
+class_levels = { Sorcerer = 4, Wizard = 4, "Wu Jen" = 4 }
+summary = "V, S; 1 std; 30-ft. cone; Instantaneous; Reflex half, SR Yes. Exhale a 30-ft. cone dealing 8d6 fire damage, and optionally teleport yourself (plus gear and familiar) unharmed into any unoccupied space sharing at least 1 square with the cone."
+page = 67
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "fixed", fixed_range_feet = 30, duration = "Instantaneous", instantaneous = true, energy = "fire", hit_point_damage = true, variable_numeric_effect = true, widenable = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Form of the Desert Hunter"
+name = "Form of the Desert Hunter"
+school = "Transmutation"
+subschool = "Polymorph"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S; 1 swift; Personal; 1 round/level (D); None, SR No. Polymorph into a Large dragonne (bite/claws, pounce, roar, fly 30 ft.) and gain 30 temporary hit points."
+page = 67
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 round/level (D)", instantaneous = false, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Glorious Master of the Elements"
+name = "Glorious Master of the Elements"
+school = "Evocation"
+descriptors = ["Acid", "Cold", "Electricity", "Fire"]
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "None; 1 std; 60 ft.; 5 rounds; None, SR Yes. Each round as 1 std make a 60-ft. ranged touch attack dealing 1d6/2 CL (max 10d6; 1d8/2 CL max 10d8 if Dragonblood) of chosen acid, cold, electricity, or fire (+2 cumulative damage per prior hit on same target)."
+page = 67
+profile = { verbal = false, somatic = false, material_or_focus = false, ranged_touch = true, casting_time = "standard", range = "fixed", fixed_range_feet = 60, duration = "5 rounds", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Haze of Smoldering Stone"
+name = "Haze of Smoldering Stone"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { Druid = 7, Sorcerer = 6, Wizard = 6, "Wu Jen" = 6 }
+summary = "V, S; 1 std; 60-ft. cone; Instantaneous; Reflex half, SR Yes. Volcanic stones deal 4d6 bludgeoning + 8d6 fire damage (5d6 bludgeoning + 10d6 fire if cast again before end of next turn; learning grants stacking Fire Resistance 3)."
+page = 68
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "fixed", fixed_range_feet = 60, duration = "Instantaneous", instantaneous = true, energy = "fire", hit_point_damage = true, variable_numeric_effect = true, widenable = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Hoard Gullet"
+name = "Hoard Gullet"
+school = "Transmutation"
+class_levels = { Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 std; Personal; 1 hour/level; None, SR No. Gain an extradimensional second stomach (as bag of holding) storing swallowed items >=3 sizes smaller up to 100 lb. and 10 cu. ft./CL (max 1,000 lb., 100 cu. ft.; full-round action expels all contents)."
+page = 68
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 hour/level", instantaneous = false, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Justice of the Wyrm King"
+name = "Justice of the Wyrm King"
+school = "Abjuration"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "V, S; 1 swift; Personal; 5 rounds; None, SR No. Arcane force spines deal 4d6 force damage to any creature striking you with a nonreach melee weapon (+2 damage per level of an optional sacrificed Sorcerer slot up to 9th)."
+page = 68
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "swift", range = "personal", duration = "5 rounds", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Kiss of Draconic Defiance"
+name = "Kiss of Draconic Defiance"
+school = "Abjuration"
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "V, S; 1 std; 40-ft.-radius emanation centered on you; Concentration + 1 round or until expended; Fortitude negates, SR Yes. Enemies casting spells in the area must make a Fort save or lose the spell (24-hr immunity on save); immediate action discharges aura to auto-counterspell 1 spell <=5th level."
+page = 69
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "fixed", fixed_range_feet = 40, duration = "Concentration + 1 round or until expended", instantaneous = false, discharged = true, targets_creatures = true, widenable = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Lord of the Sky"
+name = "Lord of the Sky"
+school = "Evocation/Transmutation"
+descriptors = ["Electricity"]
+class_levels = { Shugenja = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S; 1 std; Personal; 1 min/level or until expended; None, SR No. Gain fly 40 ft. good (60 ft. if Dragonblood; +10 ft. if faster), 1/rd swift 60-ft. ranged touch vs. airborne target for 1/CL electricity (max 20) + halve fly speed, and discharge as 1 std to cast lightning bolt."
+page = 69
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 minute/level", instantaneous = false, discharged = true, energy = "electricity", hit_point_damage = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Magic of the Dragonheart"
+name = "Magic of the Dragonheart"
+school = "Transmutation"
+class_levels = { Sorcerer = 2 }
+summary = "V, S; 1 std; Personal; 1 hour/level; None, SR No. Count as having +2 extra Draconic feats for scaling Draconic feat benefits, trigger spell-cast Draconic feats as if casting a floor(CL/2) spell, and gain +floor(CL/2) competence (max +10) on your Draconic Heritage class skill."
+page = 70
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 hour/level", instantaneous = false, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Mark of the Enlightened Soul"
+name = "Mark of the Enlightened Soul"
+school = "Transmutation"
+descriptors = ["Good"]
+class_levels = { Cleric = 4, Sorcerer = 4, Wizard = 4 }
+summary = "V, S; 1 swift; Personal; 3 rounds or until ended; None, SR No. Your spells gain [Good] and spells <=3rd level (or <= sacrificed Sorcerer slot - 1) deal +50% damage to evil creatures; good Dragonblood caster can end as 1 swift for personal protection from evil."
+page = 70
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "swift", range = "personal", duration = "3 rounds or until ended", instantaneous = false, discharged = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Mind of the Labyrinth"
+name = "Mind of the Labyrinth"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "V, S; 1 std; Personal; 1 hour/level or until expended; Will negates, SR Yes. Enemies targeting you with mind-affecting spells/abilities are confused 1 round (Will negates); immediate action discharges spell to dominate person (1 hr) on a humanoid targeting your mind (learning grants +1 competence Bluff)."
+page = 70
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 hour/level or until expended", instantaneous = false, discharged = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Passage of the Shifting Sands"
+name = "Passage of the Shifting Sands"
+school = "Transmutation/Evocation"
+descriptors = ["Air"]
+class_levels = { Druid = 4, Sorcerer = 4, Wizard = 4 }
+summary = "V, S; 1 std; Personal; 1 min/level (D) or until expended; None (Fort negates blind), SR No. Assume flying sand-cloud form (as gaseous form with fly 40 ft. perfect), blinding creatures whose space you end movement in for 1 round (Fort negates); discharge as 1 swift for gust of wind."
+page = 70
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 minute/level (D) or until expended", instantaneous = false, discharged = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Path of Frost"
+name = "Path of Frost"
+school = "Transmutation"
+descriptors = ["Cold"]
+class_levels = { Druid = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 std; 30 ft. (one 5-ft. square/level, max 5, contiguous from adjacent); 1 round/level; Reflex negates, SR No. Slippery ice squares cost 2x movement (Balance DC 10; fail save by 5+ falls prone) and deal 1 cold damage on entry/turn start (2 cold if two castings overlap)."
+page = 71
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "fixed", fixed_range_feet = 30, duration = "1 round/level", instantaneous = false, energy = "cold", hit_point_damage = true, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Primal Hunter"
+name = "Primal Hunter"
+school = "Transmutation"
+class_levels = { Druid = 2, Ranger = 1, Sorcerer = 2 }
+summary = "V, S; 1 std (1 swift if Dragonblood); Personal; 24 hours; None, SR No. Gain +5 competence bonus on Climb, Jump, and Swim checks; grants Uncanny Dodge if paired with another Primal spell, or Improved Uncanny Dodge (CL) with all four."
+page = 71
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "24 hours", instantaneous = false, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Primal Instinct"
+name = "Primal Instinct"
+school = "Transmutation"
+class_levels = { Druid = 3, Ranger = 2, Sorcerer = 3 }
+summary = "V, S; 1 std; Personal; 24 hours; None, SR No. Gain +5 competence on initiative and Survival checks (+5 competence and trained use in 1 chosen Knowledge skill if Dragonblood); grants Uncanny Dodge with 2+ Primal spells or Improved Uncanny Dodge with all four."
+page = 72
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "24 hours", instantaneous = false, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Primal Senses"
+name = "Primal Senses"
+school = "Transmutation"
+class_levels = { Druid = 4, Ranger = 3, Sorcerer = 4 }
+summary = "V, S; 1 std; Personal; 24 hours; None, SR No. Gain low-light vision and +5 competence on Listen and Spot checks (plus blindsense 10 ft. if Dragonblood); grants Uncanny Dodge with 2+ Primal spells or Improved Uncanny Dodge with all four."
+page = 72
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "24 hours", instantaneous = false, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Primal Speed"
+name = "Primal Speed"
+school = "Transmutation"
+class_levels = { Druid = 6, Ranger = 4, Sorcerer = 6 }
+summary = "V, S; 1 std (1 immediate if Dragonblood); Personal; 24 hours; None, SR No. Gain +5 resistance bonus on Reflex saves and +10-ft. enhancement bonus to all speeds; grants Uncanny Dodge with 2+ Primal spells or Improved Uncanny Dodge with all four."
+page = 72
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "24 hours", instantaneous = false, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Rot of Ages"
+name = "Rot of Ages"
+school = "Conjuration/Necromancy"
+subschool = "Creation"
+class_levels = { Druid = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 std; Close (1 creature); 2 rounds; Fortitude partial, SR No. Swirling decay grants all other creatures concealment (20% miss chance) against target for 2 rounds and sickens living target (Fort negates sickness; overlapping failed save nauseates)."
+page = 72
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "2 rounds", instantaneous = false, targets_creatures = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Soul of Anarchy"
+name = "Soul of Anarchy"
+school = "Transmutation"
+descriptors = ["Chaotic"]
+class_levels = { Bard = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; Personal; 1 hour; None, SR No. Gain +5 competence on Escape Artist and grapple-escape checks, chaotic-aligned natural weapons, and chaotic alignment treatment; pairing with Soul of Light/Shadow grants DR 3/evil or lawful (or good or lawful); counters Soul of Order."
+page = 72
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 hour", instantaneous = false, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Soul of Light"
+name = "Soul of Light"
+school = "Transmutation"
+descriptors = ["Good"]
+class_levels = { Cleric = 3, Paladin = 2 }
+summary = "V, S; 1 std; Personal; 1 hour; None, SR No. Conjuration (healing) spells you cast or receive heal +2x spell level HP (and cure fatigue / reduce exhaustion if healing >=10 HP); pairing with Soul of Anarchy/Order grants DR 3; counters Soul of Shadow."
+page = 73
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 hour", instantaneous = false, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Soul of Order"
+name = "Soul of Order"
+school = "Transmutation"
+descriptors = ["Lawful"]
+class_levels = { Paladin = 1, Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; Personal; 1 hour; None, SR No. Gain +2 morale on Will saves vs. enchantments, lawful-aligned natural weapons, and lawful alignment treatment; pairing with Soul of Light/Shadow grants DR 3/chaotic or evil (or chaotic or good); counters Soul of Anarchy."
+page = 73
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 hour", instantaneous = false, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Soul of Shadow"
+name = "Soul of Shadow"
+school = "Transmutation"
+descriptors = ["Evil"]
+class_levels = { Blackguard = 2, Cleric = 3 }
+summary = "V, S; 1 std; Personal; 1 hour; None, SR No. Inflict spells you cast or receive deal +2x spell level extra negative energy (and remove your fatigue / reduce exhaustion if dealing >=10 damage); pairing with Soul of Anarchy/Order grants DR 3; counters Soul of Light."
+page = 73
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 hour", instantaneous = false, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Touch of the Blackened Soul"
+name = "Touch of the Blackened Soul"
+school = "Transmutation"
+descriptors = ["Evil"]
+class_levels = { Cleric = 4, Sorcerer = 4, Wizard = 4 }
+summary = "V, S; 1 swift; Personal; 3 rounds or until ended; None, SR No. Your spells gain [Evil] and spells <=3rd level (or <= sacrificed Sorcerer slot - 1) deal +50% damage to good creatures; evil Dragonblood caster can end as 1 swift for personal protection from good."
+page = 73
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "swift", range = "personal", duration = "3 rounds or until ended", instantaneous = false, discharged = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Trance of the Verdant Domain"
+name = "Trance of the Verdant Domain"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Hexblade = 3, Sorcerer = 4, Wizard = 4 }
+summary = "V, S; 1 std; 30 ft. (1 creature); Instantaneous (3-round fascination); Will negates, SR Yes. Fascinates target for 3 rounds and imposes a -2 penalty on its saves against your mind-affecting effects during that time."
+page = 74
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "fixed", fixed_range_feet = 30, duration = "3 rounds", instantaneous = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Undying Vigor of the Dragonlords"
+name = "Undying Vigor of the Dragonlords"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Sorcerer = 5 }
+summary = "V; 1 full round; Personal; Instantaneous; None, SR No. Heal yourself 5d6 HP (+1d6 per level of an optional sacrificed Sorcerer slot up to 9th; +1 HP per die rolled if Dragonblood; works identically on undead casters)."
+page = 74
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "full_round", range = "personal", duration = "Instantaneous", instantaneous = true, spellguard_defensive = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Vision of the Omniscient Eye"
+name = "Vision of the Omniscient Eye"
+school = "Divination/Evocation"
+descriptors = ["Light"]
+class_levels = { Bard = 3, Cleric = 3, Druid = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 std; Personal; 1 min/level or until expended; None, SR No. Gain +10 insight on Spot checks and immunity/suppression of dazzled and blinded; if able to see invisible, discharge as 1 swift to outline an invisible target within 60 ft. with faerie fire (1 min; learning grants +1 competence Spot)."
+page = 74
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 minute/level", instantaneous = false, discharged = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Wingblast"
+name = "Wingblast"
+school = "Evocation/Transmutation"
+descriptors = ["Air"]
+class_levels = { Druid = 3, Shugenja = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 std; Personal; 1 round/level (D) or until expended; None (or Fort negates gust), SR No (or Yes). Mist wings grant fly at base land speed (max 60 ft., good, even in heavy armor/load); discharge as 1 swift into a 60-ft. gust of wind line or 20-ft.-radius obscuring mist (1 min)."
+page = 74
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 round/level (D) or until expended", instantaneous = false, discharged = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Wreath of Flames"
+name = "Wreath of Flames"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { Druid = 3, Sorcerer = 3, Wizard = 3, "Wu Jen" = 3 }
+summary = "V, S; 1 std; Personal; 1 round/level; None, SR No. Surrounds you in white-hot fire dealing 1d6 fire damage at the end of each of your turns to adjacent/co-occupying enemies and adding +1d6 fire damage to your melee attacks."
+page = 75
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, energy = "fire", hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+# ==============================================================================
+# Dragon Magic — Chapter 3: Psionic Powers (4 Powers, pp. 75–76)
+# ==============================================================================
+
+[[powers]]
+id = "Amethyst Burst"
+name = "Amethyst Burst"
+discipline = "Metacreativity"
+subdiscipline = "Creation"
+descriptors = ["Force"]
+classes = { Psion = 2, Wilder = 2 }
+display = "Auditory and material"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "20-ft.-radius burst"
+duration = "Instantaneous"
+saving_throw = "Reflex half"
+power_resistance = false
+power_points = 3
+augment = "+1d6 force damage and +1 save DC per +2 PP spent."
+summary = "Hurls an exploding violet crystal pellet dealing 2d6 force damage in a 20-ft.-radius burst (Reflex half)."
+page = 75
+
+[[powers]]
+id = "Channel the Psychic Dragon"
+name = "Channel the Psychic Dragon"
+discipline = "Psychometabolism"
+classes = { Psion = 1, "Psychic Warrior" = 1, Wilder = 1 }
+display = "Auditory"
+manifesting_time = "1 swift action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 minute/level (D)"
+power_resistance = false
+power_points = 1
+augment = "+2 PP: Sapphire (+5 Climb, electricity resist 10); +4 PP: Amethyst (+5 Balance/Escape Artist, magic missile immunity, +5 saves vs. [Force]); +6 PP: Emerald (+5 Bluff/Sense Motive, sonic resist 20); +8 PP: Topaz (+10 Intimidate/Swim, cold resist 30, water breathing)."
+summary = "Channel crystal dragon traits (+5 competence Diplomacy and cold resistance 5), or augment for higher gem dragon traits."
+page = 75
+
+[[powers]]
+id = "Crystal Body"
+name = "Crystal Body"
+discipline = "Metacreativity"
+subdiscipline = "Creation"
+classes = { Psion = 5, Wilder = 5 }
+display = "Auditory"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 round/level (D)"
+power_resistance = false
+power_points = 9
+summary = "Transform into living crystal (5x weight, vulnerable to crystal-affecting attacks, cannot drink): gain DR 5/adamantine, half damage from acid/cold/sonic, armed 1d6 Medium slashing unarmed strikes, and immunity to electricity, critical hits, ability damage, blindness, deafness, disease, drowning, poison, stunning, sleep, and paralysis."
+page = 76
+
+[[powers]]
+id = "Gemstone Breath"
+name = "Gemstone Breath"
+discipline = "Psychokinesis"
+classes = { Psion = 4, Wilder = 4 }
+display = "Auditory"
+manifesting_time = "1 swift action"
+range = "30 ft. or 60 ft."
+target_or_area = "Cone-shaped burst or line-shaped burst; see text"
+duration = "1 round/level or until expended"
+saving_throw = "See text"
+power_resistance = true
+power_points = 7
+augment = "+2 PP (+1 DC): Sapphire 30-ft. cone 4d6 sonic + shaken 1 rd (Ref half, Will neg); +4 PP (+2 DC): Amethyst 60-ft. line 6d6 force (Ref half); +6 PP (+3 DC): Emerald 30-ft. cone 8d6 sonic + deaf 1 min (Ref half, Fort neg); +8 PP (+4 DC): Topaz 30-ft. cone 10d6 dehydration (Ref half)."
+summary = "Gain a standard-action breath weapon usable up to floor(ML/2) times (not in consecutive rounds): base Crystal 30-ft. cone deals 2d6 light damage and blinds 1 round (Ref halves and negates blind)."
+page = 76
+
+# ==============================================================================
+# Dragon Magic — Chapter 3: Magic Items, Dweomered Scales & Legacy Item (39, pp. 93–106)
+# ==============================================================================
+
+[[equipment]]
+id = "Amulet of Fearsome Might"
+name = "Amulet of Fearsome Might"
+cost_gp = 11000.0
+weight_lb = 1.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Amulet"]
+page = 93
+summary = "Doubles innate frightful presence radius (+2 save DC) and grants +2 save DC to [Fear] spells and SLAs (does not stack with Spell Focus). Moderate necromancy; CL 7th."
+
+[[equipment]]
+id = "Cloak of Mysterious Emergence"
+name = "Cloak of Mysterious Emergence"
+cost_gp = 13000.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Cape"]
+page = 93
+summary = "3 charges/day (1 std): spend 1 charge to step through a dragon maw as dimension door (120 ft.), or spend all 3 charges to teleport self and up to 50 lb. up to 120 miles. Moderate conjuration; CL 9th."
+
+[[equipment]]
+id = "Dragonslayer Claws"
+name = "Dragonslayer Claws"
+cost_gp = 2500.0
+weight_lb = 6.0
+slot = "hands"
+type_tags = ["Magic", "Wondrous", "Glove"]
+page = 93
+summary = "Bestows 1 negative level on non-dragon/non-dragonblood wearers; 3/day (max 1/round) declare before claw attack to deal +1d6 damage, or +3d6 magic damage against dragon/dragonblood targets. Moderate transmutation; CL 8th."
+
+[[equipment]]
+id = "Elixir of Blindsight"
+name = "Elixir of Blindsight"
+cost_gp = 1000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Elixir"]
+page = 94
+summary = "Single-use elixir upgrading existing innate blindsense to blindsight out to your normal blindsense range for 10 minutes. Moderate transmutation; CL 10th."
+
+[[equipment]]
+id = "Ring of Draconic Zeal"
+name = "Ring of Draconic Zeal"
+cost_gp = 2000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 94
+summary = "1/day swift activation: as a full-round action this turn, make 1 melee attack at highest BAB against each of up to 3 different enemies within reach. Faint transmutation; CL 10th."
+
+[[equipment]]
+id = "Ring of Draconic Zeal (Greater)"
+name = "Ring of Draconic Zeal (Greater)"
+cost_gp = 6000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 94
+summary = "1/day swift activation: as a full-round action this turn, make 1 melee attack at highest BAB against each of up to 6 different enemies within reach. Faint transmutation; CL 10th."
+
+[[equipment]]
+id = "Rod of Dragon's Blood (Lesser)"
+name = "Rod of Dragon's Blood (Lesser)"
+cost_gp = 10000.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+page = 94
+summary = "Functions as a quarterstaff; 3/day recast any <=2nd-level spell (casting time <=1 std) cast in the previous round without expending a slot (true dragons instead reuse a <=2nd-level SLA used last round for free)."
+
+[[equipment]]
+id = "Rod of Dragon's Blood (Greater)"
+name = "Rod of Dragon's Blood (Greater)"
+cost_gp = 40000.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+page = 94
+summary = "Functions as a quarterstaff; 3/day recast any <=4th-level spell (casting time <=1 std) cast in the previous round without expending a slot (true dragons instead reuse a <=4th-level SLA used last round for free)."
+
+[[equipment]]
+id = "Rod of the Dragon Heart"
+name = "Rod of the Dragon Heart"
+cost_gp = 8000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+page = 95
+summary = "10 rounds/day (1 std command while >=50% max HP): foes within 30 ft. must make a DC 16 Will save or be shaken while within 120 ft. (24-hr immunity on save; frightful presence immunity applies). Moderate necromancy; CL 7th."
+
+[[equipment]]
+id = "Shield of the Winged Crusade"
+name = "Shield of the Winged Crusade"
+cost_gp = 3170.0
+weight_lb = 15.0
+armor_bonus = 3
+armor_check_penalty = -2
+arcane_failure_percent = 15
+slot = "shield"
+type_tags = ["Magic", "Shield", "Heavy"]
+page = 95
+summary = "+1 heavy steel shield; 1/day immediate action when inside an instantaneous Reflex-save area attack: teleport 10 ft. in any direction (avoiding the attack if leaving its area). Moderate abjuration; CL 8th."
+
+[[equipment]]
+id = "Sword of the Great Harrowing"
+name = "Sword of the Great Harrowing"
+cost_gp = 60315.0
+weight_lb = 5.0
+damage = "1d8"
+crit_range = 2
+crit_mult = "x2"
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "Slashing"]
+page = 95
+summary = "Intelligent +1 dragonbane longsword; consecutive rounds damaging the same dragon escalate its enhancement bonus (up to +8), plus 3/day resist energy (30) and 3/day remove fear. Moderate abjuration; CL 8th."
+
+[[equipment]]
+id = "Tailbands of Impact"
+name = "Tailbands of Impact"
+cost_gp = 6000.0
+weight_lb = 10.0
+slot = "feet"
+type_tags = ["Magic", "Wondrous", "Boot"]
+page = 96
+summary = "Tail slap natural attacks count as magic and adamantine against DR and apply +0.5x higher Strength bonus tier on tail slap damage rolls. Moderate evocation; CL 11th."
+
+[[equipment]]
+id = "Tome of the Wyrm"
+name = "Tome of the Wyrm"
+cost_gp = 15000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Book"]
+page = 96
+summary = "Grants +1 insight bonus to caster level on spells targeting enemy dragons, escalating with consecutive combat spell hits on dragons up to your highest castable spell level (resets after 1 hour)."
+
+[[equipment]]
+id = "Vial of Explosive Breath (Lesser)"
+name = "Vial of Explosive Breath (Lesser)"
+cost_gp = 1000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Vial"]
+page = 97
+summary = "Single-use crystal vial charged by breathing a <=6-die breath weapon into it; hurled as a splash weapon to detonate the stored breath weapon in a 20-ft.-radius spread at -2 save DC."
+
+[[equipment]]
+id = "Vial of Explosive Breath (Greater)"
+name = "Vial of Explosive Breath (Greater)"
+cost_gp = 2000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Vial"]
+page = 97
+summary = "Single-use crystal vial charged by breathing any breath weapon (up to 12 dice) into it; hurled as a splash weapon to detonate the stored breath weapon in a 20-ft.-radius spread at -2 save DC."
+
+# ------------------------------------------------------------------------------
+# Dweomered Dragon Scales (23 Items, pp. 98–103)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Amber Pinwheel"
+name = "Amber Pinwheel"
+cost_gp = 3900.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Dweomered Dragon Scale"]
+page = 99
+summary = "Brown dragon scale pinwheel: planted in ground to project an invisible weatherproof dome of shelter or illusory sand dune."
+
+[[equipment]]
+id = "Azure Skullcap"
+name = "Azure Skullcap"
+cost_gp = 15000.0
+weight_lb = 1.0
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Headgear", "Dweomered Dragon Scale"]
+page = 99
+summary = "Blue dragon scale skullcap: grants electricity resistance 15 and 1/day lightning bolt SLA."
+
+[[equipment]]
+id = "Beruto of the Carp Dragon"
+name = "Beruto of the Carp Dragon"
+cost_gp = 2200.0
+weight_lb = 1.0
+slot = "waist"
+type_tags = ["Magic", "Wondrous", "Belt", "Dweomered Dragon Scale"]
+page = 99
+summary = "Yu lung scale belt: grants water breathing and a swim speed equal to base land speed while worn (suppresses air breathing until removed)."
+
+[[equipment]]
+id = "Brassy Bracers"
+name = "Brassy Bracers"
+cost_gp = 5100.0
+weight_lb = 1.0
+slot = "arms"
+type_tags = ["Magic", "Wondrous", "Bracer", "Dweomered Dragon Scale"]
+page = 99
+summary = "Brass dragon scale bracers: grants +1 natural armor enhancement, endure elements (heat), and speak with animals."
+
+[[equipment]]
+id = "Bronzed Cuff"
+name = "Bronzed Cuff"
+cost_gp = 18000.0
+weight_lb = 0.5
+slot = "wrist"
+type_tags = ["Magic", "Wondrous", "Dweomered Dragon Scale"]
+page = 100
+summary = "Bronze dragon scale wrist cuff: grants electricity resistance 15, water breathing, and repulsion/fog utility."
+
+[[equipment]]
+id = "Crimson Claw"
+name = "Crimson Claw"
+cost_gp = 10000.0
+weight_lb = 0.0
+slot = "hands"
+type_tags = ["Magic", "Wondrous", "Glove", "Dweomered Dragon Scale"]
+page = 100
+summary = "Red dragon scale false claw: grants fire resistance 10, claw/unarmed fire strike, and daily burning hands SLA."
+
+[[equipment]]
+id = "Cupric Brooch"
+name = "Cupric Brooch"
+cost_gp = 22000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Amulet", "Dweomered Dragon Scale"]
+page = 100
+summary = "Copper dragon scale brooch: grants acid resistance 15, spider climb, and stone shape / slow utility."
+
+[[equipment]]
+id = "Dark Clasp"
+name = "Dark Clasp"
+cost_gp = 2400.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Amulet", "Dweomered Dragon Scale"]
+page = 100
+summary = "Deep dragon scale clasp: stretches wearer's arm to grant +5 ft. melee reach temporarily."
+
+[[equipment]]
+id = "Ebon Mask"
+name = "Ebon Mask"
+cost_gp = 9000.0
+weight_lb = 1.0
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Headgear", "Dweomered Dragon Scale"]
+page = 100
+summary = "Black dragon scale mask: grants acid resistance 10, water breathing, and daily darkness SLA."
+
+[[equipment]]
+id = "Emerald Eye Patch"
+name = "Emerald Eye Patch"
+cost_gp = 12000.0
+weight_lb = 0.0
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Eyegear", "Dweomered Dragon Scale"]
+page = 101
+summary = "Emerald dragon scale eye patch: grants sonic resistance 10, immunity to deafness, and fog cloud / sonic burst utility."
+
+[[equipment]]
+id = "Fanged Ring"
+name = "Fanged Ring"
+cost_gp = 10000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring", "Dweomered Dragon Scale"]
+page = 101
+summary = "Fang dragon scale ring: grants Improved Unarmed Strike, Improved Natural Attack (unarmed strike), and 1 point of Constitution damage on any unarmed strike critical hit. Strong transmutation; CL 12th."
+
+[[equipment]]
+id = "Fiery Kabuto of the Celestial Dragon"
+name = "Fiery Kabuto of the Celestial Dragon"
+cost_gp = 9000.0
+weight_lb = 3.0
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Headgear", "Dweomered Dragon Scale"]
+page = 101
+summary = "Tien lung scale helm: grants fire resistance 10 and control winds / pyrotechnics SLA."
+
+[[equipment]]
+id = "Golden Visor"
+name = "Golden Visor"
+cost_gp = 24000.0
+weight_lb = 1.0
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Headgear", "Dweomered Dragon Scale"]
+page = 101
+summary = "Gold dragon scale visor: grants fire resistance 15, see invisibility / detect gems, and bless / daylight SLA."
+
+[[equipment]]
+id = "Iyaringu of the Earth Dragon"
+name = "Iyaringu of the Earth Dragon"
+cost_gp = 7500.0
+weight_lb = 0.0
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Dweomered Dragon Scale"]
+page = 101
+summary = "Li lung scale earring: grants tremorsense / earth-sensing and burrow or earthquake resistance."
+
+[[equipment]]
+id = "Kodate of the Spirit Dragon"
+name = "Kodate of the Spirit Dragon"
+cost_gp = 6165.0
+weight_lb = 5.0
+armor_bonus = 2
+armor_check_penalty = -1
+arcane_failure_percent = 5
+slot = "shield"
+type_tags = ["Magic", "Shield", "Light", "Dweomered Dragon Scale"]
+page = 102
+summary = "Shen lung scale +1 buckler/light shield: grants electricity resistance and spirit-warding protection."
+
+[[equipment]]
+id = "Kuribune of the River Dragon"
+name = "Kuribune of the River Dragon"
+cost_gp = 3000.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Dweomered Dragon Scale"]
+page = 102
+summary = "Chiang lung scale folding boat token: unfolds on command into a river skiff."
+
+[[equipment]]
+id = "Opalescent Amulet"
+name = "Opalescent Amulet"
+cost_gp = 9000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Amulet", "Dweomered Dragon Scale"]
+page = 102
+summary = "Crystal dragon scale amulet: grants cold resistance 10 and color spray / dazzling light SLA."
+
+[[equipment]]
+id = "Pearly Okimono of the Sea Dragon"
+name = "Pearly Okimono of the Sea Dragon"
+cost_gp = 7500.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Dweomered Dragon Scale"]
+page = 102
+summary = "Lung wang scale figurine: calms surrounding waters and grants aquatic protection."
+
+[[equipment]]
+id = "Shadowy Diadem"
+name = "Shadowy Diadem"
+cost_gp = 4400.0
+weight_lb = 0.5
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Headgear", "Dweomered Dragon Scale"]
+page = 103
+summary = "Shadow dragon scale diadem: grants +5 Hide in shadows and mirror image / shadow blend SLA."
+
+[[equipment]]
+id = "Sonorous Scale"
+name = "Sonorous Scale"
+cost_gp = 2500.0
+weight_lb = 0.5
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Dweomered Dragon Scale"]
+page = 103
+summary = "Song dragon scale talisman: grants +4 Perform (Sing) and tongues / feather fall utility."
+
+[[equipment]]
+id = "Sterling Collar"
+name = "Sterling Collar"
+cost_gp = 12000.0
+weight_lb = 1.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Amulet", "Dweomered Dragon Scale"]
+page = 103
+summary = "Silver dragon scale collar: grants cold resistance 15, cloudwalking, and feather fall / fog cloud SLA."
+
+[[equipment]]
+id = "Tarekazari of the Coiled Dragon"
+name = "Tarekazari of the Coiled Dragon"
+cost_gp = 3600.0
+weight_lb = 0.5
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Dweomered Dragon Scale"]
+page = 103
+summary = "Pan lung scale throat guard: grants +2 saves vs. charm/compulsion and hold person / water walk utility."
+
+[[equipment]]
+id = "Watery Hachimaki of the Typhoon Dragon"
+name = "Watery Hachimaki of the Typhoon Dragon"
+cost_gp = 24000.0
+weight_lb = 0.5
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Headgear", "Dweomered Dragon Scale"]
+page = 103
+summary = "Tun mi lung scale headband: grants wind/storm resistance and control winds / call lightning storm SLA."
+
+# ------------------------------------------------------------------------------
+# Weapon of Legacy (1 Item, p. 106)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Wyrmbane Helm"
+name = "Wyrmbane Helm"
+cost_gp = 2000.0
+weight_lb = 3.0
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Headgear", "Legacy"]
+page = 106
+summary = "Legacy helm (base: Electricity Resistance 5; omen: distant thunder). Legacy abilities (L5–L20): Cause Fear 5/day (5th), +4 morale vs. fear (6th), Lightning Bolt 1/day (8th), +2/+2d6 melee & +2d6/+2 DC spell Dragonbane (10th), Blindsense 30 ft. (12th), +4 Cha (14th), Sudden Empower 3/day (16th), 30-ft. Frightful Presence (17th), Electricity Immunity (18th), +6 Str (19th), 12d8 Lightning Breath 3/day (20th)."

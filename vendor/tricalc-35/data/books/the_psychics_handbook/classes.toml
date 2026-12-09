@@ -1,0 +1,436 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Base Class: Psychic (Chapter One, Table 1-1, pp. 5–7)
+# ==============================================================================
+
+[[classes]]
+id = "Psychic"
+name = "Psychic"
+zh_name = "通灵师 (Green Ronin)"
+description = "20-level skill-and-strain-based OGL mentalist from Green Ronin's The Psychic's Handbook; masters psychic talents (Clairsentience, Psychokinesis, Psychometabolism, Psychoportation, and Telepathy) via dedicated psychic skills fueled by nonlethal strain and 8 bonus psychic feats."
+kind = "base"
+hit_die = 6
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 6
+class_skills = [
+  "Bluff", "Concentration",
+  "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)",
+  "Diplomacy", "Gather Information", "Intimidate",
+  "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)",
+  "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)",
+  "Knowledge (Nobility and Royalty)", "Knowledge (Psychic)", "Knowledge (Religion)",
+  "Knowledge (Spirits) (Psychic's Handbook)", "Knowledge (The Planes)",
+  "Listen", "Perform (Oratory)", "Perform (String Instruments)",
+  "Profession", "Search", "Sense Motive", "Spot",
+  "Psychic (Adaptation)", "Psychic (Apport)", "Psychic (Blink Teleport)", "Psychic (Body Control)",
+  "Psychic (Combat Sense)", "Psychic (Cryokinesis)", "Psychic (Cyberkinesis)",
+  "Psychic (Dimensional Phase)", "Psychic (Dimensional Shift)", "Psychic (Domination)",
+  "Psychic (Drain Ability (STR))", "Psychic (Drain Ability (DEX))", "Psychic (Drain Ability (CON))",
+  "Psychic (Drain Ability (INT))", "Psychic (Drain Ability (WIS))", "Psychic (Drain Ability (CHA))",
+  "Psychic (Drain Emotion)", "Psychic (Drain Power)", "Psychic (Drain Vitality)",
+  "Psychic (Dreamwalk)", "Psychic (Electrokinesis)", "Psychic (Empathic Projection)",
+  "Psychic (Empathy)", "Psychic (Enhance Ability)", "Psychic (Enhance Senses)",
+  "Psychic (Illusion)", "Psychic (Life Drain)", "Psychic (Life Extension)",
+  "Psychic (Mental Contact)", "Psychic (Mind Reading)", "Psychic (Mind Switch)",
+  "Psychic (Photokinesis)", "Psychic (Precognition)", "Psychic (Psychic Blast)",
+  "Psychic (Psychic Healing)", "Psychic (Psychic Sense)", "Psychic (Psychic Shield)",
+  "Psychic (Psychic Static)", "Psychic (Psychic Surgery)", "Psychic (Psychic Weapon)",
+  "Psychic (Psychometry)", "Psychic (Pyrokinesis)", "Psychic (Remote Viewing)",
+  "Psychic (Sense Minds)", "Psychic (Sleep)", "Psychic (Suggestion)",
+  "Psychic (Telekinesis)", "Psychic (Telekinetic Blast)", "Psychic (Telekinetic Grip)",
+  "Psychic (Telekinetic Shield)", "Psychic (Teleport)",
+]
+page = 5
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Psychic", min_level = 1 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "the_psychics_handbook", entity_type = "feat", key = "psychic_ability" }, ignore_prerequisites = true }, source = { source = "the_psychics_handbook", reason = "Psychic 1st-level automatic Psychic Ability feat" } },
+]
+feat_pools = [
+  { id = "PsychicBonusFeat", name = "Psychic Bonus Feat", levels = [1, 2, 4, 7, 10, 13, 17, 20], allowed_types = ["Psychic", "PsychicTalent", "Metapsychic"] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons, and with no armor or shields; wearing armor does not interfere with psychic skills (only standard nonproficiency/armor check penalties apply to physical skills)." },
+  { level = 1, name = "Psychic Ability", summary = "Gain the Psychic Ability feat automatically at 1st level, unlocking Psychic (Psychic Sense) and Psychic (Psychic Shield) and qualifying for Psychic Talent and Metapsychic feats." },
+  { level = 1, name = "Psychic Skills & Strain", summary = "All psychic skills are class skills once their required Psychic Talent feat is acquired; invoking psychic skills inflicts nonlethal strain damage resisted by Constitution and psychic recovery." },
+  { level = 1, name = "Bonus Psychic Feat (1st)", summary = "Gain a bonus Psychic, Psychic Talent, or Metapsychic feat at 1st level." },
+  { level = 2, name = "Bonus Psychic Feat (2nd)", summary = "Gain a bonus Psychic, Psychic Talent, or Metapsychic feat at 2nd level." },
+  { level = 4, name = "Bonus Psychic Feat (4th)", summary = "Gain a bonus Psychic, Psychic Talent, or Metapsychic feat at 4th level." },
+  { level = 7, name = "Bonus Psychic Feat (7th)", summary = "Gain a bonus Psychic, Psychic Talent, or Metapsychic feat at 7th level." },
+  { level = 10, name = "Bonus Psychic Feat (10th)", summary = "Gain a bonus Psychic, Psychic Talent, or Metapsychic feat at 10th level." },
+  { level = 13, name = "Bonus Psychic Feat (13th)", summary = "Gain a bonus Psychic, Psychic Talent, or Metapsychic feat at 13th level." },
+  { level = 17, name = "Bonus Psychic Feat (17th)", summary = "Gain a bonus Psychic, Psychic Talent, or Metapsychic feat at 17th level." },
+  { level = 20, name = "Bonus Psychic Feat (20th)", summary = "Gain a bonus Psychic, Psychic Talent, or Metapsychic feat at 20th level." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = [], shields = [] },
+]
+
+# ==============================================================================
+# Prestige Classes (Chapter One, pp. 10–19)
+# ==============================================================================
+
+[[classes]]
+id = "Beastmaster (Psychic's Handbook)"
+name = "Beastmaster (Psychic's Handbook)"
+zh_name = "通灵兽主"
+description = "10-level telepathic animal and magical-beast bondmaster gaining a Druid-equivalent Animal Bond, permanent Beast Link, +1 to +5 Beast Empathy on Telepathy checks, Beast Cohorts, halved telepathic strain vs. beasts, and Ride Within mind-switching."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 6
+class_skills = [
+  "Balance", "Climb", "Concentration", "Handle Animal", "Hide", "Jump",
+  "Knowledge (Nature)", "Listen", "Move Silently", "Ride", "Spot", "Survival", "Swim",
+  "Psychic (Adaptation)", "Psychic (Apport)", "Psychic (Blink Teleport)", "Psychic (Body Control)",
+  "Psychic (Combat Sense)", "Psychic (Cryokinesis)", "Psychic (Cyberkinesis)",
+  "Psychic (Dimensional Phase)", "Psychic (Dimensional Shift)", "Psychic (Domination)",
+  "Psychic (Drain Ability (STR))", "Psychic (Drain Ability (DEX))", "Psychic (Drain Ability (CON))",
+  "Psychic (Drain Ability (INT))", "Psychic (Drain Ability (WIS))", "Psychic (Drain Ability (CHA))",
+  "Psychic (Drain Emotion)", "Psychic (Drain Power)", "Psychic (Drain Vitality)",
+  "Psychic (Dreamwalk)", "Psychic (Electrokinesis)", "Psychic (Empathic Projection)",
+  "Psychic (Empathy)", "Psychic (Enhance Ability)", "Psychic (Enhance Senses)",
+  "Psychic (Illusion)", "Psychic (Life Drain)", "Psychic (Life Extension)",
+  "Psychic (Mental Contact)", "Psychic (Mind Reading)", "Psychic (Mind Switch)",
+  "Psychic (Photokinesis)", "Psychic (Precognition)", "Psychic (Psychic Blast)",
+  "Psychic (Psychic Healing)", "Psychic (Psychic Sense)", "Psychic (Psychic Shield)",
+  "Psychic (Psychic Static)", "Psychic (Psychic Surgery)", "Psychic (Psychic Weapon)",
+  "Psychic (Psychometry)", "Psychic (Pyrokinesis)", "Psychic (Remote Viewing)",
+  "Psychic (Sense Minds)", "Psychic (Sleep)", "Psychic (Suggestion)",
+  "Psychic (Telekinesis)", "Psychic (Telekinetic Blast)", "Psychic (Telekinetic Grip)",
+  "Psychic (Telekinetic Shield)", "Psychic (Teleport)",
+]
+page = 10
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Telepathy" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Handle Animal", is_type = false, min_ranks = 7 },
+    { name = "Psychic (Mental Contact)", is_type = false, min_ranks = 7 },
+    { name = "Survival", is_type = false, min_ranks = 7 },
+  ], min_count = 3 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Beastmaster (Psychic's Handbook)", min_level = 6 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "dmg", entity_type = "feat", key = "leadership" }, ignore_prerequisites = true }, source = { source = "the_psychics_handbook", reason = "Beastmaster 6th-level Beast Cohorts" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gain no additional weapon or armor proficiencies; wearing armor does not interfere with Beastmaster class features." },
+  { level = 1, name = "Animal Bond", summary = "Establish a psychic bond with an animal companion as the Druid Animal Companion class feature at an effective Druid level equal to Beastmaster level." },
+  { level = 1, name = "Animal Empathy", summary = "Gain a competence bonus equal to half Beastmaster level rounded up (+1 at 1st, +2 at 3rd, +3 at 5th, +4 at 7th, +5 at 9th) on Telepathy skill checks against animals." },
+  { level = 2, name = "Beast Link", summary = "Maintain a continuous automatic psychic link (as the Psychic Link feat) with all bonded animal companions." },
+  { level = 4, name = "Beast Empathy", summary = "Animal Empathy competence bonus on Telepathy skill checks also applies against magical beasts." },
+  { level = 6, name = "Beast Cohorts", summary = "Gain Leadership (+1 psychic bonus, and ignore -2 penalties for having companions or moving around); cohorts must be animals or magical beasts and count as familiar for psychic skills." },
+  { level = 8, name = "Reduced Strain", summary = "Halve the strain cost of all Telepathy skills (as Reduced Strain) when targeting animals or magical beasts." },
+  { level = 10, name = "Ride Within", summary = "Mind Switch with any bonded animal companion using Psychic (Mental Contact) plus Beast Empathy bonus; your own body enters a coma-like state while occupying the beast." },
+]
+
+[[classes]]
+id = "Fire-Starter"
+name = "Fire-Starter"
+zh_name = "控火通灵者"
+description = "10-level pyrokinetic specialist halving Pyrokinesis strain and mastering Flaming Touch, Fire Mastery, Fire Resistance/Immunity, Flame Blast, Flaming Weapon, Flame Aura, Fiery Grip, and Animate Fire."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Concentration",
+  "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)",
+  "Intimidate",
+  "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)",
+  "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)",
+  "Knowledge (Nobility and Royalty)", "Knowledge (Psychic)", "Knowledge (Religion)",
+  "Knowledge (Spirits) (Psychic's Handbook)", "Knowledge (The Planes)",
+  "Listen", "Perform (Oratory)", "Perform (String Instruments)",
+  "Profession", "Psychic (Pyrokinesis)", "Search", "Sense Motive", "Spot",
+]
+page = 11
+requirements = [
+  { any = [
+    { all = [
+      { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+      { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychokinesis" }], excluded = [], min_count = 1 } },
+    ] },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Wild Talent (Psychic's Handbook)" }], excluded = [], min_count = 1 } },
+  ] },
+  { skill_ranks = { specs = [{ name = "Psychic (Pyrokinesis)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gain no additional weapon or armor proficiencies." },
+  { level = 1, name = "Reduced Strain (Pyrokinesis)", summary = "Gain the benefit of Reduced Strain applied to Psychic (Pyrokinesis), halving its strain cost." },
+  { level = 2, name = "Flaming Touch", summary = "At will standard action melee touch attack sets flammable objects, clothing, hair, or equipment on fire (0 strain)." },
+  { level = 3, name = "Fire Mastery", summary = "Complete immunity to any fire sustained or directly controlled by your own Psychic (Pyrokinesis)." },
+  { level = 4, name = "Fire Resistance", summary = "Gain fire resistance 10, +10 bonus on saves against fire, and treat all fire damage taken as nonlethal damage while conscious." },
+  { level = 5, name = "Flame Blast", summary = "Standard action ranged touch attack: 1d6 fire + 1d6 per 5 Pyrokinesis ranks (20/x2 crit; Reflex vs. Pyrokinesis DC halves; damaged targets catch fire for 1d6/round until Reflex DC 15 extinguishes; Strain 2)." },
+  { level = 6, name = "Flaming Weapon", summary = "Move action: wreathe a melee weapon or your unarmed strikes in fire for 1 minute (10 rounds), dealing +1d6 fire damage and treating unarmed strikes as armed (Strain 3)." },
+  { level = 7, name = "Flame Aura", summary = "Move action: surround your body in fire for 1 minute (10 rounds), granting Flaming Weapon to unarmed strikes and dealing 1d6 fire damage to anyone touching or striking you unarmed (Strain 8)." },
+  { level = 8, name = "Fire Immunity", summary = "Fire resistance increases to 20 and save bonus against fire increases to +15 (remaining fire damage is still nonlethal while conscious)." },
+  { level = 9, name = "Fiery Grip", summary = "Boil a target from within as Psychic (Telekinetic Grip), using your Psychic (Pyrokinesis) bonus and dealing fire damage instead of force." },
+  { level = 10, name = "Animate Fire", summary = "Full-round action: animate a fire source as a fire elemental for 1 minute (renewable per minute): Small (2 strain), Medium (4), Large (8), Huge (16), Greater (32), or Elder (64)." },
+]
+
+[[classes]]
+id = "Ghost Stalker"
+name = "Ghost Stalker"
+zh_name = "猎魂行者"
+description = "10-level full-BAB paranormal hunter of incorporeal entities, wielding a free-action Psychic Weapon, Ghost Touch gear, +1 to +4 Ghost Hunt bonuses, Dimensional Phase, Ghost Smite, and spiritual immunities."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Heal", "Knowledge (Spirits) (Psychic's Handbook)", "Listen", "Profession", "Search", "Spot", "Survival",
+  "Psychic (Adaptation)", "Psychic (Apport)", "Psychic (Blink Teleport)", "Psychic (Body Control)",
+  "Psychic (Combat Sense)", "Psychic (Cryokinesis)", "Psychic (Cyberkinesis)",
+  "Psychic (Dimensional Phase)", "Psychic (Dimensional Shift)", "Psychic (Domination)",
+  "Psychic (Drain Ability (STR))", "Psychic (Drain Ability (DEX))", "Psychic (Drain Ability (CON))",
+  "Psychic (Drain Ability (INT))", "Psychic (Drain Ability (WIS))", "Psychic (Drain Ability (CHA))",
+  "Psychic (Drain Emotion)", "Psychic (Drain Power)", "Psychic (Drain Vitality)",
+  "Psychic (Dreamwalk)", "Psychic (Electrokinesis)", "Psychic (Empathic Projection)",
+  "Psychic (Empathy)", "Psychic (Enhance Ability)", "Psychic (Enhance Senses)",
+  "Psychic (Illusion)", "Psychic (Life Drain)", "Psychic (Life Extension)",
+  "Psychic (Mental Contact)", "Psychic (Mind Reading)", "Psychic (Mind Switch)",
+  "Psychic (Photokinesis)", "Psychic (Precognition)", "Psychic (Psychic Blast)",
+  "Psychic (Psychic Healing)", "Psychic (Psychic Sense)", "Psychic (Psychic Shield)",
+  "Psychic (Psychic Static)", "Psychic (Psychic Surgery)", "Psychic (Psychic Weapon)",
+  "Psychic (Psychometry)", "Psychic (Pyrokinesis)", "Psychic (Remote Viewing)",
+  "Psychic (Sense Minds)", "Psychic (Sleep)", "Psychic (Suggestion)",
+  "Psychic (Telekinesis)", "Psychic (Telekinetic Blast)", "Psychic (Telekinetic Grip)",
+  "Psychic (Telekinetic Shield)", "Psychic (Teleport)",
+]
+page = 13
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Clairsentience" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Psychic (Psychic Sense)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Ghost Stalker", min_level = 1 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "the_psychics_handbook", entity_type = "feat", key = "psychic_weapon" }, ignore_prerequisites = true }, source = { source = "the_psychics_handbook", reason = "Ghost Stalker 1st-level Psychic Weapon" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons and with light and medium armor." },
+  { level = 1, name = "Psychic Weapon", summary = "Gain Psychic Weapon as a bonus feat and unlock the Psychic (Psychic Weapon) skill." },
+  { level = 1, name = "Ghost Hunt (+1)", summary = "+1 bonus on attack rolls, damage rolls, Bluff, Intimidate, Sense Motive, and Survival checks against incorporeal creatures, and on saving throws against their abilities." },
+  { level = 2, name = "Ghost Touch", summary = "Imbue a wielded weapon, worn armor, or your unarmed strikes with the ghost touch property for 1 minute (10 rounds), allowing normal strikes and grapples against incorporeal creatures (Strain 1)." },
+  { level = 3, name = "Improved Psychic Weapon", summary = "Manifest Psychic (Psychic Weapon) as a free action rather than a move action." },
+  { level = 4, name = "Ghost Hunt (+2)", summary = "Ghost Hunt bonus against incorporeal creatures increases to +2." },
+  { level = 5, name = "Dimensional Phase", summary = "Learn and use Psychic (Dimensional Phase) without needing the Psychoportation feat." },
+  { level = 6, name = "Ghost Smite (Su)", summary = "1/day melee smite against an incorporeal creature: add Cha modifier (if positive) to attack and deal +1 extra damage per Ghost Stalker level (stacking with Ghost Hunt)." },
+  { level = 7, name = "Ghost Hunt (+3)", summary = "Ghost Hunt bonus against incorporeal creatures increases to +3." },
+  { level = 8, name = "Improved Psychic Shield", summary = "Immunity to all mind-affecting abilities (including mind-affecting psychic skills) used by incorporeal creatures." },
+  { level = 9, name = "Ghost Hunt (+4)", summary = "Ghost Hunt bonus against incorporeal creatures increases to +4." },
+  { level = 10, name = "Shielded Spirit", summary = "Immunity to ability-draining and energy-draining abilities used by incorporeal creatures." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light", "medium"], shields = [] },
+]
+
+[[classes]]
+id = "Mind Hunter"
+name = "Mind Hunter"
+zh_name = "猎心者"
+description = "10-level anti-psychic tracker who begins with zero Psychic feats, must have defeated a psychic creature in single combat, and develops specialized nullification, reflection, and Psychic Severance techniques."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 6
+class_skills = [
+  "Climb", "Concentration",
+  "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)",
+  "Hide", "Intimidate", "Jump",
+  "Knowledge (Psychic)", "Listen", "Move Silently", "Profession",
+  "Search", "Sense Motive", "Spot", "Survival",
+  "Psychic (Drain Power)", "Psychic (Drain Vitality)",
+  "Psychic (Psychic Sense)", "Psychic (Psychic Shield)", "Psychic (Psychic Static)",
+]
+page = 14
+requirements = [
+  { total_bab = { min = 5 } },
+  { check = { base = true, specs = [{ save = "Will", min = 3 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Psychic)", is_type = false, min_ranks = 3 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Track" }], excluded = [], min_count = 1 } },
+  { any = [
+    { not = { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Psychic" }], excluded = [], min_count = 1 } } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Mind Hunter", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Mind Hunter", min_level = 2 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "the_psychics_handbook", entity_type = "feat", key = "imbue_weapon" }, ignore_prerequisites = true }, source = { source = "the_psychics_handbook", reason = "Mind Hunter 2nd-level Imbue Weapon" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Mind Hunter", min_level = 3 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "the_psychics_handbook", entity_type = "feat", key = "mental_fortitude" }, ignore_prerequisites = true }, source = { source = "the_psychics_handbook", reason = "Mind Hunter 3rd-level Mental Fortitude" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Mind Hunter", min_level = 4 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "the_psychics_handbook", entity_type = "feat", key = "mind_over_matter" }, ignore_prerequisites = true }, source = { source = "the_psychics_handbook", reason = "Mind Hunter 4th-level Mind Over Matter" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Mind Hunter", min_level = 6 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "the_psychics_handbook", entity_type = "feat", key = "divert_teleport_(psychic's_handbook)" }, ignore_prerequisites = true }, source = { source = "the_psychics_handbook", reason = "Mind Hunter 6th-level Divert Teleport" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Mind Hunter", min_level = 7 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "the_psychics_handbook", entity_type = "feat", key = "psychic_reflection" }, ignore_prerequisites = true }, source = { source = "the_psychics_handbook", reason = "Mind Hunter 7th-level Psychic Reflection" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Mind Hunter", min_level = 10 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "the_psychics_handbook", entity_type = "feat", key = "psychic_severance" }, ignore_prerequisites = true }, source = { source = "the_psychics_handbook", reason = "Mind Hunter 10th-level Psychic Severance" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, all armor (light, medium, heavy), and shields. Special entry requirement: must have overcome a psychic creature in single combat and possess no Psychic feats before 1st level." },
+  { level = 1, name = "Psychic Sense & Psychic Shield", summary = "Learn Psychic (Psychic Sense) and Psychic (Psychic Shield) as class skills, ignoring feat prerequisites." },
+  { level = 2, name = "Imbue Weapon", summary = "Gain Imbue Weapon as a bonus feat, ignoring prerequisites." },
+  { level = 2, name = "Psychic Static", summary = "Learn Psychic (Psychic Static) as a class skill, ignoring prerequisites." },
+  { level = 3, name = "Drain Power", summary = "Learn Psychic (Drain Power) as a class skill, ignoring prerequisites." },
+  { level = 3, name = "Mental Fortitude (1)", summary = "Gain Mental Fortitude (Mental Damage Reduction 1); increases to 2 at 6th level and 3 at 9th level." },
+  { level = 4, name = "Drain Vitality", summary = "Learn Psychic (Drain Vitality) as a class skill, ignoring prerequisites." },
+  { level = 4, name = "Mind Over Matter", summary = "Gain Mind Over Matter as a bonus feat, ignoring prerequisites." },
+  { level = 5, name = "Psychically Null", summary = "Increase the familiarity DC modifier for psychics attempting to sense or affect you by +5." },
+  { level = 6, name = "Divert Teleport", summary = "Gain Divert Teleport (Psychic's Handbook) as a bonus feat, using Psychic (Psychic Static) in place of Psychic (Apport)." },
+  { level = 6, name = "Mental Fortitude (2)", summary = "Mental Damage Reduction increases to 2." },
+  { level = 7, name = "Psychic Reflection", summary = "Gain Psychic Reflection as a bonus feat, ignoring prerequisites." },
+  { level = 8, name = "Psychic Hampering", summary = "Psychics attempting to overcome your Psychic Shield or Psychic Static take additional strain as lethal hit point damage rather than nonlethal damage." },
+  { level = 9, name = "Mental Fortitude (3)", summary = "Mental Damage Reduction increases to 3." },
+  { level = 10, name = "Psychic Severance", summary = "Gain Psychic Severance as a bonus feat, delivered by touch and substituting Psychic (Psychic Static) for Psychic (Psychic Surgery)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Psychic Adept"
+name = "Psychic Adept"
+zh_name = "通灵武僧"
+description = "10-level psychometabolic martial artist uniting Monk-scaling unarmed combat with Psychic Strike touch attacks, Battlemind Wisdom dodge AC, Body Equilibrium, Psychic Speed (x10), Timeless Body, and Body Mastery."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Balance", "Climb", "Concentration", "Escape Artist", "Heal", "Hide", "Jump",
+  "Knowledge (Psychic)", "Listen", "Move Silently", "Profession", "Search",
+  "Sense Motive", "Spot", "Swim", "Tumble",
+  "Psychic (Adaptation)", "Psychic (Apport)", "Psychic (Blink Teleport)", "Psychic (Body Control)",
+  "Psychic (Combat Sense)", "Psychic (Cryokinesis)", "Psychic (Cyberkinesis)",
+  "Psychic (Dimensional Phase)", "Psychic (Dimensional Shift)", "Psychic (Domination)",
+  "Psychic (Drain Ability (STR))", "Psychic (Drain Ability (DEX))", "Psychic (Drain Ability (CON))",
+  "Psychic (Drain Ability (INT))", "Psychic (Drain Ability (WIS))", "Psychic (Drain Ability (CHA))",
+  "Psychic (Drain Emotion)", "Psychic (Drain Power)", "Psychic (Drain Vitality)",
+  "Psychic (Dreamwalk)", "Psychic (Electrokinesis)", "Psychic (Empathic Projection)",
+  "Psychic (Empathy)", "Psychic (Enhance Ability)", "Psychic (Enhance Senses)",
+  "Psychic (Illusion)", "Psychic (Life Drain)", "Psychic (Life Extension)",
+  "Psychic (Mental Contact)", "Psychic (Mind Reading)", "Psychic (Mind Switch)",
+  "Psychic (Photokinesis)", "Psychic (Precognition)", "Psychic (Psychic Blast)",
+  "Psychic (Psychic Healing)", "Psychic (Psychic Sense)", "Psychic (Psychic Shield)",
+  "Psychic (Psychic Static)", "Psychic (Psychic Surgery)", "Psychic (Psychic Weapon)",
+  "Psychic (Psychometry)", "Psychic (Pyrokinesis)", "Psychic (Remote Viewing)",
+  "Psychic (Sense Minds)", "Psychic (Sleep)", "Psychic (Suggestion)",
+  "Psychic (Telekinesis)", "Psychic (Telekinetic Blast)", "Psychic (Telekinetic Grip)",
+  "Psychic (Telekinetic Shield)", "Psychic (Teleport)",
+]
+page = 16
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychometabolism" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Balance", is_type = false, min_ranks = 8 },
+    { name = "Concentration", is_type = false, min_ranks = 8 },
+    { name = "Psychic (Body Control)", is_type = false, min_ranks = 8 },
+  ], min_count = 3 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Psychic Adept", min_level = 1 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "improved_unarmed_strike" }, ignore_prerequisites = true }, source = { source = "the_psychics_handbook", reason = "Psychic Adept 1st-level Psychic Strike" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Psychic Adept", min_level = 1 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "the_psychics_handbook", entity_type = "feat", key = "psychic_stamina" }, ignore_prerequisites = true }, source = { source = "the_psychics_handbook", reason = "Psychic Adept 1st-level Psychic Stamina" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Psychic Adept", min_level = 2 } }], min_count = 1 } }, action = { action = "modify_formula", target = "COMBAT.AC", expression = "max(WIS,0)", bonus_type = "Dodge", source = { source = "the_psychics_handbook", reason = "Psychic Adept Battlemind" } }, source = { source = "the_psychics_handbook", reason = "Psychic Adept 2nd-level Battlemind" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Psychic Adept", min_level = 4 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "the_psychics_handbook", entity_type = "feat", key = "mind_over_matter" }, ignore_prerequisites = true }, source = { source = "the_psychics_handbook", reason = "Psychic Adept 4th-level Mind Over Matter" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gain no additional weapon or armor proficiencies." },
+  { level = 1, name = "Psychic Stamina", summary = "Gain Psychic Stamina as a bonus feat, ignoring prerequisites." },
+  { level = 1, name = "Psychic Strike", summary = "Gain Improved Unarmed Strike and deal unarmed damage as a Monk of equal level (stacking with Monk levels); spend 5 strain per attack to resolve an unarmed strike as a touch attack ignoring armor bonus." },
+  { level = 2, name = "Battlemind", summary = "Add Wisdom bonus (if positive) as a dodge bonus to AC, stacking with the Monk AC bonus." },
+  { level = 3, name = "Body Equilibrium", summary = "Mentally adjust body weight to walk across sand, snow, quicksand, or water without sinking while moving at least 5 ft./round, and avoid detection by tremorsense." },
+  { level = 3, name = "Perfect Balance", summary = "Use accelerated movement on Balance and Climb checks at no penalty (1 check/round), and retain AC without attackers gaining bonuses while balancing or climbing." },
+  { level = 4, name = "Mind Over Matter", summary = "Gain Mind Over Matter as a bonus feat, ignoring prerequisites." },
+  { level = 5, name = "Psychic Leap", summary = "Make standing Jump checks without a 20-ft. running start at normal DC." },
+  { level = 6, name = "Psychic Speed (Su)", summary = "Full-round action (including movement): multiply base speed by 10 and jump distances by 5 for 1 round (Strain 5)." },
+  { level = 7, name = "Improved Body Control", summary = "Always treated as taking 10 on Psychic (Body Control) checks and use Body Control as a move action rather than a full-round action." },
+  { level = 8, name = "Improved Ability Enhancement", summary = "Use Psychic (Enhance Ability) as a move action rather than a standard action and take 10 even while distracted or under duress." },
+  { level = 9, name = "Timeless Body", summary = "No longer take ability score penalties for aging and cannot be magically aged (aging bonuses still accrue)." },
+  { level = 10, name = "Body Mastery", summary = "Take 10 on any Psychometabolism psychic skill check even while distracted or under duress." },
+]
+
+[[classes]]
+id = "Psychic Healer"
+name = "Psychic Healer"
+zh_name = "通灵医者"
+description = "10-level psychometabolic physician gaining +3 Healing Focus, halved Psychic Healing strain, free ailment-curing feats, negative-level Restoration, Heal Mastery, automatic Maximize Healing, Regeneration, and Raise Dead."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 6
+class_skills = [
+  "Concentration",
+  "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)",
+  "Heal", "Intimidate",
+  "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)",
+  "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)",
+  "Knowledge (Nobility and Royalty)", "Knowledge (Psychic)", "Knowledge (Religion)",
+  "Knowledge (Spirits) (Psychic's Handbook)", "Knowledge (The Planes)",
+  "Listen", "Profession", "Search", "Sense Motive", "Spot",
+  "Psychic (Adaptation)", "Psychic (Body Control)",
+  "Psychic (Drain Ability (STR))", "Psychic (Drain Ability (DEX))", "Psychic (Drain Ability (CON))",
+  "Psychic (Drain Ability (INT))", "Psychic (Drain Ability (WIS))", "Psychic (Drain Ability (CHA))",
+  "Psychic (Drain Power)", "Psychic (Drain Vitality)", "Psychic (Enhance Ability)",
+  "Psychic (Enhance Senses)", "Psychic (Life Drain)", "Psychic (Life Extension)",
+  "Psychic (Psychic Healing)",
+]
+page = 17
+requirements = [
+  { any = [
+    { all = [
+      { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+      { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychometabolism" }], excluded = [], min_count = 1 } },
+    ] },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Wild Talent (Psychic's Handbook)" }], excluded = [], min_count = 1 } },
+  ] },
+  { skill_ranks = { specs = [
+    { name = "Heal", is_type = false, min_ranks = 6 },
+    { name = "Psychic (Psychic Healing)", is_type = false, min_ranks = 6 },
+  ], min_count = 2 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Psychic Healer", min_level = 1 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "SKILL.Psychic (Psychic Healing)", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Competence", source = { source = "the_psychics_handbook", reason = "Psychic Healer Healing Focus" } } }, source = { source = "the_psychics_handbook", reason = "Psychic Healer 1st-level Healing Focus" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Psychic Healer", min_level = 3 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "the_psychics_handbook", entity_type = "feat", key = "cure_disease" }, ignore_prerequisites = true }, source = { source = "the_psychics_handbook", reason = "Psychic Healer 3rd-level Cure Disease" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Psychic Healer", min_level = 3 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "the_psychics_handbook", entity_type = "feat", key = "cure_poison" }, ignore_prerequisites = true }, source = { source = "the_psychics_handbook", reason = "Psychic Healer 3rd-level Cure Poison" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Psychic Healer", min_level = 4 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "the_psychics_handbook", entity_type = "feat", key = "cure_blindness/deafness" }, ignore_prerequisites = true }, source = { source = "the_psychics_handbook", reason = "Psychic Healer 4th-level Cure Blindness/Deafness" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gain no additional weapon or armor proficiencies." },
+  { level = 1, name = "Healing Focus", summary = "+3 competence bonus on all Psychic (Psychic Healing) checks." },
+  { level = 2, name = "Reduced Strain (Psychic Healing)", summary = "Apply Reduced Strain to Psychic (Psychic Healing), halving its normal strain cost." },
+  { level = 3, name = "Cure Disease and Poison", summary = "Gain Cure Disease and Cure Poison as bonus feats." },
+  { level = 4, name = "Cure Blindness/Deafness", summary = "Gain Cure Blindness/Deafness as a bonus feat." },
+  { level = 5, name = "Restoration", summary = "Remove 1 negative level per 5 points of a Psychic (Psychic Healing) check result, or restore 1 drained level lost within [Psychic Healing ranks] days (Strain 10)." },
+  { level = 6, name = "Heal Mastery", summary = "Always take 10 on Heal checks even under distraction, tend up to 12 patients in long-term care, and a successful first-aid Heal check restores a dying creature above -10 hp directly to 0 hp." },
+  { level = 7, name = "Maximize Healing", summary = "Automatically restore the maximum possible hit points or ability score points with every Psychic (Psychic Healing) check at no additional strain." },
+  { level = 8, name = "Psychic Healing Mastery", summary = "Take 10 on Psychic (Psychic Healing) checks even while distracted or under duress." },
+  { level = 9, name = "Regeneration (Su)", summary = "1 minute and a DC 20 Psychic (Psychic Healing) check restores severed body members as regenerate (1 round if touching, 2d10 rounds otherwise; Strain 15)." },
+  { level = 10, name = "Raise Dead (Su)", summary = "1 minute and a DC 25 Psychic (Psychic Healing) check (may take 10 over 10 minutes; cannot take 20) restores life to the dead as raise dead (Strain 25)." },
+]

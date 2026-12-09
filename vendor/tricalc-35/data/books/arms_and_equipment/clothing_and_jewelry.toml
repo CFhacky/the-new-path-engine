@@ -1,0 +1,788 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Arms and Equipment Guide — Chapter 2: Table 2–2 Clothing & Table 2–3 Jewelry
+# (pp. 29–31)
+# ==============================================================================
+
+[[equipment]]
+id = "Apron (Leather)"
+name = "Apron (Leather)"
+cost_gp = 0.3
+weight_lb = 2.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Heavy protective leather work apron."
+page = 29
+
+[[equipment]]
+id = "Baldric"
+name = "Baldric"
+cost_gp = 0.7
+weight_lb = 0.5
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Cross-shoulder leather weapon belt."
+page = 29
+
+[[equipment]]
+id = "Belt (Leather)"
+name = "Belt (Leather)"
+cost_gp = 0.2
+weight_lb = 0.0
+type_tags = ["Goods", "Clothing"]
+slot = "waist"
+summary = "Plain utilitarian leather waist belt."
+page = 29
+
+[[equipment]]
+id = "Belt (Fine)"
+name = "Belt (Fine)"
+cost_gp = 25.0
+weight_lb = 0.0
+type_tags = ["Goods", "Clothing"]
+slot = "waist"
+summary = "Tooled and ornamented fine court belt."
+page = 29
+
+[[equipment]]
+id = "Buckle (Plain)"
+name = "Buckle (Plain)"
+cost_gp = 0.2
+weight_lb = 0.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Simple iron or brass belt buckle."
+page = 29
+
+[[equipment]]
+id = "Buckle (Fancy)"
+name = "Buckle (Fancy)"
+cost_gp = 1.0
+weight_lb = 0.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Engraved decorative metal belt buckle."
+page = 29
+
+[[equipment]]
+id = "Boots (Low)"
+name = "Boots (Low)"
+cost_gp = 0.3
+weight_lb = 0.5
+type_tags = ["Goods", "Clothing"]
+slot = "feet"
+summary = "Ankle-high everyday leather boots."
+page = 29
+
+[[equipment]]
+id = "Boots (High)"
+name = "Boots (High)"
+cost_gp = 0.5
+weight_lb = 1.0
+type_tags = ["Goods", "Clothing"]
+slot = "feet"
+summary = "Knee-high sturdy leather travel boots."
+page = 29
+
+[[equipment]]
+id = "Boots (Hip/Wading)"
+name = "Boots (Hip/Wading)"
+cost_gp = 1.0
+weight_lb = 3.0
+type_tags = ["Goods", "Clothing"]
+slot = "feet"
+summary = "Thigh-high greased waterproof wading boots."
+page = 29
+
+[[equipment]]
+id = "Boots (Riding)"
+name = "Boots (Riding)"
+cost_gp = 1.0
+weight_lb = 1.0
+type_tags = ["Goods", "Clothing"]
+slot = "feet"
+summary = "Heeled cavalry riding boots designed for stirrups."
+page = 29
+
+[[equipment]]
+id = "Breeches (Sackcloth)"
+name = "Breeches (Sackcloth)"
+cost_gp = 0.05
+weight_lb = 1.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Coarse sackcloth peasant trousers."
+page = 29
+
+[[equipment]]
+id = "Breeches (Cotton)"
+name = "Breeches (Cotton)"
+cost_gp = 0.1
+weight_lb = 1.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Simple woven cotton breeches."
+page = 29
+
+[[equipment]]
+id = "Breeches (Woolen)"
+name = "Breeches (Woolen)"
+cost_gp = 0.5
+weight_lb = 1.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Warm woven wool breeches."
+page = 29
+
+[[equipment]]
+id = "Breeches (Leather)"
+name = "Breeches (Leather)"
+cost_gp = 0.8
+weight_lb = 1.5
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Rugged cured-leather riding or work breeches."
+page = 29
+
+[[equipment]]
+id = "Breeches (Velvet)"
+name = "Breeches (Velvet)"
+cost_gp = 4.0
+weight_lb = 1.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Tailored velvet court breeches."
+page = 29
+
+[[equipment]]
+id = "Breeches (Silk)"
+name = "Breeches (Silk)"
+cost_gp = 8.0
+weight_lb = 0.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Fine lightweight silk trousers."
+page = 29
+
+[[equipment]]
+id = "Bustle"
+name = "Bustle"
+cost_gp = 5.0
+weight_lb = 1.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Structured frame undergarment supporting a formal gown."
+page = 29
+
+[[equipment]]
+id = "Cape (Half-Cape)"
+name = "Cape (Half-Cape)"
+cost_gp = 0.1
+weight_lb = 1.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Short shoulder-draped half-cape."
+page = 29
+
+[[equipment]]
+id = "Cape (Full Cape)"
+name = "Cape (Full Cape)"
+cost_gp = 1.0
+weight_lb = 3.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Full-length tailored outer cape."
+page = 29
+
+[[equipment]]
+id = "Chemise (Sackcloth)"
+name = "Chemise (Sackcloth)"
+cost_gp = 0.08
+weight_lb = 0.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Coarse sackcloth shift undergarment."
+page = 29
+
+[[equipment]]
+id = "Chemise (Linen)"
+name = "Chemise (Linen)"
+cost_gp = 0.1
+weight_lb = 0.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Light woven linen shift undergarment."
+page = 29
+
+[[equipment]]
+id = "Chemise (Silk)"
+name = "Chemise (Silk)"
+cost_gp = 6.0
+weight_lb = 0.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Luxurious silk shift undergarment."
+page = 29
+
+[[equipment]]
+id = "Coat (Cotton)"
+name = "Coat (Cotton)"
+cost_gp = 0.6
+weight_lb = 2.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Light cotton coat, jacket, or jerkin (+5 sp for removable sleeves)."
+page = 29
+
+[[equipment]]
+id = "Coat (Leather)"
+name = "Coat (Leather)"
+cost_gp = 1.0
+weight_lb = 3.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Weather-resistant leather coat or jerkin."
+page = 29
+
+[[equipment]]
+id = "Coat (Winter Wool)"
+name = "Coat (Winter Wool)"
+cost_gp = 1.0
+weight_lb = 3.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Heavy woolen winter coat or jacket."
+page = 29
+
+[[equipment]]
+id = "Coat (Velvet)"
+name = "Coat (Velvet)"
+cost_gp = 8.0
+weight_lb = 1.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Plush velvet formal jacket or coat."
+page = 29
+
+[[equipment]]
+id = "Coat (Silk)"
+name = "Coat (Silk)"
+cost_gp = 10.0
+weight_lb = 1.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Tailored silk court coat or jacket."
+page = 29
+
+[[equipment]]
+id = "Coat (Fur)"
+name = "Coat (Fur)"
+cost_gp = 50.0
+weight_lb = 6.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Thick fur-lined luxury winter coat."
+page = 29
+
+[[equipment]]
+id = "Cloak (Cotton)"
+name = "Cloak (Cotton)"
+cost_gp = 0.3
+weight_lb = 2.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Simple hooded cotton travel cloak."
+page = 29
+
+[[equipment]]
+id = "Cloak (Wool)"
+name = "Cloak (Wool)"
+cost_gp = 0.5
+weight_lb = 3.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Warm hooded woolen travel cloak."
+page = 29
+
+[[equipment]]
+id = "Cloak (Fur)"
+name = "Cloak (Fur)"
+cost_gp = 20.0
+weight_lb = 6.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Heavy fur winter cloak."
+page = 29
+
+[[equipment]]
+id = "Codpiece"
+name = "Codpiece"
+cost_gp = 6.0
+weight_lb = 0.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Padded or ornamented court breeches gusset."
+page = 29
+
+[[equipment]]
+id = "Corset"
+name = "Corset"
+cost_gp = 25.0
+weight_lb = 4.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Whalebone- or steel-stayed laced bodice."
+page = 29
+
+[[equipment]]
+id = "Doublet (Cotton)"
+name = "Doublet (Cotton)"
+cost_gp = 0.1
+weight_lb = 0.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Simple cotton doublet or vest."
+page = 29
+
+[[equipment]]
+id = "Doublet (Leather)"
+name = "Doublet (Leather)"
+cost_gp = 0.3
+weight_lb = 0.5
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Supple leather doublet or vest."
+page = 29
+
+[[equipment]]
+id = "Doublet (Velvet)"
+name = "Doublet (Velvet)"
+cost_gp = 2.0
+weight_lb = 1.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Tailored velvet doublet or vest."
+page = 29
+
+[[equipment]]
+id = "Doublet (Brocade)"
+name = "Doublet (Brocade)"
+cost_gp = 8.0
+weight_lb = 1.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Richly woven brocade noble doublet."
+page = 29
+
+[[equipment]]
+id = "Dress (Peasant)"
+name = "Dress (Peasant)"
+cost_gp = 0.5
+weight_lb = 3.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Plain homespun peasant dress."
+page = 29
+
+[[equipment]]
+id = "Dress (Average)"
+name = "Dress (Average)"
+cost_gp = 0.8
+weight_lb = 5.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Everyday townsfolk dress."
+page = 29
+
+[[equipment]]
+id = "Dress (Fine)"
+name = "Dress (Fine)"
+cost_gp = 20.0
+weight_lb = 8.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Tailored merchant- or gentry-grade gown."
+page = 29
+
+[[equipment]]
+id = "Dress (Exquisite)"
+name = "Dress (Exquisite)"
+cost_gp = 75.0
+weight_lb = 10.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Elaborate aristocratic ball gown."
+page = 29
+
+[[equipment]]
+id = "Girdle (Mundane)"
+name = "Girdle (Mundane)"
+cost_gp = 0.6
+weight_lb = 1.0
+type_tags = ["Goods", "Clothing"]
+slot = "waist"
+summary = "Wide cloth or soft leather waist sash-girdle."
+page = 29
+
+[[equipment]]
+id = "Gloves (Canvas)"
+name = "Gloves (Canvas)"
+cost_gp = 0.05
+weight_lb = 0.0
+type_tags = ["Goods", "Clothing"]
+slot = "hands"
+summary = "Rough canvas work gloves."
+page = 29
+
+[[equipment]]
+id = "Gloves (Leather)"
+name = "Gloves (Leather)"
+cost_gp = 0.5
+weight_lb = 0.0
+type_tags = ["Goods", "Clothing"]
+slot = "hands"
+summary = "Durable leather work or riding gloves."
+page = 29
+
+[[equipment]]
+id = "Gloves (Mittens)"
+name = "Gloves (Mittens)"
+cost_gp = 0.8
+weight_lb = 0.0
+type_tags = ["Goods", "Clothing"]
+slot = "hands"
+summary = "Thick woolen or fur-lined winter mittens."
+page = 29
+
+[[equipment]]
+id = "Gloves (Silk)"
+name = "Gloves (Silk)"
+cost_gp = 15.0
+weight_lb = 0.0
+type_tags = ["Goods", "Clothing"]
+slot = "hands"
+summary = "Delicate tailored silk formal gloves."
+page = 29
+
+[[equipment]]
+id = "Hat (Broad-Brimmed)"
+name = "Hat (Broad-Brimmed)"
+cost_gp = 8.0
+weight_lb = 0.0
+type_tags = ["Goods", "Clothing"]
+slot = "head"
+summary = "Wide-brimmed felt or plumed cavalier hat."
+page = 29
+
+[[equipment]]
+id = "Hat (Fur-Trimmed)"
+name = "Hat (Fur-Trimmed)"
+cost_gp = 1.5
+weight_lb = 0.0
+type_tags = ["Goods", "Clothing"]
+slot = "head"
+summary = "Warm fur-trimmed cap or hat."
+page = 29
+
+[[equipment]]
+id = "Cap (Cotton)"
+name = "Cap (Cotton)"
+cost_gp = 0.08
+weight_lb = 0.0
+type_tags = ["Goods", "Clothing"]
+slot = "head"
+summary = "Simple soft cotton cap."
+page = 29
+
+[[equipment]]
+id = "Cap (Wool)"
+name = "Cap (Wool)"
+cost_gp = 0.1
+weight_lb = 0.0
+type_tags = ["Goods", "Clothing"]
+slot = "head"
+summary = "Knit woolen cap."
+page = 29
+
+[[equipment]]
+id = "Coif (Cloth)"
+name = "Coif (Cloth)"
+cost_gp = 0.2
+weight_lb = 0.0
+type_tags = ["Goods", "Clothing"]
+slot = "head"
+summary = "Close-fitting padded linen arming cap or coif."
+page = 29
+
+[[equipment]]
+id = "Fez"
+name = "Fez"
+cost_gp = 0.1
+weight_lb = 0.0
+type_tags = ["Goods", "Clothing"]
+slot = "head"
+summary = "Flat-topped cylindrical felt cap."
+page = 29
+
+[[equipment]]
+id = "Hood (Cotton)"
+name = "Hood (Cotton)"
+cost_gp = 0.05
+weight_lb = 0.0
+type_tags = ["Goods", "Clothing"]
+slot = "head"
+summary = "Separate light cotton hood and shoulder cowl."
+page = 29
+
+[[equipment]]
+id = "Hood (Wool)"
+name = "Hood (Wool)"
+cost_gp = 0.08
+weight_lb = 0.0
+type_tags = ["Goods", "Clothing"]
+slot = "head"
+summary = "Separate warm wool hood and shoulder cowl."
+page = 29
+
+[[equipment]]
+id = "Hood (Fur)"
+name = "Hood (Fur)"
+cost_gp = 1.0
+weight_lb = 0.0
+type_tags = ["Goods", "Clothing"]
+slot = "head"
+summary = "Thick fur winter hood."
+page = 29
+
+[[equipment]]
+id = "Turban"
+name = "Turban"
+cost_gp = 0.2
+weight_lb = 0.5
+type_tags = ["Goods", "Clothing"]
+slot = "head"
+summary = "Wrapped cloth head-cloth protecting against sun and dust."
+page = 29
+
+[[equipment]]
+id = "Loincloth"
+name = "Loincloth"
+cost_gp = 0.03
+weight_lb = 0.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Simple wrapped cloth breechclout."
+page = 29
+
+[[equipment]]
+id = "Nightshirt (Silk)"
+name = "Nightshirt (Silk)"
+cost_gp = 6.0
+weight_lb = 0.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Fine silk sleeping shirt."
+page = 29
+
+[[equipment]]
+id = "Robe (Sackcloth)"
+name = "Robe (Sackcloth)"
+cost_gp = 0.1
+weight_lb = 2.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Humble mendicant sackcloth robe."
+page = 29
+
+[[equipment]]
+id = "Robe (Cotton/Linen)"
+name = "Robe (Cotton/Linen)"
+cost_gp = 1.0
+weight_lb = 2.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Plain woven cotton or linen robe."
+page = 29
+
+[[equipment]]
+id = "Robe (Velvet)"
+name = "Robe (Velvet)"
+cost_gp = 3.0
+weight_lb = 3.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Rich velvet scholar's or courtier's robe."
+page = 29
+
+[[equipment]]
+id = "Robe (Silk)"
+name = "Robe (Silk)"
+cost_gp = 5.0
+weight_lb = 2.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Flowing tailored silk robe."
+page = 29
+
+[[equipment]]
+id = "Pads (Knee)"
+name = "Pads (Knee)"
+cost_gp = 0.3
+weight_lb = 0.5
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Strapped leather knee pads for crawling and spelunking."
+page = 29
+
+[[equipment]]
+id = "Pads (Elbow)"
+name = "Pads (Elbow)"
+cost_gp = 0.3
+weight_lb = 0.5
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Strapped leather elbow pads."
+page = 29
+
+[[equipment]]
+id = "Pads (Shin Guards)"
+name = "Pads (Shin Guards)"
+cost_gp = 0.4
+weight_lb = 0.5
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Padded leather lower-leg guards."
+page = 29
+
+[[equipment]]
+id = "Sash (Silk)"
+name = "Sash (Silk)"
+cost_gp = 4.0
+weight_lb = 0.0
+type_tags = ["Goods", "Clothing"]
+slot = "waist"
+summary = "Ornamental dyed silk waist or shoulder sash (cotton 5 cp, wool 1 sp)."
+page = 29
+
+[[equipment]]
+id = "Shirt (Cotton/Linen)"
+name = "Shirt (Cotton/Linen)"
+cost_gp = 0.1
+weight_lb = 0.5
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Everyday cotton or linen shirt (sackcloth 5 cp, velvet 5 gp, silk 10 gp)."
+page = 29
+
+[[equipment]]
+id = "Shoes (Leather)"
+name = "Shoes (Leather)"
+cost_gp = 0.3
+weight_lb = 1.0
+type_tags = ["Goods", "Clothing"]
+slot = "feet"
+summary = "Standard stitched leather shoes (slippers 1 sp, sandals/tabi 2 sp, dancing shoes 15 gp)."
+page = 29
+
+[[equipment]]
+id = "Skirt (Leather Warrior's)"
+name = "Skirt (Leather Warrior's)"
+cost_gp = 0.5
+weight_lb = 1.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Pleated or strapped heavy leather kilt/pteruges."
+page = 29
+
+[[equipment]]
+id = "Tabard"
+name = "Tabard"
+cost_gp = 0.5
+weight_lb = 0.5
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Sleeveless heraldic surcoat worn over clothing or armor."
+page = 29
+
+[[equipment]]
+id = "Toga (Silk)"
+name = "Toga (Silk)"
+cost_gp = 45.0
+weight_lb = 3.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Draped patrician silk toga (peasant cloth 8 sp, velvet 5 gp)."
+page = 29
+
+[[equipment]]
+id = "Tunic (Cotton)"
+name = "Tunic (Cotton)"
+cost_gp = 0.5
+weight_lb = 1.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Knee-length woven cotton tunic (sackcloth 5 cp, velvet 2 gp, silk 5 gp)."
+page = 29
+
+# --- Table 2–3: Mundane Jewelry & Accessories (6 representative entries, p. 30) ---
+
+[[equipment]]
+id = "Armband (Gold)"
+name = "Armband (Gold)"
+cost_gp = 10.0
+weight_lb = 0.0
+type_tags = ["Goods", "Jewelry"]
+slot = "arms"
+summary = "Unadorned plain gold armband (copper 1 sp, silver 1 gp, platinum 100 gp)."
+page = 30
+
+[[equipment]]
+id = "Bracelet (Gold)"
+name = "Bracelet (Gold)"
+cost_gp = 5.0
+weight_lb = 0.0
+type_tags = ["Goods", "Jewelry"]
+slot = "wrist"
+summary = "Plain gold wrist bracelet (copper 5 cp, silver 5 sp, platinum 50 gp)."
+page = 30
+
+[[equipment]]
+id = "Brooch (Gold)"
+name = "Brooch (Gold)"
+cost_gp = 10.0
+weight_lb = 0.0
+type_tags = ["Goods", "Jewelry"]
+slot = "neck"
+summary = "Plain gold cloak brooch (copper 1 sp, silver 1 gp, platinum 100 gp)."
+page = 30
+
+[[equipment]]
+id = "Headband (Gold)"
+name = "Headband (Gold)"
+cost_gp = 5.0
+weight_lb = 0.0
+type_tags = ["Goods", "Jewelry"]
+slot = "head"
+summary = "Plain gold circlet or fillet (copper 5 cp, silver 5 sp, platinum 50 gp)."
+page = 30
+
+[[equipment]]
+id = "Locket (Gold)"
+name = "Locket (Gold)"
+cost_gp = 15.0
+weight_lb = 0.0
+type_tags = ["Goods", "Jewelry"]
+slot = "neck"
+summary = "Hinged gold keepsake locket (copper 15 cp, silver 15 sp, platinum 150 gp)."
+page = 30
+
+[[equipment]]
+id = "Torc (Gold)"
+name = "Torc (Gold)"
+cost_gp = 25.0
+weight_lb = 1.0
+type_tags = ["Goods", "Jewelry"]
+slot = "neck"
+summary = "Twisted solid gold neck ring (copper 25 cp, silver 25 sp, platinum 250 gp)."
+page = 30

@@ -1,0 +1,763 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Races of Stone — Chapter 6: Feats (62 Net-New Feats, pp. 136–145)
+#
+# Cross-Book Canonical Deduplication Note:
+#   7 feats printed in Races of Stone were reprinted identically in later 3.5e
+#   supplements and are canonically defined in their later compilation books:
+#   - Deep Vision, Energize Armor, Focused Shield, Invest Armor -> complete_psionic
+#   - Goad -> complete_adventurer
+#   - Improved Weapon Familiarity -> complete_warrior
+#   - Tunnel Fighting -> dungeonscape
+# ==============================================================================
+
+[[feats]]
+id = "Ancestral Knowledge"
+name = "Ancestral Knowledge"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Dwarf" }, { kind = "name", value = "Dwarf" }, { kind = "pattern", value = "Dwarf%" }], min_count = 1 } },
+  { stat = { stat = "WIS", min = 15 } },
+]
+summary = "Make any Knowledge skill check untrained (even against DCs > 10), and apply your Wisdom modifier in place of Intelligence on all Knowledge checks."
+page = 136
+
+[[feats]]
+id = "Auspicious Marking"
+name = "Auspicious Marking"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Goliath" }, { kind = "name", value = "Goliath" }], min_count = 1 } },
+]
+summary = "Gain +2 bonus on all Charisma-based skill checks with other goliaths who can see your skin markings, and reroll any failed stabilization check 1/turn."
+page = 136
+
+[[feats]]
+id = "Axespike"
+name = "Axespike"
+feat_types = ["Style"]
+requirements = [
+  { armor_prof = { categories = ["heavy"] } },
+  { weapon_prof = { names = ["Greataxe", "Spiked Armor"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Heavy armor, greataxe & armor spikes proficiency, Weapon Focus (armor spikes). When making a full attack with a greataxe, make 1 extra off-hand attack with your armor spikes at -5 attack and +1/2 Str bonus to damage."
+page = 137
+
+[[feats]]
+id = "Battle Hardened"
+name = "Battle Hardened"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Dwarf" }, { kind = "name", value = "Dwarf" }, { kind = "pattern", value = "Dwarf%" }], min_count = 1 } },
+  { total_bab = { min = 4 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "COMBAT.INITIATIVE", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "races_of_stone", reason = "Battle Hardened" } } }, source = { source = "races_of_stone", reason = "Battle Hardened" } },
+]
+summary = "Gain +4 bonus on saving throws against fear effects and +2 bonus on initiative checks."
+page = 137
+
+[[feats]]
+id = "Burrow Friend"
+name = "Burrow Friend"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Gnome" }, { kind = "name", value = "Gnome" }, { kind = "pattern", value = "Gnome%" }], min_count = 1 } },
+  { stat = { stat = "CHA", min = 13 } },
+]
+summary = "Gain +2 bonus on Handle Animal and Wild Empathy checks with burrowing mammals, plus +Cha bonus extra daily uses of racial speak with animals (burrowing mammals)."
+page = 137
+
+[[feats]]
+id = "Clan Prestige"
+name = "Clan Prestige"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Dwarf" }, { kind = "name", value = "Dwarf" }, { kind = "pattern", value = "Dwarf%" }], min_count = 1 } },
+  { stat = { stat = "CHA", min = 13 } },
+]
+summary = "Gain +4 bonus on all Charisma-based skill checks when interacting with members of one chosen dwarven clan."
+page = 137
+
+[[feats]]
+id = "Craft Rune Circle"
+name = "Craft Rune Circle"
+feat_types = ["ItemCreation"]
+requirements = [
+  { character_level = { min = 5 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }, { spell_type = "Divine", min_level = 3 }, { spell_type = "Psionic", min_level = 3 }], count = 1 } },
+]
+summary = "Req: Caster level 5th. Craft or mend stationary magic rune circles whose prerequisites you meet (1 day per 1,000 gp base price, 1/2 price in raw materials, 1/25 price in XP; mending costs half)."
+page = 137
+
+[[feats]]
+id = "Deflective Armor"
+name = "Deflective Armor"
+feat_types = ["Psionic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Heavy Armor Optimization" }], excluded = [], min_count = 1 } },
+]
+summary = "While psionically focused and wearing heavy armor, your armor's AC bonus (including enhancement bonus) applies against touch attacks."
+page = 137
+
+[[feats]]
+id = "Divine Damage Reduction"
+name = "Divine Damage Reduction"
+feat_types = ["Divine"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { stat = { stat = "WIS", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Earth Sense" },
+    { kind = "name", value = "Earth's Warding" },
+  ], excluded = [], min_count = 2 } },
+]
+summary = "Req: Rebuke earth creatures ability. Standard action while touching the ground spends 1 rebuke earth creatures attempt to grant yourself DR 2/adamantine for 1 round per character level."
+page = 137
+
+[[feats]]
+id = "Divine Spellshield"
+name = "Divine Spellshield"
+feat_types = ["Divine"]
+summary = "Req: Rebuke earth creatures ability, racial bonus on saves vs. spells. Standard action while touching the ground spends 1 rebuke earth creatures attempt to grant allies within 30 ft. a +2 sacred bonus on saves vs. spells and SLAs for 1 round/character level."
+page = 137
+
+[[feats]]
+id = "Dwarven Armor Proficiency"
+name = "Dwarven Armor Proficiency"
+feat_types = ["Racial", "Fighter", "General"]
+summary = "Gain proficiency with battle plate, interlocking plate, interlocking scale, and mountain plate exotic armors (Fighter bonus feat)."
+page = 138
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "DwarvenArmorProficiencyActive", expression = "1" }, source = { source = "ros_w13", rule_id = "35e:ros_w13:feat:dwarven_armor_proficiency:dwarvenarmorproficiencyactive", reason = "Races of Stone p. 138" } },
+]
+
+[[feats]]
+id = "Earth Adept"
+name = "Earth Adept"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { stat = { stat = "WIS", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Earth Sense" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain +1 bonus on weapon damage rolls whenever both you and your target are touching the ground."
+page = 138
+
+[[feats]]
+id = "Earth Fist"
+name = "Earth Fist"
+feat_types = ["Racial", "Fighter"]
+requirements = [
+  { any = [
+    { race_matches = { specs = [
+      { kind = "subtype", value = "Dwarf" },
+      { kind = "subtype", value = "Gnome" },
+      { kind = "subtype", value = "Goliath" },
+      { kind = "name", value = "Goliath" },
+    ], min_count = 1 } },
+  ] },
+  { stat = { stat = "CON", min = 13 } },
+  { stat = { stat = "WIS", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Earth Sense" },
+    { kind = "name", value = "Improved Unarmed Strike" },
+  ], excluded = [], min_count = 2 } },
+]
+summary = "While touching the ground, your unarmed strikes overcome damage reduction as cold iron weapons (Fighter bonus feat)."
+page = 138
+
+[[feats]]
+id = "Earth Master"
+name = "Earth Master"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { stat = { stat = "WIS", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Earth Adept" },
+    { kind = "name", value = "Earth Sense" },
+  ], excluded = [], min_count = 2 } },
+]
+summary = "Gain +1 bonus on attack rolls whenever both you and your target are touching the ground."
+page = 138
+
+[[feats]]
+id = "Earth Power"
+name = "Earth Power"
+feat_types = ["Psionic"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { stat = { stat = "WIS", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Earth Sense" }], excluded = [], min_count = 1 } },
+]
+summary = "While psionically focused and standing on stone or unworked earth, manifest powers for 1 fewer power point (minimum 1 PP; inapplicable when expending psionic focus on the same manifestation)."
+page = 138
+
+[[feats]]
+id = "Earth Sense"
+name = "Earth Sense"
+feat_types = ["General"]
+summary = "While touching the ground, spend a move action to sense the count and direction (not exact square) of grounded creatures within 20 ft. ([Air] and [Aquatic] creatures cannot take this feat)."
+page = 138
+pending = ["Earth Sense: situational spell transformation/action semantics are not yet executable."]
+requirements = [
+  { not = { race_matches = { min_count = 1, specs = [{ kind = "subtype", value = "Air" }, { kind = "subtype", value = "Aquatic" }] } } },
+  { stat = { min = 13, stat = "CON" } },
+  { stat = { stat = "WIS", min = 13 } },
+]
+
+[[feats]]
+id = "Earth Spell"
+name = "Earth Spell"
+feat_types = ["General"]
+summary = "While standing on stone or unworked earth, Heighten Spell raises a spell's effective level by +1 extra level above the slot used and increases caster level by +N (where N = slot increase); excludes [Air], [Fire], and [Water] spells."
+page = 138
+spell_rule = "earth"
+requirements = [
+  { ability_requirement = { category = "FEAT", excluded = [], min_count = 2, wanted = [{ kind = "name", value = "Earth Sense" }, { kind = "name", value = "Heighten Spell" }] } },
+  { stat = { min = 13, stat = "CON" } },
+  { stat = { stat = "WIS", min = 13 } },
+]
+
+[[feats]]
+id = "Earth's Warding"
+name = "Earth's Warding"
+feat_types = ["Divine"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { stat = { stat = "WIS", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Earth Sense" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Rebuke earth creatures ability. Standard action while touching the ground spends 1 rebuke earth creatures attempt to increase your natural armor bonus by +2 for Con bonus minutes."
+page = 139
+
+[[feats]]
+id = "Enchanting Song"
+name = "Enchanting Song"
+feat_types = ["BardicMusic"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 5 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+  { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+]
+summary = "Req: Spell Focus (Enchantment), Bardic Music. Expend 1 daily Bardic Music use while casting an Enchantment spell to increase its caster level and save DC by +1."
+page = 139
+
+[[feats]]
+id = "Exotic Armor Proficiency"
+name = "Exotic Armor Proficiency"
+feat_types = ["General", "Fighter"]
+repeatable = true
+requirements = [
+  { armor_prof = { categories = ["light"] } },
+]
+summary = "Choose 1 specific exotic armor whose weight category (light, medium, or heavy) you are proficient with; wear that exotic armor without nonproficiency penalties (Fighter bonus feat)."
+page = 139
+
+[[feats]]
+id = "Exotic Shield Proficiency"
+name = "Exotic Shield Proficiency"
+feat_types = ["General", "Fighter"]
+repeatable = true
+requirements = [
+  { total_bab = { min = 1 } },
+  { shield_prof = { categories = ["light", "heavy"] } },
+]
+summary = "Choose 1 specific exotic shield (such as gnome battle cloak, extreme shield, gauntlet shield, or rider's shield); use it without shield nonproficiency penalties (Fighter bonus feat)."
+page = 139
+
+[[feats]]
+id = "Extra Silence"
+name = "Extra Silence"
+feat_types = ["Racial"]
+repeatable = true
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Whisper Gnome" }], min_count = 1 } },
+]
+summary = "Increase daily uses of your Whisper Gnome racial silence spell-like ability to 3 + Cha bonus/day (+3 additional uses/day each subsequent time taken)."
+page = 139
+
+[[feats]]
+id = "Fling Ally"
+name = "Fling Ally"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "STR", min = 19 } },
+  { any = [
+    { size_at_least = { size = "L" } },
+    { race_matches = { specs = [{ kind = "subtype", value = "Goliath" }, { kind = "name", value = "Goliath" }], min_count = 1 } },
+  ] },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Rock Hurling" }], excluded = [], min_count = 1 } },
+]
+summary = "Pick up a willing ally >= 1 size smaller (<= max load; move action) and throw them (1 std ranged touch vs. AC 5, no AoO for ally) with a 5-ft. range increment (15 ft. if >= 2 sizes smaller; 20/40 ft. with Improved Rock Hurling; max 5 increments)."
+page = 139
+
+[[feats]]
+id = "Fling Enemy"
+name = "Fling Enemy"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "STR", min = 19 } },
+  { any = [
+    { size_at_least = { size = "L" } },
+    { race_matches = { specs = [{ kind = "subtype", value = "Goliath" }, { kind = "name", value = "Goliath" }], min_count = 1 } },
+  ] },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Rock Hurling" }], excluded = [], min_count = 1 } },
+]
+summary = "While grappling a foe <= max load, spend 1 standard action and win an opposed grapple check to hurl the foe 10 ft. per 5 points by which you win (capped by Fling Ally max range; foe lands prone without provoking AoOs)."
+page = 140
+
+[[feats]]
+id = "Gnome Foe Killer"
+name = "Gnome Foe Killer"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Gnome" }, { kind = "name", value = "Gnome" }, { kind = "pattern", value = "Gnome%" }], min_count = 1 } },
+]
+summary = "Gain +2 racial bonus on weapon damage rolls against kobolds and goblinoids."
+page = 140
+
+[[feats]]
+id = "Greater Heavy Armor Optimization"
+name = "Greater Heavy Armor Optimization"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 8 } },
+  { armor_prof = { categories = ["heavy"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Heavy Armor Optimization" }], excluded = [], min_count = 1 } },
+]
+summary = "While wearing heavy armor, reduce armor check penalty by an additional 2 (total -3 reduction) and increase armor bonus to AC by an additional +1 (total +2 AC; Fighter bonus feat)."
+page = 141
+
+[[feats]]
+id = "Heavy Armor Optimization"
+name = "Heavy Armor Optimization"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 4 } },
+  { armor_prof = { categories = ["heavy"] } },
+]
+summary = "While wearing heavy armor, reduce its armor check penalty by 1 and increase its armor bonus to AC by +1 (Fighter bonus feat)."
+page = 141
+
+[[feats]]
+id = "Heavy Lithoderms"
+name = "Heavy Lithoderms"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Goliath" }, { kind = "name", value = "Goliath" }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_stone", reason = "Heavy Lithoderms" } } }, source = { source = "races_of_stone", reason = "Heavy Lithoderms" } },
+]
+summary = "Stony dermal growths grant a +1 natural armor bonus to AC."
+page = 141
+
+[[feats]]
+id = "Improved Rock Hurling"
+name = "Improved Rock Hurling"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "STR", min = 23 } },
+  { any = [
+    { size_at_least = { size = "L" } },
+    { race_matches = { specs = [{ kind = "subtype", value = "Goliath" }, { kind = "name", value = "Goliath" }], min_count = 1 } },
+  ] },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Rock Hurling" }], excluded = [], min_count = 1 } },
+]
+summary = "Hurl 40–50 lb. Small rocks with an 80-ft. range increment (max 5 increments, 2d6 + Str bludgeoning damage) and +1 attack bonus with thrown rocks."
+page = 141
+
+[[feats]]
+id = "Inspire Spellpower"
+name = "Inspire Spellpower"
+feat_types = ["BardicMusic"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 8 }], min_count = 1 } },
+  { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+]
+summary = "Su: Expend 1 daily Bardic Music use as a standard action to grant allied spellcasters who hear you +1 effective caster level while you perform and for 5 rounds thereafter (excludes self; mind-affecting)."
+page = 141
+
+[[feats]]
+id = "Knockback"
+name = "Knockback"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { any = [
+    { size_at_least = { size = "L" } },
+    { race_matches = { specs = [{ kind = "subtype", value = "Goliath" }, { kind = "name", value = "Goliath" }], min_count = 1 } },
+  ] },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Improved Bull Rush" },
+    { kind = "name", value = "Power Attack" },
+  ], excluded = [], min_count = 2 } },
+]
+summary = "On a melee hit while using Power Attack, make a free bull rush attempt without provoking AoOs or moving with the target, adding your Power Attack penalty (doubled if wielding a two-handed weapon) to the Strength check (Fighter bonus feat)."
+page = 142
+
+[[feats]]
+id = "Markings of the Blessed"
+name = "Markings of the Blessed"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Goliath" }, { kind = "name", value = "Goliath" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Auspicious Marking" }], excluded = [], min_count = 1 } },
+]
+summary = "3/day roll 2d20 and take the better result on any saving throw."
+page = 142
+
+[[feats]]
+id = "Markings of the Hunter"
+name = "Markings of the Hunter"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Goliath" }, { kind = "name", value = "Goliath" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Auspicious Marking" }], excluded = [], min_count = 1 } },
+]
+summary = "Roll 2d20 and take the better result on every initiative check."
+page = 142
+
+[[feats]]
+id = "Markings of the Magi"
+name = "Markings of the Magi"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Goliath" }, { kind = "name", value = "Goliath" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Auspicious Marking" }], excluded = [], min_count = 1 } },
+]
+summary = "3/day roll 2d20 and take the better result on a caster level check."
+page = 142
+
+[[feats]]
+id = "Markings of the Maker"
+name = "Markings of the Maker"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Goliath" }, { kind = "name", value = "Goliath" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Auspicious Marking" }], excluded = [], min_count = 1 } },
+]
+summary = "3/day roll 2d20 and take the better result on any skill check."
+page = 142
+
+[[feats]]
+id = "Markings of the Warrior"
+name = "Markings of the Warrior"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Goliath" }, { kind = "name", value = "Goliath" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Auspicious Marking" }], excluded = [], min_count = 1 } },
+]
+summary = "3/day roll 2d20 and take the better result on an attack roll."
+page = 142
+
+[[feats]]
+id = "Metamagic Song"
+name = "Metamagic Song"
+feat_types = ["BardicMusic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 2 } },
+  { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+]
+summary = "When spontaneously casting a metamagic-enhanced arcane spell (except Silent Spell), spend daily Bardic Music uses equal to the total metamagic level adjustment instead of using a higher-level slot (effective level cannot exceed max castable spell level; no cost splitting)."
+page = 142
+
+[[feats]]
+id = "Misleading Song"
+name = "Misleading Song"
+feat_types = ["BardicMusic"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 5 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+  { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+]
+summary = "Req: Spell Focus (Illusion), Bardic Music. Expend 1 daily Bardic Music use while casting an Illusion spell to increase its caster level and save DC by +1."
+page = 142
+
+[[feats]]
+id = "Moradin's Smile"
+name = "Moradin's Smile"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Dwarf" }, { kind = "name", value = "Dwarf" }, { kind = "pattern", value = "Dwarf%" }], min_count = 1 } },
+]
+summary = "Gain +2 bonus on all Charisma-based skill checks."
+page = 142
+
+[[feats]]
+id = "Mountain Warrior"
+name = "Mountain Warrior"
+feat_types = ["General", "Fighter"]
+summary = "From higher ground, gain +1 melee damage (in addition to +1 melee attack) and +1 ranged attack; foes on higher ground lose their +1 melee attack bonus against you; gain +2 Balance on steep slopes (Fighter bonus feat)."
+page = 142
+requirements = [
+  { skill_ranks = { specs = [{ name = "Survival", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "MountainWarriorHighGroundBonus", expression = "1" }, source = { source = "ros_w10", rule_id = "35e:ros_w10:feat:mountain_warrior:mountainwarriorhighgroundbonus", reason = "Races of Stone p. 142" } },
+]
+
+[[feats]]
+id = "Natural Trickster"
+name = "Natural Trickster"
+feat_types = ["Racial"]
+repeatable = true
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Gnome" }, { kind = "name", value = "Gnome" }, { kind = "pattern", value = "Gnome%" }], min_count = 1 } },
+  { stat = { stat = "CHA", min = 13 } },
+]
+summary = "Gain 1/day SLA (CL 1st, DC 10 + Cha mod + spell level) chosen from disguise self, silent image, or ventriloquism (may be taken up to 3 times, selecting a different spell each time)."
+page = 143
+
+[[feats]]
+id = "Pierce the Darkness"
+name = "Pierce the Darkness"
+feat_types = ["Divine"]
+requirements = [
+  { vision = { specs = [{ kind = "Darkvision", distance = { min = 1 } }], min_count = 1 } },
+  { special_ability = { prefixes = ["Turn Undead"], min_count = 1 } },
+]
+summary = "Standard action spends 1 Turn Undead attempt to double your darkvision range for 1 minute per character level."
+page = 143
+
+[[feats]]
+id = "Piercing Sight"
+name = "Piercing Sight"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Gnome" }, { kind = "name", value = "Gnome" }, { kind = "pattern", value = "Gnome%" }], min_count = 1 } },
+]
+summary = "Gain +4 bonus on saving throws to disbelieve illusions."
+page = 143
+
+[[feats]]
+id = "Powerful Wild Shape"
+name = "Powerful Wild Shape"
+feat_types = ["Wild"]
+requirements = [
+  { special_ability = { prefixes = ["Wild Shape"], min_count = 1 } },
+  { special_ability = { prefixes = ["Powerful Build"], min_count = 1 } },
+]
+summary = "Retain your Powerful Build racial trait while in Wild Shape, counting as 1 size larger when advantageous for opposed checks/special attacks and dealing natural weapon damage as 1 size category larger."
+page = 143
+
+[[feats]]
+id = "Rampaging Bull Rush"
+name = "Rampaging Bull Rush"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { size_at_least = { size = "L" } },
+    { race_matches = { specs = [{ kind = "subtype", value = "Goliath" }, { kind = "name", value = "Goliath" }], min_count = 1 } },
+  ] },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Bull Rush" }], excluded = [], min_count = 1 } },
+  { special_ability = { prefixes = ["Rage", "Mountain Rage"], min_count = 1 } },
+]
+summary = "While raging, take an optional -4 penalty on your bull rush Strength check; if you push the opponent back >= 5 ft., it is knocked prone at the end of the bull rush."
+page = 143
+
+[[feats]]
+id = "Reckless Rage"
+name = "Reckless Rage"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { special_ability = { prefixes = ["Rage", "Mountain Rage"], min_count = 1 } },
+]
+summary = "Whenever you rage, gain an additional +2 Strength and +2 Constitution while taking an additional -2 AC penalty (stacks with Rage, Greater Rage, Mighty Rage, and Mountain Rage)."
+page = 143
+
+[[feats]]
+id = "Rock Hurling"
+name = "Rock Hurling"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "STR", min = 19 } },
+  { any = [
+    { size_at_least = { size = "L" } },
+    { race_matches = { specs = [{ kind = "subtype", value = "Goliath" }, { kind = "name", value = "Goliath" }], min_count = 1 } },
+  ] },
+]
+summary = "Hurl 40–50 lb. Small rocks proficiently as a standard/iterative thrown attack with a 15-ft. range increment (max 5 increments), dealing 2d6 + Str bludgeoning damage."
+page = 143
+
+[[feats]]
+id = "Roots of the Mountain"
+name = "Roots of the Mountain"
+feat_types = ["Divine"]
+summary = "Req: Rebuke earth creatures ability, Stability racial trait. Standard action while touching the ground spends 1 rebuke earth creatures attempt to become completely immovable for 1 round/character level (dismissible free action; auto-win bull rush/trip/grapple-move checks and immune to forced movement, including fear flight, while unable to move even 5 ft.)."
+page = 143
+
+[[feats]]
+id = "Shielded Axe"
+name = "Shielded Axe"
+feat_types = ["Style"]
+requirements = [
+  { shield_prof = { categories = ["buckler", "light", "heavy"] } },
+  { weapon_prof = { names = ["Dwarven Waraxe", "Handaxe"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+]
+summary = "When making a full attack with a dwarven waraxe in your primary hand and a handaxe in your off hand, retain your buckler's shield AC bonus and take no -1 buckler attack penalty."
+page = 144
+
+[[feats]]
+id = "Shielded Casting"
+name = "Shielded Casting"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { shield_prof = { categories = ["light", "heavy"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Casting" }], excluded = [], min_count = 1 } },
+]
+summary = "While holding a ready light, heavy, or tower shield with which you are proficient, casting spells in combat does not provoke attacks of opportunity."
+page = 144
+
+[[feats]]
+id = "Shielded Manifesting"
+name = "Shielded Manifesting"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { shield_prof = { categories = ["light", "heavy"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Manifestation" }], excluded = [], min_count = 1 } },
+]
+summary = "While holding a ready light, heavy, or tower shield with which you are proficient, manifesting psionic powers in combat does not provoke attacks of opportunity."
+page = 144
+
+[[feats]]
+id = "Silencing Strike"
+name = "Silencing Strike"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Whisper Gnome" }], min_count = 1 } },
+  { special_ability = { prefixes = ["Sneak Attack"], min_count = 1 } },
+]
+summary = "Declare before a melee attack and expend 1 daily racial silence use; if you hit and deal sneak attack damage, target emanates a no-save supernatural silence field (20-ft. radius) for 1 round per character level (dismissible as 1 std)."
+page = 144
+
+[[feats]]
+id = "Spellrazor"
+name = "Spellrazor"
+feat_types = ["Style"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { weapon_prof = { names = ["Gnome Quickrazor"] } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Combat Casting" },
+    { kind = "name", value = "Two-Weapon Fighting" },
+  ], excluded = [], min_count = 2 } },
+]
+summary = "As a full-round action, cast a melee touch spell, deliver its melee touch attack, and make 1 off-hand melee attack with a gnome quickrazor."
+page = 144
+
+[[feats]]
+id = "Steady Concentration"
+name = "Steady Concentration"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 8 }], min_count = 1 } },
+]
+summary = "Always allowed to take 10 on Concentration checks, even while distracted or threatened in combat."
+page = 144
+
+[[feats]]
+id = "Steady Mountaineer"
+name = "Steady Mountaineer"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { race_matches = { specs = [{ kind = "subtype", value = "Goliath" }, { kind = "name", value = "Goliath" }], min_count = 1 } },
+    { skill_ranks = { specs = [
+      { name = "Climb", is_type = false, min_ranks = 8 },
+      { name = "Jump", is_type = false, min_ranks = 8 },
+    ], min_count = 2 } },
+  ] },
+]
+summary = "Always allowed to take 10 on Climb and Jump checks, even while distracted or threatened."
+page = 144
+
+[[feats]]
+id = "Stone Form"
+name = "Stone Form"
+feat_types = ["Wild"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { special_ability = { prefixes = ["Wild Shape"], min_count = 1 } },
+]
+summary = "Spend 1 Wild Shape use as a standard action to assume a stony form granting +4 base natural armor (keeping enhancement bonuses), +4 Fortitude saves vs. poison, and a slam attack dealing morningstar damage for your size (1d6 Small, 1d8 Medium, 2d6 Large)."
+page = 144
+
+[[feats]]
+id = "Stone Rage"
+name = "Stone Rage"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { stat = { stat = "WIS", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Earth Sense" }], excluded = [], min_count = 1 } },
+  { special_ability = { prefixes = ["Rage", "Mountain Rage"], min_count = 1 } },
+]
+summary = "Beginning a rage while touching the ground grants +1 enhancement bonus to natural armor for the duration of the rage."
+page = 144
+
+[[feats]]
+id = "Stoneback"
+name = "Stoneback"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { shield_prof = { categories = ["light", "heavy"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Tunnel Fighting" }], excluded = [], min_count = 1 } },
+]
+summary = "Cannot be flanked while holding a ready proficient shield and keeping one full side of your space against a solid wall (Fighter bonus feat)."
+page = 144
+
+[[feats]]
+id = "Titan Fighting"
+name = "Titan Fighting"
+feat_types = ["Racial", "Fighter"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Dodge, racial dodge AC bonus vs. giants. Designating a foe >= 1 size category larger than you with Dodge grants your racial +4 dodge AC bonus vs. giants against that foe instead of +1 regardless of its creature type (Fighter bonus feat)."
+page = 145
+
+[[feats]]
+id = "Trivial Knowledge"
+name = "Trivial Knowledge"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Gnome" }, { kind = "name", value = "Gnome" }, { kind = "pattern", value = "Gnome%" }], min_count = 1 } },
+  { stat = { stat = "INT", min = 13 } },
+]
+summary = "Roll twice and use the higher result on all Knowledge checks and Bardic Knowledge checks."
+page = 145
+
+[[feats]]
+id = "Tunnel Riding"
+name = "Tunnel Riding"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Mounted Combat" },
+    { kind = "name", value = "Tunnel Fighting" },
+  ], excluded = [], min_count = 2 } },
+]
+summary = "Neither you nor your mount suffer squeezing penalties on attack rolls or AC when squeezing through tight underground passages."
+page = 145
+
+[[feats]]
+id = "Turtle Dart"
+name = "Turtle Dart"
+feat_types = ["Style"]
+requirements = [
+  { weapon_prof = { names = ["Short Sword"] } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Exotic Armor Proficiency" },
+    { kind = "name", value = "Weapon Focus" },
+  ], excluded = [], min_count = 2 } },
+]
+summary = "Req: Exotic Armor Proficiency (battle plate or mountain plate), Exotic Shield Proficiency (extreme shield) or Tower Shield Proficiency, Weapon Focus (short sword). While wearing exotic heavy armor and an extreme or tower shield, moving away from any foe you attacked with your short sword that round provokes no AoOs from that foe."
+page = 145

@@ -1,0 +1,533 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Dragon Magic — Chapter 1: Dragonblood Subraces (12 Playable PC Races, pp. 6–10)
+# ==============================================================================
+
+[[races]]
+id = "Silverbrow Human"
+name = "Silverbrow Human"
+species_family = "Human"
+branch_axis = "dragonblood"
+counts_as = ["Human", "Dragonblood"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Dragonblood", "Human"]
+favored_class = "Any"
+bonus_first_level_feat = true
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Disguise", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dragon_magic", reason = "Silverbrow Human Disguise Aptitude" } } }, source = { source = "dragon_magic", reason = "Silverbrow Human Disguise Aptitude" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Feather Fall (Sp, 1/day + 1/5 HD, CL = character level)" }, source = { source = "dragon_magic", reason = "Silverbrow Human racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Disguise Aptitude (Disguise always a class skill)" }, source = { source = "dragon_magic", reason = "Silverbrow Human racial trait" } },
+]
+summary = "Medium Humanoid (Dragonblood, Human); speed 30 ft.; 1 bonus feat at 1st level (no bonus skill points); Feather Fall (Sp: 1/day + 1/day per 5 HD, CL = character level); +2 racial bonus on Disguise checks and Disguise is always a class skill; Favored Class: Any; LA +0."
+page = 6
+
+[[races]]
+id = "Deepwyrm Drow"
+name = "Deepwyrm Drow"
+species_family = "Elf"
+branch_axis = "dragonblood"
+counts_as = ["Elf", "Drow", "Dragonblood"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Dragonblood", "Elf"]
+ability_adjustments = { DEX = 2, CON = -2, INT = 2, CHA = 2 }
+favored_class = "Wizard"
+vision = ["Darkvision (120 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dragon_magic", reason = "Deepwyrm Drow Bluff bonus" } } }, source = { source = "dragon_magic", reason = "Deepwyrm Drow Bluff bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Search,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dragon_magic", reason = "Elven keen senses" } } }, source = { source = "dragon_magic", reason = "Elven keen senses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell Resistance (11 + class levels)" }, source = { source = "dragon_magic", reason = "Deepwyrm Drow SR" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Light Blindness" }, source = { source = "dragon_magic", reason = "Deepwyrm Drow trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Deepwyrm Spell-Like Abilities (3/day detect magic; 1/day dancing lights, darkness, disguise self)" }, source = { source = "dragon_magic", reason = "Deepwyrm Drow SLAs" } },
+]
+summary = "Medium Humanoid (Dragonblood, Elf); +2 Dex, -2 Con, +2 Int, +2 Cha; speed 30 ft.; Darkvision 120 ft.; SR 11 + class levels; Light Blindness; +2 racial Bluff, Listen, Search, Spot; immune to magic sleep (loses drow +2 Will vs. spells/SLAs); proficient with hand crossbow, rapier, short sword; SLAs (CL = character level): 3/day detect magic, 1/day dancing lights, darkness, disguise self (replaces faerie fire); Favored Class: Wizard (male) or Cleric (female); LA +2."
+page = 6
+
+[[races]]
+id = "Deepwyrm Half-Drow"
+name = "Deepwyrm Half-Drow"
+species_family = "Half-Elf"
+branch_axis = "dragonblood"
+counts_as = ["Half-Elf", "Elf", "Human", "Drow", "Dragonblood"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Dragonblood", "Elf"]
+favored_class = "Any"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Bluff,Gather Information", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dragon_magic", reason = "Deepwyrm Half-Drow racial bonus" } } }, source = { source = "dragon_magic", reason = "Deepwyrm Half-Drow racial bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Search,Spot", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "dragon_magic", reason = "Half-Elven keen senses" } } }, source = { source = "dragon_magic", reason = "Half-Elven keen senses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Deepwyrm Spell-Like Abilities (3/day detect magic; 1/day disguise self)" }, source = { source = "dragon_magic", reason = "Deepwyrm Half-Drow SLAs" } },
+]
+summary = "Medium Humanoid (Dragonblood, Elf); speed 30 ft.; Darkvision 60 ft., Low-light vision; immune to magic sleep (loses +2 save vs. enchantment and +2 Diplomacy); +2 racial Bluff and Gather Information, +1 Listen/Search/Spot; Elven Blood; SLAs (CL = character level): 3/day detect magic, 1/day disguise self; Favored Class: Any; LA +0."
+page = 7
+
+[[races]]
+id = "Fireblood Dwarf"
+name = "Fireblood Dwarf"
+species_family = "Dwarf"
+branch_axis = "dragonblood"
+counts_as = ["Dwarf", "Dragonblood"]
+size = "M"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Dragonblood", "Dwarf"]
+ability_adjustments = { CON = 2, CHA = -2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistance to Fire 5" }, source = { source = "dragon_magic", reason = "Fireblood Dwarf racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Dragon Dodge (+4 dodge AC vs. dragons)" }, source = { source = "dragon_magic", reason = "Fireblood Dwarf racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Dwarven Stability, Stonecunning & +2 Saves vs. Spells/SLAs" }, source = { source = "dragon_magic", reason = "Fireblood Dwarf racial trait" } },
+]
+summary = "Medium Humanoid (Dragonblood, Dwarf); +2 Con, -2 Cha; speed 20 ft. (unreduced by armor/load); Darkvision 60 ft.; Fire Resistance 5; Dragon Dodge (+4 dodge AC vs. dragons; replaces +4 dodge vs. giants); loses +2 save vs. poison; retains +2 saves vs. spells/SLAs, Stonecunning, Stability, Weapon Familiarity (dwarven waraxe/urgosh), +1 attack vs. orcs/goblinoids, +2 Appraise/Craft (stone/metal); Favored Class: Fighter; LA +0."
+page = 7
+
+[[races]]
+id = "Forestlord Elf"
+name = "Forestlord Elf"
+species_family = "Elf"
+branch_axis = "dragonblood"
+counts_as = ["Elf", "Dragonblood"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Dragonblood", "Elf"]
+ability_adjustments = { DEX = 2, CON = -2 }
+favored_class = "Sorcerer"
+vision = ["Low-light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Search,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dragon_magic", reason = "Forestlord Elf keen senses" } } }, source = { source = "dragon_magic", reason = "Forestlord Elf keen senses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Treewalk (Su, 1/day + 1/5 HD, 60 ft.)" }, source = { source = "dragon_magic", reason = "Forestlord Elf racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Forestlord Pact & Hide Always Class Skill" }, source = { source = "dragon_magic", reason = "Forestlord Elf racial trait" } },
+]
+summary = "Medium Humanoid (Dragonblood, Elf); +2 Dex, -2 Con; speed 30 ft.; Low-light vision; immune to magic sleep (loses +2 save vs. enchantment and martial weapon proficiencies); +2 Listen/Search/Spot (auto-Search secret doors within 5 ft.); Hide always a class skill; Treewalk (Su: 1/day + 1/5 HD, move action touch tree to teleport to another tree within 60 ft. at start of next turn; harming a green dragon forfeits Treewalk 24 hrs and imposes -1 attack/CL/ML/saves); Favored Class: Sorcerer; LA +0."
+page = 8
+
+[[races]]
+id = "Forestlord Half-Elf"
+name = "Forestlord Half-Elf"
+species_family = "Half-Elf"
+branch_axis = "dragonblood"
+counts_as = ["Half-Elf", "Elf", "Human", "Dragonblood"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Dragonblood", "Elf"]
+favored_class = "Sorcerer"
+vision = ["Low-light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Search,Spot", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "dragon_magic", reason = "Forestlord Half-Elf keen senses" } } }, source = { source = "dragon_magic", reason = "Forestlord Half-Elf keen senses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Treewalk (Su, 1/day + 1/5 HD, 60 ft.)" }, source = { source = "dragon_magic", reason = "Forestlord Half-Elf racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Forestlord Pact & Hide Always Class Skill" }, source = { source = "dragon_magic", reason = "Forestlord Half-Elf racial trait" } },
+]
+summary = "Medium Humanoid (Dragonblood, Elf); speed 30 ft.; Low-light vision; immune to magic sleep (loses +2 save vs. enchantment and +2 Diplomacy/Gather Information); +1 Listen/Search/Spot; Elven Blood; Hide always a class skill; Treewalk (Su: 1/day + 1/5 HD, 60-ft. tree teleport; Forestlord Pact vs. green dragons); Favored Class: Sorcerer; LA +0."
+page = 8
+
+[[races]]
+id = "Stonehunter Gnome"
+name = "Stonehunter Gnome"
+species_family = "Gnome"
+branch_axis = "dragonblood"
+counts_as = ["Gnome", "Dragonblood"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Dragonblood", "Gnome"]
+ability_adjustments = { STR = -2, CON = 2 }
+favored_class = "Ranger"
+vision = ["Low-light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb,Survival,Listen,Craft (Alchemy)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dragon_magic", reason = "Stonehunter Gnome racial skills" } } }, source = { source = "dragon_magic", reason = "Stonehunter Gnome racial skills" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Hunter's Insight (+2 Climb & Survival)" }, source = { source = "dragon_magic", reason = "Stonehunter Gnome racial trait" } },
+]
+summary = "Small Humanoid (Dragonblood, Gnome); +2 Con, -2 Str; speed 20 ft.; Low-light vision; Hunter's Insight (+2 racial Climb and Survival; loses +2 save vs. illusions and +1 illusion spell DC); retains +2 Listen and Craft (Alchemy), Weapon Familiarity (gnome hooked hammer), +1 attack vs. kobolds/goblinoids, +4 dodge AC vs. giants, and gnome SLAs; Favored Class: Ranger; LA +0."
+page = 8
+
+[[races]]
+id = "Glimmerskin Halfling"
+name = "Glimmerskin Halfling"
+species_family = "Halfling"
+branch_axis = "dragonblood"
+counts_as = ["Halfling", "Dragonblood"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Dragonblood", "Halfling"]
+ability_adjustments = { STR = -2, DEX = 2 }
+favored_class = "Rogue"
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "dragon_magic", reason = "Halfling Luck" } } }, source = { source = "dragon_magic", reason = "Halfling Luck" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb,Jump,Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dragon_magic", reason = "Glimmerskin Halfling skills" } } }, source = { source = "dragon_magic", reason = "Glimmerskin Halfling skills" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Touch of Luck (Su, 1/day immediate +2 luck to save within 30 ft.)" }, source = { source = "dragon_magic", reason = "Glimmerskin Halfling racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Heal Always Class Skill" }, source = { source = "dragon_magic", reason = "Glimmerskin Halfling racial trait" } },
+]
+summary = "Small Humanoid (Dragonblood, Halfling); +2 Dex, -2 Str; speed 20 ft.; +1 racial bonus on all saves (+2 morale vs. fear); +2 Climb, Jump, Listen (loses +2 Move Silently); +1 attack with thrown weapons and slings; Heal always a class skill; Touch of Luck (Su: 1/day immediate action before roll grants self or ally within 30 ft. +2 luck bonus on 1 save); Favored Class: Rogue; LA +0."
+page = 9
+
+[[races]]
+id = "Viletooth Lizardfolk"
+name = "Viletooth Lizardfolk"
+species_family = "Lizardfolk"
+branch_axis = "dragonblood"
+counts_as = ["Lizardfolk", "Dragonblood"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Dragonblood", "Reptilian"]
+ability_adjustments = { CON = 2 }
+favored_class = "Druid"
+playable = true
+playability = "playable"
+level_adjustment = 1
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_magic", reason = "Viletooth Lizardfolk natural armor" } } }, source = { source = "dragon_magic", reason = "Viletooth Lizardfolk natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance,Jump,Swim", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "dragon_magic", reason = "Lizardfolk racial balance/jump/swim" } } }, source = { source = "dragon_magic", reason = "Lizardfolk racial balance/jump/swim" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Acid Bite (Su, +1d6 acid on bite)" }, source = { source = "dragon_magic", reason = "Viletooth Lizardfolk racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Water Breathing (Ex) & Move Silently Class Skill" }, source = { source = "dragon_magic", reason = "Viletooth Lizardfolk racial trait" } },
+]
+summary = "Medium Humanoid (Dragonblood, Reptilian); +2 Con (replaces standard lizardfolk modifiers); 2d8 Humanoid RHD; speed 30 ft.; +5 natural armor; natural attacks: 2 claws (1d4) and bite (1d4 + 1d6 acid [Acid Bite, Su]); Water Breathing (Ex; replaces Hold Breath); +4 racial Balance, Jump, Swim; Move Silently always a class skill; Favored Class: Druid; LA +1."
+page = 9
+
+[[races]]
+id = "Sunscorch Hobgoblin"
+name = "Sunscorch Hobgoblin"
+species_family = "Hobgoblin"
+branch_axis = "dragonblood"
+counts_as = ["Hobgoblin", "Goblinoid", "Dragonblood"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Dragonblood", "Goblinoid"]
+ability_adjustments = { CON = 2, WIS = 2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "dragon_magic", reason = "Hobgoblin stealth" } } }, source = { source = "dragon_magic", reason = "Hobgoblin stealth" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dragon_magic", reason = "Sunscorch Hobgoblin Bluff" } } }, source = { source = "dragon_magic", reason = "Sunscorch Hobgoblin Bluff" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Desert Heat Tolerance (+2 Fortitude vs. environmental heat)" }, source = { source = "dragon_magic", reason = "Sunscorch Hobgoblin racial trait" } },
+]
+summary = "Medium Humanoid (Dragonblood, Goblinoid); +2 Con, +2 Wis (replaces standard hobgoblin modifiers); speed 30 ft.; Darkvision 60 ft.; +4 racial Move Silently, +2 racial Bluff, and +2 racial bonus on Fortitude saves against nonlethal damage from heat; Favored Class: Fighter; LA +1."
+page = 10
+
+[[races]]
+id = "Frostblood Orc"
+name = "Frostblood Orc"
+species_family = "Orc"
+branch_axis = "dragonblood"
+counts_as = ["Orc", "Dragonblood"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Dragonblood", "Orc"]
+ability_adjustments = { STR = 4, INT = -2, WIS = -2, CHA = -2 }
+favored_class = "Barbarian"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistance to Cold 10 & Vulnerability to Fire" }, source = { source = "dragon_magic", reason = "Frostblood Orc racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Bonus Feat: Endurance (substitutable if gained again)" }, source = { source = "dragon_magic", reason = "Frostblood Orc racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Light Sensitivity" }, source = { source = "dragon_magic", reason = "Frostblood Orc racial trait" } },
+]
+summary = "Medium Humanoid (Dragonblood, Orc); +4 Str, -2 Int, -2 Wis, -2 Cha; speed 30 ft.; Darkvision 60 ft.; Light Sensitivity; Cold Resistance 10; Vulnerability to Fire; Endurance as a bonus feat (choose any qualified feat if Endurance is gained again later); Favored Class: Barbarian; LA +0."
+page = 10
+
+[[races]]
+id = "Frostblood Half-Orc"
+name = "Frostblood Half-Orc"
+species_family = "Half-Orc"
+branch_axis = "dragonblood"
+counts_as = ["Half-Orc", "Human", "Orc", "Dragonblood"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Dragonblood", "Orc"]
+ability_adjustments = { STR = 2, INT = -2, CHA = -2 }
+favored_class = "Barbarian"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistance to Cold 10 & Vulnerability to Fire" }, source = { source = "dragon_magic", reason = "Frostblood Half-Orc racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Bonus Feat: Endurance (substitutable if gained again)" }, source = { source = "dragon_magic", reason = "Frostblood Half-Orc racial trait" } },
+]
+summary = "Medium Humanoid (Dragonblood, Orc); +2 Str, -2 Int, -2 Cha; speed 30 ft.; Darkvision 60 ft.; Orc Blood; Cold Resistance 10; Vulnerability to Fire; Endurance as a bonus feat (choose any qualified feat if Endurance is gained again later); Favored Class: Barbarian; LA +0."
+page = 10
+
+# ==============================================================================
+# Dragon Magic — Chapter 4: Monsters & Companions (10 Creatures, pp. 108–123)
+# ==============================================================================
+
+[[races]]
+id = "Aspect of Bahamut"
+name = "Aspect of Bahamut"
+branch_axis = "base"
+size = "H"
+speed_feet = 30
+creature_type = "Dragon"
+subtypes = ["Extraplanar", "Good", "Lawful"]
+ability_adjustments = { STR = 24, DEX = -2, CON = 16, INT = 12, WIS = 14, CHA = 12 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 12
+damage_reduction = ["5/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 18, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_magic", reason = "Aspect of Bahamut natural armor" } } }, source = { source = "dragon_magic", reason = "Aspect of Bahamut natural armor" } },
+]
+summary = "Huge LG extraplanar dragon (CR 12; 12d12 HD; fly 100 ft. poor; +18 NA; DR 5/epic). Attacks: bite 3d6+12, 2 claws 2d6+6, 2 wings 1d8+6, tail slap 2d6+18. Breath weapon (1d4 rds): 40-ft. cone of 12d6 cold (Ref DC 24 half, Tempest Breath windstorm Fort DC 18). Frightful presence 120 ft. (<=11 HD, Will DC 22)."
+page = 108
+
+[[races]]
+id = "Aspect of Tiamat"
+name = "Aspect of Tiamat"
+branch_axis = "base"
+size = "H"
+speed_feet = 30
+creature_type = "Dragon"
+subtypes = ["Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 16, CON = 10, INT = 6, WIS = 6, CHA = 8 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 12
+damage_reduction = ["10/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 16, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_magic", reason = "Aspect of Tiamat natural armor" } } }, source = { source = "dragon_magic", reason = "Aspect of Tiamat natural armor" } },
+]
+summary = "Huge LE extraplanar dragon (CR 13; 14d12 HD; fly 80 ft. poor; DR 10/epic; immune to acid, cold, electricity, fire, poison, sleep, paralysis). Five chromatic dragon heads (5 bites + sting) and 5 breath weapons (acid/lightning lines, cold/fire/corrosive cones, 1d4 rds); frightful presence."
+page = 110
+
+[[races]]
+id = "Blazewyrm"
+name = "Blazewyrm"
+branch_axis = "base"
+size = "L"
+speed_feet = 40
+creature_type = "Elemental"
+subtypes = ["Dragonblood", "Extraplanar", "Fire"]
+ability_adjustments = { STR = 10, DEX = 6, CON = 4, INT = -6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_magic", reason = "Blazewyrm natural armor" } } }, source = { source = "dragon_magic", reason = "Blazewyrm natural armor" } },
+]
+summary = "Large fire extraplanar dragonblood elemental (CR 5; 9d8 HD; speed 40 ft., burrow 20 ft.). Fire subtype (immune to fire, vulnerable to cold), burn on slam/bite, rolling charge overrun."
+page = 111
+
+[[races]]
+id = "Drakkensteed"
+name = "Drakkensteed"
+branch_axis = "base"
+size = "L"
+speed_feet = 50
+creature_type = "Animal"
+subtypes = ["Dragonblood"]
+ability_adjustments = { STR = 12, DEX = 4, CON = 8, INT = -8, WIS = 4, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_magic", reason = "Drakkensteed natural armor" } } }, source = { source = "dragon_magic", reason = "Drakkensteed natural armor" } },
+]
+summary = "Large dragonblood animal mount (CR 3; 4d8 HD; speed 50 ft., fly 60 ft. average; +4 NA). Bite 1d8+9; Trample 1d6+9 bludgeoning (Ref DC 18 half). Eligible for Paladin Drakkensteed Mount ACF."
+page = 113
+
+[[races]]
+id = "Phynxkin"
+name = "Phynxkin"
+branch_axis = "base"
+size = "M"
+speed_feet = 40
+creature_type = "Animal"
+subtypes = ["Dragonblood"]
+ability_adjustments = { STR = 4, DEX = 2, CON = 4, INT = -8, WIS = -2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_magic", reason = "Phynxkin natural armor" } } }, source = { source = "dragon_magic", reason = "Phynxkin natural armor" } },
+]
+summary = "Medium dragonblood animal predator (CR 1; 1d8 HD; speed 40 ft., climb 20 ft.; +2 NA). Bite 1d6+2 and 2 claws 1d4+1; Pounce (full attack on charge), scent. Eligible for Phynxkin Companion ACF."
+page = 116
+
+[[races]]
+id = "Dire Phynxkin"
+name = "Dire Phynxkin"
+branch_axis = "base"
+size = "L"
+speed_feet = 50
+creature_type = "Animal"
+subtypes = ["Dragonblood"]
+ability_adjustments = { STR = 10, DEX = 6, CON = 8, INT = -8, WIS = 4, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_magic", reason = "Dire Phynxkin natural armor" } } }, source = { source = "dragon_magic", reason = "Dire Phynxkin natural armor" } },
+]
+summary = "Large dragonblood dire animal predator (CR 4; 6d8 HD; speed 50 ft., climb 20 ft.; +4 NA). Bite 1d8+5 and 2 claws 1d6+2; Pounce, Improved Grab, Rake, scent. Eligible as 7th+ Druid/Ranger companion (-6 effective Druid level)."
+page = 117
+
+[[races]]
+id = "Redspawn Berserker"
+name = "Redspawn Berserker"
+branch_axis = "base"
+size = "L"
+speed_feet = 40
+creature_type = "Monstrous Humanoid"
+subtypes = ["Dragonblood", "Fire"]
+ability_adjustments = { STR = 12, DEX = 2, CON = 8, WIS = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_magic", reason = "Redspawn Berserker natural armor" } } }, source = { source = "dragon_magic", reason = "Redspawn Berserker natural armor" } },
+]
+summary = "Large CE dragonblood fire monstrous humanoid (CR 8; 10d8 HD; speed 40 ft.; +8 NA). Immune to fire, fear, paralysis, and sleep; vulnerable to cold; Berserk Attacks (+2d6 melee damage against foe that hit it in melee in the prior round)."
+page = 118
+
+[[races]]
+id = "Spelleater"
+name = "Spelleater"
+branch_axis = "base"
+size = "H"
+speed_feet = 40
+creature_type = "Dragon"
+ability_adjustments = { STR = 20, CON = 14, INT = -4, WIS = 4, CHA = 2 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 18
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 18, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_magic", reason = "Spelleater natural armor" } } }, source = { source = "dragon_magic", reason = "Spelleater natural armor" } },
+]
+summary = "Huge CN dragon (CR 14; 18d12 HD; speed 40 ft., fly 120 ft. poor; SR 22). Devour Spell (Su): whenever SR blocks an incoming spell, gain +2 melee attack/damage, DR 5/adamantine, fast healing 10, or a 60-ft. -2 CL magic-dampening aura for spell-level rounds."
+page = 119
+
+[[races]]
+id = "Twilight Guardian"
+name = "Twilight Guardian"
+branch_axis = "base"
+size = "L"
+speed_feet = 50
+creature_type = "Plant"
+subtypes = ["Dragonblood"]
+ability_adjustments = { STR = 14, DEX = 4, CON = 10, INT = -9, WIS = -2, CHA = -4 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_magic", reason = "Twilight Guardian natural armor" } } }, source = { source = "dragon_magic", reason = "Twilight Guardian natural armor" } },
+]
+summary = "Large dragonblood plant (CR 7; 8d8 HD; speed 50 ft.). Attacks: 2 claws 1d6+7 and tail 2d6+3 plus injury poison (Fort DC 19, 1d4/1d4 Con); at-will transport via plants (CL 8th); plant traits. Summonable via Call of the Twilight Defender."
+page = 121
+
+[[races]]
+id = "Velroc"
+name = "Velroc"
+branch_axis = "base"
+size = "L"
+speed_feet = 40
+creature_type = "Dragon"
+ability_adjustments = { STR = 12, DEX = 4, CON = 8, WIS = 4, CHA = 4 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_magic", reason = "Velroc natural armor" } } }, source = { source = "dragon_magic", reason = "Velroc natural armor" } },
+]
+summary = "Large dragon (CR 12; 12d12 HD; speed 40 ft., fly 100 ft. average). Possesses spell resistance and Hijack Spell (Su: redirect targeted spells that fail to overcome its SR onto new targets)."
+page = 123
+
+# ==============================================================================
+# Dragon Magic — Chapter 4: Creature Template & Companion Progression
+# ==============================================================================
+
+[[templates]]
+id = "Drakken Creature"
+name = "Drakken Creature"
+kind = "inherited"
+playability = "non_playable"
+cr_adjustment = 1
+subtypes = ["Dragonblood"]
+vision = ["Darkvision (60 ft.)", "Low-light"]
+summary = "Inherited template for any corporeal Animal or Vermin (p. 107): retains base type, gains Dragonblood subtype, Darkvision 60 ft., Low-light vision, +2 natural armor improvement, magic claw/bite attacks, and +1 CR."
+page = 107
+
+[[companion_mods]]
+id = "PhynxkinCompanionLVL=1"
+companion_type = "Animal Companion"
+master_variable = "CompLevel"
+master_level = 1
+abilities = ["Link", "Share Spells", "Pounce"]
+races = ["Phynxkin"]
+page = 13
+
+[[companion_mods]]
+id = "DirePhynxkinCompanionLVL=7"
+companion_type = "Animal Companion"
+master_variable = "CompLevel"
+master_level = 7
+abilities = ["Link", "Share Spells", "Pounce", "Improved Grab", "Rake"]
+races = ["Dire Phynxkin"]
+page = 13
+
+[[companion_mods]]
+id = "DrakkensteedMountLVL=5"
+companion_type = "Special Mount"
+master_variable = "PaladinMountLVL"
+master_level = 5
+hit_dice_bonus = 2
+abilities = ["Empathic Link", "Improved Evasion", "Share Spells", "Share Saving Throws"]
+races = ["Drakkensteed"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "4", bonus_type = "NaturalArmor.STACK" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 13

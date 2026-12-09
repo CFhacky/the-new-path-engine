@@ -1,0 +1,304 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Player's Handbook II Alternative Class Features (Chapter 2, pp. 33-70, plus
+# Ranger Two-Weapon Combat Style option on p. 84)
+# ==============================================================================
+
+[[variants]]
+id = "phb2:variant:berserker_strength"
+name = "Berserker Strength"
+target_class = "Barbarian"
+kind = "acf"
+replaces = ["Rage 1/day", "Rage 2/day", "Rage 3/day", "Greater Rage", "Rage 4/day", "Rage 5/day", "Tireless Rage", "Mighty Rage (6/day)"]
+grants = [
+  { level = 1, name = "Berserker Strength", summary = "Ex: Activates automatically (unlimited/day) whenever current HP < 5 x Barbarian level: +4 Str, +2 morale on saves, DR 2/— (stacks with similar DR), -2 AC; ends when healed >= threshold or unconscious/helpless." },
+  { level = 11, name = "Greater Berserker Strength", summary = "Ex: Bonuses rise to +6 Str, +3 morale on saves, DR 4/—, and -2 AC." },
+  { level = 20, name = "Mighty Berserker Strength", summary = "Ex: Bonuses rise to +8 Str, +4 morale on saves, DR 6/—, and -2 AC." },
+]
+summary = "Replaces Rage and its upgrades with unlimited automatic Berserker Strength below 5 x Barbarian level HP (+4/+6/+8 Str, +2/+3/+4 saves, stacking DR 2/4/6/—, -2 AC)."
+page = 33
+
+[[variants]]
+id = "phb2:variant:bardic_knack"
+name = "Bardic Knack"
+target_class = "Bard"
+kind = "acf"
+replaces = ["Bardic Knowledge"]
+grants = [
+  { level = 1, name = "Bardic Knack", summary = "Ex: Substitute ceil(Bard level / 2) for actual skill ranks on any skill check (trained-only skills still require >= 1 actual rank; cannot take 10 using virtual ranks)." },
+]
+summary = "Replaces Bardic Knowledge with ceil(Bard level / 2) effective ranks on skill checks."
+page = 35
+
+[[variants]]
+id = "phb2:variant:spontaneous_domain_casting"
+name = "Spontaneous Domain Casting"
+target_class = "Cleric"
+kind = "acf"
+replaces = ["Spontaneous Casting"]
+grants = [
+  { level = 1, name = "Spontaneous Domain Casting", summary = "Ex: Permanently select 1 of your 2 domains; convert any non-domain prepared spell into a spell of equal or lower level on that domain list, and optionally prepare cure/inflict spells in domain slots." },
+]
+summary = "Trades spontaneous Cure/Inflict conversion for spontaneous casting from one chosen Cleric domain."
+page = 37
+
+[[variants]]
+id = "phb2:variant:spontaneous_rejuvenation"
+name = "Spontaneous Rejuvenation"
+target_class = "Druid"
+kind = "acf"
+replaces = ["Spontaneous Casting"]
+grants = [
+  { level = 1, name = "Spontaneous Rejuvenation", summary = "Su: 1 std action sacrifices a prepared Druid spell to grant self and allies within 30 ft. fast healing equal to the sacrificed spell's level for 3 rounds (non-stacking)." },
+]
+summary = "Trades spontaneous Summon Nature's Ally conversion for 30-ft. party fast healing (equal to spell level for 3 rounds)."
+page = 39
+
+[[variants]]
+id = "phb2:variant:shapeshift"
+name = "Shapeshift"
+target_class = "Druid"
+kind = "acf"
+replaces = [
+  "Animal Companion",
+  "Wild Shape (1/day, Small/Medium Animal)",
+  "Wild Shape (2/day)",
+  "Wild Shape (3/day)",
+  "Wild Shape (Large)",
+  "Wild Shape (4/day)",
+  "Wild Shape (Tiny)",
+  "Wild Shape (Plant)",
+  "Wild Shape (5/day)",
+  "Wild Shape (Huge)",
+  "Wild Shape (Elemental 1/day)",
+  "Wild Shape (6/day & Elemental 2/day)",
+  "Wild Shape (Elemental 3/day, Huge)",
+]
+grants = [
+  { level = 1, name = "Shapeshift (Predator Form)", summary = "Su: At-will swift-action transformation (melds gear, blocks speech/casting): +4 enhancement Str, +4 natural armor, 50 ft. speed, 1d6 bite (gains Mobility at L4)." },
+  { level = 5, name = "Shapeshift (Aerial Form)", summary = "Su: +2 enhancement Str, +2 Reflex, +2 natural armor, 40 ft. fly (good), 1d6 talon (gains Flyby Attack at L7)." },
+  { level = 8, name = "Shapeshift (Ferocious Slayer Form)", summary = "Su: +1 size (max Large), +8 enhancement Str, +4 Fort, +8 natural armor, 40 ft. speed, 1d8 bite and two 1d6 claws (gains Improved Critical [bite, claw] at L10)." },
+  { level = 12, name = "Shapeshift (Forest Avenger Form)", summary = "Su: +1 size (max Large), +12 enhancement Str, +4 Con, +4 Fort/Will, +12 natural armor, 20 ft. speed, DR 5/slashing, two 1d8 slams (gains Improved Overrun at L14)." },
+  { level = 16, name = "Shapeshift (Elemental Fury Form)", summary = "Su: +2 sizes (max Huge), +16 enhancement Str, +4 all saves, +16 natural armor, elemental immunities, two 2d6 slams +1d6 elemental energy (gains Great Cleave at L18)." },
+]
+summary = "Trades Animal Companion and Wild Shape for at-will swift-action combat forms (Predator L1, Aerial L5, Ferocious Slayer L8, Forest Avenger L12, Elemental Fury L16)."
+page = 39
+
+[[variants]]
+id = "phb2:variant:deitys_favor"
+name = "Deity's Favor"
+target_class = "Favored Soul"
+kind = "acf"
+replaces = ["Deity's Weapon Focus", "Deity's Weapon Specialization"]
+grants = [
+  { level = 3, name = "Deity's Favor (Single Ally)", summary = "Su: Casting a Favored Soul spell grants 1 affected ally (or self) temporary HP equal to 3 x spell level for 1 min/spell level (non-stacking)." },
+  { level = 12, name = "Deity's Favor (All Affected Allies)", summary = "Su: Grants 3 x spell level temporary HP to any number of allies affected by the spell." },
+]
+summary = "Trades Deity's Weapon Focus and Weapon Specialization for temporary HP (3 x spell level) granted to spell recipients."
+page = 43
+
+[[variants]]
+id = "phb2:variant:elusive_attack"
+name = "Elusive Attack"
+target_class = "Fighter"
+kind = "acf"
+replaces = ["Bonus Feat"]
+grants = [
+  { level = 6, name = "Elusive Attack", summary = "Ex: Full-round action makes 1 melee/ranged attack at highest BAB and grants +2 dodge AC until start of next turn (+4 at L11, +6 at L16)." },
+]
+summary = "Trades 6th-level Fighter Bonus Feat for a single full-round attack granting +2/+4/+6 dodge AC."
+page = 44
+
+[[variants]]
+id = "phb2:variant:counterattack"
+name = "Counterattack"
+target_class = "Fighter"
+kind = "acf"
+replaces = ["Bonus Feat (Greater Weapon Specialization eligible)"]
+grants = [
+  { level = 12, name = "Counterattack", summary = "Ex: Full-round action makes 1 melee attack at highest BAB; before start of next turn, spend 1 immediate action when attacked in melee to make 1 melee attack at highest BAB against that foe." },
+]
+summary = "Trades 12th-level Fighter Bonus Feat for a full-round strike plus an immediate-action melee riposte."
+page = 45
+
+[[variants]]
+id = "phb2:variant:overpowering_attack"
+name = "Overpowering Attack"
+target_class = "Fighter"
+kind = "acf"
+replaces = ["Bonus Feat"]
+grants = [
+  { level = 16, name = "Overpowering Attack", summary = "Ex: Full-round action makes 1 melee attack at highest BAB; that attack and all other attacks made before start of next turn deal double damage." },
+]
+summary = "Trades 16th-level Fighter Bonus Feat for a full-round attack that doubles all weapon damage until your next turn."
+page = 45
+
+[[variants]]
+id = "phb2:variant:dark_companion"
+name = "Dark Companion"
+target_class = "Hexblade"
+kind = "acf"
+replaces = ["Summon Familiar"]
+grants = [
+  { level = 4, name = "Dark Companion", summary = "Su: 24h ritual (100 gp) creates an illusory panther (5-ft. space, moves at your speed on your turn within 120 ft.); adjacent enemies take -2 AC and -2 on saves; immune to damage, dispellable as spell level floor(Hexblade level / 4), reforms in 24h." },
+]
+summary = "Trades Hexblade Familiar for an indestructible illusory panther imposing -2 AC and -2 saves on adjacent foes."
+page = 47
+
+[[variants]]
+id = "phb2:variant:adrenaline_boost"
+name = "Adrenaline Boost"
+target_class = "Marshal"
+kind = "acf"
+replaces = ["Grant Move Action"]
+grants = [
+  { level = 4, name = "Adrenaline Boost", summary = "Ex: 1 std action, 1/day at L4 (+1/day at L8, L12, L16, L20): allies within 30 ft. (excluding self; Int >= 3, hear/understand) gain temp HP = Marshal level (2 x level if <= 50% normal HP) for 1 min/level." },
+]
+summary = "Trades Grant Move Action for 30-ft. party temporary HP bursts (1x or 2x Marshal level, 1-5/day)."
+page = 49
+
+[[variants]]
+id = "phb2:variant:decisive_strike"
+name = "Decisive Strike"
+target_class = "Monk"
+kind = "acf"
+replaces = ["Flurry of Blows", "Greater Flurry"]
+grants = [
+  { level = 1, name = "Decisive Strike", summary = "Ex: Full-round action makes 1 unarmed or special monk weapon attack at highest BAB -2 (-1 at L5, +0 at L9); that attack and all other attacks before next turn deal double damage, and Stunning Fist DC increases by +2." },
+  { level = 11, name = "Greater Decisive Strike", summary = "Ex: Make 2 attacks at highest BAB during a Decisive Strike, with all attacks until next turn dealing double damage." },
+]
+summary = "Trades Flurry of Blows for Decisive Strike (1 full-round attack at L1-10, 2 at L11+, doubling damage on all strikes until your next turn and +2 Stunning Fist DC)."
+page = 51
+
+[[variants]]
+id = "phb2:variant:charging_smite"
+name = "Charging Smite"
+target_class = "Paladin"
+kind = "acf"
+replaces = ["Special Mount"]
+grants = [
+  { level = 5, name = "Charging Smite", summary = "Su: Smite Evil on a charge deals +2 extra damage per Paladin level (+3/level total including normal Smite Evil); if the charge attack misses, the Smite Evil daily use is not expended." },
+]
+summary = "Trades Special Mount for +2 damage/level on charging Smite Evil attacks that are not wasted on a miss."
+page = 53
+
+[[variants]]
+id = "phb2:variant:distracting_attack"
+name = "Distracting Attack"
+target_class = "Ranger"
+kind = "acf"
+replaces = ["Animal Companion"]
+grants = [
+  { level = 4, name = "Distracting Attack", summary = "Ex: Hitting an enemy with a melee or ranged weapon attack renders that enemy flanked by you for allies' attacks until an ally attacks that enemy or your next turn starts." },
+]
+summary = "Trades Ranger Animal Companion for ranged/melee hits that treat struck foes as flanked for allies' next attack."
+page = 55
+
+[[variants]]
+id = "phb2:variant:ranger_twf_pounce_rend"
+name = "Two-Weapon Combat Style (Pounce & Rend)"
+target_class = "Ranger"
+kind = "acf"
+replaces = ["Improved Combat Style", "Combat Style Mastery"]
+grants = [
+  { level = 6, name = "Improved Combat Style (Two-Weapon Pounce)", summary = "Gain Two-Weapon Pounce instead of Improved Two-Weapon Fighting in no/light armor." },
+  { level = 11, name = "Combat Style Mastery (Two-Weapon Rend)", summary = "Gain Two-Weapon Rend instead of Greater Two-Weapon Fighting in no/light armor." },
+]
+summary = "Allows Two-Weapon Fighting Rangers to select Two-Weapon Pounce at 6th level and Two-Weapon Rend at 11th level."
+page = 84
+
+[[variants]]
+id = "phb2:variant:disruptive_attack"
+name = "Disruptive Attack"
+target_class = "Rogue"
+kind = "acf"
+replaces = ["Uncanny Dodge", "Improved Uncanny Dodge"]
+grants = [
+  { level = 4, name = "Disruptive Attack", summary = "Ex: On hitting a flanked or flat-footed target, forgo Sneak Attack damage to inflict -5 AC for 1 round (non-stacking; affects creatures immune to Sneak Attack)." },
+  { level = 8, name = "Uncanny Dodge (Delayed)", summary = "Ex: Gain Uncanny Dodge at 8th level in place of Improved Uncanny Dodge." },
+]
+summary = "Delays Uncanny Dodge to 8th level (replacing Improved Uncanny Dodge) to trade Sneak Attack damage for -5 enemy AC for 1 round."
+page = 57
+
+[[variants]]
+id = "phb2:variant:dungeon_specialist"
+name = "Dungeon Specialist"
+target_class = "Scout"
+kind = "acf"
+replaces = ["Fast Movement", "Evasion"]
+grants = [
+  { level = 3, name = "Dungeon Climb (1/2 Speed)", summary = "Ex: Climb speed = 1/2 base land speed (rounded down to 5 ft.), +8 racial Climb, take 10 threatened, retain Dex AC, and attack normally with a light weapon while climbing (light armor/load only)." },
+  { level = 5, name = "Wall Fighting", summary = "Ex: Standing on the ground adjacent to a wall grants +2 AC and negates enemy flanking attack bonuses (light armor/load only)." },
+  { level = 11, name = "Dungeon Climb (Full Speed)", summary = "Ex: Climb speed increases to full base land speed." },
+]
+summary = "Trades Fast Movement and Evasion for a scaling climb speed (1/2 speed L3, full speed L11) and +2 AC / anti-flanking adjacent to walls (L5)."
+page = 59
+
+[[variants]]
+id = "phb2:variant:metamagic_specialist"
+name = "Metamagic Specialist"
+target_class = "Sorcerer"
+kind = "acf"
+replaces = ["Summon Familiar"]
+grants = [
+  { level = 1, name = "Metamagic Specialist", summary = "Ex: 3 + Int mod times/day (min 1), apply known metamagic feats to spontaneous Sorcerer spells without increasing casting time (enables Quicken Spell)." },
+]
+summary = "Trades Sorcerer Familiar for 3 + Int mod/day spontaneous metamagic castings without increased casting time (including Quicken Spell)."
+page = 61
+
+[[variants]]
+id = "phb2:variant:shield_of_blades"
+name = "Shield of Blades"
+target_class = "Swashbuckler"
+kind = "acf"
+replaces = ["Dodge Bonus"]
+grants = [
+  { level = 5, name = "Shield of Blades", summary = "Ex: Attacking with >= 2 light/unarmed/natural weapons on your turn grants +2 shield AC until start of next turn (+3 at L10, +4 at L15, +5 at L20; light armor/load only)." },
+]
+summary = "Trades Swashbuckler Dodge Bonus for +2 to +5 shield AC when attacking with two light weapons."
+page = 63
+
+[[variants]]
+id = "phb2:variant:fiendish_flamewreath"
+name = "Fiendish Flamewreath"
+target_class = "Warlock"
+kind = "acf"
+replaces = ["Fiendish Resilience"]
+grants = [
+  { level = 8, name = "Fiendish Flamewreath", summary = "Su: 1/day free action for 2 min, torch-bright flames deal 1d6 fire damage (2d6 at L13, 5d6 at L18) to creatures hitting you with natural or nonreach melee attacks." },
+]
+summary = "Trades Fiendish Resilience for a 2-minute 1/day fire shield dealing 1d6/2d6/5d6 fire damage to melee attackers."
+page = 65
+
+[[variants]]
+id = "phb2:variant:eclectic_learning"
+name = "Eclectic Learning"
+target_class = "Warmage"
+kind = "acf"
+replaces = ["Advanced Learning"]
+grants = [
+  { level = 3, name = "Eclectic Learning", summary = "At L3, L6, L11, and L16, add any Sorcerer/Wizard spell of any school to Warmage spell list; non-Evocation spells count as 1 spell level higher than normal (must be able to cast that adjusted level)." },
+]
+summary = "Replaces Evocation-only Advanced Learning with any-school Sorcerer/Wizard spell access at +1 spell level."
+page = 67
+
+[[variants]]
+id = "phb2:variant:immediate_magic"
+name = "Immediate Magic"
+target_class = "Wizard"
+kind = "acf"
+replaces = ["Summon Familiar"]
+grants = [
+  { level = 1, name = "Immediate Magic (Specialist Pool)", summary = "Sp: Int bonus/day (min 1), 1 immediate action (CL = Wizard level, eq. spell lvl = max(1, floor(level/2)), DC = 10 + floor(level/2) + Int mod; requires awareness of trigger; lasts until start of next turn unless noted)." },
+  { level = 1, name = "Urgent Shield (Abjuration)", summary = "+2 shield bonus to AC." },
+  { level = 1, name = "Abrupt Jaunt (Conjuration)", summary = "Teleport up to 10 ft. (self only)." },
+  { level = 1, name = "Glimpse Peril (Divination)", summary = "+2 insight bonus on next saving throw before your next turn." },
+  { level = 1, name = "Instant Daze (Enchantment)", summary = "Mind-affecting compulsion: melee attacker with HD <= Wizard level is dazed (Will negates)." },
+  { level = 1, name = "Counterfire (Evocation)", summary = "When targeted by visible foe within 60 ft. with ranged attack/spell, fire ranged touch force bolt dealing 1d6 per 3 Wizard levels (resolves simultaneously)." },
+  { level = 1, name = "Brief Figment (Illusion)", summary = "Create 1 mirror-image figment double until struck or start of next turn." },
+  { level = 1, name = "Cursed Glance (Necromancy)", summary = "Visible attacker/caster within 60 ft. targeting you takes -2 AC and -2 saves on failed Will save." },
+  { level = 1, name = "Sudden Shift (Transmutation)", summary = "Gain climb, fly, or swim speed = land speed until end of current turn (or end of next turn if used off-turn)." },
+]
+summary = "Specialist Wizard ACF trading Familiar for Int bonus/day immediate-action school SLAs (including Conjurer's 10-ft. Abrupt Jaunt teleport, Urgent Shield, Glimpse Peril, Instant Daze, Counterfire, Brief Figment, Cursed Glance, and Sudden Shift)."
+page = 68

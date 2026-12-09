@@ -1,0 +1,710 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e WotC Fey Feature Web Series (2002–2004) — Fey Spells, Prestige-Class
+# Spell List Extensions, Wondrous Items, Cursed Gifts, Artifacts & Poisons
+#
+# Cross-Book Canonical Deduplication & RAW Corrections:
+#   - Spells:
+#     * `Reflective Disguise` and `Regal Procession` were officially compiled
+#       and updated in `spell_compendium` (p. 171–172) and are omitted here to
+#       preserve zero cross-book ID collisions.
+#     * The 4 Fey Feature-exclusive spells (`Block Crossroads`, `Circle of
+#       Friends`, `Nondescript`, and `The Sky is Falling`) restore full RAW
+#       `Sorcerer` + `Wizard` class access (fixing Bahamut's Wizard-only `.lst`
+#       omission).
+#   - Spell List Extensions (53):
+#     * Complete 1st–4th-level spell lists for both `Cold Iron Warrior` (20
+#       spells across PHB and Spell Compendium's `Moment of Clarity`) and
+#       `Dark Hunter (Fey Feature)` (39 PHB spells, with 3.0e *endurance* and
+#       *improved invisibility* mapped to 3.5e `Bear's Endurance` and `Greater
+#       Invisibility`).
+#   - Magic Items, Artifacts & Poisons (38):
+#     * Includes all items from "Magic of Delight and Despair" (Parts 1 & 2),
+#       "Fey Kelir Magics", "Turning of the Seasons Celebrations" (`Cloak of
+#       Sheltering`), and "Phases of the Moon Celebrations" (`Briar Blood Stone`,
+#       `Mask of the Beast`), plus `Mirror of Fate` (commented out in `.lst`).
+#     * Fixes Bahamut `.lst` typos (`Staff of Disintegration (Perverse)`,
+#       `Dazzling Stone Teardrop Collection (...)`, and `Poison` type tag).
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Fey Feature Exclusive Spells (4 Spells)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Block Crossroads"
+name = "Block Crossroads"
+school = "Transmutation"
+class_levels = { Druid = 3, Sorcerer = 4, Wizard = 4 }
+summary = "V, S; 1 std; Close (1 fey crossroads or backroad portal); 1 hour/level (D); None, SR No. Suppresses a magical fey crossroads or backroad portal so it ceases functioning for the spell's duration."
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "1 hour/level (D)", instantaneous = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Circle of Friends"
+name = "Circle of Friends"
+school = "Enchantment"
+subschool = "Charm"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 4, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M; 1 hour; Touch (object touched or up to 5 sq. ft./level); Permanent until discharged (D); Will negates, SR No (object) and Yes. Inscribes an invisible fey ward functioning like glyph of warding that subjects unauthorized triggers to charm monster toward designated kelir/house members."
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "touch", duration = "Permanent until discharged (D)", instantaneous = false, targets_creatures = true, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Nondescript"
+name = "Nondescript"
+school = "Illusion"
+subschool = "Glamer"
+class_levels = { Bard = 3, Sorcerer = 4, Wizard = 4 }
+summary = "V, S; 1 std; Personal; Concentration, up to 10 min/level (D); None or Will disbelief (if interacted with), SR No. Cloaks you in forgettable ordinariness so observers overlook your distinguishing features and struggle to recall your appearance."
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "Concentration, up to 10 minutes/level (D)", instantaneous = false, spellguard_defensive = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "The Sky is Falling"
+name = "The Sky is Falling"
+school = "Evocation"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M; 1 std; 30 ft. (20-ft.-radius, 40-ft.-high cylinder centered on you); Instantaneous; Reflex half, SR Yes. Pelts surrounding creatures with a sudden overhead shower of stones (excluding your space), dealing bludgeoning damage (1d6 per 2 CL, max 5d6; Reflex half)."
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "fixed", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+# ------------------------------------------------------------------------------
+# Section 2: Prestige-Class Spell List Extensions (53 Entries)
+#   Covers Cold Iron Warrior (1st–4th) & Dark Hunter (Fey Feature) (1st–4th)
+# ------------------------------------------------------------------------------
+
+[[spell_list_extensions]]
+spell = "Alarm"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 1 }
+
+[[spell_list_extensions]]
+spell = "Bear's Endurance"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 2 }
+
+[[spell_list_extensions]]
+spell = "Bless"
+source_book = "phb"
+class_levels = { "Cold Iron Warrior" = 1 }
+
+[[spell_list_extensions]]
+spell = "Break Enchantment"
+source_book = "phb"
+class_levels = { "Cold Iron Warrior" = 4 }
+
+[[spell_list_extensions]]
+spell = "Bull's Strength"
+source_book = "phb"
+class_levels = { "Cold Iron Warrior" = 2, "Dark Hunter (Fey Feature)" = 2 }
+
+[[spell_list_extensions]]
+spell = "Cat's Grace"
+source_book = "phb"
+class_levels = { "Cold Iron Warrior" = 2, "Dark Hunter (Fey Feature)" = 2 }
+
+[[spell_list_extensions]]
+spell = "Clairaudience/Clairvoyance"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 3 }
+
+[[spell_list_extensions]]
+spell = "Command"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 1 }
+
+[[spell_list_extensions]]
+spell = "Create Water"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 1 }
+
+[[spell_list_extensions]]
+spell = "Darkvision"
+source_book = "phb"
+class_levels = { "Cold Iron Warrior" = 2 }
+
+[[spell_list_extensions]]
+spell = "Detect Animals or Plants"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 1 }
+
+[[spell_list_extensions]]
+spell = "Detect Magic"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 1 }
+
+[[spell_list_extensions]]
+spell = "Detect Snares and Pits"
+source_book = "phb"
+class_levels = { "Cold Iron Warrior" = 1, "Dark Hunter (Fey Feature)" = 1 }
+
+[[spell_list_extensions]]
+spell = "Detect Thoughts"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 2 }
+
+[[spell_list_extensions]]
+spell = "Dimension Door"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 4 }
+
+[[spell_list_extensions]]
+spell = "Dimensional Anchor"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 4 }
+
+[[spell_list_extensions]]
+spell = "Dispel Magic"
+source_book = "phb"
+class_levels = { "Cold Iron Warrior" = 3, "Dark Hunter (Fey Feature)" = 3 }
+
+[[spell_list_extensions]]
+spell = "Displacement"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 4 }
+
+[[spell_list_extensions]]
+spell = "Doom"
+source_book = "phb"
+class_levels = { "Cold Iron Warrior" = 1 }
+
+[[spell_list_extensions]]
+spell = "Entropic Shield"
+source_book = "phb"
+class_levels = { "Cold Iron Warrior" = 1 }
+
+[[spell_list_extensions]]
+spell = "Ethereal Jaunt"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 4 }
+
+[[spell_list_extensions]]
+spell = "Expeditious Retreat"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 1 }
+
+[[spell_list_extensions]]
+spell = "Fly"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 3 }
+
+[[spell_list_extensions]]
+spell = "Freedom of Movement"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 4 }
+
+[[spell_list_extensions]]
+spell = "Greater Command"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 4 }
+
+[[spell_list_extensions]]
+spell = "Greater Invisibility"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 4 }
+
+[[spell_list_extensions]]
+spell = "Haste"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 3 }
+
+[[spell_list_extensions]]
+spell = "Helping Hand"
+source_book = "phb"
+class_levels = { "Cold Iron Warrior" = 3 }
+
+[[spell_list_extensions]]
+spell = "Hold Monster"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 3 }
+
+[[spell_list_extensions]]
+spell = "Hold Person"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 2 }
+
+[[spell_list_extensions]]
+spell = "Invisibility"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 2 }
+
+[[spell_list_extensions]]
+spell = "Invisibility Purge"
+source_book = "phb"
+class_levels = { "Cold Iron Warrior" = 3 }
+
+[[spell_list_extensions]]
+spell = "Keen Edge"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 3 }
+
+[[spell_list_extensions]]
+spell = "Locate Creature"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 4 }
+
+[[spell_list_extensions]]
+spell = "Locate Object"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 2 }
+
+[[spell_list_extensions]]
+spell = "Message"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 1 }
+
+[[spell_list_extensions]]
+spell = "Moment of Clarity"
+source_book = "spell_compendium"
+class_levels = { "Cold Iron Warrior" = 2 }
+
+[[spell_list_extensions]]
+spell = "Mount"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 1 }
+
+[[spell_list_extensions]]
+spell = "Owl's Wisdom"
+source_book = "phb"
+class_levels = { "Cold Iron Warrior" = 2 }
+
+[[spell_list_extensions]]
+spell = "Pass without Trace"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 2 }
+
+[[spell_list_extensions]]
+spell = "Phantom Steed"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 3 }
+
+[[spell_list_extensions]]
+spell = "Protection from Energy"
+source_book = "phb"
+class_levels = { "Cold Iron Warrior" = 2 }
+
+[[spell_list_extensions]]
+spell = "Sanctuary"
+source_book = "phb"
+class_levels = { "Cold Iron Warrior" = 1 }
+
+[[spell_list_extensions]]
+spell = "Scrying"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 4 }
+
+[[spell_list_extensions]]
+spell = "See Invisibility"
+source_book = "phb"
+class_levels = { "Cold Iron Warrior" = 2, "Dark Hunter (Fey Feature)" = 3 }
+
+[[spell_list_extensions]]
+spell = "Sending"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 4 }
+
+[[spell_list_extensions]]
+spell = "Silence"
+source_book = "phb"
+class_levels = { "Cold Iron Warrior" = 2 }
+
+[[spell_list_extensions]]
+spell = "Slow"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 3 }
+
+[[spell_list_extensions]]
+spell = "Speak with Animals"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 2 }
+
+[[spell_list_extensions]]
+spell = "Spell Immunity"
+source_book = "phb"
+class_levels = { "Cold Iron Warrior" = 4 }
+
+[[spell_list_extensions]]
+spell = "Spider Climb"
+source_book = "phb"
+class_levels = { "Dark Hunter (Fey Feature)" = 1 }
+
+[[spell_list_extensions]]
+spell = "True Seeing"
+source_book = "phb"
+class_levels = { "Cold Iron Warrior" = 4 }
+
+[[spell_list_extensions]]
+spell = "True Strike"
+source_book = "phb"
+class_levels = { "Cold Iron Warrior" = 1, "Dark Hunter (Fey Feature)" = 1 }
+
+# ------------------------------------------------------------------------------
+# Section 3: Potions, Poisons & Wondrous Items (13 Items)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Distillate of Dew"
+name = "Distillate of Dew"
+cost_gp = 400.0
+weight_lb = 0.1
+type_tags = ["Magic", "Potion", "Consumable"]
+slot = "none"
+summary = "Elixir vial holding a single spring-dew drop: drinking grants complete immunity to poison for 4 hours."
+
+[[equipment]]
+id = "Dream Draught"
+name = "Dream Draught"
+cost_gp = 1500.0
+weight_lb = 0.0
+type_tags = ["Poison", "Consumable"]
+slot = "none"
+summary = "Sweet-tasting fey ingested poison (Spot DC 25 to notice in food or drink; creatures with Scent gain +5 bonus): Fortitude DC 20; initial damage sleep, secondary damage 2d4 Int and 2d4 Cha."
+
+[[equipment]]
+id = "Basket of Delights"
+name = "Basket of Delights"
+cost_gp = 1080.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "1/day on command word, fills with fresh ripe fruit sufficient to feed three Medium creatures for 1 day."
+
+[[equipment]]
+id = "Briar Blood Stone"
+name = "Briar Blood Stone"
+cost_gp = 2250.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "CL 9th Unseelie Waning Moon token (price per stone): hurling the stone onto the ground springs forth a barrier of thorny stone briars functioning as wall of thorns."
+
+[[equipment]]
+id = "Cloak of Sheltering"
+name = "Cloak of Sheltering"
+cost_gp = 40800.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Cape"]
+slot = "none"
+summary = "CL 11th Seelie Winter Solstice silver-fox-lined velvet cloak (activates after 24 hours worn): continuously sustains nourishment, protects against cold damage, grants 8 hours of rest from 2 hours of sleep, and conjures a secure shelter."
+
+[[equipment]]
+id = "Figurine of Wondrous Power (Beastly Boar)"
+name = "Figurine of Wondrous Power (Beastly Boar)"
+cost_gp = 10000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Statuette animating on command into a loyal fiendish dire boar up to 2/week for up to 6 hours per use."
+
+[[equipment]]
+id = "Figurine of Wondrous Power (Dark Beauty)"
+name = "Figurine of Wondrous Power (Dark Beauty)"
+cost_gp = 25000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Statuette animating on command into a loyal winged fiendish unicorn (possessing all abilities except teleportation) 1/week for up to 24 continuous hours."
+
+[[equipment]]
+id = "Gem of Darkness"
+name = "Gem of Darkness"
+cost_gp = 11500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "50-charge black hematite prism (nonmagical when depleted) with three command-word functions: extinguish all nonmagical flames within 20 ft. (1 charge), cast darkness centered on the gem (2 charges), or cast darkvision on holder (2 charges)."
+
+[[equipment]]
+id = "Laurel Crown"
+name = "Laurel Crown"
+cost_gp = 2500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Headgear"]
+slot = "head"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Knowledge (Nature)", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "Fey Feature: Magic of Delight and Despair", reason = "Laurel Crown" } } }, source = { source = "Fey Feature: Magic of Delight and Despair", reason = "Laurel Crown" } },
+]
+summary = "Leaf circlet worn on the head: once worn continuously for 1 full week, grants a +5 competence bonus on Knowledge (Nature) checks."
+
+[[equipment]]
+id = "Living Landscape (Greater)"
+name = "Living Landscape (Greater)"
+cost_gp = 100000.0
+weight_lb = 25.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Oil painting displaying a continuous real-time visual and normal-hearing audio view of its single depicted location under normal vision/lighting (does not reveal invisible or scrying-warded subjects, transmit darkvision/low-light vision, or allow spells through)."
+
+[[equipment]]
+id = "Living Landscape (Lesser)"
+name = "Living Landscape (Lesser)"
+cost_gp = 50000.0
+weight_lb = 25.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Oil painting displaying a continuous real-time silent visual view of its single depicted location under normal vision/lighting (no audio; blocked by invisibility and scrying protections; transmits no spells or special vision)."
+
+[[equipment]]
+id = "Mirror of Fate"
+name = "Mirror of Fate"
+cost_gp = 11500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Moderate divination, CL 7th. Gold-and-mithral hourglass/dice-framed mirror (mundane value 1,000 gp): touching and speaking its command word answers a question as the divination spell (often crafted with whimsical conditions such as speaking in rhyme)."
+
+[[equipment]]
+id = "Tapestry of Travel"
+name = "Tapestry of Travel"
+cost_gp = 16200.0
+weight_lb = 25.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Large wall hanging depicting a specific site: 1/day on command word, teleports the speaker plus up to three Medium or smaller creatures (Large = 2 Medium, Huge = 4 Medium; all passengers in mutual contact touching speaker and tapestry) to the depicted location."
+
+# ------------------------------------------------------------------------------
+# Section 4: Cursed Fey Gifts & Staffs (17 Items)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Staff of Disintegration (Perverse)"
+name = "Staff of Disintegration (Perverse)"
+cost_gp = 73500.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff", "Cursed"]
+slot = "weapon"
+summary = "50-charge cursed staff appearing and functioning as a normal staff of disintegrate (1 charge/use) for its first 1d8 uses, after which activation rebounds a green ray onto the wielder: Will DC 19 or teleported into a prison/cage designated by the creator."
+
+[[equipment]]
+id = "Basket of Tainted Delights"
+name = "Basket of Tainted Delights"
+cost_gp = 67080.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Cursed"]
+slot = "none"
+summary = "Cursed lookalike of a basket of delights: 1/day produces fruit for 3 adults plus one alluring tainted fruit exerting a 10-ft. suggestion to eat (Will DC 22 negates for 24 hrs; owner immune and knows which piece); biting forces Fort DC 22 or CL 15 temporal stasis."
+
+[[equipment]]
+id = "Decorative Statue"
+name = "Decorative Statue"
+cost_gp = 132000.0
+weight_lb = 100.0
+type_tags = ["Magic", "Wondrous", "Cursed"]
+slot = "none"
+summary = "Cursed petrified victim: whenever any living Medium or Large creature (including an invisible one) touches the statue, the petrification transfers — turning the new creature to stone and freeing the previously trapped victim."
+
+[[equipment]]
+id = "Figurine of Horrific Power (Beastly Boar)"
+name = "Figurine of Horrific Power (Beastly Boar)"
+cost_gp = 5000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Cursed"]
+slot = "none"
+summary = "Cursed twin of Figurine of Wondrous Power (Beastly Boar): activates automatically 1d4 hours after acquiring a new owner, relentlessly hunting and attacking its owner until reverted to inanimate form by remove curse on owner or figurine."
+
+[[equipment]]
+id = "Figurine of Horrific Power (Bronze Griffon)"
+name = "Figurine of Horrific Power (Bronze Griffon)"
+cost_gp = 5000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Cursed"]
+slot = "none"
+summary = "Cursed twin of Figurine of Wondrous Power (Bronze Griffon): activates automatically 1d4 hours after acquiring a new owner, relentlessly hunting and attacking its owner until reverted by remove curse."
+
+[[equipment]]
+id = "Figurine of Horrific Power (Dark Beauty)"
+name = "Figurine of Horrific Power (Dark Beauty)"
+cost_gp = 12500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Cursed"]
+slot = "none"
+summary = "Cursed twin of Figurine of Wondrous Power (Dark Beauty): activates automatically 1d4 hours after acquiring a new owner, relentlessly hunting and attacking its owner as a winged fiendish unicorn until reverted by remove curse."
+
+[[equipment]]
+id = "Figurine of Horrific Power (Ebony Fly)"
+name = "Figurine of Horrific Power (Ebony Fly)"
+cost_gp = 5000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Cursed"]
+slot = "none"
+summary = "Cursed twin of Figurine of Wondrous Power (Ebony Fly): activates automatically 1d4 hours after acquiring a new owner, relentlessly hunting and attacking its owner until reverted by remove curse."
+
+[[equipment]]
+id = "Figurine of Horrific Power (Golden Lions)"
+name = "Figurine of Horrific Power (Golden Lions)"
+cost_gp = 82500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Cursed"]
+slot = "none"
+summary = "Cursed twin of Figurine of Wondrous Power (Golden Lions): activates automatically 1d4 hours after acquiring a new owner, relentlessly hunting and attacking its owner until reverted by remove curse."
+
+[[equipment]]
+id = "Figurine of Horrific Power (Ivory Goats)"
+name = "Figurine of Horrific Power (Ivory Goats)"
+cost_gp = 10500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Cursed"]
+slot = "none"
+summary = "Cursed twin of Figurine of Wondrous Power (Ivory Goats): activates automatically 1d4 hours after acquiring a new owner, relentlessly hunting and attacking its owner until reverted by remove curse."
+
+[[equipment]]
+id = "Figurine of Horrific Power (Marble Elephant)"
+name = "Figurine of Horrific Power (Marble Elephant)"
+cost_gp = 8500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Cursed"]
+slot = "none"
+summary = "Cursed twin of Figurine of Wondrous Power (Marble Elephant): activates automatically 1d4 hours after acquiring a new owner, relentlessly hunting and attacking its owner until reverted by remove curse."
+
+[[equipment]]
+id = "Figurine of Horrific Power (Obsidian Steed)"
+name = "Figurine of Horrific Power (Obsidian Steed)"
+cost_gp = 14250.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Cursed"]
+slot = "none"
+summary = "Cursed twin of Figurine of Wondrous Power (Obsidian Steed): activates automatically 1d4 hours after acquiring a new owner, relentlessly hunting and attacking its owner until reverted by remove curse."
+
+[[equipment]]
+id = "Figurine of Horrific Power (Onyx Dog)"
+name = "Figurine of Horrific Power (Onyx Dog)"
+cost_gp = 7750.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Cursed"]
+slot = "none"
+summary = "Cursed twin of Figurine of Wondrous Power (Onyx Dog): activates automatically 1d4 hours after acquiring a new owner, relentlessly hunting and attacking its owner until reverted by remove curse."
+
+[[equipment]]
+id = "Figurine of Horrific Power (Serpentine Owl)"
+name = "Figurine of Horrific Power (Serpentine Owl)"
+cost_gp = 4750.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Cursed"]
+slot = "none"
+summary = "Cursed twin of Figurine of Wondrous Power (Serpentine Owl): activates automatically 1d4 hours after acquiring a new owner, relentlessly hunting and attacking its owner until reverted by remove curse."
+
+[[equipment]]
+id = "Figurine of Horrific Power (Silver Raven)"
+name = "Figurine of Horrific Power (Silver Raven)"
+cost_gp = 1900.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Cursed"]
+slot = "none"
+summary = "Cursed twin of Figurine of Wondrous Power (Silver Raven): activates automatically 1d4 hours after acquiring a new owner, relentlessly hunting and attacking its owner until reverted by remove curse."
+
+[[equipment]]
+id = "Jewel of Deceit"
+name = "Jewel of Deceit"
+cost_gp = 90000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Cursed", "Amulet"]
+slot = "neck"
+summary = "Cursed tear-gem pendant: donning traps the wearer's soul inside the gem (as magic jar without voluntary exit), leaving the body unconscious while a doppelganger hides it and impersonates the victim; dispel magic or dispel evil on the gem frees the soul."
+
+[[equipment]]
+id = "M'Ara's Shoes"
+name = "M'Ara's Shoes"
+cost_gp = 2500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Cursed", "Boot"]
+slot = "feet"
+summary = "Cursed fine leather shoes: donning subjects wearer to unending, no-save Otto's irresistible dance and deals 1 Con damage per hour worn until freed via remove curse."
+
+[[equipment]]
+id = "Mask of the Beast"
+name = "Mask of the Beast"
+cost_gp = 2250.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Cursed", "Headgear"]
+slot = "head"
+summary = "CL 9th Unseelie New Moon masquerade animal mask: donning forces a Will DC 17 save or transforms the wearer into the depicted animal as baleful polymorph, rendering the mask nonmagical afterward."
+
+# ------------------------------------------------------------------------------
+# Section 5: Fey Artifacts (8 Artifacts)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Dazzling Stone Teardrop Collection (Bracelet)"
+name = "Dazzling Stone Teardrop Collection (Bracelet)"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Magic", "Artifact", "MinorArtifact"]
+slot = "wrist"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "Fey Feature: Fey Kelir Magics", reason = "Dazzling Stone Teardrop Bracelet" } } }, source = { source = "Fey Feature: Fey Kelir Magics", reason = "Teardrop Bracelet Cha" } },
+]
+summary = "Minor Artifact (kelir jewelry set piece 1/5): grants +4 enhancement to Charisma and +2 resistance on saves vs. enchantments. Set resonance within 30 ft. (different wearers): 2+ pieces grant +2 deflection to AC; all 5 pieces grant continuous heroism."
+
+[[equipment]]
+id = "Dazzling Stone Teardrop Collection (Cloak Fastener)"
+name = "Dazzling Stone Teardrop Collection (Cloak Fastener)"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Magic", "Artifact", "MinorArtifact"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "Fey Feature: Fey Kelir Magics", reason = "Dazzling Stone Teardrop Cloak Fastener" } } }, source = { source = "Fey Feature: Fey Kelir Magics", reason = "Teardrop Cloak Fastener Cha" } },
+]
+summary = "Minor Artifact (kelir jewelry set piece 2/5): grants +4 enhancement to Charisma and +2 resistance on saves vs. enchantments. Set resonance within 30 ft. (different wearers): 2+ pieces grant +2 deflection to AC; all 5 pieces grant continuous heroism."
+
+[[equipment]]
+id = "Dazzling Stone Teardrop Collection (Earrings)"
+name = "Dazzling Stone Teardrop Collection (Earrings)"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Magic", "Artifact", "MinorArtifact"]
+slot = "head"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "Fey Feature: Fey Kelir Magics", reason = "Dazzling Stone Teardrop Earrings" } } }, source = { source = "Fey Feature: Fey Kelir Magics", reason = "Teardrop Earrings Cha" } },
+]
+summary = "Minor Artifact (kelir jewelry set piece 3/5): grants +4 enhancement to Charisma and +2 resistance on saves vs. enchantments. Set resonance within 30 ft. (different wearers): 2+ pieces grant +2 deflection to AC; all 5 pieces grant continuous heroism."
+
+[[equipment]]
+id = "Dazzling Stone Teardrop Collection (Necklace)"
+name = "Dazzling Stone Teardrop Collection (Necklace)"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Magic", "Artifact", "MinorArtifact", "Amulet"]
+slot = "neck"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Enhancement", source = { source = "Fey Feature: Fey Kelir Magics", reason = "Dazzling Stone Teardrop Necklace" } } }, source = { source = "Fey Feature: Fey Kelir Magics", reason = "Teardrop Necklace Cha" } },
+]
+summary = "Minor Artifact (matriarch centerpiece 4/5): grants +6 enhancement to Charisma, +2 on all Charisma-based skill checks, +4 resistance on saves vs. enchantments, +1 CL on Enchantment spells, and 3/day suggestion (Cha-based DC), plus 30-ft. set resonance (+2 deflection AC at 2+ wearers; heroism at 5 wearers)."
+
+[[equipment]]
+id = "Dazzling Stone Teardrop Collection (Pin)"
+name = "Dazzling Stone Teardrop Collection (Pin)"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Magic", "Artifact", "MinorArtifact"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "Fey Feature: Fey Kelir Magics", reason = "Dazzling Stone Teardrop Pin" } } }, source = { source = "Fey Feature: Fey Kelir Magics", reason = "Teardrop Pin Cha" } },
+]
+summary = "Minor Artifact (kelir jewelry set piece 5/5): grants +4 enhancement to Charisma and +2 resistance on saves vs. enchantments. Set resonance within 30 ft. (different wearers): 2+ pieces grant +2 deflection to AC; all 5 pieces grant continuous heroism."
+
+[[equipment]]
+id = "Gray Portrait"
+name = "Gray Portrait"
+cost_gp = 0.0
+weight_lb = 10.0
+type_tags = ["Magic", "Artifact", "MinorArtifact"]
+slot = "none"
+summary = "Minor Artifact canvas that transforms into the owner's portrait after 1 week, absorbing all physical/mental penalties of aging and preventing death from old age; destroying the portrait immediately inflicts all accrued aging (slaying the owner if past maximum age)."
+
+[[equipment]]
+id = "Harp of Shimmering Beauty"
+name = "Harp of Shimmering Beauty"
+cost_gp = 0.0
+weight_lb = 15.0
+type_tags = ["Magic", "Artifact", "MajorArtifact", "Instrument"]
+slot = "none"
+summary = "Artifact harp conjuring one active Shimmer Swarm (illusory scarlet maggots; Will DC 20 reveals rainbow butterflies forcing Will DC 25 or fascinated) tracked via status to seek one same-plane target; touching target forces Will DC (19 + harpist's Cha mod) or CL 20 dominate monster (up to Cha-mod controlled victims)."
+
+[[equipment]]
+id = "Kira's Necklace"
+name = "Kira's Necklace"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Magic", "Artifact", "MinorArtifact", "Amulet"]
+slot = "neck"
+summary = "Intelligent NE artifact necklace (Int 10, Wis 18, Cha 18, Ego 22; blindsense and hearing): drains 1 Int per wearing from any Int 9+ creature touching it (restored only if necklace is destroyed), granting the wearer 1 bonus highest-level arcane spell slot per drained Int point held."

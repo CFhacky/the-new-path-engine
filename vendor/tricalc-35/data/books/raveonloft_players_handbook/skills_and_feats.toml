@@ -1,0 +1,206 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Ravenloft Player's Handbook (Sword & Sorcery Studios, 2003)
+#   - Section 1: Ravenloft Skills (6, Chapter 3 pp. 60–61)
+#   - Section 2: Gothic Horror, Courage, Trauma & Curse Feats (13, pp. 62–69)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Ravenloft Skills (6, pp. 60–61)
+# ------------------------------------------------------------------------------
+
+[[skills]]
+id = "Craft (Clockmaking)"
+name = "Craft (Clockmaking)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Craft"]
+page = 60
+
+[[skills]]
+id = "Craft (Gunsmithing)"
+name = "Craft (Gunsmithing)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Craft"]
+page = 60
+
+[[skills]]
+id = "Hypnosis"
+name = "Hypnosis"
+key_stat = "CHA"
+trained_only = true
+page = 60
+
+[[skills]]
+id = "Knowledge (Folklore)"
+name = "Knowledge (Folklore)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 61
+
+[[skills]]
+id = "Knowledge (Monster Lore)"
+name = "Knowledge (Monster Lore)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 61
+
+[[skills]]
+id = "Knowledge (Ravenloft)"
+name = "Knowledge (Ravenloft)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 61
+
+# ------------------------------------------------------------------------------
+# Section 2: Gothic Horror, Courage, Trauma & Curse Feats (13, pp. 62–69)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Back to the Wall"
+name = "Back to the Wall"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 2 } },
+]
+summary = "Req: BAB +2. Whenever your current hit points drop to one-quarter (25%) of your normal maximum or lower, gain a +2 morale bonus on melee attack rolls and a +2 dodge bonus to Armor Class."
+page = 62
+
+[[feats]]
+id = "Cold One"
+name = "Cold One"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Handle Animal", operation = "add", value = { numerator = -2, denominator = 1 }, source = { source = "RPH p.62", reason = "Cold One unsettling chill" } } }, source = { source = "RPH p.62", reason = "Cold One" } },
+  { phase = "feat", action = { action = "grant_special_ability", name = "Necrotic Chill (Ex: Mindless Undead Ignore You Unless Attacked; Intelligent Undead Require Spot DC 15 to Recognize Life; +2 Fort Saves vs. Cold Exposure)" }, source = { source = "RPH p.62", reason = "Cold One" } },
+]
+summary = "Req: Must have lost at least 1 character level to an energy drain attack. Residual negative energy slows your pulse and chills your flesh: mindless undead treat you as undead unless you attack them, intelligent undead must succeed on a DC 15 Spot check to realize you are alive, and you gain +2 on Fortitude saves against cold weather (-2 penalty on Handle Animal checks as animals recoil)."
+page = 62
+
+[[feats]]
+id = "Courage"
+name = "Courage"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "grant_special_ability", name = "Resistance to Fear (+4 Morale Bonus on Ravenloft Fear Saves and All Saving Throws Against Fear Effects)" }, source = { source = "RPH p.63", reason = "Courage" } },
+]
+summary = "You are uncommonly fearless in the face of mortal and supernatural peril: gain a +4 morale bonus on all Ravenloft Fear saves and all saving throws against fear spells and effects."
+page = 63
+
+[[feats]]
+id = "Dead Man Walking"
+name = "Dead Man Walking"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "grant_special_ability", name = "Borrowed Time Resolve (+2 Morale Bonus on Fear, Horror, and Madness Saves; Act Normally While Disabled at 0 HP Without Self-Damage)" }, source = { source = "RPH p.63", reason = "Dead Man Walking" } },
+]
+summary = "Req: Must have survived a brush with death or an overwhelming encounter with the creatures of the night. Accepting that you live on borrowed time grants a +2 morale bonus on Fear, Horror, and Madness saves and lets you take standard/strenuous actions while disabled at 0 hp without taking 1 point of damage."
+page = 63
+
+[[feats]]
+id = "Ethereal Empathy"
+name = "Ethereal Empathy"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+]
+effects = [
+  { phase = "feat", action = { action = "grant_special_ability", name = "Sense Ethereal Resonance (Su: Wisdom Check Detects Rank 1–5 Psychic/Emotional Imprints in the Near Ethereal)" }, source = { source = "RPH p.64", reason = "Ethereal Empathy" } },
+]
+summary = "Req: Wis 13. Make a Wisdom check to sense the emotional aura and historical impressions of ethereal resonance (Ranks 1–5) lingering around haunted sites, murder scenes, or cursed relics, and gain +2 insight bonus on Sense Motive checks against ghosts and incorporeal spirits."
+page = 64
+
+[[feats]]
+id = "Ghostsight"
+name = "Ghostsight"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "grant_special_ability", name = "Ghostsight 30 ft. (Su: Continuously See Creatures and Phenomena in the Near Ethereal Within 30 ft.)" }, source = { source = "RPH p.64", reason = "Ghostsight" } },
+]
+summary = "Req: Must have survived a brush with death. Continuously see creatures, ghosts, and objects in the Near Ethereal out to 30 feet (as if under see invisibility for Near Ethereal entities, though unshielded spectral horrors can provoke Ravenloft Fear or Horror saves)."
+page = 64
+
+[[feats]]
+id = "Haunted"
+name = "Haunted"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "COMBAT.INITIATIVE", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Insight", source = { source = "RPH p.65", reason = "Haunted geist warning" } } }, source = { source = "RPH p.65", reason = "Haunted" } },
+  { phase = "feat", action = { action = "grant_special_ability", name = "Watchful Geist (Su: Invisible Spirit of a Deceased Loved One Whispers Warnings and Manipulates Minor Objects)" }, source = { source = "RPH p.65", reason = "Haunted" } },
+]
+summary = "Req: Someone close to you must have died. The spirit of a deceased friend, ally, or loved one lingers in the Near Ethereal as a watchful geist, whispering uncanny warnings (+2 insight bonus on Initiative checks and alerting you to unseen ambushes, though its possessive jealousy may unsettle companions)."
+page = 65
+
+[[feats]]
+id = "Jaded"
+name = "Jaded"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "grant_special_ability", name = "Hardened Against Horror (+4 Bonus on All Ravenloft Horror Saves)" }, source = { source = "RPH p.65", reason = "Jaded" } },
+]
+summary = "Grim firsthand experience has calloused your sensibilities against macabre and gruesome sights: gain a +4 bonus on all Ravenloft Horror saves (-2 penalty on Sense Motive checks to empathize with ordinary emotional distress)."
+page = 65
+
+[[feats]]
+id = "Lunatic"
+name = "Lunatic"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["CG", "CN", "CE"] } },
+]
+effects = [
+  { phase = "feat", action = { action = "grant_special_ability", name = "Lunar Tide (Ex: +2 Morale on Will Saves and +1 Morale on Attacks Under the Full Moon; -2 Will Saves Under the New Moon)" }, source = { source = "RPH p.66", reason = "Lunatic" } },
+]
+summary = "Req: Any chaotic alignment. Your mind and humors wax and wane with the lunar cycle: during the 3 nights of the full moon you gain +2 morale bonus on Will saves and +1 morale bonus on attack rolls, while during the 3 nights of the new moon you take a -2 penalty on Will saves."
+page = 66
+
+[[feats]]
+id = "Open Mind"
+name = "Open Mind"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "grant_special_ability", name = "Resilient Sanity (+4 Bonus on All Ravenloft Madness Saves)" }, source = { source = "RPH p.66", reason = "Open Mind" } },
+]
+summary = "An adaptable, philosophically flexible mind cushions your psyche against sanity-shattering revelations and alien minds: gain a +4 bonus on all Ravenloft Madness saves."
+page = 66
+
+[[feats]]
+id = "Redhead"
+name = "Redhead"
+feat_types = ["General"]
+requirements = [
+  { character_level = { max = 1 } },
+  { stat = { stat = "WIS", min = 11 } },
+]
+effects = [
+  { phase = "feat", action = { action = "grant_special_ability", name = "Fey-Marked Blood (Sp: Cast 3 Chosen 0-Level Druid Orisons 1/day Each at CL 1st, Save DC 10 + Wis Mod)" }, source = { source = "RPH p.67", reason = "Redhead" } },
+]
+summary = "Req: 1st level only, Wis 11. Domain folklore holds that flame-haired children are touched by the fey: choose three 0-level Druid spells (orisons) and cast each 1/day as a spell-like ability (CL 1st, Wisdom-based save DC; carries +1 Outcast Rating in superstitious domains such as Tepest)."
+page = 67
+
+[[feats]]
+id = "Reincarnated"
+name = "Reincarnated"
+feat_types = ["General"]
+repeatable = true
+choice = { category = "SKILL", types = ["Charisma", "Constitution", "Dexterity", "Intelligence", "Strength", "Wisdom"] }
+requirements = [
+  { character_level = { max = 1 } },
+]
+summary = "Req: 1st level only (repeatable at 1st level). Dreamlike memories of a former life trapped within the Mists surface in your instincts: choose one cross-class skill to become a permanent class skill for all your classes and gain a +2 insight bonus when recalling past-life familiarity."
+page = 67
+
+[[feats]]
+id = "Voice of Wrath"
+name = "Voice of Wrath"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "grant_special_ability", name = "Voice of Vengeance (+4 Bonus on Curse Checks and +2 Save DC on Spoken/Spell Curses)" }, source = { source = "RPH p.68", reason = "Voice of Wrath" } },
+]
+summary = "Unseen powers of vengeance heed your righteous or dying maledictions: gain a +4 bonus on all Ravenloft Curse checks to invoke a curse (and +2 save DC on bestow curse or Vistani Evil Eye curses you lay)."
+page = 68

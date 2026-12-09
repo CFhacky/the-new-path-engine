@@ -1,0 +1,194 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e OGL Designer Homebrew — Andy Collins (andycollins.net)
+# Module 1: Planar Planetouched Races (2), Monster Templates (2),
+#           Magic Item Bonding Feats (5), and Sanity & Taint Feats (3)
+#
+# Cross-Book Homonym Disambiguation:
+#   - `Wight (Andy Collins)` (vs. `mm` monster `Wight` & `savage_species`
+#     `Wight (Template)`)
+#   - `Pure Soul (Andy Collins)` (vs. `heroes_of_horror` `Pure Soul`)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Positive & Negative Energy Native Outsider Races (2 Races)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Incandent"
+name = "Incandent"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Native"]
+ability_adjustments = { CON = 2, WIS = -2, CHA = 2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "andy_collins", reason = "Incandent keen eyes" } } }, source = { source = "andy_collins", reason = "Incandent Spot bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Positive Aura (Su: Living allies within 10 ft. gain a +1 morale bonus on all saving throws; mind-affecting, excludes the incandent) & +2 Racial Bonus on Saves vs. Death Effects and Negative Energy" }, source = { source = "andy_collins", reason = "Incandent positive energy heritage" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Enhanced Magic (Su: 3/day empower a Conjuration [Healing] spell as if by Empower Spell without increasing its spell slot or casting time)" }, source = { source = "andy_collins", reason = "Incandent Enhanced Magic" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Darkness Fatigue (Ex: Spending 1+ full round in total natural darkness or within a [Darkness] spell's area fatigues the incandent [-2 Str, -2 Dex, cannot run or charge] until leaving the darkness)" }, source = { source = "andy_collins", reason = "Incandent Darkness Fatigue" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Celestial" }, source = { source = "andy_collins", reason = "Incandent automatic languages" } },
+]
+summary = "Medium Outsider (Native); +2 Con, -2 Wis, +2 Cha; speed 30 ft.; Darkvision 60 ft.; +2 racial Spot; +2 racial saves vs. death effects and negative energy; Positive Aura (+1 morale save bonus to other living creatures within 10 ft.); Enhanced Magic (3/day free Empower on Conjuration [Healing] spells); Darkness Fatigue (fatigued while in total natural darkness or [Darkness] spells); Automatic Languages: Common, Celestial (Bonus: Aquan, Auran, Ignan, Terran); Favored Class: Fighter; LA +0."
+page = 1
+
+[[races]]
+id = "Voidling"
+name = "Voidling"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Native"]
+ability_adjustments = { DEX = 2, CON = -2, CHA = -2 }
+favored_class = "Rogue"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "andy_collins", reason = "Voidling shadow blending" } } }, source = { source = "andy_collins", reason = "Voidling Hide bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Negative Aura (Su: Living creatures within 10 ft. lose 1 hp/round [other voidlings and negative-energy-immune creatures unaffected]; suppressing the aura is a standard action that deals 1 Str damage per full minute suppressed)" }, source = { source = "andy_collins", reason = "Voidling Negative Aura" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Enhanced Magic (Su: 3/day heighten a [Death] descriptor spell's effective level by +2 as if by Heighten Spell [even above normal max spell level] without increasing its slot or casting time)" }, source = { source = "andy_collins", reason = "Voidling Enhanced Magic" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Light Sensitivity (Ex: Dazzled in bright sunlight or within the radius of a daylight spell [-1 on attack rolls, Search, and Spot checks])" }, source = { source = "andy_collins", reason = "Voidling Light Sensitivity" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Infernal" }, source = { source = "andy_collins", reason = "Voidling automatic languages" } },
+]
+summary = "Medium Outsider (Native); +2 Dex, -2 Con, -2 Cha; speed 30 ft.; Darkvision 60 ft.; +2 racial Hide; Negative Aura (1 hp/round drain to living creatures within 10 ft.; costs 1 Str damage/min while suppressed); Enhanced Magic (3/day free +2 Heighten on [Death] spells); Light Sensitivity (dazzled in bright sunlight or daylight); Automatic Languages: Common, Infernal (Bonus: Abyssal, Aquan, Auran, Ignan, Terran); Favored Class: Rogue; LA +0."
+page = 2
+
+# ------------------------------------------------------------------------------
+# Section 2: Monster Templates (2 Non-Playable Templates)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Wereworg"
+name = "Wereworg"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 4
+subtypes = ["Shapechanger"]
+damage_reduction = [
+  { value = "15/silver", condition = { hit_dice = { min = 1 } } },
+]
+type_tags = ["Template", "Acquired", "Lycanthrope", "Shapechanger"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "stack", source = { source = "andy_collins", reason = "Wereworg natural armor" } } }, source = { source = "andy_collins", reason = "Wereworg natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide,Move Silently,Search", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "andy_collins", reason = "Wereworg senses" } } }, source = { source = "andy_collins", reason = "Wereworg Hide/Move Silently/Search" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Listen,Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "andy_collins", reason = "Wereworg keen hearing and sight" } } }, source = { source = "andy_collins", reason = "Wereworg Listen/Spot" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Worg Alternate Form (4d10 Magical Beast HD, +4 BAB, Fort +4/Ref +4/Will +1; +6 Str, +4 Dex, +4 Con in worg/hybrid form; 50-ft. speed and 1d6 bite + Trip in worg form; Scent, Lycanthropic Empathy, Curse of Lycanthropy; bonus feats Alertness, Improved Initiative, Iron Will)" }, source = { source = "andy_collins", reason = "Wereworg lycanthropic traits" } },
+]
+summary = "Lycanthropic template for any Humanoid (most commonly goblinoids). Always NE. Adds 4d10 worg HD (+4 BAB, Fort +4/Ref +4/Will +1), +2 natural armor in all forms, DR 15/silver, Scent, Lycanthropic Empathy, Curse of Lycanthropy, +6 Str/+4 Dex/+4 Con in worg or hybrid form, 50-ft. speed and 1d6 bite + trip in worg form, +4 racial Hide/Move Silently/Search, +8 racial Listen/Spot (+4 further Search/Listen/Spot in worg/hybrid form), and Alertness, Improved Initiative, and Iron Will. CR +4; LA —."
+page = 3
+
+[[templates]]
+id = "Wight (Andy Collins)"
+name = "Wight"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { STR = 2, DEX = 2, WIS = 2, CHA = 4 }
+hit_die_override = "d12"
+type_override = "Undead"
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired", "Undead"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "stack", source = { source = "andy_collins", reason = "Wight natural armor" } } }, source = { source = "andy_collins", reason = "Wight natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "andy_collins", reason = "Wight stealth" } } }, source = { source = "andy_collins", reason = "Wight Move Silently" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Slam Attack (1d4 Medium) with Energy Drain (Su: 1 negative level per hit, Fort DC 10 + 1/2 HD + Cha mod removes after 24 hours), Create Spawn (Su: slain humanoid, monstrous humanoid, or giant rises as enslaved wight in 1d4 rounds) & Bonus Feat: Blind-Fight" }, source = { source = "andy_collins", reason = "Wight undead attacks and spawn" } },
+]
+summary = "Acquired Undead template for any Humanoid, Monstrous Humanoid, or Giant. Always LE. Changes type to Undead and all HD to d12; grants +4 natural armor, +2 Str, +2 Dex, +2 Wis, +4 Cha (Con —), +8 racial Move Silently, Blind-Fight, slam attack (1d4 Medium) inflicting 1 negative level (Energy Drain, Fort DC 10 + 1/2 HD + Cha mod), and Create Spawn (1d4 rounds). Wight clerics rebuke undead and access Death, Evil, Law, and Trickery domains; arcane casters can bind only rat or bat familiars. CR +1; LA —."
+page = 4
+
+# ------------------------------------------------------------------------------
+# Section 3: "Making Your Magic Items More Magical" & Horror Feats (8 Feats)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Channel Spell Power"
+name = "Channel Spell Power"
+feat_types = ["General"]
+requirements = [
+  { spellcasting_level = { level = 9, scope = "any" } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Wand" }, { kind = "name", value = "Craft Staff" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 9 }], min_count = 1 } },
+]
+summary = "When activating a spell trigger item (such as a wand or staff) to cast a spell that appears on your class spell list, you may expend twice the normal number of charges to treat the spell as if cast by you (using your own caster level, save DC, SR penetration, and non-metamagic feats such as Spell Focus/Spell Penetration)."
+page = 5
+
+[[feats]]
+id = "Supernatural Weaponbond"
+name = "Supernatural Weaponbond"
+feat_types = ["General"]
+requirements = [
+  { character_level = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 1 }], min_count = 1 } },
+]
+summary = "Bond with one specific weapon (of a type for which you have Weapon Focus) owned for at least 1 month: while you wield it, its enhancement bonus increases by +1 (or gains a +1-equivalent weapon special ability if already +1+). Only one character can hold an active bond on a weapon at a time."
+page = 5
+
+[[feats]]
+id = "Supernatural Weaponbond II"
+name = "Supernatural Weaponbond II"
+feat_types = ["General"]
+requirements = [
+  { character_level = { min = 12 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Supernatural Weaponbond" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 2 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 3 }], min_count = 1 } },
+]
+summary = "Deepen your Supernatural Weaponbond on the same weapon: while you wield it, either increase its enhancement bonus by an additional +1, add another +1-equivalent weapon special ability, or replace the first bond benefit with a +2-equivalent weapon special ability."
+page = 5
+
+[[feats]]
+id = "Supernatural Weaponbond III"
+name = "Supernatural Weaponbond III"
+feat_types = ["General"]
+requirements = [
+  { character_level = { min = 18 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Supernatural Weaponbond II" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 2 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 6 }], min_count = 1 } },
+]
+summary = "Master your Supernatural Weaponbond on the same weapon: while you wield it, either increase its enhancement bonus by an additional +1, add another +1-equivalent weapon special ability, or replace the first two bond benefits with a +3-equivalent weapon special ability."
+page = 5
+
+[[feats]]
+id = "Signature Item"
+name = "Signature Item"
+feat_types = ["General"]
+requirements = [
+  { character_level = { min = 6 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 1 }], min_count = 1 } },
+]
+summary = "Choose one specific magic item you own: while worn or used by you alone, its caster level and all save DCs increase by +2, non-instantaneous/non-permanent effect durations double (+100%, as Extend Spell), and any daily uses or active-round limits double (+100%)."
+page = 6
+
+[[feats]]
+id = "Improved Sanity Resistance"
+name = "Improved Sanity Resistance"
+feat_types = ["General"]
+requirements = [
+  { base_save = { save = "Will", min = 2 } },
+]
+summary = "Req: Sanity score 30+, base Will save +2 (for Sanity-variant horror campaigns). Permanently increase your Sanity resistance by +1."
+page = 6
+
+[[feats]]
+id = "Pure Soul (Andy Collins)"
+name = "Pure Soul"
+feat_types = ["General"]
+summary = "Req: Taint score 0 (for Taint-variant horror campaigns). Gain a +4 bonus on all saving throws made to resist gaining or being affected by Taint."
+page = 6
+
+[[feats]]
+id = "Tainted Smite"
+name = "Tainted Smite"
+feat_types = ["General"]
+summary = "Req: Taint score 1+ (for Taint-variant horror campaigns). Full-round action single melee attack: add your Taint score (up to your HD) to damage, and force the struck foe to pass a Will save (DC 10 + target's current Taint score) or gain 1 point of Taint (no effect if target's Taint exceeds yours)."
+page = 6

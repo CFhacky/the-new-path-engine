@@ -1,0 +1,14 @@
+format = "gladius.book"
+id = "dragonlance"
+title = "Dragonlance Campaign Setting"
+zh_title = "龙枪战役设定集"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_setting"
+setting = "Dragonlance"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/campaign_settings/dragonlance/campaign/_dragonlance.pcc"
+includes = [
+  "races_and_classes.toml",
+  "feats_spells_deities_items_monsters.toml",
+]

@@ -1,0 +1,452 @@
+format = "gladius.module"
+
+# ==============================================================================
+# World of Warcraft: The Roleplaying Game (Revised / 2nd Edition, 2005)
+# Chapter 17: Spells — Warcraft Spells A–L (45 Spells, pp. 278–316)
+# ==============================================================================
+
+[[spells]]
+id = "Arcane Intellect"
+name = "Arcane Intellect"
+school = "Transmutation"
+class_levels = { "Assassin (Warcraft)" = 2, "Mage (Warcraft)" = 2 }
+summary = "V, S, M (fox hair); 1 std; Touch (creature touched); 1 min/level; Will negates (harmless), SR Yes. Grants +4 enhancement bonus to Intellect (Int), raising Int-based skill checks and spell save DCs."
+page = 278
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Arcane Missile"
+name = "Arcane Missile"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { "Mage (Warcraft)" = 1 }
+summary = "V, S; 1 std; Medium (up to 5 creatures within 15 ft.); Instantaneous; Save None, SR Yes. Launches 1 unerring force missile (1d4+1 force damage) plus +1 missile per 2 caster levels beyond 1st (max 5 missiles at CL 9th)."
+page = 278
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Avatar (Warcraft)"
+name = "Avatar (Warcraft)"
+school = "Transmutation"
+class_levels = { "Mage (Warcraft)" = 7, "Priest (Warcraft)" = 7 }
+domains = ["War (Warcraft)"]
+summary = "V, S, M (500 gp adamantine chunk); 1 std; Personal (you); 1 round/level; Save None, SR No. Enlarges you by +1 size category (+4 enh & +4 size Str, +6 enh Sta, +2 enh/-2 size Agy), grants +8 enhancement natural armor, SR 10 + CL, and simple/martial weapon proficiency while suppressing spellcasting."
+page = 280
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 500, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Banish"
+name = "Banish"
+school = "Transmutation"
+class_levels = { "Mage (Warcraft)" = 8 }
+summary = "V, S; 1 std; Close (1 creature); 1 round/level; Will negates, SR Yes. Turns target invisible, intangible, and incorporeal, preventing it from interacting with the material world (caster still sees it)."
+page = 280
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Bladestorm"
+name = "Bladestorm"
+school = "Transmutation"
+class_levels = { "Mage (Warcraft)" = 3, "Warlock (Warcraft)" = 2 }
+domains = ["War (Warcraft)"]
+summary = "V, S, M (two unenchanted knives); 1 std; Personal (you); 1 round/level (D); Save None, SR No. Transforms your arms into two proficient longswords (+1 enhancement per 3 CL, max +5) with no two-weapon penalties and grants Whirlwind Attack (ends if you do not full attack each round)."
+page = 281
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 round/level (D)", instantaneous = false, harmless_or_willing = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Blazing Column"
+name = "Blazing Column"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { "Mage (Warcraft)" = 4 }
+summary = "V, S, M (brimstone and a drop of blood); 1 std; Medium (20-ft.-radius, 60-ft.-high stationary cylinder); 6 rounds; Save None, SR Yes. Deals 1d6 fire damage per 2 CL (max 5d6) per round for the first 3 rounds and 1d6 fire damage per round for the next 3 rounds."
+page = 282
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "6 rounds", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, widenable = true, targets_creatures = true, affects_objects = true, energy = "fire", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Blizzard (Warcraft)"
+name = "Blizzard (Warcraft)"
+school = "Evocation"
+descriptors = ["Cold"]
+class_levels = { "Mage (Warcraft)" = 3 }
+summary = "V, S, M (crushed glass and water); 1 std; Long (20-ft.-radius, 40-ft.-high cylinder); Concentration, up to 1 round/2 levels (max 5 rounds); Save None, SR Yes. Rains freezing sleet and ice shards dealing 1d6 slashing + 1d6 cold damage per round."
+page = 282
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "long", duration = "Concentration, up to 1 round/2 levels (max 5 rounds)", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, widenable = true, targets_creatures = true, energy = "cold", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Bloodlust"
+name = "Bloodlust"
+school = "Transmutation"
+class_levels = { "Assassin (Warcraft)" = 3, "Hunter (Warcraft)" = 3, "Mage (Warcraft)" = 4, "Shaman (Warcraft)" = 3 }
+domains = ["Spirits"]
+summary = "V, S, M (blood mingled with earth); 1 std; Close (1 creature/2 levels within 30 ft.); 1 round/level; Fortitude negates (harmless), SR Yes (harmless). Grants +1 extra attack on full attack, +2 enhancement to Strength, +1 attack, +1 dodge AC/Ref, and +30 ft. enhancement to all movement modes; counters/dispels cripple."
+page = 283
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "fortitude", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Brilliance Aura"
+name = "Brilliance Aura"
+school = "Transmutation"
+class_levels = { "Mage (Warcraft)" = 7 }
+summary = "V, S; 1 std; Personal (20-ft.-radius emanation); 1 round/level (D); Will negates (harmless), SR No. Friendly spellcasters (including you) casting a spell inside the aura may roll Spellcraft (DC 30 + 2 x spell level; natural <=5 fails) to cast without expending the spell slot."
+page = 283
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 round/level (D)", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Call of the Spirits"
+name = "Call of the Spirits"
+school = "Necromancy"
+class_levels = { "Hunter (Warcraft)" = 2, "Shaman (Warcraft)" = 2 }
+domains = ["Spirits"]
+summary = "V, DF; 1 std; Personal (you); 1 hour/level or until discharged; Save None, SR No. Declare one specific future die roll; when made within duration, ancestral spirits grant a +5 untyped bonus on that roll."
+page = 284
+profile = { verbal = true, somatic = false, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 hour/level or until discharged", instantaneous = false, discharged = true, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Cannibalize"
+name = "Cannibalize"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { "Necromancer (Warcraft)" = 2 }
+summary = "V, S; Concentration up to 4 rounds; Personal (1 mostly intact corpse); Instantaneous; Save None, SR Yes. Assume ghoul-like jaws to devour a corpse, healing 1d8 hp per round of concentration (destroying the corpse's intact state)."
+page = 284
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "Concentration, up to 4 rounds", instantaneous = false, variable_numeric_effect = true, harmless_or_willing = true, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Carrion Swarm"
+name = "Carrion Swarm"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { "Warlock (Warcraft)" = 5 }
+summary = "V, S, M (dead beetle or spider); 1 std; Close (cone); Instantaneous; Reflex half, SR Yes. Unleashes a biting vermin cone dealing 1d6 nonmagical piercing/bludgeoning damage per CL (max 15d6; ineffective vs. incorporeal)."
+page = 285
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, widenable = true, targets_creatures = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Cripple"
+name = "Cripple"
+school = "Transmutation"
+class_levels = { "Necromancer (Warcraft)" = 2 }
+summary = "V, S; 1 std; Close (1 living creature); 1 round/level; Will negates, SR Yes. Restricts target to 1 move or standard action/round, halves jump distance, imposes -2 AC, melee attack, melee damage, and Reflex, and inflicts -(1d6 + 1/2 CL, max +5) Strength penalty (min Str 1; countered by bloodlust)."
+page = 289
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, variable_numeric_effect = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Dark Metamorphosis"
+name = "Dark Metamorphosis"
+school = "Transmutation"
+descriptors = ["Evil"]
+class_levels = { "Warlock (Warcraft)" = 7 }
+summary = "V, S, M (vial of demon blood); 1 std; Personal (you); 1 round/level; Save None, SR No. Fel transformation into a horned, winged demon granting fast healing 3, DR 10/good and silver, +4 enhancement to Str, Sta, and natural armor, and standard-action orb of annihilation each round."
+page = 290
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Death and Decay"
+name = "Death and Decay"
+school = "Necromancy"
+class_levels = { "Necromancer (Warcraft)" = 9 }
+summary = "V, S, M (dead rose); 1 std; Medium (30-ft.-radius emanation); Concentration, up to 1 round/level; Fortitude half, SR Yes. Negative-energy miasma deals 1d4/CL damage (max 25d4) per round to living creatures and structures while healing undead for an equal amount."
+page = 291
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "Concentration, up to 1 round/level", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, widenable = true, targets_creatures = true, affects_objects = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Death Coil"
+name = "Death Coil"
+school = "Necromancy"
+class_levels = { "Necromancer (Warcraft)" = 3, "Priest (Warcraft)" = 3 }
+summary = "V, S; 1 std; Close (1 creature); Instantaneous; Will half, SR Yes. Unerring coil deals 2d8 + CL (max +10) negative-energy damage to a living target, or heals an undead target for an equal amount."
+page = 291
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "will", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Death Coil, Greater"
+name = "Death Coil, Greater"
+school = "Necromancy"
+class_levels = { "Necromancer (Warcraft)" = 4, "Priest (Warcraft)" = 4 }
+domains = ["Death (Warcraft)"]
+summary = "V, S; 1 std; Close (1 creature); Instantaneous; Will half, SR Yes. Functions as death coil, dealing 3d8 + CL (max +15) negative-energy damage to a living target or healing an undead target."
+page = 291
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "will", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Death Coil, Lesser"
+name = "Death Coil, Lesser"
+school = "Necromancy"
+class_levels = { "Necromancer (Warcraft)" = 2, "Priest (Warcraft)" = 2 }
+domains = ["Death (Warcraft)"]
+summary = "V, S; 1 std; Close (1 creature); Instantaneous; Will half, SR Yes. Functions as death coil, dealing 1d8 + CL (max +5) negative-energy damage to a living target or healing an undead target."
+page = 291
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "will", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Death Pact (Warcraft)"
+name = "Death Pact (Warcraft)"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { "Necromancer (Warcraft)" = 5 }
+summary = "V, S; 1 std; Touch (1 controlled undead); Instantaneous; Will negates, SR Yes. Destroys a controlled undead minion to heal the caster 1 hp per remaining hp the undead possessed (if the undead saves, you lose control of it)."
+page = 291
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Demon Skin"
+name = "Demon Skin"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { "Warlock (Warcraft)" = 3 }
+summary = "V, S, M (ground fel stalker tooth); 1 std; Personal (you); 30 minutes; Save None, SR No. Sheathes you in demonic scales granting +3 enhancement natural armor and 18 temporary hit points."
+page = 292
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "30 minutes", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Demon Skin, Greater"
+name = "Demon Skin, Greater"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { "Warlock (Warcraft)" = 6 }
+summary = "V, S, M (lock of succubus hair); 1 std; Personal (you); 30 minutes; Save None, SR No. Functions as demon skin, granting +6 enhancement natural armor and 32 temporary hit points."
+page = 292
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "30 minutes", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Demon Skin, Lesser"
+name = "Demon Skin, Lesser"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { "Warlock (Warcraft)" = 1 }
+summary = "V, S, M (ground imp wings); 1 std; Personal (you); 30 minutes; Save None, SR No. Functions as demon skin, granting +1 enhancement natural armor and 6 temporary hit points."
+page = 292
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "30 minutes", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Drain Life"
+name = "Drain Life"
+school = "Necromancy"
+class_levels = { "Warlock (Warcraft)" = 5 }
+summary = "V, S; 1 std; Close (1 living creature); Concentration, up to 1 round/level (D); Save None, SR Yes. Siphons 1 Stamina damage per round from the target while healing the caster 5 hp per point of Stamina drained."
+page = 299
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "Concentration, up to 1 round/level (D)", instantaneous = false, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Drain Soul"
+name = "Drain Soul"
+school = "Conjuration"
+class_levels = { "Warlock (Warcraft)" = 5 }
+summary = "V, S, XP (750 XP if target slain); 1 std; 90 ft. (1 living creature); 1 round/level; Fortitude half, SR Yes. Deals 1d10 damage per round; if the spell slays the target, paying 750 XP crystallizes its essence into a soul shard."
+page = 299
+profile = { verbal = true, somatic = true, material_or_focus = false, xp_cost = 750, casting_time = "standard", range = "fixed", fixed_range_feet = 90, duration = "1 round/level", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Entangling Roots"
+name = "Entangling Roots"
+school = "Transmutation"
+class_levels = { "Druid (Warcraft)" = 3 }
+domains = ["Wild (Warcraft)"]
+summary = "V, S; 1 std; Medium (1 creature); 1 round/level (D); Reflex negates, SR No. Roots immobilize and entangle a target (-2 attack, -4 Agy, cannot move; Str DC 25, Escape Artist DC 22, or 22 slashing hp to break) while dealing 1d4 constriction damage per round."
+page = 300
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Eye of Kilrogg"
+name = "Eye of Kilrogg"
+school = "Divination"
+subschool = "Scrying"
+class_levels = { "Warlock (Warcraft)" = 4 }
+summary = "V, S, M (bat fur); 10 min; Unlimited (invisible sensor); 1 min/level (D); Save None, SR No. Conjures a mobile invisible scouting eye moving 30 ft./round (10 ft./round while examining walls/ceilings) through spaces >= 1 inch wide."
+page = 302
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "fixed", duration = "1 min./level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Force of Nature"
+name = "Force of Nature"
+school = "Transmutation"
+class_levels = { "Druid (Warcraft)" = 6 }
+domains = ["Wild (Warcraft)"]
+summary = "V, S; 1 full round; Touch (1 living tree); 1 round/level (D); Save None, SR No. Awakens a touched healthy tree into a loyal treant that fights at your command before re-rooting."
+page = 304
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "longer", range = "touch", duration = "1 round/level (D)", instantaneous = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Force of Nature, Greater"
+name = "Force of Nature, Greater"
+school = "Transmutation"
+class_levels = { "Druid (Warcraft)" = 8 }
+summary = "V, S; 1 full round; Touch (living trees); 1 round/level (D); Save None, SR No. Functions as force of nature, awakening 1d4+1 individual treants."
+page = 304
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "longer", range = "touch", duration = "1 round/level (D)", instantaneous = false, variable_numeric_effect = true, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Frost Armor"
+name = "Frost Armor"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Force"]
+class_levels = { "Mage (Warcraft)" = 2, "Necromancer (Warcraft)" = 2, "Shaman (Warcraft)" = 2 }
+summary = "V, S, F/DF; 1 std; Touch (creature touched); 1 hour/level (D); Will negates (harmless), SR Yes. Surrounds subject with +4 force armor AC (blocks incorporeal touch, 0% ASF) that chills non-reach melee attackers on hit."
+page = 305
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level (D)", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Frost Nova"
+name = "Frost Nova"
+school = "Evocation"
+descriptors = ["Cold"]
+class_levels = { "Mage (Warcraft)" = 3, "Necromancer (Warcraft)" = 3, "Shaman (Warcraft)" = 3 }
+domains = ["Elements"]
+summary = "V, S, M (water and shattered glass); 1 std; Close (10-ft.-radius spread); Instantaneous; Reflex half & Fortitude partial, SR Yes. Detonates for 1d6/CL cold damage (max 10d6, Reflex half); damaged creatures fail a Fortitude save or are chilled for 1d4 rounds."
+page = 305
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, widenable = true, targets_creatures = true, affects_objects = true, energy = "cold", defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Frostbolt"
+name = "Frostbolt"
+school = "Evocation"
+descriptors = ["Cold"]
+class_levels = { "Mage (Warcraft)" = 3 }
+summary = "V, S; 1 std; Close (1 creature); Instantaneous; Fortitude partial, SR Yes. Ranged touch deals 1d6/CL cold damage (max 10d6) and chills the target for 1d4 rounds unless it passes a Fortitude save."
+page = 306
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, ranged_touch = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, energy = "cold", defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Healing Rain"
+name = "Healing Rain"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { "Priest (Warcraft)" = 5 }
+summary = "V, S; 1 std; 20 ft. (20-ft.-radius burst centered on caster); Concentration, up to 1 round/2 levels; Fortitude half (harmless), SR Yes (harmless). Scintillating positive-energy rain heals living allies for 2d6 hp/round and deals 2d6 damage/round to undead."
+page = 309
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "fixed", fixed_range_feet = 20, duration = "Concentration, up to 1 round/2 levels", instantaneous = false, variable_numeric_effect = true, widenable = true, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "fortitude", on_save = "half", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Healing Ward"
+name = "Healing Ward"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { "Shaman (Warcraft)" = 3 }
+summary = "V, S; 1 std; 0 ft. (20-ft.-radius burst from planted totem: AC 7, hardness 5, 5 hp); 1 round/level; Fortitude half (harmless), SR Yes (harmless). Totem radiates positive energy healing living allies 1 hp/round and damaging undead 1 hp/round."
+page = 309
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, widenable = true, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "fortitude", on_save = "half", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Holy Word Shield"
+name = "Holy Word Shield"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { "Paladin (Warcraft)" = 3, "Priest (Warcraft)" = 3 }
+domains = ["Protection (Warcraft)"]
+summary = "V, S, DF; 1 std; 40 ft. (1 living creature); 10 rounds or until depleted; Will negates (harmless), SR Yes (harmless). Surrounds an ally in a protective barrier absorbing up to 4 x caster level hit points of damage."
+page = 311
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "fixed", fixed_range_feet = 40, duration = "10 rounds", instantaneous = false, discharged = true, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Hooks of Binding"
+name = "Hooks of Binding"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Force"]
+class_levels = { "Paladin (Warcraft)" = 3, "Priest (Warcraft)" = 3, "Warlock (Warcraft)" = 3 }
+summary = "V, S, M/DF (brass chain link); 1 std; Medium (1 demon or undead up to 12 HD); 1 round/level; Fortitude negates, SR Yes. Force chains immobilize target (incorporeal included), impose -4 Agy, -2 attack, Concentration DC 15 + spell lvl, and block planar/teleport escape (Str/Escape Artist vs. save DC breaks)."
+page = 311
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, targets_creatures = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Hooks of Binding, Greater"
+name = "Hooks of Binding, Greater"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Force"]
+class_levels = { "Priest (Warcraft)" = 5, "Warlock (Warcraft)" = 5 }
+summary = "V, S, M/DF; 1 std; Medium (1 demon or undead of any HD); 1 round/level; Fortitude negates, SR Yes. Functions as hooks of binding without the 12-HD cap."
+page = 312
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, targets_creatures = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Immolation"
+name = "Immolation"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { "Mage (Warcraft)" = 4, "Shaman (Warcraft)" = 4 }
+summary = "V, S, M (phosphorus); 1 std; Personal (you); 1 round/level (D); Save None, SR Yes. Blue-green flames wreathe you (30-ft. bright light), dealing 2d6 fire damage each round to all creatures within 5 ft."
+page = 312
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 round/level (D)", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, energy = "fire", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Implant Carrion Beetle"
+name = "Implant Carrion Beetle"
+school = "Necromancy"
+class_levels = { "Necromancer (Warcraft)" = 1 }
+summary = "V, S, M (carrion beetle shell); 1 std; Touch (1 living creature); 1 round/level; Fortitude negates, SR Yes. Melee touch implants a larva that hatches 1 round later for 1d6 damage and attacks foes as a mindless carrion beetle for 1 round/CL."
+page = 312
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Inner Fire"
+name = "Inner Fire"
+school = "Transmutation"
+class_levels = { "Healer (Warcraft)" = 3 }
+summary = "V, S; 1 std; Personal (you); 3 minutes; Save None, SR No. Holy energy grants you a +3 divine bonus on attack rolls and a +4 divine bonus to AC."
+page = 313
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "3 minutes", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Inner Fire, Greater"
+name = "Inner Fire, Greater"
+school = "Transmutation"
+class_levels = { "Healer (Warcraft)" = 5 }
+summary = "V, S; 1 std; Personal (you); 3 minutes; Save None, SR No. Functions as inner fire, granting a +4 divine bonus on attack rolls and a +5 divine bonus to AC."
+page = 313
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "3 minutes", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Inner Fire, Lesser"
+name = "Inner Fire, Lesser"
+school = "Transmutation"
+class_levels = { "Healer (Warcraft)" = 1 }
+summary = "V, S; 1 std; Personal (you); 3 minutes; Save None, SR No. Functions as inner fire, granting a +1 divine bonus on attack rolls and a +3 divine bonus to AC."
+page = 313
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "3 minutes", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Lightning Guardians"
+name = "Lightning Guardians"
+school = "Conjuration"
+subschool = "Summoning"
+descriptors = ["Electricity"]
+class_levels = { "Shaman (Warcraft)" = 3 }
+summary = "V, S, M (iron sliver wrapped in copper wire); 1 std; Personal (you); 10 minutes; Reflex negates, SR Yes. Three orbiting storm spirits strike anyone who attacks you for 2d4+2 electricity damage on a failed Reflex save."
+page = 315
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "10 minutes", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, spellguard_defensive = true, targets_creatures = true, energy = "electricity", defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Lightning Guardians, Greater"
+name = "Lightning Guardians, Greater"
+school = "Conjuration"
+subschool = "Summoning"
+descriptors = ["Electricity"]
+class_levels = { "Shaman (Warcraft)" = 5 }
+summary = "V, S, M; 1 std; Personal (you); 10 minutes; Reflex negates, SR Yes. Functions as lightning guardians, dealing 3d4+3 electricity damage on a failed Reflex save."
+page = 315
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "10 minutes", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, spellguard_defensive = true, targets_creatures = true, energy = "electricity", defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Lightning Guardians, Lesser"
+name = "Lightning Guardians, Lesser"
+school = "Conjuration"
+subschool = "Summoning"
+descriptors = ["Electricity"]
+class_levels = { "Shaman (Warcraft)" = 1 }
+domains = ["Elements"]
+summary = "V, S, M; 1 std; Personal (you); 10 minutes; Reflex negates, SR Yes. Functions as lightning guardians, dealing 1d4+1 electricity damage on a failed Reflex save."
+page = 315
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "10 minutes", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, spellguard_defensive = true, targets_creatures = true, energy = "electricity", defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Lightning Shield"
+name = "Lightning Shield"
+school = "Evocation"
+descriptors = ["Electricity"]
+class_levels = { "Mage (Warcraft)" = 4 }
+summary = "V, S, M (copper rod); 1 std; Close (1 creature); 1 round/level (D); Save None, SR Yes. Crackling electricity surrounds subject (20-ft. bright light), dealing 1d6 + 1/5 CL (max +5) electricity damage per round to all creatures within 5 ft. without harming the subject."
+page = 316
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/level (D)", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, energy = "electricity", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }

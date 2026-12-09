@@ -1,0 +1,635 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e (3.5e-Adapted) Book of Vile Darkness — Ch. 1, Ch. 5, Ch. 7 & Ch. 8:
+# Playable Evil Subraces, Vile/Undead Templates, Chapter 8 Monsters, Chapter 7
+# Archfiend True-Form Statblocks, and Companion Modifiers
+#
+# Strict Playability & Deduplication Invariants:
+#   - Playable 0-RHD subraces (restored from commented-out `bv_races.lst`):
+#     `Vasharan` (LA +0) and `Jerren` (LA +0).
+#   - Non-playable templates (`playability = "non_playable"`, no LA):
+#     `Bone Creature`, `Corpse Creature`, `Corrupted Creature`.
+#   - Stripped all 24 `Disease Damage (...)` hidden `.lst` tracker templates and
+#     dummy `Cancer` 0-speed companion race.
+#   - Omitted `Demon (Babau)` (in `mm`) and `Vaath` (in `champions_of_ruin`).
+#   - Fixed `.lst` typo `Devil (Krochacon)` -> canonical `Devil (Kocrachon)`.
+#   - All 30 monsters & archfiends strictly enforce `playability = "non_playable"`,
+#     no `level_adjustment`, and paired `racial_hd` + `racial_hit_die`.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Playable Evil Subraces (2, pp. 12–16)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Vasharan"
+name = "Vasharan"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Human"]
+favored_class = "Any"
+extra_skill_points_per_level = 1
+skill_multiplier = 4
+playable = true
+level_adjustment = 0
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+]
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Bonus Vile Feat at 1st Level" }, source = { source = "book_of_vile_darkness", reason = "Vasharan racial trait" } },
+]
+summary = "Deicidal evil ancestor-race of humanity (Medium Humanoid [Human], 30 ft., Any Evil): +4 skill points at 1st level and +1 skill point/level thereafter, plus 1 bonus Vile feat at 1st level (in place of Human's open bonus feat); Favored Class: Any; LA +0."
+page = 12
+
+[[races]]
+id = "Jerren"
+name = "Jerren"
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Halfling"]
+ability_adjustments = { STR = -2, DEX = 2 }
+favored_class = "Rogue"
+playable = true
+level_adjustment = 0
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "book_of_vile_darkness", reason = "Jerren luck" } } }, source = { source = "book_of_vile_darkness", reason = "Jerren luck" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Bluff,Intimidate,Listen,Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "book_of_vile_darkness", reason = "Jerren racial skills" } } }, source = { source = "book_of_vile_darkness", reason = "Jerren racial skills" } },
+]
+summary = "Cruel, depraved evil halfling subrace (Small Humanoid [Halfling], 20 ft., Any Evil): -2 Str, +2 Dex; +1 racial bonus on all saving throws (+2 morale vs. fear); +2 racial bonus on Bluff, Intimidate, Listen, and Move Silently; +1 racial attack with thrown weapons and slings; Favored Class: Rogue; LA +0."
+page = 14
+
+# ------------------------------------------------------------------------------
+# Section 2: Vile & Undead Templates (3, pp. 184–190)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Bone Creature"
+name = "Bone Creature"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { DEX = 4 }
+hit_die_override = "d12"
+type_override = "Undead"
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["5/bludgeoning"]
+type_tags = ["Template", "Acquired"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Cold & Bonus Weapon Finesse" }, source = { source = "book_of_vile_darkness", reason = "Bone Creature traits" } },
+]
+summary = "Acquired intelligent skeletal Undead template retaining base creature's Int, skills, feats, and class abilities (CR +1, LA —). All HD become d12 (Con —), Dex +4, Darkvision 60 ft., DR 5/bludgeoning, Cold immunity, size-scaled natural armor, claw attacks, and bonus Weapon Finesse."
+page = 184
+
+[[templates]]
+id = "Corpse Creature"
+name = "Corpse Creature"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { STR = 4, DEX = -2 }
+hit_die_override = "d12"
+type_override = "Undead"
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Undead Traits, Slam Attack & Bonus Toughness" }, source = { source = "book_of_vile_darkness", reason = "Corpse Creature traits" } },
+]
+summary = "Acquired intelligent cadaverous Undead template retaining base creature's Int, skills, feats, and class features without single-action sluggishness (CR +1, LA —). All HD become d12 (Con —), Str +4, Dex -2, Darkvision 60 ft., size-scaled natural armor, slam attack, and bonus Toughness."
+page = 185
+
+[[templates]]
+id = "Corrupted Creature"
+name = "Corrupted Creature"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 2
+ability_adjustments = { STR = 4, DEX = -2, CON = 4, WIS = -2, CHA = -2 }
+type_override = "Aberration"
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = [
+  { value = "5/magic", condition = { hit_dice = { min = 1, max = 11 } } },
+  { value = "10/magic", condition = { hit_dice = { min = 12 } } },
+]
+type_tags = ["Template", "Acquired"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Disruptive Attack (+HD/2 Vile Damage) & Enhanced Power (+4 Save DCs)" }, source = { source = "book_of_vile_darkness", reason = "Corrupted Creature traits" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Fast Healing (HD/2, max 10) & Immunity to Acid" }, source = { source = "book_of_vile_darkness", reason = "Corrupted Creature qualities" } },
+]
+summary = "Acquired Aberration template for corporeal non-outsiders warped by pure evil (Str +4, Dex -2, Con +4, Wis -2, Cha -2; CR +1 to +3, LA —). Natural armor +4 (+8 Huge+), natural weapon dice +1 step, Disruptive Attack (+floor(HD/2) vile damage on every melee hit), Enhanced Power (+4 save DCs on all special attacks), Fast Healing min(10, HD/2), DR 5/magic (1-11 HD) or 10/magic (12+ HD), and acid immunity."
+page = 186
+
+# ------------------------------------------------------------------------------
+# Section 3: Chapter 8 Demons, Devils, Undead & Kythons (15, pp. 166–183)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Demon (Bar-Lgura)"
+name = "Demon, Bar-Lgura"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar", "Tanar'ri"]
+ability_adjustments = { STR = 8, DEX = 8, CON = 6, INT = 2, WIS = 4, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+damage_reduction = ["10/magic"]
+summary = "Medium CE simian Tanar'ri Outsider scout (6d8 RHD, CR 5, LA —). Walk 40 ft., Climb 20 ft., +8 natural armor, 2 claws (1d6) + bite (1d8), Pounce, Abducting Teleport (teleport while pinning), SR 16, DR 10/magic, +4 Hide/+10 Jump, SLAs (CL 6th)."
+page = 166
+
+[[races]]
+id = "Demon (Chasme)"
+name = "Demon, Chasme"
+size = "L"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar", "Tanar'ri"]
+ability_adjustments = { STR = 8, DEX = 6, CON = 8, INT = 4, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+damage_reduction = ["15/magic"]
+summary = "Large CE fly-like Tanar'ri Outsider (9d8 RHD, CR 10, LA —). Walk 30 ft., Fly 50 ft. (perfect), +14 natural armor, claws/bite/gore with bleeding Wounding, Drone (60-ft. sleep Will DC 16, no HD cap), Fear Aura, SR 23, SLAs (CL 10th)."
+page = 169
+
+[[races]]
+id = "Demon (Mane)"
+name = "Demon, Mane"
+size = "S"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar", "Tanar'ri"]
+ability_adjustments = { INT = -8, WIS = -8, CHA = -8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+damage_reduction = ["5/magic"]
+summary = "Small CE Abyssal petitioner Tanar'ri Outsider (1d8 RHD, CR 1, LA —). +3 natural armor, 2 claws (1d3) + bite (1d4), DR 5/magic, Mindless-adjacent fury, Acidic Cloud death throes (10 ft., 1d6 acid, Ref DC 20)."
+page = 170
+
+[[races]]
+id = "Demon (Rutterkin)"
+name = "Demon, Rutterkin"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar", "Tanar'ri"]
+ability_adjustments = { STR = 4, DEX = 4, CON = 4, INT = -2, WIS = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+damage_reduction = ["5/cold iron or good"]
+summary = "Medium CE deformed Tanar'ri Outsider trooper (5d8 RHD, CR 3, LA —). +6 natural armor, proficient with rutterkin double axe, snap-tong, and three-armed blade, SR 14, SLAs (CL 6th: darkness, cause fear, telekinesis, desecrate)."
+page = 171
+
+[[races]]
+id = "Demon (Shadow Demon)"
+name = "Demon, Shadow"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar", "Incorporeal", "Tanar'ri"]
+ability_adjustments = { DEX = 14, INT = 6, WIS = 6, CHA = 10 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+summary = "Medium CE Incorporeal Tanar'ri Outsider (10d8 RHD, CR 8, LA —). Fly 40 ft. (perfect), Flesh-Ripping Claws (2x 1d6 touch dealing pure vile damage + Pounce/Improved Grab/Rake), Darkness Enhancement (+4 in total darkness), Light Powerlessness, magic jar 1/week, damning darkness 1/day."
+page = 172
+
+[[races]]
+id = "Devil (Ghargatula)"
+name = "Devil, Ghargatula"
+size = "H"
+speed_feet = 50
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 28, DEX = 4, CON = 24, INT = -4 }
+vision = ["Darkvision (60 ft.)", "See in Darkness", "Scent"]
+playability = "non_playable"
+racial_hd = 24
+racial_hit_die = 8
+damage_reduction = ["15/good and silver"]
+summary = "Huge LE dinosaurian Baatezu Outsider juggernaut (24d8 RHD, CR 16, LA —). +9 natural armor, bite 5d8 (Improved Grab/Swallow Whole) + 2 claws 3d6 + tail sting 2d6 plus poison (Fort DC 34, 2d6 Dex/2d6 Dex), Regeneration 10, SR 25."
+page = 173
+
+[[races]]
+id = "Devil (Kocrachon)"
+name = "Devil, Kocrachon"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 6, DEX = 8, CON = 2, INT = 6, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+damage_reduction = ["10/good"]
+summary = "Medium LE beetle-carapaced Baatezu Outsider torturer (6d8 RHD, CR 6, LA —). Walk 30 ft., Fly 60 ft. (average), +6 natural armor, proboscis bite (devil chills Fort DC 14), innate Sadism, SR 17, at-will liquid pain, wrack, wither limb, and wave of grief (CL 12th)."
+page = 174
+
+[[races]]
+id = "Eye of Fear and Flame"
+name = "Eye of Fear and Flame"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 6, DEX = 4, INT = 8, WIS = 6, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 12
+summary = "Medium CE hooded skeletal Undead (12d12 RHD, CR 8, LA —). +10 natural armor, Turn Resistance +4, Cold immunity, half damage from piercing/slashing, Spell Deflection vs. blindness, free-action fear gem-eye (Will DC 17) every round, and 10d6 fireball gem-eye every 3 rounds."
+page = 176
+
+[[races]]
+id = "Kython (Broodling)"
+name = "Kython, Broodling"
+size = "S"
+speed_feet = 30
+creature_type = "Aberration"
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+ability_adjustments = { STR = 2, DEX = 4, CON = 2, INT = -4, WIS = 2, CHA = -2 }
+summary = "Small NE eyeless fiend-spawned Aberration hatchling (2d8 RHD, CR 1, LA —). Blindsight 60 ft., +2 natural armor, venomous bite (2d6, Fort DC 12, 1d4 Str) + tail (1d4), acid/cold/electricity immunity, fire/sonic resistance 20."
+page = 178
+
+[[races]]
+id = "Kython (Juvenile)"
+name = "Kython, Juvenile"
+size = "M"
+speed_feet = 30
+creature_type = "Aberration"
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+ability_adjustments = { STR = 4, DEX = 4, CON = 4, WIS = 2, CHA = -2 }
+summary = "Medium NE Kython Aberration (6d8 RHD, CR 3, LA —). Blindsight 60 ft., +8 natural armor, bite 2d6 + 2 claws 1d6 + tail 1d4, poison (Fort DC 15, 1d6 Con/1d6 Con), 10% kython bio-weapon, acid/cold/electricity immunity."
+page = 179
+
+[[races]]
+id = "Kython (Adult)"
+name = "Kython, Adult"
+size = "M"
+speed_feet = 30
+creature_type = "Aberration"
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+ability_adjustments = { STR = 6, DEX = 4, CON = 6, WIS = 4 }
+summary = "Medium NE four-armed Kython Aberration warrior (10d8 RHD, CR 5, LA —). Blindsight 60 ft., +12 natural armor, bite 3d6 (poison Fort DC 18, 1d6 Str/1d6 Str) + 4 claws 1d8, 30% kython bio-weapon, acid/cold/electricity immunity."
+page = 179
+
+[[races]]
+id = "Kython (Impaler)"
+name = "Kython, Impaler"
+size = "M"
+speed_feet = 50
+creature_type = "Aberration"
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+ability_adjustments = { STR = 8, DEX = 10, CON = 6, INT = 2, WIS = 4, CHA = 4 }
+summary = "Medium NE swift quadruped-lunging Kython Aberration (12d8 RHD, CR 8, LA —). Speed 50 ft., Blindsight 60 ft., +12 natural armor, Skewering Charge (6d6+8), bite 3d6 (Fort DC 19, 1d6 Str) + claws, +8 Hide/Move Silently, 50% kython weapon."
+page = 180
+
+[[races]]
+id = "Kython (Slaymaster)"
+name = "Kython, Slaymaster"
+size = "L"
+speed_feet = 30
+creature_type = "Aberration"
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 8
+ability_adjustments = { STR = 14, DEX = 6, CON = 8, INT = 8, WIS = 8, CHA = 8 }
+summary = "Large NE serpentine-tailed Kython Aberration commander (15d8 RHD, CR 11, LA —). +18 natural armor, bite 3d6 (Fort DC 21, 2d6 Str) + 4 claws 1d8 + tail constrict (2d8+10), Disruption Field (-2 morale/10% spell failure), Enhanced Defense (+2 AC/SR 20)."
+page = 181
+
+[[races]]
+id = "Kython (Slaughterking)"
+name = "Kython, Slaughterking"
+size = "L"
+speed_feet = 30
+creature_type = "Aberration"
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 18
+racial_hit_die = 8
+ability_adjustments = { STR = 18, DEX = 8, CON = 10, INT = 10, WIS = 8, CHA = 10 }
+summary = "Large NE brood-ruling Kython Aberration apex predator (18d8 RHD, CR 13, LA —). +20 natural armor, bite 4d6 (or 30-ft. Poison Spray, Fort DC 24, 2d6 Str) + 4 claws 1d8, Disruption Field (-4 morale/20% spell failure), Enhanced Defense (+4 AC/SR 25), kython bio-weapons."
+page = 181
+
+[[races]]
+id = "Vilewight"
+name = "Vilewight"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 12
+ability_adjustments = { STR = 8, DEX = 4, INT = 6, WIS = 12, CHA = 4 }
+summary = "Medium NE bloated Undead abomination (12d12 RHD, CR 8, LA —). +6 natural armor, 2 claws + bite + intestinal tendril (Improved Grab + life blindness disease Fort DC 16), 2-level Energy Drain on all natural attacks, Dark Channel 30-ft. 8d8 negative line every 2 rounds, Create Spawn."
+page = 183
+
+# ------------------------------------------------------------------------------
+# Section 4: Chapter 7 Archfiend True-Form Statblocks (15, pp. 122–162)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Archfiend (Demogorgon)"
+name = "Demogorgon (Prince of Demons)"
+size = "H"
+speed_feet = 50
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar", "Tanar'ri"]
+ability_adjustments = { STR = 26, DEX = 12, CON = 26, INT = 20, WIS = 18, CHA = 18 }
+vision = ["Darkvision (60 ft.)", "True Seeing"]
+playability = "non_playable"
+racial_hd = 39
+racial_hit_die = 8
+damage_reduction = ["20/cold iron, epic, and good"]
+summary = "Huge CE Demon Prince Outsider (39d8 RHD, CR 30, LA —). Dual actions every round (Aameul & Hethradiah heads), Hypnotic & Insanity/Beguiling Gazes, Rotting Tentacles (1d6 Con drain + negative levels), tail energy drain, SR 38."
+page = 122
+
+[[races]]
+id = "Archfiend (Graz'zt)"
+name = "Graz'zt (The Dark Prince)"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar", "Tanar'ri"]
+ability_adjustments = { STR = 18, DEX = 14, CON = 18, INT = 20, WIS = 16, CHA = 26 }
+vision = ["Darkvision (60 ft.)", "True Seeing"]
+playability = "non_playable"
+racial_hd = 36
+racial_hit_die = 8
+damage_reduction = ["20/cold iron, epic, and good"]
+summary = "Large CE six-fingered Demon Prince Outsider (36d8 RHD, CR 24, LA —). Wields acid-dripping wavy greatsword (+5 acid unholy), fear/charm mastery, SR 34, and at-will Abyssal enchantments and conjurations (CL 20th)."
+page = 128
+
+[[races]]
+id = "Archfiend (Juiblex)"
+name = "Juiblex (The Faceless Lord)"
+size = "L"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar", "Tanar'ri"]
+ability_adjustments = { STR = 16, DEX = 8, CON = 26, INT = 12, WIS = 14, CHA = 12 }
+vision = ["Blindsight (120 ft.)", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 25
+racial_hit_die = 8
+damage_reduction = ["15/cold iron, epic, and good"]
+summary = "Large CE amorphous Demon Prince of Slime and Ooze (25d8 RHD, CR 20, LA —). Amorphous immunity to crits/flanking, Engulf, Corrosive Spew, Spawn Ooze/Black Pudding, Regeneration 10, SR 32."
+page = 131
+
+[[races]]
+id = "Archfiend (Orcus)"
+name = "Orcus (Demon Prince of the Undead)"
+size = "H"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar", "Tanar'ri"]
+ability_adjustments = { STR = 24, DEX = 8, CON = 26, INT = 20, WIS = 18, CHA = 20 }
+vision = ["Darkvision (60 ft.)", "True Seeing"]
+playability = "non_playable"
+racial_hd = 38
+racial_hit_die = 8
+damage_reduction = ["20/cold iron, epic, and good"]
+summary = "Huge CE goat-headed Demon Prince of the Undead (38d8 RHD, CR 28, LA —). Fly 60 ft., wields The Wand of Orcus, venomous tail sting, Summon Undead (up to nightshades/liches at will), Fear Aura, SR 36."
+page = 136
+
+[[races]]
+id = "Archfiend (Yeenoghu)"
+name = "Yeenoghu (Demon Prince of Gnolls)"
+size = "L"
+speed_feet = 50
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar", "Tanar'ri"]
+ability_adjustments = { STR = 20, DEX = 16, CON = 20, INT = 12, WIS = 14, CHA = 16 }
+vision = ["Darkvision (60 ft.)", "Scent", "True Seeing"]
+playability = "non_playable"
+racial_hd = 27
+racial_hit_die = 8
+damage_reduction = ["15/cold iron, epic, and good"]
+summary = "Large CE hyena-headed Demon Prince Outsider (27d8 RHD, CR 20, LA —). Wields triple-headed flail (adamantine/paralysis/confusion heads), Rend, Summon Gnolls & Ghoul/Tanar'ri packs, SR 30."
+page = 140
+
+[[races]]
+id = "Archfiend (Bel)"
+name = "Bel (Lord of the First)"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 22, DEX = 10, CON = 20, INT = 16, WIS = 16, CHA = 16 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playability = "non_playable"
+racial_hd = 22
+racial_hit_die = 8
+damage_reduction = ["15/epic, good, and silver"]
+summary = "Large LE Pit Fiend Warlord of Avernus (22d8 RHD, CR 20, LA —). Wields +4 flaming greatsword, Fear Aura, Disease bite, Constricting tail, Regeneration 8, SR 32, tactical Blood War command."
+page = 143
+
+[[races]]
+id = "Archfiend (Dispater)"
+name = "Dispater (Lord of the Second)"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 18, DEX = 14, CON = 20, INT = 22, WIS = 20, CHA = 20 }
+vision = ["Darkvision (60 ft.)", "See in Darkness", "True Seeing"]
+playability = "non_playable"
+racial_hd = 33
+racial_hit_die = 8
+damage_reduction = ["20/epic, good, and silver"]
+summary = "Large LE Iron Duke of Dis (33d8 RHD, CR 22, LA —). Wields iron staff of rusting/force, supreme abjurations and divinations within the Iron Tower, Regeneration 10, SR 34."
+page = 145
+
+[[races]]
+id = "Archfiend (Mammon)"
+name = "Mammon (Lord of the Third)"
+size = "H"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 24, DEX = 12, CON = 24, INT = 20, WIS = 18, CHA = 22 }
+vision = ["Darkvision (60 ft.)", "See in Darkness", "True Seeing"]
+playability = "non_playable"
+racial_hd = 33
+racial_hit_die = 8
+damage_reduction = ["20/epic, good, and silver"]
+summary = "Huge LE serpent-bodied Archdevil of Minauros (33d8 RHD, CR 25, LA —). Coiling Constrict, Touch of Avarice, venomous bite, +4 wounding spear, Regeneration 10, SR 35."
+page = 147
+
+[[races]]
+id = "Archfiend (Belial)"
+name = "Belial (Co-Lord of the Fourth)"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 20, DEX = 16, CON = 22, INT = 20, WIS = 18, CHA = 24 }
+vision = ["Darkvision (60 ft.)", "See in Darkness", "True Seeing"]
+playability = "non_playable"
+racial_hd = 34
+racial_hit_die = 8
+damage_reduction = ["20/epic, good, and silver"]
+summary = "Large LE Archdevil patron of Phlegethos (34d8 RHD, CR 25, LA —). Wields +4 flaming burst unholy ranseur, Hellfire mastery, seductive compulsions, Regeneration 10, SR 36."
+page = 149
+
+[[races]]
+id = "Archfiend (Fierna)"
+name = "Fierna (Lady of the Fourth)"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 14, DEX = 18, CON = 18, INT = 18, WIS = 16, CHA = 26 }
+vision = ["Darkvision (60 ft.)", "See in Darkness", "True Seeing"]
+playability = "non_playable"
+racial_hd = 29
+racial_hit_die = 8
+damage_reduction = ["15/epic, good, and silver"]
+summary = "Medium LE Archdevil ruler of Phlegethos (29d8 RHD, CR 23, LA —). Sorcerous fire mastery, Fiery Gaze, Body of Flame, Regeneration 9, SR 33."
+page = 150
+
+[[races]]
+id = "Archfiend (Levistus)"
+name = "Levistus (Lord of the Fifth)"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 18, DEX = 22, CON = 18, INT = 20, WIS = 16, CHA = 22 }
+vision = ["Darkvision (60 ft.)", "See in Darkness", "True Seeing"]
+playability = "non_playable"
+racial_hd = 33
+racial_hit_die = 8
+damage_reduction = ["20/epic, good, and silver"]
+summary = "Medium LE swashbuckling Archdevil entombed in Stygia's glacier (33d8 RHD, CR 24, LA —). Master duelist (+5 frost wounding rapier), Freezing Aura, telepathic projection, Regeneration 10, SR 35."
+page = 151
+
+[[races]]
+id = "Archfiend (Hag Countess)"
+name = "The Hag Countess (Lord of the Sixth)"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 24, DEX = 12, CON = 22, INT = 20, WIS = 18, CHA = 18 }
+vision = ["Darkvision (60 ft.)", "See in Darkness", "True Seeing"]
+playability = "non_playable"
+racial_hd = 32
+racial_hit_die = 8
+damage_reduction = ["20/epic, good, and silver"]
+summary = "Large LE night-hag-turned-Archdevil ruler of Malbolge (32d8 RHD, CR 24, LA —). High-level arcane/hag witchcraft, boulder avalanches, dream haunting, Regeneration 10, SR 35."
+page = 153
+
+[[races]]
+id = "Archfiend (Baalzebul)"
+name = "Baalzebul (Lord of the Seventh)"
+size = "H"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 24, DEX = 10, CON = 26, INT = 22, WIS = 20, CHA = 24 }
+vision = ["Darkvision (60 ft.)", "See in Darkness", "True Seeing"]
+playability = "non_playable"
+racial_hd = 37
+racial_hit_die = 8
+damage_reduction = ["20/epic, good, and silver"]
+summary = "Huge LE slug-formed Lord of the Flies ruling Maladomini (37d8 RHD, CR 27, LA —). Beguiling Gaze, Swarm of Flies aura, Foul Slime, Cleric/Sorcerer spellcasting, Regeneration 12, SR 37."
+page = 155
+
+[[races]]
+id = "Archfiend (Mephistopheles)"
+name = "Mephistopheles (Lord of the Eighth)"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 26, DEX = 16, CON = 26, INT = 22, WIS = 20, CHA = 24 }
+vision = ["Darkvision (60 ft.)", "See in Darkness", "True Seeing"]
+playability = "non_playable"
+racial_hd = 39
+racial_hit_die = 8
+damage_reduction = ["20/epic, good, and silver"]
+summary = "Large LE winged Archdevil of Cania and inventor of Hellfire (39d8 RHD, CR 29, LA —). Wields +5 hellfire ranseur, Hellfire Storm at will, supreme cold and hellfire mastery, Regeneration 13, SR 39."
+page = 158
+
+[[races]]
+id = "Archfiend (Asmodeus)"
+name = "Asmodeus (Lord of the Ninth)"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 24, DEX = 16, CON = 28, INT = 26, WIS = 26, CHA = 28 }
+vision = ["Darkvision (60 ft.)", "See in Darkness", "True Seeing"]
+playability = "non_playable"
+racial_hd = 49
+racial_hit_die = 8
+damage_reduction = ["20/epic, good, and silver"]
+summary = "Large LE Supreme Overlord of Nessus and all Nine Hells (49d8 RHD, CR 32, LA —). Wields The Ruby Rod of Asmodeus, Gaze of Submission (chill/fear/weakness), 20th-level Cleric casting, Summon any Baatezu, Regeneration 15, SR 42."
+page = 160
+
+# ------------------------------------------------------------------------------
+# Section 5: Class Companion & Familiar Modifiers (4, pp. 53, 55, 57, 74)
+# ------------------------------------------------------------------------------
+
+[[companion_mods]]
+id = "CancerousCompanion_2"
+companion_type = "Cancerous Companion"
+master_variable = "CancerMageLVL"
+master_level = 2
+abilities = ["Blindsight 30 ft. (60 ft. at L10)", "Telepathic Link", "Evasion (L4)", "Autonomous Master SLA 1/day (L4) & 2/day (L7)", "Uncanny Dodge (L5)", "50% Mind-Affecting Shield (L6)", "1-ft. Touch Tendril (L9)"]
+page = 53
+
+[[companion_mods]]
+id = "DemonologistQuasit_2"
+companion_type = "Quasit Familiar"
+master_variable = "DemonologistLVL"
+master_level = 2
+abilities = ["Empathic Link", "Improved Evasion", "Share Spells", "Deliver Touch Spells (L3)", "Speak with Master (L5)"]
+page = 55
+
+[[companion_mods]]
+id = "DiabolistImp_2"
+companion_type = "Imp Familiar"
+master_variable = "DiabolistLVL"
+master_level = 2
+abilities = ["Empathic Link", "Improved Evasion", "Share Spells", "Deliver Touch Spells (L3)", "Speak with Master (L5)"]
+page = 57
+
+[[companion_mods]]
+id = "VerminLordServant_1"
+companion_type = "Vermin Servant"
+master_variable = "VerminLordLVL"
+master_level = 1
+abilities = ["Magical Beast Type", "Empathic Link", "Improved Evasion", "Share Spells", "<=1 HD (L1), 2nd <=4 HD (L5), 3rd <=16 HD (L9)"]
+page = 74

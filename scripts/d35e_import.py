@@ -24,9 +24,13 @@ import re
 import sys
 
 try:
-    from . import pcgen_lst
+    from . import pcgen_lst, skill_check as skills
+    from .importers import _alignment as alignments
 except ImportError:
     import pcgen_lst
+    import skill_check as skills
+    sys.path.append(str(Path(__file__).resolve().parent / "importers"))
+    import _alignment as alignments
 
 ROOT = Path(__file__).resolve().parents[1]
 VENDOR = ROOT / "vendor" / "d35e-community"
@@ -271,7 +275,9 @@ class Parser:
             count = value.scalar()
             if count != int(count) or sides != int(sides) or sides < 1:
                 raise FormulaError("invalid dice")
-            value = Pool(0, {int(sides): int(count)}) if count > 0 else Pool(0)
+            # A negative count ("-1d6" lexes as unary minus on the count) is a
+            # subtracted die, kept as such so it is never read as zero.
+            value = Pool(0, {int(sides): int(count)}) if count else Pool(0)
         return value
 
     def unary(self):
@@ -347,7 +353,7 @@ SAVE = re.compile(r"^\s*(Fortitude|Reflex|Will)\s+(half|negates|partial)\b", re.
 SAVES = {"fortitude": "fort", "reflex": "ref", "will": "will"}
 
 
-KIND_ALIASES = {"negative": "negative energy", "positive": "positive energy"}
+KIND_ALIASES = {"negative": "negative energy", "positive": "positive energy", "electric": "electricity"}
 # Records whose structured damage is complete only up to a caster level: the
 # description adds further rays beyond it. Casts above the limit are refused.
 COMPLETE_TO_LEVEL = {"Scorching Ray": 6}
@@ -545,8 +551,10 @@ def duration_rounds_or_none(text, level):
         return None
 
 
-# D35E change targets -> engine modifier stats. Ability scores, skills, speed
-# and hit points have no engine modifier: they are reported.
+# D35E change targets -> engine modifier stats. Ability scores map to the
+# ability modifiers (abilities.ABILITIES, see ability_change); speed and hit
+# points have no engine modifier: they are reported. Skills and ability checks
+# are resolved by change_stats.
 CHANGE_STATS = {
     ("attack", "attack"): ["accuracy"],
     ("attack", "mattack"): ["accuracy"],
@@ -560,6 +568,8 @@ CHANGE_STATS = {
     ("savingThrows", "fort"): ["fort"],
     ("savingThrows", "ref"): ["ref"],
     ("savingThrows", "will"): ["will"],
+    # Damage reduction with no bypass (pcgen_lst TARGETS BONUS:DR|-|N).
+    ("damageReduction", "-"): ["dr"],
 }
 CHANGE_GAPS = {
     ("misc", "init"): "initiative modifier",
@@ -570,11 +580,93 @@ CHANGE_GAPS = {
     ("misc", "turnUndead"): "turn undead",
     ("psionic", "powerPoints"): "power points",
     "ability": "ability score modifier",
-    "skills": "skill modifier",
-    "skill": "skill modifier",
     "speed": "speed modifier",
     "misc": "hit point or miscellaneous modifier",
 }
+
+
+# D35E skill groups (module/actor/entity.js:454-580, module/config.js:1074-1087):
+# "skills" is every skill; "<ability>Skills" the skills whose key ability is
+# that ability (template.json:608, skills.SKILL_ABILITY); perf, craft, prof
+# and know the Perform, Craft, Profession and Knowledge skills (the knowSkills
+# key set at entity.js:573).
+KNOW_SKILLS = ("kna", "kno", "kpl", "kre", "klo", "khi", "kge", "ken", "kdu", "kar", "kps")
+SKILL_GROUPS = {
+    "perfSkills": ["perform"],
+    "craftSkills": ["craft"],
+    "profSkills": ["profession"],
+    "knowSkills": [skills.D35E_SKILL_KEYS[k] for k in KNOW_SKILLS],
+}
+SKILL_GROUPS.update({
+    ability + "Skills": [name for name, of in skills.SKILL_ABILITY.items() if of == ability]
+    for ability in skills.ABILITIES
+})
+
+
+# D35E's bonus types that add (_parseChange, entity.js:340 and 344).
+STACKING = ("untyped", "dodge", "penalty")
+# Change subtargets that are the whole of one engine stat. Any other subtarget
+# reaching a stat (mattack, aac, allSavingThrows, dexSkills, ...) is
+# consolidated by D35E on its own and added (entity.js:1788-1810), so its
+# bonus type names it as a pool ("morale/dexSkills").
+WHOLE_SUBTARGETS = {"attack", "damage", "ac", "fort", "ref", "will", "skills", "allChecks"}
+
+
+def change_bonus(category, sub, kind):
+    """The engine bonus type of one D35E change (abilities.mod_total), None
+    for a type that adds."""
+    if kind in STACKING:
+        return None
+    if category == "ability" and kind == "replace":
+        # A score replacement keeps the highest (abilities.effective_score).
+        return None
+    if not re.fullmatch(r"[a-z][a-zA-Z_]*", kind):
+        raise Unsupported("bonus type", kind)
+    whole = (sub in WHOLE_SUBTARGETS or sub.startswith("skill.") or category == "ability"
+             or (category == "abilityChecks" and sub.endswith("Checks")))
+    return kind if whole else f"{kind}/{sub}"
+
+
+def change_stats(category, sub):
+    """Engine modifier stats of one D35E change target (category, subTarget).
+    Skills and ability checks: entity.js:454-598, 673-683."""
+    stats = CHANGE_STATS.get((category, sub))
+    if stats is not None:
+        return stats
+    if category == "skill":
+        if not sub:
+            raise Unsupported("source: skill change without a target")
+        key = sub[len("skill."):] if sub.startswith("skill.") else None
+        if key not in skills.D35E_SKILL_KEYS:
+            raise Unsupported("unknown skill", sub)
+        return ["skill." + skills.D35E_SKILL_KEYS[key]]
+    if category == "skills":
+        if sub == "skills":
+            return ["skill.*"]
+        if sub in SKILL_GROUPS:
+            return ["skill." + name for name in SKILL_GROUPS[sub]]
+        raise Unsupported("unknown skill", sub)
+    if category == "abilityChecks":
+        if sub == "allChecks":
+            return ["check.*"]
+        if sub.endswith("Checks") and sub[: -len("Checks")] in skills.ABILITIES:
+            return ["check." + sub[: -len("Checks")]]
+    raise Unsupported(CHANGE_GAPS.get((category, sub))
+                      or CHANGE_GAPS.get(category, "modifier " + category + "." + sub))
+ABILITY_KEYS = ("str", "dex", "con", "int", "wis", "cha")
+
+
+def ability_change(kind, value):
+    """One D35E ability change as an ability-modifier value. A penalty goes
+    to abilities.X.penalty and lowers the modifier by its absolute value
+    (module/actor/entity.js:389-409, 2989); a replace sets the score
+    (:2990-2992; abilities.py ``<ability>_set``); every other type adds to
+    the total."""
+    if kind == "penalty":
+        return -abs(value)
+    if kind == "replace" and value < 0:
+        raise Unsupported("negative ability score replacement")
+    return value
 
 
 @lru_cache(maxsize=1)
@@ -588,6 +680,14 @@ def buff_effects(name, level, rounds, *, target, level_formula=None, row=None):
     row = row or buffs().get(name)
     if row is None:
         raise Unsupported("missing common buff", name)
+    if name in condition_names():
+        # A commonbuff named after a D35E condition (Dazzled, Blinded,
+        # Stunned, ...) carries only part of the condition in its changes
+        # (Dazzled: the Search and Spot penalties, not the -1 on attack rolls
+        # its own description states). The condition is one card: it compiles
+        # the way convert_conditions compiles it, or is refused with the same
+        # reason.
+        return condition_buff(name, rounds, target)
     env = environment(level)
     if level_formula:
         env["item.level"] = evaluate(level_formula, environment(level))
@@ -595,28 +695,91 @@ def buff_effects(name, level, rounds, *, target, level_formula=None, row=None):
         raise Unsupported("buff level formula")
     effects = []
     group = "d35e." + rule_key(name)
+    # One subtarget's changes of one bonus type consolidate first, the way
+    # D35E's _addDefaultChanges does (module/actor/entity.js:338-346): untyped,
+    # dodge and penalty values add; any other type keeps its highest bonus and
+    # its lowest penalty (Prayer lists "+1 attack, luck" twice: +1).
+    consolidated = {}
     for change in row["data"].get("changes") or []:
         formula, category, sub = change[0], change[1], change[2]
-        stats = CHANGE_STATS.get((category, sub))
-        if stats is None:
-            raise Unsupported(
-                CHANGE_GAPS.get((category, sub))
-                or CHANGE_GAPS.get(category, "modifier " + category + "." + sub)
-            )
-        value = evaluate(formula, env)
-        if not isinstance(value, int):
+        kind = change[3] if len(change) > 3 and change[3] else "untyped"
+        if category == "ability" and sub in ABILITY_KEYS:
+            stats = [sub + "_set" if kind == "replace" else sub]
+        else:
+            stats = change_stats(category, sub)
+        pool = Parser(str(formula), env).parse()
+        if pool.dice:  # "1d6" and "-1d6" alike: a rolled modifier, not a value
             raise Unsupported("dice modifier")
-        for stat in stats:
-            effect = dict(op="mod", stat=stat, value=value, group=f"{group}.{stat}")
-            if rounds is None:
-                effect["until"] = "encounter"
-            else:
-                effect.update(until="end", turns=rounds)
-            if target == "other":
-                effect["target"] = "other"
-            effects.append(effect)
+        value = pool.engine()
+        if category == "ability":
+            value = ability_change(kind, value)
+        pos, neg = consolidated.setdefault((category, sub, kind), [stats, 0, 0])[1:]
+        if kind in STACKING:
+            pos, neg = pos + max(value, 0), neg + min(value, 0)
+        else:
+            pos, neg = max(pos, value), min(neg, value)
+        consolidated[(category, sub, kind)][1:] = [pos, neg]
+    # Across sources the engine consolidates the same way (abilities.mod_total)
+    # from each modifier's "bonus": a typed change carries its D35E type, and
+    # its best bonus and worst penalty stay apart as D35E keeps them.
+    entries = []
+    for (category, sub, kind), (stats, pos, neg) in consolidated.items():
+        bonus = change_bonus(category, sub, kind)
+        values = [pos + neg] if kind in STACKING else [pos, neg]
+        for value in values:
+            if value:
+                entries += [(stat, bonus, value) for stat in stats]
+    for stat, bonus, value in entries:
+        same = [x for x in effects if x["stat"] == stat]
+        if bonus is None and stat.startswith(("skill.", "check.")):
+            # Different D35E subtargets add into one skill's changeBonus
+            # (entity.js:3058-3059): untyped "skills" +2 and "skill.lis" +2
+            # both apply, so an untyped skill or check named twice keeps one
+            # summed mod.
+            plain = [x for x in same if "bonus" not in x]
+            if plain:
+                plain[0]["value"] += value
+                continue
+        # One group per modifier: a second modifier to the same stat (another
+        # bonus type) must not replace the first when the rule applies.
+        effect = dict(op="mod", stat=stat, value=value,
+                      group=f"{group}.{stat}" + (f".{len(same) + 1}" if same else ""))
+        if bonus is not None:
+            effect["bonus"] = bonus
+        if rounds is None:
+            effect["until"] = "encounter"
+        else:
+            effect.update(until="end", turns=rounds)
+        if target == "other":
+            effect["target"] = "other"
+        effects.append(effect)
     if not effects:
         raise Unsupported("buff without changes")
+    return effects
+
+
+@lru_cache(maxsize=1)
+def condition_names():
+    return frozenset(row["name"] for row in pack("conditions"))
+
+
+def condition_buff(name, rounds, target):
+    """A buff that is a D35E condition: the condition's own modifiers
+    (compile_condition), lasting as the buff lasts."""
+    if name in CONDITION_STATES:
+        raise Unsupported("source: condition bound to engine state", name)
+    rule, _ = compile_condition(name)
+    effects = []
+    for e in rule["effects"]:
+        effect = dict(op="mod", stat=e["stat"], value=e["value"],
+                      group=f"d35e.{rule_key(name)}.{e['stat']}")
+        if rounds is None:
+            effect["until"] = "encounter"
+        else:
+            effect.update(until="end", turns=rounds)
+        if target == "other":
+            effect["target"] = "other"
+        effects.append(effect)
     return effects
 
 
@@ -639,11 +802,34 @@ def classify_spell(entry):
     data = entry["data"]
     if data["damage"]["parts"] or BUFF_ACTION.search(_actions(data)):
         return None
+    if data.get("actionType") == "summon":
+        return summon_gap(entry)
     if pcgen_lst.by_key("spells").get(pcgen_lst.key(entry["name"])) and any(
         k == "TEMPBONUS" for k, _ in pcgen_lst.by_key("spells")[pcgen_lst.key(entry["name"])]
     ):
         return None
     return PROSE
+
+
+def summon_tables(entry):
+    """(own, lower) of a summoning record's ``data.summon`` roll tables
+    (packs/summoning-roll-tables.db): the table named for the spell itself
+    with its count formula, and the others as (name, formula)."""
+    rows = [(x.get("name"), x.get("formula")) for x in entry["data"].get("summon") or []]
+    own = [f for n, f in rows if n == entry["name"]]
+    return (own[0] if own else None), [(n, f) for n, f in rows if n != entry["name"]]
+
+
+def summon_gap(entry):
+    """The tag a summoning record (actionType "summon") cannot convert with,
+    else None. The engine summons one creature the encounter declares
+    (abilities "summon"), so the record must summon one from its own table."""
+    own, _ = summon_tables(entry)
+    if own is None:
+        return "source: summoning record without its own roll table"
+    if own != "1":
+        return "summon count " + (own or "blank")
+    return None
 
 
 def _actions(data):
@@ -668,9 +854,13 @@ SPELL_PACKS = ("spells", "spell-like-abilities", "powers")
 
 
 def compile_spell(name, level, *, spell_level, concentration, cost, attack=None, dc=None,
-                  pack_name="spells"):
+                  pack_name="spells", summon_from=None):
     """Same contract as scripts/combat_spells.compile_spell, from the vendored
-    D35E record. Raises Unsupported with a primitive tag for gaps."""
+    D35E record. Raises Unsupported with a primitive tag for gaps.
+
+    ``summon_from`` names one of a summoning record's lower-level roll tables
+    (its ``data.summon`` rows): the rule then summons that table's count
+    formula of creatures (SUMMON_COUNT) instead of one from its own table."""
     entry = records(pack_name).get(rule_key(name))
     if entry is None:
         raise KeyError(f"no D35E {pack_name} entry {name}")
@@ -694,7 +884,48 @@ def compile_spell(name, level, *, spell_level, concentration, cost, attack=None,
     rounds = 0
     pcgen = None
     actions = _actions(data)
-    if data["damage"]["parts"]:
+    omitted = []
+    if data.get("actionType") == "summon" and not data["damage"]["parts"]:
+        # One creature from the record's own roll table for spellDuration;
+        # the creature itself is declared by the encounter (summoned_by).
+        # A 1-round casting (activation "round") arrives at the start of the
+        # caster's next turn (roster Turn.summon / complete_summons).
+        if attack is not None or dc is not None:
+            raise ValueError("a summoning spell takes no attack bonus or save DC")
+        if "no control over its target" in (data.get("description") or {}).get("value", ""):
+            # Summon Swarm (packs/spells.db): "The caster has no control over
+            # its target or direction of travel"; the engine's summoned
+            # creature fights for its caster's side.
+            raise Unsupported("summon: the caster has no control over the summoned swarm")
+        rounds = duration_rounds(data.get("spellDuration"), level)
+        if rounds < 1:
+            # Summon Monster II-IX (packs/spells.db:577-584) read
+            # "instantaneous" with blank components and a touch range.
+            raise Unsupported("source: summoning record reads instantaneous",
+                              data.get("spellDuration") or "")
+        if not any((data.get("components") or {}).get(k)
+                   for k in ("verbal", "somatic", "material", "focus", "divineFocus")):
+            raise Unsupported("source: summoning record lists no components")
+        effects, extra = [dict(op="summon", duration=rounds)], {}
+        scope = "one creature the encounter declares from the spell's own roll table"
+        lower = summon_tables(entry)[1]
+        if summon_from is not None:
+            formulas = dict(lower)
+            if summon_from not in formulas:
+                raise ValueError(f"{entry['name']} has no {summon_from} roll table")
+            count = formulas[summon_from]
+            if not count or not re.fullmatch(r"[1-9][0-9]?d[1-9][0-9]{0,3}([+-][0-9]{1,5})?|[1-9]",
+                                             count):
+                raise Unsupported("summon count " + (count or "blank"))
+            effects[0]["count"] = int(count) if count.isdigit() else count
+            scope = (f"{count} creatures of one kind the encounter declares"
+                     f" from the {summon_from} table")
+            lower = [(entry["name"], "1")] + [x for x in lower if x[0] != summon_from]
+        omitted = [f"{formula or 'blank'} creatures from the {name} table"
+                   for name, formula in lower]
+    elif summon_from is not None:
+        raise ValueError("summon_from needs a summoning spell")
+    elif data["damage"]["parts"]:
         effects, extra, scope = damage_effects(entry, level, dc)
         uses_attack = any(e["op"] == "profile" for e in effects)
         if uses_attack:
@@ -753,6 +984,8 @@ def compile_spell(name, level, *, spell_level, concentration, cost, attack=None,
     )
     if pcgen:
         receipt.update(pcgen)
+    if omitted:
+        receipt["omitted"] = omitted
     return rule, receipt
 
 
@@ -960,6 +1193,7 @@ CONDITION_STATES = {
     "Unconscious": "unconscious",
     "Invisible": "invisible",
     "Grappling": "hold",
+    "Entangled": "entangled",
 }
 
 
@@ -978,9 +1212,26 @@ ARCANUM_STATS = {
     "saving_throw.fortitude": (["fort"], r"Fortitude"),
     "saving_throw.reflex": (["ref"], r"Reflex"),
     "saving_throw.will": (["will"], r"Will"),
+    # Skills and ability checks (abilities.MODS): every skill, every ability
+    # check, and the skills keyed to Strength or Dexterity
+    # (skill_check.SKILL_ABILITY, D35E template.json:608).
+    "skills.*.check": (["skill.*"], r"skill checks"),
+    "abilities.*.check": (["check.*"], r"ability checks"),
+    "skills.*.str_based.check": (
+        ["skill." + n for n, a in skills.SKILL_ABILITY.items() if a == "str"], r"Strength-(?: and \w+-)?based"),
+    "skills.*.dex_based.check": (
+        ["skill." + n for n, a in skills.SKILL_ABILITY.items() if a == "dex"], r"Dexterity-based"),
 }
+# arcanum ability paths -> the engine's ability modifier and the SRD word.
+ARCANUM_ABILITIES = {
+    "abilities." + name.casefold() + ".score": (key, name)
+    for key, name in (("str", "Strength"), ("dex", "Dexterity"), ("con", "Constitution"),
+                      ("int", "Intelligence"), ("wis", "Wisdom"), ("cha", "Charisma"))
+}
+# A score set to 0 means a state the engine does not have (SRD Ability
+# Scores: Strength or Dexterity 0 is helpless, Constitution 0 is dead).
+ARCANUM_ZERO_STATES = {"str": "helpless state", "dex": "helpless state", "con": "dead state"}
 ARCANUM_GAPS = (
-    ("skills.", "skill modifier"),
     ("abilities.", "ability score modifier"),
     ("movement.", "speed modifier"),
     ("action_restriction", "action restriction"),
@@ -1003,10 +1254,23 @@ def arcanum_commit():
     return json.loads((ARCANUM / "UPSTREAM.json").read_text(encoding="utf8"))["commit"]
 
 
+def arcanum_stats(path):
+    """(stats, SRD wording) of an arcanum path, or None. "skills.<name>.check"
+    names one skill (skill_check.SKILL_NAMES)."""
+    if path in ARCANUM_STATS:
+        return ARCANUM_STATS[path]
+    parts = path.split(".")
+    if len(parts) == 3 and parts[0] == "skills" and parts[2] == "check" and parts[1] in skills.SKILL_NAMES:
+        return ["skill." + parts[1]], rf"\b{re.escape(skills.SKILL_NAMES[parts[1]])} checks"
+    return None
+
+
 def _arcanum_gap(op):
     path = op["path"]
-    if op["op"] not in ("Add",) and path in ARCANUM_STATS:
+    if op["op"] not in ("Add",) and arcanum_stats(path):
         return f"{op['op'].casefold()} of {path}"
+    if path.startswith("skills."):
+        return "unknown skill"
     for prefix, tag in ARCANUM_GAPS:
         if path.startswith(prefix):
             return tag
@@ -1028,7 +1292,34 @@ def compile_condition(name):
     effects = []
     group = "arcanum." + rule_key(name)
     for op in ops:
-        mapped = ARCANUM_STATS.get(op["path"]) if op["op"] == "Add" else None
+        ability = ARCANUM_ABILITIES.get(op["path"])
+        if ability and op["op"] in ("Add", "Set") and type(op.get("value")) is int:
+            key, word = ability
+            value = op["value"]
+            if op["op"] == "Set" and value == 0 and key in ARCANUM_ZERO_STATES:
+                # The score change maps (``<ability>_set``); the state it
+                # implies does not, so the condition is refused.
+                raise Unsupported(ARCANUM_ZERO_STATES[key], f"{op['op']} {op['path']} {value}")
+            # The signed value and the score in one SRD sentence ("a -6
+            # penalty to Strength"); a bare number elsewhere is not enough.
+            sign = "-" if value < 0 else r"\+"
+            if not re.search(rf"{sign}\s?{abs(value)}\b[^.]*\b{word}\b", text):
+                raise Unsupported("source: arcanum disagrees with SRD text", f"{op['path']} {value}")
+            stat = key + "_set" if op["op"] == "Set" else key
+            effects.append(dict(op="mod", stat=stat, value=value, group=f"{group}.{stat}",
+                                until="encounter"))
+            continue
+        if (op["op"], op["path"], op.get("value")) == ("Set", "action_restriction", "none") and (
+            re.search(r"can take no actions", text) and re.search(r"no penalty to AC", text)
+        ):
+            # arcanum sets "no actions" for Dazed, Petrified, Cowering,
+            # Stunned and Unconscious alike; only the journal's "no penalty
+            # to AC" (D35E conditions.db Dazed) makes it the engine's dazed
+            # modifier (abilities.py DAZED: no actions, defenses kept).
+            effects.append(dict(op="mod", stat="dazed", value=1, group=f"{group}.dazed",
+                                until="encounter"))
+            continue
+        mapped = arcanum_stats(op["path"]) if op["op"] == "Add" else None
         if mapped is None or type(op.get("value")) is not int:
             raise Unsupported(_arcanum_gap(op), f"{op['op']} {op['path']} {op.get('value')}")
         stats, words = mapped
@@ -1135,7 +1426,12 @@ def attack_profile(creature, item, *, primary=None, offsets=None):
                       or (i["data"].get("changeFlags") or {}).get("multiAttack") for i in feats)
     if not primary:
         accuracy -= 2 if multiattack else 5
-    mult = float(ability.get("damageMult") or 1)
+    # rollDamage starts from 1 (module/item/entity.js:2601) and takes the
+    # item's damageMult only through the attack dialog's multiplier field
+    # (:1563-1566, :2604), which the dialog omits for natural attacks
+    # (templates/apps/attack-roll-dialog.html:299 {{#unless isNaturalAttack}}).
+    # The -1 natural attacks carry is read only by rollEffect (:2550).
+    mult = 1.0 if kind_of_attack == "natural" else float(ability.get("damageMult") or 1)
     if not primary and mult > 0:
         mult = 0.5
     naturals = sum(1 for i in creature["items"]
@@ -1155,6 +1451,12 @@ def attack_profile(creature, item, *, primary=None, offsets=None):
     effect = dict(op="profile", accuracy=accuracy, dice=dice, bonus=bonus,
                   critical=int(ability.get("critRange") or 20),
                   multiplier=int(ability.get("critMult") or 2))
+    # The abilities and multiplier the totals above fused, so an ability
+    # modifier moves them by its delta (abilities.Turn.ability_attack and
+    # ability_damage; module/item/entity.js:2445-2450, 2616-2619).
+    effect["ability_terms"] = dict(attack=ability.get("attack") or None,
+                                   damage=ability.get("damage") or None,
+                                   halves=int(mult * 2))
     label = (parts[0][2] if len(parts[0]) > 2 and parts[0][2] else "") or (parts[0][1] or "")
     if label in ENERGY_IDS:
         effect["damage_kind"] = ENERGY_IDS[label]
@@ -1328,14 +1630,76 @@ def creature_card(name, *, defense, pack_name="bestiary"):
         "initiative": int(attrs["init"]["total"]),
         "bab": int(attrs["bab"]["total"]),
         "saves": {k: int(saves[k]["total"]) for k in ("fort", "ref", "will")},
+        # D35E stored score totals, in the sheet's own attributes field. D35E
+        # stores a nonability ("—") as 0; it is left out and listed below, so
+        # nothing derives a modifier from it.
+        "attributes": {k: int(v["total"]) for k, v in sorted(creature["data"]["abilities"].items())
+                       if int(v["total"])},
+        "hd": int(attrs["hd"]["total"]),
+        **({"max_dex": int(attrs["maxDexBonus"])}
+           if isinstance(attrs.get("maxDexBonus"), (int, float)) and attrs["maxDexBonus"] < 999 else {}),
         "abilities": abilities,
         "omitted": omitted,
     }
+    card["omitted"] += ["no " + k.capitalize() + " score (nonability)"
+                        for k in sorted(creature["data"]["abilities"]) if k not in card["attributes"]]
+    kind, why = creature_type(data)
+    if kind:
+        card["type"] = kind
+    else:
+        gaps[why] += 1
+        card["omitted"].append(why)
+    # data.details.alignment is the stat block's alignment line, as text
+    # ("Always chaotic evil"); one that names no single alignment ("None",
+    # "Any", "Usually evil (any)") leaves the card without one.
+    alignment = alignments.from_text(data.get("details", {}).get("alignment"))
+    if alignment:
+        card["alignment"] = alignment
+    else:
+        card["omitted"].append("alignment: the record names no single alignment")
     if resistance:
         card["resistance"] = resistance
     if immunities:
         card["effect_immunities"] = sorted(set(immunities))
     return card, gaps
+
+
+# D35E.creatureTypes (Rughalt/D35E@54b36da4 module/config.js:1225-1241) to
+# OpenTemple's MonsterCategory names (vendor/opentemple/Core/Systems/D20/
+# MonsterCategory.cs:3-20), the engine's card "type" vocabulary.
+CREATURE_TYPES = {
+    "aberration": "aberration", "animal": "animal", "construct": "construct", "dragon": "dragon",
+    "fey": "fey", "humanoid": "humanoid", "magicalBeast": "magical_beast",
+    "monstrousHumanoid": "monstrous_humanoid", "ooze": "ooze", "outsider": "outsider",
+    "plant": "plant", "undead": "undead", "vermin": "vermin", "giant": "giant",
+    "elemental": "elemental",
+}
+
+
+def creature_type(data):
+    """The card's {"type", "subtypes"} from D35E's stored totals, or (None, gap).
+
+    data.attributes.creatureType is the actor's resolved type: race item,
+    then racial-HD class, then template-HD class (module/actor/entity.js:2257,
+    2272, 2276). Upstream defaults a race without one to "humanoid" (2257);
+    that default is not copied: a record without a type has none. Subtypes are
+    data.details.type, a comma list ("Chaotic, Extraplanar, Good"; "None" for
+    none). A token that is not one word ("Evil Chaotic or Lawful", "Augmented
+    Magical Beast") is not split into guesses."""
+    stored = data["attributes"].get("creatureType")
+    if stored not in CREATURE_TYPES:
+        return None, "creature type " + str(stored)
+    text = str(data.get("details", {}).get("type") or "").strip()
+    subtypes = []
+    for token in text.split(","):
+        token = token.strip()
+        if not token or token == "None":
+            continue
+        if not token.isalpha():
+            return None, "creature subtype " + token
+        if token.lower() not in subtypes:
+            subtypes.append(token.lower())
+    return {"type": CREATURE_TYPES[stored], "subtypes": subtypes}, None
 
 
 def creature_report(name, *, defense, reviewed=False, pack_name="bestiary"):
@@ -1504,7 +1868,10 @@ def compile_entry(pack_name, name, **params):
         rule, receipt = compile_spell(name, pack_name=pack_name, **params)
         return rule, receipt, dict(level=receipt["spell_level"],
                                    concentration=receipt["concentration"])
-    if (entry.get("data") or {}).get("changes"):
+    if (entry.get("data") or {}).get("changes") or (
+            pack_name == "feats" and pcgen_changes("feats", name) is not None):
+        # A feat with no D35E changes compiles from PCGen's typed bonuses,
+        # the same route convert_feats takes (compile_modifier).
         rule, receipt = compile_modifier(pack_name, name, **params)
         return rule, receipt, None
     if entry.get("type") in ("attack", "weapon"):
@@ -1574,7 +1941,10 @@ def markdown(all_results):
         if pack_name == "conditions":
             missing = sorted(f"{r['name']} ({r['tag']})" for r in results
                              if r["status"] != "converted")
-            lines += ["", "Conditions bound to engine state: " + ", ".join(names) + ".",
+            bound = sorted(r["name"] for r in results if r["status"] == "converted" and not r["rule"])
+            modifiers = sorted(r["name"] for r in results if r["status"] == "converted" and r["rule"])
+            lines += ["", "Conditions bound to engine state: " + ", ".join(bound) + ".",
+                      "", "Conditions converted to encounter modifiers: " + (", ".join(modifiers) or "none") + ".",
                       "", "Conditions not executable, with the first arcanum operation the "
                       "engine lacks: " + "; ".join(missing) + "."]
         else:

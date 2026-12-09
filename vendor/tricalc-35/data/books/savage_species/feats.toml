@@ -1,0 +1,651 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Savage Species (WotC, Feb 2003) — Chapter 4: Feats (pp. 30–41)
+# 51 unique General & Monstrous Feats.
+# Cross-Book Deduplication Notes:
+#   - Pure 3.5e reprints already in core Monster Manual (Empower Spell-Like
+#     Ability, Quicken Spell-Like Ability), Draconomicon (Improved Multiattack,
+#     Power Dive, Wingstorm), Libris Mortis (Improved Turn Resistance), and
+#     Epic Level Handbook (Improved Flyby Attack, Improved Multiweapon Fighting,
+#     Greater Multiweapon Fighting) are omitted to preserve single-source parity.
+#   - Mechanically distinct feats whose names were reused in later supplements
+#     (Controlled Respiration, Fling Enemy, Poison Immunity, Quick Change) are
+#     disambiguated with `(Savage Species)` IDs.
+# ==============================================================================
+
+[[feats]]
+id = "Area Attack"
+name = "Area Attack"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "STR", min = 19 } },
+  { size_at_least = { size = "H" } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Huge+, Str 19, Power Attack. Standard action: swing a heavy improvised object across a semicircle equal to your reach, dealing 1d8 (Huge) / 2d6 (Gargantuan) / 2d8 (Colossal) + 1-1/2 Str damage to all foes >=2 sizes smaller (-2 AC and Ref saves until next action)."
+page = 30
+
+[[feats]]
+id = "Assume Supernatural Ability"
+name = "Assume Supernatural Ability"
+feat_types = ["General"]
+repeatable = true
+summary = "Req: Wis 13, magical ability to assume a new form. Gain 1 chosen supernatural ability of an assumed polymorph/wild shape form (save DC uses your Con/Cha + 1/2 HD; -2 on attacks/saves/checks while using it and Will DC 19 required under combat stress)."
+page = 30
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+]
+
+[[feats]]
+id = "Blowhard"
+name = "Blowhard"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CON", min = 20 } },
+  { size_at_least = { size = "H" } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Huge+, Con 20, Power Attack. Standard action: exhale a cone (5 ft. per point of Con bonus) inflicting DMG wind effects by size (Huge: strong wind; Gargantuan: severe wind; Colossal: windstorm; cannot combine with breath weapon)."
+page = 31
+
+[[feats]]
+id = "Bonus Breath"
+name = "Bonus Breath"
+feat_types = ["Monstrous"]
+repeatable = true
+summary = "Req: Breath weapon with daily limit, Extend Spell or Extend Spell-Like Ability. Use your breath weapon 1 additional time per day (minimum 1-hour interval between uses)."
+page = 31
+
+[[feats]]
+id = "Controlled Respiration (Savage Species)"
+name = "Controlled Respiration"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Time limit on remaining out of water, Endurance. Double the duration you can remain out of water before making Constitution checks against suffocation."
+page = 31
+
+[[feats]]
+id = "Crush"
+name = "Crush"
+feat_types = ["General"]
+requirements = [
+  { size_at_least = { size = "H" } },
+]
+summary = "Req: Huge+. Standard action: leap or drop onto foes >=3 sizes smaller beneath your space, dealing 2d8 (Huge) / 4d6 (Gargantuan) / 4d8 (Colossal) + 1-1/2 Str bludgeoning damage and pinning targets failing Ref DC (10 + Str mod + grapple size mod)."
+page = 31
+
+[[feats]]
+id = "Cumbrous Dodge"
+name = "Cumbrous Dodge"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Tumble", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+]
+summary = "Free action: gain a +2 dodge bonus to AC for the rest of the current encounter, after which you become fatigued."
+page = 31
+
+[[feats]]
+id = "Cumbrous Fortitude"
+name = "Cumbrous Fortitude"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Great Fortitude" }], excluded = [], min_count = 1 } },
+]
+summary = "Before rolling a Fortitude save, gain a +6 bonus on that save; immediately afterward you become staggered until the end of the encounter."
+page = 31
+
+[[feats]]
+id = "Cumbrous Reflexes"
+name = "Cumbrous Reflexes"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Lightning Reflexes" }], excluded = [], min_count = 1 } },
+]
+summary = "Before rolling a Reflex save, gain a +6 bonus on that save; immediately afterward you fall prone and are dazed for 1 round."
+page = 31
+
+[[feats]]
+id = "Cumbrous Will"
+name = "Cumbrous Will"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+]
+summary = "Before rolling a Will save, gain a +6 bonus on that save; immediately afterward you become shaken until the end of the encounter."
+page = 31
+
+[[feats]]
+id = "Deadly Poison"
+name = "Deadly Poison"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "CON", min = 19 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Virulent Poison" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Con 19, poison attack dealing secondary ability damage, Virulent Poison. Victims failing their secondary save against your poison take double the normal secondary ability damage."
+page = 31
+
+[[feats]]
+id = "Deep Denizen"
+name = "Deep Denizen"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "Savage Species p.32", reason = "Deep Denizen" } } }, source = { source = "Savage Species p.32", reason = "Deep Denizen" } },
+]
+summary = "Req: Underground as sole native terrain. Gain +2 competence bonus on Listen checks and +4 competence bonus on checks to track by scent."
+page = 32
+
+[[feats]]
+id = "Desert Dweller"
+name = "Desert Dweller"
+feat_types = ["General"]
+summary = "Req: Desert native terrain. Reduce base Fortitude save DC against heat nonlethal damage to 10, and go without water for 24 + 2x Con score hours before making thirst checks."
+page = 32
+
+[[feats]]
+id = "Detach"
+name = "Detach"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "CON", min = 19 } },
+]
+summary = "Req: Con 19, Regeneration. Standard action: tear off a non-bite attacking appendage (claw, tail, tentacle) and hurl it (20-ft. range increment) for normal base + Str damage plus damaging riders (costs nonlethal damage equal to 1/4 max HP)."
+page = 32
+
+[[feats]]
+id = "Dust Cloud"
+name = "Dust Cloud"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "DEX", min = 19 } },
+  { stat = { stat = "INT", min = 19 } },
+  { size_at_least = { size = "H" } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Reflexes" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Huge+, Dex 19, Int 19, Combat Reflexes, wings or tail. Standard action: whip up a dust hemisphere (radius 20 ft. x HD, lasts 1 + Dex mod rounds) that blinds creatures inside (+1 round), has 50% chance to snuff flames, and forces Concentration DC (10 + 1/2 HD + Str mod) to cast."
+page = 33
+
+[[feats]]
+id = "Extended Reach"
+name = "Extended Reach"
+feat_types = ["Monstrous"]
+requirements = [
+  { size_at_least = { size = "S" } },
+]
+summary = "Req: Small+, nonrigid body or flexible melee appendage (tentacle, feeler, pseudopod). Increase your natural reach with flexible natural attacks by +5 feet."
+page = 34
+
+[[feats]]
+id = "Extra Item Space"
+name = "Extra Item Space"
+feat_types = ["Monstrous"]
+repeatable = true
+summary = "Req: Multiple limbs or heads beyond standard humanoid anatomy. Wear 1 additional magic item of a slot matching your extra anatomy (e.g., extra ring for 3+ hands, extra amulet/helm for 2+ heads)."
+page = 34
+
+[[feats]]
+id = "Final Strike"
+name = "Final Strike"
+feat_types = ["Monstrous"]
+requirements = [
+  { race_matches = { specs = [
+    { kind = "subtype", value = "Acid" },
+    { kind = "subtype", value = "Air" },
+    { kind = "subtype", value = "Cold" },
+    { kind = "subtype", value = "Earth" },
+    { kind = "subtype", value = "Electricity" },
+    { kind = "subtype", value = "Fire" },
+    { kind = "subtype", value = "Water" },
+  ], min_count = 1 } },
+]
+summary = "Req: Elemental/energy subtype. When slain (-10 HP), detonate in a 60-ft. burst dealing 1d6/HD (max 20d6) subtype damage (Ref DC 10 + 1/2 HD + Con mod half) plus secondary subtype effect; corpse requires true resurrection/miracle/wish."
+page = 34
+
+[[feats]]
+id = "Fling Enemy (Savage Species)"
+name = "Fling Enemy"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "STR", min = 23 } },
+  { size_at_least = { size = "H" } },
+]
+summary = "Req: Huge+, Str 23, Improved Grab. Grab a foe >=2 sizes smaller at -20 grapple check, then spend an attack action next turn to hurl it (120-ft. range increment; vertical throw deals full falling damage, horizontal deals half-distance falling damage, or target another foe at -4)."
+page = 34
+
+[[feats]]
+id = "Gape of the Serpent"
+name = "Gape of the Serpent"
+feat_types = ["General"]
+summary = "Req: Swallow Whole. Stretch your jaws to swallow prey up to your own size category (requires 1 extra round and an additional grapple check; gullet holds at most 1 max-size victim)."
+page = 35
+
+[[feats]]
+id = "Grass Trekker"
+name = "Grass Trekker"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "Savage Species p.35", reason = "Grass Trekker" } } }, source = { source = "Savage Species p.35", reason = "Grass Trekker" } },
+]
+summary = "Req: Plains native terrain. Gain +2 competence bonus on Jump checks, and march 12 hours (instead of 8) before making forced-march Fortitude saves."
+page = 35
+
+[[feats]]
+id = "Great Flyby Attack"
+name = "Great Flyby Attack"
+feat_types = ["General"]
+requirements = [
+  { movement_at_least = { mode = "Fly", feet = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Flyby Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "Full-round action: fly up to your fly speed in a straight line and strike up to Dex bonus foes within reach along the path using a single attack and damage roll (attacked targets cannot make AoOs against your movement)."
+page = 35
+
+[[feats]]
+id = "Greater Mighty Roar"
+name = "Greater Mighty Roar"
+feat_types = ["Monstrous"]
+requirements = [
+  { size_at_least = { size = "L" } },
+  { race_matches = { specs = [
+    { kind = "creature_type", value = "Animal" },
+    { kind = "creature_type", value = "Magical Beast" },
+  ], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mighty Roar" }], excluded = [], min_count = 1 } },
+]
+summary = "Upgrade Mighty Roar: lower-level foes within 30 ft. that fail Will DC (10 + 1/2 HD + Cha mod) become panicked for 2d6 rounds instead of shaken."
+page = 35
+
+[[feats]]
+id = "Greater Multigrab"
+name = "Greater Multigrab"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "STR", min = 19 } },
+  { stat = { stat = "DEX", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Multigrab" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Str 19, Dex 15, Improved Grab, Multigrab. Eliminate the grapple check penalty completely (0 instead of -20/-10) when holding a grappled foe using only the natural weapon that struck it."
+page = 35
+
+[[feats]]
+id = "Improved Assume Supernatural Ability"
+name = "Improved Assume Supernatural Ability"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { stat = { stat = "WIS", min = 17 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Assume Supernatural Ability" }], excluded = [], min_count = 1 } },
+]
+summary = "Eliminate the -2 disorientation penalty on attack rolls, saves, skill checks, and ability checks when using a chosen supernatural ability gained via Assume Supernatural Ability."
+page = 35
+
+[[feats]]
+id = "Improved Scent"
+name = "Improved Scent"
+feat_types = ["General"]
+requirements = [
+  { special_ability = { prefixes = ["Scent"], min_count = 1 } },
+]
+summary = "Double your base Scent detection range from 30 ft. to 60 ft. (120 ft. upwind, 30 ft. downwind; 2x for strong scents, 3x for overpowering scents)."
+page = 36
+
+[[feats]]
+id = "Improved Web"
+name = "Improved Web"
+feat_types = ["Monstrous"]
+summary = "Req: Extraordinary web ability >=2/day. Add +2 to escape/burst DCs of your webs, and spend 2 daily uses as a full-round action to web 1 + Dex bonus targets (each within 10 ft. of another)."
+page = 36
+
+[[feats]]
+id = "Inured to Energy"
+name = "Inured to Energy"
+feat_types = ["General"]
+repeatable = true
+summary = "Req: Innate energy resistance. Permanently increase 1 existing energy resistance by +10 (stacks when taken multiple times)."
+page = 36
+
+[[feats]]
+id = "Involuntary Rage"
+name = "Involuntary Rage"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CON", min = 20 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Toughness" }], excluded = [], min_count = 1 } },
+]
+summary = "Whenever you survive >=50 damage from a single attack and pass your massive damage Fortitude save, gain +4 Str, +4 Con, and -2 AC until the end of combat (then fatigued)."
+page = 36
+
+[[feats]]
+id = "Irresistible Gaze"
+name = "Irresistible Gaze"
+feat_types = ["Monstrous"]
+summary = "Req: Gaze special attack. Add +2 to the saving throw DC of your gaze attack (stacks with Ability Focus)."
+page = 37
+
+[[feats]]
+id = "Mighty Leaping"
+name = "Mighty Leaping"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "STR", min = 21 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Dodge" },
+    { kind = "name", value = "Mobility" },
+  ], excluded = [], min_count = 2 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "Savage Species p.37", reason = "Mighty Leaping" } } }, source = { source = "Savage Species p.37", reason = "Mighty Leaping" } },
+]
+summary = "Req: Str 21, Dodge, Mobility, Jump 9 ranks (or racial Jump bonus). Gain +10 competence on Jump checks, ignore height limits on jumps, and reduce deliberate jump-down falling distance by 20 ft. on DC 15 Jump check."
+page = 37
+
+[[feats]]
+id = "Mighty Roar"
+name = "Mighty Roar"
+feat_types = ["Monstrous"]
+requirements = [
+  { size_at_least = { size = "L" } },
+  { race_matches = { specs = [
+    { kind = "creature_type", value = "Animal" },
+    { kind = "creature_type", value = "Magical Beast" },
+  ], min_count = 1 } },
+]
+summary = "1/day standard action: unleash a roar forcing all lower-level foes within 30 ft. to pass Will DC (10 + 1/2 HD + Cha mod) or become shaken for 1d6 rounds."
+page = 37
+
+[[feats]]
+id = "Multigrab"
+name = "Multigrab"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "STR", min = 17 } },
+]
+summary = "Req: Str 17, Improved Grab. Reduce the grapple check penalty for holding an opponent with only the natural weapon that struck it from -20 to -10."
+page = 37
+
+[[feats]]
+id = "Multitasking (Savage Species)"
+name = "Multitasking"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "DEX", min = 15 } },
+  { stat = { stat = "INT", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Improved Multiweapon Fighting" },
+    { kind = "name", value = "Multiattack" },
+    { kind = "name", value = "Multiweapon Fighting" },
+  ], excluded = [], min_count = 3 } },
+]
+summary = "Req: Four or more arms, Dex 15, Int 15, Multiattack, Multiweapon Fighting, Improved Multiweapon Fighting. Use each distinct pair of arms to perform a separate standard/partial action simultaneously in the same round."
+page = 37
+
+[[feats]]
+id = "Multivoice"
+name = "Multivoice"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "DEX", min = 15 } },
+  { stat = { stat = "INT", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Improved Two-Weapon Fighting" },
+    { kind = "name", value = "Multiattack" },
+    { kind = "name", value = "Quicken Spell" },
+    { kind = "name", value = "Two-Weapon Fighting" },
+  ], excluded = [], min_count = 4 } },
+]
+summary = "Req: Two or more heads, Dex 15, Int 15, Multiattack, TWF, ITWF, Quicken Spell. Full-round action (provokes AoO): use a second head to cast an extra standard-action spell/SLA or fire a head-based breath weapon/eye ray simultaneously."
+page = 37
+
+[[feats]]
+id = "Narrowed Gaze"
+name = "Narrowed Gaze"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+]
+summary = "Req: Int 13, gaze attack. Suppress your passive constant gaze aura at will so your gaze affects only targets you actively focus upon, sparing allies."
+page = 37
+
+[[feats]]
+id = "Pain Mastery"
+name = "Pain Mastery"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CON", min = 20 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Toughness" }], excluded = [], min_count = 1 } },
+]
+summary = "Every 50 points of damage you suffer and survive in an encounter grants a cumulative +2 bonus to Strength until the end of the encounter (after which you become exhausted)."
+page = 37
+
+[[feats]]
+id = "Peak Hopper"
+name = "Peak Hopper"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "Savage Species p.37", reason = "Peak Hopper" } } }, source = { source = "Savage Species p.37", reason = "Peak Hopper" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "Savage Species p.37", reason = "Peak Hopper" } } }, source = { source = "Savage Species p.37", reason = "Peak Hopper" } },
+]
+summary = "Req: Hill or mountain native terrain. Gain a +2 competence bonus on Balance and Climb checks."
+page = 37
+
+[[feats]]
+id = "Pervasive Gaze"
+name = "Pervasive Gaze"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+]
+summary = "Req: Int 13, gaze attack. Opponents averting their eyes against your gaze have only a 25% chance (instead of 50%) to avoid making a saving throw."
+page = 37
+
+[[feats]]
+id = "Piercing Gaze"
+name = "Piercing Gaze"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+  { stat = { stat = "CHA", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Irresistible Gaze" }], excluded = [], min_count = 1 } },
+]
+summary = "Add +30 feet to the effective range of your gaze special attack."
+page = 38
+
+[[feats]]
+id = "Poison Immunity (Savage Species)"
+name = "Poison Immunity"
+feat_types = ["Monstrous"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Poison Resistance" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Extraordinary poison special attack, Poison Resistance. Gain complete immunity to all poison attacks."
+page = 38
+
+[[feats]]
+id = "Poison Resistance"
+name = "Poison Resistance"
+feat_types = ["Monstrous"]
+summary = "Req: Extraordinary poison special attack. Gain +2 competence bonus on Fortitude saves against poison (+4 against poison produced by creatures of your own kind)."
+page = 38
+
+[[feats]]
+id = "Prehensile Tail"
+name = "Prehensile Tail"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "Savage Species p.38", reason = "Prehensile Tail" } } }, source = { source = "Savage Species p.38", reason = "Prehensile Tail" } },
+]
+summary = "Req: Str 13, tail attack, Two-Weapon Fighting. Use your tail as an extra off-hand limb to wield melee weapons (counting as a 3rd hand for Multiweapon Fighting) and gain +2 competence on Climb and grapple checks."
+page = 38
+
+[[feats]]
+id = "Quick Change (Savage Species)"
+name = "Quick Change"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "DEX", min = 15 } },
+]
+summary = "Req: Dex 15, Alternate Form / Change Shape quality. Reduce the action required to change forms by one step (>1 round -> half rounds; full-round -> standard; standard -> move; move -> free action)."
+page = 38
+
+[[feats]]
+id = "Rapid Breath"
+name = "Rapid Breath"
+feat_types = ["Monstrous"]
+summary = "Req: Breath weapon, Quicken Spell or Quicken Spell-Like Ability. Reduce recharge rounds between breath weapon uses by 1 round (e.g., 1d4-1 rounds, min 1 round; fixed time intervals like 1/hour are halved)."
+page = 39
+
+[[feats]]
+id = "Rending Constriction"
+name = "Rending Constriction"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "STR", min = 19 } },
+  { stat = { stat = "DEX", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Greater Multigrab" },
+    { kind = "name", value = "Multigrab" },
+  ], excluded = [], min_count = 2 } },
+]
+summary = "Req: Str 19, Dex 15, Constrict, Improved Grab, 2+ constricting limbs, Multigrab, Greater Multigrab. While constricting a victim with 2+ limbs, rend for 2x constrict base dice + 1-1/2 Str damage (releases victim next action)."
+page = 39
+
+[[feats]]
+id = "Reverberation"
+name = "Reverberation"
+feat_types = ["General"]
+repeatable = true
+summary = "Req: Innate sonic special attack. Add +2 to the saving throw DC of your chosen sonic special attack."
+page = 39
+
+[[feats]]
+id = "Roll With It"
+name = "Roll With It"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { stat = { stat = "CON", min = 20 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Toughness" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain Damage Reduction 2/- (stacks with existing DR/- and with itself each time this feat is taken)."
+page = 39
+
+[[feats]]
+id = "Scramble"
+name = "Scramble"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "DEX", min = 15 } },
+  { special_ability = { prefixes = ["Improved Evasion"], min_count = 1 } },
+]
+summary = "Req: Small or smaller, Dex 15, Improved Evasion. 1/day when a weapon blow would drop you to <=0 HP while retaining Dex to AC, pass Reflex DC (10 + damage dealt) to avoid the damage completely."
+page = 39
+
+[[feats]]
+id = "Stamp"
+name = "Stamp"
+feat_types = ["Monstrous"]
+requirements = [
+  { size_at_least = { size = "H" } },
+]
+summary = "Req: Huge+, legs/feet, Trample. Full-round action: stomp the ground to send a shock wave out to 5 ft. x RHD; creatures failing Balance vs. your unarmed attack roll are knocked prone, and objects take 1d6 + Str damage."
+page = 39
+
+[[feats]]
+id = "Supernatural Transformation"
+name = "Supernatural Transformation"
+feat_types = ["General"]
+repeatable = true
+summary = "Req: Innate spell-like ability. Permanently convert 1 innate spell-like ability into a Supernatural ability (ignores SR, provokes no AoOs, effective CL = max[total HD, original CL], retains daily uses)."
+page = 39
+
+[[feats]]
+id = "Surrogate Spellcasting"
+name = "Surrogate Spellcasting"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+]
+summary = "Req: Wis 13, nonhumanoid form. Substitute natural vocalizations and appendage gestures appropriate to your nonhumanoid form to satisfy verbal and somatic spell components."
+page = 39
+
+[[feats]]
+id = "Swamp Stalker"
+name = "Swamp Stalker"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "Savage Species p.40", reason = "Swamp Stalker" } } }, source = { source = "Savage Species p.40", reason = "Swamp Stalker" } },
+]
+summary = "Req: Marsh native terrain. Gain +2 competence bonus on Swim checks and on Strength checks to burst nets, webs, entangle spells, and similar hindrances."
+page = 40
+
+[[feats]]
+id = "Thick-Skinned"
+name = "Thick-Skinned"
+feat_types = ["Monstrous"]
+repeatable = true
+summary = "Req: Innate damage reduction. Increase the numerical value of your existing damage reduction by +2 (repeatable up to 2x original DR value)."
+page = 40
+
+[[feats]]
+id = "Thunderclap"
+name = "Thunderclap"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "STR", min = 30 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Improved Unarmed Strike" },
+    { kind = "name", value = "Power Attack" },
+  ], excluded = [], min_count = 2 } },
+]
+summary = "Full-round action: clap two limbs to unleash a sonic cone (5 ft. x HD) forcing Fort DC (10 + 1/2 HD + Con mod) or deafened for the encounter (and knocked prone if failed by >=5; snuffs exposed flames)."
+page = 40
+
+[[feats]]
+id = "Treefriend"
+name = "Treefriend"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "Savage Species p.40", reason = "Treefriend" } } }, source = { source = "Savage Species p.40", reason = "Treefriend" } },
+]
+summary = "Req: Forest native terrain. Gain +2 competence bonus on Climb checks and +2 competence on Survival checks to avoid getting lost in forests."
+page = 40
+
+[[feats]]
+id = "Uncanny Scent"
+name = "Uncanny Scent"
+feat_types = ["General"]
+requirements = [
+  { special_ability = { prefixes = ["Scent"], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Scent" }], excluded = [], min_count = 1 } },
+]
+summary = "Pinpoint the exact square of a scented creature within 20 feet (instead of the normal 5 feet)."
+page = 40
+
+[[feats]]
+id = "Vicious Wound"
+name = "Vicious Wound"
+feat_types = ["General"]
+summary = "Req: Combat Expertise, wounding special attack. Attacks with your wounding special ability inflict +1 additional point of ongoing bleeding damage per round."
+page = 40
+
+[[feats]]
+id = "Virulent Poison"
+name = "Virulent Poison"
+feat_types = ["Monstrous"]
+summary = "Req: Extraordinary poison special attack. Add +2 to the Fortitude saving throw DC of your poison attack."
+page = 40
+
+[[feats]]
+id = "Winter's Child"
+name = "Winter's Child"
+feat_types = ["General"]
+summary = "Req: Cold native terrain. Reduce base Fortitude save DC against cold nonlethal damage to 10, and gain a Fortitude save (DC 10, +1 per prior check) each minute to resist hypothermia in frigid water."
+page = 40

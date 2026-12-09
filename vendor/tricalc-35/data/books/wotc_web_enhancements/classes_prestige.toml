@@ -1,0 +1,58 @@
+format = "gladius.module"
+
+[[classes]]
+id = "Swiftblade"
+name = "Swiftblade"
+zh_name = "疾风之刃"
+description = "10-level Haste-focused arcane gish prestige class (full BAB, 6/10 arcane casting) gaining Spring Attack, Blur, Perpetual Options, and Innervated Speed."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = ["Balance", "Climb", "Concentration", "TYPE.Craft", "Escape Artist", "Jump", "Knowledge (Arcana)", "Listen", "Move Silently", "TYPE.Perform", "TYPE.Profession", "Spellcraft", "Spot", "Swim", "Tumble"]
+requirements = [
+  { total_bab = { min = 3 } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 6 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 6 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mobility" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "SwiftbladeBlurredAlacrityMissChance", expression = "min(50,10*floor((ClassLevel_swiftblade+2)/2))" }, source = { source = "we_minmax", rule_id = "35e:we_minmax:swiftblade:swiftbladeblurredalacritymisschance", reason = "Blurred Alacrity miss chance (20%..50%) while under Haste" } },
+  { phase = "class", action = { action = "define_variable", name = "SwiftbladePerpetualOptionsExtraStandardAction", expression = "if(ClassLevel_swiftblade>=9,1,0)" }, source = { source = "we_minmax", rule_id = "35e:we_minmax:swiftblade:swiftbladeperpetualoptionsextrastandardaction", reason = "Perpetual Options grants an extra standard action each round while under Haste" } },
+  { phase = "class", action = { action = "define_variable", name = "SwiftbladeInnervatedSpeedTimeStop", expression = "if(ClassLevel_swiftblade>=10,1,0)" }, source = { source = "we_minmax", rule_id = "35e:we_minmax:swiftblade:swiftbladeinnervatedspeedtimestop", reason = "Innervated Speed converts Haste into Ex Time Stop" } },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Spring Attack, Swift Surge (+1 hit/Ref, +10 ft), +0 Spellcaster", summary = "Gain Spring Attack as a bonus feat and +1 attack, +1 dodge AC/Reflex, +10 ft speed.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Blurred Alacrity (20%), +1 Arcane Spellcaster Level", summary = "Gain 20% miss chance against attacks while under Haste; +1 arcane spellcasting level.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Sudden Casting, +1 Arcane Spellcaster Level", summary = "Cast Haste as a free action 1/round; +1 arcane spellcasting level.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "Arcane Reflexes, Blurred Alacrity (30%), Swift Surge (+1d6), +0 Spellcaster", summary = "Add spellcasting ability modifier to Initiative; Blurred Alacrity 30%; +1d6 skirmish damage.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Evasive Celerity (20%), +1 Arcane Spellcaster Level", summary = "20% miss chance against targeted spells while under Haste; +1 arcane spellcasting level.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 6, name = "Blurred Alacrity (40%), Fortified Hustle, +1 Arcane Spellcaster Level", summary = "Personal Haste becomes Extraordinary (Ex) and cannot be dispelled; Blurred Alacrity 40%.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "Bounding Assault, Swift Surge (+2 hit/Ref, +20 ft), +0 Spellcaster", summary = "Gain Bounding Assault (two targets with Spring Attack); Swift Surge increases.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 8, name = "Blurred Alacrity (50%), Diligent Rapidity, +1 Arcane Spellcaster Level", summary = "Automatic Freedom of Movement while under Haste; Blurred Alacrity 50%.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 9, name = "Perpetual Options, +1 Arcane Spellcaster Level", summary = "Instead of an extra attack from Haste, gain an extra standard action or move action every round!", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "Innervated Speed, Swift Surge (+2d6), +0 Spellcaster", summary = "Expend a 6th+ level slot to turn Haste into an Extraordinary Time Stop for 1–2 rounds.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 1, feat = "Spring Attack" },
+]
+feature_values = [
+  { at_level = 2, name = "Blurred Alacrity", values = { miss_chance_percent = "10*floor((CLASSLEVEL+2)/2)" } },
+  { at_level = 9, name = "Perpetual Options", values = { extra_standard_action = "1" } },
+]
+

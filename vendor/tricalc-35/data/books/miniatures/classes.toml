@@ -1,0 +1,587 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Miniatures Handbook — Base & Prestige Classes (Ch. 1, pp. 8–25)
+#
+# Cross-Book Canonical Deduplication Note:
+#   - Favored Soul (pp. 6–8) is omitted here; canonical 3.5e printing is in complete_divine.
+#   - Warmage (pp. 14–16) is omitted here; canonical 3.5e printing is in complete_arcane.
+#   - Includes the 2 exclusive Base Classes (Healer, Marshal) and all 7 exclusive
+#     Prestige Classes (Bonded Summoner, Dragon Samurai, Havoc Mage, Skullclan Hunter,
+#     Tactical Soldier, War Hulk, Warchief).
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Exclusive Base Classes (2)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Healer"
+name = "Healer"
+zh_name = "医者"
+description = "Good-aligned 9-level prepared divine restoration specialist (Wis-based eligibility/bonus slots, Cha-based save DCs) empowering healing spells with Healing Hands, casting healing spells without provoking AoOs, curing conditions daily, calling a Celestial Unicorn Companion, and restoring life."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Handle Animal",
+  "Heal",
+  "Knowledge (Arcana)",
+  "Knowledge (Nature)",
+  "Knowledge (Religion)",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spellcraft",
+  "Survival",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "HealerCompanionLVL", expression = "if(ClassLevel_healer>=8,ClassLevel_healer,0)" }, source = { source = "miniatures", reason = "Healer Celestial Unicorn Companion effective level" } },
+  { phase = "class", action = { action = "define_variable", name = "HealingHandsBonus", expression = "max(CHA,0)" }, source = { source = "miniatures", reason = "Healer Healing Hands +Cha mod to HP healed" } },
+]
+page = 8
+features = [
+  { level = 1, anchor = "healer_proficiencies", name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons and light armor, but not with shields; spiritual oath forbids metal armor or shields (violating suppresses Healer spells and supernatural/spell-like class features while worn and for 24 hours thereafter)." },
+  { level = 1, anchor = "healer_spells", name = "Prepared Divine Spellcasting", summary = "Prepares and casts 0th–9th level divine spells from the entire Healer spell list; Wisdom determines maximum castable spell level (10 + spell level) and bonus daily slots, while Charisma sets spell saving throw DCs (10 + spell level + Cha mod)." },
+  { level = 1, anchor = "healing_hands", name = "Healing Hands", summary = "Ex: Add Charisma modifier to hit point damage cured whenever casting a Healer spell of the Healing subschool." },
+  { level = 2, anchor = "skill_focus_heal", name = "Skill Focus (Heal)", summary = "Gain Skill Focus (Heal) as a bonus feat (or Skill Focus in another Healer class skill if already possessed)." },
+  { level = 3, anchor = "cleanse_paralysis", name = "Cleanse Paralysis 1/day", summary = "Su: Remove paralysis from a touched creature 1/day (as Remove Paralysis, CL = Healer level)." },
+  { level = 4, anchor = "cleanse_disease", name = "Cleanse Disease 1/day", summary = "Su: Cure all diseases afflicting a touched creature 1/day (as Remove Disease, CL = Healer level)." },
+  { level = 5, anchor = "cleanse_fear", name = "Cleanse Fear 1/day", summary = "Su: Suppress or dispel fear effects on allies 1/day (as Remove Fear, CL = Healer level)." },
+  { level = 6, anchor = "cleanse_poison", name = "Cleanse Poison 1/day", summary = "Su: Detoxify venom in a touched creature or object 1/day (as Neutralize Poison, CL = Healer level)." },
+  { level = 7, anchor = "effortless_healing", name = "Effortless Healing", summary = "Ex: Cast Healer spells of the Healing subschool without provoking attacks of opportunity." },
+  { level = 8, anchor = "unicorn_companion", name = "Unicorn Companion", summary = "Ex: Full-round action 1/day calls a celestial unicorn companion from the upper planes for up to 2 hours/Healer level (dismissible as a free action; gains bonus HD, natural armor, Str/Dex/Wis, share spells, empathic link, improved evasion, +10 ft. speed, and SR across L8–L20; L12/L16 unlock celestial lammasu, gynosphinx, water naga, androsphinx, or couatl)." },
+  { level = 9, anchor = "cleanse_blindness", name = "Cleanse Blindness 1/day", summary = "Su: Cure blindness or deafness in a touched creature 1/day (as Remove Blindness/Deafness, CL = Healer level)." },
+  { level = 10, anchor = "cleanse_spirit", name = "Cleanse Spirit 1/day", summary = "Su: Dispel negative levels and restore drained/damaged ability scores 1/day with no XP cost (as Greater Restoration, CL = Healer level)." },
+  { level = 13, anchor = "cleanse_petrification", name = "Cleanse Petrification 1/day", summary = "Su: Restore a petrified creature and its gear to flesh 1/day (as Stone to Flesh, living petrified creatures only)." },
+  { level = 15, anchor = "new_limb", name = "New Limb 1/day", summary = "Su: Regrow severed body members, mend broken bones, and restore ruined organs 1/day (as Regenerate, CL = Healer level)." },
+  { level = 20, anchor = "new_life", name = "New Life 1/week", summary = "Sp: Restore a dead creature to full life and vigor 1/week with zero material component cost (as True Resurrection, CL = Healer level)." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [4, 3] },
+  { level = 2, slots = [5, 4] },
+  { level = 3, slots = [5, 4, 3] },
+  { level = 4, slots = [5, 4, 4] },
+  { level = 5, slots = [5, 5, 4, 3] },
+  { level = 6, slots = [5, 5, 4, 4] },
+  { level = 7, slots = [6, 5, 5, 4, 3] },
+  { level = 8, slots = [6, 5, 5, 4, 4] },
+  { level = 9, slots = [6, 5, 5, 5, 4, 3] },
+  { level = 10, slots = [6, 5, 5, 5, 4, 4] },
+  { level = 11, slots = [6, 6, 5, 5, 5, 4, 3] },
+  { level = 12, slots = [6, 6, 5, 5, 5, 4, 4] },
+  { level = 13, slots = [6, 6, 6, 5, 5, 5, 4, 3] },
+  { level = 14, slots = [6, 6, 6, 5, 5, 5, 4, 4] },
+  { level = 15, slots = [6, 6, 6, 6, 5, 5, 5, 4, 3] },
+  { level = 16, slots = [6, 6, 6, 6, 5, 5, 5, 4, 4] },
+  { level = 17, slots = [6, 6, 6, 6, 6, 5, 5, 5, 4, 3] },
+  { level = 18, slots = [6, 6, 6, 6, 6, 5, 5, 5, 4, 4] },
+  { level = 19, slots = [6, 6, 6, 6, 6, 6, 5, 5, 5, 4] },
+  { level = 20, slots = [6, 6, 6, 6, 6, 6, 6, 5, 5, 5] },
+]
+[classes.magic]
+save_dc_ability = "CHA"
+prepared_entire_list = true
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]
+feature_values = [
+  { at_level = 1, name = "Healing Hands", values = { bonus_healing = "max(CHA,0)" }, classification = { kind = "extraordinary", source = "Miniatures Handbook p.9" } },
+  { at_level = 3, name = "Cleanse Paralysis", values = {}, daily_uses = "1", classification = { kind = "supernatural", source = "Miniatures Handbook p.10" } },
+  { at_level = 4, name = "Cleanse Disease", values = {}, daily_uses = "1", classification = { kind = "supernatural", source = "Miniatures Handbook p.10" } },
+  { at_level = 5, name = "Cleanse Fear", values = {}, daily_uses = "1", classification = { kind = "supernatural", source = "Miniatures Handbook p.10" } },
+  { at_level = 6, name = "Cleanse Poison", values = {}, daily_uses = "1", classification = { kind = "supernatural", source = "Miniatures Handbook p.10" } },
+  { at_level = 7, name = "Effortless Healing", values = { no_aoo_healing_subschool = "1" }, classification = { kind = "extraordinary", source = "Miniatures Handbook p.10" } },
+  { at_level = 8, name = "Unicorn Companion", values = { duration_hours = "2*CLASSLEVEL" }, daily_uses = "1", classification = { kind = "extraordinary", source = "Miniatures Handbook p.10" } },
+  { at_level = 9, name = "Cleanse Blindness", values = {}, daily_uses = "1", classification = { kind = "supernatural", source = "Miniatures Handbook p.10" } },
+  { at_level = 10, name = "Cleanse Spirit", values = {}, daily_uses = "1", classification = { kind = "supernatural", source = "Miniatures Handbook p.10" } },
+  { at_level = 13, name = "Cleanse Petrification", values = {}, daily_uses = "1", classification = { kind = "supernatural", source = "Miniatures Handbook p.10" } },
+  { at_level = 15, name = "New Limb", values = {}, daily_uses = "1", classification = { kind = "supernatural", source = "Miniatures Handbook p.10" } },
+  { at_level = 20, name = "New Life", values = { recovery_days = "7" }, classification = { kind = "spell_like", source = "Miniatures Handbook p.11" } },
+]
+
+[[classes]]
+id = "Marshal"
+name = "Marshal"
+zh_name = "统帅"
+description = "Charismatic battlefield commander projecting continual 60-ft. Minor Auras (+Cha circumstance bonus to checks, saves, SR penetration, or tactical damage) and Major Auras (+1 to +4 circumstance bonus to AC, attacks, damage, saves, speed, or DR), backed by Skill Focus (Diplomacy) and Grant Move Action."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Bluff", "Diplomacy", "Handle Animal", "Intimidate", "TYPE.Knowledge", "Listen", "TYPE.Perform", "Ride", "Sense Motive", "Speak Language", "Spot", "Survival", "Swim"]
+page = 11
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "MarshalMinorAurasKnown", expression = "1+if(ClassLevel_marshal>=3,1,0)+if(ClassLevel_marshal>=5,1,0)+if(ClassLevel_marshal>=7,1,0)+if(ClassLevel_marshal>=9,1,0)+if(ClassLevel_marshal>=12,1,0)+if(ClassLevel_marshal>=15,1,0)+if(ClassLevel_marshal>=19,1,0)" }, source = { source = "miniatures", reason = "Marshal Minor Auras known" } },
+  { phase = "class", action = { action = "define_variable", name = "MarshalMajorAurasKnown", expression = "if(ClassLevel_marshal>=2,1,0)+if(ClassLevel_marshal>=5,1,0)+if(ClassLevel_marshal>=9,1,0)+if(ClassLevel_marshal>=14,1,0)+if(ClassLevel_marshal>=20,1,0)" }, source = { source = "miniatures", reason = "Marshal Major Auras known" } },
+  { phase = "class", action = { action = "define_variable", name = "GrantMoveActionUses", expression = "floor(ClassLevel_marshal/4)" }, source = { source = "miniatures", reason = "Marshal Grant Move Action daily uses" } },
+  { phase = "class", action = { action = "define_variable", name = "MarshalMinorAuraKnown", expression = "min(7,1+floor((ClassLevel_marshal+1)/3))" }, source = { source = "marshal_w5", rule_id = "35e:marshal_w5:marshal:marshalminorauraknown", reason = "Marshal: MarshalMinorAuraKnown (p. 11)" } },
+  { phase = "class", action = { action = "define_variable", name = "MarshalMajorAuraBonus", expression = "if(ClassLevel_marshal>=20,4,if(ClassLevel_marshal>=14,3,if(ClassLevel_marshal>=7,2,if(ClassLevel_marshal>=2,1,0))))" }, source = { source = "marshal_w5", rule_id = "35e:marshal_w5:marshal:marshalmajoraurabonus", reason = "Marshal: MarshalMajorAuraBonus (p. 11)" } },
+  { phase = "class", action = { action = "define_variable", name = "MarshalGrantMoveActionUses", expression = "if(ClassLevel_marshal>=4,1+floor((ClassLevel_marshal-4)/4),0)" }, source = { source = "marshal_w5", rule_id = "35e:marshal_w5:marshal:marshalgrantmoveactionuses", reason = "Marshal: MarshalGrantMoveActionUses (p. 11)" } },
+  { phase = "class", action = { action = "modify_formula", target = "SKILL.Diplomacy", expression = "3", bonus_type = "SkillFocus", stack_key = "skill_focus_diplomacy", source = { source = "marshal_w5", rule_id = "35e:marshal_w5:marshal:skill_focus_diplomacy", reason = "Marshal 1 fixed Skill Focus (Diplomacy) bonus" } }, source = { source = "marshal_w5", rule_id = "35e:marshal_w5:marshal:skill_focus_diplomacy", reason = "Marshal 1 fixed Skill Focus (Diplomacy) bonus" } },
+]
+features = [
+  { level = 1, name = "Minor aura; Skill Focus (Diplomacy)", summary = "Miniatures Handbook p. 11: MarshalMinorAuraKnown = min(7,1+floor((1+1)/3)); MarshalMajorAuraBonus = if(1>=20,4,if(1>=14,3,if(1>=7,2,if(1>=2,1,0)))); MarshalGrantMoveActionUses = if(1>=4,1+floor((1-4)/4),0).", qualification = "implemented", execution = "partial", note = "Boundary: Aura recipients, selected aura benefits and granted movement require encounter state.", anchor = "skill_focus_diplomacy" },
+  { level = 2, name = "Major aura", summary = "Miniatures Handbook p. 11: MarshalMinorAuraKnown = min(7,1+floor((2+1)/3)); MarshalMajorAuraBonus = if(2>=20,4,if(2>=14,3,if(2>=7,2,if(2>=2,1,0)))); MarshalGrantMoveActionUses = if(2>=4,1+floor((2-4)/4),0).", qualification = "implemented", execution = "partial", note = "Boundary: Aura recipients, selected aura benefits and granted movement require encounter state.", anchor = "major_aura" },
+  { level = 3, name = "Core feature progression", summary = "Miniatures Handbook p. 11: MarshalMinorAuraKnown = min(7,1+floor((3+1)/3)); MarshalMajorAuraBonus = if(3>=20,4,if(3>=14,3,if(3>=7,2,if(3>=2,1,0)))); MarshalGrantMoveActionUses = if(3>=4,1+floor((3-4)/4),0).", qualification = "implemented", execution = "partial", note = "Boundary: Aura recipients, selected aura benefits and granted movement require encounter state." },
+  { level = 4, name = "Grant move action", summary = "Miniatures Handbook p. 11: MarshalMinorAuraKnown = min(7,1+floor((4+1)/3)); MarshalMajorAuraBonus = if(4>=20,4,if(4>=14,3,if(4>=7,2,if(4>=2,1,0)))); MarshalGrantMoveActionUses = if(4>=4,1+floor((4-4)/4),0).", qualification = "implemented", execution = "partial", note = "Boundary: Aura recipients, selected aura benefits and granted movement require encounter state.", anchor = "grant_move_action" },
+  { level = 5, name = "Core feature progression", summary = "Miniatures Handbook p. 11: MarshalMinorAuraKnown = min(7,1+floor((5+1)/3)); MarshalMajorAuraBonus = if(5>=20,4,if(5>=14,3,if(5>=7,2,if(5>=2,1,0)))); MarshalGrantMoveActionUses = if(5>=4,1+floor((5-4)/4),0).", qualification = "implemented", execution = "partial", note = "Boundary: Aura recipients, selected aura benefits and granted movement require encounter state." },
+  { level = 6, name = "Core feature progression", summary = "Miniatures Handbook p. 11: MarshalMinorAuraKnown = min(7,1+floor((6+1)/3)); MarshalMajorAuraBonus = if(6>=20,4,if(6>=14,3,if(6>=7,2,if(6>=2,1,0)))); MarshalGrantMoveActionUses = if(6>=4,1+floor((6-4)/4),0).", qualification = "implemented", execution = "partial", note = "Boundary: Aura recipients, selected aura benefits and granted movement require encounter state." },
+  { level = 7, name = "Core feature progression", summary = "Miniatures Handbook p. 11: MarshalMinorAuraKnown = min(7,1+floor((7+1)/3)); MarshalMajorAuraBonus = if(7>=20,4,if(7>=14,3,if(7>=7,2,if(7>=2,1,0)))); MarshalGrantMoveActionUses = if(7>=4,1+floor((7-4)/4),0).", qualification = "implemented", execution = "partial", note = "Boundary: Aura recipients, selected aura benefits and granted movement require encounter state." },
+  { level = 8, name = "Core feature progression", summary = "Miniatures Handbook p. 11: MarshalMinorAuraKnown = min(7,1+floor((8+1)/3)); MarshalMajorAuraBonus = if(8>=20,4,if(8>=14,3,if(8>=7,2,if(8>=2,1,0)))); MarshalGrantMoveActionUses = if(8>=4,1+floor((8-4)/4),0).", qualification = "implemented", execution = "partial", note = "Boundary: Aura recipients, selected aura benefits and granted movement require encounter state." },
+  { level = 9, name = "Core feature progression", summary = "Miniatures Handbook p. 11: MarshalMinorAuraKnown = min(7,1+floor((9+1)/3)); MarshalMajorAuraBonus = if(9>=20,4,if(9>=14,3,if(9>=7,2,if(9>=2,1,0)))); MarshalGrantMoveActionUses = if(9>=4,1+floor((9-4)/4),0).", qualification = "implemented", execution = "partial", note = "Boundary: Aura recipients, selected aura benefits and granted movement require encounter state." },
+  { level = 10, name = "Core feature progression", summary = "Miniatures Handbook p. 11: MarshalMinorAuraKnown = min(7,1+floor((10+1)/3)); MarshalMajorAuraBonus = if(10>=20,4,if(10>=14,3,if(10>=7,2,if(10>=2,1,0)))); MarshalGrantMoveActionUses = if(10>=4,1+floor((10-4)/4),0).", qualification = "implemented", execution = "partial", note = "Boundary: Aura recipients, selected aura benefits and granted movement require encounter state." },
+  { level = 11, name = "Core feature progression", summary = "Miniatures Handbook p. 11: MarshalMinorAuraKnown = min(7,1+floor((11+1)/3)); MarshalMajorAuraBonus = if(11>=20,4,if(11>=14,3,if(11>=7,2,if(11>=2,1,0)))); MarshalGrantMoveActionUses = if(11>=4,1+floor((11-4)/4),0).", qualification = "implemented", execution = "partial", note = "Boundary: Aura recipients, selected aura benefits and granted movement require encounter state." },
+  { level = 12, name = "Core feature progression", summary = "Miniatures Handbook p. 11: MarshalMinorAuraKnown = min(7,1+floor((12+1)/3)); MarshalMajorAuraBonus = if(12>=20,4,if(12>=14,3,if(12>=7,2,if(12>=2,1,0)))); MarshalGrantMoveActionUses = if(12>=4,1+floor((12-4)/4),0).", qualification = "implemented", execution = "partial", note = "Boundary: Aura recipients, selected aura benefits and granted movement require encounter state." },
+  { level = 13, name = "Core feature progression", summary = "Miniatures Handbook p. 11: MarshalMinorAuraKnown = min(7,1+floor((13+1)/3)); MarshalMajorAuraBonus = if(13>=20,4,if(13>=14,3,if(13>=7,2,if(13>=2,1,0)))); MarshalGrantMoveActionUses = if(13>=4,1+floor((13-4)/4),0).", qualification = "implemented", execution = "partial", note = "Boundary: Aura recipients, selected aura benefits and granted movement require encounter state." },
+  { level = 14, name = "Core feature progression", summary = "Miniatures Handbook p. 11: MarshalMinorAuraKnown = min(7,1+floor((14+1)/3)); MarshalMajorAuraBonus = if(14>=20,4,if(14>=14,3,if(14>=7,2,if(14>=2,1,0)))); MarshalGrantMoveActionUses = if(14>=4,1+floor((14-4)/4),0).", qualification = "implemented", execution = "partial", note = "Boundary: Aura recipients, selected aura benefits and granted movement require encounter state." },
+  { level = 15, name = "Core feature progression", summary = "Miniatures Handbook p. 11: MarshalMinorAuraKnown = min(7,1+floor((15+1)/3)); MarshalMajorAuraBonus = if(15>=20,4,if(15>=14,3,if(15>=7,2,if(15>=2,1,0)))); MarshalGrantMoveActionUses = if(15>=4,1+floor((15-4)/4),0).", qualification = "implemented", execution = "partial", note = "Boundary: Aura recipients, selected aura benefits and granted movement require encounter state." },
+  { level = 16, name = "Core feature progression", summary = "Miniatures Handbook p. 11: MarshalMinorAuraKnown = min(7,1+floor((16+1)/3)); MarshalMajorAuraBonus = if(16>=20,4,if(16>=14,3,if(16>=7,2,if(16>=2,1,0)))); MarshalGrantMoveActionUses = if(16>=4,1+floor((16-4)/4),0).", qualification = "implemented", execution = "partial", note = "Boundary: Aura recipients, selected aura benefits and granted movement require encounter state." },
+  { level = 17, name = "Core feature progression", summary = "Miniatures Handbook p. 11: MarshalMinorAuraKnown = min(7,1+floor((17+1)/3)); MarshalMajorAuraBonus = if(17>=20,4,if(17>=14,3,if(17>=7,2,if(17>=2,1,0)))); MarshalGrantMoveActionUses = if(17>=4,1+floor((17-4)/4),0).", qualification = "implemented", execution = "partial", note = "Boundary: Aura recipients, selected aura benefits and granted movement require encounter state." },
+  { level = 18, name = "Core feature progression", summary = "Miniatures Handbook p. 11: MarshalMinorAuraKnown = min(7,1+floor((18+1)/3)); MarshalMajorAuraBonus = if(18>=20,4,if(18>=14,3,if(18>=7,2,if(18>=2,1,0)))); MarshalGrantMoveActionUses = if(18>=4,1+floor((18-4)/4),0).", qualification = "implemented", execution = "partial", note = "Boundary: Aura recipients, selected aura benefits and granted movement require encounter state." },
+  { level = 19, name = "Core feature progression", summary = "Miniatures Handbook p. 11: MarshalMinorAuraKnown = min(7,1+floor((19+1)/3)); MarshalMajorAuraBonus = if(19>=20,4,if(19>=14,3,if(19>=7,2,if(19>=2,1,0)))); MarshalGrantMoveActionUses = if(19>=4,1+floor((19-4)/4),0).", qualification = "implemented", execution = "partial", note = "Boundary: Aura recipients, selected aura benefits and granted movement require encounter state." },
+  { level = 20, name = "Core feature progression", summary = "Miniatures Handbook p. 11: MarshalMinorAuraKnown = min(7,1+floor((20+1)/3)); MarshalMajorAuraBonus = if(20>=20,4,if(20>=14,3,if(20>=7,2,if(20>=2,1,0)))); MarshalGrantMoveActionUses = if(20>=4,1+floor((20-4)/4),0).", qualification = "implemented", execution = "partial", note = "Boundary: Aura recipients, selected aura benefits and granted movement require encounter state." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+feature_values = [
+  { at_level = 1, name = "Minor Aura", values = { bonus = "max(CHA,0)", auras_known = "1+if(CLASSLEVEL>=3,1,0)+if(CLASSLEVEL>=5,1,0)+if(CLASSLEVEL>=7,1,0)+if(CLASSLEVEL>=9,1,0)+if(CLASSLEVEL>=12,1,0)+if(CLASSLEVEL>=15,1,0)+if(CLASSLEVEL>=19,1,0)", radius_feet = "60" }, classification = { kind = "extraordinary", source = "Miniatures Handbook p.13" } },
+  { at_level = 2, name = "Major Aura", values = { bonus = "if(CLASSLEVEL>=20,4,if(CLASSLEVEL>=14,3,if(CLASSLEVEL>=7,2,1)))", auras_known = "1+if(CLASSLEVEL>=5,1,0)+if(CLASSLEVEL>=9,1,0)+if(CLASSLEVEL>=14,1,0)+if(CLASSLEVEL>=20,1,0)", radius_feet = "60", urgency_speed_feet = "5*if(CLASSLEVEL>=20,4,if(CLASSLEVEL>=14,3,if(CLASSLEVEL>=7,2,1)))" }, classification = { kind = "extraordinary", source = "Miniatures Handbook p.13" } },
+  { at_level = 4, name = "Grant Move Action", values = { radius_feet = "30" }, daily_uses = "floor(CLASSLEVEL/4)", classification = { kind = "extraordinary", source = "Miniatures Handbook p.13" } },
+  { at_level = 1, name = "MarshalMinorAuraKnown", values = { value = "min(7,1+floor((CLASSLEVEL+1)/3))" } },
+  { at_level = 1, name = "MarshalMajorAuraBonus", values = { value = "if(CLASSLEVEL>=20,4,if(CLASSLEVEL>=14,3,if(CLASSLEVEL>=7,2,if(CLASSLEVEL>=2,1,0))))" } },
+  { at_level = 1, name = "MarshalGrantMoveActionUses", values = { value = "if(CLASSLEVEL>=4,1+floor((CLASSLEVEL-4)/4),0)" } },
+]
+bonus_feats = [
+  { level = 1, feat = "Skill Focus" },
+]
+
+[[classes]]
+id = "Bonded Summoner"
+name = "Bonded Summoner"
+zh_name = "契灵召唤师"
+description = "10-level arcane-elemental pact prestige class advancing arcane spellcasting (5/10 at even levels) while replacing a familiar with an Elemental Companion that grows from Medium to Elder alongside elemental immunities and Elemental apotheosis."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Knowledge (Arcana)",
+  "Knowledge (The Planes)",
+  "TYPE.Profession",
+  "Spellcraft",
+]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (The Planes)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }], count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "modify_variable", names = ["FamiliarLVL"], expression = "ClassLevel_bonded_20summoner", source = { source = "miniatures", reason = "Bonded Summoner Elemental Companion familiar progression" } }, source = { source = "miniatures", reason = "Bonded Summoner Elemental Companion familiar progression" } },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+page = 16
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Elemental Companion (Medium) & Resistance to Energy 5", summary = "Su/Ex: Replace familiar with a Medium Air, Earth, Fire, or Water elemental companion (matching a known elemental language; retains familiar benefits using stacked arcane + Bonded Summoner levels); gain Resistance 5 to matching energy (Air = electricity, Earth = acid, Fire = fire, Water = cold)." },
+  { level = 2, name = "Spells per Day (+1 Arcane)", summary = "+1 level of existing arcane spellcasting class." },
+  { level = 3, name = "Elemental Companion (Large) & Resistance to Energy 10", summary = "Elemental companion advances to a Large elemental; matching energy resistance increases to 10." },
+  { level = 4, name = "Immunity to Sleep & Spells per Day (+1 Arcane)", summary = "Ex: Immune to magic sleep effects; +1 level of existing arcane spellcasting class." },
+  { level = 5, name = "Elemental Companion (Huge) & Resistance to Energy 15", summary = "Elemental companion advances to a Huge elemental; matching energy resistance increases to 15." },
+  { level = 6, name = "Immunity to Paralysis and Poison & Spells per Day (+1 Arcane)", summary = "Ex: Immune to paralysis and poison; +1 level of existing arcane spellcasting class." },
+  { level = 7, name = "Elemental Companion (Greater) & Resistance to Energy 20", summary = "Elemental companion advances to a Greater elemental; matching energy resistance increases to 20." },
+  { level = 8, name = "Immunity to Stunning & Spells per Day (+1 Arcane)", summary = "Ex: Immune to stunning; +1 level of existing arcane spellcasting class." },
+  { level = 9, name = "Elemental Companion (Elder) & Immunity to Energy", summary = "Elemental companion reaches Elder elemental form; gain complete immunity to chosen elemental energy type." },
+  { level = 10, name = "Elemental Type, Elder Elemental Form 1/day & Spells per Day (+1 Arcane)", summary = "Ex/Su: Creature type becomes Elemental (immune to critical hits and flanking; no need to eat, sleep, or breathe); 1/day transform into an Elder Elemental of chosen subtype for up to 24 hours; +1 level of existing arcane spellcasting class." },
+]
+[classes.magic]
+entry_states = ["Must speak Aquan, Auran, Ignan, or Terran; must possess a familiar"]
+feature_values = [
+  { at_level = 1, name = "Resistance to Chosen Energy", values = { resistance = "if(CLASSLEVEL>=9,999,5*floor((CLASSLEVEL+1)/2))" }, classification = { kind = "extraordinary", source = "Miniatures Handbook p.17" } },
+  { at_level = 10, name = "Elder Elemental Form", values = { duration_hours = "24" }, daily_uses = "1", classification = { kind = "supernatural", source = "Miniatures Handbook p.17" } },
+]
+
+[[classes]]
+id = "Dragon Samurai"
+name = "Dragon Samurai"
+zh_name = "龙武士"
+description = "10-level full-BAB lawful warrior sworn to one of the ten true dragon clans, wielding a 1d8–10d8 daily Dragon Breath, clan energy resistance rising to full immunity, Elemental Weapon (+1d6 energy), and draconic immunities."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Arcana)",
+  "TYPE.Profession",
+  "Ride",
+  "Sense Motive",
+  "Swim",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 2 }], min_count = 1 } },
+]
+page = 17
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, all armor (light, medium, heavy), and shields (except tower shields)." },
+  { level = 1, name = "Dragon Clan, Dragon Breath 1d8 & Resistance to Energy 5", summary = "Su/Ex: Swear allegiance to one true dragon clan (Black/Copper = 60-ft. acid line, Blue/Bronze = 60-ft. electricity line, Brass = 60-ft. fire line, Gold/Red = 30-ft. fire cone, Green = 30-ft. acid cone, Silver/White = 30-ft. cold cone). Gain Resistance 5 to clan energy and 1/day Dragon Breath dealing 1d8/class level (Reflex DC 10 + class level + Con mod half; stacks dice if already possessing a matching breath weapon)." },
+  { level = 2, name = "Dragon Friend & Dragon Breath 2d8", summary = "Ex: Speak Draconic and gain +4 competence/circumstance bonus on Diplomacy checks with dragons of patron variety; Dragon Breath deals 2d8." },
+  { level = 3, name = "Immune to Dragon Fear & Dragon Breath 3d8", summary = "Ex: Immune to frightful presence of dragons; Dragon Breath deals 3d8." },
+  { level = 4, name = "Blind-Fight, Resistance to Energy 10 & Dragon Breath 4d8", summary = "Gain Blind-Fight as a bonus feat (or Darkvision 60 ft. if already possessing Blind-Fight); clan energy resistance increases to 10; Dragon Breath deals 4d8." },
+  { level = 5, name = "Dragon Breath 5d8", summary = "Dragon Breath increases to 5d8." },
+  { level = 6, name = "Immune to Paralysis and Sleep & Dragon Breath 6d8", summary = "Ex: Immune to paralysis and magic sleep effects; Dragon Breath deals 6d8." },
+  { level = 7, name = "Elemental Weapon, Resistance to Energy 15 & Dragon Breath 7d8", summary = "Su: Free action sheathes wielded melee weapon in clan energy for +1d6 energy damage on hits; clan energy resistance increases to 15; Dragon Breath deals 7d8." },
+  { level = 8, name = "Dragon Breath 8d8", summary = "Dragon Breath increases to 8d8." },
+  { level = 9, name = "Dragon Mount & Dragon Breath 9d8", summary = "Ex: +2 bonus to Leadership score for attracting a patron-variety dragon cohort/mount; Dragon Breath deals 9d8." },
+  { level = 10, name = "Energy Immunity & Dragon Breath 10d8", summary = "Ex: Complete immunity to patron clan's breath energy type; Dragon Breath reaches 10d8." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+bonus_feats = [
+  { level = 4, feat = "Blind-Fight" },
+]
+feature_values = [
+  { at_level = 1, name = "Dragon Breath", values = { damage_d8 = "CLASSLEVEL", reflex_dc = "10+CLASSLEVEL+CON", cone_feet = "30", line_feet = "60" }, daily_uses = "1", classification = { kind = "supernatural", source = "Miniatures Handbook p.18" } },
+  { at_level = 1, name = "Resistance to Clan Energy", values = { resistance = "if(CLASSLEVEL>=10,999,if(CLASSLEVEL>=7,15,if(CLASSLEVEL>=4,10,5)))" }, classification = { kind = "extraordinary", source = "Miniatures Handbook p.18" } },
+  { at_level = 7, name = "Elemental Weapon", values = { bonus_energy_d6 = "1" }, classification = { kind = "supernatural", source = "Miniatures Handbook p.19" } },
+]
+choices = [
+  { key = "Dragon Samurai.Clan", label = "Dragon clan", at_level = 1, options = [
+    { value = "Black", alignments = ["LG", "LN", "LE"], class_skills = [], breath = { energy = "acid", cone = false } },
+    { value = "Blue", alignments = ["LG", "LN", "LE"], class_skills = [], breath = { energy = "electricity", cone = false } },
+    { value = "Brass", alignments = ["LG", "LN", "LE"], class_skills = [], breath = { energy = "fire", cone = false } },
+    { value = "Bronze", alignments = ["LG", "LN", "LE"], class_skills = [], breath = { energy = "electricity", cone = false } },
+    { value = "Copper", alignments = ["LG", "LN", "LE"], class_skills = [], breath = { energy = "acid", cone = false } },
+    { value = "Gold", alignments = ["LG", "LN", "LE"], class_skills = [], breath = { energy = "fire", cone = true } },
+    { value = "Green", alignments = ["LG", "LN", "LE"], class_skills = [], breath = { energy = "acid", cone = true } },
+    { value = "Red", alignments = ["LG", "LN", "LE"], class_skills = [], breath = { energy = "fire", cone = true } },
+    { value = "Silver", alignments = ["LG", "LN", "LE"], class_skills = [], breath = { energy = "cold", cone = true } },
+    { value = "White", alignments = ["LG", "LN", "LE"], class_skills = [], breath = { energy = "cold", cone = true } },
+  ] },
+]
+
+[[classes]]
+id = "Havoc Mage"
+name = "Havoc Mage"
+zh_name = "浩劫法师"
+description = "5-level frontline spell-warrior advancing arcane spellcasting (3/5 at L2, L4, L5) while fusing full-BAB melee strikes and standard-action spells up to 8th level into a single full-round Battlecast."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "TYPE.Profession",
+  "Ride",
+  "Spellcraft",
+  "Swim",
+]
+requirements = [
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 5 }, { name = "Knowledge (Arcana)", is_type = false, min_ranks = 2 }], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+]
+page = 19
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Battlecast 2nd", summary = "Ex: Full-round action makes 1 melee weapon attack at highest attack bonus and casts 1 arcane spell of up to 2nd level (casting time <= 1 standard action; normal arcane spell failure and AoO/defensive casting rules apply)." },
+  { level = 2, name = "Spells per Day (+1 Arcane)", summary = "+1 level of existing arcane spellcasting class." },
+  { level = 3, name = "Battlecast 4th", summary = "Ex: Battlecast maximum spell level increases to 4th level." },
+  { level = 4, name = "Spells per Day (+1 Arcane)", summary = "+1 level of existing arcane spellcasting class." },
+  { level = 5, name = "Battlecast 8th & Spells per Day (+1 Arcane)", summary = "Ex: Battlecast maximum spell level increases to 8th level; +1 level of existing arcane spellcasting class." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Battlecast", values = { max_spell_level = "if(CLASSLEVEL>=5,8,if(CLASSLEVEL>=3,4,2))" }, classification = { kind = "extraordinary", source = "Miniatures Handbook p.20" } },
+]
+
+[[classes]]
+id = "Skullclan Hunter"
+name = "Skullclan Hunter"
+zh_name = "颅族猎手"
+description = "10-level good-aligned undead-slaying infiltrator stacking Turn Undead levels, adding +3d6 Sneak Attack, piercing undead precision-damage immunity via Divine Strike, bypassing undead DR via Sword of Light, and gaining comprehensive undead immunities."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 6
+class_skills = [
+  "Balance",
+  "Bluff",
+  "Climb",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Diplomacy",
+  "Disable Device",
+  "Disguise",
+  "Escape Artist",
+  "Gather Information",
+  "Heal",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Arcana)",
+  "Knowledge (Dungeoneering)",
+  "Knowledge (Local)",
+  "Knowledge (Religion)",
+  "Listen",
+  "Move Silently",
+  "Open Lock",
+  "TYPE.Profession",
+  "Search",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Spot",
+  "Swim",
+  "Tumble",
+  "Use Magic Device",
+  "Use Rope",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { special_ability = { prefixes = ["Turn Undead"], min_count = 1 } },
+  { special_ability = { prefixes = ["Sneak Attack"], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "modify_variable", names = ["SneakAttackDice"], expression = "floor(ClassLevel_skullclan_20hunter/3)", source = { source = "miniatures", reason = "Skullclan Hunter Sneak Attack" } }, source = { source = "miniatures", reason = "Skullclan Hunter Sneak Attack" } },
+  { phase = "class", action = { action = "modify_variable", names = ["TurnLevelBase"], expression = "ClassLevel_skullclan_20hunter", source = { source = "miniatures", reason = "Skullclan Hunter Turn Undead stacking" } }, source = { source = "miniatures", reason = "Skullclan Hunter Turn Undead stacking" } },
+]
+page = 20
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Track Undead & Turn Undead", summary = "Ex/Su: Track undead creatures as the Track feat substituting Knowledge (Religion) for Survival; Skullclan Hunter levels stack with existing Turn Undead class levels." },
+  { level = 2, name = "Divine Strike", summary = "Su: Any melee or ranged attack qualifying for Sneak Attack deals sacred positive-energy precision damage equal to your full Sneak Attack dice against undead, completely bypassing undead immunity to sneak attacks." },
+  { level = 3, name = "Immunity to Fear & Sneak Attack +1d6", summary = "Su/Ex: Immune to all fear effects; Sneak Attack increases by +1d6." },
+  { level = 4, name = "Immunity to Disease & Protection from Evil", summary = "Ex/Su: Immune to all natural and supernatural diseases (including mummy rot); continuously warded by Protection from Evil." },
+  { level = 5, name = "Sword of Light", summary = "Su: Any weapon you wield automatically overcomes the damage reduction of undead creatures regardless of material, alignment, or weapon type (and sheds torchlight on command)." },
+  { level = 6, name = "Immunity to Paralysis & Sneak Attack +2d6", summary = "Su/Ex: Immune to paralysis; Sneak Attack bonus reaches +2d6." },
+  { level = 7, name = "Immunity to Ability Drain and Damage", summary = "Su: Immune to ability drain and ability damage from undead attacks and negative energy effects." },
+  { level = 8, name = "Immunity to Energy Drain", summary = "Su: Immune to energy drain and negative levels." },
+  { level = 9, name = "Sneak Attack +3d6", summary = "Sneak Attack bonus from Skullclan Hunter reaches +3d6." },
+  { level = 10, name = "Transparency", summary = "Su: Continuously warded by supernatural Hide from Undead (no Will save allowed even to intelligent undead; suppressed for 1 round when attacking, casting an offensive spell, or turning undead)." },
+]
+[classes.magic]
+turning_from_level = 1
+turning_mode = "turn"
+entry_states = ["Sneak attack +2d6 or higher"]
+feature_values = [
+  { at_level = 2, name = "Divine Strike", values = { bypasses_undead_sneak_immunity = "1" }, classification = { kind = "supernatural", source = "Miniatures Handbook p.21" } },
+  { at_level = 3, name = "Sneak Attack", values = { dice_d6 = "floor(CLASSLEVEL/3)" }, classification = { kind = "extraordinary", source = "Miniatures Handbook p.21" } },
+]
+
+[[classes]]
+id = "Tactical Soldier"
+name = "Tactical Soldier"
+zh_name = "战术兵士"
+description = "10-level full-BAB formation specialist mastering flanking geometry, Sidestep footwork, ally-shielding Interpose, Defensive Shield, Delayed Cleave off-turn follow-ups, and Reciprocal Strike counterattacks."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "TYPE.Craft",
+  "Handle Animal",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Architecture and Engineering)",
+  "Knowledge (History)",
+  "Listen",
+  "TYPE.Profession",
+  "Ride",
+  "Sense Motive",
+  "Spot",
+  "Swim",
+]
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Sense Motive", is_type = false, min_ranks = 2 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cleave" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Reflexes" }], excluded = [], min_count = 1 } },
+]
+page = 22
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, all armor (light, medium, heavy), and shields (except tower shields)." },
+  { level = 1, name = "Flanker", summary = "Ex: Designate any adjacent square as the square you occupy for calculating flanking for yourself and allies until the start of your next turn." },
+  { level = 2, name = "Sidestep", summary = "Gain Sidestep as a bonus feat even if lacking its prerequisites." },
+  { level = 3, name = "Interpose", summary = "Ex: Up to Dex bonus/round (min 1), absorb the damage and rider effects of a melee or ranged attack that just hit an adjacent ally (declared before damage is rolled)." },
+  { level = 4, name = "Defensive Shield", summary = "Ex: Whenever fighting defensively or using total defense, grant all adjacent allies a +2 dodge bonus to AC until your next turn." },
+  { level = 5, name = "Offensive Strike", summary = "Ex: Accept a -4 penalty to AC until your next turn to gain a +4 bonus on melee attack and damage rolls for 1 round." },
+  { level = 7, name = "Delayed Cleave", summary = "Ex: Whenever an adjacent foe drops to 0 HP or lower from an ally's attack outside your turn, expend 1 attack of opportunity to make an immediate melee Cleave attack against another threatened foe." },
+  { level = 8, name = "Unbalancing Blow", summary = "Ex: Standard-action melee hit forces target to pass Reflex/Balance check (DC 10 + damage dealt) or lose its ability to make AoOs and provide flanking for 1 round." },
+  { level = 10, name = "Reciprocal Strike", summary = "Ex: Whenever an enemy attacks an adjacent ally (hit or miss), expend 1 attack of opportunity (up to 1/round per foe) to make an immediate melee counterattack at +2 attack bonus against that enemy." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+bonus_feats = [
+  { level = 2, feat = "Sidestep" },
+]
+
+[[classes]]
+id = "War Hulk"
+name = "War Hulk"
+zh_name = "战争巨兽"
+description = "10-level Large-or-larger colossus trading all base attack bonus progression (0 BAB) and mental skills for +2 Strength at every single level (+20 Str total), boulder-hurling devastation, and sweeping melee blows striking 3 to all threatened squares."
+kind = "prestige"
+hit_die = 12
+max_level = 10
+attack = "none"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "Intimidate",
+  "Jump",
+  "Swim",
+]
+requirements = [
+  { size_at_least = { size = "L" } },
+  { total_bab = { min = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cleave" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "modify_formula", target = "STAT.STR", expression = "2*ClassLevel_war_20hulk", source = { source = "miniatures", reason = "War Hulk Ability Boost (+2 Str/level)" } }, source = { source = "miniatures", reason = "War Hulk Ability Boost (+2 Str/level)" } },
+]
+page = 22
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies (gains +0 base attack bonus at all War Hulk levels)." },
+  { level = 1, name = "No Time for Thinking & Ability Boost (Str +2)", summary = "Ex: Treated as having 0 ranks in all Int-, Wis-, and Cha-based skills except Intimidate; gain permanent +2 Strength (+2 per War Hulk level, reaching +20 Str at L10)." },
+  { level = 2, name = "Great Swing & Ability Boost (Str +4)", summary = "Ex: Standard action makes 1 melee attack roll applied against all foes in up to 3 adjacent threatened squares (Errata 2004-03); cumulative Strength boost +4." },
+  { level = 3, name = "Mighty Rock Throwing & Ability Boost (Str +6)", summary = "Ex: Hurl 50-lb boulders (50-ft. range increment, max 5 increments) using Strength modifier instead of Dexterity on the ranged attack roll for 2d8 + 2x Str modifier bludgeoning damage; cumulative Strength boost +6." },
+  { level = 4, name = "Mighty Swing & Ability Boost (Str +8)", summary = "Ex: Execute Great Swing (hitting 3 adjacent threatened squares) on normal melee attacks; cumulative Strength boost +8." },
+  { level = 5, name = "Swipe & Ability Boost (Str +10)", summary = "Ex: Melee swing pushes up to two struck adjacent foes 5 ft.; cumulative Strength boost +10." },
+  { level = 6, name = "Sweeping Boulder & Ability Boost (Str +12)", summary = "Ex: Thrown boulder ploughs through initial target into an adjacent square directly behind it, striking creatures in both squares; cumulative Strength boost +12." },
+  { level = 7, name = "Ability Boost (Str +14)", summary = "Ex: Cumulative War Hulk Strength boost increases to +14." },
+  { level = 8, name = "Massive Boulder & Ability Boost (Str +16)", summary = "Ex: Hurl massive 100-lb boulders striking all creatures within a 10-ft.-by-10-ft. (four-square) impact zone for 2d8 + 2x Str damage; cumulative Strength boost +16." },
+  { level = 9, name = "Ability Boost (Str +18)", summary = "Ex: Cumulative War Hulk Strength boost increases to +18." },
+  { level = 10, name = "Massive Swing & Ability Boost (Str +20)", summary = "Ex: Single melee attack roll resolves against every creature in ALL squares you threaten (Errata 2004-03: standard action); cumulative Strength boost reaches +20." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Ability Boost (Strength)", values = { str_bonus = "2*CLASSLEVEL" }, classification = { kind = "extraordinary", source = "Miniatures Handbook p.23" } },
+  { at_level = 3, name = "Mighty Rock Throwing", values = { range_increment_feet = "50", base_damage = "2d8", str_damage_multiplier = "2" }, classification = { kind = "extraordinary", source = "Miniatures Handbook p.23" } },
+]
+
+[[classes]]
+id = "Warchief"
+name = "Warchief"
+zh_name = "战酋"
+description = "10-level tribal warlord driving warband followers into a blood-fueled Tribal Frenzy (+2 to +10 enhancement Strength), triggering mass Incite Rage, gaining +6 Charisma across 10 levels, and shielded by Devoted Bodyguards."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Climb",
+  "Diplomacy",
+  "Handle Animal",
+  "Intimidate",
+  "Jump",
+  "Listen",
+  "Ride",
+  "Sense Motive",
+  "Spot",
+  "Survival",
+  "Swim",
+]
+requirements = [
+  { total_bab = { min = 3 } },
+]
+effects = [
+  { phase = "class", action = { action = "modify_formula", target = "STAT.CHA", expression = "2*floor((ClassLevel_warchief+2)/4)", source = { source = "miniatures", reason = "Warchief Ability Boost (+2 Cha at L2, L6, L10)" } }, source = { source = "miniatures", reason = "Warchief Ability Boost (+2 Cha at L2, L6, L10)" } },
+]
+page = 24
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Tribal Frenzy (Str +2)", summary = "Ex: Standard action drives tribal followers within 60 ft. (excluding self; must see and hear Warchief) into frenzy granting +2 enhancement bonus to Strength; frenzied followers suffer 1 HP damage per HD at the start of each round." },
+  { level = 2, name = "Ability Boost (Cha +2)", summary = "Ex: Permanent +2 bonus to Charisma." },
+  { level = 3, name = "Tribal Frenzy (Str +4)", summary = "Ex: Tribal Frenzy Strength enhancement bonus increases to +4." },
+  { level = 4, name = "Incite Rage", summary = "Ex: When activating Tribal Frenzy, any affected follower possessing Rage (or Frenzy) may enter Rage immediately as a free action even outside its turn." },
+  { level = 5, name = "Tribal Frenzy (Str +6)", summary = "Ex: Tribal Frenzy Strength enhancement bonus increases to +6." },
+  { level = 6, name = "Ability Boost (Cha +4)", summary = "Ex: Cumulative Warchief Charisma bonus increases to +4." },
+  { level = 7, name = "Tribal Frenzy (Str +8)", summary = "Ex: Tribal Frenzy Strength enhancement bonus increases to +8." },
+  { level = 8, name = "Devoted Bodyguards", summary = "Ex: Whenever hit by a melee or ranged attack, an adjacent tribal follower may roll a DC 15 Reflex save to interpose and suffer the attack's damage and effects in your stead." },
+  { level = 9, name = "Tribal Frenzy (Str +10)", summary = "Ex: Tribal Frenzy Strength enhancement bonus reaches +10." },
+  { level = 10, name = "Ability Boost (Cha +6)", summary = "Ex: Cumulative Warchief Charisma bonus reaches +6." },
+]
+[classes.magic]
+entry_states = ["Must have led a tribe in battle"]
+feature_values = [
+  { at_level = 1, name = "Tribal Frenzy", values = { str_enhancement = "2*floor((CLASSLEVEL+1)/2)", radius_feet = "60", hp_loss_per_hd = "1" }, classification = { kind = "extraordinary", source = "Miniatures Handbook p.24" } },
+  { at_level = 2, name = "Ability Boost (Charisma)", values = { cha_bonus = "2*floor((CLASSLEVEL+2)/4)" }, classification = { kind = "extraordinary", source = "Miniatures Handbook p.25" } },
+]

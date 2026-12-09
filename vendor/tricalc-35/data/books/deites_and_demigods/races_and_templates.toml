@@ -1,0 +1,349 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e (3.5e-Adapted) Deities and Demigods — Playable Races & Monsters (5),
+# Divine Rank Templates (6), Planar/Mythic Templates (5), and Energon Companion
+# Progression (2) (pp. 20, 25–31, 130–132, 159–160, 199, 208–209, + 3.5e Update)
+#
+# Strict Schema & .LST Hygiene Invariants:
+#   - `TomlRace` has NO `spell_resistance` field; Greater Cyclops SR 21 is
+#     recorded in `summary` and `grant_special_ability`.
+#   - Playable races/monsters use official July 2003 D&D v.3.5 Accessory Update
+#     Level Adjustments: `Faun` (LA +0), `Cyclops (Lesser)` (LA +2),
+#     `Cyclops (Greater)` (LA +3), `Minion of Set` (LA +5).
+#   - Non-playable monster (`Energon (Xag-Ya)`) and all 11 LA `—` Divine Rank /
+#     mythic templates set `playability = "non_playable"` WITHOUT `level_adjustment`.
+#   - Stripped `Companion ~ Xag-Ya` pseudo-race row and internal Divine Speed
+#     helper bloat from `.lst`; authored clean `[[companion_mods]]` for Soldier
+#     of Light's Energon Companion at 4th and 8th levels.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Playable Races & Mythic Monsters (5, pp. 130–132, 160, 209)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Faun"
+name = "Faun"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Fey"
+ability_adjustments = { DEX = 2, WIS = -2, CHA = -2 }
+favored_class = "Bard"
+vision = ["Low-Light"]
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide,Move Silently,Survival", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Deities and Demigods p.132", reason = "Faun racial skill bonus" } } }, source = { source = "Deities and Demigods p.132", reason = "Faun racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Perform (Wind Instruments)", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Deities and Demigods p.132", reason = "Faun pipe mastery" } } }, source = { source = "Deities and Demigods p.132", reason = "Faun pipe mastery" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Musical Ability (+2 Save DC with Magic Flutes/Pipes; UMD DC 25 to Play Satyr Pipes)" }, source = { source = "Deities and Demigods p.132", reason = "Faun trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Music Resistance (+2 Racial Bonus on Saves vs. Musical Effects)" }, source = { source = "Deities and Demigods p.132", reason = "Faun trait" } },
+]
+summary = "Medium Fey of Olympian woodlands (0 RHD, 30 ft.). +2 Dex, -2 Wis, -2 Cha; Low-Light Vision; +2 racial Hide, Move Silently, and Survival; +4 racial Perform (wind instruments); +2 racial saves vs. musical effects; +2 save DC with magic flutes/pipes; Favored class: Bard; LA +0 (3.5e Update)."
+page = 132
+
+[[races]]
+id = "Cyclops (Lesser)"
+name = "Cyclops, Lesser"
+species_family = "Cyclops"
+branch_axis = "subrace"
+counts_as = ["Cyclops"]
+size = "L"
+speed_feet = 40
+creature_type = "Giant"
+ability_adjustments = { STR = 16, DEX = -2, CON = 8, INT = -4, WIS = -2, CHA = -4 }
+vision = ["Low-Light"]
+playability = "playable"
+level_adjustment = 2
+racial_hd = 13
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Deities and Demigods p.130", reason = "Lesser Cyclops natural armor" } } }, source = { source = "Deities and Demigods p.130", reason = "Lesser Cyclops natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Rock Throwing (2d6+12, 120-ft. Increment), Rock Catching & Poor Depth Perception (-2 Ranged Beyond 30 ft.)" }, source = { source = "Deities and Demigods p.130", reason = "Lesser Cyclops traits" } },
+]
+summary = "Large Giant of Olympian islands (13d8+52 RHD, CR 8, LA +2 per 3.5e Update). Speed 40 ft., Space/Reach 10 ft./10 ft.; +16 Str, -2 Dex, +8 Con, -4 Int, -2 Wis, -4 Cha; +10 natural armor; Low-Light Vision; Rock Throwing, Rock Catching, -2 ranged attacks >30 ft. from single eye."
+page = 130
+
+[[races]]
+id = "Cyclops (Greater)"
+name = "Cyclops, Greater"
+species_family = "Cyclops"
+branch_axis = "subrace"
+counts_as = ["Cyclops"]
+size = "H"
+speed_feet = 40
+creature_type = "Giant"
+ability_adjustments = { STR = 22, DEX = 2, CON = 12, INT = 6, WIS = 8, CHA = 4 }
+vision = ["Low-Light"]
+playability = "playable"
+level_adjustment = 3
+racial_hd = 16
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Deities and Demigods p.131", reason = "Greater Cyclops natural armor" } } }, source = { source = "Deities and Demigods p.131", reason = "Greater Cyclops natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Craft (Armorsmithing),Craft (Weaponsmithing)", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Racial", source = { source = "Deities and Demigods p.131", reason = "Greater Cyclops master smiths (3.5e Update)" } } }, source = { source = "Deities and Demigods p.131", reason = "Greater Cyclops master smiths" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Fire, Spell Resistance 21, Rock Throwing (2d8+16) & Rock Catching" }, source = { source = "Deities and Demigods p.131", reason = "Greater Cyclops traits" } },
+]
+summary = "Huge Giant master smith of Hephaestus and Zeus (16d8+96 RHD, CR 11, LA +3 per 3.5e Update). Speed 40 ft., Space/Reach 15 ft./15 ft.; +22 Str, +2 Dex, +12 Con, +6 Int, +8 Wis, +4 Cha; +10 natural armor; Immunity to Fire, SR 21, +10 racial Craft (armorsmithing & weaponsmithing), Rock Throwing/Catching."
+page = 131
+
+[[races]]
+id = "Minion of Set"
+name = "Minion of Set"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 4, CON = 2, INT = 2, WIS = 4, CHA = 2 }
+favored_class = "Cleric"
+vision = ["Darkvision (60 ft.)"]
+playability = "playable"
+level_adjustment = 5
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Deities and Demigods p.160", reason = "Minion of Set scaled hide" } } }, source = { source = "Deities and Demigods p.160", reason = "Minion of Set scaled hide" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Alternate Form (Su: Large Viper, Giant Crocodile, Dire Hyena, Large Monstrous Scorpion, or Dire Bear)" }, source = { source = "Deities and Demigods p.160", reason = "Minion of Set trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fearless (Immunity to Fear), Immunity to Poison & Khopesh Proficiency" }, source = { source = "Deities and Demigods p.160", reason = "Minion of Set traits" } },
+]
+summary = "Medium CE Outsider warrior of Set (6d8+6 RHD, CR 6, LA +5 per 3.5e Update). +4 Str, +2 Con, +2 Int, +4 Wis, +2 Cha; +12 natural armor; Darkvision 60 ft.; proficient with Khopesh; Immunity to Fear and Poison; Alternate Form into one desert beast; Favored class: Cleric (or Assassin/Blackguard/Rogue)."
+page = 160
+
+[[races]]
+id = "Energon (Xag-Ya)"
+name = "Energon, Xag-Ya"
+species_family = "Energon"
+branch_axis = "subrace"
+counts_as = ["Energon"]
+size = "M"
+speed_feet = 0
+creature_type = "Outsider"
+subtypes = ["Extraplanar", "Incorporeal"]
+ability_adjustments = { DEX = 6, CON = 2, INT = -4, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 20 ft. (Perfect), Incorporeal Touch (2x 1d6) & Explosion Death Throes (20 ft., 4d8 Positive)" }, source = { source = "Deities and Demigods p.209", reason = "Xag-Ya traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Positive Energy Lash 5/day (Su: 2d8+5 Positive Ray/Touch) & Turn Undead 5/day (as 5th Cleric)" }, source = { source = "Deities and Demigods p.209", reason = "Xag-Ya traits" } },
+]
+summary = "Medium TN Outsider (Extraplanar, Incorporeal) from the Positive Energy Plane (5d8+5 RHD, CR 4, LA —). Fly 20 ft. (perfect); deflection AC +4; 2 incorporeal touches (1d6) + Positive Energy Lash 5/day (heals living or harms undead 2d8+5), Turn Undead 5/day (CL 5th), Death Throes (4d8). Summoned by Soldiers of Light."
+page = 209
+
+# ------------------------------------------------------------------------------
+# Section 2: Divine Rank Templates (6, Ch. 2, pp. 25–31, + 3.5e Divine SRD)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Quasi-Deity"
+name = "Quasi-Deity"
+kind = "acquired"
+playability = "non_playable"
+damage_reduction = ["10/epic"]
+spell_resistance = "32"
+type_tags = ["Template", "Divine"]
+effects = [
+  { phase = "template", action = { action = "define_variable", name = "DivineRank", expression = "0" }, source = { source = "Deities and Demigods p.25", reason = "Divine Rank 0" } },
+  { phase = "template", action = { action = "modify_formula", target = "COMBAT.AC", expression = "max(CHA,0)", bonus_type = "Deflection", source = { source = "Deities and Demigods p.26", reason = "Divine deflection AC" } }, source = { source = "Deities and Demigods p.26", reason = "Divine deflection AC" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immortal, Divine Speed, Fire Resistance 5 & Immunity to Transmutation, Energy/Ability Drain, Ability Damage, and Mind-Affecting" }, source = { source = "Deities and Demigods p.25", reason = "Quasi-Deity traits" } },
+]
+summary = "Divine Rank 0 Template (Hero-Deities, Titan Scions & Immortal Champions; LA —). Maximum HP per Hit Die; Divine Speed (60 ft. Medium biped); Cha deflection bonus to AC; DR 10/epic (35/+4 in 3.0e), SR 32, Fire Resistance 5; Immortal (no aging death); immune to polymorph/petrification/transmutation, energy drain, ability drain/damage, and mind-affecting effects. Cannot grant spells."
+page = 25
+
+[[templates]]
+id = "Demigod"
+name = "Demigod"
+kind = "acquired"
+playability = "non_playable"
+damage_reduction = ["15/epic"]
+spell_resistance = "32+DivineRank"
+type_tags = ["Template", "Divine"]
+effects = [
+  { phase = "template", action = { action = "define_variable", name = "DivineRank", expression = "1" }, source = { source = "Deities and Demigods p.25", reason = "Demigod Divine Ranks 1-5" } },
+  { phase = "template", action = { action = "modify_formula", target = "COMBAT.AC", expression = "DivineRank", bonus_type = "Divine", source = { source = "Deities and Demigods p.26", reason = "Divine AC bonus" } }, source = { source = "Deities and Demigods p.26", reason = "Divine AC bonus" } },
+  { phase = "template", action = { action = "modify_formula", target = "COMBAT.AC", expression = "max(CHA,0)", bonus_type = "Deflection", source = { source = "Deities and Demigods p.26", reason = "Divine deflection AC" } }, source = { source = "Deities and Demigods p.26", reason = "Divine deflection AC" } },
+  { phase = "template", action = { action = "modify_formula", target = "SAVE.ALL", expression = "DivineRank", bonus_type = "Divine", source = { source = "Deities and Demigods p.27", reason = "Divine save bonus" } }, source = { source = "Deities and Demigods p.27", reason = "Divine save bonus" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Divine Ranks 1–5: Grant Spells, Divine Aura (10 ft./Rank), Portfolio Sense (1,000+ People), Remote Sensing (2), Automatic Actions (2, DC 15), Create Magic Items (<=4,500 gp) & Greater Teleport at Will" }, source = { source = "Deities and Demigods p.25", reason = "Demigod powers" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Acid, Cold, Electricity, Death Effects, Disease, Disintegration, Paralysis, Poison, Sleep, Stunning, Transmutation, Drain, and Mind-Affecting; Fire Resistance (5 + Rank)" }, source = { source = "Deities and Demigods p.27", reason = "Demigod immunities" } },
+]
+summary = "Divine Ranks 1–5 Template (LA —; few hundred to few thousand worshipers). Max HP/HD; +Rank divine bonus on attacks, AC, saves, checks, and natural armor (+13 if 20 Outsider HD) + Cha deflection AC; never auto-fails on natural 1; DR 15/epic, SR 32 + Rank, Fire Resist 5 + Rank; full elemental/death/status immunities; Domain SLAs & Greater Teleport at will; (1 + Rank) Salient Divine Abilities."
+page = 25
+
+[[templates]]
+id = "Lesser Deity"
+name = "Lesser Deity"
+kind = "acquired"
+playability = "non_playable"
+damage_reduction = ["20/epic"]
+spell_resistance = "32+DivineRank"
+type_tags = ["Template", "Divine"]
+effects = [
+  { phase = "template", action = { action = "define_variable", name = "DivineRank", expression = "6" }, source = { source = "Deities and Demigods p.25", reason = "Lesser Deity Divine Ranks 6-10" } },
+  { phase = "template", action = { action = "modify_formula", target = "COMBAT.AC", expression = "DivineRank", bonus_type = "Divine", source = { source = "Deities and Demigods p.26", reason = "Divine AC bonus" } }, source = { source = "Deities and Demigods p.26", reason = "Divine AC bonus" } },
+  { phase = "template", action = { action = "modify_formula", target = "COMBAT.AC", expression = "max(CHA,0)", bonus_type = "Deflection", source = { source = "Deities and Demigods p.26", reason = "Divine deflection AC" } }, source = { source = "Deities and Demigods p.26", reason = "Divine deflection AC" } },
+  { phase = "template", action = { action = "modify_formula", target = "SAVE.ALL", expression = "DivineRank", bonus_type = "Divine", source = { source = "Deities and Demigods p.27", reason = "Divine save bonus" } }, source = { source = "Deities and Demigods p.27", reason = "Divine save bonus" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Divine Ranks 6–10: Grant Spells, Divine Aura (100 ft./Rank), Portfolio Sense (500+ People, Past Rank Weeks), Remote Sensing (5), Automatic Actions (5, DC 20), Create Magic Items (<=30,000 gp), Plane Shift & Immunity to Imprisonment/Banishment" }, source = { source = "Deities and Demigods p.25", reason = "Lesser Deity powers" } },
+]
+summary = "Divine Ranks 6–10 Template (LA —; thousands to tens of thousands of worshipers). Adds Immunity to Imprisonment and Banishment, DR 20/epic, SR 32 + Rank, Senses out to 1 mile/Rank, Divine Aura (100 ft./Rank), Portfolio Sense (past Rank weeks, 500+ people), Remote Sensing (5 locations), Automatic Actions (5/round, DC 20), Create Magic Items (<=30,000 gp), Plane Shift & Greater Teleport at will, and (2 + Rank) Salient Divine Abilities."
+page = 25
+
+[[templates]]
+id = "Intermediate Deity"
+name = "Intermediate Deity"
+kind = "acquired"
+playability = "non_playable"
+damage_reduction = ["25/epic"]
+spell_resistance = "32+DivineRank"
+type_tags = ["Template", "Divine"]
+effects = [
+  { phase = "template", action = { action = "define_variable", name = "DivineRank", expression = "11" }, source = { source = "Deities and Demigods p.25", reason = "Intermediate Deity Divine Ranks 11-15" } },
+  { phase = "template", action = { action = "modify_formula", target = "COMBAT.AC", expression = "DivineRank", bonus_type = "Divine", source = { source = "Deities and Demigods p.26", reason = "Divine AC bonus" } }, source = { source = "Deities and Demigods p.26", reason = "Divine AC bonus" } },
+  { phase = "template", action = { action = "modify_formula", target = "COMBAT.AC", expression = "max(CHA,0)", bonus_type = "Deflection", source = { source = "Deities and Demigods p.26", reason = "Divine deflection AC" } }, source = { source = "Deities and Demigods p.26", reason = "Divine deflection AC" } },
+  { phase = "template", action = { action = "modify_formula", target = "SAVE.ALL", expression = "DivineRank", bonus_type = "Divine", source = { source = "Deities and Demigods p.27", reason = "Divine save bonus" } }, source = { source = "Deities and Demigods p.27", reason = "Divine save bonus" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Divine Ranks 11–15: Grant Spells, Divine Aura (100 ft./Rank), Portfolio Sense (Any Current Event + Past Rank Weeks), Remote Sensing (10), Automatic Actions (10, DC 25), Create Magic Items (<=200,000 gp) & Godly Realm Mastery" }, source = { source = "Deities and Demigods p.25", reason = "Intermediate Deity powers" } },
+]
+summary = "Divine Ranks 11–15 Template (LA —; hundreds of thousands of worshipers). DR 25/epic, SR 32 + Rank, Divine Aura (100 ft./Rank), Portfolio Sense (any portfolio event regardless of scale, plus past Rank weeks), Remote Sensing (10 locations), Automatic Actions (10/round, DC 25), Create Magic Items (up to 200,000 gp without feats), Plane Shift & Greater Teleport at will, and (3 + Rank) Salient Divine Abilities."
+page = 25
+
+[[templates]]
+id = "Greater Deity"
+name = "Greater Deity"
+kind = "acquired"
+playability = "non_playable"
+damage_reduction = ["30/epic"]
+spell_resistance = "32+DivineRank"
+type_tags = ["Template", "Divine"]
+effects = [
+  { phase = "template", action = { action = "define_variable", name = "DivineRank", expression = "16" }, source = { source = "Deities and Demigods p.26", reason = "Greater Deity Divine Ranks 16-20" } },
+  { phase = "template", action = { action = "modify_formula", target = "COMBAT.AC", expression = "DivineRank", bonus_type = "Divine", source = { source = "Deities and Demigods p.26", reason = "Divine AC bonus" } }, source = { source = "Deities and Demigods p.26", reason = "Divine AC bonus" } },
+  { phase = "template", action = { action = "modify_formula", target = "COMBAT.AC", expression = "max(CHA,0)", bonus_type = "Deflection", source = { source = "Deities and Demigods p.26", reason = "Divine deflection AC" } }, source = { source = "Deities and Demigods p.26", reason = "Divine deflection AC" } },
+  { phase = "template", action = { action = "modify_formula", target = "SAVE.ALL", expression = "DivineRank", bonus_type = "Divine", source = { source = "Deities and Demigods p.27", reason = "Divine save bonus" } }, source = { source = "Deities and Demigods p.27", reason = "Divine save bonus" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Divine Ranks 16–20: Maximized Rolls (Automatic 20/Max Die Result on All Rolls), Divine Aura (1 Mile/Rank), Portfolio Sense (Past & Future Rank Weeks), Remote Sensing (20), Automatic Actions (20, DC 30) & Create Any Magic Item or Artifact" }, source = { source = "Deities and Demigods p.26", reason = "Greater Deity powers" } },
+]
+summary = "Divine Ranks 16–20 Template (LA —; millions of worshipers). Automatically achieves the maximum result on every die roll (20 on d20 attacks/saves/checks, maximum weapon and spell damage); DR 30/epic, SR 32 + Rank, Divine Aura (1 mile/Rank), Portfolio Sense (Rank weeks into past AND future!), Remote Sensing (20 locations), Automatic Actions (20/round, DC 30), crafts any magic item or artifact freely, and (5 + Rank) Salient Divine Abilities."
+page = 26
+
+[[templates]]
+id = "Overdeity"
+name = "Overdeity"
+kind = "acquired"
+playability = "non_playable"
+type_tags = ["Template", "Divine"]
+effects = [
+  { phase = "template", action = { action = "define_variable", name = "DivineRank", expression = "21" }, source = { source = "Deities and Demigods p.26", reason = "Overdeity Divine Rank 21+" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Cosmic Omnipotence Within Sphere (Divine Rank 21+; Transcends Combat Stat Blocks, Does Not Grant Spells or Answer Mortal Prayers)" }, source = { source = "Deities and Demigods p.26", reason = "Overdeity nature" } },
+]
+summary = "Divine Rank 21+ Cosmic Entity Template (LA —). Transcendent beings beyond mortal worship and divine politics: do not answer prayers, grant spells, or require worshipers, and exercise absolute authority over theranks of deities beneath them."
+page = 26
+
+# ------------------------------------------------------------------------------
+# Section 3: Planar & Mythic Creature Templates (5, pp. 20, 159, 199)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Mummy (Greater)"
+name = "Greater Mummy"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 3
+ability_adjustments = { STR = 4, INT = 2, WIS = 2, CHA = 2 }
+hit_die_override = "d12"
+type_override = "Undead"
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["10/-"]
+spell_resistance = "10+HD"
+type_tags = ["Template", "Acquired", "Undead"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Deities and Demigods p.159", reason = "Greater Mummy natural armor" } } }, source = { source = "Deities and Demigods p.159", reason = "Greater Mummy natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Despair (Su), Enhanced Mummy Rot (Su), Turn Resistance +4, Cold/Polymorph/Mind-Affecting Immunity, Vulnerability to Fire & +1 Chosen Greater Mummy Attack and Quality" }, source = { source = "Deities and Demigods p.159", reason = "Greater Mummy traits" } },
+]
+summary = "Pharaonic Undead High-Priest Template (CR +3 per 3.5e Update, LA —). All HD become d12 (Con —); +4 Str, +2 Int, +2 Wis, +2 Cha; +8 natural armor; DR 10/—, SR (10 + former Cleric level), Turn Resistance +4, Cold Immunity, Fire Vulnerability, Despair, virulent Mummy Rot, plus 1 special attack (Control Undead or Improved Grab) and 1 special quality (Alter Form, Passage, Skills +8, or Symbiosis)."
+page = 159
+
+[[templates]]
+id = "Einherjar"
+name = "Einherjar"
+kind = "acquired"
+playability = "non_playable"
+type_override = "Outsider"
+damage_reduction = ["10/epic"]
+spell_resistance = "32"
+type_tags = ["Template", "Acquired", "Divine"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Human" }, { kind = "subtype", value = "Dwarf" }, { kind = "subtype", value = "Elf" }, { kind = "name", value = "Human" }, { kind = "name", value = "Dwarf" }, { kind = "name", value = "Elf" }], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "define_variable", name = "DivineRank", expression = "0" }, source = { source = "Deities and Demigods p.199", reason = "Einherjar Quasi-Deity status" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Valhalla Quasi-Deity Traits: Immortal, Fire Resistance 5, Rejuvenation in Gladsheim & Immunity to Transmutation, Drain, and Mind-Affecting" }, source = { source = "Deities and Demigods p.199", reason = "Einherjar traits" } },
+]
+summary = "Asgardian Quasi-Deity Warrior Template (LA —) bestowed upon heroic slain Human, Dwarf, or Elf champions chosen for Valhalla. Gains Divine Rank 0 (Quasi-Deity) qualities: max HP/HD, DR 10/epic, SR 32, Fire Resistance 5, Immortal, and rises anew each dawn in Asgard to train for Ragnarok."
+page = 199
+
+[[templates]]
+id = "Asgardian Giant (Frost)"
+name = "Asgardian Giant (Frost)"
+kind = "inherited"
+playability = "non_playable"
+damage_reduction = ["10/epic"]
+spell_resistance = "32"
+type_tags = ["Template", "Inherited", "Divine"]
+effects = [
+  { phase = "template", action = { action = "define_variable", name = "DivineRank", expression = "0" }, source = { source = "Deities and Demigods p.199", reason = "Jotunheim Quasi-Deity status" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Jotun Quasi-Deity Traits: Immortal, Cold Immunity, Fire Resistance 5 & Immunity to Transmutation, Drain, and Mind-Affecting" }, source = { source = "Deities and Demigods p.199", reason = "Asgardian Frost Giant traits" } },
+]
+summary = "Jotunheim Mythic Frost Giant Template (LA —). Grants Frost Giants of Jotunheim Quasi-Deity (Divine Rank 0) qualities: max HP/HD, DR 10/epic, SR 32, Fire Resistance 5 (offsetting fire vulnerability partially), Immortal, and immunity to transmutation, energy/ability drain, ability damage, and mind-affecting effects."
+page = 199
+
+[[templates]]
+id = "Asgardian Giant (Fire)"
+name = "Asgardian Giant (Fire)"
+kind = "inherited"
+playability = "non_playable"
+damage_reduction = ["10/epic"]
+spell_resistance = "32"
+type_tags = ["Template", "Inherited", "Divine"]
+effects = [
+  { phase = "template", action = { action = "define_variable", name = "DivineRank", expression = "0" }, source = { source = "Deities and Demigods p.199", reason = "Muspelheim Quasi-Deity status" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Muspel Quasi-Deity Traits: Immortal, Fire Immunity, Cold Resistance 5 & Immunity to Transmutation, Drain, and Mind-Affecting" }, source = { source = "Deities and Demigods p.199", reason = "Asgardian Fire Giant traits" } },
+]
+summary = "Muspelheim Mythic Fire Giant Template (LA —). Grants Fire Giants of Surtur's host Quasi-Deity (Divine Rank 0) qualities: max HP/HD, DR 10/epic, SR 32, Cold Resistance 5, Immortal, and immunity to transmutation, energy/ability drain, ability damage, and mind-affecting effects."
+page = 199
+
+[[templates]]
+id = "Petitioner"
+name = "Petitioner"
+kind = "acquired"
+playability = "non_playable"
+type_override = "Outsider"
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired", "Planar"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Petitioner Soul Traits: 2d8 Outsider HD, Immunity to Mind-Affecting, Planar Immunities/Resistances & Bound to Deity's Godly Realm" }, source = { source = "Deities and Demigods p.20", reason = "Petitioner template" } },
+]
+summary = "Outer-Planar Mortal Soul Template (LA —). Reshapes a deceased worshiper's soul into a 2d8 Outsider bound to its patron deity's godly realm (loses former class levels and memories; immune to mind-affecting effects, cannot leave its home plane, and merges with its deity or plane if slain there)."
+page = 20
+
+# ------------------------------------------------------------------------------
+# Section 4: Soldier of Light Energon Companion Progression (2, p. 208)
+# ------------------------------------------------------------------------------
+
+[[companion_mods]]
+id = "EnergonCompanion_4"
+companion_type = "Energon Companion"
+master_variable = "EnergonCompanionLVL"
+master_level = 4
+hit_dice_bonus = 0
+abilities = ["Xag-Ya Energon Companion", "Empathic Link (1 mile)"]
+page = 208
+
+[[companion_mods]]
+id = "EnergonCompanion_8"
+companion_type = "Energon Companion"
+master_variable = "EnergonCompanionLVL"
+master_level = 8
+hit_dice_bonus = 2
+abilities = ["Second Xag-Ya Energon Companion", "+2 Bonus Hit Dice"]
+page = 208

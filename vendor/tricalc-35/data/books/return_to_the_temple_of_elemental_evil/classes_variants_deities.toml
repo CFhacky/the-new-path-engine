@@ -1,0 +1,154 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Return to the Temple of Elemental Evil — Appendix 1: Doomdreamer, Dark Cleric
+# Variants & Cult Deities (pp. 160–162)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Prestige Class — Doomdreamer (p. 161)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Doomdreamer"
+name = "Doomdreamer"
+zh_name = "末日梦呓者"
+description = "5-level inner-circle priest of Tharizdun and the Elder Elemental Eye advancing full divine spellcasting while accruing Insanity, unlocking three Doomdreamer Secrets, and wielding Dark Lore, Chill Soul, Maddening Howl, and Dark Communion."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "Craft (Alchemy)",
+  "Intimidate",
+  "Knowledge (Religion)",
+  "TYPE.Profession",
+  "Spellcraft",
+]
+requirements = [
+  { alignment = { allowed = ["CN", "NE", "CE"] } },
+  { skill_ranks = { specs = [
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 9 },
+    { name = "Knowledge (Religion)", is_type = false, min_ranks = 9 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Spell Focus (Necromancy)" },
+    { kind = "name", value = "Spell Focus" },
+  ], excluded = [], min_count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+]
+page = 161
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Doomdreamers gain no new weapon, armor, or shield proficiencies (must worship Tharizdun or the Elder Elemental Eye and cast 3rd-level divine spells)." },
+  { level = 1, name = "Insanity", summary = "Gain +1 Insanity score per 2 Doomdreamer levels (stacks with Dark Cleric Insanity): add Insanity score to Wisdom for divine spellcasting bonus spells and save DCs, while taking an equal penalty on Will saves and Wisdom-based checks; immune to confusion and insanity effects." },
+  { level = 1, name = "Doomdreamer Secret (1st)", summary = "Select one Secret (max tier = Doomdreamer level + Int mod): 1 Demon's Name (lesser planar ally calls up to 10 HD demon), 2 Unnatural Vitality (+3 HP), 3 Deeper Madness (+2 Insanity score), 4 Curse of Power (+1 CL on [Evil] spells), 5 Paying Fealty to Death (+1 DC on [Death] spells), 6 Kiss of Undeath (double effective level for rebuking/commanding undead), 7 Unholy Pact (1/week free planar ally)." },
+  { level = 2, name = "Dark Lore", summary = "Su: 1/day as a standard action, whisper a maddening personal secret to one creature, forcing a Will save (DC 15 + Doomdreamer level) or stunning it for 1d3 rounds." },
+  { level = 3, name = "Chill Soul", summary = "Su: 1/day make a melee touch attack dealing 3d8 negative energy damage." },
+  { level = 3, name = "Doomdreamer Secret (2nd)", summary = "Select a second Doomdreamer Secret for which you qualify." },
+  { level = 4, name = "Maddening Howl", summary = "Sp: 1/day unleash an unearthly howl affecting all living creatures within 50 ft.; targets must pass a Will save (DC 15 + Doomdreamer level) or be stunned for 1 round." },
+  { level = 5, name = "Dark Communion", summary = "Sp: 1/week spend a full night in ritual communion to gain the benefits of commune with dark insights from Tharizdun's prison without XP cost." },
+  { level = 5, name = "Doomdreamer Secret (3rd)", summary = "Select a third Doomdreamer Secret for which you qualify." },
+]
+
+# ------------------------------------------------------------------------------
+# Section 2: Dark Cleric & Elemental Triangle Cleric Variants (6, p. 160)
+# ------------------------------------------------------------------------------
+
+[[variants]]
+id = "rttoee:variant:cleric_of_tharizdun"
+name = "Cleric of Tharizdun"
+target_class = "Cleric"
+kind = "class_variant"
+grants = [
+  { level = 1, name = "Madness Insanity Score", summary = "Gain an Insanity score equal to half your Cleric level: add Insanity to effective Wisdom for divine spellcasting bonus spells and DCs, apply an equal penalty to Will saves and Wisdom-based skill checks, and gain immunity to confusion/insanity." },
+]
+summary = "Dark Cleric of Tharizdun (RttToEE p.160): channels divine madness via an Insanity score (+CL/2 to casting Wisdom, -CL/2 to Will saves and Wisdom checks)."
+page = 160
+
+[[variants]]
+id = "rttoee:variant:cleric_of_the_elder_elemental_eye"
+name = "Cleric of the Elder Elemental Eye"
+target_class = "Cleric"
+kind = "class_variant"
+grants = [
+  { level = 1, name = "Elder Elemental Madness", summary = "Gain an Insanity score equal to half your Cleric level (+CL/2 to effective casting Wisdom, -CL/2 to Will saves and Wisdom checks) while venerating Tharizdun's Elder Elemental Eye aspect." },
+]
+summary = "Dark Cleric of the Elder Elemental Eye (RttToEE p.160): gains the Madness Insanity score progression (+CL/2 casting Wisdom, -CL/2 Will and Wisdom checks)."
+page = 160
+
+[[variants]]
+id = "rttoee:variant:cleric_of_air"
+name = "Cleric of Air (Elemental Cult)"
+target_class = "Cleric"
+kind = "class_variant"
+grants = [
+  { level = 1, name = "Air Cult Spell Access", summary = "Adds the Air domain spells directly to the Cleric's class spell list in service to the Elemental Temple." },
+]
+summary = "Temple of Elemental Evil Air cult Cleric specialization adding Air domain spells to the Cleric spell list."
+page = 160
+
+[[variants]]
+id = "rttoee:variant:cleric_of_earth"
+name = "Cleric of Earth (Elemental Cult)"
+target_class = "Cleric"
+kind = "class_variant"
+grants = [
+  { level = 1, name = "Earth Cult Spell Access", summary = "Adds the Earth domain spells directly to the Cleric's class spell list in service to the Elemental Temple." },
+]
+summary = "Temple of Elemental Evil Earth cult Cleric specialization adding Earth domain spells to the Cleric spell list."
+page = 160
+
+[[variants]]
+id = "rttoee:variant:cleric_of_fire"
+name = "Cleric of Fire (Elemental Cult)"
+target_class = "Cleric"
+kind = "class_variant"
+grants = [
+  { level = 1, name = "Fire Cult Spell Access", summary = "Adds the Fire domain spells directly to the Cleric's class spell list in service to the Elemental Temple." },
+]
+summary = "Temple of Elemental Evil Fire cult Cleric specialization adding Fire domain spells to the Cleric spell list."
+page = 160
+
+[[variants]]
+id = "rttoee:variant:cleric_of_water"
+name = "Cleric of Water (Elemental Cult)"
+target_class = "Cleric"
+kind = "class_variant"
+grants = [
+  { level = 1, name = "Water Cult Spell Access", summary = "Adds the Water domain spells directly to the Cleric's class spell list in service to the Elemental Temple." },
+]
+summary = "Temple of Elemental Evil Water cult Cleric specialization adding Water domain spells to the Cleric spell list."
+page = 160
+
+# ------------------------------------------------------------------------------
+# Section 3: Cult Deities (2, p. 160)
+# ------------------------------------------------------------------------------
+
+[[deities]]
+id = "Elder Elemental Eye"
+name = "Elder Elemental Eye"
+alignment = "NE"
+domains = ["Air", "Chaos", "Destruction", "Earth", "Evil", "Fire", "Water"]
+favored_weapon = "Dagger"
+pantheon = "Greyhawk"
+page = 160
+
+[[deities]]
+id = "Tharizdun (Return to the Temple of Elemental Evil)"
+name = "Tharizdun (Return to the Temple of Elemental Evil)"
+alignment = "NE"
+domains = ["Chaos", "Destruction", "Evil", "Knowledge", "Madness", "Trickery"]
+favored_weapon = "Dagger"
+pantheon = "Greyhawk"
+page = 160

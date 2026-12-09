@@ -1,0 +1,14 @@
+format = "gladius.book"
+id = "champions_of_valor"
+title = "Champions of Valor"
+zh_title = "勇烈冠军"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_setting"
+setting = "Forgotten Realms"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/campaign_settings/forgotten_realms/champions_of_valor/_champions_of_valor.pcc"
+includes = [
+  "classes_and_variants.toml",
+  "feats_spells_items_monsters.toml",
+]

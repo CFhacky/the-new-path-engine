@@ -108,6 +108,88 @@ class Fight(unittest.TestCase):
         retsu = next(a for a in state["actors"] if a["id"] == "Retsu")
         self.assertEqual(retsu["senses"]["spiritual"]["range"], 60)
 
+    def test_any_converted_d35e_creature_fights(self):
+        text = cli("arik", "owlbear", "--python")
+        self.assertIn("D35E Owlbear: no hybrid parry (3.5 creature: AC only)", text)
+        self.assertIn("Arik → Owlbear: attack", text)
+        self.assertIn("Winner:", text)
+        # A summon-pack creature, and a name a control sheet already takes.
+        self.assertEqual(fight.d35e_lookup("fiendish-dire-rat"), ("summon", "Fiendish Dire Rat"))
+        self.assertEqual(fight.d35e_lookup("dire-rat-d35e"), ("bestiary", "Dire Rat"))
+        state, _ = fight.build(["hobgoblin"], ["barbed-devil"], 0)
+        self.assertIn("left out: DR 10/good", fight.D35E_NOTES["Barbed Devil"])
+        self.assertEqual(state["actors"][1]["speed"], 30)
+
+    def test_a_codex_spell_can_be_given_to_any_fighter(self):
+        trace, final, _skipped, _engine = fight.run(
+            ["arik+codex-spell-chain-lightning"], ["owlbear"], 0, python=True)
+        text = fight.prose(trace)
+        self.assertIn("uses Chain Lightning", text)
+        self.assertEqual(fight.winner(trace, final), "Arik with Chain Lightning")
+        report, _actor = fight.sheet("abomination-40k+codex-spell-fire-storm", {})
+        self.assertEqual(report["card"]["policy"][0], "Fire Storm")
+        self.assertIn("Fire Storm", report["rules"])
+        self.assertIn("codex.spell_slot", report["card"]["pools"])
+
+    def test_ranged_attacks_reach_creatures_without_a_dodge_score(self):
+        # Acid Arrow is a ranged touch attack; the 5e dragon has no Dodge.
+        trace, final, _skipped, _engine = fight.run(
+            ["rilvyr+codex-spell-acid-arrow"], ["5e-adult-black-dragon"], 0, python=True)
+        self.assertIn("uses Acid Arrow", fight.prose(trace))
+        self.assertIsNotNone(fight.winner(trace, final))
+
+    def test_a_strike_lost_to_concealment_prints(self):
+        trace, final, _skipped, _engine = fight.run(
+            ["arik+codex-spell-fog-cloud"], ["troll"], 0, python=True)
+        self.assertIsNotNone(fight.winner(trace, final))
+        fight.prose(trace)
+
+    def test_summoning_brings_the_named_creature(self):
+        trace, final, _skipped, _engine = fight.run(
+            ["arik+codex-spell-summon-undead-i@dire-rat"], ["troll"], 0, python=True)
+        self.assertIn("summoned Dire Rat", fight.prose(trace))
+        self.assertEqual(fight.winner(trace, final), "Arik with Summon Undead I and Dire Rat")
+        # A spell that names its creature brings it without @.
+        trace, _final, _skipped, _engine = fight.run(
+            ["codex-spell-summon-bearded-devil"], ["troll"], 0, python=True)
+        self.assertIn("summoned Bearded Devil", fight.prose(trace))
+        with self.assertRaises(SystemExit) as caught:
+            fight.build(["arik+codex-spell-summon-undead-i"], ["troll"], 0)
+        self.assertIn("@", str(caught.exception))
+
+    def test_other_converters_spells_powers_and_maneuvers_can_be_given(self):
+        for extra, used in (("prc8-heal", "Heal"), ("psionic-energy-ray", "Energy Ray"),
+                            ("5e-spell-acid-arrow", "Acid Arrow")):
+            report, _actor = fight.sheet("owlbear+" + extra, {})
+            self.assertEqual(report["card"]["policy"][0], used)
+            self.assertIn(used, report["rules"])
+        trace, final, _skipped, _engine = fight.run(
+            ["arik+psionic-energy-ray"], ["troll"], 0, python=True)
+        self.assertIsNotNone(fight.winner(trace, final))
+
+    def test_added_spells_are_cast_by_the_fighters_own_tactics(self):
+        trace, _final, _skipped, _engine = fight.run(
+            ["hobgoblin+5e-spell-acid-arrow"], ["troll"], 0, python=True)
+        self.assertIn("uses Acid Arrow", fight.prose(trace))
+
+    def test_score_changes_a_fighter_cannot_take_are_left_out(self):
+        fight.LEFT_OUT.clear()
+        report, _actor = fight.sheet("arik+prc8-towering-oak", fight.campaign())
+        stats = [e.get("stat") for e in report["rules"]["Towering Oak"]["effects"]]
+        self.assertNotIn("str", stats)
+        self.assertTrue(fight.LEFT_OUT)
+        with self.assertRaises(SystemExit):
+            fight.sheet("hobgoblin+prc8-fist-of-stone", {})
+
+    def test_spells_slower_than_a_round_go_last(self):
+        report, _actor = fight.sheet("hobgoblin+codex-spell-abyssal-army", {})
+        self.assertEqual(report["card"]["policy"][-1], "Abyssal Army")
+
+    def test_only_codex_entries_can_be_given(self):
+        with self.assertRaises(SystemExit) as caught:
+            fight.sheet("owlbear+troll", {})
+        self.assertIn("cannot give", str(caught.exception))
+
     def test_unknown_names_list_the_choices(self):
         with self.assertRaises(SystemExit) as ctx:
             fight.build(["nobody"], ["hobgoblin"], 0)

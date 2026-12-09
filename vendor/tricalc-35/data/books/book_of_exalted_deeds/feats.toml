@@ -1,0 +1,640 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Book of Exalted Deeds — Chapter 4: Feats (pp. 39–48) + 2004-09 Errata
+#
+# Cross-Book Canonical Deduplication Note:
+#   - Consecrate Spell (BoED p. 42) and Spell Focus (Good) (BoED p. 46; updated
+#     to +1 DC in 3.5e) are canonically defined in complete_divine/feats.toml.
+#   - Nonlethal Substitution (BoED p. 44) is canonically defined in
+#     complete_arcane/feats.toml.
+#   All 48 remaining BoED feats (General, Exalted, Vow, and Metamagic) are
+#   defined here with zero cross-book duplicate IDs and zero .lst tracker rows.
+# ==============================================================================
+
+# --- General & Monster SLA Feats (5) ---
+
+[[feats]]
+id = "Ancestral Relic"
+name = "Ancestral Relic"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { character_level = { min = 3 } },
+]
+summary = "Designate one inherited/order masterwork item; pray in a consecrated/hallowed site (1 day per 1,000 gp) sacrificing full value of goods/gold to awaken magic enhancements up to level cap (1,350 gp at L3 to 380,000 gp at L20, Table 4-2)."
+page = 39
+
+[[feats]]
+id = "Consecrate Spell-Like Ability"
+name = "Consecrate Spell-Like Ability"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+]
+summary = "Up to 3/day per spell-like ability (within normal daily usage limits), add the [Good] descriptor and convert half of its damage (rounded down) into divine power unaffected by energy resistance or immunity."
+page = 42
+
+[[feats]]
+id = "Purify Spell-Like Ability"
+name = "Purify Spell-Like Ability"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+]
+summary = "Up to 3/day per spell-like ability (within normal daily limits), add [Good]: good creatures take 0 damage, neutral creatures take half (quarter on save), and evil outsiders take damage increased by one die step."
+page = 45
+
+[[feats]]
+id = "Resounding Blow"
+name = "Resounding Blow"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 7 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "Critical hit with a proficient melee weapon (including Monk unarmed strike) forces target to pass Will save (DC 10 + 1/2 character level + Cha mod) or cower for 1 round."
+page = 45
+
+[[feats]]
+id = "Subduing Strike"
+name = "Subduing Strike"
+feat_types = ["General", "Fighter"]
+summary = "Deal nonlethal damage with any melee weapon without the -4 attack penalty; Rogue Sneak Attack dice may deal nonlethal damage with any melee weapon."
+page = 46
+
+# --- Metamagic Feat (1) ---
+
+[[feats]]
+id = "Purify Spell"
+name = "Purify Spell"
+feat_types = ["Metamagic"]
+summary = "Add [Good] descriptor (+1 spell slot level): good creatures take no damage, neutral creatures take half damage (one-quarter on save), and evil outsiders suffer damage dice increased by one size step."
+page = 44
+metamagic_cost = { slot_increase = 1, casting_only = false }
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "PurifySpellGoodDescriptorBonus", expression = "1" }, source = { source = "boed_w12", rule_id = "35e:boed_w12:feat:purify_spell:purifyspellgooddescriptorbonus", reason = "Book of Exalted Deeds p. 45" } },
+]
+
+[[feats]]
+id = "Celestial Familiar"
+name = "Celestial Familiar"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+]
+summary = "Acquire a same-alignment celestial familiar when eligible for a new familiar: celestial standard familiar animals at arcane CL 3+, or coure eladrin (CG), lantern archon (LG), or musteval guardinal (NG) at arcane CL 7+."
+page = 41
+
+[[feats]]
+id = "Celestial Mount"
+name = "Celestial Mount"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { any = [
+    { special_ability = { prefixes = ["Special Mount"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Paladin", min_level = 4 } }], min_count = 1 } },
+  ] },
+]
+summary = "Your Paladin Special Mount gains the Celestial creature template (darkvision 60 ft., Smite Evil 1/day, acid/cold/electricity resistance, DR, and SR scaling by HD)."
+page = 42
+
+[[feats]]
+id = "Consecrate Spell Trigger"
+name = "Consecrate Spell Trigger"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Staff" }, { kind = "name", value = "Craft Wand" }], excluded = [], min_count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Turn Undead", "Turn or Rebuke"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Cleric", min_level = 1 } },
+      { kind = "class", value = { class_id = "Paladin", min_level = 4 } },
+      { kind = "class", value = { class_id = "Apostle of Peace", min_level = 1 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Spend 1 Turn Undead attempt alongside 1 item charge when activating a wand or staff to apply Consecrate Spell ([Good], half damage divine power) to the triggered spell."
+page = 42
+
+[[feats]]
+id = "Exalted Companion"
+name = "Exalted Companion"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { any = [
+    { special_ability = { prefixes = ["Animal Companion"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Druid", min_level = 1 } },
+      { kind = "class", value = { class_id = "Ranger", min_level = 4 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Select a celestial animal (-1 effective Druid level) or same-alignment good magical beast as your Animal Companion (blink dog at -3 [L4], giant eagle/giant owl/pegasus/unicorn/asperi at -6 [L7]); counts as an animal for your spells."
+page = 42
+
+[[feats]]
+id = "Exalted Smite"
+name = "Exalted Smite"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { any = [
+    { special_ability = { prefixes = ["Smite Evil"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Paladin", min_level = 1 } },
+      { kind = "class", value = { class_id = "Champion of Gwynharwyf", min_level = 1 } },
+      { kind = "class", value = { class_id = "Fist of Raziel", min_level = 1 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Whenever you use Smite Evil, your weapon counts as good-aligned for bypassing damage reduction."
+page = 42
+
+[[feats]]
+id = "Exalted Spell Resistance"
+name = "Exalted Spell Resistance"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { stat = { stat = "CHA", min = 15 } },
+  { spell_resistance = { min = 1 } },
+]
+summary = "Your innate spell resistance increases by +4 against [Evil] spells and against spell-like abilities used by evil outsiders."
+page = 42
+
+[[feats]]
+id = "Exalted Turning"
+name = "Exalted Turning"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { any = [
+    { special_ability = { prefixes = ["Turn Undead", "Turn or Rebuke"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Cleric", min_level = 1 } },
+      { kind = "class", value = { class_id = "Paladin", min_level = 4 } },
+      { kind = "class", value = { class_id = "Apostle of Peace", min_level = 1 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Undead creatures affected by your Turn Undead check take 3d6 positive energy damage in addition to normal turning effects."
+page = 42
+
+[[feats]]
+id = "Exalted Wild Shape"
+name = "Exalted Wild Shape"
+feat_types = ["Exalted", "Wild"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { any = [
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Druid", min_level = 8 } },
+      { kind = "class", value = { class_id = "Lion of Talisid", min_level = 8 } },
+    ], min_count = 1 } },
+    { special_ability = { prefixes = ["Wild Shape"], min_count = 1 } },
+  ] },
+]
+summary = "Requires Wild Shape as an 8th-level Druid: spend 1 Wild Shape use to assume the form of a blink dog, giant eagle, giant owl, pegasus, unicorn, or celestial version of any legal animal form, gaining both Ex and Su abilities."
+page = 42
+
+[[feats]]
+id = "Favored of the Companions"
+name = "Favored of the Companions"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { not = { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Knight of Stars" }, { kind = "name", value = "Servant of the Heavens" }], excluded = [], min_count = 1 } } },
+]
+summary = "Swear exclusive allegiance to Talisid and the Five Companions (Guardinals): 1/day gain +1 luck bonus on any one roll or check while performing a good act. Mutually exclusive with Knight of Stars and Servant of the Heavens."
+page = 43
+
+[[feats]]
+id = "Fist of the Heavens"
+name = "Fist of the Heavens"
+feat_types = ["Exalted", "Fighter"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { stat = { stat = "WIS", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Sanctify Ki Strike" }, { kind = "name", value = "Stunning Fist" }], excluded = [], min_count = 2 } },
+]
+summary = "Stunning Fist DC increases by +2 against evil creatures; an evil foe stunned by your Stunning Fist is staggered for 1 round after the stun ends."
+page = 43
+
+[[feats]]
+id = "Gift of Faith"
+name = "Gift of Faith"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { stat = { stat = "WIS", min = 13 } },
+]
+summary = "+2 bonus on saving throws against fear, despair, and similar emotional mind-affecting conditions (excluding charms and compulsions)."
+page = 43
+
+[[feats]]
+id = "Gift of Grace"
+name = "Gift of Grace"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { any = [
+    { special_ability = { prefixes = ["Divine Grace"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Paladin", min_level = 2 } },
+      { kind = "class", value = { class_id = "Champion of Gwynharwyf", min_level = 2 } },
+      { kind = "class", value = { class_id = "Slayer of Domiel", min_level = 2 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Transfer any portion of your Divine Grace saving throw bonus (up to full Cha bonus) among touched allies (max 1 ally/character level) for 24 hours or until revoked as a free action."
+page = 43
+
+[[feats]]
+id = "Hands of a Healer"
+name = "Hands of a Healer"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { stat = { stat = "CHA", min = 13 } },
+  { any = [
+    { special_ability = { prefixes = ["Lay on Hands"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Paladin", min_level = 2 } }], min_count = 1 } },
+  ] },
+]
+summary = "Treat your Charisma score as 2 points higher when calculating daily hit points healed by Lay on Hands."
+page = 43
+
+[[feats]]
+id = "Holy Ki Strike"
+name = "Holy Ki Strike"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { stat = { stat = "CHA", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }, { kind = "name", value = "Sanctify Ki Strike" }], excluded = [], min_count = 2 } },
+  { any = [
+    { special_ability = { prefixes = ["Ki Strike"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Monk", min_level = 4 } }], min_count = 1 } },
+  ] },
+]
+summary = "Unarmed strikes count as holy/good-aligned for DR and deal +2d6 holy damage against evil creatures (replaces Sanctify Ki Strike bonus damage; 2004-09 Errata: requires Ki Strike [magic])."
+page = 44
+
+[[feats]]
+id = "Holy Radiance"
+name = "Holy Radiance"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { stat = { stat = "CHA", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Nimbus of Light" }], excluded = [], min_count = 1 } },
+]
+summary = "Free action at will: intensify Nimbus of Light to 10-ft. bright light (20-ft. shadowy) that deals 1d4 damage/round to all undead within 10 ft."
+page = 44
+
+[[feats]]
+id = "Holy Subdual"
+name = "Holy Subdual"
+feat_types = ["Exalted", "Fighter"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Subduing Strike" }], excluded = [], min_count = 1 } },
+]
+summary = "When dealing nonlethal weapon damage, convert bonus damage from holy weapons, Smite Evil, or smite domain powers into nonlethal damage as well."
+page = 44
+
+[[feats]]
+id = "Intuitive Attack"
+name = "Intuitive Attack"
+feat_types = ["Exalted", "Fighter"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { total_bab = { min = 1 } },
+]
+summary = "Use your Wisdom modifier instead of Strength modifier on melee attack rolls with simple weapons of your size and natural weapons."
+page = 44
+
+[[feats]]
+id = "Knight of Stars"
+name = "Knight of Stars"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { not = { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Favored of the Companions" }, { kind = "name", value = "Servant of the Heavens" }], excluded = [], min_count = 1 } } },
+]
+summary = "Swear exclusive allegiance to the Court of Stars (Eladrin paragons): 1/day gain +1 luck bonus on any one roll or check while performing a good act. Mutually exclusive with Favored of the Companions and Servant of the Heavens."
+page = 44
+
+[[feats]]
+id = "Nemesis"
+name = "Nemesis"
+feat_types = ["Exalted"]
+repeatable = true
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { any = [
+    { special_ability = { prefixes = ["Favored Enemy"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Ranger", min_level = 1 } },
+      { kind = "class", value = { class_id = "Stalker of Kharash", min_level = 2 } },
+      { kind = "class", value = { class_id = "Swanmay", min_level = 2 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Su: Choose one Favored Enemy type; automatically sense and pinpoint creatures of that type within 60 ft. (ignoring barriers) and deal +1d6 weapon damage against evil members of that type. Repeatable for different favored enemies."
+page = 44
+
+[[feats]]
+id = "Nimbus of Light"
+name = "Nimbus of Light"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+]
+summary = "Radiate a toggleable lamp-like halo (5-ft. bright light, 10-ft. shadowy; free action on/off) recognized by good creatures, granting +2 circumstance bonus on Diplomacy and Sense Motive checks with good creatures."
+page = 44
+
+[[feats]]
+id = "Nymph's Kiss"
+name = "Nymph's Kiss"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+]
+summary = "Intimate bond with a good fey: fey treat you as fey; gain +2 circumstance bonus on all Charisma-related checks, +1 bonus on all saving throws vs. spells and SLAs, and +1 extra skill point per level starting when taken."
+page = 44
+
+[[feats]]
+id = "Purify Spell Trigger"
+name = "Purify Spell Trigger"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Staff" }, { kind = "name", value = "Craft Wand" }], excluded = [], min_count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Turn Undead", "Turn or Rebuke"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Cleric", min_level = 1 } },
+      { kind = "class", value = { class_id = "Paladin", min_level = 4 } },
+      { kind = "class", value = { class_id = "Apostle of Peace", min_level = 1 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Spend 1 Turn Undead attempt alongside 1 item charge when activating a wand or staff to apply Purify Spell ([Good], 0 damage to good, half to neutral, +1 die step vs. evil outsiders) to the triggered spell."
+page = 45
+
+[[feats]]
+id = "Quell the Profane"
+name = "Quell the Profane"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { stat = { stat = "STR", min = 13 } },
+  { total_bab = { min = 8 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }, { kind = "name", value = "Resounding Blow" }], excluded = [], min_count = 2 } },
+]
+summary = "Critical hit against an evil creature with a proficient melee weapon (or Monk unarmed strike) forces Fortitude save (DC 10 + 1/2 character level + Cha mod) or deals 1d4+1 temporary Strength damage."
+page = 45
+
+[[feats]]
+id = "Ranged Smite Evil"
+name = "Ranged Smite Evil"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { any = [
+    { special_ability = { prefixes = ["Smite Evil"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Paladin", min_level = 1 } },
+      { kind = "class", value = { class_id = "Champion of Gwynharwyf", min_level = 1 } },
+      { kind = "class", value = { class_id = "Fist of Raziel", min_level = 1 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Channel one daily use of Smite Evil through a ranged projectile attack (within 30 ft. per 2004-09 Errata)."
+page = 45
+
+[[feats]]
+id = "Righteous Wrath"
+name = "Righteous Wrath"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { any = [
+    { special_ability = { prefixes = ["Rage"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Barbarian", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "Retain mental clarity while raging (may deal nonlethal damage or show mercy); first melee hit on each evil foe during a rage forces Will save (DC 10 + 1/2 raging class level + Cha mod) or shaken while you remain in combat."
+page = 45
+
+[[feats]]
+id = "Sacred Strike"
+name = "Sacred Strike"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { any = [
+    { variable = { name = "SneakAttackDice", min = 1 } },
+    { special_ability = { prefixes = ["Sneak Attack"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Rogue", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "Sneak Attack dice against evil creatures use d8s instead of d6s and count as good-aligned for overcoming damage reduction."
+page = 45
+
+[[feats]]
+id = "Sanctify Ki Strike"
+name = "Sanctify Ki Strike"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { stat = { stat = "CHA", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Ki Strike"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Monk", min_level = 4 } }], min_count = 1 } },
+  ] },
+]
+summary = "Unarmed strikes count as good-aligned for DR and deal +1 damage vs. evil creatures (+1d4 vs. evil outsiders and evil undead; 2004-09 Errata: requires Ki Strike [magic])."
+page = 46
+
+[[feats]]
+id = "Sanctify Martial Strike"
+name = "Sanctify Martial Strike"
+feat_types = ["Exalted"]
+repeatable = true
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { stat = { stat = "CHA", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+summary = "Choose one weapon with Weapon Focus: attacks with that weapon count as good-aligned for DR and deal +1 damage vs. evil creatures (+1d4 vs. evil outsiders and evil undead). Repeatable for different weapons."
+page = 46
+
+[[feats]]
+id = "Sanctify Natural Attack"
+name = "Sanctify Natural Attack"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { total_bab = { min = 5 } },
+]
+summary = "Requires 1+ natural weapon: all natural attacks count as good-aligned for DR and deal +1 extra damage vs. evil creatures (+1d4 vs. evil outsiders and evil undead)."
+page = 46
+
+[[feats]]
+id = "Sanctify Weapon"
+name = "Sanctify Weapon"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }, { spell_type = "Divine", min_level = 2 }], count = 1 } },
+]
+summary = "Requires ability to cast Align Weapon: weapons you target with Align Weapon also become sanctified (+1 holy damage vs. evil, +1d4 vs. evil outsiders/undead, blocks normal/fast healing on corrupted creatures)."
+page = 46
+
+[[feats]]
+id = "Servant of the Heavens"
+name = "Servant of the Heavens"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { not = { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Favored of the Companions" }, { kind = "name", value = "Knight of Stars" }], excluded = [], min_count = 1 } } },
+]
+summary = "Swear exclusive allegiance to one of the Tome Archons of the Celestial Hebdomad: 1/day gain +1 luck bonus on any one roll or check while performing a good act. Mutually exclusive with Favored of the Companions and Knight of Stars."
+page = 46
+
+[[feats]]
+id = "Stigmata"
+name = "Stigmata"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Nimbus of Light" }], excluded = [], min_count = 1 } },
+]
+summary = "Free action: take 2+ temporary Con damage (unhealable for 1 hr while bleeding) to touch up to 1 ally/point of Con taken within 1 hr, healing each for (ally level x half Con taken) HP and granting a disease save at +Con taken sacred bonus."
+page = 46
+
+[[feats]]
+id = "Touch of Golden Ice"
+name = "Touch of Golden Ice"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { stat = { stat = "CON", min = 13 } },
+]
+summary = "Su: Evil creatures touched with bare hand, unarmed strike, or natural weapon are afflicted with Golden Ice ravage (Fort DC 14 negates; 1d6 Dex primary / 2d6 Dex secondary, +Cha/+1/+2 ravage scaling vs. evil undead/outsiders/clerics)."
+page = 47
+
+[[feats]]
+id = "Words of Creation"
+name = "Words of Creation"
+feat_types = ["Exalted"]
+summary = "Speak supernal Words of Creation (taking nonlethal damage) to double Bardic Music bonuses/range, boost [Good] spells (+1 save DC or +1 CL), enhance good magic item creation, or empower Conjuration (Creation) spells (Ch. 2, pp. 31–32)."
+page = 48
+requirements = [
+  { stat = { stat = "INT", min = 15 } },
+  { stat = { stat = "CHA", min = 15 } },
+]
+
+[[feats]]
+id = "Sacred Vow"
+name = "Sacred Vow"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Perfection", source = { source = "book_of_exalted_deeds", reason = "Sacred Vow" } } }, source = { source = "book_of_exalted_deeds", reason = "Sacred Vow" } },
+]
+summary = "+2 perfection bonus on Diplomacy checks; foundational prerequisite for ascetic Vow feats."
+page = 45
+
+[[feats]]
+id = "Vow of Abstinence"
+name = "Vow of Abstinence"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Sacred Vow" }], excluded = [], min_count = 1 } },
+]
+summary = "Forswear alcohol, drugs, caffeine, and intoxicants: gain +4 perfection bonus on Fortitude saves against poisons and involuntary drugs."
+page = 47
+
+[[feats]]
+id = "Vow of Chastity"
+name = "Vow of Chastity"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Sacred Vow" }], excluded = [], min_count = 1 } },
+]
+summary = "Refrain from marriage and all sexual contact: gain +4 perfection bonus on Will saves against charm and phantasm spells and effects."
+page = 47
+
+[[feats]]
+id = "Vow of Nonviolence"
+name = "Vow of Nonviolence"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Sacred Vow" }], excluded = [], min_count = 1 } },
+]
+summary = "Never deal lethal/ability damage, negative levels, pain, or death to humanoids or monstrous humanoids: +4 save DC on non-damaging spells and special abilities against humanoid/monstrous humanoid targets (does not stack with Spell Focus)."
+page = 47
+
+[[feats]]
+id = "Vow of Obedience"
+name = "Vow of Obedience"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Sacred Vow" }], excluded = [], min_count = 1 } },
+]
+summary = "Live under strict obedience to a righteous superior and order: gain +4 perfection bonus on Will saves against compulsion spells and effects."
+page = 48
+
+[[feats]]
+id = "Vow of Peace"
+name = "Vow of Peace"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Sacred Vow" }, { kind = "name", value = "Vow of Nonviolence" }], excluded = [], min_count = 2 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Exalted", source = { source = "book_of_exalted_deeds", reason = "Vow of Peace" } } }, source = { source = "book_of_exalted_deeds", reason = "Vow of Peace" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "book_of_exalted_deeds", reason = "Vow of Peace" } } }, source = { source = "book_of_exalted_deeds", reason = "Vow of Peace" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Deflection", source = { source = "book_of_exalted_deeds", reason = "Vow of Peace" } } }, source = { source = "book_of_exalted_deeds", reason = "Vow of Peace" } },
+]
+summary = "Never harm any living creature: constant 20-ft. Calm Emotions aura (Will DC 10 + 1/2 level + Cha mod), +2 natural armor / +2 deflection / +2 exalted AC (+2 each to Vow of Poverty), manufactured weapons striking you must pass Fort DC 10 + 1/2 level + Con mod or shatter harmlessly, and +4 exalted Diplomacy."
+page = 48
+
+[[feats]]
+id = "Vow of Poverty"
+name = "Vow of Poverty"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Sacred Vow" }], excluded = [], min_count = 1 } },
+]
+summary = "Forswear material wealth and magic items (ordinary simple weapons, clothes, 1-day rations, and spell pouch allowed): gain ascetic benefits by level (Table 2-5: +4 to +10 exalted AC, 11 bonus Exalted feats at L1/2/4/6/8/10/12/14/16/18/20, Exalted Strike +1 to +5, Deflection +1 to +3, Resistance +1 to +3, +8/+6/+4/+2 ability enhancements, Natural Armor +1/+2, Mind Shielding, DR 5/magic to 10/evil, Sustenance, Energy Resistance 5/15, Freedom of Movement, Regeneration, True Seeing)."
+page = 48
+
+[[feats]]
+id = "Vow of Purity"
+name = "Vow of Purity"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Sacred Vow" }], excluded = [], min_count = 1 } },
+]
+summary = "Avoid contact with dead flesh (purify 1 hr with holy water after fighting undead or raising dead): gain +4 perfection bonus on Fortitude saves against disease and death effects."
+page = 48

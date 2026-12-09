@@ -19,6 +19,11 @@ import json
 from pathlib import Path
 import re
 
+try:
+    from .skill_check import D35E_SKILLS
+except ImportError:
+    from skill_check import D35E_SKILLS
+
 ROOT = Path(__file__).resolve().parents[1]
 VENDOR = ROOT / "vendor" / "pcgen-rsrd"
 
@@ -97,10 +102,16 @@ TARGETS = {
     ("SAVE", "REFLEX"): ("savingThrows", "ref"),
     ("SAVE", "WILL"): ("savingThrows", "will"),
     ("HP", "CURRENTMAX"): ("misc", "mhp"),
+    # Ability scores: D35E's ability changes (d35e_import.ability_change).
+    **{("STAT", k.upper()): ("ability", k) for k in ("str", "dex", "con", "int", "wis", "cha")},
+    # BONUS:DR|-|N, damage reduction N/- (epic Damage Reduction,
+    # epic/rsrd_feats_epic.lst:14): the D35E damageReduction field with no
+    # bypass, a "dr" modifier (abilities DR_MOD). Another bypass target
+    # stays a gap: a PCGen change row carries no bypass label.
+    ("DR", "-"): ("damageReduction", "-"),
 }
 CATEGORY_GAPS = {
     "STAT": "ability score modifier",
-    "SKILL": "skill modifier",
     "MOVEADD": "speed modifier",
     "POSTMOVEADD": "speed modifier",
     "MOVEMULT": "speed modifier",
@@ -128,6 +139,24 @@ def _value(text):
     return text.replace("CASTERLEVEL", "@cl").replace("MIN(", "min(").replace("MAX(", "max(")
 
 
+# PCGen skill names are D35E's labels (lang/en.json:227-271, 889-892).
+SKILL_KEYS = {label.casefold(): key for key, label, _ in D35E_SKILLS}
+
+
+def skill_target(target):
+    """The D35E change target of one PCGen BONUS:SKILL target."""
+    if target.upper() == "LIST" or target.startswith("%"):
+        raise Gap("feat or ability choice", target)
+    if target.upper().startswith("TYPE"):
+        raise Gap("skill group by PCGen type", target)
+    if target.upper() == "ALL":
+        return ("skills", "skills")
+    found = SKILL_KEYS.get(" ".join(target.split()).casefold())
+    if found is None:
+        raise Gap("unknown skill", target)
+    return ("skill", "skill." + found)
+
+
 def changes(fields):
     """D35E change rows for one bonus, given its fields after any <who>
     field: [category, targets, value, (TYPE=..|PRE..)...]."""
@@ -149,6 +178,8 @@ def changes(fields):
             damage.append(upper)
             continue
         mapped = TARGETS.get((category, upper))
+        if category == "SKILL":
+            mapped = skill_target(target)
         if mapped is None:
             raise Gap(CATEGORY_GAPS.get(category, f"modifier PCGen {category}.{target}"), target)
         formula = formula or _value(value)

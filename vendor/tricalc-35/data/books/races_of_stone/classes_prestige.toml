@@ -1,0 +1,879 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Races of Stone — Ch. 5 & Ch. 6: Skills & Prestige Classes
+# (pp. 97–130, 131–135)
+#
+# Contents:
+#   - 3 Skills: Craft (Stoneworking), Perform (Comedy), Perform (Sing)
+#   - 15 Prestige Classes: Battlesmith, Blade Bravo, Cragtop Archer,
+#     Dawncaller, Deepwarden, Divine Prankster, Earth Dreamer,
+#     Goliath Liberator, Iron Mind, Peregrine Runner, Runesmith,
+#     Shadowcraft Mage, Stoneblessed, Stonedeath Assassin, Stonespeaker Guardian
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Skills Referenced in Races of Stone (3)
+# ------------------------------------------------------------------------------
+
+[[skills]]
+id = "Craft (Stoneworking)"
+name = "Craft (Stoneworking)"
+key_stat = "INT"
+type_tags = ["Craft"]
+page = 131
+
+[[skills]]
+id = "Perform (Comedy)"
+name = "Perform (Comedy)"
+key_stat = "CHA"
+type_tags = ["Perform"]
+page = 107
+
+[[skills]]
+id = "Perform (Sing)"
+name = "Perform (Sing)"
+key_stat = "CHA"
+type_tags = ["Perform"]
+page = 103
+
+# ------------------------------------------------------------------------------
+# Section 2: Prestige Classes (15) — Ch. 5, pp. 97–130
+# ------------------------------------------------------------------------------
+
+# --- 1. Battlesmith (pp. 97–98) ---
+
+[[classes]]
+id = "Battlesmith"
+name = "Battlesmith"
+zh_name = "战匠"
+description = "5-level dwarven master weaponsmith and armorsmith who adds Wisdom bonus to damage with self-forged warhammers, crafts magic arms and armor at 3x class level, and gains sacred AC bonuses in self-forged heavy armor."
+kind = "prestige"
+hit_die = 10
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Appraise",
+  "Concentration",
+  "TYPE.Craft",
+  "Intimidate",
+  "Knowledge (Religion)",
+]
+page = 97
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Dwarf" }, { kind = "name", value = "Dwarf" }, { kind = "pattern", value = "Dwarf%" }], min_count = 1 } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [
+    { name = "Craft (Armorsmithing)", is_type = false, min_ranks = 10 },
+    { name = "Craft (Weaponsmithing)", is_type = false, min_ranks = 10 },
+  ], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Armor Proficiency (Heavy)" },
+    { kind = "name", value = "Endurance" },
+    { kind = "name", value = "Weapon Focus" },
+  ], excluded = [], min_count = 3 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies. Special entry requirement: Weapon Focus (warhammer), and must have forged a dwarvencraft weapon and wielded it in battle." },
+  { level = 1, name = "One with the Hammer", summary = "Ex: Add Wisdom bonus (in addition to Strength) to weapon damage rolls when wielding a warhammer you crafted yourself." },
+  { level = 1, name = "Secrets of the Forge", summary = "Ex: Gain Craft Magic Arms and Armor as a bonus feat (ignoring caster level prerequisite); effective caster level for crafting magic weapons and armor equals 3 x Battlesmith level (stacks with other caster levels)." },
+  { level = 2, name = "Flesh of My Flesh (+1)", summary = "Ex: Gain +1 sacred bonus to AC while wearing heavy armor you crafted yourself." },
+  { level = 3, name = "Forged in Fire", summary = "Ex: Ignore the effects of fatigue and exhaustion for up to 1 hour per Battlesmith level before succumbing if the condition persists." },
+  { level = 4, name = "Flesh of My Flesh (+2)", summary = "Ex: Sacred bonus to AC in self-crafted heavy armor increases to +2." },
+  { level = 5, name = "Tempered in Blood", summary = "Ex: 1/day when struck by a melee weapon or natural attack you are aware of (and not denied Dex to AC), attempt a Fortitude save (DC 10 + damage dealt) to halve the blow's damage." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 1, feat = "Craft Magic Arms and Armor" },
+]
+
+# --- 2. Blade Bravo (pp. 99–100) ---
+
+[[classes]]
+id = "Blade Bravo"
+name = "Blade Bravo"
+zh_name = "剑豪"
+description = "10-level gnome rapier duelist combining theatrical feints, goading taunts, mobile footwork, melee sneak attacks, anti-giant dodge bonuses, and lethal ripostes on missed enemy swings."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Bluff",
+  "Climb",
+  "TYPE.Craft",
+  "Jump",
+  "TYPE.Perform",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Swim",
+  "Tumble",
+]
+page = 99
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Gnome" }, { kind = "name", value = "Gnome" }, { kind = "pattern", value = "Gnome%" }], min_count = 1 } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Combat Expertise" },
+    { kind = "name", value = "Weapon Finesse" },
+    { kind = "name", value = "Weapon Focus" },
+  ], excluded = [], min_count = 3 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional proficiencies. Special entry requirement: Weapon Focus (rapier)." },
+  { level = 1, name = "Flourish", summary = "Ex: In light or no armor, add Blade Bravo level to Bluff checks made to feint in combat." },
+  { level = 1, name = "Goad", summary = "Gain Goad as a bonus feat; with 5+ ranks in Bluff, the Will save DC of your Goad increases by +2." },
+  { level = 2, name = "Mobile Fighting", summary = "Ex: In light or no armor, moving at least 5 ft. on your turn grants a +1 dodge bonus to AC until your next turn." },
+  { level = 3, name = "Bonus Feat", summary = "Select 1 bonus feat from the Blade Bravo list (Combat Reflexes, Dodge, Improved Critical [rapier], Improved Disarm, Improved Feint, Mobility, Spring Attack, Two-Weapon Defense, Two-Weapon Fighting, Weapon Specialization [rapier], Whirlwind Attack)." },
+  { level = 4, name = "Melee Sneak Attack +1d6", summary = "Ex: Deal +1d6 sneak attack damage with melee attacks only (stacks with other sneak attack sources)." },
+  { level = 5, name = "Size Advantage", summary = "Ex: Gain +2 dodge bonus to AC per size category an attacker is larger than you (does not stack with racial +4 dodge AC vs. giants; use whichever is higher)." },
+  { level = 6, name = "Bonus Feat", summary = "Select a 2nd bonus feat from the Blade Bravo bonus feat list." },
+  { level = 7, name = "Small But Deadly", summary = "Ex: Gain +4 bonus on melee critical confirmation rolls against creatures larger than you." },
+  { level = 8, name = "Melee Sneak Attack +2d6", summary = "Ex: Melee sneak attack bonus damage increases to +2d6." },
+  { level = 9, name = "Bonus Feat", summary = "Select a 3rd bonus feat from the Blade Bravo bonus feat list." },
+  { level = 10, name = "Lethal Riposte", summary = "Ex: Any foe that attempts a melee attack against you and misses immediately provokes an attack of opportunity from you." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 1, feat = "Goad" },
+]
+
+# --- 3. Cragtop Archer (pp. 101–102) ---
+
+[[classes]]
+id = "Cragtop Archer"
+name = "Cragtop Archer"
+zh_name = "绝顶射手"
+description = "5-level extreme-distance mountain sniper who halves Spot and range-increment penalties, fires up to 15 range increments in open air, and strikes targets at horizon distance."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Balance", "Climb", "TYPE.Craft", "Hide", "Jump", "Knowledge (Geography)", "Knowledge (Nature)", "Listen", "Move Silently", "Spot", "Survival", "Use Rope", "Concentration"]
+page = 101
+requirements = [
+  { total_bab = { min = 6 } },
+  { skill_ranks = { specs = [{ name = "Climb", is_type = false, min_ranks = 4 }, { name = "Spot", is_type = false, min_ranks = 8 }, { name = "Survival", is_type = false, min_ranks = 4 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Far Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mountain Warrior" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "CragtopArcherMountainSightPenaltyDivisor", expression = "if(ClassLevel_cragtop_20archer>=1,2,1)" }, source = { source = "ros_w10", rule_id = "35e:ros_w10:class:cragtop_archer:cragtoparchermountainsightpenaltydivisor", reason = "Races of Stone p. 101" } },
+  { phase = "class", action = { action = "define_variable", name = "CragtopArcherArcingShotMaxRangeIncrements", expression = "if(ClassLevel_cragtop_20archer>=3,15,10)" }, source = { source = "ros_w10", rule_id = "35e:ros_w10:class:cragtop_archer:cragtoparcherarcingshotmaxrangeincrements", reason = "Races of Stone p. 101" } },
+  { phase = "class", action = { action = "define_variable", name = "CragtopArcherHorizonShotActive", expression = "if(ClassLevel_cragtop_20archer>=4,1,0)" }, source = { source = "ros_w10", rule_id = "35e:ros_w10:class:cragtop_archer:cragtoparcherhorizonshotactive", reason = "Races of Stone p. 101" } },
+  { phase = "class", action = { action = "define_variable", name = "CragtopArcherStrikeFromTheSkyDice", expression = "if(ClassLevel_cragtop_20archer>=5,2,0)" }, source = { source = "ros_w10", rule_id = "35e:ros_w10:class:cragtop_archer:cragtoparcherstrikefromtheskydice", reason = "Races of Stone p. 101" } },
+]
+features = [
+  { level = 1, name = "Cragtop Archer 1: Cragtop Archer Mountain Sight Penalty Divisor, Cragtop Archer Arcing Shot Max Range Increments, Cragtop Archer Horizon Shot Active, Cragtop Archer Strike From The Sky Dice", summary = "Races of Stone p. 101, level 1: CragtopArcherMountainSightPenaltyDivisor = if(1>=1,2,1); CragtopArcherArcingShotMaxRangeIncrements = if(1>=3,15,10); CragtopArcherHorizonShotActive = if(1>=4,1,0); CragtopArcherStrikeFromTheSkyDice = if(1>=5,2,0).", qualification = "partial", execution = "partial", note = "Boundary: Mountain sight, arcing range, horizon attacks and strike-from-the-sky dice require actual terrain, visibility, projectile and target adjudication." },
+  { level = 2, name = "Cragtop Archer 2: Cragtop Archer Mountain Sight Penalty Divisor, Cragtop Archer Arcing Shot Max Range Increments, Cragtop Archer Horizon Shot Active, Cragtop Archer Strike From The Sky Dice", summary = "Races of Stone p. 101, level 2: CragtopArcherMountainSightPenaltyDivisor = if(2>=1,2,1); CragtopArcherArcingShotMaxRangeIncrements = if(2>=3,15,10); CragtopArcherHorizonShotActive = if(2>=4,1,0); CragtopArcherStrikeFromTheSkyDice = if(2>=5,2,0).", qualification = "partial", execution = "partial", note = "Boundary: Mountain sight, arcing range, horizon attacks and strike-from-the-sky dice require actual terrain, visibility, projectile and target adjudication." },
+  { level = 3, name = "Cragtop Archer 3: Cragtop Archer Mountain Sight Penalty Divisor, Cragtop Archer Arcing Shot Max Range Increments, Cragtop Archer Horizon Shot Active, Cragtop Archer Strike From The Sky Dice", summary = "Races of Stone p. 101, level 3: CragtopArcherMountainSightPenaltyDivisor = if(3>=1,2,1); CragtopArcherArcingShotMaxRangeIncrements = if(3>=3,15,10); CragtopArcherHorizonShotActive = if(3>=4,1,0); CragtopArcherStrikeFromTheSkyDice = if(3>=5,2,0).", qualification = "partial", execution = "partial", note = "Boundary: Mountain sight, arcing range, horizon attacks and strike-from-the-sky dice require actual terrain, visibility, projectile and target adjudication." },
+  { level = 4, name = "Cragtop Archer 4: Cragtop Archer Mountain Sight Penalty Divisor, Cragtop Archer Arcing Shot Max Range Increments, Cragtop Archer Horizon Shot Active, Cragtop Archer Strike From The Sky Dice", summary = "Races of Stone p. 101, level 4: CragtopArcherMountainSightPenaltyDivisor = if(4>=1,2,1); CragtopArcherArcingShotMaxRangeIncrements = if(4>=3,15,10); CragtopArcherHorizonShotActive = if(4>=4,1,0); CragtopArcherStrikeFromTheSkyDice = if(4>=5,2,0).", qualification = "partial", execution = "partial", note = "Boundary: Mountain sight, arcing range, horizon attacks and strike-from-the-sky dice require actual terrain, visibility, projectile and target adjudication." },
+  { level = 5, name = "Cragtop Archer 5: Cragtop Archer Mountain Sight Penalty Divisor, Cragtop Archer Arcing Shot Max Range Increments, Cragtop Archer Horizon Shot Active, Cragtop Archer Strike From The Sky Dice", summary = "Races of Stone p. 101, level 5: CragtopArcherMountainSightPenaltyDivisor = if(5>=1,2,1); CragtopArcherArcingShotMaxRangeIncrements = if(5>=3,15,10); CragtopArcherHorizonShotActive = if(5>=4,1,0); CragtopArcherStrikeFromTheSkyDice = if(5>=5,2,0).", qualification = "partial", execution = "partial", note = "Boundary: Mountain sight, arcing range, horizon attacks and strike-from-the-sky dice require actual terrain, visibility, projectile and target adjudication." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "CragtopArcherMountainSightPenaltyDivisor", values = { value = "if(CLASSLEVEL>=1,2,1)" } },
+  { at_level = 1, name = "CragtopArcherArcingShotMaxRangeIncrements", values = { value = "if(CLASSLEVEL>=3,15,10)" } },
+  { at_level = 1, name = "CragtopArcherHorizonShotActive", values = { value = "if(CLASSLEVEL>=4,1,0)" } },
+  { at_level = 1, name = "CragtopArcherStrikeFromTheSkyDice", values = { value = "if(CLASSLEVEL>=5,2,0)" } },
+]
+
+[[classes]]
+id = "Dawncaller"
+name = "Dawncaller"
+zh_name = "唤晓歌者"
+description = "10-level goliath night-watch warrior-skald who channels tribal songs into darkvision, courage, tireless stamina, damage reduction, furious rage, and stone-rooted might."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = [
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Handle Animal",
+  "Intimidate",
+  "Jump",
+  "Knowledge (History)",
+  "Knowledge (Nature)",
+  "Listen",
+  "TYPE.Perform",
+  "Sense Motive",
+  "Spot",
+  "Survival",
+]
+page = 103
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Goliath" }, { kind = "name", value = "Goliath" }], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Perform (Sing)", is_type = false, min_ranks = 8 },
+    { name = "Listen", is_type = false, min_ranks = 4 },
+    { name = "Spot", is_type = false, min_ranks = 4 },
+  ], min_count = 3 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, light armor, medium armor, and shields (except tower shields)." },
+  { level = 1, name = "Bardic Music", summary = "Gain 1 daily Bardic Music use per Dawncaller level (stacks with Bard or other bardic music levels for daily uses and Inspire Courage scaling)." },
+  { level = 1, name = "Darkvision", summary = "Ex: Gain darkvision out to 60 ft. (or +30 ft. if already possessing permanent darkvision)." },
+  { level = 2, name = "Inspire Courage", summary = "Su (Perform [Sing] 10+ ranks): Expend 1 Bardic Music use to grant allies (and self) +1 morale bonus on charm/fear saves and attack/weapon damage rolls (+2 at 8th level; stacks with Bard levels)." },
+  { level = 4, name = "Inspire Stamina", summary = "Su (Perform [Sing] 12+ ranks): Expend 1 Bardic Music use; self and allies within 30 ft. ignore all fatigue and exhaustion penalties while you sing and for 5 rounds thereafter." },
+  { level = 6, name = "Song of Warding", summary = "Su (Perform [Sing] 14+ ranks): Expend 1 Bardic Music use; self and allies within 30 ft. gain DR 2/— while maintained." },
+  { level = 8, name = "Inspire Fury", summary = "Su (Perform [Sing] 16+ ranks): Expend 1 Bardic Music use to grant willing allies within 30 ft. +4 morale Str, +4 morale Con, +1 extra melee attack at full BAB on a full attack (all attacks at -2), and -2 AC while maintained (fatigued afterward)." },
+  { level = 10, name = "Song of the Mountain", summary = "Sp (Perform [Sing] 18+ ranks): Expend 1 Bardic Music use; self and allies within 30 ft. touching earth/stone gain +4 enhancement Str, DR 5/adamantine, and +4 stability bonus vs. bull rush and trip while maintained." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+
+# --- 5. Deepwarden (pp. 105–106) ---
+
+[[classes]]
+id = "Deepwarden"
+name = "Deepwarden"
+zh_name = "深渊守卫"
+description = "10-level dwarven underdark border ranger who substitutes Constitution bonus for Dexterity to AC, shrugs off enchantments, tracks swiftly, and relays warnings via subterranean messengers."
+kind = "prestige"
+hit_die = 12
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 6
+class_skills = ["Balance", "Climb", "Concentration", "TYPE.Craft", "Decipher Script", "Escape Artist", "Handle Animal", "Heal", "Hide", "Jump", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Listen", "Move Silently", "Search", "Speak Language", "Spot", "Survival", "Swim", "Use Rope"]
+page = 105
+requirements = [
+  { skill_ranks = { specs = [{ name = "Climb", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Jump", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Dungeoneering)", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Survival", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Track" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "StoneWardenConReplacesDexAC", expression = "if(ClassLevel_deepwarden>=2,1,0)" }, source = { source = "ros_w4", rule_id = "35e:ros_w4:class:deepwarden:stonewardenconreplacesdexac", reason = "StoneWardenConReplacesDexAC" } },
+  { phase = "class", action = { action = "define_variable", name = "DeepwardenTrapSense", expression = "floor(ClassLevel_deepwarden/2)" }, source = { source = "ros_w4", rule_id = "35e:ros_w4:class:deepwarden:deepwardentrapsense", reason = "DeepwardenTrapSense" } },
+]
+features = [
+  { level = 1, name = "Track, Trap Sense", summary = "Races of Stone, Deepwarden p. 105. Level 1: Track, Trap Sense; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Entry requires dwarf ancestry and wilderness experience; armor limits and CON substitution require table adjudication." },
+  { level = 2, name = "Stone Warden (CON Replaces DEX to AC)", summary = "Races of Stone, Deepwarden p. 105. Level 2: Stone Warden (CON Replaces DEX to AC); see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Entry requires dwarf ancestry and wilderness experience; armor limits and CON substitution require table adjudication." },
+  { level = 3, name = "Animal Messenger", summary = "Races of Stone, Deepwarden p. 105. Level 3: Animal Messenger; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Entry requires dwarf ancestry and wilderness experience; armor limits and CON substitution require table adjudication." },
+  { level = 4, name = "Uncanny Dodge", summary = "Races of Stone, Deepwarden p. 105. Level 4: Uncanny Dodge; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Entry requires dwarf ancestry and wilderness experience; armor limits and CON substitution require table adjudication." },
+  { level = 5, name = "Stubborn Mind", summary = "Races of Stone, Deepwarden p. 105. Level 5: Stubborn Mind; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Entry requires dwarf ancestry and wilderness experience; armor limits and CON substitution require table adjudication." },
+  { level = 6, name = "Sending", summary = "Races of Stone, Deepwarden p. 105. Level 6: Sending; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Entry requires dwarf ancestry and wilderness experience; armor limits and CON substitution require table adjudication." },
+  { level = 7, name = "Swift Tracker", summary = "Races of Stone, Deepwarden p. 105. Level 7: Swift Tracker; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Entry requires dwarf ancestry and wilderness experience; armor limits and CON substitution require table adjudication." },
+  { level = 8, name = "Improved Uncanny Dodge", summary = "Races of Stone, Deepwarden p. 105. Level 8: Improved Uncanny Dodge; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Entry requires dwarf ancestry and wilderness experience; armor limits and CON substitution require table adjudication." },
+  { level = 9, name = "Greater Stubborn Mind", summary = "Races of Stone, Deepwarden p. 105. Level 9: Greater Stubborn Mind; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Entry requires dwarf ancestry and wilderness experience; armor limits and CON substitution require table adjudication." },
+  { level = 10, name = "Trap Sense +5", summary = "Races of Stone, Deepwarden p. 105. Level 10: Trap Sense +5; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Entry requires dwarf ancestry and wilderness experience; armor limits and CON substitution require table adjudication." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+bonus_feats = [
+  { level = 1, feat = "Track" },
+]
+feature_values = [
+  { at_level = 1, name = "StoneWardenConReplacesDexAC", values = { value = "if(CLASSLEVEL>=2,1,0)" } },
+  { at_level = 1, name = "DeepwardenTrapSense", values = { value = "floor(CLASSLEVEL/2)" } },
+]
+
+[[classes]]
+id = "Divine Prankster"
+name = "Divine Prankster"
+zh_name = "神圣戏法师"
+description = "10-level gnome trickster-priest of Garl Glittergold with full 10/10 divine spellcasting, comedic performances, +10 DC infused figments, covert spellcasting, Bluff-based AoO evasion, and a lethal Killing Joke."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 6
+class_skills = [
+  "Balance",
+  "Bluff",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Disable Device",
+  "Disguise",
+  "Escape Artist",
+  "Forgery",
+  "Hide",
+  "Jump",
+  "Knowledge (Religion)",
+  "Move Silently",
+  "Open Lock",
+  "TYPE.Perform",
+  "Search",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Spellcraft",
+  "Swim",
+  "Tumble",
+  "Use Rope",
+]
+page = 107
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Gnome" }, { kind = "name", value = "Gnome" }, { kind = "pattern", value = "Gnome%" }], min_count = 1 } },
+  { deity = { names = ["Garl Glittergold"], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Bluff", is_type = false, min_ranks = 8 },
+    { name = "Perform (Comedy)", is_type = false, min_ranks = 8 },
+    { name = "Sleight of Hand", is_type = false, min_ranks = 8 },
+  ], min_count = 3 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 2 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Spells per Day/Spells Known", summary = "Advances spells per day, spells known, and caster level in an existing divine spellcasting class at every level (10/10)." },
+  { level = 1, name = "Comedic Performance (Inspire Courage)", summary = "Su: 1 daily Comedic Performance use per class level (stacks with Bardic Music); with Perform (Comedy) 8+ ranks, grant allies +1 morale bonus on charm/fear saves and attack/damage rolls (+2 at 7th)." },
+  { level = 2, name = "Infuse Figment", summary = "Su: Expend 1 Turn/Rebuke Undead attempt when casting an Illusion (Figment) spell to increase its Will disbelief save DC by +10." },
+  { level = 3, name = "Disguise Spell (Somatic)", summary = "Ex: Mask somatic components as comedy/gestures; observers suffer a penalty equal to your Sleight of Hand ranks (or opposed check) on Spellcraft checks to identify your spell." },
+  { level = 5, name = "Comedic Performance (Enrage Enemies)", summary = "Su (Perform [Comedy] 13+ ranks): Expend 1 Comedic Performance use to taunt up to 1 foe/level within 90 ft. (Will DC = Perform check result or forced to attack you in melee in preference to all other targets while maintained)." },
+  { level = 7, name = "Zig-Zag", summary = "Ex: 1/round as a free action when provoking an AoO, oppose each attacker's Sense Motive or BAB+Wis with a Bluff check; if you win, the foe wastes its AoO." },
+  { level = 9, name = "Disguise Spell (Verbal)", summary = "Ex: Mask verbal spell components inside casual speech or jokes (observers oppose your Perform [Comedy] check with Spellcraft to notice casting)." },
+  { level = 10, name = "Comedic Performance (Killing Joke)", summary = "Su (Perform [Comedy] 18+ ranks, Mind-Affecting Language-Dependent Death): Expend 1 Comedic Performance use and concentrate for 3 consecutive full rounds targeting 1 creature within 30 ft.; target must pass a Will save (DC = Perform [Comedy] check) or die instantly." },
+]
+
+# --- 7. Earth Dreamer (pp. 110–111) ---
+
+[[classes]]
+id = "Earth Dreamer"
+name = "Earth Dreamer"
+zh_name = "大地梦行者"
+description = "5-level stone-attuned full spellcaster (5/5 arcane or divine) gaining earth-creature diplomacy, mountain divination dreams, tremorsense, vision through solid rock, and earth glide."
+kind = "prestige"
+hit_die = 4
+max_level = 5
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Knowledge (Arcana)",
+  "Knowledge (Dungeoneering)",
+  "Knowledge (Geography)",
+  "Knowledge (Nature)",
+  "Profession",
+  "Sense Motive",
+  "Spellcraft",
+  "Survival",
+]
+page = 110
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Knowledge (Nature)", is_type = false, min_ranks = 5 },
+    { name = "Spellcraft", is_type = false, min_ranks = 10 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Earth Sense" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }, { spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Spells per Day/Spells Known", summary = "Advances spells per day, spells known, and caster level in an existing arcane or divine spellcasting class at every level (5/5)." },
+  { level = 1, name = "Earth Friend", summary = "Ex: Starting attitude of [Earth] subtype creatures improves by one step toward you, and gain +4 bonus on Diplomacy checks with them." },
+  { level = 2, name = "Earth Dream", summary = "Sp: 1/day commune with the mountain's memory while resting on earth/stone, functioning as divination (CL = character level, automatic 90% success)." },
+  { level = 3, name = "Lesser Tremorsense", summary = "Ex: Automatically pinpoint the exact location of any creature or object within 10 ft. that is in contact with the ground." },
+  { level = 4, name = "Earth Sight", summary = "Su: Standard action at will lets you see through solid stone, dirt, or earth up to 30 ft. (not metal) as if transparent until the start of your next turn." },
+  { level = 5, name = "Earth Glide", summary = "Su: Move through stone, dirt, or nonmetal earth at base land speed for up to 3 + Con mod rounds/day (usable in 1-round increments, leaving no tunnel)." },
+]
+
+# --- 8. Goliath Liberator (pp. 112–113) ---
+
+[[classes]]
+id = "Goliath Liberator"
+name = "Goliath Liberator"
+zh_name = "歌利亚解放者"
+description = "5-level goliath giant-slayer and hostage rescuer trained to evade hurled boulders, trip towering foes without counter-trip risk, slip inside giant reach without AoOs, and toughen skin."
+kind = "prestige"
+hit_die = 10
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Climb",
+  "TYPE.Craft",
+  "Escape Artist",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Geography)",
+  "Knowledge (Nature)",
+  "Listen",
+  "Move Silently",
+  "Search",
+  "Sense Motive",
+  "Spot",
+  "Survival",
+  "Tumble",
+  "Use Rope",
+]
+page = 112
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Goliath" }, { kind = "name", value = "Goliath" }], min_count = 1 } },
+  { total_bab = { min = 7 } },
+  { skill_ranks = { specs = [
+    { name = "Hide", is_type = false, min_ranks = 5 },
+    { name = "Move Silently", is_type = false, min_ranks = 5 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Track" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all martial weapons, light armor, and medium armor. Special entry requirement: must have participated in a successful rescue mission." },
+  { level = 1, name = "Favored Enemy (Giants) +2", summary = "Ex: Gain +2 bonus on Bluff, Listen, Sense Motive, Spot, Survival, and weapon damage rolls against creatures of the Giant type (stacks with Ranger Favored Enemy [Giant]; increases to +4 at 5th level)." },
+  { level = 2, name = "Avoid Thrown Weapons", summary = "Ex: Gain +4 dodge bonus to AC against thrown weapons (including hurled boulders)." },
+  { level = 3, name = "Improved Trip", summary = "Gain Improved Trip as a bonus feat (ignoring Combat Expertise and Int 13 prerequisites)." },
+  { level = 4, name = "Avoid Reach", summary = "Ex: Moving through threatened squares of creatures with reach > 5 ft. to close into an adjacent square does not provoke movement attacks of opportunity from that creature." },
+  { level = 5, name = "Favored Enemy (Giants) +4 & Mountain Skin", summary = "Ex: Favored Enemy (Giants) bonus increases to +4, and gain +1 natural armor bonus to AC." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Martial"], weapons = [], armor = ["light", "medium"], shields = [] },
+]
+bonus_feats = [
+  { level = 3, feat = "Improved Trip" },
+]
+
+# --- 9. Iron Mind (pp. 114–116) ---
+
+[[classes]]
+id = "Iron Mind"
+name = "Iron Mind"
+zh_name = "钢铁心智"
+description = "10-level heavy-armored psionic bulwark (8/10 manifesting) converting plate armor into Will save bonuses, physical damage reduction, Will-for-Fort/Ref save substitution, and psychic backlash."
+kind = "prestige"
+psionic = true
+hit_die = 10
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Autohypnosis",
+  "Concentration",
+  "TYPE.Craft",
+  "Intimidate",
+  "Knowledge (Dungeoneering)",
+  "Knowledge (Psionics)",
+  "Profession",
+  "Psicraft",
+]
+page = 114
+requirements = [
+  { total_bab = { min = 3 } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { armor_prof = { categories = ["heavy"] } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Invest Armor" },
+    { kind = "name", value = "Iron Will" },
+  ], excluded = [], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 1 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "psionic" },
+  { level = 3, scope = "psionic" },
+  { level = 4, scope = "psionic" },
+  { level = 5, scope = "psionic" },
+  { level = 7, scope = "psionic" },
+  { level = 8, scope = "psionic" },
+  { level = 9, scope = "psionic" },
+  { level = 10, scope = "psionic" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Armored Mind (1/day)", summary = "Su: 1/day (2/day at 4th, 3/day at 7th) as an immediate action while wearing heavy armor, expend psionic focus to add your armor's base armor bonus (excluding enhancement) as a morale bonus on a Will save." },
+  { level = 2, name = "Powers Known", summary = "Advances power points/day, manifester level, and powers known in an existing psionic manifesting class at levels 2–5 and 7–10 (8/10)." },
+  { level = 2, name = "Damage Reduction 1/—", summary = "Ex: While psionically focused and wearing heavy armor, gain DR 1/— (stacks with Barbarian/adamantine DR)." },
+  { level = 3, name = "Mind Over Body (1/day)", summary = "Ex: 1/day (2/day at 6th, 3/day at 9th), substitute a Will saving throw in place of a required Fortitude or Reflex saving throw." },
+  { level = 4, name = "Armored Mind (2/day)", summary = "Su: Armored Mind becomes usable 2/day." },
+  { level = 5, name = "Damage Reduction 2/—", summary = "Ex: Damage reduction while psionically focused in heavy armor improves to DR 2/—." },
+  { level = 6, name = "Mind Over Body (2/day)", summary = "Ex: Mind Over Body becomes usable 2/day." },
+  { level = 7, name = "Armored Mind (3/day)", summary = "Su: Armored Mind becomes usable 3/day." },
+  { level = 8, name = "Damage Reduction 3/—", summary = "Ex: Damage reduction while psionically focused in heavy armor reaches DR 3/—." },
+  { level = 9, name = "Mind Over Body (3/day)", summary = "Ex: Mind Over Body becomes usable 3/day." },
+  { level = 10, name = "Barbed Mind", summary = "Su: While wearing heavy armor, whenever you succeed on a Will save against a mind-affecting spell, power, or ability, its creator automatically takes 1d6 nonlethal damage and 1 point of Wisdom damage." },
+]
+
+# --- 10. Peregrine Runner (pp. 116–117) ---
+
+[[classes]]
+id = "Peregrine Runner"
+name = "Peregrine Runner"
+zh_name = "游隼信使"
+description = "10-level goliath high-peak courier and skirmisher bonded with a peregrine falcon companion, gaining climb speeds, slow fall, fast movement, tireless stamina, and mobile skirmish precision."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = [
+  "Balance",
+  "Climb",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Handle Animal",
+  "Hide",
+  "Jump",
+  "Knowledge (Geography)",
+  "Knowledge (Nature)",
+  "Listen",
+  "Move Silently",
+  "Sense Motive",
+  "Speak Language",
+  "Spot",
+  "Survival",
+  "Swim",
+  "Tumble",
+  "Use Rope",
+]
+page = 116
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Goliath" }, { kind = "name", value = "Goliath" }], min_count = 1 } },
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [
+    { name = "Climb", is_type = false, min_ranks = 9 },
+    { name = "Diplomacy", is_type = false, min_ranks = 4 },
+    { name = "Handle Animal", is_type = false, min_ranks = 4 },
+    { name = "Jump", is_type = false, min_ranks = 9 },
+  ], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Endurance" },
+    { kind = "name", value = "Run" },
+  ], excluded = [], min_count = 2 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Mountain Stride", summary = "Ex: Move through scree, dense rubble, steep slopes, and stairs at full normal speed without penalty." },
+  { level = 1, name = "Peregrine Companion", summary = "Ex: Gain a peregrine falcon animal companion (hawk statistics) advancing as a Druid of your Peregrine Runner level (stacks with Druid/Ranger companion levels)." },
+  { level = 2, name = "Skirmish (+1d6)", summary = "Ex: In light or no armor and non-heavy load, moving >= 10 ft. grants +1d6 weapon damage until your next turn (stacks with Scout Skirmish)." },
+  { level = 3, name = "Great Stamina & Slow Fall 20 ft.", summary = "Ex: Ignore penalties from fatigue (exhaustion is treated as fatigue instead), and reduce falling damage near a wall/slope as Monk Slow Fall 20 ft." },
+  { level = 4, name = "Climb 20 ft. & Skirmish (+1d6, +1 AC)", summary = "Ex: Gain a 20-ft. climb speed (+8 racial Climb, take 10 anytime), and Skirmish also grants +1 competence bonus to AC." },
+  { level = 5, name = "Fast Movement (+10 ft.) & Slow Fall 30 ft.", summary = "Ex: Land speed increases by +10 ft. in light or no armor and non-heavy load; Slow Fall reaches 30 ft." },
+  { level = 6, name = "Skirmish (+2d6, +1 AC)", summary = "Ex: Skirmish bonus damage increases to +2d6 (+1 AC)." },
+  { level = 7, name = "Slow Fall 40 ft.", summary = "Ex: Slow Fall reaches 40 ft." },
+  { level = 8, name = "Climb 40 ft. & Skirmish (+2d6, +2 AC)", summary = "Ex: Climb speed increases to 40 ft., and Skirmish improves to +2d6 damage and +2 competence AC." },
+  { level = 9, name = "Inexhaustible Stamina & Slow Fall 50 ft.", summary = "Ex: Gain complete immunity to both fatigue and exhaustion; Slow Fall reaches 50 ft." },
+  { level = 10, name = "Skirmish (+3d6, +2 AC)", summary = "Ex: Skirmish bonus damage reaches +3d6 (+2 AC)." },
+]
+
+# --- 11. Runesmith (pp. 118–120) ---
+
+[[classes]]
+id = "Runesmith"
+name = "Runesmith"
+zh_name = "符文匠师"
+description = "5-level dwarven full arcane caster (5/5) who inscribes daily spells onto stone runes to eliminate somatic components and cast arcane magic effortlessly in the heaviest dwarven plate."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Appraise",
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Knowledge (Arcana)",
+  "Knowledge (Architecture and Engineering)",
+  "Knowledge (Dungeoneering)",
+  "Spellcraft",
+]
+page = 118
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Dwarf" }, { kind = "name", value = "Dwarf" }, { kind = "pattern", value = "Dwarf%" }], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Concentration", is_type = false, min_ranks = 5 },
+    { name = "Craft (Stoneworking)", is_type = false, min_ranks = 8 },
+  ], min_count = 2 } },
+  { armor_prof = { categories = ["heavy"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Scribe Scroll" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Spells per Day/Spells Known", summary = "Advances spells per day, spells known, and caster level in an existing arcane spellcasting class at every level (5/5)." },
+  { level = 1, name = "Rune Magic", summary = "Ex: Prepare arcane spells as inscribed stone/metal runes, replacing somatic components with holding/touching the rune (as Still Spell with +0 slot adjustment, completely avoiding arcane spell failure from armor/shields)." },
+  { level = 2, name = "Stonecraft Expertise", summary = "Ex: Add Runesmith level as a competence bonus on Appraise and Craft (Stoneworking) checks, plus Knowledge (Architecture and Engineering) and Knowledge (Dungeoneering) checks involving stone." },
+  { level = 3, name = "Share Runes", summary = "Ex: Inscribe up to 1 prepared personal/touch/targeted rune per class level (at +1 spell slot level) onto stone tablets that allies can activate on themselves using your CL (save DC = minimum ability score needed)." },
+  { level = 4, name = "Arcane Smite", summary = "Su: 1/day (2/day at 5th) swift/free action sacrifice a prepared rune/spell slot to add +4 attack and +1d6 force damage per sacrificed spell level on a single melee attack." },
+  { level = 5, name = "Permanent Rune", summary = "Ex: Permanently sacrifice one 6th-level (or higher) arcane spell slot to scar a chosen<=3rd-level (or personal/non-XP) arcane spell onto your body as a 2/day spell-like ability." },
+]
+
+# --- 12. Shadowcraft Mage (pp. 120–122) ---
+
+[[classes]]
+id = "Shadowcraft Mage"
+name = "Shadowcraft Mage"
+zh_name = "影塑法师"
+description = "5-level gnome shadow-illusion master (5/5 full spellcasting) cloaked in darkvision-proof shadow concealment who converts figments into heightened shadow conjurations and evocations exceeding 100% reality."
+kind = "prestige"
+hit_die = 4
+max_level = 5
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Bluff", "Concentration", "TYPE.Craft", "Disguise", "Hide", "Knowledge (Arcana)", "Knowledge (The Planes)", "Move Silently", "TYPE.Perform", "Profession", "Sense Motive", "Sleight of Hand", "Spellcraft", "Spot", "Intimidate", "TYPE.Knowledge", "TYPE.Profession"]
+page = 120
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Gnome" }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "CloakOfShadowMissChance", expression = "15+5*ClassLevel_shadowcraft_20mage" }, source = { source = "ros_minmax", rule_id = "35e:ros_minmax:shadowcraft_mage:cloakofshadowmisschance", reason = "Cloak of Shadow concealment miss chance %" } },
+  { phase = "class", action = { action = "define_variable", name = "ShadowIllusionRealityBonus", expression = "if(ClassLevel_shadowcraft_20mage>=5,20,0)" }, source = { source = "ros_minmax", rule_id = "35e:ros_minmax:shadowcraft_mage:shadowillusionrealitybonus", reason = "Powerful Shadow Magic +20% reality bonus" } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Cloak of Shadow (20%), +1 Spellcaster Level", summary = "While in shadowy illumination, gains 20% concealment miss chance (+5% per additional level).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Silent Illusion, Cloak of Shadow (25%), +1 Spellcaster Level", summary = "All illusion spells are cast without verbal components as if using Silent Spell without level adjustment.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Shadow Illusion, Cloak of Shadow (30%), +1 Spellcaster Level", summary = "Infuse figments (Silent Image, Major Image, etc.) heightened to 1st+ level with shadow stuff to duplicate Sorcerer/Wizard Evocation, Conjuration (Summoning), or Conjuration (Creation) spells of lower level at 10% * spell level reality.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "Extended Illusion, Cloak of Shadow (35%), +1 Spellcaster Level", summary = "All illusion (shadow) spells and figments transformed via Shadow Illusion have doubled duration as if Extended.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Powerful Shadow Magic (+20% Reality), Cloak of Shadow (40%), +1 Spellcaster Level", summary = "All Shadow Illusion, Shadow Conjuration, and Shadow Evocation spells deal an extra +20% reality damage on a successful Will disbelieve save (reaching 100%+ at 8th-9th level).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Cloak of Shadow", values = { concealment_percent = "15+5*CLASSLEVEL" } },
+  { at_level = 3, name = "Shadow Illusion", values = { reality_per_spell_level_percent = "10", powerful_shadow_bonus_percent = "if(CLASSLEVEL>=5,20,0)" } },
+]
+
+[[classes]]
+id = "Stoneblessed"
+name = "Stoneblessed"
+zh_name = "石佑者"
+description = "3-level adoptive kinship class through which any humanoid, monstrous humanoid, or giant bonds permanently with dwarves, gnomes, or goliaths, gaining +2 Constitution and full racial membership."
+kind = "prestige"
+hit_die = 8
+max_level = 3
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Appraise",
+  "Climb",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Jump",
+  "Knowledge (History)",
+  "Listen",
+  "Sense Motive",
+  "Speak Language",
+  "Survival",
+]
+page = 122
+requirements = [
+  { race_matches = { specs = [
+    { kind = "creature_type", value = "Giant" },
+    { kind = "creature_type", value = "Humanoid" },
+    { kind = "creature_type", value = "Monstrous Humanoid" },
+  ], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Appraise", is_type = false, min_ranks = 2 },
+    { name = "Craft (Stoneworking)", is_type = false, min_ranks = 5 },
+  ], min_count = 2 } },
+  { language = { names = ["Terran"] } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional proficiencies. Special entry requirement: speak Terran plus Dwarven, Gnome, or Gol-Kaa (matching bonded race), and be invited by a member of that race." },
+  { level = 1, name = "Stonebond", summary = "Ex: Choose Dwarf, Gnome, or Goliath permanently: gain +2 racial bonus on Diplomacy/Charisma checks with that race, plus Stonecunning (Dwarf), Speak with Animals [burrowing] 1/day (Gnome), or Mountain Movement & +2 Climb/Jump (Goliath)." },
+  { level = 2, name = "Racial Battle Technique", summary = "Ex: Gain +4 stability & +1 attack vs. orcs/goblinoids (Dwarf), +4 dodge AC vs. giants & +1 attack vs. kobolds/goblinoids (Gnome), or +2 Str for carrying/opposed checks & Acclimated (Goliath)." },
+  { level = 3, name = "Stoneborn (+2 Con & Racial Identity)", summary = "Ex: Permanently gain +2 Constitution and count as a member of your chosen race (Dwarf, Gnome, or Goliath) for all feats, prestige classes, racial substitution levels, spells, and magic items; also gain Darkvision 60 ft. (Dwarf), Low-Light Vision & +2 save vs. illusions (Gnome), or Powerful Build (Goliath)." },
+]
+
+# --- 14. Stonedeath Assassin (pp. 124–126) ---
+
+[[classes]]
+id = "Stonedeath Assassin"
+name = "Stonedeath Assassin"
+zh_name = "石殁刺客"
+description = "5-level goblinoid stronghold infiltrator who melds into stone walls, locates dwarven traps, crumbles worked masonry on contact, and petrifies/paralyzes victims with lethal subterranean strikes."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = [
+  "Balance",
+  "Bluff",
+  "Climb",
+  "TYPE.Craft",
+  "Disable Device",
+  "Disguise",
+  "Escape Artist",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Architecture and Engineering)",
+  "Knowledge (Dungeoneering)",
+  "Listen",
+  "Move Silently",
+  "Open Lock",
+  "Search",
+  "Sleight of Hand",
+  "Spot",
+  "Survival",
+  "Tumble",
+  "Use Rope",
+]
+page = 124
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Goblinoid" }], min_count = 1 } },
+  { total_bab = { min = 3 } },
+  { skill_ranks = { specs = [
+    { name = "Hide", is_type = false, min_ranks = 8 },
+    { name = "Move Silently", is_type = false, min_ranks = 8 },
+  ], min_count = 2 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons, hand crossbow, rapier, sap, shortbow, short sword, and light armor." },
+  { level = 1, name = "Meld into Stone", summary = "Sp: Use meld into stone 1/day per Stonedeath Assassin level (CL = class level)." },
+  { level = 1, name = "Trapfinding", summary = "Ex: Use Search to find traps with DC > 20 and Disable Device to disarm magic traps (as Rogue)." },
+  { level = 2, name = "Sneak Attack +1d6 & Stoneskulk", summary = "Ex: Deal +1d6 sneak attack damage (stacks with other sources), and move at full speed while hiding/moving silently on stone surfaces with no -5 penalty (+4 circumstance Hide against stone walls)." },
+  { level = 3, name = "Corrupt Stone", summary = "Su: 1/day per class level standard-action touch crumbles a 5-ft. cube of nonmagical stone into gravel or deals 5d6 damage (ignoring hardness) to a stone object/construct." },
+  { level = 4, name = "Sneak Attack +2d6 & Evasion", summary = "Ex: Sneak attack increases to +2d6, and gain Evasion on Reflex saves in light or no armor." },
+  { level = 5, name = "Stonedeath Strike", summary = "Su: Study a grounded victim for 3 rounds, then deliver a sneak attack forcing a Fortitude save (DC 10 + class level + Int mod) or killing the target instantly as its internal organs calcify to stone (or paralyzing for 1d6 + class level rounds)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = ["Hand Crossbow", "Rapier", "Sap", "Shortbow", "Short Sword"], armor = ["light"], shields = [] },
+]
+
+# --- 15. Stonespeaker Guardian (pp. 127–129) ---
+
+[[classes]]
+id = "Stonespeaker Guardian"
+name = "Stonespeaker Guardian"
+zh_name = "石语守护者"
+description = "5-level goliath druid protector (5/5 full divine casting) empowering Stone Form with scaling natural armor, extra daily wild shapes, fortification, heavy stoneslam blows, tremorsense, and earth glide."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Handle Animal",
+  "Heal",
+  "Intimidate",
+  "Knowledge (Geography)",
+  "Knowledge (Nature)",
+  "Listen",
+  "Ride",
+  "Spellcraft",
+  "Spot",
+  "Survival",
+  "Swim",
+]
+page = 127
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Goliath" }, { kind = "name", value = "Goliath" }], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Knowledge (Nature)", is_type = false, min_ranks = 6 },
+    { name = "Survival", is_type = false, min_ranks = 8 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Endurance" },
+    { kind = "name", value = "Stone Form" },
+  ], excluded = [], min_count = 2 } },
+  { special_ability = { prefixes = ["Wild Shape"], min_count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Spells per Day/Spells Known", summary = "Advances spells per day, spells known, and caster level in an existing divine spellcasting class at every level (5/5)." },
+  { level = 1, name = "Stony Hide & Wild Shape +1/day", summary = "Ex/Su: Natural armor bonus while in Stone Form increases by +1 per Stonespeaker Guardian level (+5 to +9 total), and gain +1 daily use of Wild Shape (class levels stack with Druid for Wild Shape duration/HD)." },
+  { level = 2, name = "Fortification (50%) & Stoneslam Attack", summary = "Ex: While in Stone Form, gain 50% fortification against critical hits/sneak attacks, and your Stone Form slam damage increases by one size step (2d6 Medium, 3d6 Large/Powerful Build)." },
+  { level = 3, name = "Wild Shape +2/day", summary = "Su: Gain a 2nd bonus daily use of Wild Shape (+2/day total)." },
+  { level = 4, name = "Tremorsense (30 ft.)", summary = "Ex: Gain tremorsense out to 30 ft. while in Stone Form (10 ft. in normal form)." },
+  { level = 5, name = "Earth Glide", summary = "Ex: While in Stone Form, glide through nonmetal stone, dirt, and earth at your base land speed without leaving a tunnel (as an earth elemental)." },
+]

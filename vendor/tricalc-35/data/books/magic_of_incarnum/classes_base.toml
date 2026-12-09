@@ -1,0 +1,253 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Magic of Incarnum — Chapter 2: Character Classes (pp. 19–33)
+# Base Classes (3):
+#   1. Incarnate (pp. 20–24; Table 2-2 p. 20)
+#   2. Soulborn (pp. 25–28; Table 2-3 p. 26)
+#   3. Totemist (pp. 29–33; Table 2-4 p. 29)
+# ==============================================================================
+
+[[classes]]
+id = "Incarnate"
+name = "Incarnate"
+zh_name = "魂现师"
+description = "Wis-DC d6 full meldshaper championing an extreme ethical or moral axis (Good, Evil, Law, or Chaos) with up to 9 shaped soulmelds, 26 essentia, 5 chakra binds through the soul chakra, Expanded Soulmeld Capacity, Incarnum Radiance, and Rapid Meldshaping."
+kind = "base"
+hit_die = 6
+max_level = 20
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft", "Knowledge (Arcana)", "Knowledge (Religion)", "Knowledge (The Planes)", "Profession", "Spellcraft", "TYPE.Craft", "TYPE.Profession"]
+page = 20
+requirements = [
+  { alignment = { allowed = ["LN", "CN", "NG", "NE"] } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "IncarnateSoulmelds", expression = "min(9,2+floor((ClassLevel_incarnate+1)/3))" }, source = { source = "moi_w4", rule_id = "35e:moi_w4:class:incarnate:incarnatesoulmelds", reason = "IncarnateSoulmelds" } },
+  { phase = "class", action = { action = "define_variable", name = "IncarnateEssentia", expression = "ClassLevel_incarnate+2*floor(ClassLevel_incarnate/5)" }, source = { source = "moi_w4", rule_id = "35e:moi_w4:class:incarnate:incarnateessentia", reason = "IncarnateEssentia" } },
+  { phase = "class", action = { action = "define_variable", name = "IncarnateChakraBinds", expression = "if(ClassLevel_incarnate>=18,5,if(ClassLevel_incarnate>=14,4,if(ClassLevel_incarnate>=10,3,if(ClassLevel_incarnate>=6,2,if(ClassLevel_incarnate>=2,1,0)))))" }, source = { source = "moi_w4", rule_id = "35e:moi_w4:class:incarnate:incarnatechakrabinds", reason = "IncarnateChakraBinds" } },
+]
+features = [
+  { level = 1, name = "Aura, Detect Opposition, Meldshaping", summary = "Magic of Incarnum, Incarnate p. 20; Shape Soulmeld p. 40; Open Least Chakra p. 39. Level 1: Aura, Detect Opposition, Meldshaping; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication.", anchor = "aura" },
+  { level = 2, name = "Chakra Binds (Crown)", summary = "Magic of Incarnum, Incarnate p. 20; Shape Soulmeld p. 40; Open Least Chakra p. 39. Level 2: Chakra Binds (Crown); see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication.", anchor = "chakra_crown" },
+  { level = 3, name = "Expanded Soulmeld Capacity +1, Incarnum Radiance 1/day", summary = "Magic of Incarnum, Incarnate p. 20; Shape Soulmeld p. 40; Open Least Chakra p. 39. Level 3: Expanded Soulmeld Capacity +1, Incarnum Radiance 1/day; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication.", anchor = "expanded_capacity_1" },
+  { level = 4, name = "Chakra Binds (Feet, Hands)", summary = "Magic of Incarnum, Incarnate p. 20; Shape Soulmeld p. 40; Open Least Chakra p. 39. Level 4: Chakra Binds (Feet, Hands); see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication.", anchor = "chakra_feet_hands" },
+  { level = 5, name = "Rapid Meldshaping 1/day", summary = "Magic of Incarnum, Incarnate p. 20; Shape Soulmeld p. 40; Open Least Chakra p. 39. Level 5: Rapid Meldshaping 1/day; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication.", anchor = "rapid_meldshaping_1" },
+  { level = 6, name = "Meldshaping, Essentia and Chakra Bind Progression", summary = "Magic of Incarnum, Incarnate p. 20; Shape Soulmeld p. 40; Open Least Chakra p. 39. Level 6: Continues numerical class feature progression; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication.", anchor = "binds_2" },
+  { level = 7, name = "Share Incarnum Radiance", summary = "Magic of Incarnum, Incarnate p. 20; Shape Soulmeld p. 40; Open Least Chakra p. 39. Level 7: Share Incarnum Radiance; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication.", anchor = "share_radiance" },
+  { level = 8, name = "Incarnum Radiance 2/day", summary = "Magic of Incarnum, Incarnate p. 20; Shape Soulmeld p. 40; Open Least Chakra p. 39. Level 8: Incarnum Radiance 2/day; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication.", anchor = "incarnum_radiance_2" },
+  { level = 9, name = "Chakra Binds (Arms, Brow, Shoulders)", summary = "Magic of Incarnum, Incarnate p. 20; Shape Soulmeld p. 40; Open Least Chakra p. 39. Level 9: Chakra Binds (Arms, Brow, Shoulders); see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication.", anchor = "chakra_lesser" },
+  { level = 10, name = "Meldshaping, Essentia and Chakra Bind Progression", summary = "Magic of Incarnum, Incarnate p. 20; Shape Soulmeld p. 40; Open Least Chakra p. 39. Level 10: Continues numerical class feature progression; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication.", anchor = "binds_3" },
+  { level = 11, name = "Rapid Meldshaping 2/day", summary = "Magic of Incarnum, Incarnate p. 20; Shape Soulmeld p. 40; Open Least Chakra p. 39. Level 11: Rapid Meldshaping 2/day; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication.", anchor = "rapid_meldshaping_2" },
+  { level = 12, name = "Meldshaping, Essentia and Chakra Bind Progression", summary = "Magic of Incarnum, Incarnate p. 20; Shape Soulmeld p. 40; Open Least Chakra p. 39. Level 12: Continues numerical class feature progression; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication." },
+  { level = 13, name = "Incarnum Radiance 3/day", summary = "Magic of Incarnum, Incarnate p. 20; Shape Soulmeld p. 40; Open Least Chakra p. 39. Level 13: Incarnum Radiance 3/day; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication.", anchor = "incarnum_radiance_3" },
+  { level = 14, name = "Chakra Binds (Throat, Waist)", summary = "Magic of Incarnum, Incarnate p. 20; Shape Soulmeld p. 40; Open Least Chakra p. 39. Level 14: Chakra Binds (Throat, Waist); see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication.", anchor = "chakra_greater" },
+  { level = 15, name = "Expanded Soulmeld Capacity +2", summary = "Magic of Incarnum, Incarnate p. 20; Shape Soulmeld p. 40; Open Least Chakra p. 39. Level 15: Expanded Soulmeld Capacity +2; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication.", anchor = "expanded_capacity_2" },
+  { level = 16, name = "Rapid Meldshaping 3/day", summary = "Magic of Incarnum, Incarnate p. 20; Shape Soulmeld p. 40; Open Least Chakra p. 39. Level 16: Rapid Meldshaping 3/day; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication.", anchor = "chakra_heart" },
+  { level = 17, name = "Share Incarnum Radiance (No Fatigue)", summary = "Magic of Incarnum, Incarnate p. 20; Shape Soulmeld p. 40; Open Least Chakra p. 39. Level 17: Share Incarnum Radiance (No Fatigue); see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication.", anchor = "rapid_meldshaping_3" },
+  { level = 18, name = "Incarnum Radiance 4/day", summary = "Magic of Incarnum, Incarnate p. 20; Shape Soulmeld p. 40; Open Least Chakra p. 39. Level 18: Incarnum Radiance 4/day; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication.", anchor = "incarnum_radiance_4" },
+  { level = 19, name = "Chakra Binds (Heart)", summary = "Magic of Incarnum, Incarnate p. 20; Shape Soulmeld p. 40; Open Least Chakra p. 39. Level 19: Chakra Binds (Heart); see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication.", anchor = "chakra_soul" },
+  { level = 20, name = "True Incarnation, Perfect Meldshaper", summary = "Magic of Incarnum, Incarnate p. 20; Shape Soulmeld p. 40; Open Least Chakra p. 39. Level 20: True Incarnation, Perfect Meldshaper; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication.", anchor = "perfect_meldshaper" },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+feature_values = [
+  { at_level = 3, name = "Expanded Soulmeld Capacity", values = { bonus = "if(CLASSLEVEL>=15,2,1)" } },
+  { at_level = 3, name = "Incarnum Radiance", values = { uses = "1+floor((CLASSLEVEL-3)/5)" } },
+  { at_level = 5, name = "Rapid Meldshaping", values = { uses = "1+floor((CLASSLEVEL-5)/6)" } },
+  { at_level = 1, name = "IncarnateSoulmelds", values = { value = "min(9,2+floor((CLASSLEVEL+1)/3))" } },
+  { at_level = 1, name = "IncarnateEssentia", values = { value = "CLASSLEVEL+2*floor(CLASSLEVEL/5)" } },
+  { at_level = 1, name = "IncarnateChakraBinds", values = { value = "if(CLASSLEVEL>=18,5,if(CLASSLEVEL>=14,4,if(CLASSLEVEL>=10,3,if(CLASSLEVEL>=6,2,if(CLASSLEVEL>=2,1,0)))))" } },
+]
+[classes.magic.incarnum]
+[classes.magic.incarnum.levels]
+1 = { essentia = 1, soulmelds = 2, binds = 0, chakras = [], totem_capacity_bonus = 0 }
+2 = { essentia = 2, soulmelds = 3, binds = 1, chakras = ["Crown"], totem_capacity_bonus = 0 }
+3 = { essentia = 3, soulmelds = 3, binds = 1, chakras = ["Crown"], totem_capacity_bonus = 0 }
+4 = { essentia = 4, soulmelds = 3, binds = 1, chakras = ["Crown", "Feet", "Hands"], totem_capacity_bonus = 0 }
+5 = { essentia = 7, soulmelds = 4, binds = 1, chakras = ["Crown", "Feet", "Hands"], totem_capacity_bonus = 0 }
+6 = { essentia = 8, soulmelds = 4, binds = 2, chakras = ["Crown", "Feet", "Hands"], totem_capacity_bonus = 0 }
+7 = { essentia = 9, soulmelds = 4, binds = 2, chakras = ["Crown", "Feet", "Hands"], totem_capacity_bonus = 0 }
+8 = { essentia = 10, soulmelds = 5, binds = 2, chakras = ["Crown", "Feet", "Hands"], totem_capacity_bonus = 0 }
+9 = { essentia = 11, soulmelds = 5, binds = 2, chakras = ["Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders"], totem_capacity_bonus = 0 }
+10 = { essentia = 14, soulmelds = 5, binds = 3, chakras = ["Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders"], totem_capacity_bonus = 0 }
+11 = { essentia = 15, soulmelds = 6, binds = 3, chakras = ["Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders"], totem_capacity_bonus = 0 }
+12 = { essentia = 16, soulmelds = 6, binds = 3, chakras = ["Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders"], totem_capacity_bonus = 0 }
+13 = { essentia = 17, soulmelds = 6, binds = 3, chakras = ["Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders"], totem_capacity_bonus = 0 }
+14 = { essentia = 18, soulmelds = 7, binds = 4, chakras = ["Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders", "Throat", "Waist"], totem_capacity_bonus = 0 }
+15 = { essentia = 21, soulmelds = 7, binds = 4, chakras = ["Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders", "Throat", "Waist"], totem_capacity_bonus = 0 }
+16 = { essentia = 22, soulmelds = 7, binds = 4, chakras = ["Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders", "Throat", "Waist"], totem_capacity_bonus = 0 }
+17 = { essentia = 23, soulmelds = 8, binds = 4, chakras = ["Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders", "Throat", "Waist"], totem_capacity_bonus = 0 }
+18 = { essentia = 24, soulmelds = 8, binds = 5, chakras = ["Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders", "Throat", "Waist"], totem_capacity_bonus = 0 }
+19 = { essentia = 25, soulmelds = 8, binds = 5, chakras = ["Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders", "Throat", "Waist", "Heart"], totem_capacity_bonus = 0 }
+20 = { essentia = 28, soulmelds = 9, binds = 5, chakras = ["Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders", "Throat", "Waist", "Heart"], totem_capacity_bonus = 0 }
+
+[[classes]]
+id = "Soulborn"
+name = "Soulborn"
+zh_name = "魂裔武士"
+description = "Full-BAB d10 extreme-alignment martial champion wielding Smite Opposition, alignment-keyed Incarnum Defense immunities, bonus Incarnum feats, and half-progression Con-DC meldshaping starting at 4th level."
+kind = "base"
+hit_die = 10
+max_level = 20
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "Concentration",
+  "Craft",
+  "Handle Animal",
+  "Heal",
+  "Jump",
+  "Knowledge (Arcana)",
+  "Knowledge (The Planes)",
+  "Profession",
+  "Ride",
+  "Spellcraft",
+  "Swim",
+]
+page = 25
+requirements = [
+  { alignment = { allowed = ["LG", "CG", "LE", "CE"] } },
+]
+feat_pools = [
+  { id = "soulborn_incarnum_bonus", name = "Soulborn Bonus Incarnum Feat", levels = [3, 7, 11], allowed_types = ["Incarnum"] },
+]
+features = [
+  { level = 1, anchor = "proficiencies", name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, light, medium, and heavy armor, and shields (except tower shields). Gains an alignment bonus class skill (LG Diplomacy, CG Gather Information, LE Bluff, CE Intimidate)." },
+  { level = 1, anchor = "aura", name = "Aura", summary = "Ex: Radiates a strong alignment aura matching your extreme alignment (as a Cleric of equal level)." },
+  { level = 1, anchor = "smite_opposition_1", name = "Smite Opposition 1/day", summary = "Su: Add Cha bonus (if positive) to 1 melee attack roll and +Soulborn level to damage against any foe opposing at least one component of your alignment (+1/day at 5th, 10th, 15th, and 20th)." },
+  { level = 2, anchor = "incarnum_defense", name = "Incarnum Defense", summary = "Su: Permanent alignment-based immunity — LG: fear; CG: paralysis; LE: exhaustion (reduced to fatigued); CE: Strength penalty, damage, and drain." },
+  { level = 3, anchor = "bonus_feat_1", name = "Bonus Incarnum Feat", summary = "Gain a bonus Incarnum feat for which you meet the prerequisites." },
+  { level = 4, anchor = "meldshaping", name = "Meldshaping & Aligned Soulmelds", summary = "Shape soulmelds from the Soulborn list (max shaped = min(table allotment, Con - 10)); save DC = 10 + invested essentia + Con mod; ML = floor(Soulborn level / 2). Cannot shape soulmelds with an opposing alignment descriptor." },
+  { level = 5, anchor = "smite_opposition_2", name = "Smite Opposition 2/day", summary = "Second daily use of Smite Opposition." },
+  { level = 6, anchor = "essentia_pool", name = "Essentia Pool", summary = "Gain a personal essentia pool (1 at 6th, scaling to 10 at 20th)." },
+  { level = 7, anchor = "bonus_feat_2", name = "Bonus Incarnum Feat", summary = "Gain a second bonus Incarnum feat." },
+  { level = 8, anchor = "chakra_least", name = "Chakra Binds (Crown, Feet, Hands)", summary = "Unlock binding soulmelds and magic items to the crown, feet, and hands chakras (1 active bind)." },
+  { level = 9, anchor = "share_defense_1", name = "Share Incarnum Defense 1/day", summary = "Su, 1 std touch: Grant your Incarnum Defense immunity for 3 + Cha mod rounds to one non-opposed ally (active on at most 1 ally at a time; +1/day at 13th and 17th)." },
+  { level = 10, anchor = "smite_opposition_3", name = "Smite Opposition 3/day", summary = "Third daily use of Smite Opposition." },
+  { level = 11, anchor = "bonus_feat_3", name = "Bonus Incarnum Feat", summary = "Gain a third bonus Incarnum feat." },
+  { level = 13, anchor = "share_defense_2", name = "Share Incarnum Defense 2/day", summary = "Second daily use of Share Incarnum Defense." },
+  { level = 14, anchor = "chakra_lesser", name = "Chakra Binds (Arms, Brow, Shoulders; 2 Active)", summary = "Unlock binding soulmelds and magic items to the arms, brow, and shoulders chakras; maximum active chakra binds increases to 2." },
+  { level = 15, anchor = "smite_opposition_4", name = "Smite Opposition 4/day", summary = "Fourth daily use of Smite Opposition." },
+  { level = 17, anchor = "share_defense_3", name = "Share Incarnum Defense 3/day", summary = "Third daily use of Share Incarnum Defense." },
+  { level = 18, anchor = "chakra_greater", name = "Chakra Binds (Throat, Waist; 3 Active)", summary = "Unlock binding soulmelds and magic items to the throat and waist chakras; maximum active chakra binds increases to 3." },
+  { level = 19, anchor = "timeless_body", name = "Timeless Body", summary = "Ex: No longer suffer physical ability penalties for aging and cannot be magically aged." },
+  { level = 20, anchor = "smite_opposition_5", name = "Smite Opposition 5/day", summary = "Fifth daily use of Smite Opposition." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+choices = [
+  { key = "soulborn_alignment_path", label = "Soulborn Alignment Path", at_level = 1, options = [
+    { value = "Lawful Good", alignments = ["LG"], class_skills = ["Diplomacy"] },
+    { value = "Chaotic Good", alignments = ["CG"], class_skills = ["Gather Information"] },
+    { value = "Lawful Evil", alignments = ["LE"], class_skills = ["Bluff"] },
+    { value = "Chaotic Evil", alignments = ["CE"], class_skills = ["Intimidate"] },
+  ] },
+]
+feature_values = [
+  { at_level = 1, name = "Smite Opposition", values = { uses = "1+floor(CLASSLEVEL/5)", bonus_damage = "CLASSLEVEL" } },
+  { at_level = 9, name = "Share Incarnum Defense", values = { uses = "1+floor((CLASSLEVEL-9)/4)" } },
+]
+[classes.magic.incarnum.levels]
+"1" = { essentia = 0, soulmelds = 0, binds = 0, chakras = [] }
+"2" = { essentia = 0, soulmelds = 0, binds = 0, chakras = [] }
+"3" = { essentia = 0, soulmelds = 0, binds = 0, chakras = [] }
+"4" = { essentia = 0, soulmelds = 1, binds = 0, chakras = [] }
+"5" = { essentia = 0, soulmelds = 1, binds = 0, chakras = [] }
+"6" = { essentia = 1, soulmelds = 1, binds = 0, chakras = [] }
+"7" = { essentia = 1, soulmelds = 1, binds = 0, chakras = [] }
+"8" = { essentia = 2, soulmelds = 2, binds = 1, chakras = ["Crown", "Feet", "Hands"] }
+"9" = { essentia = 2, soulmelds = 2, binds = 1, chakras = ["Crown", "Feet", "Hands"] }
+"10" = { essentia = 3, soulmelds = 2, binds = 1, chakras = ["Crown", "Feet", "Hands"] }
+"11" = { essentia = 3, soulmelds = 2, binds = 1, chakras = ["Crown", "Feet", "Hands"] }
+"12" = { essentia = 4, soulmelds = 3, binds = 1, chakras = ["Crown", "Feet", "Hands"] }
+"13" = { essentia = 4, soulmelds = 3, binds = 1, chakras = ["Crown", "Feet", "Hands"] }
+"14" = { essentia = 5, soulmelds = 3, binds = 2, chakras = ["Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders"] }
+"15" = { essentia = 5, soulmelds = 3, binds = 2, chakras = ["Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders"] }
+"16" = { essentia = 6, soulmelds = 4, binds = 2, chakras = ["Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders"] }
+"17" = { essentia = 7, soulmelds = 4, binds = 2, chakras = ["Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders"] }
+"18" = { essentia = 8, soulmelds = 4, binds = 3, chakras = ["Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders", "Throat", "Waist"] }
+"19" = { essentia = 9, soulmelds = 4, binds = 3, chakras = ["Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders", "Throat", "Waist"] }
+"20" = { essentia = 10, soulmelds = 5, binds = 3, chakras = ["Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders", "Throat", "Waist"] }
+
+[[classes]]
+id = "Totemist"
+name = "Totemist"
+zh_name = "图腾师"
+description = "Primal Con-DC d8 full meldshaper channeling magical-beast soul energy through the unique Totem chakra (granting natural weapons, +1/+2 Totem essentia capacity, double-binding at 11th, and Totem Embodiment at 20th)."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Concentration", "Craft", "Handle Animal", "Knowledge (Arcana)", "Knowledge (Nature)", "Knowledge (The Planes)", "Listen", "Profession", "Ride", "Spellcraft", "Spot", "Survival", "Swim", "TYPE.Craft", "TYPE.Profession"]
+page = 29
+pending = ["Level tables and investment eligibility are complete. Target-dependent class effects outside the bounded incarnum replay are descriptive, not automatic encounter effects."]
+features = [
+  { level = 1, name = "Illiteracy", summary = "Like barbarians, totemists do not begin the game knowing how to read and write. You can spend 2 skill points to gain the ability to read and write all languages you are able to speak. If you gain a level in any other class (except barbarian), you automatically gain literacy. A barbarian who gains a totemist level remains illiterate. Any other character who gains a totemist level does not lose the literacy he or she already had.", anchor = "illiteracy" },
+  { level = 1, name = "Meldshaping", summary = "A totemist's primary ability is shaping incarnum soulmelds, which are drawn from the totemist soulmeld list (page 58). You know and can shape any soulmeld from this list. Unlike the aligned forces of an incarnate's melds, your soulmelds channel the bestial spirits of nature. The Difficulty Class for a saving throw against a totemist soulmeld is 10 + number of points of essentia invested in the soulmeld + your Constitution modifier. Your meldshaper level is equal to your totemist level. A totemist can shape only a certain number of soulmelds per day. Your base daily allotment is given on Table 2-4: The Totemist. The maximum number of soulmelds that you can have shaped simultaneously is equal to your Constitution score minus 10 or the number of soulmelds on the table, whichever is lower. At 1st level, you can shape two soulmelds at a time (assuming you have a Constitution score of at least 12). As you advance in level, you can shape an increasing number of soulmelds. At 1st level, you also gain access to your personal pool of essentia, which can be invested into your soulmelds to increase their power. Your essentia pool's size is shown on Table 2-4: The Totemist. Your character level, as noted on Table 2-1: Essentia Capacity, determines the maximum quantity of essentia that you can invest in any single soulmeld. As a swift action, you can reallocate your essentia investments in your soulmelds every round (see Essentia, page 50). A totemist does not study or prepare soulmelds in advance, but must have a good night's rest and must meditate for 1 hour to shape his soulmelds for the day (see Shaping Soulmelds, page 49).", anchor = "meldshaping" },
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "You are proficient with all simple weapons, with light armor, and with shields (except tower shields).", anchor = "proficiencies" },
+  { level = 1, name = "Wild Empathy", summary = "As the druid class ability; see page 35 of the Player's Handbook. You gain a +4 bonus on wild empathy checks made to influence the reactions of magical beasts of the same kind as the beast associated with the soulmeld bound to your totem chakra. Thus, if you have a basilisk mask bound to your totem chakra, you gain the bonus on checks made to influence basilisks.", anchor = "wild_empathy" },
+  { level = 2, name = "Chakra Binds", summary = "Beginning at 2nd level, you can bind your soulmelds to your chakras, granting you new powers based on the soulmeld and the chakra chosen. Binding a soulmeld to a chakra closes the body slot associated with that chakra (see Chakras, page 50), so that you cannot also benefit from a magic item worn on the body slot associated with that chakra. The number of chakra binds that you can have active at any one time depends on your level (see the Chakra Binds column on Table 2-4: The Totemist). At 2nd level, you can bind a soulmeld to your totem chakra (see below). Beginning at 5th level, you can bind soulmelds to your crown, feet, or hands chakras. At 9th level, you can bind soulmelds to your arms, brow, or shoulders chakras. At 14th level, you can bind soulmelds to your throat or waist chakras. At 17th level, you can bind a soulmeld to your heart chakra. You never gain the ability to bind a soulmeld to your soul chakra. For more information on chakra binds, see page 51." },
+  { level = 2, name = "Totem Chakra Bind", summary = "At 2nd level, you gain access to a unique chakra: the totem chakra. This chakra is not associated with any location on the body, but rather represents your connection to the wild soul energy of nature, embodied in the magical beasts of the world. When you bind a soulmeld to your totem chakra, you take on characteristics of the creature represented by the meld-usually involving a limited physical transformation. Since the totem chakra doesn't match a body location, binding a soulmeld to this chakra doesn't restrict your use of magic items that take up a body location. Any soulmeld bound to your totem chakra has an essentia capacity 1 higher than the normal capacity for your soulmelds. For example, a 2nd-level totemist can invest up to 2 points of essentia in any soulmeld bound to his totem chakra bind (rather than the normal limit of 1 points of essentia). At 15th level, the capacity of any soulmeld bound to your totem chakra increases by an additional point (meaning that a 15th-level totemist could invest up to 5 points of essentia in that soulmeld). At 6th level, the effective meldshaper level of a soulmeld you have bound to your totem chakra is equal to your actual meldshaper level +1. The primary effect of this benefit is to make that soulmeld harder to unshape. At 11th level, you gain the ability to bind a single soulmeld to your totem chakra and to another chakra at the same time. You gain the special benefits of both chakra binds.", anchor = "totem_chakra" },
+  { level = 3, name = "Totem's Protection", summary = "At 3rd level, you gain a +4 bonus on saving throws against the supernatural abilities of magical beasts.", anchor = "totems_protection" },
+  { level = 5, name = "Chakra binds", summary = "Crown, feet, hands.", anchor = "chakra_least" },
+  { level = 6, name = "Totem chakra bind", summary = "Bound meldshaper level +1.", anchor = "totem_ml" },
+  { level = 8, name = "Rebind Totem Soulmeld", summary = "As your link to your totem chakra strengthens, you learn to shift the ties that bind your soulmelds. Starting at 8th level, once per day you can unbind a soulmeld from your totem chakra and bind a different meld to that chakra, as long as the new meld is one you already have shaped. This requires a full-round action and provokes attacks of opportunity. You can use this ability one additional time for every four levels gained above 8th (2/day at 12th level, 3/day at 16th, and 4/day at 20th).", anchor = "rebind_totem_1" },
+  { level = 9, name = "Chakra binds", summary = "Arms, brow, shoulders.", anchor = "chakra_lesser" },
+  { level = 10, anchor = "binds_3", name = "Chakra Binds (3 Active)", summary = "Maximum active chakra binds increases to 3." },
+  { level = 11, name = "Totem chakra bind", summary = "One soulmeld may bind to Totem and another chakra; consumes two binds.", anchor = "totem_double_bind" },
+  { level = 12, name = "Rebind Totem Soulmeld", summary = "2/day.", anchor = "rebind_totem_2" },
+  { level = 14, name = "Chakra binds", summary = "Throat, waist.", anchor = "chakra_greater" },
+  { level = 15, name = "Totem chakra bind", summary = "Capacity bonus rises to +2.", anchor = "totem_capacity_2" },
+  { level = 16, name = "Rebind Totem Soulmeld", summary = "3/day.", anchor = "rebind_totem_3" },
+  { level = 17, name = "Chakra binds", summary = "Heart.", anchor = "chakra_heart" },
+  { level = 18, anchor = "binds_5", name = "Chakra Binds (5 Active)", summary = "Maximum active chakra binds increases to 5." },
+  { level = 20, name = "Rebind Totem Soulmeld", summary = "4/day.", anchor = "rebind_totem_4" },
+  { level = 20, name = "Totem Embodiment", summary = "At 20th level, you gain the ability to temporarily link your body and soul to your totem chakra. This greatly enhances the power of essentia invested in soulmelds bound to that chakra. For the duration of this ability, your normal essentia capacity of any soulmeld bound to your totem chakra is doubled. Every point of essentia invested in a soulmeld bound to your totem chakra counts as 2 points of essentia. Activating this ability is a free action that does not provoke attacks of opportunity. It can be used once per day and lasts for a number of minutes equal to your Constitution bonus (minimum 1).", anchor = "totem_embodiment" },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = ["buckler", "light", "heavy"] },
+]
+feature_values = [
+  { at_level = 8, name = "Rebind Totem Soulmeld", values = { uses = "1+floor((CLASSLEVEL-8)/4)" } },
+]
+[classes.magic.incarnum]
+[classes.magic.incarnum.levels]
+1 = { essentia = 1, soulmelds = 2, binds = 0, chakras = [], totem_capacity_bonus = 0 }
+2 = { essentia = 2, soulmelds = 3, binds = 1, chakras = ["Totem"], totem_capacity_bonus = 1 }
+3 = { essentia = 2, soulmelds = 3, binds = 1, chakras = ["Totem"], totem_capacity_bonus = 1 }
+4 = { essentia = 3, soulmelds = 4, binds = 1, chakras = ["Totem"], totem_capacity_bonus = 1 }
+5 = { essentia = 3, soulmelds = 4, binds = 1, chakras = ["Totem", "Crown", "Feet", "Hands"], totem_capacity_bonus = 1 }
+6 = { essentia = 4, soulmelds = 4, binds = 2, chakras = ["Totem", "Crown", "Feet", "Hands"], totem_capacity_bonus = 1 }
+7 = { essentia = 5, soulmelds = 5, binds = 2, chakras = ["Totem", "Crown", "Feet", "Hands"], totem_capacity_bonus = 1 }
+8 = { essentia = 5, soulmelds = 5, binds = 2, chakras = ["Totem", "Crown", "Feet", "Hands"], totem_capacity_bonus = 1 }
+9 = { essentia = 6, soulmelds = 5, binds = 2, chakras = ["Totem", "Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders"], totem_capacity_bonus = 1 }
+10 = { essentia = 7, soulmelds = 6, binds = 3, chakras = ["Totem", "Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders"], totem_capacity_bonus = 1 }
+11 = { essentia = 8, soulmelds = 6, binds = 3, chakras = ["Totem", "Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders"], totem_capacity_bonus = 1 }
+12 = { essentia = 9, soulmelds = 6, binds = 3, chakras = ["Totem", "Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders"], totem_capacity_bonus = 1 }
+13 = { essentia = 10, soulmelds = 7, binds = 3, chakras = ["Totem", "Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders"], totem_capacity_bonus = 1 }
+14 = { essentia = 11, soulmelds = 7, binds = 4, chakras = ["Totem", "Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders", "Throat", "Waist"], totem_capacity_bonus = 1 }
+15 = { essentia = 12, soulmelds = 7, binds = 4, chakras = ["Totem", "Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders", "Throat", "Waist"], totem_capacity_bonus = 2 }
+16 = { essentia = 13, soulmelds = 8, binds = 4, chakras = ["Totem", "Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders", "Throat", "Waist"], totem_capacity_bonus = 2 }
+17 = { essentia = 14, soulmelds = 8, binds = 4, chakras = ["Totem", "Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders", "Throat", "Waist", "Heart"], totem_capacity_bonus = 2 }
+18 = { essentia = 16, soulmelds = 8, binds = 5, chakras = ["Totem", "Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders", "Throat", "Waist", "Heart"], totem_capacity_bonus = 2 }
+19 = { essentia = 18, soulmelds = 9, binds = 5, chakras = ["Totem", "Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders", "Throat", "Waist", "Heart"], totem_capacity_bonus = 2 }
+20 = { essentia = 20, soulmelds = 9, binds = 5, chakras = ["Totem", "Crown", "Feet", "Hands", "Arms", "Brow", "Shoulders", "Throat", "Waist", "Heart"], totem_capacity_bonus = 2 }
+

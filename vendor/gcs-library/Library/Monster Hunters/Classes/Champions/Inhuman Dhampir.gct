@@ -1,0 +1,497 @@
+{
+	"file_type": "template",
+	"version": 5,
+	"id": "BA3SPDLciglOogeg2",
+	"traits": [
+		{
+			"id": "TEkhopkdjfZ53JEVF",
+			"name": "Inhuman Dhampir",
+			"children": [
+				{
+					"id": "TlBbqSg7Gmu9J9wiD",
+					"name": "Advantages",
+					"children": [
+						{
+							"id": "tJUa1McDNziFT-EfE",
+							"name": "Breath-Holding",
+							"reference": "B41",
+							"tags": [
+								"Advantage",
+								"Exotic",
+								"Physical"
+							],
+							"points_per_level": 2,
+							"can_level": true,
+							"levels": 3,
+							"calc": {
+								"points": 6,
+								"level": 3,
+								"current_level": 3
+							}
+						},
+						{
+							"id": "tB6YT-45kFVCjDY3_",
+							"name": "Discriminatory Smell",
+							"reference": "B49",
+							"tags": [
+								"Advantage",
+								"Exotic",
+								"Physical"
+							],
+							"modifiers": [
+								{
+									"id": "mDUJNtC_V0nBMXsO1",
+									"name": "Emotion Sense",
+									"reference": "B49",
+									"cost_adj": "50%"
+								},
+								{
+									"id": "mZh43V5vu9q2_6UQM",
+									"name": "Profiling",
+									"reference": "P47",
+									"cost_adj": "50%",
+									"disabled": true
+								}
+							],
+							"base_points": 15,
+							"calc": {
+								"points": 23
+							}
+						},
+						{
+							"id": "tmVq3vZKqdlLOlLsC",
+							"name": "High Pain Threshold",
+							"reference": "B59",
+							"local_notes": "Never suffer shock penalties when injured; +3 on all HT rolls to avoid knockdown and stunning; +3 to resist torture",
+							"tags": [
+								"Advantage",
+								"Physical"
+							],
+							"base_points": 10,
+							"calc": {
+								"points": 10
+							}
+						},
+						{
+							"id": "trd3MjGeYs944BPat",
+							"name": "Night Vision",
+							"reference": "B71",
+							"tags": [
+								"Advantage",
+								"Physical"
+							],
+							"points_per_level": 1,
+							"can_level": true,
+							"levels": 9,
+							"calc": {
+								"points": 9,
+								"level": 9,
+								"current_level": 9
+							}
+						},
+						{
+							"id": "tdjBlS8daRUe6iAcr",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Basic Set/Basic Set Traits.adq",
+								"id": "tJTfFdHM7YI5IZR7I"
+							},
+							"name": "Resistant",
+							"reference": "B80,P71,MA47",
+							"tags": [
+								"Advantage",
+								"Physical"
+							],
+							"nameables": {
+								"Resistant To": {
+									"label": "Resistant To",
+									"tooltip": "Noxious items or substances that are not direct, physical attacks.",
+									"free_form": true,
+									"not_blank": true
+								}
+							},
+							"replacements": {
+								"Resistant To": "Metabolic Hazards"
+							},
+							"modifiers": [
+								{
+									"id": "M07dc_sRLxrODCj1y",
+									"source": {
+										"library": "richardwilkes/gcs_master_library",
+										"path": "Basic Set/Basic Set Traits.adq",
+										"id": "MGyIDWYhCz-5AW2gB"
+									},
+									"name": "Rarity",
+									"choice": {
+										"type": "count",
+										"qualifier": {
+											"compare": "is",
+											"qualifier": 1
+										}
+									},
+									"children": [
+										{
+											"id": "mc-lkzkdRzZ0rUJp_",
+											"source": {
+												"library": "richardwilkes/gcs_master_library",
+												"path": "Basic Set/Basic Set Traits.adq",
+												"id": "miasoV5-gol3CAou-"
+											},
+											"name": "Very Common",
+											"reference": "B81",
+											"local_notes": "Metabolic Hazards, etc.",
+											"cost_adj": "30",
+											"hide_notes": true
+										},
+										{
+											"id": "ms9-IuPtYaJQ7d515",
+											"source": {
+												"library": "richardwilkes/gcs_master_library",
+												"path": "Basic Set/Basic Set Traits.adq",
+												"id": "m3m13i8k5rmxUHN5m"
+											},
+											"name": "Common",
+											"reference": "B81",
+											"local_notes": "Poison, Sickness, etc.",
+											"cost_adj": "15",
+											"hide_notes": true,
+											"disabled": true
+										},
+										{
+											"id": "m3btVo6Ar9Gh_pgrN",
+											"source": {
+												"library": "richardwilkes/gcs_master_library",
+												"path": "Basic Set/Basic Set Traits.adq",
+												"id": "mfbcooS3fbRASV2Gt"
+											},
+											"name": "Occasional",
+											"reference": "B81",
+											"local_notes": "Disease, Ingested Poison, etc.",
+											"cost_adj": "10",
+											"hide_notes": true,
+											"disabled": true
+										},
+										{
+											"id": "mgRdtCt-PBMOdEprP",
+											"source": {
+												"library": "richardwilkes/gcs_master_library",
+												"path": "Basic Set/Basic Set Traits.adq",
+												"id": "mwrT9N1v1hBCk-C4B"
+											},
+											"name": "Rare",
+											"reference": "B81",
+											"local_notes": "Acceleration, Altitude Sickness, Bends, Seasickness, Space Sickness, Nanomachines, etc.",
+											"cost_adj": "5",
+											"hide_notes": true,
+											"disabled": true
+										}
+									]
+								},
+								{
+									"id": "MuqF7iUKa5OWNECkF",
+									"source": {
+										"library": "richardwilkes/gcs_master_library",
+										"path": "Basic Set/Basic Set Traits.adq",
+										"id": "Mc2JdY_D7kro2JsLp"
+									},
+									"name": "Degree of Resistance",
+									"choice": {
+										"type": "count",
+										"qualifier": {
+											"compare": "is",
+											"qualifier": 1
+										}
+									},
+									"children": [
+										{
+											"id": "mGIb23_juKuIsTZhu",
+											"source": {
+												"library": "richardwilkes/gcs_master_library",
+												"path": "Basic Set/Basic Set Traits.adq",
+												"id": "mZzoDVp-MnRjRY1o4"
+											},
+											"name": "Immunity",
+											"reference": "B81",
+											"cost_adj": "x1",
+											"show_in_title": true,
+											"disabled": true
+										},
+										{
+											"id": "meR5S6ndYzMZOKHHK",
+											"source": {
+												"library": "richardwilkes/gcs_master_library",
+												"path": "Basic Set/Basic Set Traits.adq",
+												"id": "mrAskBA4fL3noeEyO"
+											},
+											"name": "+8 to all HT rolls to resist",
+											"reference": "B81",
+											"cost_adj": "x0.5",
+											"features": [
+												{
+													"type": "conditional_modifier",
+													"situation": "to all HT rolls to resist @Resistant To@",
+													"amount": 8
+												}
+											]
+										},
+										{
+											"id": "mgn82QfC8pfag77yR",
+											"source": {
+												"library": "richardwilkes/gcs_master_library",
+												"path": "Basic Set/Basic Set Traits.adq",
+												"id": "mM9ODq9EsPHF6Xd-3"
+											},
+											"name": "+3 to all HT rolls to resist",
+											"reference": "B81",
+											"cost_adj": "x1/3",
+											"features": [
+												{
+													"type": "conditional_modifier",
+													"situation": "to all HT rolls to resist @Resistant To@",
+													"amount": 3
+												}
+											],
+											"disabled": true
+										}
+									]
+								}
+							],
+							"preconfigured": true,
+							"features": [
+								{
+									"type": "title_note",
+									"text": "@Resistant To@",
+									"before_built_in": true
+								}
+							],
+							"round_down": true,
+							"calc": {
+								"points": 15
+							}
+						},
+						{
+							"id": "tlZaS_8cm64W98ksw",
+							"name": "Vampiric Bite",
+							"reference": "B96",
+							"tags": [
+								"Advantage",
+								"Exotic",
+								"Physical"
+							],
+							"base_points": 30,
+							"points_per_level": 5,
+							"can_level": true,
+							"calc": {
+								"points": 30,
+								"level": 0,
+								"current_level": 0
+							}
+						}
+					],
+					"calc": {
+						"points": 93
+					}
+				},
+				{
+					"id": "TYGQK31BDwFJ36nic",
+					"name": "Attributes",
+					"children": [
+						{
+							"id": "tbaHGjXWlRA_KIEGI",
+							"name": "Increased Dexterity",
+							"reference": "B15",
+							"tags": [
+								"Advantage",
+								"Attribute",
+								"Physical"
+							],
+							"modifiers": [
+								{
+									"id": "mmPLf6_zrVO-I_DtI",
+									"name": "No Fine Manipulators",
+									"cost_adj": "-40%",
+									"disabled": true
+								}
+							],
+							"points_per_level": 20,
+							"features": [
+								{
+									"type": "attribute_bonus",
+									"attribute": "dx",
+									"amount": 1,
+									"per_level": true
+								}
+							],
+							"can_level": true,
+							"levels": 2,
+							"calc": {
+								"points": 40,
+								"level": 2,
+								"current_level": 2
+							}
+						},
+						{
+							"id": "tHWDXsOP-SPLS1TFa",
+							"name": "Increased Health",
+							"reference": "B14",
+							"tags": [
+								"Advantage",
+								"Attribute",
+								"Physical"
+							],
+							"points_per_level": 10,
+							"features": [
+								{
+									"type": "attribute_bonus",
+									"attribute": "ht",
+									"amount": 1,
+									"per_level": true
+								}
+							],
+							"can_level": true,
+							"levels": 2,
+							"calc": {
+								"points": 20,
+								"level": 2,
+								"current_level": 2
+							}
+						},
+						{
+							"id": "tLBJIkUJTp34tZ6Vo",
+							"name": "Increased Strength",
+							"reference": "B14",
+							"tags": [
+								"Advantage",
+								"Attribute",
+								"Physical"
+							],
+							"modifiers": [
+								{
+									"id": "mdINoVlkktE98Pler",
+									"name": "No Fine Manipulators",
+									"reference": "B15",
+									"cost_adj": "-40%",
+									"disabled": true
+								},
+								{
+									"id": "m11F8drzWKSJG-uM4",
+									"name": "Size",
+									"reference": "B15",
+									"cost_adj": "-10%",
+									"levels": 1,
+									"disabled": true
+								},
+								{
+									"id": "maoi71RKTd7_LNKid",
+									"name": "Super-Effort",
+									"reference": "SU24",
+									"cost_adj": "300%",
+									"disabled": true
+								}
+							],
+							"points_per_level": 10,
+							"features": [
+								{
+									"type": "attribute_bonus",
+									"attribute": "st",
+									"amount": 1,
+									"per_level": true
+								}
+							],
+							"can_level": true,
+							"levels": 4,
+							"calc": {
+								"points": 40,
+								"level": 4,
+								"current_level": 4
+							}
+						}
+					],
+					"calc": {
+						"points": 100
+					}
+				},
+				{
+					"id": "Tecy1NNvXwLAC8yLb",
+					"name": "Secondary Characteristics",
+					"children": [
+						{
+							"id": "tU6xDzENIBzgTm_W9",
+							"name": "Extra Hit Points",
+							"reference": "B16",
+							"tags": [
+								"Advantage",
+								"Attribute",
+								"Physical"
+							],
+							"modifiers": [
+								{
+									"id": "mdEjxGMT2ycImvK2i",
+									"name": "Size",
+									"cost_adj": "-10%",
+									"levels": 1,
+									"disabled": true
+								},
+								{
+									"id": "moy8gDpuLLpmYDlwc",
+									"name": "No Fine Manipulators",
+									"cost_adj": "-40%",
+									"disabled": true
+								}
+							],
+							"points_per_level": 2,
+							"features": [
+								{
+									"type": "attribute_bonus",
+									"attribute": "hp",
+									"amount": 1,
+									"per_level": true
+								}
+							],
+							"can_level": true,
+							"levels": 1,
+							"calc": {
+								"points": 2,
+								"level": 1,
+								"current_level": 1
+							}
+						},
+						{
+							"id": "t1hTQifNbOLw9Tot-",
+							"name": "Increased Perception",
+							"reference": "B16",
+							"tags": [
+								"Advantage",
+								"Attribute",
+								"Mental",
+								"Physical"
+							],
+							"points_per_level": 5,
+							"features": [
+								{
+									"type": "attribute_bonus",
+									"attribute": "per",
+									"amount": 1,
+									"per_level": true
+								}
+							],
+							"can_level": true,
+							"levels": 1,
+							"calc": {
+								"points": 5,
+								"level": 1,
+								"current_level": 1
+							}
+						}
+					],
+					"calc": {
+						"points": 7
+					}
+				}
+			],
+			"calc": {
+				"points": 200
+			}
+		}
+	]
+}

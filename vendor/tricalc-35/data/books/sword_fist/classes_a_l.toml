@@ -1,0 +1,398 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Sword & Fist (3.0e) — Chapter 2: Prestige Classes A–L (10 classes, pp. 12–27)
+# Incorporates Official WotC Sword & Fist Web Errata (2001-05).
+# ==============================================================================
+
+[[classes]]
+id = "Cavalier (3.0e)"
+name = "Cavalier (3.0e)"
+zh_name = "骑士 (3.0e)"
+description = "3.0e Printing: 10-level lawful heavy cavalry prestige class featuring Tall in the Saddle mount-protection bonuses, lance and sword mounted attack bonuses, Deadly Charge, Burst of Speed, and Full Mounted Attack."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Diplomacy", "Handle Animal", "Intimidate", "Knowledge (Nobility and Royalty)", "Profession", "Ride"]
+page = 12
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { total_bab = { min = 8 } },
+  { skill_ranks = { specs = [{ name = "Handle Animal", is_type = false, min_ranks = 4 }, { name = "Knowledge (Nobility and Royalty)", is_type = false, min_ranks = 4 }, { name = "Ride", is_type = false, min_ranks = 6 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }, { kind = "name", value = "Mounted Combat (3.0e)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ride-By Attack" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spirited Charge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Heavy Lance)" }, { kind = "name", value = "Weapon Focus (Light Lance)" }, { kind = "name", value = "Weapon Focus (Lance)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Longsword)" }, { kind = "name", value = "Weapon Focus (Bastard Sword)" }, { kind = "name", value = "Weapon Focus (Greatsword)" }, { kind = "name", value = "Weapon Focus (Short Sword)" }, { kind = "name", value = "Weapon Focus (Scimitar)" }, { kind = "name", value = "Weapon Focus (Rapier)" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, all types of armor, and shields (special entry: own masterwork heavy armor and masterwork large shield)." },
+  { level = 1, name = "Courtly Knowledge, Tall in the Saddle +1, Mounted Lance +1 & Ride Bonus +2", summary = "Errata: +2 bonus on Knowledge (Nobility and Royalty) checks; +1 bonus on Ride checks with Mounted Combat (+1 every odd level to +5 at 9th); +1 mounted lance attack (+1 every odd level to +5 at 9th); +2 competence on Ride (+3 at 4th, +4 at 6th, +5 at 8th, +6 at 10th)." },
+  { level = 2, name = "Deadly Charge 1/day & Mounted Sword +1", summary = "1/day (+1/day every even level to 5/day at 10th) deal triple melee damage on a mounted charge (quadruple with a lance; supersedes Spirited Charge); +1 mounted sword attack (+1 every even level to +5 at 10th)." },
+  { level = 3, name = "Burst of Speed (Ex), Tall in the Saddle +2 & Mounted Lance +2", summary = "Double mount's charge distance (1/day safe; each extra daily use forces mount Will DC 20 after charge or take 2d6 damage); Tall in the Saddle +2; mounted lance +2." },
+  { level = 4, name = "Deadly Charge 2/day, Mounted Sword +2 & Ride Bonus +3", summary = "Deadly Charge 2/day; mounted sword +2; Ride competence +3." },
+  { level = 5, name = "Tall in the Saddle +3 & Mounted Lance +3", summary = "Tall in the Saddle +3 and mounted lance +3." },
+  { level = 6, name = "Full Mounted Attack, Deadly Charge 3/day, Sword +3 & Ride +4", summary = "Take a full melee attack action even when mount moves more than 5 ft. (up to its speed); Deadly Charge 3/day; mounted sword +3; Ride +4." },
+  { level = 7, name = "Tall in the Saddle +4 & Mounted Lance +4", summary = "Tall in the Saddle +4 and mounted lance +4." },
+  { level = 8, name = "Deadly Charge 4/day, Mounted Sword +4 & Ride Bonus +5", summary = "Deadly Charge 4/day; mounted sword +4; Ride competence +5." },
+  { level = 9, name = "Tall in the Saddle +5 & Mounted Lance +5", summary = "Tall in the Saddle +5 and mounted lance +5." },
+  { level = 10, name = "Deadly Charge 5/day, Mounted Sword +5 & Ride Bonus +6", summary = "Deadly Charge 5/day (5x lance damage at 10th); mounted sword +5; Ride competence +6." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy", "tower"] },
+]
+
+[[classes]]
+id = "Devoted Defender"
+name = "Devoted Defender"
+zh_name = "忠诚卫士"
+description = "10-level bodyguard prestige class stepping into Harm's Way to intercept attacks on a designated charge while countering with Defensive Strike AoOs and Deflect Attack parries."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 2
+class_skills = ["Climb", "Innuendo", "Jump", "Listen", "Profession", "Search", "Sense Motive", "Spot"]
+page = 13
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Search", is_type = false, min_ranks = 4 }, { name = "Sense Motive", is_type = false, min_ranks = 4 }, { name = "Spot", is_type = false, min_ranks = 4 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Alertness" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, all types of armor, and shields." },
+  { level = 1, name = "Harm's Way & AC Bonus +1", summary = "Select 1 charge at initiative (fixed for the encounter); whenever within 5 ft. of your charge, declare before an attack roll to swap places and take the attack yourself; +1 dodge AC while actively protecting charge (+1 every odd level to +5 at 9th)." },
+  { level = 2, name = "Defensive Strike +0", summary = "Make an attack of opportunity against any adjacent opponent who attacks your charge in melee (+1 bonus on this AoO at 4th, +2 at 6th, +3 at 8th, +4 at 10th)." },
+  { level = 3, name = "Deflect Attack +1 & AC Bonus +2", summary = "1/round while aware, not flat-footed, holding a melee weapon or shield, and within 5 ft. of your charge, make an opposed attack roll (+1 competence at 3rd, +2 at 5th, +3 at 7th, +4 at 9th) to parry a melee attack against your charge; dodge AC +2." },
+  { level = 4, name = "Defensive Strike +1", summary = "Defensive Strike attack bonus rises to +1." },
+  { level = 5, name = "Deflect Attack +2 & AC Bonus +3", summary = "Deflect Attack competence +2; protective dodge AC +3." },
+  { level = 6, name = "Defensive Strike +2", summary = "Defensive Strike attack bonus rises to +2." },
+  { level = 7, name = "Deflect Attack +3 & AC Bonus +4", summary = "Deflect Attack competence +3; protective dodge AC +4." },
+  { level = 8, name = "Defensive Strike +3", summary = "Defensive Strike attack bonus rises to +3." },
+  { level = 9, name = "Deflect Attack +4 & AC Bonus +5", summary = "Deflect Attack competence +4; protective dodge AC +5." },
+  { level = 10, name = "Defensive Strike +4", summary = "Defensive Strike attack bonus reaches +4." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy", "tower"] },
+]
+
+[[classes]]
+id = "Drunken Master (3.0e)"
+name = "Drunken Master (3.0e)"
+zh_name = "醉拳大师 (3.0e)"
+description = "3.0e Printing: Full-BAB martial artist advancing unarmed damage (1d8 to 1d12) and speed (50 to 80 ft.) while channeling alcohol into Str/Con boosts, Drunken Rage, improvised weapons, Lurch feints, and fire breath."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Balance", "Bluff", "Climb", "Craft", "Escape Artist", "Hide", "Jump", "Listen", "Move Silently", "Perform", "Profession", "Swim", "Tumble"]
+page = 14
+requirements = [
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Tumble", is_type = false, min_ranks = 6 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }, { kind = "name", value = "Dodge (3.0e)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Great Fortitude" }], excluded = [], min_count = 1 } },
+  { special_ability = { prefixes = ["Evasion"], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Drink Like a Demon, Bottle Proficiency, Unarmed 1d8 & Speed 50 ft.", summary = "Ex: Move-equivalent drink in combat imposes -1 Dex/-1 Int/-1 Wis (metabolized 1/hr) and grants +1 Str or Con until end of combat while retaining original Dex for AC, Ref, and Tumble; fight with bottles (1d6 bludgeoning then 1d4 slashing) and tankards (1d6) at unarmed BAB/rate; Medium unarmed 1d8, speed 50 ft. (Monks may freely multiclass)." },
+  { level = 2, name = "Stagger", summary = "Charge along non-straight paths up to 2x speed; DC 15 Tumble check prevents movement AoOs during the charge." },
+  { level = 3, name = "Swaying Waist & Speed 60 ft.", summary = "+2 dodge bonus to AC against 1 chosen foe (supersedes Dodge); base speed 60 ft." },
+  { level = 4, name = "Improvised Weapons & AC Bonus +2", summary = "Wield furniture, ladders (reach), chairs (+2 disarm), or tables (improvised tower shield) for 1d6 damage at favorable unarmed attack rate; +2 class AC bonus." },
+  { level = 5, name = "Drunken Rage & Unarmed 1d10", summary = "Ex: Rage (+4 Str, +4 Con, +2 morale Will, -2 AC) for new Con mod + drinks consumed rounds (supersedes Drink Like a Demon Str/Con bonuses); Medium unarmed 1d10." },
+  { level = 6, name = "Lurch & Speed 70 ft.", summary = "Feint in combat (Bluff vs. Sense Motive) as a move-equivalent action with a +4 competence bonus; base speed 70 ft." },
+  { level = 7, name = "Drunken Embrace", summary = "Ex: Initiate grapples without provoking AoOs and gain +4 competence bonus on all opposed grapple checks." },
+  { level = 8, name = "For Medicinal Purposes", summary = "Sp: Up to 3/day convert an alcoholic drink into a self-only Potion of Cure Moderate Wounds without ability penalties/bonuses." },
+  { level = 9, name = "Corkscrew Rush, AC Bonus +3, Unarmed 1d12 & Speed 80 ft.", summary = "Leaping headbutt charge initiates free bull rush (no AoO), grants Power Attack for the rush, and stuns on hit (Will DC 17 + Wis mod; land prone on miss); +3 class AC, Medium unarmed 1d12, speed 80 ft." },
+  { level = 10, name = "Breath of Flame", summary = "Sp: Expend 1 ingested drink to breathe a 20-ft. cone of 3d12 fire damage (Reflex DC 18 half)." },
+]
+[classes.magic]
+
+[[classes]]
+id = "Duelist (3.0e)"
+name = "Duelist (3.0e)"
+zh_name = "决斗者 (3.0e)"
+description = "3.0e Original Printing: Agile unarmored blade master with buckler proficiency, uncapped 1st-level Int-to-AC Canny Defense, +1d6 to +3d6 Precise Strike starting at 2nd level, Acrobatic Attack, and Elaborate Parry."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Balance", "Bluff", "Escape Artist", "Jump", "Listen", "Perform", "Sense Motive", "Spot", "Tumble"]
+page = 17
+requirements = [
+  { total_bab = { min = 6 } },
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 3 }, { name = "Tumble", is_type = false, min_ranks = 5 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }, { kind = "name", value = "Dodge (3.0e)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mobility" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Finesse" }, { kind = "name", value = "Weapon Finesse (3.0e)" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons and the buckler, but no armor or other shields." },
+  { level = 1, name = "Canny Defense", summary = "When unarmored and wielding a melee weapon, add full Intelligence bonus (if any) to Dexterity bonus to AC (lost whenever denied Dexterity to AC)." },
+  { level = 2, name = "Precise Strike +1d6", summary = "Ex: Deal +1d6 precision damage with a one-handed piercing weapon when not attacking with an off-hand weapon (may still defend with off-hand weapon or buckler; +2d6 at 6th, +3d6 at 10th)." },
+  { level = 3, name = "Enhanced Mobility", summary = "When unarmored, gain +4 bonus to AC against AoOs provoked by moving out of or within threatened areas." },
+  { level = 4, name = "Grace", summary = "When unarmored, gain +2 competence bonus on all Reflex saving throws." },
+  { level = 5, name = "Acrobatic Attack", summary = "Ex: Gain +2 on attack and damage rolls when attacking by jumping at least 5 ft., jumping down at least 5 ft., or swinging on a rope/chandelier into an opponent." },
+  { level = 6, name = "Precise Strike +2d6", summary = "Precise Strike bonus damage increases to +2d6." },
+  { level = 7, name = "Elaborate Parry", summary = "Ex: Gain +1 dodge bonus to AC per Duelist class level when fighting defensively or using all-out defense in melee." },
+  { level = 8, name = "Improved Reaction +2", summary = "+2 bonus on initiative checks (stacks with Improved Initiative; rises to +4 at 10th)." },
+  { level = 9, name = "Deflect Arrows", summary = "Gain Deflect Arrows when wielding a one-handed piercing weapon (no free hand required)." },
+  { level = 10, name = "Precise Strike +3d6 & Improved Reaction +4", summary = "Precise Strike reaches +3d6 and Improved Reaction reaches +4." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = [], shields = ["buckler"] },
+]
+
+[[classes]]
+id = "Fist of Hextor"
+name = "Fist of Hextor"
+zh_name = "海克斯托铁拳"
+description = "10-level ruthless templar of Hextor wielding Brutal Strike attack/damage shifts, divine Strength Boosts, and terrifying Frightful Presence."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Climb", "Intimidate", "Knowledge (Religion)", "Profession", "Ride", "Sense Motive", "Spot"]
+page = 18
+requirements = [
+  { alignment = { allowed = ["LN", "LE", "NE"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 4 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 4 }, { name = "Spot", is_type = false, min_ranks = 4 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cleave" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, all armor, and shields (special entry: spiked gauntlet proficiency, worship Hextor, and survive induction)." },
+  { level = 1, name = "Brutal Strike +1", summary = "Ex: Declare at the start of each action to add +1 to either one attack roll or one damage roll (+2 at 4th, +3 at 7th, +4 at 10th)." },
+  { level = 2, name = "Strength Boost 1/day", summary = "Ex: Call upon Hextor for +4 Strength lasting 4 + class level rounds (2/day at 5th, 3/day at 8th)." },
+  { level = 3, name = "Frightful Presence 1/day", summary = "Ex: Free action during a dramatic act; non-Fists within 5 ft./level are frightened for 5d6 rounds or shaken on a Will save (DC 10 + class level + Cha mod; 2/day at 6th, 3/day at 9th)." },
+  { level = 4, name = "Brutal Strike +2", summary = "Brutal Strike bonus rises to +2." },
+  { level = 5, name = "Strength Boost 2/day", summary = "Strength Boost usable 2/day." },
+  { level = 6, name = "Frightful Presence 2/day", summary = "Frightful Presence usable 2/day." },
+  { level = 7, name = "Brutal Strike +3", summary = "Brutal Strike bonus rises to +3." },
+  { level = 8, name = "Strength Boost 3/day", summary = "Strength Boost usable 3/day." },
+  { level = 9, name = "Frightful Presence 3/day", summary = "Frightful Presence usable 3/day." },
+  { level = 10, name = "Brutal Strike +4", summary = "Brutal Strike bonus reaches +4." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = ["Spiked Gauntlet"], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy", "tower"] },
+]
+
+[[classes]]
+id = "Ghostwalker"
+name = "Ghostwalker"
+zh_name = "幽行客"
+description = "10-level mysterious nameless avenger drawing strength from Anonymity to inflict Painful Reckoning on past tormentors while slipping through Feign Death, Etherealness, and Shadow Walk."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Bluff", "Diplomacy", "Gather Information", "Intuit Direction", "Knowledge (Law)", "Listen", "Move Silently", "Profession", "Sense Motive", "Spot"]
+page = 20
+requirements = [
+  { alignment = { allowed = ["LG", "CG", "TN", "LE", "CE"] } },
+  { total_bab = { min = 6 } },
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 4 }, { name = "Move Silently", is_type = false, min_ranks = 4 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Toughness" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, light and medium armor, and shields." },
+  { level = 1, name = "Painful Reckoning, Resolute Aura & Anonymity", summary = "Lose >50% hp in an encounter and survive to gain +class level on AC, attack, and damage rolls in later clashes against those specific foes; +class level on Intimidate checks; foes who learn your name ignore Resolute Aura, halve Painful Reckoning, and block Feign Death/Etherealness/Shadow Walk within 100 ft." },
+  { level = 2, name = "Feign Death 1/day", summary = "Sp: Enter cataleptic state indistinguishable from death for 10 rounds/level (take half damage; immune to paralysis, poison, and energy drain until effect ends)." },
+  { level = 3, name = "Superior Iron Will", summary = "+2 bonus on all Will saving throws (stacks with Iron Will)." },
+  { level = 4, name = "Etherealness 1/day", summary = "Su: Become ethereal as Ethereal Jaunt for 1 round/level (2/day at 7th, 3/day at 10th)." },
+  { level = 5, name = "Shadow Walk 3/day", summary = "Sp: Shadow Walk up to 1 hr/level/day at 1 mile per (11 - class level) minutes, healing 3 hp/level per hour while shadow walking." },
+  { level = 7, name = "Etherealness 2/day", summary = "Etherealness usable 2/day." },
+  { level = 10, name = "Etherealness 3/day", summary = "Etherealness usable 3/day." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Gladiator"
+name = "Gladiator"
+zh_name = "角斗士"
+description = "10-level arena pit-fighter working spectators into a frenzy while tiring, feinting, poisoning, and bleeding opponents."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = ["Bluff", "Climb", "Craft", "Handle Animal", "Intimidate", "Jump", "Perform", "Ride", "Tumble"]
+page = 21
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 4 }, { name = "Perform", is_type = true, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Fighter" }], excluded = [], min_count = 2 } },
+]
+features = [
+  { level = 1, name = "Improved Feint", summary = "Feint in combat (Bluff) as a move-equivalent action." },
+  { level = 2, name = "Study Opponent +1", summary = "Take all-out defense to gain +1 dodge bonus to AC for the rest of the fight against any foe who attacks you in melee that round (+2 at 5th, +3 at 8th, +4 at 10th)." },
+  { level = 3, name = "Exhaust Opponent", summary = "Ex: Attack the same foe for 3+ consecutive rounds to force a Fortitude save (DC 15, +1 per round beyond 3rd) or deal 1d6 subdual/nonlethal damage." },
+  { level = 4, name = "Roar of the Crowd", summary = "Move-equivalent Perform check (DC 15) before 6+ noncombatant spectators grants +1 morale bonus on attack and damage rolls for the fight." },
+  { level = 5, name = "Study Opponent +2", summary = "Study Opponent dodge bonus rises to +2." },
+  { level = 6, name = "Improved Coup de Grace", summary = "Deliver melee coup de grace as a standard action, or take a full-round showy coup de grace to gain +2 morale bonus on attack rolls for the rest of the combat." },
+  { level = 7, name = "Poison Use", summary = "Trained in applying poison to weapons without risk of self-poisoning." },
+  { level = 8, name = "Study Opponent +3", summary = "Study Opponent dodge bonus rises to +3." },
+  { level = 9, name = "Make Them Bleed", summary = "Ex: Slashing weapon damage inflicts cumulative 1 point/round bleeding for 10 - target Con mod rounds (stops on Heal DC 15 or any cure spell; discernibly anatomic foes only)." },
+  { level = 10, name = "The Crowd Goes Wild & Study Opponent +4", summary = "While Roar of the Crowd is active, gain +2 morale damage on first hit and +2 more per consecutive damaging hit (resets to +2 on miss); Study Opponent +4." },
+]
+[classes.magic]
+
+[[classes]]
+id = "Halfling Outrider (3.0e)"
+name = "Halfling Outrider (3.0e)"
+zh_name = "半身人先遣骑手 (3.0e)"
+description = "3.0e Printing: d10 halfling mounted skirmisher gaining nonmagical mounted deflection AC, speed-doubling Defensive Rides, Reflex-based Deflect Attack parries for the mount, and Leap from the Saddle."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 2
+class_skills = ["Animal Empathy", "Handle Animal", "Listen", "Ride", "Search", "Spot"]
+page = 22
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Halfling" }, { kind = "name", value = "Halfling (3.0e)" }, { kind = "subtype", value = "Halfling" }], min_count = 1 } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Listen", is_type = false, min_ranks = 4 }, { name = "Ride", is_type = false, min_ranks = 6 }, { name = "Spot", is_type = false, min_ranks = 4 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Archery" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }, { kind = "name", value = "Mounted Combat (3.0e)" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, light armor, and shields (Errata restores +1/level full BAB)." },
+  { level = 1, name = "Mount, Alertness, Ride Bonus +2 & Mounted AC +1", summary = "Community warpony/steed provided free; +2 Listen and Spot; +2 competence on Ride; +1 nonmagical deflection bonus to AC while mounted (+1 every odd level to +5 at 9th)." },
+  { level = 2, name = "Defensive Ride 1/day", summary = "Ex: Free action when not attacking (lasts 3 + new Dex mod rounds; +1/day every even level to 5/day at 10th): rider gains +2 Dex and +4 dodge AC, mount gains 2x speed, +2 Will, and +4 dodge AC (winded -2 Str after until 10 min rest)." },
+  { level = 3, name = "Deflect Attack +1 & Mounted AC +2", summary = "Ex: 1/round holding melee weapon/shield while aware, make Reflex save (DC 20 + attacker's magic bonus, with +1 competence at 3rd, +2 at 7th, +3 at 9th) to parry a melee hit on your mount; mounted AC +2." },
+  { level = 4, name = "Defensive Ride 2/day", summary = "Defensive Ride usable 2/day." },
+  { level = 5, name = "Leap from the Saddle & Mounted AC +3", summary = "Ex: Handle Animal DC 20 free-action dismount when mount moves <=2x speed, allowing a full-attack charge against a threatened foe; mounted AC +3." },
+  { level = 6, name = "Defensive Ride 3/day", summary = "Defensive Ride usable 3/day." },
+  { level = 7, name = "Deflect Attack +2 & Mounted AC +4", summary = "Deflect Attack competence +2; mounted deflection AC +4." },
+  { level = 8, name = "Defensive Ride 4/day", summary = "Defensive Ride usable 4/day." },
+  { level = 9, name = "Deflect Attack +3 & Mounted AC +5", summary = "Deflect Attack competence +3; mounted deflection AC +5." },
+  { level = 10, name = "Defensive Ride 5/day", summary = "Defensive Ride usable 5/day." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Knight Protector of the Great Kingdom"
+name = "Knight Protector of the Great Kingdom"
+zh_name = "大王国护卫骑士"
+description = "10-level Greyhawk chivalric order knight gaining morale attack/damage Defensive Blows when shielding weaker charges, Shining Beacon fear-warding aura, Supreme Cleave, and No Mercy extra AoOs."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Diplomacy", "Intimidate", "Knowledge (Nobility and Royalty)", "Ride", "Spot"]
+page = 24
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { race_matches = { specs = [{ kind = "name", value = "Human" }, { kind = "name", value = "Half-Elf" }, { kind = "name", value = "Half-Elf (3.0e)" }, { kind = "subtype", value = "Dwarf" }, { kind = "subtype", value = "Elf" }], min_count = 1 } },
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Diplomacy", is_type = false, min_ranks = 6 }, { name = "Knowledge (Nobility and Royalty)", is_type = false, min_ranks = 4 }, { name = "Ride", is_type = false, min_ranks = 6 }], min_count = 3 } },
+  { armor_prof = { categories = ["heavy"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cleave" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Great Cleave" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }, { kind = "name", value = "Mounted Combat (3.0e)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, all armor, and shields (special entry: gain order membership)." },
+  { level = 1, name = "Defensive Blow +2 & Shining Beacon", summary = "+2 morale bonus on melee attack and weapon damage rolls when protecting a weaker-HD or helpless creature (+3 at 4th, +4 at 7th, +5 at 10th); Su: allies within 10 ft. gain +4 morale bonus on saves vs. fear." },
+  { level = 2, name = "Best Effort +2 & Iron Will", summary = "Ex: 1/day declare before rolling to gain +2 bonus on one skill check (+3 at 5th, +4 at 8th, +5 at 10th); gain Iron Will as a bonus feat." },
+  { level = 3, name = "Supreme Cleave", summary = "Take a 5-ft. step between attacks when using Cleave or Great Cleave." },
+  { level = 4, name = "Defensive Blow +3", summary = "Defensive Blow morale bonus rises to +3." },
+  { level = 5, name = "Best Effort +3", summary = "Best Effort skill bonus rises to +3." },
+  { level = 6, name = "No Mercy (+1 AoO)", summary = "Make +1 extra attack of opportunity per round at full attack bonus (+2 at 9th)." },
+  { level = 7, name = "Defensive Blow +4", summary = "Defensive Blow morale bonus rises to +4." },
+  { level = 8, name = "Best Effort +4", summary = "Best Effort skill bonus rises to +4." },
+  { level = 9, name = "No Mercy (+2 AoOs)", summary = "Extra attacks of opportunity per round rise to +2." },
+  { level = 10, name = "Defensive Blow +5 & Best Effort +5", summary = "Defensive Blow +5 and Best Effort +5." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy", "tower"] },
+]
+
+[[classes]]
+id = "Lasher"
+name = "Lasher"
+zh_name = "鞭术师"
+description = "10-level whip specialist turning whips into lethal close-quarters and 15-ft. precision weapons with Whip Sneak Attack, Third Hand manipulation, Crack of Fate/Doom flurries, Stunning Snap, and Death Spiral."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 2
+class_skills = ["Balance", "Craft", "Escape Artist", "Intimidate", "Jump", "Spot", "Use Rope"]
+page = 25
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Craft (Leatherworking)", is_type = false, min_ranks = 2 }, { name = "Use Rope", is_type = false, min_ranks = 2 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Exotic Weapon Proficiency (Whip)" }, { kind = "name", value = "Exotic Weapon Proficiency" }, { kind = "name", value = "Exotic Weapon Proficiency (3.0e)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Whip)" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Close Combat, Wound, Whip Lash & Whip Sneak Attack +1d6", summary = "Attack in threatened squares with whip/whip dagger without AoO; deal lethal damage with normal whip regardless of armor/natural armor; threaten and make AoOs within 5 ft. with whip; +1d6 Whip Sneak Attack within 15 ft. (+2d6 at 5th, +3d6 at 9th; stacks with Sneak Attack)." },
+  { level = 2, name = "Improved Trip & Third Hand", summary = "Gain Improved Trip with whip/whip dagger (no Expertise required); use whip within 15 ft. to flick switches (DC 15), retrieve <=20 lb. items to off hand (DC 20), lash projections/swing chasms (DC 22, -5 Climb DC), or arrest falls." },
+  { level = 3, name = "Crack of Fate", summary = "Full attack with whip/whip dagger grants 1 extra attack at highest BAB with a -2 penalty on all attacks in the round." },
+  { level = 4, name = "Lashing Whip (+2 Damage)", summary = "+2 damage bonus with whip and whip dagger (lethal or nonlethal; stacks with Weapon Specialization)." },
+  { level = 5, name = "Whip Sneak Attack +2d6", summary = "Whip Sneak Attack increases to +2d6." },
+  { level = 6, name = "Improved Disarm", summary = "Gain Improved Disarm with whip/whip dagger (treated as Medium weapon; may flick disarmed <=20 lb. weapon into off hand as move action via Third Hand)." },
+  { level = 7, name = "Stunning Snap", summary = "1/round (max class level/day) declare stun before whip attack: struck foe saves (Fort DC 10 + class level + Str mod) in addition to taking damage or is stunned 1 round." },
+  { level = 8, name = "Crack of Doom", summary = "Supersedes Crack of Fate: full attack with whip/whip dagger grants 2 extra attacks at highest BAB with a -4 penalty on all attacks in the round." },
+  { level = 9, name = "Whip Sneak Attack +3d6", summary = "Whip Sneak Attack reaches +3d6." },
+  { level = 10, name = "Death Spiral 1/day", summary = "Su: 1/day spin whip in 15-ft. radius (sparing chosen allies); foes fail Reflex save (DC = attack roll) to be stunned 1d4+1 rounds, and stunned foes fail Fort DC 18 to become helpless 1d4-1 (min 1) rounds." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = ["Whip"], armor = [], shields = [] },
+]

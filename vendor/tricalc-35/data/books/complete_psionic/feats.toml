@@ -1,0 +1,1061 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Psionic & Racial Psionic Feats (Chapter 3, pp. 49–59)
+# ==============================================================================
+
+[[feats]]
+id = "Dazzling Energy"
+name = "Dazzling Energy"
+feat_types = ["Psionic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Privileged Energy" }], excluded = [], min_count = 1 } },
+]
+summary = "Requires knowing Energy Missile and Privileged Energy. Single-target energy powers matching your Privileged Energy type dazzle the struck target for 1 minute (-1 attack, Search, Spot; sightless immune)."
+page = 49
+
+[[feats]]
+id = "Deep Vision"
+name = "Deep Vision"
+feat_types = ["Psionic"]
+requirements = [
+  { vision = { specs = [{ kind = "Darkvision", distance = { min = 1 } }], min_count = 1 } },
+]
+summary = "While psionically focused, permanent natural/racial/class darkvision range increases by +30 ft."
+page = 49
+
+[[feats]]
+id = "Dire Flail Mind Blade"
+name = "Dire Flail Mind Blade"
+feat_types = ["Psionic"]
+requirements = [
+  { special_ability = { prefixes = ["Mind Blade"], min_count = 1 } },
+  { special_ability = { prefixes = ["Shape Mind Blade"], min_count = 1 } },
+]
+summary = "Add dire flail (sized for you, with proficiency) to your Shape Mind Blade options."
+page = 49
+
+[[feats]]
+id = "Dire Stun"
+name = "Dire Stun"
+feat_types = ["Psionic"]
+summary = "Stunning Attack lurk augment gains +2 Fortitude save DC and +1 round stun duration."
+page = 49
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Lurk", min_level = 1 } }], min_count = 1 } },
+  { ability_requirement = { category = "Feat", wanted = [{ kind = "name", value = "Lurk Augment, Extra" }], excluded = [], min_count = 1 } },
+]
+
+[[feats]]
+id = "Don Mantle"
+name = "Don Mantle"
+feat_types = ["Psionic"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Tap Mantle" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain the granted ability of one psionic mantle you have accessed with Tap Mantle (repeatable for different tapped mantles)."
+page = 49
+
+[[feats]]
+id = "Dromite Barrier"
+name = "Dromite Barrier"
+feat_types = ["Psionic", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Dromite" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dromite Ray" }], excluded = [], min_count = 1 } },
+  { hit_dice = { min = 3 } },
+]
+summary = "Expend a daily Dromite Energy Ray PLA use to create a 10-ft. x 10-ft. opaque energy wall lasting 1d4 rounds; creatures in or passing through take your Energy Ray damage (Reflex DC 10 + 1/2 HD + Con mod half)."
+page = 49
+
+[[feats]]
+id = "Dromite Ray"
+name = "Dromite Ray"
+feat_types = ["Psionic", "Racial"]
+repeatable = true
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Dromite" }], min_count = 1 } },
+]
+summary = "Gain +2 daily uses of your racial Energy Ray psi-like ability (repeatable)."
+page = 49
+
+[[feats]]
+id = "Duergar Expansion"
+name = "Duergar Expansion"
+feat_types = ["Psionic", "Racial"]
+repeatable = true
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Duergar" }, { kind = "subtype", value = "Dwarf" }], min_count = 1 } },
+]
+summary = "Requires Duergar with racial Expansion PLA; gain +2 daily uses of Expansion (3/day on first selection; repeatable)."
+page = 49
+
+[[feats]]
+id = "Duergar Invisibility"
+name = "Duergar Invisibility"
+feat_types = ["Psionic", "Racial"]
+repeatable = true
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Duergar" }, { kind = "subtype", value = "Dwarf" }], min_count = 1 } },
+]
+summary = "Requires Duergar with racial Invisibility PLA; gain +2 daily uses of Invisibility (3/day on first selection; repeatable)."
+page = 49
+
+[[feats]]
+id = "Dwarven Urgrosh Mind Blade"
+name = "Dwarven Urgrosh Mind Blade"
+feat_types = ["Psionic"]
+requirements = [
+  { special_ability = { prefixes = ["Mind Blade"], min_count = 1 } },
+  { special_ability = { prefixes = ["Shape Mind Blade"], min_count = 1 } },
+]
+summary = "Add dwarven urgrosh (sized for you, with proficiency) to your Shape Mind Blade options."
+page = 49
+
+[[feats]]
+id = "Ectopic Form"
+name = "Ectopic Form"
+feat_types = ["Psionic", "Ectopic Form", "General"]
+repeatable = true
+summary = "Requires knowing Astral Construct. Unlock one specialized Ectopic Form template (Agile Loper, Alabaster Aerial, Amber Tunneler, Anathemic Carapace, Astral Aquan, Ebony Stinger, Emerald Gyre, or Iridescent Serpent) applicable when manifesting Astral Construct (repeatable for new forms; max 1 form per construct)."
+page = 50
+choice = { category = "FEAT", types = ["Ectopic Form"] }
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "EctopicFormAstralConstructActive", expression = "1" }, source = { source = "cp_w13", rule_id = "35e:cp_w13:feat:ectopic_form:ectopicformastralconstructactive", reason = "Complete Psionic p. 50" } },
+]
+
+[[feats]]
+id = "Ectopic Form (Agile Loper)"
+name = "Ectopic Form (Agile Loper)"
+feat_types = ["Psionic", "Ectopic Form"]
+summary = "Requires knowing Astral Construct. Shaped astral construct gains quadruped centaurlike form with +4 initiative and +20 ft. base land speed."
+page = 51
+
+[[feats]]
+id = "Ectopic Form (Alabaster Aerial)"
+name = "Ectopic Form (Alabaster Aerial)"
+feat_types = ["Psionic", "Ectopic Form"]
+summary = "Requires knowing Astral Construct. Shaped astral construct gains winged form with fly speed 20 ft. (average), rising to 30 ft. at 4th-level construct and 40 ft. at 7th-level construct."
+page = 51
+
+[[feats]]
+id = "Ectopic Form (Amber Tunneler)"
+name = "Ectopic Form (Amber Tunneler)"
+feat_types = ["Psionic", "Ectopic Form"]
+summary = "Requires knowing Astral Construct. Shaped astral construct gains many-legged form with burrow speed equal to its base land speed."
+page = 51
+
+[[feats]]
+id = "Ectopic Form (Anathemic Carapace)"
+name = "Ectopic Form (Anathemic Carapace)"
+feat_types = ["Psionic", "Ectopic Form"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Ectopic Form" }], excluded = [], min_count = 1 } },
+]
+summary = "Requires Ectopic Form (any) and Astral Construct. Scarab construct detonates when destroyed (or on your standard action within line of sight), dealing 1d6 + 1d6/construct HD damage to adjacent creatures (-1d6 per round after 1st; Reflex DC 10 + 1/2 construct HD half)."
+page = 51
+
+[[feats]]
+id = "Ectopic Form (Astral Aquan)"
+name = "Ectopic Form (Astral Aquan)"
+feat_types = ["Psionic", "Ectopic Form"]
+summary = "Requires knowing Astral Construct. Eel-like astral construct gains swim speed 60 ft. and tentacle slam attacks."
+page = 52
+
+[[feats]]
+id = "Ectopic Form (Ebony Stinger)"
+name = "Ectopic Form (Ebony Stinger)"
+feat_types = ["Psionic", "Ectopic Form"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Ectopic Form" }], excluded = [], min_count = 1 } },
+]
+summary = "Requires Ectopic Form (any) and Astral Construct. Spiderlike construct deals piercing tail damage plus 1 Con poison damage per hit (Fort DC 10 + 1/2 construct HD negates)."
+page = 52
+
+[[feats]]
+id = "Ectopic Form (Emerald Gyre)"
+name = "Ectopic Form (Emerald Gyre)"
+feat_types = ["Psionic", "Ectopic Form"]
+summary = "Requires knowing Astral Construct. Three-armed astral construct gains the Improved Grab (Menu B) special ability."
+page = 52
+
+[[feats]]
+id = "Ectopic Form (Iridescent Serpent)"
+name = "Ectopic Form (Iridescent Serpent)"
+feat_types = ["Psionic", "Ectopic Form"]
+summary = "Requires knowing Astral Construct. Serpentine astral construct gains resistance 10 to one chosen energy type (acid, cold, electricity, or fire) and matching energy-tinged slam."
+page = 52
+
+[[feats]]
+id = "Elan Repletion, Enhanced"
+name = "Elan Repletion, Enhanced"
+feat_types = ["Psionic", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Elan" }], min_count = 1 } },
+]
+summary = "Never need to eat or drink again without spending power points."
+page = 52
+
+[[feats]]
+id = "Elan Resilience, Enhanced"
+name = "Elan Resilience, Enhanced"
+feat_types = ["Psionic", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Elan" }], min_count = 1 } },
+]
+summary = "Elan Resilience immediate action reduces incoming damage by 4 hp per 1 PP spent (instead of 2 hp/PP)."
+page = 52
+
+[[feats]]
+id = "Elan Resistance, Enhanced"
+name = "Elan Resistance, Enhanced"
+feat_types = ["Psionic", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Elan" }], min_count = 1 } },
+]
+summary = "Elan Resistance immediate action (1 PP) grants +6 racial bonus on saving throws until start of next turn (instead of +4)."
+page = 52
+
+[[feats]]
+id = "Elan Retainment"
+name = "Elan Retainment"
+feat_types = ["Psionic", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Elan" }], min_count = 1 } },
+  { hit_dice = { min = 3 } },
+]
+summary = "Immediate action 1/day: spend 3 PP to retain psionic focus when taking an action that normally expends it."
+page = 52
+
+[[feats]]
+id = "Elemental Envoy"
+name = "Elemental Envoy"
+feat_types = ["Psionic"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (The Planes)", is_type = false, min_ranks = 1 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psicrystal Affinity" }], excluded = [], min_count = 1 } },
+]
+summary = "Acquire a scaling elemental steward (arctine [cold], emberling [fire], geodite [sonic], or tempestan [electricity]) in place of a psicrystal."
+page = 52
+
+[[feats]]
+id = "Energize Armor"
+name = "Energize Armor"
+feat_types = ["Psionic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Invest Armor" }], excluded = [], min_count = 1 } },
+]
+summary = "Immediate action + expend psionic focus: gain energy resistance 10 against the next energy attack or effect targeting you."
+page = 53
+
+[[feats]]
+id = "Enervation Endurance"
+name = "Enervation Endurance"
+feat_types = ["Psionic"]
+requirements = [
+  { special_ability = { prefixes = ["Psychic Enervation"], min_count = 1 } },
+]
+summary = "Psychic enervation drains PP equal to 1/2 your Wilder level (instead of full Wilder level); still dazed until end of next turn."
+page = 53
+
+[[feats]]
+id = "Enhanced Beneficence"
+name = "Enhanced Beneficence"
+feat_types = ["Psionic"]
+requirements = [
+  { special_ability = { prefixes = ["Psychic Aura"], min_count = 1 } },
+]
+summary = "Increase Divine Mind Psychic Aura radius by +5 ft."
+page = 53
+
+[[feats]]
+id = "Envoy Cognizance"
+name = "Envoy Cognizance"
+feat_types = ["Psionic"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (The Planes)", is_type = false, min_ranks = 1 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psicrystal Affinity" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Elemental Envoy" }], excluded = [], min_count = 1 } },
+]
+summary = "While your elemental envoy is adjacent to you, manifest powers matching its energy descriptor at +1 manifester level."
+page = 53
+
+[[feats]]
+id = "Euphoric Reduction"
+name = "Euphoric Reduction"
+feat_types = ["Psionic"]
+requirements = [
+  { special_ability = { prefixes = ["Surging Euphoria"], min_count = 1 } },
+]
+summary = "When triggering Surging Euphoria, optionally trade its attack/damage/save morale bonus for DR (3 x Surging Euphoria bonus)/— for the euphoria's duration."
+page = 53
+
+[[feats]]
+id = "Extra Aura"
+name = "Extra Aura"
+feat_types = ["Psionic"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Don Mantle" }], excluded = [], min_count = 1 } },
+  { special_ability = { prefixes = ["Psychic Aura"], min_count = 1 } },
+]
+summary = "Gain the Divine Mind psychic aura of one psionic mantle accessed via Don Mantle (repeatable for different donned mantles)."
+page = 54
+
+[[feats]]
+id = "Focused Perception"
+name = "Focused Perception"
+feat_types = ["Psionic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Blind-Fight" }], excluded = [], min_count = 1 } },
+]
+summary = "Expend psionic focus to gain blindsense 60 ft. for 1 round."
+page = 54
+
+[[feats]]
+id = "Focused Shield"
+name = "Focused Shield"
+feat_types = ["Psionic"]
+requirements = [
+  { any = [
+    { shield_prof = { categories = ["light", "heavy", "buckler"] } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Shield Proficiency" }], excluded = [], min_count = 1 } },
+  ] },
+]
+summary = "While psionically focused and readying a proficient shield, increase its shield AC bonus by +1."
+page = 54
+
+[[feats]]
+id = "Focused Skill User"
+name = "Focused Skill User"
+feat_types = ["Psionic"]
+repeatable = true
+summary = "Choose 3 skills in which you have ranks; while psionically focused, gain +2 competence bonus on checks with those 3 skills (repeatable for 3 new trained skills)."
+page = 54
+
+[[feats]]
+id = "Gestalt Anchor"
+name = "Gestalt Anchor"
+feat_types = ["Psionic"]
+requirements = [
+  { base_save = { save = "Will", min = 3 } },
+  { any = [
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Host" }], excluded = [], min_count = 1 } },
+    { race_matches = { specs = [{ kind = "name", value = "Kalashtar" }], min_count = 1 } },
+  ] },
+]
+summary = "While psionically focused within 60 ft. of another host or kalashtar ally, you and all host/kalashtar allies within 60 ft. gain +2 insight on initiative checks and Reflex saves."
+page = 54
+
+[[feats]]
+id = "Githyanki Charm"
+name = "Githyanki Charm"
+feat_types = ["Psionic", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Githyanki" }], min_count = 1 } },
+]
+summary = "Expend daily racial Psionic Daze PLA uses to use Psionic Charm instead (ML = max(1, floor(HD/2)))."
+page = 54
+
+[[feats]]
+id = "Githyanki Control"
+name = "Githyanki Control"
+feat_types = ["Psionic", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Githyanki" }], min_count = 1 } },
+]
+summary = "Expend daily racial Far Hand PLA uses to use Control Object instead (ML = max(1, floor(HD/2)))."
+page = 54
+
+[[feats]]
+id = "Githyanki Dismissal"
+name = "Githyanki Dismissal"
+feat_types = ["Psionic", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Githyanki" }], min_count = 1 } },
+]
+summary = "Expend daily racial Psionic Dimension Door PLA uses to use Psionic Dismissal instead (ML = max(1, floor(HD/2)))."
+page = 54
+
+[[feats]]
+id = "Githyanki Ectoform"
+name = "Githyanki Ectoform"
+feat_types = ["Psionic", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Githyanki" }], min_count = 1 } },
+]
+summary = "Expend daily racial Concealing Amorpha PLA uses to use Ectoplasmic Form instead (ML = max(1, floor(HD/2)))."
+page = 54
+
+[[feats]]
+id = "Githzerai Burst"
+name = "Githzerai Burst"
+feat_types = ["Psionic", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Githzerai" }], min_count = 1 } },
+]
+summary = "Expend daily racial Catfall PLA uses to use Burst instead (ML = max(1, floor(HD/2)))."
+page = 54
+
+[[feats]]
+id = "Githzerai Feedback"
+name = "Githzerai Feedback"
+feat_types = ["Psionic", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Githzerai" }], min_count = 1 } },
+]
+summary = "Expend daily racial Inertial Armor PLA uses to use Biofeedback instead (ML = max(1, floor(HD/2)))."
+page = 54
+
+[[feats]]
+id = "Githzerai Knock"
+name = "Githzerai Knock"
+feat_types = ["Psionic", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Githzerai" }], min_count = 1 } },
+]
+summary = "Expend daily racial Concussion Blast PLA uses to use Psionic Knock instead (ML = max(1, floor(HD/2)))."
+page = 54
+
+[[feats]]
+id = "Githzerai Link"
+name = "Githzerai Link"
+feat_types = ["Psionic", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Githzerai" }], min_count = 1 } },
+]
+summary = "Expend daily racial Psionic Daze PLA uses to use Mindlink instead (ML = max(1, floor(HD/2)))."
+page = 55
+
+[[feats]]
+id = "Half-Giant Stomp"
+name = "Half-Giant Stomp"
+feat_types = ["Psionic", "Racial"]
+repeatable = true
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Half-Giant" }], min_count = 1 } },
+]
+summary = "Gain +2 daily uses of your racial Stomp psi-like ability (3/day on first selection; repeatable)."
+page = 55
+
+[[feats]]
+id = "Half-Giant Thunderer"
+name = "Half-Giant Thunderer"
+feat_types = ["Psionic", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Half-Giant" }], min_count = 1 } },
+]
+summary = "Manifester level for racial Stomp psi-like ability equals full character level (instead of 1/2 HD)."
+page = 55
+
+[[feats]]
+id = "Instinctive Consummator"
+name = "Instinctive Consummator"
+feat_types = ["Psionic"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cleave" }], excluded = [], min_count = 1 } },
+]
+summary = "When you threaten a critical hit against a living foe in melee, expend psionic focus to automatically confirm the critical hit."
+page = 55
+
+[[feats]]
+id = "Invest Armor"
+name = "Invest Armor"
+feat_types = ["Psionic"]
+summary = "Requires proficiency with worn armor. Immediate action before an attack roll is resolved + expend psionic focus: increase worn armor's AC bonus by +3 against that attack."
+page = 55
+
+[[feats]]
+id = "Lurk Augment, Extra"
+name = "Lurk Augment, Extra"
+feat_types = ["Psionic"]
+summary = "Gain +3 daily uses of your Lurk Augment class feature."
+page = 55
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Lurk", min_level = 1 } }], min_count = 1 } },
+]
+
+[[feats]]
+id = "Lurk Augment, Ranged"
+name = "Lurk Augment, Ranged"
+feat_types = ["Psionic"]
+summary = "Apply eligible Lurk Augments (Additional Sneak Attack, Solid Strike, Ignore Concealment, Mental Assault, Deceptive Strike, Sneak Attack Undead, Ghost Touch, Aligned Attack, Sneak Attack Constructs, Planar Attack, Synaptic Disconnect) to ranged attacks within 30 ft."
+page = 55
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Lurk", min_level = 1 } }], min_count = 1 } },
+]
+
+[[feats]]
+id = "Lurk Master"
+name = "Lurk Master"
+feat_types = ["Psionic"]
+summary = "Treat Lurk level as +2 higher solely to determine which Lurk Augment options you can select."
+page = 55
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Lurk", min_level = 1 } }], min_count = 1 } },
+]
+
+[[feats]]
+id = "Maenad Fury"
+name = "Maenad Fury"
+feat_types = ["Psionic", "Racial"]
+repeatable = true
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Maenad" }], min_count = 1 } },
+]
+summary = "Gain +2 daily uses of your racial Outburst trait (3/day on first selection; repeatable)."
+page = 55
+
+[[feats]]
+id = "Maenad Scream"
+name = "Maenad Scream"
+feat_types = ["Psionic", "Racial"]
+repeatable = true
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Maenad" }], min_count = 1 } },
+]
+summary = "Gain +2 daily uses of your racial Energy Ray (sonic) psi-like ability (3/day on first selection; repeatable)."
+page = 55
+
+[[feats]]
+id = "Maenad Deafening Scream"
+name = "Maenad Deafening Scream"
+feat_types = ["Psionic", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Maenad" }], min_count = 1 } },
+]
+summary = "Racial Energy Ray (sonic) deals +1 damage per die (canceling sonic's -1/die) and deafens damaged targets for 2d6 rounds (Fort DC 10 + 1/2 HD + Con mod negates)."
+page = 55
+
+[[feats]]
+id = "Mantle Focus"
+name = "Mantle Focus"
+feat_types = ["Psionic"]
+repeatable = true
+summary = "Requires access to a psionic mantle. Add +1 to save DCs of all powers from one chosen mantle (stacks with Psionic Endowment; repeatable for new mantles)."
+page = 55
+
+[[feats]]
+id = "Mental Juggernaut"
+name = "Mental Juggernaut"
+feat_types = ["Psionic"]
+summary = "Gain +1 on saves against daze/stun effects (+2 while psionically focused); immediate action + expend psionic focus after failing a save against a daze or stun effect to ignore it."
+page = 56
+
+[[feats]]
+id = "Mind Cleave"
+name = "Mind Cleave"
+feat_types = ["Psionic"]
+requirements = [
+  { special_ability = { prefixes = ["Mind Blade"], min_count = 1 } },
+  { special_ability = { prefixes = ["Psychic Strike"], min_count = 1 } },
+]
+summary = "Dropping a foe (<=0 hp or slain) with your mind blade automatically recharges the blade with Psychic Strike."
+page = 56
+
+[[feats]]
+id = "Mind Empowerment"
+name = "Mind Empowerment"
+feat_types = ["Psionic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mind Cleave" }], excluded = [], min_count = 1 } },
+  { special_ability = { prefixes = ["Mind Blade"], min_count = 1 } },
+  { special_ability = { prefixes = ["Psychic Strike"], min_count = 1 } },
+]
+summary = "When Mind Cleave triggers on felling a foe, your next successful Psychic Strike within 3 rounds deals +1d8 extra damage."
+page = 56
+
+[[feats]]
+id = "Mind Strike, Focused"
+name = "Mind Strike, Focused"
+feat_types = ["Psionic"]
+requirements = [
+  { special_ability = { prefixes = ["Mind Blade"], min_count = 1 } },
+  { special_ability = { prefixes = ["Psychic Strike"], min_count = 1 } },
+]
+summary = "Expend psionic focus while imbuing your mind blade with Psychic Strike to add +1d8 damage to that Psychic Strike."
+page = 56
+
+[[feats]]
+id = "Mind Strike, Swift"
+name = "Mind Strike, Swift"
+feat_types = ["Psionic"]
+requirements = [
+  { special_ability = { prefixes = ["Mind Blade"], min_count = 1 } },
+  { special_ability = { prefixes = ["Psychic Strike"], min_count = 1 } },
+]
+summary = "Requires Psychic Strike +2d8. Imbue your mind blade with Psychic Strike as a swift action 1/day."
+page = 57
+
+[[feats]]
+id = "Orc Double Axe Mind Blade"
+name = "Orc Double Axe Mind Blade"
+feat_types = ["Psionic"]
+requirements = [
+  { special_ability = { prefixes = ["Mind Blade"], min_count = 1 } },
+  { special_ability = { prefixes = ["Shape Mind Blade"], min_count = 1 } },
+]
+summary = "Add orc double axe (sized for you, with proficiency) to your Shape Mind Blade options."
+page = 57
+
+[[feats]]
+id = "Postpone Enervation"
+name = "Postpone Enervation"
+feat_types = ["Psionic"]
+requirements = [
+  { special_ability = { prefixes = ["Psychic Enervation"], min_count = 1 } },
+  { special_ability = { prefixes = ["Wild Surge"], min_count = 1 } },
+]
+summary = "Requires Wild Surge +2 and Psychic Enervation. Delay onset of Psychic Enervation by up to 3 rounds (cannot Wild Surge again until endured)."
+page = 57
+
+[[feats]]
+id = "Practiced Manifester"
+name = "Practiced Manifester"
+feat_types = ["Psionic", "General"]
+repeatable = true
+summary = "Increase manifester level in one chosen manifesting class by +4 (capped at total Hit Dice; does not grant extra base PP or powers known; repeatable for different manifesting classes)."
+page = 57
+requirements = [
+  { skill_ranks = { specs = [{ name = "Psicraft", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+
+[[feats]]
+id = "Privileged Energy"
+name = "Privileged Energy"
+feat_types = ["Psionic"]
+summary = "Requires ability to manifest Energy Missile. Choose cold, electricity, fire, or sonic; powers you manifest dealing that energy damage deal +1 damage per die."
+page = 57
+
+[[feats]]
+id = "Psymbiot"
+name = "Psymbiot"
+feat_types = ["Psionic"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Psionics)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+]
+summary = "Requires ML 3rd+. While psionically focused within 10 ft. of another independent psionic creature with ML 3rd+, gain +2 on ability checks, skill checks, and saving throws."
+page = 57
+
+[[feats]]
+id = "Skin of the Construct"
+name = "Skin of the Construct"
+feat_types = ["Psionic"]
+summary = "Requires knowing Astral Construct. Expend psionic focus while manifesting Astral Construct to fuse it onto yourself instead, gaining 1d8 temporary hp (up to 1 hour) and one Menu A construct ability for the power's duration."
+page = 57
+
+[[feats]]
+id = "Stygian Archon"
+name = "Stygian Archon"
+feat_types = ["Psionic"]
+summary = "Requires knowing 2 negative-energy powers. While psionically focused, manifest powers that utilize, disrupt, or detect negative energy at +1 manifester level."
+page = 57
+
+[[feats]]
+id = "Synad Multitask, Enhanced"
+name = "Synad Multitask, Enhanced"
+feat_types = ["Psionic", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Synad" }], min_count = 1 } },
+]
+summary = "Gain +1 daily use of your racial Multitask trait (total 2/day, 1 PP each)."
+page = 58
+
+[[feats]]
+id = "Tap Mantle"
+name = "Tap Mantle"
+feat_types = ["Psionic"]
+repeatable = true
+summary = "Requires access to 1 psionic mantle. Unlock a new psionic mantle's power list for learning future class powers (does not grant its granted ability or aura; repeatable)."
+page = 58
+
+[[feats]]
+id = "Thri-Kreen Carapace"
+name = "Thri-Kreen Carapace"
+feat_types = ["Psionic", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Thri-kreen" }, { kind = "name", value = "Thri-Kreen" }], min_count = 1 } },
+]
+summary = "+1 natural armor bonus to AC."
+page = 58
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmorEnhancement", source = { source = "complete_psionic", reason = "Thri-Kreen Carapace" } } }, source = { source = "complete_psionic", reason = "Thri-Kreen Carapace" } },
+]
+
+[[feats]]
+id = "Thri-Kreen Claw"
+name = "Thri-Kreen Claw"
+feat_types = ["Psionic", "Racial"]
+repeatable = true
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Thri-kreen" }, { kind = "name", value = "Thri-Kreen" }], min_count = 1 } },
+]
+summary = "Gain +2 daily uses of racial Metaphysical Claw psi-like ability (3/day on first selection; repeatable)."
+page = 58
+
+[[feats]]
+id = "Thri-Kreen Displacement"
+name = "Thri-Kreen Displacement"
+feat_types = ["Psionic", "Racial"]
+repeatable = true
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Thri-kreen" }, { kind = "name", value = "Thri-Kreen" }], min_count = 1 } },
+]
+summary = "Gain +2 daily uses of racial Psionic Displacement psi-like ability (3/day on first selection; repeatable)."
+page = 58
+
+[[feats]]
+id = "Thri-Kreen Poison"
+name = "Thri-Kreen Poison"
+feat_types = ["Psionic", "Racial"]
+repeatable = true
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Thri-kreen" }, { kind = "name", value = "Thri-Kreen" }], min_count = 1 } },
+]
+summary = "Gain +2 daily uses of racial poison bite (3/day on first selection; repeatable)."
+page = 58
+
+[[feats]]
+id = "Two-Bladed Mind Blade"
+name = "Two-Bladed Mind Blade"
+feat_types = ["Psionic"]
+requirements = [
+  { special_ability = { prefixes = ["Mind Blade"], min_count = 1 } },
+  { special_ability = { prefixes = ["Shape Mind Blade"], min_count = 1 } },
+]
+summary = "Add two-bladed sword (sized for you, with proficiency) to your Shape Mind Blade options."
+page = 58
+
+[[feats]]
+id = "Volatile Escalation"
+name = "Volatile Escalation"
+feat_types = ["Psionic"]
+requirements = [
+  { special_ability = { prefixes = ["Volatile Mind"], min_count = 1 } },
+]
+summary = "While psionically focused with Volatile Mind active, telepathy powers targeting you cost the manifester +1d4 extra PP (stacks with Volatile Mind)."
+page = 58
+
+[[feats]]
+id = "Volatile Leech"
+name = "Volatile Leech"
+feat_types = ["Psionic"]
+requirements = [
+  { special_ability = { prefixes = ["Volatile Mind"], min_count = 1 } },
+]
+summary = "While psionically focused with Volatile Mind active, absorb the extra PP paid by foes manifesting telepathy powers on you into your PP reserve (up to normal maximum)."
+page = 58
+
+[[feats]]
+id = "Xeph Burst, Extra"
+name = "Xeph Burst, Extra"
+feat_types = ["Psionic", "Racial"]
+repeatable = true
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Xeph" }], min_count = 1 } },
+]
+summary = "Gain +2 daily uses of racial Burst ability (3/day on first selection; repeatable)."
+page = 59
+
+[[feats]]
+id = "Xeph Celerity"
+name = "Xeph Celerity"
+feat_types = ["Psionic", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Xeph" }], min_count = 1 } },
+]
+summary = "Swift action: expend 1 daily racial Burst use to make 1 extra attack at highest BAB during a full attack this round (instead of speed increase)."
+page = 59
+
+# ==============================================================================
+# General Feats (Chapter 3, p. 59)
+# ==============================================================================
+
+[[feats]]
+id = "Dorje Mastery"
+name = "Dorje Mastery"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Dorje" }], excluded = [], min_count = 1 } },
+]
+summary = "Requires Craft Dorje and ML 9th+. Powers activated from dorjes are treated as augmented by +4 PP (or +2 save DC if non-augmentable)."
+page = 59
+
+[[feats]]
+id = "Dual Dorje"
+name = "Dual Dorje"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Dorje" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+]
+summary = "Full-round action with two dorjes in hand: activate both a primary dorje (1 charge) and a secondary dorje (expends 2 charges)."
+page = 59
+
+[[feats]]
+id = "Hostile Mind, Improved"
+name = "Hostile Mind, Improved"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CHA", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Hostile Mind" }], excluded = [], min_count = 1 } },
+]
+summary = "Requires non-psionic character (0 PP reserve). Foes targeting you with Telepathy powers/PLAs face Will DC 10 + 1/2 character level + Cha mod or take +2d6 damage (4d6 total with Hostile Mind)."
+page = 59
+
+[[feats]]
+id = "Psionic Mastery"
+name = "Psionic Mastery"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { spell_type = { specs = [{ spell_type = "Psionic", min_level = 1 }], count = 1 } },
+    { special_ability = { prefixes = ["Psi-Like"], min_count = 1 } },
+  ] },
+]
+summary = "Take 10 on manifester level checks."
+page = 59
+
+# ==============================================================================
+# Host Feats (Chapter 3, p. 60)
+# ==============================================================================
+
+[[feats]]
+id = "Aggressive Mind"
+name = "Aggressive Mind"
+feat_types = ["Host"]
+summary = "Host a psionic entity granting 1/day Mind Thrust or Psionic Daze as a psi-like ability (shared 1/day limit; ML = max(1, floor(HD/2)), save DC 11 + highest mental mod)."
+page = 60
+
+[[feats]]
+id = "Antagonist"
+name = "Antagonist"
+feat_types = ["Host"]
+summary = "Host a psionic entity granting 1/day Energy Ray or Crystal Shard as a psi-like ability (shared 1/day limit; ML = max(1, floor(HD/2)), save DC 11 + highest mental mod)."
+page = 60
+
+[[feats]]
+id = "Defensive Shell"
+name = "Defensive Shell"
+feat_types = ["Host"]
+summary = "Host a psionic entity granting 1/day Force Screen or Empty Mind as a psi-like ability (shared 1/day limit; ML = max(1, floor(HD/2)), save DC 11 + highest mental mod)."
+page = 60
+
+[[feats]]
+id = "Host Focus"
+name = "Host Focus"
+feat_types = ["Host"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Host" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain +1 daily psi-like ability use from one of your Host feats (total 2/day across its two options)."
+page = 60
+
+[[feats]]
+id = "Pacifist"
+name = "Pacifist"
+feat_types = ["Host"]
+summary = "Host a psionic entity granting 1/day Deaden Blow or Entangling Ectoplasm as a psi-like ability (shared 1/day limit; ML = max(1, floor(HD/2)), save DC 11 + highest mental mod)."
+page = 60
+
+[[feats]]
+id = "Spiritual Force"
+name = "Spiritual Force"
+feat_types = ["Host"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Host" }], excluded = [], min_count = 1 } },
+  { special_ability = { prefixes = ["Mind Blade"], min_count = 1 } },
+]
+summary = "Expend psionic focus to add Charisma bonus (if positive) to mind blade damage rolls for 1 round."
+page = 60
+
+[[feats]]
+id = "Strength of Two"
+name = "Strength of Two"
+feat_types = ["Host"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Host" }], excluded = [], min_count = 1 } },
+]
+summary = "While psionically focused with >=1 PP, gain +1 insight on Will saves; immediate action + expend focus + 1 PP increases this to +5 insight on Will saves for 1 round."
+page = 60
+
+[[feats]]
+id = "Telepathic Affinity"
+name = "Telepathic Affinity"
+feat_types = ["Host"]
+summary = "Host a psionic entity granting 1/day Mindlink or Detect Psionics as a psi-like ability (shared 1/day limit; ML = max(1, floor(HD/2)), save DC 11 + highest mental mod)."
+page = 60
+
+# ==============================================================================
+# Illithid Heritage Feats (Chapter 3, pp. 61–62)
+# ==============================================================================
+
+[[feats]]
+id = "Illithid Heritage"
+name = "Illithid Heritage"
+feat_types = ["Psionic", "Illithid Heritage", "General"]
+summary = "Requires PP reserve >= 1. Intimidate is always a class skill; gain +max(1, floor(IllithidFeats/2)) bonus on saving throws against spells, powers, SLAs, and PLAs."
+page = 62
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "IllithidHeritageSaveBonus", expression = "1" }, source = { source = "cp_w13", rule_id = "35e:cp_w13:feat:illithid_heritage:illithidheritagesavebonus", reason = "Complete Psionic p. 62" } },
+]
+
+[[feats]]
+id = "Illithid Blast"
+name = "Illithid Blast"
+feat_types = ["Psionic", "Illithid Heritage", "General"]
+summary = "Requires Illithid Heritage, 2 other Illithid feats, and ML 5th+. Standard action 1/day + expend psionic focus + spend PP: unleash 15-ft. cone Mind Blast (Will DC 10 + 1/2 HD + Cha mod or stunned 1d4 rounds)."
+page = 61
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Illithid Heritage" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "IllithidBlastMindBlastActive", expression = "1" }, source = { source = "cp_w13", rule_id = "35e:cp_w13:feat:illithid_blast:illithidblastmindblastactive", reason = "Complete Psionic p. 61" } },
+]
+
+[[feats]]
+id = "Illithid Compulsion"
+name = "Illithid Compulsion"
+feat_types = ["Psionic", "Illithid Heritage"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Illithid Heritage" }], excluded = [], min_count = 1 } },
+]
+summary = "+1 manifester level and +1 save DC on all [Compulsion] psionic powers you manifest."
+page = 61
+
+[[feats]]
+id = "Illithid Enthusiast"
+name = "Illithid Enthusiast"
+feat_types = ["Psionic", "Illithid Heritage"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Illithid Heritage" }], excluded = [], min_count = 1 } },
+]
+summary = "Affecting a foe with a [Compulsion] power grants a morale bonus = floor(PP spent / 2) on your next Concentration, Knowledge (Psionics), Psicraft, or Sense Motive check before end of next round."
+page = 61
+
+[[feats]]
+id = "Illithid Extraction"
+name = "Illithid Extraction"
+feat_types = ["Psionic", "Illithid Heritage"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Illithid Heritage" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Illithid Grapple" }], excluded = [], min_count = 1 } },
+]
+summary = "Requires 4 selections of Illithid Grapple. Start turn with all 4 tentacles attached to a helpless/stunned living foe and succeed on a full-round grapple check (provokes AoO) to deal 2d4 Int damage (slaying at Int 0) and gain non-stacking temporary PP = Int damage dealt for 1 hour."
+page = 61
+
+[[feats]]
+id = "Illithid Grapple"
+name = "Illithid Grapple"
+feat_types = ["Psionic", "Illithid Heritage", "General"]
+repeatable = true
+summary = "Gain 1 natural facial tentacle attack (1d4 bludgeoning, Weapon Finesse eligible, Improved Grab vs. targets within 1 size category; selectable up to 4 times for up to 4 tentacles)."
+page = 61
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Illithid Heritage" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "IllithidGrappleTentacleCount", expression = "1" }, source = { source = "cp_w13", rule_id = "35e:cp_w13:feat:illithid_grapple:illithidgrappletentaclecount", reason = "Complete Psionic p. 61" } },
+]
+
+[[feats]]
+id = "Illithid Legacy"
+name = "Illithid Legacy"
+feat_types = ["Psionic", "Illithid Heritage"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Illithid Heritage" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Illithid Heritage" }], excluded = [], min_count = 2 } },
+]
+summary = "Requires Illithid Heritage, 1 other Illithid feat, and ML 3rd+. Add Psionic Charm and Read Thoughts to your powers known."
+page = 62
+
+[[feats]]
+id = "Illithid Legacy, Greater"
+name = "Illithid Legacy, Greater"
+feat_types = ["Psionic", "Illithid Heritage"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Illithid Heritage" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Illithid Legacy" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Illithid Heritage" }], excluded = [], min_count = 3 } },
+]
+summary = "Requires Illithid Legacy, 1 other Illithid feat, and ML 7th+. Add Dispel Psionics and Psionic Dominate to your powers known."
+page = 62
+
+[[feats]]
+id = "Illithid Skin"
+name = "Illithid Skin"
+feat_types = ["Psionic", "Illithid Heritage", "General"]
+repeatable = true
+summary = "Increase natural armor bonus by +1 (selectable up to 3 times for +3 natural armor)."
+page = 62
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Illithid Heritage" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmorEnhancement", source = { source = "complete_psionic", reason = "Illithid Skin" } } }, source = { source = "complete_psionic", reason = "Illithid Skin" } },
+  { phase = "feat", action = { action = "define_variable", name = "IllithidSkinNaturalArmorBonus", expression = "1" }, source = { source = "cp_w13", rule_id = "35e:cp_w13:feat:illithid_skin:illithidskinnaturalarmorbonus", reason = "Complete Psionic p. 63" } },
+]
+
+[[feats]]
+id = "Knockdown Power"
+name = "Knockdown Power"
+feat_types = ["Metapsionic"]
+summary = "Expend psionic focus + 2 PP: area powers allowing a Reflex save knock targets prone (or force flyers down 10 ft.) if they fail their Reflex save against damage."
+page = 62
+
+[[feats]]
+id = "Linked Power"
+name = "Linked Power"
+feat_types = ["Metapsionic", "Psionic", "General"]
+summary = "Expend psionic focus + pay the PP cost of a second power (total PP <= ML): manifest the first power normally this round, and the linked power manifests automatically on the same target/area next round with zero action cost."
+page = 62
+
+[[feats]]
+id = "Metapower"
+name = "Metapower"
+feat_types = ["Metapsionic"]
+repeatable = true
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 1 }], count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metapsionic" }], excluded = [], min_count = 1 } },
+]
+summary = "Permanently pair one known psionic power with one known metapsionic feat; reduce the metapsionic PP cost of that pair by 2 PP (min +0 PP; still requires psionic focus expenditure; repeatable)."
+page = 63
+
+[[feats]]
+id = "Paraelemental Power"
+name = "Paraelemental Power"
+feat_types = ["Metapsionic"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Privileged Energy" }], excluded = [], min_count = 1 } },
+]
+summary = "Expend psionic focus + 2 PP on a damaging power of your Privileged Energy type to add a paraelemental rider on failed save (Fort negates if no base save): Ice [cold] restricts to 1 move or standard action for 1 round; Magma [fire] +2d6 fire next round; Ooze [electricity] entangles 1 round; Smoke [sonic] coughing restricts breathing foes to 1 move or standard action for 1 round."
+page = 63
+
+[[feats]]
+id = "Phrenic Leech"
+name = "Phrenic Leech"
+feat_types = ["Metapsionic"]
+summary = "Expend psionic focus + 2 PP on a single-target power with a save: on a failed save, target loses 1d6 PP and you gain 1 PP (up to normal maximum)."
+page = 63
+
+[[feats]]
+id = "Stygian Power"
+name = "Stygian Power"
+feat_types = ["Metapsionic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Stygian Archon" }], excluded = [], min_count = 1 } },
+]
+summary = "Expend psionic focus + 2 PP on a negative-level-bestowing power: living creatures gaining a negative level must make a Will save (at power's DC) or be shaken for 1 minute [Mind-Affecting, Fear]."
+page = 64
+
+[[feats]]
+id = "Transdimensional Power"
+name = "Transdimensional Power"
+feat_types = ["Metapsionic"]
+summary = "Expend psionic focus (+0 PP): power has full normal effect against incorporeal, ethereal, shadow-plane, blinking, and extradimensional targets within its area."
+page = 64

@@ -1,0 +1,591 @@
+format = "gladius.module"
+
+# Pathfinder 1e Advanced Class Guide Hybrid Classes (8):
+# Arcanist, Bloodrager, Brawler, Hunter, Shaman, Skald, Swashbuckler, Warpriest
+
+[[classes]]
+id = "Arcanist"
+name = "Arcanist"
+zh_name = "奥术师"
+description = "PF1 ArcanistHybrid 9-level arcane caster combining daily spellbook preparation of distinct spells with spontaneous casting from shared level slots, Arcane Reservoir, and Arcanist Exploits (Quick Study, Metamixing)."
+kind = "base"
+class_family = "arcanist"
+hit_die = 6
+max_level = 20
+requires_spellbook = true
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Appraise", "Craft (Alchemy)", "Fly", "Knowledge (Arcana)", "Knowledge (Dungeoneering)", "Knowledge (Engineering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility)", "Knowledge (Planes)", "Knowledge (Religion)", "Linguistics", "Profession", "Spellcraft", "Use Magic Device"]
+page = 8
+features = [
+  { level = 1, anchor = "arcane_reservoir", name = "Arcane Reservoir, Arcanist Exploit (1st), Cantrips & Consume Spells", summary = "ArcanistHybrid preparation/spontaneous cast loop; Arcane Reservoir (max 3 + level, daily 3 + 1/2 level) boosts CL/DC by +1 or fuels exploits." },
+  { level = 3, anchor = "arcanist_exploit_3", name = "Arcanist Exploit (3rd)", summary = "Selects a second Arcanist Exploit (such as Quick Study or Metamixing)." },
+  { level = 5, anchor = "arcanist_exploit_5", name = "Arcanist Exploit (5th)", summary = "Selects a third Arcanist Exploit." },
+  { level = 7, anchor = "arcanist_exploit_7", name = "Arcanist Exploit (7th)", summary = "Selects a fourth Arcanist Exploit." },
+  { level = 9, anchor = "arcanist_exploit_9", name = "Arcanist Exploit (9th)", summary = "Selects a fifth Arcanist Exploit." },
+  { level = 11, anchor = "greater_exploits", name = "Greater Exploits & Arcanist Exploit (11th)", summary = "Unlocks Greater Arcanist Exploits and selects a sixth exploit." },
+  { level = 13, anchor = "arcanist_exploit_13", name = "Arcanist Exploit (13th)", summary = "Selects a seventh Arcanist Exploit or Greater Exploit." },
+  { level = 15, anchor = "arcanist_exploit_15", name = "Arcanist Exploit (15th)", summary = "Selects an eighth Arcanist Exploit or Greater Exploit." },
+  { level = 17, anchor = "arcanist_exploit_17", name = "Arcanist Exploit (17th)", summary = "Selects a ninth Arcanist Exploit or Greater Exploit." },
+  { level = 19, anchor = "arcanist_exploit_19", name = "Arcanist Exploit (19th)", summary = "Selects a tenth Arcanist Exploit or Greater Exploit." },
+  { level = 20, anchor = "magical_supremacy", name = "Magical Supremacy", summary = "Casts prepared spells by spending Arcane Reservoir points instead of spell slots and boosts CL/DC without extra cost." },
+]
+[classes.casting]
+ability = "INT"
+mode = "prepared"
+power = "arcane"
+slots = [
+  { level = 1, slots = [4, 2] },
+  { level = 2, slots = [5, 3] },
+  { level = 3, slots = [5, 4] },
+  { level = 4, slots = [6, 4, 2] },
+  { level = 5, slots = [6, 4, 3] },
+  { level = 6, slots = [7, 4, 4, 2] },
+  { level = 7, slots = [7, 4, 4, 3] },
+  { level = 8, slots = [8, 4, 4, 4, 2] },
+  { level = 9, slots = [8, 4, 4, 4, 3] },
+  { level = 10, slots = [9, 4, 4, 4, 4, 2] },
+  { level = 11, slots = [9, 4, 4, 4, 4, 3] },
+  { level = 12, slots = [9, 4, 4, 4, 4, 4, 2] },
+  { level = 13, slots = [9, 4, 4, 4, 4, 4, 3] },
+  { level = 14, slots = [9, 4, 4, 4, 4, 4, 4, 2] },
+  { level = 15, slots = [9, 4, 4, 4, 4, 4, 4, 3] },
+  { level = 16, slots = [9, 4, 4, 4, 4, 4, 4, 4, 2] },
+  { level = 17, slots = [9, 4, 4, 4, 4, 4, 4, 4, 3] },
+  { level = 18, slots = [9, 4, 4, 4, 4, 4, 4, 4, 4, 2] },
+  { level = 19, slots = [9, 4, 4, 4, 4, 4, 4, 4, 4, 3] },
+  { level = 20, slots = [9, 4, 4, 4, 4, 4, 4, 4, 4, 4] },
+]
+known = [
+  { level = 1, slots = [4, 2] },
+  { level = 2, slots = [5, 2] },
+  { level = 3, slots = [5, 3] },
+  { level = 4, slots = [6, 3, 1] },
+  { level = 5, slots = [6, 4, 2] },
+  { level = 6, slots = [7, 4, 2, 1] },
+  { level = 7, slots = [7, 5, 3, 2] },
+  { level = 8, slots = [8, 5, 3, 2, 1] },
+  { level = 9, slots = [8, 5, 4, 3, 2] },
+  { level = 10, slots = [9, 5, 4, 3, 2, 1] },
+  { level = 11, slots = [9, 5, 5, 4, 3, 2] },
+  { level = 12, slots = [9, 5, 5, 4, 3, 2, 1] },
+  { level = 13, slots = [9, 5, 5, 5, 4, 3, 2] },
+  { level = 14, slots = [9, 5, 5, 5, 4, 3, 2, 1] },
+  { level = 15, slots = [9, 5, 5, 5, 5, 4, 3, 2] },
+  { level = 16, slots = [9, 5, 5, 5, 5, 4, 3, 2, 1] },
+  { level = 17, slots = [9, 5, 5, 5, 5, 5, 4, 3, 2] },
+  { level = 18, slots = [9, 5, 5, 5, 5, 5, 4, 3, 2, 1] },
+  { level = 19, slots = [9, 5, 5, 5, 5, 5, 5, 4, 3, 2] },
+  { level = 20, slots = [9, 5, 5, 5, 5, 5, 5, 4, 3, 3] },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = [], shields = [] },
+]
+
+[[classes]]
+id = "Bloodrager"
+name = "Bloodrager"
+zh_name = "血怒者"
+description = "PF1 full-BAB Barbarian/Sorcerer hybrid channeling Bloodrage, Bloodline Powers, Blood Casting (4-level spontaneous arcane), and Damage Reduction."
+kind = "base"
+class_family = "bloodrager"
+hit_die = 10
+max_level = 20
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = ["Acrobatics", "Climb", "Craft (Weaponsmithing)", "Handle Animal", "Intimidate", "Knowledge (Arcana)", "Perception", "Ride", "Spellcraft", "Survival", "Swim"]
+page = 15
+feat_pools = [
+  { id = "pf1_bloodrager_bloodline_feat", name = "Bloodrager Bloodline Feat", levels = [6, 9, 12, 15, 18], allowed_types = ["Combat", "General"] },
+]
+features = [
+  { level = 1, anchor = "bloodrage", name = "Bloodline, Bloodline Power (1st), Bloodrage & Fast Movement", summary = "Bloodrage (+4 morale Str/Con, +2 Will, -2 AC) for 4 + Con mod rounds/day (+2/level); +10 ft. speed; 1st Bloodline Power." },
+  { level = 2, anchor = "uncanny_dodge", name = "Uncanny Dodge", summary = "Retains Dexterity bonus to AC when flat-footed." },
+  { level = 3, anchor = "blood_sanctuary", name = "Blood Sanctuary", summary = "+2 saving throws against spells cast by self or allies." },
+  { level = 4, anchor = "blood_casting", name = "Blood Casting, Bloodline Power (4th) & Eschew Materials", summary = "Unlocks 4-level spontaneous Charisma arcane casting usable during Bloodrage without ASF in light/medium armor." },
+  { level = 5, anchor = "improved_uncanny_dodge", name = "Improved Uncanny Dodge", summary = "Cannot be flanked except by a rogue 4+ levels higher." },
+  { level = 6, anchor = "bloodline_feat_6", name = "Bloodline Feat (6th)", summary = "Selects a bonus feat from the chosen Bloodrager bloodline." },
+  { level = 7, anchor = "damage_reduction_1", name = "Bloodline Spell (1st) & Damage Reduction 1/—", summary = "Learns 1st-level bloodline spell and gains DR 1/— (+1 every 3 levels)." },
+  { level = 8, anchor = "bloodline_power_8", name = "Bloodline Power (8th)", summary = "Gains 8th-level Bloodline Power (swappable for 2 Rage Powers via Primalist)." },
+  { level = 9, anchor = "bloodline_feat_9", name = "Bloodline Feat (9th)", summary = "Selects a second Bloodline bonus feat." },
+  { level = 10, anchor = "damage_reduction_2", name = "Bloodline Spell (2nd) & Damage Reduction 2/—", summary = "Learns 2nd-level bloodline spell and DR rises to 2/—." },
+  { level = 11, anchor = "greater_bloodrage", name = "Greater Bloodrage", summary = "Bloodrage increases to +6 Str/Con, +3 Will, and allows a free-action self spell on entering bloodrage." },
+  { level = 12, anchor = "bloodline_power_12", name = "Bloodline Feat & Bloodline Power (12th)", summary = "Gains 12th-level Bloodline Power and third Bloodline bonus feat." },
+  { level = 13, anchor = "damage_reduction_3", name = "Bloodline Spell (3rd) & Damage Reduction 3/—", summary = "Learns 3rd-level bloodline spell and DR rises to 3/—." },
+  { level = 14, anchor = "indomitable_will", name = "Indomitable Will", summary = "+4 Will saves vs. enchantment spells while bloodraging." },
+  { level = 15, anchor = "bloodline_feat_15", name = "Bloodline Feat (15th)", summary = "Selects a fourth Bloodline bonus feat." },
+  { level = 16, anchor = "bloodline_power_16", name = "Bloodline Power (16th), Bloodline Spell (4th) & DR 4/—", summary = "Gains 16th-level Bloodline Power, 4th-level bloodline spell, and DR 4/—." },
+  { level = 17, anchor = "tireless_bloodrage", name = "Tireless Bloodrage", summary = "No longer fatigued when Bloodrage ends." },
+  { level = 18, anchor = "bloodline_feat_18", name = "Bloodline Feat (18th)", summary = "Selects a fifth Bloodline bonus feat." },
+  { level = 19, anchor = "damage_reduction_5", name = "Damage Reduction 5/—", summary = "DR rises to 5/—." },
+  { level = 20, anchor = "mighty_bloodrage", name = "Bloodline Power (20th) & Mighty Bloodrage", summary = "Bloodrage increases to +8 Str/Con, +4 Will, and grants capstone Bloodline Power." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "spontaneous"
+power = "arcane"
+slots = [
+  { level = 4, slots = [0, 1] },
+  { level = 5, slots = [0, 1] },
+  { level = 6, slots = [0, 1] },
+  { level = 7, slots = [0, 1, 1] },
+  { level = 8, slots = [0, 1, 1] },
+  { level = 9, slots = [0, 2, 1] },
+  { level = 10, slots = [0, 2, 1, 1] },
+  { level = 11, slots = [0, 2, 1, 1] },
+  { level = 12, slots = [0, 2, 2, 1] },
+  { level = 13, slots = [0, 3, 2, 1, 1] },
+  { level = 14, slots = [0, 3, 2, 1, 1] },
+  { level = 15, slots = [0, 3, 2, 2, 1] },
+  { level = 16, slots = [0, 3, 3, 2, 1] },
+  { level = 17, slots = [0, 4, 3, 2, 1] },
+  { level = 18, slots = [0, 4, 3, 2, 2] },
+  { level = 19, slots = [0, 4, 3, 3, 2] },
+  { level = 20, slots = [0, 4, 4, 4, 3] },
+]
+known = [
+  { level = 4, slots = [0, 2] },
+  { level = 5, slots = [0, 3] },
+  { level = 6, slots = [0, 4] },
+  { level = 7, slots = [0, 4, 2] },
+  { level = 8, slots = [0, 4, 3] },
+  { level = 9, slots = [0, 5, 4] },
+  { level = 10, slots = [0, 5, 4, 2] },
+  { level = 11, slots = [0, 5, 4, 3] },
+  { level = 12, slots = [0, 5, 5, 4] },
+  { level = 13, slots = [0, 6, 5, 4, 2] },
+  { level = 14, slots = [0, 6, 5, 4, 3] },
+  { level = 15, slots = [0, 6, 5, 5, 4] },
+  { level = 16, slots = [0, 6, 6, 5, 4] },
+  { level = 17, slots = [0, 6, 6, 5, 4] },
+  { level = 18, slots = [0, 6, 6, 5, 5] },
+  { level = 19, slots = [0, 6, 6, 6, 5] },
+  { level = 20, slots = [0, 6, 6, 6, 5] },
+]
+[classes.magic]
+armored_casting = { light_from_level = 4, medium_from_level = 4, light_shield = false }
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Brawler"
+name = "Brawler"
+zh_name = "斗士"
+description = "PF1 adaptable full-BAB Fighter/Monk hybrid wielding dynamic LeaseId Martial Flexibility, Brawler's Flurry, Maneuver Training, AC Bonus, and Knockout."
+kind = "base"
+class_family = "brawler"
+hit_die = 10
+max_level = 20
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Acrobatics", "Climb", "Craft (Weaponsmithing)", "Escape Artist", "Handle Animal", "Intimidate", "Knowledge (Dungeoneering)", "Knowledge (Local)", "Perception", "Profession", "Ride", "Sense Motive", "Swim"]
+page = 23
+feat_pools = [
+  { id = "pf1_brawler_combat_feat", name = "Brawler Bonus Combat Feat", levels = [2, 5, 8, 11, 14, 17, 20], allowed_types = ["Combat", "Fighter"] },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Brawler", min_level = 4 } }], min_count = 1 } }, action = { action = "modify_formula", target = "COMBAT.AC", expression = "1+floor((ClassLevel_brawler-4)/5)", bonus_type = "Dodge", source = { source = "pf1_advanced", reason = "Brawler AC Bonus" } }, source = { source = "pf1_advanced", reason = "Brawler AC Bonus" } },
+]
+features = [
+  { level = 1, anchor = "martial_flexibility", name = "Brawler's Cunning, Martial Flexibility, Martial Training & Unarmed Strike", summary = "Counts as Int 13 for combat feats; leases combat feats for 1 min (3 + 1/2 level/day); counts as Fighter/Monk for feats; 1d6 unarmed strike." },
+  { level = 2, anchor = "brawlers_flurry", name = "Bonus Combat Feat & Brawler's Flurry (TWF)", summary = "Full-BAB two-weapon style flurry with unarmed strikes and close weapons; gains bonus Combat feat." },
+  { level = 3, anchor = "maneuver_training", name = "Maneuver Training 1", summary = "+1 CMB and CMD with chosen combat maneuver (+1 every 4 levels)." },
+  { level = 4, anchor = "ac_bonus", name = "AC Bonus +1 & Knockout 1/day", summary = "+1 dodge AC in light/no armor (+1 every 5 levels); Knockout strike forces Fort save or unconsciousness." },
+  { level = 5, anchor = "brawlers_strike", name = "Bonus Combat Feat, Brawler's Strike (Magic) & Close Weapon Mastery", summary = "Unarmed strikes bypass DR/magic; close weapons deal scaled unarmed die." },
+  { level = 6, anchor = "martial_flexibility_6", name = "Martial Flexibility (2 Feats Move / 1 Feat Swift)", summary = "Leases up to two sequential feats as a move action or one feat as a swift action." },
+  { level = 7, anchor = "maneuver_training_2", name = "Maneuver Training 2", summary = "Selects second maneuver (+1) and advances first maneuver to +2." },
+  { level = 8, anchor = "brawlers_flurry_8", name = "Bonus Combat Feat & Brawler's Flurry (ITWF)", summary = "Flurry grants an extra off-hand strike as Improved Two-Weapon Fighting." },
+  { level = 9, anchor = "ac_bonus_2", name = "AC Bonus +2 & Brawler's Strike (Cold Iron/Silver)", summary = "AC Bonus increases to +2; unarmed strikes bypass DR/cold iron and silver." },
+  { level = 10, anchor = "martial_flexibility_10", name = "Knockout 2/day & Martial Flexibility (2 Feats Swift)", summary = "Leases two feats as a swift action or one as a free action." },
+  { level = 11, anchor = "maneuver_training_3", name = "Bonus Combat Feat & Maneuver Training 3", summary = "Selects third maneuver (+1) and advances prior maneuvers." },
+  { level = 12, anchor = "martial_flexibility_12", name = "Brawler's Strike (Alignment) & Martial Flexibility (3 Feats)", summary = "Leases three feats as a swift action, two as a move, or one as a free action." },
+  { level = 13, anchor = "ac_bonus_3", name = "AC Bonus +3", summary = "Dodge AC bonus increases to +3." },
+  { level = 14, anchor = "bonus_feat_14", name = "Bonus Combat Feat (14th)", summary = "Selects a fifth bonus Combat feat." },
+  { level = 15, anchor = "maneuver_training_4", name = "Brawler's Flurry (GTWF) & Maneuver Training 4", summary = "Flurry gains third off-hand strike; selects fourth maneuver." },
+  { level = 16, anchor = "awesome_blow", name = "Awesome Blow & Knockout 3/day", summary = "Standard action unarmed strike pushes foes 10 ft. and knocks prone." },
+  { level = 17, anchor = "brawlers_strike_adamantine", name = "Bonus Combat Feat & Brawler's Strike (Adamantine)", summary = "Unarmed strikes bypass DR/adamantine and ignore hardness < 20." },
+  { level = 18, anchor = "ac_bonus_4", name = "AC Bonus +4", summary = "Dodge AC bonus increases to +4." },
+  { level = 19, anchor = "maneuver_training_5", name = "Maneuver Training 5", summary = "Selects fifth maneuver and advances prior maneuvers." },
+  { level = 20, anchor = "improved_awesome_blow", name = "Bonus Feat, Improved Awesome Blow & Unlimited Flexibility", summary = "Uses Martial Flexibility an unlimited number of times per day." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = ["Unarmed Strike", "Short Sword", "Dagger"], armor = ["light"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Hunter"
+name = "Hunter"
+zh_name = "猎手"
+description = "PF1 Druid/Ranger hybrid commanding a full-progression Animal Companion, Animal Focus, Hunter Tactics shared teamwork feats, and 6-level spontaneous Druid/Ranger divine casting."
+kind = "base"
+class_family = "hunter"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = ["Climb", "Craft (Weaponsmithing)", "Handle Animal", "Heal", "Intimidate", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (Nature)", "Perception", "Ride", "Spellcraft", "Stealth", "Survival", "Swim"]
+page = 26
+feat_pools = [
+  { id = "pf1_hunter_teamwork_feat", name = "Hunter Teamwork Feat", levels = [3, 6, 9, 12, 15, 18], allowed_types = ["Teamwork"] },
+]
+features = [
+  { level = 1, anchor = "animal_companion", name = "Animal Companion, Animal Focus, Nature Training, Orisons & Wild Empathy", summary = "Full Druid-level Animal Companion; swift-action Animal Focus (minutes/day = level, permanent on companion)." },
+  { level = 2, anchor = "precise_companion", name = "Precise Companion & Track", summary = "Gains Outflank or Precise Shot bonus feat; +1/2 level Survival to track." },
+  { level = 3, anchor = "hunter_tactics", name = "Hunter Tactics & Teamwork Feat (3rd)", summary = "Automatically shares all Hunter teamwork feats with the Animal Companion." },
+  { level = 4, anchor = "improved_empathic_link", name = "Improved Empathic Link", summary = "Sees through the Animal Companion's eyes up to 1 mile away." },
+  { level = 5, anchor = "woodland_stride", name = "Woodland Stride", summary = "Moves unimpeded through natural undergrowth." },
+  { level = 6, anchor = "teamwork_feat_6", name = "Bonus Teamwork Feat (6th)", summary = "Selects a second bonus Teamwork feat." },
+  { level = 7, anchor = "bonus_trick_7", name = "Bonus Trick (7th)", summary = "Animal Companion learns an extra trick." },
+  { level = 8, anchor = "second_animal_focus", name = "Second Animal Focus & Swift Tracker", summary = "Maintains two simultaneous Animal Focus aspects." },
+  { level = 9, anchor = "teamwork_feat_9", name = "Bonus Teamwork Feat (9th)", summary = "Selects a third bonus Teamwork feat." },
+  { level = 10, anchor = "raise_animal_companion", name = "Raise Animal Companion", summary = "Casts Raise Animal Companion SLA to revive a fallen companion." },
+  { level = 11, anchor = "speak_with_master", name = "Speak with Master", summary = "Verbally communicates complex instructions with the Animal Companion." },
+  { level = 12, anchor = "teamwork_feat_12", name = "Bonus Teamwork Feat (12th)", summary = "Selects a fourth bonus Teamwork feat." },
+  { level = 13, anchor = "bonus_trick_13", name = "Bonus Trick (13th)", summary = "Animal Companion learns another extra trick." },
+  { level = 14, anchor = "greater_empathic_link", name = "Greater Empathic Link", summary = "Telepathic communication with Animal Companion up to 10 miles." },
+  { level = 15, anchor = "teamwork_feat_15", name = "Bonus Teamwork Feat (15th)", summary = "Selects a fifth bonus Teamwork feat." },
+  { level = 17, anchor = "one_with_the_wild", name = "One with the Wild", summary = "Natural animals will not attack unless magically compelled." },
+  { level = 18, anchor = "teamwork_feat_18", name = "Bonus Teamwork Feat (18th)", summary = "Selects a sixth bonus Teamwork feat." },
+  { level = 19, anchor = "bonus_trick_19", name = "Bonus Trick (19th)", summary = "Animal Companion learns another extra trick." },
+  { level = 20, anchor = "master_hunter", name = "Master Hunter", summary = "Applies Animal Focus to self indefinitely and swaps aspects as a swift action." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "spontaneous"
+power = "divine"
+slots = [
+  { level = 1, slots = [4, 1] },
+  { level = 2, slots = [5, 2] },
+  { level = 3, slots = [6, 3] },
+  { level = 4, slots = [6, 3, 1] },
+  { level = 5, slots = [6, 4, 2] },
+  { level = 6, slots = [6, 4, 3] },
+  { level = 7, slots = [6, 4, 3, 1] },
+  { level = 8, slots = [6, 4, 4, 2] },
+  { level = 9, slots = [6, 5, 4, 3] },
+  { level = 10, slots = [6, 5, 4, 3, 1] },
+  { level = 11, slots = [6, 5, 4, 4, 2] },
+  { level = 12, slots = [6, 5, 5, 4, 3] },
+  { level = 13, slots = [6, 5, 5, 4, 3, 1] },
+  { level = 14, slots = [6, 5, 5, 4, 4, 2] },
+  { level = 15, slots = [6, 5, 5, 5, 4, 3] },
+  { level = 16, slots = [6, 5, 5, 5, 4, 3, 1] },
+  { level = 17, slots = [6, 5, 5, 5, 4, 4, 2] },
+  { level = 18, slots = [6, 5, 5, 5, 5, 4, 3] },
+  { level = 19, slots = [6, 5, 5, 5, 5, 5, 4] },
+  { level = 20, slots = [6, 5, 5, 5, 5, 5, 5] },
+]
+known = [
+  { level = 1, slots = [4, 2] },
+  { level = 2, slots = [5, 3] },
+  { level = 3, slots = [6, 4] },
+  { level = 4, slots = [6, 4, 2] },
+  { level = 5, slots = [6, 4, 3] },
+  { level = 6, slots = [6, 4, 4] },
+  { level = 7, slots = [6, 5, 4, 2] },
+  { level = 8, slots = [6, 5, 4, 3] },
+  { level = 9, slots = [6, 5, 4, 4] },
+  { level = 10, slots = [6, 5, 5, 4, 2] },
+  { level = 11, slots = [6, 6, 5, 4, 3] },
+  { level = 12, slots = [6, 6, 5, 4, 4] },
+  { level = 13, slots = [6, 6, 5, 5, 4, 2] },
+  { level = 14, slots = [6, 6, 6, 5, 4, 3] },
+  { level = 15, slots = [6, 6, 6, 5, 4, 4] },
+  { level = 16, slots = [6, 6, 6, 5, 5, 4, 2] },
+  { level = 17, slots = [6, 6, 6, 6, 5, 4, 3] },
+  { level = 18, slots = [6, 6, 6, 6, 5, 4, 4] },
+  { level = 19, slots = [6, 6, 6, 6, 5, 5, 4] },
+  { level = 20, slots = [6, 6, 6, 6, 6, 5, 5] },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Shaman"
+name = "Shaman"
+zh_name = "萨满"
+description = "PF1 prepared 9-level Wisdom divine spirit-channeler with Spirit Animal, Spirit Magic, Hexes, and DailyRest Wandering Spirit / Wandering Hex."
+kind = "base"
+class_family = "shaman"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Craft (Alchemy)", "Diplomacy", "Fly", "Handle Animal", "Heal", "Knowledge (Nature)", "Knowledge (Planes)", "Knowledge (Religion)", "Profession", "Ride", "Spellcraft", "Survival"]
+page = 35
+features = [
+  { level = 1, anchor = "spirit", name = "Orisons, Spirit, Spirit Animal & Spirit Magic", summary = "Binds a permanent Primary Spirit, a Spirit Animal familiar, and +1 Spirit Magic slot per spell level." },
+  { level = 2, anchor = "hex_2", name = "Hex (2nd)", summary = "Selects a permanent Shaman Hex (BuildPermanent)." },
+  { level = 4, anchor = "wandering_spirit", name = "Hex (4th) & Wandering Spirit", summary = "Binds a secondary Wandering Spirit distinct from Primary Spirit on DailyRest preparation." },
+  { level = 6, anchor = "wandering_hex", name = "Wandering Hex", summary = "Selects one hex from the active Wandering Spirit on DailyRest preparation." },
+  { level = 8, anchor = "spirit_ability_8", name = "Hex (8th) & Greater Spirit Ability", summary = "Unlocks the greater spirit ability of the Primary Spirit." },
+  { level = 10, anchor = "hex_10", name = "Hex (10th)", summary = "Selects a fourth permanent Shaman Hex." },
+  { level = 12, anchor = "wandering_spirit_greater", name = "Hex (12th) & Greater Wandering Spirit", summary = "Wandering Spirit also grants its greater spirit ability." },
+  { level = 14, anchor = "wandering_hex_2", name = "Wandering Hex (Two Hexes)", summary = "Selects two Wandering Hexes on DailyRest preparation." },
+  { level = 16, anchor = "spirit_ability_16", name = "Hex (16th) & True Spirit Ability", summary = "Unlocks the true spirit ability of the Primary Spirit." },
+  { level = 18, anchor = "hex_18", name = "Hex (18th)", summary = "Selects a sixth permanent Shaman Hex." },
+  { level = 20, anchor = "manifestation", name = "Hex (20th), True Wandering Spirit & Manifestation", summary = "Becomes a living embodiment of the Primary Spirit and gains True Wandering Spirit." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [3, 1] },
+  { level = 2, slots = [4, 2] },
+  { level = 3, slots = [4, 2, 1] },
+  { level = 4, slots = [4, 3, 2] },
+  { level = 5, slots = [4, 3, 2, 1] },
+  { level = 6, slots = [4, 3, 3, 2] },
+  { level = 7, slots = [4, 4, 3, 2, 1] },
+  { level = 8, slots = [4, 4, 3, 3, 2] },
+  { level = 9, slots = [4, 4, 4, 3, 2, 1] },
+  { level = 10, slots = [4, 4, 4, 3, 3, 2] },
+  { level = 11, slots = [4, 4, 4, 4, 3, 2, 1] },
+  { level = 12, slots = [4, 4, 4, 4, 3, 3, 2] },
+  { level = 13, slots = [4, 4, 4, 4, 4, 3, 2, 1] },
+  { level = 14, slots = [4, 4, 4, 4, 4, 3, 3, 2] },
+  { level = 15, slots = [4, 4, 4, 4, 4, 4, 3, 2, 1] },
+  { level = 16, slots = [4, 4, 4, 4, 4, 4, 3, 3, 2] },
+  { level = 17, slots = [4, 4, 4, 4, 4, 4, 4, 3, 2, 1] },
+  { level = 18, slots = [4, 4, 4, 4, 4, 4, 4, 3, 3, 2] },
+  { level = 19, slots = [4, 4, 4, 4, 4, 4, 4, 4, 3, 3] },
+  { level = 20, slots = [4, 4, 4, 4, 4, 4, 4, 4, 4, 4] },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light", "medium"], shields = [] },
+]
+
+[[classes]]
+id = "Skald"
+name = "Skald"
+zh_name = "战歌诗人"
+description = "PF1 Barbarian/Bard hybrid projecting consent-gated Inspired Rage auras with shared Rage Powers, Spell Kenning cross-list casting, and 6-level spontaneous arcane magic."
+kind = "base"
+class_family = "skald"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Acrobatics", "Appraise", "Bluff", "Climb", "Craft (Weaponsmithing)", "Diplomacy", "Escape Artist", "Handle Animal", "Intimidate", "Knowledge (Arcana)", "Knowledge (Dungeoneering)", "Knowledge (Engineering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility)", "Knowledge (Planes)", "Knowledge (Religion)", "Linguistics", "Perception", "Perform (Oratory)", "Perform (String Instruments)", "Profession", "Ride", "Sense Motive", "Spellcraft", "Swim", "Use Magic Device"]
+page = 49
+features = [
+  { level = 1, anchor = "raging_song", name = "Bardic Knowledge, Cantrips, Raging Song (Inspired Rage) & Scribe Scroll", summary = "Projects consent-gated Inspired Rage (+2 Str/Con, +1 Will, -1 AC; scales at L4/8/12/16/20) for 3 + Cha mod + 2/level rounds/day; Scribe Scroll bonus feat." },
+  { level = 2, anchor = "versatile_performance", name = "Versatile Performance & Well-Versed", summary = "Substitutes Perform for paired skills; +4 saves vs. sonic and bardic effects." },
+  { level = 3, anchor = "rage_power_3", name = "Rage Power (3rd) & Song of Marching", summary = "Selects a Barbarian Rage Power shared with willing Inspired Rage allies (scales every 3 levels)." },
+  { level = 4, anchor = "uncanny_dodge", name = "Inspired Rage +2/+2 & Uncanny Dodge", summary = "Will bonus rises to +2; retains Dex to AC when flat-footed." },
+  { level = 5, anchor = "spell_kenning", name = "Spell Kenning 1/day", summary = "Spends a spell slot as a full-round action to spontaneously cast any Bard, Cleric, or Sorcerer/Wizard spell of that level or lower." },
+  { level = 6, anchor = "rage_power_6", name = "Rage Power (6th) & Song of Strength", summary = "Selects a second shared Rage Power; Song of Strength adds +1/2 level Str checks." },
+  { level = 7, anchor = "lore_master", name = "Lore Master 1/day & Versatile Performance (2nd)", summary = "Takes 10 on Knowledge checks and takes 20 once per day; activates Raging Song as a move action." },
+  { level = 8, anchor = "improved_uncanny_dodge", name = "Improved Uncanny Dodge & Inspired Rage +4", summary = "Inspired Rage grants +4 morale Str/Con; cannot be flanked." },
+  { level = 9, anchor = "damage_reduction_1", name = "Damage Reduction 1/— & Rage Power (9th)", summary = "Gains DR 1/— and selects a third shared Rage Power." },
+  { level = 10, anchor = "dirge_of_doom", name = "Dirge of Doom", summary = "Raging Song makes foes within 30 ft. shaken." },
+  { level = 11, anchor = "spell_kenning_2", name = "Spell Kenning 2/day", summary = "Uses Spell Kenning twice per day." },
+  { level = 12, anchor = "rage_power_12", name = "Rage Power (12th) & Versatile Performance (3rd)", summary = "Selects a fourth shared Rage Power; Will bonus rises to +4." },
+  { level = 13, anchor = "lore_master_2", name = "Lore Master 2/day", summary = "Activates Raging Song as a swift action." },
+  { level = 14, anchor = "song_of_the_fallen", name = "Damage Reduction 2/— & Song of the Fallen", summary = "DR rises to 2/—; briefly revives recently slain allies to keep fighting." },
+  { level = 15, anchor = "rage_power_15", name = "Rage Power (15th)", summary = "Selects a fifth shared Rage Power." },
+  { level = 16, anchor = "inspired_rage_6", name = "Inspired Rage +6", summary = "Inspired Rage grants +6 morale Str/Con." },
+  { level = 17, anchor = "spell_kenning_3", name = "Spell Kenning 3/day & Versatile Performance (4th)", summary = "Uses Spell Kenning three times per day." },
+  { level = 18, anchor = "rage_power_18", name = "Rage Power (18th)", summary = "Selects a sixth shared Rage Power." },
+  { level = 19, anchor = "damage_reduction_3", name = "Damage Reduction 3/— & Lore Master 3/day", summary = "DR rises to 3/—." },
+  { level = 20, anchor = "master_skald", name = "Master Skald", summary = "Inspired Rage imposes no AC penalty and grants an extra full-BAB attack per round." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "spontaneous"
+power = "arcane"
+slots = [
+  { level = 1, slots = [4, 1] },
+  { level = 2, slots = [5, 2] },
+  { level = 3, slots = [6, 3] },
+  { level = 4, slots = [6, 3, 1] },
+  { level = 5, slots = [6, 4, 2] },
+  { level = 6, slots = [6, 4, 3] },
+  { level = 7, slots = [6, 4, 3, 1] },
+  { level = 8, slots = [6, 4, 4, 2] },
+  { level = 9, slots = [6, 5, 4, 3] },
+  { level = 10, slots = [6, 5, 4, 3, 1] },
+  { level = 11, slots = [6, 5, 4, 4, 2] },
+  { level = 12, slots = [6, 5, 5, 4, 3] },
+  { level = 13, slots = [6, 5, 5, 4, 3, 1] },
+  { level = 14, slots = [6, 5, 5, 4, 4, 2] },
+  { level = 15, slots = [6, 5, 5, 5, 4, 3] },
+  { level = 16, slots = [6, 5, 5, 5, 4, 3, 1] },
+  { level = 17, slots = [6, 5, 5, 5, 4, 4, 2] },
+  { level = 18, slots = [6, 5, 5, 5, 5, 4, 3] },
+  { level = 19, slots = [6, 5, 5, 5, 5, 5, 4] },
+  { level = 20, slots = [6, 5, 5, 5, 5, 5, 5] },
+]
+known = [
+  { level = 1, slots = [4, 2] },
+  { level = 2, slots = [5, 3] },
+  { level = 3, slots = [6, 4] },
+  { level = 4, slots = [6, 4, 2] },
+  { level = 5, slots = [6, 4, 3] },
+  { level = 6, slots = [6, 4, 4] },
+  { level = 7, slots = [6, 5, 4, 2] },
+  { level = 8, slots = [6, 5, 4, 3] },
+  { level = 9, slots = [6, 5, 4, 4] },
+  { level = 10, slots = [6, 5, 5, 4, 2] },
+  { level = 11, slots = [6, 6, 5, 4, 3] },
+  { level = 12, slots = [6, 6, 5, 4, 4] },
+  { level = 13, slots = [6, 6, 5, 5, 4, 2] },
+  { level = 14, slots = [6, 6, 6, 5, 4, 3] },
+  { level = 15, slots = [6, 6, 6, 5, 4, 4] },
+  { level = 16, slots = [6, 6, 6, 5, 5, 4, 2] },
+  { level = 17, slots = [6, 6, 6, 6, 5, 4, 3] },
+  { level = 18, slots = [6, 6, 6, 6, 5, 4, 4] },
+  { level = 19, slots = [6, 6, 6, 6, 5, 5, 4] },
+  { level = 20, slots = [6, 6, 6, 6, 6, 5, 5] },
+]
+[classes.magic]
+armored_casting = { light_from_level = 1, medium_from_level = 1, light_shield = true, heavy_shield_from_level = 1 }
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Swashbuckler"
+name = "Swashbuckler"
+zh_name = "游侠剑士"
+description = "PF1 full-BAB Fighter/Gunslinger duelist wielding Panache, Deeds (Opportune Parry and Riposte, Precise Strike), Swashbuckler Finesse, Charmed Life, Nimble, and Swashbuckler Weapon Training."
+kind = "base"
+class_family = "swashbuckler"
+hit_die = 10
+max_level = 20
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Acrobatics", "Bluff", "Climb", "Craft (Weaponsmithing)", "Diplomacy", "Escape Artist", "Intimidate", "Knowledge (Local)", "Knowledge (Nobility)", "Perception", "Perform (Oratory)", "Profession", "Ride", "Sense Motive", "Sleight of Hand", "Swim"]
+page = 56
+feat_pools = [
+  { id = "pf1_swashbuckler_combat_feat", name = "Swashbuckler Bonus Combat Feat", levels = [4, 8, 12, 16, 20], allowed_types = ["Combat", "Fighter"] },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Swashbuckler", min_level = 3 } }], min_count = 1 } }, action = { action = "modify_formula", target = "COMBAT.AC", expression = "1+floor((ClassLevel_swashbuckler-3)/4)", bonus_type = "Dodge", source = { source = "pf1_advanced", reason = "Swashbuckler Nimble" } }, source = { source = "pf1_advanced", reason = "Swashbuckler Nimble" } },
+]
+features = [
+  { level = 1, anchor = "panache", name = "Deeds (1st), Panache & Swashbuckler Finesse", summary = "Charisma-based Panache pool; Deeds: Derring-Do, Dodging Panache, Opportune Parry and Riposte; Weapon Finesse with light/one-handed piercing weapons." },
+  { level = 2, anchor = "charmed_life", name = "Charmed Life 3/day", summary = "Immediate action adds Charisma modifier to a saving throw before rolling (scales every 4 levels)." },
+  { level = 3, anchor = "nimble", name = "Deeds (3rd: Precise Strike & Swashbuckler Initiative) & Nimble +1", summary = "+Swashbuckler level precision damage while holding 1+ panache; +2 Initiative; +1 dodge AC (+1 every 4 levels)." },
+  { level = 4, anchor = "bonus_feat_4", name = "Bonus Combat Feat (4th)", summary = "Selects a bonus Combat feat." },
+  { level = 5, anchor = "swashbuckler_weapon_training", name = "Swashbuckler Weapon Training +1", summary = "+1 attack and damage and Improved Critical with light/one-handed piercing weapons (+1 every 4 levels)." },
+  { level = 6, anchor = "charmed_life_4", name = "Charmed Life 4/day", summary = "Uses Charmed Life 4 times per day." },
+  { level = 7, anchor = "deeds_7", name = "Deeds (7th) & Nimble +2", summary = "Unlocks Swashbuckler's Grace, Superior Feint, and Targeted Strike; Nimble rises to +2." },
+  { level = 8, anchor = "bonus_feat_8", name = "Bonus Combat Feat (8th)", summary = "Selects a second bonus Combat feat." },
+  { level = 9, anchor = "swashbuckler_weapon_training_2", name = "Swashbuckler Weapon Training +2", summary = "Weapon Training increases to +2." },
+  { level = 10, anchor = "charmed_life_5", name = "Charmed Life 5/day", summary = "Uses Charmed Life 5 times per day." },
+  { level = 11, anchor = "deeds_11", name = "Deeds (11th) & Nimble +3", summary = "Unlocks Bleeding Wound, Evasive, and Subtle Blade; Nimble rises to +3." },
+  { level = 12, anchor = "bonus_feat_12", name = "Bonus Combat Feat (12th)", summary = "Selects a third bonus Combat feat." },
+  { level = 13, anchor = "swashbuckler_weapon_training_3", name = "Swashbuckler Weapon Training +3", summary = "Weapon Training increases to +3." },
+  { level = 14, anchor = "charmed_life_6", name = "Charmed Life 6/day", summary = "Uses Charmed Life 6 times per day." },
+  { level = 15, anchor = "deeds_15", name = "Deeds (15th) & Nimble +4", summary = "Unlocks Dizzying Defense, Perfect Thrust, and Swashbuckler's Edge; Nimble rises to +4." },
+  { level = 16, anchor = "bonus_feat_16", name = "Bonus Combat Feat (16th)", summary = "Selects a fourth bonus Combat feat." },
+  { level = 17, anchor = "swashbuckler_weapon_training_4", name = "Swashbuckler Weapon Training +4", summary = "Weapon Training increases to +4." },
+  { level = 18, anchor = "charmed_life_7", name = "Charmed Life 7/day", summary = "Uses Charmed Life 7 times per day." },
+  { level = 19, anchor = "deeds_19", name = "Deeds (19th) & Nimble +5", summary = "Unlocks Cheat Death, Deadly Stab, and Stunning Stab; Nimble rises to +5." },
+  { level = 20, anchor = "swashbuckler_weapon_mastery", name = "Bonus Feat & Swashbuckler Weapon Mastery", summary = "Auto-confirms critical hits and raises critical multiplier by +1 with light/one-handed piercing weapons." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light"], shields = ["buckler"] },
+]
+
+[[classes]]
+id = "Warpriest"
+name = "Warpriest"
+zh_name = "战斗祭司"
+description = "PF1 Cleric/Fighter hybrid wielding scaling Sacred Weapon dice and enhancements, swift-action Fervor self-buffing, Blessings, Channel Energy, Bonus Combat Feats, and 6-level prepared divine magic."
+kind = "base"
+class_family = "warpriest"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Climb", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Handle Animal", "Heal", "Intimidate", "Knowledge (Engineering)", "Knowledge (Religion)", "Profession", "Ride", "Sense Motive", "Spellcraft", "Survival", "Swim"]
+page = 60
+feat_pools = [
+  { id = "pf1_warpriest_combat_feat", name = "Warpriest Bonus Combat Feat", levels = [3, 6, 9, 12, 15, 18], allowed_types = ["Combat", "Fighter"] },
+]
+features = [
+  { level = 1, anchor = "sacred_weapon", name = "Aura, Blessings (Minor), Focus Weapon, Orisons & Sacred Weapon (1d6)", summary = "Selects two deity Blessings, gains Weapon Focus, and scales favored/focused weapon base die (1d6 -> 2d8 under 4-step pipeline)." },
+  { level = 2, anchor = "fervor", name = "Fervor 1d6", summary = "1/2 level + Wis mod uses/day: heals 1d6 (scales every 3 levels) or casts a prepared Warpriest spell on self as a swift action." },
+  { level = 3, anchor = "bonus_feat_3", name = "Bonus Combat Feat (3rd)", summary = "Selects a bonus Combat feat treating Warpriest level as Fighter level and BAB for feat prerequisites." },
+  { level = 4, anchor = "channel_energy", name = "Channel Energy & Sacred Weapon (+1)", summary = "Spends 2 Fervor uses to channel energy; swift action adds +1 enhancement to Sacred Weapon (+1 every 4 levels)." },
+  { level = 5, anchor = "sacred_weapon_1d8", name = "Fervor 2d6 & Sacred Weapon (1d8)", summary = "Sacred Weapon base damage rises to 1d8; Fervor heals 2d6." },
+  { level = 6, anchor = "bonus_feat_6", name = "Bonus Combat Feat (6th)", summary = "Selects a second bonus Combat feat." },
+  { level = 7, anchor = "sacred_armor", name = "Sacred Armor (+1)", summary = "Swift action adds +1 enhancement or armor special abilities for level minutes/day (+1 every 3 levels)." },
+  { level = 8, anchor = "sacred_weapon_plus_2", name = "Fervor 3d6 & Sacred Weapon (+2)", summary = "Sacred Weapon enhancement reaches +2; Fervor heals 3d6." },
+  { level = 9, anchor = "bonus_feat_9", name = "Bonus Combat Feat (9th)", summary = "Selects a third bonus Combat feat." },
+  { level = 10, anchor = "blessings_major", name = "Blessings (Major), Sacred Armor (+2) & Sacred Weapon (1d10)", summary = "Unlocks Major Blessing powers; Sacred Weapon base die rises to 1d10." },
+  { level = 11, anchor = "fervor_4d6", name = "Fervor 4d6", summary = "Fervor heals 4d6." },
+  { level = 12, anchor = "bonus_feat_12", name = "Bonus Combat Feat & Sacred Weapon (+3)", summary = "Selects a fourth bonus Combat feat; Sacred Weapon enhancement reaches +3." },
+  { level = 13, anchor = "sacred_armor_3", name = "Sacred Armor (+3)", summary = "Sacred Armor enhancement reaches +3." },
+  { level = 14, anchor = "fervor_5d6", name = "Fervor 5d6", summary = "Fervor heals 5d6." },
+  { level = 15, anchor = "bonus_feat_15", name = "Bonus Combat Feat & Sacred Weapon (2d6)", summary = "Selects a fifth bonus Combat feat; Sacred Weapon base die rises to 2d6." },
+  { level = 16, anchor = "sacred_weapon_plus_4", name = "Sacred Armor (+4) & Sacred Weapon (+4)", summary = "Sacred Weapon and Sacred Armor enhancements reach +4." },
+  { level = 17, anchor = "fervor_6d6", name = "Fervor 6d6", summary = "Fervor heals 6d6." },
+  { level = 18, anchor = "bonus_feat_18", name = "Bonus Combat Feat (18th)", summary = "Selects a sixth bonus Combat feat." },
+  { level = 19, anchor = "sacred_armor_5", name = "Sacred Armor (+5)", summary = "Sacred Armor enhancement reaches +5." },
+  { level = 20, anchor = "aspect_of_war", name = "Aspect of War & Sacred Weapon (2d8, +5)", summary = "1/day treats Warpriest level as full BAB with DR 10/— and unlimited Blessings for 1 minute; Sacred Weapon reaches 2d8/+5." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [3, 1] },
+  { level = 2, slots = [4, 2] },
+  { level = 3, slots = [4, 3] },
+  { level = 4, slots = [4, 3, 1] },
+  { level = 5, slots = [4, 4, 2] },
+  { level = 6, slots = [5, 4, 3] },
+  { level = 7, slots = [5, 4, 3, 1] },
+  { level = 8, slots = [5, 4, 4, 2] },
+  { level = 9, slots = [5, 5, 4, 3] },
+  { level = 10, slots = [5, 5, 4, 3, 1] },
+  { level = 11, slots = [5, 5, 4, 4, 2] },
+  { level = 12, slots = [5, 5, 5, 4, 3] },
+  { level = 13, slots = [5, 5, 5, 4, 3, 1] },
+  { level = 14, slots = [5, 5, 5, 4, 4, 2] },
+  { level = 15, slots = [5, 5, 5, 5, 4, 3] },
+  { level = 16, slots = [5, 5, 5, 5, 4, 3, 1] },
+  { level = 17, slots = [5, 5, 5, 5, 4, 4, 2] },
+  { level = 18, slots = [5, 5, 5, 5, 5, 4, 3] },
+  { level = 19, slots = [5, 5, 5, 5, 5, 5, 4] },
+  { level = 20, slots = [5, 5, 5, 5, 5, 5, 5] },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]

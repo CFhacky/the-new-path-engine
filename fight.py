@@ -6,7 +6,10 @@
     python fight.py rilvyr vs hobgoblin dire-rat --count 20
 
 Names before ``vs`` fight names after it. Without ``vs`` the first name fights
-the rest. ``python fight.py --list`` shows every name. Arik against Rilvyr is
+the rest. ``arik+codex-spell-haste`` gives a fighter any converted Codex
+spell, power, maneuver or metamagic feat (several with more ``+``).
+``python fight.py --list`` shows every name, including every creature the
+D35E import converts (``python fight.py arik owlbear``). Arik against Rilvyr is
 the dated measured pit with its scripted choices; every other pairing uses
 each sheet's own policy. Turns run on the Rust kernel; a state the kernel
 refuses runs on the Python reference instead, and the output says so.
@@ -18,10 +21,17 @@ that still needs a ruling is left out of the fight and listed on an
 One fight prints a round-by-round log and the winner (``--markdown`` gives the
 full combat-log page with dice breakdowns). ``--count N`` runs seeds
 ``seed`` to ``seed + N - 1`` and prints a win table with timing.
+
+``python fight.py --export-fighters`` writes every fighter in ``--list`` as a
+file (private/fighters). With those files the Rust command
+``native/target/release/new-path-fight A B --seed N`` runs the same fight and
+prints the same text with no Python.
 """
 
 import argparse
+import contextlib
 import copy
+import io
 import math
 import re
 import sys
@@ -36,6 +46,18 @@ for extra in (ROOT / "scripts", ROOT / "examples" / "characters", ROOT / "exampl
 import characters  # noqa: E402
 import combat_log  # noqa: E402
 import conversion  # noqa: E402
+import d35e_import  # noqa: E402
+from importers import dnd5e, gcs_gurps  # noqa: E402
+from importers import codex_gurps4  # noqa: E402
+from importers import codex_warhammer_other  # noqa: E402
+from importers import recovered_gurps  # noqa: E402
+from importers import codex_dnd35_subsystems  # noqa: E402
+from importers import codex_gurps3e  # noqa: E402
+from importers import codex_wh40krp  # noqa: E402
+from importers import codex_dnd35_creature  # noqa: E402
+from importers import codex_other_editions  # noqa: E402
+from importers import codex_recovered_other  # noqa: E402
+from importers import _codex_fighters  # noqa: E402
 import kernel_bridge  # noqa: E402
 import pit  # noqa: E402
 import retsu_fresh  # noqa: E402
@@ -61,6 +83,68 @@ EDITIONS = {
 # Owner-ratified scene terms, applied when a sheet carries the trigger unbound.
 RATIFIED = {"Death Throes": pit.ratified_death_throes}
 UNRESOLVED = re.compile(r"lethal trigger requires (?:spatial )?scene binding: (.+)")
+# Any creature the D35E import converts (bestiary first, then summon) fights
+# under its name in lower case with hyphens: owlbear, bear-brown, dire-rat-d35e
+# when a name above already takes it. D35E has no hybrid Parry and no sourced
+# 3.5 conversion is approved (GM_RULINGS_REQUIRED.md). A 3.5 creature defends
+# with its AC alone, so it gets no active defense (0: no parry roll succeeds),
+# and the fight prints that with the features the card leaves out.
+D35E_DEFENSE = 0
+D35E_NOTES = {}
+NO_DODGE = set()
+
+
+def slug(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.casefold()).strip("-")
+
+
+def d35e_names():
+    """{fighter name: (pack, D35E name)} for every converted D35E creature."""
+    taken = {*CAMPAIGN, *FILES, *EDITIONS}
+    out = {}
+    for pack in d35e_import.CREATURE_PACKS:
+        for item in d35e_import.convert_bestiary(pack):
+            if item["status"] != "converted":
+                continue
+            key = slug(item["name"])
+            key = key + "-d35e" if key in taken else key
+            out.setdefault(key, (pack, item["name"]))
+    return out
+
+
+def d35e_lookup(name):
+    """(pack, D35E name) for a fighter name, without converting every creature."""
+    base = name[: -len("-d35e")] if name.endswith("-d35e") else name
+    for pack in d35e_import.CREATURE_PACKS:
+        for row in d35e_import.creatures(pack).values():
+            if slug(row["name"]) == base:
+                return pack, row["name"]
+    return None
+
+
+def d35e_sheet(pack, name):
+    try:
+        report = d35e_import.creature_report(name, defense=D35E_DEFENSE, reviewed=True,
+                                             pack_name=pack)
+    except d35e_import.Unsupported as exc:
+        raise SystemExit(f"D35E {name} does not convert: {exc}") from None
+    speed = d35e_import.creatures(pack)[d35e_import.rule_key(name)]["data"]["attributes"]["speed"]
+    land = int((speed.get("land") or {}).get("total") or 0)
+    notes = ["no hybrid parry (3.5 creature: AC only)"]
+    notes += [f"left out: {item}" for item in report["card"].get("omitted", [])]
+    return report, dict(speed=land or 30), notes
+
+
+def print_d35e_notes():
+    for note in TABLE_NOTES:
+        print("GM applies at the table: " + note)
+    for name, notes in sorted(D35E_NOTES.items()):
+        prefix = "" if name.startswith("Codex ") else "D35E "
+        print(f"{prefix}{name}: " + "; ".join(notes))
+    for note in LEFT_OUT:
+        print("Left out: " + note)
+    if NO_DODGE:
+        print("AC only against ranged attacks (no Dodge score): " + ", ".join(sorted(NO_DODGE)))
 
 
 def names():
@@ -73,8 +157,212 @@ def campaign():
     return {"arik": (reports[0], people[0]), "rilvyr": (reports[1], people[1])}
 
 
+_CONTROL = None
+
+
+def _control_card():
+    """The compiled hobgoblin control every Codex spell, feat and power
+    fighter is built on; what a donor has beyond it is what it adds."""
+    global _CONTROL
+    if _CONTROL is None:
+        _CONTROL = _codex_fighters._report(codex_dnd35_subsystems.control_sheet({}))
+    return _CONTROL
+
+
+# Spells, powers and maneuvers the other converters compile whole, with their
+# own test settings (caster level, DC, attack bonus) already in the rule:
+# fighter+prc8-heal, +templeplus-<name>, +psionic-<name>, +tob-<name>,
+# +5e-spell-<name>. (prefix, --list title, () -> converter results)
+ADDABLE = [
+    ("prc8-", "PRC8 spells", lambda: _prc8_spells().convert_codex().values()),
+    ("templeplus-", "Temple+ spells", lambda: _importer("templeplus").convert_spells()),
+    ("psionic-", "PRC8 psionic powers", lambda: _importer("prc8_psionics").convert_all()),
+    ("tob-", "Tome of Battle maneuvers", lambda: _importer("prc8_tob").convert_all()),
+    ("5e-spell-", "5e spells", lambda: _importer("dnd5e").convert_spells()),
+]
+_ADDABLE = {}
+
+
+def _importer(name):
+    import importlib
+    return importlib.import_module("importers." + name)
+
+
+def _prc8_spells():
+    # Its Codex matcher reads rule_sources through the scripts package.
+    if str(ROOT) not in sys.path:
+        sys.path.append(str(ROOT))
+    import importlib
+    return importlib.import_module("scripts.importers.prc8_spells")
+
+
+def addable(prefix):
+    """{name: converted result} for one ADDABLE converter (cached)."""
+    if prefix not in _ADDABLE:
+        rows = next(fn for p, _t, fn in ADDABLE if p == prefix)()
+        _ADDABLE[prefix] = {}
+        for row in rows:
+            if isinstance(row, dict) and row.get("status") == "converted" and row.get("rule"):
+                _ADDABLE[prefix].setdefault(prefix + slug(row["name"]), row)
+    return _ADDABLE[prefix]
+
+
+SCORES = ("str", "dex", "con", "int", "wis", "cha")
+LEFT_OUT = []
+
+
+def first_or_last(policy, added, rules):
+    """Added abilities go first in the fighter's order, except ones that
+    take more than a round to cast (Abyssal Army: ten minutes), which go
+    last so the fighter does not stand concentrating through the fight."""
+    slow = [k for k in added if (rules.get(k) or {}).get("seconds", 1) > 1]
+    return [k for k in added if k not in slow] + list(policy) + slow
+
+
+def _add_rule(report, label, rule, receipt):
+    """Put one compiled rule on a fighter, first in its policy, with a pool
+    for each cost it names (30 a day when the sheet has none) and its
+    casting record when it is a spell."""
+    card = report["card"]
+    if label in card["abilities"]:
+        raise SystemExit(f"{card['name']} already has an ability named {label}")
+    rule = copy.deepcopy(rule)
+    scores = card.get("attributes") or {}
+    # A Strength change needs every attack to say which score feeds its
+    # damage (the engine refuses to guess); the sheet's own attacks may not.
+    unstated = any(e.get("op") == "profile" and "ability_terms" not in e
+                   for r in report.get("rules", {}).values() for e in r.get("effects", []))
+
+    def usable(e):
+        if e.get("op") != "mod" or e.get("stat") not in SCORES:
+            return True
+        return type(scores.get(e["stat"])) is int and not (e["stat"] == "str" and unstated)
+    kept = [e for e in rule.get("effects", []) if usable(e)]
+    if len(kept) < len(rule.get("effects", [])):
+        dropped = sorted({e["stat"] for e in rule["effects"] if e not in kept})
+        if not kept:
+            raise SystemExit(f"{label} only changes {', '.join(dropped)}, which {card['name']} "
+                             "has no score for, or whose attacks do not say which score adds to their damage")
+        LEFT_OUT.append(f"{label}: {', '.join(dropped)} change, since {card['name']} has no such score "
+                        "or its attacks do not say which score adds to their damage")
+        rule["effects"] = kept
+    if rule.get("manual"):
+        # Converters mark spells manual (cast only when chosen); like the
+        # Codex spell converter, let the fighter's own tactics choose it.
+        rule["adaptive_use"] = True
+    card["abilities"] = {label: copy.deepcopy(rule), **card["abilities"]}
+    report["rules"] = {label: copy.deepcopy(rule), **report.get("rules", {})}
+    pools = dict(card.get("pools") or {})
+    for pool in (rule.get("cost") or {}):
+        pools.setdefault(pool, {"max": 30, "reset": "day"})
+    card["pools"] = pools
+    receipt = receipt or {}
+    level = receipt.get("spell_level", receipt.get("power_level"))  # psionic powers
+    if level is not None and "concentration" in receipt:
+        report.setdefault("castings", {})[label] = dict(
+            level=level, concentration=receipt["concentration"])
+    card["policy"] = first_or_last(card.get("policy") or [], [label], report["rules"])
+
+
+TABLE_NOTES = []
+
+
+def graft_table(report, donor_name):
+    """Give a fighter a table-resolved Codex entry (``arik+table-fear-aura``):
+    a row the engine cannot automate yet (scripts/importers/table_resolved.py).
+    The record goes on the card under ``noncombat`` (both engines validate and
+    echo it); the GM applies its effect, listed before the fight."""
+    from importers import noncombat as nc_import, table_resolved
+    import rule_sources
+
+    want = donor_name[len("table-"):]
+    for (family, _book, _name), rows in sorted((nc_import.index() or {}).items()):
+        row = rows[0]
+        if slug(row["name"]) != want:
+            continue
+        edition = rule_sources.edition(row["sys"])
+        if not table_resolved.codex_converted(edition, family, row.get("book"), row["name"]):
+            continue
+        item = table_resolved.records(edition, family, row.get("book"), row["name"])[0]
+        card = report["card"]
+        card["noncombat"] = {**(card.get("noncombat") or {}), item["name"]: item}
+        why = "; ".join(item["verdict"])[:200]
+        timing = ", ".join(f"{k.replace('_', ' ')} {v}" for k, v in item["timing"].items())
+        TABLE_NOTES.append(f"{card['name']}: {item['name']} ({item['edition']} {family}"
+                           + (f"; {timing}" if timing else "") + f"). Engine cannot apply it: {why}")
+        return [item["name"]]
+    raise SystemExit(f"no table-resolved Codex entry named {want!r}")
+
+
+def graft(report, donor_name):
+    if donor_name.startswith("table-"):
+        return graft_table(report, donor_name)
+    for prefix, _title, _fn in ADDABLE:
+        if donor_name.startswith(prefix):
+            row = addable(prefix).get(donor_name)
+            if row is None:
+                continue
+            _add_rule(report, row["name"], row["rule"], row.get("receipt"))
+            report["card"]["name"] = f"{report['card']['name']} with {row['name']}"
+            return [row["name"]]
+    return graft_codex(report, donor_name)
+
+
+def graft_codex(report, donor_name):
+    """Give a fighter the abilities a Codex spell, power, maneuver or
+    metamagic feat fighter adds (``arik+codex-spell-haste``): the donor is
+    built on the hobgoblin control, so its abilities that the control lacks
+    are the converted entry, compiled at its fixture parameters (caster
+    level and DC as the converter sets them). They go first in the policy,
+    with the pools they spend. A feat that only changes the control's own
+    attacks adds no ability and is refused, since it would not carry over."""
+    found = None
+    for _prefix, lookup, _title, _names in CONVERTED_FIGHTERS:
+        if lookup in (_codex_fighters.fight_sheet, codex_dnd35_subsystems.fight_sheet):
+            found = lookup(donor_name)
+            if found:
+                break
+    if not found:
+        raise SystemExit(f"cannot give {donor_name!r}: add a name from the spell, power and maneuver "
+                         "lists in fight.py --list (codex-spell-*, codex-feat-*, prc8-*, templeplus-*, "
+                         "psionic-*, tob-*, 5e-spell-*)")
+    donor_report = found[0]
+    donor = donor_report["card"]
+    control = _control_card()
+    added = {k: v for k, v in donor["abilities"].items() if k not in control["card"]["abilities"]}
+    if not added:
+        raise SystemExit(f"{donor_name} changes the hobgoblin's own attacks and adds no ability "
+                         "of its own, so it cannot be given to another fighter")
+    card = report["card"]
+    taken = [k for k in added if k in card["abilities"]]
+    if taken:
+        raise SystemExit(f"{card['name']} already has an ability named {', '.join(taken)}")
+    card["abilities"] = {**added, **card["abilities"]}
+    report["rules"] = {**{k: donor_report["rules"][k] for k in added if k in donor_report["rules"]},
+                       **report.get("rules", {})}
+    for k in added:
+        if k in (donor_report.get("castings") or {}):
+            report.setdefault("castings", {})[k] = donor_report["castings"][k]
+    report["spell_sources"] = list(report.get("spell_sources") or []) + [
+        x for x in donor_report.get("spell_sources") or [] if x.get("name") in added]
+    pools = dict(card.get("pools") or {})
+    for pool, spec in (donor.get("pools") or {}).items():
+        pools.setdefault(pool, copy.deepcopy(spec))
+    card["pools"] = pools
+    card["policy"] = first_or_last(card.get("policy") or [], list(added), report["rules"])
+    card["name"] = f"{card['name']} with {', '.join(added)}"
+    return list(added)
+
+
 def sheet(name, pit_cards):
-    """(compiled report, actor template) for a fighter name."""
+    """(compiled report, actor template) for a fighter name; ``base+extra``
+    gives the base fighter each extra Codex entry (see graft)."""
+    if "+" in name and not name.endswith(".json"):
+        base, *extras = name.split("+")
+        report, actor = sheet(base, pit_cards)
+        for extra in extras:
+            graft(report, extra)
+        return report, actor
     if name in CAMPAIGN:
         report, actor = pit_cards[name]
         return copy.deepcopy(report), copy.deepcopy(actor)
@@ -88,7 +376,145 @@ def sheet(name, pit_cards):
     if name in EDITIONS:
         source, overlay, layout = (EX / p for p in EDITIONS[name])
         return characters.compile_files([source], overlay, layout), {}
-    raise SystemExit(f"unknown fighter {name!r}; try: {', '.join(names())}")
+    if name.endswith(".json"):
+        # Any sheet file. Its abilities may name any converter in
+        # scripts/importers/ ({"prc8_spell": ...}, {"psionic": ...}, ...).
+        path = Path(name)
+        if not path.is_file():
+            raise SystemExit(f"no sheet file {name}")
+        report = characters.compile_files([path])
+        if report.get("errors"):
+            raise SystemExit(f"{name}: " + "; ".join(map(str, report["errors"])))
+        return report, {}
+    found = d35e_lookup(name)
+    if found:
+        report, actor, notes = d35e_sheet(*found)
+        D35E_NOTES[report["card"]["name"]] = notes
+        return report, actor
+    five = dnd5e_names().get(name)
+    if five:
+        try:
+            report = dnd5e.creature_report(five, reviewed=True)
+            actor = dnd5e.creature_overlay(five, reviewed=True)[3]
+        except dnd5e.Unsupported as exc:
+            raise SystemExit(f"5e {five} does not convert: {exc}") from None
+        if not report["ready"]:
+            raise SystemExit(f"5e {five}: {report['errors']}")
+        D35E_NOTES["5e " + five] = [f"left out: {x}" for x in report["card"].get("omitted", [])]
+        return report, actor
+    # Every converted creature source, in lookup order. Add a converter by
+    # adding one row to CONVERTED_FIGHTERS below, not another if-block here.
+    for prefix, lookup, _title, _names in CONVERTED_FIGHTERS:
+        found = lookup(name)
+        if not found:
+            continue
+        if len(found) == 2:
+            return found
+        report, actor, notes = found
+        D35E_NOTES[prefix + report["card"]["name"]] = notes
+        return report, actor
+    raise SystemExit(f"unknown fighter {name!r}; try: {', '.join(names())}, "
+                     "any creature from python fight.py --list, or a sheet .json file")
+
+
+# (note prefix, name -> (report, actor[, notes]) or None, --list title,
+# () -> fighter names). One row per converter: adding a source is one line.
+CONVERTED_FIGHTERS = [
+    ("GURPS ", gcs_gurps.fight_sheet, "GURPS creatures", gcs_gurps.creature_names),
+    ("GURPS 4e ", codex_gurps4.fight_sheet, "GURPS 4e Codex creatures", codex_gurps4.creature_names),
+    ("Warhammer ", codex_warhammer_other.fight_sheet, "Warhammer creatures and units",
+     codex_warhammer_other.creature_names),
+    ("GURPS ", recovered_gurps.fight_sheet, "Recovered-text GURPS creatures", recovered_gurps.creature_names),
+    # Any converted Codex 3.5 power, maneuver, mystery, utterance, soulmeld or
+    # vestige fights as codex-<name> on the hobgoblin warrior control.
+    ("", codex_dnd35_subsystems.fight_sheet, "Codex 3.5 subsystems", codex_dnd35_subsystems.fighter_index),
+    ("GURPS 3e ", codex_gurps3e.fight_sheet, "GURPS 3e creatures", codex_gurps3e.creature_names),
+    ("40K ", lambda name: codex_wh40krp.fight_sheet(name) if name.endswith("-40k") else None,
+     "40K Roleplay adversaries", codex_wh40krp.creature_names),
+    ("Codex ", codex_dnd35_creature.fight_sheet, "Codex 3.5 creatures", codex_dnd35_creature.creature_names),
+    ("", codex_other_editions.fighter, "5e Codex creatures", codex_other_editions.fighter_names),
+    ("Codex ", codex_recovered_other.fight_sheet, "Codex AD&D 2e monsters and Warhammer units",
+     codex_recovered_other.creature_names),
+    # Any converted Codex 3.5 spell (codex-spell-<name>) or feat
+    # (codex-feat-<name>; metamagic feats on a sample spell) on the hobgoblin.
+    ("Codex ", _codex_fighters.fight_sheet, "Codex 3.5 spells and feats", _codex_fighters.names),
+]
+
+
+_DND5E = None
+
+
+def dnd5e_names():
+    """{fighter name: 5e SRD monster}: '5e-' plus its slug, for every monster
+    that converts. A name fight.py already knows keeps its meaning."""
+    global _DND5E
+    if _DND5E is None:
+        _DND5E = {}
+        for item in dnd5e.convert_monsters():
+            key = "5e-" + slug(item["name"])
+            if item["status"] == "converted" and key not in EDITIONS:
+                _DND5E[key] = item["name"]
+    return _DND5E
+
+
+def no_dodge(name, report):
+    """An imported creature with no Dodge score defends against a ranged
+    attack the way it defends against melee here: with its AC alone, so its
+    Dodge is D35E_DEFENSE (0: no active defense roll succeeds). Without it
+    the engine refuses every ranged attack on the creature. The campaign
+    sheets, controls and edition samples keep what their files say."""
+    base = name.split("+")[0]
+    card = report["card"]
+    if base in CAMPAIGN or base in FILES or base in EDITIONS or base.endswith(".json") or "dodge" in card:
+        return
+    card["dodge"] = D35E_DEFENSE
+    NO_DODGE.add(card["name"])
+
+
+def summon_list(report, called):
+    """The creatures a fighter's summoning spells bring: the names after
+    ``@`` (``arik+codex-spell-summon-undead-i@skeleton-human``), else, for a
+    spell whose name names a known creature (Summon Hound Archon), that
+    creature. A spell with a fixed count (Spider Plague: 5) declares that
+    many of each named creature. A summoning spell with no creature to
+    bring is refused with the way to name one."""
+    spells = {name: e for name, rule in report["rules"].items()
+              for e in rule.get("effects", []) if e.get("op") == "summon"}
+    if not spells:
+        if called:
+            raise SystemExit(f"{report['card']['name']} has no summoning spell for {', '.join(called)}")
+        return []
+    count = max((e["count"] for e in spells.values() if isinstance(e.get("count"), int)), default=1)
+    if not called:
+        for name in spells:
+            words = slug(name).split("-")
+            if words[0] == "summon":
+                words = words[1:]
+            for k in range(len(words), 0, -1):
+                guess = "-".join(words[:k])
+                try:
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        sheet(guess, {})
+                except (SystemExit, KeyError):
+                    continue
+                called.append(guess)
+                break
+        if not called:
+            raise SystemExit(f"say what {', '.join(spells)} brings: add @<creature> after the name, "
+                             f"for example <fighter>+<spell>@dire-rat (any name from fight.py --list)")
+    # Each summoning spell can be cast as many times as there are groups to
+    # bring; the cast spends a "summons" pool, so once every declared
+    # creature is called the spell is unaffordable and the policy moves on.
+    casts = len(called)
+    for name in spells:
+        rule = report["rules"][name]
+        rule["cost"] = dict(rule.get("cost") or {}, **{"summons": 1})
+        ability = report["card"]["abilities"].get(name)
+        if isinstance(ability, dict) and "effects" in ability:
+            ability["cost"] = dict(rule["cost"])
+    report["card"]["pools"] = dict(report["card"].get("pools") or {},
+                                   summons={"max": casts, "reset": "day"})
+    return [c for c in called for _ in range(count)]
 
 
 def teams(fighters):
@@ -104,19 +530,34 @@ def teams(fighters):
 
 def build(side_a, side_b, seed, gap=5):
     """The opening state, and the effects left out for want of a ruling."""
-    pit_cards = campaign() if set(side_a + side_b) & set(CAMPAIGN) else {}
+    pit_cards = campaign() if {n.split("+")[0].split("@")[0] for n in side_a + side_b} & set(CAMPAIGN) else {}
     reports, people, seen = [], [], Counter()
     for team, side, x in (("a", side_a, 0), ("b", side_b, gap)):
-        for row, name in enumerate(side):
+        row = 0
+        for spec in side:
+            name, *called = spec.split("@")
             report, actor = sheet(name, pit_cards)
-            base = report["card"]["name"]
-            seen[base] += 1
-            label = base + (f" {seen[base]}" if seen[base] > 1 else "")
-            actor.update(id=label, team=team, position=[x, 5 * row, 0])
-            actor.pop("dodge_target", None)  # the pit names its opponent
-            actor.setdefault("speed", 30)
-            reports.append(report)
-            people.append(actor)
+            called = summon_list(report, called)
+            entries = [(name, report, actor, None)]
+            for creature in called:
+                entries.append((creature, *sheet(creature, pit_cards), True))
+            caster = None
+            for who, report, actor, summoned in entries:
+                no_dodge(who, report)
+                base = report["card"]["name"]
+                seen[base] += 1
+                label = base + (f" {seen[base]}" if seen[base] > 1 else "")
+                actor.update(id=label, team=team, position=[x, 5 * row, 0])
+                actor.pop("dodge_target", None)  # the pit names its opponent
+                actor.setdefault("speed", 30)
+                if summoned:
+                    # Waits off the field until its caster's summoning brings it.
+                    actor["summoned_by"] = caster
+                else:
+                    caster = label
+                row += 1
+                reports.append(report)
+                people.append(actor)
     skipped = []
     for report, actor in zip(reports, people):
         bound = actor.setdefault("lethal_bindings", {})
@@ -150,6 +591,8 @@ def approach(state, history):
     """Each sheet's own policy, after stepping toward the nearest enemy it can see."""
     t = r.Turn(copy.deepcopy(state))
     i, people = t.i, t.people
+    if not t.present(i):
+        return [{}]  # a creature waiting to be summoned has no turn yet
     here = people[i]["position"]
     enemies = [
         j for j in range(len(people))
@@ -213,6 +656,95 @@ def prose(trace):
     return "\n".join(lines)
 
 
+FIGHTER_FORMAT = "new-path-fighter/1"
+
+
+def fighters_dir():
+    """Where the exported fighter files live: ``private/fighters`` beside the
+    private Codex build (this checkout's, else the folder above a worktree),
+    outside Git because many fighters derive from the private Codex."""
+    for base in (ROOT, ROOT.parent):
+        if (base / "private").is_dir():
+            return base / "private" / "fighters"
+    return ROOT / "private" / "fighters"
+
+
+def every_name():
+    """Every fighter name ``--list`` prints (not the ``+`` additions)."""
+    found = [*names(), *sorted(d35e_names()), *sorted(dnd5e_names())]
+    for _prefix, _lookup, _title, listing in CONVERTED_FIGHTERS:
+        found += sorted(listing())
+    return list(dict.fromkeys(found))
+
+
+class _Quiet(io.StringIO):
+    """Captured output. scripts/skill_check.py reconfigures sys.stdout when
+    it is first imported, which a plain StringIO does not have."""
+
+    def reconfigure(self, **_settings):
+        pass
+
+
+def fighter_record(name, pit_cards):
+    """What ``new-path-fight`` needs to field one fighter with no Python:
+    exactly what ``sheet`` returns, and what ``build`` computes per fighter
+    (the printed notes, the missing-Dodge rule, the ratified lethal bindings
+    and the creatures its summoning spells bring)."""
+    D35E_NOTES.clear()
+    said = _Quiet()
+    with contextlib.redirect_stdout(said):
+        report, actor = sheet(name, pit_cards)
+    # ``printed`` is what building the sheet prints (the 5e Codex fixture line).
+    record = dict(format=FIGHTER_FORMAT, name=name, report=copy.deepcopy(report),
+                  actor=copy.deepcopy(actor), notes=dict(D35E_NOTES), printed=said.getvalue())
+    card = report["card"]
+    record["no_dodge"] = not (name in CAMPAIGN or name in FILES or name in EDITIONS or "dodge" in card)
+    record["lethal_bindings"] = {trigger: RATIFIED[trigger](report)
+                                 for trigger in card.get("lethal_triggers", {}) if trigger in RATIFIED}
+    # As a named fighter its summoning spells take a "summons" pool and bring
+    # the creatures their names say; as a summoned creature it keeps ``report``.
+    lead = copy.deepcopy(report)
+    try:
+        with contextlib.redirect_stdout(_Quiet()):
+            called = summon_list(lead, [])
+    except SystemExit as exc:
+        record["summons_error"] = str(exc)
+    else:
+        if called:
+            record["summons"] = dict(creatures=called, report=lead)
+    return record
+
+
+def export_fighters(directory, only=None):
+    """One JSON file per fighter name (every name ``--list`` prints, or the
+    names in ``only``) and ``index.json``. A fighter that does not build is
+    listed in the index with its error."""
+    import json
+    directory = Path(directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    pit_cards = campaign()
+    index = dict(format=FIGHTER_FORMAT, fighters={}, failed={}, python_only=(
+        "names with + (added spells, powers, maneuvers and feats), names with @ (named summons), "
+        "sheet .json paths, and Arik against Rilvyr (the scripted pit): use python fight.py"))
+    for name in (every_name() if only is None else only):
+        file = name + ".json"
+        try:
+            if not re.fullmatch(r"[a-z0-9][a-z0-9._-]*", name):
+                raise ValueError("the name is not a plain file name")
+            record = fighter_record(name, pit_cards)
+            text = json.dumps(record, ensure_ascii=False, allow_nan=False)
+        except (SystemExit, Exception) as exc:  # listed, not fatal
+            index["failed"][name] = f"{type(exc).__name__}: {exc}"
+            continue
+        (directory / file).write_text(text + "\n", encoding="utf8", newline="\n")
+        index["fighters"][name] = file
+    D35E_NOTES.clear()
+    NO_DODGE.clear()
+    (directory / "index.json").write_text(
+        json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf8", newline="\n")
+    return index
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("fighters", nargs="*")
@@ -221,16 +753,41 @@ def main(argv=None):
     p.add_argument("--markdown", action="store_true", help="the full combat-log page")
     p.add_argument("--python", action="store_true", help="the Python reference instead of the kernel")
     p.add_argument("--list", action="store_true")
+    p.add_argument("--export-fighters", nargs="?", const="", metavar="DIR",
+                   help="write every fighter as a file for the Rust fight command "
+                        "(native/target/release/new-path-fight); DIR defaults to private/fighters")
+    p.add_argument("--gm", action="store_true",
+                   help="pause before the fight so the GM can apply table-resolved effects")
     args = p.parse_args(argv)
+    if args.export_fighters is not None:
+        directory = Path(args.export_fighters) if args.export_fighters else fighters_dir()
+        index = export_fighters(directory)
+        print(f"{len(index['fighters'])} fighters written to {directory}, {len(index['failed'])} failed "
+              f"(listed with the reason in {directory / 'index.json'})")
+        return 0
     if args.list or not args.fighters:
         print("Fighters: " + ", ".join(names()))
+        d35e = sorted(d35e_names())
+        print(f"\nD35E creatures ({len(d35e)}): " + ", ".join(d35e))
+        five = sorted(dnd5e_names())
+        print(f"\n5e SRD monsters ({len(five)}): " + ", ".join(five))
+        for _prefix, _lookup, title, listing in CONVERTED_FIGHTERS:
+            found = sorted(listing())
+            print(f"\n{title} ({len(found)}): " + ", ".join(found))
+        for prefix, title, _fn in ADDABLE:
+            found = sorted(addable(prefix))
+            print(f"\n{title} to add with + ({len(found)}): " + ", ".join(found))
+        print("\nOr give the path to any sheet .json file.")
         return 0
-    side_a, side_b = teams([x.lower() for x in args.fighters])
+    side_a, side_b = teams([x if x.endswith(".json") else x.lower() for x in args.fighters])
     title = " and ".join(side_a) + " vs " + " and ".join(side_b)
     if args.count == 1:
         trace, final, skipped, engine = run(side_a, side_b, args.seed, args.python)
         if skipped:
             print("unresolved, skipped: " + "; ".join(skipped))
+        print_d35e_notes()
+        if args.gm and TABLE_NOTES:
+            input("Apply the table-resolved effects above, then press Enter for the fight log. ")
         print(f"{title}, seed {args.seed}, on the {engine}\n")
         print(combat_log.markdown(trace, f"{title}, seed {args.seed}") if args.markdown else prose(trace))
         print(f"\nWinner: {winner(trace, final)}")
@@ -245,6 +802,7 @@ def main(argv=None):
         skipped.update(unresolved)
     if skipped:
         print("unresolved, skipped: " + "; ".join(sorted(skipped)))
+    print_d35e_notes()
     print(f"{title}, seeds {args.seed}-{args.seed + args.count - 1}\n")
     print("| Winner | Fights | Share |\n|---|---:|---:|")
     for name, n in wins.most_common():

@@ -1,0 +1,1601 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Sandstorm — Chapters 2, 4 & 5:
+#   - 4 Sandstorm-Exclusive Cleric Domains (pp. 106–108; Nobility & Rune in SC)
+#   - 5 Waste Deities (pp. 45–46)
+#   - 64 Sandstorm-Exclusive Spells (pp. 110–128; Transcribe Symbol, Wall of
+#     Sand, and Wall of Water canonically defined in spell_compendium)
+#   - 30 Spell List Extensions (Sand Shaper Desert Insight & Waste Domains)
+#   - Special Materials, Magic Armor/Weapon Modifiers, Mundane Waste Gear,
+#     Weapons, Hydration Clothing & Magic Items (pp. 96–102, 129–136; items
+#     canonically in magic_item_compendium / complete_warrior / phb omitted)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Cleric Domains (4 Exclusive Domains, pp. 107–108)
+# ------------------------------------------------------------------------------
+
+[[domains]]
+id = "Repose"
+name = "Repose"
+granted_power = "Su: Death Touch 1/day — melee touch attack rolls 1d6 per Cleric level; if the total equals or exceeds the living target's current HP, it dies instantly (no save; death effect)."
+spells = { "1" = "Deathwatch", "2" = "Gentle Repose", "3" = "Speak with Dead", "4" = "Discern Lies", "5" = "Greater Command", "6" = "Undeath to Death", "7" = "Destruction", "8" = "Surelife", "9" = "Wail of the Banshee" }
+page = 107
+
+[[domains]]
+id = "Sand"
+name = "Sand"
+granted_power = "Su: Shape Sand 1/day — sculpt up to 8 cu. ft. of sand into up to Wis bonus solid objects (d20 + Wis mod + 1/2 Cleric level vs. complexity DC 5+; hardness 5; lasts 1 min/Cleric level)."
+spells = { "1" = "Waste Strider", "2" = "Black Sand", "3" = "Haboob", "4" = "Blast of Sand", "5" = "Flaywind Burst", "6" = "Awaken Sand", "7" = "Vitrify", "8" = "Desert Binding", "9" = "Summon Desert Ally IX" }
+page = 107
+
+[[domains]]
+id = "Summer"
+name = "Summer"
+granted_power = "Ex: Count as a waste native (Heat Protection Level 1), and gain +2 bonus on all Wisdom-based skill checks during the summer season."
+spells = { "1" = "Impede Sun's Brilliance", "2" = "Sunstroke", "3" = "Protection from Desiccation", "4" = "Skin of the Cactus", "5" = "Unearthly Heat", "6" = "Sunbeam", "7" = "Control Weather", "8" = "Sunburst", "9" = "Storm of Vengeance" }
+page = 107
+
+[[domains]]
+id = "Thirst"
+name = "Thirst"
+granted_power = "Su/Ex: Rebuke or command oozes (3 + Cha modifier)/day as an evil Cleric rebukes undead; gain +2 bonus on Constitution checks to resist dehydration."
+spells = { "1" = "Parching Touch", "2" = "Desiccate", "3" = "Tormenting Thirst", "4" = "Dispel Water", "5" = "Mass Desiccate", "6" = "Symbol of Thirst", "7" = "Mephit Mob", "8" = "Horrid Wilting", "9" = "Energy Drain" }
+page = 108
+
+# ------------------------------------------------------------------------------
+# Section 2: Waste Deities (5, pp. 45–46)
+# ------------------------------------------------------------------------------
+
+[[deities]]
+id = "Aurifar"
+name = "Aurifar"
+alignment = "TN"
+domains = ["Fire", "Luck", "Summer", "Sun", "Travel"]
+favored_weapon = "Heavy Spiked Shield"
+pantheon = "Waste"
+page = 45
+
+[[deities]]
+id = "Azul"
+name = "Azul"
+alignment = "LE"
+domains = ["Evil", "Law", "Plant", "Thirst", "Water"]
+favored_weapon = "Whip"
+pantheon = "Waste"
+page = 45
+
+[[deities]]
+id = "Haku"
+name = "Haku"
+alignment = "CG"
+domains = ["Air", "Chaos", "Good", "Protection", "Travel"]
+favored_weapon = "Scimitar"
+pantheon = "Waste"
+page = 45
+
+[[deities]]
+id = "Tem-Et-Nu"
+name = "Tem-Et-Nu"
+alignment = "LN"
+domains = ["Knowledge", "Magic", "Nobility", "Travel", "War"]
+favored_weapon = "Khopesh"
+pantheon = "Waste"
+page = 46
+
+[[deities]]
+id = "Zoser"
+name = "Zoser"
+alignment = "CN"
+domains = ["Air", "Chaos", "Destruction", "Sand", "Summer"]
+favored_weapon = "Spiked Chain"
+pantheon = "Waste"
+page = 46
+
+# ------------------------------------------------------------------------------
+# Section 3: Sandstorm-Exclusive Spells (64, pp. 110–128)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Antifire Sphere"
+name = "Antifire Sphere"
+school = "Abjuration"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S; 1 std; Touch; 10 min/level; Will negates (harmless), SR No. 10-ft.-radius mobile emanation grants creatures inside immunity to fire damage and hedges out [Fire] creatures (SR applies to hedge)."
+page = 110
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "10 min./level", instantaneous = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Ashen Union"
+name = "Ashen Union"
+school = "Necromancy"
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M; 1 std; Medium; Instantaneous; Fortitude half and Fortitude partial, SR Yes. Deals 1d6/2 CL (max 10d6) internal desiccation damage (Fort halves); if reduced to <= 50% HP, second Fort save or crumbles into fine ash and dies."
+page = 110
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Ashstar"
+name = "Ashstar"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Evil"]
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; Medium; 1 round/level; Fortitude negates, SR No. Conjures a floating star of gray ash; any creature taking slashing/piercing wound damage within 10 ft. fails Fortitude or suffers immediate dehydration."
+page = 111
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Awaken Sand"
+name = "Awaken Sand"
+school = "Transmutation"
+class_levels = { Druid = 6, "Sand Shaper" = 6 }
+domains = ["Sand"]
+summary = "V, S, DF, XP (250 XP); 24 hours; Touch; Instantaneous; None, SR No. Imbues a 15-ft. patch of sand with humanlike sentience (3d6 Int/Cha, +2 Wis), animating a friendly Huge animated sand ooze/construct."
+page = 111
+profile = { verbal = true, somatic = true, material_or_focus = true, xp_cost = 250, casting_time = "longer", range = "touch", duration = "Instantaneous", instantaneous = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Black Sand"
+name = "Black Sand"
+school = "Necromancy"
+descriptors = ["Darkness", "Evil"]
+class_levels = { Cleric = 3 }
+domains = ["Sand"]
+summary = "V, S, M; 1 std; Medium; 1 min/level; None, SR Yes. 20-ft.-radius spread of magical darkness and negative-energy sand deals 1d4 negative energy damage/round to living creatures (heals undead; slain victims crumble into permanent black sand)."
+page = 111
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 min./level", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Blast of Sand"
+name = "Blast of Sand"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Earth"]
+class_levels = { Druid = 4, "Sand Shaper" = 4, Sorcerer = 4, Wizard = 4 }
+domains = ["Sand"]
+summary = "V, S, M; 1 std; 30 ft.; Instantaneous; Reflex half, SR No. 30-ft. cone-shaped burst of scouring grit deals 1d6/CL (max 10d6) untyped/piercing damage."
+page = 112
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "fixed", fixed_range_feet = 30, duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Body Blaze"
+name = "Body Blaze"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M; 1 std; Personal; 1 round/level (D); None, SR Yes (on trail). Engulfs you in harmless flame leaving a 5-ft. wall of fire along every square you move through, dealing 2d6 + 1/CL (max +20) fire damage to creatures crossing or adjacent."
+page = 112
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 round/level (D)", instantaneous = false, energy = "fire", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Choking Sands"
+name = "Choking Sands"
+school = "Necromancy"
+class_levels = { Cleric = 5, Druid = 5, "Sand Shaper" = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M; 1 std; Touch; Instantaneous (see text); Fortitude negates, SR Yes. Fills touched living creature's lungs with dust, forcing suffocation Constitution checks each round until victim spends a full-round action and passes a Fortitude save to cough it clear."
+page = 112
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "Instantaneous; see text", instantaneous = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Cloak of Shade"
+name = "Cloak of Shade"
+school = "Abjuration"
+class_levels = { Cleric = 1, Druid = 1, Ranger = 1 }
+summary = "V, S, DF; 1 std; Touch; 1 hour/level (D); Will negates (harmless), SR Yes (harmless). Sheathes target in protective shade granting Heat Protection Level 1 (up to 140°F if combined with Heat Endurance) and negating sun-glare dazzle and Light Sensitivity."
+page = 112
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level (D)", instantaneous = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Control Sand"
+name = "Control Sand"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Cleric = 3, Druid = 3, "Sand Shaper" = 3 }
+summary = "V, S, DF; 1 std; Long; 10 min/level (D); None, SR No. Raises or lowers loose sand/dust/ash across a 10 ft./level by 10 ft./level area by up to 2 ft./level, creating trenches, dunes, or burying hazards."
+page = 112
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "long", duration = "10 min./level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Desert Binding"
+name = "Desert Binding"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Sorcerer = 8, Wizard = 8 }
+domains = ["Sand"]
+summary = "V, S, M (500 gp opals/hd); 1 min; Close; See text (D); Will negates, SR Yes. Functions as Binding (PHB p. 204), imprisoning the victim beneath desert sand as a tiny whirlwind, scorpion, or buried stasis."
+page = 113
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 500, casting_time = "longer", range = "close", duration = "See text (D)", instantaneous = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Desert Diversion"
+name = "Desert Diversion"
+school = "Conjuration"
+subschool = "Teleportation"
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S; 1 std; Medium; 1 min/level; None, SR Yes. Ranged touch ray wards target so any teleportation or planar travel it attempts diverts it into a random remote desert wasteland on the Material Plane instead."
+page = 113
+profile = { ranged_touch = true, verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "1 min./level", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Desiccate"
+name = "Desiccate"
+school = "Necromancy"
+class_levels = { Cleric = 2, Druid = 2, "Sand Shaper" = 3, Sorcerer = 2, Wizard = 2 }
+domains = ["Thirst"]
+summary = "V, S, M; 1 std; Close; Instantaneous; Fortitude partial, SR Yes. Evaporates moisture for 1d6 per 2 CL (max 5d6) desiccation damage (1d8 per 2 CL vs. plants and [Water] elementals) and dehydrates target; passed Fortitude halves damage and negates dehydration."
+page = 114
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Mass Desiccate"
+name = "Mass Desiccate"
+school = "Necromancy"
+class_levels = { Cleric = 6, Druid = 6, Sorcerer = 6, Wizard = 6 }
+domains = ["Thirst"]
+summary = "V, S, M; 1 std; Close; Instantaneous; Fortitude partial, SR Yes. Affects up to 1 living creature/CL (within 30 ft. of each other), dealing 1d6/CL (max 15d6; 1d8/CL vs. plants/[Water] elementals) desiccation damage and dehydrating on failed Fortitude (half damage on save)."
+page = 114
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Dispel Water"
+name = "Dispel Water"
+school = "Abjuration"
+class_levels = { Bard = 4, Cleric = 5, Druid = 4, Sorcerer = 5, Wizard = 5 }
+domains = ["Thirst"]
+summary = "V, S; 1 std; Medium; Instantaneous; Will negates (banishment) or None, SR Yes/No. Dispel check (max +15) ends [Water] spells, counters [Water] magic, evaporates up to one 10-ft. cube/CL of mundane water, or banishes extraplanar [Water] creatures."
+page = 114
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Flashflood"
+name = "Flashflood"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Water"]
+class_levels = { Cleric = 8, Druid = 8 }
+summary = "V, S, DF; 1 std; 120 ft.; 1 round; Reflex partial, SR No. 120-ft. cone-shaped torrent of floodwater deals 4d6 bludgeoning damage (8d6 vs. [Fire] creatures), knocks victims prone and sweeps them backward on failed Reflex, and extinguishes fires."
+page = 114
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "fixed", fixed_range_feet = 120, duration = "1 round", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Flaywind Burst"
+name = "Flaywind Burst"
+school = "Evocation"
+descriptors = ["Air", "Earth"]
+class_levels = { Cleric = 5, Druid = 5, "Sand Shaper" = 5, Sorcerer = 5, Wizard = 5 }
+domains = ["Sand"]
+summary = "V, S, M; 1 round; 60 ft.; Instantaneous; Reflex half / Fortitude negates knockdown, SR No. 60-ft. cone of supersonic flaywind sand deals 1d6/CL (max 10d6) piercing/slashing damage and knocks down/blows away smaller creatures as a windstorm."
+page = 115
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "fixed", fixed_range_feet = 60, duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Flesh to Salt"
+name = "Flesh to Salt"
+school = "Transmutation"
+class_levels = { Druid = 5, "Sand Shaper" = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M; 1 std; Medium; Instantaneous; Fortitude half and Fortitude negates, SR Yes. Target takes 1d6/2 CL (max 10d6) desiccation damage (Fort halves); if damage exceeds half target's current HP, second Fortitude save or permanently crystallizes into solid salt."
+page = 116
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Mass Flesh to Salt"
+name = "Mass Flesh to Salt"
+school = "Transmutation"
+class_levels = { Druid = 7, "Sand Shaper" = 7, Sorcerer = 7, Wizard = 7 }
+summary = "V, S, M; 1 std; Medium; Instantaneous; Fortitude partial, SR Yes. As Flesh to Salt, affecting up to 1 creature per 4 CL (within 30 ft. of each other)."
+page = 116
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Freedom of Breath"
+name = "Freedom of Breath"
+school = "Abjuration"
+class_levels = { Cleric = 2, Druid = 2, Paladin = 2, Ranger = 2 }
+summary = "V, S, M; 1 std; Touch; 10 min/level; Will negates (harmless), SR Yes (harmless). Warded creature breathes normally through smoke, dust, sandstorms, thin high-altitude air, and nonmagical noxious vapors (+4 saves vs. inhaled poisons/gases; does not grant water breathing)."
+page = 116
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "10 min./level", instantaneous = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Fuse Sand"
+name = "Fuse Sand"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Druid = 5, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M; 1 std; Close; Instantaneous; Reflex negates (entrapment), SR No. Fuses up to two 10-ft. cubes/CL of loose sand into brittle sandstone crust (supports light traffic or collapses beneath heavy weight; creatures in sand pass Reflex or become immobilized)."
+page = 116
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Haboob"
+name = "Haboob"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Air", "Earth"]
+class_levels = { Cleric = 3, Druid = 3, Ranger = 3, "Sand Shaper" = 3, Sorcerer = 3, Wizard = 3 }
+domains = ["Sand"]
+summary = "V, S, M; 1 std; Medium; 1 min/level; None or Reflex half, SR No. Conjures a 20-ft.-radius, 20-ft.-high swirling dust cloud blocking sight beyond 5 ft. (concealment at 5 ft., total concealment beyond) and dealing 1d4/2 CL (max 5d4) abrasive damage per round to creatures inside."
+page = 117
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 min./level", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Halo of Sand"
+name = "Halo of Sand"
+school = "Abjuration"
+descriptors = ["Earth"]
+class_levels = { Druid = 2, Ranger = 2 }
+summary = "V, S, DF; 1 std; Personal; 10 min/level; None, SR No. Orbiting ribbon of desert sand grants +1 deflection bonus to AC (+1 per 3 CL above 3rd, max +4 at CL 12th)."
+page = 117
+profile = { spellguard_defensive = true, verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "10 min./level", instantaneous = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Hydrate"
+name = "Hydrate"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Bard = 2, Cleric = 2, Druid = 2, Paladin = 2, Ranger = 2 }
+summary = "V, S; 1 std; Touch; Instantaneous; Will half (harmful), SR Yes. Cures dehydration and heals 2d8 + 1/CL (max +10) points of desiccation/nonlethal heat damage on a living creature, or deals equal damage to a [Fire] creature."
+page = 117
+profile = { spellguard_defensive = true, verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, variable_numeric_effect = true, defense = { save = "will", on_save = "half", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Impede Sun's Brilliance"
+name = "Impede Sun's Brilliance"
+school = "Abjuration"
+class_levels = { Druid = 1, Ranger = 1 }
+domains = ["Summer"]
+summary = "S; 1 std; Close; 10 min/level; None, SR No. Stationary 10-ft.-radius, 20-ft.-high cylinder dims glare to shadowy/filtered shade and lowers ambient temperature inside by 20°F (minimum 70°F)."
+page = 117
+profile = { verbal = false, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "10 min./level", instantaneous = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Locate Water"
+name = "Locate Water"
+school = "Divination"
+class_levels = { Cleric = 1, Druid = 1, Ranger = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S, F/DF; 1 std; Long; Concentration, up to 10 min/level; None, SR No. Cone-shaped emanation senses direction, approximate distance, volume, and potability of the nearest significant body or spring of water."
+page = 117
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "long", duration = "Concentration, up to 10 min./level", instantaneous = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Mantle of the Fiery Spirit"
+name = "Mantle of the Fiery Spirit"
+school = "Transmutation"
+descriptors = ["Fire"]
+class_levels = { Cleric = 9, Druid = 8 }
+summary = "V, S, M (5,000 gp ruby dust), XP (2,000 XP); 1 full round; Touch; Instantaneous; Will negates (harmless), SR Yes (harmless). Permanently grants touched creature the [Fire] subtype (immunity to fire, vulnerability +50% to cold)."
+page = 118
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 5000, xp_cost = 2000, casting_time = "full_round", range = "touch", duration = "Instantaneous", instantaneous = true, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mephit Mob"
+name = "Mephit Mob"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Bard = 6, Druid = 6 }
+domains = ["Thirst"]
+summary = "V, S; 1 min; Medium; 10 min/level (D); None, SR No. Summons 2d6 mephits of one chosen type (Thirst domain casts summon dust, salt, or sulfur mephits only); spell gains the elemental descriptor of the summoned mephits."
+page = 118
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "longer", range = "medium", duration = "10 min./level (D)", instantaneous = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Mummify"
+name = "Mummify"
+school = "Necromancy"
+descriptors = ["Death"]
+class_levels = { Cleric = 6, Druid = 6, "Sand Shaper" = 6, Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M/DF; 1 std; Touch; Instantaneous; Fortitude partial, SR Yes. Flash-desiccates a living creature, slaying and preserving its corpse immediately; on a passed Fortitude save, target instead takes 6d6 desiccation damage and becomes dehydrated."
+page = 118
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Parboil"
+name = "Parboil"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { Cleric = 5, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M/DF; 1 std; Close; Instantaneous; Fortitude partial, SR Yes. Superheats blood and brains in a 20-ft.-radius spread, dealing 6d6 fire damage plus 2d4 Intelligence damage (passed Fortitude halves fire damage and negates Intelligence damage)."
+page = 118
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, energy = "fire", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Parching Touch"
+name = "Parching Touch"
+school = "Necromancy"
+class_levels = { "Sand Shaper" = 1, Sorcerer = 1, Wizard = 1 }
+domains = ["Thirst"]
+summary = "V, S; 1 std; Touch; Instantaneous (up to 1 touch/CL); Fortitude partial, SR Yes. Melee touch attacks (up to 1/CL) deal 1d6 desiccation damage (1d8 vs. plants/[Water] elementals) plus 1 Con damage and dehydration on failed Fortitude (save negates Con damage and dehydration)."
+page = 118
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Protection from Desiccation"
+name = "Protection from Desiccation"
+school = "Abjuration"
+class_levels = { Cleric = 3, Druid = 2, Ranger = 2, Sorcerer = 3, Wizard = 3 }
+domains = ["Summer"]
+summary = "V, S, DF; 1 std; Touch; 10 min/level or until discharged; Fortitude negates (harmless), SR Yes (harmless). Absorbs up to 10 points/CL (max 100 points) of desiccation damage and prevents dehydration while active."
+page = 119
+profile = { spellguard_defensive = true, verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "10 min./level or until discharged", instantaneous = false, discharged = true, harmless_or_willing = true, defense = { save = "fortitude", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Sandform"
+name = "Sandform"
+school = "Transmutation"
+class_levels = { Druid = 4, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M; 1 std; Personal; 1 min/level (D); None, SR No. Transforms your body and gear into living sand (ooze-like anatomy: immune to poison, stun, polymorph, critical hits, and sneak attacks; blindsight 60 ft.; burrow 20 ft.; slam 1d6; cannot cast verbal/material spells without Eschew/Silent)."
+page = 119
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 min./level (D)", instantaneous = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Sandstorm"
+name = "Sandstorm"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Air", "Earth"]
+class_levels = { Druid = 6, "Sand Shaper" = 6 }
+summary = "V, S; 1 std; Long; 10 min/level (D); Fortitude negates (wind knockdown), SR No. Creates a 40-ft./CL radius, 40-ft.-high raging sandstorm (severe winds, zero visibility, 1d3 nonlethal + 1d3 lethal scouring damage/round, suffocation risk without filter)."
+page = 119
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "long", duration = "10 min./level (D)", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Scalding Mud"
+name = "Scalding Mud"
+school = "Transmutation"
+descriptors = ["Earth", "Fire"]
+class_levels = { Druid = 6, Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M/DF; 1 std; Medium; Permanent (heat lasts 1 round/CL); Reflex half, SR No. As Transmute Rock to Mud across up to two 10-ft. cubes/CL, except the boiling mud also deals 3d6 fire damage/round (10d6 if fully submerged) for 1 round/CL."
+page = 120
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "Permanent; see text", instantaneous = false, energy = "fire", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Scimitar of Sand"
+name = "Scimitar of Sand"
+school = "Evocation"
+descriptors = ["Earth"]
+class_levels = { Druid = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M/DF; 1 std; 0 ft.; 1 min/level (D); Fortitude partial, SR Yes. Conjures a melee touch scimitar of grinding sand (18–20/x2) dealing 1d6 + 1 per 2 CL (max +10) untyped damage and forcing a Fortitude save against dehydration."
+page = 120
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 min./level (D)", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Searing Exposure"
+name = "Searing Exposure"
+school = "Evocation"
+descriptors = ["Fire", "Light"]
+class_levels = { Druid = 4, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M/DF; 1 std; Medium; Instantaneous; Fortitude partial, SR Yes. Compresses hours of desert sun onto one target, dealing 1d4/CL (max 15d4) nonlethal heat damage and exhausting it (Fortitude halves nonlethal damage and reduces exhaustion to fatigue)."
+page = 120
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, energy = "fire", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Skin of the Cactus"
+name = "Skin of the Cactus"
+school = "Abjuration"
+class_levels = { Druid = 4, Ranger = 3 }
+domains = ["Summer"]
+summary = "V, S, M; 1 std; Touch; 10 min/level; None, SR Yes (harmless). Grants +3 enhancement to natural armor (+4 at CL 10th, +5 at CL 13th), Heat Protection Level 1, and deals 1d6 piercing needle damage to attackers striking with unarmed/natural weapons."
+page = 120
+profile = { spellguard_defensive = true, verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "10 min./level", instantaneous = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Sleep Mote"
+name = "Sleep Mote"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Druid = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M/DF; 1 std; Medium; 1 round/level; Will partial, SR Yes. Mobile 5-ft. sphere of soporific sand (moves 30 ft./move action) puts creatures touched to sleep for 1 min/CL on failed Will save (fatigues for 1d4 rounds on passed save)."
+page = 121
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Slipsand"
+name = "Slipsand"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Druid = 4, Ranger = 4, "Sand Shaper" = 3 }
+summary = "V, S, M; 1 std; Close; Permanent; None, SR No. Converts up to one 10-ft. cube/CL of ordinary sand into a hidden slipsand hazard (Survival DC 20 to spot; Swim DC 15 to avoid sinking and suffocating)."
+page = 121
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Permanent", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Soul of the Waste"
+name = "Soul of the Waste"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Cleric = 3, Druid = 3 }
+summary = "V, S, DF; 1 std; Personal; 10 min/level (D); None, SR No. Meld your body and gear into an adjacent expanse of sand, dust, or loose earth (as Meld into Stone, plus tremorsense 30 ft. while melded)."
+page = 121
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "10 min./level (D)", instantaneous = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Storm Mote"
+name = "Storm Mote"
+school = "Evocation"
+descriptors = ["Air", "Earth"]
+class_levels = { Druid = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M/DF; 1 std; Medium; 1 round/level; Reflex half, SR Yes. Directable 5-ft.-radius, 10-ft.-high dust vortex (moves 30 ft./move action) deals 2d8 slashing/abrasive damage and dazzles creatures caught inside."
+page = 121
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Summon Desert Ally I"
+name = "Summon Desert Ally I"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Druid = 1, Ranger = 1, "Sand Shaper" = 1 }
+summary = "V, S, DF; 1 round; Close; 1 round/level (D); None, SR No. Summons 1 1st-level Dustform desert creature (horned lizard, jackal, Medium monstrous centipede, Small monstrous scorpion, or vulture) to fight on your behalf."
+page = 122
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "1 round/level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Summon Desert Ally II"
+name = "Summon Desert Ally II"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Druid = 2, Ranger = 2, "Sand Shaper" = 2 }
+summary = "V, S, DF; 1 round; Close; 1 round/level (D); None, SR No. Summons 1 2nd-level Dustform desert creature (camel, dire badlands rat, Medium monstrous scorpion, serval) or 1d3 1st-level Dustform creatures."
+page = 122
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "1 round/level (D)", instantaneous = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Summon Desert Ally III"
+name = "Summon Desert Ally III"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Druid = 3, Ranger = 3, "Sand Shaper" = 3 }
+summary = "V, S, DF; 1 round; Close; 1 round/level (D); None, SR No. Summons 1 3rd-level Dustform desert creature (ashworm, dire hawk, dire jackal, protoceratops) or 1d3 2nd-level / 1d4+1 1st-level Dustform creatures."
+page = 122
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "1 round/level (D)", instantaneous = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Summon Desert Ally IV"
+name = "Summon Desert Ally IV"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Druid = 4, Ranger = 4, "Sand Shaper" = 4 }
+summary = "V, S, DF; 1 round; Close; 1 round/level (D); None, SR No. Summons 1 4th-level Dustform desert creature (dire puma, dire vulture, giant banded lizard, Large monstrous scorpion, dust/salt/sulfur mephit) or multiple lower-tier allies."
+page = 123
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "1 round/level (D)", instantaneous = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Summon Desert Ally V"
+name = "Summon Desert Ally V"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Druid = 5, "Sand Shaper" = 5 }
+summary = "V, S, DF; 1 round; Close; 1 round/level (D); None, SR No. Summons 1 5th-level Dustform desert creature (diprotodon, hippopotamus, janni, Large earth/fire elemental) or multiple lower-tier Dustform allies."
+page = 123
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "1 round/level (D)", instantaneous = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Summon Desert Ally VI"
+name = "Summon Desert Ally VI"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Druid = 6, "Sand Shaper" = 6 }
+summary = "V, S, DF; 1 round; Close; 1 round/level (D); None, SR No. Summons 1 6th-level Dustform desert creature (Huge monstrous scorpion, Huge earth/fire elemental, dire tortoise) or multiple lower-tier Dustform allies."
+page = 123
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "1 round/level (D)", instantaneous = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Summon Desert Ally VII"
+name = "Summon Desert Ally VII"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Druid = 7, "Sand Shaper" = 7 }
+summary = "V, S, DF; 1 round; Close; 1 round/level (D); None, SR No. Summons 1 7th-level Dustform desert creature (Gargantuan monstrous scorpion, greater earth/fire elemental, mold wyrm) or multiple lower-tier Dustform allies."
+page = 123
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "1 round/level (D)", instantaneous = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Summon Desert Ally VIII"
+name = "Summon Desert Ally VIII"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Druid = 8, "Sand Shaper" = 8 }
+summary = "V, S, DF; 1 round; Close; 1 round/level (D); None, SR No. Summons 1 8th-level Dustform desert creature (dire hippopotamus, elder earth/fire elemental, thunderbird) or multiple lower-tier Dustform allies."
+page = 123
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "1 round/level (D)", instantaneous = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Summon Desert Ally IX"
+name = "Summon Desert Ally IX"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Druid = 9, "Sand Shaper" = 9 }
+domains = ["Sand"]
+summary = "V, S, DF; 1 round; Close; 1 round/level (D); None, SR No. Summons 1 9th-level Dustform desert creature (Colossal monstrous scorpion, noble efreeti/dao-equivalent, or 1d3 8th-level / 1d4+1 7th-level Dustform allies)."
+page = 123
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "1 round/level (D)", instantaneous = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Sunstroke"
+name = "Sunstroke"
+school = "Necromancy"
+class_levels = { Druid = 1, "Sand Shaper" = 3, Sorcerer = 1, Wizard = 1 }
+domains = ["Summer"]
+summary = "V, S; 1 std; Close; Instantaneous; Fortitude partial, SR Yes. Inflicts 2d6 nonlethal heat damage and fatigues living target (exhausts if already fatigued; passed Fortitude negates fatigue)."
+page = 123
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Surelife"
+name = "Surelife"
+school = "Abjuration"
+domains = ["Repose"]
+summary = "V, S, M; 1 round; Personal; 1 min per 2 levels; None, SR No. Name one specific environmental hazard or non-creature calamity (e.g., suffocation under sand, boiling mud, lava immersion); while active, that condition cannot kill or harm you."
+page = 123
+profile = { spellguard_defensive = true, verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "personal", duration = "1 min./2 levels", instantaneous = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Symbol of Thirst"
+name = "Symbol of Thirst"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Cleric = 6, Sorcerer = 6, Wizard = 6 }
+domains = ["Thirst"]
+summary = "V, S, M (1,000 gp mercury/phosphorus & opal dust); 10 min; 0 ft.; See text; Will negates, SR Yes. Functions as Symbol of Death, except creatures within 60 ft. (up to 150 HP total) are seized by Tormenting Thirst for 10 min/CL."
+page = 123
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 1000, casting_time = "longer", range = "personal", duration = "See text", instantaneous = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Tormenting Thirst"
+name = "Tormenting Thirst"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 3, "Sand Shaper" = 3, Sorcerer = 3, Wizard = 3 }
+domains = ["Thirst"]
+summary = "V, S; 1 std; Close; 1 round/level; Will negates, SR Yes. Consumes target with maddening thirst, forcing it to spend every round drinking any liquid within sight (including potions, mud, acid, or sea water) and attacking anyone obstructing it."
+page = 124
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Transmute Sand to Glass"
+name = "Transmute Sand to Glass"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Druid = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M/DF; 1 std; Medium; Permanent; Reflex negates (entrapment), SR No. Permanently turns up to two 10-ft. cubes/CL of natural sand into clear solid glass (hardness 1, 15 HP/ft.)."
+page = 124
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "Permanent", instantaneous = false, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Transmute Sand to Stone"
+name = "Transmute Sand to Stone"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Druid = 5, "Sand Shaper" = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M/DF; 1 std; Medium; Permanent; Reflex negates (entrapment), SR No. Permanently turns up to two 10-ft. cubes/CL of sand into solid sandstone (as Transmute Mud to Rock)."
+page = 125
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "Permanent", instantaneous = false, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Transmute Stone to Sand"
+name = "Transmute Stone to Sand"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Druid = 5, "Sand Shaper" = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M/DF; 1 std; Medium; Permanent; Reflex half (ceiling collapse), SR No. Permanently turns up to two 10-ft. cubes/CL of unworked natural stone into deep loose sand (collapsing ceilings deal 8d6 bludgeoning)."
+page = 125
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "Permanent", instantaneous = false, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Unearthly Heat"
+name = "Unearthly Heat"
+school = "Transmutation"
+descriptors = ["Fire"]
+class_levels = { Sorcerer = 5, Wizard = 5 }
+domains = ["Summer"]
+summary = "V, S; 1 std; Touch; 1 round/level; Fortitude negates (each round), SR Yes. Boils target from within as unearthly desert heat (>140°F), dealing 1d6 lethal + 1d4 nonlethal heat damage each round (metal-armored targets also suffer Heat Metal; Fort each round negates that round's damage)."
+page = 125
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, energy = "fire", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Vitrify"
+name = "Vitrify"
+school = "Transmutation"
+descriptors = ["Earth", "Fire"]
+class_levels = { Sorcerer = 7, Wizard = 7 }
+domains = ["Sand"]
+summary = "V, S, M/DF; 1 std; Medium; Permanent (melts for 1 round); Reflex partial, SR No. Melts up to one 10-ft. cube/CL of sand into molten glass dealing 2d6 fire damage (20d6 if submerged), hardening 1 round later into solid glass trapping creatures inside."
+page = 125
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "Permanent", instantaneous = false, energy = "fire", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Wall of Magma"
+name = "Wall of Magma"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Earth", "Fire"]
+class_levels = { Cleric = 5, Druid = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M/DF; 1 std; Medium; 1 min/level; Reflex partial, SR Yes. Creates a 5-ft.-square/CL wall of molten rock radiating heat (2d4 fire within 10 ft., 1d4 within 20 ft.) and dealing 2d6 + 1/CL fire damage plus immobilization to creatures breaching it."
+page = 126
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 min./level", instantaneous = false, energy = "fire", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Wall of Salt"
+name = "Wall of Salt"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Earth"]
+class_levels = { Cleric = 4, Druid = 4, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M/DF; 1 std; Medium; Instantaneous; Reflex negates, SR No. Creates a permanent wall of crystalline rock salt (one 5-ft. square/CL, 1 in./CL thick; hardness 5, 5 HP/in.; dissolves in water)."
+page = 127
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Waste Strider"
+name = "Waste Strider"
+school = "Transmutation"
+class_levels = { Druid = 1, Ranger = 1 }
+domains = ["Sand"]
+summary = "V, S, DF; 1 std; Touch; 1 hour/level (D); Will negates (harmless), SR Yes (harmless). Touched creature moves across shallow sand, deep sand, scree, and rubble at full speed without terrain penalties or leaving tracks (+5 competence bonus to evade tracking)."
+page = 128
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level (D)", instantaneous = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Whispering Sand"
+name = "Whispering Sand"
+school = "Transmutation"
+descriptors = ["Language-Dependent"]
+class_levels = { Druid = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S, F; 1 std; 1 mile/level; 10 min/level (D); None, SR No. Carry two-way spoken conversation across desert sand with up to 1 known creature/CL within 1 mile/CL (both ends must stand on or near sand)."
+page = 128
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "unknown", duration = "10 min./level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Wither"
+name = "Wither"
+school = "Necromancy"
+class_levels = { "Sand Shaper" = 4, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M; 1 std; Medium; Instantaneous; Fortitude partial, SR Yes. Drains moisture from one living target for 1d6/CL (max 10d6; 1d8/CL vs. plants/[Water] elementals) desiccation damage and severe dehydration (passed Fortitude halves damage and reduces to ordinary dehydration)."
+page = 128
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+# ------------------------------------------------------------------------------
+# Section 4: Spell List Extensions (30)
+#   - Sand Shaper Desert Insight Repertoire (16 PHB / Spell Compendium spells, p. 77)
+#   - Repose, Summer & Thirst Domain Spell Grants (14 PHB spells, pp. 107–108)
+# ------------------------------------------------------------------------------
+
+[[spell_list_extensions]]
+spell = "Bear's Endurance"
+source_book = "phb"
+class_levels = { "Sand Shaper" = 1 }
+page = 77
+
+[[spell_list_extensions]]
+spell = "Bull's Strength"
+source_book = "phb"
+class_levels = { "Sand Shaper" = 1 }
+page = 77
+
+[[spell_list_extensions]]
+spell = "Cat's Grace"
+source_book = "phb"
+class_levels = { "Sand Shaper" = 1 }
+page = 77
+
+[[spell_list_extensions]]
+spell = "Endure Elements"
+source_book = "phb"
+class_levels = { "Sand Shaper" = 1 }
+page = 77
+
+[[spell_list_extensions]]
+spell = "Speak with Animals"
+source_book = "phb"
+class_levels = { "Sand Shaper" = 1 }
+page = 77
+
+[[spell_list_extensions]]
+spell = "Eagle's Splendor"
+source_book = "phb"
+class_levels = { "Sand Shaper" = 2 }
+page = 77
+
+[[spell_list_extensions]]
+spell = "Fox's Cunning"
+source_book = "phb"
+class_levels = { "Sand Shaper" = 2 }
+page = 77
+
+[[spell_list_extensions]]
+spell = "Heat Metal"
+source_book = "phb"
+class_levels = { "Sand Shaper" = 2 }
+page = 77
+
+[[spell_list_extensions]]
+spell = "Owl's Wisdom"
+source_book = "phb"
+class_levels = { "Sand Shaper" = 2 }
+page = 77
+
+[[spell_list_extensions]]
+spell = "Resist Energy"
+source_book = "phb"
+class_levels = { "Sand Shaper" = 2 }
+page = 77
+
+[[spell_list_extensions]]
+spell = "Summon Swarm"
+source_book = "phb"
+class_levels = { "Sand Shaper" = 2 }
+page = 77
+
+[[spell_list_extensions]]
+spell = "Dispel Magic"
+source_book = "phb"
+class_levels = { "Sand Shaper" = 3 }
+page = 77
+
+[[spell_list_extensions]]
+spell = "Dominate Animal"
+source_book = "phb"
+class_levels = { "Sand Shaper" = 3 }
+page = 77
+
+[[spell_list_extensions]]
+spell = "Wind Wall"
+source_book = "phb"
+class_levels = { "Sand Shaper" = 3 }
+page = 77
+
+[[spell_list_extensions]]
+spell = "Wall of Sand"
+source_book = "spell_compendium"
+class_levels = { "Sand Shaper" = 4 }
+page = 77
+
+[[spell_list_extensions]]
+spell = "Whirlwind"
+source_book = "phb"
+class_levels = { "Sand Shaper" = 8 }
+page = 77
+
+[[spell_list_extensions]]
+spell = "Deathwatch"
+source_book = "phb"
+domains = ["Repose"]
+page = 107
+
+[[spell_list_extensions]]
+spell = "Gentle Repose"
+source_book = "phb"
+domains = ["Repose"]
+page = 107
+
+[[spell_list_extensions]]
+spell = "Speak with Dead"
+source_book = "phb"
+domains = ["Repose"]
+page = 107
+
+[[spell_list_extensions]]
+spell = "Discern Lies"
+source_book = "phb"
+domains = ["Repose"]
+page = 107
+
+[[spell_list_extensions]]
+spell = "Greater Command"
+source_book = "phb"
+domains = ["Repose"]
+page = 107
+
+[[spell_list_extensions]]
+spell = "Undeath to Death"
+source_book = "phb"
+domains = ["Repose"]
+page = 107
+
+[[spell_list_extensions]]
+spell = "Destruction"
+source_book = "phb"
+domains = ["Repose"]
+page = 107
+
+[[spell_list_extensions]]
+spell = "Wail of the Banshee"
+source_book = "phb"
+domains = ["Repose"]
+page = 107
+
+[[spell_list_extensions]]
+spell = "Sunbeam"
+source_book = "phb"
+domains = ["Summer"]
+page = 107
+
+[[spell_list_extensions]]
+spell = "Control Weather"
+source_book = "phb"
+domains = ["Summer"]
+page = 107
+
+[[spell_list_extensions]]
+spell = "Sunburst"
+source_book = "phb"
+domains = ["Summer"]
+page = 107
+
+[[spell_list_extensions]]
+spell = "Storm of Vengeance"
+source_book = "phb"
+domains = ["Summer"]
+page = 107
+
+[[spell_list_extensions]]
+spell = "Horrid Wilting"
+source_book = "phb"
+domains = ["Thirst"]
+page = 108
+
+[[spell_list_extensions]]
+spell = "Energy Drain"
+source_book = "phb"
+domains = ["Thirst"]
+page = 108
+
+# ------------------------------------------------------------------------------
+# Section 5: Special Material & Magic Armor/Weapon Modifiers (5, pp. 97, 130–131)
+#   (Weapon ~ Desiccating and Weapon ~ Desiccating Burst canonically in MIC)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Kheferu (Weapon)"
+name = "Kheferu (Weapon)"
+cost_gp = 1000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon"]
+item_types = ["Metal", "Kheferu", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "sandstorm", reason = "Kheferu masterwork weapon" } } }, source = { source = "sandstorm", reason = "Kheferu masterwork weapon" } },
+]
+summary = "Desert meteoric/fulgurite iron (hardness 10, 30 HP/in.): bypasses damage reduction of [Earth] creatures and desert-native outsiders/aberrations structured against kheferu; includes masterwork (+1,000 gp)."
+page = 97
+
+[[equipment_modifiers]]
+id = "Armor ~ Desiccation Resistance"
+name = "Desiccation Resistance"
+cost_gp = 7500.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Faint abjuration, CL 3rd (+7,500 gp flat cost). Absorbs the first 10 points of desiccation damage per attack and grants Heat Protection Level 1."
+page = 130
+
+[[equipment_modifiers]]
+id = "Shield ~ Desiccation Resistance"
+name = "Desiccation Resistance"
+cost_gp = 7500.0
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "Faint abjuration, CL 3rd (+7,500 gp flat cost). Absorbs the first 10 points of desiccation damage per attack and grants Heat Protection Level 1."
+page = 130
+
+[[equipment_modifiers]]
+id = "Armor ~ Scorpion Carapace"
+name = "Scorpion Carapace"
+cost_gp = 32000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Moderate transmutation, CL 9th (+32,000 gp flat cost; chitin or hide armor). Grants +2 enhancement bonus to natural armor, +4 resistance bonus on saves vs. poison, and Sandskimmer movement across sand."
+page = 130
+
+[[equipment_modifiers]]
+id = "Weapon ~ Duststorm"
+name = "Duststorm"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Moderate conjuration, CL 7th (+2 bonus). On command 3/day, striking a foe or the ground unleashes a 10-ft.-radius swirling dust cloud for 5 rounds (concealment and Fort DC 14 or blinded 1 round)."
+page = 131
+
+# ------------------------------------------------------------------------------
+# Section 6: Mundane Waste Weapons, Clothing, Hydration Gear & Vehicles (20, pp. 96–102)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Desert Baton"
+name = "Desert Baton"
+cost_gp = 2.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Light", "Finesseable"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Desert Baton"
+material = "Wood"
+summary = "Light double/single hardwood baton weighted at both ends (1d4/1d4 bludgeoning; x2)."
+page = 96
+
+[[equipment]]
+id = "Eagle's Claw"
+name = "Eagle's Claw"
+cost_gp = 20.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Exotic", "Slashing", "Piercing", "Finesseable"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Eagle's Claw"
+material = "Steel"
+summary = "Quarter-circle hooked asherati blade with finger loop (1d6 slashing or piercing, 19–20/x2, range increment 20 ft.). Asheratis treat as a martial weapon; eligible for Eagle's Fury."
+page = 96
+
+[[equipment]]
+id = "Jambiya"
+name = "Jambiya"
+cost_gp = 4.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Simple", "Piercing", "Slashing", "Dagger", "Finesseable"]
+damage = "1d4"
+crit_mult = "x3"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Jambiya"
+material = "Steel"
+summary = "Curved double-edged desert belt dagger (1d4 piercing or slashing, x3 critical)."
+page = 96
+
+[[equipment]]
+id = "Khopesh"
+name = "Khopesh"
+cost_gp = 20.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Exotic", "Slashing", "Sword"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Khopesh"
+material = "Steel"
+summary = "Hooked sickle-sword (1d8 slashing, 19–20/x2); hooked blade allows trip attacks (can be dropped to avoid counter-trip) and grants +2 bonus on disarm attempts."
+page = 96
+
+[[equipment]]
+id = "Manople"
+name = "Manople"
+cost_gp = 35.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Exotic", "Slashing", "Piercing", "Finesseable"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Manople"
+material = "Steel"
+summary = "Three-pronged gauntlet-blade (+1 shield bonus to AC when fighting defensively or not attacking with it that round; cannot be disarmed; 1d6 piercing or slashing, 19–20/x2)."
+page = 96
+
+[[equipment]]
+id = "Matraca"
+name = "Matraca"
+cost_gp = 5.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Exotic", "Bludgeoning", "Finesseable"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Matraca"
+material = "Wood"
+summary = "Ratcheted wooden noise-clacker flail used by desert nomads to startle mounts or signal across sandstorms (imposes -2 Concentration/Ride within 10 ft. when spun)."
+page = 97
+
+[[equipment]]
+id = "Patar"
+name = "Patar"
+cost_gp = 25.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Exotic", "Piercing", "Slashing", "Sword"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Patar"
+material = "Steel"
+summary = "Forearm-encasing gauntlet broadsword (1d8 piercing or slashing, 19–20/x2; cannot be disarmed; +2 circumstance bonus against sunder)."
+page = 97
+
+[[equipment]]
+id = "Thoqqua-Tail Whip"
+name = "Thoqqua-Tail Whip"
+cost_gp = 150.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Exotic", "Bludgeoning", "Finesseable"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Thoqqua-Tail Whip"
+material = "Leather"
+summary = "Segmented mineral-hide whip crafted from a thoqqua tail (15-ft. reach; deals lethal 1d6 bludgeoning damage even against armored foes; trip and +2 disarm)."
+page = 97
+
+[[equipment]]
+id = "Desert Outfit"
+name = "Desert Outfit"
+cost_gp = 4.0
+weight_lb = 5.0
+type_tags = ["Goods", "Clothing"]
+slot = "body"
+summary = "Loose billowy caftan, headcloth, face scarf, and high cloth boots: grants +1 equipment bonus to base Heat Protection Level when worn without armor."
+page = 98
+
+[[equipment]]
+id = "Hydration Suit"
+name = "Hydration Suit"
+cost_gp = 1000.0
+weight_lb = 10.0
+type_tags = ["Goods", "Clothing"]
+slot = "body"
+summary = "Sealed full-body moisture-reclaiming desert stillsuit with glass visor and condenser tube: grants +2 equipment bonus to Heat Protection Level and reduces daily water consumption to 1/4 normal (negated if worn with armor)."
+page = 99
+
+[[equipment]]
+id = "Filter Mask"
+name = "Filter Mask"
+cost_gp = 1.0
+weight_lb = 0.0
+type_tags = ["Goods", "AdventuringGear"]
+slot = "head"
+summary = "Fine multi-layered silk/cotton respirator mask: completely negates suffocation from duststorms and sandstorms for 4 hours before clogging, and grants +2 circumstance bonus on saves vs. inhaled gases/spores."
+page = 99
+
+[[equipment]]
+id = "Sun Lenses"
+name = "Sun Lenses"
+cost_gp = 10.0
+weight_lb = 0.0
+type_tags = ["Goods", "Eyegear"]
+slot = "none"
+summary = "Slotted mica or smoked obsidian eyewear: prevents dazzled condition from bright sunlight and desert sand glare, and cures existing glare dazzle after 1 hour of wear."
+page = 100
+
+[[equipment]]
+id = "Dust Goggles"
+name = "Dust Goggles"
+cost_gp = 15.0
+weight_lb = 0.5
+type_tags = ["Goods", "Eyegear"]
+slot = "none"
+summary = "Leather-sealed crystal goggles shielding eyes against blowing grit (halves Spot penalties from windblown dust/sandstorms)."
+page = 100
+
+[[equipment]]
+id = "Parasol"
+name = "Parasol"
+cost_gp = 1.0
+weight_lb = 2.0
+type_tags = ["Goods", "AdventuringGear"]
+slot = "none"
+summary = "Handheld sun-umbrella requiring 1 hand: provides portable shade (+1 equipment bonus to Heat Protection Level in direct sunlight when unarmored, or negates Light Sensitivity)."
+page = 100
+
+[[equipment]]
+id = "Exotic Saddle (Ashworm)"
+name = "Exotic Saddle (Ashworm)"
+cost_gp = 70.0
+weight_lb = 35.0
+type_tags = ["Goods", "Mount"]
+slot = "none"
+summary = "Chitin-hooked harness and locking stirrup saddle engineered for ashworm mounts (required for Ashworm Dragoon Worm Saddle and Sand Rider features)."
+page = 100
+
+[[equipment]]
+id = "Shapesand"
+name = "Shapesand"
+cost_gp = 100.0
+weight_lb = 12.0
+type_tags = ["Goods", "Alchemical"]
+slot = "none"
+summary = "12-lb. clay jug of psychoreactive desert sand: full-round Wisdom check (DC 16) mentally sculpts it into any mundane tool, weapon, or object (volume limit scales with Wis score; functions identically to real item while within 100 ft.)."
+page = 102
+
+[[equipment]]
+id = "Armorbright"
+name = "Armorbright"
+cost_gp = 50.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Reflective metallic alchemical coating (1-min application to 1 suit of armor): raises armored wearer's Heat Protection Level by +1 step and grants +2 bonus on Fortitude saves against ambient heat for 24 hours."
+page = 101
+
+[[equipment]]
+id = "Keepcool Salve"
+name = "Keepcool Salve"
+cost_gp = 25.0
+weight_lb = 0.5
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Clay pot of evaporative alchemical ointment: raises Heat Protection Level by +1 step and grants +1 circumstance bonus on Fortitude saves against hot environments for 8 hours."
+page = 101
+
+[[equipment]]
+id = "Sand Skiff"
+name = "Sand Skiff"
+cost_gp = 300.0
+weight_lb = 400.0
+type_tags = ["Goods", "Vehicle"]
+slot = "none"
+summary = "Light wind-rigged desert runner on waxed runners carrying 4 Medium passengers across flat sand, salt flats, and dust seas at up to 2x wind speed."
+page = 102
+
+[[equipment]]
+id = "Sandship"
+name = "Sandship"
+cost_gp = 10000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Vehicle"]
+slot = "none"
+summary = "60-ft. keeled desert sailing vessel (crew 8, cargo 20 tons, AC 4, hardness 5, 300 HP) skimming across open dune seas and silt basins."
+page = 102
+
+# ------------------------------------------------------------------------------
+# Section 7: Sandstorm-Exclusive Magic Items (34, Table 5-1, pp. 131–136)
+#   (Lash of Sands, Replenishing Skin, Slashing Sand, Burnoose of 1,001 Thorns,
+#    Veil of Allure, Personal Oasis, Lens of the Desert, and Mask of Sweet Air
+#    are canonically defined in magic_item_compendium.)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Ring of Sandstriding"
+name = "Ring of Sandstriding"
+cost_gp = 10000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Faint transmutation, CL 5th. Continuous Waste Strider (full speed across shallow/deep sand and rubble, trackless +5 DC) and +5 competence bonus on Balance and Tumble checks on sand."
+page = 131
+
+[[equipment]]
+id = "Ring of Sandform"
+name = "Ring of Sandform"
+cost_gp = 24000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Moderate transmutation, CL 7th. Command word 1/day transforms wearer into living sand for up to 7 minutes as the Sandform spell."
+page = 131
+
+[[equipment]]
+id = "Ring of the Blazing Sun"
+name = "Ring of the Blazing Sun"
+cost_gp = 135000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Strong evocation/transmutation, CL 15th. Grants immunity to fire, Daylight at will, Searing Exposure 3/day, and Sunbeam 1/day."
+page = 131
+
+[[equipment]]
+id = "Rod of Sand Repelling"
+name = "Rod of Sand Repelling"
+cost_gp = 60000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Rod"]
+slot = "none"
+summary = "Moderate abjuration, CL 11th. Projects a 20-ft.-radius bubble holding back blowing sand, duststorms, slipsand, and sand-based attacks/creatures (hedges out dustform and sand golems on failed Will DC 19)."
+page = 132
+
+[[equipment]]
+id = "Staff of Nomads"
+name = "Staff of Nomads"
+cost_gp = 49500.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff", "Charged"]
+slot = "none"
+summary = "Moderate transmutation, CL 9th (50 charges): Cloak of Shade (1 charge), Locate Water (1 charge), Waste Strider (1 charge), Haboob (2 charges), Control Sand (2 charges)."
+page = 132
+
+[[equipment]]
+id = "Staff of the Sands"
+name = "Staff of the Sands"
+cost_gp = 79890.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff", "Charged"]
+slot = "none"
+summary = "Strong conjuration/transmutation, CL 13th (50 charges): Halo of Sand (1 charge), Blast of Sand (1 charge), Flaywind Burst (2 charges), Sandstorm (2 charges), Vitrify (3 charges)."
+page = 132
+
+[[equipment]]
+id = "Staff of the Pharaoh"
+name = "Staff of the Pharaoh"
+cost_gp = 82901.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff", "Charged"]
+slot = "none"
+summary = "Strong necromancy/evocation, CL 13th (50 charges): Sunstroke (1 charge), Desiccate (1 charge), Searing Exposure (2 charges), Mummify (2 charges), Sunbeam (3 charges); functions as +2 quarterstaff."
+page = 132
+
+[[equipment]]
+id = "Staff of Withering Thirst"
+name = "Staff of Withering Thirst"
+cost_gp = 91880.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff", "Charged"]
+slot = "none"
+summary = "Strong necromancy, CL 15th (50 charges): Parching Touch (1 charge), Tormenting Thirst (1 charge), Wither (2 charges), Flesh to Salt (2 charges), Mass Desiccate (3 charges), Horrid Wilting (3 charges)."
+page = 132
+
+[[equipment]]
+id = "Lamp of Stars"
+name = "Lamp of Stars"
+cost_gp = 1100.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Faint divination, CL 3rd. Pierced brass lantern projecting an accurate desert night-sky star map indoors or through sandstorms, granting +5 competence bonus on Survival checks to avoid getting lost."
+page = 133
+
+[[equipment]]
+id = "Portable Fountain"
+name = "Portable Fountain"
+cost_gp = 1800.0
+weight_lb = 4.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Faint conjuration, CL 3rd. Alabaster bowl unfolding on command to bubble forth up to 6 gallons of cool, pure drinking water per day."
+page = 133
+
+[[equipment]]
+id = "Portable Shade"
+name = "Portable Shade"
+cost_gp = 2000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Faint abjuration, CL 3rd. Floating silk disk hovers overhead on command, following bearer at up to 60 ft./round and casting continuous Cloak of Shade."
+page = 134
+
+[[equipment]]
+id = "Sandals of the Shifting Sand"
+name = "Sandals of the Shifting Sand"
+cost_gp = 2500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Boot"]
+slot = "feet"
+summary = "Faint transmutation, CL 3rd. Grants Sandskimmer benefits and allows 3/day 5-ft. step across sand or loose earth as a swift action."
+page = 135
+
+[[equipment]]
+id = "Sand Painting (Mandala of Peace)"
+name = "Sand Painting (Mandala of Peace)"
+cost_gp = 2880.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Faint abjuration, CL 5th (single-use colored sand pouch). Spread over 10 minutes in a 20-ft. circle to ward campers for 12 hours as Sanctuary (Will DC 14) and Endure Elements."
+page = 135
+
+[[equipment]]
+id = "Thirsty Sand"
+name = "Thirsty Sand"
+cost_gp = 3000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Moderate abjuration, CL 7th (single-use pouch). Thrown into water or at an ooze/[Water] creature: instantly evaporates up to eight 10-ft. cubes of water or deals 8d8 desiccation damage (Fort DC 16 half)."
+page = 135
+
+[[equipment]]
+id = "Sand Painting (Traveler's Oasis)"
+name = "Sand Painting (Traveler's Oasis)"
+cost_gp = 4000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Moderate conjuration, CL 7th (single-use colored sand pouch). Spread over 10 minutes to conjure a shaded palm oasis with pure spring water and dates feeding 12 creatures and mounts for 24 hours."
+page = 135
+
+[[equipment]]
+id = "Opal of Tunneling"
+name = "Opal of Tunneling"
+cost_gp = 6350.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Moderate transmutation, CL 7th. Fire opal granting burrow speed 20 ft. through sand, ash, and loose soil for up to 10 minutes/day."
+page = 134
+
+[[equipment]]
+id = "Ashworm Pellet"
+name = "Ashworm Pellet"
+cost_gp = 6825.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Moderate conjuration, CL 7th. Ambergris-like stone dropped on sand 1/day summons a saddled, obedient Ashworm mount for 8 hours."
+page = 133
+
+[[equipment]]
+id = "Goggles of the Desert"
+name = "Goggles of the Desert"
+cost_gp = 8250.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Eyegear"]
+slot = "none"
+summary = "Moderate divination, CL 7th. Grants clear vision up to 60 ft. through blowing sand, duststorms, and haboobs, plus immunity to sun-glare dazzle and +4 competence on Spot checks in waste terrain."
+page = 133
+
+[[equipment]]
+id = "Figurine of Wondrous Power (Ivory Camel)"
+name = "Figurine of Wondrous Power (Ivory Camel)"
+cost_gp = 8500.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Moderate transmutation, CL 9th. Animates on command up to 24 hours twice per week into a tireless dromedary camel with Heat Protection Level 2 and Waste Strider."
+page = 133
+
+[[equipment]]
+id = "Cloak of Garden Shade"
+name = "Cloak of Garden Shade"
+cost_gp = 10000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Cape"]
+slot = "none"
+summary = "Faint abjuration/conjuration, CL 5th. Grants continuous Endure Elements (heat), +2 resistance bonus on Fortitude saves vs. desiccation, and produces 1 gallon of cool water/day from its hem."
+page = 133
+
+[[equipment]]
+id = "Everfresh Bottle"
+name = "Everfresh Bottle"
+cost_gp = 10000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Moderate conjuration, CL 9th. Glazed ceramic canteen keeping any poured liquid cool and pure indefinitely, refilling itself with 2 gallons of fresh water every dawn."
+page = 133
+
+[[equipment]]
+id = "Figurine of Wondrous Power (Gold Beetle)"
+name = "Figurine of Wondrous Power (Gold Beetle)"
+cost_gp = 11500.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Moderate transmutation, CL 11th. Animates 1/day for up to 1 hour into a Large golden scarab mount/guardian (burrow 20 ft., fly 30 ft. poor, AC 18, bite 2d6+6)."
+page = 133
+
+[[equipment]]
+id = "Scarab of Health"
+name = "Scarab of Health"
+cost_gp = 12000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Amulet"]
+slot = "neck"
+summary = "Moderate abjuration, CL 9th. Lapis-and-gold scarab brooch granting immunity to dehydration, heatstroke, and natural/magical diseases (including mummy rot)."
+page = 135
+
+[[equipment]]
+id = "Waterskin of Deluge"
+name = "Waterskin of Deluge"
+cost_gp = 12350.0
+weight_lb = 4.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Strong conjuration, CL 15th. Holds endless drinking water and 1/day unleashes a 60-ft. Flashflood torrent (4d6 bludgeoning, 8d6 vs. [Fire], Reflex DC 19)."
+page = 136
+
+[[equipment]]
+id = "Cloak of Sandswimming"
+name = "Cloak of Sandswimming"
+cost_gp = 15000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Cape"]
+slot = "none"
+summary = "Moderate transmutation, CL 7th. Grants Asherati Sandswim (burrow through sand, ash, or loose dust at base land speed, breathing normally beneath sand) and +5 competence on Hide in sand."
+page = 133
+
+[[equipment]]
+id = "Gloves of Sand Shaping"
+name = "Gloves of Sand Shaping"
+cost_gp = 15000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Glove"]
+slot = "hands"
+summary = "Moderate transmutation, CL 7th. Grants +10 competence bonus on Wisdom checks to sculpt Shapesand or use the Sand domain power, and doubles controlled Shapesand volume."
+page = 133
+
+[[equipment]]
+id = "Bottle of Endless Sand"
+name = "Bottle of Endless Sand"
+cost_gp = 16200.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Moderate conjuration, CL 9th. Command words pour trickle (10 lb./round), stream (100 lb./round), or geyser (30-ft. Blast of Sand 5d6, Reflex DC 16 half, 3/day) of fine desert sand."
+page = 133
+
+[[equipment]]
+id = "Glove of Choking Sands"
+name = "Glove of Choking Sands"
+cost_gp = 16200.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Glove"]
+slot = "hands"
+summary = "Moderate necromancy, CL 9th. Single dried-leather glove casting Choking Sands (Fort DC 17) on melee touch 1/day."
+page = 133
+
+[[equipment]]
+id = "Tovar's Instant Well"
+name = "Tovar's Instant Well"
+cost_gp = 23500.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Moderate conjuration, CL 9th. Iron ring placed on dry ground opens a stone-lined well shaft yielding unlimited pure cool water until spoken closed."
+page = 136
+
+[[equipment]]
+id = "Cape of the Wastes"
+name = "Cape of the Wastes"
+cost_gp = 30000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Cape"]
+slot = "none"
+summary = "Moderate abjuration/transmutation, CL 9th. Grants Fire Resistance 10, Heat Protection Level 3 (immune to ambient heat), Waste Strider, and Soul of the Waste 1/day."
+page = 133
+
+[[equipment]]
+id = "Burnoose of Moonless Nights"
+name = "Burnoose of Moonless Nights"
+cost_gp = 33000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Cape"]
+slot = "none"
+summary = "Moderate illusion/abjuration, CL 11th. Grants Darkvision 60 ft., +5 competence bonus on Hide and Move Silently checks, and Greater Invisibility for 7 rounds 1/day at night or underground."
+page = 133
+
+[[equipment]]
+id = "Glass of Distance"
+name = "Glass of Distance"
+cost_gp = 52200.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Moderate divination/conjuration, CL 11th. Brass spyglass ignoring desert mirage distortion, casting Clairaudience/Clairvoyance at any viewed point 3/day and Dimension Door to a viewed spot 1/day."
+page = 133
+
+[[equipment]]
+id = "Jug of Whirlwinds"
+name = "Jug of Whirlwinds"
+cost_gp = 64800.0
+weight_lb = 5.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Strong evocation, CL 15th. Unstoppering 1/day unleashes a controllable Whirlwind (as the 8th-level spell, Reflex DC 22) for 15 rounds."
+page = 133
+
+[[equipment]]
+id = "Folding Sand Vessel"
+name = "Folding Sand Vessel"
+cost_gp = 100000.0
+weight_lb = 4.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Strong transmutation, CL 15th. Wooden box unfolding on command into a Sand Skiff or full 60-ft. Sandship generating its own magical desert tailwind."
+page = 133

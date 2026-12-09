@@ -1,0 +1,14 @@
+format = "gladius.book"
+id = "monster_manual_2"
+title = "Monster Manual II"
+zh_title = "怪物图鉴 II"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/monster_manual_2/_monster_manual_2.pcc"
+includes = [
+  "monsters_a_l.toml",
+  "monsters_m_z.toml",
+  "templates_feats_items.toml",
+]

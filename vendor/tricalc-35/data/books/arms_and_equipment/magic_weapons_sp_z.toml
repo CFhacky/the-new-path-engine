@@ -1,0 +1,638 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Arms and Equipment Guide — Chapter 5: Specific Magic Weapons Sp–Z (35)
+# (pp. 117–123)
+# ==============================================================================
+
+[[equipment]]
+id = "Spear of Skirmishing"
+name = "Spear of Skirmishing"
+cost_gp = 32301.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Shortspear"
+proficiency = "WEAPON|Shortspear"
+material = "Wood"
+summary = "+2 returning shortspear: in any round the wielder throws the spear, they gain +10 ft. enhancement bonus to land speed."
+page = 117
+
+[[equipment]]
+id = "Spear of the Hunt"
+name = "Spear of the Hunt"
+cost_gp = 28302.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Shortspear"
+proficiency = "WEAPON|Shortspear"
+material = "Wood"
+summary = "+1 animal-bane shortspear granting the Track feat while carried outdoors."
+page = 117
+
+[[equipment]]
+id = "Spell Shield Falchion"
+name = "Spell Shield Falchion"
+cost_gp = 38708.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "2d4"
+crit_mult = "x2"
+crit_range = 3
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Falchion"
+proficiency = "WEAPON|Falchion"
+material = "Steel"
+summary = "+2 falchion: whenever the wielder takes the Total Defense action, targeted spells of up to 7th level cast at the wielder are reflected back as via spell turning."
+page = 117
+
+[[equipment]]
+id = "Spinning Blade"
+name = "Spinning Blade"
+cost_gp = 50315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Scimitar"
+proficiency = "WEAPON|Scimitar"
+material = "Steel"
+summary = "+2 throwing returning scimitar capable of executing ranged disarm attempts when thrown."
+page = 118
+
+[[equipment]]
+id = "Staff of Balance"
+name = "Staff of Balance"
+cost_gp = 26600.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Simple", "Double", "Bludgeoning", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Quarterstaff"
+proficiency = "WEAPON|Quarterstaff"
+material = "Wood"
+summary = "+2/+2 quarterstaff granting +4 bonus on Strength checks to resist bull rush or trip attempts, and +10 competence bonus on Balance checks in any round the wielder makes no attacks."
+page = 118
+
+[[equipment]]
+id = "Staff of Discipline"
+name = "Staff of Discipline"
+cost_gp = 50600.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Simple", "Double", "Monk", "Bludgeoning", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Quarterstaff"
+proficiency = "WEAPON|Quarterstaff"
+material = "Wood"
+summary = "+2 axiomatic / +2 quarterstaff that a monk can wield using their full unarmed attack bonus progression and flurry of blows."
+page = 118
+
+[[equipment]]
+id = "Staff of Memory"
+name = "Staff of Memory"
+cost_gp = 32600.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Simple", "Double", "Bludgeoning", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Quarterstaff"
+proficiency = "WEAPON|Quarterstaff"
+material = "Wood"
+summary = "+1/+1 quarterstaff: 1/day a prepared spellcaster holding it can sacrifice a prepared spell to recall an already-cast spell of a lower level."
+page = 118
+
+[[equipment]]
+id = "Standard of Ulek"
+name = "Standard of Ulek"
+cost_gp = 23530.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Exotic", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d10"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Dwarven Waraxe"
+proficiency = "WEAPON|Dwarven Waraxe"
+material = "Mithral"
+summary = "+2 mithral dwarven waraxe granting all allied dwarves within 10 ft. a +1 morale bonus on attack rolls."
+page = 119
+
+[[equipment]]
+id = "Stone Spear"
+name = "Stone Spear"
+cost_gp = 32302.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Shortspear"
+proficiency = "WEAPON|Shortspear"
+material = "Stone"
+summary = "Heavy +2 stone shortspear (10-ft. thrown range increment) dealing double damage against Air creatures (triple damage if readied against an Air creature's charge)."
+page = 119
+
+[[equipment]]
+id = "Sword of Avoidance"
+name = "Sword of Avoidance"
+cost_gp = 38315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Longsword"
+proficiency = "WEAPON|Longsword"
+material = "Steel"
+summary = "+3 longsword granting +4 bonus to AC (instead of +4 normal) and +4 bonus on all saving throws whenever the wielder takes the Total Defense action."
+page = 119
+
+[[equipment]]
+id = "Sword of Countering"
+name = "Sword of Countering"
+cost_gp = 33905.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Longsword"
+proficiency = "WEAPON|Longsword"
+material = "Steel"
+summary = "+1 longsword that can counterspell 3/day using dispel magic (CL 13th)."
+page = 119
+
+[[equipment]]
+id = "Sword of Crypts"
+name = "Sword of Crypts"
+cost_gp = 42315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Longsword"
+proficiency = "WEAPON|Longsword"
+material = "Steel"
+summary = "+2 holy longsword granting +1 extra turn undead use per day and +2 bonus HD to turning damage."
+page = 119
+
+[[equipment]]
+id = "Sword of Escape"
+name = "Sword of Escape"
+cost_gp = 92310.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Light", "Piercing", "Finesseable", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+base_item = "Short Sword"
+proficiency = "WEAPON|Short Sword"
+material = "Steel"
+summary = "+2 short sword (+3 enhancement against a foe grappling the wielder) granting freedom of movement for up to 10 rounds/day."
+page = 119
+
+[[equipment]]
+id = "Sword of Graceful Strikes"
+name = "Sword of Graceful Strikes"
+cost_gp = 72310.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Light", "Piercing", "Finesseable", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+base_item = "Short Sword"
+proficiency = "WEAPON|Short Sword"
+material = "Steel"
+summary = "+3 short sword applying the wielder's Dexterity modifier instead of Strength modifier to damage rolls, and preventing counter-disarm attempts on failed disarms."
+page = 120
+
+[[equipment]]
+id = "Sword of Judgement"
+name = "Sword of Judgement"
+cost_gp = 43115.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Longsword"
+proficiency = "WEAPON|Longsword"
+material = "Steel"
+summary = "+2 axiomatic longsword: 3/day on command projects a 25-ft.-radius zone of truth (Will DC 13)."
+page = 120
+
+[[equipment]]
+id = "Sword of Opportunity"
+name = "Sword of Opportunity"
+cost_gp = 10315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Longsword"
+proficiency = "WEAPON|Longsword"
+material = "Steel"
+summary = "+2 longsword allowing the wielder to make 1 additional attack of opportunity each round."
+page = 120
+
+[[equipment]]
+id = "Sword of Readiness"
+name = "Sword of Readiness"
+cost_gp = 44700.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Exotic", "Double", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Two-Bladed Sword"
+proficiency = "WEAPON|Two-Bladed Sword"
+material = "Steel"
+summary = "+2/+2 two-bladed sword allowing the wielder to ready a full attack action if they take no other action in the round."
+page = 120
+
+[[equipment]]
+id = "Sword of Retribution"
+name = "Sword of Retribution"
+cost_gp = 72335.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Exotic", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Bastard Sword"
+proficiency = "WEAPON|Bastard Sword"
+material = "Steel"
+summary = "+3 bastard sword granting +2 morale bonus on attack and damage rolls against the last opponent who dealt damage to the wielder in the previous round."
+page = 121
+
+[[equipment]]
+id = "Sword of Sanctuary"
+name = "Sword of Sanctuary"
+cost_gp = 19115.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Longsword"
+proficiency = "WEAPON|Longsword"
+material = "Steel"
+summary = "+2 longsword: 1/day invokes heightened sanctuary (Will DC 14) and obscuring mist simultaneously (CL 5th)."
+page = 121
+
+[[equipment]]
+id = "Sword of the Diplomat"
+name = "Sword of the Diplomat"
+cost_gp = 60310.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Light", "Piercing", "Finesseable", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+base_item = "Short Sword"
+proficiency = "WEAPON|Short Sword"
+material = "Steel"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Armor", source = { source = "arms_and_equipment", reason = "Sword of the Diplomat" } } }, source = { source = "arms_and_equipment", reason = "Sword of the Diplomat" } },
+]
+summary = "+3 defending short sword granting a continuous +4 armor bonus to AC while carried or worn."
+page = 119
+
+[[equipment]]
+id = "Sword of the Mammoth"
+name = "Sword of the Mammoth"
+cost_gp = 18350.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Greatsword"
+proficiency = "WEAPON|Greatsword"
+material = "Steel"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "HP.CURRENTMAX", operation = "add", value = { numerator = 6, denominator = 1 }, source = { source = "arms_and_equipment", reason = "Sword of the Mammoth" } } }, source = { source = "arms_and_equipment", reason = "Sword of the Mammoth" } },
+]
+summary = "+2 greatsword granting +6 hit points while carried."
+page = 120
+
+[[equipment]]
+id = "Sword of the Solars"
+name = "Sword of the Solars"
+cost_gp = 745335.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Exotic", "Martial", "Slashing", "Magic", "Epic", "Specific"]
+damage = "2d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Bastard Sword"
+proficiency = "WEAPON|Bastard Sword"
+material = "Steel"
+summary = "Large +5 dancing vorpal bastard sword forged for solar celestials; sheds bright torchlight in a 20-ft. radius."
+page = 121
+
+[[equipment]]
+id = "Sword of Versatility"
+name = "Sword of Versatility"
+cost_gp = 36700.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Exotic", "Double", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Two-Bladed Sword"
+proficiency = "WEAPON|Two-Bladed Sword"
+material = "Steel"
+summary = "+2/+2 two-bladed sword that uncouples into two separate +1 longswords (or rejoins) as a move action."
+page = 121
+
+[[equipment]]
+id = "Sword of Zeal"
+name = "Sword of Zeal"
+cost_gp = 72335.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Exotic", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Bastard Sword"
+proficiency = "WEAPON|Bastard Sword"
+material = "Steel"
+summary = "+2 holy bastard sword: when wielded by a paladin, bypasses evil outsiders' damage reduction and channels expended Lay on Hands points as equal bonus melee damage on a hit."
+page = 121
+
+[[equipment]]
+id = "Thirsting Blade"
+name = "Thirsting Blade"
+cost_gp = 72315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Longsword"
+proficiency = "WEAPON|Longsword"
+material = "Steel"
+summary = "+4 longsword: critical hits inflict +1d6 dehydration nonlethal damage recoverable only by drinking 1 quart of water (outsiders and crit-immune creatures are immune)."
+page = 121
+
+[[equipment]]
+id = "Tourney Lance"
+name = "Tourney Lance"
+cost_gp = 50310.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Martial", "Reach", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Lance"
+proficiency = "WEAPON|Lance"
+material = "Wood"
+summary = "+2 axiomatic lance that deals nonlethal damage at no attack roll penalty when desired."
+page = 121
+
+[[equipment]]
+id = "Trident of the Depths"
+name = "Trident of the Depths"
+cost_gp = 8315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Martial", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Trident"
+proficiency = "WEAPON|Trident"
+material = "Steel"
+summary = "+1 trident (+2 when submerged in fresh water, +3 when submerged in ocean water) granting a 30-ft. swim speed."
+page = 121
+
+[[equipment]]
+id = "Truestone Hammer"
+name = "Truestone Hammer"
+cost_gp = 51120.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Exotic", "Double", "Bludgeoning", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Gnome Hooked Hammer"
+proficiency = "WEAPON|Gnome Hooked Hammer"
+material = "Steel"
+summary = "+2/+1 gnome hooked hammer: 3/day automatically attempts to dispel illusions it touches or targeting the wielder (CL 15th), and 1/day casts stone shape (CL 15th)."
+page = 122
+
+[[equipment]]
+id = "Twin Blade"
+name = "Twin Blade"
+cost_gp = 29829.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Martial", "Reach", "Slashing", "Trip", "Magic", "Specific"]
+damage = "2d4"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Guisarme"
+proficiency = "WEAPON|Guisarme"
+material = "Steel"
+summary = "+3 guisarme: 2/day conjures a force duplicate as spiritual weapon (CL 8th, +6 attack bonus, redirected as a free action)."
+page = 122
+
+[[equipment]]
+id = "Vanishing Blade"
+name = "Vanishing Blade"
+cost_gp = 47120.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Finesseable", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Rapier"
+proficiency = "WEAPON|Rapier"
+material = "Steel"
+summary = "+3 rapier: 1/day immediately after scoring a melee hit, invoke dimension door (CL 10th)."
+page = 122
+
+[[equipment]]
+id = "Vigilant Halberd"
+name = "Vigilant Halberd"
+cost_gp = 72310.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Slashing", "Magic", "Specific"]
+damage = "1d10"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Halberd"
+proficiency = "WEAPON|Halberd"
+material = "Steel"
+summary = "+4 defending halberd: when a paladin delivers Smite Evil with this weapon, bonus smite damage doubles to +2 points per paladin level."
+page = 122
+
+[[equipment]]
+id = "Viper Whip"
+name = "Viper Whip"
+cost_gp = 38301.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Exotic", "Reach", "Slashing", "Finesseable", "Magic", "Specific"]
+damage = "1d3"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Whip"
+proficiency = "WEAPON|Whip"
+material = "Leather"
+summary = "+2 whip whose tip animates into a Tiny viper on command for up to 10 rounds/day, delivering venom on hits (Fort DC 11, 1d6 Con / 1d6 Con)."
+page = 122
+
+[[equipment]]
+id = "Warrenguard"
+name = "Warrenguard"
+cost_gp = 40310.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Light", "Piercing", "Finesseable", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+base_item = "Short Sword"
+proficiency = "WEAPON|Short Sword"
+material = "Steel"
+summary = "+2 short sword: Small wielders fighting underground gain +1 morale bonus on attacks per adjacent ally and +4 flanking bonus instead of +2."
+page = 123
+
+[[equipment]]
+id = "Weaponeater"
+name = "Weaponeater"
+cost_gp = 28300.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Bludgeoning", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Club"
+proficiency = "WEAPON|Club"
+material = "Wood"
+summary = "+3 wooden club holding 50 charges: expends 1 charge on a sunder hit against a metal weapon to force Fort DC 16 (+target enhancement bonus) or crumble it to rust (club crumbles when 0 charges remain)."
+page = 123
+
+[[equipment]]
+id = "Whirling Axe"
+name = "Whirling Axe"
+cost_gp = 18320.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d12"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Greataxe"
+proficiency = "WEAPON|Greataxe"
+material = "Steel"
+summary = "+2 greataxe: 1/day as a full-round action execute a Whirlwind Attack, making one melee attack at highest BAB against every adjacent foe."
+page = 123
+
+[[equipment]]
+id = "Whisperblade"
+name = "Whisperblade"
+cost_gp = 48520.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d12"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Greataxe"
+proficiency = "WEAPON|Greataxe"
+material = "Steel"
+summary = "+4 greataxe: 3/day on a hit, target must pass Will DC 14 or be silenced as by heightened silence (CL 5th)."
+page = 123

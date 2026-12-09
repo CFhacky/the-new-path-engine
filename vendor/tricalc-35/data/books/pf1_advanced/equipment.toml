@@ -1,0 +1,459 @@
+format = "gladius.module"
+
+# Pathfinder 1e Ultimate Equipment Core Magic Items (35)
+# Big Six stat boosters, defenses, caster rods/pearls, utility gear, and iconic magic arms/armor.
+
+# ============================================================================
+# Physical Ability Boosters (Belts)
+# ============================================================================
+
+[[equipment]]
+id = "Belt of Giant Strength +2"
+name = "Belt of Giant Strength +2"
+cost_gp = 4000.0
+weight_lb = 1.0
+type_tags = ["Wondrous", "Magic", "Belt"]
+slot = "waist"
+summary = "Grants a +2 enhancement bonus to Strength."
+page = 237
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "PF1 UE", reason = "Belt of Giant Strength +2" } } }, source = { source = "PF1 UE", reason = "Belt of Giant Strength +2" } },
+]
+
+[[equipment]]
+id = "Belt of Giant Strength +4"
+name = "Belt of Giant Strength +4"
+cost_gp = 16000.0
+weight_lb = 1.0
+type_tags = ["Wondrous", "Magic", "Belt"]
+slot = "waist"
+summary = "Grants a +4 enhancement bonus to Strength."
+page = 237
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "PF1 UE", reason = "Belt of Giant Strength +4" } } }, source = { source = "PF1 UE", reason = "Belt of Giant Strength +4" } },
+]
+
+[[equipment]]
+id = "Belt of Incredible Dexterity +2"
+name = "Belt of Incredible Dexterity +2"
+cost_gp = 4000.0
+weight_lb = 1.0
+type_tags = ["Wondrous", "Magic", "Belt"]
+slot = "waist"
+summary = "Grants a +2 enhancement bonus to Dexterity."
+page = 237
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.DEX", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "PF1 UE", reason = "Belt of Incredible Dexterity +2" } } }, source = { source = "PF1 UE", reason = "Belt of Incredible Dexterity +2" } },
+]
+
+[[equipment]]
+id = "Belt of Incredible Dexterity +4"
+name = "Belt of Incredible Dexterity +4"
+cost_gp = 16000.0
+weight_lb = 1.0
+type_tags = ["Wondrous", "Magic", "Belt"]
+slot = "waist"
+summary = "Grants a +4 enhancement bonus to Dexterity."
+page = 237
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.DEX", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "PF1 UE", reason = "Belt of Incredible Dexterity +4" } } }, source = { source = "PF1 UE", reason = "Belt of Incredible Dexterity +4" } },
+]
+
+[[equipment]]
+id = "Belt of Physical Might +2"
+name = "Belt of Physical Might +2"
+cost_gp = 10000.0
+weight_lb = 1.0
+type_tags = ["Wondrous", "Magic", "Belt"]
+slot = "waist"
+summary = "Grants a +2 enhancement bonus to two physical ability scores (Strength and Constitution)."
+page = 238
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "PF1 UE", reason = "Belt of Physical Might +2" } } }, source = { source = "PF1 UE", reason = "Belt of Physical Might +2" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CON", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "PF1 UE", reason = "Belt of Physical Might +2" } } }, source = { source = "PF1 UE", reason = "Belt of Physical Might +2" } },
+]
+
+# ============================================================================
+# Mental Ability Boosters (Headbands)
+# ============================================================================
+
+[[equipment]]
+id = "Headband of Vast Intelligence +2"
+name = "Headband of Vast Intelligence +2"
+cost_gp = 4000.0
+weight_lb = 1.0
+type_tags = ["Wondrous", "Magic", "Headband"]
+slot = "head"
+summary = "Grants a +2 enhancement bonus to Intelligence and one associated skill with maximum ranks equal to Hit Dice."
+page = 250
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.INT", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "PF1 UE", reason = "Headband of Vast Intelligence +2" } } }, source = { source = "PF1 UE", reason = "Headband of Vast Intelligence +2" } },
+]
+
+[[equipment]]
+id = "Headband of Vast Intelligence +4"
+name = "Headband of Vast Intelligence +4"
+cost_gp = 16000.0
+weight_lb = 1.0
+type_tags = ["Wondrous", "Magic", "Headband"]
+slot = "head"
+summary = "Grants a +4 enhancement bonus to Intelligence and two associated skills with maximum ranks equal to Hit Dice."
+page = 250
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.INT", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "PF1 UE", reason = "Headband of Vast Intelligence +4" } } }, source = { source = "PF1 UE", reason = "Headband of Vast Intelligence +4" } },
+]
+
+[[equipment]]
+id = "Headband of Inspired Wisdom +2"
+name = "Headband of Inspired Wisdom +2"
+cost_gp = 4000.0
+weight_lb = 1.0
+type_tags = ["Wondrous", "Magic", "Headband"]
+slot = "head"
+summary = "Grants a +2 enhancement bonus to Wisdom."
+page = 249
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.WIS", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "PF1 UE", reason = "Headband of Inspired Wisdom +2" } } }, source = { source = "PF1 UE", reason = "Headband of Inspired Wisdom +2" } },
+]
+
+[[equipment]]
+id = "Headband of Inspired Wisdom +4"
+name = "Headband of Inspired Wisdom +4"
+cost_gp = 16000.0
+weight_lb = 1.0
+type_tags = ["Wondrous", "Magic", "Headband"]
+slot = "head"
+summary = "Grants a +4 enhancement bonus to Wisdom."
+page = 249
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.WIS", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "PF1 UE", reason = "Headband of Inspired Wisdom +4" } } }, source = { source = "PF1 UE", reason = "Headband of Inspired Wisdom +4" } },
+]
+
+[[equipment]]
+id = "Headband of Alluring Charisma +2"
+name = "Headband of Alluring Charisma +2"
+cost_gp = 4000.0
+weight_lb = 1.0
+type_tags = ["Wondrous", "Magic", "Headband"]
+slot = "head"
+summary = "Grants a +2 enhancement bonus to Charisma."
+page = 248
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "PF1 UE", reason = "Headband of Alluring Charisma +2" } } }, source = { source = "PF1 UE", reason = "Headband of Alluring Charisma +2" } },
+]
+
+[[equipment]]
+id = "Headband of Alluring Charisma +4"
+name = "Headband of Alluring Charisma +4"
+cost_gp = 16000.0
+weight_lb = 1.0
+type_tags = ["Wondrous", "Magic", "Headband"]
+slot = "head"
+summary = "Grants a +4 enhancement bonus to Charisma."
+page = 248
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "PF1 UE", reason = "Headband of Alluring Charisma +4" } } }, source = { source = "PF1 UE", reason = "Headband of Alluring Charisma +4" } },
+]
+
+# ============================================================================
+# Core Defensive Big Six (Cloaks, Rings, Amulets)
+# ============================================================================
+
+[[equipment]]
+id = "Cloak of Resistance +3"
+name = "Cloak of Resistance +3"
+cost_gp = 9000.0
+weight_lb = 1.0
+type_tags = ["Wondrous", "Magic", "Cape"]
+slot = "none"
+summary = "Grants a +3 resistance bonus on all saving throws."
+page = 264
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Resistance", source = { source = "PF1 UE", reason = "Cloak of Resistance +3" } } }, source = { source = "PF1 UE", reason = "Cloak of Resistance +3" } },
+]
+
+[[equipment]]
+id = "Cloak of Resistance +4"
+name = "Cloak of Resistance +4"
+cost_gp = 16000.0
+weight_lb = 1.0
+type_tags = ["Wondrous", "Magic", "Cape"]
+slot = "none"
+summary = "Grants a +4 resistance bonus on all saving throws."
+page = 264
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Resistance", source = { source = "PF1 UE", reason = "Cloak of Resistance +4" } } }, source = { source = "PF1 UE", reason = "Cloak of Resistance +4" } },
+]
+
+[[equipment]]
+id = "Cloak of Resistance +5"
+name = "Cloak of Resistance +5"
+cost_gp = 25000.0
+weight_lb = 1.0
+type_tags = ["Wondrous", "Magic", "Cape"]
+slot = "none"
+summary = "Grants a +5 resistance bonus on all saving throws."
+page = 264
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Resistance", source = { source = "PF1 UE", reason = "Cloak of Resistance +5" } } }, source = { source = "PF1 UE", reason = "Cloak of Resistance +5" } },
+]
+
+[[equipment]]
+id = "Ring of Protection +1"
+name = "Ring of Protection +1"
+cost_gp = 2000.0
+weight_lb = 0.0
+type_tags = ["Ring", "Magic"]
+slot = "special"
+summary = "Grants a +1 deflection bonus to Armor Class and CMD."
+page = 172
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Deflection", source = { source = "PF1 UE", reason = "Ring of Protection +1" } } }, source = { source = "PF1 UE", reason = "Ring of Protection +1" } },
+]
+
+[[equipment]]
+id = "Ring of Protection +3"
+name = "Ring of Protection +3"
+cost_gp = 18000.0
+weight_lb = 0.0
+type_tags = ["Ring", "Magic"]
+slot = "special"
+summary = "Grants a +3 deflection bonus to Armor Class and CMD."
+page = 172
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Deflection", source = { source = "PF1 UE", reason = "Ring of Protection +3" } } }, source = { source = "PF1 UE", reason = "Ring of Protection +3" } },
+]
+
+[[equipment]]
+id = "Amulet of Natural Armor +1"
+name = "Amulet of Natural Armor +1"
+cost_gp = 2000.0
+weight_lb = 0.0
+type_tags = ["Wondrous", "Magic", "Amulet"]
+slot = "neck"
+summary = "Grants a +1 enhancement bonus to natural armor."
+page = 252
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmorEnhancement", source = { source = "PF1 UE", reason = "Amulet of Natural Armor +1" } } }, source = { source = "PF1 UE", reason = "Amulet of Natural Armor +1" } },
+]
+
+[[equipment]]
+id = "Amulet of Natural Armor +3"
+name = "Amulet of Natural Armor +3"
+cost_gp = 18000.0
+weight_lb = 0.0
+type_tags = ["Wondrous", "Magic", "Amulet"]
+slot = "neck"
+summary = "Grants a +3 enhancement bonus to natural armor."
+page = 252
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmorEnhancement", source = { source = "PF1 UE", reason = "Amulet of Natural Armor +3" } } }, source = { source = "PF1 UE", reason = "Amulet of Natural Armor +3" } },
+]
+
+# ============================================================================
+# Iconic Utility & Caster Gear
+# ============================================================================
+
+[[equipment]]
+id = "Handy Haversack"
+name = "Handy Haversack"
+cost_gp = 2000.0
+weight_lb = 5.0
+type_tags = ["Wondrous", "Magic", "Container"]
+slot = "none"
+summary = "Extradimensional backpack holding up to 120 lb. while weighing only 5 lb.; retrieving any stored item is a move action that does not provoke attacks of opportunity."
+page = 301
+
+[[equipment]]
+id = "Bag of Holding (Type I)"
+name = "Bag of Holding (Type I)"
+cost_gp = 2500.0
+weight_lb = 15.0
+type_tags = ["Wondrous", "Magic", "Container"]
+slot = "none"
+summary = "Extradimensional sack holding up to 250 lb. and 30 cubic feet of gear while weighing a constant 15 lb."
+page = 281
+
+[[equipment]]
+id = "Boots of Speed"
+name = "Boots of Speed"
+cost_gp = 12000.0
+weight_lb = 1.0
+type_tags = ["Wondrous", "Magic", "Boots"]
+slot = "feet"
+summary = "Free action clicks heels together to gain the benefits of the haste spell for up to 10 rounds per day (non-consecutive)."
+page = 228
+
+[[equipment]]
+id = "Jingasa of the Fortunate Soldier"
+name = "Jingasa of the Fortunate Soldier"
+cost_gp = 5000.0
+weight_lb = 3.0
+type_tags = ["Wondrous", "Magic", "Headgear"]
+slot = "head"
+summary = "Grants a +1 luck bonus to Armor Class and allows the wearer 1/day as an immediate action to negate a critical hit or sneak attack into normal damage."
+page = 242
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Luck", source = { source = "PF1 UE", reason = "Jingasa of the Fortunate Soldier" } } }, source = { source = "PF1 UE", reason = "Jingasa of the Fortunate Soldier" } },
+]
+
+[[equipment]]
+id = "Lesser Metamagic Rod (Extend)"
+name = "Lesser Metamagic Rod (Extend)"
+cost_gp = 3000.0
+weight_lb = 5.0
+type_tags = ["Rod", "Magic", "Metamagic"]
+slot = "none"
+summary = "Three times per day cast any spell of 3rd level or lower as though modified by Extend Spell without increasing its spell slot level."
+page = 190
+
+[[equipment]]
+id = "Lesser Metamagic Rod (Quicken)"
+name = "Lesser Metamagic Rod (Quicken)"
+cost_gp = 35000.0
+weight_lb = 5.0
+type_tags = ["Rod", "Magic", "Metamagic"]
+slot = "none"
+summary = "Three times per day cast any spell of 3rd level or lower as though modified by Quicken Spell without increasing its spell slot level."
+page = 190
+
+[[equipment]]
+id = "Lesser Metamagic Rod (Empower)"
+name = "Lesser Metamagic Rod (Empower)"
+cost_gp = 9000.0
+weight_lb = 5.0
+type_tags = ["Rod", "Magic", "Metamagic"]
+slot = "none"
+summary = "Three times per day cast any spell of 3rd level or lower as though modified by Empower Spell without increasing its spell slot level."
+page = 190
+
+[[equipment]]
+id = "Pearl of Power (1st)"
+name = "Pearl of Power (1st)"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Wondrous", "Magic"]
+slot = "none"
+summary = "Once per day as a standard action recall any one 1st-level prepared spell that has already been cast."
+page = 310
+
+[[equipment]]
+id = "Pearl of Power (2nd)"
+name = "Pearl of Power (2nd)"
+cost_gp = 4000.0
+weight_lb = 0.0
+type_tags = ["Wondrous", "Magic"]
+slot = "none"
+summary = "Once per day as a standard action recall any one 2nd-level prepared spell that has already been cast."
+page = 310
+
+[[equipment]]
+id = "Pearl of Power (3rd)"
+name = "Pearl of Power (3rd)"
+cost_gp = 9000.0
+weight_lb = 0.0
+type_tags = ["Wondrous", "Magic"]
+slot = "none"
+summary = "Once per day as a standard action recall any one 3rd-level prepared spell that has already been cast."
+page = 310
+
+[[equipment]]
+id = "Wand of Cure Light Wounds"
+name = "Wand of Cure Light Wounds"
+cost_gp = 750.0
+weight_lb = 0.0
+type_tags = ["Wand", "Magic", "Consumable"]
+slot = "none"
+summary = "Spell-trigger wand (50 charges, CL 1st) casting cure light wounds (1d8+1 HP healed per charge)."
+page = 205
+
+[[equipment]]
+id = "Wayfinder"
+name = "Wayfinder"
+cost_gp = 500.0
+weight_lb = 1.0
+type_tags = ["Wondrous", "Magic"]
+slot = "none"
+summary = "Magical silver compass granting +2 circumstance bonus on Survival checks to avoid becoming lost, light at will, and a socket activating resonant ioun stone powers."
+page = 327
+
+# ============================================================================
+# Iconic Enchanted Armor, Shields & Weapons
+# ============================================================================
+
+[[equipment]]
+id = "Mithral Chain Shirt +1"
+name = "Mithral Chain Shirt +1"
+cost_gp = 2100.0
+weight_lb = 12.5
+armor_bonus = 5
+max_dex_bonus = 6
+armor_check_penalty = 0
+arcane_failure_percent = 10
+type_tags = ["Armor", "Light", "Metal", "Mithral", "Magic"]
+slot = "body"
+material = "Mithral"
+summary = "+1 mithral chain shirt (+5 total armor AC, max Dex +6, ACP 0, 10% ASF)."
+page = 113
+
+[[equipment]]
+id = "Mithral Buckler +1"
+name = "Mithral Buckler +1"
+cost_gp = 2005.0
+weight_lb = 2.5
+armor_bonus = 2
+armor_check_penalty = 0
+arcane_failure_percent = 0
+type_tags = ["Shield", "Buckler", "Metal", "Mithral", "Magic"]
+slot = "shield"
+material = "Mithral"
+summary = "+1 mithral buckler (+2 total shield AC, ACP 0, 0% ASF)."
+page = 113
+
+[[equipment]]
+id = "Keen Rapier +1"
+name = "Keen Rapier +1"
+cost_gp = 8320.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Finesseable", "Magic"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 6
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Rapier"
+material = "Steel"
+summary = "+1 keen rapier (1d6+1 piercing, 15-20/x2 critical threat range; non-stacking with Improved Critical under PF1 rules)."
+page = 143
+
+[[equipment]]
+id = "Furious Greataxe +1"
+name = "Furious Greataxe +1"
+cost_gp = 8320.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic"]
+damage = "1d12"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "WEAPON|Greataxe"
+material = "Steel"
+summary = "+1 furious greataxe (1d12+1 slashing, 20/x3); increases effective enhancement bonus by +2 (to +3) while the wielder is raging or bloodraging."
+page = 141
+
+[[equipment]]
+id = "Adaptive Composite Longbow +1"
+name = "Adaptive Composite Longbow +1"
+cost_gp = 3400.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Ranged", "Projectile", "Martial", "Piercing", "Magic"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "WEAPON|Longbow"
+material = "Wood"
+summary = "+1 adaptive composite longbow (1d8+1 piercing, 20/x3, 110 ft. range increment); automatically adjusts strength rating to match the wielder's current Strength modifier."
+page = 135

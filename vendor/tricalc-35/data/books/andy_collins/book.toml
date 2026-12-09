@@ -1,0 +1,13 @@
+format = "gladius.book"
+id = "andy_collins"
+title = "Andy Collins Homebrew"
+zh_title = "安迪·柯林斯设计扩展 (Andy Collins Homebrew)"
+publisher = "Andy Collins"
+edition = "3.5e"
+tier = "homebrew"
+stage = "rewritten"
+bahamut_pcc = "data/35e/homebrew/andy_collins/_andy_collins.pcc"
+includes = [
+  "races_templates_and_feats.toml",
+  "equipment.toml",
+]

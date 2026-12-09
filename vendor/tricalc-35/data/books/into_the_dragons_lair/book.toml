@@ -1,0 +1,13 @@
+format = "gladius.book"
+id = "into_the_dragons_lair"
+title = "Into the Dragon's Lair"
+zh_title = "深入龙穴"
+publisher = "Wizards of the Coast"
+edition = "3.0e_adapted"
+tier = "wotc_legacy"
+setting = "Forgotten Realms"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/campaign_settings/forgotten_realms/_modules/into_the_dragons_lair/_into_the_dragons_lair.pcc"
+includes = [
+  "races_and_equipment.toml",
+]

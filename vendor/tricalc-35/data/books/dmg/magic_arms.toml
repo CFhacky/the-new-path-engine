@@ -1,0 +1,1529 @@
+format = "gladius.module"
+# Dungeon Master's Guide (3.5e + 2004-03 Errata) — Specific Magic Armor, Shields, Weapons, Poisons & DMG Gear
+
+[[equipment]]
+id = "Mithral Shirt"
+name = "Mithral Shirt"
+cost_gp = 1100.0
+weight_lb = 10.0
+armor_bonus = 4
+max_dex_bonus = 6
+armor_check_penalty = 0
+arcane_failure_percent = 10
+type_tags = ["Armor", "Light", "Mithral", "Specific"]
+slot = "body"
+base_item = "Chain Shirt"
+material = "Mithral"
+page = 220
+summary = "Nonmagical mithral chain shirt (10 lb; speed 30 ft./20 ft.)."
+
+[[equipment]]
+id = "Dragonhide Plate"
+name = "Dragonhide Plate"
+cost_gp = 3300.0
+weight_lb = 50.0
+armor_bonus = 8
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Dragonhide", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+material = "Dragonhide"
+page = 220
+summary = "Nonmagical dragonhide full plate (nonmetal; usable by druids)."
+
+[[equipment]]
+id = "Elven Chain"
+name = "Elven Chain"
+cost_gp = 4150.0
+weight_lb = 20.0
+armor_bonus = 5
+max_dex_bonus = 4
+armor_check_penalty = -2
+arcane_failure_percent = 20
+type_tags = ["Armor", "Light", "Mithral", "Specific"]
+slot = "body"
+base_item = "Chainmail"
+material = "Mithral"
+page = 220
+summary = "Nonmagical mithral chainmail; treated as light armor (speed 30 ft./20 ft.)."
+
+[[equipment]]
+id = "Mithral Breastplate"
+name = "Mithral Breastplate"
+cost_gp = 4200.0
+weight_lb = 15.0
+armor_bonus = 5
+max_dex_bonus = 5
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Armor", "Light", "Mithral"]
+slot = "body"
+base_item = "Breastplate"
+material = "Mithral"
+page = 284
+summary = "Nonmagical mithral breastplate; treated as light armor."
+
+[[equipment]]
+id = "Rhino Hide"
+name = "Rhino Hide"
+cost_gp = 5165.0
+weight_lb = 25.0
+armor_bonus = 5
+max_dex_bonus = 4
+armor_check_penalty = -1
+arcane_failure_percent = 20
+type_tags = ["Armor", "Medium", "Magic", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Hide"
+page = 220
+summary = "+2 hide armor; -1 armor check penalty; deals +2d6 damage on any successful charge attack (including mounted charges)."
+
+[[equipment]]
+id = "Adamantine Breastplate"
+name = "Adamantine Breastplate"
+cost_gp = 10200.0
+weight_lb = 30.0
+armor_bonus = 5
+max_dex_bonus = 3
+armor_check_penalty = -4
+arcane_failure_percent = 25
+type_tags = ["Armor", "Medium", "Adamantine", "Specific"]
+slot = "body"
+base_item = "Breastplate"
+material = "Adamantine"
+equipment_mods = ["Adamantine (Armor/Medium)"]
+page = 219
+summary = "Nonmagical adamantine breastplate granting damage reduction 2/- (base Breastplate ACP -4 reduced to -3 via Adamantine (Armor/Medium))."
+
+[[equipment]]
+id = "Dwarven Plate"
+name = "Dwarven Plate"
+cost_gp = 16500.0
+weight_lb = 50.0
+armor_bonus = 8
+max_dex_bonus = 1
+armor_check_penalty = -6
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Adamantine", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+material = "Adamantine"
+equipment_mods = ["Adamantine (Armor/Heavy)"]
+page = 220
+summary = "Nonmagical adamantine full plate granting damage reduction 3/- (base Full Plate ACP -6 reduced to -5 via Adamantine (Armor/Heavy))."
+
+[[equipment]]
+id = "Banded Mail of Luck"
+name = "Banded Mail of Luck"
+cost_gp = 18900.0
+weight_lb = 35.0
+armor_bonus = 9
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Specific"]
+slot = "body"
+base_item = "Banded Mail"
+page = 220
+summary = "+3 banded mail; 1/week allows wearer to force an attacker to reroll an attack roll before damage is rolled."
+
+[[equipment]]
+id = "Celestial Armor"
+name = "Celestial Armor"
+cost_gp = 22400.0
+weight_lb = 20.0
+armor_bonus = 8
+max_dex_bonus = 8
+armor_check_penalty = -2
+arcane_failure_percent = 15
+type_tags = ["Armor", "Light", "Magic", "Specific"]
+slot = "body"
+base_item = "Chainmail"
+page = 220
+summary = "+3 chainmail treated as light armor; wearer can cast fly 1/day (CL 5)."
+
+[[equipment]]
+id = "Plate Armor of the Deep"
+name = "Plate Armor of the Deep"
+cost_gp = 24650.0
+weight_lb = 50.0
+armor_bonus = 9
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+page = 220
+summary = "+1 full plate; treated as unarmored for Swim checks, allows breathing underwater and conversing with water-breathing creatures."
+
+[[equipment]]
+id = "Breastplate of Command"
+name = "Breastplate of Command"
+cost_gp = 25400.0
+weight_lb = 30.0
+armor_bonus = 7
+max_dex_bonus = 3
+armor_check_penalty = -3
+arcane_failure_percent = 25
+type_tags = ["Armor", "Medium", "Magic", "Specific"]
+slot = "body"
+base_item = "Breastplate"
+page = 220
+summary = "+2 breastplate; +2 competence bonus on Charisma checks (including turning checks and Charisma-based skills) and Leadership score; allied troops within 360 ft. gain bravery when armor is unconcealed."
+
+[[equipment]]
+id = "Mithral Full Plate of Speed"
+name = "Mithral Full Plate of Speed"
+cost_gp = 26500.0
+weight_lb = 25.0
+armor_bonus = 9
+max_dex_bonus = 3
+armor_check_penalty = -3
+arcane_failure_percent = 25
+type_tags = ["Armor", "Medium", "Mithral", "Magic", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+material = "Mithral"
+page = 220
+summary = "+1 mithral full plate (treated as medium armor, 25 lb); free action activates haste for up to 10 rounds/day."
+
+[[equipment]]
+id = "Demon Armor"
+name = "Demon Armor"
+cost_gp = 52260.0
+weight_lb = 50.0
+armor_bonus = 12
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+page = 220
+summary = "+4 full plate; built-in claw attacks (1d10, +1 weapon, contagion Fort DC 14); bestows 1 negative level on nonevil wearers while worn."
+
+[[equipment]]
+id = "Darkwood Buckler"
+name = "Darkwood Buckler"
+cost_gp = 205.0
+weight_lb = 2.5
+armor_bonus = 1
+armor_check_penalty = 0
+arcane_failure_percent = 5
+type_tags = ["Shield", "Buckler", "Darkwood", "Nonmetal", "Specific"]
+slots = 0
+slot = "shield"
+base_item = "Buckler"
+material = "Darkwood"
+page = 221
+summary = "Nonmagical darkwood buckler (2.5 lb, ACP 0, 5% ASF)."
+
+[[equipment]]
+id = "Darkwood Shield"
+name = "Darkwood Shield"
+cost_gp = 257.0
+weight_lb = 5.0
+armor_bonus = 2
+armor_check_penalty = 0
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy", "Darkwood", "Nonmetal", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "shield"
+base_item = "Heavy Wooden Shield"
+material = "Darkwood"
+page = 221
+summary = "Nonmagical darkwood heavy wooden shield (5 lb, ACP 0, 15% ASF)."
+
+[[equipment]]
+id = "Mithral Heavy Shield"
+name = "Mithral Heavy Shield"
+cost_gp = 1020.0
+weight_lb = 5.0
+armor_bonus = 2
+armor_check_penalty = 0
+arcane_failure_percent = 5
+type_tags = ["Shield", "Heavy", "Mithral", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "shield"
+base_item = "Heavy Steel Shield"
+material = "Mithral"
+page = 221
+summary = "Nonmagical mithral heavy steel shield (5 lb, ACP 0, 5% ASF)."
+
+[[equipment]]
+id = "Caster's Shield"
+name = "Caster's Shield"
+cost_gp = 3153.0
+weight_lb = 5.0
+armor_bonus = 2
+armor_check_penalty = 0
+arcane_failure_percent = 5
+type_tags = ["Shield", "Light", "Magic", "Nonmetal", "Specific"]
+damage = "1d3"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "shield"
+base_item = "Light Wooden Shield"
+page = 221
+summary = "+1 light wooden shield (5% ASF); leather strip holds one scribed spell up to 3rd level at half raw material cost."
+
+[[equipment]]
+id = "Spined Shield"
+name = "Spined Shield"
+cost_gp = 5580.0
+weight_lb = 15.0
+armor_bonus = 3
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "shield"
+base_item = "Heavy Steel Shield"
+page = 221
+summary = "+1 heavy steel shield; acts as a spiked shield (1d6 piercing); 3/day fires a +1 spine (120-ft. range increment, 1d10 damage, 19-20/x2)."
+
+[[equipment]]
+id = "Lion's Shield"
+name = "Lion's Shield"
+cost_gp = 9170.0
+weight_lb = 15.0
+armor_bonus = 4
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy", "Magic", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "shield"
+base_item = "Heavy Steel Shield"
+page = 221
+summary = "+2 heavy steel shield; 3/day free action lion-head bite at wearer's BAB dealing 2d6 damage."
+
+[[equipment]]
+id = "Winged Shield"
+name = "Winged Shield"
+cost_gp = 17257.0
+weight_lb = 10.0
+armor_bonus = 5
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy", "Magic", "Nonmetal", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "shield"
+base_item = "Heavy Wooden Shield"
+page = 221
+summary = "+3 heavy wooden shield; 1/day fly carrying wearer (up to 133 lb at 60 ft./round, or 266 lb at 40 ft./round)."
+
+[[equipment]]
+id = "Absorbing Shield"
+name = "Absorbing Shield"
+cost_gp = 50170.0
+weight_lb = 15.0
+armor_bonus = 3
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy", "Magic", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "shield"
+base_item = "Heavy Steel Shield"
+page = 221
+summary = "+1 heavy steel shield; once every 2 days melee touch attack disintegrates an object."
+
+[[equipment]]
+id = "Sleep Arrow"
+name = "Sleep Arrow"
+cost_gp = 132.0
+weight_lb = 0.15
+type_tags = ["Ammunition", "Arrow", "Magic", "Specific"]
+slot = "none"
+base_item = "Arrow"
+page = 228
+summary = "+1 arrow; deals nonlethal damage on hit and target must succeed on Will DC 11 or fall asleep."
+
+[[equipment]]
+id = "Screaming Bolt"
+name = "Screaming Bolt"
+cost_gp = 267.0
+weight_lb = 0.1
+type_tags = ["Ammunition", "Bolt", "Magic", "Specific"]
+slot = "none"
+base_item = "Crossbow Bolt"
+page = 227
+summary = "+2 bolt; enemies within 20 ft. of its flight path must succeed on Will DC 14 or become shaken."
+
+[[equipment]]
+id = "Masterwork Silver Dagger"
+name = "Masterwork Silver Dagger"
+cost_gp = 322.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Slashing", "Masterwork", "Silver", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Dagger"
+base_item = "Dagger"
+material = "Alchemical Silver"
+page = 228
+summary = "Nonmagical masterwork alchemical silver dagger (+1 attack, -1 damage [min 1], bypasses DR/silver; 10-ft. thrown range)."
+
+[[equipment]]
+id = "Masterwork Cold Iron Longsword"
+name = "Masterwork Cold Iron Longsword"
+cost_gp = 330.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Masterwork", "Cold Iron", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+base_item = "Longsword"
+material = "Cold Iron"
+page = 227
+summary = "Nonmagical masterwork cold iron longsword (+1 attack, bypasses DR/cold iron)."
+
+[[equipment]]
+id = "Javelin of Lightning"
+name = "Javelin of Lightning"
+cost_gp = 1500.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Simple", "Piercing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Javelin"
+base_item = "Javelin"
+page = 226
+summary = "Becomes a 5d6 lightning bolt when thrown (30-ft. range increment, Ref DC 14 half); consumed in the attack."
+
+[[equipment]]
+id = "Slaying Arrow"
+name = "Slaying Arrow"
+cost_gp = 2282.0
+weight_lb = 0.15
+type_tags = ["Ammunition", "Arrow", "Magic", "Specific"]
+slot = "none"
+base_item = "Arrow"
+page = 228
+summary = "+1 arrow keyed to a designated creature type or subtype; Fort DC 20 or die/be destroyed instantly (even undead or constructs)."
+
+[[equipment]]
+id = "Adamantine Dagger"
+name = "Adamantine Dagger"
+cost_gp = 3002.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Slashing", "Masterwork", "Adamantine", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Dagger"
+base_item = "Dagger"
+material = "Adamantine"
+page = 226
+summary = "Nonmagical adamantine dagger (masterwork +1 attack, ignores hardness <20 and DR/adamantine; 10-ft. thrown range)."
+
+[[equipment]]
+id = "Adamantine Battleaxe"
+name = "Adamantine Battleaxe"
+cost_gp = 3010.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Masterwork", "Adamantine", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Battleaxe"
+base_item = "Battleaxe"
+material = "Adamantine"
+page = 226
+summary = "Nonmagical adamantine battleaxe (masterwork +1 attack, ignores hardness <20 and DR/adamantine)."
+
+[[equipment]]
+id = "Greater Slaying Arrow"
+name = "Greater Slaying Arrow"
+cost_gp = 4057.0
+weight_lb = 0.15
+type_tags = ["Ammunition", "Arrow", "Magic", "Specific"]
+slot = "none"
+base_item = "Arrow"
+page = 228
+summary = "+1 arrow keyed to a designated creature type or subtype; Fort DC 23 or die/be destroyed instantly (even undead or constructs)."
+
+[[equipment]]
+id = "Shatterspike"
+name = "Shatterspike"
+cost_gp = 4315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+base_item = "Longsword"
+page = 228
+summary = "+1 longsword; wielder with Improved Sunder gains +4 total enhancement when sundering, deals 1d8+4+Str, and can damage weapons up to +4."
+
+[[equipment]]
+id = "Dagger of Venom"
+name = "Dagger of Venom"
+cost_gp = 8302.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Slashing", "Magic", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Dagger"
+base_item = "Dagger"
+page = 226
+summary = "+1 dagger; 1/day free action after hitting to inflict poison (Fort DC 14, 1d10 Con initial/secondary)."
+
+[[equipment]]
+id = "Trident of Warning"
+name = "Trident of Warning"
+cost_gp = 10115.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Martial", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Trident"
+base_item = "Trident"
+page = 229
+summary = "+2 trident (10-ft. thrown range); 1-round scan detects aquatic predators within a 680-ft. hemisphere."
+
+[[equipment]]
+id = "Assassin's Dagger"
+name = "Assassin's Dagger"
+cost_gp = 10302.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Slashing", "Magic", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Dagger"
+base_item = "Dagger"
+page = 226
+summary = "+2 dagger; adds +1 bonus to the Fortitude save DC of an assassin's death attack."
+
+[[equipment]]
+id = "Shifter's Sorrow"
+name = "Shifter's Sorrow"
+cost_gp = 12780.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Exotic", "Double", "Slashing", "Magic", "Silver", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Two-Bladed Sword"
+base_item = "Two-Bladed Sword"
+material = "Alchemical Silver"
+page = 228
+summary = "+1/+1 two-bladed sword with alchemical silver blades; deals +2d6 damage vs shapechangers and forces Will DC 15 or revert to natural form."
+
+[[equipment]]
+id = "Trident of Fish Command"
+name = "Trident of Fish Command"
+cost_gp = 18650.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Martial", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Trident"
+base_item = "Trident"
+page = 229
+summary = "+1 trident (10-ft. thrown range); 3/day charms up to 14 HD of aquatic animals within 30 ft. of each other (Will DC 16, +5 if attacked)."
+
+[[equipment]]
+id = "Flame Tongue"
+name = "Flame Tongue"
+cost_gp = 20715.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+base_item = "Longsword"
+page = 226
+summary = "+1 flaming burst longsword; 1/day shoots a 30-ft. ranged touch ray dealing 4d6 fire damage."
+
+[[equipment]]
+id = "Luck Blade (0 Wishes)"
+name = "Luck Blade (0 Wishes)"
+cost_gp = 22060.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Short Sword"
+base_item = "Short Sword"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Luck", source = { source = "dmg", reason = "Luck Blade (0 Wishes)" } } }, source = { source = "dmg", reason = "Luck Blade (0 Wishes)" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Reflex", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Luck", source = { source = "dmg", reason = "Luck Blade (0 Wishes)" } } }, source = { source = "dmg", reason = "Luck Blade (0 Wishes)" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Luck", source = { source = "dmg", reason = "Luck Blade (0 Wishes)" } } }, source = { source = "dmg", reason = "Luck Blade (0 Wishes)" } },
+]
+page = 227
+summary = "+2 short sword; +1 luck bonus on all saving throws; 1/day reroll one roll just made; 0 wishes remaining."
+
+[[equipment]]
+id = "Luck Blade (1 Wish)"
+name = "Luck Blade (1 Wish)"
+cost_gp = 62360.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Short Sword"
+base_item = "Short Sword"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Luck", source = { source = "dmg", reason = "Luck Blade (1 Wish)" } } }, source = { source = "dmg", reason = "Luck Blade (1 Wish)" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Reflex", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Luck", source = { source = "dmg", reason = "Luck Blade (1 Wish)" } } }, source = { source = "dmg", reason = "Luck Blade (1 Wish)" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Luck", source = { source = "dmg", reason = "Luck Blade (1 Wish)" } } }, source = { source = "dmg", reason = "Luck Blade (1 Wish)" } },
+]
+page = 227
+summary = "+2 short sword; +1 luck bonus on all saving throws; 1/day reroll one roll just made; holds 1 wish."
+
+[[equipment]]
+id = "Luck Blade (2 Wishes)"
+name = "Luck Blade (2 Wishes)"
+cost_gp = 102660.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Short Sword"
+base_item = "Short Sword"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Luck", source = { source = "dmg", reason = "Luck Blade (2 Wishes)" } } }, source = { source = "dmg", reason = "Luck Blade (2 Wishes)" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Reflex", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Luck", source = { source = "dmg", reason = "Luck Blade (2 Wishes)" } } }, source = { source = "dmg", reason = "Luck Blade (2 Wishes)" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Luck", source = { source = "dmg", reason = "Luck Blade (2 Wishes)" } } }, source = { source = "dmg", reason = "Luck Blade (2 Wishes)" } },
+]
+page = 227
+summary = "+2 short sword; +1 luck bonus on all saving throws; 1/day reroll one roll just made; holds 2 wishes."
+
+[[equipment]]
+id = "Luck Blade (3 Wishes)"
+name = "Luck Blade (3 Wishes)"
+cost_gp = 142960.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Short Sword"
+base_item = "Short Sword"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Luck", source = { source = "dmg", reason = "Luck Blade (3 Wishes)" } } }, source = { source = "dmg", reason = "Luck Blade (3 Wishes)" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Reflex", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Luck", source = { source = "dmg", reason = "Luck Blade (3 Wishes)" } } }, source = { source = "dmg", reason = "Luck Blade (3 Wishes)" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Luck", source = { source = "dmg", reason = "Luck Blade (3 Wishes)" } } }, source = { source = "dmg", reason = "Luck Blade (3 Wishes)" } },
+]
+page = 227
+summary = "+2 short sword; +1 luck bonus on all saving throws; 1/day reroll one roll just made; holds 3 wishes."
+
+[[equipment]]
+id = "Sword of Subtlety"
+name = "Sword of Subtlety"
+cost_gp = 22310.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Short Sword"
+base_item = "Short Sword"
+page = 228
+summary = "+1 short sword; +4 bonus on attack and damage rolls when making a sneak attack."
+
+[[equipment]]
+id = "Sword of the Planes"
+name = "Sword of the Planes"
+cost_gp = 22315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+base_item = "Longsword"
+page = 228
+summary = "+1 longsword (+2 on Elemental Planes or vs elementals, +3 on Astral/Ethereal Planes or vs natives, +4 on other outer planes or vs outsiders)."
+
+[[equipment]]
+id = "Nine Lives Stealer"
+name = "Nine Lives Stealer"
+cost_gp = 23057.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+base_item = "Longsword"
+page = 227
+summary = "+2 evil longsword; 9 charges on critical hit force Fort DC 20 or instant death; good wielder suffers 2 negative levels while held."
+
+[[equipment]]
+id = "Oathbow"
+name = "Oathbow"
+cost_gp = 25600.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Ranged", "Martial", "Projectile", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Longbow"
+base_item = "Composite Longbow"
+page = 227
+summary = "+2 composite longbow (+2 Str bonus, 110-ft. range); 1/day swear enemy (+5 enhancement, +2d6 damage, x4 crit vs sworn enemy for 7 days or until slain; nonmagical masterwork vs others, -1 attack with other weapons)."
+
+[[equipment]]
+id = "Sword of Life Stealing"
+name = "Sword of Life Stealing"
+cost_gp = 25715.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+base_item = "Longsword"
+page = 228
+summary = "+2 black iron longsword; critical hit bestows 1 negative level (Fort DC 16 after 24 hr or level loss) and grants wielder 1d6 temporary HP for 24 hr."
+
+[[equipment]]
+id = "Mace of Terror"
+name = "Mace of Terror"
+cost_gp = 38552.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Heavy Mace"
+base_item = "Heavy Mace"
+page = 227
+summary = "+2 heavy mace; 3/day emits 30-ft. cone of panic as fear (Will DC 16 partial)."
+
+[[equipment]]
+id = "Life-Drinker"
+name = "Life-Drinker"
+cost_gp = 40320.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d12"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Greataxe"
+base_item = "Greataxe"
+page = 227
+summary = "+1 greataxe; inflicts 2 negative levels on target on hit (Fort DC 16) and 1 negative level on wielder for 1 hr."
+
+[[equipment]]
+id = "Sylvan Scimitar"
+name = "Sylvan Scimitar"
+cost_gp = 47315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Scimitar"
+base_item = "Scimitar"
+page = 229
+summary = "+3 scimitar; when used outdoors in a temperate climate, grants the Cleave feat and +1d6 damage."
+
+[[equipment]]
+id = "Rapier of Puncturing"
+name = "Rapier of Puncturing"
+cost_gp = 50320.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Finesseable", "Piercing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Rapier"
+base_item = "Rapier"
+page = 227
+summary = "+2 wounding rapier; 3/day melee touch attack deals 1d6 Constitution damage."
+
+[[equipment]]
+id = "Sun Blade"
+name = "Sun Blade"
+cost_gp = 50335.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Exotic", "Slashing", "Magic", "Specific"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Short Sword"
+base_item = "Bastard Sword"
+page = 228
+summary = "+2 bastard sword wielded as a light short sword (proficient with either Bastard Sword or Short Sword); +4 vs evil; double damage (x3 crit) vs Negative Energy Plane creatures or undead; 1/day daylight 60-ft. globe; 1 negative level to evil wielder."
+
+[[equipment]]
+id = "Frost Brand"
+name = "Frost Brand"
+cost_gp = 54475.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Greatsword"
+base_item = "Greatsword"
+page = 226
+summary = "+3 frost greatsword; absorbs first 10 fire damage/round on wielder; extinguishes nonmagical fires; dispels lasting fire spells (1d20+14); sheds torchlight below 0 degrees F."
+
+[[equipment]]
+id = "Dwarven Thrower"
+name = "Dwarven Thrower"
+cost_gp = 60312.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Martial", "Bludgeoning", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Warhammer"
+base_item = "Warhammer"
+page = 226
+summary = "+2 warhammer (becomes +3 returning with 30-ft. range increment in a dwarf's hands; +1d8 thrown damage or +2d8 vs giants)."
+
+[[equipment]]
+id = "Mace of Smiting"
+name = "Mace of Smiting"
+cost_gp = 75312.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Magic", "Adamantine", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Heavy Mace"
+base_item = "Heavy Mace"
+material = "Adamantine"
+page = 227
+summary = "+3 adamantine heavy mace (+5 vs constructs; critical hit destroys construct; x4 crit vs outsiders)."
+
+[[equipment]]
+id = "Holy Avenger"
+name = "Holy Avenger"
+cost_gp = 120630.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Cold Iron", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+base_item = "Longsword"
+material = "Cold Iron"
+page = 226
+summary = "+2 cold iron longsword; becomes +5 holy cold iron longsword in a paladin's hands, grants SR (5 + paladin level) to wielder and adjacent allies, and at-will area greater dispel magic."
+
+[[equipment]]
+id = "Nitharit"
+name = "Nitharit"
+cost_gp = 650.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+page = 297
+summary = "Contact poison (Fort DC 13; Initial: None; Secondary: 3d6 Con)."
+
+[[equipment]]
+id = "Sassone leaf residue"
+name = "Sassone leaf residue"
+cost_gp = 300.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+page = 297
+summary = "Contact poison (Fort DC 16; Initial: 2d12 hp; Secondary: 1d6 Con)."
+
+[[equipment]]
+id = "Malyss root paste"
+name = "Malyss root paste"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+page = 297
+summary = "Contact poison (Fort DC 16; Initial: 1 Dex; Secondary: 2d4 Dex)."
+
+[[equipment]]
+id = "Terinav root"
+name = "Terinav root"
+cost_gp = 750.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+page = 297
+summary = "Contact poison (Fort DC 16; Initial: 1d6 Dex; Secondary: 2d6 Dex)."
+
+[[equipment]]
+id = "Black lotus extract"
+name = "Black lotus extract"
+cost_gp = 4500.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+page = 297
+summary = "Contact poison (Fort DC 20; Initial: 3d6 Con; Secondary: 3d6 Con)."
+
+[[equipment]]
+id = "Dragon bile"
+name = "Dragon bile"
+cost_gp = 1500.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+page = 297
+summary = "Contact poison (Fort DC 26; Initial: 3d6 Str; Secondary: None)."
+
+[[equipment]]
+id = "Striped toadstool"
+name = "Striped toadstool"
+cost_gp = 180.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+page = 297
+summary = "Ingested poison (Fort DC 11; Initial: 1 Wis; Secondary: 2d6 Wis + 1d4 Int)."
+
+[[equipment]]
+id = "Arsenic"
+name = "Arsenic"
+cost_gp = 120.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+page = 297
+summary = "Ingested poison (Fort DC 13; Initial: 1 Con; Secondary: 1d8 Con)."
+
+[[equipment]]
+id = "Id moss"
+name = "Id moss"
+cost_gp = 125.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+page = 297
+summary = "Ingested poison (Fort DC 14; Initial: 1d4 Int; Secondary: 2d6 Int)."
+
+[[equipment]]
+id = "Oil of taggit"
+name = "Oil of taggit"
+cost_gp = 90.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+page = 297
+summary = "Ingested poison (Fort DC 15; Initial: None; Secondary: Unconsciousness)."
+
+[[equipment]]
+id = "Lich dust"
+name = "Lich dust"
+cost_gp = 250.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+page = 297
+summary = "Ingested poison (Fort DC 17; Initial: 2d6 Str; Secondary: 1d6 Str)."
+
+[[equipment]]
+id = "Dark reaver powder"
+name = "Dark reaver powder"
+cost_gp = 300.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+page = 297
+summary = "Ingested poison (Fort DC 18; Initial: 2d6 Con; Secondary: 1d6 Con + 1d6 Str)."
+
+[[equipment]]
+id = "Ungol dust"
+name = "Ungol dust"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+page = 297
+summary = "Inhaled poison (Fort DC 15; Initial: 1 Cha; Secondary: 1d6 Cha + 1 Cha (drain))."
+
+[[equipment]]
+id = "Insanity mist"
+name = "Insanity mist"
+cost_gp = 1500.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+page = 297
+summary = "Inhaled poison (Fort DC 15; Initial: 1d4 Wis; Secondary: 2d6 Wis)."
+
+[[equipment]]
+id = "Burnt othur fumes"
+name = "Burnt othur fumes"
+cost_gp = 2100.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+page = 297
+summary = "Inhaled poison (Fort DC 18; Initial: 1 Con (drain); Secondary: 3d6 Con)."
+
+[[equipment]]
+id = "Black adder venom"
+name = "Black adder venom"
+cost_gp = 120.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+page = 297
+summary = "Injury poison (Fort DC 11; Initial: 1d6 Con; Secondary: 1d6 Con)."
+
+[[equipment]]
+id = "Small centipede poison"
+name = "Small centipede poison"
+cost_gp = 90.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+page = 297
+summary = "Injury poison (Fort DC 11; Initial: 1d2 Dex; Secondary: 1d2 Dex)."
+
+[[equipment]]
+id = "Bloodroot"
+name = "Bloodroot"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+page = 297
+summary = "Injury poison (Fort DC 12; Initial: None; Secondary: 1d4 Con + 1d3 Wis)."
+
+[[equipment]]
+id = "Drow poison"
+name = "Drow poison"
+cost_gp = 75.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+page = 297
+summary = "Injury poison (Fort DC 13; Initial: Unconsciousness; Secondary: Unconsciousness (2d4 hours))."
+
+[[equipment]]
+id = "Greenblood oil"
+name = "Greenblood oil"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+page = 297
+summary = "Injury poison (Fort DC 13; Initial: 1 Con; Secondary: 1d2 Con)."
+
+[[equipment]]
+id = "Blue whinnis"
+name = "Blue whinnis"
+cost_gp = 120.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+page = 297
+summary = "Injury poison (Fort DC 14; Initial: 1 Con; Secondary: Unconsciousness)."
+
+[[equipment]]
+id = "Medium spider venom"
+name = "Medium spider venom"
+cost_gp = 150.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+page = 297
+summary = "Injury poison (Fort DC 14; Initial: 1d4 Str; Secondary: 1d4 Str)."
+
+[[equipment]]
+id = "Shadow essence"
+name = "Shadow essence"
+cost_gp = 250.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+page = 297
+summary = "Injury poison (Fort DC 17; Initial: 1 Str (drain); Secondary: 2d6 Str)."
+
+[[equipment]]
+id = "Wyvern poison"
+name = "Wyvern poison"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+page = 297
+summary = "Injury poison (Fort DC 17; Initial: 2d6 Con; Secondary: 2d6 Con)."
+
+[[equipment]]
+id = "Large scorpion venom"
+name = "Large scorpion venom"
+cost_gp = 200.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+page = 297
+summary = "Injury poison (Fort DC 18; Initial: 1d6 Str; Secondary: 1d6 Str)."
+
+[[equipment]]
+id = "Giant wasp poison"
+name = "Giant wasp poison"
+cost_gp = 210.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+page = 297
+summary = "Injury poison (Fort DC 18; Initial: 1d6 Dex; Secondary: 1d6 Dex)."
+
+[[equipment]]
+id = "Deathblade"
+name = "Deathblade"
+cost_gp = 1800.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+page = 297
+summary = "Injury poison (Fort DC 20; Initial: 1d6 Con; Secondary: 2d6 Con)."
+
+[[equipment]]
+id = "Purple worm poison"
+name = "Purple worm poison"
+cost_gp = 700.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+page = 297
+summary = "Injury poison (Fort DC 24; Initial: 1d6 Str; Secondary: 2d6 Str)."
+
+[[equipment]]
+id = "Blowgun"
+name = "Blowgun"
+cost_gp = 1.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Simple", "Piercing"]
+damage = "1"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Blowgun"
+page = 144
+summary = "10-ft. range increment; silent needle launcher."
+
+[[equipment]]
+id = "Blowgun Needles (20)"
+name = "Blowgun Needles (20)"
+cost_gp = 1.0
+weight_lb = 0.0
+type_tags = ["Ammunition", "Piercing"]
+slot = "none"
+page = 144
+summary = "Case of 20 blowgun needles; negligible weight."
+
+[[equipment]]
+id = "Wakizashi"
+name = "Wakizashi"
+cost_gp = 310.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Masterwork"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Short Sword"
+page = 144
+summary = "Masterwork short sword (+1 enhancement bonus on attack rolls)."
+
+[[equipment]]
+id = "Kusari-gama"
+name = "Kusari-gama"
+cost_gp = 10.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Exotic", "Slashing", "Reach", "Finesseable"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "Kusari-gama"
+page = 144
+summary = "Exotic reach weapon (10 ft. and adjacent), usable with trip, disarm, and Weapon Finesse like a spiked chain."
+
+[[equipment]]
+id = "Katana"
+name = "Katana"
+cost_gp = 400.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Exotic", "Martial", "Slashing", "Masterwork"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "Bastard Sword"
+page = 144
+summary = "Masterwork bastard sword (+1 enhancement bonus on attack rolls; two-handed martial weapon, or one-handed exotic weapon)."
+
+[[equipment]]
+id = "Pistol"
+name = "Pistol"
+cost_gp = 250.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Firearm", "Projectile", "Piercing"]
+damage = "1d10"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Firearms"
+page = 145
+summary = "Renaissance single-shot firearm; standard action reload, 50-ft. range increment."
+
+[[equipment]]
+id = "Musket"
+name = "Musket"
+cost_gp = 500.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Firearm", "Projectile", "Piercing"]
+damage = "1d12"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Firearms"
+page = 145
+summary = "Renaissance single-shot firearm; standard action reload, 150-ft. range increment."
+
+[[equipment]]
+id = "Bomb"
+name = "Bomb"
+cost_gp = 150.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Bomb", "Fire"]
+damage = "2d6"
+wield = "OneHanded"
+slot = "weapon"
+page = 145
+summary = "No proficiency required; 10-ft. range increment; 5-ft.-radius burst dealing 2d6 fire damage (Ref DC 15 half)."
+
+[[equipment]]
+id = "Smoke Bomb"
+name = "Smoke Bomb"
+cost_gp = 70.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Bomb", "Smoke"]
+wield = "OneHanded"
+slot = "weapon"
+page = 145
+summary = "No proficiency required; 10-ft. range increment; creates 20-ft. smoke cloud as fog cloud."
+
+[[equipment]]
+id = "Firearm Bullets (10)"
+name = "Firearm Bullets (10)"
+cost_gp = 3.0
+weight_lb = 2.0
+type_tags = ["Ammunition", "Firearm"]
+slot = "none"
+page = 145
+summary = "Bag of 10 lead firearm bullets (2 lb)."
+
+[[equipment]]
+id = "Gunpowder (Keg)"
+name = "Gunpowder (Keg)"
+cost_gp = 250.0
+weight_lb = 20.0
+type_tags = ["Ammunition", "Gunpowder"]
+slot = "none"
+page = 145
+summary = "15-lb gunpowder capacity keg (20 lb total weight)."
+
+[[equipment]]
+id = "Gunpowder (Powder Horn)"
+name = "Gunpowder (Powder Horn)"
+cost_gp = 35.0
+weight_lb = 2.0
+type_tags = ["Ammunition", "Gunpowder"]
+slot = "none"
+page = 145
+summary = "Water-resistant 2-lb gunpowder horn."
+
+[[equipment]]
+id = "Automatic Pistol"
+name = "Automatic Pistol"
+cost_gp = 0.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Firearm", "Projectile", "Piercing", "Modern"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Firearms"
+page = 146
+summary = "Modern firearm; 15-round magazine (move action reload), 40-ft. range increment."
+
+[[equipment]]
+id = "Revolver"
+name = "Revolver"
+cost_gp = 0.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Firearm", "Projectile", "Piercing", "Modern"]
+damage = "2d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Firearms"
+page = 146
+summary = "Modern firearm; 6-round cylinder (full-round reload), 30-ft. range increment."
+
+[[equipment]]
+id = "Hunting Rifle"
+name = "Hunting Rifle"
+cost_gp = 0.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Firearm", "Projectile", "Piercing", "Modern"]
+damage = "2d10"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Firearms"
+page = 146
+summary = "Modern firearm; 5-round capacity (full-round reload), 80-ft. range increment."
+
+[[equipment]]
+id = "Automatic Rifle"
+name = "Automatic Rifle"
+cost_gp = 0.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Firearm", "Projectile", "Piercing", "Modern"]
+damage = "2d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Firearms"
+page = 146
+summary = "Modern firearm; 30-round magazine (move action reload), 80-ft. range increment; supports 10-ft. autofire spray (AC 10, Ref DC 15)."
+
+[[equipment]]
+id = "Shotgun"
+name = "Shotgun"
+cost_gp = 0.0
+weight_lb = 7.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Firearm", "Projectile", "Piercing", "Modern"]
+damage = "2d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Firearms"
+page = 146
+summary = "Modern firearm; 6-shell capacity (full-round reload), 30-ft. range increment (-1 damage per range increment)."
+
+[[equipment]]
+id = "Grenade Launcher"
+name = "Grenade Launcher"
+cost_gp = 0.0
+weight_lb = 7.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Firearm", "Projectile", "Modern"]
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Firearms"
+page = 146
+summary = "Modern single-shot launcher (standard action reload), 70-ft. range increment; fires fragmentation or smoke grenades."
+
+[[equipment]]
+id = "Dynamite"
+name = "Dynamite"
+cost_gp = 0.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Explosive", "Bludgeoning", "Modern"]
+damage = "2d6"
+wield = "OneHanded"
+slot = "weapon"
+page = 146
+summary = "Move action to light fuse; 10-ft. thrown range; 5-ft. burst deals 2d6 bludgeoning damage (Ref DC 15 half); bundling adds +1d6/+5 ft. up to 10d6/20 ft."
+
+[[equipment]]
+id = "Fragmentation Grenade"
+name = "Fragmentation Grenade"
+cost_gp = 0.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Explosive", "Slashing", "Modern"]
+damage = "4d6"
+wield = "OneHanded"
+slot = "weapon"
+page = 146
+summary = "10-ft. thrown range (or 70-ft. via grenade launcher); 20-ft. burst deals 4d6 slashing damage (Ref DC 15 half)."
+
+[[equipment]]
+id = "Smoke Grenade"
+name = "Smoke Grenade"
+cost_gp = 0.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Explosive", "Smoke", "Modern"]
+wield = "OneHanded"
+slot = "weapon"
+page = 146
+summary = "10-ft. thrown range (or 70-ft. via grenade launcher); creates 20-ft. smoke cloud as fog cloud 1 round after impact."
+
+[[equipment]]
+id = "Laser Pistol"
+name = "Laser Pistol"
+cost_gp = 0.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Firearm", "Futuristic", "Fire"]
+damage = "3d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Futuristic"
+page = 147
+summary = "Futuristic energy pistol; 50 shots per 1-lb energy cell (move action reload), 40-ft. range increment."
+
+[[equipment]]
+id = "Antimatter Rifle"
+name = "Antimatter Rifle"
+cost_gp = 0.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Firearm", "Futuristic"]
+damage = "6d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Futuristic"
+page = 147
+summary = "Futuristic rifle; 1 shot/round, 2 shots per 1-lb energy cell (move action reload), 120-ft. range increment."
+
+[[equipment]]
+id = "Flamer"
+name = "Flamer"
+cost_gp = 0.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Firearm", "Futuristic", "Fire"]
+damage = "3d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Futuristic"
+page = 147
+summary = "Futuristic flame weapon; 1 shot/round, 10 shots per fuel pack (full-round reload), 100-ft. range (5-ft.-wide stream out to 200 ft.)."
+
+[[equipment]]
+id = "Laser Rifle"
+name = "Laser Rifle"
+cost_gp = 0.0
+weight_lb = 7.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Firearm", "Futuristic", "Fire"]
+damage = "3d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Futuristic"
+page = 147
+summary = "Futuristic energy rifle; 30 shots per 1-lb energy cell (move action reload), 100-ft. range increment."

@@ -1,0 +1,1803 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Dragonlance Campaign Setting — Feats, Krynnish Pantheon & Domains,
+# Spells, Dragonmetal & Equipment, Artifacts, Companion Progression, Templates
+# & Creatures of Ansalon (Ch. 3, Ch. 4, Ch. 5 & Ch. 7, pp. 85–134, 196, 212–233)
+#
+# Cross-Book Canonical Disambiguation & Deduplication Notes:
+#   - Domains sharing names with `spell_compendium`, `complete_divine`, or
+#     `eberron_campaign_setting` use setting-disambiguated IDs
+#     (`Community (Dragonlance)`, `Liberation (Dragonlance)`,
+#     `Meditation (Dragonlance)`, `Mentalism (Dragonlance)`,
+#     `Passion (Dragonlance)`, `Pestilence (Dragonlance)`,
+#     `Storm (Dragonlance)`).
+#   - DLCS 9th-level Cleric `Divine Retribution` uses
+#     `id = "Divine Retribution (Dragonlance)"` to avoid colliding with
+#     `complete_champion`'s 5th-level `Divine Retribution`.
+#   - `Bestow Curse (Greater)`, `Drown`, `Hardening`, `Otyugh Swarm`,
+#     `Plague of Rats`, `Scourge`, and `Unbinding` are canonically defined in
+#     `spell_compendium` and linked here via `[[spell_list_extensions]]`.
+#   - All `.lst` artifacts (pseudo-deity `Mystic`, NPC generic `+1/+2` sword
+#     duplicates, slot-replicated `DRAGONMETAL_*` rows, and hidden natural
+#     attack subtemplates) are stripped.
+#   - Monsters with RAW `Level Adjustment: —` strictly set
+#     `playability = "non_playable"`.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Krynnish Feats (16 Feats, pp. 85–87 & Legends of the Twins pp. 10–12)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Academic Priest"
+name = "Academic Priest"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+]
+summary = "1st-level only: Use Intelligence in place of Wisdom or Charisma to determine bonus divine spells per day and maximum castable divine spell level for one chosen divine spellcasting class (spell save DCs remain unchanged)."
+page = 10
+
+[[feats]]
+id = "Dynamic Priest"
+name = "Dynamic Priest"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { stat = { stat = "CHA", min = 13 } },
+]
+summary = "1st-level only: Use Charisma in place of Wisdom to determine bonus divine spells per day and maximum castable divine spell level for one chosen divine spellcasting class (spell save DCs remain unchanged)."
+page = 12
+
+[[feats]]
+id = "Cornered Rat"
+name = "Cornered Rat"
+feat_types = ["General"]
+requirements = [
+  { total_bab = { min = 1 } },
+  { race_matches = { specs = [{ kind = "subtype", value = "Gully" }, { kind = "name", value = "Gully Dwarf (Aghar)" }], min_count = 1 } },
+]
+summary = "On your turn immediately after an enemy's Intimidate check against you or after a round in which you made a Diplomacy check, gain +2 bonus on attack rolls; that foe must pass DC 10 Sense Motive or be caught flat-footed against your attacks."
+page = 85
+
+[[feats]]
+id = "Draconian Breath Weapon"
+name = "Draconian Breath Weapon"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Draconian" }], min_count = 1 } },
+]
+summary = "Su: 1/day unleash a draconian breath weapon dealing 3d8 energy damage matching your draconian lineage (fire cone for Baaz, acid line for Kapak, lightning line for Bozak, cold cone for Sivak, noxious energy blast for Aurak; Reflex DC 10 + 1/2 HD + Con mod halves)."
+page = 85
+
+[[feats]]
+id = "Improved Draconian Breath Weapon"
+name = "Improved Draconian Breath Weapon"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Draconian" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Draconian Breath Weapon" }], excluded = [], min_count = 1 } },
+]
+summary = "Su: Your Draconian Breath Weapon increases to 3/day and deals 6d8 points of energy damage (Reflex DC 10 + 1/2 HD + Con mod halves)."
+page = 86
+
+[[feats]]
+id = "Spectacular Death Throes"
+name = "Spectacular Death Throes"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Draconian" }], min_count = 1 } },
+]
+summary = "Intensifies your racial draconian death throes when slain (Baaz save DC +4 and 10-ft. stone-shard burst; Kapak 15-ft. acid pool 2d6/rd for 2d6 rds; Bozak 15-ft. bone blast 4d6 force; Sivak 15-ft. fire burst 4d6; Aurak 4d6 frenzy + 6d6 blast)."
+page = 87
+
+[[feats]]
+id = "Flyby Breath"
+name = "Flyby Breath"
+feat_types = ["General"]
+requirements = [
+  { movement_at_least = { mode = "Fly", feet = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Flyby Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "Requires a breath weapon: While flying and taking nothing other than move actions on your turn (excluding Run), unleash your breath weapon as a free action mid-flight."
+page = 85
+
+[[feats]]
+id = "Strafing Breath"
+name = "Strafing Breath"
+feat_types = ["General"]
+requirements = [
+  { movement_at_least = { mode = "Fly", feet = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Flyby Attack" }, { kind = "name", value = "Flyby Breath" }], excluded = [], min_count = 2 } },
+]
+summary = "Requires a breath weapon: When breathing on the wing during a straight-line Flyby Attack or Flyby Breath pass, extend the ground area covered by your breath weapon along a line up to half your fly speed."
+page = 87
+
+[[feats]]
+id = "Honor-Bound"
+name = "Honor-Bound"
+feat_types = ["General"]
+summary = "Gain a +2 circumstance bonus on any saving throw whenever failing that save would cause you to violate a sworn oath, promise, or knightly duty (lost if you willingly break an oath until restored via atonement)."
+page = 86
+
+[[feats]]
+id = "Hulking Brute"
+name = "Hulking Brute"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Half-Ogre (Krynn)" }, { kind = "name", value = "Minotaur (Krynn)" }], min_count = 1 } },
+]
+summary = "1st-level only: Treat yourself as Large size whenever advantageous on opposed checks modified by size (grapple, bull rush, overrun, trip) and when determining whether size-limited monster special attacks (improved grab, swallow whole) can affect you."
+page = 86
+
+[[feats]]
+id = "Moon Magic"
+name = "Moon Magic"
+feat_types = ["General", "Wizard"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+]
+summary = "Attune your arcane magic to Solinari (Good), Lunitari (Neutral), or Nuitari (Evil): gain +1 caster level and +1 spell save DC during High Sanction (+2/+2 if also a Wizard of High Sorcery or during Night of the Eye) and suffer -1 CL/-1 DC during Low Sanction."
+page = 71
+
+[[feats]]
+id = "Reserves of Strength"
+name = "Reserves of Strength"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+  { any = [
+    { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+    { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+  ] },
+]
+summary = "Increase a cast spell's effective caster level by +1, +2, or +3—exceeding normal level-fixed dice/numeric caps—at the cost of being stunned for 1, 2, or 3 rounds immediately afterward (or taking 1d6, 3d6, or 5d6 damage if immune to stunning)."
+page = 86
+
+[[feats]]
+id = "Resist Dragonfear"
+name = "Resist Dragonfear"
+feat_types = ["General"]
+requirements = [
+  { total_bab = { min = 3 } },
+]
+summary = "Requires having encountered a dragon: Gain a +4 bonus on Will saving throws against the Frightful Presence of dragons."
+page = 86
+
+[[feats]]
+id = "Improved Resist Dragonfear"
+name = "Improved Resist Dragonfear"
+feat_types = ["General"]
+requirements = [
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Resist Dragonfear" }], excluded = [], min_count = 1 } },
+]
+summary = "Requires having taken damage from a dragon: Gain a +8 bonus on Will saving throws against the Frightful Presence of dragons (supersedes Resist Dragonfear's +4 bonus)."
+page = 86
+
+[[feats]]
+id = "Spear of Doom"
+name = "Spear of Doom"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 1 } },
+]
+summary = "When readying a spear, longspear, trident, halberd, or dwarven urgrosh against a charge, gain +4 bonus on your readied attack roll (dealing double damage vs. a charging foe, or normal damage with +4 attack vs. a non-charging foe entering reach)."
+page = 87
+
+[[feats]]
+id = "Tremendous Charge"
+name = "Tremendous Charge"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }], excluded = [], min_count = 1 } },
+]
+summary = "On a mounted charge with a heavy lance or dragonlance (including from a flying dragon), use your mount's Strength modifier in place of your own for damage (doubled on charge; non-artifact/non-dragonmetal lances must pass DC 8 Fortitude save afterward or shatter)."
+page = 87
+
+# ------------------------------------------------------------------------------
+# Section 2: Krynnish Cleric & Mystic Domains (13 Domains, pp. 102–104)
+# ------------------------------------------------------------------------------
+
+[[domains]]
+id = "Alteration"
+name = "Alteration"
+granted_power = "Cast Transmutation spells targeting living creatures at +1 caster level."
+spells = { "1" = "Enlarge Person", "2" = "Alter Self", "3" = "Gaseous Form", "4" = "Polymorph", "5" = "Baleful Polymorph", "6" = "Flesh to Stone", "7" = "Regenerate", "8" = "Polymorph Any Object", "9" = "Shapechange" }
+page = 102
+
+[[domains]]
+id = "Community (Dragonlance)"
+name = "Community"
+granted_power = "Sp: Use Calm Emotions 1/day as a spell-like ability; gain +2 competence bonus on Diplomacy checks."
+spells = { "1" = "Bless", "2" = "Shield Other", "3" = "Prayer", "4" = "Status", "5" = "Rary's Telepathic Bond", "6" = "Heroes' Feast", "7" = "Refuge", "8" = "Mass Heal", "9" = "Miracle" }
+page = 102
+
+[[domains]]
+id = "Forge"
+name = "Forge"
+granted_power = "Gain a +2 insight bonus on Appraise and Craft checks related to stone or metal items."
+spells = { "1" = "Magic Weapon", "2" = "Heat Metal", "3" = "Keen Edge", "4" = "Minor Creation", "5" = "Wall of Iron", "6" = "Major Creation", "7" = "Hardening", "8" = "Repel Metal or Stone", "9" = "Iron Body" }
+page = 102
+
+[[domains]]
+id = "Insight"
+name = "Insight"
+granted_power = "Ex: Gain Uncanny Dodge (retain Dexterity bonus to AC when flat-footed or struck by an invisible attacker; upgrades to Improved Uncanny Dodge if already possessing Uncanny Dodge)."
+spells = { "1" = "True Strike", "2" = "Augury", "3" = "Locate Object", "4" = "Divination", "5" = "Commune", "6" = "Mass Owl's Wisdom", "7" = "Greater Arcane Sight", "8" = "Moment of Prescience", "9" = "Foresight" }
+page = 102
+
+[[domains]]
+id = "Liberation (Dragonlance)"
+name = "Liberation"
+granted_power = "Su: If you fail a saving throw against a charm, compulsion, or fear effect, attempt one additional saving throw 1 round later at the original DC."
+spells = { "1" = "Remove Fear", "2" = "Remove Paralysis", "3" = "Remove Curse", "4" = "Freedom of Movement", "5" = "Break Enchantment", "6" = "Greater Dispel Magic", "7" = "Refuge", "8" = "Mind Blank", "9" = "Unbinding" }
+page = 103
+
+[[domains]]
+id = "Meditation (Dragonlance)"
+name = "Meditation"
+granted_power = "1/day cast one spell as though modified by Empower Spell without increasing its spell slot level or casting time."
+spells = { "1" = "Comprehend Languages", "2" = "Owl's Wisdom", "3" = "Locate Object", "4" = "Tongues", "5" = "Spell Resistance", "6" = "Find the Path", "7" = "Spell Turning", "8" = "Mind Blank", "9" = "Astral Projection" }
+page = 103
+
+[[domains]]
+id = "Mentalism (Dragonlance)"
+name = "Mentalism"
+granted_power = "Gain +2 bonus on Bluff, Diplomacy, and Sense Motive checks and +2 bonus on Will saves against Enchantment spells and effects."
+spells = { "1" = "Command", "2" = "Detect Thoughts", "3" = "Hold Person", "4" = "Discern Lies", "5" = "Greater Command", "6" = "Hold Monster", "7" = "Mass Hold Person", "8" = "Mass Charm Monster", "9" = "Dominate Monster" }
+page = 103
+
+[[domains]]
+id = "Necromancy"
+name = "Necromancy"
+granted_power = "Su: Rebuke, command, or bolster undead as an evil Cleric 3 + Charisma modifier times per day (Mystic domain)."
+spells = { "1" = "Detect Undead", "2" = "Death Knell", "3" = "Halt Undead", "4" = "Animate Dead", "5" = "Slay Living", "6" = "Create Undead", "7" = "Destruction", "8" = "Create Greater Undead", "9" = "Energy Drain" }
+page = 103
+
+[[domains]]
+id = "Passion (Dragonlance)"
+name = "Passion"
+granted_power = "Su: Free action act as if under the Rage spell for up to 1 round per divine caster level per day."
+spells = { "1" = "Lesser Confusion", "2" = "Tasha's Hideous Laughter", "3" = "Rage", "4" = "Crushing Despair", "5" = "Fear", "6" = "Greater Heroism", "7" = "Song of Discord", "8" = "Otto's Irresistible Dance", "9" = "Weird" }
+page = 103
+
+[[domains]]
+id = "Pestilence (Dragonlance)"
+name = "Pestilence"
+granted_power = "Ex: Complete immunity to the harmful effects of all mundane and magical diseases (though you remain a contagious carrier)."
+spells = { "1" = "Doom", "2" = "Summon Monster II", "3" = "Contagion", "4" = "Poison", "5" = "Plague of Rats", "6" = "Eyebite", "7" = "Scourge", "8" = "Create Greater Undead", "9" = "Otyugh Swarm" }
+page = 103
+
+[[domains]]
+id = "Restoration"
+name = "Restoration"
+granted_power = "Cast Conjuration (Healing) spells at +1 caster level."
+spells = { "1" = "Remove Fear", "2" = "Lesser Restoration", "3" = "Remove Disease", "4" = "Restoration", "5" = "Raise Dead", "6" = "Heal", "7" = "Greater Restoration", "8" = "Resurrection", "9" = "True Resurrection" }
+page = 104
+
+[[domains]]
+id = "Storm (Dragonlance)"
+name = "Storm"
+granted_power = "Ex: Gain Resistance to Electricity 5."
+spells = { "1" = "Entropic Shield", "2" = "Gust of Wind", "3" = "Call Lightning", "4" = "Sleet Storm", "5" = "Ice Storm", "6" = "Call Lightning Storm", "7" = "Control Weather", "8" = "Whirlwind", "9" = "Storm of Vengeance" }
+page = 104
+
+[[domains]]
+id = "Treachery"
+name = "Treachery"
+granted_power = "1/day declare before making a single melee attack against a flat-footed foe to deal +1d6 bonus precision damage per 2 Cleric/Mystic levels (rounded up; ineffective vs. crit-immune targets)."
+spells = { "1" = "Undetectable Alignment", "2" = "Eagle's Splendor", "3" = "Bestow Curse", "4" = "Glibness", "5" = "Magic Jar", "6" = "Symbol of Persuasion", "7" = "Eyebite", "8" = "Trap the Soul", "9" = "Imprisonment" }
+page = 104
+
+# ------------------------------------------------------------------------------
+# Section 3: Krynnish Pantheon (21 Deities: Light, Balance & Darkness, pp. 119–134, 254, 259)
+# ------------------------------------------------------------------------------
+
+[[deities]]
+id = "Paladine"
+name = "Paladine"
+alignment = "LG"
+domains = ["Good", "Law", "Protection", "Sun"]
+favored_weapon = "Longsword"
+pantheon = "Krynn"
+page = 254
+
+[[deities]]
+id = "Mishakal"
+name = "Mishakal"
+alignment = "NG"
+domains = ["Community (Dragonlance)", "Good", "Healing", "Protection", "Restoration"]
+favored_weapon = "Quarterstaff"
+pantheon = "Krynn"
+page = 124
+
+[[deities]]
+id = "Kiri-Jolith"
+name = "Kiri-Jolith"
+alignment = "LG"
+domains = ["Good", "Law", "Strength", "War"]
+favored_weapon = "Longsword"
+pantheon = "Krynn"
+page = 122
+
+[[deities]]
+id = "Majere"
+name = "Majere"
+alignment = "LG"
+domains = ["Good", "Law", "Meditation (Dragonlance)", "Mentalism (Dragonlance)"]
+favored_weapon = "Unarmed Strike"
+pantheon = "Krynn"
+page = 123
+
+[[deities]]
+id = "Habbakuk"
+name = "Habbakuk"
+alignment = "NG"
+domains = ["Air", "Animal", "Good", "Water"]
+favored_weapon = "Scimitar"
+pantheon = "Krynn"
+page = 121
+
+[[deities]]
+id = "Branchala"
+name = "Branchala"
+alignment = "CG"
+domains = ["Chaos", "Good", "Luck", "Trickery"]
+favored_weapon = "Rapier"
+pantheon = "Krynn"
+page = 121
+
+[[deities]]
+id = "Solinari"
+name = "Solinari"
+alignment = "LG"
+domains = ["Good", "Knowledge", "Magic"]
+favored_weapon = "Dagger"
+pantheon = "Krynn"
+page = 125
+
+[[deities]]
+id = "Gilean"
+name = "Gilean"
+alignment = "TN"
+domains = ["Knowledge", "Liberation (Dragonlance)", "Magic", "Protection"]
+favored_weapon = "Quarterstaff"
+pantheon = "Krynn"
+page = 126
+
+[[deities]]
+id = "Reorx"
+name = "Reorx"
+alignment = "TN"
+domains = ["Alteration", "Earth", "Fire", "Forge"]
+favored_weapon = "Warhammer"
+pantheon = "Krynn"
+page = 127
+
+[[deities]]
+id = "Shinare"
+name = "Shinare"
+alignment = "LN"
+domains = ["Law", "Luck", "Travel", "Trickery"]
+favored_weapon = "Light Mace"
+pantheon = "Krynn"
+page = 128
+
+[[deities]]
+id = "Sirrion"
+name = "Sirrion"
+alignment = "CN"
+domains = ["Alteration", "Chaos", "Fire", "Passion (Dragonlance)"]
+favored_weapon = "Scimitar"
+pantheon = "Krynn"
+page = 129
+
+[[deities]]
+id = "Chislev"
+name = "Chislev"
+alignment = "TN"
+domains = ["Air", "Animal", "Earth", "Plant"]
+favored_weapon = "Shortspear"
+pantheon = "Krynn"
+page = 125
+
+[[deities]]
+id = "Zivilyn"
+name = "Zivilyn"
+alignment = "TN"
+domains = ["Insight", "Knowledge", "Meditation (Dragonlance)", "Mentalism (Dragonlance)"]
+favored_weapon = "Quarterstaff"
+pantheon = "Krynn"
+page = 130
+
+[[deities]]
+id = "Lunitari"
+name = "Lunitari"
+alignment = "TN"
+domains = ["Knowledge", "Magic", "Trickery"]
+favored_weapon = "Dagger"
+pantheon = "Krynn"
+page = 130
+
+[[deities]]
+id = "Takhisis"
+name = "Takhisis"
+alignment = "LE"
+domains = ["Destruction", "Evil", "Law", "Trickery"]
+favored_weapon = "Heavy Mace"
+pantheon = "Krynn"
+page = 259
+
+[[deities]]
+id = "Sargonnas"
+name = "Sargonnas"
+alignment = "LE"
+domains = ["Evil", "Fire", "Law", "Passion (Dragonlance)", "War"]
+favored_weapon = "Greataxe"
+pantheon = "Krynn"
+page = 133
+
+[[deities]]
+id = "Chemosh"
+name = "Chemosh"
+alignment = "NE"
+domains = ["Death", "Evil", "Necromancy", "Trickery"]
+favored_weapon = "Sickle"
+pantheon = "Krynn"
+page = 131
+
+[[deities]]
+id = "Hiddukel"
+name = "Hiddukel"
+alignment = "CE"
+domains = ["Chaos", "Evil", "Treachery", "Trickery"]
+favored_weapon = "Dagger"
+pantheon = "Krynn"
+page = 131
+
+[[deities]]
+id = "Morgion"
+name = "Morgion"
+alignment = "NE"
+domains = ["Destruction", "Evil", "Pestilence (Dragonlance)"]
+favored_weapon = "Heavy Flail"
+pantheon = "Krynn"
+page = 132
+
+[[deities]]
+id = "Zeboim"
+name = "Zeboim"
+alignment = "CE"
+domains = ["Chaos", "Evil", "Storm (Dragonlance)", "Water"]
+favored_weapon = "Trident"
+pantheon = "Krynn"
+page = 134
+
+[[deities]]
+id = "Nuitari"
+name = "Nuitari"
+alignment = "LE"
+domains = ["Evil", "Knowledge", "Magic"]
+favored_weapon = "Dagger"
+pantheon = "Krynn"
+page = 134
+
+# ------------------------------------------------------------------------------
+# Section 4: DLCS Net-New Spells (19 Spells, pp. 105–112) & Extensions (7)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Billim's Bifrost Bridge"
+name = "Billim's Bifrost Bridge"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M (quartz); 1 std; Medium; 1 min./level (D); None, SR No. Conjures a smooth anchored crystal bridge up to two 5-ft. squares/level at up to a 45-degree incline (1 in. thick/4 CL, supports 1,000 lb./in., hardness 5, 15 HP/in. per square)."
+page = 105
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 minute/level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Crackling Sphere"
+name = "Crackling Sphere"
+school = "Evocation"
+descriptors = ["Electricity"]
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M; 1 std; Medium (3-ft.-radius sphere); 1 round/level (D); Reflex negates, SR Yes. Move action directs a floating globe of electricity 30 ft./round dealing 1d4 electricity damage per 2 caster levels (max 5d4) upon entering a creature's space."
+page = 105
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, energy = "electricity", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Dalamar's Lightning Lance"
+name = "Dalamar's Lightning Lance"
+school = "Evocation"
+descriptors = ["Electricity"]
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M (amber/glass rod); 1 std; Medium; Instantaneous; Fortitude partial, SR Yes. Hurl 1 lightning lance (2 at CL 10, 3 at CL 15; within 30 ft.) as a ranged touch attack dealing 3d6 untyped impact damage plus 1d6/CL electricity damage (max 10d6; Fortitude halves electricity only)."
+page = 105
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, energy = "electricity", hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Deep Freeze"
+name = "Deep Freeze"
+school = "Evocation"
+descriptors = ["Cold"]
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "V, S, M (silver snowflake); 1 std; Touch; 1 round/level; Fortitude negates, SR Yes. Melee touch deals 6d6 nonlethal cold damage per round and imposes -4 on attacks, saves, and checks; if knocked unconscious, victim freezes into suspended-animation ice for 1 year/CL."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, energy = "cold", hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Disjoin"
+name = "Disjoin"
+school = "Abjuration"
+class_levels = { Cleric = 6, Sorcerer = 6, Wizard = 6 }
+summary = "V, S, XP (200 XP); 1 std; Close; Instantaneous; Will negates (object), SR No. Ends one targeted spell effect (as dispel magic) or suppresses one permanent magic item for 1 round/CL while forcing a Will save or permanently rendering the item mundane."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = false, xp_cost = 200, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Divine Retribution (Dragonlance)"
+name = "Divine Retribution"
+school = "Abjuration"
+class_levels = { Cleric = 9 }
+summary = "V, S, DF; 1 std; Personal; 10 min./level; None, SR No. Choose acid, cold, electricity, fire, or force: any spell, SLA, or supernatural attack of that energy striking you is absorbed and reflected back upon its originator converted into sacred or profane divine damage."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "10 minutes/level", instantaneous = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Earthen Shield"
+name = "Earthen Shield"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Earth"]
+class_levels = { Cleric = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 std; Close; 1 min./level (D); None, SR No. Raises a shapeable vertical wall of earth (one 5-ft. x 5-ft. x 1-ft. section/CL, stackable to 10 ft. high; hardness 0, 100 HP per ft. thickness, Break DC 15 + 5/ft.) providing battlefield cover."
+page = 107
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "1 minute/level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Electrical Storm"
+name = "Electrical Storm"
+school = "Evocation"
+descriptors = ["Electricity"]
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "V, S, M (copper key); 1 std; Close (20-ft.-radius, 40-ft.-high cylinder); 1 round/level (D); Fortitude half, SR Yes. Arcing lightning deals 4d6 electricity damage each round (and on entry) to creatures inside; failing the Fortitude save also dazes for 1 round."
+page = 107
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/level (D)", instantaneous = false, energy = "electricity", hit_point_damage = true, variable_numeric_effect = true, widenable = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Elemental Dart"
+name = "Elemental Dart"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Acid", "Cold", "Electricity", "Fire"]
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; Medium; Instantaneous; Fortitude half, SR Yes. Fire 1 ranged touch dart (+1 dart per 2 CL above 3rd, max 5 darts at CL 11; within 30 ft.) of chosen acid, cold, electricity, or fire dealing 1d6 + 1/CL energy damage (max 1d6+10) per dart to creatures or objects."
+page = 108
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Fistandantilus's Portal"
+name = "Fistandantilus's Portal"
+school = "Conjuration"
+subschool = "Teleportation"
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "V, S, M (1,000 gp ruby dust), XP (500 XP); 3 rounds; Close; Concentration + 1 round; None, SR No. Opens a 5-to-20-ft.-diameter two-way Astral window connecting your location to a known destination on the same plane (familiarity roll as teleport)."
+page = 108
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 1000, xp_cost = 500, casting_time = "longer", range = "close", duration = "Concentration + 1 round", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Magius's Light of Truth"
+name = "Magius's Light of Truth"
+school = "Evocation"
+descriptors = ["Lawful", "Light"]
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "V, S, AF (CL 15+ lawful artifact/intelligent item), XP (500 XP); 1 std; Medium (120-ft. cone); Instantaneous; Will partial, SR Yes. Banishes nonlawful extraplanar foes, deals 3d6 + daze 1d6 rds to neutral foes (Will halves/negates daze), and deals 1d6/CL (max 25d6) to chaotic foes plus HD-tiered daze/stun/paralysis/death on failed Will save."
+page = 109
+profile = { verbal = true, somatic = true, material_or_focus = true, xp_cost = 500, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, widenable = true, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Palin's Pyre"
+name = "Palin's Pyre"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M (oiled sulfur); 1 std; Close (one 5-ft. square/level, shapeable); Instantaneous; Reflex partial, SR Yes. Gouts of ground flame deal 3d6 fire damage in shaped squares and ignite targets failing a Reflex save."
+page = 110
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, energy = "fire", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Share Animal's Mind"
+name = "Share Animal's Mind"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Cleric = 3, Druid = 3 }
+summary = "V, S, AF (clay figurine); 1 full round; Medium (control to 1 mile); Concentration, up to 1 min./level (D); Will negates, SR Yes. Perceive through and directly control one Medium or smaller Animal's body while retaining 1 move action/round in your own body."
+page = 111
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "medium", duration = "Concentration, up to 1 min./level (D)", instantaneous = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Shocking Spark"
+name = "Shocking Spark"
+school = "Evocation"
+descriptors = ["Electricity"]
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M (iron ring); 1 std; Close; Instantaneous; None, SR Yes. Fire 1 ranged touch spark (2 at CL 6, 3 at CL 10) dealing 4d6 electricity damage (+3 circumstance to hit and x3 critical multiplier against metal-armored or metal targets)."
+page = 111
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, energy = "electricity", hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Spark Shield"
+name = "Spark Shield"
+school = "Evocation"
+descriptors = ["Electricity"]
+class_levels = { Cleric = 4, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M/DF; 1 std; Personal; 1 round/level (D); None, SR No (Yes for backlash). Halves incoming electricity damage (evasion on successful Reflex save) and deals 1d4 + 1/CL electricity damage (max +15; 2d4 + 2/CL max +15 vs. metal weapons/armor) to melee attackers."
+page = 111
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 round/level (D)", instantaneous = false, energy = "electricity", hit_point_damage = true, variable_numeric_effect = true, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Spirit Walk"
+name = "Spirit Walk"
+school = "Necromancy"
+class_levels = { Cleric = 6, Sorcerer = 7, Wizard = 7 }
+summary = "V, S, AF/DF; 1 hour; Personal; 1 round/level (D); None, SR No. Projects your visible, audible, intangible spirit instantaneously to any familiar location on the same plane to observe and speak while leaving your physical body helpless."
+page = 112
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "personal", duration = "1 round/level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Stone Shards"
+name = "Stone Shards"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Sorcerer = 2, Spellthief = 2, Wizard = 2 }
+summary = "V, S; 1 std; Touch (1 pebble/3 CL); 1 min./level or until thrown; Reflex negates (splash), SR No. Imbues pebbles as thrown grenade weapons (20-ft. range increment, ranged touch) dealing 2d6 bludgeoning/piercing on direct hit plus 1d6 splash within 5 ft. (Reflex negates splash)."
+page = 112
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 minute/level or until discharged", instantaneous = false, discharged = true, hit_point_damage = true, variable_numeric_effect = true, affects_objects = true, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Storm Wall"
+name = "Storm Wall"
+school = "Evocation"
+descriptors = ["Electricity"]
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M (lodestone); 1 std; Medium (20-ft.-high sheet up to 20 ft./CL or 5-ft./2 CL ring); Concentration + 1 round/level; Reflex partial, SR Yes. Opaque lightning curtain deals 2d4 electricity within 10 ft., 1d4 at 10–20 ft., and 2d4 + 1/CL (max +20) when crossed (doubled vs. metal-clad creatures)."
+page = 112
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "Concentration + 1 round/level", instantaneous = false, energy = "electricity", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Talons"
+name = "Talons"
+school = "Transmutation"
+class_levels = { Cleric = 1, Druid = 1 }
+summary = "V, S; 1 std; Personal; 1 min./level (D); None, SR Yes (harmless). Transforms your hands into razor talons granting two primary 1d6 + Str slashing claw attacks (or one off-hand secondary claw at -5 alongside a one-handed weapon)."
+page = 112
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 minute/level (D)", instantaneous = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spell_list_extensions]]
+spell = "Bestow Curse (Greater)"
+source_book = "spell_compendium"
+class_levels = { Bard = 6, Cleric = 7, Sorcerer = 8, Wizard = 8 }
+page = 104
+
+[[spell_list_extensions]]
+spell = "Drown"
+source_book = "spell_compendium"
+class_levels = { Druid = 6 }
+page = 107
+
+[[spell_list_extensions]]
+spell = "Hardening"
+source_book = "spell_compendium"
+class_levels = { Sorcerer = 6, Wizard = 6 }
+domains = ["Forge"]
+page = 108
+
+[[spell_list_extensions]]
+spell = "Otyugh Swarm"
+source_book = "spell_compendium"
+domains = ["Pestilence (Dragonlance)"]
+page = 109
+
+[[spell_list_extensions]]
+spell = "Plague of Rats"
+source_book = "spell_compendium"
+domains = ["Pestilence (Dragonlance)"]
+page = 110
+
+[[spell_list_extensions]]
+spell = "Scourge"
+source_book = "spell_compendium"
+domains = ["Pestilence (Dragonlance)"]
+page = 110
+
+[[spell_list_extensions]]
+spell = "Unbinding"
+source_book = "spell_compendium"
+class_levels = { Sorcerer = 9, Wizard = 9 }
+domains = ["Liberation (Dragonlance)"]
+page = 113
+
+# ------------------------------------------------------------------------------
+# Section 5: Dragonmetal Special Material Modifiers (6 Modifiers, p. 115)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Dragonmetal (Light Armor)"
+name = "Dragonmetal (Light Armor)"
+cost_gp = 1000.0
+max_dex_bonus_delta = 2
+armor_check_penalty_delta = 3
+arcane_failure_delta = -10
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Dragonmetal"]
+item_types = ["Armor"]
+armor_types = ["Light"]
+replaces = ["MWORKA"]
+summary = "Ergothian silver dragonmetal light armor (+1,000 gp): half weight, masterwork, +2 max Dex, reduces armor check penalty by 3, -10% arcane spell failure, hardness 15, 30 HP/inch."
+page = 115
+
+[[equipment_modifiers]]
+id = "Dragonmetal (Medium Armor)"
+name = "Dragonmetal (Medium Armor)"
+cost_gp = 4000.0
+max_dex_bonus_delta = 2
+armor_check_penalty_delta = 3
+arcane_failure_delta = -10
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Dragonmetal"]
+item_types = ["Armor"]
+armor_types = ["Medium"]
+replaces = ["MWORKA"]
+summary = "Ergothian dragonmetal medium armor (+4,000 gp): half weight, treated as Light armor for movement/proficiency, +2 max Dex, reduces armor check penalty by 3, -10% arcane spell failure, hardness 15, 30 HP/inch."
+page = 115
+
+[[equipment_modifiers]]
+id = "Dragonmetal (Heavy Armor)"
+name = "Dragonmetal (Heavy Armor)"
+cost_gp = 9000.0
+max_dex_bonus_delta = 2
+armor_check_penalty_delta = 3
+arcane_failure_delta = -10
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Dragonmetal"]
+item_types = ["Armor"]
+armor_types = ["Heavy"]
+replaces = ["MWORKA"]
+summary = "Ergothian dragonmetal heavy armor (+9,000 gp): half weight, treated as Medium armor for movement/proficiency, +2 max Dex, reduces armor check penalty by 3, -10% arcane spell failure, hardness 15, 30 HP/inch."
+page = 115
+
+[[equipment_modifiers]]
+id = "Dragonmetal (Shield)"
+name = "Dragonmetal (Shield)"
+cost_gp = 1000.0
+armor_check_penalty_delta = 3
+arcane_failure_delta = -10
+type_tags = ["BaseMaterial", "MasterworkQuality", "Shield", "Dragonmetal"]
+item_types = ["Shield"]
+replaces = ["MWORKA"]
+summary = "Ergothian dragonmetal shield (+1,000 gp): half weight, masterwork, reduces armor check penalty by 3, -10% arcane spell failure, hardness 15, 30 HP/inch."
+page = 115
+
+[[equipment_modifiers]]
+id = "Dragonmetal (Light/One-Handed Weapon)"
+name = "Dragonmetal (Light/One-Handed Weapon)"
+cost_gp = 3000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon", "Dragonmetal"]
+item_types = ["Weapon"]
+replaces = ["MWORKW"]
+summary = "Forged from sacred Ergothian dragonmetal (+3,000 gp): half weight, masterwork (+1 attack), hardness 15, 30 HP/inch, receptive to dragon-bane enchantments."
+page = 115
+
+[[equipment_modifiers]]
+id = "Dragonmetal (Two-Handed Weapon)"
+name = "Dragonmetal (Two-Handed Weapon)"
+cost_gp = 9000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon", "Dragonmetal"]
+item_types = ["Weapon"]
+replaces = ["MWORKW"]
+summary = "Heavy two-handed Ergothian dragonmetal weapon (+9,000 gp): half weight, +2 enhancement bonus on attack rolls against dragons (masterwork +1 vs. others), hardness 15, 30 HP/inch."
+page = 115
+
+# ------------------------------------------------------------------------------
+# Section 6: Krynnish Weapons, Solamnic Armor, Gnomish Inventions, Magic Items & Artifacts (31 Items)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Hoopak"
+name = "Hoopak"
+cost_gp = 21.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Ranged", "Exotic", "Double", "Bludgeoning", "Piercing"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Hoopak"
+material = "Wood"
+summary = "Signature kender iron-shod forked staff-sling (Simple weapon for Kender; 1d6 B/P melee [1d4 Small], x2, or 50-ft. sling 1d4 B [1d3 Small]); whirled overhead produces an eerie bullroarer drone (+2 circumstance Intimidate / kender signal)."
+page = 95
+
+[[equipment]]
+id = "Chapak"
+name = "Chapak"
+cost_gp = 24.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Ranged", "Exotic", "Slashing", "Bludgeoning"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Chapak"
+material = "Steel"
+summary = "Exotic kender 'snapper-axe' combining a 1d6 slashing handaxe (x3) with a tensioned catgut pellet-catapult in the hollow flute-haft (1d4 bludgeoning, 30-ft. range increment)."
+page = 95
+
+[[equipment]]
+id = "Polpak"
+name = "Polpak"
+cost_gp = 18.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Exotic", "Reach", "Slashing", "Piercing"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Polpak"
+material = "Steel"
+summary = "Exotic kender 10-ft.-reach pole-blade (1d8 slashing/piercing, 19–20/x2) whose notched spring-ferrule doubles as a levered crowbar and pruning hook (+2 Climb/forced-entry checks)."
+page = 95
+
+[[equipment]]
+id = "Shadowstaff"
+name = "Shadowstaff"
+cost_gp = 45.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Exotic", "Piercing", "Bludgeoning"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Shadowstaff"
+material = "Steel"
+summary = "Exotic crystalline-steel spear-staff of the Shadowpeople (Martial weapon for Shadowpeople; 1d8 piercing/bludgeoning, 19–20/x2, finesseable two-handed)."
+page = 227
+
+[[equipment]]
+id = "Solamnic Plate"
+name = "Solamnic Plate"
+cost_gp = 2000.0
+weight_lb = 50.0
+armor_bonus = 9
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Masterwork"]
+slot = "body"
+proficiency = "ARMOR|Full Plate"
+material = "Steel"
+summary = "Masterwork fluted plate-and-mail of the Knights of Solamnia embossed with kingfisher, sword, and rose heraldry (+9 armor bonus, +1 max Dex, -5 ACP; grants +2 circumstance Diplomacy with Solamnic allies)."
+page = 96
+
+[[equipment]]
+id = "Gnome Flingbow"
+name = "Gnome Flingbow"
+cost_gp = 120.0
+weight_lb = 7.0
+type_tags = ["Weapon", "Ranged", "Exotic", "GnomeInvention", "Bludgeoning"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Gnome Flingbow"
+material = "Wood"
+summary = "Mount Nevermind ratchet-catapult crossbow (60-ft. range increment) launching alchemical flasks (alchemist's fire, acid, tanglefoot bags) or 1d8 lead shot; natural 1 attack roll jams the torsion gears (DC 15 Craft/Disable Device to clear)."
+page = 97
+
+[[equipment]]
+id = "Gnome Steam-Cannon"
+name = "Gnome Steam-Cannon"
+cost_gp = 1500.0
+weight_lb = 450.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Siege", "GnomeInvention", "Bludgeoning", "Fire"]
+damage = "4d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Gnome Steam-Cannon"
+material = "Steel"
+summary = "Wheeled Mount Nevermind boiler-cannon (100-ft. range increment, crew 2): fires superheated iron shot for 4d6 bludgeoning + 2d6 fire damage; natural 1 ruptures pressure valve in a 10-ft. 3d6 scalding steam burst (Reflex DC 14 halves)."
+page = 98
+
+[[equipment]]
+id = "Gnome Autograpnel"
+name = "Gnome Autograpnel"
+cost_gp = 175.0
+weight_lb = 8.0
+type_tags = ["Goods", "Tool", "GnomeInvention"]
+slot = "none"
+summary = "Spring-wound clockwork winch and 60-ft. braided wire grappling launcher hauling up to 250 lb. vertically at 30 ft./round as a move action (+4 circumstance Climb)."
+page = 98
+
+[[equipment]]
+id = "Gnome Clockwork Parachute"
+name = "Gnome Clockwork Parachute"
+cost_gp = 225.0
+weight_lb = 12.0
+type_tags = ["Goods", "Gear", "GnomeInvention"]
+slot = "body"
+summary = "Spring-ribbed canvas backpack canopy deployable as an immediate action when falling (reduces fall damage as feather fall / 60-ft. slow descent; requires 10 minutes to repack)."
+page = 98
+
+[[equipment]]
+id = "Footman's Dragonlance"
+name = "Footman's Dragonlance (Lesser Dragonlance)"
+cost_gp = 19310.0
+weight_lb = 5.0
+type_tags = ["Magic", "Weapon", "Melee", "Martial", "Reach", "Specific", "Piercing", "Lance", "Dragonmetal"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Lance"
+material = "Dragonmetal"
+summary = "8-ft. Lesser Dragonlance forged with Ergothian dragonmetal and either the Silver Arm of Ergoth or Hammer of Kharas: +2 dragon-bane reach lance (+4 attack and +2d6 + wielder level bonus damage vs. evil dragons; usable two-handed on foot, double damage when set against a charge)."
+page = 115
+
+[[equipment]]
+id = "Mounted Dragonlance"
+name = "Mounted Dragonlance (Greater Dragonlance)"
+cost_gp = 98310.0
+weight_lb = 5.0
+type_tags = ["Magic", "Weapon", "Melee", "Martial", "Reach", "Specific", "Artifact", "Piercing", "Lance", "Dragonmetal"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Lance"
+material = "Dragonmetal"
+summary = "16-ft. Greater Dragonlance forged from pure dragonmetal using both the Silver Arm of Ergoth and Hammer of Kharas: +4 dragon-bane cavalry/aerial lance dealing 1 point of permanent Constitution drain per hit vs. evil dragons (equal to wielder's character level on a critical hit or mounted dragon-charge); inflicts 2 negative levels on evil wielders."
+page = 115
+
+[[equipment]]
+id = "Disks of Mishakal"
+name = "Disks of Mishakal"
+cost_gp = 0.0
+weight_lb = 10.0
+type_tags = ["Magic", "Artifact", "Major"]
+slot = "none"
+summary = "Major Artifact of the Healing Hand: Spiral of thin platinum plates inscribed with the teachings of the True Gods, enabling faithful readers to awaken true Cleric divine spellcasting and cast Heal and Commune 1/day (deals 10d6 holy damage to evil handlers)."
+page = 255
+
+[[equipment]]
+id = "Dragon Orb"
+name = "Dragon Orb (Orb of High Sorcery)"
+cost_gp = 0.0
+weight_lb = 15.0
+type_tags = ["Magic", "Artifact", "Major"]
+slot = "none"
+summary = "Major Artifact of High Sorcery (5 created: Wayreth, Palanthas, Silvanost, Istar, Daltigoth): Swirling crystal sphere whose user must win a DC 25 Intelligence + Charisma contest (failure charms/dominates user) to scry at will, cure serious wounds, project protection from evil dragons, and summon/compel evil chromatic dragons within 10d6 miles."
+page = 116
+
+[[equipment]]
+id = "Blue Crystal Staff"
+name = "Blue Crystal Staff"
+cost_gp = 0.0
+weight_lb = 4.0
+type_tags = ["Magic", "Staff", "Weapon", "Melee", "Simple", "Double", "Artifact", "Major", "Bludgeoning"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Quarterstaff"
+summary = "Major Artifact of Mishakal (+2/+2 quarterstaff, 20 charges recharging at Mishakal's shrines): Cure Minor Wounds/Detect Poison (0 chg), Command/Cure Light Wounds/Remove Fear (2 chg), Continual Flame/Remove Blindness/Curse/Disease (6 chg), Cure Critical Wounds/Restoration (8 chg), Raise Dead (10 chg), Greater Restoration/Resurrection (14 chg), Teleport 1/day, and 1/day deflect dragon breath in 10-ft. radius; deals 4d6 holy backlash to evil touchers."
+page = 255
+
+[[equipment]]
+id = "Staff of Magius"
+name = "Staff of Magius"
+cost_gp = 0.0
+weight_lb = 4.0
+type_tags = ["Magic", "Staff", "Weapon", "Melee", "Simple", "Double", "Artifact", "Minor", "Bludgeoning"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Quarterstaff"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Deflection", source = { source = "dragonlance", reason = "Staff of Magius deflection bonus" } } }, source = { source = "dragonlance", reason = "Staff of Magius deflection bonus" } },
+]
+summary = "Minor Artifact of High Sorcery (+2 dragon-claw quarterstaff; +3 deflection bonus to AC; 2 negative levels if wielded by non-arcane caster): Daylight ('Shirak') at will, Feather Fall 1/day, +2 caster level on arcane spells of Lunitari/Solinari/Nuitari at high magic, and Enlarge/Enhance up to 3 light, air, or mind spells per day."
+page = 90
+
+[[equipment]]
+id = "Dagger of Magius"
+name = "Dagger of Magius"
+cost_gp = 10000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Weapon", "Melee", "Ranged", "Simple", "Specific", "Thrown", "Piercing", "Slashing"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Dagger"
+material = "Silver"
+summary = "+3 alchemical-silver dragon-hilted dagger (1d4, 19–20/x2, 10-ft. range) completely undetectable by mundane search or divination magic while concealed on an arcane spellcaster's person."
+page = 90
+
+[[equipment]]
+id = "Hammer of Kharas"
+name = "Hammer of Kharas"
+cost_gp = 0.0
+weight_lb = 5.0
+type_tags = ["Magic", "Weapon", "Melee", "Martial", "Artifact", "Major", "Bludgeoning"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Warhammer"
+material = "Steel"
+summary = "Intelligent LG Major Artifact of Reorx (+2 disruption warhammer; Int 11, Wis 17, Cha 20, Ego 24, speech/telepathy): Required to forge Greater Dragonlances; grants fear immunity, +4 bonus on saves vs. spells, +8 Diplomacy with dwarves, Detect Evil at will, and 1/day Bull's Strength, Heal, Prayer, and Protection from Arrows."
+page = 270
+
+[[equipment]]
+id = "Silver Arm of Ergoth"
+name = "Silver Arm of Ergoth"
+cost_gp = 0.0
+weight_lb = 8.0
+type_tags = ["Magic", "Artifact", "Major"]
+slot = "arms"
+summary = "Major Artifact of Reorx and Paladine: Living silver prosthetic arm bonding to a one-armed hero of Good, granting 22 Strength with that arm, +2 sacred AC, Heal 1/week, and mastery to shape molten Ergothian dragonmetal into true Dragonlances."
+page = 270
+
+[[equipment]]
+id = "Crown of Power"
+name = "Crown of Power"
+cost_gp = 0.0
+weight_lb = 2.0
+type_tags = ["Magic", "Artifact", "Minor"]
+slot = "head"
+summary = "Minor Artifact of the Kingpriest and Highlords: Golden circlet granting +4 enhancement to Charisma, +4 insight on Diplomacy and Intimidate, Suggestion 3/day, and immunity to charm effects."
+page = 116
+
+[[equipment]]
+id = "Plate of Solamnus"
+name = "Plate of Solamnus"
+cost_gp = 0.0
+weight_lb = 25.0
+armor_bonus = 13
+max_dex_bonus = 3
+armor_check_penalty = -3
+arcane_failure_percent = 25
+type_tags = ["Magic", "Armor", "Heavy", "Artifact", "Minor", "Dragonmetal"]
+slot = "body"
+proficiency = "ARMOR|Full Plate"
+material = "Dragonmetal"
+summary = "Minor Artifact of Vinas Solamnus (+5 dragonmetal full plate): Grants DR 5/evil, Fire and Cold Resistance 15, and extends the wearer's Aura of Courage to 60 ft."
+page = 117
+
+[[equipment]]
+id = "Nightjewel"
+name = "Nightjewel"
+cost_gp = 0.0
+weight_lb = 0.5
+type_tags = ["Magic", "Artifact", "Minor"]
+slot = "neck"
+summary = "Minor Artifact jet pendant of Dalamar: Enables communication and passage through the Shoikan Grove's guardians, grants Darkvision 60 ft. (piercing magical darkness), and casts Enervation 1/day."
+page = 91
+
+[[equipment]]
+id = "Medallion of Faith"
+name = "Medallion of Faith"
+cost_gp = 500.0
+weight_lb = 0.2
+type_tags = ["Magic", "Wondrous"]
+slot = "neck"
+summary = "Sacred holy symbol of the True Gods (gold for Good, silver/iron/copper for Neutral, obsidian/iron for Evil): Deals 2d4 divine damage to any unbeliever forcefully removing it and enables a Cleric to consecrate new Medallions of Faith for converts."
+page = 46
+
+[[equipment]]
+id = "Medallion of the Sun"
+name = "Medallion of the Sun"
+cost_gp = 0.0
+weight_lb = 0.5
+type_tags = ["Magic", "Artifact", "Minor"]
+slot = "neck"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Deflection", source = { source = "dragonlance", reason = "Medallion of the Sun" } } }, source = { source = "dragonlance", reason = "Medallion of the Sun" } },
+]
+summary = "Minor Artifact of the Speaker of the Sun: Grants a good-aligned elf +10 deflection bonus to AC and SR 10 + character level; inflicts 2d6 holy damage/round to non-good/non-elf wearers and to any creature grappling the wearer."
+page = 165
+
+[[equipment]]
+id = "Glasses of the Arcanist"
+name = "Glasses of the Arcanist"
+cost_gp = 8300.0
+weight_lb = 0.1
+type_tags = ["Magic", "Wondrous"]
+slot = "head"
+summary = "Crystal-lensed spectacles enabling the wearer to continuously read and translate any mundane or magical written script (as Read Magic and Comprehend Languages on text)."
+page = 152
+
+[[equipment]]
+id = "Statue of E'li"
+name = "Statue of E'li"
+cost_gp = 12000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Elven alabaster devotional statuette of Paladine (E'li) projecting a 20-ft. consecrate/sanctuary ward 1/day and granting +2 sacred bonus on Diplomacy and Heal checks during rest."
+page = 165
+
+[[equipment]]
+id = "Tarmak War Paint"
+name = "Tarmak War Paint"
+cost_gp = 50.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Consumable", "Alchemical"]
+slot = "none"
+summary = "Alchemical blue woad of the Tarmak brute-men (1 application, lasts 24 hours or until exhausted): Grants +5 natural armor bonus to AC and Fast Healing 5 (healing up to 20 total HP before fading)."
+page = 232
+
+[[equipment]]
+id = "Frostreaver"
+name = "Frostreaver"
+cost_gp = 38320.0
+weight_lb = 12.0
+type_tags = ["Magic", "Weapon", "Melee", "Martial", "Specific", "Slashing", "Axe"]
+damage = "1d12"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Greataxe"
+material = "Steel"
+summary = "Icefolk glacier-carved +4 frost greataxe in freezing/arctic climates (functions as a +1 greataxe in moderate or warmer temperatures); never slips on ice and cleaves glacier ice ignoring hardness."
+page = 11
+
+[[equipment]]
+id = "Rabbitslayer"
+name = "Rabbitslayer"
+cost_gp = 37302.0
+weight_lb = 1.0
+type_tags = ["Magic", "Weapon", "Melee", "Ranged", "Simple", "Specific", "Thrown", "Piercing", "Slashing"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Dagger"
+material = "Steel"
+summary = "Tasslehoff Burrfoot's +4 dagger (usable as a Medium short sword by Small kender) that mysteriously returns to its owner's belt or pouch within 1d20 hours whenever lost, dropped, or stolen."
+page = 152
+
+[[equipment]]
+id = "Wyrmslayer"
+name = "Wyrmslayer"
+cost_gp = 54315.0
+weight_lb = 4.0
+type_tags = ["Magic", "Weapon", "Melee", "Martial", "Specific", "Slashing", "Sword"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Longsword"
+material = "Steel"
+summary = "Tanis Half-Elven's ancient elven +3 dragon-bane longsword: Grants +2 resistance bonus on saves vs. dragon breath and spells, never sticks in Baaz draconian petrifying death throes, and buzzes audibly when a true dragon is within 30 ft. (alerting dragons within 300 ft.)."
+page = 166
+
+[[equipment]]
+id = "Wyrmsbane"
+name = "Wyrmsbane"
+cost_gp = 26315.0
+weight_lb = 4.0
+type_tags = ["Magic", "Weapon", "Melee", "Martial", "Specific", "Slashing", "Sword"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Longsword"
+material = "Steel"
+summary = "Companion elven +2 dragon-bane longsword immune to Baaz draconian petrifying death throes and able to cast Locate Object 3/day."
+page = 166
+
+[[equipment]]
+id = "Alurashaen (The Ghost Blade)"
+name = "Alurashaen (The Ghost Blade)"
+cost_gp = 12700.0
+weight_lb = 4.0
+type_tags = ["Magic", "Weapon", "Melee", "Martial", "Specific", "Slashing", "Sword"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Longsword"
+material = "Steel"
+summary = "Translucent Silvanesti +1 ghost touch longsword granting +10 competence bonus on Hide and Move Silently checks while drawn until the wielder makes an attack."
+page = 288
+
+# ------------------------------------------------------------------------------
+# Section 7: Dragon Rider Cohort Progression (4 Tiers, p. 78)
+# ------------------------------------------------------------------------------
+
+[[companion_mods]]
+id = "DragonRiderCohort_1"
+companion_type = "Dragon Rider Dragon"
+master_variable = "DragonRiderCohortLVL"
+master_level = 1
+hit_dice_bonus = 2
+abilities = ["Dragon Cohort Bond (-3 Effective Cohort Level)", "Mounted Attack Sync"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 78
+
+[[companion_mods]]
+id = "DragonRiderCohort_4"
+companion_type = "Dragon Rider Dragon"
+master_variable = "DragonRiderCohortLVL"
+master_level = 4
+hit_dice_bonus = 2
+abilities = ["Empathic Communication", "1st Bonus Dragon Feat (at L2)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 78
+
+[[companion_mods]]
+id = "DragonRiderCohort_8"
+companion_type = "Dragon Rider Dragon"
+master_variable = "DragonRiderCohortLVL"
+master_level = 8
+hit_dice_bonus = 2
+abilities = ["2nd Bonus Dragon Feat (at L5)", "Inspire Fear", "Directed Attacks (+4)", "Defensive Tactics (Unflankable)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 78
+
+[[companion_mods]]
+id = "DragonRiderCohort_10"
+companion_type = "Dragon Rider Dragon"
+master_variable = "DragonRiderCohortLVL"
+master_level = 10
+hit_dice_bonus = 2
+abilities = ["3rd Bonus Dragon Feat (at L9)", "Defensive Teamwork (+2 AC, +1 Reflex)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 78
+
+# ------------------------------------------------------------------------------
+# Section 8: Krynnish Templates (9 Templates, pp. 212–230 & Bestiary of Krynn)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Death Knight of Krynn"
+name = "Death Knight of Krynn"
+kind = "acquired"
+playable = true
+playability = "playable"
+level_adjustment = 5
+cr_adjustment = 3
+ability_adjustments = { STR = 4, WIS = 2, CHA = 2 }
+hit_die_override = "d12"
+type_override = "Undead"
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["10/magic"]
+spell_resistance = "20"
+type_tags = ["Template", "Acquired", "Undead"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragonlance", reason = "Death Knight of Krynn natural armor" } } }, source = { source = "dragonlance", reason = "Death Knight of Krynn natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Chilling Touch (1d8 + Cha negative energy + 1 Con damage; Will DC 10 + 1/2 HD + Cha halves HP and negates Con) & Fear Aura (5-ft. radius)" }, source = { source = "dragonlance", reason = "Death Knight special attacks" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Abyssal Blast (Su, 1/day 20d6 half fire/half divine 20-ft. burst), See Invisibility, Turn Immunity, Immunities (cold, electricity, polymorph), Summon Mount & HD-Scaled SLAs (Detect/Dispel Magic, Wall of Fire, Symbol of Pain/Fear, Power Word, Create Skeletal Warrior)" }, source = { source = "dragonlance", reason = "Death Knight special qualities" } },
+]
+summary = "Acquired Undead template for fallen 6th+ level evil knights of Krynn (e.g., Lord Soth): d12 HD, +4 Str, +2 Wis, +2 Cha, +5 natural armor, DR 10/magic, SR 20 (+1/level above 10th), Turn Immunity, cold/electricity/polymorph immunity, Chilling Touch, 20d6 Abyssal Blast 1/day, Fear Aura, Undead Followers, and Symbol/Power Word SLAs. CR +3 to +5; LA +5."
+page = 212
+
+[[templates]]
+id = "Dragonspawn (Black)"
+name = "Dragonspawn (Black)"
+kind = "acquired"
+playable = true
+playability = "playable"
+level_adjustment = 2
+cr_adjustment = 2
+ability_adjustments = { STR = 2, CON = 2, CHA = 2 }
+type_override = "Monstrous Humanoid"
+subtypes = ["Aquatic"]
+vision = ["Darkvision (30 ft.)", "Low-light"]
+type_tags = ["Template", "Acquired", "Dragonspawn"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragonlance", reason = "Black Dragonspawn scales" } } }, source = { source = "dragonlance", reason = "Black Dragonspawn scales" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Wings (Fly 2x land speed, average), Bite & 2 Claws, Acid Immunity, Water Breathing, +1 Sorcerer Level, Acid Line Breath (4d4 every 2d4 rds) & Acid Death Throes (2d4 in 10 ft.)" }, source = { source = "dragonlance", reason = "Black Dragonspawn traits" } },
+]
+summary = "Acquired Monstrous Humanoid (Aquatic) template bestowed by black Dragon Overlords (Sable): +2 Str, +2 Con, +2 Cha, +7 natural armor, fly 2x land speed, bite + 2 claws, Acid Immunity, 4d4 acid line breath every 2d4 rounds, 2d4 acid Death Throes, and +1 level of Sorcerer spellcasting. CR +2; LA +2."
+page = 222
+
+[[templates]]
+id = "Dragonspawn (Blue)"
+name = "Dragonspawn (Blue)"
+kind = "acquired"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 6, CON = 6, CHA = 4 }
+type_override = "Monstrous Humanoid"
+subtypes = ["Earth"]
+vision = ["Darkvision (30 ft.)", "Low-light"]
+type_tags = ["Template", "Acquired", "Dragonspawn"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragonlance", reason = "Blue Dragonspawn scales" } } }, source = { source = "dragonlance", reason = "Blue Dragonspawn scales" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Wings (Fly 2x land speed, average), Bite & 2 Claws, Electricity Immunity, +1 Sorcerer Level, Lightning Line Breath (4d8 every 2d4 rds) & Lightning Death Throes (2d8 in 10 ft.)" }, source = { source = "dragonlance", reason = "Blue Dragonspawn traits" } },
+]
+summary = "Acquired Monstrous Humanoid (Earth) template bestowed by blue Dragon Overlords (Khellendros): +6 Str, +6 Con, +4 Cha, +7 natural armor, fly 2x land speed, bite + 2 claws, Electricity Immunity, 4d8 lightning line breath every 2d4 rounds, 2d8 electricity Death Throes, and +1 level of Sorcerer spellcasting. CR +2; LA +3."
+page = 222
+
+[[templates]]
+id = "Dragonspawn (Green)"
+name = "Dragonspawn (Green)"
+kind = "acquired"
+playable = true
+playability = "playable"
+level_adjustment = 2
+cr_adjustment = 2
+ability_adjustments = { STR = 2, CON = 2, CHA = 2 }
+type_override = "Monstrous Humanoid"
+subtypes = ["Air"]
+vision = ["Darkvision (30 ft.)", "Low-light"]
+type_tags = ["Template", "Acquired", "Dragonspawn"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragonlance", reason = "Green Dragonspawn scales" } } }, source = { source = "dragonlance", reason = "Green Dragonspawn scales" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Wings (Fly 2x land speed, average), Bite & 2 Claws, Acid Immunity, +1 Sorcerer Level, Acid Gas Cone Breath (4d6 every 2d4 rds, Fort half) & Gas Death Throes (2d6 in 10 ft.)" }, source = { source = "dragonlance", reason = "Green Dragonspawn traits" } },
+]
+summary = "Acquired Monstrous Humanoid (Air) template bestowed by green Dragon Overlords (Beryl): +2 Str, +2 Con, +2 Cha, +7 natural armor, fly 2x land speed, bite + 2 claws, Acid Immunity, 4d6 acid gas cone breath every 2d4 rounds, 2d6 acid Death Throes, and +1 level of Sorcerer spellcasting. CR +2; LA +2."
+page = 222
+
+[[templates]]
+id = "Dragonspawn (Red)"
+name = "Dragonspawn (Red)"
+kind = "acquired"
+playable = true
+playability = "playable"
+level_adjustment = 4
+cr_adjustment = 3
+ability_adjustments = { STR = 8, DEX = 2, CON = 6, INT = 2, WIS = 2, CHA = 4 }
+type_override = "Monstrous Humanoid"
+subtypes = ["Fire"]
+vision = ["Darkvision (30 ft.)", "Low-light"]
+type_tags = ["Template", "Acquired", "Dragonspawn"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragonlance", reason = "Red Dragonspawn scales" } } }, source = { source = "dragonlance", reason = "Red Dragonspawn scales" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Wings (Fly 2x land speed, average), Bite & 2 Claws, Fire Immunity, Cold Vulnerability, +1 Sorcerer Level, Fire Cone Breath (4d10 every 2d4 rds) & Fiery Death Throes (2d10 in 10 ft.)" }, source = { source = "dragonlance", reason = "Red Dragonspawn traits" } },
+]
+summary = "Acquired Monstrous Humanoid (Fire) template bestowed by red Dragon Overlords (Malystryx): +8 Str, +2 Dex, +6 Con, +2 Int, +2 Wis, +4 Cha, +7 natural armor, fly 2x land speed, bite + 2 claws, Fire Immunity, Cold Vulnerability, 4d10 fire cone breath every 2d4 rounds, 2d10 fire Death Throes, and +1 Sorcerer level. CR +3; LA +4."
+page = 222
+
+[[templates]]
+id = "Dragonspawn (White)"
+name = "Dragonspawn (White)"
+kind = "acquired"
+playable = true
+playability = "playable"
+level_adjustment = 1
+cr_adjustment = 1
+ability_adjustments = { DEX = 2, CON = 2 }
+type_override = "Monstrous Humanoid"
+subtypes = ["Cold"]
+vision = ["Darkvision (30 ft.)", "Low-light"]
+type_tags = ["Template", "Acquired", "Dragonspawn"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragonlance", reason = "White Dragonspawn scales" } } }, source = { source = "dragonlance", reason = "White Dragonspawn scales" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Wings (Fly 2x land speed, average), Bite & 2 Claws, Cold Immunity, Fire Vulnerability, +1 Sorcerer Level, Cold Cone Breath (2d6 every 2d4 rds) & Frost Death Throes (1d6 in 10 ft.)" }, source = { source = "dragonlance", reason = "White Dragonspawn traits" } },
+]
+summary = "Acquired Monstrous Humanoid (Cold) template bestowed by white Dragon Overlords (Gellidus): +2 Dex, +2 Con, +7 natural armor, fly 2x land speed, bite + 2 claws, Cold Immunity, Fire Vulnerability, 2d6 cold cone breath every 2d4 rounds, 1d6 cold Death Throes, and +1 Sorcerer level. CR +1; LA +1."
+page = 222
+
+[[templates]]
+id = "Skeletal Warrior"
+name = "Skeletal Warrior"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { STR = 2 }
+hit_die_override = "d12"
+type_override = "Undead"
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["5/bludgeoning"]
+spell_resistance = "13 + HD"
+type_tags = ["Template", "Acquired", "Undead"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragonlance", reason = "Skeletal Warrior bone plating" } } }, source = { source = "dragonlance", reason = "Skeletal Warrior bone plating" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Soul Circlet Bond, +1d6 Negative Energy Touch/Weapon Strike & Immunities (cold, electricity, polymorph)" }, source = { source = "dragonlance", reason = "Skeletal Warrior special qualities" } },
+]
+summary = "Acquired intelligent Undead template created by Death Knights from 3rd+ level warriors: d12 HD, +2 Str, +2 natural armor, DR 5/bludgeoning, SR 13 + HD, cold/electricity/polymorph immunity, +1d6 negative energy touch, and soul bound to a golden circlet allowing mental command. CR +1; LA —."
+page = 229
+
+[[templates]]
+id = "Spectral Minion"
+name = "Spectral Minion"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { DEX = 4 }
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Incorporeal"]
+vision = ["Darkvision (60 ft.)"]
+spell_resistance = "12 + HD"
+type_tags = ["Template", "Acquired", "Undead", "Incorporeal"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide,Listen,Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "dragonlance", reason = "Spectral Minion senses" } } }, source = { source = "dragonlance", reason = "Spectral Minion senses" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Obsession (bound to unfulfilled oath/charge), Incorporeal Subtype, Speed x2, Ghostly Equipment & Turn Immunity" }, source = { source = "dragonlance", reason = "Spectral Minion special qualities" } },
+]
+summary = "Acquired Incorporeal Undead template for oath-bound spirits of Krynn (e.g., Darken Wood and Pax Tharkas): d12 HD, +4 Dex, speed doubled, SR 12 + HD, Turn Immunity, ghostly melee weapon strikes incorporeally, and Obsession binding it to its final charge. CR +1; LA —."
+page = 230
+
+[[templates]]
+id = "Kender Vampire"
+name = "Kender Vampire (Kenderlind)"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 2
+ability_adjustments = { STR = 4, DEX = 6, INT = 2, WIS = 2, CHA = 4 }
+hit_die_override = "d12"
+type_override = "Undead"
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["10/silver and magic"]
+type_tags = ["Template", "Acquired", "Undead"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragonlance", reason = "Kender Vampire toughness" } } }, source = { source = "dragonlance", reason = "Kender Vampire toughness" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Bluff,Hide,Listen,Move Silently,Search,Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "dragonlance", reason = "Kender Vampire predatory senses" } } }, source = { source = "dragonlance", reason = "Kender Vampire predatory senses" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Despair Taunt (Su: mocking jeer forces Will DC 10 + 1/2 HD + Cha mod or crushed by grief/fascinated and -2 saves), Energy Drain (1 negative level), Fast Healing 5, Cold/Electricity Resistance 10 & Turn Resistance +4" }, source = { source = "dragonlance", reason = "Kender Vampire traits" } },
+]
+summary = "Acquired Undead template for kender cursed into sorrow-feeding Kenderlind vampires: d12 HD, +4 Str, +6 Dex, +2 Int, +2 Wis, +4 Cha, +4 natural armor, DR 10/silver and magic, Fast Healing 5, Turn Resistance +4, Energy Drain (1 level), and supernatural Despair Taunt. CR +2; LA —."
+page = 88
+
+# ------------------------------------------------------------------------------
+# Section 9: Creatures of Ansalon & Krynnish Bestiary (15 Monsters, pp. 215–233)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Aurak Draconian"
+name = "Aurak Draconian"
+size = "M"
+speed_feet = 30
+creature_type = "Dragon"
+subtypes = ["Draconian"]
+ability_adjustments = { DEX = 2, INT = 4, CHA = 4 }
+favored_class = "Sorcerer"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playable = true
+playability = "playable"
+racial_hd = 8
+racial_hit_die = 12
+level_adjustment = 4
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragonlance", reason = "Aurak Draconian natural armor" } } }, source = { source = "dragonlance", reason = "Aurak Draconian natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Energy Rays (2 ranged touch 2d6 force, 60 ft.), Noxious Breath (3/day 5-ft. sulfur blast, 2d6 acid + 1d4 rds blindness), 8th-Level Sorcerer Casting, Change Shape/Polymorph 3/day & SLAs (Dimension Door, Dominate Person, Greater Invisibility)" }, source = { source = "dragonlance", reason = "Aurak Draconian powers" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "SR 18 (+ class level), Wingless Draconian Immunities & Immolation Death Throes (3d6 fire frenzy at 0 HP then 4d6 stunning concussion burst in 10 ft.)" }, source = { source = "dragonlance", reason = "Aurak Draconian death throes" } },
+]
+summary = "Medium Dragon (Draconian; wingless gold-egg arcane commander); 8d12 RHD + LA +4, CR 9; +2 Dex, +4 Int, +4 Cha; speed 30 ft.; +6 natural armor; SR 18; 2 Energy Rays (2d6 force, 60 ft.), Noxious Breath 3/day, casts as 8th-level Sorcerer, Polymorph/Dimension Door/Greater Invisibility SLAs, and two-stage Immolation Death Throes; Favored Class: Sorcerer."
+page = 215
+
+[[races]]
+id = "Sivak Draconian"
+name = "Sivak Draconian"
+size = "L"
+speed_feet = 30
+creature_type = "Dragon"
+subtypes = ["Draconian"]
+ability_adjustments = { STR = 6, CON = 4, WIS = 2, CHA = -2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playable = true
+playability = "playable"
+racial_hd = 6
+racial_hit_die = 12
+level_adjustment = 4
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragonlance", reason = "Sivak Draconian natural armor" } } }, source = { source = "dragonlance", reason = "Sivak Draconian natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Fly", operation = "add", value = { numerator = 60, denominator = 1 }, bonus_type = "Untyped", source = { source = "dragonlance", reason = "Sivak Draconian flight" } } }, source = { source = "dragonlance", reason = "Sivak Draconian flight" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "2 Claws (1d6), Bite (1d8) & Tail Sweep (1d6 + trip rear foes); Polymorph Into Victim (male assumes slain humanoid victim's form) & Death Throes (male assumes humanoid killer's form for 3 days, or 10-ft. 2d6 soot-flame burst)" }, source = { source = "dragonlance", reason = "Sivak Draconian abilities" } },
+]
+summary = "Large Dragon (Draconian; winged silver-egg shock trooper); 6d12 RHD + LA +4, CR 6; +6 Str, +4 Con, +2 Wis, -2 Cha; speed 30 ft., fly 60 ft. (poor); +6 natural armor; SR 16; 2 claws 1d6, bite 1d8, tail sweep 1d6 (trip); Shapeshift Into Victim; Death Throes (duplicates killer's likeness for 3 days or 2d6 fiery soot explosion); Favored Class: Fighter."
+page = 221
+
+[[races]]
+id = "Traag Draconian"
+name = "Traag Draconian (Proto-Draconian)"
+size = "M"
+speed_feet = 30
+creature_type = "Dragon"
+subtypes = ["Draconian"]
+ability_adjustments = { STR = 2, CON = 2, INT = -4, WIS = -4, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragonlance", reason = "Traag proto-draconian scales" } } }, source = { source = "dragonlance", reason = "Traag proto-draconian scales" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "2 Claws (1d4) & Bite (1d4), Berserk Bloodlust, SR 8 & Fiery Burst Death Throes (10-ft. 2d6 fire explosion, Reflex DC 12 halves)" }, source = { source = "dragonlance", reason = "Traag Draconian traits" } },
+]
+summary = "Medium Dragon (Draconian; crazed Sanction proto-Baaz prototype); 2d12 RHD, CR 2, LA —; +2 Str, +2 Con, -4 Int, -4 Wis, -4 Cha; speed 30 ft. (Glide); +3 natural armor; 2 claws 1d4 + bite 1d4, uncontrollable bloodlust, SR 8, and Fiery Burst Death Throes (2d6 fire in 10-ft. radius)."
+page = 216
+
+[[races]]
+id = "Dreamwraith"
+name = "Dreamwraith"
+size = "M"
+speed_feet = 0
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar", "Incorporeal"]
+ability_adjustments = { DEX = 6, CON = 4, INT = 4, WIS = 6, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Fly", operation = "add", value = { numerator = 50, denominator = 1 }, bonus_type = "Untyped", source = { source = "dragonlance", reason = "Dreamwraith incorporeal flight" } } }, source = { source = "dragonlance", reason = "Dreamwraith incorporeal flight" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Waking Nightmare Touch (1d6 Wisdom drain + Phantasmal Killer Will/Fort DC 18), Nightmare Mirage Aura & SR 19" }, source = { source = "dragonlance", reason = "Dreamwraith special attacks" } },
+]
+summary = "Medium Outsider (Evil, Extraplanar, Incorporeal; Silvanesti nightmare entity); 9d8 RHD, CR 8, LA —; fly 50 ft. (perfect); Incorporeal deflection +Cha, Waking Nightmare Touch (1d6 Wis drain + Phantasmal Killer), Mirage Arcana/Nightmare SLAs, SR 19."
+page = 148
+
+[[races]]
+id = "Fetch"
+name = "Fetch"
+size = "M"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 6, DEX = -2, CON = 2, INT = 4, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragonlance", reason = "Fetch natural armor" } } }, source = { source = "dragonlance", reason = "Fetch natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Energy Drain Touch (1d4 + 2 negative levels, Fort DC 14 + Cha), Mirror Portals (step from any reflective surface), Reflection-Only Invisibility & Create Spawn" }, source = { source = "dragonlance", reason = "Fetch special abilities" } },
+]
+summary = "Medium Outsider (Chaotic, Evil, Extraplanar); 9d8 RHD, CR 6, LA —; +6 Str, -2 Dex, +2 Con, +4 Int, +2 Wis, +2 Cha; speed 20 ft.; +7 natural armor; naturally invisible except inside mirrors/reflective surfaces; Mirror Portals; touch 1d4 + 2 negative levels; Create Spawn."
+page = 223
+
+[[races]]
+id = "Fireshadow"
+name = "Fireshadow"
+size = "H"
+speed_feet = 40
+creature_type = "Undead"
+subtypes = ["Chaotic", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 10, DEX = -2, INT = 6, WIS = 6, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 13
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragonlance", reason = "Fireshadow natural armor" } } }, source = { source = "dragonlance", reason = "Fireshadow natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Deflection", source = { source = "dragonlance", reason = "Fireshadow unholy deflection" } } }, source = { source = "dragonlance", reason = "Fireshadow unholy deflection" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "2 Claws (2d4) & Bite (2d6), Emerald Green Flame & Fiery Aura (2d6 unholy fire), Ray of Oblivion (Sp), Create Spawn & Sunlight Aversion" }, source = { source = "dragonlance", reason = "Fireshadow special attacks" } },
+]
+summary = "Huge Undead (Chaotic, Evil, Extraplanar; 15-ft. space/reach); 13d12 RHD (Con —), CR 10, LA —; speed 40 ft.; +9 natural armor, +4 deflection AC; 2 claws 2d4 + bite 2d6 + emerald Green Flame, Fiery Aura, Ray of Oblivion, Sunlight Aversion, double damage from disruption weapons."
+page = 225
+
+[[races]]
+id = "Fire Minion"
+name = "Fire Minion"
+size = "L"
+speed_feet = 30
+creature_type = "Elemental"
+subtypes = ["Extraplanar", "Fire"]
+ability_adjustments = { STR = 8, DEX = 2, CON = 4, WIS = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragonlance", reason = "Fire Minion slag armor" } } }, source = { source = "dragonlance", reason = "Fire Minion slag armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Flaming Greatsword/Longsword (+1d6 Burn, Reflex DC 15), Blazing Shield Bash, Fire Immunity, Cold Vulnerability & Elemental Traits" }, source = { source = "dragonlance", reason = "Fire Minion traits" } },
+]
+summary = "Large Elemental (Extraplanar, Fire; armored volcanic flame-warrior); 6d8 RHD, CR 4, LA —; +8 Str, +2 Dex, +4 Con, +2 Wis; speed 30 ft.; +6 natural armor; wields blazing sword (+1d6 fire + Burn) and molten shield; Fire Immunity, Cold Vulnerability, Elemental traits."
+page = 66
+
+[[races]]
+id = "Ice Bear"
+name = "Ice Bear"
+size = "L"
+speed_feet = 40
+creature_type = "Magical Beast"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 14, DEX = 2, CON = 8, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragonlance", reason = "Ice Bear thick hide" } } }, source = { source = "dragonlance", reason = "Ice Bear thick hide" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "Untyped", source = { source = "dragonlance", reason = "Ice Bear swim speed" } } }, source = { source = "dragonlance", reason = "Ice Bear swim speed" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "2 Claws (1d8+7) & Bite (2d6+3), Improved Grab, Maul (2d8+10), Icewalk, Scent, Cold Immunity & +8 Hide in snow/ice" }, source = { source = "dragonlance", reason = "Ice Bear traits" } },
+]
+summary = "Large Magical Beast (Cold; Icewall glacier predator); 7d10 RHD, CR 4, LA —; +14 Str, +2 Dex, +8 Con, -8 Int, +2 Wis, -4 Cha; speed 40 ft., swim 30 ft.; +6 natural armor; 2 claws 1d8+7 + bite 2d6+3, Improved Grab, Maul 2d8+10, Icewalk, Scent, Cold Immunity, Fire Vulnerability."
+page = 74
+
+[[races]]
+id = "Kalothagh"
+name = "Kalothagh"
+size = "H"
+speed_feet = 10
+creature_type = "Aberration"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 12, CON = 6, INT = -6, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragonlance", reason = "Kalothagh reef carapace" } } }, source = { source = "dragonlance", reason = "Kalothagh reef carapace" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "Untyped", source = { source = "dragonlance", reason = "Kalothagh swim speed" } } }, source = { source = "dragonlance", reason = "Kalothagh swim speed" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Venomous Dorsal Spines (1d8 + paralytic poison, Fort DC 18, 2d4 rds paralysis), Crushing Bite (2d8+6) & Reef Camouflage (+12 Hide on seabed)" }, source = { source = "dragonlance", reason = "Kalothagh special attacks" } },
+]
+summary = "Huge Aberration (Aquatic; 'Prickleback' of the Blood Sea and Courrain Ocean); 10d8 RHD, CR 8, LA —; land 10 ft., swim 30 ft.; +10 natural armor; venomous dorsal spines (1d8 + paralytic neurotoxin Fort DC 18) and crushing bite 2d8+6, Tremorsense 60 ft., Reef Camouflage."
+page = 84
+
+[[races]]
+id = "Kyrie"
+name = "Kyrie"
+size = "M"
+speed_feet = 20
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { DEX = 4, WIS = 2, CHA = 2 }
+favored_class = "Ranger"
+vision = ["Low-light"]
+playable = true
+playability = "playable"
+racial_hd = 4
+racial_hit_die = 8
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Fly", operation = "add", value = { numerator = 60, denominator = 1 }, bonus_type = "Untyped", source = { source = "dragonlance", reason = "Kyrie wings" } } }, source = { source = "dragonlance", reason = "Kyrie wings" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "dragonlance", reason = "Kyrie hawk-sight" } } }, source = { source = "dragonlance", reason = "Kyrie hawk-sight" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "2 Talons (1d4) & Aerial Dive Attack (double claw/spear damage on a 30-ft. diving charge)" }, source = { source = "dragonlance", reason = "Kyrie aerial combat" } },
+]
+summary = "Medium Monstrous Humanoid (winged cliff-dwellers of Krynn); 4d8 RHD + LA +2, CR 3; +4 Dex, +2 Wis, +2 Cha; speed 20 ft., fly 60 ft. (good); Low-light vision; +4 racial Spot; 2 talons 1d4 and Dive Attack (double damage); Favored Class: Ranger."
+page = 90
+
+[[races]]
+id = "Shadowperson"
+name = "Shadowperson"
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 2, DEX = 4, INT = 2, WIS = 4, CHA = 2 }
+favored_class = "Fighter"
+vision = ["Blindsense (30 ft.)", "Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+racial_hd = 3
+racial_hit_die = 8
+level_adjustment = 4
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Insight", source = { source = "dragonlance", reason = "Shadowperson telepathic insight AC" } } }, source = { source = "dragonlance", reason = "Shadowperson telepathic insight AC" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Escape Artist,Listen,Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "dragonlance", reason = "Shadowperson stealth" } } }, source = { source = "dragonlance", reason = "Shadowperson stealth" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "2 Claws (1d4), Glide, Mindweave (Su: communal telepathy 100 ft., Detect Thoughts, Telepathic Awareness), Light Sensitivity & Weapon Familiarity (Shadowstaff)" }, source = { source = "dragonlance", reason = "Shadowperson traits" } },
+]
+summary = "Medium Monstrous Humanoid (subterranean telepaths of Krynn); 3d8 RHD + LA +4, CR 2; +2 Str, +4 Dex, +2 Int, +4 Wis, +2 Cha; speed 30 ft. (Glide); Blindsense 30 ft., Darkvision 60 ft.; +6 insight AC; Mindweave telepathy & Detect Thoughts; +4 Escape Artist, Listen, Move Silently; Shadowstaff familiarity; Light Sensitivity; Favored Class: Fighter."
+page = 227
+
+[[races]]
+id = "Tayling"
+name = "Tayling"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Shapechanger"]
+ability_adjustments = { DEX = 2, CHA = 2 }
+favored_class = "Rogue"
+vision = ["Low-light"]
+playable = true
+playability = "playable"
+racial_hd = 2
+racial_hit_die = 8
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Bluff,Disguise", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "dragonlance", reason = "Tayling mimicry" } } }, source = { source = "dragonlance", reason = "Tayling mimicry" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Minor Change Shape (Ex/Su: +8 Disguise feature/voice mimicry of Medium humanoids) & Silent Tayfolk Cant" }, source = { source = "dragonlance", reason = "Tayling traits" } },
+]
+summary = "Medium Humanoid (Shapechanger; infiltrator caste of the Tayfolk); 2d8 RHD + LA +1, CR 1; +2 Dex, +2 Cha; speed 30 ft.; Low-light vision; +4 racial Bluff and Disguise (+8 when mimicking humanoid features/voices); silent Tayfolk bond; Favored Class: Rogue."
+page = 114
+
+[[races]]
+id = "Thanoi"
+name = "Thanoi"
+size = "M"
+speed_feet = 20
+creature_type = "Monstrous Humanoid"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 6, DEX = 2, CON = 4, INT = -4, WIS = -4, CHA = -2 }
+favored_class = "Barbarian"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+racial_hd = 3
+racial_hit_die = 8
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragonlance", reason = "Thanoi blubber hide" } } }, source = { source = "dragonlance", reason = "Thanoi blubber hide" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 40, denominator = 1 }, bonus_type = "Untyped", source = { source = "dragonlance", reason = "Thanoi swim speed" } } }, source = { source = "dragonlance", reason = "Thanoi swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "dragonlance", reason = "Swim speed racial bonus" } } }, source = { source = "dragonlance", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Tusks (2d4 piercing), Great Breath (hold breath 30 min), Cold Immunity, Fire Vulnerability & +8 Racial Balance on Ice" }, source = { source = "dragonlance", reason = "Thanoi traits" } },
+]
+summary = "Medium Monstrous Humanoid (Cold; Walrus-Folk of Icewall); 3d8 RHD + LA +2, CR 2; +6 Str, +2 Dex, +4 Con, -4 Int, -4 Wis, -2 Cha; land 20 ft., swim 40 ft. (+8 Swim); +4 natural armor; Tusks 2d4, Great Breath (30 min), +8 Balance on ice, Cold Immunity, Fire Vulnerability; Favored Class: Barbarian."
+page = 233
+
+[[races]]
+id = "Tylor"
+name = "Tylor"
+size = "G"
+speed_feet = 40
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 16, DEX = -2, CON = 10, INT = 2, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragonlance", reason = "Tylor draconic hide" } } }, source = { source = "dragonlance", reason = "Tylor draconic hide" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "2 Claws (2d6) & Corrosive Bite (2d8 + 1d8 acid), 5th-Level Sorcerer Spellcasting, Camouflage Scales (+8 Hide in forests/deserts) & Confusing Roar (Will DC 18)" }, source = { source = "dragonlance", reason = "Tylor special abilities" } },
+]
+summary = "Gargantuan Magical Beast (wingless draconic quadruped of Krynn); 12d10 RHD, CR 9, LA —; +16 Str, -2 Dex, +10 Con, +2 Int, +4 Wis, +4 Cha; speed 40 ft.; +11 natural armor; 2 claws 2d6 + corrosive bite 2d8+1d8 acid, casts spells as 5th-level Sorcerer, Confusing Roar, Camouflage Scales."
+page = 118
+
+[[races]]
+id = "Wyndlass"
+name = "Wyndlass"
+size = "H"
+speed_feet = 10
+creature_type = "Aberration"
+subtypes = ["Air"]
+ability_adjustments = { STR = 12, DEX = 6, CON = 8, INT = 2, WIS = 4, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "All-Around Vision"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragonlance", reason = "Wyndlass leathery mantle" } } }, source = { source = "dragonlance", reason = "Wyndlass leathery mantle" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Fly", operation = "add", value = { numerator = 60, denominator = 1 }, bonus_type = "Untyped", source = { source = "dragonlance", reason = "Wyndlass flight" } } }, source = { source = "dragonlance", reason = "Wyndlass flight" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "4 Tentacles (1d8+6) & Maw Bite (2d6+3), Improved Grab, Constrict (1d8+6), Gale Vortex (30-ft. windstorm aura) & Deafening Shriek (Fort DC 20)" }, source = { source = "dragonlance", reason = "Wyndlass special attacks" } },
+]
+summary = "Huge Aberration (Air; sky-stalking tentacled predator of Krynn's mountain peaks); 12d8 RHD, CR 10, LA —; land 10 ft., fly 60 ft. (good); +9 natural armor; All-Around Vision; 4 tentacles 1d8+6 (Improved Grab, Constrict) + bite 2d6+3, 30-ft. Gale Vortex, Deafening Shriek."
+page = 126

@@ -1,0 +1,13 @@
+format = "gladius.book"
+id = "krull"
+title = "Krull (35e conversion)"
+zh_title = "克鲁尔星际奇幻战役设定 (Krull 3.5e)"
+publisher = "Michael Tresca"
+edition = "3.5e"
+tier = "homebrew"
+stage = "rewritten"
+bahamut_pcc = "data/35e/homebrew/michael_tresca/krull/_krull.pcc"
+includes = [
+  "races_and_monsters.toml",
+  "classes_feats_and_equipment.toml",
+]

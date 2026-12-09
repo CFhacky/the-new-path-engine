@@ -355,12 +355,23 @@ def line(trace, entry, bound=None):
         roll = f"{e['d20_raw']}{e['to_hit_mod']:+d}={e['d20_total']} vs AC {e['target_ac']}"
         if not e.get("hit_chassis"):
             return f"{who} — {roll}: miss"
+        if e.get("result") == "phase":
+            # Hit the AC, then lost to the miss chance (concealment,
+            # displacement): no defense or damage was rolled.
+            return f"{who} — {roll}: hit, lost to the miss chance"
         bits = [f"{roll}: hit"]
         if e.get("confirmed_crit"):
             bits.append("critical")
         if e.get("defense_rolled"):
             bits.append(f"{e.get('active_defense') or 'defense'} {e['defense_total']} vs "
                         f"{e['defense_target']}: {'defended' if e.get('defended') else 'failed'}")
+        if not e.get("defended") and e.get("armour"):
+            # Armour Points at the hit (location, Pen and Primitive applied).
+            a = e["armour"]
+            where = f"hits {a['location']}, " if a.get("location") else ""
+            bits.append(f"{where}armour {a['points']}, DR {a['dr']}")
+        if not e.get("defended") and e.get("dropped_dice"):
+            bits.append("dropped die " + ", ".join(map(str, e["dropped_dice"])))
         if not e.get("defended"):
             bonus = (e.get("fury") or {}).get("bonus_damage", 0)
             subdued = f"{e['nonlethal_damage']} nonlethal; " if e.get("nonlethal_damage") else ""
@@ -408,7 +419,8 @@ def line(trace, entry, bound=None):
         why = f" ({e['reason']})" if e.get("reason") else ""
         return f"{name(trace, e.get('actor'))}'s {e['cancelled']} is lost{why}"
     if "sr" in e and "roll" in e:
-        return f"Spell resistance {e['sr']}: caster level check {e['roll']}+{e.get('cl')}"
+        pen = f"+{e['penetration']} (spell penetration)" if e.get("penetration") else ""
+        return f"Spell resistance {e['sr']}: caster level check {e['roll']}+{e.get('cl')}{pen}"
     keys = [k for k in e if k not in ("actor",)]
     return f"{name(trace, e.get('actor'))}: " + ", ".join(f"{k} {e[k]}" for k in keys[:3])
 
@@ -456,7 +468,8 @@ def actions(trace, attempt):
             merge(last["changes"], change)
             dice, change = [], {}
             continue
-        if (e is not None and "effect" in e and last and last["ability"] is not None
+        # (A record without a target, such as a passed evasion, keeps its own line.)
+        if (e is not None and "effect" in e and "target" in e and last and last["ability"] is not None
                 and last["ability"].get("actor") == e.get("actor")):
             last["text"] += f" → {name(trace, e['target'])}: {e['effect']} {e.get('value')}"
             last["records"].append(e)

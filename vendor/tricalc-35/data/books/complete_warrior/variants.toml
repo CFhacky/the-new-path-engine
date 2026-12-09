@@ -1,0 +1,37 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Complete Warrior — Chapter 1: Non-Spellcasting Class Variants (p. 13)
+# ==============================================================================
+
+[[variants]]
+id = "cw:variant:paladin_without_spellcasting"
+name = "Non-Spellcasting Paladin"
+target_class = "Paladin"
+kind = "class_variant"
+replaces = ["Turn Undead & Divine Spellcasting"]
+grants = [
+  { level = 4, name = "Turn Undead (Retained, No Spellcasting)", summary = "Retains Turn Undead at 4th level as normal, but gives up Paladin divine spellcasting and spell trigger access." },
+  { level = 6, name = "Blessed Weapon", summary = "Su: Any melee weapon wielded by the Paladin is treated as good-aligned for overcoming damage reduction." },
+  { level = 11, name = "Divine Might", summary = "Su: 1/day as a free action, gain +4 enhancement bonus to Str, Wis, or Cha for 1 min./Paladin level." },
+  { level = 13, name = "Tend to Mount", summary = "Sp: Lay on Hands spent on special mount heals 2 hp per point spent and can spend 1+ points to cure one condition (blinded, confused, dazed, dazzled, deafened, diseased, exhausted, fatigued, feebleminded, insanity, nauseated, poisoned, sickened, or stunned)." },
+  { level = 16, name = "Holy Sword", summary = "Su: 1/day as a standard action, imbue or summon melee weapon as Holy Sword spell (CL = Paladin level - 3) for 1 round/Paladin level." },
+]
+summary = "Spell-less Paladin variant trading divine spellcasting at 4th+ for Blessed Weapon (6th), +4 ability Divine Might (11th), Tend to Mount (13th), and 1/day Holy Sword (16th)."
+page = 13
+
+[[variants]]
+id = "cw:variant:ranger_without_spellcasting"
+name = "Non-Spellcasting Ranger"
+target_class = "Ranger"
+kind = "class_variant"
+replaces = ["Animal Companion & Divine Spellcasting"]
+grants = [
+  { level = 4, name = "Animal Companion (Retained, No Spellcasting)", summary = "Retains Animal Companion at 4th level as normal, but gives up Ranger divine spellcasting and spell trigger access." },
+  { level = 6, name = "Fast Movement", summary = "Ex: +10 ft. land speed in no, light, or medium armor when not carrying a heavy load (does not stack with Barbarian Fast Movement)." },
+  { level = 11, name = "Nature's Blessing", summary = "Su: 1/day as a standard action, gain +4 enhancement bonus to Con, Dex, or Wis for 1 min./Ranger level." },
+  { level = 13, name = "Healing Touch", summary = "Sp: 1/day use Neutralize Poison or Remove Disease (CL = 1/2 Ranger level)." },
+  { level = 16, name = "Freedom of Movement", summary = "Sp: 1/day use Freedom of Movement on self only (CL = 1/2 Ranger level)." },
+]
+summary = "Spell-less Ranger variant trading divine spellcasting at 4th+ for +10 ft. Fast Movement (6th), +4 ability Nature's Blessing (11th), 1/day Healing Touch (13th), and 1/day self Freedom of Movement (16th)."
+page = 13

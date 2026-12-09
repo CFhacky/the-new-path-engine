@@ -1,0 +1,163 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e The Mind's Eye Web Series (2004–2007) — Psionic Powers (`[[powers]]`)
+#
+# Subsystem Separation & Cross-Book Deduplication Notes:
+#   - 100% of psionic powers are authored strictly in `[[powers]]` (zero Vancian
+#     spell entries).
+#   - Cross-book reprints omitted to preserve zero duplicate IDs:
+#     * `Dimensional Pocket`, `Dimension Door, Psionic`, `Eidetic Lock`, and
+#       `Urban Strider` are canonically owned by `complete_psionic`.
+#     * `Find Traps, Psionic` is canonically owned by `secrets_of_sarlona`.
+#     * All core XPH powers (`Adapt Body`, `Keen Edge, Psionic`, etc.) are
+#       canonically owned by `expanded_psionics_handbook`.
+#   - All 9 Mind's Eye-exclusive 3.5e powers (`Create Tether Hound`,
+#     `Detect Secret Doors, Psionic`, `Detect Snares and Pits, Psionic`,
+#     `Ectoplasmic Trinket`, `Feather Weight`, `Microkinesis`, `Stasis Cocoon`,
+#     `Suppress Taint`, and `Tainted Mind`) are authored below.
+# ==============================================================================
+
+[[powers]]
+id = "Create Tether Hound"
+name = "Create Tether Hound"
+discipline = "Metacreativity"
+subdiscipline = "Creation"
+classes = { "Shaper" = 6 }
+display = "Material and visual"
+manifesting_time = "10 minutes"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One created tether hound construct"
+duration = "Permanent"
+saving_throw = "None"
+power_resistance = false
+power_points = 11
+summary = "Shapes a permanent Large ectoplasmic Tether Hound construct (6d10+30 hp, CR 4) bound by a 60-ft. black astral tether cord to guard a Stasis Cocoon or fixed anchor point; costs 250 XP."
+
+[[powers]]
+id = "Detect Secret Doors, Psionic"
+name = "Detect Secret Doors, Psionic"
+discipline = "Clairsentience"
+classes = { "Psion" = 1, "Psychic Rogue" = 1, "Wilder" = 1 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "60 ft."
+target_or_area = "Cone-shaped emanation"
+duration = "Concentration, up to 1 min./level (D)"
+saving_throw = "None"
+power_resistance = false
+power_points = 1
+summary = "Detects secret doors, hidden compartments, caches, and concealed openings within a 60-ft. cone (1st round presence, 2nd round count/location, 3rd round opening mechanism) as Detect Secret Doors."
+
+[[powers]]
+id = "Detect Snares and Pits, Psionic"
+name = "Detect Snares and Pits, Psionic"
+discipline = "Clairsentience"
+classes = { "Psion" = 1, "Psychic Rogue" = 1, "Psychic Warrior" = 1, "Wilder" = 1 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "60 ft."
+target_or_area = "Cone-shaped emanation"
+duration = "Concentration, up to 10 min./level (D)"
+saving_throw = "None"
+power_resistance = false
+power_points = 1
+summary = "Detects simple pits, deadfalls, mechanical snares, and natural hazards within a 60-ft. cone (1st round presence, 2nd round count/location, 3rd round type/trigger) as Detect Snares and Pits."
+
+[[powers]]
+id = "Ectoplasmic Trinket"
+name = "Ectoplasmic Trinket"
+discipline = "Metacreativity"
+subdiscipline = "Creation"
+classes = { "Psion" = 1, "Psychic Rogue" = 1, "Wilder" = 1 }
+display = "Material"
+manifesting_time = "1 standard action"
+range = "0 ft."
+target_or_area = "Unattended nonmagical ectoplasmic object (<= 1 lb., <= 1 cu. ft.)"
+duration = "10 min./level (D)"
+saving_throw = "None"
+power_resistance = false
+power_points = 1
+augment = "+5 lb. max weight and +1 cu. ft. max volume per +2 PP."
+summary = "Solidifies raw ectoplasm into a simple unattended nonmagical object or tool (cup, key blank, wedge, cord, mirror; hardness 2, 2 hp; unsuitable as weapon or alchemical reagent)."
+
+[[powers]]
+id = "Feather Weight"
+name = "Feather Weight"
+discipline = "Psychoportation"
+classes = { "Nomad" = 5, "Psychic Rogue" = 5 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 min./level (D)"
+saving_throw = "None"
+power_resistance = false
+power_points = 9
+augment = "+1 bonus on Search checks to locate traps per +1 PP."
+summary = "Reduces personal effective gravity without altering gear weight: fall damage drops to 1d6 per 60 ft. fallen (0 damage under 60 ft.), gain +8 bonus on Move Silently checks, and gain +8 bonus on Climb checks on vertical surfaces (climbing at half/normal speed while retaining Dex to AC)."
+
+[[powers]]
+id = "Microkinesis"
+name = "Microkinesis"
+discipline = "Psychokinesis"
+classes = { "Psion" = 3, "Psychic Rogue" = 3, "Wilder" = 3 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Touch"
+target_or_area = "Psychokinetic thieves' tools"
+duration = "1 round/level (D)"
+saving_throw = "None (object)"
+power_resistance = true
+power_points = 5
+augment = "+1 competence bonus on Open Lock and Disable Device checks made with this power per +2 PP."
+summary = "Projects fine-scale telekinetic manipulation into touched locks or mechanisms, replacing physical thieves' tools for Open Lock and Disable Device checks without improvised/missing-tool penalties."
+
+[[powers]]
+id = "Stasis Cocoon"
+name = "Stasis Cocoon"
+discipline = "Metacreativity"
+classes = { "Psion" = 7, "Wilder" = 7 }
+display = "Material and visual"
+manifesting_time = "1 minute"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One helpless or willing living Medium or smaller creature"
+duration = "Permanent (D)"
+saving_throw = "Fortitude negates"
+power_resistance = true
+power_points = 13
+augment = "Affect a creature +1 size category larger per +2 PP (+1 save DC per +2 PP)."
+summary = "Encases a helpless or willing living creature in an amber ectoplasmic stasis cocoon (hardness 10, 40 hp), suspending aging, hunger, thirst, breathing, and actions indefinitely while allowing a Body Leech to siphon power points and attributes."
+
+[[powers]]
+id = "Suppress Taint"
+name = "Suppress Taint"
+discipline = "Psychometabolism"
+classes = { "Psion" = 3, "Wilder" = 3 }
+display = "Mental and visual"
+manifesting_time = "1 standard action"
+range = "Touch"
+target_or_area = "Living creature touched"
+duration = "1 hour/level"
+saving_throw = "Will negates (harmless)"
+power_resistance = true
+power_points = 5
+augment = "Spend +4 PP to suppress Severe Corruption/Depravity penalties by one step (+1 additional touched target per +2 PP)."
+summary = "Temporarily suppresses physical and mental symptoms and mechanical penalties of Mild or Moderate Corruption and Depravity by one threshold tier for the duration without lowering actual taint scores."
+
+[[powers]]
+id = "Tainted Mind"
+name = "Tainted Mind"
+discipline = "Telepathy"
+descriptors = ["Evil", "Mind-Affecting"]
+classes = { "Telepath" = 4 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One living creature"
+duration = "Instantaneous"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 7
+augment = "+1 Wisdom damage and +1 save DC per +2 PP."
+summary = "Floods a living target's mind with corrupting psychic visions, dealing 1d4 points of Wisdom damage and inflicting 1 point of Depravity (or sickening the target for 1 round/level in campaigns not using taint)."

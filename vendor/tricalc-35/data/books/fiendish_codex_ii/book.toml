@@ -1,0 +1,14 @@
+format = "gladius.book"
+id = "fiendish_codex_ii"
+title = "Fiendish Codex II"
+zh_title = "邪魔典籍II：九狱暴君"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/fiendish_codex_ii/_fiendish_codex_ii.pcc"
+includes = [
+  "races_and_classes.toml",
+  "feats.toml",
+  "spells_equipment_monsters.toml",
+]

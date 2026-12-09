@@ -1,0 +1,13 @@
+format = "gladius.book"
+id = "dm313"
+title = "Dragon Magazine 313"
+zh_title = "龙杂志第313期"
+publisher = "Paizo Publishing (Official Licensed)"
+edition = "3.5e"
+tier = "dragon_magazine"
+stage = "rewritten"
+bahamut_pcc = "data/35e/paizo/dragon_magazine/313/dm313.pcc"
+includes = [
+  "races_classes_feats_items.toml",
+  "templates.toml",
+]

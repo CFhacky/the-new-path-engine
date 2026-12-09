@@ -1,0 +1,771 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Races of Faerûn — Chapter 7: Feats (70 RoF-Exclusive Feats, pp. 160–170)
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - PGtF Regional Feats (Luck of Heroes, Magic in the Blood, Otherworldly,
+#     Dreadful Wrath, Education, etc.) are omitted (owned by players_guide_to_faerun).
+#   - 12 feats reprinted in core/later 3.5e supplements are omitted:
+#     * Breathing Link, Landwalker, Rapid Swimming, Water Adaptation -> stormwrack
+#     * Close-Quarters Fighting, Improved Familiar, Swarmfighting -> complete_warrior
+#     * Improved Flight, Staggering Strike -> complete_adventurer
+#     * Primitive Caster -> frostburn
+#     * Improved Natural Armor -> mm
+#     * Gift of Tongues -> ghostwalk
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: General, Racial, Fighter & Item Creation Feats (44, pp. 161–170)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Blood of the Warlord"
+name = "Blood of the Warlord"
+feat_types = ["General", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Orc" }, { kind = "name", value = "Orc" }, { kind = "name", value = "Gray Orc" }, { kind = "name", value = "Mountain Orc" }, { kind = "name", value = "Orog" }, { kind = "name", value = "Tanarukk" }], min_count = 1 } },
+]
+summary = "Req: Orc race, Leadership score (character level + Cha mod) >= 10. Gain +2 bonus on Diplomacy and Intimidate checks with orcs, and your followers gain +1 morale bonus on attack rolls and Will saves while visibly led by you."
+page = 161
+
+[[feats]]
+id = "Calishite Elementalist"
+name = "Calishite Elementalist"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Human" }, { kind = "name", value = "Air Genasi" }, { kind = "name", value = "Fire Genasi" }, { kind = "name", value = "Lesser Air Genasi" }, { kind = "name", value = "Lesser Fire Genasi" }], min_count = 1 } },
+]
+summary = "Choose Air tradition (0: mage hand; 1: shocking grasp; 2: levitate; 3: lightning bolt; 4: shout; 5: telekinesis; 6: chain lightning; 7: reverse gravity; 8: clenched fist; 9: crushing hand) or Fire tradition (0: flare; 1: burning hands; 2: pyrotechnics; 3: fireball; 4: wall of fire; 5: dismissal; 6: control weather; 7: delayed blast fireball; 8: incendiary cloud; 9: meteor swarm): gain +1 caster level (increasing damage caps by +1 die) on tradition spells, and Wizards scribe them into their spellbook for free."
+page = 161
+
+[[feats]]
+id = "Celestial Bloodline"
+name = "Celestial Bloodline"
+feat_types = ["General", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Aasimar" }, { kind = "name", value = "Lesser Aasimar" }], min_count = 1 } },
+  { base_save = { save = "Fortitude", min = 1 } },
+  { base_save = { save = "Reflex", min = 1 } },
+  { base_save = { save = "Will", min = 1 } },
+]
+summary = "Req: Aasimar or Lesser Aasimar, base Fort/Ref/Will +1. Use protection from evil 3/day and bless 1/day as spell-like abilities (CL = character level)."
+page = 162
+
+[[feats]]
+id = "Chondathan Missionary"
+name = "Chondathan Missionary"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Human" }], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+summary = "Req: Chondathan Human divine spellcaster. Gain +1 caster level (+2 when proselytizing to an indifferent or friendlier audience) on missionary spells (0: purify food and drink; 1: bless, sanctuary; 2: calm emotions, consecrate, enthrall; 3: prayer, remove disease; 4: discern lies, tongues; 5: atonement, hallow; 6: heroes' feast; 7: resurrection; 8: mass heal; 9: miracle)."
+page = 162
+
+[[feats]]
+id = "Deepening Darkness"
+name = "Deepening Darkness"
+feat_types = ["General"]
+summary = "Req: Racial darkness spell-like ability. Gain +2 extra daily uses of your racial darkness SLA, and it counts as deeper darkness for countering or resisting light spells."
+page = 162
+
+[[feats]]
+id = "Duergar Mindshaper"
+name = "Duergar Mindshaper"
+feat_types = ["General", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Duergar" }], min_count = 1 } },
+]
+summary = "Req: Duergar (Gray Dwarf). Gain +1 bonus on save DCs and +1 bonus on caster level checks to overcome spell resistance with all Enchantment spells and spell-like abilities."
+page = 162
+
+[[feats]]
+id = "Eldritch Linguist"
+name = "Eldritch Linguist"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Human" }], min_count = 1 } },
+]
+summary = "Req: Illuskan Human spellcaster. Gain +1 caster level on word, rune, and language spells (read magic, command, comprehend languages, speak with animals, whispering wind, bestow curse, explosive runes, glyph of warding, speak with dead/plants, dismissal, sending, shout, tongues, atonement, greater command, hallow, greater glyph of warding, word of recall, blasphemy/dictum/holy word/word of chaos, power word blind/stun/kill, symbol)."
+page = 162
+
+[[feats]]
+id = "Elemental Bloodline"
+name = "Elemental Bloodline"
+feat_types = ["General", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Air Genasi" }, { kind = "name", value = "Earth Genasi" }, { kind = "name", value = "Fire Genasi" }, { kind = "name", value = "Water Genasi" }, { kind = "name", value = "Lesser Air Genasi" }, { kind = "name", value = "Lesser Earth Genasi" }, { kind = "name", value = "Lesser Fire Genasi" }, { kind = "name", value = "Lesser Water Genasi" }], min_count = 1 } },
+  { base_save = { save = "Fortitude", min = 4 } },
+]
+summary = "Req: Genasi, base Fortitude +4. Gain +4 bonus on saves vs. poison, sleep, paralysis, and stunning, plus 25% light fortification to negate critical hits and sneak attacks."
+page = 163
+
+[[feats]]
+id = "Enervative Healing"
+name = "Enervative Healing"
+feat_types = ["General", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Fey'ri" }], min_count = 1 } },
+]
+summary = "Req: Fey'ri with racial enervation SLA. Deliver racial enervation via melee touch attack instead of ray; heal 5 HP per negative level bestowed."
+page = 163
+
+[[feats]]
+id = "Eyes of Light"
+name = "Eyes of Light"
+feat_types = ["General", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Aasimar" }, { kind = "name", value = "Lesser Aasimar" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Celestial Bloodline" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Aasimar, Celestial Bloodline. Expend 1 daily use of your racial daylight/light SLA to fire a searing light ray (CL = character level) 1/day."
+page = 163
+
+[[feats]]
+id = "Fiendish Bloodline"
+name = "Fiendish Bloodline"
+feat_types = ["General", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Tiefling" }, { kind = "name", value = "Lesser Tiefling" }, { kind = "name", value = "Fey'ri" }, { kind = "name", value = "Tanarukk" }], min_count = 1 } },
+  { base_save = { save = "Fortitude", min = 1 } },
+  { base_save = { save = "Reflex", min = 1 } },
+  { base_save = { save = "Will", min = 1 } },
+]
+summary = "Req: Tiefling, Fey'ri, or Tanarukk; base Fort/Ref/Will +1. Use protection from good 3/day and bane 1/day as spell-like abilities (CL = character level)."
+page = 163
+
+[[feats]]
+id = "Forest Gnome Phantasist"
+name = "Forest Gnome Phantasist"
+feat_types = ["General", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Forest Gnome" }], min_count = 1 } },
+]
+summary = "Req: Forest Gnome. Gain +1 bonus on save DCs and +1 bonus on caster level checks to overcome spell resistance with Illusion (Pattern) and Illusion (Phantasm) spells and SLAs."
+page = 163
+
+[[feats]]
+id = "Gold Dwarf Dweomersmith"
+name = "Gold Dwarf Dweomersmith"
+feat_types = ["General", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Gold Dwarf" }], min_count = 1 } },
+]
+summary = "Req: Gold Dwarf. Gain +1 caster level (able to exceed normal CL caps) on weapon-creating or weapon-enhancing spells (magic weapon, greater magic weapon, keen edge, holy sword, spiritual weapon, blade barrier, Mordenkainen's sword, etc.), and reduce gp crafting cost of magic weapons by 5%."
+page = 163
+
+[[feats]]
+id = "Hammer Fist"
+name = "Hammer Fist"
+feat_types = ["General", "Fighter", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Dwarf" }, { kind = "name", value = "Dwarf" }, { kind = "pattern", value = "%Dwarf%" }, { kind = "name", value = "Urdunnir" }], min_count = 1 } },
+  { stat = { stat = "STR", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Dwarf, Str 13, Improved Unarmed Strike. With both hands empty and not using flurry of blows, make a two-handed unarmed strike adding 1.5x Strength bonus to damage."
+page = 164
+
+[[feats]]
+id = "Headlong Rush"
+name = "Headlong Rush"
+feat_types = ["General", "Fighter", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Orc" }, { kind = "name", value = "Orc" }, { kind = "name", value = "Half-Orc" }, { kind = "name", value = "Gray Orc" }, { kind = "name", value = "Mountain Orc" }, { kind = "name", value = "Orog" }, { kind = "name", value = "Tanarukk" }], min_count = 1 } },
+  { total_bab = { min = 4 } },
+]
+summary = "Req: Orc or Half-Orc, BAB +4. Charge heedlessly, provoking AoOs from every foe along your path (including your target), to deal double melee damage on a hit."
+page = 164
+
+[[feats]]
+id = "Healing Flames"
+name = "Healing Flames"
+feat_types = ["General", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Fire Genasi" }, { kind = "name", value = "Lesser Fire Genasi" }, { kind = "name", value = "Tanarukk" }], min_count = 1 } },
+  { base_save = { save = "Will", min = 3 } },
+]
+summary = "Req: Fire Genasi or Tanarukk (racial Control Flame), base Will +3. Expend 1 daily Control Flame use while touching an open flame to heal HP scaled by fire size (torch 1d4, campfire 2d4, bonfire 3d4, Huge+ fire 4d4) without taking fire damage."
+page = 164
+
+[[feats]]
+id = "Highborn Drow"
+name = "Highborn Drow"
+feat_types = ["General", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Drow" }], min_count = 1 } },
+  { base_save = { save = "Will", min = 2 } },
+]
+summary = "Req: Drow, base Will +2. Use detect good, detect magic, and levitate 1/day each as spell-like abilities (CL = character level)."
+page = 164
+
+[[feats]]
+id = "Hin Wandermage"
+name = "Hin Wandermage"
+feat_types = ["General", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Lightfoot Halfling" }, { kind = "name", value = "Halfling" }], min_count = 1 } },
+]
+summary = "Req: Lightfoot Halfling. Gain +1 caster level on travel/movement spells (open/close, expeditious retreat, mount, fly, phantom steed, water breathing, air walk, freedom of movement, ethereal jaunt, plane shift, teleport, find the path, wind walk, word of recall, shadow walk, greater teleport, etherealness, gate, teleportation circle), and Wizards add them to their spellbook for free."
+page = 164
+
+[[feats]]
+id = "Improved Energy Resistance"
+name = "Improved Energy Resistance"
+feat_types = ["General"]
+repeatable = true
+summary = "Req: Innate racial resistance to an energy type (acid, cold, electricity, fire, or sonic). Increase your innate resistance to one chosen energy type by +5."
+page = 164
+
+[[feats]]
+id = "Improved Levitation"
+name = "Improved Levitation"
+feat_types = ["General"]
+summary = "Req: Racial levitate spell-like ability. Partition your daily racial levitate SLA into 10-minute increments usable a number of times per day equal to your caster level."
+page = 165
+
+[[feats]]
+id = "Improved Low Blow"
+name = "Improved Low Blow"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Dodge" },
+    { kind = "name", value = "Mobility" },
+    { kind = "name", value = "Low Blow" },
+  ], excluded = [], min_count = 3 } },
+]
+summary = "Req: BAB +4, Dodge, Mobility, Low Blow. Entering a larger opponent's square to execute a Low Blow attack no longer provokes attacks of opportunity."
+page = 165
+
+[[feats]]
+id = "Infernal Bargainer"
+name = "Infernal Bargainer"
+feat_types = ["General", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Outsider" }, { kind = "subtype", value = "Planetouched" }], min_count = 1 } },
+]
+summary = "Req: Outsider or Planetouched. Cast commune, contact other plane, legend lore, and vision at +2 CL; call evil outsiders up to +2 HD higher with planar binding/ally; evil outsiders take -2 on checks to escape your binding diagrams."
+page = 165
+
+[[feats]]
+id = "Light to Daylight"
+name = "Light to Daylight"
+feat_types = ["General"]
+summary = "Req: Racial light spell-like ability. Gain +2 extra daily uses of your racial light SLA, and each use can produce daylight instead of light."
+page = 166
+
+[[feats]]
+id = "Lightbringer"
+name = "Lightbringer"
+feat_types = ["General", "Divine"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Human" }], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+summary = "Req: Damaran/Tethyrian Human divine caster with Turn Undead. Spend a full-round action and 3 Turn Undead attempts immediately before casting a spell to infuse it with +2 save DC and +2 on caster level checks to overcome SR."
+page = 166
+
+[[feats]]
+id = "Lolth's Blessing"
+name = "Lolth's Blessing"
+feat_types = ["General", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Drow" }], min_count = 1 } },
+  { stat = { stat = "WIS", min = 15 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+summary = "Req: Drow cleric of Lolth, Wis 15, 3rd-level divine spells. Use clairaudience/clairvoyance, discern lies, dispel magic, and suggestion 1/day each as spell-like abilities (CL = character level)."
+page = 166
+
+[[feats]]
+id = "Low Blow"
+name = "Low Blow"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Dodge" },
+    { kind = "name", value = "Mobility" },
+  ], excluded = [], min_count = 2 } },
+]
+summary = "Req: BAB +4, Dodge, Mobility. Full-round action (provoking AoOs): step into the square of a foe at least 1 size category larger, make 1 melee attack at highest BAB treating the foe as flat-footed, then return to your square."
+page = 166
+
+[[feats]]
+id = "Might Makes Right"
+name = "Might Makes Right"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Leadership" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Str 13, Leadership. Add your Strength bonus (in addition to Charisma) to your Leadership score when determining how many followers you attract."
+page = 166
+
+[[feats]]
+id = "Outsider Wings"
+name = "Outsider Wings"
+feat_types = ["General", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Aasimar" }, { kind = "name", value = "Lesser Aasimar" }, { kind = "name", value = "Tiefling" }, { kind = "name", value = "Lesser Tiefling" }], min_count = 1 } },
+  { base_save = { save = "Fortitude", min = 2 } },
+  { base_save = { save = "Reflex", min = 2 } },
+  { base_save = { save = "Will", min = 2 } },
+  { any = [
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Celestial Bloodline" }], excluded = [], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Fiendish Bloodline" }], excluded = [], min_count = 1 } },
+  ] },
+]
+summary = "Req: Aasimar (Celestial Bloodline) or Tiefling (Fiendish Bloodline), base Fort/Ref/Will +2. Sprout feathered or batlike wings granting a fly speed equal to your land speed (average maneuverability; scales down with medium/heavy load)."
+page = 167
+
+[[feats]]
+id = "Planetouched Animal Affinity"
+name = "Planetouched Animal Affinity"
+feat_types = ["General", "Racial"]
+repeatable = true
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Aasimar" }, { kind = "name", value = "Lesser Aasimar" }, { kind = "name", value = "Tiefling" }, { kind = "name", value = "Lesser Tiefling" }, { kind = "name", value = "Earth Genasi" }, { kind = "name", value = "Lesser Earth Genasi" }], min_count = 1 } },
+]
+summary = "Req: Mulhorandi Aasimar, Tiefling, or Earth Genasi. Choose a Mulhorandi deity ancestor (Anhur, Bast, Geb, Hathor, Horus-Re, Isis, Nephthys, Osiris, Sebek, or Set): gain +4 bonus on Handle Animal and Wild Empathy checks with that deity's sacred animals (including celestial/fiendish versions)."
+page = 167
+
+[[feats]]
+id = "Reckless Offensive"
+name = "Reckless Offensive"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: BAB +2, Power Attack. Before making melee attacks on your turn, take a -4 penalty to AC until your next turn to gain a +2 competence bonus on all melee attack rolls."
+page = 167
+
+[[feats]]
+id = "Rock Gnome Trickster"
+name = "Rock Gnome Trickster"
+feat_types = ["General", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Rock Gnome" }, { kind = "name", value = "Gnome" }], min_count = 1 } },
+]
+summary = "Req: Rock Gnome. Gain +1 bonus on save DCs and +1 bonus on caster level checks to overcome spell resistance with Illusion (Glamer) spells and spell-like abilities."
+page = 167
+
+[[feats]]
+id = "Runesmith"
+name = "Runesmith"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Craft (Rune)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+summary = "Req: Craft (Rune) 4 ranks. Carve reusable 1 gp stone/metal rune focuses (Craft [Rune] DC 15) replacing noncostly spell material components, imposing a -4 penalty on observers' Spellcraft checks to identify or counterspell your spells."
+page = 167
+
+[[feats]]
+id = "Sacred Tattoo"
+name = "Sacred Tattoo"
+feat_types = ["General"]
+summary = "Req: Patron deity from the Mulhorandi pantheon (Anhur, Geb, Hathor, Horus-Re, Isis, Nephthys, Osiris, Sebek, Set, or Thoth). Gain +1 spell save DC and +1 caster level check vs. SR while standing in an area consecrated/desecrated or hallowed/unhallowed to your deity."
+page = 168
+
+[[feats]]
+id = "Shield Dwarf Warder"
+name = "Shield Dwarf Warder"
+feat_types = ["General", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Shield Dwarf" }, { kind = "name", value = "Dwarf" }], min_count = 1 } },
+]
+summary = "Req: Shield Dwarf. Gain +1 caster level on armor- and shield-creating or enhancing spells (entropic shield, mage armor, shield, shield of faith, shield other, magic vestment, fire shield, stone body, iron body, shield of law), and reduce gp crafting cost of magic armor and shields by 5%."
+page = 168
+
+[[feats]]
+id = "Southern Magician"
+name = "Southern Magician"
+feat_types = ["General"]
+summary = "Req: Mulan Human, 2nd-level spells. 1/day per 2 caster levels, cast an arcane spell as a divine spell (ignoring armor ASF) or a divine spell as an arcane spell; non-Southern Magicians take -4 on counterspell/dispel checks against it."
+page = 168
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Human" }], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }, { spell_type = "Divine", min_level = 2 }], count = 1 } },
+]
+
+[[feats]]
+id = "Spell-Like Ability Focus"
+name = "Spell-Like Ability Focus"
+feat_types = ["General"]
+repeatable = true
+summary = "Req: Innate spell-like ability. Choose one of your spell-like abilities; add +2 to the DC of all saving throws against that spell-like ability."
+page = 168
+
+[[feats]]
+id = "Stone Colossus"
+name = "Stone Colossus"
+feat_types = ["General", "Fighter", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Earth Genasi" }, { kind = "name", value = "Lesser Earth Genasi" }], min_count = 1 } },
+  { base_save = { save = "Fortitude", min = 3 } },
+]
+summary = "Req: Earth Genasi, base Fortitude +3. On a melee attack or full-attack action, take up to -5 (capped by BAB) on attack rolls to gain an equal natural armor bonus to AC until your next turn."
+page = 169
+
+[[feats]]
+id = "Stone Slide"
+name = "Stone Slide"
+feat_types = ["General", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Earth Genasi" }, { kind = "name", value = "Lesser Earth Genasi" }], min_count = 1 } },
+  { base_save = { save = "Fortitude", min = 4 } },
+]
+summary = "Req: Earth Genasi, base Fortitude +4. Expend your daily racial pass without trace SLA to cast meld into stone as a 5th-level druid."
+page = 169
+
+[[feats]]
+id = "Stoneblood"
+name = "Stoneblood"
+feat_types = ["General", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Urdunnir" }], min_count = 1 } },
+  { stat = { stat = "CON", min = 13 } },
+]
+summary = "Req: Urdunnir, Con 13. When dying at negative hit points, you have a 50% chance each round (instead of 10%) to stabilize automatically."
+page = 169
+
+[[feats]]
+id = "Stonewalker Fist"
+name = "Stonewalker Fist"
+feat_types = ["General", "Fighter", "Racial"]
+repeatable = true
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Urdunnir" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Urdunnir, Improved Unarmed Strike. Unarmed strikes phase past up to +4 points of metal or stone armor/shield bonus against non-[Earth] targets (stackable up to 2x for +8)."
+page = 169
+
+[[feats]]
+id = "Summon Earth Elemental"
+name = "Summon Earth Elemental"
+feat_types = ["General", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Svirfneblin" }], min_count = 1 } },
+  { character_level = { min = 6 } },
+]
+summary = "Req: Svirfneblin (Deep Gnome), character level 6th. 1/day summon a Small earth elemental (as summon monster, CL = character level); each additional deep gnome with this feat joining the summoning increases the elemental's size by 1 step (up to elder with 6 deep gnomes)."
+page = 169
+
+[[feats]]
+id = "Svirfneblin Figment"
+name = "Svirfneblin Figment"
+feat_types = ["General", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Svirfneblin" }], min_count = 1 } },
+]
+summary = "Req: Svirfneblin (Deep Gnome). Gain +1 bonus on save DCs and +1 bonus on caster level checks to overcome spell resistance with Illusion (Figment) spells and spell-like abilities."
+page = 169
+
+[[feats]]
+id = "Talfirian Song"
+name = "Talfirian Song"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Human" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Heighten Spell" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Tethyrian Human, Bardic Music, Heighten Spell. Expend daily Bardic Music uses while casting an Illusion spell to heighten its effective spell level (and save DC) by +1 per Bardic Music use spent (max 9th level) without using a higher-level slot."
+page = 170
+
+[[feats]]
+id = "Tattoo Magic"
+name = "Tattoo Magic"
+feat_types = ["ItemCreation"]
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Craft (Calligraphy)", is_type = false, min_ranks = 1 },
+    { name = "Craft (Painting)", is_type = false, min_ranks = 1 },
+  ], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }, { spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+summary = "Req: Craft (Calligraphy or Painting) 1 rank, 3rd-level spells. Ink single-use magic tattoos of <=3rd-level creature-targeting spells (base price = SL x CL x 50 gp, 1 hr; occupies body slot unless base price is doubled; bearer touches tattoo as a standard action without provoking AoO to trigger)."
+page = 170
+
+# ------------------------------------------------------------------------------
+# Section 2: Races of Faerûn-Exclusive Regional Heritage Feats (26, pp. 160–170)
+#   (Distinct from Player's Guide to Faerûn Regional feats; 1st-level only)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Aftersight"
+name = "Aftersight"
+feat_types = ["Regional"]
+summary = "Req: Rashemi Human (1st level only). Up to 3/day as a full-round action, succeed on a DC 10 Wisdom check to glimpse local echoes of the past, granting +4 bonus on Knowledge (History) and Bardic Knowledge checks for 1 minute."
+page = 160
+
+[[feats]]
+id = "Ancestral Spirit"
+name = "Ancestral Spirit"
+feat_types = ["Regional"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Heal,Knowledge (History)", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "races_of_faerun", reason = "Ancestral Spirit" } } }, source = { source = "races_of_faerun", reason = "Ancestral Spirit" } },
+]
+summary = "Req: Uthgardt/Great Glacier Human follower of Uthgar (1st level only). Gain +2 bonus on all Heal and Knowledge (History) checks."
+page = 161
+
+[[feats]]
+id = "Animal Friends"
+name = "Animal Friends"
+feat_types = ["Regional"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Gnome" }, { kind = "name", value = "Forest Gnome" }, { kind = "name", value = "Rock Gnome" }, { kind = "name", value = "Gnome" }], min_count = 1 } },
+]
+summary = "Req: Great Dale Gnome (1st level only). Befriend up to 2 HD of native local woodland animals as loyal companions (replaceable after 1 month if lost)."
+page = 161
+
+[[feats]]
+id = "Arachnid Rider"
+name = "Arachnid Rider"
+feat_types = ["Regional"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Handle Animal,Ride", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "races_of_faerun", reason = "Arachnid Rider" } } }, source = { source = "races_of_faerun", reason = "Arachnid Rider" } },
+]
+summary = "Req: Underdark Dwarf or Drow (1st level only). Gain +2 bonus on Handle Animal and Ride checks with arachnids, and use Handle Animal to train Large or smaller monstrous spiders."
+page = 161
+
+[[feats]]
+id = "Arctic Adaptation"
+name = "Arctic Adaptation"
+feat_types = ["Regional"]
+summary = "Req: Northern/Arctic Human (1st level only). Gain +4 bonus on saving throws against cold effects, plus +1 bonus on Hide, Move Silently, Search, and Spot checks on ice and snow."
+page = 161
+
+[[feats]]
+id = "Azerblood"
+name = "Azerblood"
+feat_types = ["Regional"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Dwarf" }, { kind = "name", value = "Dwarf" }, { kind = "pattern", value = "%Dwarf%" }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Craft (Armorsmithing),Craft (Blacksmithing),Craft (Weaponsmithing)", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "races_of_faerun", reason = "Azerblood" } } }, source = { source = "races_of_faerun", reason = "Azerblood" } },
+]
+summary = "Req: Old Shanatar Shield Dwarf (1st level only). Gain +4 bonus on saving throws against fire effects and +1 bonus on Craft (Armorsmithing, Blacksmithing, and Weaponsmithing) checks."
+page = 161
+
+[[feats]]
+id = "Batrider"
+name = "Batrider"
+feat_types = ["Regional"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Dwarf" }, { kind = "name", value = "Dwarf" }, { kind = "pattern", value = "%Dwarf%" }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Ride", is_type = false, min_ranks = 1 }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Handle Animal,Ride", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "races_of_faerun", reason = "Batrider" } } }, source = { source = "races_of_faerun", reason = "Batrider" } },
+]
+summary = "Req: Underdark Dwarf, Ride 1 rank (1st level only). Gain +2 bonus on Handle Animal and Ride checks with dire bats."
+page = 161
+
+[[feats]]
+id = "Caravanner"
+name = "Caravanner"
+feat_types = ["Regional"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Handle Animal,Knowledge (Geography)", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "races_of_faerun", reason = "Caravanner" } } }, source = { source = "races_of_faerun", reason = "Caravanner" } },
+]
+summary = "Req: Heartlands/Thesk Human (1st level only). Gain +2 bonus on all Handle Animal and Knowledge (Geography) checks."
+page = 162
+
+[[feats]]
+id = "Disentangler"
+name = "Disentangler"
+feat_types = ["Regional"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Wild Dwarf" }, { kind = "subtype", value = "Dwarf" }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Escape Artist", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "races_of_faerun", reason = "Disentangler" } } }, source = { source = "races_of_faerun", reason = "Disentangler" } },
+]
+summary = "Req: Chultan Wild Dwarf (1st level only). Gain +2 bonus on Escape Artist checks and +2 bonus on opposed grapple checks."
+page = 162
+
+[[feats]]
+id = "Drow Eyes"
+name = "Drow Eyes"
+feat_types = ["Regional"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Half-Drow" }, { kind = "name", value = "Half-Elf" }], min_count = 1 } },
+]
+summary = "Req: Dambrathan Half-Drow (1st level only). Your darkvision range increases from 60 ft. to 120 ft."
+page = 162
+
+[[feats]]
+id = "Genie Lore"
+name = "Genie Lore"
+feat_types = ["Regional"]
+summary = "Req: Calishite Human (1st level only). Choose acid, cold, electricity, or fire: add +1 to the save DC of Sorcerer spells you cast with that energy descriptor (stacks with Spell Focus)."
+page = 163
+
+[[feats]]
+id = "Grim Visage"
+name = "Grim Visage"
+feat_types = ["Regional"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Intimidate,Sense Motive", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "races_of_faerun", reason = "Grim Visage" } } }, source = { source = "races_of_faerun", reason = "Grim Visage" } },
+]
+summary = "Req: Damaran Human (1st level only). Gain +2 bonus on all Intimidate and Sense Motive checks."
+page = 163
+
+[[feats]]
+id = "Harem Trained"
+name = "Harem Trained"
+feat_types = ["Regional"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "races_of_faerun", reason = "Harem Trained" } } }, source = { source = "races_of_faerun", reason = "Harem Trained" } },
+]
+summary = "Req: Calishite Human (1st level only). Gain +2 bonus on all Diplomacy and Perform checks."
+page = 164
+
+[[feats]]
+id = "Iron Mind"
+name = "Iron Mind"
+feat_types = ["Regional"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Duergar" }, { kind = "subtype", value = "Dwarf" }], min_count = 1 } },
+  { stat = { stat = "WIS", min = 13 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "races_of_faerun", reason = "Iron Mind" } } }, source = { source = "races_of_faerun", reason = "Iron Mind" } },
+]
+summary = "Req: Underdark Duergar/Dwarf, Wis 13 (1st level only). Gain +1 bonus on all Will saves and +4 bonus on saving throws against psionic effects."
+page = 165
+
+[[feats]]
+id = "Jotunbrud"
+name = "Jotunbrud"
+feat_types = ["Regional"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Human" }], min_count = 1 } },
+]
+summary = "Req: Damaran or Illuskan/North Human (1st level only). Count as Large whenever advantageous on size-modified opposed checks (such as grapple, bull rush, and trip) and against size-limited monster special attacks (such as improved grab and swallow whole)."
+page = 166
+
+[[feats]]
+id = "Jungle Stamina"
+name = "Jungle Stamina"
+feat_types = ["Regional"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Wild Dwarf" }, { kind = "subtype", value = "Dwarf" }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Survival", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "races_of_faerun", reason = "Jungle Stamina" } } }, source = { source = "races_of_faerun", reason = "Jungle Stamina" } },
+]
+summary = "Req: Chultan Wild Dwarf (1st level only). Gain +2 bonus on Survival checks and +2 bonus on Fortitude saves against disease."
+page = 166
+
+[[feats]]
+id = "Metallurgy"
+name = "Metallurgy"
+feat_types = ["Regional"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Dwarf" }, { kind = "name", value = "Dwarf" }, { kind = "pattern", value = "%Dwarf%" }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Craft (Armorsmithing),Craft (Blacksmithing),Craft (Weaponsmithing)", operation = "add", value = { numerator = 3, denominator = 1 }, source = { source = "races_of_faerun", reason = "Metallurgy" } } }, source = { source = "races_of_faerun", reason = "Metallurgy" } },
+]
+summary = "Req: Great Rift or Sword Coast Dwarf (1st level only). Gain +3 bonus on Craft (Armorsmithing, Blacksmithing, and Weaponsmithing) checks."
+page = 166
+
+[[feats]]
+id = "Nobody's Fool"
+name = "Nobody's Fool"
+feat_types = ["Regional"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Halfling" }, { kind = "name", value = "Halfling" }, { kind = "pattern", value = "%Halfling%" }], min_count = 1 } },
+  { stat = { stat = "WIS", min = 13 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Gather Information,Sense Motive", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "races_of_faerun", reason = "Nobody's Fool" } } }, source = { source = "races_of_faerun", reason = "Nobody's Fool" } },
+]
+summary = "Req: Luiren/Heartlands Halfling, Wis 13 (1st level only). Gain +2 bonus on all Gather Information and Sense Motive checks."
+page = 166
+
+[[feats]]
+id = "Oral History"
+name = "Oral History"
+feat_types = ["Regional"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Knowledge (History)", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "races_of_faerun", reason = "Oral History" } } }, source = { source = "races_of_faerun", reason = "Oral History" } },
+]
+summary = "Req: Dwarf or Moonshae/Uthgardt Human (1st level only). Gain +2 bonus on all Knowledge (History) and Perform checks."
+page = 167
+
+[[feats]]
+id = "Plague Resistant"
+name = "Plague Resistant"
+feat_types = ["Regional"]
+summary = "Req: Vilhon Reach Human (1st level only). Gain +4 resistance bonus on all saving throws against mundane and magical diseases (both initial exposure and ongoing damage)."
+page = 167
+
+[[feats]]
+id = "Shadow Shield"
+name = "Shadow Shield"
+feat_types = ["Regional"]
+summary = "Req: Western Heartlands Human (1st level only). Gain +2 bonus on saves vs. [Shadow]/Shadow subschool spells and SLAs, stacking with an additional +2 bonus on saves vs. Shadow Weave magic (+4 total vs. Shadow Weave shadow spells)."
+page = 168
+
+[[feats]]
+id = "Shadow Song"
+name = "Shadow Song"
+feat_types = ["Regional"]
+summary = "Req: Western Heartlands Human with Bardic Music (1st level only). Gain +1 save DC and +1 caster level check vs. SR on Enchantment and [Sonic] spells (stacks with Shadow Weave Magic)."
+page = 168
+
+[[feats]]
+id = "Sky Rider"
+name = "Sky Rider"
+feat_types = ["Regional"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Gold Dwarf" }, { kind = "subtype", value = "Dwarf" }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Ride", is_type = false, min_ranks = 1 }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Handle Animal,Ride", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "races_of_faerun", reason = "Sky Rider" } } }, source = { source = "races_of_faerun", reason = "Sky Rider" } },
+]
+summary = "Req: Great Rift Gold Dwarf, Ride 1 rank (1st level only). Gain +2 bonus on Handle Animal and Ride checks with hippogriffs."
+page = 168
+
+[[feats]]
+id = "Spire Walking"
+name = "Spire Walking"
+feat_types = ["Regional"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Balance,Jump", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "races_of_faerun", reason = "Spire Walking" } } }, source = { source = "races_of_faerun", reason = "Spire Walking" } },
+]
+summary = "Req: Western Heartlands (Iriaebor) Human (1st level only). Gain +2 bonus on all Balance and Jump checks."
+page = 168
+
+[[feats]]
+id = "Stoneshaper"
+name = "Stoneshaper"
+feat_types = ["Regional"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Dwarf" }, { kind = "name", value = "Dwarf" }, { kind = "pattern", value = "%Dwarf%" }, { kind = "name", value = "Urdunnir" }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Craft (Stoneworking)", is_type = false, min_ranks = 1 }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Craft (Stoneworking)", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "races_of_faerun", reason = "Stoneshaper" } } }, source = { source = "races_of_faerun", reason = "Stoneshaper" } },
+]
+summary = "Req: Dwarf, Craft (Stoneworking) 1 rank (1st level only). Gain +2 bonus on Craft (Stoneworking) checks and +2 additional bonus on Stonecunning Search checks."
+page = 169
+
+[[feats]]
+id = "Theocrat"
+name = "Theocrat"
+feat_types = ["Regional"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Diplomacy,Knowledge (Religion)", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "races_of_faerun", reason = "Theocrat" } } }, source = { source = "races_of_faerun", reason = "Theocrat" } },
+]
+summary = "Req: Mulhorand/Unther Human or Planetouched worshiper of the Mulhorandi pantheon (1st level only). Gain +2 bonus on all Diplomacy and Knowledge (Religion) checks."
+page = 170

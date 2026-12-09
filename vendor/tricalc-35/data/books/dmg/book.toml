@@ -1,0 +1,20 @@
+format = "gladius.book"
+id = "dmg"
+title = "Dungeon Master's Guide - Core Rulebook II v.3.5"
+zh_title = "地下城主指南 v.3.5"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_core"
+stage = "rewritten"
+errata = "2004-03"
+bahamut_pcc = "data/35e/wizards_of_the_coast/core/dungeon_masters_guide/_dungeon_masters_guide.pcc"
+includes = [
+  "classes_npc.toml",
+  "classes_prestige.toml",
+  "feats_spells_companions.toml",
+  "equipmods.toml",
+  "magic_arms.toml",
+  "rings_rods_staves.toml",
+  "wondrous_and_artifacts.toml",
+  "consumables.toml",
+]

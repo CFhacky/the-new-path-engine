@@ -1,0 +1,15 @@
+format = "gladius.book"
+id = "heroes_of_horror"
+title = "Heroes of Horror"
+zh_title = "恐怖英雄"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/heroes_of_horror/_heroes_of_horror.pcc"
+includes = [
+  "classes.toml",
+  "feats.toml",
+  "spells.toml",
+  "equipment_and_monsters.toml",
+]

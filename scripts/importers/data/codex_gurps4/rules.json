@@ -1,0 +1,3162 @@
+{
+ "gurps_gear|GURPS Low-Tech — Armor|Brigandine, Light": {
+  "sha256": "49b0e59f3318c36bbe4214debddaf1d73cd9df9385cca5642a6bad44ab0c1b05",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Brigandine, Light",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 3,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Brigandine, Medium": {
+  "sha256": "7f005d63ffbc622c6da8b6daccf7b4086747be910f915d36be139c5f30920be0",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Brigandine, Medium",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 5,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Cane": {
+  "sha256": "b3e275a844d5227b6500ce0d189a2eba22362a68e6bc4c0583ceb4c3c2e750c5",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Cane",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 1,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "the table footnote the row points to (not in the row's text)"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Cloth, Padded": {
+  "sha256": "4eb99d2dbc6f9232a3993619f75ba8a4618e80979a8fd700f1ed5bc2f2f40468",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Cloth, Padded",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 1,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "flexible armor (DR marked *): blunt trauma from crushing damage"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Hardened Leather, Heavy": {
+  "sha256": "0d529d830e76dd8b6e2bb420ff91a0b74c76a818ab24fa6694a91bd476d80f3d",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Hardened Leather, Heavy",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 3,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Hardened Leather, Medium": {
+  "sha256": "879e0c9baa6ed5e8b85d9328a1c7b198df598b3e1787956d8790489a2c2e32c1",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Hardened Leather, Medium",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 2,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Horn": {
+  "sha256": "0763551052ba7d0305abccd21b7bb34dd1c063074e45ef88e1b09c1badab0fe8",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Horn",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 3,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Jack of Plates": {
+  "sha256": "2811d3528bbb6d7bfecc968e19a26b0592b5361d8a4da7d501059973ce7b36d0",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Jack of Plates",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 3,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "the table footnote the row points to (not in the row's text)"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Layered Cloth, Heavy": {
+  "sha256": "a65612aa67b21417882cbff02f450b9fdae673187fef77a7c19e5a221b9e93a9",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Layered Cloth, Heavy",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 4,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Layered Cloth, Light": {
+  "sha256": "09c0439133aa9a883aa37584ad6db3b04649b7cb55f8d60bb63fc394f132047a",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Layered Cloth, Light",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 2,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "flexible armor (DR marked *): blunt trauma from crushing damage"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Layered Cloth, Medium": {
+  "sha256": "eec503a695a7830eebfa62c652ecbb6d03a756e35902e5dc220db7875f3857fd",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Layered Cloth, Medium",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 3,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Layered Leather, Heavy": {
+  "sha256": "285de18629a4866f88392f02365c8bee20c8ebccfc4273ddee45403193730d59",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Layered Leather, Heavy",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 4,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Layered Leather, Light": {
+  "sha256": "d4ba360c76f3b2e73754a32d7cd51dbcf342774ffb58992bc9653a6c943ba05f",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Layered Leather, Light",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 2,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "flexible armor (DR marked *): blunt trauma from crushing damage"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Layered Leather, Medium": {
+  "sha256": "9530da48dc4081a268ceadfd2dbab944e7903c5ecd8c01a2e9e92323ee74915e",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Layered Leather, Medium",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 3,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Leather, Heavy": {
+  "sha256": "c526f87d5fa3e8b84bce9d394c5fc812a5e08bf216c4037c96fc371740a41c99",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Leather, Heavy",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 3,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "the table footnote the row points to (not in the row's text)"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Leather, Medium": {
+  "sha256": "aeb346604b9654eff8b5a56645e87244363039d63a6052f038f5c027d056e2ea",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Leather, Medium",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 2,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "flexible armor (DR marked *): blunt trauma from crushing damage",
+   "the table footnote the row points to (not in the row's text)"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Mail and Plates": {
+  "sha256": "5c744d408fdc6e1fdb162ad843865178b7fc769373d16069996dc98a0992d975",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Mail and Plates",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 5,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "the table footnote the row points to (not in the row's text)"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Mail, Fine": {
+  "sha256": "81078c613de4fdb6a95750b6d7a696ddf85b7e8ca068b334ca5280ab14c64c9a",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Mail, Fine",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 4,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "flexible armor (DR marked *): blunt trauma from crushing damage",
+   "the table footnote the row points to (not in the row's text)"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Mail, Heavy": {
+  "sha256": "42cccf85cf65e5829fe9b73f6bbf2b6db0db9700e2e032c1b68c118c51ecbf21",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Mail, Heavy",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 5,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "flexible armor (DR marked *): blunt trauma from crushing damage",
+   "the table footnote the row points to (not in the row's text)"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Mail, Jousting": {
+  "sha256": "8cf5c55676d3de4be8d862f3898ad2eca92abcfcc869f540f3da8c47d07a56e4",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Mail, Jousting",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 6,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "the table footnote the row points to (not in the row's text)"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Mail, Light": {
+  "sha256": "f1f33e34a52a0427bfa186e937659a28fb326c8068f7df9029f734c03f7d3ca5",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Mail, Light",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 3,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "flexible armor (DR marked *): blunt trauma from crushing damage",
+   "the table footnote the row points to (not in the row's text)"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Paper, Proofed": {
+  "sha256": "c49ae457e39d18b92991716ee49a9125e0fd093905d8e8176d95982fab4c0952",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Paper, Proofed",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 6,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "the table footnote the row points to (not in the row's text)"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Plate, Heavy": {
+  "sha256": "0ce486ef00c1e70cdf4b235cb5b8aa149b8a415351a5e60aee134f4707b736bf",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Plate, Heavy",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 9,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Plate, Light": {
+  "sha256": "6a1e38c7783f793eddc9b6c74b9dbf880374a93dfdce326f01cc41c518a064dd",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Plate, Light",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 3,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Plate, Medium": {
+  "sha256": "8865939cc09af35c45ab0714d9eb6a143888e747296e8086bc098cf2dbde3fc8",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Plate, Medium",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 6,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Scale, Heavy": {
+  "sha256": "4bfc12457a3ebf386ec55434d6faaa5503000bdfbd6b5345e49b8f6b250e62fc",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Scale, Heavy",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 5,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Scale, Light": {
+  "sha256": "146235e34c67a15e20a53f1d949df7b05d647d5f3980d7898b3c68c6ed00256d",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Scale, Light",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 3,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "the table footnote the row points to (not in the row's text)"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Scale, Medium": {
+  "sha256": "0c86c1f6d267f77f173954de97397555e58c7cd40e5745dd3d7dbf0a6b3e5701",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Scale, Medium",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 4,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "the table footnote the row points to (not in the row's text)"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Segmented Plate, Heavy": {
+  "sha256": "b5d9c93e51c16765f4454af82313840535438db856a460ae5953c09d248cd564",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Segmented Plate, Heavy",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 5,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Segmented Plate, Light": {
+  "sha256": "910d63b1e3af8d42214684ffc2c389e7c3eb2fda15a64d2e1e301d4a38bc0584",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Segmented Plate, Light",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 3,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Segmented Plate, Medium": {
+  "sha256": "7902a340fd0c435bec9076cf08f5798164da29bccf0cacfa45914a6c88f0cf15",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Segmented Plate, Medium",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 4,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Straw": {
+  "sha256": "79bf621b24192570a76d3869f6b18da94a8c05d8090015a9b47ae61d023dac80",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Straw",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 2,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "the table footnote the row points to (not in the row's text)"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Wood": {
+  "sha256": "d8c7381b82d9f2110c32c94e9ababa396aeab6efbc236bd26174e6ddeb821e57",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Wood",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 3,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "the table footnote the row points to (not in the row's text)"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Weapons|Dueling Polearm": {
+  "sha256": "8a6a424a3a3f522edc103a2bf4282a421fe489b88fbc2f9c5af836a9f5bf0af4",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Weapons",
+  "name": "Dueling Polearm",
+  "params": [
+   "st",
+   "attack"
+  ],
+  "sample": {
+   "st": 10,
+   "attack": 5
+  },
+  "limits": {},
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "{attack}",
+     "dice": "{sw_n}d6",
+     "bonus": "{sw_adds+2}"
+    }
+   ]
+  },
+  "omitted": [
+   "thrust mode thr+2 cr",
+   "the Jo variant",
+   "reach 1-2",
+   "unbalanced",
+   "GURPS wounding modifier (the hybrid engine applies none)"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Weapons|Shield Bash": {
+  "sha256": "8096942dbc7b0aa570779333e711ef6eea613287ad4f1aa9c82f0916e455ed20",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Weapons",
+  "name": "Shield Bash",
+  "params": [
+   "st",
+   "attack"
+  ],
+  "sample": {
+   "st": 10,
+   "attack": 5
+  },
+  "limits": {},
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "{attack}",
+     "dice": "{thr_n}d6",
+     "bonus": "{thr_adds}"
+    }
+   ]
+  },
+  "omitted": [
+   "spiked and sharp-edged variants",
+   "GURPS wounding modifier (the hybrid engine applies none)"
+  ]
+ },
+ "gurps_skill|GURPS Basic Set: Characters|Enthrallment": {
+  "sha256": "d5f1a690083da75fe0faba402799f22f601fc32b841f2967a9f3cfa3c3e77816",
+  "family": "gurps_skill",
+  "book": "GURPS Basic Set: Characters",
+  "name": "Enthrallment",
+  "params": [
+   "will",
+   "points"
+  ],
+  "sample": {
+   "will": 10,
+   "points": 1
+  },
+  "limits": {
+   "will": [
+    1,
+    30
+   ],
+   "points": [
+    1,
+    60
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{will-2+min(points-1,1)+points//4}",
+     "effects": []
+    }
+   ]
+  },
+  "omitted": [
+   "Will/Hard skill check only: the Public Speaking roll, time, FP cost and audience effects of the four Enthrallment skills"
+  ]
+ },
+ "gurps_spell|GURPS Magic: Plant Spells|Shuriken Leaf": {
+  "sha256": "a1968d407c93bdfcc5a6bb79b66aaf8e553046e3c6cf09e869744c41bf4aaba3",
+  "family": "gurps_spell",
+  "book": "GURPS Magic: Plant Spells",
+  "name": "Shuriken Leaf",
+  "params": [
+   "level",
+   "energy",
+   "attack"
+  ],
+  "sample": {
+   "level": 12,
+   "energy": 1,
+   "attack": 5
+  },
+  "limits": {
+   "energy": [
+    1,
+    3
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{energy}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": "{attack}",
+       "dice": "1d6",
+       "bonus": "{energy-1}",
+       "ranged": true,
+       "max_range": 120
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "energy 1 or 3 only (3 raises the damage to 1d+2)",
+   "cutting or impaling by leaf shape",
+   "half-damage range 20 yards"
+  ]
+ },
+ "gurps_spell|GURPS Magic: Plant Spells|Tree Bark Armor": {
+  "sha256": "5b9f7842a20e2cae05b339e2ef034e2fa4a2bfb645c75f41a1d12e672373ab2a",
+  "family": "gurps_spell",
+  "book": "GURPS Magic: Plant Spells",
+  "name": "Tree Bark Armor",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 5,
+     "until": "encounter",
+     "group": "g4.tree_bark_armor"
+    }
+   ]
+  },
+  "omitted": [
+   "pre-cast (4 seconds to cast, a minute for the bark to form): active at the start of the fight, energy not charged",
+   "the subject stands with his back to a tree one SM larger",
+   "face and feet below the ankle unprotected (no hit locations)",
+   "25 lb. of armor; ends if any part is removed"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Armor": {
+  "sha256": "fb639f643412042d8ecf0b9546ad0ee59ad335c62567da3e2bacb0dcbd2dc2ed",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Armor",
+  "params": [
+   "level",
+   "dr"
+  ],
+  "sample": {
+   "level": 12,
+   "dr": 2
+  },
+  "limits": {
+   "dr": [
+    1,
+    5
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{2*dr}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "mod",
+       "stat": "dr",
+       "value": "{dr}",
+       "until": "end",
+       "group": "g4.armor",
+       "turns": 60
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "1 minute: 60 of the subject's turns",
+   "cast on another living subject",
+   "half cost to maintain"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Blink": {
+  "sha256": "46bb5d1eb303bc70f498f979ab4c2e7be264c53dcb0c0000fad0dcb9d01bc4d4",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Blink",
+  "params": [
+   "level"
+  ],
+  "sample": {
+   "level": 12
+  },
+  "limits": {},
+  "rule": {
+   "time": "before",
+   "fatigue": 2,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "cancel"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "the caster lands on an open spot within 3 yards (no relocation)",
+   "Body Sense roll to act on the next turn",
+   "fails with no open spot",
+   "critical failure as for Teleport",
+   "one blocking spell per turn: the defender's reaction",
+   "fatigue is counted, not limited (no FP pool)"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Blink Other": {
+  "sha256": "21c83b924663ca5251640a83c87bb30c489c412c32581568f3c74ffaa6d00ba8",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Blink Other",
+  "params": [
+   "level"
+  ],
+  "sample": {
+   "level": 12
+  },
+  "limits": {},
+  "rule": {
+   "time": "before",
+   "fatigue": 2,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "cancel"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "cast here on the caster only; the spell protects any subject",
+   "the subject lands on an open spot within 3 yards",
+   "Body Sense roll to act on the next turn",
+   "one blocking spell per turn: the defender's reaction",
+   "fatigue is counted, not limited (no FP pool)"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Burning Touch": {
+  "sha256": "219d480ce498116c236d21d0e246b55a8ffab1507d8bf4e70125707d86824f24",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Burning Touch",
+  "params": [
+   "level",
+   "energy",
+   "attack"
+  ],
+  "sample": {
+   "level": 12,
+   "energy": 1,
+   "attack": 5
+  },
+  "limits": {
+   "energy": [
+    1,
+    3
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{energy}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": "{attack}",
+       "dice": "{energy}d6",
+       "bonus": 0,
+       "damage_kind": "fire"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "natural DR still protects (the engine's fire profile ignores all DR)",
+   "the charge waits for the first target struck; the rule strikes at once"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Catch Missile": {
+  "sha256": "de95cb91477592f3dcf4ab70d86d19a7f258b71487a5bdb3e8a6673582326956",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Catch Missile",
+  "params": [
+   "level"
+  ],
+  "sample": {
+   "level": 12
+  },
+  "limits": {},
+  "rule": {
+   "time": "before",
+   "fatigue": 2,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "cancel"
+      }
+     ]
+    }
+   ],
+   "ranged_trigger": true
+  },
+  "omitted": [
+   "+4 large thrown weapons, +2 thrown knives, -5 darts and bolts (fold into level)",
+   "bullets and supersonic missiles cannot be caught",
+   "the caught missile is unready in the caster's hand",
+   "one blocking spell per turn: the defender's reaction",
+   "fatigue is counted, not limited (no FP pool)"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Concussion": {
+  "sha256": "e4d1582f9c08ad9fa4c3e0d12d3d53c2e123d670d39b36b06036f4c2f3706c1e",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Concussion",
+  "params": [
+   "level",
+   "energy",
+   "magery",
+   "attack"
+  ],
+  "sample": {
+   "level": 12,
+   "energy": 2,
+   "magery": 1,
+   "attack": 5
+  },
+  "limits": {
+   "energy": [
+    2,
+    "6*magery"
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{energy}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": "{attack}",
+       "dice": "{energy//2}d6",
+       "bonus": 0,
+       "ranged": true,
+       "max_range": 120
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "stun on everyone within 10 yards (HT-3): needs primitive: area stun with resistance roll",
+   "explosion damage to bystanders",
+   "GURPS wounding modifier (the hybrid engine applies none)",
+   "half-damage range 20 yards",
+   "missile charged over 1-3 seconds, thrown in one main action"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Deflect": {
+  "sha256": "832336c3f2546baeb053d0293e1da7664478aa5473385cf7fe1c029fa9d003e6",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Deflect",
+  "params": [
+   "db"
+  ],
+  "sample": {
+   "db": 1
+  },
+  "limits": {
+   "db": [
+    1,
+    5
+   ]
+  },
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "defense",
+     "value": "{db}",
+     "until": "encounter",
+     "group": "g4.deflect"
+    }
+   ]
+  },
+  "omitted": [
+   "an enchanted item: its bonus is active from the start of the fight; the enchanting energy (100 to 20,000 by DB) is not charged",
+   "recasting at a higher level"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Deflect Missile": {
+  "sha256": "18c1231c1e1cea733e7af8e8f7a4872139b867bd0ae75da8c8c13e5043e240d7",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Deflect Missile",
+  "params": [
+   "level"
+  ],
+  "sample": {
+   "level": 12
+  },
+  "limits": {},
+  "rule": {
+   "time": "before",
+   "fatigue": 1,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "cancel"
+      }
+     ]
+    }
+   ],
+   "ranged_trigger": true
+  },
+  "omitted": [
+   "distance modifiers when the caster is not the subject",
+   "the deflected attack may hit a target beyond",
+   "one blocking spell per turn: the defender's reaction",
+   "fatigue is counted, not limited (no FP pool)"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Explosive Fireball": {
+  "sha256": "65eaf977fac21035b41d5e2db7be8489186698f535b1b5346fe6813710977fa2",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Explosive Fireball",
+  "params": [
+   "level",
+   "energy",
+   "magery",
+   "attack"
+  ],
+  "sample": {
+   "level": 12,
+   "energy": 2,
+   "magery": 1,
+   "attack": 5
+  },
+  "limits": {
+   "energy": [
+    2,
+    "6*magery"
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{energy}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": "{attack}",
+       "dice": "{energy//2}d6",
+       "bonus": 0,
+       "damage_kind": "fire",
+       "ranged": true,
+       "max_range": 150
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "explosion damage to those near the target",
+   "+4 to hit a wall or floor",
+   "half-damage range 25 yards",
+   "missile charged over 1-3 seconds, thrown in one main action"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Explosive Lightning": {
+  "sha256": "12b768406c129da622c588529b0fb118e25118241cfa98b8bdc5cec5e46a1628",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Explosive Lightning",
+  "params": [
+   "level",
+   "energy",
+   "magery",
+   "attack"
+  ],
+  "sample": {
+   "level": 12,
+   "energy": 2,
+   "magery": 1,
+   "attack": 5
+  },
+  "limits": {
+   "energy": [
+    2,
+    "6*magery"
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{energy}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": "{attack}",
+       "dice": "{energy//2}d6",
+       "bonus": "{-(energy//2)}",
+       "damage_kind": "fire",
+       "ranged": true,
+       "max_range": 300
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "explosion damage to those near the target",
+   "lightning side effects (burning damage carried as fire, as gcs_gurps does for Lightning)",
+   "half-damage range 50 yards",
+   "missile charged over 1-3 seconds, thrown in one main action"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Flaming Armor": {
+  "sha256": "c2cfb76d028d9e54d5d77dc457e386e0f64cf2dd330c96fd79eb1e150bde1065",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Flaming Armor",
+  "params": [
+   "level"
+  ],
+  "sample": {
+   "level": 12
+  },
+  "limits": {},
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": 6,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "mod",
+       "stat": "bonus",
+       "value": 1,
+       "until": "encounter",
+       "group": "g4.flaming_armor"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "the extra point is fire damage (carried as an untyped damage bonus)",
+   "1d Flame Jet backlash against melee attackers: needs primitive: retaliation",
+   "basic Resist Fire",
+   "3d burning to a grappler, which ends the spell"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Flaming Missiles": {
+  "sha256": "f712e46395a3701f4868200da1165f7a02d7631588878aa526cfc57a6f8fc8d4",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Flaming Missiles",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "bonus",
+     "value": 2,
+     "until": "encounter",
+     "group": "g4.flaming_missiles"
+    }
+   ]
+  },
+  "omitted": [
+   "pre-cast (3 seconds to cast): active at the start of the fight, energy not charged",
+   "the bonus applies to every attack of the sheet, the spell to one missile weapon"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Flaming Weapon": {
+  "sha256": "5b9b2727429b646e8165395a96385a2ff80e440ab46fb599ee5fd86817b5fe95",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Flaming Weapon",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "bonus",
+     "value": 2,
+     "until": "encounter",
+     "group": "g4.flaming_weapon"
+    }
+   ]
+  },
+  "omitted": [
+   "pre-cast (2 seconds to cast): active at the start of the fight, energy not charged",
+   "the bonus applies to every attack of the sheet, the spell to one weapon",
+   "light as a torch"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Flight": {
+  "sha256": "14a0a84ea0229b60dec9f5f38cdb7b22265534260df8c95a098131f10b329cfd",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Flight",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "flight",
+     "value": 1,
+     "until": "encounter",
+     "group": "g4.flight"
+    }
+   ]
+  },
+  "omitted": [
+   "pre-cast (2 seconds to cast): active at the start of the fight, energy not charged",
+   "Move 10 in the air"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Fortify": {
+  "sha256": "096f4aac1176bd12b49780443d57e17cf631e9d9664c93ae3f20d0584d768f64",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Fortify",
+  "params": [
+   "dr"
+  ],
+  "sample": {
+   "dr": 1
+  },
+  "limits": {
+   "dr": [
+    1,
+    5
+   ]
+  },
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": "{dr}",
+     "until": "encounter",
+     "group": "g4.fortify"
+    }
+   ]
+  },
+  "omitted": [
+   "an enchanted suit of armor or clothing: its DR bonus is active from the start of the fight; the enchanting energy (50 to 8,000 by bonus) is not charged",
+   "piece-by-piece armor (a fraction of the cost for one location): the engine applies the bonus to every strike",
+   "recasting at a higher level"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Geyser": {
+  "sha256": "2a7c14988a264b9c3895d24514b97decdc09480f22064225ce9971b77d735933",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Geyser",
+  "params": [
+   "level",
+   "yards"
+  ],
+  "sample": {
+   "level": 12,
+   "yards": 1
+  },
+  "limits": {
+   "yards": [
+    1,
+    20
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{5*yards}",
+   "seconds": 5,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "area",
+       "target": "other",
+       "center": "other",
+       "radius": "{max(1, 3*(yards-1))}",
+       "rounds": 1,
+       "effects": [
+        {
+         "op": "energy",
+         "target": "other",
+         "kind": "physical",
+         "value": "3d6"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "those within are pushed out of the area: needs primitive: forced movement",
+   "DX-5 roll to stay afoot: needs primitive: knockdown and footing",
+   "the falling spray: 1d per second in the ring out to double the radius, from two seconds after the start",
+   "the caster takes the damage if he is within the geyser (the engine area strikes enemies only)",
+   "must spring from the earth",
+   "maintenance (2)",
+   "skill -1 per yard of distance to the nearest edge of the area (fold into level)"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Great Healing": {
+  "sha256": "7aa7e9ec9f00788b059bbd395427bd38bc85d38a93e3622b5ad58292ab262aa4",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Great Healing",
+  "params": [
+   "level",
+   "hp"
+  ],
+  "sample": {
+   "level": 12,
+   "hp": 10
+  },
+  "limits": {
+   "hp": [
+    1,
+    200
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": 20,
+   "seconds": 60,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "heal",
+       "value": "{hp}"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "heals the subject's whole HP score: hp is the subject's HP (healing is capped at the maximum, so every missing HP returns)",
+   "1 minute to cast: 60 engine turns",
+   "once per day per subject",
+   "no cure for disease, poison or crippling",
+   "Physician 15+ softens a critical failure"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Hail": {
+  "sha256": "9b05239376d8e1d48f8f34cb803b61fb167e6cb01e52b5e83df147a85ec6174e",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Hail",
+  "params": [
+   "level",
+   "yards",
+   "tier"
+  ],
+  "sample": {
+   "level": 12,
+   "yards": 1,
+   "tier": 1
+  },
+  "limits": {
+   "yards": [
+    1,
+    20
+   ],
+   "tier": [
+    1,
+    1
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{max(1*tier*yards, 1)}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "area",
+       "target": "other",
+       "center": "other",
+       "radius": "{max(1, 3*(yards-1))}",
+       "rounds": 60,
+       "pulse": "occupant",
+       "effects": [
+        {
+         "op": "energy",
+         "target": "other",
+         "kind": "physical",
+         "value": "1d6-2"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "the damaging big hailstones (base cost 1) only, at the GM's allowance",
+   "ordinary hail (base cost 1/5): distraction only",
+   "Will roll each second for concentrating wizards",
+   "above freezing",
+   "skill -1 per yard of distance to the nearest edge of the area (fold into level)",
+   "maintenance"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Haste": {
+  "sha256": "0a00c437bc5c300c03f23970036f0c0373324b7636e70cff37a3e5a46d9ffe81",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Haste",
+  "params": [
+   "points"
+  ],
+  "sample": {
+   "points": 1
+  },
+  "limits": {
+   "points": [
+    1,
+    3
+   ]
+  },
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dodge",
+     "value": "{points}",
+     "until": "encounter",
+     "group": "g4.haste"
+    }
+   ]
+  },
+  "omitted": [
+   "pre-cast (2 seconds to cast): active at the start of the fight, energy not charged",
+   "the same bonus to Move"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Hawk Flight": {
+  "sha256": "b760b256d7a7b3ff1abe8e56c473867e932d2f93530b123f5be2a5d97e2c3af5",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Hawk Flight",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "flight",
+     "value": 1,
+     "until": "encounter",
+     "group": "g4.hawk_flight"
+    }
+   ]
+  },
+  "omitted": [
+   "pre-cast (3 seconds to cast): active at the start of the fight, energy not charged",
+   "Move 40 in the air"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Icy Missiles": {
+  "sha256": "b2b47e08d065be4e87418049c939ed6bb4f13a72939f3ebc2aa199ef86a96c8f",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Icy Missiles",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "bonus",
+     "value": 2,
+     "until": "encounter",
+     "group": "g4.icy_missiles"
+    }
+   ]
+  },
+  "omitted": [
+   "pre-cast (3 seconds to cast): active at the start of the fight, energy not charged",
+   "the bonus applies to every attack of the sheet, the spell to one missile weapon"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Icy Weapon": {
+  "sha256": "013b005c4996acaacebe5276dc5f285c6b7c1b9e37973d56dd7c343d97bdeec8",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Icy Weapon",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "bonus",
+     "value": 2,
+     "until": "encounter",
+     "group": "g4.icy_weapon"
+    }
+   ]
+  },
+  "omitted": [
+   "pre-cast (3 seconds to cast): active at the start of the fight, energy not charged",
+   "the bonus applies to every attack of the sheet, the spell to one weapon",
+   "multiplied by Vulnerability to cold"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Invisibility": {
+  "sha256": "3af5c64a1a8115b41c305d83adb798fb7fed7d39c8fff1f63a5c17050b0b4bbd",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Invisibility",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "invisible",
+     "value": 1,
+     "until": "encounter",
+     "group": "g4.invisibility"
+    }
+   ]
+  },
+  "omitted": [
+   "pre-cast (3 seconds to cast): active at the start of the fight, energy not charged",
+   "still heard and tracked by scent; See Invisible sees the subject"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Iron Arm": {
+  "sha256": "9e13554d64e4c1d4ab9dbab10788117f1e78693597cc7b0e3e2394c1a99a01e8",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Iron Arm",
+  "params": [
+   "level"
+  ],
+  "sample": {
+   "level": 12
+  },
+  "limits": {},
+  "rule": {
+   "time": "before",
+   "fatigue": 1,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "cancel"
+      }
+     ]
+    }
+   ],
+   "melee_trigger": true
+  },
+  "omitted": [
+   "parries only what a sword could parry",
+   "a failed roll is an ordinary parry with the bare arm",
+   "one blocking spell per turn: the defender's reaction",
+   "fatigue is counted, not limited (no FP pool)"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Lend Vitality": {
+  "sha256": "c796346190dc38084b8f8a7ce583b7b5a31e2511f6f91ea603fb63b44820f689",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Lend Vitality",
+  "params": [
+   "level",
+   "energy"
+  ],
+  "sample": {
+   "level": 12,
+   "energy": 1
+  },
+  "limits": {
+   "energy": [
+    1,
+    30
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{energy}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "heal",
+       "value": "{energy}"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "the restored HP vanish after one hour"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Lightning Missiles": {
+  "sha256": "2143509b794ed9f7c3fb187305598fef3c9fd1d7965de6a345b683148959ec1c",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Lightning Missiles",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "bonus",
+     "value": 2,
+     "until": "encounter",
+     "group": "g4.lightning_missiles"
+    }
+   ]
+  },
+  "omitted": [
+   "pre-cast (3 seconds to cast): active at the start of the fight, energy not charged",
+   "the bonus applies to every attack of the sheet, the spell to one missile weapon"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Lightning Weapon": {
+  "sha256": "70e09d01a649f4fb83affe01116dccd8f4c3fe2222b2d551f4b7dda077d7589d",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Lightning Weapon",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "bonus",
+     "value": 2,
+     "until": "encounter",
+     "group": "g4.lightning_weapon"
+    }
+   ]
+  },
+  "omitted": [
+   "pre-cast (2 seconds to cast): active at the start of the fight, energy not charged",
+   "the bonus applies to every attack of the sheet, the spell to one weapon",
+   "at least 1 damage against metal armor"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Major Healing": {
+  "sha256": "4dd92485a12b8e613ccb196afe0e136bc4d86d948d6d3e9de5e72899004693e3",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Major Healing",
+  "params": [
+   "level",
+   "energy"
+  ],
+  "sample": {
+   "level": 12,
+   "energy": 1
+  },
+  "limits": {
+   "energy": [
+    1,
+    4
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{energy}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "heal",
+       "value": "{2*energy}"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "-3 per repeat casting on the same subject in a day",
+   "Physician 15+ softens a critical failure"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Minor Healing": {
+  "sha256": "34963374eaaa81a9b1b745d0bb735c2795e98f0c92cb2653c0a05073ef57060a",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Minor Healing",
+  "params": [
+   "level",
+   "energy"
+  ],
+  "sample": {
+   "level": 12,
+   "energy": 1
+  },
+  "limits": {
+   "energy": [
+    1,
+    3
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{energy}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "heal",
+       "value": "{energy}"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "-3 per repeat casting on the same subject in a day",
+   "Physician 15+ softens a critical failure"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Phase": {
+  "sha256": "d4abb1fe8e46a03385de01581042d0f3c012453f9b7954f55598f36fc9622fe6",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Phase",
+  "params": [
+   "level"
+  ],
+  "sample": {
+   "level": 12
+  },
+  "limits": {},
+  "rule": {
+   "time": "before",
+   "fatigue": 3,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "cancel"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "one blocking spell per turn: the defender's reaction",
+   "fatigue is counted, not limited (no FP pool)"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Phase Other": {
+  "sha256": "6e4be99ee7ffb96e473337e7097a2f326b27a74397b19467565417ee17519710",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Phase Other",
+  "params": [
+   "level"
+  ],
+  "sample": {
+   "level": 12
+  },
+  "limits": {},
+  "rule": {
+   "time": "before",
+   "fatigue": 3,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "cancel"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "cast here on the caster only; the spell protects any subject",
+   "one blocking spell per turn: the defender's reaction",
+   "fatigue is counted, not limited (no FP pool)"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Plane Shift": {
+  "sha256": "595155c70d997eecac71115fa9b851a0a3da5827527c971717f3874a1fc3c75f",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Plane Shift",
+  "params": [
+   "level"
+  ],
+  "sample": {
+   "level": 12
+  },
+  "limits": {},
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": 20,
+   "seconds": 5,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "relocate",
+       "target": "self",
+       "destination": [
+        0,
+        0,
+        0
+       ],
+       "boundary": "planar",
+       "destination_plane": "the spell's plane",
+       "voluntary": true
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "each plane is its own spell; some planes cost more or carry a skill penalty",
+   "carries what the caster holds, up to Heavy encumbrance",
+   "a one-way trip; no protection from the destination's conditions"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Puissance": {
+  "sha256": "ea4efcd42b00d8283692f2ed3f6a1e0e1b31065062c68c2eda1e183858e8a74f",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Puissance",
+  "params": [
+   "plus"
+  ],
+  "sample": {
+   "plus": 1
+  },
+  "limits": {
+   "plus": [
+    1,
+    3
+   ]
+  },
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "bonus",
+     "value": "{plus}",
+     "until": "encounter",
+     "group": "g4.puissance"
+    }
+   ]
+  },
+  "omitted": [
+   "an enchanted weapon: its damage bonus is active from the start of the fight; the enchanting energy (250 to 5,000 by bonus; /10 for a missile, x2 for a missile weapon) is not charged",
+   "the bonus applies to every attack of the sheet, the enchantment to one weapon",
+   "recasting at a higher level"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Rain of Ice Daggers": {
+  "sha256": "4b8e2bf04b7f74d48ee826ddc662b10e482ff955a7a99dc39166a5d11926103d",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Rain of Ice Daggers",
+  "params": [
+   "level",
+   "yards",
+   "tier"
+  ],
+  "sample": {
+   "level": 12,
+   "yards": 1,
+   "tier": 1
+  },
+  "limits": {
+   "yards": [
+    1,
+    20
+   ],
+   "tier": [
+    1,
+    2
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{max(1*tier*yards, 2)}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "area",
+       "target": "other",
+       "center": "other",
+       "radius": "{max(1, 3*(yards-1))}",
+       "rounds": 60,
+       "pulse": "occupant",
+       "effects": [
+        {
+         "op": "energy",
+         "target": "other",
+         "kind": "physical",
+         "value": "1d6+{2*tier-4}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "impaling: GURPS wounding modifier (the hybrid engine applies none)",
+   "outdoors only",
+   "half damage for less than a whole second in the area",
+   "a shield (DB 2+) held overhead blocks it",
+   "damage to objects and buildings",
+   "skill -1 per yard of distance to the nearest edge of the area (fold into level)",
+   "maintenance"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Rain of Stones": {
+  "sha256": "d73f335420f1cba8af928d6f65865c93e84f1c1c05ef2ce1b354dbd6d8f7574d",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Rain of Stones",
+  "params": [
+   "level",
+   "yards",
+   "tier"
+  ],
+  "sample": {
+   "level": 12,
+   "yards": 1,
+   "tier": 1
+  },
+  "limits": {
+   "yards": [
+    1,
+    20
+   ],
+   "tier": [
+    1,
+    2
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{max(1*tier*yards, 2)}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "area",
+       "target": "other",
+       "center": "other",
+       "radius": "{max(1, 3*(yards-1))}",
+       "rounds": 60,
+       "pulse": "occupant",
+       "effects": [
+        {
+         "op": "energy",
+         "target": "other",
+         "kind": "physical",
+         "value": "{tier}d6-{tier}"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "seconds": 3
+  },
+  "omitted": [
+   "outdoors only",
+   "half damage for less than a whole second in the area",
+   "a shield (DB 2+) held overhead blocks it",
+   "damage to objects and buildings",
+   "skill -1 per yard of distance to the nearest edge of the area (fold into level)",
+   "maintenance"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Reflexes": {
+  "sha256": "bec33174c910033fa0a9b6c85caf59bd9d23b2a669e09244ad974de0042474a6",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Reflexes",
+  "params": [
+   "level"
+  ],
+  "sample": {
+   "level": 12
+  },
+  "limits": {},
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": 5,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "mod",
+       "stat": "defense",
+       "value": 1,
+       "until": "encounter",
+       "group": "g4.reflexes"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "the rest of Combat Reflexes (initiative, Fright Checks, surprise)",
+   "no effect on a subject that already has Combat Reflexes"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Return Missile": {
+  "sha256": "c1ac151222bb7f6c1463597b788c300d0d8852f3558be0266ccbfb5c3f3389b0",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Return Missile",
+  "params": [
+   "level"
+  ],
+  "sample": {
+   "level": 12
+  },
+  "limits": {},
+  "rule": {
+   "time": "before",
+   "fatigue": 2,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "cancel"
+      }
+     ]
+    }
+   ],
+   "ranged_trigger": true
+  },
+  "omitted": [
+   "the missile turns back on the attacker (no reflected strike)",
+   "distance modifiers when the caster is not the subject",
+   "one blocking spell per turn: the defender's reaction",
+   "fatigue is counted, not limited (no FP pool)"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Sharpen": {
+  "sha256": "6f4f68bba3e239526d608f4a5692adb41da3c78cd9ef1e4eaae5dc1337b66371",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Sharpen",
+  "params": [
+   "plus"
+  ],
+  "sample": {
+   "plus": 1
+  },
+  "limits": {
+   "plus": [
+    1,
+    3
+   ]
+  },
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "bonus",
+     "value": "{plus}",
+     "until": "encounter",
+     "group": "g4.sharpen"
+    }
+   ]
+  },
+  "omitted": [
+   "pre-cast (4 seconds to cast): active at the start of the fight, energy not charged",
+   "cutting and impaling weapons only; the bonus applies to every attack of the sheet"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Shield": {
+  "sha256": "14fe65494dab19652f56473c03296cb70115920e14b21cdd481d09b00b387f8f",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Shield",
+  "params": [
+   "level",
+   "db"
+  ],
+  "sample": {
+   "level": 12,
+   "db": 2
+  },
+  "limits": {
+   "db": [
+    1,
+    4
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{2*db}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "mod",
+       "stat": "defense",
+       "value": "{db}",
+       "until": "encounter",
+       "group": "g4.shield"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "frontal attacks only",
+   "not cumulative with Block"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Shocking Touch": {
+  "sha256": "47d7780cb7d0a179380773a9d84432b7f1a724a20f600308cee9c492ccdba714",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Shocking Touch",
+  "params": [
+   "level",
+   "energy",
+   "attack"
+  ],
+  "sample": {
+   "level": 12,
+   "energy": 1,
+   "attack": 5
+  },
+  "limits": {
+   "energy": [
+    1,
+    3
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{energy}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": "{attack}",
+       "dice": "{energy}d6",
+       "bonus": "{energy}",
+       "damage_kind": "fire"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "side effects on electronics and conductive materials",
+   "burning damage carried as fire (gcs_gurps idiom)"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Stop Bleeding": {
+  "sha256": "ade8fdabb1bde7203e0875871804e9298f3262e75bfce37438930ee44f619a39",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Stop Bleeding",
+  "params": [
+   "level"
+  ],
+  "sample": {
+   "level": 12
+  },
+  "limits": {},
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": 1,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "heal",
+       "value": 1
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "stops bleeding under the optional bleeding rules",
+   "stabilising a mortal wound (cost 10)"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Tangle Growth": {
+  "sha256": "df3da85947d002e92167a2f45042557855f986febc267264652910270c7bb9ca",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Tangle Growth",
+  "params": [
+   "level",
+   "yards",
+   "tier"
+  ],
+  "sample": {
+   "level": 12,
+   "yards": 1,
+   "tier": 1
+  },
+  "limits": {
+   "yards": [
+    1,
+    20
+   ],
+   "tier": [
+    1,
+    1
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{max(1*tier*yards, 1)}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "area",
+       "target": "other",
+       "center": "other",
+       "radius": "{max(1, 3*(yards-1))}",
+       "rounds": 60,
+       "pulse": "occupant",
+       "effects": [
+        {
+         "op": "mod",
+         "target": "other",
+         "stat": "dodge",
+         "value": -2,
+         "until": "start",
+         "group": "g4.tangle_growth.dodge"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "seconds": 2
+  },
+  "omitted": [
+   "movement cut to half Move (no Move in the engine)",
+   "bushes and trees as barriers (base cost 2)",
+   "those in the area when cast may leave on their next turn",
+   "skill -1 per yard of distance to the nearest edge of the area (fold into level)",
+   "maintenance"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Winged Knife": {
+  "sha256": "0ba87559ecf879c4f74c45d8f2044e1fc89e6d05fc8d574173403fde3614eec7",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Winged Knife",
+  "params": [
+   "level",
+   "weight",
+   "swing",
+   "adds",
+   "attack"
+  ],
+  "sample": {
+   "level": 12,
+   "weight": 1,
+   "swing": 0,
+   "adds": 0,
+   "attack": 5
+  },
+  "limits": {
+   "weight": [
+    1,
+    100
+   ],
+   "swing": [
+    0,
+    1
+   ],
+   "adds": [
+    -5,
+    5
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{weight}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": "{attack}",
+       "dice": "{1+swing}d6",
+       "bonus": "{1+adds}",
+       "ranged": true,
+       "max_range": 120
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "damage is the thrown weapon's own at ST 15: swing=1 for a swung weapon, adds its damage modifier",
+   "double cost for a weapon not normally thrown",
+   "half-damage range 20 yards",
+   "GURPS wounding modifier (the hybrid engine applies none)"
+  ]
+ },
+ "gurps_technique|GURPS Martial Arts (Technique Cheat-Sheet)|Arm or Wrist Lock": {
+  "sha256": "6b53fdbf9a17e409811d5dd97b0dbe8359404810bc88475f71938d92acd349db",
+  "family": "gurps_technique",
+  "book": "GURPS Martial Arts (Technique Cheat-Sheet)",
+  "name": "Arm or Wrist Lock",
+  "params": [
+   "base",
+   "points"
+  ],
+  "sample": {
+   "base": 12,
+   "points": 1
+  },
+  "limits": {
+   "points": [
+    0,
+    20
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{min(base+(0)+points, base+(4))}",
+     "effects": []
+    }
+   ]
+  },
+  "omitted": [
+   "a rollable check with no attached combat effect, as gcs_gurps compiles techniques"
+  ]
+ },
+ "gurps_technique|GURPS Martial Arts (Technique Cheat-Sheet)|Combination – 2 Attacks": {
+  "sha256": "5d121f8e06058a2fad2fb5634ecfb932777f75ff6a6bf20058c72571921ce1b2",
+  "family": "gurps_technique",
+  "book": "GURPS Martial Arts (Technique Cheat-Sheet)",
+  "name": "Combination – 2 Attacks",
+  "params": [
+   "base",
+   "points"
+  ],
+  "sample": {
+   "base": 12,
+   "points": 1
+  },
+  "limits": {
+   "points": [
+    0,
+    20
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{min(base+(-6)+max(0, points-3), base+(0))}",
+     "effects": []
+    }
+   ]
+  },
+  "omitted": [
+   "a rollable check with no attached combat effect, as gcs_gurps compiles techniques"
+  ]
+ },
+ "gurps_technique|GURPS Martial Arts (Technique Cheat-Sheet)|Combination – 3 Attacks": {
+  "sha256": "5d121f8e06058a2fad2fb5634ecfb932777f75ff6a6bf20058c72571921ce1b2",
+  "family": "gurps_technique",
+  "book": "GURPS Martial Arts (Technique Cheat-Sheet)",
+  "name": "Combination – 3 Attacks",
+  "params": [
+   "base",
+   "points"
+  ],
+  "sample": {
+   "base": 12,
+   "points": 1
+  },
+  "limits": {
+   "points": [
+    0,
+    20
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{min(base+(-12)+max(0, points-4), base+(0))}",
+     "effects": []
+    }
+   ]
+  },
+  "omitted": [
+   "a rollable check with no attached combat effect, as gcs_gurps compiles techniques"
+  ]
+ },
+ "gurps_technique|GURPS Martial Arts (Technique Cheat-Sheet)|Combination, 2H – 2 Attacks": {
+  "sha256": "5d121f8e06058a2fad2fb5634ecfb932777f75ff6a6bf20058c72571921ce1b2",
+  "family": "gurps_technique",
+  "book": "GURPS Martial Arts (Technique Cheat-Sheet)",
+  "name": "Combination, 2H – 2 Attacks",
+  "params": [
+   "base",
+   "points"
+  ],
+  "sample": {
+   "base": 12,
+   "points": 1
+  },
+  "limits": {
+   "points": [
+    0,
+    20
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{min(base+(-4)+max(0, points-3), base+(0))}",
+     "effects": []
+    }
+   ]
+  },
+  "omitted": [
+   "a rollable check with no attached combat effect, as gcs_gurps compiles techniques"
+  ]
+ },
+ "gurps_technique|GURPS Martial Arts (Technique Cheat-Sheet)|Combination, 2H – 3 Attacks": {
+  "sha256": "5d121f8e06058a2fad2fb5634ecfb932777f75ff6a6bf20058c72571921ce1b2",
+  "family": "gurps_technique",
+  "book": "GURPS Martial Arts (Technique Cheat-Sheet)",
+  "name": "Combination, 2H – 3 Attacks",
+  "params": [
+   "base",
+   "points"
+  ],
+  "sample": {
+   "base": 12,
+   "points": 1
+  },
+  "limits": {
+   "points": [
+    0,
+    20
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{min(base+(-9)+max(0, points-4), base+(0))}",
+     "effects": []
+    }
+   ]
+  },
+  "omitted": [
+   "a rollable check with no attached combat effect, as gcs_gurps compiles techniques"
+  ]
+ },
+ "gurps_technique|GURPS Martial Arts (Technique Cheat-Sheet)|Lower-Body Head Lock": {
+  "sha256": "25b31d5850f27e4750f24446aa724f5749b09a38e548457ed6cb41d2b5d93218",
+  "family": "gurps_technique",
+  "book": "GURPS Martial Arts (Technique Cheat-Sheet)",
+  "name": "Lower-Body Head Lock",
+  "params": [
+   "base",
+   "points"
+  ],
+  "sample": {
+   "base": 12,
+   "points": 1
+  },
+  "limits": {
+   "points": [
+    0,
+    20
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{min(base+(-5)+max(0, points-1), base+(0))}",
+     "effects": []
+    }
+   ]
+  },
+  "omitted": [
+   "a rollable check with no attached combat effect, as gcs_gurps compiles techniques"
+  ]
+ },
+ "gurps_technique|GURPS Martial Arts (Technique Cheat-Sheet)|Retain Weapon – Ranged": {
+  "sha256": "5d25824a6bfe84137801946d5020efb2c0e9ab6c20e9d9b43046a77ddbd4dfb6",
+  "family": "gurps_technique",
+  "book": "GURPS Martial Arts (Technique Cheat-Sheet)",
+  "name": "Retain Weapon – Ranged",
+  "params": [
+   "base",
+   "points"
+  ],
+  "sample": {
+   "base": 12,
+   "points": 1
+  },
+  "limits": {
+   "points": [
+    0,
+    20
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{min(base+(0)+max(0, points-1), base+(5))}",
+     "effects": []
+    }
+   ]
+  },
+  "omitted": [
+   "a rollable check with no attached combat effect, as gcs_gurps compiles techniques"
+  ]
+ },
+ "gurps_trait|GURPS Basic Set: Characters|Enhanced Defenses": {
+  "sha256": "3d7b176b60d1237a1546ff40cfc29aed805164860884000cb30c0752bc8832ca",
+  "family": "gurps_trait",
+  "book": "GURPS Basic Set: Characters",
+  "name": "Enhanced Defenses",
+  "params": [
+   "level"
+  ],
+  "sample": {
+   "level": 1
+  },
+  "limits": {
+   "level": [
+    1,
+    3
+   ]
+  },
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dodge",
+     "value": "{level}",
+     "until": "encounter",
+     "group": "g4.enhanced_dodge"
+    }
+   ]
+  },
+  "omitted": [
+   "Enhanced Dodge only; Enhanced Parry and Enhanced Block: needs primitive: modifier to one active defense"
+  ]
+ },
+ "gurps_trait|GURPS Basic Set: Characters|Flight": {
+  "sha256": "04ffd3dc553a46b38631aff3adeb56efb0ced631899dd7ea3db3e63407b0e7e6",
+  "family": "gurps_trait",
+  "book": "GURPS Basic Set: Characters",
+  "name": "Flight",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "flight",
+     "value": 1,
+     "until": "encounter",
+     "group": "g4.flight"
+    }
+   ]
+  },
+  "omitted": [
+   "flight Move Basic Speed x2",
+   "limitations (Winged, Gliding, ...)"
+  ]
+ },
+ "gurps_trait|GURPS Basic Set: Characters|Healing": {
+  "sha256": "da9b787d2b3b17d149cc61a630e6afa1777a3d5d584761d34f8c9155f50cb0d4",
+  "family": "gurps_trait",
+  "book": "GURPS Basic Set: Characters",
+  "name": "Healing",
+  "params": [
+   "iq",
+   "hp"
+  ],
+  "sample": {
+   "iq": 12,
+   "hp": 4
+  },
+  "limits": {
+   "hp": [
+    1,
+    200
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{(hp+1)//2}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{iq}",
+     "effects": [
+      {
+       "op": "heal",
+       "value": "{hp}"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "physical contact with the subject",
+   "-2 if the subject is unconscious (fold into iq)",
+   "failure costs 1d FP; critical failure does 1d damage to the recipient",
+   "-3 per earlier successful healing of the subject that day",
+   "crippled-limb repair at -6 and Cure Disease (GM-set modifier, FP twice the penalty)",
+   "own and similar races only unless enhanced"
+  ]
+ },
+ "gurps_trait|GURPS Basic Set: Characters|Invisibility": {
+  "sha256": "de863891a8a27aab1f2f58b0867d8bb6981a8aea034045c70e0018d7827fa87e",
+  "family": "gurps_trait",
+  "book": "GURPS Basic Set: Characters",
+  "name": "Invisibility",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "invisible",
+     "value": 1,
+     "until": "encounter",
+     "group": "g4.invisibility"
+    }
+   ]
+  },
+  "omitted": [
+   "invisible to one sort of vision only (electromagnetic by default)",
+   "noise, footprints and scent",
+   "carried items stay visible"
+  ]
+ },
+ "gurps_trait|GURPS Basic Set: Characters|Teeth": {
+  "sha256": "0d2d580d62f89fa0d0b7bbbbcf60c2e7e3eadd4e5495df3e992ab22e9f9f3866",
+  "family": "gurps_trait",
+  "book": "GURPS Basic Set: Characters",
+  "name": "Teeth",
+  "params": [
+   "st",
+   "attack"
+  ],
+  "sample": {
+   "st": 10,
+   "attack": 5
+  },
+  "limits": {},
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "{attack}",
+     "dice": "{thr_n}d6",
+     "bonus": "{thr_adds-1}"
+    }
+   ]
+  },
+  "omitted": [
+   "blunt (crushing), sharp (cutting), beak (large piercing) or fangs (impaling): the same engine profile",
+   "GURPS wounding modifier (the hybrid engine applies none)"
+  ]
+ },
+ "gurps_trait|GURPS Basic Set: Characters|Vampiric Bite": {
+  "sha256": "864f1edf06df4a0218a93dcd16c0a51571d6b2c672ff229156ccee8673e50c19",
+  "family": "gurps_trait",
+  "book": "GURPS Basic Set: Characters",
+  "name": "Vampiric Bite",
+  "params": [
+   "st",
+   "attack"
+  ],
+  "sample": {
+   "st": 10,
+   "attack": 5
+  },
+  "limits": {},
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "{attack}",
+     "dice": "{thr_n}d6",
+     "bonus": "{thr_adds-1}"
+    }
+   ]
+  },
+  "omitted": [
+   "draining 1 HP per second from a helpless, grappled or willing victim and healing 1 HP per 3 drained: needs primitive: drain",
+   "GURPS wounding modifier (the hybrid engine applies none)"
+  ]
+ }
+}

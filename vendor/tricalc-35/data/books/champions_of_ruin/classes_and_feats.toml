@@ -1,0 +1,967 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Champions of Ruin (2005-05) — Chapter 3 & Chapter 7 Prestige Classes
+# and Chapter 2 General, Bardic, Divine, Metamagic, Vile & Initiate Feats
+#
+# Semantic Authority & .LST Hygiene Notes:
+#   - All 7 Prestige Classes (6 in Ch. 3 pp. 44–71 plus Thrall of Eltab in Ch. 7
+#     pp. 134–135) are verified against 3.5e RAW tables:
+#     * Black Blood Cultist (10 levels, d12, 3/4 BAB, good Fort/Ref, 4 skill pts;
+#       fixes PCGen .lst full-BAB error and includes L3 Bite, L6 Rend, and L7
+#       Improved Natural Attack).
+#     * Justice of Weald and Woe (10 levels, d8, 3/4 BAB, good Fort/Ref, 4 skill
+#       pts, Move Silently restored to class skills, 1st–4th Wisdom-based
+#       spontaneous divine casting; fixes PCGen .lst MEMORIZE:YES error).
+#     * Night Mask Deathbringer (10 levels, d6, 3/4 BAB, good Ref, 8 skill pts).
+#     * Shade Hunter (10 levels, d8, 3/4 BAB, good Fort/Ref, 8 skill pts;
+#       completes empty .lst stub).
+#     * Thayan Gladiator (10 levels, d12, full BAB, good Fort, 2 skill pts;
+#       completes empty .lst stub).
+#     * Vengeance Knight (10 levels, d10, full BAB, good Fort, 2 skill pts;
+#       completes empty .lst stub).
+#     * Thrall of Eltab (10 levels, d8, full BAB, good Fort, 2 skill pts; fixes
+#       missing BAB, saves, and L9 Summon Major Demon in PCGen .lst).
+#   - Stripped .LST Artifacts:
+#     * 10-level `Draegloth` savage-progression monster pseudo-class is stripped
+#       per RAW integrity rules (Draegloth race/monster is canonically defined in
+#       `drow_of_the_underdark`).
+#   - Cross-Book Deduplication & Disambiguation:
+#     * `Metanode Spell`, `Node Defense`, `Node Sensitive`, `Node Spellcasting`,
+#       and `Node Store` (pp. 25–26) are canonically defined in `underdark` and
+#       omitted here.
+#     * `Initiate of Loviatar` (p. 24) is canonically defined in `shining_south`
+#       and omitted here.
+#     * CoR's +0-slot single-spell `Corrupt Spell` (p. 17, 3.5e BoVD update) uses
+#       `id = "Corrupt Spell (Champions of Ruin)"` to avoid colliding with
+#       `complete_divine`'s +1-slot metamagic `Corrupt Spell`.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Prestige Classes (7, pp. 44–71 & pp. 134–135)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Black Blood Cultist"
+name = "Black Blood Cultist"
+zh_name = "黑血教徒"
+description = "10-level feral Malarite berserker stacking with Barbarian rage while growing lycanthropic claws, bite, and rend, shrugging off non-silvered blows, and mauling prey in savage grapples."
+kind = "prestige"
+hit_die = 12
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Climb",
+  "Handle Animal",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Nature)",
+  "Listen",
+  "Move Silently",
+  "Search",
+  "Spot",
+  "Survival",
+  "Swim",
+]
+page = 44
+requirements = [
+  { alignment = { allowed = ["CE", "CN", "NE"] } },
+  { skill_ranks = { specs = [
+    { name = "Knowledge (Nature)", is_type = false, min_ranks = 2 },
+    { name = "Survival", is_type = false, min_ranks = 8 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Improved Unarmed Strike" },
+    { kind = "name", value = "Track" },
+  ], excluded = [], min_count = 2 } },
+  { special_ability = { prefixes = ["Rage"], min_count = 1 } },
+  { deity = { names = ["Malar"], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (requires patron deity Malar)." },
+  { level = 1, name = "Feral Rage (Claws 1d6)", summary = "Class levels stack with Barbarian levels for daily rage uses and Greater/Tireless/Mighty Rage thresholds; while raging, gain 2 primary claw attacks (1d6 + Str [Medium]) (Ex)." },
+  { level = 1, name = "Damage Reduction 1/silver", summary = "Gain DR 1/silver (increases to DR 3/silver at 4th and DR 5/silver at 9th; stacks with other DR/silver) (Ex)." },
+  { level = 2, name = "Improved Grapple", summary = "Gain Improved Grapple as a bonus feat even without meeting its prerequisites." },
+  { level = 3, name = "Feral Rage (Bite 1d4)", summary = "While raging, also gain a secondary bite attack (1d4 + 1/2 Str [Medium], -5 attack) alongside your claws or a wielded weapon (Ex)." },
+  { level = 4, name = "Damage Reduction 3/silver & Scent", summary = "Damage reduction increases to DR 3/silver, and gain the Scent special quality (Ex)." },
+  { level = 5, name = "Stranglehold", summary = "Deliver a coup de grace with your bite attack as a move action instead of a full-round action (Ex)." },
+  { level = 6, name = "Feral Rage (Rend)", summary = "Whenever both claw attacks hit the same target in 1 round while raging, automatically rend for extra damage equal to 2x claw base dice + 1-1/2 Str modifier (Ex)." },
+  { level = 7, name = "Improved Natural Attack", summary = "Base natural weapon damage increases by one step (Medium claws become 1d8, bite becomes 1d6; rend becomes 2d8 + 1-1/2 Str) (Ex)." },
+  { level = 8, name = "Savage Grapple", summary = "On any successful grapple check made to deal damage, deal damage as though hitting with all your natural weapons simultaneously (including rend if raging) (Ex)." },
+  { level = 9, name = "Damage Reduction 5/silver", summary = "Damage reduction increases to DR 5/silver (Ex)." },
+  { level = 10, name = "Feral Form", summary = "Use your Feral Rage claw, bite, and rend attacks at all times even when not raging (Ex)." },
+]
+
+[[classes]]
+id = "Justice of Weald and Woe"
+name = "Justice of Weald and Woe"
+zh_name = "林祸裁决者"
+description = "10-level ruthless woodland longbow sniper casting 1st–4th-level spontaneous divine spells while combining archery bonus feats, Sneak Attack, Poison Use, Steady Hand, Hide in Plain Sight, and ranged Death Attack."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Bluff",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Disguise",
+  "Escape Artist",
+  "Gather Information",
+  "Handle Animal",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Local)",
+  "Knowledge (Nature)",
+  "Knowledge (Religion)",
+  "Listen",
+  "Move Silently",
+  "Sense Motive",
+  "Spot",
+  "Survival",
+  "Swim",
+  "Tumble",
+]
+page = 48
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+  { total_bab = { min = 6 } },
+  { skill_ranks = { specs = [
+    { name = "Craft (Bowmaking)", is_type = false, min_ranks = 8 },
+    { name = "Hide", is_type = false, min_ranks = 8 },
+    { name = "Knowledge (Nature)", is_type = false, min_ranks = 4 },
+    { name = "Move Silently", is_type = false, min_ranks = 8 },
+    { name = "Survival", is_type = false, min_ranks = 8 },
+  ], min_count = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Point Blank Shot" },
+    { kind = "name", value = "Weapon Focus" },
+  ], excluded = [], min_count = 2 } },
+]
+feat_pools = [
+  { id = "joww_bonus_feat", name = "Justice of Weald and Woe Bonus Feat", levels = [2, 8], allowed_types = [], allowed_feats = ["Deflect Arrows", "Far Shot", "Greater Weapon Focus", "Greater Weapon Specialization", "Improved Critical", "Improved Precise Shot", "Manyshot", "Mounted Archery", "Precise Shot", "Rapid Shot", "Shot on the Run", "Snatch Arrows", "Weapon Specialization"] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (entry requires Weapon Focus [longbow] and initiation into the Eldreth Veluuthra or an allied sylvan cabal)." },
+  { level = 1, name = "Spells", summary = "Spontaneously casts 1st–4th-level Wisdom-based divine spells from the Justice of Weald and Woe spell list (bonus slots and save DC 10 + spell level + Wis mod)." },
+  { level = 2, name = "Bonus Feat (2nd) & Woodland Stride", summary = "Select 1 archery/longbow bonus feat (must meet prerequisites, except Fighter-level requirements are waived for Weapon Specialization / Greater Weapon Focus / Greater Weapon Specialization [longbow]); move through natural undergrowth unhindered as Druid (Ex)." },
+  { level = 3, name = "Sneak Attack +1d6", summary = "Gain +1d6 sneak attack damage (+2d6 at 7th level), stacking with sneak attack from other classes (Ex)." },
+  { level = 4, name = "Lucky Shot 1/day & Trackless Step", summary = "1/day as a free action before rolling, add +10 insight bonus on one longbow attack roll (Su); leave no trail in natural surroundings and cannot be tracked (Ex)." },
+  { level = 5, name = "Poison Use", summary = "Craft, harvest, and apply poisons to weapons/ammunition with zero risk of accidental self-poisoning (Ex)." },
+  { level = 6, name = "Steady Hand", summary = "Firing a bow no longer provokes attacks of opportunity while wearing light or no armor (Ex)." },
+  { level = 7, name = "Sneak Attack +2d6", summary = "Class sneak attack bonus increases to +2d6 (Ex)." },
+  { level = 8, name = "Bonus Feat (8th)", summary = "Select a 2nd bonus feat from the Justice of Weald and Woe archery/longbow list." },
+  { level = 9, name = "Hide in Plain Sight", summary = "Use Hide in any sort of natural terrain even while being observed, as the Ranger ability (Ex)." },
+  { level = 10, name = "Death Attack & Immunity to Poison", summary = "Study victim 3 rounds and deliver a melee OR longbow (within 30 ft.) sneak attack forcing Fortitude DC (20 + Int mod) or kill/paralyze (1d6 + 10 rounds) (Ex); gain complete immunity to all poisons (Ex)." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "spontaneous"
+power = "divine"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 2, 0] },
+  { level = 4, slots = [0, 3, 1] },
+  { level = 5, slots = [0, 3, 2, 0] },
+  { level = 6, slots = [0, 3, 3, 1] },
+  { level = 7, slots = [0, 3, 3, 2, 0] },
+  { level = 8, slots = [0, 3, 3, 3, 1] },
+  { level = 9, slots = [0, 3, 3, 3, 2] },
+  { level = 10, slots = [0, 3, 3, 3, 3] },
+]
+known = [
+  { level = 1, slots = [0, 2] },
+  { level = 2, slots = [0, 3] },
+  { level = 3, slots = [0, 3, 2] },
+  { level = 4, slots = [0, 4, 3] },
+  { level = 5, slots = [0, 4, 3, 2] },
+  { level = 6, slots = [0, 4, 4, 3] },
+  { level = 7, slots = [0, 4, 4, 3, 2] },
+  { level = 8, slots = [0, 4, 4, 4, 3] },
+  { level = 9, slots = [0, 4, 4, 4, 3] },
+  { level = 10, slots = [0, 4, 4, 4, 4] },
+]
+[classes.magic]
+save_dc_ability = "WIS"
+
+[[classes]]
+id = "Night Mask Deathbringer"
+name = "Night Mask Deathbringer"
+zh_name = "夜面夺命者"
+description = "10-level pseudo-vampiric assassin of Westgate's Night Masks wielding Hesitating Stare, Spider Climb, swift-action Ghost Step invisibility, Sneak Attack, Improved Evasion, Slippery Mind, and blood-bond thralldom."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 8
+class_skills = [
+  "Balance",
+  "Bluff",
+  "Climb",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Diplomacy",
+  "Disable Device",
+  "Disguise",
+  "Escape Artist",
+  "Forgery",
+  "Gather Information",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Local)",
+  "Listen",
+  "Move Silently",
+  "Open Lock",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Search",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Spot",
+  "Swim",
+  "Tumble",
+  "Use Magic Device",
+  "Use Rope",
+]
+page = 53
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { skill_ranks = { specs = [
+    { name = "Hide", is_type = false, min_ranks = 8 },
+    { name = "Knowledge (Local)", is_type = false, min_ranks = 3 },
+    { name = "Move Silently", is_type = false, min_ranks = 8 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Great Fortitude" }], excluded = [], min_count = 1 } },
+  { special_ability = { prefixes = ["Evasion", "Uncanny Dodge"], min_count = 2 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (requires membership in the Night Masks of Westgate and dark vampiric blood infusion)." },
+  { level = 1, name = "Creature of Darkness & Light Sensitivity", summary = "Non-nocturnal animals (all except bats, rats, and wolves) shift initial attitude 1 step worse and you take -2 on Ride checks (Ex); dazzled in bright sunlight or daylight spells (Ex)." },
+  { level = 1, name = "Hesitating Stare 1/day & Spider Climb", summary = "1/day (+1/day at 4th, 7th, and 10th) stun one sighted foe within 30 ft. for 1 round (even when surprised; Will DC 10 + 1/2 class level + Cha mod negates) (Su); use spider climb (max[1, Cha mod])/day at CL = class level (Sp)." },
+  { level = 2, name = "Feral Senses (Low-Light Vision)", summary = "Gain Low-Light Vision (Ex)." },
+  { level = 3, name = "Ghost Step 1/day & Speak with Creatures of the Night", summary = "1/day (2/day at 6th, 3/day at 9th) turn invisible as invisibility for 1 round as a swift action (Su); converse freely with bats, rats, and wolves as speak with animals (Ex)." },
+  { level = 4, name = "Hesitating Stare 2/day, Lesser Blood Bond & Sneak Attack +1d6", summary = "Hesitating Stare 2/day; a victim tricked or forced into drinking 3 drops of your blood suffers charm person (Will DC 10 + class level + Cha mod; max active bonds = Cha mod, min 1) (Su); gain +1d6 sneak attack (+2d6 at 8th) (Ex)." },
+  { level = 5, name = "Improved Evasion", summary = "Take zero damage on passed Reflex saves against area effects and half damage on failed saves (Ex)." },
+  { level = 6, name = "Ghost Step 2/day & Slippery Mind", summary = "Ghost Step usable 2/day; retry any failed Enchantment saving throw 1 round later at the same DC (Su)." },
+  { level = 7, name = "Feral Senses (Darkvision 60 ft.) & Hesitating Stare 3/day", summary = "Gain Darkvision out to 60 ft. (Ex); Hesitating Stare usable 3/day." },
+  { level = 8, name = "Sneak Attack +2d6", summary = "Class sneak attack bonus increases to +2d6 (Ex)." },
+  { level = 9, name = "Ghost Step 3/day", summary = "Ghost Step usable 3/day (Su)." },
+  { level = 10, name = "Greater Blood Bond & Hesitating Stare 4/day", summary = "Blood bond upgrades from charm person to dominate person (Will DC 20 + Cha mod) (Su); Hesitating Stare usable 4/day." },
+]
+
+[[classes]]
+id = "Shade Hunter"
+name = "Shade Hunter"
+zh_name = "影裔猎手"
+description = "10-level evil tomb-delver and Shadovar stalker mastering Trap Sense, Tricks and Tools of the Trade, Netherese relic detection, Sneak Attack, Improved Favored Enemy against Shades, and 30-ft. Blindsight."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 8
+class_skills = [
+  "Balance",
+  "Climb",
+  "Concentration",
+  "Decipher Script",
+  "Disable Device",
+  "Disguise",
+  "Escape Artist",
+  "Gather Information",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Dungeoneering)",
+  "Knowledge (Geography)",
+  "Knowledge (History)",
+  "Knowledge (Local)",
+  "Knowledge (Religion)",
+  "Listen",
+  "Move Silently",
+  "Open Lock",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Ride",
+  "Search",
+  "Sense Motive",
+  "Spot",
+  "Survival",
+  "Swim",
+  "Tumble",
+  "Use Magic Device",
+  "Use Rope",
+]
+page = 58
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { skill_ranks = { specs = [
+    { name = "Climb", is_type = false, min_ranks = 4 },
+    { name = "Decipher Script", is_type = false, min_ranks = 4 },
+    { name = "Disable Device", is_type = false, min_ranks = 5 },
+    { name = "Jump", is_type = false, min_ranks = 4 },
+    { name = "Knowledge (Dungeoneering)", is_type = false, min_ranks = 6 },
+    { name = "Knowledge (History)", is_type = false, min_ranks = 2 },
+    { name = "Search", is_type = false, min_ranks = 8 },
+    { name = "Survival", is_type = false, min_ranks = 6 },
+    { name = "Use Magic Device", is_type = false, min_ranks = 5 },
+  ], min_count = 9 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Track" }], excluded = [], min_count = 1 } },
+  { special_ability = { prefixes = ["Trapfinding", "Favored Enemy"], min_count = 2 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (requires Speak Language [Netherese/Loross] and Shades / Outsider [Native] or Humanoid [Human] Favored Enemy)." },
+  { level = 1, name = "Trap Sense +1 & Tricks of the Trade", summary = "+1 bonus on Reflex saves and dodge AC vs. traps (+2 at 3rd, +3 at 5th, +4 at 7th, +5 at 9th, stacking) (Ex); daily pool of bonus points equal to class level to spend (before rolling) on attack rolls, skill checks, or ability checks (Ex)." },
+  { level = 2, name = "Low-Light Vision & Sense Ancient Magic", summary = "Gain Low-Light Vision (Ex); continuously sense long-undisturbed Netherese or ancient magic items within 60 ft. as detect magic (Su)." },
+  { level = 3, name = "Trap Sense +2 & Expert Packer", summary = "Trap Sense increases to +2; treat Strength as +4 higher when calculating carrying capacity and encumbrance loads (Ex)." },
+  { level = 4, name = "Sneak Attack +1d6 & Tools of the Trade", summary = "Gain +1d6 sneak attack (+2d6 at 8th, stacking) (Ex); retrieve any nonmagical adventuring tool worth <= 25 gp per class level from your pack by deducting its gold cost on the spot (up to carry limit) (Ex)." },
+  { level = 5, name = "Trap Sense +3 & Darkvision 60 ft.", summary = "Trap Sense increases to +3; gain Darkvision 60 ft. (or extend existing darkvision by +30 ft.) (Ex)." },
+  { level = 6, name = "Special Ability", summary = "Gain one Rogue special ability (Crippling Strike, Defensive Roll, Improved Evasion, Opportunist, Skill Mastery, Slippery Mind, or a bonus feat)." },
+  { level = 7, name = "Trap Sense +4 & Locate Ancient Magic", summary = "Trap Sense increases to +4; use locate object 1/day at CL = character level specifically to locate ancient Netherese relics or magic items (Sp)." },
+  { level = 8, name = "Sneak Attack +2d6 & Improved Favored Enemy", summary = "Class sneak attack increases to +2d6, and your Favored Enemy bonus against Shades increases by an additional +2 (Ex)." },
+  { level = 9, name = "Trap Sense +5", summary = "Trap Sense increases to +5 (Ex)." },
+  { level = 10, name = "Blindsight 30 ft.", summary = "Gain Blindsight out to 30 ft., negating darkness, concealment, and shadow illusions within range (Ex)." },
+]
+
+[[classes]]
+id = "Thayan Gladiator"
+name = "Thayan Gladiator"
+zh_name = "塞尔角斗士"
+description = "10-level monstrous arena champion warped by Red Wizard transmutation rituals to turn a chosen natural weapon into a silver-, adamantine-, and magic-rending critical engine with extra iterative strikes."
+kind = "prestige"
+hit_die = 12
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Climb",
+  "Intimidate",
+  "Jump",
+  "Sense Motive",
+  "Spot",
+]
+page = 63
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { total_bab = { min = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Toughness" },
+    { kind = "name", value = "Weapon Focus" },
+  ], excluded = [], min_count = 2 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, light and medium armor, and shields (except tower shields); requires at least 1 natural weapon, Weapon Focus in that natural weapon, and the Zulkir of Transmutation's ritual." },
+  { level = 1, name = "Improved Natural Attack & Study Opponent", summary = "Chosen natural weapon's damage die increases by one size step as Improved Natural Attack (Ex); move action studying one foe within 30 ft. grants +2 insight bonus on attacks and dodge AC vs. that foe until combat ends (1 foe at a time) (Ex)." },
+  { level = 2, name = "Improved Critical & Natural Armor +1", summary = "Chosen natural weapon doubles its threat range as Improved Critical, and your natural armor bonus increases by +1 (+2 at 5th, +3 at 8th, +4 at 10th; stacks with existing natural armor) (Ex)." },
+  { level = 3, name = "Stunning Critical & Silver Strike", summary = "Confirmed critical hit with chosen natural weapon stuns target 1 round (Fort DC 10 + class level + Str mod negates) (Ex); chosen natural weapon counts as silver against DR (Ex)." },
+  { level = 4, name = "Natural Weapon Focus", summary = "When making a full attack with natural weapons, make 1 additional attack with your chosen natural weapon at a -5 penalty (Ex)." },
+  { level = 5, name = "Imbue Natural Weapon (1st) & Natural Armor +2", summary = "Endow chosen natural weapon (10 min meditation to switch) with anarchic (if CE), axiomatic (if LE), flaming, frost, shock, or unholy (Su); natural armor bonus increases to +2." },
+  { level = 6, name = "Adamantine Strike", summary = "Chosen natural weapon overcomes damage reduction and object hardness as adamantine (Ex)." },
+  { level = 7, name = "Savage Strike", summary = "Chosen natural weapon's critical multiplier increases by +1 (e.g., x2 becomes x3) (Ex)." },
+  { level = 8, name = "Natural Armor +3 & Natural Weapon Mastery", summary = "Natural armor bonus increases to +3; the extra attack from Natural Weapon Focus is now made at your full highest base attack bonus instead of -5 (Ex)." },
+  { level = 9, name = "Magic Strike", summary = "Chosen natural weapon counts as magic for overcoming damage reduction and striking incorporeal foes (Ex)." },
+  { level = 10, name = "Imbue Natural Weapon (2nd) & Natural Armor +4", summary = "Chosen natural weapon holds two simultaneous Imbue properties (adding flaming burst, icy burst, and shocking burst to the eligible list) (Su); natural armor bonus reaches +4." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Vengeance Knight"
+name = "Vengeance Knight"
+zh_name = "复仇骑士"
+description = "10-level heavy-plate enforcer of the Knights of the Shield mastering full plate mobility, Bringer of Vengeance quarry bonuses, Counterstrike retaliation, Improved Shield Bash, and Arcane Backlash."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Climb",
+  "Intimidate",
+  "Jump",
+  "Ride",
+  "Sense Motive",
+  "Spot",
+]
+page = 67
+requirements = [
+  { alignment = { allowed = ["LE", "LN", "NE"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [
+    { name = "Intimidate", is_type = false, min_ranks = 6 },
+    { name = "Ride", is_type = false, min_ranks = 4 },
+    { name = "Sense Motive", is_type = false, min_ranks = 2 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Iron Will" },
+    { kind = "name", value = "Weapon Focus" },
+  ], excluded = [], min_count = 2 } },
+]
+feat_pools = [
+  { id = "vengeance_knight_bonus_feat", name = "Vengeance Knight Bonus Feat", levels = [3, 9], allowed_types = ["Fighter"], allowed_feats = [] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new proficiencies (entry requires proficiency with heavy armor and heavy shields, Weapon Focus [any sword], and sworn allegiance to the Knights of the Shield)." },
+  { level = 1, name = "Armor Training & Bringer of Vengeance +1", summary = "Heavy armor/shield ACP decreases by 1 and you don heavy armor unassisted at assisted speed (Ex); gain +1 bonus (+2 at 5th, +3 at 10th) on attack, damage, Intimidate, Search, Sense Motive, and Spot against your sworn quarry (Ex)." },
+  { level = 2, name = "Counterstrike +1 & Improved Shield Bash", summary = "Gain +1 morale bonus (+2 at 8th) on melee attack and damage rolls against any foe that dealt damage to you since your last turn (Ex); gain Improved Shield Bash as a bonus feat." },
+  { level = 3, name = "Bonus Feat (3rd)", summary = "Select a bonus combat feat from the Fighter bonus feat list." },
+  { level = 4, name = "Arcane Backlash 1d6", summary = "Whenever you pass a saving throw against an enemy's arcane spell, the caster immediately takes 1d6 nonlethal damage (2d6 at 7th level, no save) (Su)." },
+  { level = 5, name = "Bringer of Vengeance +2", summary = "Quarry bonus increases to +2 on attack, damage, Intimidate, Search, Sense Motive, and Spot (Ex)." },
+  { level = 6, name = "Improved Armor Training", summary = "Heavy armor/shield ACP reduction improves to 3, heavy-armor speed penalty is halved (+5 ft. speed), and pass DC 15 Con check to sleep in heavy armor without fatigue (Ex)." },
+  { level = 7, name = "Arcane Backlash 2d6", summary = "Arcane Backlash damage increases to 2d6 nonlethal damage (Su)." },
+  { level = 8, name = "Counterstrike +2", summary = "Counterstrike bonus against foes who damaged you last round increases to +2 attack and +2 damage (Ex)." },
+  { level = 9, name = "Bonus Feat (9th)", summary = "Select a 2nd bonus combat feat from the Fighter bonus feat list." },
+  { level = 10, name = "Armor Mastery & Bringer of Vengeance +3", summary = "Heavy armor/shield ACP reduction reaches 5, move at full unreduced base land speed in heavy armor, and sleep in heavy armor with zero fatigue (Ex); Bringer of Vengeance bonus reaches +3." },
+]
+
+[[classes]]
+id = "Thrall of Eltab"
+name = "Thrall of Eltab"
+zh_name = "艾尔塔布魔奴"
+description = "10-level deformed cultist-champion of the bound balor lord Eltab growing bone spurs and crimson scales while advancing spellcasting or bonus feats, burrowing, summoning tanar'ri, teleporting between demoncysts, and slaying with a Death Gaze."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "TYPE.Knowledge",
+  "Listen",
+  "Move Silently",
+  "TYPE.Profession",
+  "Search",
+  "Sense Motive",
+  "Spot",
+  "Swim",
+  "Use Rope",
+]
+page = 134
+requirements = [
+  { alignment = { allowed = ["CE"] } },
+  { language = { names = ["Abyssal"] } },
+  { skill_ranks = { specs = [
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 4 },
+    { name = "Knowledge (The Planes)", is_type = false, min_ranks = 8 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Thrall to Demon" },
+    { kind = "name", value = "Willing Deformity" },
+    { kind = "name", value = "Deformity (Clawed Hands)" },
+  ], excluded = [], min_count = 3 } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, all armor (light, medium, heavy), and shields (except tower shields)." },
+  { level = 1, name = "Bone Spurs & Scaly Flesh +1", summary = "Sprout cranial bone spurs granting a primary/secondary gore attack (1d6 [Medium]) (Ex); crimson scaly hide adds +1 natural armor (+2 at 4th, +3 at 7th, +4 at 10th, stacking with natural armor) (Ex)." },
+  { level = 1, name = "Bonus Feat or +1 Spellcasting (1st)", summary = "At 1st, 4th, 7th, and 10th level, choose either +1 level of an existing spellcasting class OR any 1 bonus feat for which you meet prerequisites (non-spellcasters take the bonus feat)." },
+  { level = 2, name = "Touch of Fear 3/day", summary = "Use cause fear 3/day as a spell-like ability at CL 10th (Will DC 11 + Cha mod) (Sp)." },
+  { level = 3, name = "Burrow 10 ft.", summary = "Gain a 10-ft. burrow speed through soil and loose earth (Ex)." },
+  { level = 4, name = "Scaly Flesh +2 & Bonus Feat or +1 Spellcasting (4th)", summary = "Scaly Flesh natural armor increases to +2; gain +1 spellcasting level or 1 bonus feat." },
+  { level = 5, name = "Summon Minor Demon 1/day", summary = "1/day summon one tanar'ri demon of <= 5 HD as summon monster at CL 15th (Sp)." },
+  { level = 6, name = "Demoncyst Jump 1/day", summary = "1/day teleport (as teleport at CL 10th) from inside one of Eltab's demoncysts directly to any other known demoncyst (Sp)." },
+  { level = 7, name = "Scaly Flesh +3 & Bonus Feat or +1 Spellcasting (7th)", summary = "Scaly Flesh natural armor increases to +3; gain +1 spellcasting level or 1 bonus feat." },
+  { level = 8, name = "Immunity to Electricity", summary = "Gain complete immunity to electricity damage (Ex)." },
+  { level = 9, name = "Summon Major Demon 1/day", summary = "1/day summon one tanar'ri demon of <= 10 HD as summon monster at CL 15th (replaces Summon Minor Demon) (Sp)." },
+  { level = 10, name = "Death Gaze, Scaly Flesh +4 & Bonus Feat or +1 Spellcasting (10th)", summary = "Gain a 30-ft. Death Gaze (living foes meeting your gaze pass Fortitude DC 20 + Cha mod or die instantly) (Su); Scaly Flesh reaches +4; gain +1 spellcasting level or 1 bonus feat." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+# ------------------------------------------------------------------------------
+# Section 2: General, Fighter, Bardic, Divine & Metamagic Feats (26, pp. 17–22)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Bloodsoaked Intimidate"
+name = "Bloodsoaked Intimidate"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Snatch Trophy" }], excluded = [], min_count = 1 } },
+]
+summary = "Whenever you claim a grisly trophy with Snatch Trophy, attempt an Intimidate check to demoralize an adjacent witnessing enemy as a swift action instead of a standard action."
+page = 17
+
+[[feats]]
+id = "Chakram Ricochet"
+name = "Chakram Ricochet"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { total_bab = { min = 1 } },
+]
+summary = "Req: Dex 13, BAB +1, proficiency with chakram. When your thrown chakram hits a target, immediately make a secondary attack roll at -2 against an enemy in an adjacent square (within 5 ft.); sneak attack applies to both targets if eligible within 30 ft."
+page = 17
+
+[[feats]]
+id = "Corrupt Spell (Champions of Ruin)"
+name = "Corrupt Spell"
+feat_types = ["Metamagic", "Wizard"]
+repeatable = true
+metamagic_cost = { slot_increase = 0, casting_only = false }
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+]
+summary = "3.5e BoVD revision (+0 spell slot, repeatable per spell): permanently add the [Evil] descriptor to one chosen damage-dealing spell you cast, converting half of its damage into unholy power unaffected by elemental resistance/immunity."
+page = 17
+
+[[feats]]
+id = "Craven"
+name = "Craven"
+feat_types = ["General"]
+summary = "Req: Sneak Attack class feature, cannot be immune to fear. You take a -2 penalty on saving throws against fear effects, and deal +1 extra point of damage per character level on every sneak attack."
+page = 17
+requirements = [
+  { special_ability = { prefixes = ["Sneak Attack"], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "grant_special_ability", name = "Craven (+1 Sneak Attack Damage/Character Level; -2 Saves vs. Fear)" }, source = { source = "Champions of Ruin p.17", reason = "Craven" } },
+  { phase = "feat", action = { action = "define_variable", name = "CravenSneakAttackBonusDamage", expression = "TotalCharacterLevel" }, source = { source = "cor_w9", rule_id = "35e:cor_w9:feat:craven:cravensneakattackbonusdamage", reason = "Champions of Ruin p. 17" } },
+]
+
+[[feats]]
+id = "Dire Flail Smash"
+name = "Dire Flail Smash"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Improved Sunder" },
+    { kind = "name", value = "Power Attack" },
+    { kind = "name", value = "Weapon Focus" },
+  ], excluded = [], min_count = 3 } },
+]
+summary = "Req: Str 13, Improved Sunder, Power Attack, Weapon Focus (dire flail). Hitting the same target with both ends of your dire flail in 1 round forces Fortitude DC (10 + 1/2 character level + Str mod) or dazes the target for 1 round."
+page = 17
+
+[[feats]]
+id = "Dirty Rat"
+name = "Dirty Rat"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Tumble", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+summary = "Gain an additional +1 bonus on melee attack rolls when flanking an opponent (+3 total instead of +2)."
+page = 20
+
+[[feats]]
+id = "Doomspeak"
+name = "Doomspeak"
+feat_types = ["Bardic"]
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Intimidate", is_type = false, min_ranks = 8 },
+    { name = "Perform", is_type = true, min_ranks = 8 },
+  ], min_count = 2 } },
+  { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+]
+summary = "Spend 1 daily Bardic Music use (std action) to hurl necromantic condemnations at one comprehending foe within 120 ft.: Will DC (10 + character level + Cha mod) or take a -10 penalty on attack rolls, saves, ability checks, and skill checks for 1 round (Su)."
+page = 20
+
+[[feats]]
+id = "Entangling Spell"
+name = "Entangling Spell"
+feat_types = ["Metamagic", "Wizard"]
+metamagic_cost = { slot_increase = 2, casting_only = false }
+summary = "+2 spell slot level (instantaneous acid, cold, electricity, fire, or sonic damage spells only): any creature dealt damage by the spell is entangled by lingering energy tendrils for 1 round (dispellable during that round)."
+page = 20
+
+[[feats]]
+id = "Feral Animal Companion"
+name = "Feral Animal Companion"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { special_ability = { prefixes = ["Animal Companion"], min_count = 1 } },
+]
+summary = "Call a rabid, foaming feral animal companion: gains +2 Str and +2 Con, its bite inflicts red ache disease (Fort DC 15; companion is immune), and outsiders' Handle Animal checks on it take a -10 penalty."
+page = 20
+
+[[feats]]
+id = "Flay Foe"
+name = "Flay Foe"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 15 } },
+  { total_bab = { min = 6 } },
+]
+summary = "Req: Str 15, BAB +6, proficiency with a slashing melee weapon. Whenever you hit the same opponent more than once in a single round with a slashing melee weapon, deal +1d6 extra slashing damage on each hit after the first."
+page = 20
+
+[[feats]]
+id = "Improved Fiendish Servant"
+name = "Improved Fiendish Servant"
+feat_types = ["General"]
+requirements = [
+  { special_ability = { prefixes = ["Fiendish Servant"], min_count = 1 } },
+]
+summary = "Expand your Blackguard eligible Fiendish Servant list (adding ape, black bear, boar, constrictor snake, crocodile, dire badger, dire bat, dire weasel, heavy warhorse, Large viper, leopard, monitor lizard, and wolverine), all with the Fiendish Creature template."
+page = 20
+
+[[feats]]
+id = "Lingering Spell"
+name = "Lingering Spell"
+feat_types = ["Metamagic", "Wizard"]
+metamagic_cost = { slot_increase = 1, casting_only = false }
+summary = "+1 spell slot level (instantaneous acid, cold, electricity, fire, or sonic damage spells only): residual energy deals an extra 1d6 damage of the same energy type at the start of your next turn to every creature initially damaged by the spell."
+page = 20
+
+[[feats]]
+id = "Malign Spell Focus"
+name = "Malign Spell Focus"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+]
+summary = "Add +1 to the saving throw DC of all spells you cast that have the [Evil] descriptor."
+page = 20
+
+[[feats]]
+id = "Mortifying Attack"
+name = "Mortifying Attack"
+feat_types = ["General"]
+requirements = [
+  { special_ability = { prefixes = ["Death Attack"], min_count = 1 } },
+]
+summary = "Non-allied witnesses within 30 ft. (and a surviving victim) of your successful Death Attack must pass Will (DC = damage dealt) or be shaken for 2d4 rounds and lose their Dexterity bonus to AC for 1 round (Ex, fear)."
+page = 20
+
+[[feats]]
+id = "Mutilator"
+name = "Mutilator"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { total_bab = { min = 4 } },
+]
+summary = "1/round as a free action without provoking AoOs, immediately decapitate or dismember an enemy you just reduced to -10 HP or lower with a melee weapon, preventing revival via raise dead."
+page = 20
+
+[[feats]]
+id = "Natural Bully"
+name = "Natural Bully"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 6 }], min_count = 1 } },
+]
+summary = "Non-fear-immune foes within 30 ft. with HD <= 1/2 your HD take a -2 morale penalty on attack rolls against you (a bullied foe that hits and damages you sheds the penalty for 24 hours)."
+page = 21
+
+[[feats]]
+id = "Poison Immunity"
+name = "Poison Immunity"
+feat_types = ["General"]
+repeatable = true
+summary = "Become completely immune to one chosen specific poison (injury, contact, inhaled, ingested, or monster venom) and gain a nonstacking +1 circumstance bonus on saving throws against all other poisons (repeatable for additional poisons)."
+page = 21
+
+[[feats]]
+id = "Profane Outburst"
+name = "Profane Outburst"
+feat_types = ["Divine"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { special_ability = { prefixes = ["Rebuke Undead"], min_count = 1 } },
+]
+summary = "Standard action: expend 1 Rebuke Undead attempt to bathe all undead within 60 ft. in negative energy, granting them a +1 profane bonus to AC for 1 minute."
+page = 21
+
+[[feats]]
+id = "Pulverize Foe"
+name = "Pulverize Foe"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 15 } },
+  { total_bab = { min = 6 } },
+]
+summary = "Req: Str 15, BAB +6, proficiency with a bludgeoning melee weapon. Whenever you hit the same opponent more than once in a single round with a bludgeoning melee weapon, deal +1d6 extra bludgeoning damage on each hit after the first."
+page = 21
+
+[[feats]]
+id = "Reaping Spell"
+name = "Reaping Spell"
+feat_types = ["Metamagic", "Wizard"]
+metamagic_cost = { slot_increase = 3, casting_only = false }
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+]
+summary = "+3 spell slot level: devours the soul of any creature slain by the spell, blocking raise dead, reincarnate, and resurrection completely and imposing a 50% failure chance on true resurrection."
+page = 22
+
+[[feats]]
+id = "Shadowform Familiar"
+name = "Shadowform Familiar"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Krinth" }], min_count = 1 } },
+  { special_ability = { prefixes = ["Summon Familiar", "Familiar"], min_count = 1 } },
+]
+summary = "When calling a new familiar, summon a Plane of Shadow counterpart possessing the Incorporeal subtype; if ever separated from you by more than 30 ft./CL, the shadowform familiar dissolves and counts as slain."
+page = 22
+
+[[feats]]
+id = "Shadowstrike"
+name = "Shadowstrike"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Krinth" }], min_count = 1 } },
+  { total_bab = { min = 1 } },
+]
+summary = "While attacking with a melee weapon in shadowy illumination, gain +1 circumstance bonus on attack rolls and deal +1d6 extra weapon damage."
+page = 22
+
+[[feats]]
+id = "Skewer Foe"
+name = "Skewer Foe"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 15 } },
+  { total_bab = { min = 6 } },
+]
+summary = "Req: Str 15, BAB +6, proficiency with a piercing melee weapon. Whenever you hit the same opponent more than once in a single round with a piercing melee weapon, deal +1d6 extra piercing damage on each hit after the first."
+page = 22
+
+[[feats]]
+id = "Snatch Trophy"
+name = "Snatch Trophy"
+feat_types = ["General"]
+summary = "Free action with a free hand when you drop an adjacent foe below 0 HP: sever a small anatomical trophy with a light slashing/piercing weapon (dealing 1d6 extra damage) OR snatch a worn/carried item weighing <= 2 lb."
+page = 22
+
+[[feats]]
+id = "Touch of Benevolence"
+name = "Touch of Benevolence"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+]
+summary = "Conflicted evil character (must periodically show genuine mercy): retain evil aura, but gain a 50% chance to ignore any spell or effect that specifically targets or harms evil-aligned creatures."
+page = 22
+
+[[feats]]
+id = "Via Negativa"
+name = "Via Negativa"
+feat_types = ["Divine"]
+requirements = [
+  { special_ability = { prefixes = ["Rebuke Undead"], min_count = 1 } },
+]
+summary = "Free action before rolling a melee touch attack for an inflict spell: expend 1 Rebuke Undead attempt to add +1 extra negative energy damage per character level (max +20) on a hit."
+page = 22
+
+# ------------------------------------------------------------------------------
+# Section 3: Vile Feats (8, pp. 22–23)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Demonsworn Knight"
+name = "Demonsworn Knight"
+feat_types = ["Vile", "Fighter"]
+requirements = [
+  { total_bab = { min = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Thrall to Demon" }], excluded = [
+    "Hellbound Knight",
+    "Tormented Knight",
+  ], min_count = 1 } },
+]
+summary = "All weapons you wield count as chaotic- and evil-aligned against DR, and your weapon attacks deal +1d6 extra damage against lawful outsiders (mutually exclusive with Hellbound Knight and Tormented Knight)."
+page = 22
+
+[[feats]]
+id = "Disciple of Darkness"
+name = "Disciple of Darkness"
+feat_types = ["Vile"]
+requirements = [
+  { alignment = { allowed = ["LE"] } },
+  { ability_requirement = { category = "FEAT", wanted = [], excluded = [
+    "Scion of Sorrow",
+    "Thrall to Demon",
+  ], min_count = 0 } },
+]
+summary = "Swear fealty to an archdevil: 1/day while performing an evil act, add a +1 luck bonus on any one attack roll, saving throw, ability check, skill check, or level check (mutually exclusive with Scion of Sorrow and Thrall to Demon)."
+page = 23
+
+[[feats]]
+id = "Evil Brand"
+name = "Evil Brand"
+feat_types = ["Vile"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+]
+effects = [
+  { phase = "feat", action = { action = "grant_special_ability", name = "Evil Brand (+2 Circumstance Diplomacy & Intimidate vs. Evil Creatures)" }, source = { source = "Champions of Ruin p.23", reason = "Evil Brand" } },
+]
+summary = "Bear an unmistakable profane mark of villainy or fiendish servitude: gain a +2 circumstance bonus on all Diplomacy and Intimidate checks made against evil creatures."
+page = 23
+
+[[feats]]
+id = "Evil Embraced"
+name = "Evil Embraced"
+feat_types = ["Vile"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Evil Brand" }], excluded = [], min_count = 1 } },
+]
+summary = "1/day as an immediate action, invoke your fiendish patron to gain DR 10/good for 1 round (until the start of your next turn)."
+page = 23
+
+[[feats]]
+id = "Hellbound Knight"
+name = "Hellbound Knight"
+feat_types = ["Vile", "Fighter"]
+requirements = [
+  { total_bab = { min = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Disciple of Darkness" }], excluded = [
+    "Demonsworn Knight",
+    "Tormented Knight",
+  ], min_count = 1 } },
+]
+summary = "All weapons you wield count as lawful- and evil-aligned against DR, and you gain a +1 profane bonus on attack rolls against chaotic outsiders (mutually exclusive with Demonsworn Knight and Tormented Knight)."
+page = 23
+
+[[feats]]
+id = "Scion of Sorrow"
+name = "Scion of Sorrow"
+feat_types = ["Vile"]
+requirements = [
+  { alignment = { allowed = ["NE"] } },
+  { ability_requirement = { category = "FEAT", wanted = [], excluded = [
+    "Disciple of Darkness",
+    "Thrall to Demon",
+  ], min_count = 0 } },
+]
+summary = "Swear fealty to a yugoloth lord: 1/day while performing an evil act, add a +1 luck bonus on any one attack roll, saving throw, ability check, skill check, or level check (mutually exclusive with Disciple of Darkness and Thrall to Demon)."
+page = 23
+
+[[feats]]
+id = "Thrall to Demon"
+name = "Thrall to Demon"
+feat_types = ["Vile"]
+requirements = [
+  { alignment = { allowed = ["CE"] } },
+  { ability_requirement = { category = "FEAT", wanted = [], excluded = [
+    "Disciple of Darkness",
+    "Scion of Sorrow",
+  ], min_count = 0 } },
+]
+summary = "Swear fealty to a demon prince: 1/day while performing an evil act, add a +1 luck bonus on any one attack roll, saving throw, ability check, skill check, or level check (mutually exclusive with Disciple of Darkness and Scion of Sorrow)."
+page = 23
+
+[[feats]]
+id = "Tormented Knight"
+name = "Tormented Knight"
+feat_types = ["Vile", "Fighter"]
+requirements = [
+  { total_bab = { min = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Scion of Sorrow" }], excluded = [
+    "Demonsworn Knight",
+    "Hellbound Knight",
+  ], min_count = 1 } },
+]
+summary = "All weapons you wield count as evil-aligned against DR, and any chaotic or lawful outsider damaged by your weapon must pass Fortitude DC (10 + damage dealt) or take 1d4 Charisma damage (mutually exclusive with Demonsworn Knight and Hellbound Knight)."
+page = 23
+
+# ------------------------------------------------------------------------------
+# Section 4: Initiate Feats (5, pp. 23–25)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Initiate of Ghaunadaur"
+name = "Initiate of Ghaunadaur"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 3 } }], min_count = 1 } },
+  { deity = { names = ["Ghaunadaur"], min_count = 1 } },
+]
+summary = "Req: Cleric 3rd, patron Ghaunadaur. Rebuke or command oozes (3 + Cha mod)/day as an evil Cleric rebukes undead (Su); add to Cleric spell list: 1st corrosive grasp, 2nd blindsight, 3rd amorphous form, 5th slime hurl, 7th mantle of the slime lord."
+page = 23
+
+[[feats]]
+id = "Initiate of Gruumsh"
+name = "Initiate of Gruumsh"
+feat_types = ["Initiate"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Orc" }, { kind = "name", value = "Half-Orc" }, { kind = "subtype", value = "Orc" }], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 2 }], count = 1 } },
+  { deity = { names = ["Gruumsh"], min_count = 1 } },
+]
+summary = "Req: Orc or Half-Orc, 2nd-level divine spells, patron Gruumsh. 1/day cast a prepared cure spell or spontaneous inflict spell as a swift action; add to 1 divine class spell list: 2nd battle line, 3rd bloodspear, 5th pocket cave, 6th eyebite, 7th waves of exhaustion."
+page = 24
+
+[[feats]]
+id = "Initiate of Kossuth"
+name = "Initiate of Kossuth"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 3 } }], min_count = 1 } },
+  { deity = { names = ["Kossuth"], min_count = 1 } },
+]
+summary = "Req: Cleric 3rd, patron Kossuth. Fire elementals you conjure via summon monster gain +2 HP per HD; add to Cleric spell list: 2nd Aganazzar's scorcher (scorch), 4th fire stride, 5th shroud of flame, 8th incendiary cloud."
+page = 24
+
+[[feats]]
+id = "Initiate of Shar"
+name = "Initiate of Shar"
+feat_types = ["Initiate"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+  { deity = { names = ["Shar"], min_count = 1 } },
+]
+summary = "Req: 1st-level divine spells, patron Shar. Bluff and Hide become permanent class skills; add to 1 divine class spell list: 1st disguise self, 3rd crushing despair, 4th armor of darkness, 5th darkbolt."
+page = 24
+
+[[feats]]
+id = "Initiate of Varae"
+name = "Initiate of Varae"
+feat_types = ["Initiate"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Extaminaar" }], min_count = 1 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 3 } }], min_count = 1 } },
+  { deity = { names = ["Varae"], min_count = 1 } },
+]
+summary = "Req: Extaminaar, Cleric 3rd, patron Varae. 1/day (std action, 1 min/character lvl) sheathe skin in emerald scales that negate magic missile and walk freely through walls of force (Su); add to Cleric list: 2nd blinding spittle, 4th serpent arrow, 6th veil, 8th animal shapes (snakes only)."
+page = 25

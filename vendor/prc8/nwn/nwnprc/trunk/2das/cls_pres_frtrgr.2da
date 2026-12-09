@@ -1,0 +1,12 @@
+2DA V2.0
+
+     LABEL           ReqType ReqParam1           ReqParam2 
+0    Base_Attack     BAB     6                   ****      
+1    Intimidate      SKILL   24                  4         
+2    Power_Attack    FEAT    28                  ****      
+3    ImpStrike       FEAT    21                  ****      
+4    FrozenBerserker FEAT    24039               ****      
+5    ScriptVar       VAR     PRC_AllowFrostRager 0         
+6    Lore            SKILL   7                   4         
+7    Rage            FEATOR  293                 ****      
+8    DrunkenRage     FEATOR  4031                ****      

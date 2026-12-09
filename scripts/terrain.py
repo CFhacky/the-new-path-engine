@@ -60,6 +60,21 @@ def crossed_reach_exit(start, end, center, reach):
     return span[1]
 
 
+# Concealment from areas. An "obscuring" zone (Fog Cloud, Obscuring Mist,
+# Solid Fog) blocks sight through it beyond 5 feet, total concealment; a
+# creature seen through it within 5 feet has concealment, a 20% miss chance
+# (OpenTemple SpellEffectCallbacks2.cs:707-722 Fog Cloud and :1534-1549
+# Obscuring Mist: 20 at 5 feet or less, else 50; roster.Turn.concealment).
+# A "solid_fog" zone holds a creature that moves from inside it to 5 feet
+# of speed (OpenTemple SpellEffectCallbacks.cs:4293-4301,
+# solidFogMoveRestriction caps both movement speeds at 5; roster.Turn.fogbound).
+OBSCURING = "obscuring"
+OBSCURED_REACH = 5
+OBSCURED_CHANCE = 20
+SOLID_FOG = "solid_fog"
+SOLID_FOG_SPEED = 5
+
+
 def active(zones, turn):
     return [z for z in zones if z.get("start", 1) <= turn <= z.get("end", math.inf)]
 
@@ -75,6 +90,27 @@ def within_cone(origin, aim, point, length):
             and projection >= axis_length * distance / math.sqrt(2))
 
 
+# LINE_AREA (abilities.validate_effect): a line is 5 feet wide unless its
+# effect gives "line_width".
+LINE_WIDTH = 5
+
+
+def within_line(origin, aim, point, length, width=LINE_WIDTH):
+    """Point model of a line ``width`` feet wide from origin toward aim,
+    ``length`` feet long, with Euclidean distance."""
+    axis = [b - a for a, b in zip(origin, aim)]
+    offset = [b - a for a, b in zip(origin, point)]
+    axis_length = math.hypot(*axis)
+    distance = math.hypot(*offset)
+    projection = sum(a * b for a, b in zip(axis, offset))
+    if not axis_length > 0 or projection < 0:
+        return False
+    along = projection / axis_length
+    across = distance * distance - along * along
+    half = width / 2
+    return along <= length and across <= half * half
+
+
 def tags(zones, p):
     return {tag for z in zones if interval(p, p, z) for tag in z["tags"]}
 
@@ -82,10 +118,31 @@ def tags(zones, p):
 def validate(zones):
     for z in zones:
         require(
-            set(z) <= {"min", "max", "tags", "start", "end", "radius"}
+            set(z) <= {"min", "max", "tags", "start", "end", "radius", "owner", "effects", "pulse",
+                       "enter", "drift", "away", "seek"}
             and all(x <= y for x, y in zip(point(z["min"]), point(z["max"]))),
             "invalid zone",
         )
+        if set(z) & {"owner", "effects", "pulse", "enter", "drift", "away", "seek"}:
+            # A persistent area (roster.Turn.area): its caster's index and
+            # the effects it applies each round, on a sphere with a lifetime.
+            require(
+                type(z.get("owner")) is int and z["owner"] >= 0
+                and isinstance(z.get("effects"), list) and z["effects"]
+                and all(isinstance(e, dict) and e.get("target") == "other"
+                        and e.get("op") in ("energy", "mod", "entangle") for e in z["effects"])
+                and "radius" in z and "start" in z and "end" in z
+                and z.get("pulse", "occupant") == "occupant"
+                and z.get("enter", "each") in ("each", "turn")
+                # A drifting area carries where its caster stood when it
+                # was cast; drift and seek are whole feet.
+                and ("drift" in z) == ("away" in z)
+                and not ("drift" in z and "seek" in z)
+                and all(type(z.get(k, 1)) is int and z.get(k, 1) >= 1 for k in ("drift", "seek")),
+                "invalid persistent area",
+            )
+            if "away" in z:
+                point(z["away"])
         require(
             isinstance(z["tags"], list) and all(isinstance(t, str) for t in z["tags"]),
             "invalid tags",
@@ -94,7 +151,8 @@ def validate(zones):
             require(
                 type(z["radius"]) in (int, float)
                 and z["radius"] > 0
-                and all(h - l == 2 * z["radius"] for l, h in zip(z["min"], z["max"])),
+                # A moved area's corners are shifted floats (roster.Turn.move_area).
+                and all(abs(h - l - 2 * z["radius"]) <= 1e-6 for l, h in zip(z["min"], z["max"])),
                 "invalid sphere",
             )
         require(1 <= z.get("start", 1) <= z.get("end", math.inf), "invalid zone lifetime")
@@ -127,6 +185,8 @@ def visible(zones, x, y):
     if y.get("invisible"):
         return False
     blocked = {"fog"}
+    if distance > OBSCURED_REACH:
+        blocked.add(OBSCURING)
     if distance > x.get("darkvision", -1) and not all("light" in tags(zones, p) for p in (a, b)):
         blocked.add("dark")
     return distance <= x.get("sight", math.inf) and clear(zones, a, b, blocked)

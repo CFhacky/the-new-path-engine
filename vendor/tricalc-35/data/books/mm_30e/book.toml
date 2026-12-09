@@ -1,0 +1,14 @@
+format = "gladius.book"
+id = "mm_30e"
+title = "Monster Manual - Core Rulebook III v.3.0"
+zh_title = "怪物图鉴 v.3.0"
+publisher = "Wizards of the Coast"
+edition = "3.0e"
+tier = "wotc_legacy"
+stage = "rewritten"
+bahamut_pcc = "data/3e/wizards_of_the_coast/core/monster_manual/_monster_manual.pcc"
+includes = [
+  "monster_feats_and_templates_30e.toml",
+  "monsters_30e_a_l.toml",
+  "monsters_30e_m_z.toml",
+]

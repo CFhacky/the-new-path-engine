@@ -1,0 +1,5702 @@
+{
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Ballistic Attack": {
+  "sha256": "19de73e74af6be4e5582e634dbb039fd684f035b6069e50c23e82804f8593cfb",
+  "rule": {
+   "time": "main",
+   "cost": {
+    "psp": 5
+   },
+   "effects": [
+    {
+     "op": "check",
+     "modifier": "$power_score",
+     "dc": 21,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": "$attack",
+       "dice": "1d6",
+       "bonus": 0,
+       "fury": false,
+       "ranged": true,
+       "max_range": 90
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "power_score",
+    "input": "power_score"
+   },
+   {
+    "name": "attack",
+    "input": "attack"
+   }
+  ],
+  "activation": "psionic",
+  "scope": "power check, then a ranged attack with a hurled object of 1 lb or less",
+  "pools": {
+   "psp": {
+    "max": 100,
+    "reset": "day"
+   }
+  },
+  "omitted": [
+   "a power check equal to the score deals 1d12",
+   "a roll of 20 hurls the object at the psionicist"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Biofeedback": {
+  "sha256": "508b3469af09cec157e54c137baf0e9325336b6ed13eab14e964503873fbd8d7",
+  "rule": {
+   "time": "main",
+   "cost": {
+    "psp": 9
+   },
+   "effects": [
+    {
+     "op": "check",
+     "modifier": "$power_score",
+     "dc": 21,
+     "effects": [
+      {
+       "op": "mod",
+       "stat": "dr",
+       "value": 2,
+       "until": "end",
+       "turns": 2,
+       "group": "biofeedback.dr"
+      },
+      {
+       "op": "mod",
+       "stat": "ac",
+       "value": 1,
+       "until": "end",
+       "turns": 2,
+       "group": "biofeedback.ac"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "power_score",
+    "input": "power_score"
+   }
+  ],
+  "activation": "psionic",
+  "scope": "the psionicist: 2 fewer points from each physically injuring attack (a dr modifier) and AC 1 better; this round and the next (initial cost 6 + one round's maintenance 3)",
+  "pools": {
+   "psp": {
+    "max": 100,
+    "reset": "day"
+   }
+  },
+  "omitted": [
+   "a power check equal to the score improves AC by 3",
+   "a roll of 20 costs 10% of hit points",
+   "maintenance past the next round (recast to renew)"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Cell Adjustment": {
+  "sha256": "bbb677d88d6562823fccf434208910a92b361118945f49bc15ad0ff5e78458f9",
+  "rule": {
+   "time": "main",
+   "cost": {
+    "psp": 25
+   },
+   "effects": [
+    {
+     "op": "check",
+     "modifier": "$power_score",
+     "dc": 21,
+     "effects": [
+      {
+       "op": "heal",
+       "value": 4
+      }
+     ]
+    }
+   ],
+   "living_self": true
+  },
+  "params": [
+   {
+    "name": "power_score",
+    "input": "power_score"
+   }
+  ],
+  "activation": "psionic",
+  "scope": "heal 4 hit points (5 PSPs per point, plus the initial 5)",
+  "pools": {
+   "psp": {
+    "max": 100,
+    "reset": "day"
+   }
+  },
+  "omitted": [
+   "curing disease",
+   "a power check equal to the score heals 10 for 5 PSPs",
+   "healing another creature by touch (the rule heals the psionicist)"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Combat Mind": {
+  "sha256": "6b296ea611d8e4d58523f7e708b971e4c529dccc71ccb14fb2e7f47759588f7e",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "initiative",
+     "value": 1,
+     "until": "encounter",
+     "group": "combat_mind.initiative"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "psionic",
+  "scope": "the psionicist with the power maintained when initiative is rolled: initiative 1 better (the sheet pays the 5 PSPs and makes the power check before the fight)",
+  "omitted": [
+   "the bonus for the psionicist's whole side (the rule applies to the psionicist)",
+   "a power check equal to the score gives +1 AC",
+   "a roll of 20 gives the side a 1-point initiative penalty",
+   "PSP cost and maintenance (paid before initiative)"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Displacement": {
+  "sha256": "bf85e5d5b2cd55fed71bf7156848ba8e33844744862041621bd300a92d86c6ad",
+  "rule": {
+   "time": "main",
+   "cost": {
+    "psp": 9
+   },
+   "effects": [
+    {
+     "op": "check",
+     "modifier": "$power_score",
+     "dc": 21,
+     "effects": [
+      {
+       "op": "mod",
+       "stat": "ac",
+       "value": 2,
+       "until": "end",
+       "turns": 2,
+       "group": "displacement"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "power_score",
+    "input": "power_score"
+   }
+  ],
+  "activation": "psionic",
+  "scope": "the psionicist; this round and the next (initial cost 6 + one round's maintenance 3)",
+  "pools": {
+   "psp": {
+    "max": 100,
+    "reset": "day"
+   }
+  },
+  "omitted": [
+   "a power check equal to the score gives +4",
+   "maintenance past the next round (recast to renew)"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Graft Weapon": {
+  "sha256": "0970045abfed510fb39740c524458b20c899296562b24fa27dcd47d443c18464",
+  "rule": {
+   "time": "main",
+   "cost": {
+    "psp": 11
+   },
+   "effects": [
+    {
+     "op": "check",
+     "modifier": "$power_score",
+     "dc": 21,
+     "effects": [
+      {
+       "op": "mod",
+       "stat": "accuracy",
+       "value": 1,
+       "until": "end",
+       "turns": 2,
+       "group": "graft.accuracy"
+      },
+      {
+       "op": "mod",
+       "stat": "bonus",
+       "value": 1,
+       "until": "end",
+       "turns": 2,
+       "group": "graft.bonus"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "power_score",
+    "input": "power_score"
+   }
+  ],
+  "activation": "psionic",
+  "scope": "the psionicist's grafted one-handed melee weapon; this round and the next (initial cost 10 + one round's maintenance 1)",
+  "pools": {
+   "psp": {
+    "max": 100,
+    "reset": "day"
+   }
+  },
+  "omitted": [
+   "a power check equal to the score gives +4",
+   "a roll of 20 weakens the weapon",
+   "maintenance past the next round (recast to renew)"
+  ]
+ },
+ "ad2e_spell|FOR2 Drow of the Underdark (2e)|Acid Bolt": {
+  "sha256": "f5fdfd477257e42e1efa8b187a659066773fef18772f39b91bf72065febfabbc",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$attack",
+     "dice": "4d4",
+     "bonus": 0,
+     "damage_kind": "acid",
+     "fury": false,
+     "ranged": true,
+     "max_range": 600
+    }
+   ],
+   "manual": true,
+   "verbal": true
+  },
+  "params": [
+   {
+    "name": "attack",
+    "input": "attack"
+   }
+  ],
+  "activation": "spell",
+  "scope": "ranged attack roll for a direct hit on one creature within 200 yards: 4d4 acid",
+  "needs_cost": true,
+  "omitted": [
+   "2d4 splash damage to creatures within the 20-foot danger zone",
+   "further damage on later rounds after a direct hit (the row's text breaks off)",
+   "saving throws for items worn or carried"
+  ]
+ },
+ "ad2e_spell|FOR2 Drow of the Underdark (2e)|Spellsong": {
+  "sha256": "3f479386c4d16ef0c87b96595009fe8d6b4b146b5684090abc59d37de1163596",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "heal",
+     "value": "1d4+1"
+    }
+   ],
+   "manual": true,
+   "verbal": true
+  },
+  "params": [],
+  "activation": "spell",
+  "scope": "healing form: the caster regains 1d4+1 hit points",
+  "needs_cost": true,
+  "omitted": [
+   "casting any clerical spell of 5th level or less",
+   "recalling a spell cast in the last 48 hours",
+   "restoring a lost level",
+   "healing a touched creature (the rule heals the caster)",
+   "choral additions by other priestesses of Eilistraee"
+  ]
+ },
+ "ad2e_spell|FOR5 Elves of Evermeet (2e)|Sunbolt": {
+  "sha256": "33a2f9fe1bb65b8ac4664985c61b2e2cc0690a8393da12c8c1357fa31bb8ad97",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "energy",
+     "value": "$damage",
+     "kind": "sunlight",
+     "target": "other",
+     "radius": 30,
+     "center": "other",
+     "max_range": "$range"
+    }
+   ],
+   "manual": true,
+   "verbal": true,
+   "needs_sight": true
+  },
+  "params": [
+   {
+    "name": "damage",
+    "input": "level",
+    "dice": "d4"
+   },
+   {
+    "name": "range",
+    "input": "level",
+    "times": 30,
+    "plus": 30
+   }
+  ],
+  "activation": "spell",
+  "scope": "burst on a living target in range; no save against the damage",
+  "needs_cost": true,
+  "omitted": [
+   "target and onlookers save vs. spells or are blinded 2d4 rounds",
+   "double damage against undead",
+   "the high-magic effects roll"
+  ]
+ },
+ "ad2e_spell|Menzoberranzan Boxed Set (2e)|Spidercloak Armor": {
+  "sha256": "1b9be1f61db846260acb2d727b57f5fcd28fbcdbfd73e001f00d46f0d48d94f7",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 4,
+     "until": "end",
+     "turns": "$turns",
+     "group": "spidercloak"
+    }
+   ],
+   "manual": true,
+   "verbal": true
+  },
+  "params": [
+   {
+    "name": "turns",
+    "input": "level",
+    "plus": 4
+   }
+  ],
+  "activation": "spell",
+  "scope": "the caster; 4 rounds + 1 round per level",
+  "needs_cost": true,
+  "omitted": [
+   "a further +1 AC on even rounds (the rule applies the guaranteed +4)",
+   "+1 to saves on even rounds",
+   "casting time 5"
+  ]
+ },
+ "ad2e_spell|Ravenloft Campaign Setting (2e)|Aura of Discomfort": {
+  "sha256": "ca3872ba7e64d30ae0888cd98f32af31af9c7ebb0f2641ed9bfa58631ee94f6c",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "accuracy",
+     "value": -1,
+     "target": "other",
+     "until": "encounter",
+     "group": "discomfort.accuracy"
+    },
+    {
+     "op": "mod",
+     "stat": "fort",
+     "value": -1,
+     "target": "other",
+     "until": "encounter",
+     "group": "discomfort.fort"
+    },
+    {
+     "op": "mod",
+     "stat": "ref",
+     "value": -1,
+     "target": "other",
+     "until": "encounter",
+     "group": "discomfort.ref"
+    },
+    {
+     "op": "mod",
+     "stat": "will",
+     "value": -1,
+     "target": "other",
+     "until": "encounter",
+     "group": "discomfort.will"
+    }
+   ],
+   "manual": true,
+   "verbal": true
+  },
+  "params": [],
+  "activation": "spell",
+  "scope": "creature touched; no saving throw",
+  "needs_cost": true,
+  "omitted": [
+   "delivered by touch (no touch attack is rolled)",
+   "ability checks -1"
+  ]
+ },
+ "dnd5e_item|Baldur's Gate: Descent into Avernus (5e)|FANE-EATER": {
+  "sha256": "eb47397339433b9e51407aa82cbb70f73945dc3bfb7a85253d387a56b7b7d890",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d8",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 3
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 3
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic battleaxe: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Battleaxe",
+  "omitted": [
+   "natural 20: extra 2d8 necrotic and healing"
+  ]
+ },
+ "dnd5e_item|Baldur's Gate: Descent into Avernus (5e)|MATALOTOK": {
+  "sha256": "33b8acea060cf40c387c540d5ea7a538739edd405c855c9e5056d27390efa7b3",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d8",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand",
+     "on_hit": [
+      {
+       "op": "energy",
+       "value": "3d6",
+       "kind": "cold",
+       "target": "other",
+       "radius": 30
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack"
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus"
+   }
+  ],
+  "activation": "attack",
+  "base": "Warhammer",
+  "scope": "legendary warhammer: the wielder's attack and damage bonus (the row states no magic bonus); 1d8 bludgeoning, and each hit radiates 3d6 cold to each other creature within 30 feet",
+  "omitted": [
+   "immunity to cold damage while holding it (the wielder is not hurt by its own burst)",
+   "the burst also fires when the hammer deals damage other than by a hit"
+  ]
+ },
+ "dnd5e_item|Baldur's Gate: Descent into Avernus (5e)|OBSIDIAN FLINT DRAGON PLATE": {
+  "sha256": "bd2fa883452475b9a2c59a24252f913e0dcc397161fb6a77e4e4f08500ee9494",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 2,
+     "until": "encounter",
+     "group": "codex.obsidian flint dragon plate.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "magic bonus over plate",
+  "omitted": [
+   "poison resistance",
+   "advantage against grapples",
+   "the armour's own AC (the sheet's)"
+  ]
+ },
+ "dnd5e_item|Baldur's Gate: Descent into Avernus (5e)|SHIELD OF THE HIDDEN LORD": {
+  "sha256": "cc5a1e8081ef8a1858d1d9d5ee1e805a520344785528b07f1d20b8794db015f8",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 2,
+     "until": "encounter",
+     "group": "codex.shield of the hidden lord.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "magic bonus over the shield",
+  "omitted": [
+   "fire resistance",
+   "sentience and spells",
+   "the shield's own AC (the sheet's)"
+  ]
+ },
+ "dnd5e_item|Baldur's Gate: Items and Encounters (5e, 3pp)|Blade of Illithid's Erudition": {
+  "sha256": "84751cf7228ad0dd6fa4350428682d7f3c0d7bc778d203b7de4eee06a5ecb659",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d4",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "light"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 1
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 1
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic dagger: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Dagger",
+  "omitted": [
+   "+4 against mind flayers and intellect devourers"
+  ]
+ },
+ "dnd5e_item|Baldur's Gate: Items and Encounters (5e, 3pp)|Gar's Shell-Shard": {
+  "sha256": "cf4c9d719154f0bcc7581f985e17799001ffb4d82118b5981a0bad997ba82a28",
+  "rule": {
+   "time": "before",
+   "when": "would_hit",
+   "prepared": true,
+   "effects": [
+    {
+     "op": "dodge_ac",
+     "value": 4
+    }
+   ]
+  },
+  "params": [],
+  "activation": "reaction",
+  "scope": "reaction when an attack would hit",
+  "omitted": [
+   "the +4 AC lasts until the start of the user's next turn (the rule applies it to the triggering attack)",
+   "shatters on a d20 of 10 or less after each use"
+  ]
+ },
+ "dnd5e_item|Baldur's Gate: Items and Encounters (5e, 3pp)|Knight": {
+  "sha256": "66faf8116a56416121464f6ede82ad19b159ff0b67d6519a0c0cfbc71279df46",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d4",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "light",
+     "by_type": [
+      {
+       "alignments": [
+        "evil"
+       ],
+       "effect": {
+        "op": "profile",
+        "accuracy": "$accuracy",
+        "dice": "1d4",
+        "bonus": "$bonus",
+        "critical": 20,
+        "multiplier": 2,
+        "power_category": "light",
+        "riders": [
+         {
+          "kind": "radiant",
+          "value": "2d6"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 0
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 0
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic dagger: the wielder's attack and damage bonus; +2d6 radiant on a hit against an evil creature (alignment by_type branch)",
+  "base": "Dagger",
+  "omitted": [
+   "4 charges: 2 to heal 2d8 and cure disease and poison by touch, 4 to teleport up to 1 mile",
+   "attunement by a good creature"
+  ]
+ },
+ "dnd5e_item|Chains of Asmodeus (5e, 3pp)|All Things": {
+  "sha256": "00824044decdd9e22921b87c67c09cbaba7fcec4ac98b9118de7a5d438abc5b2",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "spell_dc",
+     "value": 3,
+     "until": "encounter",
+     "group": "codex.all things.spell_dc"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "+3 to the DC of the wearer's save effects (spell_dc); not with a sheet DC that already counts it",
+  "omitted": [
+   "+3 the spell attack bonus (needs primitive: spell attack roll modifier; the sheet's spell attack total)",
+   "spellbook and arcane focus",
+   "random properties",
+   "The Soul Trade and Mammon's Tax (not fight rules)"
+  ]
+ },
+ "dnd5e_item|Chains of Asmodeus (5e, 3pp)|Amulet of the Inferno": {
+  "sha256": "f167bdb3106371b6309dab4c250bb47607797e2189daa10d97c254be6b88381d",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "spell_dc",
+     "value": 3,
+     "until": "encounter",
+     "group": "codex.amulet of the inferno.spell_dc"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "+3 to the DC of the wearer's save effects (spell_dc); not with a sheet DC that already counts it",
+  "omitted": [
+   "+3 the spell attack bonus (needs primitive: spell attack roll modifier; the sheet's spell attack total)",
+   "random properties",
+   "Infernal Fire: the wearer's magical fire becomes Hellfire (ignores fire resistance and immunity)",
+   "Raging Inferno and the further text (casting spells from the item)"
+  ]
+ },
+ "dnd5e_item|Chains of Asmodeus (5e, 3pp)|Bracers of Asmodeus": {
+  "sha256": "6601b71be2d0653d17432b52b556ca2f3dc611773145659b98a77f4f297cb0f0",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 2,
+     "until": "encounter",
+     "group": "codex.bracers of asmodeus.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "only with no armour or shield (the sheet's responsibility)",
+  "omitted": [
+   "3d10 necrotic when declining a selfish gain (not a combat trigger)"
+  ]
+ },
+ "dnd5e_item|Chains of Asmodeus (5e, 3pp)|Infernal Amulet": {
+  "sha256": "350e3ff9821e2f84b3ae4942e3b3db121d682ac0b97f165502280850580be8a8",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "spell_dc",
+     "value": 2,
+     "until": "encounter",
+     "group": "codex.infernal amulet.spell_dc"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "+2 to the DC of the wearer's save effects (spell_dc); not with a sheet DC that already counts it",
+  "omitted": [
+   "+2 the spell attack bonus (needs primitive: spell attack roll modifier; the sheet's spell attack total)",
+   "spellcasting focus",
+   "curse: disadvantage on Strength saving throws and Strength checks (needs primitive: advantage or disadvantage)"
+  ]
+ },
+ "dnd5e_item|Chains of Asmodeus (5e, 3pp)|Ranseur of Torture": {
+  "sha256": "3635f65bf5aa87cf7c220b4b57808e75b1c1004257b7d08f5aafffa7c59ffbe6",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "2d10",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "two_hand"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 3
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 3
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic pike: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Pike",
+  "omitted": [
+   "extra 1d10 necrotic against good creatures",
+   "damage heals only by magic"
+  ]
+ },
+ "dnd5e_item|Chains of Asmodeus (5e, 3pp)|Scourge of Shadow": {
+  "sha256": "e171fcad147406a7410a16f9c9219ae719ae290e546d76764ad1995d2bef0993",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "3d4",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 3
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 3
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic whip: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Whip",
+  "omitted": [
+   "extra 4d4 necrotic against good creatures",
+   "critical upgrade"
+  ]
+ },
+ "dnd5e_item|Chains of Asmodeus (5e, 3pp)|Stygian Spear": {
+  "sha256": "f4cfb7a2f3e0e9a2a8a38d6feeda144eb1ea680ca8a3a92d7f314e01399b2368",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d6",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 2
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 2
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic spear: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Spear",
+  "omitted": [
+   "thrown: one extra damage die",
+   "disadvantage with other weapons",
+   "natural 1 retargets the nearest ally"
+  ]
+ },
+ "dnd5e_item|Chains of Asmodeus (5e, 3pp)|Sword of Retribution": {
+  "sha256": "fa5f73f3ddc24e53a18ab685764b0aeefe434eee413d20270716243f890ceeec",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d8",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 3
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 3
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic longsword: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Longsword",
+  "omitted": [
+   "lost hit points only return by rest",
+   "disadvantage with other weapons",
+   "sword: compiled as a longsword"
+  ]
+ },
+ "dnd5e_item|Chains of Asmodeus (5e, 3pp)|Wrought-Iron Tower": {
+  "sha256": "69a88ea5772d097d1fdac891a9729081e8a1cf3e5e38fbac8af5c3b7c8cf655e",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d8",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 3
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 3
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic warhammer: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Warhammer",
+  "omitted": [
+   "+2 AC and saves while attuned",
+   "damage type conversion",
+   "extra 3d6 fire against good creatures"
+  ]
+ },
+ "dnd5e_item|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Banesword": {
+  "sha256": "de0801197401afabb7d5e659e6950d1b921c79f118c5285d2c1a6cc66aee3e67",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d8",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 1
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 1
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic longsword: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Longsword",
+  "omitted": []
+ },
+ "dnd5e_item|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Booster Hook": {
+  "sha256": "ab1d66ffa6cb360cc877628bed9c1af9d42c174d1b93662a85b71086f92100d7",
+  "rule": {
+   "time": "main",
+   "cost": {
+    "Booster Hook": 1
+   },
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$attack",
+     "dice": "1d10",
+     "bonus": "$mod",
+     "critical": 20,
+     "multiplier": 2,
+     "ranged": true,
+     "max_range": 60
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "attack",
+    "input": "attack"
+   },
+   {
+    "name": "mod",
+    "input": "mod"
+   }
+  ],
+  "activation": "item",
+  "pools": {
+   "Booster Hook": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
+  "scope": "1 charge: ranged attack with the hook (proficient), 1d10 + Dexterity modifier piercing on a hit; the sheet's attack total and Dexterity modifier",
+  "omitted": [
+   "on a hit, a DC 15 Strength save or the target is pulled 20 feet (a Strength save is a gap; no forced movement)",
+   "a bonus-action melee attack if the pull brings the target adjacent",
+   "firing at a point to pull the user 60 feet without provoking",
+   "Large or smaller targets only"
+  ]
+ },
+ "dnd5e_item|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Determination": {
+  "sha256": "a9ab4d45ea7346ce788b13d3eb84af1ea65412caa4f37c548fb03fa0f347bc78",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d8",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 3
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 3
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic longsword: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Longsword",
+  "omitted": [
+   "extra 1d8 slashing on ranged hits",
+   "light and spells"
+  ]
+ },
+ "dnd5e_item|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Fleshshifter Armor": {
+  "sha256": "bfb39e306225b99a433f0c29e63f30464b5e8380844d42a2f579f9949c05df04",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.fleshshifter armor.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "magic bonus over leather",
+  "omitted": [
+   "charges"
+  ]
+ },
+ "dnd5e_item|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Grim Defender": {
+  "sha256": "44f263cdb525d5260be5ac6c8de052bcdb883b2f9aa3d39e455fd9cc2c8a82e2",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.grim defender.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "magic bonus over a breastplate",
+  "omitted": [
+   "once per day redirect melee damage"
+  ]
+ },
+ "dnd5e_item|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Harrow Rod": {
+  "sha256": "ffeb0a9598cd7a823cbe167ff6e3fe49f471b5aef4b647a97557cff9dd15f730",
+  "rule": {
+   "time": "main",
+   "cost": {
+    "Harrow Rod": 1
+   },
+   "effects": [
+    {
+     "op": "energy",
+     "value": "6d6",
+     "kind": "acid",
+     "target": "other",
+     "save": "ref",
+     "dc": 15,
+     "cone": 30,
+     "half": true
+    }
+   ],
+   "needs_sight": true
+  },
+  "params": [],
+  "activation": "item",
+  "pools": {
+   "Harrow Rod": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
+  "scope": "30-foot cone, 3 charges a day",
+  "omitted": []
+ },
+ "dnd5e_item|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Namara": {
+  "sha256": "d88b80efa126aec91a75bc2870f6554c1df78b62cb71d4bb3490ddd28bc158dd",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d8",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 2
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 2
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic longsword: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Longsword",
+  "omitted": []
+ },
+ "dnd5e_item|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Rod of Terror": {
+  "sha256": "e3c3ce65e0cf0929eafc01fc8b773dfe1fd719aeb0544c49e523e7b6556e11fe",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d6",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 1
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 1
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic mace: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Mace",
+  "omitted": [
+   "frightened on a hit (DC 15 Wisdom)"
+  ]
+ },
+ "dnd5e_item|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Scepter of the Tyrant’s Eye": {
+  "sha256": "9ac3e1e2677e7b45c9a644378516abbe53a3b049dec92b8721242217debaa94f",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d6",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand",
+     "riders": [
+      {
+       "kind": "psychic",
+       "value": "2d6"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 3
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 3
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic mace: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Mace",
+  "omitted": [
+   "soul-trapping saves",
+   "spell attack power"
+  ]
+ },
+ "dnd5e_item|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Staff of Malice": {
+  "sha256": "74b676e462951aa04250ae7afcfeeccf50d3851d4bf261e4df7d71071469a5b5",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d6",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 2
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 2
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic quarterstaff: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Quarterstaff",
+  "omitted": [
+   "charges"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Abyssal Sigil Ring": {
+  "sha256": "35978dba0dac2abc36413166ebfbc5e3b2eaa3db62b823eedbf736b8c71fdb28",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "bonus",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.abyssal sigil ring.bonus"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "while worn, for the encounter",
+  "omitted": [
+   "reaction: extra 1d6 fire on a melee hit, proficiency-bonus times per day"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Abyssal Warding Shield": {
+  "sha256": "79ef44f2ff317919de57302486ec4e74857f5940aeabeb56ea506ddd481b7fb5",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 2,
+     "until": "encounter",
+     "group": "codex.abyssal warding shield.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "magic bonus over the shield",
+  "omitted": [
+   "immune to blinded",
+   "three times per day blinding (DC 15 Wisdom)",
+   "the shield's own AC (the sheet's)"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Aegis of the Fallen Seraph": {
+  "sha256": "fa45df2403d9b81a1c2cf31adf720ba4983874316f1072a8699706d22298af61",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 4,
+     "until": "encounter",
+     "group": "codex.aegis of the fallen seraph.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "magic bonus over the shield",
+  "omitted": [
+   "advantage on saves against magic",
+   "barrier",
+   "the shield's own AC (the sheet's)"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Amulet of Demonic Power": {
+  "sha256": "389148af59b5f857ec3d67df253f5075cb088b2ae72c9f3fbefa29eeccaf770c",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "spell_dc",
+     "value": 2,
+     "until": "encounter",
+     "group": "codex.amulet of demonic power.spell_dc"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "+2 to the DC of the wearer's save effects (spell_dc); not with a sheet DC that already counts it",
+  "omitted": [
+   "+2 the spell attack bonus (needs primitive: spell attack roll modifier; the sheet's spell attack total)",
+   "abyssal maelstrom once a day (casting a spell from an item)"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Amulet of the Dark Pact": {
+  "sha256": "f72397bd824af3ac80c931edbf35d7185a93be230bd5589c2e15cff7b5eb54a4",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "fort",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.amulet of the dark pact.fort"
+    },
+    {
+     "op": "mod",
+     "stat": "ref",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.amulet of the dark pact.ref"
+    },
+    {
+     "op": "mod",
+     "stat": "will",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.amulet of the dark pact.will"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "while worn, for the encounter",
+  "omitted": [
+   "+2 spell attack and save DC (sheet parameters)",
+   "disadvantage for charmed or frightened targets"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Armor of Fiendish Might": {
+  "sha256": "d832cad6ee8fddce150fe6d2ba51bb99b928a61dbe07a26b9b2ec7c55d5671d8",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.armor of fiendish might.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "magic bonus over plate",
+  "omitted": [
+   "fire resistance",
+   "once per day +1 to attacks, saves and AC for 1 minute",
+   "the armour's own AC (the sheet's)"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Axe of the Infernal Ravager": {
+  "sha256": "3c6bfd2090380fe52fe8e58fd4bc34a37ba425fbbb34f6eff48cb9e008a69112",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d12",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "two_hand",
+     "riders": [
+      {
+       "kind": "fire",
+       "value": "2d6"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 3
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 3
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic greataxe: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Greataxe",
+  "omitted": [
+   "fire and slashing cone"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Blade of Bone and Wrath": {
+  "sha256": "644274ad55724ba0f56b4bfbdfc87bee11c4f2e106024e6fb4d10516cb7f41f5",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d8",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 1
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 1
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic longsword: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Longsword",
+  "omitted": [
+   "critical hit: extra 2d8 necrotic, temporary hit points, advantage",
+   "any sword: compiled as a longsword"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Blade of the Abyssal Tyrant": {
+  "sha256": "0a56153d747d952532ced8b729312ef214107daf30beb2130f0427ff31e13e1d",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d8",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand",
+     "riders": [
+      {
+       "kind": "necrotic",
+       "value": "3d6"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 3
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 3
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic longsword: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Longsword",
+  "omitted": [
+   "critical hit frightens and restrains",
+   "any sword: compiled as a longsword"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Blightfire Wand": {
+  "sha256": "84931418dbebfd2115754187e8e13db4dc8b02a9cb5db6b9b0919ec6f55fcb29",
+  "rule": {
+   "time": "main",
+   "cost": {
+    "Blightfire Wand": 1
+   },
+   "effects": [
+    {
+     "op": "energy",
+     "value": "$damage",
+     "kind": "necrotic",
+     "target": "other",
+     "save": "ref",
+     "dc": "$dc",
+     "max_range": 60
+    }
+   ],
+   "needs_sight": true
+  },
+  "params": [
+   {
+    "name": "dc",
+    "input": "dc",
+    "plus": 1
+   },
+   {
+    "name": "damage",
+    "input": "mod",
+    "times": 0,
+    "plus": 3,
+    "dice": "d10",
+    "bonus_input": "mod"
+   }
+  ],
+  "activation": "item",
+  "pools": {
+   "Blightfire Wand": {
+    "max": 5,
+    "reset": "day"
+   }
+  },
+  "scope": "casts blightfire with the wielder's DC + 1 and modifier, 5 charges",
+  "omitted": [
+   "regains 1d4 + 1 charges at dawn (pool resets in full)"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Bow of the Netherbound": {
+  "sha256": "c7feae5314f3b057de36a0247a1961e4dab534b5a5004c650b5374cc396e7f7f",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d8",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "ranged": true,
+     "max_range": 150,
+     "riders": [
+      {
+       "kind": "fire",
+       "value": "2d8"
+      },
+      {
+       "kind": "necrotic",
+       "value": "2d8"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 3
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 3
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic longbow: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Longbow",
+  "omitted": [
+   "once per turn prone (DC 20 Strength)"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Bracers of the Fiend": {
+  "sha256": "35be8fdd99b5be4e5f2fd538fb7ab7b03e459b5099cbd3b5453ed35dbcd9a51f",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 2,
+     "until": "encounter",
+     "group": "codex.bracers of the fiend.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "only while wearing no armour (the sheet's responsibility)",
+  "omitted": [
+   "unarmed strike 2d8 +3",
+   "twice per day Constitution save rider"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Cloak of the Abyssal Sovereign": {
+  "sha256": "999bdc1120b7fc013aba9e5028f27f7485f42cfb380d451b85357ace5032a849",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.cloak of the abyssal sovereign.ac"
+    },
+    {
+     "op": "mod",
+     "stat": "fort",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.cloak of the abyssal sovereign.fort"
+    },
+    {
+     "op": "mod",
+     "stat": "ref",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.cloak of the abyssal sovereign.ref"
+    },
+    {
+     "op": "mod",
+     "stat": "will",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.cloak of the abyssal sovereign.will"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "while worn, for the encounter",
+  "omitted": [
+   "advantage against demons; demons attack at disadvantage"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Dagger of Ash": {
+  "sha256": "55d3f0ab98e9ad01bfb3de77f7cffb2d75719d59c013564a599e7c973c1a5856",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d4",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "light"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 1
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 1
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic dagger: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Dagger",
+  "omitted": [
+   "twice per day ash cloud: blinded (DC 13 Dexterity)"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Darkhunter’s Blade": {
+  "sha256": "d24152fedcfd778e873b42564d303024eba25ddc1c0e392a8d87a4f738370558",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d6",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "light"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 1
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 1
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic shortsword: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Shortsword",
+  "omitted": [
+   "advantage against creatures relying on darkvision"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Demonblood Bow": {
+  "sha256": "911d08e60f5dbbf99c3405e0ad77441bd4d95b93a7cd48e96b378f2e87c3e65e",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d8",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "ranged": true,
+     "max_range": 150,
+     "riders": [
+      {
+       "kind": "necrotic",
+       "value": "1d6"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 1
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 1
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic longbow: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Longbow",
+  "omitted": [
+   "twice per day extra 3d6 necrotic and healing",
+   "fire and necrotic damage reduced by 2"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Demonhide Armor": {
+  "sha256": "60e3c3b920d9284d35f0eb941e71c5292031fd35814085344e4a78c6009c0981",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.demonhide armor.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "magic bonus over studded leather",
+  "omitted": [
+   "advantage on saves against charm and fear",
+   "the armour's own AC (the sheet's)"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Demonic Vambraces": {
+  "sha256": "25417f32cd73bd952d9bdfd8980515d238b2cd72a334cc40af92c7c6c55e79c6",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.demonic vambraces.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "only while wearing no armour (the sheet's responsibility)",
+  "omitted": [
+   "once per day reaction parry +4 AC"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Demon’s Maw": {
+  "sha256": "c207d56d8556ae758996753a68bb740e06d3a71f5a4a9f215a6a6a7ae672bb58",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d6",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 1
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 1
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic mace: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Mace",
+  "omitted": [
+   "critical hit restrain (DC 15 Constitution)",
+   "temporary hit points on a kill"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Devilish Flail": {
+  "sha256": "15ee6e0ba0e847f95405fe7f0bb5578df04428043961cc0ce2bc443ad0324db8",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d8",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand",
+     "riders": [
+      {
+       "kind": "fire",
+       "value": "1d6"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 1
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 1
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic flail: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Flail",
+  "omitted": [
+   "twice per day restrain (DC 15 Dexterity)"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Doomcall": {
+  "sha256": "5a36f9580cbb3d1c975246e670e3b267dc2bd1bbe7b0886d96097a4ae5ddd256",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "spell_dc",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.doomcall.spell_dc"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "+1 to the DC of the wearer's save effects (spell_dc); not with a sheet DC that already counts it",
+  "omitted": [
+   "+2 the spell attack bonus (needs primitive: spell attack roll modifier; the sheet's spell attack total)",
+   "once a day: attacks against the wielder have disadvantage for 1 minute (needs primitive: advantage or disadvantage)",
+   "10 charges of spells (casting a spell from an item)"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Fiendforged Armor": {
+  "sha256": "a2c95249d9a7eed7c5b4bc7f925e76217165c3d1dee285b0048f18543d0b68bd",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 3,
+     "until": "encounter",
+     "group": "codex.fiendforged armor.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "while worn, for the encounter",
+  "omitted": [
+   "fire and necrotic resistance",
+   "reaction heal at 0 hit points",
+   "the armour's own AC (the sheet's)"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Fiendish Flail": {
+  "sha256": "bd1db6a413fe7ceb646c083aa0919c4207927445af5d8a428bae74743cbacf36",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d8",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 1
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 1
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic flail: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Flail",
+  "omitted": [
+   "extra 1d4 bludgeoning on a hit (physical rider)",
+   "once per day 1d10 necrotic burst"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Fiendish Focus Rod": {
+  "sha256": "7edfc75481f925448d541b98e2ea723e682a6b4daeaf1f1802dc042f6fbed563",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "spell_dc",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.fiendish focus rod.spell_dc"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "+1 to the DC of the wearer's save effects (spell_dc); not with a sheet DC that already counts it",
+  "omitted": [
+   "+1 the spell attack bonus (needs primitive: spell attack roll modifier; the sheet's spell attack total)",
+   "extra necrotic damage equal to twice the spell's level on necrotic spells"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Fiend’s Hunger": {
+  "sha256": "a318ef76852d48750ff34e11c8858ff70b2683d15fa3d675688a9500e4c982fb",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d8",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand",
+     "riders": [
+      {
+       "kind": "necrotic",
+       "value": "1d8"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 3
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 3
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic longsword: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Longsword",
+  "omitted": [
+   "extra 2d8 force against fiends"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Grimoire of Fiendish Power": {
+  "sha256": "efde4285e86b3c8f3f9b87143a6d71b179dba6a3956ca05ce1ca5e7effc044b9",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "spell_dc",
+     "value": 2,
+     "until": "encounter",
+     "group": "codex.grimoire of fiendish power.spell_dc"
+    },
+    {
+     "op": "mod",
+     "stat": "fort",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.grimoire of fiendish power.fort"
+    },
+    {
+     "op": "mod",
+     "stat": "ref",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.grimoire of fiendish power.ref"
+    },
+    {
+     "op": "mod",
+     "stat": "will",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.grimoire of fiendish power.will"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "+2 to the DC of the wearer's save effects (spell_dc) and +1 to every saving throw (Fortitude, Reflex and Will); not with a sheet DC that already counts it",
+  "omitted": [
+   "+2 the spell attack bonus (needs primitive: spell attack roll modifier; the sheet's spell attack total)",
+   "spells once a day each (casting a spell from an item)",
+   "Fiendish Conduit and the further abilities"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Hellforged Buckler": {
+  "sha256": "b469391fae65049a7a1400aea05e73b5dea23e987b3466ccc0206bf73cfcc14d",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.hellforged buckler.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "magic bonus over the shield",
+  "omitted": [
+   "the shield's own AC (the sheet's)",
+   "retaliation fire (trigger not in the text)"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Hellforged Greatsword": {
+  "sha256": "9f2bbfb8ecf1ac18d04b6df2bc924f9403b77220ab779668b9ad5f005a5ff28a",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "2d6",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "two_hand",
+     "riders": [
+      {
+       "kind": "fire",
+       "value": "2d6"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 3
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 3
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic greatsword: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Greatsword",
+  "omitted": [
+   "fire wave on a kill"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Hellhound’s Fang Dagger": {
+  "sha256": "17b4de3b116f62387f42889b70be32e3b360e2e567c2b461a6651a510d754207",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d4",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "light",
+     "riders": [
+      {
+       "kind": "fire",
+       "value": "1d4"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 1
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 1
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic dagger: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Dagger",
+  "omitted": [
+   "ignite: a further 1d4 fire for 1 minute, once per day"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Hellish Boots": {
+  "sha256": "92425b1319bbe9b866c3d73476817eaf5a501d9e59329d68756b83a6829fcbb5",
+  "rule": {
+   "time": "swift",
+   "cost": {
+    "Hellish Boots": 1
+   },
+   "effects": [
+    {
+     "op": "energy",
+     "value": "2d6",
+     "kind": "fire",
+     "target": "other",
+     "save": "ref",
+     "dc": 13,
+     "radius": 10,
+     "half": true
+    }
+   ],
+   "needs_sight": true
+  },
+  "params": [],
+  "activation": "item",
+  "pools": {
+   "Hellish Boots": {
+    "max": 1,
+    "reset": "day"
+   }
+  },
+  "scope": "burst around the wearer, once per day",
+  "omitted": [
+   "knocked prone on a failed save"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Hellish Gloves": {
+  "sha256": "aa2b1350d1d4646fa2be08367638a8b1649c9017d4169ee385c68accf2ff6912",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "spell_dc",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.hellish gloves.spell_dc"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "+1 to the DC of the wearer's save effects (spell_dc); not with a sheet DC that already counts it",
+  "omitted": [
+   "+1 the spell attack bonus (needs primitive: spell attack roll modifier; the sheet's spell attack total)",
+   "3 charges of spells (casting a spell from an item)"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Hellish Reaver": {
+  "sha256": "60b88496f93c2637c255a0a078398d6160c64004e088f9312c46818d6fab0c8d",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d8",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 1
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 1
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic longsword: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Longsword",
+  "omitted": [
+   "extra 1d6 fire against celestials and demons"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Hellish Spear": {
+  "sha256": "f0202d0055d617ac4090a5ad119c2bfaa6c897192ae5e18dc6ab33a814a506eb",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d6",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand",
+     "riders": [
+      {
+       "kind": "fire",
+       "value": "1d4"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 1
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 1
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic spear: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Spear",
+  "omitted": [
+   "ignite: a further 1d6 fire for 1 minute, once per day"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Hell’s Forge Hammer": {
+  "sha256": "49c4c2459b681567211655ffd8caea8bb34410fa011d982ad24518f187a89185",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d8",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand",
+     "riders": [
+      {
+       "kind": "fire",
+       "value": "3d8"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 3
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 3
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic warhammer: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Warhammer",
+  "omitted": [
+   "immune to fire",
+   "forge powers"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Helm of the Abyss": {
+  "sha256": "63543c40336180ba1e98296276d9ce32f0822708a77a28f7cb4f27e5647fc9a1",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.helm of the abyss.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "while worn, for the encounter",
+  "omitted": [
+   "immune to being charmed"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Horn of the Inferno": {
+  "sha256": "dda384f92fa2d59e3f248cf47379c6e76d83a1c5a0c961cff6fb8beb8fb346ce",
+  "rule": {
+   "time": "main",
+   "cost": {
+    "Horn of the Inferno": 1
+   },
+   "effects": [
+    {
+     "op": "energy",
+     "value": "4d6",
+     "kind": "fire",
+     "target": "other",
+     "save": "ref",
+     "dc": 15,
+     "cone": 30,
+     "half": true
+    }
+   ],
+   "needs_sight": true
+  },
+  "params": [],
+  "activation": "item",
+  "pools": {
+   "Horn of the Inferno": {
+    "max": 1,
+    "reset": "day"
+   }
+  },
+  "scope": "30-foot cone, once per day",
+  "omitted": []
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Infernal Amulet of Blood Pact": {
+  "sha256": "8395aab7c36878db79e27abf2c40f9a7a48932b98956c14055ce052c0e489c9e",
+  "rule": {
+   "time": "main",
+   "cost": {
+    "Infernal Amulet of Blood Pact": 1
+   },
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "accuracy",
+     "value": 2,
+     "until": "encounter",
+     "group": "blood pact.accuracy"
+    },
+    {
+     "op": "mod",
+     "stat": "fort",
+     "value": 2,
+     "until": "encounter",
+     "group": "blood pact.fort"
+    },
+    {
+     "op": "mod",
+     "stat": "ref",
+     "value": 2,
+     "until": "encounter",
+     "group": "blood pact.ref"
+    },
+    {
+     "op": "mod",
+     "stat": "will",
+     "value": 2,
+     "until": "encounter",
+     "group": "blood pact.will"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "item",
+  "pools": {
+   "Infernal Amulet of Blood Pact": {
+    "max": 1,
+    "reset": "day"
+   }
+  },
+  "scope": "pact (once per day): the wearer gains +2 to attack rolls and saving throws for the hour (the rule: the fight)",
+  "omitted": [
+   "the willing pact partner within 60 feet gains the same bonuses",
+   "4d10 + 10 unresistable force damage to both at the end of the hour (past the fight)",
+   "+2 and advantage on Charisma checks"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Infernal Blade": {
+  "sha256": "ddae78c32061ac254592ec37ea3c38c9383ddee41c47c61b88788f36c8b086ca",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d8",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand",
+     "riders": [
+      {
+       "kind": "necrotic",
+       "value": "1d4"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 1
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 1
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic longsword: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Longsword",
+  "omitted": [
+   "once per day aura of fear"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Infernal Chain Whip": {
+  "sha256": "c6d7c37d0c5a22e86bb7b030034735254d514978efe016dcd9e1a7eab1ceec85",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d4",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand",
+     "riders": [
+      {
+       "kind": "fire",
+       "value": "1d4"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 1
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 1
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic whip: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Whip",
+  "omitted": [
+   "action: 1d4 fire burst within 5 feet (DC 13 Dexterity), once per day as a bonus action"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Infernal Flame Staff": {
+  "sha256": "5a95c54a1f83a4f70e421c2f71bdc83335b2f9aac3ff33f8df6689d88ce3b9b0",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "spell_dc",
+     "value": 2,
+     "until": "encounter",
+     "group": "codex.infernal flame staff.spell_dc"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "+2 to the DC of the wielder's save effects (spell_dc); not with a sheet DC that already counts it",
+  "omitted": [
+   "+2 to spell attack rolls (needs primitive: spell attack roll modifier)",
+   "the 20-foot infernal explosion, 6d6 fire and 6d6 necrotic under one Dexterity save (needs primitive: two damage types under one save)",
+   "12 charges of fireball, hellfire storm, fire shield, wall of fire and delayed blast fireball (casting a spell from an item)"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Infernal Juggernaut Plate": {
+  "sha256": "3644a55acf65facbadaf61bd9e764cd6bda2e8a8c63e4730114bb3acf7f01444",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 3,
+     "until": "encounter",
+     "group": "codex.infernal juggernaut plate.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "magic bonus over plate",
+  "omitted": [
+   "immune to fire and necrotic",
+   "hellish rage",
+   "the armour's own AC (the sheet's)"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Infernal Lash": {
+  "sha256": "04a3092fc28508f70d99d30eb18f99cc3958ce44876102842fad972a99690503",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d4",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand",
+     "riders": [
+      {
+       "kind": "fire",
+       "value": "2d10"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 3
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 3
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic whip: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Whip",
+  "omitted": [
+   "three times per day fiery chain"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Infernal Pocket Watch": {
+  "sha256": "fcbaa79779a59a8eb8c93a1266c9c97a020b6f24399769a6b596530e4d3ae151",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "initiative",
+     "value": 2,
+     "until": "encounter",
+     "group": "codex.infernal pocket watch.initiative"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "+2 on initiative rolls while attuned",
+  "omitted": [
+   "once a day: advantage on initiative rolls for 10 minutes (needs primitive: advantage or disadvantage)",
+   "knowing the exact time"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Infernal Scythe": {
+  "sha256": "43a40089d95cf9dde02cef7be4e51f4a2cfde743a9e586f756bdd3497107d6b2",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d10",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "two_hand",
+     "riders": [
+      {
+       "kind": "necrotic",
+       "value": "1d10"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 3
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 3
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic glaive: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Glaive",
+  "omitted": [
+   "temporary hit points on a kill"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Infernal Warhorn": {
+  "sha256": "25d60f46cef4a96ae7dce38e11fbfcf926685fc9a567ba3113c30e0ebef6c884",
+  "rule": {
+   "time": "main",
+   "cost": {
+    "Infernal Warhorn": 1
+   },
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "accuracy",
+     "value": 1,
+     "until": "end",
+     "turns": 10,
+     "group": "warhorn.accuracy"
+    },
+    {
+     "op": "mod",
+     "stat": "fort",
+     "value": 1,
+     "until": "end",
+     "turns": 10,
+     "group": "warhorn.fort"
+    },
+    {
+     "op": "mod",
+     "stat": "ref",
+     "value": 1,
+     "until": "end",
+     "turns": 10,
+     "group": "warhorn.ref"
+    },
+    {
+     "op": "mod",
+     "stat": "will",
+     "value": 1,
+     "until": "end",
+     "turns": 10,
+     "group": "warhorn.will"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "item",
+  "pools": {
+   "Infernal Warhorn": {
+    "max": 1,
+    "reset": "manual"
+   }
+  },
+  "scope": "the user, for 1 minute (10 rounds)",
+  "omitted": [
+   "allies within 30 feet gain the same bonus",
+   "recharges weekly (pool reset is manual)"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Infernal Warlord’s Plate": {
+  "sha256": "4201783d9d23ec8e9de0a1271d633a15d36be828cf5a3f31a4edacfac36e7199",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 3,
+     "until": "encounter",
+     "group": "codex.infernal warlord’s plate.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "magic bonus over plate",
+  "omitted": [
+   "fire and necrotic resistance",
+   "once per day advantage on saves against magic",
+   "the armour's own AC (the sheet's)"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Nihil Blade": {
+  "sha256": "ca0c970ba06d98a822d95b9cf17f97b6f4c94a3fa74342dd414a61973a624bd2",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d8",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand",
+     "riders": [
+      {
+       "kind": "necrotic",
+       "value": "4d8"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 3
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 3
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic longsword: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Longsword",
+  "omitted": [
+   "blinding pulse",
+   "soul consumption",
+   "any sword: compiled as a longsword"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Robe of Abyssal Flames": {
+  "sha256": "e9bce0dd4023876b7f6cff99f331d75a0ac06a1668ffe33710afb9bb5a106490",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.robe of abyssal flames.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "while worn, for the encounter",
+  "omitted": [
+   "advantage on Constitution saves",
+   "fire or necrotic resistance"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Rod of Fire": {
+  "sha256": "e97f5ccebe13f2acf6c73f14285edd2f7c7e0974b58c29b344630f987f6cf7e4",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "spell_dc",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.rod of fire.spell_dc"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "+1 to the DC of the wearer's save effects (spell_dc); not with a sheet DC that already counts it",
+  "omitted": [
+   "+1 the spell attack bonus (needs primitive: spell attack roll modifier; the sheet's spell attack total)",
+   "5 charges of spells (casting a spell from an item)"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Scales of the Infernal Drake": {
+  "sha256": "aad3bd6b2be63d187235640fc56c635935f9675016c1220082344fe8834882fe",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.scales of the infernal drake.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "magic bonus over studded leather",
+  "omitted": [
+   "fire and necrotic resistance",
+   "once per day hellfire breath",
+   "the armour's own AC (the sheet's)"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Shield of the Infernal Knight": {
+  "sha256": "f26ff182221f05f83d9396e5820d4cd231377c9b7288f5c22b638b828682909f",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 3,
+     "until": "encounter",
+     "group": "codex.shield of the infernal knight.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "magic bonus over the shield",
+  "omitted": [
+   "+1 to Wisdom saves",
+   "once per day reflect damage",
+   "the shield's own AC (the sheet's)"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Soulcatcher Pendant": {
+  "sha256": "6703c610be5695fc3518d5b180a79cd45c367cb4844c184b2c4ab93a5b4aaf39",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "fort",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.soulcatcher pendant.fort"
+    },
+    {
+     "op": "mod",
+     "stat": "ref",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.soulcatcher pendant.ref"
+    },
+    {
+     "op": "mod",
+     "stat": "will",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.soulcatcher pendant.will"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "while worn, for the encounter",
+  "omitted": []
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Soulreaver Blade": {
+  "sha256": "c13894be4930c12d37e42ea23f14a7cf2bffb92d45d027984c416bc88a7d6162",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d8",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand",
+     "riders": [
+      {
+       "kind": "necrotic",
+       "value": "1d4"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 1
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 1
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic longsword: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Longsword",
+  "omitted": [
+   "regain half the necrotic damage",
+   "any sword: compiled as a longsword"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Soulthief Dagger": {
+  "sha256": "82822cb277aaef8aeac26647a8479aa7a25a5bc6a161902fac31e5e981c06ab2",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d4",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "light",
+     "riders": [
+      {
+       "kind": "necrotic",
+       "value": "2d8"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 3
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 3
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic dagger: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Dagger",
+  "omitted": [
+   "regain half the necrotic damage",
+   "once per day paralysis (DC 18 Wisdom)"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Tome of Abyssal Secrets": {
+  "sha256": "23a03462b69a45c784ddc08e6672a99326d4d1158a29ef2442a7ad666f04dc84",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "fort",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.tome of abyssal secrets.fort"
+    },
+    {
+     "op": "mod",
+     "stat": "ref",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.tome of abyssal secrets.ref"
+    },
+    {
+     "op": "mod",
+     "stat": "will",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.tome of abyssal secrets.will"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "while worn, for the encounter",
+  "omitted": [
+   "advantage on Arcana about fiends",
+   "charges"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Twinscourge Cleaver": {
+  "sha256": "2b05bd9b29fa6b822d089c310eb8d8fcdc94914231aebf6aadc2b3a480a278b2",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d12",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "two_hand",
+     "riders": [
+      {
+       "kind": "fire",
+       "value": "2d12"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 3
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 3
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic greataxe: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Greataxe",
+  "omitted": [
+   "the necrotic side (each attack uses one side: the rule uses the fire side)",
+   "necrotic pulse"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Wand of Abyssal Fury": {
+  "sha256": "9cb1448ec8f0ca5e0999ae5376762f2d9ee310d6cb180b78da6b4859410005e6",
+  "rule": {
+   "time": "main",
+   "cost": {
+    "Wand of Abyssal Fury": 1
+   },
+   "effects": [
+    {
+     "op": "energy",
+     "value": "2d6",
+     "kind": "necrotic",
+     "target": "other",
+     "save": "ref",
+     "dc": 13,
+     "cone": 15,
+     "half": true
+    }
+   ],
+   "needs_sight": true
+  },
+  "params": [],
+  "activation": "item",
+  "pools": {
+   "Wand of Abyssal Fury": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
+  "scope": "casts abyssal blast (1st level, DC 13): 15-foot cone, 3 charges a day",
+  "omitted": [
+   "push 10 feet on a failed save"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Wand of Fiend’s Reach": {
+  "sha256": "8ef8c29f406434110c158c887ff0db0f093bb6bd7ad999e36364b1b296e92aa7",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "spell_dc",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.wand of fiend’s reach.spell_dc"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "+1 to the DC of the wearer's save effects (spell_dc); not with a sheet DC that already counts it",
+  "omitted": [
+   "+1 the spell attack bonus (needs primitive: spell attack roll modifier; the sheet's spell attack total)",
+   "8 charges of spells (casting a spell from an item)"
+  ]
+ },
+ "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Backpack of Flying": {
+  "sha256": "8a96020f714f78724b7b4aa5bc5efd9928ebb57d04c04ab3b7ad854db0f3ec02",
+  "rule": {
+   "time": "swift",
+   "cost": {
+    "Backpack of Flying": 2
+   },
+   "effects": [
+    {
+     "op": "energy",
+     "value": "1d4+2",
+     "kind": "fire",
+     "target": "other",
+     "radius": 5
+    }
+   ]
+  },
+  "params": [],
+  "activation": "item",
+  "pools": {
+   "Backpack of Flying": {
+    "max": 5,
+    "reset": "day"
+   }
+  },
+  "scope": "bonus action, 2 charges: 1d4 + 2 fire to each creature within 5 feet of the wearer",
+  "omitted": [
+   "the 50-foot flight in a straight line (1 charge; no forced-movement primitive)",
+   "feather fall after flying up",
+   "regains 1d4 + 1 charges at dawn (the rule resets the 5 charges)",
+   "the malfunction roll at 0 charges"
+  ]
+ },
+ "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Dawnbolter": {
+  "sha256": "e3e65373490e4e30e5c147ea6944743a7c76f047747533045eaffe69faee2fe4",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d10",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "ranged": true,
+     "max_range": 100
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 2
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 2
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic crossbow, heavy: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Crossbow, heavy",
+  "omitted": [
+   "conjured bolts deal radiant damage (compiled as the crossbow's piercing)",
+   "needs no ammunition"
+  ]
+ },
+ "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Eiliastraee’s Blessing": {
+  "sha256": "7958d2bc8b7196b4bc425fe58ba2e4ac83eb7fb0a72b5ee01c620955faf93a8d",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d12",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "two_hand"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 1
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 1
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic greataxe: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Greataxe",
+  "omitted": [
+   "freedom of movement once per day",
+   "light"
+  ]
+ },
+ "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Kaleidoscope Shooter": {
+  "sha256": "eb41a5c1226d2d1a11e919593adf872ee879e807a8eb08f352c0eff7526b003f",
+  "rule": {
+   "time": "main",
+   "cost": {
+    "Kaleidoscope Shooter": 1
+   },
+   "effects": [
+    {
+     "op": "energy",
+     "value": "2d12",
+     "kind": "psychic",
+     "target": "other",
+     "save": "will",
+     "dc": 15,
+     "half": true,
+     "max_range": 30
+    }
+   ],
+   "needs_sight": true
+  },
+  "params": [],
+  "activation": "item",
+  "pools": {
+   "Kaleidoscope Shooter": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
+  "scope": "1 charge: a creature within 30 feet takes 2d12 psychic, half on a DC 15 Wisdom save; 3 charges",
+  "omitted": [
+   "stunned for 1 minute on a failed save, repeating the save each turn (needs primitive: stunned condition (5e))",
+   "regains 1d3 charges at dawn (the rule resets the 3 charges)",
+   "the target can only name colours"
+  ]
+ },
+ "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Nascent Forest": {
+  "sha256": "5d599f800d0ece64dac60eb31a2d8554cc7592d19b3a21a79f55bb747a809a0f",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d6",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 1
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 1
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic spear: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Spear",
+  "omitted": [
+   "advantage from elevation",
+   "sapling"
+  ]
+ },
+ "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Rear Guard": {
+  "sha256": "ea227cb2f11e7fb597caa3fcd9d8c851c733d8beecf91f2bb4498512e14cb21b",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d8",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "ranged": true,
+     "max_range": 150
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 1
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 1
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic longbow: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Longbow",
+  "omitted": [
+   "reaction attack against a ranged attacker",
+   "arrow hold"
+  ]
+ },
+ "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Scimitar of the Arcanaweave": {
+  "sha256": "1c00e47d19212b06931b120594a3c1086177a3fb57d15b78c35fdd06b727f5a8",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "2d4",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "light",
+     "riders": [
+      {
+       "kind": "necrotic",
+       "value": "2d6"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 2
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 2
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic scimitar: the wielder's attack and damage bonus plus 2; 2d4 slashing and 2d6 necrotic on a hit",
+  "base": "Scimitar",
+  "omitted": [
+   "the bonus-action melee attack after the Attack action (1d4 slashing and 1d6 necrotic)",
+   "1d6 added to a skill check, once until dusk",
+   "sentience: a living spell that disagrees leaves it a +1 scimitar"
+  ]
+ },
+ "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Seryl the Laughing Bow": {
+  "sha256": "7414e7c165c99d4ad8bb2f91feaa02e7524cead57a3e6db852658c7c0be58917",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d8",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "ranged": true,
+     "max_range": 150
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 3
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 3
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic longbow: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Longbow",
+  "omitted": [
+   "calm emotions and faerie fire",
+   "sanctuary after rests"
+  ]
+ },
+ "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Steelsilk Mantle": {
+  "sha256": "f0707cd387f49a32d950b32f1243369ea9b6e4f3e5fa69fb3f5f23fb15163824",
+  "rule": {
+   "time": "before",
+   "when": "would_hit",
+   "prepared": true,
+   "cost": {
+    "Steelsilk Mantle": 1
+   },
+   "effects": [
+    {
+     "op": "dodge_ac",
+     "value": 2
+    }
+   ]
+  },
+  "params": [],
+  "activation": "reaction",
+  "pools": {
+   "Steelsilk Mantle": {
+    "max": 1,
+    "reset": "day"
+   }
+  },
+  "scope": "reaction when attacked, once a day: half cover (+2 AC) against the triggering attack",
+  "omitted": [
+   "the half cover lasts until the end of the wearer's next turn (the rule applies it to the triggering attack)",
+   "resistance to bludgeoning, piercing and slashing damage until then (needs primitive: halving damage resistance)"
+  ]
+ },
+ "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Twin Moons": {
+  "sha256": "844074e41fa86dbb1337ffe9f07d5b65a96c2566b07a9e185cdfb1187f320dd9",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d4",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "ranged": true,
+     "max_range": 120,
+     "riders": [
+      {
+       "kind": "radiant",
+       "value": "1d6"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 0
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 0
+   }
+  ],
+  "activation": "attack",
+  "base": "Dagger",
+  "scope": "magic dagger thrown with the Full Moon option: the wielder's attack and damage bonus, extra 1d6 radiant, range 60/120 feet",
+  "omitted": [
+   "Crescent Moon (returns to the hand) and No Moon (invisible, advantage) options",
+   "no disadvantage on ranged attacks within 5 feet of a hostile creature",
+   "drawing both daggers at once and the recall"
+  ]
+ },
+ "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Armored Gi": {
+  "sha256": "3903e038f2259b42866ef3a7d0067d3087065245f0f96440194b18d50147db31",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.armored gi.ac"
+    },
+    {
+     "op": "mod",
+     "stat": "fort",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.armored gi.fort"
+    },
+    {
+     "op": "mod",
+     "stat": "ref",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.armored gi.ref"
+    },
+    {
+     "op": "mod",
+     "stat": "will",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.armored gi.will"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "only while wearing no armour and no shield (the sheet's responsibility)",
+  "omitted": []
+ },
+ "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Belt of Naked Invisibility": {
+  "sha256": "c0d57034d452f4c848fc1312b433f1b8dbd10113da2b2a7307487d6e2dfee25e",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "invisible",
+     "value": 1,
+     "until": "encounter",
+     "group": "invisibility"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "item",
+  "scope": "the wearer turns invisible until it attacks (ordinary invisibility, the 'invisibility' group)",
+  "omitted": [
+   "carried and worn items other than the belt stay visible",
+   "ends when the belt is removed, when the wearer casts a spell, or as a bonus action",
+   "usable at will (the rule needs no pool)"
+  ]
+ },
+ "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Buckle of Protection": {
+  "sha256": "fc065fa0cf04562ac6354314364e587f7116ddca0cb692485f5562edc2d5b080",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.buckle of protection.ac"
+    },
+    {
+     "op": "mod",
+     "stat": "fort",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.buckle of protection.fort"
+    },
+    {
+     "op": "mod",
+     "stat": "ref",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.buckle of protection.ref"
+    },
+    {
+     "op": "mod",
+     "stat": "will",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.buckle of protection.will"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "while worn, for the encounter",
+  "omitted": []
+ },
+ "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Candle of Protection": {
+  "sha256": "bb968dad67989bfa8689c5a021afef2b56ed0e17b62f861e7cb203a87452d725",
+  "rule": {
+   "time": "main",
+   "cost": {
+    "Candle of Protection": 1
+   },
+   "effects": [
+    {
+     "op": "area",
+     "target": "other",
+     "center": "self",
+     "radius": 20,
+     "rounds": 600,
+     "pulse": "occupant",
+     "effects": [
+      {
+       "op": "energy",
+       "value": "1d6",
+       "kind": "radiant",
+       "target": "other",
+       "only": {
+        "types": [
+         "undead"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "params": [],
+  "activation": "item",
+  "pools": {
+   "Candle of Protection": {
+    "max": 1,
+    "reset": "encounter"
+   }
+  },
+  "scope": "lit candle: 1d6 radiant to each undead enemy that starts its turn within its light (10 feet bright and 10 feet dim)",
+  "omitted": [
+   "the light stays where the candle is (the area is centred on the user when lit)",
+   "the candle burns 1 hour in total, snuffed in 1-minute increments (the rule lights it once per fight, 600 rounds)"
+  ]
+ },
+ "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Screaming Lantern": {
+  "sha256": "052721af3c204c74a1302bef79443eefb2f453c687b715281712c9910e66fe41",
+  "rule": {
+   "time": "swift",
+   "cost": {
+    "Screaming Lantern": 1
+   },
+   "effects": [
+    {
+     "op": "area",
+     "target": "other",
+     "center": "self",
+     "radius": 20,
+     "rounds": 600,
+     "pulse": "occupant",
+     "effects": [
+      {
+       "op": "energy",
+       "value": 1,
+       "kind": "sonic",
+       "target": "other"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [],
+  "activation": "item",
+  "pools": {
+   "Screaming Lantern": {
+    "max": 1,
+    "reset": "encounter"
+   }
+  },
+  "scope": "20-ft. area around the holder: 1 thunder (sonic) to each enemy that starts its turn inside while the lantern screams",
+  "omitted": [
+   "the area stays where the shutters were opened (the lantern does not carry it)",
+   "creatures that cannot hear are unaffected; the holder and allies inside also take it (engine areas strike enemies)",
+   "opening the shutters is an object interaction (the rule spends a swift action, once per fight)",
+   "the scream lasts until the shutters close (the rule: 600 rounds)"
+  ]
+ },
+ "dnd5e_item|Tasha's Cauldron of Everything (5e)|BABA YAGA'S MORTAR AND PESTLE": {
+  "sha256": "377500c7b339933e41caeb11e2341cc09665d4ade1a7effd2408daa889d7f8bb",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d6",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 3
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 3
+   }
+  ],
+  "activation": "attack",
+  "scope": "the pestle extended as a magic quarterstaff: the wielder's attack and damage bonus plus 3",
+  "base": "Quarterstaff",
+  "omitted": [
+   "up to 3 of the pestle's 12 charges on a melee hit for 1d8 force each",
+   "versatile two-handed damage (1d8)",
+   "random artifact properties (Dungeon Master's Guide tables)",
+   "the mortar's grinding, material, tool and travel properties"
+  ]
+ },
+ "dnd5e_item|Tasha's Cauldron of Everything (5e)|BLOODWELL VIAL": {
+  "sha256": "e75c346243e1829bb6ab74f62e2f83ed058597714044fc34d5b5ab4a2ab34845",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "spell_dc",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.bloodwell vial.spell_dc"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "uncommon vial: +1 to the DC of the bearer's save effects (spell_dc); not with a sheet DC that already counts it",
+  "omitted": [
+   "rare (+2) and very rare (+3) vials (the rule is the uncommon +1)",
+   "the same bonus to spell attack rolls (needs primitive: spell attack roll modifier)",
+   "the bonus applies to sorcerer spells only",
+   "regaining 5 sorcery points when rolling Hit Dice"
+  ]
+ },
+ "dnd5e_item|Tasha's Cauldron of Everything (5e)|DEVOTEE'S CENSER": {
+  "sha256": "6f62546db1426884173b73346dea3fa1cc2e26f1be3a21019beca400a172e616",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d8",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand",
+     "riders": [
+      {
+       "kind": "radiant",
+       "value": "1d8"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 0
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 0
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic flail: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Flail",
+  "omitted": [
+   "healing incense once per day"
+  ]
+ },
+ "dnd5e_item|Tasha's Cauldron of Everything (5e)|REVELER'S CONCERTINA": {
+  "sha256": "41d892bb17f0f169e4965e8ce3e29a12a3f80f71fa6f40a96377d9b482af714f",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "spell_dc",
+     "value": 2,
+     "until": "encounter",
+     "group": "codex.reveler's concertina.spell_dc"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "+2 to the DC of the holder's save effects (spell_dc); not with a sheet DC that already counts it",
+  "omitted": [
+   "the bonus applies to bard spells only",
+   "Otto's irresistible dance once a day (casting a spell from an item)"
+  ]
+ },
+ "dnd5e_item|The Book of Many Things (5e)|B,q.rnrur TeroN": {
+  "sha256": "49bb77d990949af842f976bf1aae5c8c96df1704fe6e49c9e1699e3243495de8",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d4",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "light"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 1
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 1
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic dagger: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Dagger",
+  "omitted": [
+   "natural 19-20: 6d6 necrotic (DC 15 Constitution half)"
+  ]
+ },
+ "dnd5e_item|The Book of Many Things (5e)|Bow or CoNrracnATroN": {
+  "sha256": "f40b738d551c9a2dcac729de28a3ff5d8cbd80acb4fb8fcbb60523c550cb5fee",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d8",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "ranged": true,
+     "max_range": 150,
+     "riders": [
+      {
+       "kind": "fire",
+       "value": "1d6"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 0
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 0
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic longbow: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Longbow",
+  "omitted": [
+   "sets objects alight",
+   "any bow: compiled as a longbow"
+  ]
+ },
+ "dnd5e_item|The Book of Many Things (5e)|Farn CurrER SHEARS": {
+  "sha256": "7447016faa328ff4301c1344b7d610548c1fd9adc577ab4636fad94de5b65389",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d4",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "light",
+     "riders": [
+      {
+       "kind": "force",
+       "value": "1d6"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 0
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 0
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic dagger: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Dagger",
+  "omitted": [
+   "attacks against the target crit on 19-20 until it rests"
+  ]
+ },
+ "dnd5e_item|The Book of Many Things (5e)|Foot's Braon": {
+  "sha256": "33ac38db4c256bfd684a174f16fd877266dcf7df613b82cc3f92daa92ab24eaa",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d8",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 2
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 2
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic longsword: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Longsword",
+  "omitted": [
+   "feint",
+   "reaction",
+   "any sword: compiled as a longsword"
+  ]
+ },
+ "dnd5e_item|The Book of Many Things (5e)|GnasprNc'Wllrp": {
+  "sha256": "502087bc6a01a4ee5b3a5b17d06a79585f28f7d939223b40944acb8abd722710",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d4",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 1
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 1
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic whip: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Whip",
+  "omitted": [
+   "pull 5 feet instead of damage"
+  ]
+ },
+ "dnd5e_item|The Book of Many Things (5e)|RurNous Frerr": {
+  "sha256": "cdc773b13baee6bc611548392e4d1f65376b14911d2f865a38b677cf7ef85b85",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d8",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 1
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 1
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic flail: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Flail",
+  "omitted": [
+   "double damage to objects",
+   "poison rider (DC 15 Constitution)"
+  ]
+ },
+ "dnd5e_item|The Book of Many Things (5e)|Srirnr» oF THE ToBrorsn": {
+  "sha256": "486367a1de7277ad1c35921298bc070a0787a15132a4cedb75e69cd03083b5c0",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.srirnr» of the tobrorsn.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "magic bonus over the shield",
+  "omitted": [
+   "the shield's own AC (the sheet's)",
+   "curse: speed halved",
+   "curse: the initiative d20 counts as a 1 and initiative cannot be changed (needs primitive: fixed initiative die)"
+  ]
+ },
+ "dnd5e_item|The Book of Many Things (5e)|SroNnuerER WAR PrcK": {
+  "sha256": "e11f6f1275702ecaa510c4f92c201227907234b1cf64b904ba5485bda18beb3c",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d8",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 1
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 1
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic war pick: the wielder's attack and damage bonus plus the weapon's",
+  "base": "War pick",
+  "omitted": [
+   "petrification charges"
+  ]
+ },
+ "dnd5e_item|The Book of Many Things (5e)|Sum Srapr": {
+  "sha256": "32a1338f19625b1c18b6a5b0793c41d460160c6f95816bd8fbe4be5b2290cb6c",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d6",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand",
+     "riders": [
+      {
+       "kind": "fire",
+       "value": "1d8"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 1
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 1
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic quarterstaff: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Quarterstaff",
+  "omitted": [
+   "spell damage rerolls",
+   "sunlight"
+  ]
+ },
+ "dnd5e_item|The Book of Many Things (5e)|TI»ncurun TnrorNr": {
+  "sha256": "5fbdf515a4ed44304669be92480484cadaabb0fedf04e5c2ad4c79ff2c4f14dc",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d6",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 2
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 2
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic trident: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Trident",
+  "omitted": [
+   "advantage underwater",
+   "charges"
+  ]
+ },
+ "dnd5e_item|Treasures of Avernus (5e, 3pp)|Circlet of Hellforged Iron": {
+  "sha256": "48d10047a2977cf65df70f14312d41327b58a2acf5153d3e25369ab4fe67a5c8",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 2,
+     "until": "encounter",
+     "group": "codex.circlet of hellforged iron.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "while worn, for the encounter",
+  "omitted": []
+ },
+ "dnd5e_item|Treasures of Avernus (5e, 3pp)|Dagger of Arathon": {
+  "sha256": "ab3a4d3f9625ce0be7e834ca5dc2297ba6bf6ee5b3145ebbe263438bd639c5bd",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d4",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "light"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 1
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 1
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic dagger: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Dagger",
+  "omitted": [
+   "extra 3d6 piercing against demons"
+  ]
+ },
+ "dnd5e_item|Treasures of Avernus (5e, 3pp)|Demonhide Cloak": {
+  "sha256": "bf2bd5e31a2fff676aef5b2c04b1ebe1f4b22ba6abda1884c56646340d87bc4c",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.demonhide cloak.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "while worn, for the encounter",
+  "omitted": [
+   "immune to poison damage and poisoned"
+  ]
+ },
+ "dnd5e_item|Treasures of Avernus (5e, 3pp)|Hate’s Messenger": {
+  "sha256": "2eccf701e8fd25d3daf8417a190c09fc1dcaf44c819d2234ad4888f46d434388",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "2d6",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "two_hand"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 3
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 3
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic greatsword: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Greatsword",
+  "omitted": [
+   "ability boost on a kill"
+  ]
+ },
+ "dnd5e_item|Treasures of Avernus (5e, 3pp)|Himatar’s Hammer": {
+  "sha256": "ca3adb844cc848b8788d50a82fbb27ea490408a0137e15a6536c2b5e8de57390",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d8",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand",
+     "riders": [
+      {
+       "kind": "fire",
+       "value": "2d8"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 3
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 3
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic warhammer: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Warhammer",
+  "omitted": []
+ },
+ "dnd5e_item|Treasures of Avernus (5e, 3pp)|Infernal Bulwark": {
+  "sha256": "667781c08ecfbb917dd33e0695cbae76bf9d8c6ef938386e4b3d59d749e1e0d9",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 2,
+     "until": "encounter",
+     "group": "codex.infernal bulwark.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "magic bonus over plate",
+  "omitted": [
+   "2d6 slashing to a melee attacker that misses"
+  ]
+ },
+ "dnd5e_item|Treasures of Avernus (5e, 3pp)|Lash of Painful Delight": {
+  "sha256": "cd983232c53295a563805a28e2492e32fe3378fd06a9c25fa35b7388bce22668",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d4",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand",
+     "riders": [
+      {
+       "kind": "psychic",
+       "value": "2d8"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 2
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 2
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic whip: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Whip",
+  "omitted": [
+   "Wisdom save rider"
+  ]
+ },
+ "dnd5e_item|Treasures of Avernus (5e, 3pp)|Plate of Tormented Souls": {
+  "sha256": "a14ba8a7437e376d56a70b2ac85a1ea7ac6b81b8ae5469bfd142e045e63b9de3",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 2,
+     "until": "encounter",
+     "group": "codex.plate of tormented souls.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "magic bonus over plate",
+  "omitted": [
+   "immune to psychic damage and frightened"
+  ]
+ },
+ "dnd5e_item|Treasures of Avernus (5e, 3pp)|Revolting Tabard": {
+  "sha256": "b332c8635f30158199805c60339be19c7d5fa0671ba5a0496bd9fee629e24a9c",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "spell_dc",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.revolting tabard.spell_dc"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "+1 to the DC of the wearer's save effects (spell_dc); not with a sheet DC that already counts it",
+  "omitted": []
+ },
+ "dnd5e_item|Treasures of Avernus (5e, 3pp)|Shield of Tiamat": {
+  "sha256": "8b41012f3f53809591f81cb7c154eaa20b262763646f4e71a46976d949c6e4a7",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 3,
+     "until": "encounter",
+     "group": "codex.shield of tiamat.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "magic bonus over the shield",
+  "omitted": [
+   "resistance to five energy types"
+  ]
+ },
+ "dnd5e_item|Treasures of Avernus (5e, 3pp)|Shield of the Black Sun": {
+  "sha256": "c5d723a525d26d71baca5ae213699cce66d047c7e7c5f092198af4c15ae5819b",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 3,
+     "until": "encounter",
+     "group": "codex.shield of the black sun.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "magic bonus over the shield",
+  "omitted": [
+   "charges: 40-foot necrotic cone"
+  ]
+ },
+ "dnd5e_item|Treasures of Avernus (5e, 3pp)|The Angel’s Fury": {
+  "sha256": "8dfa74a4deaad7c0311cb562a675a39b2edf7f5d809af4cee6500507c9db04ec",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d6",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand",
+     "riders": [
+      {
+       "kind": "radiant",
+       "value": "3d8"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 3
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 3
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic spear: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Spear",
+  "omitted": [
+   "fiends save or are frightened"
+  ]
+ },
+ "dnd5e_item|Treasures of Avernus (5e, 3pp)|The Black Shield of Heemorroth": {
+  "sha256": "76fc5ceddac530234f1663acc6730dfc1583b0b63b7b7c22ea0d41aec969dc25",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 2,
+     "until": "encounter",
+     "group": "codex.the black shield of heemorroth.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "magic bonus over the shield",
+  "omitted": []
+ },
+ "dnd5e_item|Treasures of Avernus (5e, 3pp)|The Blade of Abominations": {
+  "sha256": "ff71d40cd42a64afa1838edd9d423022529fbfb5cbe1881bd92b4fd40ce5b29d",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d8",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand",
+     "riders": [
+      {
+       "kind": "radiant",
+       "value": "1d10"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 3
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 3
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic longsword: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Longsword",
+  "omitted": [
+   "natural 20 rider"
+  ]
+ },
+ "dnd5e_item|Treasures of Avernus (5e, 3pp)|The Gloves of Hellish Might": {
+  "sha256": "2c6956a1a795f3299023709ae3d6be0646756b79415842b624c72a9fbd0f316c",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.the gloves of hellish might.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "while worn, for the encounter",
+  "omitted": [
+   "Strength becomes 20"
+  ]
+ },
+ "dnd5e_item|Treasures of Avernus (5e, 3pp)|The Hell Flayer": {
+  "sha256": "c1aa7cececc3f0d07325b23552d8e07c871b1a4ffd76484f918447f8640f5c16",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d6",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "light"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 3
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 3
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic scimitar: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Scimitar",
+  "omitted": [
+   "natural 20 extra 2d10 slashing",
+   "resistance to physical damage from demons"
+  ]
+ },
+ "dnd5e_item|Treasures of Avernus (5e, 3pp)|The Imp’s Kiss": {
+  "sha256": "33ee02d02f587ec12c0b058ab53f3c49b94020a176fd440f14eb09e26c5aa77b",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d4",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "light"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 2
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 2
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic dagger: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Dagger",
+  "omitted": [
+   "on a hit 3d6 poison, DC 14 Constitution for half"
+  ]
+ },
+ "dnd5e_item|Treasures of Avernus (5e, 3pp)|The Iron Plate of Shoron the Demon Flayer": {
+  "sha256": "001fc6007a3b6ecf477f99d2fdfc724402115fca2d7efda2dd2ac2433539b74f",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 3,
+     "until": "encounter",
+     "group": "codex.the iron plate of shoron the demon flayer.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "magic bonus over plate",
+  "omitted": []
+ },
+ "dnd5e_item|Treasures of Avernus (5e, 3pp)|The Obsidian Aegis": {
+  "sha256": "5c4f0a953e96069a2924d9d52a9fcc549fc2a325f74e414c3274b657b44ed611",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 2,
+     "until": "encounter",
+     "group": "codex.the obsidian aegis.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "magic bonus over plate",
+  "omitted": [
+   "immune to fire and cold"
+  ]
+ },
+ "dnd5e_item|Treasures of Avernus (5e, 3pp)|The Sword of the Burning Wind": {
+  "sha256": "24617afe4f03f2f19c7655665635c387a100b1cb4571146d0fad0a8781e264cd",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d8",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 3
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 3
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic longsword: the wielder's attack and damage bonus plus the weapon's",
+  "base": "Longsword",
+  "omitted": [
+   "charges"
+  ]
+ },
+ "dnd5e_item|Treasures of Avernus (5e, 3pp)|Wings of the Fallen": {
+  "sha256": "30f5112a386a8f56c57f9e5c11342397cd38cb509ac18ee8798d8302960a0f98",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "flight",
+     "value": 40,
+     "until": "encounter",
+     "group": "codex.wings of the fallen.flight"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "a flying speed of 40 feet while worn",
+  "omitted": [
+   "the row's text after the item belongs to the next entries (Conjure Lesser and Greater Devil spells)"
+  ]
+ },
+ "dnd5e_spell|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Lunar Manifestation": {
+  "sha256": "42a994154c25b04eed8db42909af8c0bdf1bb0640be7a52238742fc06ab602ae",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "energy",
+     "value": "7d6",
+     "kind": "radiant",
+     "target": "other",
+     "save": "fort",
+     "dc": "$dc",
+     "half": true,
+     "radius": 20,
+     "center": "other",
+     "max_range": 120
+    }
+   ],
+   "manual": true,
+   "verbal": true,
+   "needs_sight": true
+  },
+  "params": [
+   {
+    "name": "dc",
+    "input": "dc"
+   }
+  ],
+  "activation": "spell",
+  "scope": "full moon form: burst centred on a visible enemy in range",
+  "needs_cost": true,
+  "spell_level": 5,
+  "omitted": [
+   "blinded for 1 minute on a failed save",
+   "the lunar eclipse form (Wisdom save, necrotic, frightened) is not compiled: the rule is the full moon form"
+  ]
+ },
+ "dnd5e_spell|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Mystic Lash": {
+  "sha256": "1df402cca94be03ee4151c0b0c0af8bae31a81fb6fc753363c4b2af9c707b993",
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "verbal": true,
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$attack",
+     "dice": "$damage",
+     "bonus": 0,
+     "damage_kind": "electricity",
+     "fury": false,
+     "ranged": false
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "attack",
+    "input": "attack"
+   },
+   {
+    "name": "damage",
+    "input": "slot_level",
+    "dice": "d10",
+    "steps": [
+     7
+    ],
+    "plus": 2,
+    "scale": 2
+   }
+  ],
+  "activation": "spell",
+  "scope": "melee spell attack against one target within 10 feet when the whip appears: 4d10 lightning (6d10 with a 7th-level or higher slot)",
+  "needs_cost": true,
+  "spell_level": 5,
+  "omitted": [
+   "stunned until the start of the caster's next turn on a failed Constitution save (needs primitive: stunned condition)",
+   "repeating the attack as an action each turn while concentration lasts (needs primitive: conjured weapon over a duration)",
+   "10-foot reach"
+  ]
+ },
+ "dnd5e_spell|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Varalla’s Shadow Missile": {
+  "sha256": "61b03ae493ebdb6086a5dad71cf5d146546adb6dec71df2cb6193d01bbe18aab",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "energy",
+     "value": "$damage",
+     "kind": "necrotic",
+     "target": "other",
+     "save": "ref",
+     "dc": "$dc",
+     "half": true,
+     "radius": 10,
+     "center": "other",
+     "max_range": 60
+    }
+   ],
+   "manual": true,
+   "needs_sight": true
+  },
+  "params": [
+   {
+    "name": "dc",
+    "input": "dc"
+   },
+   {
+    "name": "damage",
+    "input": "slot_level",
+    "plus": 1,
+    "dice": "d6"
+   }
+  ],
+  "activation": "spell",
+  "scope": "burst centred on a visible enemy in range",
+  "needs_cost": true,
+  "spell_level": 1,
+  "omitted": []
+ },
+ "dnd5e_spell|Diabolical Designs (5e, 3pp)|Abyssal Blast": {
+  "sha256": "8e46b7cf898783212f91d3720f39afa05fce300f387503902b3e48358f023550",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "energy",
+     "value": "$damage",
+     "kind": "necrotic",
+     "target": "other",
+     "save": "ref",
+     "dc": "$dc",
+     "half": true,
+     "cone": 15
+    }
+   ],
+   "manual": true,
+   "verbal": true,
+   "needs_sight": true
+  },
+  "params": [
+   {
+    "name": "dc",
+    "input": "dc"
+   },
+   {
+    "name": "damage",
+    "input": "slot_level",
+    "plus": 1,
+    "dice": "d6"
+   }
+  ],
+  "activation": "spell",
+  "scope": "visible aim anchor, cone from the caster",
+  "needs_cost": true,
+  "spell_level": 1,
+  "omitted": [
+   "failed save pushes the creature 10 feet away"
+  ]
+ },
+ "dnd5e_spell|Diabolical Designs (5e, 3pp)|Abyssal Burst": {
+  "sha256": "ce633ec0edec4d683bed8ea910e6efb03a8dd06c286305e9cdbf187e14c5df39",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "energy",
+     "value": "$damage",
+     "kind": "necrotic",
+     "target": "other",
+     "save": "fort",
+     "dc": "$dc",
+     "half": true,
+     "radius": 10,
+     "center": "other",
+     "max_range": 90
+    }
+   ],
+   "manual": true,
+   "verbal": true,
+   "needs_sight": true
+  },
+  "params": [
+   {
+    "name": "dc",
+    "input": "dc"
+   },
+   {
+    "name": "damage",
+    "input": "slot_level",
+    "plus": 2,
+    "dice": "d6"
+   }
+  ],
+  "activation": "spell",
+  "scope": "burst centred on a visible enemy in range",
+  "needs_cost": true,
+  "spell_level": 2,
+  "omitted": []
+ },
+ "dnd5e_spell|Diabolical Designs (5e, 3pp)|Abyssal Eruption": {
+  "sha256": "365f94608cd9c035b61370ebb6b427b451178d737dccb1817c82dbb8fa8ff484",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "energy",
+     "value": "$damage",
+     "kind": "necrotic",
+     "target": "other",
+     "save": "ref",
+     "dc": "$dc",
+     "half": true,
+     "radius": 10,
+     "center": "other",
+     "max_range": 60
+    }
+   ],
+   "manual": true,
+   "verbal": true,
+   "needs_sight": true
+  },
+  "params": [
+   {
+    "name": "dc",
+    "input": "dc"
+   },
+   {
+    "name": "damage",
+    "input": "slot_level",
+    "plus": 4,
+    "dice": "d8"
+   }
+  ],
+  "activation": "spell",
+  "scope": "burst centred on a visible enemy in range",
+  "needs_cost": true,
+  "spell_level": 4,
+  "omitted": [
+   "knocked prone on a failed save"
+  ]
+ },
+ "dnd5e_spell|Diabolical Designs (5e, 3pp)|Abyssal Howl": {
+  "sha256": "b0ce5ee45b41bafb78ab5a965b4ed07a78e9db4f7d0909f28d2b9d60ae706d39",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "energy",
+     "value": "$damage",
+     "kind": "psychic",
+     "target": "other",
+     "save": "will",
+     "dc": "$dc",
+     "half": true,
+     "radius": 30
+    }
+   ],
+   "manual": true,
+   "verbal": true,
+   "needs_sight": true
+  },
+  "params": [
+   {
+    "name": "dc",
+    "input": "dc"
+   },
+   {
+    "name": "damage",
+    "input": "slot_level",
+    "plus": 1,
+    "dice": "d8"
+   }
+  ],
+  "activation": "spell",
+  "scope": "burst centred on the caster",
+  "needs_cost": true,
+  "spell_level": 3,
+  "omitted": [
+   "frightened until the end of the creature's next turn on a failed save"
+  ]
+ },
+ "dnd5e_spell|Diabolical Designs (5e, 3pp)|Abyssal Spines": {
+  "sha256": "e4095d99c7dc29aec190c26293a714cf7868c9ff4be40419dba6bff6365ce859",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$attack",
+     "dice": "$damage",
+     "bonus": 0,
+     "fury": false,
+     "ranged": true,
+     "max_range": 60,
+     "riders": [
+      {
+       "kind": "necrotic",
+       "value": "$rider"
+      }
+     ]
+    }
+   ],
+   "manual": true,
+   "verbal": true
+  },
+  "params": [
+   {
+    "name": "attack",
+    "input": "attack"
+   },
+   {
+    "name": "damage",
+    "input": "level",
+    "dice": "d4",
+    "steps": [
+     5,
+     11,
+     17
+    ],
+    "plus": 1
+   },
+   {
+    "name": "rider",
+    "input": "level",
+    "dice": "d6",
+    "steps": [
+     5,
+     11,
+     17
+    ],
+    "plus": 1
+   }
+  ],
+  "activation": "spell",
+  "scope": "single enemy, ranged spell attack against AC; piercing base plus necrotic",
+  "needs_cost": true,
+  "spell_level": 0,
+  "omitted": []
+ },
+ "dnd5e_spell|Diabolical Designs (5e, 3pp)|Blightfire": {
+  "sha256": "8f2f9cbd8ce209beafb553e7bb1928635073fe583affae501b8028f7a4f7fc6d",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "energy",
+     "value": "$damage",
+     "kind": "necrotic",
+     "target": "other",
+     "save": "ref",
+     "dc": "$dc",
+     "max_range": 60
+    }
+   ],
+   "manual": true,
+   "verbal": true,
+   "needs_sight": true
+  },
+  "params": [
+   {
+    "name": "dc",
+    "input": "dc"
+   },
+   {
+    "name": "damage",
+    "input": "slot_level",
+    "plus": 1,
+    "dice": "d10",
+    "bonus_input": "mod"
+   }
+  ],
+  "activation": "spell",
+  "scope": "single visible enemy in range",
+  "needs_cost": true,
+  "spell_level": 2,
+  "omitted": [
+   "a poisoned creature repeats the save each turn (text names no poison)"
+  ]
+ },
+ "dnd5e_spell|Diabolical Designs (5e, 3pp)|Cursed Ground": {
+  "sha256": "8029fc1ab2d1a5c04d45c24982e672980ab0f7a2cbdbca7e379206ca11612b26",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "area",
+     "target": "other",
+     "center": "other",
+     "max_range": 30,
+     "radius": 10,
+     "rounds": 10,
+     "pulse": "occupant",
+     "effects": [
+      {
+       "op": "energy",
+       "value": "$damage",
+       "kind": "necrotic",
+       "target": "other",
+       "save": "fort",
+       "dc": "$dc"
+      }
+     ]
+    }
+   ],
+   "manual": true,
+   "verbal": true,
+   "needs_sight": true
+  },
+  "params": [
+   {
+    "name": "dc",
+    "input": "dc"
+   },
+   {
+    "name": "damage",
+    "input": "slot_level",
+    "dice": "d6"
+   }
+  ],
+  "activation": "spell",
+  "needs_cost": true,
+  "spell_level": 2,
+  "scope": "10-foot radius on a visible enemy in range for 1 minute: each enemy starting its turn inside takes 2d6 necrotic (+1d6 per slot above 2nd) unless it makes a Constitution save",
+  "omitted": [
+   "disadvantage on attack rolls until the end of its next turn on a failed save (needs primitive: advantage or disadvantage)",
+   "difficult terrain",
+   "concentration"
+  ]
+ },
+ "dnd5e_spell|Diabolical Designs (5e, 3pp)|Fel Explosion": {
+  "sha256": "0bb97d2c6aaabf033ff8744a1ec2308343e1c7e96b9daf20e820f5cfeaf9599a",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "energy",
+     "value": "$damage",
+     "kind": "necrotic",
+     "target": "other",
+     "save": "fort",
+     "dc": "$dc",
+     "half": true,
+     "radius": "$radius",
+     "center": "other",
+     "max_range": 150
+    }
+   ],
+   "manual": true,
+   "verbal": true,
+   "needs_sight": true
+  },
+  "params": [
+   {
+    "name": "dc",
+    "input": "dc"
+   },
+   {
+    "name": "damage",
+    "input": "slot_level",
+    "times": 2,
+    "plus": -6,
+    "dice": "d10"
+   },
+   {
+    "name": "radius",
+    "input": "slot_level",
+    "steps": [
+     9
+    ],
+    "plus": 4,
+    "scale": 10
+   }
+  ],
+  "activation": "spell",
+  "scope": "burst centred on a visible enemy in range",
+  "needs_cost": true,
+  "spell_level": 8,
+  "omitted": [
+   "deafened for 1 minute on a failed save",
+   "a level of exhaustion when the save fails by 10 or more",
+   "slain creatures can't be raised short of true resurrection or wish",
+   "plant life withers"
+  ]
+ },
+ "dnd5e_spell|Diabolical Designs (5e, 3pp)|Hellscape": {
+  "sha256": "e9139afa163f2a239badf3278765fd41b14297f826e48a67440ec5fba7b3caab",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "area",
+     "target": "other",
+     "center": "other",
+     "radius": 120,
+     "rounds": 600,
+     "pulse": "occupant",
+     "tags": [
+      "rough"
+     ],
+     "max_range": 500,
+     "effects": [
+      {
+       "op": "energy",
+       "value": "12d6",
+       "kind": "fire",
+       "target": "other",
+       "save": "fort",
+       "dc": "$dc",
+       "half": true
+      }
+     ]
+    }
+   ],
+   "manual": true,
+   "verbal": true
+  },
+  "params": [
+   {
+    "name": "dc",
+    "input": "dc"
+   }
+  ],
+  "activation": "spell",
+  "scope": "Burning Hell form: 120-ft. area on an enemy in range for up to an hour; each enemy that starts its turn inside saves or takes fire damage; difficult terrain",
+  "needs_cost": true,
+  "spell_level": 9,
+  "omitted": [
+   "the Frozen Hell and Poisonous Hell forms are not compiled: the rule is the Burning Hell form",
+   "the spell ignores resistance to acid, cold, fire and poison",
+   "visibility in the area is reduced to 10 feet",
+   "creatures on the caster's side inside the area are not affected (engine areas strike enemies)",
+   "the spell ends early if the caster's concentration breaks",
+   "flammable objects are incinerated"
+  ]
+ },
+ "dnd5e_spell|Diabolical Designs (5e, 3pp)|Infernal Flame": {
+  "sha256": "883ba1eccdd61bce0edeaf6566a8dad048d5478ca80d258f6b3ff99563153d70",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$attack",
+     "dice": "$damage",
+     "bonus": 0,
+     "damage_kind": "fire",
+     "fury": false,
+     "ranged": true,
+     "max_range": 30
+    }
+   ],
+   "manual": true,
+   "verbal": true
+  },
+  "params": [
+   {
+    "name": "attack",
+    "input": "attack"
+   },
+   {
+    "name": "damage",
+    "input": "level",
+    "dice": "d6",
+    "steps": [
+     5,
+     11,
+     17
+    ],
+    "plus": 1
+   }
+  ],
+  "activation": "spell",
+  "scope": "single enemy, ranged spell attack against AC",
+  "needs_cost": true,
+  "spell_level": 0,
+  "omitted": [
+   "disadvantage on the target's next save against a spell"
+  ]
+ },
+ "dnd5e_spell|Diabolical Designs (5e, 3pp)|Infernal Rebuke": {
+  "sha256": "8dd1f6a0e9ca07382d3aea3e1299adac6a2c7e0218685e39ca3db57dab8c61d5",
+  "rule": {
+   "time": "hurt",
+   "prepared": true,
+   "verbal": true,
+   "effects": [
+    {
+     "op": "energy",
+     "value": "$mod",
+     "kind": "fire",
+     "target": "other",
+     "save": "ref",
+     "dc": "$dc"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "dc",
+    "input": "dc"
+   },
+   {
+    "name": "mod",
+    "input": "mod"
+   }
+  ],
+  "activation": "spell",
+  "scope": "reaction to taking damage: the creature that dealt it takes fire damage equal to the caster's spellcasting ability modifier unless it makes a Dexterity save",
+  "needs_cost": true,
+  "spell_level": 0,
+  "omitted": []
+ },
+ "dnd5e_spell|Diabolical Designs (5e, 3pp)|Infernal Shield": {
+  "sha256": "8b542a2999dca3dace1fec43be01079c5d5c7502b002b56faf08741215ddfa25",
+  "rule": {
+   "time": "before",
+   "when": "would_hit",
+   "prepared": true,
+   "verbal": true,
+   "effects": [
+    {
+     "op": "dodge_ac",
+     "value": 2
+    }
+   ]
+  },
+  "params": [],
+  "activation": "spell",
+  "scope": "reaction when an attack would hit",
+  "needs_cost": true,
+  "spell_level": 1,
+  "omitted": [
+   "the +2 AC lasts until the start of the caster's next turn (the rule applies it to the triggering attack only)",
+   "1d6 fire to a creature within 5 feet that hits with a melee attack"
+  ]
+ },
+ "dnd5e_spell|Diabolical Designs (5e, 3pp)|Lesser Soul Leech": {
+  "sha256": "92a4f6d83243906ca8c7aa38a47e6e7858a4ef350d46cd933585ad93a9ccd832",
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "verbal": true,
+   "effects": [
+    {
+     "op": "energy",
+     "value": "$damage",
+     "kind": "necrotic",
+     "target": "other",
+     "save": "fort",
+     "dc": "$dc",
+     "half": true,
+     "max_range": 30
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "dc",
+    "input": "dc"
+   },
+   {
+    "name": "damage",
+    "input": "slot_level",
+    "dice": "d10"
+   }
+  ],
+  "activation": "spell",
+  "scope": "single enemy in range: 2d10 necrotic (+1d10 per slot above 2nd), Constitution save for half",
+  "needs_cost": true,
+  "spell_level": 2,
+  "omitted": [
+   "the caster regains hit points equal to half the damage dealt on a failed save (needs primitive: healing equal to damage dealt)"
+  ]
+ },
+ "dnd5e_spell|Diabolical Designs (5e, 3pp)|Unholy Dominion": {
+  "sha256": "b4df5b0618284295edd8acedc8165972f02cfedbd9e44fbe087b271f08a5e9bb",
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "verbal": true,
+   "needs_sight": true,
+   "effects": [
+    {
+     "op": "area",
+     "target": "other",
+     "center": "other",
+     "max_range": 60,
+     "radius": 120,
+     "rounds": 10,
+     "pulse": "occupant",
+     "effects": [
+      {
+       "op": "energy",
+       "value": "4d6",
+       "kind": "fire",
+       "target": "other"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [],
+  "activation": "spell",
+  "scope": "Hellfire Wreath form: 120-foot radius on a point in range for 1 minute; each enemy starting its turn inside takes 4d6 fire",
+  "needs_cost": true,
+  "spell_level": 8,
+  "omitted": [
+   "Wisdom save each turn or disadvantage on saving throws and attack rolls (needs primitive: advantage or disadvantage)",
+   "the Abyssal Terror, Soul Drain and Chains of Despair forms are not compiled: the rule is the Hellfire Wreath form",
+   "a second form with a 9th-level slot",
+   "concentration"
+  ]
+ },
+ "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Call the Stars": {
+  "sha256": "3475286bb1ae18d0484d030de61d567a53abc92a0134e10a4b76c49d649f782b",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "energy",
+     "value": "10d6+15",
+     "kind": "radiant",
+     "target": "other",
+     "save": "ref",
+     "dc": "$dc",
+     "half": true,
+     "max_range": 120
+    }
+   ],
+   "manual": true,
+   "verbal": true,
+   "needs_sight": true
+  },
+  "params": [
+   {
+    "name": "dc",
+    "input": "dc"
+   }
+  ],
+  "activation": "spell",
+  "scope": "one star fragment at a visible enemy in range",
+  "needs_cost": true,
+  "spell_level": 5,
+  "omitted": [
+   "the second and third star fragments (each needs a different target)"
+  ]
+ },
+ "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Riposte": {
+  "sha256": "285dc0d7e0b745bf3147f5cdbc6ad5211aaac299a93b17fe8c9124e3db7b4f25",
+  "rule": {
+   "time": "hurt",
+   "prepared": true,
+   "verbal": true,
+   "effects": [
+    {
+     "op": "energy",
+     "value": "$damage",
+     "kind": "force",
+     "target": "other",
+     "save": "ref",
+     "dc": "$dc",
+     "half": true,
+     "max_range": 60
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "dc",
+    "input": "dc"
+   },
+   {
+    "name": "damage",
+    "input": "slot_level",
+    "times": 3,
+    "plus": 2,
+    "dice": "d4"
+   }
+  ],
+  "activation": "spell",
+  "scope": "reaction after being hit: the attacker takes 5d4 force (+3d4 per slot above 1st), Dexterity save for half",
+  "needs_cost": true,
+  "spell_level": 1,
+  "omitted": [
+   "the trigger is being hit by an attack; the rule fires when the caster takes damage"
+  ]
+ },
+ "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Tasha's Mind Whip": {
+  "sha256": "d38b185dc9ad7ff4d23811a76e1e012daf078e01d8be712361cd8dfdccb840bb",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "energy",
+     "value": "3d6",
+     "kind": "psychic",
+     "target": "other",
+     "save": "will",
+     "dc": "$dc",
+     "half": true,
+     "max_range": 90
+    }
+   ],
+   "manual": true,
+   "verbal": true,
+   "needs_sight": true
+  },
+  "params": [
+   {
+    "name": "dc",
+    "input": "dc"
+   }
+  ],
+  "activation": "spell",
+  "scope": "single visible enemy in range",
+  "needs_cost": true,
+  "spell_level": 2,
+  "omitted": [
+   "no reactions and only one of move, action or bonus action on a failed save",
+   "one more target per slot level above 2nd"
+  ]
+ },
+ "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Tasha's Otherworldly Guise": {
+  "sha256": "eb7dd0e8633dc2f29ecdd980356ed4fb36525736da5d61ffc1f13eb8400ef23b",
+  "rule": {
+   "time": "swift",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 2,
+     "until": "end",
+     "turns": 10,
+     "group": "guise.ac"
+    }
+   ],
+   "manual": true,
+   "verbal": true
+  },
+  "params": [],
+  "activation": "spell",
+  "scope": "the caster, 1 minute (10 rounds)",
+  "needs_cost": true,
+  "spell_level": 6,
+  "omitted": [
+   "fire and poison (or radiant and necrotic) immunity",
+   "flying speed 40 feet",
+   "spellcasting modifier for weapon attacks",
+   "two attacks per Attack action"
+  ]
+ }
+}

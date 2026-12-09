@@ -1,0 +1,254 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e OGL — Advanced Player's Manual (Green Ronin Publishing, 2005)
+# Chapter 1: Abilities (Luck Optional Core Stat) &
+# Chapter 2: Races — Race-Building Toolbox, Greater Races, Half-Races,
+# Core Racial Customization Variants, and the Planetouched Template (pp. 5–16)
+#
+# Semantic RAW & Disambiguation Notes:
+#   - PCGen .lst internal monster-HD tracking hacks (APM HD ~ *, HD Var Base,
+#     Add * Var Level of *) are strictly omitted per RAW curation rules.
+#   - Appendix I: Psychic Powers (pp. 180–208) is a condensed reprint of Green
+#     Ronin's The Psychic's Handbook; Psychic and Psychic Ability are canonically
+#     owned by `the_psychics_handbook` to avoid cross-book ID collisions.
+#   - TomlRace carries no `spell_resistance` field; innate SR is modeled via
+#     racial special-ability effects and documented in `summary`.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Chapter 2 Playable Races & Custom Race Variants (8 Races, pp. 9–15)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Custom Race (Advanced Player's Manual)"
+name = "Custom Race (Advanced Player's Manual)"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Green Ronin Race-Building Point-Buy Chassis (Chapter 2, p. 9: 10 Modifier List points + 20 Ability List points at LA +0; +20 additional Race Points per +1 Level Adjustment; optional drawbacks grant bonus points)" }, source = { source = "advanced_players_manual", reason = "Chapter 2 custom race point-buy framework" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common" }, source = { source = "advanced_players_manual", reason = "Custom Race automatic language" } },
+]
+summary = "Medium Humanoid (Chapter 2 Race-Building Point-Buy chassis); speed 30 ft.; customizable via 10 Modifier List points (skills/minor traits) and 20 Ability List points (senses, saves, proficiencies, natural armor, resistances, or SLAs), scaling by +20 Race Points per +1 LA; Automatic Language: Common; Favored Class: Selected during race creation; LA +0."
+page = 9
+
+[[races]]
+id = "Greater Dwarf"
+name = "Greater Dwarf"
+species_family = "Dwarf"
+branch_axis = "subrace"
+counts_as = ["Dwarf"]
+size = "M"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Dwarf"]
+ability_adjustments = { CON = 4, WIS = 2, CHA = -2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "advanced_players_manual", reason = "Greater Dwarf stony hide" } } }, source = { source = "advanced_players_manual", reason = "Greater Dwarf natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Greater Dwarven Resilience (Ex: Spell Resistance 11 + character level; +2 racial bonus on saves against poison, spells, and spell-like effects; base speed 20 ft. never reduced by armor or encumbrance)" }, source = { source = "advanced_players_manual", reason = "Greater Dwarf resilience and SR" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Stonecunning (+2 Search for unusual stonework within 10 ft.), Stability (+4 vs. bull rush and trip while standing), Weapon Familiarity (dwarven waraxe and dwarven urgrosh treated as martial), +1 racial attack vs. orcs/goblinoids & +4 dodge AC vs. giants" }, source = { source = "advanced_players_manual", reason = "Greater Dwarf ancestral traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Dwarven" }, source = { source = "advanced_players_manual", reason = "Greater Dwarf automatic languages" } },
+]
+summary = "Medium Humanoid (Dwarf; Chapter 2 Sample Greater Race); +4 Con, +2 Wis, -2 Cha; speed 20 ft. (never reduced by armor or load); Darkvision 60 ft.; +1 natural armor; Spell Resistance 11 + character level; Stonecunning, Stability (+4), Weapon Familiarity (dwarven waraxe/urgrosh), +2 saves vs. poison & spells, +1 attack vs. orcs/goblinoids, +4 dodge AC vs. giants; Automatic Languages: Common, Dwarven; Favored Class: Fighter; LA +1."
+page = 14
+
+[[races]]
+id = "Half-Dwarf (Advanced Player's Manual)"
+name = "Half-Dwarf (Advanced Player's Manual)"
+branch_axis = "base"
+counts_as = ["Dwarf", "Human"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Dwarf", "Human"]
+vision = ["Darkvision (30 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Dwarf Blood (Ex: counts as both a dwarf and a human for all racial prerequisites, magic items, and effects), Stability (+2 bonus on ability checks vs. bull rush and trip while standing on the ground) & +2 racial bonus on saves against poison" }, source = { source = "advanced_players_manual", reason = "Half-Dwarf hybrid traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Dwarven Craftsmanship (+2 racial bonus on Appraise and Craft checks related to stone or metal items) & Versatile Heritage (+2 racial bonus on checks with one chosen skill)" }, source = { source = "advanced_players_manual", reason = "Half-Dwarf skill traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Dwarven" }, source = { source = "advanced_players_manual", reason = "Half-Dwarf automatic languages" } },
+]
+summary = "Medium Humanoid (Dwarf, Human; Chapter 2 Sample Half-Race); +0 all abilities; speed 30 ft.; Darkvision 30 ft.; Dwarf Blood (counts as both dwarf and human); Stability (+2 vs. bull rush/trip); +2 racial saves vs. poison; +2 racial Appraise and Craft (stone or metal) plus +2 on one chosen skill; Automatic Languages: Common, Dwarven; Favored Class: Any; LA +0."
+page = 15
+
+[[races]]
+id = "Human, Giant-Blooded"
+name = "Human, Giant-Blooded"
+species_family = "Human"
+branch_axis = "heritage"
+counts_as = ["Human"]
+size = "M"
+speed_feet = 30
+creature_type = "Giant"
+extra_skill_points_per_level = 1
+skill_multiplier = 4
+vision = ["Low-Light Vision"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Giant Type & Martial Heritage (Ex: creature type is Giant instead of Humanoid [immune to humanoid-only effects such as Charm Person/Hold Person]; proficient with all simple and martial weapons; replaces standard Human bonus feat)" }, source = { source = "advanced_players_manual", reason = "Human Change Type - Giant option" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Giant" }, source = { source = "advanced_players_manual", reason = "Human, Giant-Blooded automatic languages" } },
+]
+summary = "Medium Giant (Chapter 2 Human Customization Variant: Change Type - Giant, Cost 20 Ability pts); +0 all abilities; speed 30 ft.; Low-Light Vision; proficient with all simple and martial weapons (replaces Human bonus feat); +4 bonus skill points at 1st level and +1 per level thereafter; Automatic Languages: Common, Giant; Favored Class: Any; LA +0."
+page = 11
+
+[[races]]
+id = "Human, Nightvision"
+name = "Human, Nightvision"
+species_family = "Human"
+branch_axis = "heritage"
+counts_as = ["Human"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Human"]
+extra_skill_points_per_level = 1
+skill_multiplier = 4
+vision = ["Darkvision (30 ft.)", "Low-Light Vision"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Nightvision & Adaptive Learning (Ex: Darkvision 30 ft. and Low-Light Vision plus any 4 chosen skills treated permanently as class skills; replaces standard Human bonus feat)" }, source = { source = "advanced_players_manual", reason = "Human Nightvision & Adaptive Learning options" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common" }, source = { source = "advanced_players_manual", reason = "Human automatic language" } },
+]
+summary = "Medium Humanoid (Human; Chapter 2 Human Customization Variant: Nightvision + Adaptive Learning); +0 all abilities; speed 30 ft.; Darkvision 30 ft. and Low-Light Vision; select any 4 skills as permanent class skills (replaces Human bonus feat); +4 skill points at 1st level and +1/level thereafter; Automatic Language: Common; Favored Class: Any; LA +0."
+page = 11
+
+[[races]]
+id = "Elf, Fey"
+name = "Elf, Fey"
+species_family = "Elf"
+branch_axis = "heritage"
+counts_as = ["Elf"]
+size = "M"
+speed_feet = 30
+creature_type = "Fey"
+subtypes = ["Elf"]
+ability_adjustments = { DEX = 2, CON = -2 }
+favored_class = "Wizard"
+vision = ["Low-Light Vision"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Search,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "advanced_players_manual", reason = "Fey Elf keen senses" } } }, source = { source = "advanced_players_manual", reason = "Fey Elf keen senses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fey Lineage (Ex: creature type is Fey instead of Humanoid; proficient with all simple and martial weapons; immune to magic sleep effects; +2 racial save bonus vs. enchantment spells or effects)" }, source = { source = "advanced_players_manual", reason = "Elf Change Type - Fey option" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Elven|Sylvan" }, source = { source = "advanced_players_manual", reason = "Fey Elf automatic languages" } },
+]
+summary = "Medium Fey (Elf; Chapter 2 Elf Customization Variant: Change Type - Fey); +2 Dex, -2 Con; speed 30 ft.; Low-Light Vision; proficient with all simple and martial weapons; immune to sleep effects and +2 saves vs. enchantment; +2 racial Listen, Search, and Spot; Automatic Languages: Common, Elven, Sylvan; Favored Class: Wizard; LA +0."
+page = 13
+
+[[races]]
+id = "Elf, Winged (Advanced Player's Manual)"
+name = "Elf, Winged (Advanced Player's Manual)"
+species_family = "Elf"
+branch_axis = "subrace"
+counts_as = ["Elf"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf"]
+ability_adjustments = { DEX = 2, CON = -2 }
+favored_class = "Wizard"
+vision = ["Low-Light Vision"]
+playable = true
+playability = "playable"
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Search,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "advanced_players_manual", reason = "Winged Elf keen senses" } } }, source = { source = "advanced_players_manual", reason = "Winged Elf keen senses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Feathered Wings (Ex: Fly speed 30 ft. [equal to land speed] with average maneuverability; immune to magic sleep; +2 racial save bonus vs. enchantment; martial proficiency with longsword, rapier, longbow, and shortbow)" }, source = { source = "advanced_players_manual", reason = "Elf Fly racial build option" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Elven" }, source = { source = "advanced_players_manual", reason = "Winged Elf automatic languages" } },
+]
+summary = "Medium Humanoid (Elf; Chapter 2 Elf Customization Variant: Fly, Cost 20 Ability pts); +2 Dex, -2 Con; speed 30 ft., fly 30 ft. (average); Low-Light Vision; feathered wings, sleep immunity, +2 saves vs. enchantment, +2 Listen/Search/Spot, elven weapon proficiencies; Automatic Languages: Common, Elven; Favored Class: Wizard; LA +1."
+page = 13
+
+[[races]]
+id = "Gnome, Fey"
+name = "Gnome, Fey"
+species_family = "Gnome"
+branch_axis = "heritage"
+counts_as = ["Gnome"]
+size = "S"
+speed_feet = 20
+creature_type = "Fey"
+subtypes = ["Gnome"]
+ability_adjustments = { STR = -2, CON = 2 }
+favored_class = "Bard"
+vision = ["Low-Light Vision"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Craft (Alchemy),Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "advanced_players_manual", reason = "Fey Gnome senses and alchemy" } } }, source = { source = "advanced_players_manual", reason = "Fey Gnome skill bonuses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fey Lineage (Ex: creature type is Fey instead of Humanoid; proficient with all simple and martial weapons; +2 racial save bonus vs. illusions; +1 DC on cast illusions; +4 dodge AC vs. giants)" }, source = { source = "advanced_players_manual", reason = "Gnome Change Type - Fey option" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Gnome|Sylvan" }, source = { source = "advanced_players_manual", reason = "Fey Gnome automatic languages" } },
+]
+summary = "Small Fey (Gnome; Chapter 2 Gnome Customization Variant: Change Type - Fey); -2 Str, +2 Con; speed 20 ft.; Low-Light Vision; proficient with all simple and martial weapons; +2 racial Listen & Craft (alchemy), +2 saves vs. illusions, +1 illusion spell DC, +4 dodge AC vs. giants; Automatic Languages: Common, Gnome, Sylvan; Favored Class: Bard; LA +0."
+page = 14
+
+# ------------------------------------------------------------------------------
+# Section 2: Chapter 2 Racial & Planar Heritage Templates (3 Templates, pp. 13–16)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Planetouched (Advanced Player's Manual)"
+name = "Planetouched (Advanced Player's Manual)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 1
+cr_adjustment = 0
+type_override = "Outsider"
+subtypes = ["Native"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Inherited", "Planetouched", "Outsider"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Extraplanar Bloodline (Ex/Sp: descend from a corporeal humanoid and an Int 8+ outsider or elemental; retain non-human humanoid racial traits; gain 20 Ability List + 10 Modifier List points themed to planar ancestor such as energy resistances, +2 to two stats, +2 to two skills, and a 1/day spell-like ability)" }, source = { source = "advanced_players_manual", reason = "Chapter 2 Planetouched Template" } },
+]
+summary = "Inherited template for any corporeal Humanoid descending from an Int 8+ Outsider or Elemental: changes type to Outsider (Native) with Darkvision 60 ft.; retains non-human humanoid racial traits (e.g., dwarven stonecunning or elven senses) while adding planar ability adjustments, energy resistances, skill bonuses, and a 1/day spell-like ability; LA +1 (scales higher if additional Race Points are purchased)."
+page = 15
+
+[[templates]]
+id = "Immortal Elf"
+name = "Immortal Elf"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 0
+cr_adjustment = 0
+type_tags = ["Template", "Inherited", "Elf"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Natural Immortality (Ex, Cost 10 Race Points: immune to death from natural aging and never takes physical aging penalties, though still accrues mental ability bonuses with age and still eats, breathes, and trances)" }, source = { source = "advanced_players_manual", reason = "Elf Immortal option" } },
+]
+summary = "Chapter 2 Elf Customization Template (Cost 10 Race Points): Naturally immortal—cannot die of old age and suffers no physical aging penalties, while still accruing mental aging bonuses (+1/+2/+3 Int, Wis, Cha at Middle/Old/Venerable age for additional Race Points); LA +0."
+page = 13
+
+[[templates]]
+id = "Greater Race (Advanced Player's Manual)"
+name = "Greater Race (Advanced Player's Manual)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 1
+cr_adjustment = 1
+ability_adjustments = { CON = 2, WIS = 2 }
+type_tags = ["Template", "Inherited", "GreaterRace"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Greater Race Customization (+20 Race Points per +1 Level Adjustment spent on enhanced ability scores, natural armor, Spell/Power Resistance 11 + character level, energy resistances, or innate spell-like abilities)" }, source = { source = "advanced_players_manual", reason = "Chapter 2 Greater Races framework" } },
+]
+summary = "Chapter 2 Greater Race Template: Upgrades any core humanoid race into a mythic Greater Race (+20 Race Points per +1 LA, granting enhanced ability modifiers, natural armor, resistances, or SR 11 + character level); LA +1."
+page = 14

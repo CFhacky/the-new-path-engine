@@ -1,0 +1,1233 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Player's Handbook — Spells I–O (Ch. 11 + 2006-02 Errata)
+# Canonical PHB RAW alphabetical slice:
+# 20 I + 1 J + 3 K + 20 L + 64 M + 4 N + 10 O = 122 spells
+# ==============================================================================
+
+# --- I (20 spells) ---
+
+[[spells]]
+id = "Ice Storm"
+name = "Ice Storm"
+school = "Evocation"
+descriptors = ["Cold"]
+class_levels = { Druid = 4, Sorcerer = 4, Wizard = 4 }
+domains = ["Water"]
+summary = "Hailstones pound a 20-ft.-radius, 40-ft.-high cylinder for 1 full round, dealing 3d6 bludgeoning damage plus 2d6 cold damage (no save), imposing a -4 Listen penalty, and halving land movement within the area."
+page = 243
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "long", duration = "1 full round", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, widenable = true, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true }, targets_creatures = false, harmless_or_willing = false }
+
+[[spells]]
+id = "Identify"
+name = "Identify"
+school = "Divination"
+class_levels = { Bard = 1, Sorcerer = 1, Wizard = 1 }
+domains = ["Magic"]
+summary = "Determines all magic properties of a single touched magic item (or up to 1 item/level if enough 100 gp crushed pearls are used), including how to activate them and remaining charges; Material: 100 gp crushed pearl."
+page = 243
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 100, xp_cost = 0, casting_time = "longer", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, harmless_or_willing = true, targets_creatures = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Illusory Script"
+name = "Illusory Script"
+school = "Illusion"
+subschool = "Phantasm"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 3, Sorcerer = 3, Wizard = 3 }
+summary = "Writes secret instructions onto a touched object (up to 10 lb.) readable only by designated creatures; unauthorized readers suffer a Suggestion to leave or forget (Will negates; Material: 50 gp lead-based ink)."
+page = 243
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 50, xp_cost = 0, casting_time = "longer", range = "touch", duration = "1 day/level (D)", instantaneous = false, discharged = false, targets_creatures = false, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Illusory Wall"
+name = "Illusory Wall"
+school = "Illusion"
+subschool = "Figment"
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "Creates the illusion of a 1-ft. by 10-ft. by 10-ft. wall, floor, ceiling, or similar surface that looks real but lets physical objects pass through freely (Will disbelief if interacted with)."
+page = 243
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Permanent", instantaneous = false, discharged = false, targets_creatures = false, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Imbue with Spell Ability"
+name = "Imbue with Spell Ability"
+school = "Evocation"
+class_levels = { Cleric = 4 }
+domains = ["Magic"]
+summary = "Transfers 1 (1-4 HD), 2 (5-8 HD), or 3 (9+ HD) prepared 1st- or 2nd-level Abjuration, Divination, or Conjuration (Healing) cleric spells to a touched creature (min Int 5, Wis 9) until discharged; occupies your spell slots."
+page = 243
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "touch", duration = "Permanent until discharged (D)", instantaneous = false, discharged = true, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Implosion"
+name = "Implosion"
+school = "Evocation"
+class_levels = { Cleric = 9 }
+domains = ["Destruction"]
+summary = "Creates a destructive resonance that collapses and kills one corporeal creature per round for up to 4 rounds of concentration (Fortitude negates; cannot target the same creature twice per casting)."
+page = 243
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Concentration (up to 4 rounds)", instantaneous = false, discharged = false, targets_creatures = true, affects_objects = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Imprisonment"
+name = "Imprisonment"
+school = "Abjuration"
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "Touched creature is entombed in suspended animation inside a tiny sphere deep beneath the earth (Will negates; target takes a -4 penalty on the save if you know both its name and background)."
+page = 244
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Incendiary Cloud"
+name = "Incendiary Cloud"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Fire"]
+class_levels = { Sorcerer = 8, Wizard = 8 }
+domains = ["Fire"]
+summary = "20-ft.-radius, 20-ft.-high drifting cloud of white-hot embers obscures sight like Fog Cloud and deals 4d6 fire damage per round to creatures and objects inside (Reflex half; no SR)."
+page = 244
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, discharged = false, energy = "fire", damage_kind = { kind = "energy", energy = "fire" }, hit_point_damage = true, variable_numeric_effect = true, widenable = true, targets_creatures = true, affects_objects = true, damage = { dice = "4", die_sides = 6, flat = "0", packets = "1", area = true }, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Inflict Critical Wounds"
+name = "Inflict Critical Wounds"
+school = "Necromancy"
+class_levels = { Cleric = 4 }
+domains = ["Destruction"]
+summary = "Channels negative energy via melee touch attack to deal 4d8 + 1/caster level (max +20) damage to a living creature (Will half), or cures the same amount on an undead creature."
+page = 244
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, damage_kind = { kind = "negative_energy" }, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = false, damage = { dice = "4", die_sides = 8, flat = "min(CASTERLEVEL, 20)", packets = "1", area = false }, defense = { save = "will", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Inflict Light Wounds"
+name = "Inflict Light Wounds"
+school = "Necromancy"
+class_levels = { Cleric = 1 }
+domains = ["Destruction"]
+summary = "Channels negative energy via melee touch attack to deal 1d8 + 1/caster level (max +5) damage to a living creature (Will half), or cures the same amount on an undead creature."
+page = 244
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, damage_kind = { kind = "negative_energy" }, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = false, damage = { dice = "1", die_sides = 8, flat = "min(CASTERLEVEL, 5)", packets = "1", area = false }, defense = { save = "will", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Inflict Minor Wounds"
+name = "Inflict Minor Wounds"
+school = "Necromancy"
+class_levels = { Cleric = 0 }
+summary = "Channels negative energy via melee touch attack to deal 1 point of damage to a living creature (Will negates), or cures 1 HP on an undead creature."
+page = 244
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, damage_kind = { kind = "negative_energy" }, hit_point_damage = true, variable_numeric_effect = false, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Inflict Moderate Wounds"
+name = "Inflict Moderate Wounds"
+school = "Necromancy"
+class_levels = { Cleric = 2 }
+summary = "Channels negative energy via melee touch attack to deal 2d8 + 1/caster level (max +10) damage to a living creature (Will half), or cures the same amount on an undead creature."
+page = 244
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, damage_kind = { kind = "negative_energy" }, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = false, damage = { dice = "2", die_sides = 8, flat = "min(CASTERLEVEL, 10)", packets = "1", area = false }, defense = { save = "will", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Inflict Serious Wounds"
+name = "Inflict Serious Wounds"
+school = "Necromancy"
+class_levels = { Cleric = 3 }
+summary = "Channels negative energy via melee touch attack to deal 3d8 + 1/caster level (max +15) damage to a living creature (Will half), or cures the same amount on an undead creature."
+page = 244
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, damage_kind = { kind = "negative_energy" }, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = false, damage = { dice = "3", die_sides = 8, flat = "min(CASTERLEVEL, 15)", packets = "1", area = false }, defense = { save = "will", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Insanity"
+name = "Insanity"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "Afflicts one living creature with permanent confusion as the Confusion spell (Will negates); removable only by Limited Wish, Miracle, Wish, Greater Restoration, or Heal."
+page = 244
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Insect Plague"
+name = "Insect Plague"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Cleric = 5, Druid = 5 }
+summary = "Summons 1 locust swarm per 3 caster levels (max 6 swarms at CL 18; each adjacent to another) that deal 2d6 swarm damage and distract creatures for 1 min./level."
+page = 244
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "long", duration = "1 minute/level", instantaneous = false, discharged = false, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Invisibility"
+name = "Invisibility"
+school = "Illusion"
+subschool = "Glamer"
+class_levels = { Bard = 2, Sorcerer = 2, Wizard = 2 }
+domains = ["Trickery"]
+summary = "Renders you or a touched creature/object (up to 100 lb./level) invisible (+20/+40 Hide, total concealment) for 1 min./level; ends if the subject attacks directly."
+page = 245
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level (D)", instantaneous = false, discharged = false, spellguard_defensive = true, harmless_or_willing = true, targets_creatures = true, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Invisibility Purge"
+name = "Invisibility Purge"
+school = "Evocation"
+class_levels = { Cleric = 3 }
+summary = "Surrounds you with a 5-ft.-per-caster-level sphere that negates all forms of invisibility (magical or natural) within its area for 1 min./level (does not reveal ethereal creatures)."
+page = 245
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 minute/level (D)", instantaneous = false, discharged = false, widenable = true, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Invisibility Sphere"
+name = "Invisibility Sphere"
+school = "Illusion"
+subschool = "Glamer"
+class_levels = { Bard = 3, Sorcerer = 3, Wizard = 3 }
+summary = "Functions like Invisibility, except all creatures within 10 ft. of the touched recipient (or you) also become invisible while remaining inside the emanation; attacking ends the invisibility only for the attacker (and for everyone if the recipient attacks)."
+page = 245
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level (D)", instantaneous = false, discharged = false, spellguard_defensive = true, harmless_or_willing = true, widenable = true, targets_creatures = true, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Iron Body"
+name = "Iron Body"
+school = "Transmutation"
+class_levels = { Sorcerer = 8, Wizard = 8 }
+domains = ["Earth"]
+summary = "Transforms your body into living iron for 1 min./level: grants DR 15/adamantine, +6 enhancement Str, -6 Dex, immunity to blindness, critical hits, ability score damage, deafness, disease, drowning, electricity, poison, and stunning, half fire/acid damage, and unarmed strikes dealing 1d6 (Medium)."
+page = 245
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 minute/level (D)", instantaneous = false, discharged = false, spellguard_defensive = true, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Ironwood"
+name = "Ironwood"
+school = "Transmutation"
+class_levels = { Druid = 6 }
+summary = "Transmutes up to 5 lb./caster level of dead wood into an ironwood substance with the strength, weight, and fireproof properties of steel (AC/hardness/HP as steel; +1 enhancement to nonmagical weapons/armor) for 1 day/level."
+page = 246
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "fixed", fixed_range_feet = 0, duration = "1 day/level (D)", instantaneous = false, discharged = false, targets_creatures = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+# --- J (1 spell) ---
+
+[[spells]]
+id = "Jump"
+name = "Jump"
+school = "Transmutation"
+class_levels = { Druid = 1, Ranger = 1, Sorcerer = 1, Wizard = 1 }
+summary = "Grants touched creature a +10 enhancement bonus on Jump checks (+20 at CL 5, +30 at CL 9) for 1 min./level (PHB RAW: SR Yes (harmless))."
+page = 246
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level (D)", instantaneous = false, discharged = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+# --- K (3 spells) ---
+
+[[spells]]
+id = "Keen Edge"
+name = "Keen Edge"
+school = "Transmutation"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "Doubles the threat range of one piercing or slashing weapon (or 50 projectiles in contact) for 10 min./level; does not stack with Improved Critical or similar effects."
+page = 246
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "10 minutes/level", instantaneous = false, discharged = false, harmless_or_willing = true, targets_creatures = false, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Knock"
+name = "Knock"
+school = "Transmutation"
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "Opens stuck, barred, locked, held, or arcane locked doors, boxes, or chests (up to 10 sq. ft./level), undoing up to two means of preventing access and suppressing Hold Portal or Arcane Lock for 10 minutes."
+page = 246
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous; see text", instantaneous = true, discharged = false, targets_creatures = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Know Direction"
+name = "Know Direction"
+school = "Divination"
+class_levels = { Bard = 0, Druid = 0 }
+summary = "Instantly informs you of the direction of true north from your current position (effective only in environments where magnetic/polar north exists)."
+page = 246
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "Instantaneous", instantaneous = true, discharged = false, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+# --- L (20 spells) ---
+
+[[spells]]
+id = "Legend Lore"
+name = "Legend Lore"
+school = "Divination"
+class_levels = { Bard = 4, Sorcerer = 6, Wizard = 6 }
+domains = ["Knowledge"]
+summary = "Brings to mind legends about an important person, place, or thing (casting time 1d4x10 min if at hand, 1d10 days if detailed info, 2d6 weeks if rumors; Material: 250 gp incense; Focus: 200 gp ivory strips)."
+page = 246
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 250, xp_cost = 0, casting_time = "longer", range = "personal", duration = "See text", discharged = false, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Leomund's Secret Chest"
+name = "Leomund's Secret Chest"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "Hides an exquisitely crafted chest (up to 1 cu. ft./level) on the Ethereal Plane for up to 60 days or until recalled via its tiny replica; Focus: 5,000 gp chest and 50 gp miniature replica."
+page = 247
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "unknown", duration = "60 days or until discharged", instantaneous = false, discharged = true, targets_creatures = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Leomund's Secure Shelter"
+name = "Leomund's Secure Shelter"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Bard = 4, Sorcerer = 4, Wizard = 4 }
+summary = "Conjures a sturdy 20-ft.-square stone/timber cottage with shuttered windows, fireplace, basic furnishings, Alarm on the door, Arcane Lock, and an Unseen Servant for 2 hours/level."
+page = 247
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "close", duration = "2 hours/level (D)", instantaneous = false, discharged = false, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Leomund's Tiny Hut"
+name = "Leomund's Tiny Hut"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Bard = 3, Sorcerer = 3, Wizard = 3 }
+summary = "Creates an immobile 20-ft.-radius opaque sphere of force around you for 2 hours/level (blocks wind/rain/weather, maintains 70 degrees F inside, and allows seeing out without being seen in; ends if you leave)."
+page = 247
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 20, duration = "2 hours/level (D)", instantaneous = false, discharged = false, widenable = false, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Leomund's Trap"
+name = "Leomund's Trap"
+school = "Illusion"
+subschool = "Glamer"
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "Makes a touched lock or small mechanism appear to be trapped with a mechanical trap to anyone inspecting it (including via Search or Trapfinding); Material: 50 gp gem dust."
+page = 247
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 50, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Permanent (D)", instantaneous = false, discharged = false, targets_creatures = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Lesser Confusion"
+name = "Lesser Confusion"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 1 }
+summary = "Causes one living creature to become confused for 1 round, acting randomly on a d% roll (Will negates)."
+page = 212
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round", instantaneous = false, discharged = false, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Lesser Geas"
+name = "Lesser Geas"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Language-Dependent", "Mind-Affecting"]
+class_levels = { Bard = 3, Sorcerer = 4, Wizard = 4 }
+summary = "Commands one living creature with 7 HD or less to perform or avoid a specified course of action for up to 1 day/level until discharged (Will negates; refusing causes cumulative -2 penalty to all ability scores per day up to -8)."
+page = 235
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "close", duration = "1 day/level or until discharged (D)", instantaneous = false, discharged = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Lesser Globe of Invulnerability"
+name = "Lesser Globe of Invulnerability"
+school = "Abjuration"
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "An immobile, faintly shimmering 10-ft.-radius spherical emanation centered on you excludes all spell effects of 3rd level or lower for 1 round/level (spells may still be cast outward from inside)."
+page = 236
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 10, duration = "1 round/level (D)", instantaneous = false, discharged = false, spellguard_defensive = true, widenable = true, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Lesser Planar Ally"
+name = "Lesser Planar Ally"
+school = "Conjuration"
+subschool = "Calling"
+class_levels = { Cleric = 4 }
+summary = "Calls a single elemental or outsider of 6 HD or less to perform a service in exchange for payment (typically 100 gp/HD for a quick task or 500 gp/HD/day; spell gains the called creature's alignment or elemental descriptor when cast; XP Cost: 100 XP)."
+page = 261
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 100, casting_time = "longer", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Lesser Planar Binding"
+name = "Lesser Planar Binding"
+school = "Conjuration"
+subschool = "Calling"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "Calls and traps a single elemental or outsider of 6 HD or less inside a prepared Magic Circle (Will negates trapping; SR applies to escape or dimensional travel only) to compel service via opposed Charisma check (Errata 2006-02: DC 15 + 1/2 caster level + Cha modifier; spell gains called creature's alignment/elemental descriptor)."
+page = 261
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Lesser Restoration"
+name = "Lesser Restoration"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Paladin = 1, Cleric = 2, Druid = 2 }
+summary = "Dispels any magical effects reducing one of the subject's ability scores, cures 1d4 points of temporary ability damage to one ability score, and eliminates fatigue or improves exhaustion to fatigue."
+page = 272
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, spellguard_defensive = true, harmless_or_willing = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Levitate"
+name = "Levitate"
+school = "Transmutation"
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "Allows you to move yourself, another willing creature, or an object (up to 100 lb./level) vertically up or down at up to 20 ft./round for 1 min./level (-1 cumulative attack penalty per round up to -5 while levitating)."
+page = 248
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 minute/level (D)", instantaneous = false, discharged = false, harmless_or_willing = true, targets_creatures = true, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Light"
+name = "Light"
+school = "Evocation"
+descriptors = ["Light"]
+class_levels = { Bard = 0, Cleric = 0, Druid = 0, Sorcerer = 0, Wizard = 0 }
+summary = "Causes a touched object to shed bright light in a 20-ft. radius (and shadowy illumination out to 40 ft.) for 10 min./level; counters and dispels 0-level darkness spells."
+page = 248
+profile = { verbal = true, somatic = false, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "10 min./level (D)", instantaneous = false, discharged = false, harmless_or_willing = true, targets_creatures = false, affects_objects = true, defense = { save = "none", on_save = "none", spell_resistance = false, harmless = true }, hit_point_damage = false, variable_numeric_effect = false, widenable = false, touch_uses = "1" }
+
+[[spells]]
+id = "Lightning Bolt"
+name = "Lightning Bolt"
+school = "Evocation"
+descriptors = ["Electricity"]
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "Releases a 120-ft. line of lightning dealing 1d6 electricity damage per caster level (max 10d6, Reflex half) to creatures and objects in its path."
+page = 248
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 120, duration = "Instantaneous", instantaneous = true, discharged = false, energy = "electricity", damage_kind = { kind = "energy", energy = "electricity" }, hit_point_damage = true, variable_numeric_effect = true, widenable = false, targets_creatures = true, affects_objects = true, damage = { dice = "min(CASTERLEVEL, 10)", die_sides = 6, flat = "0", packets = "1", area = true }, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Limited Wish"
+name = "Limited Wish"
+school = "Universal"
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "Duplicates any Sorcerer/Wizard spell of 6th level or lower (5th or lower from a prohibited school) or any non-Sorcerer/Wizard spell of 5th level or lower (4th or lower if prohibited), or produces other moderate reality-bending effects (XP Cost: 300 XP minimum, or higher/1,000+ gp material if duplicated spell requires it)."
+page = 248
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 300, casting_time = "standard", range = "unknown", duration = "See text", discharged = false, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Liveoak"
+name = "Liveoak"
+school = "Transmutation"
+class_levels = { Druid = 6 }
+summary = "Animates one healthy oak tree touched within 100 ft. of your sacred grove/site to guard an area as a treant for 1 day/level (until triggered to attack or until duration ends)."
+page = 248
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "touch", duration = "1 day/level (D)", instantaneous = false, discharged = false, targets_creatures = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Locate Creature"
+name = "Locate Creature"
+school = "Divination"
+class_levels = { Bard = 4, Sorcerer = 4, Wizard = 4 }
+summary = "Senses the direction of a known individual creature or creature kind within Long range (400 ft. + 40 ft./level) for 10 min./level; blocked by running water at least 10 ft. wide."
+page = 249
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "long", duration = "10 minutes/level", instantaneous = false, discharged = false, widenable = false, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Locate Object"
+name = "Locate Object"
+school = "Divination"
+class_levels = { Bard = 2, Sorcerer = 2, Wizard = 2, Cleric = 3 }
+domains = ["Travel"]
+summary = "Senses the direction of a well-known specific object or general object type within Long range (400 ft. + 40 ft./level) for 1 min./level; blocked by any thickness of lead."
+page = 249
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "long", duration = "1 minute/level", instantaneous = false, discharged = false, widenable = false, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Longstrider"
+name = "Longstrider"
+school = "Transmutation"
+class_levels = { Druid = 1, Ranger = 1 }
+domains = ["Travel"]
+summary = "Increases your base land speed by +10 ft. (enhancement bonus) for 1 hour/level; has no effect on other movement modes."
+page = 249
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 hour/level (D)", instantaneous = false, discharged = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Lullaby"
+name = "Lullaby"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 0 }
+summary = "Living creatures in a 10-ft.-radius burst become drowsy (-5 Listen and Spot, -2 Will saves against sleep effects) for Concentration + 1 round/level (Will negates)."
+page = 249
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Concentration + 1 round/level (D)", instantaneous = false, discharged = false, widenable = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+# --- M (64 spells) ---
+
+[[spells]]
+id = "Mage Armor"
+name = "Mage Armor"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 1, Wizard = 1 }
+summary = "Surrounds touched subject with an invisible tangible field of force providing a +4 armor bonus to AC (applies against incorporeal touch attacks; no armor check penalty or arcane spell failure) for 1 hour/level."
+page = 249
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 hour/level (D)", instantaneous = false, discharged = false, spellguard_defensive = true, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Mage Hand"
+name = "Mage Hand"
+school = "Transmutation"
+class_levels = { Bard = 0, Sorcerer = 0, Wizard = 0 }
+summary = "Telekinetically lifts and moves one unattended nonmagical object weighing up to 5 lb. up to 15 ft. per round while concentrating."
+page = 249
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Concentration", instantaneous = false, discharged = false, targets_creatures = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Magic Circle against Chaos"
+name = "Magic Circle against Chaos"
+school = "Abjuration"
+descriptors = ["Lawful"]
+class_levels = { Cleric = 3, Paladin = 3, Sorcerer = 3, Wizard = 3 }
+domains = ["Law"]
+summary = "10-ft.-radius emanation around touched creature grants +2 deflection AC and +2 resistance saves vs. chaotic creatures, blocks bodily contact by nonlawful summoned creatures, and suppresses mental control for 10 min./level (or traps an inward chaotic creature); SR applies only to summoned/trapped creatures."
+page = 249
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "10 minutes/level", instantaneous = false, discharged = false, spellguard_defensive = true, harmless_or_willing = true, widenable = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Magic Circle against Evil"
+name = "Magic Circle against Evil"
+school = "Abjuration"
+descriptors = ["Good"]
+class_levels = { Cleric = 3, Paladin = 3, Sorcerer = 3, Wizard = 3 }
+domains = ["Good"]
+summary = "10-ft.-radius emanation around touched creature grants +2 deflection AC and +2 resistance saves vs. evil creatures, blocks bodily contact by nongood summoned creatures, and suppresses mental control for 10 min./level (or traps an inward evil creature); SR applies only to summoned/trapped creatures."
+page = 249
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "10 minutes/level", instantaneous = false, discharged = false, spellguard_defensive = true, harmless_or_willing = true, widenable = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Magic Circle against Good"
+name = "Magic Circle against Good"
+school = "Abjuration"
+descriptors = ["Evil"]
+class_levels = { Cleric = 3, Sorcerer = 3, Wizard = 3 }
+domains = ["Evil"]
+summary = "10-ft.-radius emanation around touched creature grants +2 deflection AC and +2 resistance saves vs. good creatures, blocks bodily contact by nonevil summoned creatures, and suppresses mental control for 10 min./level (or traps an inward good creature); SR applies only to summoned/trapped creatures."
+page = 250
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "10 minutes/level", instantaneous = false, discharged = false, spellguard_defensive = true, harmless_or_willing = true, widenable = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Magic Circle against Law"
+name = "Magic Circle against Law"
+school = "Abjuration"
+descriptors = ["Chaotic"]
+class_levels = { Cleric = 3, Sorcerer = 3, Wizard = 3 }
+domains = ["Chaos"]
+summary = "10-ft.-radius emanation around touched creature grants +2 deflection AC and +2 resistance saves vs. lawful creatures, blocks bodily contact by nonchaotic summoned creatures, and suppresses mental control for 10 min./level (or traps an inward lawful creature); SR applies only to summoned/trapped creatures."
+page = 250
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "10 minutes/level", instantaneous = false, discharged = false, spellguard_defensive = true, harmless_or_willing = true, widenable = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Magic Fang"
+name = "Magic Fang"
+school = "Transmutation"
+class_levels = { Druid = 1, Ranger = 1 }
+summary = "Grants one natural weapon of a touched living creature a +1 enhancement bonus on attack and damage rolls for 1 min./level (can strike creatures with DR/magic)."
+page = 250
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level", instantaneous = false, discharged = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Magic Jar"
+name = "Magic Jar"
+school = "Necromancy"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "Transfers your soul into a gem/crystal receptacle for 1 hour/level or until you return, allowing you to sense nearby life forces and possess living bodies within Medium range (Will negates; Focus: 100 gp gem or crystal)."
+page = 250
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 hour/level or until you return to your body", instantaneous = false, discharged = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Magic Missile"
+name = "Magic Missile"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 1, Wizard = 1 }
+summary = "Fires 1 missile of magical force at CL 1 (+1 per two caster levels beyond 1st, max 5 at CL 9) at up to five creatures <=15 ft. apart; each unerring missile deals 1d4+1 force damage (no save, SR applies)."
+page = 251
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, damage_kind = { kind = "untyped" }, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = false, damage = { dice = "1", die_sides = 4, flat = "1", packets = "min(floor((CASTERLEVEL+1)/2),5)", area = false }, targeting = { living_only = false, allied_only = false, creature_types = [], max_pair_distance_feet = 15, choices = [] }, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true }, harmless_or_willing = false }
+
+[[spells]]
+id = "Magic Mouth"
+name = "Magic Mouth"
+school = "Illusion"
+subschool = "Glamer"
+class_levels = { Bard = 1, Sorcerer = 2, Wizard = 2 }
+summary = "Imbues a chosen creature or object with an enchanted mouth that speaks a memorized message (up to 25 words) once a specified visual or audible trigger occurs; Material: 10 gp jade dust."
+page = 251
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 10, xp_cost = 0, casting_time = "standard", range = "close", duration = "Permanent until discharged", instantaneous = false, discharged = true, targets_creatures = true, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Magic Stone"
+name = "Magic Stone"
+school = "Transmutation"
+class_levels = { Cleric = 1, Druid = 1 }
+domains = ["Earth"]
+summary = "Transmutes up to 3 touched pebbles for 30 minutes or until discharged so each acts as a +1 sling bullet dealing 1d6+1 bludgeoning damage (2d6+2 vs. undead) when thrown (20-ft. increment) or slung (50-ft. increment)."
+page = 251
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "30 minutes or until discharged", instantaneous = false, discharged = true, harmless_or_willing = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = false, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Magic Vestment"
+name = "Magic Vestment"
+school = "Transmutation"
+class_levels = { Cleric = 3 }
+domains = ["Strength", "War"]
+summary = "Imbues a touched suit of armor, shield, or set of regular clothing with a +1 enhancement bonus to AC per 4 caster levels (max +5 at CL 20) for 1 hour/level."
+page = 251
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 hour/level", instantaneous = false, discharged = false, harmless_or_willing = true, targets_creatures = false, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Magic Weapon"
+name = "Magic Weapon"
+school = "Transmutation"
+class_levels = { Cleric = 1, Paladin = 1, Sorcerer = 1, Wizard = 1 }
+domains = ["War"]
+summary = "Grants one touched weapon a +1 enhancement bonus on attack and damage rolls for 1 min./level (allows striking creatures with DR/magic; cannot be cast on natural weapons)."
+page = 251
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level", instantaneous = false, discharged = false, harmless_or_willing = true, targets_creatures = false, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Major Creation"
+name = "Major Creation"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "Functions like Minor Creation, except you can also create an unattended nonmagical object of mineral matter up to 1 cu. ft./level (duration 2 hr/level vegetable, 1 hr/level stone/crystal/base metal, 20 min/level precious metal, 10 min/level mithral/adamantine)."
+page = 252
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "close", duration = "See text", instantaneous = false, discharged = false, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Major Image"
+name = "Major Image"
+school = "Illusion"
+subschool = "Figment"
+class_levels = { Bard = 3, Sorcerer = 3, Wizard = 3 }
+summary = "Functions like Silent Image, except the figment (up to four 10-ft. cubes + one/level, shapeable) includes visual, auditory, olfactory, and thermal elements for Concentration + 3 rounds (Will disbelief if interacted with)."
+page = 252
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "long", duration = "Concentration + 3 rounds", instantaneous = false, discharged = false, targets_creatures = false, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Make Whole"
+name = "Make Whole"
+school = "Transmutation"
+class_levels = { Cleric = 2 }
+summary = "Completely repairs one damaged non-warped object (up to 10 cu. ft./level), restoring lost hit points; does not restore magic abilities or charges to destroyed magic items."
+page = 252
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, harmless_or_willing = true, targets_creatures = false, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mark of Justice"
+name = "Mark of Justice"
+school = "Necromancy"
+class_levels = { Paladin = 4, Cleric = 5 }
+summary = "Draws an indelible mark on a touched creature that triggers a Bestow Curse effect (-6 ability score, -4 attacks/saves/checks, or 50% inaction) if the subject performs a specified forbidden action (no save; removable only by Break Enchantment, Limited Wish, Miracle, Remove Curse, or Wish)."
+page = 252
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "touch", duration = "Permanent; see text", instantaneous = false, discharged = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Mass Bear's Endurance"
+name = "Mass Bear's Endurance"
+school = "Transmutation"
+class_levels = { Cleric = 6, Druid = 6, Sorcerer = 6, Wizard = 6 }
+summary = "Grants up to 1 creature/level (<=30 ft. apart) a +4 enhancement bonus to Constitution for 1 min./level, raising HP by 2/HD (PHB RAW: SR Yes (harmless))."
+page = 203
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 minute/level", instantaneous = false, discharged = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, targeting = { living_only = false, allied_only = false, creature_types = [], max_pair_distance_feet = 30, choices = [] }, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mass Bull's Strength"
+name = "Mass Bull's Strength"
+school = "Transmutation"
+class_levels = { Cleric = 6, Druid = 6, Sorcerer = 6, Wizard = 6 }
+summary = "Grants up to 1 creature/level (<=30 ft. apart) a +4 enhancement bonus to Strength for 1 min./level."
+page = 207
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 minute/level", instantaneous = false, discharged = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, targeting = { living_only = false, allied_only = false, creature_types = [], max_pair_distance_feet = 30, choices = [] }, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mass Cat's Grace"
+name = "Mass Cat's Grace"
+school = "Transmutation"
+class_levels = { Bard = 6, Druid = 6, Sorcerer = 6, Wizard = 6 }
+summary = "Grants up to 1 creature/level (<=30 ft. apart) a +4 enhancement bonus to Dexterity for 1 min./level (PHB RAW: SR Yes (harmless))."
+page = 208
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 minute/level", instantaneous = false, discharged = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, targeting = { living_only = false, allied_only = false, creature_types = [], max_pair_distance_feet = 30, choices = [] }, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mass Charm Monster"
+name = "Mass Charm Monster"
+school = "Enchantment"
+subschool = "Charm"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 6, Sorcerer = 8, Wizard = 8 }
+summary = "Charms one or more living creatures (<=30 ft. apart) whose total Hit Dice do not exceed twice your caster level for 1 day/level (Will negates; +5 save bonus if threatened by you or allies)."
+page = 209
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 day/level", instantaneous = false, discharged = false, targets_creatures = true, affects_objects = false, targeting = { living_only = true, allied_only = false, creature_types = [], max_pair_distance_feet = 30, choices = [] }, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Mass Cure Critical Wounds"
+name = "Mass Cure Critical Wounds"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Cleric = 8, Druid = 9 }
+domains = ["Healing"]
+summary = "Cures 4d8 + 1/caster level (max +40) HP on up to 1 creature/level (<=30 ft. apart), or deals equal positive energy damage to undead (Will half)."
+page = 215
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, harmless_or_willing = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = false, targeting = { living_only = false, allied_only = false, creature_types = [], max_pair_distance_feet = 30, choices = [] }, defense = { save = "will", on_save = "half", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mass Cure Light Wounds"
+name = "Mass Cure Light Wounds"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Bard = 5, Cleric = 5, Druid = 6 }
+domains = ["Healing"]
+summary = "Cures 1d8 + 1/caster level (max +25) HP on up to 1 creature/level (<=30 ft. apart), or deals equal positive energy damage to undead (Will half)."
+page = 216
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, harmless_or_willing = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = false, targeting = { living_only = false, allied_only = false, creature_types = [], max_pair_distance_feet = 30, choices = [] }, defense = { save = "will", on_save = "half", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mass Cure Moderate Wounds"
+name = "Mass Cure Moderate Wounds"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Bard = 6, Cleric = 6, Druid = 7 }
+summary = "Cures 2d8 + 1/caster level (max +30) HP on up to 1 creature/level (<=30 ft. apart), or deals equal positive energy damage to undead (Will half)."
+page = 216
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, harmless_or_willing = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = false, targeting = { living_only = false, allied_only = false, creature_types = [], max_pair_distance_feet = 30, choices = [] }, defense = { save = "will", on_save = "half", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mass Cure Serious Wounds"
+name = "Mass Cure Serious Wounds"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Cleric = 7, Druid = 8 }
+summary = "Cures 3d8 + 1/caster level (max +35) HP on up to 1 creature/level (<=30 ft. apart), or deals equal positive energy damage to undead (Will half)."
+page = 216
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, harmless_or_willing = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = false, targeting = { living_only = false, allied_only = false, creature_types = [], max_pair_distance_feet = 30, choices = [] }, defense = { save = "will", on_save = "half", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mass Eagle's Splendor"
+name = "Mass Eagle's Splendor"
+school = "Transmutation"
+class_levels = { Bard = 6, Cleric = 6, Sorcerer = 6, Wizard = 6 }
+summary = "Grants up to 1 creature/level (<=30 ft. apart) a +4 enhancement bonus to Charisma for 1 min./level (PHB RAW: SR Yes (harmless))."
+page = 225
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 minute/level", instantaneous = false, discharged = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, targeting = { living_only = false, allied_only = false, creature_types = [], max_pair_distance_feet = 30, choices = [] }, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mass Enlarge Person"
+name = "Mass Enlarge Person"
+school = "Transmutation"
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "Enlarges up to 1 humanoid creature/level (<=30 ft. apart) by one size category (+2 size Str, -2 size Dex, -1 attack/AC) for 1 min./level (Fortitude negates)."
+page = 227
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "close", duration = "1 minute/level (D)", instantaneous = false, discharged = false, targets_creatures = true, affects_objects = false, targeting = { living_only = false, allied_only = false, creature_types = ["humanoid"], max_pair_distance_feet = 30, choices = [] }, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Mass Fox's Cunning"
+name = "Mass Fox's Cunning"
+school = "Transmutation"
+class_levels = { Bard = 6, Sorcerer = 6, Wizard = 6 }
+summary = "Grants up to 1 creature/level (<=30 ft. apart) a +4 enhancement bonus to Intelligence for 1 min./level without granting extra skill points or bonus spells (PHB RAW: SR Yes (harmless))."
+page = 233
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 minute/level", instantaneous = false, discharged = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, targeting = { living_only = false, allied_only = false, creature_types = [], max_pair_distance_feet = 30, choices = [] }, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mass Heal"
+name = "Mass Heal"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Cleric = 9 }
+domains = ["Healing"]
+summary = "Functions like Heal across one or more creatures <=30 ft. apart (curing 10 HP/level up to 250 HP at CL 25 and removing listed afflictions; deals 10 HP/level max 250 to undead, Will half)."
+page = 239
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, harmless_or_willing = true, variable_numeric_effect = false, targets_creatures = true, affects_objects = false, targeting = { living_only = false, allied_only = false, creature_types = [], max_pair_distance_feet = 30, choices = [] }, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mass Hold Monster"
+name = "Mass Hold Monster"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "Paralyzes one or more living creatures (<=30 ft. apart) for 1 round/level (Will negates; new Will save each round as a full-round action to end)."
+page = 241
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, discharged = false, targets_creatures = true, affects_objects = false, targeting = { living_only = true, allied_only = false, creature_types = [], max_pair_distance_feet = 30, choices = [] }, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Mass Hold Person"
+name = "Mass Hold Person"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "Paralyzes one or more humanoid creatures (<=30 ft. apart) for 1 round/level (Will negates; new Will save each round as a full-round action to end)."
+page = 241
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, discharged = false, targets_creatures = true, affects_objects = false, targeting = { living_only = true, allied_only = false, creature_types = ["humanoid"], max_pair_distance_feet = 30, choices = [] }, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Mass Inflict Critical Wounds"
+name = "Mass Inflict Critical Wounds"
+school = "Necromancy"
+class_levels = { Cleric = 8 }
+summary = "Channels negative energy to deal 4d8 + 1/caster level (max +40) damage to up to 1 creature/level (<=30 ft. apart; Will half), or cures undead by the same amount."
+page = 244
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, damage_kind = { kind = "negative_energy" }, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = false, damage = { dice = "4", die_sides = 8, flat = "min(CASTERLEVEL, 40)", packets = "1", area = false }, targeting = { living_only = false, allied_only = false, creature_types = [], max_pair_distance_feet = 30, choices = [] }, defense = { save = "will", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Mass Inflict Light Wounds"
+name = "Mass Inflict Light Wounds"
+school = "Necromancy"
+class_levels = { Cleric = 5 }
+domains = ["Destruction"]
+summary = "Channels negative energy to deal 1d8 + 1/caster level (max +25) damage to up to 1 creature/level (<=30 ft. apart; Will half), or cures undead by the same amount."
+page = 244
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, damage_kind = { kind = "negative_energy" }, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = false, damage = { dice = "1", die_sides = 8, flat = "min(CASTERLEVEL, 25)", packets = "1", area = false }, targeting = { living_only = false, allied_only = false, creature_types = [], max_pair_distance_feet = 30, choices = [] }, defense = { save = "will", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Mass Inflict Moderate Wounds"
+name = "Mass Inflict Moderate Wounds"
+school = "Necromancy"
+class_levels = { Cleric = 6 }
+summary = "Channels negative energy to deal 2d8 + 1/caster level (max +30) damage to up to 1 creature/level (<=30 ft. apart; Will half), or cures undead by the same amount."
+page = 244
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, damage_kind = { kind = "negative_energy" }, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = false, damage = { dice = "2", die_sides = 8, flat = "min(CASTERLEVEL, 30)", packets = "1", area = false }, targeting = { living_only = false, allied_only = false, creature_types = [], max_pair_distance_feet = 30, choices = [] }, defense = { save = "will", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Mass Inflict Serious Wounds"
+name = "Mass Inflict Serious Wounds"
+school = "Necromancy"
+class_levels = { Cleric = 7 }
+summary = "Channels negative energy to deal 3d8 + 1/caster level (max +35) damage to up to 1 creature/level (<=30 ft. apart; Will half), or cures undead by the same amount."
+page = 244
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, damage_kind = { kind = "negative_energy" }, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = false, damage = { dice = "3", die_sides = 8, flat = "min(CASTERLEVEL, 35)", packets = "1", area = false }, targeting = { living_only = false, allied_only = false, creature_types = [], max_pair_distance_feet = 30, choices = [] }, defense = { save = "will", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Mass Invisibility"
+name = "Mass Invisibility"
+school = "Illusion"
+subschool = "Glamer"
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "Functions like Invisibility, except it affects any number of designated creatures (no two more than 180 ft. apart) for 1 min./level; attacking ends the effect only for the attacker."
+page = 245
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "long", duration = "1 minute/level (D)", instantaneous = false, discharged = false, harmless_or_willing = true, targets_creatures = true, affects_objects = true, targeting = { living_only = false, allied_only = false, creature_types = [], max_pair_distance_feet = 180, choices = [] }, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mass Owl's Wisdom"
+name = "Mass Owl's Wisdom"
+school = "Transmutation"
+class_levels = { Cleric = 6, Druid = 6, Sorcerer = 6, Wizard = 6 }
+summary = "Grants up to 1 creature/level (<=30 ft. apart) a +4 enhancement bonus to Wisdom for 1 min./level without granting bonus spells (PHB RAW: SR Yes (harmless))."
+page = 259
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 minute/level", instantaneous = false, discharged = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, targeting = { living_only = false, allied_only = false, creature_types = [], max_pair_distance_feet = 30, choices = [] }, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mass Reduce Person"
+name = "Mass Reduce Person"
+school = "Transmutation"
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "Reduces up to 1 humanoid creature/level (<=30 ft. apart) by one size category (+2 size Dex, -2 size Str, +1 attack/AC) for 1 min./level (Fortitude negates)."
+page = 269
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "close", duration = "1 minute/level (D)", instantaneous = false, discharged = false, targets_creatures = true, affects_objects = false, targeting = { living_only = false, allied_only = false, creature_types = ["humanoid"], max_pair_distance_feet = 30, choices = [] }, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Mass Suggestion"
+name = "Mass Suggestion"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Language-Dependent", "Mind-Affecting"]
+class_levels = { Bard = 5, Sorcerer = 6, Wizard = 6 }
+summary = "Compels up to 1 living creature/level (<=30 ft. apart) to follow a single reasonable-sounding course of activity for up to 1 hour/level or until completed (Will negates)."
+page = 285
+profile = { verbal = true, somatic = false, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 hour/level or until completed", instantaneous = false, discharged = true, targets_creatures = true, affects_objects = false, targeting = { living_only = true, allied_only = false, creature_types = [], max_pair_distance_feet = 30, choices = [] }, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Maze"
+name = "Maze"
+school = "Conjuration"
+subschool = "Teleportation"
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "Banishes one creature into an extradimensional labyrinth (no save, SR applies) until it succeeds on a DC 20 Intelligence check (one full-round attempt per round) or 10 minutes elapse."
+page = 252
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "See text", instantaneous = false, discharged = false, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Meld into Stone"
+name = "Meld into Stone"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Cleric = 3, Druid = 3 }
+summary = "Merges your body and gear into a large block of stone for 10 min./level, shielding you from outside effects while letting you hear (at -4) and cast spells on yourself; 5d6 damage if stone is destroyed or partially damaged."
+page = 252
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "10 minutes/level", instantaneous = false, discharged = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Melf's Acid Arrow"
+name = "Melf's Acid Arrow"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Acid"]
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "Magical arrow of acid strikes on a ranged touch attack (no save, no SR) for 2d4 acid damage on the initial round and 2d4 acid damage each round thereafter for 1 additional round per 3 caster levels (max 6 extra rounds at CL 18)."
+page = 253
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "long", duration = "1 round + 1 round per three levels", instantaneous = false, discharged = false, ranged_touch = true, energy = "acid", damage_kind = { kind = "energy", energy = "acid" }, recurring_rounds = "1+floor(min(CASTERLEVEL,18)/3)", hit_point_damage = true, variable_numeric_effect = true, targets_creatures = false, affects_objects = true, damage = { dice = "2", die_sides = 4, flat = "0", packets = "1", area = false }, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false }, harmless_or_willing = false, widenable = false }
+
+[[spells]]
+id = "Mending"
+name = "Mending"
+school = "Transmutation"
+class_levels = { Bard = 0, Cleric = 0, Druid = 0, Sorcerer = 0, Wizard = 0 }
+summary = "Repairs small breaks or tears in one object weighing up to 1 lb. (restores 1d4 HP to a damaged object; cannot repair magic properties of destroyed magic items)."
+page = 253
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 10, duration = "Instantaneous", instantaneous = true, discharged = false, harmless_or_willing = true, targets_creatures = false, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Message"
+name = "Message"
+school = "Transmutation"
+descriptors = ["Language-Dependent"]
+class_levels = { Bard = 0, Sorcerer = 0, Wizard = 0 }
+summary = "Allows whispered two-way communication between you and up to 1 creature/level within Medium range for 10 min./level (requires an open path; blocked by silence or 1 ft. of stone / 1 in. of metal)."
+page = 253
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "10 minutes/level", instantaneous = false, discharged = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Meteor Swarm"
+name = "Meteor Swarm"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "Hurls four exploding spheres (each may target a creature via ranged touch for 2d6 bludgeoning damage with no save and -4 on its fire save, then explodes in a 40-ft.-radius spread for 6d6 fire damage, Reflex half; overlapping spheres deal separate damage)."
+page = 253
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "long", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, energy = "fire", hit_point_damage = true, variable_numeric_effect = true, widenable = true, targets_creatures = true, affects_objects = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Mind Blank"
+name = "Mind Blank"
+school = "Abjuration"
+class_levels = { Sorcerer = 8, Wizard = 8 }
+domains = ["Protection"]
+summary = "Protects one creature for 24 hours against all mind-affecting spells and effects, as well as all devices and spells that detect, influence, or read emotions/thoughts or gather information via scrying (including Discern Location, Wish, Miracle, and Metafaculty)."
+page = 253
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "24 hours", instantaneous = false, discharged = false, spellguard_defensive = true, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mind Fog"
+name = "Mind Fog"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 5, Sorcerer = 5, Wizard = 5 }
+summary = "20-ft.-radius, 20-ft.-high thin mist imposes a -10 competence penalty on Wisdom checks and Will saves while inside and for 2d6 rounds after leaving (Will negates; persists 30 minutes)."
+page = 253
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "30 minutes and 2d6 rounds; see text", instantaneous = false, discharged = false, variable_numeric_effect = true, widenable = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Minor Creation"
+name = "Minor Creation"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "Creates one nonmagical, unattended object of nonliving vegetable matter (up to 1 cu. ft./level) for 1 hour/level; cannot serve as a costly material component."
+page = 253
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "fixed", fixed_range_feet = 0, duration = "1 hour/level (D)", instantaneous = false, discharged = false, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Minor Image"
+name = "Minor Image"
+school = "Illusion"
+subschool = "Figment"
+class_levels = { Bard = 2, Sorcerer = 2, Wizard = 2 }
+summary = "Functions like Silent Image, except the figment (up to four 10-ft. cubes + one/level, shapeable) includes minor sounds (no intelligible speech) for Concentration + 2 rounds (Will disbelief if interacted with)."
+page = 254
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "long", duration = "Concentration + 2 rounds", instantaneous = false, discharged = false, targets_creatures = false, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Miracle"
+name = "Miracle"
+school = "Evocation"
+class_levels = { Cleric = 9 }
+domains = ["Luck"]
+summary = "Petitions your deity to duplicate any Cleric spell of 8th level or lower (7th or lower for any other class spell), undo recent misfortune, or achieve major divine intervention (0 XP standard; 5,000 XP for powerful non-standard requests)."
+page = 254
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "unknown", duration = "See text", discharged = false, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Mirage Arcana"
+name = "Mirage Arcana"
+school = "Illusion"
+subschool = "Glamer"
+class_levels = { Bard = 5, Sorcerer = 5, Wizard = 5 }
+summary = "Functions like Hallucinatory Terrain over one 20-ft. cube/level (shapeable), except it can disguise or create the illusion of structures and alter tactile/audible features for Concentration + 1 hour/level (Will disbelief if interacted with)."
+page = 254
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "long", duration = "Concentration + 1 hour/level (D)", instantaneous = false, discharged = false, targets_creatures = false, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Mirror Image"
+name = "Mirror Image"
+school = "Illusion"
+subschool = "Figment"
+class_levels = { Bard = 2, Sorcerer = 2, Wizard = 2 }
+summary = "Creates 1d4 + 1/3 caster levels (max 8) illusory duplicates of you within 5 ft. for 1 min./level; attacks against you are randomly directed among you and the figments (AC 10 + size + Dex; hit destroys image)."
+page = 254
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 minute/level (D)", instantaneous = false, discharged = false, spellguard_defensive = true, harmless_or_willing = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Misdirection"
+name = "Misdirection"
+school = "Illusion"
+subschool = "Glamer"
+class_levels = { Bard = 2, Sorcerer = 2, Wizard = 2 }
+summary = "Alters the aura of one creature or object (up to 10-ft. cube) for 1 hour/level so divinations read it as the aura of another creature or object within range (no save for the subject; Will negates by a caster reading the aura)."
+page = 254
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 hour/level", instantaneous = false, discharged = false, targets_creatures = true, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Mislead"
+name = "Mislead"
+school = "Illusion"
+subschool = "Figment, Glamer"
+class_levels = { Bard = 5, Sorcerer = 6, Wizard = 6 }
+domains = ["Luck", "Trickery"]
+summary = "Turns you invisible (as Greater Invisibility for 1 round/level) while simultaneously creating an illusory double (as Major Image for Concentration + 3 rounds; Will disbelief if interacted with) that moves and acts at your direction (Somatic only)."
+page = 255
+profile = { verbal = false, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level (D) and concentration + 3 rounds", instantaneous = false, discharged = false, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Modify Memory"
+name = "Modify Memory"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 4 }
+summary = "Alters up to 5 minutes of a living creature's memories permanently (1 round casting + up to 5 minutes visualization; Will negates); removable only by Heal, Greater Restoration, Limited Wish, Miracle, or Wish."
+page = 255
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "close", duration = "Permanent", instantaneous = false, discharged = false, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Moment of Prescience"
+name = "Moment of Prescience"
+school = "Divination"
+class_levels = { Sorcerer = 8, Wizard = 8 }
+domains = ["Luck"]
+summary = "Grants an insight bonus equal to your caster level (max +25) that you can discharge as an immediate/free act on a single attack roll, opposed ability/skill check, saving throw, or to AC against one attack within 1 hour/level."
+page = 255
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 hour/level or until discharged", instantaneous = false, discharged = true, spellguard_defensive = true, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Mordenkainen's Disjunction"
+name = "Mordenkainen's Disjunction"
+school = "Abjuration"
+class_levels = { Sorcerer = 9, Wizard = 9 }
+domains = ["Magic"]
+summary = "Automatically dispels all spells and spell-like effects in a 40-ft.-radius burst, permanently disjoins magic items (Will negates), gives a 1%/level chance to destroy an Antimagic Field or artifact (with risk of permanent spellcasting loss on artifact destruction), and has no SR (Verbal only)."
+page = 255
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, widenable = true, targets_creatures = false, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Mordenkainen's Faithful Hound"
+name = "Mordenkainen's Faithful Hound"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "Summons an invisible, ethereal-seeing phantom watchdog (1 hour/level or until triggered, then 1 round/level) that barks loudly if a non-permitted Small+ creature enters 30 ft. and bites intruders within 5 ft. at +10 melee for 2d6+3 piercing damage."
+page = 255
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 hour/level or until discharged, then 1 round/level", instantaneous = false, discharged = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Mordenkainen's Lucubration"
+name = "Mordenkainen's Lucubration"
+school = "Transmutation"
+class_levels = { Wizard = 6 }
+summary = "Wizard-only spell that instantly recalls any one spell of 5th level or lower that you cast within the past 24 hours, preparing it again as if not yet cast."
+page = 256
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "Instantaneous", instantaneous = true, discharged = false, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Mordenkainen's Magnificent Mansion"
+name = "Mordenkainen's Magnificent Mansion"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "Creates an extradimensional dwelling (up to three 10-ft. cubes/level, shapeable) behind a faint portal for 2 hours/level, staffed by unseen servants and stocked with nine-course banquets for 12/level; Focus: miniature portal, spoon, and bell worth 15 gp total."
+page = 256
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "2 hours/level (D)", instantaneous = false, discharged = false, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Mordenkainen's Private Sanctum"
+name = "Mordenkainen's Private Sanctum"
+school = "Abjuration"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "Renders a 30-ft.-per-level cube (shapeable) opaque to outside sight, soundproof, scent-proof, and immune to outside scrying and divination sensors for 24 hours."
+page = 256
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "close", duration = "24 hours (D)", instantaneous = false, discharged = false, widenable = false, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Mordenkainen's Sword"
+name = "Mordenkainen's Sword"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "Creates a shimmering plane of force shaped like a sword that strikes on your turn at +CL + Cha/Int mod + 3 (threat 19-20) for 4d6+3 force damage per hit for 1 round/level; Focus: miniature platinum sword worth 250 gp."
+page = 256
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level (D)", instantaneous = false, discharged = false, damage_kind = { kind = "untyped" }, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = false, affects_objects = false, damage = { dice = "4", die_sides = 6, flat = "3", packets = "1", area = false }, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Mount"
+name = "Mount"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Sorcerer = 1, Wizard = 1 }
+summary = "Summons a willing light horse or pony (equipped with bit, bridle, riding saddle, and saddle blanket) to serve as a mount for 2 hours/level."
+page = 256
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "close", duration = "2 hours/level (D)", instantaneous = false, discharged = false, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Move Earth"
+name = "Move Earth"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Druid = 6, Sorcerer = 6, Wizard = 6 }
+summary = "Gradually reshapes dirt, sand, clay, or loam (not solid rock) in an area up to 750 ft. square and 10 ft. deep at a rate of 150 ft. square per 10 minutes without harming structures or underground tunnels."
+page = 257
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "long", duration = "Instantaneous", instantaneous = true, discharged = false, targets_creatures = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+# --- N (4 spells) ---
+
+[[spells]]
+id = "Neutralize Poison"
+name = "Neutralize Poison"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Druid = 3, Ranger = 3, Bard = 4, Cleric = 4, Paladin = 4 }
+summary = "Detoxifies any venom in a touched creature or object (up to 1 cu. ft./level), neutralizes poison inside a creature, and grants temporary immunity to poison for 10 min./level (also suppresses a venomous creature's poison on a touch attack and successful CL check vs. DC 10 + HD)."
+page = 257
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "10 minutes/level", instantaneous = false, discharged = false, harmless_or_willing = true, targets_creatures = true, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Nightmare"
+name = "Nightmare"
+school = "Illusion"
+subschool = "Phantasm"
+descriptors = ["Mind-Affecting", "Evil"]
+class_levels = { Bard = 5, Sorcerer = 5, Wizard = 5 }
+summary = "Sends a hideous phantom into the sleep of one living creature anywhere on the same plane, dealing 1d10 damage, inflicting fatigue, and preventing restful sleep for the night (Will negates, modified by familiarity and connection)."
+page = 257
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "unknown", duration = "Instantaneous", instantaneous = true, discharged = false, damage_kind = { kind = "untyped" }, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = false, damage = { dice = "1", die_sides = 10, flat = "0", packets = "1", area = false }, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Nondetection"
+name = "Nondetection"
+school = "Abjuration"
+class_levels = { Sorcerer = 3, Wizard = 3, Ranger = 4 }
+domains = ["Trickery"]
+summary = "Wards a touched creature or object for 1 hour/level, forcing divinations (including Clairaudience/Clairvoyance, Scrying, and Detect spells) to succeed on a caster level check (DC 11 + your CL, or DC 15 + your CL if cast on yourself); Material: 50 gp diamond dust."
+page = 257
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 50, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 hour/level", instantaneous = false, discharged = false, harmless_or_willing = true, targets_creatures = true, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Nystul's Magic Aura"
+name = "Nystul's Magic Aura"
+school = "Illusion"
+subschool = "Glamer"
+class_levels = { Bard = 1, Sorcerer = 1, Wizard = 1 }
+domains = ["Magic"]
+summary = "Alters an object's (up to 5 lb./level) magical aura for 1 day/level so it registers as nonmagical, magical of a chosen school, or like a magic item's aura to Detect Magic and Identify (Will disbelief if examined closely)."
+page = 257
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 day/level (D)", instantaneous = false, discharged = false, targets_creatures = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+# --- O (10 spells) ---
+
+[[spells]]
+id = "Obscure Object"
+name = "Obscure Object"
+school = "Abjuration"
+class_levels = { Bard = 1, Sorcerer = 2, Wizard = 2, Cleric = 3 }
+summary = "Hides one touched object (up to 100 lb./level) from scrying and location divinations such as Locate Object or Scrying for 8 hours (Will negates if attended)."
+page = 258
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "8 hours (D)", instantaneous = false, discharged = false, targets_creatures = false, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Obscuring Mist"
+name = "Obscuring Mist"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Cleric = 1, Druid = 1, Sorcerer = 1, Wizard = 1 }
+domains = ["Air", "Water"]
+summary = "Stationary 20-ft.-radius, 20-ft.-high vapor bank centered on you grants concealment (20% miss chance) at 5 ft. and total concealment (50% miss chance) beyond 5 ft. for 1 min./level; dispersed by moderate or strong wind or fireball-type effects."
+page = 258
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 20, duration = "1 minute/level", instantaneous = false, discharged = false, widenable = true, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Open/Close"
+name = "Open/Close"
+school = "Transmutation"
+class_levels = { Bard = 0, Sorcerer = 0, Wizard = 0 }
+summary = "Opens or closes a door, chest, box, window, bag, pouch, bottle, barrel, or other container weighing up to 30 lb. within Close range (does not unlock or open barred portals)."
+page = 258
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, targets_creatures = false, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Order's Wrath"
+name = "Order's Wrath"
+school = "Evocation"
+descriptors = ["Lawful"]
+class_levels = {}
+domains = ["Law"]
+summary = "Domain-only spell filling a 30-ft. cube with lawful energy: chaotic creatures take 1d8/2 caster levels (max 5d8; 1d6/level max 10d6 vs. chaotic outsiders) and are dazed 1 round (Will partial for half damage and no daze); neutral creatures take half damage (Will half) with no daze; lawful creatures are unaffected."
+page = 258
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous (1 round); see text", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, widenable = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Otiluke's Freezing Sphere"
+name = "Otiluke's Freezing Sphere"
+school = "Evocation"
+descriptors = ["Cold"]
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "Creates a frigid globe (instant burst or held up to 1 round/level) that detonates in a 10-ft.-radius burst dealing 1d6 cold damage/caster level (max 15d6; 1d8/level max 15d8 vs. water elementals, Reflex half) or freezes a 10-ft./level area of water 6 in. deep."
+page = 258
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "long", duration = "Instantaneous or 1 round/level; see text", discharged = false, energy = "cold", damage_kind = { kind = "energy", energy = "cold" }, hit_point_damage = true, variable_numeric_effect = true, widenable = true, targets_creatures = true, affects_objects = true, damage = { dice = "min(CASTERLEVEL, 15)", die_sides = 6, flat = "0", packets = "1", area = true }, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Otiluke's Resilient Sphere"
+name = "Otiluke's Resilient Sphere"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "Encloses one creature in an immobile, impervious shimmering sphere of force (1 ft. diameter/level) for 1 min./level (Reflex negates); blocks all physical/magic attacks except Disintegrate or Rod of Cancellation."
+page = 258
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 minute/level (D)", instantaneous = false, discharged = false, targets_creatures = true, affects_objects = false, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Otiluke's Telekinetic Sphere"
+name = "Otiluke's Telekinetic Sphere"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "Functions like Otiluke's Resilient Sphere, except the sphere (up to 1 ft. diameter/level, enclosing creatures or objects up to 5,000 lb.) can be rolled telekinetically up to 30 ft./round for 1 min./level (Reflex negates)."
+page = 259
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 minute/level (D)", instantaneous = false, discharged = false, targets_creatures = true, affects_objects = true, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Otto's Irresistible Dance"
+name = "Otto's Irresistible Dance"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 6, Sorcerer = 8, Wizard = 8 }
+summary = "Touched living creature dances uncontrollably for 1d4+1 rounds (no save; SR applies), suffering -4 AC, -10 Reflex saves, loss of shield bonus, and provoking attacks of opportunity each round (Verbal only)."
+page = 259
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1d4+1 rounds", instantaneous = false, discharged = false, variable_numeric_effect = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Overland Flight"
+name = "Overland Flight"
+school = "Transmutation"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "Grants you a fly speed of 40 ft. (30 ft. in medium/heavy armor or heavy load) with average maneuverability for 1 hour/level, allowing forced-march hustle over long distances (PHB RAW: Personal range, no Save, no SR)."
+page = 259
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 hour/level", instantaneous = false, discharged = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Owl's Wisdom"
+name = "Owl's Wisdom"
+school = "Transmutation"
+class_levels = { Cleric = 2, Druid = 2, Paladin = 2, Ranger = 2, Sorcerer = 2, Wizard = 2 }
+summary = "Grants touched creature a +4 enhancement bonus to Wisdom for 1 min./level without granting bonus spells (PHB RAW: SR Yes (harmless))."
+page = 259
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level", instantaneous = false, discharged = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }

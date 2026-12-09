@@ -1,0 +1,687 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Complete Scoundrel — Chapter 2: Prestige Classes (13)
+# ==============================================================================
+
+[[classes]]
+id = "Avenging Executioner"
+name = "Avenging Executioner"
+zh_name = "复仇处刑者"
+description = "5-level nongood ambush/fear prestige class combining +3d6 Sudden Strike, move-action Intimidate demoralization, shaken/frightened fear auras on melee strikes and kills, and treating shaken/frightened/panicked foes as flat-footed."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 6
+class_skills = ["Balance", "Bluff", "Climb", "Craft", "Disguise", "Escape Artist", "Hide", "Intimidate", "Jump", "Listen", "Move Silently", "Open Lock", "Profession", "Spot", "Use Rope"]
+page = 24
+requirements = [
+  { not = { alignment = { allowed = ["LG", "NG", "CG"] } } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 4 }, { name = "Intimidate", is_type = false, min_ranks = 6 }, { name = "Move Silently", is_type = false, min_ranks = 4 }], min_count = 3 } },
+]
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "SuddenStrikeDice", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_scoundrel", reason = "Avenging Executioner Sudden Strike dice" } },
+  { phase = "class", action = { action = "modify_variable", names = ["SuddenStrikeDice"], expression = "floor((ClassLevel_avenging_20executioner+1)/2)", source = { source = "complete_scoundrel", reason = "Avenging Executioner Sudden Strike (+1d6 at 1st, 3rd, 5th)" } }, source = { source = "complete_scoundrel", reason = "Avenging Executioner Sudden Strike" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no proficiency with any weapon or armor." },
+  { level = 1, name = "Bloody Blade", summary = "Ex (mind-affecting, fear): Dealing melee Sudden Strike (or Sneak Attack) damage forces the target and all foes within 30 ft. who see it (HD <= character level) to pass a Will save (DC 10 + class level + Cha mod) or be shaken for rounds equal to class level." },
+  { level = 1, name = "Sudden Strike +1d6", summary = "Ex: Deal +1d6 precision damage (+2d6 at 3rd, +3d6 at 5th) when target is denied Dexterity bonus to AC; stacks with Sneak Attack and Sudden Strike." },
+  { level = 2, name = "Rapid Intimidation", summary = "Ex: Demoralize an opponent via Intimidate as a move action instead of a standard action; add any Favored Enemy bonus against matching foes." },
+  { level = 3, name = "Sudden Strike +2d6", summary = "Ex: Sudden Strike bonus damage increases to +2d6." },
+  { level = 4, name = "Dread Blade", summary = "Ex: Treat shaken, frightened, or panicked creatures as flat-footed for dealing Sudden Strike and Sneak Attack damage." },
+  { level = 5, name = "Bloody Murder", summary = "Ex (mind-affecting, fear): Dropping a foe (<0 HP or killed) with a melee attack forces all enemies within 30 ft. who see the target (HD <= character level) to pass a Will save (DC 10 + class level + Cha mod) or become frightened for 1 round (shaken for 1 round on a passed save)." },
+  { level = 5, name = "Sudden Strike +3d6", summary = "Ex: Sudden Strike bonus damage reaches +3d6." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Bloody Blade", values = { save_dc = "10+CLASSLEVEL+CHA", duration_rounds = "CLASSLEVEL", radius_feet = "30" }, classification = { kind = "extraordinary", source = "CS p.24" } },
+  { at_level = 1, name = "Sudden Strike", values = { dice_d6 = "floor((CLASSLEVEL+1)/2)" }, classification = { kind = "extraordinary", source = "CS p.25" } },
+  { at_level = 5, name = "Bloody Murder", values = { save_dc = "10+CLASSLEVEL+CHA", radius_feet = "30" }, classification = { kind = "extraordinary", source = "CS p.25" } },
+]
+
+[[classes]]
+id = "Battle Trickster"
+name = "Battle Trickster"
+zh_name = "战技诡术师"
+description = "3-level full-BAB d10 martial skill-trick specialist granting two bonus skill tricks, a Fighter bonus feat, and +1 attack in rounds a skill trick is executed."
+kind = "prestige"
+hit_die = 10
+max_level = 3
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = ["Balance", "Bluff", "Climb", "Craft", "Handle Animal", "Jump", "Profession", "Ride", "Swim", "Tumble", "Use Rope"]
+page = 28
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [
+    { name = "Appraise", is_type = false, min_ranks = 6 },
+    { name = "Autohypnosis", is_type = false, min_ranks = 6 },
+    { name = "Balance", is_type = false, min_ranks = 6 },
+    { name = "Bluff", is_type = false, min_ranks = 6 },
+    { name = "Climb", is_type = false, min_ranks = 6 },
+    { name = "Concentration", is_type = false, min_ranks = 6 },
+    { name = "Craft", is_type = true, min_ranks = 6 },
+    { name = "Decipher Script", is_type = false, min_ranks = 6 },
+    { name = "Diplomacy", is_type = false, min_ranks = 6 },
+    { name = "Disable Device", is_type = false, min_ranks = 6 },
+    { name = "Disguise", is_type = false, min_ranks = 6 },
+    { name = "Escape Artist", is_type = false, min_ranks = 6 },
+    { name = "Forgery", is_type = false, min_ranks = 6 },
+    { name = "Gather Information", is_type = false, min_ranks = 6 },
+    { name = "Handle Animal", is_type = false, min_ranks = 6 },
+    { name = "Heal", is_type = false, min_ranks = 6 },
+    { name = "Hide", is_type = false, min_ranks = 6 },
+    { name = "Intimidate", is_type = false, min_ranks = 6 },
+    { name = "Jump", is_type = false, min_ranks = 6 },
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 6 },
+    { name = "Knowledge (Architecture and Engineering)", is_type = false, min_ranks = 6 },
+    { name = "Knowledge (Dungeoneering)", is_type = false, min_ranks = 6 },
+    { name = "Knowledge (Geography)", is_type = false, min_ranks = 6 },
+    { name = "Knowledge (History)", is_type = false, min_ranks = 6 },
+    { name = "Knowledge (Local)", is_type = false, min_ranks = 6 },
+    { name = "Knowledge (Nature)", is_type = false, min_ranks = 6 },
+    { name = "Knowledge (Nobility and Royalty)", is_type = false, min_ranks = 6 },
+    { name = "Knowledge (Psionics)", is_type = false, min_ranks = 6 },
+    { name = "Knowledge (Religion)", is_type = false, min_ranks = 6 },
+    { name = "Knowledge (The Planes)", is_type = false, min_ranks = 6 },
+    { name = "Listen", is_type = false, min_ranks = 6 },
+    { name = "Martial Lore", is_type = false, min_ranks = 6 },
+    { name = "Move Silently", is_type = false, min_ranks = 6 },
+    { name = "Open Lock", is_type = false, min_ranks = 6 },
+    { name = "Perform", is_type = true, min_ranks = 6 },
+    { name = "Profession", is_type = true, min_ranks = 6 },
+    { name = "Psicraft", is_type = false, min_ranks = 6 },
+    { name = "Ride", is_type = false, min_ranks = 6 },
+    { name = "Search", is_type = false, min_ranks = 6 },
+    { name = "Sense Motive", is_type = false, min_ranks = 6 },
+    { name = "Sleight of Hand", is_type = false, min_ranks = 6 },
+    { name = "Spellcraft", is_type = false, min_ranks = 6 },
+    { name = "Spot", is_type = false, min_ranks = 6 },
+    { name = "Survival", is_type = false, min_ranks = 6 },
+    { name = "Swim", is_type = false, min_ranks = 6 },
+    { name = "Tumble", is_type = false, min_ranks = 6 },
+    { name = "Use Magic Device", is_type = false, min_ranks = 6 },
+    { name = "Use Psionic Device", is_type = false, min_ranks = 6 },
+    { name = "Use Rope", is_type = false, min_ranks = 6 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "SkillTrick" }], excluded = [], min_count = 2 } },
+]
+feat_pools = [
+  { id = "battle_trickster_tricks", name = "Battle Trickster Bonus Skill Trick", levels = [1, 3], allowed_types = ["SkillTrick"] },
+  { id = "battle_trickster_fighter_feat", name = "Battle Trickster Bonus Feat", levels = [2], allowed_types = ["Fighter"] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no proficiency with any weapon or armor." },
+  { level = 1, name = "Bonus Trick (1st)", summary = "Gain 1 bonus skill trick (meeting prerequisites) at no skill point cost and without counting toward maximum skill tricks known." },
+  { level = 2, name = "Bonus Feat", summary = "Gain 1 Fighter bonus feat for which you meet the prerequisites." },
+  { level = 3, name = "Bonus Trick (2nd)", summary = "Gain a second bonus skill trick (meeting prerequisites) at no skill point cost and ignoring the skill trick cap." },
+  { level = 3, name = "Tricky Fighting", summary = "Ex: Gain a +1 competence bonus on your next attack roll in any round in which you perform a skill trick." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 3, name = "Tricky Fighting", values = { attack_bonus = "1" }, classification = { kind = "extraordinary", source = "CS p.28" } },
+]
+
+[[classes]]
+id = "Cloaked Dancer"
+name = "Cloaked Dancer"
+zh_name = "隐舞者"
+description = "5-level seductive performer prestige class advancing 2/5 arcane spellcasting alongside Enchanting Dance (daze, fatigue/exhaust, shaken/frightened/panicked) and +2d6 Surprise Strike."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = ["Appraise", "Balance", "Bluff", "Climb", "Concentration", "Craft", "Diplomacy", "Disguise", "Escape Artist", "Gather Information", "Jump", "Perform", "Profession", "Sense Motive", "Sleight of Hand", "Speak Language", "Swim", "Tumble", "Use Magic Device", "Use Rope"]
+page = 31
+requirements = [
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 5 }, { name = "Perform (Dance)", is_type = false, min_ranks = 10 }, { name = "Sleight of Hand", is_type = false, min_ranks = 5 }], min_count = 3 } },
+]
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "SuddenStrikeDice", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_scoundrel", reason = "Cloaked Dancer Surprise Strike counts as Sudden Strike for Ambush feats" } },
+  { phase = "class", action = { action = "modify_variable", names = ["SuddenStrikeDice"], expression = "floor(ClassLevel_cloaked_20dancer/2)", source = { source = "complete_scoundrel", reason = "Cloaked Dancer Surprise Strike (+1d6 at 2nd, +2d6 at 4th)" } }, source = { source = "complete_scoundrel", reason = "Cloaked Dancer Surprise Strike" } },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no proficiency with any weapon or armor." },
+  { level = 1, name = "Enchanting Dance (Beguiling Dance)", summary = "Su (enchantment [compulsion], mind-affecting): 1/day per class level (light/no armor, light load; standard action start, concentration up to class level + Con mod rounds; Will DC 10 + class level + Cha mod; 24-hr per-target immunity). With Perform (Dance) 10+ ranks, foes within 30 ft. who see you save or are dazed 1 round and improve attitude by 1 step while maintained." },
+  { level = 2, name = "Spellcasting (+1 Arcane)", summary = "Advances spells per day, spells known (if applicable), and caster level in an existing arcane spellcasting class at 2nd and 4th level." },
+  { level = 2, name = "Surprise Strike +1d6", summary = "Ex: Full-round action maintains Enchanting Dance and makes one light-weapon melee attack treating Enchanting Dance victims as flat-footed and dealing +1d6 damage (+2d6 at 4th; stacks with Sneak Attack; counts as Sudden Strike for Ambush feats)." },
+  { level = 3, name = "Enchanting Dance (Wearying Dance)", summary = "Su: With Perform (Dance) 12+ ranks, foes within 30 ft. who see you must pass a Will save or be fatigued while maintained (exhausted if already fatigued)." },
+  { level = 4, name = "Surprise Strike +2d6", summary = "Ex: Surprise Strike bonus damage increases to +2d6; advances +1 existing arcane spellcasting level." },
+  { level = 5, name = "Enchanting Dance (Frightful Dance)", summary = "Su: With Perform (Dance) 14+ ranks, foes within 30 ft. who see you must pass a Will save or be shaken while maintained (escalating shaken -> frightened -> panicked)." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Enchanting Dance", values = { save_dc = "10+CLASSLEVEL+CHA", max_rounds = "max(1,CLASSLEVEL+CON)", radius_feet = "30" }, daily_uses = "CLASSLEVEL", classification = { kind = "supernatural", source = "CS p.31" } },
+  { at_level = 2, name = "Surprise Strike", values = { dice_d6 = "floor(CLASSLEVEL/2)" }, classification = { kind = "extraordinary", source = "CS p.32" } },
+]
+
+[[classes]]
+id = "Combat Trapsmith"
+name = "Combat Trapsmith"
+zh_name = "战斗设陷师"
+description = "5-level battlefield engineer deploying extraordinary single-square Combat Traps (up to 6 known; standard action without AoO at 5th) alongside Trap Sense (+1 to +3) and Skill Focus."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = ["Appraise", "Balance", "Climb", "Concentration", "Craft", "Disable Device", "Escape Artist", "Hide", "Jump", "Knowledge (Architecture and Engineering)", "Listen", "Move Silently", "Open Lock", "Profession", "Search", "Spot", "Tumble", "Use Rope"]
+page = 34
+requirements = [
+  { skill_ranks = { specs = [{ name = "Craft (Trapmaking)", is_type = false, min_ranks = 8 }, { name = "Disable Device", is_type = false, min_ranks = 6 }, { name = "Search", is_type = false, min_ranks = 6 }], min_count = 3 } },
+  { any = [
+    { special_ability = { prefixes = ["Trapfinding"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Rogue", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "TrapSenseBonus", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_scoundrel", reason = "Combat Trapsmith Trap Sense" } },
+  { phase = "class", action = { action = "modify_variable", names = ["TrapSenseBonus"], expression = "floor((ClassLevel_combat_20trapsmith+1)/2)", source = { source = "complete_scoundrel", reason = "Combat Trapsmith Trap Sense (+1 at 1st, +2 at 3rd, +3 at 5th)" } }, source = { source = "complete_scoundrel", reason = "Combat Trapsmith Trap Sense" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no proficiency with any weapon or armor." },
+  { level = 1, name = "Combat Trapping (2 Traps Known)", summary = "Ex: Learn 2 combat traps (+1/level to 6 at 5th; may swap 1/level). Full-round action (provokes AoO) + Craft (trapmaking) check sets trap in an adjacent solid square using 1/10 of a Combat Trapsmith's Kit (lasts 1 hr; triggered by Tiny+ ground entry; save DC 10 + class level + Int mod; Spot/Search/Disable DC 20 + class level + Int mod; ongoing duration = class level rounds). Available traps: Befuddler (DC 15, Will or -2 Concentration & Int/Wis/Cha checks), Enfeebler (DC 15, Alchemy 1, Fort or fatigued), Footspiker (DC 15, half speed), Glitterburst (DC 15, Alchemy 1, reveals invisible), Scorcher (DC 15, Alchemy 1, 2d6 fire Ref half), Entangler (DC 17, L2, Ref or tanglefoot), Equalizer (DC 17, L2, Ref or prone), Flashbang (DC 19, L3, Alchemy 3, Fort or blinded/deafened), Spiderweb (DC 19, L3, Alchemy 3, web in 3x3 squares), Sleeper (DC 21, L4, Alchemy 4, Will or sleep), Stinkburst (DC 21, L4, Alchemy 4, Fort or nauseated as stinking cloud), Great Scorcher (DC 23, L5, Alchemy 5, 5d6 fire Ref half)." },
+  { level = 1, name = "Trap Sense +1", summary = "Ex: +1 bonus on Reflex saves and dodge AC against traps (+2 at 3rd, +3 at 5th; does not stack if already possessing Trap Sense)." },
+  { level = 2, name = "Skill Focus (Craft [Trapmaking]) & 3 Traps Known", summary = "Gain Skill Focus (Craft [trapmaking]) as a bonus feat (or any qualifying feat if already held); learn 3rd combat trap." },
+  { level = 3, name = "Trap Sense +2 & 4 Traps Known", summary = "Trap Sense rises to +2; learn 4th combat trap." },
+  { level = 4, name = "Improvised Materials & 5 Traps Known", summary = "Ex: Craft combat traps without a Combat Trapsmith's Kit at +5 Craft (trapmaking) DC; learn 5th combat trap." },
+  { level = 5, name = "Expert Trapsetter, Trap Sense +3 & 6 Traps Known", summary = "Ex: Set a combat trap as a standard action without provoking attacks of opportunity; Trap Sense rises to +3; learn 6th combat trap." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Combat Trapping", values = { traps_known = "CLASSLEVEL+1", save_dc = "10+CLASSLEVEL+INT", detect_dc = "20+CLASSLEVEL+INT" }, classification = { kind = "extraordinary", source = "CS p.34" } },
+  { at_level = 1, name = "Trap Sense", values = { bonus = "floor((CLASSLEVEL+1)/2)" }, classification = { kind = "extraordinary", source = "CS p.35" } },
+]
+
+[[classes]]
+id = "Fortune's Friend"
+name = "Fortune's Friend"
+zh_name = "幸运宠儿"
+description = "5-level luck-manipulating prestige class advancing 2/5 spellcasting alongside free-action Luck feat activation, +3 daily luck rerolls, 2 bonus Luck feats, and luck bonuses equal to class level on skills, saves, and attacks."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = ["Balance", "Bluff", "Climb", "Craft", "Decipher Script", "Diplomacy", "Disable Device", "Disguise", "Escape Artist", "Gather Information", "Hide", "Jump", "Listen", "Move Silently", "Open Lock", "Perform", "Profession", "Search", "Sleight of Hand", "Spot", "Swim", "Tumble", "Use Magic Device", "Use Rope"]
+page = 38
+requirements = [
+  { total_bab = { min = 3 } },
+  { skill_ranks = { specs = [
+    { name = "Appraise", is_type = false, min_ranks = 8 },
+    { name = "Autohypnosis", is_type = false, min_ranks = 8 },
+    { name = "Balance", is_type = false, min_ranks = 8 },
+    { name = "Bluff", is_type = false, min_ranks = 8 },
+    { name = "Climb", is_type = false, min_ranks = 8 },
+    { name = "Concentration", is_type = false, min_ranks = 8 },
+    { name = "Craft", is_type = true, min_ranks = 8 },
+    { name = "Decipher Script", is_type = false, min_ranks = 8 },
+    { name = "Diplomacy", is_type = false, min_ranks = 8 },
+    { name = "Disable Device", is_type = false, min_ranks = 8 },
+    { name = "Disguise", is_type = false, min_ranks = 8 },
+    { name = "Escape Artist", is_type = false, min_ranks = 8 },
+    { name = "Forgery", is_type = false, min_ranks = 8 },
+    { name = "Gather Information", is_type = false, min_ranks = 8 },
+    { name = "Handle Animal", is_type = false, min_ranks = 8 },
+    { name = "Heal", is_type = false, min_ranks = 8 },
+    { name = "Hide", is_type = false, min_ranks = 8 },
+    { name = "Intimidate", is_type = false, min_ranks = 8 },
+    { name = "Jump", is_type = false, min_ranks = 8 },
+    { name = "Knowledge", is_type = true, min_ranks = 8 },
+    { name = "Listen", is_type = false, min_ranks = 8 },
+    { name = "Martial Lore", is_type = false, min_ranks = 8 },
+    { name = "Move Silently", is_type = false, min_ranks = 8 },
+    { name = "Open Lock", is_type = false, min_ranks = 8 },
+    { name = "Perform", is_type = true, min_ranks = 8 },
+    { name = "Profession", is_type = true, min_ranks = 8 },
+    { name = "Psicraft", is_type = false, min_ranks = 8 },
+    { name = "Ride", is_type = false, min_ranks = 8 },
+    { name = "Search", is_type = false, min_ranks = 8 },
+    { name = "Sense Motive", is_type = false, min_ranks = 8 },
+    { name = "Sleight of Hand", is_type = false, min_ranks = 8 },
+    { name = "Spellcraft", is_type = false, min_ranks = 8 },
+    { name = "Spot", is_type = false, min_ranks = 8 },
+    { name = "Survival", is_type = false, min_ranks = 8 },
+    { name = "Swim", is_type = false, min_ranks = 8 },
+    { name = "Tumble", is_type = false, min_ranks = 8 },
+    { name = "Use Magic Device", is_type = false, min_ranks = 8 },
+    { name = "Use Psionic Device", is_type = false, min_ranks = 8 },
+    { name = "Use Rope", is_type = false, min_ranks = 8 },
+  ], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Luck" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "LuckRerolls", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_scoundrel", reason = "Fortune's Friend Extra Fortune pool" } },
+  { phase = "class", action = { action = "modify_variable", names = ["LuckRerolls"], expression = "floor((ClassLevel_fortune_27s_20friend+1)/2)", source = { source = "complete_scoundrel", reason = "Fortune's Friend Extra Fortune (+1 reroll at 1st, 3rd, 5th)" } }, source = { source = "complete_scoundrel", reason = "Fortune's Friend Extra Fortune" } },
+]
+feat_pools = [
+  { id = "fortunes_friend_luck", name = "Fortune's Friend Bonus Luck Feat", levels = [2, 4], allowed_types = ["Luck"] },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 4, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no proficiency with any weapon or armor." },
+  { level = 1, name = "Easy Luck", summary = "Ex: Swift or immediate actions spent to activate a Luck feat do not count against your limit of 1 swift action per turn (still max 1 luck reroll per turn on the same roll)." },
+  { level = 1, name = "Extra Fortune (+1/day)", summary = "Ex: Gain +1 daily luck reroll at 1st, 3rd, and 5th level (+3/day at 5th), stacking with Luck feats." },
+  { level = 1, name = "More Luck than Skill 1/day", summary = "Ex: Swift action 1/day adds class level as a luck bonus on all skill checks until the start of your next turn." },
+  { level = 2, name = "Bonus Luck Feat (1st) & Spellcasting (+1 Existing)", summary = "Gain 1 bonus Luck feat (meeting prerequisites) and +1 level of an existing spellcasting class." },
+  { level = 3, name = "Extra Fortune (+2/day) & Fortune's Favorite 1/day", summary = "Ex: Extra Fortune rises to +2/day; immediate action 1/day adds class level as a luck bonus on all saving throws until the start of your next turn." },
+  { level = 4, name = "Bonus Luck Feat (2nd) & Spellcasting (+1 Existing)", summary = "Gain a second bonus Luck feat (meeting prerequisites) and +1 level of an existing spellcasting class." },
+  { level = 5, name = "Extra Fortune (+3/day) & Lucky Strike 1/day", summary = "Ex: Extra Fortune reaches +3/day; swift action 1/day adds class level as a luck bonus on all attack rolls until the start of your next turn." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Extra Fortune", values = { bonus_rerolls = "floor((CLASSLEVEL+1)/2)" }, classification = { kind = "extraordinary", source = "CS p.38" } },
+  { at_level = 1, name = "More Luck than Skill", values = { luck_bonus = "CLASSLEVEL" }, daily_uses = "1", classification = { kind = "extraordinary", source = "CS p.38" } },
+  { at_level = 3, name = "Fortune's Favorite", values = { luck_bonus = "CLASSLEVEL" }, daily_uses = "1", classification = { kind = "extraordinary", source = "CS p.38" } },
+  { at_level = 5, name = "Lucky Strike", values = { luck_bonus = "CLASSLEVEL" }, daily_uses = "1", classification = { kind = "extraordinary", source = "CS p.38" } },
+]
+
+[[classes]]
+id = "Gray Guard"
+name = "Gray Guard"
+zh_name = "灰卫"
+description = "10-level Lawful Good inquisitorial paladin prestige class advancing 5/10 divine spellcasting, full Lay on Hands, Smite Evil (+2/day, expanding to Chaos at 4th and any alignment at 9th), offensive Lay on Hands touches, and relaxed code atonement."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Concentration", "Disguise", "Forgery", "Handle Animal", "Heal", "Intimidate", "Knowledge (Local)", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Ride", "Sense Motive"]
+page = 40
+requirements = [
+  { alignment = { allowed = ["LG"] } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 8 }, { name = "Sense Motive", is_type = false, min_ranks = 4 }], min_count = 2 } },
+  { any = [
+    { special_ability = { prefixes = ["Lay on Hands"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Paladin", min_level = 2 } }], min_count = 1 } },
+  ] },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Gray Guard", min_level = 7 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Competence", source = { source = "complete_scoundrel", reason = "Gray Guard Unbound Justice (min +3 at 7th)" } } }, source = { source = "complete_scoundrel", reason = "Gray Guard Unbound Justice" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Gray Guard", min_level = 7 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "SKILL.Disguise", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Competence", source = { source = "complete_scoundrel", reason = "Gray Guard Unbound Justice (min +3 at 7th)" } } }, source = { source = "complete_scoundrel", reason = "Gray Guard Unbound Justice" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Gray Guard", min_level = 7 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Competence", source = { source = "complete_scoundrel", reason = "Gray Guard Unbound Justice (min +3 at 7th)" } } }, source = { source = "complete_scoundrel", reason = "Gray Guard Unbound Justice" } },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency & Multiclass Note", summary = "Gains no new weapon or armor proficiencies; may freely multiclass between Paladin and Gray Guard." },
+  { level = 1, name = "Sacrament of Trust & Lay on Hands", summary = "Atonement for code violations committed in service of the faith costs 0 XP; Gray Guard levels stack with Paladin levels for Lay on Hands daily healing pool." },
+  { level = 2, name = "Debilitating Touch & Spellcasting (+1 Divine)", summary = "Su: Spend 5 Lay on Hands points on a melee touch attack (no AoO) to sicken foe for 5 rounds (Fort DC 10 + class level + Cha mod negates); advances +1 divine spellcasting level at every even level." },
+  { level = 3, name = "Smite Evil +1/day", summary = "Su: Gain +1/day Smite Evil (+2/day at 8th); Gray Guard levels stack with Paladin levels for Smite damage." },
+  { level = 4, name = "Justice Blade (Chaos)", summary = "Su: May expend Smite Evil uses to smite Chaotic creatures instead; advances +1 divine spellcasting level." },
+  { level = 5, name = "Devastating Touch", summary = "Su: Melee touch attack (no AoO) expends chosen Lay on Hands points to deal 1 damage per point spent (nonevil targets get Will DC 10 + class level + Cha mod for half)." },
+  { level = 6, name = "Spellcasting (+1 Divine)", summary = "Advances +1 level in an existing divine spellcasting class." },
+  { level = 7, name = "Unbound Justice", summary = "Ex: Add floor(Gray Guard level / 2) as a competence bonus on Bluff, Disguise, and Intimidate checks (+3 at 7th, +4 at 8th–9th, +5 at 10th)." },
+  { level = 8, name = "Smite Evil +2/day & Spellcasting (+1 Divine)", summary = "Gain second additional daily Smite Evil use and +1 divine spellcasting level." },
+  { level = 9, name = "Justice Blade (Any Alignment)", summary = "Su: May expend Smite uses against targets of any alignment without prior alignment declaration." },
+  { level = 10, name = "Sacrament of the True Faith & Spellcasting (+1 Divine)", summary = "Never lose Paladin/Gray Guard abilities or require atonement for code breaches committed in pursuit of a just cause; advances +1 divine spellcasting level." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 2, name = "Debilitating Touch", values = { save_dc = "10+CLASSLEVEL+CHA", pool_cost = "5", duration_rounds = "5" }, classification = { kind = "supernatural", source = "CS p.41" } },
+  { at_level = 5, name = "Devastating Touch", values = { save_dc = "10+CLASSLEVEL+CHA" }, classification = { kind = "supernatural", source = "CS p.42" } },
+  { at_level = 7, name = "Unbound Justice", values = { skill_bonus = "floor(CLASSLEVEL/2)" }, classification = { kind = "extraordinary", source = "CS p.42" } },
+]
+
+[[classes]]
+id = "Magical Trickster"
+name = "Magical Trickster"
+zh_name = "魔法诡术师"
+description = "3-level spellcaster/skill-trick prestige class advancing 2/3 spellcasting while recharging skill tricks with spell slots, granting 2 bonus tricks + 1 Metamagic feat, free metamagic 1/day (up to +4), and +1 spell DC after tricks."
+kind = "prestige"
+hit_die = 6
+max_level = 3
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Bluff", "Climb", "Concentration", "Craft", "Diplomacy", "Jump", "Knowledge (Arcana)", "Knowledge (Religion)", "Profession", "Spellcraft", "Tumble", "Use Rope"]
+page = 45
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "SkillTrick" }], excluded = [], min_count = 2 } },
+  { spell_type = { specs = [{ min_level = 3 }], count = 1 } },
+]
+feat_pools = [
+  { id = "magical_trickster_tricks", name = "Magical Trickster Bonus Skill Trick", levels = [1, 3], allowed_types = ["SkillTrick"] },
+  { id = "magical_trickster_metamagic", name = "Magical Trickster Bonus Metamagic Feat", levels = [2], allowed_types = ["Metamagic"] },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no proficiency with any weapon or armor." },
+  { level = 1, name = "Bonus Trick (1st) & Spontaneous Trickster", summary = "Gain 1 bonus skill trick (ignoring cap and skill-point cost). Su: Swift action sacrifices a 1st-level or higher spell slot or prepared spell to repeat an already-expended skill trick this encounter." },
+  { level = 2, name = "Bonus Metamagic Feat & Spellcasting (+1 Existing)", summary = "Gain 1 bonus Metamagic feat (meeting prerequisites) and +1 level of an existing spellcasting class." },
+  { level = 3, name = "Bonus Trick (2nd), Metamagic Trick 1/day, Tricky Magic & Spellcasting", summary = "Gain 2nd bonus skill trick and +1 existing spellcasting level. Ex: 1/day apply one known Metamagic feat (max +4 slot adjustment) without increasing spell level; +1 save DC on the next spell cast in a round you perform a skill trick." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 3, name = "Metamagic Trick", values = { max_slot_adjustment = "4" }, daily_uses = "1", classification = { kind = "extraordinary", source = "CS p.45" } },
+  { at_level = 3, name = "Tricky Magic", values = { dc_bonus = "1" }, classification = { kind = "extraordinary", source = "CS p.45" } },
+]
+
+[[classes]]
+id = "Malconvoker"
+name = "Malconvoker"
+zh_name = "诡召师"
+description = "9-level nonevil fiend-binding conjurer advancing 8/9 spellcasting while Bluff-extending evil summons (+2 damage/+2 HP per HD, +2 Will/+2 dispel CL), summoning extra fiends via Fiendish Legion, and binding outsiders at +2 HD cap."
+kind = "prestige"
+hit_die = 4
+max_level = 9
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Concentration", "Craft", "Disguise", "Knowledge (Arcana)", "Knowledge (Religion)", "Knowledge (The Planes)", "Profession", "Spellcraft", "TYPE.Craft", "Intimidate", "TYPE.Profession", "Sense Motive"]
+page = 48
+requirements = [
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (The Planes)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Augment Summoning" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "ANY", min_level = 3 }], count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "FiendishLegionExtraCreature", expression = "if(ClassLevel_malconvoker>=5,1,0)" }, source = { source = "cs_minmax", rule_id = "35e:cs_minmax:malconvoker:fiendishlegionextracreature", reason = "Fiendish Legion summons one extra evil creature per Summon Monster spell" } },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+]
+features = [
+  { level = 1, name = "Unrestricted Conjuration, Deceptive Summons (Fury), +0 Spellcaster", summary = "Cast Conjuration (Summoning) and (Calling) spells of the Evil descriptor without alignment shift; Bluff check doubles duration and grants +2 HP/HD and +2 weapon damage to summoned evil creatures.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Planar Binding (Lesser), +1 Spellcaster Level", summary = "Add Lesser Planar Binding to spell list; +1 spellcasting level.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Skill Focus (Bluff), +1 Spellcaster Level", summary = "Gain Skill Focus (Bluff) as a bonus feat; +1 spellcasting level.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "Deceptive Summons (Resistance), +1 Spellcaster Level", summary = "Summoned evil creatures gain +2 turn resistance and +4 against dispel checks.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Fiendish Legion, +1 Spellcaster Level", summary = "Whenever you cast a Summon Monster spell to summon one or more evil creatures, you summon one additional creature of the same kind (doubling single summons).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 6, name = "Deceitful Bargaining, Planar Binding, +1 Spellcaster Level", summary = "Add Planar Binding to spell list and add Bluff bonus to Charisma checks when binding evil outsiders.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "Deceptive Summons (Savagery), +1 Spellcaster Level", summary = "Summoned evil creatures gain +2 bonus on attack rolls and +2 on Will saves.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 8, name = "Improved Calling, Greater Planar Binding, +1 Spellcaster Level", summary = "Add Greater Planar Binding to spell list and increase HD cap of Planar Binding spells by +2 HD.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 9, name = "Safe Summoning, +1 Spellcaster Level", summary = "Evil outsiders cannot attack you or break free when you win an opposed Bluff check.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Deceptive Summons", values = { tier = "if(CLASSLEVEL>=7,3,if(CLASSLEVEL>=4,2,1))" }, classification = { kind = "supernatural", source = "CS p.48" } },
+  { at_level = 8, name = "Improved Calling", values = { hd_cap_bonus = "2" }, classification = { kind = "supernatural", source = "CS p.49" } },
+  { at_level = 5, name = "Fiendish Legion", values = { extra_summoned_fiends = "1" } },
+]
+
+[[classes]]
+id = "Master of Masks"
+name = "Master of Masks"
+zh_name = "千面大师"
+description = "10-level persona-shifting prestige class advancing 4/10 spellcasting (2nd, 4th, 7th, 9th) while crafting up to 7 supernatural Persona Masks (Angel, Archmage, Assassin, Demon, Dragon, Faceless, Gladiator, High Priest, Jester, Lich, Lord, Savage) with instant multi-mask switching."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = ["Appraise", "Bluff", "Craft", "Disguise", "Forgery", "Perform", "Sleight of Hand", "Speak Language", "TYPE.Craft", "TYPE.Perform"]
+page = 52
+pending = ["Requires speaking any four languages and having successfully impersonated an individual before their associates"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 8 }, { name = "Disguise", is_type = false, min_ranks = 8 }, { name = "Perform (Act)", is_type = false, min_ranks = 8 }], min_count = 3 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "PersonaMasksKnown", expression = "1+ClassLevel_master_20of_20masks" }, source = { source = "master_of_masks_w6", rule_id = "35e:master_of_masks_w6:class:master_of_masks:personamasksknown", reason = "Master of Masks p. 52: PersonaMasksKnown" } },
+  { phase = "class", action = { action = "define_variable", name = "MasterOfMasksManyFacesCount", expression = "if(ClassLevel_master_20of_20masks>=10,4,if(ClassLevel_master_20of_20masks>=7,3,if(ClassLevel_master_20of_20masks>=4,2,1)))" }, source = { source = "master_of_masks_w6", rule_id = "35e:master_of_masks_w6:class:master_of_masks:masterofmasksmanyfacescount", reason = "Master of Masks p. 52: MasterOfMasksManyFacesCount" } },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 9, scope = "any" },
+]
+features = [
+  { level = 1, name = "Persona masks", summary = "Complete Scoundrel p. 52, class level 1: Persona masks; PersonaMasksKnown = 1+1; MasterOfMasksManyFacesCount = if(1>=10,4,if(1>=7,3,if(1>=4,2,1))).", qualification = "partial", execution = "partial", note = "Boundary: Persona mask choices, worn masks and alignment-dependent benefits require equipment and encounter adjudication." },
+  { level = 2, name = "Continuing Master of Masks features / +1 any", summary = "Complete Scoundrel p. 52, class level 2: Continuing Master of Masks features; PersonaMasksKnown = 1+2; MasterOfMasksManyFacesCount = if(2>=10,4,if(2>=7,3,if(2>=4,2,1))) ; advances the selected any track(s).", qualification = "partial", execution = "partial", note = "Boundary: Persona mask choices, worn masks and alignment-dependent benefits require equipment and encounter adjudication." },
+  { level = 3, name = "Continuing Master of Masks features", summary = "Complete Scoundrel p. 52, class level 3: Continuing Master of Masks features; PersonaMasksKnown = 1+3; MasterOfMasksManyFacesCount = if(3>=10,4,if(3>=7,3,if(3>=4,2,1))).", qualification = "partial", execution = "partial", note = "Boundary: Persona mask choices, worn masks and alignment-dependent benefits require equipment and encounter adjudication." },
+  { level = 4, name = "Many faces (two masks) / +1 any", summary = "Complete Scoundrel p. 52, class level 4: Many faces (two masks); PersonaMasksKnown = 1+4; MasterOfMasksManyFacesCount = if(4>=10,4,if(4>=7,3,if(4>=4,2,1))) ; advances the selected any track(s).", qualification = "partial", execution = "partial", note = "Boundary: Persona mask choices, worn masks and alignment-dependent benefits require equipment and encounter adjudication." },
+  { level = 5, name = "Continuing Master of Masks features", summary = "Complete Scoundrel p. 52, class level 5: Continuing Master of Masks features; PersonaMasksKnown = 1+5; MasterOfMasksManyFacesCount = if(5>=10,4,if(5>=7,3,if(5>=4,2,1))).", qualification = "partial", execution = "partial", note = "Boundary: Persona mask choices, worn masks and alignment-dependent benefits require equipment and encounter adjudication." },
+  { level = 6, name = "Continuing Master of Masks features", summary = "Complete Scoundrel p. 52, class level 6: Continuing Master of Masks features; PersonaMasksKnown = 1+6; MasterOfMasksManyFacesCount = if(6>=10,4,if(6>=7,3,if(6>=4,2,1))).", qualification = "partial", execution = "partial", note = "Boundary: Persona mask choices, worn masks and alignment-dependent benefits require equipment and encounter adjudication." },
+  { level = 7, name = "Many faces (three masks) / +1 any", summary = "Complete Scoundrel p. 52, class level 7: Many faces (three masks); PersonaMasksKnown = 1+7; MasterOfMasksManyFacesCount = if(7>=10,4,if(7>=7,3,if(7>=4,2,1))) ; advances the selected any track(s).", qualification = "partial", execution = "partial", note = "Boundary: Persona mask choices, worn masks and alignment-dependent benefits require equipment and encounter adjudication." },
+  { level = 8, name = "Continuing Master of Masks features", summary = "Complete Scoundrel p. 52, class level 8: Continuing Master of Masks features; PersonaMasksKnown = 1+8; MasterOfMasksManyFacesCount = if(8>=10,4,if(8>=7,3,if(8>=4,2,1))).", qualification = "partial", execution = "partial", note = "Boundary: Persona mask choices, worn masks and alignment-dependent benefits require equipment and encounter adjudication." },
+  { level = 9, name = "Continuing Master of Masks features / +1 any", summary = "Complete Scoundrel p. 52, class level 9: Continuing Master of Masks features; PersonaMasksKnown = 1+9; MasterOfMasksManyFacesCount = if(9>=10,4,if(9>=7,3,if(9>=4,2,1))) ; advances the selected any track(s).", qualification = "partial", execution = "partial", note = "Boundary: Persona mask choices, worn masks and alignment-dependent benefits require equipment and encounter adjudication." },
+  { level = 10, name = "Many faces (four masks)", summary = "Complete Scoundrel p. 52, class level 10: Many faces (four masks); PersonaMasksKnown = 1+10; MasterOfMasksManyFacesCount = if(10>=10,4,if(10>=7,3,if(10>=4,2,1))).", qualification = "partial", execution = "partial", note = "Boundary: Persona mask choices, worn masks and alignment-dependent benefits require equipment and encounter adjudication." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Persona Masks", values = { masks_known = "if(CLASSLEVEL>=9,7,if(CLASSLEVEL>=7,6,if(CLASSLEVEL>=5,5,if(CLASSLEVEL>=3,4,if(CLASSLEVEL>=2,3,2)))))" }, classification = { kind = "supernatural", source = "CS p.52" } },
+  { at_level = 5, name = "Many Faces", values = { simultaneous_masks = "if(CLASSLEVEL>=10,4,if(CLASSLEVEL>=8,3,2))" }, classification = { kind = "extraordinary", source = "CS p.54" } },
+  { at_level = 1, name = "PersonaMasksKnown", values = { value = "1+CLASSLEVEL" } },
+  { at_level = 1, name = "MasterOfMasksManyFacesCount", values = { value = "if(CLASSLEVEL>=10,4,if(CLASSLEVEL>=7,3,if(CLASSLEVEL>=4,2,1)))" } },
+]
+
+[[classes]]
+id = "Mountebank"
+name = "Mountebank"
+zh_name = "江湖骗子"
+description = "10-level nonlawful con-artist prestige class adding Intelligence to Bluff, +3d6 Sneak Attack, at-will Alter Ego identities, immediate-action 20-ft. Sideslip teleports, Slippery Mind, and swift Dimension Door."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Appraise", "Bluff", "Concentration", "Diplomacy", "Disguise", "Escape Artist", "Forgery", "Intimidate", "Jump", "Knowledge (Arcana)", "Knowledge (Local)", "Knowledge (Psionics)", "Listen", "Sense Motive", "Sleight of Hand", "Spellcraft", "Spot", "Tumble"]
+page = 57
+requirements = [
+  { not = { alignment = { allowed = ["LG", "LN", "LE"] } } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Deceitful" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 8 }, { name = "Spellcraft", is_type = false, min_ranks = 4 }], min_count = 2 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 4 }, { name = "Knowledge (Local)", is_type = false, min_ranks = 4 }, { name = "Knowledge (Psionics)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "SneakAttackDice", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_scoundrel", reason = "Mountebank Sneak Attack dice" } },
+  { phase = "class", action = { action = "modify_variable", names = ["SneakAttackDice"], expression = "floor((ClassLevel_mountebank+1)/3)", source = { source = "complete_scoundrel", reason = "Mountebank Sneak Attack (+1d6 at 2nd, 5th, 8th)" } }, source = { source = "complete_scoundrel", reason = "Mountebank Sneak Attack" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no proficiency with any weapon or armor." },
+  { level = 1, name = "Tongue of the Devil", summary = "Ex: Add Intelligence bonus (if positive) to all Bluff checks in addition to Charisma." },
+  { level = 2, name = "Sneak Attack +1d6", summary = "Ex: Deal +1d6 Sneak Attack damage (+2d6 at 5th, +3d6 at 8th), stacking with other Sneak Attack sources." },
+  { level = 3, name = "Alter Ego (1 Identity)", summary = "Sp: Switch at will between normal form and an established alternate identity as Alter Self (CL = class level; 2 identities at 6th, 3 at 9th)." },
+  { level = 4, name = "Sideslip 1/day", summary = "Su: Immediate action teleports you up to 20 ft. (self only, as Dimension Door; 2/day at 6th, 3/day at 8th, 4/day at 10th)." },
+  { level = 5, name = "Sneak Attack +2d6", summary = "Ex: Mountebank Sneak Attack increases to +2d6." },
+  { level = 6, name = "Alter Ego (2 Identities) & Sideslip 2/day", summary = "Develop second Alter Ego identity; Sideslip usable 2/day." },
+  { level = 7, name = "Slippery Mind", summary = "Ex: On a failed save against an enchantment spell or effect, attempt a second save 1 round later at the same DC." },
+  { level = 8, name = "Sneak Attack +3d6 & Sideslip 3/day", summary = "Mountebank Sneak Attack reaches +3d6; Sideslip usable 3/day." },
+  { level = 9, name = "Alter Ego (3 Identities)", summary = "Develop third Alter Ego identity." },
+  { level = 10, name = "Sideslip 4/day & Sudden Escape", summary = "Sideslip reaches 4/day. Sp: Expend 2 daily Sideslip uses as a swift action to cast Dimension Door (CL = character level)." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 2, name = "Sneak Attack", values = { dice_d6 = "floor((CLASSLEVEL+1)/3)" }, classification = { kind = "extraordinary", source = "CS p.57" } },
+  { at_level = 3, name = "Alter Ego", values = { identities = "floor(CLASSLEVEL/3)", caster_level = "CLASSLEVEL" }, classification = { kind = "spell_like", source = "CS p.57" } },
+  { at_level = 4, name = "Sideslip", values = { distance_feet = "20" }, daily_uses = "floor((CLASSLEVEL-2)/2)", classification = { kind = "supernatural", source = "CS p.58" } },
+]
+
+[[classes]]
+id = "Psibond Agent"
+name = "Psibond Agent"
+zh_name = "心灵羁绊特工"
+description = "10-level psionic espionage prestige class forging 100-ft. mental Psibonds for remote sensory hijack, subtle nudges, suggestion, false sensory input, and domination alongside +3d6 Sneak Attack."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+psionic = true
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = ["Appraise", "Balance", "Bluff", "Climb", "Concentration", "Craft", "Decipher Script", "Diplomacy", "Disable Device", "Disguise", "Escape Artist", "Forgery", "Gather Information", "Hide", "Intimidate", "Jump", "Knowledge (Local)", "Listen", "Move Silently", "Open Lock", "Perform", "Profession", "Search", "Sense Motive", "Sleight of Hand", "Speak Language", "Spot", "Swim", "Tumble", "Use Psionic Device", "Use Rope"]
+page = 60
+pending = ["Requires speaking any three languages and a psionic power point reserve of at least 1"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Gather Information", is_type = false, min_ranks = 8 }, { name = "Sense Motive", is_type = false, min_ranks = 4 }], min_count = 2 } },
+  { any = [
+    { variable = { name = "SneakAttackDice", min = 1 } },
+    { special_ability = { prefixes = ["Sneak Attack"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Rogue", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "SneakAttackDice", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_scoundrel", reason = "Psibond Agent Sneak Attack dice" } },
+  { phase = "class", action = { action = "modify_variable", names = ["SneakAttackDice"], expression = "floor(ClassLevel_psibond_20agent/3)", source = { source = "complete_scoundrel", reason = "Psibond Agent Sneak Attack (+1d6 at 3rd, 6th, 9th)" } }, source = { source = "complete_scoundrel", reason = "Psibond Agent Sneak Attack" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no proficiency with any weapon or armor." },
+  { level = 1, name = "Psibond (Forced Sense Link)", summary = "Su: While psionically focused, spend a standard action to link with a target within 100 ft. (Will DC 10 + class level + Cha mod negates; concentration up to 1 min/level, unlimited range on same plane once forged). Swift action perceives one chosen sense through target (losing Dex to AC while viewing)." },
+  { level = 2, name = "Psibond (Nudge)", summary = "Immediate action implants a non-dangerous inclination when the bonded subject faces a choice (no save)." },
+  { level = 3, name = "Sneak Attack +1d6", summary = "Ex: Deal +1d6 Sneak Attack damage (+2d6 at 6th, +3d6 at 9th), stacking with existing Sneak Attack." },
+  { level = 4, name = "Psibond (Empathy)", summary = "Read surface emotions as a free action and gain +2 insight on Bluff, Diplomacy, Intimidate, and Sense Motive checks against the bonded subject." },
+  { level = 5, name = "Lingering Psibond", summary = "Su: Psibond persists 1 round after ceasing concentration and resumes seamlessly if concentration restarts next round." },
+  { level = 6, name = "Psibond (Suggestion) & Sneak Attack +2d6", summary = "Swift action Suggestion (Will DC 13 + Cha mod; max 1/psibond) on bonded target; Sneak Attack rises to +2d6." },
+  { level = 7, name = "Double Psibond", summary = "Su: Maintain two separate Psibonds simultaneously with a single concentration effort." },
+  { level = 8, name = "Psibond (False Sensory Input)", summary = "Swift action each round falsifies one sense of the bonded subject (as False Sensory Input, no save)." },
+  { level = 9, name = "Sneak Attack +3d6", summary = "Ex: Psibond Agent Sneak Attack reaches +3d6." },
+  { level = 10, name = "Psibond (Dominate)", summary = "Standard action Dominate Monster (Will DC 19 + Cha mod, lasts 1 hour) on bonded subject; ends the Psibond." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Psibond", values = { save_dc = "10+CLASSLEVEL+CHA", range_feet = "100", max_minutes = "CLASSLEVEL" }, classification = { kind = "supernatural", source = "CS p.60" } },
+  { at_level = 3, name = "Sneak Attack", values = { dice_d6 = "floor(CLASSLEVEL/3)" }, classification = { kind = "extraordinary", source = "CS p.61" } },
+]
+
+[[classes]]
+id = "Spellwarp Sniper"
+name = "Spellwarp Sniper"
+zh_name = "曲咒狙击手"
+description = "5-level full-casting ray specialist warping instantaneous area spells (up to 5th level) into Reflex-no-save rays, adding +2d6 Sudden Raystrike, Precise Shot, and 60-ft. Ray Mastery."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Concentration", "Craft", "Hide", "Intimidate", "Knowledge (Arcana)", "Move Silently", "Profession", "Spellcraft", "Spot"]
+page = 64
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 8 }, { name = "Spellcraft", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ min_level = 3 }], count = 1 } },
+  { any = [
+    { variable = { name = "SneakAttackDice", min = 1 } },
+    { variable = { name = "SuddenStrikeDice", min = 1 } },
+    { special_ability = { prefixes = ["Sneak Attack", "Sudden Strike"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Rogue", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no proficiency with any weapon or armor." },
+  { level = 1, name = "Spellcasting (+1 Existing Class)", summary = "Advances spells per day, spells known (if applicable), and caster level in an existing spellcasting class at every level (1–5)." },
+  { level = 1, name = "Spellwarp (Max Spell Level = Class Level)", summary = "Ex: Free action when casting an instantaneous area spell with range > Touch (max spell level = Spellwarp Sniper level, 1st at L1 to 5th at L5) converts its area into a single ranged-touch ray, removing any Reflex save while retaining Fortitude/Will saves." },
+  { level = 2, name = "Sudden Raystrike +1d6", summary = "Ex: Ray spells that deal HP damage deal +1d6 precision damage (+2d6 at 4th) within 30 ft. against targets denied Dexterity to AC; stacks with Sneak Attack and Sudden Strike." },
+  { level = 3, name = "Precise Shot", summary = "Gain Precise Shot as a bonus feat (or another qualifying feat requiring Point Blank Shot if already held)." },
+  { level = 4, name = "Sudden Raystrike +2d6", summary = "Ex: Sudden Raystrike bonus damage increases to +2d6." },
+  { level = 5, name = "Ray Mastery", summary = "Ex: Apply Sudden Raystrike/Sneak Attack/Sudden Strike on rays up to 60 ft.; deliver adjacent coup de grace with HP-damaging ray spells; empower one ray spell 1/day for +0 slot/time cost." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 3, feat = "Precise Shot" },
+]
+feature_values = [
+  { at_level = 1, name = "Spellwarp", values = { max_spell_level = "CLASSLEVEL" }, classification = { kind = "extraordinary", source = "CS p.64" } },
+  { at_level = 2, name = "Sudden Raystrike", values = { dice_d6 = "floor(CLASSLEVEL/2)", range_feet = "if(CLASSLEVEL>=5,60,30)" }, classification = { kind = "extraordinary", source = "CS p.64" } },
+  { at_level = 5, name = "Ray Mastery", values = { free_empower_uses = "1" }, daily_uses = "1", classification = { kind = "extraordinary", source = "CS p.65" } },
+]
+
+[[classes]]
+id = "Uncanny Trickster"
+name = "Uncanny Trickster"
+zh_name = "奇巧诡术师"
+description = "3-level master skill-trick prestige class with 8+Int skill points advancing 2/3 existing class features (including spellcasting) while granting 3 bonus skill tricks, 3 extra-use Favorite Tricks, and +1 saves on trick rounds."
+kind = "prestige"
+hit_die = 6
+max_level = 3
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 8
+class_skills = ["Appraise", "Balance", "Bluff", "Climb", "Craft", "Decipher Script", "Diplomacy", "Disable Device", "Disguise", "Escape Artist", "Forgery", "Gather Information", "Hide", "Intimidate", "Jump", "Listen", "Move Silently", "Open Lock", "Perform", "Profession", "Search", "Sense Motive", "Sleight of Hand", "Spot", "Swim", "Tumble", "Use Magic Device", "Use Rope", "TYPE.Craft", "TYPE.Perform", "TYPE.Profession"]
+page = 67
+requirements = [
+  { any = [{ skill_ranks = { specs = [{ name = "Appraise", is_type = false, min_ranks = 8 }, { name = "Autohypnosis", is_type = false, min_ranks = 8 }, { name = "Balance", is_type = false, min_ranks = 8 }, { name = "Bluff", is_type = false, min_ranks = 8 }, { name = "Climb", is_type = false, min_ranks = 8 }, { name = "Concentration", is_type = false, min_ranks = 8 }, { name = "Craft", is_type = false, min_ranks = 8 }, { name = "Decipher Script", is_type = false, min_ranks = 8 }, { name = "Diplomacy", is_type = false, min_ranks = 8 }, { name = "Disable Device", is_type = false, min_ranks = 8 }, { name = "Disguise", is_type = false, min_ranks = 8 }, { name = "Escape Artist", is_type = false, min_ranks = 8 }, { name = "Forgery", is_type = false, min_ranks = 8 }, { name = "Gather Information", is_type = false, min_ranks = 8 }, { name = "Handle Animal", is_type = false, min_ranks = 8 }, { name = "Heal", is_type = false, min_ranks = 8 }, { name = "Hide", is_type = false, min_ranks = 8 }, { name = "Intimidate", is_type = false, min_ranks = 8 }, { name = "Jump", is_type = false, min_ranks = 8 }, { name = "Listen", is_type = false, min_ranks = 8 }, { name = "Move Silently", is_type = false, min_ranks = 8 }, { name = "Open Lock", is_type = false, min_ranks = 8 }, { name = "Psicraft", is_type = false, min_ranks = 8 }, { name = "Ride", is_type = false, min_ranks = 8 }, { name = "Search", is_type = false, min_ranks = 8 }, { name = "Sense Motive", is_type = false, min_ranks = 8 }, { name = "Sleight of Hand", is_type = false, min_ranks = 8 }, { name = "Spellcraft", is_type = false, min_ranks = 8 }, { name = "Spot", is_type = false, min_ranks = 8 }, { name = "Survival", is_type = false, min_ranks = 8 }, { name = "Swim", is_type = false, min_ranks = 8 }, { name = "Tumble", is_type = false, min_ranks = 8 }, { name = "Use Magic Device", is_type = false, min_ranks = 8 }, { name = "Use Psionic Device", is_type = false, min_ranks = 8 }, { name = "Use Rope", is_type = false, min_ranks = 8 }, { name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 }, { name = "Knowledge (Architecture and Engineering)", is_type = false, min_ranks = 8 }, { name = "Knowledge (Dungeoneering)", is_type = false, min_ranks = 8 }, { name = "Knowledge (Geography)", is_type = false, min_ranks = 8 }, { name = "Knowledge (History)", is_type = false, min_ranks = 8 }, { name = "Knowledge (Local)", is_type = false, min_ranks = 8 }, { name = "Knowledge (Nature)", is_type = false, min_ranks = 8 }, { name = "Knowledge (Nobility and Royalty)", is_type = false, min_ranks = 8 }, { name = "Knowledge (Psionics)", is_type = false, min_ranks = 8 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 8 }, { name = "Knowledge (The Planes)", is_type = false, min_ranks = 8 }, { name = "Perform (Act)", is_type = false, min_ranks = 8 }, { name = "Perform (Comedy)", is_type = false, min_ranks = 8 }, { name = "Perform (Dance)", is_type = false, min_ranks = 8 }, { name = "Perform (Keyboard Instruments)", is_type = false, min_ranks = 8 }, { name = "Perform (Oratory)", is_type = false, min_ranks = 8 }, { name = "Perform (Percussion Instruments)", is_type = false, min_ranks = 8 }, { name = "Perform (Sing)", is_type = false, min_ranks = 8 }, { name = "Perform (String Instruments)", is_type = false, min_ranks = 8 }, { name = "Perform (Wind Instruments)", is_type = false, min_ranks = 8 }], min_count = 4 } }, { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 8 }, { name = "Tumble", is_type = false, min_ranks = 8 }], min_count = 2 } }] },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "UncannyTricksterEffectiveClassAdvance", expression = "max(0,ClassLevel_uncanny_20trickster-1)" }, source = { source = "uncanny_trickster_w6", rule_id = "35e:uncanny_trickster_w6:class:uncanny_trickster:uncannytrickstereffectiveclassadvance", reason = "Uncanny Trickster p. 67: UncannyTricksterEffectiveClassAdvance" } },
+  { phase = "class", action = { action = "define_variable", name = "UncannyTricksterBonusTricks", expression = "ClassLevel_uncanny_20trickster" }, source = { source = "uncanny_trickster_w6", rule_id = "35e:uncanny_trickster_w6:class:uncanny_trickster:uncannytricksterbonustricks", reason = "Uncanny Trickster p. 67: UncannyTricksterBonusTricks" } },
+]
+feat_pools = [
+  { id = "uncanny_trickster_tricks", name = "Uncanny Trickster Bonus Skill Trick", levels = [1, 2, 3], allowed_types = ["SkillTrick"] },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+]
+features = [
+  { level = 1, name = "Bonus tricks", summary = "Complete Scoundrel p. 67, class level 1: Bonus tricks; UncannyTricksterEffectiveClassAdvance = max(0,1-1); UncannyTricksterBonusTricks = 1.", qualification = "partial", execution = "partial", note = "Boundary: Skill-trick acquisitions, nonstandard skill names and advancement of capped prestige features require explicitly recorded choices and table adjudication." },
+  { level = 2, name = "Effective class advancement / +1 any", summary = "Complete Scoundrel p. 67, class level 2: Effective class advancement; UncannyTricksterEffectiveClassAdvance = max(0,2-1); UncannyTricksterBonusTricks = 2 ; advances the selected any track(s).", qualification = "partial", execution = "partial", note = "Boundary: Skill-trick acquisitions, nonstandard skill names and advancement of capped prestige features require explicitly recorded choices and table adjudication." },
+  { level = 3, name = "Effective class advancement / +1 any", summary = "Complete Scoundrel p. 67, class level 3: Effective class advancement; UncannyTricksterEffectiveClassAdvance = max(0,3-1); UncannyTricksterBonusTricks = 3 ; advances the selected any track(s).", qualification = "partial", execution = "partial", note = "Boundary: Skill-trick acquisitions, nonstandard skill names and advancement of capped prestige features require explicitly recorded choices and table adjudication." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Favorite Trick", values = { favorite_tricks = "CLASSLEVEL" }, classification = { kind = "extraordinary", source = "CS p.67" } },
+  { at_level = 3, name = "Tricky Defense", values = { save_bonus = "1" }, classification = { kind = "extraordinary", source = "CS p.67" } },
+  { at_level = 1, name = "UncannyTricksterEffectiveClassAdvance", values = { value = "max(0,CLASSLEVEL-1)" } },
+  { at_level = 1, name = "UncannyTricksterBonusTricks", values = { value = "CLASSLEVEL" } },
+]
+

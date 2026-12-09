@@ -1,0 +1,1854 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Frostburn — Domains, Deities, Spells, Materials, Gear & Magic Items
+#   - Chapter 4: Frostfell Weapons, Clothing, Gear, Substances, Materials & Sleds (pp. 75–83)
+#   - Chapter 5: Frostfell Domains, Deities, Spells & Magic Items (pp. 84–113)
+#
+# Cross-Book Canonical Deduplication Note:
+#   - Domains already in spell_compendium: Cold.
+#   - Deities already in complete_divine: Telchur, Thrym.
+#   - Spells already in spell_compendium: Animate Snow, Anticold Sphere,
+#     Cold Fire, Cold Snap, Creeping Cold, Creeping Cold (Greater),
+#     Field of Icy Razors, Freeze, Frost Breath, Hailstones, Hypothermia,
+#     Ice Axe, Ice Claw, Ice Flowers, Ice Gauntlet, Ice Knife, Icelance,
+#     Mantle of the Icy Soul, Obedient Avalanche, Ray of Ice, Snowshoes,
+#     Snowshoes (Mass), Winter Chill, Winter's Embrace.
+#   - Weapons/Items/Modifiers already in phb, dmg, stormwrack, book_of_exalted_deeds,
+#     or magic_item_compendium: Bolas, Harpoon, Boots of the Winterlands,
+#     Gloves of the Uldra Savant, Mask of Sweet Air, Ring of Floating,
+#     Ring of the Icy Soul, Rod of Frost, Scabbard of Keen Edges, Staff of Frost,
+#     Tunic of Steady Spellcasting, Weapon ~ Sizing, Weapon ~ Consumptive,
+#     Weapon ~ Subjugating.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Frostfell Domain & Deities (pp. 44, 84–85)
+# ------------------------------------------------------------------------------
+
+[[domains]]
+id = "Winter"
+name = "Winter"
+granted_power = "Ex: During the winter season (or continuously within permanent frostfell regions), gain a +2 sacred (or profane, if deity is evil) bonus on all Wisdom-based skill checks."
+spells = { "1" = "Snowsight", "2" = "Snow Walk", "3" = "Winter's Embrace", "4" = "Ice Storm", "5" = "Blizzard", "6" = "Death Hail", "7" = "Control Weather", "8" = "Summon Giants", "9" = "Fimbulwinter" }
+page = 85
+
+[[deities]]
+id = "Auril"
+name = "Auril"
+alignment = "NE"
+domains = ["Air", "Cold", "Evil", "Storm", "Winter"]
+favored_weapon = "Battleaxe"
+pantheon = "Forgotten Realms"
+page = 44
+
+[[deities]]
+id = "Iborighu"
+name = "Iborighu"
+alignment = "CE"
+domains = ["Chaos", "Cold", "Destruction", "Evil", "Winter"]
+favored_weapon = "Longspear"
+pantheon = "Frostfell"
+page = 44
+
+[[deities]]
+id = "Levistus"
+name = "Levistus"
+alignment = "LE"
+domains = ["Cold", "Evil", "Law", "Trickery", "Winter"]
+favored_weapon = "Rapier"
+pantheon = "Nine Hells"
+page = 67
+
+[[deities]]
+id = "Ulutiu"
+name = "Ulutiu"
+alignment = "LN"
+domains = ["Animal", "Cold", "Law", "Ocean", "Protection", "Strength", "Winter"]
+favored_weapon = "Longspear"
+pantheon = "Forgotten Realms"
+page = 44
+
+[[deities]]
+id = "Vatun"
+name = "Vatun"
+alignment = "CN"
+domains = ["Air", "Animal", "Chaos", "Cold", "Strength", "Weather", "Winter"]
+favored_weapon = "Battleaxe"
+pantheon = "Greyhawk"
+page = 44
+
+# ------------------------------------------------------------------------------
+# Section 2: Frostburn-Exclusive Spells (98, pp. 88–106)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Algid Enhancement"
+name = "Algid Enhancement"
+school = "Transmutation"
+descriptors = ["Cold"]
+class_levels = { Cleric = 6 }
+summary = "V, S, Coldfire; 1 round; Close; 24 hours; None, SR No. Up to 1 [Cold] creature/CL gains +1 deflection AC (+1 per 3 CL above 11th, max +5), +1d8 + CL temporary HP (max +20), +1 enhancement bonus on attack rolls, and +2 resistance bonus on saves against fire."
+page = 88
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "24 hours", instantaneous = false, discharged = false, spellguard_defensive = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Arctic Haze"
+name = "Arctic Haze"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Druid = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 std; Medium; 10 min/level; Fortitude half, SR No. 30-ft.-radius, 20-ft.-high freezing fog obscures sight as Fog Cloud and deals 4 points of cold damage per round (2 lethal, 2 nonlethal; Fortitude halves)."
+page = 88
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "10 min./level", instantaneous = false, discharged = false, energy = "cold", hit_point_damage = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Aura of Cold (Greater)"
+name = "Aura of Cold (Greater)"
+school = "Transmutation"
+descriptors = ["Cold"]
+class_levels = { Cleric = 7, Druid = 7 }
+summary = "V, S, DF; 1 std; 10 ft.; 1 round/level (D); None, SR Yes. 10-ft.-radius spherical emanation centered on you deals 2d6 cold damage each round to all other creatures within the aura."
+page = 88
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "fixed", fixed_range_feet = 10, duration = "1 round/level (D)", instantaneous = false, discharged = false, energy = "cold", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Aura of Cold (Lesser)"
+name = "Aura of Cold (Lesser)"
+school = "Transmutation"
+descriptors = ["Cold"]
+class_levels = { Cleric = 3, "Disciple of Thrym" = 3, Druid = 3, Paladin = 4, Ranger = 4 }
+summary = "V, S, DF; 1 std; 5 ft.; 1 round/level (D); None, SR Yes. 5-ft.-radius emanation centered on you deals 1d6 cold damage each round to all adjacent creatures."
+page = 88
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "fixed", fixed_range_feet = 5, duration = "1 round/level (D)", instantaneous = false, discharged = false, energy = "cold", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Binding Snow"
+name = "Binding Snow"
+school = "Transmutation"
+descriptors = ["Cold"]
+class_levels = { Cleric = 3, "Disciple of Thrym" = 3, Druid = 3, Paladin = 3, Ranger = 3 }
+summary = "V, S, DF, Frostfell; 1 std; Medium; 1 hour/level (D); Reflex negates, SR Yes. Up to one 10-ft. square of snow/CL clings to creatures: failed Reflex immobilizes (Str or Escape Artist DC 20 frees); saved targets move at half speed and cannot run or charge."
+page = 89
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 hour/level (D)", instantaneous = false, discharged = false, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Blizzard"
+name = "Blizzard"
+school = "Transmutation"
+descriptors = ["Cold"]
+class_levels = { Druid = 5 }
+domains = ["Winter"]
+summary = "V, S; 1 round; Long; 1 round/level; Fortitude partial, SR No. 100-ft./CL radius spread drops temperature below 0°F, dumps 1 ft. of snow per round, reduces visibility to 0 ft., extinguishes flames, and deals 1d6 nonlethal cold damage/round to unprotected creatures."
+page = 89
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "full_round", range = "long", duration = "1 round/level", instantaneous = false, discharged = false, energy = "cold", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Blood Snow"
+name = "Blood Snow"
+school = "Necromancy"
+descriptors = ["Cold"]
+class_levels = { Cleric = 2, "Disciple of Thrym" = 2, Druid = 2, Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 std; Medium; 1 round/level; Fortitude negates, SR Yes. Corrupts up to one 20-ft. square of snow/CL crimson; creatures starting their turn in blood snow suffer 1d2 Constitution drain and nausea for 1 round on a failed Fortitude save."
+page = 89
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, discharged = false, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Bone Chill"
+name = "Bone Chill"
+school = "Necromancy"
+descriptors = ["Cold"]
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M; 1 std; Close; 1 round/level; Fortitude negates, SR No. Ranged touch ray freezes a corporeal undead creature immobile in ice for 1 round/CL (new Fortitude save each round to break free)."
+page = 89
+profile = { verbal = true, somatic = true, material_or_focus = true, ranged_touch = true, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Boreal Wind"
+name = "Boreal Wind"
+school = "Evocation"
+descriptors = ["Cold"]
+class_levels = { Bard = 5, Cleric = 5, "Disciple of Thrym" = 4, Druid = 4, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, DF; 1 std; Long; 1 + 1 round/2 levels; Fortitude negates, SR Yes. 20-ft.-wide arctic gale deals 1d4 cold damage/CL (max 15d4) and blows creatures back 3 ft./CL on a failed Fortitude save."
+page = 89
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "long", duration = "1 + 1 round/2 levels", instantaneous = false, discharged = false, energy = "cold", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Brumal Stiffening"
+name = "Brumal Stiffening"
+school = "Transmutation"
+descriptors = ["Cold"]
+class_levels = { Cleric = 2, Druid = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; Close; 1 round/level; Will negates (object), SR Yes (object). Chills one weapon brittle, reducing its hardness by 5 and causing it to take 1d4 self-damage whenever its wielder rolls a natural 1 on an attack."
+page = 89
+profile = { verbal = true, somatic = true, material_or_focus = false, affects_objects = true, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Call Avalanche"
+name = "Call Avalanche"
+school = "Evocation"
+descriptors = ["Cold"]
+class_levels = { Druid = 5 }
+summary = "V, S; 1 round; Long; Instantaneous; Reflex half, SR No. Outdoors only: buries a 10-ft./CL radius spread beneath snow, dealing 8d6 bludgeoning damage (Reflex halves and avoids burial; Large or smaller failed targets are buried)."
+page = 90
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "full_round", range = "long", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Column of Ice"
+name = "Column of Ice"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Druid = 3, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M; 1 std; Close; Permanent; Reflex negates, SR No. Erupts a 10-ft.-radius ice pillar rising 5 ft./CL (max 50 ft.), lifting creatures atop it or crushing them against a ceiling for 4d6 bludgeoning + 2d6 cold damage."
+page = 90
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Permanent", instantaneous = false, discharged = false, energy = "cold", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Cometstrike"
+name = "Cometstrike"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Druid = 9 }
+summary = "V, DF; 1 std; Medium; 2 rounds; Reflex partial, SR No. Outdoors: hurls 3 icy comets per round for 2 rounds; each comet deals 3d6 bludgeoning + 1d4/CL cold damage (max 10d4) and stuns for 1 round (Reflex halves damage and negates stun)."
+page = 90
+profile = { verbal = true, somatic = false, material_or_focus = true, casting_time = "standard", range = "medium", duration = "2 rounds", instantaneous = false, discharged = false, energy = "cold", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Conjure Ice Beast I"
+name = "Conjure Ice Beast I"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Cleric = 1, Druid = 1, Ranger = 1 }
+summary = "V, S, DF; 1 round; Close; 1 round/level (D); None, SR No. Sculpts 1 creature from the Summon Monster I or Summon Nature's Ally I list with the Ice Beast template (Construct [Cold]) to fight at your command."
+page = 91
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "1 round/level (D)", instantaneous = false, discharged = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Conjure Ice Beast II"
+name = "Conjure Ice Beast II"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Cleric = 2, Druid = 2, Ranger = 2 }
+summary = "V, S, DF; 1 round; Close; 1 round/level (D); None, SR No. Conjures 1 2nd-level or 1d3 1st-level Ice Beast creatures from Summon Monster or Summon Nature's Ally lists."
+page = 91
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "1 round/level (D)", instantaneous = false, discharged = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Conjure Ice Beast III"
+name = "Conjure Ice Beast III"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Cleric = 3, Druid = 3, Ranger = 3 }
+summary = "V, S, DF; 1 round; Close; 1 round/level (D); None, SR No. Conjures 1 3rd-level, 1d3 2nd-level, or 1d4+1 1st-level Ice Beast creatures from Summon Monster or Summon Nature's Ally lists."
+page = 91
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "1 round/level (D)", instantaneous = false, discharged = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Conjure Ice Beast IV"
+name = "Conjure Ice Beast IV"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Cleric = 4, Druid = 4, Ranger = 4 }
+summary = "V, S, DF; 1 round; Close; 1 round/level (D); None, SR No. Conjures 1 4th-level, 1d3 3rd-level, or 1d4+1 lower-level Ice Beast creatures from Summon Monster or Summon Nature's Ally lists."
+page = 91
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "1 round/level (D)", instantaneous = false, discharged = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Conjure Ice Beast V"
+name = "Conjure Ice Beast V"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Cleric = 5, Druid = 5 }
+summary = "V, S, DF; 1 round; Close; 1 round/level (D); None, SR No. Conjures 1 5th-level, 1d3 4th-level, or 1d4+1 lower-level Ice Beast creatures from Summon Monster or Summon Nature's Ally lists."
+page = 91
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "1 round/level (D)", instantaneous = false, discharged = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Conjure Ice Beast VI"
+name = "Conjure Ice Beast VI"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Cleric = 6, Druid = 6 }
+summary = "V, S, DF; 1 round; Close; 1 round/level (D); None, SR No. Conjures 1 6th-level, 1d3 5th-level, or 1d4+1 lower-level Ice Beast creatures from Summon Monster or Summon Nature's Ally lists."
+page = 91
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "1 round/level (D)", instantaneous = false, discharged = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Conjure Ice Beast VII"
+name = "Conjure Ice Beast VII"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Cleric = 7, Druid = 7 }
+summary = "V, S, DF; 1 round; Close; 1 round/level (D); None, SR No. Conjures 1 7th-level, 1d3 6th-level, or 1d4+1 lower-level Ice Beast creatures from Summon Monster or Summon Nature's Ally lists."
+page = 91
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "1 round/level (D)", instantaneous = false, discharged = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Conjure Ice Beast VIII"
+name = "Conjure Ice Beast VIII"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Cleric = 8, Druid = 8 }
+summary = "V, S, DF; 1 round; Close; 1 round/level (D); None, SR No. Conjures 1 8th-level, 1d3 7th-level, or 1d4+1 lower-level Ice Beast creatures from Summon Monster or Summon Nature's Ally lists."
+page = 91
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "1 round/level (D)", instantaneous = false, discharged = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Conjure Ice Beast IX"
+name = "Conjure Ice Beast IX"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Cleric = 9, Druid = 9 }
+summary = "V, S, DF; 1 round; Close; 1 round/level (D); None, SR No. Conjures 1 9th-level, 1d3 8th-level, or 1d4+1 lower-level Ice Beast creatures from Summon Monster or Summon Nature's Ally lists."
+page = 91
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "1 round/level (D)", instantaneous = false, discharged = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Conjure Ice Object"
+name = "Conjure Ice Object"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Cleric = 2, "Disciple of Thrym" = 2, Druid = 2 }
+summary = "V, S, DF; 1 std; Personal; 1 min/level; None, SR No. Conjures one solid nonmagical object of translucent ice weighing up to 5 lb./CL (max 50 lb.)."
+page = 91
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 min./level", instantaneous = false, discharged = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Control Snow and Ice"
+name = "Control Snow and Ice"
+school = "Transmutation"
+descriptors = ["Cold"]
+class_levels = { Cleric = 3, Druid = 3 }
+summary = "V, S, DF; 1 std; Long; 10 min/level (D); None, SR No. Raises or lowers a (10 ft./CL x 10 ft./CL x 2 ft./CL) volume of snow and ice by up to 2 ft./CL, creating trenches, drifts, or hills."
+page = 92
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "long", duration = "10 min./level (D)", instantaneous = false, discharged = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Control Temperature"
+name = "Control Temperature"
+school = "Transmutation"
+descriptors = ["Cold", "Fire"]
+class_levels = { Druid = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M/DF; 1 round; 20 ft./level; 1 hour/level; None, SR No. Shifts ambient temperature inside a 20-ft./CL radius emanation centered on you up or down by 1 temperature band per 5 CL (uses [Cold] when cooling or [Fire] when warming)."
+page = 92
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "unknown", duration = "1 hour/level", instantaneous = false, discharged = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Crack Ice"
+name = "Crack Ice"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M; 1 std; Close; Instantaneous; Fortitude half (creature) or Will negates (object), SR Yes. Shatters nonmagical ice in a 10-ft./CL radius or deals 1d6/CL force damage (max 10d6) to a single ice creature/golem."
+page = 92
+profile = { verbal = true, somatic = true, material_or_focus = true, affects_objects = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Crunchy Snow"
+name = "Crunchy Snow"
+school = "Transmutation"
+descriptors = ["Cold"]
+class_levels = { Druid = 1, Ranger = 1 }
+summary = "V, S, Frostfell; 1 std; Medium; 1 hour/level; None, SR No. Crusts up to one 20-ft. square of snow/CL so footsteps crunch loudly, imposing a -20 penalty on Move Silently checks across the area."
+page = 92
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 hour/level", instantaneous = false, discharged = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Death Hail"
+name = "Death Hail"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold", "Death"]
+class_levels = { Druid = 6 }
+domains = ["Winter"]
+summary = "V, S, DF; 1 round; Medium; 1 round/level; Fortitude partial, SR Yes. Black life-draining hailstones pelt a 40-ft.-radius, 20-ft.-high cylinder, dealing 2d6 bludgeoning + 2d6 cold damage and 1d2 Str + 1d2 Con drain per round (Fortitude negates ability drain)."
+page = 92
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "medium", duration = "1 round/level", instantaneous = false, discharged = false, energy = "cold", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Defile Snow and Ice"
+name = "Defile Snow and Ice"
+school = "Evocation"
+descriptors = ["Cold", "Evil"]
+class_levels = { Cleric = 3 }
+summary = "V, S, DF; 1 std; Medium; 10 min/level; None, SR No. Infuses a 10-ft./CL radius spread of snow and ice with negative energy, granting undead +4 turn resistance and +1 profane bonus on attacks, damage, and saves."
+page = 92
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "10 min./level", instantaneous = false, discharged = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Detect Fire"
+name = "Detect Fire"
+school = "Divination"
+descriptors = ["Cold"]
+class_levels = { Cleric = 1, "Disciple of Thrym" = 1, Druid = 1 }
+summary = "V, S; 1 std; 60 ft.; Concentration, up to 1 min/level (D); None, SR No. 60-ft. cone detects normal flames, heat sources, [Fire] magic items/spells, and Fire-subtype creatures."
+page = 92
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "fixed", fixed_range_feet = 60, duration = "Concentration, up to 1 min./level (D)", instantaneous = false, discharged = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Dispel Cold"
+name = "Dispel Cold"
+school = "Abjuration"
+descriptors = ["Fire"]
+class_levels = { Cleric = 5, Druid = 5 }
+summary = "V, S, DF; 1 std; Touch; 1 round/level or until discharged; See text, SR See text. Functions as Dispel Evil against [Cold] creatures and [Cold] spells: grants +4 deflection AC against [Cold] creatures, banishes extraplanar [Cold] foes on melee touch, or automatically dispels one [Cold] spell."
+page = 93
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 round/level or until discharged", instantaneous = false, discharged = true, spellguard_defensive = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Dispel Fire"
+name = "Dispel Fire"
+school = "Abjuration"
+descriptors = ["Cold"]
+class_levels = { Cleric = 5, "Disciple of Thrym" = 5, Druid = 5 }
+summary = "V, S, DF; 1 std; Touch; 1 round/level or until discharged; See text, SR See text. Functions as Dispel Evil against [Fire] creatures and [Fire] spells: grants +4 deflection AC against [Fire] creatures, banishes extraplanar [Fire] foes on melee touch, or automatically dispels one [Fire] spell."
+page = 93
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 round/level or until discharged", instantaneous = false, discharged = true, spellguard_defensive = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Ease of Breath"
+name = "Ease of Breath"
+school = "Necromancy"
+descriptors = ["Cold"]
+class_levels = { Cleric = 1, "Disciple of Thrym" = 1, Druid = 1, Ranger = 1 }
+summary = "V, S, DF; 1 std; Touch; 1 hour/level; Will negates (harmless), SR Yes (harmless). Grants touched creature a +20 bonus on Fortitude saves against altitude sickness and high-altitude fatigue."
+page = 93
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level", instantaneous = false, discharged = false, spellguard_defensive = true, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Entomb"
+name = "Entomb"
+school = "Evocation"
+descriptors = ["Cold"]
+class_levels = { "Disciple of Thrym" = 5, Druid = 6, Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M; 1 std; Medium; Instantaneous and 1 round/level; Fortitude partial, SR Yes. Encases up to 1 creature/CL in solid ice, dealing 6d6 cold damage (Fortitude sheds the ice); failed targets are trapped, suffocating, and take 2d12 cold + 1 Con damage per round."
+page = 93
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, discharged = false, energy = "cold", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Evergreen"
+name = "Evergreen"
+school = "Transmutation"
+descriptors = ["Fire"]
+class_levels = { Druid = 2 }
+summary = "V, S, DF; 1 std; Medium; 1 hour/level and Instantaneous; None, SR No. Warms plants in a 10-ft.-radius burst, instantly healing plant creatures for 1d8 + CL (max +10) HP and granting all plants cold immunity for 1 hour/CL."
+page = 93
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 hour/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Fimbulwinter"
+name = "Fimbulwinter"
+school = "Transmutation"
+descriptors = ["Cold"]
+class_levels = { Cleric = 9, Druid = 8, Sorcerer = 8, Wizard = 8 }
+domains = ["Winter"]
+summary = "V, S, XP (100 XP); 10 min; 1 mile/level; 4d12 weeks; None, SR No. Plunges a 1-mile/CL radius centered on you into severe winter weather, snowstorms, and subfreezing temperatures for 4d12 weeks."
+page = 93
+profile = { verbal = true, somatic = true, material_or_focus = false, xp_cost = 100, casting_time = "longer", range = "unknown", duration = "4d12 weeks", instantaneous = false, discharged = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Flash-Freeze"
+name = "Flash-Freeze"
+school = "Transmutation"
+descriptors = ["Cold", "Earth"]
+class_levels = { Druid = 2 }
+summary = "V, S, DF; 1 std; Close; Instantaneous; None, SR No. Drains heat from earth, mud, snow, and water in up to one 10-ft. square/CL, freezing water to 1-ft.-thick ice and mud/earth to solid permafrost."
+page = 94
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Flesh to Ice"
+name = "Flesh to Ice"
+school = "Transmutation"
+descriptors = ["Cold"]
+class_levels = { Druid = 6, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M; 1 std; Medium; Instantaneous; Fortitude negates, SR Yes. Turns one creature and its carried gear into a mindless, inert statue of solid ice (as Flesh to Stone, except fragile ice)."
+page = 94
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Float"
+name = "Float"
+school = "Transmutation"
+class_levels = { Druid = 1, Ranger = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S, M; 1 std; Long; 1 min/level; Fortitude negates, SR Yes. Renders one Large or smaller creature or object extremely buoyant, rising 30 ft./round to the water's surface and unable to submerge."
+page = 94
+profile = { verbal = true, somatic = true, material_or_focus = true, affects_objects = true, casting_time = "standard", range = "long", duration = "1 min./level", instantaneous = false, discharged = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Fortify Cold Creatures"
+name = "Fortify Cold Creatures"
+school = "Transmutation"
+descriptors = ["Cold"]
+class_levels = { Cleric = 1 }
+summary = "V, S, DF; 1 std; Close; 1 round/level; None, SR No. Grants up to 1 [Cold]-subtype creature/CL within 30 ft. of each other a +1 sacred/profane bonus on attack rolls and +2 bonus on saves vs. fire."
+page = 94
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Freeze Armor"
+name = "Freeze Armor"
+school = "Transmutation"
+descriptors = ["Cold"]
+class_levels = { Cleric = 4, Druid = 4 }
+summary = "V, S, DF; 1 std; Close; 1 round/level; Fortitude partial, SR Yes. Freezes metal armor worn by up to 1 creature/CL solid: deals 2d6 cold damage/round and locks joints (-6 attack, -8 Dex, immobilized; Fortitude halves damage and negates lock)."
+page = 94
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, energy = "cold", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Freezing Glance"
+name = "Freezing Glance"
+school = "Enchantment"
+descriptors = ["Cold"]
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S; 1 std; Close; 1 round/level; Will negates, SR Yes. Each round, direct your gaze at one living creature within Close range to freeze it immobile in frost for 1 min/CL on a failed Will save."
+page = 95
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Frost Weapon"
+name = "Frost Weapon"
+school = "Transmutation"
+descriptors = ["Cold"]
+class_levels = { Cleric = 2, "Disciple of Thrym" = 2, Druid = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M; 1 std; Touch; 1 round/level; Will negates (harmless, object), SR No. Imbues one touched weapon with icy frost so it deals an extra +1d6 cold damage on successful hits."
+page = 95
+profile = { verbal = true, somatic = true, material_or_focus = true, affects_objects = true, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, discharged = false, energy = "cold", harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Frostbite"
+name = "Frostbite"
+school = "Transmutation"
+descriptors = ["Cold"]
+class_levels = { Cleric = 5, "Disciple of Thrym" = 5, Druid = 5 }
+summary = "V, S, DF; 1 std; Close; Instantaneous; Fortitude half, SR Yes. Inflicts severe frostbite on up to 1 creature per 2 CL, dealing 6d6 cold damage and 2d6 Dexterity damage (Fortitude halves both)."
+page = 95
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, energy = "cold", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Frostburn"
+name = "Frostburn"
+school = "Necromancy"
+descriptors = ["Cold"]
+class_levels = { Cleric = 4, "Disciple of Thrym" = 4, Druid = 4 }
+summary = "V, S, DF; 1 std; Touch; Instantaneous; Fortitude half, SR Yes. Melee touch deals 3d12 + CL (max +15) frostburn cold damage (cannot be magically healed while in cold areas without a CL check), or heals a [Cold]-subtype creature for an equal amount."
+page = 95
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, energy = "cold", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Frostburn (Lesser)"
+name = "Frostburn (Lesser)"
+school = "Necromancy"
+descriptors = ["Cold"]
+class_levels = { Cleric = 2, "Disciple of Thrym" = 1, Druid = 2 }
+summary = "V, S, DF; 1 std; Touch; Instantaneous; Fortitude half, SR Yes. Melee touch deals 1d12 + CL (max +5) frostburn cold damage to living foes, or heals a [Cold]-subtype creature for an equal amount."
+page = 95
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, energy = "cold", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Frostburn (Mass)"
+name = "Frostburn (Mass)"
+school = "Necromancy"
+descriptors = ["Cold"]
+class_levels = { Cleric = 6, Druid = 6 }
+summary = "V, S, DF; 1 std; Close; Instantaneous; Fortitude half, SR Yes. Deals 3d12 + CL (max +25) frostburn cold damage to up to 1 creature/CL within 30 ft. of each other, or heals [Cold]-subtype creatures equally."
+page = 95
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, energy = "cold", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Frostfell"
+name = "Frostfell"
+school = "Transmutation"
+descriptors = ["Cold"]
+class_levels = { Druid = 8, Sorcerer = 9, Wizard = 9 }
+summary = "V, S, M/DF; 1 round; Medium; 1 hour/level; Fortitude partial, SR Yes. Instantly transforms a 20-ft.-cube/CL into unearthly frostfell terrain (-50°F), turning creatures inside into solid ice (Flesh to Ice, or 1d6/CL cold damage on a successful Fortitude save)."
+page = 95
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "medium", duration = "1 hour/level", instantaneous = false, discharged = false, energy = "cold", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Frostfell Slide"
+name = "Frostfell Slide"
+school = "Conjuration"
+subschool = "Teleportation"
+descriptors = ["Cold"]
+class_levels = { Druid = 4, Ranger = 4 }
+summary = "V, S, DF, Frostfell; 1 std; Personal; 1 hour/level or until expended; None, SR No. Step into one patch of snow, slush, or ice and teleport up to 150 ft. to another patch (total distance 150 ft./CL as Transport via Plants)."
+page = 96
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 hour/level or until expended", instantaneous = false, discharged = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Gelid Blood"
+name = "Gelid Blood"
+school = "Necromancy"
+descriptors = ["Cold"]
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M; 1 std; Close; 1 round/level; Fortitude partial, SR Yes. Freezes target's bloodstream sluggish: -4 penalty on attacks, AC, and Str/Dex checks, plus 50% arcane spell failure for somatic components (Fortitude halves penalties to -2 and 25%)."
+page = 96
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Glacial Globe of Invulnerability"
+name = "Glacial Globe of Invulnerability"
+school = "Abjuration"
+descriptors = ["Cold"]
+class_levels = { Cleric = 4, "Disciple of Thrym" = 4, Druid = 4, Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M/DF; 1 std; 10 ft.; 1 round/level (D); None, SR No. Stationary 10-ft.-radius sphere blocks all [Fire] spells and spell-like effects of 3rd level or lower and grants 20% concealment through swirling frost."
+page = 96
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "fixed", fixed_range_feet = 10, duration = "1 round/level (D)", instantaneous = false, discharged = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Glacial Ward"
+name = "Glacial Ward"
+school = "Abjuration"
+descriptors = ["Cold"]
+class_levels = { Druid = 4, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M; 1 std; Touch; 1 min/level; Will negates (harmless), SR No. Grants touched creature Spell Resistance 18 specifically against [Fire] spells and spell-like abilities."
+page = 96
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 min./level", instantaneous = false, discharged = false, spellguard_defensive = true, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Glacial Ward (Greater)"
+name = "Glacial Ward (Greater)"
+school = "Abjuration"
+descriptors = ["Cold"]
+class_levels = { Druid = 7, Sorcerer = 7, Wizard = 7 }
+summary = "V, S, M, Coldfire; 1 std; 10 ft.; 1 round/level (D); None, SR No. 10-ft.-radius emanation centered on you grants you and all creatures inside Spell Resistance 25 against [Fire] spells and spell-like abilities."
+page = 96
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "fixed", fixed_range_feet = 10, duration = "1 round/level (D)", instantaneous = false, discharged = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Glacier"
+name = "Glacier"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Druid = 8 }
+summary = "V, S, DF; 1 round; Close; 1 round/level; Reflex partial, SR No. Conjures a grinding glacier of (CL/2) 20-ft. cubes advancing 30 ft./round, crushing and pushing creatures in its path for 10d6 bludgeoning + 5d6 cold damage."
+page = 96
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, energy = "cold", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Glaze Lock"
+name = "Glaze Lock"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 std; Touch; 10 min/level; None, SR No. Fills a lock or hinge with solid ice, increasing Open Lock and Break DCs by +10 for the duration."
+page = 97
+profile = { verbal = true, somatic = true, material_or_focus = false, affects_objects = true, casting_time = "standard", range = "touch", duration = "10 min./level", instantaneous = false, discharged = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Heartfreeze"
+name = "Heartfreeze"
+school = "Necromancy"
+descriptors = ["Cold"]
+class_levels = { Cleric = 6, Druid = 6, Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M; 1 std; Close; Instantaneous; Fortitude partial, SR Yes. Freezes a living target's heart: on a failed Fortitude save, target is exhausted and dies in 1d3+2 rounds unless cured by Heal/Regenerate/fire healing; on a save, takes 5d6 cold damage and is fatigued."
+page = 97
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, energy = "cold", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Heat Leech"
+name = "Heat Leech"
+school = "Necromancy"
+descriptors = ["Cold"]
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M; 1 std; Close; Concentration, up to 1 round/level; Fortitude negates, SR Yes. Drains warmth from one creature for 1d8 cold damage per round while granting you temporary cold resistance/warmth."
+page = 97
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Concentration, up to 1 round/level", instantaneous = false, discharged = false, energy = "cold", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Hibernal Healing"
+name = "Hibernal Healing"
+school = "Transmutation"
+descriptors = ["Cold"]
+class_levels = { Cleric = 5, "Disciple of Thrym" = 4, Druid = 4 }
+summary = "V, S, Frostfell; 1 round; Personal; Instantaneous; None, SR No. Absorbs all snow and ice within 10 ft. to heal yourself for 10 hit points per caster level (maximum 150 HP)."
+page = 97
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "personal", duration = "Instantaneous", instantaneous = true, discharged = false, spellguard_defensive = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Hibernate"
+name = "Hibernate"
+school = "Necromancy"
+class_levels = { Cleric = 5, Druid = 4, Ranger = 3 }
+summary = "V, S, DF; 1 std; Touch; 1 week/level (D); Will negates (harmless), SR Yes. Places a willing or helpless living creature into protective hibernation: needs no food/water, immune to cold weather, heals naturally, and gains DR 5/- while asleep."
+page = 97
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 week/level (D)", instantaneous = false, discharged = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Ice Assassin"
+name = "Ice Assassin"
+school = "Illusion"
+subschool = "Shadow"
+descriptors = ["Cold"]
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "V, S, M (20,000 gp powdered diamond + portion of target), XP (5,000 XP); 8 hours; Touch; Instantaneous; None, SR No. Creates a near-exact living ice duplicate of any creature (full HD, stats, spells, and abilities + Cold subtype) under your absolute telepathic command, driven to slay its original."
+page = 97
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 20000, xp_cost = 5000, casting_time = "longer", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Ice Castle"
+name = "Ice Castle"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "V, S, F (500 gp carved crystal); 10 min; Medium; 24 hours; None, SR No. Conjures a fortified two-story keep of thick blue ice complete with towers, battlements, gates, and cozy interior temperature."
+page = 98
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 500, casting_time = "longer", range = "medium", duration = "24 hours", instantaneous = false, discharged = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Ice Darts"
+name = "Ice Darts"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Bard = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; Close; Instantaneous; None, SR No. Fires 2 icicle darts (+1 per 2 CL above 3rd, max 5 darts at CL 9th) as ranged touch attacks, each dealing 2d4 damage (half piercing, half cold)."
+page = 98
+profile = { verbal = true, somatic = true, material_or_focus = false, ranged_touch = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, energy = "cold", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Ice Rift"
+name = "Ice Rift"
+school = "Evocation"
+descriptors = ["Cold"]
+class_levels = { Cleric = 6, Druid = 6, Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M/DF; 1 std; Long; 1 round; Reflex partial, SR No. Splits ice or frozen ground across a 40-ft.-radius spread into 30-ft.-deep crevasses (as Earthquake on ice/permafrost), knocking creatures prone or dropping them into rifts."
+page = 99
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "long", duration = "1 round", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Ice Shape"
+name = "Ice Shape"
+school = "Transmutation"
+descriptors = ["Cold"]
+class_levels = { Cleric = 3, "Disciple of Thrym" = 3, Druid = 3, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M/DF; 1 std; Touch; Instantaneous; None, SR No. Sculpts up to (10 + 1/CL) cubic feet of existing ice into any shape, door, weapon, or crude mechanism (as Stone Shape)."
+page = 99
+profile = { verbal = true, somatic = true, material_or_focus = true, affects_objects = true, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Ice Shield"
+name = "Ice Shield"
+school = "Abjuration"
+descriptors = ["Cold"]
+class_levels = { Druid = 5, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M, Coldfire; 1 std; Touch; 1 min/level or until discharged; Will negates (harmless), SR Yes (harmless). Encases subject in a thin layer of Stygian ice granting DR 15/- (absorbing up to 10 HP/CL, max 150 HP; fire damage deals normal damage to the shield)."
+page = 99
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 min./level or until discharged", instantaneous = false, discharged = true, spellguard_defensive = true, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Ice Ship"
+name = "Ice Ship"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M; 10 min; Close; 1 hour/level (D); None, SR No. Conjures a seaworthy longship or iceboat sculpted from solid nonmelting ice."
+page = 99
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "close", duration = "1 hour/level (D)", instantaneous = false, discharged = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Ice Skate"
+name = "Ice Skate"
+school = "Transmutation"
+class_levels = { Druid = 1, Ranger = 1 }
+summary = "V, S, DF; 1 std; Touch; 10 min/level (D); Fortitude negates (harmless), SR Yes (harmless). Increases touched creature's base land speed by +60 ft. (enhancement) when moving across level or inclined ice surfaces without Balance checks."
+page = 100
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "10 min./level (D)", instantaneous = false, discharged = false, harmless_or_willing = true, defense = { save = "fortitude", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Ice Slick"
+name = "Ice Slick"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Cleric = 1, Druid = 1 }
+summary = "V, S, DF; 1 std; Close; 1 round/level (D); Reflex negates, SR No. Coats a 20-ft. square in sheer frictionless ice, forcing Reflex saves to remain standing and Balance DC 10 checks to move at half speed (as Grease, 20-ft. square)."
+page = 100
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/level (D)", instantaneous = false, discharged = false, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Ice to Flesh"
+name = "Ice to Flesh"
+school = "Transmutation"
+class_levels = { Druid = 6, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M; 1 std; Medium; Instantaneous; Fortitude negates (object), SR Yes. Restores an ice-petrified creature (from Flesh to Ice or Frostfell) to living flesh, or turns an ordinary ice cylinder into inert flesh."
+page = 100
+profile = { verbal = true, somatic = true, material_or_focus = true, affects_objects = true, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, harmless_or_willing = true, defense = { save = "fortitude", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Ice Web"
+name = "Ice Web"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Druid = 4, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, Coldfire; 1 std; Medium; 10 min/level (D); Reflex negates, SR No. Fills a 20-ft.-radius spread with razor-cold strands that entangle as Web, grant total concealment beyond 5 ft., and deal 1d6 cold damage per round to trapped or moving creatures."
+page = 100
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "10 min./level (D)", instantaneous = false, discharged = false, energy = "cold", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Iceberg"
+name = "Iceberg"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Druid = 9, Sorcerer = 9, Wizard = 9 }
+summary = "V, S; 1 std; Long; Instantaneous; None or Reflex half, SR No. Drops a colossal iceberg onto a 60-ft.-radius area: center 20 ft. takes 20d6 bludgeoning + burial (no save); 20–40 ft. takes 20d6 (Reflex half + avoids burial); 40–60 ft. takes 10d6 snowblast (Reflex half)."
+page = 101
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "long", duration = "Instantaneous", instantaneous = true, discharged = false, energy = "cold", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Icicle"
+name = "Icicle"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Druid = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; Close; Until discharged (D); Reflex negates, SR No. Grows deadly icicles across a 10-ft. ceiling or doorway that drop when a creature passes beneath, dealing 4d6damage (half piercing, half cold; Reflex negates)."
+page = 101
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "Until discharged (D)", instantaneous = false, discharged = true, energy = "cold", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Ivory Flesh"
+name = "Ivory Flesh"
+school = "Transmutation"
+class_levels = { Bard = 1, Druid = 1, Ranger = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 std; Touch; 1 hour/level; Will negates (harmless), SR Yes (harmless). Blanches target's skin, hair, and gear snow-white, granting a +5 competence bonus on Hide checks in snow and icy terrain."
+page = 101
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 hour/level", instantaneous = false, discharged = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Leomund's Tiny Igloo"
+name = "Leomund's Tiny Igloo"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Bard = 2, Druid = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M; 1 std; 5 ft.; 2 hours/level (D); None, SR No. Creates a 10-ft.-diameter dome of 1-in./CL hard ice (hardness 5, 10 HP/in.) with an air vent and cozy 60°F interior sheltering up to 3 Medium creatures."
+page = 101
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "fixed", fixed_range_feet = 5, duration = "2 hours/level (D)", instantaneous = false, discharged = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Meld into Ice"
+name = "Meld into Ice"
+school = "Transmutation"
+descriptors = ["Cold"]
+class_levels = { Cleric = 3, "Disciple of Thrym" = 3, Druid = 3 }
+summary = "V, S, DF; 1 std; Personal; 10 min/level; None, SR No. Merge your body and up to 100 lb. of gear into an adjacent block or wall of ice (as Meld into Stone, except into ice)."
+page = 102
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "10 min./level", instantaneous = false, discharged = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Mindfrost"
+name = "Mindfrost"
+school = "Necromancy"
+descriptors = ["Cold"]
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M; 1 std; Close; Instantaneous; Fortitude half, SR Yes. Freezes neural pathways of one living target, dealing 5d6 cold damage and 1d4 Intelligence damage (Fortitude halves both)."
+page = 102
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, energy = "cold", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Move Snow and Ice"
+name = "Move Snow and Ice"
+school = "Transmutation"
+descriptors = ["Cold"]
+class_levels = { Druid = 6, Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M; See text (10 min per 150-ft. square); Long; Instantaneous; None, SR No. Reshapes snow, glaciers, and packed ice up to 750 ft. square and 10 ft. deep (as Move Earth)."
+page = 102
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "long", duration = "Instantaneous", instantaneous = true, discharged = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Numbing Sphere"
+name = "Numbing Sphere"
+school = "Evocation"
+descriptors = ["Cold"]
+class_levels = { Druid = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M/DF; 1 std; Medium; 1 round/level; Reflex negates, SR Yes. Rolling 5-ft. sphere of intense cold moves 30 ft./round (move action), dealing 1d6 cold damage and 1d4 Dexterity damage on failed Reflex save."
+page = 102
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, discharged = false, energy = "cold", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Obscuring Snow"
+name = "Obscuring Snow"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Air", "Cold"]
+class_levels = { Cleric = 2, Druid = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; 30 ft.; 1 hour/level; None, SR No. Swirling 30-ft.-radius snowbank moves with you for 1 hour/CL, blocking sight (including darkvision) beyond 5 ft. (20% miss chance at 5 ft.; pair with Snowsight for one-way vision)."
+page = 103
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "fixed", fixed_range_feet = 30, duration = "1 hour/level", instantaneous = false, discharged = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Pass through Ice"
+name = "Pass through Ice"
+school = "Transmutation"
+class_levels = { Cleric = 5, Druid = 5 }
+summary = "V, S, DF; 1 std; Touch; 1 round/level (D); Will negates (harmless), SR Yes (harmless). Touched creature can walk horizontally through solid ice at 15 ft./round (and ascend/descend 5 ft./round) leaving no tunnel behind."
+page = 103
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 round/level (D)", instantaneous = false, discharged = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Raise Ice Forest"
+name = "Raise Ice Forest"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Druid = 7 }
+summary = "V, S, DF, Frostfell; 1 round; Long; Permanent; None, SR No. Causes crystalline trees of solid ice to sprout across one 20-ft. square/CL of snow, creating permanent forest cover and difficult terrain."
+page = 103
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "long", duration = "Permanent", instantaneous = false, discharged = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Rime"
+name = "Rime"
+school = "Evocation"
+descriptors = ["Cold"]
+class_levels = { Druid = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 std; Close; Instantaneous; Reflex negates, SR Yes. Coats one creature's limbs or a 10-ft. square in treacherous rime frost, imposing -2 Dexterity/movement penalty until scraped off (standard action)."
+page = 103
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, energy = "cold", defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Shivering Touch"
+name = "Shivering Touch"
+school = "Necromancy"
+descriptors = ["Cold"]
+class_levels = { Cleric = 3, "Disciple of Thrym" = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 std; Touch; 1 round/level; None, SR Yes. Melee touch attack inflicts violent numbing shivers dealing 3d6 Dexterity damage (creatures with the [Cold] subtype are immune)."
+page = 104
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, discharged = false, energy = "cold", variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Shivering Touch (Lesser)"
+name = "Shivering Touch (Lesser)"
+school = "Necromancy"
+descriptors = ["Cold"]
+class_levels = { Cleric = 1, "Disciple of Thrym" = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 std; Touch; 1 round/level; None, SR Yes. Melee touch attack inflicts numbing shivers dealing 1d6 Dexterity damage (creatures with the [Cold] subtype are immune)."
+page = 104
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, discharged = false, energy = "cold", variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Slush"
+name = "Slush"
+school = "Transmutation"
+descriptors = ["Earth", "Water"]
+class_levels = { Druid = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S, M/DF; 1 std; Close; Instantaneous; None, SR No. Turns one 20-ft. square of snow or ice into ankle-deep freezing slush that halves movement and imposes -4 on Balance and Tumble checks."
+page = 104
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Snow Walk"
+name = "Snow Walk"
+school = "Transmutation"
+class_levels = { Druid = 2, Ranger = 2 }
+domains = ["Winter"]
+summary = "V, S, DF; 1 std; Touch; 10 min/level; Will negates (harmless), SR Yes (harmless). Up to 1 touched creature/CL skims atop snow and thin crust without sinking, ignoring snow movement penalties and leaving no tracks (+10 Track DC)."
+page = 104
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "10 min./level", instantaneous = false, discharged = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Snow Wave"
+name = "Snow Wave"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Druid = 6 }
+summary = "V, S; 1 round; 30 ft.; Instantaneous; Fortitude half and Reflex partial, SR No. 30-ft. cone-shaped torrent of heavy snow deals 4d6 bludgeoning + 1d6 cold damage (Fortitude half) and knocks foes prone/buried (Reflex negates)."
+page = 104
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "full_round", range = "fixed", fixed_range_feet = 30, duration = "Instantaneous", instantaneous = true, discharged = false, energy = "cold", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Snowdrift"
+name = "Snowdrift"
+school = "Transmutation"
+class_levels = { Druid = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S, M/DF; 1 std; Touch; Instantaneous; None, SR No. Shapes up to (10 + 1/CL) cubic feet of existing snow into walls, barriers, or crude forms."
+page = 104
+profile = { verbal = true, somatic = true, material_or_focus = true, affects_objects = true, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Snowsight"
+name = "Snowsight"
+school = "Transmutation"
+class_levels = { Druid = 1, Ranger = 1 }
+domains = ["Winter"]
+summary = "V, S, DF; 1 std; Touch; 1 hour/level; Will negates (harmless), SR Yes (harmless). Touched creature sees normally through falling snow, blizzards, Obscuring Snow, and whiteouts, and is immune to snowblindness/glare."
+page = 104
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level", instantaneous = false, discharged = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Snowsong"
+name = "Snowsong"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Cold", "Mind-Affecting"]
+class_levels = { Bard = 6 }
+summary = "V; 1 std; 30 ft.; 10 min/level; Will negates (harmless), SR Yes (harmless). Allies within 30 ft. gain +4 morale/insight bonus to AC, +4 charisma-like morale resistance vs. fear, +1d6 cold damage on melee hits, Fast Healing 1, and Resistance to Cold 15."
+page = 105
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "fixed", fixed_range_feet = 30, duration = "10 min./level", instantaneous = false, discharged = false, spellguard_defensive = true, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Summon Giants"
+name = "Summon Giants"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Cleric = 8, "Disciple of Thrym" = 4 }
+domains = ["Winter"]
+summary = "V, S, F/DF; 1 round; Close; 1 round/level (D); None, SR No. Summons 1d3 frost giants (Winter domain / Disciple of Thrym) or hill/stone/fire/cloud giants according to alignment to fight for you."
+page = 105
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "1 round/level (D)", instantaneous = false, discharged = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Suppress Flame"
+name = "Suppress Flame"
+school = "Transmutation"
+descriptors = ["Cold"]
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S, Coldfire; 1 round; Medium; 1 hour/level; None, SR No. Chills a 10-ft.-cube/CL, halving fire illumination radii and reducing all [Fire] damage dealt inside by 1 point per die (minimum 1 point/die)."
+page = 105
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "medium", duration = "1 hour/level", instantaneous = false, discharged = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Thaw"
+name = "Thaw"
+school = "Transmutation"
+descriptors = ["Earth", "Fire"]
+class_levels = { Druid = 2 }
+summary = "V, S, DF; 1 std; Close; Instantaneous; None, SR No. Warms up to one 10-ft. cube/CL of ice or snow by one phase (solid ice -> slush -> water; permafrost -> mud)."
+page = 105
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Thin Air"
+name = "Thin Air"
+school = "Necromancy"
+descriptors = ["Cold"]
+class_levels = { Cleric = 2, Druid = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; Medium; 1 min/level; Fortitude negates, SR No. Rarefies oxygen in a 30-ft.-radius spread to high-peak levels, forcing living creatures inside to pass Fortitude saves or suffer immediate altitude sickness (1d4 Str/Dex/Con/Wis damage + fatigue)."
+page = 105
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "1 min./level", instantaneous = false, discharged = false, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Wall of Coldfire"
+name = "Wall of Coldfire"
+school = "Evocation"
+descriptors = ["Cold"]
+class_levels = { Druid = 5, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, Coldfire; 1 std; Medium; Concentration + 1 round/level; None, SR Yes. Curtain or ring of silvery-blue coldfire (20 ft./CL long or 5 ft./2 CL radius): radiates 2d4 cold within 10 ft. (1d4 at 10–20 ft.) and deals 2d6 + CL (max +20) cold to creatures passing through (double to Fire creatures)."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "Concentration + 1 round/level", instantaneous = false, discharged = false, energy = "cold", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Waves of Cold"
+name = "Waves of Cold"
+school = "Necromancy"
+descriptors = ["Cold"]
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S, Coldfire; 1 std; 60 ft.; 1 round/level; Will negates, SR Yes. 60-ft. cone-shaped burst strips [Cold]-subtype creatures of their cold immunity (and leaves them shaken) for 1 round/CL on a failed Will save."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "fixed", fixed_range_feet = 60, duration = "1 round/level", instantaneous = false, discharged = false, energy = "cold", defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Whiteout"
+name = "Whiteout"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Druid = 7 }
+summary = "V, S; 1 std; Long; 1 hour/level; None, SR No. 120-ft.-radius, 20-ft.-high blinding snow squall imposes total concealment (50% miss chance), halves movement, and forces Survival checks to avoid moving in random directions."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "long", duration = "1 hour/level", instantaneous = false, discharged = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Zone of Glacial Cold"
+name = "Zone of Glacial Cold"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { "Disciple of Thrym" = 2, Druid = 2, Ranger = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M; 1 std; Medium; 1 round/level; Fortitude half, SR Yes. Chills air in a 20-ft.-radius spread to subzero temperatures, dealing 1d6 cold damage per round to all creatures inside."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, discharged = false, energy = "cold", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+# ------------------------------------------------------------------------------
+# Section 3: Spell List Extensions (Winter Domain & Disciple of Thrym, pp. 58, 85)
+# ------------------------------------------------------------------------------
+
+[[spell_list_extensions]]
+spell = "Winter's Embrace"
+source_book = "spell_compendium"
+domains = ["Winter"]
+page = 85
+
+[[spell_list_extensions]]
+spell = "Ice Storm"
+source_book = "phb"
+class_levels = { "Disciple of Thrym" = 5 }
+domains = ["Winter"]
+page = 85
+
+[[spell_list_extensions]]
+spell = "Control Weather"
+source_book = "phb"
+domains = ["Winter"]
+page = 85
+
+[[spell_list_extensions]]
+spell = "Cause Fear"
+source_book = "phb"
+class_levels = { "Disciple of Thrym" = 1 }
+page = 58
+
+[[spell_list_extensions]]
+spell = "Divine Favor"
+source_book = "phb"
+class_levels = { "Disciple of Thrym" = 1 }
+page = 58
+
+[[spell_list_extensions]]
+spell = "Doom"
+source_book = "phb"
+class_levels = { "Disciple of Thrym" = 1 }
+page = 58
+
+[[spell_list_extensions]]
+spell = "Magic Weapon"
+source_book = "phb"
+class_levels = { "Disciple of Thrym" = 1 }
+page = 58
+
+[[spell_list_extensions]]
+spell = "Obscuring Mist"
+source_book = "phb"
+class_levels = { "Disciple of Thrym" = 1 }
+page = 58
+
+[[spell_list_extensions]]
+spell = "Protection from Good"
+source_book = "phb"
+class_levels = { "Disciple of Thrym" = 1 }
+page = 58
+
+[[spell_list_extensions]]
+spell = "Protection from Law"
+source_book = "phb"
+class_levels = { "Disciple of Thrym" = 1 }
+page = 58
+
+[[spell_list_extensions]]
+spell = "Bull's Strength"
+source_book = "phb"
+class_levels = { "Disciple of Thrym" = 2 }
+page = 58
+
+[[spell_list_extensions]]
+spell = "Chill Metal"
+source_book = "phb"
+class_levels = { "Disciple of Thrym" = 2 }
+page = 58
+
+[[spell_list_extensions]]
+spell = "Eagle's Splendor"
+source_book = "phb"
+class_levels = { "Disciple of Thrym" = 2 }
+page = 58
+
+[[spell_list_extensions]]
+spell = "Fog Cloud"
+source_book = "phb"
+class_levels = { "Disciple of Thrym" = 2 }
+page = 58
+
+[[spell_list_extensions]]
+spell = "Sleet Storm"
+source_book = "phb"
+class_levels = { "Disciple of Thrym" = 3 }
+page = 58
+
+[[spell_list_extensions]]
+spell = "Dispel Good"
+source_book = "phb"
+class_levels = { "Disciple of Thrym" = 5 }
+page = 58
+
+[[spell_list_extensions]]
+spell = "Dispel Law"
+source_book = "phb"
+class_levels = { "Disciple of Thrym" = 5 }
+page = 58
+
+[[spell_list_extensions]]
+spell = "Stoneskin"
+source_book = "phb"
+class_levels = { "Disciple of Thrym" = 5 }
+page = 58
+
+[[spell_list_extensions]]
+spell = "Wall of Ice"
+source_book = "phb"
+class_levels = { "Disciple of Thrym" = 5 }
+page = 58
+
+# ------------------------------------------------------------------------------
+# Section 4: Special Materials & Magic Weapon/Armor Modifiers (7, pp. 79–80, 110)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Blue Ice (Weapon)"
+name = "Blue Ice (Weapon)"
+cost_gp = 1000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon"]
+item_types = ["Metal", "BlueIce", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "Frostburn p.80", reason = "Blue Ice masterwork weapon" } } }, source = { source = "Frostburn p.80", reason = "Blue Ice masterwork weapon" } },
+]
+summary = "Ancient glacial blue ice forged in subzero dwarven/frostfolk smithies (hardness 10, 30 HP/in., never melts above 32°F, immune to cold): weighs 1/2 normal iron/steel weight, includes masterwork (+1 attack), and slashing weapons deal +1 enhancement bonus to damage (+500 gp light / +1,000 gp one-handed / +1,500 gp two-handed)."
+page = 80
+
+[[equipment_modifiers]]
+id = "Blue Ice (Armor)"
+name = "Blue Ice (Armor)"
+cost_gp = 2500.0
+max_dex_bonus_delta = 1
+armor_check_penalty_delta = 2
+arcane_failure_delta = -5
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor"]
+item_types = ["Metal", "BlueIce", "Masterwork"]
+summary = "Glacial blue ice armor (weighs 1/2 normal metal weight, never melts, immune to cold): reduces armor check penalty by 2 (minimum 0), increases maximum Dexterity bonus by +1, and reduces arcane spell failure by 5% (+1,000 gp light / +2,500 gp medium / +6,000 gp heavy; includes masterwork)."
+page = 80
+
+[[equipment_modifiers]]
+id = "Blue Ice (Shield)"
+name = "Blue Ice (Shield)"
+cost_gp = 750.0
+armor_check_penalty_delta = 2
+arcane_failure_delta = -5
+type_tags = ["BaseMaterial", "MasterworkQuality", "Shield"]
+item_types = ["Metal", "BlueIce", "Masterwork"]
+summary = "Glacial blue ice shield (weighs 1/2 normal metal weight, never melts, immune to cold): reduces armor check penalty by 2 (minimum 0) and arcane spell failure by 5% (+750 gp; includes masterwork)."
+page = 80
+
+[[equipment_modifiers]]
+id = "Rimefire Ice"
+name = "Rimefire Ice"
+cost_gp = 1000.0
+type_tags = ["BaseMaterial", "SpecialMaterial"]
+item_types = ["RimefireIce"]
+summary = "Translucent Stygian ice enclosing living silvery-blue coldfire (+1,000 gp/lb.): sheds illumination as a candle, chills adjacent 5-ft. radius by -10°F, deals +1 cold damage on contact or weapon strikes, and serves as a reusable focus for [Coldfire] spells."
+page = 80
+
+[[equipment_modifiers]]
+id = "Armor ~ Warm"
+name = "Warm"
+cost_gp = 1500.0
+type_tags = ["Magic", "Armor", "Shield"]
+item_types = ["Armor", "Shield"]
+summary = "Faint abjuration (CL 3rd, +1,500 gp): continuously protects the wearer from cold environments down to -50°F (severe/extreme cold) as Endure Elements."
+page = 110
+
+[[equipment_modifiers]]
+id = "Armor ~ Thermal"
+name = "Thermal"
+plus = 1
+type_tags = ["Magic", "Armor"]
+item_types = ["Armor"]
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Cold Endurance & Resistance to Cold 5" }, source = { source = "Frostburn p.110", reason = "Thermal armor" } },
+]
+summary = "Moderate abjuration (CL 7th, +1 bonus): grants Cold Endurance, protects against unearthly cold below -50°F, and provides Resistance to Cold 5."
+page = 110
+
+[[equipment_modifiers]]
+id = "Weapon ~ Frostburn"
+name = "Frostburn"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Weapon"]
+summary = "Moderate necromancy (CL 8th, +1 bonus): sheathes weapon in biting frost dealing +1d6 frostburn cold damage on hit (damage cannot be healed naturally or magically while in cold environments unless caster succeeds on a DC 18 caster level check)."
+page = 110
+
+# ------------------------------------------------------------------------------
+# Section 5: Frostfell Weapons, Clothing, Gear, Substances & Vehicles (24, pp. 75–83)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Goad (Weapon)"
+name = "Goad"
+cost_gp = 10.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Exotic", "OneHanded", "Piercing", "Primitive"]
+damage = "2d4"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Goad"
+page = 75
+summary = "Exotic one-handed melee primitive weapon: heavy bone/iron-spiked prod dealing 2d4 piercing (x3 crit) and granting a +2 circumstance bonus on Handle Animal checks with draft beasts and bull rush attempts."
+
+[[equipment]]
+id = "Icechucker"
+name = "Icechucker"
+cost_gp = 25.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Ranged", "Projectile", "Exotic", "TwoHanded", "Piercing", "Bludgeoning"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "Icechucker"
+page = 76
+summary = "Exotic two-handed projectile sling-crossbow (40-ft. range increment, move action reload): hurls javelin-sized icicles (1d8 piercing, x3) or jagged ice chunks (1d6 bludgeoning, x2)."
+
+[[equipment]]
+id = "Iuak"
+name = "Iuak"
+cost_gp = 8.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Exotic", "OneHanded", "Slashing", "Bludgeoning", "Primitive"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Iuak"
+page = 76
+summary = "Exotic one-handed melee primitive snow-blade carved from whalebone or ivory: deals 1d6 slashing or bludgeoning damage and ignores 2 points of hardness when cutting snow, ice, or sundering objects."
+
+[[equipment]]
+id = "Ritiik"
+name = "Ritiik"
+cost_gp = 18.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Exotic", "OneHanded", "Piercing", "Primitive"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Ritiik"
+page = 76
+summary = "Exotic one-handed melee primitive barbed spear: on hit, target passes Reflex save (DC 10 + damage dealt) or the hook lodges, allowing an immediate free trip attempt without provoking an attack of opportunity."
+
+[[equipment]]
+id = "Sugliin"
+name = "Sugliin"
+cost_gp = 35.0
+weight_lb = 20.0
+type_tags = ["Weapon", "Melee", "Exotic", "TwoHanded", "Reach", "Piercing", "Slashing", "Primitive"]
+damage = "2d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "Sugliin"
+page = 76
+summary = "Exotic two-handed reach primitive weapon assembled from sharpened antlers and walrus ivory (2d8 piercing and slashing): unwieldy balance requires a full-round action to make a single melee attack unless the wielder also has the Sugliin Mastery feat."
+
+[[equipment]]
+id = "Tigerskull Club"
+name = "Tigerskull Club"
+cost_gp = 10.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Exotic", "OneHanded", "Bludgeoning", "Piercing", "Primitive"]
+damage = "1d8"
+crit_mult = "x4"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Tigerskull Club"
+page = 76
+summary = "Exotic one-handed melee primitive weapon: saber-toothed smilodon skull lashed to a heavy bone/hardwood shaft, dealing 1d8 bludgeoning and piercing damage with a devastating x4 critical multiplier."
+
+[[equipment]]
+id = "Fur Clothing"
+name = "Fur Clothing"
+cost_gp = 8.0
+weight_lb = 8.0
+type_tags = ["Clothing", "Gear"]
+slot = "body"
+page = 78
+summary = "Heavy layered arctic pelts granting a +5 circumstance bonus on Fortitude saves against cold weather (delays hypothermia checks to once per hour in cold weather)."
+
+[[equipment]]
+id = "Parka"
+name = "Parka"
+cost_gp = 12.0
+weight_lb = 6.0
+type_tags = ["Clothing", "Gear"]
+slot = "body"
+page = 78
+summary = "Fur-ruffed hooded outer coat worn over clothing or light armor: grants a +5 circumstance bonus on Fortitude saves against cold weather and negates windchill penalties on saves."
+
+[[equipment]]
+id = "Snowshoes"
+name = "Snowshoes"
+cost_gp = 5.0
+weight_lb = 4.0
+type_tags = ["Clothing", "Footwear", "Gear"]
+slot = "feet"
+page = 78
+summary = "Gut-webbed wooden frames strapped to boots: halves snow movement penalties (normal snow costs 1.5x instead of 2x; heavy snow costs 2x instead of 4x; imposes -2 Dex/Dodge AC if running)."
+
+[[equipment]]
+id = "Skis and Poles"
+name = "Skis and Poles"
+cost_gp = 10.0
+weight_lb = 10.0
+type_tags = ["Footwear", "Gear"]
+slot = "feet"
+page = 78
+summary = "Waxed wooden skis and bone-tipped poles: travel at normal land speed across snow on level ground and double speed downhill (Balance checks required for steep slopes or combat)."
+
+[[equipment]]
+id = "Ice Skates"
+name = "Ice Skates"
+cost_gp = 8.0
+weight_lb = 2.0
+type_tags = ["Footwear", "Gear"]
+slot = "feet"
+page = 78
+summary = "Bone or steel blades strapped to boots: increases land speed by +10 ft. across smooth ice without Balance checks to move (imposes movement penalty on stone/earth)."
+
+[[equipment]]
+id = "Crampons"
+name = "Crampons"
+cost_gp = 10.0
+weight_lb = 2.0
+type_tags = ["Footwear", "Tools", "Gear"]
+slot = "feet"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Circumstance", source = { source = "Frostburn p.78", reason = "Crampons on ice" } } }, source = { source = "Frostburn p.78", reason = "Crampons on ice" } },
+]
+page = 78
+summary = "Iron-spiked boot frames: allow normal movement across slick ice without Balance checks and grant a +2 circumstance bonus on Climb checks on ice walls."
+
+[[equipment]]
+id = "Snow Goggles"
+name = "Snow Goggles"
+cost_gp = 1.0
+weight_lb = 0.5
+type_tags = ["Eyegear", "Clothing", "Gear"]
+slot = "head"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = -2, denominator = 1 }, source = { source = "Frostburn p.78", reason = "Snow Goggles narrow slits" } } }, source = { source = "Frostburn p.78", reason = "Snow Goggles narrow slits" } },
+]
+page = 78
+summary = "Slitted bone or driftwood goggles granting complete immunity to snowblindness and bright-glare dazzle, at the cost of a -2 penalty on Spot checks while worn."
+
+[[equipment]]
+id = "Climber's Ice Axe"
+name = "Climber's Ice Axe"
+cost_gp = 8.0
+weight_lb = 3.0
+type_tags = ["Tools", "Gear"]
+slot = "none"
+page = 78
+summary = "Spiked mountaineering adze-pick granting a +2 circumstance bonus on Climb checks on ice, glaciers, and frozen rock, and usable to arrest falls on icy slopes."
+
+[[equipment]]
+id = "Arctic Tent"
+name = "Arctic Tent"
+cost_gp = 35.0
+weight_lb = 30.0
+type_tags = ["Shelter", "Gear"]
+slot = "none"
+page = 78
+summary = "Double-walled insulated 4-person expedition tent that blocks windchill completely and raises interior temperature by 1 temperature band (+2 bands with a lamp or brazier)."
+
+[[equipment]]
+id = "Liquid Ice"
+name = "Liquid Ice"
+cost_gp = 30.0
+weight_lb = 1.0
+type_tags = ["Alchemical", "Splash", "Consumable"]
+slot = "none"
+page = 80
+summary = "Alchemical splash flask (10-ft. range increment): deals 1d6 cold damage on a direct ranged touch hit (1 cold splash within 5 ft.) or flash-freezes one 5-ft. square of water."
+
+[[equipment]]
+id = "Meltpowder"
+name = "Meltpowder"
+cost_gp = 25.0
+weight_lb = 1.0
+type_tags = ["Alchemical", "Consumable"]
+slot = "none"
+page = 80
+summary = "Alchemical exothermic powder: melts one 5-ft. cube of snow or 1-ft. thickness of solid ice in 1 round, or deals 2d6 fire/heat damage when thrown on an ice/cold creature."
+
+[[equipment]]
+id = "Polar Skin"
+name = "Polar Skin"
+cost_gp = 25.0
+weight_lb = 1.0
+type_tags = ["Alchemical", "Consumable"]
+slot = "none"
+page = 80
+summary = "Alchemical whale-blubber ointment: smearing over skin (1 min) grants a +2 alchemical bonus on Fortitude saves against cold weather and icy water immersion for 8 hours."
+
+[[equipment]]
+id = "Frostsalve"
+name = "Frostsalve"
+cost_gp = 30.0
+weight_lb = 0.5
+type_tags = ["Alchemical", "Consumable"]
+slot = "none"
+page = 80
+summary = "Soothing alchemical salve that immediately heals 1d4 points of nonlethal cold damage and grants +2 on Heal checks to treat frostbite and hypothermia."
+
+[[equipment]]
+id = "Dogsled"
+name = "Dogsled"
+cost_gp = 20.0
+weight_lb = 100.0
+type_tags = ["Vehicle", "MountGear"]
+slot = "none"
+page = 81
+summary = "Light ash-runner sled pulled by a team of 6–12 sled dogs across snow and ice (speed 40 ft., carries driver plus 300–600 lb. of cargo)."
+
+[[equipment]]
+id = "Reindeer Sled"
+name = "Reindeer Sled"
+cost_gp = 40.0
+weight_lb = 200.0
+type_tags = ["Vehicle", "MountGear"]
+slot = "none"
+page = 81
+summary = "Broad-runner tundra cargo sleigh pulled by 2–4 caribou/reindeer across deep snow (speed 40–50 ft., carries up to 1,000 lb. of passengers and gear)."
+
+[[equipment]]
+id = "Iceboat"
+name = "Iceboat"
+cost_gp = 350.0
+weight_lb = 400.0
+type_tags = ["Vehicle"]
+slot = "none"
+page = 82
+summary = "Triangular sail-rigged craft mounted on steel/blue-ice skate runners: skims across frozen lakes, rivers, and sea ice at 60–120 ft. depending on wind speed."
+
+[[equipment]]
+id = "Kayak"
+name = "Kayak"
+cost_gp = 15.0
+weight_lb = 30.0
+type_tags = ["Vehicle"]
+slot = "none"
+page = 82
+summary = "Enclosed one-person sealskin-and-whalebone arctic watercraft (speed 20 ft., watertight spray skirt prevents capsizing in icy seas)."
+
+[[equipment]]
+id = "Umiak"
+name = "Umiak"
+cost_gp = 100.0
+weight_lb = 250.0
+type_tags = ["Vehicle"]
+slot = "none"
+page = 82
+summary = "Open walrus-hide and driftwood arctic longboat carrying up to 12 passengers or 2,000 lb. of cargo through pack-ice waters (speed 20 ft. oar/sail)."
+
+# ------------------------------------------------------------------------------
+# Section 6: Frostburn Magic Items, Rods, Staffs & Artifacts (25, pp. 110–113)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Icicle Rod"
+name = "Icicle Rod"
+cost_gp = 16000.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Light", "Rod", "Magic"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "Light Mace"
+base_item = "Light Mace"
+page = 111
+summary = "Blue-ice rod (CL 9th): functions in melee as a +1 frost light mace, fires Ice Darts 3/day, and conjures a Wall of Ice 1/day."
+
+[[equipment]]
+id = "Rod of Glacial Might"
+name = "Rod of Glacial Might"
+cost_gp = 42000.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "OneHanded", "Rod", "Magic"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Heavy Mace"
+base_item = "Heavy Mace"
+page = 111
+summary = "Crystalline frost rod (CL 13th): grants +1 bonus to save DCs of [Cold] spells cast while held, provides Resistance to Cold 10, and strikes in melee as a +2 icy burst heavy mace."
+
+[[equipment]]
+id = "Staff of the Frostfell"
+name = "Staff of the Frostfell"
+cost_gp = 56500.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "weapon"
+page = 111
+summary = "Carved tusk-and-blue-ice staff (CL 15th, 50 charges): casts Snowsight (1 charge), Obscuring Snow (1 charge), Arctic Haze (1 charge), Wall of Coldfire (2 charges), and Frostfell (3 charges)."
+
+[[equipment]]
+id = "Staff of Winter"
+name = "Staff of Winter"
+cost_gp = 45000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "weapon"
+page = 111
+summary = "Rime-frosted pine staff (CL 13th, 50 charges): casts Snow Walk (1 charge), Winter's Embrace (1 charge), Blizzard (2 charges), Snow Wave (2 charges), and Whiteout (3 charges)."
+
+[[equipment]]
+id = "Surcoat of Warmth"
+name = "Surcoat of Warmth"
+cost_gp = 2000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Clothing"]
+slot = "body"
+page = 113
+summary = "Embroidered wool surcoat worn over armor (CL 3rd): continuously protects the wearer against cold temperatures down to -50°F as Endure Elements."
+
+[[equipment]]
+id = "Cloak of Shelter"
+name = "Cloak of Shelter"
+cost_gp = 12080.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Cloak"]
+slot = "body"
+page = 112
+summary = "Sealskin cloak (CL 5th): protects wearer as Fur Clothing, and 1/day when laid on the ground unfolds into a warm, windproof Leomund's Tiny Igloo shelter for up to 8 hours."
+
+[[equipment]]
+id = "Cloak of the Winter Wolf"
+name = "Cloak of the Winter Wolf"
+cost_gp = 16000.0
+weight_lb = 4.0
+type_tags = ["Magic", "Wondrous", "Cloak"]
+slot = "body"
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Resistance to Cold 10" }, source = { source = "Frostburn p.112", reason = "Cloak of the Winter Wolf" } },
+]
+page = 112
+summary = "White winter-wolf pelt cloak (CL 7th): grants Resistance to Cold 10, +5 competence bonus on Hide checks in snow, and 1/day transform into a Winter Wolf (including breath weapon) for up to 1 hour."
+
+[[equipment]]
+id = "Cloak of the Yeti"
+name = "Cloak of the Yeti"
+cost_gp = 10000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Wondrous", "Cloak"]
+slot = "body"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Competence", source = { source = "Frostburn p.112", reason = "Cloak of the Yeti" } } }, source = { source = "Frostburn p.112", reason = "Cloak of the Yeti" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Competence", source = { source = "Frostburn p.112", reason = "Cloak of the Yeti" } } }, source = { source = "Frostburn p.112", reason = "Cloak of the Yeti" } },
+]
+page = 112
+summary = "Shaggy yeti-fur cloak (CL 5th): grants Cold Endurance, Resistance to Cold 5, and a +4 competence bonus on Climb and Intimidate checks."
+
+[[equipment]]
+id = "Frost Helm"
+name = "Frost Helm"
+cost_gp = 18000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Helm"]
+slot = "head"
+page = 112
+summary = "Blue-ice helm (CL 7th): grants continuous Snowsight, immunity to snowblindness, and 3/day unleashes a 20-ft. eye-cone dealing 4d6 cold damage (Reflex DC 14 half)."
+
+[[equipment]]
+id = "Goggles of Glare Protection"
+name = "Goggles of Glare Protection"
+cost_gp = 1500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Eyegear"]
+slot = "head"
+page = 112
+summary = "Smoked crystal lenses (CL 3rd): grant complete immunity to snowblindness, bright-light dazzle, and light sensitivity without any penalty on Spot checks."
+
+[[equipment]]
+id = "Shackles of Ice"
+name = "Shackles of Ice"
+cost_gp = 8500.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous"]
+slot = "wrist"
+page = 113
+summary = "Blue-ice manacles (CL 7th, hardness 15, Break DC 30, Escape Artist DC 32): deal 1d6 nonlethal cold damage per round to a bound prisoner who attempts to cast spells or break free."
+
+[[equipment]]
+id = "Horn of Winter"
+name = "Horn of Winter"
+cost_gp = 15000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+page = 112
+summary = "Silver-chased mammoth-ivory horn (CL 9th): sounding 1/day unleashes a Boreal Wind or calls a localized Blizzard for 9 rounds."
+
+[[equipment]]
+id = "Ice Chalice"
+name = "Ice Chalice"
+cost_gp = 6500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+page = 112
+summary = "Sculpted blue-ice goblet (CL 5th): water poured into it becomes pure glacial meltwater that 1/day heals 2d8+5 HP (Cure Moderate Wounds) and cures hypothermia/frostbite."
+
+[[equipment]]
+id = "Ice Cloak"
+name = "Ice Cloak"
+cost_gp = 21000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Cloak"]
+slot = "body"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Deflection", source = { source = "Frostburn p.112", reason = "Ice Cloak" } } }, source = { source = "Frostburn p.112", reason = "Ice Cloak" } },
+]
+page = 112
+summary = "Translucent flexible ice cloak (CL 7th): grants +2 deflection bonus to AC, Resistance to Fire 10, and Meld into Ice 1/day."
+
+[[equipment]]
+id = "Mantle of the Ice Bear"
+name = "Mantle of the Ice Bear"
+cost_gp = 24000.0
+weight_lb = 6.0
+type_tags = ["Magic", "Wondrous", "Cloak"]
+slot = "body"
+page = 113
+summary = "Dire polar bear pelt (CL 9th): grants Cold Endurance, +4 competence bonus on Swim checks, and 1/day transform into a Polar Bear (as Polymorph) for up to 9 minutes."
+
+[[equipment]]
+id = "Mug of Warmth"
+name = "Mug of Warmth"
+cost_gp = 800.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+page = 113
+summary = "Carved horn tankard (CL 1st): fills 3/day on command with steaming spiced tea or broth that cures 1d4 nonlethal cold damage and grants +4 bonus on Fortitude saves vs. cold weather for 4 hours."
+
+[[equipment]]
+id = "Preserving Box"
+name = "Preserving Box"
+cost_gp = 1500.0
+weight_lb = 10.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+page = 113
+summary = "Blue-ice lined chest (CL 3rd, 2 cu. ft. capacity): keeps food, alchemical reagents, and organic specimens permanently frozen and immune to spoilage."
+
+[[equipment]]
+id = "Rimefire Lantern"
+name = "Rimefire Lantern"
+cost_gp = 6000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+page = 113
+summary = "Iron-and-rimefire lantern (CL 5th): burns continuously with silvery-blue Stygian coldfire, shedding bright light in 30 ft. and allowing casters within 30 ft. to satisfy [Coldfire] spell components indefinitely."
+
+[[equipment]]
+id = "Simulacrum Elixir"
+name = "Simulacrum Elixir"
+cost_gp = 4500.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+page = 113
+summary = "Crystal vial of Stygian meltwater (CL 13th): poured over a life-sized snow statue + hair/blood sample to animate a snow Simulacrum (up to 12 HD) that serves loyally for 24 hours."
+
+[[equipment]]
+id = "Skates of Speed"
+name = "Skates of Speed"
+cost_gp = 6000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Boot"]
+slot = "feet"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "Frostburn p.113", reason = "Skates of Speed" } } }, source = { source = "Frostburn p.113", reason = "Skates of Speed" } },
+]
+page = 113
+summary = "Blue-ice bladed skates (CL 3rd): grant +5 competence bonus on Balance checks and continuous Ice Skate (+60 ft. enhancement bonus to speed across any ice surface)."
+
+[[equipment]]
+id = "Snowshoes of Speed"
+name = "Snowshoes of Speed"
+cost_gp = 4500.0
+weight_lb = 4.0
+type_tags = ["Magic", "Wondrous", "Boot"]
+slot = "feet"
+page = 113
+summary = "Caribou-sinew snowshoes (CL 3rd): grant continuous Snow Walk (ignore all snow movement penalties and leave no tracks) plus a +10 ft. enhancement bonus to land speed on snow."
+
+[[equipment]]
+id = "Minor Ice Heart"
+name = "Minor Ice Heart"
+cost_gp = 28000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+page = 111
+summary = "Fist-sized pulsing crystal of primordial Frostfell ice (CL 15th): chills a 100-ft. radius by 1 temperature band, grants bearer Cold Endurance and +2 caster level on [Cold] spells, and casts Obscuring Snow 3/day."
+
+[[equipment]]
+id = "Major Ice Heart"
+name = "Major Ice Heart"
+cost_gp = 0.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Artifact", "Major"]
+slot = "none"
+page = 111
+summary = "Major Artifact (CL 20th): primordial heart of winter plunging a 10-mile radius into perpetual Fimbulwinter, granting its attuned master the Cold subtype, +4 caster level on [Cold] spells, Blizzard 3/day, Frostfell 1/day, and Summon Giants 1/day."
+
+[[equipment]]
+id = "Axe of the Glacier"
+name = "Axe of the Glacier"
+cost_gp = 0.0
+weight_lb = 24.0
+type_tags = ["Weapon", "Melee", "Martial", "TwoHanded", "Slashing", "Magic", "Specific", "Artifact", "Minor"]
+damage = "3d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "Greataxe"
+base_item = "Greataxe"
+page = 113
+summary = "Minor Artifact of Thrym (CL 20th): Large +4 icy burst frostburn blue-ice greataxe granting Immunity to Fire and Cold, Powerful Grip, and 1/day Ice Rift on a ground-slam."
+
+[[equipment]]
+id = "Mantle of Fimbulwinter"
+name = "Mantle of Fimbulwinter"
+cost_gp = 0.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Cloak", "Artifact", "Minor"]
+slot = "body"
+page = 113
+summary = "Minor Artifact of Auril/Iborighu (CL 20th): shimmering rime-crystal mantle granting +5 deflection AC, DR 10/fire and magic, continuous Aura of Cold (Greater) on command, and Fimbulwinter 1/month without XP cost."

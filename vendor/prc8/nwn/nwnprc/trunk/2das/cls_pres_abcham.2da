@@ -1,0 +1,34 @@
+2DA V2.0
+
+           LABEL           ReqType ReqParam1        ReqParam2 
+0          Base_Attack     BAB     5                ****      
+1          WeapProfMar     FEATOR  45               ****      
+2          WeapProfElf     FEATOR  256              ****      
+3          FEAT_WP_BARD    FEATOR  1763             ****      
+4          WeapProfGrayOrc FEATOR  2177             ****      
+5          WP_Shortsword   FEATOR  7901             ****      
+6          WP_Longsword    FEATOR  7902             ****      
+7          WP_Battleaxe    FEATOR  7903             ****      
+8          WP_Light_Flail  FEATOR  7905             ****      
+9          WP_Warhammer    FEATOR  7906             ****      
+10         WP_Longbow      FEATOR  7907             ****      
+11         WP_Halberd      FEATOR  7909             ****      
+12         WP_Shortbow     FEATOR  7910             ****      
+13         WP_Greatsword   FEATOR  7912             ****      
+14         WP_Greataxe     FEATOR  7913             ****      
+15         WP_Heavy_Flail  FEATOR  7917             ****      
+16         WP_Light_Hammer FEATOR  7918             ****      
+17         WP_Handaxe      FEATOR  7919             ****      
+18         WP_Rapier       FEATOR  7924             ****      
+19         WP_Scimitar     FEATOR  7925             ****      
+20         WP_Throwing_Axe FEATOR  7931             ****      
+21         WP_Trident      FEATOR  7932             ****      
+22         WP_Maul         FEATOR  7947             ****      
+23         WP_Falchion     FEATOR  7943             ****      
+24         WP_Light_Lance  FEATOR  7938             ****      
+25         WP_Heavy_Pick   FEATOR  7939             ****      
+26         WP_Light_Pick   FEATOR  7940             ****      
+27         WP_Scythe       FEATOR  7926             ****      
+28         ScriptVar       VAR     PRC_ArcSpell1    0         
+29         ScriptVar       VAR     PRC_AllowAbjCha  0         
+30         ScriptVar       VAR     PRC_PrereqAbjCha 0         

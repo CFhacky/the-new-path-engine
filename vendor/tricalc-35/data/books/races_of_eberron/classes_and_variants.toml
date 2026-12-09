@@ -1,0 +1,734 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Races of Eberron — Chapter 6 & Chapter 7:
+#   - All 8 Prestige Classes (Chapter 7, pp. 131–170)
+#   - All 12 Racial Substitution Level Progressions (Chapter 6, pp. 121–131)
+#
+# Governance & Cross-Book Deduplication Notes:
+#   - Base Eberron races (`Changeling`, `Kalashtar`, `Shifter`, `Warforged`),
+#     base class `Artificer`, and ECS prestige classes (`Warforged Juggernaut`,
+#     `Weretouched Master`) belong to `eberron_campaign_setting` and are not
+#     redefined here.
+#   - Note on Kalashtar Quori PrC nomenclature: Chapter 7 of Races of Eberron
+#     (p. 150) introduces `Quori Nightmare` (5-level Kalashtar/Inspired dream-
+#     terror psionic PrC), whereas `Quori Mindhunter` originates in Magic of
+#     Eberron (p. 79).
+#   - Note on Chapter 2 New Shifter Traits (pp. 26–27): Races of Eberron expands
+#     the ECS Shifter trait list with four additional traits selectable at 1st
+#     level or via Extra Shifter Trait:
+#       * `Dreamsight` (+2 Wis and speak with animals while shifting; permanent
+#         +2 racial on Handle Animal and Wild Empathy).
+#       * `Gorebrute` (+2 Str while shifting and a 2d6 + 1/3 level gore attack
+#         at the end of a charge).
+#       * `Swiftwing` (+2 Dex and fly 20 ft. [average] while shifting; arms form
+#         wings, preventing hand use while flying).
+#       * `Truedive` (+2 Con and swim 30 ft. [+8 racial Swim, can take 10] while
+#         shifting; hold breath 5 x Con rounds at all times).
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Prestige Classes (8, pp. 133–170)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Atavist"
+name = "Atavist"
+zh_name = "返祖灵武者"
+description = "10-level lawful Kalashtar psionic-martial prestige class awakening the ancestral quori spirit within, stacking Monk unarmed strike or Soulknife mind blade enhancement while advancing psionic manifesting (9/10) and unlocking Spiritual Lineage, Quori Embedded, Share Psionic Focus, Spiritual Focus, Collective Survival, Dismissing Strike, and Spiritual Apotheosis."
+kind = "prestige"
+psionic = true
+hit_die = 10
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Knowledge (Psionics)",
+  "TYPE.Profession",
+  "Psicraft",
+]
+page = 133
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Kalashtar" }, { kind = "pattern", value = "%Kalashtar%" }], min_count = 1 } },
+  { alignment = { allowed = ["LG", "LN"] } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { any = [
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+    { special_ability = { prefixes = ["Mind Blade"], min_count = 1 } },
+  ] },
+]
+effects = [
+  { phase = "class", action = { action = "modify_variable", names = ["PsiCrystalLVL"], expression = "ClassLevel_atavist", source = { source = "races_of_eberron", reason = "Atavist levels stack for Psicrystal" } }, source = { source = "races_of_eberron", reason = "Atavist Psicrystal progression" } },
+]
+advancement = [
+  { level = 2, scope = "psionic" },
+  { level = 3, scope = "psionic" },
+  { level = 4, scope = "psionic" },
+  { level = 5, scope = "psionic" },
+  { level = 6, scope = "psionic" },
+  { level = 7, scope = "psionic" },
+  { level = 8, scope = "psionic" },
+  { level = 9, scope = "psionic" },
+  { level = 10, scope = "psionic" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies (additionally requires PP reserve >= 1 to enter)." },
+  { level = 1, name = "Call to Mind (3/day)", summary = "Ps: Use call to mind 3/day as a psi-like ability (ML = Atavist level)." },
+  { level = 1, name = "Spiritual Lineage", summary = "Ex: Choose Aggressive (+Balance, Climb, Jump, Tumble), Cautious (+Hide, Move Silently, Search), Insightful (+Listen, Spot), or Sociable (+Bluff, Diplomacy, Gather Information, Sense Motive) as permanent Atavist class skills and Spiritual Focus determinant; may freely multiclass back into Monk and Soulknife." },
+  { level = 1, name = "Unarmed Strike or Mind Blade Improvement", summary = "Ex: Choose on entry either to stack Atavist levels with Monk levels for unarmed strike damage or to stack Atavist levels with Soulknife levels for mind blade enhancement bonus (+1 to +5, excluding special weapon abilities)." },
+  { level = 2, name = "Manifesting, Quori Embedded & Shared Insight (1/day)", summary = "Advance existing psionic manifesting class at levels 2–10; treat Atavist levels as manifester levels for embedded quori shards without paying the 1 HP/shard implant cost (refunding prior shard HP costs); 1/day swift action grant mind-linked allies within 30 ft. +2 competence on 1 Spiritual Lineage skill for Atavist level minutes." },
+  { level = 3, name = "Share Psionic Focus", summary = "Su: Expend your psionic focus on behalf of any mind-linked ally within 30 ft. as if that ally had expended its own focus." },
+  { level = 4, name = "Shared Insight (2/day)", summary = "Ex: Shared Insight becomes usable 2/day." },
+  { level = 5, name = "Spiritual Focus", summary = "Su: While psionically focused, gain a continuous lineage benefit: Aggressive (+2 damage with unarmed strikes and mind blades), Cautious (+2 dodge bonus to AC), Insightful (+2 insight on Initiative, Listen, and Spot), or Sociable (+2 insight on Bluff, Diplomacy, Gather Information, and Sense Motive)." },
+  { level = 6, name = "Collective Survival", summary = "Su: Immediate action expend psionic focus and spend up to Atavist level PP to grant a mind-linked ally within 30 ft. +1 resistance bonus per PP spent on a single saving throw." },
+  { level = 7, name = "Shared Insight (3/day)", summary = "Ex: Shared Insight becomes usable 3/day." },
+  { level = 8, name = "Dismissing Strike", summary = "Su: Declare before a melee unarmed or mind blade attack and expend psionic focus to subject an extraplanar or possessed target hit to dismissal (Will DC 10 + Atavist level + Wis mod negates; forces possessing spirit out of host on failed save)." },
+  { level = 9, name = "Superior Mind Link", summary = "Ps: Racial mindlink becomes usable at will, establishes links across any planar distance on the same plane as a swift action, and maintains up to Wis mod simultaneous links." },
+  { level = 10, name = "Spiritual Apotheosis", summary = "Ex: Gain Darkvision 60 ft., immunity to mind-affecting spells and abilities, and DR 5/magic; no longer age physically and ignore future aging penalties (still die when time is up)." },
+]
+[classes.magic]
+choices = [
+  { key = "Atavist.SpiritualLineage", label = "Spiritual Lineage", at_level = 1, options = [
+    { value = "Aggressive", alignments = ["LG", "LN"], class_skills = ["Balance", "Climb", "Jump", "Tumble"] },
+    { value = "Cautious", alignments = ["LG", "LN"], class_skills = ["Hide", "Move Silently", "Search"] },
+    { value = "Insightful", alignments = ["LG", "LN"], class_skills = ["Listen", "Spot"] },
+    { value = "Sociable", alignments = ["LG", "LN"], class_skills = ["Bluff", "Diplomacy", "Gather Information", "Sense Motive"] },
+  ] },
+]
+feature_values = [
+  { at_level = 1, name = "Call to Mind", values = { manifester_level = "CLASSLEVEL" }, daily_uses = "3", classification = { kind = "psi_like", source = "RoE p.134" } },
+  { at_level = 2, name = "Shared Insight", values = { skill_bonus = "2", duration_minutes = "CLASSLEVEL" }, daily_uses = "1 + if(CLASSLEVEL>=4,1,0) + if(CLASSLEVEL>=7,1,0)", classification = { kind = "extraordinary", source = "RoE p.135" } },
+  { at_level = 10, name = "Spiritual Apotheosis", values = { dr_magic = "5", darkvision_feet = "60" }, classification = { kind = "extraordinary", source = "RoE p.136" } },
+]
+
+[[classes]]
+id = "Cabinet Trickster"
+name = "Cabinet Trickster"
+zh_name = "千面诡术师"
+description = "5-level Changeling espionage prestige class of the Cabinet of Faces unlocking scaling supernatural Detect Thoughts, swift/immediate Thought Tricks (Daze, Disrupt, Confuse, Stun), Doppelganger Insights, a bonus Changeling/infiltration feat, and true doppelganger Change Shape."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 6
+class_skills = [
+  "Appraise",
+  "Balance",
+  "Bluff",
+  "Climb",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Diplomacy",
+  "Disable Device",
+  "Disguise",
+  "Escape Artist",
+  "Forgery",
+  "Gather Information",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "TYPE.Knowledge",
+  "Listen",
+  "Move Silently",
+  "Open Lock",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Search",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Speak Language",
+  "Spot",
+  "Swim",
+  "Tumble",
+  "Use Magic Device",
+  "Use Rope",
+]
+page = 139
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Changeling" }, { kind = "pattern", value = "%Changeling%" }], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Bluff", is_type = false, min_ranks = 4 },
+    { name = "Disguise", is_type = false, min_ranks = 9 },
+    { name = "Gather Information", is_type = false, min_ranks = 4 },
+    { name = "Sense Motive", is_type = false, min_ranks = 4 },
+  ], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Persona Immersion" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "modify", modifier = { target = "SKILL.Bluff,Intimidate,Sense Motive", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "races_of_eberron", reason = "Cabinet Trickster Doppelganger Insights" } } }, source = { source = "races_of_eberron", reason = "Cabinet Trickster Doppelganger Insights" } },
+]
+feat_pools = [
+  { id = "cabinet_trickster_bonus_feat", name = "Cabinet Trickster Bonus Feat", levels = [3], allowed_types = ["General"], allowed_feats = ["Alertness", "Deceitful", "Disturbing Visage", "Dodge", "Improved Initiative", "Investigator", "Mobility", "Mutable Body", "Negotiator", "Nimble Fingers", "Persuasive", "Quick Change", "Quick Reconnoiter", "Racial Emulation", "Recognize Impostor", "Stealthy", "Urban Tracking"] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies (requires completing a trial assignment for the Cabinet of Faces)." },
+  { level = 1, name = "Detect Thoughts & Doppelganger Insights", summary = "Su/Ex: Use detect thoughts 2/day at 1st (+1/day at 2nd–4th, at will at 5th; CL = character level, Will DC 10 + class level + Cha mod), gaining +4 circumstance on Bluff and Disguise against any creature whose surface thoughts you read; racial bonuses on Bluff, Intimidate, and Sense Motive increase by +2 (to +4 total)." },
+  { level = 2, name = "Thought Trick (Daze)", summary = "Su [Mind-Affecting, Compulsion]: Usable class level/day within 60 ft. against a living creature of HD <= character level (std action, or swift action if currently reading its surface thoughts; Will DC 10 + class level + Cha mod negates): daze target for 1 round." },
+  { level = 3, name = "Bonus Feat & Thought Trick (Disrupt)", summary = "Gain 1 bonus feat from the Cabinet Trickster list; expend 1 Thought Trick use (std action, or immediate action if reading target's surface thoughts) to force a target within 60 ft. to take a -10 penalty on Concentration checks for 1 round (forcing an immediate check to avoid losing any spell/power being cast)." },
+  { level = 4, name = "Thought Trick (Confuse)", summary = "Su: Expend 1 Thought Trick use (std, or swift if reading surface thoughts; Will negates) to confuse a target of HD <= character level within 60 ft. for 1 round." },
+  { level = 5, name = "Change Shape, Detect Thoughts (At Will) & Thought Trick (Stun)", summary = "Su: Detect thoughts becomes usable at will; Thought Trick can stun a target for 1 round (Will negates); gain true doppelganger Change Shape (assume any Small or Medium humanoid form as alter self at will, including aquatic/winged physical movement modes and natural armor)." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Detect Thoughts", values = { circumstance_bonus = "4" }, daily_uses = "if(CLASSLEVEL>=5, 999, 1 + CLASSLEVEL)", classification = { kind = "supernatural", source = "RoE p.140" } },
+  { at_level = 2, name = "Thought Trick", values = { range_feet = "60" }, daily_uses = "CLASSLEVEL", classification = { kind = "supernatural", source = "RoE p.140" } },
+]
+
+[[classes]]
+id = "Moonspeaker"
+name = "Moonspeaker"
+zh_name = "咏月祭司"
+description = "12-level Shifter lunar Druid prestige class advancing full divine spellcasting (12/12) while channeling the blessings of Eberron's twelve moons into Augment/Extended Summoning, Wild Shape, dual Energy Resistances & Immunity, DR 2/silver, Extra Shifter Trait, permanent primary shifter trait integration, and planar calling."
+kind = "prestige"
+hit_die = 8
+max_level = 12
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Handle Animal",
+  "Heal",
+  "Knowledge (Arcana)",
+  "Knowledge (Nature)",
+  "Knowledge (The Planes)",
+  "Knowledge (Religion)",
+  "Listen",
+  "TYPE.Profession",
+  "Spellcraft",
+  "Spot",
+  "Survival",
+  "Swim",
+]
+page = 143
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Shifter" }, { kind = "pattern", value = "%Shifter%" }], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Knowledge (Nature)", is_type = false, min_ranks = 8 },
+    { name = "Knowledge (Religion)", is_type = false, min_ranks = 4 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Shifter" }], excluded = [], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+  { level = 11, scope = "divine" },
+  { level = 12, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies (additionally requires spontaneous casting of summon nature's ally)." },
+  { level = 1, name = "Spellcasting, Augment Summoning (Nymm) & Moonspeaker Shifting (Eyre)", summary = "Advance +1 level of existing divine spellcasting class at every level (1st–12th); gain Augment Summoning as a bonus feat (ignoring Spell Focus prerequisite); count Item Creation, Metamagic, and Wild feats as Shifter feats for daily shifting uses and duration." },
+  { level = 2, name = "Energy Resistance 10 — 1st Type (Sypheros)", summary = "Ex: Gain Resistance 10 to 1 chosen energy type (acid, cold, electricity, fire, or sonic)." },
+  { level = 3, name = "Extended Summoning (Therendor)", summary = "Ex: All Conjuration (Summoning) spells you cast have doubled duration (stacks with Extend Spell for 3x normal duration)." },
+  { level = 4, name = "Thelanis Tie (Rhaan)", summary = "Add invisibility (2nd) and deep slumber (3rd) to your divine spell list, and add fey/magical beasts to summon nature's ally options (grig/pixie, unicorn, satyr, dryad, nymph)." },
+  { level = 5, name = "Wild Shape (Olarune)", summary = "Su: Gain Wild Shape as a 5th-level Druid, or stack (Moonspeaker level - 4) with existing Druid Wild Shape levels if you already possess Wild Shape." },
+  { level = 6, name = "Shifter Integration (Crya)", summary = "Ex: Retain the +2 ability score bonus granted by your primary shifter trait continuously even when not shifting." },
+  { level = 7, name = "Energy Resistance 10 — 2nd Type & Improved Natural Attack (Vult)", summary = "Ex: Gain Resistance 10 to a 2nd chosen energy type, plus Improved Natural Attack as a bonus feat applied to 1 natural weapon gained while shifting." },
+  { level = 8, name = "Damage Reduction 2/Silver (Zarantyr)", summary = "Ex: Gain permanent DR 2/silver (or increase existing DR/silver by +2)." },
+  { level = 9, name = "Extra Shifter Trait (Aryth)", summary = "Ex: Gain Extra Shifter Trait as a bonus feat (if you already possess Extra Shifter Trait, manifest a 3rd shifter trait whenever you shift)." },
+  { level = 10, name = "Energy Immunity (Dravago)", summary = "Ex: Gain complete immunity to the 1st energy type chosen for Energy Resistance at 2nd level." },
+  { level = 11, name = "Lharvion's Watch", summary = "Ex: Gain all mechanical benefits of your primary shifter trait continuously at all times, even when not shifting." },
+  { level = 12, name = "Lamannia Calling (Barrakas)", summary = "Add lesser planar ally (4th), planar ally (6th), greater planar ally (8th), and gate (9th) to your divine spell list for calling nature/Lamannia outsiders and elementals." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 1, feat = "Augment Summoning" },
+  { level = 7, feat = "Improved Natural Attack" },
+]
+feature_values = [
+  { at_level = 2, name = "Lunar Energy Resistance", values = { resistance = "10", types_chosen = "if(CLASSLEVEL>=7,2,1)" }, classification = { kind = "extraordinary", source = "RoE p.146" } },
+  { at_level = 8, name = "Lunar Silver Hide", values = { dr_silver = "2" }, classification = { kind = "extraordinary", source = "RoE p.147" } },
+]
+
+[[classes]]
+id = "Quori Nightmare"
+name = "Quori Nightmare"
+zh_name = "库奥里梦魇使"
+description = "5-level Kalashtar/Inspired dream-terror psionic prestige class advancing psionic manifesting (4/5) while wielding PP-augmentable Disturbing Touch, ectoplasmic Nightmare Shroud, sleep-haunting Nightmare Touch, phantasmal Terror, and lethal Embodiment of Nightmare."
+kind = "prestige"
+psionic = true
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Autohypnosis",
+  "Bluff",
+  "Concentration",
+  "Disguise",
+  "Hide",
+  "Intimidate",
+  "Knowledge (Psionics)",
+  "Knowledge (The Planes)",
+  "Listen",
+  "Move Silently",
+  "Psicraft",
+  "Sense Motive",
+  "Spot",
+]
+page = 150
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Kalashtar" }, { kind = "pattern", value = "%Kalashtar%" }, { kind = "name", value = "Inspired" }], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Concentration", is_type = false, min_ranks = 8 },
+    { name = "Intimidate", is_type = false, min_ranks = 4 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Psionic" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "modify_variable", names = ["PsiCrystalLVL"], expression = "ClassLevel_quori_nightmare", source = { source = "races_of_eberron", reason = "Quori Nightmare levels stack for Psicrystal" } }, source = { source = "races_of_eberron", reason = "Quori Nightmare Psicrystal progression" } },
+]
+advancement = [
+  { level = 2, scope = "psionic" },
+  { level = 3, scope = "psionic" },
+  { level = 4, scope = "psionic" },
+  { level = 5, scope = "psionic" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies (requires PP reserve >= 1 to enter)." },
+  { level = 1, name = "Disturbing Touch", summary = "Su [Fear, Mind-Affecting]: Melee touch attack deals 1d6 + class level damage and shakes target for 1d4 rounds (Will DC 10 + class level + Cha mod negates shaken); augmentable up to ML PP (+1 PP adds +Cha mod damage; +2 PP upgrades shaken to frightened; +4 PP grants temp HP = damage dealt for 10 min)." },
+  { level = 2, name = "Manifesting & Nightmare Shroud", summary = "Advance +1 level of existing psionic manifesting class at levels 2–5; move action expend psionic focus to wrap yourself in dark ectoplasm for class level minutes (ends early if refocused), granting +class level competence on Intimidate and +class level deflection bonus to AC (spend +4 PP for 20% concealment)." },
+  { level = 3, name = "Nightmare Touch", summary = "Su: Any living creature dealt damage by your Disturbing Touch suffers a nightmare effect (as the spell; Will DC 10 + class level + Cha mod negates, 1d10 damage, fatigued and denied restful sleep) the next time it sleeps within 24 hours." },
+  { level = 4, name = "Terror (1/day + Augment)", summary = "Ps: Use phantasmal killer 1/day as a psi-like ability (ML = character level, DC 14 + Cha mod); may manifest additional daily uses by spending 7 PP per extra use." },
+  { level = 5, name = "Embodiment of Nightmare", summary = "Su [Death, Fear, Mind-Affecting]: Expend psionic focus when making a Disturbing Touch (up to class level/day) to force the struck target to make a Will save (DC 15 + Cha mod) or die of terror; on a successful save the target still takes an extra 5d6 damage." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Disturbing Touch", values = { base_damage = "1d6 + CLASSLEVEL" }, classification = { kind = "supernatural", source = "RoE p.151" } },
+  { at_level = 2, name = "Nightmare Shroud", values = { deflection_ac = "CLASSLEVEL", intimidate_bonus = "CLASSLEVEL", duration_minutes = "CLASSLEVEL" }, classification = { kind = "supernatural", source = "RoE p.152" } },
+  { at_level = 4, name = "Terror", values = { pp_recast_cost = "7" }, daily_uses = "1", classification = { kind = "psi_like", source = "RoE p.152" } },
+]
+
+[[classes]]
+id = "Reachrunner"
+name = "Reachrunner"
+zh_name = "林境奔行者"
+description = "5-level Shifter wilderness outrider and scout of the Eldeen Reaches gaining scaling Athletics and Wild Senses, +5/+10 ft. Fast Movement, Nature's Stride, Swift Tracker, Shifter Endurance, bonus Run feat, and shifting Pouncing Ambush."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Climb",
+  "TYPE.Craft",
+  "Handle Animal",
+  "Heal",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Geography)",
+  "Knowledge (Nature)",
+  "Listen",
+  "Move Silently",
+  "Ride",
+  "Search",
+  "Spot",
+  "Survival",
+  "Swim",
+  "Tumble",
+  "Use Rope",
+]
+page = 154
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Shifter" }, { kind = "pattern", value = "%Shifter%" }], min_count = 1 } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [
+    { name = "Knowledge (Nature)", is_type = false, min_ranks = 4 },
+    { name = "Listen", is_type = false, min_ranks = 4 },
+    { name = "Spot", is_type = false, min_ranks = 4 },
+    { name = "Survival", is_type = false, min_ranks = 8 },
+  ], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Track" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "modify_formula", target = "SKILL.Balance,Climb,Jump", expression = "ClassLevel_reachrunner", bonus_type = "Untyped", source = { source = "races_of_eberron", reason = "Reachrunner Athletics" } }, source = { source = "races_of_eberron", reason = "Reachrunner Athletics" } },
+  { phase = "class", action = { action = "modify_formula", target = "SKILL.Listen,Spot", expression = "ClassLevel_reachrunner", bonus_type = "Untyped", source = { source = "races_of_eberron", reason = "Reachrunner Wild Senses" } }, source = { source = "races_of_eberron", reason = "Reachrunner Wild Senses" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Athletics, Fast Movement (+5 ft.) & Wild Senses", summary = "Ex: Add Reachrunner level as a bonus on Balance, Climb, Jump, Listen, and Spot checks; base land speed increases by +5 ft. in no/light/medium armor while not carrying a heavy load (stacks with Barbarian fast movement)." },
+  { level = 2, name = "Nature's Stride", summary = "Ex: Move through natural undergrowth, briars, and overgrown areas at normal speed without taking damage or impairment (as Druid Woodland Stride)." },
+  { level = 3, name = "Shifter Endurance & Swift Tracker", summary = "Ex: While shifting, gain +2 bonus on Constitution checks, Con-based skill checks, and Fortitude saves, and extend shifting duration by +2 rounds; follow tracks via Survival at normal speed without penalty (or at -10 at up to twice normal speed)." },
+  { level = 4, name = "Fast Movement (+10 ft.) & Run", summary = "Ex: Fast Movement bonus increases to +10 ft.; gain Run as a bonus feat." },
+  { level = 5, name = "Pouncing Ambush", summary = "Ex: While shifting, execute a full attack at the end of a charge against any flat-footed opponent." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 4, feat = "Run" },
+]
+feature_values = [
+  { at_level = 1, name = "Fast Movement", values = { speed_bonus_feet = "if(CLASSLEVEL>=4, 10, 5)" }, classification = { kind = "extraordinary", source = "RoE p.155" } },
+]
+
+[[classes]]
+id = "Recaster"
+name = "Recaster"
+zh_name = "塑咒师"
+description = "5-level Changeling arcane metamagic prestige class advancing arcane spellcasting (4/5) while reshaping spells on the fly via Metamorphic Spell (Components, Time, Space), free daily Sudden Metamagic, and cross-list Expanded Knowledge."
+kind = "prestige"
+hit_die = 4
+max_level = 5
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Concentration", "TYPE.Craft", "Disguise", "Knowledge (Arcana)", "Knowledge (The Planes)", "TYPE.Profession", "Sleight of Hand", "Spellcraft", "Use Magic Device"]
+page = 157
+requirements = [
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "RecasterExpandedKnowledgeCount", expression = "if(ClassLevel_recaster>=4,2,if(ClassLevel_recaster>=2,1,0))" }, source = { source = "roe_minmax", rule_id = "35e:roe_minmax:recaster:recasterexpandedknowledgecount", reason = "Recaster Expanded Knowledge spells from any class list" } },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Metamorphic Spell (Components), Sudden Metamagic 1/day (Silent/Still), +0 Spellcaster", summary = "Alter verbal/somatic components and apply Sudden Silent or Sudden Still 1/day per class level.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Expanded Knowledge (1st), Sudden Metamagic (Extend), +1 Arcane Spellcaster Level", summary = "Learn any one spell from any class list up to 1 level below your highest spell level; +1 arcane spellcasting level.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Metamorphic Spell (Time), Sudden Metamagic (Empower/Maximize), +1 Arcane Spellcaster Level", summary = "Reduce casting time of spells (1 round -> standard action, standard -> swift 5/day); +1 arcane spellcasting level.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "Expanded Knowledge (2nd), Metamorphic Spell (Space), +1 Arcane Spellcaster Level", summary = "Learn a second spell from any class list; reshape spell area or range; +1 arcane spellcasting level.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Metamorphic Spell (Design), Sudden Metamagic (Quicken/Widen), +1 Arcane Spellcaster Level", summary = "Modify energy types, saves, or apply Sudden Quicken/Widen; +1 arcane spellcasting level.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Sudden Metamagic", values = { pool_uses = "CLASSLEVEL" }, daily_uses = "CLASSLEVEL", classification = { kind = "supernatural", source = "RoE p.158" } },
+  { at_level = 2, name = "Expanded Knowledge", values = { cross_list_spells = "if(CLASSLEVEL>=4,2,1)" }, classification = { kind = "extraordinary", source = "RoE p.159" } },
+]
+
+[[classes]]
+id = "Reforged"
+name = "Reforged"
+zh_name = "重铸生者"
+description = "3-level Warforged philosophical transformation prestige class shedding artificial detachment and composite plating to gain Extroverted social grace, natural & full magical healing, Reforged Insight, heightened morale bonuses, and living construct apotheosis."
+kind = "prestige"
+hit_die = 8
+max_level = 3
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Appraise",
+  "Bluff",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Disguise",
+  "Gather Information",
+  "Heal",
+  "Jump",
+  "Knowledge (History)",
+  "Knowledge (Local)",
+  "Knowledge (Religion)",
+  "Listen",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spot",
+  "Survival",
+  "Swim",
+]
+page = 161
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Warforged" }, { kind = "pattern", value = "%Warforged%" }], min_count = 1 } },
+  { any = [
+    { skill_ranks = { specs = [{ name = "Craft", is_type = true, min_ranks = 8 }], min_count = 1 } },
+    { skill_ranks = { specs = [{ name = "Profession", is_type = true, min_ranks = 8 }], min_count = 1 } },
+  ] },
+  { skill_ranks = { specs = [{ name = "Sense Motive", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { not = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Warforged Juggernaut", min_level = 1 } }], min_count = 1 } } },
+]
+effects = [
+  { phase = "class", action = { action = "modify_formula", target = "SKILL.Bluff,Diplomacy,Gather Information,Sense Motive", expression = "ClassLevel_reforged", bonus_type = "Untyped", source = { source = "races_of_eberron", reason = "Reforged Extroverted" } }, source = { source = "races_of_eberron", reason = "Reforged Extroverted" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains proficiency with light and medium armor (needed after Final Reforging removes composite plating; entry forbids any Warforged Juggernaut levels)." },
+  { level = 1, name = "Extroverted & Natural Healing", summary = "Ex: Add Reforged level as a bonus on Bluff, Diplomacy, Gather Information, and Sense Motive checks; heal lethal and ability damage naturally from 8 hours of rest (becoming subject to nonlethal damage and fatigue/exhaustion when resting)." },
+  { level = 2, name = "Magical Healing & Reforged Insight", summary = "Ex: Receive 100% healing (instead of half) from Conjuration (Healing) spells and supernatural healing effects; gain +2 insight bonus on Wisdom ability checks and all Wisdom-based skill checks." },
+  { level = 3, name = "Embrace Emotion & Final Reforging", summary = "Ex: Increase all morale bonuses received by +1; shed composite plating, metal tracery, light fortification, slam attack, and warforged component compatibility (repair spells heal half), gain Unarmored Body as a free bonus feat, and immediately replace any Warforged racial feats with an equal number of General bonus feats." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 3, feat = "Unarmored Body" },
+]
+
+[[classes]]
+id = "Spellcarved Soldier"
+name = "Spellcarved Soldier"
+zh_name = "刻咒战士"
+description = "5-level non-chaotic Warforged rune-warrior prestige class engraving composite plating with swift-activated Spellcarved Runes (Extension, Resistance, Fortification, Archmage, and Warding) to sustain buffs, shrug off rust/metal spells, negate crits, wear three rings plus robes, and gain spell resistance."
+kind = "prestige"
+hit_die = 10
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Arcana)",
+  "Listen",
+  "Ride",
+  "Search",
+  "Spellcraft",
+  "Spot",
+  "Swim",
+  "Use Magic Device",
+]
+page = 166
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Warforged" }, { kind = "pattern", value = "%Warforged%" }], min_count = 1 } },
+  { alignment = { allowed = ["LG", "LN", "LE", "NG", "TN", "NE"] } },
+  { total_bab = { min = 6 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Silver Tracery" }], excluded = [], min_count = 1 } },
+  { not = { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Unarmored Body" }], excluded = [], min_count = 1 } } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains proficiency with all simple and martial weapons and with shields (except tower shields); additionally requires casting 1st-level arcane spells or imbuing 1st-level infusions and swearing the Spellcarved oath." },
+  { level = 1, name = "Spellcarved Runes (Lesser — 1 Active) & Rune of Extension", summary = "Su: Activate a carved rune as a swift action for 1 hour/class level (1 rune active at 1st, 2 at 3rd, 3 at 5th). Rune of Extension: any non-instantaneous beneficial spell or infusion cast on you while active has doubled duration (as Extend Spell) and +4 to dispel DC." },
+  { level = 2, name = "Rune of Resistance", summary = "Su: While active, gain +2 resistance bonus on saves against mind-affecting effects and +4 bonus on saves against spells/effects that specifically target metal, stone, wood, or constructs (such as chill/heat metal, repel metal/wood, rusting grasp, shatter)." },
+  { level = 3, name = "Spellcarved Runes (Moderate — 2 Active) & Rune of Fortification", summary = "Su: Maintain up to 2 Spellcarved Runes simultaneously; Rune of Fortification grants 100% immunity to extra damage from critical hits and sneak attacks while active." },
+  { level = 4, name = "Rune of the Archmage", summary = "Su: While active, benefit from up to 3 magic rings simultaneously and wear a magic robe over composite plating without occupying/blocking body plating." },
+  { level = 5, name = "Spellcarved Runes (Greater — 3 Active) & Rune of Warding", summary = "Su: Maintain up to 3 Spellcarved Runes simultaneously; Rune of Warding grants Spell Resistance equal to 13 + character level while active." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Spellcarved Runes", values = { max_simultaneous_runes = "1 + if(CLASSLEVEL>=3,1,0) + if(CLASSLEVEL>=5,1,0)", duration_hours = "CLASSLEVEL" }, classification = { kind = "supernatural", source = "RoE p.167" } },
+  { at_level = 5, name = "Rune of Warding", values = { spell_resistance = "13 + TL" }, classification = { kind = "supernatural", source = "RoE p.168" } },
+]
+
+# ------------------------------------------------------------------------------
+# Section 2: Racial Substitution Levels (12 Progressions, pp. 121–131)
+# ------------------------------------------------------------------------------
+
+[[variants]]
+id = "roe:sub:changeling_egoist"
+name = "Changeling Egoist"
+target_class = "Psion"
+kind = "substitution"
+replaces = ["1st-level Psion Bonus Feat", "3rd-level new Power Known", "5th-level Psion Bonus Feat"]
+add_class_skills = ["Bluff", "Disguise"]
+override_skill_points = 4
+spellcaster_advance = true
+grants = [
+  { level = 1, name = "Body Control (+1 ML on Self Psychometabolism)", summary = "Ex: Manifest Psychometabolism powers targeting yourself at +1 manifester level (replaces 1st-level Psion bonus feat)." },
+  { level = 3, name = "Everchanging Psicrystal", summary = "Su: Gain Psicrystal Affinity as a bonus feat (or +2 Psicrystal AC/HD effective bonus if already possessed) and alter your psicrystal's personality fragment with 1 minute of concentration to match a new persona (replaces 1 power known gained at 3rd level)." },
+  { level = 5, name = "Extra Powers Known (Psychometabolism & Telepathy)", summary = "Ex: Learn 1 bonus Psychometabolism power and 1 bonus Telepathy power (from Psion/Wilder, Egoist, or Telepath lists, up to 2nd level; replaces 5th-level Psion bonus feat)." },
+]
+summary = "Req: Changeling, Egoist (Psychometabolism) discipline. Substitution levels at 1st, 3rd, and 5th grant 4 skill points/level + Bluff & Disguise class skills, +1 ML on personal Psychometabolism, an Everchanging Psicrystal, and 2 bonus Psychometabolism/Telepathy powers known."
+page = 121
+
+[[variants]]
+id = "roe:sub:changeling_rogue"
+name = "Changeling Rogue"
+target_class = "Rogue"
+kind = "substitution"
+replaces = ["Trapfinding", "Trap Sense (+1/+2/+3...)", "Improved Uncanny Dodge"]
+override_skill_points = 10
+grants = [
+  { level = 1, name = "Social Intuition", summary = "Ex: Add 1 extra Knowledge skill as a Rogue class skill; Gather Information takes (1d4+1) x 10 min instead of 1d4+1 hours, Sense Motive gut assessment takes a full-round action instead of 1 min, and you may always take 10 on Bluff, Diplomacy, Gather Information, Intimidate, and Sense Motive even when rushed or threatened (replaces Trapfinding)." },
+  { level = 3, name = "Minor Lore (+1/+3 Levels)", summary = "Ex: Gain +1 insight bonus on all trained Knowledge checks at 3rd level (+1 per 3 Rogue levels thereafter: +2 at 6th, +3 at 9th, etc.) and confer that bonus when using Aid Another on Knowledge checks (replaces Trap Sense progression)." },
+  { level = 8, name = "Mutable Anatomy (50% Fortification)", summary = "Ex: Shift vital organs to gain a 50% chance to negate extra damage from critical hits and sneak attacks (does not stack with fortification armor; replaces Improved Uncanny Dodge)." },
+]
+summary = "Req: Changeling. Substitution levels at 1st, 3rd, and 8th grant 10 skill points/level, Social Intuition (rapid social checks + take 10 under stress), scaling Minor Lore insight on trained Knowledge skills, and 50% Mutable Anatomy critical/sneak fortification."
+page = 122
+
+[[variants]]
+id = "roe:sub:changeling_wizard"
+name = "Changeling Wizard"
+target_class = "Wizard"
+kind = "substitution"
+replaces = ["Standard Arcane School Specialization", "5th-level Wizard Bonus Feat", "10th-level Wizard Bonus Feat"]
+add_class_skills = ["Bluff", "Disguise", "Sleight of Hand"]
+override_skill_points = 4
+spellcaster_advance = true
+grants = [
+  { level = 1, name = "Dual Specialization (Illusion & Transmutation)", summary = "Ex: Specialize simultaneously in both Illusion and Transmutation (+2 Spellcraft on both; 1 bonus specialty slot/level usable for either Illusion or Transmutation), prohibiting 3 other schools (cannot prohibit Divination)." },
+  { level = 5, name = "Limited Spell Knowledge & Morphic Familiar", summary = "Su: Automatically learn only 1 free spell (Illusion or Transmutation) at 5th level instead of 2 and forgo 5th-level Wizard bonus feat; your familiar can change shape as a full-round action into any standard familiar creature of Small–Tiny size, updating master special bonuses on the fly." },
+  { level = 10, name = "Override Transmutation", summary = "Su: Immediate action sacrifice a prepared spell slot on failing a save against a hostile Transmutation spell (slot level >= hostile spell level) or when targeted while willing to negate the effect and gain temporary HP equal to 5 x sacrificed slot level for 10 min (replaces 10th-level Wizard bonus feat)." },
+]
+summary = "Req: Changeling. Substitution levels at 1st, 5th, and 10th grant 4 skill points/level + Bluff/Disguise/Sleight of Hand, Dual Specialization in Illusion & Transmutation (3 barred schools), a shapeshifting Morphic Familiar, and immediate-action Override Transmutation."
+page = 123
+
+[[variants]]
+id = "roe:sub:kalashtar_monk"
+name = "Kalashtar Monk"
+target_class = "Monk"
+kind = "substitution"
+replaces = ["Flurry of Blows (1st-level base)", "2nd-level Monk Bonus Feat", "Standard Wholeness of Body (augmented)"]
+add_class_skills = ["Autohypnosis", "Knowledge (Psionics)"]
+grants = [
+  { level = 1, name = "Psychic Insight", summary = "Su: Free action 1/round spend 1 PP to gain +2 insight bonus on grapple checks for 1 round OR spend 2 PP to increase Stunning Fist save DC by +2 for 1 round (replaces 1st-level Flurry of Blows; if you do not take 2nd/7th substitution, Flurry of Blows unlocks delayed or remains traded)." },
+  { level = 2, name = "Psionic Bonus Feat", summary = "Ex: Select any Psionic feat for which you meet the prerequisites in place of the standard 2nd-level Monk bonus feat." },
+  { level = 7, name = "Psionic Wholeness of Body", summary = "Su: Augment Wholeness of Body by spending up to Monk level PP when activating it, healing an additional 2 HP per PP spent." },
+]
+summary = "Req: Kalashtar. Substitution levels at 1st, 2nd, and 7th add Autohypnosis and Knowledge (Psionics) as class skills and trade Flurry of Blows and the 2nd-level Monk feat for PP-fueled Psychic Insight (+grapple/+Stunning Fist DC), a bonus Psionic feat, and PP-augmented Wholeness of Body."
+page = 124
+
+[[variants]]
+id = "roe:sub:kalashtar_soulknife"
+name = "Kalashtar Soulknife"
+target_class = "Soulknife"
+kind = "substitution"
+replaces = ["Wild Talent", "3rd-level Psychic Strike +1d8 increment", "Speed of Thought"]
+add_class_skills = ["Disguise", "Knowledge (The Planes)", "TYPE.Perform"]
+grants = [
+  { level = 1, name = "Align Mind Blade (Good / Holy)", summary = "Su: Spend 1 PP when materializing your mind blade to make it good-aligned for overcoming DR for 1 min/level; at 10th+ Soulknife level, spending 3 PP imbues it with the holy property (+2d6 vs. evil) for 1 min (replaces redundant Wild Talent)." },
+  { level = 3, name = "Purifying Strike", summary = "Su: Expend Psychic Strike and spend 3 PP on a melee mind blade hit to subject mind-affecting spells/powers on the target to targeted dispel psionics / dispel magic (check 1d20 + Soulknife level, max +10, vs. DC 11 + effect CL/ML; delays Psychic Strike progression by 1d8)." },
+  { level = 6, name = "Stand Fast (+2 Dodge AC)", summary = "Ex: While psionically focused, gain a +2 dodge bonus to AC during any round in which you move no more than 5 feet (replaces Speed of Thought)." },
+]
+summary = "Req: Kalashtar. Substitution levels at 1st, 3rd, and 6th add Disguise, Knowledge (The Planes), and Perform, trading Wild Talent, one Psychic Strike die, and Speed of Thought for Good/Holy Align Mind Blade, mind-cleansing Purifying Strike, and +2 dodge Stand Fast."
+page = 125
+
+[[variants]]
+id = "roe:sub:kalashtar_telepath"
+name = "Kalashtar Telepath"
+target_class = "Psion"
+kind = "substitution"
+replaces = ["1st-level Psion Bonus Feat", "3rd-level new Power Known", "5th-level Psion Bonus Feat"]
+add_class_skills = ["Intimidate"]
+spellcaster_advance = true
+grants = [
+  { level = 1, name = "Telepathic Talent", summary = "Ps: Racial mindlink becomes usable class level/day at ML = character level, and Telepathy powers that allow willing targets or mindlink synergy manifest at +1 manifester level (replaces 1st-level Psion bonus feat)." },
+  { level = 3, name = "Compound Psicrystal", summary = "Ex: Gain Psicrystal Affinity as a bonus feat (or upgrade existing psicrystal) housing two personality fragments simultaneously, granting both personalities' master bonuses at once (replaces 1 power known gained at 3rd level)." },
+  { level = 5, name = "Extra Telepathy Powers Known", summary = "Ex: Learn 2 additional Telepathy powers of up to 2nd level (replaces 5th-level Psion bonus feat)." },
+]
+summary = "Req: Kalashtar, Telepath (Telepathy) discipline. Substitution levels at 1st, 3rd, and 5th add Intimidate as a class skill and trade 1st/5th bonus feats and one 3rd-level power known for Telepathic Talent, a dual-personality Compound Psicrystal, and 2 bonus Telepathy powers."
+page = 125
+
+[[variants]]
+id = "roe:sub:shifter_druid"
+name = "Shifter Druid"
+target_class = "Druid"
+kind = "substitution"
+replaces = ["Animal Companion", "Resist Nature's Lure", "Wild Shape (delayed/traded for Wild Shifting)"]
+add_class_skills = ["Balance", "Climb", "Jump"]
+spellcaster_advance = true
+grants = [
+  { level = 1, name = "Beast Spirit", summary = "Su: Bond an incorporeal beast spirit instead of an Animal Companion: grants Alertness + 60-ft. Wild Empathy at 1st, +2 enhancement to Str/Dex/Con while shifting at 4th (+4 at 12th), swift-action metamagic/spell-recall aid at 8th, swift-action shifting at 12th, and simultaneous multi-spirit summons at 16th." },
+  { level = 4, name = "Reckless Nature (+2 Init/Reflex, -2 Will)", summary = "Ex: Gain +2 racial bonus on Initiative checks and Reflex saves, at a -2 penalty on Will saves (replaces Resist Nature's Lure)." },
+  { level = 5, name = "Wild Shifting & Transfer Spirit", summary = "Su: Gain +1 daily shifting use (plus +1 every 5 Druid levels thereafter), add Wis mod to shifting duration rounds, and increase shifter natural weapon damage by +1 size at 8th (+2 sizes at 15th); at 6th+ transfer Beast Spirit bonuses to summoned animals (replaces Wild Shape)." },
+]
+summary = "Req: Shifter. Substitution levels at 1st, 4th, and 5th add Balance, Climb, and Jump as class skills and replace Animal Companion, Resist Nature's Lure, and Wild Shape with a scaling Beast Spirit, Reckless Nature (+2 Init/Reflex, -2 Will), and Wild Shifting."
+page = 126
+
+[[variants]]
+id = "roe:sub:shifter_ranger"
+name = "Shifter Ranger"
+target_class = "Ranger"
+kind = "substitution"
+replaces = ["Charisma-based Wild Empathy", "Animal Companion Share Spells", "Evasion"]
+add_class_skills = ["Balance"]
+grants = [
+  { level = 1, name = "Instinctive Wild Empathy (Wis-Based)", summary = "Ex: Apply your Wisdom modifier instead of your Charisma modifier on all Wild Empathy checks." },
+  { level = 4, name = "Share Shifting", summary = "Su: Whenever you shift while your Animal Companion is within 30 ft., your companion also gains your primary shifter trait's ability bonus and movement/natural armor/sensory benefits for the shift's duration (replaces Share Spells)." },
+  { level = 9, name = "Enhanced Shifting (+2 Secondary Stat)", summary = "Ex: Whenever you shift, gain an additional +2 bonus to Strength, Dexterity, or Constitution (choosing one physical score not already boosted by your primary shifter trait; replaces Evasion)." },
+]
+summary = "Req: Shifter. Substitution levels at 1st, 4th, and 9th add Balance as a class skill, key Wild Empathy off Wisdom, share shifting benefits with your Animal Companion within 30 ft., and grant +2 to a second physical stat while shifting in place of Evasion."
+page = 128
+
+[[variants]]
+id = "roe:sub:shifter_wilder"
+name = "Shifter Wilder"
+target_class = "Wilder"
+kind = "substitution"
+replaces = ["Standard Wilder power list restriction", "Elude Touch", "8th-level Surging Euphoria +1->+2 upgrade"]
+add_class_skills = ["Handle Animal", "Survival"]
+spellcaster_advance = true
+grants = [
+  { level = 1, name = "Wild Psychometabolism", summary = "Ex: Treat all Egoist (Psychometabolism) discipline powers as Wilder powers when learning new powers known." },
+  { level = 4, name = "Savage Renewal", summary = "Su: Immediately regain temporary power points equal to your highest-level power known whenever you activate racial shifting (lasts until shifting ends; replaces Elude Touch)." },
+  { level = 8, name = "Euphoric Shifting", summary = "Ex: Rounds spent under Surging Euphoria do not count against your daily shifting round duration limit (replaces the 8th-level increase of Surging Euphoria from +1 to +2)." },
+]
+summary = "Req: Shifter. Substitution levels at 1st, 4th, and 8th add Handle Animal and Survival as class skills, unlock the Egoist Psychometabolism list, grant temporary PP on shifting (Savage Renewal), and pause shifting duration decay during Surging Euphoria."
+page = 129
+
+[[variants]]
+id = "roe:sub:warforged_artificer"
+name = "Warforged Artificer"
+target_class = "Artificer"
+kind = "substitution"
+replaces = ["Artificer Knowledge", "Craft Homunculus", "Retain Essence"]
+spellcaster_advance = true
+grants = [
+  { level = 1, name = "Infuse Self (+1 CL)", summary = "Ex: Cast infusions targeting your own body, composite plating, or embedded/attached warforged components at +1 caster level (replaces Artificer Knowledge)." },
+  { level = 4, name = "Tools of War", summary = "Su: Infusions cast on constructs, living constructs, magic weapons, shields, or armor also repair HP equal to your Cha bonus (min 1); craft reserve points spent crafting magic arms, armor, constructs, or warforged components count double (replaces Craft Homunculus)." },
+  { level = 5, name = "Craft Weapon Familiar", summary = "Ex: Imbue a masterwork melee weapon (1,000 gp + 100 XP) into an intelligent magic weapon familiar with scaling Int, speech/telepathy, alertness, share infusions, and construct HP durability (replaces Retain Essence)." },
+]
+summary = "Req: Warforged. Substitution levels at 1st, 4th, and 5th trade Artificer Knowledge, Craft Homunculus, and Retain Essence for +1 CL on self-infusions (Infuse Self), construct/equipment healing + doubled craft reserve efficiency (Tools of War), and an intelligent Weapon Familiar."
+page = 129
+
+[[variants]]
+id = "roe:sub:warforged_fighter"
+name = "Warforged Fighter"
+target_class = "Fighter"
+kind = "substitution"
+replaces = ["1st-level Fighter Bonus Feat", "2nd-level Fighter Bonus Feat", "4th-level Fighter Bonus Feat"]
+override_hit_die = 12
+grants = [
+  { level = 1, name = "Battle Hardened (+3 Init & Saves vs. Fear)", summary = "Ex: Gain d12 Hit Die at substitution levels and a +3 bonus on Initiative checks and Will saves against fear effects (replaces 1st-level Fighter bonus feat)." },
+  { level = 2, name = "Bonus Warforged Feat", summary = "Ex: Gain d12 Hit Die and select any Warforged feat for which you meet the prerequisites (replaces 2nd-level Fighter bonus feat)." },
+  { level = 4, name = "Body as Weapon (+2 Slam & Attached Weapon Damage)", summary = "Ex: Gain d12 Hit Die and +2 bonus on damage rolls with warforged slam/bite/spiked body attacks and attached weapon components such as armblades and battlefists (replaces 4th-level Fighter bonus feat)." },
+]
+summary = "Req: Warforged. Substitution levels at 1st, 2nd, and 4th upgrade Hit Die to d12 and trade 1st/2nd/4th Fighter bonus feats for Battle Hardened (+3 Init & fear saves), a Bonus Warforged Feat, and Body as Weapon (+2 slam/attached weapon damage)."
+page = 130
+
+[[variants]]
+id = "roe:sub:warforged_paladin"
+name = "Warforged Paladin"
+target_class = "Paladin"
+kind = "substitution"
+replaces = ["Standard Smite Evil (expanded)", "Divine Grace", "Lay on Hands", "Divine Health"]
+add_class_skills = ["Craft", "Knowledge (Arcana)"]
+override_hit_die = 12
+grants = [
+  { level = 1, name = "Smite Construct", summary = "Su: Gain d12 Hit Die at substitution levels; expend daily Smite Evil attempts to smite any construct (+Cha mod attack, +Paladin level damage) regardless of its alignment." },
+  { level = 2, name = "Durable Will (Con to Will) & Repair Damage", summary = "Su/Sp: Gain d12 Hit Die; add your Constitution bonus (if positive) to Will saves instead of Divine Grace, and repair Paladin level x Con bonus HP/day on constructs/living constructs (heals living creatures at half efficiency, does not harm undead; replaces Lay on Hands)." },
+  { level = 3, name = "Immunity to Stunning", summary = "Ex: Gain d12 Hit Die and complete immunity to stunning effects (replaces redundant Divine Health)." },
+]
+summary = "Req: Warforged. Substitution levels at 1st, 2nd, and 3rd upgrade Hit Die to d12 and trade Divine Grace, Lay on Hands, and Divine Health for Smite Construct, Con-to-Will Durable Will, Con-scaled Repair Damage, and Immunity to Stunning."
+page = 130

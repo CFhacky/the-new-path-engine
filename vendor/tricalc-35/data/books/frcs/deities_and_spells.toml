@@ -1,0 +1,974 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Forgotten Realms Campaign Setting — Deities, Spells & Spell Lists
+#   - Chapter 7: Faerunian, Mulhorandi, Drow, Dwarven, Elven & Orc Pantheons (77)
+#   - Chapter 3: FRCS-Named Spells (5, pp. 66–74)
+#   - Chapters 1 & 3: Harper Scout & Domain Spell List Extensions (31)
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - Deities canonically defined in prior books and omitted here:
+#     * `phb`: Corellon Larethian, Garl Glittergold, Gruumsh, Moradin, Yondalla
+#     * `complete_divine`: Callarduran Smoothhands, Deep Sashelas, Laduguer, Lolth, Tiamat
+#     * `stormwrack`: Ishtishia (Istishia), Umberlee, Valkur
+#     * `frostburn`: Auril, Ulutiu
+#     * `lords_of_madness`: Ghaunadaur
+#     * `races_of_stone`: Abbathor, Baervan Wildwanderer, Baravar Cloakshadow,
+#       Berronar Truesilver, Clanggedin Silverbeard, Dugmaren Brightmantle,
+#       Dumathoin, Flandal Steelskin, Gaerdal Ironhand, Segojan Earthcaller,
+#       Thard Harr, Urdlen, Vergadain
+#     * `races_of_the_wild`: Aerdrie Faenya, Arvoreen, Brandobaris, Cyrrollalee,
+#       Erevan Ilesere, Fenmarel Mestarine, Hanali Celanil, Labelas Enoreth,
+#       Rillifane Rallathil, Sehanine Moonbow, Sheela Peryroyl,
+#       Solonor Thelandira, Urogalan
+#   - All 34 FRCS non-core Cleric domains (Cavern, Charm, Craft, Darkness, Drow,
+#     Dwarf, Elf, Family, Fate, Gnome, Halfling, Hatred, Illusion, Mentalism,
+#     Metal, Moon, Nobility, Ocean, Orc, Planning, Portal, Renewal, Retribution,
+#     Rune, Scalykind, Slime, Spell, Spider, Storm, Suffering, Time, Trade,
+#     Tyranny, Undeath) are canonically defined in `spell_compendium` and
+#     omitted here to prevent duplicate domain IDs.
+#   - FRCS Chapter 3 spells reprinted verbatim in `spell_compendium` or `phb`
+#     are omitted here; the 5 FRCS-named wizard/portal spells from `_frcs.pcc`
+#     are authored below.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Faerunian Pantheon (51 Deities, pp. 234–257)
+# ------------------------------------------------------------------------------
+
+[[deities]]
+id = "Akadi"
+name = "Akadi"
+alignment = "TN"
+domains = ["Air", "Illusion", "Travel", "Trickery"]
+favored_weapon = "Heavy Flail"
+pantheon = "Faerunian"
+page = 234
+
+[[deities]]
+id = "Azuth"
+name = "Azuth"
+alignment = "LN"
+domains = ["Illusion", "Knowledge", "Law", "Magic", "Spell"]
+favored_weapon = "Quarterstaff"
+pantheon = "Faerunian"
+page = 236
+
+[[deities]]
+id = "Bane"
+name = "Bane"
+alignment = "LE"
+domains = ["Destruction", "Evil", "Hatred", "Law", "Tyranny"]
+favored_weapon = "Morningstar"
+pantheon = "Faerunian"
+page = 236
+
+[[deities]]
+id = "Beshaba"
+name = "Beshaba"
+alignment = "CE"
+domains = ["Chaos", "Evil", "Fate", "Luck", "Trickery"]
+favored_weapon = "Scourge"
+pantheon = "Faerunian"
+page = 234
+
+[[deities]]
+id = "Chauntea"
+name = "Chauntea"
+alignment = "NG"
+domains = ["Animal", "Earth", "Good", "Plant", "Protection", "Renewal"]
+favored_weapon = "Scythe"
+pantheon = "Faerunian"
+page = 238
+
+[[deities]]
+id = "Cyric"
+name = "Cyric"
+alignment = "CE"
+domains = ["Chaos", "Destruction", "Evil", "Illusion", "Trickery"]
+favored_weapon = "Longsword"
+pantheon = "Faerunian"
+page = 238
+
+[[deities]]
+id = "Deneir"
+name = "Deneir"
+alignment = "NG"
+domains = ["Good", "Knowledge", "Protection", "Rune"]
+favored_weapon = "Dagger"
+pantheon = "Faerunian"
+page = 234
+
+[[deities]]
+id = "Eldath"
+name = "Eldath"
+alignment = "NG"
+domains = ["Family", "Good", "Plant", "Protection", "Water"]
+favored_weapon = "Net"
+pantheon = "Faerunian"
+page = 234
+
+[[deities]]
+id = "Finder Wyvernspur"
+name = "Finder Wyvernspur"
+alignment = "CN"
+domains = ["Chaos", "Charm", "Renewal", "Scalykind"]
+favored_weapon = "Bastard Sword"
+pantheon = "Faerunian"
+page = 234
+
+[[deities]]
+id = "Garagos"
+name = "Garagos"
+alignment = "CN"
+domains = ["Chaos", "Destruction", "Strength", "War"]
+favored_weapon = "Longsword"
+pantheon = "Faerunian"
+page = 234
+
+[[deities]]
+id = "Gargauth"
+name = "Gargauth"
+alignment = "LE"
+domains = ["Charm", "Evil", "Law", "Trickery"]
+favored_weapon = "Dagger"
+pantheon = "Faerunian"
+page = 234
+
+[[deities]]
+id = "Gond"
+name = "Gond"
+alignment = "TN"
+domains = ["Craft", "Earth", "Fire", "Knowledge", "Metal", "Planning"]
+favored_weapon = "Warhammer"
+pantheon = "Faerunian"
+page = 240
+
+[[deities]]
+id = "Grumbar"
+name = "Grumbar"
+alignment = "TN"
+domains = ["Cavern", "Earth", "Metal", "Time"]
+favored_weapon = "Warhammer"
+pantheon = "Faerunian"
+page = 234
+
+[[deities]]
+id = "Gwaeron Windstorm"
+name = "Gwaeron Windstorm"
+alignment = "NG"
+domains = ["Animal", "Good", "Knowledge", "Plant", "Travel"]
+favored_weapon = "Greatsword"
+pantheon = "Faerunian"
+page = 234
+
+[[deities]]
+id = "Helm"
+name = "Helm"
+alignment = "LN"
+domains = ["Law", "Planning", "Protection", "Strength"]
+favored_weapon = "Bastard Sword"
+pantheon = "Faerunian"
+page = 241
+
+[[deities]]
+id = "Hoar"
+name = "Hoar"
+alignment = "LN"
+domains = ["Fate", "Law", "Retribution", "Travel"]
+favored_weapon = "Javelin"
+pantheon = "Faerunian"
+page = 234
+
+[[deities]]
+id = "Ilmater"
+name = "Ilmater"
+alignment = "LG"
+domains = ["Good", "Healing", "Law", "Strength", "Suffering"]
+favored_weapon = "Unarmed Strike"
+pantheon = "Faerunian"
+page = 242
+
+[[deities]]
+id = "Jergal"
+name = "Jergal"
+alignment = "LN"
+domains = ["Fate", "Law", "Repose", "Rune", "Suffering"]
+favored_weapon = "Scythe"
+pantheon = "Faerunian"
+page = 234
+
+[[deities]]
+id = "Kelemvor"
+name = "Kelemvor"
+alignment = "LN"
+domains = ["Fate", "Law", "Protection", "Repose", "Travel"]
+favored_weapon = "Bastard Sword"
+pantheon = "Faerunian"
+page = 243
+
+[[deities]]
+id = "Kossuth"
+name = "Kossuth"
+alignment = "TN"
+domains = ["Destruction", "Fire", "Renewal", "Suffering"]
+favored_weapon = "Spiked Chain"
+pantheon = "Faerunian"
+page = 243
+
+[[deities]]
+id = "Lathander"
+name = "Lathander"
+alignment = "NG"
+domains = ["Good", "Nobility", "Protection", "Renewal", "Strength", "Sun"]
+favored_weapon = "Heavy Mace"
+pantheon = "Faerunian"
+page = 244
+
+[[deities]]
+id = "Lliira"
+name = "Lliira"
+alignment = "CG"
+domains = ["Chaos", "Charm", "Family", "Good", "Travel"]
+favored_weapon = "Shuriken"
+pantheon = "Faerunian"
+page = 234
+
+[[deities]]
+id = "Loviatar"
+name = "Loviatar"
+alignment = "LE"
+domains = ["Evil", "Law", "Retribution", "Strength", "Suffering"]
+favored_weapon = "Scourge"
+pantheon = "Faerunian"
+page = 234
+
+[[deities]]
+id = "Lurue"
+name = "Lurue"
+alignment = "CG"
+domains = ["Animal", "Chaos", "Good", "Healing"]
+favored_weapon = "Shortspear"
+pantheon = "Faerunian"
+page = 234
+
+[[deities]]
+id = "Malar"
+name = "Malar"
+alignment = "CE"
+domains = ["Animal", "Chaos", "Evil", "Moon", "Strength"]
+favored_weapon = "Claw Bracer"
+pantheon = "Faerunian"
+page = 245
+
+[[deities]]
+id = "Mask"
+name = "Mask"
+alignment = "NE"
+domains = ["Darkness", "Evil", "Luck", "Trickery"]
+favored_weapon = "Longsword"
+pantheon = "Faerunian"
+page = 246
+
+[[deities]]
+id = "Mielikki"
+name = "Mielikki"
+alignment = "NG"
+domains = ["Animal", "Good", "Plant", "Travel"]
+favored_weapon = "Scimitar"
+pantheon = "Faerunian"
+page = 246
+
+[[deities]]
+id = "Milil"
+name = "Milil"
+alignment = "NG"
+domains = ["Charm", "Good", "Knowledge", "Nobility"]
+favored_weapon = "Rapier"
+pantheon = "Faerunian"
+page = 234
+
+[[deities]]
+id = "Mystra"
+name = "Mystra"
+alignment = "NG"
+domains = ["Good", "Illusion", "Knowledge", "Magic", "Rune", "Spell"]
+favored_weapon = "Shuriken"
+pantheon = "Faerunian"
+page = 247
+
+[[deities]]
+id = "Nobanion"
+name = "Nobanion"
+alignment = "LG"
+domains = ["Animal", "Good", "Law", "Nobility"]
+favored_weapon = "Heavy Pick"
+pantheon = "Faerunian"
+page = 234
+
+[[deities]]
+id = "Oghma"
+name = "Oghma"
+alignment = "TN"
+domains = ["Charm", "Knowledge", "Luck", "Travel", "Trickery"]
+favored_weapon = "Longsword"
+pantheon = "Faerunian"
+page = 248
+
+[[deities]]
+id = "Red Knight"
+name = "Red Knight"
+alignment = "LN"
+domains = ["Law", "Nobility", "Planning", "War"]
+favored_weapon = "Longsword"
+pantheon = "Faerunian"
+page = 234
+
+[[deities]]
+id = "Savras"
+name = "Savras"
+alignment = "LN"
+domains = ["Fate", "Knowledge", "Law", "Magic", "Spell"]
+favored_weapon = "Dagger"
+pantheon = "Faerunian"
+page = 234
+
+[[deities]]
+id = "Selune"
+name = "Selune"
+alignment = "CG"
+domains = ["Chaos", "Good", "Moon", "Protection", "Travel"]
+favored_weapon = "Heavy Mace"
+pantheon = "Faerunian"
+page = 249
+
+[[deities]]
+id = "Shar"
+name = "Shar"
+alignment = "NE"
+domains = ["Cavern", "Darkness", "Evil", "Knowledge"]
+favored_weapon = "Chakram"
+pantheon = "Faerunian"
+page = 249
+
+[[deities]]
+id = "Sharess"
+name = "Sharess"
+alignment = "CG"
+domains = ["Chaos", "Charm", "Good", "Travel", "Trickery"]
+favored_weapon = "Claw Bracer"
+pantheon = "Faerunian"
+page = 234
+
+[[deities]]
+id = "Shaundakul"
+name = "Shaundakul"
+alignment = "CN"
+domains = ["Air", "Chaos", "Portal", "Protection", "Trade", "Travel"]
+favored_weapon = "Greatsword"
+pantheon = "Faerunian"
+page = 250
+
+[[deities]]
+id = "Shiallia"
+name = "Shiallia"
+alignment = "NG"
+domains = ["Animal", "Good", "Plant", "Renewal"]
+favored_weapon = "Quarterstaff"
+pantheon = "Faerunian"
+page = 234
+
+[[deities]]
+id = "Siamorphe"
+name = "Siamorphe"
+alignment = "LN"
+domains = ["Knowledge", "Law", "Nobility", "Planning"]
+favored_weapon = "Light Mace"
+pantheon = "Faerunian"
+page = 234
+
+[[deities]]
+id = "Silvanus"
+name = "Silvanus"
+alignment = "TN"
+domains = ["Animal", "Plant", "Protection", "Renewal", "Water"]
+favored_weapon = "Maul"
+pantheon = "Faerunian"
+page = 251
+
+[[deities]]
+id = "Sune"
+name = "Sune"
+alignment = "CG"
+domains = ["Chaos", "Charm", "Good", "Protection"]
+favored_weapon = "Whip"
+pantheon = "Faerunian"
+page = 251
+
+[[deities]]
+id = "Talona"
+name = "Talona"
+alignment = "CE"
+domains = ["Chaos", "Destruction", "Evil", "Suffering"]
+favored_weapon = "Unarmed Strike"
+pantheon = "Faerunian"
+page = 234
+
+[[deities]]
+id = "Talos"
+name = "Talos"
+alignment = "CE"
+domains = ["Chaos", "Destruction", "Evil", "Fire", "Storm"]
+favored_weapon = "Spear"
+pantheon = "Faerunian"
+page = 252
+
+[[deities]]
+id = "Tempus"
+name = "Tempus"
+alignment = "CN"
+domains = ["Chaos", "Protection", "Strength", "War"]
+favored_weapon = "Battleaxe"
+pantheon = "Faerunian"
+page = 252
+
+[[deities]]
+id = "Torm"
+name = "Torm"
+alignment = "LG"
+domains = ["Good", "Healing", "Law", "Protection", "Strength"]
+favored_weapon = "Greatsword"
+pantheon = "Faerunian"
+page = 253
+
+[[deities]]
+id = "Tymora"
+name = "Tymora"
+alignment = "CG"
+domains = ["Chaos", "Good", "Luck", "Protection", "Travel"]
+favored_weapon = "Shuriken"
+pantheon = "Faerunian"
+page = 254
+
+[[deities]]
+id = "Tyr"
+name = "Tyr"
+alignment = "LG"
+domains = ["Good", "Knowledge", "Law", "Retribution", "War"]
+favored_weapon = "Longsword"
+pantheon = "Faerunian"
+page = 254
+
+[[deities]]
+id = "Ubtao"
+name = "Ubtao"
+alignment = "TN"
+domains = ["Planning", "Plant", "Protection", "Scalykind"]
+favored_weapon = "Heavy Pick"
+pantheon = "Faerunian"
+page = 234
+
+[[deities]]
+id = "Uthgar"
+name = "Uthgar"
+alignment = "CN"
+domains = ["Animal", "Chaos", "Retribution", "Strength", "War"]
+favored_weapon = "Battleaxe"
+pantheon = "Faerunian"
+page = 256
+
+[[deities]]
+id = "Velsharoon"
+name = "Velsharoon"
+alignment = "NE"
+domains = ["Death", "Evil", "Magic", "Undeath"]
+favored_weapon = "Quarterstaff"
+pantheon = "Faerunian"
+page = 234
+
+[[deities]]
+id = "Waukeen"
+name = "Waukeen"
+alignment = "TN"
+domains = ["Knowledge", "Protection", "Trade", "Travel"]
+favored_weapon = "Nunchaku"
+pantheon = "Faerunian"
+page = 257
+
+# ------------------------------------------------------------------------------
+# Section 2: Mulhorandi Pantheon (10 Deities, p. 235)
+# ------------------------------------------------------------------------------
+
+[[deities]]
+id = "Anhur"
+name = "Anhur"
+alignment = "CG"
+domains = ["Chaos", "Good", "Storm", "Strength", "War"]
+favored_weapon = "Falchion"
+pantheon = "Mulhorandi"
+page = 235
+
+[[deities]]
+id = "Geb"
+name = "Geb"
+alignment = "TN"
+domains = ["Cavern", "Craft", "Earth", "Protection"]
+favored_weapon = "Quarterstaff"
+pantheon = "Mulhorandi"
+page = 235
+
+[[deities]]
+id = "Hathor"
+name = "Hathor"
+alignment = "NG"
+domains = ["Family", "Fate", "Good", "Moon"]
+favored_weapon = "Short Sword"
+pantheon = "Mulhorandi"
+page = 235
+
+[[deities]]
+id = "Horus-Re"
+name = "Horus-Re"
+alignment = "LG"
+domains = ["Good", "Law", "Nobility", "Retribution", "Sun"]
+favored_weapon = "Khopesh"
+pantheon = "Mulhorandi"
+page = 235
+
+[[deities]]
+id = "Isis"
+name = "Isis"
+alignment = "NG"
+domains = ["Family", "Good", "Magic", "Storm", "Water"]
+favored_weapon = "Punching Dagger"
+pantheon = "Mulhorandi"
+page = 235
+
+[[deities]]
+id = "Nephthys"
+name = "Nephthys"
+alignment = "CG"
+domains = ["Chaos", "Good", "Protection", "Trade"]
+favored_weapon = "Whip"
+pantheon = "Mulhorandi"
+page = 235
+
+[[deities]]
+id = "Osiris"
+name = "Osiris"
+alignment = "LG"
+domains = ["Good", "Law", "Plant", "Repose", "Retribution"]
+favored_weapon = "Heavy Flail"
+pantheon = "Mulhorandi"
+page = 235
+
+[[deities]]
+id = "Sebek"
+name = "Sebek"
+alignment = "NE"
+domains = ["Animal", "Evil", "Scalykind", "Water"]
+favored_weapon = "Lance"
+pantheon = "Mulhorandi"
+page = 235
+
+[[deities]]
+id = "Set"
+name = "Set"
+alignment = "LE"
+domains = ["Air", "Darkness", "Evil", "Hatred", "Law", "Magic", "Scalykind"]
+favored_weapon = "Spear"
+pantheon = "Mulhorandi"
+page = 235
+
+[[deities]]
+id = "Thoth"
+name = "Thoth"
+alignment = "TN"
+domains = ["Craft", "Knowledge", "Magic", "Rune", "Spell"]
+favored_weapon = "Quarterstaff"
+pantheon = "Mulhorandi"
+page = 235
+
+# ------------------------------------------------------------------------------
+# Section 3: Drow, Dwarven, Elven & Orc Pantheons of Faerun (16 Deities, p. 235)
+# ------------------------------------------------------------------------------
+
+[[deities]]
+id = "Eilistraee"
+name = "Eilistraee"
+alignment = "CG"
+domains = ["Chaos", "Charm", "Drow", "Elf", "Good", "Moon", "Portal"]
+favored_weapon = "Bastard Sword"
+pantheon = "Drow"
+page = 239
+
+[[deities]]
+id = "Kiaransalee"
+name = "Kiaransalee"
+alignment = "CE"
+domains = ["Chaos", "Drow", "Evil", "Retribution", "Undeath"]
+favored_weapon = "Dagger"
+pantheon = "Drow"
+page = 235
+
+[[deities]]
+id = "Selvetarm"
+name = "Selvetarm"
+alignment = "CE"
+domains = ["Chaos", "Drow", "Evil", "Spider", "War"]
+favored_weapon = "Heavy Mace"
+pantheon = "Drow"
+page = 235
+
+[[deities]]
+id = "Vhaeraun"
+name = "Vhaeraun"
+alignment = "CE"
+domains = ["Chaos", "Drow", "Evil", "Travel", "Trickery"]
+favored_weapon = "Short Sword"
+pantheon = "Drow"
+page = 235
+
+[[deities]]
+id = "Deep Duerra"
+name = "Deep Duerra"
+alignment = "LE"
+domains = ["Dwarf", "Evil", "Law", "Mentalism", "War"]
+favored_weapon = "Battleaxe"
+pantheon = "Dwarven"
+page = 235
+
+[[deities]]
+id = "Gorm Gulthyn"
+name = "Gorm Gulthyn"
+alignment = "LG"
+domains = ["Dwarf", "Good", "Law", "Protection", "War"]
+favored_weapon = "Battleaxe"
+pantheon = "Dwarven"
+page = 235
+
+[[deities]]
+id = "Haela Brightaxe"
+name = "Haela Brightaxe"
+alignment = "CG"
+domains = ["Chaos", "Dwarf", "Good", "Luck", "War"]
+favored_weapon = "Greatsword"
+pantheon = "Dwarven"
+page = 235
+
+[[deities]]
+id = "Marthammor Duin"
+name = "Marthammor Duin"
+alignment = "NG"
+domains = ["Dwarf", "Good", "Protection", "Travel"]
+favored_weapon = "Heavy Mace"
+pantheon = "Dwarven"
+page = 235
+
+[[deities]]
+id = "Sharindlar"
+name = "Sharindlar"
+alignment = "CG"
+domains = ["Chaos", "Charm", "Dwarf", "Good", "Healing", "Moon"]
+favored_weapon = "Whip"
+pantheon = "Dwarven"
+page = 235
+
+[[deities]]
+id = "Angharradh"
+name = "Angharradh"
+alignment = "CG"
+domains = ["Chaos", "Elf", "Good", "Knowledge", "Plant", "Protection", "Renewal"]
+favored_weapon = "Spear"
+pantheon = "Elven"
+page = 235
+
+[[deities]]
+id = "Shevarash"
+name = "Shevarash"
+alignment = "CN"
+domains = ["Chaos", "Elf", "Retribution", "War"]
+favored_weapon = "Longbow"
+pantheon = "Elven"
+page = 235
+
+[[deities]]
+id = "Bahgtru"
+name = "Bahgtru"
+alignment = "CE"
+domains = ["Chaos", "Evil", "Orc", "Strength"]
+favored_weapon = "Spiked Gauntlet"
+pantheon = "Orc"
+page = 235
+
+[[deities]]
+id = "Ilneval"
+name = "Ilneval"
+alignment = "NE"
+domains = ["Destruction", "Evil", "Orc", "Planning", "War"]
+favored_weapon = "Longsword"
+pantheon = "Orc"
+page = 235
+
+[[deities]]
+id = "Luthic"
+name = "Luthic"
+alignment = "NE"
+domains = ["Cavern", "Earth", "Evil", "Family", "Healing", "Orc"]
+favored_weapon = "Claw Bracer"
+pantheon = "Orc"
+page = 235
+
+[[deities]]
+id = "Shargaas"
+name = "Shargaas"
+alignment = "CE"
+domains = ["Chaos", "Darkness", "Evil", "Orc", "Trickery"]
+favored_weapon = "Short Sword"
+pantheon = "Orc"
+page = 235
+
+[[deities]]
+id = "Yurtrus"
+name = "Yurtrus"
+alignment = "NE"
+domains = ["Death", "Destruction", "Evil", "Orc", "Suffering"]
+favored_weapon = "Unarmed Strike"
+pantheon = "Orc"
+page = 235
+
+# ------------------------------------------------------------------------------
+# Section 4: FRCS-Named Spells (5, pp. 66–74)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Aganazzar's Scorcher"
+name = "Aganazzar's Scorcher"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "V, S, F (red dragon scale); 1 std; Close (5-ft.-wide fiery path to Close range); Instantaneous; Reflex half, SR Yes. Jet of roaring flame deals 1d8 fire damage per 2 caster levels (max 5d8; genericized as Scorch in Spell Compendium)."
+page = 66
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, energy = "fire", hit_point_damage = true, variable_numeric_effect = true, affects_objects = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Elminster's Evasion"
+name = "Elminster's Evasion"
+school = "Evocation"
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "V, S, M (1,500 gp gem-inlaid statuette + caster's blood), F, XP (5,000 XP); 10+ min; Personal; Until discharged; None, SR No. Contingency-style ward specifying up to six emergency triggers that instantly teleport your body/gear to a sanctuary on any plane and trigger up to two pre-cast <=4th-level spells on arrival."
+page = 69
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 1500, xp_cost = 5000, casting_time = "longer", range = "personal", duration = "Until discharged", instantaneous = false, discharged = true, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Gate Seal"
+name = "Gate Seal"
+school = "Abjuration"
+class_levels = { Bard = 6, Cleric = 6, Druid = 6, Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M (50 gp silver bar); 1 std; Close (1 gate or portal); Permanent; None, SR No. Permanently seals an active or inactive portal or gate against passage until dispelled (knock fails; chime of opening dispels only if cast below CL 15th)."
+page = 70
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 50, casting_time = "standard", range = "close", duration = "Permanent", instantaneous = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Grimwald's Graymantle"
+name = "Grimwald's Graymantle"
+school = "Necromancy"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M (bone); 1 std; Medium (1 living creature after skull-missile imbues touch/ranged touch); 1 round/level; Fortitude negates, SR Yes. Silvery-gray pall prevents the target from regaining hit points by natural healing, regeneration, fast healing, or magic for the duration (genericized as Graymantle in Spell Compendium)."
+page = 71
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, targets_creatures = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Snilloc's Snowball Swarm"
+name = "Snilloc's Snowball Swarm"
+school = "Evocation"
+descriptors = ["Cold"]
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M (ice or rock crystal chip); 1 std; Medium (10-ft.-radius burst); Instantaneous; Reflex half, SR Yes. Flurry of magical snowballs deals 2d6 cold damage at CL 3rd plus +1d6 per 2 CL beyond 3rd (max 5d6 at CL 9th; genericized as Snowball Swarm in Spell Compendium)."
+page = 74
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, energy = "cold", hit_point_damage = true, variable_numeric_effect = true, affects_objects = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+# ------------------------------------------------------------------------------
+# Section 5: Harper Scout & FRCS Domain Spell List Extensions (30, pp. 47, 66)
+# ------------------------------------------------------------------------------
+
+[[spell_list_extensions]]
+spell = "Alter Self"
+source_book = "phb"
+class_levels = { "Harper Scout" = 1 }
+page = 47
+
+[[spell_list_extensions]]
+spell = "Charm Person"
+source_book = "phb"
+class_levels = { "Harper Scout" = 1 }
+page = 47
+
+[[spell_list_extensions]]
+spell = "Comprehend Languages"
+source_book = "phb"
+class_levels = { "Harper Scout" = 1 }
+page = 47
+
+[[spell_list_extensions]]
+spell = "Disguise Self"
+source_book = "phb"
+class_levels = { "Harper Scout" = 1 }
+page = 47
+
+[[spell_list_extensions]]
+spell = "Erase"
+source_book = "phb"
+class_levels = { "Harper Scout" = 1 }
+page = 47
+
+[[spell_list_extensions]]
+spell = "Feather Fall"
+source_book = "phb"
+class_levels = { "Harper Scout" = 1 }
+page = 47
+
+[[spell_list_extensions]]
+spell = "Jump"
+source_book = "phb"
+class_levels = { "Harper Scout" = 1 }
+page = 47
+
+[[spell_list_extensions]]
+spell = "Light"
+source_book = "phb"
+class_levels = { "Harper Scout" = 1 }
+page = 47
+
+[[spell_list_extensions]]
+spell = "Message"
+source_book = "phb"
+class_levels = { "Harper Scout" = 1 }
+page = 47
+
+[[spell_list_extensions]]
+spell = "Mount"
+source_book = "phb"
+class_levels = { "Harper Scout" = 1 }
+page = 47
+
+[[spell_list_extensions]]
+spell = "Read Magic"
+source_book = "phb"
+class_levels = { "Harper Scout" = 1 }
+page = 47
+
+[[spell_list_extensions]]
+spell = "Scatterspray"
+source_book = "spell_compendium"
+class_levels = { "Harper Scout" = 1 }
+page = 47
+
+[[spell_list_extensions]]
+spell = "Sleep"
+source_book = "phb"
+class_levels = { "Harper Scout" = 1 }
+page = 47
+
+[[spell_list_extensions]]
+spell = "Spider Climb"
+source_book = "phb"
+class_levels = { "Harper Scout" = 1 }
+page = 47
+
+[[spell_list_extensions]]
+spell = "Cat's Grace"
+source_book = "phb"
+class_levels = { "Harper Scout" = 2 }
+page = 47
+
+[[spell_list_extensions]]
+spell = "Darkvision"
+source_book = "phb"
+class_levels = { "Harper Scout" = 2 }
+page = 47
+
+[[spell_list_extensions]]
+spell = "Detect Thoughts"
+source_book = "phb"
+class_levels = { "Harper Scout" = 2 }
+page = 47
+
+[[spell_list_extensions]]
+spell = "Eagle's Splendor"
+source_book = "phb"
+class_levels = { "Harper Scout" = 2 }
+domains = ["Trade"]
+page = 47
+
+[[spell_list_extensions]]
+spell = "Invisibility"
+source_book = "phb"
+class_levels = { "Harper Scout" = 2 }
+page = 47
+
+[[spell_list_extensions]]
+spell = "Knock"
+source_book = "phb"
+class_levels = { "Harper Scout" = 2 }
+page = 47
+
+[[spell_list_extensions]]
+spell = "Locate Object"
+source_book = "phb"
+class_levels = { "Harper Scout" = 2 }
+page = 47
+
+[[spell_list_extensions]]
+spell = "Magic Mouth"
+source_book = "phb"
+class_levels = { "Harper Scout" = 2 }
+page = 47
+
+[[spell_list_extensions]]
+spell = "Misdirection"
+source_book = "phb"
+class_levels = { "Harper Scout" = 2 }
+page = 47
+
+[[spell_list_extensions]]
+spell = "See Invisibility"
+source_book = "phb"
+class_levels = { "Harper Scout" = 2 }
+page = 47
+
+[[spell_list_extensions]]
+spell = "Shadow Mask"
+source_book = "spell_compendium"
+class_levels = { "Harper Scout" = 2 }
+page = 47
+
+[[spell_list_extensions]]
+spell = "Clairaudience/Clairvoyance"
+source_book = "phb"
+class_levels = { "Harper Scout" = 3 }
+page = 47
+
+[[spell_list_extensions]]
+spell = "Nondetection"
+source_book = "phb"
+class_levels = { "Harper Scout" = 3 }
+page = 47
+
+[[spell_list_extensions]]
+spell = "Suggestion"
+source_book = "phb"
+class_levels = { "Harper Scout" = 3 }
+page = 47
+
+[[spell_list_extensions]]
+spell = "Tongues"
+source_book = "phb"
+class_levels = { "Harper Scout" = 3 }
+page = 47
+
+[[spell_list_extensions]]
+spell = "Undetectable Alignment"
+source_book = "phb"
+class_levels = { "Harper Scout" = 3 }
+page = 47
