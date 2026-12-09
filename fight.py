@@ -26,12 +26,15 @@ full combat-log page with dice breakdowns). ``--count N`` runs seeds
 file (private/fighters). With those files the Rust command
 ``native/target/release/new-path-fight A B --seed N`` runs the same fight and
 prints the same text with no Python, ``+`` additions, ``@`` summons,
-``--list`` and the scripted Arik against Rilvyr pit included.
+``--list``, ``--markdown``, ``--gm`` and the scripted Arik against Rilvyr pit
+included. A sheet .json file fights there once
+``python fight.py --export-fighters --sheet PATH`` has written it.
 """
 
 import argparse
 import contextlib
 import copy
+import hashlib
 import io
 import math
 import re
@@ -525,7 +528,7 @@ def summon_list(report, called):
             for k in range(len(words), 0, -1):
                 guess = "-".join(words[:k])
                 try:
-                    with contextlib.redirect_stdout(io.StringIO()):
+                    with contextlib.redirect_stdout(_Quiet()):
                         sheet(guess, {})
                 except (SystemExit, KeyError):
                     continue
@@ -659,15 +662,20 @@ def run(side_a, side_b, seed, python=False):
         setup = None
         state, skipped = build(side_a, side_b, seed)
         planner = approach
-    if python:
-        trace, final, _ = combat_log.record(state, planner, setup=setup, step=r.step)
-        return trace, final, skipped, "Python reference"
     try:
-        trace, final, _ = combat_log.record(copy.deepcopy(state), planner, setup=setup)
-        return trace, final, skipped, "Rust kernel"
-    except kernel_bridge.Unsupported as exc:
-        trace, final, _ = combat_log.record(state, planner, setup=setup, step=r.step)
-        return trace, final, skipped, f"Python reference (the kernel refused: {exc})"
+        if python:
+            trace, final, _ = combat_log.record(state, planner, setup=setup, step=r.step)
+            return trace, final, skipped, "Python reference"
+        try:
+            trace, final, _ = combat_log.record(copy.deepcopy(state), planner, setup=setup)
+            return trace, final, skipped, "Rust kernel"
+        except kernel_bridge.Unsupported as exc:
+            trace, final, _ = combat_log.record(state, planner, setup=setup, step=r.step)
+            return trace, final, skipped, f"Python reference (the kernel refused: {exc})"
+    except combat_log.Rejected as exc:
+        # A turn with no legal declaration: stop with the rules' reasons
+        # (new-path-fight stops with the same line), not a traceback.
+        raise SystemExit(str(exc)) from None
 
 
 def winner(trace, final):
@@ -732,7 +740,8 @@ def fighter_record(name, pit_cards):
     record = dict(format=FIGHTER_FORMAT, name=name, report=copy.deepcopy(report),
                   actor=copy.deepcopy(actor), notes=dict(D35E_NOTES), printed=said.getvalue())
     card = report["card"]
-    record["no_dodge"] = not (name in CAMPAIGN or name in FILES or name in EDITIONS or "dodge" in card)
+    record["no_dodge"] = not (name in CAMPAIGN or name in FILES or name in EDITIONS
+                              or name.endswith(".json") or "dodge" in card)
     record["lethal_bindings"] = {trigger: RATIFIED[trigger](report)
                                  for trigger in card.get("lethal_triggers", {}) if trigger in RATIFIED}
     if SERVED.get(name) in (_codex_fighters.fight_sheet, codex_dnd35_subsystems.fight_sheet):
@@ -782,21 +791,71 @@ def addition_records(names=None):
     return out
 
 
+SHEETS = "sheets"
+
+
+def unlisted():
+    """(names ``sheet`` accepts that ``--list`` does not print, {alias: the
+    listed name that is the same fighter}). ``d35e_lookup`` takes any D35E
+    creature with or without ``-d35e`` (``--list`` prints one of the two), and
+    looks through every D35E creature, converted or not: a creature the import
+    does not convert stops fight.py with the reason, under both names."""
+    listed = d35e_names()
+    taken = {*CAMPAIGN, *FILES, *EDITIONS}
+    names, aliases = [], {}
+    for pack in d35e_import.CREATURE_PACKS:
+        for row in d35e_import.creatures(pack).values():
+            base = slug(row["name"])
+            if not base:
+                continue
+            for name in (base, base + "-d35e"):
+                if name in taken or name in listed or name in aliases or name in names:
+                    continue
+                # d35e_lookup(base) and d35e_lookup(base-d35e) find the same row.
+                other = base if name != base else base + "-d35e"
+                if other in listed and other not in taken:
+                    aliases[name] = other
+                else:
+                    names.append(name)
+    return names, aliases
+
+
+def export_sheets(directory, paths):
+    """One fighter file per sheet .json path, under ``sheets/`` and named by
+    the SHA-256 of the sheet file's bytes: ``new-path-fight PATH ...`` hashes
+    the file it is given and reads that fighter, so a sheet edited since is
+    refused by name, never fought as it was. Returns the files written."""
+    import json
+    directory = Path(directory)
+    (directory / SHEETS).mkdir(parents=True, exist_ok=True)
+    written = []
+    for name in paths:
+        record = fighter_record(name, {})
+        record["sheet_sha256"] = hashlib.sha256(Path(name).read_bytes()).hexdigest()
+        file = directory / SHEETS / (record["sheet_sha256"] + ".json")
+        file.write_text(json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n",
+                        encoding="utf8", newline="\n")
+        written.append(file)
+    return written
+
+
 def export_fighters(directory, only=None):
-    """One JSON file per fighter name (every name ``--list`` prints) and per
-    ``+`` addition (under ``add/``), and ``index.json`` with the ``--list``
-    text. With ``only`` (fight names, ``+`` and ``@`` allowed) just the files
-    those fights read. A fighter that does not build is listed in the index
-    with its error."""
+    """One JSON file per fighter name (every name ``--list`` prints, and
+    every other name ``sheet`` accepts: ``unlisted``) and per ``+`` addition
+    (under ``add/``), and ``index.json`` with the ``--list`` text and the
+    aliases. With ``only`` (fight names, ``+`` and ``@`` allowed) just the
+    files those fights read. A fighter that does not build is listed in the
+    index with its error."""
     import json
     directory = Path(directory)
     (directory / ADDITIONS).mkdir(parents=True, exist_ok=True)
     pit_cards = campaign()
-    index = dict(format=FIGHTER_FORMAT, fighters={}, additions={}, failed={}, python_only=(
-        "sheet .json paths, --markdown, --python, --gm, "
-        "and fights the kernel refuses: use python fight.py"))
+    index = dict(format=FIGHTER_FORMAT, fighters={}, additions={}, aliases={}, failed={}, python_only=(
+        "--python, and fights the kernel refuses: use "
+        "python fight.py. A sheet .json path: python fight.py --export-fighters --sheet PATH first"))
+    extra, aliases = unlisted()
     if only is None:
-        fighters, wanted = every_name(), None
+        fighters, wanted = every_name() + extra, None
     else:
         fighters, wanted = [], set()
         for spec in only:
@@ -828,6 +887,9 @@ def export_fighters(directory, only=None):
         file = write(name, "", lambda: fighter_record(name, pit_cards))
         if file:
             index["fighters"][name] = file
+    # A second name of an exported fighter reads that fighter's file.
+    index["aliases"] = {a: n for a, n in aliases.items()
+                        if n in index["fighters"] and a not in index["fighters"]}
     for name, record in additions.items():
         file = write(name, ADDITIONS + "/", lambda: record)
         if file:
@@ -871,14 +933,25 @@ def main(argv=None):
     p.add_argument("--export-fighters", nargs="?", const="", metavar="DIR",
                    help="write every fighter as a file for the Rust fight command "
                         "(native/target/release/new-path-fight); DIR defaults to private/fighters")
+    p.add_argument("--sheet", action="append", metavar="PATH",
+                   help="with --export-fighters: write only this sheet .json file's fighter, so "
+                        "new-path-fight PATH ... runs it (repeat for more sheets)")
     p.add_argument("--gm", action="store_true",
                    help="pause before the fight so the GM can apply table-resolved effects")
     args = p.parse_args(argv)
+    if args.sheet and args.export_fighters is None:
+        p.error("--sheet goes with --export-fighters")
     # Each run prints only its own notes (the tests call main() repeatedly).
     for notes in (D35E_NOTES, NO_DODGE, LEFT_OUT, TABLE_NOTES):
         notes.clear()
     if args.export_fighters is not None:
         directory = Path(args.export_fighters) if args.export_fighters else fighters_dir()
+        if args.sheet:
+            for file in export_sheets(directory, args.sheet):
+                print(f"written: {file}")
+            print("new-path-fight now takes " + ", ".join(args.sheet) + " as a fighter name "
+                  "(export again after editing a sheet)")
+            return 0
         index = export_fighters(directory)
         print(f"{len(index['fighters'])} fighters and {len(index['additions'])} + additions written to "
               f"{directory}, {len(index['failed'])} failed "
