@@ -61,7 +61,7 @@ Converted rows of the whole GURPS 4e Codex, as reported by `scripts/corpus_cover
 |---|---:|---:|---:|
 | gurps_creature | 472 | 20 | 386 |
 | gurps_spell | 557 | 12 | 38 |
-| gurps_trait | 474 | 7 | 12 |
+| gurps_trait | 474 | 7 | 13 |
 | gurps_gear | 204 | 151 | 153 |
 | gurps_technique | 112 | 102 | 109 |
 | gurps_skill | 263 | 262 | 263 |
@@ -70,7 +70,7 @@ The tables below come from `python scripts/importers/codex_gurps4.py --markdown`
 
 | Codex family | Rows here | Converted |
 |---|---:|---:|
-| gurps_trait | 462 | 5 |
+| gurps_trait | 462 | 6 |
 | gurps_spell | 541 | 45 |
 | gurps_creature | 452 | 376 |
 | gurps_skill | 1 | 1 |
@@ -82,35 +82,31 @@ The tables below come from `python scripts/importers/codex_gurps4.py --markdown`
 | no fight-turn effect (social, sensory, background or self-control trait) | 132 |
 | no fight-turn effect (utility spell) | 48 |
 | no fight-turn effect: Information spell | 39 |
-| needs primitive: GURPS skill modifier (the d20 skill modifier names D35E skills; GURPS native checks read no modifier) | 35 |
-| needs primitive: situational modifier | 31 |
-| needs primitive: reaction modifier | 20 |
-| needs primitive: telekinesis or mental attack | 14 |
-| needs primitive: GURPS HP, consciousness or death-check modifier | 10 |
+| needs primitive: GURPS skill modifier (the d20 skill modifier names D35E skills; GURPS native checks read no modifier) | 8 |
 | source: statblock states no attack | 8 |
-| needs primitive: regeneration and healing rate | 7 |
-| needs primitive: self-control roll | 6 |
-| needs primitive: sense or check modifier | 6 |
-| needs primitive: spellcasting power | 6 |
+| needs primitive: situational modifier | 6 |
 | needs primitive: split DR (the Ultra-Tech armor table's 12/4: the lower value against crushing; flexible, marked *) | 6 |
-| needs primitive: alternate form | 5 |
+| needs primitive: reaction modifier | 5 |
 | needs primitive: split DR (the Ultra-Tech armor table's 18/6: the lower value against crushing; flexible, marked *) | 5 |
 | needs primitive: split DR (the Ultra-Tech armor table's 24/8: the lower value against crushing; flexible, marked *) | 5 |
 | no fight-turn effect: item enchantment | 5 |
-| needs primitive: reroll of any roll | 4 |
+| needs primitive: telekinesis or mental attack | 4 |
 | no fight-turn effect: affects inanimate objects only | 4 |
 | source: statblock states no attack (basic Thrust and Swing only, no weapon) | 4 |
 | needs primitive: grapple then contest damage (Constriction Attack) | 3 |
-| needs primitive: GURPS attribute modifier (basic_move; no approved conversion to the d20 ability-score modifier) | 2 |
+| needs primitive: regeneration and healing rate | 3 |
+| needs primitive: GURPS HP, consciousness or death-check modifier | 2 |
 | needs primitive: GURPS hit-location attack (a Targeted Attack buys off the hit location penalty; the engine has no GURPS hit locations) | 2 |
 | needs primitive: a sense granted by a rule (the engine's sight senses are card fields) (sees invisible beings) | 2 |
 | needs primitive: blinding attack resisted by HT (face hit: blind 1 second per energy, then -3 to combat skills for 1d seconds) and knockback (1d per energy) | 2 |
 | needs primitive: burning damage that armor protects against (1 per second per energy of base cost, 1 to 5; 1 to 5 seconds to cast) | 2 |
-| needs primitive: insubstantial state | 2 |
 | needs primitive: per-weapon damage modifier | 2 |
+| needs primitive: reroll of any roll | 2 |
+| no fight-turn effect: -1 on long tasks | 2 |
 | no fight-turn effect: immune to seduction | 2 |
 | no fight-turn effect: reaction modifiers only | 2 |
 | needs primitive: Accuracy from Aim (+1 per level, Aiming for seconds equal to the bonus) | 1 |
+| needs primitive: Aim bonus without an Aim maneuver (full Acc with one-handed single shots, half Acc two-handed or automatic; guns and beams only) | 1 |
 | needs primitive: Aim maneuver (+1 Accuracy per level after aiming that many seconds) | 1 |
 | needs primitive: Block-only bonus (+1 to +3 to Block from an enchanted shield) | 1 |
 | needs primitive: DR and HP loss on an object (1 each per minute; 5 seconds per pound to cast) | 1 |
@@ -124,8 +120,11 @@ The tables below come from `python scripts/importers/codex_gurps4.py --markdown`
 | needs primitive: GURPS attribute modifier (+1 IQ per 4 energy, up to +5; skills, not spells) | 1 |
 | needs primitive: GURPS attribute modifier (+1 ST per 2 energy, up to +5: damage, HP and encumbrance) | 1 |
 | needs primitive: GURPS attribute modifier (+1 Will per energy, up to +5) | 1 |
+| needs primitive: GURPS attribute modifier (-1 DX in combat and hand-eye tasks, -3 on ranged attacks unless Aiming) | 1 |
+| needs primitive: GURPS attribute modifier (-1 DX in ill-fitting armor unless it is made to fit); -1 reactions, -3 Disguise or Shadowing | 1 |
 | needs primitive: GURPS attribute modifier (Heroic Feats: +1d to ST, DX or HT for 3d seconds, once per session); visions and reactions otherwise | 1 |
-| needs primitive: GURPS attribute modifier (st; no approved conversion to the d20 ability-score modifier) | 1 |
+| needs primitive: GURPS attribute modifier (ST for lifting and steady pressure such as grappling and choking, not damage or HP) | 1 |
+| needs primitive: GURPS attribute modifier (as One Eye: -1 DX in combat, -3 on ranged attacks unless Aiming) | 1 |
 | needs primitive: GURPS bleeding roll (+1 per level to HT rolls against bleeding; the deathlike trance is out of combat) | 1 |
 | needs primitive: GURPS blindness (-6 to combat skills, -10 if newly blind; no hit-location targeting) | 1 |
 | needs primitive: GURPS darkness penalty to combat (double the usual penalty, at least -3; blind at -5 or worse) | 1 |
@@ -133,15 +132,22 @@ The tables below come from `python scripts/importers/codex_gurps4.py --markdown`
 | needs primitive: GURPS darkness penalty to combat (torchlight to total darkness by base cost; light sources still work; lasts 2d days) | 1 |
 | needs primitive: GURPS darkness penalty to combat (total darkness in the area, B394; engine clouds are d20 concealment) | 1 |
 | needs primitive: GURPS grapple, takedown and pin by animated roots (DX 13, ST 4 x tree SM) each turn in the area | 1 |
+| needs primitive: GURPS injury tolerance (Diffuse, Homogenous, No Blood, No Brain, No Vitals or Unliving: wound and crippling rules, p. 380) | 1 |
 | needs primitive: GURPS mental stun (a free-action Quick Contest of Public Speaking vs. Will) | 1 |
 | needs primitive: GURPS mental stun (an IQ roll to recover) | 1 |
 | needs primitive: GURPS poison to remove (30 seconds to cast) | 1 |
 | needs primitive: GURPS skill modifier (+1 per 2 energy, up to +5, to rolls to avoid or break grapples and to resist Glue, Levitation or Paralysis) | 1 |
 | needs primitive: GURPS skill modifier (+1 to +3 weapon skill from an enchanted weapon) | 1 |
+| needs primitive: GURPS skill modifier (+3 to Climbing, Escape and Erotic Art and to break free in close combat; ignores up to -3 close-quarters penalties) | 1 |
+| needs primitive: GURPS skill modifier (+5 to Climbing, Erotic Art and Escape and to break free of grapples; ignores up to -5 close-quarters penalties) | 1 |
 | needs primitive: GURPS skill modifier (-2 per level, up to 3, to melee weapon use, climbing and catching) | 1 |
 | needs primitive: GURPS skill modifier (-2 to combat for the wallwalker and his foe) and wall movement | 1 |
 | needs primitive: GURPS skill modifier (-2 to melee, double range for ranged attacks; -3 DX in close combat when farsighted) | 1 |
 | needs primitive: GURPS skill modifier on everyone in an area (-1 to skill, including combat and spellcasting; -2 at double cost) and a visibility penalty to missiles by distance | 1 |
+| needs primitive: GURPS survival or consciousness roll modifier (+1 per level to HT rolls to avoid unconsciousness) | 1 |
+| needs primitive: GURPS survival or consciousness roll modifier (+1 per level to HT rolls to survive at -HP or below; the user collapses apparently dead when it saves him) | 1 |
+| needs primitive: GURPS survival or consciousness roll modifier (+1 to all HT rolls: consciousness, death, disease, poison) and FP recovered at twice the rate | 1 |
+| needs primitive: GURPS survival or consciousness roll modifier (-1 per level to HT rolls to survive at -HP or below, HT 3 minimum) | 1 |
 | needs primitive: GURPS vision penalty in an area (-2 per yard of storm) and blinding resisted by HT each second; Windstorm by reference | 1 |
 | needs primitive: GURPS vision penalty in an area and temperature-control aura | 1 |
 | needs primitive: HP drained to the caster from a willing or helpless subject (1 minute per 3 HP) | 1 |
@@ -150,6 +156,8 @@ The tables below come from `python scripts/importers/codex_gurps4.py --markdown`
 | needs primitive: HT roll under stress against a seizure that costs 1d minutes and 1d FP | 1 |
 | needs primitive: HT-roll penalty against disease or poison | 1 |
 | needs primitive: Ham-Fisted penalty on hand-eye-coordination tasks (one level, unless the task takes twice as long) | 1 |
+| needs primitive: Magic Resistance (Magic Susceptibility added to the caster's skill and subtracted from resistance rolls, except Missile spells) | 1 |
+| needs primitive: Magic Resistance (subtracted from the caster's skill and added to resistance rolls, except Missile spells) | 1 |
 | needs primitive: Quick Contest a mind-reading or thought-control ability must win before the subject's own resistance roll | 1 |
 | needs primitive: Sense roll modifier (+1 per 2 energy, up to +5) | 1 |
 | needs primitive: Sense roll modifier (+1 per energy, up to +5) | 1 |
@@ -169,6 +177,7 @@ The tables below come from `python scripts/importers/codex_gurps4.py --markdown`
 | needs primitive: a sense granted by a rule (the engine's sight senses are card fields) (Vibration Sense: locates objects and foes by a Sense roll) | 1 |
 | needs primitive: a sense granted by a rule (the engine's sight senses are card fields) (ignores -1 of darkness penalty per level, up to 9; none in total darkness) | 1 |
 | needs primitive: a sense granted by a rule (the engine's sight senses are card fields) (no darkness penalty against heat-emitting targets; +2 to spot them) | 1 |
+| needs primitive: a sense granted by a rule (the engine's sight senses are card fields) (no vision or combat penalties in any light; Infravision in total darkness); +3 Vision, search and Tracking | 1 |
 | needs primitive: a slam at jumping Move (and jump distance x2 per level) | 1 |
 | needs primitive: a spell stored in an arrow (Spell Arrow), whose arming time this halves | 1 |
 | needs primitive: a target's speed in the ranged speed/range modifier (top speed on straight courses only; no effect on Move or Dodge) | 1 |
@@ -185,10 +194,15 @@ The tables below come from `python scripts/importers/codex_gurps4.py --markdown`
 | needs primitive: affliction and aura damage on contact (Consume: Affliction 1, Corrosion Attack 1d; Aura) | 1 |
 | needs primitive: affliction and toxic aura (Radiation: Affliction 3, Toxic Attack 1d; Aura) | 1 |
 | needs primitive: affliction trap (a plant's vapor resisted by HT; 1 minute to cast) | 1 |
+| needs primitive: alternate form | 1 |
+| needs primitive: alternate form (10 seconds of concentration to change; HP and FP losses scale to the new form) | 1 |
 | needs primitive: alternate form (Morph) | 1 |
 | needs primitive: alternate form (animal form; the row holds the Permanent variant, 1 minute to cast) | 1 |
 | needs primitive: alternate form (another race's physical traits) | 1 |
+| needs primitive: alternate form (any living racial template within Morph's point limit) | 1 |
 | needs primitive: alternate form (switches to another racial template) | 1 |
+| needs primitive: alternate form (two-dimensional shadow: half damage from physical attacks, +50% from light; no physical attacks) | 1 |
+| needs primitive: ambient temperature (-1 Basic Speed and DX per 10 degrees below the threshold after 30 minutes of cold; HT roll or 1 HP below freezing); +2 HT against temperature | 1 |
 | needs primitive: an IQ-8 roll before any action that is not an order or routine | 1 |
 | needs primitive: an extra mental maneuver each turn (concentrate on a spell while attacking) | 1 |
 | needs primitive: area damage only while moving (1d-3 cutting per second of movement; 10 seconds to cast) | 1 |
@@ -227,17 +241,21 @@ The tables below come from `python scripts/importers/codex_gurps4.py --markdown`
 | needs primitive: binding attack (a rope or chain ties up the subject, resisted by DX) | 1 |
 | needs primitive: binding attack (ranged; grappled and rooted, -4 DX; ST equals level; Quick Contest of ST or Escape to break free) | 1 |
 | needs primitive: blade hits turned to crushing damage and the weapon unreadied (cost 1; combined with a normal defense) | 1 |
+| needs primitive: bleeding (an untreated wound bleeds its original damage every minute; impaling torso wounds bleed internally) | 1 |
 | needs primitive: blinding attack (DX-4 or Innate Attack, face at -5: -4 to combat skills next turn, -1 for the rest of the combat; only in darkness of -5 or worse) | 1 |
 | needs primitive: blinding attack resisted by HT (a trap released when the object is cracked) | 1 |
 | needs primitive: blinding attack resisted by HT (blindness and -3 DX by distance) | 1 |
 | needs primitive: blinding attack resisted by HT (face hit: blind 1 second per energy, then -3 to combat skills for 1d seconds; no injury) | 1 |
 | needs primitive: blocking spell limited to energy attacks (beams, Fireball, Lightning; cost 1; counts as a parry) | 1 |
 | needs primitive: burning damage that armor protects against (1d-1 per second in the area, 2d-2 at double cost; one minute to cast) | 1 |
+| needs primitive: catastrophic wound effects (Brittle limbs break off, Combustible, Explosive, Flammable or Unnatural by type) | 1 |
 | needs primitive: close-combat Bulk penalty for ranged weapons (the technique buys it off) | 1 |
 | needs primitive: compelled movement away from a substance within a radius (helpless if it cannot) | 1 |
 | needs primitive: conditional resistance bonus (+3 Will against mind control only when failure would betray the cause) | 1 |
 | needs primitive: cone attack (Acid Spray 1d corrosion, 1-yard cone) and binding attack (Binding 10, Engulfing) | 1 |
 | needs primitive: contact damage and DR that rise as it nears water (1d-3 burning and +1 DR up to 2d and +6) and a gaze Quick Contest of Will that mentally stuns | 1 |
+| needs primitive: control of the subject's actions (Concentrate and touch, Quick Contest of IQ against Will, +5 if the victim is fighting you; mentally stunned 1d seconds on a loss) | 1 |
+| needs primitive: control of the subject's actions (Concentrate, Quick Contest of IQ against Will at range penalties; obeyed while concentrating) | 1 |
 | needs primitive: control of the subject's actions by the caster (Mind Control, hearing-based) | 1 |
 | needs primitive: damage on a failed HT roll (1d-2; 2d to Body of Air beings) | 1 |
 | needs primitive: damage only to flaming creatures (1 point) | 1 |
@@ -256,11 +274,14 @@ The tables below come from `python scripts/importers/codex_gurps4.py --markdown`
 | needs primitive: deafness resisted by HT (everyone within 3 yards, 6 indoors) | 1 |
 | needs primitive: die-roll modifier (+1 to +3 to all the subject's rolls) that ends when it averts one serious danger, at the GM's choice | 1 |
 | needs primitive: die-roll modifier (-1 to -3 to all the subject's rolls) that ends after one notable success, at the GM's choice (2, 4 or 6 seconds to cast) | 1 |
+| needs primitive: drain (1 HP per second per level from a grappled, pinned or helpless victim; heals 1 HP per 3 drained) | 1 |
+| needs primitive: element control (an unarmed touch and IQ roll, or Concentrate and IQ roll, to shape and move matter or energy; 10 x level squared lb. or a radius of level yards) | 1 |
+| needs primitive: element creation (Concentrate and IQ roll, 2 FP per attempt; 10 x level squared lb. of solid or liquid, or gas or energy around the user) | 1 |
 | needs primitive: emanation that spares the attacker (Heat Pulse: Burning Attack 4d; Area Effect 12 yards; Costs 4 FP) | 1 |
 | needs primitive: ending stun and waking sleepers (HT roll at the caster's margin) | 1 |
 | needs primitive: ends a seizure from any source | 1 |
 | needs primitive: ends paralysis from any source (a resistance roll against an ongoing spell) | 1 |
-| needs primitive: extra limb attacks | 1 |
+| needs primitive: extra limb attacks (each arm can strike for thrust-1 crushing; extra arms in one combat maneuver; shield and weapon together) | 1 |
 | needs primitive: extra maneuver per turn (one level of Altered Time Rate for 10 seconds; the subject loses 5 FP at the end) | 1 |
 | needs primitive: extra maneuver per turn (one per level) | 1 |
 | needs primitive: facing (attacks from the sides and rear) (360-degree Vision) | 1 |
@@ -275,17 +296,22 @@ The tables below come from `python scripts/importers/codex_gurps4.py --markdown`
 | needs primitive: forced movement away from a point (as Pull, which the row does not hold; 1 energy per 2 ST; 5 seconds to cast) | 1 |
 | needs primitive: forced movement toward a point (ST twice the energy, -1 per yard, resisted by a Quick Contest of ST each second) | 1 |
 | needs primitive: fragmentation damage from a shattered object (p. B414; 1d per 2 energy) | 1 |
+| needs primitive: freeze roll when harm is imminent (HT roll, 13 or less, or mentally stunned; HT roll each second at a cumulative +1 to recover) and -2 to Fright Checks | 1 |
 | needs primitive: fright check | 1 |
+| needs primitive: fright check (+1 Will per level to Fright Checks and to resist Intimidation and fear powers; -1 per level to Intimidation against you) | 1 |
+| needs primitive: fright check (-1 Will per level to Fright Checks and to resist Intimidation and fear powers; +1 per level to Intimidation against you) | 1 |
 | needs primitive: fright check (Disturbing voices may force one) and a Will roll against Diabolical voices' orders, both at the GM's discretion | 1 |
 | needs primitive: fright check (Terror, hearing-based) | 1 |
 | needs primitive: fright check (a bonus to Fright Checks against strange creatures) and a self-control roll on meeting them | 1 |
 | needs primitive: fright check on entering and a defense modifier between natives and intruders (+1/-1); 5 minutes to cast | 1 |
-| needs primitive: grapple then contest damage | 1 |
 | needs primitive: grapple then contest damage (Constriction Attack with Wrench Limb) | 1 |
 | needs primitive: grapple then contest damage (Constriction Attack, Engulfing) | 1 |
+| needs primitive: grapple then contest damage (after a grapple, a Quick Contest of ST against the victim's higher of ST and HT each turn; damage equals the margin of victory; victim SM no larger) | 1 |
 | needs primitive: guided floating missile that explodes on command or contact (1d-1 burning per 2 energy within 1 yard, divided by 3x distance beyond) | 1 |
 | needs primitive: halved Rapid Strike and multiple-parry penalties | 1 |
-| needs primitive: hit-location DR | 1 |
+| needs primitive: hit-location DR (DR 1 per level on the eyes only, +1 per level to HT rolls against eye damage) | 1 |
+| needs primitive: hit-location targeting (no legs to strike, cannot kick); Aerial, Aquatic, Sessile, Slithers or Tracked movement | 1 |
+| needs primitive: illusion contested by IQ against Perception (Concentrate; light and sound images in a two-yard radius) | 1 |
 | needs primitive: immobilizing encasement broken by a ST roll (-1 per 1/4 inch of ice) and thermal-shock FP loss (HT roll) | 1 |
 | needs primitive: immunity to blinding (Flash and Vision-based attacks) | 1 |
 | needs primitive: immunity to corrosive and toxic contact agents | 1 |
@@ -295,23 +321,35 @@ The tables below come from `python scripts/importers/codex_gurps4.py --markdown`
 | needs primitive: immunity to psionic abilities | 1 |
 | needs primitive: immunity to telepathic powers and to spells that affect living minds | 1 |
 | needs primitive: insubstantial state (immune to physical attacks and most magic, cannot wield weapons, -5 to spells; 30 seconds to cast) | 1 |
+| needs primitive: insubstantial state (physical and energy attacks pass through both ways; psi and magic at -3; moves through solids) | 1 |
 | needs primitive: insubstantial state (striking insubstantial spirits) | 1 |
 | needs primitive: kick damage -1 per die and a two-hex body | 1 |
+| needs primitive: knockback (+1 ST to resist knockback); -1 Disguise or Shadowing, +1 Swimming | 1 |
+| needs primitive: knockback (+2 ST to resist knockback); -2 Disguise or Shadowing, +3 Swimming, HT 15 maximum | 1 |
 | needs primitive: knockback (Blocking: negates 1 yard of knockback per energy) | 1 |
 | needs primitive: knockback-only damage (1d per 2 energy each second; stream 5 yards per energy) | 1 |
 | needs primitive: knockback-only damage (2d knockback per energy; injury only to vaporous beings and swarms) | 1 |
+| needs primitive: knockdown and footing (+4 to DX rolls in combat to keep one's feet or avoid knockdown; +6 on slippery surfaces); +1 Acrobatics, Climbing and Piloting | 1 |
 | needs primitive: knockdown and footing (DX roll, or DX-3 for a severe quake, each second to keep one's feet; 30 seconds to cast) | 1 |
 | needs primitive: knockdown and footing (DX-2 per yard moved or fall) and a GURPS skill penalty in an area (-3 to melee and active defenses, -2 to other physical skills) | 1 |
 | needs primitive: knockdown and footing (DX-2 per yard or fall) and a GURPS skill penalty in an area (-3 to melee and active defenses, -2 to other physical skills; 2 seconds per yard to cast) | 1 |
 | needs primitive: knockdown roll each second (ST) with -5 to DX-based skills and -10 per yard to ranged attacks through the storm | 1 |
+| needs primitive: local mana level (one step higher per level, up to two, for the user) | 1 |
+| needs primitive: local mana level (one step lower per level, up to three, for the user; Area Effect widens it) | 1 |
 | needs primitive: melee touch spell whose damage ignores DR (1d per energy, 1 to 3; affects the undead) | 1 |
 | needs primitive: melee weapon with unlimited reach against one subject (ranged attack modifiers apply) | 1 |
 | needs primitive: missile immunity for a duration (every missile misses the subject for 1 minute; 5 energy) | 1 |
+| needs primitive: missing-limb rules (Crippled Legs: -3 to melee and unarmed combat and leg skills, Basic Move half Basic Speed; Missing Legs -6; Legless and Paraplegic) | 1 |
+| needs primitive: missing-limb rules (as One Arm; unarmed parries with the handless arm; a hook or claw is an undroppable large knife) | 1 |
+| needs primitive: missing-limb rules (no two-handed weapons, two weapons or weapon and shield; -4 on two-armed tasks such as most Wrestling) | 1 |
 | needs primitive: no movement or manipulation (Paraplegic and No Manipulators) | 1 |
+| needs primitive: no weapon use (cannot wield weapons, repair, pick locks or grasp firmly) | 1 |
+| needs primitive: no weapon use (no limbs; objects pushed with the body or head) | 1 |
 | needs primitive: off-hand penalty (-4 DX), which this removes | 1 |
 | needs primitive: pain and stun immunity (no stun, no shock penalty) | 1 |
 | needs primitive: paralysis and coma while the sun is above the horizon | 1 |
 | needs primitive: per-arm ST for damage and lifting | 1 |
+| needs primitive: psi negation (touch with an Attack maneuver, Quick Contest of Will; psionic powers off for minutes equal to the margin) | 1 |
 | needs primitive: radiation dose (10 rads per energy, 1 to 3; DX-4 or Innate Attack) | 1 |
 | needs primitive: radiation dose (a Protection Factor against it) | 1 |
 | needs primitive: radiation dose (as Radiation Jet; the dose is not in the text) | 1 |
@@ -319,16 +357,35 @@ The tables below come from `python scripts/importers/codex_gurps4.py --markdown`
 | needs primitive: radiation dose (rads per hour in an area) | 1 |
 | needs primitive: ranged attacks reflected onto the attacker for a duration (7 energy, 1 minute) | 1 |
 | needs primitive: repulsion of beings of one ethical alignment (ST worth of repulsion, as Repel) | 1 |
+| needs primitive: reroll of any roll (once per hour of play, or every 30 or 10 minutes: reroll one bad roll twice and take the best) | 1 |
 | needs primitive: resistance bonus against telepathic abilities and Communication and Empathy or Mind Control spells (+level to IQ or Will) | 1 |
+| needs primitive: resistance bonus by category (+3 or +8 to HT rolls against disease, poison or similar noxious effects and attacks using them; immunity at the top level) | 1 |
+| needs primitive: rule-granted healing rate (the engine's regeneration is a card field) (1 HP per 12 hours, hour or minute; Very Fast 1 HP per second, Extreme 10 HP per second) | 1 |
 | needs primitive: self-control roll (as a Phobia of vermin, gore and filth; Fright Check on a failure) | 1 |
 | needs primitive: self-control roll that costs the turn (Do Nothing each turn, -10 in battle; defends and counterattacks an attacker) | 1 |
 | needs primitive: self-control roll that costs the turn (each second in combat until the subject decides) | 1 |
+| needs primitive: self-control roll that costs the turn (refuse physical danger, at -5 to risk death) and a Fright Check penalty by self-control number (-4 at 6 to -1 at 15) | 1 |
+| needs primitive: self-control roll that costs the turn each turn in combat (failure: an All-Out Attack or other suicidal act) | 1 |
+| needs primitive: sense or check modifier | 1 |
+| needs primitive: sense penalty in an area (-1 per level to one sense within two yards; ten levels block it) | 1 |
+| needs primitive: shock penalty (doubled shock) and -4 to resist knockdown, stunning and torture; a Will roll not to cry out | 1 |
+| needs primitive: shock penalty (none for this trait) and +3 to HT rolls against knockdown and stunning | 1 |
+| needs primitive: situational modifier (+1 to all rolls that pertain directly to a stated cause, e.g. Slay all demons, the GM's call) | 1 |
+| needs primitive: situational modifier (+1 to all skill rolls while taking an unnecessary risk, the GM's call) and a reroll of critical failures | 1 |
+| needs primitive: situational modifier (-3 to all skill rolls when the odds seem against you, the GM's call) | 1 |
+| needs primitive: size change (+1 SM per level at 1 second per step; reach by SM, ST bought with it) | 1 |
+| needs primitive: size change (-1 SM per level at 1 second per step; Move, reach, damage, HP and DR reduced with height) | 1 |
 | needs primitive: size change (ST, HP and Basic Move x1.5 per +1 SM, +1 DR per 2 SM; 5 seconds to cast) | 1 |
 | needs primitive: size change (ST, HP and Move x2/3 per -1 SM, -1 DR per 2 SM; 5 seconds to cast) | 1 |
+| needs primitive: size modifier and reach (SM +1, +1 Basic Move); -2 Disguise or Shadowing | 1 |
+| needs primitive: size modifier and reach (SM -1, -1 Basic Move, reach 1 yard shorter); -2 Disguise or Shadowing | 1 |
 | needs primitive: skill level copied from another being (attribute+4 or skill+4, capped at the caster's skill) | 1 |
 | needs primitive: skill level copied from another being (attribute+4 or skill+4, capped at the subject's skill) | 1 |
 | needs primitive: skipped turns (Blocking: the caster leaves for 1 second per energy and reappears; Body Sense roll to act) | 1 |
 | needs primitive: skipped turns (Blocking: the subject leaves for 1 second per energy and reappears) | 1 |
+| needs primitive: spellcasting power | 1 |
+| needs primitive: spellcasting power (Magery added to IQ for spells and to spell skill; Magery 0 senses magic items) | 1 |
+| needs primitive: spellcasting power (Power Investiture added to IQ for one deity's clerical spells) | 1 |
 | needs primitive: split DR (the Ultra-Tech armor table's 6/2: the lower value against crushing; flexible, marked *) | 1 |
 | needs primitive: split DR (the Ultra-Tech armor table's 9/3: the lower value against crushing; flexible, marked *) | 1 |
 | needs primitive: stun after teleportation (HT roll; hours on a failure) | 1 |
@@ -340,6 +397,8 @@ The tables below come from `python scripts/importers/codex_gurps4.py --markdown`
 | needs primitive: summoned ally of any familiar species (no statblock in the row; seconds to cast equal the cost, 2 x (1 + SM)) | 1 |
 | needs primitive: summoned or created ally (IQ 10, ST/DX/HT 12, skill 16 with one weapon; no weapon or armor when created) | 1 |
 | needs primitive: sunlight area (its harm to sunlight-susceptible beings is their own trait's, not stated) | 1 |
+| needs primitive: supernatural infection (as Dominance, which the row does not hold, without control of the infected) | 1 |
+| needs primitive: target-dependent attack penalty (Reluctant Killer: -4 to hit a person whose face is visible, no Aim; other forms forbid or limit attacks) | 1 |
 | needs primitive: the wearer names the result of one die roll | 1 |
 | needs primitive: toxic damage (Poison Skin: Toxic Attack 2d; Aura; Resist HT-5) | 1 |
 | needs primitive: toxic damage (Spores: Toxic Attack 1d; Area Effect 4 yards; Respiratory Agent) | 1 |
@@ -352,19 +411,53 @@ The tables below come from `python scripts/importers/codex_gurps4.py --markdown`
 | needs primitive: wall that damages those crossing or touching it (1d-1 burning per 2 energy each turn) | 1 |
 | needs primitive: wall that penalizes missiles per yard crossed (-10) and knocks back those within it (2d) | 1 |
 | needs primitive: weapon created by a spell (1d burning per strike, reach 2 yards per energy) | 1 |
+| no fight-turn effect: +1 Acting to act innocent, seldom spot-checked | 1 |
 | no fight-turn effect: +1 on lengthy tasks, -3 to notice interruptions | 1 |
 | no fight-turn effect: +1 or +2 per level to Stealth | 1 |
+| no fight-turn effect: +1 per level to fine DX work, never to combat rolls | 1 |
+| no fight-turn effect: +1 reaction from co-religionists and a title | 1 |
+| no fight-turn effect: +1 reactions in social situations | 1 |
 | no fight-turn effect: +2 Basic Move for jumping per energy (1 to 3) | 1 |
 | no fight-turn effect: +2 Climbing skill per energy (1 to 3) | 1 |
 | no fight-turn effect: +2 Climbing; half Move while brachiating | 1 |
+| no fight-turn effect: +2 per level to Sense rolls to hear you, or -2 per level to Stealth | 1 |
+| no fight-turn effect: +2 reactions, -1 to IQ-based skills when alone | 1 |
 | no fight-turn effect: +2 to HT rolls for drinking | 1 |
 | no fight-turn effect: +2 to Vision, Forensics, Observation and Search rolls in UV light | 1 |
+| no fight-turn effect: +3 reactions from those who see you as helpless or in need | 1 |
 | no fight-turn effect: +3 to Body Sense and Navigation | 1 |
+| no fight-turn effect: +3 to others' Hearing over noise, +1 Intimidation when yelling | 1 |
+| no fight-turn effect: +4 Disguise, copies another's features in 10 seconds | 1 |
+| no fight-turn effect: +4 reactions, -2 to IQ-based skills when alone | 1 |
+| no fight-turn effect: +4 to hearing tasks and to Shadowing a noisy target | 1 |
+| no fight-turn effect: +4 to others' Empathy, Body Language, Psychology and lie-detecting rolls against you | 1 |
+| no fight-turn effect: +4 to smell tasks and Tracking | 1 |
+| no fight-turn effect: +4 to taste tasks | 1 |
 | no fight-turn effect: +5 Lockpicking | 1 |
+| no fight-turn effect: +5 effective HT on rolls to recover lost HP or crippling | 1 |
+| no fight-turn effect: -1 Disguise and Shadowing, +1 to others identifying or following | 1 |
 | no fight-turn effect: -1 Jumping | 1 |
+| no fight-turn effect: -1 on most Artist, Chemistry, Driving, Merchant, Piloting and Tracking rolls | 1 |
+| no fight-turn effect: -1 reactions to orders and slights | 1 |
+| no fight-turn effect: -1 to -5 reactions between you and the people you dislike | 1 |
+| no fight-turn effect: -1 to track you by scent, +1 reactions in close quarters | 1 |
+| no fight-turn effect: -1 to use or resist Influence skills | 1 |
+| no fight-turn effect: -2 or -4 to fine manipulation and social skills | 1 |
 | no fight-turn effect: -2 reactions | 1 |
 | no fight-turn effect: -2 reactions and a self-control roll | 1 |
+| no fight-turn effect: -2 reactions where it shows | 1 |
+| no fight-turn effect: -2 reactions, -4 toward strangers for a paranoid NPC | 1 |
+| no fight-turn effect: -2 to -4 reactions toward rivals | 1 |
 | no fight-turn effect: -2 to HT rolls for drinking | 1 |
+| no fight-turn effect: -2 to Will and self-control rolls at the full moon, Laziness at the new moon | 1 |
+| no fight-turn effect: -2 to creative and inventive tasks | 1 |
+| no fight-turn effect: -3 Carousing, Connoisseur, Erotic Art and Gambling, -1 to -3 reactions | 1 |
+| no fight-turn effect: -3 more to hangover penalties, three hours longer | 1 |
+| no fight-turn effect: -3 or -6 to fine DX work and Fast-Draw | 1 |
+| no fight-turn effect: -3 to HT rolls against rich food and drink | 1 |
+| no fight-turn effect: -3 to skills that rely on understanding emotion | 1 |
+| no fight-turn effect: -4 Savoir-Faire, -2 reactions, +4 to resist Sex Appeal | 1 |
+| no fight-turn effect: -4 to Hearing and to understanding speech | 1 |
 | no fight-turn effect: -5 to IQ rolls off the current task | 1 |
 | no fight-turn effect: 1d HP lost per 1 to 30 minutes near a substance | 1 |
 | no fight-turn effect: 2 HP lost once a day | 1 |
@@ -396,6 +489,7 @@ The tables below come from `python scripts/importers/codex_gurps4.py --markdown`
 | no fight-turn effect: a daily DX roll against blunders | 1 |
 | no fight-turn effect: a daily self-control roll to trick a dangerous subject | 1 |
 | no fight-turn effect: a day without food or water | 1 |
+| no fight-turn effect: a fate the GM sets in secret, no roll or modifier stated | 1 |
 | no fight-turn effect: a flower transmits what it perceives | 1 |
 | no fight-turn effect: a growing volcano over days (an hour to cast) | 1 |
 | no fight-turn effect: a habit indulged daily | 1 |
@@ -414,17 +508,27 @@ The tables below come from `python scripts/importers/codex_gurps4.py --markdown`
 | no fight-turn effect: a remote mouth that cannot bite | 1 |
 | no fight-turn effect: a remote nose | 1 |
 | no fight-turn effect: a second legal or illegal identity | 1 |
+| no fight-turn effect: a self-control roll after the battle ends, Fright Check table on a failure | 1 |
+| no fight-turn effect: a self-control roll against caution, +2 or -2 reactions | 1 |
+| no fight-turn effect: a self-control roll against cruelty, -3 reactions | 1 |
 | no fight-turn effect: a self-control roll against food | 1 |
 | no fight-turn effect: a self-control roll against losing one's temper | 1 |
 | no fight-turn effect: a self-control roll against making a romantic pass | 1 |
+| no fight-turn effect: a self-control roll against social slights, reaction penalties | 1 |
 | no fight-turn effect: a self-control roll to accept surrender or take prisoners | 1 |
 | no fight-turn effect: a self-control roll to act | 1 |
+| no fight-turn effect: a self-control roll to act rather than deliberate | 1 |
 | no fight-turn effect: a self-control roll to feed and to stop feeding | 1 |
+| no fight-turn effect: a self-control roll to notice strange things, -1 reactions to new things | 1 |
 | no fight-turn effect: a self-control roll to refuse help | 1 |
+| no fight-turn effect: a self-control roll to see through lies | 1 |
 | no fight-turn effect: a servant that cannot fight | 1 |
 | no fight-turn effect: a short-lived gate through an obstruction | 1 |
 | no fight-turn effect: a talent for animal skills and animal reactions | 1 |
 | no fight-turn effect: a talent for building and repair skills | 1 |
+| no fight-turn effect: a talent for medical skills and patient reactions | 1 |
+| no fight-turn effect: a talent for plant skills and plant reactions | 1 |
+| no fight-turn effect: a talent for wilderness skills and explorer reactions | 1 |
 | no fight-turn effect: a telepathic line through a plant | 1 |
 | no fight-turn effect: a teleport with an immediate return (as Teleport; travel) | 1 |
 | no fight-turn effect: a visual image with no physical effect | 1 |
@@ -433,6 +537,7 @@ The tables below come from `python scripts/importers/codex_gurps4.py --markdown`
 | no fight-turn effect: alerts the caster to spying on an area | 1 |
 | no fight-turn effect: always knows the absolute time | 1 |
 | no fight-turn effect: an Ally or Dependent who cannot resist the owner's Possession | 1 |
+| no fight-turn effect: an IQ roll to read people and spot lies | 1 |
 | no fight-turn effect: an NPC adversary's cost and frequency of appearance | 1 |
 | no fight-turn effect: an NPC companion's cost and frequency of appearance (the ally fights from its own sheet) | 1 |
 | no fight-turn effect: an NPC patron's cost and frequency of appearance | 1 |
@@ -529,6 +634,7 @@ The tables below come from `python scripts/importers/codex_gurps4.py --markdown`
 | no fight-turn effect: keeps moving after losing a leg; the kick is the normal kick | 1 |
 | no fight-turn effect: keeps rain off | 1 |
 | no fight-turn effect: keeps the subject clean | 1 |
+| no fight-turn effect: kills grass and insects nearby, -2 reactions | 1 |
 | no fight-turn effect: leaves no tracks and sets off no pressure plates | 1 |
 | no fight-turn effect: lends a language for a minute | 1 |
 | no fight-turn effect: lengthens an object in one dimension | 1 |
@@ -563,11 +669,13 @@ The tables below come from `python scripts/importers/codex_gurps4.py --markdown`
 | no fight-turn effect: moves through a solid material at Basic Move | 1 |
 | no fight-turn effect: moves water between two places | 1 |
 | no fight-turn effect: no combat or reaction bonus (stated) | 1 |
+| no fight-turn effect: no mathematical skills, -4 to notice being cheated | 1 |
 | no fight-turn effect: no official records | 1 |
 | no fight-turn effect: no supernatural skills or equipment | 1 |
 | no fight-turn effect: obeys programming from a master | 1 |
 | no fight-turn effect: obeys the law | 1 |
 | no fight-turn effect: one craft work of higher quality | 1 |
+| no fight-turn effect: one skill unlearnable, default at an extra -4 | 1 |
 | no fight-turn effect: one-way thought communication | 1 |
 | no fight-turn effect: passes through water and ice | 1 |
 | no fight-turn effect: passes through wood | 1 |
@@ -612,6 +720,7 @@ The tables below come from `python scripts/importers/codex_gurps4.py --markdown`
 | no fight-turn effect: reduces a spring's output | 1 |
 | no fight-turn effect: reduces carried weight | 1 |
 | no fight-turn effect: regrows a limb or eye over a month | 1 |
+| no fight-turn effect: regrows lost body parts over weeks or months | 1 |
 | no fight-turn effect: relieves a Delusion, Phobia or Compulsion for 10 minutes | 1 |
 | no fight-turn effect: removes a year of age | 1 |
 | no fight-turn effect: removes impurities and gas from the air | 1 |
@@ -671,6 +780,7 @@ The tables below come from `python scripts/importers/codex_gurps4.py --markdown`
 | no fight-turn effect: the caster senses through an animal | 1 |
 | no fight-turn effect: the caster's insubstantial viewpoint can only perceive; his body is catatonic | 1 |
 | no fight-turn effect: the disease takes its normal course, not apparent for some time (30 seconds to cast) | 1 |
+| no fight-turn effect: the effects of Stuttering (p. 157), which the row does not hold | 1 |
 | no fight-turn effect: the subject is heard at a distance | 1 |
 | no fight-turn effect: the subject moves silently | 1 |
 | no fight-turn effect: the subject remembers any path he treads | 1 |
