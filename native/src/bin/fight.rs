@@ -10,10 +10,16 @@
 //! output is `python fight.py A B --seed N` byte for byte.
 //!
 //! The fighters come from files `python fight.py --export-fighters DIR`
-//! writes (one per name in `python fight.py --list`). Left to Python: names
-//! with `+` or `@`, sheet `.json` paths, the scripted Arik against Rilvyr
-//! pit, `--markdown`, and any fight the kernel refuses (fight.py runs those
-//! on its Python reference; this command says so and stops).
+//! writes: one per name in `python fight.py --list`, one per `+` addition
+//! under `add/`, and `index.json` with the `--list` text. `A+spell` grafts
+//! the addition the way fight.py's `graft` does (the converters stay a Python
+//! build step; only their compiled rules are read here), `A+spell@creature`
+//! names what a summoning spell brings (`summon_list`), and `--list` prints
+//! the exported list. Left to Python: sheet `.json` paths, the scripted Arik
+//! against Rilvyr pit (its planner, pit.choose, reads turn internals that
+//! `turn::outlook` does not expose), `--markdown`, and any fight the kernel
+//! refuses (fight.py runs those on its Python reference; this command says
+//! so and stops).
 
 use new_path_kernel::start::{self, J};
 use new_path_kernel::turn;
@@ -42,6 +48,13 @@ struct Fighter {
     /// (creatures its summoning spells bring, its report as the summoner).
     summons: Option<(Vec<String>, J)>,
     summons_error: Option<String>,
+    /// The abilities a Codex spell, power, maneuver or feat fighter gives with `+`.
+    adds: Option<Vec<String>>,
+    /// fight.LEFT_OUT and fight.TABLE_NOTES entries its `+` additions made.
+    left_out: Vec<String>,
+    table_notes: Vec<String>,
+    /// Built with `+`: the exported summons (made for the plain name) no longer hold.
+    grafted: bool,
 }
 
 fn read_json(path: &Path) -> Result<J, String> {
@@ -52,37 +65,32 @@ fn read_json(path: &Path) -> Result<J, String> {
     Ok(v)
 }
 
-fn python_only(name: &str) -> Option<&'static str> {
-    if name.ends_with(".json") {
-        Some("a sheet .json path")
-    } else if name.contains('+') {
-        Some("a name with + (an added spell, power, maneuver or feat)")
-    } else if name.contains('@') {
-        Some("a name with @ (named summons)")
-    } else {
-        None
-    }
+/// A name the export can have written as a file.
+fn plain(name: &str) -> bool {
+    !name.is_empty() && name.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || "._-".contains(c))
+}
+
+/// Why the export left a name out (index.json's `failed`).
+fn failed(dir: &Path, name: &str) -> Option<String> {
+    let index = read_json(&dir.join("index.json")).ok()?;
+    index.get("failed")?.get(name)?.as_str().map(String::from)
 }
 
 fn load(dir: &Path, name: &str) -> Result<Fighter, String> {
-    if let Some(what) = python_only(name) {
+    if name.ends_with(".json") {
         return Err(format!(
-            "{name}: {what} is not exported for the Rust fight command; run python fight.py with the same names"
+            "{name}: a sheet .json path is not exported for the Rust fight command; run python fight.py with the same names"
         ));
     }
-    let plain = !name.is_empty()
-        && name.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || "._-".contains(c));
+    let plain = plain(name);
     let path = dir.join(format!("{name}.json"));
     if !plain || !path.is_file() {
         // The index says why a fighter was not exported.
-        let why = read_json(&dir.join("index.json"))
-            .ok()
-            .and_then(|index| index.get("failed").and_then(|f| f.get(name)).and_then(J::as_str).map(String::from));
-        return Err(match why {
+        return Err(match failed(dir, name) {
             Some(why) => format!("{name} was not exported: {why}"),
             None if dir.join("index.json").is_file() => format!(
-                "unknown fighter {name:?}: no {} (names: python fight.py --list; names with + or @ and sheet \
-                 .json paths run on python fight.py)",
+                "unknown fighter {name:?}: no {} (names: new-path-fight --list; sheet .json paths run on \
+                 python fight.py)",
                 path.display()
             ),
             None => format!(
@@ -121,7 +129,314 @@ fn load(dir: &Path, name: &str) -> Result<Fighter, String> {
         bindings: v.get("lethal_bindings").cloned().unwrap_or(J::Obj(Vec::new())),
         summons,
         summons_error: v.get("summons_error").and_then(J::as_str).map(String::from),
+        adds: v.get("adds").map(strings),
+        left_out: Vec::new(),
+        table_notes: Vec::new(),
+        grafted: false,
     })
+}
+
+// ------------------------------------------------------------ fight.graft
+
+const SCORES: [&str; 6] = ["str", "dex", "con", "int", "wis", "cha"];
+
+/// `dict(x or {})` as ordered pairs.
+fn pairs(x: Option<&J>) -> Vec<(String, J)> {
+    match x {
+        Some(J::Obj(m)) => m.clone(),
+        _ => Vec::new(),
+    }
+}
+
+/// `list(x or [])`.
+fn items(x: Option<&J>) -> Vec<J> {
+    match x {
+        Some(J::Arr(v)) => v.clone(),
+        _ => Vec::new(),
+    }
+}
+
+/// `{**first, **second}`.
+fn merged(first: Vec<(String, J)>, second: Vec<(String, J)>) -> J {
+    let mut out = J::Obj(first);
+    for (k, v) in second {
+        out.set(&k, v);
+    }
+    out
+}
+
+fn card_mut(report: &mut J) -> Result<&mut J, String> {
+    report.get_mut("card").ok_or_else(|| "a fighter file has no card".to_string())
+}
+
+/// fight.slug.
+fn slug(name: &str) -> String {
+    let mut out = String::new();
+    for c in name.to_lowercase().chars() {
+        if c.is_ascii_lowercase() || c.is_ascii_digit() {
+            out.push(c);
+        } else if !out.ends_with('-') {
+            out.push('-');
+        }
+    }
+    out.trim_matches('-').to_string()
+}
+
+/// fight.first_or_last: added abilities go first in the fighter's order,
+/// except ones that take more than a round to cast, which go last.
+fn first_or_last(policy: Vec<J>, added: &[String], rules: Option<&J>) -> J {
+    let slow = |k: &str| {
+        rules
+            .and_then(|r| r.get(k))
+            .and_then(|rule| rule.get("seconds"))
+            .is_some_and(|s| matches!(s, J::Num(n) if n.as_f64().is_some_and(|f| f > 1.0)))
+    };
+    let mut out: Vec<J> = added.iter().filter(|k| !slow(k)).map(|k| J::s(k)).collect();
+    out.extend(policy);
+    out.extend(added.iter().filter(|k| slow(k)).map(|k| J::s(k)));
+    J::Arr(out)
+}
+
+/// fight._add_rule: one compiled rule on a fighter, first in its policy,
+/// with a pool for each cost it names and its casting record.
+fn add_rule(f: &mut Fighter, label: &str, mut rule: J, casting: Option<J>) -> Result<(), String> {
+    let name = card_name(&f.report)?;
+    let card = f.report.get("card").ok_or("a fighter file has no card")?;
+    if card.get("abilities").is_some_and(|a| a.has(label)) {
+        return Err(format!("{name} already has an ability named {label}"));
+    }
+    // A Strength change needs every attack to say which score feeds its
+    // damage (the engine refuses to guess); the sheet's own attacks may not.
+    let unstated = pairs(f.report.get("rules")).iter().any(|(_, r)| {
+        items(r.get("effects"))
+            .iter()
+            .any(|e| e.get("op").and_then(J::as_str) == Some("profile") && !e.has("ability_terms"))
+    });
+    let score = |e: &J| -> Option<String> {
+        let stat = e.get("stat").and_then(J::as_str)?;
+        (e.get("op").and_then(J::as_str) == Some("mod") && SCORES.contains(&stat)).then(|| stat.to_string())
+    };
+    let usable = |e: &J| match score(e) {
+        None => true,
+        Some(stat) => {
+            card.get("attributes").and_then(|a| a.get(&stat)).is_some_and(|x| x.py_int().is_some())
+                && !(stat == "str" && unstated)
+        }
+    };
+    let effects = items(rule.get("effects"));
+    let kept: Vec<J> = effects.iter().filter(|e| usable(e)).cloned().collect();
+    if kept.len() < effects.len() {
+        let dropped: BTreeSet<String> = effects.iter().filter(|e| !usable(e)).filter_map(score).collect();
+        let dropped = dropped.into_iter().collect::<Vec<_>>().join(", ");
+        if kept.is_empty() {
+            return Err(format!(
+                "{label} only changes {dropped}, which {name} has no score for, or whose attacks do not say \
+                 which score adds to their damage"
+            ));
+        }
+        f.left_out.push(format!(
+            "{label}: {dropped} change, since {name} has no such score or its attacks do not say which score \
+             adds to their damage"
+        ));
+        rule.set("effects", J::Arr(kept));
+    }
+    if rule.get("manual").is_some_and(J::truthy) {
+        // Converters mark spells manual (cast only when chosen); like the
+        // Codex spell converter, let the fighter's own tactics choose it.
+        rule.set("adaptive_use", J::Bool(true));
+    }
+    let costs = keys(rule.get("cost").filter(|c| c.truthy()));
+    let rules = merged(vec![(label.to_string(), rule.clone())], pairs(f.report.get("rules")));
+    f.report.set("rules", rules);
+    if let Some(casting) = casting {
+        mapping(&mut f.report, "castings").set(label, casting);
+    }
+    let policy = first_or_last(
+        items(f.report.get("card").and_then(|c| c.get("policy"))),
+        &[label.to_string()],
+        f.report.get("rules"),
+    );
+    let card = card_mut(&mut f.report)?;
+    let abilities = merged(vec![(label.to_string(), rule)], pairs(card.get("abilities")));
+    card.set("abilities", abilities);
+    let mut pools = J::Obj(pairs(card.get("pools")));
+    for pool in costs {
+        if !pools.has(&pool) {
+            pools.set(&pool, J::Obj(vec![("max".into(), J::int(30)), ("reset".into(), J::s("day"))]));
+        }
+    }
+    card.set("pools", pools);
+    card.set("policy", policy);
+    card.set("name", J::s(&format!("{name} with {label}")));
+    Ok(())
+}
+
+/// fight.graft_codex: the abilities a Codex spell, power, maneuver or
+/// metamagic feat fighter has beyond the hobgoblin control it is built on.
+fn graft_codex(dir: &Path, f: &mut Fighter, donor_name: &str) -> Result<(), String> {
+    let known = plain(donor_name) && dir.join(format!("{donor_name}.json")).is_file();
+    let donor = if known { Some(load(dir, donor_name)?) } else { None };
+    let Some((donor, added)) = donor.and_then(|d| d.adds.clone().map(|adds| (d, adds))) else {
+        return Err(format!(
+            "cannot give {}: add a name from the spell, power and maneuver lists in fight.py --list \
+             (codex-spell-*, codex-feat-*, prc8-*, templeplus-*, psionic-*, tob-*, 5e-spell-*)",
+            turn::python_repr(&json!(donor_name))
+        ));
+    };
+    if added.is_empty() {
+        return Err(format!(
+            "{donor_name} changes the hobgoblin's own attacks and adds no ability of its own, so it cannot be \
+             given to another fighter"
+        ));
+    }
+    f.printed.push_str(&donor.printed);
+    let name = card_name(&f.report)?;
+    let abilities = f.report.get("card").and_then(|c| c.get("abilities"));
+    let taken: Vec<&str> =
+        added.iter().filter(|k| abilities.is_some_and(|a| a.has(k))).map(String::as_str).collect();
+    if !taken.is_empty() {
+        return Err(format!("{name} already has an ability named {}", taken.join(", ")));
+    }
+    let pick = |from: Option<&J>| -> Vec<(String, J)> {
+        added.iter().filter_map(|k| from.and_then(|m| m.get(k)).map(|v| (k.clone(), v.clone()))).collect()
+    };
+    let donor_card = donor.report.get("card");
+    let rules = merged(pick(donor.report.get("rules")), pairs(f.report.get("rules")));
+    f.report.set("rules", rules);
+    for (k, casting) in pick(donor.report.get("castings")) {
+        mapping(&mut f.report, "castings").set(&k, casting);
+    }
+    let mut sources = items(f.report.get("spell_sources"));
+    sources.extend(items(donor.report.get("spell_sources")).into_iter().filter(|x| {
+        x.get("name").and_then(J::as_str).is_some_and(|n| added.iter().any(|k| k == n))
+    }));
+    f.report.set("spell_sources", J::Arr(sources));
+    let policy = first_or_last(
+        items(f.report.get("card").and_then(|c| c.get("policy"))),
+        &added,
+        f.report.get("rules"),
+    );
+    let card = card_mut(&mut f.report)?;
+    let abilities = merged(pick(donor_card.and_then(|c| c.get("abilities"))), pairs(card.get("abilities")));
+    card.set("abilities", abilities);
+    let mut pools = J::Obj(pairs(card.get("pools")));
+    for (pool, spec) in pairs(donor_card.and_then(|c| c.get("pools"))) {
+        if !pools.has(&pool) {
+            pools.set(&pool, spec);
+        }
+    }
+    card.set("pools", pools);
+    card.set("policy", policy);
+    card.set("name", J::s(&format!("{name} with {}", added.join(", "))));
+    Ok(())
+}
+
+/// fight.graft: one `+` addition, from the file the export wrote for it.
+fn graft(dir: &Path, f: &mut Fighter, donor_name: &str) -> Result<(), String> {
+    f.grafted = true;
+    let path = dir.join("add").join(format!("{donor_name}.json"));
+    let addition = if plain(donor_name) && path.is_file() { Some(read_json(&path)?) } else { None };
+    if let Some(want) = donor_name.strip_prefix("table-") {
+        // A table-resolved entry: on the card under `noncombat`; the GM applies it.
+        let found = addition.as_ref().and_then(|a| Some((a.get("name")?.as_str()?, a.get("table")?, a.get("note")?.as_str()?)));
+        let Some((label, item, note)) = found else {
+            return Err(format!("no table-resolved Codex entry named {}", turn::python_repr(&json!(want))));
+        };
+        let name = card_name(&f.report)?;
+        let card = card_mut(&mut f.report)?;
+        let mut noncombat = J::Obj(pairs(card.get("noncombat")));
+        noncombat.set(label, item.clone());
+        card.set("noncombat", noncombat);
+        f.table_notes.push(format!("{name}{note}"));
+        return Ok(());
+    }
+    if let Some(a) = &addition {
+        if let (Some(label), Some(rule)) = (a.get("name").and_then(J::as_str), a.get("rule")) {
+            return add_rule(f, label, rule.clone(), a.get("casting").cloned());
+        }
+    }
+    graft_codex(dir, f, donor_name)
+}
+
+/// fight.sheet: a fighter by name; `base+extra` gives the base fighter each extra.
+fn sheet(dir: &Path, name: &str) -> Result<Fighter, String> {
+    if name.ends_with(".json") || !name.contains('+') {
+        return load(dir, name);
+    }
+    let mut parts = name.split('+');
+    let mut f = load(dir, parts.next().unwrap_or(""))?;
+    for extra in parts {
+        graft(dir, &mut f, extra)?;
+    }
+    Ok(f)
+}
+
+/// fight.summon_list: the creatures a fighter's summoning spells bring: the
+/// names after `@`, else the creature a spell's name names. Each spell takes
+/// a "summons" pool with one cast per group.
+fn summon_list(dir: &Path, report: &mut J, mut called: Vec<String>) -> Result<Vec<String>, String> {
+    // name: its last summon effect.
+    let mut spells: Vec<(String, J)> = Vec::new();
+    for (name, rule) in pairs(report.get("rules")) {
+        if let Some(e) = items(rule.get("effects"))
+            .into_iter()
+            .filter(|e| e.get("op").and_then(J::as_str) == Some("summon"))
+            .last()
+        {
+            spells.push((name, e));
+        }
+    }
+    let names = spells.iter().map(|(k, _)| k.as_str()).collect::<Vec<_>>().join(", ");
+    if spells.is_empty() {
+        if !called.is_empty() {
+            return Err(format!("{} has no summoning spell for {}", card_name(report)?, called.join(", ")));
+        }
+        return Ok(Vec::new());
+    }
+    let count =
+        spells.iter().filter_map(|(_, e)| e.get("count").and_then(J::py_int)).max().unwrap_or(1).max(0) as usize;
+    if called.is_empty() {
+        for (name, _) in &spells {
+            let slug = slug(name);
+            let mut words: Vec<&str> = slug.split('-').collect();
+            if words[0] == "summon" {
+                words.remove(0);
+            }
+            for k in (1..=words.len()).rev() {
+                let guess = words[..k].join("-");
+                // fight.py tries sheet(guess) with no campaign cards.
+                if plain(&guess) && !CAMPAIGN.contains(&guess.as_str()) && dir.join(format!("{guess}.json")).is_file() {
+                    called.push(guess);
+                    break;
+                }
+            }
+        }
+        if called.is_empty() {
+            return Err(format!(
+                "say what {names} brings: add @<creature> after the name, for example \
+                 <fighter>+<spell>@dire-rat (any name from fight.py --list)"
+            ));
+        }
+    }
+    // Each summoning spell can be cast as many times as there are groups to
+    // bring; the cast spends a "summons" pool.
+    let casts = called.len() as i64;
+    for (name, _) in &spells {
+        let Some(rule) = report.get_mut("rules").and_then(|r| r.get_mut(name)) else { continue };
+        let mut cost = J::Obj(pairs(rule.get("cost")));
+        cost.set("summons", J::int(1));
+        rule.set("cost", cost.clone());
+        if let Some(ability) = report.get_mut("card").and_then(|c| c.get_mut("abilities")).and_then(|a| a.get_mut(name)) {
+            if ability.has("effects") {
+                ability.set("cost", cost);
+            }
+        }
+    }
+    let card = card_mut(report)?;
+    let mut pools = J::Obj(pairs(card.get("pools")));
+    pools.set("summons", J::Obj(vec![("max".into(), J::int(casts)), ("reset".into(), J::s("day"))]));
+    card.set("pools", pools);
+    Ok(called.iter().flat_map(|c| std::iter::repeat(c.clone()).take(count)).collect())
 }
 
 // ------------------------------------------------------------ fight.build
@@ -167,6 +482,8 @@ struct Opening {
     skipped: Vec<String>,
     notes: BTreeMap<String, Vec<String>>,
     no_dodge: BTreeSet<String>,
+    left_out: Vec<String>,
+    table_notes: Vec<String>,
 }
 
 fn refused(what: &str, why: &str) -> String {
@@ -184,25 +501,39 @@ fn build(dir: &Path, side_a: &[String], side_b: &[String], seed: i64) -> Result<
     let mut notes = BTreeMap::new();
     let mut no_dodge = BTreeSet::new();
     let mut printed = String::new();
+    let (mut left_out, mut table_notes) = (Vec::new(), Vec::new());
     for (team, side, x) in [("a", side_a, 0i64), ("b", side_b, 5i64)] {
         let mut row = 0i64;
-        for name in side {
-            let lead = load(dir, name)?;
-            printed.push_str(&lead.printed);
-            if let Some(why) = &lead.summons_error {
-                return Err(why.clone());
-            }
-            let mut entries = Vec::new();
-            let creatures = lead.summons.as_ref().map(|s| s.0.clone()).unwrap_or_default();
-            let report = lead.summons.as_ref().map(|s| s.1.clone()).unwrap_or_else(|| lead.report.clone());
-            entries.push((report, lead, false));
+        for spec in side {
+            let mut words = spec.split('@');
+            let name = words.next().unwrap_or("");
+            let called: Vec<String> = words.map(String::from).collect();
+            let mut lead = sheet(dir, name)?;
+            let creatures = if called.is_empty() && !lead.grafted {
+                // The export worked this out for the plain name.
+                if let Some(why) = &lead.summons_error {
+                    return Err(why.clone());
+                }
+                match lead.summons.take() {
+                    Some((creatures, report)) => {
+                        lead.report = report;
+                        creatures
+                    }
+                    None => Vec::new(),
+                }
+            } else {
+                summon_list(dir, &mut lead.report, called)?
+            };
+            let mut entries = vec![(lead, false)];
             for creature in &creatures {
-                let f = load(dir, creature)?;
-                printed.push_str(&f.printed);
-                entries.push((f.report.clone(), f, true));
+                entries.push((sheet(dir, creature)?, true));
             }
             let mut caster = J::Null;
-            for (mut report, f, summoned) in entries {
+            for (f, summoned) in entries {
+                printed.push_str(&f.printed);
+                left_out.extend(f.left_out);
+                table_notes.extend(f.table_notes);
+                let mut report = f.report;
                 let mut actor = f.actor;
                 for (k, v) in f.notes {
                     notes.insert(k, v);
@@ -269,7 +600,7 @@ fn build(dir: &Path, side_a: &[String], side_b: &[String], seed: i64) -> Result<
                 // The pit's adaptive policy (revision 2) for every fighter.
                 state.set("adaptive", J::Bool(true));
                 state.set("tactics_revision", J::int(2));
-                return Ok(Opening { printed, state, skipped, notes, no_dodge });
+                return Ok(Opening { printed, state, skipped, notes, no_dodge, left_out, table_notes });
             }
             Err(start::Stop::Unsupported(why)) => return Err(refused("the native encounter start does not cover this roster", &why)),
             Err(start::Stop::Error(message)) => {
@@ -1050,10 +1381,13 @@ fn run(opening: &J) -> Result<Outcome, String> {
 // ------------------------------------------------------------ command line
 
 const USAGE: &str = "usage: new-path-fight [--fighters DIR] A B [vs ...] [--seed N] [--count K]\n\
+       new-path-fight [--fighters DIR] --list\n\
 Names before vs fight names after it; without vs the first name fights the rest.\n\
+A+spell gives a fighter a spell, power, maneuver or feat from --list (several with more +);\n\
+A+spell@creature names what a summoning spell brings.\n\
 The fighter files come from: python fight.py --export-fighters [DIR]\n\
-Left to python fight.py: names with + or @, sheet .json paths, Arik against Rilvyr\n\
-(the scripted pit), --markdown, --python, and fights the kernel refuses.";
+Left to python fight.py: sheet .json paths, Arik against Rilvyr (the scripted pit),\n\
+--markdown, --python, --gm, and fights the kernel refuses.";
 
 /// `private/fighters` beside the private Codex build: $NEW_PATH_FIGHTERS,
 /// else the nearest folder above the executable or the working folder.
@@ -1078,10 +1412,11 @@ struct Args {
     fighters: Vec<String>,
     seed: i64,
     count: i64,
+    list: bool,
 }
 
 fn arguments() -> Result<Args, String> {
-    let mut args = Args { dir: PathBuf::new(), fighters: Vec::new(), seed: 0, count: 1 };
+    let mut args = Args { dir: PathBuf::new(), fighters: Vec::new(), seed: 0, count: 1, list: false };
     let mut dir = None;
     let mut words = std::env::args().skip(1);
     while let Some(word) = words.next() {
@@ -1095,7 +1430,8 @@ fn arguments() -> Result<Args, String> {
             "--count" => args.count = value("--count")?.parse().map_err(|_| "--count needs a whole number")?,
             "--fighters" => dir = Some(PathBuf::from(value("--fighters")?)),
             "-h" | "--help" => return Err(USAGE.into()),
-            "--markdown" | "--python" | "--list" | "--export-fighters" => {
+            "--list" => args.list = true,
+            "--markdown" | "--python" | "--gm" | "--export-fighters" => {
                 return Err(format!("{flag} is python fight.py's; this command runs a named fight on the kernel"))
             }
             f if f.starts_with("--") => return Err(format!("unknown option {f}\n{USAGE}")),
@@ -1120,9 +1456,25 @@ fn teams(fighters: &[String]) -> Result<(Vec<String>, Vec<String>), String> {
 
 /// fight.print_d35e_notes.
 fn notes(out: &mut String, opening: &Opening) {
+    // Each note once, in the order the fighters were built.
+    let once = |list: &[String]| {
+        let mut seen: Vec<String> = Vec::new();
+        for note in list {
+            if !seen.contains(note) {
+                seen.push(note.clone());
+            }
+        }
+        seen
+    };
+    for note in once(&opening.table_notes) {
+        out.push_str(&format!("GM applies at the table: {note}\n"));
+    }
     for (name, notes) in &opening.notes {
         let prefix = if name.starts_with("Codex ") { "" } else { "D35E " };
         out.push_str(&format!("{prefix}{name}: {}\n", notes.join("; ")));
+    }
+    for note in once(&opening.left_out) {
+        out.push_str(&format!("Left out: {note}\n"));
     }
     if !opening.no_dodge.is_empty() {
         let names: Vec<&str> = opening.no_dodge.iter().map(String::as_str).collect();
@@ -1131,6 +1483,19 @@ fn notes(out: &mut String, opening: &Opening) {
 }
 
 fn fight(args: &Args) -> Result<String, String> {
+    if args.list {
+        // What python fight.py --list printed when the fighters were exported.
+        let index = read_json(&args.dir.join("index.json")).map_err(|why| {
+            format!("{why}\nwrite the fighter files with python fight.py --export-fighters, or name the folder with --fighters DIR")
+        })?;
+        return match index.get("list").and_then(J::as_str) {
+            Some(text) => Ok(text.to_string()),
+            None => Err(format!(
+                "{} has no list; export the fighters again with python fight.py --export-fighters",
+                args.dir.join("index.json").display()
+            )),
+        };
+    }
     if args.fighters.is_empty() {
         return Err(USAGE.into());
     }

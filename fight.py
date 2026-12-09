@@ -25,7 +25,8 @@ full combat-log page with dice breakdowns). ``--count N`` runs seeds
 ``python fight.py --export-fighters`` writes every fighter in ``--list`` as a
 file (private/fighters). With those files the Rust command
 ``native/target/release/new-path-fight A B --seed N`` runs the same fight and
-prints the same text with no Python.
+prints the same text with no Python, ``+`` additions, ``@`` summons and
+``--list`` included.
 """
 
 import argparse
@@ -136,12 +137,13 @@ def d35e_sheet(pack, name):
 
 
 def print_d35e_notes():
-    for note in TABLE_NOTES:
+    # A --count run builds the fighters once a seed: each note prints once.
+    for note in dict.fromkeys(TABLE_NOTES):
         print("GM applies at the table: " + note)
     for name, notes in sorted(D35E_NOTES.items()):
         prefix = "" if name.startswith("Codex ") else "D35E "
         print(f"{prefix}{name}: " + "; ".join(notes))
-    for note in LEFT_OUT:
+    for note in dict.fromkeys(LEFT_OUT):
         print("Left out: " + note)
     if NO_DODGE:
         print("AC only against ranged attacks (no Dodge score): " + ", ".join(sorted(NO_DODGE)))
@@ -219,6 +221,15 @@ def first_or_last(policy, added, rules):
     return [k for k in added if k not in slow] + list(policy) + slow
 
 
+def _casting(receipt):
+    """The casting record of a converted spell or power, from its receipt."""
+    receipt = receipt or {}
+    level = receipt.get("spell_level", receipt.get("power_level"))  # psionic powers
+    if level is not None and "concentration" in receipt:
+        return dict(level=level, concentration=receipt["concentration"])
+    return None
+
+
 def _add_rule(report, label, rule, receipt):
     """Put one compiled rule on a fighter, first in its policy, with a pool
     for each cost it names (30 a day when the sheet has none) and its
@@ -256,15 +267,39 @@ def _add_rule(report, label, rule, receipt):
     for pool in (rule.get("cost") or {}):
         pools.setdefault(pool, {"max": 30, "reset": "day"})
     card["pools"] = pools
-    receipt = receipt or {}
-    level = receipt.get("spell_level", receipt.get("power_level"))  # psionic powers
-    if level is not None and "concentration" in receipt:
-        report.setdefault("castings", {})[label] = dict(
-            level=level, concentration=receipt["concentration"])
+    casting = _casting(receipt)
+    if casting:
+        report.setdefault("castings", {})[label] = casting
     card["policy"] = first_or_last(card.get("policy") or [], [label], report["rules"])
 
 
 TABLE_NOTES = []
+
+
+def table_entries(want=None):
+    """{slug: (record, note text after the fighter's name)} for the
+    table-resolved Codex entries (scripts/importers/table_resolved.py): the
+    first converted row of each name, or only the one named ``want``."""
+    from importers import noncombat as nc_import, table_resolved
+    import rule_sources
+
+    out = {}
+    for (family, _book, _name), rows in sorted((nc_import.index() or {}).items()):
+        row = rows[0]
+        key = slug(row["name"])
+        if key in out or (want is not None and key != want):
+            continue
+        edition = rule_sources.edition(row["sys"])
+        if not table_resolved.codex_converted(edition, family, row.get("book"), row["name"]):
+            continue
+        item = table_resolved.records(edition, family, row.get("book"), row["name"])[0]
+        why = "; ".join(item["verdict"])[:200]
+        timing = ", ".join(f"{k.replace('_', ' ')} {v}" for k, v in item["timing"].items())
+        out[key] = (item, f": {item['name']} ({item['edition']} {family}"
+                    + (f"; {timing}" if timing else "") + f"). Engine cannot apply it: {why}")
+        if want is not None:
+            break
+    return out
 
 
 def graft_table(report, donor_name):
@@ -272,26 +307,15 @@ def graft_table(report, donor_name):
     a row the engine cannot automate yet (scripts/importers/table_resolved.py).
     The record goes on the card under ``noncombat`` (both engines validate and
     echo it); the GM applies its effect, listed before the fight."""
-    from importers import noncombat as nc_import, table_resolved
-    import rule_sources
-
     want = donor_name[len("table-"):]
-    for (family, _book, _name), rows in sorted((nc_import.index() or {}).items()):
-        row = rows[0]
-        if slug(row["name"]) != want:
-            continue
-        edition = rule_sources.edition(row["sys"])
-        if not table_resolved.codex_converted(edition, family, row.get("book"), row["name"]):
-            continue
-        item = table_resolved.records(edition, family, row.get("book"), row["name"])[0]
-        card = report["card"]
-        card["noncombat"] = {**(card.get("noncombat") or {}), item["name"]: item}
-        why = "; ".join(item["verdict"])[:200]
-        timing = ", ".join(f"{k.replace('_', ' ')} {v}" for k, v in item["timing"].items())
-        TABLE_NOTES.append(f"{card['name']}: {item['name']} ({item['edition']} {family}"
-                           + (f"; {timing}" if timing else "") + f"). Engine cannot apply it: {why}")
-        return [item["name"]]
-    raise SystemExit(f"no table-resolved Codex entry named {want!r}")
+    found = table_entries(want).get(want)
+    if not found:
+        raise SystemExit(f"no table-resolved Codex entry named {want!r}")
+    item, note = found
+    card = report["card"]
+    card["noncombat"] = {**(card.get("noncombat") or {}), item["name"]: item}
+    TABLE_NOTES.append(card["name"] + note)
+    return [item["name"]]
 
 
 def graft(report, donor_name):
@@ -306,6 +330,12 @@ def graft(report, donor_name):
             report["card"]["name"] = f"{report['card']['name']} with {row['name']}"
             return [row["name"]]
     return graft_codex(report, donor_name)
+
+
+def _adds(donor_report):
+    """The abilities a Codex donor has beyond the hobgoblin control."""
+    control = _control_card()["card"]["abilities"]
+    return [k for k in donor_report["card"]["abilities"] if k not in control]
 
 
 def graft_codex(report, donor_name):
@@ -328,8 +358,7 @@ def graft_codex(report, donor_name):
                          "psionic-*, tob-*, 5e-spell-*)")
     donor_report = found[0]
     donor = donor_report["card"]
-    control = _control_card()
-    added = {k: v for k, v in donor["abilities"].items() if k not in control["card"]["abilities"]}
+    added = {k: donor["abilities"][k] for k in _adds(donor_report)}
     if not added:
         raise SystemExit(f"{donor_name} changes the hobgoblin's own attacks and adds no ability "
                          "of its own, so it cannot be given to another fighter")
@@ -408,6 +437,7 @@ def sheet(name, pit_cards):
         found = lookup(name)
         if not found:
             continue
+        SERVED[name] = lookup
         if len(found) == 2:
             return found
         report, actor, notes = found
@@ -441,6 +471,8 @@ CONVERTED_FIGHTERS = [
 ]
 
 
+# fighter name: the CONVERTED_FIGHTERS lookup that built it (for the export).
+SERVED = {}
 _DND5E = None
 
 
@@ -689,8 +721,10 @@ def fighter_record(name, pit_cards):
     """What ``new-path-fight`` needs to field one fighter with no Python:
     exactly what ``sheet`` returns, and what ``build`` computes per fighter
     (the printed notes, the missing-Dodge rule, the ratified lethal bindings
-    and the creatures its summoning spells bring)."""
+    and the creatures its summoning spells bring). A Codex spell, power,
+    maneuver or feat fighter also lists the abilities it gives with ``+``."""
     D35E_NOTES.clear()
+    SERVED.pop(name, None)
     said = _Quiet()
     with contextlib.redirect_stdout(said):
         report, actor = sheet(name, pit_cards)
@@ -701,6 +735,9 @@ def fighter_record(name, pit_cards):
     record["no_dodge"] = not (name in CAMPAIGN or name in FILES or name in EDITIONS or "dodge" in card)
     record["lethal_bindings"] = {trigger: RATIFIED[trigger](report)
                                  for trigger in card.get("lethal_triggers", {}) if trigger in RATIFIED}
+    if SERVED.get(name) in (_codex_fighters.fight_sheet, codex_dnd35_subsystems.fight_sheet):
+        # What graft_codex takes from it (``other+<this name>``).
+        record["adds"] = _adds(report)
     # As a named fighter its summoning spells take a "summons" pool and bring
     # the creatures their names say; as a summoned creature it keeps ``report``.
     lead = copy.deepcopy(report)
@@ -715,34 +752,109 @@ def fighter_record(name, pit_cards):
     return record
 
 
+ADDITIONS = "add"
+
+
+def addition_records(names=None):
+    """{name: record} for what ``+`` can add besides a Codex fighter's
+    abilities: every ADDABLE rule (with its casting record) and every
+    table-resolved entry (with its note), or only those in ``names``."""
+    out = {}
+    for prefix, _title, _fn in ADDABLE:
+        if names is not None and not any(n.startswith(prefix) for n in names):
+            continue
+        for name, row in addable(prefix).items():
+            if names is None or name in names:
+                record = dict(format=FIGHTER_FORMAT, name=row["name"], rule=row["rule"])
+                casting = _casting(row.get("receipt"))
+                if casting:
+                    record["casting"] = casting
+                out[name] = record
+    if names is None:
+        tables = table_entries()
+    else:
+        tables = {}
+        for name in names:
+            if name.startswith("table-"):
+                tables.update(table_entries(name[len("table-"):]))
+    for key, (item, note) in tables.items():
+        out["table-" + key] = dict(format=FIGHTER_FORMAT, name=item["name"], table=item, note=note)
+    return out
+
+
 def export_fighters(directory, only=None):
-    """One JSON file per fighter name (every name ``--list`` prints, or the
-    names in ``only``) and ``index.json``. A fighter that does not build is
-    listed in the index with its error."""
+    """One JSON file per fighter name (every name ``--list`` prints) and per
+    ``+`` addition (under ``add/``), and ``index.json`` with the ``--list``
+    text. With ``only`` (fight names, ``+`` and ``@`` allowed) just the files
+    those fights read. A fighter that does not build is listed in the index
+    with its error."""
     import json
     directory = Path(directory)
-    directory.mkdir(parents=True, exist_ok=True)
+    (directory / ADDITIONS).mkdir(parents=True, exist_ok=True)
     pit_cards = campaign()
-    index = dict(format=FIGHTER_FORMAT, fighters={}, failed={}, python_only=(
-        "names with + (added spells, powers, maneuvers and feats), names with @ (named summons), "
-        "sheet .json paths, and Arik against Rilvyr (the scripted pit): use python fight.py"))
-    for name in (every_name() if only is None else only):
-        file = name + ".json"
+    index = dict(format=FIGHTER_FORMAT, fighters={}, additions={}, failed={}, python_only=(
+        "sheet .json paths, Arik against Rilvyr (the scripted pit), --markdown, --python, --gm, "
+        "and fights the kernel refuses: use python fight.py"))
+    if only is None:
+        fighters, wanted = every_name(), None
+    else:
+        fighters, wanted = [], set()
+        for spec in only:
+            for part in spec.split("@"):
+                base, *extras = part.split("+")
+                fighters.append(base)
+                wanted.update(extras)
+    try:
+        additions = addition_records(wanted)
+    except (SystemExit, Exception) as exc:  # a converter whose source is absent
+        additions = {}
+        index["failed"]["+"] = f"{type(exc).__name__}: {exc}"
+    # A + name that is no rule or table entry is a Codex fighter's abilities.
+    fighters += sorted((wanted or set()) - set(additions))
+
+    def write(name, folder, build):
+        file = folder + name + ".json"
         try:
             if not re.fullmatch(r"[a-z0-9][a-z0-9._-]*", name):
                 raise ValueError("the name is not a plain file name")
-            record = fighter_record(name, pit_cards)
-            text = json.dumps(record, ensure_ascii=False, allow_nan=False)
+            text = json.dumps(build(), ensure_ascii=False, allow_nan=False)
         except (SystemExit, Exception) as exc:  # listed, not fatal
             index["failed"][name] = f"{type(exc).__name__}: {exc}"
-            continue
+            return None
         (directory / file).write_text(text + "\n", encoding="utf8", newline="\n")
-        index["fighters"][name] = file
-    D35E_NOTES.clear()
-    NO_DODGE.clear()
+        return file
+
+    for name in dict.fromkeys(fighters):
+        file = write(name, "", lambda: fighter_record(name, pit_cards))
+        if file:
+            index["fighters"][name] = file
+    for name, record in additions.items():
+        file = write(name, ADDITIONS + "/", lambda: record)
+        if file:
+            index["additions"][name] = file
+    for notes in (D35E_NOTES, NO_DODGE, LEFT_OUT, TABLE_NOTES):
+        notes.clear()
+    index["list"] = list_text()
     (directory / "index.json").write_text(
         json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf8", newline="\n")
     return index
+
+
+def list_text():
+    """What ``--list`` prints."""
+    lines = ["Fighters: " + ", ".join(names())]
+    d35e = sorted(d35e_names())
+    lines.append(f"\nD35E creatures ({len(d35e)}): " + ", ".join(d35e))
+    five = sorted(dnd5e_names())
+    lines.append(f"\n5e SRD monsters ({len(five)}): " + ", ".join(five))
+    for _prefix, _lookup, title, listing in CONVERTED_FIGHTERS:
+        found = sorted(listing())
+        lines.append(f"\n{title} ({len(found)}): " + ", ".join(found))
+    for prefix, title, _fn in ADDABLE:
+        found = sorted(addable(prefix))
+        lines.append(f"\n{title} to add with + ({len(found)}): " + ", ".join(found))
+    lines.append("\nOr give the path to any sheet .json file.")
+    return "\n".join(lines) + "\n"
 
 
 def main(argv=None):
@@ -759,25 +871,18 @@ def main(argv=None):
     p.add_argument("--gm", action="store_true",
                    help="pause before the fight so the GM can apply table-resolved effects")
     args = p.parse_args(argv)
+    # Each run prints only its own notes (the tests call main() repeatedly).
+    for notes in (D35E_NOTES, NO_DODGE, LEFT_OUT, TABLE_NOTES):
+        notes.clear()
     if args.export_fighters is not None:
         directory = Path(args.export_fighters) if args.export_fighters else fighters_dir()
         index = export_fighters(directory)
-        print(f"{len(index['fighters'])} fighters written to {directory}, {len(index['failed'])} failed "
+        print(f"{len(index['fighters'])} fighters and {len(index['additions'])} + additions written to "
+              f"{directory}, {len(index['failed'])} failed "
               f"(listed with the reason in {directory / 'index.json'})")
         return 0
     if args.list or not args.fighters:
-        print("Fighters: " + ", ".join(names()))
-        d35e = sorted(d35e_names())
-        print(f"\nD35E creatures ({len(d35e)}): " + ", ".join(d35e))
-        five = sorted(dnd5e_names())
-        print(f"\n5e SRD monsters ({len(five)}): " + ", ".join(five))
-        for _prefix, _lookup, title, listing in CONVERTED_FIGHTERS:
-            found = sorted(listing())
-            print(f"\n{title} ({len(found)}): " + ", ".join(found))
-        for prefix, title, _fn in ADDABLE:
-            found = sorted(addable(prefix))
-            print(f"\n{title} to add with + ({len(found)}): " + ", ".join(found))
-        print("\nOr give the path to any sheet .json file.")
+        print(list_text(), end="")
         return 0
     side_a, side_b = teams([x if x.endswith(".json") else x.lower() for x in args.fighters])
     title = " and ".join(side_a) + " vs " + " and ".join(side_b)
