@@ -38,9 +38,9 @@ of 8 December 2026 (13:33).
 
 | Family | Rows | Converted before | Converted after | Gaps |
 |---|---:|---:|---:|---:|
-| dnd5e_creature | 517 | 19 (dnd5e.py, SRD 5.1) | 454 (19 + 435) | 63 |
+| dnd5e_creature | 517 | 19 (dnd5e.py, SRD 5.1) | 471 (19 + 452) | 46 |
 | dnd5e_item | 575 | 0 | 134 | 441 |
-| dnd5e_spell | 102 | 0 | 16 | 86 |
+| dnd5e_spell | 102 | 0 | 21 | 81 |
 | ad2e_psionic | 150 | 0 | 5 | 145 |
 | ad2e_spell | 72 | 0 | 3 | 69 |
 | dnd4e_creature | 64 (registry only) | 0 | 0 | 64 |
@@ -154,23 +154,68 @@ Hellish Flames text is merged with the next item in both the OCR and the PDF
 text layer; its readable part needs halving resistance and a spell cast from
 the rod, so it stays blocked.
 
+## Corpus-translator batch 5 (9 December 2026)
+
+The next 120 rows in rank order, each re-read in full: **22 converted, 37
+non-combat, 61 blocked** with a precise gap.
+
+Spells (21, was 16). Infernal Rebuke and Riposte are `hurt` reactions: during
+a hurt reaction the engine's opponent is the creature that dealt the damage
+(roster `other`), the way the Fire Riposte maneuver already uses it, so
+"reaction damage to the attacker" is not a missing primitive. Infernal Rebuke
+deals fire equal to the caster's spellcasting modifier (`mod`) unless the
+attacker makes a Dexterity save; Riposte deals 5d4 force, +3d4 per slot above
+1st, half on a Dexterity save. Lesser Soul Leech compiles its 2d10 necrotic
+(+1d10 per slot above 2nd, Constitution half); the caster's healing is listed
+as omitted. Mystic Lash compiles the melee spell attack made when the whip
+appears (4d10 lightning, 6d10 with a 7th-level slot); the stun and the
+repeated attacks are omitted. Unholy Dominion compiles its Hellfire Wreath
+form (a 120-foot `area`, 4d6 fire to each enemy starting its turn inside);
+the disadvantage aura and the other forms are omitted.
+
+Creatures (452, was 435). Seventeen Descent into Avernus stat blocks whose
+score lines the OCR lost were read from the printed page of the PDF (page
+image, the book has no text layer) and stored as private source repairs: the
+abyssal chicken, bone whelk, fist of Bane, hellwasp, hollyphant, iron consul,
+Krull, merregon, Mortlock Vanthampur, night blade, Nine-Fingers Keene,
+nupperibo, Thavius Kreeg, Ulder Ravengard, the white abishai, Yeenoghu and
+Tiamat (the row named "a — SEL"). Hit dice misread in the row (iron consul
+6d3, merregon 608, Ulder 15d, hellwasp 8d10 + 3) and attack lines the OCR
+broke (night blade's dagger, the nupperibo's bite, Tiamat's claw and tail)
+come from the same page; each receipt names the page. Thurstwell Vanthampur
+(its only attack, Sacred Flame, is save damage in prose the parser does not
+read) and the tressym (a flat 1-point claw) are repaired but stay gaps.
+
+Non-combat (37). The Complete Psionics Handbook powers held for a combat
+re-check by a word in the text (disease, heal, attack, poison) were re-read;
+the senses, travel, information and healing-in-trance powers state no fight
+effect. Blocked rows now name what they need: a penalty or bonus against gaze
+or sonic attacks only (All-Round Vision, Feel Light, Feel Sound), a field that
+negates energy spells and missiles (Stasis Field), a multiplier on another
+power (Magnify), a contingent teleport out of the fight (Teleport Trigger),
+paired portals (Dimensional Door), weakening an opponent's weapon (Soften,
+Molecular Manipulation), damage only to mindless undead and objects
+(Detonate), restoring an undead to life (Gift of Life). The Tasha's summon
+spells stay blocked on a spirit scaled by spell level; the boons and wreaths
+on weapon riders and damage auras.
+
 ## Top gaps
 
 `python scripts/importers/codex_other_editions.py --gaps` lists all of them.
 
 | Rows | Reason |
 |---:|---|
-| 295 | source: no combat effect |
+| 282 | source: no combat effect |
 | 39 | needs primitive: 2e psionic combat (contact, attack and defense modes) |
-| 30 | source: ability scores not in the row |
-| 27 | needs primitive: advantage or disadvantage |
 | 27 | needs primitive: attack damage type necrotic |
+| 26 | needs primitive: advantage or disadvantage |
 | 25 | needs primitive: casting a spell from an item |
 | 15 | needs primitive: damage rider on own weapon attacks |
 | 15 | needs primitive: halving damage resistance |
-| 10 | needs primitive: summoned ally scaled by spell level |
-| 8 | needs primitive: conjured weapon over a duration |
+| 13 | source: ability scores not in the row |
+| 9 | needs primitive: summoned ally scaled by spell level |
 | 8 | needs primitive: frightened condition |
+| 7 | needs primitive: conjured weapon over a duration |
 | 7 | source: summoned creature's stat block is not in the entry |
 
 Converted creatures still list what their cards leave out (special

@@ -91,9 +91,9 @@ class Tables(unittest.TestCase):
 
     def test_counts(self):
         s = c.summary()
-        self.assertGreaterEqual(s["dnd5e_creature"]["converted"], 430)
+        self.assertGreaterEqual(s["dnd5e_creature"]["converted"], 452)
         self.assertGreaterEqual(s["dnd5e_item"]["converted"], 134)
-        self.assertGreaterEqual(s["dnd5e_spell"]["converted"], 16)
+        self.assertGreaterEqual(s["dnd5e_spell"]["converted"], 21)
         self.assertGreaterEqual(s["ad2e_psionic"]["converted"], 4)
         self.assertGreaterEqual(s["ad2e_spell"]["converted"], 3)
 
@@ -135,7 +135,7 @@ class Contract(unittest.TestCase):
         """A creature parsed from a private source repair commits the repair's
         sha256 and place, never its text, and compiles as a fighter."""
         repaired = {k: e for k, e in c.table("creatures").items() if "repair" in e}
-        self.assertGreaterEqual(len(repaired), 40)
+        self.assertGreaterEqual(len(repaired), 59)
         for key, entry in repaired.items():
             with self.subTest(row=key):
                 self.assertEqual(set(entry["repair"]), {"sha256", "source"})
@@ -282,6 +282,36 @@ class Parameters(unittest.TestCase):
         self.assertTrue(c.codex_gap("5e", "dnd5e_item", mtmm, "Wheel of Burning").startswith(
             "source: no saving throw DC stated"))
 
+    def test_corpus_batch_five_rows(self):
+        dd = "Diabolical Designs (5e, 3pp)"
+        ma = "Mordenkainen's Almanac of Adventurers (5e, 3pp)"
+        dh = "Darkhold: Secrets of the Zhentarim (5e, 3pp)"
+        rule, _ = c.compile_entry("dnd5e_spell", dd, "Infernal Rebuke", cost={"slot": 1}, mod=3)
+        (e,) = rule["effects"]
+        self.assertEqual((rule["time"], e["value"], e["kind"], e["save"], e.get("half")),
+                         ("hurt", 3, "fire", "ref", None))
+        rule, _ = c.compile_entry("dnd5e_spell", ma, "Riposte", cost={"slot": 1}, slot_level=3)
+        self.assertEqual((rule["time"], rule["effects"][0]["value"]), ("hurt", "11d4"))
+        rule, _ = c.compile_entry("dnd5e_spell", dd, "Lesser Soul Leech", cost={"slot": 1},
+                                  slot_level=4)
+        self.assertEqual((rule["effects"][0]["value"], rule["effects"][0]["half"]), ("4d10", True))
+        for slot, dice in ((5, "4d10"), (6, "4d10"), (7, "6d10"), (9, "6d10")):
+            rule, _ = c.compile_entry("dnd5e_spell", dh, "Mystic Lash", cost={"slot": 1},
+                                      slot_level=slot)
+            self.assertEqual(rule["effects"][0]["dice"], dice)
+        rule, _ = c.compile_entry("dnd5e_spell", dd, "Unholy Dominion", cost={"slot": 1})
+        (area,) = rule["effects"]
+        self.assertEqual((area["radius"], area["pulse"], area["effects"][0]["value"]),
+                         (120, "occupant", "4d6"))
+        self.assertEqual(c.codex_gap("5e", "dnd5e_spell", ma, "Saintly Aid"),
+                         "source: the saintly avatar's stat block is not in the entry")
+        for name in ("YEENOGHU", "KRULL", "a  — SEL", "ULDER RAVENGARD"):
+            report, _ = c.creature_report("Baldur's Gate: Descent into Avernus (5e)", name)
+            self.assertTrue(report["ready"], name)
+        self.assertEqual(c.codex_gap("5e", "dnd5e_creature",
+                                     "Baldur's Gate: Descent into Avernus (5e)", "TRESSYM"),
+                         "source: no attack or save-damage action in the stat block")
+
     def test_corpus_batch_three_items(self):
         mtmm = "Mordenkainen's Tome of Marvelous Magic (5e, 3pp)"
         dd = "Diabolical Designs (5e, 3pp)"
@@ -389,10 +419,12 @@ class KernelParity(unittest.TestCase):
                 # Fixture: the control sheets name no alignment; an alignment-keyed
                 # rule refuses an unaligned target, so the target is given one.
                 other["card"]["alignment"] = "neutral_evil"
-            reaction = rule["time"] == "before"
-            gap = 5 if weapon or reaction or (rule["effects"][0]["op"] == "check"
-                                  and rule["effects"][0]["effects"][0]["op"] == "profile"
-                                  and not rule["effects"][0]["effects"][0].get("ranged")) else 10
+            reaction = rule["time"] in ("before", "hurt")
+            first = rule["effects"][0]
+            if first["op"] == "check":
+                first = first["effects"][0]
+            gap = 5 if weapon or reaction or (first["op"] == "profile"
+                                              and not first.get("ranged")) else 10
             state = r.start(
                 [report, other],
                 [dict(id="Holder", team="a", position=[0, 0, 0], speed=30, living=True),
