@@ -98,14 +98,14 @@ be identical on the Python reference and the Rust kernel. With
 <!-- generated: python scripts/importers/codex_dnd35_items.py -->
 | Family | Distinct rows | Converted here | Kept by other_editions | Gap named |
 |---|---:|---:|---:|---:|
-| magic_item | 1449 | 404 | 74 | 971 |
+| magic_item | 1449 | 410 | 74 | 965 |
 | epic_item | 130 | 9 | 12 | 109 |
 
 | Rule kind | Rows |
 |---|---:|
 | weapon | 219 |
+| worn | 66 |
 | activated | 62 |
-| worn | 60 |
 | property | 27 |
 | spell | 24 |
 | metamagic | 18 |

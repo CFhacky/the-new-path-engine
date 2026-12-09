@@ -117,7 +117,9 @@ class Fight(unittest.TestCase):
         self.assertEqual(fight.d35e_lookup("fiendish-dire-rat"), ("summon", "Fiendish Dire Rat"))
         self.assertEqual(fight.d35e_lookup("dire-rat-d35e"), ("bestiary", "Dire Rat"))
         state, _ = fight.build(["hobgoblin"], ["barbed-devil"], 0)
-        self.assertIn("left out: DR 10/good", fight.D35E_NOTES["Barbed Devil"])
+        self.assertNotIn("left out: DR 10/good", fight.D35E_NOTES["Barbed Devil"])
+        self.assertEqual((state["sheets"][1]["card"]["dr"], state["sheets"][1]["card"]["dr_bypass"]),
+                         (10, "good"))
         self.assertEqual(state["actors"][1]["speed"], 30)
 
     def test_a_codex_spell_can_be_given_to_any_fighter(self):

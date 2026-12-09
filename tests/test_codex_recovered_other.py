@@ -20,6 +20,7 @@ sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests"), str(ROOT)]
 import abilities  # noqa: E402
 import characters  # noqa: E402
 import importers  # noqa: E402
+from importers import table_resolved  # noqa: E402
 import kernel_bridge as bridge  # noqa: E402
 import roster as r  # noqa: E402
 from importers import codex_recovered_other as c  # noqa: E402
@@ -249,11 +250,10 @@ class Parsers(unittest.TestCase):
             c.dmg_affix("Keen", "Made up: sharp.")
         self.assertIn("(+20%)", c.gurps_modifier_gap("Made Up", {"cost": "+20%"}))
         self.assertIn("limitation", c.gurps_modifier_gap("Made Up", {"cost": "-10%/level"}))
-        # Modifiers the engine applies to attacks, and the DR ruling left open.
+        # Modifiers the engine applies to attacks (Armor Divisor since the
+        # DR-bypass ruling of 2026-12-09).
         self.assertIn("gurps_power_modifiers", c.gurps_modifier_gap("Takes Recharge", {}))
-        self.assertEqual(c.gurps_modifier_gap("Armor Divisor", {}),
-                         "needs primitive: DR bypass (armor divisor divides the target's DR; "
-                         "owner ruling pending)")
+        self.assertIn("gurps_power_modifiers", c.gurps_modifier_gap("Armor Divisor", {}))
 
 
 class Rules(unittest.TestCase):
@@ -320,9 +320,16 @@ class Rules(unittest.TestCase):
         self.assertEqual((status, gap), ("codex_recovered_other_converted", None))
         self.assertEqual(c.affix(*dmg[1:], "Fire Resistance"),
                          ("armor", {"resistance": {"fire": 10}}))
-        _, gap = importers.status("ad&d 2e", "ad2e_monster",
-                                  "Planescape Monstrous Compendium Appendix II", "Rager")
-        self.assertIn("codex_recovered_other: source: armor class not a fixed value", gap)
+        rager = ("ad&d 2e", "ad2e_monster", "Planescape Monstrous Compendium Appendix II", "Rager")
+        status, gap = importers.status(*rager)
+        reason = "codex_recovered_other: source: armor class not a fixed value"
+        if status is None:  # no private export: table_resolved cannot read the row
+            self.assertIn(reason, gap)
+        else:
+            self.assertEqual(status, "codex_recovered_other_table")
+            reasons, home, _ = table_resolved.verdict(*rager)
+            self.assertEqual(home, "codex_recovered_other")
+            self.assertIn(reason, reasons)
 
     def test_fight_sheet_hook(self):
         report, actor, notes = c.fight_sheet("guardinal-ursinal-ad2e")

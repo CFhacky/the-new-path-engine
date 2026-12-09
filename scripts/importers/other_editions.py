@@ -274,9 +274,9 @@ def item_effects(record, group):
         bonus = bonus_type(mod.get("bonus_type"))
         if mod["target"].startswith("DR."):
             # "DR.<bypass>" grants damage reduction N/<bypass>: a "dr"
-            # modifier (abilities DR_MOD) for the encounter. The bypass is
-            # kept verbatim as the label the engine does not read (owner
-            # ruling on 3.5 DR bypass pending).
+            # modifier (abilities DR_MOD) for the encounter whose label the
+            # strike reads (abilities DR_BYPASS, owner ruling 2026-12-09);
+            # "-" (nothing overcomes it) needs no label.
             if bonus is not None or amount < 0:
                 raise Unsupported("damage reduction", mod["target"])
             effect = dict(op="mod", stat="dr", value=amount, until="encounter",

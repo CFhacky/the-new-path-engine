@@ -216,7 +216,7 @@ The tables below come from `python scripts/importers/codex_gurps4.py --markdown`
 | needs primitive: area that expels hybrids (Quick Contest of the caster's skill against the beast's ST each second) | 1 |
 | needs primitive: area that expels spirits and insubstantial beings (Regular Contest of Will against the caster's skill) | 1 |
 | needs primitive: area where fires will not ignite and guns do not work (5 minutes to cast) | 1 |
-| needs primitive: armor divisor (2 to ignores DR) for the next damage spell; held for the pending DR-bypass ruling | 1 |
+| needs primitive: a spell cast on the next damage spell (armor divisor 2 to 10 or ignoring DR, on a spell's damage packet) | 1 |
 | needs primitive: armor divisor (Bite 1d+1 cut, armor at half DR, with a 1d corrosion follow-up) and a three-shots-a-day pool on a creature card (2d corrosion spit, 10 yards, after a second priming the gland) | 1 |
 | needs primitive: attack usable only in direct sunlight (Sun Beam) and affliction (Glare) | 1 |
 | needs primitive: attacker skill modifier | 1 |
@@ -995,8 +995,8 @@ from their full text:
   - 8 source reasons, where the text leaves out the numbers a rule needs:
     the steam, fire and acid damage, the pony's traits, Rooted Feet, the
     elemental's and the phantom's attacks.
-  - Penetrating Spell (an armor divisor) is a missing primitive held for the
-    pending DR-bypass ruling.
+  - Penetrating Spell needs a spell cast on the next damage spell; the armor
+    divisor itself is abilities DR_BYPASS (owner ruling 2026-12-09).
 
 ## Corpus-translator batch 1: armor materials, unreadable attack lines, verdicts
 

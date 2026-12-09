@@ -36,6 +36,8 @@ CRIT_IMMUNE = ("the burst against creatures immune to critical hits (needs primi
                "critical-hit rider on a creature immune to critical hits)")
 CRIT_CONDITION = "needs primitive: condition on a confirmed critical hit"
 ALIGN = "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling)"
+STONESKIN = ("spell Stoneskin: needs primitive: damage reduction that ends after absorbing a "
+             "damage total (10/adamantine, 10 points per caster level, at most 150)")
 TYPE = "needs primitive: damage rider limited by target type"
 RETALIATE = "needs primitive: damage to a creature that strikes the wearer"
 OCR = "source: full text unreadable (OCR)"
@@ -607,16 +609,15 @@ _GAPS = {
     AEG + "Misdirection": U,
     AEG + "Warning": U,
     AEG + "Armband of Reduction": "spell Reduce Person: needs primitive: size change",
-    AEG + "Boots of the Mountain King": "spell Stoneskin: damage reduction 10/adamantine (DR "
-                                        "bypass awaits an owner ruling)",
+    AEG + "Boots of the Mountain King": STONESKIN,
     AEG + "Boots of Woodland Striding": U,
     AEG + "Candle of Icy Death": "needs primitive: an area that prevents healing",
     AEG + "Cloak of Shelter": U,
     AEG + "Idol of False Vision": U,
     AEG + "Lantern of Brightness": ("spell Sunbeam: needs primitive: blindness on a failed save, damage by "
                                      "creature type, beams over rounds"),
-    AEG + "Medallion of the Lycanthrope": "needs primitive: compulsion (antipathy); silvered "
-                                          "weapons (DR bypass awaits an owner ruling)",
+    AEG + "Medallion of the Lycanthrope": "needs primitive: compulsion (antipathy); melee "
+                                          "weapons count as silver against lycanthropes only",
     AEG + "Mirror of Secrets Revealed": DV,
     AEG + "Saddle of Weather Protection": U,
     AEG + "Steadfast Stone": "needs primitive: wall (persistent area of effect)",
@@ -638,7 +639,6 @@ ARMOR_OMIT = "the {} itself (" + ARMOR + ")"
 NC = "no combat effect: "
 SEE_INVIS = "spell See Invisibility: needs primitive: see invisibility"
 TELEPORT = "spell Dimension Door: needs primitive: teleportation"
-DR_RULING = "damage reduction 5/{} (DR bypass awaits an owner ruling)"
 FEAR = "needs primitive: fear conditions (panicked, frightened, shaken)"
 CHA_SKILLS = ("bluff", "diplomacy", "disguise", "gather_information", "handle_animal",
               "intimidate", "perform", "use_magic_device")
@@ -790,10 +790,11 @@ BATCH1 = {
                                     "the wearer"),
     AEG + "Armor of Weapon Creation": dict(gap="needs primitive: weapons formed by an item"),
     MIC + "Averter": dict(gap="needs primitive: compulsion (aversion: creatures keep 30 feet away)"),
-    MIC + "Axeblock": dict(gap=DR_RULING.format("bludgeoning or piercing")),
-    MIC + "Hammerblock": dict(gap=DR_RULING.format("piercing or slashing")),
-    MIC + "Spearblock": dict(gap=DR_RULING.format("bludgeoning or slashing")),
-    MIC + "Exoskeleton Armor": dict(gap=DR_RULING.format("bludgeoning")),
+    MIC + "Axeblock": dict(weapon=False, worn=[], dr=(5, "bludgeoning or piercing")),
+    MIC + "Hammerblock": dict(weapon=False, worn=[], dr=(5, "piercing or slashing")),
+    MIC + "Spearblock": dict(weapon=False, worn=[], dr=(5, "bludgeoning or slashing")),
+    MIC + "Exoskeleton Armor": dict(weapon=False, worn=[], dr=(5, "bludgeoning"),
+                                    omit=[ARMOR_OMIT.format("+1 breastplate")]),
     AEG + "Bale Eye": dict(gap="spell Emotion: no converted spell record; needs primitive: save "
                                "bonus against a descriptor (fear)"),
     DMG + "Banded Mail of Luck": dict(gap="needs primitive: forcing a reroll of an attack roll "
@@ -813,8 +814,8 @@ BATCH1 = {
     AEG + "Disarmor": dict(gap="needs primitive: disarm attempt with a stated bonus as a "
                                "reaction to a melee hit"),
     MIC + "Dragonrider Armor": dict(gap="needs primitive: energy resistance modifier"),
-    MIC + "Earthplate Armor": dict(gap="spell Stoneskin: damage reduction 10/adamantine (DR "
-                                       "bypass awaits an owner ruling)"),
+    MIC + "Earthplate Armor": dict(gap=STONESKIN + "; " + ARMOR + "; needs primitive: "
+                                       "tremorsense"),
     MIC + "Ectoplasmic Feedback": dict(gap=RETALIATE + " (incorporeal touch attacks only)"),
     MIC + "Ectoplasmic Wall": dict(gap="needs primitive: wall (persistent area of effect)"),
     MIC + "Energy Defense": dict(gap=RETALIATE),
@@ -1043,8 +1044,10 @@ BATCH2 = {
     MIC + "Time Buttress": dict(gap="needs primitive: invulnerability to all attacks, spells "
                                     "and powers until the end of the next turn"),
     MIC + "Twilight": dict(gap="needs primitive: arcane spell failure chance"),
-    MIC + "Vampire Hide Armor": dict(gap=DR_RULING.format("silver or magic")),
-    MIC + "Zombie Hide Armor": dict(gap=DR_RULING.format("slashing")),
+    MIC + "Vampire Hide Armor": dict(weapon=False, worn=[], dr=(5, "silver or magic"),
+                                     omit=[ARMOR_OMIT.format("+1 studded leather")]),
+    MIC + "Zombie Hide Armor": dict(weapon=False, worn=[], dr=(5, "slashing"),
+                                    omit=[ARMOR_OMIT.format("+1 hide")]),
     MIC + "Variable": dict(gap=ARMOR + "; changing the shield's size"),
     AEG + "Variable Shield": dict(gap=ARMOR + "; changing the shield's size"),
     MIC + "Wight Armor": dict(gap="source: row merges several items (wight armor, wight hide "
@@ -1076,8 +1079,8 @@ BATCH2 = {
                                       "damage); the row's name is Gripsoul in the alternate "
                                       "ELH scan"),
     ELH + "Invulnerability": dict(gap="source: full text unreadable (OCR) in the Codex row and "
-                                      "the alternate ELH scan (the bonus values are lost); its "
-                                      "damage reduction awaits the DR-bypass ruling"),
+                                      "the alternate ELH scan (the bonus values and the damage "
+                                      "reduction are lost)"),
     ELH + "Nightmares": dict(gap="spell Wail of the Banshee: needs primitive: death effect "
                                  "(save or die); nightmare is out of combat"),
     ELH + "Rapid healing": dict(gap="source: full text unreadable (OCR) in the Codex row and "
@@ -1573,8 +1576,8 @@ BATCH4 = {
     AEG + "Shards of the Fissure": dict(gap="needs primitive: uncontrolled summoned creatures"),
     MIC + "Shirt Of Wraith Stalking": dict(gap="needs primitive: invisibility against one "
                                                "creature type (hide from undead)"),
-    DMG + "Silversheen": dict(weapon=False, gap="needs primitive: special material (alchemical "
-                                                "silver; DR bypass awaits an owner ruling)"),
+    DMG + "Silversheen": dict(weapon=False, gap="needs primitive: special material that replaces "
+                                                "the weapon's own (alchemical silver for 1 hour)"),
     MIC + "Skirmisher Boots": dict(gap="needs feature: scout skirmish; needs primitive: extra "
                                        "attack after moving 10 feet"),
     MIC + "Skull Plaque": dict(gap="needs primitive: attack penalty for one creature type "
@@ -1631,8 +1634,9 @@ BATCH4 = {
                                         "energy drain"),
     ELH + "Holy devastator": dict(gap=ALIGN + " (holy power); needs feature: smite evil"),
     ELH + "Unholy despoiler": dict(gap=ALIGN + " (unholy power); needs feature: smite good"),
-    ELH + "Mace of ruin": dict(gap="needs primitive: ignoring hardness and damage reduction "
-                                   "(DR bypass awaits an owner ruling)"),
+    ELH + "Mace of ruin": dict(gap="source: the enhancement bonus is unreadable (OCR) in the "
+                                   "Codex row; needs primitive: ignoring hardness; critical "
+                                   "hits against objects and constructs"),
     ELH + "Mighty disruption": dict(gap="needs primitive: destroyed-on-failed-save rider limited "
                                         "to undead"),
     ELH + "Shapeshifter's armor": dict(gap=ARMOR + "; needs primitive: polymorph"),
@@ -1809,7 +1813,8 @@ BATCH5 = {
         partial=True,
         spells={"Cure Critical Wounds": dict(spell="Cure Critical Wounds", uses=1)},
         omit=["only a good wearer benefits (the sheet equips it only for one)",
-              "melee attacks count as good-aligned against DR (DR bypass awaits an owner ruling)",
+              "melee attacks count as good-aligned against DR (needs primitive: alignment for melee "
+              "attacks only)",
               "dispel evil, DC 17 (needs primitive: dispelling)",
               "resist energy, acid or cold (" + ENERGY_RES + ")"]),
     # ---- no combat effect
@@ -1857,8 +1862,9 @@ BATCH5 = {
                                                         "struck creature's incorporeality"),
     MIC + "Knockback": dict(gap=FORCED + " (5 feet on the next hit, Fort DC 19)"),
     MIC + "Lucky": dict(gap="needs primitive: rerolling a failed attack roll"),
-    MIC + "Metalline": dict(gap="needs primitive: special material (DR bypass awaits an owner "
-                                "ruling)"),
+    MIC + "Metalline": dict(gap="needs primitive: special material chosen on activation "
+                                "(adamantine, alchemical silver, cold iron or steel) replacing "
+                                "the weapon's own"),
     MIC + "Mighty Smiting": dict(gap="needs feature: smite"),
     MIC + "Mindcrusher": dict(gap=PSIONIC + "; needs primitive: ability damage (Wisdom, Will DC "
                                             "17)"),
@@ -1892,8 +1898,8 @@ BATCH5 = {
     MIC + "Aberrant Sphere": dict(gap="needs primitive: summoned creature (" + FIGURINE + "; no "
                                       "choker, grick or carrion crawler card ships with the "
                                       "item); Will penalty while it serves"),
-    MIC + "Adamantine Mind Blade Gauntlets": dict(gap=MIND_BLADE + " (adamantine; DR bypass "
-                                                                   "awaits an owner ruling)"),
+    MIC + "Adamantine Mind Blade Gauntlets": dict(gap=MIND_BLADE + " (treated as adamantine "
+                                                                   "in place of a +1 property)"),
     MIC + "Anchoring, Greater": dict(gap="needs primitive: modifier on checks to resist bull "
                                          "rush, overrun and trip"),
     ELH + "Armor of the celestial battalion": dict(gap=ARMOR + "; needs primitive: flight "
@@ -1917,8 +1923,8 @@ BATCH5 = {
     ELH + "Epic wizardry (IX)": dict(gap="needs primitive: extra spell slots granted by an "
                                          "item"),
     ELH + "Infinite arrow deflection": dict(gap=DEFLECT + " (any number each round)"),
-    ELH + "Ironskin": dict(gap="source: the damage reduction reads '10/55' in the alternate ELH "
-                               "scan (DR bypass awaits an owner ruling)"),
+    ELH + "Ironskin": dict(gap="source: the damage reduction value and bypass are unreadable "
+                               "(OCR; '10/55' in the alternate ELH scan)"),
     ELH + "Quarterstaff of alacrity": dict(gap="source: the staff's enhancement bonus is "
                                                "unreadable; needs primitive: extra attack from a "
                                                "speed weapon (both ends); " + DEFLECT),

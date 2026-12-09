@@ -321,7 +321,7 @@ class Conversion(unittest.TestCase):
         self.assertEqual([(e["stat"], e["value"]) for e in effs], [("defense", 3), ("dr", 20)])
         gap = lambda name: g.codex_gap("gurps 3e", "gurps3e_item", "GURPS Magic Items 1 (3e)",  # noqa: E731
                                        name)
-        self.assertTrue(gap("Penetrating Bow").startswith("needs primitive: DR divided"))
+        self.assertTrue(gap("Penetrating Bow").startswith("needs primitive: armor divisor set by the archer's ST"))
         self.assertTrue(gap("Soul Orb").startswith("source: no combat rule in the text ("))
 
     def test_batch6_rows(self):

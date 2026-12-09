@@ -79,8 +79,9 @@ badly damaged OCR). 127 of the 1,386 rows now have a translation.
 * needs an engine piece (107): bardic music, wild shape, combat focus,
   natural weapon grants, energy resistance, Deflect Arrows, critical riders,
   automatic metamagic and others, each with a specific gap. Rows that add an
-  alignment or enhancement damage rider or bypass DR stay blocked until the
-  owner rules on DR bypass.
+  alignment or enhancement damage rider name the primitive they need; the
+  DR-bypass rows (owner ruling 2026-12-09) name what they still need beyond
+  abilities DR_BYPASS.
 
 ### Corpus-translator pass, batch 3
 
@@ -103,7 +104,8 @@ A to C).
 * needs an engine piece (102): reserve feats, essentia, sneak-attack trades,
   spell-slot conversions, tactical feats, metamagic and metapsionic riders,
   favored enemy, wild shape, bardic music and others, each with a specific
-  gap. Alignment-DR rows stay blocked until the owner's DR-bypass ruling.
+  gap. Alignment-DR rows name what they need beyond abilities DR_BYPASS (owner
+  ruling 2026-12-09).
 
 ### Corpus-translator pass, batch 4
 
@@ -141,7 +143,7 @@ effect the engine's primitives express whole, so none converts.
   and Stunning Fist uses, astral construct forms, truenamer, binder and
   shadowcaster magic, supernatural-ability alteration, descriptor saves,
   hit points, tactical feats and others, each with a specific gap. Evil
-  Devotion stays blocked on the DR-bypass ruling;
+  Devotion needs an aura that gives allies DR and aligned attacks;
 * source (1): the Complete Arcane "EPIC FEATS" row is a chapter header
   bundling several feats, not one feat.
 
@@ -165,8 +167,9 @@ Batch 6 read the next 120 queued rows (feats F to I).
   psi-like trades, Stunning Fist uses, reserve feats, psionic focus state,
   descriptor saves, tactical feats, essentia, wild shape, bardic music,
   two-weapon riders, flight maneuverability and others, each with a
-  specific gap. Fey Skin, Greater Resiliency, Glorious Weapons, Good
-  Devotion and Holy Strike stay blocked on the DR-bypass ruling;
+  specific gap. Fey Skin (DR scaled by heritage feats), Greater Resiliency,
+  Glorious Weapons, Good Devotion and Holy Strike name what they need beyond
+  abilities DR_BYPASS;
 * source (1): the Complete Psionic "House Celare have the Wild Talent" row is
   a fragment of a sidebar, not a whole feat.
 

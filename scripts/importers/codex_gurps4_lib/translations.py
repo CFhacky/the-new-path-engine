@@ -808,8 +808,8 @@ _SPELL_VERDICTS = {
     "Noise": "needs primitive: area penalty to IQ-based skills and spellcasting (-3 or "
         "distraction, the GM's choice)",
     "Odor": NC + "produces a harmless odor",
-    "Penetrating Spell": "needs primitive: armor divisor (2 to ignores DR) for the next damage "
-        "spell; held for the pending DR-bypass ruling",
+    "Penetrating Spell": "needs primitive: a spell cast on the next damage spell (armor divisor "
+        "2 to 10 or ignoring DR, on a spell's damage packet)",
     "Perfect Illusion": NC + "an illusion of all senses but touch, with no physical effect",
     "Pestilence": NC + "the disease takes its normal course, not apparent for some time "
         "(30 seconds to cast)",

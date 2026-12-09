@@ -16,9 +16,10 @@ Owner ruling (2026-12-09): every remaining row converts this way in one
 pass; table-resolved rows are counted apart from automated ("_converted")
 and non-combat ("_noncombat") rows, status "<module>_table".
 
-Rows left as gaps: a row without text in the private export, and a row
-waiting on the pending DR-bypass ruling. No book text is written: the record
-points at the text by sha256.
+Rows left as gaps: a row without text in the private export. (The rows that
+waited on the DR-bypass ruling were translated after the owner's ruling of
+2026-12-09, "each system's own rule": abilities DR_BYPASS.) No book text is
+written: the record points at the text by sha256.
 
 Usage:
     python scripts/importers/table_resolved.py              # counts by family and reason
@@ -39,8 +40,6 @@ NAME = "table_resolved"
 SECONDARY = True
 ROOT = Path(__file__).resolve().parents[2]
 CATEGORY = "table_resolved"
-# Owner ruling pending: these rows stay gaps.
-PENDING = re.compile(r"\bDR[- ]bypass|\bbypass(?:es|ing)? (?:the )?DR\b|damage reduction bypass", re.I)
 
 
 def _module_label(gap):
@@ -60,8 +59,6 @@ def verdict(edition, family, book, name):
             return None, None, module.NAME + " converts the row"
         gap = getattr(module, "codex_gap", None)
         for part in nc_import._parts(gap(edition, family, book, name) if gap else None):
-            if PENDING.search(part):
-                return None, None, "table_resolved: waits on the DR-bypass ruling"
             if not nc_import.NEUTRAL.match(part):
                 reasons.append(f"{module.NAME}: {part}"[:400])
                 home = home or module.NAME

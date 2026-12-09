@@ -364,6 +364,9 @@ MODS = {
     # encounter rolls initiative (initiative()); initial effects only.
     "initiative",
     "dr",
+    # DR_BYPASS: the wielder's enhancement for overcoming DR ("overcome.<p>"
+    # modifiers are read through modifier_stat).
+    "enhancement",
     "concealment",
     # d100 points (D100_TEST): Fate points to spend on re-rolls, and the
     # Insanity and Corruption points a fight hands out.
@@ -391,9 +394,27 @@ MODS = {
 # the damage by its amount (CalcDamageModFromDR, :345-360) and the reductions
 # sum (GetOverallDamageByType, :260-297), as GCS sums a sheet's dr_bonus
 # features into one DR per location (gcs_gurps). An optional
-# "dr_bypass" string records the source's bypass (adamantine, magic, ...)
-# verbatim. Which attacks bypass is an owner ruling not yet made: the engine
-# never reads the label and applies the DR to every physical strike.
+# "dr_bypass" label names what overcomes it (DR_BYPASS below); the label is
+# kept on the unit's modifier record.
+# DR_BYPASS (owner ruling 2026-12-09, "each system's own rule"). D&D 3.5: a
+# DR's label is "—" (nothing overcomes it) or alternatives joined by "or",
+# each a property or several joined by "and" (SRD 3.5 Damage Reduction:
+# "5/silver or magic", "10/cold iron and good"), from DR_PROPERTIES. A strike
+# whose properties satisfy one alternative ignores that DR entirely
+# (OpenTemple DamagePacket.GetDamageThatReductionAppliesTo,
+# vendor/opentemple/Core/Systems/D20/Damage.cs:364-411: a DamageReduction
+# whose attackPowerType overlaps the attack's is skipped; D20AttackPower.cs
+# lists the same powers). A strike's properties: its profile "overcomes"
+# list, its wielder's active "overcome.<property>" modifiers (Align Weapon)
+# and its enhancement (the profile's "enhancement", or the wielder's
+# "enhancement" modifiers, the higher): +1 counts as magic, +3 as cold iron
+# and silver, +4 adamantine, +5 every alignment, +6 epic (SRD 3.5 DR rules;
+# ELH epic). The card's own "dr" takes its label from the card's
+# "dr_bypass"; each "dr" modifier from its own. Physical energy has no
+# properties, so every DR applies to it. GURPS: a profile's "armor_divisor"
+# divides the DR the strike meets, rounded down, minimum 0; a fractional
+# divisor (0.5, 0.2, 0.1) multiplies it by 2, 5 or 10 and treats DR 0 as 1
+# (Basic Set p. B378). No exchange between the two systems.
 # CONCEALMENT_MOD: {op: "mod", stat: "concealment", value: N} gives its holder
 # an N% miss chance (1..100) against every strike, rolled per attack after the
 # hit like any concealment (Blur 20, Displacement 50). Several do not stack:
@@ -454,6 +475,8 @@ def modifier_stat(stat):
         return tail in SPELL_TAGS
     if head == "char":
         return tail in CHARACTERISTICS or tail in CHARACTERISTIC_BONUSES
+    if head == "overcome":
+        return tail in DR_PROPERTIES
     if head in TEST_STATS:
         return TEST_NAME.fullmatch(tail) is not None
     return False
@@ -506,6 +529,62 @@ def mod_total(mods):
             pos, neg = typed.get(kind, (0, 0))
             typed[kind] = (max(pos, m["value"]), min(neg, m["value"]))
     return plain + sum(pos + neg for pos, neg in typed.values())
+
+
+# DR_BYPASS vocabulary (see the DR_MOD note).
+DR_PROPERTIES = ("magic", "adamantine", "cold_iron", "silver", "good", "evil", "lawful",
+                 "chaotic", "epic", "bludgeoning", "piercing", "slashing")
+ENHANCEMENT_OVERCOMES = ((1, ("magic",)), (3, ("cold_iron", "silver")), (4, ("adamantine",)),
+                         (5, ("good", "evil", "lawful", "chaotic")), (6, ("epic",)))
+NO_BYPASS = ("-", "—", "–")
+# GURPS armor divisors (Basic Set p. B378): divisor -> DR multiplier for the
+# fractional ones.
+ARMOR_DIVISORS = {2: None, 3: None, 5: None, 10: None, 100: None, 0.5: 2, 0.2: 5, 0.1: 10}
+
+
+def dr_token(text):
+    word = " ".join(text.replace("-", " ").replace("_", " ").split()).replace(" ", "_")
+    require(word in DR_PROPERTIES, "unknown DR bypass " + repr(text))
+    return word
+
+
+def dr_label(label):
+    """A DR label as alternatives of property sets; () when nothing overcomes it."""
+    require(isinstance(label, str) and bool(label.strip()), "invalid DR bypass label")
+    text = label.strip().casefold()
+    if text in NO_BYPASS:
+        return ()
+    return tuple(tuple(dr_token(t) for t in re.split(r"\s+and\s+", alt))
+                 for alt in re.split(r"\s+or\s+", text))
+
+
+def dr_overcome(label, props):
+    """Whether a strike with these properties ignores a DR with this label."""
+    return any(set(alt) <= set(props) for alt in dr_label(label))
+
+
+def strike_properties(e, mods):
+    """The DR properties of profile e struck by a unit with these modifiers."""
+    props = set(e.get("overcomes", ()))
+    props |= {m["stat"].partition(".")[2] for m in mods
+              if m["stat"].startswith("overcome.") and m["value"] > 0}
+    level = max(e.get("enhancement", 0), mod_total([m for m in mods if m["stat"] == "enhancement"]))
+    for floor, gained in ENHANCEMENT_OVERCOMES:
+        if level >= floor:
+            props.update(gained)
+    return sorted(props)
+
+
+def divide_dr(dr, divisor):
+    """GURPS armor divisor applied to a DR (Basic Set p. B378)."""
+    if divisor is None:
+        return dr
+    multiplier = ARMOR_DIVISORS[divisor]
+    if multiplier is None:
+        return max(0, dr // divisor)
+    return max(dr, 1) * multiplier
+
+
 # Ability-score modifiers (migration/D35E_IMPORT.md, "Ability scores"). A
 # ``<ability>`` record adds to the score; a ``<ability>_set`` record replaces
 # it (D35E change type "replace", module/actor/entity.js:2990-2992 at the
@@ -1122,6 +1201,9 @@ EXTRA = {
         "pen",
         "primitive",
         "drop_lowest",
+        "overcomes",
+        "enhancement",
+        "armor_divisor",
     },
     "replace_ac": {"value"},
     "dodge_ac": {"value"},
@@ -1857,6 +1939,9 @@ def validate_effect(e, pools, depth=0):
         if "dr_bypass" in e:
             require(e["stat"] == "dr" and isinstance(e["dr_bypass"], str)
                     and bool(e["dr_bypass"].strip()), "invalid DR bypass label")
+            dr_label(e["dr_bypass"])
+        if e["stat"] == "enhancement" or e["stat"].startswith("overcome."):
+            integer(e["value"], 0)
         require(e.get("until", "start") in ("start", "end", "encounter"), "invalid expiry")
         integer(e.get("turns", 1), 1)
         require(BONUS.fullmatch(str(e.get("bonus", "untyped"))) is not None
@@ -1949,6 +2034,19 @@ def validate_effect(e, pools, depth=0):
             integer(e["drop_lowest"], 1, 10)
             require("check_bonus" not in e and not e.get("best_pair"),
                     "dropped dice need an ordinary damage roll")
+        if "overcomes" in e:
+            # DR_BYPASS: the strike's declared DR properties.
+            require(isinstance(e["overcomes"], list) and e["overcomes"]
+                    and all(x in DR_PROPERTIES for x in e["overcomes"])
+                    and len(set(e["overcomes"])) == len(e["overcomes"]), "invalid DR properties")
+        if "enhancement" in e:
+            integer(e["enhancement"], 0, 10)
+        if "armor_divisor" in e:
+            d = e["armor_divisor"]
+            require((type(d) is int and d in ARMOR_DIVISORS and d > 1)
+                    or (type(d) is float and d in (0.5, 0.2, 0.1)), "invalid armor divisor")
+            require("ray_cl" not in e and "damage_kind" not in e,
+                    "an armor divisor acts on DR; this profile skips it")
         if "pen" in e or "primitive" in e:
             # 40K Roleplay Penetration and the Primitive quality act on the
             # target card's "armour" (validate_armour), so not on a packet
@@ -2433,6 +2531,13 @@ def validate(report):
             errors.append("armour: " + str(exc))
     if "alignment" in c:
         validate_alignment(c["alignment"])
+    if "dr_bypass" in c:
+        # DR_BYPASS: what overcomes the card's own DR.
+        try:
+            dr_label(c["dr_bypass"])
+            require("armour" not in c, "a DR bypass label needs DR without location armour")
+        except (ValueError, KeyError, TypeError) as exc:
+            errors.append("dr_bypass: " + str(exc))
     try:
         validate_inventory(c.get("inventory", {}))
     except (ValueError, KeyError, TypeError) as exc:
@@ -2921,6 +3026,7 @@ def unit(report):
             group=e.get("group", e["stat"]),
             until=e["until"],
             expiry=e.get("turns", 1),
+            **({"dr_bypass": e["dr_bypass"]} if "dr_bypass" in e else {}),
         )
         for rule in report["rules"].values()
         if rule["time"] == "initial"
@@ -3041,10 +3147,28 @@ class Turn:
             return 0
         return self.mod(i, stat) + sum(self.mod(i, f"{stat}.{t}") for t in e["spell"])
 
+    def dr_parts(self, j, props=()):
+        """j's damage reduction against a strike with DR properties props:
+        the card's plus its active "dr" modifiers (DR_MOD), less each entry
+        the properties overcome (DR_BYPASS). Returns (DR, overcome entries)."""
+        card, overcome = self.d[j].dr, []
+        label = self.c[j].get("dr_bypass")
+        if label is not None and card and dr_overcome(label, props):
+            overcome.append(dict(dr=card, bypass=label))
+            card = 0
+        rows = []
+        for m in self.u[j]["mods"]:
+            if m["stat"] != "dr":
+                continue
+            if "dr_bypass" in m and m["value"] and dr_overcome(m["dr_bypass"], props):
+                overcome.append(dict(dr=m["value"], bypass=m["dr_bypass"]))
+                continue
+            rows.append(m)
+        return card + mod_total(rows), overcome
+
     def dr(self, j):
-        """j's damage reduction: the card's plus its active "dr" modifiers
-        (DR_MOD)."""
-        return self.d[j].dr + self.mod(j, "dr")
+        """j's damage reduction against a strike with no DR properties."""
+        return self.dr_parts(j)[0]
 
     def skill_mod(self, i, name):
         """Active modifiers to one skill: its own and every skill's (MODS)."""
@@ -3974,6 +4098,8 @@ class Turn:
                 record = dict(stat=e["stat"], value=value, group=group, until=until, expiry=expiry)
                 if "bonus" in e:
                     record["bonus"] = e["bonus"]
+                if "dr_bypass" in e:
+                    record["dr_bypass"] = e["dr_bypass"]
                 u["mods"].append(record)
             self.sync_scores(j)
         self.events.append(dict(actor=i, target=j, effect=op, value=value))
@@ -4598,7 +4724,10 @@ class Turn:
 
             precision = 0
             armour_hit = None
-            standing_dr = self.dr(j)
+            # DR_BYPASS: entries the strike's properties overcome drop out;
+            # a GURPS armor divisor divides what is left.
+            standing_dr, overcome = self.dr_parts(j, strike_properties(e, self.u[i]["mods"]))
+            divisor = e.get("armor_divisor")
 
             def location_armour():
                 # The target's Armour Points at the hit (a d100 location when
@@ -4613,7 +4742,7 @@ class Turn:
                 location, ap, reference = f.location_armour(
                     points, armour.get("table"), face, e.get("pen", 0),
                     bool(e.get("primitive")), bool(armour.get("primitive")))
-                t.dr = max(0, standing_dr - reference + ap)
+                t.dr = divide_dr(max(0, standing_dr - reference + ap), divisor)
                 armour_hit = dict(points=ap, dr=t.dr)
                 if face is not None:
                     armour_hit.update(location=location, location_d100=face)
@@ -4832,7 +4961,7 @@ class Turn:
             # resolve_strike reads the defender's DR; an active "dr"
             # modifier raises it for this strike only.
             card_dr = t.dr
-            t.dr = self.dr(j)
+            t.dr = standing_dr if "ray_cl" in e or "damage_kind" in e else divide_dr(standing_dr, divisor)
             try:
                 event = f.resolve_strike(
                     actor,
@@ -4845,6 +4974,10 @@ class Turn:
                 t.dr = card_dr
             if armour_hit is not None:
                 event["armour"] = armour_hit
+            if overcome and "dr_applied" in event:
+                event["dr_overcome"] = overcome
+            if divisor is not None and "dr_applied" in event:
+                event["armor_divisor"] = divisor
             if dropped:
                 event["dropped_dice"] = dropped
             if cunning:
