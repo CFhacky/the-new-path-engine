@@ -102,7 +102,7 @@ class Conversion(unittest.TestCase):
         counts, _, _ = m.report()
         self.assertEqual({f: c["converted"] for f, c in counts.items()}, {
             "wh40krp_weapon": 161, "wh40krp_armour": 119, "wfrp_gear": 54,
-            "wh40krp_gear": 22, "wh40krp_forcefield": 0, "wfrp_mutation": 49})
+            "wh40krp_gear": 26, "wh40krp_forcefield": 0, "wfrp_mutation": 49})
 
     def test_only_recovered_rows_are_claimed(self):
         import rule_sources
@@ -270,6 +270,12 @@ class HandTable(unittest.TestCase):
         self.assertEqual(card, {"dr": 3, "armour": {"points": dict(head=0, arms=3, body=3, legs=3),
                                                      "table": "40k"}})
         self.assertTrue(receipt["hand"])
+        # The export row carries the advanced kit's text; the Medikit's own
+        # rule was read from the book and recorded as a repair.
+        medikit = rows["Rogue Trader — Core Rulebook", "Medikit"]
+        rule, receipt = m.compile_row(medikit)
+        self.assertEqual(receipt["tests"], {"test.medicae": 20})
+        self.assertIn("repair", m.hand_entry(medikit))
 
     @unittest.skipUnless(m.available(), SKIP)
     def test_hand_translated_gear_compiles_on_a_sheet(self):
@@ -277,7 +283,7 @@ class HandTable(unittest.TestCase):
         tmp = ROOT / "tests" / "_recovered_hand.json"
         rows = [r for r in m.rows() if r["fam"] == "wh40krp_gear" and m.hand_entry(r)
                 and m.row_result(r)[0]]
-        self.assertEqual(len(rows), 10)
+        self.assertEqual(len(rows), 14)
         try:
             for row in rows:
                 sheet = copy.deepcopy(base)

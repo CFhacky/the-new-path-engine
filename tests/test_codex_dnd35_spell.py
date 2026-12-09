@@ -178,6 +178,27 @@ class Table(unittest.TestCase):
         self.assertTrue(c.result(c.by_name()[c.key("Power Word Nauseate")][0])[1].startswith(
             "needs primitive: effect gated by the target's current hit points"))
 
+    def test_acid_fog_sticky_fingers_and_epic_casting_gaps(self):
+        rule, receipt = c.compile_entry("Acid Fog", 11, spell_level=6, concentration=14,
+                                        cost={"slot6": 1})
+        area, = rule["effects"]
+        self.assertEqual((area["radius"], area["rounds"], area["max_range"], area["tags"]),
+                         (20, 11, 210, ["obscuring", "solid_fog"]))
+        self.assertEqual([(e["op"], e["value"], e["kind"]) for e in area["effects"]],
+                         [("energy", "2d6", "acid")])
+        self.assertNotIn("save", area["effects"][0])
+        self.assertTrue(any("-2 on melee" in o for o in receipt["omitted"]))
+        rule, _ = c.compile_entry("Sticky Fingers", 1, spell_level=1, concentration=4,
+                                  cost={"slot1": 1})
+        self.assertEqual([(e["stat"], e["value"], e["turns"]) for e in rule["effects"]],
+                         [("skill.sleight_of_hand", 10, 1)])
+        self.assertNotIn("verbal", rule)
+        self.assertTrue(c.result(c.find("Hellball", family="epic_spell"))[1].startswith(
+            "needs primitive: epic spellcasting (Spellcraft DC 90)"))
+        self.assertTrue(c.result(c.find("Slay", family="epic_spell"))[1].startswith(
+            "epic seed spell: needs primitive: epic spell development"))
+        self.assertTrue(c.result(c.find("Align Weapon"))[1].endswith("(DR-bypass ruling pending)"))
+
     def test_gaps_are_named(self):
         gaps = Counter(c.result(k)[1] for k in c.table() if c.result(k)[0] == "gap")
         self.assertNotIn(None, gaps)

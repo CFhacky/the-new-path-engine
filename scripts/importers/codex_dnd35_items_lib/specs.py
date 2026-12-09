@@ -1440,3 +1440,223 @@ BATCH3 = {
                                         "hit in one turn"),
 }
 SPECS.update(BATCH3)
+
+# ---------------------------------------------------------------- corpus translator, batch 4
+# The next 120 queued rows (combat re-checks and rows the non-combat screen
+# wants a verdict on), read one by one from their full text. Epic Level
+# Handbook rows the Codex scan garbles were read again from the alternate
+# ELH scans and the PDF's own text layer in I:/Sourcebooks; only rules and
+# numbers are committed.
+NEXT_ATTACK = "needs primitive: attack bonus on the next attack only"
+SWAP = "needs primitive: swapping positions with another creature"
+POISON = "needs primitive: poison"
+RELIC = "needs feature: relic power (divine connection)"
+SENSES = "needs primitive: senses, climbing or non-combat movement"
+ELH_OCR = ("the number is unreadable in the Codex row, the alternate ELH scans and the PDF "
+           "text layer")
+
+
+def pearl(dice, n):
+    return dict(charges=n, time="main", effects=[dict(
+        op="energy", value=dice, kind="acid", target="other", radius=20, save="ref", dc=19,
+        half=True, max_range=50)])
+
+
+BATCH4 = {
+    # ---- converted
+    MIC + "Ring Of Vanishing": dict(
+        powers={"Vanishing": dict(uses=3, time="swift", effects=[dict(
+            op="mod", stat="invisible", value=1, group="cx.ring_of_vanishing.invisible",
+            until="end", turns=2)])},
+        omit=["greater invisibility: not ended by attacking",
+              "undetectable by hearing, scent, blindsense, blindsight or tremorsense (senses on "
+              "the sheet)"]),
+    MIC + "Vanisher Cloak": dict(
+        pool=dict(uses=3),
+        powers={"Vanish (1 charge)": dict(time="main", effects=[dict(
+            op="mod", stat="invisible", value=1, group="invisibility", until="start",
+            turns=4)])},
+        omit=["invisibility as the spell: ended by an attack",
+              "2 charges: the wearer and one adjacent ally for 3 rounds; 3 charges: the wearer "
+              "and up to three adjacent allies for 2 rounds (needs primitive: buff on allies)"]),
+    MIC + "Strand Of Acid Pearls": dict(
+        powers={"Acid Pearl (3d6)": pearl("3d6", 2), "Acid Pearl (5d6)": pearl("5d6", 2),
+                "Acid Pearl (7d6)": pearl("7d6", 2), "Acid Pearl (9d6)": pearl("9d6", 1)},
+        omit=["a 20-foot-radius, 20-foot-high cylinder: a 20-foot radius",
+              "each pearl is thrown once (charges); the cloud's damage is dealt once"]),
+    MIC + "Veil Of Allure": dict(
+        worn=[("spell_dc.enchantment", 2)],
+        omit=["+2 to the Charisma-based save DCs of the wearer's extraordinary and "
+              "supernatural abilities (needs primitive: save DC modifier for non-spell "
+              "abilities)"]),
+    MIC + "Vestments Of Ebonsilk": dict(
+        worn=[("fort", 2, "resistance"), ("ref", 2, "resistance"), ("will", 2, "resistance")],
+        omit=["only a chaotic evil, neutral evil or chaotic neutral wearer benefits (the sheet "
+              "equips it only for one)",
+              "relic powers: spider climb and freedom of movement (" + RELIC + ")"]),
+    DMG + "Sword, Berserking": dict(
+        weapon=dict(base="greatsword", enhancement=2),
+        omit=["the wielder goes berserk as a barbarian's rage and attacks the nearest creature "
+              "until no living thing remains within 30 feet (needs feature: barbarian rage; "
+              "needs primitive: compulsion)"]),
+    ELH + "Sonic blast": dict(
+        property=dict(riders=[("sonic", "3d6")]),
+        omit=["+3d6 read from the PDF text layer (the Codex scan garbles it)",
+              "more sonic on a critical hit (" + CRIT + ")"]),
+    AEG + "Thurible of Retribution": dict(gap=(
+        "spell Command: " + COMPULSION + "; spell Doom: " + FEAR + "; spell Inflict Light "
+        "Wounds: needs primitive: negative energy damage; prayer while the incense burns "
+        "(duration unstated)")),
+    MIC + "White Cloak Of The Spider": dict(gap=(
+        "spell Hold Person: needs primitive: paralyzed condition; +2 on saves against poison ("
+        + POISON + ")")),
+    AEG + "Undying Staff": dict(gap="spell Animate Dead, Create Undead: needs primitive: "
+                                    "creating undead (raised creatures)"),
+    # ---- no combat effect
+    AEG + "Restricting Band": dict(gap=NC + "restraint for a bound captive (Escape Artist DC "
+                                             "25 or 30)"),
+    DMG + "Ring Gates": dict(gap=NC + "transport between two rings"),
+    MIC + "Ring Of Communication": dict(gap=NC + "communication"),
+    MIC + "Rope Of Stone": dict(gap=NC + "rope hardened to stone"),
+    AEG + "Rope of Stone": dict(gap=NC + "rope hardened to stone"),
+    DMG + "Scarab of Death": dict(gap=NC + "cursed scarab that kills its carrier"),
+    MIC + "Scentblinder": dict(gap=SENSES + " (masks scent)"),
+    DMG + "Security": dict(gap=NC + "nondimensional refuge"),
+    MIC + "Spool Of Endless Rope": dict(gap=NC + "rope"),
+    DMG + "Talisman of Zagy": dict(gap=NC + "wish artifact or cursed stone of weight"),
+    AEG + "Triton Shell": dict(gap=NC + "waterproof backpack"),
+    DMG + "Unguent of Timelessness": dict(worn=False, gap=NC + "preserves once-living matter"),
+    DMG + "Vacuous Grimoire": dict(gap=NC + "cursed book (permanent Intelligence and Wisdom "
+                                            "drain on reading)"),
+    DMG + "X-Ray Vision": dict(gap=NC + "sight through solid matter"),
+    AEG + "Aquatic": dict(gap=NC + "movement through water"),
+    # ---- blocked
+    MIC + "Retributive Amulet": dict(gap=RETALIATE + " (half the damage it dealt)"),
+    MIC + "Revelation Crystal": dict(gap="needs primitive: suppressing a struck creature's "
+                                         "invisibility and concealment"),
+    MIC + "Ring Of Antivenom": dict(gap=POISON + " (neutralize poison)"),
+    MIC + "Ring Of Four Winds": dict(gap="needs primitive: AC modifier against a single attack "
+                                         "(immediate action)"),
+    MIC + "Ring Of Nine Lives": dict(gap="needs primitive: automatic healing when dropped to 0 "
+                                         "hit points; turning a failed save into a success"),
+    MIC + "Ring Of Positive Protection": dict(gap="needs primitive: immunity to positive-energy "
+                                                  "healing"),
+    MIC + "Ring Of The Darkhidden": dict(gap="needs primitive: invisibility to darkvision only "
+                                             "(lighting)"),
+    MIC + "Ring Of Vengeance": dict(gap=RETALIATE + " (on a critical hit; good wearer)"),
+    MIC + "Robe Of Thunder": dict(gap=ENERGY_RES + " (half sonic damage); " + RETALIATE),
+    MIC + "Rod Of": dict(gap="needs primitive: a weapon whose wielder switches between eight "
+                             "base forms (rod of surprises)"),
+    MIC + "Rod Of Fumbling": dict(gap=COMPULSION + " (drop held items)"),
+    MIC + "Rod Of Grievous Wounds": dict(gap="needs primitive: area damage limited to injured "
+                                             "creatures"),
+    MIC + "Rod Of Sliding": dict(gap="needs primitive: forced movement"),
+    MIC + "Rod Of Sure Striking": dict(gap=NEXT_ATTACK + " (adjacent allies)"),
+    MIC + "Rod Of Transposition": dict(gap=SWAP),
+    MIC + "Transposer Cloak": dict(gap=SWAP),
+    MIC + "Rod Of Undead Mastery": dict(gap="needs feature: rebuke and command undead"),
+    MIC + "Ruby Cincture Of Immutability": dict(gap="needs primitive: polymorph, petrification "
+                                                    "and disintegration effects"),
+    DMG + "Rulership": dict(gap=COMPULSION + " (rule creatures within 120 feet)"),
+    AEG + "Sacred": dict(gap=TURN),
+    MIC + "Scepter Of The Netherworld": dict(gap=TURN),
+    MIC + "Talisman Of Undead Mastery": dict(gap=TURN),
+    AEG + "Saddle of Weather Protection": dict(gap="spell Protection from Elements: "
+                                                   + ENERGY_RES),
+    AEG + "Saddle of the Pegasus": dict(gap="needs feature: mounted combat (a flying mount)"),
+    MIC + "Scarab Of Stabilization": dict(gap=STABILIZE),
+    AEG + "Seeking": dict(gap=NOT_CONCEALED),
+    MIC + "Sepulchral Vest": dict(gap="needs primitive: save bonus against effects of one "
+                                      "creature type"),
+    MIC + "Shard Of The Sun": dict(gap=RELIC + "; two searing light rays at different targets"),
+    AEG + "Shards of the Fissure": dict(gap="needs primitive: uncontrolled summoned creatures"),
+    MIC + "Shirt Of Wraith Stalking": dict(gap="needs primitive: invisibility against one "
+                                               "creature type (hide from undead)"),
+    DMG + "Silversheen": dict(weapon=False, gap="needs primitive: special material (alchemical "
+                                                "silver; DR bypass awaits an owner ruling)"),
+    MIC + "Skirmisher Boots": dict(gap="needs feature: scout skirmish; needs primitive: extra "
+                                       "attack after moving 10 feet"),
+    MIC + "Skull Plaque": dict(gap="needs primitive: attack penalty for one creature type "
+                                   "attacking the wearer"),
+    DMG + "Slaying Arrow": dict(gap="needs primitive: death effect limited by target type"),
+    MIC + "Snakeblood Tooth": dict(gap=POISON),
+    MIC + "Soulbound, Greater": dict(gap=ESSENTIA),
+    MIC + "Soulsmite Gauntlets": dict(gap=ESSENTIA + "; needs feature: smite opposition"),
+    AEG + "Sparring Dummy of the Master": dict(gap="needs primitive: 5-foot step distance"),
+    MIC + "Spellmight Bracers": dict(gap="needs primitive: trading an attack penalty for extra "
+                                         "damage on a touch spell"),
+    MIC + "Steadfast Boots": dict(gap="needs primitive: modifier on checks to resist bull rush, "
+                                      "overrun and trip; weapon set against a charge"),
+    MIC + "Surcoat Of Valor": dict(gap="needs feature: knight's challenge"),
+    AEG + "Thurible of Divining": dict(gap="spell Prayer for as long as the incense burns "
+                                           "(duration unstated); spell True Seeing: needs "
+                                           "primitive: true seeing granted by an item"),
+    MIC + "Torc Of Power Preservation": dict(gap="needs feature: psionic power points"),
+    MIC + "Toxic Gloves": dict(gap=POISON + " (injury poison on the next hit)"),
+    MIC + "True Strike Gauntlets": dict(gap=NEXT_ATTACK),
+    AEG + "Universal Elemental Resistance, Minor": dict(gap=ENERGY_RES),
+    MIC + "Vambraces Of Warding": dict(gap=RANGED_AC),
+    MIC + "Vampire Torc": dict(gap="needs primitive: healing equal to half the damage of the "
+                                   "next hit"),
+    MIC + "Veil Of Storms": dict(gap="needs primitive: prismatic effects (immunity to the "
+                                     "yellow ray); the row's activated power is cut off"),
+    AEG + "Vermin": dict(gap="needs primitive: immunity to mind-affecting effects; the row is a "
+                             "fragment of a larger entry"),
+    AEG + "Vicious": dict(gap=ALIGN + "; damage to the wielder on a hit"),
+    MIC + "Water Cloak": dict(gap="needs primitive: save bonus and evasion against one energy "
+                                  "type; " + COUNTER),
+    AEG + "Wave has a special purpose": dict(gap=CRIT + " (horrid wilting against a "
+                                                        "non-worshipper)"),
+    AEG + "Whelm bears a minor curse": dict(gap="needs primitive: indoor or outdoor setting"),
+    MIC + "Witchlight Reservoir": dict(gap=NEXT_HIT),
+    ELH + "Acid warding": dict(gap=ENERGY_RES + " (absorbs 50 acid per round)"),
+    ELH + "Cold warding": dict(gap=ENERGY_RES + " (cold; " + ELH_OCR + ")"),
+    ELH + "Fire warding": dict(gap=ENERGY_RES + " (fire; " + ELH_OCR + ")"),
+    ELH + "Sonic warding": dict(gap=ENERGY_RES + " (sonic; " + ELH_OCR + ")"),
+    ELH + "Backstabber": dict(gap="needs feature: sneak attack (dice added to the wielder's "
+                                  "sneak attack; " + ELH_OCR + ")"),
+    ELH + "Chaosbringer": dict(gap=ALIGN + " (chaotic power); needs feature: barbarian rage"),
+    ELH + "Distant shot": dict(gap="needs primitive: range increment penalty"),
+    ELH + "Dread": dict(gap=TYPE + " (+4d6 and +4 enhancement against a designated foe); "
+                        + CRIT),
+    ELH + "Elven greatbow": dict(gap=NOT_CONCEALED + "; " + COVER + "; needs primitive: "
+                                 "weapon that changes with the wielder's race"),
+    ELH + "Everdancing": dict(gap="needs primitive: animated weapon that fights on its own"),
+    ELH + "Everwhirling chain": dict(gap="needs primitive: unlimited attacks of opportunity; "
+                                         "defending (enhancement moved to AC)"),
+    ELH + "Exceptional arrow deflection": dict(gap="needs primitive: deflecting ranged attacks "
+                                                   "with a Reflex save"),
+    ELH + "Finaldeath": dict(gap=TYPE + " (dread against undead); needs primitive: immunity to "
+                                        "energy drain"),
+    ELH + "Holy devastator": dict(gap=ALIGN + " (holy power); needs feature: smite evil"),
+    ELH + "Unholy despoiler": dict(gap=ALIGN + " (unholy power); needs feature: smite good"),
+    ELH + "Mace of ruin": dict(gap="needs primitive: ignoring hardness and damage reduction "
+                                   "(DR bypass awaits an owner ruling)"),
+    ELH + "Mighty disruption": dict(gap="needs primitive: destroyed-on-failed-save rider limited "
+                                        "to undead"),
+    ELH + "Shapeshifter's armor": dict(gap=ARMOR + "; needs primitive: polymorph"),
+    ELH + "Stormbrand": dict(gap="source: weapon base unreadable in the Codex row, the "
+                                 "alternate ELH scans and the PDF text layer; " + ENERGY_RES),
+    ELH + "Triple-throw": dict(gap="needs primitive: duplicate thrown-weapon attacks"),
+    ELH + "Unerring accuracy": dict(gap=NOT_CONCEALED + "; " + COVER),
+    DMG + "Amulet of Mighty Fists": dict(gap="needs primitive: attack and damage enhancement "
+                                             "limited to unarmed and natural attacks"),
+    MIC + "Aquatic": dict(gap="needs primitive: underwater combat"),
+    MIC + "Arcane Might": dict(gap="needs primitive: damage bonus on the next attack only "
+                                   "(sacrificing a spell slot)"),
+    AEG + "Axe of Storms": dict(gap="needs feature: two-weapon fighting (double weapon with "
+                                    "enhancement split between heads)"),
+    AEG + "Balanced": dict(gap="needs primitive: wielding a weapon one size larger in one "
+                               "hand"),
+    MIC + "Berserker": dict(gap="needs feature: barbarian rage"),
+    MIC + "Binding": dict(gap="needs primitive: dimensional anchor (blocking teleportation)"),
+    MIC + "Blindsighted": dict(gap="needs primitive: blindsight granted for a duration"),
+    MIC + "Bloodfeeding": dict(gap="needs primitive: charges gained when the weapon deals "
+                                   "damage"),
+    MIC + "Blurstrike": dict(gap="needs primitive: target flat-footed against the next attack"),
+    AEG + "Bow of the Steppes": dict(gap="needs feature: mounted combat (mounted archery "
+                                         "penalties)"),
+    DMG + "Bracers of Defenselessness": dict(gap="needs primitive: curse triggered by an enemy's "
+                                                 "Challenge Rating"),
+}
+SPECS.update(BATCH4)

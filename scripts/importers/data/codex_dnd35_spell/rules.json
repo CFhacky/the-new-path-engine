@@ -2,17 +2,17 @@
  "epic_spell|Epic Level Handbook|Afflict": {
   "sha256": "4038ed10040cd8ff39d698001aa3493f5a1ff41098e9a1a1c2dc702fa211a610",
   "spell_level": 10,
-  "gap": "epic seed spell: needs primitive: epic spell development"
+  "gap": "epic seed spell: needs primitive: epic spell development (seed base Spellcraft DC 14)"
  },
  "epic_spell|Epic Level Handbook|Animate": {
   "sha256": "7f7fe0df9183340177a99f60f8f2c5b76246ccc6480e63a608e8f51117c16a7e",
   "spell_level": 10,
-  "gap": "epic seed spell: needs primitive: epic spell development"
+  "gap": "epic seed spell: needs primitive: epic spell development (seed base Spellcraft DC 25)"
  },
  "epic_spell|Epic Level Handbook|Animate Dead": {
   "sha256": "cd11ac93c0adfbfbf39a2a8871e54d09b094c209c84c15210dee7f6bc04ab8f9",
   "spell_level": 10,
-  "gap": "epic seed spell: needs primitive: epic spell development"
+  "gap": "epic seed spell: needs primitive: epic spell development (seed base Spellcraft DC 23)"
  },
  "epic_spell|Epic Level Handbook|Armor": {
   "sha256": "b64a3b86122c7da0dfafec4f1643b8bba0b7573f71b3f52756e273d94600241d",
@@ -22,12 +22,12 @@
  "epic_spell|Epic Level Handbook|Banish": {
   "sha256": "a1f97c0f330a145453e391d180384be44f19fe438ae0e1aa551194414d024bc3",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "epic seed spell: needs primitive: epic spell development (seed base Spellcraft DC 27)"
  },
  "epic_spell|Epic Level Handbook|Compel": {
   "sha256": "98910cf075f52045b039b575fc0fd5ec4e0ac1c05de49d63fb4cfcac6f7595ce",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "epic seed spell: needs primitive: epic spell development (seed base Spellcraft DC 19)"
  },
  "epic_spell|Epic Level Handbook|Conceal": {
   "sha256": "51cb745dc7fca38c83365d12ba78c24f76c9c952b112fec68d1655abaa2725eb",
@@ -37,22 +37,22 @@
  "epic_spell|Epic Level Handbook|Conjure": {
   "sha256": "b41d41d9c6252fc6e8260210a6facafa4206530d97a1c53cec3de6efcbf6af38",
   "spell_level": 10,
-  "gap": "epic seed spell: needs primitive: epic spell development"
+  "gap": "epic seed spell: needs primitive: epic spell development (seed base Spellcraft DC 21)"
  },
  "epic_spell|Epic Level Handbook|Contact": {
   "sha256": "456979ae39379b07bf52c0efef723e4395d25333c018a4847249cd6ae0283cbc",
   "spell_level": 10,
-  "gap": "epic seed spell: needs primitive: epic spell development"
+  "gap": "epic seed spell: needs primitive: epic spell development (seed base Spellcraft DC 23)"
  },
  "epic_spell|Epic Level Handbook|Contingent Resurrection": {
   "sha256": "2d98ad1ca168fa601db1a483d673fdf6af184d68d90374962c0f2dc49395182e",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 52); return to life when slain (contingency)"
  },
  "epic_spell|Epic Level Handbook|Create Living Vault": {
   "sha256": "b81a24f17351929fe15d97db28f3fe3aebc795be41f663721f7c401bfbf90fc3",
   "spell_level": 10,
-  "gap": "epic seed spell: needs primitive: epic spell development"
+  "gap": "no combat effect: a vault that grows over days to hide the caster's treasure"
  },
  "epic_spell|Epic Level Handbook|Crown of Vermin": {
   "sha256": "32fdcde13b8472172f5cfb2b19d1c63e547f0d3fc9f64bf868f41416638b4f08",
@@ -62,92 +62,92 @@
  "epic_spell|Epic Level Handbook|Damnation": {
   "sha256": "d62f719da8dc3ef7e37af9a9cb380907decdd494dedede5151569fb7d1467d08",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 97); touch attack; Will save or sent to the Hells (out of the fight)"
  },
  "epic_spell|Epic Level Handbook|Delude": {
   "sha256": "4ecd99817fb7df7ac7b3f3991932c31e6569e0d23e0de516c075c7c93f9df1c3",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "epic seed spell: needs primitive: epic spell development (seed base Spellcraft DC 14)"
  },
  "epic_spell|Epic Level Handbook|Demise Unseen": {
   "sha256": "5eb61309a477c069a52b529b8505ce681e0d7f3f8c56ddb87f3d73fb49d456dd",
   "spell_level": 10,
-  "gap": "epic seed spell: needs primitive: epic spell development"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 82); death effect (Fort negates); the slain target rises as a ghoul"
  },
  "epic_spell|Epic Level Handbook|Destroy": {
   "sha256": "c7c46944127a97123f03cee2a49c7357409737091950f6388028fb41ad0e05ab",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "epic seed spell: needs primitive: epic spell development (seed base Spellcraft DC 29)"
  },
  "epic_spell|Epic Level Handbook|Dire Winter": {
   "sha256": "52d37730764d039ae47d9cf2232e311d2ce0882def3e8cee5e36fa05c03ec393",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 319); 1,000-ft. cold emanation for 20 hours; blizzard"
  },
  "epic_spell|Epic Level Handbook|Dispel": {
   "sha256": "3f599f3f8a6be729a83666092d743f5ef7556a50597cbd271f09f9ec51488835",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "epic seed spell: needs primitive: epic spell development (seed base Spellcraft DC 19)"
  },
  "epic_spell|Epic Level Handbook|Dragon Knight": {
   "sha256": "357ad2ada9fb5cecda2ee0a3e2566d19f47d03446479bec27ca073a01a74a537",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 38); ritual (two 9th-level slots); summons an adult red dragon"
  },
  "epic_spell|Epic Level Handbook|Dragon Strike": {
   "sha256": "a19ab6f8ce327a8d4b09618acf6430a7b0ad4ddc356bdef5567dff52f7caedbe",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 50); ritual (ten 9th-level slots); summons ten adult red dragons"
  },
  "epic_spell|Epic Level Handbook|Dreamscape": {
   "sha256": "044424555c6b5de3aa7e0c96d7b32762cc1602b7a1746150de0936bdd84ab8bb",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "no combat effect: travel through the region of dreams"
  },
  "epic_spell|Epic Level Handbook|Eclipse": {
   "sha256": "650d130ecf4fe388e66b66202a3c0ece633e7aa2ac9f0806db088d21a312f566",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 42); darkness over a 5-mile radius around the caster"
  },
  "epic_spell|Epic Level Handbook|Eidolon": {
   "sha256": "3fb9a10af188987ae3c89db2d1d4aec0e26f71eeeb351bda80f657370fa4f168",
   "spell_level": 10,
-  "gap": "epic seed spell: needs primitive: epic spell development"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 79); a duplicate of the caster paid for with negative levels"
  },
  "epic_spell|Epic Level Handbook|Energy": {
   "sha256": "9c58404531525267460b7f14e52b77ba50f4015e4b839b74b1feef0627586614",
   "spell_level": 10,
-  "gap": "epic seed spell: needs primitive: epic spell development"
+  "gap": "epic seed spell: needs primitive: epic spell development (seed base Spellcraft DC 19)"
  },
  "epic_spell|Epic Level Handbook|Enslave": {
   "sha256": "db4464c10ece789e43894736d694cba48811aad58da57ca20836f9443c3f981b",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 80); permanent compulsion on a failed Will save"
  },
  "epic_spell|Epic Level Handbook|Epic Counterspell": {
   "sha256": "36eec95b112c97f2c9cb6886575e3b44c1b1c631a28664db39e93b7be5858fde",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 69); readied counterspell, +40 dispel check"
  },
  "epic_spell|Epic Level Handbook|Epic Repulsion": {
   "sha256": "0f564f8742d0b5882fa64b3ec7f040ae6ba38d1acb1c00374124f00fe87070b7",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 52); creatures of one type cannot attack or touch the subject"
  },
  "epic_spell|Epic Level Handbook|Epic Spell Reflection": {
   "sha256": "9578bf8c6e555af49ddef3f639e1f3d1ba2b9670d87bba291715cb9129916e8d",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 68); permanent reflection of spells up to 9th level"
  },
  "epic_spell|Epic Level Handbook|Eternal Freedom": {
   "sha256": "c71797c6fc768f4666bf19e31dd6e240c931db4486833478bab5916423a6a531",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 150); ritual; permanent immunity to hold, paralysis, stun and more"
  },
  "epic_spell|Epic Level Handbook|Foresee": {
   "sha256": "32ef66789f20d4a4b9005e70d8a5433baff80deecdaec28440ee7c622b2604df",
   "spell_level": 10,
-  "gap": "epic seed spell: needs primitive: epic spell development"
+  "gap": "epic seed spell: needs primitive: epic spell development (seed base Spellcraft DC 17)"
  },
  "epic_spell|Epic Level Handbook|Fortify": {
   "sha256": "28ec681a0c37bae12ccf4bbaa085504766111c1b9e8a6964b05d86957034bb96",
@@ -157,102 +157,102 @@
  "epic_spell|Epic Level Handbook|Greater Spell Resistance": {
   "sha256": "cde8a3914638377f35079ed02b8bbbe8d333735a06e22dba1cd70fabce200eab",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 45); ritual casting; spell resistance 35 granted"
  },
  "epic_spell|Epic Level Handbook|Hellball": {
   "sha256": "b1610fece70c3aeedeb62fa8913c268b92357e61b91f4c7cdc79c70f3e480dfb",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 90); one Reflex save for four 10d6 energy effects; 10d6 backlash"
  },
  "epic_spell|Epic Level Handbook|Kinetic Control": {
   "sha256": "8b52e609a12f8275944e927f08c6b6f9640015dd9582baeb4211c7b00602d74b",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 103); stores absorbed physical damage, released by a touch attack"
  },
  "epic_spell|Epic Level Handbook|Let Go of Me": {
   "sha256": "38aec95792f6fb8c4a6943cc6562503b458e10933ae90b876dfe319d20120415",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 43); free-action cast while grappled; 20d6 to the grappler; backlash"
  },
  "epic_spell|Epic Level Handbook|Life": {
   "sha256": "1c4ae336f5d190934b7e1bdc9859ce5803fb269f241dd7d6e5b68598e8433f19",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "epic seed spell: needs primitive: epic spell development (seed base Spellcraft DC 27)"
  },
  "epic_spell|Epic Level Handbook|Living Lightning": {
   "sha256": "dae534d81a25b0d520a0eb733584679fa165f1e94691c5ba47bd0d2f18655086",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 140); a spell that casts itself (10d6 electricity line)"
  },
  "epic_spell|Epic Level Handbook|Lord of Nightmares": {
   "sha256": "8794b69795be3284302e77018a47307ebe5579f5367aa0a2abdd47e8ce293740",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 50); caster replaced by a dream larva for 20 rounds; backlash"
  },
  "epic_spell|Epic Level Handbook|Mass Frog": {
   "sha256": "e90a7fc2fff223c1777e11ea329fa308ace03b74e582febef496c52e80269ca9",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 55); polymorph of creatures in a 40-ft. radius into toads"
  },
  "epic_spell|Epic Level Handbook|Momento Mori": {
   "sha256": "a7122406a8f6e5fe26a6ba51d212b2661aa2aa785c355f2d36048103dbe011ab",
   "spell_level": 10,
-  "gap": "epic seed spell: needs primitive: epic spell development"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 86); death effect (Fort partial: 3d6+20); quickened casting"
  },
  "epic_spell|Epic Level Handbook|Mummy Dust": {
   "sha256": "482e60e20a887ecad896d38f6632c13e1cb5ef5e0a8829b127b721f637013924",
   "spell_level": 10,
-  "gap": "epic seed spell: needs primitive: epic spell development"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 35); creates two 18 HD mummies under the caster's control"
  },
  "epic_spell|Epic Level Handbook|Nailed to the Sky": {
   "sha256": "62c0652b1e5c9a1dad45aff131b753ca9fd4f1710175157a54da7d0632c6a8c4",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 62); target sent into orbit on a failed Will save"
  },
  "epic_spell|Epic Level Handbook|Origin of Species: Achaierai": {
   "sha256": "e7d03ee5d56cb04285ee54655400cbda201df68dd147da3e01958e430bf9cb96",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "no combat effect: creates a breeding creature over 45 days"
  },
  "epic_spell|Epic Level Handbook|Peripety": {
   "sha256": "c2610129dba5b0e30c1b69b286e80cc2eef596fa9f5e1d21a290e791ce99ef1c",
   "spell_level": 10,
-  "gap": "epic seed spell: needs primitive: epic spell development"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 27); ranged attacks reflected back on the attacker (five)"
  },
  "epic_spell|Epic Level Handbook|Pestilence": {
   "sha256": "ff115ee71adf2bca9ed99f16058bb13798cd96600f1ce36b227e190d618ce8db",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 104); ritual casting; disease on all in a 1,000-ft. radius"
  },
  "epic_spell|Epic Level Handbook|Rain of Fire": {
   "sha256": "321f748b060a2ddc935f895a749372b9f30a870d207a6df2477815bd539f7aed",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 50); fire each round over a 2-mile emanation (Reflex each round)"
  },
  "epic_spell|Epic Level Handbook|Raise Island": {
   "sha256": "03e3f4b3afa38fac11dbe52a7917e690da32ff8e79a1ce6028b1670d583692c1",
   "spell_level": 10,
-  "gap": "epic seed spell: needs primitive: epic spell development"
+  "gap": "no combat effect: raises an island from the sea"
  },
  "epic_spell|Epic Level Handbook|Reflect": {
   "sha256": "006f00f78b9f3bee62570765f3da9f57080c746e7dd7064cdd8a254789d4e81c",
   "spell_level": 10,
-  "gap": "epic seed spell: needs primitive: epic spell development"
+  "gap": "epic seed spell: needs primitive: epic spell development (seed base Spellcraft DC 27)"
  },
  "epic_spell|Epic Level Handbook|Reveal": {
   "sha256": "e4ccc3328e03793a5dd4d5918c1de6da20bda6b4d802a38d68823afb83fddb62",
   "spell_level": 10,
-  "gap": "epic seed spell: needs primitive: epic spell development"
+  "gap": "epic seed spell: needs primitive: epic spell development (seed base Spellcraft DC 19)"
  },
  "epic_spell|Epic Level Handbook|Safe Time": {
   "sha256": "69a6d4dc92d0613b47fb24480dd377d10c32132e4adbe88fda283e66ef71db04",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 64); contingent escape from an effect dealing 50+ damage"
  },
  "epic_spell|Epic Level Handbook|Slay": {
   "sha256": "37f73365fb823ae77ace68096b02caec281095a70d025cea39d07ba70c945411",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "epic seed spell: needs primitive: epic spell development (seed base Spellcraft DC 25)"
  },
  "epic_spell|Epic Level Handbook|Soul Dominion": {
   "sha256": "f7f068be688c91b06d376fdd15c9e1a6447b0c748bd46846892f3eaa83b3ebd8",
@@ -262,67 +262,67 @@
  "epic_spell|Epic Level Handbook|Soul Scry": {
   "sha256": "551a2530a5a6b3409cced55220e75322bee2b7e7248fc43f26889a7c7246a28e",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "no combat effect: senses through another creature's senses"
  },
  "epic_spell|Epic Level Handbook|Spell Worm": {
   "sha256": "e8f17af30f02bfa1e6bf7b7e578e5a21e0ae5e337a4d4c872e669e752d743dd8",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 45); compulsion to abandon a spell or slot each round"
  },
  "epic_spell|Epic Level Handbook|Summon": {
   "sha256": "f1ade645c1b61f4419796e68bd21b444b1313ed3a17f6e68ba6b0015455bf561",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "epic seed spell: needs primitive: epic spell development (seed base Spellcraft DC 14)"
  },
  "epic_spell|Epic Level Handbook|Summon Behemoth": {
   "sha256": "14dff06ca7aa3af42f775e25d5f5666752fb3053ccceb34aba99d433adde2e9b",
   "spell_level": 10,
-  "gap": "epic seed spell: needs primitive: epic spell development"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 72); summons a behemoth for 20 rounds"
  },
  "epic_spell|Epic Level Handbook|Superb Dispelling": {
   "sha256": "41b71c6eb8114fba62594d64a54741920ececa64271a51d2129382a6c17bdf4c",
   "spell_level": 10,
-  "gap": "epic seed spell: needs primitive: epic spell development"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 59); greater dispel magic, +40 check; 10d6 backlash"
  },
  "epic_spell|Epic Level Handbook|Time Duplicate": {
   "sha256": "9c33c1ea38f4844ebcbdb7c6a83b16421bef03d7580e0af9ec01f925d12203bf",
   "spell_level": 10,
-  "gap": "epic seed spell: needs primitive: epic spell development"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 71); a duplicate of the caster from 1 round ahead"
  },
  "epic_spell|Epic Level Handbook|Transform": {
   "sha256": "c562090a6daa2e02703ebff8921653a5ea341e72bb7b1aa36206f41f6ba7303b",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "epic seed spell: needs primitive: epic spell development (seed base Spellcraft DC 21)"
  },
  "epic_spell|Epic Level Handbook|Transport": {
   "sha256": "c380dedd4fd8fd17a98521af012e5bee5bd1891123d9ae7563d617f6a0d77cc5",
   "spell_level": 10,
-  "gap": "epic seed spell: needs primitive: epic spell development"
+  "gap": "epic seed spell: needs primitive: epic spell development (seed base Spellcraft DC 27)"
  },
  "epic_spell|Epic Level Handbook|Vengeful Gaze of God": {
   "sha256": "68dcf0aa81c123d2e09424c07d77dc432fd316a68f24ab9c11ecb22485b6d95f",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 419); 305d6 damage (Fort half); 200d6 backlash"
  },
  "epic_spell|Epic Level Handbook|Verdigris": {
   "sha256": "66726ce74b958a5ebf6c545bcd432d356fc6a1d4d26da6d6c52095c61a228d4b",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 58); plant growth, 10d6 in a 100-ft. radius (Reflex half)"
  },
  "epic_spell|Epic Level Handbook|Verdigris Tsunami": {
   "sha256": "2757158e24791ae5a7b0b358f12cda7b547cc177f898e25ed1628f55be4cda48",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 170); ritual casting; permanent plant growth, 40d6 (Reflex half)"
  },
  "epic_spell|Epic Level Handbook|Ward": {
   "sha256": "08966e433c15f00109858b067148bdb09ca40faf34f6fa403663786ae737748f",
   "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
+  "gap": "epic seed spell: needs primitive: epic spell development (seed base Spellcraft DC 14)"
  },
  "spell|Complete Champion|Aligned Aura": {
   "sha256": "b06ff7eb18289a2621d692dc0c3c89385ded1d43f82deddf619a7c359cc2fffd",
   "spell_level": 4,
-  "gap": "needs primitive: emanation that moves with the caster (modifiers end on leaving the area)",
+  "gap": "needs primitive: emanation moving with the caster; alignment-keyed modifiers; discharge burst",
   "tags": [
    "abjuration"
   ]
@@ -932,7 +932,7 @@
  "spell|Complete Mage|Animate Weapon": {
   "sha256": "4fa94535823d0bddbb917d0e9e73c50058404e218fc79161923dc349e99c9967",
   "spell_level": 2,
-  "gap": "needs primitive: compulsion",
+  "gap": "needs primitive: the caster's weapon animated as an animated object that attacks with the weapon's damage",
   "tags": [
    "transmutation"
   ]
@@ -940,7 +940,7 @@
  "spell|Complete Mage|Arcane Fusion": {
   "sha256": "0bd65cda7c948a44c7d8d624b6e626d058ac57527d3274bfa6ab606127daf396",
   "spell_level": 5,
-  "gap": "needs primitive: spell resistance grant",
+  "gap": "needs primitive: two spells cast with one standard action from one slot",
   "tags": [
    "universal"
   ]
@@ -956,7 +956,7 @@
  "spell|Complete Mage|Arcane Turmoil": {
   "sha256": "c42b9d7a16a93918bf8930e637ba74b567f1dac17dd898e72f96c473ff4abf54",
   "spell_level": 2,
-  "gap": "needs primitive: dispel magic",
+  "gap": "needs primitive: dispel magic (targeted); loss of a prepared spell or slot on a failed Will save",
   "tags": [
    "abjuration"
   ]
@@ -964,7 +964,7 @@
  "spell|Complete Mage|Aspect Of The Icy Hunter": {
   "sha256": "2f4d2e29fe7d748f53a73e434a8682eedf098cb7f00188fa46ea5438a0c444b8",
   "spell_level": 4,
-  "gap": "needs primitive: polymorph",
+  "gap": "needs primitive: polymorph into a winter wolf; temporary hit points",
   "tags": [
    "transmutation"
   ]
@@ -2298,7 +2298,7 @@
  "spell|Complete Scoundrel|Animate Instrument": {
   "sha256": "bb5cbe51b9c6f425c21d2302cf44abd798656f700933cf54a6c431b388df6f4e",
   "spell_level": 2,
-  "gap": "needs primitive: compulsion",
+  "gap": "needs primitive: bardic music maintained without concentration",
   "tags": [
    "transmutation"
   ]
@@ -2306,7 +2306,7 @@
  "spell|Complete Scoundrel|Aquatic Escape": {
   "sha256": "9430b87e4abfd3442d856aa1ac0a6f4424d23d418ed4da3821ea328d14845053",
   "spell_level": 1,
-  "gap": "needs primitive: polymorph",
+  "gap": "needs primitive: polymorph into a Diminutive fish",
   "tags": [
    "transmutation"
   ]
@@ -2314,7 +2314,7 @@
  "spell|Complete Scoundrel|Armor Lock": {
   "sha256": "d1bee87ef78b9f5133333c3c4b357cf97f87094d72ab20f931bc7fdc6e6277f3",
   "spell_level": 1,
-  "gap": "needs primitive: armor lock",
+  "gap": "needs primitive: loss of the Dexterity bonus to AC and speed reduced to 10 ft. (armored targets only)",
   "tags": [
    "transmutation"
   ]
@@ -2322,7 +2322,7 @@
  "spell|Complete Scoundrel|Assassin’s Darkness": {
   "sha256": "ad6ea14468982a575be555ef4235b73e12322bd1e9750093ba5af48cbf6109a9",
   "spell_level": 4,
-  "gap": "needs primitive: blinded condition",
+  "gap": "needs primitive: blinded condition for creatures in an area; total concealment from outside it",
   "tags": [
    "evocation",
    "darkness"
@@ -2535,7 +2535,7 @@
  "spell|Dragon Magic|Adoration Of The Frightful": {
   "sha256": "4a7771b37c4499f7f17e36f6849acc9c4e49544c4bbe5acba24b0a9deb0084da",
   "spell_level": 2,
-  "gap": "needs primitive: fear conditions",
+  "gap": "needs primitive: shaken, frightened or panicked creatures in an emanation turn friendly (stop attacking the caster)",
   "tags": [
    "enchantment",
    "charm"
@@ -2552,7 +2552,7 @@
  "spell|Dragon Magic|Aspect Of The Chromatic Dragon": {
   "sha256": "725977c5d2138fc6480b2a5e1a439c8be4a4d80e7054c6c21f1278ded6d6ffb7",
   "spell_level": 8,
-  "gap": "needs primitive: polymorph",
+  "gap": "needs primitive: polymorph into an aspect of Tiamat; temporary hit points",
   "tags": [
    "transmutation",
    "evil"
@@ -2561,7 +2561,7 @@
  "spell|Dragon Magic|Aspect Of The Platinum Dragon": {
   "sha256": "fd393bc4ca5fc331054a1cd55b306294d60727097c3717c30effd1a3ce5608f6",
   "spell_level": 7,
-  "gap": "needs primitive: polymorph",
+  "gap": "needs primitive: polymorph into an aspect of Bahamut; temporary hit points",
   "tags": [
    "transmutation",
    "good"
@@ -3458,11 +3458,54 @@
  "spell|SRD 3.5|Acid Fog": {
   "sha256": "5e4ae634fbb8bf8a06f1e0b36274b9b1ca1f896cd9697676bff857c3a7fc71f7",
   "spell_level": 6,
-  "gap": "needs primitive: solid fog's -2 melee attack and damage and its block on ranged weapon attacks",
   "tags": [
    "conjuration",
    "creation",
    "acid"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "area",
+     "target": "other",
+     "center": "other",
+     "radius": 20,
+     "max_range": {
+      "$range": "medium"
+     },
+     "rounds": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "tags": [
+      "obscuring",
+      "solid_fog"
+     ],
+     "effects": [
+      {
+       "op": "energy",
+       "value": "2d6",
+       "kind": "acid",
+       "target": "other"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "solid fog's -2 on melee attack and damage rolls; no ranged weapon attacks",
+   "acid damage to the caster's allies and to objects in the fog"
   ]
  },
  "spell|SRD 3.5|Air Walk": {
@@ -3502,7 +3545,7 @@
  "spell|SRD 3.5|Alarm": {
   "sha256": "f70ed5528fc640d7defcb2a861e4de29607b1b72d9420691dbf42cb8491b4455",
   "spell_level": 1,
-  "gap": "needs primitive: wall (persistent area of effect)",
+  "gap": "no combat effect: alarm when a creature enters a warded area",
   "tags": [
    "abjuration"
   ]
@@ -3510,7 +3553,7 @@
  "spell|SRD 3.5|Align Weapon": {
   "sha256": "d082df95a2e0187063d801c9b85078a183629ae0ac209b074527a0dd04a1c776",
   "spell_level": 2,
-  "gap": "needs primitive: damage reduction",
+  "gap": "needs primitive: aligned weapon to bypass damage reduction (DR-bypass ruling pending)",
   "tags": [
    "transmutation"
   ]
@@ -3526,7 +3569,7 @@
  "spell|SRD 3.5|Animal Growth": {
   "sha256": "7888b4e27e55e82308ecd695bd8c311fff86c5f99cc05a4f81ebe75aa743be06",
   "spell_level": 4,
-  "gap": "needs primitive: creature-type restriction",
+  "gap": "needs primitive: size change on animals (Strength, Constitution, natural armor, damage reduction 10/magic, saves)",
   "tags": [
    "transmutation"
   ]
@@ -3534,7 +3577,7 @@
  "spell|SRD 3.5|Animal Messenger": {
   "sha256": "1421db237a0bfa584a62f0db08971eaf44518926a9ae89b4f894f013041a9819",
   "spell_level": 1,
-  "gap": "needs primitive: compulsion",
+  "gap": "no combat effect: an animal carries a message",
   "tags": [
    "enchantment",
    "compulsion",
@@ -3544,7 +3587,7 @@
  "spell|SRD 3.5|Animal Shapes": {
   "sha256": "6ea2fd598eb8afb3274ab6e0c9b607fd4cb91546846c0e9e1b7f238ceaac26da",
   "spell_level": 7,
-  "gap": "needs primitive: polymorph",
+  "gap": "needs primitive: polymorph of willing allies into an animal form",
   "tags": [
    "transmutation"
   ]
@@ -3552,7 +3595,7 @@
  "spell|SRD 3.5|Animal Trance": {
   "sha256": "c063d78ed36f901ac145e49c1dde4bba277f2e20ad2ec6622fb65124f85f3c98",
   "spell_level": 2,
-  "gap": "needs primitive: compulsion",
+  "gap": "needs primitive: fascinated condition on 2d6 HD of animals and magical beasts",
   "tags": [
    "enchantment",
    "compulsion",
@@ -3563,7 +3606,7 @@
  "spell|SRD 3.5|Animate Dead": {
   "sha256": "f39387cf9014c273fcb3f53717ed4e7e65771362b176a2b5c516ce6f54ee3954",
   "spell_level": 3,
-  "gap": "needs primitive: death effect",
+  "gap": "needs primitive: undead raised from corpses present in the encounter (2 HD per caster level)",
   "tags": [
    "necromancy",
    "evil"
@@ -3610,7 +3653,7 @@
  "spell|SRD 3.5|Animate Plants": {
   "sha256": "007c0c740fdd12fd97f5fcd657a591db919e99be81db4b31cb57e774a7d5eb65",
   "spell_level": 7,
-  "gap": "needs primitive: spell resistance grant",
+  "gap": "needs primitive: animated objects (plants); entangle option conflicts with Saving Throw: None",
   "tags": [
    "transmutation"
   ]
@@ -3618,7 +3661,7 @@
  "spell|SRD 3.5|Animate Rope": {
   "sha256": "7bfd5acd9050d2604b9b666bb384900ff3e38c30f3df363b07cab96cf8e5a13b",
   "spell_level": 1,
-  "gap": "needs primitive: compulsion",
+  "gap": "needs primitive: ranged touch attack without damage (the rope entangles on a failed Reflex save)",
   "tags": [
    "transmutation"
   ]
@@ -3634,7 +3677,7 @@
  "spell|SRD 3.5|Antimagic Field": {
   "sha256": "b030e32b8e1d05b7d6107e4bcb4abdad895acf3c41c4e26dca5666b6c245c03a",
   "spell_level": 6,
-  "gap": "needs primitive: antimagic",
+  "gap": "needs primitive: antimagic field (spells, magic items and summoned creatures suppressed in a 10-ft. emanation)",
   "tags": [
    "abjuration"
   ]
@@ -3642,7 +3685,7 @@
  "spell|SRD 3.5|Antipathy": {
   "sha256": "5c1ad56274f81dd90c827376f16731e729867fc8a7e3dfb2f1dca578c6ddebfa",
   "spell_level": 8,
-  "gap": "needs primitive: compulsion",
+  "gap": "needs primitive: compulsion to leave an area for a named kind of creature or alignment; -4 Dexterity on a save",
   "tags": [
    "enchantment",
    "compulsion",
@@ -3652,7 +3695,7 @@
  "spell|SRD 3.5|Antiplant Shell": {
   "sha256": "29bfef54c57df9f88243f010de1d25e76c3062dac05f750d7f6f90c1f4f0fc7f",
   "spell_level": 4,
-  "gap": "needs primitive: creature-type restriction",
+  "gap": "needs primitive: barrier against attacks by plant creatures and animated plants",
   "tags": [
    "abjuration"
   ]
@@ -3669,7 +3712,7 @@
  "spell|SRD 3.5|Arcane Lock": {
   "sha256": "c3e9f320947b93bc7da0439a695b244166be2b19a2d2a4aab8f2c2c1e8179991",
   "spell_level": 2,
-  "gap": "needs primitive: dispel magic",
+  "gap": "no combat effect: locks a door or chest",
   "tags": [
    "abjuration"
   ]
@@ -8769,7 +8812,7 @@
  "spell|SRD 3.5|Spell Immunity, Greater": {
   "sha256": "e86aaca80f9ae778e4ed9b866f8be86826cf07e8a32fb89575834516a25b9c3c",
   "spell_level": 8,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: immunity to named spells of 8th level or lower",
   "tags": [
    "abjuration"
   ]
@@ -9252,7 +9295,7 @@
  "spell|SRD 3.5|Undeath to Death": {
   "sha256": "961aecf5c8b0c3f00f014cea93879587f820730ad34f3c27036b72375aafdd71",
   "spell_level": 6,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: Hit Dice pool of creatures destroyed in a burst (circle of death against undead)",
   "tags": [
    "necromancy"
   ]
@@ -9405,7 +9448,7 @@
  "spell|SRD 3.5|Wail of the Banshee": {
   "sha256": "1d14501f3b8a6fe3fe51b2d7d8d2a0923068bda748bd2737df859139b754934f",
   "spell_level": 9,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: death effect (one living creature per level in a 40-ft. spread, Fortitude negates)",
   "tags": [
    "necromancy",
    "death",
@@ -9478,7 +9521,7 @@
  "spell|SRD 3.5|Water Breathing": {
   "sha256": "c991ba5d0b18f602e042a22a98eebd0b0d667638b50f8c75760c0c54852fd65f",
   "spell_level": 3,
-  "gap": "no combat effect: utility",
+  "gap": "no combat effect: breathing water",
   "tags": [
    "transmutation"
   ]
@@ -9621,7 +9664,7 @@
  "spell|Spell Compendium|Absorb Weapon": {
   "sha256": "b10abb405bc3219b11b00e27e58d64376b109735986269f8bf90b8015dda4078",
   "spell_level": 2,
-  "gap": "needs primitive: poison and disease",
+  "gap": "needs primitive: feint as a free action with +4 on the Bluff check when the hidden weapon is drawn",
   "tags": [
    "transmutation"
   ]
@@ -9629,7 +9672,7 @@
  "spell|Spell Compendium|Absorption": {
   "sha256": "d70933c223d2db252bb748293fed6a66c2ed1871eb2f7f8ae9d6acc4d1e7e2de",
   "spell_level": 9,
-  "gap": "needs primitive: compulsion",
+  "gap": "needs primitive: absorption of spell levels from spells that target the caster",
   "tags": [
    "abjuration"
   ]
@@ -9729,7 +9772,7 @@
  "spell|Spell Compendium|Acid Sheath": {
   "sha256": "8fafe8f02d062d9b504f63a08329abd9a05b216d3e4e13ca3bc77c62652bf2ac",
   "spell_level": 5,
-  "gap": "needs primitive: damage to attackers",
+  "gap": "needs primitive: damage to attackers that strike the caster; +1 damage per die on acid spells",
   "tags": [
    "conjuration",
    "creation",
@@ -9739,7 +9782,7 @@
  "spell|Spell Compendium|Aid, Mass": {
   "sha256": "e2ddf1b49ef3871a2628c5350ae23101ad3e16cbeb26263a0f75e8ac753693a6",
   "spell_level": 3,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: temporary hit points (1d8 + caster level, max +15)",
   "tags": [
    "enchantment",
    "compulsion",
@@ -9773,7 +9816,7 @@
  "spell|Spell Compendium|Align Fang": {
   "sha256": "5255aa1ac3ed1898ba7eb89746e990ba33dca2cab20b6e236e4b9ef7e923fcab",
   "spell_level": 2,
-  "gap": "needs primitive: damage reduction",
+  "gap": "needs primitive: aligned natural weapons to bypass damage reduction (DR-bypass ruling pending)",
   "tags": [
    "transmutation"
   ]
@@ -9789,7 +9832,7 @@
  "spell|Spell Compendium|Align Weapon, Mass": {
   "sha256": "0f9f1a5fa88e8feca31ebc613591967754337ca5cb9bbd234101e2f607d7dda2",
   "spell_level": 3,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: aligned weapons to bypass damage reduction (DR-bypass ruling pending)",
   "tags": [
    "transmutation"
   ]
@@ -9797,7 +9840,7 @@
  "spell|Spell Compendium|Allegro": {
   "sha256": "677b9e42ae1844a539ccf4880f2669b580234a7dc2f2c9b0f03d9fea2dd4ab10",
   "spell_level": 3,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: +30-ft. enhancement bonus to land speed for creatures in a burst",
   "tags": [
    "transmutation"
   ]
@@ -9813,7 +9856,7 @@
  "spell|Spell Compendium|Amorphous Form": {
   "sha256": "220dcb353678a840070c3f28d11bc0a23df1a4615acb934ec50bcd3a97ceba69",
   "spell_level": 3,
-  "gap": "needs primitive: amorphous form",
+  "gap": "needs primitive: amorphous form (immunities, no flanking or crits, armor lost, no attacks)",
   "tags": [
    "transmutation"
   ]
@@ -9829,7 +9872,7 @@
  "spell|Spell Compendium|Anarchic Storm": {
   "sha256": "25c38906ef7d039b2a552956bf8a58bad14e410393b42e91b0620363550b8516",
   "spell_level": 3,
-  "gap": "needs primitive: doubled damage roll (aligned outsiders take double damage)",
+  "gap": "needs primitive: doubled damage roll for lawful outsiders; bolt on a random one",
   "tags": [
    "conjuration",
    "creation",
@@ -9849,7 +9892,7 @@
  "spell|Spell Compendium|Angelskin": {
   "sha256": "d72898c18b0efb282cd2b29a695517ab4d072a883e596ed539c67649a7ac272a",
   "spell_level": 2,
-  "gap": "needs primitive: damage reduction",
+  "gap": "needs primitive: damage reduction 5/evil (DR-bypass ruling pending)",
   "tags": [
    "abjuration",
    "good"
@@ -9858,7 +9901,7 @@
  "spell|Spell Compendium|Anger Of The Noonday Sun": {
   "sha256": "abf0c202a9c2d0807bf8abaecac8c96a95bce3a8a1e50066402bff67565ae815",
   "spell_level": 6,
-  "gap": "needs primitive: blinded condition",
+  "gap": "needs primitive: blinded condition on a failed Reflex save; damage only to undead and oozes, fungi and slimes",
   "tags": [
    "evocation",
    "light"
@@ -9867,7 +9910,7 @@
  "spell|Spell Compendium|Animate Breath": {
   "sha256": "2aa1f2737a2aa785c7e9ef2b7a0687cad573aab12943d183680c8d028327fedd",
   "spell_level": 7,
-  "gap": "needs primitive: damage form outside the energy vocabulary",
+  "gap": "needs primitive: summon made from the caster's breath weapon; row partly cipher-damaged",
   "tags": [
    "transmutation"
   ]
@@ -9910,7 +9953,7 @@
  "spell|Spell Compendium|Animate Snow": {
   "sha256": "b0235bd016383e6574d9410adef6d4b1884ad6c38e791b2cefe6ac01a102bb88",
   "spell_level": 6,
-  "gap": "needs primitive: animated objects",
+  "gap": "needs primitive: animated objects made of snow (1d3+2 Large, 1d3 Huge or one Gargantuan)",
   "tags": [
    "transmutation",
    "cold"
@@ -9984,7 +10027,7 @@
  "spell|Spell Compendium|Anticipate Teleportation": {
   "sha256": "333b21e807c74aea78df4a25e0c908ef1b02df18b73ee17d72f45c3617e189b0",
   "spell_level": 3,
-  "gap": "needs primitive: teleport",
+  "gap": "needs primitive: teleport arrivals into an area delayed by 1 round",
   "tags": [
    "abjuration"
   ]
@@ -9992,7 +10035,7 @@
  "spell|Spell Compendium|Anticipate Teleportation, Greater": {
   "sha256": "bcea00e7ccc96865e961fcc35c36ad27fe4bdb1a3b4be489e7712717b4d7b416",
   "spell_level": 6,
-  "gap": "needs primitive: teleport",
+  "gap": "needs primitive: teleport arrivals into an area delayed by 3 rounds",
   "tags": [
    "abjuration"
   ]
@@ -10009,7 +10052,7 @@
  "spell|Spell Compendium|Antidragon Aura": {
   "sha256": "67a27f75ec8d49e8f9b20a3d073d27f99e8749ac5baca10478aecdf1ccb42b42",
   "spell_level": 3,
-  "gap": "needs primitive: bonus against a creature type",
+  "gap": "needs primitive: luck bonus to AC and saves only against attacks and effects of dragons",
   "tags": [
    "abjuration"
   ]
@@ -10017,7 +10060,7 @@
  "spell|Spell Compendium|Antimagic Ray": {
   "sha256": "a91bb8df82689c9ced616e9927d9b1f8e5367826e2e6955bf175ffb6936b08fb",
   "spell_level": 7,
-  "gap": "needs primitive: antimagic",
+  "gap": "needs primitive: antimagic on one creature (ranged touch, Will negates)",
   "tags": [
    "abjuration"
   ]
@@ -10041,7 +10084,7 @@
  "spell|Spell Compendium|Arc Of Lightning": {
   "sha256": "2e3f4febf7e26b881ee3e68384768aebdfb2e28d4faf77341608902596bff27d",
   "spell_level": 4,
-  "gap": "needs primitive: line between two chosen creatures",
+  "gap": "needs primitive: line area between two creatures (both take the damage)",
   "tags": [
    "conjuration",
    "creation",
@@ -10101,7 +10144,7 @@
  "spell|Spell Compendium|Arrow Of Bone": {
   "sha256": "3ea3b634f8bb0da707fcfebf50462f46ccf8a7f5af7cf5cce67f64fb357c7100",
   "spell_level": 7,
-  "gap": "needs primitive: death effect",
+  "gap": "needs primitive: death effect on a hit with an enchanted projectile (Fortitude partial: 3d6 + caster level damage)",
   "tags": [
    "necromancy",
    "death"
@@ -10118,7 +10161,7 @@
  "spell|Spell Compendium|Aspect Of The Earth Hunter": {
   "sha256": "37b58447af5ce9a59577d0b8cde7d25e9860777e36330de0806c641a0c8c4d2a",
   "spell_level": 4,
-  "gap": "needs primitive: polymorph",
+  "gap": "needs primitive: polymorph into a bulette (size, ability scores, natural armor, claws)",
   "tags": [
    "transmutation"
   ]
@@ -10126,7 +10169,7 @@
  "spell|Spell Compendium|Aspect Of The Wolf": {
   "sha256": "a52ec4c28b2ec7944009ea83b4261a620c8590a1de349847cd1b3c7bd35d0d43",
   "spell_level": 1,
-  "gap": "needs primitive: granted natural attack for a duration",
+  "gap": "needs primitive: polymorph into a wolf (size, ability scores, bite with trip)",
   "tags": [
    "transmutation"
   ]
@@ -10134,7 +10177,7 @@
  "spell|Spell Compendium|Assay Spell Resistance": {
   "sha256": "419f36da8fb97df043e69b90a07324a5faa45f0151429548fc463a648fdbcf3e",
   "spell_level": 4,
-  "gap": "needs primitive: spell resistance grant",
+  "gap": "needs primitive: +10 caster level check against one chosen creature's spell resistance",
   "tags": [
    "divination"
   ]
@@ -10142,7 +10185,7 @@
  "spell|Spell Compendium|Astral Hospice": {
   "sha256": "7932e391268b40e74219a45dd4f4812518abc0ae911395bd1acbda41d87c2fa9",
   "spell_level": 4,
-  "gap": "needs primitive: healing another creature",
+  "gap": "no combat effect: a demiplane for natural healing, reached from the Astral Plane",
   "tags": [
    "conjuration",
    "teleportation"
@@ -10159,7 +10202,7 @@
  "spell|Spell Compendium|Augment Familiar": {
   "sha256": "44aa834d58425a416e0abc6e3e824d350275846d488397ac13198c22ada375fa",
   "spell_level": 2,
-  "gap": "needs primitive: familiar",
+  "gap": "needs primitive: familiar (a buff on the caster's familiar)",
   "tags": [
    "transmutation"
   ]
@@ -10167,7 +10210,7 @@
  "spell|Spell Compendium|Aura Against Flame": {
   "sha256": "9bdc5cbb70b3071f5ac6fa1f0926bd6b4168df6eda0fe34788ff3847aefc357e",
   "spell_level": 1,
-  "gap": "needs primitive: wall (persistent area of effect)",
+  "gap": "needs primitive: energy resistance (fire 10); dispelling magical fire by touch",
   "tags": [
    "abjuration"
   ]
@@ -10175,7 +10218,7 @@
  "spell|Spell Compendium|Aura Of Evasion": {
   "sha256": "0be57d1f38a2a2e5f57ff00d8f5cea3311e69e2ee7ee287f389e76a0aaf3fd87",
   "spell_level": 5,
-  "gap": "needs primitive: evasion for allies against breath weapons",
+  "gap": "needs primitive: evasion only against breath weapons, for creatures within 10 ft. of the caster",
   "tags": [
    "abjuration"
   ]
@@ -18755,9 +18798,27 @@
  "spell|Spell Compendium|Sticky Fingers": {
   "sha256": "8853fe14ae6cbc151af5b36aeae9d334f60157085dcd40f85f7cdcc80d952e75",
   "spell_level": 1,
-  "gap": "no combat effect: skill or ability check modifier",
   "tags": [
    "transmutation"
+  ],
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "skill.sleight_of_hand",
+     "value": 10,
+     "group": "codex.sticky_fingers",
+     "until": "end",
+     "turns": 1
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Sticky Saddle": {
@@ -18887,7 +18948,7 @@
  "spell|Spell Compendium|Strategic Charge": {
   "sha256": "919011ffbeccca902596db8cd2ee0bc955a76984753ebb3c39aea2e643a954b8",
   "spell_level": 1,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: Mobility (+4 dodge bonus to AC against attacks of opportunity provoked by moving)",
   "tags": [
    "abjuration"
   ]
@@ -19726,7 +19787,7 @@
  "spell|Spell Compendium|Tremor": {
   "sha256": "2b66aa3f5891a314f7e0925ec597e39e9b0d755911bf195c010f7e1408ad1b0d",
   "spell_level": 3,
-  "gap": "no combat effect: skill or ability check modifier",
+  "gap": "needs primitive: prone on a failed Reflex save each round in an area; Concentration check",
   "tags": [
    "evocation",
    "earth"
@@ -19840,7 +19901,7 @@
  "spell|Spell Compendium|Undersong": {
   "sha256": "ecf96e05bf53c6f22110e178c477fb1a7b53c005aaf4fcdf8d27965f563a99ae",
   "spell_level": 1,
-  "gap": "no combat effect: skill or ability check modifier",
+  "gap": "needs primitive: a Perform check made in place of a Concentration check",
   "tags": [
    "transmutation"
   ]
@@ -20003,7 +20064,7 @@
  "spell|Spell Compendium|Viscid Glob": {
   "sha256": "cfc26c82caf1fa77b0479d22520213c1aebc92c404e6f7368856e1d3e95023d5",
   "spell_level": 5,
-  "gap": "no combat effect: skill or ability check modifier",
+  "gap": "needs primitive: stuck condition (mental actions only) on a ranged touch and failed Reflex save",
   "tags": [
    "conjuration"
   ]

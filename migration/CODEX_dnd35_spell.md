@@ -61,7 +61,10 @@ round, summoned creatures, compulsions, persistent areas and walls, and damage
 outside the six energy types. Another engine limit also comes up: each effect
 rolls its own save and spell-resistance check, so a spell that does several
 things on one save is recorded as a gap. Most epic rows in the export are seed
-descriptions or OCR text with no usable mechanics.
+descriptions or OCR text with no usable mechanics. A seed is recorded as needing
+epic spell development; a developed epic spell as needing epic spellcasting (a
+Spellcraft check against the spell's DC, taken from reference/epic_spell_index.json)
+plus whatever its effect needs.
 
 A spell cast as an immediate action that answers an attack (Wings of Cover)
 is a `before` reaction that cancels the attack. A mass buff applies to the
@@ -83,16 +86,16 @@ the other subjects are listed under `omitted`.
 <!-- generated: python scripts/importers/codex_dnd35_spell.py --markdown -->
 | Family | Rows | Converted | Gap |
 |---|---:|---:|---:|
-| spell | 1753 | 140 | 1613 |
+| spell | 1753 | 142 | 1611 |
 | epic_spell | 64 | 0 | 64 |
 
 | Effect kind | Effects |
 |---|---:|
-| buff | 117 |
+| buff | 118 |
 | summon | 31 |
+| area | 7 |
 | ray | 7 |
 | energy single | 7 |
-| area | 6 |
 | heal | 6 |
 | energy burst | 6 |
 | energy cone | 5 |
@@ -103,29 +106,29 @@ the other subjects are listed under `omitted`.
 
 | Gap | Rows |
 |---|---:|
-| no combat effect: utility | 117 |
+| no combat effect: utility | 111 |
 | no combat effect: divination | 59 |
-| needs primitive: compulsion | 58 |
-| needs primitive: wall (persistent area of effect) | 51 |
-| needs primitive: damage form outside the energy vocabulary | 46 |
-| needs primitive: epic spell effect | 39 |
-| needs primitive: teleport | 39 |
-| needs primitive: dispel magic | 38 |
+| needs primitive: compulsion | 51 |
+| needs primitive: wall (persistent area of effect) | 49 |
+| needs primitive: damage form outside the energy vocabulary | 45 |
 | needs primitive: ability damage | 37 |
-| needs primitive: spell resistance grant | 32 |
-| needs primitive: polymorph | 30 |
-| needs primitive: blinded condition | 30 |
-| needs primitive: death effect | 30 |
+| needs primitive: teleport | 37 |
+| needs primitive: dispel magic | 36 |
+| needs primitive: spell resistance grant | 29 |
+| needs primitive: blinded condition | 28 |
+| needs primitive: death effect | 28 |
 | needs primitive: ability score modifier | 27 |
-| needs primitive: creature-type restriction | 24 |
+| needs primitive: polymorph | 24 |
 | needs primitive: illusion | 22 |
-| needs primitive: damage reduction | 22 |
-| epic seed spell: needs primitive: epic spell development | 20 |
-| needs primitive: fear conditions | 20 |
-| no combat effect: skill or ability check modifier | 19 |
+| needs primitive: creature-type restriction | 22 |
+| needs primitive: damage reduction | 19 |
+| needs primitive: fear conditions | 19 |
 | needs primitive: triggered magic trap (glyph, symbol, sigil or snare) | 18 |
 | needs primitive: one save or SR roll for several effects | 17 |
-| needs primitive: healing another creature | 16 |
+| needs primitive: healing another creature | 15 |
+| no combat effect: skill or ability check modifier | 15 |
 | needs primitive: spell resistance on a melee touch attack | 15 |
 | needs primitive: negative energy damage (heals undead) | 14 |
+| needs primitive: paralyzed condition | 13 |
+| needs primitive: conjured force effect attacking separately | 12 |
 <!-- end generated -->
