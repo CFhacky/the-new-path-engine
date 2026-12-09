@@ -32075,7 +32075,8 @@
     "special attack: fear aura",
     "special attack: paralyzing touch",
     "special attack: spells",
-    "special quality: +4 turn resistance"
+    "special quality: +4 turn resistance",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -32703,7 +32704,8 @@
     "special quality: wild empathy scent",
     "special quality: spell-like abilities",
     "special quality: wild empathy",
-    "DR 10/magic"
+    "DR 10/magic",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "acid": 10,
@@ -35788,7 +35790,7 @@
   },
   "params": [],
   "repair": {
-   "sha256": "a12acc87c14959564135b4b779993cdf711c6ee9d4ce4d48ca8e408659c29e5c",
+   "sha256": "acb3a16f139cc12d20564ed7ff597cbca51bf31e318d6d7d5d2777cd2532f71e",
    "source": "_text/D&D 3.5e/Core/Monster Manual II.md line 7245"
   }
  },
@@ -36143,7 +36145,8 @@
     "special quality: Ref +6",
     "special quality: Will +4",
     "DR 5/+1"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 10
@@ -36659,7 +36662,7 @@
   },
   "params": [],
   "repair": {
-   "sha256": "d26a8370583f04f56ad0f2a0c417b1649c8e3b509dbe37c1d5f36676af13a917",
+   "sha256": "c789c6932b8391f190a13d4aa35b2a8d72733d7e7463360ffdf3dc880e26faf1",
    "source": "_text/D&D 3.5e/Core/Monster Manual I (Premium Edition).md line 37374"
   }
  },
@@ -39571,7 +39574,7 @@
   },
   "params": [],
   "repair": {
-   "sha256": "9c3171a978e75117c647b4a33e7da4fcc73eaaabcb7a59c00d963580ebe9c3d6",
+   "sha256": "e617a75468dd720fd1f4910eefbbb35d0fcd7eb14fadd08407b8f76a292277eb",
    "source": "_text/D&D 3.5e/Core/Monster Manual II.md line 32042"
   }
  },
@@ -40977,7 +40980,8 @@
     "special quality: Int 10",
     "special quality: Wis 10",
     "special quality: Cha 10",
-    "DR 5/+1"
+    "DR 5/+1",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "cold": 5,
@@ -41265,7 +41269,7 @@
   },
   "params": [],
   "repair": {
-   "sha256": "c8e7fac622b1f259ae81c231032bebd668a7fc19b809456fa73c5863ed0b1f3a",
+   "sha256": "557720d2fcfb4a97e13647d8b26aab7127ab8f0ba6189d661b632ec6991d9b5d",
    "source": "_text/D&D 3.5e/Core/Monster Manual II.md line 23692"
   }
  },
