@@ -59,6 +59,10 @@
   "sha256": "f052d8d473e14887214b7de1cef2922b65d941cbc2baf6523910d5ee9abe926a",
   "gap": "needs primitive: creature template applied to a base creature (row is template text)"
  },
+ "creature|Fiend_Folio|Fiendish Familiar": {
+  "sha256": "ddcc53a45c709838c449d695ecc1029ef29b346453b0ffb94db658ed7bb231bb",
+  "gap": "needs primitive: symbiont grafted onto a host (no attacks and no speed of its own; its benefits are to the host's spellcasting)"
+ },
  "creature|Fiend_Folio|Soul Tick": {
   "sha256": "a7d53a9622573ec98f3ca65c4be449616ecb8728121ef6b3e8332d668dd70af6",
   "gap": "needs primitive: attach (latches on after a bite hit) with blood drain (Constitution damage each round attached); the bite itself deals no damage"
