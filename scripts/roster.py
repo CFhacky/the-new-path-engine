@@ -610,6 +610,8 @@ class Turn(a.Turn):
         return (
             self.d[i].hp > 0 and not self.u[i]["conceded"] and self.ids[i] not in self.s["escaped"]
             and self.summoned(i)
+            # ABILITY_DAMAGE: Constitution 0 is death.
+            and a.ZERO_SCORE_DEAD not in a.zero_scores(self.c[i], self.u[i]["mods"])
         )
 
     def summoned(self, i):

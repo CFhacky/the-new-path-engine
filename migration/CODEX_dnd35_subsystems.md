@@ -92,7 +92,7 @@ def _codex(family):
 | Family | Converted | Gap recorded |
 |---|---:|---:|
 | power | 54 | 326 |
-| maneuver | 66 | 108 |
+| maneuver | 72 | 102 |
 | mystery | 8 | 58 |
 | utterance | 3 | 53 |
 | soulmeld | 9 | 56 |
@@ -105,7 +105,6 @@ def _codex(family):
 | needs primitive: divination or information | 25 |
 | needs primitive: lasting natural attack or weapon enchantment | 25 |
 | needs primitive: skill, utility or out-of-combat benefit | 22 |
-| needs primitive: ability damage or drain | 19 |
 | needs primitive: allies (the effect only helps or targets allies) | 17 |
 | needs primitive: power points, psionic focus or powers of the target | 16 |
 | needs primitive: senses, climbing or non-combat movement | 15 |
@@ -127,6 +126,7 @@ def _codex(family):
 | needs primitive: confusion | 4 |
 | needs primitive: incorporeal or total concealment | 4 |
 | needs primitive: nonlethal damage | 4 |
+| needs primitive: poison coating discharged by the next hit | 4 |
 | needs primitive: redirect an attack to another creature | 4 |
 | needs primitive: save bonus against one kind of effect | 4 |
 | needs primitive: temporary damage reduction | 4 |
@@ -139,6 +139,7 @@ def _codex(family):
 | needs card: astral construct (the summon op needs the created creature's card) | 2 |
 | needs card: shadow elemental (the summon op needs the summoned creature's card) | 2 |
 | needs primitive: area of continuing damage (walls, zones) | 2 |
+| needs primitive: curing ability damage | 2 |
 | needs primitive: fear (frightened, panicked, fleeing) | 2 |
 | needs primitive: initiative change | 2 |
 | needs primitive: losing one kind of action (standard, move, full attack, AoO) | 2 |
@@ -148,6 +149,7 @@ def _codex(family):
 | needs primitive: target cannot be attacked (sanctuary-style ward) | 2 |
 | needs primitive: temporary hit points | 2 |
 | needs primitive: terrain, cover or area control | 2 |
+| needs primitive: touch attack without hit point damage (ability damage only) | 2 |
 | needs primitive: transfer damage to the target (up to the damage taken, healed by the same amount, Will half) | 2 |
 | needs primitive: unlimited no-action retaliation damage when struck in melee (free hurt-window effects need a limit) | 2 |
 | needs card: ectoplasmic swarm (the summon op needs the swarm's card, it attacks every creature in its area) | 1 |
@@ -178,6 +180,7 @@ def _codex(family):
 | needs primitive: a thrown weapon that returns to the thrower's hand at once, usable again the same turn (Will negates for an attended object) | 1 |
 | needs primitive: a triggered glyph (trap) laid over 10 minutes (as glyph of warding) | 1 |
 | needs primitive: a wall of energy (2d6 within 10 ft. and 1d6 to 20 ft. of one side each round, 2d6 + level to those passing through) | 1 |
+| needs primitive: ability damage siphoned to the attacker as an enhancement bonus | 1 |
 | needs primitive: ability score change (+4 enhancement bonus to one chosen ability score for 1 min./level) | 1 |
 | needs primitive: acting out of initiative order (the manifester takes its round's actions at once, as an immediate action) | 1 |
 | needs primitive: allies (good creatures gain one smite, +2 AC and saves against evil, and nauseate evil attackers) | 1 |
@@ -213,6 +216,7 @@ def _codex(family):
 | needs primitive: creating a permanent nonmagical item | 1 |
 | needs primitive: creature template | 1 |
 | needs primitive: critical-hit trigger or immunity | 1 |
+| needs primitive: d20 table choosing the ability damage and its special effect; halving rolled ability damage | 1 |
 | needs primitive: damage conditioned on the target's remaining hit points | 1 |
 | needs primitive: damage over time on every creature in an area | 1 |
 | needs primitive: damage reduction 10/psionics (the DR-bypass ruling is pending), immunity to poison and critical hits, no physical attacks, 20 ft. perfect flight | 1 |
@@ -262,6 +266,8 @@ def _codex(family):
 | needs primitive: ghost touch projectiles (force missiles that strike incorporeal creatures) | 1 |
 | needs primitive: granting power points to another psionic creature | 1 |
 | needs primitive: halve damage from powers | 1 |
+| needs primitive: halving rolled ability damage (1d8 Dexterity, Fortitude half) with a halved speed penalty | 1 |
+| needs primitive: halving rolled ability damage (Will half) | 1 |
 | needs primitive: heal spell (full heal and conditions) | 1 |
 | needs primitive: healing ability damage (2 points to one ability score) | 1 |
 | needs primitive: healing an ally by touch while taking half the amount as damage | 1 |
@@ -297,6 +303,7 @@ def _codex(family):
 | needs primitive: one saving throw gating several modifiers (-4 on Listen, Spot, Search and Sense Motive checks, Will negates) | 1 |
 | needs primitive: one saving throw gating several modifiers (-4 on attacks, saves and checks, and total concealment from the subject) | 1 |
 | needs primitive: one saving throw gating several modifiers on each creature in an area (shaken: -2 attack rolls, saves and checks, Will negates) | 1 |
+| needs primitive: one target per level in a spread | 1 |
 | needs primitive: permanent crystallization (as petrification, Fortitude negates) | 1 |
 | needs primitive: petrification on a weapon hit (Fortitude negates, flesh creatures only) | 1 |
 | needs primitive: petrifying gaze (one creature per round, Fortitude negates, averting eyes gives concealment) | 1 |

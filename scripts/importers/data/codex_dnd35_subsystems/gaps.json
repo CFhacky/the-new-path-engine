@@ -35,17 +35,9 @@
   "gap": "needs primitive: critical-hit trigger or immunity",
   "sha256": "28bcb3370583bbf90492265fae60807ca0d585e2a70a5031f7d0223cb8c39d0d"
  },
- "maneuver|Tome of Battle|Bloodletting Strike": {
-  "gap": "needs primitive: ability damage or drain",
-  "sha256": "9c29f1c422749c28b9a5894de5da788962cb18891ea96c4b794a1316828cef78"
- },
  "maneuver|Tome of Battle|Bolstering Voice": {
   "gap": "needs primitive: allies (the effect only helps or targets allies)",
   "sha256": "43f6783390ee64061233d839885fbfa86a7260e74e7db03fc81ab1ed3de3994b"
- },
- "maneuver|Tome of Battle|Bonesplitting Strike": {
-  "gap": "needs primitive: ability damage or drain",
-  "sha256": "4edc815590a834de42599b22999a080eb75199bb3d34fd95479b5b2848023381"
  },
  "maneuver|Tome of Battle|Boulder Roll": {
   "gap": "needs primitive: bull rush, overrun, grapple or sunder",
@@ -119,10 +111,6 @@
   "gap": "needs primitive: losing one kind of action (standard, move, full attack, AoO)",
   "sha256": "5c9a55f8adb65830cae08e01a00f0b072321b936bdbd3fa8a8a59c585e755f1b"
  },
- "maneuver|Tome of Battle|Drain Vitality": {
-  "gap": "needs primitive: ability damage or drain",
-  "sha256": "54a400642a53c8d3eddee0b0c872a3dab8c9277202831836b6e9bcc103b1fd20"
- },
  "maneuver|Tome of Battle|Earthstrike Quake": {
   "gap": "needs primitive: knocked prone on a failed save",
   "sha256": "38519670d7b79017bedcba0099d9d9c394f3ccd8965ed8becdc859381a835faf"
@@ -152,7 +140,7 @@
   "sha256": "04fc2d9214b2da6f135521ffa677106245535201ecfb26b024c9e3fda03db9e9"
  },
  "maneuver|Tome of Battle|Five-Shadow Creeping Ice Enervation Strike": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: d20 table choosing the ability damage and its special effect; halving rolled ability damage",
   "sha256": "c8f2fc4d3d9716f0f70404d8d2f82f57490277e890cf11eb80bdbcc5effbd70e"
  },
  "maneuver|Tome of Battle|Flame’s Blessing": {
@@ -196,7 +184,7 @@
   "sha256": "ff73d4e5d4ba2dce1a91dc2fe04fe44b539b116e570214215426a6532d3d8a4b"
  },
  "maneuver|Tome of Battle|Hamstring Attack": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: halving rolled ability damage (1d8 Dexterity, Fortitude half) with a halved speed penalty",
   "sha256": "cafd7f135e5cb72bdc8480ff53c6eab5eee621af656539c4522d00771cbea973"
  },
  "maneuver|Tome of Battle|Hearing the Air": {
@@ -263,10 +251,6 @@
   "gap": "needs primitive: trigger on an event the engine has no window for",
   "sha256": "be137f672d194c6196e2962bb35929eea601b137799f62881d8ec324e2ca0ec8"
  },
- "maneuver|Tome of Battle|Mind Strike": {
-  "gap": "needs primitive: ability damage or drain",
-  "sha256": "e8f280a3089b392b9cc92717faf99fed399b636a72fda666d6029e4b213478f7"
- },
  "maneuver|Tome of Battle|Mirrored Pursuit": {
   "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
   "sha256": "1d68fcd845fecaa15da9559800e65d27abd16cf2f79f636109649076832476db"
@@ -278,10 +262,6 @@
  "maneuver|Tome of Battle|Mountain Avalanche": {
   "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
   "sha256": "5cf88cc2d4021aaebc11a77de6636d790a46a79ace003660ce4e3a1ae3d0fc06"
- },
- "maneuver|Tome of Battle|Mountain Tombstone Strike": {
-  "gap": "needs primitive: ability damage or drain",
-  "sha256": "1aa2e50ece775c9cba9f6f0ed66e4303b496f6fcc4dd5a1724e8d35d0596f17d"
  },
  "maneuver|Tome of Battle|One With Shadow": {
   "gap": "needs primitive: incorporeal or total concealment",
@@ -375,10 +355,6 @@
   "gap": "needs primitive: AC bonus against creatures larger than you (size condition); the +2 on Strength checks alone would drop it",
   "sha256": "c1facca4d45f3e1a2cd3f85a33e4660fcfe4025d474b1909e199318a817f2da6"
  },
- "maneuver|Tome of Battle|Strength Draining Strike": {
-  "gap": "needs primitive: ability damage or drain",
-  "sha256": "bd6cb45eb1189ce5d7d8e698a688174cb0f064cddf237b294cb187e502682c44"
- },
  "maneuver|Tome of Battle|Strength of Stone": {
   "gap": "needs primitive: immunity to critical hits as an effect",
   "sha256": "7776eb1c9cf90015764dfe0480a7c8fd48068832728b8eb4350c5323afbe9e08"
@@ -432,7 +408,7 @@
   "sha256": "38f4a2b5029660bc729b6f1d38c0e2f15038b6f65240c0e2b7d38c0e1fc5dec4"
  },
  "mystery|Tome of Magic (Shadow Magic)|Afraid of the Dark": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: halving rolled ability damage (Will half)",
   "sha256": "c2097fd3fdca28f017c20846ab86a3fb32cc65a4b3202d4c0eebb5b193904187"
  },
  "mystery|Tome of Magic (Shadow Magic)|Army of Shadow": {
@@ -512,11 +488,11 @@
   "sha256": "9ecc0df386d151ef5dd5fdc6af15f25478ce20bb304ba05308b83df8bfe301a2"
  },
  "mystery|Tome of Magic (Shadow Magic)|Flesh Fails": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: touch attack without hit point damage (ability damage only)",
   "sha256": "402e869d101878c8c7ace883ed12d81ec690444a0c3d2f9269edecbbd6dc85d4"
  },
  "mystery|Tome of Magic (Shadow Magic)|Flesh Fails, Greater": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: one target per level in a spread",
   "sha256": "e9a30f46c1965f1bacf8df39a89f8951f9c3c4338359ef28fdfedc18baa01e7d"
  },
  "mystery|Tome of Magic (Shadow Magic)|Flicker": {
@@ -876,7 +852,7 @@
   "sha256": "603cc7630f93d12ff678dde7dcabc221d22ded84fc48d5d81423b316cae9b357"
  },
  "power|Complete Psionic|Mindfire": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: touch attack without hit point damage (ability damage only)",
   "sha256": "743f1d621d93962f08bc944328c0f79e298b653cdcb324b306f28fb2461148fc"
  },
  "power|Complete Psionic|Moment Of Insight": {
@@ -1680,11 +1656,11 @@
   "sha256": "bd1f521851617e39e25706be908f2d81fa6aeeefd3a164cab2a09c1fb9b2df76"
  },
  "power|Expanded Psionics Handbook|Prevenom": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: poison coating discharged by the next hit",
   "sha256": "af9ee4430110cf976a17f00e3e6f9ddc84e19bf1b343fcd2bbdad36c85439536"
  },
  "power|Expanded Psionics Handbook|Prevenom Weapon": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: poison coating discharged by the next hit",
   "sha256": "2fde127aff2075cea2b4d3b21088b7f6bed4f238598f70ea672ad5a8cc430016"
  },
  "power|Expanded Psionics Handbook|Prowess": {
@@ -1764,7 +1740,7 @@
   "sha256": "ca2d52a1a97c4618179e0808bf522fb1315ab847c2c3ae937c9c5d1f84a3a0fd"
  },
  "power|Expanded Psionics Handbook|Restoration, Psionic": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: curing ability damage",
   "sha256": "a027ffe0f6d1325c4e1260560aa1282143361095627035f1649168049f28dfe9"
  },
  "power|Expanded Psionics Handbook|Restore Extremity": {
@@ -1832,7 +1808,7 @@
   "sha256": "6ce9b9f1acac9715c2d5e771791fbde201b457a20ad7b4a89921120abb38981c"
  },
  "power|Expanded Psionics Handbook|Strength of My Enemy": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: ability damage siphoned to the attacker as an enhancement bonus",
   "sha256": "fa02b94afc24f088ac6ec5cc9cb367d0ebbe9831cd1c799cc8b25d6262be9965"
  },
  "power|Expanded Psionics Handbook|Suggestion, Psionic": {
@@ -1932,11 +1908,11 @@
   "sha256": "c3fb291c3044421489120ac7a7a2502d250cdc3a9998b7ce61ed9c6ecddcdefa"
  },
  "power|Expanded Psionics Handbook|Truevenom": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: poison coating discharged by the next hit",
   "sha256": "4284a438da78a88bb4120e4048429c52ee264b04709a37902df5feb68575b925"
  },
  "power|Expanded Psionics Handbook|Truevenom Weapon": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: poison coating discharged by the next hit",
   "sha256": "220f3739edf68417e5502a5724956fe19f9650998cb6ed9ac9484d9f19bee4e6"
  },
  "power|Expanded Psionics Handbook|Ubiquitous Vision": {
@@ -2376,7 +2352,7 @@
   "sha256": "745d38adf6999b4115fd5f36c3f085af79d615b83bdde26f7de2e5c789e5807d"
  },
  "utterance|Tome of Magic (Truename Magic)|Word of Bolstering": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: curing ability damage",
   "sha256": "b3f3b89891fac5e659d3180ab0f50d77d9b7ee156d85ac96fea2d8db987fd688"
  },
  "utterance|Tome of Magic (Truename Magic)|Word of Nurturing, Critical": {

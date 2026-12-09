@@ -176,10 +176,14 @@ class KernelParity(unittest.TestCase):
                         {"swift": label, "main": "Longsword"} if time == "swift" else {})
                 low = rule.get("when") == "critical_hp"
                 target = copy.deepcopy(evoker)
-                if any(e["op"] == "entangle" for e in rule["effects"]):
-                    # Fixture scores: an entanglement's Dexterity penalty needs a
-                    # base score (abilities.check_ability_mod); the control has none.
+                if (any(e["op"] == "entangle" for e in rule["effects"])
+                        or '"ability_damage"' in json.dumps(rule)):
+                    # Fixture scores: an entanglement's Dexterity penalty and
+                    # ability damage need a base score (abilities.check_ability_mod);
+                    # the control has none.
                     target["card"]["attributes"] = dict(str=10, dex=12, con=12, int=16, wis=10, cha=10)
+                    # Constitution damage moves HP by Hit Dice (abilities.con_hp).
+                    target["card"].setdefault("hd", 5)
                 if '"only"' in json.dumps(rule) or '"except"' in json.dumps(rule):
                     # A creature type filter reads the target's type; the
                     # control records none (abilities.creature_type_gate).

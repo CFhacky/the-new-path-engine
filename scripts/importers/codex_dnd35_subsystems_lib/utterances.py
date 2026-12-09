@@ -61,7 +61,7 @@ T = {
     "Word of Nurturing, Moderate": gap(G_HEAL_REPEAT), "Breath of Cleansing": gap(G_REROLL),
     "Caster Lens": gap(G_SPELLS), "Confounding Resistance": gap(G_UTILITY),
     "Magic Contraction": gap(G_SR), "Morale Boost": gap(G_FEAR), "Spell Rebirth": gap(G_SPELLS),
-    "Word of Bolstering": gap(G_ABILITY), "Word of Nurturing, Potent": gap(G_HEAL_REPEAT),
+    "Word of Bolstering": gap("needs primitive: curing ability damage"), "Word of Nurturing, Potent": gap(G_HEAL_REPEAT),
     "Eldritch Attraction": gap(G_MOVE), "Energy Negation, Greater": gap(G_ENERGY_RES),
     "Essence of Lifespark": gap(G_NEGLEVEL), "Sensory Focus": gap(G_SENSES),
     "Ward of Peace": gap(G_WARD), "Word of Nurturing, Critical": gap(G_HEAL_REPEAT),
