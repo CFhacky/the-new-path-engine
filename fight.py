@@ -84,6 +84,7 @@ UNRESOLVED = re.compile(r"lethal trigger requires (?:spatial )?scene binding: (.
 # and the fight prints that with the features the card leaves out.
 D35E_DEFENSE = 0
 D35E_NOTES = {}
+NO_DODGE = set()
 
 
 def slug(name):
@@ -131,6 +132,8 @@ def print_d35e_notes():
     for name, notes in sorted(D35E_NOTES.items()):
         prefix = "" if name.startswith("Codex ") else "D35E "
         print(f"{prefix}{name}: " + "; ".join(notes))
+    if NO_DODGE:
+        print("AC only against ranged attacks (no Dodge score): " + ", ".join(sorted(NO_DODGE)))
 
 
 def names():
@@ -303,6 +306,20 @@ def dnd5e_names():
     return _DND5E
 
 
+def no_dodge(name, report):
+    """An imported creature with no Dodge score defends against a ranged
+    attack the way it defends against melee here: with its AC alone, so its
+    Dodge is D35E_DEFENSE (0: no active defense roll succeeds). Without it
+    the engine refuses every ranged attack on the creature. The campaign
+    sheets, controls and edition samples keep what their files say."""
+    base = name.split("+")[0]
+    card = report["card"]
+    if base in CAMPAIGN or base in FILES or base in EDITIONS or base.endswith(".json") or "dodge" in card:
+        return
+    card["dodge"] = D35E_DEFENSE
+    NO_DODGE.add(card["name"])
+
+
 def teams(fighters):
     if "vs" in fighters:
         k = fighters.index("vs")
@@ -321,6 +338,7 @@ def build(side_a, side_b, seed, gap=5):
     for team, side, x in (("a", side_a, 0), ("b", side_b, gap)):
         for row, name in enumerate(side):
             report, actor = sheet(name, pit_cards)
+            no_dodge(name, report)
             base = report["card"]["name"]
             seen[base] += 1
             label = base + (f" {seen[base]}" if seen[base] > 1 else "")
