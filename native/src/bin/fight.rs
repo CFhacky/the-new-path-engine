@@ -936,8 +936,7 @@ fn pit_plans(path: &Path) -> Result<String, String> {
         let mut tried = pit_choose(&state, &sheets, &order, mode, disarmed)?;
         plans.push(Value::Object(tried.pop().unwrap_or_default()));
     }
-    serde_json::to_string(&plans).map(|text| text + "
-").map_err(|why| why.to_string())
+    serde_json::to_string(&plans).map(|text| text + "\n").map_err(|why| why.to_string())
 }
 
 // ------------------------------------------------------------ Python text
