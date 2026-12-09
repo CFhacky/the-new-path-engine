@@ -205,6 +205,31 @@ class HandRead(unittest.TestCase):
         self.assertTrue(translate.verdict("wh40krp_talent", "Black Crusade Core Rulebook",
                                           "Ferric Summons").startswith(translate.NO_FIGHT))
 
+    def test_batch_three_rows(self):
+        # Unarmed Warrior: 1d10-3+SB, Primitive; Unarmed Master (OW, BC):
+        # Deadly Natural Weapons, 1d10+SB without Primitive (OCR receipt).
+        rule, _ = c.compile_entry("wh40krp_talent", "Unarmed Warrior", "Rogue Trader Core Rulebook",
+                                  accuracy=3, sb=4)
+        p = rule["effects"][0]
+        self.assertEqual((p["dice"], p["bonus"], p.get("primitive")), ("2d10", 2, True))
+        rule, receipt = c.compile_entry("wh40krp_talent", "Unarmed Master", "Only War Core Rulebook",
+                                        accuracy=3, sb=4)
+        p = rule["effects"][0]
+        self.assertEqual((p["dice"], p["bonus"], p.get("primitive")), ("2d10", 8, None))
+        self.assertRegex(receipt["text_sha256"], r"^[0-9a-f]{64}$")
+        rule, _ = c.compile_entry("wh40krp_talent", "Rite of Pure Thought", "Deathwatch Core Rulebook")
+        self.assertEqual({e["stat"] for e in rule["effects"]}, {"test_pass.fear", "test_pass.pinning"})
+        rule, _ = c.compile_entry("wh40krp_talent", "Resistance", "Black Crusade Core Rulebook",
+                                  kind="fear")
+        self.assertEqual(rule["effects"][0]["stat"], "test.fear")
+        self.assertEqual(translate.verdict("wh40krp_talent", "Only War Core Rulebook", "Sidearm"),
+                         translate.TWO_WEAPON)
+        self.assertTrue(translate.verdict("wh40krp_talent", "Black Crusade Core Rulebook",
+                                          "Weapon Training").startswith(translate.PROFICIENCY))
+        self.assertTrue(translate.verdict("wh40krp_talent", "Only War Core Rulebook",
+                                          "Unarmed Warrior").startswith(
+            "needs primitive: damage die cap (Primitive X)"))
+
 
 class Weapons(unittest.TestCase):
     def test_lasgun(self):
