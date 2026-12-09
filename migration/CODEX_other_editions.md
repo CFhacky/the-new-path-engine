@@ -39,7 +39,7 @@ of 8 December 2026 (13:33).
 | Family | Rows | Converted before | Converted after | Gaps |
 |---|---:|---:|---:|---:|
 | dnd5e_creature | 517 | 19 (dnd5e.py, SRD 5.1) | 454 (19 + 435) | 63 |
-| dnd5e_item | 575 | 0 | 121 | 454 |
+| dnd5e_item | 575 | 0 | 128 | 447 |
 | dnd5e_spell | 102 | 0 | 15 | 87 |
 | ad2e_psionic | 150 | 0 | 5 | 145 |
 | ad2e_spell | 72 | 0 | 3 | 69 |
@@ -110,6 +110,25 @@ two damage types, healing to full, verbal-spell suppression outside a silent
 zone, moving through creatures and walls, and the Wild Magic Surge table.
 Non-combat rows keep "source: no combat effect"; those whose text names a
 combat word stay screened by `noncombat.py` for a combat re-check.
+
+## Corpus-translator batch 3 (9 December 2026)
+
+The next 120 rows in rank order, each re-read in full: **7 converted, 3
+non-combat, 110 blocked** with a precise gap. Converted items (128, was 121):
+the Bloodwell Vial (+1 `spell_dc`, the uncommon vial) and the Infernal Flame
+Staff (+2 `spell_dc`), the Backpack of Flying (2 charges: 1d4 + 2 fire within
+5 feet), the Belt of Naked Invisibility (ordinary invisibility, ended by an
+attack), the Booster Hook (a ranged 1d10 + Dexterity attack, 3 charges a
+day), the Candle of Protection (a 20-foot `area` dealing 1d6 radiant to undead
+that start a turn in its light) and the Infernal Amulet of Blood Pact (+2 to
+attack rolls and saves for the fight). Rows whose old gap named the wrong
+primitive were corrected: hit-point pool sleep and blindness, condition
+immunity granted to an area, forced movement, vehicles, spell-slot theft,
+conjured weapons that attack over a duration, set base armour class,
+Metamagic-triggered riders, cone and line areas, and random tables. The
+Bow of Melodies stays blocked on damaged OCR. Seven rows given a no-combat
+verdict here are held by `noncombat.py` on another converter's verdict or a
+combat word in the text; three are recorded as non-combat.
 
 ## Top gaps
 
