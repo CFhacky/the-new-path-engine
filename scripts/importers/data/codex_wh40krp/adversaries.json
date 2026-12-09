@@ -561,14 +561,11 @@
     "t": 36,
     "ag": 35,
     "int": 45,
-    "per": null,
-    "wp": null,
-    "fel": null
+    "per": 38,
+    "wp": 49,
+    "fel": 33
    },
-   "split_cells": [
-    "per",
-    "wp"
-   ],
+   "split_cells": [],
    "wounds": 12,
    "move": [
     2.0,
@@ -581,7 +578,12 @@
    },
    "total_tb": 3,
    "armour": 3,
-   "armour_locations": null,
+   "armour_locations": {
+    "head": 0,
+    "arms": 3,
+    "body": 3,
+    "legs": 3
+   },
    "weapons": [
     {
      "name": "Sword",
@@ -601,6 +603,12 @@
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "hand": {
+   "source": "PDF page 362 (word positions under the column labels)",
+   "omitted": [
+    "psychic powers (Doombolt, Precognition, Precognitive Dodge, Glimpse) not applied"
+   ]
   }
  },
  "wh40krp_adversary|black crusade core rulebook|daemonette": {
