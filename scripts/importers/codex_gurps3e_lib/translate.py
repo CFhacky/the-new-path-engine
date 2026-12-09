@@ -1536,8 +1536,8 @@ ITEM_GAPS.update({
     "Painless Limb Setter": _nc("sets a broken limb; does not heal it"),
     "Panpipes": FRIGHT + (" (wails: all within 10 hexes; the lullaby is Mass Sleep in 2 hexes "
                           "for 2 energy; the effect is random below skill 16)"),
-    "Penetrating Bow": ("needs primitive: DR divided by the archer's ST (ruling on DR bypass "
-                        "pending; 1 energy to activate)"),
+    "Penetrating Bow": ("needs primitive: armor divisor set by the archer's ST (ST // 5), "
+                        "activated for 1 energy"),
     "Pentagram Disk": ("needs primitive: barrier against magical creatures and spells (a "
                        "Pentagram at level 30; 50 points to cut the design)"),
     "Permanent Possession or Exchange": _nc("not an item: a heading line of the Common "

@@ -93,7 +93,7 @@ rank order) moved the counts above to **435 converted creatures** (was
   an item" (the summon primitive runs through a spell casting's level and
   concentration), summoning tables whose count depends on the creature
   rolled, spell bonuses limited to some spells, 5e conditions (frightened,
-  poisoned, paralysed) and the pending DR-bypass ruling.
+  poisoned, paralysed) and 5e resistance to nonmagical weapon damage.
 
 ## Corpus-translator batch 2 (9 December 2026)
 

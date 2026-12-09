@@ -31,6 +31,11 @@ Rule templates are ordinary rules with cast-time placeholders:
     "$level" "$dc" "$attack"           the cast parameters
     "$energy"                          an energy type the caster picks from
                                        the entry's "choices" (energy vortex)
+    "overcome.$alignment"              a stat naming the alignment the caster
+                                       picks from the entry's "choices"
+                                       (align weapon: the weapon overcomes
+                                       DR of that alignment, abilities
+                                       DR_BYPASS)
     {"$per": {"per": 1, "every": 2, "max": 5, "min": 1, "base": 0, "shift": 0}}
         -> clamp(base + per * ((level - shift) // every), min, max)
     {"$dice": {"n": <int or $per>, "d": 6, "plus": <int or $per>}}
@@ -86,7 +91,7 @@ EDITION = "35"
 DATA = Path(__file__).resolve().parent / "data" / "codex_dnd35_spell"
 RULES = DATA / "rules.json"
 EPIC_LEVEL = 21
-PARAMS = ("level", "spell_level", "concentration", "cost", "attack", "dc", "energy")
+PARAMS = ("level", "spell_level", "concentration", "cost", "attack", "dc", "energy", "alignment")
 
 
 class Unsupported(ValueError):
@@ -150,6 +155,11 @@ def resolve(x, env):
         if env.get(name) is None:
             raise ValueError(f"this spell needs an explicit {name}")
         return env[name]
+    if isinstance(x, str) and ".$" in x:
+        head, _, name = x.partition(".$")
+        if env.get(name) is None:
+            raise ValueError(f"this spell needs an explicit {name}")
+        return f"{head}.{env[name]}"
     if isinstance(x, list):
         return [resolve(v, env) for v in x]
     if not isinstance(x, dict):
@@ -177,7 +187,7 @@ def resolve(x, env):
 
 def _uses(x, name):
     if isinstance(x, str):
-        return x == "$" + name
+        return x == "$" + name or x.endswith(".$" + name)
     if isinstance(x, list):
         return any(_uses(v, name) for v in x)
     if isinstance(x, dict):
@@ -290,7 +300,7 @@ def lasting(e):
 
 
 def compile_entry(name, level, *, spell_level, concentration, cost, attack=None, dc=None,
-                  energy=None, book=None, family=None, tradition=None):
+                  energy=None, book=None, family=None, tradition=None, alignment=None):
     """Compile one translated row at a caster level. Returns (rule, receipt).
     ``tradition`` (arcane or divine: the casting class) joins the row's
     school and descriptor tags on the effects spellcasting modifiers read."""
@@ -323,7 +333,13 @@ def compile_entry(name, level, *, spell_level, concentration, cost, attack=None,
             raise ValueError("choose an energy type: " + ", ".join(choices))
     elif energy is not None:
         raise ValueError("this spell has no energy choice")
-    env = dict(level=level, attack=attack, dc=dc, energy=energy)
+    aligned = entry.get("choices", {}).get("alignment")
+    if aligned:
+        if alignment not in aligned:
+            raise ValueError("choose an alignment: " + ", ".join(aligned))
+    elif alignment is not None:
+        raise ValueError("this spell has no alignment choice")
+    env = dict(level=level, attack=attack, dc=dc, energy=energy, alignment=alignment)
     rule = resolve(copy.deepcopy(template), env)
     rule["manual"] = True
     rule["cost"] = dict(cost)
@@ -342,6 +358,8 @@ def compile_entry(name, level, *, spell_level, concentration, cost, attack=None,
     tags = ([tradition] if tradition else []) + entry.get("tags", [])
     if energy and entry.get("choices", {}).get("energy"):
         tags = [t for t in tags if t not in entry["choices"]["energy"]] + [energy]
+    if alignment and aligned:
+        tags = [t for t in tags if t not in aligned] + [alignment]
     tag_effects(rule["effects"], tags)
     validate_rule(rule, cost)
     family_, book_, name_ = k.split("|", 2)
@@ -389,6 +407,8 @@ def sample_params(k):
         params["attack"] = level // 2 + 3
     if entry.get("choices", {}).get("energy"):
         params["energy"] = entry["choices"]["energy"][0]
+    if entry.get("choices", {}).get("alignment"):
+        params["alignment"] = entry["choices"]["alignment"][0]
     return params
 
 

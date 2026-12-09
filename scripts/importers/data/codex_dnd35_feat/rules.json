@@ -664,7 +664,7 @@
   "sha256": "3e38037bbb035fbff71697f58ae9d146053622f2b158a46fa417f099e7b3a1be"
  },
  "epic_feat|Epic Level Handbook|Improved Ki Strike": {
-  "gap": "needs primitive: DR bypass by enhancement (owner ruling pending)",
+  "gap": "needs feature: monk ki strike (unarmed enhancement); source: bonus value unreadable (OCR)",
   "prerequisites": {
    "epic": true,
    "review": 2
@@ -845,7 +845,7 @@
   "sha256": "ddada1556749e1b078e4f90ca4cb71b54c76b15697af804f05bffff7f1bdbfc2"
  },
  "epic_feat|Epic Level Handbook|Penetrate Damage Reduction": {
-  "gap": "needs primitive: DR bypass by enhancement (owner ruling pending)",
+  "gap": "source: the emulated enhancement value is unreadable (OCR) in the Codex row",
   "sha256": "26f3e6fa152e7b91a18904d31c4e8d6ec2af18595974173369b35208dad723b7"
  },
  "epic_feat|Epic Level Handbook|Perfect Health": {
@@ -2746,7 +2746,7 @@
   "sha256": "51041a98d54016526d67c9dd7b3557c2356df9b732379556a749e609987fc866"
  },
  "feat|Complete_Champion|Aligned Strike": {
-  "gap": "needs primitive: alignment DR bypass (owner ruling pending)",
+  "gap": "needs primitive: an alignment choice limited to the wielder's own alignment components",
   "sha256": "f678b29a9c0ce415f9708f59561c2f04ef7af779cf29a13433065fc7f82c875a"
  },
  "feat|Complete_Champion|Alternative Class Feature Name": {
@@ -2879,7 +2879,7 @@
   "sha256": "72a4cb36100765bac4e16ba6d7a1f0f385ad21338d7b0165ba2fc4b843ed3bdd"
  },
  "feat|Complete_Champion|EVIL DEVOTION": {
-  "gap": "needs primitive: allied aura (DR to allies) and DR bypass ruling",
+  "gap": "needs primitive: aura granting allies within 30 feet damage reduction and aligned attacks",
   "sha256": "c5a5161d61aaebb5667182b575d9026259ff39248565759190f4bd797ab86445"
  },
  "feat|Complete_Champion|FIRE DEVOTION": {
@@ -2898,7 +2898,7 @@
   "sha256": "0a10f3d3d6bb968ab240d05f40a1c9177d03cba777f2743332dfeeb6811ed0b2"
  },
  "feat|Complete_Champion|GOOD DEVOTION": {
-  "gap": "needs primitive: allied aura (DR to allies) and DR bypass ruling",
+  "gap": "needs primitive: aura granting allies within 30 feet damage reduction and aligned attacks",
   "sha256": "b7e3b89ed4ef75ae7b26436ea504e493b48c8b4424e98c9d497d8f9b18531e63"
  },
  "feat|Complete_Champion|HEALING DEVOTION": {
@@ -2929,7 +2929,7 @@
   "sha256": "556ac19cf07e58de0a1fa40dbbe29b6768b507ce3fd107e63843443ca1bd00e1"
  },
  "feat|Complete_Champion|Holy Strike": {
-  "gap": "needs primitive: extra damage dice against evil foes only (DR bypass ruling pending)",
+  "gap": "needs primitive: extra damage and good alignment against evil foes only",
   "sha256": "e3fd40d5770bdb9411070e05d9be65c79246c1da1661288f3f37384a69edcfe9"
  },
  "feat|Complete_Champion|Holy Warrior": {
@@ -3383,7 +3383,7 @@
   "sha256": "2b4a98eed2c680f4911f29559303d1a5d4e4219236e200a0e40bbdd6a3d60bbb"
  },
  "feat|Complete_Divine|GLORIOUS WEAPONS": {
-  "gap": "needs primitive: turn or rebuke attempt spent on aligned weapons (DR bypass ruling pending)",
+  "gap": "needs primitive: turn or rebuke attempt as a cost; allies' weapons aligned in a 60-ft. burst",
   "prerequisites": {
    "review": 1
   },
@@ -3886,7 +3886,7 @@
   "sha256": "75193170001782bff14464df4afe14d344ee600ac44cfd2c1137b2b2b122e214"
  },
  "feat|Complete_Mage|FEY SKIN": {
-  "gap": "needs primitive: DR bypass (cold iron; owner ruling pending); DR scaling with heritage feats",
+  "gap": "needs primitive: damage reduction (cold iron) scaled by the count of the sheet's Fey Heritage feats",
   "prerequisites": {
    "review": 2
   },
@@ -6432,7 +6432,7 @@
   "sha256": "a98873ec77a55bdd428d45701933bde6ee3077d745e5f191a77e84f96e33c410"
  },
  "feat|Complete_Warrior|GREATER RESILIENCY": {
-  "gap": "needs primitive: raise an existing DR (bypass stacking; owner ruling pending)",
+  "gap": "needs primitive: raise an existing damage reduction by 1 (keeping its bypass)",
   "prerequisites": {
    "review": 1
   },
@@ -7445,7 +7445,7 @@
   "sha256": "e0370fba18c9333dbb77508fed4f59590f00e8fd5156bb414369a3c84fb18416"
  },
  "feat|Expanded_Psionics_Handbook|ALIGNED ATTACK": {
-  "gap": "needs primitive: alignment DR bypass (owner ruling pending); psionic focus extra 1d6",
+  "gap": "needs primitive: psionic focus (expended for +1d6 and an aligned attack)",
   "prerequisites": {
    "bab": 6
   },
@@ -9816,7 +9816,7 @@
   "sha256": "774beaa9321f3b5b2045c59a17b5779bcd9be6d35af0516d0744299e3a1455e3"
  },
  "feat|PHB2|VERSATILE UNARMED STRIKE": {
-  "gap": "needs primitive: chosen damage type (DR ruling pending)",
+  "gap": "needs primitive: unarmed strike damage type chosen in the fight (bludgeoning, piercing or slashing)",
   "prerequisites": {
    "feats": [
     "Improved Unarmed Strike"
@@ -9841,7 +9841,7 @@
   "sha256": "2288dd97c069cef90567d49fddb6d4f8415f34f2a53c9cd0132f5d357a4f91cb"
  },
  "feat|PHB2|WATER SPLITTING STONE": {
-  "gap": "needs primitive: DR bypass (owner ruling pending)",
+  "gap": "needs primitive: damage bonus conditioned on the target's DR applying to the unarmed strike",
   "prerequisites": {
    "abilities": {
     "dex": 13,

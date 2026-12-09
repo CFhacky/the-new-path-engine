@@ -39,7 +39,9 @@ CHARGE = mod("ac", -2, until="start", group="charge.ac")   # PH 154: -2 AC until
 
 M = {
     "Absolute Steel Stance": gap(G_MOVE),
-    "Adamantine Bones": gap("needs primitive: DR bypass (damage reduction 20/adamantine for 1 round when the attack hits; the DR-bypass ruling is pending)"),
+    # Damage reduction 20/adamantine for 1 round when the attack hits
+    # (abilities DR_MOD with its DR_BYPASS label).
+    "Adamantine Bones": strike(hit(on_hit=[dict(mod("dr", 20, group="adamantine_bones.dr"), dr_bypass="adamantine")])),
     "Adamantine Hurricane": (strike(hit(acc=4, offsets=[0, 0])),
                              ["every adjacent foe: one foe in a duel"]),
     "Ancient Mountain Hammer": (strike(hit(extra="12d6")), ["overcomes DR and hardness"]),
@@ -142,7 +144,9 @@ M = {
     "Hydra Slaying Strike": gap(G_ACTION_LOSS),
     "Immortal Fortitude": gap("needs primitive: cannot be killed by hit point loss"),
     "Inferno Blade": gap(G_BOOST_RIDER),
-    "Iron Bones": gap("needs primitive: DR bypass (damage reduction 10/adamantine for 1 round when the attack hits; the DR-bypass ruling is pending)"),
+    # Damage reduction 10/adamantine for 1 round when the attack hits
+    # (abilities DR_MOD with its DR_BYPASS label).
+    "Iron Bones": strike(hit(on_hit=[dict(mod("dr", 10, group="iron_bones.dr"), dr_bypass="adamantine")])),
     "Iron Guard’s Glare": gap(G_ALLY),
     "Iron Heart Endurance": (dict(time="swift", prepared=True, when="critical_hp",
                                   effects=[heal("{2*level}")]),
@@ -224,7 +228,9 @@ M = {
     "Steel Wind": (strike(hit()), ["second attack needs a second foe"]),
     "Step of the Dancing Moth": gap("needs primitive: speed set by an effect (20 ft.) and ignoring terrain within 5 ft. of the ground"),
     "Step of the Wind": gap(G_CONDITIONAL),
-    "Stone Bones": gap("needs primitive: DR bypass (damage reduction 5/adamantine for 1 round when the attack hits; the DR-bypass ruling is pending)"),
+    # Damage reduction 5/adamantine for 1 round when the attack hits
+    # (abilities DR_MOD with its DR_BYPASS label).
+    "Stone Bones": strike(hit(on_hit=[dict(mod("dr", 5, group="stone_bones.dr"), dr_bypass="adamantine")])),
     "Stone Dragon’s Fury": (strike(hit(on_hit=[dict(energy("4d6"), only=dict(types=["construct"]))])),
                             ["objects and sunder",
                              "the extra 4d6 meets damage reduction apart from the weapon damage"]),

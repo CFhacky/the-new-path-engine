@@ -427,6 +427,18 @@ def compile_row(row, spec):
         rules[name + " (worn)" if rules else name] = worn_rule(uniq, group)
         kinds.append("worn")
 
+    # Continuous damage reduction with its bypass label (abilities DR_MOD and
+    # DR_BYPASS): "dr": (value, label) while worn or carried.
+    if spec.get("dr"):
+        value, label = spec["dr"]
+        effect = dict(op="mod", stat="dr", value=value, dr_bypass=label, until="encounter",
+                      group=f"{group}.dr")
+        worn = name + " (worn)" if rules and name + " (worn)" in rules or (rules and name in rules
+                                                                         and rules[name]["time"] != "initial") else name
+        rules.setdefault(worn, dict(time="initial", effects=[]))["effects"].append(effect)
+        if "worn" not in kinds:
+            kinds.append("worn")
+
     # Activated powers.
     shared = spec.get("pool")
     if spec.get("powers"):

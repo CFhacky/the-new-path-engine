@@ -466,11 +466,11 @@
   "sha256": "da39cced664a73401e2abdc7637e9bf079621cc193b1be67f2911e91f20647e9"
  },
  "epic_item|Epic Level Handbook|Invulnerability": {
-  "gap": "source: full text unreadable (OCR) in the Codex row and the alternate ELH scan (the bonus values are lost); its damage reduction awaits the DR-bypass ruling",
+  "gap": "source: full text unreadable (OCR) in the Codex row and the alternate ELH scan (the bonus values and the damage reduction are lost)",
   "sha256": "b9a77d0b7da59b71085b7ee841e8878ae2a8aaaa8e3671e1c3b550d4d9bddcc5"
  },
  "epic_item|Epic Level Handbook|Ironskin": {
-  "gap": "source: the damage reduction reads '10/55' in the alternate ELH scan (DR bypass awaits an owner ruling)",
+  "gap": "source: the damage reduction value and bypass are unreadable (OCR; '10/55' in the alternate ELH scan)",
   "sha256": "efb95df089ee7592aa427f03e0b0c5dee2149dafe368aed61229901b1f3b84a6"
  },
  "epic_item|Epic Level Handbook|Lawful power": {
@@ -521,7 +521,7 @@
   "sha256": "785e7735891684400ebded78fcb35d05a6122b70ff9dbfc2a4cf632a8c32eaa7"
  },
  "epic_item|Epic Level Handbook|Mace of ruin": {
-  "gap": "needs primitive: ignoring hardness and damage reduction (DR bypass awaits an owner ruling)",
+  "gap": "source: the enhancement bonus is unreadable (OCR) in the Codex row; needs primitive: ignoring hardness; critical hits against objects and constructs",
   "sha256": "aae7983832439eb8e50d9c02b802af4a76a95768e3cf343460de123de79f241a"
  },
  "epic_item|Epic Level Handbook|Mantle of epic spell resistance": {
@@ -1774,7 +1774,7 @@
   "sha256": "45d0453f3e44008c7f22f7aec339cae9774f1fcb04a957f6482aa3a8994a146d"
  },
  "magic_item|Arms and Equipment Guide|Boots of the Mountain King": {
-  "gap": "spell Stoneskin: damage reduction 10/adamantine (DR bypass awaits an owner ruling)",
+  "gap": "spell Stoneskin: needs primitive: damage reduction that ends after absorbing a damage total (10/adamantine, 10 points per caster level, at most 150)",
   "sha256": "4e28ede086f037b783d306d6d1547262b4b507a445d21b378e10cf3f92008347"
  },
  "magic_item|Arms and Equipment Guide|Boots of the Sea": {
@@ -5584,7 +5584,7 @@
   "sha256": "cb6e43b9b5fc6ad2fb503e5ed33839a2e48ba5997ba424ca3510a3eef614ee0d"
  },
  "magic_item|Arms and Equipment Guide|Medallion of the Lycanthrope": {
-  "gap": "needs primitive: compulsion (antipathy); silvered weapons (DR bypass awaits an owner ruling)",
+  "gap": "needs primitive: compulsion (antipathy); melee weapons count as silver against lycanthropes only",
   "sha256": "8781ead9cee75b87754a8c7c0b41bff879f13d7625ed0200f5d6fa3576718bc6"
  },
  "magic_item|Arms and Equipment Guide|Merciful": {
@@ -10915,7 +10915,7 @@
   "sha256": "96134118ba00bacfa8f75bc9de5a39fbd45cd4a595a95c7705ef3a4451a6098d"
  },
  "magic_item|Dungeon Master's Guide v3.5|Silversheen": {
-  "gap": "needs primitive: special material (alchemical silver; DR bypass awaits an owner ruling)",
+  "gap": "needs primitive: special material that replaces the weapon's own (alchemical silver for 1 hour)",
   "sha256": "37b63de272d69c92ef01359884e6343d35d4ce6ef03a83152065a2835acda7ce"
  },
  "magic_item|Dungeon Master's Guide v3.5|Size Alteration": {
@@ -11613,7 +11613,7 @@
   "sha256": "2ba5741e62e7c8f7fa26fc4028da44f4f3f001d23c1e82e2af9b68989ddfe327"
  },
  "magic_item|Magic Item Compendium|Adamantine Mind Blade Gauntlets": {
-  "gap": "needs feature: soulknife mind blade (adamantine; DR bypass awaits an owner ruling)",
+  "gap": "needs feature: soulknife mind blade (treated as adamantine in place of a +1 property)",
   "sha256": "63a765604dc967bf109d5ee39db1726b5c13c3e81b859f0d095e960d186a64ea"
  },
  "magic_item|Magic Item Compendium|Agility": {
@@ -11799,7 +11799,7 @@
   "kind": "spell",
   "omitted": [
    "only a good wearer benefits (the sheet equips it only for one)",
-   "melee attacks count as good-aligned against DR (DR bypass awaits an owner ruling)",
+   "melee attacks count as good-aligned against DR (needs primitive: alignment for melee attacks only)",
    "dispel evil, DC 17 (needs primitive: dispelling)",
    "resist energy, acid or cold (needs primitive: energy resistance modifier)"
   ],
@@ -12023,7 +12023,26 @@
   "sha256": "c9114bd151328056ae5b7f7ae7d9d3dbde174fe3d899f1f6fc39c071e52d788a"
  },
  "magic_item|Magic Item Compendium|Axeblock": {
-  "gap": "damage reduction 5/bludgeoning or piercing (DR bypass awaits an owner ruling)",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Axeblock": {
+    "effects": [
+     {
+      "dr_bypass": "bludgeoning or piercing",
+      "group": "cx.axeblock.dr",
+      "op": "mod",
+      "stat": "dr",
+      "until": "encounter",
+      "value": 5
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "e78cc80720c12c15a1c87279e08610d76ab1eb831828114cb2c8778a038a96e4"
  },
  "magic_item|Magic Item Compendium|Badge Of The Svirfneblin": {
@@ -14007,7 +14026,7 @@
   "sha256": "264c98ae7f540e18513a956603c8bd65b5c2e6ff2273b65f15f633324c910bfa"
  },
  "magic_item|Magic Item Compendium|Earthplate Armor": {
-  "gap": "spell Stoneskin: damage reduction 10/adamantine (DR bypass awaits an owner ruling)",
+  "gap": "spell Stoneskin: needs primitive: damage reduction that ends after absorbing a damage total (10/adamantine, 10 points per caster level, at most 150); needs primitive: armor item (max Dex and check penalty); needs primitive: tremorsense",
   "sha256": "6d964340f166f12f19e87224610f8f97178b8e38c058e5523025231a2bb4ae75"
  },
  "magic_item|Magic Item Compendium|Easy Travel": {
@@ -14195,7 +14214,28 @@
   "sha256": "2b708be9a9b6c6ce048e2ecc5a0658e5c502a1e429de5ad59b957afee61215fa"
  },
  "magic_item|Magic Item Compendium|Exoskeleton Armor": {
-  "gap": "damage reduction 5/bludgeoning (DR bypass awaits an owner ruling)",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "the +1 breastplate itself (needs primitive: armor item (max Dex and check penalty))"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Exoskeleton Armor": {
+    "effects": [
+     {
+      "dr_bypass": "bludgeoning",
+      "group": "cx.exoskeleton_armor.dr",
+      "op": "mod",
+      "stat": "dr",
+      "until": "encounter",
+      "value": 5
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "32c146d1e6391d1f3f2194eacaa7e2a0416cb8450e6c4d7dbd11304f6727e358"
  },
  "magic_item|Magic Item Compendium|Exploding Spike": {
@@ -15117,7 +15157,26 @@
   "sha256": "6bd57ec100150f01014a175b2a22240f94d58690d5afd43dc104bb73294887de"
  },
  "magic_item|Magic Item Compendium|Hammerblock": {
-  "gap": "damage reduction 5/piercing or slashing (DR bypass awaits an owner ruling)",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Hammerblock": {
+    "effects": [
+     {
+      "dr_bypass": "piercing or slashing",
+      "group": "cx.hammerblock.dr",
+      "op": "mod",
+      "stat": "dr",
+      "until": "encounter",
+      "value": 5
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "4b7affd54e88f193f9be989df4679abb8d1fe60b59ddaedcb4cbf7441eecb83d"
  },
  "magic_item|Magic Item Compendium|Hammersphere": {
@@ -16102,7 +16161,7 @@
   "sha256": "daa9b83d4049bee95657bcc5f96f345ed3b686c8dec866809562c74cc5847fa7"
  },
  "magic_item|Magic Item Compendium|Metalline": {
-  "gap": "needs primitive: special material (DR bypass awaits an owner ruling)",
+  "gap": "needs primitive: special material chosen on activation (adamantine, alchemical silver, cold iron or steel) replacing the weapon's own",
   "sha256": "9e093bf073c20efc7231a38c38f0c8fa2fce56fe7220c79a74b4ccfaf6073d61"
  },
  "magic_item|Magic Item Compendium|Meteoric Knife": {
@@ -19492,7 +19551,26 @@
   "sha256": "c90e3d9b5ff32428ffd0bf2a05fda92e76fe833b7c99ce820c8e9d9600a3bbe3"
  },
  "magic_item|Magic Item Compendium|Spearblock": {
-  "gap": "damage reduction 5/bludgeoning or slashing (DR bypass awaits an owner ruling)",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Spearblock": {
+    "effects": [
+     {
+      "dr_bypass": "bludgeoning or slashing",
+      "group": "cx.spearblock.dr",
+      "op": "mod",
+      "stat": "dr",
+      "until": "encounter",
+      "value": 5
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "efca7fa4583c34b94959d701b327e13a7abbda70456e6c242e46927122b36c15"
  },
  "magic_item|Magic Item Compendium|Spectral Dagger": {
@@ -20676,7 +20754,28 @@
   "sha256": "9d0ba9f6fee1ec8e4e17907c29932d6fad8c87f1a6d7b11f4f0d2eb85918b925"
  },
  "magic_item|Magic Item Compendium|Vampire Hide Armor": {
-  "gap": "damage reduction 5/silver or magic (DR bypass awaits an owner ruling)",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "the +1 studded leather itself (needs primitive: armor item (max Dex and check penalty))"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Vampire Hide Armor": {
+    "effects": [
+     {
+      "dr_bypass": "silver or magic",
+      "group": "cx.vampire_hide_armor.dr",
+      "op": "mod",
+      "stat": "dr",
+      "until": "encounter",
+      "value": 5
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "6fc4c8738c6eeac9b49908b813a4c3c920c66c79fd8bcd5725cd5b00dc7aedd7"
  },
  "magic_item|Magic Item Compendium|Vampire Torc": {
@@ -21123,7 +21222,28 @@
   "sha256": "c545179f3b98b991903c7af5d5efa409bfc6adf86d7ca682d303adfd2fb9f489"
  },
  "magic_item|Magic Item Compendium|Zombie Hide Armor": {
-  "gap": "damage reduction 5/slashing (DR bypass awaits an owner ruling)",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "the +1 hide itself (needs primitive: armor item (max Dex and check penalty))"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Zombie Hide Armor": {
+    "effects": [
+     {
+      "dr_bypass": "slashing",
+      "group": "cx.zombie_hide_armor.dr",
+      "op": "mod",
+      "stat": "dr",
+      "until": "encounter",
+      "value": 5
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "22cbc2fac0e9d7ace98357f961d1de61d1f132572e9f568296a1a244b92740ed"
  }
 }

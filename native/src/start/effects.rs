@@ -26,6 +26,10 @@ const CHARACTERISTICS: [&str; 9] = ["ws", "bs", "s", "t", "ag", "int", "per", "w
 const POWER_FACTORS: [&str; 5] = ["light", "unarmed", "natural", "one_hand", "two_hand"];
 const DAMAGE_KINDS: [&str; 8] = ["acid", "cold", "electricity", "fire", "force", "sonic", "positive", "negative"];
 const ALIGNMENT_COMPONENTS: [&str; 4] = ["lawful", "chaotic", "good", "evil"];
+const DR_PROPERTIES: [&str; 12] = [
+    "magic", "adamantine", "cold_iron", "silver", "good", "evil", "lawful", "chaotic", "epic", "bludgeoning",
+    "piercing", "slashing",
+];
 
 /// abilities.EXTRA: the fields an op takes besides COMMON.
 fn extra(op: &str) -> &'static [&'static str] {
@@ -57,7 +61,8 @@ fn extra(op: &str) -> &'static [&'static str] {
             "declare", "primary", "fatigue_exempt", "max_range", "close_range", "riders", "crit_riders", "ray_cl",
             "damage_kind", "nonlethal_packets", "point_blank", "shoot_into_melee", "precise_shot", "deflectable",
             "ranged", "paid_slot", "extra_slots", "deceptive", "check_bonus", "nightmare", "scale", "fury",
-            "on_hit", "touch", "confirm", "once", "requires_limb", "pen", "primitive", "drop_lowest",
+            "on_hit", "touch", "confirm", "once", "requires_limb", "pen", "primitive", "drop_lowest", "overcomes",
+            "enhancement", "armor_divisor",
         ],
         "check" => &["modifier", "effects"],
         "test" => &["stat", "modifier", "kind", "dos", "effects", "fail", "degrees", "fail_degrees", "opposed", "fail_on"],
@@ -551,6 +556,60 @@ fn crit_riders(e: &J) -> R<()> {
     Ok(())
 }
 
+/// `re.split(r"\s+WORD\s+", text)`.
+fn split_on<'a>(text: &'a str, word: &str) -> Vec<&'a str> {
+    let chars: Vec<(usize, char)> = text.char_indices().collect();
+    let at = |k: usize| chars.get(k).map_or(text.len(), |c| c.0);
+    let (mut pieces, mut from, mut k) = (Vec::new(), 0, 0);
+    while k < chars.len() {
+        if !py_isspace(chars[k].1) {
+            k += 1;
+            continue;
+        }
+        let mut q = k;
+        while q < chars.len() && py_isspace(chars[q].1) {
+            q += 1;
+        }
+        let mut after = q + word.chars().count();
+        if text[at(q)..].starts_with(word) && chars.get(after).is_some_and(|c| py_isspace(c.1)) {
+            while after < chars.len() && py_isspace(chars[after].1) {
+                after += 1;
+            }
+            pieces.push(&text[from..at(k)]);
+            from = at(after);
+            k = after;
+        } else {
+            k = q;
+        }
+    }
+    pieces.push(&text[from..]);
+    pieces
+}
+
+/// abilities.dr_label: a DR label's alternatives name DR_PROPERTIES.
+fn dr_label(label: &str) -> R<()> {
+    let text = label.trim_matches(py_isspace);
+    require(!text.is_empty(), "invalid DR bypass label")?;
+    if ["-", "\u{2014}", "\u{2013}"].contains(&text) {
+        return Ok(());
+    }
+    if !text.is_ascii() {
+        // str.casefold outside ASCII is not ported.
+        return unported("a DR bypass label outside ASCII");
+    }
+    let text = text.to_ascii_lowercase();
+    for alt in split_on(&text, "or") {
+        for token in split_on(alt, "and") {
+            // abilities.dr_token.
+            let word = token.replace(['-', '_'], " ").split(py_isspace).filter(|w| !w.is_empty()).collect::<Vec<_>>().join("_");
+            if !DR_PROPERTIES.contains(&word.as_str()) {
+                return Err(Stop::Error(format!("unknown DR bypass {}", str_repr(token)?)));
+            }
+        }
+    }
+    Ok(())
+}
+
 /// abilities.modifier_stat for a text stat.
 fn modifier_stat(stat: &str) -> bool {
     crate::turn::modifier_stat(stat)
@@ -652,6 +711,28 @@ fn profile(e: &J, pools: &J, depth: usize) -> R<()> {
     if let Some(v) = e.get("drop_lowest") {
         integer(v, 1, 10)?;
         require(!e.has("check_bonus") && !truthy(e, "best_pair"), "dropped dice need an ordinary damage roll")?;
+    }
+    if let Some(list) = e.get("overcomes") {
+        // DR_BYPASS: the strike's declared DR properties.
+        let ok = matches!(list, J::Arr(v) if !v.is_empty()
+            && v.iter().all(|x| x.as_str().is_some_and(|s| DR_PROPERTIES.contains(&s)))
+            && (0..v.len()).all(|a| (0..a).all(|b| !py_eq(&v[a], &v[b]))));
+        require(ok, "invalid DR properties")?;
+    }
+    if let Some(v) = e.get("enhancement") {
+        integer(v, 0, 10)?;
+    }
+    if let Some(d) = e.get("armor_divisor") {
+        // abilities.ARMOR_DIVISORS: a whole divisor above 1, or 0.5, 0.2, 0.1.
+        let ok = match d {
+            J::Num(n) => match d.py_int() {
+                Some(i) => [2, 3, 5, 10, 100].contains(&i),
+                None => n.as_f64().is_some_and(|f| [0.5, 0.2, 0.1].contains(&f)),
+            },
+            _ => false,
+        };
+        require(ok, "invalid armor divisor")?;
+        require(!e.has("ray_cl") && !e.has("damage_kind"), "an armor divisor acts on DR; this profile skips it")?;
     }
     if e.has("pen") || e.has("primitive") {
         integer(e.get("pen").unwrap_or(&J::int(0)), 0, BIG)?;
@@ -991,6 +1072,10 @@ pub(super) fn validate_effect(e: &J, pools: &J, depth: usize) -> R<()> {
         }
         if let Some(label) = e.get("dr_bypass") {
             require(stat == "dr" && label.as_str().is_some_and(|s| !blank(s)), "invalid DR bypass label")?;
+            dr_label(label.as_str().unwrap_or(""))?;
+        }
+        if stat == "enhancement" || stat.starts_with("overcome.") {
+            integer(idx(e, "value")?, 0, BIG)?;
         }
         require(among_or_absent(e, "until", &["start", "end", "encounter"]), "invalid expiry")?;
         integer(e.get("turns").unwrap_or(&J::int(1)), 1, BIG)?;

@@ -85,9 +85,16 @@ EXAMPLES = [
     {"op": "profile", "accuracy": 9, "dice": "1d8", "nightmare": {"concentration": 12, "multiplier": 2}, "nonlethal_packets": ["base", "fury"],
      "drop_lowest": 1, "pen": 2, "primitive": True, "sb_damage": True, "ranged": False},
 ]
-JUNK = [None, True, False, 0, -1, 1, 7, 101, 1.5, -4.0, "", "x", "2d6", "-1d6", "self", "other", "fort", "ki", "iterative", [], {}, ["a"], [0], ["fire"], {"op": "heal", "value": 1}, [{"op": "cancel"}], {"str": 5}, [[1]], {"a": []}]
+JUNK = [None, True, False, 0, -1, 1, 7, 101, 1.5, -4.0, 0.5, 2, "", "x", "magic", "silver or good", " - ", "2d6", "-1d6", "self", "other", "fort", "ki", "iterative", [], {}, ["a"], [0], ["fire"], {"op": "heal", "value": 1}, [{"op": "cancel"}], {"str": 5}, [[1]], {"a": []}]
 
 EXAMPLES += [
+    # DR bypass (owner ruling 2026-12-09): labels, strike properties, armor divisors.
+    {"op": "mod", "stat": "dr", "value": 10, "dr_bypass": "Cold Iron and good or  magic"},
+    {"op": "mod", "stat": "dr", "value": 5, "dr_bypass": "—"},
+    {"op": "mod", "stat": "enhancement", "value": 3}, {"op": "mod", "stat": "overcome.silver", "value": 1},
+    {"op": "profile", "accuracy": 4, "dice": "1d8", "overcomes": ["magic", "slashing"], "enhancement": 2},
+    {"op": "profile", "accuracy": 4, "dice": "2d6", "armor_divisor": 0.5},
+    {"op": "profile", "accuracy": 4, "dice": "2d6", "armor_divisor": 10},
     {"op": "pass"}, {"op": "reroll"}, {"op": "cancel"}, {"op": "recover"}, {"op": "release"}, {"op": "reflect"},
     {"op": "replace_ac", "value": 12}, {"op": "dodge_ac", "value": 2}, {"op": "inspect_resistance", "target": "other"},
     {"op": "dream_call", "target": "other"},
@@ -203,6 +210,15 @@ class NativeStartSustain(unittest.TestCase):
             ({"op": "check", "dc": 10, "effects": [{"op": "pass"}]}, "window-only effect cannot be nested"),
             ({"op": "profile", "accuracy": 1, "dice": "1d6", "offsets": []}, "invalid slots"),
             ({"op": "summon", "duration": 3, "count": "1d4-5"}, "invalid summon count"),
+            ({"op": "mod", "stat": "dr", "value": 5, "dr_bypass": "magic or Mithral-Steel"},
+             "unknown DR bypass 'mithral-steel'"),
+            ({"op": "mod", "stat": "dr", "value": 5, "dr_bypass": "magic and  or good"}, "unknown DR bypass 'magic and'"),
+            ({"op": "mod", "stat": "ac", "value": 5, "dr_bypass": "magic"}, "invalid DR bypass label"),
+            ({"op": "mod", "stat": "overcome.silver", "value": -1}, "expected integer 0..100000, got -1"),
+            ({"op": "profile", "accuracy": 4, "dice": "1d8", "overcomes": ["magic", "magic"]}, "invalid DR properties"),
+            ({"op": "profile", "accuracy": 4, "dice": "1d8", "armor_divisor": 2.0}, "invalid armor divisor"),
+            ({"op": "profile", "accuracy": 4, "dice": "1d8", "armor_divisor": 2, "damage_kind": "fire"},
+             "an armor divisor acts on DR; this profile skips it"),
             ({"op": "dot", "target": "other", "value": 1, "kind": "acid"},
              "damage over time requires rounds or an ending save"),
         ]
@@ -225,6 +241,8 @@ class NativeStartSustain(unittest.TestCase):
             ([7], "start input effect is not a mapping", "crash"),
             ([{"op": "heal", "value": 3, "from_pool": []}], "start input pool name: unhashable value", "crash"),
             ([{"op": "heal", "value": 3, "b1": 1, "b2": 2}], SET_ORDER, "error"),
+            ([{"op": "mod", "stat": "dr", "value": 5, "dr_bypass": "maßic"}],
+             "start value a DR bypass label outside ASCII", "error"),
         ]
         for effects, reason, outcome in cases:
             with self.subTest(effects=effects):
@@ -246,6 +264,7 @@ class NativeStartSustain(unittest.TestCase):
                     continue
                 if "unsupported" in reply:
                     allowed = "crash" in want or ("error" in want and reply["unsupported"] == SET_ORDER)
+                    allowed = allowed or reply["unsupported"] == "start value a DR bypass label outside ASCII"
                     tally["refused"] += 1
                     if not allowed:
                         wrong.append((effects, reply, want))

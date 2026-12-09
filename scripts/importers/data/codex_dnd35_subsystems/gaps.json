@@ -3,10 +3,6 @@
   "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
   "sha256": "7c99d295131681f9aa25533c6a36e7a72baac66bbd3d5f677d73d5cb5193b339"
  },
- "maneuver|Tome of Battle|Adamantine Bones": {
-  "gap": "needs primitive: DR bypass (damage reduction 20/adamantine for 1 round when the attack hits; the DR-bypass ruling is pending)",
-  "sha256": "c58d176e26495fa6ed85b6689257fa1134ce144d056d84d8a70811880fb73073"
- },
  "maneuver|Tome of Battle|Assassin’s Stance": {
   "gap": "needs primitive: stance granting sneak attack dice",
   "sha256": "7fd0cfc063ede79481979fc6bdcb6ccc3ce5fabf4d0155d0d8c4d1b8426c18b2"
@@ -223,10 +219,6 @@
   "gap": "needs primitive: boost that adds damage or effects to later attacks this turn",
   "sha256": "09db4de0e3a7fb6bfce65e364295c9f64e1749f52799154233757d8ea3a1a9d2"
  },
- "maneuver|Tome of Battle|Iron Bones": {
-  "gap": "needs primitive: DR bypass (damage reduction 10/adamantine for 1 round when the attack hits; the DR-bypass ruling is pending)",
-  "sha256": "093815721045420ab998736dbe028f27cc73d7c4b8b8630724df440666fa2d79"
- },
  "maneuver|Tome of Battle|Iron Guard’s Glare": {
   "gap": "needs primitive: allies (the effect only helps or targets allies)",
   "sha256": "6cd0c908bd1547e724e4e843f142fdd17c020a7ecf9de6a680a98487682f2f91"
@@ -366,10 +358,6 @@
  "maneuver|Tome of Battle|Step of the Wind": {
   "gap": "needs primitive: bonus conditioned on the opponent (alignment, size, footing, creature type)",
   "sha256": "773b5290756151dcb1cf209c6788906b8a237312855b709dc33900ffe9a8eb57"
- },
- "maneuver|Tome of Battle|Stone Bones": {
-  "gap": "needs primitive: DR bypass (damage reduction 5/adamantine for 1 round when the attack hits; the DR-bypass ruling is pending)",
-  "sha256": "492d9cac1fd2dec83cba36b80f713e3c07e271b60bbec2d0d0fe75384980ef51"
  },
  "maneuver|Tome of Battle|Stonefoot Stance": {
   "gap": "needs primitive: AC bonus against creatures larger than you (size condition); the +2 on Strength checks alone would drop it",
@@ -904,7 +892,7 @@
   "sha256": "0de6e000a6b760454e548b613dd96359c1a231f6f4b3cbc68b323c782732188d"
  },
  "power|Complete Psionic|Power Claws": {
-  "gap": "needs primitive: a natural weapon's damage dealt as force (no miss chance against incorporeal creatures, overcomes damage reduction as a spell: the DR-bypass ruling is pending)",
+  "gap": "needs primitive: the next hit with one natural weapon deals force damage (no miss chance against incorporeal creatures, damage reduction does not apply as to a spell; discharged charges)",
   "sha256": "1d7e7813d05fe0275ade55738df723cca57b31dd743acac4d0516857e96bfd2b"
  },
  "power|Complete Psionic|Power Thief": {
@@ -912,7 +900,7 @@
   "sha256": "db528711c245d7b3d791918bec9a89a3f1a7ceaeb0a1c661aaba6db6d53af23c"
  },
  "power|Complete Psionic|Power Weapon": {
-  "gap": "needs primitive: a weapon's damage dealt as force (no miss chance against incorporeal creatures, overcomes damage reduction as a spell: the DR-bypass ruling is pending)",
+  "gap": "needs primitive: the next hit with a weapon deals force damage (no miss chance against incorporeal creatures, damage reduction does not apply as to a spell; discharged charges)",
   "sha256": "f39d30610d3ed36848dd7572dab6a54bf3bde09d1f60a272e3c4d5c2d8fbe8b0"
  },
  "power|Complete Psionic|Primal Fear": {
@@ -996,7 +984,7 @@
   "sha256": "62cf86c7ae5bbf9647b1c15cbd9d02220793ad177291978ee83eef92a859040a"
  },
  "power|Complete Psionic|Stygian Bane": {
-  "gap": "needs primitive: lasting weapon enchantment against one creature type (undead bane: +2 enhancement and 2d6 extra damage against undead), and good-aligned against damage reduction (the DR-bypass ruling is pending)",
+  "gap": "needs primitive: weapon modifier against one creature type (undead bane: +2 enhancement and 2d6 extra damage against undead); its good alignment against DR is automatable",
   "sha256": "0f1070311f3859c76ad66667470d2844a88f3a5b9fb1ac150e02755247d1faad"
  },
  "power|Complete Psionic|Stygian Bolt": {
@@ -1164,7 +1152,7 @@
   "sha256": "073aee2570bddb7e729d1c8e61ccb06861c3e2b07f2c75ace7cfffaf45e73e3d"
  },
  "power|Expanded Psionics Handbook|Call Weaponry": {
-  "gap": "needs primitive: a conjured weapon of a chosen kind, counted as magic against damage reduction (the DR-bypass ruling is pending)",
+  "gap": "needs primitive: a conjured weapon of a chosen kind (a magic weapon against damage reduction; augmented enhancement)",
   "sha256": "366d03d2fce987de52408e58053d14aac6054fad87de750f6b16aba711a76f75"
  },
  "power|Expanded Psionics Handbook|Call to Mind": {
@@ -1368,7 +1356,7 @@
   "sha256": "fe29a740aca06569216cc5ea5b206ce8ce82b92228ed2c704bace78bdf665572"
  },
  "power|Expanded Psionics Handbook|Ectoplasmic Form": {
-  "gap": "needs primitive: damage reduction 10/psionics (the DR-bypass ruling is pending), immunity to poison and critical hits, no physical attacks, 20 ft. perfect flight",
+  "gap": "needs primitive: damage reduction 10/psionics (psionic attacks are not a 3.5 DR property the engine names), immunity to poison and critical hits, no physical attacks, 20 ft. perfect flight",
   "sha256": "483bac6dbf7ca18a5b9ffc3ef96d2178a2ecb01996a1be3bf07996153a234cf1"
  },
  "power|Expanded Psionics Handbook|Ectoplasmic Shambler": {
@@ -1524,7 +1512,7 @@
   "sha256": "bf0c83994df79fc893af329ba1769f932f81138370c8ebee0dad6056c27045b8"
  },
  "power|Expanded Psionics Handbook|Iron Body, Psionic": {
-  "gap": "needs primitive: as iron body (damage reduction 15/adamantine, the DR-bypass ruling is pending, immunities and ability changes)",
+  "gap": "source: the effects are only by reference to iron body (PH 245, not in the row); needs primitive: immunities and ability score changes of iron body",
   "sha256": "4e227bb553e7f76e587486dffdcccf57bdbd6f057405f50b60b5259869f286e8"
  },
  "power|Expanded Psionics Handbook|Keen Edge, Psionic": {
@@ -1788,7 +1776,7 @@
   "sha256": "4e643cc85349d711ef3bd515a2ccae879c7b6d322e3c09300ebba3b057f3a27b"
  },
  "power|Expanded Psionics Handbook|Shadow Body": {
-  "gap": "needs primitive: damage reduction 10/magic (the DR-bypass ruling is pending), immunity to critical hits and ability damage, half acid, electricity and fire damage, no physical attacks",
+  "gap": "needs primitive: immunity to critical hits and ability damage, half damage from acid, electricity and fire, no physical attacks (its damage reduction 10/magic is automatable)",
   "sha256": "bb5cd528bca068be47d508ff29ea34ee630fc3f6cfe1dfc7bd73fb7d3bfd92ae"
  },
  "power|Expanded Psionics Handbook|Share Pain": {

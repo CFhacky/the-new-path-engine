@@ -476,6 +476,17 @@ abilities.validate_crit_riders checks a profile's crit_riders (kind, an integer 
 | `check_effects` | `critical riders on {name}` | 1 | no |
 | `swing` | `per-multiplier critical rider dice` | 2 | no |
 
+### dr-bypass
+
+Scope: **input guard**.
+
+abilities.validate checks a profile's overcomes, enhancement and armor_divisor and every DR bypass label (DR_BYPASS, owner ruling 2026-12-09) when the sheet compiles (tests/test_dr_bypass.py); the kernel refuses a profile or label the reference never accepts.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `dr_overcome` | `DR bypass label` | 1 | no |
+| `check_effects` | `DR bypass fields on {name}` | 1 | no |
+
 ### state-shape
 
 Scope: **input guard**.
@@ -747,9 +758,9 @@ Shapes abilities.py validation rejects before a fight: validate_seconds (a main-
 
 ## Totals
 
-Sites: 309.
+Sites: 311.
 
 - M2 explicit refusal: 16
-- input guard: 278
+- input guard: 280
 - per value: 5
 - reference failure: 10
