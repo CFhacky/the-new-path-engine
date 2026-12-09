@@ -37,7 +37,6 @@ CRIT_CONDITION = "needs primitive: condition on a confirmed critical hit"
 ALIGN = "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling)"
 TYPE = "needs primitive: damage rider limited by target type"
 RETALIATE = "needs primitive: damage to a creature that strikes the wearer"
-LINE = "needs primitive: line area"
 OCR = "source: full text unreadable (OCR)"
 
 
@@ -47,6 +46,13 @@ def heal(dice, uses, time="swift"):
 
 def cone(dice, kind, length, dc, uses=None, charges=None):
     e = dict(op="energy", value=dice, kind=kind, target="other", cone=length, save="ref",
+             dc=dc, half=True)
+    return dict(uses=uses, charges=charges, time="main", effects=[e])
+
+
+def line(dice, kind, length, dc, uses=None, charges=None):
+    """A line of energy (abilities LINE_AREA), Reflex half."""
+    e = dict(op="energy", value=dice, kind=kind, target="other", line=length, save="ref",
              dc=dc, half=True)
     return dict(uses=uses, charges=charges, time="main", effects=[e])
 
@@ -79,6 +85,8 @@ SPECS = {
     MIC + "Healing": dict(powers={"Healing": heal("2d8+5", 1)},
                           omit=["automatic use at -1 to -9 hit points"]),
     MIC + "Healing, Greater": dict(powers={"Greater Healing": heal("3d8+15", 2)}),
+    MIC + "Rod Of Frost": dict(powers={"Line of Frost": line("2d6", "cold", 30, 14, uses=3)},
+                               omit=["extinguishes natural fires and freezes open water"]),
     MIC + "Blazing Skylance": dict(powers={"Cone of Flame": cone("5d4", "fire", 15, 13, uses=3)}),
     MIC + "Rod Of Enervating Strike": dict(
         weapon=dict(on_hit=[dict(op="energy", value="1d8+5", kind="negative", target="other",
@@ -192,7 +200,7 @@ SPECS = {
                                     "dispels lasting fire spells (dispel check)"]),
     AEG + "Desert’s Heart": dict(weapon=False, gap="needs primitive: energy immunity and vulnerability on the wielder"),
     AEG + "Everburning Chain": dict(weapon=False, gap="needs primitive: area attack swept from a weapon"),
-    DMG + "Javelin of Lightning": dict(weapon=False, gap=LINE),
+    DMG + "Javelin of Lightning": dict(weapon=False, gap=OCR + ": the bolt's damage dice"),
     DMG + "Sword of the Planes": dict(weapon=dict(enhancement=1),
                                       omit=["higher enhancement on other planes"]),
     DMG + "Withering": dict(weapon=False, gap="needs primitive: ability damage"),
@@ -262,7 +270,8 @@ SPECS = {
                                               target="other", max_range=30, save="ref", dc=19,
                                               half=True)])},
         omit=["secondary bolts to eleven more creatures"]),
-    AEG + "Javelin of Lightning, Greater": dict(gap=LINE),
+    AEG + "Javelin of Lightning, Greater": dict(
+        gap="source: the bolt's save DC is not stated"),
     AEG + "Moonsilver Shard": dict(powers={"Moonsilver Bolt": dict(
         charges=1, time="main", effects=[dict(op="energy", value="1d4+1", kind="force",
                                               target="other", max_range=150)])}),
@@ -603,7 +612,8 @@ _GAPS = {
     AEG + "Candle of Icy Death": "needs primitive: an area that prevents healing",
     AEG + "Cloak of Shelter": U,
     AEG + "Idol of False Vision": U,
-    AEG + "Lantern of Brightness": "spell Sunbeam: needs primitive: line area",
+    AEG + "Lantern of Brightness": ("spell Sunbeam: needs primitive: blindness on a failed save, damage by "
+                                     "creature type, beams over rounds"),
     AEG + "Medallion of the Lycanthrope": "needs primitive: compulsion (antipathy); silvered "
                                           "weapons (DR bypass awaits an owner ruling)",
     AEG + "Mirror of Secrets Revealed": DV,
@@ -1415,7 +1425,7 @@ BATCH3 = {
     MIC + "Piercer Cloak": dict(gap="needs primitive: higher ground"),
     AEG + "Pixie Dust": dict(gap=COMPULSION + " (charm person); size change"),
     MIC + "Portable Foxhole": dict(gap=COVER),
-    AEG + "Potion of Watery Breath": dict(gap=LINE + "; knockdown on a failed Strength check"),
+    AEG + "Potion of Watery Breath": dict(gap="needs primitive: knockdown on a failed Strength check"),
     AEG + "Precise": dict(gap="needs primitive: penalty for shooting into melee"),
     MIC + "Psionatrix": dict(gap="needs feature: psionic powers (save DC by discipline)"),
     AEG + "Quick-Loading": dict(gap="needs primitive: crossbow reloading actions"),
