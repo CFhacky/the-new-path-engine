@@ -46,14 +46,14 @@ table. The largest gaps:
 | Gap | Rows |
 |---|---:|
 | source: no combat rule in the text (utility or plot item) | 259 |
-| source: no combat rule in the text (utility spell) | 77 |
 | source: damage not legible in the stat block (OCR) | 90 |
+| source: no combat rule in the text (utility spell) | 74 |
 | source: information spell (no combat effect) | 52 |
-| needs primitive: enchantment (item creation) | 49 |
+| needs primitive: enchantment (item creation) | 29 |
 | source: dx not legible in the stat block (OCR) | 22 |
-| needs primitive: casting time that varies with the energy or subject (fixed multi-second casting is supported) | 18 |
 | needs primitive: control of the subject's actions by the caster | 18 |
-| needs primitive: resistance by another spell's skill | 17 |
+| needs primitive: resistance by another spell's skill | 16 |
+| needs primitive: casting time that varies with the energy or subject (fixed multi-second casting is supported) | 13 |
 
 Wave 4 (blocking spells, durations in seconds, area modifiers):
 
@@ -209,6 +209,29 @@ export; the ARMOR, ITEM_GAPS and SPELL_GAPS updates under "batch 7" in
 - **Kept gaps:** the other rows' gaps match the text (attribute and skill
   modifiers, hit-location DR, armor divisors, golems, enchantments, alternate
   forms, control, resistance by another spell and so on).
+
+Corpus-translator batch 8 (needs-feature spells, Create Object to Mollusk
+Control, each read in the full-text export; the SPELL_GAPS update under
+"batch 8" in `codex_gurps3e_lib/translate.py`):
+
+- **No-combat verdicts (15):** Create Object, Duplicate, Crystal Ball, Cure
+  Disease, Enchant, Hair Growth, Heat, Hideaway, Leak, Lighten, Limit, Link,
+  Lockmaster, Maintain Spell and Manastone state no fight effect. Hair Growth
+  and Maintain Spell are held by the non-combat keyword screen. Nine others
+  are held by the recovered-text converter's own gap.
+- **Exact gaps:** Create Warrior and Golem as created allies (with the stated
+  numbers), Dancing Shield and Dancing Weapon as animated items, the
+  Defending Shield, Defending Weapon, Deflect, Fortify and Ghost Weapon
+  enchantments with their bonuses, Drunkenness and Light Jet as DX/IQ
+  modifiers, Gauntness as a girth change, Effigy as spell redirection,
+  Homunculus as remote casting, Keen Ears, Eyes and Nose as sense-roll
+  modifiers (as the Dull spells), Lesser Wish as a die-roll override, Loyal
+  Sword as a returning weapon, and Lure as forced movement toward a hex. Light
+  Jet's old gap named an HT roll that the text does not have.
+- **Kept gaps:** the other rows' gaps match the text (control, stun, daze,
+  attribute and sense modifiers, damage riders, damage auras, knockdown,
+  vision areas, removal from the fight, resistance by another spell and so
+  on).
 
 ## How rows are converted
 
