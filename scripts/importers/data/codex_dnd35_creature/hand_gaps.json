@@ -3,9 +3,53 @@
   "sha256": "9faad9a136a5a2e142efa68e1011efc0de53b6f7a92767b28367c1881611cb95",
   "gap": "needs primitive: creature template applied to a base creature (row is template text)"
  },
+ "creature|Book of Exalted Deeds|Sunfly Swarm": {
+  "sha256": "0da29013080cb011a82826b0b10b1bc800e314acd8a0e7741030ace9e383ee16",
+  "gap": "needs primitive: swarm attack (automatic damage to every creature sharing the swarm's squares, no attack roll)"
+ },
+ "creature|Book of Exalted Deeds|Throne Archon": {
+  "sha256": "68b0fd95d34eddf2fe6054809889bf993bbbd9fd4044b32b862b100c758c756d",
+  "gap": "needs primitive: vorpal weapon (severs the head, killing the target, on a confirmed critical hit)"
+ },
+ "creature|Book of Exalted Deeds|Zaphkiel, The Watcher": {
+  "sha256": "aef78db3ce2ae4f56762456853af64e4e4307b9828048d684fa57cf232ca163d",
+  "gap": "needs primitive: holy damage type (the melee touch's only damage is 3d6 holy) and ranged-touch emanations whose effect is in text"
+ },
+ "creature|Book of Vile Darkness|Yeenoghu, Demon Prince Of Gnolls": {
+  "sha256": "771e22c934f37a825a1f42c1a83bb4b9954ea7e9eac0d6d5a1da9c1fb83f7090",
+  "gap": "needs primitive: random number of damage rolls per hit (Huge +5 triple flail: 1d12+24 for each of 1d3 heads)"
+ },
  "creature|Epic_Level_Handbook|(See The Section On Level": {
   "sha256": "43531ce8b1e5b6dd2c8ec23018a065536fb1124e899ccfecccbfbee730e14436",
   "gap": "needs primitive: negative touch AC (Mu Spore: AC 27, -3 Dex, -8 size, +28 natural: touch -1)"
+ },
+ "creature|Epic_Level_Handbook|Lal": {
+  "sha256": "3cf1decec41cf3b4e7565c79447a9c13785198e13f185e26c40a8ca463f8b597",
+  "gap": "source damaged: Tayellah's Damage line is faded past reading in the PDF (bite and claw dice and bonuses unreadable; the D35E record disagrees with the visible fragments) and cut from the row"
+ },
+ "creature|Epic_Level_Handbook|Naxim": {
+  "sha256": "2f967e457b629c0f47b1583b1618d7e69e06373197a1afdd3399b4426ec5b8df",
+  "gap": "source damaged: Anaxim's slam attack bonus and electricity ray damage are cut off at the binding in the PDF and every scan"
+ },
+ "creature|Epic_Level_Handbook|Red Great Wyrm, Advanced": {
+  "sha256": "b30b06fa7713d0b462d0b57598a2101e5e736f0eb4e223284f95bf0af4d2b728",
+  "gap": "source damaged: the advanced red great wyrm's wing attack bonus is cut off at the binding in the PDF and every scan"
+ },
+ "creature|Epic_Level_Handbook|That Walks Сомвлт": {
+  "sha256": "f36a2d7d8cbdde79767c2b008875220ee34a88bcea5888dfd464a059150fd945",
+  "gap": "source damaged: Hit Dice line unreadable in the PDF and every scan ('1D 23d10+46+10' against 297 hp) and the AC line does not say which item bonuses apply to touch AC"
+ },
+ "creature|Epic_Level_Handbook|Tive Demiliches, Huge Liches Become Small": {
+  "sha256": "68fe6219623be2f7687e3ef3314ad67eb0d15962e90be830006f67d282ec128a",
+  "gap": "needs primitive: creature template applied to a base creature (the row is the demilich template text, not a stat block)"
+ },
+ "creature|Epic_Level_Handbook|Weapons": {
+  "sha256": "4fd237c844e035a501f24c50e82a7a2a5fc7f6f40b475d96b21aa09db783728a",
+  "gap": "needs primitive: a full attack of more than 64 swings (Hecatoncheires: 100 greatswords +71 melee, superior multiweapon fighting)"
+ },
+ "creature|Epic_Level_Handbook|Weapons#2": {
+  "sha256": "3098c7023546d0c7dc442d3fc6f290b610c5f35e4e3c762a5f0697ba55d70344",
+  "gap": "source damaged: Xixecal's Hit Dice and hit points are unreadable in the PDF (faded) and the row; the D35E record gives a different total"
  },
  "creature|Fiend_Folio|Abilities Except": {
   "sha256": "156b77b103b58896747f8969f100f65ac0144ff19953cca96c82337b8efa0ae0",
@@ -15,6 +59,10 @@
   "sha256": "f052d8d473e14887214b7de1cef2922b65d941cbc2baf6523910d5ee9abe926a",
   "gap": "needs primitive: creature template applied to a base creature (row is template text)"
  },
+ "creature|Fiend_Folio|Soul Tick": {
+  "sha256": "a7d53a9622573ec98f3ca65c4be449616ecb8728121ef6b3e8332d668dd70af6",
+  "gap": "needs primitive: attach (latches on after a bite hit) with blood drain (Constitution damage each round attached); the bite itself deals no damage"
+ },
  "creature|Libris_Mortis|Bloodmote Cloud": {
   "sha256": "df890b4920f6254f51c08a64642aa2303faa95a0b9f5bf7355598111461a779a",
   "gap": "needs primitive: 0-ft reach (entering a foe's square); swarm damage"
@@ -23,9 +71,21 @@
   "sha256": "226e0e892258a696b656d467a7107d968881d46fd6d98b82dd418be49ad34e98",
   "gap": "source: no attack (fights with mind thrust and psionics; a creature card carries no powers)"
  },
+ "creature|Lords_of_Madness|Silthilar": {
+  "sha256": "df48eb32e5cf8e06d776a7cf3aadb10e3bb3cab94659e8743628a93f45c5f047",
+  "gap": "needs primitive: swarm attack (automatic damage to every creature sharing the swarm's squares, no attack roll); coalesced kukri form is an alternate shape the card cannot switch to"
+ },
  "creature|MM1|Animated Object, Colossal": {
   "sha256": "925e4048e89c54e8f666048a5c9a6fa84d395dddd43f64f4ecd677ea2b9a4964",
   "gap": "needs primitive: negative touch AC"
+ },
+ "creature|MM1|Stirge": {
+  "sha256": "c74356911574b22c4a4eee34c2eb2a4964984b65b82f0e272ccab02a61917c62",
+  "gap": "needs primitive: attach (latches on as a grapple after a touch hit) with blood drain (1d4 Constitution damage each round attached); the touch itself deals no damage"
+ },
+ "creature|MM1|Ture’S Statistics And Special Abilities": {
+  "sha256": "a88f775d7ed40f02d2216b6347bfd1f00514f82eba055f122fba9d814d2ebf3f",
+  "gap": "needs primitive: creature template applied to a base creature (the row is the zombie template text, not a stat block)"
  },
  "creature|MM2|And Special Abilities Are Modified": {
   "sha256": "020876598a463b5495367edc444e41734ad5430e291079f5133771a408d2d4ff",
@@ -42,5 +102,57 @@
  "creature|MM2|Death": {
   "sha256": "a09760ac778b50d0e3558cdc07a91f02f120f27afe593687bd8ad7a4f08795b2",
   "gap": "needs primitive: ability damage attack (blood drain: Constitution damage on an incorporeal touch)"
+ },
+ "creature|MM2|Sidered Toa": {
+  "sha256": "3ec66efbfd354b2ba22f8fbe09538d5935c1fed85119222c1a4fd56e0f1a7373",
+  "gap": "needs primitive: creature template applied to a base creature (the row is template text, not a stat block)"
+ },
+ "creature|MM2|Spirit": {
+  "sha256": "ee60fa3235532634caeac4953f1f6eecbdaf1dc952ac8f43621fcc921c9f1e42",
+  "gap": "needs primitive: vorpal bite (severs the head, killing the target, on a confirmed critical hit)"
+ },
+ "creature|MM2|Tunity At A —4 Pen-": {
+  "sha256": "194b03c926cfffc3de26644545de4ed9ac6b7fee28972a37610f693acea1ff00",
+  "gap": "source: label column of the three-column dinosaur table on page 72 (Quetzalcoatlus, Seismosaurus, Spinosaurus) with every value lost; the row names no single creature"
+ },
+ "creature|MM2|— ——Efpher Scarab": {
+  "sha256": "ede0c8a4af3f74363e5eb89a7936ef0e3b64ef5ebdf9d66d664ec15271614ede",
+  "gap": "needs primitive: 0-ft reach (entering a foe's square)"
+ },
+ "creature|MM2|—Jermlaine": {
+  "sha256": "a91621b8e92b796ec8bc47b43b8d414da0052632895d0a3cdae36298a0c9e87c",
+  "gap": "needs primitive: 0-ft reach (entering a foe's square)"
+ },
+ "creature|MM2|—————— —- — Cdiockwork Horror": {
+  "sha256": "55ead25750722f437848f173ec5e5acca700a06d8e81769c19f0f28e79f41d64",
+  "gap": "source: label column of the multi-column clockwork horror table with every value lost; the row names no single variant's numbers"
+ },
+ "creature|MM3|Shimmerling Swarm Combat": {
+  "sha256": "b04a0371c05fcbe606cdd617c3ac3169c319fbbbdd52226206d9133caf74824e",
+  "gap": "needs primitive: swarm attack (automatic damage to every creature sharing the swarm's squares, no attack roll)"
+ },
+ "creature|MM3|Shredstorm": {
+  "sha256": "06ee4d0626107ad2c645345bcadfe09c39a6a1b61e24853317bd2ba187afb469",
+  "gap": "needs primitive: swarm attack (automatic damage to every creature sharing the swarm's squares, no attack roll)"
+ },
+ "creature|MM3|Trilloch": {
+  "sha256": "f9a8ff898701737aba7fc1d404620d3e624ed5519649182063cd451dbfa9a811",
+  "gap": "source: no attack (fights only through control rage and the death knell spell-like ability; a creature card carries no spell-like abilities)"
+ },
+ "creature|MM3|Ureald Blossom Swakm": {
+  "sha256": "1c04f5bb1b1819ce5e32bb1dce5cfbb36fb6b9d3af03d66a07a2e99d2a0cf987",
+  "gap": "needs primitive: swarm attack (automatic damage to every creature sharing the swarm's squares, no attack roll)"
+ },
+ "creature|Monsters of the Planes (3pp)|Thought Eater": {
+  "sha256": "237dbff62717790446c9a1a48da8fecf57578ba8379633f39f9e0ac346146b43",
+  "gap": "needs primitive: ability score reduction attack (Intelligence reduced by 1d4 on a hit, death at 0); its only attack deals no hit point damage"
+ },
+ "epic_monster|Epic Level Handbook|Advanced Red Great Wyrm (sample advanced dragon)": {
+  "sha256": "b01c18dd909f71b1d2bd76be3449067ed633814e13a38282e4f9e86231a47109",
+  "gap": "source damaged: the advanced red great wyrm's wing attack bonus is cut off at the binding in the PDF and every scan"
+ },
+ "epic_monster|Epic Level Handbook|Worm That Walks": {
+  "sha256": "83ffc8114ff1fe93dd507063e5527a945edaf3458ae26384139551378af37f85",
+  "gap": "source damaged: Hit Dice line unreadable in the PDF and every scan ('1D 23d10+46+10' against 297 hp) and the AC line does not say which item bonuses apply to touch AC"
  }
 }
