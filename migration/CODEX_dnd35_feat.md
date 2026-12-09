@@ -126,6 +126,25 @@ Batch 4 read the next 120 queued rows (feats C to D).
   attacks of opportunity, spell-triggered effects and others, each with a
   specific gap.
 
+### Corpus-translator pass, batch 5
+
+Batch 5 read the next 120 queued rows (feats D to F). None states a fight
+effect the engine's primitives express whole, so none converts.
+
+* no combat effect (11): Unearthed Arcana Distinctive (Reputation and
+  Disguise; the export row is empty and was read from the UA scan), damage
+  to objects (Eagle Claw Attack, Epic Sunder), powers and invocations known
+  (Expanded Knowledge, Epic Expanded Knowledge, Extra Invocation), Endurance,
+  Eschew Materials, Faster Healing, Expert Mountaineers and Expel Vestige;
+* needs an engine piece (108): sneak-attack trades, extra daily uses of
+  racial psi-like abilities, breath weapon, wild shape, turning, rage, ki
+  and Stunning Fist uses, astral construct forms, truenamer, binder and
+  shadowcaster magic, supernatural-ability alteration, descriptor saves,
+  hit points, tactical feats and others, each with a specific gap. Evil
+  Devotion stays blocked on the DR-bypass ruling;
+* source (1): the Complete Arcane "EPIC FEATS" row is a chapter header
+  bundling several feats, not one feat.
+
 Damaged-row repairs: `translations.REPAIR` names, for a row whose own text is
 OCR damage, the same feat in a second scan (file, heading line, line count).
 `build --repair` stores that section in the private repair store

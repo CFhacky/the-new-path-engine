@@ -207,6 +207,18 @@ class Contract(unittest.TestCase):
         with self.assertRaises(Exception):
             c.compile_spell("Deflect", db=6)
 
+    def test_fortify_and_puissance(self):
+        """Corpus-translator batch 4: armor DR and weapon damage enchantments."""
+        for name, param, stat, top in (("Fortify", "dr", "dr", 5), ("Puissance", "plus", "bonus", 3)):
+            rules, receipt = c.compile_spell(name, **{param: 2})
+            rule = rules[name]
+            self.assertEqual(rule["time"], "initial")
+            mod = rule["effects"][0]
+            self.assertEqual((mod["op"], mod["stat"], mod["value"]), ("mod", stat, 2))
+            self.assertTrue(any("enchanting energy" in o for o in receipt["omitted"]))
+            with self.assertRaises(Exception):
+                c.compile_spell(name, **{param: top + 1})
+
     def test_named_verdicts(self):
         from importers.codex_gurps4_lib import translations
         for (family, name), tag in translations.VERDICTS.items():
