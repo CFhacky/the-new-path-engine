@@ -94,6 +94,11 @@ def validate(rule):
         raise ValueError("invalid window")
     for e in rule["effects"]:
         abilities.validate_effect(e, set())
+    if "seconds" in rule:
+        abilities.validate_seconds(rule)
+    if rule["time"] == "before":
+        if not abilities.blocking_rule(rule["effects"]):
+            raise ValueError("a before rule here is a blocking spell")
     if type(rule.get("fatigue", 0)) is not int or rule.get("fatigue", 0) < 0:
         raise ValueError("fatigue must be a non-negative integer")
     if rule["time"] == "initial":
