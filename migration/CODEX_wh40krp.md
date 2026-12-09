@@ -142,6 +142,16 @@ PDF's own page:
   not Primitive). Unarmed Warrior in Only War and Black Crusade grants
   Natural Weapons, which is Primitive (7): gapped as the damage die cap.
 
+* Batch 4 translated Dark Heresy powers with the engine's own Power Roll
+  (abilities POWER_ROLL: Psy Rating d10 plus Willpower Bonus against the
+  Threshold, Overbleed tiers per step): Bio-lightning, Fire Bolt (each
+  Overbleed bolt with its own Willpower Test, a `$repeat` template), Fire
+  Storm, Enhanced Senses and Flesh Like Iron. 40K Energy damage at Pen 0 is a
+  physical packet (reduced by the card's DR, Armour plus TB); damage that
+  ignores Armour and Toughness (Chaos Mind) is a non-physical packet. The
+  Cursed Oracle's split characteristic row is read from the word positions of
+  the Black Crusade core PDF page 362.
+
 ## Counts
 
 Rows are the tracked Codex registry rows (`python -m
@@ -154,60 +164,60 @@ an OCR column shift).
 
 | Family | Rows | Converted |
 |---|---:|---:|
-| wh40krp_adversary | 657 | 631 |
+| wh40krp_adversary | 657 | 632 |
 | wh40krp_weapon | 657 | 164 |
 | wh40krp_talent | 840 | 69 |
-| wh40krp_psychic | 420 | 7 |
+| wh40krp_psychic | 420 | 15 |
 
 | Gap | Rows | Examples |
 |---|---:|---|
 | wh40krp_weapon: needs primitive: weapon parry modifier | 84 | Axe; Great Weapon; Hammer |
-| wh40krp_psychic: needs primitive: degrees-of-success riders | 79 | Personal Augury; Soul Sight; Mind Probe |
-| wh40krp_psychic: needs primitive: overbleed (effects scaled by the Power Roll margin) | 71 | Call Creatures; Dull Pain; Fearful Aura |
 | wh40krp_talent: no combat effect: social, knowledge or technical test | 69 | Disturbing Voice; Electro Graft Use; Logis Implant |
 | wh40krp_talent: no combat effect in the engine vocabulary | 68 | Ambidextrous; Bulging Biceps; Concealed Cavity |
 | wh40krp_talent: needs primitive: Fate or Infamy points | 56 | Blessed Radiance; Divine Ministration; Master Enginseer |
 | wh40krp_weapon: needs converter: Tearing (drop_lowest) under the idiom table's doubled dice | 55 | Chain Axe; Naval Pistol (Mars); Boltgun (Locke) |
 | wh40krp_talent: needs primitive: fear, pinning, frenzy, insanity or corruption | 54 | Armour of Contempt; Battle Rage; Dark Soul |
+| wh40krp_psychic: needs primitive: degrees-of-success riders | 48 | Personal Augury; Soul Sight; Mind Probe |
+| wh40krp_psychic: needs primitive: overbleed (effects scaled by the Power Roll margin) | 48 | Forget Me; Inflict Pain; Sense Presence |
 | wh40krp_talent: needs primitive: charge action | 41 | Berserk Charge; Energy Cache; Hard Target |
-| wh40krp_talent: no engine effect alone: grants psychic powers or Psy Rating (powers are separate rows) | 35 | Mental Rage; Psy Rating 3; Psy Rating 4 |
 | wh40krp_weapon: needs primitive: weapon destruction on parry | 35 | Power Blade; Omnissian Axe (Sollex); Power Axe (Mezoa) |
-| wh40krp_psychic: needs primitive: area effect with 40K riders | 34 | Chameleon; Psychometry; Holocaust |
-| wh40krp_psychic: no combat effect: test modifier, sensing or utility | 34 | Float; Wall Walk; Dowsing |
-| wh40krp_psychic: needs primitive: effects on allies | 32 | Inspiring Aura; Inspire; Delude |
 | wh40krp_talent: needs primitive: 40K reaction economy (extra or modified Parry and Dodge) | 30 | Counter-attack; Deflect Shot; Step Aside |
 | wh40krp_weapon: needs primitive: area weapon (Blast) | 30 | Frag; Fire Bomb; Multi-Melta (Mars) |
+| wh40krp_psychic: no combat effect: test modifier, sensing or utility | 29 | Float; Wall Walk; Dowsing |
 | wh40krp_talent: needs primitive: initiative modifier | 29 | Lightning Reflexes; Rapid Reaction; Combat Formation |
 | wh40krp_talent: needs primitive: wound or damage rule outside the attack profile | 29 | Autosanguine; Catfall; Prosanguine |
-| wh40krp_psychic: needs primitive: 40K weapon quality on a power | 28 | Burning Fist; Call Flame; Wall of Fire |
 | wh40krp_talent: needs primitive: 40K critical damage | 27 | Crack Shot; Crippling Strike; Street Fighting |
 | wh40krp_talent: needs primitive: called shots (choosing the hit location; random locations exist) | 27 | Deadeye Shot; Precise Blow; Sharpshooter |
 | wh40krp_weapon: source: damage cell not a plain NdM+B type | 27 | Sling; Brass Knuckles; Improvised |
+| wh40krp_talent: no engine effect alone: grants psychic powers or Psy Rating (powers are separate rows) | 26 | Mental Rage; Psy Rating 3; Psy Rating 4 |
 | wh40krp_talent: no engine effect: weapon proficiency (the engine has no untrained-weapon penalty) | 26 | Arms Master; Basic Weapon Training; Exotic Weapon Training |
 | wh40krp_weapon: needs primitive: area weapon and burning (Flame) | 25 | Hand Flamer; Flamer; Hand Flamer (Mezoa) |
 | wh40krp_weapon: needs primitive: range-dependent damage (Scatter) | 25 | Shotgun; Pump-Action Shotgun; Combat Shotgun |
-| wh40krp_psychic: needs primitive: damage outside a single-target energy packet | 24 | Lucky; Cellular Control; Regenerate |
+| wh40krp_psychic: needs primitive: area effect with 40K riders | 24 | Psychometry; Holocaust; Incinerate |
+| wh40krp_psychic: needs primitive: effects on allies | 24 | Inspiring Aura; Inspire; Inspire |
 | wh40krp_weapon: needs primitive: weapon jam | 24 | Flintlock Pistol; Musket; Plasma Pistol (Ryza) |
+| wh40krp_psychic: needs primitive: psychic damage with Penetration (a Focus Power hit dealing 40K Damage less Armour minus Pen and TB; energy applies the full DR and a profile needs an attack roll) | 23 | Force Shards; Assail; Crush |
 | wh40krp_talent: no combat effect: skill or characteristic test modifier | 23 | Air of Authority; Binary Chatter; Double Team |
-| wh40krp_psychic: needs primitive: psychic damage with Penetration (a Focus Power hit dealing 40K Damage less Armour minus Pen and TB; energy applies the full DR and a profile needs an attack roll) | 22 | Force Shards; Assail; Crush |
-| wh40krp_psychic: needs primitive: fear, pinning, insanity or corruption | 21 | Mind Scan; Terrify; Puppet Master |
+| wh40krp_psychic: needs primitive: 40K weapon quality on a power | 20 | Wall of Fire; Telekinetic Shield; Fury of the Ancients |
 | wh40krp_weapon: needs primitive: damage die cap (Primitive X) | 20 | Hand Bow; Flintlock Pistol; Flintlock Musket |
+| wh40krp_psychic: needs primitive: damage outside a single-target energy packet | 19 | Lucky; Regenerate; Shape Flesh |
 | wh40krp_talent: needs primitive: 40K two-weapon fighting (the off-hand and Two-Weapon Wielder penalties this talent reduces) | 17 | Gunslinger; Two-Weapon Wielder; Ambidextrous |
 | wh40krp_weapon: needs primitive: automatic fire (degrees of success) | 17 | Heavy Stubber; Heavy Bolter; Heavy Stubber (Orthlack) |
+| wh40krp_psychic: needs primitive: fear, pinning, insanity or corruption | 15 | Mind Scan; Terrify; Puppet Master |
 | wh40krp_talent: needs primitive: degrees-of-success riders | 15 | Catfall; Hotshot Pilot; Infused Knowledge |
 | wh40krp_talent: needs primitive: fatigue levels | 15 | Electrical Succour; Luminen Blast; Luminen Shock |
-| wh40krp_psychic: needs primitive: 40K stun with Toughness test and duration | 13 | War Cry; Word of the Emperor; Choir of Poxes |
 | wh40krp_weapon: needs primitive: toxin on hit (Toxic) | 13 | Needle Pistol; Needle Rifle; Virus |
 | wh40krp_weapon: needs primitive: stun on hit (Concussive) | 12 | Krak Grenade; Hunting Lance; Cruciform of the Crusade |
 | wh40krp_weapon: needs primitive: stun on hit (Shocking) | 12 | Shock Maul; Officer s Cutlass; Shock Glove |
 | wh40krp_weapon: needs primitive: unparryable attack | 11 | Flail; Electro-Flail; Groxwhip |
-| wh40krp_psychic: needs converter: power with Penetration awaiting hand translation (profile pen exists; sustained, multi-hit and area powers do not fit one rule) | 10 | Precision Telekinesis; Smite; Fury of the Wolf Spirits |
 | wh40krp_weapon: source: range cell not metres | 10 | Knife; Chain-Stick; Double Flail |
+| wh40krp_psychic: needs primitive: 40K stun with Toughness test and duration | 9 | War Cry; Word of the Emperor; Soul’s Secrets Unleashed |
 | wh40krp_talent: needs primitive: armour or Toughness Bonus modifier | 9 | Decadence; Armour-Monger; Enemy |
 | wh40krp_talent: no combat effect: grants a psychic power, arcana or discipline (each power is its own row) | 8 | Minor Psychic Power; Navigator Power; Psychic Discipline |
+| wh40krp_psychic: needs converter: power with Penetration awaiting hand translation (profile pen exists; sustained, multi-hit and area powers do not fit one rule) | 7 | Precision Telekinesis; Smite; Fury of the Wolf Spirits |
+| wh40krp_psychic: needs primitive: control of an enemy's actions (a simple command for one Round, or the psyker splitting his Actions with the target, on an Opposed Willpower Test) | 7 | Compel; Dominate; Compel |
 | wh40krp_talent: needs primitive: Hordes (magnitude damage) | 7 | Storm of Iron; Whirlwind of Death; Storm of Iron |
 | wh40krp_talent: needs primitive: ganging up (the outnumbering bonus in melee) | 7 | Combat Master; Combat Master; Double Team |
-| wh40krp_psychic: no combat effect in the engine vocabulary | 6 | Psychic Stench; Long-range Telepathy; Augury |
 | wh40krp_weapon: needs primitive: Penetration doubled at Short Range (Melta) | 6 | Digi-melta; Inferno Pistol; Legion Meltagun |
 | wh40krp_weapon: needs primitive: psychic channelling (Force) | 6 | Force Staff; Force Rod; Staff of Change |
 | wh40krp_adversary: source: no weapon profile with damage | 5 | Ministorum Preacher; Tech-Assassin; Disciple Of Crox |
@@ -227,12 +237,15 @@ an OCR column shift).
 | wh40krp_weapon: source: Pen cell not a number | 5 | Spectre; Eviscerator; Midnight |
 | wh40krp_weapon: source: weapon quality ame | 5 | Flamer; Hand Flamer; Heavy Flamer |
 | wh40krp_psychic: needs primitive: Unnatural characteristic change | 4 | Life Leech; Iron Arm; Warptime |
+| wh40krp_psychic: no combat effect in the engine vocabulary | 4 | Psychic Stench; Long-range Telepathy; Machine Curse |
 | wh40krp_psychic: no combat effect: Navigator or astropathic power | 4 | Mental Bond; Flicker; Inward View |
 | wh40krp_talent: needs primitive: the 40K shooting-into-melee penalty (40K profiles carry none to waive) | 4 | Target Selection; Target Selection; Target Selection |
 | wh40krp_talent: needs primitive: the Flame quality (an Agility Test to avoid catching fire, at -20 against this attacker) | 4 | Cleanse and Purify; Cleanse and Purify; Cleanse and Purify |
 | wh40krp_weapon: needs primitive: degrees-of-success riders (Razor Sharp doubles Pen) | 4 | Eviscerator; Flensing Blade; Chain Glaive |
 | wh40krp_weapon: needs primitive: fire every other round (Recharge) | 4 | Plasma Pistol; Plasma Gun; Kronos |
 | wh40krp_weapon: source: weapon quality aximal | 4 | Legion Plasma Gun; Legion Plasma Pistol; Plasma Gun |
+| wh40krp_psychic: needs primitive: the Open Flame rule (a source of fire within Psy Rating metres the power originates from) | 3 | Fire Bolt; Fire Barrage; Fire Storm |
+| wh40krp_psychic: source: no combat rule in the text (a Tarot reading that answers one question) | 3 | Augury; Divining the Future; Augury |
 | wh40krp_talent: needs primitive: 40K range bands (the long and extended range penalties this talent removes) | 3 | Marksman; Marksman; Marksman |
 | wh40krp_talent: needs primitive: 40K two-weapon fighting (the off-hand and Two-Weapon Wielder penalties this talent reduces); one Test hits with both weapons | 3 | Dual Shot; Dual Strike; Dual Shot |
 | wh40krp_talent: needs primitive: degrees-of-success extra hits (the Only War and Black Crusade Swift and Lightning Attack actions, Half Actions printed in the combat chapter) | 3 | Lightning Attack; Swift Attack; Lightning Attack |
@@ -245,9 +258,13 @@ an OCR column shift).
 | wh40krp_adversary: source: horde profile (Magnitude 30 in place of Wounds); needs primitive: 40K horde Magnitude | 2 | Mutating Tide (Horde); Frenzied Mob (Horde) |
 | wh40krp_adversary: source: no full-text stat block in the export | 2 | Murderfiend Servitor; Stigmartus Offi cer-Bishop |
 | wh40krp_adversary: source: passive-mode profile (WS -, no weapon); it attacks only in its active profile | 2 | Arco-flagellant (Passive Mode); Arco-Flagellant Passive Mode |
+| wh40krp_psychic: needs primitive: 40K Fatigue levels (levels per Degree on an Opposed Test, then Damage) | 2 | Blood Boil; Blood Boil |
 | wh40krp_psychic: needs primitive: control of an animal (a simple command each Round by Reaction) | 2 | Beastmaster; Beastmaster |
+| wh40krp_psychic: needs primitive: the Daemonic trait on 40K cards (the power affects only daemons or warp entities) (1d10 per Degree ignoring Armour and Toughness; destroyed on a five-Degree win) | 2 | Banishment; Banishment |
+| wh40krp_psychic: source: no combat rule in the text (a bonus to Interaction Tests against the target) | 2 | Delude; Delude |
 | wh40krp_talent: needs primitive: 40K Full Move and Run actions (Agility Bonus extra metres, a doubled Run, Fatigue on consecutive use; read from the OCR) | 2 | Sprint; Sprint |
 | wh40krp_talent: needs primitive: 40K two-weapon fighting (the off-hand and Two-Weapon Wielder penalties this talent reduces); targets more than 10m apart | 2 | Independent Targeting; Independent Targeting |
+| wh40krp_talent: needs primitive: Psychic Phenomena and Perils of the Warp (one result ignored per session for 1d5 Damage and a Turn without Focus Power Tests) | 2 | Warp Lock; Warp Lock |
 | wh40krp_talent: needs primitive: Tearing on the doubled-dice idiom (awaiting owner ruling); this talent rolls two extra damage dice and drops the two lowest | 2 | Flesh Render; Chain Weapon Expertise |
 | wh40krp_talent: needs primitive: a stun attack (a hit deals no Damage; the target makes a Toughness Test or is Stunned for 1 Round) | 2 | Takedown; Takedown |
 | wh40krp_talent: needs primitive: an Armour Point bonus on the locations the armour covers (a dr modifier ignores Penetration and reaches unarmoured locations) | 2 | Armour-Monger; Armour-Monger |
@@ -257,7 +274,9 @@ an OCR column shift).
 | wh40krp_talent: needs primitive: effects on allies (grants Hatred to listeners on a Charm Test) | 2 | Inspire Wrath; Inspire Wrath |
 | wh40krp_talent: needs primitive: immunity to Daemonic Presence and Daemonic Mastery Tests (its effective Psy Rating 4 is the pr parameter) | 2 | Master Sorcerer; Master Sorcerer |
 | wh40krp_talent: needs primitive: swap places with an ally and take the attacks aimed at it | 2 | Guardian; Guardian |
+| wh40krp_talent: no combat effect: an effective Psy Rating of 2 (the pr parameter) and Arcana powers, each its own row | 2 | Sorcerer; Sorcerer |
 | wh40krp_talent: no combat effect: counts as awake for Awareness Tests and surprise while asleep (fights in the engine start awake) | 2 | Light Sleeper; Light Sleeper |
+| wh40krp_talent: no combat effect: grants one more psychic power (each power is its own row) | 2 | Psychic Power; Psychic Technique |
 | wh40krp_talent: no combat effect: social test (immune to seduction, resistant to charm) | 2 | Chem Geld; Chem Geld |
 | wh40krp_talent: no engine effect: weapon proficiency (mechadendrites) | 2 | Mechadendrite Use; Mechadendrite Use |
 | wh40krp_talent: no engine effect: weapon proficiency (one exotic weapon) | 2 | Exotic Weapon Training; Exotic Weapon Training |
@@ -276,42 +295,119 @@ an OCR column shift).
 | wh40krp_adversary: source: Wounds printed as a dash | 1 | Irradial Cogitator |
 | wh40krp_adversary: source: both weapons (hand flamer, plasma pistol) print no damage roll (book page 236 the same) | 1 | Magos Xenologis Klute |
 | wh40krp_adversary: source: characteristic row printed split in the book too (page 364, '22 2 3 24 ...') | 1 | Administratum Adept |
-| wh40krp_adversary: source: characteristic row split in the export | 1 | Cursed Oracle |
 | wh40krp_adversary: source: its attacks (ribbons, limb-bodies) state no damage roll | 1 | Logos Daemonis |
 | wh40krp_adversary: source: no Toughness in the stat block | 1 | Hellbrute |
 | wh40krp_adversary: source: the only weapon (Las Pistol) prints no damage roll (book page 236 the same) | 1 | Adept Bhrawk |
 | wh40krp_adversary: source: vehicle profile (Structural Integrity 25 in place of Wounds, p. 57); needs primitive: 40K vehicle damage | 1 | Deff Dread |
 | wh40krp_adversary: source: vehicle profile (Structural Integrity 8 in place of Wounds, p. 55); needs primitive: 40K vehicle damage | 1 | Killa Kan |
 | wh40krp_adversary: source: weapons 'as fused or equipped' (none stated) | 1 | Simuloptera Hive |
+| wh40krp_psychic: needs primitive: 40K Fatigue levels (an area Opposed Willpower Test) | 1 | Black Sleep |
+| wh40krp_psychic: needs primitive: 40K Fatigue levels (one on the Librarian per use) and a death burst (2d10 Energy within 5 m when the target dies) | 1 | Blood Boil |
+| wh40krp_psychic: needs primitive: 40K Fatigue levels (one on the psyker per use); 1d10 per Degree to every enemy within 4 m | 1 | Bloodboil |
+| wh40krp_psychic: needs primitive: 40K Fatigue levels (removes levels from allies) | 1 | Enduring Faith |
+| wh40krp_psychic: needs primitive: 40K Fatigue levels (removes levels) | 1 | Dull Pain |
+| wh40krp_psychic: needs primitive: 40K Fatigue levels and halved movement on an unwilling target (the willing trance lasts days) | 1 | Embrace of Emptiness |
+| wh40krp_psychic: needs primitive: 40K Stunned (no Actions or Reactions, +20 to hit the target) (a Routine Willpower Test for all within 20 m) | 1 | Flash Bang |
+| wh40krp_psychic: needs primitive: 40K Stunned (no Actions or Reactions, +20 to hit the target) for one Round per Degree, unconscious on a five-Degree win | 1 | Acquiescence |
+| wh40krp_psychic: needs primitive: 40K Stunned (no Actions or Reactions, +20 to hit the target) for one Round, and Fatigue on doubles; the row is truncated, its tail read from the OCR | 1 | Enfeeble |
+| wh40krp_psychic: needs primitive: 40K Stunned (no Actions or Reactions, +20 to hit the target); an area Opposed Toughness Test for 1d10 + Psy Rating Damage | 1 | Choir of Poxes |
+| wh40krp_psychic: needs primitive: 40K blindness (sight Tests failed, half speed, -20 to fighting Tests) for 1d10 x Psy Rating Rounds on all within 12 m | 1 | Blinding Flash |
 | wh40krp_psychic: needs primitive: 40K invisibility (unseen until found by a Psyniscience Test, then attacks against the psyker at -30) | 1 | Distort Vision |
 | wh40krp_psychic: needs primitive: 40K reaction economy (a Focus Power Test in place of an Evasion Test) | 1 | Foreboding |
-| wh40krp_psychic: needs primitive: Hordes (magnitude damage) | 1 | Abhorrent Ward |
+| wh40krp_psychic: needs primitive: Armour Points added by location mid-fight (2 per Degree to unarmoured locations) | 1 | Chitin Shell |
+| wh40krp_psychic: needs primitive: Corruption Points equal to the Damage healed (a linked roll) | 1 | Desperate Transmogriﬁcation |
+| wh40krp_psychic: needs primitive: Infamy Points and delayed drawbacks | 1 | Fate Loom |
 | wh40krp_psychic: needs primitive: Penetration bonus and Tearing on the psyker's own melee attacks while sustained | 1 | Smash Da Gitz |
 | wh40krp_psychic: needs primitive: Penetration bonus on every attack against a cursed target | 1 | Curse of the Raven |
+| wh40krp_psychic: needs primitive: Unnatural Strength and Agility gained mid-fight and immunity to stun and Fatigue | 1 | Ecstatic Oblivion |
+| wh40krp_psychic: needs primitive: a Fear rating granted to allies | 1 | Fear the Darkness |
+| wh40krp_psychic: needs primitive: a Fear rating on the psyker (Fear 2, +1 per 10 Overbleed) | 1 | Fearful Aura |
+| wh40krp_psychic: needs primitive: a Toughness Test at the start of each of the target's Rounds limiting it to a Half Action (no Actions and Fatigue on a 3-Degree failure) | 1 | Agony |
+| wh40krp_psychic: needs primitive: a Toughness Test each sustained Round (1d5 Damage ignoring Armour and TB on a failure); one chosen option such as +10 to a characteristic | 1 | Cellular Control |
+| wh40krp_psychic: needs primitive: a Willpower Test an attacker must pass to target the psyker (-5 x Psy Rating; failure forbids the attack); and Psychic Phenomena and Perils of the Warp | 1 | Abhorrent Ward |
+| wh40krp_psychic: needs primitive: a blast centred on a corpse, with Toxic, Tearing and Pinning and a Fear (2) Test | 1 | Corpse Burst |
+| wh40krp_psychic: needs primitive: a cone with an Agility or Toughness Test and the Unstable quality | 1 | Deff Wave |
+| wh40krp_psychic: needs primitive: a forced charge at the psyker (ranged weapons dropped, -30 WS) for one turn | 1 | Enrage |
+| wh40krp_psychic: needs primitive: a free Run or Charge (+2 m per Degree) | 1 | Dis Iz Takin’ Too Long! |
+| wh40krp_psychic: needs primitive: a line area hitting friend and foe, soaked by Armour but not Toughness | 1 | Blood Lance |
 | wh40krp_psychic: needs primitive: a negative Armour Point modifier on the target (half Psy Rating, all locations) and weapon jams on its missed attacks | 1 | Misfortune |
+| wh40krp_psychic: needs primitive: a per-casting Psy Rating bonus for the next power (and its Pen 4 Shocking self-hit) | 1 | Boon of Tzeentch |
 | wh40krp_psychic: needs primitive: a ranged-only attack modifier (+30 to ranged attacks until the end of the next Turn) | 1 | Unnatural Aim |
+| wh40krp_psychic: needs primitive: a repeating Willpower Test each Round with one 1d10 loss shared by Strength, Toughness and Agility | 1 | Drain Vigour |
+| wh40krp_psychic: needs primitive: a summon of 40K profiles (Psy Rating Imperial Guardsmen, Deathwatch core p. 376) over an Extended (2) action; the row's tail is the next power | 1 | Call to Arms |
+| wh40krp_psychic: needs primitive: a sustained change to the unarmed profile (+2 Damage, Energy) after the Power Roll | 1 | Call Flame |
+| wh40krp_psychic: needs primitive: a sustained change to the unarmed profile (1d10+SB Energy, not Primitive) after the Power Roll | 1 | Burning Fist |
 | wh40krp_psychic: needs primitive: a sustained psychic weapon (manifested once, then struck with Willpower each Turn; Pen 2 x WP Bonus, cannot Parry) | 1 | Psychic Blade |
+| wh40krp_psychic: needs primitive: a trigger on slaying a foe | 1 | Butcher’s Offering |
+| wh40krp_psychic: needs primitive: an Initiative change mid-fight (Willpower Bonus to Initiative, more per 10 Overbleed; Initiative modifiers apply only when the fight rolls Initiative) | 1 | Awareness |
+| wh40krp_psychic: needs primitive: an area harming only creatures already damaged (Toughness Test or Psy Rating Rending Damage ignoring Armour and TB) | 1 | Dirge of Decay |
+| wh40krp_psychic: needs primitive: an area that penalises Focus Power Tests and stuns daemons (40K cards carry no Daemonic trait) | 1 | Aether Doldrums |
+| wh40krp_psychic: needs primitive: an automatic hit with the psyker's ranged weapon (no attack roll, no Dodge) | 1 | Divine Shot |
 | wh40krp_psychic: needs primitive: control of an enemy's actions (the psyker splits his Actions with the dominated target) | 1 | Puppet Master |
+| wh40krp_psychic: needs primitive: damage immunity by 40K weapon class (Primitive and SP immune, Bolt, Las, Plasma, Melta halved; weapon classes are not damage kinds) | 1 | Barrier |
+| wh40krp_psychic: needs primitive: denying the target its Reactions while sustained, and +10 to Dodge or Parry its attacks | 1 | Ebb and Flow |
+| wh40krp_psychic: needs primitive: difficult ground (an Agility Test or fall when moving faster than a Half Move) | 1 | Field of Pestilence |
 | wh40krp_psychic: needs primitive: directional armour (Armour Points equal to Psy Rating in a 90-degree arc, movable to an ally within 2m) | 1 | Psycho-kinetic Shield |
 | wh40krp_psychic: needs primitive: disguised appearance (takes another person's form) | 1 | Mask of Deceit |
 | wh40krp_psychic: needs primitive: divination or information (learns a foe's Armour, TB and powers) | 1 | Baleful Watcher |
+| wh40krp_psychic: needs primitive: effects on allies (+10 Strength and Toughness to Psy Rating Battle-Brothers, more per cybernetic) | 1 | Deus Ex Ferrum |
+| wh40krp_psychic: needs primitive: effects on allies (+5 WS and BS, +5 per Degree) | 1 | Chorus of the Righteous |
+| wh40krp_psychic: needs primitive: effects on allies (Wounds healed on Psy Rating allies and the psyker; Pinning removed) | 1 | Endurance |
+| wh40krp_psychic: needs primitive: effects on allies (allies attack by Reaction; enemies lose Actions) | 1 | Echoes of Malice |
+| wh40krp_psychic: needs primitive: effects on allies (an immediate Half Action with all enemies surprised) | 1 | Corax’s Ingenuity |
+| wh40krp_psychic: needs primitive: effects on allies (damage reduction of Psy Rating on a touched ally, ending after one attack plus one per Degree) | 1 | Bastion of the Imperium |
+| wh40krp_psychic: needs primitive: effects on allies (ignoring Critical Damage) | 1 | Call of Faith |
+| wh40krp_psychic: needs primitive: extra Damage on the first hit each Turn against one chosen foe | 1 | Eye of Oblivion |
 | wh40krp_psychic: needs primitive: fatigue levels and a Willpower Test to take each Reaction or Concentration action | 1 | Brain Fever |
 | wh40krp_psychic: needs primitive: forced repeat of the target's last action | 1 | Déjà Vu |
+| wh40krp_psychic: needs primitive: immunity to Flame weapons and halved Plasma and Melta damage (40K weapon classes are not damage kinds) | 1 | Endure Flames |
+| wh40krp_psychic: needs primitive: immunity to Flame weapons, halved las, plasma and melta damage, and catching fire on melee contact | 1 | Flameshroud |
 | wh40krp_psychic: needs primitive: modifier to ranged attacks against the bearer only | 1 | In Harm’s Way |
+| wh40krp_psychic: needs primitive: modifier to ranged attacks against the bearer only (-20) and +30 Concealment | 1 | Chameleon |
 | wh40krp_psychic: needs primitive: modifier to ranged attacks against the bearer only (and Stealth) | 1 | Invisibility |
+| wh40krp_psychic: needs primitive: modifier to ranged attacks against the bearer only (and allies within 5 m x Psy Rating) | 1 | Blessed by the Emperor |
 | wh40krp_psychic: needs primitive: negate a number of incoming solid-projectile hits | 1 | Catch Projectiles |
+| wh40krp_psychic: needs primitive: poison (Toxic) and Fatigue immunity; the other options are environmental | 1 | Cellular Control |
+| wh40krp_psychic: needs primitive: psychic damage with Penetration (a Focus Power hit dealing 40K Damage less Armour minus Pen and TB; energy applies the full DR and a profile needs an attack roll); plus Felling and Corruption | 1 | Bolt of Change |
+| wh40krp_psychic: needs primitive: psychic damage with Penetration (a Focus Power hit dealing 40K Damage less Armour minus Pen and TB; energy applies the full DR and a profile needs an attack roll); plus catching fire and a suffocating smoke cloud | 1 | Conflagration |
+| wh40krp_psychic: needs primitive: retaliatory damage on anyone who hits the psyker (Psy Rating Energy Damage ignoring Armour and Toughness) | 1 | Fire Shield |
 | wh40krp_psychic: needs primitive: retaliatory damage when the psyker is damaged (blood spray: Agility Test or 1d10 E, Pen 5, Toxic) | 1 | Acidium Vitae |
 | wh40krp_psychic: needs primitive: suffocation (Toughness Tests and Fatigue each Round) | 1 | Last Breath |
+| wh40krp_psychic: needs primitive: suffocation (a Full Action Toughness Test each Round) | 1 | Constrict |
 | wh40krp_psychic: needs primitive: sustained Strength Bonus multiplier with natural weapons | 1 | Hammerhand |
 | wh40krp_psychic: needs primitive: sustained penalty the target may end with a Willpower Test each Turn | 1 | Heresy’s Price |
 | wh40krp_psychic: needs primitive: sustained self-transformation (fire immunity, damage aura, unarmed attacks with Pen and Power Field, +3 Toughness Bonus) | 1 | Molten Man |
+| wh40krp_psychic: needs primitive: the Daemonic trait on 40K cards (the power affects only daemons or warp entities) (Malediction or Daemonic Mastery) | 1 | Daemon Wrack |
+| wh40krp_psychic: needs primitive: the Daemonic trait on 40K cards (the power affects only daemons or warp entities) (Regeneration and Initiative for daemons in 20 m) | 1 | Black Channelling |
+| wh40krp_psychic: needs primitive: the Flame quality (an Agility Test or catch fire) | 1 | Flame Breath |
+| wh40krp_psychic: needs primitive: the Flame quality (an Agility Test or catch fire); a sustained aura blast each Turn | 1 | Fiery Form |
+| wh40krp_psychic: needs primitive: the Hallucinogenic (X) quality and Disorders | 1 | Befuddling Curse |
+| wh40krp_psychic: needs primitive: the Heavily Damaged condition, a Free Aim and a Reaction Willpower Test that cancels a psychic power | 1 | Blessing of Magnus |
+| wh40krp_psychic: needs primitive: the Incorporeal and Hover traits gained mid-fight, and Psychic Strength | 1 | Aegis of Euphedros |
+| wh40krp_psychic: needs primitive: the Shocking quality (1d10 + Psy Rating Rending ignoring Armour and Toughness, Stun on a Toughness Test) | 1 | Death Grip |
+| wh40krp_psychic: needs primitive: the Spray and Flame qualities (a heavy flamer shot: cone, Agility Test to avoid, catching fire) with Pen 2 x Psy Rating | 1 | Avenger |
+| wh40krp_psychic: needs primitive: the Tearing quality on the psyker's next hits | 1 | Death’s Messenger |
+| wh40krp_psychic: needs primitive: the Unreliable quality on the target's weapons and a curse lasting days | 1 | Evil Eye |
+| wh40krp_psychic: needs primitive: traits gained mid-fight (Natural Armour, Natural Weapons, Multiple Arms, Flyer...) | 1 | Flesh Mould |
+| wh40krp_psychic: needs primitive: weapon qualities chosen per Degree for the psyker's force weapon (Flame, Power Field, Tearing, Felling, Warp Weapon...) | 1 | Blade of Baleful Might |
 | wh40krp_psychic: source: no combat rule in the text (+10 to one non-combat Test) | 1 | Knack |
+| wh40krp_psychic: source: no combat rule in the text (a bonus to the next Interaction Test) | 1 | Defraud |
+| wh40krp_psychic: source: no combat rule in the text (a psychic beacon for navigation) | 1 | Beacon |
+| wh40krp_psychic: source: no combat rule in the text (a telepathic link to talk, -30 to lie) | 1 | Common Thoughts |
 | wh40krp_psychic: source: no combat rule in the text (a travel gate: Extended Action (3), kilometres of range, 12 hours' recovery) | 1 | Gate of Infinity |
+| wh40krp_psychic: source: no combat rule in the text (an illusory double for Deceive Tests, it cannot fight) | 1 | Cedron’s Twin |
+| wh40krp_psychic: source: no combat rule in the text (astropathic messages across the void, the row's tail is the next power's text) | 1 | Astrotelepathy |
 | wh40krp_psychic: source: no combat rule in the text (astropathic messages; cannot be used during combat) | 1 | Astral Telepathy |
+| wh40krp_psychic: source: no combat rule in the text (boosts another psyker's Divination powers) | 1 | Auto-séance |
 | wh40krp_psychic: source: no combat rule in the text (calls a prepared hand-held item to the psyker's hand) | 1 | Call Item |
+| wh40krp_psychic: source: no combat rule in the text (erases or implants memories by touch) | 1 | Alter Memories |
+| wh40krp_psychic: source: no combat rule in the text (locates a known object or person) | 1 | Divination |
 | wh40krp_psychic: source: no combat rule in the text (moves objects within 30m; no effect on living targets) | 1 | Spectral Hands |
 | wh40krp_psychic: source: no combat rule in the text (projects the mind to speak with a known creature across a solar system) | 1 | Projection |
+| wh40krp_psychic: source: no combat rule in the text (senses warp taint) | 1 | Detect Taint |
+| wh40krp_psychic: source: no combat rule in the text (vermin arrive after 2d10 minutes and do not serve) | 1 | Call Creatures |
 | wh40krp_psychic: untranslated | 1 | Holocaust of Torment |
+| wh40krp_talent: needs primitive: 40K critical damage (Righteous Fury rolled twice, the higher taken, on three or more Degrees) | 1 | Righteous Blow |
 | wh40krp_talent: needs primitive: 40K two-weapon fighting (the off-hand and Two-Weapon Wielder penalties this talent reduces); one Test fires both pistols | 1 | Gunfighter Saint |
 | wh40krp_talent: needs primitive: Fate Points spent for extra Degrees on an Opposed psychic Test | 1 | Mental Maze |
 | wh40krp_talent: needs primitive: Indirect weapons and scatter | 1 | Bombardier |
@@ -319,6 +415,7 @@ an OCR column shift).
 | wh40krp_talent: needs primitive: Only War Comrades and Orders (+5 to Volley and Close Quarters Orders) | 1 | Veteran Comrade |
 | wh40krp_talent: needs primitive: Proven, Felling and Razor-Sharp weapon qualities and Elite or Master creature tiers | 1 | Honour or Death |
 | wh40krp_talent: needs primitive: Pushing psychic powers and Psychic Phenomena (+1 Psy Rating when Pushing) | 1 | Child of the Warp |
+| wh40krp_talent: needs primitive: a Focus Power Test bonus from a slain sacrificial victim (+5 per Degree of a Forbidden Lore Test) and Psychic Phenomena and Perils of the Warp burst through the victim | 1 | Sacrifice |
 | wh40krp_talent: needs primitive: a Power Roll modifier from a talent (power rows read only Psy Rating and Willpower Bonus) (+1 per selection; read from the OCR) | 1 | Power Well |
 | wh40krp_talent: needs primitive: a Power Roll modifier from a talent (power rows read only Psy Rating and Willpower Bonus) (+2 for one Discipline) | 1 | Discipline Focus |
 | wh40krp_talent: needs primitive: a Power Roll modifier from a talent (power rows read only Psy Rating and Willpower Bonus) (Willpower Bonus added per 2 Damage self-inflicted; read from the OCR) | 1 | Corpus Conversion |
@@ -363,6 +460,7 @@ an OCR column shift).
 | wh40krp_talent: needs primitive: weapon jams (un-jams by touch, or Intelligence Bonus weapons in 10m on a Test); the rest are out-of-fight Tech-Use, Inquiry and Lore bonuses | 1 | Machine Spirit Empathy |
 | wh40krp_talent: needs primitive: weapon jams and reloading (clearing a jam also reloads and loses one Round, not the clip) | 1 | Solid Projectile Weapon Expertise |
 | wh40krp_talent: needs primitive: weapon parry modifier (the improvised-weapon profile is Unbalanced) | 1 | Creative Killer |
+| wh40krp_talent: no combat effect: Arcana cast without words or gestures at +2 Threshold (no silence or binding in the engine to cast through), the row's tail is the Mask of Flesh arcana | 1 | Sublime Arts |
 | wh40krp_talent: no combat effect: Social Conflict (Willpower sapped in a debate) | 1 | Demagogue |
 | wh40krp_talent: no combat effect: divination (a Lore Test once per session) | 1 | Emperor's Tarot |
 | wh40krp_talent: no combat effect: grav-chute landing Test and falling distance | 1 | Drop Trooper |
