@@ -667,7 +667,7 @@ Shapes abilities.py validation rejects before a fight: validate_creature_type (a
 
 Scope: **input guard**.
 
-abilities.validate_alignment rejects a card alignment outside abilities.ALIGNMENTS ('invalid alignment') before a fight. A card without an alignment is a rule outcome, not this class: both engines reject 'alignment filter needs the target's alignment' when an alignment test meets it.
+abilities.validate_alignment rejects a card alignment outside abilities.ALIGNMENTS ('invalid alignment') before a fight. A card without an alignment, or 'unaligned', is not refused: both engines treat it as neutral on both axes.
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
