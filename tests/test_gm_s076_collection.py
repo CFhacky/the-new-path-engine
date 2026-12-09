@@ -287,6 +287,26 @@ class Collections(unittest.TestCase):
         self.loader.assert_not_called()
         self.assertEqual("prepared", self.call(self.batch(progress))["status"])
 
+    def test_empty_page_map_with_complete_text_only_queries_prepares_but_empty_only_fails(self):
+        progress = self.start()
+        token = progress["recovery_id"]
+        empty = self.call({"recovery_id": token, "pages": {}})
+        self.assertEqual("original_page_map_required", empty["error"])
+        self.assertEqual(0, empty["received_count"])
+        for _ in range(4):
+            progress = self.call(self.batch(progress))
+        incomplete = self.call({"recovery_id": token, "pages": {}, "triggers": None})
+        self.assertFalse(incomplete["batch_committed"])
+        self.assertEqual(8, incomplete["received_count"])
+        submission = {"recovery_id": token, "pages": {},
+                      **{field: {"text": json.dumps(self.packet[field], ensure_ascii=False)}
+                         for field in ("triggers", "deferred")}}
+        before = deepcopy(submission)
+        result = self.call(submission)
+        self.assertEqual("prepared", result["status"])
+        self.assertEqual(before, submission)
+        self.assertEqual(result, self.call(self.packet))
+
     def test_safe_last_error_survives_poll_then_clears_on_commit_and_expiry(self):
         progress = self.start()
         token = progress["recovery_id"]

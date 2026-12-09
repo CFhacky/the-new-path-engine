@@ -440,7 +440,7 @@ class RecoveryCollections:
             parts, page_keys = [], set()
             if "pages" in fields:
                 pages = submission["pages"]
-                if not isinstance(pages, dict) or not pages:
+                if not isinstance(pages, dict) or (not pages and not fields & {"triggers", "deferred"}):
                     return self._part_error(token, entry, default_task, pages, ValueError(), code="original_page_map_required")
                 for url, value in pages.items():
                     key = _page_key(url)

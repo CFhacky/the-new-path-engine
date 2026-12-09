@@ -450,6 +450,15 @@ def _unwrap(raw):
         raw = raw["content"]
     if isinstance(raw, list) and len(raw) == 1 and isinstance(raw[0], dict) and raw[0].get("type") == "text":
         raw = json.loads(raw[0]["text"])
+    if isinstance(raw, dict) and set(raw) == {"text"}:
+        # Some hosted clients forward the original text content block without
+        # its type key. Decode the entire unchanged JSON string exactly once.
+        # Never strip prose/fences, recursively guess envelopes, or invent fields.
+        if not isinstance(raw["text"], str) or len(raw["text"].encode("utf-8")) > 1_048_576:
+            raise SourceError("The original text-only result must contain a bounded JSON object.")
+        raw = json.loads(raw["text"])
+        if not isinstance(raw, dict) or raw.get("isError"):
+            raise SourceError("The original text-only result must decode to one successful complete JSON object.")
     if not isinstance(raw, dict):
         raise SourceError("Use the original structured project Notion result.")
     return raw

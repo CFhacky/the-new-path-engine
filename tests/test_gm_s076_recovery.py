@@ -179,6 +179,28 @@ class Recovery(unittest.TestCase):
         self.assertNotIn("repair_required", result)
         self.reader.assert_not_called()
 
+    def test_exact_text_only_sql_envelopes_preserve_complete_results(self):
+        baseline = self.run_route()
+        for field in ("triggers", "deferred"):
+            self.packet[field] = {"text": json.dumps(self.packet[field], ensure_ascii=False)}
+        before = deepcopy(self.packet)
+        self.assertEqual(baseline, self.run_route())
+        self.assertEqual(before, self.packet)
+
+    def test_text_only_sql_requires_whole_object_and_original_completeness_fields(self):
+        for field in ("triggers", "deferred"):
+            original = self.packet[field]
+            missing_ids = {key: value for key, value in original.items() if key != "data_source_ids"}
+            variants = ["{", json.dumps(original) + " trailing prose", "```json\n" + json.dumps(original) + "\n```",
+                        json.dumps("Not a result object"), json.dumps([]), json.dumps(missing_ids),
+                        json.dumps(original | {"has_more": True}), json.dumps(original | {"data_source_ids": ["f" * 32]}),
+                        json.dumps(original | {"isError": True}), json.dumps({"text": json.dumps(original)})]
+            for text in variants:
+                with self.subTest(field=field, variant=text[:30]):
+                    packet = deepcopy(self.packet)
+                    packet[field] = {"text": text}
+                    self.assertEqual("source_required", self.run_route(packet)["status"])
+
     def test_direct_markdown_api_shape(self):
         self.packet["pages"] = {url: {"id": url.rsplit("/", 1)[1], "url": url, "title": page["title"],
                                       "markdown": page["text"], "truncated": False, "unknown_block_ids": []}
