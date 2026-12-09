@@ -45,10 +45,10 @@ for _p in (ROOT / "scripts", ROOT):
         sys.path.append(str(_p))
 
 if __package__:
-    from . import dnd5e as d
+    from . import _source_repair, dnd5e as d
     from .codex_other_editions_lib import creatures, statblock5e
 else:
-    from scripts.importers import dnd5e as d
+    from scripts.importers import _source_repair, dnd5e as d
     from scripts.importers.codex_other_editions_lib import creatures, statblock5e
 
 NAME = "codex_other_editions"
@@ -276,11 +276,19 @@ def check(path):
 
 def build_creatures(path):
     """Regenerate creatures.json from an export: parse each 5e stat block the
-    SRD importer does not already convert. Writes numbers and names only."""
+    SRD importer does not already convert. Writes numbers and names only. A
+    row with an entry in the private source-repair store
+    (scripts/importers/_source_repair.py: the block reassembled from the
+    sourcebook OCR, or its misread digits corrected and checked against the
+    row's own totals) is parsed from that copy; the table keeps only its
+    sha256 and where it came from."""
     import fight
 
     rows = [r for r in export_rows(path) if r["fam"] == "dnd5e_creature"]
     taken = {*fight.CAMPAIGN, *fight.FILES, *fight.EDITIONS, *d.fighter_names()}
+    repairs = _source_repair.load(NAME)
+    kept = {k: e["fighter"] for k, e in table("creatures").items() if "fighter" in e}
+    held = set(kept.values())
     out = {}
     for r in sorted(rows, key=lambda r: (r["book"], r["name"])):
         key = row_key(r["fam"], r["book"], r["name"])
@@ -289,7 +297,17 @@ def build_creatures(path):
         if d.codex_converted("5e", r["fam"], r["book"], r["name"]):
             continue  # dnd5e.py converts it from the SRD record
         entry = dict(sha256=digest(r["full"]))
-        record, notes = statblock5e.parse(r["f"], r["full"])
+        fields, text = r["f"], r["full"]
+        repair = repairs.get(key)
+        if _source_repair.applies(repair, r["full"]):
+            # A private clean copy of the same stat block (OCR-damaged or
+            # truncated row text): parsed instead, receipted by hash only.
+            fields = dict(fields, **repair.get("fields", {}))
+            text = repair["text"]
+            entry["repair"] = _source_repair.receipt(repair)
+        record, notes = statblock5e.parse(fields, text)
+        if "repair" in entry:
+            notes = notes + list(repair.get("omitted", []))
         if record is None:
             entry["gap"] = notes[0]
         else:
@@ -305,9 +323,12 @@ def build_creatures(path):
                 else:
                     entry["record"] = record
                     slug = fight.slug(r["name"])
-                    for n, candidate in enumerate(["5e-" + slug, slug + "-5ex"] + [
+                    # A creature keeps the fighter name it already has; a new
+                    # one takes the first name no other fighter holds.
+                    for n, candidate in enumerate([kept.get(key), "5e-" + slug, slug + "-5ex"] + [
                             f"{slug}-5ex-{k}" for k in range(2, 20)]):
-                        if candidate not in taken:
+                        if candidate and candidate not in taken and (
+                                candidate == kept.get(key) or candidate not in held):
                             break
                     taken.add(candidate)
                     entry["fighter"] = candidate

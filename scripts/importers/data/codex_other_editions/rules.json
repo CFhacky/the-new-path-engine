@@ -559,6 +559,54 @@
    "attunement by a good creature"
   ]
  },
+ "dnd5e_item|Chains of Asmodeus (5e, 3pp)|All Things": {
+  "sha256": "00824044decdd9e22921b87c67c09cbaba7fcec4ac98b9118de7a5d438abc5b2",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "spell_dc",
+     "value": 3,
+     "until": "encounter",
+     "group": "codex.all things.spell_dc"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "+3 to the DC of the wearer's save effects (spell_dc); not with a sheet DC that already counts it",
+  "omitted": [
+   "+3 the spell attack bonus (needs primitive: spell attack roll modifier; the sheet's spell attack total)",
+   "spellbook and arcane focus",
+   "random properties",
+   "The Soul Trade and Mammon's Tax (not fight rules)"
+  ]
+ },
+ "dnd5e_item|Chains of Asmodeus (5e, 3pp)|Amulet of the Inferno": {
+  "sha256": "f167bdb3106371b6309dab4c250bb47607797e2189daa10d97c254be6b88381d",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "spell_dc",
+     "value": 3,
+     "until": "encounter",
+     "group": "codex.amulet of the inferno.spell_dc"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "+3 to the DC of the wearer's save effects (spell_dc); not with a sheet DC that already counts it",
+  "omitted": [
+   "+3 the spell attack bonus (needs primitive: spell attack roll modifier; the sheet's spell attack total)",
+   "random properties",
+   "Infernal Fire: the wearer's magical fire becomes Hellfire (ignores fire resistance and immunity)",
+   "Raging Inferno and the further text (casting spells from the item)"
+  ]
+ },
  "dnd5e_item|Chains of Asmodeus (5e, 3pp)|Bracers of Asmodeus": {
   "sha256": "6601b71be2d0653d17432b52b556ca2f3dc611773145659b98a77f4f297cb0f0",
   "rule": {
@@ -578,6 +626,29 @@
   "scope": "only with no armour or shield (the sheet's responsibility)",
   "omitted": [
    "3d10 necrotic when declining a selfish gain (not a combat trigger)"
+  ]
+ },
+ "dnd5e_item|Chains of Asmodeus (5e, 3pp)|Infernal Amulet": {
+  "sha256": "350e3ff9821e2f84b3ae4942e3b3db121d682ac0b97f165502280850580be8a8",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "spell_dc",
+     "value": 2,
+     "until": "encounter",
+     "group": "codex.infernal amulet.spell_dc"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "+2 to the DC of the wearer's save effects (spell_dc); not with a sheet DC that already counts it",
+  "omitted": [
+   "+2 the spell attack bonus (needs primitive: spell attack roll modifier; the sheet's spell attack total)",
+   "spellcasting focus",
+   "curse: disadvantage on Strength saving throws and Strength checks (needs primitive: advantage or disadvantage)"
   ]
  },
  "dnd5e_item|Chains of Asmodeus (5e, 3pp)|Ranseur of Torture": {
@@ -1116,6 +1187,28 @@
    "advantage on saves against magic",
    "barrier",
    "the shield's own AC (the sheet's)"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Amulet of Demonic Power": {
+  "sha256": "389148af59b5f857ec3d67df253f5075cb088b2ae72c9f3fbefa29eeccaf770c",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "spell_dc",
+     "value": 2,
+     "until": "encounter",
+     "group": "codex.amulet of demonic power.spell_dc"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "+2 to the DC of the wearer's save effects (spell_dc); not with a sheet DC that already counts it",
+  "omitted": [
+   "+2 the spell attack bonus (needs primitive: spell attack roll modifier; the sheet's spell attack total)",
+   "abyssal maelstrom once a day (casting a spell from an item)"
   ]
  },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Amulet of the Dark Pact": {
@@ -1686,6 +1779,29 @@
    "twice per day restrain (DC 15 Dexterity)"
   ]
  },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Doomcall": {
+  "sha256": "5a36f9580cbb3d1c975246e670e3b267dc2bd1bbe7b0886d96097a4ae5ddd256",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "spell_dc",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.doomcall.spell_dc"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "+1 to the DC of the wearer's save effects (spell_dc); not with a sheet DC that already counts it",
+  "omitted": [
+   "+2 the spell attack bonus (needs primitive: spell attack roll modifier; the sheet's spell attack total)",
+   "once a day: attacks against the wielder have disadvantage for 1 minute (needs primitive: advantage or disadvantage)",
+   "10 charges of spells (casting a spell from an item)"
+  ]
+ },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Fiendforged Armor": {
   "sha256": "a2c95249d9a7eed7c5b4bc7f925e76217165c3d1dee285b0048f18543d0b68bd",
   "rule": {
@@ -1745,6 +1861,28 @@
    "once per day 1d10 necrotic burst"
   ]
  },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Fiendish Focus Rod": {
+  "sha256": "7edfc75481f925448d541b98e2ea723e682a6b4daeaf1f1802dc042f6fbed563",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "spell_dc",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.fiendish focus rod.spell_dc"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "+1 to the DC of the wearer's save effects (spell_dc); not with a sheet DC that already counts it",
+  "omitted": [
+   "+1 the spell attack bonus (needs primitive: spell attack roll modifier; the sheet's spell attack total)",
+   "extra necrotic damage equal to twice the spell's level on necrotic spells"
+  ]
+ },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Fiend’s Hunger": {
   "sha256": "a318ef76852d48750ff34e11c8858ff70b2683d15fa3d675688a9500e4c982fb",
   "rule": {
@@ -1784,6 +1922,50 @@
   "base": "Longsword",
   "omitted": [
    "extra 2d8 force against fiends"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Grimoire of Fiendish Power": {
+  "sha256": "efde4285e86b3c8f3f9b87143a6d71b179dba6a3956ca05ce1ca5e7effc044b9",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "spell_dc",
+     "value": 2,
+     "until": "encounter",
+     "group": "codex.grimoire of fiendish power.spell_dc"
+    },
+    {
+     "op": "mod",
+     "stat": "fort",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.grimoire of fiendish power.fort"
+    },
+    {
+     "op": "mod",
+     "stat": "ref",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.grimoire of fiendish power.ref"
+    },
+    {
+     "op": "mod",
+     "stat": "will",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.grimoire of fiendish power.will"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "+2 to the DC of the wearer's save effects (spell_dc) and +1 to every saving throw (Fortitude, Reflex and Will); not with a sheet DC that already counts it",
+  "omitted": [
+   "+2 the spell attack bonus (needs primitive: spell attack roll modifier; the sheet's spell attack total)",
+   "spells once a day each (casting a spell from an item)",
+   "Fiendish Conduit and the further abilities"
   ]
  },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Hellforged Buckler": {
@@ -1922,6 +2104,28 @@
   "scope": "burst around the wearer, once per day",
   "omitted": [
    "knocked prone on a failed save"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Hellish Gloves": {
+  "sha256": "aa2b1350d1d4646fa2be08367638a8b1649c9017d4169ee385c68accf2ff6912",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "spell_dc",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.hellish gloves.spell_dc"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "+1 to the DC of the wearer's save effects (spell_dc); not with a sheet DC that already counts it",
+  "omitted": [
+   "+1 the spell attack bonus (needs primitive: spell attack roll modifier; the sheet's spell attack total)",
+   "3 charges of spells (casting a spell from an item)"
   ]
  },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Hellish Reaver": {
@@ -2426,6 +2630,28 @@
    "fire or necrotic resistance"
   ]
  },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Rod of Fire": {
+  "sha256": "e97f5ccebe13f2acf6c73f14285edd2f7c7e0974b58c29b344630f987f6cf7e4",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "spell_dc",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.rod of fire.spell_dc"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "+1 to the DC of the wearer's save effects (spell_dc); not with a sheet DC that already counts it",
+  "omitted": [
+   "+1 the spell attack bonus (needs primitive: spell attack roll modifier; the sheet's spell attack total)",
+   "5 charges of spells (casting a spell from an item)"
+  ]
+ },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Scales of the Infernal Drake": {
   "sha256": "aad3bd6b2be63d187235640fc56c635935f9675016c1220082344fe8834882fe",
   "rule": {
@@ -2701,6 +2927,28 @@
    "push 10 feet on a failed save"
   ]
  },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Wand of Fiend’s Reach": {
+  "sha256": "8ef8c29f406434110c158c887ff0db0f093bb6bd7ad999e36364b1b296e92aa7",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "spell_dc",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.wand of fiend’s reach.spell_dc"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "+1 to the DC of the wearer's save effects (spell_dc); not with a sheet DC that already counts it",
+  "omitted": [
+   "+1 the spell attack bonus (needs primitive: spell attack roll modifier; the sheet's spell attack total)",
+   "8 charges of spells (casting a spell from an item)"
+  ]
+ },
  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Dawnbolter": {
   "sha256": "e3e65373490e4e30e5c147ea6944743a7c76f047747533045eaffe69faee2fe4",
   "rule": {
@@ -2882,6 +3130,50 @@
   "omitted": [
    "calm emotions and faerie fire",
    "sanctuary after rests"
+  ]
+ },
+ "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Twin Moons": {
+  "sha256": "844074e41fa86dbb1337ffe9f07d5b65a96c2566b07a9e185cdfb1187f320dd9",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d4",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "ranged": true,
+     "max_range": 120,
+     "riders": [
+      {
+       "kind": "radiant",
+       "value": "1d6"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 0
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 0
+   }
+  ],
+  "activation": "attack",
+  "base": "Dagger",
+  "scope": "magic dagger thrown with the Full Moon option: the wielder's attack and damage bonus, extra 1d6 radiant, range 60/120 feet",
+  "omitted": [
+   "Crescent Moon (returns to the hand) and No Moon (invisible, advantage) options",
+   "no disadvantage on ranged attacks within 5 feet of a hostile creature",
+   "drawing both daggers at once and the recall"
   ]
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Armored Gi": {
@@ -3577,6 +3869,25 @@
    "immune to psychic damage and frightened"
   ]
  },
+ "dnd5e_item|Treasures of Avernus (5e, 3pp)|Revolting Tabard": {
+  "sha256": "b332c8635f30158199805c60339be19c7d5fa0671ba5a0496bd9fee629e24a9c",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "spell_dc",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.revolting tabard.spell_dc"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "+1 to the DC of the wearer's save effects (spell_dc); not with a sheet DC that already counts it",
+  "omitted": []
+ },
  "dnd5e_item|Treasures of Avernus (5e, 3pp)|Shield of Tiamat": {
   "sha256": "8b41012f3f53809591f81cb7c154eaa20b262763646f4e71a46976d949c6e4a7",
   "rule": {
@@ -3885,6 +4196,27 @@
   "base": "Longsword",
   "omitted": [
    "charges"
+  ]
+ },
+ "dnd5e_item|Treasures of Avernus (5e, 3pp)|Wings of the Fallen": {
+  "sha256": "30f5112a386a8f56c57f9e5c11342397cd38cb509ac18ee8798d8302960a0f98",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "flight",
+     "value": 40,
+     "until": "encounter",
+     "group": "codex.wings of the fallen.flight"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "a flying speed of 40 feet while worn",
+  "omitted": [
+   "the row's text after the item belongs to the next entries (Conjure Lesser and Greater Devil spells)"
   ]
  },
  "dnd5e_spell|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Lunar Manifestation": {
