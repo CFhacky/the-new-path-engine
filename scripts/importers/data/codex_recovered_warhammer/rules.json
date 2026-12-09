@@ -3942,5 +3942,745 @@
    "84eb3114c680b3028b33e64ce48abd65440c9dc24b853d616f958478a77639d7"
   ],
   "gap": "needs primitive: smoke cloud (Smoke)"
+ },
+ "wh40krp_weapon|Only War — Hammer of the Emperor|Blowgun": {
+  "sha256": [
+   "46fcce6fd2669b519ae7cd4035c18c611c78408d5ee9ff3108dcdc26e790bebb"
+  ],
+  "gap": "needs primitive: toxin on hit (Toxic)"
+ },
+ "wh40krp_weapon|Rogue Trader — Into the Storm (Explorer's Handbook)|Blunderbuss": {
+  "sha256": [
+   "ef4874a09cd2e0f603a1cd75d1eedb96d261b6cd0ce7700c7e1cd56cad64bbb0"
+  ],
+  "gap": "needs primitive: weapon jam"
+ },
+ "wh40krp_weapon|Rogue Trader — Hostile Acquisitions|Boarding Gun": {
+  "sha256": [
+   "f7c3275170959c91a3f868880810d2675a6a4749a94b0e4f77539407591bc118"
+  ],
+  "gap": "needs primitive: range-dependent damage (Scatter)"
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Blood|Boiler Cannon": {
+  "sha256": [
+   "51aafa07eeb6c4ef4c4a23be04b0a548db45d4ca1fb0daea9389d530ef105bf5"
+  ],
+  "gap": "needs primitive: weapon jam"
+ },
+ "wh40krp_weapon|Rogue Trader — Into the Storm (Explorer's Handbook)|Bola Launcher": {
+  "sha256": [
+   "13207799eb40aa20125fa5364cf3cce169dfdfd91d05d1a5849370f530e71760"
+  ],
+  "gap": "needs primitive: entangle on hit (Snare)"
+ },
+ "wh40krp_weapon|Rogue Trader — Into the Storm (Explorer's Handbook)|Bolter Cane": {
+  "sha256": [
+   "a86394f3ab279aa661f2b7b553dd7cacd4a0906d980a9b8e93963c99bd41bbc1"
+  ],
+  "gap": "needs primitive: reload taking a Full Action or more"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Bone Maul": {
+  "sha256": [
+   "f6108fb964d4ffec97c79eb2139697c5e5bb766f663492effc1e14ca102621df"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Bow": {
+  "sha256": [
+   "a28e9de9c5cc3fe5c8397022189b5e62b3b7f7d3af6d03370153910b1231a013"
+  ],
+  "gap": "needs primitive: damage die cap (Primitive X)"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Buckler": {
+  "sha256": [
+   "4936d4ffb75ef5b26abaca7c9b36efbb3960da45ae196512ad484e7614f23ebb"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Blood|Buggy Busta": {
+  "sha256": [
+   "6916a634d65d4fb4add057fe4176b3af44aa3ff0b2d036e019b63d904f490565"
+  ],
+  "gap": "needs primitive: area weapon (Blast)"
+ },
+ "wh40krp_weapon|Rogue Trader — Into the Storm (Explorer's Handbook)|Burna": {
+  "sha256": [
+   "0a1237145ef6522a984423653eb684adc80cf77a12c3ef40599bb377085f72e7"
+  ],
+  "gap": "needs primitive: weapon jam"
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Blood|Buzza Bomb": {
+  "sha256": [
+   "67fbf22c9c23163d821406f75c08316a7ef2f0f9dc4eebf4a5466602b1498362"
+  ],
+  "gap": "needs primitive: area weapon (Blast)"
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Fate|Castir Lightning Khopesh": {
+  "sha256": [
+   "ee7922cd3b65e3671206ab2322a60a4f13379040fdae7b77414eb4485d14f637"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Only War — Hammer of the Emperor|Cavalry Sabre": {
+  "sha256": [
+   "6ca33aa5aa9a44003ca186b01db8fdacb05d1a4fb004cfd420f5dd08390a2703"
+  ],
+  "gap": "needs primitive: weapon destruction on parry (Power Field)"
+ },
+ "wh40krp_weapon|Only War — Hammer of the Emperor|Cavalry Spear": {
+  "sha256": [
+   "589ade1e0460e5499fd901db7bf05b3db49a9da6f9b5f58a5296e24f468ee424"
+  ],
+  "gap": "needs primitive: minimum damage die (Proven)"
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Ceremonial Sword": {
+  "sha256": [
+   "e3e8ef96d603cee1570da7b15ceef3b6d67b1d2053c8603fc9c6a242608e95ab"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Only War — Hammer of the Emperor|Chain Glaive": {
+  "sha256": [
+   "d3deedae58b41a852da403dbc27e3c0b599a8c8ff5ab0a9546f1e516e36a9c16"
+  ],
+  "gap": "needs primitive: degrees-of-success riders (Razor Sharp doubles Pen)"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Chain Greatsword": {
+  "sha256": [
+   "0f3cd4a6be4b61738dc4e92bcecd986ab7f73d4fceba7bcad2ce9c3343e1f3ac"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Chain-Stick": {
+  "sha256": [
+   "c722bcfef66a2a3c4df63c36387d081ee57ebb993bcab28b1d8a9ebbc4eec124"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Only War — Hammer of the Emperor|Chainaxe": {
+  "sha256": [
+   "f9c9c2b50834c0294d82b58d4df57f1d693444aa0db9cceabe334127645ba193"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Only War — Hammer of the Emperor|Chainflail": {
+  "sha256": [
+   "4316a18d94f50c1fb77e3d55b266f92012b6cd51bcd1a1d233108577f4f63080"
+  ],
+  "gap": "needs primitive: unparryable attack (Flexible)"
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Chainsword": {
+  "sha256": [
+   "3db23a5510ba7874481db178ad8449dec6caade0842303b12cedc02a80d9a835"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Chainsword": {
+  "sha256": [
+   "258ca234ceea81ff056ffc7be008cd694934f89ee4ccc668468899fb85150880"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Rogue Trader — Hostile Acquisitions|Chainsword (Eldar)": {
+  "sha256": [
+   "1c9bca8fea863824c603e54034306b7c749039f7922fac01a4aabf64f0e55e87"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Chainsword (Hecate)": {
+  "sha256": [
+   "60876dfa09b88eb5a6efaeea5d0650c7f5cf3f87889e2d0edb28c779fba2411d"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Chainsword (Legion)": {
+  "sha256": [
+   "f6abca77a737dc8815db895024eea6ebd739c530c820499e60ef47df08939998"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Chainsword (human)": {
+  "sha256": [
+   "7a2bec38dae5a2fb4363dbb560bda36279daac2967cbdb7cccc0566dc83d32b3"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Deathwatch — First Founding|Chogoris Lightning Blade": {
+  "sha256": [
+   "862d290d32181f5396e48dc74f7c7f0c0550c05b67fbc1b335a2e272acf952e7"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Rogue Trader — Into the Storm (Explorer's Handbook)|Clovis Plasma Gun": {
+  "sha256": [
+   "c6157794b2438a4e57115eed39027db589f343510431f9a64cd9d809c48300d1"
+  ],
+  "gap": "needs primitive: weapon jam"
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Combat Shotgun": {
+  "sha256": [
+   "0f38f587093ac52f13d513e607fdd33ac46cfda712d18e0738256e7fc061569f"
+  ],
+  "gap": "needs primitive: range-dependent damage (Scatter)"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Combi-Bolter": {
+  "sha256": [
+   "83e27af42469d37d0701b967baaeaf978297beea7afef446ca007a38882241f0"
+  ],
+  "gap": "needs primitive: two hits per success (Twin-Linked)"
+ },
+ "wh40krp_weapon|Only War — Hammer of the Emperor|Command Baton": {
+  "sha256": [
+   "5e6972cbfa3714f9777e199ac8dd78705492d22c8a916292710dcb47044e84d9"
+  ],
+  "gap": "needs primitive: stun on hit (Shocking)"
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Crossbow": {
+  "sha256": [
+   "6e21073627a64dd137fa7fd797aef9624d955e9a21d63d3c1b5bb819054e8e9c"
+  ],
+  "gap": "needs primitive: damage die cap (Primitive X)"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Crossbow": {
+  "sha256": [
+   "867e81bd7f6485dd3b42f1269c942894d896ff61e348449c78055c53e369a182"
+  ],
+  "gap": "needs primitive: damage die cap (Primitive X)"
+ },
+ "wh40krp_weapon|Deathwatch — First Founding|Cruciform of the Crusade": {
+  "sha256": [
+   "47bbbc0f88e65a21a5fee691eb0cac932100bb3ba990b242699f94bda74bf8b2"
+  ],
+  "gap": "needs primitive: stun on hit (Concussive)"
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Crux Beam Gun": {
+  "sha256": [
+   "e264ad01b31f7c23cc8597b9e465392904b50ed04cc168e0949f1961b0831ef5"
+  ],
+  "gap": "needs primitive: range-dependent damage (Scatter)"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Cutlass": {
+  "sha256": [
+   "d027a77d5fb17c11b7e49c006b1c9a5a0241c3bc3b0215d2b5f9ffc2599184e9"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Dark Heresy — Blood of Martyrs|Daemon Pike": {
+  "sha256": [
+   "027c132e4ea591eeb1613d9a97687ad96ca165bbea35d74c6ef0be9ccce63cfc"
+  ],
+  "gap": "needs primitive: bonus damage against daemons (Holy)"
+ },
+ "wh40krp_weapon|Rogue Trader — Hostile Acquisitions|Dark Eldar Scissorhand": {
+  "sha256": [
+   "70b0ceae94be28736a29ae98ab406b696d4dd65b82b8ccc987630878603af37e"
+  ],
+  "gap": "needs primitive: toxin on damage (Toughness Test at -5 per point of damage; failure stuns for 1 round and gives a level of Fatigue per degree of failure)"
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Dartcaster": {
+  "sha256": [
+   "1da6a20044f82b2f0a05bc2989abdcb76ff2a2095e9b805010f4d735b6386505"
+  ],
+  "gap": "needs primitive: toxin on hit (Toxic)"
+ },
+ "wh40krp_weapon|Rogue Trader — Into the Storm (Explorer's Handbook)|Deffgun": {
+  "sha256": [
+   "05cf9a28026499a08311766868d2e63fdf30745721d008089b6e86dce6c9635e"
+  ],
+  "gap": "needs primitive: weapon jam"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Destroyer": {
+  "sha256": [
+   "250416e2d4b929a4d6717c2c9db02825d19d3d503ee400a7776beeb8bcb040d2"
+  ],
+  "gap": "needs primitive: area weapon and burning (Flame)"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Deuce Pistol": {
+  "sha256": [
+   "4ca506ca35d29223a71333e125d1b33a2f45b0d5b2ae74d9f82b3b874a4c98de"
+  ],
+  "gap": "needs primitive: weapon jam"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Devil’s Kiss": {
+  "sha256": [
+   "7a5c9f23bf47f1f5201fe3d1857d8bee1e3e4cc844c85a520b42bacf2a42fae5"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Digi-flame": {
+  "sha256": [
+   "f8d9db9224d71569d35ab80e2a44caeab83c74be00420cf0d7710bb32db77008"
+  ],
+  "gap": "needs primitive: area weapon and burning (Flame)"
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Digi-melta": {
+  "sha256": [
+   "226bcb73f825a1554e563c59da6f7ca8bdf7c16e78fafcb377c0b1f37a8a8659"
+  ],
+  "gap": "needs primitive: reload taking a Full Action or more",
+  "note": "no Melta quality in its Special cell; the name alone does not state the rule"
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Digi-needler": {
+  "sha256": [
+   "733fd56cf003565d7a48287d288fa78703cd453c35edc83d1d08d7c3151a13b7"
+  ],
+  "gap": "needs primitive: toxin on hit (Toxic)"
+ },
+ "wh40krp_weapon|Dark Heresy — Ascension|Digital Explosive": {
+  "sha256": [
+   "f588a9a31fdbcb7bc20550531d73a2c7a2a92679396c8f8f1cbd242b0a231db1"
+  ],
+  "gap": "needs primitive: area weapon (Blast)"
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Fate|Dispersion Shield": {
+  "sha256": [
+   "8488df06e8d73f637eef81d907a2ff516fe25eeba0b209b99f5acfa38ca93758"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Rogue Trader — Into the Storm (Explorer's Handbook)|Disposable Handgun": {
+  "sha256": [
+   "50912c42759b703c6ecab3194dba030e31631d224d65981c226ab9465f67e523"
+  ],
+  "gap": "needs primitive: weapon jam"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Double Flail": {
+  "sha256": [
+   "e3d56ce22525e9d05257c745b09d95c153c8099ea16de28d786cbc5444b68e23"
+  ],
+  "gap": "needs primitive: unparryable attack (Flexible)"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Drive Nailer": {
+  "sha256": [
+   "360e4846589050bdd17f48e52c118adb6e219cbaf28bba690785ced8197ea7bd"
+  ],
+  "gap": "needs primitive: automatic fire (degrees of success)"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Duelling Las": {
+  "sha256": [
+   "3ec7c2744f6c46ae2d8b0ac7f50d80dff07523ab130e754d71c63b952976e1aa"
+  ],
+  "gap": "needs primitive: reload taking a Full Action or more"
+ },
+ "wh40krp_weapon|Deathwatch — First Founding|Duelling Tulwar": {
+  "sha256": [
+   "de6560d1bea6a906a139e44bb301e099d7e2352d2c1031ff46f37ed64b630315"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Dark Heresy — Blood of Martyrs|Ecclesiarchy Corsesque": {
+  "sha256": [
+   "687ba306140206383c2017dae99b829a4a97e35fbe66cfb0d6951cde24564859"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Rogue Trader — Hostile Acquisitions|Eldar Biting Blade": {
+  "sha256": [
+   "86290064a9d45b9a5b0818ed77312ad679f91433c4122108c9a1e1aa6f2bbe64"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Rogue Trader — Hostile Acquisitions|Eldar Mirrorswords": {
+  "sha256": [
+   "8a6e86739105e1aa66879a7c8ded490590832a47ff38f9a02f96e84963314645"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Electro-Flail": {
+  "sha256": [
+   "002b02e07ff340fecbacfd1eeee8cbe8b2eb3caee79722eb1affdba4441606db"
+  ],
+  "gap": "needs primitive: unparryable attack (Flexible)"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Electro-Flail": {
+  "sha256": [
+   "e9a49d62e09667abc542900a8af949be0293649ee0aee76aa227e02d277a90a3"
+  ],
+  "gap": "needs primitive: unparryable attack (Flexible)"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Emperor’s Whisper": {
+  "sha256": [
+   "bd5f14c03b5605ec4762af027af2ba4fe70285fd752038be66d0d3d2521b566b"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Dark Heresy — The Radical's Handbook|Empyric Conduit Blade": {
+  "sha256": [
+   "8b52362a72588b6040b94d0de71568a78e92e00bc2475959373c3428bc76a500"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Energy Blade": {
+  "sha256": [
+   "4209356d3d5e9f29834eef91627c4d13f147e55a18e5ae6a8ae42f8a4af2fd6e"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Eviscerator": {
+  "sha256": [
+   "1162698cc0dea78db03ea7f7d8bf6c2c1f2bc6207e2f94f5df02174281758489"
+  ],
+  "gap": "needs primitive: degrees-of-success riders (Razor Sharp doubles Pen)"
+ },
+ "wh40krp_weapon|Dark Heresy — Ascension|Executor Pistol (Needle)": {
+  "sha256": [
+   "5a5d63c0bc35c3b617d9ef0887842f6b5c9c461d32a514dee30d4366b03aa25c"
+  ],
+  "gap": "needs primitive: toxin on hit (Toxic)"
+ },
+ "wh40krp_weapon|Dark Heresy — Ascension|Exitus Rifle": {
+  "sha256": [
+   "051af497f9a6b75821a620177ac1fb950b1a40ea9a010c17e9aaf5152e604c81"
+  ],
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 2,
+   "kept": [
+    "accurate"
+   ],
+   "damage_type": "I",
+   "pen": 9,
+   "primitive": false,
+   "braced": false,
+   "drop_lowest": 0,
+   "ranged": true,
+   "strength_bonus": false,
+   "range_m": 200
+  },
+  "omitted": [
+   "the export's 'Melta Weapons' line is the next table section's heading, not a quality of this rifle",
+   "Best craftsmanship, telescopic sight, silencer and selector switch",
+   "one round loaded as a Half Action (special-issue ammunition)"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Fallen Magos Power Axe": {
+  "sha256": [
+   "52709e4cf85b3951926d1bf1d6f82643b2cf37ba66ee1385f09767f587715aa8"
+  ],
+  "gap": "needs primitive: weapon destruction on parry (Power Field)"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Fang Dagger": {
+  "sha256": [
+   "042a9a263f2759d2e69ec2a630a64c84edb00cf92726a7e5d2ade8da54e0b7f3"
+  ],
+  "gap": "needs primitive: ignore mundane armour (Warp Weapon)"
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Filament": {
+  "sha256": [
+   "5d5bf4ef2df309d76f8829d36d30be958d5e35dc78a0de832270c100d5c51a0b"
+  ],
+  "gap": "needs primitive: area weapon (Blast)"
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Fire Bomb": {
+  "sha256": [
+   "0f7bb8a9972e715719b8bad0f6d912ee448df0b80edd0d691d3b119e6a8a3a89"
+  ],
+  "gap": "needs primitive: area weapon (Blast)"
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Fire Bomb Grenade": {
+  "sha256": [
+   "b2f8f5b1c979c8ac9e7dcd9d9c39b22f3fa53431736f4e5ebbf2ac6523efff7e"
+  ],
+  "gap": "needs primitive: area weapon (Blast)"
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Blood|Firestorm Blade (Ranged)": {
+  "sha256": [
+   "83016096c148ec54721dbd8924087df20508de5750825cb535f90fdddf6792a3"
+  ],
+  "gap": "needs primitive: area weapon and burning (Flame)"
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Flail": {
+  "sha256": [
+   "ccff47abba3462bbf8153dcaf45c90a2540582bc12e6ad6b6f24c44632160406"
+  ],
+  "gap": "needs primitive: unparryable attack (Flexible)"
+ },
+ "wh40krp_weapon|Dark Heresy — Blood of Martyrs|Flame Hammer": {
+  "sha256": [
+   "01e1b3b9dadec5aaf7dd4f984ba4f9289ac97c8c41b93e7757b7c82e0c6b44dd"
+  ],
+  "gap": "needs primitive: weapon cannot parry (Unwieldy)"
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Flamer": {
+  "sha256": [
+   "1c3ea6ccf16467a1fa7d64b1ac1f0a1d1df09e6374a77f573a6995ffe0c1ce0e"
+  ],
+  "gap": "needs primitive: area weapon and burning (Flame)"
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Flamer (Mezoa)": {
+  "sha256": [
+   "aeb805b12905b3d29f2f7a16cf9f528a0b6f1e47167a1b9af61216f2c19a26f7"
+  ],
+  "gap": "needs primitive: area weapon and burning (Flame)"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Flensing Blade": {
+  "sha256": [
+   "0318e99344368b88a45a008326d253f4deea5c054a723cbd17dffee63c058e92"
+  ],
+  "gap": "needs primitive: degrees-of-success riders (Razor Sharp doubles Pen)"
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Flintlock Musket": {
+  "sha256": [
+   "f554ddde9e2097a3fe9df57a184a72c9262b80fce369f6c8c26225500c0f3969"
+  ],
+  "gap": "needs primitive: weapon jam"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Flintlock Musket": {
+  "sha256": [
+   "1a05b83a1801a0e759a9f60d29a2605a997786188f2377281b6fa502576b9a38"
+  ],
+  "gap": "needs primitive: weapon jam"
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Flintlock Pistol": {
+  "sha256": [
+   "f1d3591fd03905ac97e769f0009008d0a52fd9246ed8275d267f03b5b75c14fd"
+  ],
+  "gap": "needs primitive: weapon jam"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Flintlock Pistol": {
+  "sha256": [
+   "1154be60d61d403ce6af49155e47ea038b1200ac558468b66a8443de4462110d"
+  ],
+  "gap": "needs primitive: weapon jam"
+ },
+ "wh40krp_weapon|Only War — Hammer of the Emperor|Force Dagger": {
+  "sha256": [
+   "8d4ea57b0970971f9bc51392483443f9f46df6ce8ee9ef074bd904080b2069c4"
+  ],
+  "gap": "needs primitive: psychic channelling (Force)"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Force Scythe": {
+  "sha256": [
+   "e44fd68edac8a4ec7258199b3011e68d6dd819219803f4ec9fc667745b574e9c"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Force Staff": {
+  "sha256": [
+   "f00683477e22f148076387d982ab03bf206105ccddd1ccbefc4eb77e2c407699"
+  ],
+  "gap": "needs primitive: psychic channelling (Force)"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Force Staff": {
+  "sha256": [
+   "613622c5e8007968bbc3d759008883eb5a04b70cdbf3cb3f6931b57aa3642532"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Force Staff": {
+  "sha256": [
+   "d3313af6540fb55b39bbc6a6b1d83bcdc5dde45dea8af3c8d6270265146c3b63"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Force Sword": {
+  "sha256": [
+   "e58534771e9291310ef2b2cdb8cd813c6456e0dd72318708ab4196fe8621b6d9"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Force Sword": {
+  "sha256": [
+   "d9968af1cdbab16a696a061b532eab62423d0d15b789391584e617bb3579206a"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Force Sword": {
+  "sha256": [
+   "024c74bfcb29c33820f4497f076b4aad558ae0df9a4d532186f43006a8a14a13"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Rogue Trader — Hostile Acquisitions|Foul Sceptre": {
+  "sha256": [
+   "414c7de68c095a744cc53bdd028b3f0cc4e0b689ed74bfa7a0e4f0c7b2d85289"
+  ],
+  "gap": "needs primitive: fire every other round (Recharge)"
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Fractal Blade": {
+  "sha256": [
+   "1ac83172eb1f8fbb67a187d3f7a8d6a9480b2fe26c42496d03ac3375042aaccd"
+  ],
+  "gap": "needs primitive: weapon destruction on parry (Power Field)"
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Frag": {
+  "sha256": [
+   "97e23e153cf6db6d4a316afcb199191af84cc96f4884d302b8b608b1a1df7e44"
+  ],
+  "gap": "needs primitive: area weapon (Blast)"
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Frag Grenade": {
+  "sha256": [
+   "c7640b4bee648bcb76f690157d01eb086edc93b62b67ba4a4199985eb825822b"
+  ],
+  "gap": "needs primitive: area weapon (Blast)"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Frozen Shard": {
+  "sha256": [
+   "a66dd1f9178a5634c35794b2944912e78bfe41c9fe8683103798074605cd59e9"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Galvian Needler": {
+  "sha256": [
+   "a3c7e068c7953551a52df1cfc3961c35c6380483300622587b3493743757aeff"
+  ],
+  "gap": "needs primitive: toxin on hit (Toxic)"
+ },
+ "wh40krp_weapon|Dark Heresy — The Radical's Handbook|Garrotte": {
+  "sha256": [
+   "7aec655b248b5695e1dca287da1e784f5b613ff9267b923573fca53fa211799e"
+  ],
+  "gap": "needs primitive: unparryable attack (Flexible)"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Gas Torch": {
+  "sha256": [
+   "f84a8093543c122228eca5b36081ab623ce1112954bd4706f9d82334031b19cd"
+  ],
+  "gap": "needs primitive: area weapon and burning (Flame)"
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Fate|Gauntlet of Fire (Melee)": {
+  "sha256": [
+   "1c95a482230395c5878ccf8d680bcec9f133826a3e14e403305fecbd5d8622fc"
+  ],
+  "gap": "needs primitive: area weapon and burning (Flame)"
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Fate|Gauntlet of Fire (Ranged)": {
+  "sha256": [
+   "214b8d822fcde51454b732bc06c05be0f4547ddb9017ff155a0ab28f289537d0"
+  ],
+  "gap": "needs primitive: area weapon and burning (Flame)"
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Geode": {
+  "sha256": [
+   "acb52b8a87dfe7f95a7bd182c9f7cca9e067f56a304b4cbdc3b92ac30e8f400e"
+  ],
+  "gap": "needs primitive: area weapon (Blast)"
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Excess|Ghibelline Howler Rifle": {
+  "sha256": [
+   "7de42bb49729070874b00026214e263961380e5a8c5de76e1a32e72066af9d5c"
+  ],
+  "gap": "needs primitive: stun on hit (Concussive)"
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Excess|Ghibelline Hyperwave Clarion Cannon": {
+  "sha256": [
+   "2a7e4ba7c04cc2e86c8101ffc9ff47063fdbc13aa376281f81b5aa90ebcd63d7"
+  ],
+  "gap": "needs primitive: stun on hit (Concussive)"
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Excess|Ghibelline Shrieking Pistol": {
+  "sha256": [
+   "17278b18e6fe7c71b2d541b9e1c18b9273c8ee2d9869ec4f05cc3959855a543c"
+  ],
+  "gap": "needs primitive: stun on hit (Concussive)"
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Ghost Sword": {
+  "sha256": [
+   "fb5e0d25f877577f896a335c9331273194c321513295108ba384713463c78a75"
+  ],
+  "gap": "needs primitive: weapon destruction on parry (Power Field)"
+ },
+ "wh40krp_weapon|Deathwatch — First Founding|Glaive Encarmine": {
+  "sha256": [
+   "c1b6e52938ffe967630931acf6ca20f5873930a28cfc3216d5ff5684a0988bd8"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Dark Heresy — Blood of Martyrs|Godwyn-De'az Storm Bolter": {
+  "sha256": [
+   "b548be4603d616966dcef78bf796345462a7d7e793a64e7e47d8a117f4dded25"
+  ],
+  "gap": "needs primitive: two hits per success (Storm)"
+ },
+ "wh40krp_weapon|Dark Heresy — The Radical's Handbook|Gore Thirster": {
+  "sha256": [
+   "d95b63568e0742fb84a553bc90685c7a73085a2abbc11b3aebda586f0886dec8"
+  ],
+  "gap": "needs primitive: daemon weapon qualities (Hell Spite, Life Bane, Demand for Blood)"
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Great Weapon": {
+  "sha256": [
+   "b35726e09397edaffc7cef9074e400f12d7fc904a7994ab381af6de784cccede"
+  ],
+  "gap": "needs primitive: weapon cannot parry (Unwieldy)"
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Great Weapon": {
+  "sha256": [
+   "73b637ca5a80eca30b1f9b6d47be8287741d9f90cc56f01944648317db858e89"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Great Weapon": {
+  "sha256": [
+   "1391ce3250ada09c295b33587e2a6bee224d1f6b2b35a3243f9a8a6ac8d0f199"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Great Weapon": {
+  "sha256": [
+   "771f23088a3fa487eaaff67d41420a768ead2767992c7d5a4990104c980a13a1"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Groxwhip": {
+  "sha256": [
+   "c32f71a0bff79d68fe192a290f35f9c992890c1b8fec5af99bd171085daadd90"
+  ],
+  "gap": "needs primitive: unparryable attack (Flexible)"
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Groxwhip": {
+  "sha256": [
+   "e2f5440f67382c59cda599c9dacdea02fc67d3e9eaa0296ce4c35b3c0f48dd63"
+  ],
+  "gap": "needs primitive: unparryable attack (Flexible)"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Guard Shield": {
+  "sha256": [
+   "b2548b2e13eac9c83beda735f3b47e173e8f667be828769e65aa8164aaafb208"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Hack Shotgun": {
+  "sha256": [
+   "9f9c6769cfe0365c34fe254bac65162644f2fe7591f1f0ef4c2719e37a71e5a6"
+  ],
+  "gap": "needs primitive: range-dependent damage (Scatter)"
+ },
+ "wh40krp_weapon|Only War — Hammer of the Emperor|Hades Assault Flamer": {
+  "sha256": [
+   "e38a6652b717fc9c619de9629c6d1c2972a36e4da299462bfd30b477e9690aab"
+  ],
+  "gap": "needs primitive: area weapon and burning (Flame)"
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Hammer": {
+  "sha256": [
+   "1dad0074321c61e1f24f51345b050265d23489c3e5a049140ef45229fe3a0bb9"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Hammer": {
+  "sha256": [
+   "0b7edd82aa872e6ca74c0128b940faf850a22d433b9e827e2ee5d1b682cd3562"
+  ],
+  "gap": "needs primitive: d100 Parry test modifier"
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Hand Bow": {
+  "sha256": [
+   "c237ac0337b99d9409f3884e3333f36d708f6c6404b959ba9c02094828735cf9"
+  ],
+  "gap": "needs primitive: damage die cap (Primitive X)"
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Hand Cannon": {
+  "sha256": [
+   "a6ba2a0d4cb7997ecb0c78cf36b4ad47822ace444128c05360802481d9fa9b43"
+  ],
+  "gap": "needs primitive: one-handed recoil penalty on the attack test (-10 Ballistic Skill unless fired two-handed or with a Recoil Glove)"
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Hand Cannon": {
+  "sha256": [
+   "4c8156ef786c3c22aaa084b465a9c02112ed0867d668ecf1c8e9c79ff7739b0b"
+  ],
+  "gap": "needs primitive: one-handed recoil penalty on the attack test (-10 Ballistic Skill unless fired two-handed or with a Recoil Glove)"
  }
 }
