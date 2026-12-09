@@ -152,7 +152,7 @@
   "sha256": "c8f2fc4d3d9716f0f70404d8d2f82f57490277e890cf11eb80bdbcc5effbd70e"
  },
  "maneuver|Tome of Battle|Flame’s Blessing": {
-  "gap": "needs primitive: energy resistance as an effect",
+  "gap": "needs primitive: Tumble ranks on the sheet (fire resistance 5, 10 or 20 by ranks) and energy immunity at 19 ranks",
   "sha256": "a04c55e9bc88a96434f147162250035775f468b644f490d71a4ebe36ffe179a7"
  },
  "maneuver|Tome of Battle|Flanking Maneuver": {
@@ -554,10 +554,6 @@
  "mystery|Tome of Magic (Shadow Magic)|Shadow Evocation, Greater": {
   "gap": "needs primitive: altering, copying or dispelling other spells",
   "sha256": "912e151f53218374e42eb36708d20071d419c0b9069e61030a328d7aaef260f2"
- },
- "mystery|Tome of Magic (Shadow Magic)|Shadow Investiture": {
-  "gap": "needs primitive: energy resistance or immunity as an effect (cold 15; evasion and seeing in darkness ride with it)",
-  "sha256": "5cde3866767b2ff68090b9ed1479f71f9ee692bb5652430715e14cdf25cd8c0f"
  },
  "mystery|Tome of Magic (Shadow Magic)|Shadow Plague": {
   "gap": "source: the text defers to another spell's text (incendiary cloud, as cold)",
@@ -1371,12 +1367,8 @@
   "gap": "needs primitive: healing an ally by touch while taking half the amount as damage",
   "sha256": "f089c69d6f0e397918cb4fae48b65a2e4e44c6a2b3543ada6892feb869a5dae6"
  },
- "power|Expanded Psionics Handbook|Energy Adaptation": {
-  "gap": "needs primitive: energy resistance as an effect (resist 10 acid, cold, electricity, fire and sonic, 20 at 9th and 30 at 13th manifester level)",
-  "sha256": "b467456ea3aacb129fc1a3b80af9333c9794127ad746908a7b062a0d5e789899"
- },
  "power|Expanded Psionics Handbook|Energy Conversion": {
-  "gap": "needs primitive: energy resistance as an effect, storing the damage resisted for later rays of that damage",
+  "gap": "needs primitive: storing the energy damage resisted for later rays of that damage",
   "sha256": "84b77d2adfdd021ce05428640f5f2a9d809a6e4ccc4ffa5b1ce242ba6ac8d6af"
  },
  "power|Expanded Psionics Handbook|Energy Retort": {
@@ -1386,10 +1378,6 @@
  "power|Expanded Psionics Handbook|Energy Wall": {
   "gap": "needs primitive: a wall of energy (2d6 within 10 ft. and 1d6 to 20 ft. of one side each round, 2d6 + level to those passing through)",
   "sha256": "70e218d769e81a6a8c8623952e4d766a98d40ef6d781fdea99ef66f8a86913c9"
- },
- "power|Expanded Psionics Handbook|Enerqu Adaptation, Specified": {
-  "gap": "needs primitive: energy resistance as an effect (resist 10 against one chosen energy type)",
-  "sha256": "7dc18d41a1dbe63ad70f5a24dd303ee735219c76c2edc090cbf5a02704d50fa4"
  },
  "power|Expanded Psionics Handbook|Eradicate Invisibility": {
   "gap": "needs primitive: ending invisibility on every creature in a burst (Reflex negates)",
@@ -1979,14 +1967,6 @@
   "gap": "needs primitive: skill, utility or out-of-combat benefit",
   "sha256": "f7487bde7c063bc4e45c7da7ff4ecdc3e83fe7b82bf6022bcf760482a494fa5b"
  },
- "soulmeld|Magic of Incarnum|Flame Cincture": {
-  "gap": "needs primitive: energy resistance or immunity as an effect",
-  "sha256": "85a8247aa47d307847c88326b3eb101f93d34e3ce9ac740bc665addbb66d3a3d"
- },
- "soulmeld|Magic of Incarnum|Frost Helm": {
-  "gap": "needs primitive: energy resistance or immunity as an effect",
-  "sha256": "51436a0a48e81054c5ab66bac0a48e9034fcf1616545039095010b610db96f09"
- },
  "soulmeld|Magic of Incarnum|Girallon Arms": {
   "gap": "needs primitive: lasting natural attack or weapon enchantment",
   "sha256": "5be63fabb515da49cff85e1b0238b84c103b3112978ffef7c717be287549c8ab"
@@ -2051,10 +2031,6 @@
   "gap": "needs primitive: lasting natural attack or weapon enchantment",
   "sha256": "ce345f5784c313d6e41c1d9e4923642c5689e86dd976868f0ccbe17905d388a7"
  },
- "soulmeld|Magic of Incarnum|Necrocarnum Vestments": {
-  "gap": "needs primitive: energy resistance or immunity as an effect",
-  "sha256": "694b7fb98f9b4d15f67643108fdbd250e1e1a5954d1c673c53bf2e9c3aaefc22"
- },
  "soulmeld|Magic of Incarnum|Necrocarnum Weapon": {
   "gap": "needs primitive: skill, utility or out-of-combat benefit",
   "sha256": "e1d023209a0e9449ef5e8e9a7d0dbfd6090bdc8bd65942ae3a916a30c791e356"
@@ -2064,7 +2040,7 @@
   "sha256": "d5463d2b4aac1ff96a6ac9728b05cba8502ed4de959164880197f82ef03dd02a"
  },
  "soulmeld|Magic of Incarnum|Planar Chasuble": {
-  "gap": "needs primitive: energy resistance or immunity as an effect",
+  "gap": "needs primitive: energy type chosen by the incarnate's alignment (resistance 10 + 5 per essentia)",
   "sha256": "55acd60af53fbffde11ba35b4f447ad3f6f875dacda5e55ddecc440718f7c132"
  },
  "soulmeld|Magic of Incarnum|Planar Ward": {
@@ -2135,10 +2111,6 @@
   "gap": "needs primitive: lasting natural attack or weapon enchantment",
   "sha256": "8b8b7be8a4ec178170df6d43979de9a520d7903730ac4f82d9a22073ffd1af7d"
  },
- "soulmeld|Magic of Incarnum|Urskan Greaves": {
-  "gap": "needs primitive: energy resistance or immunity as an effect",
-  "sha256": "69f271f9312300aee6402c5c721be321ff4da58672bc6aa4411eaf96016f9d44"
- },
  "soulmeld|Magic of Incarnum|Vitality Belt": {
   "gap": "needs primitive: skill, utility or out-of-combat benefit",
   "sha256": "306999ec320611add2ed50417e84bb4e8befa16f4520d919d30143bb458533f8"
@@ -2199,12 +2171,8 @@
   "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
   "sha256": "c4b03422fa21baba69bc5a7c5e934262576912e72c28ffd6333ac877da9fa371"
  },
- "utterance|Tome of Magic (Truename Magic)|Energy Negation": {
-  "gap": "needs primitive: energy resistance or immunity as an effect",
-  "sha256": "4fcc6650b14b4d49ef01e17d765f60ea591e96d7706e53c09d9fa9d2c71906e4"
- },
  "utterance|Tome of Magic (Truename Magic)|Energy Negation, Greater": {
-  "gap": "needs primitive: energy resistance or immunity as an effect",
+  "gap": "needs primitive: energy immunity as an effect",
   "sha256": "10e15b9ec46b52eb4552829cf6b3c44291cfd80f7d51d89d461ad2fa7a11a7cd"
  },
  "utterance|Tome of Magic (Truename Magic)|Energy Vortex": {

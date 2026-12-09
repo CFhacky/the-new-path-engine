@@ -481,9 +481,13 @@ fn mod_stat(stat: &str) -> R<()> {
         || TEST_STATS.iter().any(|p| stat.strip_prefix(p).and_then(|t| t.strip_prefix('.')).is_some_and(test_name))
         || SPELL_STATS.iter().any(|p| spell(p))
         || stat.strip_prefix("overcome.").is_some_and(|p| DR_PROPERTIES.contains(&p))
-        || stat.strip_prefix("aligned_d6.").is_some_and(|p| ALIGNMENT_COMPONENTS.contains(&p));
+        || stat.strip_prefix("aligned_d6.").is_some_and(|p| ALIGNMENT_COMPONENTS.contains(&p))
+        || stat.strip_prefix("resist.").is_some_and(|p| RESIST_ENERGIES.contains(&p));
     if known { Ok(()) } else { unsupported(format!("modifier stat {stat}")) }
 }
+/// abilities.RESIST_ENERGIES (ENERGY_RESIST_MOD): the energy types a
+/// "resist.<type>" modifier names.
+const RESIST_ENERGIES: &[&str] = &["acid", "cold", "electricity", "fire", "sonic"];
 /// abilities.SPELL_STATS: a caster's modifiers to the save DC and to the
 /// caster level check against spell resistance of effects that carry
 /// "spell" tags; "<stat>.<tag>" applies to effects with that tag.
@@ -4140,6 +4144,28 @@ impl Turn {
     /// modifiers, consolidated by bonus type.
     fn mod_sum(&self, k: usize, stat: &str) -> i64 {
         mod_total(self.s["units"][k]["mods"].as_array().into_iter().flatten().filter(|m| m["stat"] == stat))
+    }
+    /// abilities.Turn.resistance (ENERGY_RESIST_MOD): k's resistance to one
+    /// damage kind, its card's entry raised to its highest "resist.<kind>"
+    /// modifier; "immune" stays immune.
+    fn resistance(&self, k: usize, kind: &str) -> Value {
+        let card = self.sheets[k]["card"].get("resistance").and_then(|r| r.get(kind)).cloned().unwrap_or(json!(0));
+        if card == json!("immune") || !RESIST_ENERGIES.contains(&kind) {
+            return card;
+        }
+        let stat = format!("resist.{kind}");
+        let best = self.s["units"][k]["mods"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter(|m| m["stat"] == stat.as_str())
+            .filter_map(|m| m["value"].as_i64())
+            .max();
+        match (card.as_i64(), best) {
+            (Some(c), Some(b)) => json!(c.max(b)),
+            (None, Some(b)) => json!(b),
+            _ => card,
+        }
     }
     /// abilities.Turn.dr_parts: k's DR against a strike with DR properties
     /// props, less every entry they overcome (DR_BYPASS), and those entries.
@@ -8869,7 +8895,7 @@ impl Turn {
                 let mut resistance = if truthy(e.get("bypass").unwrap_or(&Value::Null)) {
                     json!(0)
                 } else {
-                    self.sheets[j]["card"].get("resistance").and_then(|r| r.get(kind)).cloned().unwrap_or(json!(0))
+                    self.resistance(j, kind)
                 };
                 if resistance == json!("immune") && truthy(e.get("ignore_immunity").unwrap_or(&Value::Null)) {
                     resistance = json!(0);
@@ -10443,7 +10469,7 @@ impl Turn {
                 let resistance = if self.mod_sum(j, "sovereignty") != 0 && kind != "force" {
                     json!("immune")
                 } else {
-                    card.get("resistance").and_then(|r| r.get(kind)).cloned().unwrap_or(json!(0))
+                    self.resistance(j, kind)
                 };
                 let applied = self.typed(packet, &resistance)?;
                 x.insert("base_packet".into(), json!({"kind": kind, "raw": packet, "applied": applied}));
@@ -10497,7 +10523,7 @@ impl Turn {
                     let kind = part["kind"].as_str().unwrap_or("").to_string();
                     let rolled = self.roll_value(&part["value"])?;
                     let raw = 0.max(rolled - (beyond_close && n == 0 && first > 0) as i64);
-                    let mut resistance = card.get("resistance").and_then(|r| r.get(&kind)).cloned().unwrap_or(json!(0));
+                    let mut resistance = self.resistance(j, &kind);
                     if kind == "electricity" && resistance == json!("immune") && e.get("bypass_electric") == Some(&json!(true)) {
                         resistance = json!(0);
                     }

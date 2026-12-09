@@ -1,6 +1,6 @@
 {
  "epic_item|Epic Level Handbook|Acid warding": {
-  "gap": "needs primitive: energy resistance modifier (absorbs 50 acid per round)",
+  "gap": "needs primitive: energy absorption per round or up to a total (3.0 elemental resistance) (the first 50 acid damage each round)",
   "sha256": "d1c7cd703ad91e9fd4c4d4857afc41d6f05d54fa9d7e017b6c7614ec2a891bc9"
  },
  "epic_item|Epic Level Handbook|Acidic blast": {
@@ -119,7 +119,7 @@
   "sha256": "7d54469498e96d3ca0c26ed77e83f211d644f5292a90d1af51589087683f1557"
  },
  "epic_item|Epic Level Handbook|Cold warding": {
-  "gap": "needs primitive: energy resistance modifier (cold; the number is unreadable in the Codex row, the alternate ELH scans and the PDF text layer)",
+  "gap": "needs primitive: energy absorption per round or up to a total (3.0 elemental resistance) (cold; the number is unreadable in the Codex row, the alternate ELH scans and the PDF text layer)",
   "sha256": "e7b48d77414b90ec16c77c9789983addbc81bd0ea368849f2b53b995ac83d67b"
  },
  "epic_item|Epic Level Handbook|Distant shot": {
@@ -308,7 +308,7 @@
   "sha256": "5b998fc9cea1ecceb2c6b49cedb0ba92ca70a03e5cd44f8635ec2c347909e94d"
  },
  "epic_item|Epic Level Handbook|Fire warding": {
-  "gap": "needs primitive: energy resistance modifier (fire; the number is unreadable in the Codex row, the alternate ELH scans and the PDF text layer)",
+  "gap": "needs primitive: energy absorption per round or up to a total (3.0 elemental resistance) (fire; the number is unreadable in the Codex row, the alternate ELH scans and the PDF text layer)",
   "sha256": "19ac062f7d06f5c7b43888e646011e2aa1180e807a1eb5e67b8bbd4d5695d372"
  },
  "epic_item|Epic Level Handbook|Fortification": {
@@ -653,7 +653,7 @@
   "sha256": "829a86177101c363b645059a8b88522bc5dc95985c0a7f30addb969db270893a"
  },
  "epic_item|Epic Level Handbook|Sonic warding": {
-  "gap": "needs primitive: energy resistance modifier (sonic; the number is unreadable in the Codex row, the alternate ELH scans and the PDF text layer)",
+  "gap": "needs primitive: energy absorption per round or up to a total (3.0 elemental resistance) (sonic; the number is unreadable in the Codex row, the alternate ELH scans and the PDF text layer)",
   "sha256": "f1e02eda058d2a5266e2356fbfbc45f76624743bf4c5beac615fc977ce830908"
  },
  "epic_item|Epic Level Handbook|Souldrinker": {
@@ -771,7 +771,7 @@
   "sha256": "5068d66fc531942b91a00e22d62dc3f172f169cadb67d06eca310054c7f5cbaa"
  },
  "epic_item|Epic Level Handbook|Stormbrand": {
-  "gap": "source: weapon base unreadable in the Codex row, the alternate ELH scans and the PDF text layer; needs primitive: energy resistance modifier",
+  "gap": "source: weapon base unreadable in the Codex row, the alternate ELH scans and the PDF text layer",
   "sha256": "fc483ca59368141b8dc0874e91518e92a1812782e3f77dbf5c297761edd92bf8"
  },
  "epic_item|Epic Level Handbook|The path": {
@@ -799,7 +799,7 @@
   "sha256": "69fd9609232b53348a44512f040dfe2950073e6627c2c60a13c233729c9f5b60"
  },
  "epic_item|Epic Level Handbook|Universal elemental resistance, major": {
-  "gap": "needs primitive: energy resistance modifier",
+  "gap": "needs primitive: energy absorption per round or up to a total (3.0 elemental resistance)",
   "sha256": "62ff73a75193e45ed9b1f4b4d80ebad721ea7e77298bac78b95aa0784bf06718"
  },
  "epic_item|Epic Level Handbook|Virtuous good": {
@@ -3760,7 +3760,7 @@
   "enhancement": 3,
   "kind": "weapon",
   "omitted": [
-   "fire shield (chill), 1/day, full-round (needs primitive: damage to a creature that strikes the wearer; needs primitive: energy resistance modifier)",
+   "fire shield (chill), 1/day, full-round (needs primitive: damage to a creature that strikes the wearer; needs primitive: half damage from one energy type)",
    "hardness 15, 30 hp (needs primitive: object hardness (sunder))"
   ],
   "params": {
@@ -6415,7 +6415,7 @@
   "sha256": "a090cf37c36cc3b75cf257e80f53b6df55ed12524ef1107860aef3d3079d5d8c"
  },
  "magic_item|Arms and Equipment Guide|Saddle of Weather Protection": {
-  "gap": "spell Protection from Elements: needs primitive: energy resistance modifier",
+  "gap": "spell Protection from Elements: needs primitive: energy absorption per round or up to a total (3.0 elemental resistance)",
   "sha256": "144400d19adfcec530bfabe2fc75afce579e241bb3591d0f67bdba745414e0b4"
  },
  "magic_item|Arms and Equipment Guide|Saddle of the Pegasus": {
@@ -8211,7 +8211,7 @@
   "sha256": "7cab615df1ebe3b0fb63b5bad413e19436712370bbe85d7bfcf1c05b00d05079"
  },
  "magic_item|Arms and Equipment Guide|Universal Elemental Resistance, Minor": {
-  "gap": "needs primitive: energy resistance modifier",
+  "gap": "needs primitive: energy absorption per round or up to a total (3.0 elemental resistance) (15 per round of each energy type)",
   "sha256": "4817fd59e375bf5a6794fe69be0e9d8d4d143ebba5ef44ac14cef5b83d038a95"
  },
  "magic_item|Arms and Equipment Guide|Vampire Hunter": {
@@ -12322,14 +12322,16 @@
  },
  "magic_item|Magic Item Compendium|Angelhelm": {
   "derive": {},
-  "kind": "spell",
+  "kind": "activated+spell",
   "omitted": [
    "only a good wearer benefits (the sheet equips it only for one)",
    "melee attacks count as good-aligned against DR (needs primitive: alignment for melee attacks only)",
    "dispel evil, DC 17 (needs primitive: dispelling)",
-   "resist energy, acid or cold (needs primitive: energy resistance modifier)"
+   "resist energy as the spell at the row's caster level 9: resistance 20 to acid or cold, the sheet's kind"
   ],
-  "params": {},
+  "params": {
+   "kind": "fire"
+  },
   "pools": {
    "cx_angelhelm": {
     "max": 1,
@@ -12349,6 +12351,23 @@
      }
     ],
     "living_self": true,
+    "manual": true,
+    "time": "main"
+   },
+   "Resist Energy": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_angelhelm": 1
+    },
+    "effects": [
+     {
+      "group": "cx.angelhelm.resist",
+      "op": "mod",
+      "stat": "resist.$kind",
+      "until": "encounter",
+      "value": 20
+     }
+    ],
     "manual": true,
     "time": "main"
    }
@@ -13769,7 +13788,7 @@
   "sha256": "e8b09fbae9d3287ff35ad424e8407ae242427f5bb9adb766fd6dc5a3078cbd6c"
  },
  "magic_item|Magic Item Compendium|Burning Veil": {
-  "gap": "needs primitive: energy resistance modifier",
+  "gap": "needs primitive: item set bonus (the resistances belong to the full set); damage to a foe already damaged by your spell",
   "sha256": "5fd7f7ceb8afe9f3355bf0fe54037c714e2b0a66c3fce00d886a5d543387c2b4"
  },
  "magic_item|Magic Item Compendium|Caa Troll Gut Rope": {
@@ -13950,7 +13969,7 @@
   "sha256": "cf65c541b1214aac76356964426e1f8387ec860081f5439ba9cd9f0c0341b828"
  },
  "magic_item|Magic Item Compendium|Clasp Of Energy Protection": {
-  "gap": "needs primitive: energy resistance modifier",
+  "gap": "needs primitive: energy resistance that ends after preventing a daily total (25, 50 or 75)",
   "sha256": "98aba125aeba17bbd271d3c5a9c682cd6565e20aefe27523e674196abc3f106b"
  },
  "magic_item|Magic Item Compendium|Claw Gloves": {
@@ -14046,7 +14065,41 @@
   "sha256": "222dc71df03e22b2dc94432d463717f11fd5d9377a85235a34359ca469e97344"
  },
  "magic_item|Magic Item Compendium|Cloak Of Elemental Protection": {
-  "gap": "needs primitive: energy resistance modifier",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [
+   "an immediate action: taken on your own turn as the swift action",
+   "kind: the energy type the sheet names",
+   "worn for 24 hours before use (the sheet equips it only then)"
+  ],
+  "params": {
+   "kind": "fire"
+  },
+  "pools": {
+   "cx_cloak_of_elemental_protection": {
+    "max": 1,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Elemental Protection": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_cloak_of_elemental_protection": 1
+    },
+    "effects": [
+     {
+      "group": "cx.cloak_of_elemental_protection.resist",
+      "op": "mod",
+      "stat": "resist.$kind",
+      "until": "start",
+      "value": 10
+     }
+    ],
+    "manual": true,
+    "time": "swift"
+   }
+  },
   "sha256": "9578c92b0d9b126c9468d312098b0a4057a1302f39c7f997aa58a25fdc8d474a"
  },
  "magic_item|Magic Item Compendium|Cloak Of Predatory Vigor": {
@@ -14110,7 +14163,7 @@
   "sha256": "4a5ae3f99d7a62c2885760acea7a1b3e9783561b051dfbd91c4a72e7ca322840"
  },
  "magic_item|Magic Item Compendium|Cloudwalker Anklets": {
-  "gap": "needs primitive: air walk (continuous)",
+  "gap": "needs primitive: air walk at the wearer's own speed",
   "sha256": "456d2a25c2e698d4dea306b5559685bdec4afe9d75fd133a4bdc28b0cf12f5bf"
  },
  "magic_item|Magic Item Compendium|Cobra Straps": {
@@ -14164,7 +14217,7 @@
   "sha256": "dfcc47dbf79b3ee47e56a37ddbdfc20a6f63d6fa2e8b100cfb2022f4350a0645"
  },
  "magic_item|Magic Item Compendium|Conduit Rod": {
-  "gap": "needs primitive: energy resistance modifier",
+  "gap": "needs primitive: an increase to an existing energy resistance (+20, stacking) shared with adjacent creatures",
   "sha256": "0f6009f5ceca22e27182eef8f53a8dadacc9cca9bca5d98fe7a4ea9fb1d4bc41"
  },
  "magic_item|Magic Item Compendium|Consumptive": {
@@ -14272,9 +14325,7 @@
  "magic_item|Magic Item Compendium|Crimson Dragonhide Bracers": {
   "derive": {},
   "kind": "worn",
-  "omitted": [
-   "resistance to fire 5 (needs primitive: energy resistance modifier)"
-  ],
+  "omitted": [],
   "params": {},
   "pools": {},
   "rules": {
@@ -14286,6 +14337,13 @@
       "stat": "ac",
       "until": "encounter",
       "value": 1
+     },
+     {
+      "group": "cx.crimson_dragonhide_bracers.resist.fire",
+      "op": "mod",
+      "stat": "resist.fire",
+      "until": "encounter",
+      "value": 5
      }
     ],
     "time": "initial"
@@ -14508,7 +14566,7 @@
   "sha256": "2df05c15394b12fce52aa7db7be281d78b70be323ddc092b913bd147db8f2a83"
  },
  "magic_item|Magic Item Compendium|Daern’S Instant Tent": {
-  "gap": "needs primitive: energy resistance modifier",
+  "gap": "no combat effect: the resistances are the tent's",
   "sha256": "06856f4645f0543848e7ae743160c02c4b63bb53028d19e23029878c6de62040"
  },
  "magic_item|Magic Item Compendium|Dagger Of Defiance": {
@@ -14825,11 +14883,60 @@
   "sha256": "29af975d3fb7124e07b0fe4685243b8775d9174e068ae32af1d6b5422552b3e5"
  },
  "magic_item|Magic Item Compendium|Dragonrider Armor": {
-  "gap": "needs primitive: energy resistance modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "the +1 dragonhide full plate itself (armor item: max Dex and check penalty)",
+   "kind: the energy type the sheet names (the breath weapon's energy of the scales' dragon)",
+   "+5 Ride while riding a dragon (no mounted combat in the engine)",
+   "feather fall when falling more than 5 feet"
+  ],
+  "params": {
+   "kind": "fire"
+  },
+  "pools": {},
+  "rules": {
+   "Dragonrider Armor": {
+    "effects": [
+     {
+      "group": "cx.dragonrider_armor.resist.kind",
+      "op": "mod",
+      "stat": "resist.$kind",
+      "until": "encounter",
+      "value": 10
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "e8cf3af93f70c78b9aad66429aaef7961339a4be568173009158104230fe0489"
  },
  "magic_item|Magic Item Compendium|Dragonscale Cloak": {
-  "gap": "needs primitive: energy resistance modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "only a chaotic evil, neutral evil or chaotic neutral wearer benefits (the sheet equips it only for one)",
+   "kind: the energy type the sheet names: acid, cold, electricity or fire",
+   "relic power: wings and resistance 20 (needs feature: relic divine connection)"
+  ],
+  "params": {
+   "kind": "fire"
+  },
+  "pools": {},
+  "rules": {
+   "Dragonscale Cloak": {
+    "effects": [
+     {
+      "group": "cx.dragonscale_cloak.resist.kind",
+      "op": "mod",
+      "stat": "resist.$kind",
+      "until": "encounter",
+      "value": 5
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "cec2b82dcdca2f60aeda6b86800b0f04c85aa53d99039ff7248d8fe87c5ad5c8"
  },
  "magic_item|Magic Item Compendium|Dragon’S-Eye Amulet": {
@@ -15005,7 +15112,93 @@
   "sha256": "6973dffedb234195e510c850741441cd0c4847dfd50cd2cbab0c3cbd5a42430c"
  },
  "magic_item|Magic Item Compendium|Enduring Amulet": {
-  "gap": "needs primitive: energy resistance modifier",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [
+   "an immediate action: taken on your own turn as the swift action",
+   "endure elements (no combat effect)"
+  ],
+  "params": {},
+  "pools": {
+   "cx_enduring_amulet": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Enduring 1": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_enduring_amulet": 1
+    },
+    "effects": [
+     {
+      "group": "cx.enduring_amulet.resist.cold",
+      "op": "mod",
+      "stat": "resist.cold",
+      "until": "start",
+      "value": 10
+     },
+     {
+      "group": "cx.enduring_amulet.resist.fire",
+      "op": "mod",
+      "stat": "resist.fire",
+      "until": "start",
+      "value": 10
+     }
+    ],
+    "manual": true,
+    "time": "swift"
+   },
+   "Enduring 2": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_enduring_amulet": 2
+    },
+    "effects": [
+     {
+      "group": "cx.enduring_amulet.resist.cold",
+      "op": "mod",
+      "stat": "resist.cold",
+      "until": "start",
+      "value": 15
+     },
+     {
+      "group": "cx.enduring_amulet.resist.fire",
+      "op": "mod",
+      "stat": "resist.fire",
+      "until": "start",
+      "value": 15
+     }
+    ],
+    "manual": true,
+    "time": "swift"
+   },
+   "Enduring 3": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_enduring_amulet": 3
+    },
+    "effects": [
+     {
+      "group": "cx.enduring_amulet.resist.cold",
+      "op": "mod",
+      "stat": "resist.cold",
+      "until": "start",
+      "value": 20
+     },
+     {
+      "group": "cx.enduring_amulet.resist.fire",
+      "op": "mod",
+      "stat": "resist.fire",
+      "until": "start",
+      "value": 20
+     }
+    ],
+    "manual": true,
+    "time": "swift"
+   }
+  },
   "sha256": "3787240d132796d3c34b2dd58b814838e9caeb5ff5343f969f4c912a6f47e9b9"
  },
  "magic_item|Magic Item Compendium|Enemy Spirit Pouch": {
@@ -15216,7 +15409,27 @@
   "sha256": "510b19cd6b176257110ec77ddf684bdbce91912dfe5045b9ce7a3a94ef65cd93"
  },
  "magic_item|Magic Item Compendium|Fiery Tunic": {
-  "gap": "needs primitive: energy resistance modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "fire shield (warm) for 5 rounds, 1/day, with flaming melee weapons while it lasts (needs primitive: damage to a creature that strikes the wearer; needs primitive: half damage from one energy type)"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Fiery Tunic": {
+    "effects": [
+     {
+      "group": "cx.fiery_tunic.resist.fire",
+      "op": "mod",
+      "stat": "resist.fire",
+      "until": "encounter",
+      "value": 5
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "6ad6dced0ddad5505f9cb2efd663924ee3b38a6d1b2febefb9054622793ded60"
  },
  "magic_item|Magic Item Compendium|Finned Gauntlets": {
@@ -15224,7 +15437,27 @@
   "sha256": "39c7b18ccec34f91f5540ea868fa29979d2cd165f78d0119f1a32cef6efd8ee8"
  },
  "magic_item|Magic Item Compendium|Fireflower Pendant": {
-  "gap": "needs primitive: energy resistance modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "immunity to fire until the start of your next turn, then powerless for 1 hour (needs primitive: energy immunity modifier)"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Fireflower Pendant": {
+    "effects": [
+     {
+      "group": "cx.fireflower_pendant.resist.fire",
+      "op": "mod",
+      "stat": "resist.fire",
+      "until": "encounter",
+      "value": 10
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "c8eb0c98cfd5e7bc09be393b4bf699bd17b05a415becee2d1e55ce614e1f2daf"
  },
  "magic_item|Magic Item Compendium|Flesh Ring Of Scorn": {
@@ -15713,9 +15946,9 @@
  },
  "magic_item|Magic Item Compendium|Gloves Of Flame": {
   "derive": {},
-  "kind": "activated",
+  "kind": "worn+activated",
   "omitted": [
-   "endure elements and resistance to cold 5 (needs primitive: energy resistance modifier)"
+   "endure elements against cold temperatures (no combat effect)"
   ],
   "params": {
    "touch_attack": 3
@@ -15727,6 +15960,18 @@
    }
   },
   "rules": {
+   "Gloves Of Flame": {
+    "effects": [
+     {
+      "group": "cx.gloves_of_flame.resist.cold",
+      "op": "mod",
+      "stat": "resist.cold",
+      "until": "encounter",
+      "value": 5
+     }
+    ],
+    "time": "initial"
+   },
    "Scorch": {
     "adaptive_use": true,
     "cost": {
@@ -17463,7 +17708,35 @@
   "sha256": "f1c41594ef7043f38171dca46a4715f06bc9324ad391cccbf9acf507726e4a96"
  },
  "magic_item|Magic Item Compendium|Necklace Of Copper Dragon Scales": {
-  "gap": "needs primitive: energy resistance modifier",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [],
+  "params": {},
+  "pools": {
+   "cx_necklace_of_copper_dragon_scales": {
+    "max": 6,
+    "reset": "manual"
+   }
+  },
+  "rules": {
+   "Copper Scale": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_necklace_of_copper_dragon_scales": 1
+    },
+    "effects": [
+     {
+      "group": "cx.necklace_of_copper_dragon_scales.resist.acid",
+      "op": "mod",
+      "stat": "resist.acid",
+      "until": "encounter",
+      "value": 5
+     }
+    ],
+    "manual": true,
+    "time": "swift"
+   }
+  },
   "sha256": "649d8684e81ad3053df64dfe3af7790a001641f1a24cfea38846808df8088907"
  },
  "magic_item|Magic Item Compendium|Necklace Of Warning": {
@@ -17774,7 +18047,40 @@
   "sha256": "effd496b42061d8b3d7b00a51a6aa87de0b4e59d1e3429155d4069ed5ce2e626"
  },
  "magic_item|Magic Item Compendium|Phoenix Helm": {
-  "gap": "needs primitive: energy resistance modifier",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [
+   "resist energy as the spell at the row's caster level 9: resistance 20, kind: the energy type the sheet names",
+   "low-light vision, feather fall and speak with animals (no combat effect)"
+  ],
+  "params": {
+   "kind": "fire"
+  },
+  "pools": {
+   "cx_phoenix_helm": {
+    "max": 1,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Resist Energy": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_phoenix_helm": 1
+    },
+    "effects": [
+     {
+      "group": "cx.phoenix_helm.resist",
+      "op": "mod",
+      "stat": "resist.$kind",
+      "until": "encounter",
+      "value": 20
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "5220489583e639816d33fa491259e8fd3ac8baa5940db058a5d93c6169768c2b"
  },
  "magic_item|Magic Item Compendium|Phylactery Of Virtue": {
@@ -18123,7 +18429,56 @@
   "sha256": "f1d3cd9829e8ae6d452a6c7c5853d0ebb32a5a02b0aa2c7c7ea970f85a31a614"
  },
  "magic_item|Magic Item Compendium|Radiant": {
-  "gap": "needs primitive: energy resistance modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "the armor itself (armor item: max Dex and check penalty)",
+   "light for 1 round per point of damage absorbed (no light in the engine)"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Radiant": {
+    "effects": [
+     {
+      "group": "cx.radiant.resist.acid",
+      "op": "mod",
+      "stat": "resist.acid",
+      "until": "encounter",
+      "value": 10
+     },
+     {
+      "group": "cx.radiant.resist.cold",
+      "op": "mod",
+      "stat": "resist.cold",
+      "until": "encounter",
+      "value": 10
+     },
+     {
+      "group": "cx.radiant.resist.electricity",
+      "op": "mod",
+      "stat": "resist.electricity",
+      "until": "encounter",
+      "value": 10
+     },
+     {
+      "group": "cx.radiant.resist.fire",
+      "op": "mod",
+      "stat": "resist.fire",
+      "until": "encounter",
+      "value": 10
+     },
+     {
+      "group": "cx.radiant.resist.sonic",
+      "op": "mod",
+      "stat": "resist.sonic",
+      "until": "encounter",
+      "value": 10
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "62ccc82f8be3051afc709dc9146e888bd49bf9a1a83e04ea080f0f512a916c86"
  },
  "magic_item|Magic Item Compendium|Radiant Sphere": {
@@ -18414,7 +18769,30 @@
   "sha256": "d579a577ccf82fbd498277afbeb058ea8545e9c5feb968e3a1b18bd413995b36"
  },
  "magic_item|Magic Item Compendium|Ring Of Divergence": {
-  "gap": "needs primitive: energy resistance modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "kind: the energy type the sheet names (chosen when the ring is made)",
+   "spell turning against a spell of 3rd level or lower with the ring's descriptor, 1/day (needs primitive: spell turning)"
+  ],
+  "params": {
+   "kind": "fire"
+  },
+  "pools": {},
+  "rules": {
+   "Ring Of Divergence": {
+    "effects": [
+     {
+      "group": "cx.ring_of_divergence.resist.kind",
+      "op": "mod",
+      "stat": "resist.$kind",
+      "until": "encounter",
+      "value": 10
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "7f796b3451c42792fb789c483027a02714d98a8e8cb2b05639f6bde0e3f408e2"
  },
  "magic_item|Magic Item Compendium|Ring Of Dragon Friendship": {
@@ -18577,7 +18955,7 @@
   "sha256": "2a15f59cdc435ce3307ad92ab0da74d3c4490c62d4005bd98dd3f788b27cc7fe"
  },
  "magic_item|Magic Item Compendium|Ring Of The Icy Soul": {
-  "gap": "needs primitive: energy resistance modifier",
+  "gap": "needs primitive: energy vulnerability (fire damage 1-1/2 times, losing fire resistance)",
   "sha256": "576a3f925eebcccaabe701402e47253339081efda23835ff04a2b654c3cbce58"
  },
  "magic_item|Magic Item Compendium|Ring Of Thunderclaps": {
@@ -18618,7 +18996,57 @@
   "sha256": "8f215a86b4727fe16011c06d4877ef8e2742cd8927b0f5d0758ebdebc8d3402e"
  },
  "magic_item|Magic Item Compendium|Ring Of Universal Energy Resistance": {
-  "gap": "needs primitive: energy resistance modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "resistance: 10 (minor), 20 (major) or 30 (greater), the sheet's"
+  ],
+  "params": {
+   "resistance": 10
+  },
+  "pools": {},
+  "rules": {
+   "Ring Of Universal Energy Resistance": {
+    "effects": [
+     {
+      "group": "cx.ring_of_universal_energy_resistance.resist.acid",
+      "op": "mod",
+      "stat": "resist.acid",
+      "until": "encounter",
+      "value": "$resistance"
+     },
+     {
+      "group": "cx.ring_of_universal_energy_resistance.resist.cold",
+      "op": "mod",
+      "stat": "resist.cold",
+      "until": "encounter",
+      "value": "$resistance"
+     },
+     {
+      "group": "cx.ring_of_universal_energy_resistance.resist.electricity",
+      "op": "mod",
+      "stat": "resist.electricity",
+      "until": "encounter",
+      "value": "$resistance"
+     },
+     {
+      "group": "cx.ring_of_universal_energy_resistance.resist.fire",
+      "op": "mod",
+      "stat": "resist.fire",
+      "until": "encounter",
+      "value": "$resistance"
+     },
+     {
+      "group": "cx.ring_of_universal_energy_resistance.resist.sonic",
+      "op": "mod",
+      "stat": "resist.sonic",
+      "until": "encounter",
+      "value": "$resistance"
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "2284ccf14cee8304cdf9b019f7214e8d198a7c495316248a79fdf6c0e0b8f5bd"
  },
  "magic_item|Magic Item Compendium|Ring Of Vanishing": {
@@ -18746,14 +19174,28 @@
  },
  "magic_item|Magic Item Compendium|Robe Of The Inferno": {
   "derive": {},
-  "kind": "worn",
+  "kind": "worn+activated",
   "omitted": [
-   "fiery orbs (8d6 burst after a ranged touch: needs primitive: area centred on a touch-attack hit)",
-   "resistance to fire 10 (needs primitive: energy resistance modifier)"
+   "hurling an orb, 2/day (8d6 burst after a ranged touch: needs primitive: area centred on a touch-attack hit)",
+   "the orbs' torchlight (no light in the engine)"
   ],
   "params": {},
   "pools": {},
   "rules": {
+   "Fiery Orbs": {
+    "adaptive_use": true,
+    "effects": [
+     {
+      "group": "cx.robe_of_the_inferno.resist.fire",
+      "op": "mod",
+      "stat": "resist.fire",
+      "until": "encounter",
+      "value": 10
+     }
+    ],
+    "manual": true,
+    "time": "swift"
+   },
    "Robe Of The Inferno": {
     "effects": [
      {
@@ -18770,7 +19212,7 @@
   "sha256": "3fbd840dc3c2aed74816e21fbc2455d75c7626082cefbbd39129c95fc751c44d"
  },
  "magic_item|Magic Item Compendium|Robe Of Thunder": {
-  "gap": "needs primitive: energy resistance modifier (half sonic damage); needs primitive: damage to a creature that strikes the wearer",
+  "gap": "needs primitive: half damage from one energy type (sonic; none on a successful save for half); needs primitive: damage to a creature that strikes the wearer",
   "sha256": "7248aa320dafe2ad272c7efb8305cadee128f4c749e7a32c6b52c14512e33cd0"
  },
  "magic_item|Magic Item Compendium|Rock Boots": {
@@ -19258,7 +19700,72 @@
   "sha256": "683cbb01cb214485a4b123b7adf1cd6497cab4b0ce1b8c6220c1a146a296196f"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Abjuration": {
-  "gap": "needs primitive: energy resistance modifier",
+  "derive": {},
+  "kind": "spell",
+  "needs": [
+   "slot1"
+  ],
+  "omitted": [
+   "caster level: the row's (the text does not say whose applies)",
+   "Dismissal (source: effect only in description)",
+   "Dispel Magic (source: effect only in description)",
+   "Lesser Globe of Invulnerability (source: no converted spell record)",
+   "Repulsion (source: effect only in description)"
+  ],
+  "params": {
+   "kind": "fire"
+  },
+  "pools": {
+   "cx_runestaff_of_abjuration_resist_energy": {
+    "max": 3,
+    "reset": "day"
+   },
+   "cx_runestaff_of_abjuration_shield": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Resist Energy": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_runestaff_of_abjuration_resist_energy": 1,
+     "slot1": 1
+    },
+    "effects": [
+     {
+      "group": "codex.resist_energy.resist.energy",
+      "op": "mod",
+      "stat": "resist.$kind",
+      "turns": 120,
+      "until": "end",
+      "value": 30
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   },
+   "Shield": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_runestaff_of_abjuration_shield": 1,
+     "slot1": 1
+    },
+    "effects": [
+     {
+      "bonus": "base/sac",
+      "group": "d35e.shield.ac",
+      "op": "mod",
+      "stat": "ac",
+      "turns": 120,
+      "until": "end",
+      "value": 4
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "ab975a3639907ea54ceffa6ab1665c7164f5125df5716b67d14bcb94f7dc40ab"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Cacophony": {

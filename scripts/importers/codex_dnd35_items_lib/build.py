@@ -223,6 +223,8 @@ def spell_rule(spell, cl, dc, pool, charges, cost=None):
                     kwargs["attack"] = SENTINEL_ATTACK
                 elif ("save DC" in msg or "requires an explicit save DC" in msg) and "dc" not in kwargs:
                     kwargs["dc"] = dc or SENTINEL_DC
+                elif "choose an energy type: " in msg and "energy" not in kwargs:
+                    kwargs["energy"] = msg.split(": ", 1)[1].split(", ")[0]
                 elif ("does not accept a save DC" in msg or "does not use a save DC" in msg)                         and "dc" in kwargs:
                     kwargs.pop("dc")
                 else:
@@ -241,12 +243,31 @@ def spell_rule(spell, cl, dc, pool, charges, cost=None):
         for e in rule["effects"]:
             if e.get("accuracy") == SENTINEL_ATTACK:
                 e["accuracy"] = "$ranged_touch_attack" if e.get("ranged") else "$touch_attack"
+        if "energy" in kwargs:
+            # The energy type is the sheet's choice: param "kind".
+            rule = _energy_kind(rule, kwargs["energy"])
         rule.pop("verbal", None)
         rule.pop("provokes", None)
         rule.pop("concentration", None)
         rule["adaptive_use"] = True
         return rule, level, via
     raise Gap(gaps[0] if gaps else "source: no converted spell record")
+
+
+def _energy_kind(x, energy):
+    """A spell rule compiled at one energy type, with that type replaced by
+    "$kind" (resistance stats, energy kinds and spell tags)."""
+    if isinstance(x, dict):
+        out = {k: _energy_kind(v, energy) for k, v in x.items()}
+        if out.get("stat") == "resist." + energy:
+            out["stat"] = "resist.$kind"
+        for k in ("kind", "damage_kind"):
+            if out.get(k) == energy:
+                out[k] = "$kind"
+        return out
+    if isinstance(x, list):
+        return ["$kind" if v == energy else _energy_kind(v, energy) for v in x]
+    return x
 
 
 def _recost(result, cost):
@@ -449,6 +470,23 @@ def compile_row(row, spec):
         if "worn" not in kinds:
             kinds.append("worn")
 
+    # Continuous energy resistance (abilities ENERGY_RESIST_MOD): "resist":
+    # [(kind, value)] while worn or carried; kind "$kind" is the energy type
+    # the sheet names (param "kind", default fire).
+    if spec.get("resist"):
+        worn = name + " (worn)" if rules and name + " (worn)" in rules or (rules and name in rules
+                                                                         and rules[name]["time"] != "initial") else name
+        for kind, value in spec["resist"]:
+            if kind == "$kind":
+                params.setdefault("kind", "fire")
+            if value == "$resistance":
+                params.setdefault("resistance", 10)
+            effect = dict(op="mod", stat="resist." + kind, value=value, until="encounter",
+                          group=f"{group}.resist.{kind.lstrip('$')}")
+            rules.setdefault(worn, dict(time="initial", effects=[]))["effects"].append(effect)
+        if "worn" not in kinds:
+            kinds.append("worn")
+
     # Activated powers.
     shared = spec.get("pool")
     if spec.get("powers"):
@@ -469,6 +507,8 @@ def compile_row(row, spec):
                 for v in json.dumps(e).split('"'):
                     if v.startswith("$") and v[1:] in POWER_DEFAULTS:
                         params.setdefault(v[1:], POWER_DEFAULTS[v[1:]])
+                    if v.endswith(".$kind"):
+                        params.setdefault("kind", "fire")
         kinds.append("activated")
         for k, v in spec.get("derive", {}).items():
             derive[k] = tuple(v)
@@ -543,6 +583,8 @@ def compile_row(row, spec):
                 for v in json.dumps(e).split('"'):
                     if v.startswith("$") and v[1:] in POWER_DEFAULTS:
                         params.setdefault(v[1:], POWER_DEFAULTS[v[1:]])
+                    if v == "$kind" or v.endswith(".$kind"):
+                        params.setdefault("kind", "fire")
             rules[label] = rule
             cast[label] = {k: v for k, v in sp.items() if k not in ("uses", "charges", "slot")}
             cast[label]["cl"] = row_cl

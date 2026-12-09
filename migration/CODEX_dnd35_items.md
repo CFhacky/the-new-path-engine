@@ -98,16 +98,16 @@ be identical on the Python reference and the Rust kernel. With
 <!-- generated: python scripts/importers/codex_dnd35_items.py -->
 | Family | Distinct rows | Converted here | Kept by other_editions | Gap named |
 |---|---:|---:|---:|---:|
-| magic_item | 1449 | 447 | 74 | 928 |
+| magic_item | 1449 | 459 | 74 | 916 |
 | epic_item | 130 | 9 | 12 | 109 |
 
 | Rule kind | Rows |
 |---|---:|
 | weapon | 219 |
-| worn | 88 |
-| activated | 72 |
+| worn | 96 |
+| activated | 78 |
 | property | 31 |
-| spell | 25 |
+| spell | 26 |
 | metamagic | 18 |
 | staff | 17 |
 
@@ -119,7 +119,6 @@ be identical on the Python reference and the Rust kernel. With
 | needs primitive: summoned creature | 30 |
 | needs primitive: condition on the target | 23 |
 | needs primitive: ability damage or drain | 20 |
-| needs primitive: energy resistance modifier | 19 |
 | needs primitive: damage to a creature that strikes the wearer | 18 |
 | source: full text unreadable (OCR) | 17 |
 | needs review: line wording (keyword triage) | 14 |
@@ -138,4 +137,5 @@ be identical on the Python reference and the Rust kernel. With
 | source: staff caster level unreadable | 4 |
 | spell Dimension Door: needs primitive: teleportation | 4 |
 | needs primitive: suppressing a magic item's functions | 3 |
+| spell Spell Turning: needs primitive: spell turning | 3 |
 <!-- end generated -->

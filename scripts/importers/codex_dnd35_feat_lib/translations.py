@@ -113,6 +113,11 @@ add("feat|Complete_Warrior|PHALANX FIGHTING",
              omits="the shield wall formed with adjacent allies"))
 add("feat|PHB2|SHIELD SPECIALIZATION",
     modifier("Shield Specialization", ("ac", 1), scope="condition: the chosen shield type"))
+# abilities ENERGY_RESIST_MOD: resistance equal to the heritage feats held.
+add("feat|PHB2|INFERNAL SORCERER RESISTANCE",
+    dict(modifier("Infernal Sorcerer Resistance", ("resist.acid", "$heritage_feats"),
+                  ("resist.cold", "$heritage_feats")),
+         params=["heritage_feats"], sample={"heritage_feats": 1}))
 add("feat|Magic_of_Incarnum|MIDNIGHT AUGMENTATION",
     dict(modifier("Midnight Augmentation", ("ac", "$essentia")), params=["essentia"],
          sample={"essentia": 2}, scope="duel", omits="the essentia point the feat grants"))
@@ -366,7 +371,7 @@ G = {
     "epic_feat|Epic Level Handbook|Self-Concealment": "needs primitive: miss chance only while Dex-denied",
     "epic_feat|Epic Level Handbook|Fast Healing": "needs primitive: fast healing",
     "epic_feat|Epic Level Handbook|Damage Reduction": "covered elsewhere (D35E)",
-    "epic_feat|Epic Level Handbook|Energy Resistance": "needs primitive: energy resistance modifier",
+    "epic_feat|Epic Level Handbook|Energy Resistance": "needs primitive: energy resistance that stacks with other resistance (+10 per time taken)",
     "epic_feat|Epic Level Handbook|Improved Spell Resistance": "needs primitive: spell resistance modifier",
 }
 for ability in ("Charisma", "Constitution", "Dexterity", "Intelligence", "Strength", "Wisdom"):
@@ -769,9 +774,9 @@ G.update({
     "feat|Complete_Arcane|DRACONIC CLAW":
         "needs primitive: natural weapon grant; swift-action attack after casting",
     "feat|Complete_Arcane|DRACONIC RESISTANCE":
-        "needs primitive: energy resistance modifier (scales with draconic feats)",
+        "needs primitive: energy type named by the draconic heritage (resistance 3 per draconic feat)",
     "feat|Races_of_the_Dragon|DRACONIC RESISTANCE":
-        "needs primitive: energy resistance modifier (scales with draconic feats)",
+        "needs primitive: energy type named by the draconic heritage (resistance 3 per draconic feat)",
     "feat|Dragon_Magic|DRACONIC VIGOR": "needs primitive: healing triggered by casting a spell",
     "feat|Races_of_the_Dragon|DRAGON TAIL": "needs primitive: natural weapon grant (tail slap)",
     "feat|Dragon_Magic|DRAGONFIRE ASSAULT":
@@ -810,7 +815,7 @@ G.update({
     "epic_feat|Epic Level Handbook|Dire Charge": "needs primitive: charge",
     "epic_feat|Epic Level Handbook|Distant Shot": "needs primitive: range increments",
     "epic_feat|Epic Level Handbook|Dragon Wild Shape": _WILD,
-    "epic_feat|Epic Level Handbook|Energy Resistance": "needs primitive: energy resistance modifier",
+    "epic_feat|Epic Level Handbook|Energy Resistance": "needs primitive: energy resistance that stacks with other resistance (+10 per time taken)",
     "epic_feat|Epic Level Handbook|Enhance Spell":
         "needs primitive: metamagic raising a spell's damage-dice cap",
     "epic_feat|Epic Level Handbook|Epic Endurance":
@@ -1244,6 +1249,7 @@ G.update({
     "feat|Tome_of_Magic|EMPOWER UTTERANCE": _TRUE.format("empowered utterance"),
     "feat|Complete_Psionic|ENERGIZE ARMOR": "needs primitive: psionic focus spent on resistance 10 against one energy attack",
     "feat|Complete_Mage|ENERGY ABJURATION": "needs primitive: energy resistance gained by casting an abjuration spell",
+    "feat|Complete_Mage|PIERCING EVOCATION": "needs primitive: 10 points of a spell's energy damage dealt as untyped damage (ignoring resistance and immunity)",
     "feat|Complete_Arcane|ENERGY ADMIXTURE": "needs primitive: metamagic adding a second energy type",
     "feat|Complete_Mage|ENERGY GESTALT": "needs primitive: tactical-feat trigger sequence (energy spells in successive rounds)",
     "feat|Complete_Psionic|ENERVATION ENDURANCE": "needs primitive: wild surge and psychic enervation",
@@ -1349,7 +1355,7 @@ G.update({
     "feat|Complete_Mage|FIENDISH HERITAGE": "needs primitive: save bonus against a descriptor (poison; effects of good creatures)",
     "feat|Complete_Mage|FIENDISH LEGACY": _SLA.format("teleport, summon monster V, unholy blight"),
     "feat|Complete_Mage|FIENDISH PRESENCE": _SLA.format("cause fear, detect thoughts, suggestion"),
-    "feat|Complete_Mage|FIENDISH RESISTANCE": "needs primitive: energy resistance (acid and fire, 3 per heritage feat)",
+    "feat|Complete_Mage|FIENDISH RESISTANCE": "needs primitive: energy resistance that stacks with racial resistance only (acid and fire, 3 per heritage feat)",
     "feat|Complete_Mage|FIERY BURST": _RESERVE + "; fire burst 1d6 per spell level",
     "feat|PHB2|FIERY FIST": "needs primitive: Stunning Fist use spent on +1d6 fire on unarmed strikes",
     "feat|PHB2|FIERY KI DEFENSE": "needs primitive: Stunning Fist use spent on 1d6 fire to melee attackers",
@@ -1514,7 +1520,6 @@ G.update({
     "feat|Complete_Mage|MASTER OF UNDEATH": NO_FIGHT.format("control of created undead over days"),
     "feat|Expanded_Psionics_Handbook|MIND OVER BODY": NO_FIGHT.format("daily ability damage healing"),
     # needs a piece the engine lacks
-    "feat|PHB2|INFERNAL SORCERER RESISTANCE": "needs primitive: energy resistance (acid and cold, 1 per infernal sorcerer heritage feat)",
     "feat|Dragon_Magic|INITIATE OF BAHAMUT": "needs primitive: smite evil (cleric level as paladin level, 1/day)",
     "feat|Dragon_Magic|INITIATE OF FALAZURE": "needs primitive: healing bonus on inflict spells cast on undead",
     "feat|Dragon_Magic|INITIATE OF HLAL": "needs primitive: grapple-escape and Escape Artist bonus (caster level, 3/day); extra bardic music use",

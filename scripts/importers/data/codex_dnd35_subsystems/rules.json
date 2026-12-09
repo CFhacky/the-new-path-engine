@@ -2381,6 +2381,43 @@
   "sha256": "da74814305c635a6f5218db58414c8a892301c8c3f362fd7c4e32d4e02598173",
   "spell_level": 0
  },
+ "mystery|Tome of Magic (Shadow Magic)|Shadow Investiture": {
+  "omits": [
+   "one creature within close range (Fortitude negates): the rule invests the caster",
+   "seeing in darkness, even magical darkness (needs primitive: senses)"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "mystery": 1
+   },
+   "effects": [
+    {
+     "group": "shadow_investiture.cold",
+     "op": "mod",
+     "stat": "resist.cold",
+     "turns": "{level}",
+     "until": "end",
+     "value": 15
+    },
+    {
+     "group": "shadow_investiture.evasion",
+     "op": "mod",
+     "stat": "evasion",
+     "turns": "{level}",
+     "until": "end",
+     "value": 1
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "5cde3866767b2ff68090b9ed1479f71f9ee692bb5652430715e14cdf25cd8c0f",
+  "spell_level": 6
+ },
  "mystery|Tome of Magic (Shadow Magic)|Sight Obscured": {
   "params": [
    "level"
@@ -3750,6 +3787,70 @@
    "mind_affecting"
   ]
  },
+ "power|Expanded Psionics Handbook|Energy Adaptation": {
+  "omits": [
+   "light radiated by the damage absorbed (no light in the engine)",
+   "augment: manifest as an immediate action for 4 more power points"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 7
+   },
+   "effects": [
+    {
+     "group": "energy_adaptation.acid",
+     "op": "mod",
+     "stat": "resist.acid",
+     "turns": "{10*level}",
+     "until": "end",
+     "value": "{max(10,min(30,10+10*((level-5)//4)))}"
+    },
+    {
+     "group": "energy_adaptation.cold",
+     "op": "mod",
+     "stat": "resist.cold",
+     "turns": "{10*level}",
+     "until": "end",
+     "value": "{max(10,min(30,10+10*((level-5)//4)))}"
+    },
+    {
+     "group": "energy_adaptation.electricity",
+     "op": "mod",
+     "stat": "resist.electricity",
+     "turns": "{10*level}",
+     "until": "end",
+     "value": "{max(10,min(30,10+10*((level-5)//4)))}"
+    },
+    {
+     "group": "energy_adaptation.fire",
+     "op": "mod",
+     "stat": "resist.fire",
+     "turns": "{10*level}",
+     "until": "end",
+     "value": "{max(10,min(30,10+10*((level-5)//4)))}"
+    },
+    {
+     "group": "energy_adaptation.sonic",
+     "op": "mod",
+     "stat": "resist.sonic",
+     "turns": "{10*level}",
+     "until": "end",
+     "value": "{max(10,min(30,10+10*((level-5)//4)))}"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "b467456ea3aacb129fc1a3b80af9333c9794127ad746908a7b062a0d5e789899",
+  "spell_level": 4,
+  "tags": [
+   "psychometabolism"
+  ]
+ },
  "power|Expanded Psionics Handbook|Energy Bolt": {
   "omits": [
    "energy type chosen: electricity"
@@ -3858,6 +3959,38 @@
   "spell_level": 2,
   "tags": [
    "psychokinesis"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Enerqu Adaptation, Specified": {
+  "omits": [
+   "energy type chosen: fire",
+   "augment: manifest as an immediate action for 4 more power points"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 3
+   },
+   "effects": [
+    {
+     "group": "energy_adaptation.fire",
+     "op": "mod",
+     "stat": "resist.fire",
+     "turns": "{10*level}",
+     "until": "end",
+     "value": "{max(10,min(30,10+10*((level-5)//4)))}"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "7dc18d41a1dbe63ad70f5a24dd303ee735219c76c2edc090cbf5a02704d50fa4",
+  "spell_level": 2,
+  "tags": [
+   "psychometabolism"
   ]
  },
  "power|Expanded Psionics Handbook|Enerqy Wave": {
@@ -4760,6 +4893,47 @@
   },
   "sha256": "e972dfc41fc1d7303ce8e9fa52b175548630389803814c262b1ae21f7cdfe2e1"
  },
+ "soulmeld|Magic of Incarnum|Flame Cincture": {
+  "omits": [
+   "chakra bind (waist): a fire blast of the damage prevented"
+  ],
+  "params": [
+   "essentia"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "resist.fire",
+     "until": "encounter",
+     "value": "{10+5*essentia}"
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "85a8247aa47d307847c88326b3eb101f93d34e3ce9ac740bc665addbb66d3a3d"
+ },
+ "soulmeld|Magic of Incarnum|Frost Helm": {
+  "omits": [
+   "comfort from -50 to 90 degrees Fahrenheit (no combat effect)",
+   "chakra binds (crown, totem): cold ray and stunning trill"
+  ],
+  "params": [
+   "essentia"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "resist.cold",
+     "until": "encounter",
+     "value": "{5*essentia}"
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "51436a0a48e81054c5ab66bac0a48e9034fcf1616545039095010b610db96f09"
+ },
  "soulmeld|Magic of Incarnum|Impulse Boots": {
   "omits": [
    "the shaped benefit"
@@ -4829,6 +5003,25 @@
   },
   "sha256": "68f75856ecb628681da44e08f3ae650f555fec1223c35c7b9854fcf7cfaba99d"
  },
+ "soulmeld|Magic of Incarnum|Necrocarnum Vestments": {
+  "omits": [
+   "3 bonus hit points per essentia (needs primitive: bonus hit points)",
+   "chakra binds (heart, waist): stun and death immunity, cold aura"
+  ],
+  "params": [],
+  "rule": {
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "resist.cold",
+     "until": "encounter",
+     "value": 5
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "694b7fb98f9b4d15f67643108fdbd250e1e1a5954d1c673c53bf2e9c3aaefc22"
+ },
  "soulmeld|Magic of Incarnum|Pauldrons of Health": {
   "omits": [
    "the shaped benefit"
@@ -4871,6 +5064,63 @@
    "time": "initial"
   },
   "sha256": "3acf211a6228d2e47a3981fe4e48fb4d10234af249d4f771be8ce82e71f27775"
+ },
+ "soulmeld|Magic of Incarnum|Urskan Greaves": {
+  "omits": [
+   "normal speed over ice and snow, +5 Balance on ice (no combat effect)",
+   "chakra binds (feet, totem): charge damage and overrun"
+  ],
+  "params": [
+   "essentia"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "resist.cold",
+     "until": "encounter",
+     "value": "{5*essentia}"
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "69f271f9312300aee6402c5c721be321ff4da58672bc6aa4411eaf96016f9d44"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Energy Negation": {
+  "omits": [
+   "energy type chosen: fire",
+   "spoken on another creature: the rule protects the speaker",
+   "reverse: 2d6 energy damage each round (needs primitive: damage over time on the target, by utterance)"
+  ],
+  "params": [
+   "level",
+   "truespeak"
+  ],
+  "rule": {
+   "cooldown": 5,
+   "effects": [
+    {
+     "dc": "{15+2*level}",
+     "effects": [
+      {
+       "group": "energy_negation.fire",
+       "op": "mod",
+       "stat": "resist.fire",
+       "turns": 5,
+       "until": "end",
+       "value": 10
+      }
+     ],
+     "modifier": "{truespeak}",
+     "op": "check"
+    }
+   ],
+   "manual": true,
+   "provokes": "use spell-like ability",
+   "time": "main"
+  },
+  "sha256": "4fcc6650b14b4d49ef01e17d765f60ea591e96d7706e53c09d9fa9d2c71906e4",
+  "spell_level": 3
  },
  "utterance|Tome of Magic (Truename Magic)|Mystic Rampart": {
   "omits": [
