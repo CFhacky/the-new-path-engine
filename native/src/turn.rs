@@ -224,6 +224,8 @@ const CARD_KEYS: &[&str] = &[
     "traits",
     // abilities.validate_creature_type; read by the only/except/by_type gate.
     "type",
+    // abilities.validate_armour; read by the strike (location armour, pen, Primitive).
+    "armour",
     // abilities.validate_alignment; read by the same gate's alignment tests.
     "alignment",
     // abilities.CHARACTERISTICS: the d100 characteristics a "char.<k>"
@@ -330,6 +332,9 @@ const PROFILE_KEYS: &[&str] = &[
     "ray_cl",
     "nonlethal_packets",
     "ability_terms",
+    "pen",
+    "primitive",
+    "drop_lowest",
     "sb_damage",
 ];
 /// abilities.KEYS the kernel turn reads. `requires` is a sheet-time
@@ -8954,6 +8959,23 @@ impl Turn {
                 let check = e["check_bonus"].as_i64().unwrap_or(0) + self.skill_mod(i, "concentration");
                 dmg_total = (dmg_rolls.iter().sum::<i64>() + check) * scale;
             } else {
+                // abilities.Turn.profile drop_lowest (40K Tearing, WFRP Impact):
+                // extra dice of the same size, then the lowest removed that
+                // many times, earliest first on a tie.
+                if let Some(k) = e.get("drop_lowest").and_then(Value::as_i64).filter(|k| *k > 0) {
+                    let before: i64 = dmg_rolls.iter().sum();
+                    for _ in 0..k {
+                        dmg_rolls.push(self.die(sides)?);
+                    }
+                    let mut dropped = Vec::new();
+                    for _ in 0..k {
+                        let low = *dmg_rolls.iter().min().unwrap_or(&0);
+                        let at = dmg_rolls.iter().position(|r| *r == low).unwrap_or(0);
+                        dropped.push(dmg_rolls.remove(at));
+                    }
+                    dmg_total += dmg_rolls.iter().sum::<i64>() - before;
+                    x.insert("dropped_dice".into(), json!(dropped));
+                }
                 if let Some(p) = sneak {
                     precision = self.roll_value(p)?;
                 }
@@ -8978,6 +9000,32 @@ impl Turn {
                 }
                 dmg_total *= scale;
             }
+            // abilities.Turn.profile location_armour: the target's Armour
+            // Points at the hit (a d100 location when they differ by
+            // location), after Primitive and Penetration, replace the body's
+            // points in this strike's DR.
+            let mut dr = self.dr(j);
+            if !ignores_armor {
+                if let Some(armour) = self.sheets[j]["card"].get("armour").cloned() {
+                    let points = armour["points"].clone();
+                    let face = if points.is_object() { Some(self.die(100)?) } else { None };
+                    let hit = self.op(
+                        "location_armour",
+                        json!({"points": points, "table": armour.get("table").cloned().unwrap_or(Value::Null),
+                               "roll": face, "pen": e.get("pen").and_then(Value::as_i64).unwrap_or(0),
+                               "primitive_weapon": e.get("primitive") == Some(&json!(true)),
+                               "primitive_armour": armour.get("primitive") == Some(&json!(true))}),
+                    )?;
+                    let ap = hit["points"].as_i64().unwrap_or(0);
+                    dr = (dr - hit["reference"].as_i64().unwrap_or(0) + ap).max(0);
+                    let mut record = json!({"points": ap, "dr": dr});
+                    if let Some(face) = face {
+                        record["location"] = hit["location"].clone();
+                        record["location_d100"] = json!(face);
+                    }
+                    x.insert("armour".into(), record);
+                }
+            }
             let (multiplier, source) = if confirmed {
                 (crit_mult, json!(format!("confirmed crit x{crit_mult}")))
             } else {
@@ -8985,7 +9033,7 @@ impl Turn {
             };
             let armor = self.op(
                 "armor_damage",
-                json!({"raw": dmg_total, "dr": self.dr(j), "ignores_armor": ignores_armor, "multiplier": multiplier}),
+                json!({"raw": dmg_total, "dr": dr, "ignores_armor": ignores_armor, "multiplier": multiplier}),
             )?;
             let mut packet = if immune_base { 0 } else { armor["final"].as_i64().unwrap_or(0) };
             if let Some(kind) = e.get("damage_kind").and_then(Value::as_str) {

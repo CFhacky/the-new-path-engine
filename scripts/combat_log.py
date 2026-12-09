@@ -361,6 +361,13 @@ def line(trace, entry, bound=None):
         if e.get("defense_rolled"):
             bits.append(f"{e.get('active_defense') or 'defense'} {e['defense_total']} vs "
                         f"{e['defense_target']}: {'defended' if e.get('defended') else 'failed'}")
+        if not e.get("defended") and e.get("armour"):
+            # Armour Points at the hit (location, Pen and Primitive applied).
+            a = e["armour"]
+            where = f"hits {a['location']}, " if a.get("location") else ""
+            bits.append(f"{where}armour {a['points']}, DR {a['dr']}")
+        if not e.get("defended") and e.get("dropped_dice"):
+            bits.append("dropped die " + ", ".join(map(str, e["dropped_dice"])))
         if not e.get("defended"):
             bonus = (e.get("fury") or {}).get("bonus_damage", 0)
             subdued = f"{e['nonlethal_damage']} nonlethal; " if e.get("nonlethal_damage") else ""
