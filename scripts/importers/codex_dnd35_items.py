@@ -133,10 +133,29 @@ def resolve(entry, params):
 
 
 def compile_entry(label, entry, params=None):
+    if "metamagic" in entry:
+        raise Unsupported("metamagic item: name it under a spell's \"metamagic\" list as "
+                          "{\"rod\": \"" + label + "\"}")
     if "rules" not in entry:
         raise Unsupported(entry.get("gap") or "owned by " + entry.get("owner", "?"))
     values = resolve(entry, params or {})
-    return {sub: _bind(copy.deepcopy(rule), values) for sub, rule in entry["rules"].items()}
+    rules = copy.deepcopy(entry["rules"])
+    for sub, spec in entry.get("cast", {}).items():
+        # A spell cast at the wielder's caster level ("own"), or the higher
+        # of the wielder's and the item's ("max"), is compiled again when it
+        # differs from the item's.
+        level = values["caster_level"]
+        if type(level) is not int or level < 1:
+            raise ValueError("caster_level must be a positive integer")
+        cl = max(level, spec["cl"]) if spec.get("own") == "max" else level
+        if cl != spec["cl"]:
+            from .codex_dnd35_items_lib import build
+            try:
+                rule, _ = build.item_spell(spec, cl, rules[sub]["cost"])
+            except build.Gap as exc:
+                raise Unsupported(f"spell {spec['spell']} at caster level {cl}: {exc}")
+            rules[sub] = dict(rule, cost=rules[sub]["cost"])
+    return {sub: _bind(rule, values) for sub, rule in rules.items()}
 
 
 def _pick(name, book=None, family=None):
@@ -165,7 +184,40 @@ def compile_item(name, *, book=None, family=None, **params):
         receipt["enhancement"] = entry["enhancement"]
     if "caster_level" in entry:
         receipt["caster_level"] = entry["caster_level"]
+    if entry.get("needs"):
+        values = resolve(entry, params)
+        receipt["needs"] = [_bind(n, values) for n in entry["needs"]]
     return rules, receipt
+
+
+# SRD 3.5 Rods, "Metamagic": normal metamagic rods can be used with spells of
+# 6th level or lower, lesser rods with spells of 3rd level or lower and
+# greater rods with spells of 9th level or lower; a rod does not change the
+# spell slot. The Codex rows name the rod ("Metamagic, Empower, Lesser").
+def metamagic(name, book=None, family=None):
+    """(alteration, max spell level, {pool: 1}, pools) for a metamagic item."""
+    k, entry = _pick(name, book, family)
+    if "metamagic" not in entry:
+        raise ValueError(f"{name} is not a metamagic item")
+    spec = entry["metamagic"]
+    return (dict(op=spec["op"]), spec["max_level"], {spec["pool"]: 1},
+            copy.deepcopy(entry["pools"]))
+
+
+def check_metamagic(entry):
+    """The alteration applied to the Codex sample spell for its op."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import metamagic as mm
+    from . import codex_dnd35_feat
+
+    op = entry["metamagic"]["op"]
+    rule, receipt = codex_dnd35_feat.sample_spell(op)
+    altered, _ = mm.alter(rule, [dict(op=op)], spell_level=receipt["spell_level"])
+    altered["cost"] = dict(altered["cost"], **{entry["metamagic"]["pool"]: 1})
+    pools = dict(entry["pools"], **{k: {"max": 9, "reset": "day"} for k in altered["cost"]
+                                    if k not in entry["pools"]})
+    validate_rule(altered, pools)
+    return altered
 
 
 def validate_rule(rule, pools):
@@ -186,9 +238,15 @@ def validate_rule(rule, pools):
 def check_entry(label, entry):
     """Raise ValueError unless every rule of the entry validates at its
     default parameters."""
+    if "metamagic" in entry:
+        return {label: check_metamagic(entry)}
     rules = compile_entry(label, entry)
+    pools = dict(entry.get("pools", {}))
+    values = resolve(entry, {})
+    for need in entry.get("needs", []):
+        pools.setdefault(_bind(need, values), {"max": 9, "reset": "day"})
     for rule in rules.values():
-        validate_rule(rule, entry.get("pools", {}))
+        validate_rule(rule, pools)
     return rules
 
 
@@ -219,7 +277,7 @@ def _status(edition, family, book, name):
         return False, "source: row not in the translated table"
     if entry.get("owner"):
         return False, None
-    if "rules" in entry:
+    if "rules" in entry or "metamagic" in entry:
         if _other_editions(family, book, name):
             return False, None
         return True, None
@@ -276,6 +334,10 @@ def equip(card, name, book=None):
         del enh
     rules, receipt = compile_item(name, book=book, **{k2: v for k2, v in params.items()
                                                       if k2 in entry["params"]})
+    missing = [n for n in receipt.get("needs", []) if n not in card.get("pools", {})]
+    if missing:
+        raise ValueError(f"{receipt['name']} spends a spell slot the sheet lacks: "
+                         + ", ".join(missing))
     card = copy.deepcopy(card)
     if label and ("weapon" in kind or "property" in kind):
         card["abilities"].pop(label)
@@ -412,7 +474,7 @@ def summary():
         counts[family, "rows"] += 1
         if entry.get("owner"):
             counts[family, "owned"] += 1
-        elif "rules" in entry:
+        elif "rules" in entry or "metamagic" in entry:
             counts[family, "converted"] += 1
             for part in entry["kind"].split("+"):
                 kinds[part] += 1

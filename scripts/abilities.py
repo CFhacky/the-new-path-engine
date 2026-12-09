@@ -815,6 +815,7 @@ KEYS = {
     "recharge",
     "seconds",
     "ready_time",
+    "cast_concentration",
     "when",
     "requires",
     "source",
@@ -1344,6 +1345,18 @@ def gurps_success(total, target):
 # over. Will is the card's native_attributes "will", else IQ. With
 # "ready_time": true the seconds are Ready maneuvers, not Concentrate (a GURPS
 # 4e attack with Takes Extra Time, p. B117): no Will-3 roll is owed.
+#
+# A D&D 3.5 spell with a casting time of N rounds (SRD 3.5 "Casting Time":
+# 1 minute is 10 rounds) is the same record with "seconds": N, one engine
+# turn of a D&D fighter being one round, and "cast_concentration":
+# {"bonus": B, "spell_level": L}. The distraction is then the SRD 3.5
+# Concentration check for injury while casting ("Concentration", Damage
+# During the Action): d20 + B + the caster's Concentration modifiers against
+# DC 10 + the damage taken since the last turn + L. A rolled active defense
+# is not a distraction. A failure loses the spell: its costs are paid ("you
+# lose the spell"), as roster.Turn.concentration_check pays them. As the
+# engine's full-round casting does, the effect lands on the main action of
+# the last round of casting.
 CONCENTRATION_PENALTY = 3
 
 
@@ -1352,6 +1365,13 @@ def validate_seconds(spec):
     require(spec["time"] == "main" and not spec.get("full_round"),
             "multi-second casting is a main action")
     require(type(spec.get("ready_time", False)) is bool, "ready_time is a flag")
+    if "cast_concentration" in spec:
+        c = spec["cast_concentration"]
+        require(isinstance(c, dict) and set(c) == {"bonus", "spell_level"},
+                "cast_concentration names bonus and spell_level")
+        integer(c["bonus"])
+        integer(c["spell_level"], 0, 10)
+        require(not spec.get("ready_time"), "a D&D casting is not a Ready maneuver")
 
 
 def validate_effect(e, pools, depth=0):
@@ -2353,6 +2373,8 @@ def validate(report):
             if "seconds" in spec:
                 validate_seconds(spec)
             require("ready_time" not in spec or "seconds" in spec, "ready_time needs seconds")
+            require("cast_concentration" not in spec or "seconds" in spec,
+                    "cast_concentration needs seconds")
             if "max_current_hp" in spec:
                 integer(spec["max_current_hp"], 1)
             require(isinstance(spec["effects"], list) and spec["effects"], "empty effects")
@@ -3091,7 +3113,22 @@ class Turn:
             self.casting_lost(i, "aborted")
             return None
         distracted = casting.pop("distracted", False) or self.d[i].hp < casting["hp"]
-        if distracted and not self.rules[i][name].get("ready_time"):
+        spec = self.rules[i][name]
+        if "cast_concentration" in spec:
+            damage = casting["hp"] - self.d[i].hp
+            if damage > 0:
+                check = spec["cast_concentration"]
+                dc = 10 + damage + check["spell_level"]
+                skill_mod = self.skill_mod(i, "concentration")
+                total = self.die(20) + check["bonus"] + skill_mod
+                event = dict(actor=i, concentration=total, dc=dc, interrupted=name)
+                self.events.append(dict(event, skill_mod=skill_mod) if skill_mod else event)
+                if total < dc:
+                    for pool, n in spec.get("cost", {}).items():
+                        u["left"][pool] -= n
+                    self.casting_lost(i, "concentration")
+                    return True
+        elif distracted and not spec.get("ready_time"):
             attrs = self.c[i].get("native_attributes", {})
             will = attrs.get("will", attrs.get("iq"))
             require(type(will) is int, "concentration needs the caster's Will")

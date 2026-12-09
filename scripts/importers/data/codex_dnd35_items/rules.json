@@ -199,7 +199,7 @@
   "sha256": "675a7ded03bf395a65ced0d706231952baddfb1e053ec5fa20ab89479691075a"
  },
  "epic_item|Epic Level Handbook|Epic spellcaster": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "out of combat: epic spell development (Spellcraft for epic spells)",
   "sha256": "0d5709d7d6f635d1bbcdc03c180e924637b0d9bb05b2ac8d7e52da1663987a6a"
  },
  "epic_item|Epic Level Handbook|Epic splendor": {
@@ -235,7 +235,7 @@
   "sha256": "83a3d90b639163c69406fe6c85570ad41e337c7a99728620b71c29da3bc96bd0"
  },
  "epic_item|Epic Level Handbook|Excellent magic": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "out of combat: experience point costs",
   "sha256": "b3cf055a6d6d698f37c295ed16fd28900287be946a40cafb92c895f9f4cc8fc8"
  },
  "epic_item|Epic Level Handbook|Exceptional arrow deflection": {
@@ -318,7 +318,7 @@
   "sha256": "9e1f57e9bd9c66a697465b957794fc552bf702fb6ef1d69799b4f899ffc202d9"
  },
  "epic_item|Epic Level Handbook|Great reflection": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "spell Spell Turning: needs primitive: spell turning",
   "sha256": "c3e1740a1906f680dfe3f7db13fb9768fb03ed3d94f926465e040b1bd17b77a3"
  },
  "epic_item|Epic Level Handbook|Great spell resistance (SR 21)": {
@@ -500,7 +500,7 @@
   "sha256": "710f741a4e2b2fac4eb1f87f8b5cd33adf16ff44579de3c12e7120cf42f48f88"
  },
  "epic_item|Epic Level Handbook|Restless death": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: turn or rebuke undead",
   "sha256": "28fe4bda0f850a649603953e000bf4845424437d2cd6a32e30dadb89a2e22f5d"
  },
  "epic_item|Epic Level Handbook|Rod of the wyrm (black)": {
@@ -620,7 +620,7 @@
   "sha256": "fc483ca59368141b8dc0874e91518e92a1812782e3f77dbf5c297761edd92bf8"
  },
  "epic_item|Epic Level Handbook|The path": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "no combat effect: utility",
   "sha256": "b652b5c45f615e71dc2c40dc35202a9153ecf2af945fbe4e2a6a60e2b2aff05c"
  },
  "epic_item|Epic Level Handbook|Triple-throw": {
@@ -713,11 +713,11 @@
   "sha256": "72ad4a833f84cbe36a7ec031911d889cd3fe773abc32815284a5d8da791adf9c"
  },
  "magic_item|Arms and Equipment Guide|Aquatic": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "no combat effect: utility",
   "sha256": "7446727025c845f2ea493410e42674ab6ad921ccb83118d40ec90bd6cc6aab4e"
  },
  "magic_item|Arms and Equipment Guide|Armband of Reduction": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "spell Reduce Person: needs primitive: size change",
   "sha256": "bd03b66e8e13a6e2898c7cada4dfe439dd75a43e0d43694becc683ef49a9b2e6"
  },
  "magic_item|Arms and Equipment Guide|Armor of Vulnerability": {
@@ -737,7 +737,7 @@
   "sha256": "483046883c41b69d059a61b3716a3af74c3a257e49ee45f632c6cc68a798d030"
  },
  "magic_item|Arms and Equipment Guide|Arrow of Eyes": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "no combat effect: divination",
   "sha256": "61b68396e45bd56b1318c4d571672996b7f7b60f130684b4a8aab849eed879f3"
  },
  "magic_item|Arms and Equipment Guide|Arrowdeath Flail": {
@@ -1194,7 +1194,56 @@
   "sha256": "ff1c13c87c736d6edcb63540a0e3280c45394a28bb03b54d3f357f1bad4b8ee4"
  },
  "magic_item|Arms and Equipment Guide|Banner of Valor": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {
+   "dc_healing_circle": [
+    "ability",
+    15
+   ]
+  },
+  "kind": "spell",
+  "omitted": [
+   "remove fear at will",
+   "healing circle's healing of the living (the PRC8 rule harms undead only)"
+  ],
+  "params": {
+   "ability": 3
+  },
+  "pools": {
+   "cx_banner_of_valor": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Healing Circle": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_banner_of_valor": 1
+    },
+    "effects": [
+     {
+      "cl": 8,
+      "dc": "$dc_healing_circle",
+      "half": true,
+      "kind": "positive",
+      "only": {
+       "types": [
+        "undead"
+       ]
+      },
+      "op": "energy",
+      "radius": 15,
+      "save": "fort",
+      "sr": true,
+      "target": "other",
+      "value": "1d8+8"
+     }
+    ],
+    "manual": true,
+    "needs_sight": true,
+    "time": "main"
+   }
+  },
   "sha256": "25181473032514d5b26ce9081058d5e05de695ebad9cbdc11fac493e57cc4e99"
  },
  "magic_item|Arms and Equipment Guide|Battleaxe of the Bull": {
@@ -1428,19 +1477,71 @@
   "sha256": "3e66d4d463760ff34c4a4bd69dbf9d28e15fc419d3b955e5d2fd7d3bb69a29ee"
  },
  "magic_item|Arms and Equipment Guide|Boots of Tracklessness": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [
+   "pass without trace (no combat effect)"
+  ],
+  "params": {},
+  "pools": {
+   "cx_boots_of_tracklessness": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Improved Invisibility": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_boots_of_tracklessness": 1
+    },
+    "effects": [
+     {
+      "group": "cx.boots_of_tracklessness.invisible",
+      "op": "mod",
+      "stat": "invisible",
+      "turns": 7,
+      "until": "end",
+      "value": 1
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "07fdd0000246d67a42796149d0b5e2babdb2facea51c3679ba24c7516f389b81"
  },
  "magic_item|Arms and Equipment Guide|Boots of Woodland Striding": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "no combat effect: utility",
   "sha256": "45d0453f3e44008c7f22f7aec339cae9774f1fcb04a957f6482aa3a8994a146d"
  },
  "magic_item|Arms and Equipment Guide|Boots of the Mountain King": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "spell Stoneskin: damage reduction 10/adamantine (DR bypass awaits an owner ruling)",
   "sha256": "4e28ede086f037b783d306d6d1547262b4b507a445d21b378e10cf3f92008347"
  },
  "magic_item|Arms and Equipment Guide|Boots of the Sea": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "water walk and water breathing (no combat effect)"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Boots of the Sea": {
+    "effects": [
+     {
+      "bonus": "competence",
+      "group": "cx.boots_of_the_sea.skill.swim",
+      "op": "mod",
+      "stat": "skill.swim",
+      "until": "encounter",
+      "value": 10
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "00fa7facadb2893a891981111c37ce2155c7bc868c96d5af252331e42aa0932d"
  },
  "magic_item|Arms and Equipment Guide|Boots, Steadfast": {
@@ -1774,7 +1875,7 @@
   "sha256": "0b901e7fedaa7243c0d18ddbe4fedf8891af788e51d5ad69be7703b45a36f7a0"
  },
  "magic_item|Arms and Equipment Guide|Candle of Icy Death": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: an area that prevents healing",
   "sha256": "fbf4ec1d4907f91e30f33cef0a59309560374df6fe8f8accbae67a0b04b67c35"
  },
  "magic_item|Arms and Equipment Guide|Captain's Table": {
@@ -1970,7 +2071,7 @@
   "sha256": "5c3baf3be8eec0e878cafc9e03083ce44305940f20db7e75a5f4023ae0f5ec84"
  },
  "magic_item|Arms and Equipment Guide|Cloak of Shelter": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "no combat effect: utility",
   "sha256": "c326ff02170a43255f2152210b23bb5ddc1199261f1764d1789771c49e1f0b06"
  },
  "magic_item|Arms and Equipment Guide|Closing Blade": {
@@ -2019,7 +2120,45 @@
   "sha256": "2e4920d3395fef61f3361136d52d88e40e09e53ef1d4101f43aa7140c31280e1"
  },
  "magic_item|Arms and Equipment Guide|Commanding": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "suggestion once per day (needs primitive: compulsion)",
+   "Intimidate +2 instead of +4 while the weapon is sheathed"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Commanding": {
+    "effects": [
+     {
+      "bonus": "enhancement",
+      "group": "cx.commanding.skill.bluff",
+      "op": "mod",
+      "stat": "skill.bluff",
+      "until": "encounter",
+      "value": 2
+     },
+     {
+      "bonus": "enhancement",
+      "group": "cx.commanding.skill.diplomacy",
+      "op": "mod",
+      "stat": "skill.diplomacy",
+      "until": "encounter",
+      "value": 2
+     },
+     {
+      "bonus": "enhancement",
+      "group": "cx.commanding.skill.intimidate",
+      "op": "mod",
+      "stat": "skill.intimidate",
+      "until": "encounter",
+      "value": 4
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "f49dfbe3c78b7892cdee9c7c98546768d3cb004f318944ed81c594703d5ce780"
  },
  "magic_item|Arms and Equipment Guide|Construct": {
@@ -2324,7 +2463,7 @@
   "sha256": "f0088f7a97dd73cc472c9ab99d36363ec62c8acc3745b71c79e3246efb819365"
  },
  "magic_item|Arms and Equipment Guide|Dagger of Entry": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "no combat effect: utility",
   "sha256": "fb6546cd67490ea62bf91341314229b6450cb2238d58f775fd97464455ff881b"
  },
  "magic_item|Arms and Equipment Guide|Dancing": {
@@ -3783,11 +3922,11 @@
   "sha256": "45fa70affca6f0ce49d174e5b9ac0773d2c976a64f47d7048748b69882c7f1e3"
  },
  "magic_item|Arms and Equipment Guide|Horseless Saddle": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "no combat effect: utility",
   "sha256": "b0fadbb9d47e8a2a26c6326e3e5ef18dde082ae56732b0dbd1c461f92514cffe"
  },
  "magic_item|Arms and Equipment Guide|Horseshoes of Thunder": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "spell Shout: needs primitive: deafened condition",
   "sha256": "44e9b8eedfe8d6edab80a5e5f8fa6d11c5c5cf68c8a4264ee74d99dbdba36dfd"
  },
  "magic_item|Arms and Equipment Guide|Ice Talon": {
@@ -3834,7 +3973,7 @@
   "sha256": "0e71ca369844ba8aa9738573512ed68a021720d25046c087580aeb5764cb2e5f"
  },
  "magic_item|Arms and Equipment Guide|Idol of False Vision": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "no combat effect: utility",
   "sha256": "3320cae12bdd46bba090ec8298608f43e999fc433c6b04e231980bc5dd8dc91b"
  },
  "magic_item|Arms and Equipment Guide|Incandescent Sword": {
@@ -3966,7 +4105,7 @@
   "sha256": "3cca759a73924a3bdb9d6be298c05fe84b79d45cef4b459c9c5137928d5f98a0"
  },
  "magic_item|Arms and Equipment Guide|Javelin of Obliteration": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "spell Disintegrate: partial save: different damage on a successful save",
   "sha256": "087b71ebf2dbe3ac061c49633bae3dd59681aa31b02348d90de62f00d9b562d8"
  },
  "magic_item|Arms and Equipment Guide|Javelin of Precision": {
@@ -4314,7 +4453,7 @@
   "sha256": "10b2fe444999ccbf4e4e05e7b0788d7b08595317ff0a7e226c5a8070e7044b6f"
  },
  "magic_item|Arms and Equipment Guide|Lantern of Brightness": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "spell Sunbeam: needs primitive: line area",
   "sha256": "74930be5cece116c6e0d33faf0f96325e5b5b063e4a423f432ba10ed7086a205"
  },
  "magic_item|Arms and Equipment Guide|Larethian Protector": {
@@ -4571,11 +4710,63 @@
   "sha256": "cb72d35696f678b5106fe25e73ad9040320ea6fdcb5f5a08692b22687cd2f0cc"
  },
  "magic_item|Arms and Equipment Guide|Mask of Lies": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "change self at will and undetectable alignment (no combat effect)"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Mask of Lies": {
+    "effects": [
+     {
+      "group": "cx.mask_of_lies.skill.bluff",
+      "op": "mod",
+      "stat": "skill.bluff",
+      "until": "encounter",
+      "value": 5
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "0027941573ae5e300fd5b304c01eb2d94d677b270674a51d5512ea892b812fb4"
  },
  "magic_item|Arms and Equipment Guide|Mask of the Feather Queen": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "spell",
+  "omitted": [
+   "levitate and charm birds",
+   "fly on another person: the rule targets the wearer"
+  ],
+  "params": {},
+  "pools": {
+   "cx_mask_of_the_feather_queen": {
+    "max": 1,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Fly": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_mask_of_the_feather_queen": 1
+    },
+    "effects": [
+     {
+      "group": "codex.fly.flight",
+      "op": "mod",
+      "stat": "flight",
+      "turns": 120,
+      "until": "end",
+      "value": 1
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "9d24335d99405b38e29aed728043ff8201645ff28ecd372b34d49dcabfe7d0d6"
  },
  "magic_item|Arms and Equipment Guide|Maul of Construction": {
@@ -4620,7 +4811,7 @@
   "sha256": "cb6e43b9b5fc6ad2fb503e5ed33839a2e48ba5997ba424ca3510a3eef614ee0d"
  },
  "magic_item|Arms and Equipment Guide|Medallion of the Lycanthrope": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: compulsion (antipathy); silvered weapons (DR bypass awaits an owner ruling)",
   "sha256": "8781ead9cee75b87754a8c7c0b41bff879f13d7625ed0200f5d6fa3576718bc6"
  },
  "magic_item|Arms and Equipment Guide|Merciful": {
@@ -4669,11 +4860,11 @@
   "sha256": "281117b8859f9715e0763212509fb34d70c460be2a9471a7287a98eff391cee9"
  },
  "magic_item|Arms and Equipment Guide|Mirror of Secrets Revealed": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "no combat effect: divination",
   "sha256": "88a07e8bee9becec5a98d426086ff33ecf196471b5692721bfd6765b0719320d"
  },
  "magic_item|Arms and Equipment Guide|Misdirection": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "no combat effect: utility",
   "sha256": "da2ef39f60c66eec20063db0876cf70643556df49330835fbf7ccb3b9ac0ac27"
  },
  "magic_item|Arms and Equipment Guide|Moonsilver Shard": {
@@ -4746,7 +4937,7 @@
   "sha256": "cd4d868384875ad2151e77621d1292fee3171825ffa685ed88ddd84a3992d2dd"
  },
  "magic_item|Arms and Equipment Guide|Necklace of the Vampire": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "spell Vampiric Touch: needs primitive: spell resistance on a melee touch attack",
   "sha256": "f69db8abfe8967eef1ae46d538f88a507264519ed5ac39d37e18eb98866b6d81"
  },
  "magic_item|Arms and Equipment Guide|Necklace of the Wild Beast": {
@@ -4930,7 +5121,7 @@
   "sha256": "9cb38c403260a1ec1bcdfda7d66e6cf097fedc686c187967af1c4b5ef3a30670"
  },
  "magic_item|Arms and Equipment Guide|Radiant": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "no combat effect: utility",
   "sha256": "20bc0e32de03458c61f8631a2ec91a7ca0046699e722d75cccf223da36030d92"
  },
  "magic_item|Arms and Equipment Guide|Raking Blade": {
@@ -5214,7 +5405,51 @@
   "sha256": "efd1dceb7a958355cada5579dc9336e11f506fdfda31e57e7fb21fcab42efaef"
  },
  "magic_item|Arms and Equipment Guide|Sacred Fire": {
-  "gap": "source: no listed staff spell converts",
+  "caster_level": 13,
+  "derive": {},
+  "kind": "staff",
+  "omitted": [
+   "Flame strike (damage type fire/divine)",
+   "staff charges: 50 (DMG staff rule); the sheet tracks recharging",
+   "activating a staff provokes attacks of opportunity (the engine's provoking-magic rule needs casting data a staff does not have)"
+  ],
+  "params": {},
+  "pools": {
+   "cx_sacred_fire": {
+    "max": 50,
+    "reset": "manual"
+   }
+  },
+  "rules": {
+   "Fire Storm": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_sacred_fire": 2
+    },
+    "effects": [
+     {
+      "cl": 13,
+      "dc": 20,
+      "half": true,
+      "kind": "fire",
+      "max_range": 230,
+      "op": "energy",
+      "save": "ref",
+      "spell": [
+       "evocation",
+       "fire"
+      ],
+      "sr": true,
+      "target": "other",
+      "value": "13d6"
+     }
+    ],
+    "full_round": true,
+    "manual": true,
+    "needs_sight": true,
+    "time": "main"
+   }
+  },
   "sha256": "e76329ceca8a787ac42d796cb6310543bf6165a06bea7ba34c0f5ce076ce82f3"
  },
  "magic_item|Arms and Equipment Guide|Saddle of Growth": {
@@ -5222,7 +5457,7 @@
   "sha256": "a090cf37c36cc3b75cf257e80f53b6df55ed12524ef1107860aef3d3079d5d8c"
  },
  "magic_item|Arms and Equipment Guide|Saddle of Weather Protection": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "no combat effect: utility",
   "sha256": "144400d19adfcec530bfabe2fc75afce579e241bb3591d0f67bdba745414e0b4"
  },
  "magic_item|Arms and Equipment Guide|Saddle of the Pegasus": {
@@ -5471,7 +5706,7 @@
   "sha256": "ae214b82c2ec6fa068c6e38d39b2d913fb7a4978b169af5c58e35fb8eacc7b76"
  },
  "magic_item|Arms and Equipment Guide|Shadowstrike": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: a strike that denies the target its Dexterity bonus",
   "sha256": "20df711c6839b209cb5a0b5c9f0f3f3340ad23b051a957982b710d65c30dfc47"
  },
  "magic_item|Arms and Equipment Guide|Shadow’s Hand": {
@@ -6115,7 +6350,7 @@
   "sha256": "12f26e02cc84f8f9c33dd29fa7f0f541b6e74a5e472e5e243b25128a01c72e6d"
  },
  "magic_item|Arms and Equipment Guide|Steadfast Stone": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: wall (persistent area of effect)",
   "sha256": "8720bd44fcff1276e190f5bcff1175c2ff101bb02fd78997e9fb54007c7ae5d2"
  },
  "magic_item|Arms and Equipment Guide|Stirge Bolt": {
@@ -7062,7 +7297,7 @@
   "sha256": "f5a7d424e0430f4782ef380c05b66d4cd508e5efdb73e611be2090985861e656"
  },
  "magic_item|Arms and Equipment Guide|Warning": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "no combat effect: utility",
   "sha256": "a76050402acdd320e3d97f6c52efe9d7c43794ebff7a191209067ee78a09256f"
  },
  "magic_item|Arms and Equipment Guide|Warrenguard": {
@@ -7234,11 +7469,11 @@
   "sha256": "b4d28892e5d63a236601a53aea598b768d76bbff59f785681fd12e0d61794b66"
  },
  "magic_item|Arms and Equipment Guide|Yondalla’s Wagon Wheel": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "no combat effect: utility",
   "sha256": "90ff4a48d754d8b589b64769dbc90056d72bdf4b4b33c562890a98e9a5d63793"
  },
  "magic_item|Dungeon Master's Guide v3.5|A more specific example": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "source: example text of the rod of absorption, not an item",
   "sha256": "173a565103327ef4e878c284d403d60ea320393ce47687a994e5ae9d2eb96884"
  },
  "magic_item|Dungeon Master's Guide v3.5|Abjuration": {
@@ -7250,7 +7485,7 @@
   "sha256": "fc2be254bf6806521f0848790ece947f852ba75ee1bca04778509dbe1225db42"
  },
  "magic_item|Dungeon Master's Guide v3.5|Absorption": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: spell absorption",
   "sha256": "af46bb9dc809538affdbd25c4710768070dccc423dfac3f96971c90472866b49"
  },
  "magic_item|Dungeon Master's Guide v3.5|Alertness": {
@@ -7299,11 +7534,11 @@
   "sha256": "5f7338f8c57f2993c69e750334e073838a424ff2627ee10d14417dd9d46e6de1"
  },
  "magic_item|Dungeon Master's Guide v3.5|Amulet of Proof against Detection and Location": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "no combat effect: divination",
   "sha256": "fdb32bfe22630d83376c3779299ecbff34e3eba61431fe0831bd58a7332be3aa"
  },
  "magic_item|Dungeon Master's Guide v3.5|Animal Friendship": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "spell Charm Animal: needs primitive: compulsion",
   "sha256": "7c3feef358b22293b9ad0d49d6c3304d351de86a9eb5cc14e772bfc202253430"
  },
  "magic_item|Dungeon Master's Guide v3.5|Armor of Arrow Attraction": {
@@ -7351,11 +7586,11 @@
   "sha256": "ebec1497eafd566804254962976e2182cc6710adb44e1063fce288149a160154"
  },
  "magic_item|Dungeon Master's Guide v3.5|Boots of Dancing": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "spell Irresistible Dance: needs primitive: compulsion",
   "sha256": "de8fbc3420e473a9dc01e55267f9ec9586eb0ecebdfaaf8a87f4cc3b715377dc"
  },
  "magic_item|Dungeon Master's Guide v3.5|Boots of Levitation": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "spell Levitate: needs primitive: levitation",
   "sha256": "989ccc9944754ccf9c2c351e828a6d4f075b29be59fade59588a303d8533c8a5"
  },
  "magic_item|Dungeon Master's Guide v3.5|Boots of Speed": {
@@ -7367,7 +7602,7 @@
   "sha256": "9e51a51b257cb50b8aff71f44eb0581903bf154f2a681fca4e33e332319c98ae"
  },
  "magic_item|Dungeon Master's Guide v3.5|Boots of Teleportation": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "spell Teleport: needs primitive: teleportation",
   "sha256": "883f258ae5daa93f62e695f0941674922ea5f593e26224972c644ed94f4df0a7"
  },
  "magic_item|Dungeon Master's Guide v3.5|Boots, Winged": {
@@ -7443,7 +7678,7 @@
   "sha256": "0ec492e57930f63d2166b45fb2c46d9e650035f418c04bd49b86cb487ee4d2a8"
  },
  "magic_item|Dungeon Master's Guide v3.5|Chime of Opening": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "no combat effect: utility",
   "sha256": "3f370e400d7645e7ff983848e2c1b43443164cf05b7847be0d00cf9a293772c9"
  },
  "magic_item|Dungeon Master's Guide v3.5|Cirelet of Blasting, Minor": {
@@ -7548,11 +7783,11 @@
   "sha256": "20bf48844b5e04d0db005d6f4faa729380d9cdb234febcef5eda3a79878b1941"
  },
  "magic_item|Dungeon Master's Guide v3.5|Counterspells": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: counterspell",
   "sha256": "97fa965951170d6f5f33886f770b904c2a593287a3c6ba11806f7fa578630a4a"
  },
  "magic_item|Dungeon Master's Guide v3.5|Crystal Ball": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "no combat effect: divination",
   "sha256": "1662a8a5ae784728a7eef7eac4de0226ed9767f614f6599516ebea413c31dbde"
  },
  "magic_item|Dungeon Master's Guide v3.5|Cube of Frost Resistance": {
@@ -7644,7 +7879,7 @@
   "sha256": "173b85049896cc67da07ed5704cc22988a5439cede86fb82082cb7b202177f1c"
  },
  "magic_item|Dungeon Master's Guide v3.5|Dimensional Shackles": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: teleportation",
   "sha256": "cba446cadf25e7ada456235d26da3073cc029b53b938b70d91274e2c41aa7a1d"
  },
  "magic_item|Dungeon Master's Guide v3.5|Divination": {
@@ -7725,7 +7960,7 @@
   "sha256": "1d516ca978643de5cc19ff22806058be6363917879c6c4010e07b7c7391aea59"
  },
  "magic_item|Dungeon Master's Guide v3.5|Elask of Curses": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: an effect on every creature in an area, the user included",
   "sha256": "ed2e62f179de1916f77eb8e38d2d9ef7c957dc4772ee747fff2cc45428c2ef54"
  },
  "magic_item|Dungeon Master's Guide v3.5|Elemental Gem": {
@@ -7806,6 +8041,10 @@
  "magic_item|Dungeon Master's Guide v3.5|Evocation": {
   "caster_level": 13,
   "derive": {
+   "dc_chain_lightning": [
+    "ability",
+    16
+   ],
    "dc_fireball": [
     "ability",
     13
@@ -7814,7 +8053,6 @@
   "kind": "staff",
   "omitted": [
    "Wall of force (source: effect only in description)",
-   "Chain lightning (source: delivery only in description)",
    "Wall of fire (source: effect only in description)",
    "Magic missle (source: no converted spell record)",
    "staff charges: 50 (DMG staff rule); the sheet tracks recharging",
@@ -7830,6 +8068,33 @@
    }
   },
   "rules": {
+   "Chain Lightning": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_evocation": 3
+    },
+    "effects": [
+     {
+      "cl": 13,
+      "dc": "$dc_chain_lightning",
+      "half": true,
+      "kind": "electricity",
+      "max_range": 920,
+      "op": "energy",
+      "save": "ref",
+      "spell": [
+       "evocation",
+       "electricity"
+      ],
+      "sr": true,
+      "target": "other",
+      "value": "13d6"
+     }
+    ],
+    "manual": true,
+    "needs_sight": true,
+    "time": "main"
+   },
    "Fireball": {
     "adaptive_use": true,
     "cost": {
@@ -8020,7 +8285,7 @@
   "sha256": "860b5975a4e40eaddccfa34e2338771ac037d92e8cbad0287f15c9b4c82ef529"
  },
  "magic_item|Dungeon Master's Guide v3.5|Friend Shield": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "spell Shield Other: needs primitive: shared damage with an ally",
   "sha256": "47f161242866e0afc0672b9bf48d6ad574d00973c830657bfb9385290fca84cb"
  },
  "magic_item|Dungeon Master's Guide v3.5|Frost": {
@@ -8184,7 +8449,7 @@
   "sha256": "e824f657534f0df537db1858cb5ce5b906edb05c6183434e6abc75e64af78255"
  },
  "magic_item|Dungeon Master's Guide v3.5|Helm of Teleportation": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "spell Teleport: needs primitive: teleportation",
   "sha256": "72b79430140bbd6c2ca598635b0a44e2518ff4f38b8b1e74f30827ec02d8e31a"
  },
  "magic_item|Dungeon Master's Guide v3.5|Helm of Underwater Action": {
@@ -8224,11 +8489,34 @@
   "sha256": "b9ac792fed42428c16e5d67301cb950aea07b8fcf27d9c4eabd4fc714082905e"
  },
  "magic_item|Dungeon Master's Guide v3.5|Incense of Obsession": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "no combat effect: utility",
   "sha256": "979e3c65122fbb6450ef226694aa395004bee39ad84db3a63d95275c39b7e4a1"
  },
  "magic_item|Dungeon Master's Guide v3.5|Invisibility": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [
+   "invisibility as the spell at CL 3rd: 3 minutes, ended by an attack"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Invisibility": {
+    "adaptive_use": true,
+    "effects": [
+     {
+      "group": "invisibility",
+      "op": "mod",
+      "stat": "invisible",
+      "turns": 30,
+      "until": "start",
+      "value": 1
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "446ae26d463feef5efc10ca2f1ed3ee247b2d80a1433dc0827d512cce801fed2"
  },
  "magic_item|Dungeon Master's Guide v3.5|Ivory Goats": {
@@ -8429,75 +8717,363 @@
   "sha256": "322bfb46c31aba7a188483560cf52deab19164d4a62d0e235edddf7855974fba"
  },
  "magic_item|Dungeon Master's Guide v3.5|Metamagic, Empower": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "metamagic",
+  "metamagic": {
+   "max_level": 6,
+   "op": "empower",
+   "pool": "cx_metamagic_empower"
+  },
+  "omitted": [
+   "the spell's level cap is the SRD 3.5 rod rule (3rd lesser, 6th normal, 9th greater); the Codex row does not state it"
+  ],
+  "params": {},
+  "pools": {
+   "cx_metamagic_empower": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
   "sha256": "160db8b0f065488df329c634f2f9aa071db6701606d2f93b5272f52a709566f0"
  },
  "magic_item|Dungeon Master's Guide v3.5|Metamagic, Empower, Greater": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "metamagic",
+  "metamagic": {
+   "max_level": 9,
+   "op": "empower",
+   "pool": "cx_metamagic_empower_greater"
+  },
+  "omitted": [
+   "the spell's level cap is the SRD 3.5 rod rule (3rd lesser, 6th normal, 9th greater); the Codex row does not state it"
+  ],
+  "params": {},
+  "pools": {
+   "cx_metamagic_empower_greater": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
   "sha256": "160db8b0f065488df329c634f2f9aa071db6701606d2f93b5272f52a709566f0"
  },
  "magic_item|Dungeon Master's Guide v3.5|Metamagic, Empower, Lesser": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "metamagic",
+  "metamagic": {
+   "max_level": 3,
+   "op": "empower",
+   "pool": "cx_metamagic_empower_lesser"
+  },
+  "omitted": [
+   "the spell's level cap is the SRD 3.5 rod rule (3rd lesser, 6th normal, 9th greater); the Codex row does not state it"
+  ],
+  "params": {},
+  "pools": {
+   "cx_metamagic_empower_lesser": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
   "sha256": "160db8b0f065488df329c634f2f9aa071db6701606d2f93b5272f52a709566f0"
  },
  "magic_item|Dungeon Master's Guide v3.5|Metamagic, Enlarge": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "metamagic",
+  "metamagic": {
+   "max_level": 6,
+   "op": "enlarge",
+   "pool": "cx_metamagic_enlarge"
+  },
+  "omitted": [
+   "the spell's level cap is the SRD 3.5 rod rule (3rd lesser, 6th normal, 9th greater); the Codex row does not state it"
+  ],
+  "params": {},
+  "pools": {
+   "cx_metamagic_enlarge": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
   "sha256": "7237328f79e290d098c02fa60d4255e9db7813e8aa315492ebc3b07ea7d97bba"
  },
  "magic_item|Dungeon Master's Guide v3.5|Metamagic, Enlarge, Greater": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "metamagic",
+  "metamagic": {
+   "max_level": 9,
+   "op": "enlarge",
+   "pool": "cx_metamagic_enlarge_greater"
+  },
+  "omitted": [
+   "the spell's level cap is the SRD 3.5 rod rule (3rd lesser, 6th normal, 9th greater); the Codex row does not state it"
+  ],
+  "params": {},
+  "pools": {
+   "cx_metamagic_enlarge_greater": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
   "sha256": "7237328f79e290d098c02fa60d4255e9db7813e8aa315492ebc3b07ea7d97bba"
  },
  "magic_item|Dungeon Master's Guide v3.5|Metamagic, Enlarge, Lesser": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "metamagic",
+  "metamagic": {
+   "max_level": 3,
+   "op": "enlarge",
+   "pool": "cx_metamagic_enlarge_lesser"
+  },
+  "omitted": [
+   "the spell's level cap is the SRD 3.5 rod rule (3rd lesser, 6th normal, 9th greater); the Codex row does not state it"
+  ],
+  "params": {},
+  "pools": {
+   "cx_metamagic_enlarge_lesser": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
   "sha256": "7237328f79e290d098c02fa60d4255e9db7813e8aa315492ebc3b07ea7d97bba"
  },
  "magic_item|Dungeon Master's Guide v3.5|Metamagic, Extend": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "metamagic",
+  "metamagic": {
+   "max_level": 6,
+   "op": "extend",
+   "pool": "cx_metamagic_extend"
+  },
+  "omitted": [
+   "the spell's level cap is the SRD 3.5 rod rule (3rd lesser, 6th normal, 9th greater); the Codex row does not state it"
+  ],
+  "params": {},
+  "pools": {
+   "cx_metamagic_extend": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
   "sha256": "b7322618503e1e86756b0bf7711f101993e8025e5883d187aad1dc1eef56002d"
  },
  "magic_item|Dungeon Master's Guide v3.5|Metamagic, Extend, Greater": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "metamagic",
+  "metamagic": {
+   "max_level": 9,
+   "op": "extend",
+   "pool": "cx_metamagic_extend_greater"
+  },
+  "omitted": [
+   "the spell's level cap is the SRD 3.5 rod rule (3rd lesser, 6th normal, 9th greater); the Codex row does not state it"
+  ],
+  "params": {},
+  "pools": {
+   "cx_metamagic_extend_greater": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
   "sha256": "b7322618503e1e86756b0bf7711f101993e8025e5883d187aad1dc1eef56002d"
  },
  "magic_item|Dungeon Master's Guide v3.5|Metamagic, Extend, Lesser": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "metamagic",
+  "metamagic": {
+   "max_level": 3,
+   "op": "extend",
+   "pool": "cx_metamagic_extend_lesser"
+  },
+  "omitted": [
+   "the spell's level cap is the SRD 3.5 rod rule (3rd lesser, 6th normal, 9th greater); the Codex row does not state it"
+  ],
+  "params": {},
+  "pools": {
+   "cx_metamagic_extend_lesser": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
   "sha256": "b7322618503e1e86756b0bf7711f101993e8025e5883d187aad1dc1eef56002d"
  },
  "magic_item|Dungeon Master's Guide v3.5|Metamagic, Maximize": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "metamagic",
+  "metamagic": {
+   "max_level": 6,
+   "op": "maximize",
+   "pool": "cx_metamagic_maximize"
+  },
+  "omitted": [
+   "the spell's level cap is the SRD 3.5 rod rule (3rd lesser, 6th normal, 9th greater); the Codex row does not state it"
+  ],
+  "params": {},
+  "pools": {
+   "cx_metamagic_maximize": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
   "sha256": "034e6a0776c98ece9f8699ef12f27f890f9dccc07ac23d4041a91f0885043e83"
  },
  "magic_item|Dungeon Master's Guide v3.5|Metamagic, Maximize, Greater": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "metamagic",
+  "metamagic": {
+   "max_level": 9,
+   "op": "maximize",
+   "pool": "cx_metamagic_maximize_greater"
+  },
+  "omitted": [
+   "the spell's level cap is the SRD 3.5 rod rule (3rd lesser, 6th normal, 9th greater); the Codex row does not state it"
+  ],
+  "params": {},
+  "pools": {
+   "cx_metamagic_maximize_greater": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
   "sha256": "034e6a0776c98ece9f8699ef12f27f890f9dccc07ac23d4041a91f0885043e83"
  },
  "magic_item|Dungeon Master's Guide v3.5|Metamagic, Maximize, Lesser": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "metamagic",
+  "metamagic": {
+   "max_level": 3,
+   "op": "maximize",
+   "pool": "cx_metamagic_maximize_lesser"
+  },
+  "omitted": [
+   "the spell's level cap is the SRD 3.5 rod rule (3rd lesser, 6th normal, 9th greater); the Codex row does not state it"
+  ],
+  "params": {},
+  "pools": {
+   "cx_metamagic_maximize_lesser": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
   "sha256": "034e6a0776c98ece9f8699ef12f27f890f9dccc07ac23d4041a91f0885043e83"
  },
  "magic_item|Dungeon Master's Guide v3.5|Metamagic, Quicken": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "metamagic",
+  "metamagic": {
+   "max_level": 6,
+   "op": "quicken",
+   "pool": "cx_metamagic_quicken"
+  },
+  "omitted": [
+   "the spell's level cap is the SRD 3.5 rod rule (3rd lesser, 6th normal, 9th greater); the Codex row does not state it"
+  ],
+  "params": {},
+  "pools": {
+   "cx_metamagic_quicken": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
   "sha256": "346d432db28b09a36d4451fdf42ec51246aba4525aaf191c3e462c504cee15a4"
  },
  "magic_item|Dungeon Master's Guide v3.5|Metamagic, Quicken, Greater": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "metamagic",
+  "metamagic": {
+   "max_level": 9,
+   "op": "quicken",
+   "pool": "cx_metamagic_quicken_greater"
+  },
+  "omitted": [
+   "the spell's level cap is the SRD 3.5 rod rule (3rd lesser, 6th normal, 9th greater); the Codex row does not state it"
+  ],
+  "params": {},
+  "pools": {
+   "cx_metamagic_quicken_greater": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
   "sha256": "346d432db28b09a36d4451fdf42ec51246aba4525aaf191c3e462c504cee15a4"
  },
  "magic_item|Dungeon Master's Guide v3.5|Metamagic, Quicken, Lesser": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "metamagic",
+  "metamagic": {
+   "max_level": 3,
+   "op": "quicken",
+   "pool": "cx_metamagic_quicken_lesser"
+  },
+  "omitted": [
+   "the spell's level cap is the SRD 3.5 rod rule (3rd lesser, 6th normal, 9th greater); the Codex row does not state it"
+  ],
+  "params": {},
+  "pools": {
+   "cx_metamagic_quicken_lesser": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
   "sha256": "346d432db28b09a36d4451fdf42ec51246aba4525aaf191c3e462c504cee15a4"
  },
  "magic_item|Dungeon Master's Guide v3.5|Metamagic, Silent": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "metamagic",
+  "metamagic": {
+   "max_level": 6,
+   "op": "silent",
+   "pool": "cx_metamagic_silent"
+  },
+  "omitted": [
+   "the spell's level cap is the SRD 3.5 rod rule (3rd lesser, 6th normal, 9th greater); the Codex row does not state it"
+  ],
+  "params": {},
+  "pools": {
+   "cx_metamagic_silent": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
   "sha256": "6a475af79475833ee8517747b3676758c60f56d0e1c69763ef9c6606a80708cf"
  },
  "magic_item|Dungeon Master's Guide v3.5|Metamagic, Silent, Greater": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "metamagic",
+  "metamagic": {
+   "max_level": 9,
+   "op": "silent",
+   "pool": "cx_metamagic_silent_greater"
+  },
+  "omitted": [
+   "the spell's level cap is the SRD 3.5 rod rule (3rd lesser, 6th normal, 9th greater); the Codex row does not state it"
+  ],
+  "params": {},
+  "pools": {
+   "cx_metamagic_silent_greater": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
   "sha256": "6a475af79475833ee8517747b3676758c60f56d0e1c69763ef9c6606a80708cf"
  },
  "magic_item|Dungeon Master's Guide v3.5|Metamagic, Silent, Lesser": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "metamagic",
+  "metamagic": {
+   "max_level": 3,
+   "op": "silent",
+   "pool": "cx_metamagic_silent_lesser"
+  },
+  "omitted": [
+   "the spell's level cap is the SRD 3.5 rod rule (3rd lesser, 6th normal, 9th greater); the Codex row does not state it"
+  ],
+  "params": {},
+  "pools": {
+   "cx_metamagic_silent_lesser": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
   "sha256": "6a475af79475833ee8517747b3676758c60f56d0e1c69763ef9c6606a80708cf"
  },
  "magic_item|Dungeon Master's Guide v3.5|Mind Shielding": {
@@ -8541,7 +9117,41 @@
   "sha256": "3f502ffe95b7ccc221eed8f83bf3bd07d588002d169636c0f6d3c521f86c2182"
  },
  "magic_item|Dungeon Master's Guide v3.5|Pearl of Power": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "activated",
+  "needs": [
+   "$slot"
+  ],
+  "omitted": [
+   "the pearl's spell level is the sheet's slot pool (param slot)",
+   "the two-spell pearl"
+  ],
+  "params": {
+   "slot": "slot1"
+  },
+  "pools": {
+   "cx_pearl_of_power": {
+    "max": 1,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Pearl of Power": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_pearl_of_power": 1
+    },
+    "effects": [
+     {
+      "op": "restore",
+      "pool": "$slot",
+      "value": 1
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "f6bc0969f1dce2156bf6e4f1418883512785715822b36d7f5af038a39748bb9f"
  },
  "magic_item|Dungeon Master's Guide v3.5|Periapt of Foul Rotting": {
@@ -8714,11 +9324,11 @@
   "sha256": "a7a60591a14b3ca303be4ca2d6dd9a75c5c9dddb813bcfbd725eaea0c1ee6b58"
  },
  "magic_item|Dungeon Master's Guide v3.5|Regeneration": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "out of combat: hourly natural healing",
   "sha256": "d2520b0ab4f0293bd3017498d9e39fec4cb1121d8a5e2fc5bd56e3ec37cecd2e"
  },
  "magic_item|Dungeon Master's Guide v3.5|Ring Gates": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "no combat effect: utility",
   "sha256": "db5374f55bac1e82a2604583d0fb37946580d7c116ed2ee55e512605d98a6dca"
  },
  "magic_item|Dungeon Master's Guide v3.5|Robe of Blending": {
@@ -8923,7 +9533,7 @@
   "sha256": "8437f5bfba4fd52143aece7fedd79df2d28a0f8f49a640e8028a31dd395604e4"
  },
  "magic_item|Dungeon Master's Guide v3.5|Spell Turning": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "spell Spell Turning: needs primitive: spell turning",
   "sha256": "eb3d41636604d615c4b251686cc7b5adfa34e28f3c01542e6938b91a04d5d741"
  },
  "magic_item|Dungeon Master's Guide v3.5|Spined Shield": {
@@ -9165,7 +9775,7 @@
   "sha256": "344f788d0bfd7d936bce2fea2275d52b788d2023c61b48d65fa4606e83785c60"
  },
  "magic_item|Dungeon Master's Guide v3.5|Talisman of the Sphere": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: sphere of annihilation control",
   "sha256": "dde608f43b0d5a1ef10fb0e28b343b8333158988e8728b8171eed61311027b2c"
  },
  "magic_item|Dungeon Master's Guide v3.5|Telekinesis": {
@@ -9405,7 +10015,7 @@
   "sha256": "4233d8aea9edba26caabc0b9a47fd292c004e10c482f16d434bf550f82aaead0"
  },
  "magic_item|Dungeon Master's Guide v3.5|Well of Many Worlds": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "no combat effect: utility",
   "sha256": "f87447eba3156681290577842dd0ddd6586dfd6795ebd920288cb591fea68218"
  },
  "magic_item|Dungeon Master's Guide v3.5|Wf Circlet of Persuasion": {
@@ -9602,11 +10212,57 @@
   "sha256": "64b97d0aea41f107ab6e53d5f6711c009475e8959e5427b6f931f6a2b6670b86"
  },
  "magic_item|Magic Item Compendium|Amulet Of Toxin Delay": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: poison",
   "sha256": "e916708dffd1deada0554ed03143bd615a091384beec58cdc231d41efe949216"
  },
  "magic_item|Magic Item Compendium|Amulet Of Wordtwisting": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "an orc wearer's +4 instead",
+   "tongues once per day (no combat effect)"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Amulet Of Wordtwisting": {
+    "effects": [
+     {
+      "bonus": "insight",
+      "group": "cx.amulet_of_wordtwisting.skill.bluff",
+      "op": "mod",
+      "stat": "skill.bluff",
+      "until": "encounter",
+      "value": 2
+     },
+     {
+      "bonus": "insight",
+      "group": "cx.amulet_of_wordtwisting.skill.diplomacy",
+      "op": "mod",
+      "stat": "skill.diplomacy",
+      "until": "encounter",
+      "value": 2
+     },
+     {
+      "bonus": "insight",
+      "group": "cx.amulet_of_wordtwisting.skill.intimidate",
+      "op": "mod",
+      "stat": "skill.intimidate",
+      "until": "encounter",
+      "value": 2
+     },
+     {
+      "bonus": "insight",
+      "group": "cx.amulet_of_wordtwisting.skill.sense_motive",
+      "op": "mod",
+      "stat": "skill.sense_motive",
+      "until": "encounter",
+      "value": 2
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "03d73eb6b6386bc69771972e8ecf538bd18f3a95d541d9ebca7584dd62b5a1f4"
  },
  "magic_item|Magic Item Compendium|Anchoring": {
@@ -9622,7 +10278,7 @@
   "sha256": "aa9b47f584aa0e90a4419b66022ce615fa15caac7fec0ff4a4e835e4e79ac796"
  },
  "magic_item|Magic Item Compendium|Ankh Of Ascension": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: caster level modifier",
   "sha256": "8f1903169a2d47d6c1c039b492f98643899389be603c2c0d42b03c559afd01e1"
  },
  "magic_item|Magic Item Compendium|Anklet Of Translocation": {
@@ -9654,7 +10310,7 @@
   "sha256": "c3d09e0ff8032126bafcadd1430af7aa585197ddde038458d6006141d886f8c3"
  },
  "magic_item|Magic Item Compendium|Arcanist’S Gloves": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: caster level modifier",
   "sha256": "97af54c281d2cea5fcbd5561aa6b17bd753d3d7a2b45a8f0e8350416e9c29172"
  },
  "magic_item|Magic Item Compendium|Armband Of Confrontation": {
@@ -9666,7 +10322,7 @@
   "sha256": "d729cc1353b239a1e35302fcd114db3d23c7c269ce5831bafc97894b63cc0e5f"
  },
  "magic_item|Magic Item Compendium|Armband Of Maximized Healing": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: metamagic limited by school or descriptor",
   "sha256": "eec2ee969c12fd852e481610f59b7b52ca3e2faf6e2a72b0d1d62cfd366b8c99"
  },
  "magic_item|Magic Item Compendium|Armbands Of Might": {
@@ -9690,7 +10346,7 @@
   "sha256": "8e156ac93cbfd1d632fc02e63656cbac31a76a35cd5dc79296f376631c409913"
  },
  "magic_item|Magic Item Compendium|Artificer’S Monocle": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "no combat effect: utility",
   "sha256": "df83f95d173ea61c26fc8c726e9589e4fad61f230eb45b8f0ee93fc611937f9d"
  },
  "magic_item|Magic Item Compendium|Assassin Whip": {
@@ -10001,7 +10657,7 @@
   "sha256": "d08a844a0530018b862f42f1b0c2e3fbebebe65e48cd39306c7ea79b99284b0c"
  },
  "magic_item|Magic Item Compendium|Beholder Crown": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs converter: none of the item's spells converts (Charm Monster: needs primitive: compulsion)",
   "sha256": "b6e4836b80389c8fbf06d35ce7a408c47daf78761bbe1bbe5d39a0ec3a129d02"
  },
  "magic_item|Magic Item Compendium|Belt Of Battle": {
@@ -10029,7 +10685,7 @@
   "sha256": "ae27e20d7539dc4e6f3542a181011bb70beb4b8891da270910affb3adcc80c6e"
  },
  "magic_item|Magic Item Compendium|Belt Of The Wide Earth": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "spell Teleport: needs primitive: teleportation",
   "sha256": "47d0189bbe6f4182f59b1ce47a066e0a1d05213990dafa65d4548925d5ac2db3"
  },
  "magic_item|Magic Item Compendium|Belt Of Theft-Healing": {
@@ -10197,7 +10853,7 @@
   "sha256": "b1c9036a7568fb6dfa109aefcdff76d407b6c3a42a35fbee1b760533f8eeec00"
  },
  "magic_item|Magic Item Compendium|Bloodstone": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "spell Vampiric Touch: needs primitive: spell resistance on a melee touch attack",
   "sha256": "2c7ca8542299275be296da74f8bd37fc4b95abd5a7f48fe2633335522cd6ee8e"
  },
  "magic_item|Magic Item Compendium|Blueshine": {
@@ -10440,7 +11096,7 @@
   "sha256": "d024a16b421b8cd6a78ba9501c4696bdf83bd341264737713f91796cfc90642d"
  },
  "magic_item|Magic Item Compendium|Bracers Of Arcane Freedom": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: somatic components (Still Spell)",
   "sha256": "0198e1fa7e7e241b87f6feaa873000fd646f8a0d876de408828e5e00e6dcdfcc"
  },
  "magic_item|Magic Item Compendium|Bracers Of Blinding Strike": {
@@ -10448,7 +11104,7 @@
   "sha256": "6e2c8fc1a6ea0aa84a33e4283bf0650a2454838567144424beb6eb2c08ee04d6"
  },
  "magic_item|Magic Item Compendium|Bracers Of Dawn": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "spell Searing Light: no converted spell record",
   "sha256": "16e3880cb053f37e8bb035e72c412c7b0d3334faebb198d9be0646be5f1a891c"
  },
  "magic_item|Magic Item Compendium|Bracers Of Great Collision": {
@@ -10490,7 +11146,7 @@
   "sha256": "bf0f4ad879e2c1940892a611f92744c8840b987beb97120286288fd113a1195a"
  },
  "magic_item|Magic Item Compendium|Bracers Of The Blast Barrier": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: wall (persistent area of effect)",
   "sha256": "919a420f5ab897f8d57761bda19f8093ca75b224a8f17f9072f0b3ea4dde0cf2"
  },
  "magic_item|Magic Item Compendium|Bracers Of The Entangling Blast": {
@@ -10574,7 +11230,7 @@
   "sha256": "75fd6cf13680845b1aaf1e62560cee97a7fa93a15d9b5f83c0a6e324abf73ad9"
  },
  "magic_item|Magic Item Compendium|Caustic Veil": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: trigger on a spell's damage this round",
   "sha256": "4e376d6e1a3eae7f7bb600ed7659d4a408a4e22c6451b424312446a5ae643865"
  },
  "magic_item|Magic Item Compendium|Censer Of The Last Breath": {
@@ -10637,7 +11293,7 @@
   "sha256": "0552bdadd5981d0579654be7b3c809041832926d3221a8bd0cddc6030c5a7273"
  },
  "magic_item|Magic Item Compendium|Chasuble Of Fell Power": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: modifier on the next spell cast (by school, descriptor or level)",
   "sha256": "040f0ff24332ca554ae0aac9ad3d87a3d7100698c1be2fc4209c79fb5301ba3c"
  },
  "magic_item|Magic Item Compendium|Chasuble Of Fell Power, Greater": {
@@ -10694,11 +11350,11 @@
   "sha256": "bb2f8f984c462914c610013db62385a4bd51b4082adc7ed5c18184bd774dffab"
  },
  "magic_item|Magic Item Compendium|Circlet Of Rapid Casting": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: quickening by charges spent per spell level",
   "sha256": "e54acd0f0e2cde7fceb2bb70e1f74a3cb6a3ae930184a2c4b579b06435585146"
  },
  "magic_item|Magic Item Compendium|Circlet Of Solace": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: healing another creature",
   "sha256": "1df02c79ef854bff553eb7463482bef9783a5804b5a2843c16adb8b973912b0e"
  },
  "magic_item|Magic Item Compendium|Circlet Of Wild Surging": {
@@ -10910,7 +11566,7 @@
   "sha256": "9a2efb4ddb77c895eca2f135b61820e5f72989e28e551bc21ec56b2885915867"
  },
  "magic_item|Magic Item Compendium|Corsair’S Eyepatch": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "spell See Invisibility: needs primitive: see invisibility",
   "sha256": "d2b6a158c6735514df9929d9ed6da72458cec73e2b5996b1869a6b209edd0c9d"
  },
  "magic_item|Magic Item Compendium|Counterstrike Bracers": {
@@ -11287,7 +11943,7 @@
   "sha256": "773275a636175bf7245b61cedb2071e5ce0989060800c7408a344ba4b31dc989"
  },
  "magic_item|Magic Item Compendium|Dispelling": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: dispel magic",
   "sha256": "8bca65238c19155e6a8cd4fda47087f2c2a7594ae03a21dc62744f60ebb18f0c"
  },
  "magic_item|Magic Item Compendium|Dispelling Cord": {
@@ -11295,7 +11951,7 @@
   "sha256": "138505a97a2cdd6ccc8c4e7b180e01f02ea998ed8da94bcf769c84fad5f197f8"
  },
  "magic_item|Magic Item Compendium|Dispelling, Greater": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: dispel magic",
   "sha256": "16bec50714fb3cfc7541a260ed2ba9f88df662145c8266bf69571ac927862262"
  },
  "magic_item|Magic Item Compendium|Displacement": {
@@ -11475,7 +12131,7 @@
   "sha256": "1472577ebed8e26be6ba7d28cfe0c9bddcb2c794731686277447158f5facd95e"
  },
  "magic_item|Magic Item Compendium|Ehlonna'S Seed Pouch": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: relic power (divine connection)",
   "sha256": "29f06cb74fe6913f0a2ebd8d35abe95df613131d0a7f8ee43765c64537ce1113"
  },
  "magic_item|Magic Item Compendium|Electric Eel Elixir": {
@@ -11587,7 +12243,7 @@
   "sha256": "e246c7f2e55667b1a01d77780f6f73f1d4d5084345caf286e91e53e1ec71380b"
  },
  "magic_item|Magic Item Compendium|Essentia Jewel": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: essentia investment",
   "sha256": "a520d940a762c2866a6e0df049522a05a4df7ede36d634c695ef90d79931eeba"
  },
  "magic_item|Magic Item Compendium|Ethereal Reaver": {
@@ -12212,7 +12868,54 @@
   "sha256": "db203d790eb77450014ea480434212a9966bd5268c5652ded66c61a6a49c3d92"
  },
  "magic_item|Magic Item Compendium|Gloves Of The Starry Sky": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "cast": {
+   "Magic Missile": {
+    "cl": 3,
+    "own": "own",
+    "spell": "Magic Missile"
+   }
+  },
+  "derive": {},
+  "kind": "spell",
+  "needs": [
+   "slot1"
+  ],
+  "omitted": [
+   "a light effect (illumination)"
+  ],
+  "params": {
+   "caster_level": 3
+  },
+  "pools": {
+   "cx_gloves_of_the_starry_sky": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Magic Missile": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_gloves_of_the_starry_sky": 1,
+     "slot1": 1
+    },
+    "effects": [
+     {
+      "cl": 3,
+      "kind": "force",
+      "max_range": 520,
+      "op": "energy",
+      "packets": 2,
+      "sr": true,
+      "target": "other",
+      "value": "1d4+1"
+     }
+    ],
+    "manual": true,
+    "needs_sight": true,
+    "time": "main"
+   }
+  },
   "sha256": "7b2edfb924afd17568f4b4566f2b134802526e2a75cb56455de5bfbed185ce6d"
  },
  "magic_item|Magic Item Compendium|Gloves Of The Titan’S Grip": {
@@ -12224,11 +12927,11 @@
   "sha256": "533c0a9523c463d6b33c24b07c0f983d3804ef1e9aad807cc4600e4664fec86a"
  },
  "magic_item|Magic Item Compendium|Glyph Seal": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: triggered magic trap (glyph, symbol or sigil)",
   "sha256": "b46cda7be9e979138425affa80066926b9ceea0051a7d953b15600d33fb1e9e1"
  },
  "magic_item|Magic Item Compendium|Glyph Seal, Greater": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: triggered magic trap (glyph, symbol or sigil)",
   "sha256": "03c86d93deb2c50ad5b18291b0f7cba9a2890511ffa590bcacecb712b8af53f6"
  },
  "magic_item|Magic Item Compendium|Goggles Of Day": {
@@ -12252,7 +12955,60 @@
   "sha256": "3dd524010f121cc1061d7df7314164e1ade55f80484ba9b5d20374fc69dcde78"
  },
  "magic_item|Magic Item Compendium|Goggles Of The Golden Sun": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "cast": {
+   "Fireball": {
+    "cl": 5,
+    "dc": 14,
+    "own": "max",
+    "spell": "Fireball"
+   }
+  },
+  "derive": {},
+  "kind": "spell",
+  "needs": [
+   "slot3"
+  ],
+  "omitted": [
+   "immunity to blindness and dazzling",
+   "caster level 5th read from OCR 'sth'"
+  ],
+  "params": {
+   "caster_level": 5
+  },
+  "pools": {
+   "cx_goggles_of_the_golden_sun": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Fireball": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_goggles_of_the_golden_sun": 1,
+     "slot3": 1
+    },
+    "effects": [
+     {
+      "center": "other",
+      "cl": 5,
+      "dc": 14,
+      "half": true,
+      "kind": "fire",
+      "max_range": 600,
+      "op": "energy",
+      "radius": 20,
+      "save": "ref",
+      "sr": true,
+      "target": "other",
+      "value": "5d6"
+     }
+    ],
+    "manual": true,
+    "needs_sight": true,
+    "time": "main"
+   }
+  },
   "sha256": "3a9d7ad263bd73132bd727350447ed488c19e242ac8c559ab3ee3b8a3fcf7149"
  },
  "magic_item|Magic Item Compendium|Goodberry Bracelet": {
@@ -12549,7 +13305,7 @@
   "sha256": "4b894d6bb0af2d60d4181a46dd93af95746c71476e9559cb454fb408da53cfc7"
  },
  "magic_item|Magic Item Compendium|Horn Of Plenty": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "out of combat: heroes' feast (the benefits follow a one-hour meal)",
   "sha256": "a4df949972bdfd5439341cc1d8f1b01e5951b1e6bad4d5a7d66c14f563fe9889"
  },
  "magic_item|Magic Item Compendium|Horn Of Resilience": {
@@ -12598,7 +13354,7 @@
   "sha256": "27fa3d0a3bbc864331be3c056ceddad6f0021cc67bfef2e30e4b1e37c8ddd7c7"
  },
  "magic_item|Magic Item Compendium|Icy Strand Of The North": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "spell Ice Storm: needs primitive: one spell resistance roll for several effects",
   "sha256": "0142b2956574e9b4b30839957db22d9ab74c9be32cc55dd3ee7cc1b0dcdf37dd"
  },
  "magic_item|Magic Item Compendium|Ignan": {
@@ -12614,7 +13370,7 @@
   "sha256": "7758782577e08c2e969ac37f40f17e932e43f7d5ba2b9e9d7fb68afb510b207b"
  },
  "magic_item|Magic Item Compendium|Illusion Theft": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: dispel magic",
   "sha256": "743c8f350d61b275efad45a6250f893940ac9cb5180a81ca18355a8cbfb71166"
  },
  "magic_item|Magic Item Compendium|Impact": {
@@ -12626,7 +13382,7 @@
   "sha256": "478ec07e34eaa9ce9198b535ccbee1a03086a712fa00c7d36819747d9adfd29c"
  },
  "magic_item|Magic Item Compendium|Impedance": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: impeded spellcasting (a check to cast each spell)",
   "sha256": "67f3c4274bf3d9732f5bd188c516016d7fc22fb45607d62c1bdd666843d80692"
  },
  "magic_item|Magic Item Compendium|Impervious Vestment": {
@@ -12882,7 +13638,7 @@
   "sha256": "d22211c47a05df460f6b01af6e087e9ae1f750ac8e011e237954c7643db9106e"
  },
  "magic_item|Magic Item Compendium|Mask Of Silent Trickery": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: metamagic limited by school or descriptor",
   "sha256": "f7509aba1cd8528ac11ca7b18531da70ee37966c31e800081b29d82fc2387f6e"
  },
  "magic_item|Magic Item Compendium|Mask Of Sweet Air": {
@@ -12914,7 +13670,7 @@
   "sha256": "94d3ba1c1d86761b084f6d213e2cba37b2fe7e76e62f738a0d8cfeabd75b71b2"
  },
  "magic_item|Magic Item Compendium|Mesmerist’S Gloves": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: a second target for a single-target spell",
   "sha256": "daa9b83d4049bee95657bcc5f96f345ed3b686c8dec866809562c74cc5847fa7"
  },
  "magic_item|Magic Item Compendium|Metalline": {
@@ -13207,7 +13963,7 @@
   "sha256": "16345efcbb9544adc9abf30f035aea87b3717d81b70579b18c4b4d57c8c648fd"
  },
  "magic_item|Magic Item Compendium|Periapt Of The Sullen Sea": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "spell Freedom of Movement: needs primitive: paralyzed condition",
   "sha256": "22d32b8e88bb4fbf4827d7a49798a6cde3287921edabedd304a82966571a7aba"
  },
  "magic_item|Magic Item Compendium|Personal Oasis": {
@@ -13227,7 +13983,7 @@
   "sha256": "5220489583e639816d33fa491259e8fd3ac8baa5940db058a5d93c6169768c2b"
  },
  "magic_item|Magic Item Compendium|Phylactery Of Virtue": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: save bonus against a descriptor",
   "sha256": "f95801e03fa71ae16fd3139f658ad01b9fc650705a37e7288fd54f4924abab6e"
  },
  "magic_item|Magic Item Compendium|Piercer Cloak": {
@@ -13533,7 +14289,7 @@
   "sha256": "c0d800024d09615d401d9855154d34828e8c524ed5b9e7c52ae2c49874d9f935"
  },
  "magic_item|Magic Item Compendium|Ring Of Arcane Might": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: caster level modifier",
   "sha256": "faaf67c60bd78f6e93b5e069870a3b3d7bcc8a6ad8c87df1276d5d33b2ea2d5d"
  },
  "magic_item|Magic Item Compendium|Ring Of Arming": {
@@ -13605,7 +14361,7 @@
   "sha256": "5f3e2166a936fd74352c54529e7cfd952905c70b347cbbfd43b0ae4b235f7750"
  },
  "magic_item|Magic Item Compendium|Ring Of Greater Counterspells": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: counterspell",
   "sha256": "038aa1cb4b610dcb2c12fd52355f33971ee2aa6d1ae71403e0e087473dfc3c40"
  },
  "magic_item|Magic Item Compendium|Ring Of Lightning Flashes": {
@@ -13662,11 +14418,11 @@
   "sha256": "95664fc8db0e62cb0866cfd1be733c0eca6d4b825058283b53a597a178b6ce0b"
  },
  "magic_item|Magic Item Compendium|Ring Of Mystic Healing": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: caster level modifier",
   "sha256": "590b118e5808cb28949e60eaa26e8ff69b80e90da2321c7e591c64ee454748cb"
  },
  "magic_item|Magic Item Compendium|Ring Of Mystic Lightning": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: caster level modifier",
   "sha256": "9ff3126195fdf902de4e43183a5df71fbc5ac634696b5b4c373817619ad30ab1"
  },
  "magic_item|Magic Item Compendium|Ring Of Nine Lives": {
@@ -13674,7 +14430,7 @@
   "sha256": "c0ce2adfdc2d39ae06fe7a5a29bb056db8feccd337e96df28c19044621f0e9b1"
  },
  "magic_item|Magic Item Compendium|Ring Of Piercing Spells": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: modifier on the next spell cast (by school, descriptor or level)",
   "sha256": "da9cd056e5de660b7f80a78260257c53882a6c98ab808024778f07ef79518247"
  },
  "magic_item|Magic Item Compendium|Ring Of Positive Protection": {
@@ -13704,7 +14460,7 @@
   "sha256": "21eef8abd3242b98c42ad0046ecff436fc9f1e9a0d6e15abe8ce58bb7ac5e1cb"
  },
  "magic_item|Magic Item Compendium|Ring Of Silent Spells": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "spell Silence: no converted spell record",
   "sha256": "bd36378be429a644739facdd9a7f847d20d58334948dd4cac7adb370507a2820"
  },
  "magic_item|Magic Item Compendium|Ring Of Soulbound Protection": {
@@ -13732,7 +14488,7 @@
   "sha256": "72025a04331cec11421968a3ad2bfc8fcd8682992d52052748e38cfbaa55100f"
  },
  "magic_item|Magic Item Compendium|Ring Of Soulbound Protection, Greater": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: counterspell",
   "sha256": "2e8eaafcb3008bf70dcb13be74af60635f417d70e0924f4403b6436069510179"
  },
  "magic_item|Magic Item Compendium|Ring Of The Darkhidden": {
@@ -13740,7 +14496,7 @@
   "sha256": "6b844de7f54141693a99edaee58b9a4516869ecf2342aea8048b14dd89eff256"
  },
  "magic_item|Magic Item Compendium|Ring Of The Forcewall": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: wall (persistent area of effect)",
   "sha256": "2a15f59cdc435ce3307ad92ab0da74d3c4490c62d4005bd98dd3f788b27cc7fe"
  },
  "magic_item|Magic Item Compendium|Ring Of The Icy Soul": {
@@ -14119,11 +14875,11 @@
   "sha256": "bf2c4a745c935987b2c6936cf1c8cc61081511a64a835509c36533819d8e8f41"
  },
  "magic_item|Magic Item Compendium|Rod Of Reversal": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "spell Spell Turning: needs primitive: spell turning",
   "sha256": "6809646e28d1e91c564326dbadcf4c209c47a057f5d871b9600e34d4d974ceb7"
  },
  "magic_item|Magic Item Compendium|Rod Of Silence": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: save bonus against a descriptor",
   "sha256": "97ee285000506325b5166e9025c9d5ac3ebcf1c31fd3405033fd102fa591e161"
  },
  "magic_item|Magic Item Compendium|Rod Of Sliding": {
@@ -14292,15 +15048,72 @@
   "sha256": "52fce1d4e4c86697c414d44f07b92c8feb63d8f70be76293803b6e5f0fcceaa1"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Earth And Stone": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies))",
   "sha256": "d28519459b6c83ee15d6cc4b1dd0e3ef0389251c4cfd73f3510e2eb04e2c4c7a"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Enchantment": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {
+   "dc_hideous_laughter": [
+    "ability",
+    11
+   ]
+  },
+  "kind": "spell",
+  "needs": [
+   "slot1"
+  ],
+  "omitted": [
+   "caster level: the row's (the text does not say whose applies)",
+   "Crushing Despair (buff on an ally at range)",
+   "Mass Suggestion (source: no converted spell record)",
+   "Mind Fog (buff on an ally at range)",
+   "Sleep (buff on an ally at range)",
+   "Suggestion (source: effect only in description)"
+  ],
+  "params": {
+   "ability": 3
+  },
+  "pools": {
+   "cx_runestaff_of_enchantment_hideous_laughter": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Hideous Laughter": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_runestaff_of_enchantment_hideous_laughter": 1,
+     "slot1": 1
+    },
+    "effects": [
+     {
+      "cl": 13,
+      "dc": "$dc_hideous_laughter",
+      "group": "codex.hideous_laughter.skip",
+      "op": "mod",
+      "save": "will",
+      "spell": [
+       "enchantment",
+       "compulsion",
+       "mind_affecting"
+      ],
+      "sr": true,
+      "stat": "skip",
+      "target": "other",
+      "turns": 13,
+      "until": "end",
+      "value": 1
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "c638c55c833049ef7b546add0e15a1a6702f18f5c659b267ded1368c7bad9ba3"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Eyes": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies))",
   "sha256": "271e2fe471140a6a42760cacf025d303776f60071490199c8eb7da77d1bd533a"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Fiendish Darkness": {
@@ -14308,11 +15121,143 @@
   "sha256": "95d2af2bf4262848e7478c6869182e9399cdf3e8a02123612bf454c064d1b554"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Fire": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {
+   "dc_burning_hands": [
+    "ability",
+    11
+   ],
+   "dc_fireball": [
+    "ability",
+    13
+   ]
+  },
+  "kind": "spell",
+  "needs": [
+   "slot1",
+   "slot3"
+  ],
+  "omitted": [
+   "caster level: the row's (the text does not say whose applies)",
+   "Wall of Fire (source: effect only in description)"
+  ],
+  "params": {
+   "ability": 3
+  },
+  "pools": {
+   "cx_runestaff_of_fire_burning_hands": {
+    "max": 3,
+    "reset": "day"
+   },
+   "cx_runestaff_of_fire_fireball": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Burning Hands": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_runestaff_of_fire_burning_hands": 1,
+     "slot1": 1
+    },
+    "effects": [
+     {
+      "cl": 12,
+      "cone": 15,
+      "dc": "$dc_burning_hands",
+      "half": true,
+      "kind": "fire",
+      "op": "energy",
+      "save": "ref",
+      "sr": true,
+      "target": "other",
+      "value": "5d4"
+     }
+    ],
+    "manual": true,
+    "needs_sight": true,
+    "time": "main"
+   },
+   "Fireball": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_runestaff_of_fire_fireball": 1,
+     "slot3": 1
+    },
+    "effects": [
+     {
+      "center": "other",
+      "cl": 12,
+      "dc": "$dc_fireball",
+      "half": true,
+      "kind": "fire",
+      "max_range": 880,
+      "op": "energy",
+      "radius": 20,
+      "save": "ref",
+      "sr": true,
+      "target": "other",
+      "value": "10d6"
+     }
+    ],
+    "manual": true,
+    "needs_sight": true,
+    "time": "main"
+   }
+  },
   "sha256": "09be317e92616be57930150c3c34f8d662aaa86c5cd094c6307159fbc5240359"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Frost": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {
+   "dc_cone_of_cold": [
+    "ability",
+    16
+   ]
+  },
+  "kind": "spell",
+  "needs": [
+   "slot6"
+  ],
+  "omitted": [
+   "caster level: the row's (the text does not say whose applies)",
+   "Ice Storm (multiple damage parts)",
+   "Wall of Ice (source: effect only in description)"
+  ],
+  "params": {
+   "ability": 3
+  },
+  "pools": {
+   "cx_runestaff_of_frost_cone_of_cold": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Cone Of Cold": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_runestaff_of_frost_cone_of_cold": 1,
+     "slot6": 1
+    },
+    "effects": [
+     {
+      "cl": 12,
+      "cone": 60,
+      "dc": "$dc_cone_of_cold",
+      "half": true,
+      "kind": "cold",
+      "op": "energy",
+      "save": "ref",
+      "sr": true,
+      "target": "other",
+      "value": "12d6"
+     }
+    ],
+    "manual": true,
+    "needs_sight": true,
+    "time": "main"
+   }
+  },
   "sha256": "1b4356cc2164843237b33997e22ce425b111fbc7b67dfd86b46bdd10e6d53d44"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Illumination": {
@@ -14320,11 +15265,52 @@
   "sha256": "519138e17e2f6518fca6745bc2321d3dc3c4ab890af74a4c2d4fecd9cb869737"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Illusion": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "spell",
+  "needs": [
+   "slot1"
+  ],
+  "omitted": [
+   "caster level: the row's (the text does not say whose applies)",
+   "Major Image (source: effect only in description)",
+   "Mirror Image (buff without changes)",
+   "Mislead (source: effect only in description)",
+   "Persistent Image (source: effect only in description)",
+   "Rainbow Pattern (damage over a duration)"
+  ],
+  "params": {},
+  "pools": {
+   "cx_runestaff_of_illusion_disguise_self": {
+    "max": 1,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Disguise Self": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_runestaff_of_illusion_disguise_self": 1,
+     "slot1": 1
+    },
+    "effects": [
+     {
+      "bonus": "competence",
+      "group": "d35e.disguise self.skill.disguise",
+      "op": "mod",
+      "stat": "skill.disguise",
+      "turns": 1300,
+      "until": "end",
+      "value": 10
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "eeb034f7b3165fe3e0980e058b4d58f24eca20edd786bdccdbf8ca364cc98d47"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Necromancy": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies))",
   "sha256": "0190900d5ee65e35f873ef901179d3a7644c86923735b24f204c8a347e5c4051"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Night": {
@@ -14332,83 +15318,687 @@
   "sha256": "9211bd6e9e92b90977d726c4c7395a00900687b201e387aea07d287d327b888d"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Opening": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {
+   "dc_shatter": [
+    "ability",
+    12
+   ]
+  },
+  "kind": "spell",
+  "needs": [
+   "slot2"
+  ],
+  "omitted": [
+   "caster level: the row's (the text does not say whose applies)",
+   "Knock (source: effect only in description)",
+   "Open/Close (source: effect only in description)",
+   "Passwall (buff without changes)"
+  ],
+  "params": {
+   "ability": 3
+  },
+  "pools": {
+   "cx_runestaff_of_opening_shatter": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Shatter": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_runestaff_of_opening_shatter": 1,
+     "slot2": 1
+    },
+    "effects": [
+     {
+      "center": "other",
+      "cl": 12,
+      "dc": "$dc_shatter",
+      "kind": "sonic",
+      "max_range": 55,
+      "op": "energy",
+      "radius": 0,
+      "save": "will",
+      "sr": true,
+      "target": "other",
+      "value": "10d6"
+     }
+    ],
+    "manual": true,
+    "needs_sight": true,
+    "time": "main"
+   }
+  },
   "sha256": "7f87afb6878ec2fbe225f25395d4985606195553ed7db4de9c404f30bf18e326"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Passage": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies))",
   "sha256": "a4a72a00525d3a3181676568dabd07a3db985ed2f8e590da3b551fad4b99263e"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Power": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {
+   "dc_cone_of_cold": [
+    "ability",
+    16
+   ],
+   "dc_fireball": [
+    "ability",
+    13
+   ]
+  },
+  "kind": "worn+spell",
+  "needs": [
+   "slot1",
+   "slot3",
+   "slot6"
+  ],
+  "omitted": [
+   "+2 quarterstaff (the sheet's own weapon)",
+   "smite: double melee damage after expending a 1st-level slot",
+   "attunement penalties",
+   "caster level: the row's (the text does not say whose applies)",
+   "Continual Flame (source: effect only in description)",
+   "Globe of Invulnerability (source: effect only in description)",
+   "Hold Monster (buff on an ally at range)",
+   "Levitate (source: effect only in description)",
+   "Lightning Bolt (area template ray)",
+   "Ray of Enfeeblement (buff on an ally at range)",
+   "Wall of Force (source: effect only in description)"
+  ],
+  "params": {
+   "ability": 3
+  },
+  "pools": {
+   "cx_runestaff_of_power_cone_of_cold": {
+    "max": 1,
+    "reset": "day"
+   },
+   "cx_runestaff_of_power_fireball": {
+    "max": 1,
+    "reset": "day"
+   },
+   "cx_runestaff_of_power_magic_missile": {
+    "max": 1,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Cone Of Cold": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_runestaff_of_power_cone_of_cold": 1,
+     "slot6": 1
+    },
+    "effects": [
+     {
+      "cl": 12,
+      "cone": 60,
+      "dc": "$dc_cone_of_cold",
+      "half": true,
+      "kind": "cold",
+      "op": "energy",
+      "save": "ref",
+      "sr": true,
+      "target": "other",
+      "value": "12d6"
+     }
+    ],
+    "manual": true,
+    "needs_sight": true,
+    "time": "main"
+   },
+   "Fireball": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_runestaff_of_power_fireball": 1,
+     "slot3": 1
+    },
+    "effects": [
+     {
+      "center": "other",
+      "cl": 12,
+      "dc": "$dc_fireball",
+      "half": true,
+      "kind": "fire",
+      "max_range": 880,
+      "op": "energy",
+      "radius": 20,
+      "save": "ref",
+      "sr": true,
+      "target": "other",
+      "value": "10d6"
+     }
+    ],
+    "manual": true,
+    "needs_sight": true,
+    "time": "main"
+   },
+   "Magic Missile": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_runestaff_of_power_magic_missile": 1,
+     "slot1": 1
+    },
+    "effects": [
+     {
+      "cl": 12,
+      "kind": "force",
+      "max_range": 880,
+      "op": "energy",
+      "packets": 5,
+      "sr": true,
+      "target": "other",
+      "value": "1d4+1"
+     }
+    ],
+    "manual": true,
+    "needs_sight": true,
+    "time": "main"
+   },
+   "Runestaff Of Power": {
+    "effects": [
+     {
+      "bonus": "luck",
+      "group": "cx.runestaff_of_power.ac",
+      "op": "mod",
+      "stat": "ac",
+      "until": "encounter",
+      "value": 2
+     },
+     {
+      "bonus": "luck",
+      "group": "cx.runestaff_of_power.fort",
+      "op": "mod",
+      "stat": "fort",
+      "until": "encounter",
+      "value": 2
+     },
+     {
+      "bonus": "luck",
+      "group": "cx.runestaff_of_power.ref",
+      "op": "mod",
+      "stat": "ref",
+      "until": "encounter",
+      "value": 2
+     },
+     {
+      "bonus": "luck",
+      "group": "cx.runestaff_of_power.will",
+      "op": "mod",
+      "stat": "will",
+      "until": "encounter",
+      "value": 2
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "29ec2b0157cc5b4fac63f38384d68c6e56a848799fdfd9a49ddc0ce4c152e2d5"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Size Alteration": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies))",
   "sha256": "64041f892ac2b2cc631047b96ccdd05f9a62ab3eea5c350fda393193f84c4207"
  },
  "magic_item|Magic Item Compendium|Runestaff Of The Assassin": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "spell",
+  "needs": [
+   "slot1"
+  ],
+  "omitted": [
+   "caster level: the row's (the text does not say whose applies)",
+   "Greater Invisibility (source: no converted spell record)",
+   "Pass without Trace (buff without changes)",
+   "Poison (source: effect only in description)"
+  ],
+  "params": {},
+  "pools": {
+   "cx_runestaff_of_the_assassin_obscuring_mist": {
+    "max": 2,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Obscuring Mist": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_runestaff_of_the_assassin_obscuring_mist": 1,
+     "slot1": 1
+    },
+    "effects": [
+     {
+      "center": "self",
+      "effects": [],
+      "op": "area",
+      "radius": 20,
+      "rounds": 120,
+      "tags": [
+       "obscuring"
+      ],
+      "target": "other"
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "d3d7bc5526294c536f2e23d28faa65dd6683f5e9e9ec9048add359855cea35b9"
  },
  "magic_item|Magic Item Compendium|Runestaff Of The Undead Slayer": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies))",
   "sha256": "db91ea9dc4af89524986ba6b9114365cdf654b1f65cd198138864e34ff22d9a7"
  },
  "magic_item|Magic Item Compendium|Runestaff Of The Undying": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies))",
   "sha256": "286b19d3a3d04bae3099c4fd5c67a07b6ed3f1b8d96895f920f48131bf1ce096"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Time": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "spell",
+  "needs": [
+   "slot3"
+  ],
+  "omitted": [
+   "caster level: the row's (the text does not say whose applies)",
+   "Expeditious Retreat (speed modifier)",
+   "Temporal Stasis (duration Permanent)",
+   "Time Stop (duration 1d4+1 rounds (apparent time); see text)"
+  ],
+  "params": {},
+  "pools": {
+   "cx_runestaff_of_time_haste": {
+    "max": 1,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Haste": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_runestaff_of_time_haste": 1,
+     "slot3": 1
+    },
+    "effects": [
+     {
+      "group": "codex.haste.accuracy",
+      "op": "mod",
+      "stat": "accuracy",
+      "turns": 17,
+      "until": "end",
+      "value": 1
+     },
+     {
+      "group": "codex.haste.ac",
+      "op": "mod",
+      "stat": "ac",
+      "turns": 17,
+      "until": "end",
+      "value": 1
+     },
+     {
+      "group": "codex.haste.ref",
+      "op": "mod",
+      "stat": "ref",
+      "turns": 17,
+      "until": "end",
+      "value": 1
+     },
+     {
+      "group": "codex.haste.extra",
+      "op": "mod",
+      "stat": "extra",
+      "turns": 17,
+      "until": "end",
+      "value": 1
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "56e8c25719dedbaedd6cd2ac6c6092a08d5abc2b382bf4dd1ed08348e5d54f0d"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Transmutation": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "spell",
+  "needs": [
+   "slot2"
+  ],
+  "omitted": [
+   "caster level: the row's (the text does not say whose applies)",
+   "Baleful Polymorph (source: effect only in description)",
+   "Blink (buff without changes)",
+   "Disintegrate (physical damage from a spell)",
+   "Expeditious Retreat (speed modifier)",
+   "Stone Shape (source: effect only in description)"
+  ],
+  "params": {},
+  "pools": {
+   "cx_runestaff_of_transmutation_alter_self": {
+    "max": 2,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Alter Self": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_runestaff_of_transmutation_alter_self": 1,
+     "slot2": 1
+    },
+    "effects": [
+     {
+      "bonus": "temporary",
+      "group": "d35e.alter self.skill.disguise",
+      "op": "mod",
+      "stat": "skill.disguise",
+      "turns": 1300,
+      "until": "end",
+      "value": 10
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "cbde33633f2c2acce671344559b7ac8af07f5eb352073074247b7ea609e92b9b"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Transportation": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies))",
   "sha256": "c3751a9ed355fdccc1307193f91f01d98178132c51cb8bbe085648a16a09dd91"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Vision": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies))",
   "sha256": "449f5cdbccba15ceb3b394916f4996507b7aee91b07d2a1314fba32333472a34"
  },
  "magic_item|Magic Item Compendium|Runestatf Of Divination": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies))",
   "sha256": "94776ec9f1a37914abc01b98442c4e0670606f5ed03c347def46dc6121a75cb9"
  },
  "magic_item|Magic Item Compendium|Runestatf Of Insanity": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies))",
   "sha256": "8a4869cc51a18e8d2c65d22fd02cb94b1c91a1f892c5235ff1817aa285fcccb6"
  },
  "magic_item|Magic Item Compendium|Runestatf Of The Artisan": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies))",
   "sha256": "d7a10a9d2b6357e29dfab7404aee102537950d33aa96fafe8640e3f2f4354977"
  },
  "magic_item|Magic Item Compendium|Runestatfe Of Charming": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies))",
   "sha256": "4df9aa4c4ffd20309c29bfd80cde00d4ffc9b5baab7cec23f41993dd4ffc1094"
  },
  "magic_item|Magic Item Compendium|Runestatff Of Destruction": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {
+   "dc_shatter": [
+    "ability",
+    12
+   ]
+  },
+  "kind": "spell",
+  "needs": [
+   "slot2"
+  ],
+  "omitted": [
+   "caster level: the row's (the text does not say whose applies)",
+   "Disintegrate (physical damage from a spell)",
+   "Earthquake (source: effect only in description)"
+  ],
+  "params": {
+   "ability": 3
+  },
+  "pools": {
+   "cx_runestatff_of_destruction_shatter": {
+    "max": 1,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Shatter": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_runestatff_of_destruction_shatter": 1,
+     "slot2": 1
+    },
+    "effects": [
+     {
+      "center": "other",
+      "cl": 15,
+      "dc": "$dc_shatter",
+      "kind": "sonic",
+      "max_range": 60,
+      "op": "energy",
+      "radius": 0,
+      "save": "will",
+      "sr": true,
+      "target": "other",
+      "value": "10d6"
+     }
+    ],
+    "manual": true,
+    "needs_sight": true,
+    "time": "main"
+   }
+  },
   "sha256": "2c20658d50b96077e888295a46c4d404c4f3d8e228dc8bba23c396a131ac3225"
  },
  "magic_item|Magic Item Compendium|Runestatff Of Entrapment": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies))",
   "sha256": "49c8f907b59b1ca57041465bc003ceedb909514f1d117f79f70d64f85fff1454"
  },
  "magic_item|Magic Item Compendium|Runestatff Of Ethereal Action": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies))",
   "sha256": "eda0c3c65955e8957e2ddef2f6d08e33a7ca2e727415bcdc8b3c405cdcf08ef6"
  },
  "magic_item|Magic Item Compendium|Runestatff Of Evocation": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {
+   "dc_chain_lightning": [
+    "ability",
+    16
+   ],
+   "dc_fireball": [
+    "ability",
+    13
+   ],
+   "dc_shatter": [
+    "ability",
+    12
+   ]
+  },
+  "kind": "spell",
+  "needs": [
+   "slot1",
+   "slot2",
+   "slot3",
+   "slot6"
+  ],
+  "omitted": [
+   "caster level: the row's (the text does not say whose applies)",
+   "Ice Storm (multiple damage parts)",
+   "Wall of Force (source: effect only in description)"
+  ],
+  "params": {
+   "ability": 3
+  },
+  "pools": {
+   "cx_runestatff_of_evocation_chain_lightning": {
+    "max": 2,
+    "reset": "day"
+   },
+   "cx_runestatff_of_evocation_fireball": {
+    "max": 2,
+    "reset": "day"
+   },
+   "cx_runestatff_of_evocation_magic_missile": {
+    "max": 2,
+    "reset": "day"
+   },
+   "cx_runestatff_of_evocation_shatter": {
+    "max": 2,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Chain Lightning": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_runestatff_of_evocation_chain_lightning": 1,
+     "slot6": 1
+    },
+    "effects": [
+     {
+      "cl": 13,
+      "dc": "$dc_chain_lightning",
+      "half": true,
+      "kind": "electricity",
+      "max_range": 920,
+      "op": "energy",
+      "save": "ref",
+      "spell": [
+       "evocation",
+       "electricity"
+      ],
+      "sr": true,
+      "target": "other",
+      "value": "13d6"
+     }
+    ],
+    "manual": true,
+    "needs_sight": true,
+    "time": "main"
+   },
+   "Fireball": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_runestatff_of_evocation_fireball": 1,
+     "slot3": 1
+    },
+    "effects": [
+     {
+      "center": "other",
+      "cl": 13,
+      "dc": "$dc_fireball",
+      "half": true,
+      "kind": "fire",
+      "max_range": 920,
+      "op": "energy",
+      "radius": 20,
+      "save": "ref",
+      "sr": true,
+      "target": "other",
+      "value": "10d6"
+     }
+    ],
+    "manual": true,
+    "needs_sight": true,
+    "time": "main"
+   },
+   "Magic Missile": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_runestatff_of_evocation_magic_missile": 1,
+     "slot1": 1
+    },
+    "effects": [
+     {
+      "cl": 13,
+      "kind": "force",
+      "max_range": 920,
+      "op": "energy",
+      "packets": 5,
+      "sr": true,
+      "target": "other",
+      "value": "1d4+1"
+     }
+    ],
+    "manual": true,
+    "needs_sight": true,
+    "time": "main"
+   },
+   "Shatter": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_runestatff_of_evocation_shatter": 1,
+     "slot2": 1
+    },
+    "effects": [
+     {
+      "center": "other",
+      "cl": 13,
+      "dc": "$dc_shatter",
+      "kind": "sonic",
+      "max_range": 55,
+      "op": "energy",
+      "radius": 0,
+      "save": "will",
+      "sr": true,
+      "target": "other",
+      "value": "10d6"
+     }
+    ],
+    "manual": true,
+    "needs_sight": true,
+    "time": "main"
+   }
+  },
   "sha256": "76093ece5be63b6843d4a6ea432ed245afde6ec25948c017a861c95829a2ee48"
  },
  "magic_item|Magic Item Compendium|Runestatff Of Forced Happiness": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {
+   "dc_hideous_laughter": [
+    "ability",
+    11
+   ]
+  },
+  "kind": "spell",
+  "needs": [
+   "slot1"
+  ],
+  "omitted": [
+   "caster level: the row's (the text does not say whose applies)",
+   "Celebration (source: no converted spell record)",
+   "Irresistible Dance (duration 1d4+1 rounds)"
+  ],
+  "params": {
+   "ability": 3
+  },
+  "pools": {
+   "cx_runestatff_of_forced_happiness_hideous_laughter": {
+    "max": 2,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Hideous Laughter": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_runestatff_of_forced_happiness_hideous_laughter": 1,
+     "slot1": 1
+    },
+    "effects": [
+     {
+      "cl": 16,
+      "dc": "$dc_hideous_laughter",
+      "group": "codex.hideous_laughter.skip",
+      "op": "mod",
+      "save": "will",
+      "spell": [
+       "enchantment",
+       "compulsion",
+       "mind_affecting"
+      ],
+      "sr": true,
+      "stat": "skip",
+      "target": "other",
+      "turns": 16,
+      "until": "end",
+      "value": 1
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "1cdf055eaff9bec1f35ebebea9cfb04e25bd33265483372060454453b7637975"
  },
  "magic_item|Magic Item Compendium|Sacred": {
@@ -14556,11 +16146,11 @@
   "sha256": "e4cc441a347a49fc6ab2285bd506a56d9071a892a9dfeb95d365e45158a72e62"
  },
  "magic_item|Magic Item Compendium|Scrying Beacon": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "no combat effect: divination",
   "sha256": "a4a3e44f96fcf45784f09704e5ca68a2caf6ab3246618275f884e259173d55f3"
  },
  "magic_item|Magic Item Compendium|Scrying Shard": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "no combat effect: divination",
   "sha256": "cfbd44cf75fd8322d6db6553cb3d7bdfc744a9efb11d29bb8f39644d03c8a0ce"
  },
  "magic_item|Magic Item Compendium|Sending Stones": {
@@ -14572,15 +16162,15 @@
   "sha256": "f94aa606a7108f7d42b5dd37ac7d94aea82161d9d5a93c334bb7a48ab3003307"
  },
  "magic_item|Magic Item Compendium|Serpent Veil": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: trigger on a spell's damage this round",
   "sha256": "0129b6a309861a3cc141f28e83b20b05362db6bc738b78063eda6b1d9d8f7299"
  },
  "magic_item|Magic Item Compendium|Shackles Of Silence": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "spell Silence: no converted spell record",
   "sha256": "46972b86215d2186ce6e25d1eea003b28a4a3aba6621d22cbc9b617513e1776b"
  },
  "magic_item|Magic Item Compendium|Shadow Maniple": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: trigger on casting a spell by descriptor",
   "sha256": "b858c0b629432794c55c4f0cb2549401c10f76963f4f7299098644fabc452c9b"
  },
  "magic_item|Magic Item Compendium|Shadow Veil": {
@@ -15051,7 +16641,52 @@
   "sha256": "6c35217dfb5185fc22d56197f94fbd53d178368b179228da7cd43a6dce73f321"
  },
  "magic_item|Magic Item Compendium|Stormfire Ring": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [
+   "the faerie fire's 5-foot burst: one creature",
+   "use while in wild shape"
+  ],
+  "params": {},
+  "pools": {
+   "cx_stormfire_ring": {
+    "max": 5,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Stormfire": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_stormfire_ring": 1
+    },
+    "effects": [
+     {
+      "cl": 12,
+      "group": "faerie fire",
+      "op": "mod",
+      "sr": true,
+      "stat": "ac",
+      "target": "other",
+      "turns": 5,
+      "until": "end",
+      "value": 0
+     },
+     {
+      "cl": 12,
+      "group": "cx.stormfire_ring",
+      "kind": "electricity",
+      "op": "dot",
+      "rounds": 5,
+      "sr": true,
+      "target": "other",
+      "value": "1d6"
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "d20071b0c7c28fc29e750a2511ab691602ed871b4188da7406fc1237ffa9095c"
  },
  "magic_item|Magic Item Compendium|Strand Of Acid Pearls": {
@@ -15299,7 +16934,7 @@
   "sha256": "96b30fb01d8e6d49f6c297e92995e2491c5318984829a8af6d0998b13e54fda9"
  },
  "magic_item|Magic Item Compendium|Tabard Of The Disembodied": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: ethereal state",
   "sha256": "b770f40c91fe1609278ead81a52365d0c5d7595611a0dad415a823f01bde6cd8"
  },
  "magic_item|Magic Item Compendium|Tabard Of The Great Crusade": {
@@ -15362,7 +16997,59 @@
   "sha256": "8a0d1e20a75c062e0091e2a101862cc7669984ff782276ca947f87c44c0e7d3c"
  },
  "magic_item|Magic Item Compendium|Tanglepatch": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {
+   "dc_entangle": [
+    "ability",
+    11
+   ]
+  },
+  "kind": "spell",
+  "omitted": [
+   "thrown up to 50 feet (the spell's range is used)"
+  ],
+  "params": {
+   "ability": 3
+  },
+  "pools": {
+   "cx_tanglepatch": {
+    "max": 1,
+    "reset": "manual"
+   }
+  },
+  "rules": {
+   "Tanglepatch": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_tanglepatch": 1
+    },
+    "effects": [
+     {
+      "center": "other",
+      "effects": [
+       {
+        "anchored": true,
+        "dc": "$dc_entangle",
+        "escape": {
+         "escape_artist": 20,
+         "str": 20
+        },
+        "group": "codex.entangle",
+        "op": "entangle",
+        "save": "ref",
+        "target": "other"
+       }
+      ],
+      "max_range": 520,
+      "op": "area",
+      "radius": 40,
+      "rounds": 5,
+      "target": "other"
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "5c2b30c8a21d029d47f1e1de81a4d325ca19d65d615bed5f3ced5f3b27e34081"
  },
  "magic_item|Magic Item Compendium|Tentacle Rod": {
@@ -15417,7 +17104,61 @@
   "sha256": "2b7ae28ed89d2a3a40a957ca35c68de63085ae120f582f774e3b23be1c82c18f"
  },
  "magic_item|Magic Item Compendium|Thorn Pouch": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {
+   "dc_entangle": [
+    "ability",
+    11
+   ]
+  },
+  "kind": "spell",
+  "omitted": [
+   "the thorn takes effect 1 round after it is dropped (the rule acts at once)",
+   "Spike Growth (damage over a duration)",
+   "Wall of Thorns (source: effect only in description)"
+  ],
+  "params": {
+   "ability": 3
+  },
+  "pools": {
+   "cx_thorn_pouch": {
+    "max": 5,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Entangle Thorn": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_thorn_pouch": 1
+    },
+    "effects": [
+     {
+      "center": "other",
+      "effects": [
+       {
+        "anchored": true,
+        "dc": "$dc_entangle",
+        "escape": {
+         "escape_artist": 20,
+         "str": 20
+        },
+        "group": "codex.entangle",
+        "op": "entangle",
+        "save": "ref",
+        "target": "other"
+       }
+      ],
+      "max_range": 760,
+      "op": "area",
+      "radius": 40,
+      "rounds": 9,
+      "target": "other"
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "650145d8471f350e7afe5d3008b09bfc0a75b03a35f6edffa09557bde32165b5"
  },
  "magic_item|Magic Item Compendium|Tigerskin Armor": {
@@ -15550,7 +17291,7 @@
   "sha256": "c72b03fe37aa6b5fc16c0d033b264efc6496b44c3d117ad2a7201823074ac657"
  },
  "magic_item|Magic Item Compendium|Truelight Lantern": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "spell True Seeing: needs primitive: see invisibility",
   "sha256": "35b0a810361692b5d7b1c175d587fe6277585802075e7c36b68cc4b692919b41"
  },
  "magic_item|Magic Item Compendium|Tunic Of Steady Spellcasting": {
@@ -15558,7 +17299,7 @@
   "sha256": "4ff31c8b51bcbdda10d5de6b718c7ff83d4a1d0700a9ebab59d0228f7d930cd8"
  },
  "magic_item|Magic Item Compendium|Turquoise Veil": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "spell Flesh to Stone: needs primitive: petrification",
   "sha256": "62bcb9e78b37ae86451f43d1cb671cdf92634159eaaebf794c874e141bfdef8d"
  },
  "magic_item|Magic Item Compendium|Twilight": {
@@ -15662,7 +17403,7 @@
   "sha256": "a7e4c62611e11b6fd940478a03946fdae0a5f91d573c9b205de6c91b76fef1e5"
  },
  "magic_item|Magic Item Compendium|Vest Of Free Movement": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "spell Freedom of Movement: needs primitive: paralyzed condition",
   "sha256": "16ec54a91a6513d7cc598818939120b373d4a30b05339f4d927521ec13a745b4"
  },
  "magic_item|Magic Item Compendium|Vest Of Resistance": {
@@ -15712,7 +17453,7 @@
   "sha256": "abfd12893144727b8baf1aedc83971edf55841708f455a744bb30f578d03a924"
  },
  "magic_item|Magic Item Compendium|Vest Of The Master Evoker": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "gap": "needs primitive: modifier on the next spell cast (by school, descriptor or level)",
   "sha256": "9efd992eb83f02ce8c5097d823e471771b58414938639e204f8e53cd74d3681b"
  },
  "magic_item|Magic Item Compendium|Vestments Of Ebonsilk": {
@@ -15855,7 +17596,39 @@
   "sha256": "819f6c4f5014970809e70fa2beec8bf0d2c45fd932b15c71110ecd1e13c15f70"
  },
  "magic_item|Magic Item Compendium|Wg Lally Rod Of Escape": {
-  "gap": "needs converter: spell effect not in a converted spell record",
+  "derive": {},
+  "kind": "spell",
+  "omitted": [
+   "the 10-minute water-repelling ward",
+   "Knock (source: effect only in description)"
+  ],
+  "params": {},
+  "pools": {
+   "cx_wg_lally_rod_of_escape_jump": {
+    "max": 2,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Jump": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_wg_lally_rod_of_escape_jump": 1
+    },
+    "effects": [
+     {
+      "group": "prc8.jump.skill.jump",
+      "op": "mod",
+      "stat": "skill.jump",
+      "turns": 90,
+      "until": "end",
+      "value": 30
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "aa29488f50e7cd760cb63f7aa34463ce8a7c5197cc424e2fddbaf839d1e63fe9"
  },
  "magic_item|Magic Item Compendium|Whirling": {

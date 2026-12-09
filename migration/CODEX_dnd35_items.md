@@ -86,21 +86,22 @@ be identical on the Python reference and the Rust kernel. With
 <!-- generated: python scripts/importers/codex_dnd35_items.py -->
 | Family | Distinct rows | Converted here | Kept by other_editions | Gap named |
 |---|---:|---:|---:|---:|
-| magic_item | 1449 | 280 | 74 | 1095 |
+| magic_item | 1449 | 326 | 74 | 1049 |
 | epic_item | 130 | 4 | 12 | 114 |
 
 | Rule kind | Rows |
 |---|---:|
 | weapon | 201 |
-| worn | 36 |
-| activated | 30 |
+| worn | 41 |
+| activated | 34 |
+| spell | 19 |
+| metamagic | 18 |
 | property | 14 |
-| staff | 11 |
+| staff | 12 |
 
 | Gap | Rows |
 |---|---:|
 | source: no combat effect found (keyword triage) | 544 |
-| needs converter: spell effect not in a converted spell record | 158 |
 | armor item (max Dex and check penalty) | 83 |
 | needs primitive: skill modifier | 63 |
 | needs primitive: critical-hit damage rider | 54 |
@@ -112,16 +113,17 @@ be identical on the Python reference and the Rust kernel. With
 | needs primitive: condition on the target | 23 |
 | source: full text unreadable (OCR) | 17 |
 | needs primitive: damage to a creature that strikes the wearer | 17 |
-| source: no listed staff spell converts | 15 |
+| no combat effect: utility | 17 |
 | needs primitive: energy resistance modifier | 15 |
+| needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies)) | 15 |
+| source: no listed staff spell converts | 14 |
 | needs primitive: spell resistance modifier | 13 |
 | needs primitive: ability score modifier | 10 |
 | needs primitive: modifier limited by target type or alignment | 9 |
+| no combat effect: divination | 6 |
+| needs primitive: caster level modifier | 5 |
 | source: staff caster level unreadable | 4 |
-| needs converter: item effects besides its skill bonus (if) | 2 |
-| source: row merges several items | 2 |
-| needs primitive: modifier limited by target type | 2 |
-| source: row is a fragment of another entry | 1 |
-| needs primitive: energy immunity and vulnerability on the wielder | 1 |
-| needs primitive: area attack swept from a weapon | 1 |
+| spell Spell Turning: needs primitive: spell turning | 3 |
+| needs primitive: wall (persistent area of effect) | 3 |
+| spell Teleport: needs primitive: teleportation | 3 |
 <!-- end generated -->

@@ -343,7 +343,7 @@ const PROFILE_KEYS: &[&str] = &[
 /// dependency that no turn reads.
 const RULE_KEYS: &[&str] = &[
     "time", "effects", "manual", "verbal", "cost", "provokes", "needs_sight", "full_round", "cooldown",
-    "recharge", "seconds", "ready_time",
+    "recharge", "seconds", "ready_time", "cast_concentration",
     "prepared", "adaptive_use", "deflect", "fatigue", "forms", "free", "held", "holding", "lock_prepared",
     "max_current_hp", "melee_attack_action", "melee_trigger", "opening", "opportunity_exemption",
     "ranged_trigger", "requires_effect", "requires_free", "spoken_command", "stance_change",
@@ -2577,10 +2577,22 @@ impl Turn {
                     && n.as_i64().is_some_and(|n| (2..=3600).contains(&n))
                     && rule.get("time") == Some(&json!("main"))
                     && !rule.get("full_round").is_some_and(truthy)
-                    && rule.get("ready_time").map_or(true, Value::is_boolean);
+                    && rule.get("ready_time").map_or(true, Value::is_boolean)
+                    && rule.get("cast_concentration").map_or(true, |c| {
+                        c.as_object().is_some_and(|c| {
+                            c.len() == 2
+                                && c.get("bonus").is_some_and(is_int)
+                                && c.get("spell_level").is_some_and(|l| {
+                                    is_int(l) && l.as_i64().is_some_and(|l| (0..=10).contains(&l))
+                                })
+                        }) && !rule.get("ready_time").is_some_and(truthy)
+                    });
                 if !ok {
                     return unsupported(format!("multi-second casting on {name}"));
                 }
+            }
+            if rule.get("cast_concentration").is_some() && rule.get("seconds").is_none() {
+                return unsupported(format!("multi-second casting on {name}"));
             }
             if !rule.get("time").and_then(Value::as_str).is_some_and(|t| RULE_TIMES.contains(&t)) {
                 return unsupported(format!("rule timing on {name}"));
@@ -6544,7 +6556,30 @@ impl Turn {
             .is_some_and(|d| d == json!(true));
         let hp = self.ni(i, "hp");
         let ready = self.rule(i, &name).get("ready_time") == Some(&json!(true));
-        if (distracted || hp < self.s["units"][i]["casting"]["hp"].as_i64().unwrap_or(0)) && !ready {
+        let d20 = self.rule(i, &name).get("cast_concentration").cloned();
+        if let Some(check) = d20 {
+            // abilities.Turn.concentrate: the SRD 3.5 Concentration check for
+            // damage taken while casting, DC 10 + damage + spell level.
+            let damage = self.s["units"][i]["casting"]["hp"].as_i64().unwrap_or(0) - hp;
+            if damage > 0 {
+                let dc = 10 + damage + check["spell_level"].as_i64().unwrap_or(0);
+                let skill_mod = self.skill_mod(i, "concentration");
+                let total = self.die(20)? + check["bonus"].as_i64().unwrap_or(0) + skill_mod;
+                let mut e = json!({"actor": i, "concentration": total, "dc": dc, "interrupted": name});
+                if skill_mod != 0 {
+                    e["skill_mod"] = json!(skill_mod);
+                }
+                self.event(e);
+                if total < dc {
+                    for (pool, n) in self.costs(i, &name) {
+                        let left = self.left(i, &pool);
+                        self.set_left(i, &pool, json!(left - n));
+                    }
+                    self.casting_lost(i, "concentration");
+                    return Ok(Some(None));
+                }
+            }
+        } else if (distracted || hp < self.s["units"][i]["casting"]["hp"].as_i64().unwrap_or(0)) && !ready {
             let attrs = &self.sheets[i]["card"]["native_attributes"];
             let will = match attrs.get("will") {
                 None => attrs.get("iq"),
