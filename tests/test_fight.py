@@ -157,6 +157,16 @@ class Fight(unittest.TestCase):
             fight.build(["arik+codex-spell-summon-undead-i"], ["troll"], 0)
         self.assertIn("@", str(caught.exception))
 
+    def test_other_converters_spells_powers_and_maneuvers_can_be_given(self):
+        for extra, used in (("prc8-heal", "Heal"), ("psionic-energy-ray", "Energy Ray"),
+                            ("5e-spell-acid-arrow", "Acid Arrow")):
+            report, _actor = fight.sheet("owlbear+" + extra, {})
+            self.assertEqual(report["card"]["policy"][0], used)
+            self.assertIn(used, report["rules"])
+        trace, final, _skipped, _engine = fight.run(
+            ["arik+psionic-energy-ray"], ["troll"], 0, python=True)
+        self.assertIsNotNone(fight.winner(trace, final))
+
     def test_only_codex_entries_can_be_given(self):
         with self.assertRaises(SystemExit) as caught:
             fight.sheet("owlbear+troll", {})

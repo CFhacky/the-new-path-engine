@@ -154,6 +154,37 @@ class Contract(unittest.TestCase):
         self.assertEqual(statblock.attacks("Dodge: 9\n" + line),
                          [("Bite", 14, "1d-2 cutting. Reach C.", False)])
 
+    def test_hand_written_attack_lines(self):
+        """translations.CREATURES: the rows' own attack lines, compiled."""
+        for fighter, dice, bonus, ranged in (("clatternorn-g4", "5d6", 0, False),
+                                             ("rat-corpse-g4", "1d1", 0, False),
+                                             ("sylph-g4", "1d6", -5, True)):
+            with self.subTest(fighter=fighter):
+                card = c.creature_card(fighter)
+                profile = next(iter(card["abilities"].values()))["effects"][0]
+                self.assertEqual((profile["dice"], profile["bonus"]), (dice, bonus))
+                self.assertEqual(profile.get("ranged", False), ranged)
+                report = c.creature_report(fighter, reviewed=True)
+                self.assertTrue(report["ready"], report["errors"])
+        self.assertEqual(c.creature_card("clatternorn-g4")["dr"], 5)
+        self.assertEqual(c.creature_card("sylph-g4")["hp"], 10)
+        self.assertGreaterEqual(len(c.creature_card("hellsharks-g4")["abilities"]), 2)
+
+    def test_armor_materials_give_their_dr(self):
+        rules, receipt = c.compile_gear("Plate, Heavy")
+        effect = rules["Plate, Heavy"]["effects"][0]
+        self.assertEqual((effect["stat"], effect["value"]), ("dr", 9))
+        self.assertTrue(any("hit locations" in o for o in receipt["omitted"]))
+        rules, receipt = c.compile_gear("Mail, Light")
+        self.assertTrue(any("blunt trauma" in o for o in receipt["omitted"]))
+
+    def test_named_verdicts(self):
+        from importers.codex_gurps4_lib import translations
+        for (family, name), tag in translations.VERDICTS.items():
+            with self.subTest(row=name):
+                self.assertRegex(tag, r"^(no fight-turn effect: |needs primitive: |source: )")
+                self.assertIn(tag, gaps_table().values())
+
     def test_fight_sheet_hook(self):
         report, actor, notes = c.fight_sheet("dog-g4")
         self.assertTrue(report["ready"], report["errors"])

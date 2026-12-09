@@ -420,3 +420,219 @@ OTHER.update({
     ("gurps_technique", "Combination, 2H – 3 Attacks"): technique("-9", "0", "h", extra=3),
     ("gurps_technique", "Retain Weapon – Ranged"): technique("0", "5", "h"),
 })
+
+
+# ---------------------------------------------------------------------------
+# Corpus-translator pass (batch 1): Low-Tech armor materials, creature attack
+# lines the statblock parser cannot read, and named verdicts for rows that
+# hold no fight rule or need a primitive the engine lacks.
+# ---------------------------------------------------------------------------
+
+def _armor(dr, flexible=False, footnote=False):
+    """A Low-Tech armor material row (Armor table: TL, DR, cost, weight, don
+    time). The worn armor's DR is a ``dr`` modifier for the encounter."""
+    omitted = ["DR only on the locations the armor covers: the row prices a material, the "
+               "buyer picks coverage, and the engine has no GURPS hit locations (the DR "
+               "applies to every strike, as for a full suit)",
+               "cost, weight and donning time"]
+    if flexible:
+        omitted.append("flexible armor (DR marked *): blunt trauma from crushing damage")
+    if footnote:
+        omitted.append("the table footnote the row points to (not in the row's text)")
+    return entry("gurps_gear",
+                 dict(time="initial", effects=[_mod("dr", dr, group="armor")]),
+                 params=(), sample={}, omitted=omitted)
+
+
+ARMOR = {
+    # name: (DR, flexible "*", footnote mark)
+    "Brigandine, Light": (3, False, False), "Brigandine, Medium": (5, False, False),
+    "Cane": (1, False, True), "Cloth, Padded": (1, True, False),
+    "Hardened Leather, Heavy": (3, False, False), "Hardened Leather, Medium": (2, False, False),
+    "Horn": (3, False, False), "Jack of Plates": (3, False, True),
+    "Layered Cloth, Heavy": (4, False, False), "Layered Cloth, Light": (2, True, False),
+    "Layered Cloth, Medium": (3, False, False), "Layered Leather, Heavy": (4, False, False),
+    "Layered Leather, Light": (2, True, False), "Layered Leather, Medium": (3, False, False),
+    "Leather, Heavy": (3, False, True), "Leather, Medium": (2, True, True),
+    "Mail and Plates": (5, False, True), "Mail, Fine": (4, True, True),
+    "Mail, Heavy": (5, True, True), "Mail, Jousting": (6, False, True),
+    "Mail, Light": (3, True, True), "Paper, Proofed": (6, False, True),
+    "Plate, Heavy": (9, False, False), "Plate, Light": (3, False, False),
+    "Plate, Medium": (6, False, False), "Scale, Heavy": (5, False, False),
+    "Scale, Light": (3, False, True), "Scale, Medium": (4, False, True),
+    "Segmented Plate, Heavy": (5, False, False), "Segmented Plate, Light": (3, False, False),
+    "Segmented Plate, Medium": (4, False, False), "Straw": (2, False, True),
+    "Wood": (3, False, True),
+}
+OTHER.update({("gurps_gear", name): _armor(*v) for name, v in ARMOR.items()})
+
+
+def _bite(label, skill, dice, adds, kind, *, reach_c=False, notes=()):
+    return dict(label=label, skill=skill, dice=dice, adds=adds, type=kind,
+                notes=list(notes) + (["reach C"] if reach_c else []))
+
+
+SWARM = "the statblock is one swarm hex; swarm rules (B461) not applied"
+# Creature statblocks whose attack line the parser cannot read, written out
+# from the row's text. ``attacks``: label, printed skill (DX when the line
+# prints none, B182), dice count (dice=0 is fixed damage of ``adds``), adds,
+# GURPS damage type, ``range`` in yards when the text prints one.
+# ``natural``: the trait-list natural weapons (statblock.natural_attacks)
+# when a trait line was misread as an attack line. ``hp``/``dr``: statblock
+# values the structured fields lack.
+CREATURES = {
+    "Bat, Fruit-Eating or Vampire": dict(attacks=[_bite("Bite", 12, 1, -6, "cut", reach_c=True)]),
+    "Piranha (Pira\u00f1a)": dict(attacks=[_bite("Bite", 13, 1, -5, "cut", notes=[SWARM])]),
+    "Rat, Corpse": dict(attacks=[_bite("Bite", 12, 0, 1, "cut", notes=[SWARM])]),
+    "Scarab, Cipher (Swarm)": dict(attacks=[_bite("Bite", 7, 1, -6, "cut", notes=[SWARM])]),
+    "Slasher Fish": dict(attacks=[_bite("Bite", 14, 1, -5, "cut", reach_c=True, notes=[SWARM])]),
+    "Spoiler": dict(attacks=[_bite("Bite", 14, 1, -6, "cut", notes=[SWARM])]),
+    "Wing Mouth": dict(attacks=[_bite("Bite", 13, 0, 1, "cut",
+                                      notes=["Disease follow-up (Affliction 3, HT-2, cyclic): "
+                                             "needs primitive: disease"])]),
+    "Sylph": dict(hp=10, attacks=[dict(label="Air Current Punch", skill=12, dice=1, adds=-5,
+                                       type="cr", range=10,
+                                       notes=["no range penalties"])],
+                  omitted=["ST 0: Telekinesis 5 and the Further Traits options"]),
+    "Clatternorn": dict(dr=5, attacks=[dict(label="Batter", skill=8, dice=5, adds=0, type="cr",
+                                            notes=["skill is the statblock's Brawling-8"])],
+                        omitted=["DR 5 is Partial (all but vitals)",
+                                 "thrown rocks and cars (4d-3 to 4d+5 cr, skill not printed)",
+                                 "6d+1 per blow against barriers and objects"]),
+    "Hellsharks": dict(natural=True),
+}
+
+NO_ATTACK = "source: statblock states no attack"
+# Named verdicts, keyed by (family, name), for rows of this pass that neither
+# translate nor fit the generic gap: no fight effect (a no-combat verdict),
+# a missing primitive, or a source that states no attack.
+VERDICTS = {
+    # Creatures.
+    ("gurps_creature", "Acid Weed"): "needs primitive: aura damage on contact "
+        "(Corrosion Attack 2d; Aura; Melee Attack)",
+    ("gurps_creature", "Anchor Weed"): "needs primitive: binding attack (Binding 20; Aura)",
+    ("gurps_creature", "Ankou"): NO_ATTACK + " (basic Thrust and Swing only, no weapon; its "
+        "Zombie spell is listed by name only)",
+    ("gurps_creature", "Blimp, Sea"): "needs primitive: affliction (stunning emanation "
+        "resisted by HT, fish only)",
+    ("gurps_creature", "Blizzard Maker"): "needs primitive: GURPS vision penalty in an area "
+        "and temperature-control aura",
+    ("gurps_creature", "Body Bag"): "needs primitive: affliction (sleep aura resisted by HT); "
+        "its Digest corrosion hits sleeping victims only",
+    ("gurps_creature", "Boiler Fish"): "needs primitive: aura damage on contact "
+        "(Burning Attack 3d; Area Effect 2 yards; Aura)",
+    ("gurps_creature", "Carrier"): NO_ATTACK,
+    ("gurps_creature", "Catoblepas"): NO_ATTACK + " (Dehydrate-18 listed by spell name only)",
+    ("gurps_creature", "Cleaner Fish"): NO_ATTACK,
+    ("gurps_creature", "Crab, Glisten"): NO_ATTACK + " (Parry printed, no attack line)",
+    ("gurps_creature", "Crystal Lemur"): NO_ATTACK,
+    ("gurps_creature", "Death Eater"): "needs primitive: toxic damage (Spores: Toxic Attack 1d; "
+        "Area Effect 4 yards; Respiratory Agent)",
+    ("gurps_creature", "Divine Servitor"): NO_ATTACK + " (a template: element slots chosen "
+        "by the buyer)",
+    ("gurps_creature", "Dryad"): NO_ATTACK + " (spells listed by name only)",
+    ("gurps_creature", "Embodied Animal-Spirit"): NO_ATTACK + " (a template: natural weapons "
+        "come with the lenses)",
+    ("gurps_creature", "Epona"): NO_ATTACK + " (basic Thrust and Swing only, no weapon)",
+    ("gurps_creature", "Ghast"): NO_ATTACK + " (Brawling-10 and basic damage, no attack line)",
+    ("gurps_creature", "Goblin"): NO_ATTACK + " (basic Thrust and Swing only, no weapon)",
+    ("gurps_creature", "Herecine"): "needs primitive: binding attack (Binding 12, then 1d+2 cr "
+        "per second to the grappled)",
+    ("gurps_creature", "Hobgoblin"): NO_ATTACK + " (basic Thrust and Swing only, no weapon)",
+    ("gurps_creature", "Howler Worm"): "needs primitive: fright check (Terror, hearing-based)",
+    ("gurps_creature", "Hytun"): "source: Scream range not printed (Jet; Reduced Range x2)",
+    ("gurps_creature", "Insect Swarm"): "needs primitive: toxic damage (automatic 1 point "
+        "sting, no roll)",
+    ("gurps_creature", "Jellyfish, Sea Wasp"): "needs primitive: toxic damage (Sting: Toxic "
+        "Attack 3d; Aura; Contact Agent)",
+    ("gurps_creature", "Leech"): "needs primitive: damage resisted by an HT roll (Cutting "
+        "Attack 1 HP; Contact Agent; Resist HT)",
+    ("gurps_creature", "Leontophontes"): "needs primitive: toxic damage (Poison Skin: Toxic "
+        "Attack 2d; Aura; Resist HT-5)",
+    ("gurps_creature", "Lesser Ghost"): NO_ATTACK + " (an astral entity template)",
+    ("gurps_creature", "Lungstrider"): "needs primitive: grapple then contest damage "
+        "(Constriction Attack)",
+    ("gurps_creature", "Monitor"): NO_ATTACK + " (the monitor caste: no natural weapon or "
+        "combat skill)",
+    ("gurps_creature", "Moon Guire"): NO_ATTACK + " (Brawling and Wrestling, no damage; it "
+        "drowns victims)",
+    ("gurps_creature", "Noosefish"): "needs primitive: grapple then contest damage "
+        "(Constriction Attack)",
+    ("gurps_creature", "Oozewing"): "needs primitive: grapple then contest damage "
+        "(Constriction Attack, Engulfing)",
+    ("gurps_creature", "Porcupine"): "needs primitive: damage to an attacker that strikes or "
+        "grapples it (Quills, a defensive spine)",
+    ("gurps_creature", "Porcupine, Hystrix"): "needs primitive: damage to an attacker that "
+        "strikes or grapples it (Quills); Quillshot range not printed",
+    ("gurps_creature", "Puma (Cougar, Mountain Lion)"): NO_ATTACK,
+    ("gurps_creature", "Raksha"): NO_ATTACK + " (basic Thrust and Swing only, no weapon)",
+    ("gurps_creature", "Raksha, Sorcerer"): NO_ATTACK + " (spells listed by college only)",
+    ("gurps_creature", "Ray, Electric"): "needs primitive: affliction (daze and stun "
+        "emanation)",
+    ("gurps_creature", "Reeks"): "needs primitive: binding attack (Binding 10; Aura) and aura "
+        "damage on contact",
+    ("gurps_creature", "Salamander, Lesser"): "needs primitive: fatigue damage (Heat Leech: "
+        "Fatigue Attack 1d) and temperature-control aura",
+    ("gurps_creature", "Skylens"): "needs primitive: attack usable only in direct sunlight "
+        "(Sun Beam) and affliction (Glare)",
+    ("gurps_creature", "Slime, Glowing"): "needs primitive: affliction and toxic aura "
+        "(Radiation: Affliction 3, Toxic Attack 1d; Aura)",
+    ("gurps_creature", "Squeezer Fish"): "needs primitive: underwater-only attack with double "
+        "knockback (Pressure Wave; Jet range not printed)",
+    ("gurps_creature", "Stealth Golem"): NO_ATTACK + " (weapon skills only, weapons not "
+        "given)",
+    ("gurps_creature", "Stickler"): "needs primitive: damage to an attacker that strikes or "
+        "grapples it (Spines, a defensive spine)",
+    ("gurps_creature", "The Drones"): NO_ATTACK,
+    ("gurps_creature", "The Voice Of Darkness"): "needs primitive: control of the subject's "
+        "actions by the caster (Mind Control, hearing-based)",
+    ("gurps_creature", "Tikittit, Blue Brain"): NO_ATTACK + " (sessile)",
+    ("gurps_creature", "Tikittit, Blue Warrior Ripper"): "needs primitive: grapple then "
+        "contest damage (Constriction Attack with Wrench Limb)",
+    ("gurps_creature", "Tikittit, Green"): NO_ATTACK,
+    ("gurps_creature", "Tunguru"): "needs primitive: grapple then contest damage "
+        "(Constriction Attack)",
+    ("gurps_creature", "Volcano Beast"): "needs primitive: emanation that spares the attacker "
+        "(Heat Pulse: Burning Attack 4d; Area Effect 12 yards; Costs 4 FP)",
+    ("gurps_creature", "Warmer"): "needs primitive: aura damage on contact (Heat: Burning "
+        "Attack 1d; Always On; Aura)",
+    ("gurps_creature", "Watchtower Spirit"): NO_ATTACK,
+    ("gurps_creature", "Water"): "needs primitive: affliction (stunning, hearing-based); "
+        "Staff damage not printed",
+    ("gurps_creature", "Well Beast"): NO_ATTACK + " (its toxin harms only those who eat its "
+        "meat)",
+    ("gurps_creature", "Whale"): NO_ATTACK,
+    ("gurps_creature", "White Cloud"): "needs primitive: affliction and aura damage on contact "
+        "(Consume: Affliction 1, Corrosion Attack 1d; Aura)",
+    ("gurps_creature", "White Lasher"): NO_ATTACK + " (Lightning-15 listed by spell name only)",
+    ("gurps_creature", "Wollig"): NO_ATTACK + " (Brawling-13, no natural weapon)",
+    # Spells.
+    ("gurps_spell", "Affect Spirits"): "needs primitive: insubstantial state (striking "
+        "insubstantial spirits)",
+    ("gurps_spell", "Alter Terrain"): "no fight-turn effect: reshapes terrain over 10 seconds "
+        "for 2d days, with no injury to those on it",
+    ("gurps_spell", "Animate Plant"): "source: the animated plant's statistics are left to the "
+        "GM (no statblock to summon)",
+    ("gurps_spell", "Animation"): "source: the animated object's abilities are left to the GM "
+        "(no statblock to summon)",
+    ("gurps_spell", "Astral Block"): "needs primitive: barrier (no spirit or insubstantial "
+        "being may cross)",
+    ("gurps_spell", "Astral Vision"): "no fight-turn effect: Information spell (Knowledge "
+        "college cross-reference)",
+    ("gurps_spell", "Atmosphere Dome"): "no fight-turn effect: sets the gas mix and pressure "
+        "under a dome over hours",
+    ("gurps_spell", "Avoid"): "no fight-turn effect: hides an area from searchers (1 minute "
+        "to cast)",
+    ("gurps_spell", "Awaken"): "needs primitive: ending stun and waking sleepers (HT roll at "
+        "the caster's margin)",
+    ("gurps_spell", "Awaken Craft Spirit"): "no fight-turn effect: Information spell (a craft "
+        "spirit answers questions)",
+    ("gurps_spell", "Beacon"): "no fight-turn effect: eases teleport travel to an area",
+    ("gurps_spell", "Beast Link"): "no fight-turn effect: links an animal to come when called "
+        "later",
+    ("gurps_spell", "Bless Plants"): "no fight-turn effect: doubles a crop's yield",
+    ("gurps_spell", "Blight"): "no fight-turn effect: halves a crop's yield",
+    ("gurps_spell", "Blossom"): "no fight-turn effect: makes plants bloom and fruit",
+    ("gurps_spell", "Blur"): "needs primitive: attacker skill modifier (-1 per energy to "
+        "attacks on the subject, at most -5)",
+}
