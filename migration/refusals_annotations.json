@@ -241,6 +241,12 @@
    "reference": "abilities.unit/sync_tb_dr write tb_dr as an integer and abilities.validate_effect requires a profile's sb_damage to be a boolean when the sheet compiles (tests/test_wfrp_characteristics.py); the kernel refuses a state the reference never produces."
   },
   {
+   "id": "crit-riders",
+   "match": "^(?:critical\\ riders\\ on\\ \\{name\\}|per\\-multiplier\\ critical\\ rider\\ dice)$",
+   "scope": "input guard",
+   "reference": "abilities.validate_crit_riders checks a profile's crit_riders (kind, an integer or dice value, per_multiplier only on plain dice) when the sheet compiles (tests/test_crit_riders.py); the kernel refuses a profile the reference never accepts."
+  },
+  {
    "id": "state-shape",
    "match": "^(?:activity\\ record|actor\\ Tumble\\ bonus|actor\\ arrival|actor\\ exit\\ point|actor\\ fly\\ speed|actor\\ id\\ or\\ team|actor\\ reach|actor\\ record|actor\\ regen_start|actor\\ regeneration|actor\\ speed|actors\\ on\\ one\\ team|caution|adaptive\\ actors|decline_cleave\\ actors|disarm\\ profile|dropped\\ items|duplicate\\ actor\\ ids|escaped\\ actors|fall\\ policy|form\\ key\\ \\{key\\}|form\\ numbers|held\\ actions|inconsistent\\ Ready\\ state|invalid\\ HP\\ owner|invalid\\ pool\\ owner|pool\\ balances\\ other\\ than\\ the\\ card's\\ pools|pool\\ definitions\\ differ|position|requires_ground\\ names\\ an\\ unknown\\ rule|score|shared\\ HP\\ owner|shared\\ HP\\ totals\\ differ|shared\\ pool\\ balances\\ differ|shared\\ pool\\ record|spell\\ record|standard\\ actions|state\\ must\\ be\\ a\\ mapping|stun\\ duration|summoned\\ creature\\ with\\ arrival|summoned_by\\ names\\ no\\ actor|summoned_by\\ names\\ no\\ teammate|summons\\ record|timeline\\ record|timeline\\ without\\ held\\ actions|trace_choices\\ flag|turn\\ index|\\{key\\}\\ actors)$",
    "scope": "input guard",

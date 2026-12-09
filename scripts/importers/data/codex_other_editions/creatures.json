@@ -21,11 +21,281 @@
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|BAPHOMET": {
   "sha256": "60812116652fdc2872ffcd460b891258323a81fda1e11dec97d37f2f603e69ca",
-  "gap": "source: ability scores not in the row"
+  "record": {
+   "size": "Huge",
+   "type": "fiend",
+   "alignment": "chaotic evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 22
+    }
+   ],
+   "hit_points": 275,
+   "hit_dice": "19d12",
+   "strength": 30,
+   "dexterity": 14,
+   "constitution": 26,
+   "intelligence": 18,
+   "wisdom": 24,
+   "charisma": 16,
+   "proficiency_bonus": 7,
+   "challenge_rating": "23",
+   "speed": {
+    "walk": "40 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-dex"
+     },
+     "value": 9
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-con"
+     },
+     "value": 15
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 14
+    }
+   ],
+   "damage_immunities": [
+    "bludgeoning from nonmagical attacks",
+    "piercing from nonmagical attacks",
+    "poison",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_resistances": [
+    "cold",
+    "fire",
+    "lightning"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "exhaustion"
+    },
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Heartcleaver",
+     "desc": "Melee Weapon Attack: +17 to hit, reach 15 ft., one target.",
+     "attack_bonus": 17,
+     "damage": [
+      {
+       "damage_dice": "2d10+10",
+       "damage_type": {
+        "index": "slashing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Bite",
+     "desc": "Melee Weapon Attack: +17 to hit, reach 10 ft., one target.",
+     "attack_bonus": 17,
+     "damage": [
+      {
+       "damage_dice": "2d8+10",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Gore",
+     "desc": "Melee Weapon Attack: +17 to hit, reach 10 ft., one target.",
+     "attack_bonus": 17,
+     "damage": [
+      {
+       "damage_dice": "2d6+10",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Bite",
+       "count": 1,
+       "type": "melee"
+      },
+      {
+       "action_name": "Gore",
+       "count": 1,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Frightful Presence: effect only in the action's prose",
+    "Charge: legendary action",
+    "Charge: special ability",
+    "Innate Spellcasting: special ability",
+    "At will: special ability",
+    "Legendary Resistance: special ability",
+    "Magic Resistance: special ability",
+    "Magic Weapons: special ability",
+    "Reckless: special ability"
+   ]
+  },
+  "fighter": "5e-baphomet"
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|BEL": {
   "sha256": "e0cfdb1f52cd5f7c8684174a8eba0cae87f62510ec8286321c8cc6bf6ba0ba21",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "b1d5f9381b73cc5b769a34a435376e24bc557543ab48b4d29f46f726193639da",
+   "source": "row OCR: \"Attack;\" read as \"Attack:\", hit dice \"3410\" read as 3d10 (25 average, as printed)"
+  },
+  "record": {
+   "size": "Large",
+   "type": "fiend",
+   "alignment": "lawful evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 19
+    }
+   ],
+   "hit_points": 364,
+   "hit_dice": "27d10",
+   "strength": 28,
+   "dexterity": 14,
+   "constitution": 26,
+   "intelligence": 25,
+   "wisdom": 19,
+   "charisma": 26,
+   "proficiency_bonus": 8,
+   "challenge_rating": "25",
+   "speed": {
+    "walk": "30 ft.",
+    "fly": "60 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-dex"
+     },
+     "value": 9
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-con"
+     },
+     "value": 15
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 11
+    }
+   ],
+   "damage_immunities": [
+    "fire",
+    "poison"
+   ],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "cold",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Greatsword",
+     "desc": "Melee Weapon Attack: +16 to hit, reach 10 ft., one target.",
+     "attack_bonus": 16,
+     "damage": [
+      {
+       "damage_dice": "4d6+9",
+       "damage_type": {
+        "index": "slashing"
+       }
+      },
+      {
+       "damage_dice": "6d6",
+       "damage_type": {
+        "index": "fire"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Tail",
+     "desc": "Melee Weapon Attack: +16 to hit, reach 10 ft., one target.",
+     "attack_bonus": 16,
+     "damage": [
+      {
+       "damage_dice": "3d10+9",
+       "damage_type": {
+        "index": "bludgeoning"
+       }
+      }
+     ],
+     "dc": {
+      "dc_type": {
+       "index": "con"
+      },
+      "dc_value": 23,
+      "success_type": "none"
+     }
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Greatsword",
+       "count": 2,
+       "type": "melee"
+      },
+      {
+       "action_name": "Tail",
+       "count": 1,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Fireball: legendary action",
+    "Tactical Edge: legendary action",
+    "Summon Ice Devil: legendary action",
+    "Fear Aura: special ability",
+    "Innate Spellcasting: special ability",
+    "At will: special ability",
+    "Magic Resistance: special ability",
+    "Magic Weapons: special ability"
+   ]
+  },
+  "fighter": "bel-5ex"
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|BONE WHELK": {
   "sha256": "16bbf48c1f1bcd0e7e6843905b7cd68df8aa3293f68b43927b60b9e37ddfd259",
@@ -33,7 +303,94 @@
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|CROKEK’TOECK": {
   "sha256": "f57253a6c46dde917829696cdecba807efc905ec12e2772d9a6ec67ab2a04be0",
-  "gap": "source: hit dice not in the stat block"
+  "repair": {
+   "sha256": "96d0b8ac9d96c26730e9f8bbc0161934ba01d8bb677b3ba51b277af0a55ce853",
+   "source": "row OCR: hit dice \"17420\" read as 17d20 (17d20 + 119 averages 297, the row HP); \"Attack;\" read as \"Attack:\""
+  },
+  "record": {
+   "size": "Gargantuan",
+   "type": "fiend",
+   "alignment": "chaotic evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 15
+    }
+   ],
+   "hit_points": 297,
+   "hit_dice": "17d20",
+   "strength": 28,
+   "dexterity": 10,
+   "constitution": 24,
+   "intelligence": 6,
+   "wisdom": 10,
+   "charisma": 13,
+   "proficiency_bonus": 5,
+   "challenge_rating": "14",
+   "speed": {
+    "walk": "60 ft.",
+    "swim": "60 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-con"
+     },
+     "value": 12
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 5
+    }
+   ],
+   "damage_immunities": [
+    "poison"
+   ],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "cold",
+    "fire",
+    "lightning",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "desc": "Melee Weapon Attack: +14 to hit, reach 15 ft., one target.",
+     "attack_bonus": 14,
+     "damage": [
+      {
+       "damage_dice": "10d6+9",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Disgorge Allies: effect only in the action's prose",
+    "Magic Resistance: special ability",
+    "Magic Weapons: special ability",
+    "Secure Memory: special ability"
+   ]
+  },
+  "fighter": "crokek-toeck-5ex"
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|DUKE THALAMRA VANTHAMPUR": {
   "sha256": "e349d64b1c975de1662ec0007f5472d251963574f428d4c08dfc0075a7b1ea97",
@@ -49,7 +406,108 @@
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|GIDEON LIGHTWARD": {
   "sha256": "c68f8e4800ce07098e5730c0dbf449c722ac4dd09eabc100ad47b18ebcb21711",
-  "gap": "source: no stat block in the Codex text"
+  "repair": {
+   "sha256": "0ab2402b322e6d22c127a62639d01e3f3bcec1b129fee4f1d34d9d858872b67a",
+   "source": "Sourcebooks/_md/Baldurs_Gate_Descent_into_Avernus.md line 7442 (the row holds the adventure text, not the stat block); modifiers \"(44)\", \"(40)\", \"(41)\" read as (+4), (+0), (+1)"
+  },
+  "record": {
+   "size": "Medium",
+   "type": "undead",
+   "alignment": "lawful evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 11
+    }
+   ],
+   "hit_points": 136,
+   "hit_dice": "16d8",
+   "strength": 18,
+   "dexterity": 13,
+   "constitution": 18,
+   "intelligence": 10,
+   "wisdom": 18,
+   "charisma": 13,
+   "proficiency_bonus": 3,
+   "challenge_rating": "6",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-dex"
+     },
+     "value": 4
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-con"
+     },
+     "value": 7
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 7
+    }
+   ],
+   "damage_immunities": [
+    "necrotic",
+    "poison"
+   ],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [
+    "radiant"
+   ],
+   "condition_immunities": [
+    {
+     "name": "exhaustion"
+    },
+    {
+     "name": "paralyzed"
+    },
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Fist",
+     "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target.",
+     "attack_bonus": 7,
+     "damage": [
+      {
+       "damage_dice": "2d6+4",
+       "damage_type": {
+        "index": "bludgeoning"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Fist",
+       "count": 2,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Withering Gaze: needs primitive: save damage in a other area",
+    "Regeneration: special ability"
+   ]
+  },
+  "fighter": "5e-gideon-lightward"
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|HELLWASP": {
   "sha256": "77136de3d0e508f969a8c26122402ace3b698575f9d43811cd2b7b001c63ff5b",
@@ -105,7 +563,70 @@
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|Pas AMRIK VANTHAMPUR": {
   "sha256": "a6c18c3ec83b19c764c804412aee391cad103d3c8abebbb9166bddcb84893530",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "e51f4069875f89d934b16a3f119ed54d399bd0f4eefe44bcc68b754e94bebc3c",
+   "source": "row OCR: score modifiers \"(#4)\", \"(42)\" read as (+4), (+2) (each agrees with its score); \"Attack;\" and \"reach S ft.\" read as \"Attack:\" and \"reach 5 ft.\""
+  },
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "lawful evel",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 17
+    }
+   ],
+   "hit_points": 66,
+   "hit_dice": "12d8",
+   "strength": 12,
+   "dexterity": 18,
+   "constitution": 12,
+   "intelligence": 14,
+   "wisdom": 14,
+   "charisma": 15,
+   "proficiency_bonus": 2,
+   "challenge_rating": "3",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Dagger",
+     "desc": "Melee or Ranged Weapon Attack: +6 to hit, reach 5 ft. or range 20/60 ft., one target.",
+     "attack_bonus": 6,
+     "damage": [
+      {
+       "damage_dice": "1d4+4",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Dagger",
+       "count": 3,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Smoke Bomb: effect only in the action's prose",
+    "Suave Defense: special ability"
+   ]
+  },
+  "fighter": "5e-pas-amrik-vanthampur"
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|REDCAP": {
   "sha256": "2b9ca8234d5ed46748d5731b2ddbfa8647b2d749578fd8778501a7c9aad386dd",
@@ -117,7 +638,123 @@
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|SIBRIEX": {
   "sha256": "9060f4e15fa170e997f0178217204562b67055bcbab789ada6464e1154c4e18c",
-  "gap": "source: hit dice not in the stat block"
+  "repair": {
+   "sha256": "1dec8b4674f3d67efd21e0f94b9369f175e5bfceb82e27b5bcfa3b133998bdca",
+   "source": "row OCR: hit dice \"12412\" read as 12d12 (12d12 + 72 averages 150, the row HP); modifiers \"(40)\", \"(47)\" read as (+0), (+7); \"Hit;\" and \"Attack;\" given colons"
+  },
+  "record": {
+   "size": "Huge",
+   "type": "fiend",
+   "alignment": "chaotic evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 19
+    }
+   ],
+   "hit_points": 150,
+   "hit_dice": "12d12",
+   "strength": 10,
+   "dexterity": 3,
+   "constitution": 23,
+   "intelligence": 25,
+   "wisdom": 24,
+   "charisma": 25,
+   "proficiency_bonus": 6,
+   "challenge_rating": "18",
+   "speed": {
+    "walk": "0 ft.",
+    "fly": "20 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-int"
+     },
+     "value": 13
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-cha"
+     },
+     "value": 13
+    }
+   ],
+   "damage_immunities": [
+    "poison"
+   ],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "cold",
+    "fire",
+    "lightning",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Chain",
+     "desc": "Melee Weapon Attack: +6 to hit, reach 15 ft., one target.",
+     "attack_bonus": 6,
+     "damage": [
+      {
+       "damage_dice": "2d12+7",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Bite",
+     "desc": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target.",
+     "attack_bonus": 6,
+     "damage": [
+      {
+       "damage_dice": "2d8",
+       "damage_type": {
+        "index": "piercing"
+       }
+      },
+      {
+       "damage_dice": "2d8",
+       "damage_type": {
+        "index": "acid"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Chain",
+       "count": 3,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Squirt Bile: effect only in the action's prose",
+    "Warp Creature: effect only in the action's prose",
+    "Multiattack: 3 attacks, all as Chain (the text lets it choose)",
+    "Cast a Spell: legendary action",
+    "Warp: legendary action",
+    "Contamination: special ability",
+    "Innate Spellcasting: special ability",
+    "At will: special ability",
+    "Magic Resistance: special ability"
+   ]
+  },
+  "fighter": "5e-sibriex"
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|SMILER THE DEFILER": {
   "sha256": "956e06e6bdccaba454066b0de4d8c3a93cbbeaa3aa6952747207de6910715af5",
@@ -149,7 +786,97 @@
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|ii ae. SS eee Eee": {
   "sha256": "a71597c5f977cf864237fb8af988e28d57bebfbdaaa801ea4210245bbfe28201",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "99f146ee0672053a68ba3791968ce30b1f527856d15a6fc3e2e7eee244390c08",
+   "source": "row OCR: scores read with each modifier agreeing (\"1442)\" as 14 (+2), etc.); \"Challenge | (200 XP)\" as Challenge 1"
+  },
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "neutral evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 12
+    }
+   ],
+   "hit_points": 32,
+   "hit_dice": "5d8",
+   "strength": 10,
+   "dexterity": 14,
+   "constitution": 15,
+   "intelligence": 16,
+   "wisdom": 13,
+   "charisma": 10,
+   "proficiency_bonus": 2,
+   "challenge_rating": "1",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 3
+    }
+   ],
+   "damage_immunities": [],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Iron Skull Flail",
+     "desc": "Melee Weapon Attack: +2 to hit, reach 5 ft., one target.",
+     "attack_bonus": 2,
+     "damage": [
+      {
+       "damage_dice": "1d8",
+       "damage_type": {
+        "index": "bludgeoning"
+       }
+      },
+      {
+       "damage_dice": "2d6",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Ray of Sickness",
+     "desc": "Ranged Spell Attack: +5 to hit, range 60 ft., one target.",
+     "attack_bonus": 5,
+     "damage": [
+      {
+       "damage_dice": "2d8",
+       "damage_type": {
+        "index": "poison"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Iron Skull Flail",
+       "count": 2,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Ray of Sickness: qualifier (1st-Level Spell; Requires a Spell Slot) not applied",
+    "Spellcasting: special ability",
+    "Cantrips: special ability"
+   ]
+  },
+  "fighter": "5e-ii-ae-ss-eee-eee"
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|‘THAVIUS KREEG": {
   "sha256": "177e9fa1fc199e39c25167b96ce97786113a83a5ec96c7bb4338caf679369c87",
@@ -161,11 +888,267 @@
  },
  "dnd5e_creature|Blood War Bestiary (5e, 3pp)|Adult Stygian Dragon": {
   "sha256": "3b606daff7e4a3917dce76f855de9f86c9b3926f5b8d584c94d2867acfb5932b",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "0caea632f06fd2d1413d07e2806024670548009d976f94041b2ed509ac91fae4",
+   "source": "Blood War Bestiary.pdf page 48 text layer (the score table the row text dropped)"
+  },
+  "record": {
+   "size": "Huge",
+   "type": "dragon",
+   "alignment": "neutral evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 21
+    }
+   ],
+   "hit_points": 176,
+   "hit_dice": "16d12",
+   "strength": 19,
+   "dexterity": 22,
+   "constitution": 20,
+   "intelligence": 8,
+   "wisdom": 12,
+   "charisma": 11,
+   "proficiency_bonus": 5,
+   "challenge_rating": "13",
+   "speed": {
+    "walk": "30 ft.",
+    "burrow": "40 ft.",
+    "swim": "80 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-dex"
+     },
+     "value": 11
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-con"
+     },
+     "value": 10
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 6
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-cha"
+     },
+     "value": 5
+    }
+   ],
+   "damage_immunities": [
+    "poison"
+   ],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "desc": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target.",
+     "attack_bonus": 9,
+     "damage": [
+      {
+       "damage_dice": "2d10+4",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Tail Blade",
+     "desc": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target.",
+     "attack_bonus": 11,
+     "damage": [
+      {
+       "damage_dice": "2d10+6",
+       "damage_type": {
+        "index": "slashing"
+       }
+      }
+     ],
+     "dc": {
+      "dc_type": {
+       "index": "str"
+      },
+      "dc_value": 19,
+      "success_type": "none"
+     }
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Bite",
+       "count": 2,
+       "type": "melee"
+      },
+      {
+       "action_name": "Tail Blade",
+       "count": 1,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Frightful Presence: effect only in the action's prose",
+    "Breath Weapons: effect only in the action's prose",
+    "Acid Breath: needs primitive: save damage in a line area",
+    "Stupefying Gas: effect only in the action's prose",
+    "Detect: legendary action",
+    "Tail Blade: legendary action",
+    "Toss: legendary action",
+    "Legendary Resistance: special ability",
+    "Stygian Waste: special ability"
+   ]
+  },
+  "fighter": "5e-adult-stygian-dragon"
  },
  "dnd5e_creature|Blood War Bestiary (5e, 3pp)|Ancient Stygian Dragon": {
   "sha256": "7fc41150d24fc474d65967f716da5f7ff82edf2f489856dcbc6d9b0d2432c063",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "e1a31ffe04ce1cc29d09c647e192fc1d280df864d09f5d390366a65a5a1d0409",
+   "source": "Blood War Bestiary.pdf page 49 text layer (the score table the row text dropped)"
+  },
+  "record": {
+   "size": "Gargantuan",
+   "type": "dragon",
+   "alignment": "neutral evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 23
+    }
+   ],
+   "hit_points": 333,
+   "hit_dice": "18d20",
+   "strength": 21,
+   "dexterity": 26,
+   "constitution": 22,
+   "intelligence": 10,
+   "wisdom": 15,
+   "charisma": 14,
+   "proficiency_bonus": 6,
+   "challenge_rating": "20",
+   "speed": {
+    "walk": "30 ft.",
+    "burrow": "40 ft.",
+    "swim": "80 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-dex"
+     },
+     "value": 14
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-con"
+     },
+     "value": 12
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 8
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-cha"
+     },
+     "value": 8
+    }
+   ],
+   "damage_immunities": [
+    "poison"
+   ],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "desc": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target.",
+     "attack_bonus": 11,
+     "damage": [
+      {
+       "damage_dice": "2d10+5",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Tail Blade",
+     "desc": "Melee Weapon Attack: +14 to hit, reach 5 ft., one target.",
+     "attack_bonus": 14,
+     "damage": [
+      {
+       "damage_dice": "2d10+8",
+       "damage_type": {
+        "index": "slashing"
+       }
+      }
+     ],
+     "dc": {
+      "dc_type": {
+       "index": "str"
+      },
+      "dc_value": 22,
+      "success_type": "none"
+     }
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Bite",
+       "count": 2,
+       "type": "melee"
+      },
+      {
+       "action_name": "Tail Blade",
+       "count": 1,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Frightful Presence: effect only in the action's prose",
+    "Breath Weapons: effect only in the action's prose",
+    "Acid Breath: needs primitive: save damage in a line area",
+    "Stupefying Gas: effect only in the action's prose",
+    "Detect: legendary action",
+    "Tail Blade: legendary action",
+    "Toss: legendary action",
+    "Legendary Resistance: special ability",
+    "Stygian Waste: special ability"
+   ]
+  },
+  "fighter": "5e-ancient-stygian-dragon"
  },
  "dnd5e_creature|Blood War Bestiary (5e, 3pp)|Angel, Collector": {
   "sha256": "2fec40445073b064ba776d83b3b9edbaf5bd73c5736a382c4e72c32cfd7dc05e",
@@ -670,7 +1653,175 @@
  },
  "dnd5e_creature|Blood War Bestiary (5e, 3pp)|Ashaphix": {
   "sha256": "0f786523f493188957cdba0cdf2606f1c59da1d2d005611f1be077d793b36067",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "338aff984ed41b42cceb12b156c509200962b61ed3e4b6f6777bd7b71e5c24d3",
+   "source": "Blood War Bestiary.pdf page 62 text layer (the score table the row text dropped)"
+  },
+  "record": {
+   "size": "Large",
+   "type": "fiend",
+   "alignment": "lawful evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 19
+    }
+   ],
+   "hit_points": 375,
+   "hit_dice": "27d10",
+   "strength": 26,
+   "dexterity": 18,
+   "constitution": 24,
+   "intelligence": 23,
+   "wisdom": 18,
+   "charisma": 24,
+   "proficiency_bonus": 7,
+   "challenge_rating": "24",
+   "speed": {
+    "walk": "30 ft.",
+    "fly": "60 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-dex"
+     },
+     "value": 11
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-con"
+     },
+     "value": 13
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 10
+    }
+   ],
+   "damage_immunities": [
+    "fire",
+    "poison"
+   ],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "cold",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "desc": "Melee Weapon Attack: +14 to hit, reach 5 ft., one target.",
+     "attack_bonus": 14,
+     "damage": [
+      {
+       "damage_dice": "4d6+8",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ],
+     "dc": {
+      "dc_type": {
+       "index": "con"
+      },
+      "dc_value": 21,
+      "success_type": "none"
+     }
+    },
+    {
+     "name": "Claw",
+     "desc": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target.",
+     "attack_bonus": 14,
+     "damage": [
+      {
+       "damage_dice": "2d8+8",
+       "damage_type": {
+        "index": "slashing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Vorpal Greataxe",
+     "desc": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target.",
+     "attack_bonus": 14,
+     "damage": [
+      {
+       "damage_dice": "2d12+8",
+       "damage_type": {
+        "index": "bludgeoning"
+       }
+      },
+      {
+       "damage_dice": "6d6",
+       "damage_type": {
+        "index": "fire"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Tail",
+     "desc": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target.",
+     "attack_bonus": 14,
+     "damage": [
+      {
+       "damage_dice": "3d10+8",
+       "damage_type": {
+        "index": "bludgeoning"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Bite",
+       "count": 1,
+       "type": "melee"
+      },
+      {
+       "action_name": "Claw",
+       "count": 1,
+       "type": "melee"
+      },
+      {
+       "action_name": "Vorpal Greataxe",
+       "count": 1,
+       "type": "melee"
+      },
+      {
+       "action_name": "Tail",
+       "count": 1,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Vorpal Greatxe: legendary action",
+    "Order Advance: legendary action",
+    "Form Ranks: legendary action",
+    "Legendary Resistance: special ability",
+    "Magic Resistance: special ability",
+    "Magic Weapons: special ability",
+    "Innate Spellcasting: special ability",
+    "At will: special ability"
+   ]
+  },
+  "fighter": "5e-ashaphix"
  },
  "dnd5e_creature|Blood War Bestiary (5e, 3pp)|Assassin Imp": {
   "sha256": "1d521906c05a0e92f79413803c0e4238794fe4487856d930f4e55f4200eacd3a",
@@ -2001,7 +3152,115 @@
  },
  "dnd5e_creature|Blood War Bestiary (5e, 3pp)|Devil, Apostasy": {
   "sha256": "860107be114ef2af4f740e36fa8258bf0929d548135bb5fbbe811fb733ccf4dd",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "88bff50c329aa9775bd2f83164c2b892ecada46ab448f74c99c4a1870ac5d511",
+   "source": "Blood War Bestiary.pdf page 28 text layer (the score table the row text dropped)"
+  },
+  "record": {
+   "size": "Medium",
+   "type": "fiend",
+   "alignment": "lawful evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 20
+    }
+   ],
+   "hit_points": 256,
+   "hit_dice": "27d8",
+   "strength": 22,
+   "dexterity": 20,
+   "constitution": 20,
+   "intelligence": 22,
+   "wisdom": 20,
+   "charisma": 24,
+   "proficiency_bonus": 6,
+   "challenge_rating": "19",
+   "speed": {
+    "walk": "30 ft.",
+    "fly": "60 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-int"
+     },
+     "value": 12
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 11
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-cha"
+     },
+     "value": 13
+    }
+   ],
+   "damage_immunities": [
+    "fire",
+    "poison"
+   ],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "cold",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Claw",
+     "desc": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target.",
+     "attack_bonus": 12,
+     "damage": [
+      {
+       "damage_dice": "3d8+6",
+       "damage_type": {
+        "index": "slashing"
+       }
+      },
+      {
+       "damage_dice": "4d6",
+       "damage_type": {
+        "index": "psychic"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Claw",
+       "count": 3,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Ohrwurm: effect only in the action's prose",
+    "Magic Resistance: special ability",
+    "Boundless Reach: special ability",
+    "Evangelize: special ability",
+    "Perfect Oration: special ability",
+    "Rending Claws: special ability",
+    "Wisdom Drain: special ability",
+    "Innate Spellcasting: special ability",
+    "At will: special ability"
+   ]
+  },
+  "fighter": "5e-devil-apostasy"
  },
  "dnd5e_creature|Blood War Bestiary (5e, 3pp)|Devil, Behemoth": {
   "sha256": "ca98897d1a10fe8787e732f3acfbc930a09947e7657afc75493c7e85f84f3fac",
@@ -3725,7 +4984,126 @@
  },
  "dnd5e_creature|Blood War Bestiary (5e, 3pp)|Infernal Attorney": {
   "sha256": "ad21bf05b4f253d81a449778f7b81ca100e4eab85ab1c99dd2552134086abd21",
-  "gap": "source: challenge rating not in the row"
+  "repair": {
+   "sha256": "58497d853cd49589613172f5566ece23cbfd8f6c7ddf1342b3ce1fdcc52a1154",
+   "source": "Blood War Bestiary.pdf page 37: \"Challenges 8\" read as Challenge 8; \"to hit.,\" as \"to hit,\"; \"Attack +7\" and \"Hit 7\" given their colons"
+  },
+  "record": {
+   "size": "Medium",
+   "type": "fiend",
+   "alignment": "lawful evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 15
+    }
+   ],
+   "hit_points": 85,
+   "hit_dice": "10d8",
+   "strength": 17,
+   "dexterity": 19,
+   "constitution": 18,
+   "intelligence": 19,
+   "wisdom": 19,
+   "charisma": 20,
+   "proficiency_bonus": 3,
+   "challenge_rating": "8",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [
+    "fire",
+    "poison"
+   ],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "cold",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Claws",
+     "desc": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target.",
+     "attack_bonus": 6,
+     "damage": [
+      {
+       "damage_dice": "2d6+3",
+       "damage_type": {
+        "index": "slashing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Hellforged Dagger",
+     "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target.",
+     "attack_bonus": 7,
+     "damage": [
+      {
+       "damage_dice": "2d8+4",
+       "damage_type": {
+        "index": "piercing"
+       }
+      },
+      {
+       "damage_dice": "1d8",
+       "damage_type": {
+        "index": "fire"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Tongue Lashing",
+     "desc": "Melee Weapon Attack: +7 to hit, reach 15 ft., one target.",
+     "attack_bonus": 7,
+     "damage": [
+      {
+       "damage_dice": "1d8+3",
+       "damage_type": {
+        "index": "psychic"
+       }
+      }
+     ],
+     "dc": {
+      "dc_type": {
+       "index": "wis"
+      },
+      "dc_value": 15,
+      "success_type": "none"
+     }
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Claws",
+       "count": 2,
+       "type": "melee"
+      },
+      {
+       "action_name": "Hellforged Dagger",
+       "count": 1,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Magic Weapons: special ability",
+    "Magic Resistance: special ability"
+   ]
+  },
+  "fighter": "5e-infernal-attorney"
  },
  "dnd5e_creature|Blood War Bestiary (5e, 3pp)|Infernal Siege Engine": {
   "sha256": "fb16ce5862f90d731b22dfff52e65eda46b544e872d01ed13d0b9b477ddab455",
@@ -4989,7 +6367,145 @@
  },
  "dnd5e_creature|Blood War Bestiary (5e, 3pp)|The Heir of Orcus": {
   "sha256": "261dd0614813813d7e6c366c16ed51e1e07b8ed7f1aeea8963f8204a775dcd0c",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "dfd889b80b3c8a0ef34cff6cb6204f6eac560c9279c6bf00bd7a1ad61e38ca80",
+   "source": "Blood War Bestiary.pdf page 74 text layer (the score table the row text dropped)"
+  },
+  "record": {
+   "size": "Medium",
+   "type": "fiend",
+   "alignment": "chaotic evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 19
+    }
+   ],
+   "hit_points": 170,
+   "hit_dice": "20d8",
+   "strength": 20,
+   "dexterity": 24,
+   "constitution": 18,
+   "intelligence": 22,
+   "wisdom": 18,
+   "charisma": 20,
+   "proficiency_bonus": 6,
+   "challenge_rating": "18",
+   "speed": {
+    "walk": "40 ft.",
+    "fly": "80 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-dex"
+     },
+     "value": 13
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-con"
+     },
+     "value": 10
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 10
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-cha"
+     },
+     "value": 11
+    }
+   ],
+   "damage_immunities": [
+    "necrotic"
+   ],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "cold",
+    "lightning",
+    "piercing from nonmagical attacks",
+    "poison",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "poisoned"
+    },
+    {
+     "name": "exhaustion"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Obsidian Spear",
+     "desc": "Melee or Ranged Weapon Attack: +11 to hit, reach 5 ft. or range 20/60 ft., one target.",
+     "attack_bonus": 11,
+     "damage": [
+      {
+       "damage_dice": "4d6+5",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ],
+     "dc": {
+      "dc_type": {
+       "index": "con"
+      },
+      "dc_value": 19,
+      "success_type": "none"
+     }
+    },
+    {
+     "name": "Necrotic Ray",
+     "desc": "Ranged Weapon Attack: +13 to hit, range 120 ft., one target.",
+     "attack_bonus": 13,
+     "damage": [
+      {
+       "damage_dice": "5d8",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Obsidian Spear",
+       "count": 2,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Fiendish Charm: effect only in the action's prose",
+    "Demonic Step: effect only in the action's prose",
+    "Cast a Spell: legendary action",
+    "Demonic Step: legendary action",
+    "Whispers of Deceit: legendary action",
+    "Innate Spellcasting: special ability",
+    "At will: special ability",
+    "Magic Resistance: special ability",
+    "Magic Weapons: special ability"
+   ]
+  },
+  "fighter": "5e-the-heir-of-orcus"
  },
  "dnd5e_creature|Blood War Bestiary (5e, 3pp)|Thrall": {
   "sha256": "5dabb8d826057adf4e19282b08dac813cd43cfcbba2c83d94936ff18157b6e5b",
@@ -5367,7 +6883,146 @@
  },
  "dnd5e_creature|Blood War Bestiary (5e, 3pp)|Vindictus": {
   "sha256": "54b912b6c399aaecf0fbcc04ff014c0565135b05e98966160d2c27508080a1a0",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "8e2082e112a18271214ccbf9793fd015dabdd653413a5bce459f712f4534dab4",
+   "source": "Blood War Bestiary.pdf page 76 text layer (the score table the row text dropped)"
+  },
+  "record": {
+   "size": "Medium",
+   "type": "celestial",
+   "alignment": "lawful evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 20
+    }
+   ],
+   "hit_points": 136,
+   "hit_dice": "16d8",
+   "strength": 18,
+   "dexterity": 18,
+   "constitution": 18,
+   "intelligence": 17,
+   "wisdom": 20,
+   "charisma": 20,
+   "proficiency_bonus": 5,
+   "challenge_rating": "14",
+   "speed": {
+    "walk": "30 ft.",
+    "fly": "90 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-str"
+     },
+     "value": 9
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 10
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-cha"
+     },
+     "value": 10
+    }
+   ],
+   "damage_immunities": [],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "piercing from nonmagical attacks",
+    "radiant",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "exhaustion"
+    },
+    {
+     "name": "frightened"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Warhammer",
+     "desc": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target.",
+     "attack_bonus": 9,
+     "damage": [
+      {
+       "damage_dice": "1d8+4",
+       "damage_type": {
+        "index": "bludgeoning"
+       }
+      },
+      {
+       "damage_dice": "4d8",
+       "damage_type": {
+        "index": "radiant"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Shield Bash",
+     "desc": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target.",
+     "attack_bonus": 9,
+     "damage": [
+      {
+       "damage_dice": "1d4+4",
+       "damage_type": {
+        "index": "bludgeoning"
+       }
+      },
+      {
+       "damage_dice": "4d8",
+       "damage_type": {
+        "index": "radiant"
+       }
+      }
+     ],
+     "dc": {
+      "dc_type": {
+       "index": "str"
+      },
+      "dc_value": 17,
+      "success_type": "none"
+     }
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Warhammer",
+       "count": 3,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Battlefield Leadership: effect only in the action's prose",
+    "Healing Touch: effect only in the action's prose",
+    "Change Shape: effect only in the action's prose",
+    "Multiattack: 3 attacks, all as Warhammer (the text lets it choose)",
+    "Bolster: legendary action",
+    "Hold the Line: legendary action",
+    "Parry: reaction",
+    "Aura of Inspiration: special ability",
+    "Innate Spellcasting: special ability",
+    "At will: special ability",
+    "Legendary Resistance: special ability"
+   ]
+  },
+  "fighter": "5e-vindictus"
  },
  "dnd5e_creature|Blood War Bestiary (5e, 3pp)|Wyrm Devil": {
   "sha256": "2ccdf6e308a2057c14fc6555bbdf460bb46f7e6d676925f6336a9ac91c978007",
@@ -5827,6 +7482,12 @@
        "damage_type": {
         "index": "piercing"
        }
+      },
+      {
+       "damage_dice": "4d6",
+       "damage_type": {
+        "index": "poison"
+       }
       }
      ],
      "dc": {
@@ -6278,7 +7939,137 @@
  },
  "dnd5e_creature|Chains of Asmodeus (5e, 3pp)|Asmodeus": {
   "sha256": "6efe382fa56a92fe9e48ab70aeeaa09407d87b2384b6808ea307ffeb6914b157",
-  "gap": "source: ability scores not in the row"
+  "record": {
+   "size": "Large",
+   "type": "fiend",
+   "alignment": "Lawful Evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 22
+    }
+   ],
+   "hit_points": 725,
+   "hit_dice": "50d10",
+   "strength": 30,
+   "dexterity": 21,
+   "constitution": 28,
+   "intelligence": 25,
+   "wisdom": 30,
+   "charisma": 30,
+   "proficiency_bonus": 9,
+   "challenge_rating": "30",
+   "speed": {
+    "walk": "30 ft.",
+    "fly": "120 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-str"
+     },
+     "value": 19
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-con"
+     },
+     "value": 18
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-int"
+     },
+     "value": 16
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-cha"
+     },
+     "value": 19
+    }
+   ],
+   "damage_immunities": [
+    "bludgeoning from nonmagical attacks",
+    "fire",
+    "piercing from nonmagical attacks",
+    "poison",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_resistances": [
+    "cold"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "blinded"
+    },
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "paralyzed"
+    },
+    {
+     "name": "poisoned"
+    },
+    {
+     "name": "stunned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ruby Rod",
+     "desc": "Melee Weapon Attack: +21 to hit, reach 5 ft., one target.",
+     "attack_bonus": 21,
+     "damage": [
+      {
+       "damage_dice": "2d8+12",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Chilling Gaze",
+     "desc": "Ranged Spell Attack: +16 to hit, range 60 ft., one target.",
+     "attack_bonus": 16,
+     "damage": [
+      {
+       "damage_dice": "2d10+7",
+       "damage_type": {
+        "index": "cold"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Ruby Rod",
+       "count": 4,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Hellish Smite: effect only in the action's prose",
+    "Infernal Word: needs primitive: save damage in a other area",
+    "Hell-Lord's Suggestion: needs primitive: save damage in a other area",
+    "Multiattack: 4 attacks, all as Ruby Rod (the text lets it choose)",
+    "Fiendish Regeneration: special ability",
+    "Legendary Resistance: special ability",
+    "Submission Aura: special ability"
+   ]
+  },
+  "fighter": "asmodeus-5ex"
  },
  "dnd5e_creature|Chains of Asmodeus (5e, 3pp)|Avatar of Baalzebul": {
   "sha256": "b21ac94409bcbd77bf9ca2d69ceebed46eed7e0deac4f179e4f39b40e5470cf7",
@@ -7057,7 +8848,126 @@
  },
  "dnd5e_creature|Chains of Asmodeus (5e, 3pp)|Brother Adramalech": {
   "sha256": "b29b95de60d5c40f9abdc3eb80fa1341b018dfcd0797cddb69347247468819f4",
-  "gap": "needs primitive: attack damage type psychic"
+  "record": {
+   "size": "Medium",
+   "type": "fiend",
+   "alignment": "Lawful Evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 19
+    }
+   ],
+   "hit_points": 212,
+   "hit_dice": "25d8",
+   "strength": 14,
+   "dexterity": 16,
+   "constitution": 18,
+   "intelligence": 25,
+   "wisdom": 25,
+   "charisma": 25,
+   "proficiency_bonus": 7,
+   "challenge_rating": "21",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-int"
+     },
+     "value": 14
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 14
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-cha"
+     },
+     "value": 14
+    }
+   ],
+   "damage_immunities": [
+    "fire",
+    "poison"
+   ],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "cold",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mental Barrage",
+     "desc": "Melee or Ranged Weapon Attack: +14 to hit, reach 5 ft. or range 60/120 ft., one target.",
+     "attack_bonus": 14,
+     "damage": [
+      {
+       "damage_dice": "4d8+7",
+       "damage_type": {
+        "index": "psychic"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Cone of Madness",
+     "dc": {
+      "dc_type": {
+       "index": "wis"
+      },
+      "dc_value": 22,
+      "success_type": "none"
+     },
+     "damage": [
+      {
+       "damage_dice": "5d6",
+       "damage_type": {
+        "index": "psychic"
+       }
+      }
+     ],
+     "desc": "in a 30-foot cone",
+     "usage": {
+      "type": "recharge on roll",
+      "dice": "1d6",
+      "min_value": 4
+     }
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Mental Barrage",
+       "count": 4,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Brain Freeze: needs primitive: save damage in a other area",
+    "Conjure Effigy: bonus action",
+    "Magic Resistance: special ability",
+    "Unbreakable Bond: special ability"
+   ]
+  },
+  "fighter": "5e-brother-adramalech"
  },
  "dnd5e_creature|Chains of Asmodeus (5e, 3pp)|Brother Morax": {
   "sha256": "5985ad7e6c02464a592f413d94e5f7f4b68f14160057211b2931a94d9ab353fa",
@@ -8988,7 +10898,121 @@
  },
  "dnd5e_creature|Chains of Asmodeus (5e, 3pp)|Mephistopheles": {
   "sha256": "f9db878823906db86777095fdb417b056b7dccdd7bf6c671ebf81f4323cae7b6",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "a1b25d8b6f05611a3ebab0562640e6c896defd882db62fd5ed618b9642ec4f92",
+   "source": "row text: the entry header \"Ranseur +3.\" read as \"Ranseur.\" (its +17 attack already includes the +3)"
+  },
+  "record": {
+   "size": "Large",
+   "type": "fiend",
+   "alignment": "Lawful Evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 21
+    }
+   ],
+   "hit_points": 460,
+   "hit_dice": "40d10",
+   "strength": 22,
+   "dexterity": 23,
+   "constitution": 22,
+   "intelligence": 30,
+   "wisdom": 28,
+   "charisma": 26,
+   "proficiency_bonus": 8,
+   "challenge_rating": "27",
+   "speed": {
+    "walk": "40 ft.",
+    "fly": "100 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-int"
+     },
+     "value": 18
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 17
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-cha"
+     },
+     "value": 16
+    }
+   ],
+   "damage_immunities": [
+    "fire",
+    "poison"
+   ],
+   "damage_resistances": [
+    "acid",
+    "bludgeoning from nonmagical attacks",
+    "cold",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "exhaustion"
+    },
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ranseur",
+     "desc": "Melee Weapon Attack: +17 to hit, reach 10 ft., one target.",
+     "attack_bonus": 17,
+     "damage": [
+      {
+       "damage_dice": "2d10+9",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Ranseur",
+       "count": 3,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Hellfire Implosion: effect only in the action's prose",
+    "Hellfire Lash: needs primitive: save damage in a radius area",
+    "Spellcasting: effect only in the action's prose",
+    "At will: effect only in the action's prose",
+    "Hellfire Wings: legendary action",
+    "Ashen Teleport: bonus action",
+    "Fiendish Regeneration: special ability",
+    "Flyby: special ability",
+    "Hellfire Mastery: special ability",
+    "Legendary Resistance: special ability",
+    "Magic Resistance: special ability"
+   ]
+  },
+  "fighter": "5e-mephistopheles"
  },
  "dnd5e_creature|Chains of Asmodeus (5e, 3pp)|Miasmorne": {
   "sha256": "f0bef32ee4306466adf292bd46471da05a169e586b52d69c566ffc1eaca58a56",
@@ -17995,63 +20019,1573 @@
  },
  "dnd5e_creature|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Alleyblade": {
   "sha256": "33429423f93aa1f3688ee1059edf084584339fce08a9e519b1a154d7a3fd8034",
-  "gap": "source: ability scores not in the row"
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "any alignment",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 16
+    }
+   ],
+   "hit_points": 91,
+   "hit_dice": "14d8",
+   "strength": 11,
+   "dexterity": 18,
+   "constitution": 14,
+   "intelligence": 11,
+   "wisdom": 12,
+   "charisma": 15,
+   "proficiency_bonus": 3,
+   "challenge_rating": "6",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-dex"
+     },
+     "value": 7
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-int"
+     },
+     "value": 3
+    }
+   ],
+   "damage_immunities": [],
+   "damage_resistances": [
+    "poison"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Scimitar",
+     "desc": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target.",
+     "attack_bonus": 7,
+     "damage": [
+      {
+       "damage_dice": "1d6+4",
+       "damage_type": {
+        "index": "slashing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Hand Crossbow",
+     "desc": "Ranged Weapon Attack: +7 to hit, range 30/120 ft., one target.",
+     "attack_bonus": 7,
+     "damage": [
+      {
+       "damage_dice": "1d6+4",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Scimitar",
+       "count": 3,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Alleyblade's Dodge: reaction",
+    "Infuriating Taunt: reaction"
+   ]
+  },
+  "fighter": "5e-alleyblade"
  },
  "dnd5e_creature|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Ashemmi": {
   "sha256": "14c528d9c9010d51dc5fb7af2fe667a9c254b5789c765a6cd5b4e29925d9f46c",
-  "gap": "source: ability scores not in the row"
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "chaotic good",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 13
+    }
+   ],
+   "hit_points": 110,
+   "hit_dice": "20d8",
+   "strength": 10,
+   "dexterity": 16,
+   "constitution": 12,
+   "intelligence": 21,
+   "wisdom": 15,
+   "charisma": 17,
+   "proficiency_bonus": 4,
+   "challenge_rating": "12",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-dex"
+     },
+     "value": 7
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-int"
+     },
+     "value": 9
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 6
+    }
+   ],
+   "damage_immunities": [],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Paralytic Dagger",
+     "desc": "Melee or Ranged Weapon Attack: +7 to hit, reach 5 ft. or range 20/60 ft., one target.",
+     "attack_bonus": 7,
+     "damage": [
+      {
+       "damage_dice": "1d4+3",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ],
+     "dc": {
+      "dc_type": {
+       "index": "con"
+      },
+      "dc_value": 15,
+      "success_type": "none"
+     }
+    }
+   ],
+   "_omitted": [
+    "Inscrutable: special ability",
+    "Fey Ancestry: special ability",
+    "Spellcasting: special ability",
+    "Cantrips: special ability",
+    "Spell Turning: special ability"
+   ]
+  },
+  "fighter": "5e-ashemmi"
  },
  "dnd5e_creature|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Foulwing": {
   "sha256": "9e86a00443d34dea9bbd43555183f55a09469f29f40d26be789a5ca5630082b4",
-  "gap": "source: ability scores not in the row"
+  "record": {
+   "size": "Huge",
+   "type": "aberration",
+   "alignment": "neutral evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 17
+    }
+   ],
+   "hit_points": 69,
+   "hit_dice": "6d12",
+   "strength": 27,
+   "dexterity": 12,
+   "constitution": 20,
+   "intelligence": 7,
+   "wisdom": 10,
+   "charisma": 5,
+   "proficiency_bonus": 3,
+   "challenge_rating": "5",
+   "speed": {
+    "walk": "20 ft.",
+    "climb": "20 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-con"
+     },
+     "value": 8
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-dex"
+     },
+     "value": 4
+    }
+   ],
+   "damage_immunities": [],
+   "damage_resistances": [
+    "poison"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "desc": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target.",
+     "attack_bonus": 11,
+     "damage": [
+      {
+       "damage_dice": "1d8+8",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Claw",
+     "desc": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target.",
+     "attack_bonus": 11,
+     "damage": [
+      {
+       "damage_dice": "2d4+8",
+       "damage_type": {
+        "index": "slashing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Crush",
+     "desc": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target.",
+     "attack_bonus": 11,
+     "damage": [
+      {
+       "damage_dice": "2d8+8",
+       "damage_type": {
+        "index": "bludgeoning"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Poison Breath Weapon",
+     "dc": {
+      "dc_type": {
+       "index": "con"
+      },
+      "dc_value": 16,
+      "success_type": "half"
+     },
+     "damage": [
+      {
+       "damage_dice": "4d10",
+       "damage_type": {
+        "index": "poison"
+       }
+      }
+     ],
+     "desc": "in a 30-foot cone",
+     "usage": {
+      "type": "recharge on roll",
+      "dice": "1d6",
+      "min_value": 4
+     }
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Bite",
+       "count": 1,
+       "type": "melee"
+      },
+      {
+       "action_name": "Claw",
+       "count": 2,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Blood Drain: effect only in the action's prose",
+    "Here There be Giants: effect only in the action's prose",
+    "Spider Climb: special ability"
+   ]
+  },
+  "fighter": "5e-foulwing"
  },
  "dnd5e_creature|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Fzoul Chembryl": {
   "sha256": "86c945753b57e1db21fa77a94fdc714db8cc067eb9e26f2bc23e2311eae373bf",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "7f8522210d281df2a2168a4b19d78b4f21cf7092f8706888e2542ea044d037a2",
+   "source": "Darkhold - Secrets of the Zhentarim.pdf page 89 text layer (the row text stops before the Actions)"
+  },
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "lawful evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 17
+    }
+   ],
+   "hit_points": 246,
+   "hit_dice": "29d8",
+   "strength": 20,
+   "dexterity": 16,
+   "constitution": 19,
+   "intelligence": 17,
+   "wisdom": 21,
+   "charisma": 23,
+   "proficiency_bonus": 7,
+   "challenge_rating": "22",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-con"
+     },
+     "value": 11
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 12
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-cha"
+     },
+     "value": 13
+    }
+   ],
+   "damage_immunities": [],
+   "damage_resistances": [
+    "necrotic",
+    "poison"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "incapacitated"
+    },
+    {
+     "name": "stunned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Scepter of the Tyrant's Eye",
+     "desc": "Melee Weapon Attack: +15 to hit, reach 5 ft., one target.",
+     "attack_bonus": 15,
+     "damage": [
+      {
+       "damage_dice": "1d6+8",
+       "damage_type": {
+        "index": "bludgeoning"
+       }
+      },
+      {
+       "damage_dice": "2d6",
+       "damage_type": {
+        "index": "psychic"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Tyrant's Eye Beam",
+     "desc": "Ranged Spell Attack: +15 to hit, range 240 ft., one target.",
+     "attack_bonus": 15,
+     "damage": [
+      {
+       "damage_dice": "3d10",
+       "damage_type": {
+        "index": "force"
+       }
+      },
+      {
+       "damage_dice": "2d6",
+       "damage_type": {
+        "index": "psychic"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Scepter of the Tyrant's Eye",
+       "count": 2,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Maneuver: legendary action",
+    "Respect Authority: legendary action",
+    "Cast a Spell: legendary action",
+    "Reversal of Judgment: reaction",
+    "Legendary Resistance: special ability",
+    "Magic Resistance: special ability",
+    "Spellcasting: special ability",
+    "Cantrips: special ability",
+    "Newfound Directness: special ability"
+   ]
+  },
+  "fighter": "5e-fzoul-chembryl"
  },
  "dnd5e_creature|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Ghost Giant": {
   "sha256": "75b630f51f0036a1a8a2eca0cb1f7758f0bcaacd076b8c76b7c577905723f11a",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "0b0ef39ac6b418b29ef0eeeb780f176e13c21a465d5fd8a693e437dd755c68a6",
+   "source": "row text: \"Melee Weapon Attack: Hit: +11 to hit\" read as \"Melee Weapon Attack: +11 to hit\""
+  },
+  "record": {
+   "size": "Huge",
+   "type": "undead",
+   "alignment": "chaotic evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 14
+    }
+   ],
+   "hit_points": 207,
+   "hit_dice": "18d12",
+   "strength": 23,
+   "dexterity": 14,
+   "constitution": 20,
+   "intelligence": 16,
+   "wisdom": 20,
+   "charisma": 22,
+   "proficiency_bonus": 5,
+   "challenge_rating": "14",
+   "speed": {
+    "walk": "50 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-con"
+     },
+     "value": 10
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 10
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-cha"
+     },
+     "value": 11
+    }
+   ],
+   "damage_immunities": [
+    "lightning",
+    "poison",
+    "thunder"
+   ],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "cold",
+    "necrotic",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "exhaustion"
+    },
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Soul Crush",
+     "desc": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target.",
+     "attack_bonus": 11,
+     "damage": [
+      {
+       "damage_dice": "2d6+6",
+       "damage_type": {
+        "index": "bludgeoning"
+       }
+      },
+      {
+       "damage_dice": "4d6",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ],
+     "dc": {
+      "dc_type": {
+       "index": "con"
+      },
+      "dc_value": 18,
+      "success_type": "none"
+     }
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Soul Crush",
+       "count": 2,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Necrotic Lightning: effect only in the action's prose",
+    "Cost of Information: effect only in the action's prose",
+    "Legend of the Lichwood Witches: effect only in the action's prose",
+    "Innate Spellcasting: special ability",
+    "At will: special ability"
+   ]
+  },
+  "fighter": "5e-ghost-giant"
  },
  "dnd5e_creature|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Jotan Silverhammer": {
   "sha256": "9e61819169c0a5cc274cc2e45fe8c3cbd6693d06af2eced58bf3d6c96b0de583",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "e656d013dae833a431cefd622be4f7ebabda4e96f85dbc4db2d6af616cc000ce",
+   "source": "Darkhold - Secrets of the Zhentarim.pdf page 91 text layer (the row text stops before the Actions; '+1 Dagger' read as Dagger, 'magical piercing' as piercing)"
+  },
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "neutral",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 19
+    }
+   ],
+   "hit_points": 90,
+   "hit_dice": "12d8",
+   "strength": 11,
+   "dexterity": 21,
+   "constitution": 16,
+   "intelligence": 17,
+   "wisdom": 16,
+   "charisma": 14,
+   "proficiency_bonus": 4,
+   "challenge_rating": "10",
+   "speed": {
+    "walk": "25 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-con"
+     },
+     "value": 7
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-dex"
+     },
+     "value": 9
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-int"
+     },
+     "value": 7
+    }
+   ],
+   "damage_immunities": [],
+   "damage_resistances": [
+    "poison"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Dagger",
+     "desc": "Melee or Ranged Weapon Attack: +10 to hit, reach 5 ft. or range 20/60 ft., one target.",
+     "attack_bonus": 10,
+     "damage": [
+      {
+       "damage_dice": "1d4+6",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Dagger",
+       "count": 3,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Startling Insight: effect only in the action's prose",
+    "Alleyblade's Dodge: reaction",
+    "Discerning Senses: special ability",
+    "Dwarven Resilience: special ability",
+    "Evasion: special ability",
+    "Savoring the Challenge: special ability",
+    "The Worm in the Apple: special ability"
+   ]
+  },
+  "fighter": "5e-jotan-silverhammer"
  },
  "dnd5e_creature|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Lichwood Witch": {
   "sha256": "80e92785d63c450d8d736a9bd1764e2eadddccda175e582f52f0fefa6c951bb8",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "7fa85ec41a9342e21a8d2b4dc39d92bbef66eba3648ae00d2c68abafde406844",
+   "source": "Darkhold - Secrets of the Zhentarim.pdf page 107 text layer (the row text stops before the Actions)"
+  },
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "any alignment",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 14
+    }
+   ],
+   "hit_points": 93,
+   "hit_dice": "17d8",
+   "strength": 10,
+   "dexterity": 18,
+   "constitution": 12,
+   "intelligence": 20,
+   "wisdom": 19,
+   "charisma": 12,
+   "proficiency_bonus": 3,
+   "challenge_rating": "8",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-int"
+     },
+     "value": 8
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 7
+    }
+   ],
+   "damage_immunities": [],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Fated Dagger",
+     "desc": "Melee or Ranged Weapon Attack: +7 to hit, reach 5 ft. or range 20/60 ft., one target.",
+     "attack_bonus": 7,
+     "damage": [
+      {
+       "damage_dice": "1d4+4",
+       "damage_type": {
+        "index": "piercing"
+       }
+      },
+      {
+       "damage_dice": "3d8",
+       "damage_type": {
+        "index": "psychic"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Reaping Sickle",
+     "desc": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target.",
+     "attack_bonus": 3,
+     "damage": [
+      {
+       "damage_dice": "2d4",
+       "damage_type": {
+        "index": "slashing"
+       }
+      },
+      {
+       "damage_dice": "2d8",
+       "damage_type": {
+        "index": "psychic"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Foresight: special ability",
+    "No Crime Too Small: special ability",
+    "No Killing: special ability",
+    "Spellcasting: special ability",
+    "Cantrips: special ability"
+   ]
+  },
+  "fighter": "5e-lichwood-witch"
  },
  "dnd5e_creature|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Manshoon of Darkhold": {
   "sha256": "e9eb14ebee41368964e404d3f8512a433806cc072b62c68e7387b5c00eef5746",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "eff053fbb7add3a808e87338e758e642f262d944e683d570999839c7b76b37f5",
+   "source": "Darkhold - Secrets of the Zhentarim.pdf pages 91-92 text layer (the row text stops before the Actions; printed DEX 14 (+3) disagree, the printed score 14 is taken)"
+  },
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "lawful evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 18
+    }
+   ],
+   "hit_points": 126,
+   "hit_dice": "23d8",
+   "strength": 10,
+   "dexterity": 14,
+   "constitution": 12,
+   "intelligence": 23,
+   "wisdom": 15,
+   "charisma": 16,
+   "proficiency_bonus": 6,
+   "challenge_rating": "18",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-str"
+     },
+     "value": 6
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-dex"
+     },
+     "value": 9
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-con"
+     },
+     "value": 7
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-int"
+     },
+     "value": 12
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 8
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-cha"
+     },
+     "value": 9
+    }
+   ],
+   "damage_immunities": [],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Metal Fist",
+     "desc": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target.",
+     "attack_bonus": 6,
+     "damage": [
+      {
+       "damage_dice": "1d4",
+       "damage_type": {
+        "index": "bludgeoning"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Maneuver: legendary action",
+    "Cast a Spell: legendary action",
+    "Manshoon's Legendary Resistance: special ability",
+    "Magic Resistance: special ability",
+    "Magical Siphon: special ability",
+    "Robe of the Archmagi: special ability",
+    "Spell Corruptions: special ability",
+    "Duplicitous Spells: special ability",
+    "Power Overwhelming: special ability",
+    "True Silence: special ability",
+    "Spellcasting: special ability",
+    "Cantrips: special ability"
+   ]
+  },
+  "fighter": "5e-manshoon-of-darkhold"
  },
  "dnd5e_creature|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Pereghost": {
   "sha256": "fd0b80ce68c9f96261a97f0de434d6d9436af528041ab7cc091481a8e324ad79",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "cb0f17e1a1732b1ee1d0ca45ca8bbd3084473beffc6d2036793d2e0d2171c0e9",
+   "source": "Darkhold - Secrets of the Zhentarim.pdf page 94 text layer (the row text stops before the Actions)"
+  },
+  "record": {
+   "size": "Medium",
+   "type": "undead",
+   "alignment": "chaotic evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 20
+    }
+   ],
+   "hit_points": 180,
+   "hit_dice": "19d8",
+   "strength": 20,
+   "dexterity": 11,
+   "constitution": 20,
+   "intelligence": 12,
+   "wisdom": 16,
+   "charisma": 24,
+   "proficiency_bonus": 6,
+   "challenge_rating": "18",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-dex"
+     },
+     "value": 6
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 9
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-cha"
+     },
+     "value": 13
+    }
+   ],
+   "damage_immunities": [
+    "necrotic",
+    "poison",
+    "psychic"
+   ],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Longsword",
+     "desc": "Melee or Ranged Weapon Attack: +14 to hit, reach 5 ft. or range 30/60 ft., one target.",
+     "attack_bonus": 14,
+     "damage": [
+      {
+       "damage_dice": "1d8+8",
+       "damage_type": {
+        "index": "slashing"
+       }
+      }
+     ],
+     "dc": {
+      "dc_type": {
+       "index": "wis"
+      },
+      "dc_value": 23,
+      "success_type": "none"
+     }
+    },
+    {
+     "name": "Staggering Smite",
+     "desc": "Melee Weapon Attack: +14 to hit, reach 5 ft., one target.",
+     "attack_bonus": 14,
+     "damage": [
+      {
+       "damage_dice": "1d8+8",
+       "damage_type": {
+        "index": "slashing"
+       }
+      },
+      {
+       "damage_dice": "4d6",
+       "damage_type": {
+        "index": "psychic"
+       }
+      }
+     ],
+     "dc": {
+      "dc_type": {
+       "index": "wis"
+      },
+      "dc_value": 23,
+      "success_type": "none"
+     },
+     "usage": {
+      "type": "per day",
+      "times": 3
+     }
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Longsword",
+       "count": 3,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Longsword: qualifier (Determination) not applied",
+    "Quick Step: legendary action",
+    "Parry: reaction",
+    "Commander's Strike: special ability",
+    "Evasive Footwork: special ability",
+    "Legendary Resistance: special ability",
+    "Special Equipment: special ability",
+    "Sure-Footed: special ability"
+   ]
+  },
+  "fighter": "5e-pereghost"
  },
  "dnd5e_creature|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Riviar Darkwind": {
   "sha256": "d02e08fb8b239c2323e15fbf9a2763c81bf275454d1748d712172159e1b9742f",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "ca6f407658846b331e9a8ff9366a81451d552b8a1fbbf057b5784f29963e95dc",
+   "source": "Darkhold - Secrets of the Zhentarim.pdf page 98 text layer (the row text stops before the Actions)"
+  },
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "lawful evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 18
+    }
+   ],
+   "hit_points": 255,
+   "hit_dice": "30d8",
+   "strength": 22,
+   "dexterity": 15,
+   "constitution": 18,
+   "intelligence": 15,
+   "wisdom": 18,
+   "charisma": 16,
+   "proficiency_bonus": 5,
+   "challenge_rating": "16",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-str"
+     },
+     "value": 11
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-dex"
+     },
+     "value": 7
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-con"
+     },
+     "value": 9
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 9
+    }
+   ],
+   "damage_immunities": [],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Greatsword",
+     "desc": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target.",
+     "attack_bonus": 11,
+     "damage": [
+      {
+       "damage_dice": "4d6+6",
+       "damage_type": {
+        "index": "slashing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Longbow",
+     "desc": "Ranged Weapon Attack: +7 to hit, range 150/600 ft., one target.",
+     "attack_bonus": 7,
+     "damage": [
+      {
+       "damage_dice": "3d8+2",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Greatsword",
+       "count": 2,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Multiattack: 2 attacks, all as Greatsword (the text lets it choose)",
+    "Replenish Maneuvers: legendary action",
+    "Command Troops: legendary action",
+    "Unshakable Loyalty: special ability",
+    "Crushing Presence: special ability",
+    "Battle Maneuvers: special ability"
+   ]
+  },
+  "fighter": "5e-riviar-darkwind"
  },
  "dnd5e_creature|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Shadow Knight": {
   "sha256": "2fe0d7e3b1310d2fec2c824dd6cd28fe6dba98e812a23474ea24e18c05a95006",
-  "gap": "source: ability scores not in the row"
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "any lawful alignment",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 14
+    }
+   ],
+   "hit_points": 58,
+   "hit_dice": "9d8",
+   "strength": 21,
+   "dexterity": 13,
+   "constitution": 14,
+   "intelligence": 19,
+   "wisdom": 10,
+   "charisma": 12,
+   "proficiency_bonus": 2,
+   "challenge_rating": "3",
+   "speed": {
+    "walk": "30 ft.",
+    "climb": "30 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Vicious Whip",
+     "desc": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target.",
+     "attack_bonus": 7,
+     "damage": [
+      {
+       "damage_dice": "1d4+5",
+       "damage_type": {
+        "index": "slashing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Vicious Whip",
+       "count": 2,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Net of Warning: needs primitive: flat or unparsed hit damage",
+    "Gloves of Missile Snaring: reaction",
+    "Bat's Eye View: special ability",
+    "One with the Night: special ability",
+    "Wonderful Toys: special ability"
+   ]
+  },
+  "fighter": "5e-shadow-knight"
  },
  "dnd5e_creature|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Sorrow": {
   "sha256": "2a160cb12e4d0b4cfa44b2fda6ae7e91d6ec6247cd276aa5548ef86f3beb53b5",
-  "gap": "source: ability scores not in the row"
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "neutral evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 12
+    }
+   ],
+   "hit_points": 130,
+   "hit_dice": "20d8",
+   "strength": 11,
+   "dexterity": 14,
+   "constitution": 14,
+   "intelligence": 22,
+   "wisdom": 15,
+   "charisma": 17,
+   "proficiency_bonus": 5,
+   "challenge_rating": "14",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-int"
+     },
+     "value": 11
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 7
+    }
+   ],
+   "damage_immunities": [],
+   "damage_resistances": [
+    "fire",
+    "necrotic"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Withering Knife",
+     "desc": "Melee or Ranged Weapon Attack: +7 to hit, reach 5 ft. or range 20/60 ft., one target.",
+     "attack_bonus": 7,
+     "damage": [
+      {
+       "damage_dice": "1d4+2",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Skeletons in the Closet: effect only in the action's prose",
+    "Innate Spellcasting: special ability",
+    "At will: special ability",
+    "Spellcasting: special ability",
+    "Cantrips: special ability"
+   ]
+  },
+  "fighter": "5e-sorrow"
  },
  "dnd5e_creature|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Umberwatch Warden": {
   "sha256": "68df3c1b30591803e7b9044a792a8cb5ef57dc42ecdcf7d5e1b83496f5d12362",
-  "gap": "source: ability scores not in the row"
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "lawful evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 16
+    }
+   ],
+   "hit_points": 117,
+   "hit_dice": "18d8",
+   "strength": 11,
+   "dexterity": 19,
+   "constitution": 14,
+   "intelligence": 15,
+   "wisdom": 17,
+   "charisma": 13,
+   "proficiency_bonus": 4,
+   "challenge_rating": "9",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-dex"
+     },
+     "value": 8
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-con"
+     },
+     "value": 6
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 7
+    }
+   ],
+   "damage_immunities": [],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Inquisitor's Knife",
+     "desc": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target.",
+     "attack_bonus": 8,
+     "damage": [
+      {
+       "damage_dice": "1d4+4",
+       "damage_type": {
+        "index": "piercing"
+       }
+      },
+      {
+       "damage_dice": "4d4",
+       "damage_type": {
+        "index": "fire"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Hand Crossbow",
+     "desc": "Ranged Weapon Attack: +8 to hit, range 30/120 ft., one target.",
+     "attack_bonus": 8,
+     "damage": [
+      {
+       "damage_dice": "1d6+4",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ],
+     "dc": {
+      "dc_type": {
+       "index": "con"
+      },
+      "dc_value": 13,
+      "success_type": "none"
+     }
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Inquisitor's Knife",
+       "count": 3,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Exploit Weakness: special ability",
+    "Magic Resistance: special ability"
+   ]
+  },
+  "fighter": "5e-umberwatch-warden"
  },
  "dnd5e_creature|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Varalla": {
   "sha256": "697fdddd5efd086f155d9bb23e5454fa613ee843852df6460714b9895d942c5b",
-  "gap": "source: ability scores not in the row"
+  "record": {
+   "size": "Medium",
+   "type": "undead",
+   "alignment": "neutral evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 18
+    }
+   ],
+   "hit_points": 285,
+   "hit_dice": "30d8",
+   "strength": 12,
+   "dexterity": 16,
+   "constitution": 20,
+   "intelligence": 20,
+   "wisdom": 18,
+   "charisma": 27,
+   "proficiency_bonus": 8,
+   "challenge_rating": "25",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-con"
+     },
+     "value": 13
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-int"
+     },
+     "value": 13
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 12
+    }
+   ],
+   "damage_immunities": [
+    "bludgeoning from nonmagical attacks",
+    "piercing from nonmagical attacks",
+    "poison",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "blinded"
+    },
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "deafened"
+    },
+    {
+     "name": "exhaustion"
+    },
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "paralyzed"
+    },
+    {
+     "name": "petrified"
+    },
+    {
+     "name": "poisoned"
+    },
+    {
+     "name": "stunned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Paralyzing Touch",
+     "desc": "Melee Spell Attack: +15 to hit, reach 5 ft., one target.",
+     "attack_bonus": 15,
+     "damage": [
+      {
+       "damage_dice": "3d6",
+       "damage_type": {
+        "index": "cold"
+       }
+      }
+     ],
+     "dc": {
+      "dc_type": {
+       "index": "con"
+      },
+      "dc_value": 23,
+      "success_type": "none"
+     }
+    },
+    {
+     "name": "Sword of Life Stealing",
+     "desc": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target.",
+     "attack_bonus": 9,
+     "damage": [
+      {
+       "damage_dice": "1d8+1",
+       "damage_type": {
+        "index": "slashing"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Summon Servants: effect only in the action's prose",
+    "Legendary Resistance: special ability",
+    "Magic Resistance: special ability",
+    "Rejuvenation: special ability",
+    "Spellcasting: special ability"
+   ]
+  },
+  "fighter": "5e-varalla"
  },
  "dnd5e_creature|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Velya the Allsight": {
   "sha256": "ef72a73a5a1e89809f881712380c4aff4b025835967a6e8839abf9c5e3003948",
-  "gap": "source: ability scores not in the row"
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "lawful evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 18
+    }
+   ],
+   "hit_points": 117,
+   "hit_dice": "18d8",
+   "strength": 15,
+   "dexterity": 20,
+   "constitution": 18,
+   "intelligence": 15,
+   "wisdom": 18,
+   "charisma": 16,
+   "proficiency_bonus": 5,
+   "challenge_rating": "13",
+   "speed": {
+    "walk": "40 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-dex"
+     },
+     "value": 10
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 9
+    }
+   ],
+   "damage_immunities": [],
+   "damage_resistances": [
+    "cold",
+    "psychic"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "blinded"
+    },
+    {
+     "name": "frightened"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Cursed Shortswords",
+     "desc": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target.",
+     "attack_bonus": 10,
+     "damage": [
+      {
+       "damage_dice": "1d6+5",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Cursed Shortswords",
+       "count": 2,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Consumption: effect only in the action's prose",
+    "Assassinate: special ability",
+    "Shadow Step: special ability",
+    "Cunning Action: special ability"
+   ]
+  },
+  "fighter": "5e-velya-the-allsight"
  },
  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Abyssal Aberration": {
   "sha256": "12252e9b61b5812f3b5459182cef4c88b39878a2d6415b8f0c847e2882ca7d60",
@@ -19256,7 +22790,131 @@
  },
  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Abyssal Warlord": {
   "sha256": "23edd7ea561f83bf4d923a1210c3d735d3094bfa629ca6c4c3170992e57da6b5",
-  "gap": "source: hit dice not in the stat block"
+  "repair": {
+   "sha256": "49421b306b76f01bf80f6521591fd279b72b48dd1810bc62be354c9fbede8f27",
+   "source": "row OCR: hit dice \"21dd8\" read as 21d8 (21d8 + 147 averages 241, the row HP)"
+  },
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "chaotic evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 19
+    }
+   ],
+   "hit_points": 241,
+   "hit_dice": "21d8",
+   "strength": 24,
+   "dexterity": 12,
+   "constitution": 24,
+   "intelligence": 14,
+   "wisdom": 16,
+   "charisma": 18,
+   "proficiency_bonus": 6,
+   "challenge_rating": "17",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-str"
+     },
+     "value": 13
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-con"
+     },
+     "value": 13
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 9
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-cha"
+     },
+     "value": 10
+    }
+   ],
+   "damage_immunities": [],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "necrotic",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "frightened"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Greatsword",
+     "desc": "Melee Weapon Attack: +13 to hit, reach 10 ft., one target.",
+     "attack_bonus": 13,
+     "damage": [
+      {
+       "damage_dice": "2d8+7",
+       "damage_type": {
+        "index": "slashing"
+       }
+      },
+      {
+       "damage_dice": "3d6",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Spiked Gauntlet",
+     "desc": "Melee Weapon Attack: +13 to hit, reach 5 ft., one target.",
+     "attack_bonus": 13,
+     "damage": [
+      {
+       "damage_dice": "1d8+7",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Greatsword",
+       "count": 4,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Abyssal Wrath: needs primitive: save damage in a radius area",
+    "Move: legendary action",
+    "Abyssal Retaliation: reaction",
+    "Abyssal Rampage: bonus action",
+    "Despairing Presence: bonus action",
+    "Abyssal Rage: special ability",
+    "Chaotic Strike: special ability",
+    "Chaos Resilience: special ability",
+    "Destructive Presence: special ability",
+    "Legendary Resistance: special ability"
+   ]
+  },
+  "fighter": "5e-abyssal-warlord"
  },
  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Adhesive Hezrou": {
   "sha256": "cd8d3e31ba345dcc1094692905694890a8dcbfc3f20635054ee7d781d2688c10",
@@ -27386,7 +31044,95 @@
  },
  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Skullrummager": {
   "sha256": "56cb5e2ca7954c3bf031d9d56858e38e8dfed9ce35765309ae4f9b9ad621fa99",
-  "gap": "source: no attack or save-damage action in the stat block"
+  "repair": {
+   "sha256": "aa8fd19371bd0a21f2e2f94f1b562a296ae9692032c91b2ab3a5e2633fe58f98",
+   "source": "row text: the improvised weapon's \"bludgeoning, piercing, or slashing\" damage carried as bludgeoning"
+  },
+  "record": {
+   "size": "Small",
+   "type": "fiend",
+   "alignment": "chaotic neutral",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 15
+    }
+   ],
+   "hit_points": 39,
+   "hit_dice": "6d6",
+   "strength": 8,
+   "dexterity": 16,
+   "constitution": 16,
+   "intelligence": 14,
+   "wisdom": 12,
+   "charisma": 10,
+   "proficiency_bonus": 2,
+   "challenge_rating": "2",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-dex"
+     },
+     "value": 5
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 3
+    }
+   ],
+   "damage_immunities": [
+    "poison"
+   ],
+   "damage_resistances": [
+    "cold",
+    "fire"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Improvised Weapon",
+     "desc": "Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target.",
+     "attack_bonus": 5,
+     "damage": [
+      {
+       "damage_dice": "1d8+3",
+       "damage_type": {
+        "index": "bludgeoning"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Improvised Weapon",
+       "count": 2,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Pouch of Oddities: effect only in the action's prose",
+    "Abyssal Teleportation: effect only in the action's prose",
+    "Quick Escape: reaction",
+    "Cunning Scavenger: special ability",
+    "Endless Bag: special ability"
+   ]
+  },
+  "fighter": "5e-skullrummager"
  },
  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Soulreaper Horned Devil": {
   "sha256": "9f609c5e7ae9bd1f44c27db80647956a2e1d860b70fbf8dd1cbc1b5b387ccbda",
@@ -28483,7 +32229,165 @@
  },
  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Vorgath, the Merciless": {
   "sha256": "50c2477da0daa6baf0b74e33ddb8b98c1c295e7b0343d3b500d3757266f4f412",
-  "gap": "source: no attack or save-damage action in the stat block"
+  "repair": {
+   "sha256": "2006bfb5ffba05e445bbd631f26f751908c06cd67ac7e80f189ae23fbd9cd590",
+   "source": "row text: compound bonuses \"2d10 + 9 + 6\" and \"3d8 + 9 + 6\" summed to +15 (26 and 28 average, as printed)"
+  },
+  "record": {
+   "size": "Large",
+   "type": "fiend",
+   "alignment": "lawful evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 20
+    }
+   ],
+   "hit_points": 378,
+   "hit_dice": "28d10",
+   "strength": 28,
+   "dexterity": 16,
+   "constitution": 27,
+   "intelligence": 20,
+   "wisdom": 18,
+   "charisma": 22,
+   "proficiency_bonus": 7,
+   "challenge_rating": "23",
+   "speed": {
+    "walk": "40 ft.",
+    "fly": "60 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-str"
+     },
+     "value": 16
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-dex"
+     },
+     "value": 10
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-con"
+     },
+     "value": 15
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 11
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-cha"
+     },
+     "value": 13
+    }
+   ],
+   "damage_immunities": [
+    "fire",
+    "poison"
+   ],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "cold",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Infernal Axe",
+     "desc": "Melee Weapon Attack: +16 to hit, reach 10 ft., one target.",
+     "attack_bonus": 16,
+     "damage": [
+      {
+       "damage_dice": "2d10+15",
+       "damage_type": {
+        "index": "slashing"
+       }
+      },
+      {
+       "damage_dice": "4d8",
+       "damage_type": {
+        "index": "fire"
+       }
+      }
+     ],
+     "dc": {
+      "dc_type": {
+       "index": "str"
+      },
+      "dc_value": 24,
+      "success_type": "none"
+     }
+    },
+    {
+     "name": "Tail Slam",
+     "desc": "Melee Weapon Attack: +16 to hit, reach 15 ft., one target.",
+     "attack_bonus": 16,
+     "damage": [
+      {
+       "damage_dice": "3d8+15",
+       "damage_type": {
+        "index": "bludgeoning"
+       }
+      },
+      {
+       "damage_dice": "4d8",
+       "damage_type": {
+        "index": "fire"
+       }
+      }
+     ],
+     "dc": {
+      "dc_type": {
+       "index": "con"
+      },
+      "dc_value": 21,
+      "success_type": "none"
+     }
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Infernal Axe",
+       "count": 4,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Unleashed Fury: needs primitive: save damage in a radius area",
+    "Wrathful Leap: bonus action",
+    "Aura of Wrath: special ability",
+    "Infernal Resilience: special ability",
+    "Legendary Resistance: special ability",
+    "Magic Resistance: special ability",
+    "Magic Weapons: special ability",
+    "Wrathful Strength: special ability"
+   ]
+  },
+  "fighter": "5e-vorgath-the-merciless"
  },
  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Wretchling": {
   "sha256": "14bb20c1073980d84de7b397d2cec7f8b3d3afb1f62ad32f9c9983ab601d2b8e",
@@ -32844,7 +36748,91 @@
  },
  "dnd5e_creature|Legendary Dragons (5e, 3pp)|Gasp Gang Mercenary": {
   "sha256": "a9a60959a2d2ea9e7b2f99c1464abfb7b718e500c073ffead4354ccb5c271a10",
-  "gap": "source: no attack or save-damage action in the stat block"
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "any alignment",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 17
+    }
+   ],
+   "hit_points": 58,
+   "hit_dice": "9d8",
+   "strength": 16,
+   "dexterity": 13,
+   "constitution": 14,
+   "intelligence": 8,
+   "wisdom": 11,
+   "charisma": 10,
+   "proficiency_bonus": 2,
+   "challenge_rating": "3",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Longsword",
+     "desc": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target.",
+     "attack_bonus": 5,
+     "damage": [
+      {
+       "damage_dice": "1d10+3",
+       "damage_type": {
+        "index": "slashing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Longsword",
+     "desc": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target.",
+     "attack_bonus": 5,
+     "damage": [
+      {
+       "damage_dice": "1d8+3",
+       "damage_type": {
+        "index": "slashing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Shortsword",
+     "desc": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target.",
+     "attack_bonus": 5,
+     "damage": [
+      {
+       "damage_dice": "1d6+3",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Longsword",
+       "count": 2,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Longsword: qualifier (Two-handed) not applied"
+   ]
+  },
+  "fighter": "5e-gasp-gang-mercenary"
  },
  "dnd5e_creature|Legendary Dragons (5e, 3pp)|Hatchling Dragon Companion": {
   "sha256": "9b577da0807b0dc042dba62681d0206716747bec3bf3ebe4a902f8182fc2367d",
@@ -33357,7 +37345,7 @@
  },
  "dnd5e_creature|Legendary Dragons (5e, 3pp)|The Plague Bringer": {
   "sha256": "1b322cfe46c554f56feee10d56e4b9c9217a8717a1032255e69f2d6219114431",
-  "gap": "source: ability scores not in the row"
+  "gap": "source: no attack or save-damage action in the stat block"
  },
  "dnd5e_creature|Legendary Dragons (5e, 3pp)|War Drake": {
   "sha256": "73018544cd1bc4a2f93016e2967f45268726c9bd11f486a12cbd243ca4ff0c18",
@@ -34993,59 +38981,1511 @@
  },
  "dnd5e_creature|The Book of Many Things (5e)|AunNozcr": {
   "sha256": "5cdebe744e185455a416021d77ef4c135a21c423a950fa99eb40f4b76263e29d",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "b20a7464fc0d85c7f2006191b02ad9fa4b8c6f36f6a3f884f68429b0fec5a910",
+   "source": "The Book of Many Things.pdf page 167 (read from the page image; the row OCR misreads AC 16, CON 26 and the scores)"
+  },
+  "record": {
+   "size": "Gargantuan",
+   "type": "fiend",
+   "alignment": "Chaotic Evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 16
+    }
+   ],
+   "hit_points": 370,
+   "hit_dice": "20d20",
+   "strength": 27,
+   "dexterity": 20,
+   "constitution": 26,
+   "intelligence": 6,
+   "wisdom": 21,
+   "charisma": 19,
+   "proficiency_bonus": 7,
+   "challenge_rating": "22",
+   "speed": {
+    "walk": "50 ft.",
+    "burrow": "30 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-str"
+     },
+     "value": 15
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-con"
+     },
+     "value": 15
+    }
+   ],
+   "damage_immunities": [
+    "acid",
+    "bludgeoning from nonmagical attacks",
+    "fire",
+    "piercing from nonmagical attacks",
+    "poison",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_resistances": [
+    "cold",
+    "lightning"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "exhaustion"
+    },
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "desc": "Melee Weapon Attack: +15 to hit, reach 10 ft., one target.",
+     "attack_bonus": 15,
+     "damage": [
+      {
+       "damage_dice": "2d12+8",
+       "damage_type": {
+        "index": "slashing"
+       }
+      },
+      {
+       "damage_dice": "2d8",
+       "damage_type": {
+        "index": "fire"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Tail",
+     "desc": "Melee Weapon Attack: +15 to hit, reach 10 ft., one target.",
+     "attack_bonus": 15,
+     "damage": [
+      {
+       "damage_dice": "2d8+8",
+       "damage_type": {
+        "index": "bludgeoning"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Mucus Spray",
+     "dc": {
+      "dc_type": {
+       "index": "dex"
+      },
+      "dc_value": 20,
+      "success_type": "half"
+     },
+     "damage": [
+      {
+       "damage_dice": "12d6",
+       "damage_type": {
+        "index": "acid"
+       }
+      }
+     ],
+     "desc": "in a 60-foot cone",
+     "usage": {
+      "type": "recharge on roll",
+      "dice": "1d6",
+      "min_value": 5
+     }
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Bite",
+       "count": 1,
+       "type": "melee"
+      },
+      {
+       "action_name": "Tail",
+       "count": 2,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Spellcasting: effect only in the action's prose",
+    "Move: legendary action",
+    "Tail: legendary action",
+    "Conflagration: legendary action",
+    "Heat Regeneration: special ability",
+    "Legendary Resistance: special ability",
+    "Magic Resistance: special ability"
+   ]
+  },
+  "fighter": "5e-aunnozcr"
  },
  "dnd5e_creature|The Book of Many Things (5e)|BnnerH Dnrxrnn": {
   "sha256": "11b2cbbb764b1eb7a4391cfd6a330af0ca616249524846a52746d8dc78bb0171",
-  "gap": "source: hit dice not in the stat block"
+  "repair": {
+   "sha256": "ec207ab1f224144a1de65ebd8f490fa259ad59fdeb4055737fc36f71bc34ec83",
+   "source": "The Book of Many Things.pdf page 154 (read from the page image; row OCR garbles the hit dice)"
+  },
+  "gap": "needs primitive: attack damage type necrotic"
  },
  "dnd5e_creature|The Book of Many Things (5e)|Bnusrpna": {
   "sha256": "b5361f97c7862b071a74ce8d41532cf2d8c42e0e8729f2c5e0bbe37a047875e7",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "1c00e1f1bcae34ca29561fa43de2b6f29487a9cafe754ce9397cc8daee6fcb15",
+   "source": "The Book of Many Things.pdf page 127 (read from the page image; the row OCR interleaves the Minotaur Infiltrator block)"
+  },
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "Warlock), Chaotic Evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 14
+    }
+   ],
+   "hit_points": 90,
+   "hit_dice": "12d8",
+   "strength": 18,
+   "dexterity": 11,
+   "constitution": 16,
+   "intelligence": 12,
+   "wisdom": 16,
+   "charisma": 16,
+   "proficiency_bonus": 2,
+   "challenge_rating": "3",
+   "speed": {
+    "walk": "40 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 5
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-cha"
+     },
+     "value": 5
+    }
+   ],
+   "damage_immunities": [],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Eldritch Blast",
+     "desc": "Ranged Spell Attack: +5 to hit, range 120 ft., one target.",
+     "attack_bonus": 5,
+     "damage": [
+      {
+       "damage_dice": "1d10+3",
+       "damage_type": {
+        "index": "force"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Gore",
+     "desc": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target.",
+     "attack_bonus": 6,
+     "damage": [
+      {
+       "damage_dice": "1d8+4",
+       "damage_type": {
+        "index": "piercing"
+       }
+      },
+      {
+       "damage_dice": "1d8",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ],
+     "dc": {
+      "dc_type": {
+       "index": "str"
+      },
+      "dc_value": 15,
+      "success_type": "none"
+     }
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Eldritch Blast",
+       "count": 2,
+       "type": "ranged"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Incite the Hunters: effect only in the action's prose",
+    "Spellcasting: effect only in the action's prose",
+    "Baphomet's Blessing: reaction",
+    "Unerring Tracker: bonus action",
+    "Demonic Ritual: special ability",
+    "Labyrinthine Recall: special ability"
+   ]
+  },
+  "fighter": "5e-bnusrpna"
  },
  "dnd5e_creature|The Book of Many Things (5e)|Gnru Cnanapr": {
   "sha256": "e04fc22493639f17c8f58e4c63ed1857a22d91c4b4fe747a613891ed3b0d9a77",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "808ec049688b08968cd8c6a64dcb8b1ee7011c12896750f2f5f964e2babf66d9",
+   "source": "The Book of Many Things.pdf page 162 (read from the page image; the row OCR misreads hit points and scores)"
+  },
+  "record": {
+   "size": "Medium",
+   "type": "undead",
+   "alignment": "Lawfut EviloN oF DnsouuoN:",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 18
+    }
+   ],
+   "hit_points": 416,
+   "hit_dice": "49d8",
+   "strength": 22,
+   "dexterity": 23,
+   "constitution": 18,
+   "intelligence": 12,
+   "wisdom": 20,
+   "charisma": 19,
+   "proficiency_bonus": 8,
+   "challenge_rating": "25",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-dex"
+     },
+     "value": 14
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-con"
+     },
+     "value": 12
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 13
+    }
+   ],
+   "damage_immunities": [
+    "poison"
+   ],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "cold",
+    "necrotic",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "blinded"
+    },
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "deafened"
+    },
+    {
+     "name": "exhaustion"
+    },
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "poisoned"
+    },
+    {
+     "name": "stunned"
+    },
+    {
+     "name": "unconscious"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Leeching Blade",
+     "desc": "Melee Weapon Attack: +14 to hit, reach 5 ft., one target.",
+     "attack_bonus": 14,
+     "damage": [
+      {
+       "damage_dice": "2d6+6",
+       "damage_type": {
+        "index": "slashing"
+       }
+      },
+      {
+       "damage_dice": "6d10",
+       "damage_type": {
+        "index": "cold"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Leeching Blade",
+       "count": 2,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Hollow Void: needs primitive: save damage in a other area",
+    "Crush: legendary action",
+    "Fearsome Pursuit: legendary action",
+    "Nullify: legendary action",
+    "Step into Nothing: bonus action",
+    "Legendary Resistance: special ability"
+   ]
+  },
+  "fighter": "5e-gnru-cnanapr"
  },
  "dnd5e_creature|The Book of Many Things (5e)|Gnru CnaurproN oF BroopsHED": {
   "sha256": "18401f5d3af67a968799f786659ed444e4348fd70f1d42d272c1b49c63b1afbd",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "ead56426082c74e7dd4770e801d5f20ae0de210ecfa6cb2ee02498cea7159497",
+   "source": "The Book of Many Things.pdf page 161 (read from the page image; the row OCR misreads the scores and hit dice)"
+  },
+  "record": {
+   "size": "Medium",
+   "type": "undead",
+   "alignment": "Chaotic Evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 18
+    }
+   ],
+   "hit_points": 280,
+   "hit_dice": "33d8",
+   "strength": 23,
+   "dexterity": 12,
+   "constitution": 18,
+   "intelligence": 10,
+   "wisdom": 17,
+   "charisma": 21,
+   "proficiency_bonus": 6,
+   "challenge_rating": "20",
+   "speed": {
+    "walk": "40 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-str"
+     },
+     "value": 12
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-dex"
+     },
+     "value": 7
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-con"
+     },
+     "value": 10
+    }
+   ],
+   "damage_immunities": [
+    "poison"
+   ],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "cold",
+    "necrotic",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "blinded"
+    },
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "deafened"
+    },
+    {
+     "name": "exhaustion"
+    },
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "poisoned"
+    },
+    {
+     "name": "stunned"
+    },
+    {
+     "name": "unconscious"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Blazing Morningstar",
+     "desc": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target.",
+     "attack_bonus": 12,
+     "damage": [
+      {
+       "damage_dice": "1d8+6",
+       "damage_type": {
+        "index": "piercing"
+       }
+      },
+      {
+       "damage_dice": "4d6",
+       "damage_type": {
+        "index": "fire"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Blazing Morningstar",
+       "count": 4,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Blade Storm: needs primitive: save damage in a other area",
+    "Furious Pursuit: legendary action",
+    "Induce Violence: legendary action",
+    "Menace: legendary action",
+    "Legendary Resistance: special ability"
+   ]
+  },
+  "fighter": "5e-gnru-cnaurpron-of-broopshed"
  },
  "dnd5e_creature|The Book of Many Things (5e)|Gnru CuauproN oF PnsrrreNcn": {
   "sha256": "097f7c8b4e68c59c56c994c0018bff835c28f01ea2e7ad0fe5a7a452aeb1c2df",
-  "gap": "source: AC or HP not in the row"
+  "repair": {
+   "sha256": "2aabbc2ec4d03cd7fd88046f48b0129bb05f0dac34457196cfed219f6e7f7afe",
+   "source": "The Book of Many Things.pdf page 163 (read from the page image; the row OCR misreads hit points)"
+  },
+  "record": {
+   "size": "Medium",
+   "type": "undead",
+   "alignment": "Neutral Evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 14
+    }
+   ],
+   "hit_points": 120,
+   "hit_dice": "16d8",
+   "strength": 10,
+   "dexterity": 18,
+   "constitution": 16,
+   "intelligence": 17,
+   "wisdom": 15,
+   "charisma": 21,
+   "proficiency_bonus": 5,
+   "challenge_rating": "15",
+   "speed": {
+    "walk": "40 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-dex"
+     },
+     "value": 9
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-cha"
+     },
+     "value": 10
+    }
+   ],
+   "damage_immunities": [
+    "poison"
+   ],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "cold",
+    "necrotic",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "blinded"
+    },
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "deafened"
+    },
+    {
+     "name": "exhaustion"
+    },
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "poisoned"
+    },
+    {
+     "name": "stunned"
+    },
+    {
+     "name": "unconscious"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Blight Staff",
+     "desc": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target.",
+     "attack_bonus": 9,
+     "damage": [
+      {
+       "damage_dice": "1d8+4",
+       "damage_type": {
+        "index": "bludgeoning"
+       }
+      },
+      {
+       "damage_dice": "6d6",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Plague Bolt",
+     "desc": "Ranged Spell Attack: +10 to hit, range 120 ft., one target.",
+     "attack_bonus": 10,
+     "damage": [
+      {
+       "damage_dice": "4d8+5",
+       "damage_type": {
+        "index": "poison"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Blight Staff",
+       "count": 2,
+       "type": "melee"
+      },
+      {
+       "action_name": "Plague Bolt",
+       "count": 2,
+       "type": "ranged"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Spellcasting: effect only in the action's prose",
+    "Furious Pursuit: legendary action",
+    "Cast a Spell: legendary action",
+    "Halo of Pestilence: special ability",
+    "Legendary Resistance: special ability"
+   ]
+  },
+  "fighter": "5e-gnru-cuaupron-of-pnsrrrencn"
  },
  "dnd5e_creature|The Book of Many Things (5e)|Hnnaow HouNp": {
   "sha256": "45348f07758593b6f5f6ab6928273e9e677ae4f10f738bf0fc42c0fa30d1a9c8",
-  "gap": "source: AC or HP not in the row"
+  "repair": {
+   "sha256": "94ba7ce32dd7bb691fef0dd3e927529ed75095c20a2685f58817c21f0ec0cc71",
+   "source": "The Book of Many Things.pdf page 164 (read from the page image; the row OCR misreads hit points and hit dice)"
+  },
+  "record": {
+   "size": "Medium",
+   "type": "undead",
+   "alignment": "Typically Chaotic Evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 15
+    }
+   ],
+   "hit_points": 45,
+   "hit_dice": "6d8",
+   "strength": 16,
+   "dexterity": 19,
+   "constitution": 16,
+   "intelligence": 8,
+   "wisdom": 15,
+   "charisma": 13,
+   "proficiency_bonus": 2,
+   "challenge_rating": "3",
+   "speed": {
+    "walk": "40 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [
+    "poison"
+   ],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "necrotic",
+    "piercing from nonmagical attacks",
+    "psychic",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "exhaustion"
+    },
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "desc": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target.",
+     "attack_bonus": 5,
+     "damage": [
+      {
+       "damage_dice": "2d6+3",
+       "damage_type": {
+        "index": "piercing"
+       }
+      },
+      {
+       "damage_dice": "1d6",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ],
+     "dc": {
+      "dc_type": {
+       "index": "str"
+      },
+      "dc_value": 13,
+      "success_type": "none"
+     }
+    }
+   ],
+   "_omitted": [
+    "Shadow Step: bonus action",
+    "Pack Tactics: special ability",
+    "Supernatural Tracker: special ability"
+   ]
+  },
+  "fighter": "5e-hnnaow-hounp"
  },
  "dnd5e_creature|The Book of Many Things (5e)|HrnnopHANT Mnpusn": {
   "sha256": "c6038a9b70623a7e291c08fc325f8cb89e769ee1baeeadae0d62c550fe85521c",
-  "gap": "source: hit dice not in the stat block"
+  "repair": {
+   "sha256": "2686d966208c448a5d288ff45fc98664397b39e9742170b21fd366b489fb83a1",
+   "source": "The Book of Many Things.pdf page 179 (read from the page image; the row OCR garbles the hit dice and scores)"
+  },
+  "record": {
+   "size": "Large",
+   "type": "monstrosity",
+   "alignment": "Any Alignment",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 17
+    }
+   ],
+   "hit_points": 237,
+   "hit_dice": "25d10",
+   "strength": 22,
+   "dexterity": 20,
+   "constitution": 18,
+   "intelligence": 15,
+   "wisdom": 23,
+   "charisma": 22,
+   "proficiency_bonus": 6,
+   "challenge_rating": "17",
+   "speed": {
+    "walk": "40 ft.",
+    "climb": "40 ft.",
+    "swim": "40 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-con"
+     },
+     "value": 10
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 12
+    }
+   ],
+   "damage_immunities": [
+    "poison"
+   ],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "petrified"
+    },
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Constrict",
+     "desc": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target.",
+     "attack_bonus": 12,
+     "damage": [
+      {
+       "damage_dice": "3d6+6",
+       "damage_type": {
+        "index": "bludgeoning"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Final Blade",
+     "desc": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target.",
+     "attack_bonus": 12,
+     "damage": [
+      {
+       "damage_dice": "2d6+6",
+       "damage_type": {
+        "index": "slashing"
+       }
+      },
+      {
+       "damage_dice": "6d6",
+       "damage_type": {
+        "index": "force"
+       }
+      }
+     ],
+     "dc": {
+      "dc_type": {
+       "index": "con"
+      },
+      "dc_value": 20,
+      "success_type": "none"
+     }
+    },
+    {
+     "name": "Snake Hair",
+     "desc": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target.",
+     "attack_bonus": 12,
+     "damage": [
+      {
+       "damage_dice": "1d10+6",
+       "damage_type": {
+        "index": "piercing"
+       }
+      },
+      {
+       "damage_dice": "1d10",
+       "damage_type": {
+        "index": "poison"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Wrathful Strike",
+     "desc": "Ranged Spell Attack: +12 to hit, range 120 ft., one target.",
+     "attack_bonus": 12,
+     "damage": [
+      {
+       "damage_dice": "3d10+6",
+       "damage_type": {
+        "index": "radiant"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Constrict",
+       "count": 1,
+       "type": "melee"
+      },
+      {
+       "action_name": "Final Blade",
+       "count": 1,
+       "type": "melee"
+      },
+      {
+       "action_name": "Snake Hair",
+       "count": 1,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Spellcasting: effect only in the action's prose",
+    "Move: legendary action",
+    "Wrathful Blast: legendary action",
+    "Final Slash: legendary action",
+    "Petrifying Gaze: bonus action",
+    "Devotion's Call: special ability",
+    "Legendary Resistance: special ability"
+   ]
+  },
+  "fighter": "5e-hrnnophant-mnpusn"
  },
  "dnd5e_creature|The Book of Many Things (5e)|HrnnopHANT oF THE Couer": {
   "sha256": "eec6b66c6a858d88b49f5989e3c40c714f2cf9135183d937d6b69a52ab45b3f5",
-  "gap": "source: hit dice not in the stat block"
+  "repair": {
+   "sha256": "eb7f69409f6d54caef5167eca3c7007df1670ef85510ddc798db97e7855cfd97",
+   "source": "The Book of Many Things.pdf page 92 (read from the page image; the row OCR garbles the hit dice and scores)"
+  },
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "Typically Chaotic Evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 15
+    }
+   ],
+   "hit_points": 153,
+   "hit_dice": "18d8",
+   "strength": 12,
+   "dexterity": 13,
+   "constitution": 18,
+   "intelligence": 15,
+   "wisdom": 17,
+   "charisma": 20,
+   "proficiency_bonus": 4,
+   "challenge_rating": "11",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 7
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-cha"
+     },
+     "value": 9
+    }
+   ],
+   "damage_immunities": [],
+   "damage_resistances": [
+    "psychic"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Herald's Axe",
+     "desc": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target.",
+     "attack_bonus": 9,
+     "damage": [
+      {
+       "damage_dice": "1d12+5",
+       "damage_type": {
+        "index": "slashing"
+       }
+      },
+      {
+       "damage_dice": "3d6",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Comet Blast",
+     "desc": "Ranged Spell Attack: +9 to hit, range 120 ft., one target.",
+     "attack_bonus": 9,
+     "damage": [
+      {
+       "damage_dice": "2d10+5",
+       "damage_type": {
+        "index": "force"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Herald's Axe",
+       "count": 2,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "All-Consuming Star: needs primitive: save damage in a radius area",
+    "Spellcasting: effect only in the action's prose",
+    "Star's Hunger: bonus action",
+    "Comet's Voice: special ability",
+    "Magic Resistance: special ability",
+    "Thought Shield: special ability"
+   ]
+  },
+  "fighter": "5e-hrnnophant-of-the-couer"
  },
  "dnd5e_creature|The Book of Many Things (5e)|Hureaz": {
   "sha256": "59c77d491ab2252feca03fdd89472bf7d93fd06ae869ba6601a7c95124e7b493",
-  "gap": "source: AC or HP not in the row"
+  "repair": {
+   "sha256": "990a6990d3e15c8000ed87583e108d74c8ce345e6d1c1435dc144c3da560b095",
+   "source": "The Book of Many Things.pdf page 169 (read from the page image; the row text lacks the block's top and garbles hit points)"
+  },
+  "record": {
+   "size": "Large",
+   "type": "fiend",
+   "alignment": "Lawful Evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 17
+    }
+   ],
+   "hit_points": 190,
+   "hit_dice": "20d10",
+   "strength": 17,
+   "dexterity": 10,
+   "constitution": 18,
+   "intelligence": 14,
+   "wisdom": 15,
+   "charisma": 20,
+   "proficiency_bonus": 5,
+   "challenge_rating": "14",
+   "speed": {
+    "walk": "30 ft.",
+    "fly": "30 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 7
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-cha"
+     },
+     "value": 10
+    }
+   ],
+   "damage_immunities": [
+    "fire",
+    "poison"
+   ],
+   "damage_resistances": [
+    "acid",
+    "bludgeoning from nonmagical attacks",
+    "cold",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Claw",
+     "desc": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target.",
+     "attack_bonus": 8,
+     "damage": [
+      {
+       "damage_dice": "2d8+3",
+       "damage_type": {
+        "index": "slashing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Intoxicating Sting",
+     "desc": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target.",
+     "attack_bonus": 8,
+     "damage": [
+      {
+       "damage_dice": "1d10+3",
+       "damage_type": {
+        "index": "piercing"
+       }
+      },
+      {
+       "damage_dice": "3d6",
+       "damage_type": {
+        "index": "poison"
+       }
+      }
+     ],
+     "dc": {
+      "dc_type": {
+       "index": "wis"
+      },
+      "dc_value": 17,
+      "success_type": "none"
+     }
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Claw",
+       "count": 2,
+       "type": "melee"
+      },
+      {
+       "action_name": "Intoxicating Sting",
+       "count": 1,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Brimstone Vapor: effect only in the action's prose",
+    "Spellcasting: effect only in the action's prose",
+    "Charm: legendary action",
+    "Curdle Heart: legendary action",
+    "Legendary Resistance: special ability",
+    "Magic Resistance: special ability"
+   ]
+  },
+  "fighter": "5e-hureaz"
  },
  "dnd5e_creature|The Book of Many Things (5e)|Mar.exxrx": {
   "sha256": "f8b8368bf50e87f4c3e0d617b7a1785951a700ff439d9fcff531a40f48ebfd64",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "b9cc622cd7704ad2eb115fea485706011d76030a91a402249263befad130aed4",
+   "source": "The Book of Many Things.pdf page 173 (read from the page image; the row OCR garbles hit points and scores)"
+  },
+  "record": {
+   "size": "Huge",
+   "type": "fiend",
+   "alignment": "Neutral Evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 17
+    }
+   ],
+   "hit_points": 312,
+   "hit_dice": "25d12",
+   "strength": 23,
+   "dexterity": 16,
+   "constitution": 22,
+   "intelligence": 22,
+   "wisdom": 20,
+   "charisma": 18,
+   "proficiency_bonus": 6,
+   "challenge_rating": "18",
+   "speed": {
+    "walk": "40 ft.",
+    "fly": "60 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-str"
+     },
+     "value": 12
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-con"
+     },
+     "value": 12
+    }
+   ],
+   "damage_immunities": [
+    "acid",
+    "poison"
+   ],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "cold",
+    "fire",
+    "lightning",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "exhaustion"
+    },
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Forge Hammer",
+     "desc": "Melee or Ranged Weapon Attack: +12 to hit, reach 10 ft. or range 60/180 ft., one target.",
+     "attack_bonus": 12,
+     "damage": [
+      {
+       "damage_dice": "4d10+6",
+       "damage_type": {
+        "index": "bludgeoning"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Whip",
+     "desc": "Melee Weapon Attack: +12 to hit, reach 30 ft., one target.",
+     "attack_bonus": 12,
+     "damage": [
+      {
+       "damage_dice": "2d8+6",
+       "damage_type": {
+        "index": "slashing"
+       }
+      }
+     ],
+     "dc": {
+      "dc_type": {
+       "index": "str"
+      },
+      "dc_value": 20,
+      "success_type": "none"
+     }
+    }
+   ],
+   "_omitted": [
+    "Mezzoloth Vortex: needs primitive: save damage in a radius area",
+    "Multiattack: multiattack choice between options",
+    "Fiendish Stride: legendary action",
+    "Legendary Resistance: special ability",
+    "Magic Resistance: special ability"
+   ]
+  },
+  "fighter": "5e-mar-exxrx"
  },
  "dnd5e_creature|The Book of Many Things (5e)|OoprnwrN": {
   "sha256": "990f840c5f97731f4f98ae0b75bcaa42c30049d003a194c8ad2f7919e58ef1f1",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "0b42a6b26b7d2b83be6383b8e1a5ffd98daa39188460199b4b7452e62ff91339",
+   "source": "The Book of Many Things.pdf page 111 (read from the page image; the row OCR garbles hit points and scores)"
+  },
+  "record": {
+   "size": "Small",
+   "type": "fey",
+   "alignment": "Chaotic Neutral",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 13
+    }
+   ],
+   "hit_points": 21,
+   "hit_dice": "6d6",
+   "strength": 8,
+   "dexterity": 14,
+   "constitution": 10,
+   "intelligence": 10,
+   "wisdom": 16,
+   "charisma": 15,
+   "proficiency_bonus": 2,
+   "challenge_rating": "2",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "charmed"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Fool's Scepter",
+     "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target.",
+     "attack_bonus": 4,
+     "damage": [
+      {
+       "damage_dice": "1d6+2",
+       "damage_type": {
+        "index": "bludgeoning"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Cloud of Cards: effect only in the action's prose",
+    "Spellcasting: effect only in the action's prose",
+    "Reversal of Fortune: reaction",
+    "Nimble Escape: bonus action",
+    "Fortune Teller: special ability",
+    "Nilbogism: special ability"
+   ]
+  },
+  "fighter": "5e-ooprnwrn"
  },
  "dnd5e_creature|The Book of Many Things (5e)|Rmrr,nn": {
   "sha256": "7d8203e4eb89f80990e37130720cf050d8ffe9b3a051052ce23d1b850612aa85",
-  "gap": "source: ability scores not in the row"
+  "repair": {
+   "sha256": "f1481f912889167ffe8b3e502ee2991d9d9a254990bd9263483496f7a8da55d1",
+   "source": "The Book of Many Things.pdf page 181 (read from the page image; the row OCR garbles the scores)"
+  },
+  "record": {
+   "size": "Small",
+   "type": "fey",
+   "alignment": "Typically Chaotic Neutral",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 15
+    }
+   ],
+   "hit_points": 90,
+   "hit_dice": "20d6",
+   "strength": 8,
+   "dexterity": 16,
+   "constitution": 12,
+   "intelligence": 11,
+   "wisdom": 15,
+   "charisma": 17,
+   "proficiency_bonus": 3,
+   "challenge_rating": "5",
+   "speed": {
+    "walk": "30 ft.",
+    "burrow": "20 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-dex"
+     },
+     "value": 6
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-cha"
+     },
+     "value": 6
+    }
+   ],
+   "damage_immunities": [],
+   "damage_resistances": [
+    "necrotic",
+    "radiant"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Spectral Card",
+     "desc": "Melee or Ranged Spell Attack: +6 to hit, reach 5 ft. or range 60/60 ft., one target.",
+     "attack_bonus": 6,
+     "damage": [
+      {
+       "damage_dice": "1d10+3",
+       "damage_type": {
+        "index": "force"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Card Spray",
+     "dc": {
+      "dc_type": {
+       "index": "dex"
+      },
+      "dc_value": 14,
+      "success_type": "half"
+     },
+     "damage": [
+      {
+       "damage_dice": "5d10",
+       "damage_type": {
+        "index": "force"
+       }
+      }
+     ],
+     "desc": "in a 30-foot cone",
+     "usage": {
+      "type": "recharge on roll",
+      "dice": "1d6",
+      "min_value": 5
+     }
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Spectral Card",
+       "count": 2,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Plane Shift: effect only in the action's prose",
+    "Shuffle Destiny: reaction",
+    "Card Sense: special ability",
+    "Riffling Step: special ability"
+   ]
+  },
+  "fighter": "5e-rmrr-nn"
  },
  "dnd5e_creature|Xanathar's Enemies and Allies (5e, 3pp)|Acolyte Dreamer": {
   "sha256": "5724f0ee84b6e9d5cda6c38ac2b56bf4ec252df4d1269f514e676bac037eab85",
-  "gap": "source: no attack or save-damage action in the stat block"
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "neutral",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 12
+    }
+   ],
+   "hit_points": 44,
+   "hit_dice": "8d8",
+   "strength": 10,
+   "dexterity": 14,
+   "constitution": 13,
+   "intelligence": 12,
+   "wisdom": 16,
+   "charisma": 11,
+   "proficiency_bonus": 2,
+   "challenge_rating": "3",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Quarterstaff",
+     "desc": "Melee Weapon Attack: +2 to hit, reach 5 ft., one target.",
+     "attack_bonus": 2,
+     "damage": [
+      {
+       "damage_dice": "1d6",
+       "damage_type": {
+        "index": "bludgeoning"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Quarterstaff: alternative attack bonus (+5 to hit with shillelagh) not applied",
+    "Summer Balm: special ability",
+    "Spellcasting: special ability",
+    "Cantrips: special ability"
+   ]
+  },
+  "fighter": "5e-acolyte-dreamer"
  },
  "dnd5e_creature|Xanathar's Enemies and Allies (5e, 3pp)|Alarphon": {
   "sha256": "865b26181f751f6867d4eeb33d9139f8bcefa7aa6e3f64f24f4ba667e8665eeb",
@@ -36960,7 +42400,78 @@
  },
  "dnd5e_creature|Xanathar's Enemies and Allies (5e, 3pp)|High Dreamer": {
   "sha256": "0566a3bfab7611b2f972850695c7a6c1f2f2ba35bfc2ba5dd668fd063fcf5e74",
-  "gap": "source: no attack or save-damage action in the stat block"
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "neutral",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 12
+    }
+   ],
+   "hit_points": 156,
+   "hit_dice": "24d8",
+   "strength": 10,
+   "dexterity": 14,
+   "constitution": 15,
+   "intelligence": 12,
+   "wisdom": 19,
+   "charisma": 15,
+   "proficiency_bonus": 4,
+   "challenge_rating": "10",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-con"
+     },
+     "value": 6
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-dex"
+     },
+     "value": 6
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 8
+    }
+   ],
+   "damage_immunities": [],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Quarterstaff",
+     "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target.",
+     "attack_bonus": 4,
+     "damage": [
+      {
+       "damage_dice": "1d6",
+       "damage_type": {
+        "index": "bludgeoning"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Quarterstaff: alternative attack bonus (+8 to hit with shillelagh) not applied",
+    "Change Shape: effect only in the action's prose",
+    "Hidden Paths: special ability",
+    "Summer Balm: special ability",
+    "Spellcasting: special ability",
+    "Cantrips: special ability"
+   ]
+  },
+  "fighter": "5e-high-dreamer"
  },
  "dnd5e_creature|Xanathar's Enemies and Allies (5e, 3pp)|Inebriate": {
   "sha256": "b6bafc721266c2df212774a5ff0c1f645b512b05f788f72760181209a3346d9c",
@@ -37413,11 +42924,120 @@
  },
  "dnd5e_creature|Xanathar's Enemies and Allies (5e, 3pp)|Mystra’s Beacon": {
   "sha256": "6f4c7d0661cfe96a7a49af909488c2dd430108ffc5695754174c18e7e387822a",
-  "gap": "source: no attack or save-damage action in the stat block"
+  "repair": {
+   "sha256": "93a7dbdb744198594bd22f26a1b66eb71dd7c708efe653554e06e718517e7500",
+   "source": "row OCR: \"+2 to, reach\" read as \"+2 to hit, reach\""
+  },
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "neutral good",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 11
+    }
+   ],
+   "hit_points": 52,
+   "hit_dice": "8d8",
+   "strength": 10,
+   "dexterity": 13,
+   "constitution": 14,
+   "intelligence": 12,
+   "wisdom": 11,
+   "charisma": 16,
+   "proficiency_bonus": 2,
+   "challenge_rating": "4",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Quarterstaff",
+     "desc": "Melee Weapon Attack: +2 to hit, reach 5 ft., one target.",
+     "attack_bonus": 2,
+     "damage": [
+      {
+       "damage_dice": "1d6",
+       "damage_type": {
+        "index": "bludgeoning"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Mystra's Protection: special ability",
+    "Heightened Spell: special ability",
+    "Spellcasting: special ability",
+    "Cantrips: special ability"
+   ]
+  },
+  "fighter": "5e-mystra-s-beacon"
  },
  "dnd5e_creature|Xanathar's Enemies and Allies (5e, 3pp)|Mystra’s Vessel": {
   "sha256": "0f754936ffe3a4a923a86b47286d4f18cd17f387b7245b8b0f2ea1baa32974d2",
-  "gap": "source: no attack or save-damage action in the stat block"
+  "repair": {
+   "sha256": "c50e5736704639a5bb8f315809bf73d2e295560cb7330c85e18a14cc3b27bf27",
+   "source": "row OCR: \"+4 to, reach\" read as \"+4 to hit, reach\""
+  },
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "neutral good",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 12
+    }
+   ],
+   "hit_points": 104,
+   "hit_dice": "16d8",
+   "strength": 10,
+   "dexterity": 15,
+   "constitution": 14,
+   "intelligence": 12,
+   "wisdom": 11,
+   "charisma": 18,
+   "proficiency_bonus": 4,
+   "challenge_rating": "10",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Quarterstaff",
+     "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target.",
+     "attack_bonus": 4,
+     "damage": [
+      {
+       "damage_dice": "1d6",
+       "damage_type": {
+        "index": "bludgeoning"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Mystra's Protection: special ability",
+    "Mystra's Favor: special ability",
+    "Heightened Spell: special ability",
+    "Spellcasting: special ability",
+    "Cantrips: special ability"
+   ]
+  },
+  "fighter": "5e-mystra-s-vessel"
  },
  "dnd5e_creature|Xanathar's Enemies and Allies (5e, 3pp)|Northlander Stormrager": {
   "sha256": "92ea20c6269789c8e652e9b6408469dbb7e62a472a652b6721c352ac8a748717",
@@ -38023,7 +43643,62 @@
  },
  "dnd5e_creature|Xanathar's Enemies and Allies (5e, 3pp)|Shadow Born": {
   "sha256": "f1ad9ebfadd3c1c4dc915c0d3e18c1038e7c73312f606f9e292f3f1fcaead61e",
-  "gap": "source: no attack or save-damage action in the stat block"
+  "repair": {
+   "sha256": "510ea79128213670e58a722766c30bdf0d7c8f3503790f13e61a10f8dc335dba",
+   "source": "row OCR: \"+2 to, reach\" read as \"+2 to hit, reach\""
+  },
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "neutral good",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 11
+    }
+   ],
+   "hit_points": 52,
+   "hit_dice": "8d8",
+   "strength": 10,
+   "dexterity": 13,
+   "constitution": 14,
+   "intelligence": 12,
+   "wisdom": 11,
+   "charisma": 16,
+   "proficiency_bonus": 2,
+   "challenge_rating": "4",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Quarterstaff",
+     "desc": "Melee Weapon Attack: +2 to hit, reach 5 ft., one target.",
+     "attack_bonus": 2,
+     "damage": [
+      {
+       "damage_dice": "1d6",
+       "damage_type": {
+        "index": "bludgeoning"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Darkness: special ability",
+    "Grave's Strength: special ability",
+    "Heightened Spell: special ability",
+    "Spellcasting: special ability",
+    "Cantrips: special ability"
+   ]
+  },
+  "fighter": "5e-shadow-born"
  },
  "dnd5e_creature|Xanathar's Enemies and Allies (5e, 3pp)|Shadow Prime": {
   "sha256": "b02099c3b929d7dbdb15aba9de24d13ca63ac384bd1ffcca2da431e1c333e792",
@@ -38803,7 +44478,85 @@
  },
  "dnd5e_creature|Xanathar's Enemies and Allies (5e, 3pp)|Tel’Teukiira Ranger": {
   "sha256": "86bc21443224605623ebac74652cbd80a4972138cd4d09d15b187afb2bce052b",
-  "gap": "source: no attack or save-damage action in the stat block"
+  "repair": {
+   "sha256": "5abb9868fe986ed4f281712bc09cc371504b1796e26aa252470cccbedb99e4c5",
+   "source": "row text: \"piercing.\" given its \"damage\", \"ranged 150/600\" read as \"range 150/600\""
+  },
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "any alignment",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 13
+    }
+   ],
+   "hit_points": 104,
+   "hit_dice": "16d8",
+   "strength": 11,
+   "dexterity": 16,
+   "constitution": 15,
+   "intelligence": 11,
+   "wisdom": 16,
+   "charisma": 11,
+   "proficiency_bonus": 3,
+   "challenge_rating": "6",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Shortsword",
+     "desc": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target.",
+     "attack_bonus": 6,
+     "damage": [
+      {
+       "damage_dice": "1d6+3",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Longbow",
+     "desc": "Ranged Weapon Attack: +6 to hit, range 150/600 ft., one target.",
+     "attack_bonus": 6,
+     "damage": [
+      {
+       "damage_dice": "1d8+3",
+       "damage_type": {
+        "index": "piercing"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Shortsword",
+       "count": 3,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Distant Strike: special ability",
+    "Ethereal Step: special ability",
+    "Planar Strike: special ability",
+    "Spellcasting: special ability"
+   ]
+  },
+  "fighter": "5e-tel-teukiira-ranger"
  },
  "dnd5e_creature|Xanathar's Enemies and Allies (5e, 3pp)|Tel’Teukiira Walker": {
   "sha256": "68b1c6729d3caff828843d633904f9d6dd44c0069302580c7da3b84fa34a31a3",

@@ -61,6 +61,34 @@ runs 112 of them (feat 104, epic_feat 8). Batch 1 read 120 queued rows:
   gap, or a source verdict for duplicate section-header titles and rows that
   are alternative class features rather than feats.
 
+### Corpus-translator pass, batch 2
+
+Batch 2 read the next 120 queued rows (mostly Epic Level Handbook rows with
+badly damaged OCR). 127 of the 1,386 rows now have a translation.
+
+* converted (4): Tome of Magic Supernatural Crusader (+1 insight on attack
+  and weapon damage against a foe with a supernatural ability, scope
+  condition), Complete Champion Battle Blessing (quicken at no slot cost on
+  paladin spells; the full-round-to-standard case is listed in omits), ELH Epic
+  Reputation (+4 Bluff, Diplomacy, Gather Information, Intimidate, Perform)
+  and ELH Epic Spell Penetration (+6 spell penetration, overlapping Spell
+  Penetration and Greater Spell Penetration: opt in this one alone);
+* no combat effect (9): Bonus Domain (both books), Augmented Alchemy, Epic
+  Endurance, Epic Leadership, Legendary Climber, Commander, Leaper and
+  Tracker;
+* needs an engine piece (107): bardic music, wild shape, combat focus,
+  natural weapon grants, energy resistance, Deflect Arrows, critical riders,
+  automatic metamagic and others, each with a specific gap. Rows that add an
+  alignment or enhancement damage rider or bypass DR stay blocked until the
+  owner rules on DR bypass.
+
+Damaged-row repairs: `translations.REPAIR` names, for a row whose own text is
+OCR damage, the same feat in a second scan (file, heading line, line count).
+`build --repair` stores that section in the private repair store
+(`private/source-repairs/codex_dnd35_feat.json`); the table keeps only the
+section's sha256 and place as the row's `repair` receipt, and the build stops
+if a REPAIR row has no stored repair for its current text.
+
 Run `python scripts/importers/codex_dnd35_feat.py gaps` for every gap reason
 with its count. The largest: spellcasting or manifesting modifiers (144),
 rows with no recognised combat mechanic (123), metamagic (87), no full text

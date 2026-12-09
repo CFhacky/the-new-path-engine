@@ -30,9 +30,9 @@ SECTIONS = ("Actions", "Bonus Actions", "Reactions", "Legendary Actions", "Lair 
 DICE = r"\d+d\d+(?:\s*[+-]\s*\d+)?"
 ATTACK = re.compile(
     r"(?P<kind>Melee or Ranged|Melee|Ranged)\s+(?P<wk>Weapon|Spell)\s+Attack"
-    r"(?P<cond>\s*\([^)]{0,40}\))?\s*[:.]\s*\+\s?(?P<bonus>\d+)\s+to\s+hit\s*,?(?P<rest>.*)",
+    r"(?P<cond>\s*\([^)]{0,40}\))?\s*[:.]\s*\+\s?(?P<bonus>\d+)\s+to\s+hit\s*(?P<alt>\([^)]{0,60}\))?\s*,?(?P<rest>.*)",
     re.S)
-HIT = re.compile(r"Hit\s*:?\s*(?P<avg>\d+)\s*\((?P<dice>" + DICE + r")\)\s*(?P<type>[a-z]+)\s+damage",
+HIT = re.compile(r"Hit\s*:?\s*(?P<avg>\d+)?\s*\((?P<dice>" + DICE + r")\)\s*(?P<type>[a-z]+)\s+damage",
                  re.S)
 PLUS = re.compile(r"\s*,?\s*plus\s+(?P<avg>\d+)\s*\((?P<dice>" + DICE + r")\)\s*(?P<type>[a-z]+)"
                   r"\s+damage", re.S)
@@ -45,6 +45,8 @@ CR_PROF = ((4, 2), (8, 3), (12, 4), (16, 5), (20, 6), (24, 7), (28, 8), (30, 9))
 
 
 def clean(text):
+    # A soft hyphen at a line break joins the word.
+    text = re.sub(r"\xad[ \t]*\n", "", text)
     text = (text.replace("�", "'").replace("’", "'").replace("‘", "'")
             .replace("\xad", "").replace("\xa0", " ").replace("−", "-")
             .replace("–", "-").replace("—", "-").replace("\t", " "))
@@ -183,6 +185,8 @@ def attack_action(name, usage, text):
                         "dc_value": int(dc[1]), "success_type": "none"}
     if m["cond"]:
         action["_note"] = f"{name}: attack is form-conditional"
+    if m["alt"]:
+        action["_note"] = f"{name}: alternative attack bonus {m['alt']} not applied"
     if usage:
         if usage_of(usage) is None:
             action["_note"] = f"{name}: qualifier ({usage}) not applied"
@@ -240,7 +244,7 @@ def multiattack_action(text, attacks):
                 break
         if count:
             parts.append((label, count))
-    total = re.search(rf"makes?\s+(?:up\s+to\s+)?({NUMS})\s+(?:(melee|ranged|weapon)\b\s*)?(?:at\s?tacks?|$)",
+    total = re.search(rf"makes?\s+(?:up\s+to\s+)?({NUMS})\s+(?:(melee|ranged|weapon)\b\s*)?(?:weapon\s+)?(?:at\s?tacks?|$)",
                       sentence)
     n = (int(total[1]) if total[1].isdigit() else NUM[total[1]]) if total else None
     note = None
@@ -267,6 +271,29 @@ def multiattack_action(text, attacks):
 attacks_avg = {}
 
 
+SCORE = re.compile(r"(?<![\d+\-])(\d{1,2})\s*\(\s*([+\-#]?)\s*(\d{1,2})\s*\)")
+
+
+def scores_after_header(body):
+    """The six scores after the STR ... CHA header, one per line or several
+    on one line ("11 (+0) 18 (+4) ..."). Each score whose printed modifier
+    reads as a number must agree with it, so a stray "(...)" is not taken."""
+    head = re.search(r"\bCHA\b(.*)", body, re.S)
+    if not head:
+        return []
+    out = []
+    for m in SCORE.finditer(head[1][:300]):
+        score = int(m[1])
+        if m[2] != "#" and (-1 if m[2] == "-" else 1) * int(m[3]) != (score - 10) // 2:
+            out = None
+            break
+        out.append(score)
+        if len(out) == 6:
+            return out
+    # Otherwise the earlier form: one score at the start of each line.
+    return re.findall(r"(?m)^[ ]*(\d{1,2})[ ]*\(", head[1][:300])
+
+
 def parse(fields, text):
     """(record, notes) for one Codex 5e creature row; record is None when the
     text holds no stat block."""
@@ -291,8 +318,7 @@ def parse(fields, text):
     if not hd:
         return None, ["source: hit dice not in the stat block"]
     rec["hit_dice"] = f"{hd[1]}d{hd[2]}"
-    listed = re.search(r"\bCHA\b(.*)", body, re.S)
-    listed = re.findall(r"(?m)^[ ]*(\d{1,2})[ ]*\(", listed[1][:300]) if listed else []
+    listed = scores_after_header(body)
     for k, (short, long_, _) in enumerate(SCORES):
         try:
             rec[long_] = int(fields[short])

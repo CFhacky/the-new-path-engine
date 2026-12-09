@@ -2146,12 +2146,34 @@
    "total_tb": 3,
    "armour": 0,
    "armour_locations": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Staff of Office",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 2,
+     "kind": "E",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "balanced",
+      "primitive"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "hand": {
+   "source": "PDF page 392 (text layer)",
+   "omitted": [
+    "psychic powers and ensorcelled ward not applied"
+   ]
   }
  },
  "wh40krp_adversary|black crusade core rulebook|scarab": {
@@ -2641,12 +2663,49 @@
    "total_tb": 4,
    "armour": 5,
    "armour_locations": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Anointed Plasma Pistol",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 8,
+     "kind": null,
+     "pen": 8,
+     "range": 40.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "maximal",
+      "other quality",
+      "proven"
+     ]
+    },
+    {
+     "name": "The Twice-Blessed Spear",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 10,
+     "kind": "R",
+     "pen": 12,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "balanced",
+      "force",
+      "other quality"
+     ]
+    }
+   ],
    "dodge": 20,
    "parry": 30,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "hand": {
+   "source": "PDF page 368 (text layer)",
+   "omitted": []
   }
  },
  "wh40krp_adversary|black crusade tome of blood|asphodel kroot warrior": {
@@ -3014,7 +3073,12 @@
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "unarmed_only": true
+  },
+  "hand": {
+   "source": "PDF page 47: Weapons: None",
+   "omitted": []
   }
  },
  "wh40krp_adversary|black crusade tome of blood|bloodthirster": {
@@ -5497,10 +5561,10 @@
     "fel": 41
    },
    "split_cells": [],
-   "wounds": 14,
+   "wounds": 12,
    "move": [
-    8.0,
-    16.0
+    7.0,
+    14.0
    ],
    "unnatural": {
     "s": null,
@@ -5513,12 +5577,47 @@
    "total_tb": 3,
    "armour": 4,
    "armour_locations": null,
-   "weapons": [],
-   "dodge": 20,
+   "weapons": [
+    {
+     "name": "Agoniser",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 7,
+     "kind": "R",
+     "pen": 6,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "flexible",
+      "shocking",
+      "tearing"
+     ]
+    },
+    {
+     "name": "Splinter pistol",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 2,
+     "kind": "R",
+     "pen": 3,
+     "range": 30.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "toxic"
+     ]
+    }
+   ],
+   "dodge": 10,
    "parry": 20,
    "swift_attack": true,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "hand": {
+   "source": "PDF page 96 (text layer)",
+   "omitted": []
   }
  },
  "wh40krp_adversary|black crusade tome of excess|concubine witch": {
@@ -5701,7 +5800,14 @@
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": true
+   "natural_armour": true,
+   "unarmed_only": true
+  },
+  "hand": {
+   "source": "row text: unarmed attacks only",
+   "omitted": [
+    "Unarmed: Toxic (2) not applied"
+   ]
   }
  },
  "wh40krp_adversary|black crusade tome of excess|death jester": {
@@ -7276,7 +7382,14 @@
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "unarmed_only": true
+  },
+  "hand": {
+   "source": "row text: nails only",
+   "omitted": [
+    "Unarmed: Hallucinogenic (3) poison not applied"
+   ]
   }
  },
  "wh40krp_adversary|black crusade tome of excess|somni": {
@@ -7365,12 +7478,93 @@
    "total_tb": 16,
    "armour": 30,
    "armour_locations": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Daemon claw",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 10,
+     "kind": "R",
+     "pen": 4,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "razor sharp"
+     ]
+    },
+    {
+     "name": "Mechanical claw",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 12,
+     "kind": "R",
+     "pen": 6,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "tearing",
+      "unwieldy"
+     ]
+    },
+    {
+     "name": "Harvester cannon",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 6,
+     "kind": "I",
+     "pen": 2,
+     "range": 180.0,
+     "single": false,
+     "melee": false,
+     "qualities": [
+      "devastating"
+     ]
+    },
+    {
+     "name": "Mawcannon gout fire",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 0,
+     "kind": "I",
+     "pen": 3,
+     "range": 45.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "devastating",
+      "spray",
+      "toxic"
+     ]
+    },
+    {
+     "name": "Mawcannon spittle fire",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "X",
+     "pen": 5,
+     "range": 210.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "blast",
+      "devastating",
+      "recharge",
+      "toxic"
+     ]
+    }
+   ],
    "dodge": 20,
    "parry": 20,
    "swift_attack": false,
    "lightning_attack": true,
    "natural_armour": false
+  },
+  "hand": {
+   "source": "PDF page 89 (text layer)",
+   "omitted": []
   }
  },
  "wh40krp_adversary|black crusade tome of excess|subjugator": {
@@ -7392,17 +7586,56 @@
    },
    "split_cells": [],
    "wounds": 108,
-   "move": null,
+   "move": [
+    11.0,
+    22.0
+   ],
    "unnatural": {
-    "s": null,
+    "s": [
+     "+",
+     6
+    ],
     "t": null,
     "ag": null
    },
    "total_tb": 16,
-   "armour": null,
+   "armour": 26,
    "armour_locations": null,
-   "weapons": [],
-   "dodge": null,
+   "weapons": [
+    {
+     "name": "Hellslicer claws",
+     "dice": 3,
+     "faces": 10,
+     "bonus": 11,
+     "kind": "R",
+     "pen": 4,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "razor sharp",
+      "tearing"
+     ]
+    },
+    {
+     "name": "Tormentor cannon",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 6,
+     "kind": "E",
+     "pen": 2,
+     "range": 180.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "other quality",
+      "proven",
+      "recharge",
+      "reliable"
+     ]
+    }
+   ],
+   "dodge": 0,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
@@ -7411,6 +7644,10 @@
   "repair": {
    "sha256": "88bc7abf67e1f531ad89c984363623d1294e0be96543bd2701720e1ea87399c8",
    "source": "Warhammer/40K Roleplay/Black Crusade/Rulebooks/Black Crusade - Tome of Excess.pdf page 90 (text layer)"
+  },
+  "hand": {
+   "source": "PDF page 90 (text layer)",
+   "omitted": []
   }
  },
  "wh40krp_adversary|black crusade tome of excess|troupe master": {
@@ -8111,12 +8348,62 @@
    "total_tb": 14,
    "armour": 54,
    "armour_locations": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Daemonblade",
+     "dice": 5,
+     "faces": 10,
+     "bonus": 19,
+     "kind": "E",
+     "pen": 12,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "warp weapon"
+     ]
+    },
+    {
+     "name": "Arm Spines",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 12,
+     "kind": "R",
+     "pen": 5,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "rending"
+     ]
+    },
+    {
+     "name": "Flamer arm",
+     "dice": 4,
+     "faces": 10,
+     "bonus": 9,
+     "kind": "E",
+     "pen": 6,
+     "range": 200.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "flame",
+      "other quality",
+      "recharge",
+      "spray"
+     ]
+    }
+   ],
    "dodge": 0,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "hand": {
+   "source": "PDF page 84 (text layer)",
+   "omitted": []
   }
  },
  "wh40krp_adversary|black crusade tome of fate|burning man": {
@@ -9126,12 +9413,31 @@
    "total_tb": 3,
    "armour": 3,
    "armour_locations": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Natural Weapons",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 4,
+     "kind": "R",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "primitive"
+     ]
+    }
+   ],
    "dodge": 10,
    "parry": null,
    "swift_attack": true,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "hand": {
+   "source": "row text",
+   "omitted": []
   }
  },
  "wh40krp_adversary|black crusade tome of fate|lady nepythys": {
@@ -9661,12 +9967,31 @@
    "total_tb": 5,
    "armour": 4,
    "armour_locations": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Natural Weapons",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 6,
+     "kind": "R",
+     "pen": 2,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": []
+    }
+   ],
    "dodge": 10,
    "parry": null,
    "swift_attack": true,
    "lightning_attack": false,
    "natural_armour": true
+  },
+  "hand": {
+   "source": "row text",
+   "omitted": [
+    "weapons the victim used not applied"
+   ]
   }
  },
  "wh40krp_adversary|black crusade tome of fate|raunek ka the holder of keys": {
@@ -9829,7 +10154,12 @@
    "parry": 0,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "unarmed_only": true
+  },
+  "hand": {
+   "source": "row text: fights unarmed",
+   "omitted": []
   }
  },
  "wh40krp_adversary|black crusade tome of fate|sorcerer technocrat bodyguard": {
@@ -10613,7 +10943,14 @@
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "unarmed_only": true
+  },
+  "hand": {
+   "source": "row text: Weapons: None",
+   "omitted": [
+    "chainglave carried only in the tabernacle not applied"
+   ]
   }
  },
  "wh40krp_adversary|dark heresy ascension|dire avenger exarch": {
@@ -10811,12 +11148,46 @@
    "total_tb": null,
    "armour": null,
    "armour_locations": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Ryza-pattern plasma pistol",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 6,
+     "kind": "E",
+     "pen": 6,
+     "range": 30.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "overheat"
+     ]
+    },
+    {
+     "name": "Ascended Antagonists Sword",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 8,
+     "kind": "E",
+     "pen": 6,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "balanced",
+      "power field"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "hand": {
+   "source": "PDF page 200 (text layer)",
+   "omitted": []
   }
  },
  "wh40krp_adversary|dark heresy ascension|herald of khorne": {
@@ -11461,7 +11832,12 @@
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "unarmed_only": true
+  },
+  "hand": {
+   "source": "row text: Weapons: None",
+   "omitted": []
   }
  },
  "wh40krp_adversary|dark heresy ascension|rothber sydom": {
@@ -11877,7 +12253,12 @@
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "unarmed_only": true
+  },
+  "hand": {
+   "source": "row text: Weapons: None",
+   "omitted": []
   }
  },
  "wh40krp_adversary|dark heresy ascension|venerable cal": {
@@ -13053,11 +13434,16 @@
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "unarmed_only": true
   },
   "repair": {
    "sha256": "a005c4d9374019a8de0e14cdf363dcef23b2b759bfd747fa1fb240833ca5e448",
    "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 339 (text layer)"
+  },
+  "hand": {
+   "source": "PDF page 339 (text layer)",
+   "omitted": []
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|combat servitor": {
@@ -15981,12 +16367,45 @@
    "total_tb": null,
    "armour": null,
    "armour_locations": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Knife",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 3,
+     "kind": "R",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "primitive"
+     ]
+    },
+    {
+     "name": "Stub automatic",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "I",
+     "pen": 0,
+     "range": 30.0,
+     "single": true,
+     "melee": false,
+     "qualities": []
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "hand": {
+   "source": "PDF page 346 (text layer)",
+   "omitted": [
+    "psychic powers not applied"
+   ]
   }
  },
  "wh40krp_adversary|dark heresy creatures anathema|ambull": {
@@ -16828,7 +17247,12 @@
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "unarmed_only": true
+  },
+  "hand": {
+   "source": "row text: Weapons: None",
+   "omitted": []
   }
  },
  "wh40krp_adversary|dark heresy creatures anathema|false men": {
@@ -20510,7 +20934,14 @@
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "unarmed_only": true
+  },
+  "hand": {
+   "source": "row text: no Weapons line, no weapon in Gear",
+   "omitted": [
+    "psychic powers not applied"
+   ]
   }
  },
  "wh40krp_adversary|dark heresy disciples of the dark gods|cryptos natural form": {
@@ -21321,12 +21752,33 @@
    "total_tb": 8,
    "armour": null,
    "armour_locations": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Claws",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 5,
+     "kind": "R",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "warp weapon"
+     ]
+    }
+   ],
    "dodge": 10,
    "parry": null,
    "swift_attack": true,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "hand": {
+   "source": "row text",
+   "omitted": [
+    "psychic powers not applied"
+   ]
   }
  },
  "wh40krp_adversary|dark heresy disciples of the dark gods|master zentos cyran": {
@@ -21360,12 +21812,29 @@
    "total_tb": null,
    "armour": 0,
    "armour_locations": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Sacrificial mono blade",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 4,
+     "kind": "R",
+     "pen": 2,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": []
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "hand": {
+   "source": "row text",
+   "omitted": []
   }
  },
  "wh40krp_adversary|dark heresy disciples of the dark gods|nahun grist": {
@@ -21773,7 +22242,14 @@
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "unarmed_only": true
+  },
+  "hand": {
+   "source": "row text: no weapon (psychic powers only)",
+   "omitted": [
+    "psychic powers not applied"
+   ]
   }
  },
  "wh40krp_adversary|dark heresy disciples of the dark gods|rakasya": {
@@ -22163,7 +22639,7 @@
      "bonus": 1,
      "kind": "E",
      "pen": 0,
-     "range": null,
+     "range": 15.0,
      "single": true,
      "melee": false,
      "qualities": [
@@ -22176,6 +22652,10 @@
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "hand": {
+   "source": "row text",
+   "omitted": []
   }
  },
  "wh40krp_adversary|dark heresy disciples of the dark gods|shroud master": {
@@ -23900,7 +24380,12 @@
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "unarmed_only": true
+  },
+  "hand": {
+   "source": "row text: Weapons: None",
+   "omitted": []
   }
  },
  "wh40krp_adversary|deathwatch core rulebook|commissar falco sander": {
@@ -25488,7 +25973,14 @@
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "unarmed_only": true
+  },
+  "hand": {
+   "source": "row text: no Weapons line, no weapon in Gear",
+   "omitted": [
+    "gear option (shield projector etc.) not applied"
+   ]
   }
  },
  "wh40krp_adversary|deathwatch mark of the xenos|ethereal": {
@@ -29755,7 +30247,12 @@
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "unarmed_only": true
+  },
+  "hand": {
+   "source": "row text: Weapons: None",
+   "omitted": []
   }
  },
  "wh40krp_adversary|deathwatch the jericho reach|biovore": {
@@ -29895,12 +30392,72 @@
    "total_tb": null,
    "armour": null,
    "armour_locations": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Astartes Bolter",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "X",
+     "pen": 5,
+     "range": 100.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "tearing"
+     ]
+    },
+    {
+     "name": "Astartes Bolt Pistol",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "X",
+     "pen": 5,
+     "range": 30.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "tearing"
+     ]
+    },
+    {
+     "name": "Combat Blade",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 18,
+     "kind": "R",
+     "pen": 2,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": []
+    },
+    {
+     "name": "Crozius Arcanum",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 23,
+     "kind": "E",
+     "pen": 7,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "balanced",
+      "power field"
+     ]
+    }
+   ],
    "dodge": 0,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "hand": {
+   "source": "PDF page 79 (text layer)",
+   "omitted": []
   }
  },
  "wh40krp_adversary|deathwatch the jericho reach|epistolary zadkiel": {
@@ -31636,25 +32193,65 @@
    },
    "split_cells": [],
    "wounds": 95,
-   "move": null,
+   "move": [
+    7.0,
+    14.0
+   ],
    "unnatural": {
-    "s": null,
-    "t": null,
+    "s": [
+     "+",
+     5
+    ],
+    "t": [
+     "+",
+     5
+    ],
     "ag": null
    },
    "total_tb": 10,
-   "armour": null,
+   "armour": 6,
    "armour_locations": null,
-   "weapons": [],
-   "dodge": null,
+   "weapons": [
+    {
+     "name": "Razor-sharp beak",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 10,
+     "kind": "R",
+     "pen": 12,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": []
+    },
+    {
+     "name": "Grasping talons",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 16,
+     "kind": "R",
+     "pen": 2,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": []
+    }
+   ],
+   "dodge": 10,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": true
   },
   "repair": {
    "sha256": "1231c2f8e57c80a0625af31aedaf1924df4469f44e4bd525b5f78130e154a926",
    "source": "Warhammer/40K Roleplay/Only War/Rulebooks/Only War - Enemies of the Imperium.pdf page 16 (text layer)"
+  },
+  "hand": {
+   "source": "PDF page 16 (text layer)",
+   "omitted": [
+    "Flyer (20), Brutal Charge (10) not applied"
+   ]
   }
  },
  "wh40krp_adversary|only war enemies of the imperium|archon": {
@@ -32731,18 +33328,53 @@
    },
    "split_cells": [],
    "wounds": 12,
-   "move": null,
+   "move": [
+    9.0,
+    18.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
-    "ag": null
+    "ag": [
+     "+",
+     3
+    ]
    },
    "total_tb": 3,
-   "armour": null,
+   "armour": 3,
    "armour_locations": null,
-   "weapons": [],
-   "dodge": null,
-   "parry": null,
+   "weapons": [
+    {
+     "name": "Hellglaive",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 8,
+     "kind": "R",
+     "pen": 3,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "razor sharp"
+     ]
+    },
+    {
+     "name": "Splinter pods",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 2,
+     "kind": "R",
+     "pen": 3,
+     "range": 75.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "toxic"
+     ]
+    }
+   ],
+   "dodge": 0,
+   "parry": 0,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
@@ -32750,6 +33382,12 @@
   "repair": {
    "sha256": "3be6af856d8affc6245d53447221c89a7e04613fb7f3b3724cca6819377c10ab",
    "source": "Warhammer/40K Roleplay/Only War/Rulebooks/Only War - Enemies of the Imperium.pdf page 90 (text layer)"
+  },
+  "hand": {
+   "source": "PDF page 90 (text layer)",
+   "omitted": [
+    "skyboard flight not applied"
+   ]
   }
  },
  "wh40krp_adversary|only war enemies of the imperium|incubus": {
@@ -33148,16 +33786,34 @@
    },
    "split_cells": [],
    "wounds": 16,
-   "move": null,
+   "move": [
+    8.0,
+    16.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
    "total_tb": 3,
-   "armour": null,
+   "armour": 0,
    "armour_locations": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Ripping beak",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 8,
+     "kind": "R",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "tearing"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
@@ -33167,6 +33823,10 @@
   "repair": {
    "sha256": "59a3881a1b54baeedeab9217225819e4fa8b0c7517592fd8a58f7061766406b1",
    "source": "Warhammer/40K Roleplay/Only War/Rulebooks/Only War - Enemies of the Imperium.pdf page 102 (text layer)"
+  },
+  "hand": {
+   "source": "PDF page 102 (text layer)",
+   "omitted": []
   }
  },
  "wh40krp_adversary|only war enemies of the imperium|kroot mercenary": {
@@ -33556,12 +34216,34 @@
    "total_tb": 3,
    "armour": 4,
    "armour_locations": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Medusae visor",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 0,
+     "kind": "E",
+     "pen": 2,
+     "range": 20.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "other quality",
+      "recharge"
+     ]
+    }
+   ],
    "dodge": 10,
    "parry": 0,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "hand": {
+   "source": "PDF page 81 (text layer)",
+   "omitted": [
+    "Eyeburst not applied"
+   ]
   }
  },
  "wh40krp_adversary|only war enemies of the imperium|meganob": {
@@ -35069,7 +35751,12 @@
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "unarmed_only": true
+  },
+  "hand": {
+   "source": "row text: no Weapons line, no weapon in Gear",
+   "omitted": []
   }
  },
  "wh40krp_adversary|rogue trader core rulebook|ebon geist": {
@@ -36117,7 +36804,14 @@
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "unarmed_only": true
+  },
+  "hand": {
+   "source": "row text: no Weapons line",
+   "omitted": [
+    "optional inbuilt laspistol not applied"
+   ]
   }
  },
  "wh40krp_adversary|rogue trader core rulebook|void pirate captain": {
@@ -37889,7 +38583,12 @@
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "unarmed_only": true
+  },
+  "hand": {
+   "source": "row text: Weapons and Armour: None",
+   "omitted": []
   }
  },
  "wh40krp_adversary|rogue trader stars of inequity|apex predator": {
@@ -42825,12 +43524,31 @@
    "total_tb": 10,
    "armour": 9,
    "armour_locations": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Implanted mono-blades",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 15,
+     "kind": "R",
+     "pen": 4,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "tearing"
+     ]
+    }
+   ],
    "dodge": 0,
    "parry": null,
    "swift_attack": true,
    "lightning_attack": true,
    "natural_armour": false
+  },
+  "hand": {
+   "source": "row text",
+   "omitted": []
   }
  },
  "wh40krp_adversary|rogue trader the koronus bestiary|runtherd": {
@@ -44846,13 +45564,78 @@
    "unnatural": {
     "s": null,
     "t": null,
-    "ag": null
+    "ag": [
+     "x",
+     3
+    ]
    },
    "total_tb": 3,
    "armour": 6,
    "armour_locations": null,
-   "weapons": [],
-   "dodge": null,
+   "weapons": [
+    {
+     "name": "Blast pistol",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 7,
+     "kind": "X",
+     "pen": 20,
+     "range": 20.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "felling",
+      "proven"
+     ]
+    },
+    {
+     "name": "Agoniser lash",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 10,
+     "kind": "E",
+     "pen": 6,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "flexible",
+      "shocking",
+      "tearing"
+     ]
+    },
+    {
+     "name": "Husk blade",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 8,
+     "kind": "R",
+     "pen": 7,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "balanced",
+      "felling"
+     ]
+    },
+    {
+     "name": "Eldar plasma grenades",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 8,
+     "kind": "E",
+     "pen": 4,
+     "range": 12.0,
+     "single": null,
+     "melee": false,
+     "qualities": [
+      "blast",
+      "shocking"
+     ]
+    }
+   ],
+   "dodge": 10,
    "parry": null,
    "swift_attack": true,
    "lightning_attack": true,
@@ -44861,6 +45644,12 @@
   "repair": {
    "sha256": "f85cee59a85bdee67b6ccc32ad8ae2e5cbc48247ac64b61987ab6ac47ca51c47",
    "source": "Warhammer/40K Roleplay/Rogue Trader/Rulebooks/Rogue Trader - The Soul Reaver.pdf page 120 (text layer)"
+  },
+  "hand": {
+   "source": "PDF page 120 (text layer)",
+   "omitted": [
+    "shadow field not applied"
+   ]
   }
  },
  "wh40krp_adversary|rogue trader the soul reaver|archon zaergarn kul": {

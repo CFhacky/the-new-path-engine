@@ -260,6 +260,17 @@ class Conversion(unittest.TestCase):
         self.assertEqual(gap("gurps3e_item", "GURPS Magic Items 3 (3e)", "Hell Razor"),
                          "needs primitive: armor divisor (DR halved; base weapon varies)")
 
+    def test_batch2_verdicts(self):
+        gap = lambda fam, book, name: g.codex_gap("gurps 3e", fam, book, name)  # noqa: E731
+        self.assertEqual(gap("gurps3e_spell", "GURPS Grimoire (3e)", "Slow Time"),
+                         "needs primitive: time rate change in an area")
+        self.assertEqual(gap("gurps3e_spell", "GURPS Magic (3e)", "Shapeshift Others"),
+                         "needs primitive: alternate form")
+        self.assertTrue(gap("gurps3e_spell", "GURPS Magic (3e)", "Odor")
+                        .startswith("source: no combat rule in the text ("))
+        self.assertTrue(gap("gurps3e_spell", "GURPS Grimoire (3e)", "Presence")
+                        .startswith("source: reaction rolls only ("))
+
     def test_gaps_are_named(self):
         with self.assertRaises(g.Unsupported) as ctx:
             g.compile_spell("Choke", skill=12)
