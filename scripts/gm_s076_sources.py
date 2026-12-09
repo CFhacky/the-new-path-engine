@@ -314,15 +314,66 @@ def required_s076_project_reads():
     authority_roles = ("campaign_router", "lane_router", "resume_router", "knowledge_propagation")
     return {
         "pages": {role: PAGES[role] for role in authority_roles},
-        "follow": ("Use the Resume Router's linked Arik — Avernus child, then its Snapshot authority links "
-                   "for the named post-S076 recovery boot and recovered S076 record. Supply the frozen "
-                   "boundary, no Phase 0 rerun and no date advance, source links, S076 played events, "
-                   "mechanics, roles, knowledge and exact next opening. Read the historical boot or "
-                   "previous close only if a fact needed here is not superseded."),
-        "readback": ("Call private Notion fetch and query_data_sources, then send pages keyed by URL, "
-                     "and named triggers and deferred SQL results. Use original tool data or exact "
-                     "Notion text excerpts with url, title, text and complete_section=true, retaining "
-                     "all the links and headings on which the recovery depends."),
+        "follow": ("Use the Resume Router's linked Arik — Avernus child. From that card's original "
+                   "Snapshot authority paragraph, open the two named S076 sources."),
+        "readback": ("Use this project's private Notion fetch and query_data_sources tools. Return all "
+                     "seven page excerpts and both complete SQL replies together as source_readback. "
+                     "Copy each required paragraph or section verbatim, including original headings "
+                     "and link markup. A page URL in the outer map does not replace its link inside "
+                     "the source paragraph. Keep other rows and sections out of the compact excerpts."),
+        "readback_contract": {
+            "page_count": 7,
+            "shape": {
+                "pages": {
+                    "keys": "Exact URLs of the seven fetched pages",
+                    "values": {"url": "Same exact URL", "title": "Original Notion title",
+                               "text": "Required verbatim Notion excerpts", "complete_section": True},
+                },
+                "triggers": "Entire trigger_register SQL result, including results, data_source_ids and has_more",
+                "deferred": "Entire deferred_dice SQL result, including results, data_source_ids and has_more",
+            },
+            "page_excerpts": {
+                "campaign_router": {
+                    "url": PAGES["campaign_router"],
+                    "keep": ["The paragraph under The New Path containing the Campaign Lane Router link."],
+                    "link_targets": [PAGES["lane_router"]],
+                },
+                "lane_router": {
+                    "url": PAGES["lane_router"],
+                    "keep": ["The Trigger Register link paragraph", "The S076 Hell Day Skyreach row",
+                             "The Exact-freeze resume surface paragraph containing the Campaign Resume Router link"],
+                    "link_targets": [TRIGGER_URL, PAGES["resume_router"]],
+                },
+                "resume_router": {
+                    "url": PAGES["resume_router"],
+                    "keep": ["The complete literal <page url=...>Arik — Avernus ...</page> child under Current lanes."],
+                    "child_label_prefix": "Arik — Avernus",
+                },
+                "avernus_card": {
+                    "from": {"role": "resume_router", "child_label_prefix": "Arik — Avernus"},
+                    "keep": ["EXACT LIVE FREEZE", "Snapshot authority including both S076 links",
+                             "Run Arik, Mode A resume, including the Phase 0 and date prohibitions"],
+                    "link_targets_from_source": ["POST-S076 RECOVERY BOOT", "S076 — RECOVERED CANON CLOSE"],
+                },
+                "recovery_boot": {
+                    "from": {"role": "avernus_card", "link_label_contains": "POST-S076 RECOVERY BOOT"},
+                    "keep": ["Exact scene boundary", "Mode A — Continue S076 before formal close",
+                             "First scene requirements", "Prohibitions"],
+                },
+                "s076_record": {
+                    "from": {"role": "avernus_card", "link_label_contains": "S076 — RECOVERED CANON CLOSE"},
+                    "keep": ["4. Played events", "5. Bound mechanical results",
+                             "6. Character, NPC, and organization deltas",
+                             "7. Knowledge and dramatic-irony state at the stop", "8. Threat and clock deltas",
+                             "11. Exact next opening state"],
+                    "include": "All subsections and their bodies for these numbered sections.",
+                },
+                "knowledge_propagation": {
+                    "url": PAGES["knowledge_propagation"],
+                    "keep": ["PURPOSE", "WHEN TO CREATE A PROPAGATION ENTRY", "HOW TO READ (Session Open Protocol)"],
+                },
+            },
+        },
         "trigger_register": {
             "url": TRIGGER_URL, "mode": "sql", "data_source_urls": [f"collection://{TRIGGERS}"],
             "query": (

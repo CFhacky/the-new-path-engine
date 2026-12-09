@@ -217,9 +217,29 @@ class S076SourcesTests(unittest.TestCase):
                 self.assertEqual(out["writes"], 0)
                 self.assertFalse(out["advances_time"])
 
+    def test_page_payload_still_requires_literal_campaign_to_lane_link(self):
+        fixture = project_fixture()
+        lane_ref = PAGES["lane_router"]
+        self.assertIn(f"]({lane_ref})", fixture["pages"][PAGES["campaign_router"]]["text"])
+        fixture["pages"][PAGES["campaign_router"]]["text"] = "Campaign Lane Router is the source."
+        self.assertIn(lane_ref, fixture["pages"])
+        result = read_s076_project_sources(fixture)
+        self.assertFalse(result["complete"])
+        self.assertIn("does not link the Campaign Lane Router", result["errors"][0]["reason"])
+
     def test_public_plan_uses_only_reads_and_native_schemas(self):
         plan = required_s076_project_reads()
         self.assertEqual(plan["trigger_register"]["data_source_urls"], [f"collection://{TRIGGERS}"])
         self.assertEqual(plan["deferred_dice"]["data_source_urls"], [f"collection://{DD_SOURCE}"])
         self.assertTrue(plan["trigger_register"]["query"].startswith("SELECT "))
         self.assertTrue(plan["deferred_dice"]["query"].startswith("SELECT "))
+        self.assertEqual(plan["readback_contract"]["page_count"], 7)
+        self.assertEqual(set(plan["readback_contract"]["shape"]), {"pages", "triggers", "deferred"})
+        excerpts = plan["readback_contract"]["page_excerpts"]
+        self.assertEqual(len(excerpts), 7)
+        self.assertEqual(excerpts["campaign_router"]["link_targets"], [PAGES["lane_router"]])
+        self.assertEqual(excerpts["lane_router"]["link_targets"], [TRIGGER_URL, PAGES["resume_router"]])
+        self.assertEqual(excerpts["avernus_card"]["from"], {"role": "resume_router",
+                                                           "child_label_prefix": "Arik — Avernus"})
+        self.assertEqual(excerpts["recovery_boot"]["from"]["role"], "avernus_card")
+        self.assertEqual(excerpts["s076_record"]["from"]["role"], "avernus_card")

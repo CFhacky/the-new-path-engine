@@ -14,8 +14,11 @@ from .gm_workflow_skills import SURFACE_MASTER, load_workflow_skills
 CONTEXT = {"universe": "Universe 2", "lane": "Arik–Hell", "id": "S076"}
 CLOCK = "Hell Day"
 OPEN_PHASE = "Session open"
-AT_CHECKPOINT = re.compile(r"\b(?:s\s*076|arik|skyreach|avernus|gorge)\b", re.I)
-ORDINARY_PREP = re.compile(r"\b(?:resume|recover|recap|check|prepare|debrief|ready|next\s+(?:scene|beat)|where\s+(?:are|were|did)\s+we)\b", re.I)
+AT_CHECKPOINT = re.compile(r"\b(?:s\s*076|skyreach|avernus)\b", re.I)
+RECOVERY_INTENT = re.compile(
+    r"\b(?:resume|recover|recap|debrief|next\s+(?:scene|beat)|where\s+(?:are|were|did)\s+we)\b", re.I,
+)
+ARIK_RECOVERY = re.compile(r"\b(?:held|checkpoint|triggers?|can speak for|landing)\b", re.I)
 OTHER_LANE = re.compile(r"\b(?:s\s*(?!076\b)\d{3}|shi[’']?van|span\s+lane|three[ -]teeth\s+skerry)\b", re.I)
 MARKUP = re.compile(r"<[^>]+>")
 NUMBERED = re.compile(r"^(?:\d+[.)]\s+|[-*]\s+)")
@@ -25,9 +28,10 @@ DEFERRED_RECEIPT_FIELDS = ("Subject", "Status", "Trigger Condition", "Result", "
 
 def matches_s076_recovery(request: str) -> bool:
     """Recognize a request about the recovery without a tool name or a task ID."""
-    return (isinstance(request, str) and bool(request.strip()) and len(request) <= 4000
-            and not OTHER_LANE.search(request)
-            and bool(AT_CHECKPOINT.search(request) or ORDINARY_PREP.search(request)))
+    if not isinstance(request, str) or not request.strip() or len(request) > 4000 or OTHER_LANE.search(request):
+        return False
+    return bool(AT_CHECKPOINT.search(request) or RECOVERY_INTENT.search(request)
+                or (re.search(r"\barik\b", request, re.I) and ARIK_RECOVERY.search(request)))
 
 
 def _plain(value):

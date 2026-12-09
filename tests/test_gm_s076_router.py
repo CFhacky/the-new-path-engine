@@ -133,6 +133,10 @@ class S076RouterTests(unittest.TestCase):
         self.assertEqual(self.route("Resume Arik’s S081 encounter.")["status"], "outside_scope")
         self.assertFalse(self.calls)
 
+    def test_generic_check_does_not_select_the_recovery(self):
+        self.assertEqual(self.route("Check the weight of Arik's equipment.")["status"], "outside_scope")
+        self.assertFalse(self.calls)
+
     def test_project_readback_is_not_attributed_to_the_service_credential(self):
         bundle = fixture_bundle()
         bundle["reads"] = [{"method": "Project Notion query", "url": CLOSE}]
