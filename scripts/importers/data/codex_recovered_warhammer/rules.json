@@ -35,6 +35,18 @@
   ],
   "gap": "needs primitive: skill, utility or out-of-combat benefit (Charm test audience multiplied by ten)"
  },
+ "wfrp_mutation|WFRP: Night's Dark Masters -- Lost Bloodlines|Call Sandstorm": {
+  "sha256": [
+   "fa83f6ea808f9617d7d3a191177248316abc423f5afa075499f7096ed8def42c"
+  ],
+  "gap": "needs primitive: area that bars missile weapons (sandstorm, 100-yard diameter, -20% Perception Tests inside)"
+ },
+ "wfrp_mutation|WFRP: Night's Dark Masters -- Lost Bloodlines|Dust to Dust": {
+  "sha256": [
+   "6b7e0df3b28db7fbffd5ed78e07fe3f3b538fa4fec0fd0614ac39c9dfd78b6bf"
+  ],
+  "gap": "needs primitive: dust form (Ethereal and Hoverer Traits, once per day)"
+ },
  "wfrp_mutation|WFRP: Tome of Corruption|Addiction": {
   "sha256": [
    "d05957befae8114336156d28ec414092a75e7117db36da871396e7f79e9a9257",
@@ -151,10 +163,25 @@
   ],
   "gap": "no combat rule: descriptive or roleplaying effect"
  },
+ "wfrp_mutation|WFRP: Tome of Corruption|Brightly Patterned Skin": {
+  "sha256": [
+   "452cf92589b872e142e2d472543048df44adc0a5ec6288b5f5c98f33b9bc4fc2",
+   "80327a4df1fc08d2b5056f6a32b9ee50e66992d4688bfd0df0e585823044461b"
+  ],
+  "gap": "no combat rule: descriptive or roleplaying effect",
+  "repair": "export text runs into the Blood Substitution table; pattern table read from the book OCR (Tome of Corruption p.34)"
+ },
  "wfrp_mutation|WFRP: Tome of Corruption|Burning Body": {
   "sha256": [
    "09917e6e5deb6e1ee3f3339e84ea08ecef783f3b3721df398bc2bd910bc4cbc1",
    "6beeb821e5a4bb480564638b6ad44fe1e240328ac8d9f8da5c74928841a55590"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Centauroid": {
+  "sha256": [
+   "8484149f4278a17775384a830e25aac355680ce4771ca523a639c73f1882ea61",
+   "b5e626df433cf7774e323fa8ce49042dbd58a91d8efc696eb7b6b5c9072cf4e4"
   ],
   "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
  },
@@ -163,6 +190,12 @@
    "31d6f49ffac5d6ee8bee2068efa5994abf66db10fb9aa080a82a6f32ee5da982"
   ],
   "gap": "needs primitive: re-roll of the starting characteristic profile"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Chaos Armour": {
+  "sha256": [
+   "00e00e85e20fa214c9d6666ea41df248684a9e7391641e69f7842fde6c142824"
+  ],
+  "gap": "source: rule given in another chapter (Chaos Armour, Chapter XIV)"
  },
  "wfrp_mutation|WFRP: Tome of Corruption|Chaos Mutation": {
   "sha256": [
@@ -173,6 +206,13 @@
    "cfb1cf4812aa9b372a6541be0c8f098887ede8353911d2277edc123271708b3c"
   ],
   "gap": "needs primitive: random mutation table roll (grants another mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Chaos Organ": {
+  "sha256": [
+   "1321d75045e71b7112c0e27b100e9dea3a8c3c89be73bd9ad89c3f6a4c2af39d",
+   "1d1efbb3533aab206f0c322bb95ee6d2ecc381352840502de9ba132d4b260814"
+  ],
+  "gap": "needs primitive: WFRP secondary characteristic (Wounds +2 per gain)"
  },
  "wfrp_mutation|WFRP: Tome of Corruption|Chaos Spawn": {
   "sha256": [
@@ -192,6 +232,44 @@
    "7340595abe27c1806e183ccd5626e78b813bbc681d59e214fa419e2a61d3a364"
   ],
   "gap": "needs primitive: granted Chaos Weapon with rolled properties (Chapter XIV)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Chaos Were": {
+  "sha256": [
+   "300475aeedc30f9a01b3289ab87503d3d38c7efa49757b38a7f9e160b977e84d",
+   "a109a1bf702ff196dadc6ca887fc1cee4bc4818ba8cd19b533cc388f83fbffaa"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Cloud of Flies": {
+  "sha256": [
+   "15a4c7d934a39118c2fb172770622a736415ae358dbf1c73e3962c08d61f78a6",
+   "d60860e182d75fd9aaa9b0a0ae6c6a7a24df0f4c3b31fbb4742273cb08244f86"
+  ],
+  "gap": "needs primitive: d100 penalty on opponents' melee Weapon Skill Tests (-10%)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Cowardice": {
+  "sha256": [
+   "161e31c3ad402f7de0c5602de549cd808c2d3b08f35b29411c8fca55c7b2d4b9",
+   "c093e455e18f561ffd6790a0c0e032515e99e4050eceadeeb38ec934250cfc24"
+  ],
+  "gap": "needs primitive: Will Power Test before each melee attack (Cowardice)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Cross-Breed": {
+  "sha256": [
+   "40fc5623f58911b227ddf05a676876364cf03c5d475ffebbb8ae639d1179a205",
+   "4dadfd614f6080491c893f1b1d8c4beaf38839e90470ea37c9b9a4b1d7258865",
+   "ba1dd4fbc8151764fdc7f1ec6df09936f9b709ff25d303054656a316594bf42e",
+   "d85248a34ca4b51e988534c61ea6dbd6d2a4503b95bfe4ccbde4d11c14768646"
+  ],
+  "gap": "needs primitive: profile averaged with a Fleshhound's (Chapter XVIII) and a granted Gift (Face of a Fleshhound)",
+  "repair": "export text cut by the Daemon Princes sidebar; rule read from the book OCR (Tome of Corruption p.172)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Crossbreed": {
+  "sha256": [
+   "61e59b1c3e41d35ec77eee9bf8fb43eba3d2c01aa7e078400d7016b7b5864ec8",
+   "f3965fa6f56eaa50167cd7ba9f3f84f53174c205d0e8a108309af3ce5d8e30a6"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
  },
  "wfrp_mutation|WFRP: Tome of Corruption|Crown of Flesh": {
   "sha256": [
@@ -241,11 +319,55 @@
   ],
   "gap": "source: rule given in another chapter (Daemonic Names, Chapter XVIII p.239)"
  },
+ "wfrp_mutation|WFRP: Tome of Corruption|Dimensional Instability": {
+  "sha256": [
+   "63ef6bc6839dd8efa078bc838f8722c164854f44d1d62f15effe51419dd5505c",
+   "e3e80a23e39c3d849eb89201c9f133f5921a751b2f132afe80d25075382c3b4a"
+  ],
+  "gap": "needs primitive: banishment on a failed Will Power Test (a round wounded in melee without wounding back)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Duplication": {
+  "sha256": [
+   "614bd1b43e6fb7fbb72b5eb3827544b3051e6644b32d7b13457bcba38d6b28e6",
+   "c80fcbeada5d95387870ea20123a75e5e59324ce0a661267cc30b38715e6266e"
+  ],
+  "gap": "needs primitive: duplicate character splitting off half the Wounds"
+ },
  "wfrp_mutation|WFRP: Tome of Corruption|Ecstatic Duplication": {
   "sha256": [
    "850b318794f4b07828992776a13c95df9027201bb7298573179216ba1ad6b731"
   ],
   "gap": "needs primitive: summon on the bearer's death (Blue Horrors)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Elastic Limbs": {
+  "sha256": [
+   "30649eda912a666f488581622f710732e8f8c784f460d71ed195d9c0e516363f",
+   "df5b64aa1640b110339f9f7e81d503e403a499494633dd9fbd7177c1001e2699"
+  ],
+  "gap": "needs primitive: rolled melee reach extension (1d10 x 2 yards per round, hits only the arms)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Ensnaring Tongue": {
+  "sha256": [
+   "96d436798aa334dc5d33b975930c6c2e9f37e3b4c6c69aa5ac540da4f694f36e"
+  ],
+  "gap": "needs primitive: grapple on a ranged hit, with a Strength-Test drag (6 yards)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Evil Eye": {
+  "sha256": [
+   "48f4121ccadd372b11f3fc5ac47d8aa4c75ceddb9900736de5ff0746114c9d21",
+   "5dadb9b50e258aed444062f1a095be7f2be4adb76e710563ebcffa5b4196dc06"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Extra Ear": {
+  "sha256": [
+   "7edc53871d407a1169a67e38bfa7553054801dfb5610c12de04ca2b45a345b11",
+   "8d63582deb493c4aaf923cab903c60b0b34f7bc6ea98bf6d8d36d4a8fcc3a06e",
+   "e1b557dfbcf6ceb2cb3737c89583f13308ecec03bbbbba2d4e8500cac58aab10",
+   "e8545d653fc4382dba38fd0e0e695cb5aaf21135f611ef9aef73f17e96a88353",
+   "fc51dd05e5ac0ea8683395dd713f75581163669596e2f6f6e14e6657780c329e"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (Acute Hearing Talent: hearing Perception Tests)"
  },
  "wfrp_mutation|WFRP: Tome of Corruption|Extra Fingers or Toes": {
   "sha256": [
@@ -267,11 +389,83 @@
   ],
   "gap": "needs primitive: WFRP secondary characteristic (Movement) in two of the three rolled forms"
  },
+ "wfrp_mutation|WFRP: Tome of Corruption|Extra Limb": {
+  "sha256": [
+   "2285ba0b8d0b919c30e98c687aff2240f336293d814d5d61cd9457cb0cc46260",
+   "2702504f35e76f11d100db89070924d8989f147d39004a202fa102cb227f30dc",
+   "9424bbdad536cb91a92d6ffde347a55d9d3268f3cd9e4005ad7e04637ee65f75",
+   "ad87c334212e298b56be79e33f19c757cad9601e9e0e247d7bef684001d25fce",
+   "f8d658c8393d5b9600cc7112bee03e44df904c2e3ec2cbf1f96a656e920c4134"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Extra Mouth": {
+  "sha256": [
+   "1447d3f3ebac2e5eda9438e00b78c33d109500b21505c5041ef5abc3a98e0b6e",
+   "1ae3ef38729d49b5ae6b956d2523d7c98c75c345cebfef2bb48afae75351ae7e",
+   "97d565c939965233cb7a2e7d038d2b3acc2620be2871cc75dae78c255c4a4644",
+   "d8e50e074991ff19c03664f2d949b7239ea2ea14ae5a7ad10347e061a2e76ac4",
+   "de1e5fc9104b913fda78be88f94712b0d838d68cbb3a4c887769248e04550cdf"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Extra Nose": {
+  "sha256": [
+   "067c3f0305cb0218b9a37bd3ca6c44c04ed0e92870458370136adb8ee2c3d5a5",
+   "16a4844903bc17bcf2378dba10f1a32adaa0fd1901719b221083a0e6d8c263b6",
+   "20751f53555c24bb64dd6dd4a889beaff9e38b53911eb436a713f59d564148db",
+   "56766f3e7fc48e662b9ccb544e08a17c351438dde2393ad11a39376c83f1a4ab",
+   "6f258a1fe5f8fefa783940985088a2563771f5f2b25da0e34c3f1b88323a990d"
+  ],
+  "gap": "source: Fear points cell not a single number"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Face of a Beast": {
+  "sha256": [
+   "1da7343d5f1555d11e8ca656523680a05982bb90ff0595e13c592db05b6cca7d"
+  ],
+  "gap": "needs primitive: paralysis on a failed Toughness Test after a natural-weapon hit (1d10 rounds), Unsettling Talent"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Face of a Bloodletter": {
+  "sha256": [
+   "45c370487f1b3988ee4dc9347e55e1c6c05622ecbcc87e5f856eeeeb12e5f414"
+  ],
+  "gap": "needs primitive: grants another mutation (Poisonous Bite) and the Unsettling Talent"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Face of a Daemonette": {
+  "sha256": [
+   "1ad0b3b57f7d60dd870ed90912647a1584c48658431bb81c9baa183bba7d7f29"
+  ],
+  "gap": "no combat rule: descriptive or roleplaying effect"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Face of a Fiend": {
+  "sha256": [
+   "237ed6c5c9144ecc520ddd457dde86afe7275cd4bcfd118770658e6829f8e360"
+  ],
+  "gap": "needs primitive: Bewilder condition on a failed Toughness Test after a lick attack (1d10 hours)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Face of a Fleshhound": {
+  "sha256": [
+   "de86ae0d5edf660c327d8b460b4524b6cefcd74e59772ebd1ed736a818e61a4c"
+  ],
+  "gap": "needs primitive: grants another mutation (Poisonous Bite)"
+ },
  "wfrp_mutation|WFRP: Tome of Corruption|Face of a Juggernaut": {
   "sha256": [
    "1edc80074d05c0ac73d993a2508022faf76b545e7624917af2267397db516ba3"
   ],
   "gap": "needs converter: mutation Armour Points on one location (Head) merged into the bearer's armour record"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Face of a Keeper of Secrets": {
+  "sha256": [
+   "636e6d636cf60daa6d761ba57303d26f2812554822ea801b711531668af38422"
+  ],
+  "gap": "needs primitive: Fear or Terror (Frightening Talent)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Face of a Lord of Change": {
+  "sha256": [
+   "296f24202236a46c4dff0388c3fbcdda114b9479ab0bdd73865e265c5dabb718"
+  ],
+  "gap": "needs primitive: Fear or Terror (Frightening Talent)"
  },
  "wfrp_mutation|WFRP: Tome of Corruption|Familiar": {
   "sha256": [
@@ -279,6 +473,39 @@
    "740ee415961bc2e863bc930e3c07a9e2b30c285fe552dea09877cf26882d5595"
   ],
   "gap": "source: rule given in another chapter (Daemonic Familiars, Chapter XVII)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Flaming Arm": {
+  "sha256": [
+   "bd31058cc803cc1b5bba29378265ecf2a5606c5f84fc9cca93752921a53fcba7"
+  ],
+  "gap": "needs converter: mutation states two attacks (Natural Weapons bite and a 12-yard fire ball of three Damage 3 hits)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Foetid Touch": {
+  "sha256": [
+   "1f2ceaaa83c312bfd87f9f03ee8cfc0eedd7d8a98daa8cc9426adaab48773676",
+   "f1dad6beb18da7124b137e21c34e59ac7f40c20b226b3d40679f441184403f38"
+  ],
+  "gap": "needs primitive: disease (The Galloping Trots, spread through touched food)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Foul Stench": {
+  "sha256": [
+   "84bf658f402def0d70a1069d4bfb854f375714acec82958c7a8e6681ac1fec80",
+   "b8f714eef7cc8fe50e0b34687c6196dffefbf140707a3ba0f973336e18196add"
+  ],
+  "gap": "needs primitive: d100 penalty on the Weapon Skill Tests of everyone within 2 yards (-5%)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Frenzy": {
+  "sha256": [
+   "02baa5939b1120b36cb6d34f4f617bfb61fa1d3f20c2adb4752bee93351abd22",
+   "3cc79df4b4e0fa055377fb2eb4dc895f59bb3973af1d5597f384c62badd56449"
+  ],
+  "gap": "needs primitive: WFRP talent grant (Frenzy)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Gift of Magic": {
+  "sha256": [
+   "dbc91d37a6907966dd174b008e33b15cd73c2522b3bd5bf6164aa4557b0c2d32"
+  ],
+  "gap": "needs primitive: WFRP secondary characteristic (Magic +1 per gain)"
  },
  "wfrp_mutation|WFRP: Tome of Corruption|Gift of the Gods": {
   "sha256": [
@@ -293,6 +520,35 @@
    "d9d15c7007d42ae6b21dd56db3a5623afd19bd58ea48f6341932725bd6a31817"
   ],
   "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Hand of Tzeentch": {
+  "sha256": [
+   "b5c8a310f1e4f813135c64e40059df7a90ae3fba5e8d426200885d0478432fb1"
+  ],
+  "mutation": {
+   "dr": 0,
+   "attack": {
+    "strength_bonus": true,
+    "bonus": 0
+   },
+   "characteristics": []
+  },
+  "omitted": [
+   "the hand can no longer wield anything; further gains change another hand"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Headless": {
+  "sha256": [
+   "b95c45f9be0c5b3c860d5a36312b8695ad7b8e81031efd578c963fe44aa8ca3e",
+   "ee98a3a30cd13895c60d70ceebd826e8f436bbac36fd93e259bc60bdddd4136d"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Hide of Nurgle": {
+  "sha256": [
+   "5825347c9a8496cadbf06940dbd0b0b8b73e589b3541f28b6856ec900555870f"
+  ],
+  "gap": "needs primitive: d100 penalty on opponents' melee Weapon Skill Tests (-10% per gain) and no natural healing"
  },
  "wfrp_mutation|WFRP: Tome of Corruption|Horns": {
   "sha256": [
@@ -311,6 +567,29 @@
  "wfrp_mutation|WFRP: Tome of Corruption|Horns of Slaanesh": {
   "sha256": [
    "5127f86b34b4ff0fe502c59d5dc1ca3a06ead2c4b6f92af6755e28c649c25267"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Hunchback": {
+  "sha256": [
+   "8e6899605d1070bd67497a3d5b617e9e14137ee17fa2a1768fdc6efe64424612",
+   "c940fb1de2befbdf7dd5dad7b1bfa93bb3ddb76d8623247a21a2bfa64c8fef88"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Hypnotic Gaze": {
+  "sha256": [
+   "9809bee2d13ab0cad12315aa29675b226cb12a7d6134bc7a003225b625cdb484",
+   "9efdc79fb4bf300cdc52349440f64d324734eac57e4465835b5cc296de03c9b0",
+   "bca7f64c0b9084fd7ce1f34ef4a639d140cedf8d0049f1dacc5e14da0911d088"
+  ],
+  "gap": "needs primitive: gaze that holds the target without actions while maintained (Will Power Test each round)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Illusion of Normality": {
+  "sha256": [
+   "71a96b44b2c964c97ce10514c90c1d43e0eb6da9d0a967326c78a66195c4f015",
+   "9e1f6e6f1a6dfe2a41e8a418ebd81a3942bcda2849d9e6be10a26710c48bb744",
+   "b7a6514f22653d476c3d3a9e61de224e1b23c9b990855a751b7ec37db4e0e2da"
   ],
   "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
  },
@@ -344,6 +623,20 @@
   ],
   "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
  },
+ "wfrp_mutation|WFRP: Tome of Corruption|Irrational Hatred": {
+  "sha256": [
+   "2085bc68f46e30b40126c95e63a3bf7fba38ec7d4c823bc6a1f002e0249707d7",
+   "40b8b5b45c02613c1e4876e3d985f9badaff3ea27888bff070b850d85f5dbd58"
+  ],
+  "gap": "needs primitive: WFRP talent grant (Frenzy on meeting a rolled hated subject)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Large Ears": {
+  "sha256": [
+   "10df4dd59411a05c24ee40f2e7568a05ec237201acf996f241393d2f7b034700",
+   "74ed2ffe521d9fe567d41edc1ae26b65a10a7cb56a6ca105ff4836b7d7f32da9"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (Acute Hearing Talent: hearing Perception Tests)"
+ },
  "wfrp_mutation|WFRP: Tome of Corruption|Limb Loss": {
   "sha256": [
    "0ba600f4d9026a6962bbb3ac60a6bc36541e08f85bee8447c40e20d57048023b",
@@ -352,11 +645,138 @@
   ],
   "gap": "needs primitive: lost limb effects (WFRP p.134), rolled location"
  },
+ "wfrp_mutation|WFRP: Tome of Corruption|Long Nose": {
+  "sha256": [
+   "6240973efe343681c6d0d3b8287c3ab2274245369c4e70b731efd1987379fba0",
+   "afef01837a3cc8c116299103ea45c820aa49305eaa663df3228a786577006e66"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+10% scent Perception Tests, Follow Trails Skill)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Long Spines": {
+  "sha256": [
+   "81ea98b967433db9674d23198fa8333b3892ab76fe04338427461e86274f7a69",
+   "c80cb7cfd8d0c5bd16e9534a226a2a8ecc32fe6eb4ccf6f047914ee85d29f16c"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Magic Immune": {
+  "sha256": [
+   "bc7e47449dcb0685ad357d2ed50d9a9f8dc9e313bb6790079ee2ae0cbfb1ca2c",
+   "d2f8d96186f4f5fc902fb185ca324da79afc778d7183c80bed44c3dc02256cda"
+  ],
+  "gap": "needs primitive: immunity to spells of named WFRP lores (Petty, Lesser, Arcane Lore)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Magic Resistant": {
+  "sha256": [
+   "98c6ef8ebcd470f9ad812b2940414b6a23008ee259b72640731bc3e7696c184c",
+   "e69849d883c79183a764d225f41bb00fd17da0396a569397fb79304beca752c8"
+  ],
+  "gap": "needs primitive: d100 bonus on Will Power Tests against magic (+20%)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Magic of Tzeentch": {
+  "sha256": [
+   "bc4b66c2b79abbc4925d73a50d5c2f47edcb072a0573870984262cf65eb4dc57"
+  ],
+  "gap": "needs primitive: granted magic item holding a GM-chosen spell (Casting Roll of three dice)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Malign Sorcerer": {
+  "sha256": [
+   "6425c622e5ce3d4874774dcb27432f68668c04f680adb10a8aaa3eb22836dd3c",
+   "b11fa3eab03c26995cd8447c97a00b11ccdd3586f1acea9bca537a3c71402c3c"
+  ],
+  "gap": "needs primitive: WFRP secondary characteristic (Magic +1)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Mane of Hair": {
+  "sha256": [
+   "105209796b51f23ef89df271a2e6c5391e2a5296005851ce5c7bdd092aae243b",
+   "bda75391a81df4308ba5a4ea5fccd77866f4fc42e513301219996a302ac15dd5"
+  ],
+  "gap": "needs primitive: armour restriction (no helmet except Chaos Armour)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Manic Fighter": {
+  "sha256": [
+   "2bfc8f3773b406a6a2fba5ab2859f8da70d8614bc8998121698df655426e4d34",
+   "e854a73e151df00b729dd6858fed89f61b1e32b14df311d9a2ca116db978a70d"
+  ],
+  "gap": "needs primitive: WFRP talent grant (Frenzy on a failed Will Power Test on meeting anyone)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Mark of Khorne": {
+  "sha256": [
+   "d1ca78f8af66251621321232f69f129acb72932ae2f885b21fe9ed09517b76d7"
+  ],
+  "gap": "needs primitive: grants another mutation and a suit of Chaos Armour (Chapter XIV)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Mark of Nurgle": {
+  "sha256": [
+   "7f2c16f0422cd8d1c00d69056c4ab79a2d5707dd0d8f9e051f225545e1bd8d25"
+  ],
+  "gap": "needs primitive: grants another mutation (random roll)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Mark of Slaanesh": {
+  "sha256": [
+   "7418510a6b3aa3bbb69c860ad12094fabde3f79e006c022f7b75d9d806080b7c"
+  ],
+  "gap": "needs primitive: grants another mutation (random roll)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Mark of Tzeentch": {
+  "sha256": [
+   "1897ee57e1fc5b10ef26edfc82779da2bf736311da2664c1f85ceac4cebaae57"
+  ],
+  "gap": "needs primitive: grants 1d10/2 further mutations (random roll)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Mechanoid": {
+  "sha256": [
+   "0177e19966101eb08e993bc2c2845b6ad8b0b79cde6f85c6f0b907d3e96ab90c",
+   "29e1e5edef160cce3c8fe43ca381f6e239325c3931a3aa4b41fff442c3bb856c"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Metal Body": {
+  "sha256": [
+   "5e1b249b4bd087fab25c9872a798ea358232fa603747cc6efceb15dec466892a",
+   "7d262171569ed9ce0bf0976a1e8f0edb726fc415d6cbbc24d5836f698b9c3ef8"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Midnight Skin": {
+  "sha256": [
+   "3d698952442a2d78342f8670c736957246c0e033b59dc000b42e8fa2727c36eb",
+   "67c19b9f7f9abc9b2e04eeedc5722b897aa32f4e41c38967eed23643cf4039c8"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
  "wfrp_mutation|WFRP: Tome of Corruption|Might of Chaos": {
   "sha256": [
    "5faaac96817398a0c04b157488aff65d96edb0f7c51ef5e3acae328c8d1c648e"
   ],
   "gap": "needs converter: player-distributed characteristic points (1d10 total, at most half in one)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Mindless": {
+  "sha256": [
+   "ad9fd24e66d8d9545b38ce258dc91542b2f95fa0f42aec48657c8eba1864e045",
+   "ae43fe68b065e39e53f1ff02c276fca98c1337101ed7e15749cdfac3d0e8a9ab",
+   "d47dc4c5091222f11240a6b99b06e276a5fc4f12587ff0ddf9c4e73b7c594408"
+  ],
+  "gap": "needs primitive: obeys spoken commands of any spellcaster (Intelligence falls to 0)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Multiplication": {
+  "sha256": [
+   "056de0a7251925c5a8824fc8946ccd9d935a22d0baa0846791e8d6f5e9e5605f",
+   "6e6ff4b27601259f16dfa59ccfcbe9c5ff75edf98516236f6907d2fbc328a587"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Musk": {
+  "sha256": [
+   "f06ef09f592d9f11a0b697cc694cfa36894f1335530034e8a8553149177083f4"
+  ],
+  "gap": "needs primitive: compelled approach and hold (Will Power Test, 8 yards, +2 yards per gain)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Musk of Hate": {
+  "sha256": [
+   "f02e408938024d1020ed24cf949651f4347a66e92cfdb191388a6f26ede16673"
+  ],
+  "gap": "needs primitive: WFRP talent grant (Frenzy) and forced Frenzy on adjacent creatures (1d10 rounds)"
  },
  "wfrp_mutation|WFRP: Tome of Corruption|Neiglish Rot": {
   "sha256": [
@@ -369,6 +789,12 @@
    "3bf1086fd7806ae0e95f11e31332be53438e88f1ecf862aef8ebd960b07734c2"
   ],
   "gap": "source: rule given in another chapter (Daemonic Familiars, Chapter XVII)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Nurgling Infestation": {
+  "sha256": [
+   "bdd4515a062635f5afa2d598b147b4d97b87244ea862e13bd00b9c68582ba7e3"
+  ],
+  "gap": "needs primitive: granted companions (1d10 Nurglings per gain join melee; profile in Chapter XVIII)"
  },
  "wfrp_mutation|WFRP: Tome of Corruption|Overgrown Body Part": {
   "sha256": [
@@ -412,6 +838,20 @@
    "becoming a Chaos Spawn when a reduced characteristic reaches 0% (a sheet outside the fight)"
   ]
  },
+ "wfrp_mutation|WFRP: Tome of Corruption|Pin Head": {
+  "sha256": [
+   "d67fa17c05ae158640d065a3753499feea652b5934337cda4837cdf34dab6bb7",
+   "db74d41002a6bf45ba03d7a31fc677085c0c1edb2591a7eda541fc66ff9205ef"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Pincer Hand": {
+  "sha256": [
+   "3d50def2fe00f2e4c725cc25666c7401fae34fda8b40dbd43d1f11d7d9824566",
+   "4997714cdc339e8063d75bf410257c1e5acc097683d298cdd4dd8805dee9735b"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
  "wfrp_mutation|WFRP: Tome of Corruption|Plague": {
   "sha256": [
    "314011f8afd6b96f498b5b0aaa747104a341045bdc292ef3897ca3d48afa7852"
@@ -424,6 +864,34 @@
    "c91f05d69861883b1e0d4586ebfa5d759cee102ccd0fc4992e8b545be64608b5"
   ],
   "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Pointed Head": {
+  "sha256": [
+   "9e41bf619c54920be1c94bd0e7fae44f99821b885f4f8771b09468cd6f5f12bf",
+   "a61bc7ad15f25f1b886549887b7d8461ddd7019a620821d25564de95f508f60a"
+  ],
+  "mutation": {
+   "dr": 0,
+   "attack": null,
+   "characteristics": [
+    {
+     "k": "int",
+     "least": -10,
+     "most": -1,
+     "repeat": false
+    }
+   ]
+  },
+  "omitted": [
+   "only specially made headgear, at twice the price (Chaos Armour excepted)"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Powerful Legs": {
+  "sha256": [
+   "5c5db165cf4dd05faf8ba8cdbf539b0d038771e24ab63ee0e8f371a65c484167",
+   "9afd982fc2920bae6c547dd0d651aa608d21a0579f5d4ac9f6435b362db426bd"
+  ],
+  "gap": "needs primitive: senses, climbing or non-combat movement (leap distance from Movement and Strength Bonus)"
  },
  "wfrp_mutation|WFRP: Tome of Corruption|Prehensile Tail": {
   "sha256": [
@@ -457,11 +925,42 @@
   ],
   "gap": "needs primitive: WFRP secondary characteristic (Movement) and loss of weapon use"
  },
+ "wfrp_mutation|WFRP: Tome of Corruption|Razor-Edged Tail": {
+  "sha256": [
+   "dccfe05f1fe347958c17e361e4d16133164ccd05442e22fc5196a2aa4b5950c8"
+  ],
+  "mutation": {
+   "dr": 0,
+   "attack": {
+    "strength_bonus": true,
+    "bonus": 0
+   },
+   "characteristics": []
+  },
+  "omitted": [
+   "further gains pass to a member of the retinue"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Rearranged Face": {
+  "sha256": [
+   "2bb5e925d8f9ca2cdf650d4e2452956a69e062a5d0a284c8a38594416a549b73",
+   "9f694968d2df24624e78cd0808cb9dcafaf506d7bbf59d2789a5b3a0400450ca"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
  "wfrp_mutation|WFRP: Tome of Corruption|Reckoning of Tzeentch": {
   "sha256": [
    "a1ebf9f36ad7250940c7a48fb61cd606474e728b303d53abf53a2ef0d6a151bf"
   ],
   "gap": "needs primitive: random mutation table roll (grants another mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Regeneration": {
+  "sha256": [
+   "788e8a8078fbb0032815bba668ef5dac7090e980733e2c3d7d3a3b10467e898e",
+   "b8b45fcad053ded039049c07465b7ecc281ed3580ca6224411a71ce778347990",
+   "c95a70be21cea1c197b24539798ba9a1cddce3ecc88637c42f64d4a2f5824afd"
+  ],
+  "gap": "needs primitive: grants another mutation (Regeneration)"
  },
  "wfrp_mutation|WFRP: Tome of Corruption|Rotting Flesh": {
   "sha256": [
@@ -469,6 +968,26 @@
    "763eb48fdc03b70d927e3fec0a0197229e7e87759b96a3a172d32792ec2f02d3"
   ],
   "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Sadomasochist": {
+  "sha256": [
+   "2f89b647fe7e052946d42335ce541d4a3981221e2a1daa6487e4ddd392a95842"
+  ],
+  "gap": "needs primitive: d100 test bonus triggered by dealing or taking a Wound (+10% S, T, WP for 1d10 rounds)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Scorpion Tail": {
+  "sha256": [
+   "d163f991d8446231d004a8d71e48fc75a5b9f19712b32a1c5453063de064abef",
+   "f9f93894ab48ae14c56e62f435c9a0e9a2e8a3119fea01cdfec461e761fa0cfd"
+  ],
+  "gap": "needs primitive: Fear points toward Fear and Terror (mutation)"
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Sensory Loss": {
+  "sha256": [
+   "8bef76e47cff6112c8f187c2f183b8326f5089f10a98f7ffc6e0d30d9fc8dac1",
+   "ca90f581caef6d2101c14ed4abb7837d57a776ead9c8d69a7de118ac6228a836"
+  ],
+  "gap": "needs primitive: rolled sense loss with automatic test failures (Sensory Loss table)"
  },
  "wfrp_mutation|WFRP: Tome of Corruption|Shrink": {
   "sha256": [
