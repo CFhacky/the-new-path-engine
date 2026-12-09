@@ -52,13 +52,15 @@ d100 and d20 is applied, because none is ratified):
 Rows the patterns above do not read were translated by hand from each row's
 text and committed in data/codex_recovered_warhammer/rules.json as
 ``{"<family>|<book>|<name>": {"sha256": [...], <one of> "mutation" | "weapon"
-| "tests" | "gap", "omitted", "note"}}`` (no book text; the sha256 list holds
-the digest of every export row of that identity). A hand entry overrides the
-patterns only while every row's text still has a listed digest: "mutation" is
-the parsed form parse_mutation returns, "weapon" the parsed form of a weapon
-row (a 40K range in metres, "range_m", becomes the four-times maximum),
-"tests" the [stat, value] list of an unconditional d100 test modifier, and
-"gap" the row's verdict (a missing primitive, a source fault, or a no-combat
+| "tests" | "armour" | "gap", "omitted", "note"}}`` (no book text; the sha256
+list holds the digest of every export row of that identity). A hand entry
+overrides the patterns only while every row's text still has a listed digest:
+"mutation" is the parsed form parse_mutation returns, "weapon" the parsed form
+of a weapon row (a 40K range in metres, "range_m", becomes the four-times
+maximum), "tests" the [stat, value] list of an unconditional d100 test
+modifier, "armour" the armour record of an armour row whose description
+states no fight rule beyond its table cells (the side-rule screen reads
+words such as "only" or "bonus" in its prose), and "gap" the row's verdict (a missing primitive, a source fault, or a no-combat
 verdict that scripts/importers/noncombat.py reads).
 
 Everything else gets the first source rule the engine cannot express, per
@@ -163,7 +165,7 @@ def available():
 # Hand translations (data/codex_recovered_warhammer/rules.json)
 # --------------------------------------------------------------------------
 
-HAND_KINDS = ("mutation", "weapon", "tests", "gap")
+HAND_KINDS = ("mutation", "weapon", "tests", "armour", "gap")
 HAND_KEYS = set(HAND_KINDS) | {"sha256", "omitted", "note", "repair", "of"}
 
 
@@ -1213,7 +1215,7 @@ def compile_row(row, *, attack=None, strength_bonus=None, gains=1, rolls=None):
     if entry is not None:
         if "gap" in entry:
             raise Unsupported(entry["gap"])
-        if ("mutation" in entry) != (k == "mutation"):
+        if ("mutation" in entry) != (k == "mutation") or ("armour" in entry and k != "armour"):
             raise ValueError("hand entry kind does not fit the row: " + row["name"])
     if k == "mutation":
         return _mutation(row, attack, strength_bonus, gains, rolls)
@@ -1247,6 +1249,14 @@ def compile_row(row, *, attack=None, strength_bonus=None, gains=1, rolls=None):
                              no_engine_effect=[q for q in parsed["kept"] if q not in APPLIED],
                              omitted=omitted, **extra)
     if k == "armour":
+        if entry is not None and "armour" in entry:
+            record = dict(entry["armour"])
+            card = dict(dr=armour_dr(record), armour=record)
+            sys.path.insert(0, str(ROOT / "scripts"))
+            from abilities import validate_armour
+
+            validate_armour(card)
+            return card, receipt(row, kind="armour", hand=True, omitted=entry.get("omitted", []))
         record = _armour(row)
         return dict(dr=armour_dr(record), armour=record), receipt(row, kind="armour")
     if row["fam"] == "wh40krp_forcefield":
