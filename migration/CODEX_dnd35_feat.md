@@ -105,6 +105,27 @@ A to C).
   favored enemy, wild shape, bardic music and others, each with a specific
   gap. Alignment-DR rows stay blocked until the owner's DR-bypass ruling.
 
+### Corpus-translator pass, batch 4
+
+Batch 4 read the next 120 queued rows (feats C to D).
+
+* converted (4 table rules): PHB2 Crossbow Sniper (damage bonus of half the
+  Dexterity bonus with the chosen crossbow), Complete Arcane Collegiate
+  Wizard (+2 Knowledge (arcana); extra spells known in omits), Dragon Magic
+  Draconic Senses (Listen, Search and Spot bonus equal to the draconic feats
+  held; senses in omits) and Races of the Dragon Draconic Arcane Grace (an
+  arcane slot given up before a save for a bonus equal to its level);
+* engine built-in (2): SRD Cleave (roster cleave) and Combat Reflexes (extra
+  attacks of opportunity) run from the qualified feat;
+* no combat effect (6): Disable Device and Open Lock, identifying creatures,
+  breaking objects in a rage, bonus feat selection, disguising spellcasting
+  and spells known. Where the noncombat text screen still holds a row,
+  noncombat.py leaves it gapped;
+* needs an engine piece (108): reserve feats, essentia, wild shape, turn
+  undead uses, tactical feats, teamwork, combat focus, descriptor saves,
+  attacks of opportunity, spell-triggered effects and others, each with a
+  specific gap.
+
 Damaged-row repairs: `translations.REPAIR` names, for a row whose own text is
 OCR damage, the same feat in a second scan (file, heading line, line count).
 `build --repair` stores that section in the private repair store

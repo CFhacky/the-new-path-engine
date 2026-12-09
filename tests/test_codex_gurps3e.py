@@ -54,9 +54,9 @@ class Tables(unittest.TestCase):
         for k, e in rules.items():
             self.assertRegex(e["sha256"], r"^[0-9a-f]{64}$", k)
             self.assertLessEqual(set(e), {"sha256", "gap", "spell", "weapon", "casts", "defense",
-                                          "armor", "params"}, k)
-            self.assertTrue(("gap" in e) != bool({"spell", "weapon", "casts", "defense", "armor"}
-                                                 & set(e)), k)
+                                          "armor", "heal", "params"}, k)
+            self.assertTrue(("gap" in e) != bool({"spell", "weapon", "casts", "defense", "armor",
+                                                  "heal"} & set(e)), k)
 
     @unittest.skipUnless(HAVE_EXPORT, "private Codex export not on this machine")
     def test_receipts_match_the_export(self):
@@ -291,6 +291,23 @@ class Conversion(unittest.TestCase):
                         .startswith("source: no combat rule in the text ("))
         self.assertEqual(gap("gurps3e_spell", "GURPS Magic (3e)", "Weaken"),
                          "needs primitive: damage to objects (inanimate objects only)")
+
+    def test_batch4_items(self):
+        # Halitosis Tankard: "Swing+1 crushing damage" (sw 1d at ST 10).
+        rules, rec = g.compile_item("Halitosis Tankard", st=10)
+        eff = rules["Halitosis Tankard"]["effects"][0]
+        self.assertEqual((eff["dice"], eff["bonus"]), ("1d6", 1))
+        # Maelstrom: +3 to effective skill on a bastard sword, no damage bonus.
+        _, rec = g.compile_item("Maelstrom", st=10)
+        self.assertEqual(rec["puissance"], 0)
+        self.assertIn("Accuracy +3 to weapon skill (fold into attack)", rec["omitted"])
+        # Healing Grass heals 1d.
+        rules, rec = g.compile_item("Healing Grass")
+        self.assertEqual(rules["Healing Grass"]["effects"], [dict(op="heal", value="1d6")])
+        gap = lambda name: g.codex_gap("gurps 3e", "gurps3e_item", "GURPS Magic Items 1 (3e)",  # noqa: E731
+                                       name)
+        self.assertTrue(gap("Goldbow").startswith("needs primitive: removal from the fight"))
+        self.assertTrue(gap("Mapmaker").startswith("source: no combat rule in the text ("))
 
     def test_gaps_are_named(self):
         with self.assertRaises(g.Unsupported) as ctx:
