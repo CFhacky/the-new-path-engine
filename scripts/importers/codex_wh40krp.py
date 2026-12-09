@@ -767,7 +767,7 @@ def focus(wp, pr, modifier):
 
 
 FUNCTIONS = {"threshold": threshold, "focus": focus, "feet": lambda m: idioms.feet(m),
-             "half": lambda x: x // 2}
+             "half": lambda x: x // 2, "min": min}
 
 
 TEMPLATE_DICE = re.compile(r"^=\{(.+?)\}d(\d+)(?:\{(.+?)\})?$")
@@ -817,7 +817,7 @@ def instantiate(value, params):
 # psyker with Willpower 40, a Space Marine-grade sheet).
 SAMPLE = dict(pr=3, wp=40, ws=40, bs=40, sb=4, tb=4, wpb=4, wsb=4, bsb=4, accuracy=4,
               dice="2d10", bonus=6, max_range=100, kind="fear", skill="awareness", ag=40, agb=4,
-              per=40, perb=4, t=40, s=40, fel=40, felb=4, intb=4)
+              per=40, perb=4, t=40, s=40, fel=40, felb=4, intb=4, sense="sight")
 
 
 def _validate(rule, pools=()):
