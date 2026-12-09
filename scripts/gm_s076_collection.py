@@ -27,7 +27,7 @@ MAX_BATCH_BYTES = 128_000
 MAX_LAST_ERROR_BYTES = 8_192
 TTL_SECONDS = 20 * 60
 COMPLETED_TTL_SECONDS = 10 * 60
-SKILL_PAGE_CHARACTERS = 18_000
+SKILL_PAGE_CHARACTERS = 48_000
 REPORT_MAX_CHARACTERS = 18_000
 BOUNDARY = {"writes": 0, "rolls": 0, "time_advanced": False, "played": False, "scope": "gm_only"}
 
@@ -214,10 +214,10 @@ class RecoveryCollections:
             }} if self._delivery(entry, total)["next_skill_cursor"] is not None else None,
             "omitted_detail": ["Full source-page procedure bodies", "Played-event subsection bodies",
                                "Detailed deferred rows", "Skill content (available through skill_cursor)"],
-            "next_step": "Read skill_cursor starting at next_skill_cursor and follow each returned next_cursor "
-                         "until all_text_delivered is true. Read every content segment in full, not only counts "
-                         "or hashes, and apply those original instructions before "
-                         "using this preparation. This projection authorizes no campaign action.",
+            "next_step": "All original skill text has been delivered. Read every delivered content segment "
+                         "in full, not only counts or hashes, and apply those original instructions before "
+                         "using this preparation. Delivery does not certify reading or application. "
+                         "This projection authorizes no campaign action.",
         }
         # Bound projection size without truncating a source sentence or pretending
         # that omitted detail is the complete canonical result.
@@ -238,35 +238,45 @@ class RecoveryCollections:
                              "source_reads": report["source_reads"],
                              "next_call": report["next_call"],
                              "projection": "This bounded index omits the large scene report. Original sources are linked; "
-                                           "the full canonical receipt remains available by token-only read.",
+                                           "the unchanged full canonical receipt remains available for explicit diagnostic reading.",
                              "next_step": report["next_step"]})
         return _receipt(report)
 
-    def _skill_text(self, token, entry, prepared, cursor):
+    def _skill_text(self, token, entry, prepared, cursor=None, *, advance=False):
         manifest, files, total = _skill_manifest(prepared)
-        if (not isinstance(cursor, int) or isinstance(cursor, bool) or cursor < 0 or cursor >= total
+        if advance:
+            cursor = self._delivery(entry, total)["next_skill_cursor"]
+        if not (advance and cursor is None) and (
+                not isinstance(cursor, int) or isinstance(cursor, bool) or cursor < 0 or cursor >= total
                 or cursor % SKILL_PAGE_CHARACTERS):
             return _receipt({"status": "invalid_request", "error": "invalid_skill_cursor"})
-        end = min(total, cursor + SKILL_PAGE_CHARACTERS)
+        end = min(total, cursor + SKILL_PAGE_CHARACTERS) if cursor is not None else None
         segments = []
-        for record, content in zip(manifest, files):
-            first, last = max(cursor, record["stream_start"]), min(end, record["stream_end"])
-            if first < last:
-                start_offset, end_offset = first - record["stream_start"], last - record["stream_start"]
-                segments.append(record | {"start_offset": start_offset, "end_offset": end_offset,
-                                           "content": content[start_offset:end_offset]})
-        entry.setdefault("delivered_pages", set()).add(cursor)
+        if cursor is not None:
+            for record, content in zip(manifest, files):
+                first, last = max(cursor, record["stream_start"]), min(end, record["stream_end"])
+                if first < last:
+                    start_offset, end_offset = first - record["stream_start"], last - record["stream_start"]
+                    segments.append(record | {"start_offset": start_offset, "end_offset": end_offset,
+                                               "content": content[start_offset:end_offset]})
+            entry.setdefault("delivered_pages", set()).add(cursor)
         delivery = self._delivery(entry, total)
-        return _receipt({"status": "skill_text", "prepared_receipt_sha256": prepared["receipt_sha256"],
-                         "cursor": cursor, "end_cursor": end, "characters": end - cursor,
-                         "segments": segments, **delivery, "next_cursor": delivery["next_skill_cursor"],
-                         "next_call": {"tool": "route_campaign_recovery", "arguments": {
-                             "scope": entry["scope"], "request": entry["request"],
-                             "source_readback": {"recovery_id": token, "skill_cursor": delivery["next_skill_cursor"]},
-                         }} if delivery["next_skill_cursor"] is not None else None,
-                         "next_step": "Read every content segment in full, not only counts or hashes. Follow "
-                                      "next_cursor until all_text_delivered is true, then apply the complete original "
-                                      "instructions. Delivery coverage does not certify host reading or application."})
+        result = {"status": "prepared" if delivery["all_text_delivered"] else "reading_skills",
+                  "source_preparation_status": "prepared", "workflow_complete": delivery["all_text_delivered"],
+                  "recovery_id": token, "prepared_receipt_sha256": prepared["receipt_sha256"],
+                  "cursor": cursor, "end_cursor": end, "characters": end - cursor if cursor is not None else 0,
+                  "segments": segments, **delivery, "next_cursor": delivery["next_skill_cursor"],
+                  "next_call": {"tool": "route_campaign_recovery", "arguments": {
+                      "scope": entry["scope"], "request": entry["request"],
+                      "source_readback": {"recovery_id": token, "skill_cursor": delivery["next_skill_cursor"]},
+                  }} if delivery["next_skill_cursor"] is not None else None,
+                  "next_step": "Read every content segment in this reply in full, not only counts or hashes. "
+                               "Execute next_call in this turn while workflow_complete is false; source preparation "
+                               "alone is not a completed workflow. Apply all original skill instructions before "
+                               "using the terminal report. Delivery coverage does not certify host reading or application."}
+        if delivery["all_text_delivered"]:
+            result["report"] = self._prepared_report(token, entry, prepared)
+        return _receipt(result)
 
     def _progress(self, token, entry):
         tasks, _ = _plan(entry["packet"])
@@ -297,11 +307,13 @@ class RecoveryCollections:
                           "add_original_results_at": [task["submit_as"] for task in remaining[:2]]},
             "after_prepared": {"tool": "route_campaign_recovery", "arguments": {
                 "scope": entry["scope"], "request": entry["request"],
-                "source_readback": {"recovery_id": token, "read_prepared_report": True},
-            }, "purpose": "Call this bounded reader even if the final large tool response hits an output limit: "
-                           "the completed token remains available. Then read every skill_cursor content segment "
-                           "in full, not only counts or hashes, until all original text has been delivered. "
-                           "Read and apply it before continuing; the reader reports prepared only after validation."},
+                "source_readback": {"recovery_id": token},
+            }, "purpose": "The final source submission automatically returns the first original skill-text tranche. "
+                           "Read every segment in full and execute its next_call until workflow_complete is true. "
+                           "Only the final tranche includes the terminal report. This token-only call continues "
+                           "the first tranche not yet emitted; no separate compact-report call is needed. "
+                           "If a reply was truncated or lost, retry its explicit skill_cursor instead of treating "
+                           "service delivery coverage as reading. Source preparation alone does not complete the workflow."},
             "next_step": "Read next_reads now and submit their complete original results together with recovery_id. "
                          "One part also works. Stay within batch_limits; split oversized batches without shortening any source. "
                          "Do not copy previously collected sources again. Continue in this turn until prepared. "
@@ -400,9 +412,11 @@ class RecoveryCollections:
             if (entry["scope"], entry["request"]) != (scope, request):
                 return _receipt({"status": "invalid_request", "error": "recovery_token_mismatch"})
             if entry["result"] is not None:
-                if "read_prepared_report" in submission or "skill_cursor" in submission:
+                if {"read_prepared_report", "skill_cursor", "read_full_prepared"} & submission.keys():
+                    if set(submission) == {"recovery_id", "read_full_prepared"} and submission["read_full_prepared"] is True:
+                        return json.loads(entry["result"])
                     if set(submission) == {"recovery_id", "read_prepared_report"} and submission["read_prepared_report"] is True:
-                        return self._prepared_report(token, entry, json.loads(entry["result"]))
+                        return self._skill_text(token, entry, json.loads(entry["result"]), advance=True)
                     if set(submission) == {"recovery_id", "skill_cursor"}:
                         return self._skill_text(token, entry, json.loads(entry["result"]), submission["skill_cursor"])
                     return _receipt({"status": "invalid_request", "error": "invalid_prepared_read"})
@@ -412,12 +426,12 @@ class RecoveryCollections:
                     identical_retry = False
                 if set(submission) != {"recovery_id"} and not identical_retry:
                     return _receipt({"status": "invalid_request", "error": "completed_recovery_is_immutable",
-                                     "next_step": "Retry with only recovery_id to receive the completed receipt, or start a new collection."})
-                return json.loads(entry["result"])
+                                     "next_step": "Retry with only recovery_id to continue this workflow, or start a new collection."})
+                return self._skill_text(token, entry, json.loads(entry["result"]), advance=True)
             if entry["processing"]:
                 return _receipt({"status": "collecting_sources", "recovery_id": token, "validation_pending": True,
                                  "next_step": "The complete source validation is in progress; retry this recovery_id without another part."})
-            if {"read_prepared_report", "skill_cursor"} & submission.keys():
+            if {"read_prepared_report", "skill_cursor", "read_full_prepared"} & submission.keys():
                 return _receipt({"status": "invalid_request", "error": "prepared_report_not_ready"})
             fields = set(submission) - {"recovery_id"}
             if not fields:
@@ -531,7 +545,7 @@ class RecoveryCollections:
                 entry["delivered_pages"] = set()
                 entry["expires"] = min(entry["expires"], self.clock() + self.completed_ttl)
                 self._schedule(token, entry)
-                return deepcopy(result)
+                return self._skill_text(token, entry, result, 0)
             # Keep accepted inputs for a targeted retry; never turn incomplete
             # validation or missing skill content into a prepared receipt.
             result = result | {"recovery_id": token,

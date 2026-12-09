@@ -60,15 +60,19 @@ The tests use disposable synthetic source packets.
    that original part and resubmit the rejected originals when requested with
    the same token. Do not manufacture missing evidence.
    `collecting_sources` is not complete source-chain validation. The service
-   produces `prepared` only after all ten parts pass the complete chain, query,
-   state and skill checks. Report a blocker only if the actual fetch remains
+   validates source preparation only after all ten parts pass the complete chain,
+   query, state and skill checks. It then automatically returns the first original
+   skill-text tranche as `reading_skills`; this is not a completed workflow.
+   Report a blocker only if the actual fetch remains
    unavailable or the complete original source still fails validation.
    A token-only poll retains `last_error` so a failed submission remains
    diagnosable after the initial response. This is capped at 8 KiB of safe
    structural diagnostics and source identifiers, never the raw failed part or
    provider exception text. A successful committed batch or expiry clears it.
-6. Read and apply the returned skill contents. File names and hashes establish
-   provenance; they do not replace the instructions inside those files.
+6. Read every returned skill-text segment in full and execute its exact `next_call`
+   in this turn while `workflow_complete` is false. Only the final tranche returns
+   `prepared`, full delivery coverage and the bounded terminal report. File names
+   and hashes establish provenance; they do not replace the instructions.
 
 The external tool signature is unchanged. `source_readback: {start_collection:
 true}` explicitly starts a collection; `{recovery_id: token}` polls or retries
@@ -77,36 +81,46 @@ server allows at most eight collections, each holding at most 1,048,576 bytes
 of serialized source data for twenty minutes without extending that deadline
 on use. A timer clears expired entries. On success, source inputs are discarded
 and the bounded prepared receipt remains available for at most ten minutes,
-within the original deadline. An identical final submission can retrieve that
-receipt without repeating skill loading; different submissions cannot alter a
+within the original deadline. An identical final submission can continue delivery
+without repeating skill loading; different submissions cannot alter a
 completed collection. No collection is written to disk or to campaign records.
 
 ### Read the completed report and full skill instructions
 
-Each collecting response supplies an exact `after_prepared` call. After
-preparation, send `source_readback: {recovery_id: token,
-read_prepared_report: true}`. This returns a bounded source-backed projection,
-the seven-file manifest, the canonical `prepared_receipt_sha256`, and an exact
-`next_call` for skill text. The projection labels omitted detail and keeps the
-original full receipt unchanged. Server-side loading does not certify that the
-host received, read or applied the instructions.
+The final source submission automatically returns the first original skill-text
+tranche, eliminating a separate report request and an oversized full-result reply.
+The ordinary staged workflow uses `reading_skills` with
+`source_preparation_status: prepared` and `workflow_complete: false` until all
+original text has been delivered. Read each segment in full and execute its exact
+`next_call`. Each reply contains at most 48,000 original characters, packed across
+file boundaries. Every segment identifies its skill, path, URL, original file
+hashes and exact character offsets. No separator or newline is inserted into
+file content. Reassembling segments by their file offsets reconstructs all seven
+originals. A 128,882-character set takes three emissions: the final source
+submission and two subsequent calls.
 
-Read `source_readback: {recovery_id: token, skill_cursor: 0}`, then follow each
-returned `next_cursor`. Each `skill_text` response contains at most 18,000
-characters of exact original text, packed across file boundaries. Every segment
-identifies its skill, path, URL, original file hashes, and exact character
-offsets. No separator or newline is inserted into file content. Reassembling
-segments by their file offsets reconstructs the seven originals.
+The final tranche has `status: prepared`, `workflow_complete: true`, and `report`:
+a bounded source-backed projection with the seven-file manifest and canonical
+`prepared_receipt_sha256`. It retains the freeze, character knowledge, NPC roles
+and first-scene requirements and labels omitted detail. No terminal report is
+returned before full unique delivery. The original full receipt is unchanged.
+Server-side loading and delivery do not certify that the host read or applied
+the instructions.
 
 The collection tracks unique delivered intervals. `delivered_characters` and
 `all_text_delivered` reflect that coverage; requesting the last page first does
 not claim full delivery, and repeating a page does not increase coverage.
 `next_cursor` points to the first missing page. Delivery still does not certify
-reading or application. Read and apply all delivered instructions before using
-the preparation. The saved full result and its digest remain unchanged;
-token-only reads retain their original behavior. Reader replies have separate
-receipt hashes and reference the canonical prepared hash. These reads neither
-reload skills nor extend the completed cache's deadline.
+reading or application. A token-only request or `read_prepared_report: true`
+continues the first missing tranche while delivery is pending. An explicit
+`skill_cursor` retries that exact original slice; if a response was truncated or
+lost, retry its cursor instead of treating the service's emitted coverage as
+proof of reading. After delivery, token-only requests return the compact terminal
+report. `read_full_prepared: true` is an explicit diagnostic or legacy read of the
+unchanged canonical object; it does not advance delivery or replace the normal
+reading workflow. Reader replies have separate receipt hashes and reference the
+canonical prepared hash. These reads neither reload skills nor extend the
+completed cache's deadline.
 
 Authenticated Notion fetch variants may identify a page with a UUID, echo its
 URL in `id`, or omit `id`. If omitted, the original outer URL, title, metadata

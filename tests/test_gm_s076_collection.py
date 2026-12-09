@@ -15,6 +15,26 @@ from scripts.gm_workflow_sources import PAGES
 from tests.test_gm_s076_recovery import CARD, CLOSE, REQUEST, fixtures, original_fetch, skill_loader
 
 
+def full_length_skill_loader(**kwargs):
+    """Seven synthetic originals exercise the 128,882-character delivery boundary."""
+    lengths = {("campaign-dispatch", "SKILL.md"): 4635,
+               ("surface-campaign-master-gm", "SKILL.md"): 50205,
+               ("surface-campaign-master-gm", "references/arc-arik-north.md"): 10617,
+               ("surface-campaign-master-gm", "references/voice-corrections.md"): 13531,
+               ("surface-campaign-master-gm", "references/prose-gold-standard.md"): 9943,
+               ("surface-campaign-master-gm", "references/continuation-discipline.md"): 5343,
+               ("campaign-session-protocol", "SKILL.md"): 34608}
+    result = skill_loader(**kwargs)
+    for file in result["files"]:
+        target = lengths[(kwargs["skill"], file["path"])]
+        file["content"] = (file["content"] + "Synthetic operative instruction: preserve agency, \u03b1\u03b2\u03b3.\n" * target)[:target]
+        raw = file["content"].encode()
+        file["sha256"] = hashlib.sha256(raw).hexdigest()
+        file["git_blob_sha"] = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw,
+                                            usedforsecurity=False).hexdigest()
+    return result
+
+
 class Collections(unittest.TestCase):
     def setUp(self):
         self.now = [100.0]
@@ -36,6 +56,9 @@ class Collections(unittest.TestCase):
         self.assertEqual("collecting_sources", result["status"])
         self.assertEqual(0, result["received_count"])
         return result
+
+    def canonical(self, token, **kwargs):
+        return self.call({"recovery_id": token, "read_full_prepared": True}, **kwargs)
 
     def part(self, progress, packet=None):
         packet = packet or self.packet
@@ -78,16 +101,19 @@ class Collections(unittest.TestCase):
                 self.assertFalse(progress["complete"])
                 self.loader.assert_not_called()
         self.assertEqual("prepared", progress["status"], progress)
-        self.assertEqual(7, sum(len(skill["files"]) for skill in progress["skills"]["skills"]))
+        canonical = self.canonical(token)
+        self.assertEqual(7, sum(len(skill["files"]) for skill in canonical["skills"]["skills"]))
+        self.assertEqual(canonical["receipt_sha256"], progress["prepared_receipt_sha256"])
+        self.assertTrue(progress["workflow_complete"])
         self.assertEqual(3, self.loader.call_count)
-        self.assertEqual(progress, self.call({"recovery_id": token}))
-        self.assertEqual(progress, self.call(last_submission))
+        self.assertEqual(canonical["receipt_sha256"], self.call({"recovery_id": token})["prepared_receipt_sha256"])
+        self.assertEqual(self.call({"recovery_id": token}), self.call(last_submission))
         self.assertEqual(3, self.loader.call_count)
         altered = deepcopy(last_submission)
         altered["deferred"]["results"][0]["Subject"] += " changed"
         self.assertEqual("invalid_request", self.call(altered)["status"])
         self.assertEqual(before, self.packet)
-        self.assertEqual(progress, self.call(self.packet))
+        self.assertEqual(canonical, self.call(self.packet))
         self.reader.assert_not_called()
         self.assertIsNone(self.store._entries[token]["packet"])
 
@@ -104,8 +130,8 @@ class Collections(unittest.TestCase):
         second = self.call(self.part(second, other_packet), request=other_request)
         a = self.finish(first)
         b = self.finish(second, packet=other_packet, request=other_request)
-        self.assertIn("three crates", a["knowledge"]["not_yet_delivered_to_arik"][0])
-        self.assertIn("seven crates", b["knowledge"]["not_yet_delivered_to_arik"][0])
+        self.assertIn("three crates", a["report"]["knowledge"]["not_yet_delivered_to_arik"][0])
+        self.assertIn("seven crates", b["report"]["knowledge"]["not_yet_delivered_to_arik"][0])
         self.assertEqual(6, self.loader.call_count)
 
     def test_collection_expiry_and_capacity_are_bounded(self):
@@ -226,9 +252,9 @@ class Collections(unittest.TestCase):
                 self.loader.assert_not_called()
         self.assertEqual("prepared", progress["status"])
         self.assertEqual(before, self.packet)
-        self.assertEqual(progress, self.call(last))
-        self.assertEqual(progress, self.call({"recovery_id": token}))
-        self.assertEqual(progress, self.call(self.packet))
+        self.assertEqual(self.call({"recovery_id": token}), self.call(last))
+        self.assertEqual(progress["prepared_receipt_sha256"], self.canonical(token)["receipt_sha256"])
+        self.assertEqual(self.canonical(token), self.call(self.packet))
         self.reader.assert_not_called()
 
     def test_invalid_second_page_rolls_back_entire_batch_and_targets_actual_failure(self):
@@ -305,7 +331,8 @@ class Collections(unittest.TestCase):
         result = self.call(submission)
         self.assertEqual("prepared", result["status"])
         self.assertEqual(before, submission)
-        self.assertEqual(result, self.call(self.packet))
+        self.assertEqual(result["prepared_receipt_sha256"], self.canonical(token)["receipt_sha256"])
+        self.assertEqual(self.canonical(token), self.call(self.packet))
 
     def test_safe_last_error_survives_poll_then_clears_on_commit_and_expiry(self):
         progress = self.start()
@@ -362,47 +389,30 @@ class Collections(unittest.TestCase):
         self.assertEqual("expired_or_unknown_recovery", self.call({"recovery_id": token})["error"])
 
     def test_bounded_skill_pages_reconstruct_seven_files_and_track_actual_coverage(self):
-        def larger_loader(**kwargs):
-            result = skill_loader(**kwargs)
-            for file in result["files"]:
-                file["content"] += "Synthetic full instruction: preserve agency, \u03b1\u03b2\u03b3.\n" * 500
-                raw = file["content"].encode()
-                file["sha256"] = hashlib.sha256(raw).hexdigest()
-                file["git_blob_sha"] = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw,
-                                                    usedforsecurity=False).hexdigest()
-            return result
-        self.loader.side_effect = larger_loader
+        self.loader.side_effect = full_length_skill_loader
         progress = self.start()
         token = progress["recovery_id"]
-        self.assertEqual({"recovery_id": token, "read_prepared_report": True},
+        self.assertEqual({"recovery_id": token},
                          progress["after_prepared"]["arguments"]["source_readback"])
-        prepared = self.finish(progress)
+        for _ in range(5):
+            progress = self.call(self.batch(progress))
+        self.assertEqual("reading_skills", progress["status"])
+        self.assertFalse(progress["workflow_complete"])
+        self.assertNotIn("report", progress)
+        self.assertEqual((0, 48000, 48000), (progress["cursor"], progress["end_cursor"], progress["next_cursor"]))
+        prepared = self.canonical(token)
         entry = self.store._entries[token]
         canonical_bytes = entry["result"]
         expires = entry["expires"]
         expected = {file["url"]: file for skill in prepared["skills"]["skills"] for file in skill["files"]}
         self.assertEqual(7, len(expected))
-        report = self.call({"recovery_id": token, "read_prepared_report": True})
-        self.assertEqual("prepared_report", report["status"])
-        self.assertEqual(prepared["npc_roles"], report["npc_roles"])
-        self.assertEqual(prepared["freeze"], report["freeze"])
-        self.assertEqual(prepared["receipt_sha256"], report["prepared_receipt_sha256"])
-        self.assertEqual(0, report["next_skill_cursor"])
-        self.assertFalse(report["skill_delivery"]["all_text_delivered"])
-        self.assertFalse(report["skill_delivery"]["host_read_or_application_verified"])
-        self.assertTrue(all("content" not in file for file in report["skill_manifest"]))
-        self.assertLessEqual(len(json.dumps(report, ensure_ascii=False, separators=(",", ":"))), REPORT_MAX_CHARACTERS)
         total = sum(len(file["content"]) for file in expected.values())
-        last = ((total - 1) // SKILL_PAGE_CHARACTERS) * SKILL_PAGE_CHARACTERS
-        tail = self.call({"recovery_id": token, "skill_cursor": last})
-        self.assertFalse(tail["all_text_delivered"])
-        self.assertEqual(0, tail["next_cursor"])
-        self.assertEqual(total - last, tail["delivered_characters"])
-        repeated = self.call({"recovery_id": token, "skill_cursor": last})
-        self.assertEqual(tail["delivered_characters"], repeated["delivered_characters"])
+        self.assertEqual(128882, total)
         slices = {url: {} for url in expected}
-        response = tail
+        response = progress
+        emissions = 0
         while True:
+            emissions += 1
             self.assertLessEqual(response["characters"], SKILL_PAGE_CHARACTERS)
             self.assertEqual(prepared["receipt_sha256"], response["prepared_receipt_sha256"])
             self.assertEqual((0, 0, False, False), tuple(response[key] for key in
@@ -413,18 +423,63 @@ class Collections(unittest.TestCase):
                 slices[segment["url"]][segment["start_offset"]] = segment["content"]
             if response["next_cursor"] is None:
                 break
-            response = self.call({"recovery_id": token, "skill_cursor": response["next_cursor"]})
+            self.assertEqual("reading_skills", response["status"])
+            self.assertNotIn("report", response)
+            self.assertFalse(response["workflow_complete"])
+            next_call = response["next_call"]["arguments"]
+            self.assertEqual((LIVE_SCOPE, REQUEST), (next_call["scope"], next_call["request"]))
+            response = self.call(next_call["source_readback"])
+        self.assertEqual(3, emissions)
+        self.assertEqual("prepared", response["status"])
+        self.assertTrue(response["workflow_complete"])
         self.assertTrue(response["all_text_delivered"])
         self.assertEqual(total, response["delivered_characters"])
+        self.assertIsNone(response["next_call"])
+        report = response["report"]
+        self.assertEqual(prepared["npc_roles"], report["npc_roles"])
+        self.assertEqual(prepared["freeze"], report["freeze"])
+        self.assertEqual(prepared["knowledge"]["arik_knows"], report["knowledge"]["arik_knows"])
+        self.assertFalse(report["skill_delivery"]["host_read_or_application_verified"])
+        self.assertTrue(all("content" not in file for file in report["skill_manifest"]))
+        self.assertLessEqual(len(json.dumps(report, ensure_ascii=False, separators=(",", ":"))), REPORT_MAX_CHARACTERS)
         for url, offsets in slices.items():
             rebuilt = "".join(value for _, value in sorted(offsets.items()))
             self.assertEqual(expected[url]["content"], rebuilt)
             self.assertEqual(expected[url]["sha256"], hashlib.sha256(rebuilt.encode()).hexdigest())
         self.assertEqual(canonical_bytes, entry["result"])
         self.assertEqual(expires, entry["expires"])
-        self.assertEqual(prepared, self.call({"recovery_id": token}))
+        self.assertEqual(prepared, self.canonical(token))
         self.assertEqual(3, self.loader.call_count)
         self.reader.assert_not_called()
+
+    def test_pending_report_poll_and_out_of_order_reads_cannot_skip_instruction_delivery(self):
+        self.loader.side_effect = full_length_skill_loader
+        progress = self.start()
+        token = progress["recovery_id"]
+        first = self.finish(progress)
+        self.assertEqual("reading_skills", first["status"])
+        tail = self.call({"recovery_id": token, "skill_cursor": 96000})
+        self.assertEqual("reading_skills", tail["status"])
+        self.assertFalse(tail["workflow_complete"])
+        self.assertEqual(48000, tail["next_cursor"])
+        self.assertEqual(80882, tail["delivered_characters"])
+        self.assertNotIn("report", tail)
+        self.assertEqual(tail, self.call({"recovery_id": token, "skill_cursor": 96000}))
+        final = self.call({"recovery_id": token, "read_prepared_report": True})
+        self.assertEqual(48000, final["cursor"])
+        self.assertEqual("prepared", final["status"])
+        self.assertTrue(final["all_text_delivered"])
+        self.assertEqual(128882, final["delivered_characters"])
+        self.assertIn("report", final)
+        self.assertEqual(3, self.loader.call_count)
+
+        second = self.start()
+        token2 = second["recovery_id"]
+        self.finish(second)
+        continued = self.call({"recovery_id": token2})
+        self.assertEqual("reading_skills", continued["status"])
+        self.assertEqual(48000, continued["cursor"])
+        self.assertNotIn("report", continued)
 
     def test_prepared_read_controls_preserve_scope_cursor_and_expiry_boundaries(self):
         progress = self.start()
@@ -438,14 +493,16 @@ class Collections(unittest.TestCase):
         for cursor in (True, False, -1, 1, 0.5, "0", None, 10**9):
             self.assertEqual("invalid_skill_cursor", self.call({"recovery_id": token, "skill_cursor": cursor})["error"])
         for payload in ({"recovery_id": token, "read_prepared_report": False},
-                        {"recovery_id": token, "read_prepared_report": True, "skill_cursor": 0}):
+                        {"recovery_id": token, "read_prepared_report": True, "skill_cursor": 0},
+                        {"recovery_id": token, "read_full_prepared": False},
+                        {"recovery_id": token, "read_full_prepared": True, "skill_cursor": 0}):
             self.assertEqual("invalid_prepared_read", self.call(payload)["error"])
         self.assertEqual("not_configured", self.call({"recovery_id": token, "skill_cursor": 0}, scope="hosted-acceptance")["status"])
         self.assertEqual("recovery_token_mismatch", self.call({"recovery_id": token, "skill_cursor": 0},
                                                              request=REQUEST + " Changed.")["error"])
-        self.assertEqual(set(), entry["delivered_pages"])
+        self.assertEqual({0}, entry["delivered_pages"])
         self.assertEqual(original, entry["result"])
-        self.assertEqual(prepared, self.call({"recovery_id": token}))
+        self.assertEqual(prepared["prepared_receipt_sha256"], self.canonical(token)["receipt_sha256"])
         self.now[0] += 11
         self.assertEqual("expired_or_unknown_recovery", self.call({"recovery_id": token, "read_prepared_report": True})["error"])
         self.assertIsNone(entry["result"])
@@ -476,7 +533,9 @@ class Collections(unittest.TestCase):
                     self.assertEqual(token, progress["recovery_id"])
                     self.assertEqual(count, progress["received_count"])
             self.assertEqual("prepared", progress["status"])
-            self.assertEqual(progress, await submit({"recovery_id": token}))
+            self.assertEqual(progress["prepared_receipt_sha256"],
+                             (await submit({"recovery_id": token, "read_full_prepared": True}))["receipt_sha256"])
+            self.assertTrue((await submit({"recovery_id": token}))["workflow_complete"])
             self.assertEqual(3, self.loader.call_count)
         asyncio.run(exercise())
 

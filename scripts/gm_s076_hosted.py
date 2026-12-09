@@ -40,19 +40,24 @@ def route_campaign_recovery(scope: str, request: str, source_readback: dict | No
     pages:{exact_url:original_fetch,...} and/or original triggers/deferred SQL results.
     One part also works; batches allow at most three original parts and must fit
     the returned character/byte limits. Repeat next_reads in this turn until
-    prepared. Previously accepted parts stay
+    reading_skills or prepared. Previously accepted parts stay
     in private memory; never copy the whole source packet or shorten source text.
     repair_required identifies an invalid original result; a rejected batch retains
     none of its new parts. An authentic fetch may omit id; never invent one.
     A token-only
     source_readback polls this recovery. start_collection:true starts a fresh
     collection explicitly. Collections expire after 20 minutes. Complete this
-    read-only workflow yourself before answering or playing any scene. After
-    prepared, follow after_prepared: send recovery_id plus read_prepared_report:true
-    for the bounded report, then recovery_id plus skill_cursor:0 and each returned
-    next_cursor to read the original skill text in bounded pages. Continue until
-    all_text_delivered is true; service loading alone does not mean you read the
-    instructions. The full prepared result and token-only replay remain available.
+    read-only workflow yourself before answering or playing any scene. The final
+    source submission automatically returns the first original skill-text tranche.
+    Read every segment in full and execute next_call in this turn while the status
+    is reading_skills and workflow_complete is false. Each reply carries at most
+    48,000 original characters. Only the final tranche includes the bounded report
+    and prepared status. Service loading or delivery alone does not mean you read
+    the instructions. Token-only or read_prepared_report:true continues the first
+    missing tranche. skill_cursor explicitly retries an identified tranche without
+    increasing duplicate coverage. The one-shot original readback path remains
+    available; read_full_prepared:true is an explicit diagnostic read of the cached
+    canonical result, not a substitute for completing skill-text reading.
     """
     from .gm_tools import load_gm_skill, notion_call
 
