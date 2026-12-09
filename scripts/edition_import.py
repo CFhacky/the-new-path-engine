@@ -46,8 +46,11 @@ def normalize(raw):
 
 def map_export(obj, layout):
     """Portable field maps for local exports. Paths are lists of literal keys or indices."""
-    if set(layout) - {"system", "fields", "source"}:
+    if set(layout) - {"system", "fields", "source", "optional"}:
         raise ValueError("unknown layout field")
+    # "optional": destinations a record may lack (a 5e row without an
+    # alignment); a missing one is left out, never filled in.
+    optional = set(layout.get("optional", ()))
     out = {
         "system": layout["system"],
         "unparsed": ["Mapped export. Inspect original source for fields outside the layout."],
@@ -56,6 +59,8 @@ def map_export(obj, layout):
         if not isinstance(path, list) or not path:
             raise ValueError("empty source path")
         val = obj
+        if dest in optional and not (isinstance(obj, dict) and path[0] in obj):
+            continue
         for step in path:
             if not isinstance(val, (dict, list)):
                 raise ValueError("path crosses scalar " + dest)
