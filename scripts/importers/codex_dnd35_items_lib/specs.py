@@ -624,3 +624,278 @@ _GAPS = {
 }
 for _k, _gap in _GAPS.items():
     SPECS.setdefault(_k, {})["gap"] = _gap
+
+# ---------------------------------------------------------------- corpus translator, batch 1
+# Rows read one by one from their full text (corpus-translator CONVERT pass).
+# Each entry replaces whatever an earlier table set for the row. A verdict
+# starting "no combat effect" or "source: no combat rule in the text" means
+# the text states no fight effect (scripts/importers/noncombat.py records
+# the row); every other gap names what the engine lacks.
+ARMOR = "needs primitive: armor item (max Dex and check penalty)"
+ARMOR_OMIT = "the {} itself (" + ARMOR + ")"
+NC = "no combat effect: "
+SEE_INVIS = "spell See Invisibility: needs primitive: see invisibility"
+TELEPORT = "spell Dimension Door: needs primitive: teleportation"
+DR_RULING = "damage reduction 5/{} (DR bypass awaits an owner ruling)"
+FEAR = "needs primitive: fear conditions (panicked, frightened, shaken)"
+CHA_SKILLS = ("bluff", "diplomacy", "disguise", "gather_information", "handle_animal",
+              "intimidate", "perform", "use_magic_device")
+
+
+def buff(stat, value, rounds, uses, name, time="swift", bonus="enhancement"):
+    e = dict(op="mod", stat=stat, value=value, until="end", turns=rounds,
+             group=f"cx.{name}.{stat}")
+    if bonus:
+        e["bonus"] = bonus
+    return dict(uses=uses, time=time, effects=[e])
+
+
+BATCH1 = {
+    # ---- converted
+    ELH + "Warlord's breastplate": dict(
+        worn=[("cha", 4, "enhancement")],
+        omit=[ARMOR_OMIT.format("+6 mithral breastplate"),
+              "attracts followers as the Leadership feat (no combat effect)"]),
+    MIC + "Bracers Of Dawn": dict(
+        powers={"Searing Light": touch("3d8", None, uses=4, ranged=160)},
+        omit=["searing light at caster level 6th: 3d8 ranged touch, medium range 160 feet "
+              "(the spell's numbers; the text says 'as the spell')",
+              "searing light's extra damage to undead and light-sensitive creatures",
+              "the lantern beam (illumination)"]),
+    MIC + "Breastplate Of Terror": dict(
+        worn=[("dr", 2)],
+        omit=[ARMOR_OMIT.format("+1 adamantine breastplate"),
+              "the DR stacks only with class-feature DR (the engine adds every active DR)",
+              "frightening a foe that just damaged you in melee, 1/day (" + FEAR + ")",
+              "armor of the watching master set benefits"]),
+    DMG + "Breastplate of Command": dict(
+        worn=[("check.cha", 2, "competence")]
+        + [("skill." + s, 2, "competence") for s in CHA_SKILLS],
+        omit=[ARMOR_OMIT.format("+2 breastplate"),
+              "turning checks and Leadership score (no combat effect)",
+              "friendly troops within 360 feet braver (no rule stated)",
+              "the wearer cannot hide"]),
+    MIC + "Foxhide Armor": dict(
+        worn=[("skill.hide", 2, "competence"), ("skill.move_silently", 2, "competence")],
+        powers={"Fox's Cunning": buff("int", 4, 90, 1, "foxhide_armor")},
+        omit=[ARMOR_OMIT.format("+1 leather"), "scent 2/day (senses on the sheet)",
+              "pass without trace and woodland stride 3/day (no combat effect)"]),
+    MIC + "Hawkfeather Armor": dict(
+        worn=[("skill.spot", 5, "competence")],
+        powers={"Eagle's Splendor": buff("cha", 4, 90, 1, "hawkfeather_armor"),
+                "Wings": buff("flight", 60, 5, 3, "hawkfeather_armor_wings", bonus=None)},
+        omit=[ARMOR_OMIT.format("+1 studded leather"), "good maneuverability"]),
+    MIC + "Kyton Armor": dict(
+        params={"bab": 5},
+        derive={"chain_accuracy": ("bab", 1)},
+        powers={"Chain Strike": dict(at_will=True, time="swift", effects=[dict(
+            op="profile", accuracy="$chain_accuracy", dice="1d6", bonus=1,
+            ability_terms={"attack": None, "damage": None})])},
+        omit=[ARMOR_OMIT.format("+1 mithral shirt"),
+              "the chain's +1 is the armor's enhancement bonus (param bab: the wearer's base "
+              "attack bonus)", "an adjacent creature only"]),
+    MIC + "Mithralmist Shirt": dict(
+        powers={"Mithral Mist": veil(20, 10, uses=7, time="swift", name="mithralmist_shirt")},
+        omit=[ARMOR_OMIT.format("+1 mithral shirt"),
+              "the mist stays in the space where it was made (the rule follows the wearer)"]),
+    AEG + "Pelt of Animal Senses": dict(
+        worn=[("skill.listen", 2, "circumstance")],
+        omit=["low-light vision and scent (senses on the sheet)",
+              "animals' reactions (no combat rule)"]),
+    MIC + "Ranged": dict(
+        params={"dice": "1d8"},
+        powers={"Thrown Shield": dict(at_will=True, time="main", effects=[dict(
+            op="profile", accuracy="$ranged_attack", dice="$dice", bonus="$damage_bonus",
+            ranged=True, max_range=30)])},
+        omit=["dice: 1d6 for a buckler or light shield, 1d8 for a heavy shield (param dice); "
+              "damage_bonus is Strength plus the shield's enhancement",
+              "no shield bonus to AC until the shield returns before your next turn"]),
+    MIC + "Roaring": dict(
+        worn=[("initiative", 4, "competence")],
+        omit=["turning back nonmagical projectiles dealing 10 or less (needs primitive: "
+              "negating and reflecting a ranged hit)"]),
+    MIC + "Rod Of Cats": dict(
+        weapon=dict(base="quarterstaff", enhancement=1),
+        worn=[("skill.hide", 5, "competence"), ("skill.move_silently", 5, "competence")],
+        omit=["the masterwork second end of the quarterstaff",
+              "low-light vision (senses on the sheet)",
+              "spider climb or darkness 1/day (needs primitive: speed modifier; darkness area)",
+              "the secret compartment"]),
+    MIC + "Runestatff Of Ethereal Action": dict(
+        weapon=dict(base="quarterstaff", enhancement=1),
+        omit=["ghost touch (needs primitive: incorporeal targets)",
+              "the masterwork second end of the quarterstaff",
+              "blink and ethereal jaunt 3/day by expending a slot (spell Blink: needs "
+              "primitive: blink; Ethereal Jaunt: needs primitive: ethereal state)"]),
+    MIC + "Speed": dict(
+        spells={"Haste": dict(spell="Haste", uses=3, rounds=1, time="swift")},
+        omit=["haste lasts 1 round (the text's duration)"]),
+    DMG + "Fire": dict(
+        staff=True,
+        ocr=[("* Burning hands (41 charge)",
+              "* Burning hands (1 charge) * Fireball (1 charge) * Wall of fire (2 charges)")],
+        omit=["spell list repaired from the alternate DMG scan (the Codex scan reads one "
+              "spell, '41 charge')"]),
+    DMG + "Illusion": dict(
+        staff=True,
+        ocr=[("Disguise self (1 charge", "Disguise self (1 charge)"),
+             ("Minor image", "Mirror image"),
+             ("Rainbow pattern (2 charges", "Rainbow pattern (2 charges)"),
+             ("Persistent image (2 charges", "Persistent image (2 charges)")],
+        omit=["spell names and charges checked against the alternate DMG scan"]),
+    DMG + "Illumination": dict(
+        staff=True,
+        ocr=[("Flare (i charge)", "Flare (1 charge)"), ("Daylight (2 charges", "Daylight (2 charges)"),
+             ("Sunburs (3 charges", "Sunburst (3 charges)"), ("CL 5th", "CL 15th")],
+        omit=["caster level 15th and the spell list from the alternate DMG scan (the Codex "
+              "scan reads 'CL 5th')"]),
+    DMG + "Enchantment": dict(
+        staff=True,
+        ocr=[("Sleep (1 charge", "Sleep (1 charge)"),
+             ("Toshia’s hideous laughter", "Hideous laughter")],
+        omit=["spell names checked against the alternate DMG scan"]),
+    # ---- no combat effect
+    ELH + "Epic spellcaster": dict(gap=NC + "epic spell development (Spellcraft for epic spells)"),
+    ELH + "Excellent magic": dict(gap=NC + "supplies an epic spell's experience point cost"),
+    DMG + "A more specific example": dict(
+        gap="source: no combat rule in the text (worked example of the rod of absorption, "
+            "not an item)"),
+    MIC + "Beastskin": dict(gap=NC + "armor keeps its form through wild shape"),
+    MIC + "Called": dict(gap=NC + "calls the armor or shield to the wearer"),
+    MIC + "Daylight": dict(gap=NC + "illumination"),
+    MIC + "Deepdweller": dict(gap=NC + "underwater breathing, speech and vision"),
+    DMG + "Earth and Stone": dict(gap=NC + "utility (passwall, move earth)"),
+    MIC + "Runestaff Of Earth And Stone": dict(gap=NC + "utility (move earth, passwall)"),
+    MIC + "Runestatf Of The Artisan": dict(
+        gap=NC + "utility (fabricate, major creation, mending, minor creation)"),
+    MIC + "Easy Travel": dict(gap=NC + "carrying load and overland march"),
+    MIC + "Gilled": dict(gap=NC + "air breathing for a water breather"),
+    MIC + "Landing": dict(gap=NC + "falling"),
+    MIC + "Linked": dict(gap=NC + "telepathic bond"),
+    MIC + "Masking": dict(gap=NC + "nondetection against divination"),
+    DMG + "Regeneration": dict(gap=NC + "hourly natural healing and limb regrowth"),
+    AEG + "Stylus of the Masterful Hand": dict(gap=NC + "Forgery checks"),
+    # ---- blocked
+    DMG + "Absorbing Shield": dict(gap=ARMOR + "; disintegrates objects only"),
+    MIC + "Acidic": dict(gap="needs primitive: damage each round to a creature grappling the wearer"),
+    MIC + "Anchoring": dict(gap="needs primitive: ability check modifier against bull rush, "
+                                "overrun and trip only"),
+    MIC + "Aporter": dict(gap=TELEPORT),
+    MIC + "Armor Of The Fallen Leaves": dict(gap=ARMOR + "; relic power (divine connection)"),
+    DMG + "Armor of Arrow Attraction": dict(gap="needs primitive: AC modifier against ranged "
+                                                "attacks only"),
+    DMG + "Armor of Rage": dict(gap="needs primitive: modifier to enemies' attack rolls against "
+                                    "the wearer"),
+    AEG + "Armor of Weapon Creation": dict(gap="needs primitive: weapons formed by an item"),
+    MIC + "Averter": dict(gap="needs primitive: compulsion (aversion: creatures keep 30 feet away)"),
+    MIC + "Axeblock": dict(gap=DR_RULING.format("bludgeoning or piercing")),
+    MIC + "Hammerblock": dict(gap=DR_RULING.format("piercing or slashing")),
+    MIC + "Spearblock": dict(gap=DR_RULING.format("bludgeoning or slashing")),
+    MIC + "Exoskeleton Armor": dict(gap=DR_RULING.format("bludgeoning")),
+    AEG + "Bale Eye": dict(gap="spell Emotion: no converted spell record; needs primitive: save "
+                               "bonus against a descriptor (fear)"),
+    DMG + "Banded Mail of Luck": dict(gap="needs primitive: forcing a reroll of an attack roll "
+                                          "made against the wearer"),
+    MIC + "Bane Blind": dict(gap="needs primitive: invisibility against one creature type"),
+    MIC + "Barricade Buckler": dict(gap="needs primitive: wall (persistent area of effect)"),
+    MIC + "Blinking": dict(gap="spell Blink: needs primitive: blink (ethereal flicker)"),
+    DMG + "Caster’s Shield": dict(gap=ARMOR),
+    DMG + "Charming": dict(gap="needs primitive: compulsion (charm person, charm monster)"),
+    AEG + "Clasp of the Elder": dict(gap="needs primitive: bonus conditional on the wearer's "
+                                         "race (dwarf)"),
+    DMG + "Conjuration": dict(gap="needs converter: no listed spell converts (Stinking Cloud, "
+                                  "Cloudkill: effect only in description; Summon Monster VI: "
+                                  "summoning record reads instantaneous)"),
+    MIC + "Crystal Of Alacrity": dict(gap="needs primitive: speed modifier"),
+    MIC + "Death Ward": dict(gap="needs primitive: immunity to death and negative energy effects"),
+    AEG + "Disarmor": dict(gap="needs primitive: disarm attempt with a stated bonus as a "
+                               "reaction to a melee hit"),
+    MIC + "Dragonrider Armor": dict(gap="needs primitive: energy resistance modifier"),
+    MIC + "Earthplate Armor": dict(gap="spell Stoneskin: damage reduction 10/adamantine (DR "
+                                       "bypass awaits an owner ruling)"),
+    MIC + "Ectoplasmic Feedback": dict(gap=RETALIATE + " (incorporeal touch attacks only)"),
+    MIC + "Ectoplasmic Wall": dict(gap="needs primitive: wall (persistent area of effect)"),
+    MIC + "Energy Defense": dict(gap=RETALIATE),
+    MIC + "Energy Immunity": dict(gap="needs primitive: energy immunity modifier"),
+    MIC + "Fearsome": dict(gap=FEAR),
+    MIC + "Menacing": dict(gap=FEAR),
+    MIC + "Freedom": dict(gap="spell Freedom of Movement: needs primitive: immunity to "
+                              "entangle, grapple and paralysis"),
+    AEG + "Gazebane": dict(gap="needs primitive: gaze attacks"),
+    MIC + "Ghost Ward": dict(gap="needs primitive: AC modifier against touch attacks only"),
+    MIC + "Ghoul Shell Armor": dict(gap="spell Ghoul Touch: needs primitive: paralyzed condition"),
+    AEG + "Glory": dict(gap="needs converter: no listed spell converts (Searing Light: "
+                            "physical damage from a spell; Holy Smite: damage over a duration; "
+                            "Sunbeam: line area)"),
+    AEG + "Goblin Lord": dict(gap="needs converter: no listed spell converts (Protection from "
+                                  "Law, Confusion, Unholy Blight); needs primitive: bonus "
+                                  "conditional on the wielder's race"),
+    MIC + "Heartening": dict(gap="needs primitive: temporary hit points"),
+    MIC + "Horn Of Plenty": dict(gap="needs primitive: pre-fight buff from an hour-long meal "
+                                     "(heroes' feast)"),
+    AEG + "Madness": dict(gap="needs primitive: confused condition (random action, confusion, "
+                              "insanity); spell Weird: effect only in description"),
+    MIC + "Magic-Eating": dict(gap="needs primitive: healing triggered by a successful save "
+                                   "against a spell"),
+    MIC + "Manifester": dict(gap="needs primitive: power points spendable on one power only"),
+    MIC + "Mantle Of The Predator": dict(gap="needs primitive: precision damage against foes "
+                                             "denied their Dexterity bonus only (not flanked)"),
+    MIC + "Millennial Chainmail": dict(gap=ARMOR + "; relic power (divine connection): fast "
+                                                   "healing"),
+    MIC + "Mindarmor": dict(gap="needs primitive: save bonus against a descriptor "
+                                "(mind-affecting)"),
+    DMG + "Necromancy": dict(gap="needs converter: no listed spell converts (Cause Fear, Ghoul "
+                                 "Touch, Halt Undead, Waves of Fatigue, Circle of Death: effect "
+                                 "only in description or ally buff; Enervation: negative levels)"),
+    MIC + "Nimbleness": dict(gap="needs primitive: max Dex and armor check penalty modifiers"),
+    DMG + "Passage": dict(gap=TELEPORT),
+    AEG + "Plantbane": dict(gap="spell Antiplant Shell: needs primitive: barrier against a "
+                                "creature type"),
+    MIC + "Quickness": dict(gap="needs primitive: speed modifier"),
+    MIC + "Radiant": dict(gap="needs primitive: energy resistance modifier"),
+    MIC + "Retaliation": dict(gap=RETALIATE),
+    MIC + "Runestaff Of Eyes": dict(gap=SEE_INVIS),
+    MIC + "Runestaff Of Vision": dict(gap=SEE_INVIS),
+    MIC + "Runestatf Of Divination": dict(gap="spell True Seeing: needs primitive: see "
+                                              "invisibility"),
+    MIC + "Runestaff Of Necromancy": dict(gap="needs converter: no listed spell converts (Cause "
+                                              "Fear, Circle of Death, Ghoul Touch, Halt Undead, "
+                                              "Waves of Fatigue: effect only in description or "
+                                              "ally buff; Enervation: negative levels)"),
+    MIC + "Runestaff Of Passage": dict(gap=TELEPORT),
+    MIC + "Runestaff Of Transportation": dict(gap=TELEPORT),
+    MIC + "Runestaff Of Size Alteration": dict(gap="needs primitive: size change"),
+    MIC + "Runestaff Of The Undead Slayer": dict(gap="needs converter: no listed spell converts "
+                                                     "(Searing Light: physical damage from a "
+                                                     "spell; Disrupting Weapon, Undeath to "
+                                                     "Death, Death Ward: no structured effect)"),
+    MIC + "Runestaff Of The Undying": dict(gap="needs primitive: animating undead minions "
+                                               "(animate dead, create undead)"),
+    MIC + "Runestatf Of Insanity": dict(gap="needs primitive: confused condition (confusion, "
+                                            "insanity, lesser confusion); spell Weird: effect "
+                                            "only in description"),
+    MIC + "Runestatfe Of Charming": dict(gap="needs primitive: compulsion (charm person, charm "
+                                             "monster)"),
+    MIC + "Runestatff Of Entrapment": dict(gap="needs primitive: dimensional anchor and "
+                                               "resilient sphere (planar travel block, force "
+                                               "sphere)"),
+    MIC + "Shield Of Mercy": dict(gap="needs primitive: healing another creature (spending a "
+                                      "smite use)"),
+    MIC + "Shield Of The Severed Hand": dict(gap=ARMOR + "; relic power (divine connection): "
+                                                         "bull rush reaction"),
+    MIC + "Shield Of Vigor": dict(gap="needs primitive: fast healing"),
+    MIC + "Soulbound": dict(gap="needs primitive: essentia investment"),
+    AEG + "Spider": dict(gap="needs converter: no listed spell converts (Spider Climb: speed "
+                             "modifier; Web, Poison, Insect Plague: effect only in description; "
+                             "Summon Swarm: uncontrolled swarm)"),
+    AEG + "Spider Shield": dict(gap="needs primitive: an item that becomes a creature until "
+                                    "slain (no stated duration)"),
+    AEG + "Stonecunning": dict(gap=ARMOR + "; stonecunning, stone shape and stone tell have "
+                                           "no combat effect"),
+    MIC + "Styptic": dict(gap="needs primitive: bleeding and stabilization; chance to ignore "
+                              "blood drain"),
+    DMG + "Swarming Insects": dict(gap="needs converter: no listed spell converts (Summon "
+                                       "Swarm: uncontrolled swarm; Insect Plague: effect only "
+                                       "in description)"),
+}
+SPECS.update(BATCH1)

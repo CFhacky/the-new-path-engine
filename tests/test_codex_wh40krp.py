@@ -183,6 +183,28 @@ class HandRead(unittest.TestCase):
         self.assertTrue(translate.verdict("wh40krp_psychic", "Dark Heresy — Core Rulebook (WH40K Roleplay)",
                                           "Knack").startswith(translate.NO_FIGHT))
 
+    def test_batch_two_rows(self):
+        # Mind's Shadow: Psy Rating x 3, capped at +30, on Concealment and Silent Move.
+        for pr, bonus in ((3, 9), (12, 30)):
+            rule, _ = c.compile_entry("wh40krp_psychic", "Mind’s Shadow",
+                                      "Rogue Trader — The Navis Primer (WH40K Roleplay)", pr=pr)
+            test = rule["effects"][0]
+            self.assertEqual((test["modifier"], test["dos"]), (5 * pr, "tens"))
+            self.assertEqual({e["stat"]: e["value"] for e in test["effects"]},
+                             {"test.concealment": bonus, "test.silent_move": bonus})
+        # Flagellant is read from the OCR paragraph: the receipt pins it.
+        rule, receipt = c.compile_entry("wh40krp_talent", "Flagellant", "Dark Heresy Core Rulebook")
+        self.assertEqual({e["stat"] for e in rule["effects"]},
+                         {"test.mind_control", "test.malignancy"})
+        self.assertRegex(receipt["text_sha256"], r"^[0-9a-f]{64}$")
+        rule, _ = c.compile_entry("wh40krp_talent", "Heightened Senses", "Only War Core Rulebook",
+                                  sense="sound")
+        self.assertEqual(rule["effects"][0]["stat"], "test.sound")
+        self.assertEqual(translate.verdict("wh40krp_talent", "Only War Core Rulebook", "Gunslinger"),
+                         translate.TWO_WEAPON)
+        self.assertTrue(translate.verdict("wh40krp_talent", "Black Crusade Core Rulebook",
+                                          "Ferric Summons").startswith(translate.NO_FIGHT))
+
 
 class Weapons(unittest.TestCase):
     def test_lasgun(self):

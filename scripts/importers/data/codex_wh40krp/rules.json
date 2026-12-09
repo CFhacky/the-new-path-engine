@@ -397,7 +397,37 @@
  },
  "wh40krp_psychic|Black Crusade — Tome of Fate (WH40K Roleplay)|Sharpened Senses": {
   "sha256": "91a03b5d3539632a863218ef1788f1bc0174caa7515703fff2b5f703d2dca167",
-  "gap": "no combat effect: test modifier, sensing or utility"
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "test",
+     "stat": "wp",
+     "kind": "focus_power",
+     "modifier": "={5*pr}",
+     "dos": "plus_one",
+     "effects": [
+      {
+       "op": "mod",
+       "stat": "test.$sense",
+       "value": 30,
+       "until": "end",
+       "turns": "$pr",
+       "group": "sharpened-senses.$sense"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   "pr",
+   "sense"
+  ],
+  "kind": "test modifier",
+  "omitted": [
+   "the Unnatural Senses (5) Trait",
+   "the tracking, touch-reading and poison-tasting riders and switching a sense off"
+  ]
  },
  "wh40krp_psychic|Black Crusade — Tome of Fate (WH40K Roleplay)|Storm of Change": {
   "sha256": "6be0b9d60a1e12771c3b4976b0b9dda46cac32074d6d3af24c5971c2b2c56e05",
@@ -819,7 +849,7 @@
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Projection": {
   "sha256": "d83350d16a35cfd375c748a4a1738550c2848736b6617719e8df446905ddb35b",
-  "gap": "no combat effect: test modifier, sensing or utility"
+  "gap": "source: no combat rule in the text (projects the mind to speak with a known creature across a solar system)"
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Psychic Blade": {
   "sha256": "55f3bd281308296266be6b61fbb47af017f88cc6d1e6ebddbe08a370c46989c1",
@@ -851,7 +881,30 @@
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Resist Possession": {
   "sha256": "cd63ff9e7f006eb01798cff7c75a01a13f266f0121b1caf594b160fdcf819207",
-  "gap": "no combat effect: test modifier, sensing or utility"
+  "rule": {
+   "time": "swift",
+   "effects": [
+    {
+     "op": "check",
+     "dc": 15,
+     "modifier": "={threshold(pr, wpb, 6)}",
+     "effects": [
+      {
+       "op": "mod",
+       "stat": "test_reroll.possession",
+       "value": 1,
+       "until": "encounter",
+       "group": "resist-possession.test_reroll.possession"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   "pr",
+   "wpb"
+  ],
+  "kind": "test re-roll"
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Sculpt Flame": {
   "sha256": "766349ddf37283ff841bf2960a9ff3c4931fe02e218fcbba132d149057d2d56c",
@@ -883,7 +936,7 @@
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Spectral Hands": {
   "sha256": "a45bc19737a02edd7c7216edb9bd2731ea2448da524e939c834e137881abdaf2",
-  "gap": "no combat effect in the engine vocabulary"
+  "gap": "source: no combat rule in the text (moves objects within 30m; no effect on living targets)"
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Staunch Bleeding": {
   "sha256": "df7824f9a4229e7c78d5af1bc9220f6f6e373333bd25a2597e5a95a282a3ee85",
@@ -919,7 +972,7 @@
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Unnatural Aim": {
   "sha256": "dd815628943bce018c3890ead01f29cef4fdc8d79e65aef7df49186f2886eefe",
-  "gap": "no combat effect in the engine vocabulary"
+  "gap": "needs primitive: a ranged-only attack modifier (+30 to ranged attacks until the end of the next Turn)"
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Wall Walk": {
   "sha256": "2901d96f4e2eb0737f5150c5d7a4e23d9f37421e29a4401250a4efd8b236199b",
@@ -1343,7 +1396,7 @@
  },
  "wh40krp_psychic|Only War — Core Rulebook (WH40K Roleplay)|Misfortune": {
   "sha256": "03910b16a20403bcdf03f3a2f1e81463e7abab4f8fbac28abd33041eacc9248f",
-  "gap": "no combat effect: test modifier, sensing or utility"
+  "gap": "needs primitive: a negative Armour Point modifier on the target (half Psy Rating, all locations) and weapon jams on its missed attacks"
  },
  "wh40krp_psychic|Only War — Core Rulebook (WH40K Roleplay)|Molten Beam": {
   "sha256": "3f604d89fede1ec05f9fd3f49fe6b3bc0c7a047ce4f3ad4013d93e97e090f93a",
@@ -1371,7 +1424,7 @@
  },
  "wh40krp_psychic|Only War — Core Rulebook (WH40K Roleplay)|Puppet Master": {
   "sha256": "ddcb7b8a5f164de6f1e12fdc71ff7613953e3185ad820e0025b056d74c34e10e",
-  "gap": "no combat effect: test modifier, sensing or utility"
+  "gap": "needs primitive: control of an enemy's actions (the psyker splits his Actions with the dominated target)"
  },
  "wh40krp_psychic|Only War — Core Rulebook (WH40K Roleplay)|Shockwave": {
   "sha256": "5b9e799dbbbe8d2f8afe6a0296c01b1afc78ca184556400bf23d958013e076e1",
@@ -1583,7 +1636,7 @@
  },
  "wh40krp_psychic|Rogue Trader — Into the Storm (WH40K Roleplay)|Psycho-kinetic Shield": {
   "sha256": "7af51c7723851eea787e7f011a8983c7d91fd3271d56060b2f694b167676c7f1",
-  "gap": "no combat effect: test modifier, sensing or utility"
+  "gap": "needs primitive: directional armour (Armour Points equal to Psy Rating in a 90-degree arc, movable to an ally within 2m)"
  },
  "wh40krp_psychic|Rogue Trader — Into the Storm (WH40K Roleplay)|Rebuke the Mutant": {
   "sha256": "3bdec3b0c63a80343545a1717434255860e3361f19aa76939560c9bd45a372a5",
@@ -1723,7 +1776,41 @@
  },
  "wh40krp_psychic|Rogue Trader — The Navis Primer (WH40K Roleplay)|Mind’s Shadow": {
   "sha256": "0f5663b90532a50e817e564030cfffb8d8f80b6cd3b0857379f5b8f0c58cbf7c",
-  "gap": "no combat effect: test modifier, sensing or utility"
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "test",
+     "stat": "wp",
+     "kind": "focus_power",
+     "modifier": "={5*pr}",
+     "dos": "tens",
+     "effects": [
+      {
+       "op": "mod",
+       "stat": "test.concealment",
+       "value": "={min(30, 3*pr)}",
+       "until": "encounter",
+       "group": "minds-shadow.test.concealment"
+      },
+      {
+       "op": "mod",
+       "stat": "test.silent_move",
+       "value": "={min(30, 3*pr)}",
+       "until": "encounter",
+       "group": "minds-shadow.test.silent_move"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   "pr"
+  ],
+  "kind": "test modifier",
+  "omitted": [
+   "a Concealment Test as a Free Action at the end of each Turn (no hiding in the engine)"
+  ]
  },
  "wh40krp_psychic|Rogue Trader — The Navis Primer (WH40K Roleplay)|Pass Unscathed": {
   "sha256": "59bb729c4ebdde6e409e365ea096bca7ae00106839c281a4829580be148ef580",
@@ -1815,7 +1902,7 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Ambidextrous": {
   "sha256": "09995072fe6270cdebc5d9a3c67267e7dd330d1845a14a1c05ead5d3f95c9ee9",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "needs primitive: 40K two-weapon fighting (the off-hand and Two-Weapon Wielder penalties this talent reduces)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Ancient Warrior": {
   "sha256": "8247052c374901e3b2cda9c61017da3efa3cff5143decfee45f45658d875e5aa",
@@ -1823,7 +1910,7 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Armour-Monger": {
   "sha256": "2bc7ea3397255914357a445dce4b0b8028d627ea4aae8a80815d2264362e390c",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "needs primitive: an Armour Point bonus on the locations the armour covers (a dr modifier ignores Penetration and reaches unarmoured locations)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Arms Master": {
   "sha256": "dbce2a8675cd4a6d10365c4224db9d6aac55e10e238b6a2d5d64e363d2d18be9",
@@ -1831,7 +1918,7 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Assassin Strike": {
   "sha256": "6385ac237b4fc8486d64f46e3efcb7f9eacfb79fa3fb355a6d8a176758bf62a6",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "needs primitive: a free half move after a melee attack on an Acrobatics Test, provoking no free attack"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Baleful Dirge": {
   "sha256": "899190a2416bb48ff7f405617ad095f04377412e1dd852cecd8422b246235511",
@@ -1855,11 +1942,11 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Blade Dancer": {
   "sha256": "b2f74ba1dec183dea32cad0d9fda54ff82794e92d309c015791d2cba022c3556",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "needs primitive: 40K two-weapon fighting (the off-hand and Two-Weapon Wielder penalties this talent reduces)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Blademaster": {
   "sha256": "f63a8ce6e3748e66b94f021fe6f16161086d2cd67f92f5a306b032f600dc5a12",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "needs primitive: re-roll of the attacker's own missed attack (once per Round, bladed weapons)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Blasphemous Incantation": {
   "sha256": "88cca1956e60bfb7dc738001f6d0c1f2589bbe4ce5e5e853384f500b4408e693",
@@ -1867,7 +1954,7 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Blind Fighting": {
   "sha256": "a64ca5b23117aa335df2bc47e90dff033a444d8ab04691db60ad30e05ee8f31b",
-  "gap": "no combat effect in the engine vocabulary"
+  "gap": "needs primitive: 40K obscured-vision attack penalties (halved by this talent)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Blood God’s Contempt": {
   "sha256": "95c4f6ade3617473848647a5ae8336f6c1c19d7ce2c8dc7f2ade54915ee5ce2f",
@@ -1875,7 +1962,7 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Bolter Drill": {
   "sha256": "abc67827c1a3d534e082565cb52f7cfabc89d903789c512b8907f011607d1d34",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "needs primitive: degrees-of-success riders (one extra Degree on semi- or full-auto Bolt fire without a Move Action)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Bulging Biceps": {
   "sha256": "a95ed37ce296cb09c17000aa802965e018ceb0d075b2b634798dff0955f1e48b",
@@ -1899,7 +1986,7 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Combat Master": {
   "sha256": "8a1876f8a3e1ce12a5dc7a7a3f6146a484d32369e9debc2e78d8ad12f1ba1c3a",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "needs primitive: ganging up (the outnumbering bonus in melee)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Combat Sense": {
   "sha256": "eff83a2a500d6fdf0c06ab96a23779981be3e9cec79649e48e74cc502f045722",
@@ -2002,7 +2089,7 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Enemy": {
   "sha256": "186f60516b5986d55f1bdaad5490aeb1181ae465ecb78ed427c707e656b571c0",
-  "gap": "no combat effect: social, knowledge or technical test"
+  "gap": "no combat effect: social test (-10 Fellowship with one group)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Excessive Wealth": {
   "sha256": "020076740ebaba6122567a4d90530d7c7ac1d2f70eaa904cd1e29e6f85610c3e",
@@ -2010,7 +2097,7 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Exotic Weapon Training": {
   "sha256": "c9dbb0a2699a0813576808ea336e5949aeff26c317fda19f08ded602ce158be1",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "no engine effect: weapon proficiency (one exotic weapon)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Eye of Vengeance": {
   "sha256": "7dc8b5262c3b3c8648372243ea64c4cbfe553c7cd26e782314e1b8abf6e0f401",
@@ -2049,11 +2136,11 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Ferric Summons": {
   "sha256": "1dba5d9226009cc087913d8dbc123ab03e4a7ce1693479b52c534163c3e411b6",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "source: no combat rule in the text (calls an unsecured metal object to the hand)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Flesh Render": {
   "sha256": "d1b883f91ce6c0413a2922177483907f0e9b9d45d1060358265438675b60285b",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "needs primitive: Tearing on the doubled-dice idiom (awaiting owner ruling); this talent rolls two extra damage dice and drops the two lowest"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Foresight": {
   "sha256": "a579407eff1471a5b597631255089a8ad20203ebed1d4cebd96e75fafeaa23c5",
@@ -2073,7 +2160,7 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Gunslinger": {
   "sha256": "22dc3eeb7148dc9b918ad1ed9ab7c5e074b39fdb10f55949f95c7f769fdfcdac",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "needs primitive: 40K two-weapon fighting (the off-hand and Two-Weapon Wielder penalties this talent reduces)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Hammer Blow": {
   "sha256": "45c2c2ada73647886830192e83bb913f88f4625b394ca8b17348d06ce2687aff",
@@ -2089,15 +2176,30 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Hatred": {
   "sha256": "28be458726acb3237c7e3bb4b00d42a4e98204be394931d972c54310ee18c848",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "needs primitive: an attack modifier against one named enemy group (40K factions are not creature types)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Heightened Senses": {
   "sha256": "c6a14203a2d94ddbfe07865c0d12f940cb55ac7e2ac3ce1561056692b1a81eab",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test.$sense",
+     "value": 10,
+     "until": "encounter",
+     "group": "heightened-senses.$sense"
+    }
+   ]
+  },
+  "params": [
+   "sense"
+  ],
+  "kind": "test modifier"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Hip Shooting": {
   "sha256": "f99e8b3ab8965d59b641118d38da6a84a1bc8df6e14150d5e50ef6169ca72696",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "needs primitive: 40K action economy (a Full Move and a single shot as one Full Action; the hybrid turn has no Full Action to lift)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Hotshot Pilot": {
   "sha256": "7b85a5df7d30badce9f604dea84e4969463178970a30d4b3499af487e7e1654a",
@@ -2105,7 +2207,7 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Independent Targeting": {
   "sha256": "b6833c127c05b4565f714323e474644cd84ccf59972fcd4f7c80bba73261dadd",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "needs primitive: 40K two-weapon fighting (the off-hand and Two-Weapon Wielder penalties this talent reduces); targets more than 10m apart"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Infused Knowledge": {
   "sha256": "92125fddf454a0bfd18e0991ce47c06e2bd75cb52397b4274cc62a67de0ef033",
@@ -2113,7 +2215,7 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Inspire Wrath": {
   "sha256": "76f95b223ee697f2f416bab5d65ba895be751678e84b7b71a4dd1536910b079a",
-  "gap": "no combat effect: social, knowledge or technical test"
+  "gap": "needs primitive: effects on allies (grants Hatred to listeners on a Charm Test)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Into the Jaws of Hell": {
   "sha256": "9cc5ab6520e50e73291fc7c9fcd34723d1e53e35dc8ffc7599eb6ab3b690f753",
@@ -2125,7 +2227,7 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Iron Jaw": {
   "sha256": "e18339d3a5781c5344bac72c8edf286c0b37d935060a65ec98454dad30cc8953",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "needs primitive: a Toughness Test to ignore being Stunned"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Jaded": {
   "sha256": "f06c0fc2b4b408eddef23ea214aee19a4e20aff0ba6ab3e1293b849917b9aec4",
@@ -2478,7 +2580,7 @@
  },
  "wh40krp_talent|Black Crusade: Tome of Excess|Demagogue": {
   "sha256": "4a449cf910750d9cfdcf6ff61e8dc00ab065e8efa6e251cda5e85e1d82f828c4",
-  "gap": "no combat effect: social, knowledge or technical test"
+  "gap": "no combat effect: Social Conflict (Willpower sapped in a debate)"
  },
  "wh40krp_talent|Black Crusade: Tome of Excess|Disturbing Voice": {
   "sha256": "01cb8a1ebb5e3b03b74eb1c6054cc332b302b027a32c93d39d8f95936f57d299",
@@ -2558,7 +2660,7 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Assassin Strike": {
   "sha256": "cde16fc5f7abf9139fbc255257223c36037be4cc24ec414a4192210f13bc6103",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "needs primitive: a free half move after a melee attack on an Acrobatics Test, provoking no free attack"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Autosanguine": {
   "sha256": "736c560424fe918cb84bc2293a75901623b01646f412d77f5ee235d471220afb",
@@ -2582,11 +2684,11 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Blademaster": {
   "sha256": "75a33ad7149802a51e83c0831292d6a087cce31cb951b336ab8dc70ab1121294",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "needs primitive: re-roll of the attacker's own missed attack (once per Round, bladed weapons)"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Blind Fighting": {
   "sha256": "94c8456d39765300eba6ec58c14c191fe1130cee7e479a2f9c188056bfe08d43",
-  "gap": "no combat effect in the engine vocabulary"
+  "gap": "needs primitive: 40K obscured-vision attack penalties (halved by this talent)"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Bulging Biceps": {
   "sha256": "f2ea0f46e574b051a3f4f5a68a88af7551e54701f16ddac769534065e3bf1d84",
@@ -2598,15 +2700,15 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Chem Geld": {
   "sha256": "8e9fa13866f4290ea75ede732f1f4ce03efcdad0e6d5ce79284abc5e126b7b57",
-  "gap": "no combat effect: social, knowledge or technical test"
+  "gap": "no combat effect: social test (immune to seduction, resistant to charm)"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Cleanse and Purify": {
   "sha256": "10f1f3c21828e9eb698acc890cfdab3d2e94215b94d324ad31af30e626d884d7",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "needs primitive: the Flame quality (an Agility Test to avoid catching fire, at -20 against this attacker)"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Combat Master": {
   "sha256": "25ad175f89ce755d49dca1fea18e34d8e7a3ba96628e70dcfd4f80c74e161c72",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "needs primitive: ganging up (the outnumbering bonus in melee)"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Concealed Cavity": {
   "sha256": "fa9bbf01e3683a1d8404aa92e640b7b508b4336ec0c45ce5992741a8c144a35a",
@@ -2658,7 +2760,7 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Decadence": {
   "sha256": "d90eb10c2544c600e329e8ceaf01b8aed6ef2b8ec9883d7b7c27724df745b281",
-  "gap": "no combat effect in the engine vocabulary"
+  "gap": "no combat effect: resistance to drugs and alcohol"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Deflect Shot": {
   "sha256": "570084e98551cf3a54e79147d24094a49bae964d202c8b8c2953f494e04da309",
@@ -2696,11 +2798,11 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Dual Shot": {
   "sha256": "793b112cc30f543f8f7b0cde010138d6c3ac965de3b7c6a4fd1341094fdfcd5c",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "needs primitive: 40K two-weapon fighting (the off-hand and Two-Weapon Wielder penalties this talent reduces); one Test hits with both weapons"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Dual Strike": {
   "sha256": "685a4ee30cf63e931aaa65723f7d220576fea8a00584046fa53bfbabf7ea2276",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "needs primitive: 40K two-weapon fighting (the off-hand and Two-Weapon Wielder penalties this talent reduces); one Test hits with both weapons"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Electrical Succour": {
   "sha256": "91cfb9eabaefb908110322e55d5a7d938ec39874194df64803b76a65d6c8c9d6",
@@ -2759,11 +2861,38 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Ferric Summons": {
   "sha256": "91cb6a19556eb5dd8d31b06b60be5cbcd46a1759fb6c0ec0a5a200778c5cc6c8",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "source: no combat rule in the text (calls an unsecured metal object to the hand)"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Flagellant": {
   "sha256": "c55151fdf7c23ba894a9b45d7f11da96a0c7fa1d0e3f0b01663912f634d217d1",
-  "gap": "no combat effect in the engine vocabulary"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test.mind_control",
+     "value": 10,
+     "until": "encounter",
+     "group": "flagellant.test.mind_control"
+    },
+    {
+     "op": "mod",
+     "stat": "test.malignancy",
+     "value": 10,
+     "until": "encounter",
+     "group": "flagellant.test.malignancy"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "test modifier",
+  "text_source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.md lines 18697-18710 (OCR)",
+  "text_sha256": "a22819ad71341a4e5c64735bc4ebfe69b12af5d2add516b8b4201230a9051482",
+  "omitted": [
+   "the daily point of self-inflicted Damage that may not be healed (the sheet's state before the fight)",
+   "entering Frenzy as a Free Action (no frenzy in the engine)",
+   "-5 to all Tests on a day the rite is skipped"
+  ]
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Foresight": {
   "sha256": "8a3604c6e7732b9f4f811b9814a411f72a55681895ec190b813eb1ebe7c5f87a",
@@ -2775,7 +2904,7 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Furious Assault": {
   "sha256": "096d1349747b582964ea6a7bd1fe38b2c5c0addbadc3405db89887b8ee22f50f",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "needs primitive: an extra melee attack by Reaction after a hit"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Good Reputation": {
   "sha256": "c2511a22c8f4b57b818b26064cd75ca966657ecda2061212751b4ebe9dfc3518",
@@ -2787,7 +2916,7 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Gunslinger": {
   "sha256": "5f3d8fe7c6f1e8b7703bb1a6f6b2ab68644d535d0e5452f4e82efaba3fb5e523",
-  "gap": "no combat effect in the engine vocabulary"
+  "gap": "needs primitive: 40K two-weapon fighting (the off-hand and Two-Weapon Wielder penalties this talent reduces)"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Hard Target": {
   "sha256": "01ab15061f0846c0d7b9639116ce7412086d412fb7f4c31a1939d6f91b43f6bc",
@@ -2795,11 +2924,11 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Hardy": {
   "sha256": "e92f35e90b2ba9b4c42815cd9810faa7ebcfa0f48fe3a4df137df01a2d18eb38",
-  "gap": "no combat effect in the engine vocabulary"
+  "gap": "no combat effect: natural healing rate"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Hatred": {
   "sha256": "39e33e869a765235eb71d7e13a136e7d65bc5c1bb2cb2d06e2ae0cfaf85699ae",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "needs primitive: an attack modifier against one named enemy group (40K factions are not creature types)"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Heavy Weapon Training": {
   "sha256": "85c9883d3bcf039ca1b631b22dfc1c373fdac9b81287b9451f2530dbdf5ab839",
@@ -2811,7 +2940,7 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Hip Shooting": {
   "sha256": "b4acdb9b1ff01d5f625c5313d0c78cbcd4e0b728ac0997bbbeeea20f194c6064",
-  "gap": "no combat effect in the engine vocabulary"
+  "gap": "needs primitive: 40K action economy (a Full Move and a single shot as one Full Action; the hybrid turn has no Full Action to lift)"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Independent Targeting": {
   "sha256": "31bc56da71e1efa838dd452fb47880d6df95f3284d2c72459b8ec7dc8b73c65c",
@@ -2831,7 +2960,7 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Iron Jaw": {
   "sha256": "5cb93a8c205ae1b57fed85f46e4c6ba513ac19842bcf7601045a8c4765c8b10f",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "needs primitive: a Toughness Test to ignore being Stunned"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Jaded": {
   "sha256": "74cea3426b5ce716658251d24c6aa393e0b6ebb79eafe7b44afc41b087dd9d9c",
@@ -3220,15 +3349,15 @@
  },
  "wh40krp_talent|Dark Heresy: Ascension|Berserker": {
   "sha256": "8fb63b734faac31a14be287d9596b7fb9f4a0113676650e1d95067e2f81f495f",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "needs primitive: frenzy (characteristic swings, immunity to fear, pinning and stun, forced melee), charge bonus, and an extra attack by Reaction on All-Out Attack hits"
  },
  "wh40krp_talent|Dark Heresy: Ascension|Blade Dancer": {
   "sha256": "0dc4c892c73da39f82580e3705bb9455768b7d9ffeeeee22686ec61a71f4b123",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "needs primitive: re-roll of the attacker's own missed attack, a second Parry Reaction, a riposte after a Parry, ganging up and a free move after attacking"
  },
  "wh40krp_talent|Dark Heresy: Ascension|Call of Iron": {
   "sha256": "ab9d1eebc64492c571bbf5e02b0a1f31843bd15f62cff1f88c4a6877bb8929e0",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "source: no combat rule in the text (lifts or calls unsecured metal objects; cannot attack with them)"
  },
  "wh40krp_talent|Dark Heresy: Ascension|Combat Formation": {
   "sha256": "3db765aa15511f56c4c5140b5d4eb8b0369cc4575c567e697bff9397d84bd5e4",
@@ -3256,7 +3385,7 @@
  },
  "wh40krp_talent|Dark Heresy: Ascension|Exemplar of Metal": {
   "sha256": "9d4387dd1432597e75ecce87ac496acd40ce0cf2e41c9ffb6c6f15ac26b7eba8",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "needs primitive: characteristic changes that re-derive the card (S and T +10 change damage and DR) and the Machine (7) trait"
  },
  "wh40krp_talent|Dark Heresy: Ascension|Favoured by Fate": {
   "sha256": "b502e9d198758b777acdfc4ee33ab4eed46601086470ec3bf1cb84f842808611",
@@ -3272,11 +3401,11 @@
  },
  "wh40krp_talent|Dark Heresy: Ascension|Guardian": {
   "sha256": "fe0604d65c05a8274354351ae842f126ab193e7a5670951a141c4daaa6f3cc0d",
-  "gap": "no combat effect in the engine vocabulary"
+  "gap": "needs primitive: swap places with an ally and take the attacks aimed at it"
  },
  "wh40krp_talent|Dark Heresy: Ascension|Gunfighter Saint": {
   "sha256": "d8ed66e509248e8539efb54cbc98f8f1331e7f100b93e86555eca930dac6d571",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "needs primitive: 40K two-weapon fighting (the off-hand and Two-Weapon Wielder penalties this talent reduces); one Test fires both pistols"
  },
  "wh40krp_talent|Dark Heresy: Ascension|Heightened Reactions": {
   "sha256": "91587cbf4f3656d160a345dadbd1487bfa5a950c7f5cc8fbbd1a2912d64e54be",
@@ -3413,15 +3542,15 @@
  },
  "wh40krp_talent|Dark Heresy: Blood of Martyrs|Chain Weapon Expert": {
   "sha256": "df43a89a325ae4abdbbebffdb542fe5024a6a9dd8d92bea3bb6462a2013a3684",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "needs primitive: a weapon striking its own wielder (Eviscerator self-hits)"
  },
  "wh40krp_talent|Dark Heresy: Blood of Martyrs|Drill Instruction": {
   "sha256": "3b6b300f82f4d6bde3ea45f43204a99c43f99547a143f6b0e70157e107c730b4",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "no engine effect: weapon proficiency (lends a Weapon Training talent on a Command Test)"
  },
  "wh40krp_talent|Dark Heresy: Blood of Martyrs|Flame Weapon Expert": {
   "sha256": "2d2776ed86750102a6fa54fb5d7fb321741c4de1f83b8af54760017c290b24b4",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "needs primitive: weapon jams (the talent makes Flame weapons Reliable)"
  },
  "wh40krp_talent|Dark Heresy: Blood of Martyrs|Hit and Run": {
   "sha256": "af0c7607107cdcaa6d628b95552372c0b3035aec5af8805a05f33bacde9082ad",
@@ -3457,7 +3586,7 @@
  },
  "wh40krp_talent|Dark Heresy: Daemon Hunter|Cult Briefing": {
   "sha256": "5fe81d41fb6e8a1f9acbcb148eed585da48d84d036af04154a94949f4342b6a2",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "needs primitive: talent grants chosen by cult type (skills, +5 Fellowship and talents such as Hardy or Frenzy, each its own row)"
  },
  "wh40krp_talent|Dark Heresy: Daemon Hunter|Emperor's Tarot": {
   "sha256": "ca191c40a63397995f535d897a9d144feda3a243b9046adcfab003a89a46da1e",
@@ -3605,11 +3734,11 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Assassin Strike": {
   "sha256": "fc36b04a78b2b55e7714e30a1dc883054219c2edda2f93b639308987c069ee14",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "needs primitive: a free half move after a melee attack on an Acrobatics Test, provoking no free attack"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Astartes Weapon Training": {
   "sha256": "3115517be1089c41e9eb9679f6207a926af485f5d1179fd737e6f08a93adc93c",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "no engine effect: weapon proficiency (Astartes weapons; the row's heal clause is the next table line, Autosanguine)"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Basic Weapon Training": {
   "sha256": "a96345eeb118180a3efa01c7cd99a53c1bd47da06b97791beeadb73c29668e2f",
@@ -3633,11 +3762,11 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Blademaster": {
   "sha256": "405beebac57b37c18ece1c86f30073a25d952c31df58bcc2d783a94cf1c5a738",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "needs primitive: re-roll of the attacker's own missed attack (once per Round, bladed weapons)"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Blind Fighting": {
   "sha256": "bcb40833228ddcfe69cc91cf49c5128b6c8c1890979a26be3f7435896a1a0d4b",
-  "gap": "no combat effect in the engine vocabulary"
+  "gap": "needs primitive: 40K obscured-vision attack penalties (halved by this talent)"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Bolter Drill": {
   "sha256": "c845cd17f5bb802be3830d7e3147fede2750a5fef0ca757106dcf50f90f06a4c",
@@ -3657,11 +3786,11 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Chem Geld": {
   "sha256": "6ba1cfdfe6f40a43152291b9ff16f0a0c74c2abfd90f395838bd03d44c58f0ce",
-  "gap": "no combat effect: social, knowledge or technical test"
+  "gap": "no combat effect: social test (immune to seduction, resistant to charm)"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Cleanse and Purify": {
   "sha256": "cabd7bd1844f980633e10813e04f8e94bef356e5a3c8d9c5256ee848986bda6e",
-  "gap": "no combat effect in the engine vocabulary"
+  "gap": "needs primitive: the Flame quality (an Agility Test to avoid catching fire, at -20 against this attacker)"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Combat Formation": {
   "sha256": "0e84f0110d202f67889f30d6d265a4a0cd2138652e453a687efe9a2fc42e59a5",
@@ -3669,7 +3798,7 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Combat Master": {
   "sha256": "efb86c9af02afb2e268e9fa0e74bef30f19eb55b3d14ebe5e5e79ec0d662e1e7",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "needs primitive: ganging up (the outnumbering bonus in melee)"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Combat Sense": {
   "sha256": "29a8b8e3aa7937b7129d8214be5a933f4e56780290fbc5a18433df3b329a26fd",
@@ -3721,7 +3850,7 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Deathwatch Training": {
   "sha256": "a88bc1afb77e4ba096892d569c9f82ae933231a5f092eab6a2562945324423ef",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "source: summary-only row (the core book's talent table line); the full description is in neither the export nor the OCR"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Deflect Shot": {
   "sha256": "87e5e8f8a0be885f31adecac722b2cb547c2850fa4556d8eeb9fd096d1129c4d",
@@ -3755,7 +3884,7 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Dual Shot": {
   "sha256": "e03448d2516d0aa299730b77cac79076d6693208b292c9ea5a09fc501a8ed6c8",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "needs primitive: 40K two-weapon fighting (the off-hand and Two-Weapon Wielder penalties this talent reduces); one Test hits with both weapons"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Dual Strike": {
   "sha256": "9930f48dbf04cde6d1f04310fe8b73cd2ade91b2e0e4d8cff577a49b66ab4cd0",
@@ -3767,7 +3896,7 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Enemy": {
   "sha256": "202be249e66d4f4938f4b26390f5f619ee1edeef0366277c2124f5bf326d9ff6",
-  "gap": "no combat effect in the engine vocabulary"
+  "gap": "no combat effect: social test (-10 Fellowship with one group)"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Energy Cache": {
   "sha256": "04373fd4ac51c839d44c3e40b773200ef38a4806e0542b44ceb8f96842dfb25c",
@@ -3818,7 +3947,7 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Ferric Summons": {
   "sha256": "9dc2d492bd3deec5bad042ac34b4140e6294edd978e11df0f31a093da25f8d79",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "source: no combat rule in the text (calls an unsecured metal object to the hand)"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Flesh Render": {
   "sha256": "59cb4cfba0722cdb286092cab0ce1f474398cfcb23c7668fac2608a8a4dcddb3",
@@ -3834,7 +3963,7 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Furious Assault": {
   "sha256": "8df21521c8ce0a2f2e4de1061173a40f3c5a70c7e76f9e756419db1fc8c52140",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "needs primitive: an extra melee attack by Reaction after a hit"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Good Reputation": {
   "sha256": "1e12969cbe4133f9431ad2df9f01e106c7adadafa61adb8ae658118260aa0ff5",
@@ -3846,11 +3975,11 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Gunslinger": {
   "sha256": "2d4f83bb0376eefad064f912f0491e3ef3f9d071cf529ec38e0d6027c6e1cbd3",
-  "gap": "no combat effect in the engine vocabulary"
+  "gap": "needs primitive: 40K two-weapon fighting (the off-hand and Two-Weapon Wielder penalties this talent reduces)"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Hammer Blow": {
   "sha256": "df001121ce07095778432008b39d66dc674cc3974f2b694ecb38c40381918337",
-  "gap": "no combat effect in the engine vocabulary"
+  "gap": "source: summary-only row (the core book's talent table line); the full description is in neither the export nor the OCR"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Hard Target": {
   "sha256": "38310d64f68bb9e81a90f38cccbf85543a9d4cac873bf519e6bb27265957baa4",
@@ -3862,7 +3991,7 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Hatred": {
   "sha256": "3bf81bd98835a938584bb8653b5670fe7a9fdc0db1065f604f1128621e922dca",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "needs primitive: an attack modifier against one named enemy group (40K factions are not creature types)"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Heavy Weapon Training": {
   "sha256": "26b2a7b43d95a8d6ab5e3a2f4ca61f1a4ff60a6940cec3da48876cd621070b68",
@@ -3874,7 +4003,7 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Hip Shooting": {
   "sha256": "5a247e8eac3a5462ce7785b97ad2e901b3e06842a86421d2268932d3a23d60d2",
-  "gap": "no combat effect in the engine vocabulary"
+  "gap": "needs primitive: 40K action economy (a Full Move and a single shot as one Full Action; the hybrid turn has no Full Action to lift)"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Hot Shot Pilot": {
   "sha256": "c842fe92a2d213fa2de450bf462e09835776983178496db2798a6768f6c741c8",
@@ -3906,7 +4035,7 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Iron Jaw": {
   "sha256": "8ed0784bb6813d7df58b37cc18b0ad0666c5686b55615ad2d6691d371c3e1fa6",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "needs primitive: a Toughness Test to ignore being Stunned"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Jaded": {
   "sha256": "e3bc44a7d3f2349aaeb6f6d65f43f34d68af4f3094fac711137ed60f585b6576",
@@ -4375,11 +4504,11 @@
  },
  "wh40krp_talent|Deathwatch: First Founding|Guerilla Training": {
   "sha256": "1e54efea42f89f90618fce176f07a1b8bc45291c791d25a84b7fe05200983991",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "no combat effect: stealth Test penalties of power armour removed"
  },
  "wh40krp_talent|Deathwatch: First Founding|Honour or Death": {
   "sha256": "ffc548ccf9d60b38f0bdca0d1bbd13a23538dff504deb88e6709e27d6f5c5447",
-  "gap": "no combat effect: social, knowledge or technical test"
+  "gap": "needs primitive: Proven, Felling and Razor-Sharp weapon qualities and Elite or Master creature tiers"
  },
  "wh40krp_talent|Deathwatch: First Founding|Mental Fortitude": {
   "sha256": "99983068f2a0b44ba66341f01d0676bbb06debc428b1f38b1ef937bd62442f99",
@@ -4407,19 +4536,19 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Ambidextrous": {
   "sha256": "7e00f04f845903454c1844ae318b77ba807c9005f6c77a305f541d1af2164ca3",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "needs primitive: 40K two-weapon fighting (the off-hand and Two-Weapon Wielder penalties this talent reduces)"
  },
  "wh40krp_talent|Only War Core Rulebook|Armour-Monger": {
   "sha256": "d523e78337654be98e67a2386ee6349fd254cf9099758c6872d97131f4526de2",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "needs primitive: an Armour Point bonus on the locations the armour covers (a dr modifier ignores Penetration and reaches unarmoured locations)"
  },
  "wh40krp_talent|Only War Core Rulebook|Arms Master": {
   "sha256": "23985337ba4eb964a616ea76bc2f8e84c2fb32e1e3eddbbbc1ea23d0f5cec0c6",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "no engine effect: weapon proficiency (untrained weapons at -10 instead of -20; row text truncated, read from the OCR of the book page)"
  },
  "wh40krp_talent|Only War Core Rulebook|Assassin Strike": {
   "sha256": "59b9bdbb8a13eaacfdb336408565fc1b999823324310c3131d045d7860289ea6",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "needs primitive: a free half move after a melee attack on an Acrobatics Test, provoking no free attack"
  },
  "wh40krp_talent|Only War Core Rulebook|Bastion of Iron Will": {
   "sha256": "d83d99d49791b43f8845b956c22af7a352a00c2706a0dc62cd7701b586714f30",
@@ -4435,15 +4564,15 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Blade Dancer": {
   "sha256": "afc875045eb18f3b85af18c9d1a4db9ce53f1e14c8df24c458e7db16baf87d44",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "needs primitive: 40K two-weapon fighting (the off-hand and Two-Weapon Wielder penalties this talent reduces)"
  },
  "wh40krp_talent|Only War Core Rulebook|Blademaster": {
   "sha256": "f33c606163c79a86790e7aec5aaf9a09ab8c9fe288d7d2bd4476826d337ad997",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "needs primitive: re-roll of the attacker's own missed attack (once per Round, bladed weapons)"
  },
  "wh40krp_talent|Only War Core Rulebook|Blind Fighting": {
   "sha256": "802fd7c87952aa5be1c6b94f0c0a11ad7464b3e3cea1cb78f0c88427e4f1ee5e",
-  "gap": "no combat effect in the engine vocabulary"
+  "gap": "needs primitive: 40K obscured-vision attack penalties (halved by this talent)"
  },
  "wh40krp_talent|Only War Core Rulebook|Bulging Biceps": {
   "sha256": "229bce858defd8c6e83b3095e9cbab166cb7f7565a37de5e7adadc52f6634ce4",
@@ -4463,7 +4592,7 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Combat Master": {
   "sha256": "b275ed7fa80e92dbb78dc3d122a985d051518578eb2f9ac30d88486979f8fad6",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "needs primitive: ganging up (the outnumbering bonus in melee)"
  },
  "wh40krp_talent|Only War Core Rulebook|Combat Sense": {
   "sha256": "97d599cbdd53a390f5c2383d9cab0bd19c1f6511c2dcc44330cb023a1fa19672",
@@ -4550,7 +4679,7 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Double Team": {
   "sha256": "894c74706477ad2c0fbe85694776bd25a9165d3f97fa262051f52527098cd1d2",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "needs primitive: ganging up (the outnumbering bonus in melee)"
  },
  "wh40krp_talent|Only War Core Rulebook|Enemy": {
   "sha256": "cbc9400a3fe53ee647800df50a689334f6a0623e1cf04a4b0012712032b96fd0",
@@ -4558,7 +4687,7 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Exotic Weapon Training": {
   "sha256": "938cf8d22f2af9fb623bf230435c6deb9bdedd15b4756f213d62474c16fa64d1",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "no engine effect: weapon proficiency (one exotic weapon)"
  },
  "wh40krp_talent|Only War Core Rulebook|Eye of Vengeance": {
   "sha256": "4af3b0088d97172c116b5933b9c14d93f5e46cee9741af946f8d7360212ebb3f",
@@ -4597,7 +4726,7 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Ferric Summons": {
   "sha256": "08ac7e5511330e961afd20e50f9872705b12262e95f3e1b83b4160e71fae25fb",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "source: no combat rule in the text (calls an unsecured metal object to the hand)"
  },
  "wh40krp_talent|Only War Core Rulebook|Foresight": {
   "sha256": "9745d0c28b12276fc4e815381b41ba199a41347bbaf5e7ef2054c885019b8efa",
@@ -4613,7 +4742,7 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Gunslinger": {
   "sha256": "98eaf1758e9cd5ca1a4d69fdbddf26f92bff7b817023c454b3d09a7dccaee2b8",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "needs primitive: 40K two-weapon fighting (the off-hand and Two-Weapon Wielder penalties this talent reduces)"
  },
  "wh40krp_talent|Only War Core Rulebook|Hammer Blow": {
   "sha256": "37375bc336af4d97e8902f311e90af49da21318551f4bc03e76c1554731288a5",
@@ -4629,15 +4758,30 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Hatred": {
   "sha256": "98b2bfcc7eeff8df0740bbf2910522aaffc25f28fd20e2edbaf520a0d2ba387c",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "needs primitive: an attack modifier against one named enemy group (40K factions are not creature types)"
  },
  "wh40krp_talent|Only War Core Rulebook|Heightened Senses": {
   "sha256": "209723b4bf3a49cd01ac4eacfa7021a32f918f8135647b779e6170fa72437775",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test.$sense",
+     "value": 10,
+     "until": "encounter",
+     "group": "heightened-senses.$sense"
+    }
+   ]
+  },
+  "params": [
+   "sense"
+  ],
+  "kind": "test modifier"
  },
  "wh40krp_talent|Only War Core Rulebook|Hip Shooting": {
   "sha256": "f3dac0476e605a0dac8c20011c1a1189d40e557fd37a681f887519fa2366e59f",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "needs primitive: 40K action economy (a Full Move and a single shot as one Full Action; the hybrid turn has no Full Action to lift)"
  },
  "wh40krp_talent|Only War Core Rulebook|Hotshot Pilot": {
   "sha256": "1d99a0f9b1ebb1ee9942d4d28f7100e7480364ade63559ca67d9dd939adb7b24",
@@ -4645,7 +4789,7 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Independent Targeting": {
   "sha256": "e15bfb093792a9997cfbba7a7af2c8eb61eef4e7293b4f9b32b1bb428b789537",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "needs primitive: 40K two-weapon fighting (the off-hand and Two-Weapon Wielder penalties this talent reduces); targets more than 10m apart"
  },
  "wh40krp_talent|Only War Core Rulebook|Infused Knowledge": {
   "sha256": "8b2265b9160a3a34eb250388c90745cc95a6b0429267538fa67b5a43d2c6c7d2",
@@ -4653,7 +4797,7 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Inspire Wrath": {
   "sha256": "aa1a3d6cdd2c63ed07878803305e99c5e0395e526d1a6f3409f80a8572b6aa2c",
-  "gap": "no combat effect: social, knowledge or technical test"
+  "gap": "needs primitive: effects on allies (grants Hatred to listeners on a Charm Test)"
  },
  "wh40krp_talent|Only War Core Rulebook|Into the Jaws of Hell": {
   "sha256": "6d3345957ac73f9332bac5d8a4ffcee1e08a9732f5c4a413dc8af01073a05fea",
@@ -4665,7 +4809,7 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Iron Jaw": {
   "sha256": "29af35dee8a7489652abe2c950f02b185f70275467df9030830a11ef70dc5b93",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "needs primitive: a Toughness Test to ignore being Stunned"
  },
  "wh40krp_talent|Only War Core Rulebook|Jaded": {
   "sha256": "48633d129b5a8c82d90a2420d80b6c4069c7f72d19125366d39cae219402e6b2",
@@ -4677,7 +4821,7 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Lasgun Barrage": {
   "sha256": "28cebe6849e7312d17e3ad53bbe222f79bc564f89311f7b769bcda9bd29cd5b1",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "needs primitive: degrees-of-success riders (one extra Degree on semi- or full-auto Las fire without a Move Action)"
  },
  "wh40krp_talent|Only War Core Rulebook|Leap Up": {
   "sha256": "0aeeaa846d65a00d963ab18d48e3a7e06bb4dc8c454c2d23e23976ae5e5d5545",
@@ -4998,7 +5142,7 @@
  },
  "wh40krp_talent|Only War: Hammer of the Emperor|Bombardier": {
   "sha256": "87628a7b1a51a8269a2a2b4d7cf3a564ed4662a69fb286b418cea86742de3c5e",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "needs primitive: Indirect weapons and scatter"
  },
  "wh40krp_talent|Only War: Hammer of the Emperor|Calculated Barrage": {
   "sha256": "2230dfaf471290437d80d3ee01e1239b8e0b44eca3368703e4b4c3f871046335",
@@ -5006,11 +5150,11 @@
  },
  "wh40krp_talent|Only War: Hammer of the Emperor|Chain Weapon Expertise": {
   "sha256": "84b51cd6c363ff28c25b0fb1efac1d545e227e0cb3a017f889d38b1ac5ba7004",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "needs primitive: Tearing on the doubled-dice idiom (awaiting owner ruling); this talent rolls two extra damage dice and drops the two lowest"
  },
  "wh40krp_talent|Only War: Hammer of the Emperor|Cleanse and Purify": {
   "sha256": "fc091c3c88232c944c693062064aaf910075d8f6b910cab0d4a7aa0599d69c95",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "needs primitive: the Flame quality (an Agility Test to avoid catching fire, at -20 against this attacker)"
  },
  "wh40krp_talent|Only War: Hammer of the Emperor|Creative Killer": {
   "sha256": "e8c9214e27cf1513f1ae112d9e433cafa26433928e7128e65e435a5f566d7a48",
@@ -5030,11 +5174,11 @@
  },
  "wh40krp_talent|Only War: Hammer of the Emperor|Drop Trooper": {
   "sha256": "e4f707979b021ebae307bf53c684c5dfccc12c8e0fc4875128dcefcd7b9befc9",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "gap": "no combat effect: grav-chute landing Test and falling distance"
  },
  "wh40krp_talent|Only War: Hammer of the Emperor|Duelist": {
   "sha256": "952ad5c7f205edfb82ca0088345e6a694c2de8b928cf7ce0c6a850fb1b562e41",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "needs primitive: degrees-of-success riders (+2 Degrees in a one-on-one melee)"
  },
  "wh40krp_talent|Only War: Hammer of the Emperor|Excellent Cook": {
   "sha256": "d412a5b4f703d740147428e4ccc18516094d5d88382846c67da32b456966571a",
@@ -5058,11 +5202,11 @@
  },
  "wh40krp_talent|Only War: Hammer of the Emperor|Las Weapon Expertise": {
   "sha256": "8119744fd6eb052b1b0fea6dcba8c92bbd185683d82ff584f49293e8d7c4bf3b",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "needs primitive: degrees-of-success riders (-5 to the target's Dodge per extra Degree with las weapons)"
  },
  "wh40krp_talent|Only War: Hammer of the Emperor|Las Weapon Mastery": {
   "sha256": "88e0e8ff84fbe1153db2b479433ce368afede457d6c74010bdb2aee8306ebef6",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "needs primitive: degrees-of-success riders (+1 Damage per two extra Degrees with las weapons)"
  },
  "wh40krp_talent|Only War: Hammer of the Emperor|Lasgun Volley": {
   "sha256": "e6dc7fd257ff29ecd2e1eda85e21089c019208cdb1ca203b3cf27c9a4c244c13",
@@ -5194,7 +5338,7 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Ambidextrous": {
   "sha256": "a176b82495603c60adf05c6a8027b78977f077ffc1e543415233efad380ac62e",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "needs primitive: 40K two-weapon fighting (the off-hand and Two-Weapon Wielder penalties this talent reduces)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Armour of Contempt": {
   "sha256": "c757371be4152fc28be17a2a92db7cca9fc0f2adb40167cd78146b29dac0f945",
@@ -5202,7 +5346,7 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Assassin Strike": {
   "sha256": "8493d0f448973584e3ed135a298b6bb820d583798b4bd992761a68fc5a18aac2",
-  "gap": "no combat effect: social, knowledge or technical test"
+  "gap": "needs primitive: a free half move after a melee attack on an Acrobatics Test, provoking no free attack"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Autosanguine": {
   "sha256": "b1f52f1a553f73edf838731b6308cb28cf509f20a8bc9609b2a7c40eb43c07b2",
@@ -5210,7 +5354,7 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Basic Weapon Training": {
   "sha256": "4890d38af53712ac64773a94bbc406b66b5d81c91f1dcaa53419f3a2bcb18f45",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "no engine effect: weapon proficiency (one Basic weapon group)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Bastion of Iron Will": {
   "sha256": "784e08d033bf9e3ba4962fc8bbea914284c14244014c3fc1542705bb34fc1a80",
@@ -5230,7 +5374,7 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Blademaster": {
   "sha256": "146d19e4c71f0fbd6eb6c8965cd13c52a89cfbf31a0f2a5fbd67e2474971a067",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "needs primitive: re-roll of the attacker's own missed attack (once per Round, bladed weapons)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Blessed Radiance": {
   "sha256": "db2cb9aa80034dfec9bbf19f00781199eb1c421315297a6900581410b6698d07",
@@ -5238,7 +5382,7 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Blind Fighting": {
   "sha256": "218314d3792a6a4867bd9b7f375092c9c83b2906d826cf42802b8171869fd93e",
-  "gap": "no combat effect: social, knowledge or technical test"
+  "gap": "needs primitive: 40K obscured-vision attack penalties (halved by this talent)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Bloodtracker": {
   "sha256": "d487959e3621f1f8cb1e44047c6630fc33de7fd4f428ed68d98f19a3e24b7d44",
@@ -5258,7 +5402,7 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Cleanse and Purify": {
   "sha256": "f0b94d6d7153d850122c9ae7c14cad9569342a34858e9b2e43481a8319103125",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "needs primitive: the Flame quality (an Agility Test to avoid catching fire, at -20 against this attacker)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Combat Formation": {
   "sha256": "b37dd3939f5c7ebff544b5708b4f90fd6086acd3ad5c5f317285c4febd6a4e56",
@@ -5266,7 +5410,7 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Combat Master": {
   "sha256": "b1528bc97e09c1e79d5daea9b9c69db5e2f41cbf71528280491e97aeb36bf476",
-  "gap": "no combat effect: social, knowledge or technical test"
+  "gap": "needs primitive: ganging up (the outnumbering bonus in melee)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Combat Sense": {
   "sha256": "30f2bd5b3cda5802c29845934f85d15efaaf89656fea3ab01356c8f05eda20bd",
@@ -5348,7 +5492,7 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Double Team": {
   "sha256": "62a09bdbf526ef3111f33d310598def45ea42e5ee70932a2c9ab10d7de189d64",
-  "gap": "no combat effect: social, knowledge or technical test"
+  "gap": "needs primitive: ganging up (the outnumbering bonus in melee)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Dual Shot": {
   "sha256": "517aadf877e87f44aa69cc0edb1e7817c81fe41e44a35e4c7f3e13787a991a56",
@@ -5372,7 +5516,7 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Enemy": {
   "sha256": "e9d2094b2cb73dc3620fd37db68a7fab03e9aaba41f587fa8aadcb933ee507a9",
-  "gap": "no combat effect: social, knowledge or technical test"
+  "gap": "no combat effect: social test (-10 Fellowship with one group)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Energy Cache": {
   "sha256": "085826c25cad330741da4c28e4a5f9b267ff8f82c8795f22cfed365caef8bd7e",
@@ -5427,11 +5571,11 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Ferric Summons": {
   "sha256": "f9df77cd515fa4286a9d627597c3d396e84a602e3edddc27fcb904c47ea1ad9a",
-  "gap": "no combat effect: social, knowledge or technical test"
+  "gap": "source: no combat rule in the text (calls an unsecured metal object to the hand)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Flame Weapon Training": {
   "sha256": "b815ef34db3b38241f70f33b2352f3d2d5bf7290fecfaeb285c9aae46ebb304b",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "no engine effect: weapon proficiency (Flame weapons)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Foresight": {
   "sha256": "08a78f0e5fe1ed0c60bba7c847c2e12ee03ad35cbd82dc5c245677a030e9d6b6",
@@ -5451,7 +5595,7 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Guardian": {
   "sha256": "a0de71e6398fd3572762f39f1fa70c5b4930a75341e4b9d1f50141cbba35c77d",
-  "gap": "no combat effect: social, knowledge or technical test"
+  "gap": "needs primitive: swap places with an ally and take the attacks aimed at it"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Gun Blessing": {
   "sha256": "8cb004cbcf51639288347304b1cbac6486ecff929c0cb58bf9df636ebe645fb2",
@@ -5459,7 +5603,7 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Gunslinger": {
   "sha256": "720790dfe500e720aa9465d4807409d7406efe6a719623edb9f1b34e7ac2da9e",
-  "gap": "no combat effect: social, knowledge or technical test"
+  "gap": "needs primitive: 40K two-weapon fighting (the off-hand and Two-Weapon Wielder penalties this talent reduces)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Hard Bargain": {
   "sha256": "5c00de128432c6138d8609decd15273723d1f0cc6165450ce60404b444ff5a09",
@@ -5475,19 +5619,34 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Hatred": {
   "sha256": "89ef5e71cc0357c93d9131c19f6073c88891f6c03a54ea42d83fc57511522d46",
-  "gap": "no combat effect: social, knowledge or technical test"
+  "gap": "needs primitive: an attack modifier against one named enemy group (40K factions are not creature types)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Heavy Weapon Training": {
   "sha256": "7533d9b1cfe1b9df2507ca534cebc1e2a8903b002b601ea95a70603f023e24ae",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "no engine effect: weapon proficiency (one Heavy weapon group)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Heightened Senses": {
   "sha256": "339ebce0839dfc5efd2eef40dfde75cd5d2d143fe4bc0744856f45f231b88395",
-  "gap": "no combat effect: social, knowledge or technical test"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test.$sense",
+     "value": 10,
+     "until": "encounter",
+     "group": "heightened-senses.$sense"
+    }
+   ]
+  },
+  "params": [
+   "sense"
+  ],
+  "kind": "test modifier"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Hip Shooting": {
   "sha256": "af23e5211765bb6dfef0f78666c40a9b9da00fa2b7eb4b7cdc83457195fa6fc3",
-  "gap": "no combat effect: social, knowledge or technical test"
+  "gap": "needs primitive: 40K action economy (a Full Move and a single shot as one Full Action; the hybrid turn has no Full Action to lift)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Hotshot Pilot": {
   "sha256": "f1fb6835b68468114277ec858ef1d604b3161419bed0892ad841ff5100c313a4",
@@ -5519,7 +5678,7 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Iron Jaw": {
   "sha256": "4308ef18f8039139fb6aa589a0a028d78582e5823935db352674cb034c7b2e9b",
-  "gap": "no combat effect: social, knowledge or technical test"
+  "gap": "needs primitive: a Toughness Test to ignore being Stunned"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Jaded": {
   "sha256": "727594f2de09e07ebd9f9da5eb5837dbb804035301c6b67fdb7b98edfac8ea27",
@@ -5944,7 +6103,7 @@
  },
  "wh40krp_talent|Rogue Trader: Hostile Acquisitions|Cold Soul": {
   "sha256": "c6ded2c78c5d4668a4d68dae1af19c2ef7cb5b23ef3df08690c72d82896e0099",
-  "gap": "no engine effect: weapon proficiency (the engine has no untrained-weapon penalty)"
+  "gap": "no combat effect: social test modifiers and Insanity bookkeeping"
  },
  "wh40krp_talent|Rogue Trader: Hostile Acquisitions|Combat Flair": {
   "sha256": "6e821957134ff902549fa5b67470e87c34fc32869df936ca6c2e51f766794545",

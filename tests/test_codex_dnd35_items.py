@@ -136,6 +136,9 @@ class Table(unittest.TestCase):
 
 def hobgoblin_with(name, book):
     card = json.loads((CONTROLS / "hobgoblin-warrior.json").read_text(encoding="utf8"))
+    # The SRD hobgoblin's scores: an item that changes an ability score
+    # (Warlord's breastplate, Foxhide Armor) needs the base score.
+    card.setdefault("attributes", dict(str=13, dex=11, con=12, int=10, wis=9, cha=8))
     # An item that spends the wielder's spell slots (a runestaff) needs them.
     _, entry = cx._pick(name, book)
     values = cx.resolve(entry, {})
