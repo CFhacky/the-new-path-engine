@@ -6728,8 +6728,20 @@
   "terms_and_affixes|Dungeon Masters Guide v3.5|Anarchic": {
    "edition": "35",
    "fields_sha256": "864804677b8c69afe4b18dce97d9f55b6a4e1fcd8e92280075a6731e617f9298",
-   "gap": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling)",
-   "rule": null,
+   "kind": "weapon",
+   "rule": {
+    "aligned_dice": [
+     {
+      "alignments": [
+       "lawful"
+      ],
+      "value": "2d6"
+     }
+    ],
+    "overcomes": [
+     "chaotic"
+    ]
+   },
    "sha256": "f9af149b209a69e8a9a3494499551d5da0e3ecede04f4dfe7dc84948e0aa5f74"
   },
   "terms_and_affixes|Dungeon Masters Guide v3.5|Animated": {
@@ -6756,8 +6768,20 @@
   "terms_and_affixes|Dungeon Masters Guide v3.5|Axiomatic": {
    "edition": "35",
    "fields_sha256": "e5b14cfc6421259a4e9aeb6efdddc37f80a07e65037d967d1aa74d3af1a4de8f",
-   "gap": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling)",
-   "rule": null,
+   "kind": "weapon",
+   "rule": {
+    "aligned_dice": [
+     {
+      "alignments": [
+       "chaotic"
+      ],
+      "value": "2d6"
+     }
+    ],
+    "overcomes": [
+     "lawful"
+    ]
+   },
    "sha256": "22aea298b3bcc54d356f7571fc9b2c2ed22729a60574b480236c80984b0abbf8"
   },
   "terms_and_affixes|Dungeon Masters Guide v3.5|Bane": {
@@ -6916,8 +6940,20 @@
   "terms_and_affixes|Dungeon Masters Guide v3.5|Holy": {
    "edition": "35",
    "fields_sha256": "b7287a308ac9f7fd478119d4b18cd8880934e3b03bdbe80f7380d76d45176c5d",
-   "gap": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling)",
-   "rule": null,
+   "kind": "weapon",
+   "rule": {
+    "aligned_dice": [
+     {
+      "alignments": [
+       "evil"
+      ],
+      "value": "2d6"
+     }
+    ],
+    "overcomes": [
+     "good"
+    ]
+   },
    "sha256": "2d02045b91c24bfa35325ae6840a7081fdc6183b4112b9f0ed72b85569b6f2a5"
   },
   "terms_and_affixes|Dungeon Masters Guide v3.5|Icy Burst": {
@@ -7104,8 +7140,17 @@
   "terms_and_affixes|Dungeon Masters Guide v3.5|Unholy": {
    "edition": "35",
    "fields_sha256": "3aad2f665f2ffba0c5c50383e52da84b4880dd1e38e5cc02af234c0f31ae9196",
-   "gap": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling)",
-   "rule": null,
+   "kind": "weapon",
+   "rule": {
+    "aligned_dice": [
+     {
+      "alignments": [
+       "good"
+      ],
+      "value": "2d6"
+     }
+    ]
+   },
    "sha256": "e63204c1463b8fd4bc803ab18e5f36aefab6ca09e8c39e12622928273530cf8d"
   },
   "terms_and_affixes|Dungeon Masters Guide v3.5|Vicious": {

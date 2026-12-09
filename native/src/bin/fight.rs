@@ -1309,6 +1309,19 @@ fn line(ids: &[String], e: &Value, bound: Option<&(String, String)>) -> Option<S
         if !defended && get("armor_divisor").is_some_and(|d| !d.is_null()) {
             bits.push(format!("armor divisor ({})", text(e, "armor_divisor")));
         }
+        if !defended && truthy(get("aligned_dice")) {
+            // Extra dice against an alignment, before DR (abilities ALIGNED_DICE).
+            let parts: Vec<String> = e["aligned_dice"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .map(|x| {
+                    let names: Vec<String> = x["alignments"].as_array().into_iter().flatten().map(py_str).collect();
+                    format!("+{} against {} ({})", text(x, "value"), names.join("/"), text(x, "raw"))
+                })
+                .collect();
+            bits.push(format!("{} before DR", parts.join(", ")));
+        }
         if !defended && truthy(get("dropped_dice")) {
             let dropped: Vec<String> = e["dropped_dice"].as_array().into_iter().flatten().map(py_str).collect();
             bits.push(format!("dropped die {}", dropped.join(", ")));

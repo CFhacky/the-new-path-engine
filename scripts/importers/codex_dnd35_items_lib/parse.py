@@ -38,13 +38,16 @@ BURSTS = {"flaming burst": "flaming", "icy burst": "frost", "shocking burst": "s
 # Compendium Acidic Burst: the same in acid).
 BURST_CRIT = {"flaming burst": ("fire", "1d10"), "icy burst": ("cold", "1d10"),
               "shocking burst": ("electricity", "1d10"), "acidic burst": ("acid", "1d10")}
+# Aligned properties (abilities ALIGNED_DICE, owner ruling 2026-12-09:
+# added before DR): +2d6 against the named alignments, and the alignment the
+# weapon counts as against DR where the property row says so (DMG v3.5
+# p. 225: holy is good-aligned, unholy evil, axiomatic lawful, anarchic
+# chaotic). The lawful and chaotic property rows name only the dice.
+ALIGNED = {"holy": (["evil"], "good"), "unholy": (["good"], "evil"),
+           "axiomatic": (["chaotic"], "lawful"), "anarchic": (["lawful"], "chaotic"),
+           "lawful": (["chaotic"], None), "chaotic": (["lawful"], None)}
 # Properties and materials the engine leaves out, with the reason.
 OMIT = {
-    "holy": "holy: +2d6 against evil targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))",
-    "unholy": "unholy: +2d6 against good targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))",
-    "axiomatic": "axiomatic: +2d6 against chaotic targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))",
-    "anarchic": "anarchic: +2d6 against lawful targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))",
-    "lawful": "lawful: +2d6 against chaotic targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))",
     "bane": "bane: bonus against one creature type (needs primitive: modifier limited by target type)",
     "dragonbane": "bane: bonus against dragons (needs primitive: modifier limited by target type)",
     "wounding": "wounding: Constitution damage (needs primitive: ability damage)",
@@ -83,7 +86,6 @@ for burst, base in BURSTS.items():
 
 OCR_WORDS = ((r"\bflam ?ing?\b", "flaming"), (r"\bfrest\b", "frost"))
 OMIT.update({
-    "chaotic": "chaotic: +2d6 against lawful targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))",
     "shadowstrike": "shadowstrike: extra reach once per day (needs primitive: reach change)",
     "eager": "eager: initiative and readiness benefits (needs primitive: initiative modifier)",
 })
@@ -122,7 +124,7 @@ def weapon(text, window=700):
     # Greedy multi-word property names first.
     names = sorted(OMIT, key=len, reverse=True)
     rest = " " + rest + " "
-    for name in names + sorted(RIDERS, key=len, reverse=True):
+    for name in names + sorted(set(RIDERS) | set(ALIGNED), key=len, reverse=True):
         if f" {name} " in rest:
             props.append(name)
             rest = rest.replace(f" {name} ", " ")

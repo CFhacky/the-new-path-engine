@@ -239,8 +239,16 @@ class Parsers(unittest.TestCase):
         with self.assertRaisesRegex(c.Unsupported, "unreadable"):
             c.dmg_affix("Acid Resistance", "Acid Resistance, Improved: absorbs the first 20 "
                         "points of acid damage.")
-        with self.assertRaisesRegex(c.Unsupported, "untyped weapon damage rider"):
+        with self.assertRaisesRegex(c.Unsupported, "unreadable"):
             c.dmg_affix("Holy", "")
+        # ALIGNED_DICE (owner ruling 2026-12-09: added before DR).
+        patch, kind = c.dmg_affix("Holy", "Made up: This power makes the weapon good-aligned and thus "
+                                          "bypasses the corresponding damage reduction. It deals an "
+                                          "extra 2d6 points of damage | .against all of evil alignment.")
+        self.assertEqual((kind, patch), ("weapon", {"aligned_dice": [{"alignments": ["evil"], "value": "2d6"}],
+                                                    "overcomes": ["good"]}))
+        with self.assertRaisesRegex(c.Unsupported, "unreadable"):
+            c.dmg_affix("Unholy", "It deals an extra 2d6 points of damage against all of evil alignment.")
         patch, kind = c.dmg_affix("Keen", "Made up: it doubles the threat range of a blade.")
         self.assertEqual((kind, patch), ("weapon", {"threat_multiplier": 2}))
         self.assertEqual(c.apply_weapon(c.REFERENCE_PROFILE, patch)["critical"], 17)
@@ -278,7 +286,7 @@ class Rules(unittest.TestCase):
                 card = c.apply_armor({"resistance": {}}, e["rule"])
                 self.assertTrue(all(v >= 1 for v in card["resistance"].values()))
             kinds[e["kind"]] += 1
-        self.assertEqual(kinds, Counter(weapon=5, armor=8))
+        self.assertEqual(kinds, Counter(weapon=9, armor=8))
 
     def test_burst_affixes_add_critical_dice(self):
         bursts = {key.split("|")[2]: e["rule"] for key, e in converted("weapon")
@@ -312,7 +320,8 @@ class Rules(unittest.TestCase):
         dmg = ("35", "terms_and_affixes", "Dungeon Masters Guide v3.5")
         self.assertTrue(c.codex_converted(*dmg, "Shock"))
         self.assertIsNone(c.codex_gap(*dmg, "Shock"))
-        self.assertIn("untyped weapon damage rider", c.codex_gap(*dmg, "Holy"))
+        self.assertTrue(c.codex_converted(*dmg, "Holy"))
+        self.assertEqual(c.affix(*dmg[1:], "Holy")[1]["overcomes"], ["good"])
         self.assertFalse(c.codex_converted("gurps4", *dmg[1:], "Shock"))
         self.assertIsNone(c.codex_gap("35", "terms_and_affixes", "No Book", "Shock"))
         self.assertIn(c, importers.converters())
