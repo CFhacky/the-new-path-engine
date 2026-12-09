@@ -145,6 +145,31 @@ effect the engine's primitives express whole, so none converts.
 * source (1): the Complete Arcane "EPIC FEATS" row is a chapter header
   bundling several feats, not one feat.
 
+### Corpus-translator pass, batch 6
+
+Batch 6 read the next 120 queued rows (feats F to I).
+
+* translated (3): Guardian Spirit (a save reroll once a day; the two
+  initiative rerolls are omitted), Infernal Sorcerer Howl (a spell slot
+  spent on a 30-foot sonic cone, 1d6 per slot level, Fortitude half at
+  DC 10 + slot level + Cha modifier; the sheet names the slot level) and
+  Fortify Spell (metamagic: +2 spell penetration for one slot level higher).
+  A table entry may now carry `dice`: `{name: [count formula, sides]}` binds
+  `"<count>d<sides>"`, for damage whose dice scale with a parameter. `opt_in` puts a
+  standard-action feat first in the sheet's order, so the fight uses it while
+  its pool lasts and then the attacks;
+* no combat effect (8): Focused Mind, Freerunner, Group Trance, Ignore
+  Special Requirements, Improved Binding, Illithid Legacy, the Holy Warrior
+  paladin variant and Improved Swimming;
+* needs an engine piece (108): feat-granted spell-like abilities, racial
+  psi-like trades, Stunning Fist uses, reserve feats, psionic focus state,
+  descriptor saves, tactical feats, essentia, wild shape, bardic music,
+  two-weapon riders, flight maneuverability and others, each with a
+  specific gap. Fey Skin, Greater Resiliency, Glorious Weapons, Good
+  Devotion and Holy Strike stay blocked on the DR-bypass ruling;
+* source (1): the Complete Psionic "House Celare have the Wild Talent" row is
+  a fragment of a sidebar, not a whole feat.
+
 Damaged-row repairs: `translations.REPAIR` names, for a row whose own text is
 OCR damage, the same feat in a second scan (file, heading line, line count).
 `build --repair` stores that section in the private repair store
