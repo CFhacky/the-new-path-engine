@@ -105,6 +105,18 @@ def mod(stat, value, turns=1, until="start", other=False, save=None, dc=None, gr
     return e
 
 
+def ability_damage(stat, value, save=None, dc=None, half=False):
+    """Ability damage on the target (abilities.ABILITY_DAMAGE): stacks and
+    lasts the encounter; a save may negate it or halve an even amount."""
+    e = dict(op="mod", stat=stat, value=value, ability_damage=True, stack=True, until="encounter",
+             target="other", group="ability_damage." + stat)
+    if save:
+        e.update(save=save, dc=dc)
+        if half:
+            e["half"] = True
+    return e
+
+
 def energy(value, kind="physical", save=None, dc=None, half=False, radius=None, cone=None,
            center="other", sr=None, max_range=None, packets=None):
     e = dict(op="energy", value=value, kind=kind, target="other")

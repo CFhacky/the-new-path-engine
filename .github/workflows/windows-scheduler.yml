@@ -60,6 +60,7 @@ jobs:
       - run: python -m unittest discover -s tests -p test_wfrp_characteristics.py -v
       - run: python -m unittest discover -s tests -p test_crit_riders.py -v
       - run: python -m unittest discover -s tests -p test_line_area.py -v
+      - run: python -m unittest discover -s tests -p test_ability_damage.py -v
       - run: python -m unittest discover -s tests -p test_inert_items.py -v
       - run: python migration/compare_pits.py native/target/release/new-path-kernel.exe --count 10
       - run: python migration/compare_pits.py native/target/release/new-path-kernel.exe --count 10 --weapon-disarm

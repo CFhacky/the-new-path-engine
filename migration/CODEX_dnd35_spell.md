@@ -86,7 +86,7 @@ the other subjects are listed under `omitted`.
 <!-- generated: python scripts/importers/codex_dnd35_spell.py --markdown -->
 | Family | Rows | Converted | Gap |
 |---|---:|---:|---:|
-| spell | 1753 | 142 | 1611 |
+| spell | 1753 | 144 | 1609 |
 | epic_spell | 64 | 0 | 64 |
 
 | Effect kind | Effects |
@@ -98,20 +98,19 @@ the other subjects are listed under `omitted`.
 | energy single | 7 |
 | heal | 6 |
 | energy burst | 6 |
+| debuff | 6 |
 | energy cone | 5 |
 | energy line | 5 |
-| debuff | 4 |
 | cancel | 1 |
 | dot | 1 |
 
 | Gap | Rows |
 |---|---:|
-| no combat effect: utility | 111 |
+| no combat effect: utility | 113 |
 | no combat effect: divination | 59 |
 | needs primitive: compulsion | 51 |
 | needs primitive: wall (persistent area of effect) | 49 |
 | needs primitive: damage form outside the energy vocabulary | 45 |
-| needs primitive: ability damage | 37 |
 | needs primitive: teleport | 37 |
 | needs primitive: dispel magic | 36 |
 | needs primitive: spell resistance grant | 29 |
@@ -131,4 +130,5 @@ the other subjects are listed under `omitted`.
 | needs primitive: negative energy damage (heals undead) | 14 |
 | needs primitive: paralyzed condition | 13 |
 | needs primitive: conjured force effect attacking separately | 12 |
+| needs primitive: poison and disease | 12 |
 <!-- end generated -->

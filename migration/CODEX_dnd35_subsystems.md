@@ -92,7 +92,7 @@ def _codex(family):
 | Family | Converted | Gap recorded |
 |---|---:|---:|
 | power | 48 | 332 |
-| maneuver | 63 | 111 |
+| maneuver | 69 | 105 |
 | mystery | 6 | 60 |
 | utterance | 3 | 53 |
 | soulmeld | 9 | 56 |
@@ -105,14 +105,13 @@ def _codex(family):
 | needs primitive: lasting natural attack or weapon enchantment | 34 |
 | needs primitive: divination or information | 33 |
 | needs primitive: created or summoned creature | 23 |
-| needs primitive: ability damage or drain | 22 |
 | needs primitive: power points, psionic focus or powers of the target | 22 |
 | needs primitive: allies (the effect only helps or targets allies) | 21 |
 | needs primitive: senses, climbing or non-combat movement | 21 |
 | needs primitive: skill, utility or out-of-combat benefit | 21 |
 | needs primitive: trigger on an event the engine has no window for | 21 |
+| needs primitive: instant death, petrification or banishment | 19 |
 | needs primitive: charm, compulsion or mind control | 18 |
-| needs primitive: instant death, petrification or banishment | 18 |
 | needs primitive: bonus conditioned on the opponent (alignment, size, footing, creature type) | 13 |
 | source: the text defers to another spell's text | 13 |
 | needs primitive: energy resistance or immunity as an effect | 12 |
@@ -131,14 +130,16 @@ def _codex(family):
 | needs primitive: redirect an attack to another creature | 5 |
 | needs primitive: shared damage and healing link | 5 |
 | needs primitive: confusion | 4 |
+| needs primitive: damage over time on every creature in an area | 4 |
 | needs primitive: fear (frightened, panicked, fleeing) | 4 |
 | needs primitive: nonlethal damage | 4 |
+| needs primitive: poison coating discharged by the next hit | 4 |
 | needs primitive: reach or size change | 4 |
 | needs primitive: save bonus against one kind of effect | 4 |
 | needs primitive: size change | 4 |
 | needs primitive: a check against the target's AC | 3 |
 | needs primitive: ability score change | 3 |
-| needs primitive: damage over time on every creature in an area | 3 |
+| needs primitive: curing ability damage | 3 |
 | needs primitive: grant spell or power resistance | 3 |
 | needs primitive: initiative change | 3 |
 | needs primitive: knocked prone on a failed save | 3 |
@@ -152,12 +153,14 @@ def _codex(family):
 | needs primitive: target cannot be attacked (sanctuary-style ward) | 2 |
 | needs primitive: temporary hit points | 2 |
 | needs primitive: terrain, cover or area control | 2 |
+| needs primitive: touch attack without hit point damage (ability damage only) | 2 |
 | needs primitive: transfer damage to the target | 2 |
 | needs primitive: DR bypass (damage reduction 20/adamantine for 1 round when the attack hits; the DR-bypass ruling is pending) | 1 |
 | needs primitive: a conjured suit of armor or shield of a chosen kind, donned for the duration | 1 |
 | needs primitive: a new saving throw at +2 against a compulsion or charm already affecting the subject | 1 |
 | needs primitive: a stored companion power brought into effect by a stated trigger | 1 |
 | needs primitive: a thrown weapon that returns to the thrower's hand at once, usable again the same turn (Will negates for an attended object) | 1 |
+| needs primitive: ability damage siphoned to the attacker as an enhancement bonus | 1 |
 | needs primitive: altitude sickness (+4 competence bonus on saves against it) | 1 |
 | needs primitive: an animated nonmagical fire that moves as a creature and deals damage per round by its size, and the DC 25 Reflex save to put out a controlled fire | 1 |
 | needs primitive: an ethereal scrying sensor creature (AC 14 + Dexterity modifier, destroyed by 10 points of damage) | 1 |
@@ -172,6 +175,7 @@ def _codex(family):
 | needs primitive: cover or pushing buffer | 1 |
 | needs primitive: creating a permanent nonmagical item | 1 |
 | needs primitive: creature template | 1 |
+| needs primitive: d20 table choosing the ability damage and its special effect; halving rolled ability damage | 1 |
 | needs primitive: damage conditioned on the target's remaining hit points | 1 |
 | needs primitive: detecting undead and negative energy auras by rounds of study | 1 |
 | needs primitive: disarm | 1 |
@@ -194,6 +198,8 @@ def _codex(family):
 | needs primitive: food and water needs (the row also carries a sidebar fragment about gaze attack immunity from another power) | 1 |
 | needs primitive: fortification (chance to negate critical hits) | 1 |
 | needs primitive: halve damage from powers | 1 |
+| needs primitive: halving rolled ability damage (1d8 Dexterity, Fortitude half) with a halved speed penalty | 1 |
+| needs primitive: halving rolled ability damage (Will half) | 1 |
 | needs primitive: heal spell (full heal and conditions) | 1 |
 | needs primitive: hurled objects with weight-based damage | 1 |
 | needs primitive: ignore concealment (not invisibility) of creatures within 30 ft. for 1 round | 1 |
@@ -205,6 +211,7 @@ def _codex(family):
 | needs primitive: nonlethal damage conversion | 1 |
 | needs primitive: object hardness and hit points change (hardness +/-5, 3 hp per inch per point gained, 2 lost) | 1 |
 | needs primitive: one damage roll split across two energy types | 1 |
+| needs primitive: one target per level in a spread | 1 |
 | needs primitive: ranged attacks that provoke no attacks of opportunity (swift action, 1 round, +1 round per extra power point) | 1 |
 | needs primitive: reading surface thoughts (Will negates); the manifester is stunned 1 round and the power ends on reading an Intelligence 26+ mind | 1 |
 | needs primitive: redirect another creature's teleportation destination (Will negates, power resistance applies) | 1 |
@@ -223,5 +230,4 @@ def _codex(family):
 | needs primitive: walking on walls and ceilings at half speed (no Climb checks, Dexterity bonus to AC kept, no jumping or running) | 1 |
 | needs primitive: weapon range increment multiplier (doubles the range increment of a thrown or ranged weapon) | 1 |
 | needs primitive: zone of truth (creatures in the area cannot lie; Will negates) | 1 |
-
 <!-- end generated -->

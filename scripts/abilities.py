@@ -617,6 +617,45 @@ def con_hp(card, mods):
     return ability_delta(card, mods, "con") * hd
 
 
+# ABILITY_DAMAGE: ``{op: "mod", stat: <ability>, value: <negative int or
+# "-NdS+K">, ability_damage: true, stack: true, until: "encounter"}`` is
+# ability damage or drain (SRD 3.5 "Ability Score Loss"): it lowers the score
+# and never takes it below 0, so the applied value is cut at the score left.
+# A score at 0 under ability damage leaves the creature helpless (Strength 0
+# "can't move", Dexterity 0 paralyzed, Intelligence 0 comatose, Wisdom 0 in a
+# deep sleep, Charisma 0 in a stupor) or, at Constitution 0, dead. Damage to
+# a score the card lists as a nonability ("no Con score (nonability)" among
+# its omitted, as the D35E and Codex creature importers write) has no effect
+# ("A creature with no ... score ... cannot be damaged"); any other missing
+# score is refused as for every ability modifier. The record carries
+# "damage": true. A save may halve an even fixed amount ("half").
+ZERO_SCORE_DEAD = "con"
+
+
+def validate_ability_damage(e):
+    require(e["ability_damage"] is True and e["stat"] in ABILITIES, "ability damage lowers an ability score")
+    v = e.get("value")
+    require((type(v) is int and v < 0) or (isinstance(v, str) and v.startswith("-")),
+            "ability damage is a negative value")
+    require(e.get("stack") is True and e.get("until") == "encounter" and "bonus" not in e,
+            "ability damage stacks, is untyped and lasts the encounter")
+    # A save that halves it: only an even fixed amount, which halves exactly
+    # (halve() floors, where 3.5 rounds the loss down).
+    require(not e.get("half") or (type(v) is int and v % 2 == 0), "only even fixed ability damage halves")
+
+
+def nonability(card, k):
+    """Whether the card lists ability k as a nonability (no score at all)."""
+    return (k not in card.get("attributes", {})
+            and "no " + k.capitalize() + " score (nonability)" in card.get("omitted", []))
+
+
+def zero_scores(card, mods):
+    """The abilities ability damage has brought to 0 (ABILITY_DAMAGE)."""
+    return [k for k in ABILITIES
+            if any(m["stat"] == k and m.get("damage") for m in mods) and effective_score(card, mods, k) <= 0]
+
+
 def check_ability_mod(card, stat):
     """An ability modifier needs the base score it changes (and HD for
     Constitution) when it is applied, never a default of 10."""
@@ -1074,7 +1113,7 @@ EXTRA = {
     "opposed": {"modifier", "opponent", "effects"},
     "heal": {"value", "from_pool", "empower", "maximize"},
     "mod": {"stat", "value", "until", "turns", "stack", "group", "bonus", "empower", "maximize",
-            "dr_bypass"},
+            "dr_bypass", "ability_damage"},
     "restore": {"pool", "value"},
     "profile": {
         "ability_terms",
@@ -1854,6 +1893,8 @@ def validate_effect(e, pools, depth=0):
             integer(e["value"], 0)
         if e["stat"] == "concealment":
             integer(e["value"], 1, 100)
+        if "ability_damage" in e:
+            validate_ability_damage(e)
         if "dr_bypass" in e:
             require(e["stat"] == "dr" and isinstance(e["dr_bypass"], str)
                     and bool(e["dr_bypass"].strip()), "invalid DR bypass label")
@@ -3099,7 +3140,8 @@ class Turn:
     def helpless(self, i):
         """Turn suppression that also takes the defenses (evasion)."""
         return (self.d[i].incapacitated or self.mod(i, "skip") > 0
-                or self.d[i].nonlethal_condition() == "unconscious")
+                or self.d[i].nonlethal_condition() == "unconscious"
+                or bool(zero_scores(self.c[i], self.u[i]["mods"])))
 
     def learned_against(self, i, j, dream):
         return dream.get("engaged") and dream.get("learned")
@@ -3137,6 +3179,7 @@ class Turn:
             if (
                 self.d[i].hp <= 0
                 or self.d[i].nonlethal_condition() == "unconscious"
+                or ZERO_SCORE_DEAD in zero_scores(self.c[i], self.u[i]["mods"])
                 or self.u[i]["conceded"]
                 or self.goal
                 and self.s["score"][1 - i] >= self.goal
@@ -3964,18 +4007,29 @@ class Turn:
             self.profile(i, e)
         elif op in ("mod", "remove"):
             group = e.get("group", e.get("stat"))
+            damage = op == "mod" and e.get("ability_damage")
+            if damage and nonability(self.c[j], e["stat"]):
+                self.events.append(dict(actor=i, target=j, ability_damage=e["stat"], immune="nonability"))
+                return
             if op == "mod" and not e.get("_stand_in"):
                 check_ability_mod(self.c[j], e["stat"])
             if not e.get("stack"):
                 u["mods"] = [m for m in u["mods"] if m["group"] != group]
+            if damage:
+                # ABILITY_DAMAGE: never below 0.
+                value = max(value, min(0, -effective_score(self.c[j], u["mods"], e["stat"])))
             if op == "mod":
                 until = e.get("until", "start")
                 expiry = mod_expiry(u["turns"], e.get("turns", 1), until, j == self.i)
                 record = dict(stat=e["stat"], value=value, group=group, until=until, expiry=expiry)
                 if "bonus" in e:
                     record["bonus"] = e["bonus"]
+                if damage:
+                    record["damage"] = True
                 u["mods"].append(record)
             self.sync_scores(j)
+            if damage and e["stat"] in zero_scores(self.c[j], u["mods"]):
+                self.events.append(dict(actor=i, target=j, ability_zero=e["stat"]))
         self.events.append(dict(actor=i, target=j, effect=op, value=value))
 
     def afflict(self, i, j, e, saved):

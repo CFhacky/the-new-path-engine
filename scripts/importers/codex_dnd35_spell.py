@@ -34,7 +34,8 @@ Rule templates are ordinary rules with cast-time placeholders:
     {"$per": {"per": 1, "every": 2, "max": 5, "min": 1, "base": 0, "shift": 0}}
         -> clamp(base + per * ((level - shift) // every), min, max)
     {"$dice": {"n": <int or $per>, "d": 6, "plus": <int or $per>}}
-        -> "NdS+P" (an integer when no dice remain)
+        -> "NdS+P" (an integer when no dice remain); with "neg": true,
+        "-NdS+P", the negated roll (ability damage, abilities.ABILITY_DAMAGE)
     {"$range": "close" | "medium" | "long" | <feet>}
         -> feet at the caster level (SRD 3.5 range categories)
     {"$turns": {<$per fields>, "unit": 1 | 10 | 600}}
@@ -169,9 +170,10 @@ def resolve(x, env):
         if k == "$dice":
             n = resolve(v["n"], env)
             plus = resolve(v.get("plus", 0), env)
+            # "neg": the negated roll, ability damage's "-NdS+P".
             if n < 1:
-                return plus
-            return f"{n}d{v['d']}" + (f"+{plus}" if plus else "")
+                return -plus if v.get("neg") else plus
+            return ("-" if v.get("neg") else "") + f"{n}d{v['d']}" + (f"+{plus}" if plus else "")
     return {k: resolve(v, env) for k, v in x.items()}
 
 

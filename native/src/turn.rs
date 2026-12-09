@@ -539,6 +539,34 @@ fn con_hp(card: &Value, mods: &Value) -> R<i64> {
     let hd = card_hd(card)?;
     Ok(ability_delta(card, mods, "con")? * hd)
 }
+/// abilities.ZERO_SCORE_DEAD: Constitution 0 under ability damage is death.
+const ZERO_SCORE_DEAD: &str = "con";
+/// abilities.nonability: the card lists ability k as a nonability.
+fn nonability(card: &Value, k: &str) -> bool {
+    let mut name = k.to_string();
+    if let Some(first) = name.get_mut(0..1) {
+        first.make_ascii_uppercase();
+    }
+    let note = json!(format!("no {name} score (nonability)"));
+    card.get("attributes").and_then(|a| a.get(k)).is_none()
+        && card.get("omitted").and_then(Value::as_array).is_some_and(|o| o.contains(&note))
+}
+/// abilities.zero_scores (ABILITY_DAMAGE): the abilities ability damage has
+/// brought to 0.
+fn zero_scores(card: &Value, mods: &Value) -> R<Vec<&'static str>> {
+    let mut out = Vec::new();
+    for k in ABILITIES {
+        let damaged = mods
+            .as_array()
+            .into_iter()
+            .flatten()
+            .any(|m| m["stat"] == json!(k) && m.get("damage").is_some_and(truthy));
+        if damaged && effective_score(card, mods, k)? <= 0 {
+            out.push(k);
+        }
+    }
+    Ok(out)
+}
 /// abilities.check_ability_mod.
 fn check_ability_mod(card: &Value, stat: &str) -> R<()> {
     let k = stat.strip_suffix("_set").unwrap_or(stat);
@@ -3283,9 +3311,12 @@ impl Turn {
             None => return unsupported("modifier record"),
         };
         for m in mods {
-            // abilities.Turn's modifier record, with an optional bonus type.
+            // abilities.Turn's modifier record, with an optional bonus type
+            // or ability-damage mark (ABILITY_DAMAGE: "damage": true).
             let ok = m.as_object().is_some_and(|m| {
-                (m.len() == 5 || (m.len() == 6 && m.get("bonus").is_some_and(Value::is_string)))
+                let bonus = m.get("bonus").map_or(0, |b| if b.is_string() { 1 } else { 9 });
+                let damage = m.get("damage").map_or(0, |d| if d == &json!(true) { 1 } else { 9 });
+                m.len() == 5 + bonus + damage
                     && ["stat", "group", "until"].iter().all(|k| m.get(*k).is_some_and(Value::is_string))
                     && ["value", "expiry"].iter().all(|k| m.get(*k).is_some_and(Value::is_i64))
             });
@@ -3661,6 +3692,10 @@ impl Turn {
             && self.s["units"][k]["conceded"] != json!(true)
             && !self.s["escaped"].as_array().is_some_and(|e| e.contains(&json!(self.ids[k])))
             && self.summoned(k)
+            // abilities.ZERO_SCORE_DEAD: Constitution 0 is death.
+            && !zero_scores(&self.sheets[k]["card"], &self.s["units"][k]["mods"])
+                .unwrap_or_default()
+                .contains(&ZERO_SCORE_DEAD)
     }
     /// roster.Turn.summoned: an unsummoned, failed or expired creature is not
     /// in the encounter.
@@ -3823,7 +3858,10 @@ impl Turn {
     /// abilities.Turn.helpless: a Critical, an active skip, or unconscious;
     /// the suppression that also closes the evasion window.
     fn helpless(&mut self, k: usize) -> bool {
-        self.nb(k, "incapacitated") || self.mod_sum(k, "skip") > 0 || self.unconscious(k)
+        self.nb(k, "incapacitated")
+            || self.mod_sum(k, "skip") > 0
+            || self.unconscious(k)
+            || !zero_scores(&self.sheets[k]["card"], &self.s["units"][k]["mods"]).unwrap_or_default().is_empty()
     }
     /// abilities.Turn.expire: drop the acting unit's modifiers that end at
     /// this boundary of its turn.
@@ -8517,6 +8555,12 @@ impl Turn {
                 if op == "mod" && e.get("bonus").is_some_and(|b| !b.is_string()) {
                     return unsupported("modifier bonus type");
                 }
+                // abilities.ABILITY_DAMAGE: a nonability takes none.
+                let damage = op == "mod" && e.get("ability_damage").is_some_and(truthy);
+                if damage && nonability(&self.sheets[j]["card"], stat) {
+                    self.event(json!({"actor": i, "target": j, "ability_damage": stat, "immune": "nonability"}));
+                    return Ok(());
+                }
                 // abilities.Turn.entangle's stand-in Dexterity skips the check.
                 if op == "mod" && !e.get("_stand_in").is_some_and(truthy) {
                     check_ability_mod(&self.sheets[j]["card"], stat)?;
@@ -8525,6 +8569,11 @@ impl Turn {
                     let mods = self.s["units"][j]["mods"].as_array().cloned().unwrap_or_default();
                     let kept: Vec<Value> = mods.into_iter().filter(|m| m["group"] != group).collect();
                     self.s["units"][j]["mods"] = Value::Array(kept);
+                }
+                if damage {
+                    // Never below 0.
+                    let left = effective_score(&self.sheets[j]["card"], &self.s["units"][j]["mods"], stat)?;
+                    value = value.max((-left).min(0));
                 }
                 if op == "mod" {
                     mod_stat(stat)?;
@@ -8538,11 +8587,17 @@ impl Turn {
                     if let Some(b) = e.get("bonus") {
                         record["bonus"] = b.clone();
                     }
+                    if damage {
+                        record["damage"] = json!(true);
+                    }
                     if let Some(mods) = self.s["units"][j]["mods"].as_array_mut() {
                         mods.push(record);
                     }
                 }
                 self.sync_scores(j)?;
+                if damage && zero_scores(&self.sheets[j]["card"], &self.s["units"][j]["mods"])?.contains(&stat) {
+                    self.event(json!({"actor": i, "target": j, "ability_zero": stat}));
+                }
             }
         }
         self.event(json!({"actor": i, "target": j, "effect": op, "value": value}));

@@ -366,7 +366,7 @@
  "spell|Complete Champion|Bleed": {
   "sha256": "851f9151c1be729eb378c919b57f9dd048cc8356364fa2ffdcdf14b614d57f96",
   "spell_level": 4,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: ability damage triggered by each later piercing or slashing hit",
   "tags": [
    "necromancy"
   ]
@@ -374,7 +374,7 @@
  "spell|Complete Champion|Body Ward": {
   "sha256": "1e70a804d597a4c67a5476cb659ccc66c557ecd2fa1baad14d2ca98dd6ce641b",
   "spell_level": 2,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: ward that absorbs ability damage",
   "tags": [
    "abjuration"
   ]
@@ -841,7 +841,7 @@
  "spell|Complete Champion|Touch Of Restoration": {
   "sha256": "a0946627c173873c1dc440a95830095c525893fbac691009dc610116c5f497cb",
   "spell_level": 2,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: curing ability damage",
   "tags": [
    "conjuration",
    "healing"
@@ -883,7 +883,7 @@
  "spell|Complete Champion|Wooden Blight": {
   "sha256": "45cc4b00a5472b1ae630cd6bdf5aac8ad7448a5c1f217dcf999cc5885682ab39",
   "spell_level": 6,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: ability damage each round (a damage-over-time record on an ability score)",
   "tags": [
    "transmutation"
   ]
@@ -1173,7 +1173,7 @@
  "spell|Complete Mage|Cryptwarden'S Grasp": {
   "sha256": "09ef314c3df82ea3ae01862dc9639875875865cab0ca2dcbaf68c7276703d513",
   "spell_level": 5,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: spell resistance on a melee touch attack (ability damage rider)",
   "tags": [
    "necromancy",
    "evil"
@@ -1182,7 +1182,7 @@
  "spell|Complete Mage|Crystalline Memories": {
   "sha256": "1ff89417e948fde25f509c115915bd742075320b6e9f737915fa38a349234b78",
   "spell_level": 2,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: three rounds of study before the effect",
   "tags": [
    "transmutation",
    "mind_affecting"
@@ -1983,7 +1983,7 @@
  "spell|Complete Mage|Resonating Agony": {
   "sha256": "b85b55de9956e581cbc1fe67c9fa0012d6fc71fccdf627842ca037cd7d71d5fb",
   "spell_level": 6,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: nauseated condition",
   "tags": [
    "evocation",
    "sonic"
@@ -2202,7 +2202,7 @@
  "spell|Complete Mage|Toxic Tongue": {
   "sha256": "47f6a831658f5995617d021b8c217e75f1e644856835b3b9cfd926adf39143e3",
   "spell_level": 3,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: poison doses spent from the spell's duration",
   "tags": [
    "conjuration",
    "creation"
@@ -3165,7 +3165,7 @@
  "spell|Races of the Dragon|Power Word Maladroit": {
   "sha256": "45a0a38bb32364612920dba8816aaee272fd786f4204ff556c4d0690fc25fca0",
   "spell_level": 3,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: effect gated and timed by the target's current hit points",
   "tags": [
    "enchantment",
    "compulsion"
@@ -3210,7 +3210,7 @@
  "spell|Races of the Dragon|Power Word Weaken": {
   "sha256": "3b77aff639c31a1ea6b0e2e80481b380f9d261b964d5f92806f9d5053d2aa1e6",
   "spell_level": 3,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: effect gated and timed by the target's current hit points",
   "tags": [
    "enchantment",
    "compulsion",
@@ -7549,7 +7549,7 @@
  "spell|SRD 3.5|Neutralize Poison": {
   "sha256": "f4dea77687147086db07d79b89dd48aaedb53406d27ee0ddc5f2775175edf16a",
   "spell_level": 3,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: poison immunity",
   "tags": [
    "conjuration",
    "healing"
@@ -7840,7 +7840,7 @@
  "spell|SRD 3.5|Poison": {
   "sha256": "26ac9ffaaa1d038a65d9a4a9f364d0908c87c5679b8d4a91b96e91393071ce14",
   "spell_level": 3,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: spell resistance on a melee touch attack (ability damage rider)",
   "tags": [
    "necromancy"
   ]
@@ -10580,7 +10580,7 @@
  "spell|Spell Compendium|Blackfire": {
   "sha256": "e02d06fcd29ec0ace8257e2a063514ac7840ef83f6a276e495fec04de48c715c",
   "spell_level": 8,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: ability damage each round (a damage-over-time record on an ability score)",
   "tags": [
    "necromancy",
    "evil"
@@ -10726,7 +10726,7 @@
  "spell|Spell Compendium|Blood To Water": {
   "sha256": "b590c788291aa2a873ef2d75b46c905e61decc4da11641fb4c4b0bb272ea1116",
   "spell_level": 7,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: halving rolled ability damage; up to five targets",
   "tags": [
    "necromancy",
    "water"
@@ -10751,7 +10751,7 @@
  "spell|Spell Compendium|Bloodstar": {
   "sha256": "ed9341ce34e3d8f2df1c4965958f0aa4240aeaf93b631d81a917be3f85372d3f",
   "spell_level": 4,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: ability damage triggered by each later damage taken",
   "tags": [
    "conjuration",
    "creation"
@@ -10778,7 +10778,7 @@
  "spell|Spell Compendium|Body Harmonic": {
   "sha256": "3ff5a406dc3939c3bb1f9966c94ec0390ec172a0e866abbdf8f8276dbb7492fb",
   "spell_level": 5,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: ability damage each round (a damage-over-time record on an ability score)",
   "tags": [
    "transmutation"
   ]
@@ -11988,7 +11988,122 @@
  "spell|Spell Compendium|Dehydrate": {
   "sha256": "23c9a530ec291e3c1ea708640c75a2489f7bb1127e42c4bd8d6a32fbb9925131",
   "spell_level": 3,
-  "gap": "needs primitive: ability damage",
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "con",
+     "value": {
+      "$dice": {
+       "n": 1,
+       "d": 6,
+       "plus": {
+        "$per": {
+         "per": 1,
+         "every": 3,
+         "max": 5,
+         "min": 0
+        }
+       },
+       "neg": true
+      }
+     },
+     "ability_damage": true,
+     "stack": true,
+     "until": "encounter",
+     "group": "codex.dehydrate",
+     "target": "other",
+     "save": "fort",
+     "dc": "$dc",
+     "sr": true,
+     "cl": "$level",
+     "except": {
+      "types": [
+       "undead",
+       "construct"
+      ]
+     },
+     "by_type": [
+      {
+       "types": [
+        "ooze",
+        "plant"
+       ],
+       "effect": {
+        "op": "mod",
+        "stat": "con",
+        "value": {
+         "$dice": {
+          "n": 1,
+          "d": 8,
+          "plus": {
+           "$per": {
+            "per": 1,
+            "every": 3,
+            "max": 5,
+            "min": 0
+           }
+          },
+          "neg": true
+         }
+        },
+        "ability_damage": true,
+        "stack": true,
+        "until": "encounter",
+        "group": "codex.dehydrate",
+        "target": "other",
+        "save": "fort",
+        "dc": "$dc",
+        "sr": true,
+        "cl": "$level"
+       }
+      },
+      {
+       "subtypes": [
+        "aquatic"
+       ],
+       "effect": {
+        "op": "mod",
+        "stat": "con",
+        "value": {
+         "$dice": {
+          "n": 1,
+          "d": 8,
+          "plus": {
+           "$per": {
+            "per": 1,
+            "every": 3,
+            "max": 5,
+            "min": 0
+           }
+          },
+          "neg": true
+         }
+        },
+        "ability_damage": true,
+        "stack": true,
+        "until": "encounter",
+        "group": "codex.dehydrate",
+        "target": "other",
+        "save": "fort",
+        "dc": "$dc",
+        "sr": true,
+        "cl": "$level"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "dc"
+  ],
   "tags": [
    "necromancy"
   ]
@@ -12051,7 +12166,7 @@
  "spell|Spell Compendium|Delay Disease": {
   "sha256": "56154eba0baa134316fd360cb7a2fcde40f74cff1cba1ee0b540384b0d1c7c50",
   "spell_level": 1,
-  "gap": "needs primitive: ability damage",
+  "gap": "no combat effect: utility",
   "tags": [
    "conjuration",
    "healing"
@@ -12145,7 +12260,7 @@
  "spell|Spell Compendium|Dirge": {
   "sha256": "1add9c4d309c6966604d654127105b6d132484a67f35d6092c277d47a0326f4b",
   "spell_level": 6,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: ability damage each round (a damage-over-time record on an ability score)",
   "tags": [
    "evocation",
    "sonic"
@@ -13489,7 +13604,7 @@
  "spell|Spell Compendium|Flensing": {
   "sha256": "573cd3bbee609b3d399a7ee0869c6c938eca5b7bc56953192383ebb8a1849bb8",
   "spell_level": 8,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: ability damage each round (a damage-over-time record on an ability score)",
   "tags": [
    "transmutation",
    "evil"
@@ -14771,7 +14886,7 @@
  "spell|Spell Compendium|Infestation Of Maggots": {
   "sha256": "afaa6154b639a16a3ebb6c89a1156b2b0c2920112067377926cc0ed2049d980a",
   "spell_level": 3,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: ability damage each round (a damage-over-time record on an ability score)",
   "tags": [
    "necromancy"
   ]
@@ -15018,7 +15133,44 @@
  "spell|Spell Compendium|Jungle’S Rapture": {
   "sha256": "a302ae170ee4ce138bb3e1382b60ed69d1ab66e4fd4a91381937192fc500d09b",
   "spell_level": 5,
-  "gap": "needs primitive: ability damage",
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dex",
+     "value": "-1d6",
+     "ability_damage": true,
+     "stack": true,
+     "until": "encounter",
+     "group": "codex.jungles_rapture",
+     "target": "other",
+     "save": "will",
+     "dc": "$dc",
+     "sr": true,
+     "cl": "$level",
+     "except": {
+      "types": [
+       "undead",
+       "construct",
+       "plant"
+      ]
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "dc"
+  ],
+  "omitted": [
+   "a further 1d6 Dexterity drain each day",
+   "the change into a plant at Dexterity 0 (left helpless)"
+  ],
   "tags": [
    "transmutation"
   ]
@@ -15270,7 +15422,7 @@
  "spell|Spell Compendium|Love’S Lament": {
   "sha256": "d78cfd034085e788ec7b25a1c3e8f330cc0a010119e0ec5adada4a627ebd254a",
   "spell_level": 3,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: cone carrying ability damage and nausea",
   "tags": [
    "enchantment",
    "compulsion",
@@ -15695,7 +15847,7 @@
  "spell|Spell Compendium|Memory Rot": {
   "sha256": "c7d74dc5d005ea640cbde49badb80346344dc94583f8624a75918c52b173decd",
   "spell_level": 5,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: ability damage each round (a damage-over-time record on an ability score)",
   "tags": [
    "evocation"
   ]
@@ -15738,7 +15890,7 @@
  "spell|Spell Compendium|Mind Poison": {
   "sha256": "fe970a5b239e2427a2b4148dbad4a07ad1e8b1a955078a25b6f6022e65cef792",
   "spell_level": 3,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: spell resistance on a melee touch attack (ability damage rider)",
   "tags": [
    "necromancy"
   ]
@@ -15800,7 +15952,7 @@
  "spell|Spell Compendium|Moon Bolt": {
   "sha256": "7275e80f923d24c7925046d42b4692526fb571090728a6a2332bc27f8bc81f86",
   "spell_level": 4,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: halving rolled ability damage; helpless undead",
   "tags": [
    "evocation"
   ]
@@ -16043,7 +16195,7 @@
  "spell|Spell Compendium|Night’S Caress": {
   "sha256": "c2686ff4ff5c7ea6a3b9d1a0bbb245b8c4b0da790172c40dda02589972e568c1",
   "spell_level": 5,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: spell resistance on a melee touch attack (ability damage rider)",
   "tags": [
    "necromancy",
    "evil"
@@ -16332,7 +16484,7 @@
  "spell|Spell Compendium|Phantasmal Assailants": {
   "sha256": "31859ad891eaee3781dae4612e31e0c8155df8925b7375d76869dc424de7361d",
   "spell_level": 2,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: one Will save gating several Fortitude-halved effects",
   "tags": [
    "illusion",
    "phantasm",
@@ -16825,7 +16977,7 @@
  "spell|Spell Compendium|Ray Of Stupidity": {
   "sha256": "80054deb0a48a09fbe25b55fd2a30e6082a1b3ed8d3587008cac96d47c9dedb2",
   "spell_level": 2,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: ray attack without hit point damage (ability damage only)",
   "tags": [
    "enchantment",
    "compulsion",
@@ -17006,7 +17158,7 @@
  "spell|Spell Compendium|Red Tide": {
   "sha256": "ead01ffd9eb96e32df5eaf678ded154203b2316559b6cb723161a798a6336b7a",
   "spell_level": 8,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: burst area carrying prone, nausea and ability damage",
   "tags": [
    "evocation",
    "water"
@@ -17791,7 +17943,7 @@
  "spell|Spell Compendium|Shadow Spray": {
   "sha256": "cfe4589d8d493d2dd2eb3cfc7948c8446c736b202df731c5318382603751e3ae",
   "spell_level": 2,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: burst area carrying ability damage and daze",
   "tags": [
    "illusion",
    "shadow"
@@ -17910,7 +18062,7 @@
  "spell|Spell Compendium|Sheltered Vitality": {
   "sha256": "8a5317d2bd43b9b0352a63d60b417723b70cbb9553285d2528ec5900749e10e1",
   "spell_level": 4,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: immunity to ability damage, fatigue and exhaustion",
   "tags": [
    "abjuration"
   ]
@@ -18282,7 +18434,7 @@
  "spell|Spell Compendium|Snakebite": {
   "sha256": "660123f36e85f82843f966c037ada3e00363edd0b2e98659cfc962f72e59e0aa",
   "spell_level": 3,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: natural attack granted by a spell, with a poison rider",
   "tags": [
    "transmutation"
   ]
@@ -18582,7 +18734,7 @@
  "spell|Spell Compendium|Spider Poison": {
   "sha256": "f098033ae62588418b56b8ef685b57a761ece4c0534a7f0157cc3a724cec07fb",
   "spell_level": 3,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: spell resistance on a melee touch attack (ability damage rider)",
   "tags": [
    "necromancy"
   ]
@@ -18652,7 +18804,7 @@
  "spell|Spell Compendium|Spirit Worm": {
   "sha256": "28bb55e2cbaed7286987b9465ea0a22b0d0d7db16e2c1d425d2f4479520de77f",
   "spell_level": 1,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: ability damage each round (a damage-over-time record on an ability score)",
   "tags": [
    "necromancy"
   ]
@@ -19578,7 +19730,7 @@
  "spell|Spell Compendium|Symphonic Nightmare": {
   "sha256": "0d93fcbc51baf3453808a60627e0b4d6ecda25771b0f9d7ccb5035e8e9755cb7",
   "spell_level": 6,
-  "gap": "needs primitive: ability damage",
+  "gap": "no combat effect: utility",
   "tags": [
    "enchantment",
    "compulsion",
@@ -20471,7 +20623,7 @@
  "spell|Spell Compendium|Withering Palm": {
   "sha256": "6b76314598a4a5f5da315f754452e94971d6574fe333a221fa4e22300f2e14ac",
   "spell_level": 7,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: spell resistance on a melee touch attack (ability damage rider)",
   "tags": [
    "necromancy"
   ]
