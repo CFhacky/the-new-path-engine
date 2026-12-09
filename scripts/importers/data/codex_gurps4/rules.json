@@ -3028,6 +3028,51 @@
    "limitations (Winged, Gliding, ...)"
   ]
  },
+ "gurps_trait|GURPS Basic Set: Characters|Healing": {
+  "sha256": "da9b787d2b3b17d149cc61a630e6afa1777a3d5d584761d34f8c9155f50cb0d4",
+  "family": "gurps_trait",
+  "book": "GURPS Basic Set: Characters",
+  "name": "Healing",
+  "params": [
+   "iq",
+   "hp"
+  ],
+  "sample": {
+   "iq": 12,
+   "hp": 4
+  },
+  "limits": {
+   "hp": [
+    1,
+    200
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{(hp+1)//2}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{iq}",
+     "effects": [
+      {
+       "op": "heal",
+       "value": "{hp}"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "physical contact with the subject",
+   "-2 if the subject is unconscious (fold into iq)",
+   "failure costs 1d FP; critical failure does 1d damage to the recipient",
+   "-3 per earlier successful healing of the subject that day",
+   "crippled-limb repair at -6 and Cure Disease (GM-set modifier, FP twice the penalty)",
+   "own and similar races only unless enhanced"
+  ]
+ },
  "gurps_trait|GURPS Basic Set: Characters|Invisibility": {
   "sha256": "de863891a8a27aab1f2f58b0867d8bb6981a8aea034045c70e0018d7827fa87e",
   "family": "gurps_trait",
