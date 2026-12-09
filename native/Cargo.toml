@@ -6,6 +6,10 @@ default-run = "new-path-kernel"
 rust-version = "1.85"
 publish = false
 
+[[bin]]
+name = "new-path-fight"
+path = "src/bin/fight.rs"
+
 [dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["float_roundtrip"] }

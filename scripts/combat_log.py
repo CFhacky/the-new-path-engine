@@ -468,7 +468,8 @@ def actions(trace, attempt):
             merge(last["changes"], change)
             dice, change = [], {}
             continue
-        if (e is not None and "effect" in e and last and last["ability"] is not None
+        # (A record without a target, such as a passed evasion, keeps its own line.)
+        if (e is not None and "effect" in e and "target" in e and last and last["ability"] is not None
                 and last["ability"].get("actor") == e.get("actor")):
             last["text"] += f" → {name(trace, e['target'])}: {e['effect']} {e.get('value')}"
             last["records"].append(e)
