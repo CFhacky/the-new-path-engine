@@ -1786,25 +1786,25 @@
   "sha256": "996da62caca050c31c5bd25fb3ef7be24adea1b4ab0e4e8ae447b21096718bb9"
  },
  "feat|Complete_Adventurer|NATURAL BOND": {
-  "gap": "needs primitive: companion or summoned creature",
+  "gap": "needs primitive: companion or summoned creature (animal companion +3 effective druid level)",
   "prerequisites": {
    "review": 1
   },
   "sha256": "8312913425f9dbad8c9c06c7768d2bda81856eb343030d8b90becd17371dbfdb"
  },
  "feat|Complete_Adventurer|OBSCURE LORE": {
-  "gap": "needs primitive: bardic music",
+  "gap": "source: no combat effect (bardic knowledge checks)",
   "prerequisites": {
    "review": 1
   },
   "sha256": "5381815621ce98c3a42569a54fe6b99c170cd32185c3697f9b0151dab101987e"
  },
  "feat|Complete_Adventurer|OPEN MINDED": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "source: no combat effect (skill points spent when the sheet is built)",
   "sha256": "f16ce05aa67b5c1a2c9d5075f07eed33e81dcbb51e38c2b313cc3b128a078452"
  },
  "feat|Complete_Adventurer|POWER THROW": {
-  "gap": "needs primitive: ranged-only modifier",
+  "gap": "needs primitive: Power Attack trade on thrown weapons",
   "prerequisites": {
    "abilities": {
     "str": 13
@@ -2381,7 +2381,7 @@
   "sha256": "c99407d7c767f20e761085d3cdf4d02c78772e1bd5039b39ad53df8bb8488a2b"
  },
  "feat|Complete_Arcane|Master Staff": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "gap": "needs primitive: staff charges (a spell slot spent in place of a charge)",
   "prerequisites": {
    "feats": [
     "Craft Staff"
@@ -2393,15 +2393,15 @@
   "sha256": "33b1ef43925f10dc442d70a0cbb179e743decfd5a5ceaf7a36011b30447dc374"
  },
  "feat|Complete_Arcane|NECROPOLIS BORN": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "gap": "needs primitive: feat-granted spell-like abilities (cause fear, ghost sound, touch of fatigue 1/day each)",
   "sha256": "6bcfbbfcf03a18461996355907732c53461c4002404afc0b80b288f4c90bc7e0"
  },
  "feat|Complete_Arcane|NIGHT HAUNT": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "gap": "source: no combat effect (dancing lights, prestidigitation and unseen servant 1/day)",
   "sha256": "5d0d6ad807882b30c4de282134bf8aec84f5b83d1e5a2a1105d1c7ae26374b89"
  },
  "feat|Complete_Arcane|NONLETHAL SUBSTITUTION": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "gap": "needs primitive: metamagic turning energy damage nonlethal",
   "prerequisites": {
    "review": 1,
    "skills": {
@@ -2411,7 +2411,7 @@
   "sha256": "4ab38ff529fa2631dea80db5f70a88fefe07eb93c973454511dc60b032153bde"
  },
  "feat|Complete_Arcane|OBTAIN FAMILIAR": {
-  "gap": "needs primitive: companion or summoned creature",
+  "gap": "needs primitive: companion or summoned creature (familiar)",
   "prerequisites": {
    "review": 1,
    "skills": {
@@ -2421,7 +2421,7 @@
   "sha256": "3e3ae6630f98dc26eb12a444fba5bcebc209186e534d95767f120de10c3f8068"
  },
  "feat|Complete_Arcane|PERSISTENT SPELL": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "gap": "needs primitive: pre-fight spell durations (24-hour persistent spell)",
   "prerequisites": {
    "feats": [
     "Extend Spell"
@@ -2453,7 +2453,7 @@
   "sha256": "3cd7408b059794b8479b6aa5d7d8dd1a9298579f4cfbf0152e6acf79404ab3ad"
  },
  "feat|Complete_Arcane|PRACTICED SPELLCASTER": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "gap": "needs primitive: caster level modifier (+4, capped at Hit Dice)",
   "prerequisites": {
    "skills": {
     "Spellcraft": 4
@@ -2482,7 +2482,7 @@
   "sha256": "78986bf1f0ff5ee2eed7a0f5c430be0b47805f53d9d196656162885056d0a0b6"
  },
  "feat|Complete_Arcane|RANGED SPELL SPECIALIZATION": {
-  "gap": "needs primitive: ranged-only modifier",
+  "gap": "needs primitive: damage bonus on ranged touch spells within 30 feet",
   "prerequisites": {
    "review": 2
   },
@@ -3065,11 +3065,35 @@
   "sha256": "149be894ac957f2f4e8e4cef501bb052c35f1b5435280926cc8282a3cf14a58f"
  },
  "feat|Complete_Champion|OPTIONS": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "gap": "source: alternative class feature fragment (positive energy healing pool), not a feat row",
   "sha256": "10caf54406c8619a3beff88da4041576c5139a387643879a208578b5d486b424"
  },
  "feat|Complete_Champion|PLANT DEVOTION": {
-  "gap": "needs primitive: precision damage modifier",
+  "kind": "activated",
+  "omits": "an immediate action, taken as a swift one on your turn; the fortification against critical hits and sneak attacks",
+  "pools": {
+   "codex.plant_devotion": {
+    "max": 1,
+    "reset": "day",
+    "shared": false
+   }
+  },
+  "rule": {
+   "cost": {
+    "codex.plant_devotion": 1
+   },
+   "effects": [
+    {
+     "group": "codex.plant_devotion.ac",
+     "op": "mod",
+     "stat": "ac",
+     "turns": 10,
+     "until": "end",
+     "value": 2
+    }
+   ],
+   "time": "swift"
+  },
   "sha256": "1370e89dba951e812838fd10bf5c998db96c9e937caa1c60ceeae806d7e82dda"
  },
  "feat|Complete_Champion|PROTECTION DEVOTION": {
@@ -3110,14 +3134,14 @@
   "sha256": "ea9538a1b0f8552d0bb0f2a898260f5022ab365b518a5125193c4a9541c72161"
  },
  "feat|Complete_Champion|PROTECTIVE WARD": {
-  "gap": "needs primitive: reserve feat (highest spell available)",
+  "gap": "needs primitive: reserve feat (highest spell available); AC bonus to you or an ally",
   "prerequisites": {
    "review": 1
   },
   "sha256": "2ca920d5bfd8b63de3e88e09c9ad92a186866260eff8a2d3c4feb04f57030365"
  },
  "feat|Complete_Champion|Prayerful Meditation": {
-  "gap": "needs primitive: save bonus against a descriptor",
+  "gap": "needs primitive: save bonus against spells from creatures of an alignment",
   "sha256": "4e33a742b040edf8e2762a5a4e70746b4b815d56c2d9b3c25c85d810b7586ba5"
  },
  "feat|Complete_Champion|RETRIEVE SPELL": {
@@ -3427,7 +3451,7 @@
   "sha256": "aeaa8287f03f7497c7e258d07a785ba1114f0758d87dc4ccf55a031696fddcc1"
  },
  "feat|Complete_Divine|OAKEN RESILIENCE": {
-  "gap": "needs primitive: wild shape",
+  "gap": "needs primitive: wild shape use spent on immunity to crits, poison, sleep, paralysis, stun; +8 vs bull rush, trip",
   "prerequisites": {
    "review": 1
   },
@@ -3441,7 +3465,7 @@
   "sha256": "f87ba726e5d5607d24102b7c1fc079c14880a78d7054322f6a793c1f77331daf"
  },
  "feat|Complete_Divine|PRACTICED SPELLCASTER": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "gap": "needs primitive: caster level modifier (+4, capped at Hit Dice)",
   "prerequisites": {
    "skills": {
     "Spellcraft": 4
@@ -3457,7 +3481,7 @@
   "sha256": "eb43ad34dc35c90632fbe0ebc4781ba6cb9d1e1efa4f1c3734b8d77e761d4ddc"
  },
  "feat|Complete_Divine|Pious Defense": {
-  "gap": "needs primitive: hit point modifier",
+  "gap": "needs primitive: faith points (half damage when reduced to 0 hit points)",
   "prerequisites": {
    "skills": {
     "Knowledge (religion)": 2
@@ -3466,7 +3490,7 @@
   "sha256": "586b05fb768a9d70ade4ce226de952f52f36dcbcd09cc75d0e82502f1d2cb745"
  },
  "feat|Complete_Divine|Pious Soul": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: faith points (+1d6 on an attack, save or check)",
   "prerequisites": {
    "skills": {
     "Knowledge (religion)": 2
@@ -3475,7 +3499,7 @@
   "sha256": "7f6a4f8efdceefc3a153ca9b595f79b83fd1ccc7c90a3f0f3f692527fe98238c"
  },
  "feat|Complete_Divine|Pious Spelisurge": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "gap": "needs primitive: faith points (+1d6 on a spell's save DC or caster level)",
   "prerequisites": {
    "skills": {
     "Knowledge (religion)": 4
@@ -3484,7 +3508,7 @@
   "sha256": "5bae56cb0fb12de58de1026936ec340a8330448850a6702a419d7faf5c9ab3b9"
  },
  "feat|Complete_Divine|Positive Energy Aura": {
-  "gap": "needs primitive: turn or rebuke undead",
+  "gap": "needs primitive: automatic turning of undead within 15 feet",
   "prerequisites": {
    "abilities": {
     "cha": 25
@@ -3494,14 +3518,14 @@
   "sha256": "914f7a4885f795d9415f547c6662565ac5c3af607ae8851e651074c7bb3babda"
  },
  "feat|Complete_Divine|QUICKEN TURNING": {
-  "gap": "needs primitive: turn or rebuke undead",
+  "gap": "needs primitive: turn or rebuke undead (as a free action)",
   "prerequisites": {
    "review": 1
   },
   "sha256": "6bcf269439857170dc14163cdc9e65899261fce079d21e3a67d96637bf616861"
  },
  "feat|Complete_Divine|RAPID SPELL": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "gap": "needs primitive: metamagic casting time reduction",
   "sha256": "c9d6b1aa26e56907f79c7b15a64e66db03cfb53194f75ab535529daf09530b61"
  },
  "feat|Complete_Divine|REACH SPELL": {
@@ -4060,18 +4084,18 @@
   "sha256": "c8fc4c6b96c0c8a10bfbee6633848f972e6fa8d850c9fd2e2ed984c675ea857c"
  },
  "feat|Complete_Mage|OPTIONS": {
-  "gap": "needs primitive: bardic music",
+  "gap": "source: alternative class feature fragment (Perform for Concentration while using bardic music), not a feat row",
   "sha256": "01043ee7eec36def4dd50ff88bf121fdba82cf4ebe29da5a64ec7343d36d02f7"
  },
  "feat|Complete_Mage|PIERCING EVOCATION": {
-  "gap": "needs primitive: energy resistance modifier",
+  "gap": "needs primitive: energy damage made untyped (10 points past resistance and immunity)",
   "prerequisites": {
    "review": 1
   },
   "sha256": "76e66dc5e13794b3e47b9b681d115abf8988820502bf066c844dca92149d52f4"
  },
  "feat|Complete_Mage|RANGED RECALL": {
-  "gap": "needs primitive: ranged-only modifier",
+  "gap": "needs primitive: reroll of a missed ranged spell attack (-5, 3/day)",
   "prerequisites": {
    "feats": [
     "Point Blank Shot"
@@ -4084,7 +4108,7 @@
   "sha256": "6b07be0a637e3ce419bb46aaaa616b28b5f5422d0fd2060a9c2866ec0da3fa2a"
  },
  "feat|Complete_Mage|RAPID METAMAGIC": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "gap": "needs primitive: full-round casting time of spontaneous metamagic (removed by the feat)",
   "prerequisites": {
    "review": 1,
    "skills": {
@@ -4847,11 +4871,11 @@
   "sha256": "92225f5a79902d7b9706a326852e3c0c2d8965da7461cd8e739054304c23eb7c"
  },
  "feat|Complete_Psionic|Many houses distrust House Cogi-": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "gap": "source: sidebar fragment (Talaire house wild talents), not a feat row",
   "sha256": "a271889fc9f5ffe0087371b3f380ceeabf0ce0bdc1f435ad959eea7c3c0a88e9"
  },
  "feat|Complete_Psionic|OPTIONS": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "gap": "source: sidebar fragment (Talaire house wild talents), not a feat row",
   "sha256": "0dc22d1f3fa37833599c1e35f490a90ca9a21acaab1f5e2c4a784a17ac6be2cf"
  },
  "feat|Complete_Psionic|ORC DOUBLE AXE MIND BLADE": {
@@ -4862,11 +4886,11 @@
   "sha256": "6dcf923f90295ffaa3872c7e7ae707cdd804ea08ee1a212c94746350647003a5"
  },
  "feat|Complete_Psionic|PACIFIST": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "gap": "needs primitive: host psi-like abilities (deaden blow or entangling ectoplasm, 1/day)",
   "sha256": "3f6eeae2e0963c793a61bdcafdfb24c294ad5fc6bb9a23e440222f1d1e98efdf"
  },
  "feat|Complete_Psionic|PARAELEMENTAL POWER": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "gap": "needs primitive: paraelemental rider on energy powers (psionic focus spent)",
   "prerequisites": {
    "review": 1
   },
@@ -4880,7 +4904,7 @@
   "sha256": "d5cae042a8658c16ab2e98def977a1be18fcf98592d2c927ce63bed6127dddfb"
  },
  "feat|Complete_Psionic|PRACTICED MANIFESTER": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "gap": "needs primitive: manifester level modifier (+4, capped at Hit Dice)",
   "prerequisites": {
    "skills": {
     "Psicraft": 4
@@ -4889,7 +4913,7 @@
   "sha256": "70d3c5d183fb64a07b3bc42256365c550a9b237092d11ed65c474b8f37425352"
  },
  "feat|Complete_Psionic|PRIVILEGED ENERGY": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "gap": "needs primitive: +1 damage per die on powers of one energy type",
   "prerequisites": {
    "review": 1
   },
@@ -5443,14 +5467,14 @@
   "sha256": "bff30a831ed2a8663a69f7babc8038c422470e2f70287ba066bc02d586e5a13f"
  },
  "feat|Complete_Scoundrel|Magical Fortune": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "gap": "needs primitive: luck reroll spent on spell damage and caster level check rerolls",
   "prerequisites": {
    "review": 2
   },
   "sha256": "01516d776c840695d7da266a4dd967ff5a3642f43ff4f653042d444b865854fd"
  },
  "feat|Complete_Scoundrel|Make Your Own Luck": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: luck reroll spent on a skill check reroll",
   "prerequisites": {
    "character_level": 6,
    "review": 1
@@ -5458,7 +5482,7 @@
   "sha256": "d21d26b867c96fd266265d8ac28b3c56ea8845b4b5fd0fa072b15eaab4f10385"
  },
  "feat|Complete_Scoundrel|Martial Stalker": {
-  "gap": "needs primitive: monk ki and stunning attack",
+  "gap": "needs primitive: ninja ki pool and class AC bonus (fighter levels stacking)",
   "prerequisites": {
    "review": 2
   },
@@ -5472,32 +5496,44 @@
   "sha256": "667e25f5dfe8862cff50bddeb694f5688e22c64b2e3b48e78b95403bcf6ecf88"
  },
  "feat|Complete_Scoundrel|Menacing Demeanor": {
-  "gap": "needs primitive: ability score modifier",
+  "kind": "modifier",
   "prerequisites": {
    "review": 1
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.menacing_demeanor.intimidate",
+     "op": "mod",
+     "stat": "skill.intimidate",
+     "until": "encounter",
+     "value": 4
+    }
+   ],
+   "time": "initial"
   },
   "sha256": "6ea736d7226c34445ec7b4ffc7158ff51cf64ceff63c05763ec87f935a7aa6fe"
  },
  "feat|Complete_Scoundrel|Merciful Strike": {
-  "gap": "needs primitive: precision damage modifier",
+  "gap": "needs primitive: sneak attack dice traded for nonlethal sneak attack damage",
   "prerequisites": {
    "review": 1
   },
   "sha256": "748f151e0465d986f12407132924f8b7dfeead65d43b9c24a79d60071d247e2e"
  },
  "feat|Complete_Scoundrel|Mind Drain": {
-  "gap": "needs primitive: psionic focus state",
+  "gap": "needs primitive: sneak attack dice traded for power point drain",
   "prerequisites": {
    "review": 2
   },
   "sha256": "233bb061aa97b9ee57f94c0877986d90a21977e2937056fa1e04e9d03f42da4a"
  },
  "feat|Complete_Scoundrel|Miser’s Fortune": {
-  "gap": "needs primitive: combat maneuver modifier",
+  "gap": "needs primitive: luck reroll spent on an opponent's sunder reroll; saving throws of items",
   "sha256": "fd9bd0a3f3c3f8d13b94967231b96d4d4d04b6dbd97aeb934f0191d0cee4df32"
  },
  "feat|Complete_Scoundrel|Mosquito’s Bite": {
-  "gap": "needs primitive: hit point modifier",
+  "gap": "needs primitive: a hit the target perceives as a miss until your next turn",
   "prerequisites": {
    "skills": {
     "Sleight of Hand": 12
@@ -5506,7 +5542,7 @@
   "sha256": "8bf5354085aec368c24b01e1a0536278cbf7fb06a40046efe555497dcde487f1"
  },
  "feat|Complete_Scoundrel|Never Outnumbered": {
-  "gap": "needs primitive: movement",
+  "gap": "needs primitive: demoralize (Intimidate to shake) every enemy within 10 feet",
   "prerequisites": {
    "skills": {
     "Intimidate": 8
@@ -5515,7 +5551,7 @@
   "sha256": "76902fafb3c2bb44365f1b8140885fbb82546df932525571006328283bcf1ecc"
  },
  "feat|Complete_Scoundrel|Nimble Charge": {
-  "gap": "needs primitive: charge",
+  "gap": "needs primitive: difficult surfaces (charging without a Balance check)",
   "prerequisites": {
    "skills": {
     "Balance": 5
@@ -5524,7 +5560,7 @@
   "sha256": "0a63dc150fb1d161b28ff4d385745032a6818420eb9a10e95a82f0a8350cdc1c"
  },
  "feat|Complete_Scoundrel|Nimble Stand": {
-  "gap": "needs primitive: attack of opportunity trigger",
+  "gap": "needs primitive: standing from prone without provoking attacks of opportunity",
   "prerequisites": {
    "skills": {
     "Tumble": 8
@@ -5533,7 +5569,7 @@
   "sha256": "624e25636ed0b53276a3224fa0b6b68a22bc77a21adb56923811ad128bdd43f8"
  },
  "feat|Complete_Scoundrel|Opening Tap": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "source: no combat effect (Open Lock checks)",
   "prerequisites": {
    "skills": {
     "Open Lock": 12
@@ -5542,14 +5578,14 @@
   "sha256": "88d3ba2afd8607af819bb6bb68b3a209f56e4ecb66795f69595240b68434db93"
  },
  "feat|Complete_Scoundrel|Persistent Attacker": {
-  "gap": "needs primitive: precision damage modifier",
+  "gap": "needs primitive: sneak attack dice traded for a sneak attack on the next turn's first attack",
   "prerequisites": {
    "review": 1
   },
   "sha256": "cc68c24d473f6611d0d0e566970d46ed89a8f954fa8e05b3430ae5de16621282"
  },
  "feat|Complete_Scoundrel|Point It Out": {
-  "gap": "needs primitive: movement",
+  "gap": "source: no combat effect (a Spot check shared with an ally)",
   "prerequisites": {
    "skills": {
     "Spot": 8
@@ -5581,21 +5617,21 @@
   "sha256": "bc69f733a6eaac48f0270829581f83c3d6422d2b7f678ef3227aeea912b428da"
  },
  "feat|Complete_Scoundrel|Psithief": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "gap": "needs primitive: spellthief steal spell (power points)",
   "prerequisites": {
    "review": 2
   },
   "sha256": "593eece8cecb41ba7d5f81ca23b77a3036a00a7ef2ab3229875bb475023e4a48"
  },
  "feat|Complete_Scoundrel|Psychic Luck": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "gap": "needs primitive: luck reroll spent on power damage and manifester level check rerolls",
   "prerequisites": {
    "review": 2
   },
   "sha256": "237faf932dadf5e435fa69960ca0e68fc061157861e111e3b569c9ca0ca8c820"
  },
  "feat|Complete_Scoundrel|Quick Escape": {
-  "gap": "needs primitive: combat maneuver modifier",
+  "gap": "needs primitive: grapple escape by Escape Artist as a swift action",
   "prerequisites": {
    "skills": {
     "Escape Artist": 12
@@ -5604,7 +5640,7 @@
   "sha256": "7c1108ac8b54b462539a81c074561b80a7782f5bf94af37939cc932468e3435b"
  },
  "feat|Complete_Scoundrel|Quick Swimmer": {
-  "gap": "needs primitive: movement",
+  "gap": "source: no combat effect (swimming distance)",
   "prerequisites": {
    "skills": {
     "Swim": 5
@@ -6588,14 +6624,14 @@
   "sha256": "a9f23cc25be36ed63964d8c9e1c4a3637b24213b89a004ba83dc45af224e033c"
  },
  "feat|Complete_Warrior|Mounted Combat. When you are": {
-  "gap": "needs primitive: fighting defensively or total defense",
+  "gap": "source: column-interleaved OCR fragment (Improved Two-Weapon Defense, Improved Mounted Archery), not a feat row",
   "prerequisites": {
    "review": 1
   },
   "sha256": "e8f2e0f4291d7c04c41c89d0ced8e62cddfc1c835ece1162c2d69b13579c282a"
  },
  "feat|Complete_Warrior|NET AND TRIDENT": {
-  "gap": "needs primitive: ability score modifier",
+  "gap": "needs primitive: net throw (opposed Strength control) followed by a 5-foot step and full attack",
   "prerequisites": {
    "abilities": {
     "dex": 15
@@ -6608,7 +6644,7 @@
   "sha256": "00d6b295ac0945c3557941812895b73d3a08527102fe7bfb83b943fb24a84d0d"
  },
  "feat|Complete_Warrior|PAIN TOUCH": {
-  "gap": "needs primitive: monk ki and stunning attack",
+  "gap": "needs primitive: monk stunning attack (nauseated for a round after the stun)",
   "prerequisites": {
    "abilities": {
     "wis": 15
@@ -6643,7 +6679,7 @@
   "sha256": "ace7e16db52265d04656c02ee4a51602ed9a7de7e31436855af46336b757018f"
  },
  "feat|Complete_Warrior|PIN SHIELD": {
-  "gap": "needs primitive: two-weapon fighting",
+  "gap": "needs primitive: two-weapon fighting; foe's shield bonus denied for the round",
   "prerequisites": {
    "bab": 4,
    "feats": [
@@ -6680,7 +6716,7 @@
   "sha256": "927ac2bf936a87005da6ba80cd0b21dae7f01f6377c74d33cd81b3f31316f177"
  },
  "feat|Complete_Warrior|PRONE ATTACK": {
-  "gap": "needs primitive: movement",
+  "gap": "needs primitive: prone condition (attacking while prone)",
   "prerequisites": {
    "abilities": {
     "dex": 15
@@ -6693,7 +6729,7 @@
   "sha256": "2cb19cd606c0ed0414737a8ea95419280980d56af00c8655446886bd4b4e91ee"
  },
  "feat|Complete_Warrior|Perfect Two-Weapon Fighting": {
-  "gap": "needs primitive: two-weapon fighting",
+  "gap": "needs primitive: two-weapon fighting (as many off-hand attacks as primary)",
   "prerequisites": {
    "abilities": {
     "dex": 25
@@ -6723,7 +6759,7 @@
   "sha256": "198192ca88915b7499577301c5fd82cd20cae1bf8deadafde3bc88ba29e9ed75"
  },
  "feat|Complete_Warrior|RANGED DISARM": {
-  "gap": "needs primitive: combat maneuver modifier",
+  "gap": "needs primitive: combat maneuver modifier (disarm with a ranged weapon within 30 feet)",
   "prerequisites": {
    "abilities": {
     "dex": 15
@@ -6737,7 +6773,7 @@
   "sha256": "be3cc9bb5a605f6f1a4d246b67421e2ad37337af8762250e55264895220723d9"
  },
  "feat|Complete_Warrior|RANGED PIN": {
-  "gap": "needs primitive: combat maneuver modifier",
+  "gap": "needs primitive: ranged grapple (pinning a foe to a surface)",
   "prerequisites": {
    "abilities": {
     "dex": 15
@@ -6751,7 +6787,7 @@
   "sha256": "c9bc33db0acb86757574fe41674100a105d969fbfddb30bef3298d8d1f04ec17"
  },
  "feat|Complete_Warrior|RANGED SUNDER": {
-  "gap": "needs primitive: combat maneuver modifier",
+  "gap": "needs primitive: combat maneuver modifier (sunder with a ranged weapon within 30 feet)",
   "prerequisites": {
    "abilities": {
     "str": 13
@@ -6765,7 +6801,7 @@
   "sha256": "babd826105cc62144aed4ffeb88e404264d77f5f7d84e8389f2013cf26faae1f"
  },
  "feat|Complete_Warrior|RAPID STUNNING": {
-  "gap": "needs primitive: monk ki and stunning attack",
+  "gap": "needs primitive: monk stunning attack (two a round)",
   "prerequisites": {
    "feats": [
     "Combat Reflexes"
@@ -6775,7 +6811,7 @@
   "sha256": "b15fec996b86d9e47dc94e0937a5219bcf179fee6279a0443846b0e19dc7977e"
  },
  "feat|Complete_Warrior|RAPTOR SCHOOL": {
-  "gap": "needs primitive: tactical-feat trigger sequence",
+  "gap": "needs primitive: tactical-feat trigger sequence (Raptor School maneuvers)",
   "prerequisites": {
    "abilities": {
     "wis": 13
@@ -7855,7 +7891,7 @@
   "sha256": "429cd0e3501cc473e51b4d411e54621fa9b754d92d4b01a377285778e261c08e"
  },
  "feat|Expanded_Psionics_Handbook|NARROW MIND": {
-  "gap": "needs primitive: psionic focus state",
+  "gap": "needs primitive: Concentration bonus only when regaining psionic focus",
   "prerequisites": {
    "abilities": {
     "wis": 13
@@ -7864,7 +7900,7 @@
   "sha256": "07c263c1b4b0933171ae0b3201e2567cf77b8124939df5b04075f3cb872eea74"
  },
  "feat|Expanded_Psionics_Handbook|NAVOIDABLE STRIKE": {
-  "gap": "needs primitive: psionic focus state",
+  "gap": "needs primitive: psionic focus spent to resolve an unarmed or natural attack as a touch attack",
   "prerequisites": {
    "abilities": {
     "str": 13
@@ -7875,15 +7911,15 @@
   "sha256": "e31f27e1feb685207391e3c1e1e9a28eed01274d0e544ff4b35ebfa5760adefc"
  },
  "feat|Expanded_Psionics_Handbook|OPEN MINDED": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "source: no combat effect (skill points spent when the sheet is built)",
   "sha256": "da1e3ddb69d7b0923ec5add7ce0d5e2685cf850d4c15626c37539d5bd9c3132f"
  },
  "feat|Expanded_Psionics_Handbook|OPPORTUNITY POWER": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "gap": "needs primitive: touch power manifested with an attack of opportunity",
   "sha256": "4bd4b6bb82005f2bbd28d34762fe15aadf99ac06cd567611a4181f1950a47894"
  },
  "feat|Expanded_Psionics_Handbook|OVERCHANNEL": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "gap": "needs primitive: manifester level raised at a damage cost",
   "sha256": "1913ddf944588467762dc13916dc1deeedf8a0e897c0395bd4d43659b1615cac"
  },
  "feat|Expanded_Psionics_Handbook|POWER PENETRATION": {
@@ -7899,7 +7935,7 @@
   "sha256": "71cacd70d71958e5b1a681b5b2ec25198dedbdf7731e35161c8edeeacca4f8a8"
  },
  "feat|Expanded_Psionics_Handbook|POWER SPECIALIZATION": {
-  "gap": "needs primitive: psionic focus state",
+  "gap": "needs primitive: damage bonus on ray and ranged touch powers only",
   "prerequisites": {
    "review": 2
   },
@@ -7913,7 +7949,7 @@
   "sha256": "209cc3e070761cffec92329328c2177addadbc9812cd95acae0de797ed54353e"
  },
  "feat|Expanded_Psionics_Handbook|PSICRYSTAL CONTAINMENT": {
-  "gap": "needs primitive: psionic focus state",
+  "gap": "needs primitive: a second psionic focus held in a psicrystal",
   "prerequisites": {
    "review": 2
   },
@@ -7943,11 +7979,11 @@
   "sha256": "fb1d816b02c0486b58a74e861eb6043486706520fc7a008bd40bf9a2ec76f9de"
  },
  "feat|Expanded_Psionics_Handbook|PSIONIC BODY": {
-  "gap": "needs primitive: hit point modifier",
+  "gap": "needs primitive: hit point modifier (2 per psionic feat)",
   "sha256": "b5e94640ab542b092af1179df8d8cd70c4ffb82940dc37efd67f2e32b12b913a"
  },
  "feat|Expanded_Psionics_Handbook|PSIONIC CHARGE": {
-  "gap": "needs primitive: charge",
+  "gap": "needs primitive: charge path with a turn",
   "prerequisites": {
    "abilities": {
     "dex": 13
@@ -7957,7 +7993,7 @@
   "sha256": "34fda59be6944730eaea50794e53548d474a71dcaccdb5bc0f5cee861b96e173"
  },
  "feat|Expanded_Psionics_Handbook|PSIONIC DODGE": {
-  "gap": "needs primitive: psionic focus state",
+  "gap": "needs primitive: modifier while psionically focused (+1 dodge AC)",
   "prerequisites": {
    "abilities": {
     "dex": 13
@@ -7981,7 +8017,7 @@
   "sha256": "0c4d5e0d2a5ed689f4c01bb8dec60e97ad94593d61219a3addae41c9929e96c4"
  },
  "feat|Expanded_Psionics_Handbook|PSIONIC FIST": {
-  "gap": "needs primitive: psionic focus state",
+  "gap": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling); focus spent: +2d6 unarmed",
   "prerequisites": {
    "abilities": {
     "str": 13
@@ -7990,7 +8026,7 @@
   "sha256": "3904d977503b8886956a98fc6b61c0ad254b64f1ce189950d310d98e6265cb6b"
  },
  "feat|Expanded_Psionics_Handbook|PSIONIC HOLE": {
-  "gap": "needs primitive: psionic focus state",
+  "gap": "needs primitive: psionic focus lost on striking you; extra power point cost on powers targeting you",
   "prerequisites": {
    "abilities": {
     "con": 15
@@ -7999,7 +8035,7 @@
   "sha256": "bff8c04dec63792aa95c49392f83e3a86415f48ff22838dd8e840820a9caad33"
  },
  "feat|Expanded_Psionics_Handbook|PSIONIC MEDITATION": {
-  "gap": "needs primitive: movement",
+  "gap": "needs primitive: psionic focus regained as a move action",
   "prerequisites": {
    "abilities": {
     "wis": 13
@@ -8011,7 +8047,7 @@
   "sha256": "a05ea93f209d48a218a8144c1a80d7943489fc00256fdac62c7cbff516cf8222"
  },
  "feat|Expanded_Psionics_Handbook|PSIONIC SHOT": {
-  "gap": "needs primitive: psionic focus state",
+  "gap": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling); focus spent: +2d6 ranged",
   "prerequisites": {
    "feats": [
     "Point Blank Shot"
@@ -8020,14 +8056,14 @@
   "sha256": "a10236226207f6cafa5eeaf11a71b06596e4dfeea17665a4a0c7ee224088c93f"
  },
  "feat|Expanded_Psionics_Handbook|PSIONIC TALENT": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "gap": "needs primitive: power point pool increase (+2)",
   "prerequisites": {
    "review": 1
   },
   "sha256": "b7caf2f4daf860705b34890cde0d0f0edd5686f34145f2af8453a14caa335a42"
  },
  "feat|Expanded_Psionics_Handbook|PSIONIC WEAPON": {
-  "gap": "needs primitive: psionic focus state",
+  "gap": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling); focus spent: +2d6 melee",
   "prerequisites": {
    "abilities": {
     "str": 13
@@ -8036,7 +8072,7 @@
   "sha256": "1bc0377e2eb6ebe8930947863bedfc16f9960f7a559824f38fcd88a24572aab6"
  },
  "feat|Expanded_Psionics_Handbook|Power Knowledge": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "gap": "source: no combat effect (powers known, chosen when the sheet is built)",
   "prerequisites": {
    "character_level": 21,
    "review": 1
@@ -8044,7 +8080,7 @@
   "sha256": "75da844459efdeccd5066302a49b187ae03318491c73580fc5dff636c7973ae2"
  },
  "feat|Expanded_Psionics_Handbook|Psicrystal Power": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "gap": "needs primitive: companion or summoned creature (psicrystal manifesting a power)",
   "prerequisites": {
    "character_level": 21,
    "review": 1
@@ -8064,7 +8100,7 @@
   "sha256": "261322884dc73bd5b5cc11d0a58c0188cafbf62f390925d0ac4b0dfb397223fb"
  },
  "feat|Expanded_Psionics_Handbook|RAPID METABOLISM": {
-  "gap": "needs primitive: hit point modifier",
+  "gap": "source: no combat effect (daily natural healing)",
   "prerequisites": {
    "abilities": {
     "con": 13
@@ -8552,7 +8588,7 @@
   "sha256": "f9e9fdeff0598691abfa1f78d07fde6340b389e6e61822af38fea858069084c7"
  },
  "feat|Magic_of_Incarnum|OPEN GREATER CHAKRA": {
-  "gap": "needs primitive: essentia investment",
+  "gap": "needs primitive: soulmeld or magic item bound to a chakra (throat or waist; the chosen chakra's +1 insight bonus)",
   "prerequisites": {
    "abilities": {
     "con": 17
@@ -8562,7 +8598,7 @@
   "sha256": "f8a15e2430bba444ba1c98cc5eae74a1c609cdff0eb931240f89836c82782a0b"
  },
  "feat|Magic_of_Incarnum|OPEN HEART CHAKRA": {
-  "gap": "needs primitive: essentia investment",
+  "gap": "needs primitive: soulmeld or magic item bound to a chakra (heart; hit points equal to half Hit Dice)",
   "prerequisites": {
    "abilities": {
     "con": 19
@@ -8572,7 +8608,7 @@
   "sha256": "9873a6664942d705a9b25b7dc27cfc35970a2981c5e0422fbddd9f55f4af5808"
  },
  "feat|Magic_of_Incarnum|OPEN LEAST CHAKRA": {
-  "gap": "needs primitive: essentia investment",
+  "gap": "needs primitive: soulmeld or magic item bound to a chakra (crown, feet or hands; the chosen chakra's +1 insight bonus)",
   "prerequisites": {
    "abilities": {
     "con": 13
@@ -8582,7 +8618,7 @@
   "sha256": "de28b49d78e6942e9fc8ebfac151c437cbc75fea662784c0428a4c6a04de5b93"
  },
  "feat|Magic_of_Incarnum|OPEN LESSER CHAKRA": {
-  "gap": "needs primitive: essentia investment",
+  "gap": "needs primitive: soulmeld or magic item bound to a chakra (arms, brow or shoulders; the chosen chakra's insight bonus)",
   "prerequisites": {
    "abilities": {
     "con": 15
@@ -8592,7 +8628,7 @@
   "sha256": "ad95a1578fa65d20832563eb28eb0678a477c0481504942a4c32126a4571ec49"
  },
  "feat|Magic_of_Incarnum|OPEN SOUL CHAKRA": {
-  "gap": "needs primitive: essentia investment",
+  "gap": "needs primitive: soulmeld or magic item bound to a chakra (soul; +2 damage against creatures of an opposed alignment)",
   "prerequisites": {
    "abilities": {
     "con": 21
@@ -8606,7 +8642,7 @@
   "sha256": null
  },
  "feat|Magic_of_Incarnum|PSYCARNUM BLADE": {
-  "gap": "needs primitive: psionic focus state",
+  "gap": "needs primitive: essentia investment (mind blade damage, psionic focus spent)",
   "prerequisites": {
    "abilities": {
     "con": 13
@@ -8616,7 +8652,7 @@
   "sha256": "ecf4803e748af03c51a04118edfb4e52515f42ac0f68f1806810cb77f171b923"
  },
  "feat|Magic_of_Incarnum|PSYCARNUM CRYSTAL": {
-  "gap": "needs primitive: essentia investment",
+  "gap": "needs primitive: essentia investment (a bonus essentia point)",
   "prerequisites": {
    "abilities": {
     "con": 13
@@ -8626,7 +8662,7 @@
   "sha256": "5a1b8036790abeb8019fa136d0d5f9655d49ef7250d571b387df0a4b05c6c81b"
  },
  "feat|Magic_of_Incarnum|PSYCARNUM INFUSION": {
-  "gap": "needs primitive: essentia investment",
+  "gap": "needs primitive: essentia investment (a receptacle at full capacity, psionic focus spent)",
   "prerequisites": {
    "abilities": {
     "con": 13
@@ -8638,7 +8674,7 @@
   "sha256": "67bc7cedad51b245c4aa4ed81c466bb0fff4681cfb3d44e4b337d121e53df3cb"
  },
  "feat|Magic_of_Incarnum|RAPID MELDSHAPING": {
-  "gap": "needs primitive: essentia investment",
+  "gap": "needs primitive: essentia investment (reshaping a soulmeld)",
   "prerequisites": {
    "class_level": {
     "Meldshaper": 12
@@ -9551,7 +9587,7 @@
   "sha256": "5e0514620e0abce107ff49e30b3ac02ee7c08e98c130d04aab2f6c3228dd9120"
  },
  "feat|PHB2|PENETRATING SHOT": {
-  "gap": "needs primitive: ranged-only modifier",
+  "gap": "needs primitive: line-shaped ranged attack (a roll per creature in a 60-foot line)",
   "prerequisites": {
    "abilities": {
     "str": 15
@@ -9564,18 +9600,45 @@
   "sha256": "eb311bc84d3261f719d82e16acd15d85fe4d355cf776f3543cb303c6de283091"
  },
  "feat|PHB2|PROFANE AURA": {
-  "gap": "needs primitive: turn or rebuke undead",
+  "gap": "needs primitive: turn or rebuke undead attempt spent on a 60-foot mist emanation giving everyone in it concealment",
   "prerequisites": {
    "review": 2
   },
   "sha256": "01d96a7321bc30aaa1964ad1ee18919ac2097fde6acc9282f08a8745dd3c11b2"
  },
  "feat|PHB2|RANGED WEAPON MASTERY": {
-  "gap": "needs primitive: ranged-only modifier",
+  "kind": "modifier",
+  "omits": "every ranged weapon of the chosen damage type, not one weapon; the +20 feet of range increment",
+  "params": [
+   "weapon"
+  ],
   "prerequisites": {
    "bab": 8,
    "review": 3
   },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.ranged_weapon_mastery.accuracy",
+     "op": "mod",
+     "stat": "accuracy",
+     "until": "encounter",
+     "value": 2
+    },
+    {
+     "group": "codex.ranged_weapon_mastery.bonus",
+     "op": "mod",
+     "stat": "bonus",
+     "until": "encounter",
+     "value": 2
+    }
+   ],
+   "time": "initial"
+  },
+  "sample": {
+   "weapon": "Longsword"
+  },
+  "scope": "weapon",
   "sha256": "e06c22c8f2812081d7bceeaeb9fe55bd6fbc9bd3e49cf806d781e152e9cb7cb5"
  },
  "feat|PHB2|RAPID BLITZ": {
@@ -10178,7 +10241,7 @@
   "sha256": "ea8638748c529ba39406021003e6549225fca0e795c468ea7fefbb2dfa2e1833"
  },
  "feat|Races_of_the_Dragon|OPTIONS": {
-  "gap": "needs primitive: ability score modifier",
+  "gap": "source: OCR fragment (end of Dragon Trainer and the feat summary table), not a feat row",
   "prerequisites": {
    "review": 2,
    "skills": {
@@ -10188,7 +10251,7 @@
   "sha256": "5d2c8b1251b32b0ba693f71724afe571c5db4423f87dd009b91aaab9b850fde1"
  },
  "feat|Races_of_the_Dragon|PRACTICAL METAMAGIC": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "gap": "needs primitive: metamagic slot cost reduction",
   "prerequisites": {
    "review": 3,
    "skills": {
@@ -10477,7 +10540,7 @@
   "sha256": "e88f9b5e0c0df91050359c30f23dead42738c1ba4f77edd20004b00a2fc7316b"
  },
  "feat|Races_of_the_Wild|PLUNGING SHOT": {
-  "gap": "needs primitive: ranged-only modifier",
+  "gap": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling); +1d6 on a target 30 feet lower",
   "prerequisites": {
    "abilities": {
     "dex": 13
@@ -11266,7 +11329,7 @@
   "sha256": "e3f9aab73e16dfb3a9693e7fe014dfb7987b3401ed9c279d96e02caa5a805904"
  },
  "feat|SRD 3.5|Manyshot": {
-  "gap": "needs primitive: ranged-only modifier",
+  "gap": "needs primitive: several arrows on one attack roll (standard action, -4 and worse)",
   "prerequisites": {
    "abilities": {
     "dex": 17
@@ -11293,7 +11356,7 @@
   "sha256": "85ac11798ade4d87247f890075040057e617317dd11d4fbcd4546d5d703fdd8e"
  },
  "feat|SRD 3.5|Mobility": {
-  "gap": "needs primitive: AC against attacks of opportunity only",
+  "gap": "needs primitive: AC against attacks of opportunity provoked by movement",
   "prerequisites": {
    "abilities": {
     "dex": 13
@@ -11305,7 +11368,7 @@
   "sha256": "f4fd7a666c6f1664ba99f717dff74a2cb9b17e3039ec8f2217c0cb5d4106a41f"
  },
  "feat|SRD 3.5|Mounted Archery": {
-  "gap": "needs primitive: mounted combat",
+  "gap": "needs primitive: mounted combat (ranged penalties while mounted)",
   "prerequisites": {
    "feats": [
     "Mounted Combat"
@@ -11317,7 +11380,7 @@
   "sha256": "541274d4a20dacc6defdd1013d751459dcad1a88e4fdcf6b0d38fbc9b71447e0"
  },
  "feat|SRD 3.5|Mounted Combat": {
-  "gap": "needs primitive: essentia investment",
+  "gap": "needs primitive: mounted combat (Ride check to negate a hit on the mount)",
   "prerequisites": {
    "skills": {
     "Ride": 1
@@ -11326,7 +11389,7 @@
   "sha256": "6aff5b20173297c05fd10ad6e72e81675553fe47d438f906a5c6159076772c16"
  },
  "feat|SRD 3.5|Natural Spell": {
-  "gap": "needs primitive: wild shape",
+  "gap": "needs primitive: wild shape (casting while wild shaped)",
   "prerequisites": {
    "abilities": {
     "wis": 13
@@ -11427,7 +11490,7 @@
   "sha256": "709761af48f987f347322d83cd2e53dcabf0faa4eda2fa3fcd4e1421ca664cca"
  },
  "feat|SRD 3.5|Quick Draw": {
-  "gap": "needs primitive: ranged-only modifier",
+  "gap": "needs primitive: weapon drawing actions; thrown weapons at the full attack rate",
   "prerequisites": {
    "bab": 1
   },
@@ -11940,11 +12003,11 @@
   "sha256": "06eb84426d2191dbceb4fd7b42cae9aacafa259ce1036c716a35542ece5576cd"
  },
  "feat|Tome_of_Battle|PSYCHIG RENEWAL": {
-  "gap": "needs primitive: psionic focus state",
+  "gap": "needs primitive: martial maneuvers (recovery by psionic focus and power points)",
   "sha256": "b742268196a0a02297c94da6a136038ecdc05e90a72bc8446d103a68c422e2eb"
  },
  "feat|Tome_of_Battle|RAPID ASSAULT": {
-  "gap": "needs primitive: dice-valued damage on every hit",
+  "gap": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling); +1d6 in round one",
   "prerequisites": {
    "bab": 1
   },
@@ -12213,22 +12276,22 @@
   "sha256": "5d038c9d9977f75834d7021453b485505aaee6838e3b6bc4f66bbdeffed80077"
  },
  "feat|Tome_of_Magic|NOCTURNAL CASTER": {
-  "gap": "needs primitive: binder, truenamer or shadowcaster magic",
+  "gap": "needs primitive: time-of-day condition (save DC +1 at night)",
   "prerequisites": {
    "review": 1
   },
   "sha256": "f77f0a1ec0f3fc6d11f8ecff0c6004f34098ad22550ddaf5329752dad1f492a3"
  },
  "feat|Tome_of_Magic|OBSCURE PERSONAL TRUENAME": {
-  "gap": "needs primitive: binder, truenamer or shadowcaster magic",
+  "gap": "needs primitive: binder, truenamer or shadowcaster magic (personal truename DC +4)",
   "sha256": "4982be161ddac3b17f285c88d5a9b6209d3e36764665f99f25cccc70250b5d60"
  },
  "feat|Tome_of_Magic|PATH FOCUS": {
-  "gap": "needs primitive: binder, truenamer or shadowcaster magic",
+  "gap": "needs primitive: binder, truenamer or shadowcaster magic (caster level and DC for one path)",
   "sha256": "e19822533fa791232710cbfd5a9aaed76779d634f86da79152d5f5c57aa20c2f"
  },
  "feat|Tome_of_Magic|PERFECTED MAP": {
-  "gap": "needs primitive: binder, truenamer or shadowcaster magic",
+  "gap": "needs primitive: binder, truenamer or shadowcaster magic (a Perfected Map utterance)",
   "prerequisites": {
    "review": 2,
    "skills": {
@@ -12238,14 +12301,14 @@
   "sha256": "64c4becd436bfada27d8536d864bad20ddf5da3e6dc71439a6e5bd6effbd228a"
  },
  "feat|Tome_of_Magic|PERSONAL TRUENAME BACKLASH": {
-  "gap": "needs primitive: binder, truenamer or shadowcaster magic",
+  "gap": "needs primitive: binder, truenamer or shadowcaster magic (1d6 per HD to one failing to speak your truename)",
   "prerequisites": {
    "review": 2
   },
   "sha256": "594a0c5ead7958af2bdab02d991b39d5fdbe3e716c00129aeafe2381f2b4fb4f"
  },
  "feat|Tome_of_Magic|POWERFUL CHARGE": {
-  "gap": "needs primitive: charge",
+  "gap": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling); extra dice by size on a charge",
   "prerequisites": {
    "bab": 1,
    "review": 1
@@ -12253,21 +12316,21 @@
   "sha256": "f7016c29a35156e210aaf328dd37388e73aa46ad1ba58fae9698f9d2d8a9fff6"
  },
  "feat|Tome_of_Magic|PRACTICED BINDER": {
-  "gap": "needs primitive: binder, truenamer or shadowcaster magic",
+  "gap": "needs primitive: binder, truenamer or shadowcaster magic (a second vestige power)",
   "prerequisites": {
    "review": 1
   },
   "sha256": "18a6cbb5daa45cfaae409347b975ffaa7ebc241ef241e9b7570a09dbc002c419"
  },
  "feat|Tome_of_Magic|QUICKEN MYSTERY": {
-  "gap": "needs primitive: binder, truenamer or shadowcaster magic",
+  "gap": "needs primitive: binder, truenamer or shadowcaster magic (quickened mystery)",
   "prerequisites": {
    "review": 1
   },
   "sha256": "a15aa1d753357324d439bf421e16dba01f9ad1e79f91c09e7972c8696fef5645"
  },
  "feat|Tome_of_Magic|QUICKEN UTTERANCE": {
-  "gap": "needs primitive: binder, truenamer or shadowcaster magic",
+  "gap": "needs primitive: binder, truenamer or shadowcaster magic (quickened utterance, Truespeak DC +20)",
   "prerequisites": {
    "review": 1,
    "skills": {
@@ -12277,7 +12340,7 @@
   "sha256": "45269ffd4798e0a9e8c17b5a8758acd74bd756ff0b9f9644691a654aecf460ed"
  },
  "feat|Tome_of_Magic|RAPID PACT MAKING": {
-  "gap": "needs primitive: binder, truenamer or shadowcaster magic",
+  "gap": "needs primitive: binder, truenamer or shadowcaster magic (binding a vestige as a full-round action)",
   "prerequisites": {
    "review": 2,
    "skills": {
@@ -12287,7 +12350,7 @@
   "sha256": "e51ea26b0c5037947ccd566942471e92f24c94409f00d1cb4d5199bcabb7dfa0"
  },
  "feat|Tome_of_Magic|RAPID RECOVERY": {
-  "gap": "needs primitive: binder, truenamer or shadowcaster magic",
+  "gap": "needs primitive: binder, truenamer or shadowcaster magic (vestige abilities every 4 rounds)",
   "prerequisites": {
    "review": 1
   },
@@ -13522,7 +13585,7 @@
   "sha256": "2ffcb7d2423446f1b8c2a9d29fad6eb350a261ae7fea67fa9235cdc8fdf88321"
  },
  "feat|Weapons_of_Legacy|Plunging Shot": {
-  "gap": "needs primitive: weapon-of-legacy item",
+  "gap": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling); +1d6 on a target 30 feet lower",
   "prerequisites": {
    "abilities": {
     "dex": 13

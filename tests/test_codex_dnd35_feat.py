@@ -167,6 +167,17 @@ class Compile(unittest.TestCase):
         self.assertEqual((bolt["dice"], bolt["max_range"], bolt["touch"]), ("4d6", 50, True))
         self.assertEqual(c.metamagic("Initiate of Garyx")[1:], (0, {"codex.initiate_of_garyx": 1}))
 
+    def test_batch8_translations(self):
+        rule, _ = c.compile_feat("Menacing Demeanor")
+        self.assertEqual((rule["effects"][0]["stat"], rule["effects"][0]["value"]),
+                         ("skill.intimidate", 4))
+        rule, _ = c.compile_feat("Plant Devotion")
+        self.assertEqual((rule["time"], rule["effects"][0]["value"], rule["effects"][0]["turns"]),
+                         ("swift", 2, 10))
+        rule, receipt = c.compile_feat("Ranged Weapon Mastery", weapon="Longbow")
+        self.assertEqual([e["value"] for e in rule["effects"]], [2, 2])
+        self.assertEqual(receipt["scope"], "weapon")
+
     def test_pools(self):
         card = c.opt_in(control("hobgoblin-warrior.json"), "Unbelievable Luck", save="will")
         card = c.opt_in(card, "Survivor's Luck")
