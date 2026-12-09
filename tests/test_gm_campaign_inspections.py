@@ -89,6 +89,58 @@ class InspectionRouteTests(unittest.TestCase):
                 self.assertEqual(_find(wording), [tool])
         self.assertEqual({tool.__name__ for tool in individual_inspection_tools()}, set(prompts.values()))
 
+    def test_each_selector_accepts_independent_plain_language(self):
+        prompts = {
+            "Can Arik use a Ready action before the blow lands?": "inspect_reaction_windows",
+            "Is the ward still up, and how many rounds remain?": "inspect_persistent_effects",
+            "What gear and abilities did Arik have in Hell at S076?": "inspect_historical_state",
+            "Who is holding Latchmail now?": "inspect_artifact_custody",
+            "Will Tempest intervene if I pull it from its sheath?": "inspect_intelligent_item",
+            "Has Arik kept his promise to Klauth?": "inspect_oath_bargain",
+            "Who thinks Mara raised the alarm?": "inspect_attribution",
+            "Can we revisit the dungeon and see which chambers have been cleared?": "inspect_expedition_site",
+            "Do I have the right to go through the gate?": "inspect_access_permissions",
+            "My session close failed midway. Which parts were recorded?": "inspect_partial_close",
+            "How much XP did Arik actually receive?": "inspect_advancement",
+            "What if Arik stays until noon versus leaving now?": "compare_hypothetical_branches",
+            "Which GM tools are registered?": "inspect_installed_capabilities",
+            "Pick up Arik in Avernus where we left off.": "inspect_multi_lane_resume",
+            "Which original sources can this installation open?": "inspect_source_bindings",
+            "Which Dorn is involved here?": "inspect_npc_identity",
+            "Run the same test case in Claude and Archivist, then compare what each saw.": "compare_project_regression",
+            "Which of Arik's listed abilities can the engine actually execute?": "inspect_ability_bindings",
+            "Does the Rust replay match the Python replay with these dice?": "compare_combat_parity",
+            "Will the garrison watch and ferry departure overlap for the same crew?": "inspect_event_collisions",
+            "What unresolved rolls still need to be made?": "inspect_deferred_check_queue",
+            "The resume card and character sheet disagree on Arik's XP. Which value governs?": "inspect_authority_discrepancies",
+            "Find someone to take Halvard's watch.": "inspect_npc_substitutions",
+            "We lost the last reply. Reopen the same accepted cursor.": "inspect_interrupted_handoff",
+            "Stage Dorn's debrief for Arik and stop before the response.": "preview_debrief_delivery",
+            "Write a summary I can hand to the players without exposing secrets.": "build_redacted_player_recap",
+            "If I correct that fact, what future scenes need to change?": "inspect_retcon_impacts",
+            "Which unplayed adventures can open at each stop on our itinerary?": "inspect_adventure_itinerary",
+            "Using this map revision, could the porter see the ferry from his post?": "inspect_atlas_geometry",
+            "What is Arik wearing in each equipment slot, and what defense does it grant?": "inspect_live_loadout",
+            "Audit my prepared response against the selected skill and check that it stops before Arik decides.": "inspect_pre_response_procedure",
+            "Who still believes the old report after Mara corrected it?": "replay_npc_belief_corrections",
+        }
+        for wording, operation in prompts.items():
+            with self.subTest(wording=wording):
+                self.assertEqual(_find(wording), [operation])
+        self.assertEqual({tool.__name__ for tool in individual_inspection_tools()}, set(prompts.values()))
+
+    def test_bare_resume_aliases_open_the_exact_labeled_lane(self):
+        for wording in ("Where did we leave off in Hell?", "Pick up Arik in Avernus where we left off.",
+                        "Resume Arik’s Hell scene.", "Where did we stop aboard Skyreach Castle?"):
+            with self.subTest(wording=wording):
+                result = self.sessions.route(LIVE_SCOPE, wording)
+                self.assertEqual(result['status'], 'collecting_sources', result)
+                self.assertEqual(self.sessions.entries[result['inspection_id']]['auto_lane'], 'Arik–Hell')
+
+    def test_permission_request_does_not_select_custody(self):
+        self.assertEqual(_find("Can I enter the hall and who has permission to enter it?"),
+                         ["inspect_access_permissions"])
+
     def test_context_and_wrong_scope_stop_before_source_read(self):
         denied = self.sessions.route("hosted-acceptance", "Inspect the partially filed close")
         unresolved = self.sessions.route(LIVE_SCOPE, "Inspect the partially filed close")
@@ -332,19 +384,43 @@ class InspectionRouteTests(unittest.TestCase):
         self.assertEqual(close["result"]["resume_plan"], [])
 
         request = "Inspect reaction windows for Arik Hell S076"
-        start = self.sessions.route(LIVE_SCOPE, request)
-        held, _ = self.consume(start, self.held_packets())
-        self.assertEqual(held["operation_status"], "evidence_required")
-        inputs = reaction_packet() | {"context": held["context"], "sources": {
-            "checkpoint": {"kind": "checkpoint", "context": held["context"], "url": CLOSE, "locator": "Fixture"},
+        context = CONTEXT | {"id": "S076"}
+        inputs = reaction_packet() | {"context": context, "sources": {
+            "checkpoint": {"kind": "checkpoint", "context": context, "url": CLOSE, "locator": "Fixture"},
             "rules": {"kind": "rule", "url": PAGES["fused_chassis"], "locator": "Fixture rule"},
         }}
-        result = self.sessions.route(LIVE_SCOPE, request, source_readback={"inspection_id": held["inspection_id"],
-            "preparation": held["preparation"], "inputs": inputs, "bindings": {
-                "checkpoint": "- No debrief has occurred.", "rules": "Synthetic source for fused_chassis",
-            }})
+        original_evidence = json.dumps({"format": "gm-inspection-evidence-v1", "inspection": "inspect_reaction_windows",
+                                        "context": context, "request": inputs}, ensure_ascii=False)
+        bodies = self.held_packets()
+        bodies[CLOSE] = original(CLOSE, EXCERPTS["recovered_close"] +
+                                 "\n\n## Synthetic captured reaction evidence\n\n" + original_evidence,
+                                 "Arik Session S076 Recovered Canon Close")
+        start = self.sessions.route(LIVE_SCOPE, request)
+        held, _ = self.consume(start, bodies)
+        self.assertEqual(held["operation_status"], "evidence_required")
+        readback = {"inspection_id": held["inspection_id"], "preparation": held["preparation"], "inputs": inputs,
+                    "bindings": {"checkpoint": "- No debrief has occurred.", "rules": "Synthetic source for fused_chassis"}}
+        unbound = self.sessions.route(LIVE_SCOPE, request, source_readback=readback)
+        self.assertEqual(unbound["operation_status"], "evidence_required", unbound)
+        self.assertEqual(unbound["result"]["missing_bindings"][0]["source_id"], "checkpoint")
+        readback["bindings"]["checkpoint"] = original_evidence
+        result = self.sessions.route(LIVE_SCOPE, request, source_readback=readback)
         self.assertEqual(result["operation_status"], "no_open_window", result)
         self.assertNotIn("freeze", result["result"])
+
+    def test_procedure_uses_target_workflow_and_opens_its_sources(self):
+        request = "Run a pre-response procedure check for the military watch at Arik Hell S076."
+        missing = self.sessions.route(LIVE_SCOPE, request)
+        self.assertEqual(missing["status"], "target_required", missing)
+        start = self.sessions.route(LIVE_SCOPE, request, source_readback={"target_inspection": "inspect_npc_substitutions"})
+        wrong = self.sessions.route(LIVE_SCOPE, request, source_readback={"inspection_id": start["inspection_id"],
+                                    "target_inspection": "inspect_live_loadout"})
+        self.assertEqual(wrong["status"], "invalid_request", wrong)
+        prepared, _ = self.consume(start, self.held_packets())
+        self.assertEqual(prepared["status"], "inputs_required", prepared)
+        self.assertEqual(prepared["target_inspection"], "inspect_npc_substitutions")
+        self.assertIn("hybrid-military-ops", {row["skill"] for row in prepared["skill_manifest"]})
+        self.assertIn("npc_register", {row["role"] for row in prepared["authority"]["reads"]})
 
     def test_wrong_readback_keys_name_the_field_and_correct_shape(self):
         result = self.sessions.route(LIVE_SCOPE, "What can interrupt Arik Hell S076?",
