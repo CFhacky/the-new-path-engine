@@ -93,6 +93,14 @@ class Conversion(unittest.TestCase):
             if x["status"] != "converted":
                 self.assertTrue(x["tag"], x["name"])
 
+    def test_dazed_names_the_real_blocker(self):
+        """EffectDazed maps to the dazed modifier; what still blocks a power is
+        named instead (Ego Whip's ability damage, Mental Disruption's burst)."""
+        tags = {x["name"]: x.get("tag") for x in p.convert_all()}
+        self.assertNotIn("needs primitive: daze condition", tags.values())
+        self.assertEqual(tags["Ego Whip"], "idiom: unmodelled call ApplyAbilityDamage")
+        self.assertEqual(tags["Mental Disruption"], "needs primitive: modifier over an area")
+
     def test_codex_binding(self):
         self.assertTrue(p.codex_converted("35", "power", "Expanded Psionics Handbook",
                                           "Mind Thrust"))

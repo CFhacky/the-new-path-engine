@@ -74,7 +74,7 @@ The tables below come from `python -m scripts.importers.prc8_othersystems --mark
 |---|---:|---:|---:|---:|---:|
 | mystery | 69 | 0 | 3 | 68 | 3 |
 | soulmeld | 89 | 0 | 24 | 93 | 25 |
-| utterance | 65 | 0 | 7 | 62 | 7 |
+| utterance | 65 | 0 | 9 | 62 | 9 |
 | vestige | 32 | 0 | 3 | 40 | 3 |
 | (invocations, no Codex rows) | 0 | 0 | 0 | 109 | 2 |
 
@@ -105,7 +105,6 @@ First gap of each Codex row that does not convert:
 | bonus feat ability | 2 |
 | condition dominated | 2 |
 | damage amount | 2 |
-| haste | 2 |
 | item property Darkvision | 2 |
 | item property OnHitCastSpell | 2 |
 | save modifier against one effect type | 2 |
@@ -134,13 +133,12 @@ Rows whose only gap is this one (adding it would make them executable):
 | condition dominated | 2 |
 | condition knocked prone | 2 |
 | grants a feat | 2 |
-| haste | 2 |
 | item property OnHitCastSpell | 2 |
 | save modifier against one effect type | 2 |
 | unmodelled call ExecuteScript | 2 |
 | unmodelled call RemoveItemProperty | 2 |
 | unresolved condition | 2 |
-| other (21 reasons, one row each) | 21 |
+| other (22 reasons, one row each) | 22 |
 <!-- end generated -->
 
 What this says for engine work:

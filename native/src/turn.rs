@@ -76,7 +76,7 @@ const TYPE_FILTERS: [&str; 3] = ["only", "except", "by_type"];
 /// abilities.ALIGNMENTS: OpenTemple Alignment.cs:14-22, lower-cased.
 const ALIGNMENTS: &[&str] = &[
     "lawful_good", "neutral_good", "chaotic_good", "lawful_neutral", "true_neutral",
-    "chaotic_neutral", "lawful_evil", "neutral_evil", "chaotic_evil",
+    "chaotic_neutral", "lawful_evil", "neutral_evil", "chaotic_evil", "unaligned",
 ];
 /// abilities.ALIGNMENT_COMPONENTS: AlignmentExtensions.cs:33-51.
 const ALIGNMENT_COMPONENTS: &[&str] = &["lawful", "chaotic", "good", "evil"];
@@ -348,7 +348,7 @@ const PROFILE_KEYS: &[&str] = &[
 /// dependency that no turn reads.
 const RULE_KEYS: &[&str] = &[
     "time", "effects", "manual", "verbal", "cost", "provokes", "needs_sight", "full_round", "cooldown",
-    "recharge", "seconds", "ready_time",
+    "recharge", "seconds", "ready_time", "cast_concentration",
     "prepared", "adaptive_use", "deflect", "fatigue", "forms", "free", "held", "holding", "lock_prepared",
     "max_current_hp", "melee_attack_action", "melee_trigger", "opening", "opportunity_exemption",
     "ranged_trigger", "requires_effect", "requires_free", "spoken_command", "stance_change",
@@ -491,12 +491,36 @@ fn mod_total<'a>(mods: impl Iterator<Item = &'a Value>) -> i64 {
     }
     plain + typed.iter().map(|t| t.1 + t.2).sum::<i64>()
 }
+/// abilities.dex_stand_in: the Dexterity modifier a card without a
+/// Dexterity score carries in its initiative.
+fn dex_stand_in(card: &Value) -> Option<i64> {
+    if card.get("attributes").and_then(|a| a.get("dex")).is_some_and(is_int) {
+        return None;
+    }
+    card.get("initiative").filter(|x| is_int(x)).and_then(Value::as_i64)
+}
+/// abilities.score_modifiers: (base, current) modifier of ability k; a card
+/// without a Dexterity score stands in its initiative, moved only by even
+/// Dexterity additions.
+fn score_modifiers(card: &Value, mods: &Value, k: &str) -> R<(i64, i64)> {
+    if k == "dex" && !card.get("attributes").and_then(|a| a.get("dex")).is_some_and(is_int) {
+        let rows = ability_rows(mods, k);
+        let plain = rows.iter().all(|m| m["stat"] == json!(k));
+        let total = mod_total(rows.into_iter().filter(|m| m["stat"] == json!(k)));
+        return match dex_stand_in(card) {
+            Some(base) if plain && total.rem_euclid(2) == 0 => Ok((base, (base + total.div_euclid(2)).max(-5))),
+            _ => reject(MISSING_SCORE),
+        };
+    }
+    Ok((score_modifier(base_score(card, k)?), score_modifier(effective_score(card, mods, k)?)))
+}
 /// abilities.ability_delta (D35E entity.js:3004 modDiffs).
 fn ability_delta(card: &Value, mods: &Value, k: &str) -> R<i64> {
     if ability_rows(mods, k).is_empty() {
         return Ok(0);
     }
-    Ok(score_modifier(effective_score(card, mods, k)?) - score_modifier(base_score(card, k)?))
+    let (base, now) = score_modifiers(card, mods, k)?;
+    Ok(now - base)
 }
 fn card_hd(card: &Value) -> R<i64> {
     match card.get("hd") {
@@ -626,8 +650,7 @@ fn dex_ac_delta(card: &Value, mods: &Value, denied: bool) -> R<i64> {
     if ability_rows(mods, "dex").is_empty() {
         return Ok(0);
     }
-    let base = score_modifier(base_score(card, "dex")?);
-    let now = score_modifier(effective_score(card, mods, "dex")?);
+    let (base, now) = score_modifiers(card, mods, "dex")?;
     Ok(dex_ac_term(card, now, denied) - dex_ac_term(card, base, denied))
 }
 /// abilities.ability_damage (D35E module/item/entity.js:2616-2619).
@@ -1063,6 +1086,57 @@ fn integer(v: &Value, low: i64, high: i64) -> R<i64> {
         Some(x) if is_int(v) && low <= x && x <= high => Ok(x),
         _ => reject(format!("expected integer {low}..{high}, got {}", py_repr(v))),
     }
+}
+
+/// abilities.BREAK_FREE: every combatant's escape from an entanglement.
+const BREAK_FREE: &str = "Break Free";
+
+/// abilities.with_break_free over the turn's sheets: a unit entangled with a
+/// way out, not held by a creature, whose sheet has neither a release rule
+/// nor a rule of that name, gets the Break Free rule, last in its policy.
+/// The shared sheets are copied only when one is added.
+fn with_break_free(s: &Value, sheets: Rc<Value>) -> Rc<Value> {
+    let Some(units) = s.get("units").and_then(Value::as_array) else {
+        return sheets;
+    };
+    let need: Vec<usize> = units
+        .iter()
+        .enumerate()
+        .filter(|(k, u)| {
+            let Some(r) = u.get("entangled") else {
+                return false;
+            };
+            let Some(rules) = sheets.get(*k).and_then(|x| x.get("rules")).and_then(Value::as_object) else {
+                return false;
+            };
+            u.get("held_by").is_none()
+                && (r.get("grapple").is_some() || r.get("escape").is_some_and(truthy))
+                && !rules.contains_key(BREAK_FREE)
+                && !rules.values().any(|x| {
+                    x["effects"].as_array().is_some_and(|e| e.iter().any(|e| e["op"] == json!("release")))
+                })
+        })
+        .map(|(k, _)| k)
+        .collect();
+    if need.is_empty() {
+        return sheets;
+    }
+    let mut v = (*sheets).clone();
+    for k in need {
+        let Some(sheet) = v.get_mut(k).and_then(Value::as_object_mut) else {
+            continue;
+        };
+        if let Some(rules) = sheet.get_mut("rules").and_then(Value::as_object_mut) {
+            rules.insert(
+                BREAK_FREE.into(),
+                json!({"time": "main", "held": true, "cost": {}, "effects": [{"op": "release"}]}),
+            );
+        }
+        if let Some(p) = sheet.get_mut("card").and_then(|c| c.get_mut("policy")).and_then(Value::as_array_mut) {
+            p.push(json!(BREAK_FREE));
+        }
+    }
+    Rc::new(v)
 }
 
 /// roster.Turn.held for a summons record in the state at `round`: the
@@ -1644,6 +1718,7 @@ struct Turn {
 
 impl Turn {
     fn new(mut s: Value, sheets: Rc<Value>, key_order: Value) -> R<Turn> {
+        let sheets = with_break_free(&s, sheets);
         let sh: &Value = &sheets;
         let state = match s.as_object() {
             Some(m) => m,
@@ -2110,9 +2185,18 @@ impl Turn {
         for (k, unit) in state["units"].as_array().into_iter().flatten().enumerate() {
             Self::check_unit(unit)?;
             // abilities.unit and Turn.effect refuse an ability modifier
-            // without its base score (and HD for Constitution).
+            // without its base score (and HD for Constitution); Dexterity
+            // on a card without the score stands on its initiative
+            // (score_modifiers, abilities.Turn.entangle).
+            let card = &sh[k]["card"];
+            let stand_in = !card.get("attributes").and_then(|a| a.get("dex")).is_some_and(is_int);
             for m in unit["mods"].as_array().into_iter().flatten() {
-                check_ability_mod(&sh[k]["card"], m["stat"].as_str().unwrap_or(""))?;
+                let stat = m["stat"].as_str().unwrap_or("");
+                if stand_in && (stat == "dex" || stat == "dex_set") {
+                    score_modifiers(card, &unit["mods"], "dex")?;
+                } else {
+                    check_ability_mod(card, stat)?;
+                }
             }
             if !unit.get("con_hp").map_or(true, Value::is_i64) {
                 return unsupported("Constitution HP offset");
@@ -2629,10 +2713,22 @@ impl Turn {
                     && n.as_i64().is_some_and(|n| (2..=3600).contains(&n))
                     && rule.get("time") == Some(&json!("main"))
                     && !rule.get("full_round").is_some_and(truthy)
-                    && rule.get("ready_time").map_or(true, Value::is_boolean);
+                    && rule.get("ready_time").map_or(true, Value::is_boolean)
+                    && rule.get("cast_concentration").map_or(true, |c| {
+                        c.as_object().is_some_and(|c| {
+                            c.len() == 2
+                                && c.get("bonus").is_some_and(is_int)
+                                && c.get("spell_level").is_some_and(|l| {
+                                    is_int(l) && l.as_i64().is_some_and(|l| (0..=10).contains(&l))
+                                })
+                        }) && !rule.get("ready_time").is_some_and(truthy)
+                    });
                 if !ok {
                     return unsupported(format!("multi-second casting on {name}"));
                 }
+            }
+            if rule.get("cast_concentration").is_some() && rule.get("seconds").is_none() {
+                return unsupported(format!("multi-second casting on {name}"));
             }
             if !rule.get("time").and_then(Value::as_str).is_some_and(|t| RULE_TIMES.contains(&t)) {
                 return unsupported(format!("rule timing on {name}"));
@@ -2657,6 +2753,8 @@ impl Turn {
             // Effects nested in on_hit, contact and checks are checked like the
             // list's own, at abilities.validate_effect's depth.
             let mut queue: Vec<(&Value, usize)> = effects.iter().map(|e| (e, 0)).collect();
+            // Queue positions of the bare cancels nested in a spell roll.
+            let mut blocking: Vec<usize> = Vec::new();
             let mut next = 0;
             while next < queue.len() {
             let (e, depth) = queue[next];
@@ -2669,7 +2767,10 @@ impl Turn {
             if depth >= 5 {
                 return unsupported(format!("effects nested too deeply on {name}"));
             }
-            if depth > 0 && matches!(op, "pass" | "reroll" | "replace_ac" | "dodge_ac" | "cancel" | "guard") {
+            // abilities.blocking_cancel: a bare cancel nested in a spell roll
+            // (native_check) is a GURPS Blocking spell, the one nesting allowed.
+            let nested_ok = blocking.contains(&(next - 1));
+            if depth > 0 && !nested_ok && matches!(op, "pass" | "reroll" | "replace_ac" | "dodge_ac" | "cancel" | "guard") {
                 return unsupported(format!("nested {op} on {name}"));
             }
             match Some(op) {
@@ -2685,7 +2786,12 @@ impl Turn {
                     let Some(subs) = e.get("effects").and_then(Value::as_array).filter(|_| ok) else {
                         return unsupported(format!("{op} record on {name}"));
                     };
-                    queue.extend(subs.iter().map(|s| (s, depth + 1)));
+                    for s in subs {
+                        if op == "native_check" && *s == json!({"op": "cancel"}) {
+                            blocking.push(queue.len());
+                        }
+                        queue.push((s, depth + 1));
+                    }
                     continue;
                 }
                 Some("test") => {
@@ -2782,7 +2888,8 @@ impl Turn {
                     // abilities.validate_effect: SUMMON_COUNT (int or dice)
                     // and SUMMON_CONCENTRATION (release rounds).
                     let count_ok = e.get("count").map_or(true, |c| match c {
-                        Value::String(x) => parse_dice(x).is_some(),
+                        // The lowest roll must bring a creature.
+                        Value::String(x) => parse_dice(x).is_some_and(|(n, _, k)| n + k >= 1),
                         c => is_int(c) && c.as_i64().is_some_and(|n| n >= 1),
                     });
                     let linger_ok = e.get("concentration").map_or(true, |c| is_int(c) && c.as_i64().is_some_and(|n| n >= 0));
@@ -3431,8 +3538,7 @@ impl Turn {
             return reject("missing damage ability");
         };
         let halves = terms["halves"].as_i64().unwrap_or(0);
-        let base = score_modifier(base_score(card, k)?);
-        let now = score_modifier(effective_score(card, mods, k)?);
+        let (base, now) = score_modifiers(card, mods, k)?;
         Ok(ability_damage(now, halves) - ability_damage(base, halves))
     }
     /// abilities.Turn.characteristic_damage: the Strength Bonus delta a
@@ -6659,7 +6765,30 @@ impl Turn {
             .is_some_and(|d| d == json!(true));
         let hp = self.ni(i, "hp");
         let ready = self.rule(i, &name).get("ready_time") == Some(&json!(true));
-        if (distracted || hp < self.s["units"][i]["casting"]["hp"].as_i64().unwrap_or(0)) && !ready {
+        let d20 = self.rule(i, &name).get("cast_concentration").cloned();
+        if let Some(check) = d20 {
+            // abilities.Turn.concentrate: the SRD 3.5 Concentration check for
+            // damage taken while casting, DC 10 + damage + spell level.
+            let damage = self.s["units"][i]["casting"]["hp"].as_i64().unwrap_or(0) - hp;
+            if damage > 0 {
+                let dc = 10 + damage + check["spell_level"].as_i64().unwrap_or(0);
+                let skill_mod = self.skill_mod(i, "concentration");
+                let total = self.die(20)? + check["bonus"].as_i64().unwrap_or(0) + skill_mod;
+                let mut e = json!({"actor": i, "concentration": total, "dc": dc, "interrupted": name});
+                if skill_mod != 0 {
+                    e["skill_mod"] = json!(skill_mod);
+                }
+                self.event(e);
+                if total < dc {
+                    for (pool, n) in self.costs(i, &name) {
+                        let left = self.left(i, &pool);
+                        self.set_left(i, &pool, json!(left - n));
+                    }
+                    self.casting_lost(i, "concentration");
+                    return Ok(Some(None));
+                }
+            }
+        } else if (distracted || hp < self.s["units"][i]["casting"]["hp"].as_i64().unwrap_or(0)) && !ready {
             let attrs = &self.sheets[i]["card"]["native_attributes"];
             let will = match attrs.get("will") {
                 None => attrs.get("iq"),
@@ -7615,13 +7744,9 @@ impl Turn {
                 return unsupported("card creature type");
             }
         }
-        if parts.iter().any(|p| p.1) {
-            let Some(alignment) = card.get("alignment") else {
-                return reject("alignment filter needs the target's alignment");
-            };
-            if !alignment_name(alignment) {
-                return unsupported("card alignment");
-            }
+        // A card without an alignment is neutral on both axes (abilities.ALIGNMENTS).
+        if parts.iter().any(|p| p.1) && !card.get("alignment").map_or(true, alignment_name) {
+            return unsupported("card alignment");
         }
         for key in ["only", "except"] {
             if let Some(m) = e.get(key) {
@@ -8122,7 +8247,8 @@ impl Turn {
                 if op == "mod" && e.get("bonus").is_some_and(|b| !b.is_string()) {
                     return unsupported("modifier bonus type");
                 }
-                if op == "mod" {
+                // abilities.Turn.entangle's stand-in Dexterity skips the check.
+                if op == "mod" && !e.get("_stand_in").is_some_and(truthy) {
                     check_ability_mod(&self.sheets[j]["card"], stat)?;
                 }
                 if !e.get("stack").is_some_and(truthy) {
@@ -8339,9 +8465,20 @@ impl Turn {
         self.s["units"][j]["entangled"] = Value::Object(record);
         self.event(json!({"actor": i, "target": j, "effect": "entangle", "group": group, "anchored": anchored, "rounds": left}));
         if !grapple {
+            // A card without a Dexterity score takes the penalty on its
+            // stand-in (dex_stand_in); with neither, it is recorded as not
+            // applied and the rest stands.
             for (stat, value) in [("accuracy", -2), ("dex", -4)] {
-                let m = json!({"op": "mod", "target": "other", "stat": stat, "value": value, "group": group,
-                               "until": "encounter", "stack": true});
+                let mut m = json!({"op": "mod", "target": "other", "stat": stat, "value": value, "group": group,
+                                   "until": "encounter", "stack": true});
+                let card = &self.sheets[j]["card"];
+                if stat == "dex" && !card.get("attributes").and_then(|a| a.get("dex")).is_some_and(is_int) {
+                    if dex_stand_in(card).is_none() {
+                        self.event(json!({"actor": i, "target": j, "effect": "mod", "stat": stat, "not_applied": MISSING_SCORE}));
+                        continue;
+                    }
+                    m["_stand_in"] = json!(true);
+                }
                 self.effect(i, &m)?;
             }
         }
@@ -9043,6 +9180,9 @@ impl Turn {
         self.window.insert("ranged".into(), json!(ranged));
         self.window.insert("deflectable".into(), e.get("deflectable").cloned().unwrap_or(json!(false)));
         self.window.insert("loses_dodge".into(), json!(dex_denied));
+        // abilities.py: a melee-only reaction (a parrying Blocking spell)
+        // may answer the before window.
+        self.window.insert("melee_contact".into(), json!(!ranged));
 
         let form_j = self.form(j);
         let phase = self.mod_sum(j, "phase").max(form_j.get("phase").and_then(Value::as_i64).unwrap_or(0));

@@ -302,3 +302,273 @@ for _name in DMG_STAFFS:
 # scan reads 1, 1 and Disintegrate).
 SPECS[DMG + "Transmutation"]["ocr"] = [("(i charge)", "(1 charge)"), ("(4 charge)", "(1 charge)"),
                                        ("Distmlegntle", "Disintegrate")]
+
+# ---------------------------------------------------------------- spells from items
+# Rows that cast a named spell (spell-from-item): "spells" maps a rule label
+# to dict(spell, uses | charges, cost, dc, slot, own, rounds, time):
+#   slot   True: the wielder expends a prepared spell or slot of the spell's
+#          level (runestaffs); an integer: of that level or higher
+#   own    "own": the wielder's caster level; "max": the higher of the
+#          wielder's and the item's (the sheet's "caster_level" param)
+#   rounds the text's duration override ("as the spell, but ... N rounds")
+# A spell no converter compiles leaves the row gapped with that spell's gap;
+# "partial": True keeps the spells that convert and omits the rest.
+
+
+def runestaff(per_day, *spells, **extra):
+    """A Magic Item Compendium runestaff: each listed spell per_day times by
+    expending an arcane slot of its level. The text does not say whose caster
+    level applies; the rules use the row's."""
+    omit = list(extra.pop("omit", []))
+    omit.append("caster level: the row's (the text does not say whose applies)")
+    return dict(partial=True, omit=omit, spells={
+        s.title(): dict(spell=s, uses=per_day, slot=True) for s in spells}, **extra)
+
+
+ROD_LEVEL = {"Lesser": 3, None: 6, "Greater": 9}   # SRD 3.5 Rods, Metamagic
+for _op, _feat in (("empower", "Empower"), ("enlarge", "Enlarge"), ("extend", "Extend"),
+                   ("maximize", "Maximize"), ("quicken", "Quicken"), ("silent", "Silent")):
+    for _size, _top in ROD_LEVEL.items():
+        SPECS[DMG + f"Metamagic, {_feat}" + (f", {_size}" if _size else "")] = dict(
+            metamagic=dict(op=_op, max_level=_top, uses=3),
+            omit=["the spell's level cap is the SRD 3.5 rod rule (3rd lesser, 6th normal, "
+                  "9th greater); the Codex row does not state it"])
+
+SPELL_GAP = "spell {}: {}"
+SPECS.update({
+    MIC + "Runestaff Of Fire": runestaff(3, "Burning Hands", "Fireball", "Wall of Fire"),
+    MIC + "Runestatff Of Evocation": runestaff(2, "Chain Lightning", "Fireball", "Ice Storm",
+                                               "Magic Missile", "Shatter", "Wall of Force"),
+    MIC + "Runestaff Of Frost": runestaff(3, "Cone of Cold", "Ice Storm", "Wall of Ice"),
+    MIC + "Runestaff Of Power": runestaff(
+        1, "Cone of Cold", "Continual Flame", "Fireball", "Globe of Invulnerability",
+        "Hold Monster", "Levitate", "Lightning Bolt", "Magic Missile", "Ray of Enfeeblement",
+        "Wall of Force",
+        worn=[("ac", 2, "luck"), ("fort", 2, "luck"), ("ref", 2, "luck"), ("will", 2, "luck")],
+        omit=["+2 quarterstaff (the sheet's own weapon)",
+              "smite: double melee damage after expending a 1st-level slot",
+              "attunement penalties"]),
+    MIC + "Runestaff Of The Assassin": runestaff(2, "Greater Invisibility", "Obscuring Mist",
+                                                 "Pass without Trace", "Poison"),
+    MIC + "Runestaff Of Enchantment": runestaff(3, "Crushing Despair", "Mass Suggestion",
+                                                "Mind Fog", "Sleep", "Suggestion",
+                                                "Hideous Laughter"),
+    MIC + "Runestatff Of Forced Happiness": runestaff(2, "Celebration", "Irresistible Dance",
+                                                      "Hideous Laughter"),
+    MIC + "Runestaff Of Illusion": runestaff(1, "Disguise Self", "Major Image", "Mirror Image",
+                                             "Mislead", "Persistent Image", "Rainbow Pattern"),
+    MIC + "Runestaff Of Opening": runestaff(3, "Knock", "Open/Close", "Passwall", "Shatter"),
+    MIC + "Runestaff Of Time": runestaff(1, "Expeditious Retreat", "Haste", "Temporal Stasis",
+                                         "Time Stop"),
+    MIC + "Runestaff Of Transmutation": runestaff(2, "Alter Self", "Baleful Polymorph", "Blink",
+                                                  "Disintegrate", "Expeditious Retreat",
+                                                  "Stone Shape"),
+    MIC + "Runestatff Of Destruction": runestaff(1, "Disintegrate", "Earthquake", "Shatter"),
+    MIC + "Gloves Of The Starry Sky": dict(
+        spells={"Magic Missile": dict(spell="Magic Missile", uses=3, slot=1, own="own")},
+        omit=["a light effect (illumination)"]),
+    MIC + "Goggles Of The Golden Sun": dict(
+        cl=5, spells={"Fireball": dict(spell="Fireball", uses=3, slot=3, own="max", dc=14)},
+        omit=["immunity to blindness and dazzling", "caster level 5th read from OCR 'sth'"]),
+    MIC + "Tanglepatch": dict(spells={"Tanglepatch": dict(spell="Entangle", charges=1, rounds=5)},
+                              omit=["thrown up to 50 feet (the spell's range is used)"]),
+    MIC + "Thorn Pouch": dict(
+        pool=dict(uses=5), partial=True,
+        spells={"Entangle Thorn": dict(spell="Entangle", rounds=9),
+                "Spike Growth Thorn": dict(spell="Spike Growth", cost=3),
+                "Wall of Thorns Thorn": dict(spell="Wall of Thorns", cost=5)},
+        omit=["the thorn takes effect 1 round after it is dropped (the rule acts at once)"]),
+    MIC + "Wg Lally Rod Of Escape": dict(
+        partial=True, spells={"Jump": dict(spell="Jump", uses=2), "Knock": dict(spell="Knock", uses=2)},
+        omit=["the 10-minute water-repelling ward"]),
+    MIC + "Stormfire Ring": dict(powers={"Stormfire": dict(uses=5, time="main", effects=[
+        dict(op="mod", stat="ac", value=0, group="faerie fire", until="end", turns=5,
+             target="other", sr=True, cl=12),
+        dict(op="dot", value="1d6", kind="electricity", rounds=5, target="other", sr=True, cl=12,
+             group="cx.stormfire_ring")])},
+        omit=["the faerie fire's 5-foot burst: one creature", "use while in wild shape"]),
+    MIC + "Amulet Of Wordtwisting": dict(
+        worn=[("skill.bluff", 2, "insight"), ("skill.diplomacy", 2, "insight"),
+              ("skill.intimidate", 2, "insight"), ("skill.sense_motive", 2, "insight")],
+        omit=["an orc wearer's +4 instead", "tongues once per day (no combat effect)"]),
+    DMG + "Invisibility": dict(powers={"Invisibility": dict(at_will=True, time="main", effects=[
+        dict(op="mod", stat="invisible", value=1, group="invisibility", until="start", turns=30)])},
+        omit=["invisibility as the spell at CL 3rd: 3 minutes, ended by an attack"]),
+    DMG + "Pearl of Power": dict(
+        params={"slot": "slot1"}, needs=["$slot"],
+        powers={"Pearl of Power": dict(uses=1, time="main", effects=[
+            dict(op="restore", pool="$slot", value=1)])},
+        omit=["the pearl's spell level is the sheet's slot pool (param slot)",
+              "the two-spell pearl"]),
+    AEG + "Commanding": dict(
+        weapon=False,
+        worn=[("skill.bluff", 2, "enhancement"), ("skill.diplomacy", 2, "enhancement"),
+              ("skill.intimidate", 4, "enhancement")],
+        omit=["suggestion once per day (" + "needs primitive: compulsion)",
+              "Intimidate +2 instead of +4 while the weapon is sheathed"]),
+    AEG + "Boots of the Sea": dict(worn=[("skill.swim", 10, "competence")],
+                                   omit=["water walk and water breathing (no combat effect)"]),
+    AEG + "Boots of Tracklessness": dict(powers={"Improved Invisibility": dict(
+        uses=3, time="main", effects=[dict(op="mod", stat="invisible", value=1,
+                                           group="cx.boots_of_tracklessness.invisible",
+                                           until="end", turns=7)])},
+        omit=["pass without trace (no combat effect)"]),
+    AEG + "Mask of Lies": dict(worn=[("skill.bluff", 5)],
+                               omit=["change self at will and undetectable alignment "
+                                     "(no combat effect)"]),
+    AEG + "Mask of the Feather Queen": dict(
+        spells={"Fly": dict(spell="Fly", uses=1)},
+        omit=["levitate and charm birds", "fly on another person: the rule targets the wearer"]),
+    AEG + "Banner of Valor": dict(
+        spells={"Healing Circle": dict(spell="Healing Circle", uses=3, cl=9)},
+        omit=["remove fear at will", "healing circle's healing of the living (the PRC8 rule "
+              "harms undead only)"]),
+})
+
+SPECS.update({
+    MIC + "Runestatf Of The Artisan": runestaff(3, "Fabricate", "Major Creation", "Mending",
+                                                "Minor Creation"),
+    MIC + "Runestatfe Of Charming": runestaff(3, "Charm Monster", "Charm Person"),
+    MIC + "Runestatf Of Divination": runestaff(2, "Detect Secret Doors", "Locate Creature",
+                                               "Locate Object", "Prying Eyes", "Tongues",
+                                               "True Seeing"),
+    MIC + "Runestaff Of Earth And Stone": runestaff(3, "Move Earth", "Passwall"),
+    MIC + "Runestatff Of Entrapment": runestaff(3, "Dimensional Anchor", "Resilient Sphere"),
+    MIC + "Runestatff Of Ethereal Action": runestaff(3, "Blink", "Ethereal Jaunt"),
+    MIC + "Runestaff Of Eyes": runestaff(3, "Arcane Eye", "Remove Blindness/Deafness",
+                                         "See Invisibility"),
+    MIC + "Runestatf Of Insanity": runestaff(2, "Confusion", "Insanity", "Lesser Confusion",
+                                             "Weird"),
+    MIC + "Runestaff Of Necromancy": runestaff(3, "Cause Fear", "Circle of Death", "Enervation",
+                                               "Ghoul Touch", "Halt Undead", "Waves of Fatigue"),
+    MIC + "Runestaff Of Passage": runestaff(3, "Astral Projection", "Dimension Door",
+                                            "Greater Teleport", "Passwall", "Phase Door"),
+    MIC + "Runestaff Of Size Alteration": runestaff(2, "Enlarge Person", "Mass Enlarge Person",
+                                                    "Mass Reduce Person", "Reduce Person",
+                                                    "Shrink Item"),
+    MIC + "Runestaff Of Transportation": runestaff(3, "Blink", "Dimension Door", "Teleport"),
+    MIC + "Runestaff Of The Undead Slayer": runestaff(3, "Death Ward", "Detect Undead",
+                                                      "Disrupting Weapon", "Searing Light",
+                                                      "Undeath to Death"),
+    MIC + "Runestaff Of The Undying": runestaff(2, "Animate Dead", "Create Undead"),
+    MIC + "Runestaff Of Vision": runestaff(3, "Darkvision", "See Invisibility", "True Seeing"),
+})
+
+# Rows whose named spell or effect no converter or primitive covers: the gap
+# names the precise blocker (wave 4 review of the "spell effect" triage).
+U = "no combat effect: utility"
+DV = "no combat effect: divination"
+CL_MOD = "needs primitive: caster level modifier"
+NEXT = "needs primitive: modifier on the next spell cast (by school, descriptor or level)"
+COUNTER = "needs primitive: counterspell"
+TRAP = "needs primitive: triggered magic trap (glyph, symbol or sigil)"
+_GAPS = {
+    ELH + "Great reflection": "spell Spell Turning: needs primitive: spell turning",
+    ELH + "Epic spellcaster": "out of combat: epic spell development (Spellcraft for epic spells)",
+    ELH + "The path": U,
+    ELH + "Restless death": "needs primitive: turn or rebuke undead",
+    ELH + "Excellent magic": "out of combat: experience point costs",
+    MIC + "Bloodstone": "spell Vampiric Touch: needs primitive: spell resistance on a melee touch attack",
+    MIC + "Dispelling": "needs primitive: dispel magic",
+    MIC + "Dispelling, Greater": "needs primitive: dispel magic",
+    MIC + "Illusion Theft": "needs primitive: dispel magic",
+    MIC + "Impedance": "needs primitive: impeded spellcasting (a check to cast each spell)",
+    MIC + "Amulet Of Toxin Delay": "needs primitive: poison",
+    MIC + "Ankh Of Ascension": CL_MOD,
+    MIC + "Arcanist’S Gloves": CL_MOD,
+    MIC + "Armband Of Maximized Healing": "needs primitive: metamagic limited by school or descriptor",
+    MIC + "Artificer’S Monocle": U,
+    MIC + "Beholder Crown": "needs converter: none of the item's spells converts (Charm Monster: "
+                            "needs primitive: compulsion)",
+    MIC + "Bracers Of Arcane Freedom": "needs primitive: somatic components (Still Spell)",
+    MIC + "Bracers Of The Blast Barrier": "needs primitive: wall (persistent area of effect)",
+    MIC + "Bracers Of Dawn": "spell Searing Light: no converted spell record",
+    MIC + "Chasuble Of Fell Power": NEXT,
+    MIC + "Circlet Of Rapid Casting": "needs primitive: quickening by charges spent per spell level",
+    MIC + "Circlet Of Solace": "needs primitive: healing another creature",
+    MIC + "Corsair’S Eyepatch": "spell See Invisibility: needs primitive: see invisibility",
+    MIC + "Mask Of Silent Trickery": "needs primitive: metamagic limited by school or descriptor",
+    MIC + "Mesmerist’S Gloves": "needs primitive: a second target for a single-target spell",
+    MIC + "Ring Of Arcane Might": CL_MOD,
+    MIC + "Ring Of The Forcewall": "needs primitive: wall (persistent area of effect)",
+    MIC + "Ring Of Greater Counterspells": COUNTER,
+    MIC + "Ring Of Mystic Healing": CL_MOD,
+    MIC + "Ring Of Mystic Lightning": CL_MOD,
+    MIC + "Ring Of Piercing Spells": NEXT,
+    MIC + "Ring Of Silent Spells": "spell Silence: no converted spell record",
+    MIC + "Ring Of Soulbound Protection, Greater": COUNTER,
+    MIC + "Shadow Maniple": "needs primitive: trigger on casting a spell by descriptor",
+    MIC + "Tabard Of The Disembodied": "needs primitive: ethereal state",
+    MIC + "Vest Of The Master Evoker": NEXT,
+    MIC + "Ehlonna'S Seed Pouch": "needs primitive: relic power (divine connection)",
+    MIC + "Essentia Jewel": "needs primitive: essentia investment",
+    MIC + "Glyph Seal": TRAP,
+    MIC + "Glyph Seal, Greater": TRAP,
+    MIC + "Horn Of Plenty": "out of combat: heroes' feast (the benefits follow a one-hour meal)",
+    MIC + "Icy Strand Of The North": "spell Ice Storm: needs primitive: one spell resistance roll "
+                                     "for several effects",
+    MIC + "Rod Of Reversal": "spell Spell Turning: needs primitive: spell turning",
+    MIC + "Rod Of Silence": "needs primitive: save bonus against a descriptor",
+    MIC + "Scrying Beacon": DV,
+    MIC + "Scrying Shard": DV,
+    MIC + "Shackles Of Silence": "spell Silence: no converted spell record",
+    MIC + "Truelight Lantern": "spell True Seeing: needs primitive: see invisibility",
+    MIC + "Vest Of Free Movement": "spell Freedom of Movement: needs primitive: paralyzed condition",
+    MIC + "Belt Of The Wide Earth": "spell Teleport: needs primitive: teleportation",
+    MIC + "Periapt Of The Sullen Sea": "spell Freedom of Movement: needs primitive: paralyzed "
+                                       "condition",
+    MIC + "Caustic Veil": "needs primitive: trigger on a spell's damage this round",
+    MIC + "Serpent Veil": "needs primitive: trigger on a spell's damage this round",
+    MIC + "Turquoise Veil": "spell Flesh to Stone: needs primitive: petrification",
+    MIC + "Phylactery Of Virtue": "needs primitive: save bonus against a descriptor",
+    DMG + "Animal Friendship": "spell Charm Animal: needs primitive: compulsion",
+    DMG + "Counterspells": COUNTER,
+    DMG + "Friend Shield": "spell Shield Other: needs primitive: shared damage with an ally",
+    DMG + "Regeneration": "out of combat: hourly natural healing",
+    DMG + "Spell Turning": "spell Spell Turning: needs primitive: spell turning",
+    DMG + "A more specific example": "source: example text of the rod of absorption, not an item",
+    DMG + "Amulet of Proof against Detection and Location": DV,
+    DMG + "Boots of Levitation": "spell Levitate: needs primitive: levitation",
+    DMG + "Boots of Teleportation": "spell Teleport: needs primitive: teleportation",
+    DMG + "Chime of Opening": U,
+    DMG + "Crystal Ball": DV,
+    DMG + "Dimensional Shackles": "needs primitive: teleportation",
+    DMG + "Helm of Teleportation": "spell Teleport: needs primitive: teleportation",
+    DMG + "Ring Gates": U,
+    DMG + "Well of Many Worlds": U,
+    DMG + "Boots of Dancing": "spell Irresistible Dance: needs primitive: compulsion",
+    DMG + "Elask of Curses": "needs primitive: an effect on every creature in an area, the user "
+                             "included",
+    DMG + "Incense of Obsession": U,
+    DMG + "Talisman of the Sphere": "needs primitive: sphere of annihilation control",
+    DMG + "Absorption": "needs primitive: spell absorption",
+    AEG + "Horseless Saddle": U,
+    AEG + "Horseshoes of Thunder": "spell Shout: needs primitive: deafened condition",
+    AEG + "Aquatic": U,
+    AEG + "Radiant": U,
+    AEG + "Shadowstrike": "needs primitive: a strike that denies the target its Dexterity bonus",
+    AEG + "Arrow of Eyes": DV,
+    AEG + "Dagger of Entry": U,
+    AEG + "Javelin of Obliteration": "spell Disintegrate: partial save: different damage on a "
+                                     "successful save",
+    AEG + "Misdirection": U,
+    AEG + "Warning": U,
+    AEG + "Armband of Reduction": "spell Reduce Person: needs primitive: size change",
+    AEG + "Boots of the Mountain King": "spell Stoneskin: damage reduction 10/adamantine (DR "
+                                        "bypass awaits an owner ruling)",
+    AEG + "Boots of Woodland Striding": U,
+    AEG + "Candle of Icy Death": "needs primitive: an area that prevents healing",
+    AEG + "Cloak of Shelter": U,
+    AEG + "Idol of False Vision": U,
+    AEG + "Lantern of Brightness": "spell Sunbeam: needs primitive: line area",
+    AEG + "Medallion of the Lycanthrope": "needs primitive: compulsion (antipathy); silvered "
+                                          "weapons (DR bypass awaits an owner ruling)",
+    AEG + "Mirror of Secrets Revealed": DV,
+    AEG + "Saddle of Weather Protection": U,
+    AEG + "Steadfast Stone": "needs primitive: wall (persistent area of effect)",
+    AEG + "Yondalla’s Wagon Wheel": U,
+    AEG + "Necklace of the Vampire": "spell Vampiric Touch: needs primitive: spell resistance on "
+                                     "a melee touch attack",
+}
+for _k, _gap in _GAPS.items():
+    SPECS.setdefault(_k, {})["gap"] = _gap

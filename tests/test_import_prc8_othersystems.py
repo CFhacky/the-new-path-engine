@@ -146,6 +146,17 @@ class Conversion(unittest.TestCase):
                                     essentia=1, concentration=9)
                 self.assertEqual(ctx.exception.tag, tag)
 
+    def test_dazed_converts(self):
+        """Temporal Twist's reverse (true_utr_tmptwst.nss:86-96): EffectDazed
+        for RoundsToSeconds(1) on a failed Will save, behind spell resistance,
+        is the engine's dazed modifier."""
+        rule, _ = p.compile_entry("utterance", "Temporal Twist", level=9, dc=16, attack=6,
+                                  cost={"slot1": 1}, essentia=1, concentration=9,
+                                  variant="TemporalTwist_Reverse")
+        [effect] = rule["effects"]
+        self.assertEqual({k: effect[k] for k in ("op", "stat", "value", "turns", "save", "sr")},
+                         dict(op="mod", stat="dazed", value=1, turns=1, save="will", sr=True))
+
     def test_skill_modifiers_convert(self):
         """Universal Aptitude's EffectSkillIncrease(SKILL_ALL_SKILLS, 5) is a
         skill.* modifier for the utterance's duration."""

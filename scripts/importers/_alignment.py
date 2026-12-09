@@ -16,8 +16,8 @@ exactly one:
 
 Anything else is no alignment, never a guess: "None", "Any", "Usually evil
 (any)", "Lawful evil or chaotic evil", 5e "unaligned", "any alignment",
-"neutral good (50%) or neutral evil (50%)". A target without one is refused by
-any alignment-keyed effect (abilities.Turn.creature_type_gate).
+"neutral good (50%) or neutral evil (50%)". A target without one is neutral on
+both axes to any alignment-keyed effect (abilities.Turn.creature_type_gate).
 """
 
 import re

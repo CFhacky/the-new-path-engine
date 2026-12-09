@@ -148,6 +148,150 @@
    "half-damage range 20 yards"
   ]
  },
+ "gurps_spell|GURPS Magic: Plant Spells|Tree Bark Armor": {
+  "sha256": "5b9f7842a20e2cae05b339e2ef034e2fa4a2bfb645c75f41a1d12e672373ab2a",
+  "family": "gurps_spell",
+  "book": "GURPS Magic: Plant Spells",
+  "name": "Tree Bark Armor",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 5,
+     "until": "encounter",
+     "group": "g4.tree_bark_armor"
+    }
+   ]
+  },
+  "omitted": [
+   "pre-cast (4 seconds to cast, a minute for the bark to form): active at the start of the fight, energy not charged",
+   "the subject stands with his back to a tree one SM larger",
+   "face and feet below the ankle unprotected (no hit locations)",
+   "25 lb. of armor; ends if any part is removed"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Armor": {
+  "sha256": "fb639f643412042d8ecf0b9546ad0ee59ad335c62567da3e2bacb0dcbd2dc2ed",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Armor",
+  "params": [
+   "level",
+   "dr"
+  ],
+  "sample": {
+   "level": 12,
+   "dr": 2
+  },
+  "limits": {
+   "dr": [
+    1,
+    5
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{2*dr}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "mod",
+       "stat": "dr",
+       "value": "{dr}",
+       "until": "end",
+       "group": "g4.armor",
+       "turns": 60
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "1 minute: 60 of the subject's turns",
+   "cast on another living subject",
+   "half cost to maintain"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Blink": {
+  "sha256": "46bb5d1eb303bc70f498f979ab4c2e7be264c53dcb0c0000fad0dcb9d01bc4d4",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Blink",
+  "params": [
+   "level"
+  ],
+  "sample": {
+   "level": 12
+  },
+  "limits": {},
+  "rule": {
+   "time": "before",
+   "fatigue": 2,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "cancel"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "the caster lands on an open spot within 3 yards (no relocation)",
+   "Body Sense roll to act on the next turn",
+   "fails with no open spot",
+   "critical failure as for Teleport",
+   "one blocking spell per turn: the defender's reaction",
+   "fatigue is counted, not limited (no FP pool)"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Blink Other": {
+  "sha256": "21c83b924663ca5251640a83c87bb30c489c412c32581568f3c74ffaa6d00ba8",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Blink Other",
+  "params": [
+   "level"
+  ],
+  "sample": {
+   "level": 12
+  },
+  "limits": {},
+  "rule": {
+   "time": "before",
+   "fatigue": 2,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "cancel"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "cast here on the caster only; the spell protects any subject",
+   "the subject lands on an open spot within 3 yards",
+   "Body Sense roll to act on the next turn",
+   "one blocking spell per turn: the defender's reaction",
+   "fatigue is counted, not limited (no FP pool)"
+  ]
+ },
  "gurps_spell|GURPS Magic|Burning Touch": {
   "sha256": "219d480ce498116c236d21d0e246b55a8ffab1507d8bf4e70125707d86824f24",
   "family": "gurps_spell",
@@ -192,6 +336,42 @@
   "omitted": [
    "natural DR still protects (the engine's fire profile ignores all DR)",
    "the charge waits for the first target struck; the rule strikes at once"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Catch Missile": {
+  "sha256": "de95cb91477592f3dcf4ab70d86d19a7f258b71487a5bdb3e8a6673582326956",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Catch Missile",
+  "params": [
+   "level"
+  ],
+  "sample": {
+   "level": 12
+  },
+  "limits": {},
+  "rule": {
+   "time": "before",
+   "fatigue": 2,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "cancel"
+      }
+     ]
+    }
+   ],
+   "ranged_trigger": true
+  },
+  "omitted": [
+   "+4 large thrown weapons, +2 thrown knives, -5 darts and bolts (fold into level)",
+   "bullets and supersonic missiles cannot be caught",
+   "the caught missile is unready in the caster's hand",
+   "one blocking spell per turn: the defender's reaction",
+   "fatigue is counted, not limited (no FP pool)"
   ]
  },
  "gurps_spell|GURPS Magic|Concussion": {
@@ -244,6 +424,41 @@
    "GURPS wounding modifier (the hybrid engine applies none)",
    "half-damage range 20 yards",
    "missile charged over 1-3 seconds, thrown in one main action"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Deflect Missile": {
+  "sha256": "18c1231c1e1cea733e7af8e8f7a4872139b867bd0ae75da8c8c13e5043e240d7",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Deflect Missile",
+  "params": [
+   "level"
+  ],
+  "sample": {
+   "level": 12
+  },
+  "limits": {},
+  "rule": {
+   "time": "before",
+   "fatigue": 1,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "cancel"
+      }
+     ]
+    }
+   ],
+   "ranged_trigger": true
+  },
+  "omitted": [
+   "distance modifiers when the caster is not the subject",
+   "the deflected attack may hit a target beyond",
+   "one blocking spell per turn: the defender's reaction",
+   "fatigue is counted, not limited (no FP pool)"
   ]
  },
  "gurps_spell|GURPS Magic|Explosive Fireball": {
@@ -465,6 +680,69 @@
    "Move 10 in the air"
   ]
  },
+ "gurps_spell|GURPS Magic|Hail": {
+  "sha256": "9b05239376d8e1d48f8f34cb803b61fb167e6cb01e52b5e83df147a85ec6174e",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Hail",
+  "params": [
+   "level",
+   "yards",
+   "tier"
+  ],
+  "sample": {
+   "level": 12,
+   "yards": 1,
+   "tier": 1
+  },
+  "limits": {
+   "yards": [
+    1,
+    20
+   ],
+   "tier": [
+    1,
+    1
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{max(1*tier*yards, 1)}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "area",
+       "target": "other",
+       "center": "other",
+       "radius": "{max(1, 3*(yards-1))}",
+       "rounds": 60,
+       "pulse": "occupant",
+       "effects": [
+        {
+         "op": "energy",
+         "target": "other",
+         "kind": "physical",
+         "value": "1d6-2"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "the damaging big hailstones (base cost 1) only, at the GM's allowance",
+   "ordinary hail (base cost 1/5): distraction only",
+   "Will roll each second for concentrating wizards",
+   "above freezing",
+   "skill -1 per yard of distance to the nearest edge of the area (fold into level)",
+   "maintenance"
+  ]
+ },
  "gurps_spell|GURPS Magic|Haste": {
   "sha256": "0a00c437bc5c300c03f23970036f0c0373324b7636e70cff37a3e5a46d9ffe81",
   "family": "gurps_spell",
@@ -598,6 +876,41 @@
   "omitted": [
    "pre-cast (3 seconds to cast): active at the start of the fight, energy not charged",
    "still heard and tracked by scent; See Invisible sees the subject"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Iron Arm": {
+  "sha256": "9e13554d64e4c1d4ab9dbab10788117f1e78693597cc7b0e3e2394c1a99a01e8",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Iron Arm",
+  "params": [
+   "level"
+  ],
+  "sample": {
+   "level": 12
+  },
+  "limits": {},
+  "rule": {
+   "time": "before",
+   "fatigue": 1,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "cancel"
+      }
+     ]
+    }
+   ],
+   "melee_trigger": true
+  },
+  "omitted": [
+   "parries only what a sword could parry",
+   "a failed roll is an ordinary parry with the bare arm",
+   "one blocking spell per turn: the defender's reaction",
+   "fatigue is counted, not limited (no FP pool)"
   ]
  },
  "gurps_spell|GURPS Magic|Lend Vitality": {
@@ -773,6 +1086,199 @@
    "Physician 15+ softens a critical failure"
   ]
  },
+ "gurps_spell|GURPS Magic|Phase": {
+  "sha256": "d4abb1fe8e46a03385de01581042d0f3c012453f9b7954f55598f36fc9622fe6",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Phase",
+  "params": [
+   "level"
+  ],
+  "sample": {
+   "level": 12
+  },
+  "limits": {},
+  "rule": {
+   "time": "before",
+   "fatigue": 3,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "cancel"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "one blocking spell per turn: the defender's reaction",
+   "fatigue is counted, not limited (no FP pool)"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Phase Other": {
+  "sha256": "6e4be99ee7ffb96e473337e7097a2f326b27a74397b19467565417ee17519710",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Phase Other",
+  "params": [
+   "level"
+  ],
+  "sample": {
+   "level": 12
+  },
+  "limits": {},
+  "rule": {
+   "time": "before",
+   "fatigue": 3,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "cancel"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "cast here on the caster only; the spell protects any subject",
+   "one blocking spell per turn: the defender's reaction",
+   "fatigue is counted, not limited (no FP pool)"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Rain of Ice Daggers": {
+  "sha256": "4b8e2bf04b7f74d48ee826ddc662b10e482ff955a7a99dc39166a5d11926103d",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Rain of Ice Daggers",
+  "params": [
+   "level",
+   "yards",
+   "tier"
+  ],
+  "sample": {
+   "level": 12,
+   "yards": 1,
+   "tier": 1
+  },
+  "limits": {
+   "yards": [
+    1,
+    20
+   ],
+   "tier": [
+    1,
+    2
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{max(1*tier*yards, 2)}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "area",
+       "target": "other",
+       "center": "other",
+       "radius": "{max(1, 3*(yards-1))}",
+       "rounds": 60,
+       "pulse": "occupant",
+       "effects": [
+        {
+         "op": "energy",
+         "target": "other",
+         "kind": "physical",
+         "value": "1d6+{2*tier-4}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "impaling: GURPS wounding modifier (the hybrid engine applies none)",
+   "outdoors only",
+   "half damage for less than a whole second in the area",
+   "a shield (DB 2+) held overhead blocks it",
+   "damage to objects and buildings",
+   "skill -1 per yard of distance to the nearest edge of the area (fold into level)",
+   "maintenance"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Rain of Stones": {
+  "sha256": "d73f335420f1cba8af928d6f65865c93e84f1c1c05ef2ce1b354dbd6d8f7574d",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Rain of Stones",
+  "params": [
+   "level",
+   "yards",
+   "tier"
+  ],
+  "sample": {
+   "level": 12,
+   "yards": 1,
+   "tier": 1
+  },
+  "limits": {
+   "yards": [
+    1,
+    20
+   ],
+   "tier": [
+    1,
+    2
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{max(1*tier*yards, 2)}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "area",
+       "target": "other",
+       "center": "other",
+       "radius": "{max(1, 3*(yards-1))}",
+       "rounds": 60,
+       "pulse": "occupant",
+       "effects": [
+        {
+         "op": "energy",
+         "target": "other",
+         "kind": "physical",
+         "value": "{tier}d6-{tier}"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "seconds": 3
+  },
+  "omitted": [
+   "outdoors only",
+   "half damage for less than a whole second in the area",
+   "a shield (DB 2+) held overhead blocks it",
+   "damage to objects and buildings",
+   "skill -1 per yard of distance to the nearest edge of the area (fold into level)",
+   "maintenance"
+  ]
+ },
  "gurps_spell|GURPS Magic|Reflexes": {
   "sha256": "bec33174c910033fa0a9b6c85caf59bd9d23b2a669e09244ad974de0042474a6",
   "family": "gurps_spell",
@@ -808,6 +1314,41 @@
   "omitted": [
    "the rest of Combat Reflexes (initiative, Fright Checks, surprise)",
    "no effect on a subject that already has Combat Reflexes"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Return Missile": {
+  "sha256": "c1ac151222bb7f6c1463597b788c300d0d8852f3558be0266ccbfb5c3f3389b0",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Return Missile",
+  "params": [
+   "level"
+  ],
+  "sample": {
+   "level": 12
+  },
+  "limits": {},
+  "rule": {
+   "time": "before",
+   "fatigue": 2,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "cancel"
+      }
+     ]
+    }
+   ],
+   "ranged_trigger": true
+  },
+  "omitted": [
+   "the missile turns back on the attacker (no reflected strike)",
+   "distance modifiers when the caster is not the subject",
+   "one blocking spell per turn: the defender's reaction",
+   "fatigue is counted, not limited (no FP pool)"
   ]
  },
  "gurps_spell|GURPS Magic|Sharpen": {
@@ -966,6 +1507,71 @@
   "omitted": [
    "stops bleeding under the optional bleeding rules",
    "stabilising a mortal wound (cost 10)"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Tangle Growth": {
+  "sha256": "df3da85947d002e92167a2f45042557855f986febc267264652910270c7bb9ca",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Tangle Growth",
+  "params": [
+   "level",
+   "yards",
+   "tier"
+  ],
+  "sample": {
+   "level": 12,
+   "yards": 1,
+   "tier": 1
+  },
+  "limits": {
+   "yards": [
+    1,
+    20
+   ],
+   "tier": [
+    1,
+    1
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{max(1*tier*yards, 1)}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "area",
+       "target": "other",
+       "center": "other",
+       "radius": "{max(1, 3*(yards-1))}",
+       "rounds": 60,
+       "pulse": "occupant",
+       "effects": [
+        {
+         "op": "mod",
+         "target": "other",
+         "stat": "dodge",
+         "value": -2,
+         "until": "start",
+         "group": "g4.tangle_growth.dodge"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "seconds": 2
+  },
+  "omitted": [
+   "movement cut to half Move (no Move in the engine)",
+   "bushes and trees as barriers (base cost 2)",
+   "those in the area when cast may leave on their next turn",
+   "skill -1 per yard of distance to the nearest edge of the area (fold into level)",
+   "maintenance"
   ]
  },
  "gurps_spell|GURPS Magic|Winged Knife": {

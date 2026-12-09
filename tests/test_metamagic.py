@@ -68,6 +68,24 @@ class Sheet(unittest.TestCase):
         with self.assertRaises(ValueError):
             importers.compile_sheet_entry(name, dict(raw, params=dict(params, spell_level=base + 1)), "35")
 
+    def test_metamagic_rod_on_a_codex_spell(self):
+        # A rod (DMG metamagic rods, codex_dnd35_items): no slot increase, one
+        # of its three daily uses, spells of its level cap or lower.
+        key = "spell|SRD 3.5|Delayed Blast Fireball"
+        family, book, name = key.split("|", 2)
+        base = spells.table()[key]["spell_level"]
+        params = dict(spells.sample_params(key), spell_level=base)
+        rod = {"rod": "Metamagic, Empower, Greater", "book": "Dungeon Master's Guide v3.5"}
+        raw = {"codex_spell": name, "book": book, "family": family, "params": params,
+               "metamagic": [rod]}
+        rules, receipt, _ = importers.compile_sheet_entry(name, raw, "35")
+        (rule,) = rules.values()
+        self.assertTrue(all(e.get("empower") for e in rule["effects"] if e["op"] == "energy"))
+        self.assertEqual(rule["cost"].get("cx_metamagic_empower_greater"), 1)
+        self.assertEqual(receipt["spell_level"], base)
+        with self.assertRaises(ValueError):   # a 7th-level spell is over the normal rod's 6th
+            importers.compile_sheet_entry(name, dict(raw, metamagic=[dict(rod, rod="Metamagic, Empower")]), "35")
+
 
 class FeatRows(unittest.TestCase):
     def test_greater_power_penetration_stacks_with_its_prerequisite(self):
