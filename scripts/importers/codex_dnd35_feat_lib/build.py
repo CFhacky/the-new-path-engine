@@ -212,6 +212,20 @@ def repair(rows):
             continue
         found[key] = _source_repair.entry("", section, f"{UA_SCAN} line "
                                           f"{_source_repair.line_of(text, m.start())}")
+    # Rows whose own text is OCR-damaged: the same feat's section in a second
+    # scan (translations.REPAIR names the file, heading line and line count).
+    for r in rows:
+        key = row_key(r.get("fam"), r.get("book"), r["name"])
+        spec = translations.REPAIR.get(key)
+        if not spec or not r.get("full"):
+            continue
+        scan = _source_repair.SOURCEBOOKS / spec["scan"]
+        lines = scan.read_text(encoding="utf8", errors="replace").splitlines() if scan.exists() else []
+        at = [i for i, line in enumerate(lines) if line.strip() == spec["heading"]]
+        if len(at) != 1:
+            continue
+        section = "\n".join(lines[at[0]:at[0] + spec["lines"]])
+        found[key] = _source_repair.entry(r["full"], section, f"{spec['scan']} line {at[0] + 1}")
     _source_repair.save("codex_dnd35_feat", found)
     return found
 
@@ -243,6 +257,12 @@ def build(rows, repairs=None):
         item = (repairs or {}).get(key)
         if key in translations.T and text:
             entry.update(translations.T[key])
+            if key in translations.REPAIR:
+                if not (item and item.get("row_sha256") == entry["sha256"]):
+                    raise SystemExit(f"{key}: damaged row needs its repair (run with --repair)")
+                # The row's text is damaged: the numbers were read against a
+                # second scan, whose hash and place are the repair receipt.
+                entry["repair"] = dict(sha256=digest(item["text"]), source=item["source"])
         elif key in translations.T and item and item.get("row_sha256") == digest(""):
             entry.update(translations.T[key])
             # The export row has no text: the receipt is the scan section's.
