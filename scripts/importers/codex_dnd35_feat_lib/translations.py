@@ -236,8 +236,8 @@ for key in ("epic_feat|Epic Level Handbook|Epic Dodge", "feat|Complete_Adventure
 # drawback, read from the owner's UA scan (the Codex row has no full text; the
 # scan is the private source repair, build.py records its sha256). Only traits
 # whose benefit and drawback are plain skill, ability-check, save or AC
-# modifiers are translated; a trait with a conditional or unexpressible half
-# (initiative, speed, hit points per level, fear saves, grapple-only,
+# modifiers (or an initiative modifier) are translated; a trait with a
+# conditional or unexpressible half (speed, hit points per level, fear saves, grapple-only,
 # simple-versus-complex checks, caster level) stays a gap rather than half a
 # trait. Row names keep the export's OCR spelling ("Aqqressive", "Lasygoing").
 UA = "feat|Unearthed_Arcana|"
@@ -298,7 +298,6 @@ for row, label, pairs, omits in (
 # ---------------------------------------------------------------- hand gaps
 # Rows read and judged not to convert, with the specific missing piece.
 G = {
-    UA + "Aqqressive": "needs primitive: initiative modifier (UA trait: +2 initiative, -1 AC)",
     UA + "Brawler": "needs primitive: unarmed-only attack and grapple modifier",
     UA + "Cautious": "needs primitive: AC bonus only while fighting defensively; fear-save penalty",
     UA + "Distinctive": "needs primitive: Reputation checks (UA variant)",
@@ -878,4 +877,142 @@ G.update({
     "epic_feat|Epic Level Handbook|Reactive Countersong": _BARD,
     "epic_feat|Epic Level Handbook|Reflect Arrows": _DEFLECT,
     "epic_feat|Epic Level Handbook|Righteous Strike": _DR,
+})
+
+
+# ---------------------------------------------------------------- corpus pass 3
+# Rows read in the corpus-translator pass (lane dnd35_feat, batch 3).
+_sconc = modifier("Self-Concealment", ("concealment", "$miss_chance"), params=["times_taken"],
+                  derive={"miss_chance": "min(50, 10 * times_taken)"},
+                  sample={"times_taken": 1},
+                  omits="lost whenever the holder would lose its Dexterity bonus to AC")
+add("epic_feat|Epic Level Handbook|Self-Concealment", _sconc)
+add("feat|Races_of_the_Wild|AERIAL REFLEXES",
+    dict(modifier("Aerial Reflexes", ("ref", "$maneuverability_bonus")),
+         params=["maneuverability_bonus"], sample={"maneuverability_bonus": 2},
+         scope="condition: flying (clumsy +0, poor +1, average +2, good +3, perfect +4)",
+         omits="the bonus applies only while airborne"))
+add("feat|PHB2|ARMOR SPECIALIZATION",
+    modifier("Armor Specialization", ("dr", 2),
+             scope="condition: masterwork medium or heavy armor of the chosen type",
+             omits="lost whenever the holder loses its Dexterity bonus to AC"))
+add("feat|Complete_Arcane|Automatic Silent Spell",
+    meta("silent", 0, omits="0- to 3rd-level spells only, three more levels each time taken: "
+                            "a sheet names it on those spells"))
+add(UA + "Aqqressive", dict(trait("Aggressive", ("initiative", 2), ("ac", -1)),
+                            heading="Aqqressive"))
+
+_RESERVE = "needs primitive: reserve feat (highest spell available)"
+G.update({
+    # A spell slot spent (standard action) for flight at twice land speed for
+    # rounds equal to the slot level: the "flight" mod expresses it, but the
+    # tactics never pick a main-action self buff, so the rule would never run.
+    "feat|PHB2|CELESTIAL SORCERER WINGS":
+        "needs primitive: tactics choosing a standard-action self buff (flight)",
+    "epic_feat|Epic Level Handbook|Ruinous Rage": "needs primitive: rage state (ignoring object hardness)",
+    "epic_feat|Epic Level Handbook|Shattering Strike": NO_FIGHT.format("breaking objects"),
+    "epic_feat|Epic Level Handbook|Sneak Attack of Opportunity": "needs primitive: sneak attack (precision damage) on attacks of opportunity",
+    "epic_feat|Epic Level Handbook|Spell Knowledge": NO_FIGHT.format("spells known, chosen when the sheet is built"),
+    "epic_feat|Epic Level Handbook|Spell Stowaway": "needs primitive: effect triggered when another caster casts a chosen spell",
+    "epic_feat|Epic Level Handbook|Spellcasting Harrier": "needs primitive: penalty on threatened foes' Concentration checks to cast defensively",
+    "epic_feat|Epic Level Handbook|Spontaneous Domain Access": "needs primitive: spontaneous conversion of prepared spells",
+    "epic_feat|Epic Level Handbook|Spontaneous Spell": "needs primitive: spontaneous conversion of prepared spells",
+    "epic_feat|Epic Level Handbook|Storm of Throws": "needs primitive: one thrown attack against every foe in range",
+    "epic_feat|Epic Level Handbook|Terrifying Rage": "needs primitive: rage state (opposed Intimidate panic aura)",
+    "epic_feat|Epic Level Handbook|Trap Sense": NO_FIGHT.format("noticing traps"),
+    "epic_feat|Epic Level Handbook|Two-Weapon Rend": "needs primitive: two-weapon fighting (rend when both weapons hit)",
+    "epic_feat|Epic Level Handbook|Uncanny Accuracy": "needs primitive: ranged attacks ignoring cover and concealment",
+    "epic_feat|Epic Level Handbook|Undead Mastery": "needs primitive: rebuke or command undead (Hit Dice commanded)",
+    "feat|Races_of_the_Wild|ABLE SNIPER": "needs primitive: ranged attack bonus against flat-footed targets at range",
+    "feat|Races_of_the_Dragon|ACCELERATE METAMAGIC": "needs primitive: full-round casting time of spontaneous metamagic spells",
+    "feat|Complete_Mage|ACIDIC SPLATTER": _RESERVE,
+    "feat|Tome_of_Battle|ADAPTIVE STYLE": "needs primitive: martial maneuvers readied (Tome of Battle)",
+    "feat|Races_of_the_Wild|AERIAL SUPERIORITY": "needs primitive: AC bonus against foes with lower flight maneuverability",
+    "feat|Complete_Psionic|AGGRESSIVE MIND": "needs primitive: feat-granted psi-like ability (mind thrust or psionic daze 1/day)",
+    "feat|Races_of_the_Wild|AGILE ATHLETE": NO_FIGHT.format("climbing and jumping"),
+    "feat|Complete_Mage|ALACRITOUS COGITATION": "needs primitive: spontaneous casting from an open prepared slot",
+    "feat|Expanded_Psionics_Handbook|ALIGNED ATTACK": "needs primitive: alignment DR bypass (owner ruling pending); psionic focus extra 1d6",
+    "feat|Complete_Warrior|AMSTRING": "needs primitive: sneak attack dice traded for a speed reduction",
+    "feat|Complete_Champion|ANIMAL DEVOTION": "needs primitive: ability score modifier, speed and flight options (chosen per activation)",
+    "feat|Complete_Psionic|ANTAGONIST": "needs primitive: feat-granted psi-like ability (energy ray or crystal shard 1/day)",
+    "feat|Expanded_Psionics_Handbook|ANTIPSIONIC MAGIC": "needs primitive: caster level bonus against power resistance of psionic creatures only",
+    "feat|Complete_Warrior|ANVIL OF THUNDER": "needs primitive: two-weapon fighting (daze save when both weapons hit one foe)",
+    "feat|Complete_Adventurer|APPRAISE MAGIC VALUE": NO_FIGHT.format("identifying magic items"),
+    "feat|Complete_Mage|AQUATIC BREATH": _RESERVE,
+    "feat|PHB2|ARCANE CONSUMPTION": "needs primitive: next-spell-only save DC bonus; Constitution penalty and fatigue",
+    "feat|Complete_Divine|ARCANE DISCIPLE": NO_FIGHT.format("domain spell list access"),
+    "feat|PHB2|ARCANE FLOURISH": NO_FIGHT.format("Perform checks"),
+    "feat|Complete_Warrior|ARCANE STRIKE": "needs primitive: per-hit dice damage bonus from a sacrificed spell (attack bonus capped by BAB)",
+    "feat|PHB2|ARCANE TOUGHNESS": "needs primitive: reaction when reduced to 0 hit points (spell slot spent to heal)",
+    "feat|Dragon_Magic|ARMOR OF SCALES": "needs primitive: ceremony buffs on allies (natural armor, non-stacking)",
+    "feat|Complete_Warrior|ARTERIAL STRIKE": "needs primitive: sneak attack dice traded for bleeding damage",
+    "feat|Complete_Adventurer|ASCETIC HUNTER": "needs primitive: favored-enemy condition; stunning attack DC; class levels stacking",
+    "feat|Complete_Adventurer|ASCETIC KNIGHT": "needs primitive: class levels stacking for unarmed strike and smite evil damage (sheet totals)",
+    "feat|Complete_Divine|AUGMENT HEALING": "needs primitive: healing spell modifier (+2 per spell level)",
+    "feat|Tome_of_Battle|AVENGING STRIKE": "needs primitive: next-attack bonus against evil outsiders only",
+    "feat|Complete_Champion|AWESOME SMITE": "needs primitive: smite modifier (tactical smite maneuvers)",
+    "feat|Complete_Warrior|AXIOMATIC STRIKE": "needs primitive: extra damage dice against chaotic foes only (Stunning Fist uses)",
+    "feat|Magic_of_Incarnum|AZURE ENMITY": "needs primitive: favored-enemy condition; essentia investment",
+    "feat|Magic_of_Incarnum|AZURE TALENT": "needs primitive: essentia investment (bonus power points)",
+    "feat|Magic_of_Incarnum|AZURE TOUCH": "needs primitive: lay on hands class feature; essentia investment",
+    "feat|Magic_of_Incarnum|AZURE TOUGHNESS": "needs primitive: temporary hit points; essentia investment",
+    "feat|Magic_of_Incarnum|AZURE TURNING": "needs primitive: turn undead (damage to turnable undead); essentia investment",
+    "feat|Magic_of_Incarnum|AZURE WILD SHAPE": "needs primitive: wild shape; essentia investment",
+    "feat|Complete_Arcane|Ability to cast": "needs primitive: take 10 on caster level checks (row spans Arcane Mastery and Arcane Preparation)",
+    "feat|Weapons_of_Legacy|Able Sniper": "needs primitive: ranged attack bonus against flat-footed targets at range",
+    "feat|Complete_Scoundrel|Acrobatic Backstab": "needs primitive: tumbling through a foe's space (foe flat-footed)",
+    "feat|Complete_Scoundrel|Advantageous Avoidance": "needs primitive: force a foe's attack or confirmation reroll (luck rerolls)",
+    "feat|Complete_Scoundrel|Agile Athlete": NO_FIGHT.format("climbing and jumping"),
+    "feat|Complete_Champion|Aligned Strike": "needs primitive: alignment DR bypass (owner ruling pending)",
+    "feat|Complete_Arcane|An explosive spell": "needs primitive: warmage edge class feature",
+    "feat|Complete_Champion|Antiquarian": NO_FIGHT.format("appraising and identifying religious items"),
+    "feat|SRD 3.5|Armor Proficiency (Light)": "engine built-in: proficiency is a sheet total",
+    "feat|Complete_Scoundrel|Ascetic Stalker": "needs primitive: class levels stacking for ki pool, unarmed damage and ki strike (sheet totals)",
+    "feat|Complete_Scoundrel|Assume Quirk": NO_FIGHT.format("disguise"),
+    "feat|Complete_Scoundrel|Athlete": "needs primitive: one-check skill bonus spent as an immediate action (3/day)",
+    "feat|PHB2|Attack": "needs primitive: readied charge against a charging foe",
+    "feat|SRD 3.5|Augment Summoning": "needs primitive: ability score modifier on summoned creatures",
+    "feat|Complete_Adventurer|Augmented Alchemy": NO_FIGHT.format("alchemical item creation"),
+    "feat|Complete_Psionic|Automatic Quicken Power": "needs primitive: metapsionic by power level while psionically focused (focus not expended)",
+    "feat|Races_of_the_Wild|BATTLE CASTING": "needs primitive: AC bonus triggered by casting a spell",
+    "feat|Complete_Mage|BATTLECASTER DEFENSE": "needs primitive: tactical-feat trigger sequence (casting defensively)",
+    "feat|Complete_Mage|BATTLECASTER OFFENSE": "needs primitive: tactical-feat trigger sequence (spell then melee on one foe)",
+    "feat|Complete_Champion|BESTIAL CHARGE": "needs primitive: wild shape; charge (tactical maneuvers)",
+    "feat|Tome_of_Magic|BIND VESTIGE, IMPROVED": "needs primitive: binder vestige pact",
+    "feat|Dragon_Magic|BLACK DRAGON LINEAGE": "needs primitive: spell slot converted into a poison touch attack (fatigue and damage, repeats)",
+    "feat|Tome_of_Battle|BLADE MEDITATION": "needs primitive: martial maneuvers (Tome of Battle)",
+    "feat|Complete_Mage|BLADE OF FORCE": _RESERVE,
+    "feat|Complete_Adventurer|BLINDSENSE": "needs primitive: wild shape uses spent for blindsense",
+    "feat|PHB2|BLISTERING SPELL": "needs primitive: metamagic adding damage per spell level and a penalty on a failed save",
+    "feat|Dragon_Magic|BLUE DRAGON LINEAGE": "needs primitive: spell slot converted into ranged touch attacks",
+    "feat|Complete_Divine|BOAR’S FEROCITY": "needs primitive: acting while disabled or dying (wild shape use spent)",
+    "feat|Expanded_Psionics_Handbook|BODY FUEL": "needs primitive: ability burn (power points recovered)",
+    "feat|Complete_Mage|BOLT": _RESERVE,
+    "feat|PHB2|BONDED FAMILIAR": "needs primitive: companion or summoned creature (familiar sharing damage)",
+    "feat|Magic_of_Incarnum|BONUS ESSENTIA": "needs primitive: essentia investment",
+    "feat|Magic_of_Incarnum|BONUS SOULMELD": "needs primitive: soulmelds (meldshaping)",
+    "feat|Expanded_Psionics_Handbook|BOOST CONSTRUCT": "needs primitive: astral construct special abilities",
+    "feat|Races_of_the_Wild|BORN FLYER": "needs primitive: checks and saves to maneuver or stay aloft in flight",
+    "feat|Complete_Arcane|BORN OF THE THREE THUNDERS": "needs primitive: metamagic splitting damage into electricity and sonic with stun and prone saves",
+    "feat|Complete_Mage|BORNE ALOFT": _RESERVE,
+    "feat|PHB2|BOUNDING ASSAULT": "needs primitive: Spring Attack (two designated foes, extra attack at -5)",
+    "feat|Complete_Adventurer|BRACHIATION": NO_FIGHT.format("moving through trees"),
+    "feat|Dragon_Magic|BRASS DRAGON LINEAGE": "needs primitive: spell slot converted into a sleep effect (Hit Dice limit)",
+    "feat|Dragon_Magic|BREATHSTEALER": "needs primitive: sneak attack dice traded to delay a breath weapon",
+    "feat|Dragon_Magic|BRONZE DRAGON LINEAGE": "needs primitive: forced movement away from the holder (compulsion)",
+    "feat|PHB2|BRUTAL STRIKE": "needs primitive: sickened condition on a Power Attack hit (DC from Power Attack damage)",
+    "feat|Complete_Adventurer|BRUTAL THROW": "needs primitive: thrown attacks with Strength (a sheet attack profile's ability_terms)",
+    "feat|Expanded_Psionics_Handbook|BURROWING POWER": "needs primitive: walls and barriers (line of effect)",
+    "feat|PHB2|Bash, Shield Specializarion": "needs primitive: two-weapon fighting (shield bash penalties)",
+    "feat|Complete_Warrior|Benefit; When": "source: row spans several feats (caption text, OCR damage)",
+    "feat|Weapons_of_Legacy|Bloodcrier’s Hammer fell out": "needs primitive: weapon size category",
+    "feat|Tome_of_Battle|CALM": "needs primitive: duel of wills (Tome of Battle)",
+    "feat|Races_of_the_Wild|CATFOLK POUNCE": "needs primitive: charge (full attack after a charge against a flat-footed foe)",
+    "feat|Complete_Warrior|CAVALRY CHARGER": "needs primitive: mounted combat",
+    "feat|PHB2|CELESTIAL SORCERER HERITAGE": "needs primitive: save bonus against a descriptor (electricity, petrification)",
+    "feat|PHB2|CELESTIAL SORCERER LANCE": "needs primitive: spell slot converted into a line of damage against evil creatures only",
+    "feat|Races_of_the_Wild|CENTAUR TRAMPLE": "needs primitive: overrun",
+    "feat|Expanded_Psionics_Handbook|CHAIN POWER": "needs primitive: chained secondary targets (half damage)",
+    "feat|Complete_Arcane|CHAIN SPELL": "needs primitive: chained secondary targets (half damage)",
+    "feat|Weapons_of_Legacy|CHANNEL LEGACY": "needs primitive: weapon-of-legacy item",
 })

@@ -82,6 +82,29 @@ badly damaged OCR). 127 of the 1,386 rows now have a translation.
   alignment or enhancement damage rider or bypass DR stay blocked until the
   owner rules on DR bypass.
 
+### Corpus-translator pass, batch 3
+
+Batch 3 read the next 120 queued rows (the last ELH epic feats, then feats
+A to C).
+
+* converted (5): ELH Self-Concealment (10% miss chance per time taken, 50%
+  at most; lost while denied Dexterity to AC is listed in omits), Races of
+  the Wild Aerial Reflexes (Reflex bonus by flight maneuverability, scope
+  condition: flying), PHB2 Armor Specialization (DR 2/- in the chosen
+  masterwork armor), Complete Arcane Automatic Silent Spell (silent at no
+  slot cost on 0- to 3rd-level spells) and Unearthed Arcana Aggressive (+2
+  initiative, -1 AC; read from the UA scan repair);
+* no combat effect (13): breaking objects, spells known, traps, climbing and
+  jumping (two books), identifying items (two rows), domain spell list
+  access, Perform, disguise, alchemical item creation, moving through trees,
+  and Armor Proficiency (Light) as a sheet total. Where another converter's
+  gap (prc8_feats) or the text screen still holds a row, noncombat.py leaves
+  it gapped;
+* needs an engine piece (102): reserve feats, essentia, sneak-attack trades,
+  spell-slot conversions, tactical feats, metamagic and metapsionic riders,
+  favored enemy, wild shape, bardic music and others, each with a specific
+  gap. Alignment-DR rows stay blocked until the owner's DR-bypass ruling.
+
 Damaged-row repairs: `translations.REPAIR` names, for a row whose own text is
 OCR damage, the same feat in a second scan (file, heading line, line count).
 `build --repair` stores that section in the private repair store
