@@ -15,11 +15,16 @@
 //! the addition the way fight.py's `graft` does (the converters stay a Python
 //! build step; only their compiled rules are read here), `A+spell@creature`
 //! names what a summoning spell brings (`summon_list`), and `--list` prints
-//! the exported list. Left to Python: sheet `.json` paths, the scripted Arik
-//! against Rilvyr pit (its planner, pit.choose, reads turn internals that
-//! `turn::outlook` does not expose), `--markdown`, and any fight the kernel
-//! refuses (fight.py runs those on its Python reference; this command says
-//! so and stops).
+//! the exported list. `--markdown` prints `combat_log.markdown`'s page (the
+//! trace's attempts, dice positions, state changes in the key order
+//! `kernel_bridge` gives a kernel turn, and the two state fingerprints),
+//! `--gm` pauses for the table-resolved effects as fight.py does, and a sheet
+//! `.json` path reads the file `python fight.py --export-fighters --sheet
+//! PATH` wrote for it (sheet compilation stays a Python build step). Left to
+//! Python: the scripted Arik against Rilvyr pit (its planner, pit.choose,
+//! reads turn internals that `turn::outlook` does not expose), `--python`,
+//! and any fight the kernel refuses (fight.py runs those on its Python
+//! reference; this command says so and stops).
 
 use new_path_kernel::start::{self, J};
 use new_path_kernel::turn;
@@ -76,21 +81,54 @@ fn failed(dir: &Path, name: &str) -> Option<String> {
     index.get("failed")?.get(name)?.as_str().map(String::from)
 }
 
-fn load(dir: &Path, name: &str) -> Result<Fighter, String> {
-    if name.ends_with(".json") {
+/// The name the full export wrote a fighter under, for a name fight.py
+/// accepts but `--list` does not print (index.json's `aliases`).
+fn alias(dir: &Path, name: &str) -> Option<String> {
+    let index = read_json(&dir.join("index.json")).ok()?;
+    index.get("aliases")?.get(name)?.as_str().map(String::from)
+}
+
+/// The command that writes a sheet file's fighter (fight.py's `--sheet`).
+fn sheet_command(dir: &Path, name: &str) -> String {
+    let folder = if dir == default_dir() { String::new() } else { format!(" {}", dir.display()) };
+    format!("python fight.py --export-fighters{folder} --sheet {name}")
+}
+
+/// A sheet `.json` path: the fighter `python fight.py --export-fighters
+/// --sheet PATH` compiled from it, filed under the SHA-256 of the sheet's
+/// bytes, so an edited sheet is never fought with its old export.
+fn load_sheet(dir: &Path, name: &str) -> Result<Fighter, String> {
+    let Ok(bytes) = std::fs::read(name) else {
+        return Err(format!("no sheet file {name}"));
+    };
+    let path = dir.join("sheets").join(format!("{}.json", hex(&sha256(&bytes))));
+    if !path.is_file() {
         return Err(format!(
-            "{name}: a sheet .json path is not exported for the Rust fight command; run python fight.py with the same names"
+            "{name}: this sheet (as the file is now) is not exported for the Rust fight command; write it with: {}",
+            sheet_command(dir, name)
         ));
     }
+    read_fighter(&path)
+}
+
+fn load(dir: &Path, name: &str) -> Result<Fighter, String> {
+    if name.ends_with(".json") {
+        return load_sheet(dir, name);
+    }
     let plain = plain(name);
-    let path = dir.join(format!("{name}.json"));
+    let mut path = dir.join(format!("{name}.json"));
+    if plain && !path.is_file() {
+        if let Some(known) = alias(dir, name).filter(|known| self::plain(known)) {
+            path = dir.join(format!("{known}.json"));
+        }
+    }
     if !plain || !path.is_file() {
         // The index says why a fighter was not exported.
         return Err(match failed(dir, name) {
             Some(why) => format!("{name} was not exported: {why}"),
             None if dir.join("index.json").is_file() => format!(
-                "unknown fighter {name:?}: no {} (names: new-path-fight --list; sheet .json paths run on \
-                 python fight.py)",
+                "unknown fighter {name:?}: no {} (names: new-path-fight --list; a sheet .json path needs \
+                 python fight.py --export-fighters --sheet PATH)",
                 path.display()
             ),
             None => format!(
@@ -100,7 +138,12 @@ fn load(dir: &Path, name: &str) -> Result<Fighter, String> {
             ),
         });
     }
-    let v = read_json(&path)?;
+    read_fighter(&path)
+}
+
+/// One exported fighter file.
+fn read_fighter(path: &Path) -> Result<Fighter, String> {
+    let v = read_json(path)?;
     if v.get("format").and_then(J::as_str) != Some(FORMAT) {
         return Err(format!("{}: not a {FORMAT} file; export the fighters again", path.display()));
     }
@@ -1363,7 +1406,12 @@ fn run(opening: &J) -> Result<Outcome, String> {
         state = reply.as_object_mut().and_then(|m| m.remove("state")).unwrap_or(Value::Null);
         turns += 1;
     }
-    let winner = match state["winner"].as_str() {
+    Ok(Outcome { lines, winner: winner(&state) })
+}
+
+/// fight.winner.
+fn winner(state: &Value) -> String {
+    match state["winner"].as_str() {
         None => "no winner (turn limit)".to_string(),
         Some(team) if team == "a" || team == "b" => state["actors"]
             .as_array()
@@ -1374,20 +1422,972 @@ fn run(opening: &J) -> Result<Outcome, String> {
             .collect::<Vec<_>>()
             .join(" and "),
         Some(team) => team.to_string(),
+    }
+}
+
+// ------------------------------------------------------------ SHA-256, json.dumps
+
+fn sha256(data: &[u8]) -> [u8; 32] {
+    const K: [u32; 64] = [
+        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98,
+        0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786,
+        0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8,
+        0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13,
+        0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819,
+        0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a,
+        0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7,
+        0xc67178f2,
+    ];
+    let mut h: [u32; 8] =
+        [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    let mut message = data.to_vec();
+    message.push(0x80);
+    while message.len() % 64 != 56 {
+        message.push(0);
+    }
+    message.extend_from_slice(&((data.len() as u64) * 8).to_be_bytes());
+    for block in message.chunks_exact(64) {
+        let mut w = [0u32; 64];
+        for (k, word) in block.chunks_exact(4).enumerate() {
+            w[k] = u32::from_be_bytes([word[0], word[1], word[2], word[3]]);
+        }
+        for k in 16..64 {
+            let s0 = w[k - 15].rotate_right(7) ^ w[k - 15].rotate_right(18) ^ (w[k - 15] >> 3);
+            let s1 = w[k - 2].rotate_right(17) ^ w[k - 2].rotate_right(19) ^ (w[k - 2] >> 10);
+            w[k] = w[k - 16].wrapping_add(s0).wrapping_add(w[k - 7]).wrapping_add(s1);
+        }
+        let mut v = h;
+        for k in 0..64 {
+            let s1 = v[4].rotate_right(6) ^ v[4].rotate_right(11) ^ v[4].rotate_right(25);
+            let ch = (v[4] & v[5]) ^ (!v[4] & v[6]);
+            let t1 = v[7].wrapping_add(s1).wrapping_add(ch).wrapping_add(K[k]).wrapping_add(w[k]);
+            let s0 = v[0].rotate_right(2) ^ v[0].rotate_right(13) ^ v[0].rotate_right(22);
+            let maj = (v[0] & v[1]) ^ (v[0] & v[2]) ^ (v[1] & v[2]);
+            let t2 = s0.wrapping_add(maj);
+            v = [t1.wrapping_add(t2), v[0], v[1], v[2], v[3].wrapping_add(t1), v[4], v[5], v[6]];
+        }
+        for k in 0..8 {
+            h[k] = h[k].wrapping_add(v[k]);
+        }
+    }
+    let mut out = [0u8; 32];
+    for (k, word) in h.iter().enumerate() {
+        out[4 * k..4 * k + 4].copy_from_slice(&word.to_be_bytes());
+    }
+    out
+}
+
+fn hex(bytes: &[u8]) -> String {
+    bytes.iter().map(|b| format!("{b:02x}")).collect()
+}
+
+/// A string as `json.dumps` writes it (`ascii`: its default ensure_ascii).
+fn json_str(s: &str, ascii: bool, out: &mut String) {
+    out.push('"');
+    for c in s.chars() {
+        match c {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            '\u{8}' => out.push_str("\\b"),
+            '\u{c}' => out.push_str("\\f"),
+            c if (c as u32) < 0x20 || (ascii && (c as u32) >= 0x7f) => {
+                let mut units = [0u16; 2];
+                for unit in c.encode_utf16(&mut units) {
+                    out.push_str(&format!("\\u{unit:04x}"));
+                }
+            }
+            c => out.push(c),
+        }
+    }
+    out.push('"');
+}
+
+/// `json.dumps(v, sort_keys=True)` (a Value's mappings are sorted already),
+/// with ensure_ascii as `ascii` and `separators=(",", ":")` when `compact`.
+/// The top mapping's keys come in `order` first when one is given (a
+/// declaration keeps the order it was built in).
+fn json_text(v: &Value, ascii: bool, compact: bool, order: &[&str], out: &mut String) {
+    let (comma, colon) = if compact { (",", ":") } else { (", ", ": ") };
+    match v {
+        Value::Null => out.push_str("null"),
+        Value::Bool(b) => out.push_str(if *b { "true" } else { "false" }),
+        Value::Number(n) if n.is_f64() => out.push_str(&turn::python_repr(v)),
+        Value::Number(n) => out.push_str(&n.to_string()),
+        Value::String(s) => json_str(s, ascii, out),
+        Value::Array(a) => {
+            out.push('[');
+            for (k, x) in a.iter().enumerate() {
+                if k > 0 {
+                    out.push_str(comma);
+                }
+                json_text(x, ascii, compact, &[], out);
+            }
+            out.push(']');
+        }
+        Value::Object(m) => {
+            out.push('{');
+            for (k, key) in like(m, order).into_iter().enumerate() {
+                if k > 0 {
+                    out.push_str(comma);
+                }
+                json_str(key, ascii, out);
+                out.push_str(colon);
+                json_text(&m[key], ascii, compact, &[], out);
+            }
+            out.push('}');
+        }
+    }
+}
+
+fn json_line(v: &Value, ascii: bool, order: &[&str]) -> String {
+    let mut out = String::new();
+    json_text(v, ascii, false, order, &mut out);
+    out
+}
+
+/// Raw input-file metadata on compiled sheets (combat_log.PROVENANCE).
+const PROVENANCE: [&str; 4] = ["inputs", "catalog_inputs", "overlay_input", "layout_input"];
+
+/// combat_log.digest: the SHA-256 of the canonical JSON of the executable
+/// state (no tape, cursor or raw file hashes). `state` holds no sheets.
+fn digest(state: &Value, sheets: &Value) -> String {
+    let mut text = String::from("{");
+    let mut keys: Vec<&str> = state
+        .as_object()
+        .into_iter()
+        .flatten()
+        .map(|(k, _)| k.as_str())
+        .filter(|k| !matches!(*k, "tape" | "cursor" | "sheets"))
+        .collect();
+    if !sheets.is_null() {
+        keys.push("sheets");
+    }
+    keys.sort_unstable();
+    for (n, key) in keys.into_iter().enumerate() {
+        if n > 0 {
+            text.push(',');
+        }
+        json_str(key, true, &mut text);
+        text.push(':');
+        if key != "sheets" {
+            json_text(&state[key], true, true, &[], &mut text);
+            continue;
+        }
+        text.push('[');
+        for (k, sheet) in sheets.as_array().into_iter().flatten().enumerate() {
+            if k > 0 {
+                text.push(',');
+            }
+            match sheet.as_object() {
+                Some(m) => {
+                    text.push('{');
+                    for (j, (field, x)) in m.iter().filter(|(f, _)| !PROVENANCE.contains(&f.as_str())).enumerate() {
+                        if j > 0 {
+                            text.push(',');
+                        }
+                        json_str(field, true, &mut text);
+                        text.push(':');
+                        json_text(x, true, true, &[], &mut text);
+                    }
+                    text.push('}');
+                }
+                None => json_text(sheet, true, true, &[], &mut text),
+            }
+        }
+        text.push(']');
+    }
+    text.push('}');
+    hex(&sha256(text.as_bytes()))
+}
+
+// ------------------------------------------------------------ kernel_bridge key order
+
+/// The order of mapping keys Python holds a state in. The kernel's maps are
+/// sorted; `kernel_bridge.turn` gives every checkpoint and returned state
+/// the order of the state it was sent (`_like`), extended with the order
+/// roster.py creates new records in (`_reference`). combat_log lists the
+/// changed paths of a turn in that order.
+#[derive(Clone)]
+enum T {
+    /// No order of its own: the kernel's.
+    Leaf,
+    Obj(Vec<(String, T)>),
+    /// The first entries, then the last template at every later index
+    /// (kernel_bridge._Every and _Then).
+    List(Vec<T>, Option<Box<T>>),
+}
+
+static LEAF: T = T::Leaf;
+const TIMELINE: [&str; 5] = ["order", "pending", "round", "ready", "opened"];
+const SUMMON: [&str; 6] = ["by", "state", "rule", "from", "duration", "until"];
+const ACTIVITY: [&str; 7] = ["index", "feet", "speed", "combat", "speaking", "physical", "silent"];
+const MOD: [&str; 6] = ["stat", "value", "group", "until", "expiry", "bonus"];
+const ONGOING: [&str; 3] = ["name", "target", "left"];
+
+impl T {
+    /// `dict.fromkeys(names)`.
+    fn keys(names: &[&str]) -> T {
+        T::Obj(names.iter().map(|k| (k.to_string(), T::Leaf)).collect())
+    }
+
+    fn every(names: &[&str]) -> T {
+        T::List(Vec::new(), Some(Box::new(T::keys(names))))
+    }
+
+    /// The order of a state as Python built it (the kernel never writes the static keys).
+    fn of(j: &J) -> T {
+        match j {
+            J::Obj(m) => T::Obj(m.iter().map(|(k, x)| (k.clone(), T::of(x))).collect()),
+            J::Arr(v) => T::List(v.iter().map(T::of).collect(), None),
+            _ => T::Leaf,
+        }
+    }
+
+    fn child(&self, k: &str) -> &T {
+        match self {
+            T::Obj(m) => m.iter().find(|(key, _)| key == k).map_or(&LEAF, |(_, x)| x),
+            _ => &LEAF,
+        }
+    }
+
+    fn at(&self, i: usize) -> &T {
+        match self {
+            T::List(head, rest) => head.get(i).or(rest.as_deref()).unwrap_or(&LEAF),
+            _ => &LEAF,
+        }
+    }
+}
+
+/// `d[k] = v`.
+fn put(m: &mut Vec<(String, T)>, k: &str, v: T) {
+    match m.iter_mut().find(|(key, _)| key == k) {
+        Some(slot) => slot.1 = v,
+        None => m.push((k.to_string(), v)),
+    }
+}
+
+fn holds(m: &[(String, T)], k: &str) -> bool {
+    m.iter().any(|(key, _)| key == k)
+}
+
+/// A kernel mapping's keys in `reference`'s order, new keys last (kernel_bridge._like).
+fn ordered<'a>(m: &'a Map<String, Value>, reference: &T) -> Vec<&'a String> {
+    let T::Obj(r) = reference else {
+        return m.keys().collect();
     };
-    Ok(Outcome { lines, winner })
+    let mut out: Vec<&String> = r.iter().filter_map(|(k, _)| m.get_key_value(k).map(|(key, _)| key)).collect();
+    out.extend(m.keys().filter(|k| !holds(r, k)));
+    out
+}
+
+/// The order of `kernel_bridge._like(value, reference)`.
+fn shape(v: &Value, reference: &T) -> T {
+    match v {
+        Value::Object(m) => {
+            T::Obj(ordered(m, reference).into_iter().map(|k| (k.clone(), shape(&m[k], reference.child(k)))).collect())
+        }
+        Value::Array(a) => T::List(a.iter().enumerate().map(|(i, x)| shape(x, reference.at(i))).collect(), None),
+        _ => T::Leaf,
+    }
+}
+
+/// kernel_bridge._unit_reference: a unit's key order after a turn.
+fn unit_reference(u: &T, data: &Value, added: Option<&[String]>, first: bool, last: bool) -> T {
+    let (T::Obj(u), Some(data)) = (u, data.as_object()) else {
+        return u.clone();
+    };
+    let mut m = u.clone();
+    if data.get("mods").is_some_and(Value::is_array) {
+        put(&mut m, "mods", T::every(&MOD));
+    }
+    if first && !holds(&m, "entangled") {
+        m.push(("entangled".into(), T::Leaf));
+    } else if last && holds(&m, "entangled") {
+        m.retain(|(k, _)| k != "entangled");
+        m.push(("entangled".into(), T::Leaf));
+    }
+    if added.is_some() {
+        m.retain(|(k, _)| k != "ongoing");
+    }
+    // roster.Turn.bind creates dreams, then dream.
+    for k in ["dreams", "dream"] {
+        if !holds(&m, k) {
+            m.push((k.into(), T::Leaf));
+        }
+    }
+    for k in added.into_iter().flatten() {
+        if !holds(&m, k) {
+            m.push((k.clone(), T::Leaf));
+        }
+    }
+    put(&mut m, "ongoing", T::every(&ONGOING));
+    T::Obj(m)
+}
+
+/// kernel_bridge._reference: the order of the state a turn was sent,
+/// extended with templates for the records the turn may add. `started` is
+/// the kernel's record of the turn-start effects.
+fn reference(order: &T, state: &Value, started: Option<&Value>, first: &[usize], last: &[usize]) -> T {
+    let T::Obj(top) = order else {
+        return order.clone();
+    };
+    let ids: Vec<&str> =
+        state["actors"].as_array().into_iter().flatten().filter_map(|x| x.get("id")?.as_str()).collect();
+    // The approach planner never declares a Ready: every held record is the reference's.
+    let each = |template: &[&str], field: &str| {
+        let mut m: Vec<(String, T)> = Vec::new();
+        for id in &ids {
+            put(&mut m, id, T::keys(template));
+        }
+        if truthy(state.get(field)) {
+            if let T::Obj(mine) = order.child(field) {
+                for (k, x) in mine {
+                    put(&mut m, k, x.clone());
+                }
+            }
+        }
+        T::Obj(m)
+    };
+    let mut out = top.clone();
+    let timeline = if truthy(state.get("timeline")) { order.child("timeline").clone() } else { T::keys(&TIMELINE) };
+    put(&mut out, "timeline", timeline);
+    put(&mut out, "held", each(&READY, "held"));
+    put(&mut out, "activity", each(&ACTIVITY, "activity"));
+    if state.get("summons").is_some_and(Value::is_object) {
+        let names = match order.child("summons") {
+            T::Obj(m) => m.iter().map(|(k, _)| (k.clone(), T::keys(&SUMMON))).collect(),
+            _ => Vec::new(),
+        };
+        put(&mut out, "summons", T::Obj(names));
+    }
+    if let Some(units) = state.get("units").and_then(Value::as_array) {
+        let actor = started.and_then(|s| s.get("actor")).and_then(Value::as_u64);
+        let added: Vec<String> = started
+            .and_then(|s| s.get("added"))
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+            .filter_map(Value::as_str)
+            .map(String::from)
+            .collect();
+        let units = units
+            .iter()
+            .enumerate()
+            .map(|(k, u)| {
+                let mine = (actor == Some(k as u64)).then_some(added.as_slice());
+                unit_reference(order.child("units").at(k), u, mine, first.contains(&k), last.contains(&k))
+            })
+            .collect();
+        put(&mut out, "units", T::List(units, None));
+    }
+    // roster.Turn.begin_effects appends a field's zone. A scene without
+    // zones gains the key mid-turn: after the turn-start timeline and held
+    // actions, before the activity record_activity adds at the turn's end.
+    let zone = |head: Vec<T>| T::List(head, Some(Box::new(T::keys(&ZONE))));
+    match state.get("zones") {
+        Some(Value::Array(_)) => {
+            let head = match order.child("zones") {
+                T::List(head, _) => head.clone(),
+                _ => Vec::new(),
+            };
+            put(&mut out, "zones", zone(head));
+        }
+        Some(_) => {}
+        None => {
+            let at = if state.get("activity").is_some() {
+                out.len()
+            } else {
+                out.iter().position(|(k, _)| k == "activity").unwrap_or(out.len())
+            };
+            out.insert(at, ("zones".into(), zone(Vec::new())));
+        }
+    }
+    T::Obj(out)
+}
+
+/// The order `kernel_bridge.turn` gives a checkpoint: event_trace snapshots the units last.
+fn snapshot(reference: T) -> T {
+    let T::Obj(mut m) = reference else {
+        return reference;
+    };
+    let units = match m.iter().position(|(k, _)| k == "units") {
+        Some(at) => m.remove(at),
+        None => ("units".into(), T::Leaf),
+    };
+    m.push(units);
+    T::Obj(m)
+}
+
+// ------------------------------------------------------------ combat_log.changes, in order
+
+/// A leaf of a flattened checkpoint: a value, or a modifier's text.
+#[derive(Clone)]
+enum Lv {
+    V(Value),
+    T(String),
+}
+
+fn lv_eq(a: &Lv, b: &Lv) -> bool {
+    match (a, b) {
+        (Lv::V(x), Lv::V(y)) => py_eq(x, y),
+        (Lv::T(x), Lv::T(y)) => x == y,
+        (Lv::T(x), Lv::V(Value::String(y))) | (Lv::V(Value::String(y)), Lv::T(x)) => x == y,
+        _ => false,
+    }
+}
+
+/// `str(x)` of one side of a change (None when the path was absent).
+fn lv_str(x: &Option<Lv>) -> String {
+    match x {
+        None => "None".into(),
+        Some(Lv::V(v)) => py_str(v),
+        Some(Lv::T(s)) => s.clone(),
+    }
+}
+
+fn lv_repr(x: &Option<Lv>) -> String {
+    match x {
+        None => "None".into(),
+        Some(Lv::V(v)) => turn::python_repr(v),
+        Some(Lv::T(s)) => turn::python_repr(&json!(s)),
+    }
+}
+
+/// combat_log.flatten of one checkpoint state, in Python's key order.
+#[derive(Default)]
+struct Flat {
+    leaves: Vec<(Vec<Seg>, Lv)>,
+    index: HashMap<Vec<Seg>, usize>,
+}
+
+impl Flat {
+    fn put(&mut self, path: &[Seg], v: Lv) {
+        match self.index.get(path) {
+            Some(&at) => self.leaves[at].1 = v,
+            None => {
+                self.index.insert(path.to_vec(), self.leaves.len());
+                self.leaves.push((path.to_vec(), v));
+            }
+        }
+    }
+
+    fn get(&self, path: &[Seg]) -> Option<&Lv> {
+        self.index.get(path).map(|&at| &self.leaves[at].1)
+    }
+
+    fn of(state: &Value, order: &T) -> Flat {
+        let mut out = Flat::default();
+        if let Some(m) = state.as_object() {
+            for k in ordered(m, order) {
+                if !QUIET.contains(&k.as_str()) {
+                    let mut path = vec![Seg::K(k.clone())];
+                    out.walk(&m[k], order.child(k), &mut path);
+                }
+            }
+        }
+        out
+    }
+
+    fn walk(&mut self, v: &Value, order: &T, path: &mut Vec<Seg>) {
+        match v {
+            Value::Object(m) => {
+                for k in ordered(m, order) {
+                    path.push(Seg::K(k.clone()));
+                    self.walk(&m[k], order.child(k), path);
+                    path.pop();
+                }
+            }
+            Value::Array(a) if a.iter().any(|x| x.is_object() || x.is_array()) => {
+                if a.iter().all(|x| x.get("group").is_some()) {
+                    // Modifier lists: one leaf per entry, keyed by group, not position.
+                    let mut seen: Vec<(&Value, usize)> = Vec::new();
+                    for (i, x) in a.iter().enumerate() {
+                        let group = &x["group"];
+                        let n = match seen.iter_mut().find(|(g, _)| py_eq(g, group)) {
+                            Some(slot) => {
+                                slot.1 += 1;
+                                slot.1
+                            }
+                            None => {
+                                seen.push((group, 1));
+                                1
+                            }
+                        };
+                        let key = if n > 1 { format!("{}#{n}", py_str(group)) } else { py_str(group) };
+                        path.push(Seg::K(key));
+                        if let Some(m) = x.as_object() {
+                            self.put(path, Lv::T(mod_line(m, order.at(i))));
+                        }
+                        path.pop();
+                    }
+                } else {
+                    for (k, x) in a.iter().enumerate() {
+                        path.push(Seg::I(k));
+                        self.walk(x, order.at(k), path);
+                        path.pop();
+                    }
+                }
+            }
+            _ => self.put(path, Lv::V(v.clone())),
+        }
+    }
+}
+
+/// combat_log.mod_text, the modifier's keys in Python's order.
+fn mod_line(m: &Map<String, Value>, order: &T) -> String {
+    let stat = py_str(m.get("stat").unwrap_or(&Value::Null));
+    let value = m.get("value").unwrap_or(&Value::Null);
+    let mut out = match whole(value) {
+        Some(n) => format!("{stat} {n:+}"),
+        None => format!("{stat} {}", py_str(value)),
+    };
+    for k in ordered(m, order) {
+        if !matches!(k.as_str(), "group" | "stat" | "value") {
+            out.push_str(&format!(" {k}={}", py_str(&m[k])));
+        }
+    }
+    out
+}
+
+/// (label, before, after) of one changed path.
+type Change = (String, Option<Lv>, Option<Lv>);
+
+/// combat_log.changes: the changed paths, the earlier state's first.
+fn changes(before: &Flat, after: &Flat, ids: &[String]) -> Vec<Change> {
+    let mut out: Vec<Change> = Vec::new();
+    let mut note = |path: &[Seg], a: Option<&Lv>, b: Option<&Lv>| {
+        let name = label(path, ids);
+        match out.iter_mut().find(|c| c.0 == name) {
+            Some(c) => (c.1, c.2) = (a.cloned(), b.cloned()),
+            None => out.push((name, a.cloned(), b.cloned())),
+        }
+    };
+    for (path, a) in &before.leaves {
+        let b = after.get(path);
+        if !b.is_some_and(|b| lv_eq(a, b)) {
+            note(path, Some(a), b);
+        }
+    }
+    for (path, b) in &after.leaves {
+        if before.get(path).is_none() {
+            note(path, None, Some(b));
+        }
+    }
+    out
+}
+
+/// combat_log.merge.
+fn merge(into: &mut Vec<Change>, more: &[Change]) {
+    for (key, a, b) in more {
+        match into.iter_mut().find(|c| c.0 == *key) {
+            Some(c) => c.2 = b.clone(),
+            None => into.push((key.clone(), a.clone(), b.clone())),
+        }
+    }
+}
+
+/// combat_log.visible.
+fn shown(change: &[Change]) -> Vec<&Change> {
+    change.iter().filter(|c| !BOOKKEEPING.contains(&c.0.rsplit('.').next().unwrap_or(""))).collect()
+}
+
+// ------------------------------------------------------------ combat_log.markdown
+
+/// One record of a turn (combat_log.attempt's entry).
+struct Step<'a> {
+    cursor: usize,
+    dice: &'a [Value],
+    changes: Vec<Change>,
+    event: Option<&'a Value>,
+}
+
+/// One readable action of a turn (combat_log.actions' entry).
+struct Action<'a> {
+    text: String,
+    ability: Option<&'a Value>,
+    records: Vec<&'a Value>,
+    /// (position on the tape, the die face record)
+    dice: Vec<(usize, &'a Value)>,
+    changes: Vec<Change>,
+    decision: Option<&'a Value>,
+}
+
+/// combat_log.actions, with everything the breakdown prints.
+fn breakdown<'a>(ids: &[String], steps: &[Step<'a>]) -> Vec<Action<'a>> {
+    let mut out: Vec<Action<'a>> = Vec::new();
+    let mut dice: Vec<(usize, &'a Value)> = Vec::new();
+    let mut change: Vec<Change> = Vec::new();
+    let mut decision: Option<&'a Value> = None;
+    let mut bound: Option<(String, String)> = None;
+    for step in steps {
+        let e = step.event;
+        dice.extend(step.dice.iter().enumerate().map(|(k, f)| (step.cursor + k, f)));
+        merge(&mut change, &step.changes);
+        if e.is_some_and(|e| e.get("decision").is_some()) {
+            decision = e;
+            continue;
+        }
+        if let Some(target) = e.and_then(|e| e.get("target_id")) {
+            bound = Some((name(ids, e.and_then(|e| e.get("actor"))), py_str(target)));
+        }
+        let text = e.and_then(|e| line(ids, e, bound.as_ref()));
+        if text.is_none() && e.is_some() {
+            continue;
+        }
+        if let (Some(e), Some(last)) = (e, out.last_mut()) {
+            let joins = e.get("effect").and_then(Value::as_str) == Some("profile")
+                || (e.get("effect").is_some()
+                    && e.get("target").is_some()
+                    && last.ability.is_some_and(|ability| {
+                        py_eq(ability.get("actor").unwrap_or(&Value::Null), e.get("actor").unwrap_or(&Value::Null))
+                    }));
+            if joins {
+                if e.get("effect").and_then(Value::as_str) != Some("profile") {
+                    // An effect record joins the ability that caused it.
+                    last.text.push_str(&format!(
+                        " → {}: {} {}",
+                        name(ids, e.get("target")),
+                        self::text(e, "effect"),
+                        self::text(e, "value")
+                    ));
+                }
+                last.records.push(e);
+                last.dice.append(&mut dice);
+                merge(&mut last.changes, &change);
+                change.clear();
+                continue;
+            }
+        }
+        let (Some(text), Some(e)) = (text, e) else {
+            // End of turn with nothing left to show.
+            if !dice.is_empty() || !shown(&change).is_empty() {
+                out.push(Action {
+                    text: "End of turn".into(),
+                    ability: None,
+                    records: Vec::new(),
+                    dice: std::mem::take(&mut dice),
+                    changes: std::mem::take(&mut change),
+                    decision: None,
+                });
+            }
+            break;
+        };
+        out.push(Action {
+            text,
+            ability: e.get("ability").map(|_| e),
+            records: vec![e],
+            dice: std::mem::take(&mut dice),
+            changes: std::mem::take(&mut change),
+            decision: decision.take(),
+        });
+    }
+    out
+}
+
+/// `a - b` of two JSON numbers.
+fn sub(a: &Value, b: &Value) -> Value {
+    match (whole(a), whole(b)) {
+        (Some(x), Some(y)) => json!((x - y) as i64),
+        _ => json!(a.as_f64().unwrap_or(0.0) - b.as_f64().unwrap_or(0.0)),
+    }
+}
+
+/// `", ".join(f"{k} {v}" ...)` of an ability record's cost.
+fn cost_text(e: &Value) -> String {
+    match e.get("cost") {
+        Some(Value::Object(c)) => c.iter().map(|(k, v)| format!("{k} {}", py_str(v))).collect::<Vec<_>>().join(", "),
+        _ => String::new(),
+    }
+}
+
+/// The names a fighter's choice record lists its refused choices in:
+/// its card's policy, else its sheet's rule order (kernel_bridge._decision_like).
+fn policy(sheets: Option<&J>, actor: Option<&Value>) -> Vec<String> {
+    let sheet = match (sheets, actor.and_then(whole)) {
+        (Some(J::Arr(sheets)), Some(k)) if k >= 0 => sheets.get(k as usize),
+        _ => None,
+    };
+    let card = sheet.and_then(|x| x.get("card")).filter(|c| matches!(c, J::Obj(_)));
+    match card.and_then(|c| c.get("policy")) {
+        Some(J::Arr(names)) => names.iter().filter_map(J::as_str).map(String::from).collect(),
+        Some(_) => Vec::new(),
+        None => match sheet.and_then(|x| x.get("rules")) {
+            Some(J::Obj(rules)) => rules.iter().map(|(k, _)| k.clone()).collect(),
+            _ => Vec::new(),
+        },
+    }
+}
+
+/// combat_log.details: the breakdown rows of one action.
+fn details(action: &Action, sheets: Option<&J>) -> Vec<String> {
+    let mut rows = Vec::new();
+    if !action.dice.is_empty() {
+        let faces: Vec<String> =
+            action.dice.iter().map(|(c, f)| format!("d{}={} (#{c})", py_str(&f[0]), py_str(&f[1]))).collect();
+        rows.push(format!("- Dice drawn since the previous line: {}", faces.join(", ")));
+    }
+    for e in &action.records {
+        let get = |k: &str| e.get(k);
+        if get("attacker").is_some() {
+            let mut row = format!(
+                "- To hit: d20 {} {} = {} against AC {}",
+                text(e, "d20_raw"),
+                signed(&e["to_hit_mod"]),
+                text(e, "d20_total"),
+                text(e, "target_ac")
+            );
+            if let Some(first) = get("initial_d20").filter(|x| !x.is_null() && !py_eq(x, &e["d20_raw"])) {
+                row.push_str(&format!(" (first d20 {})", py_str(first)));
+            }
+            if truthy(get("threatened")) {
+                let modifier = get("confirm_modifier").filter(|x| truthy(Some(x))).cloned().unwrap_or(json!(0));
+                row.push_str(&format!(
+                    "; threat, confirmation {}{} = {}",
+                    text(e, "confirm_raw"),
+                    signed(&modifier),
+                    text(e, "confirm_total")
+                ));
+            }
+            rows.push(row);
+            if truthy(get("defense_options")) {
+                rows.push(format!("- Defenses available: {}", field_text("defense_options", &e["defense_options"])));
+            }
+            if truthy(get("defense_rolled")) {
+                rows.push(format!("- Active defense: {}", text(e, "defense_note")));
+            }
+            if get("dmg_rolls").is_some_and(|x| !x.is_null()) && !truthy(get("defended")) && truthy(get("hit_chassis")) {
+                let rolled =
+                    e["dmg_rolls"].as_array().into_iter().flatten().fold(json!(0), |total, x| add(&total, x));
+                let raw = get("raw_damage_before_dr").filter(|x| truthy(Some(x))).cloned().unwrap_or(json!(0));
+                let source = if truthy(get("multiplier_source")) {
+                    format!(" ({})", text(e, "multiplier_source"))
+                } else {
+                    String::new()
+                };
+                rows.push(format!(
+                    "- Damage: dice {} = {}, flat {} → {} before DR; DR {} leaves {}; ×{}{source} = {}",
+                    text(e, "dmg_rolls"),
+                    py_str(&rolled),
+                    signed(&sub(&raw, &rolled)),
+                    text(e, "raw_damage_before_dr"),
+                    text(e, "dr_applied"),
+                    text(e, "damage_after_dr"),
+                    text(e, "multiplier"),
+                    text(e, "damage_dealt")
+                ));
+            }
+            for (key, title) in [("fury", "Fury"), ("crit_table", "Critical table")] {
+                if truthy(get(key)) {
+                    rows.push(format!("- {title}: `{}`", json_line(&e[key], true, &[])));
+                }
+            }
+        } else if get("ability").is_some() {
+            let cost = cost_text(e);
+            rows.push(format!("- Window: {}; cost: {}", text(e, "time"), if cost.is_empty() { "none" } else { &cost }));
+        } else {
+            rows.push(format!("- Record: `{}`", json_line(e, false, &[])));
+        }
+    }
+    if let Some(d) = action.decision.filter(|d| truthy(Some(d))) {
+        let legal: Vec<String> = d.get("legal").and_then(Value::as_array).into_iter().flatten().map(py_str).collect();
+        let legal = legal.join(", ");
+        rows.push(format!("- Legal at this window: {}", if legal.is_empty() { "none" } else { &legal }));
+        if let Some(Value::Object(rejected)) = d.get("rejected") {
+            let order = T::Obj(policy(sheets, d.get("actor")).into_iter().map(|k| (k, T::Leaf)).collect());
+            let refused: Vec<String> = ordered(rejected, &order)
+                .into_iter()
+                .filter(|k| rejected[*k].as_str() != Some("wrong form"))
+                .map(|k| format!("{k} ({})", py_str(&rejected[k])))
+                .collect();
+            if !refused.is_empty() {
+                rows.push(format!("- Not available: {}", refused.join("; ")));
+            }
+        }
+    }
+    let state = shown(&action.changes);
+    if !state.is_empty() {
+        let parts: Vec<String> =
+            state.iter().map(|(k, a, b)| format!("{k} {} → {}", lv_str(a), lv_str(b))).collect();
+        rows.push(format!("- State: {}", parts.join("; ")));
+    }
+    if rows.is_empty() {
+        rows.push("- No dice, costs or state changes.".into());
+    }
+    rows
+}
+
+/// combat_log.faces.
+fn faces(dice: &[Value]) -> String {
+    if dice.is_empty() {
+        return "none".into();
+    }
+    dice.iter().map(|f| format!("d{}={}", py_str(&f[0]), py_str(&f[1]))).collect::<Vec<_>>().join(", ")
+}
+
+/// `json.dumps` of a declaration, its keys in the order `approach` built them.
+fn plan_text(plan: &Map<String, Value>) -> String {
+    json_line(&Value::Object(plan.clone()), true, &["target", "move"])
+}
+
+/// combat_log.record and combat_log.markdown with the `approach` planner on
+/// kernel turns: the combat-log page of one fight, and fight.winner.
+fn chronicle(opening: &J, title: &str) -> Result<(String, String), String> {
+    let order = key_order(opening);
+    let mut state = to_value(opening);
+    let sheets = Rc::new(state.as_object_mut().and_then(|m| m.remove("sheets")).unwrap_or(Value::Null));
+    let ids: Vec<String> =
+        state["actors"].as_array().into_iter().flatten().map(|x| x["id"].as_str().unwrap_or("").to_string()).collect();
+    let opened = digest(&state, &sheets);
+    // The key order Python holds the state in (the sheets are never walked).
+    let mut held = match opening {
+        J::Obj(m) => T::Obj(
+            m.iter().filter(|(k, _)| !turn::STATIC_KEYS.contains(&k.as_str())).map(|(k, x)| (k.clone(), T::of(x))).collect(),
+        ),
+        _ => T::Leaf,
+    };
+    let start = state.get("cursor").and_then(Value::as_u64).unwrap_or(0) as usize;
+    let mut cursor = start;
+    let mut body: Vec<String> = Vec::new();
+    let mut turns = 0;
+    while state["winner"].is_null() && turns < LIMIT {
+        let mut accepted = false;
+        for plan in approach(&state, &sheets, &order)? {
+            let mut reply = turn::run(state.clone(), Rc::clone(&sheets), plan.clone(), true, order.clone());
+            if let Some(why) = reply.get("unsupported") {
+                return Err(refused("the kernel refused this fight", &py_str(why)));
+            }
+            let indices = |k: &str| -> Vec<usize> {
+                reply.get(k).and_then(Value::as_array).into_iter().flatten().filter_map(|x| x.as_u64()).map(|x| x as usize).collect()
+            };
+            let (first, last) = (indices("entangled_first"), indices("entangled_last"));
+            let started = reply.get("started").filter(|s| s.is_object());
+            let begun = started.and_then(|s| s.get("checkpoint")).and_then(Value::as_u64);
+            // Checkpoints before the turn-start effects keep the acting
+            // unit's ongoing key where it was; from them on it is last.
+            let orders = [
+                snapshot(reference(&held, &state, None, &first, &last)),
+                snapshot(reference(&held, &state, started, &first, &last)),
+            ];
+            let empty = Vec::new();
+            let points = reply["checkpoints"].as_array().unwrap_or(&empty);
+            let flats: Vec<Flat> = points
+                .iter()
+                .enumerate()
+                .map(|(n, point)| Flat::of(&point["state"], &orders[usize::from(begun.is_some_and(|k| n as u64 >= k))]))
+                .collect();
+            fn drawn(point: &Value) -> &[Value] {
+                point["dice"].as_array().map_or(&[], Vec::as_slice)
+            }
+            let mut steps = Vec::new();
+            let mut seen = 0;
+            for n in 1..points.len() {
+                let point = &points[n];
+                if point["kind"] == "exception" {
+                    break;
+                }
+                let dice = drawn(point).get(seen..).unwrap_or(&[]);
+                steps.push(Step {
+                    cursor: cursor + seen,
+                    dice,
+                    changes: changes(&flats[n - 1], &flats[n], &ids),
+                    event: (point["kind"] == "event").then(|| &point["payload"]),
+                });
+                seen = drawn(point).len();
+            }
+            if let Some(reason) = reply.get("rejected") {
+                let actor = points
+                    .first()
+                    .and_then(|p| p["local"]["i"].as_u64())
+                    .and_then(|i| ids.get(i as usize).cloned())
+                    .unwrap_or_else(|| "None".into());
+                let spent = match (flats.first(), flats.last()) {
+                    (Some(a), Some(b)) => changes(a, b, &ids),
+                    _ => Vec::new(),
+                };
+                let discarded: Vec<String> = spent
+                    .iter()
+                    .filter(|(k, _, _)| k.contains(".left.") || k.ends_with(".hp"))
+                    .map(|(k, a, b)| format!("{}: [{}, {}]", turn::python_repr(&json!(k)), lv_repr(a), lv_repr(b)))
+                    .collect();
+                let discarded =
+                    if discarded.is_empty() { "none".to_string() } else { format!("{{{}}}", discarded.join(", ")) };
+                body.extend([
+                    format!(
+                        "<details><summary><b>Rejected</b> {actor}: <code>{}</code>: {}</summary>",
+                        plan_text(&plan),
+                        py_str(reason)
+                    ),
+                    String::new(),
+                    format!("- Dice drawn in the discarded copy: {}", faces(points.last().map_or(&[], drawn))),
+                    format!("- Dice consumed from the tape: 0 (cursor stays at {cursor})"),
+                    format!("- Resources and hit points changed in the discarded copy: {discarded}"),
+                    "- Committed state unchanged: True".to_string(),
+                    String::new(),
+                    "</details>".to_string(),
+                    String::new(),
+                ]);
+                continue;
+            }
+            let log = &reply["log"];
+            let rolled = log["dice"].as_array().map_or(0, Vec::len);
+            let declared = if plan.is_empty() { "scripted default".to_string() } else { format!("<code>{}</code>", plan_text(&plan)) };
+            body.push(format!("### Round {}: {}", py_str(&log["round"]), py_str(&log["id"])));
+            body.push(String::new());
+            body.push(if rolled > 0 {
+                format!("Declared {declared}; dice #{cursor} to #{}", cursor + rolled - 1)
+            } else {
+                format!("Declared {declared}; no dice")
+            });
+            body.push(String::new());
+            for action in breakdown(&ids, &steps) {
+                body.push(format!("<details><summary>{}</summary>", action.text));
+                body.push(String::new());
+                body.extend(details(&action, opening.get("sheets")));
+                body.extend([String::new(), "</details>".to_string(), String::new()]);
+            }
+            drop(steps);
+            cursor += rolled;
+            held = shape(&reply["state"], &reference(&held, &state, started, &first, &last));
+            state = reply.as_object_mut().and_then(|m| m.remove("state")).unwrap_or(Value::Null);
+            turns += 1;
+            accepted = true;
+            break;
+        }
+        if !accepted {
+            return Err("every declaration was rejected".into());
+        }
+    }
+    let mut page = vec![
+        format!("# {title}"),
+        String::new(),
+        format!(
+            "Trace format `new-path-combat-trace/2`. Opening state `{}`, {} retained dice, final state `{}`. \
+             Each line opens to its breakdown; `#n` is the die's position on the tape.",
+            &opened[..12],
+            cursor - start,
+            &digest(&state, &sheets)[..12]
+        ),
+        String::new(),
+    ];
+    page.append(&mut body);
+    Ok((page.join("\n") + "\n", winner(&state)))
 }
 
 // ------------------------------------------------------------ command line
 
-const USAGE: &str = "usage: new-path-fight [--fighters DIR] A B [vs ...] [--seed N] [--count K]\n\
+const USAGE: &str = "usage: new-path-fight [--fighters DIR] A B [vs ...] [--seed N] [--count K] [--markdown] [--gm]\n\
        new-path-fight [--fighters DIR] --list\n\
 Names before vs fight names after it; without vs the first name fights the rest.\n\
 A+spell gives a fighter a spell, power, maneuver or feat from --list (several with more +);\n\
 A+spell@creature names what a summoning spell brings.\n\
+--markdown prints the full combat-log page with dice breakdowns.\n\
+--gm pauses before the fight log so the GM can apply table-resolved effects.\n\
 The fighter files come from: python fight.py --export-fighters [DIR]\n\
-Left to python fight.py: sheet .json paths, Arik against Rilvyr (the scripted pit),\n\
---markdown, --python, --gm, and fights the kernel refuses.";
+A sheet .json path fights once it is written with: python fight.py --export-fighters [DIR] --sheet PATH\n\
+Left to python fight.py: Arik against Rilvyr (the scripted pit), --python, and fights the kernel refuses.";
 
 /// `private/fighters` beside the private Codex build: $NEW_PATH_FIGHTERS,
 /// else the nearest folder above the executable or the working folder.
@@ -1413,10 +2413,13 @@ struct Args {
     seed: i64,
     count: i64,
     list: bool,
+    markdown: bool,
+    gm: bool,
 }
 
 fn arguments() -> Result<Args, String> {
-    let mut args = Args { dir: PathBuf::new(), fighters: Vec::new(), seed: 0, count: 1, list: false };
+    let mut args =
+        Args { dir: PathBuf::new(), fighters: Vec::new(), seed: 0, count: 1, list: false, markdown: false, gm: false };
     let mut dir = None;
     let mut words = std::env::args().skip(1);
     while let Some(word) = words.next() {
@@ -1431,7 +2434,9 @@ fn arguments() -> Result<Args, String> {
             "--fighters" => dir = Some(PathBuf::from(value("--fighters")?)),
             "-h" | "--help" => return Err(USAGE.into()),
             "--list" => args.list = true,
-            "--markdown" | "--python" | "--gm" | "--export-fighters" => {
+            "--markdown" => args.markdown = true,
+            "--gm" => args.gm = true,
+            "--python" | "--export-fighters" | "--sheet" => {
                 return Err(format!("{flag} is python fight.py's; this command runs a named fight on the kernel"))
             }
             f if f.starts_with("--") => return Err(format!("unknown option {f}\n{USAGE}")),
@@ -1482,6 +2487,33 @@ fn notes(out: &mut String, opening: &Opening) {
     }
 }
 
+/// fight.py's `--gm` pause, Python's `input(prompt)`: what was printed so
+/// far, the prompt, and a line read from standard input. The prompt goes to
+/// standard output, or to standard error at an interactive console (where
+/// CPython's console reader writes it). The GM applies the table-resolved
+/// effects at the table; the fight below is the same fight.
+fn pause(out: &mut String) -> Result<(), String> {
+    use std::io::{IsTerminal, Write};
+    const PROMPT: &str = "Apply the table-resolved effects above, then press Enter for the fight log. ";
+    let console = std::io::stdin().is_terminal() && std::io::stdout().is_terminal();
+    let mut stdout = std::io::stdout();
+    let _ = stdout.write_all(out.as_bytes());
+    out.clear();
+    if console {
+        let _ = stdout.flush();
+        eprint!("{PROMPT}");
+    } else {
+        let _ = stdout.write_all(PROMPT.as_bytes());
+        let _ = stdout.flush();
+    }
+    let mut answer = String::new();
+    match std::io::stdin().read_line(&mut answer) {
+        Ok(n) if n > 0 => Ok(()),
+        // Python's input() raises EOFError; nothing more is printed.
+        _ => Err("EOFError: EOF when reading a line (--gm waits for Enter on standard input)".into()),
+    }
+}
+
 fn fight(args: &Args) -> Result<String, String> {
     if args.list {
         // What python fight.py --list printed when the fighters were exported.
@@ -1509,15 +2541,24 @@ fn fight(args: &Args) -> Result<String, String> {
     let mut out = String::new();
     if args.count == 1 {
         let opening = build(&args.dir, &side_a, &side_b, args.seed)?;
-        let outcome = run(&opening.state)?;
+        // The log, as fight.py prints it: combat_log.markdown's page or fight.prose.
+        let (log, winner) = if args.markdown {
+            chronicle(&opening.state, &format!("{title}, seed {}", args.seed))?
+        } else {
+            let outcome = run(&opening.state)?;
+            (outcome.lines.join("\n"), outcome.winner)
+        };
         out.push_str(&opening.printed);
         if !opening.skipped.is_empty() {
             out.push_str(&format!("unresolved, skipped: {}\n", opening.skipped.join("; ")));
         }
         notes(&mut out, &opening);
+        if args.gm && !opening.table_notes.is_empty() {
+            pause(&mut out)?;
+        }
         out.push_str(&format!("{title}, seed {}, on the Rust kernel\n\n", args.seed));
-        out.push_str(&outcome.lines.join("\n"));
-        out.push_str(&format!("\n\nWinner: {}\n", outcome.winner));
+        out.push_str(&log);
+        out.push_str(&format!("\n\nWinner: {winner}\n"));
         return Ok(out);
     }
     if args.count < 1 {

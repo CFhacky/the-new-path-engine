@@ -5,14 +5,17 @@ log in Python). The Rust command reads fighter files written by
 ``python fight.py --export-fighters`` and must print the same text, byte for
 byte, with no Python at run time. Skips without cargo; a pairing whose
 fighters come from the private Codex export skips when that export is absent.
-``A+spell`` additions, ``A+spell@creature`` summons and ``--list`` are held to
-the same oracle.
+``A+spell`` additions, ``A+spell@creature`` summons, ``--list``, ``--markdown``
+(the combat-log page with its dice breakdowns), ``--gm``, sheet .json paths
+(``--export-fighters --sheet PATH``) and the names fight.py takes without
+listing them are held to the same oracle.
 """
 
 import contextlib
 import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -83,16 +86,54 @@ STOPPED = [
 ]
 # Creatures a summoning spell above brings by its own name.
 BROUGHT = ["bearded-devil"]
+# ``--markdown``: the full combat-log page (dice positions, breakdowns, state
+# changes in fight.py's order, the state fingerprints), two seeds each. Every
+# checkout builds these fifteen.
+MARKDOWN_SEEDS = (0, 1)
+MARKDOWN = [
+    "hobgoblin dire-rat",
+    "arik owlbear",
+    "arik 5e-adult-red-dragon",
+    "rilvyr vs hobgoblin dire-rat",
+    "hobgoblin vs pf1-hobgoblin 5e-hobgoblin",
+    "pf2-hobgoblin-soldier hobgoblin",
+    "owlbear vs dire-rat dire-rat",
+    "acid-spider-gcs hobgoblin",
+    # A caster: spells, saves, a summoned creature.
+    "evoker@dire-rat hobgoblin",
+    # Forms, pools, reactions, regeneration, reach and flight.
+    "arik retsu",
+    "force-dragon arik",
+    "arauthator rilvyr",
+    "troll vs hobgoblin hobgoblin dire-rat",
+    "rilvyr balor",
+    "5e-lich hobgoblin",
+]
+# The same page for fights that read the private Codex export.
+MARKDOWN_PRIVATE = [
+    "rilvyr abyssal-terror-whfb",
+    "abomination-40k hobgoblin",
+    "arik+psionic-energy-ray troll",
+    "hobgoblin+5e-spell-cone-of-cold troll",
+    "hobgoblin+codex-spell-summon-undead-i@dire-rat@owlbear troll",
+    "troll vs hobgoblin+codex-spell-summon-undead-i@dire-rat dire-rat",
+    "hobgoblin+table-incantifer troll",
+]
+# Names fight.py takes and --list does not print: a D35E creature under its
+# other name (an alias of the listed one), and one the import does not convert.
+ALIAS = ("owlbear-d35e", "owlbear")
+UNCONVERTED = "allip"
+SHEET = ROOT / "examples" / "characters" / "retsu.json"
 
 
-def python(words, seed):
-    """What ``python fight.py <words> --seed <seed>`` prints, or None when it stops."""
+def python(words, seed, *options):
+    """What ``python fight.py <words> --seed <seed> <options>`` prints."""
     fight.D35E_NOTES.clear()
     fight.NO_DODGE.clear()
     fight.LEFT_OUT.clear()
     out = fight._Quiet()  # a StringIO that scripts/skill_check.py can reconfigure
     with contextlib.redirect_stdout(out):
-        fight.main([*words, "--seed", str(seed)])
+        fight.main([*words, "--seed", str(seed), *options])
     return out.getvalue()
 
 
@@ -117,16 +158,18 @@ class RustFight(unittest.TestCase):
         cls.exe = kernel.with_name("new-path-fight" + kernel.suffix)
         cls.tmp = tempfile.TemporaryDirectory()
         cls.dir = Path(cls.tmp.name)
-        wanted = sorted({w for line in PUBLIC + PRIVATE + ADDED + STOPPED for w in line.split() if w != "vs"})
-        cls.index = fight.export_fighters(cls.dir, wanted + BROUGHT)
+        wanted = sorted({w for line in PUBLIC + PRIVATE + ADDED + STOPPED + MARKDOWN + MARKDOWN_PRIVATE
+                         for w in line.split() if w != "vs"})
+        cls.index = fight.export_fighters(cls.dir, wanted + BROUGHT + [UNCONVERTED])
 
     @classmethod
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
-    def rust(self, words, *options):
+    def rust(self, words, *options, typed=None):
         return subprocess.run([str(self.exe), "--fighters", str(self.dir), *words, *options],
-                              capture_output=True)
+                              capture_output=True, input=typed,
+                              stdin=subprocess.DEVNULL if typed is None else None)
 
     def exported(self, line):
         """Whether the export wrote every file a fight line reads."""
@@ -135,11 +178,14 @@ class RustFight(unittest.TestCase):
         return (all(f in have for f in fighters)
                 and all(e in have or e in self.index["additions"] for e in extras))
 
-    def compare(self, line, seeds=SEEDS):
-        words = line.split()
+    def compare(self, line, seeds=SEEDS, options=()):
+        """The fight ``line`` (words, or a list of them) prints the same text
+        from both commands for each seed; returns how many seeds ran on the kernel."""
+        words = line.split() if isinstance(line, str) else list(line)
+        ran = 0
         for seed in seeds:
-            want = python(words, seed)
-            done = self.rust(words, "--seed", str(seed))
+            want = python(words, seed, *options)
+            done = self.rust(words, "--seed", str(seed), *options)
             if "on the Python reference" in want:
                 # fight.py fell back to its reference: the Rust command has
                 # none, so it must say so and stop, never print another fight.
@@ -149,6 +195,8 @@ class RustFight(unittest.TestCase):
             self.assertEqual(done.returncode, 0, (line, seed, done.stderr.decode("utf8", "replace")))
             self.assertEqual(done.stdout.decode("utf8"), want, (line, seed))
             self.assertIn("on the Rust kernel", want)
+            ran += 1
+        return ran
 
     def test_public_fights_print_what_fight_py_prints(self):
         self.assertEqual({k: v for k, v in self.index["failed"].items()
@@ -258,10 +306,126 @@ class RustFight(unittest.TestCase):
             fight.main(["hobgoblin", "dire-rat", "--seed", "0", "--count", "2"])
         self.assertTrue(out.getvalue().startswith("hobgoblin vs dire-rat, seeds 0-1"), out.getvalue()[:200])
 
+    def test_markdown_prints_the_combat_log_page_fight_py_prints(self):
+        self.assertEqual(len(MARKDOWN), 15)
+        self.assertEqual({k: v for k, v in self.index["failed"].items()
+                          if any(k in line.split() for line in MARKDOWN)}, {})
+        ran = 0
+        for line in MARKDOWN:
+            with self.subTest(fight=line):
+                ran += self.compare(line, MARKDOWN_SEEDS, ("--markdown",))
+        # Every one of them on the kernel: thirty pages compared byte for byte.
+        self.assertEqual(ran, len(MARKDOWN) * len(MARKDOWN_SEEDS))
+        page = python(["hobgoblin", "dire-rat"], 0, "--markdown")
+        for part in ("Trace format `new-path-combat-trace/2`. Opening state `", "retained dice, final state `",
+                     "<details><summary>", "- Dice drawn since the previous line: d20=", "- To hit: d20 ",
+                     "- State: "):
+            self.assertIn(part, page)
+
+    def test_markdown_for_private_codex_fights(self):
+        ran = 0
+        for line in MARKDOWN_PRIVATE:
+            if not self.exported(line):
+                continue  # the private Codex export is not on this machine
+            with self.subTest(fight=line):
+                ran += self.compare(line, MARKDOWN_SEEDS, ("--markdown",))
+        if not ran:
+            self.skipTest("the private Codex export is absent")
+
+    def test_gm_changes_nothing_without_a_table_resolved_effect(self):
+        self.assertEqual(self.compare("hobgoblin dire-rat", (0,), ("--gm",)), 1)
+        self.assertEqual(self.compare("hobgoblin dire-rat", (0,), ("--gm", "--markdown")), 1)
+
+    def test_gm_pauses_for_the_table_resolved_effects(self):
+        line = "hobgoblin+table-incantifer troll"
+        if not self.exported(line):
+            self.skipTest("the private Codex export is absent")
+        prompt = "Apply the table-resolved effects above, then press Enter for the fight log. "
+        for options in (("--gm",), ("--gm", "--markdown")):
+            words = [*line.split(), "--seed", "0", *options]
+            want, keyboard = fight._Quiet(), sys.stdin
+            sys.stdin = io.StringIO("\n")  # the GM presses Enter
+            try:
+                with contextlib.redirect_stdout(want):
+                    fight.main(words)
+            finally:
+                sys.stdin = keyboard
+            done = self.rust(words, typed=b"\n")
+            self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertEqual(done.stdout.decode("utf8"), want.getvalue())
+            # The notes, then the prompt, then the fight.
+            text = want.getvalue()
+            self.assertLess(text.index("GM applies at the table: "), text.index(prompt))
+            self.assertIn(prompt + line.replace(" ", " vs ") + ", seed 0, on the Rust kernel", text)
+        # No Enter (input() raises EOFError in fight.py): the notes and the
+        # prompt are printed and the fight log is not.
+        done = self.rust([*line.split(), "--gm"], typed=b"")
+        self.assertNotEqual(done.returncode, 0)
+        self.assertTrue(done.stdout.decode("utf8").endswith(prompt), done.stdout)
+        self.assertIn("EOFError", done.stderr.decode("utf8"))
+
+    def test_a_sheet_file_fights_once_it_is_exported(self):
+        sheet = str(SHEET)
+        shutil.rmtree(self.dir / "sheets", ignore_errors=True)
+        # Not exported: the Rust command names the exact command that writes it.
+        done = self.rust([sheet, "hobgoblin"])
+        self.assertEqual(done.returncode, 2)
+        self.assertEqual(done.stdout, b"")
+        command = f"python fight.py --export-fighters {self.dir} --sheet {sheet}"
+        self.assertIn(command, done.stderr.decode("utf8"))
+        out = fight._Quiet()
+        with contextlib.redirect_stdout(out):
+            fight.main(["--export-fighters", str(self.dir), "--sheet", sheet])
+        self.assertIn("written: ", out.getvalue())
+        self.assertEqual(len(list((self.dir / "sheets").glob("*.json"))), 1)
+        ran = self.compare([sheet, "hobgoblin"], ADDED_SEEDS)
+        ran += self.compare(["hobgoblin", "dire-rat", "vs", sheet], ADDED_SEEDS, ("--markdown",))
+        self.assertEqual(ran, 2 * len(ADDED_SEEDS))
+        # The sheet edited since (any byte): refused by name, not fought as it was.
+        (self.dir / "edited").mkdir(exist_ok=True)
+        edited = self.dir / "edited" / "sheet.json"
+        edited.write_bytes(SHEET.read_bytes() + b"\n")
+        done = self.rust([str(edited), "hobgoblin"])
+        self.assertEqual(done.returncode, 2)
+        self.assertIn(f"--sheet {edited}", done.stderr.decode("utf8"))
+        # A path that is no file: fight.py's own message.
+        with self.assertRaises(SystemExit) as stopped, contextlib.redirect_stdout(io.StringIO()):
+            fight.main(["no-such-sheet.json", "hobgoblin"])
+        done = self.rust(["no-such-sheet.json", "hobgoblin"])
+        self.assertEqual(done.stderr.decode("utf8").strip(), str(stopped.exception))
+
+    def test_a_sheet_file_takes_additions_like_a_named_fighter(self):
+        line = "hobgoblin+prc8-heal troll"
+        if not self.exported(line):
+            self.skipTest("the private Codex export is absent")
+        with contextlib.redirect_stdout(fight._Quiet()):
+            fight.main(["--export-fighters", str(self.dir), "--sheet", str(SHEET)])
+        self.assertEqual(self.compare([f"{SHEET}+prc8-heal", "troll"], (0,)), 1)
+
+    def test_names_fight_py_takes_without_listing_them(self):
+        alias, listed = ALIAS
+        names, aliases = fight.unlisted()
+        self.assertEqual(aliases[alias], listed)
+        self.assertNotIn(alias, fight.every_name())
+        # The export files the alias under the listed fighter, not twice.
+        self.assertEqual(self.index["aliases"][alias], listed)
+        self.assertFalse((self.dir / f"{alias}.json").exists())
+        self.assertEqual(self.compare(f"{alias} hobgoblin", (0,)), 1)
+        self.assertEqual(self.compare(f"hobgoblin {alias}", (0,), ("--markdown",)), 1)
+        # No alias names anything --list prints or another alias's target twice.
+        self.assertFalse(set(aliases) & set(fight.every_name()))
+        self.assertTrue(set(aliases.values()) <= set(fight.d35e_names()))
+        # A D35E creature the import does not convert: fight.py's reason.
+        self.assertIn(UNCONVERTED, names)
+        with self.assertRaises(SystemExit) as stopped, contextlib.redirect_stdout(io.StringIO()):
+            fight.main([UNCONVERTED, "hobgoblin"])
+        done = self.rust([UNCONVERTED, "hobgoblin"])
+        self.assertEqual(done.returncode, 2)
+        self.assertIn(str(stopped.exception), done.stderr.decode("utf8"))
+
     def test_what_stays_with_python_is_refused_by_name(self):
         for words, said in ((["arik", "rilvyr"], "python fight.py arik rilvyr"),
-                            (["examples/characters/retsu.json", "hobgoblin"], "sheet .json path"),
-                            (["hobgoblin", "dire-rat", "--markdown"], "python fight.py"),
+                            (["hobgoblin", "dire-rat", "--python"], "python fight.py"),
                             (["no-such-fighter", "hobgoblin"], "unknown fighter")):
             done = self.rust(words)
             self.assertEqual(done.returncode, 2, words)
