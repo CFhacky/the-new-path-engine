@@ -102,7 +102,7 @@ class Conversion(unittest.TestCase):
         counts, _, _ = m.report()
         self.assertEqual({f: c["converted"] for f, c in counts.items()}, {
             "wh40krp_weapon": 207, "wh40krp_armour": 119, "wfrp_gear": 55,
-            "wh40krp_gear": 32, "wh40krp_forcefield": 0, "wfrp_mutation": 49})
+            "wh40krp_gear": 32, "wh40krp_forcefield": 0, "wfrp_mutation": 106})
 
     def test_only_recovered_rows_are_claimed(self):
         import rule_sources
@@ -151,7 +151,7 @@ class Conversion(unittest.TestCase):
         base = json.loads((CONTROLS / "hobgoblin-warrior.json").read_text(encoding="utf8"))
         tmp = ROOT / "tests" / "_recovered_mutant.json"
         rows = list(converted("mutation"))
-        self.assertEqual(len(rows), 49)
+        self.assertEqual(len(rows), 106)
         try:
             for row in rows:
                 fragment, receipt = m.compile_row(row, **FIXTURE, rolls=least_rolls(row))
@@ -419,7 +419,9 @@ class KernelParity(unittest.TestCase):
 
     def test_converted_mutations_fight_identically(self):
         """The hobgoblin bears each converted mutation: its natural attack is
-        used, or its Armour Points stand against the evoker's attacks."""
+        used, or its Armour Points stand against the evoker's attacks. The
+        evoker carries the fixture characteristics, which a Fear points
+        talent's Will Power test rolls against."""
         tmp = ROOT / "tests" / "_recovered_mutant.json"
         count = 0
         try:
@@ -434,14 +436,15 @@ class KernelParity(unittest.TestCase):
                 # A recharging attack is locked after its use: one round.
                 rounds = 1 if fragment.get("abilities", {}).get(label, {}).get("recharge") else 3
                 with self.subTest(mutation=row["name"], book=row["book"]):
-                    logs = self.fight([copy.deepcopy(self.evoker), hob], [{"main": label}, {}], 0,
-                                      rounds=rounds)
+                    evoker = copy.deepcopy(self.evoker)
+                    evoker["card"]["characteristics"] = dict(CHARACTERISTICS)
+                    logs = self.fight([evoker, hob], [{"main": label}, {}], 0, rounds=rounds)
                     self.assertTrue(any(e.get("ability") == label for e in logs[0]["events"]),
                                     label)
                 count += 1
         finally:
             tmp.unlink(missing_ok=True)
-        self.assertEqual(count, 49)
+        self.assertEqual(count, 106)
 
 
 def invented(effect, fear="0"):
@@ -458,7 +461,7 @@ class MutationParser(unittest.TestCase):
                        "this horn. A successful hit deals SB-2 Damage.")
         self.assertEqual(m.parse_mutation(row),
                          dict(dr=0, attack=dict(strength_bonus=True, bonus=-2, per_gain=0),
-                              characteristics=[]))
+                              characteristics=[], fear=0))
         fragment, receipt = m.compile_row(row, **FIXTURE)
         self.assertEqual(fragment["abilities"]["Test Growth"]["effects"],
                          [dict(op="profile", accuracy=5, dice="1d10", bonus=1, multiplier=1,
@@ -482,12 +485,12 @@ class MutationParser(unittest.TestCase):
 
     def test_anything_else_is_a_gap(self):
         cases = {
-            "Gain 1 Armour Point to all locations.": ("1", "Fear points"),
+            "Gain 1 Armour Point to all locations.": ("5", "Fear and Terror tests"),
             "You may attack with this spur. It deals SB Damage and has the Precise Quality.":
                 ("0", "critical value modifier (Precise)"),
             "Increase your Attacks Characteristic by +1.": ("0", "secondary characteristic"),
             "Permanently halve your Agility Characteristic.": ("0", "halved, averaged or set"),
-            "Gain +1d10% to your Agility Characteristic.": ("2", "Fear points"),
+            "Gain +1d10% to your Agility Characteristic.": ("10", "Fear and Terror tests"),
             "You gain the Natural Weapons Talent. Your claws deal SB-1 Damage.":
                 ("0", "Natural Weapons talent with a stated damage"),
             "The ears turn a faint violet colour.": ("0", "descriptive"),
@@ -500,6 +503,20 @@ class MutationParser(unittest.TestCase):
                 with self.assertRaises(m.Unsupported) as caught:
                     m.parse_mutation(invented(effect, fear))
                 self.assertIn(gap, caught.exception.tag)
+
+    def test_fear_points_join_the_fragment(self):
+        # Tome of Corruption p.26: 1 Fear point, Menacing; 2, Unsettling.
+        row = invented("The ears turn a faint violet colour.", fear="1")
+        self.assertEqual(m.parse_mutation(row)["fear"], 1)
+        fragment, receipt = m.compile_row(row)
+        self.assertEqual(fragment, {"fear_points": 1})
+        self.assertEqual(receipt["fear_points"], 1)
+        sheet = m.apply_fragment({"abilities": {}}, fragment)
+        self.assertEqual(list(sheet["abilities"]), ["Fear points 1: Menacing"])
+        row = invented("Gain 1 Armour Point to all locations.", fear="2")
+        sheet = m.apply_fragment(sheet, m.compile_row(row)[0])
+        self.assertEqual(sorted(sheet["abilities"]), ["Fear points 3: Unsettling"])
+        self.assertEqual(sheet["dr"], 1)
 
     def test_natural_weapons_talent_is_a_hand_weapon(self):
         # vendor/wfrp2e-foundry/packs/talents.db:108 and weapons.db:18: SB damage.
