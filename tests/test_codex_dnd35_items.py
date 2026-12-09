@@ -142,6 +142,29 @@ class Table(unittest.TestCase):
         self.assertEqual(rules["Boulder (3 charges)"]["cost"], {"cx_bag_of_boulders": 3})
         self.assertEqual(rules["Boulder (3 charges)"]["effects"][0]["dice"], "4d6")
 
+    def test_skill_bonus_items_convert(self):
+        # The skill-modifier sweep (specs BATCH6): skill.<name>, check.<ability>
+        # and initiative modifiers the engine has had since #245.
+        mods = lambda rule: [(e["stat"], e["value"], e.get("bonus")) for e in rule["effects"]]
+        rules, _ = cx.compile_item("Warning", book="Magic Item Compendium")
+        self.assertEqual(mods(rules["Warning"]), [("initiative", 5, "insight")])
+        rules, _ = cx.compile_item("Armbands Of Might", book="Magic Item Compendium")
+        self.assertEqual(mods(rules["Armbands Of Might"]),
+                         [("check.str", 2, None), ("skill.climb", 2, None),
+                          ("skill.jump", 2, None), ("skill.swim", 2, None)])
+        rules, receipt = cx.compile_item("Brute Gauntlets", book="Magic Item Compendium")
+        self.assertEqual(rules["3 Charges"]["cost"], {"cx_brute_gauntlets": 3})
+        self.assertEqual(rules["3 Charges"]["time"], "swift")
+        self.assertEqual(mods(rules["3 Charges"])[0], ("check.str", 4, "morale"))
+        rules, _ = cx.compile_item("Elixir of Hiding", book="Dungeon Master's Guide v3.5")
+        hide, = rules["Elixir of Hiding"]["effects"]
+        self.assertEqual((hide["stat"], hide["value"], hide["turns"]), ("skill.hide", 10, 600))
+
+    def test_no_stale_skill_modifier_tag(self):
+        stale = [k for k, e in cx.table().items()
+                 if e.get("gap") == "needs primitive: skill modifier"]
+        self.assertEqual(stale, [])
+
     def test_report_matches_the_table(self):
         doc = (ROOT / "migration" / "CODEX_dnd35_items.md").read_text(encoding="utf8")
         start = doc.index("<!-- generated: python scripts/importers/codex_dnd35_items.py -->")
