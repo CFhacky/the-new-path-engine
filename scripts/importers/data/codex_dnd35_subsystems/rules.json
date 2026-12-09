@@ -2950,64 +2950,6 @@
    "telepathy"
   ]
  },
- "power|Expanded Psionics Handbook|Concealing Amorpha": {
-  "params": [
-   "level"
-  ],
-  "rule": {
-   "cost": {
-    "pp": 3
-   },
-   "effects": [
-    {
-     "group": "amorpha.phase",
-     "op": "mod",
-     "stat": "phase",
-     "turns": "{10*level}",
-     "until": "start",
-     "value": 20
-    }
-   ],
-   "manual": true,
-   "provokes": "cast a spell (1 action casting time)",
-   "time": "main"
-  },
-  "sha256": "cc2753e19e018099b65813484cffd1ce8fb079ec1b7be5acefb198997a3061f8",
-  "spell_level": 2,
-  "tags": [
-   "creation",
-   "metacreativity"
-  ]
- },
- "power|Expanded Psionics Handbook|Concealing Amorpha, Greater": {
-  "params": [
-   "level"
-  ],
-  "rule": {
-   "cost": {
-    "pp": 5
-   },
-   "effects": [
-    {
-     "group": "amorpha.phase",
-     "op": "mod",
-     "stat": "phase",
-     "turns": "{level}",
-     "until": "start",
-     "value": 50
-    }
-   ],
-   "manual": true,
-   "provokes": "cast a spell (1 action casting time)",
-   "time": "main"
-  },
-  "sha256": "27ae9c7999a07fc05f55c90353da3468fbb9bf9f28e922bd64ab1613fa1a3a68",
-  "spell_level": 3,
-  "tags": [
-   "creation",
-   "metacreativity"
-  ]
- },
  "power|Expanded Psionics Handbook|Crystals": {
   "params": [],
   "rule": {

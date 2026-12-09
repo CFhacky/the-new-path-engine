@@ -3713,40 +3713,6 @@
    "transmutation"
   ]
  },
- "spell|SRD 3.5|Blur": {
-  "sha256": "b4cf8a8eca6c4c324b4080e711bae1a2bf523a15a4dcac9c24c1246a2bea6ef4",
-  "spell_level": 2,
-  "rule": {
-   "time": "main",
-   "verbal": true,
-   "effects": [
-    {
-     "op": "mod",
-     "stat": "phase",
-     "value": 20,
-     "group": "codex.blur.phase",
-     "until": "end",
-     "turns": {
-      "$turns": {
-       "per": 1,
-       "every": 1,
-       "unit": 10
-      }
-     }
-    }
-   ]
-  },
-  "params": [
-   "level",
-   "spell_level",
-   "concentration",
-   "cost"
-  ],
-  "tags": [
-   "illusion",
-   "glamer"
-  ]
- },
  "spell|SRD 3.5|Break Enchantment": {
   "sha256": "e53a87c9414f4e38dc21b001bc20136952b22da0191c8caf65a8455c722f96c9",
   "spell_level": 4,
@@ -6269,16 +6235,6 @@
   "gap": "no combat effect: divination",
   "tags": [
    "abjuration"
-  ]
- },
- "spell|SRD 3.5|Incendiary Cloud": {
-  "sha256": "8f649aa2674d2a1c3f680a0735565dab4eef45fc360eda715efef2e373e8a28d",
-  "spell_level": 8,
-  "gap": "needs primitive: concealment inside an area",
-  "tags": [
-   "conjuration",
-   "creation",
-   "fire"
   ]
  },
  "spell|SRD 3.5|Inflict Critical Wounds": {
