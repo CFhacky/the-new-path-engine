@@ -172,11 +172,11 @@
   "sha256": "85ac04982c42b561b2929b80c415e4f2db2b52ec937d3089c572bdc1aa431e3d"
  },
  "maneuver|Tome of Battle|Giant Killing Style": {
-  "gap": "needs primitive: bonus conditioned on the opponent (alignment, size, footing, creature type)",
+  "gap": "needs primitive: attack and damage bonus against creatures larger than you (size condition)",
   "sha256": "f3b30f804ff2d16a94c439858ddffc104ed4727aca8f81651c3182c98f4d23fd"
  },
  "maneuver|Tome of Battle|Giant’s Stance": {
-  "gap": "needs primitive: reach or size change",
+  "gap": "needs primitive: weapon damage dice as one size larger",
   "sha256": "2377d9477bf3aee42e90fe3fa92ffbb4c71268ab10416eccb5e4a4e216d2eabe"
  },
  "maneuver|Tome of Battle|Girallon Windmill Flesh Rip": {
@@ -188,15 +188,15 @@
   "sha256": "cafd7f135e5cb72bdc8480ff53c6eab5eee621af656539c4522d00771cbea973"
  },
  "maneuver|Tome of Battle|Hearing the Air": {
-  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "gap": "needs primitive: a sense granted by an effect (blindsense 30 ft.); the +5 insight Listen bonus alone would drop the stance's main effect",
   "sha256": "933fd14dca656725d542e41d497942433a9c9d3c9cdd4d7b9471c4d8c964512c"
  },
  "maneuver|Tome of Battle|Holocaust Cloak": {
-  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "gap": "needs primitive: unlimited no-action retaliation damage when struck in melee (free hurt-window effects need a limit)",
   "sha256": "15f6ee6b3350d81cdeb8af944bb4b6f52e603978769abbc1143e18365bb8d2a3"
  },
  "maneuver|Tome of Battle|Hunter’s Sense": {
-  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "gap": "needs primitive: a sense granted by an effect (scent)",
   "sha256": "6f324785980ce682bef95c8b2c396d685ef51087d5d92fa7cbd36419156203a2"
  },
  "maneuver|Tome of Battle|Hydra Slaying Strike": {
@@ -212,7 +212,7 @@
   "sha256": "09db4de0e3a7fb6bfce65e364295c9f64e1749f52799154233757d8ea3a1a9d2"
  },
  "maneuver|Tome of Battle|Iron Bones": {
-  "gap": "needs primitive: temporary damage reduction",
+  "gap": "needs primitive: DR bypass (damage reduction 10/adamantine for 1 round when the attack hits; the DR-bypass ruling is pending)",
   "sha256": "093815721045420ab998736dbe028f27cc73d7c4b8b8630724df440666fa2d79"
  },
  "maneuver|Tome of Battle|Iron Guard’s Glare": {
@@ -283,10 +283,6 @@
   "gap": "needs primitive: trigger on an event the engine has no window for",
   "sha256": "de34f4403df62958685737408deb96d8297ba2a7c12dea83dc957c4c44aeffdb"
  },
- "maneuver|Tome of Battle|Roots of the Mountain": {
-  "gap": "needs primitive: temporary damage reduction",
-  "sha256": "3d9f4882eda9e169ddf28119c358034b184424b633fdbf419720b3959a40c940"
- },
  "maneuver|Tome of Battle|Salamander Charge": {
   "gap": "needs primitive: area of continuing damage (walls, zones)",
   "sha256": "eef105e590d2940e5fb11af051b6231352f4528ed2722e76b0ef735eac5c2b35"
@@ -304,7 +300,7 @@
   "sha256": "928e8d31daaeb0131c1cfcba6ce4f0cc1ba19fc4738f9527bf6061c3e09806b4"
  },
  "maneuver|Tome of Battle|Shadow Blade Technique": {
-  "gap": "needs primitive: reroll or fixed result for attacks and checks",
+  "gap": "needs primitive: roll two d20 for one attack and choose (the lower adds 1d6 cold)",
   "sha256": "29cdcfd0f7937c25761e0dc183c1b7ceab31a68e5a33d2fa6d5220700bb73cd4"
  },
  "maneuver|Tome of Battle|Shadow Blink": {
@@ -324,7 +320,7 @@
   "sha256": "4e3992b7cfb6a39dde1d9703ef28bac4291b10e72b6c53e2049f723f5c0d9321"
  },
  "maneuver|Tome of Battle|Shield Counter": {
-  "gap": "needs primitive: redirect an attack to another creature",
+  "gap": "needs primitive: immediate-action shield bash that makes the target's next attack miss",
   "sha256": "2d672986f847cfa6674b6e2c0ce28aa731c14015755767b59272c58911fe0e2c"
  },
  "maneuver|Tome of Battle|Shifting Defense": {
@@ -344,7 +340,7 @@
   "sha256": "c7eec53163d1e8e916b003c64c4bd31a4d687368d1b22196e8c5863b983b335e"
  },
  "maneuver|Tome of Battle|Step of the Dancing Moth": {
-  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "gap": "needs primitive: speed set by an effect (20 ft.) and ignoring terrain within 5 ft. of the ground",
   "sha256": "b061caaef1019627348e7d5a121de34b10bfdf55ec6dfb6ef53ed9337dcb61a1"
  },
  "maneuver|Tome of Battle|Step of the Wind": {
@@ -352,19 +348,15 @@
   "sha256": "773b5290756151dcb1cf209c6788906b8a237312855b709dc33900ffe9a8eb57"
  },
  "maneuver|Tome of Battle|Stone Bones": {
-  "gap": "needs primitive: temporary damage reduction",
+  "gap": "needs primitive: DR bypass (damage reduction 5/adamantine for 1 round when the attack hits; the DR-bypass ruling is pending)",
   "sha256": "492d9cac1fd2dec83cba36b80f713e3c07e271b60bbec2d0d0fe75384980ef51"
  },
- "maneuver|Tome of Battle|Stone Dragon’s Fury": {
-  "gap": "needs primitive: bonus conditioned on the opponent (alignment, size, footing, creature type)",
-  "sha256": "b6cea4fad841b368ada7488ab685321734f419f82c4f7ea5c7dd210bf53e9b75"
- },
  "maneuver|Tome of Battle|Stonefoot Stance": {
-  "gap": "needs primitive: bonus conditioned on the opponent (alignment, size, footing, creature type)",
+  "gap": "needs primitive: AC bonus against creatures larger than you (size condition); the +2 on Strength checks alone would drop it",
   "sha256": "c1facca4d45f3e1a2cd3f85a33e4660fcfe4025d474b1909e199318a817f2da6"
  },
  "maneuver|Tome of Battle|Strength of Stone": {
-  "gap": "needs primitive: critical-hit trigger or immunity",
+  "gap": "needs primitive: immunity to critical hits as an effect",
   "sha256": "7776eb1c9cf90015764dfe0480a7c8fd48068832728b8eb4350c5323afbe9e08"
  },
  "maneuver|Tome of Battle|Strike of Righteous Vitality": {
@@ -374,10 +366,6 @@
  "maneuver|Tome of Battle|Sudden Leap": {
   "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
   "sha256": "3df908f6fd6929eebe4f010c9c491ae4dc5de2d63931a53973c60f7d271066f7"
- },
- "maneuver|Tome of Battle|Supreme Blade Parry": {
-  "gap": "needs primitive: temporary damage reduction",
-  "sha256": "f5971845e1d679167336f0572cff2ce75e2c0c59fb3b489eb3911bdc11068243"
  },
  "maneuver|Tome of Battle|Swarm Tactics": {
   "gap": "needs primitive: allies (the effect only helps or targets allies)",
@@ -396,7 +384,7 @@
   "sha256": "2431120a09698221037efcd5d3105350ece768cd17a112efe6c08280e15ab738"
  },
  "maneuver|Tome of Battle|Thicket of Blades": {
-  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "gap": "needs primitive: attacks of opportunity on any movement, including a 5-foot step",
   "sha256": "57a5b5450d457d1468102bcdc2199a664b8edd920a0e677515e169af67e5565d"
  },
  "maneuver|Tome of Battle|Tornado Throw": {
@@ -424,7 +412,7 @@
   "sha256": "c2097fd3fdca28f017c20846ab86a3fb32cc65a4b3202d4c0eebb5b193904187"
  },
  "mystery|Tome of Magic (Shadow Magic)|Army of Shadow": {
-  "gap": "needs primitive: created or summoned creature",
+  "gap": "needs card: shadow elemental (the summon op needs the summoned creature's card)",
   "sha256": "58822c0c13d07bc912a840b3cce8e3ff18b0330f295f8e5e8c6e24f93b7cc9b9"
  },
  "mystery|Tome of Magic (Shadow Magic)|Arrow of Dusk": {
@@ -432,7 +420,7 @@
   "sha256": "f829a90d4063473fb920c1fe5ceadbb8acab06a64fdc353c37bd52ec95c66d35"
  },
  "mystery|Tome of Magic (Shadow Magic)|Aura of Shade": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: energy absorption pool (cold, 12 points per caster level) and an extra 1d6 cold on the subject's melee attacks",
   "sha256": "f1c92f33a16e7daf3e092d8f4ac6cc125119a6d7c633c0888990285056936095"
  },
  "mystery|Tome of Magic (Shadow Magic)|Bend Perspective": {
@@ -444,19 +432,19 @@
   "sha256": "b6834ae4611d5e34f67df7d30f2b207af64911d8d7c03a6ba281451f7760d19e"
  },
  "mystery|Tome of Magic (Shadow Magic)|Black Fire": {
-  "gap": "needs primitive: damage over time on every creature in an area",
+  "gap": "needs primitive: shapeable area of 5-ft. squares (the engine's persistent area is a radius)",
   "sha256": "d0a86e7ff8ae54eb947d0a46da71a7e4404f768864d88a87eb4653b6b8f0d508"
  },
  "mystery|Tome of Magic (Shadow Magic)|Bolster": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: temporary hit points",
   "sha256": "3ef2f2a51717122bd13c065a766aec7005058ce07277ea620d4c9c35c629494a"
  },
  "mystery|Tome of Magic (Shadow Magic)|Carpet of Shadow": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: difficult terrain as an effect",
   "sha256": "a0705d498c38d3a5ad43f594f5a12c8485efe8f9b6f6ccbd669d26e1555d5091"
  },
  "mystery|Tome of Magic (Shadow Magic)|Clinging Darkness": {
-  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "gap": "needs primitive: immobilized condition (Tome of Magic p.140) from an area save",
   "sha256": "9a54d29c33d8a4d05e6d8b1e3b4cbda9bd7ab973730db1c811473c7b74ac6716"
  },
  "mystery|Tome of Magic (Shadow Magic)|Congress of Shadows": {
@@ -464,24 +452,20 @@
   "sha256": "ceec7b7b91433a233bfcb8746fa5d14213e9d31ad9a4e28a0ac93fd924c7522b"
  },
  "mystery|Tome of Magic (Shadow Magic)|Consume Essence": {
-  "gap": "needs primitive: instant death, petrification or banishment",
+  "gap": "needs primitive: instant death (Will negates) and control of the risen creature",
   "sha256": "339fdbde5b8c36ae3b1297b1dc0a151ec2c8ef412d0aa2014b59ac728f5c9a2d"
  },
  "mystery|Tome of Magic (Shadow Magic)|Curtain of Shadows": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: wall effect (blocks line of sight; damage on passing through)",
   "sha256": "87c1ba984a9a6e7ccff809bc06dffa59117b6756564fab567c41c9130e63c11f"
  },
  "mystery|Tome of Magic (Shadow Magic)|Dark Air or Water": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: control water or control winds (the text defers to those spells)",
   "sha256": "cf5c5e5e059762787b44f18c1611399381b59012bff5471cae621d088ed8b640"
  },
  "mystery|Tome of Magic (Shadow Magic)|Dark Soul": {
   "gap": "needs primitive: charm, compulsion or mind control",
   "sha256": "de1599972460d8eb462bdb5207bbada7392f43d90aa784c7cb753ba808d5dc31"
- },
- "mystery|Tome of Magic (Shadow Magic)|Dusk and Dawn": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
-  "sha256": "cf0a683651d9c98b546b15cc83326064f3dc0d3b8cb6294c50b5e7ce0d748561"
  },
  "mystery|Tome of Magic (Shadow Magic)|Echo Spell": {
   "gap": "needs primitive: altering, copying or dispelling other spells",
@@ -512,11 +496,11 @@
   "sha256": "e9a30f46c1965f1bacf8df39a89f8951f9c3c4338359ef28fdfedc18baa01e7d"
  },
  "mystery|Tome of Magic (Shadow Magic)|Flicker": {
-  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "gap": "needs primitive: teleport as an immediate action (and a 50% miss chance on the one attack it answers)",
   "sha256": "bea8b354c7e5c1ee202928c978206aa683b04db1f399ad902696d2c0335457e3"
  },
  "mystery|Tome of Magic (Shadow Magic)|Flood of Shadow": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: a Spellcraft check to cast spells in an area",
   "sha256": "7eb3c8c8b1c0088eba38313ea0ef91f083554d0fe2fe7c2f3cdb43ef0f840806"
  },
  "mystery|Tome of Magic (Shadow Magic)|Languor": {
@@ -540,15 +524,15 @@
   "sha256": "a5d7000e9c3fde05de3474855b9e94e4b0bd3eeadf0f07a5853ecb81e82eb021"
  },
  "mystery|Tome of Magic (Shadow Magic)|Pass into Shadow": {
-  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "gap": "needs primitive: plane shift (escape, or banish a touched creature)",
   "sha256": "65b271b08f9bb4f86e01de9350f557c2e2def1f4c8199547c6304a4de401baae"
  },
  "mystery|Tome of Magic (Shadow Magic)|Piercing Sight": {
-  "gap": "needs primitive: divination or information",
+  "gap": "needs primitive: see invisibility and darkvision granted by an effect",
   "sha256": "354950a13a26ce296aaf9605c330e4d0df11e03286e22e477aa3499004c6fcd4"
  },
  "mystery|Tome of Magic (Shadow Magic)|Prison of Night": {
-  "gap": "needs primitive: instant death, petrification or banishment",
+  "gap": "needs primitive: imprisonment that blocks line of effect, with a save each round to escape (1d6 cold each round, 1d4 Con damage on a failed escape)",
   "sha256": "fd5a1183094d5a4387a3c25b4874b7f73c4fe8a956a0cb548a4b2b2eea4bab65"
  },
  "mystery|Tome of Magic (Shadow Magic)|Shadow Evocation": {
@@ -560,11 +544,11 @@
   "sha256": "912e151f53218374e42eb36708d20071d419c0b9069e61030a328d7aaef260f2"
  },
  "mystery|Tome of Magic (Shadow Magic)|Shadow Investiture": {
-  "gap": "needs primitive: altering, copying or dispelling other spells",
+  "gap": "needs primitive: energy resistance or immunity as an effect (cold 15; evasion and seeing in darkness ride with it)",
   "sha256": "5cde3866767b2ff68090b9ed1479f71f9ee692bb5652430715e14cdf25cd8c0f"
  },
  "mystery|Tome of Magic (Shadow Magic)|Shadow Plague": {
-  "gap": "needs primitive: damage over time on every creature in an area",
+  "gap": "source: the text defers to another spell's text (incendiary cloud, as cold)",
   "sha256": "f71f4f21e6ec045060fa6aa3f3f44c12287b946f57e9186896b3406b22602063"
  },
  "mystery|Tome of Magic (Shadow Magic)|Shadow Skin": {
@@ -576,15 +560,15 @@
   "sha256": "bb009688965a58d88ac83433b4bd0a611aa8785fbf07f7a85a9b6f1f27a1be07"
  },
  "mystery|Tome of Magic (Shadow Magic)|Shadow Surge": {
-  "gap": "needs primitive: instant death, petrification or banishment",
+  "gap": "needs primitive: charm, compulsion or mind control",
   "sha256": "a5218764459f2085575ced307d74933b9ca0f0ab609f333f23ff9a7f38853520"
  },
  "mystery|Tome of Magic (Shadow Magic)|Shadow Time": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: time stop",
   "sha256": "4673a60f797ae1b8bd1fa257b5776ce8365875a5a0d32ae695743eb8efe60eb9"
  },
  "mystery|Tome of Magic (Shadow Magic)|Shadow Vision": {
-  "gap": "needs primitive: divination or information",
+  "gap": "needs primitive: one saving throw gating several modifiers (-4 on attacks, saves and checks, and total concealment from the subject)",
   "sha256": "3a02ed5acf799f53b69dd3aa51c82787eabd21b3b3182052c053e67fc9d939b9"
  },
  "mystery|Tome of Magic (Shadow Magic)|Shadows Fade": {
@@ -596,16 +580,12 @@
   "sha256": "b7099bcc1e5d930255da7950c7ae7f9688660fc517de775b2d9193847622ba1c"
  },
  "mystery|Tome of Magic (Shadow Magic)|Sharp Shadows": {
-  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "gap": "needs primitive: unlimited no-action retaliation damage when struck in melee (free hurt-window effects need a limit)",
   "sha256": "542c1a4b68c337e877438ed0a349c89359de5ac00fa41db68348b5a7b4d00112"
  },
  "mystery|Tome of Magic (Shadow Magic)|Sight Eclipsed": {
-  "gap": "needs primitive: divination or information",
+  "gap": "needs primitive: skill, utility or out-of-combat benefit",
   "sha256": "ac5250db6e34bdad5b5068d95a69336f4779a12c12d663c89c84e7d937906821"
- },
- "mystery|Tome of Magic (Shadow Magic)|Sight Obscured": {
-  "gap": "needs primitive: miss chance on the target's own attacks",
-  "sha256": "4647f922515628794d8dd3600a879530477aca66519a8f3fe017c16ca250d47e"
  },
  "mystery|Tome of Magic (Shadow Magic)|Soul Puppet": {
   "gap": "needs primitive: charm, compulsion or mind control",
@@ -616,15 +596,15 @@
   "sha256": "4f0f5d40a2f6d1b1506c2354920fc259e9ed21f1847c71b1fe9d15602f50e875"
  },
  "mystery|Tome of Magic (Shadow Magic)|Summon Umbral Servant": {
-  "gap": "needs primitive: created or summoned creature",
+  "gap": "needs card: shadow elemental (the summon op needs the summoned creature's card)",
   "sha256": "bb38adb0d30b94315fcaf1f5a9105f17dcd72b8ca27e319a5c1ab3b9a270ab5d"
  },
  "mystery|Tome of Magic (Shadow Magic)|Tomb of Night": {
-  "gap": "needs primitive: instant death, petrification or banishment",
+  "gap": "needs primitive: imprisonment that blocks line of effect, with a save each round to escape (3d6 cold each round, a negative level on a failed escape)",
   "sha256": "a081dafb04d7254cf63c2d637f59b706737f5e927c5d93319ffed3653cedf824"
  },
  "mystery|Tome of Magic (Shadow Magic)|Truth Revealed": {
-  "gap": "needs primitive: divination or information",
+  "gap": "needs primitive: true seeing granted by an effect",
   "sha256": "f5362174c82b735966da025505e5ac77021e2ea2a8957b138b8e5ef4dbc8f886"
  },
  "mystery|Tome of Magic (Shadow Magic)|Umbral Body": {
@@ -648,7 +628,7 @@
   "sha256": "ff65bd1f0d858ff451c93e5855a4bebe42b0dc0aeeccaccf0b6075a1a78e8f13"
  },
  "mystery|Tome of Magic (Shadow Magic)|Voyage into Shadow": {
-  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
   "sha256": "6aaedd6c259c59113d233a3488ebfc230d0bb714bf682957b829136626b84571"
  },
  "mystery|Tome of Magic (Shadow Magic)|Warp Spell": {

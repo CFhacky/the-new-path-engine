@@ -6,15 +6,19 @@ spends one "mystery" use from the sheet's pool.
 """
 
 from .dsl import dazed, energy, gap, melee_touch, mod
-from .maneuvers import G_ABILITY, G_MOVE, G_TRIGGER, G_INCORPOREAL, G_MISS
+from .maneuvers import G_ABILITY, G_MOVE, G_INCORPOREAL
+from .maneuvers import G_RETALIATE, G_SAVE_MULTI
 from .powers import (G_UTILITY, G_CHARM, G_SUMMON, G_DEATH, G_INFO, G_FEAR, G_CONTINUING,
-                     G_INCOMPLETE)
+                     G_INCOMPLETE, G_TEMP_HP, G_ENERGY_RES)
 
 PROVOKES = "cast a spell (1 action casting time)"
 G_NONLETHAL = "needs primitive: nonlethal damage"
 G_REFERS = "source: the text defers to another spell's text"
 G_SPELLS = "needs primitive: altering, copying or dispelling other spells"
 G_SPLIT = "needs primitive: one damage roll split across two energy types"
+G_SKILL = "needs primitive: skill, utility or out-of-combat benefit"
+G_SHADOW_ELEMENTAL = "needs card: shadow elemental (the summon op needs the summoned creature's card)"
+G_PRISON = "needs primitive: imprisonment that blocks line of effect, with a save each round to escape"
 SR = "{level}"
 RL = "{level}"
 ML = "{10*level}"
@@ -49,35 +53,49 @@ T = {
     "Reflections of Things to Come": (
         mys(9, mod("ac", 4, turns=ML, until="end", group="insight.ac")),
         ["uncanny dodge", "+10 initiative", "discharge to make a hit miss"]),
+    "Dusk and Dawn": (mys(1, dict(op="area", target="other", center="self", radius=20,
+                                  rounds="{100*level}", tags=["shadowy"], effects=[])),
+                      ["a point in space within close range: centered on the caster",
+                       "creatures with darkvision see through the area normally",
+                       "lightening a dark area"]),
+    "Sight Obscured": mys(0, mod("skill.hide", 5, turns=RL, until="end", group="sight_obscured.hide"),
+                          mod("skill.sleight_of_hand", 5, turns=RL, until="end",
+                              group="sight_obscured.sleight_of_hand")),
     # Gaps
-    "Sight Eclipsed": gap(G_INFO), "Sharp Shadows": gap(G_TRIGGER),
-    "Carpet of Shadow": gap(G_UTILITY), "Black Fire": gap(G_CONTINUING),
-    "Clinging Darkness": gap(G_MOVE), "Voice of Shadow": gap("needs primitive: command (a one-word compulsion; Will negates) or a 1-round daze limited to undead and constructs, one version per casting"),
-    "Congress of Shadows": gap(G_UTILITY), "Flicker": gap(G_TRIGGER),
-    "Bend Perspective": gap(G_INFO), "Piercing Sight": gap(G_INFO),
-    "Dusk and Dawn": gap(G_UTILITY), "Shadow Skin": gap(G_INCOMPLETE),
+    "Sight Eclipsed": gap(G_SKILL), "Sharp Shadows": gap(G_RETALIATE),
+    "Carpet of Shadow": gap("needs primitive: difficult terrain as an effect"), "Black Fire": gap("needs primitive: shapeable area of 5-ft. squares (the engine's persistent area is a radius)"),
+    "Clinging Darkness": gap("needs primitive: immobilized condition (Tome of Magic p.140) from an area save"), "Voice of Shadow": gap("needs primitive: command (a one-word compulsion; Will negates) or a 1-round daze limited to undead and constructs, one version per casting"),
+    "Congress of Shadows": gap(G_UTILITY), "Flicker": gap("needs primitive: teleport as an immediate action (and a 50% miss chance on the one attack it answers)"),
+    "Bend Perspective": gap(G_INFO), "Piercing Sight": gap("needs primitive: see invisibility and darkvision granted by an effect"),
+    "Shadow Skin": gap(G_INCOMPLETE),
     "Life Fades": gap(G_NONLETHAL), "Flesh Fails": gap("needs primitive: touch attack without hit point damage (ability damage only)"),
     "Thoughts of Shadow": gap(G_ABILITY), "Afraid of the Dark": gap("needs primitive: halving rolled ability damage (Will half)"),
-    "Mystic Reflections": gap(G_INFO), "Sight Obscured": gap(G_MISS),
+    "Mystic Reflections": gap(G_INFO),
     "Arrow of Dusk": gap(G_NONLETHAL), "Black Candle": gap(G_UTILITY),
     "Liquid Night": gap(G_UTILITY), "Umbral Hand": gap(G_REFERS),
     "Widened Eyes": gap(G_INFO), "Warp Spell": gap(G_SPELLS), "Echo Spell": gap(G_SPELLS),
-    "Flood of Shadow": gap(G_UTILITY), "Bolster": gap(G_UTILITY),
-    "Languor": gap(G_REFERS), "Shadow Investiture": gap(G_SPELLS),
+    "Flood of Shadow": gap("needs primitive: a Spellcraft check to cast spells in an area"),
+    "Bolster": gap(G_TEMP_HP),
+    "Languor": gap(G_REFERS), "Shadow Investiture": gap(G_ENERGY_RES + " (cold 15; evasion and seeing in darkness ride with it)"),
     "Shadow Evocation": gap(G_SPELLS), "Feign Life": gap(G_SUMMON),
     "Shadow Evocation, Greater": gap(G_SPELLS), "Step into Shadow": gap(G_MOVE),
-    "Pass into Shadow": gap(G_MOVE), "Voyage into Shadow": gap(G_MOVE),
-    "Aura of Shade": gap(G_UTILITY), "Dark Air or Water": gap(G_UTILITY),
+    "Pass into Shadow": gap("needs primitive: plane shift (escape, or banish a touched creature)"),
+    "Voyage into Shadow": gap(G_UTILITY),
+    "Aura of Shade": gap("needs primitive: energy absorption pool (cold, 12 points per caster level) and an extra 1d6 cold on the subject's melee attacks"),
+    "Dark Air or Water": gap("needs primitive: control water or control winds (the text defers to those spells)"),
     "Shadow Storm": gap(G_SPLIT), "Shadows Fade": gap(G_SPELLS),
     "Unravel Dweomer": gap(G_SPELLS), "Shadows Fade, Greater": gap(G_SPELLS),
-    "Shadow Vision": gap(G_INFO), "Curtain of Shadows": gap(G_UTILITY),
+    "Shadow Vision": gap(G_SAVE_MULTI + " (-4 on attacks, saves and checks, and total concealment from the subject)"),
+    "Curtain of Shadows": gap("needs primitive: wall effect (blocks line of sight; damage on passing through)"),
     "Unveil": gap("needs primitive: end named conditions on a touched creature (ability damage, blinded, confused, dazed, dazzled, deafened, diseased, exhausted, fatigued, immobilized, nauseated, sickened, stunned, poisoned)"), "Life Fades, Greater": gap(G_NONLETHAL),
     "Flesh Fails, Greater": gap("needs primitive: one target per level in a spread"), "Ephemeral Storm": gap(G_DEATH),
     "Ephemeral Image": gap(G_SUMMON), "Umbral Body": gap(G_INCORPOREAL),
-    "Shadow Time": gap(G_UTILITY), "Prison of Night": gap(G_DEATH),
-    "Tomb of Night": gap(G_DEATH), "Consume Essence": gap(G_DEATH),
-    "Truth Revealed": gap(G_INFO), "Far Sight": gap(G_INFO), "Dark Soul": gap(G_CHARM),
-    "Soul Puppet": gap(G_CHARM), "Shadow Surge": gap(G_DEATH),
-    "Summon Umbral Servant": gap(G_SUMMON), "Shadow Plague": gap(G_CONTINUING),
-    "Army of Shadow": gap(G_SUMMON),
+    "Shadow Time": gap("needs primitive: time stop"), "Prison of Night": gap(G_PRISON + " (1d6 cold each round, 1d4 Con damage on a failed escape)"),
+    "Tomb of Night": gap(G_PRISON + " (3d6 cold each round, a negative level on a failed escape)"),
+    "Consume Essence": gap("needs primitive: instant death (Will negates) and control of the risen creature"),
+    "Truth Revealed": gap("needs primitive: true seeing granted by an effect"), "Far Sight": gap(G_INFO), "Dark Soul": gap(G_CHARM),
+    "Soul Puppet": gap(G_CHARM), "Shadow Surge": gap(G_CHARM),
+    "Summon Umbral Servant": gap(G_SHADOW_ELEMENTAL),
+    "Shadow Plague": gap(G_REFERS + " (incendiary cloud, as cold)"),
+    "Army of Shadow": gap(G_SHADOW_ELEMENTAL),
 }

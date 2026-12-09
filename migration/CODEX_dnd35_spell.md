@@ -86,49 +86,49 @@ the other subjects are listed under `omitted`.
 <!-- generated: python scripts/importers/codex_dnd35_spell.py --markdown -->
 | Family | Rows | Converted | Gap |
 |---|---:|---:|---:|
-| spell | 1753 | 144 | 1609 |
+| spell | 1753 | 151 | 1602 |
 | epic_spell | 64 | 0 | 64 |
 
 | Effect kind | Effects |
 |---|---:|
-| buff | 118 |
-| summon | 31 |
-| area | 7 |
+| buff | 123 |
+| summon | 32 |
+| area | 10 |
 | ray | 7 |
 | energy single | 7 |
+| energy cone | 6 |
 | heal | 6 |
 | energy burst | 6 |
 | debuff | 6 |
-| energy cone | 5 |
 | energy line | 5 |
 | cancel | 1 |
 | dot | 1 |
 
 | Gap | Rows |
 |---|---:|
-| no combat effect: utility | 113 |
+| no combat effect: utility | 108 |
 | no combat effect: divination | 59 |
-| needs primitive: compulsion | 51 |
+| needs primitive: compulsion | 49 |
 | needs primitive: wall (persistent area of effect) | 49 |
-| needs primitive: damage form outside the energy vocabulary | 45 |
+| needs primitive: damage form outside the energy vocabulary | 43 |
 | needs primitive: teleport | 37 |
-| needs primitive: dispel magic | 36 |
-| needs primitive: spell resistance grant | 29 |
-| needs primitive: blinded condition | 28 |
-| needs primitive: death effect | 28 |
-| needs primitive: ability score modifier | 27 |
+| needs primitive: dispel magic | 34 |
+| needs primitive: spell resistance grant | 28 |
+| needs primitive: death effect | 26 |
+| needs primitive: blinded condition | 25 |
 | needs primitive: polymorph | 24 |
-| needs primitive: illusion | 22 |
-| needs primitive: creature-type restriction | 22 |
-| needs primitive: damage reduction | 19 |
-| needs primitive: fear conditions | 19 |
+| needs primitive: illusion | 21 |
+| needs primitive: ability score modifier | 21 |
+| needs primitive: creature-type restriction | 19 |
 | needs primitive: triggered magic trap (glyph, symbol, sigil or snare) | 18 |
 | needs primitive: one save or SR roll for several effects | 17 |
+| needs primitive: damage reduction | 16 |
+| needs primitive: fear conditions | 16 |
 | needs primitive: healing another creature | 15 |
 | no combat effect: skill or ability check modifier | 15 |
 | needs primitive: spell resistance on a melee touch attack | 15 |
-| needs primitive: negative energy damage (heals undead) | 14 |
-| needs primitive: paralyzed condition | 13 |
+| needs primitive: negative energy damage (heals undead) | 13 |
 | needs primitive: conjured force effect attacking separately | 12 |
 | needs primitive: poison and disease | 12 |
+| needs primitive: paralyzed condition | 12 |
 <!-- end generated -->

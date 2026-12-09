@@ -1601,6 +1601,26 @@
   },
   "sha256": "cd97c6cb0ecccbe42e24e4c6a20da15e4e55e7d386aad7371b6e6e8db8e4e7fa"
  },
+ "maneuver|Tome of Battle|Roots of the Mountain": {
+  "omits": [
+   "+10 on checks to resist bull rush, overrun, trip and grapple",
+   "-10 on Tumble checks of creatures moving through your threatened area",
+   "the stance ends if you move more than 5 ft."
+  ],
+  "params": [],
+  "rule": {
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "until": "encounter",
+     "value": 2
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "3d9f4882eda9e169ddf28119c358034b184424b633fdbf419720b3959a40c940"
+ },
  "maneuver|Tome of Battle|Searing Charge": {
   "omits": [
    "flight while charging"
@@ -1806,6 +1826,47 @@
   },
   "sha256": "349352cc1ef713d0f1cd157f0b291a5046d23e288f1af1fa32ca0c7bf03b8087"
  },
+ "maneuver|Tome of Battle|Stone Dragon’s Fury": {
+  "omits": [
+   "objects and sunder",
+   "the extra 4d6 meets damage reduction apart from the weapon damage"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "on_hit": [
+      {
+       "kind": "physical",
+       "only": {
+        "types": [
+         "construct"
+        ]
+       },
+       "op": "energy",
+       "target": "other",
+       "value": "4d6"
+      }
+     ],
+     "op": "profile"
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "b6cea4fad841b368ada7488ab685321734f419f82c4f7ea5c7dd210bf53e9b75"
+ },
  "maneuver|Tome of Battle|Stone Vise": {
   "omits": [
    "speed 0 for 1 round on a failed save"
@@ -1911,6 +1972,25 @@
    "time": "main"
   },
   "sha256": "7210fe2317f66bb0e2fe4476b5c723a19cfe4f23aa35dcebe028a08d48a33086"
+ },
+ "maneuver|Tome of Battle|Supreme Blade Parry": {
+  "omits": [
+   "no damage reduction against an opponent that catches you flat-footed",
+   "the weapon proficiency requirement"
+  ],
+  "params": [],
+  "rule": {
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "until": "encounter",
+     "value": 5
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "f5971845e1d679167336f0572cff2ce75e2c0c59fb3b489eb3911bdc11068243"
  },
  "maneuver|Tome of Battle|Tactical Strike": {
   "omits": [
@@ -2267,6 +2347,39 @@
   "sha256": "f0ba632c57d472c0dc6864b7128c531b871d3bec67c3daba6d154327d95f5939",
   "spell_level": 1
  },
+ "mystery|Tome of Magic (Shadow Magic)|Dusk and Dawn": {
+  "omits": [
+   "a point in space within close range: centered on the caster",
+   "creatures with darkvision see through the area normally",
+   "lightening a dark area"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "mystery": 1
+   },
+   "effects": [
+    {
+     "center": "self",
+     "effects": [],
+     "op": "area",
+     "radius": 20,
+     "rounds": "{100*level}",
+     "tags": [
+      "shadowy"
+     ],
+     "target": "other"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "cf0a683651d9c98b546b15cc83326064f3dc0d3b8cb6294c50b5e7ce0d748561",
+  "spell_level": 1
+ },
  "mystery|Tome of Magic (Shadow Magic)|Killing Shadows": {
   "params": [
    "key",
@@ -2394,6 +2507,39 @@
    "time": "main"
   },
   "sha256": "da74814305c635a6f5218db58414c8a892301c8c3f362fd7c4e32d4e02598173",
+  "spell_level": 0
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Sight Obscured": {
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "mystery": 1
+   },
+   "effects": [
+    {
+     "group": "sight_obscured.hide",
+     "op": "mod",
+     "stat": "skill.hide",
+     "turns": "{level}",
+     "until": "end",
+     "value": 5
+    },
+    {
+     "group": "sight_obscured.sleight_of_hand",
+     "op": "mod",
+     "stat": "skill.sleight_of_hand",
+     "turns": "{level}",
+     "until": "end",
+     "value": 5
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "4647f922515628794d8dd3600a879530477aca66519a8f3fe017c16ca250d47e",
   "spell_level": 0
  },
  "mystery|Tome of Magic (Shadow Magic)|Umbral Touch": {

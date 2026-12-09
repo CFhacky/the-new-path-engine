@@ -366,7 +366,7 @@
  "spell|Complete Champion|Bleed": {
   "sha256": "851f9151c1be729eb378c919b57f9dd048cc8356364fa2ffdcdf14b614d57f96",
   "spell_level": 4,
-  "gap": "needs primitive: ability damage triggered by each later piercing or slashing hit",
+  "gap": "needs primitive: Constitution damage on each later piercing or slashing hit",
   "tags": [
    "necromancy"
   ]
@@ -374,7 +374,7 @@
  "spell|Complete Champion|Body Ward": {
   "sha256": "1e70a804d597a4c67a5476cb659ccc66c557ecd2fa1baad14d2ca98dd6ce641b",
   "spell_level": 2,
-  "gap": "needs primitive: ward that absorbs ability damage",
+  "gap": "needs primitive: absorbing ability damage",
   "tags": [
    "abjuration"
   ]
@@ -990,7 +990,7 @@
  "spell|Complete Mage|Bigby'S Slapping Hand": {
   "sha256": "a1f3e81d65605813d630e87eeed83d30bd51f35cf0e7e7422f53926e0187a39c",
   "spell_level": 2,
-  "gap": "needs primitive: illusion",
+  "gap": "needs primitive: forcing a creature to provoke attacks of opportunity (Concentration DC 20 negates)",
   "tags": [
    "evocation",
    "force"
@@ -999,7 +999,7 @@
  "spell|Complete Mage|Blackrot": {
   "sha256": "c88df30c8e93cfb93501df147dbd0494e4514175417c65b21db6d8ddd12470b4",
   "spell_level": 2,
-  "gap": "needs primitive: creature-type restriction",
+  "gap": "needs primitive: melee touch attack that only lays damage over time (plant creatures only)",
   "tags": [
    "necromancy"
   ]
@@ -1069,10 +1069,46 @@
  "spell|Complete Mage|Caustic Smoke": {
   "sha256": "04275c89b06ccc9066be3ccb1f03787ed7ffaf932e6310f2a593cfeea8b86467",
   "spell_level": 3,
-  "gap": "needs primitive: a penalty that lasts while inside an area and 2 rounds after",
   "tags": [
    "conjuration",
    "creation"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "area",
+     "target": "other",
+     "center": "other",
+     "radius": 20,
+     "max_range": {
+      "$range": "medium"
+     },
+     "rounds": 5,
+     "tags": [
+      "obscuring"
+     ],
+     "effects": [
+      {
+       "op": "energy",
+       "target": "other",
+       "value": "1d6",
+       "kind": "acid"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "-5 on attacks, Search and Spot inside and 2 rounds after (Fort negates)",
+   "blinded 1 round by acid from another effect inside (Fort negates)"
+  ],
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Complete Mage|Channeled Lifetheft": {
@@ -2570,11 +2606,51 @@
  "spell|Dragon Magic|Burst Of Glacial Wrath": {
   "sha256": "300cad175efc166974bb4a6375b19985dedd8df802681d99ec5dd58290f23b98",
   "spell_level": 9,
-  "gap": "needs primitive: death effect",
   "tags": [
    "evocation",
    "transmutation",
    "cold"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "needs_sight": true,
+   "effects": [
+    {
+     "op": "energy",
+     "value": {
+      "$dice": {
+       "n": {
+        "$per": {
+         "per": 1,
+         "every": 1,
+         "max": 25
+        }
+       },
+       "d": 6
+      }
+     },
+     "kind": "cold",
+     "target": "other",
+     "save": "fort",
+     "dc": "$dc",
+     "half": true,
+     "sr": true,
+     "cl": "$level",
+     "cone": 30
+    }
+   ]
+  },
+  "omitted": [
+   "at -1 hit points or fewer a living target turns to ice instead of dying",
+   "the learner's cold resistance 5 (a sheet trait)"
+  ],
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "dc"
   ]
  },
  "spell|Dragon Magic|Call Of The Twilight Defender": {
@@ -2613,7 +2689,7 @@
  "spell|Dragon Magic|Channel The Dragon": {
   "sha256": "320eb9fa5122aca99595497add264c19c98cb185e03ad2b061282c0f074a540a",
   "spell_level": 7,
-  "gap": "needs primitive: paralyzed condition",
+  "gap": "needs primitive: granted breath weapon for a duration (recharge 1d4 rounds) and a chosen defensive ability",
   "tags": [
    "transmutation"
   ]
@@ -3826,7 +3902,7 @@
  "spell|SRD 3.5|Banishment": {
   "sha256": "79e09271e3c68b9182c6042dbce20dbb3dcfad6ce74d55ca46e1eaa74f7960a3",
   "spell_level": 6,
-  "gap": "needs primitive: fear conditions",
+  "gap": "needs primitive: banishment of extraplanar creatures to their home planes (2 HD per caster level)",
   "tags": [
    "abjuration"
   ]
@@ -3860,10 +3936,61 @@
  "spell|SRD 3.5|Black Tentacles": {
   "sha256": "d39c56350b5347d7bc06fe9a99917de1161d5de70855fd7b16145b3174596702",
   "spell_level": 4,
-  "gap": "needs primitive: physical spell damage",
   "tags": [
    "conjuration",
    "creation"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "area",
+     "target": "other",
+     "center": "other",
+     "radius": 20,
+     "max_range": {
+      "$range": "medium"
+     },
+     "rounds": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "enter": "each",
+     "effects": [
+      {
+       "op": "entangle",
+       "target": "other",
+       "grapple": {
+        "$per": {
+         "per": 1,
+         "every": 1,
+         "base": 8
+        }
+       },
+       "pulse": {
+        "op": "energy",
+        "target": "other",
+        "value": "1d6+4",
+        "kind": "physical"
+       },
+       "group": "codex.black_tentacles"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "half speed through the area for creatures the tentacles do not hold"
+  ],
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|SRD 3.5|Blade Barrier": {
@@ -3932,7 +4059,7 @@
  "spell|SRD 3.5|Bless Weapon": {
   "sha256": "933e56538178c0662c3f939d2ee078426918667e91eb3a69ea4660e09d3cbf90",
   "spell_level": 1,
-  "gap": "needs primitive: damage reduction",
+  "gap": "needs primitive: good and magic against evil foes' DR; auto-confirmed crits on evil foes (DR-bypass ruling pending)",
   "tags": [
    "transmutation"
   ]
@@ -3940,7 +4067,7 @@
  "spell|SRD 3.5|Blight": {
   "sha256": "c994cfeab879ffcd1519850ef13122469c122372ea351f9c9aed35d3907e99e5",
   "spell_level": 4,
-  "gap": "needs primitive: creature-type restriction",
+  "gap": "needs primitive: melee touch attack whose damage allows a Fortitude save for half (plant creatures only)",
   "tags": [
    "necromancy"
   ]
@@ -4019,7 +4146,7 @@
  "spell|SRD 3.5|Calm Animals": {
   "sha256": "fdbb29a074acdd14115cc5470d29baed85dccd052dc13e18370ab239934856d9",
   "spell_level": 1,
-  "gap": "needs primitive: creature-type restriction",
+  "gap": "needs primitive: pacification (subjects do not attack)",
   "tags": [
    "enchantment",
    "compulsion",
@@ -4029,7 +4156,7 @@
  "spell|SRD 3.5|Calm Emotions": {
   "sha256": "1a9219151a10dd1c299917b2f7796ab1a653349ab3b544246a3f65c0abc695b5",
   "spell_level": 2,
-  "gap": "needs primitive: fear conditions",
+  "gap": "needs primitive: pacification (no violent actions) and suppression of morale bonuses and fear",
   "tags": [
    "enchantment",
    "compulsion",
@@ -4134,9 +4261,35 @@
  "spell|SRD 3.5|Changestaff": {
   "sha256": "54e88fa78def1b7f34873d06156f0fa95c8311a95aa6574755a35ebabb15bfb0",
   "spell_level": 7,
-  "gap": "needs primitive: compulsion",
   "tags": [
    "transmutation"
+  ],
+  "cast_rounds": 1,
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "summon",
+     "duration": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 600
+      }
+     }
+    }
+   ]
+  },
+  "omitted": [
+   "the staff-treant is the encounter's creature (it fights as a treant)",
+   "the staff is destroyed if the staff-treant drops to 0 hit points"
+  ],
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|SRD 3.5|Chaos Hammer": {
@@ -4191,7 +4344,7 @@
  "spell|SRD 3.5|Chill Metal": {
   "sha256": "e9e016a9045e4f9dc843830ad357cfe241122c25c66e9eff1d1c3b2546c0728d",
   "spell_level": 2,
-  "gap": "needs primitive: dispel magic",
+  "gap": "needs primitive: round-by-round damage from chilled metal equipment",
   "tags": [
    "transmutation",
    "cold"
@@ -4200,7 +4353,7 @@
  "spell|SRD 3.5|Chill Touch": {
   "sha256": "9106deb3e5d085bbf647499ec8b13b425352d2df4b4a7614d9e281d35cfc305c",
   "spell_level": 1,
-  "gap": "needs primitive: negative energy damage (heals undead)",
+  "gap": "needs primitive: spell resistance on a melee touch attack; one charge per caster level of touches",
   "tags": [
    "necromancy"
   ]
@@ -10226,7 +10379,7 @@
  "spell|Spell Compendium|Aura Of Glory": {
   "sha256": "4ffa195e56d0d3908baa1f789cac3324fa5dd8e577d9cd5f260b999f7bf42f18",
   "spell_level": 2,
-  "gap": "needs primitive: fear conditions",
+  "gap": "needs primitive: fear conditions (removes fear effects from allies)",
   "tags": [
    "transmutation"
   ]
@@ -10244,9 +10397,68 @@
  "spell|Spell Compendium|Aura Of Vitality": {
   "sha256": "6cd4fa62a3fe40a9a9201fe240813508a4f743a5ef5d373707e6fd0029cb3cd4",
   "spell_level": 7,
-  "gap": "needs primitive: ability score modifier",
   "tags": [
    "transmutation"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "str",
+     "value": 4,
+     "group": "codex.aura_of_vitality.str",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "morale"
+    },
+    {
+     "op": "mod",
+     "stat": "dex",
+     "value": 4,
+     "group": "codex.aura_of_vitality.dex",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "morale"
+    },
+    {
+     "op": "mod",
+     "stat": "con",
+     "value": 4,
+     "group": "codex.aura_of_vitality.con",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "morale"
+    }
+   ]
+  },
+  "omitted": [
+   "the other subjects (one creature/3 levels; the caster is one)"
+  ],
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Avascular Mass": {
@@ -10345,7 +10557,7 @@
  "spell|Spell Compendium|Backbiter": {
   "sha256": "de9af083134c6b150cc01065ac77134fcee68c8507812b3779a7436091ab1475",
   "spell_level": 1,
-  "gap": "needs primitive: damage reduction",
+  "gap": "needs primitive: a weapon's next melee attack strikes its own wielder",
   "tags": [
    "necromancy"
   ]
@@ -10398,7 +10610,7 @@
  "spell|Spell Compendium|Baleful Transposition": {
   "sha256": "29b443b5228b8c83af92c0679ca3af2da170506c0c7948afb58efbad76ea90db",
   "spell_level": 2,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: swapping two creatures' positions",
   "tags": [
    "conjuration",
    "teleportation"
@@ -10469,7 +10681,7 @@
  "spell|Spell Compendium|Beastland Ferocity": {
   "sha256": "a35a276784691ad2f76ad0341a5069a1fbc9db545a010d3027a6d1b84651f4d2",
   "spell_level": 1,
-  "gap": "needs primitive: death effect",
+  "gap": "needs primitive: fighting on while disabled or dying, with a +4 Strength bonus between -1 and -9 hit points",
   "tags": [
    "enchantment",
    "compulsion",
@@ -10497,7 +10709,7 @@
  "spell|Spell Compendium|Benign Transposition": {
   "sha256": "a7dbb16d1c2621fc04b150c65c67e903faa90bf9c1334695848ce3eba14f6a0c",
   "spell_level": 1,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: swapping two creatures' positions",
   "tags": [
    "conjuration",
    "teleportation"
@@ -10506,7 +10718,7 @@
  "spell|Spell Compendium|Bestow Curse, Greater": {
   "sha256": "f4733976018591ffcc7d6e0bd06968e92c635e56c3565c711d5e6ce454bc98da",
   "spell_level": 7,
-  "gap": "needs primitive: dispel magic",
+  "gap": "needs primitive: one save or SR roll for several effects (a chosen curse)",
   "tags": [
    "necromancy"
   ]
@@ -10531,7 +10743,7 @@
  "spell|Spell Compendium|Bite Of The Werebear": {
   "sha256": "377a1d1b6fe84ba0328fb4df73bbc8f6a9035efbd13f0b411b6efda2398b1a5e",
   "spell_level": 6,
-  "gap": "needs primitive: ability score modifier",
+  "gap": "needs primitive: granted natural attacks for a duration (with ability score and natural armor bonuses)",
   "tags": [
    "transmutation"
   ]
@@ -10539,7 +10751,7 @@
  "spell|Spell Compendium|Bite Of The Wereboar": {
   "sha256": "3e203e6e86126285b7c172d58e0b88f0906708e00795f72ee7d435a4c92978c8",
   "spell_level": 4,
-  "gap": "needs primitive: ability score modifier",
+  "gap": "needs primitive: granted natural attacks for a duration (with ability score and natural armor bonuses)",
   "tags": [
    "transmutation"
   ]
@@ -10547,7 +10759,7 @@
  "spell|Spell Compendium|Bite Of The Wererat": {
   "sha256": "57ca5d6289f086f4ea6056c8d729ca9fc5bfc2119798b8d66120c859d2a8cc3f",
   "spell_level": 2,
-  "gap": "needs primitive: ability score modifier",
+  "gap": "needs primitive: granted natural attacks for a duration (with ability score and natural armor bonuses)",
   "tags": [
    "transmutation"
   ]
@@ -10555,7 +10767,7 @@
  "spell|Spell Compendium|Bite Of The Weretiger": {
   "sha256": "51e92c8a759e3b6fcf5f442d5a4135b547e9e5d7ce1a86299b9352b17bd52011",
   "spell_level": 5,
-  "gap": "needs primitive: ability score modifier",
+  "gap": "needs primitive: granted natural attacks for a duration (with ability score and natural armor bonuses)",
   "tags": [
    "transmutation"
   ]
@@ -10563,7 +10775,7 @@
  "spell|Spell Compendium|Bite Of The Werewolf": {
   "sha256": "c9b9227d17bfc9d873a774a27b2bc91fc1325b451ff439458551228869b118df",
   "spell_level": 3,
-  "gap": "needs primitive: ability score modifier",
+  "gap": "needs primitive: granted natural attacks for a duration (with ability score and natural armor bonuses)",
   "tags": [
    "transmutation"
   ]
@@ -10580,7 +10792,7 @@
  "spell|Spell Compendium|Blackfire": {
   "sha256": "e02d06fcd29ec0ace8257e2a063514ac7840ef83f6a276e495fec04de48c715c",
   "spell_level": 8,
-  "gap": "needs primitive: ability damage each round (a damage-over-time record on an ability score)",
+  "gap": "needs primitive: repeated Constitution damage with nausea each round, spreading to adjacent creatures",
   "tags": [
    "necromancy",
    "evil"
@@ -10589,7 +10801,7 @@
  "spell|Spell Compendium|Blacklight": {
   "sha256": "48ed1a8c460c8da47566ac66294a0075b745b3fcf4dbc9014fafe557577aeafa",
   "spell_level": 3,
-  "gap": "source: text belongs to another entry",
+  "gap": "needs primitive: total darkness only the caster sees through",
   "tags": [
    "evocation",
    "darkness"
@@ -10606,9 +10818,54 @@
  "spell|Spell Compendium|Blade Thirst": {
   "sha256": "384d8635781ebd8763538557ec74d09c5e731ee56f3435934e4cf7760b34fb32",
   "spell_level": 3,
-  "gap": "no combat effect: utility",
   "tags": [
    "transmutation"
+  ],
+  "rule": {
+   "time": "swift",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "accuracy",
+     "value": 3,
+     "group": "codex.blade_thirst.accuracy",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "enhancement"
+    },
+    {
+     "op": "mod",
+     "stat": "bonus",
+     "value": 3,
+     "group": "codex.blade_thirst.bonus",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "enhancement"
+    }
+   ]
+  },
+  "omitted": [
+   "only a slashing weapon (not checked)",
+   "the weapon sheds torchlight"
+  ],
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Blades Of Fire": {
@@ -10642,7 +10899,7 @@
  "spell|Spell Compendium|Bless Weapon, Swift": {
   "sha256": "2d7c706adc7dfd5fec91c9aa01f66d842f79393ba90fa030b453d11c016a8b7f",
   "spell_level": 1,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: good and magic against evil foes' DR; auto-confirmed crits on evil foes (DR-bypass ruling pending)",
   "tags": [
    "transmutation"
   ]
@@ -10658,7 +10915,7 @@
  "spell|Spell Compendium|Blessing Of Bahamut": {
   "sha256": "39a1f7633b888a2a126565d41497b972478038cd27c89d120a648f71bfffc3e7",
   "spell_level": 3,
-  "gap": "needs primitive: damage reduction",
+  "gap": "needs primitive: damage reduction 10/magic (DR-bypass ruling pending)",
   "tags": [
    "abjuration",
    "good"
@@ -10684,7 +10941,7 @@
  "spell|Spell Compendium|Blindsight": {
   "sha256": "9651431d36ec575b1a32dd31091ac23ad373e74f0df72a5597fe5241cd6376c7",
   "spell_level": 3,
-  "gap": "needs primitive: blinded condition",
+  "gap": "needs primitive: granted blindsight (30 ft.)",
   "tags": [
    "transmutation"
   ]
@@ -10692,7 +10949,7 @@
  "spell|Spell Compendium|Blindsight, Greater": {
   "sha256": "65478ff889ec56bac8e515f9785e3f9ec40010b16913ef457b57b129add72a3f",
   "spell_level": 4,
-  "gap": "needs primitive: blinded condition",
+  "gap": "needs primitive: granted blindsight (60 ft.)",
   "tags": [
    "transmutation"
   ]
@@ -10708,11 +10965,57 @@
  "spell|Spell Compendium|Blistering Radiance": {
   "sha256": "d8ac488ff347a7823b3e9ee591f9659c5264e3ede00ea570efc27f17a9df950e",
   "spell_level": 4,
-  "gap": "needs primitive: one SR roll for several effects (dazzled and fire)",
   "tags": [
    "evocation",
    "fire",
    "light"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "area",
+     "target": "other",
+     "center": "other",
+     "radius": 50,
+     "max_range": {
+      "$range": "long"
+     },
+     "rounds": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "effects": [
+      {
+       "op": "energy",
+       "target": "other",
+       "value": "2d6",
+       "kind": "fire",
+       "save": "fort",
+       "dc": "$dc",
+       "half": true,
+       "sr": true,
+       "cl": "$level"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "sighted creatures in the area are dazzled (no save)",
+   "damage to objects",
+   "countering or dispelling darkness spells"
+  ],
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "dc"
   ]
  },
  "spell|Spell Compendium|Blood Sirocco": {
@@ -10726,7 +11029,7 @@
  "spell|Spell Compendium|Blood To Water": {
   "sha256": "b590c788291aa2a873ef2d75b46c905e61decc4da11641fb4c4b0bb272ea1116",
   "spell_level": 7,
-  "gap": "needs primitive: halving rolled ability damage; up to five targets",
+  "gap": "needs primitive: Constitution damage halved on a successful save",
   "tags": [
    "necromancy",
    "water"
@@ -10735,7 +11038,7 @@
  "spell|Spell Compendium|Blood Wind": {
   "sha256": "fee85b2732865fc711386a67ca016d07287de8b8f17d98c252a4cd32c3e944f9",
   "spell_level": 1,
-  "gap": "needs primitive: compulsion",
+  "gap": "needs primitive: melee attacks made at range (20-ft. range increment)",
   "tags": [
    "evocation"
   ]
@@ -10778,7 +11081,7 @@
  "spell|Spell Compendium|Body Harmonic": {
   "sha256": "3ff5a406dc3939c3bb1f9966c94ec0390ec172a0e866abbdf8f8276dbb7492fb",
   "spell_level": 5,
-  "gap": "needs primitive: ability damage each round (a damage-over-time record on an ability score)",
+  "gap": "needs primitive: concentration-sustained ability damage to a different ability each round",
   "tags": [
    "transmutation"
   ]
@@ -10917,7 +11220,7 @@
  "spell|Spell Compendium|Breath Flare": {
   "sha256": "2a26474b08fa57fd202855475dd303a5b72a380631da64591e37c4802a3f6db4",
   "spell_level": 1,
-  "gap": "needs primitive: damage form outside the energy vocabulary",
+  "gap": "needs primitive: breath weapon modification",
   "tags": [
    "transmutation",
    "light"
@@ -10966,7 +11269,7 @@
  "spell|Spell Compendium|Brilliant Blade": {
   "sha256": "292e7b1ab6ee59205859f824dd210d022baee242a1ca1a50b52f0e18a15d41a3",
   "spell_level": 6,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: brilliant energy (attacks ignore armor and shield bonuses to AC)",
   "tags": [
    "transmutation"
   ]
@@ -11238,7 +11541,7 @@
  "spell|Spell Compendium|Chain Of Eyes": {
   "sha256": "f96316b60504765d6b3e2915214a724c1c2459580bbec26787bb730122e4d476",
   "spell_level": 2,
-  "gap": "needs primitive: spell resistance grant",
+  "gap": "no combat effect: a sensor that sees through another creature's eyes",
   "tags": [
    "divination"
   ]
@@ -11262,7 +11565,7 @@
  "spell|Spell Compendium|Checkmate’S Light": {
   "sha256": "fdcba85e6267caf48a09ebe63759f96b319370622da213734ecb031b49697473",
   "spell_level": 2,
-  "gap": "needs primitive: save bonus against a descriptor",
+  "gap": "needs primitive: weapon counts as lawful against DR; fear save bonus in its light (DR-bypass ruling pending)",
   "tags": [
    "evocation",
    "lawful"
@@ -11402,7 +11705,7 @@
  "spell|Spell Compendium|Cloak Of Dark Power": {
   "sha256": "e9580b435df9cf159645a134576a47c137bf809916a333a40b677143d9992670",
   "spell_level": 1,
-  "gap": "needs primitive: blinded condition",
+  "gap": "needs primitive: save bonus against a descriptor (light and darkness)",
   "tags": [
    "abjuration"
   ]
@@ -11410,7 +11713,7 @@
  "spell|Spell Compendium|Cloak Of The Sea": {
   "sha256": "9187dc8e255a0d3cb22909b00e32b7554819568cb3bfaf6b2ad1cab73cddf0b5",
   "spell_level": 5,
-  "gap": "needs primitive: damage form outside the energy vocabulary",
+  "gap": "needs primitive: underwater environment (blur and freedom of movement only underwater)",
   "tags": [
    "transmutation"
   ]

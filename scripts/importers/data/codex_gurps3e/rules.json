@@ -4520,7 +4520,7 @@
   "sha256": "455ec89b19037cdf77ff41024f99165be40b0abe04d1cadd729af5d182bd180a"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Dancing Shield": {
-  "gap": "needs primitive: enchantment (item creation)",
+  "gap": "needs primitive: animated item acting on its own (an enchanted shield blocks two attacks a turn at skill 16, Speed 5)",
   "sha256": "92d4962f71a876e1b7e10bc92e9431d118309696178e4ef2ff2b1c60219b85e1"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Decapitation": {
@@ -4528,11 +4528,11 @@
   "sha256": "18538d23d3c08ea7f750f5fd197b890ddd65a8a880237808e0fdd9d208fc1868"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Defending Shield": {
-  "gap": "needs primitive: enchantment (item creation)",
+  "gap": "needs primitive: enchantment (item creation, +1 to +3 to Block with the shield)",
   "sha256": "8e2f3a4790f47443d067b1325dd569ac48a40114a04fc9ea9f5fb22b060536e7"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Defending Weapon": {
-  "gap": "needs primitive: enchantment (item creation)",
+  "gap": "needs primitive: enchantment (item creation, +1 to +3 to Parry with the weapon)",
   "sha256": "7e4f2031c4f973e52c43c66707e04b6006caeb8bb5608a33bdb7366b826aff97"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Deflect Missile": {
@@ -4611,7 +4611,7 @@
   "sha256": "3348994cd8901a872bd90313a44dbdc87ac6996548be170115b0348a7cae28f4"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Duplicate": {
-  "gap": "needs primitive: casting time that varies with the energy or subject (fixed multi-second casting is supported)",
+  "gap": "source: no combat rule in the text (copies a held object, as Create Object)",
   "sha256": "45492935d23cd6af43eb8b3e8b5f4df5c65b84deaacda0fa71325dc67856275f"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Earth to Water": {
@@ -4648,7 +4648,7 @@
   }
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Effigy": {
-  "gap": "needs primitive: enchantment (item creation)",
+  "gap": "needs primitive: redirection of hostile spells to an object (the effigy rolls against its caster's skill)",
   "sha256": "276630f527faf8c4013e1e2605d826ad1c6b4ce2edd415778a0b4768e4ee8711"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Electric Armor": {
@@ -4780,11 +4780,11 @@
   "sha256": "9892051d9ae870419a0d7df6784f35dc02f8518bc4a2728d56cc9be4aa0ac384"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Gauntness": {
-  "gap": "needs primitive: GURPS attribute modifier",
+  "gap": "needs primitive: girth level change (the Skinny disadvantage; armor and clothing hang loose for DX -2)",
   "sha256": "407dcf327800ef911ff62d086d96e2f3a1d060f52af099d20cecb50bd349bdd5"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Ghost Weapon": {
-  "gap": "needs primitive: enchantment (item creation)",
+  "gap": "needs primitive: enchantment (item creation, the weapon strikes insubstantial beings)",
   "sha256": "f5d87010fed7e3fe5ce3200e871e108910fe6e2969755654068015f1fdcf3bee"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Glib Tongue": {
@@ -4812,7 +4812,7 @@
   "sha256": "d88edd32ea9fc60eda5e4c8c8f335acf573948013f696ad7668674a079a7f4ca"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Hair Growth": {
-  "gap": "needs primitive: duration in seconds (no GURPS second to engine turn mapping)",
+  "gap": "source: no combat rule in the text (hair and nails grow fast, hampering only if left unchecked, no modifier stated)",
   "sha256": "6761c67498d23dc939bd607da1040d5477d538b73ecb20446fba8c01d63d5909"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Haircut": {
@@ -4848,7 +4848,7 @@
   "sha256": "249edfcb37a4db4995ac13bce034b0a9185c71a5228ffb78353c4a7c6349e8ec"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Homunculus": {
-  "gap": "needs primitive: enchantment (item creation)",
+  "gap": "needs primitive: spells cast from a remote point (the caster's spirit in a homunculus)",
   "sha256": "c4ca8c1b5326f75771888da70952eeca63c04266a680d3b155848e540acd563e"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Hunger": {
@@ -4928,7 +4928,7 @@
   "sha256": "2671bec29396211826ab9a5ed650a051c7396946e9067a53749dd85346dabf63"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Leak": {
-  "gap": "needs primitive: enchantment (item creation)",
+  "gap": "source: no combat rule in the text (a container loses its contents)",
   "sha256": "137f946e2e09a174dc87516660161cf93cca07b45693d238046d84be8f1326af"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Lend Power/TL": {
@@ -4982,7 +4982,7 @@
   "sha256": "02043cb82c3f29a85be3bb5f5ced56723c21838959c90a69a1f93e5bea15d9ef"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Lure": {
-  "gap": "needs primitive: forced movement away from the caster",
+  "gap": "needs primitive: forced movement toward a hex (the area's center, resisted by IQ)",
   "sha256": "e951c709b92a7a076fd5e3954d913206df75a9187bf88e312366d465a57bbdef"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Machine Control/TL": {
@@ -5010,7 +5010,7 @@
   "sha256": "1beac31314cefb28fd437a59ac2da6ff4f29c4b0e3134642446fa76d6dd22af0"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Maintain Spell": {
-  "gap": "needs primitive: casting time that varies with the energy or subject (fixed multi-second casting is supported)",
+  "gap": "source: no combat rule in the text (an energy pool that maintains another spell)",
   "sha256": "c786eccaaa7cec39f9cfb73c3ae663ea21a4434cf1e740008b79da42e5042336"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Malefice": {
@@ -5022,7 +5022,7 @@
   "sha256": "ef1bcb13daaf02a47c0f9651d90b26137a679e3dffc019fe320329cf48314124"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Manastone": {
-  "gap": "needs primitive: enchantment (item creation)",
+  "gap": "source: no combat rule in the text (a Powerstone that does not recharge)",
   "sha256": "821dde8ffd96e6180fecae23e48ed2f42554da8be976007fc7a13b6ce03dd492"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Mapmaker": {
@@ -6336,7 +6336,7 @@
   "sha256": "ed84406b731c85e97b08b480e453c6a77de2bd28fcf8c79eb9a92e71223728c7"
  },
  "gurps3e_spell|GURPS Magic (3e)|Create Object": {
-  "gap": "needs primitive: casting time that varies with the energy or subject (fixed multi-second casting is supported)",
+  "gap": "source: no combat rule in the text (creates an ordinary object such as a robe, a sword or a cup, never magical or living)",
   "sha256": "5125cca6099f8c290ecb978d6a9b1fe02a56d10c9ee37c7d42e7bbeda827001d"
  },
  "gurps3e_spell|GURPS Magic (3e)|Create Plant": {
@@ -6348,7 +6348,7 @@
   "sha256": "0541dd53129bcd5644195a383828a9e656f903b1b6387e207687e3b837bbdae6"
  },
  "gurps3e_spell|GURPS Magic (3e)|Create Warrior": {
-  "gap": "needs primitive: summoned or created ally",
+  "gap": "needs primitive: summoned or created ally (IQ 10, ST, DX and HT 12, skill 16 with one weapon, created unarmed and unarmored, 1 minute)",
   "sha256": "2d59da803a05c79243aa4659430400fca250235d319bdd0470455bf4a1448d64"
  },
  "gurps3e_spell|GURPS Magic (3e)|Create Water": {
@@ -6356,11 +6356,11 @@
   "sha256": "eb5a4160cf3e3253bd41438fa7f5b2ea18c5da401ec5da542092946985b7bc38"
  },
  "gurps3e_spell|GURPS Magic (3e)|Crystal Ball": {
-  "gap": "needs primitive: enchantment (item creation)",
+  "gap": "source: no combat rule in the text (enchants a crystal ball for divination)",
   "sha256": "76e60c1108264b19c4fa00dd9b575f18b7b41f5837ceec7c0756d7d91e3623b8"
  },
  "gurps3e_spell|GURPS Magic (3e)|Cure Disease": {
-  "gap": "needs primitive: casting time that varies with the energy or subject (fixed multi-second casting is supported)",
+  "gap": "source: no combat rule in the text (kills one type of disease organism, cast over 10 minutes)",
   "sha256": "3e10a8029a63d6e0b34b73a65d1ecae050a069c6d85f400adb5bd13a01366540"
  },
  "gurps3e_spell|GURPS Magic (3e)|Curse": {
@@ -6372,7 +6372,7 @@
   "sha256": "c726e2274c180c8bc6e8d8cf4c5e521ca06a4c9d721c6a00c2a0eeefb42d042b"
  },
  "gurps3e_spell|GURPS Magic (3e)|Dancing Weapon": {
-  "gap": "needs primitive: enchantment (item creation)",
+  "gap": "needs primitive: animated item acting on its own (an enchanted weapon attacks at skill 15, Speed 5, ST equal to the spell's power)",
   "sha256": "d290a0fe3b7261f7c029166b8e1793a6918decf9511fc668037eee70f2ac783f"
  },
  "gurps3e_spell|GURPS Magic (3e)|Dark Vision": {
@@ -6400,7 +6400,7 @@
   "sha256": "295a1a9ca8002c1a27a796abe8c3f5b49eaf27e53a982a59158e26c8ca9fc71e"
  },
  "gurps3e_spell|GURPS Magic (3e)|Deflect": {
-  "gap": "needs primitive: enchantment (item creation)",
+  "gap": "needs primitive: enchantment (item creation, PD +1 to +5 on the item)",
   "sha256": "9b1a2c0c7b791814e3f45a514c862f46361c874e355f8d861300317b2a44a973"
  },
  "gurps3e_spell|GURPS Magic (3e)|Dehydrate": {
@@ -6456,7 +6456,7 @@
   "sha256": "98951eddb4b4171960090da7e5ce154b387c40278c249961172d73e3644b3d1b"
  },
  "gurps3e_spell|GURPS Magic (3e)|Drunkenness": {
-  "gap": "needs primitive: GURPS attribute modifier",
+  "gap": "needs primitive: GURPS attribute modifier (IQ and DX, -1 per energy point, maximum 5; no approved conversion to the d20 ability-score modifier)",
   "sha256": "8ff9b65e32953c2bd7c1eb00fcb0e43ed2a520aa4dc312b246bc7e6f385f894e"
  },
  "gurps3e_spell|GURPS Magic (3e)|Dye": {
@@ -6488,7 +6488,7 @@
   "sha256": "da29f97b34bbbcace3e00e5e1c298e6b28015730f6a35ad99f97473f5d248aad"
  },
  "gurps3e_spell|GURPS Magic (3e)|Enchant": {
-  "gap": "needs primitive: enchantment (item creation)",
+  "gap": "source: no combat rule in the text (the base enchantment spell, setting the roll for enchanting items)",
   "sha256": "91d2ca6e57cb70f5193b7396e31e27f403ea6a4fa5dfa4994e82788b5438b1b6"
  },
  "gurps3e_spell|GURPS Magic (3e)|Enslave": {
@@ -6674,7 +6674,7 @@
   "sha256": "5bf6be298cb7f7fa678df30cf5e8ee7938b94861ab610464fc307c00098c5ffa"
  },
  "gurps3e_spell|GURPS Magic (3e)|Fortify": {
-  "gap": "needs primitive: enchantment (item creation)",
+  "gap": "needs primitive: enchantment (item creation, DR +1 to +5 on the item)",
   "sha256": "dc42edd38deb47a93491381995ffcb66de4dfca78fcc1cc3f4b2b0aea914759b"
  },
  "gurps3e_spell|GURPS Magic (3e)|Freeze": {
@@ -6734,7 +6734,7 @@
   "sha256": "5a9baa79be55af8327447e6d5f799fd095ffb7b10c66eb7b2163908650ac3cd2"
  },
  "gurps3e_spell|GURPS Magic (3e)|Golem": {
-  "gap": "needs primitive: enchantment (item creation)",
+  "gap": "needs primitive: summoned or created ally (a golem; its attributes by type are on p. M116, not in this row)",
   "sha256": "04f1e82a6d9627fe11391f2a2cbd8f5bce261a0be04876a84550e0107739c291"
  },
  "gurps3e_spell|GURPS Magic (3e)|Great Geas": {
@@ -6844,7 +6844,7 @@
   "sha256": "0b659ce58f0068c775484584ad6584dc9a3215e6df97ac355212208f53a8e879"
  },
  "gurps3e_spell|GURPS Magic (3e)|Heat": {
-  "gap": "needs primitive: casting time that varies with the energy or subject (fixed multi-second casting is supported)",
+  "gap": "source: no combat rule in the text (heats an object over minutes, as a forge)",
   "sha256": "9fbfd31013eefc9bda0422350adc9ffb837a819b06abf1d4846394425593790e"
  },
  "gurps3e_spell|GURPS Magic (3e)|Hex": {
@@ -6864,7 +6864,7 @@
   "sha256": "b4cde74708bc36f51f5bd2463f21d66a9cf125a333c6ba81bbe9e5856aa9a0ae"
  },
  "gurps3e_spell|GURPS Magic (3e)|Hideaway": {
-  "gap": "needs primitive: enchantment (item creation)",
+  "gap": "source: no combat rule in the text (makes a container larger inside)",
   "sha256": "887273970d43e235951cae82a571df44ae1901dabfc2de9d105efddaaafad294"
  },
  "gurps3e_spell|GURPS Magic (3e)|Hinder": {
@@ -7059,15 +7059,15 @@
   "sha256": "c35efdb4335207b04ef2bf6ffa20e0887adadb609af4d527749fe53ac32060cb"
  },
  "gurps3e_spell|GURPS Magic (3e)|Keen Ears": {
-  "gap": "source: no combat rule in the text (utility spell)",
+  "gap": "needs primitive: sense roll modifier",
   "sha256": "e861eb5f56002fba587dd8a5cc27accf8bd00e5f8365482a2f47a452e4a70d10"
  },
  "gurps3e_spell|GURPS Magic (3e)|Keen Eyes": {
-  "gap": "source: no combat rule in the text (utility spell)",
+  "gap": "needs primitive: sense roll modifier",
   "sha256": "1e3036b09c21aa61aba4ecd2f6491abddd82e91cab4dabb4a09cffad6f8560ec"
  },
  "gurps3e_spell|GURPS Magic (3e)|Keen Nose": {
-  "gap": "source: no combat rule in the text (utility spell)",
+  "gap": "needs primitive: sense roll modifier",
   "sha256": "d3d6a1bc93884247a5ec0038bc85e4ff7c1df2fcad6c039246cdbe41408fb442"
  },
  "gurps3e_spell|GURPS Magic (3e)|Knots": {
@@ -7099,7 +7099,7 @@
   "sha256": "44ba3df5ec7bcf9e0d27b31e5671ec3e0ba13e7fc6889dbbc0dcb2bad10eb980"
  },
  "gurps3e_spell|GURPS Magic (3e)|Lesser Wish": {
-  "gap": "needs primitive: enchantment (item creation)",
+  "gap": "needs primitive: die-roll override (the wearer sets one roll's result)",
   "sha256": "79e1d1ef13b32743f7b4cc180ff0b78aefa11d1284fbc85e9d495826bd996c53"
  },
  "gurps3e_spell|GURPS Magic (3e)|Levitation": {
@@ -7111,11 +7111,11 @@
   "sha256": "da5f431c8643cd55edca5449b29f46b11acc9bfa54e73bad004f55eaa4fa9628"
  },
  "gurps3e_spell|GURPS Magic (3e)|Light Jet": {
-  "gap": "needs primitive: blinding on a failed HT roll",
+  "gap": "needs primitive: GURPS attribute modifier (DX -4 on the next turn, then -1 for the combat, from a beam aimed at the face in darkness; no approved conversion to the d20 ability-score modifier)",
   "sha256": "5cdf564d2bdf0bb08f67c04f45fd7090b84f6ccbe2d14ff46c5841165dd63c8d"
  },
  "gurps3e_spell|GURPS Magic (3e)|Lighten": {
-  "gap": "needs primitive: enchantment (item creation)",
+  "gap": "source: no combat rule in the text (armor or a shield weighs less when worn)",
   "sha256": "00d69bcac283c019c0c1ff222c1dd98e5ab44aea716c9c0c977e26ca01ad1eec"
  },
  "gurps3e_spell|GURPS Magic (3e)|Lighten Burden": {
@@ -7150,15 +7150,15 @@
   }
  },
  "gurps3e_spell|GURPS Magic (3e)|Limit": {
-  "gap": "needs primitive: enchantment (item creation)",
+  "gap": "source: no combat rule in the text (restricts an enchanted item to chosen users)",
   "sha256": "58a12c43e8548de19ca17d74c7c62d8995d1b2c829df15d435276358eb418d28"
  },
  "gurps3e_spell|GURPS Magic (3e)|Link": {
-  "gap": "needs primitive: enchantment (item creation)",
+  "gap": "source: no combat rule in the text (ties an item's spells to a trigger, described under Meta-Spells)",
   "sha256": "151d2d3366e9df66f3205f3f3207f7ad8795ca86a24a27db4b7b74978977b04c"
  },
  "gurps3e_spell|GURPS Magic (3e)|Lockmaster": {
-  "gap": "needs primitive: resistance by another spell's skill",
+  "gap": "source: no combat rule in the text (opens locks)",
   "sha256": "401450ac71fa640559952142ebc733b53a367330270e7982b7445502ef81916b"
  },
  "gurps3e_spell|GURPS Magic (3e)|Locksmith": {
@@ -7166,7 +7166,7 @@
   "sha256": "4c1052850103f6f1e2920f7ee16fb48af2bc47a9b008f2e7d748757bcacbda19"
  },
  "gurps3e_spell|GURPS Magic (3e)|Loyal Sword": {
-  "gap": "needs primitive: enchantment (item creation)",
+  "gap": "needs primitive: weapon returning to the owner's hand (Quick-Drawn when dropped, a thrown weapon returns at Move 12)",
   "sha256": "02998e98cb91245b23b1c7db1282d89414ab46a4349c79723e62fea412eb52a6"
  },
  "gurps3e_spell|GURPS Magic (3e)|Loyalty": {

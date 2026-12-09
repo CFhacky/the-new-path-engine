@@ -4801,6 +4801,50 @@
    "the lunar eclipse form (Wisdom save, necrotic, frightened) is not compiled: the rule is the full moon form"
   ]
  },
+ "dnd5e_spell|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Mystic Lash": {
+  "sha256": "1df402cca94be03ee4151c0b0c0af8bae31a81fb6fc753363c4b2af9c707b993",
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "verbal": true,
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$attack",
+     "dice": "$damage",
+     "bonus": 0,
+     "damage_kind": "electricity",
+     "fury": false,
+     "ranged": false
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "attack",
+    "input": "attack"
+   },
+   {
+    "name": "damage",
+    "input": "slot_level",
+    "dice": "d10",
+    "steps": [
+     7
+    ],
+    "plus": 2,
+    "scale": 2
+   }
+  ],
+  "activation": "spell",
+  "scope": "melee spell attack against one target within 10 feet when the whip appears: 4d10 lightning (6d10 with a 7th-level or higher slot)",
+  "needs_cost": true,
+  "spell_level": 5,
+  "omitted": [
+   "stunned until the start of the caster's next turn on a failed Constitution save (needs primitive: stunned condition)",
+   "repeating the attack as an action each turn while concentration lasts (needs primitive: conjured weapon over a duration)",
+   "10-foot reach"
+  ]
+ },
  "dnd5e_spell|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Varalla’s Shadow Missile": {
   "sha256": "61b03ae493ebdb6086a5dad71cf5d146546adb6dec71df2cb6193d01bbe18aab",
   "rule": {
@@ -5300,6 +5344,39 @@
    "disadvantage on the target's next save against a spell"
   ]
  },
+ "dnd5e_spell|Diabolical Designs (5e, 3pp)|Infernal Rebuke": {
+  "sha256": "8dd1f6a0e9ca07382d3aea3e1299adac6a2c7e0218685e39ca3db57dab8c61d5",
+  "rule": {
+   "time": "hurt",
+   "prepared": true,
+   "verbal": true,
+   "effects": [
+    {
+     "op": "energy",
+     "value": "$mod",
+     "kind": "fire",
+     "target": "other",
+     "save": "ref",
+     "dc": "$dc"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "dc",
+    "input": "dc"
+   },
+   {
+    "name": "mod",
+    "input": "mod"
+   }
+  ],
+  "activation": "spell",
+  "scope": "reaction to taking damage: the creature that dealt it takes fire damage equal to the caster's spellcasting ability modifier unless it makes a Dexterity save",
+  "needs_cost": true,
+  "spell_level": 0,
+  "omitted": []
+ },
  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Infernal Shield": {
   "sha256": "8b542a2999dca3dace1fec43be01079c5d5c7502b002b56faf08741215ddfa25",
   "rule": {
@@ -5322,6 +5399,83 @@
   "omitted": [
    "the +2 AC lasts until the start of the caster's next turn (the rule applies it to the triggering attack only)",
    "1d6 fire to a creature within 5 feet that hits with a melee attack"
+  ]
+ },
+ "dnd5e_spell|Diabolical Designs (5e, 3pp)|Lesser Soul Leech": {
+  "sha256": "92a4f6d83243906ca8c7aa38a47e6e7858a4ef350d46cd933585ad93a9ccd832",
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "verbal": true,
+   "effects": [
+    {
+     "op": "energy",
+     "value": "$damage",
+     "kind": "necrotic",
+     "target": "other",
+     "save": "fort",
+     "dc": "$dc",
+     "half": true,
+     "max_range": 30
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "dc",
+    "input": "dc"
+   },
+   {
+    "name": "damage",
+    "input": "slot_level",
+    "dice": "d10"
+   }
+  ],
+  "activation": "spell",
+  "scope": "single enemy in range: 2d10 necrotic (+1d10 per slot above 2nd), Constitution save for half",
+  "needs_cost": true,
+  "spell_level": 2,
+  "omitted": [
+   "the caster regains hit points equal to half the damage dealt on a failed save (needs primitive: healing equal to damage dealt)"
+  ]
+ },
+ "dnd5e_spell|Diabolical Designs (5e, 3pp)|Unholy Dominion": {
+  "sha256": "b4df5b0618284295edd8acedc8165972f02cfedbd9e44fbe087b271f08a5e9bb",
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "verbal": true,
+   "needs_sight": true,
+   "effects": [
+    {
+     "op": "area",
+     "target": "other",
+     "center": "other",
+     "max_range": 60,
+     "radius": 120,
+     "rounds": 10,
+     "pulse": "occupant",
+     "effects": [
+      {
+       "op": "energy",
+       "value": "4d6",
+       "kind": "fire",
+       "target": "other"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [],
+  "activation": "spell",
+  "scope": "Hellfire Wreath form: 120-foot radius on a point in range for 1 minute; each enemy starting its turn inside takes 4d6 fire",
+  "needs_cost": true,
+  "spell_level": 8,
+  "omitted": [
+   "Wisdom save each turn or disadvantage on saving throws and attack rolls (needs primitive: advantage or disadvantage)",
+   "the Abyssal Terror, Soul Drain and Chains of Despair forms are not compiled: the rule is the Hellfire Wreath form",
+   "a second form with a 9th-level slot",
+   "concentration"
   ]
  },
  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Call the Stars": {
@@ -5356,6 +5510,46 @@
   "spell_level": 5,
   "omitted": [
    "the second and third star fragments (each needs a different target)"
+  ]
+ },
+ "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Riposte": {
+  "sha256": "285dc0d7e0b745bf3147f5cdbc6ad5211aaac299a93b17fe8c9124e3db7b4f25",
+  "rule": {
+   "time": "hurt",
+   "prepared": true,
+   "verbal": true,
+   "effects": [
+    {
+     "op": "energy",
+     "value": "$damage",
+     "kind": "force",
+     "target": "other",
+     "save": "ref",
+     "dc": "$dc",
+     "half": true,
+     "max_range": 60
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "dc",
+    "input": "dc"
+   },
+   {
+    "name": "damage",
+    "input": "slot_level",
+    "times": 3,
+    "plus": 2,
+    "dice": "d4"
+   }
+  ],
+  "activation": "spell",
+  "scope": "reaction after being hit: the attacker takes 5d4 force (+3d4 per slot above 1st), Dexterity save for half",
+  "needs_cost": true,
+  "spell_level": 1,
+  "omitted": [
+   "the trigger is being hit by an attack; the rule fires when the caster takes damage"
   ]
  },
  "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Tasha's Mind Whip": {

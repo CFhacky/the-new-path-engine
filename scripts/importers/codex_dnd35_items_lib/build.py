@@ -132,6 +132,10 @@ def property_rule(prop):
     if prop.get("unarmed"):
         effect.update(dice="$dice", power_category="unarmed")
         effect.pop("ranged")
+    if prop.get("damage"):
+        # A flat amount on every hit: the wielder's damage bonus plus it.
+        effect["bonus"] = "$bonus"
+    effect.update(copy.deepcopy(prop.get("profile", {})))
     return dict(time="main", effects=[effect])
 
 
@@ -380,6 +384,8 @@ def compile_row(row, spec):
         if prop.get("unarmed"):
             defaults = dict(attack=5, dice="1d3", damage_bonus=2, critical=20, multiplier=2)
         params.update(defaults)
+        if prop.get("damage"):
+            derive["bonus"] = ("damage_bonus", prop["damage"])
         if any(k == "$kind" for k, _ in prop.get("riders", [])):
             params["kind"] = "fire"
             for e in rules[name]["effects"]:
