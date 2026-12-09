@@ -223,8 +223,12 @@ def build(rows):
             if not full:
                 gaps[k] = "source: no full text in the export"
                 continue
+            if (r["fam"], r["name"]) in translations.VERDICTS:
+                gaps[k] = translations.VERDICTS[(r["fam"], r["name"])]
+                continue
             try:
-                card = statblock.creature_card(r, slug_name=names[k])
+                card = statblock.creature_card(r, slug_name=names[k],
+                                               hand=translations.CREATURES.get(r["name"]))
             except statblock.Unsupported as exc:
                 gaps[k] = exc.tag
                 continue
@@ -239,7 +243,9 @@ def build(rows):
                             omitted=item.get("omitted", []))
             continue
         tag = (gcs or {}).get("tag")
-        if r["fam"] == "gurps_spell":
+        if (r["fam"], r["name"]) in translations.VERDICTS:
+            gaps[k] = translations.VERDICTS[(r["fam"], r["name"])]
+        elif r["fam"] == "gurps_spell":
             gaps[k] = spell_gap(r)
         elif r["fam"] == "gurps_trait":
             gaps[k] = trait_gap(r, tag)
