@@ -168,7 +168,7 @@ class Compile(unittest.TestCase):
     def test_effect_validation(self):
         for e, ok in (({"count": 1}, True), ({"count": "1d4+1"}, True), ({"concentration": 0}, True),
                       ({"count": 0}, False), ({"count": "lots"}, False), ({"concentration": -1}, False),
-                      ({"count": True}, False)):
+                      ({"count": True}, False), ({"count": "1d4-5"}, False), ({"count": "2d4-1"}, True)):
             with self.subTest(e=e):
                 effect = dict(op="summon", duration=3, **e)
                 if ok:
@@ -347,7 +347,7 @@ class Kernel(unittest.TestCase):
     def test_summon_effects_outside_the_shape_are_refused(self):
         state = scene(caster(SM3, 3), 0, rats=2)
         state["tape"], state["cursor"] = [], 0
-        for bad in ({"count": 0}, {"count": "lots"}, {"concentration": -1}, {"until": 3}):
+        for bad in ({"count": 0}, {"count": "lots"}, {"count": "1d4-5"}, {"concentration": -1}, {"until": 3}):
             body = copy.deepcopy(state)
             body["sheets"][0]["rules"]["Summon Monster III"]["effects"][0].update(bad)
             with self.subTest(bad=bad), bridge.native(self.exe, "simulation"), \

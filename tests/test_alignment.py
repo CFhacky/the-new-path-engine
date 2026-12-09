@@ -2,7 +2,9 @@
 
 A card may record its alignment, ``"alignment": "chaotic_evil"``: one of the
 nine names of OpenTemple's Alignment enum (vendor/opentemple/Core/Systems/D20/
-Alignment.cs:14-22), lower-cased. A card whose source gives none has none.
+Alignment.cs:14-22), lower-cased, or 5e's "unaligned". A card whose source
+gives none has none. A sheet's own alignment field ("LE", "lawful evil") is
+read into those names (sheets.card_alignment).
 
 The creature-type gate's matches (``only``, ``except``, ``by_type`` branches)
 also take ``"alignments"``: any of lawful, chaotic, good, evil, the four flags
@@ -20,9 +22,10 @@ arm HolySmite.cs:44-60 rolls 1d6 per caster level for.
   1571-1586): +2d6 on a hit when the victim's alignment has the evil flag, a
   profile ``by_type`` branch chosen before the attack roll.
 
-A target card without ``alignment`` facing an alignment test is refused with
-the same ValueError by the reference and the kernel; a card without ``type``
-is not asked for one by an alignment-only filter.
+A target card without ``alignment``, or "unaligned", is neutral on both axes:
+it sets none of the four flags, so it takes the neutral arm (as true_neutral)
+on the reference and the kernel alike. A card without ``type`` is not asked
+for one by an alignment-only filter.
 """
 
 import copy
@@ -171,11 +174,27 @@ class Reference(unittest.TestCase):
             self.assertGreaterEqual(len(log["dice"]), len(plain["dice"]))
         self.assertTrue(hit)
 
-    def test_unaligned_target_refused(self):
+    def test_no_alignment_and_unaligned_are_neutral(self):
         for spell in SPELLS:
-            with self.subTest(spell), self.assertRaisesRegex(
-                    ValueError, "alignment filter needs the target's alignment"):
-                r.step(duel(SPELLS[spell], (HUMAN, None), 0), dict(main="Cast0"))
+            for seed in range(3):
+                _, neutral = self.cast(spell, (HUMAN, "true_neutral"), seed)
+                for alignment in (None, "unaligned"):
+                    with self.subTest(spell, alignment=alignment, seed=seed):
+                        _, log = self.cast(spell, (HUMAN, alignment), seed)
+                        self.assertEqual(dumps(log["events"]), dumps(neutral["events"]))
+
+    def test_sheet_alignment_fields(self):
+        import sheets
+        for text, want in (("LE", "lawful_evil"), ("lawful evil", "lawful_evil"),
+                           ("Always neutral", "true_neutral"), ("unaligned", "unaligned"),
+                           ("chaotic_good", "chaotic_good"), ("any alignment", None)):
+            self.assertEqual(sheets.card_alignment(text), want, text)
+        import characters
+        ed = ROOT / "examples" / "characters" / "editions"
+        for stem, layout in (("pf1-hobgoblin", "pf1-statblock"), ("srd51-hobgoblin", "srd51-creature")):
+            report = characters.compile_files([ed / f"{stem}.json"], ed / f"{stem}.overlay.json",
+                                              ed / f"{layout}.layout.json")
+            self.assertEqual(report["card"]["alignment"], "lawful_evil", stem)
 
     def test_parts_asked_for_separately(self):
         # An alignment-only filter does not need a type; a type-only one
@@ -214,11 +233,19 @@ class Kernel(unittest.TestCase):
         self.same(duel(WRATH, (None, "chaotic_evil"), 1), dict(main="Cast0"))
         self.same(duel(TYPE_ONLY, (OUTSIDER, None), 1), dict(main="Cast0"))
 
+    def test_no_alignment_and_unaligned_match(self):
+        """A target without an alignment, or unaligned, takes the neutral arm
+        on both engines."""
+        for spell, effect in SPELLS.items():
+            for target in ((HUMAN, None), (HUMAN, "unaligned"), (OUTSIDER, None)):
+                for seed in range(4):
+                    with self.subTest(spell, target=target, seed=seed):
+                        log = self.same(duel(effect, target, seed), dict(main="Cast0"))
+                        self.assertFalse(events(log, "by_type"))
+
     def test_refusals_alike(self):
         for spell, target, text in (
-                ("Smite", (HUMAN, None), "alignment filter needs the target's alignment"),
-                ("Holy", (HUMAN, None), "alignment filter needs the target's alignment"),
-                ("Smite", (None, "chaotic_evil"), "creature type filter needs the target's creature type")):
+                ("Smite", (None, "chaotic_evil"), "creature type filter needs the target's creature type"),):
             state = duel(SPELLS[spell], target, 0)
             with self.subTest(spell, target=target), bridge.native(self.exe):
                 with self.assertRaises(ValueError) as python:

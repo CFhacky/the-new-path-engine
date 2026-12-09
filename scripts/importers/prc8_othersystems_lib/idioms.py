@@ -96,7 +96,7 @@ GAP_TAGS = {
     "EffectDispelMagicBest": "dispel magic",
 }
 CONDITIONS = {
-    "EffectStunned", "EffectDazed", "EffectParalyze", "EffectCutsceneParalyze", "EffectFrightened",
+    "EffectStunned", "EffectParalyze", "EffectCutsceneParalyze", "EffectFrightened",
     "EffectBlindness", "EffectDeaf", "EffectConfused", "EffectCharmed", "EffectDominated",
     "EffectCutsceneDominated", "EffectSleep", "EffectEntangle", "EffectPetrify",
     "EffectCutsceneImmobilize", "EffectTurned", "EffectCurse",
@@ -197,6 +197,10 @@ def mods_of(ctor, args):
         if stat is None:
             raise Unsupported("ability score modifier", str(_name(arg(0))))
         return [(stat, sign * integer(arg(1), "ability modifier"))]
+    if ctor == "EffectDazed":
+        # nwscript EffectDazed: no actions, no AC change, the engine's
+        # "dazed" modifier (abilities.DAZED).
+        return [("dazed", 1)]
     if ctor == "EffectConcealment":
         miss = _name(arg(1))
         if miss not in (None, "MISS_CHANCE_TYPE_NORMAL"):

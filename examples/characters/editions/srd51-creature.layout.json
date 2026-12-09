@@ -1,7 +1,13 @@
 {
  "system": "5e",
  "source": "D&D 5e SRD 5.1 (CC-BY-4.0, Wizards of the Coast) monster export from https://www.dnd5eapi.co/api/2014/monsters/<index>, fetched 8 December 2026",
+ "optional": [
+  "alignment"
+ ],
  "fields": {
+  "alignment": [
+   "alignment"
+  ],
   "name": [
    "name"
   ],
