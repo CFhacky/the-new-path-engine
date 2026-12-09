@@ -1577,7 +1577,7 @@
   "sha256": "063bebec460bdf3bee2740901f3f49871fd9df1e249ee3662b6cff30206b3ac2"
  },
  "magic_item|Arms and Equipment Guide|Blade of Deception": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: feint in combat (the Bluff bonus applies only to feints; free movement from the feint's target)",
   "sha256": "95eb5b457ef4ff0ab9267d5f90e40362063dece651c4a225f85948921ad6d12e"
  },
  "magic_item|Arms and Equipment Guide|Blade of Force": {
@@ -2140,7 +2140,7 @@
   "sha256": "01789901fc958d8045d8dc9f9d984683760dea0b8c8fcfbf0ea2fa479db6a1e7"
  },
  "magic_item|Arms and Equipment Guide|Bridle of Ease": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "no combat effect: Handle Animal when training a mount",
   "sha256": "c1440fd0f65868f9a288d3659b279add3f28383fe0277e646a8d8209734e38c1"
  },
  "magic_item|Arms and Equipment Guide|Buffering": {
@@ -2388,7 +2388,46 @@
   "sha256": "9c77978feb252a8674d8769caa0a87670eaafab1f5aa3313e391107159afe1d4"
  },
  "magic_item|Arms and Equipment Guide|Choker of Eloquence": {
-  "gap": "needs primitive: skill modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "the lesser choker; the greater choker's +10 is another item",
+   "Innuendo (a 3.0 skill with no 3.5 key)",
+   "Perform is vocal only (the engine has one Perform skill)"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Choker of Eloquence": {
+    "effects": [
+     {
+      "bonus": "competence",
+      "group": "cx.choker_of_eloquence.skill.diplomacy",
+      "op": "mod",
+      "stat": "skill.diplomacy",
+      "until": "encounter",
+      "value": 5
+     },
+     {
+      "bonus": "competence",
+      "group": "cx.choker_of_eloquence.skill.bluff",
+      "op": "mod",
+      "stat": "skill.bluff",
+      "until": "encounter",
+      "value": 5
+     },
+     {
+      "bonus": "competence",
+      "group": "cx.choker_of_eloquence.skill.perform",
+      "op": "mod",
+      "stat": "skill.perform",
+      "until": "encounter",
+      "value": 5
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "c37c3682b5e5b30481f83590edf32cb0d082f34d3be1a6f13a7eb030065b9fb1"
  },
  "magic_item|Arms and Equipment Guide|Cinders of the Inferno": {
@@ -3348,7 +3387,28 @@
   "sha256": "7c67ae99e0d6ec78c5502b361019ffd5991da88c379a6e22c46536b456034bf1"
  },
  "magic_item|Arms and Equipment Guide|Equestrian’s Saddle": {
-  "gap": "needs primitive: skill modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "only while seated in the saddle on a horse (the sheet carries it on its mount)"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Equestrian’s Saddle": {
+    "effects": [
+     {
+      "bonus": "circumstance",
+      "group": "cx.equestrian_s_saddle.skill.ride",
+      "op": "mod",
+      "stat": "skill.ride",
+      "until": "encounter",
+      "value": 10
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "f92155c806e62f98af92b55c34408846a38bcb9c77620672e8c5ff62393addad"
  },
  "magic_item|Arms and Equipment Guide|Equestrian’s Spear": {
@@ -3644,7 +3704,7 @@
   "sha256": "2fcf4057c426929cb30a721a3cb8cad40f89fce34a3160ea8fd0ebbd34834807"
  },
  "magic_item|Arms and Equipment Guide|Filcher’s Friend": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "no combat effect: draws loose coins; Pick Pocket with metal objects",
   "sha256": "b4b7d1d506af72f0e6fd630d2bee45b8b84e928284840a694d86158ec615f26c"
  },
  "magic_item|Arms and Equipment Guide|Flail of Shadows": {
@@ -5626,7 +5686,44 @@
   "sha256": "119655fed168fa0a4aa53302bcc606da1a44180321fc1fe4f8a3452e43b22884"
  },
  "magic_item|Arms and Equipment Guide|Mimicry": {
-  "gap": "needs primitive: skill modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "mimicking voices (Will DC 17 to detect) and ventriloquism at will (no combat effect)"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Mimicry": {
+    "effects": [
+     {
+      "bonus": "competence",
+      "group": "cx.mimicry.skill.disguise",
+      "op": "mod",
+      "stat": "skill.disguise",
+      "until": "encounter",
+      "value": 10
+     },
+     {
+      "bonus": "competence",
+      "group": "cx.mimicry.skill.forgery",
+      "op": "mod",
+      "stat": "skill.forgery",
+      "until": "encounter",
+      "value": 10
+     },
+     {
+      "bonus": "competence",
+      "group": "cx.mimicry.skill.use_magic_device",
+      "op": "mod",
+      "stat": "skill.use_magic_device",
+      "until": "encounter",
+      "value": 10
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "e227cb21e7b40f699012704b6ce2a51133203335e004a59b9be5f145b1457b79"
  },
  "magic_item|Arms and Equipment Guide|Mirror Blade": {
@@ -5801,7 +5898,7 @@
   "sha256": "75d78f73b0dca3e47af7c28a2efcbe108c796cef7124ee48a8981ef5e74723d8"
  },
  "magic_item|Arms and Equipment Guide|Oracle Beads": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "no combat effect: Scry (a 3.0 skill) and divination",
   "sha256": "77fd6fdc1b7457ce1ceb23fedf3c0f1943fcc367554de656f3f0d88f33e3b53e"
  },
  "magic_item|Arms and Equipment Guide|Packmaster Flail": {
@@ -5847,7 +5944,7 @@
   "sha256": "c2c37763409a0bb15164d13e7b6d6b399ae5aa9d457bc58a3a3b557c66ef5ce9"
  },
  "magic_item|Arms and Equipment Guide|Pitons, Burrowing": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: damage rider limited by target type (1d8 in melee against creatures of earth or stone); the Climb bonus only with climbing gear",
   "sha256": "34352ab6db662eb7c9a0618baf8b70af0773577bf2bf5346ac187ff48c3f11f1"
  },
  "magic_item|Arms and Equipment Guide|Pixie Dust": {
@@ -5926,7 +6023,39 @@
   "sha256": "4c5d2fbf5d32b1d9c92223100a538f9f04ceedd4706fa912e152932caa800fda"
  },
  "magic_item|Arms and Equipment Guide|Potion of Animal Senses": {
-  "gap": "needs primitive: skill modifier",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [
+   "low-light vision and scent for the hour (senses on the sheet)"
+  ],
+  "params": {},
+  "pools": {
+   "cx_potion_of_animal_senses": {
+    "max": 1,
+    "reset": "manual"
+   }
+  },
+  "rules": {
+   "Potion of Animal Senses": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_potion_of_animal_senses": 1
+    },
+    "effects": [
+     {
+      "bonus": "circumstance",
+      "group": "cx.potion_of_animal_senses.skill.listen",
+      "op": "mod",
+      "stat": "skill.listen",
+      "turns": 600,
+      "until": "end",
+      "value": 2
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "d7c3d2dd4de880b7cbd5818ebe9499f0af83a0019269a6ef868c51816c4a88c3"
  },
  "magic_item|Arms and Equipment Guide|Potion of Watery Breath": {
@@ -7329,7 +7458,7 @@
   "sha256": "24f76e039a18827697231cdd62b23e4d57952d81faa0b3ba2b5d6e4eea550880"
  },
  "magic_item|Arms and Equipment Guide|Sweeping": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: check modifier limited to trip attempts (+4 on the Strength check to trip with the weapon)",
   "sha256": "0d2e0094453ada1cf97f750f11483ef33ae62de22486a1278590f504a3f1330b"
  },
  "magic_item|Arms and Equipment Guide|Sword of Avoidance": {
@@ -8016,7 +8145,28 @@
   "sha256": "2d201e7c12b20025803954768cd7367979df6d7bbf8c2a009701c6375aeff9eb"
  },
  "magic_item|Arms and Equipment Guide|Trumpeter’s Gift": {
-  "gap": "needs primitive: skill modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "shout once per day (spell Shout: needs primitive: deafened condition); a horn below masterwork quality is destroyed by it"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Trumpeter’s Gift": {
+    "effects": [
+     {
+      "bonus": "competence",
+      "group": "cx.trumpeter_s_gift.skill.perform",
+      "op": "mod",
+      "stat": "skill.perform",
+      "until": "encounter",
+      "value": 5
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "8518794e8f4c062a0d7334aa270191c3d6365ed5af86ed37f8fd4475fd7c8186"
  },
  "magic_item|Arms and Equipment Guide|Twin Blade": {
@@ -8627,7 +8777,7 @@
   "sha256": "15c7ba708ebd580dfcadf48562abd99c5b3e6247e2f36459e3b4d876b53324b0"
  },
  "magic_item|Dungeon Master's Guide v3.5|Bracers of Archery, Greater": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: attack and damage modifier limited to one weapon group (bows); bow proficiency",
   "sha256": "a99efecda40e6f4d34e2a99ed34e2f5cc5695bf25c9508e8c352a49ffbc8a4d5"
  },
  "magic_item|Dungeon Master's Guide v3.5|Bracers of Armor": {
@@ -8813,7 +8963,26 @@
   "sha256": "ad4329902b0f0f3d7ac89d6e80881fa02c3bf1af7c0140cbb48bee286c274705"
  },
  "magic_item|Dungeon Master's Guide v3.5|Climbing, Improved": {
-  "gap": "needs primitive: skill modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Climbing, Improved": {
+    "effects": [
+     {
+      "bonus": "competence",
+      "group": "cx.climbing_improved.skill.climb",
+      "op": "mod",
+      "stat": "skill.climb",
+      "until": "encounter",
+      "value": 10
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "968213f26d57c2e29324db4fb2636c85f167824d34e84ba8bea326784975f2e2"
  },
  "magic_item|Dungeon Master's Guide v3.5|Cloak of Charisma": {
@@ -9096,7 +9265,37 @@
   "sha256": "995878068d8f0547fc5175ec95e58646786ca078021bedd82406d7baea04ed46"
  },
  "magic_item|Dungeon Master's Guide v3.5|Elixir of Hiding": {
-  "gap": "needs primitive: skill modifier",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [],
+  "params": {},
+  "pools": {
+   "cx_elixir_of_hiding": {
+    "max": 1,
+    "reset": "manual"
+   }
+  },
+  "rules": {
+   "Elixir of Hiding": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_elixir_of_hiding": 1
+    },
+    "effects": [
+     {
+      "bonus": "competence",
+      "group": "cx.elixir_of_hiding.skill.hide",
+      "op": "mod",
+      "stat": "skill.hide",
+      "turns": 600,
+      "until": "end",
+      "value": 10
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "e04c8c80250568ce59a15b774d6718e22996f70c736f6d4b0bb2bc7b0df3d7d2"
  },
  "magic_item|Dungeon Master's Guide v3.5|Elixir of Sneaking": {
@@ -9104,7 +9303,37 @@
   "sha256": "1bd2c51aa049a85c12c117a05073799a30d21140f96b4c00a5cb850ae0ca8a3c"
  },
  "magic_item|Dungeon Master's Guide v3.5|Elixir of Swimming": {
-  "gap": "needs primitive: skill modifier",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [],
+  "params": {},
+  "pools": {
+   "cx_elixir_of_swimming": {
+    "max": 1,
+    "reset": "manual"
+   }
+  },
+  "rules": {
+   "Elixir of Swimming": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_elixir_of_swimming": 1
+    },
+    "effects": [
+     {
+      "bonus": "competence",
+      "group": "cx.elixir_of_swimming.skill.swim",
+      "op": "mod",
+      "stat": "skill.swim",
+      "turns": 600,
+      "until": "end",
+      "value": 10
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "a471d0962caa98b7e743e6b4b12ad603696969d0093248cc8da4b3e7790ae7b7"
  },
  "magic_item|Dungeon Master's Guide v3.5|Elixir of Truth": {
@@ -9112,7 +9341,37 @@
   "sha256": "aec84920bc0df66c5b180b019a36517970b20c4e9eb03d652ecc88e6151c40d7"
  },
  "magic_item|Dungeon Master's Guide v3.5|Elixir of Vision": {
-  "gap": "needs primitive: skill modifier",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [],
+  "params": {},
+  "pools": {
+   "cx_elixir_of_vision": {
+    "max": 1,
+    "reset": "manual"
+   }
+  },
+  "rules": {
+   "Elixir of Vision": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_elixir_of_vision": 1
+    },
+    "effects": [
+     {
+      "bonus": "competence",
+      "group": "cx.elixir_of_vision.skill.search",
+      "op": "mod",
+      "stat": "skill.search",
+      "turns": 600,
+      "until": "end",
+      "value": 10
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "fbe6702122eb706963319d795acfc788792ef78ca1ddc40981182de783d39663"
  },
  "magic_item|Dungeon Master's Guide v3.5|Enchantment": {
@@ -9294,7 +9553,7 @@
   "sha256": "37f9b9508beb0d740f2eff21dbc9effe3ac700bc375743f49f751f378aa45e79"
  },
  "magic_item|Dungeon Master's Guide v3.5|Eyes of Doom": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: gaze attacks (doom, and fear once per week); the row runs on into Eyes of the Eagle",
   "sha256": "8c73812ce70efc745a53d960ebb379f77c7c21e9bad414f7ac7829f818cccf05"
  },
  "magic_item|Dungeon Master's Guide v3.5|Feather Falling": {
@@ -9723,7 +9982,7 @@
   "sha256": "54e1468bfdf4a8b86d221b70bf308af7ad992df7396603e248f88e527754bb65"
  },
  "magic_item|Dungeon Master's Guide v3.5|Goggles of Minute Seeing": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "no combat effect: Search for secret doors and traps within 1 foot",
   "sha256": "6ae869ed186a77fcda1b65f49bc08e2f6da8ba2ea9ddd224e8157a4b59a08440"
  },
  "magic_item|Dungeon Master's Guide v3.5|Goggles of Night": {
@@ -10118,7 +10377,7 @@
   "sha256": "7d8a9e6415b7e9876c4b6445c89ad8ed664064f1e213c7a6b91392dadba2ac7c"
  },
  "magic_item|Dungeon Master's Guide v3.5|Magic": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "no combat effect: comprehend languages and read magic; Decipher Script",
   "sha256": "bf9927018d9246f792d51c5f3540496726c06bb58fd079d72f85c48cc21cd968"
  },
  "magic_item|Dungeon Master's Guide v3.5|Mantle of Spell Resistance": {
@@ -11166,7 +11425,26 @@
   "sha256": "07999e434586105ef4b92353595069a66654623eb4145cf370a2b668c0713277"
  },
  "magic_item|Dungeon Master's Guide v3.5|Swimming, Improved": {
-  "gap": "needs primitive: skill modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Swimming, Improved": {
+    "effects": [
+     {
+      "bonus": "competence",
+      "group": "cx.swimming_improved.skill.swim",
+      "op": "mod",
+      "stat": "skill.swim",
+      "until": "encounter",
+      "value": 10
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "ea59b1ebe30a26546dfedf451fbbb3afdc4fa6cad48128e9a7006a363e625e2c"
  },
  "magic_item|Dungeon Master's Guide v3.5|Sword of Life Stealing": {
@@ -12007,7 +12285,48 @@
   "sha256": "eec2ee969c12fd852e481610f59b7b52ca3e2faf6e2a72b0d1d62cfd366b8c99"
  },
  "magic_item|Magic Item Compendium|Armbands Of Might": {
-  "gap": "needs primitive: skill modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "+2 melee damage on Power Attack attacks at -2 or worse (needs primitive: damage modifier limited to Power Attack)"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Armbands Of Might": {
+    "effects": [
+     {
+      "group": "cx.armbands_of_might.check.str",
+      "op": "mod",
+      "stat": "check.str",
+      "until": "encounter",
+      "value": 2
+     },
+     {
+      "group": "cx.armbands_of_might.skill.climb",
+      "op": "mod",
+      "stat": "skill.climb",
+      "until": "encounter",
+      "value": 2
+     },
+     {
+      "group": "cx.armbands_of_might.skill.jump",
+      "op": "mod",
+      "stat": "skill.jump",
+      "until": "encounter",
+      "value": 2
+     },
+     {
+      "group": "cx.armbands_of_might.skill.swim",
+      "op": "mod",
+      "stat": "skill.swim",
+      "until": "encounter",
+      "value": 2
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "9663d7c22ff42294fa62261b9d539d9fbf409a5238097153e521776085bffb64"
  },
  "magic_item|Magic Item Compendium|Armor Of The Fallen Leaves": {
@@ -12391,7 +12710,29 @@
   "sha256": "de39be423b87246e5bc9d346d9dd0a51e38deb2f8d21c39b05136af18c332ff3"
  },
  "magic_item|Magic Item Compendium|Battle Bridle": {
-  "gap": "needs primitive: skill modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "the benefit of Mounted Combat, or Ride-By Attack if you have it (needs primitive: mounted combat)",
+   "only while mounted on the creature wearing it"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Battle Bridle": {
+    "effects": [
+     {
+      "bonus": "competence",
+      "group": "cx.battle_bridle.skill.ride",
+      "op": "mod",
+      "stat": "skill.ride",
+      "until": "encounter",
+      "value": 5
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "7c0f7f500c19f230818c702e48b8102d35574d758c681fe9aa210d772adaa113"
  },
  "magic_item|Magic Item Compendium|Bear Helm": {
@@ -12451,7 +12792,7 @@
   "sha256": "e6a0234d8f587f3633bea0e15186c9de5cbb9b33b214d6a5e5505ba45c0d2c95"
  },
  "magic_item|Magic Item Compendium|Belt Of The Champion": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: item benefit limited by the wearer's alignment (belt of giant strength +2) and relic connection (Strength checks, saves against fear)",
   "sha256": "ae27e20d7539dc4e6f3542a181011bb70beb4b8891da270910affb3adcc80c6e"
  },
  "magic_item|Magic Item Compendium|Belt Of The Wide Earth": {
@@ -12647,7 +12988,7 @@
   "sha256": "8e9e5fbb94c0e4e353c34f6b9eeedb9c6d956947f77ee166e03abee6a387134c"
  },
  "magic_item|Magic Item Compendium|Blindhelm": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: save bonus against a descriptor (gaze attacks); blindsense 5 feet (senses on the sheet)",
   "sha256": "fd1bd49246942e0d04fce5ffde250cde0793fd11c46a10f6c7b7ca452ef8ec70"
  },
  "magic_item|Magic Item Compendium|Blindsighted": {
@@ -12937,7 +13278,7 @@
   "sha256": "c5f088177a503a6ddb42d71fd55fdb7117ba878e02efca55c27fcb0e4ac9d62f"
  },
  "magic_item|Magic Item Compendium|Bracers Of Aerial Combat": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: attack modifier while the attacker or the foe is airborne",
   "sha256": "d024a16b421b8cd6a78ba9501c4696bdf83bd341264737713f91796cfc90642d"
  },
  "magic_item|Magic Item Compendium|Bracers Of Arcane Freedom": {
@@ -12997,7 +13338,7 @@
   "sha256": "fff0a14ec481b96436ba334299378215cdcba9d03928e23007f428322833c8e0"
  },
  "magic_item|Magic Item Compendium|Bracers Of Opportunity": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: attack of opportunity modifier and an extra attack of opportunity",
   "sha256": "4ecb9d97ae7057b3af41a975221ef5d205ea63029e2ca7e12985d2351549b87b"
  },
  "magic_item|Magic Item Compendium|Bracers Of Quick Strike": {
@@ -13082,7 +13423,158 @@
   "sha256": "616ea179e5c016360ab9eacd2c7c87199bce6dcee96a93984f1820ced9542c9e"
  },
  "magic_item|Magic Item Compendium|Brute Gauntlets": {
-  "gap": "needs primitive: skill modifier",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [
+   "the morale bonus on melee weapon damage (needs primitive: damage modifier limited to melee attacks)"
+  ],
+  "params": {},
+  "pools": {
+   "cx_brute_gauntlets": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "1 Charge": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_brute_gauntlets": 1
+    },
+    "effects": [
+     {
+      "bonus": "morale",
+      "group": "cx.brute_gauntlets.check.str",
+      "op": "mod",
+      "stat": "check.str",
+      "turns": 1,
+      "until": "end",
+      "value": 2
+     },
+     {
+      "bonus": "morale",
+      "group": "cx.brute_gauntlets.skill.climb",
+      "op": "mod",
+      "stat": "skill.climb",
+      "turns": 1,
+      "until": "end",
+      "value": 2
+     },
+     {
+      "bonus": "morale",
+      "group": "cx.brute_gauntlets.skill.jump",
+      "op": "mod",
+      "stat": "skill.jump",
+      "turns": 1,
+      "until": "end",
+      "value": 2
+     },
+     {
+      "bonus": "morale",
+      "group": "cx.brute_gauntlets.skill.swim",
+      "op": "mod",
+      "stat": "skill.swim",
+      "turns": 1,
+      "until": "end",
+      "value": 2
+     }
+    ],
+    "manual": true,
+    "time": "swift"
+   },
+   "2 Charges": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_brute_gauntlets": 2
+    },
+    "effects": [
+     {
+      "bonus": "morale",
+      "group": "cx.brute_gauntlets.check.str",
+      "op": "mod",
+      "stat": "check.str",
+      "turns": 1,
+      "until": "end",
+      "value": 3
+     },
+     {
+      "bonus": "morale",
+      "group": "cx.brute_gauntlets.skill.climb",
+      "op": "mod",
+      "stat": "skill.climb",
+      "turns": 1,
+      "until": "end",
+      "value": 3
+     },
+     {
+      "bonus": "morale",
+      "group": "cx.brute_gauntlets.skill.jump",
+      "op": "mod",
+      "stat": "skill.jump",
+      "turns": 1,
+      "until": "end",
+      "value": 3
+     },
+     {
+      "bonus": "morale",
+      "group": "cx.brute_gauntlets.skill.swim",
+      "op": "mod",
+      "stat": "skill.swim",
+      "turns": 1,
+      "until": "end",
+      "value": 3
+     }
+    ],
+    "manual": true,
+    "time": "swift"
+   },
+   "3 Charges": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_brute_gauntlets": 3
+    },
+    "effects": [
+     {
+      "bonus": "morale",
+      "group": "cx.brute_gauntlets.check.str",
+      "op": "mod",
+      "stat": "check.str",
+      "turns": 1,
+      "until": "end",
+      "value": 4
+     },
+     {
+      "bonus": "morale",
+      "group": "cx.brute_gauntlets.skill.climb",
+      "op": "mod",
+      "stat": "skill.climb",
+      "turns": 1,
+      "until": "end",
+      "value": 4
+     },
+     {
+      "bonus": "morale",
+      "group": "cx.brute_gauntlets.skill.jump",
+      "op": "mod",
+      "stat": "skill.jump",
+      "turns": 1,
+      "until": "end",
+      "value": 4
+     },
+     {
+      "bonus": "morale",
+      "group": "cx.brute_gauntlets.skill.swim",
+      "op": "mod",
+      "stat": "skill.swim",
+      "turns": 1,
+      "until": "end",
+      "value": 4
+     }
+    ],
+    "manual": true,
+    "time": "swift"
+   }
+  },
   "sha256": "0b1c6672dd0d16cb2b9913143367b7d02bd47664c5cdf2b0d7533a22abc81505"
  },
  "magic_item|Magic Item Compendium|Brute Ring": {
@@ -13110,7 +13602,7 @@
   "sha256": "046eb5347397c878ff201f77b8eab720833f2dee0d3a8af4822d581d1c640658"
  },
  "magic_item|Magic Item Compendium|Camouflage Paint": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: skill modifier only while the user stays stationary (Hide)",
   "sha256": "7986f47d15d10bc2fbec5c746f42dae76ae99c80597470514798cbb32ff14549"
  },
  "magic_item|Magic Item Compendium|Canaith Mandolin": {
@@ -13722,7 +14214,7 @@
   "sha256": "d22c07a8749a6471d5843ab6cd8555150c2b81980308134f01ae1244af062de1"
  },
  "magic_item|Magic Item Compendium|Crystal Mask Of Knowledge": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "no combat effect: one Knowledge skill chosen at creation",
   "sha256": "61a43228e5c604980f515bcb2bd91c5c42d6ae566777fbf83d143afae21c79f4"
  },
  "magic_item|Magic Item Compendium|Crystal Mask Of Languages": {
@@ -13810,7 +14302,7 @@
   "sha256": "0f0423bdbfb34b16252b8795f4f875f2a8ca1b61b55993e1eb9c3f0290b74564"
  },
  "magic_item|Magic Item Compendium|Crystal Of Glancing Blows": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: grapple check modifier (only to prevent a grapple being initiated)",
   "sha256": "727cf83275ae93c7e8c35d8558d6e659d819e79d07d4e000bbb4858941bac38a"
  },
  "magic_item|Magic Item Compendium|Crystal Of Illumination": {
@@ -13822,11 +14314,11 @@
   "sha256": "a19c108291c81471afa6c8e397c316ffd0831850c16fa16da0437f9f0a683b12"
  },
  "magic_item|Magic Item Compendium|Crystal Of Lifekeeping": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: save bonus against a descriptor (energy drain, inflict spells, death effects); a reroll of a failed save",
   "sha256": "e46513724b78bc77a810fbff3c608c5311e62b6c05463e03844faa10b6536bdd"
  },
  "magic_item|Magic Item Compendium|Crystal Of Mind Cloaking": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: save bonus against a descriptor (mind-affecting); a reroll of a failed save",
   "sha256": "1973806bdff3e0812659b12f46eed1fa8ad7aa774b92a96016126f6361c37cd4"
  },
  "magic_item|Magic Item Compendium|Crystal Of Return": {
@@ -13842,7 +14334,7 @@
   "sha256": "47dcf550006309137cf6f13b0664a40b89cacfe87592d4983fd5af1ae7bbd95b"
  },
  "magic_item|Magic Item Compendium|Crystal Of Stamina": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: save bonus against a descriptor (disease and poison); a reroll of a failed save",
   "sha256": "4b7ab980747e25a2a32feb583c1a4fe34ef4472d78c4d1f2a0cee77758dfa018"
  },
  "magic_item|Magic Item Compendium|Cursespewing": {
@@ -14070,7 +14562,7 @@
   "sha256": "8bca65238c19155e6a8cd4fda47087f2c2a7594ae03a21dc62744f60ebb18f0c"
  },
  "magic_item|Magic Item Compendium|Dispelling Cord": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: dispel check modifier",
   "sha256": "138505a97a2cdd6ccc8c4e7b180e01f02ea998ed8da94bcf769c84fad5f197f8"
  },
  "magic_item|Magic Item Compendium|Dispelling, Greater": {
@@ -14279,7 +14771,28 @@
   "sha256": "ac7e9f826dd288836a76f722148d04f7bb90854dff7707f658649e66aaefed06"
  },
  "magic_item|Magic Item Compendium|Eager": {
-  "gap": "needs primitive: skill modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "+2 damage in the surprise round and first round (needs primitive: damage modifier limited to the first round)",
+   "drawing the weapon as a free action (the engine draws no weapons)"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Eager": {
+    "effects": [
+     {
+      "group": "cx.eager.initiative",
+      "op": "mod",
+      "stat": "initiative",
+      "until": "encounter",
+      "value": 2
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "afce629745bc625f9791bccb96d1b37eb958de423f1131007bd2cfb9a77ff736"
  },
  "magic_item|Magic Item Compendium|Eagle Claw Talisman": {
@@ -14648,7 +15161,7 @@
   "sha256": "7b8353bb60463ed235162b8984de26ea53befcf3e3ba947cfe1f6c7f14e9e58a"
  },
  "magic_item|Magic Item Compendium|Farspeaking Amulet": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "no combat effect: telepathic conversation",
   "sha256": "5d1561d138a330ab71fda0edb8e0c753faaef38435729289560243cb86864423"
  },
  "magic_item|Magic Item Compendium|Fearsome": {
@@ -15324,7 +15837,185 @@
   "sha256": "63cec3c2b9a2fa711560ed58c07bad95cf72faa233f1cb92f58096fd33c98704"
  },
  "magic_item|Magic Item Compendium|Gloves Of Manual Prowess": {
-  "gap": "needs primitive: skill modifier",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [
+   "the next check only, begun within 1 round, never taking 10 or 20 (the rule lasts to the end of the turn)"
+  ],
+  "params": {},
+  "pools": {
+   "cx_gloves_of_manual_prowess": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "1 Charge": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_gloves_of_manual_prowess": 1
+    },
+    "effects": [
+     {
+      "bonus": "competence",
+      "group": "cx.gloves_of_manual_prowess.skill.disable_device",
+      "op": "mod",
+      "stat": "skill.disable_device",
+      "turns": 1,
+      "until": "end",
+      "value": 5
+     },
+     {
+      "bonus": "competence",
+      "group": "cx.gloves_of_manual_prowess.skill.forgery",
+      "op": "mod",
+      "stat": "skill.forgery",
+      "turns": 1,
+      "until": "end",
+      "value": 5
+     },
+     {
+      "bonus": "competence",
+      "group": "cx.gloves_of_manual_prowess.skill.open_lock",
+      "op": "mod",
+      "stat": "skill.open_lock",
+      "turns": 1,
+      "until": "end",
+      "value": 5
+     },
+     {
+      "bonus": "competence",
+      "group": "cx.gloves_of_manual_prowess.skill.sleight_of_hand",
+      "op": "mod",
+      "stat": "skill.sleight_of_hand",
+      "turns": 1,
+      "until": "end",
+      "value": 5
+     },
+     {
+      "bonus": "competence",
+      "group": "cx.gloves_of_manual_prowess.skill.use_rope",
+      "op": "mod",
+      "stat": "skill.use_rope",
+      "turns": 1,
+      "until": "end",
+      "value": 5
+     }
+    ],
+    "manual": true,
+    "time": "swift"
+   },
+   "2 Charges": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_gloves_of_manual_prowess": 2
+    },
+    "effects": [
+     {
+      "bonus": "competence",
+      "group": "cx.gloves_of_manual_prowess.skill.disable_device",
+      "op": "mod",
+      "stat": "skill.disable_device",
+      "turns": 1,
+      "until": "end",
+      "value": 7
+     },
+     {
+      "bonus": "competence",
+      "group": "cx.gloves_of_manual_prowess.skill.forgery",
+      "op": "mod",
+      "stat": "skill.forgery",
+      "turns": 1,
+      "until": "end",
+      "value": 7
+     },
+     {
+      "bonus": "competence",
+      "group": "cx.gloves_of_manual_prowess.skill.open_lock",
+      "op": "mod",
+      "stat": "skill.open_lock",
+      "turns": 1,
+      "until": "end",
+      "value": 7
+     },
+     {
+      "bonus": "competence",
+      "group": "cx.gloves_of_manual_prowess.skill.sleight_of_hand",
+      "op": "mod",
+      "stat": "skill.sleight_of_hand",
+      "turns": 1,
+      "until": "end",
+      "value": 7
+     },
+     {
+      "bonus": "competence",
+      "group": "cx.gloves_of_manual_prowess.skill.use_rope",
+      "op": "mod",
+      "stat": "skill.use_rope",
+      "turns": 1,
+      "until": "end",
+      "value": 7
+     }
+    ],
+    "manual": true,
+    "time": "swift"
+   },
+   "3 Charges": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_gloves_of_manual_prowess": 3
+    },
+    "effects": [
+     {
+      "bonus": "competence",
+      "group": "cx.gloves_of_manual_prowess.skill.disable_device",
+      "op": "mod",
+      "stat": "skill.disable_device",
+      "turns": 1,
+      "until": "end",
+      "value": 10
+     },
+     {
+      "bonus": "competence",
+      "group": "cx.gloves_of_manual_prowess.skill.forgery",
+      "op": "mod",
+      "stat": "skill.forgery",
+      "turns": 1,
+      "until": "end",
+      "value": 10
+     },
+     {
+      "bonus": "competence",
+      "group": "cx.gloves_of_manual_prowess.skill.open_lock",
+      "op": "mod",
+      "stat": "skill.open_lock",
+      "turns": 1,
+      "until": "end",
+      "value": 10
+     },
+     {
+      "bonus": "competence",
+      "group": "cx.gloves_of_manual_prowess.skill.sleight_of_hand",
+      "op": "mod",
+      "stat": "skill.sleight_of_hand",
+      "turns": 1,
+      "until": "end",
+      "value": 10
+     },
+     {
+      "bonus": "competence",
+      "group": "cx.gloves_of_manual_prowess.skill.use_rope",
+      "op": "mod",
+      "stat": "skill.use_rope",
+      "turns": 1,
+      "until": "end",
+      "value": 10
+     }
+    ],
+    "manual": true,
+    "time": "swift"
+   }
+  },
   "sha256": "cb1178dacfac7de4febefb7aa793ba72341e3913aadd10c52117f8b6fbcbdbd7"
  },
  "magic_item|Magic Item Compendium|Gloves Of Object Reading": {
@@ -15391,7 +16082,7 @@
   "sha256": "7b2edfb924afd17568f4b4566f2b134802526e2a75cb56455de5bfbed185ce6d"
  },
  "magic_item|Magic Item Compendium|Gloves Of The Titan’S Grip": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: grapple check modifier (+8 for 7 rounds on entering a grapple, 3/day)",
   "sha256": "763a404c4ae804709c3ce970710ef8030364c438a1d80443ca5cdd613245f084"
  },
  "magic_item|Magic Item Compendium|Gloves Of The Uldra Savant": {
@@ -15451,7 +16142,7 @@
   "sha256": "3d8e2c8ee3177d4ef0ca5af92731931269b70ea7aee4e6f71c8b450376d8b478"
  },
  "magic_item|Magic Item Compendium|Goggles Of The Ebon Hunter": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: attack and damage modifier limited to ranged weapons; darkvision (senses on the sheet)",
   "sha256": "3dd524010f121cc1061d7df7314164e1ade55f80484ba9b5d20374fc69dcde78"
  },
  "magic_item|Magic Item Compendium|Goggles Of The Golden Sun": {
@@ -15587,7 +16278,29 @@
   "sha256": "99310a054eecff10ccf1f327c143a1c4a09da4cd7cda9bd7a964e3822879b2a6"
  },
  "magic_item|Magic Item Compendium|Harmonizing": {
-  "gap": "needs primitive: skill modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "Perform (sing) only (the engine has one Perform skill)",
+   "the weapon continuing a bardic music effect for 10 rounds (needs feature: bardic music)"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Harmonizing": {
+    "effects": [
+     {
+      "bonus": "competence",
+      "group": "cx.harmonizing.skill.perform",
+      "op": "mod",
+      "stat": "skill.perform",
+      "until": "encounter",
+      "value": 2
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "c226e3d7164a3d9fc87d387e757c4cfe4cbab5a88d794a2d32edf04392df4217"
  },
  "magic_item|Magic Item Compendium|Harrow Rod": {
@@ -15698,7 +16411,7 @@
   "sha256": "d66bc6084fe32f52da459e0552058a48457f683fc92e2115bc1c3ffa0b5a701c"
  },
  "magic_item|Magic Item Compendium|Headband Of The Lorebinder": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "no combat effect: bardic knowledge and read magic",
   "sha256": "238fff2095e8a55c380d3e96c789c931a7c003a320663e906410b5a272a084b6"
  },
  "magic_item|Magic Item Compendium|Healing": {
@@ -16132,7 +16845,7 @@
   "sha256": "84f3aea9bee6cde257062ba7a1165b9fd754ac5fc10a9969398e775eaa4f87c7"
  },
  "magic_item|Magic Item Compendium|Infinite Scrollcase": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: casting defensively (Concentration +4 for scrolls from the case)",
   "sha256": "5564a392f3428fd9fe3f67e24939ac44820c7f9384bb5b662645deb0b6b3f63f"
  },
  "magic_item|Magic Item Compendium|Inquisitor Bracers": {
@@ -16210,7 +16923,7 @@
   "sha256": "a024f2d4f543e21e1e945cfee16a9fd1ecf5c11073416883ddb8ff721cfb471f"
  },
  "magic_item|Magic Item Compendium|Lenses Of True Form": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: forcing a shapechanger to its natural form (Will DC 14)",
   "sha256": "fd64998789d65ea7d4523c0f4ca96dc6b51f0bb043ea1408558976249a1ba889"
  },
  "magic_item|Magic Item Compendium|Life Ring": {
@@ -16344,7 +17057,7 @@
   "sha256": "acba0f43340c4b9547b3c157172b960c2fe42e6e53b7950e7048a3fbef38960f"
  },
  "magic_item|Magic Item Compendium|Lore Gem": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "no combat effect: Knowledge after a round of contemplation; a spellbook",
   "sha256": "0c68de6dd5ba3d52cc78cd24f042dee551046f492ca24574a5a9acca647f51d9"
  },
  "magic_item|Magic Item Compendium|Lucky": {
@@ -16545,7 +17258,7 @@
   "sha256": "e29345443685334022baa56811342d054bff1fa27ad903825f55737219c935a1"
  },
  "magic_item|Magic Item Compendium|Map Of Unseen Lands": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "no combat effect: Knowledge (geography), Survival and mapping",
   "sha256": "dd4c4d4dc4b5016b2b16803977c08530a82f3a520c2b2169cd1bf6e9d157fae5"
  },
  "magic_item|Magic Item Compendium|Mask Of Lies": {
@@ -17068,7 +17781,7 @@
   "sha256": "8e9b63d2330ebb8db875e7d37ca751209a5ca7ab4e7407083358fbc0061190c6"
  },
  "magic_item|Magic Item Compendium|Pendant Of Joy": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "no combat effect: Diplomacy within 30 feet",
   "sha256": "16345efcbb9544adc9abf30f035aea87b3717d81b70579b18c4b4d57c8c648fd"
  },
  "magic_item|Magic Item Compendium|Periapt Of The Sullen Sea": {
@@ -17170,7 +17883,7 @@
   "sha256": "a69f91b4aad27411c3c534187614108977b45c0d3a88bf2b37f299ee24113732"
  },
  "magic_item|Magic Item Compendium|Pipes Of Frenzied Revelry": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: confusion (relic power, Will DC 16 each round of piping)",
   "sha256": "cd2ba0f364dbeb7807091eac0c82528ec255065cd2297e3691fdcd0685b3f736"
  },
  "magic_item|Magic Item Compendium|Platinum Helm": {
@@ -17609,7 +18322,7 @@
   "sha256": "facdae4616104e907de001f1c23887d9a5c49a2bc0dfc61a3f93b340df9a74a8"
  },
  "magic_item|Magic Item Compendium|Rapidstrike Bracers": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: attack modifier limited to a flurry of blows",
   "sha256": "3695a59d4c002a2da5c0e4d607ff57fc05d1bc7787730afb4343a827dba64c04"
  },
  "magic_item|Magic Item Compendium|Rapier Of Desperate Measures": {
@@ -17709,7 +18422,29 @@
   "sha256": "bc27f010b970423a609d4608e49c448837ed3a37220942379b5c123f55cf2775"
  },
  "magic_item|Magic Item Compendium|Riding Boots": {
-  "gap": "needs primitive: skill modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "only while mounted, on Ride checks in combat",
+   "the Ride-By Attack feat and x4 lance criticals with Spirited Charge (needs primitive: mounted combat)"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Riding Boots": {
+    "effects": [
+     {
+      "bonus": "competence",
+      "group": "cx.riding_boots.skill.ride",
+      "op": "mod",
+      "stat": "skill.ride",
+      "until": "encounter",
+      "value": 5
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "f0d778a75a0ec7b14b1f42b3aa7379d3d8c39a1973d2c009fc4dea33a9d39a19"
  },
  "magic_item|Magic Item Compendium|Ring Of Adamantine Touch": {
@@ -17796,7 +18531,7 @@
   "sha256": "7f796b3451c42792fb789c483027a02714d98a8e8cb2b05639f6bde0e3f408e2"
  },
  "magic_item|Magic Item Compendium|Ring Of Dragon Friendship": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: compulsion (suggestion on a dragon, 1/day)",
   "sha256": "15485ad7ef492491f9582813dc7f6dd985a654446616a3c05c94cb3d4ee8349a"
  },
  "magic_item|Magic Item Compendium|Ring Of Entropic Deflection": {
@@ -18216,7 +18951,7 @@
   "sha256": "7248aa320dafe2ad272c7efb8305cadee128f4c749e7a32c6b52c14512e33cd0"
  },
  "magic_item|Magic Item Compendium|Rock Boots": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: modifier on checks to resist bull rush and trip; ignoring difficult terrain",
   "sha256": "67f5f9964240655bd5a9d8e58e5e417c93b6c00af8fabb88599e30bb90dc6449"
  },
  "magic_item|Magic Item Compendium|Rod Of": {
@@ -18645,7 +19380,7 @@
   "sha256": "7ee3de280ee813fc9ee19de708790946ce56ea5bd8441ebedeb216a2aa629960"
  },
  "magic_item|Magic Item Compendium|Rope Of Climbing, Superior": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "no combat effect: an animated climbing rope",
   "sha256": "8a02827a4c73805714bbc33782d21ffa0383fe4a446c9e81e75e9f869742591b"
  },
  "magic_item|Magic Item Compendium|Rope Of Stone": {
@@ -19982,11 +20717,11 @@
   "sha256": "68feb698e9cd68cc0426868f96c830824dd4e3c2d1b79693fb10dcbc9f6937db"
  },
  "magic_item|Magic Item Compendium|Scrolls Of Uncertain Provenance": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "no combat effect: Knowledge and relic pacts read over hours",
   "sha256": "1604796d03da38b44c5a54e7ef9868ca314627812fc078b70bf9a9a8176f5039"
  },
  "magic_item|Magic Item Compendium|Scry Shroud": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: save bonus against a descriptor (divination spells); invisibility on detecting a scrying sensor",
   "sha256": "e4cc441a347a49fc6ab2285bd506a56d9071a892a9dfeb95d365e45158a72e62"
  },
  "magic_item|Magic Item Compendium|Scrying Beacon": {
@@ -20132,7 +20867,40 @@
   "sha256": "7dc08571aa0f0b5d174bca775aaee17c80b509ac12cd3d100f0bf7beae222429"
  },
  "magic_item|Magic Item Compendium|Silkslick Belt": {
-  "gap": "needs primitive: skill modifier",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [
+   "the next Escape Artist check only (the rule lasts to the end of your next turn)",
+   "escaping a grapple or pin as a move action (needs primitive: escape action economy)"
+  ],
+  "params": {},
+  "pools": {
+   "cx_silkslick_belt": {
+    "max": 1,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Silkslick Belt": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_silkslick_belt": 1
+    },
+    "effects": [
+     {
+      "bonus": "competence",
+      "group": "cx.silkslick_belt.skill.escape_artist",
+      "op": "mod",
+      "stat": "skill.escape_artist",
+      "turns": 2,
+      "until": "end",
+      "value": 10
+     }
+    ],
+    "manual": true,
+    "time": "swift"
+   }
+  },
   "sha256": "16156004fa8c92971b3dfc99c77dbae74b015805dff373dcc4463494102ddab8"
  },
  "magic_item|Magic Item Compendium|Sizing": {
@@ -20144,7 +20912,7 @@
   "sha256": "807863b1f158a61d3db60b0c9f6269bda3cf736f67df22a265a02656dbab626f"
  },
  "magic_item|Magic Item Compendium|Skill Shard": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs converter: the skill is chosen when the shard is made",
   "sha256": "b01e8aee88dab93a1bc87a89a4405b439f46e379bb257c7215132a84522d87fb"
  },
  "magic_item|Magic Item Compendium|Skirmisher Boots": {
@@ -20202,7 +20970,38 @@
   "sha256": "ad648cfcff82cb14bb4c8a91f6088fa9c4feeedca7ef55f3108ae559d9ea9dc4"
  },
  "magic_item|Magic Item Compendium|Spare Hand": {
-  "gap": "needs primitive: skill modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "the +2 on grapple checks (needs primitive: grapple check modifier)",
+   "only while the hand carries nothing (the rule assumes it is empty)",
+   "holding items and the infusion-powered stowing, shield and off-hand weapon (needs primitive: artificer infusions)"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Spare Hand": {
+    "effects": [
+     {
+      "bonus": "competence",
+      "group": "cx.spare_hand.skill.climb",
+      "op": "mod",
+      "stat": "skill.climb",
+      "until": "encounter",
+      "value": 2
+     },
+     {
+      "bonus": "competence",
+      "group": "cx.spare_hand.skill.escape_artist",
+      "op": "mod",
+      "stat": "skill.escape_artist",
+      "until": "encounter",
+      "value": 2
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "4109ccbe2ae9cc631308b4af608a53e554778d0112de45f96898bd3b1ddf1487"
  },
  "magic_item|Magic Item Compendium|Spear Of Retribution": {
@@ -20335,7 +21134,7 @@
   "sha256": "7e27999f43b31c941be7386d18203cb753f06e7402cea9d2b4fde4c045537cc9"
  },
  "magic_item|Magic Item Compendium|Spellsight Spectacles": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "no combat effect: Spellcraft and Use Magic Device with scrolls",
   "sha256": "b220858bda2dfb8ca7b28761fac6509281c3dd42a131b8cdc3374f37f6684162"
  },
  "magic_item|Magic Item Compendium|Sphere Of Awakening": {
@@ -21279,7 +22078,7 @@
   "sha256": "67fd0b2e291c8b7edb5fce68b6e9cdaf08c4e37bd65ebae2c9af47d3a2e0d907"
  },
  "magic_item|Magic Item Compendium|Tome Of Ancient Lore": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "no combat effect: an hour's study for Knowledge (arcana) and Spellcraft",
   "sha256": "e6e94174f56e70021680c1f6f9e924d9731b10eb99c166032a78bc73ddfe865a"
  },
  "magic_item|Magic Item Compendium|Tome Of The Stilled Tongue": {
@@ -21287,7 +22086,7 @@
   "sha256": "05db7b95bbeb7aaf2c487968847dabace791728b643cf0c04b9e589ab720a70a"
  },
  "magic_item|Magic Item Compendium|Tome Of Worldly Memory": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "no combat effect: a minute's study for one Knowledge check",
   "sha256": "371ee361d48c825eac81ab5c12b7113761b5a3e1bf3b4666335be87e5ad9d34b"
  },
  "magic_item|Magic Item Compendium|Tomebound Eye Of Boccob": {
@@ -21830,7 +22629,26 @@
   "sha256": "acc4c867d7c17eae7e37b677b7b709c106cc320ed38237302f14959c77a9bc67"
  },
  "magic_item|Magic Item Compendium|Warning": {
-  "gap": "needs primitive: skill modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Warning": {
+    "effects": [
+     {
+      "bonus": "insight",
+      "group": "cx.warning.initiative",
+      "op": "mod",
+      "stat": "initiative",
+      "until": "encounter",
+      "value": 5
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "3cf270db6e7f9b0bd6073c3ce570cc8eb21cbfe0e20e9cbd1f8dda8f9785cc9f"
  },
  "magic_item|Magic Item Compendium|Watch Lamp": {
@@ -21939,7 +22757,48 @@
   "sha256": "0097b13b2578554f5b69be7d285119e645dac6ec66697253fb0b139df3d53c50"
  },
  "magic_item|Magic Item Compendium|Wink Brooch": {
-  "gap": "needs primitive: skill modifier",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [
+   "a single Bluff or Diplomacy check (the rule lasts to the end of the turn)"
+  ],
+  "params": {},
+  "pools": {
+   "cx_wink_brooch": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Wink Brooch": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_wink_brooch": 1
+    },
+    "effects": [
+     {
+      "bonus": "competence",
+      "group": "cx.wink_brooch.skill.bluff",
+      "op": "mod",
+      "stat": "skill.bluff",
+      "turns": 1,
+      "until": "end",
+      "value": 2
+     },
+     {
+      "bonus": "competence",
+      "group": "cx.wink_brooch.skill.diplomacy",
+      "op": "mod",
+      "stat": "skill.diplomacy",
+      "turns": 1,
+      "until": "end",
+      "value": 2
+     }
+    ],
+    "manual": true,
+    "time": "swift"
+   }
+  },
   "sha256": "0c611f509b958bb312320837d743b4634bd1a5b0adc0db388823a6e40018e01c"
  },
  "magic_item|Magic Item Compendium|Witchlight Reservoir": {

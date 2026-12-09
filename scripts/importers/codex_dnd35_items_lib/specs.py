@@ -1969,6 +1969,214 @@ BATCH5 = {
 SPECS.update(BATCH5)
 
 
+# Skill-modifier sweep (2026-12-09): rows the keyword triage tagged "needs
+# primitive: skill modifier" although the engine has had skill.<name> and
+# check.<ability> modifiers (abilities modifier_stat) since #245. Each row
+# was read in full: a continuous or activated skill bonus converts; a bonus
+# limited to a situation the engine does not track stays a gap naming it.
+STR_SKILLS = ("climb", "jump", "swim")
+GRAPPLE_MOD = "needs primitive: grapple check modifier"
+SAVE_VS = "needs primitive: save bonus against a descriptor"
+
+
+def drink(stats, rounds, name, bonus="competence"):
+    """A one-dose potion or elixir: the bonuses for ``rounds`` rounds."""
+    return dict(charges=1, time="main", effects=[
+        dict(op="mod", stat=s, value=v, until="end", turns=rounds, bonus=bonus,
+             group=f"cx.{name}.{s}") for s, v in stats])
+
+
+def next_check(stats, uses, name, rounds=1, time="swift", bonus="competence", cost=None):
+    """An activated bonus on the next check: held to the end of the turn."""
+    power = dict(time=time, effects=[
+        dict(op="mod", stat=s, value=v, until="end", turns=rounds, bonus=bonus,
+             group=f"cx.{name}.{s}") for s, v in stats])
+    if uses:
+        power["uses"] = uses
+    if cost:
+        power["cost"] = cost
+    return power
+
+
+def brute(value):
+    return next_check([("check.str", value)] + [("skill." + s, value) for s in STR_SKILLS],
+                      None, "brute_gauntlets", bonus="morale", cost=value - 1)
+
+
+BATCH6 = {
+    # ---- converted: continuous skill and check bonuses
+    DMG + "Climbing, Improved": dict(worn=[("skill.climb", 10, "competence")]),
+    DMG + "Swimming, Improved": dict(worn=[("skill.swim", 10, "competence")]),
+    AEG + "Mimicry": dict(
+        worn=[("skill.disguise", 10, "competence"), ("skill.forgery", 10, "competence"),
+              ("skill.use_magic_device", 10, "competence")],
+        omit=["mimicking voices (Will DC 17 to detect) and ventriloquism at will "
+              "(no combat effect)"]),
+    AEG + "Choker of Eloquence": dict(
+        worn=[("skill.diplomacy", 5, "competence"), ("skill.bluff", 5, "competence"),
+              ("skill.perform", 5, "competence")],
+        omit=["the lesser choker; the greater choker's +10 is another item",
+              "Innuendo (a 3.0 skill with no 3.5 key)",
+              "Perform is vocal only (the engine has one Perform skill)"]),
+    AEG + "Equestrian’s Saddle": dict(
+        worn=[("skill.ride", 10, "circumstance")],
+        omit=["only while seated in the saddle on a horse (the sheet carries it on its "
+              "mount)"]),
+    AEG + "Trumpeter’s Gift": dict(
+        worn=[("skill.perform", 5, "competence")],
+        omit=["shout once per day (spell Shout: needs primitive: deafened condition); a "
+              "horn below masterwork quality is destroyed by it"]),
+    MIC + "Armbands Of Might": dict(
+        worn=[("check.str", 2)] + [("skill." + s, 2) for s in STR_SKILLS],
+        omit=["+2 melee damage on Power Attack attacks at -2 or worse (needs primitive: "
+              "damage modifier limited to Power Attack)"]),
+    MIC + "Battle Bridle": dict(
+        worn=[("skill.ride", 5, "competence")],
+        omit=["the benefit of Mounted Combat, or Ride-By Attack if you have it (needs "
+              "primitive: mounted combat)", "only while mounted on the creature wearing it"]),
+    MIC + "Riding Boots": dict(
+        worn=[("skill.ride", 5, "competence")],
+        omit=["only while mounted, on Ride checks in combat",
+              "the Ride-By Attack feat and x4 lance criticals with Spirited Charge (needs "
+              "primitive: mounted combat)"]),
+    MIC + "Harmonizing": dict(
+        worn=[("skill.perform", 2, "competence")],
+        omit=["Perform (sing) only (the engine has one Perform skill)",
+              "the weapon continuing a bardic music effect for 10 rounds (needs feature: "
+              "bardic music)"]),
+    MIC + "Spare Hand": dict(
+        worn=[("skill.climb", 2, "competence"), ("skill.escape_artist", 2, "competence")],
+        omit=["the +2 on grapple checks (" + GRAPPLE_MOD + ")",
+              "only while the hand carries nothing (the rule assumes it is empty)",
+              "holding items and the infusion-powered stowing, shield and off-hand weapon "
+              "(needs primitive: artificer infusions)"]),
+    MIC + "Eager": dict(
+        worn=[("initiative", 2)],
+        omit=["+2 damage in the surprise round and first round (needs primitive: damage "
+              "modifier limited to the first round)",
+              "drawing the weapon as a free action (the engine draws no weapons)"]),
+    MIC + "Warning": dict(worn=[("initiative", 5, "insight")]),
+    # ---- converted: potions, elixirs and activated bonuses
+    DMG + "Elixir of Hiding": dict(powers={"Elixir of Hiding": drink(
+        [("skill.hide", 10)], 600, "elixir_of_hiding")}),
+    DMG + "Elixir of Swimming": dict(powers={"Elixir of Swimming": drink(
+        [("skill.swim", 10)], 600, "elixir_of_swimming")}),
+    DMG + "Elixir of Vision": dict(powers={"Elixir of Vision": drink(
+        [("skill.search", 10)], 600, "elixir_of_vision")}),
+    AEG + "Potion of Animal Senses": dict(
+        powers={"Potion of Animal Senses": drink([("skill.listen", 2)], 600,
+                                                 "potion_of_animal_senses", "circumstance")},
+        omit=["low-light vision and scent for the hour (senses on the sheet)"]),
+    MIC + "Brute Gauntlets": dict(
+        pool=dict(uses=3),
+        powers={"1 Charge": brute(2), "2 Charges": brute(3), "3 Charges": brute(4)},
+        omit=["the morale bonus on melee weapon damage (needs primitive: damage modifier "
+              "limited to melee attacks)"]),
+    MIC + "Gloves Of Manual Prowess": dict(
+        pool=dict(uses=3),
+        powers={f"{n} Charge{'s' if n > 1 else ''}": next_check(
+            [("skill." + s, v) for s in ("disable_device", "forgery", "open_lock",
+                                         "sleight_of_hand", "use_rope")],
+            None, "gloves_of_manual_prowess", cost=n) for n, v in ((1, 5), (2, 7), (3, 10))},
+        omit=["the next check only, begun within 1 round, never taking 10 or 20 (the rule "
+              "lasts to the end of the turn)"]),
+    MIC + "Wink Brooch": dict(
+        powers={"Wink Brooch": next_check([("skill.bluff", 2), ("skill.diplomacy", 2)], 3,
+                                          "wink_brooch")},
+        omit=["a single Bluff or Diplomacy check (the rule lasts to the end of the turn)"]),
+    MIC + "Silkslick Belt": dict(
+        powers={"Silkslick Belt": next_check([("skill.escape_artist", 10)], 1,
+                                             "silkslick_belt", rounds=2)},
+        omit=["the next Escape Artist check only (the rule lasts to the end of your next turn)",
+              "escaping a grapple or pin as a move action (needs primitive: escape action "
+              "economy)"]),
+    # ---- still gaps, with the reason the skill modifier does not cover them
+    AEG + "Blade of Deception": dict(gap="needs primitive: feint in combat (the Bluff bonus "
+                                         "applies only to feints; free movement from the "
+                                         "feint's target)"),
+    AEG + "Bridle of Ease": dict(gap="no combat effect: Handle Animal when training a mount"),
+    AEG + "Filcher’s Friend": dict(gap="no combat effect: draws loose coins; Pick Pocket with "
+                                       "metal objects"),
+    AEG + "Oracle Beads": dict(gap="no combat effect: Scry (a 3.0 skill) and divination"),
+    AEG + "Pitons, Burrowing": dict(gap=TYPE + " (1d8 in melee against creatures of earth or "
+                                          "stone); the Climb bonus only with climbing gear"),
+    AEG + "Sweeping": dict(gap="needs primitive: check modifier limited to trip attempts (+4 "
+                               "on the Strength check to trip with the weapon)"),
+    DMG + "Bracers of Archery, Greater": dict(gap="needs primitive: attack and damage modifier "
+                                                  "limited to one weapon group (bows); bow "
+                                                  "proficiency"),
+    DMG + "Eyes of Doom": dict(gap=GAZE + " (doom, and fear once per week); the row runs on "
+                                          "into Eyes of the Eagle"),
+    DMG + "Goggles of Minute Seeing": dict(gap="no combat effect: Search for secret doors and "
+                                               "traps within 1 foot"),
+    DMG + "Magic": dict(gap="no combat effect: comprehend languages and read magic; Decipher "
+                            "Script"),
+    MIC + "Belt Of The Champion": dict(gap="needs primitive: item benefit limited by the "
+                                           "wearer's alignment (belt of giant strength +2) and "
+                                           "relic connection (Strength checks, saves against "
+                                           "fear)"),
+    MIC + "Blindhelm": dict(gap=SAVE_VS + " (gaze attacks); blindsense 5 feet (senses on the "
+                                          "sheet)"),
+    MIC + "Bracers Of Aerial Combat": dict(gap="needs primitive: attack modifier while the "
+                                               "attacker or the foe is airborne"),
+    MIC + "Bracers Of Opportunity": dict(gap="needs primitive: attack of opportunity modifier "
+                                             "and an extra attack of opportunity"),
+    MIC + "Camouflage Paint": dict(gap="needs primitive: skill modifier only while the user "
+                                       "stays stationary (Hide)"),
+    MIC + "Crystal Mask Of Knowledge": dict(gap="no combat effect: one Knowledge skill chosen "
+                                                "at creation"),
+    MIC + "Crystal Of Glancing Blows": dict(gap=GRAPPLE_MOD + " (only to prevent a grapple "
+                                                              "being initiated)"),
+    MIC + "Crystal Of Lifekeeping": dict(gap=SAVE_VS + " (energy drain, inflict spells, death "
+                                                       "effects); a reroll of a failed save"),
+    MIC + "Crystal Of Mind Cloaking": dict(gap=SAVE_VS + " (mind-affecting); a reroll of a "
+                                                         "failed save"),
+    MIC + "Crystal Of Stamina": dict(gap=SAVE_VS + " (disease and poison); a reroll of a "
+                                                   "failed save"),
+    MIC + "Dispelling Cord": dict(gap="needs primitive: dispel check modifier"),
+    MIC + "Farspeaking Amulet": dict(gap="no combat effect: telepathic conversation"),
+    MIC + "Gloves Of The Titan’S Grip": dict(gap=GRAPPLE_MOD + " (+8 for 7 rounds on entering "
+                                                               "a grapple, 3/day)"),
+    MIC + "Goggles Of The Ebon Hunter": dict(gap="needs primitive: attack and damage modifier "
+                                                 "limited to ranged weapons; darkvision (senses "
+                                                 "on the sheet)"),
+    MIC + "Headband Of The Lorebinder": dict(gap="no combat effect: bardic knowledge and read "
+                                                 "magic"),
+    MIC + "Infinite Scrollcase": dict(gap="needs primitive: casting defensively (Concentration "
+                                          "+4 for scrolls from the case)"),
+    MIC + "Lenses Of True Form": dict(gap="needs primitive: forcing a shapechanger to its "
+                                          "natural form (Will DC 14)"),
+    MIC + "Lore Gem": dict(gap="no combat effect: Knowledge after a round of contemplation; "
+                               "a spellbook"),
+    MIC + "Map Of Unseen Lands": dict(gap="no combat effect: Knowledge (geography), Survival "
+                                          "and mapping"),
+    MIC + "Pendant Of Joy": dict(gap="no combat effect: Diplomacy within 30 feet"),
+    MIC + "Pipes Of Frenzied Revelry": dict(gap="needs primitive: confusion (relic power, "
+                                                "Will DC 16 each round of piping)"),
+    MIC + "Rapidstrike Bracers": dict(gap="needs primitive: attack modifier limited to a "
+                                          "flurry of blows"),
+    MIC + "Ring Of Dragon Friendship": dict(gap=COMPULSION + " (suggestion on a dragon, "
+                                                             "1/day)"),
+    MIC + "Rock Boots": dict(gap="needs primitive: modifier on checks to resist bull rush and "
+                                 "trip; ignoring difficult terrain"),
+    MIC + "Rope Of Climbing, Superior": dict(gap="no combat effect: an animated climbing "
+                                                 "rope"),
+    MIC + "Scrolls Of Uncertain Provenance": dict(gap="no combat effect: Knowledge and "
+                                                      "relic pacts read over hours"),
+    MIC + "Scry Shroud": dict(gap=SAVE_VS + " (divination spells); invisibility on detecting "
+                                            "a scrying sensor"),
+    MIC + "Skill Shard": dict(gap="needs converter: the skill is chosen when the shard is "
+                                  "made"),
+    MIC + "Spellsight Spectacles": dict(gap="no combat effect: Spellcraft and Use Magic Device "
+                                            "with scrolls"),
+    MIC + "Tome Of Ancient Lore": dict(gap="no combat effect: an hour's study for Knowledge "
+                                           "(arcana) and Spellcraft"),
+    MIC + "Tome Of Worldly Memory": dict(gap="no combat effect: a minute's study for one "
+                                             "Knowledge check"),
+}
+SPECS.update(BATCH6)
+
+
 # ---------------------------------------------------------------- energy resistance
 # abilities ENERGY_RESIST_MOD: "resist" is worn resistance; activated
 # resistance is a power's "resist.<type>" modifier. An immediate action is

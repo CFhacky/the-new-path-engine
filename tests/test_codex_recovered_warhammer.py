@@ -101,7 +101,7 @@ class Conversion(unittest.TestCase):
     def test_converted_counts(self):
         counts, _, _ = m.report()
         self.assertEqual({f: c["converted"] for f, c in counts.items()}, {
-            "wh40krp_weapon": 162, "wh40krp_armour": 119, "wfrp_gear": 54,
+            "wh40krp_weapon": 207, "wh40krp_armour": 119, "wfrp_gear": 55,
             "wh40krp_gear": 32, "wh40krp_forcefield": 0, "wfrp_mutation": 49})
 
     def test_only_recovered_rows_are_claimed(self):
@@ -393,7 +393,7 @@ class KernelParity(unittest.TestCase):
                 count += 1
         finally:
             tmp.unlink(missing_ok=True)
-        self.assertEqual(count, 175)
+        self.assertEqual(count, 221)
 
     def test_converted_armour_fights_identically(self):
         """The evoker wears each armour (its DR) against the hobgoblin's
