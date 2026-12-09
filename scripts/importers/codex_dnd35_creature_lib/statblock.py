@@ -498,8 +498,8 @@ def breath_weapon(text, omitted, gaps):
                     body, re.I)
     save = (re.search(r"(Reflex|Fortitude|Will)\s+(?:save\s+)?\(?DC (\d+)\)?\s*(half|negates)?", body)
             or re.search(r"DC (\d+)\)?\s+(Reflex|Fortitude|Will)\s+(half|negates)?", body))
-    if not (cone and dmg and save):
-        tag = "needs primitive: line area" if line and dmg else "breath weapon: not a cone of energy damage"
+    if not ((cone or line) and dmg and save):
+        tag = "breath weapon: not a cone of energy damage"
         gaps[tag] += 1
         omitted.append("breath weapon: " + tag)
         return None
@@ -513,7 +513,7 @@ def breath_weapon(text, omitted, gaps):
         return None
     effect = dict(op="energy", value=dmg[1], kind=energy_word(dmg[2]), target="other",
                   save={"Reflex": "ref", "Fortitude": "fort", "Will": "will"}[kind], dc=dc,
-                  half=True, cone=int(cone[1]))
+                  half=True, **({"cone": int(cone[1])} if cone else {"line": int(line[1])}))
     rule = dict(time="main", needs_sight=True, cost={"breath": 1}, effects=[effect])
     usage = re.search(r"(?:once )?every (\d+d\d+|\d+) rounds?|(\d+)/day|once per day|"
                       r"(\d+) times per day", body)

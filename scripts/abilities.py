@@ -1065,6 +1065,8 @@ EXTRA = {
         "ignore_immunity",
         "packets",
         "cone",
+        "line",
+        "line_width",
         "max_range",
     },
     "native_check": {"skill", "modifier", "effects"},
@@ -1183,7 +1185,8 @@ def validate_type_filters(e, pools, depth):
         if key in e:
             validate_type_match(e[key])
     if "by_type" in e:
-        require("cone" not in e, "by_type cannot ride a cone: one roll covers every target")
+        require("cone" not in e and "line" not in e,
+                "by_type cannot ride a cone or line: one roll covers every target")
         branches = e["by_type"]
         require(isinstance(branches, list) and branches, "by_type needs a list of branches")
         for branch in branches:
@@ -1195,7 +1198,7 @@ def validate_type_filters(e, pools, depth):
                 isinstance(alt.get("op"), str)
                 and (alt["op"] == "profile") == profile
                 and alt["op"] not in ("guard", "summon", "dismiss", "disarm", "dream_call")
-                and not set(alt) & {"radius", "cone", "reflect_tag", *TYPE_FILTERS}
+                and not set(alt) & {"radius", "cone", "line", "reflect_tag", *TYPE_FILTERS}
                 and alt.get("target", "self") == e.get("target", "self"),
                 "by_type replaces the effect on the same target",
             )
@@ -1267,7 +1270,7 @@ def validate_area(e, pools, depth):
         require(
             isinstance(sub, dict) and sub.get("op") in AREA_EFFECTS
             and sub.get("target") == "other"
-            and not set(sub) & {"radius", "cone", "packets", "max_range", "reflect_tag"},
+            and not set(sub) & {"radius", "cone", "line", "packets", "max_range", "reflect_tag"},
             "an area applies damage or modifiers to each creature in it",
         )
         validate_effect(sub, pools, depth + 1)
@@ -1768,9 +1771,26 @@ def validate_effect(e, pools, depth=0):
             integer(e["cone"], 1)
             require(e.get("target") == "other" and "radius" not in e and "max_range" not in e,
                     "cone requires an aim target and an independent length")
+        # LINE_AREA: {op: "energy", target: "other", line: N} is the SRD 3.5
+        # line shape ("A line-shaped spell shoots away from you in a line in
+        # the direction you designate", SRD Aiming a Spell; a line breath
+        # weapon is 5 feet high and 5 feet wide, SRD Dragon, Breath Weapon):
+        # N feet from the user toward its opponent, 5 feet wide unless
+        # "line_width" says otherwise (a 5e ancient dragon's "90-foot line
+        # that is 10 feet wide", SRD 5.1 Ancient Black Dragon). As a cone,
+        # it hits every present creature in it but the user (allies too),
+        # with one damage roll for them all (roster.Turn.line_effect,
+        # terrain.within_line).
+        if "line" in e:
+            integer(e["line"], 1)
+            require(e.get("target") == "other" and not {"radius", "max_range", "cone"} & e.keys(),
+                    "line requires an aim target and an independent length")
+        if "line_width" in e:
+            require("line" in e, "a line width needs a line")
+            integer(e["line_width"], 1)
         if "packets" in e:
             integer(e["packets"], 1, 100)
-            require(not ({"radius", "cone", "save"} & e.keys()),
+            require(not ({"radius", "cone", "line", "save"} & e.keys()),
                     "packet volley requires a single target without a save")
         if "radius" in e:
             integer(e["radius"], 0)
@@ -3711,7 +3731,8 @@ class Turn:
         return result
 
     def effect(self, i, e):
-        require("cone" not in e and e["op"] != "area", "use roster for area geometry")
+        require("cone" not in e and "line" not in e and e["op"] != "area",
+                "use roster for area geometry")
         op = e["op"]
         require(op != "disarm", "weapon disarm requires the spatial roster")
         require(op not in ("summon", "dismiss"), "summoning requires the spatial roster")

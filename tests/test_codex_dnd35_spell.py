@@ -311,6 +311,9 @@ def duel(sheet, seed, label, receipt, scores=False):
     # The SRD hobgoblin's scores: an entanglement's Dexterity penalty needs a
     # base score (abilities.check_ability_mod), which the control card omits.
     hob["card"]["attributes"] = dict(str=13, dex=11, con=12, int=10, wis=9, cha=8)
+    # The SRD hobgoblin is a humanoid (goblinoid): a creature type filter
+    # (Junglerazer's "only") reads it.
+    hob["card"].setdefault("type", dict(type="humanoid", subtypes=["goblinoid"]))
     state = r.start(
         [report, hob],
         [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30, living=True),

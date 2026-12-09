@@ -63,7 +63,7 @@ The remaining 5e rows need a coded source for those books, and none is open. The
 | equipment | 237 | 34 | 187 | 16 |
 | magic-items | 362 | 0 | 362 | 0 |
 | monsters | 334 | 304 | 8 | 22 |
-| spells | 319 | 17 | 253 | 49 |
+| spells | 319 | 18 | 253 | 48 |
 
 | Rank | Missing primitive or idiom | Entries blocked | Examples |
 |---:|---|---:|---|
@@ -83,9 +83,8 @@ The remaining 5e rows need a coded source for those books, and none is open. The
 | 14 | casting time 1 reaction | 1 | Hellish Rebuke |
 | 15 | casting time 10 minutes | 1 | Prayer of Healing |
 | 16 | needs primitive: damage that cannot reduce below 1 hit point | 1 | Harm |
-| 17 | needs primitive: line area | 1 | Lightning Bolt |
-| 18 | needs primitive: no effect on undead or constructs | 1 | Blight |
-| 19 | physical damage from a spell | 1 | Prismatic Spray |
+| 17 | needs primitive: no effect on undead or constructs | 1 | Blight |
+| 18 | physical damage from a spell | 1 | Prismatic Spray |
 
 Features left out of converted monsters (each monster counted once per feature, listed in its card's `omitted`):
 
@@ -103,10 +102,10 @@ Features left out of converted monsters (each monster counted once per feature, 
 | 10 | legendary action | 31 |
 | 11 | immunity to physical damage | 28 |
 | 12 | movement mode burrow | 20 |
-| 13 | source: area or target only in description | 16 |
-| 14 | damage option choice | 14 |
-| 15 | needs primitive: damage vulnerability | 14 |
-| 16 | reaction | 11 |
+| 13 | damage option choice | 14 |
+| 14 | needs primitive: damage vulnerability | 14 |
+| 15 | reaction | 11 |
+| 16 | source: area or target only in description | 8 |
 | 17 | source: attack without damage | 5 |
 | 18 | multiattack: names an unconverted action | 3 |
 | 19 | physical damage rider | 3 |
@@ -116,7 +115,7 @@ Features left out of converted monsters (each monster counted once per feature, 
 | 23 | needs primitive: attack damage type necrotic | 1 |
 | 24 | save rider on an attack | 1 |
 
-Converted spells: Acid Arrow, Acid Splash, Burning Hands, Circle of Death, Cone of Cold, Cure Wounds, Finger of Death, Fire Bolt, Fireball, Freezing Sphere, Poison Spray, Ray of Frost, Sacred Flame, Shatter, Shocking Grasp, Sunburst, Vicious Mockery.
+Converted spells: Acid Arrow, Acid Splash, Burning Hands, Circle of Death, Cone of Cold, Cure Wounds, Finger of Death, Fire Bolt, Fireball, Freezing Sphere, Lightning Bolt, Poison Spray, Ray of Frost, Sacred Flame, Shatter, Shocking Grasp, Sunburst, Vicious Mockery.
 
 Converted equipment: Battleaxe, Club, Crossbow, hand, Crossbow, heavy, Crossbow, light, Dagger, Dart, Flail, Glaive, Greataxe, Greatclub, Greatsword, Halberd, Handaxe, Javelin, Light hammer, Longbow, Longsword, Mace, Maul, Morningstar, Pike, Quarterstaff, Rapier, Scimitar, Shortbow, Shortsword, Sickle, Sling, Spear, Trident, War pick, Warhammer, Whip.
 
@@ -133,6 +132,7 @@ Rules text left out of converted spells (in each receipt's `omitted`):
 | Fire Bolt | ignites unattended flammable objects |
 | Fireball | spreads around corners; ignites unattended flammable objects |
 | Freezing Sphere | freezes water; holding the globe to throw later |
+| Lightning Bolt | ignites flammable objects that aren't worn or carried |
 | Ray of Frost | speed reduced by 10 feet until the start of the caster's next turn |
 | Sacred Flame | the target gains no benefit from cover |
 | Shatter | inorganic creatures save with disadvantage; damages unattended objects |
