@@ -75,16 +75,21 @@ grants several skill bonuses (Essence of the Raptor) is one modifier per
 skill; what it grants outside the engine vocabulary (speed, scent, swim
 speed) is listed under `omitted`.
 
+A mass buff whose row only says it "functions like" a single-target spell
+(Bull's Strength, Mass and the other mass ability spells) takes its numbers from
+the base spell's own row and applies them to the caster, one of its subjects;
+the other subjects are listed under `omitted`.
+
 <!-- generated: python scripts/importers/codex_dnd35_spell.py --markdown -->
 | Family | Rows | Converted | Gap |
 |---|---:|---:|---:|
-| spell | 1753 | 126 | 1627 |
+| spell | 1753 | 135 | 1618 |
 | epic_spell | 64 | 0 | 64 |
 
 | Effect kind | Effects |
 |---|---:|
-| buff | 102 |
-| summon | 30 |
+| buff | 117 |
+| summon | 31 |
 | ray | 7 |
 | energy single | 7 |
 | area | 6 |
@@ -97,8 +102,8 @@ speed) is listed under `omitted`.
 
 | Gap | Rows |
 |---|---:|
-| no combat effect: utility | 178 |
-| no combat effect: divination | 83 |
+| no combat effect: utility | 117 |
+| no combat effect: divination | 59 |
 | needs primitive: compulsion | 58 |
 | needs primitive: wall (persistent area of effect) | 51 |
 | needs primitive: damage form outside the energy vocabulary | 46 |
@@ -106,7 +111,6 @@ speed) is listed under `omitted`.
 | needs primitive: teleport | 39 |
 | needs primitive: dispel magic | 38 |
 | needs primitive: ability damage | 37 |
-| no combat effect: skill or ability check modifier | 36 |
 | needs primitive: spell resistance grant | 32 |
 | needs primitive: polymorph | 30 |
 | needs primitive: blinded condition | 30 |
@@ -117,9 +121,10 @@ speed) is listed under `omitted`.
 | needs primitive: damage reduction | 22 |
 | epic seed spell: needs primitive: epic spell development | 20 |
 | needs primitive: fear conditions | 20 |
+| no combat effect: skill or ability check modifier | 19 |
 | needs primitive: triggered magic trap (glyph, symbol, sigil or snare) | 18 |
 | needs primitive: one save or SR roll for several effects | 17 |
-| source: casting time missing | 17 |
 | needs primitive: healing another creature | 16 |
 | needs primitive: spell resistance on a melee touch attack | 15 |
+| needs primitive: negative energy damage (heals undead) | 14 |
 <!-- end generated -->
