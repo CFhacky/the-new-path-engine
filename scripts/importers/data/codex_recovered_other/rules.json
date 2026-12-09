@@ -6351,8 +6351,16 @@
   "terms_and_affixes|Dungeon Masters Guide v3.5|Flaming Burst": {
    "edition": "35",
    "fields_sha256": "da0e828f7be82837120070c3c7de82c70cd9ee40cfb2a62c7ca22781467e0da4",
-   "gap": "needs primitive: damage dice only on a confirmed critical",
-   "rule": null,
+   "kind": "weapon",
+   "rule": {
+    "crit_riders": [
+     {
+      "kind": "fire",
+      "per_multiplier": true,
+      "value": "1d10"
+     }
+    ]
+   },
    "sha256": "3bc859a4544822b759d0c4d425dc420c15c33f97dfbf6d6777cde7177f820dcd"
   },
   "terms_and_affixes|Dungeon Masters Guide v3.5|Fortification": {
@@ -6400,8 +6408,16 @@
   "terms_and_affixes|Dungeon Masters Guide v3.5|Icy Burst": {
    "edition": "35",
    "fields_sha256": "beec1ffafd6bd4c9b8589495917ec7b131a8163521a32f277af650f4f70415da",
-   "gap": "needs primitive: damage dice only on a confirmed critical",
-   "rule": null,
+   "kind": "weapon",
+   "rule": {
+    "crit_riders": [
+     {
+      "kind": "cold",
+      "per_multiplier": true,
+      "value": "1d10"
+     }
+    ]
+   },
    "sha256": "0a77313b3d9e0c00671194a292544c0cb35aad03e79d174c6dfe30f971d6087e"
   },
   "terms_and_affixes|Dungeon Masters Guide v3.5|Keen": {
@@ -6483,8 +6499,16 @@
   "terms_and_affixes|Dungeon Masters Guide v3.5|Shocking Burst": {
    "edition": "35",
    "fields_sha256": "29789d4ce5e6daf97343377f081d34d8fbbeab2b472bc8809de9a8785f000849",
-   "gap": "needs primitive: damage dice only on a confirmed critical",
-   "rule": null,
+   "kind": "weapon",
+   "rule": {
+    "crit_riders": [
+     {
+      "kind": "electricity",
+      "per_multiplier": true,
+      "value": "1d10"
+     }
+    ]
+   },
    "sha256": "175df98dc41c6e3f8b6aafeaf27f5a33b077ef9c83b726fddfd037d4e9ce30fa"
   },
   "terms_and_affixes|Dungeon Masters Guide v3.5|Silent Moves": {
@@ -6551,7 +6575,7 @@
   "terms_and_affixes|Dungeon Masters Guide v3.5|Thundering": {
    "edition": "35",
    "fields_sha256": "1b15ddc220cf0972ea1babfed3020374a923cab5c7b6acebd240ce160129984e",
-   "gap": "needs primitive: damage dice only on a confirmed critical",
+   "gap": "needs primitive: condition on a confirmed critical hit (deafened, Fortitude DC 14)",
    "rule": null,
    "sha256": "50b011f692cb28ad0543dc02ed864597d602b2b23cee25b3a48bbfe06984890d"
   },

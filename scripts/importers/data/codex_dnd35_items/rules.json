@@ -7,7 +7,7 @@
   "derive": {},
   "kind": "property",
   "omitted": [
-   "more acid on a critical hit (needs primitive: critical-hit damage rider)"
+   "more acid on a critical hit (needs primitive: effect replaced or added on a confirmed critical hit)"
   ],
   "params": {
    "attack": 5,
@@ -246,7 +246,7 @@
   "derive": {},
   "kind": "property",
   "omitted": [
-   "more fire on a critical hit (needs primitive: critical-hit damage rider)"
+   "more fire on a critical hit (needs primitive: effect replaced or added on a confirmed critical hit)"
   ],
   "params": {
    "attack": 5,
@@ -361,7 +361,7 @@
   "derive": {},
   "kind": "property",
   "omitted": [
-   "more cold on a critical hit (needs primitive: critical-hit damage rider)"
+   "more cold on a critical hit (needs primitive: effect replaced or added on a confirmed critical hit)"
   ],
   "params": {
    "attack": 5,
@@ -420,7 +420,7 @@
   "derive": {},
   "kind": "property",
   "omitted": [
-   "more electricity on a critical hit (needs primitive: critical-hit damage rider)"
+   "more electricity on a critical hit (needs primitive: effect replaced or added on a confirmed critical hit)"
   ],
   "params": {
    "attack": 5,
@@ -731,7 +731,49 @@
   "sha256": "43d335201383bda5ac3007850bd3337ef127f0a67d57e8e46f63600361de2ac0"
  },
  "magic_item|Arms and Equipment Guide|Acidic Burst": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "derive": {},
+  "kind": "property",
+  "omitted": [
+   "the 1d6 acid is the Corrosive property's (Arms and Equipment Guide), which the row says it functions as"
+  ],
+  "params": {
+   "attack": 5,
+   "critical": 19,
+   "damage_bonus": 2,
+   "dice": "1d8",
+   "multiplier": 2,
+   "ranged": false
+  },
+  "pools": {},
+  "rules": {
+   "Acidic Burst": {
+    "effects": [
+     {
+      "accuracy": "$attack",
+      "bonus": "$damage_bonus",
+      "crit_riders": [
+       {
+        "kind": "acid",
+        "per_multiplier": true,
+        "value": "1d10"
+       }
+      ],
+      "critical": "$critical",
+      "dice": "$dice",
+      "multiplier": "$multiplier",
+      "op": "profile",
+      "ranged": "$ranged",
+      "riders": [
+       {
+        "kind": "acid",
+        "value": "1d6"
+       }
+      ]
+     }
+    ],
+    "time": "main"
+   }
+  },
   "sha256": "72ad4a833f84cbe36a7ec031911d889cd3fe773abc32815284a5d8da791adf9c"
  },
  "magic_item|Arms and Equipment Guide|Aquatic": {
@@ -2550,7 +2592,7 @@
   "sha256": "af520c33c4d19c34458d834e714ab9e5741619a4c2b6018d1c1879d090f9aea9"
  },
  "magic_item|Arms and Equipment Guide|Dimensional Prism": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "0e117e5350a1afe4af2122c8baf691ca8ebf86631ee25e1d815c945054b52a45"
  },
  "magic_item|Arms and Equipment Guide|Disarming": {
@@ -2650,7 +2692,7 @@
   "sha256": "dcc4291dbd6556d572abfc2451ea24242384dc3ce6709a8faf11ebee283431d3"
  },
  "magic_item|Arms and Equipment Guide|Dust of the Zephyr": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "0b1b88c468f22ba9e0a9b4cef33a9f44e8f78ec9efd4b766510d48eb167905a5"
  },
  "magic_item|Arms and Equipment Guide|Eager": {
@@ -2991,7 +3033,7 @@
   "sha256": "9c3a08edc4f185cb6b5119c33ec94a53ace13fb9cdc3305fcdaff380ab88d8b8"
  },
  "magic_item|Arms and Equipment Guide|Fan of Furious Flame": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "1678922050b2e87ea2ca0f3af29c0089f57ea157e6452bacaeaf99e3a7c9235a"
  },
  "magic_item|Arms and Equipment Guide|Fearsome": {
@@ -3494,7 +3536,7 @@
   "sha256": "0d28e7699f8fc8d7b32dca5468cc483b6cfeeb8212bc8b571cf73c13d04e8f35"
  },
  "magic_item|Arms and Equipment Guide|Goggles of Day": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "a8e8e59bf5775e8bcf27775419b86bd94fef071071812eb7c7367fd523a63b95"
  },
  "magic_item|Arms and Equipment Guide|Goggles of Nightblindness": {
@@ -4587,7 +4629,7 @@
   "enhancement": 2,
   "kind": "weapon",
   "omitted": [
-   "thundering: sonic damage on a critical hit (needs primitive: critical-hit damage rider)"
+   "thundering: sonic damage and deafness on a critical hit (needs primitive: condition on a confirmed critical hit (deafened, Fortitude DC 14))"
   ],
   "params": {
    "attack": 5,
@@ -6450,7 +6492,7 @@
   "derive": {},
   "kind": "property",
   "omitted": [
-   "stun on a critical hit (needs primitive: critical-hit damage rider)"
+   "stun on a critical hit (needs primitive: effect replaced or added on a confirmed critical hit)"
   ],
   "params": {
    "attack": 5,
@@ -7606,7 +7648,7 @@
   "sha256": "9fae15dd93b2523c41c3003f66facbcac79fae5a983f5e5d790babf1b61e8445"
  },
  "magic_item|Dungeon Master's Guide v3.5|Bead of Force": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "c5126416874680c42561674ef7ee9f0393a163c94caa31961c7073eda5e3ac91"
  },
  "magic_item|Dungeon Master's Guide v3.5|Belt of Dwarvenkind": {
@@ -8481,9 +8523,7 @@
   },
   "enhancement": 1,
   "kind": "weapon+activated",
-  "omitted": [
-   "flaming burst: extra dice on a critical hit (needs primitive: critical-hit damage rider)"
-  ],
+  "omitted": [],
   "params": {
    "attack": 5,
    "damage_bonus": 2,
@@ -8521,6 +8561,13 @@
      {
       "accuracy": "$accuracy",
       "bonus": "$bonus",
+      "crit_riders": [
+       {
+        "kind": "fire",
+        "per_multiplier": true,
+        "value": "1d10"
+       }
+      ],
       "critical": 19,
       "dice": "1d8",
       "multiplier": 2,
@@ -9875,7 +9922,7 @@
   "sha256": "a69f0c588034557436619ac270a79c5107e1a29843cfe2817002ed3e3d2c46e8"
  },
  "magic_item|Dungeon Master's Guide v3.5|Sleep Arrow": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "d4ddacf836e2adc299a251e731e0dca2352aa35ce9eb998d4da64bcee85472b7"
  },
  "magic_item|Dungeon Master's Guide v3.5|Slippers of Spider Climbing": {
@@ -10314,7 +10361,7 @@
   "sha256": "d5f49f7bd5a0bd8879a7f80a3074ef28891e5220ea571b5044d6c9a4341a1545"
  },
  "magic_item|Dungeon Master's Guide v3.5|Ulumination": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "e04cc0da7b8d95ef3a6e66ab88fcfd28e2b5ffb396ee094516b394e6aa65e0eb"
  },
  "magic_item|Dungeon Master's Guide v3.5|Unguent of Timelessness": {
@@ -10446,7 +10493,47 @@
   "sha256": "55c35e27c09dc6914f5f3fa4801711f5b6c879ed1944b595d735b97338c7a81f"
  },
  "magic_item|Magic Item Compendium|Acidic Burst": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "derive": {},
+  "kind": "property",
+  "omitted": [],
+  "params": {
+   "attack": 5,
+   "critical": 19,
+   "damage_bonus": 2,
+   "dice": "1d8",
+   "multiplier": 2,
+   "ranged": false
+  },
+  "pools": {},
+  "rules": {
+   "Acidic Burst": {
+    "effects": [
+     {
+      "accuracy": "$attack",
+      "bonus": "$damage_bonus",
+      "crit_riders": [
+       {
+        "kind": "acid",
+        "per_multiplier": true,
+        "value": "1d10"
+       }
+      ],
+      "critical": "$critical",
+      "dice": "$dice",
+      "multiplier": "$multiplier",
+      "op": "profile",
+      "ranged": "$ranged",
+      "riders": [
+       {
+        "kind": "acid",
+        "value": "1d6"
+       }
+      ]
+     }
+    ],
+    "time": "main"
+   }
+  },
   "sha256": "2ba5741e62e7c8f7fa26fc4028da44f4f3f001d23c1e82e2af9b68989ddfe327"
  },
  "magic_item|Magic Item Compendium|Adamantine Mind Blade Gauntlets": {
@@ -11019,7 +11106,7 @@
   "sha256": "b6e4836b80389c8fbf06d35ce7a408c47daf78761bbe1bbe5d39a0ec3a129d02"
  },
  "magic_item|Magic Item Compendium|Belt Of Battle": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "03d0311385e00b3bab2a1a4cbc46b479ce2597cb453d7e86cf330ca3f175745e"
  },
  "magic_item|Magic Item Compendium|Belt Of Growth": {
@@ -11179,7 +11266,7 @@
   "sha256": "169e9ea8cef69aef6459d39c4a9ce9fc359db91d407b79cb6e4b712751c898d4"
  },
  "magic_item|Magic Item Compendium|Blight Stone": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "21bb91355df6e865d7de55d1bd51db1a74c7edd5841ce0762b47c0f562395420"
  },
  "magic_item|Magic Item Compendium|Blighter’S Hex-Eye": {
@@ -11300,7 +11387,7 @@
   "sha256": "2d6dae622b0292efbcb2a828cc6538723ff64a64c3d031c0cc89f125c3607626"
  },
  "magic_item|Magic Item Compendium|Boots Of Stomping": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "f17b5b52c8c9117a9bed5a959c9061beaee641d2438c108c1ef2fc152f839bd6"
  },
  "magic_item|Magic Item Compendium|Boots Of Swift Passage": {
@@ -11714,7 +11801,7 @@
   "sha256": "040f0ff24332ca554ae0aac9ad3d87a3d7100698c1be2fc4209c79fb5301ba3c"
  },
  "magic_item|Magic Item Compendium|Chasuble Of Fell Power, Greater": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "94031b7fc9d32f57940772dcf15bbd1a524af0f93c01a03ac920679eef21b0dd"
  },
  "magic_item|Magic Item Compendium|Chime Of Harmonic Agony": {
@@ -12328,7 +12415,7 @@
   "sha256": "8a415ac12255feabe8df09483bb80046294ffa966d898ee8ec7a2ffd608288f8"
  },
  "magic_item|Magic Item Compendium|Desiccating Burst": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs primitive: condition on a confirmed critical hit (fatigued) and critical dice doubled against plants and water elementals",
   "sha256": "7e9844c9061ec22e264970a7e73425fa41d385b8b7eea749cb6a5d61f09d7470"
  },
  "magic_item|Magic Item Compendium|Desperation Chain": {
@@ -12417,7 +12504,7 @@
   "sha256": "bc90d00d19ef408eb1be107143f4708c7ed0b9e8b43960366801ece113c55914"
  },
  "magic_item|Magic Item Compendium|Doom Burst": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs primitive: condition on a confirmed critical hit (shaken 5 rounds, also on creatures immune to critical hits)",
   "sha256": "3240e4cdfdf4026f5d1a592fbc36dd247f6be29f5b88734c71050457e9b245b2"
  },
  "magic_item|Magic Item Compendium|Doss Lute": {
@@ -12429,7 +12516,7 @@
   "sha256": "5b2b506a44ad7bef5caea90348d9048188eb4831c359abd88c0685c54f548224"
  },
  "magic_item|Magic Item Compendium|Dragon Mask": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "d6eea3d477e8b1d699cbc38a6ae72ab343b13d5e21dd9613c8eb797fa99ee2d0"
  },
  "magic_item|Magic Item Compendium|Dragon Spirit Amulet": {
@@ -12457,7 +12544,7 @@
   "sha256": "ef5dcfe325cbc36cc964d88a964465cde63c11fdb85f9b266008d9ec0497eb58"
  },
  "magic_item|Magic Item Compendium|Dragonhunter": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs primitive: critical multiplier and ability damage limited by target type (dragons)",
   "sha256": "29af975d3fb7124e07b0fe4685243b8775d9174e068ae32af1d6b5422552b3e5"
  },
  "magic_item|Magic Item Compendium|Dragonrider Armor": {
@@ -12528,7 +12615,7 @@
   "sha256": "afce629745bc625f9791bccb96d1b37eb958de423f1131007bd2cfb9a77ff736"
  },
  "magic_item|Magic Item Compendium|Eagle Claw Talisman": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "264c98ae7f540e18513a956603c8bd65b5c2e6ff2273b65f15f633324c910bfa"
  },
  "magic_item|Magic Item Compendium|Earthplate Armor": {
@@ -12576,7 +12663,7 @@
   "sha256": "e66e67e9174dca69d83cd2d0c47b51728cba31ae0714301c31789482cbbb9ca7"
  },
  "magic_item|Magic Item Compendium|Electric Eel Hide": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "31eca7494fe271636f93a854ff67060a18fb77f4b4169358759c2ea0ab45caab"
  },
  "magic_item|Magic Item Compendium|Elixir Of Adamantine Blood": {
@@ -12668,7 +12755,7 @@
   "sha256": "897e82a5240350c1f77ae5760cf083450ed8d5d708b63b10115fcc9aca2e4ad6"
  },
  "magic_item|Magic Item Compendium|Everbright": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "d853ff0c6110fb233c25715113cf59ebedccdfaa5c3efe4bda4dadf567d6b699"
  },
  "magic_item|Magic Item Compendium|Everfull Mug": {
@@ -12770,7 +12857,7 @@
   "sha256": "87c6ee1f646b1a8d0bf428cfe7434839be1ca7f64b08d3ced94cf2ec786a4036"
  },
  "magic_item|Magic Item Compendium|Fiercebane": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs primitive: damage rider limited by target type (bane) and untyped critical-hit dice (DR treatment awaits an owner ruling)",
   "sha256": "510b19cd6b176257110ec77ddf684bdbce91912dfe5045b9ce7a3a94ef65cd93"
  },
  "magic_item|Magic Item Compendium|Fiery Tunic": {
@@ -12786,7 +12873,7 @@
   "sha256": "c8eb0c98cfd5e7bc09be393b4bf699bd17b05a415becee2d1e55ce614e1f2daf"
  },
  "magic_item|Magic Item Compendium|Flesh Ring Of Scorn": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs primitive: automatic critical confirmation with damage to the wielder",
   "sha256": "c39d79ffd89e4a80070e9a54ba20a8961666ca259066b449fac3be2d9100a1ee"
  },
  "magic_item|Magic Item Compendium|Flesheater": {
@@ -12847,7 +12934,7 @@
   "sha256": "05f1d4ab68fe2ab440b024fd813ce4d7a26ae5f6d08a8ef135d781bde0ffe22a"
  },
  "magic_item|Magic Item Compendium|Fountainhead Arrow": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "aefe8730652255e7a58087d9c631a0fc753bf4b025e1730b4bdf0df17d8d7402"
  },
  "magic_item|Magic Item Compendium|Foxhide Armor": {
@@ -13024,7 +13111,7 @@
   "sha256": "cc5f0f6a661f8973ec8a91177db057563963efd593b6dfcfbcd08e7c63454b57"
  },
  "magic_item|Magic Item Compendium|Gauntlets Of Mindfire": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "bbea741908e417ab1efa87656d88ccc9b99d67cbce8b90f2dee0f01aac58e503"
  },
  "magic_item|Magic Item Compendium|Gauntlets Of The Blazing Arc": {
@@ -13116,7 +13203,7 @@
   "sha256": "7c117425d5459012bcd4773bbe3cb991ab401552a9e6f5926e83358c2cd0b4b8"
  },
  "magic_item|Magic Item Compendium|Ghost Net": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "05b3443bc40eadb654c135c2bea11f9275c5dec9ac1c2dedbc3960446c5ec0a4"
  },
  "magic_item|Magic Item Compendium|Ghost Shroud": {
@@ -13166,15 +13253,15 @@
   "sha256": "19337937c497bd93586f025e42ffc2c41fad7729d9f16d9c20a45acbd051595f"
  },
  "magic_item|Magic Item Compendium|Glitter Stone": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "e524cfd99364ec065694b18988a51d94798cce8a284ca4f554b2c920f176c1ea"
  },
  "magic_item|Magic Item Compendium|Globe Of Sunlight": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "6e31e29d5afd9c12056f883574c5f2218b2abac68877a3dd2253c001130908ef"
  },
  "magic_item|Magic Item Compendium|Gloves Of Agile Striking": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "c7735bbfcfab45d7027fd286cb6d2d829d115426d3205c010335978021104e72"
  },
  "magic_item|Magic Item Compendium|Gloves Of Eldritch Admixture": {
@@ -13407,7 +13494,7 @@
   "sha256": "03c86d93deb2c50ad5b18291b0f7cba9a2890511ffa590bcacecb712b8af53f6"
  },
  "magic_item|Magic Item Compendium|Goggles Of Day": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "cd091f70b0d16f561501b8dd3fa8433fc9146bca8b72c2c009ba981b8b1bfdc4"
  },
  "magic_item|Magic Item Compendium|Goggles Of Draconic Vision": {
@@ -13496,7 +13583,7 @@
   "sha256": "ceeaa91621395354f88e6abeca2ff91755c5a48a39f94a59ec778a19d043ec1b"
  },
  "magic_item|Magic Item Compendium|Gwaeron’S Belt": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "e6a2ed6059d3fc38694d48be796b5a32770e55065f59dc1b2054eb79def53b5c"
  },
  "magic_item|Magic Item Compendium|Gwaeron’S Boots": {
@@ -13730,7 +13817,7 @@
   "sha256": "1872f6cc078e98f134730931ce79fab9472da4a5fea509369dcf70add36d3455"
  },
  "magic_item|Magic Item Compendium|Heavenly Burst": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs primitive: critical-hit rider limited by target alignment (evil) with blindness",
   "sha256": "1d6066687c14276616483690eecdf6e87cb9ee5929de2dc73dd581da9aa4321c"
  },
  "magic_item|Magic Item Compendium|Hellcat Gauntlets": {
@@ -13804,7 +13891,7 @@
   "sha256": "a49b3eadc6fa079a1b3db200624b1517266edb5144533bdf6c7290488fe41931"
  },
  "magic_item|Magic Item Compendium|Holy Surge": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "ff6cc4c6c48d2a988729c39c2dad87286b66304508deb2d4308d9b7ac6d87784"
  },
  "magic_item|Magic Item Compendium|Hooked Hammer Of The Hearthfire": {
@@ -13902,7 +13989,7 @@
   "sha256": "79d082099e8cfe4ad42385661601fe627c400468c80da7f5c777a82cf417c839"
  },
  "magic_item|Magic Item Compendium|Illuminating": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "f73c590cc6c20cafc32a0918d1747d0555e0ed1a9ca4d5d99c4c74238bf5eca9"
  },
  "magic_item|Magic Item Compendium|Illusion Bane": {
@@ -14008,11 +14095,11 @@
   "sha256": "b11d8bafaa9384061b874f553731950c924bc9d5f0252f62e102c3a0cd534e8a"
  },
  "magic_item|Magic Item Compendium|Lash Of Sands": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs primitive: effect replaced or added on a confirmed critical hit",
   "sha256": "7025da0604910ad7061e16aa99ff973554a3d88cad8dd4c07b75712ee2777579"
  },
  "magic_item|Magic Item Compendium|Lens Of The Desert": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "7fd98437689fdf3272793a77f86d27fd8795168161fa42d44a9c3a00764f698c"
  },
  "magic_item|Magic Item Compendium|Lenses Of Bright Vision": {
@@ -14148,7 +14235,7 @@
   "sha256": "5e0daf30bf9af38d19c7b96ea55e781716a782a5f36818fa98c6449d2f75e3ce"
  },
  "magic_item|Magic Item Compendium|Maiming": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs primitive: untyped critical-hit damage rider (DR treatment awaits an owner ruling)",
   "sha256": "58a190b05d058403b76ca5bc79c90484d319e27befcaec92fd1a24fed9275cca"
  },
  "magic_item|Magic Item Compendium|Manifester": {
@@ -14333,7 +14420,7 @@
   "sha256": "49d3848b0448b2b29dcd9d8557c72363496c117e59ba365e5b95eb2384e6270e"
  },
  "magic_item|Magic Item Compendium|Mithral Bells": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "fed72bea1ad9eadf36e9fc8cb592a418b6429eff7cec73f34c756f45e0cb3752"
  },
  "magic_item|Magic Item Compendium|Mithralmist Shirt": {
@@ -14450,7 +14537,7 @@
   "sha256": "b178db9de0d446e47e2990d52bbbe8889a2e49b927f466c27eca7dfb829456db"
  },
  "magic_item|Magic Item Compendium|Orb Of Blinding": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "f06939548b1718374d5b2e804720468f22f0485ff482fa97300dfa44b442aa0a"
  },
  "magic_item|Magic Item Compendium|Orb Of Environmental Adaptation": {
@@ -14502,7 +14589,7 @@
   "sha256": "8efe031d23e0d2b67ffd3b446844221d3b63d3370f478dc33e4f4080734fb8fc"
  },
  "magic_item|Magic Item Compendium|Paralytic Burst": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs primitive: condition on a confirmed critical hit (paralyzed 1 round, Will DC 17)",
   "sha256": "206bd6e85bfce655970bebc29adc642ea426c6499bd53ef7354b397cd17ea4ed"
  },
  "magic_item|Magic Item Compendium|Paralyzing": {
@@ -14682,7 +14769,7 @@
   "sha256": "de25e6bf68a6f0888a3a244a97255e1aec3c7a40a643001287acc2a8a1191ce3"
  },
  "magic_item|Magic Item Compendium|Prismatic Burst": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs primitive: condition on a confirmed critical hit (prismatic spray, DC 20)",
   "sha256": "b0836b6929f80680e113aabd89a9f50c49c531a8c6cd0fd96e93f800d52fc430"
  },
  "magic_item|Magic Item Compendium|Profane": {
@@ -14690,7 +14777,7 @@
   "sha256": "1c59efcec3b5d5886f6f1efb0fa75bebbdb5ee654a09d9ce9752d9c88140599b"
  },
  "magic_item|Magic Item Compendium|Profane Burst": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs primitive: critical dice by target type (good outsiders) and Constitution damage to a living wielder",
   "sha256": "6307c840a235b99f62b98bde9971febcc49ac5f8b860f6c86fd1f507385979b1"
  },
  "magic_item|Magic Item Compendium|Psibane": {
@@ -14743,7 +14830,50 @@
   "sha256": "edf0b95db5dcd01e1de14a9241d1ee03af6dd938a04e342031fe8380e0943d89"
  },
  "magic_item|Magic Item Compendium|Psychokinetic Burst": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "derive": {},
+  "kind": "property",
+  "omitted": [
+   "the burst against creatures immune to critical hits (needs primitive: critical-hit rider on a creature immune to critical hits)",
+   "hits incorporeal creatures through their miss chance"
+  ],
+  "params": {
+   "attack": 5,
+   "critical": 19,
+   "damage_bonus": 2,
+   "dice": "1d8",
+   "multiplier": 2,
+   "ranged": false
+  },
+  "pools": {},
+  "rules": {
+   "Psychokinetic Burst": {
+    "effects": [
+     {
+      "accuracy": "$attack",
+      "bonus": "$damage_bonus",
+      "crit_riders": [
+       {
+        "kind": "force",
+        "per_multiplier": true,
+        "value": "1d6"
+       }
+      ],
+      "critical": "$critical",
+      "dice": "$dice",
+      "multiplier": "$multiplier",
+      "op": "profile",
+      "ranged": "$ranged",
+      "riders": [
+       {
+        "kind": "force",
+        "value": "1d4"
+       }
+      ]
+     }
+    ],
+    "time": "main"
+   }
+  },
   "sha256": "369863db347a512445c0e548405c715e6a25cf26f63455db6099d82a0fb6e168"
  },
  "magic_item|Magic Item Compendium|Quarterstaff Of Battle": {
@@ -15266,7 +15396,7 @@
   "sha256": "59e66c3a1f535d0fc4ea43f3f57aef7c45997d26d01ee91a77162b57fb4a890d"
  },
  "magic_item|Magic Item Compendium|Robe Of Retaliation": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "a52562d389fefd869cd6179621f7074d59664833fcf79152e2934392574b7c84"
  },
  "magic_item|Magic Item Compendium|Robe Of The Inferno": {
@@ -15461,7 +15591,7 @@
   "enhancement": 1,
   "kind": "weapon",
   "omitted": [
-   "inflict serious wounds on a critical hit (needs primitive: critical-hit damage rider)",
+   "inflict serious wounds on a critical hit (needs primitive: effect replaced or added on a confirmed critical hit)",
    "empowered or maximized on negative-dominant planes"
   ],
   "params": {
@@ -15754,7 +15884,7 @@
   "sha256": "ab975a3639907ea54ceffa6ab1665c7164f5125df5716b67d14bcb94f7dc40ab"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Cacophony": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "c3c51372d2bcd7c97af18433a7bfff88de93f72a3d0f6e2230ebaa1f9345b97b"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Conjuration": {
@@ -15975,7 +16105,7 @@
   "sha256": "1b4356cc2164843237b33997e22ce425b111fbc7b67dfd86b46bdd10e6d53d44"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Illumination": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "519138e17e2f6518fca6745bc2321d3dc3c4ab890af74a4c2d4fecd9cb869737"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Illusion": {
@@ -16757,7 +16887,7 @@
   "sha256": "310612ea418d92e256e51c94b7fd350c3ac7a4435e47a561264bde6f3630f2ee"
  },
  "magic_item|Magic Item Compendium|Sacred Burst": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs primitive: critical dice by target type (evil outsiders) and Charisma damage to an undead wielder",
   "sha256": "401c30c196b90b39c101e374b6618efc4ee4013fab13f888858ed218d6731b45"
  },
  "magic_item|Magic Item Compendium|Sacred Scabbard": {
@@ -16885,7 +17015,50 @@
   "sha256": "2a787a1baaa8d03c767de86f0dfa37ca3b5e64650c0b9bd5cb1eb0554fbedeb0"
  },
  "magic_item|Magic Item Compendium|Screaming Burst": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "derive": {},
+  "kind": "property",
+  "omitted": [
+   "negated inside magical silence (no silence in the engine)",
+   "the burst against creatures immune to critical hits (needs primitive: critical-hit rider on a creature immune to critical hits)"
+  ],
+  "params": {
+   "attack": 5,
+   "critical": 19,
+   "damage_bonus": 2,
+   "dice": "1d8",
+   "multiplier": 2,
+   "ranged": false
+  },
+  "pools": {},
+  "rules": {
+   "Screaming Burst": {
+    "effects": [
+     {
+      "accuracy": "$attack",
+      "bonus": "$damage_bonus",
+      "crit_riders": [
+       {
+        "kind": "sonic",
+        "per_multiplier": true,
+        "value": "1d8"
+       }
+      ],
+      "critical": "$critical",
+      "dice": "$dice",
+      "multiplier": "$multiplier",
+      "op": "profile",
+      "ranged": "$ranged",
+      "riders": [
+       {
+        "kind": "sonic",
+        "value": "1d4"
+       }
+      ]
+     }
+    ],
+    "time": "main"
+   }
+  },
   "sha256": "68feb698e9cd68cc0426868f96c830824dd4e3c2d1b79693fb10dcbc9f6937db"
  },
  "magic_item|Magic Item Compendium|Scrolls Of Uncertain Provenance": {
@@ -17067,11 +17240,11 @@
   "sha256": "e3dda1b1f49df9cecf8c2c07fe6ce1aebc3b317a912fa21388e04526e130640d"
  },
  "magic_item|Magic Item Compendium|Sleeping Spike": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "3ef7e0ba9398aba84e60140f1f903730f981e4b377ffe85a44a0557fbfef1fd6"
  },
  "magic_item|Magic Item Compendium|Slow Burst": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs primitive: condition on a confirmed critical hit (slowed 3 rounds, Will DC 14)",
   "sha256": "d80f6446497cae98e1487634e247850f3aedde70e7db3486883274070ca102f7"
  },
  "magic_item|Magic Item Compendium|Snakeblood Tooth": {
@@ -17105,7 +17278,7 @@
   "sha256": "1a4c2c6430af802727ec949e02cd49066fcbe9cf4ff554e7949b0b27c946fa19"
  },
  "magic_item|Magic Item Compendium|Soulvoid Orb": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "ad648cfcff82cb14bb4c8a91f6088fa9c4feeedca7ef55f3108ae559d9ea9dc4"
  },
  "magic_item|Magic Item Compendium|Spare Hand": {
@@ -17227,7 +17400,7 @@
   "sha256": "b220858bda2dfb8ca7b28761fac6509281c3dd42a131b8cdc3374f37f6684162"
  },
  "magic_item|Magic Item Compendium|Sphere Of Awakening": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "5ba42ff9ca7c61cbaca28f283480c1eb64608dd814046a3155d794e27a80aa00"
  },
  "magic_item|Magic Item Compendium|Spider Fang": {
@@ -17369,7 +17542,7 @@
   "sha256": "843b22eef676cee5744296af3cedda4ba73c92091b27beac06b02c2cbd91df52"
  },
  "magic_item|Magic Item Compendium|Stench Stone": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "ad12309466ff2129b67aea8da2ca7821a08f8dab5fcc66b3317545e591b881ba"
  },
  "magic_item|Magic Item Compendium|Stonereaver": {
@@ -17508,7 +17681,7 @@
   "sha256": "b5dcfcd48a4dcaab1a3ff9a9a61bff532038f0c96655fcf2e3c116f7d1d84941"
  },
  "magic_item|Magic Item Compendium|Stunning Spike": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "9c1611fe4e0a3a1a8489994433e68a27893cd364a14c0068c631bc657310d38c"
  },
  "magic_item|Magic Item Compendium|Stunshot Sling": {
@@ -18113,7 +18286,7 @@
   "sha256": "59f9b72ad4171fb7723b0ee1d9185c3790e05659153bbab89cfa1bfc4fadc3b8"
  },
  "magic_item|Magic Item Compendium|Unholy Surge": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "needs review: burst or critical-hit wording (keyword triage)",
   "sha256": "09a8b8aaff6184e33a172655d130cbbc9ea50c8a3ad1419928882e40a0b4129c"
  },
  "magic_item|Magic Item Compendium|Unicorn Pendant": {

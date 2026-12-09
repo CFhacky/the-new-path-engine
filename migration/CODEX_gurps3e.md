@@ -30,13 +30,14 @@ Spells and magic items compile from code:
     g3.compile_spell("Hinder", skill=13, energy=3)          # resisted by HT: Dodge -3
     g3.compile_item("Smiter", st=12)                        # base weapon + Puissance/Accuracy
     g3.compile_item("Sun Staff")                            # casts Fireball at skill 16
+    g3.compile_item("Dragonhide", grade="Adult")            # PD 4, DR 6 by the dragon's age
 
 ## Counts
 
 | Codex family | Rows with text | Converted |
 |---|---:|---:|
 | gurps3e_creature | 853 | 673 |
-| gurps3e_item | 752 | 51 |
+| gurps3e_item | 752 | 53 |
 | gurps3e_spell | 766 | 47 |
 
 Run `python scripts/importers/codex_gurps3e.py --markdown` for the full gap
@@ -75,6 +76,21 @@ Wave 4 (blocking spells, durations in seconds, area modifiers):
   primitive (`_REVIEWED` in `codex_gurps3e_lib/translate.py`), for example
   vision penalties in an area, barriers, knockback, suffocation, control and
   resistance by another spell's skill.
+
+Corpus-translator batch 1 (120 rows in the pipeline's rank order, each read
+in the full-text export; Age, Air-Golem and Create Air, whose export text is
+another spell's, were read in the sourcebook PDF):
+
+- **Translated:** Dragonhide (armor whose PD and DR the text gives by the
+  dragon's age: `compile_item(..., grade=...)`, default Hatchling) and
+  Mountebank's Stick (a Baton with Accuracy +2 and Puissance +2).
+- **No-combat verdicts** (`_BATCH1` in `codex_gurps3e_lib/translate.py`):
+  81 spells and items whose text states no fight effect now say what they do
+  instead, as `source: no combat rule in the text (...)`, the verdict the
+  non-combat converter reads.
+- **Named gaps:** the rest name the primitive they need (fright check, armor
+  divisor, forced All-Out Attack, damage on a failed HT roll, encumbrance,
+  time rate in an area and so on) or the missing source value.
 
 ## How rows are converted
 

@@ -27,7 +27,12 @@ DMG = "magic_item|Dungeon Master's Guide v3.5|"
 AEG = "magic_item|Arms and Equipment Guide|"
 ELH = "epic_item|Epic Level Handbook|"
 
-CRIT = "needs primitive: critical-hit damage rider"
+# Critical-hit damage dice that add to a hit are abilities CRIT_RIDERS; what
+# a critical hit replaces or inflicts besides damage still has no primitive.
+CRIT = "needs primitive: effect replaced or added on a confirmed critical hit"
+CRIT_IMMUNE = ("the burst against creatures immune to critical hits (needs primitive: "
+               "critical-hit rider on a creature immune to critical hits)")
+CRIT_CONDITION = "needs primitive: condition on a confirmed critical hit"
 ALIGN = "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling)"
 TYPE = "needs primitive: damage rider limited by target type"
 RETALIATE = "needs primitive: damage to a creature that strikes the wearer"
@@ -281,6 +286,43 @@ SPECS = {
     AEG + "Madness": dict(staff=True),
     AEG + "Goblin Lord": dict(staff=True),
     AEG + "Righteousness": dict(staff=True),
+    # Burst properties: critical-hit dice per step of the multiplier
+    # (abilities CRIT_RIDERS), beside the base property's rider the row states.
+    MIC + "Acidic Burst": dict(property=dict(riders=[("acid", "1d6")],
+                                             crit_riders=[("acid", "1d10")])),
+    AEG + "Acidic Burst": dict(property=dict(riders=[("acid", "1d6")],
+                                             crit_riders=[("acid", "1d10")]),
+                               omit=["the 1d6 acid is the Corrosive property's (Arms and "
+                                     "Equipment Guide), which the row says it functions as"]),
+    MIC + "Screaming Burst": dict(property=dict(riders=[("sonic", "1d4")],
+                                                crit_riders=[("sonic", "1d8")]),
+                                  omit=["negated inside magical silence (no silence in the engine)",
+                                        CRIT_IMMUNE]),
+    MIC + "Psychokinetic Burst": dict(property=dict(riders=[("force", "1d4")],
+                                                    crit_riders=[("force", "1d6")]),
+                                      omit=[CRIT_IMMUNE,
+                                            "hits incorporeal creatures through their miss chance"]),
+    MIC + "Desiccating Burst": dict(gap=CRIT_CONDITION + " (fatigued) and critical dice doubled "
+                                    "against plants and water elementals"),
+    MIC + "Profane Burst": dict(gap="needs primitive: critical dice by target type (good outsiders) "
+                                "and Constitution damage to a living wielder"),
+    MIC + "Sacred Burst": dict(gap="needs primitive: critical dice by target type (evil outsiders) "
+                               "and Charisma damage to an undead wielder"),
+    MIC + "Doom Burst": dict(gap=CRIT_CONDITION + " (shaken 5 rounds, also on creatures immune "
+                             "to critical hits)"),
+    MIC + "Paralytic Burst": dict(gap=CRIT_CONDITION + " (paralyzed 1 round, Will DC 17)"),
+    MIC + "Slow Burst": dict(gap=CRIT_CONDITION + " (slowed 3 rounds, Will DC 14)"),
+    MIC + "Prismatic Burst": dict(gap=CRIT_CONDITION + " (prismatic spray, DC 20)"),
+    MIC + "Heavenly Burst": dict(gap="needs primitive: critical-hit rider limited by target "
+                                 "alignment (evil) with blindness"),
+    MIC + "Maiming": dict(gap=ALIGN.replace("untyped weapon damage rider",
+                                            "untyped critical-hit damage rider")),
+    MIC + "Fiercebane": dict(gap=TYPE + " (bane) and untyped critical-hit dice "
+                             "(DR treatment awaits an owner ruling)"),
+    MIC + "Dragonhunter": dict(gap="needs primitive: critical multiplier and ability damage limited "
+                               "by target type (dragons)"),
+    MIC + "Flesh Ring Of Scorn": dict(gap="needs primitive: automatic critical confirmation with "
+                                      "damage to the wielder"),
     # ---------------------------------------------------------------- ELH
     ELH + "Acidic blast": dict(property=dict(riders=[("acid", "3d6")]),
                                omit=["more acid on a critical hit (" + CRIT + ")"]),

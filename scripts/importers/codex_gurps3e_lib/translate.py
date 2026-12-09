@@ -480,6 +480,11 @@ WEAPONS = {
     "Assassin's Knives": dict(base="Large Knife", usage="Thrown", puissance=3,
                               omitted=["invisible and silent in flight",
                                        "returns after one hour", "melee use at -1"]),
+    # Magic Items 1 (3e): a walking stick that "will function as a baton";
+    # Accuracy +2 and Puissance +2 apply to every manifestation.
+    "Mountebank's Stick": dict(base="Baton", puissance=2, accuracy=2,
+                               omitted=["hidden short spear, dagger and smallsword forms",
+                                        "Light Jet and Blur, for mages only"]),
     # Weapons whose damage the text states as thrust/swing plus adds
     # ("modes", GCS damage fields) instead of naming a Basic Set weapon. The
     # damage is GCS thrust/swing arithmetic at the wielder's ST, as for WEAPONS.
@@ -524,6 +529,12 @@ ARMOR = {
     "Shabby Armor": dict(pd=4, dr=7, omitted=["half weight", "illusion of shabbiness"]),
     "Hippolyta’s Girdle": dict(pd=3, dr=9, omitted=["Charisma and Leadership-15",
                                                     "reactions of men at -2"]),
+    # Magic Items 1 (3e): leather armor with the PD and DR of the dragon whose
+    # hide it is, by the dragon's age (param ``grade``, default the first).
+    "Dragonhide": dict(grades=[("Hatchling", 1, 1), ("Young", 2, 2), ("Adolescent", 2, 3),
+                               ("Adult", 4, 6), ("Monstrous", 4, 7)],
+                       omitted=["Resist Fire enchantment (needs primitive: granted damage-kind "
+                                "immunity)", "reaction penalty from dragons"]),
     "Shimmering Surcoat": dict(pd=0, dr=4, omitted=["worn over chain or lighter armor",
                                                     "Blur castable at 15 for normal energy"]),
 }
@@ -536,11 +547,10 @@ CASTS = {
                             omitted=["Hinder, Haste and Levitate at 16", "glass made passable"]),
 }
 
+FRIGHT_ITEM = ("needs primitive: fright check (Dragon mask; its Flame Jet casting skill is not "
+               "stated)")
 ITEM_GAPS = {
-    "Berserker's": "source: Accuracy and Puissance not quantified",
     "Variable Polearm": "source: Accuracy and Puissance not quantified",
-    "Mountebank's Stick": "source: base weapon not identified",
-    "Multitudinous Sword": "source: base weapon not identified",
     "Equalizer": "needs primitive: damage drained to the wielder (Steal Health)",
     "Wound Wand": "needs primitive: damage drained to the wielder (Steal Health)",
     "Shocking Mace": "needs primitive: per-weapon modifier (electrical damage rider)",
@@ -553,7 +563,6 @@ ITEM_GAPS = {
     "Evasive Armor": "needs primitive: DR against one damage type (chainmail vs. impaling)",
     "Sun King's Armor": attribute_gap("ST"),
     "Scabbard": "source: component spells only (PD and DR not stated)",
-    "Dragonhide": "source: PD and DR set by the source dragon's age",
     "Elven Silversilk": "needs primitive: DR against one damage type (chainmail vs. impaling)",
     "Satyr's Feet": attribute_gap("DX"),
     "Brawler's Gauntlets": attribute_gap("ST"),
@@ -564,18 +573,15 @@ ITEM_GAPS = {
     "Hotfinger Ring": "needs primitive: per-weapon modifier (unarmed burning damage)",
     "Frenzy": "needs primitive: forced All-Out Attack (no active defense)",
     "Axe of the Dwarven Thanes": "source: base weapon not identified",
-    "Hell Razor": "source: base weapon varies (longsword, broadsword, bastard sword or greatsword)",
     "Nature's Wrath": "needs primitive: armor divisor (Penetrating Blade)",
     "Diamond Dagger": "needs primitive: armor divisor (DR divided by 2)",
     "The Handy Blade": "needs primitive: armor divisor (Penetrating Blade)",
     "Tickling Whip": "needs primitive: entangle (Knots, Tickle)",
     "Swashbuckler’s Boots": "needs primitive: per-weapon modifier (kick)",
-    "Bowsword": "source: Accuracy and Puissance not quantified",
     "Tortoise Shell": "needs primitive: PD bonus capped at a maximum",
     "Cruel Cesti": attribute_gap("ST"),
     "Bearclaw Cesti": attribute_gap("ST"),
     "Heddsmann's Axe": attribute_gap("DX, ST"),
-    "Magical Masks": "source: three different masks in one entry",
     # Recovered-text rows of Magic Items 2 and 3 (3e): armor and helms whose PD
     # and DR come with more than ARMOR converts.
     "Armor of the Grand Caliph": "needs primitive: energy resistance (fire and heat)",
@@ -599,17 +605,26 @@ ITEM_GAPS = {
     "Flame-Servant’s Urn": "needs primitive: animated servant (Golem)",
     "Octopus Harness": "needs primitive: animated servant (Golem)",
     "Tireless Excavator": "needs primitive: animated servant (Golem)",
-    "Happy Hammer": "source: does not attack living beings",
     "Dancing Shield": "needs primitive: animated defender (independent blocks)",
     "Productive Ice Pick": "needs primitive: damage rider conditional on penetrating DR",
     "Quantrill's Pistol": "source: base firearm not in the GCS Basic Set records",
     "Orcbalm": "source: healing amount not stated (energy of the Major Healing effect)",
     "Cesti of Giant Fists": "needs primitive: doubled swing damage",
-    "Staff of Cursing": "source: casts Curse, which has no hand translation",
     "Explosive Arrows": "needs primitive: explosion (damage in adjacent hexes)",
-    "One-Stroke Axe": "source: damage applies to plants only",
     "Peacemaker’s Staff": "needs primitive: forced Pacifism over an area (Contest of Wills)",
     "Centaur’s Bow": "needs primitive: mounted-combat modifiers",
+    # Corpus-translator batch 1.
+    "Berserker's": ("needs primitive: parry during an All-Out Attack (Dancing Weapon variant; "
+                    "Accuracy and Puissance not quantified)"),
+    "Bowsword": ("needs primitive: ranged sword strike defended only by Block (base Shortsword "
+                 "or Broadsword varies)"),
+    "Hell Razor": "needs primitive: armor divisor (DR halved; base weapon varies)",
+    "Magical Masks": FRIGHT_ITEM,
+    "One-Stroke Axe": ("needs primitive: damage only against plants (GURPS creatures carry no "
+                       "creature type)"),
+    "Staff of Cursing": "needs primitive: die-roll modifier (Curse)",
+    "Multitudinous Sword": "source: base weapon chosen by the wielder (any sword or knife)",
+    "Happy Hammer": "source: no combat rule in the text (does not strike living beings)",
     "Swashbuckler’s Cloak": SKILL_GAP,
     "Juggling Gloves": SKILL_GAP,
 }
@@ -778,6 +793,128 @@ RESISTED_GAPS = {
     "Remove Shadow": "source: no combat rule in the text (utility spell)",
     "Slide": "source: no combat rule in the text (utility spell)",
 }
+# Corpus-translator batch 1 (rows read in the full-text Codex export; three
+# whose export text is another spell's were read in the sourcebook PDF). A
+# no-combat verdict names what the spell does instead; a gap names what the
+# effect still needs. These override the class and resistance fallbacks.
+def _nc(what):
+    return "source: no combat rule in the text (" + what + ")"
+
+
+FRIGHT = "needs primitive: fright check"
+_BATCH1 = {
+    "Accelerate Time": "needs primitive: time rate change in an area (extra actions inside it)",
+    "Age": _nc("ages the subject by months; text read in the sourcebook PDF, Magic 3e p. 75"),
+    "Air-Golem": _nc("an unseen worker repeating one task, unable to respond to events; text "
+                     "read in the sourcebook PDF, Magic 3e p. 71"),
+    "Alter Body": _nc("changes appearance"),
+    "Alter Visage": _nc("changes appearance"),
+    "Alter Voice": _nc("changes the voice"),
+    "Alter Terrain": _nc("reshapes terrain without injury"),
+    "Animate Plant": ("needs primitive: created ally with attributes set by the energy spent "
+                      "(animated plant)"),
+    "Avoid": _nc("searchers overlook the area"),
+    "Awaken": "needs primitive: recovery from stun or unconsciousness on a HT roll",
+    "Awaken Computer/TL": _nc("makes a computer sentient"),
+    "Beacon": _nc("eases teleport travel to an area"),
+    "Beast Link": _nc("calls a linked animal"),
+    "Beast Possession": CONTROL,
+    "Berserker": "needs primitive: forced All-Out Attack (Berserk)",
+    "Bladeturning": "needs primitive: change of the attack's damage type",
+    "Bless Plants": _nc("crop yield"),
+    "Blight": _nc("crop yield"),
+    "Boil Water": "source: steam damage by reference to the fire hex rule (p. B129), not stated",
+    "Borrow Language": _nc("borrows a language"),
+    "Borrow Skill": SKILL_GAP,
+    "Bravery": FRIGHT,
+    "Cadence": _nc("craft production rate"),
+    "Charge Powerstone": _nc("recharges a Powerstone"),
+    "Clean": _nc("cleans an area"),
+    "Cleansing": _nc("removes foreign matter from a willing subject"),
+    "Clouds": _nc("weather"),
+    "Communication": _nc("two-way long-distance communication"),
+    "Complex Illusion": _nc("illusion of sight and sound"),
+    "Conceal": _nc("vegetation hides objects"),
+    "Conceal Magic": _nc("hides magic from information spells"),
+    "Condense Steam": _nc("turns steam to water"),
+    "Continual Sunlight": _nc("light for days"),
+    "Contract Object": _nc("resizes an object"),
+    "Cook": _nc("cooks a meal"),
+    "Cool": _nc("weather"),
+    "Coolness": _nc("comfort in heat"),
+    "Copy": _nc("copies writing"),
+    "Create Acid": "source: acid damage not stated",
+    "Create Air": _nc("creates air; text read in the sourcebook PDF, Magic 3e p. 35"),
+    "Create Door": _nc("passage through an obstruction"),
+    "Create Food": _nc("creates food"),
+    "Create Fuel/TL": _nc("creates fuel"),
+    "Create Mount": ("needs primitive: created creature from stated attributes (the War mount "
+                     "attacks by p. B140)"),
+    "Create Plant": _nc("creates vegetation"),
+    "Create Servant": _nc("the servant cannot fight"),
+    "Create Steam": "source: steam damage by reference to the fire hex rule (p. B129), not stated",
+    "Create Well": _nc("spring output"),
+    "Cure Dehydration": _nc("restores dehydration fatigue"),
+    "Cure Insanity": _nc("removes mental disadvantages"),
+    "Cure Radiation": _nc("removes a radiation dose"),
+    "Cure Starvation": _nc("restores starvation fatigue"),
+    "Current": _nc("water currents"),
+    "Decapitation": "needs primitive: detached head controlling its body",
+    "Delayed Message": _nc("delayed spoken message"),
+    "Destroy Air": "needs primitive: damage on a failed HT roll (GURPS roll, not a d20 save)",
+    "Destroy Water": _nc("removes water"),
+    "Detect Magic": "source: information spell (no combat effect)",
+    "Disintegrate": "needs primitive: damage to objects (a foe's weapon, shield or armor)",
+    "Disorient": _nc("navigation"),
+    "Distill": _nc("distills liquid"),
+    "Drain Mana": _nc("makes a no-mana area over an hour"),
+    "Dream Projection": _nc("dream conversation"),
+    "Dream Sending": _nc("dream message"),
+    "Dream Viewing": _nc("views dreams"),
+    "Dry Well": _nc("spring output"),
+    "Dye": _nc("colors material"),
+    "Earth to Air": _nc("turns earth to air"),
+    "Echoes of the Past": _nc("replays past sounds"),
+    "Emotion Control": _nc("roleplayed emotion with no game effect"),
+    "Encrypt": _nc("makes writing unreadable"),
+    "Enlarge Object": _nc("resizes an object"),
+    "Essential Air": "needs primitive: damage bonus per die to fire in an area",
+    "Essential Earth": _nc("fertile earth"),
+    "Essential Flame": "source: fire damage by reference to Create Fire, not stated",
+    "Essential Food": _nc("creates food"),
+    "Exchange Bodies": _nc("permanent body exchange cast over an hour"),
+    "Explode": "needs primitive: fragmentation damage from an exploding object",
+    "Extend Object": _nc("resizes an object"),
+    "False Aura": _nc("fools detection spells"),
+    "False Memory": _nc("implants a memory"),
+    "Far-Feeling": _nc("remote touch"),
+    "Far-Tasting": _nc("remote taste and smell"),
+    "Fear": FRIGHT,
+    "Ferment": _nc("fermentation"),
+    "Fireproof": _nc("prevents ignition"),
+    "Forest Warning": _nc("warning of intruders"),
+    "Foul Water": _nc("spoils drinking water"),
+    "Freeze": _nc("freezes water"),
+    "Frost": ("needs primitive: damage restricted to fire creatures (GURPS creatures carry no "
+              "creature type)"),
+    "Glow": ("needs primitive: GURPS vision penalty in an area (engine clouds are d20 "
+             "concealment)"),
+    "Great Geas": _nc("a lasting command cast over a minute"),
+    "Great Voice": _nc("voice heard at a distance"),
+    "Haircut": _nc("trims hair"),
+    "Hallucination": _nc("a perceived presence or absence"),
+    "Hang Spell": _nc("delays another spell"),
+    "Hawk Vision": "needs primitive: range modifiers for ranged attacks (farsighted vision)",
+    "Heal Plant": _nc("heals plants"),
+    "Healing Slumber": _nc("healing over hours of sleep"),
+    "Hide": _nc("sense roll penalty to searchers"),
+    "Hide Object": _nc("hides an object"),
+    "Hush": "needs primitive: speech loss (spell casting without words)",
+    "Images of the Past": _nc("replays past images"),
+    "Increase Burden": "needs primitive: encumbrance (Move and Dodge by carried weight)",
+}
+SPELL_GAPS.update(_BATCH1)
+
 ATTRIBUTE = re.compile(r"resisted by (st|dx|iq|ht)\s*(?:[+-]\s*\d+)?$")
 BY_SPELL = re.compile(r"\bspells?\b|magelock|hide path|\bthe gate\b")
 

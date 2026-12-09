@@ -31,6 +31,13 @@ RIDERS = {"flaming": ("fire", "1d6"), "frost": ("cold", "1d6"), "shock": ("elect
 # Properties that add a rider on every hit and more dice on a critical hit.
 BURSTS = {"flaming burst": "flaming", "icy burst": "frost", "shocking burst": "shock",
           "corrosive burst": "corrosive", "acidic burst": "corrosive"}
+# The burst properties whose critical-hit dice the engine adds (abilities
+# CRIT_RIDERS): dice per step of the weapon's critical multiplier, as the
+# property rows state them (DMG v3.5 Flaming, Icy and Shocking Burst: +1d10
+# at x2, +2d10 at x3, +3d10 at x4; Arms and Equipment Guide and Magic Item
+# Compendium Acidic Burst: the same in acid).
+BURST_CRIT = {"flaming burst": ("fire", "1d10"), "icy burst": ("cold", "1d10"),
+              "shocking burst": ("electricity", "1d10"), "acidic burst": ("acid", "1d10")}
 # Properties and materials the engine leaves out, with the reason.
 OMIT = {
     "holy": "holy: +2d6 against evil targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))",
@@ -60,7 +67,7 @@ OMIT = {
     "darkwood": "darkwood: material (weight)",
     "throwing": "throwing: may be thrown (no thrown profile emitted)",
     "mighty cleaving": "mighty cleaving: an extra cleave (needs primitive: Cleave feat on the wielder)",
-    "thundering": "thundering: sonic damage on a critical hit (needs primitive: critical-hit damage rider)",
+    "thundering": "thundering: sonic damage and deafness on a critical hit (needs primitive: condition on a confirmed critical hit (deafened, Fortitude DC 14))",
     "merciful": "merciful: +1d6 and nonlethal damage (needs primitive: nonlethal rider)",
     "distance": "distance: doubled range increment (no range penalty in the engine)",
     "ki focus": "ki focus: channels ki attacks (needs primitive: ki attack delivery)",
@@ -69,8 +76,10 @@ OMIT = {
     "masterwork": None,
     "mighty": "mighty: Strength bonus on bow damage (sheet supplies its damage bonus)",
 }
+# Every burst name stays a known property (weapon() reads it); only those
+# outside BURST_CRIT list their critical dice as omitted.
 for burst, base in BURSTS.items():
-    OMIT[burst] = burst + ": extra dice on a critical hit (needs primitive: critical-hit damage rider)"
+    OMIT[burst] = burst + ": extra dice on a critical hit (source: critical dice not read for this burst)"
 
 OCR_WORDS = ((r"\bflam ?ing?\b", "flaming"), (r"\bfrest\b", "frost"))
 OMIT.update({

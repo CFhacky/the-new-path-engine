@@ -29,7 +29,7 @@ sha256 of each row's full text. It does not hold the text itself.
   that level's DC and pays from a 50-charge pool.
 
 Each item's receipt lists the parts the engine cannot run yet. Examples are
-burst critical dice, bane, holy and unholy, materials, and attacks of
+bane, holy and unholy, conditions inflicted on a critical hit, materials, and attacks of
 opportunity from staff casting. These parts are left out and are never
 approximated. Rows that `other_editions` already converts (Cloak of
 Resistance, Protection, Vest of the Archmagi and others) stay with it:
@@ -94,7 +94,7 @@ be identical on the Python reference and the Rust kernel. With
 <!-- generated: python scripts/importers/codex_dnd35_items.py -->
 | Family | Distinct rows | Converted here | Kept by other_editions | Gap named |
 |---|---:|---:|---:|---:|
-| magic_item | 1449 | 343 | 74 | 1032 |
+| magic_item | 1449 | 347 | 74 | 1028 |
 | epic_item | 130 | 5 | 12 | 113 |
 
 | Rule kind | Rows |
@@ -104,15 +104,15 @@ be identical on the Python reference and the Rust kernel. With
 | activated | 40 |
 | spell | 20 |
 | metamagic | 18 |
+| property | 18 |
 | staff | 16 |
-| property | 14 |
 
 | Gap | Rows |
 |---|---:|
 | source: no combat effect found (keyword triage) | 544 |
 | needs primitive: skill modifier | 63 |
-| needs primitive: critical-hit damage rider | 54 |
 | needs primitive: speed modifier | 45 |
+| needs review: burst or critical-hit wording (keyword triage) | 37 |
 | needs primitive: damage reduction modifier | 36 |
 | needs primitive: summoned creature | 32 |
 | needs primitive: line area | 24 |

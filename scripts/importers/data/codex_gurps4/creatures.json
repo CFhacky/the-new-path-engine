@@ -1459,6 +1459,56 @@
    "dodge": 9
   }
  },
+ "gurps_creature|GURPS 4e Natural Encyclopedia (compilation)|Bat, Fruit-Eating or Vampire": {
+  "sha256": "8a3cbd922becd94a9c4f48d2ce754179ea000eafd72673b1751906aa1adf030f",
+  "fighter": "bat-fruit-eating-or-vampire-g4",
+  "card": {
+   "name": "Bat, Fruit-Eating or Vampire",
+   "system": "35",
+   "status": "Codex statblock conversion (GURPS 4e)",
+   "source": "Codex export row gurps_creature|GURPS 4e Natural Encyclopedia (compilation)|Bat, Fruit-Eating or Vampire p. 10",
+   "scope": "Statblock HP, Dodge, Parry, DR and attack lines; d20 values are the gcs_gurps labelled fixture; everything else is listed under omitted.",
+   "reviewed": false,
+   "hp": 2,
+   "ac": 10,
+   "touch": 10,
+   "dr": 0,
+   "sr": 0,
+   "defense": 8,
+   "initiative": 0,
+   "bab": 2,
+   "saves": {
+    "fort": 0,
+    "ref": 0,
+    "will": 0
+   },
+   "abilities": {
+    "Bite": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 2,
+       "dice": "1d6",
+       "bonus": -6
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Bite: GURPS wounding modifier for cut (the hybrid engine applies none)",
+    "Bite: reach C",
+    "statblock traits, skills and special abilities other than the attack lines (not applied)"
+   ],
+   "notes": [
+    "GURPS attributes ST 2, DX 13, IQ 4, HT 10, Will 10, Per 10, Speed 5.75, SM -4",
+    "fighter name bat-fruit-eating-or-vampire-g4",
+    "attack lines written out from the row's text (codex_gurps4_lib/translations.py CREATURES)",
+    "no Parry: hybrid defense set to the statblock Dodge"
+   ],
+   "dodge": 8
+  }
+ },
  "gurps_creature|GURPS 4e Natural Encyclopedia (compilation)|Bat, Insect-Eating": {
   "sha256": "fa2c9ce552c7797a85f95338ec8f781ecb26ad6f03eb00e54fd236dd72d4eb0a",
   "fighter": "bat-insect-eating-g4",
@@ -10168,6 +10218,56 @@
    "dodge": 8
   }
  },
+ "gurps_creature|GURPS 4e Natural Encyclopedia (compilation)|Piranha (Piraña)": {
+  "sha256": "aa44b9baf883e8db73818f064028b578e3e8625136133aa16238cbb02aaba8dd",
+  "fighter": "piranha-pira-a-g4",
+  "card": {
+   "name": "Piranha (Piraña)",
+   "system": "35",
+   "status": "Codex statblock conversion (GURPS 4e)",
+   "source": "Codex export row gurps_creature|GURPS 4e Natural Encyclopedia (compilation)|Piranha (Piraña) p. 36",
+   "scope": "Statblock HP, Dodge, Parry, DR and attack lines; d20 values are the gcs_gurps labelled fixture; everything else is listed under omitted.",
+   "reviewed": false,
+   "hp": 3,
+   "ac": 10,
+   "touch": 10,
+   "dr": 0,
+   "sr": 0,
+   "defense": 9,
+   "initiative": 0,
+   "bab": 2,
+   "saves": {
+    "fort": 0,
+    "ref": 0,
+    "will": 0
+   },
+   "abilities": {
+    "Bite": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 2,
+       "dice": "1d6",
+       "bonus": -5
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Bite: GURPS wounding modifier for cut (the hybrid engine applies none)",
+    "Bite: the statblock is one swarm hex; swarm rules (B461) not applied",
+    "statblock traits, skills and special abilities other than the attack lines (not applied)"
+   ],
+   "notes": [
+    "GURPS attributes ST 3, DX 13, IQ 3, HT 11, Will 10, Per 10, Speed 6, SM -5",
+    "fighter name piranha-pira-a-g4",
+    "attack lines written out from the row's text (codex_gurps4_lib/translations.py CREATURES)",
+    "no Parry: hybrid defense set to the statblock Dodge"
+   ],
+   "dodge": 9
+  }
+ },
  "gurps_creature|GURPS 4e Natural Encyclopedia (compilation)|Porpoise (and Dolphin)": {
   "sha256": "2689c8de7422ae5c232c3cad22950aa688510c22504d33d6e62f20d3f6ccd32c",
   "fighter": "porpoise-and-dolphin-g4",
@@ -10517,6 +10617,56 @@
     "fighter name ranyar-g4"
    ],
    "dodge": 9
+  }
+ },
+ "gurps_creature|GURPS 4e Natural Encyclopedia (compilation)|Rat, Corpse": {
+  "sha256": "415db3893a6c8f03daea9221e19adee7394429d252c8a00833ee836d9137aea9",
+  "fighter": "rat-corpse-g4",
+  "card": {
+   "name": "Rat, Corpse",
+   "system": "35",
+   "status": "Codex statblock conversion (GURPS 4e)",
+   "source": "Codex export row gurps_creature|GURPS 4e Natural Encyclopedia (compilation)|Rat, Corpse p. 37",
+   "scope": "Statblock HP, Dodge, Parry, DR and attack lines; d20 values are the gcs_gurps labelled fixture; everything else is listed under omitted.",
+   "reviewed": false,
+   "hp": 5,
+   "ac": 10,
+   "touch": 10,
+   "dr": 0,
+   "sr": 0,
+   "defense": 8,
+   "initiative": 0,
+   "bab": 2,
+   "saves": {
+    "fort": 0,
+    "ref": 0,
+    "will": 0
+   },
+   "abilities": {
+    "Bite": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 2,
+       "dice": "1d1",
+       "bonus": 0
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Bite: GURPS wounding modifier for cut (the hybrid engine applies none)",
+    "Bite: the statblock is one swarm hex; swarm rules (B461) not applied",
+    "statblock traits, skills and special abilities other than the attack lines (not applied)"
+   ],
+   "notes": [
+    "GURPS attributes ST 1, DX 12, IQ 2, HT 10, Will 10, Per 10, Speed 5, Move 8, SM -6",
+    "fighter name rat-corpse-g4",
+    "attack lines written out from the row's text (codex_gurps4_lib/translations.py CREATURES)",
+    "no Parry: hybrid defense set to the statblock Dodge"
+   ],
+   "dodge": 8
   }
  },
  "gurps_creature|GURPS 4e Natural Encyclopedia (compilation)|Ratel, Giant": {
@@ -11077,6 +11227,56 @@
     "fighter name sapients-g4"
    ],
    "dodge": 9
+  }
+ },
+ "gurps_creature|GURPS 4e Natural Encyclopedia (compilation)|Scarab, Cipher (Swarm)": {
+  "sha256": "0c6f30db39d55ac6cc3a56eb427bb888f5fba52114939450e39d0602b9223562",
+  "fighter": "scarab-cipher-swarm-g4",
+  "card": {
+   "name": "Scarab, Cipher (Swarm)",
+   "system": "35",
+   "status": "Codex statblock conversion (GURPS 4e)",
+   "source": "Codex export row gurps_creature|GURPS 4e Natural Encyclopedia (compilation)|Scarab, Cipher (Swarm) p. 39",
+   "scope": "Statblock HP, Dodge, Parry, DR and attack lines; d20 values are the gcs_gurps labelled fixture; everything else is listed under omitted.",
+   "reviewed": false,
+   "hp": 1,
+   "ac": 10,
+   "touch": 10,
+   "dr": 0,
+   "sr": 0,
+   "defense": 5,
+   "initiative": 0,
+   "bab": -3,
+   "saves": {
+    "fort": 0,
+    "ref": 0,
+    "will": 0
+   },
+   "abilities": {
+    "Bite": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": -3,
+       "dice": "1d6",
+       "bonus": -6
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Bite: GURPS wounding modifier for cut (the hybrid engine applies none)",
+    "Bite: the statblock is one swarm hex; swarm rules (B461) not applied",
+    "statblock traits, skills and special abilities other than the attack lines (not applied)"
+   ],
+   "notes": [
+    "GURPS attributes ST 1, DX 7, IQ 2, HT 1, Will 9, Per 10, Speed 2, SM 0",
+    "fighter name scarab-cipher-swarm-g4",
+    "attack lines written out from the row's text (codex_gurps4_lib/translations.py CREATURES)",
+    "no Parry: hybrid defense set to the statblock Dodge"
+   ],
+   "dodge": 5
   }
  },
  "gurps_creature|GURPS 4e Natural Encyclopedia (compilation)|Scitalis": {
@@ -12138,6 +12338,57 @@
    "dodge": 6
   }
  },
+ "gurps_creature|GURPS 4e Natural Encyclopedia (compilation)|Slasher Fish": {
+  "sha256": "b372de1b2062d84c12f6ee3d61706245fa1a873c2ec6c67f9638fe008c091df9",
+  "fighter": "slasher-fish-g4",
+  "card": {
+   "name": "Slasher Fish",
+   "system": "35",
+   "status": "Codex statblock conversion (GURPS 4e)",
+   "source": "Codex export row gurps_creature|GURPS 4e Natural Encyclopedia (compilation)|Slasher Fish p. 42",
+   "scope": "Statblock HP, Dodge, Parry, DR and attack lines; d20 values are the gcs_gurps labelled fixture; everything else is listed under omitted.",
+   "reviewed": false,
+   "hp": 3,
+   "ac": 10,
+   "touch": 10,
+   "dr": 0,
+   "sr": 0,
+   "defense": 9,
+   "initiative": 0,
+   "bab": 5,
+   "saves": {
+    "fort": 0,
+    "ref": 0,
+    "will": 0
+   },
+   "abilities": {
+    "Bite": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d6",
+       "bonus": -5
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Bite: GURPS wounding modifier for cut (the hybrid engine applies none)",
+    "Bite: the statblock is one swarm hex; swarm rules (B461) not applied",
+    "Bite: reach C",
+    "statblock traits, skills and special abilities other than the attack lines (not applied)"
+   ],
+   "notes": [
+    "GURPS attributes ST 3, DX 14, IQ 3, HT 10, Will 10, Per 10, Speed 6, Move 7, SM -5",
+    "fighter name slasher-fish-g4",
+    "attack lines written out from the row's text (codex_gurps4_lib/translations.py CREATURES)",
+    "no Parry: hybrid defense set to the statblock Dodge"
+   ],
+   "dodge": 9
+  }
+ },
  "gurps_creature|GURPS 4e Natural Encyclopedia (compilation)|Sliver Cat": {
   "sha256": "f35c3dd43f9a19c823e848259ccf250953689a385b963a89b5fbcbf05237a6af",
   "fighter": "sliver-cat-g4",
@@ -13054,6 +13305,56 @@
    "notes": [
     "GURPS attributes ST 16, DX 14, IQ 2, HT 10, Will 10, Per 10, Speed 6, Move 6",
     "fighter name spider-web-spinning-giant-g4",
+    "no Parry: hybrid defense set to the statblock Dodge"
+   ],
+   "dodge": 9
+  }
+ },
+ "gurps_creature|GURPS 4e Natural Encyclopedia (compilation)|Spoiler": {
+  "sha256": "f6aac4db78e22610eff95bb98c6e5ca53f36c0f3ac50887ea7170bb7d427f7ad",
+  "fighter": "spoiler-g4",
+  "card": {
+   "name": "Spoiler",
+   "system": "35",
+   "status": "Codex statblock conversion (GURPS 4e)",
+   "source": "Codex export row gurps_creature|GURPS 4e Natural Encyclopedia (compilation)|Spoiler p. 44",
+   "scope": "Statblock HP, Dodge, Parry, DR and attack lines; d20 values are the gcs_gurps labelled fixture; everything else is listed under omitted.",
+   "reviewed": false,
+   "hp": 1,
+   "ac": 10,
+   "touch": 10,
+   "dr": 0,
+   "sr": 0,
+   "defense": 9,
+   "initiative": 0,
+   "bab": 5,
+   "saves": {
+    "fort": 0,
+    "ref": 0,
+    "will": 0
+   },
+   "abilities": {
+    "Bite": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d6",
+       "bonus": -6
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Bite: GURPS wounding modifier for cut (the hybrid engine applies none)",
+    "Bite: the statblock is one swarm hex; swarm rules (B461) not applied",
+    "statblock traits, skills and special abilities other than the attack lines (not applied)"
+   ],
+   "notes": [
+    "GURPS attributes ST 1, DX 14, IQ 5, HT 12, Will 10, Per 10, Speed 6.5, Move 7, SM -5",
+    "fighter name spoiler-g4",
+    "attack lines written out from the row's text (codex_gurps4_lib/translations.py CREATURES)",
     "no Parry: hybrid defense set to the statblock Dodge"
    ],
    "dodge": 9
@@ -14212,6 +14513,56 @@
    "dodge": 9
   }
  },
+ "gurps_creature|GURPS 4e Natural Encyclopedia (compilation)|Wing Mouth": {
+  "sha256": "3051e17a6d0ccda7524d68c70db74336610fab0583906088e3eaf078ad928f6b",
+  "fighter": "wing-mouth-g4",
+  "card": {
+   "name": "Wing Mouth",
+   "system": "35",
+   "status": "Codex statblock conversion (GURPS 4e)",
+   "source": "Codex export row gurps_creature|GURPS 4e Natural Encyclopedia (compilation)|Wing Mouth p. 49",
+   "scope": "Statblock HP, Dodge, Parry, DR and attack lines; d20 values are the gcs_gurps labelled fixture; everything else is listed under omitted.",
+   "reviewed": false,
+   "hp": 4,
+   "ac": 10,
+   "touch": 10,
+   "dr": 0,
+   "sr": 0,
+   "defense": 8,
+   "initiative": 0,
+   "bab": 2,
+   "saves": {
+    "fort": 0,
+    "ref": 0,
+    "will": 0
+   },
+   "abilities": {
+    "Bite": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 2,
+       "dice": "1d1",
+       "bonus": 0
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Bite: GURPS wounding modifier for cut (the hybrid engine applies none)",
+    "Bite: Disease follow-up (Affliction 3, HT-2, cyclic): needs primitive: disease",
+    "statblock traits, skills and special abilities other than the attack lines (not applied)"
+   ],
+   "notes": [
+    "GURPS attributes ST 2, DX 13, IQ 4, HT 10, Will 10, Per 10, Speed 5.75, SM -6",
+    "fighter name wing-mouth-g4",
+    "attack lines written out from the row's text (codex_gurps4_lib/translations.py CREATURES)",
+    "no Parry: hybrid defense set to the statblock Dodge"
+   ],
+   "dodge": 8
+  }
+ },
  "gurps_creature|GURPS 4e Natural Encyclopedia (compilation)|Wolf, Historical Dire": {
   "sha256": "b46990c5d6d87755e6e663e0fbdd20945370cb27032bd965365a9b2caa331441",
   "fighter": "wolf-historical-dire-g4",
@@ -14826,6 +15177,70 @@
     "no Parry: hybrid defense set to the statblock Dodge"
    ],
    "dodge": 10
+  }
+ },
+ "gurps_creature|GURPS Banestorm|Hellsharks": {
+  "sha256": "7064bd6a4657bf9071abf5876f6d363f7b60a636bb69a82a0d2bc949148a5b7d",
+  "fighter": "hellsharks-g4",
+  "card": {
+   "name": "Hellsharks",
+   "system": "35",
+   "status": "Codex statblock conversion (GURPS 4e)",
+   "source": "Codex export row gurps_creature|GURPS Banestorm|Hellsharks p. 223",
+   "scope": "Statblock HP, Dodge, Parry, DR and attack lines; d20 values are the gcs_gurps labelled fixture; everything else is listed under omitted.",
+   "reviewed": false,
+   "hp": 60,
+   "ac": 10,
+   "touch": 10,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 0,
+   "bab": 5,
+   "saves": {
+    "fort": 0,
+    "ref": 0,
+    "will": 0
+   },
+   "abilities": {
+    "Crushing Striker": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "7d6",
+       "bonus": 6
+      }
+     ]
+    },
+    "Sharp Teeth": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "7d6",
+       "bonus": -2
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Crushing Striker: GURPS wounding modifier for cr (the hybrid engine applies none)",
+    "Crushing Striker: trait modifiers not applied (Snout)",
+    "Sharp Teeth: GURPS wounding modifier for cut (the hybrid engine applies none)",
+    "statblock traits, skills and special abilities other than the attack lines (not applied)"
+   ],
+   "notes": [
+    "GURPS attributes ST 60, DX 13, IQ 2, HT 12, Will 10, Per 10, Speed 6.25, Move 10, SM +6",
+    "fighter name hellsharks-g4",
+    "Crushing Striker: natural weapon from the trait list (GCS record), skill 14",
+    "Sharp Teeth: natural weapon from the trait list (GCS record), skill 14",
+    "attack lines written out from the row's text (codex_gurps4_lib/translations.py CREATURES)",
+    "HP not printed: HP = ST (B16)",
+    "no Parry: hybrid defense set to the statblock Dodge"
+   ]
   }
  },
  "gurps_creature|GURPS Banestorm|Hippogriffs": {
@@ -16386,6 +16801,60 @@
     "no Parry: hybrid defense set to the statblock Dodge"
    ],
    "dodge": 9
+  }
+ },
+ "gurps_creature|GURPS Creatures of the Night 4|Clatternorn": {
+  "sha256": "7d15465fb2c540b4748dda79947ded8e1e1ae57c2f048136165f2ee7d5fee8c4",
+  "fighter": "clatternorn-g4",
+  "card": {
+   "name": "Clatternorn",
+   "system": "35",
+   "status": "Codex statblock conversion (GURPS 4e)",
+   "source": "Codex export row gurps_creature|GURPS Creatures of the Night 4|Clatternorn p. 7",
+   "scope": "Statblock HP, Dodge, Parry, DR and attack lines; d20 values are the gcs_gurps labelled fixture; everything else is listed under omitted.",
+   "reviewed": false,
+   "hp": 40,
+   "ac": 10,
+   "touch": 10,
+   "dr": 5,
+   "sr": 0,
+   "defense": 8,
+   "initiative": 0,
+   "bab": -2,
+   "saves": {
+    "fort": 0,
+    "ref": 0,
+    "will": 0
+   },
+   "abilities": {
+    "Batter": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": -2,
+       "dice": "5d6",
+       "bonus": 0
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Batter: GURPS wounding modifier for cr (the hybrid engine applies none)",
+    "Batter: skill is the statblock's Brawling-8",
+    "DR 5 is Partial (all but vitals)",
+    "thrown rocks and cars (4d-3 to 4d+5 cr, skill not printed)",
+    "6d+1 per blow against barriers and objects",
+    "statblock traits, skills and special abilities other than the attack lines (not applied)"
+   ],
+   "notes": [
+    "GURPS attributes ST 40, DX 6, IQ 6, HT 14, Will 13, Per 7, Speed 5.00, Move 5, SM +2",
+    "fighter name clatternorn-g4",
+    "attack lines written out from the row's text (codex_gurps4_lib/translations.py CREATURES)",
+    "HP not printed: HP = ST (B16)",
+    "no Parry: hybrid defense set to the statblock Dodge"
+   ],
+   "dodge": 8
   }
  },
  "gurps_creature|GURPS Creatures of the Night 4|Flutter Devil": {
@@ -18100,6 +18569,59 @@
     "no Parry: hybrid defense set to the statblock Dodge"
    ],
    "dodge": 10
+  }
+ },
+ "gurps_creature|GURPS Dungeon Fantasy 5 - Allies|Sylph": {
+  "sha256": "28f9e686d1685ba4875f4b0fae70fed4df494e8b357e6346368d652c9f7415d7",
+  "fighter": "sylph-g4",
+  "card": {
+   "name": "Sylph",
+   "system": "35",
+   "status": "Codex statblock conversion (GURPS 4e)",
+   "source": "Codex export row gurps_creature|GURPS Dungeon Fantasy 5 - Allies|Sylph p. 28",
+   "scope": "Statblock HP, Dodge, Parry, DR and attack lines; d20 values are the gcs_gurps labelled fixture; everything else is listed under omitted.",
+   "reviewed": false,
+   "hp": 10,
+   "ac": 10,
+   "touch": 10,
+   "dr": 0,
+   "sr": 0,
+   "defense": 9,
+   "initiative": 0,
+   "bab": 2,
+   "saves": {
+    "fort": 0,
+    "ref": 0,
+    "will": 0
+   },
+   "abilities": {
+    "Air Current Punch": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 2,
+       "dice": "1d6",
+       "bonus": -5,
+       "ranged": true,
+       "max_range": 30
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Air Current Punch: GURPS wounding modifier for cr (the hybrid engine applies none)",
+    "Air Current Punch: no range penalties",
+    "ST 0: Telekinesis 5 and the Further Traits options",
+    "statblock traits, skills and special abilities other than the attack lines (not applied)"
+   ],
+   "notes": [
+    "GURPS attributes ST 0, DX 12, IQ 10, HT 12, Will 11, Per 12, Speed 6.00, SM -3",
+    "fighter name sylph-g4",
+    "attack lines written out from the row's text (codex_gurps4_lib/translations.py CREATURES)",
+    "no Parry: hybrid defense set to the statblock Dodge"
+   ],
+   "dodge": 9
   }
  },
  "gurps_creature|GURPS Dungeon Fantasy 5 - Allies|Talus": {
