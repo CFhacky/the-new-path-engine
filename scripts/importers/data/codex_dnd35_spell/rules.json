@@ -330,7 +330,7 @@
  "spell|Complete Champion|Benediction": {
   "sha256": "9c135be314e1f20b67ff58435acfa41fe9bb346df470b6c89180a6fd44618a8e",
   "spell_level": 2,
-  "gap": "no combat effect: skill or ability check modifier",
+  "gap": "needs primitive: buff on an ally that cannot target the caster; one reroll of any d20 roll",
   "tags": [
    "abjuration"
   ]
@@ -338,7 +338,7 @@
  "spell|Complete Champion|Bewildering Mischance": {
   "sha256": "269bdf81291db83178c708d511bde4257d37d44b07a160b99c85bca3251a0d42",
   "spell_level": 5,
-  "gap": "no combat effect: skill or ability check modifier",
+  "gap": "needs primitive: roll twice and keep the lower on the target's saves, attacks and skill checks",
   "tags": [
    "enchantment",
    "compulsion",
@@ -357,7 +357,7 @@
  "spell|Complete Champion|Bewildering Visions": {
   "sha256": "ffbc4b58225bda5253b302cbd783bfeb12fe0a5e6a3f4f27f2186fcac2632fad",
   "spell_level": 2,
-  "gap": "no combat effect: divination",
+  "gap": "needs primitive: nauseated condition with a save repeated each round; one save for several effects (sickened)",
   "tags": [
    "illusion",
    "phantasm"
@@ -458,7 +458,7 @@
  "spell|Complete Champion|Execration": {
   "sha256": "11f29f3614a5eed03c04d58dbcb1e4e7c6069f508a69cc9e324d2c09e0345408",
   "spell_level": 2,
-  "gap": "no combat effect: skill or ability check modifier",
+  "gap": "needs primitive: one save or SR roll for several effects; forced reroll of one d20 roll",
   "tags": [
    "necromancy"
   ]
@@ -491,7 +491,7 @@
  "spell|Complete Champion|Forest Voice": {
   "sha256": "9e7a8e10a6b2a66de7a8cc917eec7e2b977aeeb9671438cc8f80e359a789735a",
   "spell_level": 3,
-  "gap": "no combat effect: utility",
+  "gap": "no combat effect: conversation through plants",
   "tags": [
    "transmutation",
    "language_dependent"
@@ -522,7 +522,7 @@
  "spell|Complete Champion|Interfaith Blessing": {
   "sha256": "376a8eadf7c5a7b72ea60c0f5e994cc1bf123c0cdf7a439bd75d41de5248f0a8",
   "spell_level": 2,
-  "gap": "no combat effect: divination",
+  "gap": "needs primitive: blessing chosen by each subject's deity",
   "tags": [
    "enchantment",
    "compulsion"
@@ -549,7 +549,7 @@
  "spell|Complete Champion|Light Of Purity": {
   "sha256": "d13945d8f490fa58d45faa9f93bca27fdf6d1302479c9b096db3dbc75183af0c",
   "spell_level": 4,
-  "gap": "no combat effect: divination",
+  "gap": "needs primitive: turn undead damage",
   "tags": [
    "abjuration",
    "good"
@@ -558,7 +558,7 @@
  "spell|Complete Champion|Light Of Wisdom": {
   "sha256": "4e60a359abf2e10abc3ca447d619d30e6a4940e39465cb0d35dbec872b04c6c6",
   "spell_level": 3,
-  "gap": "no combat effect: skill or ability check modifier",
+  "gap": "needs primitive: turn undead level",
   "tags": [
    "abjuration",
    "good"
@@ -1042,7 +1042,7 @@
  "spell|Complete Mage|Caterwaul": {
   "sha256": "7cbdea1fd9a064ff0cf3963169b78edc1e649a1ffee84b7dd5c7f837ce9fa0d6",
   "spell_level": 2,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: nauseated condition; one save for several effects (sickened)",
   "tags": [
    "enchantment",
    "compulsion",
@@ -1139,7 +1139,7 @@
  "spell|Complete Mage|Climbing Tree": {
   "sha256": "3445b8eded0003ca839374491c236d699052eafc15e187fcd4f1e5e662a731f8",
   "spell_level": 1,
-  "gap": "no combat effect: skill or ability check modifier",
+  "gap": "no combat effect: a climbable tree",
   "tags": [
    "conjuration",
    "creation"
@@ -1403,7 +1403,7 @@
  "spell|Complete Mage|Genius Loci": {
   "sha256": "4e2e2926441220eaa49797d0f2cb3a16c081959d5cc6dc388c3d865517adcb51",
   "spell_level": 9,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: triggered guardian (an elder elemental that manifests on a set event)",
   "tags": [
    "conjuration",
    "creation"
@@ -1448,7 +1448,7 @@
  "spell|Complete Mage|Heart Of Earth": {
   "sha256": "da330ae74f5651f3419d0ad82cdee54c424c67369a66e34da529a1bdf9494d30",
   "spell_level": 4,
-  "gap": "no combat effect: skill or ability check modifier",
+  "gap": "needs primitive: temporary hit points; damage reduction (DR-bypass ruling pending)",
   "tags": [
    "transmutation",
    "earth"
@@ -1466,10 +1466,56 @@
  "spell|Complete Mage|Heart Of Water": {
   "sha256": "1e2d548503859582be3e44851493b4386238f23ee976921d1a48d5717c77e57b",
   "spell_level": 3,
-  "gap": "no combat effect: skill or ability check modifier",
   "tags": [
    "transmutation",
    "water"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "skill.escape_artist",
+     "value": 5,
+     "group": "codex.heart_of_water.skill.escape_artist",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 600
+      }
+     },
+     "bonus": "enhancement"
+    },
+    {
+     "op": "mod",
+     "stat": "skill.swim",
+     "value": 8,
+     "group": "codex.heart_of_water.skill.swim",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 600
+      }
+     },
+     "bonus": "racial"
+    }
+   ]
+  },
+  "omitted": [
+   "swim speed and water breathing",
+   "swift-action freedom of movement for 1 round/level, then the spell ends",
+   "light fortification and critical immunity with the other heart spells"
+  ],
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Complete Mage|Hood Of The Cobra": {
@@ -1486,7 +1532,7 @@
  "spell|Complete Mage|Horrid Sickness": {
   "sha256": "76d524d6b1aeeafad9da741cfae94f6bf08c87c37f0ec1ec3f66f903e4a8e8ad",
   "spell_level": 4,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: nauseated condition",
   "tags": [
    "necromancy"
   ]
@@ -1777,7 +1823,7 @@
  "spell|Complete Mage|Near Horizon": {
   "sha256": "fc42dea71c8b0fa5a256b7f86ec5a23eb934444c6ae5444e99e87cd3686d6a60",
   "spell_level": 2,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: range increment penalties",
   "tags": [
    "divination"
   ]
@@ -1785,7 +1831,7 @@
  "spell|Complete Mage|Necrotic Curse": {
   "sha256": "befd75ec80108849439c6a8ed8cd810a3695e4dc974d66df9535acd533e47345",
   "spell_level": 7,
-  "gap": "no combat effect: skill or ability check modifier",
+  "gap": "needs primitive: area that turns healing spells into damage",
   "tags": [
    "necromancy",
    "evil"
@@ -1830,7 +1876,7 @@
  "spell|Complete Mage|Pall Of Twilight": {
   "sha256": "2deba7b00888e421657f57e68872ae5ed621b70fb235f6ab9cfab05b24b89303",
   "spell_level": 3,
-  "gap": "no combat effect: divination",
+  "gap": "needs primitive: one save for several effects (skill penalties); shadowy illumination",
   "tags": [
    "illusion",
    "pattern",
@@ -2327,7 +2373,7 @@
  "spell|Complete Scoundrel|Evacuation Rune": {
   "sha256": "c5c2cd97a850be56fd330533700f1987680631a99530db393a94631a08112db4",
   "spell_level": 5,
-  "gap": "no combat effect: rune",
+  "gap": "needs primitive: teleport",
   "tags": [
    "conjuration",
    "teleportation"
@@ -2405,7 +2451,7 @@
  "spell|Complete Scoundrel|Opportune Dodge": {
   "sha256": "f1045641ef3604c3d792c9cdcd2141a96ef2e118c3726af1e7ad46382c084f60",
   "spell_level": 2,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: reaction that cancels an attack of opportunity",
   "tags": [
    "abjuration"
   ]
@@ -2583,7 +2629,7 @@
  "spell|Dragon Magic|Dragoneye Rune": {
   "sha256": "68e1179dfdde02b7b515f4b445a57095cf3c74226008fb07619dc6854760f555",
   "spell_level": 2,
-  "gap": "no combat effect: rune",
+  "gap": "no combat effect: arcane mark for scrying and tracking",
   "tags": [
    "universal"
   ]
@@ -2804,7 +2850,7 @@
  "spell|Dragon Magic|Path Of Frost Primal Hunter": {
   "sha256": "cc31042b5bd824bbc3386f850a3b5f1ed28e6169c01aca942132c14a09620e34",
   "spell_level": 1,
-  "gap": "no combat effect: skill or ability check modifier",
+  "gap": "needs primitive: slippery squares (movement cost, Balance check, prone, damage on entry)",
   "tags": [
    "transmutation",
    "cold"
@@ -2963,7 +3009,7 @@
  "spell|Races of the Dragon|Ghostly Reload": {
   "sha256": "b08cf3654a054a4c26c81c4e9f4e0792a2f48faeb5b51e3d4e55419a02171507",
   "spell_level": 1,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: crossbow reloading time",
   "tags": [
    "transmutation"
   ]
@@ -3007,7 +3053,7 @@
  "spell|Races of the Dragon|Local Tremor": {
   "sha256": "8696c867176b8b47c24bd4bf1c29f432302a0f11cceeb38d84d409f2035a2edb",
   "spell_level": 2,
-  "gap": "no combat effect: skill or ability check modifier",
+  "gap": "needs primitive: prone condition; repeated uses per casting",
   "tags": [
    "evocation",
    "earth"
@@ -4314,7 +4360,7 @@
  "spell|SRD 3.5|Control Weather": {
   "sha256": "913d32a80452456969834e6a00ce39ebfc3f4305868e7fc6b00ec4c5ab755a43",
   "spell_level": 7,
-  "gap": "no combat effect: utility",
+  "gap": "no combat effect: weather control over hours",
   "tags": [
    "transmutation"
   ]
@@ -4612,7 +4658,7 @@
  "spell|SRD 3.5|Deathwatch": {
   "sha256": "5f371a774bf6d5d970f928b987798e14f3413f8c6dfef3d2c91221118a6f22db",
   "spell_level": 1,
-  "gap": "no combat effect: divination",
+  "gap": "no combat effect: divination of creatures' condition",
   "tags": [
    "necromancy",
    "evil"
@@ -4734,7 +4780,7 @@
  "spell|SRD 3.5|Detect Chaos": {
   "sha256": "ce056b618982f665eedfdd4e8be801218cb47d65aa859dd10ef95e14bf72a64f",
   "spell_level": 1,
-  "gap": "no combat effect: divination",
+  "gap": "no combat effect: divination (aura detection)",
   "tags": [
    "divination"
   ]
@@ -4742,7 +4788,7 @@
  "spell|SRD 3.5|Detect Evil": {
   "sha256": "9a657e155ccbc6bb83eff7a135171f7cf50529bccf74d083bbbfbccbcb60df1b",
   "spell_level": 1,
-  "gap": "no combat effect: divination",
+  "gap": "no combat effect: divination (aura detection)",
   "tags": [
    "divination"
   ]
@@ -4750,7 +4796,7 @@
  "spell|SRD 3.5|Detect Good": {
   "sha256": "56d34f94066dbbac0a746995ec153583de9d1e21b06afcf6b425a563eb2ee89b",
   "spell_level": 1,
-  "gap": "no combat effect: divination",
+  "gap": "no combat effect: divination (aura detection)",
   "tags": [
    "divination"
   ]
@@ -4758,7 +4804,7 @@
  "spell|SRD 3.5|Detect Law": {
   "sha256": "ba13be81c76a2d210bd036db8bb2abf6c768028fcd6d4ccdff17d8befd893503",
   "spell_level": 1,
-  "gap": "no combat effect: divination",
+  "gap": "no combat effect: divination (aura detection)",
   "tags": [
    "divination"
   ]
@@ -4766,7 +4812,7 @@
  "spell|SRD 3.5|Detect Magic": {
   "sha256": "f1905df4d06b7931673bcfc4f771223473764fc8a14a62fcfed73223093d94cf",
   "spell_level": 0,
-  "gap": "no combat effect: divination",
+  "gap": "no combat effect: divination (aura detection)",
   "tags": [
    "divination"
   ]
@@ -4806,7 +4852,7 @@
  "spell|SRD 3.5|Detect Thoughts": {
   "sha256": "bb87d4c26b368fd4cf7a518fb5cb03a483933a1b6fea3871a9f6ebfb2e78083c",
   "spell_level": 2,
-  "gap": "no combat effect: divination",
+  "gap": "no combat effect: divination (surface thoughts)",
   "tags": [
    "divination",
    "mind_affecting"
@@ -4815,7 +4861,7 @@
  "spell|SRD 3.5|Detect Undead": {
   "sha256": "c819651680c0b602929c34945917e7904f6e645839107beab318abd0bfd46175",
   "spell_level": 1,
-  "gap": "no combat effect: divination",
+  "gap": "no combat effect: divination (aura detection)",
   "tags": [
    "divination"
   ]
@@ -5045,7 +5091,7 @@
  "spell|SRD 3.5|Dream": {
   "sha256": "2d5f502b423aa305a04a4023cc4b4768241464dc3be855dfc335fff426c20728",
   "spell_level": 5,
-  "gap": "no combat effect: utility",
+  "gap": "no combat effect: dream message",
   "tags": [
    "illusion",
    "phantasm",
@@ -5222,7 +5268,7 @@
  "spell|SRD 3.5|Erase": {
   "sha256": "4886a40e419220b0a91d9de2e1ba8c763c33fde5cec03af42789e236d15882c2",
   "spell_level": 1,
-  "gap": "no combat effect: skill or ability check modifier",
+  "gap": "no combat effect: erases writing",
   "tags": [
    "transmutation"
   ]
@@ -5306,7 +5352,7 @@
  "spell|SRD 3.5|Feather Fall": {
   "sha256": "285b9ee9d7fc022cc08a85f9ecdb3f330736cd652c47942e6239b08ccf496693",
   "spell_level": 1,
-  "gap": "no combat effect: utility",
+  "gap": "no combat effect: slows a fall",
   "tags": [
    "transmutation"
   ]
@@ -5903,7 +5949,7 @@
  "spell|SRD 3.5|Guards and Wards": {
   "sha256": "9de3925c1f0b434fe91ae8c839f783c6d47216482f80138c19941db021f49fb7",
   "spell_level": 6,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: warded area prepared before the fight (fog concealment, webs, misdirection)",
   "tags": [
    "abjuration"
   ]
@@ -5911,7 +5957,7 @@
  "spell|SRD 3.5|Guidance": {
   "sha256": "badb5e0e3679968a761e87b4234f533e8c697ab21b9e6c8e77f64c5a1afb891b",
   "spell_level": 0,
-  "gap": "no combat effect: divination",
+  "gap": "needs primitive: one-use bonus on a single chosen roll",
   "tags": [
    "divination"
   ]
@@ -6064,7 +6110,7 @@
  "spell|SRD 3.5|Helping Hand": {
   "sha256": "24b75b00af72c0182d03af68374e8738da296f91699880e2b4e6a255054d2034",
   "spell_level": 3,
-  "gap": "no combat effect: messenger",
+  "gap": "no combat effect: messenger hand",
   "tags": [
    "evocation"
   ]
@@ -6383,7 +6429,7 @@
  "spell|SRD 3.5|Illusory Script": {
   "sha256": "9763d0c9fa205ee431bd4b84793b7fc2674124891cad86bdd5fa0dd8e9e3b3a5",
   "spell_level": 3,
-  "gap": "no combat effect: utility",
+  "gap": "no combat effect: secret writing",
   "tags": [
    "illusion",
    "phantasm",
@@ -6402,7 +6448,7 @@
  "spell|SRD 3.5|Imbue with Spell Ability": {
   "sha256": "c1727a435b552272373eb8093cd9a891fbe54729618d8a9968f154ab2e461709",
   "spell_level": 4,
-  "gap": "no combat effect: utility",
+  "gap": "no combat effect: transfers prepared spells over 10 minutes",
   "tags": [
    "evocation"
   ]
@@ -6418,7 +6464,7 @@
  "spell|SRD 3.5|Imprisonment": {
   "sha256": "86bfc8e88e95163f1c87a2a2704b395c508b0295b4b5df25029ba78d431b7cda",
   "spell_level": 9,
-  "gap": "no combat effect: divination",
+  "gap": "needs primitive: target removed from the fight on a failed save (imprisonment)",
   "tags": [
    "abjuration"
   ]
@@ -6517,7 +6563,7 @@
  "spell|SRD 3.5|Instant Summons": {
   "sha256": "6a3e645b3bedcad9ab9af6b057c488eacf7a17a4b97c291c51ff203544810ed4",
   "spell_level": 7,
-  "gap": "no combat effect: item summoning",
+  "gap": "no combat effect: calls an item to hand",
   "tags": [
    "conjuration",
    "summoning"
@@ -6610,7 +6656,7 @@
  "spell|SRD 3.5|Ironwood": {
   "sha256": "4824f87da7e17c5e2f1d11e251d459a938bde6b8e72e8081eae0cfbb26055e1d",
   "spell_level": 6,
-  "gap": "no combat effect: utility",
+  "gap": "no combat effect: crafting material",
   "tags": [
    "transmutation"
   ]
@@ -6761,7 +6807,7 @@
  "spell|SRD 3.5|Lullaby": {
   "sha256": "127786156a98c820a34b2f2277b7778c65d495a5ce508d1eb4e341759677fc72",
   "spell_level": 0,
-  "gap": "no combat effect: skill or ability check modifier",
+  "gap": "needs primitive: one save for several effects (Listen and Spot penalties); penalty on saves against sleep effects only",
   "tags": [
    "enchantment",
    "compulsion",
@@ -6813,7 +6859,7 @@
  "spell|SRD 3.5|Mage's Private Sanctum": {
   "sha256": "64099d2057a56ccf37d665470efdbee78c7f8699eb01d2e927d194aa49506852",
   "spell_level": 5,
-  "gap": "no combat effect: utility",
+  "gap": "no combat effect: privacy ward",
   "tags": [
    "abjuration"
   ]
@@ -6830,7 +6876,7 @@
  "spell|SRD 3.5|Magic Aura": {
   "sha256": "9146e09cb88e76a3b97d83d5994e3ff8815ddd87c270cc46fe8c695ecf2b130a",
   "spell_level": 1,
-  "gap": "no combat effect: divination",
+  "gap": "no combat effect: false magic aura",
   "tags": [
    "illusion",
    "glamer"
@@ -6989,7 +7035,7 @@
  "spell|SRD 3.5|Magic Mouth": {
   "sha256": "3e1baf17170f864faaa7eaf5f34bd8e6cb341f557770d36093f78ffa6944d73f",
   "spell_level": 1,
-  "gap": "no combat effect: message",
+  "gap": "no combat effect: triggered message",
   "tags": [
    "illusion",
    "glamer"
@@ -7164,7 +7210,7 @@
  "spell|SRD 3.5|Mending": {
   "sha256": "feb032980c4e9e4cb24208aae3ad9149efa43c4348da617cadff43401e39041e",
   "spell_level": 0,
-  "gap": "no combat effect: repair",
+  "gap": "no combat effect: repairs objects",
   "tags": [
    "transmutation"
   ]
@@ -7252,7 +7298,7 @@
  "spell|SRD 3.5|Misdirection": {
   "sha256": "8324ba9787e3a22caa8a50b8e3a468c45b0dec94593d52cf1ff50e021171f44d",
   "spell_level": 2,
-  "gap": "no combat effect: divination",
+  "gap": "no combat effect: misdirects aura divinations",
   "tags": [
    "illusion",
    "glamer"
@@ -7375,7 +7421,7 @@
  "spell|SRD 3.5|Open/Close": {
   "sha256": "1b2c9a9e08805ce1395df3ba7f82d828bfe7cd3534cd7e2ec2306362037fdfbd",
   "spell_level": 0,
-  "gap": "no combat effect: utility",
+  "gap": "no combat effect: opens or closes objects",
   "tags": [
    "transmutation"
   ]
@@ -7441,7 +7487,7 @@
  "spell|SRD 3.5|Permanency": {
   "sha256": "92b694f5903acac94494b464360b1d78b4e20aec296262a26546ecafc7ff215f",
   "spell_level": 5,
-  "gap": "no combat effect: utility",
+  "gap": "no combat effect: makes other spells permanent",
   "tags": [
    "universal"
   ]
@@ -7487,7 +7533,7 @@
  "spell|SRD 3.5|Phantom Trap": {
   "sha256": "d473746e57b7217480c6bee8f2c2472f807a827bae1291873df01b78973ec2fa",
   "spell_level": 2,
-  "gap": "no combat effect: divination",
+  "gap": "no combat effect: false trap",
   "tags": [
    "illusion",
    "glamer"
@@ -7496,7 +7542,7 @@
  "spell|SRD 3.5|Phase Door": {
   "sha256": "59f0f59907dfab8685573dbd9ac8ad071401984a81a17bc6ba5fb7c22e51345a",
   "spell_level": 7,
-  "gap": "no combat effect: passage",
+  "gap": "no combat effect: passage through walls",
   "tags": [
    "conjuration",
    "creation"
@@ -10045,7 +10091,7 @@
  "spell|Spell Compendium|Awaken, Mass": {
   "sha256": "18ba2b1db583541e12b40ab6afe1ae8b53c2744f7c99bb6fb84e4f7b346668ee",
   "spell_level": 8,
-  "gap": "no combat effect: utility",
+  "gap": "no combat effect: day-long awakening of animals or trees",
   "tags": [
    "transmutation"
   ]
@@ -10064,7 +10110,7 @@
  "spell|Spell Compendium|Axiomatic Water": {
   "sha256": "817bf2a82709ded31fddc6dd3306ab7718a0440da1f9447c0fae36f24b159a14",
   "spell_level": 1,
-  "gap": "no combat effect: utility",
+  "gap": "no combat effect: creates a flask of axiomatic water (an item)",
   "tags": [
    "transmutation",
    "lawful"
@@ -10097,9 +10143,38 @@
  "spell|Spell Compendium|Balancing Lorecall": {
   "sha256": "a1616b0cf3ccea3e2d1742deec09efd781bb3b2bf3fef4f8a8b9dc0f2233e7af",
   "spell_level": 2,
-  "gap": "no combat effect: balance",
   "tags": [
    "divination"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "skill.balance",
+     "value": 4,
+     "group": "codex.balancing_lorecall.skill.balance",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     },
+     "bonus": "insight"
+    }
+   ]
+  },
+  "omitted": [
+   "balancing on vertical surfaces and liquids at 5 and 10 Balance ranks"
+  ],
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Baleful Transposition": {
@@ -10158,7 +10233,7 @@
  "spell|Spell Compendium|Battle Hymn": {
   "sha256": "fc144bd8000c72b6ecd15a387a8f828b60a9dd9c255bbc862e7dba06b6c047b5",
   "spell_level": 2,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: spell-granted reroll of Will saves for its duration",
   "tags": [
    "enchantment",
    "charm",
@@ -10221,7 +10296,7 @@
  "spell|Spell Compendium|Binding Winds": {
   "sha256": "5f6c8b0b22ec5215a33b528513f6eb7a95672f7dd88592f5f5fa3c58b84f9ae5",
   "spell_level": 2,
-  "gap": "no combat effect: skill or ability check modifier",
+  "gap": "needs primitive: target held in place (no movement) without entanglement; Concentration check to cast",
   "tags": [
    "evocation",
    "air"
@@ -10545,7 +10620,7 @@
  "spell|Spell Compendium|Bottle Of Smoke": {
   "sha256": "cd05151661521cb121aae1d3322970d89b6912030c6aaa740e51d95ecf12cf69",
   "spell_level": 3,
-  "gap": "no combat effect: utility",
+  "gap": "no combat effect: a smoke mount for travel (cannot attack, cannot be harmed)",
   "tags": [
    "conjuration",
    "creation"
@@ -10616,7 +10691,7 @@
  "spell|Spell Compendium|Branch To Branch": {
   "sha256": "50b596b3bfbbbe97fca643f73fba83f93a1c1316bf9b6e72d15f2e5815aac227",
   "spell_level": 1,
-  "gap": "no combat effect: skill or ability check modifier",
+  "gap": "no combat effect: climbing and brachiating in trees",
   "tags": [
    "transmutation"
   ]
@@ -10870,7 +10945,7 @@
  "spell|Spell Compendium|Capricious Zephyr": {
   "sha256": "c89d262c935e838165fc45dfb088ba50ef4af744057499c434407215256bb7ef",
   "spell_level": 3,
-  "gap": "no combat effect: skill or ability check modifier",
+  "gap": "needs primitive: moving sphere that bull rushes creatures",
   "tags": [
    "evocation",
    "air"
@@ -10961,7 +11036,7 @@
  "spell|Spell Compendium|Cheat": {
   "sha256": "aa305a7de01ee4d3fb59e46c71deaf96378c597f8cb0fb50c986b66dad62d70f",
   "spell_level": 1,
-  "gap": "no combat effect: skill or ability check modifier",
+  "gap": "no combat effect: rerolls in games of chance",
   "tags": [
    "transmutation"
   ]
@@ -11025,7 +11100,7 @@
  "spell|Spell Compendium|Circle Dance": {
   "sha256": "5ffb40739165022373459ecc0ed63af861a579b5c57cf56772577adf7d40a0d0",
   "spell_level": 2,
-  "gap": "no combat effect: divination",
+  "gap": "no combat effect: divination of a known creature's direction",
   "tags": [
    "divination"
   ]
@@ -11125,7 +11200,7 @@
  "spell|Spell Compendium|Cloak Pool": {
   "sha256": "92f91029744940079e830fd9bc4f6cc31f39eacab7dab6a0ee04e969ebc86b9a",
   "spell_level": 2,
-  "gap": "no combat effect: portal",
+  "gap": "no combat effect: hides an Astral color pool",
   "tags": [
    "illusion",
    "glamer"
@@ -11183,7 +11258,7 @@
  "spell|Spell Compendium|Cloudburst": {
   "sha256": "6844a58b37983ab01a27d51d44f24ed16529ea5ebb1234649b8c910a185cd604",
   "spell_level": 1,
-  "gap": "no combat effect: skill or ability check modifier",
+  "gap": "needs primitive: area penalty on every ranged attack; fire damage reduced per die in an area",
   "tags": [
    "evocation",
    "water"
@@ -11219,7 +11294,7 @@
  "spell|Spell Compendium|Cold Snap": {
   "sha256": "f97521e42f2bfa2c8e554abe7b47b3d6119b8ff590d9bff465611d7abe7877a2",
   "spell_level": 5,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: extra damage per die for cold spells cast in an area",
   "tags": [
    "transmutation",
    "cold"
@@ -11266,7 +11341,7 @@
  "spell|Spell Compendium|Consumptive Field, Greater": {
   "sha256": "2e27c3655ff0745349605e9e7ace730849bcb3d01a957029f3c0a3ad9df315dd",
   "spell_level": 7,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: death effect by hit point threshold in an area",
   "tags": [
    "necromancy",
    "death",
@@ -11379,7 +11454,7 @@
  "spell|Spell Compendium|Creaking Cacophony": {
   "sha256": "4ebc6c187eed2f100a05043a5434a420f5727918abf81a85ca93c5aa5a53106d",
   "spell_level": 3,
-  "gap": "no combat effect: skill or ability check modifier",
+  "gap": "needs primitive: energy vulnerability in an area; Concentration check to cast in an area",
   "tags": [
    "illusion",
    "figment",
@@ -11442,7 +11517,7 @@
  "spell|Spell Compendium|Curse Of Ill Fortune, Mass": {
   "sha256": "50618f26b88ee736d312724a505f95592bb4c7e6979bfe9d31cf991956b2b36a",
   "spell_level": 5,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: one save or SR roll for several effects",
   "tags": [
    "necromancy"
   ]
@@ -11450,9 +11525,40 @@
  "spell|Spell Compendium|Curse Of Impending Blades, Mass": {
   "sha256": "9ca55b9559b8b94741c46f0207ccabd8f638d38e3b76bc54e8701ecb8fe9620c",
   "spell_level": 3,
-  "gap": "no combat effect: utility",
   "tags": [
    "necromancy"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": -2,
+     "group": "codex.curse_of_impending_blades_mass.ac",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     },
+     "target": "other",
+     "sr": true,
+     "cl": "$level"
+    }
+   ]
+  },
+  "omitted": [
+   "every enemy in a 20-ft. burst: the rule curses the one opponent"
+  ],
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Curse Of Lycanthropy": {
@@ -11620,7 +11726,7 @@
  "spell|Spell Compendium|Decomposition": {
   "sha256": "dea14037b50973ad330d823421b33238fc8943013ef730c66a5f25f4124b7ad9",
   "spell_level": 2,
-  "gap": "no combat effect: skill or ability check modifier",
+  "gap": "needs primitive: wounds that fester for damage each round in an area",
   "tags": [
    "necromancy"
   ]
@@ -11771,7 +11877,7 @@
  "spell|Spell Compendium|Detect Favored Enemy": {
   "sha256": "a6838268be51522b7ee27fa7f921741232fe8e6526915f8518772302cd457d7b",
   "spell_level": 1,
-  "gap": "no combat effect: divination",
+  "gap": "no combat effect: divination (favored enemy detection)",
   "tags": [
    "divination"
   ]
@@ -11849,7 +11955,7 @@
  "spell|Spell Compendium|Discolor Pool": {
   "sha256": "7a14a6145fd1807935fdde71af200a40eaefb257a472b1dbc63a77eb75583422",
   "spell_level": 2,
-  "gap": "no combat effect: divination",
+  "gap": "no combat effect: disguises an Astral color pool",
   "tags": [
    "illusion",
    "glamer"
@@ -11907,7 +12013,7 @@
  "spell|Spell Compendium|Disquietude": {
   "sha256": "5e6198ea9a95891b0b54529cf4c23b5fd9fb61e459f7e27c7de699ffb0125b33",
   "spell_level": 2,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: compulsion to stay 15 ft. from every creature",
   "tags": [
    "enchantment",
    "compulsion",
@@ -11963,7 +12069,7 @@
  "spell|Spell Compendium|Distracting Ray": {
   "sha256": "d5804bd579f8fade855ca76541bacab7dc6d3f72a5c0fe38a7cca7777acd1181",
   "spell_level": 2,
-  "gap": "no combat effect: divination",
+  "gap": "needs primitive: readied counterspell ray forcing a Concentration check on a spell being cast",
   "tags": [
    "abjuration"
   ]
@@ -12167,7 +12273,7 @@
  "spell|Spell Compendium|Dream Casting": {
   "sha256": "24975dbb0384620682a3b587605b8368919b0af5d09cb71b248b7dc52950d758",
   "spell_level": 6,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: curse laid on a sleeper (shaken, charm, rage or confusion when it sees the caster)",
   "tags": [
    "illusion",
    "phantasm",
@@ -12205,7 +12311,7 @@
  "spell|Spell Compendium|Duelward": {
   "sha256": "9d087ea33903ce8e1208fa189fe7c084afb79ed3915188c7a18ff3d7e792f9f0",
   "spell_level": 5,
-  "gap": "no combat effect: divination",
+  "gap": "needs primitive: counterspell as an immediate action",
   "tags": [
    "abjuration"
   ]
@@ -12532,9 +12638,94 @@
  "spell|Spell Compendium|Essence Of The Raptor": {
   "sha256": "0a4aecbb3d8edaa5d44320801a2c7bcdbd0aed3f250d72f00e1171ece96c302e",
   "spell_level": 4,
-  "gap": "no combat effect: skill or ability check modifier",
   "tags": [
    "transmutation"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "skill.hide",
+     "value": 8,
+     "group": "codex.essence_of_the_raptor.skill.hide",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     }
+    },
+    {
+     "op": "mod",
+     "stat": "skill.jump",
+     "value": 8,
+     "group": "codex.essence_of_the_raptor.skill.jump",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     }
+    },
+    {
+     "op": "mod",
+     "stat": "skill.listen",
+     "value": 8,
+     "group": "codex.essence_of_the_raptor.skill.listen",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     }
+    },
+    {
+     "op": "mod",
+     "stat": "skill.spot",
+     "value": 8,
+     "group": "codex.essence_of_the_raptor.skill.spot",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     }
+    },
+    {
+     "op": "mod",
+     "stat": "skill.survival",
+     "value": 8,
+     "group": "codex.essence_of_the_raptor.skill.survival",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     }
+    }
+   ]
+  },
+  "omitted": [
+   "speed of 60 feet",
+   "the scent ability"
+  ],
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Ethereal Breath": {
@@ -12610,7 +12801,7 @@
  "spell|Spell Compendium|Extend Tentacles": {
   "sha256": "ebd4f3c1df0545f9d227d592d6c8e087ee20092e4dda96528ec400ac95215360",
   "spell_level": 2,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: reach increase on natural tentacle attacks",
   "tags": [
    "transmutation"
   ]
@@ -12683,7 +12874,7 @@
  "spell|Spell Compendium|Eyes Of The King": {
   "sha256": "79748d9a135986f7175513da169c903317d44226861b75e4797a11fda9da095b",
   "spell_level": 6,
-  "gap": "no combat effect: divination",
+  "gap": "needs primitive: uncontrolled summons (the bats attack the closest creature when concentration lapses)",
   "tags": [
    "conjuration",
    "summoning",
@@ -12850,7 +13041,7 @@
  "spell|Spell Compendium|Fins To Feet": {
   "sha256": "5f5dd1c74b436c46feee680db9c99ae6d69cd079640e13ae7aec8aaf57f0cb1f",
   "spell_level": 2,
-  "gap": "no combat effect: utility",
+  "gap": "no combat effect: changes swim speed to land speed",
   "tags": [
    "transmutation"
   ]
@@ -13055,7 +13246,7 @@
  "spell|Spell Compendium|Flame Of Faith": {
   "sha256": "3ab6c151aa942a03ed26bd1b93ecb73b61a6573a264412e6eb8c5c9a45c053a3",
   "spell_level": 2,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: dice damage bonus on weapon hits (flaming burst)",
   "tags": [
    "evocation"
   ]
@@ -13180,7 +13371,7 @@
  "spell|Spell Compendium|Force Chest": {
   "sha256": "236d30505336ea65b8a6e3d8b9c1b898429ea3cede7454c8bc26844bf94cb0bf",
   "spell_level": 4,
-  "gap": "no combat effect: storage",
+  "gap": "no combat effect: storage chest",
   "tags": [
    "evocation",
    "force"
@@ -13245,7 +13436,7 @@
  "spell|Spell Compendium|Forcewave": {
   "sha256": "fb436aa709b16d1eaca2af9087dfa6442c8ab57f3aaa3669d85191e44194c65d",
   "spell_level": 4,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: bull rush against every creature in a burst",
   "tags": [
    "evocation",
    "force"
@@ -13280,7 +13471,7 @@
  "spell|Spell Compendium|Freeze": {
   "sha256": "66fdf5d2bfa5cda2a688f63c811de27502ddf5c9bc1192f5835e0b83eec81369",
   "spell_level": 6,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: encased in ice (helpless, damage each round, Strength check to break free)",
   "tags": [
    "conjuration",
    "creation",
@@ -13334,7 +13525,7 @@
  "spell|Spell Compendium|General Of Undeath": {
   "sha256": "b0cd8e305d695e08f8190b160b2098d4794a02e40af6e7d13ae2923b188c02f7",
   "spell_level": 8,
-  "gap": "no combat effect: utility",
+  "gap": "no combat effect: raises the Hit Dice of undead the caster can control",
   "tags": [
    "necromancy",
    "evil"
@@ -13409,7 +13600,7 @@
  "spell|Spell Compendium|Ghoul Light": {
   "sha256": "6f1690e8ad20c6b41e0a708934e2fc160c9726495264601ba85a819578c43218",
   "spell_level": 1,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: turn resistance",
   "tags": [
    "necromancy"
   ]
@@ -13451,7 +13642,7 @@
  "spell|Spell Compendium|Golden Barding": {
   "sha256": "b3255daba7e865b86f56145f0391da7c31be9e055419811df2b5c50847879e50",
   "spell_level": 1,
-  "gap": "no combat effect: skill or ability check modifier",
+  "gap": "needs primitive: armor bonus on the caster's special mount",
   "tags": [
    "conjuration",
    "creation"
@@ -13704,9 +13895,38 @@
  "spell|Spell Compendium|Hawkeye": {
   "sha256": "f464dd6ca9ec8c2571e16b9b3708e6b26ec24a12442e284f4ff46ab8d4fe291c",
   "spell_level": 1,
-  "gap": "no combat effect: skill or ability check modifier",
   "tags": [
    "transmutation"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "skill.spot",
+     "value": 5,
+     "group": "codex.hawkeye.skill.spot",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     },
+     "bonus": "competence"
+    }
+   ]
+  },
+  "omitted": [
+   "ranged weapon range increments increased by 50%"
+  ],
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Heal Animal Companion": {
@@ -13721,7 +13941,7 @@
  "spell|Spell Compendium|Healing Lorecall": {
   "sha256": "69664b30af9b9b4b6049a642b2071d7c747f5fbdc1f1b7fe7bd596f33309d64b",
   "spell_level": 1,
-  "gap": "no combat effect: healing rider",
+  "gap": "needs primitive: Heal ranks in place of caster level for healing spells; condition removal on cures",
   "tags": [
    "divination"
   ]
@@ -13746,7 +13966,7 @@
  "spell|Spell Compendium|Healthful Rest": {
   "sha256": "7a149184619eadf88a50d72f11e41affcdf20d44a83a61e95c7cee2c9666909c",
   "spell_level": 1,
-  "gap": "no combat effect: utility",
+  "gap": "no combat effect: doubles natural healing over a day",
   "tags": [
    "conjuration",
    "healing"
@@ -13886,7 +14106,7 @@
  "spell|Spell Compendium|Heroics": {
   "sha256": "d2724d2f0c659713948c4f7ec945685f3a1d129c20f7a67b7ff4bc9bd0193dce",
   "spell_level": 2,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: temporary feat grant",
   "tags": [
    "transmutation"
   ]
@@ -13945,7 +14165,7 @@
  "spell|Spell Compendium|Holy Spurs": {
   "sha256": "e36832fe8bf78e6d54898c767fb49c2cc1a445896f09a0ceccfb0ad3532f9562",
   "spell_level": 1,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: land speed modifier on the caster's special mount",
   "tags": [
    "transmutation"
   ]
@@ -14079,7 +14299,7 @@
  "spell|Spell Compendium|Hurl": {
   "sha256": "a8136ad41187d7c8efce041232ec73d12663cbd12f80eaff39fd1664e2726dfd",
   "spell_level": 2,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: thrown weapon that returns",
   "tags": [
    "transmutation"
   ]
@@ -14087,7 +14307,7 @@
  "spell|Spell Compendium|Hymn Of Praise": {
   "sha256": "fe8db78f80190468cad7592fab722e087d5ea53fea883ffde4d02aef3c69c0a8",
   "spell_level": 3,
-  "gap": "no combat effect: divination",
+  "gap": "needs primitive: caster level modifier by alignment; turn undead checks",
   "tags": [
    "evocation",
    "good",
@@ -14235,7 +14455,7 @@
  "spell|Spell Compendium|Implacable Pursuer": {
   "sha256": "12b89f896ba595eb07a95e1b0c4c472022f4ae666af9e02b533e0b2a48522d66",
   "spell_level": 4,
-  "gap": "no combat effect: divination",
+  "gap": "no combat effect: divination (tracking)",
   "tags": [
    "divination"
   ]
@@ -14251,7 +14471,7 @@
  "spell|Spell Compendium|Incite": {
   "sha256": "cf9ed2be07b6b801f454bc27dc4fee9dbe8cd190ada9aec5f72b3022b7b4988a",
   "spell_level": 1,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: delayed and readied actions",
   "tags": [
    "enchantment",
    "compulsion",
@@ -14287,7 +14507,7 @@
  "spell|Spell Compendium|Infernal Threnody": {
   "sha256": "d88b6c3fd9534677bec0a5fd050460494a5f753864b4aea3c1a0f583b6ac4bcd",
   "spell_level": 3,
-  "gap": "no combat effect: divination",
+  "gap": "needs primitive: caster level modifier by alignment; turn undead checks",
   "tags": [
    "evocation",
    "evil",
@@ -14315,7 +14535,7 @@
  "spell|Spell Compendium|Infernal Wound": {
   "sha256": "685ede761d46519609779013615186d28a3340341ca30082f598ab035dcff815",
   "spell_level": 2,
-  "gap": "no combat effect: skill or ability check modifier",
+  "gap": "needs primitive: spell-granted on-hit rider on weapon attacks (hit point loss each round)",
   "tags": [
    "transmutation",
    "evil"
@@ -14403,7 +14623,7 @@
  "spell|Spell Compendium|Interplanar Message": {
   "sha256": "bf891b470eec553c03258536c5fb2e6db4f0a07a1d004c49c8d4ea66424b11a3",
   "spell_level": 3,
-  "gap": "no combat effect: divination",
+  "gap": "no combat effect: message",
   "tags": [
    "evocation",
    "language_dependent"
@@ -14614,7 +14834,7 @@
  "spell|Spell Compendium|Know Greatest Enemy": {
   "sha256": "08b289f96b1062c62288f5e5ae8e3a4dac946a493280bfa58990550ad4ca7437",
   "spell_level": 1,
-  "gap": "no combat effect: divination",
+  "gap": "no combat effect: divination (relative power)",
   "tags": [
    "divination"
   ]
@@ -14654,7 +14874,7 @@
  "spell|Spell Compendium|Last Breath": {
   "sha256": "0ff887bc55d902f67b9956b8cc92d099039fa4dab7092aa65b251c84fcabb944",
   "spell_level": 4,
-  "gap": "no combat effect: utility",
+  "gap": "no combat effect: revival",
   "tags": [
    "transmutation"
   ]
@@ -14662,7 +14882,7 @@
  "spell|Spell Compendium|Launch Bolt": {
   "sha256": "91843f30fb000d46967078b7f74b93e1ba5149e90dd17185ee1a1f29b126072c",
   "spell_level": 0,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: spell-launched ammunition fired as the caster's own light crossbow attack",
   "tags": [
    "transmutation"
   ]
@@ -14670,7 +14890,7 @@
  "spell|Spell Compendium|Launch Item": {
   "sha256": "a9121d18c5f149839c0828d8e62a6267b5fe2874c8cbf23e7861c5c08058a0d8",
   "spell_level": 0,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: thrown splash weapon launched by spell",
   "tags": [
    "transmutation"
   ]
@@ -14774,7 +14994,7 @@
  "spell|Spell Compendium|Lion’S Charge": {
   "sha256": "52926e4c6c44ca5a60bb3fbfcc8757a985598ed93d8ce35a4937d0fe8d05e964",
   "spell_level": 2,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: full attack after a charge (pounce)",
   "tags": [
    "transmutation"
   ]
@@ -14808,7 +15028,7 @@
  "spell|Spell Compendium|Lively Step": {
   "sha256": "bdebbcd611d83e85b37d03327cd785d42fd123c221ff62f85300d65dbca74c10",
   "spell_level": 2,
-  "gap": "no combat effect: utility",
+  "gap": "no combat effect: marching speed that ends on any non-move action",
   "tags": [
    "transmutation"
   ]
@@ -15045,7 +15265,7 @@
  "spell|Spell Compendium|Magic Miasma": {
   "sha256": "1619177bdfa1970b3c0061a3bce76be387931909904f5e209876ad8f32a155e2",
   "spell_level": 9,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: caster level and save DC penalty in an area; solid fog",
   "tags": [
    "abjuration"
   ]
@@ -15265,7 +15485,7 @@
  "spell|Spell Compendium|Mesmerizing Glare": {
   "sha256": "73ed57559d51706b9471123f94179b1e3e7d11d0fe2eb7ac226a9bc72f78404d",
   "spell_level": 2,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: fascinated condition",
   "tags": [
    "enchantment",
    "compulsion",
@@ -15275,7 +15495,7 @@
  "spell|Spell Compendium|Metal Melt": {
   "sha256": "d99271ebbeba8ee5376300865d4a499bebc9e0ee9994b5d08b8ad20f87edc92e",
   "spell_level": 4,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: destroying a carried metal object",
   "tags": [
    "transmutation",
    "fire"
@@ -15292,7 +15512,7 @@
  "spell|Spell Compendium|Miasma Of Entropy": {
   "sha256": "b3509b3ed4446c82de55f412e043dc016e79a9996538a194070bc10e9ff9f039",
   "spell_level": 4,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: destroying carried organic objects (wood and leather)",
   "tags": [
    "necromancy"
   ]
@@ -15336,7 +15556,7 @@
  "spell|Spell Compendium|Moment Of Clarity": {
   "sha256": "7a2f6a0795932dee9f621ff5c50add38c18ce6c7cf9ca02bd0e9c367e5e5bb66",
   "spell_level": 1,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: new save against an active mind-affecting effect",
   "tags": [
    "abjuration"
   ]
@@ -15511,7 +15731,7 @@
  "spell|Spell Compendium|Naturewatch": {
   "sha256": "c1d06acd7f417d323d50b84d811a4c13f45e7123ed1bbb8b3b3d8e10ea9b8b87",
   "spell_level": 0,
-  "gap": "no combat effect: divination",
+  "gap": "no combat effect: divination of plants and animals",
   "tags": [
    "necromancy"
   ]
@@ -15543,7 +15763,7 @@
  "spell|Spell Compendium|Nature’S Rampart": {
   "sha256": "ca81ce8676947e1eb0996d2fc051a685b44d7aa4cb520464f861328ad121aefd",
   "spell_level": 3,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: cover from shaped terrain; ditches",
   "tags": [
    "transmutation"
   ]
@@ -15560,7 +15780,7 @@
  "spell|Spell Compendium|Negative Energy Aura": {
   "sha256": "ce1a0ea37e49855f1c33ecbc2a3d06b98d6f68b23218c53c63623279e9d5ff26",
   "spell_level": 4,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: aura that moves with the caster (hit point loss to the living, healing undead)",
   "tags": [
    "necromancy"
   ]
@@ -15666,7 +15886,7 @@
  "spell|Spell Compendium|One Mind, Lesser": {
   "sha256": "76c13d155a1d96ce2f1826dc9b5aa67a651fd062f71d50934cdfd2f56d8a1ebd",
   "spell_level": 1,
-  "gap": "no combat effect: divination",
+  "gap": "needs primitive: mounted on the caster's special mount; scent",
   "tags": [
    "divination"
   ]
@@ -15771,7 +15991,7 @@
  "spell|Spell Compendium|Pavilion Of Grandeur": {
   "sha256": "78e29a8f6a889f7016d67bac268215e74a5a2449cda46117351ca64c64af00b5",
   "spell_level": 9,
-  "gap": "no combat effect: utility",
+  "gap": "no combat effect: extradimensional pavilion and feast",
   "tags": [
    "conjuration",
    "creation"
@@ -15836,7 +16056,7 @@
  "spell|Spell Compendium|Phantasmal Thief": {
   "sha256": "8c26311f4b3e384aadf37c3d500ca5c6d355882e7997e1b6fc1ac3ee141b5a20",
   "spell_level": 5,
-  "gap": "no combat effect: thief",
+  "gap": "needs primitive: invisible servant that steals objects or disarms",
   "tags": [
    "conjuration",
    "creation"

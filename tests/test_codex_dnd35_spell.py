@@ -130,6 +130,27 @@ class Table(unittest.TestCase):
         self.assertTrue(rule["full_round"])
         self.assertIn("while the caster concentrates", receipt["scope"])
 
+    def test_skill_buffs_and_saveless_curse(self):
+        rule, receipt = c.compile_entry("Essence Of The Raptor", 8, spell_level=4,
+                                        concentration=11, cost={"slot4": 1})
+        self.assertEqual(sorted((e["stat"], e["value"], e["turns"]) for e in rule["effects"]),
+                         [("skill." + s, 8, 80)
+                          for s in ("hide", "jump", "listen", "spot", "survival")])
+        self.assertIn("the scent ability", receipt["omitted"])
+        rule, _ = c.compile_entry("Heart Of Water", 5, spell_level=3, concentration=8,
+                                  cost={"slot3": 1})
+        self.assertEqual({(e["stat"], e["bonus"], e["turns"]) for e in rule["effects"]},
+                         {("skill.escape_artist", "enhancement", 3000),
+                          ("skill.swim", "racial", 3000)})
+        rule, _ = c.compile_entry("Curse Of Impending Blades, Mass", 7, spell_level=3,
+                                  concentration=10, cost={"slot3": 1})
+        e = rule["effects"][0]
+        self.assertEqual((e["stat"], e["value"], e["target"], e["sr"], e["turns"]),
+                         ("ac", -2, "other", True, 70))
+        self.assertNotIn("save", e)
+        self.assertEqual(c.result(c.by_name()[c.key("Curse Of Ill Fortune, Mass")][0])[1],
+                         "needs primitive: one save or SR roll for several effects")
+
     def test_gaps_are_named(self):
         gaps = Counter(c.result(k)[1] for k in c.table() if c.result(k)[0] == "gap")
         self.assertNotIn(None, gaps)
