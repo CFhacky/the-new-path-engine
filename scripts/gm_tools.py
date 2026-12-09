@@ -23,6 +23,7 @@ if not __package__:
 
 from . import gm_evidence, gm_recorder, gm_rules
 from .gm_scene import SCENE_TOOLS
+from .gm_table_tools import TABLE_TOOLS, register_table_tools
 from .gm_close import reconcile_session_close
 from .gm_nemesis import inspect_nemesis_npc
 from .gm_ordinary_writer import keep_gm_record, plan_gm_record
@@ -372,7 +373,11 @@ def serve():
         "During campaign play, when the player engages a civilian, call engage_npc "
         "and use decide_npc for their decision. If it returns consider_responses, "
         "complete its follow-up yourself before narrating. Keep private evidence "
-        "backstage. Use remember_scene for what was actually played. Before reporting "
+        "backstage. Use the table tools with the exact checkpoint, governing skill and "
+        "evidence you actually opened. Gate the player's declaration before translating it "
+        "into a turn. Review a refused action before proposing a different declaration. "
+        "Audit player-facing factual clauses against the viewpoint's evidence. "
+        "Use remember_scene for what was actually played. Before reporting "
         "an ordinary GM note verified, read the saved Notion page and call validate_gm_record. "
         "For an ordinary filing, use keep_gm_record on authorized slots or plan_gm_record with your private Notion connector. Replay the request on a fresh fetch before acknowledging it; check claims and receipts independently."
     ))
@@ -387,6 +392,7 @@ def serve():
     server.add_tool(inspect_nemesis_npc)
     for tool in (*PLANNING_TOOLS, *SCENE_TOOLS):
         server.add_tool(tool)
+    register_table_tools(server)
     server.run(transport="stdio")
 
 
@@ -414,11 +420,13 @@ def main():
         "plan-gm-record": plan_gm_record,
         "keep-gm-record": keep_gm_record,
         "inspect-nemesis-npc": inspect_nemesis_npc,
-        **{tool.__name__.replace("_", "-"): tool for tool in (*PLANNING_TOOLS, *SCENE_TOOLS)},
+        **{tool.__name__.replace("_", "-"): tool for tool in (*PLANNING_TOOLS, *SCENE_TOOLS, *TABLE_TOOLS)},
     }
     for name in extra:
         command = commands.add_parser(name)
         command.add_argument("--input", type=Path, help="JSON request file; defaults to stdin")
+        if name == "project-paper-doll":
+            command.add_argument("--html", action="store_true", help="render the read-only paper-doll view")
     commands.add_parser("serve")
     args = parser.parse_args()
     if args.command == "serve":
@@ -439,7 +447,13 @@ def main():
         except (KeyError, OSError, TypeError, ValueError) as exc:
             result = {"status": "invalid_request", "error": str(exc)}
 
-    print(json.dumps(result, indent=2))
+    if getattr(args, "html", False) and result.get("status") in {"projected", "ruling_required"}:
+        from .gm_paper_doll_view import render_paper_doll
+        print(render_paper_doll(result))
+    else:
+        print(json.dumps(result, indent=2))
+    if extra.get(args.command) in TABLE_TOOLS and result.get("status") == "invalid_request":
+        return 1
     return 1 if result.get("complete") is False or "error" in result or result.get("status") in {
         "ruling_required", "writer_waiting", "blocked", "incomplete", "needs_reconciliation",
         "needs_review", "conflict", "artifact_pending",

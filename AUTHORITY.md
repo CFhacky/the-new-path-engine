@@ -37,6 +37,7 @@ The only cross-session files scripts may own are explicitly ratified operational
 | `gurps_conditions.py` | GURPS 4e Basic Set — Campaigns B419–429, B551 |
 | `combat_registry.py` | DMG dying/stabilization RAW; session-local only |
 | `character_state.py` | PH typed-bonus stacking and class tables; Notion Advancement & Training Register |
+| `gm_table_*.py`, `gm_paper_doll_view.py` | [GM table tools](docs/runtime-control/GM_TABLE_TOOLS.md), Play Contract, original player declarations, exact encounter checkpoints, and the ratified sheet or rule cited by each projection |
 | `pc_add.py` | bridge only — inherits both parents' sources |
 | `spell_lookup.py` | SRD 3.5 + Spell Compendium extraction; SRD wins name collisions |
 | `monster_lookup.py` | sourcebook bestiary extractions at `I:\Sourcebooks\_md\_bestiary\` |
