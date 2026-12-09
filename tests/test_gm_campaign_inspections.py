@@ -1,9 +1,13 @@
+import base64
 import hashlib
+import json
 import unittest
+import zlib
 
 from scripts.gm_campaign_inspections import InspectionSessions, LIVE_SCOPE, _find, _original_page, individual_inspection_tools
 from scripts.gm_workflow_sources import PAGES
 from test_gm_inspection_historical import EXCERPTS
+from test_gm_inspection_interrupts import reaction_packet
 from test_gm_workflow_sources import BOOT, CLOSE, CONTEXT, HELL_CARD, workflow_source_packets
 
 
@@ -165,6 +169,31 @@ class InspectionRouteTests(unittest.TestCase):
                 else:
                     self.assertNotIn("accepted_s076_close_receipt", register)
                 self.assertEqual((result["writes"], result["rolls"], result["time_advanced"]), (0, 0, False))
+
+    def test_hold_keeps_accepted_register_receipt_and_can_take_exact_reaction_input(self):
+        registered = base64.b64encode(zlib.compress(json.dumps(["S076", {
+            "source": CLOSE, "heading": "Synthetic accepted close", "fingerprint": "x", "effect_ids": [],
+        }]).encode())).decode()
+        register = f"U2R 000001 0000 {registered}\nU2 CLOSE CURSOR 000001"
+        start = self.sessions.route(LIVE_SCOPE, "Check the partially filed close for Arik Hell S076")
+        close, _ = self.consume(start, self.held_packets(register=register))
+        self.assertTrue(close["result"]["register"]["accepted_s076_close_receipt"])
+        self.assertEqual(close["result"]["resume_plan"], [])
+
+        request = "Inspect reaction windows for Arik Hell S076"
+        start = self.sessions.route(LIVE_SCOPE, request)
+        held, _ = self.consume(start, self.held_packets())
+        self.assertEqual(held["operation_status"], "evidence_required")
+        inputs = reaction_packet() | {"context": held["context"], "sources": {
+            "checkpoint": {"kind": "checkpoint", "context": held["context"], "url": CLOSE, "locator": "Fixture"},
+            "rules": {"kind": "rule", "url": PAGES["fused_chassis"], "locator": "Fixture rule"},
+        }}
+        result = self.sessions.route(LIVE_SCOPE, request, source_readback={"inspection_id": held["inspection_id"],
+            "preparation": held["preparation"], "inputs": inputs, "bindings": {
+                "checkpoint": "- No debrief has occurred.", "rules": "Synthetic source for fused_chassis",
+            }})
+        self.assertEqual(result["operation_status"], "no_open_window", result)
+        self.assertNotIn("freeze", result["result"])
 
     def test_wrong_readback_keys_name_the_field_and_correct_shape(self):
         result = self.sessions.route(LIVE_SCOPE, "What can interrupt Arik Hell S076?",
