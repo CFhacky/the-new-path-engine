@@ -235,6 +235,8 @@ def scope_of(rule):
                          + (", " + when + moves if ops else ""))
         elif "cone" in e:
             parts.append(f"{e['cone']}-ft. cone")
+        elif "line" in e:
+            parts.append(f"{e['line']}-ft. line")
         elif "radius" in e:
             parts.append(f"{e['radius']}-ft. burst on the "
                          + ("enemy" if e.get("center") == "other" else "caster"))
@@ -488,6 +490,8 @@ def effect_kind(e):
     if e["op"] == "energy":
         if "cone" in e:
             return "energy cone"
+        if "line" in e:
+            return "energy line"
         if "radius" in e:
             return "energy burst"
         return "energy single"
