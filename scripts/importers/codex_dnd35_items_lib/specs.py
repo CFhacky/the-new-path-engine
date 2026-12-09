@@ -11,7 +11,8 @@ Entry fields (all optional):
     worn:     [(stat, value)] continuous bonuses, or False to ignore the reader
     worn_range: (low, high) the row is an item family "+1 to +5"; value "$bonus"
     property: dict(riders=[(kind, dice)], precision=dice, on_hit=[effect]) a
-              weapon property applied to the wielder's own weapon
+              weapon property applied to the wielder's own weapon; damage=N
+              adds a flat N to every hit, profile={...} profile fields
     powers:   {label: power}; a power is a dict with
                 uses (per day) or charges (no reset), time, effects, and
                 optional when / free, and cost (charges of a shared pool
@@ -1660,3 +1661,271 @@ BATCH4 = {
                                                  "Challenge Rating"),
 }
 SPECS.update(BATCH4)
+
+# ---------------------------------------------------------------- corpus translator, batch 5
+# The next 120 queued rows: the Magic Item Compendium and Arms and Equipment
+# Guide weapon and armor properties the keyword screen found no combat effect
+# in, then Epic Level Handbook rows. Each was read from its full text. Rows
+# the Codex scan cuts or garbles were read again from the MIC and AEG text
+# layers and the alternate ELH scans in I:/Sourcebooks; only rules and
+# numbers are committed.
+FORCED = "needs primitive: forced movement"
+FORMS = "needs primitive: a weapon whose wielder switches between base forms"
+GHOST_TOUCH = "needs primitive: ghost touch (ignoring the incorporeal miss chance)"
+PSIONIC = "needs feature: psionic power points"
+RAGE = "needs feature: barbarian rage"
+NEG_LEVELS = "needs primitive: negative levels"
+SR_MOD = "needs primitive: spell resistance modifier"
+DEFLECT = "needs primitive: deflecting ranged attacks with a Reflex save"
+ELH_GARBLED = "source: the Codex scan and the alternate ELH scans garble the row"
+
+
+def epic_power(name):
+    return dict(gap=ALIGN + f" ({name} power, +3d6 against the opposed alignment); " + NEG_LEVELS
+                + " (one on a hit, more on a critical hit; three on a wielder of the opposed "
+                "alignment)")
+
+
+BATCH5 = {
+    # ---- converted
+    MIC + "Corrosive": dict(property=dict(riders=[("acid", "1d6")]),
+                            omit=["activated and ended by command (on for the whole fight)"]),
+    MIC + "Energy Aura": dict(property=dict(riders=[("$kind", "1d6")]),
+                              omit=["acid, cold, electricity or fire, chosen when activated: "
+                                    "the sheet's kind names it"]),
+    MIC + "Collision": dict(property=dict(damage=5),
+                            omit=["damage_bonus is the wielder's own plus the property's 5"]),
+    MIC + "Deadly Precision": dict(
+        property=dict(precision="1d6"),
+        omit=["only for a wielder with sneak attack or sudden strike (the sheet equips it only "
+              "for one); sudden strike's own trigger (denied Dexterity only)"]),
+    MIC + "Impaling": dict(
+        property=dict(riders=[]),
+        powers={"Impaling Strike": dict(uses=3, time="main", effects=[dict(
+            op="profile", accuracy="$attack", dice="$dice", bonus="$damage_bonus",
+            critical="$critical", multiplier="$multiplier", touch=True)])},
+        omit=["the swift activation makes the next attack in the turn a touch attack: here one "
+              "attack against touch AC; a miss wastes the use"]),
+    MIC + "Precise": dict(
+        property=dict(profile=dict(ranged=True, shoot_into_melee=False)),
+        params=dict(ranged=True),
+        omit=["no -4 for shooting or throwing into melee; Precise Shot adds nothing more"]),
+    MIC + "Crystal Echoblade": dict(
+        weapon=dict(base="longsword", enhancement=1),
+        omit=["+1 longsword read from the MIC text layer (the Codex scan cuts the row)",
+              "sonic damage equal to half the bard level while using bardic music (needs "
+              "feature: bardic music)"]),
+    MIC + "Quarterstaff Of Battle": dict(
+        weapon=dict(base="quarterstaff", enhancement=1),
+        omit=["+1/+1 quarterstaff read from the MIC text layer (the Codex scan cuts the row); "
+              "one end (needs feature: two-weapon fighting)",
+              "Improved Disarm (needs primitive: disarm feats)",
+              "deflecting ranged attacks for 2 rounds, 3/day (" + DEFLECT + ")",
+              "speed on both ends for 5 rounds, 1/day (needs primitive: extra attack from a "
+              "speed weapon)",
+              "battlestrike 1/day: +2d6 (" + ALIGN + "), prone and stunned 1 round, Fort DC 22 "
+              "(" + NEXT_HIT + ")"]),
+    AEG + "Changeling Spear": dict(
+        weapon=dict(base="shortspear", enhancement=2),
+        omit=["the +2 halfspear (3.0) in its shortspear form, one of the forms the text names; "
+              "changing to a longspear or back (" + FORMS + ")"]),
+    AEG + "Cutlass of Surety": dict(
+        weapon=dict(base="short sword", enhancement=2),
+        omit=["the wielder cannot be disarmed (needs primitive: immunity to being disarmed)"]),
+    AEG + "Dagger of Entry": dict(
+        weapon=dict(base="dagger", enhancement=1),
+        omit=["+1 read as '+t' in the alternate AEG scan and checked against the market price "
+              "(a +1 dagger and three 1/day spells, 18,502 gp)",
+              "knock, find traps and detect secret doors 1/day (no combat effect)"]),
+    AEG + "Flameshroud Axe": dict(
+        weapon=dict(base="battleaxe", enhancement=3, riders=[("fire", "1d6")]),
+        omit=["fire shield (chill), 1/day, full-round (" + RETALIATE + "; " + ENERGY_RES + ")",
+              "hardness 15, 30 hp (" + HARDNESS + ")"]),
+    AEG + "Guardian Bow": dict(
+        weapon=dict(base="composite longbow", enhancement=2),
+        omit=["mighty (+3): the sheet's damage_bonus carries the Strength bonus",
+              "firing provokes attacks of opportunity only from the target (needs primitive: "
+              "attacks of opportunity for firing a ranged weapon)"]),
+    AEG + "Incandescent Sword": dict(
+        weapon=dict(base="greatsword", enhancement=4),
+        omit=["holy: +2d6 against evil (" + ALIGN + ")",
+              "light in a 30-foot radius for a chaotic good wielder (no combat effect)"]),
+    AEG + "Mace of Form": dict(
+        weapon=dict(base="light mace", enhancement=2),
+        omit=["bane (shapechanger) (" + TYPE + ")",
+              "a hit forces a creature not in its natural form back to it, Fort DC 22 (needs "
+              "primitive: polymorph)",
+              "the wielder ignores shapechanging magic (needs primitive: polymorph)"]),
+    AEG + "Spear of the Hunt": dict(
+        weapon=dict(base="shortspear", enhancement=1),
+        omit=["bane (animal) (" + TYPE + ")", "the Track feat outdoors (no combat effect)"]),
+    DMG + "Maul of the Titans": dict(
+        weapon=dict(base="greatclub", enhancement=3),
+        omit=["triple damage against inanimate objects (" + HARDNESS + ")",
+              "-4 on attacks for a wielder with Strength below 18 (the sheet's attack carries "
+              "it)"]),
+    DMG + "Trident of Fish Command": dict(
+        weapon=dict(base="trident", enhancement=1),
+        omit=["charm up to 14 HD of aquatic animals, Will DC 16, 3/day (" + COMPULSION + ")",
+              "speak with animals (no combat effect)"]),
+    DMG + "Robe of Powerlessness": dict(
+        worn=[("str", -10), ("int", -10)],
+        omit=["forgetting spells and magic knowledge (the sheet's spells)",
+              "removal needs remove curse and heal (no combat effect)"]),
+    ELH + "Epic splendor": dict(
+        worn=[("cha", 8, "enhancement")],
+        omit=["+8 read from the alternate ELH scan (the Codex scan garbles it)",
+              "fine clothing 3/day and a mansion 1/week (no combat effect)"]),
+    AEG + "Crazed": dict(
+        powers={"Rage": dict(uses=1, time="main", effects=[
+            dict(op="mod", stat="str", value=2, bonus="morale", group="cx.crazed.str",
+                 until="end", turns=3),
+            dict(op="mod", stat="con", value=2, bonus="morale", group="cx.crazed.con",
+                 until="end", turns=3),
+            dict(op="mod", stat="will", value=1, bonus="morale", group="cx.crazed.will",
+                 until="end", turns=3),
+            dict(op="mod", stat="ac", value=-1, group="cx.crazed.ac", until="end", turns=3)])},
+        omit=["activation time unstated (a standard action here, as emotion)",
+              "a raging barbarian's feat and skill restrictions (" + RAGE + ")",
+              "does not stack with emotion (rage) or barbarian rage"]),
+    AEG + "Feathered": dict(
+        cl=5, spells={"Fly": dict(spell="Fly", uses=1)},
+        omit=["caster level 5th: the scan reads 'Sth'", "up to 50 minutes of flight a day, divided as the wearer likes: one activation "
+              "covers the fight"]),
+    MIC + "Mac-Fuirmidh Cithern": dict(
+        partial=True,
+        spells={"Cure Light Wounds": dict(spell="Cure Light Wounds", uses=1),
+                "Mage Armor": dict(spell="Mage Armor", uses=1),
+                "Sleep": dict(spell="Sleep", uses=1)},
+        omit=["needs 4 ranks in Perform (string instruments) (the sheet equips it only for "
+              "such a wielder)", "+2 on Perform (string instruments) (no combat effect)"]),
+    MIC + "Fochlucan Bandore": dict(
+        partial=True,
+        spells={"Flare": dict(spell="Flare", uses=1)},
+        omit=["needs 2 ranks in Perform (string instruments) (the sheet equips it only for "
+              "such a wielder)", "+2 on Perform (string instruments); light, mending and "
+              "message (no combat effect)"]),
+    MIC + "Angelhelm": dict(
+        partial=True,
+        spells={"Cure Critical Wounds": dict(spell="Cure Critical Wounds", uses=1)},
+        omit=["only a good wearer benefits (the sheet equips it only for one)",
+              "melee attacks count as good-aligned against DR (DR bypass awaits an owner ruling)",
+              "dispel evil, DC 17 (needs primitive: dispelling)",
+              "resist energy, acid or cold (" + ENERGY_RES + ")"]),
+    # ---- no combat effect
+    MIC + "Hideaway": dict(gap=NC + "folds the weapon small to conceal it (+2 Sleight of Hand)"),
+    AEG + "Shrinking": dict(gap=NC + "shrinks the weapon as shrink item"),
+    AEG + "Proficient": dict(gap="engine built-in: proficiency is a sheet total (no "
+                                 "nonproficiency penalty with this weapon)"),
+    # ---- blocked
+    MIC + "Brash": dict(gap=RAGE + " (3 more rounds of rage and immunity to fear while raging)"),
+    MIC + "Brutal Surge": dict(gap="needs primitive: bull rush after a hit (" + FORCED[17:] + ")"),
+    AEG + "Buffering": dict(gap="needs primitive: absorbing ability damage and energy drain"),
+    MIC + "Changeling": dict(gap=FORMS + " (spear, shortspear, longspear)"),
+    MIC + "Charging": dict(gap="needs feature: mounted combat (+2d6 on a mounted charge)"),
+    MIC + "Consumptive": dict(gap=ALIGN + " (+1d8 against living creatures; " + TYPE[17:] + ")"),
+    MIC + "Cursespewing": dict(gap=CRIT_CONDITION + " (-4 on attacks, saves and checks for 1 "
+                                                    "minute)"),
+    MIC + "Defensive Surge": dict(gap="needs primitive: AC bonus after a hit while fighting "
+                                      "defensively or using Combat Expertise"),
+    MIC + "Disarming": dict(gap="needs primitive: modifier on disarm attempts; immunity to "
+                                "being disarmed"),
+    MIC + "Dislocator": dict(gap=FORCED + " (teleporting the target 10 feet, Will DC 17)"),
+    AEG + "Distracting": dict(gap="needs primitive: aura forcing a save each round on everyone "
+                                  "fighting the wearer (daze, DC unstated); spell Hypnotic "
+                                  "Pattern: " + COMPULSION),
+    MIC + "Divine Wrath": dict(gap=TURN + " (expending a turning attempt); " + TYPE
+                               + " (undead)"),
+    MIC + "Dragondodger": dict(gap="needs primitive: evasion against breath weapons only"),
+    MIC + "Dragondoom": dict(gap=TYPE + " (dragons, by size)"),
+    MIC + "Energy Surge": dict(gap=NEXT_HIT + " (+3d6 energy after a hit, 1 + Con bonus a day); "
+                               "functions as its prerequisite property"),
+    MIC + "Ethereal Reaver": dict(gap=GHOST_TOUCH + "; " + SEE_INVIS),
+    AEG + "Fierce": dict(gap="needs primitive: moving the Dexterity bonus from AC to damage"),
+    MIC + "Fleshgrinding": dict(gap="needs primitive: a weapon left in the foe that damages it "
+                                    "each round"),
+    MIC + "Ghost Strike": dict(gap=GHOST_TOUCH + "; needs primitive: sneak attacks and critical "
+                                                 "hits against undead"),
+    AEG + "Grasping": dict(gap="needs primitive: modifier on trip and disarm attempts"),
+    AEG + "Harmony": dict(gap="needs primitive: flanking bonus modifier (+4 instead of +2)"),
+    MIC + "Hunting": dict(gap="needs feature: ranger favored enemy (+4 damage)"),
+    MIC + "Illusion Bane": dict(gap="needs primitive: ignoring miss chances from illusions; "
+                                    "dispelling illusions"),
+    MIC + "Impact": dict(gap="needs primitive: doubled threat range on the wielder's own "
+                             "weapon (a property, not a weapon of known base)"),
+    MIC + "Incorporeal Binding": dict(gap=GHOST_TOUCH + "; needs primitive: suppressing a "
+                                                        "struck creature's incorporeality"),
+    MIC + "Knockback": dict(gap=FORCED + " (5 feet on the next hit, Fort DC 19)"),
+    MIC + "Lucky": dict(gap="needs primitive: rerolling a failed attack roll"),
+    MIC + "Metalline": dict(gap="needs primitive: special material (DR bypass awaits an owner "
+                                "ruling)"),
+    MIC + "Mighty Smiting": dict(gap="needs feature: smite"),
+    MIC + "Mindcrusher": dict(gap=PSIONIC + "; needs primitive: ability damage (Wisdom, Will DC "
+                                            "17)"),
+    MIC + "Mindfeeder": dict(gap=PSIONIC + " (temporary power points on a critical hit)"),
+    MIC + "Mobility": dict(gap="needs primitive: AC modifier against attacks of opportunity "
+                               "provoked by movement (Mobility)"),
+    MIC + "Morphing": dict(gap=FORMS + " (any melee or thrown weapon of the same size)"),
+    MIC + "Overhead Shield": dict(gap=ARMOR + " (+1 heavy steel shield); needs primitive: wall "
+                                              "of force barrier"),
+    MIC + "Power Storing": dict(gap=PSIONIC + " (a stored power released on a hit)"),
+    MIC + "Psychic": dict(gap=PSIONIC + " (enhancement by power point reserve)"),
+    MIC + "Quick Loading": dict(gap="needs primitive: crossbow reload time"),
+    MIC + "Resounding": dict(gap="needs primitive: buff on allies triggered by a hit (+1 "
+                                 "morale on attacks)"),
+    MIC + "Scourge Of Pain": dict(gap="needs primitive: weapon base scourge; " + NONLETHAL
+                                  + " (+1d8 rider); penalty for 1d4 rounds on a hit (Fort DC "
+                                  "17)"),
+    MIC + "Shadowstrike": dict(gap=REACH + "; needs primitive: a strike that denies the target "
+                                           "its Dexterity bonus"),
+    MIC + "Shielding": dict(gap=ARMOR + " (the weapon becomes a heavy steel shield)"),
+    MIC + "Sizing": dict(gap="needs primitive: weapon size category changed in the fight"),
+    MIC + "Sundering": dict(gap=HARDNESS + " (Improved Sunder and +1d6 on a sunder)"),
+    MIC + "Vampiric": dict(gap=ALIGN + " (+1d6 against living creatures); needs primitive: "
+                                       "healing equal to damage dealt"),
+    MIC + "Venomous": dict(gap=POISON + " (injury poison, Fort DC 14, 1d4 Str)"),
+    MIC + "Weakening": dict(gap=CRIT_CONDITION + " (-4 Strength for 10 minutes)"),
+    MIC + "Whirling": dict(gap="needs primitive: one attack against each opponent in reach "
+                               "(Whirlwind Attack)"),
+    DMG + "Spell Storing": dict(gap="needs primitive: spells stored in an item and cast by the "
+                                    "wearer"),
+    MIC + "Aberrant Sphere": dict(gap="needs primitive: summoned creature (" + FIGURINE + "; no "
+                                      "choker, grick or carrion crawler card ships with the "
+                                      "item); Will penalty while it serves"),
+    MIC + "Adamantine Mind Blade Gauntlets": dict(gap=MIND_BLADE + " (adamantine; DR bypass "
+                                                                   "awaits an owner ruling)"),
+    MIC + "Anchoring, Greater": dict(gap="needs primitive: modifier on checks to resist bull "
+                                         "rush, overrun and trip"),
+    ELH + "Armor of the celestial battalion": dict(gap=ARMOR + "; needs primitive: flight "
+                                                   "granted by armor; " + ELH_GARBLED),
+    ELH + "Bulwark of the great dragon": dict(gap=ELH_GARBLED + " (the breath weapon's damage "
+                                              "and the energy resistance value)"),
+    ELH + "Chaotic power": epic_power("chaotic"),
+    ELH + "Holy power": epic_power("holy"),
+    ELH + "Lawful power": epic_power("lawful"),
+    ELH + "Unholy power": epic_power("unholy"),
+    ELH + "Dragonskin armor": dict(gap=ARMOR + "; " + ENERGY_IMMUNE + "; needs primitive: "
+                                   "flight granted by armor"),
+    ELH + "Epic absorption": dict(gap="needs primitive: spell absorption"),
+    ELH + "Epic might": dict(gap=FORMS + "; " + ELH_GARBLED),
+    ELH + "Epic wizardry (V)": dict(gap="needs primitive: extra spell slots granted by an item"),
+    ELH + "Epic wizardry (VI)": dict(gap="needs primitive: extra spell slots granted by an item"),
+    ELH + "Epic wizardry (VII)": dict(gap="needs primitive: extra spell slots granted by an "
+                                          "item"),
+    ELH + "Epic wizardry (VIII)": dict(gap="needs primitive: extra spell slots granted by an "
+                                           "item"),
+    ELH + "Epic wizardry (IX)": dict(gap="needs primitive: extra spell slots granted by an "
+                                         "item"),
+    ELH + "Infinite arrow deflection": dict(gap=DEFLECT + " (any number each round)"),
+    ELH + "Ironskin": dict(gap="source: the damage reduction reads '10/55' in the alternate ELH "
+                               "scan (DR bypass awaits an owner ruling)"),
+    ELH + "Quarterstaff of alacrity": dict(gap="source: the staff's enhancement bonus is "
+                                               "unreadable; needs primitive: extra attack from a "
+                                               "speed weapon (both ends); " + DEFLECT),
+    ELH + "Souldrinker": dict(gap=NEG_LEVELS + " (2d4 on damage); " + TEMP_HP),
+    ELH + "Staff of fiery power": dict(gap=ELH_GARBLED + " (the staff's spell list and "
+                                                         "charges)"),
+    ELH + "Staff of nature's fury": dict(gap=ELH_GARBLED + " (the staff's spell list and "
+                                                           "charges)"),
+}
+SPECS.update(BATCH5)

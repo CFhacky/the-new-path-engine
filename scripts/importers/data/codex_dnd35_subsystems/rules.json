@@ -2539,6 +2539,42 @@
    "psychokinesis"
   ]
  },
+ "power|Complete Psionic|Dimension Twister": {
+  "omits": [
+   "Medium or smaller targets only",
+   "the displacement within close range"
+  ],
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 5
+   },
+   "effects": [
+    {
+     "cl": "{level}",
+     "dc": "{13+key}",
+     "kind": "untyped",
+     "op": "energy",
+     "save": "will",
+     "sr": true,
+     "target": "other",
+     "value": "5d6"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "1f2bcdcaf67ca7537cc1c11ebd6c2cb144de3865b08c2498d36edf5b1f3dd820",
+  "spell_level": 3,
+  "tags": [
+   "teleportation",
+   "psychoportation"
+  ]
+ },
  "power|Complete Psionic|Energy Arc": {
   "omits": [
    "energy type chosen: electricity"
@@ -2606,6 +2642,48 @@
   },
   "sha256": "e38dc63e7ee042caec2646dbc93c53041867b2991096464bf26d87bc7779ecea",
   "spell_level": 6,
+  "tags": [
+   "psychokinesis"
+  ]
+ },
+ "power|Complete Psionic|Energy Emanation": {
+  "omits": [
+   "energy type chosen: electricity",
+   "the emanation moves with the manifester: the engine's area stays where it was manifested",
+   "the area harms enemies only (the text: all creatures)"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 3
+   },
+   "effects": [
+    {
+     "center": "self",
+     "effects": [
+      {
+       "cl": "{level+2}",
+       "kind": "electricity",
+       "op": "energy",
+       "sr": true,
+       "target": "other",
+       "value": "1d6"
+      }
+     ],
+     "op": "area",
+     "radius": 5,
+     "rounds": "{level}",
+     "target": "other"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "4a9ced6579a69ecefa32c694e2f4f250ad3a810b3d5339ace106fef5a5ec00e7",
+  "spell_level": 2,
   "tags": [
    "psychokinesis"
   ]
@@ -3108,6 +3186,37 @@
    "psychoportation"
   ]
  },
+ "power|Expanded Psionics Handbook|Biofeedback": {
+  "omits": [
+   "the psychic warrior cost (1 power point)"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 3
+   },
+   "effects": [
+    {
+     "group": "biofeedback.dr",
+     "op": "mod",
+     "stat": "dr",
+     "turns": "{10*level}",
+     "until": "start",
+     "value": 2
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "230e3ffd39ef0135faff242056c87ffb9ce8091b15a429c48373bab300248b50",
+  "spell_level": 2,
+  "tags": [
+   "psychometabolism"
+  ]
+ },
  "power|Expanded Psionics Handbook|Brain Lock": {
   "omits": [
    "concentration upkeep: dazed for 2 rounds",
@@ -3145,6 +3254,48 @@
   "tags": [
    "compulsion",
    "telepathy"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Control Sound": {
+  "omits": [
+   "the bonus on the manifester only (the text allows any creature)",
+   "concentration upkeep: up to 1 min./level",
+   "substituted sounds and the shattering of crystal and glass objects"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 3
+   },
+   "effects": [
+    {
+     "group": "control_sound.move_silently",
+     "op": "mod",
+     "stat": "skill.move_silently",
+     "turns": "{10*level}",
+     "until": "start",
+     "value": 4
+    },
+    {
+     "group": "control_sound.listen",
+     "op": "mod",
+     "stat": "skill.listen",
+     "turns": "{10*level}",
+     "until": "start",
+     "value": 4
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "e45dd809293f4d43f642c4ba6fb51183b7ac032a9ced440466b9c68be425db60",
+  "spell_level": 2,
+  "tags": [
+   "sonic",
+   "psychokinesis"
   ]
  },
  "power|Expanded Psionics Handbook|Crystals": {
@@ -3387,6 +3538,57 @@
   "spell_level": 2,
   "tags": [
    "telepathy"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Empathy": {
+  "omits": [
+   "the bonus applies in the round the manifester stops concentrating: the engine applies it on manifesting",
+   "sensing surface emotions"
+  ],
+  "params": [],
+  "rule": {
+   "cost": {
+    "pp": 1
+   },
+   "effects": [
+    {
+     "group": "empathy.bluff",
+     "op": "mod",
+     "stat": "skill.bluff",
+     "until": "start",
+     "value": 2
+    },
+    {
+     "group": "empathy.diplomacy",
+     "op": "mod",
+     "stat": "skill.diplomacy",
+     "until": "start",
+     "value": 2
+    },
+    {
+     "group": "empathy.intimidate",
+     "op": "mod",
+     "stat": "skill.intimidate",
+     "until": "start",
+     "value": 2
+    },
+    {
+     "group": "empathy.sense_motive",
+     "op": "mod",
+     "stat": "skill.sense_motive",
+     "until": "start",
+     "value": 2
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "94fd1a5c111fb8681a56b3e8944f94e35a6c55db5e5dc4f0d7b619980f02b075",
+  "spell_level": 1,
+  "tags": [
+   "telepathy",
+   "mind_affecting"
   ]
  },
  "power|Expanded Psionics Handbook|Energy Bolt": {
@@ -3648,6 +3850,72 @@
   "spell_level": 4,
   "tags": [
    "psychoportation"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Form of Doom": {
+  "omits": [
+   "+4 Strength",
+   "four tentacle attacks (2d8 + half Strength) on a full attack",
+   "frightful presence on a charge",
+   "+10 ft. land speed"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 11
+   },
+   "effects": [
+    {
+     "group": "form_of_doom.ac",
+     "op": "mod",
+     "stat": "ac",
+     "turns": "{level}",
+     "until": "start",
+     "value": 5
+    },
+    {
+     "group": "form_of_doom.dr",
+     "op": "mod",
+     "stat": "dr",
+     "turns": "{level}",
+     "until": "start",
+     "value": 5
+    },
+    {
+     "group": "form_of_doom.climb",
+     "op": "mod",
+     "stat": "skill.climb",
+     "turns": "{level}",
+     "until": "start",
+     "value": 10
+    },
+    {
+     "group": "form_of_doom.jump",
+     "op": "mod",
+     "stat": "skill.jump",
+     "turns": "{level}",
+     "until": "start",
+     "value": 10
+    },
+    {
+     "group": "form_of_doom.disguise",
+     "op": "mod",
+     "stat": "skill.disguise",
+     "turns": "{level}",
+     "until": "start",
+     "value": 10
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "fe328ad7678a3baddad230b4058b9b7b99d82a028b4ceabc2accaa4d65b612c2",
+  "spell_level": 6,
+  "tags": [
+   "psychometabolism"
   ]
  },
  "power|Expanded Psionics Handbook|Graft Weapon": {
