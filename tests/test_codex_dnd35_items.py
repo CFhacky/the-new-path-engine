@@ -86,7 +86,22 @@ class Table(unittest.TestCase):
         ray = rules["Fiery Ray"]
         self.assertEqual(ray["cost"], {"cx_flame_tongue": 1})
         self.assertEqual(receipt["pools"], {"cx_flame_tongue": {"max": 1, "reset": "day"}})
-        self.assertTrue(any("critical" in x for x in receipt["omitted"]))
+        # Flaming burst: 1d10 fire per step of the x2 multiplier on a
+        # confirmed critical (abilities CRIT_RIDERS); nothing is omitted.
+        self.assertEqual(sword["crit_riders"],
+                         [dict(kind="fire", value="1d10", per_multiplier=True)])
+        self.assertEqual(receipt["omitted"], [])
+
+    def test_burst_properties(self):
+        for name, kind, rider, crit in (("Screaming Burst", "sonic", "1d4", "1d8"),
+                                        ("Psychokinetic Burst", "force", "1d4", "1d6")):
+            rules, receipt = cx.compile_item(name, attack=4, dice="1d8", damage_bonus=2,
+                                             critical=20, multiplier=3)
+            (e,) = rules[name]["effects"]
+            self.assertEqual(e["riders"], [dict(kind=kind, value=rider)])
+            self.assertEqual(e["crit_riders"], [dict(kind=kind, value=crit, per_multiplier=True)])
+            self.assertEqual(e["multiplier"], 3)
+            self.assertTrue(any("immune to critical hits" in x for x in receipt["omitted"]))
 
     def test_property_and_parameters(self):
         rules, _ = cx.compile_item("Energy Aura", attack=4, dice="2d6", damage_bonus=4,
@@ -121,6 +136,9 @@ class Table(unittest.TestCase):
 
 def hobgoblin_with(name, book):
     card = json.loads((CONTROLS / "hobgoblin-warrior.json").read_text(encoding="utf8"))
+    # The SRD hobgoblin's scores: an item that changes an ability score
+    # (Warlord's breastplate, Foxhide Armor) needs the base score.
+    card.setdefault("attributes", dict(str=13, dex=11, con=12, int=10, wis=9, cha=8))
     # An item that spends the wielder's spell slots (a runestaff) needs them.
     _, entry = cx._pick(name, book)
     values = cx.resolve(entry, {})

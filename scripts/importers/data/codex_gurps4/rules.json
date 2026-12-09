@@ -1,4 +1,850 @@
 {
+ "gurps_gear|GURPS Low-Tech — Armor|Brigandine, Light": {
+  "sha256": "49b0e59f3318c36bbe4214debddaf1d73cd9df9385cca5642a6bad44ab0c1b05",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Brigandine, Light",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 3,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Brigandine, Medium": {
+  "sha256": "7f005d63ffbc622c6da8b6daccf7b4086747be910f915d36be139c5f30920be0",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Brigandine, Medium",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 5,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Cane": {
+  "sha256": "b3e275a844d5227b6500ce0d189a2eba22362a68e6bc4c0583ceb4c3c2e750c5",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Cane",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 1,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "the table footnote the row points to (not in the row's text)"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Cloth, Padded": {
+  "sha256": "4eb99d2dbc6f9232a3993619f75ba8a4618e80979a8fd700f1ed5bc2f2f40468",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Cloth, Padded",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 1,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "flexible armor (DR marked *): blunt trauma from crushing damage"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Hardened Leather, Heavy": {
+  "sha256": "0d529d830e76dd8b6e2bb420ff91a0b74c76a818ab24fa6694a91bd476d80f3d",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Hardened Leather, Heavy",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 3,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Hardened Leather, Medium": {
+  "sha256": "879e0c9baa6ed5e8b85d9328a1c7b198df598b3e1787956d8790489a2c2e32c1",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Hardened Leather, Medium",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 2,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Horn": {
+  "sha256": "0763551052ba7d0305abccd21b7bb34dd1c063074e45ef88e1b09c1badab0fe8",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Horn",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 3,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Jack of Plates": {
+  "sha256": "2811d3528bbb6d7bfecc968e19a26b0592b5361d8a4da7d501059973ce7b36d0",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Jack of Plates",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 3,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "the table footnote the row points to (not in the row's text)"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Layered Cloth, Heavy": {
+  "sha256": "a65612aa67b21417882cbff02f450b9fdae673187fef77a7c19e5a221b9e93a9",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Layered Cloth, Heavy",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 4,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Layered Cloth, Light": {
+  "sha256": "09c0439133aa9a883aa37584ad6db3b04649b7cb55f8d60bb63fc394f132047a",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Layered Cloth, Light",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 2,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "flexible armor (DR marked *): blunt trauma from crushing damage"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Layered Cloth, Medium": {
+  "sha256": "eec503a695a7830eebfa62c652ecbb6d03a756e35902e5dc220db7875f3857fd",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Layered Cloth, Medium",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 3,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Layered Leather, Heavy": {
+  "sha256": "285de18629a4866f88392f02365c8bee20c8ebccfc4273ddee45403193730d59",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Layered Leather, Heavy",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 4,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Layered Leather, Light": {
+  "sha256": "d4ba360c76f3b2e73754a32d7cd51dbcf342774ffb58992bc9653a6c943ba05f",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Layered Leather, Light",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 2,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "flexible armor (DR marked *): blunt trauma from crushing damage"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Layered Leather, Medium": {
+  "sha256": "9530da48dc4081a268ceadfd2dbab944e7903c5ecd8c01a2e9e92323ee74915e",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Layered Leather, Medium",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 3,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Leather, Heavy": {
+  "sha256": "c526f87d5fa3e8b84bce9d394c5fc812a5e08bf216c4037c96fc371740a41c99",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Leather, Heavy",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 3,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "the table footnote the row points to (not in the row's text)"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Leather, Medium": {
+  "sha256": "aeb346604b9654eff8b5a56645e87244363039d63a6052f038f5c027d056e2ea",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Leather, Medium",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 2,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "flexible armor (DR marked *): blunt trauma from crushing damage",
+   "the table footnote the row points to (not in the row's text)"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Mail and Plates": {
+  "sha256": "5c744d408fdc6e1fdb162ad843865178b7fc769373d16069996dc98a0992d975",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Mail and Plates",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 5,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "the table footnote the row points to (not in the row's text)"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Mail, Fine": {
+  "sha256": "81078c613de4fdb6a95750b6d7a696ddf85b7e8ca068b334ca5280ab14c64c9a",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Mail, Fine",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 4,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "flexible armor (DR marked *): blunt trauma from crushing damage",
+   "the table footnote the row points to (not in the row's text)"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Mail, Heavy": {
+  "sha256": "42cccf85cf65e5829fe9b73f6bbf2b6db0db9700e2e032c1b68c118c51ecbf21",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Mail, Heavy",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 5,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "flexible armor (DR marked *): blunt trauma from crushing damage",
+   "the table footnote the row points to (not in the row's text)"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Mail, Jousting": {
+  "sha256": "8cf5c55676d3de4be8d862f3898ad2eca92abcfcc869f540f3da8c47d07a56e4",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Mail, Jousting",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 6,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "the table footnote the row points to (not in the row's text)"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Mail, Light": {
+  "sha256": "f1f33e34a52a0427bfa186e937659a28fb326c8068f7df9029f734c03f7d3ca5",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Mail, Light",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 3,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "flexible armor (DR marked *): blunt trauma from crushing damage",
+   "the table footnote the row points to (not in the row's text)"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Paper, Proofed": {
+  "sha256": "c49ae457e39d18b92991716ee49a9125e0fd093905d8e8176d95982fab4c0952",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Paper, Proofed",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 6,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "the table footnote the row points to (not in the row's text)"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Plate, Heavy": {
+  "sha256": "0ce486ef00c1e70cdf4b235cb5b8aa149b8a415351a5e60aee134f4707b736bf",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Plate, Heavy",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 9,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Plate, Light": {
+  "sha256": "6a1e38c7783f793eddc9b6c74b9dbf880374a93dfdce326f01cc41c518a064dd",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Plate, Light",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 3,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Plate, Medium": {
+  "sha256": "8865939cc09af35c45ab0714d9eb6a143888e747296e8086bc098cf2dbde3fc8",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Plate, Medium",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 6,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Scale, Heavy": {
+  "sha256": "4bfc12457a3ebf386ec55434d6faaa5503000bdfbd6b5345e49b8f6b250e62fc",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Scale, Heavy",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 5,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Scale, Light": {
+  "sha256": "146235e34c67a15e20a53f1d949df7b05d647d5f3980d7898b3c68c6ed00256d",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Scale, Light",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 3,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "the table footnote the row points to (not in the row's text)"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Scale, Medium": {
+  "sha256": "0c86c1f6d267f77f173954de97397555e58c7cd40e5745dd3d7dbf0a6b3e5701",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Scale, Medium",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 4,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "the table footnote the row points to (not in the row's text)"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Segmented Plate, Heavy": {
+  "sha256": "b5d9c93e51c16765f4454af82313840535438db856a460ae5953c09d248cd564",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Segmented Plate, Heavy",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 5,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Segmented Plate, Light": {
+  "sha256": "910d63b1e3af8d42214684ffc2c389e7c3eb2fda15a64d2e1e301d4a38bc0584",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Segmented Plate, Light",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 3,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Segmented Plate, Medium": {
+  "sha256": "7902a340fd0c435bec9076cf08f5798164da29bccf0cacfa45914a6c88f0cf15",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Segmented Plate, Medium",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 4,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Straw": {
+  "sha256": "79bf621b24192570a76d3869f6b18da94a8c05d8090015a9b47ae61d023dac80",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Straw",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 2,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "the table footnote the row points to (not in the row's text)"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Armor|Wood": {
+  "sha256": "d8c7381b82d9f2110c32c94e9ababa396aeab6efbc236bd26174e6ddeb821e57",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Armor",
+  "name": "Wood",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 3,
+     "until": "encounter",
+     "group": "g4.armor"
+    }
+   ]
+  },
+  "omitted": [
+   "DR only on the locations the armor covers: the row prices a material, the buyer picks coverage, and the engine has no GURPS hit locations (the DR applies to every strike, as for a full suit)",
+   "cost, weight and donning time",
+   "the table footnote the row points to (not in the row's text)"
+  ]
+ },
  "gurps_gear|GURPS Low-Tech — Weapons|Dueling Polearm": {
   "sha256": "8a6a424a3a3f522edc103a2bf4282a421fe489b88fbc2f9c5af836a9f5bf0af4",
   "family": "gurps_gear",
@@ -680,6 +1526,64 @@
    "Move 10 in the air"
   ]
  },
+ "gurps_spell|GURPS Magic|Geyser": {
+  "sha256": "2a7c14988a264b9c3895d24514b97decdc09480f22064225ce9971b77d735933",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Geyser",
+  "params": [
+   "level",
+   "yards"
+  ],
+  "sample": {
+   "level": 12,
+   "yards": 1
+  },
+  "limits": {
+   "yards": [
+    1,
+    20
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{5*yards}",
+   "seconds": 5,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "area",
+       "target": "other",
+       "center": "other",
+       "radius": "{max(1, 3*(yards-1))}",
+       "rounds": 1,
+       "effects": [
+        {
+         "op": "energy",
+         "target": "other",
+         "kind": "physical",
+         "value": "3d6"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "those within are pushed out of the area: needs primitive: forced movement",
+   "DX-5 roll to stay afoot: needs primitive: knockdown and footing",
+   "the falling spray: 1d per second in the ring out to double the radius, from two seconds after the start",
+   "the caster takes the damage if he is within the geyser (the engine area strikes enemies only)",
+   "must spring from the earth",
+   "maintenance (2)",
+   "skill -1 per yard of distance to the nearest edge of the area (fold into level)"
+  ]
+ },
  "gurps_spell|GURPS Magic|Hail": {
   "sha256": "9b05239376d8e1d48f8f34cb803b61fb167e6cb01e52b5e83df147a85ec6174e",
   "family": "gurps_spell",
@@ -1149,6 +2053,50 @@
    "cast here on the caster only; the spell protects any subject",
    "one blocking spell per turn: the defender's reaction",
    "fatigue is counted, not limited (no FP pool)"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Plane Shift": {
+  "sha256": "595155c70d997eecac71115fa9b851a0a3da5827527c971717f3874a1fc3c75f",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Plane Shift",
+  "params": [
+   "level"
+  ],
+  "sample": {
+   "level": 12
+  },
+  "limits": {},
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": 20,
+   "seconds": 5,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "relocate",
+       "target": "self",
+       "destination": [
+        0,
+        0,
+        0
+       ],
+       "boundary": "planar",
+       "destination_plane": "the spell's plane",
+       "voluntary": true
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "each plane is its own spell; some planes cost more or carry a skill penalty",
+   "carries what the caster holds, up to Heavy encumbrance",
+   "a one-way trip; no protection from the destination's conditions"
   ]
  },
  "gurps_spell|GURPS Magic|Rain of Ice Daggers": {

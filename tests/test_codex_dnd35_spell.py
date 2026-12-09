@@ -113,6 +113,44 @@ class Table(unittest.TestCase):
             c.compile_entry("Freezing Sphere", 11, spell_level=6, concentration=14, cost={}, dc=19)
         self.assertIn(k, converted())
 
+    def test_reaction_and_scaled_buffs(self):
+        rule, _ = c.compile_entry("Wings Of Cover", 3, spell_level=2, concentration=6,
+                                  cost={"slot2": 1})
+        self.assertEqual((rule["time"], rule["effects"]), ("before", [{"op": "cancel"}]))
+        self.assertNotIn("provokes", rule)
+        for level, ac in ((7, 3), (12, 4), (18, 5), (30, 5)):
+            rule, _ = c.compile_entry("Shield Of Faith, Mass", level, spell_level=4,
+                                      concentration=level + 3, cost={"slot4": 1})
+            e = rule["effects"][0]
+            self.assertEqual((e["stat"], e["value"], e["bonus"], e["turns"]),
+                             ("ac", ac, "deflection", 10 * level))
+        rule, receipt = c.compile_entry("Animate Fire", 5, spell_level=1, concentration=8,
+                                        cost={"slot1": 1})
+        self.assertEqual(rule["effects"][0], {"op": "summon", "duration": 5, "concentration": 0})
+        self.assertTrue(rule["full_round"])
+        self.assertIn("while the caster concentrates", receipt["scope"])
+
+    def test_skill_buffs_and_saveless_curse(self):
+        rule, receipt = c.compile_entry("Essence Of The Raptor", 8, spell_level=4,
+                                        concentration=11, cost={"slot4": 1})
+        self.assertEqual(sorted((e["stat"], e["value"], e["turns"]) for e in rule["effects"]),
+                         [("skill." + s, 8, 80)
+                          for s in ("hide", "jump", "listen", "spot", "survival")])
+        self.assertIn("the scent ability", receipt["omitted"])
+        rule, _ = c.compile_entry("Heart Of Water", 5, spell_level=3, concentration=8,
+                                  cost={"slot3": 1})
+        self.assertEqual({(e["stat"], e["bonus"], e["turns"]) for e in rule["effects"]},
+                         {("skill.escape_artist", "enhancement", 3000),
+                          ("skill.swim", "racial", 3000)})
+        rule, _ = c.compile_entry("Curse Of Impending Blades, Mass", 7, spell_level=3,
+                                  concentration=10, cost={"slot3": 1})
+        e = rule["effects"][0]
+        self.assertEqual((e["stat"], e["value"], e["target"], e["sr"], e["turns"]),
+                         ("ac", -2, "other", True, 70))
+        self.assertNotIn("save", e)
+        self.assertEqual(c.result(c.by_name()[c.key("Curse Of Ill Fortune, Mass")][0])[1],
+                         "needs primitive: one save or SR roll for several effects")
+
     def test_gaps_are_named(self):
         gaps = Counter(c.result(k)[1] for k in c.table() if c.result(k)[0] == "gap")
         self.assertNotIn(None, gaps)
@@ -273,6 +311,24 @@ class KernelParity(unittest.TestCase):
                                         (k, log["events"][:5]))
                     for e in rule["effects"]:
                         kinds[c.effect_kind(e)] += 1
+                    continue
+                if rule["time"] == "before":
+                    # A reaction to an attack (Wings of Cover): the hobgoblin
+                    # acts first and swings; the adaptive caster answers it.
+                    sheet["abilities"][label]["adaptive_use"] = True
+                    tmp.write_text(json.dumps(sheet), encoding="utf8")
+                    # The engine's before window opens on a swing that would
+                    # hit, so some seeds never call for the spell.
+                    fired = 0
+                    for seed in range(12):
+                        with self.subTest(row=k, seed=seed):
+                            state = duel(tmp, seed, label, receipt)
+                            state["actors"][1]["position"] = [5, 0, 0]
+                            state["order"], state["adaptive"] = [1, 0], [0]
+                            log = self.same_turn(state, {})
+                            fired += any(e.get("ability") == label for e in log["events"])
+                    self.assertGreater(fired, 0, k)
+                    kinds[c.effect_kind(rule["effects"][0])] += 1
                     continue
                 for seed in range(2):
                     with self.subTest(row=k, seed=seed):

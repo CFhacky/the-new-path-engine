@@ -63,51 +63,63 @@ rolls its own save and spell-resistance check, so a spell that does several
 things on one save is recorded as a gap. Most epic rows in the export are seed
 descriptions or OCR text with no usable mechanics.
 
+A spell cast as an immediate action that answers an attack (Wings of Cover)
+is a `before` reaction that cancels the attack. A mass buff applies to the
+caster, as Bless does. A summon longer than the engine's 100,000-round limit
+(Otyugh Swarm, Shambler: seven days) is held at the limit and lists that
+under `omitted`.
+
+A mass curse with no saving throw (Curse of Impending Blades, Mass) applies its
+penalty to the one opponent and lists the burst under `omitted`. A spell that
+grants several skill bonuses (Essence of the Raptor) is one modifier per
+skill; what it grants outside the engine vocabulary (speed, scent, swim
+speed) is listed under `omitted`.
+
 <!-- generated: python scripts/importers/codex_dnd35_spell.py --markdown -->
 | Family | Rows | Converted | Gap |
 |---|---:|---:|---:|
-| spell | 1753 | 103 | 1650 |
+| spell | 1753 | 126 | 1627 |
 | epic_spell | 64 | 0 | 64 |
 
 | Effect kind | Effects |
 |---|---:|
-| buff | 87 |
-| summon | 19 |
+| buff | 102 |
+| summon | 30 |
 | ray | 7 |
 | energy single | 7 |
 | area | 6 |
 | heal | 6 |
 | energy burst | 6 |
 | energy cone | 5 |
-| debuff | 3 |
+| debuff | 4 |
+| cancel | 1 |
 | dot | 1 |
 
 | Gap | Rows |
 |---|---:|
-| no combat effect: utility | 235 |
-| no combat effect: divination | 114 |
-| source: casting time missing | 69 |
-| no combat effect: skill or ability check modifier | 59 |
-| needs primitive: compulsion | 56 |
-| needs primitive: wall (persistent area of effect) | 48 |
+| no combat effect: utility | 178 |
+| no combat effect: divination | 83 |
+| needs primitive: compulsion | 58 |
+| needs primitive: wall (persistent area of effect) | 51 |
 | needs primitive: damage form outside the energy vocabulary | 46 |
 | needs primitive: epic spell effect | 39 |
+| needs primitive: teleport | 39 |
+| needs primitive: dispel magic | 38 |
 | needs primitive: ability damage | 37 |
-| needs primitive: dispel magic | 37 |
-| needs primitive: teleport | 36 |
-| needs primitive: spell resistance grant | 31 |
+| no combat effect: skill or ability check modifier | 36 |
+| needs primitive: spell resistance grant | 32 |
 | needs primitive: polymorph | 30 |
 | needs primitive: blinded condition | 30 |
 | needs primitive: death effect | 30 |
-| needs primitive: ability score modifier | 25 |
+| needs primitive: ability score modifier | 27 |
 | needs primitive: creature-type restriction | 24 |
 | needs primitive: illusion | 22 |
 | needs primitive: damage reduction | 22 |
 | epic seed spell: needs primitive: epic spell development | 20 |
 | needs primitive: fear conditions | 20 |
-| casting time: immediate action | 18 |
-| needs primitive: triggered magic trap (glyph, symbol, sigil or snare) | 17 |
+| needs primitive: triggered magic trap (glyph, symbol, sigil or snare) | 18 |
+| needs primitive: one save or SR roll for several effects | 17 |
+| source: casting time missing | 17 |
 | needs primitive: healing another creature | 16 |
-| needs primitive: one save or SR roll for several effects | 16 |
-
+| needs primitive: spell resistance on a melee touch attack | 15 |
 <!-- end generated -->

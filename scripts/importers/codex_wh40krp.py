@@ -43,11 +43,11 @@ import tempfile
 
 if __package__:
     from . import _source_repair
-    from .codex_wh40krp_lib import idioms, statblock
+    from .codex_wh40krp_lib import hand, idioms, statblock
 else:  # pragma: no cover - script use
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import _source_repair
-    from codex_wh40krp_lib import idioms, statblock
+    from codex_wh40krp_lib import hand, idioms, statblock
 
 NAME = "codex_wh40krp"
 EDITION = "wh40k roleplay"
@@ -175,12 +175,39 @@ def _weapon_record(name, book=None):
     raise KeyError("no 40K Roleplay weapon " + name)
 
 
+# Armoury rows whose "Special" quality or other cell was read by hand from the
+# book's own description (the index cells only say "Special"): a precise gap,
+# or the profile keys the description states.
+WEAPON_HAND = {
+    # Dark Heresy: Ascension p.139: a digi-las recharges for hours between
+    # shots: one shot in a fight.
+    "wh40krp_weapon|dark heresy ascension|digi las": dict(special=dict(once=True)),
+    # The Inquisitor's Handbook p.188: the Catechist's stakes are Holy (and
+    # the p.253 table adds Primitive).
+    "wh40krp_weapon|dark heresy the inquisitor s handbook|catechist":
+        dict(gap="needs primitive: bonus damage against daemons (Holy)"),
+    # The Inquisitor's Handbook p.189: "Special" is the force weapon rule.
+    "wh40krp_weapon|dark heresy the inquisitor s handbook|force axe":
+        dict(gap="needs primitive: psychic channelling (Force)"),
+    "wh40krp_weapon|black crusade tome of fate|heavy gauss cannon":
+        dict(gap="needs primitive: minimum damage die (Proven (4)) and the Gauss quality"),
+    "wh40krp_weapon|black crusade tome of blood|kursian": dict(gap=PRIMITIVE_CAP_GAP),
+    # Rogue Trader core p.128: the row prints Blast (4), which the index's
+    # Special cell lost.
+    "wh40krp_weapon|rogue trader core rulebook|frag": dict(gap=QUALITY_GAPS["blast"]),
+}
+THROWN_RANGE = re.compile(r"^\s*SB\s*[x×]\s*(\d+)\s*$", re.I)
+
 DAMAGE_CELL = re.compile(r"^\s*(\d+)\s*[dD]\s*(\d+)\s*(?:\+\s*(\d+))?\s*([IREX])\s*$")
 
 
-def weapon_profile(w):
+def weapon_profile(w, strength_bonus=None):
     """Parsed armoury cells of one weapon: (dice, faces, bonus, ranged,
-    range metres, qualities, pen). Raises Unsupported with the first gap."""
+    range metres, qualities, pen). A thrown weapon's "SBxN" range is N x the
+    thrower's Strength Bonus in metres. Raises Unsupported with the first gap."""
+    hand_entry = WEAPON_HAND.get(row_key("wh40krp_weapon", w.get("book"), w.get("name")), {})
+    if "gap" in hand_entry:
+        raise Unsupported(hand_entry["gap"])
     m = DAMAGE_CELL.match(w.get("damage") or "")
     if not m:
         raise Unsupported("source: damage cell not a plain NdM+B type", w.get("damage") or "")
@@ -192,16 +219,22 @@ def weapon_profile(w):
     metres = None
     if ranged:
         r = re.match(r"^\s*(\d+(?:\.\d+)?)\s*m\s*$", w.get("rng") or "")
-        if not r:
+        thrown = THROWN_RANGE.match(w.get("rng") or "")
+        if thrown and klass == "thrown":
+            if strength_bonus is None:
+                raise ValueError("a thrown weapon's range needs the thrower's Strength Bonus")
+            metres = float(int(thrown[1]) * int(strength_bonus))
+        elif not r:
             raise Unsupported("source: range cell not metres", w.get("rng") or "")
-        metres = float(r[1])
+        else:
+            metres = float(r[1])
         rof = (w.get("rof") or "").strip()
         if klass not in ("thrown",) and not rof.startswith(("S", "1")):
             raise Unsupported("needs primitive: automatic fire (degrees of success)", rof)
     qualities = []
     for q in re.split(r",\s*", w.get("special") or ""):
         base = fold(re.sub(r"\s*[\(\[].*", "", q))
-        if not base:
+        if not base or (base == "special" and "special" in hand_entry):
             continue
         if base == "primitive" and (re.search(r"[\(\[]\s*\d", q)
                                     or not primitive_ap_line(w.get("book"))):
@@ -253,12 +286,13 @@ def full_text_gap(book, name):
     return None
 
 
-def compile_weapon(name, *, characteristic, book=None):
+def compile_weapon(name, *, characteristic, book=None, strength_bonus=None):
     """(rule, receipt) for an armoury weapon wielded at WS (melee) or BS
     (ranged) ``characteristic``. Melee damage is the table damage; the
-    wielder's Strength Bonus is the sheet's to add."""
+    wielder's Strength Bonus is the sheet's to add (and sets a thrown
+    weapon's "SBxN" range)."""
     w = _weapon_record(name, book)
-    dice, faces, bonus, ranged, metres, qualities, pen = weapon_profile(w)
+    dice, faces, bonus, ranged, metres, qualities, pen = weapon_profile(w, strength_bonus)
     gap = full_text_gap(w["book"], w["name"])
     if gap:
         raise Unsupported(gap)
@@ -267,6 +301,7 @@ def compile_weapon(name, *, characteristic, book=None):
     if ranged:
         effect.update(ranged=True, max_range=idioms.feet(metres))
     _armour_terms(effect, pen, qualities)
+    effect.update(WEAPON_HAND.get(row_key("wh40krp_weapon", w["book"], w["name"]), {}).get("special", {}))
     rule = dict(time="main", effects=[effect])
     if "heavy" in (w.get("weapon_class") or "").casefold():
         # Fired braced: "once braced the firer cannot move" (Dark Heresy
@@ -363,7 +398,7 @@ def creature_card(entry):
         while label in abilities:
             label += " (again)"
         abilities[label] = dict(time="main", effects=[effect])
-    if not abilities:
+    if not abilities and not s.get("unarmed_only"):
         raise Unsupported("source: no weapon profile with damage")
     if not has_melee and ch.get("ws") is not None and ch.get("s") is not None:
         # The 40K core unarmed attack every creature has (1d5-3+SB; Primitive
@@ -379,6 +414,9 @@ def creature_card(entry):
         omitted.append("Unarmed: core 40K unarmed attack added"
                        + (" (Primitive)" if ap_primitive else ""))
         has_melee = True
+    if not abilities:
+        raise Unsupported("source: no weapon profile with damage")
+    omitted += list((entry.get("hand") or {}).get("omitted", []))
 
     # Melee first, then best expected damage, so a policy taking the first
     # attack in reach uses the strongest melee attack.
@@ -500,6 +538,11 @@ def build_adversaries(rows, repairs=None):
             if fixed.get("wounds") is not None:
                 entry["stats"] = fixed
                 entry["repair"] = _source_repair.receipt(item)
+        if k in hand.HAND:
+            # Values read by hand from the row text or the book PDF
+            # (codex_wh40krp_lib/hand.py), over the reader's.
+            entry["stats"] = dict(entry["stats"], **copy.deepcopy(hand.HAND[k]["stats"]))
+            entry["hand"] = dict(source=hand.HAND[k]["source"], omitted=list(hand.HAND[k]["omitted"]))
         out[k] = entry
     return dict(sorted(out.items()))
 
@@ -724,7 +767,7 @@ def focus(wp, pr, modifier):
 
 
 FUNCTIONS = {"threshold": threshold, "focus": focus, "feet": lambda m: idioms.feet(m),
-             "half": lambda x: x // 2}
+             "half": lambda x: x // 2, "min": min}
 
 
 TEMPLATE_DICE = re.compile(r"^=\{(.+?)\}d(\d+)(?:\{(.+?)\})?$")
@@ -774,7 +817,7 @@ def instantiate(value, params):
 # psyker with Willpower 40, a Space Marine-grade sheet).
 SAMPLE = dict(pr=3, wp=40, ws=40, bs=40, sb=4, tb=4, wpb=4, wsb=4, bsb=4, accuracy=4,
               dice="2d10", bonus=6, max_range=100, kind="fear", skill="awareness", ag=40, agb=4,
-              per=40, perb=4, t=40, s=40, fel=40, felb=4, intb=4)
+              per=40, perb=4, t=40, s=40, fel=40, felb=4, intb=4, sense="sight")
 
 
 def _validate(rule, pools=()):
@@ -832,6 +875,8 @@ def _result(family, book, name):
     """(converted, gap) for one Codex row of the four families."""
     try:
         if family == "wh40krp_adversary":
+            if row_key(family, book, name) in hand.BLOCKED:
+                return False, hand.BLOCKED[row_key(family, book, name)]
             entry = adversaries().get(row_key(family, book, name))
             if entry is None:
                 return False, "source: no full-text stat block in the export"
@@ -845,7 +890,7 @@ def _result(family, book, name):
             w = weapon_index().get(row_key(family, book, name))
             if w is None:
                 return False, "source: not in reference/wh40krp_weapon_index.json"
-            compile_weapon(name, characteristic=40, book=book)
+            compile_weapon(name, characteristic=40, book=book, strength_bonus=SAMPLE["sb"])
             return True, None
         entry = _entry(family, book, name)
         if entry is None:

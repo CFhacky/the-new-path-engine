@@ -92,6 +92,46 @@ another spell's, were read in the sourcebook PDF):
   divisor, forced All-Out Attack, damage on a failed HT roll, encumbrance,
   time rate in an area and so on) or the missing source value.
 
+Corpus-translator batch 2 (the next 120 spells in rank order, Independence
+to Suspend Time, each read in the full-text export; `_BATCH2` in
+`codex_gurps3e_lib/translate.py`):
+
+- **Translated:** none. No row's text states a fight effect the engine's
+  primitives express as written (Sharpen's damage bonus is limited to cutting
+  and impaling weapons and costs by weapon size).
+- **No-combat verdicts:** 79 spells (illusions, travel, memory, weather,
+  senses, crafts and so on) say what they do instead.
+- **Named gaps:** 41 name the primitive they need: alternate form, time rate
+  in an area, area expelling a creature type, disabling machines, penalty to
+  healing received, spell-resisting areas and walls, summons from random
+  demon tables, skill loans, fright check and so on.
+- GURPS Magic (3e) rows whose text came from the sourcebook recovery keep the
+  recovered_gurps converter's own tag beside this verdict.
+
+Corpus-translator batch 3 (the last 34 spells of the "effect only in the
+description" queue, Swim to Zombie Summoning, and the first 86 magic items
+the non-combat screen sent back for a combat re-check, Akkanha's Superb
+Lighting Rod to Enveloping Bolas; each read in the full-text export;
+`_BATCH3` and the WEAPONS/ARMOR/ITEM_GAPS updates beside it in
+`codex_gurps3e_lib/translate.py`):
+
+- **Translated (10 items):** weapons on a named Basic Set base (Akkanha's
+  rod as a baton; New Caliburn of the Arthurian Ensemble, thrusting
+  broadsword Acc +3, Puissance +3; Commander's Sword, Deathlord, Damon's
+  Knife, Dathpentl Summoning Dagger; Earthstaff, quarterstaff +2 damage), the
+  Avalanche Sling's stated 3d crushing missile to 600 yards (a weapon mode
+  may now carry a stated range and Acc), and the PD and DR of Audio Armor
+  (1/16) and Dwarven Mail (3/4). What the text states beyond the weapon or
+  the armor's numbers is listed in each receipt's `omitted`.
+- **No-combat verdicts:** 63 rows (remote senses, weather, travel, cheating
+  devices, disguise and so on) say what they do instead. Rows whose text
+  still names a combat word stay held by the non-combat screen.
+- **Named gaps:** 47 name the primitive or the missing source value:
+  underwater combat penalties, remote casting, damage to objects, suffocation,
+  poison, daze broken by attack, summoned allies, area modifiers resisted per
+  creature, modifiers that grow each turn, falling damage, Magery modifier,
+  weapon hit riders and so on.
+
 ## How rows are converted
 
 - **Creatures.** `codex_gurps3e_lib/statblock.py` reads ST, DX, IQ, HT, HP,

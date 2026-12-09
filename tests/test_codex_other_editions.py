@@ -24,6 +24,7 @@ from native_gate import NATIVE, kernel  # noqa: E402
 from scripts import importers  # noqa: E402
 from scripts.importers import codex_other_editions as c  # noqa: E402
 from scripts.importers import dnd5e as d  # noqa: E402
+from scripts.importers.codex_other_editions_lib import statblock5e  # noqa: E402
 
 CONTROLS = ROOT / "examples" / "characters" / "controls"
 EXPORT = Path(os.environ.get("CODEX_EXPORT", c.EXPORT))
@@ -90,8 +91,8 @@ class Tables(unittest.TestCase):
 
     def test_counts(self):
         s = c.summary()
-        self.assertGreaterEqual(s["dnd5e_creature"]["converted"], 370)
-        self.assertGreaterEqual(s["dnd5e_item"]["converted"], 100)
+        self.assertGreaterEqual(s["dnd5e_creature"]["converted"], 430)
+        self.assertGreaterEqual(s["dnd5e_item"]["converted"], 121)
         self.assertGreaterEqual(s["dnd5e_spell"]["converted"], 14)
         self.assertGreaterEqual(s["ad2e_psionic"]["converted"], 4)
         self.assertGreaterEqual(s["ad2e_spell"]["converted"], 3)
@@ -120,9 +121,52 @@ class Contract(unittest.TestCase):
                     self.assertFalse(d.codex_converted("5e", "dnd5e_creature", book, name))
         self.assertFalse(c.codex_converted("5e", "dnd5e_creature", "SRD 5.1", "Hobgoblin"))
 
+    def test_scores_on_one_line(self):
+        """The six scores printed on one line after the header (tab or space
+        separated) are read, and a printed modifier that disagrees with its
+        score is not taken for one."""
+        block = ("Armor Class 16 (studded leather armor)\nHit Points 91 (14d8 + 28)\n"
+                 "STR\tDEX\tCON\tINT\tWIS\tCHA\n\t11 (+0)\t18 (+4)\t14 (+2)\t"
+                 "11 (+0)\t12 (+1)\t15 (+2)\n")
+        self.assertEqual(statblock5e.scores_after_header(block), [11, 18, 14, 11, 12, 15])
+        self.assertEqual(statblock5e.scores_after_header(block.replace("18 (+4)", "18 (+7)")), [])
+
+    def test_repaired_creatures_keep_only_receipts(self):
+        """A creature parsed from a private source repair commits the repair's
+        sha256 and place, never its text, and compiles as a fighter."""
+        repaired = {k: e for k, e in c.table("creatures").items() if "repair" in e}
+        self.assertGreaterEqual(len(repaired), 40)
+        for key, entry in repaired.items():
+            with self.subTest(row=key):
+                self.assertEqual(set(entry["repair"]), {"sha256", "source"})
+                self.assertRegex(entry["repair"]["sha256"], r"^[0-9a-f]{64}$")
+        report, _ = c.creature_report("The Book of Many Things (5e)", "AunNozcr")
+        self.assertTrue(report["ready"])
+        self.assertIn("Heat Regeneration: special ability", report["card"]["omitted"])
+
+    def test_fighter_names_are_stable(self):
+        """Creatures converted before keep their fighter names when a row
+        that sorts earlier (another book's Asmodeus or Bel) newly converts."""
+        names = c.fighter_names()
+        self.assertEqual(names["5e-asmodeus"],
+                         ("Dante's Guide to Hell: Monster Manual (5e, 3pp)", "Asmodeus"))
+        self.assertEqual(names["asmodeus-5ex"], ("Chains of Asmodeus (5e, 3pp)", "Asmodeus"))
+        self.assertEqual(names["5e-bel"], ("Chains of Asmodeus (5e, 3pp)", "Bel"))
+        self.assertEqual(names["bel-5ex"], ("Baldur's Gate: Descent into Avernus (5e)", "BEL"))
+
+    def test_spell_dc_item(self):
+        rule, receipt = c.compile_entry("dnd5e_item", DD, "Grimoire of Fiendish Power")
+        self.assertEqual({(e["stat"], e["value"]) for e in rule["effects"]},
+                         {("spell_dc", 2), ("fort", 1), ("ref", 1), ("will", 1)})
+        self.assertTrue(any("spell attack" in o for o in receipt["omitted"]))
+        self.assertTrue(c.codex_gap("5e", "dnd5e_item",
+                                    "Mordenkainen's Tome of Marvelous Magic (5e, 3pp)",
+                                    "Medallion of Gargoyles").startswith(
+                                        "needs primitive: summoning from an item"))
+
     def test_converted_creatures_compile(self):
         names = c.fighter_names()
-        self.assertGreaterEqual(len(names), 370)
+        self.assertGreaterEqual(len(names), 430)
         for fighter, (book, name) in spread(sorted(names.items()), 25):
             with self.subTest(creature=name):
                 report, actor = c.creature_report(book, name)
@@ -186,6 +230,27 @@ class Parameters(unittest.TestCase):
         self.assertEqual((e["accuracy"], e["bonus"], e["dice"]), (9, 7, "2d6"))
         self.assertEqual(e["riders"], [{"kind": "fire", "value": "2d6"}])
         self.assertEqual(receipt["base_weapon"], "Greatsword")
+
+    def test_corpus_batch_two_items(self):
+        mtmm = "Mordenkainen's Tome of Marvelous Magic (5e, 3pp)"
+        rule, receipt = c.compile_entry("dnd5e_item", "Drizzt's Travelogue of Everything (5e, 3pp)",
+                                        "Scimitar of the Arcanaweave", attack=5, damage_bonus=3)
+        (e,) = rule["effects"]
+        self.assertEqual((e["accuracy"], e["bonus"], e["dice"]), (7, 5, "2d4"))
+        self.assertEqual(e["riders"], [{"kind": "necrotic", "value": "2d6"}])
+        rule, _ = c.compile_entry("dnd5e_item", mtmm, "Screaming Lantern")
+        (area,) = rule["effects"]
+        self.assertEqual((area["op"], area["radius"], area["pulse"]), ("area", 20, "occupant"))
+        self.assertEqual(area["effects"][0]["kind"], "sonic")
+        rule, receipt = c.compile_entry("dnd5e_item", "Tasha's Cauldron of Everything (5e)",
+                                        "BABA YAGA'S MORTAR AND PESTLE", attack=4, damage_bonus=2)
+        self.assertEqual((rule["effects"][0]["accuracy"], rule["effects"][0]["bonus"]), (7, 5))
+        self.assertEqual(receipt["base_weapon"], "Quarterstaff")
+        self.assertTrue(c.codex_gap("5e", "dnd5e_item", mtmm, "Bone of Animation").startswith(
+            "needs primitive: summoning from an item"))
+        self.assertTrue(c.codex_gap("5e", "dnd5e_item", "Baldur's Gate: Descent into Avernus (5e)",
+                                    "BATTLE STANDARD OF INFERNAL POWER").startswith(
+                                        "needs owner ruling: DR bypass"))
 
     def test_psionic_power_check(self):
         rule, _ = c.compile_entry("ad2e_psionic", PSI, "Displacement", power_score=14)
