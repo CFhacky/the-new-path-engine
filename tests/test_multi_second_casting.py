@@ -245,5 +245,94 @@ class MultiSecondCasting(unittest.TestCase):
             hit += 1
         self.assertTrue(hit, "no seed attacked the readying attacker")
 
+
+D20 = {"bonus": 6, "spell_level": 3}
+
+
+def d20_rule(seconds=3, **extra):
+    """A 3.5 spell with a casting time of ``seconds`` rounds."""
+    return dict(time="main", seconds=seconds, cost={"Faerie Fire": 1},
+                cast_concentration=dict(D20), effects=[copy.deepcopy(SLOW)], **extra)
+
+
+class D20Validation(unittest.TestCase):
+    def test_shapes(self):
+        a.validate_seconds(d20_rule())
+        for bad in ({"bonus": 6}, {"bonus": "6", "spell_level": 3},
+                    {"bonus": 6, "spell_level": 11}, {"bonus": 6, "spell_level": 3, "x": 1}, 6):
+            with self.subTest(bad=bad), self.assertRaises((ValueError, KeyError, TypeError)):
+                a.validate_seconds(dict(d20_rule(), cast_concentration=bad))
+        with self.assertRaises(ValueError):
+            a.validate_seconds(d20_rule(ready_time=True))
+
+
+@unittest.skipUnless(NATIVE, "Rust unavailable")
+class D20MultiRoundCasting(MultiSecondCasting):
+    """A 3.5 spell of several rounds' casting time: the SRD 3.5
+    Concentration check for damage while casting (DC 10 + damage + spell
+    level) instead of GURPS Will-3; a failure loses the spell and its slot."""
+
+    def test_rounds_then_the_rule_fires_and_pays(self):
+        state, logs = self.walk(scene(d20_rule(), will={}), [CAST, IDLE, AUTO, IDLE, AUTO])
+        self.assertTrue(self.slowed(state))
+        self.assertEqual(state["units"][1]["left"]["Faerie Fire"], 0)
+        self.assertFalse(any(events(log, "concentration_roll") for log in logs))
+
+    def test_damage_calls_for_a_concentration_check(self):
+        checked = lost = kept = 0
+        for seed in range(24):
+            with self.subTest(seed=seed):
+                state, _ = self.walk(scene(d20_rule(), seed=seed, will={}), [CAST, AUTO])
+                casting = state["units"][1].get("casting")
+                if casting is None:
+                    continue
+                damage = casting["hp"] - state["units"][1]["native"]["hp"]
+                state, (log,) = self.walk(state, [AUTO])
+                if any(e.get("reason") == "turn lost" for e in log["events"]):
+                    continue
+                checks = [e for e in events(log, "concentration") if e.get("interrupted") == "MS"]
+                self.assertFalse(events(log, "concentration_roll"))
+                self.assertEqual(bool(checks), damage > 0)
+                if not checks:
+                    continue
+                checked += 1
+                (check,) = checks
+                self.assertEqual(check["dc"], 10 + damage + 3)
+                if check["concentration"] < check["dc"]:
+                    lost += 1
+                    self.assertNotIn("casting", state["units"][1])
+                    self.assertEqual(state["units"][1]["left"]["Faerie Fire"], 0)
+                    self.assertEqual(events(log, "casting_lost")[0]["reason"], "concentration")
+                else:
+                    kept += 1
+                    self.assertEqual(state["units"][1]["left"]["Faerie Fire"], 1)
+        self.assertTrue(checked, "no seed damaged the caster")
+
+    def test_kernel_refuses_bad_d20_shapes(self):
+        for bad in ({"bonus": 6}, {"bonus": 6, "spell_level": 11}):
+            spell = dict(d20_rule(), cast_concentration=bad)
+            state = dict(scene(spell, will={}), tape=[], cursor=0)
+            with bridge.native(self.exe), self.assertRaises(bridge.Unsupported):
+                bridge.turn(state, CAST)
+        spell = dict(d20_rule())
+        del spell["seconds"]
+        state = dict(scene(spell, will={}), tape=[], cursor=0)
+        with bridge.native(self.exe), self.assertRaises(bridge.Unsupported):
+            bridge.turn(state, CAST)
+
+    # The GURPS-only cases of the parent class are not rerun here.
+    test_three_seconds_then_the_rule_fires = None
+    test_fatigue_and_effects_wait_for_the_last_second = None
+    test_injury_or_defense_calls_for_will_minus_three = None
+    test_will_is_its_own_score_when_the_card_has_one = None
+    test_missing_will_refused_alike = None
+    test_kernel_refuses_bad_shapes = None
+    test_reference_refuses_a_non_flag_ready_time = None
+    test_two_second_gurps_spell_converts = None
+    test_ready_time_skips_the_will_roll = None
+    test_another_action_aborts = None
+    test_a_passed_turn_breaks_concentration = None
+
+
 if __name__ == "__main__":
     unittest.main()

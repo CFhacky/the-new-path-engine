@@ -41,7 +41,7 @@ class Tables(unittest.TestCase):
             with self.subTest(row=k):
                 self.assertRegex(item["sha256"], r"^[0-9a-f]{64}$")
                 rule = c.compile_item(item, item["sample"])
-                self.assertIn(rule["time"], ("main", "initial"))
+                self.assertIn(rule["time"], ("main", "initial", "before"))
 
     def test_every_card_compiles(self):
         self.assertGreaterEqual(len(creatures_table()), 300)
@@ -84,8 +84,10 @@ class Contract(unittest.TestCase):
                                           "GURPS Dungeon Fantasy 5 - Allies", "Dog"))
         self.assertFalse(c.codex_converted("35", "gurps_spell", "GURPS Magic", "Minor Healing"))
         self.assertIsNone(c.codex_gap("gurps4", "gurps_spell", "GURPS Magic", "Minor Healing"))
-        self.assertEqual(c.codex_gap("gurps4", "gurps_spell", "GURPS Magic", "Armor"),
-                         "needs primitive: DR modifier")
+        self.assertTrue(c.codex_converted("gurps4", "gurps_spell", "GURPS Magic", "Armor"))
+        self.assertTrue(c.codex_converted("gurps4", "gurps_spell", "GURPS Magic", "Blink"))
+        self.assertEqual(c.codex_gap("gurps4", "gurps_spell", "GURPS Magic", "Air Jet"),
+                         "needs primitive: knockback")
 
     def test_gcs_rows_stay_with_the_gcs_converter(self):
         for family, book, name in (("gurps_spell", "GURPS Magic", "Fireball"),
@@ -212,7 +214,10 @@ class KernelParity(unittest.TestCase):
                 tmp.write_text(json.dumps(sheet), encoding="utf8")
                 report = characters.compile_files([tmp])
                 self.assertTrue(report["ready"], (k, report["errors"]))
-                plan = {} if rule["time"] == "initial" else {"main": label}
+                # A blocking spell answers an attack on the holder: the evoker
+                # acts first (tests/test_blocking_spell.py checks the firing).
+                blocking = rule["time"] == "before"
+                plan = {} if rule["time"] == "initial" or blocking else {"main": label}
                 for seed in range(2):
                     with self.subTest(row=k, seed=seed):
                         state = r.start(
@@ -224,14 +229,17 @@ class KernelParity(unittest.TestCase):
                                   standard=["Longsword"])],
                             seed, scoped=True,
                         )
-                        state["order"] = [1, 0]
+                        state["order"] = [0, 1] if blocking else [1, 0]
                         for u in state["units"]:
                             u["native"]["hp"] = 60
                         state["units"][1]["native"]["hp"] = 40  # room to heal
                         log = same_turn(self, self.exe, state, plan)
+                        if blocking:
+                            continue
                         if plan:
-                            self.assertTrue(any(e.get("ability") == label
-                                                for e in log["events"]))
+                            # A multi-second spell starts its casting first.
+                            key = "casting" if rule.get("seconds") else "ability"
+                            self.assertTrue(any(e.get(key) == label for e in log["events"]))
                         else:
                             groups = {m["group"] for m in state["units"][1]["mods"]}
                             self.assertTrue(any(gr.startswith("g4.") for gr in groups))

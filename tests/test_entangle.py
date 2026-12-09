@@ -6,7 +6,11 @@ target. Entangled: -2 on attack rolls and -4 Dexterity as modifiers of the
 record's group (OpenTemple sp-Entangle On / sp-Web On), half speed, or no
 movement when anchored; a release rule rolls the best listed escape check
 against its DC (Strength: OpenTemple EntangleBreakFree; Escape Artist; a
-grapple check). Grappled by an effect: an opposed grapple check on
+grapple check). A creature whose sheet has no release rule gets Break Free
+(OpenTemple's standard action for every creature that can break free) on
+its turns while so entangled. A card without a Dexterity score takes the -4
+on the Dexterity modifier its initiative carries; with neither, the
+Dexterity part is recorded as not applied. Grappled by an effect: an opposed grapple check on
 application, no movement, a grapple check at each of the source's turn starts
 that applies the pulse when it succeeds (PRC8 nw_s0_evardsc.nss), and an
 opposed grapple check to escape. A record counts down at its source's turn
@@ -44,10 +48,12 @@ WEB = dict(op="entangle", target="other", save="ref", dc=14, anchored=True,
 ESCAPE = dict(time="main", held=True, cost={}, effects=[dict(op="release")])
 
 
-def scene(seed, rule, hobs=([5, 0, 0], [15, 0, 0]), escape=True, ally=False):
+def scene(seed, rule, hobs=([5, 0, 0], [15, 0, 0]), escape=True, ally=False, scores=True):
     """The evoker against hobgoblins, with ``rule`` as its "Snare" ability;
     each hobgoblin has Strength 13, Dexterity 11 and a release rule. With
-    ``ally`` a second evoker stands with the first, acting after it."""
+    ``ally`` a second evoker stands with the first, acting after it.
+    ``scores=False`` keeps the control card as written: no ability scores,
+    initiative +1."""
     sheets = [characters.compile_files([CONTROLS / "evoker.json"])]
     sheets[0]["rules"]["Snare"] = dict(time="main", manual=True, cost={}, effects=[rule])
     sheets[0]["card"]["policy"].append("Snare")
@@ -57,7 +63,8 @@ def scene(seed, rule, hobs=([5, 0, 0], [15, 0, 0]), escape=True, ally=False):
         people.append(dict(id="Ally", team="a", position=[0, 10, 0], speed=30))
     for n, at in enumerate(hobs):
         sheet = characters.compile_files([CONTROLS / "hobgoblin-warrior.json"])
-        sheet["card"]["attributes"] = dict(str=13, dex=11, con=12, int=10, wis=9, cha=8)
+        if scores:
+            sheet["card"]["attributes"] = dict(str=13, dex=11, con=12, int=10, wis=9, cha=8)
         if escape:
             sheet["rules"]["Break Free"] = copy.deepcopy(ESCAPE)
             sheet["card"]["policy"] = ["Break Free", *sheet["card"].get("policy", sheet["rules"])]
@@ -244,6 +251,71 @@ class Entangle(unittest.TestCase):
                     if e.get("effect") == "entangle":
                         kinds.add(e["anchored"])
         self.assertEqual(kinds, {True, False})
+
+    def test_every_combatant_breaks_free(self):
+        """No release rule and no ability scores (the control card as
+        written): the entanglement still lands with its Dexterity penalty on
+        the modifier the card's initiative carries, and the creature breaks
+        free with Break Free, chosen or by its own choice when nothing is in
+        its reach."""
+        broke = chose = 0
+        for seed in SEEDS:
+            for chosen in (True, False):
+                with self.subTest(seed=seed, chosen=chosen):
+                    # A hobgoblin in reach breaks free when told to; one
+                    # with no foe in reach, by its own choice.
+                    first = {"main": "Break Free"} if chosen else {}
+                    plans = [{"main": "Snare"}, first] + [{"main": "pass"}, {}] * 3
+                    hob = [5, 0, 0] if chosen else [15, 0, 0]
+                    state = scene(seed, dict(BIND, dc=40), hobs=(hob,), escape=False, scores=False)
+                    if "entangled" not in r.step(copy.deepcopy(state), plans[0])[0]["units"][1]:
+                        continue  # a natural 20 on the save
+                    logs = self.parity(state, plans)
+                    for state, log in logs:
+                        for k, u in enumerate(state["units"][1:], 1):
+                            rows = [m for m in u["mods"] if m["stat"] == "dex"]
+                            self.assertEqual([m["value"] for m in rows],
+                                             [-4] if "entangled" in u else [])
+                            if rows:
+                                turn = r.Turn(copy.deepcopy(state))
+                                self.assertEqual(turn.ability(k, "dex"), -2)
+                        for e in log["events"]:
+                            self.assertNotIn("not_applied", e)
+                            if "escape" in e and "check" in e:
+                                broke += e["escape"] >= e["dc"]
+                                chose += not chosen
+        self.assertGreater(broke, 0)
+        self.assertGreater(chose, 0)
+
+    def test_break_free_only_while_entangled_with_a_way_out(self):
+        state = scene(0, BIND, hobs=([5, 0, 0],), escape=False, scores=False)
+        with self.assertRaisesRegex(ValueError, "Break Free"):
+            r.step(copy.deepcopy(state), {"main": "Break Free"})
+        state["units"][1]["entangled"] = dict(anchored=True, group="goo", left=2, source=0)
+        self.assertNotIn(a.BREAK_FREE, a.with_break_free(state["sheets"][1]["rules"],
+                                                         state["units"][1]))
+        state["units"][1]["entangled"]["escape"] = {"str": 15}
+        self.assertIn(a.BREAK_FREE, a.with_break_free(state["sheets"][1]["rules"],
+                                                      state["units"][1]))
+        # A sheet's own release rule is the way out; none is added.
+        own = scene(0, BIND, hobs=([5, 0, 0],))
+        own["units"][1]["entangled"] = dict(anchored=True, escape={"str": 15}, group="g",
+                                            left=2, source=0)
+        rules = own["sheets"][1]["rules"]
+        self.assertIs(a.with_break_free(rules, own["units"][1]), rules)
+
+    def test_dex_part_not_applied_without_any_dexterity(self):
+        """A card with neither a Dexterity score nor an initiative: the
+        attack penalty lands, the Dexterity one is recorded as not applied."""
+        state = scene(0, dict(BIND, dc=40), hobs=([5, 0, 0],), escape=False, scores=False)
+        del state["sheets"][1]["card"]["initiative"]
+        logs = self.parity(state, [{"main": "Snare"}])
+        skipped = [e for e in events(logs) if "not_applied" in e]
+        self.assertEqual(skipped, [dict(actor=0, target=1, effect="mod", stat="dex",
+                                        not_applied="missing base score")])
+        after = logs[-1][0]["units"][1]
+        self.assertIn("entangled", after)
+        self.assertEqual([(m["stat"], m["value"]) for m in after["mods"]], [("accuracy", -2)])
 
     def test_kernel_refuses_a_malformed_entanglement(self):
         state = with_tape(scene(1, BIND), [])

@@ -237,8 +237,10 @@ class Conversion(unittest.TestCase):
     def test_gaps_are_named(self):
         with self.assertRaises(g.Unsupported) as ctx:
             g.compile_spell("Choke", skill=12)
-        self.assertEqual(ctx.exception.tag,
-                         "needs primitive: duration in seconds (no GURPS second to engine turn mapping)")
+        self.assertEqual(ctx.exception.tag, "needs primitive: suffocation")
+        # Rows reviewed in wave 4 name what they still need.
+        self.assertEqual(g.codex_gap("gurps 3e", "gurps3e_spell", "GURPS Magic (3e)", "Ward"),
+                         "needs primitive: resistance by another spell's skill")
         # Resisted spells name what they need beyond the quick contest.
         self.assertEqual(g.codex_gap("gurps 3e", "gurps3e_spell", "GURPS Magic (3e)", "Stun"),
                          "needs primitive: GURPS stun (a roll each turn to recover)")
@@ -313,7 +315,10 @@ class KernelParity(unittest.TestCase):
                 tmp.write_text(json.dumps(sheet), encoding="utf8")
                 report = characters.compile_files([tmp])
                 self.assertTrue(report["ready"], (x["name"], report["errors"]))
-                passive = rule["time"] == "initial"
+                # A blocking spell answers an attack on the holder: the
+                # evoker acts first and the rule may fire in its before window
+                # (tests/test_blocking_spell.py checks that it does).
+                passive = rule["time"] in ("initial", "before")
                 plan = {} if passive else {"main": "G3 " + label}
                 for seed in range(3):
                     with self.subTest(row=x["name"], seed=seed):
@@ -325,7 +330,7 @@ class KernelParity(unittest.TestCase):
                                   standard=["Longsword"])],
                             seed, scoped=True,
                         )
-                        state["order"] = [1, 0]
+                        state["order"] = [0, 1] if rule["time"] == "before" else [1, 0]
                         for u in state["units"]:
                             u["native"]["hp"] = 60
                         # A resisted spell reads the subject's resisting attribute.

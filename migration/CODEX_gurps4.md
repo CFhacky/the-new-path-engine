@@ -150,6 +150,24 @@ The tables below come from `python scripts/importers/codex_gurps4.py --markdown`
 | needs primitive: weapon created by a spell | 1 |
 | source: spell range not stated | 1 |
 
+## Wave 4: blocking spells and area rains
+
+The `gurps_spell` count rose from 41 to 55 rows (corpus_coverage, wave 4):
+
+- Blocking spells (p. B241): Blink, Blink Other, Phase, Phase Other, Deflect
+  Missile, Catch Missile, Return Missile and Iron Arm. Each is a `before`
+  rule whose spell roll cancels the attack about to land
+  (`abilities.blocking_cancel`); `codex_gurps4.validate` accepts no other
+  before rule.
+- Armor (p. B253) now that DR modifiers exist: DR 1 to 5 for 2 energy a
+  point, 60 turns.
+- Area spells (p. B239), costed at base cost x radius in yards: Rain of
+  Stones (3 seconds to cast), Rain of Ice Daggers, Hail (the damaging big
+  hailstones only) and Tangle Growth (Dodge -2 on each occupant).
+- Tree Bark Armor, pre-cast (DR 5).
+- `build.SPELL_REASONS` names what each reviewed row that stays gapped still
+  needs.
+
 ## Parity
 
 `tests/test_codex_gurps4.py` runs both the Python reference and the Rust kernel on the same turn and requires identical logs and states. It covers all 40 translated rows, each held by the control hobgoblin against the evoker on two seeds; the effect kinds include `profile`, `mod`, `heal` and `native_check`. It also covers every one of the 365 creature cards, testing each card's first attack and its Extra Attack rule against the control hobgoblin. With `NATIVE_REQUIRED=1`, these suites must run:

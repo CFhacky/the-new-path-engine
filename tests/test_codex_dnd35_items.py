@@ -26,7 +26,7 @@ CONTROLS = ROOT / "examples" / "characters" / "controls"
 EXPORT = Path(os.environ.get("CODEX_EXPORT",
                              ROOT.parent / "private" / "codex-build" / "engine_data.json"))
 ALLOWED = {"sha256", "also_sha256", "owner", "gap", "rules", "params", "derive", "pools", "kind",
-           "omitted", "enhancement", "bonus_range", "caster_level"}
+           "omitted", "enhancement", "bonus_range", "caster_level", "needs", "metamagic", "cast"}
 
 
 def converted():
@@ -50,7 +50,8 @@ class Table(unittest.TestCase):
             with self.subTest(row=k):
                 self.assertFalse(set(entry) - ALLOWED)
                 self.assertRegex(entry["sha256"], r"^[0-9a-f]{64}$")
-                self.assertTrue("rules" in entry or entry.get("gap") or entry.get("owner"))
+                self.assertTrue("rules" in entry or "metamagic" in entry or entry.get("gap")
+                                or entry.get("owner"))
 
     def test_kinds_and_families(self):
         kinds = Counter(p for _, e in converted() for p in e["kind"].split("+"))
@@ -120,6 +121,11 @@ class Table(unittest.TestCase):
 
 def hobgoblin_with(name, book):
     card = json.loads((CONTROLS / "hobgoblin-warrior.json").read_text(encoding="utf8"))
+    # An item that spends the wielder's spell slots (a runestaff) needs them.
+    _, entry = cx._pick(name, book)
+    values = cx.resolve(entry, {})
+    for need in entry.get("needs", []):
+        card.setdefault("pools", {})[cx._bind(need, values)] = {"max": 2, "reset": "day"}
     card, receipt = cx.equip(card, name, book)
     return card, receipt
 
@@ -128,6 +134,11 @@ def duel(path, seed):
     report = characters.compile_files([path])
     assert report["ready"], report["errors"]
     hob = characters.compile_files([CONTROLS / "hobgoblin-warrior.json"])
+    # The SRD hobgoblin's scores and type: an entanglement's Dexterity penalty
+    # needs a base score, a creature-type filter (healing circle harms undead
+    # only) the target's type; the control card records neither.
+    hob["card"]["attributes"] = dict(str=13, dex=11, con=12, int=10, wis=9, cha=8)
+    hob["card"]["type"] = {"type": "humanoid", "subtypes": ["goblinoid"]}
     state = r.start(
         [report, hob],
         [dict(id="Wielder", team="a", position=[0, 0, 0], speed=30, living=True),
