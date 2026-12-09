@@ -103,6 +103,10 @@ NO_ENGINE_EFFECT = {"reliable", "inaccurate", "innacurate", "accurate", "ogryn p
 # Qualities a profile carries (abilities.py "primitive": the target's Armour
 # Points doubled unless its armour is Primitive too).
 APPLIED_QUALITIES = {"primitive"}
+# (Parry %, attack %) a melee weapon's quality gives its wielder's d100 tests
+# (Dark Heresy core, weapon special qualities); the same table as
+# codex_recovered_warhammer.PARRY_QUALITY["wh40krp_weapon"].
+PARRY_QUALITY = {"balanced": (10, 0), "unbalanced": (-10, 0), "defensive": (15, -10)}
 # That Primitive rule is the Dark Heresy (1st edition), Rogue Trader and
 # Deathwatch one. Only War and Black Crusade print "Primitive (X)": each
 # damage die above X counts as X, a different rule the engine lacks.
@@ -364,6 +368,7 @@ def creature_card(entry):
     ap_primitive = primitive_ap_line(entry.get("book"))
     melee_offsets = [0, 0, 0] if s.get("lightning_attack") else [0, 0] if s.get("swift_attack") else [0]
     has_melee = False
+    weapon_parry = {}
     for w in s["weapons"]:
         label = w["name"][:1].upper() + w["name"][1:]
         ranged = not w["melee"]
@@ -375,7 +380,16 @@ def creature_card(entry):
             omitted.append(f"{label}: full-auto only (needs primitive: automatic fire)")
             continue
         d, b = idioms.damage(w["dice"], w["faces"], w["bonus"])
-        effect = dict(op="profile", accuracy=idioms.attack(stat), dice=d, bonus=b)
+        # Balanced, Unbalanced and Defensive change the wielder's own d100
+        # Parry (and, Defensive, attack) test: applied to the d100 chance the
+        # idiom table converts (codex_recovered_warhammer.PARRY_QUALITY).
+        parry_pct, attack_pct = 0, 0
+        if not ranged:
+            for q in w.get("qualities", []):
+                pct = PARRY_QUALITY.get(q)
+                if pct:
+                    parry_pct, attack_pct = parry_pct + pct[0], attack_pct + pct[1]
+        effect = dict(op="profile", accuracy=idioms.attack(stat + attack_pct), dice=d, bonus=b)
         if ranged:
             if w.get("range"):
                 effect.update(ranged=True, max_range=idioms.feet(w["range"]))
@@ -393,11 +407,15 @@ def creature_card(entry):
             omitted.append(f"{label}: Primitive (X) damage die cap not applied")
         _armour_terms(effect, w.get("pen") or 0, qualities)
         for q in qualities:
+            if not ranged and q in PARRY_QUALITY:
+                continue
             if q not in NO_ENGINE_EFFECT and q not in APPLIED_QUALITIES:
                 omitted.append(f"{label}: {q} not applied")
         while label in abilities:
             label += " (again)"
         abilities[label] = dict(time="main", effects=[effect])
+        if parry_pct:
+            weapon_parry[label] = parry_pct
     if not abilities and not s.get("unarmed_only"):
         raise Unsupported("source: no weapon profile with damage")
     if not has_melee and ch.get("ws") is not None and ch.get("s") is not None:
@@ -431,6 +449,15 @@ def creature_card(entry):
     parry = None
     if has_melee and ch.get("ws") is not None:
         parry = ch["ws"] + (s.get("parry") or 0)
+        # The creature parries with its first (strongest) melee weapon.
+        first = next((k for k, r in abilities.items() if not r["effects"][0].get("ranged")), None)
+        if weapon_parry.get(first):
+            parry += weapon_parry[first]
+            omitted.append(f"{first}: {weapon_parry[first]:+d} on the Parry test "
+                           "(the creature parries with its first melee weapon)")
+        for label in weapon_parry:
+            if label != first:
+                omitted.append(f"{label}: Parry modifier not applied (not the parrying weapon)")
     dodge_value = idioms.defense(dodge or 0)
     parry_value = idioms.defense(parry) if parry is not None else None
     if s.get("move") is None:
