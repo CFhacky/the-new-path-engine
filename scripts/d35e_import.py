@@ -1507,6 +1507,10 @@ def full_attack(creature, item):
 DICE_TEXT = re.compile(r"(\d+d\d+)([+-]\d+)?")
 
 
+# D35E damageReduction bypass ids that differ from abilities DR_BYPASS labels.
+DR_LABELS = {"any": "—", "coldiron": "cold iron"}
+
+
 def creature_card(name, *, defense, pack_name="bestiary"):
     """An engine sheet card for a D35E creature.
 
@@ -1585,17 +1589,35 @@ def creature_card(name, *, defense, pack_name="bestiary"):
             omitted.append(kind + " vulnerability")
         elif res.get("value"):
             resistance[kind] = int(res["value"])
-    reductions = [
-        f"DR {entry[0]}/{entry[1] or '-'}"
+    entries = sorted({
+        (str(entry[0]).strip(), str(entry[1] or "-").strip())
         for item in creature["items"]
         for entry in (item["data"].get("damageReduction") or [])
         if str(entry[0]).strip() not in ("", "0")
-    ]
-    if reductions:
-        # 3.5 DR is bypassed by material or alignment; the engine's sheet "dr"
-        # is the hybrid armor DR and is not used for it.
+    })
+    card_dr = None
+    if len(entries) == 1 and entries[0][0].isdigit():
+        # One 3.5 DR entry goes on the card with its bypass label (abilities
+        # DR_BYPASS, owner ruling 2026-12-09): D35E's "any" is DR X/— and
+        # "coldiron" cold iron.
+        if __package__:
+            from . import abilities
+        else:
+            import abilities
+        amount, bypass = int(entries[0][0]), DR_LABELS.get(entries[0][1], entries[0][1])
+        try:
+            abilities.dr_label(bypass)
+        except ValueError:
+            pass
+        else:
+            card_dr = (amount, bypass)
+    if entries and card_dr is None:
+        # Several entries: D35E lists "cold iron and good" and "cold iron or
+        # evil" alike as separate entries, so the label is not recorded.
         gaps["damage reduction"] += 1
-        omitted.append(", ".join(sorted(set(reductions))))
+        omitted.append(", ".join(f"DR {n}/{b}" for n, b in entries)
+                       + (" (several D35E entries: 'and' or 'or' is not recorded)"
+                          if len(entries) > 1 else " (bypass not in the DR vocabulary)"))
     traits = data["traits"]
     for key, tag in (("regenTotal", "regeneration"), ("fastHealingTotal", "fast healing")):
         if traits.get(key):
@@ -1624,7 +1646,8 @@ def creature_card(name, *, defense, pack_name="bestiary"):
         "hp": int(attrs["hp"]["max"]),
         "ac": int(attrs["ac"]["normal"]["total"]),
         "touch": int(attrs["ac"]["touch"]["total"]),
-        "dr": 0,
+        "dr": card_dr[0] if card_dr else 0,
+        **({"dr_bypass": card_dr[1]} if card_dr else {}),
         "sr": int(attrs["sr"].get("total") or 0),
         "defense": defense,
         "initiative": int(attrs["init"]["total"]),

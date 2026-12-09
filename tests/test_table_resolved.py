@@ -41,8 +41,17 @@ class Record(unittest.TestCase):
         self.assertIn(dict(op="uses", count=1, per="day"), item["effects"])
         self.assertNotIn("full", json.dumps(item["text"]))
 
-    def test_pending_ruling_rows_stay_gaps(self):
-        self.assertTrue(t.PENDING.search("needs primitive: DR bypass by material"))
+    def test_no_row_waits_on_the_dr_bypass_ruling(self):
+        # Owner ruling 2026-12-09: the rows that waited on it are translated
+        # (abilities DR_BYPASS) or name the primitive they still need.
+        self.assertFalse(hasattr(t, "PENDING"))
+        from importers import noncombat as nc_import
+        if not nc_import.available():
+            self.skipTest("private export missing")
+        reasons, home, why = t.verdict("35", "feat", "Complete_Mage", "FEY SKIN")
+        self.assertIsNone(why)
+        self.assertEqual(home, "codex_dnd35_feat")
+        self.assertIn("Fey Heritage", reasons[0])
 
 
 class Parity(unittest.TestCase):
