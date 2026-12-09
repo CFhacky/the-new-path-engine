@@ -38,7 +38,7 @@ jobs:
       - run: python -m unittest discover -s tests -p test_summon_dismissal.py -v
       - run: python -m unittest discover -s tests -p test_conditional_precision.py -v
       - run: python -m unittest discover -s tests -p test_characters_kernel.py -v
-      - run: python -m unittest discover -s tests -p test_summon_dismissal.py -v
+      - run: python -m unittest discover -s tests -p test_body_storm.py -v
       - run: python -m unittest discover -s tests -p test_native_translation.py -v
       - run: python -m unittest discover -s tests -p test_fight.py -v
       - run: python -m unittest discover -s tests -p test_rust_fight.py -v

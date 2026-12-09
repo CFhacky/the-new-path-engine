@@ -9,7 +9,7 @@
   "adaptive": true,
   "trace": true
  },
- "initial_sha256": "de7fe2bdb9b16b4d70d76c9e84946abb61d502abaf770cb1e8bfee8bcd0bd7f2",
+ "initial_sha256": "5c7f553dd7ad5dc75ff3bcd26adc6dc39798c6733b9fa76a2f371432a355b10c",
  "provenance": [
   {},
   {}
@@ -437,6 +437,7 @@
        "tempest routine": "wrong form",
        "storm Balor": "wrong form",
        "storm routine": "wrong form",
+       "storm talons Balor": "wrong form",
        "storm talons routine": "wrong form",
        "Narrow both routine": "wrong form",
        "Detonation on conductive ground": "terrain",
@@ -862,6 +863,7 @@
        "tempest routine": "movement restriction",
        "storm Balor": "movement restriction",
        "storm routine": "movement restriction",
+       "storm talons Balor": "movement restriction",
        "storm talons routine": "movement restriction",
        "Narrow both routine": "movement restriction",
        "Lightning Arsenal at 30 ft": "movement restriction",
@@ -1036,6 +1038,7 @@
        "tempest routine": "wrong form",
        "storm Balor": "wrong form",
        "storm routine": "wrong form",
+       "storm talons Balor": "wrong form",
        "storm talons routine": "wrong form",
        "Narrow both routine": "wrong form",
        "Lightning Arsenal at 30 ft": "manual only",
@@ -2174,6 +2177,7 @@
        "tempest routine": "wrong form",
        "storm Balor": "wrong form",
        "storm routine": "wrong form",
+       "storm talons Balor": "wrong form",
        "storm talons routine": "wrong form",
        "Narrow both routine": "wrong form",
        "Lightning Arsenal at 30 ft": "manual only",
@@ -3744,6 +3748,7 @@
        "tempest routine": "wrong form",
        "storm Balor": "wrong form",
        "storm routine": "wrong form",
+       "storm talons Balor": "wrong form",
        "storm talons routine": "wrong form",
        "Narrow both routine": "wrong form",
        "Lightning Arsenal at 30 ft": "manual only",
@@ -4625,6 +4630,6 @@
    ]
   }
  ],
- "final_sha256": "3a705a9ccb3dbc405b2162966ecc6568964fbce2f77ce21e3ee3012a1e4789ed",
+ "final_sha256": "db46e20b20ac5291884d91fa8604c8871024a92c95dfd88543d60d80e56dffee",
  "winner": null
 }
