@@ -1,6 +1,6 @@
 """Refusals of the kernel turn that the reference resolves, now resolved.
 
-Two kernel refusals were rules ``roster.step`` already settles:
+Three kernel refusals were rules ``roster.step`` already settles:
 
 - a rule whose ``provokes`` names no provoking row of the action table: the
   reference refuses the declaration with "unverified provoking action" and
@@ -10,6 +10,12 @@ Two kernel refusals were rules ``roster.step`` already settles:
   binds it and logs the distance as ``math.inf`` (roster.Turn.distance), then
   runs the turn. The kernel stopped with ``Unsupported("infinite distance in
   event")``; it now logs the same event and runs the same turn.
+
+- a typed strike whose damage roll is negative (1d4-3 acid rolling -2): the
+  reference lands 0 (fused_round.typed_damage, ``max(0, raw - resistance)``).
+  The kernel turn rejected the declaration with "invalid typed damage", so a
+  fighter with only that attack stopped the fight with "every declaration
+  was rejected"; it now lands the same 0.
 
 Each scene runs on ``roster.step`` and on the kernel turn with the
 reference's dice retained; logs, states and refusals must be identical.
@@ -34,6 +40,8 @@ NOT_PROVOKING = ["load a crossbow", "aid another", "sunder an object (attack)", 
 STRIKE = dict(time="main", effects=[dict(op="energy", target="other", kind="force", value=3)])
 RANGED = dict(time="main", effects=[dict(op="energy", target="other", kind="force", value=3, max_range=30)])
 
+# A typed strike that can roll below zero.
+NICK = dict(time="main", effects=[dict(op="profile", accuracy=30, dice="1d4", bonus=-3, damage_kind="acid")])
 
 def apart(extra=None):
     """The banisher to act, Arik sent to the abyss and pinpointed there by a fix."""
@@ -105,6 +113,18 @@ class KernelRefusalPorts(unittest.TestCase):
                 self.assertEqual({e["distance"] for e in bound}, {math.inf})
                 logged += len(bound)
         self.assertEqual(logged, 4)
+
+    def test_a_typed_strike_that_rolls_negative_damage_lands_nothing(self):
+        packets = []
+        for seed in range(12):
+            with self.subTest(seed=seed):
+                state = banishment({"Acid Nick": NICK})
+                state["seed"] = seed
+                out = self.parity(state, [{"target": "arik", "main": "Acid Nick"}])
+                packets += [e["base_packet"] for _, log in out for e in log["events"] if "base_packet" in e]
+        negative = [p for p in packets if p["raw"] < 0]
+        self.assertTrue(negative)
+        self.assertEqual({p["applied"] for p in negative}, {0})
 
     def test_declarations_the_reference_refuses_across_planes_are_refused_the_same(self):
         # Out of range at an infinite distance; without the fix the target

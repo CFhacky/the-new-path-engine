@@ -10478,6 +10478,14 @@ impl Turn {
     fn typed(&mut self, raw: i64, resistance: &Value) -> R<i64> {
         let immune = resistance == &json!("immune");
         let r = if immune { 0 } else { resistance.as_i64().unwrap_or(0) };
+        if raw < 0 || r < 0 {
+            // The transition refuses a negative packet; the reference's own
+            // fused_round.typed_damage does not (a 1d4-3 ray that rolls -2
+            // lands 0): `0 if immune else max(0, raw - resistance)`.
+            let seen = self.ops.entry("typed_damage").or_insert(json!(0));
+            *seen = json!(seen.as_u64().unwrap_or(0) + 1);
+            return Ok(if immune { 0 } else { (raw - r).max(0) });
+        }
         Ok(self.op("typed_damage", json!({"raw": raw, "resistance": r, "immune": immune}))?.as_i64().unwrap_or(0))
     }
 
