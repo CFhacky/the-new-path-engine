@@ -281,7 +281,7 @@ def verdict(edition, family, book, name):
 
     no_combat = False
     for module in converters():
-        if module.NAME == NAME:
+        if module.NAME == NAME or getattr(module, "SECONDARY", False):
             continue
         if module.codex_converted(edition, family, book, name):
             return None, module.NAME + " converts the row"

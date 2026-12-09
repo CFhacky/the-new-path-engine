@@ -35,12 +35,25 @@ def converters():
     return _LOADED
 
 
+def ordered():
+    """Converters in status order: fight converters first, then SECONDARY
+    ones (scripts/importers/noncombat.py), which convert only rows every
+    fight converter has left as having no combat rule."""
+    found = converters()
+    return [m for m in found if not getattr(m, "SECONDARY", False)] + [
+        m for m in found if getattr(m, "SECONDARY", False)]
+
+
 def status(edition, family, book, name):
-    """Return (status, gap) for a Codex row no earlier adapter covers."""
+    """Return (status, gap) for a Codex row no earlier adapter covers.
+    A converter with ``codex_status`` names its own status (a non-combat
+    record is "<module>_noncombat", kept apart from "_converted")."""
     gaps = []
-    for module in converters():
+    for module in ordered():
         if module.codex_converted(edition, family, book, name):
-            return f"{module.NAME}_converted", None
+            named = getattr(module, "codex_status", None)
+            label = named(edition, family, book, name) if named else None
+            return label or f"{module.NAME}_converted", None
         gap = getattr(module, "codex_gap", None)
         reason = gap(edition, family, book, name) if gap else None
         if reason:
