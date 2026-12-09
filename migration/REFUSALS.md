@@ -694,6 +694,20 @@ Shapes abilities.py validation rejects before a fight: validate_quick_contest (a
 | `check_effects` | `quick_contest record on {name}` | 1 | no |
 | `quick_contest` | `quick_contest record` | 1 | no |
 
+### d100-test-shapes
+
+Scope: **input guard**.
+
+Shapes abilities.py validation rejects before a fight: validate_test (a characteristic from CHARACTERISTICS, an integer modifier -200..200, a test kind, a Degrees style, outcome lists, ascending degree tiers, an opposed test only by the actor) and validate_power_roll (plain dice, bonus 0..100, threshold 1..1000, Overbleed tiers with their step). A tester without the characteristic is a rule outcome, not this class: both engines reject 'missing base characteristic'.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_effects` | `test record on {name}` | 1 | no |
+| `check_effects` | `power_roll record on {name}` | 1 | no |
+| `d100_test` | `test record` | 1 | no |
+| `d100_test` | `opposed test without an opponent` | 1 | no |
+| `power_roll` | `power_roll record` | 1 | no |
+
 ### multi-second-casting-shapes
 
 Scope: **input guard**.
@@ -707,10 +721,10 @@ Shapes abilities.py validation rejects before a fight: validate_seconds (a main-
 
 ## Totals
 
-Sites: 293.
+Sites: 298.
 
 - M2 port: 1
 - M2 explicit refusal: 16
-- input guard: 263
+- input guard: 268
 - per value: 5
 - reference failure: 8
