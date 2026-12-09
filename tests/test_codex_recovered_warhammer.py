@@ -102,7 +102,7 @@ class Conversion(unittest.TestCase):
         counts, _, _ = m.report()
         self.assertEqual({f: c["converted"] for f, c in counts.items()}, {
             "wh40krp_weapon": 161, "wh40krp_armour": 119, "wfrp_gear": 54,
-            "wh40krp_gear": 26, "wh40krp_forcefield": 0, "wfrp_mutation": 49})
+            "wh40krp_gear": 32, "wh40krp_forcefield": 0, "wfrp_mutation": 49})
 
     def test_only_recovered_rows_are_claimed(self):
         import rule_sources
@@ -276,6 +276,16 @@ class HandTable(unittest.TestCase):
         rule, receipt = m.compile_row(medikit)
         self.assertEqual(receipt["tests"], {"test.medicae": 20})
         self.assertIn("repair", m.hand_entry(medikit))
+        # A drug's unconditional test bonuses convert; a gas mask's bonus
+        # against one source names its primitive (rule repaired from OCR).
+        satrophine = rows["Black Crusade — Tome of Excess", "Satrophine"]
+        rule, receipt = m.compile_row(satrophine)
+        self.assertEqual(receipt["tests"], {"test.ag": 30, "test.per": 30, "test.s": 30, "test.t": 30})
+        mask = rows["Black Crusade — Core Rulebook", "Respirator/Gas Mask"]
+        self.assertEqual(m.row_result(mask), (False, (
+            "needs primitive: d100 test modifier against one source "
+            "(Toughness Tests against gas, +30, failed results re-rolled)")))
+        self.assertIn("repair", m.hand_entry(mask))
 
     @unittest.skipUnless(m.available(), SKIP)
     def test_hand_translated_gear_compiles_on_a_sheet(self):
@@ -283,7 +293,7 @@ class HandTable(unittest.TestCase):
         tmp = ROOT / "tests" / "_recovered_hand.json"
         rows = [r for r in m.rows() if r["fam"] == "wh40krp_gear" and m.hand_entry(r)
                 and m.row_result(r)[0]]
-        self.assertEqual(len(rows), 14)
+        self.assertEqual(len(rows), 20)
         try:
             for row in rows:
                 sheet = copy.deepcopy(base)
