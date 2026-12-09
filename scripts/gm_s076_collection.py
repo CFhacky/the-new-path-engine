@@ -6,12 +6,11 @@ import re
 import secrets
 import threading
 import time
-from uuid import UUID
 
 from .deferred_dice import DD_SOURCE
 from .gm_evidence import TRIGGERS, TRIGGER_URL
 from .gm_s076_sources import (
-    SourceError, _label, _links, _needs_link, _original_page_id, _page_key, _project_page,
+    SourceError, _label, _links, _needs_link, _page_key, _project_page,
     _project_trigger_row, _recovery_scope, _sql_rows, _unwrap, required_s076_project_reads,
 )
 from .gm_table_evidence import evidence_digest
@@ -22,6 +21,10 @@ LIVE_SCOPE = "universe-2-readonly"
 PAGE_ROLES = ("campaign_router", "lane_router", "resume_router", "knowledge_propagation", "recordkeeping")
 MAX_COLLECTIONS = 8
 MAX_BYTES = 1_048_576
+MAX_BATCH_PARTS = 3
+MAX_BATCH_CHARACTERS = 100_000
+MAX_BATCH_BYTES = 128_000
+MAX_LAST_ERROR_BYTES = 8_192
 TTL_SECONDS = 20 * 60
 COMPLETED_TTL_SECONDS = 5 * 60
 BOUNDARY = {"writes": 0, "rolls": 0, "time_advanced": False, "played": False, "scope": "gm_only"}
@@ -92,8 +95,13 @@ def _plan(packet):
             tasks.append(_page_task(role, matches[0]))
     contract = required_s076_project_reads()
     for field, role in (("triggers", "trigger_register"), ("deferred", "deferred_dice")):
+        arguments = {key: contract[role][key] for key in ("mode", "query", "params", "data_source_urls")}
         tasks.append({"role": role, "kind": "query", "submit_as": [field],
-                      "query": contract[role], "preserve": "Send the complete original SQL result, including all rows and completeness fields."})
+                      "tool": "query_data_sources", "tool_arguments": {"data": arguments},
+                      "read": "Complete any schema fetch required by the Notion connector, then call query_data_sources "
+                              "with these exact tool_arguments. Await its completed result before forwarding it; "
+                              "query arguments or an in-progress response are not source readback.",
+                      "preserve": "Send the complete original SQL result, including all rows and completeness fields."})
     return tasks, parsed
 
 
@@ -111,14 +119,14 @@ class RecoveryCollections:
         with self._lock:
             for entry in self._entries.values():
                 entry["timer"].cancel()
-                entry["packet"] = entry["result"] = entry["request"] = None
+                entry["packet"] = entry["result"] = entry["request"] = entry["last_error"] = None
             self._entries.clear()
 
     def _expire(self, token, entry):
         with self._lock:
             if self._entries.get(token) is entry:
                 self._entries.pop(token)
-                entry["packet"] = entry["result"] = entry["request"] = None
+                entry["packet"] = entry["result"] = entry["request"] = entry["last_error"] = None
 
     def _schedule(self, token, entry):
         if timer := entry.get("timer"):
@@ -133,7 +141,7 @@ class RecoveryCollections:
             if entry["expires"] <= self.clock():
                 entry["timer"].cancel()
                 self._entries.pop(token)
-                entry["packet"] = entry["result"] = entry["request"] = None
+                entry["packet"] = entry["result"] = entry["request"] = entry["last_error"] = None
 
     def _progress(self, token, entry):
         tasks, _ = _plan(entry["packet"])
@@ -143,25 +151,40 @@ class RecoveryCollections:
         received = [{key: task[key] for key in ("role", "kind", "url") if key in task}
                     for task in tasks if present(task)]
         known_roles = {task["role"] for task in tasks}
-        return _receipt({
+        result = {
             "status": "collecting_sources", "recovery_id": token, "complete": False,
             "received": received, "received_count": len(received), "required_count": 10,
             "remaining_reads": remaining, "next_read": remaining[0] if remaining else None,
+            "next_reads": remaining[:2],
             "pending_linked_roles": [role for role in ("avernus_card", "recovery_boot", "s076_record")
                                      if role not in known_roles],
             "source_bytes": entry["bytes"], "max_source_bytes": self.max_bytes,
+            "batch_limits": {"parts": MAX_BATCH_PARTS, "characters": MAX_BATCH_CHARACTERS,
+                             "utf8_bytes": MAX_BATCH_BYTES, "atomic": True},
             "expires_in_seconds": max(0, int(entry["expires"] - self.clock())),
             "submission": {"recovery_id": token,
-                           "one_part": "Add exactly one pages:{exact_url:original_fetch} OR triggers:original_SQL "
-                                       "OR deferred:original_SQL field inside source_readback."},
+                           "parts": "Add original results in pages:{exact_url:original_fetch,...}, triggers:original_SQL "
+                                    "and/or deferred:original_SQL inside source_readback. At most three original parts per call."},
             "next_call": {"tool": "route_campaign_recovery",
                           "arguments": {"scope": entry["scope"], "request": entry["request"],
                                         "source_readback": {"recovery_id": token}},
-                          "add_original_result_at": remaining[0]["submit_as"] if remaining else None},
-            "next_step": "Read next_read now and submit only that one original result with recovery_id. "
+                          "add_original_result_at": remaining[0]["submit_as"] if remaining else None,
+                          "add_original_results_at": [task["submit_as"] for task in remaining[:2]]},
+            "next_step": "Read next_reads now and submit their complete original results together with recovery_id. "
+                         "One part also works. Stay within batch_limits; split oversized batches without shortening any source. "
                          "Do not copy previously collected sources again. Continue in this turn until prepared. "
                          "A collecting_sources receipt has not validated the complete source chain and authorizes no play.",
-        })
+        }
+        if entry.get("last_error"):
+            result["last_error"] = deepcopy(entry["last_error"])
+        return _receipt(result)
+
+    def _remember_error(self, entry, error):
+        encoded = _encode(error)
+        if len(encoded) > MAX_LAST_ERROR_BYTES:
+            error = {key: error[key] for key in ("error", "role", "source_url", "readback_path", "reason") if key in error}
+            error["diagnostics_truncated"] = True
+        entry["last_error"] = deepcopy(error)
 
     def start(self, scope, request):
         if scope != LIVE_SCOPE:
@@ -174,7 +197,7 @@ class RecoveryCollections:
             token = secrets.token_urlsafe(32)
             packet = {"pages": {}}
             entry = {"scope": scope, "request": request, "packet": packet, "bytes": len(_encode(packet)),
-                     "expires": self.clock() + self.ttl, "processing": False, "result": None}
+                     "expires": self.clock() + self.ttl, "processing": False, "result": None, "last_error": None}
             self._entries[token] = entry
             self._schedule(token, entry)
             return self._progress(token, entry)
@@ -182,12 +205,15 @@ class RecoveryCollections:
     def _part_error(self, token, entry, task, value, exc, *, code="invalid_source_part"):
         result = self._progress(token, entry)
         result["next_call"]["add_original_result_at"] = task.get("submit_as")
+        result["next_call"]["add_original_results_at"] = [task.get("submit_as")]
         repair = {"action": "resubmit_one_original_result", "role": task.get("role", "source_part"),
                   "readback_path": task.get("submit_as"), "diagnostics": source_shape(value, exc),
                   "reason": str(exc) if isinstance(exc, SourceError) else "The original connector result does not match the required structure.",
                   "expected_shape": (
-                      "Unmodified structuredContent when present, or the original {id,url,title,text,metadata} "
-                      "fetch object. content[0].text must be the serialized complete JSON object, not only Markdown."
+                      "Unmodified structuredContent when present, or the original {url,title,text,metadata} fetch. "
+                      "id may be absent; if present it must match the page. The complete text must retain its "
+                      "matching embedded <page url> body. content[0].text must be the serialized complete JSON "
+                      "object, not only Markdown. Never add an invented id."
                       if task.get("kind") == "page" else
                       "The original SQL result or its unmodified structuredContent, containing the complete "
                       "results array, exact data_source_ids and has_more:false. Never shorten the rows.")}
@@ -195,15 +221,37 @@ class RecoveryCollections:
             repair["source_url"] = task["url"]
         if isinstance(exc, SourceError) and exc.repair:
             repair.update(exc.repair)
-        return _receipt(result | {"error": code, "repair_required": {
+        self._remember_error(entry, {"error": code, **{key: repair[key] for key in (
+            "role", "source_role", "source_url", "readback_path", "locator", "required_link_target",
+            "reason", "expected_shape", "diagnostics") if key in repair}})
+        result["last_error"] = deepcopy(entry["last_error"])
+        return _receipt(result | {"error": code, "batch_committed": False, "repair_required": {
             "repairs": [repair],
             "retry": {"tool": "route_campaign_recovery", "scope": entry["scope"], "request": entry["request"],
                       "source_readback": {"recovery_id": token}, "same_turn": True},
             "preserve": "All previously accepted parts remain in private memory. Submit only the repaired original result.",
-        }, "next_read": task,
+        }, "next_read": task, "next_reads": [task],
             "next_step": "Fetch this named source again and submit its complete original result as the single "
                          "part with this recovery_id. Do not invent missing content or repeat accepted sources. "
                          "If the complete original source itself still fails validation, report that precise blocker."})
+
+    def _batch_error(self, token, entry, parts, index, value, exc, *, code="invalid_source_part"):
+        task = parts[index][1]
+        result = self._part_error(token, entry, task, value, exc, code=code)
+        result["failed_part_index"] = index + 1
+        result["rejected_batch"] = [{"role": item[1]["role"], "readback_path": item[1]["submit_as"]}
+                                    for item in parts]
+        self._remember_error(entry, entry["last_error"] | {"failed_part_index": index + 1,
+                                                          "rejected_batch": result["rejected_batch"]})
+        result["last_error"] = deepcopy(entry["last_error"])
+        result["repair_required"]["preserve"] = (
+            "Previously accepted sources remain unchanged. This entire batch was rejected: none of its parts "
+            "were retained. After correcting the bad part, resubmit the original parts from this batch when requested.")
+        if code in {"batch_part_limit", "batch_size_limit"}:
+            result["next_step"] = ("Split this batch into smaller groups of the existing original results. "
+                                   "No part from this batch was accepted. Do not refetch, shorten, summarize, "
+                                   "or drop source rows to fit the limit.")
+        return _receipt(result)
 
     def submit(self, scope, request, submission, *, finish):
         if scope != LIVE_SCOPE:
@@ -247,64 +295,79 @@ class RecoveryCollections:
             default_task = next((task for task in tasks if (task["kind"] == "page"
                                      and task["url"] not in entry["packet"]["pages"])
                                      or (task["kind"] == "query" and task["submit_as"][0] not in entry["packet"])), tasks[0])
-            if len(fields) != 1 or not fields <= {"pages", "triggers", "deferred"}:
-                return self._part_error(token, entry, default_task, submission, ValueError(), code="one_source_part_required")
-            field = next(iter(fields))
-            value = submission[field]
-            if field == "pages":
-                if not isinstance(value, dict) or len(value) != 1:
-                    return self._part_error(token, entry, default_task, value, ValueError(), code="one_page_required")
-                url, value = next(iter(value.items()))
-                task = next((item for item in tasks if item["kind"] == "page" and _page_key(item["url"]) == _page_key(url)), None)
-            else:
-                task = next(item for item in tasks if item["submit_as"] == [field])
-            if task is None:
-                return self._part_error(token, entry, default_task, value, ValueError(), code="page_not_in_current_source_chain")
-            candidate = deepcopy(entry["packet"])
+            if not fields <= {"pages", "triggers", "deferred"}:
+                return self._part_error(token, entry, default_task, submission, ValueError(), code="invalid_source_fields")
+            parts, page_keys = [], set()
+            if "pages" in fields:
+                pages = submission["pages"]
+                if not isinstance(pages, dict) or not pages:
+                    return self._part_error(token, entry, default_task, pages, ValueError(), code="original_page_map_required")
+                for url, value in pages.items():
+                    key = _page_key(url)
+                    if key in page_keys:
+                        return self._part_error(token, entry, default_task, pages, ValueError(), code="duplicate_page_in_batch")
+                    page_keys.add(key)
+                    task = next((item for item in tasks if item["kind"] == "page" and _page_key(item["url"]) == key), None)
+                    if task is None:
+                        return self._part_error(token, entry, default_task, value, ValueError(), code="page_not_in_current_source_chain")
+                    parts.append(("pages", task, value))
+            for field in ("triggers", "deferred"):
+                if field in fields:
+                    parts.append((field, next(item for item in tasks if item["submit_as"] == [field]), submission[field]))
+            if len(parts) > MAX_BATCH_PARTS:
+                return self._batch_error(token, entry, parts, 0, submission, ValueError(), code="batch_part_limit")
             try:
-                # JSON round-trip isolates memory from later caller mutation while
-                # retaining the complete original connector object and text.
-                original = json.loads(_encode(value))
-                if field == "pages":
-                    candidate["pages"][task["url"]] = original
-                else:
-                    candidate[field] = original
-                size = len(_encode(candidate))
-                if size > self.max_bytes:
-                    return self._part_error(token, entry, task, value, ValueError(), code="recovery_byte_limit")
-                if field == "pages":
-                    doc = _unwrap(original)
-                    if _original_page_id(doc.get("id")) != str(UUID(_page_key(task["url"]))):
-                        raise SourceError("The original fetch page ID does not match the requested source page.")
-                    page = _project_page(task["url"], original)
-                    if task["role"] == "campaign_router":
-                        _needs_link(page, PAGES["lane_router"], "Campaign Lane Router", locator="The New Path")
-                    if task["role"] == "lane_router":
-                        _needs_link(page, PAGES["resume_router"], "Campaign Resume Router", locator="Exact-freeze resume surface")
-                        _needs_link(page, TRIGGER_URL, "Trigger Register", locator="Trigger Register")
-                    _, parsed = _plan(candidate)
-                    if task["role"] == "avernus_card" and PAGES["lane_router"] in parsed:
-                        _recovery_scope(parsed[PAGES["lane_router"]], page)
-                elif field == "triggers":
-                    rows = [_project_trigger_row(row) for row in _sql_rows(original, TRIGGERS)]
-                    if not rows or len({row["id"] for row in rows}) != len(rows):
-                        raise SourceError("The complete trigger query must contain unique rows.")
-                else:
-                    rows = _sql_rows(original, DD_SOURCE)
-                    if not rows or any(not _page_key(row.get("url")) or not isinstance(row.get("Status"), str)
-                                       or not re.match(r"^arik\b", str(row.get("Subject", "")), re.I)
-                                       for row in rows):
-                        raise SourceError("The complete deferred query must contain identified rows with original status text.")
-                    if len({_page_key(row["url"]) for row in rows}) != len(rows):
-                        raise SourceError("The complete deferred query must contain unique rows.")
-            except (ValueError, TypeError, KeyError, AttributeError, RecursionError) as exc:
-                return self._part_error(token, entry, task, value, exc)
+                serialized = _encode(submission)
+                if len(serialized) > MAX_BATCH_BYTES or len(serialized.decode("utf-8")) > MAX_BATCH_CHARACTERS:
+                    return self._batch_error(token, entry, parts, 0, submission, ValueError(), code="batch_size_limit")
+            except (ValueError, TypeError, RecursionError) as exc:
+                return self._batch_error(token, entry, parts, 0, submission, exc)
+            candidate = deepcopy(entry["packet"])
+            for index, (field, task, value) in enumerate(parts):
+                try:
+                    # Commit no batch part until every original result validates.
+                    original = json.loads(_encode(value))
+                    if field == "pages":
+                        candidate["pages"][task["url"]] = original
+                    else:
+                        candidate[field] = original
+                    size = len(_encode(candidate))
+                    if size > self.max_bytes:
+                        return self._batch_error(token, entry, parts, index, value, ValueError(), code="recovery_byte_limit")
+                    if field == "pages":
+                        doc = _unwrap(original)
+                        if "complete_section" in doc:
+                            raise SourceError("Staged collection requires an original fetch, not a complete_section excerpt.")
+                        page = _project_page(task["url"], original)
+                        if task["role"] == "campaign_router":
+                            _needs_link(page, PAGES["lane_router"], "Campaign Lane Router", locator="The New Path")
+                        if task["role"] == "lane_router":
+                            _needs_link(page, PAGES["resume_router"], "Campaign Resume Router", locator="Exact-freeze resume surface")
+                            _needs_link(page, TRIGGER_URL, "Trigger Register", locator="Trigger Register")
+                        _, parsed = _plan(candidate)
+                        if task["role"] == "avernus_card" and PAGES["lane_router"] in parsed:
+                            _recovery_scope(parsed[PAGES["lane_router"]], page)
+                    elif field == "triggers":
+                        rows = [_project_trigger_row(row) for row in _sql_rows(original, TRIGGERS)]
+                        if not rows or len({row["id"] for row in rows}) != len(rows):
+                            raise SourceError("The complete trigger query must contain unique rows.")
+                    else:
+                        rows = _sql_rows(original, DD_SOURCE)
+                        if not rows or any(not _page_key(row.get("url")) or not isinstance(row.get("Status"), str)
+                                           or not re.match(r"^arik\b", str(row.get("Subject", "")), re.I)
+                                           for row in rows):
+                            raise SourceError("The complete deferred query must contain identified rows with original status text.")
+                        if len({_page_key(row["url"]) for row in rows}) != len(rows):
+                            raise SourceError("The complete deferred query must contain unique rows.")
+                except (ValueError, TypeError, KeyError, AttributeError, RecursionError) as exc:
+                    return self._batch_error(token, entry, parts, index, value, exc)
             entry["packet"], entry["bytes"] = candidate, size
+            entry["last_error"] = None
             entry["last_part"] = task["submit_as"]
             entry["last_submission_digest"] = evidence_digest(submission)
             progress = self._progress(token, entry)
             if progress["remaining_reads"] or progress["pending_linked_roles"]:
-                return progress
+                return _receipt(progress | {"batch_committed": True, "accepted_parts": len(parts)})
             entry["processing"] = True
             packet = deepcopy(candidate)
 

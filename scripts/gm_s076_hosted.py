@@ -34,13 +34,17 @@ def route_campaign_recovery(scope: str, request: str, source_readback: dict | No
     Pass the player's ordinary wording. Select this for a question about the
     next beat, relevant people, received information, or due and held events at
     Skyreach. If the service needs the project's authenticated Notion connection,
-    it returns collecting_sources, an opaque recovery_id and next_read. Execute
-    that one read, then call this tool with the SAME scope and request and
-    source_readback containing recovery_id plus exactly one original page in
-    pages:{exact_url:original_fetch}, or one original triggers/deferred SQL result.
-    Repeat next_read in this turn until prepared. Previously accepted parts stay
+    it returns collecting_sources, an opaque recovery_id and next_reads. Execute
+    those two reads, then call this tool with the SAME scope and request and
+    source_readback containing recovery_id plus original pages in
+    pages:{exact_url:original_fetch,...} and/or original triggers/deferred SQL results.
+    One part also works; batches allow at most three original parts and must fit
+    the returned character/byte limits. Repeat next_reads in this turn until
+    prepared. Previously accepted parts stay
     in private memory; never copy the whole source packet or shorten source text.
-    repair_required identifies the one original result to replace. A token-only
+    repair_required identifies an invalid original result; a rejected batch retains
+    none of its new parts. An authentic fetch may omit id; never invent one.
+    A token-only
     source_readback polls this recovery. start_collection:true starts a fresh
     collection explicitly. Collections expire after 20 minutes. Complete this
     read-only workflow yourself before answering or playing any scene.

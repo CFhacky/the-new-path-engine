@@ -199,6 +199,25 @@ class Recovery(unittest.TestCase):
         self.packet["pages"][PAGES["campaign_router"]]["structuredContent"]["id"] = FUTURE
         self.assertEqual("source_required", self.run_route()["status"])
 
+    def test_original_fetch_without_id_binds_outer_and_embedded_page_urls(self):
+        for url, page in list(self.packet["pages"].items()):
+            doc = original_fetch(page)
+            doc.pop("id")
+            doc["url"] = url + "?pvs=204"
+            self.packet["pages"][url] = doc
+        before = deepcopy(self.packet)
+        self.assertEqual("prepared", self.run_route()["status"])
+        self.assertEqual(before, self.packet)
+        for change in ({"id": None}, {"id": ""}, {"url": FUTURE},
+                       {"metadata": None}, {"markdown": "Unbound body"}):
+            packet = deepcopy(before)
+            packet["pages"][PAGES["campaign_router"]].update(change)
+            self.assertEqual("source_required", self.run_route(packet)["status"])
+        packet = deepcopy(before)
+        page = packet["pages"][PAGES["campaign_router"]]
+        page["text"] = page["text"].replace(PAGES["campaign_router"], FUTURE)
+        self.assertEqual("source_required", self.run_route(packet)["status"])
+
     def test_missing_chain_link_cannot_be_replaced_by_outer_map_key(self):
         for role, target in (("campaign_router", PAGES["lane_router"]), ("lane_router", PAGES["resume_router"])):
             with self.subTest(role=role):

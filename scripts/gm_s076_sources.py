@@ -477,11 +477,19 @@ def _excerpt_body(url, raw):
         raise SourceError("A truncated or incomplete project Notion result cannot authorize this check.")
     if raw.get("complete_section") is True and isinstance(raw.get("text"), str) and "id" not in raw:
         return raw["text"], "Project Notion excerpts"
-    identifier = _original_page_id(raw.get("id"))
+    if "id" in raw:
+        identifier = _original_page_id(raw["id"])
+    else:
+        # Some authenticated connector variants omit id entirely. Their outer
+        # URL and complete embedded page envelope still bind the identity.
+        # A markdown-only object or caller-built excerpt cannot use this path.
+        if not isinstance(raw.get("metadata"), dict) or not isinstance(raw.get("text"), str) or "markdown" in raw:
+            raise SourceError("An original fetch without id must retain metadata and its complete embedded Notion page body.")
+        identifier = page_id(_page_key(raw["url"]))
     if identifier != page_id(_page_key(url)):
         raise SourceError("The original fetch page ID does not match the requested source page.")
-    # Notion fetch(id=<URL>) may echo that URL in id. Normalize only this local
-    # adapter copy; keep the original connector envelope and source body intact.
+    # Notion may echo a URL in id or omit id. Normalize only this local adapter
+    # copy; page_md still verifies the embedded URL and full page body.
     return page_md(url, raw | {"id": identifier}), "Project Notion original readback"
 
 

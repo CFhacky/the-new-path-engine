@@ -42,6 +42,17 @@ class Collections(unittest.TestCase):
         value = {path[1]: packet["pages"][path[1]]} if path[0] == "pages" else packet[path[0]]
         return {"recovery_id": progress["recovery_id"], path[0]: deepcopy(value)}
 
+    def batch(self, progress, packet=None, tasks=None):
+        packet = packet or self.packet
+        payload = {"recovery_id": progress["recovery_id"]}
+        for task in tasks or progress["next_reads"]:
+            path = task["submit_as"]
+            if path[0] == "pages":
+                payload.setdefault("pages", {})[path[1]] = deepcopy(packet["pages"][path[1]])
+            else:
+                payload[path[0]] = deepcopy(packet[path[0]])
+        return payload
+
     def finish(self, progress, *, packet=None, request=REQUEST):
         calls = 0
         while progress["status"] == "collecting_sources":
@@ -165,9 +176,9 @@ class Collections(unittest.TestCase):
         self.assertEqual(2, repaired["received_count"])
         self.assertEqual("prepared", self.finish(repaired)["status"])
 
-    def test_mixed_parts_constructed_excerpts_and_unlinked_pages_are_rejected(self):
+    def test_unknown_fields_constructed_excerpts_and_unlinked_pages_are_rejected(self):
         progress = self.start()
-        for extra in ({"start_collection": True}, {"triggers": self.packet["triggers"]}, {"unexpected": {}}):
+        for extra in ({"start_collection": True}, {"unexpected": {}}):
             payload = self.part(progress) | extra
             self.assertIn(self.call(payload)["status"], {"invalid_request", "collecting_sources"})
             self.assertEqual(0, self.call({"recovery_id": progress["recovery_id"]})["received_count"])
@@ -179,11 +190,10 @@ class Collections(unittest.TestCase):
 
     def test_page_id_must_match_even_when_url_and_body_match(self):
         progress = self.start()
-        for identifier in ("", "f" * 32):
+        for identifier in (None, "", "f" * 32):
             with self.subTest(identifier=identifier):
                 payload = self.part(progress)
                 payload["pages"][PAGES["campaign_router"]]["id"] = identifier
-                payload["pages"][PAGES["campaign_router"]]["complete_section"] = True
                 result = self.call(payload)
                 self.assertEqual("invalid_source_part", result["error"])
                 self.assertEqual(0, result["received_count"])
@@ -197,6 +207,110 @@ class Collections(unittest.TestCase):
         before = deepcopy(self.packet)
         self.assertEqual("prepared", self.finish(self.start())["status"])
         self.assertEqual(before, self.packet)
+
+    def test_missing_id_originals_finish_in_five_atomic_batches_and_equal_one_shot(self):
+        for url, doc in self.packet["pages"].items():
+            doc.pop("id")
+            doc["url"] = url + "?pvs=204"
+        before = deepcopy(self.packet)
+        progress = self.start()
+        token = progress["recovery_id"]
+        for index in range(5):
+            self.assertEqual(2, len(progress["next_reads"]))
+            last = self.batch(progress)
+            progress = self.call(last)
+            if index < 4:
+                self.assertTrue(progress["batch_committed"])
+                self.assertEqual((index + 1) * 2, progress["received_count"])
+                self.loader.assert_not_called()
+        self.assertEqual("prepared", progress["status"])
+        self.assertEqual(before, self.packet)
+        self.assertEqual(progress, self.call(last))
+        self.assertEqual(progress, self.call({"recovery_id": token}))
+        self.assertEqual(progress, self.call(self.packet))
+        self.reader.assert_not_called()
+
+    def test_invalid_second_page_rolls_back_entire_batch_and_targets_actual_failure(self):
+        progress = self.call(self.part(self.start()))
+        token = progress["recovery_id"]
+        before = deepcopy(self.store._entries[token]["packet"])
+        payload = self.batch(progress)
+        second_url = progress["next_reads"][1]["url"]
+        payload["pages"][second_url]["text"] = "PRIVATE_BAD_BODY_DO_NOT_ECHO"
+        failed = self.call(payload)
+        self.assertFalse(failed["batch_committed"])
+        self.assertEqual(2, failed["failed_part_index"])
+        self.assertEqual(second_url, failed["repair_required"]["repairs"][0]["source_url"])
+        self.assertEqual(before, self.store._entries[token]["packet"])
+        self.assertEqual(1, failed["received_count"])
+        self.assertNotIn("PRIVATE_BAD_BODY", json.dumps(failed))
+        self.assertIn("none of its parts", failed["repair_required"]["preserve"])
+        repaired = self.call(self.batch(progress))
+        self.assertEqual(3, repaired["received_count"])
+
+    def test_batch_count_character_byte_and_duplicate_page_bounds(self):
+        progress = self.start()
+        too_many = self.batch(progress, tasks=progress["remaining_reads"][:4])
+        self.assertEqual("batch_part_limit", self.call(too_many)["error"])
+        duplicate = self.part(progress)
+        url = progress["next_read"]["url"]
+        duplicate["pages"][url + "?pvs=204"] = deepcopy(duplicate["pages"][url])
+        self.assertEqual("duplicate_page_in_batch", self.call(duplicate)["error"])
+        for padding in ("x" * 100_001, "\U0001f600" * 33_000):
+            oversized = self.part(progress)
+            oversized["pages"][url]["text"] += padding
+            failed = self.call(oversized)
+            self.assertEqual("batch_size_limit", failed["error"])
+            self.assertFalse(failed["batch_committed"])
+            self.assertEqual(0, failed["received_count"])
+            self.assertIn("Split this batch", failed["next_step"])
+            self.assertIn("Do not refetch", failed["next_step"])
+
+    def test_final_query_batch_requires_both_complete_results_before_preparation(self):
+        progress = self.start()
+        for _ in range(4):
+            progress = self.call(self.batch(progress))
+        self.assertEqual(8, progress["received_count"])
+        for task in progress["next_reads"]:
+            self.assertEqual("query_data_sources", task["tool"])
+            self.assertEqual({"data"}, set(task["tool_arguments"]))
+            self.assertEqual({"mode", "query", "params", "data_source_urls"}, set(task["tool_arguments"]["data"]))
+            self.assertIn("Await its completed result", task["read"])
+        invalid = self.batch(progress)
+        invalid["deferred"]["has_more"] = True
+        failed = self.call(invalid)
+        self.assertFalse(failed["batch_committed"])
+        self.assertEqual(8, failed["received_count"])
+        self.assertEqual(["deferred"], failed["next_call"]["add_original_result_at"])
+        self.assertEqual(2, failed["failed_part_index"])
+        self.loader.assert_not_called()
+        self.assertEqual("prepared", self.call(self.batch(progress))["status"])
+
+    def test_safe_last_error_survives_poll_then_clears_on_commit_and_expiry(self):
+        progress = self.start()
+        token = progress["recovery_id"]
+        bad = self.part(progress)
+        bad["pages"][PAGES["campaign_router"]] = {"content": [{"type": "text", "text": "PRIVATE_RAW_NOT_RETAINED"}]}
+        failed = self.call(bad)
+        saved = failed["last_error"]
+        self.assertEqual(PAGES["campaign_router"], saved["source_url"])
+        self.assertLessEqual(len(json.dumps(saved).encode()), 8192)
+        self.assertNotIn("PRIVATE_RAW_NOT_RETAINED", json.dumps(saved))
+        polled = self.call({"recovery_id": token})
+        self.assertEqual(saved, polled["last_error"])
+        self.assertEqual(0, polled["received_count"])
+        self.assertEqual(progress["remaining_reads"], polled["remaining_reads"])
+        denied = self.call({"recovery_id": token}, request=REQUEST + " Another wording.")
+        self.assertNotIn("last_error", denied)
+        accepted = self.call(self.batch(progress))
+        self.assertNotIn("last_error", accepted)
+        self.assertIsNone(self.store._entries[token]["last_error"])
+        self.call(bad)
+        entry = self.store._entries[token]
+        self.assertIsNotNone(entry["last_error"])
+        self.now[0] += 1201
+        self.call({"recovery_id": token})
+        self.assertIsNone(entry["last_error"])
 
     def test_native_failure_starts_staged_collection_without_loading_skills(self):
         reader = Mock(side_effect=ProviderError("Forbidden response may include private body", status=404))

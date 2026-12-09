@@ -30,27 +30,43 @@ The tests use disposable synthetic source packets.
    provider. A POST to a data-source query is a read; all other writes are
    rejected by the recovery provider.
 3. When the service cannot complete those reads, it returns `collecting_sources`,
-   an opaque `recovery_id`, and `next_read`. Use the project's authenticated
-   Notion connector to perform that **one** page fetch or SQL query. Submit only
-   that complete original result inside `source_readback`, alongside the same
-   `recovery_id`. A page uses `pages: {exact_url: original_fetch}`; a query uses
+   an opaque `recovery_id`, and `next_reads`, normally two independent sources.
+   Use the project's authenticated Notion connector for those page fetches or
+   SQL queries, then submit their complete original results together inside
+   `source_readback`, alongside the same `recovery_id`. Pages use
+   `pages: {exact_url: original_fetch, ...}`; a query uses
    `triggers: original_result` or `deferred: original_result`, as `submit_as`
    specifies. Keep the original scope and request unchanged.
-4. Continue the returned `next_read` in the same turn. The service retains
+4. Continue the returned `next_reads` in the same turn. The service retains
    previously accepted parts in private memory, so the GM never has to copy all
    eight pages and both queries into one large tool call. Preserve the original
    page identity, body, metadata and links and every SQL row and completeness
    field. Original `content` and `structuredContent` envelopes are accepted;
    their unmodified `structuredContent` is also accepted. Never shorten pages,
    reconstruct excerpts, or drop rows to fit a call.
+   One original result per call remains supported. A batch accepts at most three
+   parts, 100,000 serialized characters and 128,000 UTF-8 bytes. Split oversized
+   batches using the original results already fetched; do not shorten or refetch
+   them to fit. Both original SQL results may share the final batch.
+   Query tasks include exact `tool_arguments.data` with `mode`, `query`,
+   `params` and `data_source_urls`. Complete the connector's required schema
+   fetch first, and await the finished query result before submitting it.
+   Query arguments, schema responses and in-progress jobs are not query results.
 5. A malformed part returns `repair_required` with its source, expected shape
    and safe structural diagnostics. Missing-link errors identify the source
-   paragraph and missing target. Replace only that original part with the same
-   token; accepted parts remain available. Do not manufacture missing evidence.
+   paragraph and missing target. Batches are atomic: an invalid part rejects the
+   entire new batch, while previously accepted sources remain available. The
+   response identifies the failed part and lists the rejected batch. Correct
+   that original part and resubmit the rejected originals when requested with
+   the same token. Do not manufacture missing evidence.
    `collecting_sources` is not complete source-chain validation. The service
    produces `prepared` only after all ten parts pass the complete chain, query,
    state and skill checks. Report a blocker only if the actual fetch remains
    unavailable or the complete original source still fails validation.
+   A token-only poll retains `last_error` so a failed submission remains
+   diagnosable after the initial response. This is capped at 8 KiB of safe
+   structural diagnostics and source identifiers, never the raw failed part or
+   provider exception text. A successful committed batch or expiry clears it.
 6. Read and apply the returned skill contents. File names and hashes establish
    provenance; they do not replace the instructions inside those files.
 
@@ -64,6 +80,13 @@ and the bounded prepared receipt remains available for at most five minutes,
 within the original deadline. An identical final submission can retrieve that
 receipt without repeating skill loading; different submissions cannot alter a
 completed collection. No collection is written to disk or to campaign records.
+
+Authenticated Notion fetch variants may identify a page with a UUID, echo its
+URL in `id`, or omit `id`. If omitted, the original outer URL, title, metadata
+and complete matching embedded `<page url>` body must establish identity.
+Explicit null, empty or mismatched identifiers still fail. The adapter normalizes
+only a private parser copy; callers must not invent identifiers or rewrite the
+original object. Staged submissions reject the `complete_section` excerpt flag.
 
 The previous one-shot `source_readback: {pages, triggers, deferred}` form remains
 compatible for callers that already possess a complete structured packet.
@@ -109,7 +132,8 @@ instructions survive transport. Ordinary tools and fixture clients retain the
 128,000-byte limit. The larger limit grants no new tool or scope access.
 
 Test discovery and authorization, separate MCP calls sharing one collection,
-interleaved request isolation, expiry and byte limits, original fetch
+atomic batches and rejected-batch rollback, interleaved request isolation,
+expiry and byte limits, original fetch variants with and without `id`,
 envelopes, targeted same-request repair of missing authoritative links,
 malformed/partial sources, actual skill contents and hashes,
 cross-lane isolation, and the absence of mutation paths. Then exercise both
