@@ -18402,6 +18402,58 @@
    "dodge": 10
   }
  },
+ "gurps_creature|GURPS Dungeon Fantasy 5 - Allies|Salamander": {
+  "sha256": "481e7ca5d33a8e4d62fc476f634a1b984dbcef74a057ee77f7fa54b20227e530",
+  "fighter": "salamander-g4",
+  "card": {
+   "name": "Salamander",
+   "system": "35",
+   "status": "Codex statblock conversion (GURPS 4e)",
+   "source": "Codex export row gurps_creature|GURPS Dungeon Fantasy 5 - Allies|Salamander p. 27",
+   "scope": "Statblock HP, Dodge, Parry, DR and attack lines; d20 values are the gcs_gurps labelled fixture; everything else is listed under omitted.",
+   "reviewed": false,
+   "hp": 10,
+   "ac": 10,
+   "touch": 10,
+   "dr": 0,
+   "sr": 0,
+   "defense": 9,
+   "initiative": 0,
+   "bab": 5,
+   "saves": {
+    "fort": 0,
+    "ref": 0,
+    "will": 0
+   },
+   "abilities": {
+    "Bite or Claw": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d6",
+       "bonus": -4
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Bite or Claw: GURPS wounding modifier for cut (the hybrid engine applies none)",
+    "Bite or Claw: skill is the statblock's Bite or Claw (14)",
+    "Flaming Aura: 2d burning to anyone who touches the salamander or whom it touches (Aura, Selective Effect): needs primitive: aura damage on contact",
+    "DR 20 against heat and fire only: needs primitive: DR against one damage type",
+    "statblock traits, skills and special abilities other than the attack lines (not applied)"
+   ],
+   "notes": [
+    "GURPS attributes ST 5, DX 12, IQ 10, HT 12, Will 12, Per 11, Speed 6.00, Move 6, SM -3",
+    "fighter name salamander-g4",
+    "attack lines written out from the row's text (codex_gurps4_lib/translations.py CREATURES)",
+    "no Parry: hybrid defense set to the statblock Dodge"
+   ],
+   "dodge": 9
+  }
+ },
  "gurps_creature|GURPS Dungeon Fantasy 5 - Allies|Shark": {
   "sha256": "d8daa08ca79bc203c4f5a294a0413e91d5ec3fb0671b62766e6fec8e528b00fa",
   "fighter": "shark-g4",
