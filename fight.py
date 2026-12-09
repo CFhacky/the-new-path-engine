@@ -661,15 +661,20 @@ def run(side_a, side_b, seed, python=False):
         setup = None
         state, skipped = build(side_a, side_b, seed)
         planner = approach
-    if python:
-        trace, final, _ = combat_log.record(state, planner, setup=setup, step=r.step)
-        return trace, final, skipped, "Python reference"
     try:
-        trace, final, _ = combat_log.record(copy.deepcopy(state), planner, setup=setup)
-        return trace, final, skipped, "Rust kernel"
-    except kernel_bridge.Unsupported as exc:
-        trace, final, _ = combat_log.record(state, planner, setup=setup, step=r.step)
-        return trace, final, skipped, f"Python reference (the kernel refused: {exc})"
+        if python:
+            trace, final, _ = combat_log.record(state, planner, setup=setup, step=r.step)
+            return trace, final, skipped, "Python reference"
+        try:
+            trace, final, _ = combat_log.record(copy.deepcopy(state), planner, setup=setup)
+            return trace, final, skipped, "Rust kernel"
+        except kernel_bridge.Unsupported as exc:
+            trace, final, _ = combat_log.record(state, planner, setup=setup, step=r.step)
+            return trace, final, skipped, f"Python reference (the kernel refused: {exc})"
+    except combat_log.Rejected as exc:
+        # A turn with no legal declaration: stop with the rules' reasons
+        # (new-path-fight stops with the same line), not a traceback.
+        raise SystemExit(str(exc)) from None
 
 
 def winner(trace, final):

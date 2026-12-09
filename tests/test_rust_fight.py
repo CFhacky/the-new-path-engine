@@ -53,8 +53,11 @@ PRIVATE = [
 # ``+`` additions and ``@`` summons, two seeds each. Most additions convert
 # from the private Codex export; a case whose files are absent is skipped.
 ADDED_SEEDS = (0, 1)
+RESISTED = "arik+psionic-energy-ray balor"
 ADDED = [
     "arik+psionic-energy-ray troll",
+    # A ray that hits and is then stopped by spell resistance.
+    RESISTED,
     "hobgoblin+5e-spell-cone-of-cold troll",
     "hobgoblin+5e-spell-acid-arrow troll",
     "owlbear+prc8-heal troll",
@@ -83,6 +86,9 @@ STOPPED = [
     "hobgoblin+prc8-heal+prc8-heal troll",
     "hobgoblin+prc8-fist-of-stone troll",
     "hobgoblin+table-no-such-entry troll",
+    # A turn with no legal declaration (a ranged spell at a sheet with no
+    # Dodge score): both stop with the rule's reason, fight.py with no traceback.
+    "hobgoblin+5e-spell-acid-arrow dire-rat",
 ]
 # Creatures a summoning spell above brings by its own name.
 BROUGHT = ["bearded-devil"]
@@ -114,6 +120,7 @@ MARKDOWN_PRIVATE = [
     "rilvyr abyssal-terror-whfb",
     "abomination-40k hobgoblin",
     "arik+psionic-energy-ray troll",
+    RESISTED,
     "hobgoblin+5e-spell-cone-of-cold troll",
     "hobgoblin+codex-spell-summon-undead-i@dire-rat@owlbear troll",
     "troll vs hobgoblin+codex-spell-summon-undead-i@dire-rat dire-rat",
@@ -253,6 +260,19 @@ class RustFight(unittest.TestCase):
                 self.compare(line, ADDED_SEEDS)
         if not ran:
             self.skipTest("the private Codex export is absent")
+
+    def test_a_ray_stopped_by_spell_resistance_has_its_own_line(self):
+        # The strike record of such a ray carries no damage or hit points:
+        # fight.py used to stop on it with a KeyError and the Rust command
+        # printed "None HP".
+        if not self.exported(RESISTED):
+            self.skipTest("the private Codex export is absent")
+        for options in ((), ("--markdown",)):
+            text = python(RESISTED.split(), 0, *options)
+            self.assertIn(": hit; ", text)
+            self.assertIn("; stopped by spell resistance", text)
+            self.assertNotIn("None HP", text)
+            self.assertEqual(self.compare(RESISTED, (0,), options), 1)
 
     def test_an_added_fight_names_what_it_left_out_once_in_a_count(self):
         line = "arik+prc8-towering-oak hobgoblin"

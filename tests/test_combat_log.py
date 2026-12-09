@@ -55,6 +55,19 @@ class Exchange(unittest.TestCase):
         self.assertTrue(any("Rilvyr.hp" in c for c in changed))
         self.assertTrue(any("Arik.left.return" in c for c in changed))
 
+    def test_a_ray_stopped_by_spell_resistance_reads_without_damage(self):
+        # fused_round returns this record when the ray's caster level check
+        # fails after the defense: it has no damage and no target_hp_after.
+        event = {"attacker": "Arik", "target": "Balor", "label": "", "d20_raw": 18, "to_hit_mod": 5,
+                 "d20_total": 23, "target_ac": 9, "hit_chassis": True, "confirmed_crit": False,
+                 "active_defense": "Dodge", "defense_rolled": True, "defense_total": 7, "defense_target": 0,
+                 "defended": False, "result": "negated after defense", "damage_dealt": 0}
+        self.assertEqual(cl.line({}, {"event": event}),
+                         "Arik → Balor: attack — 18+5=23 vs AC 9: hit; Dodge 7 vs 0: failed; "
+                         "stopped by spell resistance")
+        self.assertEqual(cl.line({}, {"event": dict(event, defense_rolled=False, confirmed_crit=True)}),
+                         "Arik → Balor: attack — 18+5=23 vs AC 9: hit; critical; stopped by spell resistance")
+
     def test_rejections_consume_no_dice_or_resources(self):
         clean, costly = [a for a in TRACE["attempts"] if a["kind"] == "rejected"]
         self.assertEqual(clean["reason"], "illegal main action Rend (holding target)")

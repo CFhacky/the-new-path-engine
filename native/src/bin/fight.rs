@@ -1155,6 +1155,12 @@ fn line(ids: &[String], e: &Value, bound: Option<&(String, String)>) -> Option<S
                 if defended { "defended" } else { "failed" }
             ));
         }
+        if get("result").and_then(Value::as_str) == Some("negated after defense") {
+            // A ray that got past the defense and lost its caster level check
+            // (the Spell resistance line above): no damage was rolled.
+            bits.push("stopped by spell resistance".into());
+            return Some(format!("{who} — {}", bits.join("; ")));
+        }
         if !defended && truthy(get("armour")) {
             // Armour Points at the hit (location, Pen and Primitive applied).
             let a = &e["armour"];
@@ -1382,18 +1388,22 @@ fn run(opening: &J) -> Result<Outcome, String> {
     let mut turns = 0;
     while state["winner"].is_null() && turns < LIMIT {
         let mut accepted = None;
+        let mut reasons = Vec::new();
         for plan in approach(&state, &sheets, &order)? {
             let reply = turn::run(state.clone(), Rc::clone(&sheets), plan, true, order.clone());
             if let Some(why) = reply.get("unsupported") {
                 return Err(refused("the kernel refused this fight", &py_str(why)));
             }
-            if reply.get("rejected").is_none() {
-                accepted = Some(reply);
-                break;
+            match reply.get("rejected") {
+                Some(reason) => reasons.push(py_str(reason)),
+                None => {
+                    accepted = Some(reply);
+                    break;
+                }
             }
         }
         let Some(mut reply) = accepted else {
-            return Err("every declaration was rejected".into());
+            return Err(all_rejected(&reasons));
         };
         let points = reply["checkpoints"].as_array().cloned().unwrap_or_default();
         let mut entries = Vec::new();
@@ -1420,6 +1430,18 @@ fn run(opening: &J) -> Result<Outcome, String> {
         turns += 1;
     }
     Ok(Outcome { lines, winner: winner(&state) })
+}
+
+/// combat_log.Rejected's message: a turn with no legal declaration, each
+/// rule's reason once, in the order the declarations were tried.
+fn all_rejected(reasons: &[String]) -> String {
+    let mut once: Vec<&str> = Vec::new();
+    for reason in reasons {
+        if !once.contains(&reason.as_str()) {
+            once.push(reason);
+        }
+    }
+    format!("every declaration was rejected: {}", once.join("; "))
 }
 
 /// fight.winner.
@@ -2267,6 +2289,7 @@ fn chronicle(opening: &J, title: &str) -> Result<(String, String), String> {
     let mut turns = 0;
     while state["winner"].is_null() && turns < LIMIT {
         let mut accepted = false;
+        let mut reasons = Vec::new();
         for plan in approach(&state, &sheets, &order)? {
             let mut reply = turn::run(state.clone(), Rc::clone(&sheets), plan.clone(), true, order.clone());
             if let Some(why) = reply.get("unsupported") {
@@ -2311,6 +2334,7 @@ fn chronicle(opening: &J, title: &str) -> Result<(String, String), String> {
                 seen = drawn(point).len();
             }
             if let Some(reason) = reply.get("rejected") {
+                reasons.push(py_str(reason));
                 let actor = points
                     .first()
                     .and_then(|p| p["local"]["i"].as_u64())
@@ -2370,7 +2394,7 @@ fn chronicle(opening: &J, title: &str) -> Result<(String, String), String> {
             break;
         }
         if !accepted {
-            return Err("every declaration was rejected".into());
+            return Err(all_rejected(&reasons));
         }
     }
     let mut page = vec![
