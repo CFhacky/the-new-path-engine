@@ -196,6 +196,32 @@ Batch 7 read the next 120 queued rows (feats I to M).
   alternative-class-feature rows are fragments, not feats; Ironskin Chant's
   DR value is OCR-damaged (it also needs bardic music uses).
 
+### Corpus-translator pass, batch 8
+
+Batch 8 read the next 120 queued rows (feats M to R).
+
+* translated (3): Menacing Demeanor (+4 Intimidate), Plant Devotion (once a
+  day, +2 natural armor for 1 minute; the immediate action is taken as a
+  swift one, and the fortification is omitted) and Ranged Weapon Mastery
+  (+2 attack and damage with the chosen weapon; the other weapons of its
+  damage type and the range increment are omitted);
+* no combat effect (9): Night Haunt, Obscure Lore, Open Minded (two books),
+  Opening Tap, Point It Out, Power Knowledge, Quick Swimmer and Rapid
+  Metabolism (Night Haunt, Obscure Lore and Rapid Metabolism stay gaps in the
+  coverage report: the non-combat screen or another converter still flags
+  them);
+* needs an engine piece (100): luck rerolls on skills and damage, faith
+  points, chakra binding, psionic focus states and spends, caster and
+  manifester level modifiers, mounted combat, monk stunning attacks, binder
+  and truenamer magic, combat maneuvers at range and others, each named. The
+  untyped extra damage dice of Psionic Weapon, Psionic Fist, Psionic Shot,
+  Plunging Shot (two books), Powerful Charge and Rapid Assault wait on the DR
+  ruling;
+* source (8): two Talaire wild-talent sidebars, two alternative class
+  features, a Complete Warrior column-interleaved fragment and a Races of the
+  Dragon summary-table fragment are not feats; Nightsighted and Quick have no
+  text in the export.
+
 Damaged-row repairs: `translations.REPAIR` names, for a row whose own text is
 OCR damage, the same feat in a second scan (file, heading line, line count).
 `build --repair` stores that section in the private repair store
