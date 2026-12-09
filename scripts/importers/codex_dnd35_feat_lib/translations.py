@@ -542,3 +542,140 @@ add("epic_feat|Epic Level Handbook|Superior Initiative",
 add("feat|Complete_Adventurer|QUICK RECONNOITER",
     modifier("Quick Reconnoiter", ("initiative", 2),
              omits="one Spot and one Listen check each round as a free action"))
+
+
+# ---------------------------------------------------------------- corpus pass 1
+# Rows read in the corpus-translator pass (lane dnd35_feat, batch 1).
+def _competence_skill(name, value, **extra):
+    out = chosen_skill(name, value)
+    out["rule"]["effects"][0]["bonus"] = "competence"
+    out.update(extra)
+    return out
+
+
+add("feat|Complete_Psionic|FAVORED IN GUILD",
+    _competence_skill("Favored in Guild", 2,
+                      omits="the skill must be one of the guild's associated skills; "
+                            "the guild's fringe benefit"))
+add("feat|Complete_Arcane|Precocious Apprentice",
+    skills("Precocious Apprentice", 2, "spellcraft",
+           omits="the extra 2nd-level spell slot and its DC 8 caster level check"))
+add("feat|PHB2|GRENADIER",
+    weapon("Grenadier", ("accuracy", 1), ("bonus", 1),
+           omits="the weapon must be a splash weapon; the bonus on its splash damage"))
+# The row title is OCR damage: the text is PHB2's Melee Weapon Mastery.
+add("feat|PHB2|Focus with selected weapon, Weapon Special",
+    weapon("Melee Weapon Mastery", ("accuracy", 2), ("bonus", 2),
+           omits="every melee weapon of the chosen damage type, not one weapon"))
+_esf = school_focus("Epic Spell Focus")
+_esf["rule"]["effects"][0]["value"] = 6
+_esf["omits"] = "overlaps Spell Focus and Greater Spell Focus: opt in this one alone"
+add("epic_feat|Epic Level Handbook|Epic Spell Focus", _esf)
+
+NO_FIGHT = "source: no combat effect ({})"
+_ITEM = NO_FIGHT.format("item creation")
+G.update({k: _ITEM for k in (
+    "epic_feat|Epic Level Handbook|Craft Epic Magic Arms and Armor",
+    "epic_feat|Epic Level Handbook|Craft Epic Rod",
+    "epic_feat|Epic Level Handbook|Craft Epic Staff",
+    "epic_feat|Epic Level Handbook|Craft Epic Wondrous Item",
+    "epic_feat|Epic Level Handbook|Efficient Item Creation",
+    "epic_feat|Epic Level Handbook|Forge Epic Ring",
+    "epic_feat|Epic Level Handbook|Scribe Epic Scroll",
+    "feat|SRD 3.5|Brew Potion",
+    "feat|Expanded_Psionics_Handbook|CRAFT COGNIZANCE CRYSTAL",
+    "feat|Complete_Arcane|CRAFT CONTINGENT SPELL",
+    "feat|Expanded_Psionics_Handbook|CRAFT DORJE",
+    "feat|Expanded_Psionics_Handbook|CRAFT PSICROWN",
+    "feat|Expanded_Psionics_Handbook|CRAFT PSIONIC ARMS AND ARMOR",
+    "feat|SRD 3.5|Craft Magic Arms And Armor",
+    "feat|SRD 3.5|Craft Rod",
+    "feat|SRD 3.5|Craft Staff",
+    "feat|SRD 3.5|Craft Wand",
+    "feat|SRD 3.5|Craft Wondrous Item",
+    "feat|SRD 3.5|Forge Ring",
+    "feat|Expanded_Psionics_Handbook|IMPRINT STONE",
+    "feat|Complete_Divine|SANCTIFY RELIC",
+    "feat|Expanded_Psionics_Handbook|SCRIBE TATTOO",
+    "feat|SRD 3.5|Scribe Scroll",
+    "feat|Unearthed_Arcana|Talented Crafter",
+    "feat|Races_of_the_Dragon|WYRMGRAFTER",
+)})
+G.update({
+    "epic_feat|Epic Level Handbook|Polyglot": NO_FIGHT.format("languages"),
+    "feat|Complete_Adventurer|Polyglot": NO_FIGHT.format("languages"),
+    "feat|Complete_Arcane|COMMUNICATOR": NO_FIGHT.format("arcane mark, comprehend languages, message"),
+    "feat|Complete_Adventurer|Character": NO_FIGHT.format("organization membership text, not a feat"),
+    "feat|Complete_Scoundrel|Chant of the Long Road": NO_FIGHT.format("overland march pace"),
+    "feat|Complete_Scoundrel|Listen to This": NO_FIGHT.format("repeating overheard sounds"),
+    "feat|Complete_Scoundrel|Magical Appraisal": NO_FIGHT.format("identifying magic items"),
+    "feat|Tome_of_Magic|TRUENAME RESEARCH": NO_FIGHT.format("truename research"),
+    "feat|Tome_of_Magic|RECITATION OF MINDFUL STATE": NO_FIGHT.format("bonus on one craft-type skill check"),
+    "feat|Tome_of_Magic|RECITATION OF VITAL STATE": NO_FIGHT.format("cures disease"),
+    "epic_feat|Epic Level Handbook|Extended Life Span": NO_FIGHT.format("age categories"),
+    "feat|Complete_Adventurer|Extra Tricks": NO_FIGHT.format("animal tricks learned"),
+    # Rows that need an engine piece.
+    "feat|Complete_Champion|Alternative Class Feature Name": "source: alternative class feature section (barbarian totems), not a feat",
+    "feat|Complete_Champion|Totem Manifestation": "source: alternative class feature (barbarian), not a feat",
+    "feat|Tome_of_Magic|BIND VESTIGE": "needs primitive: binder vestige pact",
+    "feat|PHB2|COUNTERATTACK": "needs primitive: immediate-action melee attack when attacked (fighter ACF)",
+    "feat|Races_of_the_Dragon|DRACONIC TOUGHNESS": "needs primitive: hit point modifier",
+    "feat|Complete_Psionic|FAVORED IN GUILD": None,
+    "feat|Complete_Arcane|Illus. by D. Crabapple": "needs primitive: extra negative-energy dice on necromancy spells (row title is a caption)",
+    "feat|Complete_Champion|KNOWLEDGE DEVOTION": "needs primitive: attack and damage bonus from a Knowledge check table",
+    "feat|PHB2|MAD ALCHEMIST": "needs primitive: tactical-feat trigger sequence",
+    "feat|Complete_Scoundrel|Master Spellthief": "needs primitive: caster level stacking and arcane spell failure (sheet totals)",
+    "feat|Complete_Divine|OLVERINE’S RAGE": "needs primitive: ability score modifier (rage spending wild shape after damage)",
+    "feat|Complete_Psionic|PSIONIC MASTERY": "needs primitive: take 10 on manifester level checks",
+    "feat|Complete_Psionic|PSYMBIOT": "needs primitive: psionic focus state and psionic ally within 10 feet",
+    "feat|Complete_Scoundrel|Poison Expert": "needs primitive: save DC of poisons the holder applies",
+    "feat|Complete_Scoundrel|Poison Master": "needs primitive: damage of poisons the holder applies",
+    "feat|PHB2|RITUAL BLOOD BONDS": "needs primitive: save bonus against fear only (ritual on allies)",
+    "feat|PHB2|SACKED RADIANCE": "needs primitive: aura of save bonuses against fear, poison, disease and death",
+    "feat|Complete_Adventurer|SCENT": "needs primitive: wild shape uses spent for scent",
+    "feat|Complete_Scoundrel|Savvy Rogue": "needs primitive: rogue special ability upgrades (defensive roll, opportunist)",
+    "feat|Complete_Warrior|THREE MOUNTAINS": "needs primitive: trigger on the second hit on one foe in a round",
+    "feat|PHB2|TROPHY COLLECTOR": "needs primitive: skill modifier against one creature type",
+    "feat|Complete_Arcane|WANDSTRIKE": "needs primitive: wand charge spent in a melee touch attack",
+    "feat|Races_of_the_Dragon|WING EXPERT": "needs primitive: tactical-feat trigger sequence",
+    "feat|Races_of_the_Wild|WINGED WARRIOR": "needs primitive: tactical-feat trigger sequence",
+    "feat|Dragon_Magic|WORDS OF DRACONIC POWER": "needs primitive: ceremony buffs on allies (language-dependent spells)",
+    "feat|Expanded_Psionics_Handbook|WOUNDING ATTACK": "needs primitive: psionic focus state; Con damage on hit",
+    "epic_feat|Epic Level Handbook|Improved Death Attack": "needs primitive: death attack class feature",
+    "epic_feat|Epic Level Handbook|Permanent Emanation": "needs primitive: permanent personal emanation spell",
+    "epic_feat|Epic Level Handbook|Spectral Strike": "needs primitive: incorporeal 50% damage miss chance",
+    "feat|Complete_Divine|Spectral Strike": "needs primitive: incorporeal 50% damage miss chance",
+    "epic_feat|Epic Level Handbook|Vorpal Strike": "needs primitive: vorpal weapon quality",
+    "feat|Complete_Scoundrel|Back on Your Feet": "needs primitive: stand from prone as an immediate action",
+    "feat|Complete_Adventurer|Bh FIGHTING": "needs primitive: two-weapon fighting",
+    "feat|PHB2|DEADEYE SHOT": "needs primitive: readied ranged attack when an ally hits",
+    "feat|Complete_Scoundrel|Daring Warrior": "needs primitive: class levels stacking for grace and dodge bonus (sheet totals)",
+    "feat|Complete_Psionic|ECTOPIC FORM": "needs primitive: astral construct ectopic forms",
+    "feat|Complete_Psionic|Ectopic Form (Emerald Gyre)": "needs primitive: astral construct ectopic forms (improved grab)",
+    "feat|Complete_Psionic|Ectopic Form (Iridescent Serpent)": "needs primitive: astral construct ectopic forms (energy resistance)",
+    "feat|Complete_Psionic|ELAN RESILIENCE, ENHANCED": "needs primitive: power points spent to reduce incoming damage",
+    "feat|Complete_Psionic|ELEMENTAL ENVOY": "needs primitive: companion or summoned creature (psicrystal envoy)",
+    "feat|Complete_Divine|ELEMENTAL HEALING": "needs primitive: area healing of creatures of one elemental subtype",
+    "feat|Complete_Adventurer|EXPERT TACTICIAN": "needs primitive: attack of opportunity trigger",
+    "feat|Complete_Warrior|FLICK OF THE WRIST": "needs primitive: foe flat-footed on the attack after a quick draw",
+    "feat|Races_of_the_Wild|OPTIONS": "needs primitive: foe flat-footed on the attack after a quick draw",
+    "feat|Expanded_Psionics_Handbook|FOCUSED SUNDER": "needs primitive: psionic focus state; sunder and object hardness",
+    "feat|Complete_Scoundrel|False Theurgy": "needs primitive: spell identification and counterspelling",
+    "feat|Complete_Psionic|GREATER": "needs primitive: powers known (sheet total)",
+    "feat|PHB2|HINDERING OPPORTUNIST": "needs primitive: attack of opportunity trigger; aid another",
+    "feat|Complete_Warrior|IMPROVED BUCKLER DEFENSE": "needs primitive: two-weapon fighting (buckler AC kept)",
+    "feat|SRD 3.5|Improved Counterspell": "needs primitive: counterspelling",
+    "feat|Complete_Warrior|LIGHTNING MACE": "needs primitive: extra attack on a threat roll (two light maces)",
+    "feat|Complete_Psionic|LURK MASTER": "needs primitive: lurk augment class feature",
+    "feat|Complete_Psionic|MIND EMPOWERMENT": "needs primitive: psychic strike damage stored after dropping a foe",
+    "feat|PHB2|OVERWHELMING ASSAULT": "needs primitive: bonus when a designated adjacent foe did not attack you",
+    "feat|Complete_Arcane|PIERCE MAGICAL CONCEALMENT": "needs primitive: ignore magical concealment only; caster level -4",
+    "feat|Complete_Arcane|PIERCE MAGICAL PROTECTION": "needs primitive: attack ignoring spell AC bonuses, dispelling them",
+    "feat|Complete_Divine|PROFANE BOOST": "needs primitive: aura maximizing inflict spells cast on creatures in it",
+    "feat|Complete_Divine|SACRED BOOST": "needs primitive: aura maximizing cure spells cast on creatures in it",
+    "feat|Complete_Divine|SACRED HEALING": "needs primitive: fast healing (area grant)",
+    "feat|PHB2|RAPID BLITZ": "needs primitive: Spring Attack against several targets",
+    "feat|Complete_Warrior|SHARP-SHOOTING": "needs primitive: cover AC modifier",
+    "feat|PHB2|SHORT HAFT": "needs primitive: reach weapons threatening adjacent squares",
+})
+del G["feat|Complete_Psionic|FAVORED IN GUILD"]
