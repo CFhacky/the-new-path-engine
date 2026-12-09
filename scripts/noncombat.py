@@ -45,7 +45,7 @@ RECORD_KEYS = {"name", "family", "edition", "book", "page", "category", "verdict
 TEXT_KEYS = {"export", "family", "book", "name", "sha256"}
 CATEGORIES = ("utility", "divination", "information", "social", "knowledge", "technical",
               "test_modifier", "sensory", "movement", "proficiency", "background", "descriptive",
-              "item")
+              "item", "table_resolved")
 TIMING = ("casting_time", "range", "area", "target", "effect", "duration", "saving_throw",
           "spell_resistance")
 SENSES = ("darkvision", "low-light vision", "see invisibility", "true seeing", "see in darkness",
