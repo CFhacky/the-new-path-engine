@@ -144,6 +144,9 @@ def rule_entry(row):
         elif name in translate.ARMOR:
             entry["armor"] = copy.deepcopy(translate.ARMOR[name])
             entry["params"] = ["grade"] if "grades" in entry["armor"] else []
+        elif name in translate.HEALS:
+            entry["heal"] = copy.deepcopy(translate.HEALS[name])
+            entry["params"] = []
         elif name in translate.CASTS:
             entry["casts"] = copy.deepcopy(translate.CASTS[name])
             entry["casts"]["translation"] = copy.deepcopy(translate.SPELLS[entry["casts"]["spell"]])
@@ -617,7 +620,8 @@ def compile_item(name, *, st=10, attack=0, usage=None, energy=None, grade=None, 
     """({label: rule}, receipt) for a translated GURPS 3e magic item: a weapon
     (the base weapon's GCS damage, or the thrust/swing damage the text states,
     at the wielder's ST plus Might, plus Puissance), a shield's PD as a
-    defense modifier for the encounter, or a translated spell it casts."""
+    defense modifier for the encounter, a stated amount of healing, or a
+    translated spell it casts."""
     k, entry = _rule_entry("gurps3e_item", name, book)
     if "gap" in entry:
         raise Unsupported(entry["gap"])
@@ -658,6 +662,15 @@ def compile_item(name, *, st=10, attack=0, usage=None, energy=None, grade=None, 
                        omitted=list(spec.get("omitted", [])))
         if "grade" in spec:
             receipt["grade"] = spec["grade"]
+        return {row_name: rule}, receipt
+    if "heal" in entry:
+        # An item that heals a stated amount: one heal effect, a main action.
+        spec = entry["heal"]
+        rule = dict(time="main", effects=[dict(op="heal", value=spec["value"])])
+        validate_rule(rule)
+        receipt = dict(source=f"{book_name} (Codex export sha256 {entry['sha256']})",
+                       sha256=entry["sha256"], name=row_name, heal=spec["value"],
+                       omitted=list(spec.get("omitted", [])))
         return {row_name: rule}, receipt
     if "defense" in entry:
         spec = entry["defense"]

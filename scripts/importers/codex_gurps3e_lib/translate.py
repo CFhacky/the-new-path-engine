@@ -1284,3 +1284,195 @@ def resisted_gap(name, fields):
 
 def item_gap(name):
     return ITEM_GAPS.get(name, "source: no combat rule in the text (utility or plot item)")
+
+
+# Corpus-translator batch 4 (magic items the non-combat screen sent back for a
+# combat re-check, Erindir's Endless Path to One Size Fits All Ring, read in
+# the full-text Codex export). Weapons on a named base or stated damage join
+# WEAPONS; a stated healing amount joins HEALS; the rest name what they do or
+# the primitive they need.
+WEAPONS.update({
+    "Halitosis Tankard": dict(modes=[dict(usage="Swung", st="sw", base="1", type="cr")],
+                              puissance=0,
+                              omitted=["foul breath for 4d minutes after a drink: each creature "
+                                       "adjacent rolls HT every turn (HT-3 in the same hex) or "
+                                       "faints, else -2 ST and DX for 1d minutes (needs "
+                                       "primitive: aura forcing a roll each turn)"]),
+    "Il Botte Segrette": dict(base="Thrusting Broadsword", puissance=0,
+                              omitted=["usable with Fencing skill (Graceful Weapon 2 variant: "
+                                       "weight class lowered; fold into attack)"]),
+    "Knifeman's Sleeves": dict(base="Dagger", usage="Thrown", puissance=0,
+                               omitted=["the sleeves produce throwing daggers (rate not stated)",
+                                        "the export cuts the text; its end (Cornucopia variant, "
+                                        "$100,000/pair) was read in the Magic Items 1 OCR"]),
+    "Maelstrom": dict(base="Bastard Sword", puissance=0, accuracy=3,
+                      omitted=["+3 is to effective skill, as Accuracy", "+1 to parry",
+                               "opponents' defenses at -2 (needs primitive: defender penalty)",
+                               "Fright Check display (needs primitive: fright check)",
+                               "1 fatigue per turn, regained after the battle",
+                               "a scimitar with no point: swing only"]),
+})
+
+# Items whose fight rule is a stated amount of healing (abilities ``heal``).
+HEALS = {
+    "Healing Grass": dict(value="1d6", omitted=["once per day", "chewed fresh, smoked dried, "
+                                                "or drunk as a tea made out of the fight",
+                                                "does not cure disease"]),
+}
+
+STORM = "needs primitive: weapon usable only in an electrical storm"
+ITEM_GAPS.update({
+    "Erindir's Endless Path": _nc("a ribbon path over any terrain; the ribbon's own PD 4"),
+    "Everfull Pipe": _nc("a self-filling, self-lighting pipe"),
+    "Faerie Shoes": ("needs primitive: size change (the carrier shrinks to 12 in.; Create Object, "
+                     "Create Food, Banquet, Independence and free Invisibility while worn)"),
+    "Faithful Feather Duster": _nc("an animated duster that cleans a room"),
+    "Falyang’s Fertilizer": ("needs primitive: healing only for plant creatures (2d; GURPS "
+                             "creatures carry no creature type)"),
+    "Fencing Satchel": _nc("a thieves' guild gate that swaps goods for cash"),
+    "Fertility Talisman": _nc("pregnancy on 1-5 on 1d"),
+    "Fever Cloths": _nc("+3 to recovery from fevers and to HT against heat stroke"),
+    "Fleabag": _nc("an itching curse on a thief, HT roll hourly"),
+    "Flossbond": ("needs primitive: binding attack (ST 30 bonds wrapped on by hand; the bonds' "
+                  "PD 3, DR 5, 20 HP)"),
+    "Flying Carpets and Brooms": ("needs primitive: flight (two riders; a DX roll each turn to "
+                                  "stay on while fighting)"),
+    "Forger's Quill": _nc("+4 to Forgery"),
+    "Fortifier": _nc("+1 to +3 to HT rolls to recover from injury, poison or disease"),
+    "Fouling Stone": attribute_gap("1d each of ST, DX and HT lost on drinking fouled water "
+                                   "unless HT"),
+    "Fragmentation Suit": ("needs primitive: burst when the armor is struck (broken links: 1d "
+                           "cutting to each in a 60-degree fan, 5 hexes; no PD or DR stated)"),
+    "Funhouse Mirror": _nc("transforms a viewer's appearance (HT to resist)"),
+    "Ganymede's Cup": ("needs primitive: random effect table (on 3-4, 1d: fatigue and HP 1d, "
+                       "Luck, Charisma +3, +3 to Combat/Weapon skills for 1d hours, ...)"),
+    "Ghostbane": REPEL_TYPE + " (spirits: Will-4 to come within 6 hexes)",
+    "Ghostmail": "needs primitive: insubstantial state (Ethereal Body; +4 to resist spells)",
+    "Glass Armor": "source: DR given relative to steel plate (PD and DR not stated)",
+    "Glasses of Inversion": _nc("+5 to Gambling; sees the far side of objects"),
+    "Glitterguard": ("needs primitive: parry-only bonus and unlimited parries per turn (+6 to "
+                     "parry; the blade will not cut or stab the living; +10 fatigue)"),
+    "Glitterstones": _nc("an aura-colored glow"),
+    "Glutton's Mint": ("needs primitive: ingested trap (HT-5 or explode, 1d-3 to all within 3 "
+                       "hexes; else 6d)"),
+    "Glutton’s Girdle": _nc("induces Gluttony; -4 to Will against food"),
+    "Goldbow": ("needs primitive: removal from the fight (a creature wounded turns to gold "
+                "unless HT-5; a common longbow, 1d+6 uses)"),
+    "Golden Raccoon": _nc("raises the value of jewelry"),
+    "Golem Shield": FRIGHT + " (an opponent who strikes the shield; its PD is not stated)",
+    "Gorgonbane Salve": ("needs primitive: set PD and DR (a stone creature's hide to PD 2, DR "
+                         "cut by two-thirds); undoes Flesh to Stone"),
+    "Grapple Bow": ("source: base bow not named (range and the grapple's thrust ST not "
+                    "stated; -3 to skill)"),
+    "Guitar of Aleric Avery the Songster": ("needs primitive: random effect table (1d songs "
+                                            "over 10 hexes, Will-2 to resist; Calm is "
+                                            "helplessness that ends when struck)"),
+    "Halo of Holiness": _nc("Charisma +2, Voice and Theology +2 for the faithful; 1d to an "
+                            "evil wearer on donning"),
+    "Head Jar": _nc("keeps a severed head alive"),
+    "Healing Glove": _nc("heals a mangled hand placed in it"),
+    "Healing Slumber Bracelet": _nc("72 hours of healing sleep; recovery roll at +3 every "
+                                    "three hours"),
+    "Heartstone": "needs primitive: bleeding (the stone stops HT loss from bleeding)",
+    "Heathrow's Nose": _nc("Discriminatory Smell"),
+    "Hecate's Circle": ("needs primitive: spell skill bonus paid by fatigue after the spell "
+                        "(any +N to spirit spells, 2d fatigue per +1)"),
+    "Hermit’s Beads": _nc("Hide while praying; no food, water or rest for 24 hours"),
+    "Hip Flask": _nc("+1 to +3 reactions; Savoir-Faire"),
+    "Hiram’s Hat": _nc("protection from the sun; everyone calls the wearer Hiram"),
+    "Holy Censer": ("needs primitive: area damage to one creature type (undead: HT-2 or 1 HP a "
+                    "turn; GURPS creatures carry no creature type)"),
+    "Holy Incense": (REPEL_TYPE + " (non-believers: Will-6 to enter 6 hexes); +1 to spells "
+                     "after 90 minutes' prayer"),
+    "Hourglass of Reprieve": ("needs primitive: thrown missile with an area burst (the broken "
+                              "glass: 4d choking smoke over 7 hexes); suspends a curse for an "
+                              "hour"),
+    "Houri’s Veil": _nc("+3 to Sex Appeal"),
+    "Housekeeper's Nightmare": SUMMONED + " (dust-mice swarms: 1d-2, Move 5, 8 hits)",
+    "Hunter’s Horn": "source: summoned animals not specified (large game, or any local beast)",
+    "Hypnosis Medallion": (DAZE + " (onlookers stare unless Will, rolled every five seconds; "
+                           "Hypnosis at IQ+4)"),
+    "Icon of Divine Guidance": _nc("quotes scripture"),
+    "Immunity Ring": _nc("Immunity to Disease"),
+    "Impact Medallion": ("needs primitive: immunity to fast physical attacks (stops anything "
+                         "faster than 10 yd/s; a slow thrust is defended at double active "
+                         "defenses)"),
+    "Implements of Confession": _nc("torture that compels truthful answers"),
+    "Incredible Kite": _nc("a kite that lifts 25 lb.; the kite's own DR 1, HP 3"),
+    "Infinite Ladder": _nc("an extending ladder; the ladder's own PD 1, DR 2, 20 HP"),
+    "Infinite Sleeves": _nc("extending, tearable sleeves"),
+    "Insanity Blots": "needs primitive: mental disadvantage gained on a failed Will roll",
+    "Instant Oasis": _nc("an 8-hour pocket oasis"),
+    "Intoxicating Goblet": attribute_gap("IQ and DX -3, -5, -7 on failed HT-3 rolls per drink"),
+    "Invisible Armor": "source: any armor made invisible (PD and DR are the base armor's)",
+    "Itchy-Finger Gloves": _nc("senses things the wearer wants"),
+    "Ivan's Bell": "needs primitive: penalty to spoken spells (-2 until HT-3, rolled each minute)",
+    "Jack-O-Lantern": _nc("reveals and lets the user speak with spirits"),
+    "Jericho Trumpet": ("needs primitive: damage only to inanimate objects (6d); deafness in a "
+                        "90-degree fan, HT to resist"),
+    "Jonas Blade": ("needs primitive: best-of-three rolls for the wielder and worst-of-two for "
+                    "everyone within 100 ft (a shortsword that cannot thrust)"),
+    "Judas Coat": _nc("the wearer's enemies know where he is; -3 Alertness within 10 hexes"),
+    "Juggernaut Armor": ALT_FORM + " (the user's mind in a Golem body: ST 20, DX 13, PD 3, DR 6)",
+    "Knowing Rose": _nc("detects curses"),
+    "Leash of Obedience": _nc("tames a wild beast of IQ 6 or less"),
+    "Life Clay": SUMMONED + " (clay child: 27 points of ST, DX and HT per pound)",
+    "Life Token": _nc("shows a distant person's condition"),
+    "Lifestone": "needs primitive: stored HP pool that absorbs damage (up to the wearer's HT)",
+    "Lifting Belt": _nc("Encumbrance values times 10; no damage bonus"),
+    "Lightning": STORM + (" (Lightning Staff: 1d-1 per energy up to a GM storm rating; PD 0, "
+                          "DR 1 against the bolt)"),
+    "Lizard King’s Pipe": CONTROL + " (reptiles charmed or put to sleep, resisted by IQ)",
+    "Lullaby Lyre": DAZE + " (sleep for all within 5 hexes, HT to resist; 5 fatigue)",
+    "Lute of Renown": _nc("Musical Instrument (Lute) at 20; crowds gather"),
+    "Mad Nat": attribute_gap("IQ -5 on losing the nut's skill 20 against Will, hourly"),
+    "Mage's Markers": _nc("recolors objects"),
+    "Mage's Seat": _nc("a night of trials that grants Magery or kills"),
+    "Mage-Cat and Mage-Spider": _nc("vermin-hunting automata"),
+    "Magic Collector's Cards": "source: the cards' spells are random (not stated)",
+    "Magical McGuffin": _nc("attracts trouble and thieves"),
+    "Magical Purge": "needs primitive: area dispel of spells (Dispel Magic, radius 1 to 5 hexes)",
+    "Magical Top Hat": _nc("conjures small domestic animals"),
+    "Mana Conduit": _nc("carries spells through a conduit"),
+    "Mana Manipulator": ("needs primitive: missile spell damage and range doubled (Power Lens); "
+                         "Steal Spell at 20; the hand's PD 6, DR 20"),
+    "Mana Vortex": "needs primitive: no-mana zone (no spell can be cast inside)",
+    "Mapmaker": _nc("draws a map of the area"),
+    "Martial Bagpipes": attribute_gap("ST, DX and HT +2 for allies within 10 hexes"),
+    "Medal of Valor": FRIGHT + " (Fearlessness +6; immune to Fear, Panic and Terror)",
+    "Midas Glove": ("needs primitive: removal from the fight (a being touched turns to fool's "
+                    "gold, resisted as Flesh to Stone; 10 energy per living touch)"),
+    "Military Trumpet": CONTROL + " (allies in a 60-degree fan charge, retreat or sleep; Will-1)",
+    "Mind Exchanger": _nc("swaps two creatures' minds (Will-3 to negate)"),
+    "Minister’s Monocle": CONTROL + " (Mass Suggestion: Contest of Fast-Talk against Will)",
+    "Miraculous Tickets": _nc("entry to a pocket-universe amusement park"),
+    "Mirror of Discernment": _nc("Mage Sight, See Invisible, See Secrets and Know Illusion "
+                                 "through the mirror"),
+    "Mlusion Popper": _nc("dispels illusions it touches at 25; detects illusions"),
+    "Monster Box": ("needs primitive: removal from the fight (the opener is dragged in: Fright "
+                    "Check, then Contests of DX and ST; 7d explosion when destroyed)"),
+    "Moon Staff": CONTROL + " (Loyalty over lycanthropes and vampires by a Contest of Wills)",
+    "Mortal Coil": "needs primitive: no death or consciousness rolls at negative HP",
+    "Mummy Case": _nc("animates a mummy after a year"),
+    "Musical Interlude": ("needs primitive: helplessness of all hearers (Will-5 to tear away; "
+                          "up to 3.5 minutes)"),
+    "Musical Jabot": _nc("compulsive whistling; -2 reactions"),
+    "Nature Amulet": ("needs primitive: immunity by attack material (bare hands, wood and stone "
+                      "weapons, animals, natural elements; not metal weapons or magic)"),
+    "Nemesis Javelin": ("needs primitive: attack that repeats until it hits (13 points, maximum "
+                        "for ST 20; criticals on 3-6)"),
+    "Netstones": "source: net effect by reference to p. B51 (not stated in the text)",
+    "Night Shroud": "needs primitive: doubled darkness penalties against the wearer (to -10)",
+    "Nightbloom": ("needs primitive: damage only against undead (pollen, 1d; GURPS creatures "
+                   "carry no creature type)"),
+    "Niven's Nightglider": _nc("levitation and gliding; +2 Stealth after dark"),
+    "Nosferatu’s Nightmare": ("needs primitive: damage and paralysis only against vampires "
+                              "(GURPS creatures carry no creature type)"),
+    "Nykor’s Instant Cage": ("needs primitive: removal from the fight (a thrown cube cages the "
+                             "target; ST 100 bars)"),
+    "Obedient Rope": _nc("knots and crawls on command; will not harm the living"),
+    "Oblivious Late": "needs primitive: permanent loss of the best skill (IQ roll; skill 25)",
+    "Ocular Patch": _nc("removes Bad Sight or One Eye"),
+    "One Size Fits All Ring": "needs primitive: size change (the wearer shrinks to 1 in.: ST "
+                              "under 1, 1 HP)",
+})
