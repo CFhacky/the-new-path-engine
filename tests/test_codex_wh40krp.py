@@ -306,6 +306,43 @@ class HandRead(unittest.TestCase):
         self.assertTrue(translate.verdict("wh40krp_psychic", "Deathwatch — Core Rulebook",
                                           "Mind Probe").startswith("source: no combat rule"))
 
+    def test_batch_six_rows(self):
+        dh = "Dark Heresy — Core Rulebook (WH40K Roleplay)"
+        rt = "Rogue Trader — Core Rulebook (WH40K Roleplay)"
+        # Seal Wounds: 1d10 + WP Bonus Damage removed (x 5 HP), another roll
+        # per 5 points of Overbleed.
+        rule, _ = c.compile_entry("wh40krp_psychic", "Seal Wounds", dh, pr=3, wpb=4)
+        roll = rule["effects"][0]
+        self.assertEqual((roll["threshold"], roll["step"]), (10, 5))
+        self.assertEqual([t["effects"][0]["value"] for t in roll["degrees"][:3]],
+                         ["5d10+20", "10d10+40", "15d10+60"])
+        # Telekinetic Crush: Opposed Willpower against Toughness, 1d10 + 2 per
+        # Psy Rating Impact (doubled), 10 m x Psy Rating.
+        rule, receipt = c.compile_entry("wh40krp_psychic", "Telekinetic Crush", rt, pr=3)
+        test = rule["effects"][0]
+        self.assertEqual(test["opposed"], {"stat": "t"})
+        self.assertEqual(test["effects"][0]["value"], "2d10+12")
+        self.assertIn("grappling", receipt["omitted"][0])
+        # Unnatural Healing: a Challenging Focus Power Test heals 1d10 + PR.
+        rule, _ = c.compile_entry("wh40krp_psychic", "Unnatural Healing",
+                                  "Black Crusade — Tome of Fate (WH40K Roleplay)", pr=4)
+        self.assertEqual(rule["effects"][0]["modifier"], 20)
+        self.assertEqual(rule["effects"][0]["effects"][0], {"op": "heal", "value": "5d10+20"})
+        # Time Distortion: -20 to hit the sorcerer (+4 AC) and a 50% miss.
+        rule, _ = c.compile_entry("wh40krp_psychic", "Time Distortion",
+                                  "Dark Heresy — Disciples of the Dark Gods (WH40K Roleplay)",
+                                  pr=3, wpb=4)
+        self.assertEqual([(e["stat"], e["value"]) for e in rule["effects"][0]["effects"]],
+                         [("ac", 4), ("concealment", 50)])
+        # Walking the Path: +10 to WS and BS Tests (attacks and Parry).
+        rule, _ = c.compile_entry("wh40krp_psychic", "Walking the Path", rt, pr=3)
+        self.assertEqual([(e["stat"], e["value"]) for e in rule["effects"][0]["effects"]],
+                         [("accuracy", 2), ("defense", 1)])
+        self.assertTrue(translate.verdict("wh40krp_psychic", "Only War", "Shockwave")
+                        .startswith(translate.BLAST_DODGE))
+        self.assertTrue(translate.verdict("wh40krp_psychic", "Dark Heresy — Core Rulebook",
+                                          "Torch").startswith("source: no combat rule"))
+
 
 class Weapons(unittest.TestCase):
     def test_lasgun(self):
