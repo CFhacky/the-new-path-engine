@@ -39,8 +39,8 @@ of 8 December 2026 (13:33).
 | Family | Rows | Converted before | Converted after | Gaps |
 |---|---:|---:|---:|---:|
 | dnd5e_creature | 517 | 19 (dnd5e.py, SRD 5.1) | 454 (19 + 435) | 63 |
-| dnd5e_item | 575 | 0 | 128 | 447 |
-| dnd5e_spell | 102 | 0 | 15 | 87 |
+| dnd5e_item | 575 | 0 | 134 | 441 |
+| dnd5e_spell | 102 | 0 | 16 | 86 |
 | ad2e_psionic | 150 | 0 | 5 | 145 |
 | ad2e_spell | 72 | 0 | 3 | 69 |
 | dnd4e_creature | 64 (registry only) | 0 | 0 | 64 |
@@ -130,24 +130,48 @@ Bow of Melodies stays blocked on damaged OCR. Seven rows given a no-combat
 verdict here are held by `noncombat.py` on another converter's verdict or a
 combat word in the text; three are recorded as non-combat.
 
+## Corpus-translator batch 4 (9 December 2026)
+
+The next 120 rows in rank order, each re-read in full: **7 converted, 9
+non-combat, 104 blocked** with a precise gap. Converted (items 134, was 128;
+spells 16, was 15): the Infernal Pocket Watch (+2 `initiative`), the
+Kaleidoscope Shooter (3 charges: 2d12 psychic, half on a DC 15 Wisdom save;
+the stun is left out), Matalotok (a warhammer whose every hit bursts for 3d6
+cold within 30 feet, an `on_hit` energy effect), the Reveler's Concertina
+(+2 `spell_dc`), the cursed +1 shield of The Book of Many Things (its fixed-1
+initiative curse is listed as omitted), the Steelsilk Mantle (a once-a-day
+reaction: half cover, +2 AC, against the triggering attack) and the Cursed
+Ground spell (a 10-foot `area` on a visible enemy: 2d6 necrotic, +1d6 per slot
+above 2nd, to each enemy starting its turn inside unless it makes a
+Constitution save). Gaps that said "no combat effect" for rows that petrify,
+blind, restrain, paralyse, frighten or incapacitate now name the 5e
+condition; others now name a random effect table, a fixed initiative die, a
+barrier against creature types, a polymorph of another creature, an
+imprisonment item, a buff on another creature, or a missing save DC (the
+Wheel of Burning). Damage auras (Blight Aura, Flame Wreath) stay blocked: an
+`area` stays where it was cast, and these move with the caster. The Rod of
+Hellish Flames text is merged with the next item in both the OCR and the PDF
+text layer; its readable part needs halving resistance and a spell cast from
+the rod, so it stays blocked.
+
 ## Top gaps
 
 `python scripts/importers/codex_other_editions.py --gaps` lists all of them.
 
 | Rows | Reason |
 |---:|---|
-| 343 | source: no combat effect |
-| 62 | needs primitive: casting a spell from an item |
-| 52 | needs primitive: advantage or disadvantage |
+| 295 | source: no combat effect |
 | 39 | needs primitive: 2e psionic combat (contact, attack and defense modes) |
-| 31 | needs primitive: halving damage resistance |
-| 30 | source: ability scores not in the row (OCR lost the score line) |
+| 30 | source: ability scores not in the row |
+| 27 | needs primitive: advantage or disadvantage |
 | 27 | needs primitive: attack damage type necrotic |
-| 17 | needs primitive: damage rider on own weapon attacks |
-| 11 | source: summoned creature's stat block is not in the entry |
+| 25 | needs primitive: casting a spell from an item |
+| 15 | needs primitive: damage rider on own weapon attacks |
+| 15 | needs primitive: halving damage resistance |
 | 10 | needs primitive: summoned ally scaled by spell level |
 | 8 | needs primitive: conjured weapon over a duration |
 | 8 | needs primitive: frightened condition |
+| 7 | source: summoned creature's stat block is not in the entry |
 
 Converted creatures still list what their cards leave out (special
 abilities, legendary actions, reactions, halving resistances); a "Recharge

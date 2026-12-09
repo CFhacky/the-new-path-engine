@@ -64,7 +64,7 @@ T = {
                 "whirlwind breath knockdown and push", "Blindsight", "Whispering Wind"]),
     "Otiax": ({"Concealing Mist": passive(concealment=20)},
               ["Air Blast", "Open Portal", "Unlock"]),
-    "Aym": gap(G_NATURAL), "Leraje": gap(G_FEATS), "Naberius": gap(G_UTILITY),
+    "Aym": gap(G_NATURAL), "Leraje": gap(G_FEATS), "Naberius": gap("needs primitive: command (a one-word compulsion on a living creature within 30 ft., Will negates; suggestion from binder level 14), once per 5 rounds; and ability damage healing of 1 point per round"),
     "Ronove": gap(G_MOVE), "Haagenti": gap(G_CONFUSION), "Malphas": gap(G_CONDITIONAL),
     "Savnok": gap(G_DR), "Andromalius": gap(G_CONDITIONAL), "Karsus": gap(G_UTILITY),
     "Paimon": gap(G_ABILITY), "Agares": gap(G_CONDITIONAL), "Andras": gap(G_SUMMON),

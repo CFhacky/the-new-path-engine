@@ -73445,6 +73445,172 @@
   },
   "params": []
  },
+ "creature|Monsters of the Planes (3pp)|Arrowhawk": {
+  "sha256": "ff51d018b9e56d1e32029b5ee8b7b9ebef68aded86c3a3b5913c347d0dd0eb66",
+  "rule": {
+   "name": "Arrowhawk",
+   "system": "35",
+   "hp": 44,
+   "ac": 16,
+   "touch": 13,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 3,
+   "bab": 6,
+   "saves": {
+    "fort": 3,
+    "ref": 5,
+    "will": 3
+   },
+   "attributes": {
+    "str": 12,
+    "dex": 16,
+    "con": 12,
+    "int": 4,
+    "wis": 12,
+    "cha": 8
+   },
+   "hd": 8,
+   "abilities": {
+    "Bite": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 9,
+       "dice": "1d8",
+       "bonus": 3,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural"
+      }
+     ]
+    },
+    "Electricity Ray": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 9,
+       "dice": "3d6",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 2,
+       "damage_kind": "electricity",
+       "ranged": true,
+       "max_range": 320
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "5e-format block: BAB, saves, touch AC and initiative follow the 5e import's idioms (scripts/importers/dnd5e.py)",
+    "condition immunities: poisoned",
+    "Multiattack: not in a fixed form (or a choice)",
+    "special ability: Aerial Acrobatics",
+    "special ability: Silent Stalkers",
+    "special ability: Prized Poison",
+    "fly speed 50 ft.",
+    "alignment: the block names no single alignment"
+   ],
+   "resistance": {
+    "electricity": "immune"
+   }
+  },
+  "actor": {
+   "speed": 50
+  },
+  "params": [],
+  "repair": {
+   "sha256": "7bd48dce2322e0e21c95d4813aa3ad284e846cd2171395c96b1b141c55c4b92f",
+   "source": "hand correction (OCR 'flly' in the Speed line read as fly; the same misprint is in the scan); checked against _text/D&D 3.5e/Monsters and Fiends/Monsters of the Planes (3pp).md line 1151"
+  }
+ },
+ "creature|Monsters of the Planes (3pp)|Ash Elemental": {
+  "sha256": "4c2e2f4ed7d700f02bcc7605e2a327f41fa96543da60c115c9417c4b81548d1b",
+  "rule": {
+   "name": "Ash Elemental",
+   "system": "35",
+   "hp": 102,
+   "ac": 14,
+   "touch": 14,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 4,
+   "bab": 9,
+   "saves": {
+    "fort": 7,
+    "ref": 8,
+    "will": 4
+   },
+   "attributes": {
+    "str": 10,
+    "dex": 18,
+    "con": 16,
+    "int": 6,
+    "wis": 10,
+    "cha": 7
+   },
+   "hd": 12,
+   "abilities": {
+    "Slam": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 13,
+       "dice": "2d8",
+       "bonus": 4,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural"
+      }
+     ]
+    },
+    "Multiattack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 13,
+       "dice": "2d8",
+       "bonus": 4,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "5e-format block: BAB, saves, touch AC and initiative follow the 5e import's idioms (scripts/importers/dnd5e.py)",
+    "damage resistances: lightning; bludgeoning, piercing, and",
+    "condition immunities: exhaustion, grappled, paralyzed, petrified,",
+    "special ability: Ash Form",
+    "special ability: Fumes",
+    "fly speed 50 ft."
+   ],
+   "resistance": {
+    "fire": "immune"
+   },
+   "alignment": "true_neutral"
+  },
+  "actor": {
+   "speed": 50
+  },
+  "params": [],
+  "repair": {
+   "sha256": "c2874ed78f6e4bbd57734250ec72d1923091b728aa06a6f8757d63bb507c9f8f",
+   "source": "hand correction (OCR 'f.t' in the Speed line read as ft.; the same misprint is in the scan); checked against _text/D&D 3.5e/Monsters and Fiends/Monsters of the Planes (3pp).md line 5267"
+  }
+ },
  "creature|Monsters of the Planes (3pp)|Astral Stalker": {
   "sha256": "5daddc27719434110f319dfb7fec065468c2b2e807a83a4ae9ad08990400ddef",
   "rule": {
@@ -81442,6 +81608,103 @@
    "reach": 15
   },
   "params": []
+ },
+ "creature|Monsters of the Planes (3pp)|Warwraith": {
+  "sha256": "3fee8ffe88540cceee50056070bbd33f5b471b100137e0c19e1666b23c9dba1e",
+  "rule": {
+   "name": "Warwraith",
+   "system": "35",
+   "hp": 136,
+   "ac": 14,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 2,
+   "bab": 8,
+   "saves": {
+    "fort": 9,
+    "ref": 7,
+    "will": 4
+   },
+   "attributes": {
+    "str": 22,
+    "dex": 15,
+    "con": 19,
+    "int": 7,
+    "wis": 8,
+    "cha": 14
+   },
+   "hd": 16,
+   "abilities": {
+    "Spectral Blade": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 15,
+       "dice": "2d6",
+       "bonus": 6,
+       "critical": 20,
+       "multiplier": 2,
+       "riders": [
+        {
+         "kind": "necrotic",
+         "value": "6d8"
+        }
+       ]
+      }
+     ]
+    },
+    "Multiattack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 15,
+       "dice": "2d6",
+       "bonus": 6,
+       "critical": 20,
+       "multiplier": 2,
+       "riders": [
+        {
+         "kind": "necrotic",
+         "value": "6d8"
+        }
+       ],
+       "offsets": [
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "5e-format block: BAB, saves, touch AC and initiative follow the 5e import's idioms (scripts/importers/dnd5e.py)",
+    "damage resistances: acid, cold, lightning, thunder; bludgeoning,",
+    "condition immunities: charmed, exhaustion, grappled, paralyzed,",
+    "Spectral Blade: save rider on the attack",
+    "special ability: Berserk Frenzy",
+    "special ability: Incorporeal Movement",
+    "special ability: Clan and High Clan",
+    "special ability: Egg Sac Hosts",
+    "fly speed 60 ft."
+   ],
+   "resistance": {
+    "fire": "immune"
+   },
+   "alignment": "lawful_evil"
+  },
+  "actor": {
+   "speed": 60
+  },
+  "params": [],
+  "repair": {
+   "sha256": "f31200e5ec98bd00544b9c4ff11d03e925a8c9e71fdc133621b7ca476920e2af",
+   "source": "hand correction (OCR 'f.t' in the Speed line read as ft.; the same misprint is in the scan); checked against _text/D&D 3.5e/Monsters and Fiends/Monsters of the Planes (3pp).md line 18014"
+  }
  },
  "creature|Monsters of the Planes (3pp)|Wrack Shambler": {
   "sha256": "e7101d3b209dc2a15a3bc2c6720613cad7d0c4f7b5482ab255bf522d913a368f",

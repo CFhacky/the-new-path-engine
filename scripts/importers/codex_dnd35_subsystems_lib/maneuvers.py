@@ -8,7 +8,7 @@ ranged attack bonus (ranged). A value is either a rule, a Gap, or a
 """
 
 from .dsl import (boost, check, counter_ac, counter_replace_ac, dazed, dazzled, dot, energy, gap,
-                  heal, hit, mod, ray, stance, strike, stunned, trip)
+                  heal, hit, melee_touch, mod, ray, stance, strike, stunned, trip)
 
 G_ABILITY = "needs primitive: ability damage or drain"
 G_NEGLEVEL = "needs primitive: negative levels"
@@ -38,7 +38,7 @@ CHARGE = mod("ac", -2, until="start", group="charge.ac")   # PH 154: -2 AC until
 
 M = {
     "Absolute Steel Stance": gap(G_MOVE),
-    "Adamantine Bones": gap(G_DR),
+    "Adamantine Bones": gap("needs primitive: DR bypass (damage reduction 20/adamantine for 1 round when the attack hits; the DR-bypass ruling is pending)"),
     "Adamantine Hurricane": (strike(hit(acc=4, offsets=[0, 0])),
                              ["every adjacent foe: one foe in a duel"]),
     "Ancient Mountain Hammer": (strike(hit(extra="12d6")), ["overcomes DR and hardness"]),
@@ -115,7 +115,9 @@ M = {
     "Feral Death Blow": gap(G_CHECK_AC),
     "Fiery Assault": gap("needs primitive: stance adding typed damage dice to attacks"),
     "Finishing Move": gap("needs primitive: damage conditioned on the target's remaining hit points"),
-    "Fire Riposte": gap(G_TRIGGER),
+    "Fire Riposte": (dict(time="hurt", prepared=True, melee_trigger=True,
+                          effects=[melee_touch("4d6", "fire")]),
+                     ["only a melee or natural weapon hit triggers it (any melee hit in the engine)"]),
     "Firesnake": strike(energy("6d6", "fire", save="ref", dc="{14+wis}", half=True, max_range=60)),
     "Five-Shadow Creeping Ice Enervation Strike": gap(G_ABILITY),
     "Flame’s Blessing": gap("needs primitive: energy resistance as an effect"),

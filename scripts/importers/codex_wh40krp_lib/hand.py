@@ -222,6 +222,16 @@ HAND[K + "black crusade core rulebook|renkard copax"] = dict(
     source="PDF page 392 (text layer)", omitted=["psychic powers and ensorcelled ward not applied"],
     stats=dict(weapons=[weapon("Staff of Office", 1, 10, 2, "E", 0, qualities=["balanced", "primitive"])]))
 
+# Black Crusade core p.362 (PDF word positions): the characteristic row
+# prints "3 8" under Per and "3 3" under Fel; each pair sits under one column
+# label (x 177-184 under Per at 178, 218-229 under Fel at 222), so Per 38,
+# WP 49, Fel 33. Reinforced Robes cover all but the Head.
+HAND[K + "black crusade core rulebook|cursed oracle"] = dict(
+    source="PDF page 362 (word positions under the column labels)",
+    omitted=["psychic powers (Doombolt, Precognition, Precognitive Dodge, Glimpse) not applied"],
+    stats=dict(characteristics=dict(ws=28, bs=34, s=38, t=36, ag=35, int=45, per=38, wp=49, fel=33),
+               split_cells=[], armour=3, armour_locations=dict(head=0, arms=3, body=3, legs=3)))
+
 # Adversaries whose block, read by hand, cannot become a card: the precise
 # reason (the reader's own tag would only say what it failed to find).
 BLOCKED = {
