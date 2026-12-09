@@ -199,6 +199,21 @@ def _metamagic(result, receipt, casting, feats, slot, base):
     alterations, increase, pools, names = [], 0, {}, []
     for spec in feats:
         spec = {"feat": spec} if isinstance(spec, str) else dict(spec)
+        if "rod" in spec:
+            # A metamagic rod or item (codex_dnd35_items): no slot increase,
+            # one daily use, and only on spells up to its level.
+            from . import codex_dnd35_items
+            rod = spec.pop("rod")
+            if set(spec) - {"book"}:
+                raise ValueError("a metamagic rod takes only rod and book")
+            alteration, top, cost, _ = codex_dnd35_items.metamagic(rod, spec.get("book"))
+            if base > top:
+                raise ValueError(f"{rod} alters spells of level {top} or lower, not {base}")
+            alterations.append(alteration)
+            for pool, n in cost.items():
+                pools[pool] = pools.get(pool, 0) + n
+            names.append(rod)
+            continue
         feat = spec.pop("feat")
         alteration, cost, extra = codex_dnd35_feat.metamagic(feat, spec.pop("book", None), **spec)
         alterations.append(alteration)

@@ -301,7 +301,8 @@ def creature_card(entry):
     s = entry["stats"]
     ch = s["characteristics"]
     if s.get("wounds") is None:
-        raise Unsupported("source: no Wounds in the stat block")
+        why = NO_WOUNDS.get(row_key("wh40krp_adversary", entry.get("book") or "", entry.get("name") or ""))
+        raise Unsupported(why or "source: no Wounds in the stat block")
     if set(s.get("split_cells") or ()) - {"fel"}:
         raise Unsupported("source: characteristic row split in the export")
     if ch.get("t") is None:
@@ -396,6 +397,9 @@ def creature_card(entry):
     parry_value = idioms.defense(parry) if parry is not None else None
     if s.get("move") is None:
         omitted.append("movement: not stated, speed 30 ft")
+    if any(s["unnatural"].get(k) for k in ("s", "t")):
+        omitted.append("Unnatural Strength or Toughness: a changed characteristic moves its "
+                       "bonus by the tens digit only")
     move = idioms.speed(s["move"][1]) if s.get("move") else 30
     card = {
         "name": entry["name"],
@@ -422,6 +426,9 @@ def creature_card(entry):
         "bab": max(r["effects"][0]["accuracy"] for r in abilities.values()),
         "saves": dict(fort=idioms.save(ch["t"]), ref=idioms.save(ch.get("ag") or 0),
                       will=idioms.save(ch.get("wp") or 0)),
+        # The block's own d100 characteristics, which a d100 test
+        # (abilities.D100_TEST) rolls against: no idiom touches them.
+        "characteristics": {k: v for k, v in ch.items() if v is not None},
         "abilities": abilities,
         "omitted": omitted + ["talents, traits, psychic powers and special rules not listed "
                               "above are not applied"],
@@ -512,6 +519,37 @@ def build_adversaries(rows, repairs=None):
 
 PDF_FOLDER = _source_repair.SOURCEBOOKS / "Warhammer" / "40K Roleplay"
 
+# Profile boxes whose text layer interleaves with a neighbouring column or
+# box, so reading order cannot recover them: the box's rectangle on the PDF
+# page (1-based page, PDF points), read from the rendered page. The repair is
+# the text inside that rectangle, still checked against the row's own
+# characteristics (_same_creature) before it is stored.
+CLIPS = {
+    "wh40krp_adversary|only war enemies of the imperium|severan dominate lieutenant":
+        (31, (86, 432, 324, 724)),
+    "wh40krp_adversary|only war enemies of the imperium|mekboy": (52, (284, 50, 526, 508)),
+    "wh40krp_adversary|only war enemies of the imperium|ur ghul": (82, (284, 234, 526, 457)),
+    "wh40krp_adversary|only war enemies of the imperium|gargantuan squiggoth":
+        (60, (36, 457, 274, 670)),
+}
+
+# Blocks that print no Wounds at all, checked on the PDF page: the reason the
+# card cannot be built (each needs rules the engine does not have).
+NO_WOUNDS = {
+    "wh40krp_adversary|only war enemies of the imperium|killa kan":
+        "source: vehicle profile (Structural Integrity 8 in place of Wounds, p. 55); "
+        "needs primitive: 40K vehicle damage",
+    "wh40krp_adversary|only war enemies of the imperium|deff dread":
+        "source: vehicle profile (Structural Integrity 25 in place of Wounds, p. 57); "
+        "needs primitive: 40K vehicle damage",
+    "wh40krp_adversary|black crusade tome of fate|mutating tide horde":
+        "source: horde profile (Magnitude 30 in place of Wounds); needs primitive: 40K horde Magnitude",
+    "wh40krp_adversary|black crusade tome of fate|frenzied mob horde":
+        "source: horde profile (Magnitude 30 in place of Wounds); needs primitive: 40K horde Magnitude",
+    "wh40krp_adversary|deathwatch mark of the xenos|irradial cogitator":
+        "source: Wounds printed as a dash",
+}
+
 
 def _book_pdf(book):
     want = re.sub(r"[^a-z0-9]+", " ", book.replace(":", " - ").casefold()).split()
@@ -557,7 +595,9 @@ def _same_creature(fields, text):
             if statblock.number(fields.get(k)) is not None]
     if len(want) < 5:
         return False
-    got = re.findall(r"(?<![\d/])\d{2,3}(?![\d/])", "\n".join(text.split("\n")[:20]))
+    # 30 lines: the Unnatural-characteristic multipliers ("11", "11" above S
+    # and T) are printed on their own lines before the characteristics.
+    got = re.findall(r"(?<![\d/])\d{2,3}(?![\d/])", "\n".join(text.split("\n")[:30]))
     it = iter(got)
     return all(any(g == w for g in it) for w in want)
 
@@ -583,6 +623,21 @@ def repair(export):
             doc = fitz.open(str(pdf))
             docs[pdf] = (doc, [re.sub(r"\s+", " ", p.get_text()).casefold() for p in doc])
         doc, texts = docs[pdf]
+        k = row_key(r["fam"], r["book"], r["name"])
+        if k in CLIPS:
+            page, rect = CLIPS[k]
+            text = doc[page - 1].get_text("text", clip=fitz.Rect(*rect), sort=True).strip()
+            # The box sets Wounds and Total TB flush right on the Movement and
+            # Armour lines; move them to lines of their own after the block so
+            # a wrapped Armour field reads as one field.
+            right = re.findall(r"[ \t]{3,}((?:Wounds|Total TB)\s*:\s*\d+)", text)
+            text = re.sub(r"[ \t]{3,}(?:Wounds|Total TB)\s*:\s*\d+", "", text) + "".join(
+                "\n" + x for x in right)
+            if _same_creature(fields, text) and re.search(r"Wounds\s*:?\s*\d+", text):
+                found[k] = _source_repair.entry(
+                    r["full"], text, f"{_source_repair.relative(pdf)} page {page} (text layer, "
+                    f"profile box {rect})")
+            continue
         name = re.sub(r"\s+", " ", r["name"]).strip().casefold()
         for i, page in enumerate(doc):
             if name not in texts[i]:

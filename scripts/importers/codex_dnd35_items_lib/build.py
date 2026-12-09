@@ -99,9 +99,11 @@ def weapon_rule(reading, spec_weapon, omit):
 
 def worn_rule(bonuses, group, variable=False):
     effects = []
-    for stat, value in bonuses:
+    for stat, value, *kind in bonuses:
         effects.append(dict(op="mod", stat=stat, value="$bonus" if variable else value,
                             until="encounter", group=f"{group}.{stat}"))
+        if kind:
+            effects[-1]["bonus"] = kind[0]
     return dict(time="initial", effects=effects)
 
 
@@ -123,6 +125,8 @@ def property_rule(prop):
 def power_rule(power, pool):
     rule = dict(time=power.get("time", "main"), effects=copy.deepcopy(power["effects"]),
                 cost={pool: 1}, manual=True, adaptive_use=True)
+    if power.get("at_will"):
+        del rule["cost"]
     if power.get("when"):
         rule["when"] = power["when"]
     return rule
@@ -145,11 +149,12 @@ def _replace(obj, old, new, field):
     return obj
 
 
-def spell_rule(spell, cl, dc, pool, charges):
-    """(rule, spell level, converter) through D35E, then PRC8, or Gap."""
+def spell_rule(spell, cl, dc, pool, charges, cost=None):
+    """(rule, spell level, converter) through D35E, then PRC8, then the
+    Codex 3.5 spell table, or Gap. ``cost`` replaces {pool: charges}."""
     sys.path.insert(0, str(ROOT / "scripts"))
     import d35e_import
-    from scripts.importers import prc8_spells
+    from scripts.importers import codex_dnd35_spell, prc8_spells
 
     gaps = []
     entry = d35e_import.records("spells").get(d35e_import.rule_key(spell))
@@ -164,6 +169,21 @@ def spell_rule(spell, cl, dc, pool, charges):
         attempts.append(("PRC8 spells.2da", level, lambda rid=rid, level=level, **kw:
                          prc8_spells.compile_row(rid, cl, spell_level=level, concentration=0,
                                                  cost={pool: charges}, name=spell, **kw)))
+    try:
+        k = codex_dnd35_spell.find(spell)
+    except KeyError:
+        k = None
+    if k is not None and "rule" in codex_dnd35_spell.table()[k]:
+        family, book, name = k.split("|", 2)
+        level = min(codex_dnd35_spell.table()[k].get("spell_level", 1), 9)
+        attempts.append(("Codex 3.5 spell table", level, lambda family=family, book=book, name=name,
+                         level=level, **kw: codex_dnd35_spell.compile_entry(
+                             name, cl, spell_level=level, concentration=0,
+                             cost=cost or {pool: charges}, book=book, family=family, **kw)))
+    if cost:
+        attempts = [(via, level, (lambda fn=fn, **kw: fn(**kw)) if via.startswith("Codex") else
+                     (lambda fn=fn, **kw: _recost(fn(**kw), cost)))
+                    for via, level, fn in attempts]
     for via, level, fn in attempts:
         kwargs = {}
         for _ in range(3):
@@ -176,7 +196,7 @@ def spell_rule(spell, cl, dc, pool, charges):
                     kwargs["attack"] = SENTINEL_ATTACK
                 elif ("save DC" in msg or "requires an explicit save DC" in msg) and "dc" not in kwargs:
                     kwargs["dc"] = dc or SENTINEL_DC
-                elif "does not accept a save DC" in msg and "dc" in kwargs:
+                elif ("does not accept a save DC" in msg or "does not use a save DC" in msg)                         and "dc" in kwargs:
                     kwargs.pop("dc")
                 else:
                     gaps.append(msg)
@@ -200,6 +220,12 @@ def spell_rule(spell, cl, dc, pool, charges):
         rule["adaptive_use"] = True
         return rule, level, via
     raise Gap(gaps[0] if gaps else "source: no converted spell record")
+
+
+def _recost(result, cost):
+    rule, receipt = result
+    rule = dict(rule, cost=dict(cost))
+    return rule, receipt
 
 
 def staff_rules(text, name, omit):
@@ -371,10 +397,10 @@ def compile_row(row, spec):
             bonuses = None
     if bonuses:
         seen, uniq = set(), []
-        for s, v in bonuses:
+        for s, v, *kind in bonuses:
             if s not in seen:
                 seen.add(s)
-                uniq.append((s, v))
+                uniq.append((s, v, *kind))
         rules[name + " (worn)" if rules else name] = worn_rule(uniq, group)
         kinds.append("worn")
 
@@ -390,8 +416,9 @@ def compile_row(row, spec):
                 pool = shared_name
             else:
                 pool = "cx_" + slug(name if len(spec["powers"]) == 1 else f"{name} {label}")
-                pools[pool] = ({"max": power["uses"], "reset": "day"} if power.get("uses")
-                               else {"max": power.get("charges") or 1, "reset": "manual"})
+                if not power.get("at_will"):
+                    pools[pool] = ({"max": power["uses"], "reset": "day"} if power.get("uses")
+                                   else {"max": power.get("charges") or 1, "reset": "manual"})
             rules[label] = power_rule(power, pool)
             for e in rules[label]["effects"]:
                 for v in json.dumps(e).split('"'):
@@ -429,6 +456,68 @@ def compile_row(row, spec):
                         "provoking-magic rule needs casting data a staff does not have)")
             kinds.append("staff")
 
+    # Spells the item casts (spell-from-item): each compiled by the spell
+    # converters at the item's caster level, or at the wielder's when the
+    # text says so ("own": "own" or "max", the higher of the two).
+    needs = []
+    cast = {}
+    if spec.get("spells"):
+        row_cl = spec.get("cl") or _caster_level(text)
+        if not row_cl:
+            raise Gap("source: caster level unreadable")
+        for label, sp in spec["spells"].items():
+            if shared:
+                pool = "cx_" + slug(name)
+                pools.setdefault(pool, {"max": shared["uses"], "reset": "day"} if shared.get("uses")
+                                 else {"max": shared["charges"], "reset": "manual"})
+            else:
+                pool = "cx_" + slug(name if len(spec["spells"]) == 1 else f"{name} {label}")
+                pools[pool] = ({"max": sp["uses"], "reset": "day"} if sp.get("uses")
+                               else {"max": sp.get("charges") or 1, "reset": "manual"})
+            cost = {pool: sp.get("cost", 1)}
+            try:
+                rule, level = item_spell(sp, row_cl, cost)
+            except Gap as exc:
+                if spec.get("partial"):
+                    omit.append(f"{sp['spell']} ({exc})")
+                    pools.pop(pool, None) if not shared else None
+                    continue
+                raise Gap(f"spell {sp['spell']}: {exc}")
+            if sp.get("slot"):
+                # "expending a prepared spell or spell slot of the same level
+                # or higher" (runestaffs: the spell's level, ``slot``: True),
+                # or of a stated level: the sheet's pool for that level.
+                slot = level if sp["slot"] is True else sp["slot"]
+                rule["cost"][f"slot{slot}"] = 1
+                needs.append(f"slot{slot}")
+            if not sp.get("dc") and any(e.get("dc") == f"$dc_{slug(sp['spell'])}"
+                                        for e in _effects_of(rule)):
+                derive[f"dc_{slug(sp['spell'])}"] = ("ability", 10 + level)
+                params.setdefault("ability", POWER_DEFAULTS["ability"])
+            for e in rule["effects"]:
+                for v in json.dumps(e).split('"'):
+                    if v.startswith("$") and v[1:] in POWER_DEFAULTS:
+                        params.setdefault(v[1:], POWER_DEFAULTS[v[1:]])
+            rules[label] = rule
+            cast[label] = {k: v for k, v in sp.items() if k not in ("uses", "charges", "slot")}
+            cast[label]["cl"] = row_cl
+        if not rules:
+            raise Gap("needs converter: none of the item's spells converts (" + omit[0] + ")")
+        if any(c.get("own") for c in cast.values()):
+            params["caster_level"] = row_cl
+        kinds.append("spell")
+
+    # A metamagic rod or item: an alteration a sheet names on a spell entry.
+    metamagic = spec.get("metamagic")
+    if metamagic:
+        pool = "cx_" + slug(name)
+        pools[pool] = {"max": metamagic["uses"], "reset": "day"}
+        out = dict(metamagic=dict(op=metamagic["op"], max_level=metamagic["max_level"], pool=pool),
+                   params={}, derive={}, pools=pools, kind="metamagic", omitted=omit)
+        return out
+
+    params.update(spec.get("params", {}))
+    needs += spec.get("needs", [])
     if not rules:
         raise Gap(triage(text))
     out = dict(rules=rules, params=params, derive={k: list(v) for k, v in derive.items()},
@@ -439,7 +528,43 @@ def compile_row(row, spec):
         out["bonus_range"] = list(spec["worn_range"])
     if cl:
         out["caster_level"] = cl
+    if needs:
+        out["needs"] = sorted(set(needs))
+    if cast and any(c.get("own") for c in cast.values()):
+        out["cast"] = cast
     return out
+
+
+def item_spell(sp, cl, cost):
+    """(rule, spell level) for one spell an item casts at caster level cl:
+    the spell converters' rule with the item's cost, an item's activation
+    time (not the spell's casting time) and the spec's duration override."""
+    rule, level, via = spell_rule(sp["spell"], cl, sp.get("dc"), None, 1, cost=dict(cost))
+    for k in ("seconds", "cast_concentration", "full_round"):
+        rule.pop(k, None)
+    if sp.get("time"):
+        rule["time"] = sp["time"]
+    if sp.get("rounds"):
+        # "as the spell, but with a duration of N rounds"
+        for e in rule["effects"]:
+            if e["op"] == "area" and "rounds" in e:
+                e["rounds"] = sp["rounds"]
+            elif "turns" in e:
+                e["turns"] = sp["rounds"]
+    return rule, level
+
+
+def _caster_level(text):
+    m = re.search(r"(?:CL|Caster Level:?)\s*(\d+)", parse.clean(text))
+    return int(m.group(1)) if m else None
+
+
+def _effects_of(rule):
+    for e in rule["effects"]:
+        yield e
+        for k in ("effects", "on_hit", "contact"):
+            if isinstance(e.get(k), list):
+                yield from _effects_of(dict(effects=e[k]))
 
 
 def main(argv=None):
@@ -478,7 +603,7 @@ def main(argv=None):
         except ValueError as exc:
             entry = dict(entry, gap="engine validation: " + str(exc))
             for f in ("rules", "params", "derive", "pools", "kind", "omitted", "enhancement",
-                      "bonus_range", "caster_level"):
+                      "bonus_range", "caster_level", "needs", "metamagic"):
                 entry.pop(f, None)
         table[k] = entry
     TABLE.parent.mkdir(parents=True, exist_ok=True)
