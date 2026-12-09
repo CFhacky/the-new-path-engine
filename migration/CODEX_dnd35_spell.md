@@ -72,7 +72,7 @@ under `omitted`.
 <!-- generated: python scripts/importers/codex_dnd35_spell.py --markdown -->
 | Family | Rows | Converted | Gap |
 |---|---:|---:|---:|
-| spell | 1753 | 121 | 1632 |
+| spell | 1753 | 126 | 1627 |
 | epic_spell | 64 | 0 | 64 |
 
 | Effect kind | Effects |
@@ -85,6 +85,7 @@ under `omitted`.
 | heal | 6 |
 | energy burst | 6 |
 | energy cone | 5 |
+| energy line | 5 |
 | debuff | 3 |
 | cancel | 1 |
 | dot | 1 |

@@ -290,7 +290,7 @@ TRIAGE = [
     (r"spell resistance|\bSR \d", "needs primitive: spell resistance modifier"),
     (r"resistance to (?:acid|cold|electricity|fire|sonic)|energy resistance|resist energy", "needs primitive: energy resistance modifier"),
     (r"strikes you|struck by|that hits you|hit by an? ", "needs primitive: damage to a creature that strikes the wearer"),
-    (r"\bline\b", "needs primitive: line area"),
+    (r"\bline\b", "needs review: line wording (keyword triage)"),
     (r"paralyz|stunned|dazed|nauseated|blinded|panicked|frightened|shaken|entangled|prone", "needs primitive: condition on the target"),
     (r"summon|conjures? (?:a|an|forth)", "needs primitive: summoned creature"),
     (r"(?:land )?speed|feet per round", "needs primitive: speed modifier"),

@@ -29271,14 +29271,31 @@
        ]
       }
      ]
+    },
+    "Breath weapon": {
+     "time": "main",
+     "needs_sight": true,
+     "effects": [
+      {
+       "op": "energy",
+       "value": "12d6",
+       "kind": "electricity",
+       "target": "other",
+       "save": "ref",
+       "dc": 26,
+       "half": true,
+       "line": 100
+      }
+     ],
+     "recharge": {
+      "rounds": "1d4"
+     }
     }
    },
    "omitted": [
     "climb speed 30 ft.",
     "attack entry: source: attack entry not in stat-block form",
-    "breath weapon: needs primitive: line area",
     "special attack: Augmented critical",
-    "special attack: breath weapon",
     "special attack: electrical aura",
     "special attack: improved grab",
     "special attack: pinning",
@@ -44878,13 +44895,31 @@
        ]
       }
      ]
+    },
+    "Breath weapon": {
+     "time": "main",
+     "needs_sight": true,
+     "cost": {
+      "breath": 1
+     },
+     "effects": [
+      {
+       "op": "energy",
+       "value": "5d4",
+       "kind": "fire",
+       "target": "other",
+       "save": "ref",
+       "dc": 12,
+       "half": true,
+       "line": 30
+      }
+     ]
     }
    },
    "omitted": [
     "fly speed 60 ft.",
     "claws: plus 1dé6 fire",
-    "breath weapon: needs primitive: line area",
-    "special attack: Breath weapon",
+    "breath weapon recharge 3/day is not modelled; used at most once per encounter",
     "special attack: heat",
     "special attack: ignite",
     "special quality: Darkvision 60 ft.",
@@ -44892,6 +44927,12 @@
     "special quality: rise from the ashes",
     "special quality: vulnerability to cold"
    ],
+   "pools": {
+    "breath": {
+     "max": 1,
+     "reset": "encounter"
+    }
+   },
    "resistance": {
     "fire": "immune"
    },
@@ -47712,13 +47753,31 @@
        ]
       }
      ]
+    },
+    "Breath weapon": {
+     "time": "main",
+     "needs_sight": true,
+     "effects": [
+      {
+       "op": "energy",
+       "value": "7d4",
+       "kind": "acid",
+       "target": "other",
+       "save": "ref",
+       "dc": 16,
+       "half": true,
+       "line": 40
+      }
+     ],
+     "recharge": {
+      "rounds": "1d4"
+     }
     }
    },
    "omitted": [
     "+1 short sword: plus poison",
     "+1 composite shortbow: plus poison",
     "+1 composite shortbow: range increment 70 ft. penalties are not modelled",
-    "breath weapon: needs primitive: line area",
     "special attack: Cleave",
     "special attack: Power Attack",
     "special attack: sudden strike +3d6",

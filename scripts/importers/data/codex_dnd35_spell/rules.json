@@ -1568,7 +1568,43 @@
  "spell|Complete Mage|Jet Of Steam": {
   "sha256": "293ef2c00a79680e9489378c9b18ffdb465e9b123e91cc697e382d1f08bcd235",
   "spell_level": 1,
-  "gap": "needs primitive: line area",
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "needs_sight": true,
+   "effects": [
+    {
+     "op": "energy",
+     "value": {
+      "$dice": {
+       "n": {
+        "$per": {
+         "per": 1,
+         "every": 1,
+         "max": 5
+        }
+       },
+       "d": 4
+      }
+     },
+     "kind": "fire",
+     "target": "other",
+     "save": "ref",
+     "dc": "$dc",
+     "half": true,
+     "sr": true,
+     "cl": "$level",
+     "line": 30
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "dc"
+  ],
   "tags": [
    "evocation",
    "water"
@@ -1610,7 +1646,7 @@
  "spell|Complete Mage|Lighting Leap": {
   "sha256": "f108d1f3f838ab5f76c2c93260ffe92a2be241baced2cdb9568f518b49e6e7fb",
   "spell_level": 5,
-  "gap": "needs primitive: line area",
+  "gap": "needs primitive: teleport along the line",
   "tags": [
    "transmutation",
    "electricity"
@@ -5883,7 +5919,7 @@
  "spell|SRD 3.5|Gust of Wind": {
   "sha256": "0275dbe41d9c23e561defd9e71693579939908a0d1f7e39b3273ccc502dd94a6",
   "spell_level": 2,
-  "gap": "needs primitive: line area",
+  "gap": "needs primitive: forced movement and knockdown by creature size",
   "tags": [
    "evocation",
    "air"
@@ -6640,7 +6676,43 @@
  "spell|SRD 3.5|Lightning Bolt": {
   "sha256": "a3e0d9f625caea1054e45b556f0f816266fc5092aed86926613e32105539b8d9",
   "spell_level": 3,
-  "gap": "needs primitive: line area",
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "needs_sight": true,
+   "effects": [
+    {
+     "op": "energy",
+     "value": {
+      "$dice": {
+       "n": {
+        "$per": {
+         "per": 1,
+         "every": 1,
+         "max": 10
+        }
+       },
+       "d": 6
+      }
+     },
+     "kind": "electricity",
+     "target": "other",
+     "save": "ref",
+     "dc": "$dc",
+     "half": true,
+     "sr": true,
+     "cl": "$level",
+     "line": 120
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "dc"
+  ],
   "tags": [
    "evocation",
    "electricity"
@@ -7892,7 +7964,7 @@
  "spell|SRD 3.5|Repel Metal or Stone": {
   "sha256": "b3a1ad66395b591a16ffc63edc89c557fdb94634ce24706198003df5cbd950c1",
   "spell_level": 8,
-  "gap": "needs primitive: line area",
+  "gap": "needs primitive: forced movement of metal or stone objects and their bearers",
   "tags": [
    "abjuration",
    "earth"
@@ -8649,7 +8721,7 @@
  "spell|SRD 3.5|Sunbeam": {
   "sha256": "942d350d7ce8d48f71dd7a40096b49356e5f37503d1ce895453b30c38fe603e5",
   "spell_level": 7,
-  "gap": "needs primitive: line area",
+  "gap": "needs primitive: blindness on a failed save, damage by creature type, beams over rounds",
   "tags": [
    "evocation",
    "light"
@@ -9748,7 +9820,7 @@
  "spell|Spell Compendium|Arc Of Lightning": {
   "sha256": "2e3f4febf7e26b881ee3e68384768aebdfb2e28d4faf77341608902596bff27d",
   "spell_level": 4,
-  "gap": "needs primitive: line area",
+  "gap": "needs primitive: line between two chosen creatures",
   "tags": [
    "conjuration",
    "creation",
@@ -11410,7 +11482,7 @@
  "spell|Spell Compendium|Cyclonic Blast": {
   "sha256": "4886fc4d05169bcc86fe7f471771636e79b17412cd039037af44dece85a84183",
   "spell_level": 5,
-  "gap": "needs primitive: line area",
+  "gap": "needs primitive: bull rush on a failed save",
   "tags": [
    "evocation",
    "air"
@@ -12529,7 +12601,7 @@
  "spell|Spell Compendium|Explosive Cascade": {
   "sha256": "0af40e3d21ab737b4b70dde02a4d50f2a43520062e133d41d83df99fef5ce7e0",
   "spell_level": 4,
-  "gap": "needs primitive: line area",
+  "gap": "needs primitive: area of connected squares along a chosen path",
   "tags": [
    "evocation",
    "fire"
@@ -14456,7 +14528,51 @@
  "spell|Spell Compendium|Junglerazer": {
   "sha256": "95e2e935f4a3a57e08d3ae89acaa23c7e95e364765b098e36ba4ecedb6cb887f",
   "spell_level": 3,
-  "gap": "needs primitive: line area",
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "needs_sight": true,
+   "effects": [
+    {
+     "op": "energy",
+     "value": {
+      "$dice": {
+       "n": {
+        "$per": {
+         "per": 1,
+         "every": 1,
+         "max": 10
+        }
+       },
+       "d": 10
+      }
+     },
+     "kind": "negative",
+     "target": "other",
+     "save": "ref",
+     "dc": "$dc",
+     "half": true,
+     "sr": true,
+     "cl": "$level",
+     "line": 120,
+     "only": {
+      "types": [
+       "animal",
+       "fey",
+       "plant",
+       "vermin"
+      ]
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "dc"
+  ],
   "tags": [
    "necromancy"
   ]
@@ -16017,7 +16133,7 @@
  "spell|Spell Compendium|Rainbow Blast": {
   "sha256": "fd223a397e47298385257c62981e3d7cd378cb25eb4c37f06d9f9d30613c9b25",
   "spell_level": 3,
-  "gap": "needs primitive: line area",
+  "gap": "needs primitive: one save for several energy packets",
   "tags": [
    "evocation",
    "light"
@@ -16522,7 +16638,43 @@
  "spell|Spell Compendium|Resonating Bolt": {
   "sha256": "c2b67e174e578bf40102cf288ae04c7b996372c223bfadd91152782ec7c46653",
   "spell_level": 3,
-  "gap": "needs primitive: line area",
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "needs_sight": true,
+   "effects": [
+    {
+     "op": "energy",
+     "value": {
+      "$dice": {
+       "n": {
+        "$per": {
+         "per": 1,
+         "every": 1,
+         "max": 10
+        }
+       },
+       "d": 4
+      }
+     },
+     "kind": "sonic",
+     "target": "other",
+     "save": "ref",
+     "dc": "$dc",
+     "half": true,
+     "sr": true,
+     "cl": "$level",
+     "line": 60
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "dc"
+  ],
   "tags": [
    "evocation",
    "sonic"
@@ -16857,7 +17009,43 @@
  "spell|Spell Compendium|Scorch": {
   "sha256": "1aa04728b98f626ad9ffb7f921b0c36e903a5ab552f974885a6177000cd24e7d",
   "spell_level": 2,
-  "gap": "needs primitive: line area",
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "needs_sight": true,
+   "effects": [
+    {
+     "op": "energy",
+     "value": {
+      "$dice": {
+       "n": {
+        "$per": {
+         "per": 1,
+         "every": 2,
+         "max": 5
+        }
+       },
+       "d": 8
+      }
+     },
+     "kind": "fire",
+     "target": "other",
+     "save": "ref",
+     "dc": "$dc",
+     "half": true,
+     "sr": true,
+     "cl": "$level",
+     "line": 30
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "dc"
+  ],
   "tags": [
    "evocation",
    "fire"
