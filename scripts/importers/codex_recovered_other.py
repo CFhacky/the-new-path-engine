@@ -464,7 +464,6 @@ DMG_GAPS = {
     "Speed": "needs primitive: extra attack at full bonus in a full attack",
     "Spell Storing": "needs primitive: stored spell released on hit",
     "Throwing": "needs primitive: melee weapon thrown with a range increment",
-    "Vicious": "needs primitive: damage to the wielder on hit",
     "Vorpal": "needs primitive: severing on a natural 20 confirmed critical",
     "Wounding": "needs primitive: Constitution damage (bleed) on hit",
     "Arrow Catching": "needs primitive: deflection AC against ranged attacks only",
@@ -523,6 +522,16 @@ def dmg_affix(name, full):
         if aligned:
             patch["overcomes"] = [counts]
         return patch, "weapon"
+    if name == "Vicious":
+        # abilities EXTRA_DICE (owner ruling 2026-12-09: untyped dice before
+        # DR) and an on_hit energy effect without a target, on the wielder.
+        # "(2d6" and "idé" are the OCR of 2d6 and 1d6 in the DMG row.
+        m = re.search(r"extra\s*\(?\s*(\d)d6\s+points\s+of\s+damage\s+to\s+the\s+opponent\s+and\s+"
+                      r"(?:1|i)d[6é]\s+poi\w+\s+of\s+damage\s+to\s+the\s+wielder", text)
+        if not m:
+            raise Unsupported("source: extra damage dice unreadable in the recovered text")
+        return {"extra_dice": [{"value": m[1] + "d6"}],
+                "on_hit": [{"op": "energy", "kind": "untyped", "value": "1d6", "bypass": True}]}, "weapon"
     if name == "Keen":
         # The weapon profile's threat range ('critical', the lowest threatening
         # d20 face) widens to twice its width: 19-20 becomes 17-20.
@@ -574,6 +583,9 @@ def apply_weapon(profile, patch):
         out["aligned_dice"] = list(out.get("aligned_dice", [])) + copy.deepcopy(patch["aligned_dice"])
     if "overcomes" in patch:
         out["overcomes"] = sorted(set(out.get("overcomes", [])) | set(patch["overcomes"]))
+    for key in ("extra_dice", "on_hit"):
+        if key in patch:
+            out[key] = list(out.get(key, [])) + copy.deepcopy(patch[key])
     if "threat_multiplier" in patch:
         width = 21 - out.get("critical", 20)
         out["critical"] = max(1, 21 - width * patch["threat_multiplier"])
@@ -612,7 +624,7 @@ def validate_patch(kind, patch):
     validate_effect = _scripts("abilities").validate_effect
     if kind == "weapon":
         known = (set(patch) <= {"riders", "crit_riders", "threat_multiplier", "aligned_dice",
-                                "overcomes"} and bool(patch))
+                                "overcomes", "extra_dice", "on_hit"} and bool(patch))
         if not known or patch.get("threat_multiplier", 2) != 2:
             raise ValueError("invalid weapon patch")
         validate_effect(apply_weapon(REFERENCE_PROFILE, patch), set())

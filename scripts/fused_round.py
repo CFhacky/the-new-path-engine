@@ -798,6 +798,8 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
     final_damage = 0 if immune_base else multiplied
     extra_weapon_damage = getattr(hooks, "extra_weapon_damage", None)
     if extra_weapon_damage is not None:
+        # The extra dice may be critical-only (abilities EXTRA_DICE).
+        hooks.confirmed_crit = bool(confirmed_crit)
         extra = extra_weapon_damage()
         extra_dr = 0 if attacker.weapon.ignores_armor else min(extra, max(0, defender.dr - dr_applied))
         entry["extra_weapon_damage"] = {"raw": extra, "applied": 0 if immune_base else extra - extra_dr}

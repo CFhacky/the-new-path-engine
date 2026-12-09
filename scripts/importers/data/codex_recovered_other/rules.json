@@ -7156,8 +7156,22 @@
   "terms_and_affixes|Dungeon Masters Guide v3.5|Vicious": {
    "edition": "35",
    "fields_sha256": "00d1469879d39aac157bdfb3ee43522b94ec1ef428ee4bd48d181dfeec6f820e",
-   "gap": "needs primitive: damage to the wielder on hit",
-   "rule": null,
+   "kind": "weapon",
+   "rule": {
+    "extra_dice": [
+     {
+      "value": "2d6"
+     }
+    ],
+    "on_hit": [
+     {
+      "bypass": true,
+      "kind": "untyped",
+      "op": "energy",
+      "value": "1d6"
+     }
+    ]
+   },
    "sha256": "960cdc1cf0552579722116170cb3e0f8e278593ff29dd85f07e0ed41ce81e91c"
   },
   "terms_and_affixes|Dungeon Masters Guide v3.5|Vorpal": {
