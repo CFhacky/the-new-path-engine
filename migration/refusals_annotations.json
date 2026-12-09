@@ -182,9 +182,9 @@
   },
   {
    "id": "sheet-records",
-   "match": "^(?:card\\ senses|native\\ traits|displacement\\ protection\\ record|slow\\ fall\\ other\\ than\\ a\\ number)$",
+   "match": "^(?:card\\ senses|card\\ noncombat|native\\ traits|displacement\\ protection\\ record|slow\\ fall\\ other\\ than\\ a\\ number)$",
    "scope": "input guard",
-   "reference": "Card records the merged perception, flags and relocate ports read, in a shape the sheet compiler rejects: card senses sensing.py:79-91 (validate_senses, called by sheets.py:584); native traits abilities.py:1268-1271 ('unsupported native traits'); displacement protection record abilities.py:916-948 (validate_displacement_protections); slow fall other than a number abilities.py:1069-1071 (a.integer on slow_fall_ft)."
+   "reference": "Card records the merged perception, flags and relocate ports read, in a shape the sheet compiler rejects: card senses sensing.py:79-91 (validate_senses, called by sheets.py:584); native traits abilities.py:1268-1271 ('unsupported native traits'); displacement protection record abilities.py:916-948 (validate_displacement_protections); slow fall other than a number abilities.py:1069-1071 (a.integer on slow_fall_ft); card noncombat noncombat.py validate_noncombat (called by abilities.validate)."
   },
   {
    "id": "effect-records",
