@@ -645,13 +645,18 @@ fn unit(report: &J) -> R<J> {
             let group = opt(e, "group")?.cloned().unwrap_or_else(|| stat.clone());
             let until = idx(e, "until")?.clone();
             let expiry = opt(e, "turns")?.cloned().unwrap_or(J::int(1));
-            mods.push(J::Obj(vec![
+            let mut record = vec![
                 ("stat".into(), stat),
                 ("value".into(), value),
                 ("group".into(), group),
                 ("until".into(), until),
                 ("expiry".into(), expiry),
-            ]));
+            ];
+            // abilities.unit: a DR modifier keeps its bypass label (DR_BYPASS).
+            if let Some(label) = opt(e, "dr_bypass")? {
+                record.push(("dr_bypass".into(), label.clone()));
+            }
+            mods.push(J::Obj(record));
         }
     }
     let om = J::Num((opportunity_max as i64).into());

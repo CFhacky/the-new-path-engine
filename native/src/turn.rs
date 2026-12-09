@@ -229,6 +229,8 @@ const CARD_KEYS: &[&str] = &[
     "armour",
     // abilities.validate_alignment; read by the same gate's alignment tests.
     "alignment",
+    // abilities DR_BYPASS: what overcomes the card's own DR.
+    "dr_bypass",
     // abilities.CHARACTERISTICS: the d100 characteristics a "char.<k>"
     // modifier changes (Strength and Toughness Bonus deltas) and a d100
     // test rolls against (abilities.D100_TEST).
@@ -347,6 +349,10 @@ const PROFILE_KEYS: &[&str] = &[
     "primitive",
     "drop_lowest",
     "sb_damage",
+    // abilities DR_BYPASS: declared DR properties, enhancement, GURPS armor divisor.
+    "overcomes",
+    "enhancement",
+    "armor_divisor",
 ];
 /// abilities.KEYS the kernel turn reads. `requires` is a sheet-time
 /// dependency that no turn reads.
@@ -376,6 +382,8 @@ const MOD_STATS: &[&str] = &[
     "phase", "sovereignty", "dodge", "confirm", "silence_reactions", "evasion", "improved_evasion",
     "trackless", "invisible", "str", "dex", "con", "int", "wis", "cha", "str_set", "dex_set", "con_set",
     "int_set", "wis_set", "cha_set", "initiative", "dr", "concealment",
+    // abilities.MODS DR_BYPASS: the wielder's enhancement against DR.
+    "enhancement",
     // abilities.MODS: d100 Fate, Insanity and Corruption points.
     "fate", "insanity", "corruption",
 ];
@@ -422,7 +430,8 @@ fn mod_stat(stat: &str) -> R<()> {
         || stat.strip_prefix("check.").is_some_and(|a| a == "*" || CHECK_ABILITIES.contains(&a))
         || characteristic_of(stat).is_some()
         || TEST_STATS.iter().any(|p| stat.strip_prefix(p).and_then(|t| t.strip_prefix('.')).is_some_and(test_name))
-        || SPELL_STATS.iter().any(|p| spell(p));
+        || SPELL_STATS.iter().any(|p| spell(p))
+        || stat.strip_prefix("overcome.").is_some_and(|p| DR_PROPERTIES.contains(&p));
     if known { Ok(()) } else { unsupported(format!("modifier stat {stat}")) }
 }
 /// abilities.SPELL_STATS: a caster's modifiers to the save DC and to the
@@ -494,6 +503,112 @@ fn mod_total<'a>(mods: impl Iterator<Item = &'a Value>) -> i64 {
         }
     }
     plain + typed.iter().map(|t| t.1 + t.2).sum::<i64>()
+}
+/// abilities.DR_PROPERTIES and ENHANCEMENT_OVERCOMES (DR_BYPASS, owner
+/// ruling 2026-12-09): what a 3.5 strike can carry to overcome DR, and the
+/// properties an enhancement bonus counts as.
+const DR_PROPERTIES: &[&str] = &[
+    "magic", "adamantine", "cold_iron", "silver", "good", "evil", "lawful", "chaotic", "epic", "bludgeoning",
+    "piercing", "slashing",
+];
+const ENHANCEMENT_OVERCOMES: &[(i64, &[&str])] = &[
+    (1, &["magic"]),
+    (3, &["cold_iron", "silver"]),
+    (4, &["adamantine"]),
+    (5, &["good", "evil", "lawful", "chaotic"]),
+    (6, &["epic"]),
+];
+/// abilities.dr_label: alternatives of property sets; empty when nothing
+/// overcomes the DR ("—"). None for a label the reference refuses.
+fn dr_label(label: &str) -> Option<Vec<Vec<String>>> {
+    let text = label.trim().to_lowercase();
+    if text.is_empty() {
+        return None;
+    }
+    if ["-", "\u{2014}", "\u{2013}"].contains(&text.as_str()) {
+        return Some(Vec::new());
+    }
+    let cleaned = text.replace(['-', '_'], " ");
+    let mut alts: Vec<Vec<String>> = vec![Vec::new()];
+    let mut word: Vec<&str> = Vec::new();
+    let close = |word: &mut Vec<&str>, conj: &mut Vec<String>| -> Option<()> {
+        let token = word.join("_");
+        word.clear();
+        if !DR_PROPERTIES.contains(&token.as_str()) {
+            return None;
+        }
+        conj.push(token);
+        Some(())
+    };
+    for w in cleaned.split_whitespace() {
+        match w {
+            "or" => {
+                close(&mut word, alts.last_mut()?)?;
+                alts.push(Vec::new());
+            }
+            "and" => close(&mut word, alts.last_mut()?)?,
+            _ => word.push(w),
+        }
+    }
+    close(&mut word, alts.last_mut()?)?;
+    Some(alts)
+}
+/// abilities.dr_overcome.
+fn dr_overcome(label: &str, props: &[String]) -> R<bool> {
+    match dr_label(label) {
+        Some(alts) => Ok(alts.iter().any(|alt| alt.iter().all(|p| props.contains(p)))),
+        None => unsupported("DR bypass label"),
+    }
+}
+/// abilities.strike_properties: the profile's "overcomes", the wielder's
+/// "overcome.<p>" modifiers and the enhancement's properties, sorted.
+fn strike_properties(e: &Value, mods: &Value) -> Vec<String> {
+    let mut props: Vec<String> = e
+        .get("overcomes")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter_map(|p| p.as_str().map(String::from))
+        .collect();
+    let rows = mods.as_array().map(Vec::as_slice).unwrap_or(&[]);
+    for m in rows {
+        if let Some(p) = m["stat"].as_str().and_then(|s| s.strip_prefix("overcome.")) {
+            if m["value"].as_i64().unwrap_or(0) > 0 {
+                props.push(p.to_string());
+            }
+        }
+    }
+    let own = e.get("enhancement").and_then(Value::as_i64).unwrap_or(0);
+    let level = own.max(mod_total(rows.iter().filter(|m| m["stat"] == json!("enhancement"))));
+    for (floor, gained) in ENHANCEMENT_OVERCOMES {
+        if level >= *floor {
+            props.extend(gained.iter().map(|p| p.to_string()));
+        }
+    }
+    props.sort();
+    props.dedup();
+    props
+}
+/// abilities.divide_dr: a GURPS armor divisor (Basic Set p. B378).
+fn divide_dr(dr: i64, divisor: Option<&Value>) -> i64 {
+    let Some(d) = divisor else { return dr };
+    if let Some(n) = d.as_i64() {
+        return (dr.div_euclid(n)).max(0);
+    }
+    let multiplier = match d.as_f64() {
+        Some(x) if (x - 0.5).abs() < 1e-9 => 2,
+        Some(x) if (x - 0.2).abs() < 1e-9 => 5,
+        _ => 10,
+    };
+    dr.max(1) * multiplier
+}
+/// abilities.ARMOR_DIVISORS.
+fn valid_divisor(d: &Value) -> bool {
+    match d {
+        Value::Number(n) if n.is_i64() => [2, 3, 5, 10, 100].contains(&n.as_i64().unwrap_or(0)),
+        Value::Number(n) => n.as_f64().is_some_and(|x| [0.5, 0.2, 0.1].contains(&x)),
+        _ => false,
+    }
 }
 /// abilities.dex_stand_in: the Dexterity modifier a card without a
 /// Dexterity score carries in its initiative.
@@ -2795,6 +2910,9 @@ impl Turn {
             && card.get("effect_immunities").map_or(true, strings)
             && card.get("type").map_or(true, creature_type)
             && card.get("alignment").map_or(true, alignment_name)
+            && card.get("dr_bypass").map_or(true, |l| {
+                l.as_str().and_then(dr_label).is_some() && !card.contains_key("armour")
+            })
             && card.get("natural_limits").map_or(true, Value::is_boolean)
             && card.get("free_hand").map_or(true, Value::is_boolean)
             && card.get("dodge").map_or(true, int_or_null)
@@ -3206,6 +3324,16 @@ impl Turn {
             if let Some(k) = e.keys().find(|k| !PROFILE_KEYS.contains(&k.as_str())) {
                 return unsupported(format!("profile key {k} on {name}"));
             }
+            // abilities.validate DR_BYPASS profile fields.
+            if !e.get("overcomes").map_or(true, |o| {
+                o.as_array().is_some_and(|l| {
+                    !l.is_empty() && l.iter().all(|p| p.as_str().is_some_and(|p| DR_PROPERTIES.contains(&p)))
+                })
+            }) || !e.get("enhancement").map_or(true, |v| is_int(v) && v.as_i64().is_some_and(|v| (0..=10).contains(&v)))
+                || !e.get("armor_divisor").map_or(true, valid_divisor)
+            {
+                return unsupported(format!("DR bypass fields on {name}"));
+            }
             // abilities.validate_crit_riders: {kind, value[, per_multiplier]}.
             if !e.get("crit_riders").map_or(true, |c| {
                 c.as_array().is_some_and(|c| {
@@ -3347,7 +3475,9 @@ impl Turn {
         for m in mods {
             // abilities.Turn's modifier record, with an optional bonus type.
             let ok = m.as_object().is_some_and(|m| {
-                (m.len() == 5 || (m.len() == 6 && m.get("bonus").is_some_and(Value::is_string)))
+                m.len() == 5 + usize::from(m.contains_key("bonus")) + usize::from(m.contains_key("dr_bypass"))
+                    && m.get("bonus").map_or(true, Value::is_string)
+                    && m.get("dr_bypass").map_or(true, |l| l.as_str().and_then(dr_label).is_some())
                     && ["stat", "group", "until"].iter().all(|k| m.get(*k).is_some_and(Value::is_string))
                     && ["value", "expiry"].iter().all(|k| m.get(*k).is_some_and(Value::is_i64))
             });
@@ -3745,10 +3875,32 @@ impl Turn {
     fn mod_sum(&self, k: usize, stat: &str) -> i64 {
         mod_total(self.s["units"][k]["mods"].as_array().into_iter().flatten().filter(|m| m["stat"] == stat))
     }
-    /// abilities.Turn.dr: the card's DR plus k's active "dr" modifiers. A
-    /// modifier's dr_bypass label is not read.
-    fn dr(&self, k: usize) -> i64 {
-        self.ni(k, "dr") + self.mod_sum(k, "dr")
+    /// abilities.Turn.dr_parts: k's DR against a strike with DR properties
+    /// props, less every entry they overcome (DR_BYPASS), and those entries.
+    fn dr_parts(&self, k: usize, props: &[String]) -> R<(i64, Vec<Value>)> {
+        let mut card = self.ni(k, "dr");
+        let mut overcome = Vec::new();
+        if let Some(label) = self.sheets[k]["card"].get("dr_bypass").and_then(Value::as_str) {
+            if card != 0 && dr_overcome(label, props)? {
+                overcome.push(json!({"dr": card, "bypass": label}));
+                card = 0;
+            }
+        }
+        let mut rows = Vec::new();
+        for m in self.s["units"][k]["mods"].as_array().into_iter().flatten().filter(|m| m["stat"] == json!("dr")) {
+            if let Some(label) = m.get("dr_bypass").and_then(Value::as_str) {
+                if m["value"].as_i64().unwrap_or(0) != 0 && dr_overcome(label, props)? {
+                    overcome.push(json!({"dr": m["value"], "bypass": label}));
+                    continue;
+                }
+            }
+            rows.push(m);
+        }
+        Ok((card + mod_total(rows.into_iter()), overcome))
+    }
+    /// abilities.Turn.dr: k's DR against a strike with no DR properties.
+    fn dr(&self, k: usize) -> R<i64> {
+        Ok(self.dr_parts(k, &[])?.0)
     }
     /// abilities.Turn.skill_mod: modifiers to one skill and to every skill.
     fn skill_mod(&self, k: usize, name: &str) -> i64 {
@@ -8420,7 +8572,7 @@ impl Turn {
                 if kind == "physical" {
                     let armor = self.op(
                         "armor_damage",
-                        json!({"raw": value, "dr": self.dr(j), "ignores_armor": false, "multiplier": 1}),
+                        json!({"raw": value, "dr": self.dr(j)?, "ignores_armor": false, "multiplier": 1}),
                     )?;
                     value = armor["final"].as_i64().unwrap_or(0);
                 }
@@ -8599,6 +8751,9 @@ impl Turn {
                     let mut record = json!({"stat": stat, "value": value, "group": group, "until": until, "expiry": expiry});
                     if let Some(b) = e.get("bonus") {
                         record["bonus"] = b.clone();
+                    }
+                    if let Some(b) = e.get("dr_bypass") {
+                        record["dr_bypass"] = b.clone();
                     }
                     if let Some(mods) = self.s["units"][j]["mods"].as_array_mut() {
                         mods.push(record);
@@ -9904,7 +10059,12 @@ impl Turn {
             // Points at the hit (a d100 location when they differ by
             // location), after Primitive and Penetration, replace the body's
             // points in this strike's DR.
-            let mut dr = self.dr(j);
+            // abilities DR_BYPASS: entries the strike's properties overcome
+            // drop out; a GURPS armor divisor divides what is left.
+            let props = strike_properties(e, &self.s["units"][i]["mods"]);
+            let (standing, overcome) = self.dr_parts(j, &props)?;
+            let divisor = e.get("armor_divisor");
+            let mut dr = if ignores_armor { standing } else { divide_dr(standing, divisor) };
             if !ignores_armor {
                 if let Some(armour) = self.sheets[j]["card"].get("armour").cloned() {
                     let points = armour["points"].clone();
@@ -9917,7 +10077,7 @@ impl Turn {
                                "primitive_armour": armour.get("primitive") == Some(&json!(true))}),
                     )?;
                     let ap = hit["points"].as_i64().unwrap_or(0);
-                    dr = (dr - hit["reference"].as_i64().unwrap_or(0) + ap).max(0);
+                    dr = divide_dr((standing - hit["reference"].as_i64().unwrap_or(0) + ap).max(0), divisor);
                     let mut record = json!({"points": ap, "dr": dr});
                     if let Some(face) = face {
                         record["location"] = hit["location"].clone();
@@ -10035,6 +10195,12 @@ impl Turn {
                 ("target_hp_after", json!(hp)),
             ] {
                 x.insert(k.into(), v);
+            }
+            if !overcome.is_empty() {
+                x.insert("dr_overcome".into(), json!(overcome));
+            }
+            if let Some(d) = divisor {
+                x.insert("armor_divisor".into(), d.clone());
             }
             if (confirmed || hp <= 0) && !crit_immune && !(immune_base && packet == 0) {
                 let table = self.critical_table(j, packet)?;

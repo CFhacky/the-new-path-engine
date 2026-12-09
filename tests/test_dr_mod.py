@@ -6,9 +6,10 @@ both meet card DR plus every live ``dr`` mod. OpenTemple sums every DR entry a
 critter carries, each reducing the damage by its own amount
 (vendor/opentemple/Core/Systems/D20/Damage.cs:142-171 AddPhysicalDR/AddDR,
 :345-360 CalcDamageModFromDR, :260-297 GetOverallDamageByType), so the mods
-are untyped and add. An optional ``dr_bypass`` keeps the source's bypass text
-as a label; no engine reads it (the bypass mapping awaits an owner ruling),
-so a labeled mod applies to every physical strike.
+are untyped and add. An optional ``dr_bypass`` label names what overcomes the
+mod (owner ruling 2026-12-09; tests/test_dr_bypass.py): the label is kept on
+the unit's modifier record, and a strike without that property (these
+Owlbears' natural attacks) meets the DR.
 
 Each scene plays two D35E bestiary Owlbears through ``roster.step`` and the
 kernel turn on one retained tape and compares logs and states.
@@ -53,11 +54,11 @@ class Shape(unittest.TestCase):
             a.validate_effect({"op": "mod", "stat": "dr", "value": 1, "until": "encounter",
                                "dr_bypass": " "}, {})
 
-    def test_label_is_not_kept_in_state(self):
+    def test_label_is_kept_in_state(self):
         state = scene(0, owlbear({"Skin": SKIN}), owlbear(change=rename))
         mod = [m for m in state["units"][0]["mods"] if m["stat"] == "dr"]
         self.assertEqual([m["value"] for m in mod], [10])
-        self.assertNotIn("dr_bypass", mod[0])
+        self.assertEqual(mod[0]["dr_bypass"], "adamantine")
         turn = r.Turn(copy.deepcopy(state))
         self.assertEqual(turn.dr(0), turn.d[0].dr + 10)
         self.assertEqual(turn.dr(1), turn.d[1].dr)
