@@ -35,7 +35,12 @@ CRIT = "needs primitive: effect replaced or added on a confirmed critical hit"
 CRIT_IMMUNE = ("the burst against creatures immune to critical hits (needs primitive: "
                "critical-hit rider on a creature immune to critical hits)")
 CRIT_CONDITION = "needs primitive: condition on a confirmed critical hit"
-ALIGN = "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling)"
+# Owner ruling 2026-12-09 ("added before DR, 3.5 RAW") covers extra dice
+# against an alignment (abilities ALIGNED_DICE); untyped dice keyed on
+# anything else still wait on a ruling.
+UNTYPED = ("needs owner ruling: DR treatment of untyped weapon damage dice not keyed to "
+           "alignment")
+CRIT_GROWS = "needs primitive: dice against an alignment that grow on a critical hit"
 STONESKIN = ("spell Stoneskin: needs primitive: damage reduction that ends after absorbing a "
              "damage total (10/adamantine, 10 points per caster level, at most 150)")
 TYPE = "needs primitive: damage rider limited by target type"
@@ -328,10 +333,8 @@ SPECS = {
     MIC + "Prismatic Burst": dict(gap=CRIT_CONDITION + " (prismatic spray, DC 20)"),
     MIC + "Heavenly Burst": dict(gap="needs primitive: critical-hit rider limited by target "
                                  "alignment (evil) with blindness"),
-    MIC + "Maiming": dict(gap=ALIGN.replace("untyped weapon damage rider",
-                                            "untyped critical-hit damage rider")),
-    MIC + "Fiercebane": dict(gap=TYPE + " (bane) and untyped critical-hit dice "
-                             "(DR treatment awaits an owner ruling)"),
+    MIC + "Maiming": dict(gap=UNTYPED + " (on a critical hit)"),
+    MIC + "Fiercebane": dict(gap=TYPE + " (bane); " + UNTYPED + " (on a critical hit)"),
     MIC + "Dragonhunter": dict(gap="needs primitive: critical multiplier and ability damage limited "
                                "by target type (dragons)"),
     MIC + "Flesh Ring Of Scorn": dict(gap="needs primitive: automatic critical confirmation with "
@@ -1606,7 +1609,7 @@ BATCH4 = {
                                      "yellow ray); the row's activated power is cut off"),
     AEG + "Vermin": dict(gap="needs primitive: immunity to mind-affecting effects; the row is a "
                              "fragment of a larger entry"),
-    AEG + "Vicious": dict(gap=ALIGN + "; damage to the wielder on a hit"),
+    AEG + "Vicious": dict(gap=UNTYPED + "; damage to the wielder on a hit"),
     MIC + "Water Cloak": dict(gap="needs primitive: save bonus and evasion against one energy "
                                   "type; " + COUNTER),
     AEG + "Wave has a special purpose": dict(gap=CRIT + " (horrid wilting against a "
@@ -1619,7 +1622,8 @@ BATCH4 = {
     ELH + "Sonic warding": dict(gap=ENERGY_RES + " (sonic; " + ELH_OCR + ")"),
     ELH + "Backstabber": dict(gap="needs feature: sneak attack (dice added to the wielder's "
                                   "sneak attack; " + ELH_OCR + ")"),
-    ELH + "Chaosbringer": dict(gap=ALIGN + " (chaotic power); needs feature: barbarian rage"),
+    ELH + "Chaosbringer": dict(gap=CRIT_GROWS + " (chaotic power) and negative levels"
+                               + "; needs feature: barbarian rage"),
     ELH + "Distant shot": dict(gap="needs primitive: range increment penalty"),
     ELH + "Dread": dict(gap=TYPE + " (+4d6 and +4 enhancement against a designated foe); "
                         + CRIT),
@@ -1632,8 +1636,10 @@ BATCH4 = {
                                                    "with a Reflex save"),
     ELH + "Finaldeath": dict(gap=TYPE + " (dread against undead); needs primitive: immunity to "
                                         "energy drain"),
-    ELH + "Holy devastator": dict(gap=ALIGN + " (holy power); needs feature: smite evil"),
-    ELH + "Unholy despoiler": dict(gap=ALIGN + " (unholy power); needs feature: smite good"),
+    ELH + "Holy devastator": dict(gap="needs feature: paladin wielder (holy power only in a "
+                                      "paladin's hands) and smite evil"),
+    ELH + "Unholy despoiler": dict(gap="needs feature: blackguard wielder (unholy power only in a "
+                                       "blackguard's hands) and smite good"),
     ELH + "Mace of ruin": dict(gap="source: the enhancement bonus is unreadable (OCR) in the "
                                    "Codex row; needs primitive: ignoring hardness; critical "
                                    "hits against objects and constructs"),
@@ -1685,7 +1691,7 @@ ELH_GARBLED = "source: the Codex scan and the alternate ELH scans garble the row
 
 
 def epic_power(name):
-    return dict(gap=ALIGN + f" ({name} power, +3d6 against the opposed alignment); " + NEG_LEVELS
+    return dict(gap=CRIT_GROWS + f" ({name} power, +3d6, +6d6 to +12d6 on a critical hit); " + NEG_LEVELS
                 + " (one on a hit, more on a critical hit; three on a wielder of the opposed "
                 "alignment)")
 
@@ -1727,7 +1733,7 @@ BATCH5 = {
               "deflecting ranged attacks for 2 rounds, 3/day (" + DEFLECT + ")",
               "speed on both ends for 5 rounds, 1/day (needs primitive: extra attack from a "
               "speed weapon)",
-              "battlestrike 1/day: +2d6 (" + ALIGN + "), prone and stunned 1 round, Fort DC 22 "
+              "battlestrike 1/day: +2d6 (" + UNTYPED + "), prone and stunned 1 round, Fort DC 22 "
               "(" + NEXT_HIT + ")"]),
     AEG + "Changeling Spear": dict(
         weapon=dict(base="shortspear", enhancement=2),
@@ -1751,9 +1757,8 @@ BATCH5 = {
               "firing provokes attacks of opportunity only from the target (needs primitive: "
               "attacks of opportunity for firing a ranged weapon)"]),
     AEG + "Incandescent Sword": dict(
-        weapon=dict(base="greatsword", enhancement=4),
-        omit=["holy: +2d6 against evil (" + ALIGN + ")",
-              "light in a 30-foot radius for a chaotic good wielder (no combat effect)"]),
+        weapon=dict(base="greatsword", enhancement=4, properties=["holy"]),
+        omit=["light in a 30-foot radius for a chaotic good wielder (no combat effect)"]),
     AEG + "Mace of Form": dict(
         weapon=dict(base="light mace", enhancement=2),
         omit=["bane (shapechanger) (" + TYPE + ")",
@@ -1828,7 +1833,7 @@ BATCH5 = {
     AEG + "Buffering": dict(gap="needs primitive: absorbing ability damage and energy drain"),
     MIC + "Changeling": dict(gap=FORMS + " (spear, shortspear, longspear)"),
     MIC + "Charging": dict(gap="needs feature: mounted combat (+2d6 on a mounted charge)"),
-    MIC + "Consumptive": dict(gap=ALIGN + " (+1d8 against living creatures; " + TYPE[17:] + ")"),
+    MIC + "Consumptive": dict(gap=UNTYPED + " (+1d8 against living creatures; " + TYPE[17:] + ")"),
     MIC + "Cursespewing": dict(gap=CRIT_CONDITION + " (-4 on attacks, saves and checks for 1 "
                                                     "minute)"),
     MIC + "Defensive Surge": dict(gap="needs primitive: AC bonus after a hit while fighting "
@@ -1887,7 +1892,7 @@ BATCH5 = {
     MIC + "Shielding": dict(gap=ARMOR + " (the weapon becomes a heavy steel shield)"),
     MIC + "Sizing": dict(gap="needs primitive: weapon size category changed in the fight"),
     MIC + "Sundering": dict(gap=HARDNESS + " (Improved Sunder and +1d6 on a sunder)"),
-    MIC + "Vampiric": dict(gap=ALIGN + " (+1d6 against living creatures); needs primitive: "
+    MIC + "Vampiric": dict(gap=UNTYPED + " (+1d6 against living creatures); needs primitive: "
                                        "healing equal to damage dealt"),
     MIC + "Venomous": dict(gap=POISON + " (injury poison, Fort DC 14, 1d4 Str)"),
     MIC + "Weakening": dict(gap=CRIT_CONDITION + " (-4 Strength for 10 minutes)"),

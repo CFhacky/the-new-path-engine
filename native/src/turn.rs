@@ -78,6 +78,45 @@ const ALIGNMENTS: &[&str] = &[
     "lawful_good", "neutral_good", "chaotic_good", "lawful_neutral", "true_neutral",
     "chaotic_neutral", "lawful_evil", "neutral_evil", "chaotic_evil", "unaligned",
 ];
+/// abilities.DICE: "NdS" with an optional "+M" or "-M".
+fn plain_dice(text: &str) -> bool {
+    let digits = |t: &str, lo: usize, hi: usize, first_nonzero: bool| {
+        (lo..=hi).contains(&t.len())
+            && t.bytes().all(|b| b.is_ascii_digit())
+            && (!first_nonzero || !t.starts_with('0'))
+    };
+    let Some((n, rest)) = text.split_once('d') else { return false };
+    let (sides, modifier) = match rest.find(['+', '-']) {
+        Some(k) => (&rest[..k], Some(&rest[k + 1..])),
+        None => (rest, None),
+    };
+    digits(n, 1, 2, true) && digits(sides, 1, 4, true) && modifier.map_or(true, |m| digits(m, 1, 5, false))
+}
+
+/// abilities.aligned_entries (ALIGNED_DICE): the profile's aligned dice,
+/// then those the wielder's "aligned_d6.<a>" modifiers grant.
+fn aligned_entries(e: &Value, mods: &Value) -> Vec<Value> {
+    let mut entries = e.get("aligned_dice").and_then(Value::as_array).cloned().unwrap_or_default();
+    if e.get("ray_cl").is_some() || e.get("damage_kind").is_some() || e.get("check_bonus").is_some() {
+        return entries;
+    }
+    for a in ALIGNMENT_COMPONENTS {
+        let stat = format!("aligned_d6.{a}");
+        let n = mods
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter(|m| m["stat"].as_str() == Some(stat.as_str()))
+            .filter_map(|m| m["value"].as_i64())
+            .max()
+            .unwrap_or(0);
+        if n > 0 && !entries.iter().any(|x| x["alignments"] == json!([a])) {
+            entries.push(json!({"alignments": [a], "value": format!("{n}d6")}));
+        }
+    }
+    entries
+}
+
 /// abilities.ALIGNMENT_COMPONENTS: AlignmentExtensions.cs:33-51.
 const ALIGNMENT_COMPONENTS: &[&str] = &["lawful", "chaotic", "good", "evil"];
 /// abilities.RESIST and abilities.QUICK_CONTEST_KEYS: a GURPS resisted spell.
@@ -326,7 +365,7 @@ const PRECISION_WHEN: &str = "denied_or_flanked";
 const PROFILE_KEYS: &[&str] = &[
     "best_pair", "deceptive", "bypass_electric", "check_bonus", "close_range", "confirm", "contact", "declare",
     "extra_slots", "fatigue_exempt", "flurry_slots", "offsets", "point_blank", "precision", "precision_when", "primary",
-    "requires_limb", "riders", "crit_riders", "scale", "paid_slot", "on_hit", "once", "deflectable",
+    "requires_limb", "riders", "crit_riders", "aligned_dice", "scale", "paid_slot", "on_hit", "once", "deflectable",
     "only", "except", "by_type", "spell",
     "op",
     "accuracy",
@@ -431,7 +470,8 @@ fn mod_stat(stat: &str) -> R<()> {
         || characteristic_of(stat).is_some()
         || TEST_STATS.iter().any(|p| stat.strip_prefix(p).and_then(|t| t.strip_prefix('.')).is_some_and(test_name))
         || SPELL_STATS.iter().any(|p| spell(p))
-        || stat.strip_prefix("overcome.").is_some_and(|p| DR_PROPERTIES.contains(&p));
+        || stat.strip_prefix("overcome.").is_some_and(|p| DR_PROPERTIES.contains(&p))
+        || stat.strip_prefix("aligned_d6.").is_some_and(|p| ALIGNMENT_COMPONENTS.contains(&p));
     if known { Ok(()) } else { unsupported(format!("modifier stat {stat}")) }
 }
 /// abilities.SPELL_STATS: a caster's modifiers to the save DC and to the
@@ -3389,6 +3429,28 @@ impl Turn {
                 || !e.get("armor_divisor").map_or(true, valid_divisor)
             {
                 return unsupported(format!("DR bypass fields on {name}"));
+            }
+            // abilities.validate_aligned_dice (ALIGNED_DICE).
+            if let Some(dice) = e.get("aligned_dice") {
+                let ok = dice.as_array().is_some_and(|l| {
+                    !l.is_empty()
+                        && l.iter().all(|x| {
+                            x.as_object().is_some_and(|x| {
+                                x.len() == 2
+                                    && x.get("value").and_then(Value::as_str).is_some_and(plain_dice)
+                                    && x.get("alignments").and_then(Value::as_array).is_some_and(|a| {
+                                        let names: Vec<&str> = a.iter().filter_map(Value::as_str).collect();
+                                        !a.is_empty()
+                                            && names.len() == a.len()
+                                            && names.iter().all(|n| ALIGNMENT_COMPONENTS.contains(n))
+                                            && (1..names.len()).all(|k| !names[..k].contains(&names[k]))
+                                    })
+                            })
+                        })
+                }) && !e.contains_key("ray_cl") && !e.contains_key("damage_kind") && !e.contains_key("check_bonus");
+                if !ok {
+                    return unsupported(format!("aligned dice on {name}"));
+                }
             }
             // abilities.validate_crit_riders: {kind, value[, per_multiplier]}.
             if !e.get("crit_riders").map_or(true, |c| {
@@ -10152,6 +10214,24 @@ impl Turn {
                 json!({"raw": dmg_total, "dr": dr, "ignores_armor": ignores_armor, "multiplier": multiplier}),
             )?;
             let mut packet = if immune_base { 0 } else { armor["final"].as_i64().unwrap_or(0) };
+            // abilities ALIGNED_DICE through fused_round extra_weapon_damage:
+            // the dice join the weapon damage and take the DR the base left.
+            let mut aligned_rolls = Vec::new();
+            let mut extra = 0;
+            for d in aligned_entries(e, &self.s["units"][i]["mods"]) {
+                if target_matches(&card, &json!({"alignments": d["alignments"].clone()})) {
+                    let raw = self.roll_value(&d["value"])?;
+                    aligned_rolls.push(json!({"alignments": d["alignments"].clone(), "value": d["value"].clone(), "raw": raw}));
+                    extra += raw;
+                }
+            }
+            if !aligned_rolls.is_empty() {
+                let left = (dr - armor["dr_applied"].as_i64().unwrap_or(0)).max(0);
+                let extra_dr = if ignores_armor { 0 } else { extra.min(left) };
+                let applied = if immune_base { 0 } else { extra - extra_dr };
+                x.insert("extra_weapon_damage".into(), json!({"raw": extra, "applied": applied}));
+                packet += applied;
+            }
             if let Some(kind) = e.get("damage_kind").and_then(Value::as_str) {
                 let resistance = if self.mod_sum(j, "sovereignty") != 0 && kind != "force" {
                     json!("immune")
@@ -10257,6 +10337,9 @@ impl Turn {
             }
             if let Some(d) = divisor {
                 x.insert("armor_divisor".into(), d.clone());
+            }
+            if !aligned_rolls.is_empty() {
+                x.insert("aligned_dice".into(), json!(aligned_rolls));
             }
             if (confirmed || hp <= 0) && !crit_immune && !(immune_base && packet == 0) {
                 let table = self.critical_table(j, packet)?;
