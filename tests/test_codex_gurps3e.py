@@ -309,6 +309,20 @@ class Conversion(unittest.TestCase):
         self.assertTrue(gap("Goldbow").startswith("needs primitive: removal from the fight"))
         self.assertTrue(gap("Mapmaker").startswith("source: no combat rule in the text ("))
 
+    def test_batch5_items(self):
+        # Sirocco: thrusting broadsword, Puissance +3 and Accuracy +3.
+        _, rec = g.compile_item("Sirocco", st=10)
+        self.assertEqual(rec["puissance"], 3)
+        self.assertIn("Accuracy +3 to weapon skill (fold into attack)", rec["omitted"])
+        # Throne of Influence: PD 3, DR 20 for whoever sits in it.
+        rules, _ = g.compile_item("Throne of Influence")
+        effs = rules["Throne of Influence"]["effects"]
+        self.assertEqual([(e["stat"], e["value"]) for e in effs], [("defense", 3), ("dr", 20)])
+        gap = lambda name: g.codex_gap("gurps 3e", "gurps3e_item", "GURPS Magic Items 1 (3e)",  # noqa: E731
+                                       name)
+        self.assertTrue(gap("Penetrating Bow").startswith("needs primitive: DR divided"))
+        self.assertTrue(gap("Soul Orb").startswith("source: no combat rule in the text ("))
+
     def test_gaps_are_named(self):
         with self.assertRaises(g.Unsupported) as ctx:
             g.compile_spell("Choke", skill=12)

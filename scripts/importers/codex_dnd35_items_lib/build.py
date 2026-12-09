@@ -127,6 +127,8 @@ def property_rule(prop):
     if prop.get("precision"):
         effect["precision"] = prop["precision"]
         effect["precision_when"] = "denied_or_flanked"
+    if prop.get("on_hit"):
+        effect["on_hit"] = copy.deepcopy(prop["on_hit"])
     if prop.get("unarmed"):
         effect.update(dice="$dice", power_category="unarmed")
         effect.pop("ranged")
