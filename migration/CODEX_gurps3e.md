@@ -37,7 +37,7 @@ Spells and magic items compile from code:
 | Codex family | Rows with text | Converted |
 |---|---:|---:|
 | gurps3e_creature | 853 | 673 |
-| gurps3e_item | 752 | 53 |
+| gurps3e_item | 752 | 68 |
 | gurps3e_spell | 766 | 47 |
 
 Run `python scripts/importers/codex_gurps3e.py --markdown` for the full gap
@@ -45,14 +45,14 @@ table. The largest gaps:
 
 | Gap | Rows |
 |---|---:|
-| source: no combat rule in the text (utility or plot item) | 628 |
+| source: no combat rule in the text (utility or plot item) | 422 |
 | source: no combat rule in the text (utility spell) | 134 |
 | source: damage not legible in the stat block (OCR) | 90 |
-| source: area spell effect only in the description (no hand translation; persistent areas are supported) | 75 |
-| source: information spell (no combat effect) | 51 |
+| source: information spell (no combat effect) | 52 |
 | needs primitive: enchantment (item creation) | 49 |
-| source: effect only in the description (no hand translation; the N seconds casting time is supported) | 140+ |
-| needs primitive: control of the subject's actions by the caster | 17 |
+| source: dx not legible in the stat block (OCR) | 22 |
+| needs primitive: casting time that varies with the energy or subject (fixed multi-second casting is supported) | 18 |
+| needs primitive: control of the subject's actions by the caster | 18 |
 | needs primitive: resistance by another spell's skill | 17 |
 
 Wave 4 (blocking spells, durations in seconds, area modifiers):
@@ -131,6 +131,24 @@ Lighting Rod to Enveloping Bolas; each read in the full-text export;
   poison, daze broken by attack, summoned allies, area modifiers resisted per
   creature, modifiers that grow each turn, falling damage, Magery modifier,
   weapon hit riders and so on.
+
+Corpus-translator batch 4 (the next 120 magic items the non-combat screen
+sent back for a combat re-check, Erindir's Endless Path to One Size Fits All
+Ring, each read in the full-text export; the WEAPONS, HEALS and ITEM_GAPS
+updates under "batch 4" in `codex_gurps3e_lib/translate.py`):
+
+- **Translated (5 items):** the Halitosis Tankard's stated swing+1 crushing
+  blow; Il Botte Segrette (thrusting broadsword), Knifeman's Sleeves (thrown
+  dagger; the export cuts the row, its end was read in the Magic Items 1 OCR)
+  and Maelstrom (bastard sword, +3 to effective skill as Accuracy) on a named
+  Basic Set base; Healing Grass heals 1d (a new HEALS table: an item that
+  heals a stated amount is one `heal` effect).
+- **No-combat verdicts:** 54 rows say what they do instead. Rows whose text
+  still names a combat word stay held by the non-combat screen.
+- **Named gaps:** 61 name the primitive or the missing source value: size
+  change, removal from the fight (gold, cages, the Monster Box), creature-type
+  damage, random effect tables, parry-only bonuses, immunity by attack speed or
+  material, stored HP pools, storm-only weapons, no-mana zones and so on.
 
 ## How rows are converted
 

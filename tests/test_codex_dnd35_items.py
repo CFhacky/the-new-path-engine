@@ -123,6 +123,11 @@ class Table(unittest.TestCase):
         self.assertEqual(rules["Shatter"]["cost"], {"cx_cacophony": 1})
         self.assertEqual(receipt["caster_level"], 10)
 
+    def test_a_power_can_spend_several_charges(self):
+        rules, receipt = cx.compile_item("Bag Of Boulders", book="Magic Item Compendium")
+        self.assertEqual(rules["Boulder (3 charges)"]["cost"], {"cx_bag_of_boulders": 3})
+        self.assertEqual(rules["Boulder (3 charges)"]["effects"][0]["dice"], "4d6")
+
     def test_report_matches_the_table(self):
         doc = (ROOT / "migration" / "CODEX_dnd35_items.md").read_text(encoding="utf8")
         start = doc.index("<!-- generated: python scripts/importers/codex_dnd35_items.py -->")
