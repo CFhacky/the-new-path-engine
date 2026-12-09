@@ -135,7 +135,7 @@ def property_rule(prop):
 
 def power_rule(power, pool):
     rule = dict(time=power.get("time", "main"), effects=copy.deepcopy(power["effects"]),
-                cost={pool: 1}, manual=True, adaptive_use=True)
+                cost={pool: power.get("cost", 1)}, manual=True, adaptive_use=True)
     if power.get("at_will"):
         del rule["cost"]
     if power.get("when"):

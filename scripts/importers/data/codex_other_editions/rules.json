@@ -867,6 +867,51 @@
   "base": "Longsword",
   "omitted": []
  },
+ "dnd5e_item|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Booster Hook": {
+  "sha256": "ab1d66ffa6cb360cc877628bed9c1af9d42c174d1b93662a85b71086f92100d7",
+  "rule": {
+   "time": "main",
+   "cost": {
+    "Booster Hook": 1
+   },
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$attack",
+     "dice": "1d10",
+     "bonus": "$mod",
+     "critical": 20,
+     "multiplier": 2,
+     "ranged": true,
+     "max_range": 60
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "attack",
+    "input": "attack"
+   },
+   {
+    "name": "mod",
+    "input": "mod"
+   }
+  ],
+  "activation": "item",
+  "pools": {
+   "Booster Hook": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
+  "scope": "1 charge: ranged attack with the hook (proficient), 1d10 + Dexterity modifier piercing on a hit; the sheet's attack total and Dexterity modifier",
+  "omitted": [
+   "on a hit, a DC 15 Strength save or the target is pulled 20 feet (a Strength save is a gap; no forced movement)",
+   "a bonus-action melee attack if the pull brings the target adjacent",
+   "firing at a point to pull the user 60 feet without provoking",
+   "Large or smaller targets only"
+  ]
+ },
  "dnd5e_item|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Determination": {
   "sha256": "a9ab4d45ea7346ce788b13d3eb84af1ea65412caa4f37c548fb03fa0f347bc78",
   "rule": {
@@ -2299,6 +2344,59 @@
   "scope": "30-foot cone, once per day",
   "omitted": []
  },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Infernal Amulet of Blood Pact": {
+  "sha256": "8395aab7c36878db79e27abf2c40f9a7a48932b98956c14055ce052c0e489c9e",
+  "rule": {
+   "time": "main",
+   "cost": {
+    "Infernal Amulet of Blood Pact": 1
+   },
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "accuracy",
+     "value": 2,
+     "until": "encounter",
+     "group": "blood pact.accuracy"
+    },
+    {
+     "op": "mod",
+     "stat": "fort",
+     "value": 2,
+     "until": "encounter",
+     "group": "blood pact.fort"
+    },
+    {
+     "op": "mod",
+     "stat": "ref",
+     "value": 2,
+     "until": "encounter",
+     "group": "blood pact.ref"
+    },
+    {
+     "op": "mod",
+     "stat": "will",
+     "value": 2,
+     "until": "encounter",
+     "group": "blood pact.will"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "item",
+  "pools": {
+   "Infernal Amulet of Blood Pact": {
+    "max": 1,
+    "reset": "day"
+   }
+  },
+  "scope": "pact (once per day): the wearer gains +2 to attack rolls and saving throws for the hour (the rule: the fight)",
+  "omitted": [
+   "the willing pact partner within 60 feet gains the same bonuses",
+   "4d10 + 10 unresistable force damage to both at the end of the hour (past the fight)",
+   "+2 and advantage on Charisma checks"
+  ]
+ },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Infernal Blade": {
   "sha256": "ddae78c32061ac254592ec37ea3c38c9383ddee41c47c61b88788f36c8b086ca",
   "rule": {
@@ -2379,6 +2477,29 @@
   "base": "Whip",
   "omitted": [
    "action: 1d4 fire burst within 5 feet (DC 13 Dexterity), once per day as a bonus action"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Infernal Flame Staff": {
+  "sha256": "5a95c54a1f83a4f70e421c2f71bdc83335b2f9aac3ff33f8df6689d88ce3b9b0",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "spell_dc",
+     "value": 2,
+     "until": "encounter",
+     "group": "codex.infernal flame staff.spell_dc"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "+2 to the DC of the wielder's save effects (spell_dc); not with a sheet DC that already counts it",
+  "omitted": [
+   "+2 to spell attack rolls (needs primitive: spell attack roll modifier)",
+   "the 20-foot infernal explosion, 6d6 fire and 6d6 necrotic under one Dexterity save (needs primitive: two damage types under one save)",
+   "12 charges of fireball, hellfire storm, fire shield, wall of fire and delayed blast fireball (casting a spell from an item)"
   ]
  },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Infernal Juggernaut Plate": {
@@ -2949,6 +3070,39 @@
    "8 charges of spells (casting a spell from an item)"
   ]
  },
+ "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Backpack of Flying": {
+  "sha256": "8a96020f714f78724b7b4aa5bc5efd9928ebb57d04c04ab3b7ad854db0f3ec02",
+  "rule": {
+   "time": "swift",
+   "cost": {
+    "Backpack of Flying": 2
+   },
+   "effects": [
+    {
+     "op": "energy",
+     "value": "1d4+2",
+     "kind": "fire",
+     "target": "other",
+     "radius": 5
+    }
+   ]
+  },
+  "params": [],
+  "activation": "item",
+  "pools": {
+   "Backpack of Flying": {
+    "max": 5,
+    "reset": "day"
+   }
+  },
+  "scope": "bonus action, 2 charges: 1d4 + 2 fire to each creature within 5 feet of the wearer",
+  "omitted": [
+   "the 50-foot flight in a straight line (1 charge; no forced-movement primitive)",
+   "feather fall after flying up",
+   "regains 1d4 + 1 charges at dawn (the rule resets the 5 charges)",
+   "the malfunction roll at 0 charges"
+  ]
+ },
  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Dawnbolter": {
   "sha256": "e3e65373490e4e30e5c147ea6944743a7c76f047747533045eaffe69faee2fe4",
   "rule": {
@@ -3095,6 +3249,49 @@
    "arrow hold"
   ]
  },
+ "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Scimitar of the Arcanaweave": {
+  "sha256": "1c00e47d19212b06931b120594a3c1086177a3fb57d15b78c35fdd06b727f5a8",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "2d4",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "light",
+     "riders": [
+      {
+       "kind": "necrotic",
+       "value": "2d6"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 2
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 2
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic scimitar: the wielder's attack and damage bonus plus 2; 2d4 slashing and 2d6 necrotic on a hit",
+  "base": "Scimitar",
+  "omitted": [
+   "the bonus-action melee attack after the Attack action (1d4 slashing and 1d6 necrotic)",
+   "1d6 added to a skill check, once until dusk",
+   "sentience: a living spell that disagrees leaves it a +1 scimitar"
+  ]
+ },
  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Seryl the Laughing Bow": {
   "sha256": "7414e7c165c99d4ad8bb2f91feaa02e7524cead57a3e6db852658c7c0be58917",
   "rule": {
@@ -3216,6 +3413,29 @@
   "scope": "only while wearing no armour and no shield (the sheet's responsibility)",
   "omitted": []
  },
+ "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Belt of Naked Invisibility": {
+  "sha256": "c0d57034d452f4c848fc1312b433f1b8dbd10113da2b2a7307487d6e2dfee25e",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "invisible",
+     "value": 1,
+     "until": "encounter",
+     "group": "invisibility"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "item",
+  "scope": "the wearer turns invisible until it attacks (ordinary invisibility, the 'invisibility' group)",
+  "omitted": [
+   "carried and worn items other than the belt stay visible",
+   "ends when the belt is removed, when the wearer casts a spell, or as a bonus action",
+   "usable at will (the rule needs no pool)"
+  ]
+ },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Buckle of Protection": {
   "sha256": "fc065fa0cf04562ac6354314364e587f7116ddca0cb692485f5562edc2d5b080",
   "rule": {
@@ -3255,6 +3475,155 @@
   "activation": "passive",
   "scope": "while worn, for the encounter",
   "omitted": []
+ },
+ "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Candle of Protection": {
+  "sha256": "bb968dad67989bfa8689c5a021afef2b56ed0e17b62f861e7cb203a87452d725",
+  "rule": {
+   "time": "main",
+   "cost": {
+    "Candle of Protection": 1
+   },
+   "effects": [
+    {
+     "op": "area",
+     "target": "other",
+     "center": "self",
+     "radius": 20,
+     "rounds": 600,
+     "pulse": "occupant",
+     "effects": [
+      {
+       "op": "energy",
+       "value": "1d6",
+       "kind": "radiant",
+       "target": "other",
+       "only": {
+        "types": [
+         "undead"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "params": [],
+  "activation": "item",
+  "pools": {
+   "Candle of Protection": {
+    "max": 1,
+    "reset": "encounter"
+   }
+  },
+  "scope": "lit candle: 1d6 radiant to each undead enemy that starts its turn within its light (10 feet bright and 10 feet dim)",
+  "omitted": [
+   "the light stays where the candle is (the area is centred on the user when lit)",
+   "the candle burns 1 hour in total, snuffed in 1-minute increments (the rule lights it once per fight, 600 rounds)"
+  ]
+ },
+ "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Screaming Lantern": {
+  "sha256": "052721af3c204c74a1302bef79443eefb2f453c687b715281712c9910e66fe41",
+  "rule": {
+   "time": "swift",
+   "cost": {
+    "Screaming Lantern": 1
+   },
+   "effects": [
+    {
+     "op": "area",
+     "target": "other",
+     "center": "self",
+     "radius": 20,
+     "rounds": 600,
+     "pulse": "occupant",
+     "effects": [
+      {
+       "op": "energy",
+       "value": 1,
+       "kind": "sonic",
+       "target": "other"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [],
+  "activation": "item",
+  "pools": {
+   "Screaming Lantern": {
+    "max": 1,
+    "reset": "encounter"
+   }
+  },
+  "scope": "20-ft. area around the holder: 1 thunder (sonic) to each enemy that starts its turn inside while the lantern screams",
+  "omitted": [
+   "the area stays where the shutters were opened (the lantern does not carry it)",
+   "creatures that cannot hear are unaffected; the holder and allies inside also take it (engine areas strike enemies)",
+   "opening the shutters is an object interaction (the rule spends a swift action, once per fight)",
+   "the scream lasts until the shutters close (the rule: 600 rounds)"
+  ]
+ },
+ "dnd5e_item|Tasha's Cauldron of Everything (5e)|BABA YAGA'S MORTAR AND PESTLE": {
+  "sha256": "377500c7b339933e41caeb11e2341cc09665d4ade1a7effd2408daa889d7f8bb",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d6",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 3
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 3
+   }
+  ],
+  "activation": "attack",
+  "scope": "the pestle extended as a magic quarterstaff: the wielder's attack and damage bonus plus 3",
+  "base": "Quarterstaff",
+  "omitted": [
+   "up to 3 of the pestle's 12 charges on a melee hit for 1d8 force each",
+   "versatile two-handed damage (1d8)",
+   "random artifact properties (Dungeon Master's Guide tables)",
+   "the mortar's grinding, material, tool and travel properties"
+  ]
+ },
+ "dnd5e_item|Tasha's Cauldron of Everything (5e)|BLOODWELL VIAL": {
+  "sha256": "e75c346243e1829bb6ab74f62e2f83ed058597714044fc34d5b5ab4a2ab34845",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "spell_dc",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.bloodwell vial.spell_dc"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "uncommon vial: +1 to the DC of the bearer's save effects (spell_dc); not with a sheet DC that already counts it",
+  "omitted": [
+   "rare (+2) and very rare (+3) vials (the rule is the uncommon +1)",
+   "the same bonus to spell attack rolls (needs primitive: spell attack roll modifier)",
+   "the bonus applies to sorcerer spells only",
+   "regaining 5 sorcery points when rolling Hit Dice"
+  ]
  },
  "dnd5e_item|Tasha's Cauldron of Everything (5e)|DEVOTEE'S CENSER": {
   "sha256": "6f62546db1426884173b73346dea3fa1cc2e26f1be3a21019beca400a172e616",
