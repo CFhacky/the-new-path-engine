@@ -104,7 +104,8 @@ def skill_loader(**request):
     skill = request["skill"]
     paths = ["SKILL.md"]
     if request.get("arc"):
-        paths.append("references/arc-" + request["arc"] + ".md")
+        paths.extend(("references/arc-" + request["arc"] + ".md", "references/voice-corrections.md",
+                      "references/prose-gold-standard.md", "references/continuation-discipline.md"))
     files = []
     for path in paths:
         raw = f'# {skill}\nSynthetic operative instruction for {path}: preserve the held checkpoint.\n'
@@ -166,10 +167,17 @@ class Recovery(unittest.TestCase):
                                 for url, page in self.packet["pages"].items()}
         self.packet["triggers"] = {"structuredContent": self.packet["triggers"]}
         self.packet["deferred"] = {"content": [{"type": "text", "text": json.dumps(self.packet["deferred"])}]}
+        before = deepcopy(self.packet)
         result = self.run_route()
         self.assertEqual("prepared", result["status"], result)
+        self.assertEqual(before, self.packet)
         self.assertEqual("project_notion_readback", result["evidence_input"])
         self.assertIn("Project Notion original readback", result["source_methods"])
+        files = [file for skill in result["skills"]["skills"] for file in skill["files"]]
+        self.assertEqual(7, len(files))
+        self.assertTrue(all(file["content"] for file in files))
+        self.assertNotIn("repair_required", result)
+        self.reader.assert_not_called()
 
     def test_direct_markdown_api_shape(self):
         self.packet["pages"] = {url: {"id": url.rsplit("/", 1)[1], "url": url, "title": page["title"],
@@ -187,6 +195,47 @@ class Recovery(unittest.TestCase):
                 self.assertIn("required_live_reads", result)
                 expected = evidence_digest({key: value for key, value in result.items() if key != "receipt_sha256"})
                 self.assertEqual(expected, result["receipt_sha256"])
+
+    def test_missing_resume_link_identifies_one_page_to_repair_and_retry_without_losing_other_sources(self):
+        lane_url = PAGES["lane_router"]
+        original = original_fetch(self.packet["pages"][lane_url])
+        self.packet["pages"][lane_url]["text"] = self.packet["pages"][lane_url]["text"].split(
+            "## Exact-freeze resume surface", 1)[0]
+        damaged = deepcopy(self.packet)
+        result = self.run_route()
+        self.assertEqual("source_required", result["status"])
+        self.assertEqual(damaged, self.packet)
+        self.loader.assert_not_called()
+        self.reader.assert_not_called()
+        repair = result["repair_required"]
+        self.assertEqual({"tool": TOOL_NAME, "scope": LIVE_SCOPE, "request": REQUEST, "same_turn": True},
+                         repair["retry"])
+        self.assertEqual(1, len(repair["repairs"]))
+        target = repair["repairs"][0]
+        self.assertEqual("lane_router", target["source_role"])
+        self.assertEqual(lane_url, target["source_url"])
+        self.assertEqual("Exact-freeze resume surface", target["locator"])
+        self.assertEqual(PAGES["resume_router"], target["required_link_target"])
+        self.assertEqual(["pages", lane_url], target["readback_path"])
+        self.assertEqual("replace_page_with_original_fetch", target["action"])
+        self.assertIn("do not manufacture", target["instruction"])
+        self.assertEqual(target, result["errors"][0]["repair"])
+
+        # Follow the returned repair instruction: replace only the named entry
+        # with the actual connector fetch; preserve every other page and SQL reply.
+        section, url = target["readback_path"]
+        self.packet[section][url] = original
+        repaired = self.run_route()
+        self.assertEqual("prepared", repaired["status"], repaired)
+        self.assertNotIn("repair_required", repaired)
+        self.assertEqual(damaged["triggers"], self.packet["triggers"])
+        self.assertEqual(damaged["deferred"], self.packet["deferred"])
+        self.assertEqual({key: value for key, value in damaged["pages"].items() if key != lane_url},
+                         {key: value for key, value in self.packet["pages"].items() if key != lane_url})
+        self.assertEqual(7, sum(len(skill["files"]) for skill in repaired["skills"]["skills"]))
+        self.assertEqual((0, 0, False, False), tuple(repaired[key] for key in
+                                                  ("writes", "rolls", "time_advanced", "played")))
+        self.reader.assert_not_called()
 
     def test_partial_or_wrong_sql_source_is_never_accepted(self):
         for field in ("triggers", "deferred"):
@@ -319,10 +368,16 @@ class HostedBoundary(unittest.TestCase):
         self.assertEqual(2, provider.call_count)
 
     def test_required_reads_include_the_live_storage_and_lane_override_contract(self):
-        contract = required_s076_project_reads()["readback_contract"]
+        reads = required_s076_project_reads()
+        contract = reads["readback_contract"]
         self.assertEqual(8, contract["page_count"])
-        self.assertEqual(PAGES["recordkeeping"], contract["page_excerpts"]["recordkeeping"]["url"])
-        self.assertTrue(any("R11" in text for text in contract["page_excerpts"]["lane_router"]["keep"]))
+        self.assertEqual("complete_original_notion_fetch", contract["page_content"])
+        self.assertIn("COMPLETE ORIGINAL", reads["readback"])
+        self.assertIn("Do not manually construct excerpts", reads["readback"])
+        self.assertIn("Unmodified original", contract["shape"]["pages"]["values"])
+        self.assertNotIn("page_excerpts", contract)
+        self.assertEqual(PAGES["recordkeeping"], contract["page_requirements"]["recordkeeping"]["url"])
+        self.assertTrue(any("R11" in text for text in contract["page_requirements"]["lane_router"]["must_contain"]))
 
 
 class NotionBlocks(unittest.TestCase):

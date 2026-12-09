@@ -34,6 +34,10 @@ _QUERY_PATH = re.compile(r"/data_sources/[a-f0-9-]+/query\Z", re.I)
 class SourceError(ValueError):
     """Incomplete, changed, or unauthorized live campaign scope."""
 
+    def __init__(self, message, *, repair=None):
+        super().__init__(message)
+        self.repair = repair
+
 
 def _read_only(call):
     def read(path, body=None):
@@ -93,9 +97,19 @@ def _links(page, accepts):
     }
 
 
-def _needs_link(page, url, description):
+def _needs_link(page, url, description, *, locator):
     if not _links(page, lambda _block, item: _page_key(item.get("url")) == _page_key(url)):
-        raise SourceError(f"The current source does not link the {description}.")
+        raise SourceError(f"The current source does not link the {description}.", repair={
+            "action": "replace_page_with_original_fetch",
+            "source_url": page["url"], "source_title": page["title"],
+            "source_role": next((role for role, ref in PAGES.items()
+                                 if _page_key(ref) == _page_key(page["url"])), "governing_page"),
+            "locator": locator, "required_link_target": url, "required_link_label": description,
+            "readback_path": ["pages", page["url"]],
+            "instruction": "Fetch this source page with the project's authorized Notion connector and replace only "
+                           "its readback entry with the complete original fetch result. Preserve the original "
+                           "paragraph and link markup; do not manufacture the missing link.",
+        })
 
 
 def _one_link(page, accepts, description):
@@ -262,6 +276,8 @@ def read_s076_sources(call, *, profile=None):
         failure = {"role": role, "reason": reason}
         if (status := getattr(exc, "status", None)) is not None:
             failure["http_status"] = status
+        if isinstance(exc, SourceError) and exc.repair:
+            failure["repair"] = exc.repair
         out["errors"].append(failure)
 
     def collect(tasks):
@@ -278,8 +294,8 @@ def read_s076_sources(call, *, profile=None):
             return out
         try:
             campaign, lane, resume = (out["pages"][role] for role in roles[:3])
-            _needs_link(campaign, lane["url"], "Campaign Lane Router")
-            _needs_link(lane, resume["url"], "Campaign Resume Router")
+            _needs_link(campaign, lane["url"], "Campaign Lane Router", locator="The New Path")
+            _needs_link(lane, resume["url"], "Campaign Resume Router", locator="Exact-freeze resume surface")
             trigger_url = _one_link(lane, lambda _block, item: "trigger register" == _label(item.get("label")),
                                     "Trigger Register")
             card_url = _one_link(resume, lambda _block, item: (
@@ -328,31 +344,38 @@ def required_s076_project_reads():
         "pages": {role: PAGES[role] for role in authority_roles},
         "follow": ("Use the Resume Router's linked Arik — Avernus child. From that card's original "
                    "Snapshot authority paragraph, open the two named S076 sources."),
-        "readback": ("Use this project's private Notion fetch and query_data_sources tools. Return all "
-                     "eight page excerpts and both complete SQL replies together as source_readback. "
-                     "Copy each required paragraph or section verbatim, including original headings "
-                     "and link markup. A page URL in the outer map does not replace its link inside "
-                     "the source paragraph. Keep other rows and sections out of the compact excerpts."),
+        "readback": ("Use this project's private Notion fetch and query_data_sources tools. Return the "
+                     "COMPLETE ORIGINAL fetch result for each of the eight pages and both complete SQL replies "
+                     "together as source_readback. Do not manually construct excerpts, summarize, strip links "
+                     "or headings, or rewrite connector objects. The authenticated live transport supports "
+                     "these full results. The locators below are validation checks, not an extraction recipe."),
         "readback_contract": {
             "page_count": 8,
+            "page_content": "complete_original_notion_fetch",
             "shape": {
                 "pages": {
                     "keys": "Exact URLs of the eight fetched pages",
-                    "values": {"url": "Same exact URL", "title": "Original Notion title",
-                               "text": "Required verbatim Notion excerpts", "complete_section": True},
+                    "values": "Unmodified original Notion fetch objects, retaining id, url, title, full text "
+                              "and metadata. Original MCP content or structuredContent wrappers are accepted.",
                 },
                 "triggers": "Entire trigger_register SQL result, including results, data_source_ids and has_more",
                 "deferred": "Entire deferred_dice SQL result, including results, data_source_ids and has_more",
             },
-            "page_excerpts": {
+            "repair": "If validation reports a missing source link or section, fetch the named source page "
+                      "again and replace only that page with its full original result. Keep every other page "
+                      "and both SQL results unchanged; retry this tool with the same scope and request in "
+                      "this turn. Report a source blocker only when the actual fetch remains unavailable or "
+                      "the complete original source still fails validation, not because a manually shortened "
+                      "packet omitted evidence.",
+            "page_requirements": {
                 "campaign_router": {
                     "url": PAGES["campaign_router"],
-                    "keep": ["The paragraph under The New Path containing the Campaign Lane Router link."],
+                    "must_contain": ["The paragraph under The New Path containing the Campaign Lane Router link."],
                     "link_targets": [PAGES["lane_router"]],
                 },
                 "lane_router": {
                     "url": PAGES["lane_router"],
-                    "keep": ["The Trigger Register link paragraph", "The S076 Hell Day Skyreach row",
+                    "must_contain": ["The Trigger Register link paragraph", "The S076 Hell Day Skyreach row",
                              "The complete Span / ROC row separating its later checkpoint from the main freeze",
                              "The complete register-step paragraph with the R11 firing-field override",
                              "The Exact-freeze resume surface paragraph containing the Campaign Resume Router link"],
@@ -360,23 +383,23 @@ def required_s076_project_reads():
                 },
                 "resume_router": {
                     "url": PAGES["resume_router"],
-                    "keep": ["The complete literal <page url=...>Arik — Avernus ...</page> child under Current lanes."],
+                    "must_contain": ["The complete literal <page url=...>Arik — Avernus ...</page> child under Current lanes."],
                     "child_label_prefix": "Arik — Avernus",
                 },
                 "avernus_card": {
                     "from": {"role": "resume_router", "child_label_prefix": "Arik — Avernus"},
-                    "keep": ["EXACT LIVE FREEZE", "Snapshot authority including both S076 links",
+                    "must_contain": ["EXACT LIVE FREEZE", "Snapshot authority including both S076 links",
                              "Run Arik, Mode A resume, including the Phase 0 and date prohibitions"],
                     "link_targets_from_source": ["POST-S076 RECOVERY BOOT", "S076 — RECOVERED CANON CLOSE"],
                 },
                 "recovery_boot": {
                     "from": {"role": "avernus_card", "link_label_contains": "POST-S076 RECOVERY BOOT"},
-                    "keep": ["Exact scene boundary", "Mode A — Continue S076 before formal close",
+                    "must_contain": ["Exact scene boundary", "Mode A — Continue S076 before formal close",
                              "First scene requirements", "Prohibitions"],
                 },
                 "s076_record": {
                     "from": {"role": "avernus_card", "link_label_contains": "S076 — RECOVERED CANON CLOSE"},
-                    "keep": ["4. Played events", "5. Bound mechanical results",
+                    "must_contain": ["4. Played events", "5. Bound mechanical results",
                              "6. Character, NPC, and organization deltas",
                              "7. Knowledge and dramatic-irony state at the stop", "8. Threat and clock deltas",
                              "11. Exact next opening state"],
@@ -384,11 +407,11 @@ def required_s076_project_reads():
                 },
                 "knowledge_propagation": {
                     "url": PAGES["knowledge_propagation"],
-                    "keep": ["PURPOSE", "WHEN TO CREATE A PROPAGATION ENTRY", "HOW TO READ (Session Open Protocol)"],
+                    "must_contain": ["PURPOSE", "WHEN TO CREATE A PROPAGATION ENTRY", "HOW TO READ (Session Open Protocol)"],
                 },
                 "recordkeeping": {
                     "url": PAGES["recordkeeping"],
-                    "keep": ["When any agent keeps a campaign record", "Standing rule for all interacting agents",
+                    "must_contain": ["When any agent keeps a campaign record", "Standing rule for all interacting agents",
                              "Which record receives this information?", "Copyable ordinary GM record",
                              "Before creating, updating or consuming a record"],
                     "include": "All table rows and link markup, preserving native field names and the ordinary note template.",
@@ -550,9 +573,9 @@ def read_s076_project_sources(readback):
             put(role, PAGES[role])
         campaign, lane, resume = (out["pages"][name] for name in roles[:3])
         role = "s076_scope"
-        _needs_link(campaign, lane["url"], "Campaign Lane Router")
-        _needs_link(lane, resume["url"], "Campaign Resume Router")
-        _needs_link(lane, TRIGGER_URL, "Trigger Register")
+        _needs_link(campaign, lane["url"], "Campaign Lane Router", locator="The New Path")
+        _needs_link(lane, resume["url"], "Campaign Resume Router", locator="Exact-freeze resume surface")
+        _needs_link(lane, TRIGGER_URL, "Trigger Register", locator="Trigger Register")
         card_url = _one_link(resume, lambda _block, item: (
             item.get("kind") == "child_page" and (_label(item.get("label")) + " ").startswith("arik avernus ")
         ), "Arik Avernus recovery card")
@@ -596,5 +619,8 @@ def read_s076_project_sources(readback):
         out.update(deferred_rows=deferred, deferred_complete=True, complete=True)
     except (ValueError, TypeError, KeyError, AttributeError) as exc:
         reason = str(exc) if isinstance(exc, SourceError) else "The structured project Notion readback is invalid."
-        out["errors"].append({"role": role, "reason": reason})
+        failure = {"role": role, "reason": reason}
+        if isinstance(exc, SourceError) and exc.repair:
+            failure["repair"] = exc.repair
+        out["errors"].append(failure)
     return out

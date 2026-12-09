@@ -35,9 +35,14 @@ def route_campaign_recovery(scope: str, request: str, source_readback: dict | No
     next beat, relevant people, received information, or due and held events at
     Skyreach. The router retrieves live Notion evidence and skill files. If it
     returns required_live_reads, use this project's authenticated Notion tools
-    to execute those reads, then send the results as source_readback with the
-    same request. This is part of the same read-only workflow; continue it
-    yourself before answering or playing any part of the scene.
+    to execute those reads, then send the COMPLETE ORIGINAL page fetch objects
+    and complete SQL replies as source_readback with the same request. Do not
+    manually shorten, summarize or reconstruct the fetched pages. If a response
+    contains repair_required, fetch its named page, replace only that entry,
+    preserve the other pages and SQL results, and retry the same request in
+    this turn. source_required is an unfinished read step, not a reason to stop
+    while the specified source fetch remains available. Complete this read-only
+    workflow yourself before answering or playing any part of the scene.
     """
     from .gm_tools import load_gm_skill, notion_call
 
@@ -62,7 +67,25 @@ def recover(scope, request, *, source_readback=None, notion_call, skill_loader):
     result = route_s076_recovery(request, read_sources=read_sources, load_skill=skill_loader)
     if result.get("status") == "source_required":
         result |= {"required_live_reads": required_s076_project_reads(),
-                   "next_step": "Use the authorized Notion tools in this project and return the live readback in the same turn."}
+                   "next_step": "Fetch the required sources with this project's authorized Notion tools. "
+                                "Return complete original page fetch objects and complete SQL replies, "
+                                "then retry this tool with the same scope and request in this turn."}
+        if source_readback is not None:
+            repairs = [error["repair"] for error in result.get("errors", []) if error.get("repair")]
+            result["repair_required"] = {
+                "repairs": repairs,
+                "preserve": "Keep every supplied page and both SQL replies except the specifically repaired "
+                            "entries. Preserve original connector objects; do not rebuild compact excerpts.",
+                "retry": {"tool": TOOL_NAME, "scope": scope, "request": request, "same_turn": True},
+                "completion": "A validation failure is not a completed recovery. Execute the indicated read "
+                              "and retry now. Report a source blocker only if the actual required fetch "
+                              "remains unavailable or the complete original source still fails validation.",
+            }
+            result["next_step"] = (
+                ("Repair the named source entries now using complete original Notion fetch results. " if repairs else
+                 "Repair the supplied readback using the returned validation errors and required_live_reads contract. ")
+                + "Retain all other readback fields, and call route_campaign_recovery again with the same "
+                  "scope and request in this turn.")
         from .gm_table_evidence import evidence_digest
         result.pop("receipt_sha256", None)
         result["receipt_sha256"] = evidence_digest(result)

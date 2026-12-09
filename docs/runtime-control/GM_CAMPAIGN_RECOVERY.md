@@ -31,12 +31,21 @@ The tests use disposable synthetic source packets.
    rejected by the recovery provider.
 3. If the service returns `required_live_reads`, the hosted GM uses its own
    authenticated Notion connector. Follow the returned page links and query
-   specifications. Preserve required headings, original link markup and full
-   requested sections. SQL replies must retain their data-source identities,
-   row arrays and pagination/completeness indicators.
-4. Return that readback to the same tool and request. Repair actionable
-   validation failures and continue until a prepared receipt or an actual
-   unavailable source is established. `source_required` is an unfinished step.
+   specifications. Pass the **complete original fetch object for each page**,
+   preserving its body, title, identity, metadata and original links. Original
+   MCP `content` and `structuredContent` wrappers are accepted. Do not manually
+   construct excerpts or summarize source pages. Pass both complete original
+   SQL replies, retaining their data-source identities, row arrays and
+   pagination/completeness indicators.
+4. Return that readback to the same tool and request. A missing-link validation
+   failure includes `repair_required`: the source page URL, paragraph locator,
+   missing link target and readback entry to replace. Fetch the named page,
+   replace only that entry with its complete original result, preserve the other
+   pages and SQL replies, and retry the same scope and request **in this turn**.
+   Do not manufacture the missing link. `source_required` remains an unfinished
+   read step while the indicated source fetch is available. Report a blocker
+   only if the required fetch remains unavailable or the complete original
+   source still fails validation.
 5. Read and apply the returned skill contents. File names and hashes establish
    provenance; they do not replace the instructions inside those files.
 
@@ -80,8 +89,9 @@ and their corresponding worker results, so source readback and full skill
 instructions survive transport. Ordinary tools and fixture clients retain the
 128,000-byte limit. The larger limit grants no new tool or scope access.
 
-Test discovery and authorization, large-packet round trips, malformed/partial
-sources, missing authoritative links, actual skill contents and hashes,
+Test discovery and authorization, large-packet round trips, original fetch
+envelopes, targeted same-request repair of missing authoritative links,
+malformed/partial sources, actual skill contents and hashes,
 cross-lane isolation, and the absence of mutation paths. Then exercise both
 actual hosted projects. A passing local test or direct connector call does not
 establish that the hosted GM selects and completes the workflow automatically.
