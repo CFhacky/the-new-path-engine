@@ -185,6 +185,20 @@ class Recovery(unittest.TestCase):
                                 for url, page in self.packet["pages"].items()}
         self.assertEqual("prepared", self.run_route()["status"])
 
+    def test_original_connector_url_identifier_is_normalized_without_rewriting_input(self):
+        for url, page in list(self.packet["pages"].items()):
+            doc = original_fetch(page)
+            doc["id"] = url
+            doc["url"] = url + "?pvs=204"
+            self.packet["pages"][url] = {"structuredContent": doc,
+                                         "content": [{"type": "text", "text": json.dumps(doc)}]}
+        before = deepcopy(self.packet)
+        result = self.run_route()
+        self.assertEqual("prepared", result["status"], result)
+        self.assertEqual(before, self.packet)
+        self.packet["pages"][PAGES["campaign_router"]]["structuredContent"]["id"] = FUTURE
+        self.assertEqual("source_required", self.run_route()["status"])
+
     def test_missing_chain_link_cannot_be_replaced_by_outer_map_key(self):
         for role, target in (("campaign_router", PAGES["lane_router"]), ("lane_router", PAGES["resume_router"])):
             with self.subTest(role=role):

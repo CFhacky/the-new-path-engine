@@ -455,6 +455,16 @@ def _unwrap(raw):
     return raw
 
 
+def _original_page_id(value):
+    """The connector echoes either a UUID or its exact Notion URL as id."""
+    if not isinstance(value, str) or not value:
+        raise SourceError("The original page fetch must retain its page identifier.")
+    try:
+        return page_id(_page_key(value) or value)
+    except (ValueError, TypeError, AttributeError):
+        raise SourceError("The original page identifier must be a Notion page UUID or matching Notion URL.") from None
+
+
 def _excerpt_body(url, raw):
     if _page_key(raw.get("url")) != _page_key(url):
         raise SourceError("The project Notion readback belongs to a different page.")
@@ -465,9 +475,14 @@ def _excerpt_body(url, raw):
     if any(item.get(key) for item in (raw, raw.get("metadata") or {})
            for key in ("truncated", "unknown_block_ids", "unknown_block_count")):
         raise SourceError("A truncated or incomplete project Notion result cannot authorize this check.")
-    if raw.get("complete_section") is True and isinstance(raw.get("text"), str) and not raw.get("id"):
+    if raw.get("complete_section") is True and isinstance(raw.get("text"), str) and "id" not in raw:
         return raw["text"], "Project Notion excerpts"
-    return page_md(url, raw), "Project Notion original readback"
+    identifier = _original_page_id(raw.get("id"))
+    if identifier != page_id(_page_key(url)):
+        raise SourceError("The original fetch page ID does not match the requested source page.")
+    # Notion fetch(id=<URL>) may echo that URL in id. Normalize only this local
+    # adapter copy; keep the original connector envelope and source body intact.
+    return page_md(url, raw | {"id": identifier}), "Project Notion original readback"
 
 
 def _project_page(url, raw):

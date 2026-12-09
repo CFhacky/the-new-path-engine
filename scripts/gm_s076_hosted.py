@@ -33,31 +33,47 @@ def route_campaign_recovery(scope: str, request: str, source_readback: dict | No
 
     Pass the player's ordinary wording. Select this for a question about the
     next beat, relevant people, received information, or due and held events at
-    Skyreach. The router retrieves live Notion evidence and skill files. If it
-    returns required_live_reads, use this project's authenticated Notion tools
-    to execute those reads, then send the COMPLETE ORIGINAL page fetch objects
-    and complete SQL replies as source_readback with the same request. Do not
-    manually shorten, summarize or reconstruct the fetched pages. If a response
-    contains repair_required, fetch its named page, replace only that entry,
-    preserve the other pages and SQL results, and retry the same request in
-    this turn. source_required is an unfinished read step, not a reason to stop
-    while the specified source fetch remains available. Complete this read-only
-    workflow yourself before answering or playing any part of the scene.
+    Skyreach. If the service needs the project's authenticated Notion connection,
+    it returns collecting_sources, an opaque recovery_id and next_read. Execute
+    that one read, then call this tool with the SAME scope and request and
+    source_readback containing recovery_id plus exactly one original page in
+    pages:{exact_url:original_fetch}, or one original triggers/deferred SQL result.
+    Repeat next_read in this turn until prepared. Previously accepted parts stay
+    in private memory; never copy the whole source packet or shorten source text.
+    repair_required identifies the one original result to replace. A token-only
+    source_readback polls this recovery. start_collection:true starts a fresh
+    collection explicitly. Collections expire after 20 minutes. Complete this
+    read-only workflow yourself before answering or playing any scene.
     """
     from .gm_tools import load_gm_skill, notion_call
 
     return recover(scope, request, source_readback=source_readback, notion_call=notion_call, skill_loader=load_gm_skill)
 
 
-def recover(scope, request, *, source_readback=None, notion_call, skill_loader):
+def recover(scope, request, *, source_readback=None, notion_call, skill_loader, collection_store=None):
     boundary = {"writes": 0, "rolls": 0, "time_advanced": False, "played": False}
     if scope != LIVE_SCOPE:
         return {"status": "not_configured", **boundary}
     if not isinstance(request, str) or not request.strip() or len(request) > 2200:
         return {"status": "invalid_request", **boundary}
 
-    from .gm_s076_router import route_s076_recovery
+    from .gm_s076_router import matches_s076_recovery, route_s076_recovery
     from .gm_s076_sources import read_s076_project_sources, read_s076_sources, required_s076_project_reads
+
+    def collections():
+        from .gm_s076_collection import DEFAULT_COLLECTIONS
+        return collection_store if collection_store is not None else DEFAULT_COLLECTIONS
+
+    if isinstance(source_readback, dict) and ({"start_collection", "recovery_id"} & source_readback.keys()):
+        if not matches_s076_recovery(request):
+            return {"status": "outside_scope", **boundary}
+        if "start_collection" in source_readback:
+            if set(source_readback) != {"start_collection"} or source_readback["start_collection"] is not True:
+                return {"status": "invalid_request", "error": "invalid_collection_start", **boundary}
+            return collections().start(scope, request)
+        return collections().submit(scope, request, source_readback, finish=lambda packet: recover(
+            scope, request, source_readback=packet, notion_call=notion_call,
+            skill_loader=skill_loader, collection_store=collections()))
 
     def read_sources():
         if source_readback is not None:
@@ -66,6 +82,8 @@ def recover(scope, request, *, source_readback=None, notion_call, skill_loader):
 
     result = route_s076_recovery(request, read_sources=read_sources, load_skill=skill_loader)
     if result.get("status") == "source_required":
+        if source_readback is None:
+            return collections().start(scope, request)
         result |= {"required_live_reads": required_s076_project_reads(),
                    "next_step": "Fetch the required sources with this project's authorized Notion tools. "
                                 "Return complete original page fetch objects and complete SQL replies, "
@@ -99,10 +117,13 @@ def add_s076_recovery_tool(server, scopes, *, recovery_reader=None, skill_loader
     from mcp.types import ToolAnnotations
 
     from .gm_tools import load_gm_skill, notion_call
+    from .gm_s076_collection import RecoveryCollections
+
+    collection_store = RecoveryCollections()
 
     def run(scope: str, request: str, source_readback: dict | None = None) -> dict:
         return recover(scope, request, source_readback=source_readback, notion_call=recovery_reader or notion_call,
-                       skill_loader=skill_loader or load_gm_skill)
+                       skill_loader=skill_loader or load_gm_skill, collection_store=collection_store)
 
     server.add_tool(run, name=TOOL_NAME, description=route_campaign_recovery.__doc__,
                     annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=False))

@@ -97,6 +97,7 @@ The only cross-session files scripts may own are explicitly ratified operational
 | `resume_card.py` | Notion Resume Schema `3c4e8214-84b0-81dc-b0ae-eaf6ebb9bb48`; validates dated mirrors only |
 | `docs/runtime-control/PLAY_CONTRACT.md` | Notion Play Contract `3c4e8214-84b0-818f-93c0-df1da2e52043` |
 | `gm_s076_sources.py`, `gm_s076_router.py`, `gm_s076_hosted.py` | Live Campaign Router, Lane Router, Resume Router, linked recovery authorities and Recordkeeping Standard; reads and preparation only. Pinned skill files supply procedure; later-checkpoint effects apply only when the current lane authority explicitly authorizes their carryover. |
+| `gm_s076_collection.py` | Operational assembly of original authenticated source reads only; no campaign authority. Opaque tokens bind one live scope and exact request to private memory, bounded to eight collections, 1 MiB of serialized data each and twenty minutes. Complete source-chain and skill validation still governs preparation; collection creates no campaign record or effect. |
 | `docs/runtime-control/GM_CAMPAIGN_RECOVERY.md` | The same live recovery authority chain and the user's read-only verification instruction; operational protocol, never current campaign state. |
 
 ## Runtime-control boundary

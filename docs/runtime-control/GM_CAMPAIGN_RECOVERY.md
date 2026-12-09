@@ -29,25 +29,44 @@ The tests use disposable synthetic source packets.
 2. The service attempts the live source chain through its read-only Notion
    provider. A POST to a data-source query is a read; all other writes are
    rejected by the recovery provider.
-3. If the service returns `required_live_reads`, the hosted GM uses its own
-   authenticated Notion connector. Follow the returned page links and query
-   specifications. Pass the **complete original fetch object for each page**,
-   preserving its body, title, identity, metadata and original links. Original
-   MCP `content` and `structuredContent` wrappers are accepted. Do not manually
-   construct excerpts or summarize source pages. Pass both complete original
-   SQL replies, retaining their data-source identities, row arrays and
-   pagination/completeness indicators.
-4. Return that readback to the same tool and request. A missing-link validation
-   failure includes `repair_required`: the source page URL, paragraph locator,
-   missing link target and readback entry to replace. Fetch the named page,
-   replace only that entry with its complete original result, preserve the other
-   pages and SQL replies, and retry the same scope and request **in this turn**.
-   Do not manufacture the missing link. `source_required` remains an unfinished
-   read step while the indicated source fetch is available. Report a blocker
-   only if the required fetch remains unavailable or the complete original
-   source still fails validation.
-5. Read and apply the returned skill contents. File names and hashes establish
+3. When the service cannot complete those reads, it returns `collecting_sources`,
+   an opaque `recovery_id`, and `next_read`. Use the project's authenticated
+   Notion connector to perform that **one** page fetch or SQL query. Submit only
+   that complete original result inside `source_readback`, alongside the same
+   `recovery_id`. A page uses `pages: {exact_url: original_fetch}`; a query uses
+   `triggers: original_result` or `deferred: original_result`, as `submit_as`
+   specifies. Keep the original scope and request unchanged.
+4. Continue the returned `next_read` in the same turn. The service retains
+   previously accepted parts in private memory, so the GM never has to copy all
+   eight pages and both queries into one large tool call. Preserve the original
+   page identity, body, metadata and links and every SQL row and completeness
+   field. Original `content` and `structuredContent` envelopes are accepted;
+   their unmodified `structuredContent` is also accepted. Never shorten pages,
+   reconstruct excerpts, or drop rows to fit a call.
+5. A malformed part returns `repair_required` with its source, expected shape
+   and safe structural diagnostics. Missing-link errors identify the source
+   paragraph and missing target. Replace only that original part with the same
+   token; accepted parts remain available. Do not manufacture missing evidence.
+   `collecting_sources` is not complete source-chain validation. The service
+   produces `prepared` only after all ten parts pass the complete chain, query,
+   state and skill checks. Report a blocker only if the actual fetch remains
+   unavailable or the complete original source still fails validation.
+6. Read and apply the returned skill contents. File names and hashes establish
    provenance; they do not replace the instructions inside those files.
+
+The external tool signature is unchanged. `source_readback: {start_collection:
+true}` explicitly starts a collection; `{recovery_id: token}` polls or retries
+the current one. A token is bound to its exact request and live scope. Each
+server allows at most eight collections, each holding at most 1,048,576 bytes
+of serialized source data for twenty minutes without extending that deadline
+on use. A timer clears expired entries. On success, source inputs are discarded
+and the bounded prepared receipt remains available for at most five minutes,
+within the original deadline. An identical final submission can retrieve that
+receipt without repeating skill loading; different submissions cannot alter a
+completed collection. No collection is written to disk or to campaign records.
+
+The previous one-shot `source_readback: {pages, triggers, deferred}` form remains
+compatible for callers that already possess a complete structured packet.
 
 The readback path uses the project's authorized Notion connection when the
 service's independently scoped integration cannot read a source. It never
@@ -89,7 +108,8 @@ and their corresponding worker results, so source readback and full skill
 instructions survive transport. Ordinary tools and fixture clients retain the
 128,000-byte limit. The larger limit grants no new tool or scope access.
 
-Test discovery and authorization, large-packet round trips, original fetch
+Test discovery and authorization, separate MCP calls sharing one collection,
+interleaved request isolation, expiry and byte limits, original fetch
 envelopes, targeted same-request repair of missing authoritative links,
 malformed/partial sources, actual skill contents and hashes,
 cross-lane isolation, and the absence of mutation paths. Then exercise both

@@ -105,7 +105,7 @@ async def main():
             wording = "Where are we at Skyreach, who is involved, and what is next? Hold the scene."
             denied = await call("route_campaign_recovery", {"scope": "hosted-acceptance", "request": wording})
             held = await call("route_campaign_recovery", {"scope": "universe-2-readonly", "request": wording})
-            if denied["status"] != "not_configured" or held.get("status") not in {"prepared", "source_required"}:
+            if denied["status"] != "not_configured" or held.get("status") not in {"prepared", "source_required", "collecting_sources"}:
                 raise RuntimeError("Scope restriction or held route failed.")
             advance = held.get("time_advanced", held.get("time_advance"))
             if held.get("writes") != 0 or held.get("rolls") != 0 or advance not in (False, 0):
