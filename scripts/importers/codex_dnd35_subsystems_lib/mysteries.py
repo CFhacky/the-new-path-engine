@@ -52,7 +52,7 @@ T = {
     # Gaps
     "Sight Eclipsed": gap(G_INFO), "Sharp Shadows": gap(G_TRIGGER),
     "Carpet of Shadow": gap(G_UTILITY), "Black Fire": gap(G_CONTINUING),
-    "Clinging Darkness": gap(G_MOVE), "Voice of Shadow": gap(G_UTILITY),
+    "Clinging Darkness": gap(G_MOVE), "Voice of Shadow": gap("needs primitive: command (a one-word compulsion; Will negates) or a 1-round daze limited to undead and constructs, one version per casting"),
     "Congress of Shadows": gap(G_UTILITY), "Flicker": gap(G_TRIGGER),
     "Bend Perspective": gap(G_INFO), "Piercing Sight": gap(G_INFO),
     "Dusk and Dawn": gap(G_UTILITY), "Shadow Skin": gap(G_INCOMPLETE),
@@ -71,7 +71,7 @@ T = {
     "Shadow Storm": gap(G_SPLIT), "Shadows Fade": gap(G_SPELLS),
     "Unravel Dweomer": gap(G_SPELLS), "Shadows Fade, Greater": gap(G_SPELLS),
     "Shadow Vision": gap(G_INFO), "Curtain of Shadows": gap(G_UTILITY),
-    "Unveil": gap(G_INFO), "Life Fades, Greater": gap(G_NONLETHAL),
+    "Unveil": gap("needs primitive: end named conditions on a touched creature (ability damage, blinded, confused, dazed, dazzled, deafened, diseased, exhausted, fatigued, immobilized, nauseated, sickened, stunned, poisoned)"), "Life Fades, Greater": gap(G_NONLETHAL),
     "Flesh Fails, Greater": gap(G_ABILITY), "Ephemeral Storm": gap(G_DEATH),
     "Ephemeral Image": gap(G_SUMMON), "Umbral Body": gap(G_INCORPOREAL),
     "Shadow Time": gap(G_UTILITY), "Prison of Night": gap(G_DEATH),
