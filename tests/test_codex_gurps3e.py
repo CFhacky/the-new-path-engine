@@ -271,6 +271,27 @@ class Conversion(unittest.TestCase):
         self.assertTrue(gap("gurps3e_spell", "GURPS Grimoire (3e)", "Presence")
                         .startswith("source: reaction rolls only ("))
 
+    def test_batch3_items(self):
+        # Earthstaff: "+2 to normal staff damage" on a quarterstaff (sw cr).
+        rules, rec = g.compile_item("Earthstaff", st=10)
+        self.assertEqual(rules["Earthstaff"]["effects"][0]["bonus"], 4)  # sw 1d+2, +2
+        self.assertEqual(rec["puissance"], 2)
+        # Avalanche Sling: a stated 3d crushing missile out to 600 yards.
+        rules, _ = g.compile_item("Avalanche Sling")
+        eff = rules["Avalanche Sling"]["effects"][0]
+        self.assertEqual((eff["dice"], eff["bonus"], eff["ranged"], eff["max_range"]),
+                         ("3d6", 0, True, 1800))
+        rules, rec = g.compile_item("Dwawen Mail")
+        self.assertEqual([(e["stat"], e["value"]) for e in rules["Dwawen Mail"]["effects"]],
+                         [("defense", 3), ("dr", 4)])
+        gap = lambda fam, book, name: g.codex_gap("gurps 3e", fam, book, name)  # noqa: E731
+        self.assertEqual(gap("gurps3e_item", "GURPS Magic Items 3 (3e)", "Endless Sixgun"),
+                         "source: base firearm not in the GCS Basic Set records")
+        self.assertTrue(gap("gurps3e_spell", "GURPS Grimoire (3e)", "Wizard Nose")
+                        .startswith("source: no combat rule in the text ("))
+        self.assertEqual(gap("gurps3e_spell", "GURPS Magic (3e)", "Weaken"),
+                         "needs primitive: damage to objects (inanimate objects only)")
+
     def test_gaps_are_named(self):
         with self.assertRaises(g.Unsupported) as ctx:
             g.compile_spell("Choke", skill=12)
