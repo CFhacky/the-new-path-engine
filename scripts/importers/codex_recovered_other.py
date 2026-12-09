@@ -23,8 +23,10 @@ them and kept out of the table.
   value that is missing or random is a gap, never a neutral stand-in; a 40K
   profile with no M column (3rd-5th edition) moves 30 ft, labelled.
 * ``terms_and_affixes``: a D&D 3.5 weapon or armour special ability becomes a
-  patch the engine already reads (a damage rider on a weapon profile, or a
-  card ``resistance`` entry), with its number read from the recovered text;
+  patch the engine already reads (a damage rider on a weapon profile, a card
+  ``resistance`` entry, or a competence bonus on one skill as an initial
+  ``skill.<name>`` modifier: Shadow, Silent Moves, Slick), with its number
+  read from the recovered text;
   Keen doubles the profile's threat range (its ``critical`` face). Every other
   ability and every GURPS 4e power modifier gets the primitive it lacks.
 * ``prestige_class``: the class chassis in the shape of character_state.CLASSES
@@ -429,10 +431,10 @@ RESISTS = {"Acid Resistance": "acid", "Cold Resistance": "cold",
            "Sonic Resistance": "sonic"}
 # The primitive each other DMG ability needs.
 DMG_GAPS = {
-    "Anarchic": "needs primitive: alignment-conditional damage rider",
-    "Axiomatic": "needs primitive: alignment-conditional damage rider",
-    "Holy": "needs primitive: alignment-conditional damage rider",
-    "Unholy": "needs primitive: alignment-conditional damage rider",
+    "Anarchic": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling)",
+    "Axiomatic": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling)",
+    "Holy": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling)",
+    "Unholy": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling)",
     "Bane": "needs primitive: creature-type-conditional attack and damage bonus",
     "Brilliant Energy": "needs primitive: ignore armor and shield AC bonuses",
     "Dancing": "needs primitive: autonomous animated weapon",
@@ -464,14 +466,16 @@ DMG_GAPS = {
     "Fortification": "needs primitive: percentage chance to negate critical hits",
     "Glamered": "needs primitive: disguised appearance (no combat effect)",
     "Reflecting": "needs primitive: spell reflection",
-    "Shadow": "needs primitive: Hide skill modifier",
-    "Silent Moves": "needs primitive: Move Silently skill modifier",
-    "Slick": "needs primitive: Escape Artist skill modifier",
     "Spell Resistance": "source: value varies with the armor's variant (no single SR in the row)",
     "Undead Controlling": "needs primitive: control undead",
     "Wild": "needs primitive: armor bonus kept in wild shape",
 }
 ENERGY = ("acid", "cold", "electricity", "fire", "sonic")
+# Armour special abilities that give a competence bonus on one skill: the
+# engine's skill modifier (abilities MODS "skill.<name>", D35E skill keys,
+# skill_check.SKILL_NAMES). The armour check penalty they keep is the sheet's.
+SKILL_AFFIXES = {"Shadow": ("hide", "Hide"), "Silent Moves": ("move_silently", "Move Silently"),
+                 "Slick": ("escape_artist", "Escape Artist")}
 
 
 def _flat(text):
@@ -504,6 +508,15 @@ def dmg_affix(name, full):
         if not m or not _energy(m[2], kind):
             raise Unsupported("source: resistance value unreadable in the recovered text")
         return {"resistance": {kind: int(m[1])}}, "armor"
+    if name in SKILL_AFFIXES:
+        # The base ability's bonus, before its Improved and Greater variants.
+        skill, label = SKILL_AFFIXES[name]
+        head = re.split(re.escape(name) + r",\s*Improved\s*:", text, maxsplit=1)[0]
+        m = re.search(rf"\+\s*(\d+)\.?\s*compe-?\s*tence\s+bonus[\W_]+(?:on|to)[\W_]+(?:its\s+)?"
+                      rf"(?:wear\S*\s+)?{label}\s+checks", head)
+        if not m:
+            raise Unsupported("source: skill bonus unreadable in the recovered text")
+        return {"skills": {skill: int(m[1])}}, "armor"
     raise Unsupported(DMG_GAPS.get(name, "needs primitive: unlisted DMG special ability"))
 
 
@@ -533,12 +546,27 @@ def apply_weapon(profile, patch):
     return out
 
 
+def armor_skill_rule(patch):
+    """The initial rule of a skill affix: a competence bonus on the skill for
+    the encounter (the DMG's +5 to Hide, Move Silently or Escape Artist)."""
+    return dict(time="initial", effects=[
+        dict(op="mod", stat="skill." + skill, value=value, bonus="competence", until="encounter",
+             group="armor.skill." + skill) for skill, value in sorted(patch["skills"].items())])
+
+
 def apply_armor(card, patch):
     out = copy.deepcopy(card)
-    res = dict(out.get("resistance", {}))
-    for kind, value in patch["resistance"].items():
-        res[kind] = max(res.get(kind, 0), value) if res.get(kind) != "immune" else "immune"
-    out["resistance"] = res
+    if "resistance" in patch:
+        res = dict(out.get("resistance", {}))
+        for kind, value in patch["resistance"].items():
+            res[kind] = max(res.get(kind, 0), value) if res.get(kind) != "immune" else "immune"
+        out["resistance"] = res
+    if "skills" in patch:
+        abilities = out.setdefault("abilities", {})
+        label = "Armor special ability (" + ", ".join(sorted(patch["skills"])) + ")"
+        if label in abilities:
+            raise ValueError("ability already on the card: " + label)
+        abilities[label] = armor_skill_rule(patch)
     return out
 
 
@@ -553,7 +581,16 @@ def validate_patch(kind, patch):
         if not known or patch.get("threat_multiplier", 2) != 2:
             raise ValueError("invalid weapon patch")
         validate_effect(apply_weapon(REFERENCE_PROFILE, patch), set())
+    elif set(patch) == {"skills"}:
+        skill_names = _scripts("skill_check").SKILL_NAMES
+        for k, v in patch["skills"].items():
+            if k not in skill_names or type(v) is not int or v < 1:
+                raise ValueError("invalid skill patch")
+        for effect in armor_skill_rule(patch)["effects"]:
+            validate_effect(effect, set())
     else:
+        if set(patch) != {"resistance"}:
+            raise ValueError("invalid armor patch")
         for k, v in patch["resistance"].items():
             if k not in ENERGY or type(v) is not int or v < 1:
                 raise ValueError("invalid resistance patch")

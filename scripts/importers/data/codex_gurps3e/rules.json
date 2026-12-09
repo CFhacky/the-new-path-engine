@@ -113,7 +113,7 @@
   "sha256": "f0e94b673f865b08a9da56a61b29aa479e6f193fe88058fce50b137f40b05929"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Brawler's Gauntlets": {
-  "gap": "needs primitive: GURPS attribute modifier (ST)",
+  "gap": "needs primitive: GURPS attribute modifier (ST; no approved conversion to the d20 ability-score modifier)",
   "sha256": "8e3a4f903d16556b39427776177ceba089cde84c0050ebe8d276c846a5a005b6"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Bungee Sash": {
@@ -247,7 +247,7 @@
   "sha256": "d401a73b6d46dad1db4fb01f80964564066df0f68a172c2188a5a0b0809a3cc4"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Demon Armor": {
-  "gap": "needs primitive: GURPS attribute modifier (ST, HT)",
+  "gap": "needs primitive: GURPS attribute modifier (ST, HT; no approved conversion to the d20 ability-score modifier)",
   "sha256": "ac9092140aa1150fb582f4c33dcd0f0081308d41ae0ad661cbcc1f26b943e203"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Demon Wand": {
@@ -343,7 +343,7 @@
   "sha256": "ebbc543008fcddbcaf25041316cd72a596035d526021309e5dfb9004249c9613"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Equestrian Armor": {
-  "gap": "needs primitive: GURPS attribute modifier (ST, HT, DX)",
+  "gap": "needs primitive: GURPS attribute modifier (ST, HT, DX; no approved conversion to the d20 ability-score modifier)",
   "sha256": "64b6fb61801a06d45f3b7934d09b1a5392b2e75c9a605eb558e061b7c51d17cd"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Erindir's Endless Path": {
@@ -411,7 +411,7 @@
   "sha256": "e4402c00976f39d9e05bcee503b8fed422381e53fa91f2e5f08ee9fe03bc134b"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Gawain's Belt": {
-  "gap": "needs primitive: GURPS attribute modifier (ST, HT)",
+  "gap": "needs primitive: GURPS attribute modifier (ST, HT; no approved conversion to the d20 ability-score modifier)",
   "sha256": "f41968ec84942f5a4a36d7a82ff934306e7c98a49fa12315410e2c8531bdda7f"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Gender Bender": {
@@ -567,7 +567,7 @@
   "sha256": "bfa23e79da37d7d707f93be793b3d7958519138aaa2233a8c4e036a0f43c9d15"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Kickboxer's Shirt": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: GURPS skill modifier (the d20 skill modifier names D35E skills; GURPS native checks read no modifier)",
   "sha256": "74d190965e6eb55b6467cbf38b72162f26f942f2a1f12ec4dfca7c5aefdd9268"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Knifeman's Sleeves": {
@@ -909,7 +909,7 @@
   "sha256": "e5d30625413dcdc3c7746113e54c77462bb9bfebd7254b6f96968cf1637462fc"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Pugilist's Gloves": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: GURPS skill modifier (the d20 skill modifier names D35E skills; GURPS native checks read no modifier)",
   "sha256": "df7d600b0e6fed95e0cbf4cc262258aafa31de1c7f43c835c1cb50afa2144f2f"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Purge Stone": {
@@ -965,7 +965,7 @@
   "sha256": "77bfb0e103b209a816fdd40aeb5853c8d7f90772910f53f230b4caca53029b6d"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Satyr's Feet": {
-  "gap": "needs primitive: GURPS attribute modifier (DX)",
+  "gap": "needs primitive: GURPS attribute modifier (DX; no approved conversion to the d20 ability-score modifier)",
   "sha256": "91ee8d2d6532b42d1cb4ac34dbc8cf661325d604844dda633317dcd3cef45017"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Scabbard": {
@@ -1128,7 +1128,7 @@
   "sha256": "eb0e98cc348cf72d307764f6d208ea6b886c0d7ad57dd3a2d0fcf884b2d97d09"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Sun King's Armor": {
-  "gap": "needs primitive: GURPS attribute modifier (ST)",
+  "gap": "needs primitive: GURPS attribute modifier (ST; no approved conversion to the d20 ability-score modifier)",
   "sha256": "71d802665d7bc5a4cc861d82dba149b6507e671bc33968b96f1770a95482ae1f"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Sunlight Gems": {
@@ -1485,7 +1485,7 @@
   }
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Bearclaw Cesti": {
-  "gap": "needs primitive: GURPS attribute modifier (ST)",
+  "gap": "needs primitive: GURPS attribute modifier (ST; no approved conversion to the d20 ability-score modifier)",
   "sha256": "a4a89d31d7a19ef08966fda6c071f0fde02db85b437e532d7237b3b57705bec6"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Beast Calls": {
@@ -1683,7 +1683,7 @@
   "sha256": "5e29dd01ce54f37b2a26f0b77dbf37067ea014ea48fa5df4ca9c0e3180ab89ec"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Cruel Cesti": {
-  "gap": "needs primitive: GURPS attribute modifier (ST)",
+  "gap": "needs primitive: GURPS attribute modifier (ST; no approved conversion to the d20 ability-score modifier)",
   "sha256": "83c3263ca56801c8a819566fd084ce60fe2d8424de8d8ae0fc22629c30437434"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Curse-Foil": {
@@ -2188,7 +2188,7 @@
   "sha256": "99a0eef36909efd8535633d3fcbe051f37b8f45c9cfe79da54c4d3c1fb3f9f80"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Juggling Gloves": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: GURPS skill modifier (the d20 skill modifier names D35E skills; GURPS native checks read no modifier)",
   "sha256": "d3e9b020cf381a8d485df00d74d084d8770803721926cf013d37b80218f3b058"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Knowing Rose": {
@@ -2415,7 +2415,7 @@
   "sha256": "6f750925c682c8225393c05edde6d7f03deb750b7d23574aa5a7f1b7aafe7478"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Nimble Plate": {
-  "gap": "needs primitive: GURPS attribute modifier (DX)",
+  "gap": "needs primitive: GURPS attribute modifier (DX; no approved conversion to the d20 ability-score modifier)",
   "sha256": "b91145364665e1f0eb1e6267383a8a2566835e350de059f7771b40ac622f1c46"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Nosferatu’s Nightmare": {
@@ -2468,7 +2468,7 @@
   }
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Ogre’s Shoulders": {
-  "gap": "needs primitive: GURPS attribute modifier (ST)",
+  "gap": "needs primitive: GURPS attribute modifier (ST; no approved conversion to the d20 ability-score modifier)",
   "sha256": "62170c41e41fcef4a91e12f4a5ce08599d0e2729c92ff1c16da806ee41284478"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|One-Stroke Axe": {
@@ -2863,7 +2863,7 @@
   "sha256": "193c06530dbb6325f9041ab2b7ec6344796ad3366ef983cb10fcfd263a393aa2"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Strombolt’s Armor": {
-  "gap": "needs primitive: GURPS attribute modifier (ST, HT)",
+  "gap": "needs primitive: GURPS attribute modifier (ST, HT; no approved conversion to the d20 ability-score modifier)",
   "sha256": "10aa0dc5f64a4ff15842a13f2b9f445edce3f105c6f3f3d094e6fbb89ee589d2"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Sturdyfoot Ring": {
@@ -2917,7 +2917,7 @@
   "sha256": "cafaf993ebc6597be9485c17f7c2d77976c7c27737bf0dfd07e33a05410106c9"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Swashbuckler’s Cloak": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: GURPS skill modifier (the d20 skill modifier names D35E skills; GURPS native checks read no modifier)",
   "sha256": "ea9511dbd058290372066168672f69214be4a6f983f82a11895340cf49ba6b6b"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Switchblade": {
@@ -3334,7 +3334,7 @@
   "sha256": "45d9c8209d69b5927d774b25fc7dccf103caae10d44471105be86e4ab8c7067e"
  },
  "gurps3e_item|GURPS Magic Items 3 (3e)|Heddsmann's Axe": {
-  "gap": "needs primitive: GURPS attribute modifier (DX, ST)",
+  "gap": "needs primitive: GURPS attribute modifier (DX, ST; no approved conversion to the d20 ability-score modifier)",
   "sha256": "797c098f3539027200385450f03e8ebf56960a2cdddf4f4a5b0be6e703f4151a"
  },
  "gurps3e_item|GURPS Magic Items 3 (3e)|Hell Razor": {
@@ -3759,7 +3759,7 @@
   "sha256": "cdaae25d2d7400b36f910245d37446e54b228cd674c88aacd8d073ff90c33201"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Ball of Lightning": {
-  "gap": "needs primitive: guided floating missile",
+  "gap": "needs primitive: moving area steered by the caster (explodes on contact or command)",
   "sha256": "99511e9b265e932bf9046b75956cd19848ae3b64eb228c9e658e11b975a106fb"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Beacon": {
@@ -4238,7 +4238,7 @@
   "sha256": "70a231ad616e016f46b613e53c72b6e146bd8534e0757bd7dd27cb86f74a00a6"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Frailty": {
-  "gap": "needs primitive: GURPS attribute modifier (HT)",
+  "gap": "needs primitive: GURPS attribute modifier (HT; no approved conversion to the d20 ability-score modifier)",
   "sha256": "862d9879d49b04398a3b9de3d89954d398a341d7baf506bf166435f4505328e7"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Freedom": {
@@ -5589,7 +5589,7 @@
   "sha256": "2ff0bea24f9e3ec9e47281b3abe2e4f124ea49d0fce17e61c15a7807e9281c91"
  },
  "gurps3e_spell|GURPS Magic (3e)|Clumsiness": {
-  "gap": "needs primitive: GURPS attribute modifier (DX)",
+  "gap": "needs primitive: GURPS attribute modifier (DX; no approved conversion to the d20 ability-score modifier)",
   "sha256": "a342cbc0ae7da5b54513001285e1d131ff4246bfd407f05deae32016cf1be4bd"
  },
  "gurps3e_spell|GURPS Magic (3e)|Cold": {
@@ -5749,7 +5749,7 @@
   "sha256": "04d9b37fb5ddd35387a11c8b551cd07575ceb540ff7f4032cc770d8f908951f8"
  },
  "gurps3e_spell|GURPS Magic (3e)|Dexterity": {
-  "gap": "needs primitive: GURPS attribute modifier (DX)",
+  "gap": "needs primitive: GURPS attribute modifier (DX; no approved conversion to the d20 ability-score modifier)",
   "sha256": "f88627eef4016e5d71666b741320334f839b787a65c4120f160ee3aed9471145"
  },
  "gurps3e_spell|GURPS Magic (3e)|Disintegrate": {
@@ -5861,7 +5861,7 @@
   "sha256": "a79da9ea7952bf543bf262494e62b225d07ed37f9d37391e950052189815b1c0"
  },
  "gurps3e_spell|GURPS Magic (3e)|Fatigue": {
-  "gap": "needs primitive: GURPS attribute modifier (ST)",
+  "gap": "needs primitive: GURPS attribute modifier (ST; no approved conversion to the d20 ability-score modifier)",
   "sha256": "fad3f083c9e199c0c48d19bc31b343ac9af6df0759ff4e0dae513c05ba5523e9"
  },
  "gurps3e_spell|GURPS Magic (3e)|Fear": {
@@ -5964,7 +5964,7 @@
   "sha256": "ad8f1f853414902fff5ae98ad0a655e262398543a18dc8618c8d3981ef5088ed"
  },
  "gurps3e_spell|GURPS Magic (3e)|Foolishness": {
-  "gap": "needs primitive: GURPS attribute modifier (IQ)",
+  "gap": "needs primitive: GURPS attribute modifier (IQ; no approved conversion to the d20 ability-score modifier)",
   "sha256": "2c05d691298cf11c0843836d403143d79ba5e57154e9846e0126b2ac7992718f"
  },
  "gurps3e_spell|GURPS Magic (3e)|Force Dome": {
@@ -6294,7 +6294,7 @@
   "sha256": "f77e50d8f11ee5a8a887c49d4a256c5a01901458824d428236f90ad5388b8bb7"
  },
  "gurps3e_spell|GURPS Magic (3e)|Itch": {
-  "gap": "needs primitive: GURPS attribute modifier (DX)",
+  "gap": "needs primitive: GURPS attribute modifier (DX; no approved conversion to the d20 ability-score modifier)",
   "sha256": "c35efdb4335207b04ef2bf6ffa20e0887adadb609af4d527749fe53ac32060cb"
  },
  "gurps3e_spell|GURPS Magic (3e)|Keen Ears": {
@@ -6488,7 +6488,7 @@
   "sha256": "59f9dd1b4d3577f310ad1ce22e4fde8acc25bb9129a940635fc98442573d967c"
  },
  "gurps3e_spell|GURPS Magic (3e)|Might": {
-  "gap": "needs primitive: GURPS attribute modifier (ST)",
+  "gap": "needs primitive: GURPS attribute modifier (ST; no approved conversion to the d20 ability-score modifier)",
   "sha256": "1d1604f11467ac3d8a09b2cf0b9eeb1806252d69e249394cfb14dbb1267f0e6e"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mind-Reading": {
@@ -7167,7 +7167,7 @@
   "sha256": "b46de85e6c839b294e9dfac067039a8b931bc1929eb5342900ad8ace30a3c357"
  },
  "gurps3e_spell|GURPS Magic (3e)|Vigor": {
-  "gap": "needs primitive: GURPS attribute modifier (HT)",
+  "gap": "needs primitive: GURPS attribute modifier (HT; no approved conversion to the d20 ability-score modifier)",
   "sha256": "a14bbf7693e5ef3155fbd9ad2af9f3ed1aff83033bf269880a02c8b0eac4a636"
  },
  "gurps3e_spell|GURPS Magic (3e)|Voices": {
@@ -7239,7 +7239,7 @@
   "sha256": "21192e67a821c972bfc7a2e26978a7217afd45b1a19d4d5797c8c968b0dd1fef"
  },
  "gurps3e_spell|GURPS Magic (3e)|Wisdom": {
-  "gap": "needs primitive: GURPS attribute modifier (IQ)",
+  "gap": "needs primitive: GURPS attribute modifier (IQ; no approved conversion to the d20 ability-score modifier)",
   "sha256": "ade81cee59735a1411f095b09c067664b3d74fd0841ac0be7aea516d6ac591b7"
  },
  "gurps3e_spell|GURPS Magic (3e)|Wish": {

@@ -252,7 +252,8 @@ class Conversion(unittest.TestCase):
         self.assertEqual(g.codex_gap("gurps 3e", "gurps3e_item", "GURPS Magic Items 2 (3e)",
                                      "Medusa Helm"), "needs primitive: hit-location DR (head)")
         self.assertEqual(g.codex_gap("gurps 3e", "gurps3e_spell", "GURPS Magic (3e)", "Wisdom"),
-                         "needs primitive: GURPS attribute modifier (IQ)")
+                         "needs primitive: GURPS attribute modifier (IQ; no approved conversion to "
+                         "the d20 ability-score modifier)")
 
     def test_plugin_contract(self):
         self.assertTrue(g.codex_converted("gurps 3e", "gurps3e_creature", "GURPS Bestiary (3e)", "Wolf"))

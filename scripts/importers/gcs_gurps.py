@@ -64,9 +64,11 @@ from pathlib import Path
 
 if __package__:
     from . import gcs_gurps_lib as lib
+    from .codex_gurps3e_lib import translate
 else:  # pragma: no cover - script use
     sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1])]
     import gcs_gurps_lib as lib
+    from codex_gurps3e_lib import translate
 
 
 def _scripts(name):
@@ -399,7 +401,7 @@ def feature_effects(row, level, group):
             elif attribute in SENSES:
                 omitted.append(f"{attribute} {amount:+}")
             else:
-                raise Unsupported("needs primitive: GURPS attribute modifier (" + str(attribute) + ")")
+                raise Unsupported(translate.attribute_gap(str(attribute)))
         elif kind == "dr_bonus":
             torso, note = dr_feature(feature, amount)
             if note:
@@ -438,7 +440,7 @@ def feature_effects(row, level, group):
 
 # What a feature the fight turn does not use would need to matter there.
 WANTS = (
-    ("skill bonus", "needs primitive: skill modifier"),
+    ("skill bonus", translate.SKILL_GAP),
     ("spell skill bonus", "needs primitive: spell skill modifier"),
     ("reaction modifier", "needs primitive: reaction modifier"),
     ("situational modifier", "needs primitive: situational modifier"),

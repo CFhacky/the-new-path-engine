@@ -22,7 +22,7 @@ The receipts list what a converted profile leaves to the engine: the d100 test a
 | Family | Recovered rows | Converted | Gap |
 |---|---:|---:|---:|
 | wfrp_gear | 104 | 17 | 87 |
-| wfrp_mutation | 505 | 31 | 474 |
+| wfrp_mutation | 505 | 33 | 472 |
 | wh40krp_armour | 140 | 29 | 111 |
 | wh40krp_forcefield | 13 | 0 | 13 |
 | wh40krp_gear | 587 | 0 | 587 |
@@ -53,14 +53,14 @@ The receipts list what a converted profile leaves to the engine: the d100 test a
 | 21 | needs converter: mutation rule sentence not read | 14 | Crystalline Body; Crystalline Body; Extra Fingers or Toes |
 | 22 | needs primitive: percentile hit negation (Protection Rating) with overload roll | 13 | Astartes Combat Shield; Astartes Storm Shield; Iron Halo |
 | 23 | needs primitive: critical value modifier (Precise) | 12 | Fangs; Fangs; Piercing Tongue |
-| 24 | needs primitive: granted companion, steed, item or death effect | 12 | Chaos Spawn; Multiplication; Multiplication |
-| 25 | needs primitive: unparryable attack (Flexible) | 11 | Flail; Electro-Flail; Groxwhip |
-| 26 | needs converter: characteristic halved, averaged or set to a value | 10 | Cyclops; Cyclops; Puny |
-| 27 | needs converter: natural weapon or limb rule beyond a plain attack | 10 | Burning Body; Burning Body; Prehensile Tail |
-| 28 | needs primitive: Insanity, Corruption or Fear | 10 | Amasec; De-Tox; Frenzon |
-| 29 | needs primitive: WFRP skill grant | 10 | Extra Mouth; Extra Mouth; Extra Mouth |
-| 30 | needs primitive: area weapon (Blast) | 10 | Frag; Frag Grenade; Volonx Thunderclap |
-| 31 | needs primitive: damage that ignores Armour Points | 10 | Acid Excretion; Acid Excretion; Brightly Patterned Skin |
+| 24 | needs primitive: damage that ignores Armour Points | 12 | Acid Excretion; Acid Excretion; Breathe Fire |
+| 25 | needs primitive: granted companion, steed, item or death effect | 12 | Chaos Spawn; Multiplication; Multiplication |
+| 26 | needs primitive: unparryable attack (Flexible) | 11 | Flail; Electro-Flail; Groxwhip |
+| 27 | needs converter: characteristic halved, averaged or set to a value | 10 | Cyclops; Cyclops; Puny |
+| 28 | needs converter: natural weapon or limb rule beyond a plain attack | 10 | Burning Body; Burning Body; Prehensile Tail |
+| 29 | needs primitive: Insanity, Corruption or Fear | 10 | Amasec; De-Tox; Frenzon |
+| 30 | needs primitive: WFRP skill grant | 10 | Extra Mouth; Extra Mouth; Extra Mouth |
+| 31 | needs primitive: area weapon (Blast) | 10 | Frag; Frag Grenade; Volonx Thunderclap |
 | 32 | needs primitive: hit locations | 10 | Enormous Head; Enormous Head; Limb Transference |
 | 33 | needs primitive: stun on hit (Shocking) | 10 | Shock Maul; Officer s Cutlass; Shock Glove |
 | 34 | needs primitive: toxin | 10 | Re-Breather; Rebreather; Shipboard Emergency Kit |
@@ -79,37 +79,36 @@ The receipts list what a converted profile leaves to the engine: the d100 test a
 | 47 | needs converter: characteristic change not a stated amount | 4 | Growth; Growth; Growth |
 | 48 | needs converter: natural ranged attack | 4 | Invisibility; Invisibility; Quadruped/Biped |
 | 49 | needs converter: weapon with both melee and thrown profiles | 4 | Spear; Knife; Hesht |
-| 50 | needs primitive: attack recharge after a random number of rounds | 4 | Breathe Fire; Breathe Fire; Spit Acid |
-| 51 | needs primitive: crewed war machine | 4 | Bellybow; Bolt Thrower; Oxybeles |
-| 52 | needs primitive: keep-highest damage dice (Tearing) | 4 | Vivisector; Twin Lasgun; Auto-Stubber |
-| 53 | needs primitive: stun on hit (Pummelling) | 4 | Mace/Hammer; Gauntlet/Knuckle-duster; Spiked Tail |
-| 54 | needs primitive: Primitive armour halved against non-Primitive weapons | 3 | Feudal Plate; Feudal World Plate; Feudal World Plate |
-| 55 | needs primitive: d100 Parry test modifier (Defensive) | 3 | Sword; Quarterstaff; Shield |
-| 56 | needs primitive: entangle on hit (Snare) | 3 | Bola; Lasso; Net |
-| 57 | needs primitive: off-hand Parry (Balanced) | 3 | Buckler; Main Gauche; Sword-breaker |
-| 58 | needs primitive: percentile hit negation (force field) | 3 | Sandbags; Immateria Ward; Crown of Prospero |
-| 59 | needs primitive: vehicle-mounted weapon | 3 | Astartes Chainfist; Hellstrike Missiles; Hunter-Killer Missile |
-| 60 | needs converter: damage depends on grip (one or two hands) | 2 | White Wolf Hammer; Orc Choppa |
-| 61 | needs primitive: WFRP critical value modifier | 2 | Long Neck; Long Neck |
-| 62 | needs primitive: WFRP damage effect | 2 | Blood Substitution; Blood Substitution |
-| 63 | needs primitive: WFRP initiative modifier | 2 | Eyestalks; Eyestalks |
-| 64 | needs primitive: weapon cannot parry (Unwieldy) | 2 | Axe; Mancatcher |
-| 65 | source: Armour Points 0 (utility item) | 2 | Great Wolf Pelt; Salamanders’ Mantle |
-| 66 | source: no Armour Points value | 2 | Advanced Helmet Systems; Masking Screen |
-| 67 | needs converter: qualities depend on grip (one or two hands) | 1 | Claymore |
-| 68 | needs primitive: area weapon (Shrapnel) | 1 | Blunderbuss |
-| 69 | needs primitive: area weapon and burning (Flame) | 1 | Tox Spray |
-| 70 | needs primitive: automatic fire (degrees of success) | 1 | Knife |
-| 71 | needs primitive: d100 Parry and Dodge modifier (Slow) | 1 | Khopesh |
-| 72 | needs primitive: ignore Unnatural Toughness (Felling) | 1 | Soulfire Lance (Ranged) |
-| 73 | needs primitive: living weapon (Living Weapon) | 1 | Snappa Gun |
-| 74 | needs primitive: machine disruption field (Haywire) | 1 | Static Repeater |
-| 75 | needs primitive: minimum damage die (Proven) | 1 | Cavalry Spear |
-| 76 | needs primitive: post-hit wound damage (Crippling) | 1 | Needle of Desire |
-| 77 | needs primitive: smoke cloud (Smoke) | 1 | Blind Grenade |
-| 78 | needs primitive: stun on hit (Concussive) | 1 | Cruciform of the Crusade |
-| 79 | source: armour carries a further rule in its notes | 1 | Mantle of Hate |
-| 80 | source: granted mutation not in the export | 1 | Neiglish Rot |
+| 50 | needs primitive: crewed war machine | 4 | Bellybow; Bolt Thrower; Oxybeles |
+| 51 | needs primitive: keep-highest damage dice (Tearing) | 4 | Vivisector; Twin Lasgun; Auto-Stubber |
+| 52 | needs primitive: stun on hit (Pummelling) | 4 | Mace/Hammer; Gauntlet/Knuckle-duster; Spiked Tail |
+| 53 | needs primitive: Primitive armour halved against non-Primitive weapons | 3 | Feudal Plate; Feudal World Plate; Feudal World Plate |
+| 54 | needs primitive: d100 Parry test modifier (Defensive) | 3 | Sword; Quarterstaff; Shield |
+| 55 | needs primitive: entangle on hit (Snare) | 3 | Bola; Lasso; Net |
+| 56 | needs primitive: off-hand Parry (Balanced) | 3 | Buckler; Main Gauche; Sword-breaker |
+| 57 | needs primitive: percentile hit negation (force field) | 3 | Sandbags; Immateria Ward; Crown of Prospero |
+| 58 | needs primitive: vehicle-mounted weapon | 3 | Astartes Chainfist; Hellstrike Missiles; Hunter-Killer Missile |
+| 59 | needs converter: damage depends on grip (one or two hands) | 2 | White Wolf Hammer; Orc Choppa |
+| 60 | needs primitive: WFRP critical value modifier | 2 | Long Neck; Long Neck |
+| 61 | needs primitive: WFRP damage effect | 2 | Blood Substitution; Blood Substitution |
+| 62 | needs primitive: WFRP initiative modifier | 2 | Eyestalks; Eyestalks |
+| 63 | needs primitive: weapon cannot parry (Unwieldy) | 2 | Axe; Mancatcher |
+| 64 | source: Armour Points 0 (utility item) | 2 | Great Wolf Pelt; Salamanders’ Mantle |
+| 65 | source: no Armour Points value | 2 | Advanced Helmet Systems; Masking Screen |
+| 66 | needs converter: qualities depend on grip (one or two hands) | 1 | Claymore |
+| 67 | needs primitive: area weapon (Shrapnel) | 1 | Blunderbuss |
+| 68 | needs primitive: area weapon and burning (Flame) | 1 | Tox Spray |
+| 69 | needs primitive: automatic fire (degrees of success) | 1 | Knife |
+| 70 | needs primitive: d100 Parry and Dodge modifier (Slow) | 1 | Khopesh |
+| 71 | needs primitive: ignore Unnatural Toughness (Felling) | 1 | Soulfire Lance (Ranged) |
+| 72 | needs primitive: living weapon (Living Weapon) | 1 | Snappa Gun |
+| 73 | needs primitive: machine disruption field (Haywire) | 1 | Static Repeater |
+| 74 | needs primitive: minimum damage die (Proven) | 1 | Cavalry Spear |
+| 75 | needs primitive: post-hit wound damage (Crippling) | 1 | Needle of Desire |
+| 76 | needs primitive: smoke cloud (Smoke) | 1 | Blind Grenade |
+| 77 | needs primitive: stun on hit (Concussive) | 1 | Cruciform of the Crusade |
+| 78 | source: armour carries a further rule in its notes | 1 | Mantle of Hate |
+| 79 | source: granted mutation not in the export | 1 | Neiglish Rot |
 <!-- end generated -->
 
 

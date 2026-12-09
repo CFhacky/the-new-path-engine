@@ -362,7 +362,7 @@ def spell(row):
     cost = (f.get("cost") or "")
     m = re.search(r"for (?:every|each) point of (ST|DX|IQ|HT)\b", cost)
     if m:
-        raise Unsupported("needs primitive: GURPS attribute modifier", m[1])
+        raise Unsupported(translate.attribute_gap(m[1]))
     if re.search(r"\bfor (?:every|each) point of (?:increase|reduction)\b", cost):
         raise Unsupported("needs primitive: GURPS sense or attribute modifier")
     if cast and re.search(r"\b(minute|hour|day|week)s?\b", cast, re.I):
@@ -387,7 +387,8 @@ KINDS = (
     (re.compile(r"\b(?:Accuracy|Puissance)\b"), "needs primitive: weapon enchantment without a structured base weapon"),
     (re.compile(r"\b(?:Deflect|Fortify|Shield|Armor)\b"), "needs primitive: PD/DR enchantment (bonus stated only in prose)"),
     (re.compile(r"\b(?:Might|Vigor|Dexterity|Wisdom|Lend ST|Lend Strength|Lend Health|Lend Skills?)\b"),
-     "needs primitive: GURPS attribute or skill modifier"),
+     "needs primitive: GURPS attribute or skill modifier (no approved conversion to the d20 "
+     "ability-score or skill modifier)"),
     (re.compile(r"\bGolem\b"), "needs primitive: animated servant (Golem)"),
     (re.compile(r"\b(?:Power|Powerstone|Draw Power)\b"), "needs primitive: mana reserve (Power enchantment)"),
 )

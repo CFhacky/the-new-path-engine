@@ -188,8 +188,10 @@ class ConvertersAgree(unittest.TestCase):
             "1d3 creatures from the Summon Nature's Ally II table"])
         _, receipt = ot.compile_spell("Summon Natures Ally I", **params(1, 1))
         self.assertIn("SummonMonsterBase.cs:47", receipt["omitted"][0])
-        self.assertIn("lower-level options are not modelled",
-                      cs.compile_spell("Summon Monster V", **params(9, 5))[1]["scope"])
+        # The SRD route writes each lower-level option as its own rule
+        # (tests/test_multi_summon.py).
+        self.assertEqual(cs.compile_spell("Summon Monster V", **params(9, 5))[1]["scope"],
+                         "one creature the encounter declares from the spell's own-level list")
 
     def test_named_refusals(self):
         for numeral in NUMERALS[1:]:
@@ -204,9 +206,9 @@ class ConvertersAgree(unittest.TestCase):
                                                   "summon"))
         with self.assertRaises(d.Unsupported) as ctx:
             d.compile_spell("Summon Swarm", **params(3, 2))
-        self.assertEqual(ctx.exception.tag, "duration Concentration + 2 rounds")
-        for name, gap in (("Summon Hound Archon", "summon: duration is concentration"),
-                          ("Spider Plague", "summon: several creatures per casting")):
+        self.assertEqual(ctx.exception.tag, "summon: the caster has no control over the summoned swarm")
+        for name, gap in (("Phantom Wolf", "summon: the spell ends when the creature leaves the spell's range"),
+                          ("Insect Plague", "summon: swarms stay where they appear and do not pursue")):
             with self.assertRaises(codex.Unsupported) as ctx:
                 codex.compile_entry(name, **params(9, 4))
             self.assertEqual(str(ctx.exception), gap)

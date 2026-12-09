@@ -72,7 +72,6 @@ EFFECT_GAPS = {
     "EffectDamageResistance": PRIM + "energy resistance",
     "EffectDamageReduction": PRIM + "damage reduction",
     "EffectDamageImmunityIncrease": PRIM + "damage immunity",
-    "EffectConcealment": PRIM + "concealment",
     "EffectSpellResistanceIncrease": PRIM + "spell resistance modifier",
     "EffectRegenerate": PRIM + "fast healing",
     "EffectTemporaryHitpoints": PRIM + "temporary hit points",
@@ -361,6 +360,15 @@ def effect_mods(expr, env):
             raise Gap(PRIM + "energy damage on every hit", kind)
         v = int_value(args[0], env)
         return mods(("bonus",), v if name.endswith("Increase") else -v)
+    if name == "EffectConcealment":
+        # A miss chance on the holder (prc_inc_effect.nss:414-418), the
+        # engine's "concealment" modifier (abilities.CONCEALMENT_MOD).
+        if len(args) > 1 and args[1].strip() not in ("MISS_CHANCE_TYPE_NORMAL", "0"):
+            raise Gap(PRIM + "miss chance against one attack kind", args[1].strip())
+        v = int_value(args[0], env)
+        if not 1 <= v <= 100:
+            raise Gap("source: concealment outside 1-100", str(v))
+        return mods(("concealment",), v)
     if name in EFFECT_GAPS:
         raise Gap(EFFECT_GAPS[name])
     raise Gap("needs idiom: " + name)

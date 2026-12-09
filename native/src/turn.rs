@@ -16,7 +16,7 @@
 //! and scene zones (terrain.py) decide route cost, Tumble surfaces, sight,
 //! concealment and blocked paths, with pinpoint fixes and occupied-space passage. Injury and
 //! expiry: active modifiers to accuracy, damage, AC, the defense rating and
-//! turn suppression (skip / forgo_turn) expire at the acting unit's turn start
+//! turn suppression (skip / dazed / forgo_turn) expire at the acting unit's turn start
 //! or end; cooldowns, prepared (spent) abilities and round/turn pools gate and
 //! pay for abilities; a profile may strike to subdue (nonlethal base and Fury
 //! packets), leaving a creature staggered (one move or standard action) or
@@ -73,6 +73,13 @@ const CREATURE_TYPES: &[&str] = &[
     "magical_beast", "monstrous_humanoid", "ooze", "outsider", "plant", "shapechanger", "undead", "vermin",
 ];
 const TYPE_FILTERS: [&str; 3] = ["only", "except", "by_type"];
+/// abilities.ALIGNMENTS: OpenTemple Alignment.cs:14-22, lower-cased.
+const ALIGNMENTS: &[&str] = &[
+    "lawful_good", "neutral_good", "chaotic_good", "lawful_neutral", "true_neutral",
+    "chaotic_neutral", "lawful_evil", "neutral_evil", "chaotic_evil",
+];
+/// abilities.ALIGNMENT_COMPONENTS: AlignmentExtensions.cs:33-51.
+const ALIGNMENT_COMPONENTS: &[&str] = &["lawful", "chaotic", "good", "evil"];
 /// abilities.RESIST and abilities.QUICK_CONTEST_KEYS: a GURPS resisted spell.
 const RESIST: [&str; 5] = ["st", "dx", "iq", "ht", "will"];
 const QUICK_CONTEST_KEYS: [&str; 7] = ["op", "target", "skill", "modifier", "resist", "resist_modifier", "effects"];
@@ -106,15 +113,40 @@ fn creature_type(v: &Value) -> bool {
         && seen.len() == subs.len()
 }
 
+/// abilities.validate_alignment.
+fn alignment_name(v: &Value) -> bool {
+    v.as_str().is_some_and(|a| ALIGNMENTS.contains(&a))
+}
+
 /// abilities.validate_type_match.
 fn type_match_shape(v: &Value) -> bool {
     let Some(m) = v.as_object() else { return false };
     let list = |k: &str| m.get(k).map_or(Some(&[][..]), |x| x.as_array().map(Vec::as_slice));
-    let (Some(types), Some(subs)) = (list("types"), list("subtypes")) else { return false };
-    m.keys().all(|k| k == "types" || k == "subtypes")
-        && !(types.is_empty() && subs.is_empty())
+    let (Some(types), Some(subs), Some(aligns)) = (list("types"), list("subtypes"), list("alignments")) else {
+        return false;
+    };
+    m.keys().all(|k| k == "types" || k == "subtypes" || k == "alignments")
+        && !(types.is_empty() && subs.is_empty() && aligns.is_empty())
         && types.iter().all(|t| t.as_str().is_some_and(|t| CREATURE_TYPES.contains(&t)))
         && subs.iter().all(subtype_name)
+        && aligns.iter().all(|a| a.as_str().is_some_and(|a| ALIGNMENT_COMPONENTS.contains(&a)))
+}
+
+/// abilities.match_parts: (tests the creature type, tests the alignment).
+fn match_parts(m: &Value) -> (bool, bool) {
+    let listed = |k: &str| m.get(k).and_then(Value::as_array).is_some_and(|l| !l.is_empty());
+    (listed("types") || listed("subtypes"), listed("alignments"))
+}
+
+/// abilities.target_matches: every part of the match holds.
+fn target_matches(card: &Value, m: &Value) -> bool {
+    let (by_type, by_alignment) = match_parts(m);
+    let alignment = card.get("alignment").and_then(Value::as_str).unwrap_or("");
+    (!by_type || type_matches(&card["type"], m))
+        && (!by_alignment
+            || alignment.split('_').filter(|x| ALIGNMENT_COMPONENTS.contains(x)).any(|x| {
+                m["alignments"].as_array().is_some_and(|l| l.iter().any(|a| a.as_str() == Some(x)))
+            }))
 }
 
 /// abilities.type_matches: the type is listed, or any subtype is.
@@ -192,6 +224,8 @@ const CARD_KEYS: &[&str] = &[
     "traits",
     // abilities.validate_creature_type; read by the only/except/by_type gate.
     "type",
+    // abilities.validate_alignment; read by the same gate's alignment tests.
+    "alignment",
     // abilities.CHARACTERISTICS: the d100 characteristics a "char.<k>"
     // modifier changes (Strength and Toughness Bonus deltas).
     "characteristics",
@@ -239,6 +273,8 @@ const UNIT_KEYS: &[&str] = &[
     "dots",
     // abilities.Turn.fire: a multi-second casting in progress.
     "casting",
+    // abilities.Turn.entangle: the entangled condition or a grapple by an effect.
+    "entangled",
     // abilities.sync_con_hp: the HP offset an active Constitution change applied.
     "con_hp",
     // abilities.sync_tb_dr: the DR offset an active Toughness Bonus change applied.
@@ -322,11 +358,19 @@ const RULE_TIMES: &[&str] = &[
 /// reads; evasion only matters on area saves (refused) and trackless only
 /// to tracking; "dr" adds to the DR a strike or physical energy meets.
 const MOD_STATS: &[&str] = &[
-    "skip", "forgo_turn", "accuracy", "bonus", "ac", "defense", "fort", "ref", "will", "extra", "flight",
+    "skip", "dazed", "forgo_turn", "accuracy", "bonus", "ac", "defense", "fort", "ref", "will", "extra", "flight",
     "phase", "sovereignty", "dodge", "confirm", "silence_reactions", "evasion", "improved_evasion",
     "trackless", "invisible", "str", "dex", "con", "int", "wis", "cha", "str_set", "dex_set", "con_set",
-    "int_set", "wis_set", "cha_set", "dr",
+    "int_set", "wis_set", "cha_set", "dr", "concealment",
 ];
+/// terrain.OBSCURING, OBSCURED_REACH, OBSCURED_CHANCE, SOLID_FOG and
+/// SOLID_FOG_SPEED: fog that blocks sight beyond 5 feet and gives 20%
+/// concealment within it; solid fog that holds movement to 5 feet.
+const OBSCURING: &str = "obscuring";
+const OBSCURED_REACH: f64 = 5.0;
+const OBSCURED_CHANCE: i64 = 20;
+const SOLID_FOG: &str = "solid_fog";
+const SOLID_FOG_SPEED: f64 = 5.0;
 /// abilities.SKILL_NAMES: the skills a "skill.<name>" modifier may name (D35E's
 /// skill labels, casefolded with spaces and parentheses as "_", plus PRC8's
 /// Truespeak and Martial Lore). "skill.*" is every skill, "check.<ability>"
@@ -810,6 +854,86 @@ fn ending_save(v: &Value) -> bool {
     })
 }
 
+/// abilities.ESCAPES: the checks that end an entanglement.
+const ESCAPES: [&str; 3] = ["str", "escape_artist", "grapple"];
+
+/// abilities.validate_escape: escape checks and their DCs (1 or more).
+fn escape_checks(v: &Value) -> bool {
+    v.as_object().is_some_and(|o| {
+        !o.is_empty() && o.iter().all(|(k, dc)| ESCAPES.contains(&k.as_str()) && is_int(dc) && dc.as_i64().is_some_and(|n| n >= 1))
+    })
+}
+
+/// abilities.validate_entangle; a pulse is checked as a nested effect.
+fn entangle_shape(e: &Map<String, Value>) -> bool {
+    const KEYS: [&str; 20] = [
+        "op", "target", "rounds", "escape", "anchored", "grapple", "pulse", "partial", "group", "reflect_tag",
+        "condition", "contexts", "save", "dc", "half", "sr", "cl", "only", "except", "by_type",
+    ];
+    let flag = |v: Option<&Value>| v.map_or(true, Value::is_boolean);
+    let ok = e.keys().all(|k| KEYS.contains(&k.as_str()))
+        && e.get("target") == Some(&json!("other"))
+        && !e.get("half").is_some_and(truthy)
+        && e.get("rounds").map_or(true, |n| is_int(n) && n.as_i64().is_some_and(|n| n >= 1))
+        && e.get("group").map_or(true, |g| g.as_str().is_some_and(|g| !g.is_empty()));
+    if !ok {
+        return false;
+    }
+    if e.contains_key("grapple") {
+        return e.get("grapple").is_some_and(is_int)
+            && !["escape", "anchored", "partial"].iter().any(|k| e.contains_key(*k))
+            && e.get("pulse").map_or(true, Value::is_object);
+    }
+    !e.contains_key("pulse")
+        && flag(e.get("anchored"))
+        && e.get("escape").map_or(true, escape_checks)
+        && e.get("partial").map_or(true, |p| {
+            e.contains_key("save")
+                && p.as_object().is_some_and(|p| {
+                    !p.is_empty()
+                        && p.keys().all(|k| k == "anchored" || k == "escape")
+                        && flag(p.get("anchored"))
+                        && p.get("escape").map_or(true, escape_checks)
+                })
+        })
+}
+
+/// One abilities.Turn.entangle record: its source, group, rounds left (null
+/// without, or bound to the area that laid it), and either the condition
+/// (anchored, escape checks) or the effect's grapple bonus and pulse.
+fn entangled_record(r: &Value) -> bool {
+    let Some(o) = r.as_object() else {
+        return false;
+    };
+    let base = o.get("source").is_some_and(Value::is_u64)
+        && o.get("group").and_then(Value::as_str).is_some_and(|g| !g.is_empty())
+        && o.get("left").is_some_and(|l| l.is_null() || (is_int(l) && l.as_i64().is_some_and(|n| n >= 1)))
+        && o.get("zone").map_or(true, Value::is_u64);
+    if !base {
+        return false;
+    }
+    if o.contains_key("grapple") {
+        o.keys().all(|k| matches!(k.as_str(), "grapple" | "group" | "left" | "pulse" | "source" | "zone"))
+            && o.get("grapple").is_some_and(is_int)
+            && o.get("pulse").map_or(true, Value::is_object)
+    } else {
+        o.keys().all(|k| matches!(k.as_str(), "anchored" | "escape" | "group" | "left" | "source" | "zone"))
+            && o.get("anchored").is_some_and(Value::is_boolean)
+            && o.get("escape").map_or(true, escape_checks)
+    }
+}
+
+/// abilities.immobile: held in a grapple, or anchored or grappled by an effect.
+fn immobile(u: &Value) -> bool {
+    u.get("held_by").is_some()
+        || u.get("entangled").is_some_and(|r| r.get("anchored") == Some(&json!(true)) || r.get("grapple").is_some())
+}
+
+/// abilities.grappled: held by a creature or grappled by an effect.
+fn grappled(u: &Value) -> bool {
+    u.get("held_by").is_some() || u.get("entangled").is_some_and(|r| r.get("grapple").is_some())
+}
+
 /// Python truthiness of a JSON value (None, False, 0, "", [] and {} are false).
 fn truthy(v: &Value) -> bool {
     match v {
@@ -865,6 +989,17 @@ fn integer(v: &Value, low: i64, high: i64) -> R<i64> {
         Some(x) if is_int(v) && low <= x && x <= high => Ok(x),
         _ => reject(format!("expected integer {low}..{high}, got {}", py_repr(v))),
     }
+}
+
+/// roster.Turn.held for a summons record in the state at `round`: the
+/// last `concentration` rounds before `until` are the linger, not held.
+fn held_record(r: &Value, round: i64) -> bool {
+    let Some(linger) = r.get("concentration").and_then(Value::as_i64) else {
+        return false;
+    };
+    r["state"] == json!("active")
+        && r["from"].as_i64().is_some_and(|f| f <= round)
+        && r["until"].as_i64().is_some_and(|u| round < u - linger)
 }
 
 /// `NdM[+K]` as `fused_round.roll_dice_expr` reads it.
@@ -1095,17 +1230,22 @@ fn finite_point(v: &Value) -> Option<P> {
 /// untyped; the kernel accepts whole numbers only.
 fn valid_zone(z: &Value) -> bool {
     let Some(m) = z.as_object() else { return false };
-    if !m.keys().all(|k| matches!(k.as_str(), "min" | "max" | "tags" | "start" | "end" | "radius" | "owner" | "effects" | "pulse")) {
+    if !m.keys().all(|k| {
+        matches!(
+            k.as_str(),
+            "min" | "max" | "tags" | "start" | "end" | "radius" | "owner" | "effects" | "pulse" | "enter" | "drift" | "away" | "seek"
+        )
+    }) {
         return false;
     }
     // A persistent area (roster.Turn.area): its caster's index and the
     // damage or modifiers it applies to each creature in it, on a sphere
     // with a lifetime.
-    if m.contains_key("owner") || m.contains_key("effects") || m.contains_key("pulse") {
+    if ["owner", "effects", "pulse", "enter", "drift", "away", "seek"].iter().any(|k| m.contains_key(*k)) {
         let effects_ok = m.get("effects").and_then(Value::as_array).is_some_and(|l| {
             !l.is_empty()
                 && l.iter().all(|e| {
-                    e.get("target") == Some(&json!("other")) && matches!(e.get("op").and_then(Value::as_str), Some("energy" | "mod"))
+                    e.get("target") == Some(&json!("other")) && matches!(e.get("op").and_then(Value::as_str), Some("energy" | "mod" | "entangle"))
                 })
         });
         if !(m.get("owner").is_some_and(|o| is_int(o) && o.as_u64().is_some())
@@ -1113,7 +1253,14 @@ fn valid_zone(z: &Value) -> bool {
             && m.contains_key("radius")
             && m.contains_key("start")
             && m.contains_key("end")
-            && m.get("pulse").map_or(true, |p| p == "occupant"))
+            && m.get("pulse").map_or(true, |p| p == "occupant")
+            && m.get("enter").map_or(true, |p| p == "each" || p == "turn")
+            // A drifting area carries where its caster stood when it was
+            // cast; drift and seek are whole feet.
+            && m.contains_key("drift") == m.contains_key("away")
+            && !(m.contains_key("drift") && m.contains_key("seek"))
+            && ["drift", "seek"].iter().all(|k| m.get(*k).map_or(true, |v| is_int(v) && v.as_i64().is_some_and(|n| n >= 1)))
+            && m.get("away").map_or(true, |p| finite_point(p).is_some()))
         {
             return false;
         }
@@ -1129,7 +1276,8 @@ fn valid_zone(z: &Value) -> bool {
     }
     if let Some(r) = m.get("radius") {
         let Some(r) = r.as_f64().filter(|_| r.is_number()) else { return false };
-        if !(r > 0.0 && (0..3).all(|c| high[c] - low[c] == 2.0 * r)) {
+        // A moved area's corners are shifted floats (roster.Turn.move_area).
+        if !(r > 0.0 && (0..3).all(|c| (high[c] - low[c] - 2.0 * r).abs() <= 1e-6)) {
             return false;
         }
     }
@@ -1272,6 +1420,12 @@ pub fn run(state: Value, sheets: Rc<Value>, plan: Map<String, Value>, capture: b
             if let Some((actor, n, added)) = t.started.take() {
                 reply.insert("started".into(), json!({"actor": actor, "checkpoint": n, "added": added}));
             }
+            if !t.entangled_first.is_empty() {
+                reply.insert("entangled_first".into(), json!(std::mem::take(&mut t.entangled_first)));
+            }
+            if !t.entangled_last.is_empty() {
+                reply.insert("entangled_last".into(), json!(std::mem::take(&mut t.entangled_last)));
+            }
             Value::Object(reply)
         }
         Err(Stop::Rejected(why)) => {
@@ -1340,6 +1494,14 @@ struct Turn {
     /// recorded before it, and the unit keys it added; None when it never
     /// ran (the reply's "started").
     started: Option<(usize, usize, Vec<String>)>,
+    /// Units entangled this turn before they had dreams: roster inserts the
+    /// record before bind's keys there (the reply's "entangled_first").
+    entangled_first: Vec<usize>,
+    /// Units whose entanglement ended this turn: roster pops the record.
+    entangle_removed: Vec<usize>,
+    /// Units entangled again after such an end: roster's record then follows
+    /// every key the unit held (the reply's "entangled_last").
+    entangled_last: Vec<usize>,
     /// Record checkpoints (event_trace capture); off when nobody reads them.
     capture: bool,
     depth: u32,
@@ -1380,6 +1542,8 @@ struct Turn {
     caution: Vec<i64>,
     /// roster.Turn.pair: who faces whom during a Cleave swing.
     pair: Option<(usize, usize)>,
+    /// roster.Turn.enter_areas: the (area, creature) entries already made.
+    entered_areas: Vec<(usize, usize)>,
     /// HP lost by a caster while a summoning is under way (roster Body.watch).
     watch: Vec<Option<Vec<i64>>>,
     /// The `summons` keys in the reference's mapping order (key_order
@@ -1812,7 +1976,13 @@ impl Turn {
                         "failed" | "active" | "dismissed" => want.extend(["rule", "from", "duration", "until"]),
                         _ => return unsupported("summons record"),
                     }
-                    let ints_ok = ["from", "duration", "until"].iter().all(|k| r.get(*k).map_or(true, is_int));
+                    // SUMMON_CONCENTRATION: a held creature's release rounds,
+                    // null once its caster stops concentrating.
+                    if st != "pending" && r.contains_key("concentration") {
+                        want.push("concentration");
+                    }
+                    let ints_ok = ["from", "duration", "until"].iter().all(|k| r.get(*k).map_or(true, is_int))
+                        && r.get("concentration").map_or(true, |c| c.is_null() || (is_int(c) && c.as_i64().is_some_and(|n| n >= 0)));
                     let caster = ids.iter().position(|x| x == by).unwrap_or(0);
                     let spell_ok = r.get("rule").map_or(true, |rule| {
                         rule.as_str().is_some_and(|rule| state["actors"][caster]["spells"].get(rule).is_some())
@@ -2022,7 +2192,7 @@ impl Turn {
         }
         let mut watch = vec![None; n];
         for r in s.get("summons").and_then(Value::as_object).into_iter().flat_map(|m| m.values()) {
-            if r["state"] == json!("casting") {
+            if r["state"] == json!("casting") || held_record(r, round) {
                 if let Some(k) = ids.iter().position(|x| Some(x.as_str()) == r["by"].as_str()) {
                     watch[k] = Some(Vec::new());
                 }
@@ -2041,6 +2211,7 @@ impl Turn {
             n,
             rng,
             pair: None,
+            entered_areas: Vec::new(),
             tumbling: Tumbling::default(),
             adaptive,
             cautious,
@@ -2070,6 +2241,9 @@ impl Turn {
             dice: Vec::new(),
             checkpoints: Vec::new(),
             started: None,
+            entangled_first: Vec::new(),
+            entangle_removed: Vec::new(),
+            entangled_last: Vec::new(),
             capture: true,
             depth: 0,
             swift: false,
@@ -2227,6 +2401,7 @@ impl Turn {
             && card.get("warblade_features").map_or(true, strings)
             && card.get("effect_immunities").map_or(true, strings)
             && card.get("type").map_or(true, creature_type)
+            && card.get("alignment").map_or(true, alignment_name)
             && card.get("natural_limits").map_or(true, Value::is_boolean)
             && card.get("free_hand").map_or(true, Value::is_boolean)
             && card.get("dodge").map_or(true, int_or_null)
@@ -2466,7 +2641,17 @@ impl Turn {
                     continue;
                 }
                 Some("summon") => {
-                    if e.keys().any(|k| k != "op" && k != "duration") {
+                    // abilities.validate_effect: SUMMON_COUNT (int or dice)
+                    // and SUMMON_CONCENTRATION (release rounds).
+                    let count_ok = e.get("count").map_or(true, |c| match c {
+                        Value::String(x) => parse_dice(x).is_some(),
+                        c => is_int(c) && c.as_i64().is_some_and(|n| n >= 1),
+                    });
+                    let linger_ok = e.get("concentration").map_or(true, |c| is_int(c) && c.as_i64().is_some_and(|n| n >= 0));
+                    if e.keys().any(|k| !matches!(k.as_str(), "op" | "duration" | "count" | "concentration"))
+                        || !count_ok
+                        || !linger_ok
+                    {
                         return unsupported(format!("summon record on {name}"));
                     }
                     continue;
@@ -2475,18 +2660,30 @@ impl Turn {
                 // the damage or modifiers it applies to each creature in it.
                 Some("area") => {
                     let whole = |k: &str| e.get(k).is_some_and(|v| is_int(v) && v.as_i64().is_some_and(|n| n >= 1));
+                    // With no effects, a cloud: at least one tag, no pulse, and
+                    // nothing that acts on entry or moves it.
+                    let cloud = e.get("tags").and_then(Value::as_array).is_some_and(|t| !t.is_empty())
+                        && ["pulse", "enter", "drift", "seek"].iter().all(|k| e.get(*k).is_none());
                     let subs = e.get("effects").and_then(Value::as_array).filter(|l| {
-                        !l.is_empty()
+                        (!l.is_empty() || cloud)
                             && l.iter().all(|x| {
                                 x.get("target") == Some(&json!("other"))
-                                    && matches!(x.get("op").and_then(Value::as_str), Some("energy" | "mod"))
+                                    && matches!(x.get("op").and_then(Value::as_str), Some("energy" | "mod" | "entangle"))
                                     && ["radius", "cone", "packets", "max_range", "reflect_tag"].iter().all(|k| x.get(*k).is_none())
                             })
                     });
                     let ok = e.keys().all(|k| {
-                        matches!(k.as_str(), "op" | "target" | "radius" | "rounds" | "center" | "effects" | "tags" | "max_range" | "pulse")
+                        matches!(
+                            k.as_str(),
+                            "op" | "target" | "radius" | "rounds" | "center" | "effects" | "tags" | "max_range" | "pulse" | "enter" | "drift" | "seek"
+                        )
                     }) && whole("radius")
                         && e.get("pulse").map_or(true, |p| p == "owner" || p == "occupant")
+                        && e.get("enter").map_or(true, |p| p == "each" || p == "turn")
+                        && e.get("drift").map_or(true, |_| whole("drift"))
+                        && e.get("seek").map_or(true, |_| whole("seek"))
+                        && !(e.contains_key("drift") && e.contains_key("seek"))
+                        && (!e.contains_key("drift") || e.get("center") == Some(&json!("other")))
                         && whole("rounds")
                         && e.get("target") == Some(&json!("other"))
                         && e.get("center").map_or(true, |c| c == "self" || c == "other")
@@ -2498,6 +2695,17 @@ impl Turn {
                         return unsupported(format!("area record on {name}"));
                     };
                     queue.extend(subs.iter().map(|s| (s, depth + 1)));
+                    continue;
+                }
+                // abilities.validate_entangle: the condition, or a grapple by
+                // an effect with its pulse.
+                Some("entangle") => {
+                    if !entangle_shape(e) {
+                        return unsupported(format!("entangle record on {name}"));
+                    }
+                    if let Some(p) = e.get("pulse") {
+                        queue.push((p, depth + 1));
+                    }
                     continue;
                 }
                 // Every other op is resolved, or refused, by Turn::effect.
@@ -2688,6 +2896,10 @@ impl Turn {
             if !ok {
                 return unsupported("damage over time record");
             }
+        }
+        // The entangled condition or a grapple by an effect (abilities.Turn.entangle).
+        if !u.get("entangled").map_or(true, entangled_record) {
+            return unsupported("entanglement record");
         }
         // Stunning Fist targets found immune: [target index, declaration name]
         // pairs, appended by the strike and read by the adaptive withhold.
@@ -2891,8 +3103,17 @@ impl Turn {
         coords(&self.s["actors"][k]["position"]).unwrap_or([0.0; 3])
     }
     /// roster.Turn.travel: the form's mobility, flight modifiers, and haste's
-    /// extra speed on the ground.
+    /// extra speed on the ground; an entangled creature moves at half speed
+    /// (SRD Entangled; roster.Turn.prepare_action).
     fn travel(&self, k: usize, fly: bool) -> f64 {
+        let speed = self.base_travel(k, fly);
+        if self.s["units"][k].get("entangled").is_some() {
+            speed / 2.0
+        } else {
+            speed
+        }
+    }
+    fn base_travel(&self, k: usize, fly: bool) -> f64 {
         let x = &self.s["actors"][k];
         let form = self.s["units"][k]["form"].as_str().unwrap_or("");
         let mobility = x.get("mobility").and_then(|m| m.get(form)).cloned().unwrap_or(json!({}));
@@ -3160,8 +3381,14 @@ impl Turn {
     fn unconscious(&mut self, k: usize) -> bool {
         self.condition(k).as_deref() == Some("unconscious")
     }
-    /// abilities.Turn.disabled: a Critical, an active skip, or unconscious.
+    /// abilities.Turn.disabled: helpless, or dazed (abilities.py DAZED: no
+    /// actions, defenses kept).
     fn disabled(&mut self, k: usize) -> bool {
+        self.helpless(k) || self.mod_sum(k, "dazed") > 0
+    }
+    /// abilities.Turn.helpless: a Critical, an active skip, or unconscious;
+    /// the suppression that also closes the evasion window.
+    fn helpless(&mut self, k: usize) -> bool {
         self.nb(k, "incapacitated") || self.mod_sum(k, "skip") > 0 || self.unconscious(k)
     }
     /// abilities.Turn.expire: drop the acting unit's modifiers that end at
@@ -3279,11 +3506,15 @@ impl Turn {
         }
         let darkvision = x.get("darkvision").and_then(Value::as_f64).unwrap_or(-1.0);
         let lit = |p: &Value| self.tagged(p, "light");
-        let clear = if distance > darkvision && !(lit(pa) && lit(pb)) {
-            self.clear(pa, pb, &["fog", "dark"])
-        } else {
-            self.clear(pa, pb, &["fog"])
-        };
+        // terrain.OBSCURING blocks sight beyond terrain.OBSCURED_REACH.
+        let mut blocked = vec!["fog"];
+        if distance > OBSCURED_REACH {
+            blocked.push(OBSCURING);
+        }
+        if distance > darkvision && !(lit(pa) && lit(pb)) {
+            blocked.push("dark");
+        }
+        let clear = self.clear(pa, pb, &blocked);
         distance <= x.get("sight").and_then(Value::as_f64).unwrap_or(f64::INFINITY) && clear
     }
     /// roster.Turn.within_sense: the sense reaches the creature on its plane.
@@ -3640,16 +3871,56 @@ impl Turn {
             .and_then(coords)
             .is_some_and(|f| f == self.pos(j))
     }
-    /// roster.Turn.concealment: total when located but unseen, none when
-    /// outlined, 20% in shadowy terrain.
+    /// roster.Turn.concealment: total when located but unseen; else the
+    /// highest of an obscuring zone within 5 feet, j's concealment
+    /// modifiers unless outlined (both ignored by an attacker that sees
+    /// through them), and shadowy terrain unless outlined.
     fn concealment(&self, i: usize, j: usize) -> i64 {
         if !self.sees(i, j) && self.pinpointed(i, j) {
             return 50;
         }
-        if self.outlined(j) {
-            return 0;
+        let mut chance = 0;
+        if !self.sees_through(i, j) {
+            if self.obscured(i, j) {
+                chance = OBSCURED_CHANCE;
+            }
+            if !self.outlined(j) {
+                chance = chance.max(self.mod_concealment(j));
+            }
         }
-        if self.tagged(&self.s["actors"][j]["position"], "shadowy") { 20 } else { 0 }
+        if self.outlined(j) {
+            return chance;
+        }
+        chance.max(if self.tagged(&self.s["actors"][j]["position"], "shadowy") { 20 } else { 0 })
+    }
+    /// abilities.mod_concealment: j's highest concealment modifier, else 0.
+    fn mod_concealment(&self, j: usize) -> i64 {
+        self.s["units"][j]["mods"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter(|m| m["stat"] == "concealment")
+            .filter_map(|m| m["value"].as_i64())
+            .max()
+            .unwrap_or(0)
+    }
+    /// roster.Turn.sees_through: i's true sight reaches j, or a seeing
+    /// sense finds it.
+    fn sees_through(&self, i: usize, j: usize) -> bool {
+        let true_sight = self.s["actors"][i].get("true_sight").and_then(Value::as_f64).unwrap_or(-1.0);
+        dist(self.pos(i), self.pos(j)) <= true_sight || self.sense_sees(i, j)
+    }
+    /// roster.Turn.obscured: an obscuring zone meets the line from i to j,
+    /// 5 feet or less long.
+    fn obscured(&self, i: usize, j: usize) -> bool {
+        i != j
+            && dist(self.pos(i), self.pos(j)) <= OBSCURED_REACH
+            && !self.clear(&self.s["actors"][i]["position"], &self.s["actors"][j]["position"], &[OBSCURING])
+    }
+    /// roster.Turn.fogbound: a movement speed from point `at`, 5 feet at
+    /// most inside solid fog.
+    fn fogbound(&self, at: &Value, speed: f64) -> f64 {
+        if self.tagged(at, SOLID_FOG) { speed.min(SOLID_FOG_SPEED) } else { speed }
     }
     /// roster.Turn.struck: an unseen attacker's hit reveals it to the
     /// creature struck (its square when close, else only its presence).
@@ -4004,6 +4275,8 @@ impl Turn {
             }
         }
         if !self.present(i) {
+            // abilities.Turn.entangle_tick: the absent source's durations still run.
+            self.entangle_tick(i, true)?;
             let index = self.s["index"].as_u64().unwrap_or(0);
             self.s["index"] = json!(index + 1);
             return self.close_turn(i, json!({"actor": i, "absent": true}), false);
@@ -4061,7 +4334,7 @@ impl Turn {
             let mut causes: Vec<String> =
                 if self.nb(i, "incapacitated") { vec!["incapacitated".into()] } else { vec![] };
             for m in self.s["units"][i]["mods"].as_array().into_iter().flatten() {
-                if matches!(m["stat"].as_str(), Some("skip" | "forgo_turn")) && m["value"].as_i64().unwrap_or(0) > 0 {
+                if matches!(m["stat"].as_str(), Some("skip" | "dazed" | "forgo_turn")) && m["value"].as_i64().unwrap_or(0) > 0 {
                     causes.push(m["group"].as_str().unwrap_or("").to_string());
                 }
             }
@@ -4146,6 +4419,9 @@ impl Turn {
             self.s["units"][i]["power_attack"] = declared.clone();
             self.event(json!({"actor": i, "power_attack_declaration": declared, "source": receipt}));
         }
+        // abilities.Turn.entangle_tick: the entanglements this actor laid,
+        // before its persistent areas act.
+        self.entangle_tick(i, false)?;
         // roster.Turn.start_effects: each sustained spell resumes on its
         // target; one out of range or sight still spends its round. The
         // survivors are queued again one by one, after anything cast meanwhile.
@@ -4201,7 +4477,12 @@ impl Turn {
             };
             let start = zone["start"].as_i64().unwrap_or(1);
             let end = zone["end"].as_i64().unwrap_or(i64::MAX);
-            if zone.get("pulse") == Some(&json!("occupant")) {
+            let moves = zone.get("drift").is_some() || zone.get("seek").is_some();
+            let occupant = zone.get("pulse") == Some(&json!("occupant"));
+            if owner == i && start < round && round <= end && moves {
+                self.move_area(i, index)?;
+            }
+            if occupant {
                 if owner != i && self.present(owner) && start <= round && round <= end {
                     self.area_tick(owner, index, Some(i))?;
                 }
@@ -4416,15 +4697,25 @@ impl Turn {
         if self.s["actors"][i]["spells"].get(rule).is_none() {
             return unsupported("summoning without a spell record");
         }
-        let key = &pending[0];
+        // roster.Turn.summon: SUMMON_COUNT pending creatures, one by default.
+        let mut count = 1;
+        if let Some(c) = e.get("count") {
+            count = self.roll_value(c)?;
+            self.event(json!({"actor": i, "summon_count": count}));
+        }
         let from = self.round + 1;
-        let r = &mut self.s["summons"][key];
-        r["state"] = json!("casting");
-        r["rule"] = json!(rule);
-        r["from"] = json!(from);
-        r["duration"] = e["duration"].clone();
+        for key in pending.iter().take(count.max(0) as usize) {
+            let r = &mut self.s["summons"][key];
+            r["state"] = json!("casting");
+            r["rule"] = json!(rule);
+            r["from"] = json!(from);
+            r["duration"] = e["duration"].clone();
+            if let Some(c) = e.get("concentration") {
+                r["concentration"] = c.clone();
+            }
+            self.event(json!({"actor": i, "summoning": key, "arrives": from}));
+        }
         self.watch[i] = Some(Vec::new());
-        self.event(json!({"actor": i, "summoning": key, "arrives": from}));
         Ok(())
     }
 
@@ -4480,7 +4771,9 @@ impl Turn {
             // roster.Turn.complete_summons re-reads present() per record.
             if self.present(i) && !self.disabled(i) {
                 let r = &mut self.s["summons"][&key];
-                let until = r["from"].as_i64().unwrap_or(0) + r["duration"].as_i64().unwrap_or(0);
+                let until = r["from"].as_i64().unwrap_or(0)
+                    + r["duration"].as_i64().unwrap_or(0)
+                    + r.get("concentration").and_then(Value::as_i64).unwrap_or(0);
                 r["state"] = json!("active");
                 r["until"] = json!(until);
                 self.event(json!({"actor": i, "summoned": key, "until": until}));
@@ -4494,13 +4787,14 @@ impl Turn {
     /// roster.Turn.casting_concentration: damage while a 1-round casting is
     /// under way, DC 10 + damage + spell level.
     fn casting_concentration(&mut self) -> R<()> {
+        self.release_concentration();
         let records: Vec<(String, Value)> = self
             .summon_keys
             .iter()
             .map(|k| (k.clone(), self.s["summons"][k.as_str()].clone()))
             .filter(|(_, r)| r["state"] == json!("casting"))
             .collect();
-        for (key, r) in &records {
+        for (_key, r) in &records {
             let Some(i) = self.ids.iter().position(|x| Some(x.as_str()) == r["by"].as_str()) else {
                 continue;
             };
@@ -4517,16 +4811,99 @@ impl Turn {
                 }
                 self.event(e);
                 if total < dc {
-                    self.s["summons"][key]["state"] = json!("failed");
-                    self.event(json!({"actor": i, "summon_failed": key, "reason": "concentration"}));
+                    // The casting is lost with every creature it brings.
+                    for other in self.summon_keys.clone() {
+                        let lost = &self.s["summons"][other.as_str()];
+                        if lost["by"] == r["by"] && lost["state"] == json!("casting") {
+                            self.s["summons"][other.as_str()]["state"] = json!("failed");
+                            self.event(json!({"actor": i, "summon_failed": other, "reason": "concentration"}));
+                        }
+                    }
                     break;
                 }
             }
         }
+        self.held_concentration()?;
+        let round = self.round;
         for (_, r) in self.s.get("summons").and_then(Value::as_object).cloned().unwrap_or_default() {
-            if r["state"] == json!("casting") {
+            if r["state"] == json!("casting") || held_record(&r, round) {
                 if let Some(k) = self.ids.iter().position(|x| Some(x.as_str()) == r["by"].as_str()) {
                     self.watch[k] = Some(Vec::new());
+                }
+            }
+        }
+        Ok(())
+    }
+
+    /// roster.Turn.held.
+    fn held(&self, key: &str) -> bool {
+        self.s.get("summons").and_then(|m| m.get(key)).is_some_and(|r| held_record(r, self.round))
+    }
+
+    /// roster.Turn.release_summons: the creature stays the rule's concentration
+    /// rounds more, within its limit.
+    fn release_summons(&mut self, i: usize, key: &str, reason: &str) {
+        let round = self.round;
+        let r = &mut self.s["summons"][key];
+        let until = r["until"].as_i64().unwrap_or(0).min(round + r["concentration"].as_i64().unwrap_or(0));
+        r["until"] = json!(until);
+        r["concentration"] = Value::Null;
+        self.event(json!({"actor": i, "released": key, "until": until, "reason": reason}));
+    }
+
+    /// roster.Turn.release_concentration: a killed caster, or one that fired
+    /// a main-time rule on its own turn, stops concentrating.
+    fn release_concentration(&mut self) {
+        let me = json!(self.i);
+        let acted = self.events.iter().any(|e| {
+            e.get("actor") == Some(&me) && e.get("ability").is_some() && e.get("time") == Some(&json!("main"))
+        });
+        for key in self.summon_keys.clone() {
+            if !self.held(&key) {
+                continue;
+            }
+            let by = self.s["summons"][key.as_str()]["by"].clone();
+            let Some(i) = self.ids.iter().position(|x| Some(x.as_str()) == by.as_str()) else {
+                continue;
+            };
+            if !self.alive(i) {
+                self.release_summons(i, &key, "killed");
+            } else if i == self.i && acted {
+                self.release_summons(i, &key, "action");
+            }
+        }
+    }
+
+    /// roster.Turn.held_concentration: damage to a concentrating caster,
+    /// DC 10 + damage + spell level; a failure releases all it holds.
+    fn held_concentration(&mut self) -> R<()> {
+        for key in self.summon_keys.clone() {
+            if !self.held(&key) {
+                continue;
+            }
+            let r = self.s["summons"][key.as_str()].clone();
+            let Some(i) = self.ids.iter().position(|x| Some(x.as_str()) == r["by"].as_str()) else {
+                continue;
+            };
+            let rule = r["rule"].as_str().unwrap_or("").to_string();
+            let spell = self.s["actors"][i]["spells"][&rule].clone();
+            let (level, bonus) = (spell["level"].as_i64().unwrap_or(0), spell["concentration"].as_i64().unwrap_or(0));
+            for damage in self.watch[i].take().unwrap_or_default() {
+                let dc = 10 + damage + level;
+                let skill_mod = self.skill_mod(i, "concentration");
+                let total = self.die(20)? + bonus + skill_mod;
+                let mut e = json!({"actor": i, "concentration": total, "dc": dc, "maintained": rule});
+                if skill_mod != 0 {
+                    e["skill_mod"] = json!(skill_mod);
+                }
+                self.event(e);
+                if total < dc {
+                    for other in self.summon_keys.clone() {
+                        if self.s["summons"][other.as_str()]["by"] == r["by"] && self.held(&other) {
+                            self.release_summons(i, &other, "concentration");
+                        }
+                    }
+                    break;
                 }
             }
         }
@@ -4673,7 +5050,7 @@ impl Turn {
             }
         }
         let unit = &self.s["units"][i];
-        if (unit.get("held_by").is_some() || unit.get("holding").is_some())
+        if (immobile(unit) || unit.get("holding").is_some())
             && ["path", "move", "shadow"].iter().any(|k| plan.contains_key(*k))
         {
             return reject("held movement");
@@ -4706,7 +5083,7 @@ impl Turn {
                 return reject("choose one route");
             }
             let unit = &self.s["units"][i];
-            if unit.get("held_by").is_some() || unit.get("holding").is_some() || self.moved {
+            if immobile(unit) || unit.get("holding").is_some() || self.moved {
                 return reject("movement unavailable");
             }
             let speed = self.travel(i, false);
@@ -4721,6 +5098,7 @@ impl Turn {
             }
             // terrain.advance: one leg, bisected to the allowance when short.
             let rate = if start[2] != 0.0 || end[2] != 0.0 { fly } else { speed };
+            let rate = self.fogbound(&self.s["actors"][i]["position"], rate);
             if !(rate > 0.0) {
                 return reject("movement mode unavailable");
             }
@@ -4894,7 +5272,7 @@ impl Turn {
                 let from = self.s["actors"][i]["position"].clone();
                 let kinds_se = (kinds(&from), kinds(dest));
                 let fly = end[2] != 0.0 || start[2] != 0.0;
-                let speed = self.travel(i, fly);
+                let speed = self.fogbound(&from, self.travel(i, fly));
                 let feet = self.cost(&from, dest)?;
                 if speed == 0.0 && feet != 0.0 {
                     return reject("unavailable movement");
@@ -4926,6 +5304,10 @@ impl Turn {
                     return Ok(true);
                 }
                 self.s["actors"][i]["position"] = dest.clone();
+                if self.enter_areas(i, &from, dest)? && self.movement_interrupted(i, end) {
+                    self.moved = true;
+                    return Ok(true);
+                }
                 if self.s.get("timeline").is_some() {
                     self.target = Some(i);
                     if !self.before_action(i, "move", "@move")? {
@@ -5564,7 +5946,7 @@ impl Turn {
                 return Ok(false);
             }
             if w == "move" {
-                if self.s["units"][i].get("held_by").is_some() || self.s["units"][i].get("prone") == Some(&json!(true)) {
+                if immobile(&self.s["units"][i]) || self.s["units"][i].get("prone") == Some(&json!(true)) {
                     return Ok(false);
                 }
                 continue;
@@ -5778,10 +6160,10 @@ impl Turn {
         if flag("holding") && self.s["units"][k].get("holding").map(|h| h["target"].clone()) != Some(json!(j)) {
             return no("holding target");
         }
-        if flag("held") && self.s["units"][k].get("held_by").is_none() {
+        if flag("held") && !self.escapable(k) {
             return no("not held");
         }
-        if flag("requires_free") && (self.s["units"][k].get("held_by").is_some() || self.s["units"][k].get("holding").is_some()) {
+        if flag("requires_free") && (grappled(&self.s["units"][k]) || self.s["units"][k].get("holding").is_some()) {
             return no("grapple restriction");
         }
         if flag("stride") && !self.paying_stride {
@@ -5828,7 +6210,7 @@ impl Turn {
         if (self.disabled(k) && !excused) || self.done() {
             return no(if self.nb(k, "incapacitated") {
                 "critical turn suppression"
-            } else if self.mod_sum(k, "skip") != 0 {
+            } else if self.mod_sum(k, "skip") != 0 || self.mod_sum(k, "dazed") != 0 {
                 "turn suppressed by active effect"
             } else {
                 "encounter ended"
@@ -6598,9 +6980,21 @@ impl Turn {
         // The kernel's maps are sorted: the reference stores the effects in
         // that key order.
         let occupant = e.get("pulse") == Some(&json!("occupant"));
+        if e["effects"].as_array().is_some_and(Vec::is_empty) {
+            // A cloud (abilities.validate_area): its tags only, no owner or pulse.
+            return self.lay_zone(i, at, &field, None).map(|_| ());
+        }
         let mut extra = json!({"owner": i, "effects": e["effects"].clone()});
         if occupant {
             extra["pulse"] = json!("occupant");
+        }
+        for key in ["enter", "drift", "seek"] {
+            if let Some(v) = e.get(key) {
+                extra[key] = v.clone();
+            }
+        }
+        if e.get("drift").is_some() {
+            extra["away"] = self.s["actors"][i]["position"].clone();
         }
         let index = self.lay_zone(i, at, &field, Some(extra))?;
         if occupant {
@@ -6638,13 +7032,25 @@ impl Turn {
         });
         let ids: Vec<Value> = targets.iter().map(|&j| self.s["actors"][j]["id"].clone()).collect();
         self.event(json!({"actor": i, "area": index, "targets": ids}));
+        self.area_apply(i, index, &zone, targets)
+    }
+
+    /// roster.Turn.area_apply: each target, in turn, takes each of the
+    /// area's effects from its owner `i` while it is present.
+    fn area_apply(&mut self, i: usize, index: usize, zone: &Value, targets: Vec<usize>) -> R<()> {
         let effects = zone["effects"].as_array().cloned().unwrap_or_default();
         let old = self.pair;
         for j in targets {
             for e in &effects {
                 if self.present(j) {
                     self.pair = Some((i, j));
-                    let result = self.effect(i, e);
+                    // An entanglement without rounds lasts while the area does
+                    // (roster.Turn.area_tick, Turn::entangle_tick).
+                    let mut e = e.clone();
+                    if e["op"] == json!("entangle") && e.get("rounds").is_none() {
+                        e["zone"] = json!(index);
+                    }
+                    let result = self.effect(i, &e);
                     if result.is_err() {
                         self.pair = old;
                         return result;
@@ -6653,6 +7059,112 @@ impl Turn {
             }
         }
         self.pair = old;
+        Ok(())
+    }
+
+    /// roster.Turn.enter_areas: a move segment `from`→`dest` that carries
+    /// creature `i` into an entry area of a present enemy from outside it;
+    /// the owner applies the area's effects to `i`, once per area and
+    /// creature for "turn" in this turn. The entry point needs a clear line from the
+    /// area's centre. Returns whether any area acted.
+    fn enter_areas(&mut self, i: usize, from: &Value, dest: &Value) -> R<bool> {
+        let mut acted = false;
+        let count = self.s.get("zones").and_then(Value::as_array).map_or(0, Vec::len);
+        let (Some(start), Some(end)) = (coords(from), coords(dest)) else {
+            return Ok(false);
+        };
+        for index in 0..count {
+            let zone = self.s["zones"][index].clone();
+            let Some(mode) = zone.get("enter").and_then(Value::as_str) else {
+                continue;
+            };
+            let Some(owner) = zone.get("owner").and_then(Value::as_u64).map(|o| o as usize) else {
+                continue;
+            };
+            let (first, last) = (zone["start"].as_i64().unwrap_or(1), zone["end"].as_i64().unwrap_or(i64::MAX));
+            if !(first <= self.round && self.round <= last)
+                || !self.present(owner)
+                || !self.enemies(owner).contains(&i)
+                || !self.present(i)
+                || (mode == "turn" && self.entered_areas.contains(&(index, i)))
+            {
+                continue;
+            }
+            let (Some(low), Some(high), Some(radius)) = (coords(&zone["min"]), coords(&zone["max"]), zone["radius"].as_f64()) else {
+                return unsupported("area zone");
+            };
+            let center: P = [(low[0] + high[0]) / 2.0, (low[1] + high[1]) / 2.0, (low[2] + high[2]) / 2.0];
+            if dist(center, start) <= radius {
+                continue;
+            }
+            let Some((t, _)) = zone_span(from, dest, &zone) else {
+                continue;
+            };
+            let at = lerp(start, end, t);
+            if !self.clear(&json!([center[0], center[1], center[2]]), &at, &["solid", "barrier"]) {
+                continue;
+            }
+            if !self.entered_areas.contains(&(index, i)) {
+                self.entered_areas.push((index, i));
+            }
+            acted = true;
+            let id = self.s["actors"][i]["id"].clone();
+            self.event(json!({"actor": owner, "area": index, "entered": id}));
+            self.area_apply(owner, index, &zone, vec![i])?;
+        }
+        Ok(acted)
+    }
+
+    /// roster.Turn.move_area: a drifting or seeking area moves along the
+    /// ground before it acts at its owner's turn start.
+    fn move_area(&mut self, i: usize, index: usize) -> R<()> {
+        let zone = self.s["zones"][index].clone();
+        let (Some(low), Some(high), Some(radius)) = (coords(&zone["min"]), coords(&zone["max"]), zone["radius"].as_f64()) else {
+            return unsupported("area zone");
+        };
+        let center: P = [(low[0] + high[0]) / 2.0, (low[1] + high[1]) / 2.0, (low[2] + high[2]) / 2.0];
+        let here: P = [center[0], center[1], 0.0];
+        let (scale, offset) = if let Some(drift) = zone.get("drift").and_then(Value::as_f64) {
+            let Some(toward) = coords(&zone["away"]) else {
+                return unsupported("area zone");
+            };
+            let length = dist(here, [toward[0], toward[1], 0.0]);
+            if length == 0.0 {
+                return Ok(());
+            }
+            // Away from where the caster stood: the far side of the centre.
+            (drift / length, [center[0] - toward[0], center[1] - toward[1]])
+        } else {
+            let Some(seek) = zone.get("seek").and_then(Value::as_f64) else {
+                return unsupported("area zone");
+            };
+            let living: Vec<usize> =
+                (0..self.n).filter(|&j| self.present(j) && self.s["actors"][j].get("living") == Some(&json!(true))).collect();
+            if living.is_empty() || living.iter().any(|&j| dist(center, self.pos(j)) <= radius) {
+                return Ok(());
+            }
+            // min(): the first of the nearest.
+            let mut nearest = living[0];
+            for &j in &living[1..] {
+                if dist(center, self.pos(j)) < dist(center, self.pos(nearest)) {
+                    nearest = j;
+                }
+            }
+            let spot = self.pos(nearest);
+            let length = dist(here, [spot[0], spot[1], 0.0]);
+            if length == 0.0 {
+                return Ok(());
+            }
+            let reach = if length < seek { length } else { seek };
+            (reach / length, [spot[0] - center[0], spot[1] - center[1]])
+        };
+        let step = [offset[0] * scale, offset[1] * scale, 0.0];
+        let low: Vec<f64> = (0..3).map(|c| low[c] + step[c]).collect();
+        let high: Vec<f64> = (0..3).map(|c| high[c] + step[c]).collect();
+        let moved: Vec<f64> = (0..3).map(|c| (low[c] + high[c]) / 2.0).collect();
+        self.s["zones"][index]["min"] = json!(low);
+        self.s["zones"][index]["max"] = json!(high);
+        self.event(json!({"actor": i, "area": index, "moved": moved}));
         Ok(())
     }
 
@@ -6821,19 +7333,34 @@ impl Turn {
     /// abilities.Turn.creature_type_gate: None to go on, Some(None) when
     /// creature j is unaffected, Some(Some(effect)) for a by_type branch.
     fn creature_type_gate(&mut self, j: usize, e: &Value, profile: bool) -> R<Option<Option<Value>>> {
-        let record = self.sheets[j]["card"].get("type").cloned();
-        let Some(record) = record else {
-            return reject("creature type filter needs the target's creature type");
-        };
-        if !creature_type(&record) {
-            return unsupported("card creature type");
+        let card = self.sheets[j]["card"].clone();
+        let mut matches: Vec<&Value> = ["only", "except"].iter().filter_map(|k| e.get(*k)).collect();
+        if let Some(branches) = e.get("by_type").and_then(Value::as_array) {
+            matches.extend(branches.iter());
+        }
+        let parts: Vec<(bool, bool)> = matches.iter().map(|m| match_parts(m)).collect();
+        if parts.iter().any(|p| p.0) {
+            let Some(record) = card.get("type") else {
+                return reject("creature type filter needs the target's creature type");
+            };
+            if !creature_type(record) {
+                return unsupported("card creature type");
+            }
+        }
+        if parts.iter().any(|p| p.1) {
+            let Some(alignment) = card.get("alignment") else {
+                return reject("alignment filter needs the target's alignment");
+            };
+            if !alignment_name(alignment) {
+                return unsupported("card alignment");
+            }
         }
         for key in ["only", "except"] {
             if let Some(m) = e.get(key) {
                 if !type_match_shape(m) {
                     return unsupported(format!("creature type match {key}"));
                 }
-                if type_matches(&record, m) != (key == "only") {
+                if target_matches(&card, m) != (key == "only") {
                     self.event(json!({"actor": j, "unaffected": key}));
                     return Ok(Some(None));
                 }
@@ -6859,7 +7386,7 @@ impl Turn {
             {
                 return unsupported("by_type branch");
             }
-            if type_matches(&record, &shape) {
+            if target_matches(&card, &shape) {
                 self.event(json!({"actor": j, "by_type": n}));
                 return Ok(Some(Some(alt.clone())));
             }
@@ -6925,6 +7452,9 @@ impl Turn {
             }
         }
         match op.as_str() {
+            // One entanglement at a time: a creature already entangled is not
+            // entangled again and rolls nothing (abilities.Turn.effect).
+            "entangle" if self.s["units"][j].get("entangled").is_some() => return Ok(()),
             "inspect_resistance" => {
                 // A private record of the target's resistances, kept on the
                 // inspecting unit by target index; no roll, no dice.
@@ -6943,6 +7473,10 @@ impl Turn {
                 return Ok(());
             }
             "release" => {
+                // Not held by a creature: an escape from an entanglement.
+                if self.s["units"][j].get("held_by").is_none() {
+                    return self.escape(j);
+                }
                 // An escape: Strength against the holder's DC.
                 let Some(owner) = self.s["units"][j].get("held_by").and_then(Value::as_u64).map(|o| o as usize)
                     .filter(|&o| o < self.ids.len()) else {
@@ -6991,12 +7525,7 @@ impl Turn {
                     plain = strength.max(dexterity);
                     (strength + self.check_mod(j, "str")).max(dexterity + self.check_mod(j, "dex"))
                 } else {
-                    let card = &self.sheets[j]["card"];
-                    let defense = match card.get("grapple") {
-                        Some(g) => g.as_i64().ok_or_else(|| Stop::Unsupported("grapple bonus".into()))?
-                            + self.ability(j, "str")?,
-                        None => card["bab"].as_i64().unwrap_or(0) + strength,
-                    };
+                    let defense = self.grapple_defense(j)?;
                     let recharge = e["recharge"].as_str().ok_or_else(|| Stop::Unsupported("hold recharge".into()))?.to_string();
                     let until = turns + self.roll(&recharge)? + 1;
                     self.s["units"][i]["hold_until"] = json!(until);
@@ -7082,6 +7611,9 @@ impl Turn {
         if op == "dot" {
             return self.afflict(i, j, e, saved);
         }
+        if op == "entangle" {
+            return self.entangle(i, j, e, saved);
+        }
         if op == "adapt" {
             // abilities.Turn.effect: the actor reads the foe when the foe's
             // save succeeds; repeated reads stack.
@@ -7097,7 +7629,7 @@ impl Turn {
             return Ok(());
         }
         let half = truthy(e.get("half").unwrap_or(&Value::Null));
-        let window = op == "energy" && half && e.get("save") == Some(&json!("ref")) && !self.disabled(j);
+        let window = op == "energy" && half && e.get("save") == Some(&json!("ref")) && !self.helpless(j);
         let outcome = self.op(
             "save_outcome",
             json!({"saved": saved, "half": half, "evasion_window": window,
@@ -7435,6 +7967,205 @@ impl Turn {
         0
     }
 
+    /// abilities.Turn.grapple_defense: the card's grapple bonus, else its
+    /// base attack bonus and Strength modifier, moving with its Strength.
+    fn grapple_defense(&self, j: usize) -> R<i64> {
+        let card = &self.sheets[j]["card"];
+        Ok(match card.get("grapple") {
+            Some(g) => g.as_i64().ok_or_else(|| Stop::Unsupported("grapple bonus".into()))? + self.ability(j, "str")?,
+            None => card["bab"].as_i64().unwrap_or(0) + self.ability_mod(j, "str") + self.ability(j, "str")?,
+        })
+    }
+
+    /// abilities.Turn.entangle: the entangled condition, or a grapple by an
+    /// effect, on j. A successful save negates it or leaves the partial
+    /// condition; a grapple lands when the effect wins an opposed grapple
+    /// check outright. The condition's attack and Dexterity penalties are
+    /// modifiers of the record's group.
+    fn entangle(&mut self, i: usize, j: usize, e: &Value, saved: bool) -> R<()> {
+        if saved && e.get("partial").is_none() {
+            return Ok(());
+        }
+        let group = e.get("group").cloned().unwrap_or(json!("entangle"));
+        let left = if e.get("zone").is_some() { Value::Null } else { e.get("rounds").cloned().unwrap_or(Value::Null) };
+        let mut record = Map::new();
+        if let Some(g) = e.get("grapple") {
+            let Some(bonus) = g.as_i64() else {
+                return unsupported("entangle grapple");
+            };
+            let x = self.die(20)? + bonus;
+            let y = self.die(20)? + self.grapple_defense(j)?;
+            self.event(json!({"actor": i, "contest": "entangle", "target": j, "total": x, "opposed": y}));
+            if x <= y {
+                return Ok(());
+            }
+            record.insert("grapple".into(), g.clone());
+            if let Some(p) = e.get("pulse") {
+                record.insert("pulse".into(), p.clone());
+            }
+        } else {
+            let partial = if saved { e.get("partial") } else { None };
+            let pick = |k: &str| partial.and_then(|p| p.get(k)).or(e.get(k)).cloned();
+            record.insert("anchored".into(), pick("anchored").unwrap_or(json!(false)));
+            if let Some(x) = pick("escape") {
+                record.insert("escape".into(), x);
+            }
+        }
+        record.insert("group".into(), group.clone());
+        record.insert("left".into(), left.clone());
+        record.insert("source".into(), json!(i));
+        if let Some(z) = e.get("zone") {
+            record.insert("zone".into(), z.clone());
+        }
+        let grapple = record.contains_key("grapple");
+        let anchored = grapple || record.get("anchored") == Some(&json!(true));
+        if self.s["units"][j].get("dreams").is_none() && !self.entangled_first.contains(&j) {
+            self.entangled_first.push(j);
+        }
+        if self.entangle_removed.contains(&j) && !self.entangled_last.contains(&j) {
+            self.entangled_last.push(j);
+        }
+        self.s["units"][j]["entangled"] = Value::Object(record);
+        self.event(json!({"actor": i, "target": j, "effect": "entangle", "group": group, "anchored": anchored, "rounds": left}));
+        if !grapple {
+            for (stat, value) in [("accuracy", -2), ("dex", -4)] {
+                let m = json!({"op": "mod", "target": "other", "stat": stat, "value": value, "group": group,
+                               "until": "encounter", "stack": true});
+                self.effect(i, &m)?;
+            }
+        }
+        Ok(())
+    }
+
+    /// abilities.Turn.escapable: held, or entangled with a way out.
+    fn escapable(&self, k: usize) -> bool {
+        let u = &self.s["units"][k];
+        u.get("held_by").is_some()
+            || u.get("entangled").is_some_and(|r| r.get("grapple").is_some() || r.get("escape").is_some_and(truthy))
+    }
+
+    /// abilities.Turn.escape_bonus: Strength with its check modifiers, Escape
+    /// Artist (the sheet's total, untrained the Dexterity modifier) with its
+    /// skill modifiers, or a grapple check.
+    fn escape_bonus(&self, j: usize, k: &str) -> R<i64> {
+        match k {
+            "str" => Ok(self.ability_mod(j, "str") + self.ability(j, "str")? + self.check_mod(j, "str")),
+            "escape_artist" => {
+                let total = match self.sheet_skill(j, "Escape Artist")? {
+                    Some(t) => t,
+                    None => self.ability_mod(j, "dex"),
+                };
+                Ok(total + self.ability(j, "dex")? + self.skill_mod(j, "escape_artist"))
+            }
+            _ => self.grapple_defense(j),
+        }
+    }
+
+    /// abilities.Turn.escape: from a grapple by an effect, an opposed grapple
+    /// check j wins outright; otherwise one d20 on the listed check with the
+    /// best margin over its DC (ties to the earlier of ESCAPES).
+    fn escape(&mut self, j: usize) -> R<()> {
+        let Some(r) = self.s["units"][j].get("entangled").cloned() else {
+            return unsupported("release without a hold");
+        };
+        if let Some(g) = r.get("grapple") {
+            let Some(g) = g.as_i64() else {
+                return unsupported("entanglement record");
+            };
+            let x = self.die(20)? + self.grapple_defense(j)?;
+            let y = self.die(20)? + g;
+            self.event(json!({"actor": j, "escape": x, "opposed": y}));
+            if x > y {
+                self.end_entangle(j)?;
+            }
+            return Ok(());
+        }
+        let mut best: Option<(&str, i64, i64)> = None;
+        for k in ESCAPES {
+            if let Some(dc) = r.get("escape").and_then(|x| x.get(k)).and_then(Value::as_i64) {
+                let bonus = self.escape_bonus(j, k)?;
+                if best.map_or(true, |(_, b, d)| bonus - dc > b - d) {
+                    best = Some((k, bonus, dc));
+                }
+            }
+        }
+        let Some((k, bonus, dc)) = best else {
+            return unsupported("release without a hold");
+        };
+        let total = self.die(20)? + bonus;
+        self.event(json!({"actor": j, "escape": total, "dc": dc, "check": k}));
+        if total >= dc {
+            self.end_entangle(j)?;
+        }
+        Ok(())
+    }
+
+    /// abilities.Turn.end_entangle: the record and its modifiers go.
+    fn end_entangle(&mut self, j: usize) -> R<()> {
+        let r = self.s["units"][j].as_object_mut().and_then(|u| u.remove("entangled")).unwrap_or(Value::Null);
+        if !self.entangle_removed.contains(&j) {
+            self.entangle_removed.push(j);
+        }
+        let group = r["group"].clone();
+        let mods = self.s["units"][j]["mods"].as_array().cloned().unwrap_or_default();
+        self.s["units"][j]["mods"] = Value::Array(mods.into_iter().filter(|m| m["group"] != group).collect());
+        self.sync_scores(j)?;
+        self.event(json!({"actor": j, "entangle_ended": group}));
+        Ok(())
+    }
+
+    /// abilities.Turn.entangle_tick: at the start of i's turn each
+    /// entanglement it laid counts down, or ends with its area, and each
+    /// grapple by an effect makes its grapple check, applying its pulse on a
+    /// success; creatures in index order.
+    /// On an absent turn the durations run out but no grapple check is made.
+    fn entangle_tick(&mut self, i: usize, absent: bool) -> R<()> {
+        for j in 0..self.n {
+            let Some(r) = self.s["units"][j].get("entangled").cloned() else {
+                continue;
+            };
+            if r["source"].as_u64() != Some(i as u64) || self.done() || !self.present(j) {
+                continue;
+            }
+            let ended = if let Some(z) = r.get("zone") {
+                let end = z
+                    .as_u64()
+                    .and_then(|z| self.s.get("zones").and_then(|l| l.get(z as usize)))
+                    .and_then(|z| z.get("end"))
+                    .and_then(Value::as_i64);
+                let Some(end) = end else {
+                    return unsupported("entanglement zone");
+                };
+                end < self.round
+            } else if let Some(left) = r["left"].as_i64() {
+                self.s["units"][j]["entangled"]["left"] = json!(left - 1);
+                left - 1 == 0
+            } else {
+                false
+            };
+            if ended {
+                self.end_entangle(j)?;
+                continue;
+            }
+            if let Some(pulse) = r.get("pulse").filter(|_| !absent) {
+                let Some(g) = r["grapple"].as_i64() else {
+                    return unsupported("entanglement record");
+                };
+                let x = self.die(20)? + g;
+                let y = self.die(20)? + self.grapple_defense(j)?;
+                self.event(json!({"actor": i, "contest": "entangle", "target": j, "total": x, "opposed": y}));
+                if x > y {
+                    let old = self.pair;
+                    self.pair = Some((i, j));
+                    let done = self.effect(i, pulse);
+                    self.pair = old;
+                    done?;
+                }
+            }
+        }
+        Ok(())
+    }
+
     /// abilities.Turn.afflict: damage over time on j. A successful save
     /// negates it or leaves saved_rounds; one record per group.
     fn afflict(&mut self, i: usize, j: usize, e: &Value, saved: bool) -> R<()> {
@@ -7752,7 +8483,7 @@ impl Turn {
             };
             let mut evade = false;
             let mut halve = saved;
-            if success == "half" && save == "ref" && !self.disabled(k) {
+            if success == "half" && save == "ref" && !self.helpless(k) {
                 let improved = self.mod_sum(k, "improved_evasion") > 0;
                 evade = saved && (improved || self.mod_sum(k, "evasion") > 0);
                 halve = saved || improved;

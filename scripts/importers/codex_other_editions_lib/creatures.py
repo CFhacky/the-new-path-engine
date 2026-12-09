@@ -140,6 +140,12 @@ def overlay(row, source):
         out["pools"] = pools
     if resistance:
         out["resistance"] = resistance
+    # As dnd5e.creature_overlay: one named alignment, else none.
+    alignment = d.alignments.from_text(row.get("alignment"))
+    if alignment:
+        out["alignment"] = alignment
+    else:
+        omitted.append("alignment: " + str(row.get("alignment") or "none given"))
     walk = re.match(r"(\d+)", str(speed.get("walk", "")))
     actor = dict(speed=int(walk[1]) if walk and int(walk[1]) else 30)
     if reaches:

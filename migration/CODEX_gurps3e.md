@@ -35,7 +35,7 @@ Spells and magic items compile from code:
 
 | Codex family | Rows with text | Converted |
 |---|---:|---:|
-| gurps3e_creature | 853 | 632 |
+| gurps3e_creature | 853 | 673 |
 | gurps3e_item | 752 | 51 |
 | gurps3e_spell | 766 | 27 |
 
@@ -47,7 +47,7 @@ table. The largest gaps:
 | source: no combat rule in the text (utility or plot item) | 628 |
 | source: no combat rule in the text (utility spell) | 134 |
 | source: area spell effect only in the description (no hand translation; persistent areas are supported) | 108 |
-| source: damage not legible in the stat block (OCR) | 79 |
+| source: damage not legible in the stat block (OCR) | 90 |
 | source: information spell (no combat effect) | 51 |
 | needs primitive: enchantment (item creation) | 49 |
 | source: effect only in the description (no hand translation; the N seconds casting time is supported) | 170+ |

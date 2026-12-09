@@ -95,6 +95,12 @@
    "reference": "Persistent area abilities run on the kernel (roster.Turn.area and area_tick, roster.py:1720-1760). abilities.validate_area rejects an area record with keys or values the engine never runs (abilities.py:835), and terrain.validate rejects a zone without radius or with a malformed owner, effects or pulse; the kernel refuses the same records, and a zone without bounds or radius when it ticks."
   },
   {
+   "id": "entangle-records",
+   "match": "^(?:entangle\\ record\\ on\\ .+|entanglement\\ record|entangle\\ grapple|entanglement\\ zone)$",
+   "scope": "input guard",
+   "reference": "The entangle op runs on the kernel (abilities.Turn.entangle, escape and entangle_tick, abilities.py:3300-3440). abilities.validate_entangle rejects an entangle effect with keys or values the engine never runs (abilities.py:1064), and the unit's entangled record is only ever built by Turn.entangle; the kernel refuses a malformed effect, a malformed record, and a zone-bound record whose zone has no end."
+  },
+  {
    "id": "field-without-target",
    "match": "^targeted\\ field\\ without\\ a\\ target$",
    "scope": "reference failure",
@@ -263,6 +269,12 @@
    "match": "^(?:card\\ creature\\ type|creature\\ type\\ match\\ \\{key\\}|by_type\\ branches|by_type\\ branch|by_type\\ on\\ \\{name\\}|creature\\ type\\ filter\\ on\\ \\{op\\})$",
    "scope": "input guard",
    "reference": "Shapes abilities.py validation rejects before a fight: validate_creature_type (abilities.py:500, 'invalid creature type'), the match lists (abilities.py:522, 'invalid creature type match'), and validate_type_filters (abilities.py:627-651: filters on guard/summon/dismiss/disarm, by_type list, branch effect, branch kind and placement). A card without a type is a rule outcome, not this class: both engines reject 'creature type filter needs the target's creature type'."
+  },
+  {
+   "id": "card-alignment-shape",
+   "match": "^card\\ alignment$",
+   "scope": "input guard",
+   "reference": "abilities.validate_alignment rejects a card alignment outside abilities.ALIGNMENTS ('invalid alignment') before a fight. A card without an alignment is a rule outcome, not this class: both engines reject 'alignment filter needs the target's alignment' when an alignment test meets it."
   },
   {
    "id": "by-type-cone",

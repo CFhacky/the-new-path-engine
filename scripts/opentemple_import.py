@@ -761,6 +761,12 @@ class Walk:
             return ("rsad",)
         if "IsFriendly" in cond:
             return ("friendly",) if not negated else ("neg", "friendly")
+        aligned = re.fullmatch(ALIGNMENT_TEST, text)
+        if aligned:
+            # alignment.IsGood() and kin (AlignmentExtensions.cs:33-51) on the
+            # target's GetAlignment(): HolySmite.cs:43-46.
+            label = ("alignment", aligned[1].casefold())
+            return label if not negated else ("neg",) + label
         if "IsMonsterCategory" in cond:
             found = re.findall(r"MonsterCategory \. (\w+)", text)
             label = ("category", "/".join(dict.fromkeys(found)) if found else text)
@@ -776,6 +782,10 @@ class Walk:
                 return ("neg", "touch")
             return ("touch-other", text)
         return ("cond", text)
+
+
+# A condition that is one alignment flag test of the target's alignment.
+ALIGNMENT_TEST = r"[!( ]*alignment \. Is(Good|Evil|Lawful|Chaotic) \( \)[) ]*"
 
 
 def norm_label(label):
@@ -991,7 +1001,8 @@ BONUS_CALLBACKS = {
 BONUS_TYPES = {0: "untyped", 8: "dodge", 9: "natural armor", 10: "natural armor enhancement",
                11: "deflection", 12: "enhancement", 13: "morale", 14: "luck", 15: "resistance",
                17: "sacred", 18: "insight", 20: "size", 21: "circumstance", 28: "armor",
-               29: "shield", 31: "racial", 33: "shield enhancement", 34: "competence"}
+               29: "shield", 31: "racial", 33: "shield enhancement", 34: "competence",
+               19: "concealment"}
 STACKING = {0, 8, 21}
 SAVE_KEYS = {"D20DispatcherKey.SAVE_FORTITUDE": "fort", "D20DispatcherKey.SAVE_REFLEX": "ref",
              "D20DispatcherKey.SAVE_WILL": "will"}
@@ -1058,6 +1069,21 @@ SKILL_CALLBACKS = {
     # SpellEffectCallbacks.cs:1942-1952: spent on one check.
     "GuidanceSkillLevel": dict(type=34, value="data1", always="bonus spent on one check"),
 }
+# GetDefenderConcealmentMissChance callbacks that are a plain miss chance on
+# the bearer, the engine's "concealment" modifier (abilities.CONCEALMENT_MOD):
+# sub_100C5BE0 SpellEffectCallbacks2.cs:3776-3783 adds data1 as type 19
+# unless the attacker has true seeing (Blur 20, SpellEffects.cs:362;
+# Displacement 50, :1607). sub_100C7A00 :4848-4856 (Entropic Shield) adds it
+# against ranged attacks only. FogCloudConcealmentMissChance :707-722,
+# ObscuringMist_Concealment_Callback :1534-1549 and sub_100CA920 :2919-2934
+# (Solid Fog, 50 and 100) sit on the "Hit" condition of a creature inside the
+# fog and read the attacker's distance: the engine carries fog as a cloud zone
+# (terrain.OBSCURING, abilities.validate_area), not as a condition.
+CONCEALMENT_CALLBACKS = {"sub_100C5BE0"}
+FOG = "fog concealment as a condition (the engine's fog is a cloud zone)"
+CONCEALMENT_GAPS = {"sub_100C7A00": "miss chance against ranged attacks only",
+                    "FogCloudConcealmentMissChance": FOG,
+                    "ObscuringMist_Concealment_Callback": FOG, "sub_100CA920": FOG}
 DISPATCH_GAPS = {
     "AbilityScoreLevel": "ability score modifier",
     "GetMoveSpeed": "speed modifier",
@@ -1294,6 +1320,15 @@ def spec_analysis(name):
             terms.append(dict(stat=stat, type=table["type"], source=source, value=value, sign=1,
                               gate=table.get("gates", {}).get(line), callback=short, line=line))
             continue
+        if dtype == "GetDefenderConcealmentMissChance" and short in CONCEALMENT_CALLBACKS:
+            d1 = data_int(data[0]) if data else None
+            terms.append(dict(stat="concealment", type=19, source="data1", value=d1, sign=1,
+                              gate=None, callback=short,
+                              line=data_int(data[1]) if len(data) > 1 else None))
+            continue
+        if dtype == "GetDefenderConcealmentMissChance" and short in CONCEALMENT_GAPS:
+            gaps.append((CONCEALMENT_GAPS[short], short))
+            continue
         tag = DISPATCH_GAPS.get(dtype, "dispatcher " + dtype)
         if tag and not cosmetic_callback(short):
             gaps.append((tag, short))
@@ -1386,6 +1421,20 @@ def analyse(key):
         raise Unsupported("death effect")
     if not acts:
         raise Unsupported(NO_EFFECT)
+    if any(lab[0] == "alignment" for a in acts for lab, _ in a["path"]):
+        # The engine gates by alignment (only / except / by_type
+        # "alignments", migration/ALIGNMENT.md). Every script that branches
+        # on one alignment flag (HolySmite.cs, OrdersWrath.cs, ChaosHammer.cs,
+        # UnholyBlight.cs) deals DamageType.Magic, which has no engine kind,
+        # and quarter damage on a neutral target's save; those are reported
+        # first, before any join of the alignment arms.
+        for a in acts:
+            if a["name"] in DAMAGE_ACTIONS:
+                damage_kind(kind_arg(a["args"]))
+        if any(x[1] == script_constants()["DAMAGE_REDUCTION_QUARTER"] for a in acts
+               for x in a["args"] if x[0] == "k"):
+            raise Unsupported("quarter damage on a save")
+        raise Unsupported("alignment branches not joined")
     kinds = []
     for a in acts:
         for lab, _ in a["path"]:
@@ -2016,7 +2065,8 @@ def mod_terms(spec_name, action, level):
 def engine_order(stats):
     """Engine stats in effect order: the combat stats, the ability scores,
     then skills and checks."""
-    fixed = ("accuracy", "bonus", "ac", "fort", "ref", "will", "str", "dex", "con", "int", "wis", "cha")
+    fixed = ("accuracy", "bonus", "ac", "fort", "ref", "will", "str", "dex", "con", "int", "wis", "cha",
+             "concealment")
     return [s for s in fixed if s in stats] + sorted(s for s in stats if s.startswith(("skill.", "check.")))
 
 

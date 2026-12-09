@@ -529,7 +529,7 @@
    "sha256": "b3b40f8ca59b69e8b945fcad2bab8c0a526c9c6acbc61f919ea0cd1e194f0853"
   },
   "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Crown of Leadership": {
-   "gap": "needs primitive: set ability score",
+   "gap": "needs primitive: score set to a value only when higher (the _set modifier replaces any score)",
    "sha256": "7a660352daef8a4f1efbad1048e2d38d71b0d9d84a91e1393149f566b77718c7"
   },
   "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Cymbals of Crashing": {

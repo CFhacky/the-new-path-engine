@@ -207,7 +207,7 @@ class Parsers(unittest.TestCase):
         with self.assertRaisesRegex(c.Unsupported, "unreadable"):
             c.dmg_affix("Acid Resistance", "Acid Resistance, Improved: absorbs the first 20 "
                         "points of acid damage.")
-        with self.assertRaisesRegex(c.Unsupported, "alignment-conditional"):
+        with self.assertRaisesRegex(c.Unsupported, "untyped weapon damage rider"):
             c.dmg_affix("Holy", "")
         patch, kind = c.dmg_affix("Keen", "Made up: it doubles the threat range of a blade.")
         self.assertEqual((kind, patch), ("weapon", {"threat_multiplier": 2}))
@@ -247,7 +247,7 @@ class Rules(unittest.TestCase):
                 card = c.apply_armor({"resistance": {}}, e["rule"])
                 self.assertTrue(all(v >= 1 for v in card["resistance"].values()))
             kinds[e["kind"]] += 1
-        self.assertEqual(kinds, Counter(weapon=2, armor=5))
+        self.assertEqual(kinds, Counter(weapon=2, armor=8))
 
     def test_prestige_progressions_give_level_values(self):
         rows = converted("class_progression")
@@ -270,7 +270,7 @@ class Rules(unittest.TestCase):
         dmg = ("35", "terms_and_affixes", "Dungeon Masters Guide v3.5")
         self.assertTrue(c.codex_converted(*dmg, "Shock"))
         self.assertIsNone(c.codex_gap(*dmg, "Shock"))
-        self.assertIn("alignment-conditional", c.codex_gap(*dmg, "Holy"))
+        self.assertIn("untyped weapon damage rider", c.codex_gap(*dmg, "Holy"))
         self.assertFalse(c.codex_converted("gurps4", *dmg[1:], "Shock"))
         self.assertIsNone(c.codex_gap("35", "terms_and_affixes", "No Book", "Shock"))
         self.assertIn(c, importers.converters())
@@ -345,7 +345,9 @@ class KernelParity(unittest.TestCase):
         evoker = json.loads((CONTROLS / "evoker.json").read_text(encoding="utf8"))
         (_, shock), = [x for x in converted("weapon") if "riders" in x[1]["rule"]]
         (_, keen), = [x for x in converted("weapon") if "threat_multiplier" in x[1]["rule"]]
-        armors = converted("armor")
+        # Resistance patches; the skill patches (Shadow, Silent Moves, Slick)
+        # are played in tests/test_skill_sweep.py.
+        armors = [x for x in converted("armor") if "resistance" in x[1]["rule"]]
         tmp = [ROOT / "tests" / f"_rec_unit{k}.json" for k in range(2)]
         hits = Counter()
         try:
