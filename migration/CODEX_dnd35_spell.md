@@ -66,12 +66,12 @@ descriptions or OCR text with no usable mechanics.
 <!-- generated: python scripts/importers/codex_dnd35_spell.py --markdown -->
 | Family | Rows | Converted | Gap |
 |---|---:|---:|---:|
-| spell | 1755 | 104 | 1651 |
+| spell | 1753 | 103 | 1650 |
 | epic_spell | 64 | 0 | 64 |
 
 | Effect kind | Effects |
 |---|---:|
-| buff | 88 |
+| buff | 87 |
 | summon | 19 |
 | ray | 7 |
 | energy single | 7 |
@@ -109,4 +109,5 @@ descriptions or OCR text with no usable mechanics.
 | needs primitive: triggered magic trap (glyph, symbol, sigil or snare) | 17 |
 | needs primitive: healing another creature | 16 |
 | needs primitive: one save or SR roll for several effects | 16 |
+
 <!-- end generated -->

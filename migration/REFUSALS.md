@@ -716,15 +716,15 @@ Shapes abilities.py validation rejects before a fight: validate_seconds (a main-
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
-| `check_sheet` | `multi-second casting on {name}` | 2 | no |
+| `check_sheet` | `multi-second casting on {name}` | 3 | no |
 | `check_unit` | `casting record` | 1 | no |
 
 ## Totals
 
-Sites: 298.
+Sites: 299.
 
 - M2 port: 1
 - M2 explicit refusal: 16
-- input guard: 268
+- input guard: 269
 - per value: 5
 - reference failure: 8
