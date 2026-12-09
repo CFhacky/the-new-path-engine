@@ -144,6 +144,13 @@ def bound_params(entry, params):
         raise ValueError("allocation must be accuracy or ac")
     for name, formula in entry.get("derive", {}).items():
         params[name] = derive(formula, params)
+    # Dice whose count scales with a parameter: {name: [count formula, sides]}
+    # binds "<count>d<sides>" (Infernal Sorcerer Howl: 1d6 per slot level).
+    for name, (count, sides) in entry.get("dice", {}).items():
+        n = derive(count, params)
+        if n < 1:
+            raise ValueError(f"{name}: dice count must be at least 1")
+        params[name] = f"{n}d{int(sides)}"
     return params
 
 
@@ -303,7 +310,7 @@ def find(name, book=None, family=None):
     converted = [(k, v) for k, v in found if "rule" in v or "metamagic" in v]
     if not converted:
         raise Unsupported(found[0][1]["gap"])
-    rules = {json.dumps([v.get("rule"), v.get("metamagic"), v.get("params"), v.get("derive")],
+    rules = {json.dumps([v.get("rule"), v.get("metamagic"), v.get("params"), v.get("derive"), v.get("dice")],
                         sort_keys=True) for _, v in converted}
     if len(rules) > 1:
         raise ValueError(f"{name!r} differs between books; name one of: "
@@ -375,7 +382,15 @@ def opt_in(card, name, *, book=None, family=None, label=None, **params):
         del card["pools"]
     nm = k.split("|", 2)[2]
     rule = dict(rule, source=f"Codex {k} {entry['sha256'][:16]}")
-    card.setdefault("abilities", {})[label or "Codex " + nm] = rule
+    ability = label or "Codex " + nm
+    if rule["time"] == "main":
+        # A standard-action feat (Infernal Sorcerer Howl) goes first in the
+        # sheet's order, so it is used while its pool lasts, then the attacks.
+        card["abilities"] = {ability: rule, **card.get("abilities", {})}
+        if "policy" in card:
+            card["policy"] = [ability, *(p for p in card["policy"] if p != ability)]
+    else:
+        card.setdefault("abilities", {})[ability] = rule
     return card
 
 
