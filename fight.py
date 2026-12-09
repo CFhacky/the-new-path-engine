@@ -160,7 +160,78 @@ def _control_card():
     return _CONTROL
 
 
+# Spells, powers and maneuvers the other converters compile whole, with their
+# own test settings (caster level, DC, attack bonus) already in the rule:
+# fighter+prc8-heal, +templeplus-<name>, +psionic-<name>, +tob-<name>,
+# +5e-spell-<name>. (prefix, --list title, () -> converter results)
+ADDABLE = [
+    ("prc8-", "PRC8 spells", lambda: _prc8_spells().convert_codex().values()),
+    ("templeplus-", "Temple+ spells", lambda: _importer("templeplus").convert_spells()),
+    ("psionic-", "PRC8 psionic powers", lambda: _importer("prc8_psionics").convert_all()),
+    ("tob-", "Tome of Battle maneuvers", lambda: _importer("prc8_tob").convert_all()),
+    ("5e-spell-", "5e spells", lambda: _importer("dnd5e").convert_spells()),
+]
+_ADDABLE = {}
+
+
+def _importer(name):
+    import importlib
+    return importlib.import_module("importers." + name)
+
+
+def _prc8_spells():
+    # Its Codex matcher reads rule_sources through the scripts package.
+    if str(ROOT) not in sys.path:
+        sys.path.append(str(ROOT))
+    import importlib
+    return importlib.import_module("scripts.importers.prc8_spells")
+
+
+def addable(prefix):
+    """{name: converted result} for one ADDABLE converter (cached)."""
+    if prefix not in _ADDABLE:
+        rows = next(fn for p, _t, fn in ADDABLE if p == prefix)()
+        _ADDABLE[prefix] = {}
+        for row in rows:
+            if isinstance(row, dict) and row.get("status") == "converted" and row.get("rule"):
+                _ADDABLE[prefix].setdefault(prefix + slug(row["name"]), row)
+    return _ADDABLE[prefix]
+
+
+def _add_rule(report, label, rule, receipt):
+    """Put one compiled rule on a fighter, first in its policy, with a pool
+    for each cost it names (30 a day when the sheet has none) and its
+    casting record when it is a spell."""
+    card = report["card"]
+    if label in card["abilities"]:
+        raise SystemExit(f"{card['name']} already has an ability named {label}")
+    card["abilities"] = {label: copy.deepcopy(rule), **card["abilities"]}
+    report["rules"] = {label: copy.deepcopy(rule), **report.get("rules", {})}
+    pools = dict(card.get("pools") or {})
+    for pool in (rule.get("cost") or {}):
+        pools.setdefault(pool, {"max": 30, "reset": "day"})
+    card["pools"] = pools
+    receipt = receipt or {}
+    level = receipt.get("spell_level", receipt.get("power_level"))  # psionic powers
+    if level is not None and "concentration" in receipt:
+        report.setdefault("castings", {})[label] = dict(
+            level=level, concentration=receipt["concentration"])
+    card["policy"] = [label] + list(card.get("policy") or [])
+
+
 def graft(report, donor_name):
+    for prefix, _title, _fn in ADDABLE:
+        if donor_name.startswith(prefix):
+            row = addable(prefix).get(donor_name)
+            if row is None:
+                continue
+            _add_rule(report, row["name"], row["rule"], row.get("receipt"))
+            report["card"]["name"] = f"{report['card']['name']} with {row['name']}"
+            return [row["name"]]
+    return graft_codex(report, donor_name)
+
+
+def graft_codex(report, donor_name):
     """Give a fighter the abilities a Codex spell, power, maneuver or
     metamagic feat fighter adds (``arik+codex-spell-haste``): the donor is
     built on the hobgoblin control, so its abilities that the control lacks
@@ -175,8 +246,9 @@ def graft(report, donor_name):
             if found:
                 break
     if not found:
-        raise SystemExit(f"cannot give {donor_name!r}: only codex-spell-*, codex-feat-* and "
-                         "Codex 3.5 power, maneuver and other subsystem names (fight.py --list) can be added")
+        raise SystemExit(f"cannot give {donor_name!r}: add a name from the spell, power and maneuver "
+                         "lists in fight.py --list (codex-spell-*, codex-feat-*, prc8-*, templeplus-*, "
+                         "psionic-*, tob-*, 5e-spell-*)")
     donor_report = found[0]
     donor = donor_report["card"]
     control = _control_card()
@@ -525,6 +597,9 @@ def main(argv=None):
         for _prefix, _lookup, title, listing in CONVERTED_FIGHTERS:
             found = sorted(listing())
             print(f"\n{title} ({len(found)}): " + ", ".join(found))
+        for prefix, title, _fn in ADDABLE:
+            found = sorted(addable(prefix))
+            print(f"\n{title} to add with + ({len(found)}): " + ", ".join(found))
         print("\nOr give the path to any sheet .json file.")
         return 0
     side_a, side_b = teams([x if x.endswith(".json") else x.lower() for x in args.fighters])

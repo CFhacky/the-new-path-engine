@@ -75,7 +75,7 @@
   "sha256": "fcb49fa8605955085df1f35c00f4a083d19e6efb1d4cc2c0a9ce5f8205e31eec"
  },
  "epic_feat|Epic Level Handbook|Craft Epic Magic Arms and Armor": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (item creation)",
   "prerequisites": {
    "epic": true,
    "review": 9
@@ -83,7 +83,7 @@
   "sha256": "479835269387c18e7119f7d1c74f527d22ace0413547428906634cf0c0ac3366"
  },
  "epic_feat|Epic Level Handbook|Craft Epic Rod": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (item creation)",
   "prerequisites": {
    "epic": true,
    "review": 2
@@ -91,7 +91,7 @@
   "sha256": "cd339659f68a3e0b2fe342cf31101c10b7c3b3283b69638098ebcedb798e7f53"
  },
  "epic_feat|Epic Level Handbook|Craft Epic Staff": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (item creation)",
   "prerequisites": {
    "epic": true,
    "review": 4
@@ -99,7 +99,7 @@
   "sha256": "370eac7139bc9541af5075b35f818a1d2b9500ec63c8ebafe20979f00da7ce73"
  },
  "epic_feat|Epic Level Handbook|Craft Epic Wondrous Item": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (item creation)",
   "prerequisites": {
    "epic": true,
    "feats": [
@@ -221,7 +221,7 @@
   "sha256": "41013cd5d55ba6e2a43aec25546f51975294c38e648c8b2486c004dac11be3de"
  },
  "epic_feat|Epic Level Handbook|Efficient Item Creation": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (item creation)",
   "sha256": "66b274ead88bcaf30af13573f5dfce5a4f891bbe049ca741162e244e5411bb5e"
  },
  "epic_feat|Epic Level Handbook|Energy Resistance": {
@@ -348,10 +348,29 @@
   "sha256": "3d102bd17543619695a176330e7c22135126ef6d7034d5952f3e920434b11e6c"
  },
  "epic_feat|Epic Level Handbook|Epic Spell Focus": {
-  "gap": "needs review: no combat mechanic recognised",
+  "kind": "modifier",
+  "omits": "overlaps Spell Focus and Greater Spell Focus: opt in this one alone",
+  "params": [
+   "school"
+  ],
   "prerequisites": {
    "epic": true,
    "review": 3
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.epic_spell_focus",
+     "op": "mod",
+     "stat": "$school_dc",
+     "until": "encounter",
+     "value": 6
+    }
+   ],
+   "time": "initial"
+  },
+  "sample": {
+   "school": "evocation"
   },
   "sha256": "39f2ba17cddf764faf1c629ac6a942edadc40bb1e1e2c3573435fa9cb2c1b58c"
  },
@@ -423,7 +442,7 @@
   "sha256": "994d9b13469a721a0912f283ee1debdcd5511413eacaec04482fea5c4fff544b"
  },
  "epic_feat|Epic Level Handbook|Extended Life Span": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "source: no combat effect (age categories)",
   "sha256": "5d24cbfcd888427919fced170a234300b60a83cee9ac6f9a51c00ff296ef5db8"
  },
  "epic_feat|Epic Level Handbook|Familiar Spell": {
@@ -451,7 +470,7 @@
   "sha256": "4e71929133c11783da1b0399d32e5b9a730db37c3406c345fdb877dc470e6da8"
  },
  "epic_feat|Epic Level Handbook|Forge Epic Ring": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (item creation)",
   "prerequisites": {
    "epic": true,
    "feats": [
@@ -556,7 +575,7 @@
   "sha256": "193312d5e29d26a091507472570d974e6a01926013dfa9ca02739c6d2ac36316"
  },
  "epic_feat|Epic Level Handbook|Improved Death Attack": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: death attack class feature",
   "sha256": "d6c763a5b72379d2b891d3c7cf5a05dadfa785b031e009eec613af362a628b4c"
  },
  "epic_feat|Epic Level Handbook|Improved Elemental Wild Shape": {
@@ -788,7 +807,7 @@
   "sha256": "1da8e6dd3192a09c9ec779cbbd8b1834266980f92a72622b23900e07ef310d42"
  },
  "epic_feat|Epic Level Handbook|Permanent Emanation": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: permanent personal emanation spell",
   "sha256": "f015acc937e2cc8504df08956b102fb446d465385ab278a7fe7f4ea3940dc217"
  },
  "epic_feat|Epic Level Handbook|Planar Turning": {
@@ -808,7 +827,7 @@
   "sha256": "3fbe70fe82a9ac284ed0d38913749f69966e6304bf1c9fc9b6e50c87d8d8b1d6"
  },
  "epic_feat|Epic Level Handbook|Polyglot": {
-  "gap": "out of combat: no fight effect",
+  "gap": "source: no combat effect (languages)",
   "sha256": "cc20b86b719576b86b64807dfe8fab512685ee340f75635dfc53a092fcc7c9f2"
  },
  "epic_feat|Epic Level Handbook|Positive Energy Aura": {
@@ -868,7 +887,7 @@
   "sha256": "6d3e3c793ab87d6d1b2ae6598fb03f9e0ca0f57c5de46971216ae7edfd345929"
  },
  "epic_feat|Epic Level Handbook|Scribe Epic Scroll": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (item creation)",
   "prerequisites": {
    "epic": true,
    "feats": [
@@ -906,7 +925,7 @@
   "sha256": "a12ae679e664f0665a2077bd2d9cee111f468e96125593f43fc6258b2c08b852"
  },
  "epic_feat|Epic Level Handbook|Spectral Strike": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: incorporeal 50% damage miss chance",
   "prerequisites": {
    "abilities": {
     "wis": 19
@@ -1054,7 +1073,7 @@
   "sha256": "2eabbf6deb6121bf7d8cb76fde461d18903f47cd75bce79d2927a15f3c101e9d"
  },
  "epic_feat|Epic Level Handbook|Vorpal Strike": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: vorpal weapon quality",
   "prerequisites": {
    "abilities": {
     "str": 25
@@ -1192,7 +1211,7 @@
   "sha256": "49ce1ee1f3b939d2bb30c96853f227a6f1a229b7afabac986e0647bf3c8eb461"
  },
  "feat|Complete_Adventurer|Bh FIGHTING": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: two-weapon fighting",
   "prerequisites": {
    "abilities": {
     "str": 13
@@ -1227,7 +1246,7 @@
   "sha256": "2be9986600721f88530de306c61e8bc132987ee512b5aa14e1d46c54793edd8b"
  },
  "feat|Complete_Adventurer|Character": {
-  "gap": "out of combat: no fight effect",
+  "gap": "source: no combat effect (organization membership text, not a feat)",
   "sha256": "24ac495973e1f88320dd159f3794d4c0de23d2410366bc16ee154f216a529115"
  },
  "feat|Complete_Adventurer|DANGER SENSE": {
@@ -1336,7 +1355,7 @@
   "sha256": "1609ea834b3bdffd65068034dbed8426841a6ca7677119a922c9f2d09ce23417"
  },
  "feat|Complete_Adventurer|EXPERT TACTICIAN": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: attack of opportunity trigger",
   "prerequisites": {
    "abilities": {
     "dex": 13
@@ -1475,7 +1494,7 @@
   "sha256": "d20f3e110cef62c24c7e4912db7e18bdbe9e3c06f8beba9ec03afc026921baa6"
  },
  "feat|Complete_Adventurer|Extra Tricks": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "source: no combat effect (animal tricks learned)",
   "prerequisites": {
    "review": 2
   },
@@ -1691,7 +1710,7 @@
   "sha256": "f5d8c4a817b253c04c8f26ff17b49b0ae648d7f19fdbef686fd44b037ff120fe"
  },
  "feat|Complete_Adventurer|Polyglot": {
-  "gap": "out of combat: no fight effect",
+  "gap": "source: no combat effect (languages)",
   "prerequisites": {
    "abilities": {
     "int": 25
@@ -1738,7 +1757,7 @@
   "sha256": "b4d5e0b032490de8d4bce3ae068471fecfda3e052c0780a4fb669aa4855d1f2f"
  },
  "feat|Complete_Adventurer|SCENT": {
-  "gap": "out of combat: item creation",
+  "gap": "needs primitive: wild shape uses spent for scent",
   "prerequisites": {
    "review": 1
   },
@@ -1834,7 +1853,7 @@
   "sha256": "4dd896102f229c307547abb3bcb55ecc4ad061ca50fbdcf3a58396a518202098"
  },
  "feat|Complete_Arcane|COMMUNICATOR": {
-  "gap": "out of combat: no fight effect",
+  "gap": "source: no combat effect (arcane mark, comprehend languages, message)",
   "sha256": "2097550f663b8ae60a38455b814fad9ed866ba7b2eb3ec2ec26dc44740079708"
  },
  "feat|Complete_Arcane|COOPERATIVE SPELL": {
@@ -1845,7 +1864,7 @@
   "sha256": "b2e19f228fbfed847c0c9efcf51d07ae0b77c99513bc527ab0f20ec767659c70"
  },
  "feat|Complete_Arcane|CRAFT CONTINGENT SPELL": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (item creation)",
   "prerequisites": {
    "review": 1
   },
@@ -2136,7 +2155,7 @@
   "sha256": "f4310e3bc7456d38faab47ed5eb3b704290159f2ead897f1ab41f0959b28f1ad"
  },
  "feat|Complete_Arcane|Illus. by D. Crabapple": {
-  "gap": "out of combat: item creation",
+  "gap": "needs primitive: extra negative-energy dice on necromancy spells (row title is a caption)",
   "prerequisites": {
    "review": 2
   },
@@ -2244,7 +2263,7 @@
   "sha256": "8095624e485927c1112cc018881f6cee7106e5cd4f4702b4651c515221d766e7"
  },
  "feat|Complete_Arcane|PIERCE MAGICAL CONCEALMENT": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: ignore magical concealment only; caster level -4",
   "prerequisites": {
    "abilities": {
     "con": 13
@@ -2257,7 +2276,7 @@
   "sha256": "89b013a48da7f031b496f9657ab0671b3c96af94399509065e109cf4dc1bd128"
  },
  "feat|Complete_Arcane|PIERCE MAGICAL PROTECTION": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: attack ignoring spell AC bonuses, dispelling them",
   "prerequisites": {
    "abilities": {
     "con": 13
@@ -2276,9 +2295,22 @@
   "sha256": "2712921a1d06bf80228912441a7a865365ee891a3a9e28d89ea996f47293bc85"
  },
  "feat|Complete_Arcane|Precocious Apprentice": {
-  "gap": "out of combat: item creation",
+  "kind": "modifier",
+  "omits": "the extra 2nd-level spell slot and its DC 8 caster level check",
   "prerequisites": {
    "review": 2
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.precocious_apprentice.spellcraft",
+     "op": "mod",
+     "stat": "skill.spellcraft",
+     "until": "encounter",
+     "value": 2
+    }
+   ],
+   "time": "initial"
   },
   "sha256": "78986bf1f0ff5ee2eed7a0f5c430be0b47805f53d9d196656162885056d0a0b6"
  },
@@ -2486,7 +2518,7 @@
   "sha256": "88fb14e65e4d7540b28a418f0919c0b9d9a70992a65cd9af3b54593b20316455"
  },
  "feat|Complete_Arcane|WANDSTRIKE": {
-  "gap": "out of combat: item creation",
+  "gap": "needs primitive: wand charge spent in a melee touch attack",
   "prerequisites": {
    "skills": {
     "Use Magic Device": 4
@@ -2551,7 +2583,7 @@
   "sha256": "f678b29a9c0ce415f9708f59561c2f04ef7af779cf29a13433065fc7f82c875a"
  },
  "feat|Complete_Champion|Alternative Class Feature Name": {
-  "gap": "out of combat: item creation",
+  "gap": "source: alternative class feature section (barbarian totems), not a feat",
   "sha256": "de77703c61b342041382a6ee5317f7973e02dc25fe3db5adfad0706ffd1a2230"
  },
  "feat|Complete_Champion|Antiquarian": {
@@ -2756,7 +2788,7 @@
   "sha256": "041ea6f85c3708d86e98ad740e5749115deeedf9727fdffa1096ede465cb78da"
  },
  "feat|Complete_Champion|KNOWLEDGE DEVOTION": {
-  "gap": "out of combat: item creation",
+  "gap": "needs primitive: attack and damage bonus from a Knowledge check table",
   "prerequisites": {
    "review": 1
   },
@@ -2957,7 +2989,7 @@
   "sha256": "357946e84b0cdaf874cc83e7366c975859e923f582c37bcf2d98d418f89cc6d9"
  },
  "feat|Complete_Champion|Totem Manifestation": {
-  "gap": "out of combat: item creation",
+  "gap": "source: alternative class feature (barbarian), not a feat",
   "sha256": "07546efdbf5b7262bbcce8d37ac70e14d0b9e22593ed365d902f2b9ffb0d282c"
  },
  "feat|Complete_Champion|UMBRAL SHROUD": {
@@ -3087,7 +3119,7 @@
   "sha256": "92841f6a1f9dcf7e6f96a95a904362410611b52482d8a0bba1261f7477ee443b"
  },
  "feat|Complete_Divine|ELEMENTAL HEALING": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: area healing of creatures of one elemental subtype",
   "prerequisites": {
    "review": 1
   },
@@ -3186,7 +3218,7 @@
   "sha256": "6971340c90538bffc4ada2f28c0e78c9a57a54bfab5c6fe899a5bae36c090843"
  },
  "feat|Complete_Divine|OLVERINE’S RAGE": {
-  "gap": "out of combat: item creation",
+  "gap": "needs primitive: ability score modifier (rage spending wild shape after damage)",
   "prerequisites": {
    "review": 1
   },
@@ -3202,7 +3234,7 @@
   "sha256": "8c7957d12d2b3c647bb40ba025b8c2ad65b38e67b39f4d58796b897bfd6f53d2"
  },
  "feat|Complete_Divine|PROFANE BOOST": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: aura maximizing inflict spells cast on creatures in it",
   "prerequisites": {
    "review": 1
   },
@@ -3261,14 +3293,14 @@
   "sha256": "bc4969de971cefc9782ff4cf1caefbc4e684c441bf5803f4bf1fcc902aeacc21"
  },
  "feat|Complete_Divine|SACRED BOOST": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: aura maximizing cure spells cast on creatures in it",
   "prerequisites": {
    "review": 1
   },
   "sha256": "7a12ee73b62e6cde447f838af5e5cdf43d85981da95425061c0ea4d8311d1396"
  },
  "feat|Complete_Divine|SACRED HEALING": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: fast healing (area grant)",
   "prerequisites": {
    "review": 1,
    "skills": {
@@ -3278,7 +3310,7 @@
   "sha256": "2e898065ad4ecda4f9ad062d61681c888d98dba042e0cb3bbbb56eb9378d9721"
  },
  "feat|Complete_Divine|SANCTIFY RELIC": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (item creation)",
   "prerequisites": {
    "review": 1
   },
@@ -3342,7 +3374,7 @@
   "sha256": "05522fee18ed28203fb3a5635dc8ae02ea81331574a73395abf1d7f015a2ab65"
  },
  "feat|Complete_Divine|Spectral Strike": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: incorporeal 50% damage miss chance",
   "prerequisites": {
    "abilities": {
     "wis": 19
@@ -4056,7 +4088,7 @@
   "sha256": "1d07e9cc546506c50908545296145151b0cbd70ab67b525f10ab101ef2225e92"
  },
  "feat|Complete_Psionic|ECTOPIC FORM": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: astral construct ectopic forms",
   "prerequisites": {
    "review": 1
   },
@@ -4070,7 +4102,7 @@
   "sha256": "92eb07d4c5bd076f16184715d150a67bffbee593b3da71283dfc75d64bffd48e"
  },
  "feat|Complete_Psionic|ELAN RESILIENCE, ENHANCED": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: power points spent to reduce incoming damage",
   "prerequisites": {
    "review": 1
   },
@@ -4107,7 +4139,7 @@
   "sha256": "5e2f2fd95def15071ef0f542904d78f33326f830d3c6a70d7d878c067d4a2e77"
  },
  "feat|Complete_Psionic|ELEMENTAL ENVOY": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: companion or summoned creature (psicrystal envoy)",
   "prerequisites": {
    "review": 1,
    "skills": {
@@ -4182,11 +4214,11 @@
   "sha256": "bbea8f9ae67e5e20afb3e640d24abc0277b9a7f1974e9e4cd4c9c43f0f1a66ae"
  },
  "feat|Complete_Psionic|Ectopic Form (Emerald Gyre)": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: astral construct ectopic forms (improved grab)",
   "sha256": "69e14f671e0032afcdd41ede6a9f05398ca64e5146076619d4cc407cf98aa004"
  },
  "feat|Complete_Psionic|Ectopic Form (Iridescent Serpent)": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: astral construct ectopic forms (energy resistance)",
   "sha256": "1455d98694de6127ad606c5d6389922e01882c94fa15d4cf17dd708b39bc3388"
  },
  "feat|Complete_Psionic|Epic Power Penetration": {
@@ -4216,9 +4248,29 @@
   "sha256": "8ff01889bf3ddd66fbee95610fc99a96b81dc15c6509d07a49e51009b5b4cc0b"
  },
  "feat|Complete_Psionic|FAVORED IN GUILD": {
-  "gap": "out of combat: item creation",
+  "kind": "modifier",
+  "omits": "the skill must be one of the guild's associated skills; the guild's fringe benefit",
+  "params": [
+   "skill"
+  ],
   "prerequisites": {
    "review": 1
+  },
+  "rule": {
+   "effects": [
+    {
+     "bonus": "competence",
+     "group": "codex.favored_in_guild",
+     "op": "mod",
+     "stat": "$skill_stat",
+     "until": "encounter",
+     "value": 2
+    }
+   ],
+   "time": "initial"
+  },
+  "sample": {
+   "skill": "concentration"
   },
   "sha256": "34f58c6b79b05b1f946f07b3064b6d37932c41c4a54ed8d8b822603127b0f338"
  },
@@ -4312,7 +4364,7 @@
   "sha256": "eeb127bf29644d022dfb60e1a044aa790330d77c8f3a27922cb38d1697e4b2f7"
  },
  "feat|Complete_Psionic|GREATER": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: powers known (sheet total)",
   "prerequisites": {
    "review": 3
   },
@@ -4509,7 +4561,7 @@
   "sha256": "4c4c6560978726d63da9d53062ad2b32759c24e00ddceb8b72aeb55d506b033b"
  },
  "feat|Complete_Psionic|LURK MASTER": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: lurk augment class feature",
   "prerequisites": {
    "review": 1
   },
@@ -4565,7 +4617,7 @@
   "sha256": "4e394b4b4996778c0219b1ace61202d0f5d89a596cf4664715bd9b54440d7b26"
  },
  "feat|Complete_Psionic|MIND EMPOWERMENT": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: psychic strike damage stored after dropping a foe",
   "prerequisites": {
    "review": 3
   },
@@ -4628,14 +4680,14 @@
   "sha256": "22b39a115ba3fb2ddbb7e6e0947e3025e2a600bc09ffbab548aa34286a8b0039"
  },
  "feat|Complete_Psionic|PSIONIC MASTERY": {
-  "gap": "out of combat: item creation",
+  "gap": "needs primitive: take 10 on manifester level checks",
   "prerequisites": {
    "review": 1
   },
   "sha256": "fb3f23bc8e14e5b2af62432ae5148e47dc5e945081f204760644af206dc8f18e"
  },
  "feat|Complete_Psionic|PSYMBIOT": {
-  "gap": "out of combat: item creation",
+  "gap": "needs primitive: psionic focus state and psionic ally within 10 feet",
   "prerequisites": {
    "review": 1,
    "skills": {
@@ -4817,7 +4869,7 @@
   "sha256": "9307ff138c4bb845c3277bce25a8b3b0f9b7b52d42c9aff0a3683943fb0a2ce6"
  },
  "feat|Complete_Scoundrel|Back on Your Feet": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: stand from prone as an immediate action",
   "prerequisites": {
    "skills": {
     "Tumble": 12
@@ -4834,7 +4886,7 @@
   "sha256": "28dc4686cb58e67d340ba17b0aba08301b77a3d4a21654c22f1ff3d394f50146"
  },
  "feat|Complete_Scoundrel|Chant of the Long Road": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (overland march pace)",
   "prerequisites": {
    "review": 1,
    "skills": {
@@ -4921,7 +4973,7 @@
   "sha256": "b9a6dd99fdec2366483e0de0a790804ebf24f4b3730a261039d4d91055480a8a"
  },
  "feat|Complete_Scoundrel|Daring Warrior": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: class levels stacking for grace and dodge bonus (sheet totals)",
   "prerequisites": {
    "feats": [
     "Weapon Specialization"
@@ -5035,7 +5087,7 @@
   "sha256": "a6d52251dbc90ae843436007114df05275fa0fa196f26f899f25f367986c2357"
  },
  "feat|Complete_Scoundrel|False Theurgy": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: spell identification and counterspelling",
   "prerequisites": {
    "review": 1,
    "skills": {
@@ -5139,7 +5191,7 @@
   "sha256": "ea0aaf239f6eec244abb68525cd5db7937428a3328698dd5ef9e5866d79878b3"
  },
  "feat|Complete_Scoundrel|Listen to This": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (repeating overheard sounds)",
   "prerequisites": {
    "skills": {
     "Listen": 5
@@ -5164,7 +5216,7 @@
   "sha256": "89ce4d632806d609c98f195a0e7cd9175efdb4dcef349019919b29974550b54b"
  },
  "feat|Complete_Scoundrel|Magical Appraisal": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (identifying magic items)",
   "prerequisites": {
    "skills": {
     "Appraise": 5,
@@ -5197,7 +5249,7 @@
   "sha256": "5b0dbd3d994a1262644e858c948f9128cb9669cc9b1322cae1e1f9ee457a2165"
  },
  "feat|Complete_Scoundrel|Master Spellthief": {
-  "gap": "out of combat: item creation",
+  "gap": "needs primitive: caster level stacking and arcane spell failure (sheet totals)",
   "prerequisites": {
    "review": 2
   },
@@ -5290,7 +5342,7 @@
   "sha256": "346bfe482e4c4ac36c77e4c47d7b2539b0dea42f7e91ee1d7ca6b382f2c07c6b"
  },
  "feat|Complete_Scoundrel|Poison Expert": {
-  "gap": "out of combat: item creation",
+  "gap": "needs primitive: save DC of poisons the holder applies",
   "prerequisites": {
    "review": 1,
    "skills": {
@@ -5300,7 +5352,7 @@
   "sha256": "cb359079034fea33ca4ff78cf486586ee739aed8a4546f6fac555c0b9ed3a950"
  },
  "feat|Complete_Scoundrel|Poison Master": {
-  "gap": "out of combat: item creation",
+  "gap": "needs primitive: damage of poisons the holder applies",
   "prerequisites": {
    "feats": [
     "Poison Expert"
@@ -5345,7 +5397,7 @@
   "sha256": "ae266ba8bce033e8cb351bb16089f065baee9743e4ef66dc7dc50947cd432c9a"
  },
  "feat|Complete_Scoundrel|Savvy Rogue": {
-  "gap": "out of combat: item creation",
+  "gap": "needs primitive: rogue special ability upgrades (defensive roll, opportunist)",
   "prerequisites": {
    "class_level": {
     "Rogue": 10
@@ -6090,7 +6142,7 @@
   "sha256": "aae976bd18559a91cafcd4b3258e2c321b1eeef9d8bd9063ef8e7f62958a7943"
  },
  "feat|Complete_Warrior|FLICK OF THE WRIST": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: foe flat-footed on the attack after a quick draw",
   "prerequisites": {
    "abilities": {
     "dex": 17
@@ -6234,7 +6286,7 @@
   "sha256": "4b1cb4cc26527ff4e5f62622edbef4ff3811d9530ea1576aaad1eb9d737ac4e4"
  },
  "feat|Complete_Warrior|IMPROVED BUCKLER DEFENSE": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: two-weapon fighting (buckler AC kept)",
   "prerequisites": {
    "feats": [
     "Shield Proficiency"
@@ -6293,7 +6345,7 @@
   "sha256": "a56f8355b2ef27c5355ca64f936d3b281d2cfc2092625eaff1b0bfeafed909dd"
  },
  "feat|Complete_Warrior|LIGHTNING MACE": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: extra attack on a threat roll (two light maces)",
   "prerequisites": {
    "feats": [
     "Combat Reflexes",
@@ -6540,7 +6592,7 @@
   "sha256": "a3dbea03f82b1d980b44b124164f51949e81b526d85678521d986ea485477d17"
  },
  "feat|Complete_Warrior|SHARP-SHOOTING": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: cover AC modifier",
   "prerequisites": {
    "bab": 3,
    "feats": [
@@ -6600,7 +6652,7 @@
   "sha256": "2593cd17c0ef9d38a371dea112eda6ad7e0d1e41f496e3f5bf0717a11b4a12e2"
  },
  "feat|Complete_Warrior|THREE MOUNTAINS": {
-  "gap": "out of combat: item creation",
+  "gap": "needs primitive: trigger on the second hit on one foe in a round",
   "prerequisites": {
    "abilities": {
     "str": 13
@@ -7088,7 +7140,7 @@
   "sha256": "742f1f6fb8bf59db9d3614cb313160db6472fe906a85a79b90498a774d7516aa"
  },
  "feat|Dragon_Magic|WORDS OF DRACONIC POWER": {
-  "gap": "out of combat: item creation",
+  "gap": "needs primitive: ceremony buffs on allies (language-dependent spells)",
   "prerequisites": {
    "review": 1,
    "skills": {
@@ -7186,28 +7238,28 @@
   "sha256": "5a8ffc064d01e7c50ad8542d21d343c13295342a75d50aeb6246fce268913704"
  },
  "feat|Expanded_Psionics_Handbook|CRAFT COGNIZANCE CRYSTAL": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (item creation)",
   "prerequisites": {
    "review": 1
   },
   "sha256": "007cbc8b7506e699adc9b31739b6e04dbaef53ecf4262b110b577c3f07e4f046"
  },
  "feat|Expanded_Psionics_Handbook|CRAFT DORJE": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (item creation)",
   "prerequisites": {
    "review": 1
   },
   "sha256": "82af31a8d53c82925790543d8e72ba43332b7b4b683e1d9fb13479d971166287"
  },
  "feat|Expanded_Psionics_Handbook|CRAFT PSICROWN": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (item creation)",
   "prerequisites": {
    "review": 1
   },
   "sha256": "9aeacd9009a347409d4f88f32523445fc49ea8c4f59a5298410d20cc5506f13b"
  },
  "feat|Expanded_Psionics_Handbook|CRAFT PSIONIC ARMS AND ARMOR": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (item creation)",
   "prerequisites": {
    "review": 1
   },
@@ -7274,7 +7326,7 @@
   "sha256": "bf3448c278bfa0039dd48fc31eca48de0155e29485858b131cfa7abc396cbb47"
  },
  "feat|Expanded_Psionics_Handbook|FOCUSED SUNDER": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: psionic focus state; sunder and object hardness",
   "prerequisites": {
    "abilities": {
     "str": 13
@@ -7404,7 +7456,7 @@
   "sha256": "00d735c49ea8cc097ce063cc75ed340b092f4d28cceeba2c2806e886d20fc980"
  },
  "feat|Expanded_Psionics_Handbook|IMPRINT STONE": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (item creation)",
   "prerequisites": {
    "review": 1
   },
@@ -7766,7 +7818,7 @@
   "sha256": "1cb22b14e04307b47d04bf305b328668ff702860788e42323b56d474a3a89328"
  },
  "feat|Expanded_Psionics_Handbook|SCRIBE TATTOO": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (item creation)",
   "prerequisites": {
    "review": 1
   },
@@ -7850,7 +7902,7 @@
   "sha256": "3be0c8e0c7725d1629d52d8b8f8ac2c4b9053c42db7908f4f5dd49fd23989ad1"
  },
  "feat|Expanded_Psionics_Handbook|WOUNDING ATTACK": {
-  "gap": "out of combat: item creation",
+  "gap": "needs primitive: psionic focus state; Con damage on hit",
   "prerequisites": {
    "bab": 8
   },
@@ -8664,7 +8716,7 @@
   "sha256": "35a4304b89d436a990a70365901405d12e1114375accf1eab6ddee7a77d2dd02"
  },
  "feat|PHB2|COUNTERATTACK": {
-  "gap": "out of combat: item creation",
+  "gap": "needs primitive: immediate-action melee attack when attacked (fighter ACF)",
   "sha256": "f3825f39b51af7e1ba107831162bf5409d8c10aaa4a7aae97ecfa45636ab1c75"
  },
  "feat|PHB2|CROSSBOW SNIPER": {
@@ -8708,7 +8760,7 @@
   "sha256": "f8b0a367a15e5b49c0d6f094e1857741638d6e130e2a9516e466f5fed1f8ef45"
  },
  "feat|PHB2|DEADEYE SHOT": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: readied ranged attack when an ally hits",
   "prerequisites": {
    "bab": 4,
    "feats": [
@@ -8892,11 +8944,65 @@
   "sha256": "ad6daae513ac4d920b48b1d6831bf6b69bf30bc076219cdd09f33f8982cf3b53"
  },
  "feat|PHB2|Focus with selected weapon, Weapon Special": {
-  "gap": "needs review: no combat mechanic recognised",
+  "kind": "modifier",
+  "omits": "every melee weapon of the chosen damage type, not one weapon",
+  "params": [
+   "weapon"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.melee_weapon_mastery.accuracy",
+     "op": "mod",
+     "stat": "accuracy",
+     "until": "encounter",
+     "value": 2
+    },
+    {
+     "group": "codex.melee_weapon_mastery.bonus",
+     "op": "mod",
+     "stat": "bonus",
+     "until": "encounter",
+     "value": 2
+    }
+   ],
+   "time": "initial"
+  },
+  "sample": {
+   "weapon": "Longsword"
+  },
+  "scope": "weapon",
   "sha256": "eb19682bdf098ab7247f7e184b2a69d6c40aae8d27222c520757bf519fe7467b"
  },
  "feat|PHB2|GRENADIER": {
-  "gap": "needs review: no combat mechanic recognised",
+  "kind": "modifier",
+  "omits": "the weapon must be a splash weapon; the bonus on its splash damage",
+  "params": [
+   "weapon"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.grenadier.accuracy",
+     "op": "mod",
+     "stat": "accuracy",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.grenadier.bonus",
+     "op": "mod",
+     "stat": "bonus",
+     "until": "encounter",
+     "value": 1
+    }
+   ],
+   "time": "initial"
+  },
+  "sample": {
+   "weapon": "Longsword"
+  },
+  "scope": "weapon",
   "sha256": "976e71dd4a52bb5a7c9e9295c66fd97ad08cfd6e6b1ee68226cf999250c33f14"
  },
  "feat|PHB2|GROUP TRANCE": {
@@ -8907,7 +9013,7 @@
   "sha256": "9d110d5bb6c24e7e4aca0558eb5fe032f6e9a75517ff4946942ab5189cd2f1fd"
  },
  "feat|PHB2|HINDERING OPPORTUNIST": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: attack of opportunity trigger; aid another",
   "prerequisites": {
    "bab": 3,
    "feats": [
@@ -9036,7 +9142,7 @@
   "sha256": "52371d4e0c225f6a262eb045dd90aa0d65ee1766579cb75968c8bd27f71b0d28"
  },
  "feat|PHB2|MAD ALCHEMIST": {
-  "gap": "out of combat: item creation",
+  "gap": "needs primitive: tactical-feat trigger sequence",
   "prerequisites": {
    "review": 1,
    "skills": {
@@ -9065,7 +9171,7 @@
   "sha256": "69c3d4530e7a8c284b51f41b44fec67dcfcba334ba3ff123329e7bb53278647a"
  },
  "feat|PHB2|OVERWHELMING ASSAULT": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: bonus when a designated adjacent foe did not attack you",
   "prerequisites": {
    "bab": 15
   },
@@ -9100,7 +9206,7 @@
   "sha256": "e06c22c8f2812081d7bceeaeb9fe55bd6fbc9bd3e49cf806d781e152e9cb7cb5"
  },
  "feat|PHB2|RAPID BLITZ": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: Spring Attack against several targets",
   "prerequisites": {
    "abilities": {
     "dex": 13
@@ -9115,7 +9221,7 @@
   "sha256": "3e385b343f092f99176f186020506c61672cf93849f63ae3d843f590d0447580"
  },
  "feat|PHB2|RITUAL BLOOD BONDS": {
-  "gap": "out of combat: item creation",
+  "gap": "needs primitive: save bonus against fear only (ritual on allies)",
   "prerequisites": {
    "review": 2
   },
@@ -9132,7 +9238,7 @@
   "sha256": "8e4caf6447d99deaa04cf924c6fcc671d4224b35c2582e119719e7439023bcb6"
  },
  "feat|PHB2|SACKED RADIANCE": {
-  "gap": "out of combat: item creation",
+  "gap": "needs primitive: aura of save bonuses against fear, poison, disease and death",
   "prerequisites": {
    "review": 2
   },
@@ -9201,7 +9307,7 @@
   "sha256": "d248598b114601905b9f739042fcc554d0bf74049c65be74006e9fc667600a19"
  },
  "feat|PHB2|SHORT HAFT": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: reach weapons threatening adjacent squares",
   "prerequisites": {
    "bab": 3,
    "review": 2
@@ -9297,7 +9403,7 @@
   "sha256": "9cd8de3de31986743aa14f8c7499bef782553039eabd36f095fd49ff8acb13a7"
  },
  "feat|PHB2|TROPHY COLLECTOR": {
-  "gap": "out of combat: item creation",
+  "gap": "needs primitive: skill modifier against one creature type",
   "prerequisites": {
    "skills": {
     "Craft (taxidermy)": 6
@@ -9551,7 +9657,7 @@
   "sha256": "9cc5bbfb383af783ba6c6423cbee5748d9655622748ca3b38b67def492dcd95f"
  },
  "feat|Races_of_the_Dragon|DRACONIC TOUGHNESS": {
-  "gap": "out of combat: item creation",
+  "gap": "needs primitive: hit point modifier",
   "prerequisites": {
    "class_level": {
     "Sorcerer": 1
@@ -9701,7 +9807,7 @@
   "sha256": "758040439be01e387dafdea41098aed1057c6eba6290684696b5188f44c601f4"
  },
  "feat|Races_of_the_Dragon|WING EXPERT": {
-  "gap": "out of combat: item creation",
+  "gap": "needs primitive: tactical-feat trigger sequence",
   "prerequisites": {
    "review": 3
   },
@@ -9715,7 +9821,7 @@
   "sha256": "c24dab6773e3fd0292c1da28dfec7c4dda361fa1a1a6ada38f3bae4eb6eb7e6a"
  },
  "feat|Races_of_the_Dragon|WYRMGRAFTER": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (item creation)",
   "prerequisites": {
    "skills": {
     "Heal": 10,
@@ -9932,7 +10038,7 @@
   "sha256": "3d352085fa8d43694866768a0751c389a6f3912a0679214bc32abf38a61e4ce6"
  },
  "feat|Races_of_the_Wild|OPTIONS": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: foe flat-footed on the attack after a quick draw",
   "sha256": "e88f9b5e0c0df91050359c30f23dead42738c1ba4f77edd20004b00a2fc7316b"
  },
  "feat|Races_of_the_Wild|PLUNGING SHOT": {
@@ -9968,7 +10074,7 @@
   "sha256": "684768feef8783323503cc874273f410115ae10e89698d3a04b44a657e21fd65"
  },
  "feat|Races_of_the_Wild|WINGED WARRIOR": {
-  "gap": "out of combat: item creation",
+  "gap": "needs primitive: tactical-feat trigger sequence",
   "prerequisites": {
    "bab": 4,
    "review": 2
@@ -10100,7 +10206,7 @@
   "sha256": "7de99c19c1177e5bfdf990a1c31644533f948333cfbd3e96fe1e25e10880404b"
  },
  "feat|SRD 3.5|Brew Potion": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (item creation)",
   "prerequisites": {
    "review": 1
   },
@@ -10136,35 +10242,35 @@
   "sha256": "d38dca82cdee0e14e1d82628085773682506ec6e7292ed9a8f533b4cb877741f"
  },
  "feat|SRD 3.5|Craft Magic Arms And Armor": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (item creation)",
   "prerequisites": {
    "review": 1
   },
   "sha256": "8006ad94abf667797c0f48ac6b9fb4482fd20b415f05804570dceb04bdf476be"
  },
  "feat|SRD 3.5|Craft Rod": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (item creation)",
   "prerequisites": {
    "review": 1
   },
   "sha256": "911529a87de0c4e7091e2ade2536842ed8b35b218320017ae5f0ffdff8f3b893"
  },
  "feat|SRD 3.5|Craft Staff": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (item creation)",
   "prerequisites": {
    "review": 1
   },
   "sha256": "0ead848bb738fa06488a2dd31cf3da46469c96600cf0314504592115f372cbf2"
  },
  "feat|SRD 3.5|Craft Wand": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (item creation)",
   "prerequisites": {
    "review": 1
   },
   "sha256": "12866e08646eddd015b5a0e86c85c0c25eccc9cadc856695fcfdf78f3de3006f"
  },
  "feat|SRD 3.5|Craft Wondrous Item": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (item creation)",
   "prerequisites": {
    "review": 1
   },
@@ -10342,7 +10448,7 @@
   "sha256": "abdfedfb1535950b9e65ec0a64e9a2f918ad1b70477b77ff34d149c8370affbe"
  },
  "feat|SRD 3.5|Forge Ring": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (item creation)",
   "prerequisites": {
    "review": 1
   },
@@ -10510,7 +10616,7 @@
   "sha256": "ae415fd0ec635c48b773bea0b46f32b2dd86a789c5530a0205719340db633d08"
  },
  "feat|SRD 3.5|Improved Counterspell": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: counterspelling",
   "sha256": "32d85fc4e2147fcc15d9cf8d710e24e56da0274a4085dc6fe3981cc9a02ef453"
  },
  "feat|SRD 3.5|Improved Critical": {
@@ -10937,7 +11043,7 @@
   "sha256": "9dd8398aceca9db5c9a93832d169c6eecf69736793a9a5313d0b337188f3f451"
  },
  "feat|SRD 3.5|Scribe Scroll": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (item creation)",
   "prerequisites": {
    "review": 1
   },
@@ -11505,7 +11611,7 @@
   "sha256": "0dccfc85e2a62e62a2b0dca74801b92e5a92c94fe902f924f0cb207dbdc3234c"
  },
  "feat|Tome_of_Magic|BIND VESTIGE": {
-  "gap": "out of combat: item creation",
+  "gap": "needs primitive: binder vestige pact",
   "sha256": "485e93753a7e958baae0c239adfd91fc5469f01a308b667ee0c7ef5125becd10"
  },
  "feat|Tome_of_Magic|BIND VESTIGE, IMPROVED": {
@@ -11770,7 +11876,7 @@
   "sha256": "0832bb44a595e39579e94cd5c5f1e4f4385ba2fc3168f206d2289d558e010297"
  },
  "feat|Tome_of_Magic|RECITATION OF MINDFUL STATE": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (bonus on one craft-type skill check)",
   "prerequisites": {
    "review": 2,
    "skills": {
@@ -11780,7 +11886,7 @@
   "sha256": "1d04102f872a474e749aafdb38a90574977f56d0cc9acfcf4ecc0092272b6da5"
  },
  "feat|Tome_of_Magic|RECITATION OF VITAL STATE": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (cures disease)",
   "prerequisites": {
    "review": 2,
    "skills": {
@@ -11891,7 +11997,7 @@
   "sha256": "90e3b9c0c9903f6dcdfd81af3ddd95ce7fc6b11a382cb8e3e361f91bce70c9de"
  },
  "feat|Tome_of_Magic|TRUENAME RESEARCH": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (truename research)",
   "prerequisites": {
    "skills": {
     "Truespeak": 9
@@ -12740,7 +12846,7 @@
   "sha256": "b8f9b407f310792633954220dd45b6c9810b2c237b814a28a487ec32a02e5fbf"
  },
  "feat|Unearthed_Arcana|Talented Crafter": {
-  "gap": "out of combat: item creation",
+  "gap": "source: no combat effect (item creation)",
   "prerequisites": {
    "review": 1
   },
