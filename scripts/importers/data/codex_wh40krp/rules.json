@@ -1791,7 +1791,7 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Battle Rage": {
   "sha256": "f9b795f2326b1236a406105d815f765f031955df3f9cb34918dce13b4eb6dd56",
-  "gap": "needs primitive: d100 Parry reaction (Parry while Frenzied)"
+  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Berserk Charge": {
   "sha256": "a77824f619861eacdb577c7834c082f2ad00b177cf127a236912b4d91316c5be",
@@ -2065,11 +2065,11 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Into the Jaws of Hell": {
   "sha256": "9cc5ab6520e50e73291fc7c9fcd34723d1e53e35dc8ffc7599eb6ab3b690f753",
-  "gap": "needs primitive: effects on allies (leadership over followers or Comrades)"
+  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Iron Discipline": {
   "sha256": "394c4a2a32c2799e144a6e9b7b34102e793f7213d577ea1b0ccd5a6962b3426f",
-  "gap": "needs primitive: effects on allies (leadership over followers or Comrades)"
+  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Iron Jaw": {
   "sha256": "e18339d3a5781c5344bac72c8edf286c0b37d935060a65ec98454dad30cc8953",
@@ -2077,7 +2077,7 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Jaded": {
   "sha256": "f06c0fc2b4b408eddef23ea214aee19a4e20aff0ba6ab3e1293b849917b9aec4",
-  "gap": "needs converter: mundane versus Warp source of a Fear Test (the engine does not record it)"
+  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Killing Strike": {
   "sha256": "3d5375a2407e3bd15211e18f1ffaf3fb518085e0663d8973d0caca990c10fd18",
@@ -2249,7 +2249,7 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Radiant Presence": {
   "sha256": "44c4d8cb37326aa9b5277d206f39315d1c9eccfa80433ae12d7d7b9e2f23c994",
-  "gap": "needs primitive: effects on allies (leadership over followers or Comrades)"
+  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Rapid Reaction": {
   "sha256": "fe0746a6e8da8db14b3a5960b7a66a0840ec1491e2f3df45cfd39cfd4a2d3eef",
@@ -2498,7 +2498,7 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Armour of Contempt": {
   "sha256": "c85b3fa2a401bd2573c7e47746074532246a130ec5e811001cce698d1a8151b4",
-  "gap": "source: summary row (resilient to Corruption) states no rule"
+  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Arms Master": {
   "sha256": "d571f5a4cea5e8c03ffbedbc61146c7ecac559c2fd0774df8e2c80901ec1d134",
@@ -2518,7 +2518,7 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Battle Rage": {
   "sha256": "897eb3951b9f4cc20e6a2ead8cda153d8be8b98984c0dbdfef0a06702c43ae47",
-  "gap": "needs primitive: d100 Parry reaction (Parry while Frenzied)"
+  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Berserk Charge": {
   "sha256": "d755f5c08b9637014dd09370e63e62f5dae64bfc02deeaac9cf3eb1c60f8a65e",
@@ -2771,11 +2771,11 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Into the Jaws of Hell": {
   "sha256": "3d68da9db326ef3f0d90ba67a1b50d7215e66fd65d1a664f7e87a8d26b58e1f5",
-  "gap": "needs primitive: effects on allies (leadership over followers or Comrades)"
+  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Iron Discipline": {
   "sha256": "cc61539938de343d61537b4764946b19909cd1c7e0264870965fa0ad4307ec73",
-  "gap": "needs primitive: effects on allies (leadership over followers or Comrades)"
+  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Iron Jaw": {
   "sha256": "5cb93a8c205ae1b57fed85f46e4c6ba513ac19842bcf7601045a8c4765c8b10f",
@@ -2783,7 +2783,7 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Jaded": {
   "sha256": "74cea3426b5ce716658251d24c6aa393e0b6ebb79eafe7b44afc41b087dd9d9c",
-  "gap": "needs converter: mundane versus Warp source of a Fear Test (the engine does not record it)"
+  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Leap Up": {
   "sha256": "779726a5fcd5cef9c26a4ab291f233d2af5e38c7a57a239d0f802d3a66d21e3c",
@@ -3569,7 +3569,7 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Battle Rage": {
   "sha256": "b5941d4f614f3ed3e56f564152300b3087c412796e9369288301c2d2c1199929",
-  "gap": "needs primitive: d100 Parry reaction (Parry while Frenzied)"
+  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Berserk Charge": {
   "sha256": "bd2ec331bef064cef1883348ab6401a9bbd9c016c93990a7bcc46858bce16b3e",
@@ -3846,11 +3846,11 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Into the Jaws of Hell": {
   "sha256": "45a9bbf41ebc9ac88313c1b3721f95e8dbd737b9b8cf477bc6091c113064531e",
-  "gap": "needs primitive: effects on allies (leadership over followers or Comrades)"
+  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Iron Discipline": {
   "sha256": "f761569495e877cd83b994368ab75d48334a20d47883de9dc7e1187428258db2",
-  "gap": "needs primitive: effects on allies (leadership over followers or Comrades)"
+  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Iron Jaw": {
   "sha256": "8ed0784bb6813d7df58b37cc18b0ad0666c5686b55615ad2d6691d371c3e1fa6",
@@ -3866,7 +3866,7 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Last Man Standing": {
   "sha256": "656b0aaf54eadee6503a6ef5b89c2ce5b6d1d56acbf1eb3f734fff40829d0995",
-  "gap": "needs converter: Pinning immunity by attacking weapon class and cover Armour Points"
+  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Light Sleeper": {
   "sha256": "05f39e6d258f8a8557fa5e0862dbb7f012b2a4bf0e98f8dc7e95dc52f7ca24ad",
@@ -4375,7 +4375,7 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Battle Rage": {
   "sha256": "ed71808898a5c7bf3cad3dd82f6198e1efb4d48df3a2d7fd825c5a438ed47689",
-  "gap": "needs primitive: d100 Parry reaction (Parry while Frenzied)"
+  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
  },
  "wh40krp_talent|Only War Core Rulebook|Berserk Charge": {
   "sha256": "85ba09148f6be284075e6f3b65b4e99fa87b49e8500cf2ab5476ad50589f2417",
@@ -4605,11 +4605,11 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Into the Jaws of Hell": {
   "sha256": "6d3345957ac73f9332bac5d8a4ffcee1e08a9732f5c4a413dc8af01073a05fea",
-  "gap": "needs primitive: effects on allies (leadership over followers or Comrades)"
+  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
  },
  "wh40krp_talent|Only War Core Rulebook|Iron Discipline": {
   "sha256": "ae7ee009d0ccde600d143f1fe697763ce71d0f877308d3183bc10b88c999f729",
-  "gap": "needs primitive: effects on allies (leadership over followers or Comrades)"
+  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
  },
  "wh40krp_talent|Only War Core Rulebook|Iron Jaw": {
   "sha256": "29af35dee8a7489652abe2c950f02b185f70275467df9030830a11ef70dc5b93",
@@ -4617,7 +4617,7 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Jaded": {
   "sha256": "48633d129b5a8c82d90a2420d80b6c4069c7f72d19125366d39cae219402e6b2",
-  "gap": "needs converter: mundane versus Warp source of a Fear Test (the engine does not record it)"
+  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
  },
  "wh40krp_talent|Only War Core Rulebook|Killing Strike": {
   "sha256": "09668db04d254c0c1dad1e85559f2fd0b05c291ebe473b46436dcad55c0a1acf",
@@ -4797,7 +4797,7 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Radiant Presence": {
   "sha256": "f079014b7004786b11e7711a4d031d087cef41d625b43dd6e499c324023156fd",
-  "gap": "needs primitive: effects on allies (leadership over followers or Comrades)"
+  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
  },
  "wh40krp_talent|Only War Core Rulebook|Rapid Reaction": {
   "sha256": "db0eac1d9406d6bc2891e843b094126b5b045ad8ebaf48024521b4ffcaef8784",
@@ -5146,7 +5146,7 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Armour of Contempt": {
   "sha256": "c757371be4152fc28be17a2a92db7cca9fc0f2adb40167cd78146b29dac0f945",
-  "gap": "needs primitive: Corruption Point gain hook (reduce each gain by 1)"
+  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Assassin Strike": {
   "sha256": "8493d0f448973584e3ed135a298b6bb820d583798b4bd992761a68fc5a18aac2",
@@ -5166,7 +5166,7 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Battle Rage": {
   "sha256": "6c7b51216446bbc26535315b81257a910fded9d3eb0e993cb47e01c5fb00338f",
-  "gap": "needs primitive: d100 Parry reaction (Parry while Frenzied)"
+  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Berserk Charge": {
   "sha256": "6833520770c5401139a408e89ad4b8a82c4e9af603a5a74246df144b54377d5e",
@@ -5459,11 +5459,11 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Into the Jaws of Hell": {
   "sha256": "2d9276d982ae1d6ae7208e4f4ed612d4f5af61bbae9072b795197707d97a6503",
-  "gap": "needs primitive: effects on allies (leadership over followers or Comrades)"
+  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Iron Discipline": {
   "sha256": "1c88691df283357ab564dd38168d137eb1cf6a7eecadadc2be6b710bbdaf9a95",
-  "gap": "needs primitive: effects on allies (leadership over followers or Comrades)"
+  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Iron Jaw": {
   "sha256": "4308ef18f8039139fb6aa589a0a028d78582e5823935db352674cb034c7b2e9b",
@@ -5471,11 +5471,11 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Jaded": {
   "sha256": "727594f2de09e07ebd9f9da5eb5837dbb804035301c6b67fdb7b98edfac8ea27",
-  "gap": "needs converter: mundane versus Warp source of a Fear Test (the engine does not record it)"
+  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Last Man Standing": {
   "sha256": "7da8de15b80f48740b2033e47e574b7845578070ce4e04207c3ac6b95db4a15f",
-  "gap": "needs converter: Pinning immunity by attacking weapon class and cover Armour Points"
+  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Leap Up": {
   "sha256": "0762539f914eecb9ec86ca144257677bb49d23544ada2781ece5fc5d2267c5c6",
