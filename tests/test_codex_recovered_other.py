@@ -320,13 +320,16 @@ class Rules(unittest.TestCase):
         self.assertEqual((status, gap), ("codex_recovered_other_converted", None))
         self.assertEqual(c.affix(*dmg[1:], "Fire Resistance"),
                          ("armor", {"resistance": {"fire": 10}}))
-        status, _ = importers.status("ad&d 2e", "ad2e_monster",
-                                     "Planescape Monstrous Compendium Appendix II", "Rager")
-        self.assertEqual(status, "codex_recovered_other_table")
-        reasons, home, _ = table_resolved.verdict(
-            "ad&d 2e", "ad2e_monster", "Planescape Monstrous Compendium Appendix II", "Rager")
-        self.assertEqual(home, "codex_recovered_other")
-        self.assertIn("codex_recovered_other: source: armor class not a fixed value", reasons)
+        rager = ("ad&d 2e", "ad2e_monster", "Planescape Monstrous Compendium Appendix II", "Rager")
+        status, gap = importers.status(*rager)
+        reason = "codex_recovered_other: source: armor class not a fixed value"
+        if status is None:  # no private export: table_resolved cannot read the row
+            self.assertIn(reason, gap)
+        else:
+            self.assertEqual(status, "codex_recovered_other_table")
+            reasons, home, _ = table_resolved.verdict(*rager)
+            self.assertEqual(home, "codex_recovered_other")
+            self.assertIn(reason, reasons)
 
     def test_fight_sheet_hook(self):
         report, actor, notes = c.fight_sheet("guardinal-ursinal-ad2e")
