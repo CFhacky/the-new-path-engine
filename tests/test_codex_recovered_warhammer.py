@@ -101,7 +101,7 @@ class Conversion(unittest.TestCase):
     def test_converted_counts(self):
         counts, _, _ = m.report()
         self.assertEqual({f: c["converted"] for f, c in counts.items()}, {
-            "wh40krp_weapon": 161, "wh40krp_armour": 119, "wfrp_gear": 54,
+            "wh40krp_weapon": 162, "wh40krp_armour": 119, "wfrp_gear": 54,
             "wh40krp_gear": 32, "wh40krp_forcefield": 0, "wfrp_mutation": 49})
 
     def test_only_recovered_rows_are_claimed(self):
@@ -286,6 +286,16 @@ class HandTable(unittest.TestCase):
             "needs primitive: d100 test modifier against one source "
             "(Toughness Tests against gas, +30, failed results re-rolled)")))
         self.assertIn("repair", m.hand_entry(mask))
+        # The export's next-section heading ("Melta Weapons") is not a
+        # quality of the Exitus Rifle: its hand profile is its own table row.
+        exitus = rows["Dark Heresy — Ascension", "Exitus Rifle"]
+        rule, receipt = m.compile_row(exitus, attack=5, strength_bonus=3)
+        self.assertEqual(receipt["kind"], "attack")
+        self.assertEqual(receipt["no_engine_effect"], ["accurate"])
+        # A Digi-melta's Special cell names no Melta rule: its gap is its reload.
+        digi = rows["Rogue Trader — Core Rulebook", "Digi-melta"]
+        self.assertEqual(m.row_result(digi),
+                         (False, "needs primitive: reload taking a Full Action or more"))
 
     @unittest.skipUnless(m.available(), SKIP)
     def test_hand_translated_gear_compiles_on_a_sheet(self):
@@ -383,7 +393,7 @@ class KernelParity(unittest.TestCase):
                 count += 1
         finally:
             tmp.unlink(missing_ok=True)
-        self.assertEqual(count, 174)
+        self.assertEqual(count, 175)
 
     def test_converted_armour_fights_identically(self):
         """The evoker wears each armour (its DR) against the hobgoblin's
