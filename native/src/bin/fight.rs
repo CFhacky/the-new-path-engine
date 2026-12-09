@@ -1194,6 +1194,22 @@ fn line(ids: &[String], e: &Value, bound: Option<&(String, String)>) -> Option<S
             text(e, "value")
         ));
     }
+    if has("tester") && has("target_number") {
+        // combat_log.line: a d100 test (abilities D100_TEST) or its retest (RETEST).
+        let kind = if truthy(get("kind")) { format!(" ({})", text(e, "kind")) } else { String::new() };
+        let verb = if has("retest") { "retests" } else { "tests" };
+        let head = format!("{} {verb} {}{kind}", name(ids, get("tester")), text(e, "test").to_uppercase());
+        if get("result").and_then(Value::as_str) == Some("passed") {
+            return Some(format!("{head}: passes unrolled"));
+        }
+        let reroll = if has("first_roll") {
+            format!(" (re-rolled {}, {})", text(e, "first_roll"), text(e, "reroll"))
+        } else {
+            String::new()
+        };
+        let verdict = if get("result").and_then(Value::as_str) == Some("success") { "succeeds" } else { "fails" };
+        return Some(format!("{head} {} vs {}{reroll}: {verdict}", text(e, "roll"), text(e, "target_number")));
+    }
     if has("save") && has("roll") && has("bonus") && has("dc") {
         let total = add(&e["roll"], &e["bonus"]);
         let verdict = if at_least(&total, &e["dc"]) { "succeeds" } else { "fails" };

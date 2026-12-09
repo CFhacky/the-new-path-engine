@@ -339,6 +339,8 @@ const UNIT_KEYS: &[&str] = &[
     "tb_dr",
     // abilities.Turn.d100_roll: Fate points spent on re-rolls.
     "fate_spent",
+    // abilities RETEST: failed tests the tester rolls again each turn.
+    "retests",
 ];
 const NATIVE_KEYS: [&str; 25] = [
     "name",
@@ -1107,6 +1109,52 @@ fn dot_record(r: &Value) -> bool {
         && r.get("kind").and_then(Value::as_str).is_some_and(|k| !k.is_empty())
         && r.get("left").is_some_and(|l| l.is_null() || l.as_i64().is_some_and(|n| n > 0))
         && ends_ok
+}
+
+/// abilities RETEST: a pending retest record {dos, groups, kind?, modifier,
+/// source, stat} (abilities.Turn.d100_test).
+fn retest_record(r: &Value) -> bool {
+    let Some(r) = r.as_object() else {
+        return false;
+    };
+    r.len() == 5 + usize::from(r.contains_key("kind"))
+        && r.get("source").is_some_and(Value::is_u64)
+        && r.get("dos").is_some_and(|d| d == "tens" || d == "plus_one")
+        && r.get("groups").and_then(Value::as_array).is_some_and(|g| {
+            !g.is_empty() && g.iter().all(|x| x.as_str().is_some_and(|x| !x.is_empty()))
+        })
+        && r.get("kind").map_or(true, test_kind)
+        && r.get("modifier").is_some_and(|m| is_int(m) && m.as_i64().is_some_and(|m| (-200..=200).contains(&m)))
+        && r.get("stat").and_then(Value::as_str).is_some_and(|k| CHARACTERISTICS.contains(&k))
+}
+
+/// abilities.validate_test: a RETEST's fail list, plain grouped encounter
+/// modifiers on the tester with distinct groups.
+fn retest_ok(e: &Value) -> bool {
+    let tester = e.get("target").and_then(Value::as_str).unwrap_or("self");
+    let Some(fail) = e.get("fail").and_then(Value::as_array) else {
+        return false;
+    };
+    let mut groups: Vec<&str> = Vec::new();
+    for m in fail {
+        let Some(o) = m.as_object() else {
+            return false;
+        };
+        let ok = o.get("op") == Some(&json!("mod"))
+            && o.get("until") == Some(&json!("encounter"))
+            && o.get("target").and_then(Value::as_str).unwrap_or("self") == tester
+            && o.keys().all(|k| matches!(k.as_str(), "op" | "target" | "stat" | "value" | "until" | "group"));
+        let Some(g) = o.get("group").and_then(Value::as_str).filter(|g| !g.is_empty()) else {
+            return false;
+        };
+        if !ok || groups.contains(&g) {
+            return false;
+        }
+        groups.push(g);
+    }
+    e.get("retest") == Some(&json!(true))
+        && !fail.is_empty()
+        && ["opposed", "fail_degrees", "fail_on"].iter().all(|k| e.get(*k).is_none())
 }
 
 /// A damage-over-time ending save: {"save": fort|ref|will, "dc": int}.
@@ -3264,7 +3312,8 @@ impl Turn {
                         }) && e.get("target").map_or(true, |t| t == "self")
                     });
                     let ok = e.keys().all(|k| matches!(k.as_str(), "op" | "target" | "stat" | "modifier" | "kind" | "dos"
-                            | "effects" | "fail" | "degrees" | "fail_degrees" | "opposed" | "fail_on"))
+                            | "effects" | "fail" | "degrees" | "fail_degrees" | "opposed" | "fail_on" | "retest"))
+                        && (e.get("retest").is_none() || retest_ok(&Value::Object(e.clone())))
                         && e.get("fail_on").map_or(true, |f| is_int(f) && f.as_i64().is_some_and(|f| (2..=100).contains(&f)))
                         && e.get("target").map_or(true, |t| t == "self" || t == "other")
                         && e.get("stat").and_then(Value::as_str).is_some_and(|k| CHARACTERISTICS.contains(&k))
@@ -3667,6 +3716,13 @@ impl Turn {
             let ok = dots.as_array().is_some_and(|l| !l.is_empty() && l.iter().all(dot_record));
             if !ok {
                 return unsupported("damage over time record");
+            }
+        }
+        // Pending retests (abilities RETEST).
+        if let Some(retests) = u.get("retests") {
+            let ok = retests.as_array().is_some_and(|l| !l.is_empty() && l.iter().all(retest_record));
+            if !ok {
+                return unsupported("retest record");
             }
         }
         // The entangled condition or a grapple by an effect (abilities.Turn.entangle).
@@ -5297,6 +5353,7 @@ impl Turn {
             }
         }
         self.dot_tick(i)?;
+        self.retest_tick(i)?;
         if !skipped && !self.done() {
             let spent_main = self.prepare_action(&mut plan)?;
             let spent_main = self.transition(&plan, spent_main)?;
@@ -8256,6 +8313,25 @@ impl Turn {
         for sub in e.get(key).and_then(Value::as_array).cloned().unwrap_or_default() {
             self.effect(i, &sub)?;
         }
+        if e.get("retest") == Some(&json!(true)) && !success {
+            // abilities RETEST: the tester rolls again each turn.
+            let groups: Vec<Value> =
+                e["fail"].as_array().into_iter().flatten().map(|m| m["group"].clone()).collect();
+            let mut record = json!({"dos": style, "groups": groups, "modifier": modifier, "source": i, "stat": stat});
+            if let Some(kind) = &kind {
+                record["kind"] = json!(kind);
+            }
+            let mut kept: Vec<Value> = self.s["units"][j]
+                .get("retests")
+                .and_then(Value::as_array)
+                .cloned()
+                .unwrap_or_default()
+                .into_iter()
+                .filter(|r| r["groups"] != record["groups"])
+                .collect();
+            kept.push(record);
+            self.s["units"][j]["retests"] = Value::Array(kept);
+        }
         for sub in tier(e.get(if success { "degrees" } else { "fail_degrees" }), degrees) {
             self.effect(i, &sub)?;
         }
@@ -9354,6 +9430,46 @@ impl Turn {
         }
         if !keep.is_empty() {
             unit.insert("dots".into(), Value::Array(keep));
+        }
+        Ok(())
+    }
+
+    /// abilities.Turn.retest_tick: each pending RETEST rolls again; a pass
+    /// removes the modifier groups its failure left.
+    fn retest_tick(&mut self, j: usize) -> R<()> {
+        let pending = self.s["units"][j].as_object_mut().and_then(|u| u.remove("retests"));
+        let mut keep = Vec::new();
+        for record in pending.and_then(|d| d.as_array().cloned()).unwrap_or_default() {
+            if self.done() || !self.present(j) {
+                keep.push(record);
+                continue;
+            }
+            let stat = record["stat"].as_str().unwrap_or("").to_string();
+            let kind = record.get("kind").and_then(Value::as_str).map(str::to_string);
+            let style = record["dos"].as_str().unwrap_or("tens").to_string();
+            let modifier = record["modifier"].as_i64().unwrap_or(0);
+            let mut event = json!({"actor": j, "tester": j, "test": stat, "retest": record["groups"][0]});
+            if let Some(kind) = &kind {
+                event["kind"] = json!(kind);
+            }
+            let (success, _, _) = self.d100_roll(j, &stat, kind.as_deref(), modifier, &style, &mut event, "", 101)?;
+            self.event(event);
+            if success {
+                let groups = record["groups"].as_array().cloned().unwrap_or_default();
+                let mods = self.s["units"][j]["mods"].as_array().cloned().unwrap_or_default();
+                let kept: Vec<Value> = mods.into_iter().filter(|m| !groups.contains(&m["group"])).collect();
+                self.s["units"][j]["mods"] = Value::Array(kept);
+                self.sync_scores(j)?;
+            } else {
+                keep.push(record);
+            }
+        }
+        let unit = self.s["units"][j].as_object_mut().expect("validated unit");
+        if let Some(added) = unit.remove("retests").and_then(|d| d.as_array().cloned()) {
+            keep.extend(added);
+        }
+        if !keep.is_empty() {
+            unit.insert("retests".into(), Value::Array(keep));
         }
         Ok(())
     }

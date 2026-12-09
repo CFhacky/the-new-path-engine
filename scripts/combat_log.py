@@ -400,6 +400,15 @@ def line(trace, entry, bound=None):
         )
     if "effect" in e and "target" in e:
         return f"{name(trace, e['actor'])} → {name(trace, e['target'])}: {e['effect']} {e.get('value')}"
+    if "tester" in e and "target_number" in e:
+        # A d100 test (abilities D100_TEST) or its retest (RETEST).
+        what = e["test"].upper() + (f" ({e['kind']})" if e.get("kind") else "")
+        head = f"{name(trace, e['tester'])} {'retests' if 'retest' in e else 'tests'} {what}"
+        if e.get("result") == "passed":
+            return f"{head}: passes unrolled"
+        reroll = f" (re-rolled {e['first_roll']}, {e['reroll']})" if "first_roll" in e else ""
+        verdict = "succeeds" if e.get("result") == "success" else "fails"
+        return f"{head} {e['roll']} vs {e['target_number']}{reroll}: {verdict}"
     if "save" in e and {"roll", "bonus", "dc"} <= e.keys():
         verdict = "succeeds" if e["roll"] + e["bonus"] >= e["dc"] else "fails"
         return (f"{name(trace, e['actor'])} {e['save']} save {e['roll']}{e['bonus']:+d}="

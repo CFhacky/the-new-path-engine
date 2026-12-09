@@ -38,12 +38,13 @@ d100 and d20 is applied, because none is ratified):
   range and damage (a full action takes the whole turn; a rolled wait between
   uses is the engine's recharge lock), Armour Points on all locations, a
   rolled or fixed change to a main-profile characteristic (WS, BS, S, T, Ag,
-  Int, WP, Fel), a repeat-gain rule for these, or plain description, and that
-  carry no Fear points, become a card fragment: the attack is a profile as
-  for weapons, the Armour Points add to the bearer's DR (apply_fragment), and
-  each characteristic change is an initial ``char.<k>`` modifier
-  (abilities.CHARACTERISTICS) whose amount the sheet supplies, since the
-  source rolls it once when the mutation is gained.
+  Int, WP, Fel), a repeat-gain rule for these, or plain description, become a
+  card fragment: the attack is a profile as for weapons, the Armour Points
+  add to the bearer's DR (apply_fragment), and each characteristic change is
+  an initial ``char.<k>`` modifier (abilities.CHARACTERISTICS) whose amount
+  the sheet supplies, since the source rolls it once when the mutation is
+  gained. Its Fear points (FEAR_TALENTS) add to the bearer's total, which
+  grants one talent: Menacing at 1, Unsettling at 2.
 * gear with no combat rule keeps the gap tag INERT_GAP here; when its text
   also describes it without naming a combat term, scripts/importers/
   inert_items.py converts the row into the inert item record a sheet's
@@ -55,7 +56,9 @@ text and committed in data/codex_recovered_warhammer/rules.json as
 | "tests" | "armour" | "gap", "omitted", "note"}}`` (no book text; the sha256
 list holds the digest of every export row of that identity). A hand entry
 overrides the patterns only while every row's text still has a listed digest:
-"mutation" is the parsed form parse_mutation returns, "weapon" the parsed form
+"mutation" is the parsed form parse_mutation returns (with an optional
+"tests" list of unconditional [stat, value] d100 test modifiers; its Fear
+points are always read from the row's Fear cell), "weapon" the parsed form
 of a weapon row (a 40K range in metres, "range_m", becomes the four-times
 maximum), "tests" the [stat, value] list of an unconditional d100 test
 modifier, "armour" the armour record of an armour row whose description
@@ -912,6 +915,46 @@ def _sentences(text):
     return [s.strip() for s in re.split(r"(?<=[.!?])\s+", text) if s.strip()]
 
 
+# Tome of Corruption p.26, Mutations and Fear: "A Mutant with 1 Fear Point
+# gains the Menacing Talent. A Mutant with 2 Fear Points gains the Unsettling
+# Talent. A Mutant with 5 or more Fear Points gains the Frightening Talent.
+# And finally, a Mutant with 10 or more Fear Points gains the Terrifying
+# Talent." Points are cumulative and each talent takes the place of the one
+# below. The talents (vendor/wfrp2e-foundry/packs/talents.db): Menacing, "+10%
+# bonus on Intimidate and Torture Skill Tests"; Unsettling, "Enemies must make
+# a successful Will Power Test on seeing you or suffer a -10% penalty to their
+# Weapon Skill and Ballistic Skill. They may test to overcome the effects this
+# talent each round until they either make it or are out of sight of you"
+# (abilities RETEST; -10 WS and BS is also -2 attack and -1 Parry by the 40K
+# idiom table, codex_wh40krp_lib/idioms.py D20_PER_10 and DEFENSE_PER_10).
+# Frightening and Terrifying "cause Fear" and "cause terror", whose test is in
+# the WFRP 2e core rulebook, not in the export.
+FEAR_LABEL = re.compile(r"^Fear points (\d+): ")
+FEAR_GAP = ("needs primitive: Fear and Terror tests (Frightening and Terrifying; "
+            "the WFRP 2e core rule is not in the export)")
+
+
+def _unsettling_penalty():
+    return [dict(op="mod", target="other", stat=stat, value=value, until="encounter",
+                 group="unsettling." + stat.replace("char.", ""))
+            for stat, value in (("char.ws", -10), ("char.bs", -10), ("accuracy", -2),
+                                ("defense", -1))]
+
+
+def fear_talent(total):
+    """(label, rule) of the talent a total of Fear points grants. Raises
+    Unsupported at 5 or more (Frightening, Terrifying)."""
+    if total >= 5:
+        raise Unsupported(FEAR_GAP, str(total))
+    if total == 1:
+        return "Fear points 1: Menacing", dict(time="initial", effects=[
+            dict(op="mod", stat="test." + k, value=10, until="encounter", group="menacing." + k)
+            for k in ("intimidate", "torture")])
+    return f"Fear points {total}: Unsettling", dict(time="start", when="first_turn", effects=[dict(
+        op="test", target="other", stat="wp", kind="unsettling", retest=True,
+        fail=_unsettling_penalty())])
+
+
 def fear_points(row):
     """The mutation's Fear points (Tome of Corruption): 0 when the row has no
     Fear cell (a god's Gift), else the cell's single number; raises
@@ -998,6 +1041,9 @@ def parse_mutation(row, _seen=()):
             raise Unsupported(tag)
     dr, attack, damage, per_gain, residue, changes = 0, False, None, 0, [], []
     ranged, full_round, recharge, ballistic = None, False, None, False
+    fear = fear_points(row)
+    if fear >= 5:
+        raise Unsupported(FEAR_GAP, str(fear))
     for sentence in _sentences(text):
         repeat = MUT_REPEAT.match(sentence)
         if repeat:
@@ -1057,10 +1103,7 @@ def parse_mutation(row, _seen=()):
         raise Unsupported("needs converter: damage stated without a natural attack")
     if per_gain and damage is None:
         raise Unsupported("needs converter: repeat-gain rule without an attack")
-    if fear_points(row):
-        raise Unsupported("needs primitive: Fear points toward Fear and Terror (mutation)",
-                          str(fear_points(row)))
-    if not dr and damage is None and not changes:
+    if not dr and damage is None and not changes and not fear:
         raise Unsupported("no combat rule: descriptive or roleplaying effect")
     if damage is not None:
         damage["per_gain"] = per_gain
@@ -1074,7 +1117,7 @@ def parse_mutation(row, _seen=()):
             damage["full_round"] = True
         if recharge:
             damage["recharge"] = recharge
-    return dict(dr=dr, attack=damage, characteristics=changes)
+    return dict(dr=dr, attack=damage, characteristics=changes, fear=fear)
 
 
 def mutation_parsed(row):
@@ -1086,6 +1129,10 @@ def mutation_parsed(row):
         raise Unsupported(entry.get("gap") or "source: hand entry is not a mutation")
     parsed = json.loads(json.dumps(entry["mutation"]))
     parsed.setdefault("attack", None)
+    # The Fear cell is the row's own, read as for an unhanded row.
+    parsed["fear"] = fear_points(row)
+    if parsed["fear"] >= 5:
+        raise Unsupported(FEAR_GAP, str(parsed["fear"]))
     if parsed["attack"] is not None:
         parsed["attack"].setdefault("per_gain", 0)
     return parsed
@@ -1128,6 +1175,13 @@ def _mutation(row, attack, strength_bonus, gains, rolls):
         applied[k] = value
     if parsed["dr"]:
         fragment["dr"] = parsed["dr"]
+    if parsed.get("fear"):
+        # Gaining the mutation again adds no further Fear points: the source
+        # states none for a repeat gain.
+        fragment["fear_points"] = parsed["fear"]
+        _validate(fear_talent(parsed["fear"])[1])
+        omitted.append("the Fear points talent tests the bearer's one opponent (the source: every "
+                       "enemy that sees the Mutant), from the bearer's first turn")
     if parsed["attack"]:
         a = parsed["attack"]
         weapon = dict(dice="1d10", bonus=a["bonus"] + a["per_gain"] * (gains - 1),
@@ -1155,17 +1209,37 @@ def _mutation(row, attack, strength_bonus, gains, rolls):
             fragment.setdefault("abilities", {})[row["name"] + " (characteristics)"] = rule
         if set(applied) - {"s", "t"}:
             omitted.append("d100 tests against the changed characteristics")
+    if parsed.get("tests"):
+        # A hand translation's unconditional d100 test modifiers ("tests":
+        # [["test.<kind>", N], ...]), as for gear (test_rule).
+        rule = dict(time="initial", effects=[
+            dict(op="mod", stat=stat, value=value, until="encounter", group=f"{row['name']}: {stat}")
+            for stat, value in parsed["tests"]])
+        _validate(rule)
+        fragment.setdefault("abilities", {})[row["name"] + " (tests)"] = rule
     entry = hand_entry(row)
     if entry is not None:
         omitted += entry.get("omitted", [])
     return fragment, receipt(row, kind="mutation", gains=gains, omitted=omitted,
-                             characteristics=applied)
+                             characteristics=applied, fear_points=parsed.get("fear", 0))
 
 
 def apply_fragment(sheet, fragment):
-    """Add a mutation's card fragment to a sheet: DR adds, abilities merge."""
+    """Add a mutation's card fragment to a sheet: DR adds, abilities merge,
+    and Fear points add to the sheet's total, whose one talent (fear_talent)
+    replaces the one the total held before."""
     if "dr" in fragment:
         sheet["dr"] = sheet.get("dr", 0) + fragment["dr"]
+    if fragment.get("fear_points"):
+        abilities = sheet.setdefault("abilities", {})
+        held = [k for k in abilities if FEAR_LABEL.match(k)]
+        total = fragment["fear_points"] + sum(int(FEAR_LABEL.match(k)[1]) for k in held)
+        label, rule = fear_talent(total)
+        for k in held:
+            del abilities[k]
+            if k in sheet.get("policy", []):
+                sheet["policy"].remove(k)
+        abilities[label] = rule
     for label, rule in fragment.get("abilities", {}).items():
         abilities = sheet.setdefault("abilities", {})
         if label in abilities:
