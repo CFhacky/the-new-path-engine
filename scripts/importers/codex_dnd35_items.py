@@ -103,6 +103,10 @@ def _bind(value, params):
         return [_bind(v, params) for v in value]
     if isinstance(value, str) and value.startswith("$"):
         return params[value[1:]]
+    if isinstance(value, str) and ".$" in value:
+        # "resist.$kind": a stat naming the energy type the sheet picks.
+        head, _, name = value.partition(".$")
+        return f"{head}.{params[name]}"
     return value
 
 

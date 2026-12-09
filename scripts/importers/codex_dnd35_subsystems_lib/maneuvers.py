@@ -123,7 +123,7 @@ M = {
                      ["only a melee or natural weapon hit triggers it (any melee hit in the engine)"]),
     "Firesnake": strike(energy("6d6", "fire", save="ref", dc="{14+wis}", half=True, max_range=60)),
     "Five-Shadow Creeping Ice Enervation Strike": gap(G_ABILITY),
-    "Flame’s Blessing": gap("needs primitive: energy resistance as an effect"),
+    "Flame’s Blessing": gap("needs primitive: Tumble ranks on the sheet (fire resistance 5, 10 or 20 by ranks) and energy immunity at 19 ranks"),
     "Flanking Maneuver": gap(G_ALLY),
     "Flesh Ripper": gap(G_SAVE_MULTI),
     "Foehammer": (strike(hit(extra="2d6")), ["overcomes DR"]),

@@ -477,12 +477,32 @@ def modifier_stat(stat):
         return tail in CHARACTERISTICS or tail in CHARACTERISTIC_BONUSES
     if head == "overcome":
         return tail in DR_PROPERTIES
+    if head == "resist":
+        # ENERGY_RESIST_MOD: energy resistance against one energy type.
+        return tail in RESIST_ENERGIES
     if head == "aligned_d6":
         # ALIGNED_DICE granted to every weapon the wielder uses.
         return tail in ALIGNMENT_COMPONENTS
     if head in TEST_STATS:
         return TEST_NAME.fullmatch(tail) is not None
     return False
+
+
+# ENERGY_RESIST_MOD: {op: "mod", stat: "resist.<energy>", value: N} gives its
+# holder energy resistance N (an integer, 0 or more) against one of the five
+# SRD energy types for the modifier's duration (Resist Energy, a ring of
+# minor fire resistance, Energy Adaptation). Energy resistance does not stack:
+# the holder's resistance to a type is the highest of its card's
+# "resistance" entry and its active "resist.<type>" modifiers, whatever their
+# bonus types (SRD 3.5 Resist Energy and Protection from Energy "overlap and
+# do not stack"; Energy Adaptation, "does not stack with other forms of
+# energy resistance", vendor/pcgen-rsrd/psionics/rsrd_spells.lst:435), and a
+# card's "immune" stays immune. Each damage packet of that type is reduced
+# by it, as a card's own resistance reduces it (fused_round.typed_damage;
+# OpenTemple ResistElementsDamageResistance, vendor/opentemple/Core/Systems/
+# D20/Conditions/SpellEffectCallbacks.cs:3789, reduces each packet of the
+# spell's type).
+RESIST_ENERGIES = ("acid", "cold", "electricity", "fire", "sonic")
 
 
 # Spellcasting modifiers (migration/SPELLCASTING.md). A spell's effects carry
@@ -2016,6 +2036,8 @@ def validate_effect(e, pools, depth=0):
             integer(e["value"], 0)
         if e["stat"] == "concealment":
             integer(e["value"], 1, 100)
+        if e["stat"].startswith("resist."):
+            integer(e["value"], 0)
         if "dr_bypass" in e:
             require(e["stat"] == "dr" and isinstance(e["dr_bypass"], str)
                     and bool(e["dr_bypass"].strip()), "invalid DR bypass label")
@@ -3224,6 +3246,14 @@ class Turn:
     def mod(self, i, k):
         return mod_total([m for m in self.u[i]["mods"] if m["stat"] == k])
 
+    def resistance(self, j, kind):
+        """j's resistance to damage of one kind: its card's entry, raised to
+        its highest "resist.<kind>" modifier (ENERGY_RESIST_MOD)."""
+        card = self.c[j].get("resistance", {}).get(kind, 0)
+        if card == "immune" or kind not in RESIST_ENERGIES:
+            return card
+        return max([card] + [m["value"] for m in self.u[j]["mods"] if m["stat"] == "resist." + kind])
+
     def spell_mod(self, i, e, stat):
         """Caster i's spellcasting modifiers (SPELL_STATS) that apply to
         effect e: the plain stat and each of the effect's spell tags."""
@@ -4106,7 +4136,7 @@ class Turn:
         if op == "energy":
             if e["kind"] == "physical":
                 value = f.armor_damage(value, self.dr(j), False, 1)[1]
-            resistance = 0 if e.get("bypass") else self.c[j].get("resistance", {}).get(e["kind"], 0)
+            resistance = 0 if e.get("bypass") else self.resistance(j, e["kind"])
             if resistance == "immune" and e.get("ignore_immunity"):
                 resistance = 0
             if self.mod(j, "sovereignty") and e["kind"] not in ("radiant", "force", "divine"):
@@ -4900,7 +4930,7 @@ class Turn:
                 for part in parts:
                     kind = part["kind"]
                     raw = max(0, roll(part["value"]) - int(beyond_close and part is e["riders"][0]))
-                    resistance = c.get("resistance", {}).get(kind, 0)
+                    resistance = self.resistance(j, kind)
                     if (
                         kind == "electricity"
                         and resistance == "immune"
@@ -5057,7 +5087,7 @@ class Turn:
                 w.ignores_armor = True
             if "damage_kind" in e:
                 kind = e["damage_kind"]
-                resistance = c.get("resistance", {}).get(kind, 0)
+                resistance = self.resistance(j, kind)
                 if self.mod(j, "sovereignty") and kind != "force":
                     resistance = "immune"
                 hooks.base_packet = lambda raw: dict(
