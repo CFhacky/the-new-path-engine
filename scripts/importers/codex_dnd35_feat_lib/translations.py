@@ -322,11 +322,9 @@ G = {
     "feat|Expanded_Psionics_Handbook|MENTAL RESISTANCE": "needs primitive: DR against psionic attacks only",
     "feat|PHB2|TWO-WEAPON REND": "needs primitive: two-weapon fighting",
     "feat|PHB2|WATER SPLITTING STONE": "needs primitive: DR bypass (owner ruling pending)",
-    "feat|SRD 3.5|Improved Initiative": "needs primitive: initiative modifier",
     "feat|SRD 3.5|Toughness": "needs primitive: hit point modifier",
     "epic_feat|Epic Level Handbook|Epic Toughness": "needs primitive: hit point modifier",
     "feat|Complete_Warrior|Epic Toughness": "needs primitive: hit point modifier",
-    "epic_feat|Epic Level Handbook|Superior Initiative": "needs primitive: initiative modifier",
     "feat|SRD 3.5|Mobility": "needs primitive: AC against attacks of opportunity only",
     "feat|SRD 3.5|Point Blank Shot": "engine built-in: profile point_blank flag",
     "feat|SRD 3.5|Precise Shot": "engine built-in: profile precise_shot flag",
@@ -365,3 +363,182 @@ G = {
 }
 for ability in ("Charisma", "Constitution", "Dexterity", "Intelligence", "Strength", "Wisdom"):
     G[f"epic_feat|Epic Level Handbook|Great {ability}"] = "needs primitive: ability score modifier"
+
+
+# ---------------------------------------------------------------- spellcasting
+# Spellcasting modifiers (abilities.SPELL_STATS): the save DC and the caster
+# level check against spell resistance of the caster's tagged spell effects.
+# "Caster level +N" also scales a spell's dice, range and duration, which a
+# sheet sets when it compiles the spell (its "level" parameter); the engine
+# stat covers the spell resistance check only, so those rows say so.
+CL_OMIT = "caster level for other numbers: compile the spell at the raised level"
+for key in ("feat|SRD 3.5|Spell Penetration", "feat|SRD 3.5|Greater Spell Penetration",
+            "feat|Complete_Arcane|Epic Spell Penetration"):
+    add(key, modifier(key.split("|")[2], ("spell_penetration", 2)))
+add("feat|Complete_Psionic|Epic Power Penetration",
+    modifier("Epic Power Penetration", ("spell_penetration.psionic", 2)))
+add("feat|Complete_Mage|FEY POWER",
+    modifier("Fey Power", ("spell_dc.enchantment", 1), ("spell_penetration.enchantment", 1),
+             omits=CL_OMIT + "; warlock invocations"))
+add("feat|Complete_Mage|FIENDISH POWER",
+    modifier("Fiendish Power", ("spell_dc.evil", 1), ("spell_penetration.evil", 1),
+             omits=CL_OMIT + "; warlock invocations"))
+add("feat|Complete_Psionic|ILLITHID COMPULSION",
+    modifier("Illithid Compulsion", ("spell_dc.compulsion", 1), ("spell_penetration.compulsion", 1),
+             scope="condition: psionic powers only (a manifester's sheet)", omits=CL_OMIT))
+# Spell Focus, Greater Spell Focus and Complete Arcane's Epic Spell Focus: +1
+# each to the save DCs of the chosen school's spells; each stacks with the
+# one before it ("spell_dc.<school>", untyped).
+def school_focus(name, prerequisite=None):
+    out = dict(kind="modifier",
+               rule=dict(time="initial", effects=[dict(
+                   op="mod", stat="$school_dc", value=1, group=f"codex.{_slug(name)}",
+                   until="encounter")]),
+               params=["school"], sample={"school": "evocation"})
+    if prerequisite:
+        out["omits"] = f"taken for a school that already has {prerequisite} (a sheet check)"
+    return out
+
+
+add("feat|SRD 3.5|Spell Focus", school_focus("Spell Focus"))
+add("feat|SRD 3.5|Greater Spell Focus", school_focus("Greater Spell Focus", "Spell Focus"))
+add("feat|Complete_Arcane|Epic Spell Focus", school_focus("Epic Spell Focus", "Greater Spell Focus"))
+for key in ("feat|Complete_Arcane|DRACONIC POWER", "feat|Races_of_the_Dragon|DRACONIC POWER"):
+    add(key, dict(kind="modifier",
+                  rule=dict(time="initial", effects=[
+                      dict(op="mod", stat="spell_penetration", value=1,
+                           group="codex.draconic_power.spell_penetration", until="encounter"),
+                      dict(op="mod", stat="$energy_dc", value=1,
+                           group="codex.draconic_power.spell_dc", until="encounter")]),
+                  params=["energy"], derive={}, sample={"energy": "fire"},
+                  scope="condition: arcane spells (an arcane caster's sheet)",
+                  omits=CL_OMIT + "; the heritage's subschool where it names one"))
+
+
+# ---------------------------------------------------------------- metamagic
+# A metamagic feat alters a spell as it is cast (scripts/metamagic.py): the
+# entry records the alteration, the slot-level increase and any other cost.
+# A sheet applies it with "metamagic": [<feat>] on a spell entry.
+def meta(op, slots, cost=None, params=None, sample=None, pools=None, omits=None, **fixed):
+    out = dict(kind="metamagic", metamagic=dict(op=op, slots=slots, cost=cost or {}, **fixed))
+    if params:
+        out.update(params=params, sample=sample)
+    if pools:
+        out["pools"] = pools
+    if omits:
+        out["omits"] = omits
+    return out
+
+
+SRD_META = {"Empower Spell": ("empower", 2), "Enlarge Spell": ("enlarge", 1),
+            "Quicken Spell": ("quicken", 4),
+            "Extend Spell": ("extend", 1), "Maximize Spell": ("maximize", 3),
+            "Silent Spell": ("silent", 1), "Widen Spell": ("widen", 3)}
+for name, (op, slots) in SRD_META.items():
+    add(f"feat|SRD 3.5|{name}", meta(op, slots))
+add("feat|SRD 3.5|Heighten Spell", meta("heighten", 0, params=["to"], sample={"to": 9}))
+for name, op in (("EMPOWER", "empower"), ("EXTEND", "extend"), ("MAXIMIZE", "maximize"),
+                 ("QUICKEN", "quicken"), ("SILENT", "silent"), ("WIDEN", "widen")):
+    slug = f"codex.sudden_{op}"
+    add(f"feat|Complete_Arcane|SUDDEN {name}",
+        meta(op, 0, cost={slug: 1}, pools=pool(slug),
+             omits="using the feat on a spell that already carries the full metamagic feat"))
+add("feat|Complete_Arcane|ENERGY SUBSTITUTION",
+    meta("energy", 0, params=["energy"], sample={"energy": "cold"}, choices=["acid", "cold",
+                                                                          "electricity", "fire"]))
+# Metapsionic feats: expend psionic focus (pool "psionic_focus", regained by
+# the Psionic Focus rule: a full-round DC 20 Concentration check) and pay
+# extra power points. Power Penetration and Psionic Endowment are alterations
+# of one manifestation too.
+FOCUS = "psionic_focus"
+for name, op, points in (("ENLARGE POWER", "enlarge", 0), ("EXTEND POWER", "extend", 2),
+                         ("MAXIMIZE POWER", "maximize", 4), ("MPOWER POWER", "empower", 2),
+                         ("QUICKEN POWER", "quicken", 6), ("WIDEN POWER", "widen", 4)):
+    cost = {FOCUS: 1, **({"pp": points} if points else {})}
+    add(f"feat|Expanded_Psionics_Handbook|{name}", meta(op, 0, cost=cost))
+add("feat|Expanded_Psionics_Handbook|PSIONIC ENDOWMENT", meta("dc", 0, cost={FOCUS: 1}, value=1))
+add("feat|Expanded_Psionics_Handbook|GREATER PSIONIC ENDOWMENT",
+    meta("dc", 0, cost={FOCUS: 1}, value=2,
+         omits="used in place of Psionic Endowment, whose prerequisite it is"))
+add("feat|Expanded_Psionics_Handbook|POWER PENETRATION",
+    meta("penetration", 0, cost={FOCUS: 1}, value=4))
+add("feat|Expanded_Psionics_Handbook|GREATER POWER PENETRATION",
+    # Its +4 stacks with Power Penetration's +4 (its prerequisite): one
+    # alteration of +8, as an alteration applies once.
+    meta("penetration", 0, cost={FOCUS: 1}, value=8))
+
+G.update({
+    "feat|SRD 3.5|Still Spell": "needs primitive: somatic components (casting while bound or grappled)",
+    "feat|Complete_Arcane|SUDDEN STILL": "needs primitive: somatic components (casting while bound or grappled)",
+    "feat|Complete_Arcane|TWIN SPELL": "needs primitive: one roll applied to both instances of a spell",
+    "feat|Expanded_Psionics_Handbook|TWIN POWER": "needs primitive: one roll applied to both instances of a power",
+})
+
+
+# ---------------------------------------------------------------- skills
+# Skill modifiers (abilities "skill.<name>", PR #245): the turn reads them
+# where it rolls the skill (Concentration, Tumble, Listen, Move Silently ...);
+# the others are carried for checks the engine does not roll yet.
+def skills(name, value, *names, bonus=None, **extra):
+    effects = []
+    for skill in names:
+        e = dict(op="mod", stat="skill." + skill, value=value,
+                 group=f"codex.{_slug(name)}.{skill}", until="encounter")
+        if bonus:
+            e["bonus"] = bonus
+        effects.append(e)
+    return dict(kind="modifier", rule=dict(time="initial", effects=effects), **extra)
+
+
+for name, pair in {
+    "Agile": ("balance", "escape_artist"), "Alertness": ("listen", "spot"),
+    "Deceitful": ("disguise", "forgery"), "Deft Hands": ("sleight_of_hand", "use_rope"),
+    "Diligent": ("appraise", "decipher_script"), "Investigator": ("gather_information", "search"),
+    "Magical Aptitude": ("spellcraft", "use_magic_device"), "Negotiator": ("diplomacy", "sense_motive"),
+    "Nimble Fingers": ("disable_device", "open_lock"), "Persuasive": ("bluff", "intimidate"),
+    "Self-Sufficient": ("heal", "survival"),
+}.items():
+    add(f"feat|SRD 3.5|{name}", skills(name, 2, *pair))
+add("feat|Expanded_Psionics_Handbook|AUTONOMOUS",
+    skills("Autonomous", 2, "autohypnosis", "knowledge_psionics"))
+add("feat|Expanded_Psionics_Handbook|PSIONIC AFFINITY",
+    skills("Psionic Affinity", 2, "psicraft", "use_psionic_device"))
+add("feat|Complete_Adventurer|Epic Reputation",
+    skills("Epic Reputation", 4, "bluff", "diplomacy", "gather_information", "intimidate", "perform"))
+add("feat|Dragon_Magic|INITIATE OF LENDYS",
+    skills("Initiate of Lendys", 1, "gather_information", "sense_motive", bonus="competence",
+           omits="the class skills it adds (a sheet total); the spells it adds to the cleric list"))
+
+
+def chosen_skill(name, value):
+    return dict(kind="modifier",
+                rule=dict(time="initial", effects=[dict(
+                    op="mod", stat="$skill_stat", value=value, group=f"codex.{_slug(name)}",
+                    until="encounter")]),
+                params=["skill"], sample={"skill": "concentration"})
+
+
+add("feat|SRD 3.5|Skill Focus", chosen_skill("Skill Focus", 3))
+add("feat|Complete_Adventurer|Epic Skill Focus", chosen_skill("Epic Skill Focus", 10))
+add("epic_feat|Epic Level Handbook|Epic Skill Focus", chosen_skill("Epic Skill Focus", 10))
+KNOWLEDGE = ("knowledge_arcana", "knowledge_dungeoneering", "knowledge_engineering",
+             "knowledge_geography", "knowledge_history", "knowledge_local", "knowledge_nature",
+             "knowledge_nobility", "knowledge_planes", "knowledge_psionics", "knowledge_religion")
+add("feat|Dragon_Magic|DRACONIC KNOWLEDGE",
+    dict(kind="modifier",
+         rule=dict(time="initial", effects=[
+             dict(op="mod", stat="skill." + k, value="$draconic_feats",
+                  group=f"codex.draconic_knowledge.{k}", until="encounter") for k in KNOWLEDGE]),
+         params=["draconic_feats"], sample={"draconic_feats": 2},
+         omits="Knowledge as a class skill (a sheet total)"))
+
+
+# ---------------------------------------------------------------- initiative
+# "initiative" modifiers are read once, when the encounter rolls initiative.
+add("feat|SRD 3.5|Improved Initiative", modifier("Improved Initiative", ("initiative", 4)))
+add("epic_feat|Epic Level Handbook|Superior Initiative",
+    modifier("Superior Initiative", ("initiative", 8),
+             omits="it does not stack with Improved Initiative: opt in one of the two"))
+add("feat|Complete_Adventurer|QUICK RECONNOITER",
+    modifier("Quick Reconnoiter", ("initiative", 2),
+             omits="one Spot and one Listen check each round as a free action"))

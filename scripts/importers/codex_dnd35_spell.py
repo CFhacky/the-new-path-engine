@@ -250,6 +250,20 @@ def find(name, book=None, family=None):
     raise KeyError(f"no Codex 3.5 spell {name}" + (f" in {book}" if book else ""))
 
 
+TRADITIONS = ("arcane", "divine")
+
+
+def tag_effects(effects, tags):
+    """Mark the effects a spellcasting modifier reads (a save DC, spell
+    resistance or a ray's caster level check) with the spell's tags."""
+    for e in effects:
+        if {"dc", "sr", "ray_cl"} & set(e):
+            e["spell"] = list(tags)
+        for k in ("on_hit", "contact"):
+            if isinstance(e.get(k), list):
+                tag_effects(e[k], tags)
+
+
 def lasting(e):
     """An effect's duration in rounds: its ``turns``; an entanglement's
     ``rounds``; a persistent area's ``rounds``, or longer when an effect it
@@ -263,8 +277,12 @@ def lasting(e):
 
 
 def compile_entry(name, level, *, spell_level, concentration, cost, attack=None, dc=None,
-                  energy=None, book=None, family=None):
-    """Compile one translated row at a caster level. Returns (rule, receipt)."""
+                  energy=None, book=None, family=None, tradition=None):
+    """Compile one translated row at a caster level. Returns (rule, receipt).
+    ``tradition`` (arcane or divine: the casting class) joins the row's
+    school and descriptor tags on the effects spellcasting modifiers read."""
+    if tradition is not None and tradition not in TRADITIONS:
+        raise ValueError("tradition must be arcane or divine")
     if type(level) is not int or level < 1:
         raise ValueError("invalid caster level")
     if type(spell_level) is not int or not 0 <= spell_level <= 10:
@@ -298,6 +316,10 @@ def compile_entry(name, level, *, spell_level, concentration, cost, attack=None,
     rule["cost"] = dict(cost)
     if rule.get("time") == "main":
         rule["provokes"] = "cast a spell (1 action casting time)"
+    tags = ([tradition] if tradition else []) + entry.get("tags", [])
+    if energy and entry.get("choices", {}).get("energy"):
+        tags = [t for t in tags if t not in entry["choices"]["energy"]] + [energy]
+    tag_effects(rule["effects"], tags)
     validate_rule(rule, cost)
     family_, book_, name_ = k.split("|", 2)
     rounds = max([lasting(e) for e in rule["effects"]] + [0])

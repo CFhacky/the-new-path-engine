@@ -316,7 +316,7 @@ const PROFILE_KEYS: &[&str] = &[
     "best_pair", "deceptive", "bypass_electric", "check_bonus", "close_range", "confirm", "contact", "declare",
     "extra_slots", "fatigue_exempt", "flurry_slots", "offsets", "point_blank", "precision", "precision_when", "primary",
     "requires_limb", "riders", "scale", "paid_slot", "on_hit", "once", "deflectable",
-    "only", "except", "by_type",
+    "only", "except", "by_type", "spell",
     "op",
     "accuracy",
     "dice",
@@ -366,7 +366,7 @@ const MOD_STATS: &[&str] = &[
     "skip", "dazed", "forgo_turn", "accuracy", "bonus", "ac", "defense", "fort", "ref", "will", "extra", "flight",
     "phase", "sovereignty", "dodge", "confirm", "silence_reactions", "evasion", "improved_evasion",
     "trackless", "invisible", "str", "dex", "con", "int", "wis", "cha", "str_set", "dex_set", "con_set",
-    "int_set", "wis_set", "cha_set", "dr", "concealment",
+    "int_set", "wis_set", "cha_set", "initiative", "dr", "concealment",
 ];
 /// terrain.OBSCURING, OBSCURED_REACH, OBSCURED_CHANCE, SOLID_FOG and
 /// SOLID_FOG_SPEED: fog that blocks sight beyond 5 feet and gives 20%
@@ -403,12 +403,30 @@ const STACKING_BONUSES: &[&str] = &["untyped", "dodge", "penalty"];
 /// reference, which never reads it, so the kernel hands such a turn back
 /// rather than raising a ValueError the reference would not raise.
 fn mod_stat(stat: &str) -> R<()> {
+    let spell = |prefix: &str| {
+        stat == prefix || stat.strip_prefix(prefix).and_then(|t| t.strip_prefix('.')).is_some_and(|t| SPELL_TAGS.contains(&t))
+    };
     let known = MOD_STATS.contains(&stat)
         || stat.strip_prefix("skill.").is_some_and(|n| n == "*" || SKILL_NAMES.contains(&n))
         || stat.strip_prefix("check.").is_some_and(|a| a == "*" || CHECK_ABILITIES.contains(&a))
-        || characteristic_of(stat).is_some();
+        || characteristic_of(stat).is_some()
+        || SPELL_STATS.iter().any(|p| spell(p));
     if known { Ok(()) } else { unsupported(format!("modifier stat {stat}")) }
 }
+/// abilities.SPELL_STATS: a caster's modifiers to the save DC and to the
+/// caster level check against spell resistance of effects that carry
+/// "spell" tags; "<stat>.<tag>" applies to effects with that tag.
+const SPELL_STATS: &[&str] = &["spell_dc", "spell_penetration"];
+/// abilities.SPELL_TAGS: class of magic, schools, disciplines, subschools
+/// and descriptors.
+const SPELL_TAGS: &[&str] = &[
+    "arcane", "divine", "psionic", "abjuration", "conjuration", "divination", "enchantment", "evocation",
+    "illusion", "necromancy", "transmutation", "universal", "clairsentience", "metacreativity", "psychokinesis",
+    "psychometabolism", "psychoportation", "telepathy", "calling", "creation", "healing", "summoning",
+    "teleportation", "scrying", "charm", "compulsion", "figment", "glamer", "pattern", "phantasm", "shadow",
+    "acid", "air", "chaotic", "cold", "darkness", "death", "earth", "electricity", "evil", "fear", "fire",
+    "force", "good", "language_dependent", "lawful", "light", "mind_affecting", "sonic", "water",
+];
 /// abilities.ABILITIES: scores an ability modifier changes.
 const ABILITIES: [&str; 6] = ["str", "dex", "con", "int", "wis", "cha"];
 /// abilities.MISSING_SCORE.
@@ -2640,7 +2658,7 @@ impl Turn {
                 // Turn::effect.
                 Some("mod") => {
                     let stat = e.get("stat").and_then(Value::as_str).unwrap_or("");
-                    if stat.starts_with("skill.") || stat.starts_with("check.") {
+                    if stat.starts_with("skill.") || stat.starts_with("check.") || stat.starts_with("spell_") {
                         mod_stat(stat)?;
                     }
                     continue;
@@ -7255,7 +7273,10 @@ impl Turn {
                 j != i && self.present(j) && within_cone(origin, target, point, ko, ka, kp, length)
             })
             .collect();
-        let value = self.roll_value(&e["value"])?;
+        let value = match &e["value"] {
+            Value::String(x) => self.effect_roll(x, e)?,
+            v => self.roll_value(v)?,
+        };
         let ids: Vec<Value> = targets.iter().map(|&j| json!(self.ids[j])).collect();
         self.event(json!({"actor": i, "cone": e["cone"], "damage_roll": value, "targets": ids}));
         let mut packet = e.clone();
@@ -7597,8 +7618,13 @@ impl Turn {
             let Some(cl) = e.get("cl").and_then(Value::as_i64) else {
                 return unsupported("spell resistance without a caster level");
             };
-            self.event(json!({"sr": sr, "roll": x, "cl": e["cl"]}));
-            let pierced = self.op("d20_check", json!({"raw": x, "total": x + cl, "target": target, "natural": false}))?;
+            let penetration = self.spell_mod(i, e, "spell_penetration");
+            let mut event = json!({"sr": sr, "roll": x, "cl": e["cl"]});
+            if penetration != 0 {
+                event["penetration"] = json!(penetration);
+            }
+            self.event(event);
+            let pierced = self.op("d20_check", json!({"raw": x, "total": x + cl + penetration, "target": target, "natural": false}))?;
             if pierced != json!(true) {
                 return Ok(());
             }
@@ -7610,6 +7636,7 @@ impl Turn {
                     return unsupported("effect save record");
                 };
                 let contexts = e.get("contexts").and_then(Value::as_array).cloned().unwrap_or_default();
+                let dc = dc + self.spell_mod(i, e, "spell_dc");
                 self.save(j, kind, dc, &contexts)?
             }
         };
@@ -7677,7 +7704,7 @@ impl Turn {
         let raw = match e.get("value") {
             None => 0,
             Some(v) if is_int(v) => v.as_i64().unwrap_or(0),
-            Some(Value::String(x)) => self.roll(x)?,
+            Some(Value::String(x)) => self.effect_roll(x, e)?,
             Some(_) => return unsupported(format!("value on {op} effect")),
         };
         let mut value = self.op("halve", json!({"value": raw, "halve": halved}))?.as_i64().unwrap_or(0);
@@ -7880,6 +7907,41 @@ impl Turn {
         }
         self.event(json!({"actor": i, "target": j, "effect": op, "value": value}));
         Ok(())
+    }
+
+    /// abilities.effect_value: "-NdS+K" rolls NdS+K and negates it; empower
+    /// adds half the rolled dice (not the flat bonus), rounded down (PRC8
+    /// PRCMaximizeOrEmpower); maximize with empower is the dice maximum plus
+    /// half the rolled dice (SRD 3.5 Empower Spell).
+    fn effect_roll(&mut self, expr: &str, e: &Value) -> R<i64> {
+        let empower = e.get("empower").is_some_and(truthy);
+        let maximize = e.get("maximize").is_some_and(truthy);
+        let (sign, body) = match expr.strip_prefix('-') {
+            Some(rest) => (-1, rest),
+            None => (1, expr),
+        };
+        let Some((count, sides, modifier)) = parse_dice(body) else {
+            return reject(format!("Bad dice expression: {} (expected e.g. '1d10+3')", py_repr(&json!(body))));
+        };
+        let mut dice = 0;
+        for _ in 0..count {
+            dice += self.die(sides)?;
+        }
+        if empower {
+            let top = if maximize { count as i64 * sides as i64 } else { dice };
+            dice = top + dice.div_euclid(2);
+        }
+        Ok(sign * (dice + modifier))
+    }
+
+    /// abilities.Turn.spell_mod: caster i's SPELL_STATS modifiers that apply
+    /// to effect e (the plain stat and each of its spell tags).
+    fn spell_mod(&self, i: usize, e: &Value, stat: &str) -> i64 {
+        let Some(tags) = e.get("spell").and_then(Value::as_array) else {
+            return 0;
+        };
+        self.mod_sum(i, stat)
+            + tags.iter().filter_map(Value::as_str).map(|t| self.mod_sum(i, &format!("{stat}.{t}"))).sum::<i64>()
     }
 
     /// abilities.roll: an int as is, else a dice expression from the tape.
@@ -9041,9 +9103,14 @@ impl Turn {
                     if favored {
                         face = face.max(self.die(20)?);
                     }
-                    let beat = self.op("d20_check", json!({"raw": face, "total": face + cl, "target": sr, "natural": false}))?;
+                    let penetration = self.spell_mod(i, e, "spell_penetration");
+                    let beat = self.op("d20_check", json!({"raw": face, "total": face + cl + penetration, "target": sr, "natural": false}))?;
                     let failed = beat != json!(true);
-                    self.event(json!({"actor": i, "target": j, "ray": true, "sr": sr, "roll": face, "cl": cl, "resisted": failed}));
+                    let mut event = json!({"actor": i, "target": j, "ray": true, "sr": sr, "roll": face, "cl": cl, "resisted": failed});
+                    if penetration != 0 {
+                        event["penetration"] = json!(penetration);
+                    }
+                    self.event(event);
                     if failed {
                         x.insert("result".into(), json!("negated after defense"));
                         x.insert("damage_dealt".into(), json!(0));

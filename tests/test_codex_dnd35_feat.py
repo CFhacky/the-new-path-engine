@@ -83,8 +83,11 @@ class Table(unittest.TestCase):
         for k, v in table.items():
             with self.subTest(row=k):
                 self.assertEqual(k.split("|")[0] in c.FAMILIES, True)
-                self.assertTrue(("rule" in v) != ("gap" in v))
-                if "rule" in v:
+                self.assertTrue(("rule" in v or "metamagic" in v) != ("gap" in v))
+                if "metamagic" in v:
+                    self.assertRegex(v["sha256"], r"^[0-9a-f]{64}$")
+                    self.assertEqual(v["kind"], "metamagic")
+                elif "rule" in v:
                     self.assertRegex(v["sha256"], r"^[0-9a-f]{64}$")
                     self.assertIn(v["kind"], ("modifier", "stance", "activated", "reaction"))
                 else:

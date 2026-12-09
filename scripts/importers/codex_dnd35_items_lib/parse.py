@@ -72,7 +72,7 @@ OMIT = {
 for burst, base in BURSTS.items():
     OMIT[burst] = burst + ": extra dice on a critical hit (needs primitive: critical-hit damage rider)"
 
-OCR_WORDS = ((r"flam ?ing?", "flaming"), (r"frest", "frost"))
+OCR_WORDS = ((r"\bflam ?ing?\b", "flaming"), (r"\bfrest\b", "frost"))
 OMIT.update({
     "chaotic": "chaotic: +2d6 against lawful targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))",
     "shadowstrike": "shadowstrike: extra reach once per day (needs primitive: reach change)",
@@ -153,6 +153,31 @@ _BONUS = [
 ]
 
 
+# "+N [type] bonus on X[, Y] and Z checks": skill modifiers ("skill.<name>",
+# skill_check.SKILL_NAMES). Every named skill must be one the engine knows,
+# or the sentence is not read.
+_SKILL_BONUS = re.compile(
+    r"\+(\d+)\s+(?:(?:competence|enhancement|insight|luck|circumstance|morale|racial)\s+)?"
+    r"bonus on (?:all )?((?:[A-Z][A-Za-z]*(?: [A-Z][A-Za-z]*)?(?: \([A-Za-z ]+\))?(?:,\s*|,? and |,? or ))*"
+    r"[A-Z][A-Za-z]*(?: [A-Z][A-Za-z]*)?(?: \([A-Za-z ]+\))?) checks")
+
+
+OTHERS = re.compile(r"\b(anyone|everyone|creatures?|followers?|following|targets?|opponents?|enem(?:y|ies))\b",
+                    re.I)
+
+
+def _skills(names):
+    from .._skill_ids import skill_check
+
+    out = []
+    for label in re.split(r",\s*(?:and |or )?|,? and |,? or ", names):
+        name = skill_check.skill_of(label.strip())
+        if name is None:
+            return None
+        out.append("skill." + name)
+    return out
+
+
 def worn(text):
     """[(stat, value, sentence)] continuous bonuses stated without a
     condition, in the order the text states them."""
@@ -165,4 +190,13 @@ def worn(text):
                 these = stats or SAVES[m.group(2).casefold()]
                 for stat in these:
                     out.append((stat, int(m.group(1)), sentence))
+        for m in _SKILL_BONUS.finditer(sentence):
+            # The bonus must be the bearer's and end the sentence: "checks
+            # when training a mount", "checks made to track you", "anyone
+            # following you gains" are not read.
+            if (CONDITIONAL.search(sentence) or OTHERS.search(sentence)
+                    or not re.fullmatch(r"\s*[.;]?\s*", sentence[m.end():])):
+                continue
+            for stat in _skills(m.group(2)) or []:
+                out.append((stat, int(m.group(1)), sentence))
     return out

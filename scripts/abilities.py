@@ -360,6 +360,9 @@ MODS = {
     "dazed",
     "phase",
     "extra",
+    # Initiative modifiers (Improved Initiative): read once, when the
+    # encounter rolls initiative (initiative()); initial effects only.
+    "initiative",
     "dr",
     "concealment",
 }
@@ -433,7 +436,7 @@ skill_of = skill_check.skill_of
 
 def modifier_stat(stat):
     """Whether a mod op may name this stat."""
-    if stat in MODS:
+    if stat in MODS or stat in SPELL_STATS:
         return True
     head, dot, tail = str(stat).partition(".")
     if not dot:
@@ -442,9 +445,37 @@ def modifier_stat(stat):
         return tail == "*" or tail in SKILL_NAMES
     if head == "check":
         return tail == "*" or tail in ABILITIES
+    if head in SPELL_STATS:
+        return tail in SPELL_TAGS
     if head == "char":
         return tail in CHARACTERISTICS or tail in CHARACTERISTIC_BONUSES
     return False
+
+
+# Spellcasting modifiers (migration/SPELLCASTING.md). A spell's effects carry
+# "spell": [tags] (its class of magic, school, subschool and descriptors); a
+# caster's "spell_dc" modifiers add to the save DC of any such effect and
+# "spell_penetration" modifiers to its caster level check against spell
+# resistance (Spell Penetration, SRD 3.5 feats). "spell_dc.<tag>" and
+# "spell_penetration.<tag>" apply only to effects that carry the tag (Spell
+# Focus names a school, Draconic Power an energy descriptor). Each roll adds
+# the plain stat and every matching tagged stat, as skill modifiers add the
+# named skill and "skill.*".
+SPELL_STATS = ("spell_dc", "spell_penetration")
+SPELL_TAGS = frozenset(
+    # class of magic
+    "arcane divine psionic "
+    # schools (SRD 3.5) and psionic disciplines (Expanded Psionics Handbook)
+    "abjuration conjuration divination enchantment evocation illusion necromancy transmutation "
+    "universal clairsentience metacreativity psychokinesis psychometabolism psychoportation "
+    "telepathy "
+    # subschools
+    "calling creation healing summoning teleportation scrying charm compulsion figment glamer "
+    "pattern phantasm shadow "
+    # descriptors
+    "acid air chaotic cold darkness death earth electricity evil fear fire force good "
+    "language_dependent lawful light mind_affecting sonic water".split()
+)
 
 
 # Bonus types that add (D35E _parseChange, entity.js:340 and 344).
@@ -831,7 +862,7 @@ OPS = {
     "entangle",
 }
 COMMON = {"reflect_tag", "condition", "contexts", "op", "target", "save", "dc", "half", "sr", "cl",
-          "only", "except", "by_type"}
+          "only", "except", "by_type", "spell"}
 # Creature types: OpenTemple's MonsterCategory
 # (vendor/opentemple/Core/Systems/D20/MonsterCategory.cs:3-20), the enum its
 # spell scripts test with IsMonsterCategory (ScriptExtensions.cs:1048-1058).
@@ -955,6 +986,8 @@ EXTRA = {
     "adapt": {"group"},
     "energy": {
         "value",
+        "empower",
+        "maximize",
         "kind",
         "bypass",
         "radius",
@@ -969,8 +1002,9 @@ EXTRA = {
     "native_check": {"skill", "modifier", "effects"},
     "quick_contest": {"skill", "modifier", "resist", "resist_modifier", "effects"},
     "opposed": {"modifier", "opponent", "effects"},
-    "heal": {"value", "from_pool"},
-    "mod": {"stat", "value", "until", "turns", "stack", "group", "bonus", "dr_bypass"},
+    "heal": {"value", "from_pool", "empower", "maximize"},
+    "mod": {"stat", "value", "until", "turns", "stack", "group", "bonus", "empower", "maximize",
+            "dr_bypass"},
     "restore": {"pool", "value"},
     "profile": {
         "ability_terms",
@@ -1037,11 +1071,34 @@ def require(ok, msg):
         raise ValueError(msg)
 
 
-def amount(x):
+def amount(x, negative=False):
+    """An integer or a dice expression; ``negative`` also accepts "-NdS+K"
+    (ability damage: a mod that lowers a score by a roll)."""
     if isinstance(x, int):
         return integer(x)
-    require(isinstance(x, str) and DICE.fullmatch(x), "invalid dice " + str(x))
+    text = x[1:] if negative and isinstance(x, str) and x.startswith("-") else x
+    require(isinstance(text, str) and DICE.fullmatch(text), "invalid dice " + str(x))
     return x
+
+
+def effect_value(e):
+    """The rolled value of an effect: an int as is, else its dice. "-NdS+K"
+    rolls NdS+K and negates the total. "empower" adds half the rolled dice
+    (not the flat bonus), rounded down: PRC8's PRCMaximizeOrEmpower
+    (vendor/prc8/nwn/nwnprc/trunk/include/prc_inc_spells.nss:1918-1933).
+    "maximize" with "empower" is the dice maximum plus half the normally
+    rolled dice (SRD 3.5 Empower Spell; a maximized spell alone compiles to
+    an integer, scripts/metamagic.py)."""
+    x = e.get("value", 0)
+    if isinstance(x, int):
+        return x
+    sign = -1 if x.startswith("-") else 1
+    total, rolls, flat, sides = f.roll_dice_expr(x.lstrip("-"))
+    if e.get("empower"):
+        dice = total - flat
+        top = len(rolls) * sides if e.get("maximize") else dice
+        total = top + dice // 2 + flat
+    return sign * total
 
 
 def validate_type_filters(e, pools, depth):
@@ -1341,6 +1398,15 @@ def validate_effect(e, pools, depth=0):
         integer(e["range"], 0)
     if e.get("sr"):
         integer(e["cl"])
+    if "spell" in e:
+        require(isinstance(e["spell"], list) and len(set(e["spell"])) == len(e["spell"])
+                and all(t in SPELL_TAGS for t in e["spell"]), "invalid spell tags")
+    if "empower" in e:
+        require(e["empower"] is True and isinstance(e.get("value"), str),
+                "empower requires a dice value")
+    if "maximize" in e:
+        require(e["maximize"] is True and e.get("empower") is True,
+                "a maximized value without empower is an integer")
     if e.get("half"):
         require(
             "save" in e and op in ("heal", "mod", "restore", "energy"),
@@ -1390,7 +1456,11 @@ def validate_effect(e, pools, depth=0):
     if op == "restore":
         require(e.get("target", "self") == "self", "restore only supports own pools")
     if op in ("heal", "mod", "restore", "replace_ac", "dodge_ac", "energy"):
-        amount(e["value"])
+        amount(e["value"], negative=op == "mod")
+        # halve() floors: -7 would halve to -4, where 3.5 halves ability damage
+        # to 3. Not needed by any converted row, so refused rather than guessed.
+        require(not (e.get("half") and isinstance(e["value"], str) and e["value"].startswith("-")),
+                "half of a negative dice value (ability damage) is not supported")
     if op == "dodge_ac":
         integer(e["value"], 1)
     if op == "heal" and "from_pool" in e:
@@ -2556,8 +2626,10 @@ def unit(report):
 
 def initiative(report, unit):
     """The card's fused initiative plus an initial Dexterity change (D35E
-    entity.js:3051: init.total += modDiffs.dex)."""
-    return report["card"]["initiative"] + ability_delta(report["card"], unit["mods"], "dex")
+    entity.js:3051: init.total += modDiffs.dex) and initial "initiative"
+    modifiers (consolidated by bonus type, mod_total)."""
+    return (report["card"]["initiative"] + ability_delta(report["card"], unit["mods"], "dex")
+            + mod_total([m for m in unit["mods"] if m["stat"] == "initiative"]))
 
 
 def start(reports, seed=None):
@@ -2625,6 +2697,13 @@ class Turn:
 
     def mod(self, i, k):
         return mod_total([m for m in self.u[i]["mods"] if m["stat"] == k])
+
+    def spell_mod(self, i, e, stat):
+        """Caster i's spellcasting modifiers (SPELL_STATS) that apply to
+        effect e: the plain stat and each of the effect's spell tags."""
+        if "spell" not in e:
+            return 0
+        return self.mod(i, stat) + sum(self.mod(i, f"{stat}.{t}") for t in e["spell"])
 
     def dr(self, j):
         """j's damage reduction: the card's plus its active "dr" modifiers
@@ -3417,10 +3496,13 @@ class Turn:
             if self.mod(i, "sovereignty"):
                 x = max(x, f.roll_d20())
             sr = self.c[j].get("sr", 0)
-            self.events.append(dict(sr=sr, roll=x, cl=e["cl"]))
-            if not f.d20_success(x, x + e["cl"], sr, False):
+            penetration = self.spell_mod(i, e, "spell_penetration")
+            event = dict(sr=sr, roll=x, cl=e["cl"])
+            self.events.append(dict(event, penetration=penetration) if penetration else event)
+            if not f.d20_success(x, x + e["cl"] + penetration, sr, False):
                 return
-        saved = "save" in e and self.save(j, e["save"], e["dc"], e.get("contexts", ()))
+        saved = "save" in e and self.save(j, e["save"], e["dc"] + self.spell_mod(i, e, "spell_dc"),
+                                          e.get("contexts", ()))
         if op == "dot":
             self.afflict(i, j, e, bool(saved))
             return
@@ -3451,7 +3533,7 @@ class Turn:
             for _ in range(e["packets"]):
                 self.effect(i, packet)
             return
-        value = halve(roll(e.get("value", 0)), halved)
+        value = halve(effect_value(e), halved)
         if op in ("heal", "restore", "energy"):
             require(value >= 0, "negative restoration")
         if op == "energy":
@@ -4256,18 +4338,11 @@ class Turn:
                     face = f.roll_d20()
                     if self.mod(i, "sovereignty"):
                         face = max(face, f.roll_d20())
-                    failed = not f.d20_success(face, face + e["ray_cl"], sr, False)
-                    self.events.append(
-                        dict(
-                            actor=i,
-                            target=j,
-                            ray=True,
-                            sr=sr,
-                            roll=face,
-                            cl=e["ray_cl"],
-                            resisted=failed,
-                        )
-                    )
+                    penetration = self.spell_mod(i, e, "spell_penetration")
+                    failed = not f.d20_success(face, face + e["ray_cl"] + penetration, sr, False)
+                    event = dict(actor=i, target=j, ray=True, sr=sr, roll=face, cl=e["ray_cl"],
+                                 resisted=failed)
+                    self.events.append(dict(event, penetration=penetration) if penetration else event)
                     return failed
 
                 hooks.after_defense = resisted

@@ -86,42 +86,42 @@ be identical on the Python reference and the Rust kernel. With
 <!-- generated: python scripts/importers/codex_dnd35_items.py -->
 | Family | Distinct rows | Converted here | Kept by other_editions | Gap named |
 |---|---:|---:|---:|---:|
-| magic_item | 1449 | 277 | 10 | 1162 |
-| epic_item | 130 | 4 | 3 | 123 |
+| magic_item | 1449 | 280 | 74 | 1095 |
+| epic_item | 130 | 4 | 12 | 114 |
 
 | Rule kind | Rows |
 |---|---:|
-| weapon | 200 |
-| worn | 35 |
+| weapon | 201 |
+| worn | 36 |
 | activated | 30 |
 | property | 14 |
-| staff | 10 |
+| staff | 11 |
 
 | Gap | Rows |
 |---|---:|
-| source: no combat effect found (keyword triage) | 556 |
-| needs converter: spell effect not in a converted spell record | 155 |
-| needs primitive: skill modifier | 99 |
-| armor item (max Dex and check penalty) | 87 |
-| needs primitive: critical-hit damage rider | 55 |
-| needs primitive: damage reduction modifier | 48 |
-| needs primitive: speed modifier | 45 |
+| source: no combat effect found (keyword triage) | 544 |
+| needs converter: spell effect not in a converted spell record | 158 |
+| armor item (max Dex and check penalty) | 83 |
+| needs primitive: skill modifier | 63 |
+| needs primitive: critical-hit damage rider | 54 |
+| needs primitive: speed modifier | 43 |
+| needs primitive: damage reduction modifier | 36 |
 | needs primitive: summoned creature | 32 |
-| needs primitive: condition on the target | 26 |
-| needs primitive: line area | 25 |
+| needs primitive: line area | 24 |
 | needs primitive: ability damage or drain | 24 |
-| source: full text unreadable (OCR) | 23 |
+| needs primitive: condition on the target | 23 |
+| source: full text unreadable (OCR) | 17 |
 | needs primitive: damage to a creature that strikes the wearer | 17 |
-| needs primitive: energy resistance modifier | 17 |
-| source: no listed staff spell converts | 16 |
-| needs primitive: ability score modifier | 14 |
-| needs primitive: spell resistance modifier | 14 |
+| source: no listed staff spell converts | 15 |
+| needs primitive: energy resistance modifier | 15 |
+| needs primitive: spell resistance modifier | 13 |
+| needs primitive: ability score modifier | 10 |
 | needs primitive: modifier limited by target type or alignment | 9 |
 | source: staff caster level unreadable | 4 |
+| needs converter: item effects besides its skill bonus (if) | 2 |
+| source: row merges several items | 2 |
 | needs primitive: modifier limited by target type | 2 |
 | source: row is a fragment of another entry | 1 |
-| needs primitive: weapon property flamin | 1 |
-| needs primitive: weapon property flam ing | 1 |
-| needs primitive: Huge weapon damage scaling | 1 |
-| needs primitive: polymorph | 1 |
+| needs primitive: energy immunity and vulnerability on the wielder | 1 |
+| needs primitive: area attack swept from a weapon | 1 |
 <!-- end generated -->

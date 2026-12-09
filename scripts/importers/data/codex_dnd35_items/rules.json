@@ -67,7 +67,7 @@
   "sha256": "bbfda371317d5aa0291ee42ea7406cf74a4fc8ca280321c33f0d0a7ba1183028"
  },
  "epic_item|Epic Level Handbook|Belt of epic strength": {
-  "gap": "source: full text unreadable (OCR)",
+  "owner": "other_editions",
   "sha256": "b4090add82b6ba98fd104ab6dfeadacd677bbbfa68f4264b55732b3692b800b0"
  },
  "epic_item|Epic Level Handbook|Besiegement": {
@@ -75,7 +75,7 @@
   "sha256": "5d789ad9a33ff22cfbde98ee77932d099757a4e7210a4d228259afc5004119d8"
  },
  "epic_item|Epic Level Handbook|Boots of swiftness": {
-  "gap": "needs primitive: speed modifier",
+  "owner": "other_editions",
   "sha256": "64deb331f1309b12a0cdb4c3c71271b4a29c3a909691ca3aeb69ead6472bbd98"
  },
  "epic_item|Epic Level Handbook|Bracers of epic armor": {
@@ -83,11 +83,11 @@
   "sha256": "1e6e94809ea366464f16aa56ecb352c014bc1f3f45dbeadbf3016f31891bedcc"
  },
  "epic_item|Epic Level Handbook|Bracers of epic health": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "owner": "other_editions",
   "sha256": "13268afb35f3ad0874f23eab08c75bfed15e8fd327bc999b793dea15648a3845"
  },
  "epic_item|Epic Level Handbook|Bracers of relentless might": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "owner": "other_editions",
   "sha256": "210805021f73f83e3f9ce7fbb986fb92a7d2eb64d7c5f23f5e81276e94a7461e"
  },
  "epic_item|Epic Level Handbook|Bulwark of the great dragon": {
@@ -111,7 +111,7 @@
   "sha256": "f07bc0ff84f78c1e6cb976f55d838160f759406b285363d20ab8d103e14edd15"
  },
  "epic_item|Epic Level Handbook|Cloak of epic charisma": {
-  "gap": "source: full text unreadable (OCR)",
+  "owner": "other_editions",
   "sha256": "baae27165043f81b4d74fdc856c4e76a63adfe8ec68ae78dada094f9cc354458"
  },
  "epic_item|Epic Level Handbook|Cloak of epic resistance": {
@@ -298,7 +298,7 @@
   "sha256": "7084dc618976643b4e2cbc5a7d9e047a333b5066df362867c3631571ae1a8088"
  },
  "epic_item|Epic Level Handbook|Gloves of epic dexterity": {
-  "gap": "source: full text unreadable (OCR)",
+  "owner": "other_editions",
   "sha256": "276d1d76615c24a669d6b479ca9c2cc705fc0e4b1fef761c2072fb7564d071df"
  },
  "epic_item|Epic Level Handbook|Great invulnerability (10/+2)": {
@@ -342,7 +342,7 @@
   "sha256": "6dc2dca0ebce211741c794a40f40db398cf2ccafa9356510bfa8f1e4751f86f3"
  },
  "epic_item|Epic Level Handbook|Headband of epic intellect": {
-  "gap": "source: full text unreadable (OCR)",
+  "owner": "other_editions",
   "sha256": "06c356ffa8c273cb3ab349fbb7c6c9989773622331d8801a6ee5760a7d80b6d2"
  },
  "epic_item|Epic Level Handbook|Holy devastator": {
@@ -468,7 +468,7 @@
   "sha256": "7d956eb8116086b6d1caeba5d39fbd737e73a452a23400923af104d65bd72d8b"
  },
  "epic_item|Epic Level Handbook|Mantle of great stealth": {
-  "gap": "source: full text unreadable (OCR)",
+  "owner": "other_editions",
   "sha256": "554d298f3ff478d3a5cad8ec0c5ac88ee23f655fa71c86f32c5464b9b0a4cc0b"
  },
  "epic_item|Epic Level Handbook|Mighty disruption": {
@@ -488,7 +488,7 @@
   "sha256": "2e6ca8027a7d73a3bb379643547d7fa9aeb9379de998dd71facd0832eb6f916b"
  },
  "epic_item|Epic Level Handbook|Periapt of epic wisdom": {
-  "gap": "source: full text unreadable (OCR)",
+  "owner": "other_editions",
   "sha256": "f09221b7320d844e5f92105cf1abb6a94965d93f2be8a6393700af53eada9b7b"
  },
  "epic_item|Epic Level Handbook|Quarterstaff of alacrity": {
@@ -1440,7 +1440,7 @@
   "sha256": "4e28ede086f037b783d306d6d1547262b4b507a445d21b378e10cf3f92008347"
  },
  "magic_item|Arms and Equipment Guide|Boots of the Sea": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs converter: spell effect not in a converted spell record",
   "sha256": "00fa7facadb2893a891981111c37ce2155c7bc868c96d5af252331e42aa0932d"
  },
  "magic_item|Arms and Equipment Guide|Boots, Steadfast": {
@@ -1653,7 +1653,7 @@
   "sha256": "3091d39bfee3afbd3abc6d11accb579ff0a02ebebfd015b5db852023ee86bde1"
  },
  "magic_item|Arms and Equipment Guide|Bracers of Exit": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "owner": "other_editions",
   "sha256": "74923e8ed5521b413f40bd8041b54e8915c07bfdf8dcc9f9d1e0ffe4437bf2c0"
  },
  "magic_item|Arms and Equipment Guide|Breaking Blade": {
@@ -1919,7 +1919,7 @@
   "sha256": "9acb1669ab543db15e0dfbbe023070279cbbd2ce028bad00dd4d2239b6b37a44"
  },
  "magic_item|Arms and Equipment Guide|Clasp of the Elder": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs converter: item effects besides its skill bonus (if)",
   "sha256": "309b96b2bdcebfe4b6419becc87a098276d83dda34bea9d00d9b082ccfd72082"
  },
  "magic_item|Arms and Equipment Guide|Claws of the Leopard": {
@@ -1935,7 +1935,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "skill bonus (needs converter: item effects besides its skill bonus (vision))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -2017,7 +2019,7 @@
   "sha256": "2e4920d3395fef61f3361136d52d88e40e09e53ef1d4101f43aa7140c31280e1"
  },
  "magic_item|Arms and Equipment Guide|Commanding": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs converter: spell effect not in a converted spell record",
   "sha256": "f49dfbe3c78b7892cdee9c7c98546768d3cb004f318944ed81c594703d5ce780"
  },
  "magic_item|Arms and Equipment Guide|Construct": {
@@ -2334,7 +2336,7 @@
   "sha256": "c850857c8644fab7525bc179a3774416e1b3d795d13a97e7f5ae50fd90d9b970"
  },
  "magic_item|Arms and Equipment Guide|Desert’s Heart": {
-  "gap": "needs primitive: weapon property flamin",
+  "gap": "needs primitive: energy immunity and vulnerability on the wielder",
   "sha256": "98ea1eaf5d134a953d61dd89d3a90b3588bba1d3de5706c1c2a94794e8d49003"
  },
  "magic_item|Arms and Equipment Guide|Destruction": {
@@ -2767,7 +2769,7 @@
   "sha256": "6c0a4230890708aa3bd3314994e82a60f222c23be4e2d350712f04ba6805e3cc"
  },
  "magic_item|Arms and Equipment Guide|Everburning Chain": {
-  "gap": "needs primitive: weapon property flam ing",
+  "gap": "needs primitive: area attack swept from a weapon",
   "sha256": "fe3036c06c0693030adcc5b29c58771ce4e9a1e89d06d312c169f9064d4109b1"
  },
  "magic_item|Arms and Equipment Guide|Everfull Mug": {
@@ -4569,7 +4571,7 @@
   "sha256": "cb72d35696f678b5106fe25e73ad9040320ea6fdcb5f5a08692b22687cd2f0cc"
  },
  "magic_item|Arms and Equipment Guide|Mask of Lies": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs converter: spell effect not in a converted spell record",
   "sha256": "0027941573ae5e300fd5b304c01eb2d94d677b270674a51d5512ea892b812fb4"
  },
  "magic_item|Arms and Equipment Guide|Mask of the Feather Queen": {
@@ -4813,7 +4815,7 @@
   "sha256": "2a1a30f07e55c45742e248804f0cb070ba111d16e9b75f68cbb937b3eef6ae0d"
  },
  "magic_item|Arms and Equipment Guide|Pelt of Animal Senses": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs converter: item effects besides its skill bonus (vision)",
   "sha256": "c3320ae4820af9c031701a0ed6ff4a7152ebd1fa842105e91fb311ff87479f5d"
  },
  "magic_item|Arms and Equipment Guide|Phylactery of Change": {
@@ -5138,6 +5140,7 @@
     },
     "effects": [
      {
+      "bonus": "luck",
       "group": "d35e.divine favor.accuracy",
       "op": "mod",
       "stat": "accuracy",
@@ -5146,6 +5149,7 @@
       "value": 3
      },
      {
+      "bonus": "luck/wdamage",
       "group": "d35e.divine favor.bonus",
       "op": "mod",
       "stat": "bonus",
@@ -5750,7 +5754,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "skill bonus (needs converter: item effects besides its skill bonus (per day))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -5967,7 +5973,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "skill bonus (needs converter: item effects besides its skill bonus (attack))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -6199,7 +6207,7 @@
   "sha256": "7bd2cb1c81a61b7f98e34c44d5f250bc61ffe0be3a045cd53e851ccffa3dc760"
  },
  "magic_item|Arms and Equipment Guide|Stylus of the Masterful Hand": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs converter: item effects besides its skill bonus (command)",
   "sha256": "d888a4a5b4fb667f36bc193a9f891c6edd64a4c009357ff4cecb334fb455fff4"
  },
  "magic_item|Arms and Equipment Guide|Summoning Arrow": {
@@ -7144,7 +7152,7 @@
   "sha256": "6e637660729815f5049be839e705e7e78cfd79c6fb825e314f769b2f49e83441"
  },
  "magic_item|Arms and Equipment Guide|Whip of Obeyance": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs converter: item effects besides its skill bonus (only)",
   "sha256": "911754889c64a8c5757f12f7176eca08eda570de572e29150e6a0435335fcbb8"
  },
  "magic_item|Arms and Equipment Guide|Whirling Axe": {
@@ -7283,7 +7291,7 @@
   "sha256": "d7014cf04db14f0070e7c996e365b9756cca7f6278fa355c39350f39dbba1990"
  },
  "magic_item|Dungeon Master's Guide v3.5|Amulet of Health": {
-  "gap": "needs primitive: ability score modifier",
+  "owner": "other_editions",
   "sha256": "e8b275ce88b7957baf18d35eba91ef76a979cd109c52d36ecabad02926b7e5bb"
  },
  "magic_item|Dungeon Master's Guide v3.5|Amulet of Mighty Fists": {
@@ -7327,7 +7335,7 @@
   "sha256": "d7e78b6687c70c898b0806cf1e17e9d6d4214dd756164158f59be8976d1f4686"
  },
  "magic_item|Dungeon Master's Guide v3.5|Belt of Giant Strength": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "owner": "other_editions",
   "sha256": "66cd800f03ba8fd6c8fcb317ea4e3858c7930a2abaa38df9b411f95946e24641"
  },
  "magic_item|Dungeon Master's Guide v3.5|Belt, Monk's": {
@@ -7481,7 +7489,7 @@
   "sha256": "968213f26d57c2e29324db4fb2636c85f167824d34e84ba8bea326784975f2e2"
  },
  "magic_item|Dungeon Master's Guide v3.5|Cloak of Charisma": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "owner": "other_editions",
   "sha256": "62a8c048c40c4a1b9b83f027b3212b611cf927dc7a0962cf12184bf625580aac"
  },
  "magic_item|Dungeon Master's Guide v3.5|Cloak of Displacement, Major": {
@@ -7616,6 +7624,7 @@
     },
     "effects": [
      {
+      "bonus": "base/sac",
       "group": "d35e.shield.ac",
       "op": "mod",
       "stat": "ac",
@@ -8065,7 +8074,49 @@
   "sha256": "85a47ad5495e351aa7ab111faec175258108fb69a888f412037693f3d76d2de7"
  },
  "magic_item|Dungeon Master's Guide v3.5|Frost Brand": {
-  "gap": "needs primitive: weapon property frest",
+  "derive": {
+   "accuracy": [
+    "attack",
+    2
+   ],
+   "bonus": [
+    "damage_bonus",
+    2
+   ]
+  },
+  "enhancement": 2,
+  "kind": "weapon",
+  "omitted": [
+   "absorbs fire damage and extinguishes fires",
+   "dispels lasting fire spells (dispel check)"
+  ],
+  "params": {
+   "attack": 5,
+   "damage_bonus": 2
+  },
+  "pools": {},
+  "rules": {
+   "Frost Brand": {
+    "effects": [
+     {
+      "accuracy": "$accuracy",
+      "bonus": "$bonus",
+      "critical": 19,
+      "dice": "2d6",
+      "multiplier": 2,
+      "op": "profile",
+      "power_category": "two_hand",
+      "riders": [
+       {
+        "kind": "cold",
+        "value": "1d6"
+       }
+      ]
+     }
+    ],
+    "time": "main"
+   }
+  },
   "sha256": "023a0e406c01abf431b657e0c4786aecfe2b3a2edff84b1009973914973add69"
  },
  "magic_item|Dungeon Master's Guide v3.5|Gauntlet of Rust": {
@@ -8073,11 +8124,11 @@
   "sha256": "61bb2b7662f8d7461a03090bcd3821fce528f112e8d292eaf81ce1d391dbb86e"
  },
  "magic_item|Dungeon Master's Guide v3.5|Gauntlets of Fumbling": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "owner": "other_editions",
   "sha256": "2f67eaf7b6ecd3193599f770e79add3fe24773faed840bcead6b4ff876a1d464"
  },
  "magic_item|Dungeon Master's Guide v3.5|Gauntlets of Ogre Power": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "owner": "other_editions",
   "sha256": "5cca9f2d42a2791347557c3edb6220d1274d49bdfb71ee0f7e99a800fd28eeb8"
  },
  "magic_item|Dungeon Master's Guide v3.5|Gem of Seeing": {
@@ -8093,11 +8144,11 @@
   "sha256": "4bf1cd8a4a2b8162006dd8c55b112239529fb8af8106fd58f49d1f508d76b7d3"
  },
  "magic_item|Dungeon Master's Guide v3.5|Gloves of Dexterity": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "owner": "other_editions",
   "sha256": "68ee1fdf3b2ad9055ac37d80ebb1c039c18edc1ffe7f81cd6b4653e1cfcf8272"
  },
  "magic_item|Dungeon Master's Guide v3.5|Gloves of Swimming and Climbing": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "owner": "other_editions",
   "sha256": "54e1468bfdf4a8b86d221b70bf308af7ad992df7396603e248f88e527754bb65"
  },
  "magic_item|Dungeon Master's Guide v3.5|Goggles of Minute Seeing": {
@@ -8117,11 +8168,11 @@
   "sha256": "7531339e99d9e24a7a56b17da8f588a04e51811f189fb95dc723b55eabb2f17c"
  },
  "magic_item|Dungeon Master's Guide v3.5|Hat of Disguise": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "owner": "other_editions",
   "sha256": "e7459298c814a7abe30a5b74fc83a9767c07d9725500520ef84a1890388b913f"
  },
  "magic_item|Dungeon Master's Guide v3.5|Headband of Intellect": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "owner": "other_editions",
   "sha256": "cf9379eefc18c4db10589f4f1fd63e8aa49787ee217cc11fe640520a2a917c64"
  },
  "magic_item|Dungeon Master's Guide v3.5|Healing": {
@@ -8671,11 +8722,11 @@
   "sha256": "db5374f55bac1e82a2604583d0fb37946580d7c116ed2ee55e512605d98a6dca"
  },
  "magic_item|Dungeon Master's Guide v3.5|Robe of Blending": {
-  "gap": "needs primitive: skill modifier",
+  "owner": "other_editions",
   "sha256": "3ece44ba6a89d06f91e197a41b3b530671c8c4ff35eda676b62dc28ad4767c82"
  },
  "magic_item|Dungeon Master's Guide v3.5|Robe of Eyes": {
-  "gap": "needs primitive: condition on the target",
+  "owner": "other_editions",
   "sha256": "feaa98672e8037b39230a73895825bd62b50050a268aec06f8ebd7db09ce77b7"
  },
  "magic_item|Dungeon Master's Guide v3.5|Robe of Powerlessness": {
@@ -9189,7 +9240,64 @@
   "sha256": "11bb89bcf2b7730de5daa12f8894bad34ee98c3a14f29c4ce8ffff06294d0e7a"
  },
  "magic_item|Dungeon Master's Guide v3.5|Transmutation": {
-  "gap": "source: no listed staff spell converts",
+  "caster_level": 13,
+  "derive": {},
+  "kind": "staff",
+  "omitted": [
+   "Expeditious retreat (speed modifier)",
+   "Blink (buff without changes)",
+   "Baleful polymorph (source: effect only in description)",
+   "Disintegrate (physical damage from a spell)",
+   "staff charges: 50 (DMG staff rule); the sheet tracks recharging",
+   "activating a staff provokes attacks of opportunity (the engine's provoking-magic rule needs casting data a staff does not have)"
+  ],
+  "params": {},
+  "pools": {
+   "cx_transmutation": {
+    "max": 50,
+    "reset": "manual"
+   }
+  },
+  "rules": {
+   "Alter Self": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_transmutation": 1
+    },
+    "effects": [
+     {
+      "bonus": "temporary",
+      "group": "d35e.alter self.skill.disguise",
+      "op": "mod",
+      "stat": "skill.disguise",
+      "turns": 1300,
+      "until": "end",
+      "value": 10
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   },
+   "Polymorph": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_transmutation": 2
+    },
+    "effects": [
+     {
+      "bonus": "temporary",
+      "group": "d35e.polymorph.skill.disguise",
+      "op": "mod",
+      "stat": "skill.disguise",
+      "turns": 130,
+      "until": "end",
+      "value": 10
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "ed4a26288b73f5dd4efa39670396c54823fce51cfe4d90a3be08bc086bc3f2fa"
  },
  "magic_item|Dungeon Master's Guide v3.5|Trident of Fish Command": {
@@ -9342,6 +9450,7 @@
     },
     "effects": [
      {
+      "bonus": "enh/nac",
       "group": "d35e.barkskin.ac",
       "op": "mod",
       "stat": "ac",
@@ -9541,7 +9650,7 @@
   "sha256": "15b2861bb77ebf922ffa5c1bd8cb34a6d5eb9e5b0b57d8c8c9d4b539ee096d0e"
  },
  "magic_item|Magic Item Compendium|Arcane Thieves’ Tools": {
-  "gap": "needs primitive: skill modifier",
+  "owner": "other_editions",
   "sha256": "c3d09e0ff8032126bafcadd1430af7aa585197ddde038458d6006141d886f8c3"
  },
  "magic_item|Magic Item Compendium|Arcanist’S Gloves": {
@@ -9710,7 +9819,7 @@
   "sha256": "e78cc80720c12c15a1c87279e08610d76ab1eb831828114cb2c8778a038a96e4"
  },
  "magic_item|Magic Item Compendium|Badge Of The Svirfneblin": {
-  "gap": "needs primitive: skill modifier",
+  "owner": "other_editions",
   "sha256": "e0052795b4f3b185e6e0a9cea955a5765237319b71b1c08f7dda50534f0915ec"
  },
  "magic_item|Magic Item Compendium|Badge Of Valor": {
@@ -9784,15 +9893,51 @@
   "sha256": "b91c859bbdb8bfebbb19e8338ea6a83844d5d5216b91badb2c51a17463590a24"
  },
  "magic_item|Magic Item Compendium|Balance": {
-  "gap": "armor item (max Dex and check penalty)",
+  "owner": "other_editions",
   "sha256": "d3e7ed05239e0ef7ed2b11b4ab61fbe094dd0d86982ad6eb38077e6baea2fbe6"
  },
  "magic_item|Magic Item Compendium|Balance, Greater": {
-  "gap": "needs primitive: skill modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Balance, Greater": {
+    "effects": [
+     {
+      "group": "cx.balance_greater.skill.balance",
+      "op": "mod",
+      "stat": "skill.balance",
+      "until": "encounter",
+      "value": 15
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "dbd9e78272d9a9189698bebf3b1d644cdaaa15ad69f39d161ccbd08702323d2d"
  },
  "magic_item|Magic Item Compendium|Balance, Improved": {
-  "gap": "needs primitive: skill modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Balance, Improved": {
+    "effects": [
+     {
+      "group": "cx.balance_improved.skill.balance",
+      "op": "mod",
+      "stat": "skill.balance",
+      "until": "encounter",
+      "value": 10
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "8d14fa35c58bf60752368cbcd0a102661349093957934563bd89fbeaa338c46b"
  },
  "magic_item|Magic Item Compendium|Bands Of Blood Rage": {
@@ -9876,27 +10021,7 @@
   "sha256": "d94d044759c1150214aa554ef6ee7fe919d1c259fbda96d8155b9f8d91d3e2a8"
  },
  "magic_item|Magic Item Compendium|Belt Of Priestly Might": {
-  "derive": {},
-  "kind": "worn",
-  "omitted": [
-   "+2 enhancement bonus to Strength (needs primitive: ability score modifier)"
-  ],
-  "params": {},
-  "pools": {},
-  "rules": {
-   "Belt Of Priestly Might": {
-    "effects": [
-     {
-      "group": "cx.belt_of_priestly_might.ac",
-      "op": "mod",
-      "stat": "ac",
-      "until": "encounter",
-      "value": 1
-     }
-    ],
-    "time": "initial"
-   }
-  },
+  "owner": "other_editions",
   "sha256": "e6a0234d8f587f3633bea0e15186c9de5cbb9b33b214d6a5e5505ba45c0d2c95"
  },
  "magic_item|Magic Item Compendium|Belt Of The Champion": {
@@ -10064,7 +10189,7 @@
   "sha256": "bbaa2891e01673271a2a25a70edfe651119208e5f6ba645287480ed2e2b841c3"
  },
  "magic_item|Magic Item Compendium|Blood Claw Choker": {
-  "gap": "needs primitive: ability score modifier",
+  "owner": "other_editions",
   "sha256": "cc7d6e8824456958091adbe0093464debfea862a99b5b93c6d35ff41dac7b921"
  },
  "magic_item|Magic Item Compendium|Bloodfeeding": {
@@ -10076,7 +10201,7 @@
   "sha256": "2c7ca8542299275be296da74f8bd37fc4b95abd5a7f48fe2633335522cd6ee8e"
  },
  "magic_item|Magic Item Compendium|Blueshine": {
-  "gap": "needs primitive: skill modifier",
+  "owner": "other_editions",
   "sha256": "7c9ea442c7f3cf395ff843c71fd16713cb41b12a0642984d3aee9487cc7f6da5"
  },
  "magic_item|Magic Item Compendium|Blurring": {
@@ -10141,7 +10266,7 @@
   "sha256": "2e04f49d58e9eb53f25479f332bb107164201723a1a0fe5cb9d1df478117d048"
  },
  "magic_item|Magic Item Compendium|Boots Of Dragonstriding": {
-  "gap": "needs primitive: speed modifier",
+  "owner": "other_editions",
   "sha256": "9e1c53f58b629a3e8ad0595bcf05c840917f487863ff2c1f5ff2475e0c6a4eae"
  },
  "magic_item|Magic Item Compendium|Boots Of Jumping": {
@@ -10405,7 +10530,7 @@
   "sha256": "60f94e330af3e5830e65b2300012dc90e73975695f559c8f4fd1e0b80bfec946"
  },
  "magic_item|Magic Item Compendium|Buoyant": {
-  "gap": "armor item (max Dex and check penalty)",
+  "owner": "other_editions",
   "sha256": "e8b09fbae9d3287ff35ad424e8407ae242427f5bb9adb766fd6dc5a3078cbd6c"
  },
  "magic_item|Magic Item Compendium|Burning Veil": {
@@ -10433,7 +10558,7 @@
   "sha256": "25456969432b9b3f23e5a37e23a62bf5825486601e5ce60c376159a1c6b81a5d"
  },
  "magic_item|Magic Item Compendium|Cannith Goggles": {
-  "gap": "needs primitive: skill modifier",
+  "owner": "other_editions",
   "sha256": "364a9ced1fbba4165687a14f068a24272245621737975d0dba6334383f741f2c"
  },
  "magic_item|Magic Item Compendium|Cape Of The Viper": {
@@ -10565,7 +10690,7 @@
   "sha256": "b542735d868e14b64be6fc4b005005d00c2e11739c028329519ef359c33ff22f"
  },
  "magic_item|Magic Item Compendium|Circlet Of Mages": {
-  "gap": "needs primitive: skill modifier",
+  "owner": "other_editions",
   "sha256": "bb2f8f984c462914c610013db62385a4bd51b4082adc7ed5c18184bd774dffab"
  },
  "magic_item|Magic Item Compendium|Circlet Of Rapid Casting": {
@@ -10697,7 +10822,7 @@
   "sha256": "3e8dc2d597256446187aeebf3bd6e904e47f4bb607aff07abc6661c3ee50d82b"
  },
  "magic_item|Magic Item Compendium|Cloak Of Stone": {
-  "gap": "needs primitive: skill modifier",
+  "owner": "other_editions",
   "sha256": "7b8fbfa985a8c7c7c080a6e72a56d77ecd7b55ad3b968d8a89a58c0625baadf7"
  },
  "magic_item|Magic Item Compendium|Cloak Of The Salamander": {
@@ -10757,7 +10882,7 @@
   "sha256": "6cc6f799c735b213bbd4d9ada28f307eb5f0bcf8865d1dde9783e2b9aa5ab079"
  },
  "magic_item|Magic Item Compendium|Commander": {
-  "gap": "armor item (max Dex and check penalty)",
+  "owner": "other_editions",
   "sha256": "dfcc47dbf79b3ee47e56a37ddbdfc20a6f63d6fa2e8b100cfb2022f4350a0645"
  },
  "magic_item|Magic Item Compendium|Conduit Rod": {
@@ -10773,7 +10898,7 @@
   "sha256": "fd075ce283a56302e9c8a03fd548fae808d0c724746fc21a3851440f124a2bc6"
  },
  "magic_item|Magic Item Compendium|Cord Of Favor": {
-  "gap": "needs primitive: skill modifier",
+  "owner": "other_editions",
   "sha256": "6e5c54c29ff3a1921a13f98d46ca99e5d47b07b8eb01679ec76a6fc75830ab9c"
  },
  "magic_item|Magic Item Compendium|Cornucopia Of The Needful": {
@@ -10821,7 +10946,7 @@
   "sha256": "ab09315fbcdb4a2380f1501556e22acb013b46718e7a9a91bfaf1fb4eea1e7e1"
  },
  "magic_item|Magic Item Compendium|Crown Of Flames": {
-  "gap": "needs primitive: ability score modifier",
+  "owner": "other_editions",
   "sha256": "885f59219104beccfe1a9da9fd5823ce32f2020c08af07034861fad79769d2e6"
  },
  "magic_item|Magic Item Compendium|Crystal Anchor Of": {
@@ -10833,19 +10958,19 @@
   "sha256": "bf2bd94cfa5eaf3797044f5af4d66ab13467834cb9c233cdadede50b465dc201"
  },
  "magic_item|Magic Item Compendium|Crystal Mask Of Detection": {
-  "gap": "needs primitive: skill modifier",
+  "owner": "other_editions",
   "sha256": "dc3568b2903901872d3a867bc0ff106167e1679a007dce8d73f474ec62795bc2"
  },
  "magic_item|Magic Item Compendium|Crystal Mask Of Discernment": {
-  "gap": "needs primitive: skill modifier",
+  "owner": "other_editions",
   "sha256": "350be04c5f2b84561658f55b32d21b5f0c67a99d00b94601f9c46ec96e62b287"
  },
  "magic_item|Magic Item Compendium|Crystal Mask Of Dread": {
-  "gap": "needs primitive: skill modifier",
+  "owner": "other_editions",
   "sha256": "7e34f96df98c55e4b1038f32fbd0700a2494d8cfe134910c5c5fe3dfc38e886e"
  },
  "magic_item|Magic Item Compendium|Crystal Mask Of Insight": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "owner": "other_editions",
   "sha256": "d22c07a8749a6471d5843ab6cd8555150c2b81980308134f01ae1244af062de1"
  },
  "magic_item|Magic Item Compendium|Crystal Mask Of Knowledge": {
@@ -10857,7 +10982,7 @@
   "sha256": "e2eebfd28c32894dfb45ab1108222de262271730c284b815fceae20d0f32acdb"
  },
  "magic_item|Magic Item Compendium|Crystal Mask Of Psionic Craft": {
-  "gap": "needs primitive: skill modifier",
+  "owner": "other_editions",
   "sha256": "9feaba52d22421338daa3763114ef1e0e6378ca25dbfa369e11b2541733f555b"
  },
  "magic_item|Magic Item Compendium|Crystal Mask Of Visual Insight": {
@@ -11146,7 +11271,7 @@
   "sha256": "23b5d77ce449b15ee50d4791e57dc1aaa17a055758578ee82c6512b71afca070"
  },
  "magic_item|Magic Item Compendium|Dimension Stride Boots": {
-  "gap": "needs primitive: line area",
+  "owner": "other_editions",
   "sha256": "46f3c72c4160f8c82134d047bfaafa88ff401bd1e0b737662ded485da2180d46"
  },
  "magic_item|Magic Item Compendium|Disarming": {
@@ -11255,7 +11380,7 @@
   "sha256": "2a05ea53836684f4f824c4c3d7592e6cbde5b6e470cd1516ede4b43340a26b0e"
  },
  "magic_item|Magic Item Compendium|Dragonfang Gauntlets": {
-  "gap": "needs primitive: ability score modifier",
+  "owner": "other_editions",
   "sha256": "ef5dcfe325cbc36cc964d88a964465cde63c11fdb85f9b266008d9ec0497eb58"
  },
  "magic_item|Magic Item Compendium|Dragonhunter": {
@@ -11271,7 +11396,7 @@
   "sha256": "cec2b82dcdca2f60aeda6b86800b0f04c85aa53d99039ff7248d8fe87c5ad5c8"
  },
  "magic_item|Magic Item Compendium|Dragon’S-Eye Amulet": {
-  "gap": "needs primitive: skill modifier",
+  "owner": "other_editions",
   "sha256": "415518eaa027ebcdc0e7617be5390fc8b6497e6bcf094b516498298ef053cbd6"
  },
  "magic_item|Magic Item Compendium|Dreaming Blindfold": {
@@ -11532,7 +11657,7 @@
   "sha256": "73e5fd68be2e1b9c99c9dd6064c0d99b452312f972de0cea32c14e7ffcefeaa4"
  },
  "magic_item|Magic Item Compendium|Eyes Of Expanded Vision": {
-  "gap": "needs primitive: skill modifier",
+  "owner": "other_editions",
   "sha256": "099d1e2f82ab24d457675fef973d118438d611af927e154cff2b796652898598"
  },
  "magic_item|Magic Item Compendium|Eyes Of Power Leech": {
@@ -11544,7 +11669,7 @@
   "sha256": "0d6ec3108f5c2c99c2a6106dd090cc3976f2a74c9092c18ed11ef135ce9d2850"
  },
  "magic_item|Magic Item Compendium|Eyes Of Truth": {
-  "gap": "needs primitive: skill modifier",
+  "owner": "other_editions",
   "sha256": "84dedaf06991c7971067596bfedbd3a9dccecc50a1008263e23962828bb223ec"
  },
  "magic_item|Magic Item Compendium|Fanged Mask": {
@@ -11743,7 +11868,7 @@
   "sha256": "fab0fdb40d7d3b438f55877d73fd4681a661c1ee91ffb563156f346ac5df3d4a"
  },
  "magic_item|Magic Item Compendium|Gauntlets Of Destruction": {
-  "gap": "armor item (max Dex and check penalty)",
+  "owner": "other_editions",
   "sha256": "245d4808a1fbb179ab648ebd834f044f8343a67d94a5562c9d142f321eb9687f"
  },
  "magic_item|Magic Item Compendium|Gauntlets Of Eldritch Energy": {
@@ -12111,7 +12236,7 @@
   "sha256": "cd091f70b0d16f561501b8dd3fa8433fc9146bca8b72c2c009ba981b8b1bfdc4"
  },
  "magic_item|Magic Item Compendium|Goggles Of Draconic Vision": {
-  "gap": "needs primitive: condition on the target",
+  "owner": "other_editions",
   "sha256": "09881ebefeef551ab57cd5e0c37940ae3f4148319f9fbea72ebdb08c9f0cf88d"
  },
  "magic_item|Magic Item Compendium|Goggles Of Foefinding": {
@@ -12135,7 +12260,7 @@
   "sha256": "7ac8fa5cfeada585453e8d82c1cd935a4e71937ab5ddc0643a0c2f21b7fc0448"
  },
  "magic_item|Magic Item Compendium|Greater Piwafwi": {
-  "gap": "needs primitive: energy resistance modifier",
+  "owner": "other_editions",
   "sha256": "a5fdf514b41ac4db5a1942f6ffc21681b5b7f3222e545b6c7b8bb882c70a02b2"
  },
  "magic_item|Magic Item Compendium|Greatreach Bracers": {
@@ -12183,7 +12308,7 @@
   "sha256": "ef16a7347c9ee5ba71c0d4a164717eb51da73c5009ce060e6b6c4e69c57c140b"
  },
  "magic_item|Magic Item Compendium|Hand Of The Oak Father Hat Of Anonymity Headband Of Conscious Effort": {
-  "gap": "needs primitive: energy resistance modifier",
+  "gap": "source: row merges several items",
   "sha256": "99310a054eecff10ccf1f327c143a1c4a09da4cd7cda9bd7a964e3822879b2a6"
  },
  "magic_item|Magic Item Compendium|Harmonizing": {
@@ -12235,7 +12360,7 @@
   "sha256": "965301674f1a48a09b6791d3ad144725c19f63294fec85f06977acccbdd25176"
  },
  "magic_item|Magic Item Compendium|Healing Belt": {
-  "gap": "needs primitive: skill modifier",
+  "owner": "other_editions",
   "sha256": "8842c8e2f491863d17082bd13076902716b3a321a250cbc790b24c5aea3868c7"
  },
  "magic_item|Magic Item Compendium|Healing Salve": {
@@ -12363,7 +12488,7 @@
   "sha256": "592a867cf6d7739c36119bf123a0fa25353c0876b10037739e53dd8d2198ba7b"
  },
  "magic_item|Magic Item Compendium|Helm Of The Hunter": {
-  "gap": "source: full text runs into another entry",
+  "owner": "other_editions",
   "sha256": "f03993add8a6e447cf4a0d7df9efb7ac46488d159939e88ffca4a6cd44a80a02"
  },
  "magic_item|Magic Item Compendium|Helm Of The Purple Plume": {
@@ -12626,7 +12751,7 @@
   "sha256": "218e5e159edcd6d7679057b6fdc14912749c41a8499696f49587e5d581d05074"
  },
  "magic_item|Magic Item Compendium|Lockpicking Ring": {
-  "gap": "needs primitive: skill modifier",
+  "owner": "other_editions",
   "sha256": "acba0f43340c4b9547b3c157172b960c2fe42e6e53b7950e7048a3fbef38960f"
  },
  "magic_item|Magic Item Compendium|Lore Gem": {
@@ -12741,7 +12866,7 @@
   "sha256": "bebbeeee34cc1b4f33b49ae7b5b8dda65a2753ba6ae4478a2baeb76213f987da"
  },
  "magic_item|Magic Item Compendium|Mantle Of The Predator": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs converter: item effects besides its skill bonus (extra)",
   "sha256": "e29345443685334022baa56811342d054bff1fa27ad903825f55737219c935a1"
  },
  "magic_item|Magic Item Compendium|Map Of Unseen Lands": {
@@ -12749,11 +12874,11 @@
   "sha256": "dd4c4d4dc4b5016b2b16803977c08530a82f3a520c2b2169cd1bf6e9d157fae5"
  },
  "magic_item|Magic Item Compendium|Mask Of Lies": {
-  "gap": "needs primitive: spell resistance modifier",
+  "owner": "other_editions",
   "sha256": "7bfcf31761f0ded4124c46efddf4e1da91be3ff29c5c6381cdda02eae66652de"
  },
  "magic_item|Magic Item Compendium|Mask Of Mastery": {
-  "gap": "needs primitive: skill modifier",
+  "owner": "other_editions",
   "sha256": "d22211c47a05df460f6b01af6e087e9ae1f750ac8e011e237954c7643db9106e"
  },
  "magic_item|Magic Item Compendium|Mask Of Silent Trickery": {
@@ -12773,7 +12898,7 @@
   "sha256": "5cced33dde933003045a3c0db98d7856c952c324452a237db01273216aa0f9de"
  },
  "magic_item|Magic Item Compendium|Medal Of Gallantry": {
-  "gap": "needs primitive: skill modifier",
+  "owner": "other_editions",
   "sha256": "7720bd98f7c901c025d96cb566d0a058b00ea9e896664c583a19c07953707921"
  },
  "magic_item|Magic Item Compendium|Medal Of Steadfast Honor": {
@@ -12890,11 +13015,11 @@
   "sha256": "6eefc122e473dc8338183e9c81e47f0da2fc0a4a0178903620a3c91bf8579da8"
  },
  "magic_item|Magic Item Compendium|Monocle Of Perusal": {
-  "gap": "needs primitive: skill modifier",
+  "owner": "other_editions",
   "sha256": "72846f2c2105c2e4425df76c7d522231c4aec25d454c4e37b779becb1c1f5366"
  },
  "magic_item|Magic Item Compendium|Moonstone Mask": {
-  "gap": "needs primitive: skill modifier",
+  "owner": "other_editions",
   "sha256": "08ec244d002e0d7824413f01b8b7a456e67234b3dd4f290816f07eefc907b25f"
  },
  "magic_item|Magic Item Compendium|Morningstar Of The Many": {
@@ -12983,7 +13108,7 @@
   "kind": "worn",
   "omitted": [
    "the +1 leather armor itself (armor item: max Dex and check penalty)",
-   "skill bonuses and activated powers"
+   "activated powers (Wisdom, Spot in shadowy illumination, flight)"
   ],
   "params": {},
   "pools": {},
@@ -12991,11 +13116,18 @@
    "Owlfeather Armor": {
     "effects": [
      {
-      "group": "cx.owlfeather_armor.ref",
+      "group": "cx.owlfeather_armor.skill.listen",
       "op": "mod",
-      "stat": "ref",
+      "stat": "skill.listen",
       "until": "encounter",
-      "value": 1
+      "value": 2
+     },
+     {
+      "group": "cx.owlfeather_armor.skill.move_silently",
+      "op": "mod",
+      "stat": "skill.move_silently",
+      "until": "encounter",
+      "value": 2
      }
     ],
     "time": "initial"
@@ -13301,7 +13433,7 @@
   "sha256": "d1be5d918d805fb9af5a0d545d16909da88673d5db0bc4e1bd9393679b90e0a7"
  },
  "magic_item|Magic Item Compendium|Raptor’S Mask": {
-  "gap": "needs primitive: condition on the target",
+  "owner": "other_editions",
   "sha256": "c8aff6a3d6fe536afa243fb6d24cc755e86bbd447e5afc102251d0a800b44b46"
  },
  "magic_item|Magic Item Compendium|Reach Gauntlets": {
@@ -13550,7 +13682,25 @@
   "sha256": "48be7efe100d8c22970cda0e7e4209f4fff57e1b8c1e3a87b1518b0b67812071"
  },
  "magic_item|Magic Item Compendium|Ring Of Self-Suf Ficiency": {
-  "gap": "needs primitive: skill modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Ring Of Self-Suf Ficiency": {
+    "effects": [
+     {
+      "group": "cx.ring_of_self_suf_ficiency.skill.autohypnosis",
+      "op": "mod",
+      "stat": "skill.autohypnosis",
+      "until": "encounter",
+      "value": 10
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "21eef8abd3242b98c42ad0046ecff436fc9f1e9a0d6e15abe8ce58bb7ac5e1cb"
  },
  "magic_item|Magic Item Compendium|Ring Of Silent Spells": {
@@ -13750,7 +13900,7 @@
   "sha256": "be58a27e1fd7150f3612405246add83752f7ced220a73435383e92d08cba28b6"
  },
  "magic_item|Magic Item Compendium|Rod Of Cats": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs converter: item effects besides its skill bonus (if)",
   "sha256": "31fc12c1c563ddc826ee4c9f8a27234454affb74cd7163267832898cdf9c77b1"
  },
  "magic_item|Magic Item Compendium|Rod Of Celestial Might": {
@@ -14071,27 +14221,7 @@
   "sha256": "1bc969d1d4ad2ffc3b8c3194f309288396c62e724729de23cdb8a208d47d2058"
  },
  "magic_item|Magic Item Compendium|Rogue’S Vest": {
-  "derive": {},
-  "kind": "worn",
-  "omitted": [
-   "Hide and Move Silently bonus (skill modifier)"
-  ],
-  "params": {},
-  "pools": {},
-  "rules": {
-   "Rogue’S Vest": {
-    "effects": [
-     {
-      "group": "cx.rogue_s_vest.ref",
-      "op": "mod",
-      "stat": "ref",
-      "until": "encounter",
-      "value": 2
-     }
-    ],
-    "time": "initial"
-   }
-  },
+  "owner": "other_editions",
   "sha256": "7ee3de280ee813fc9ee19de708790946ce56ea5bd8441ebedeb216a2aa629960"
  },
  "magic_item|Magic Item Compendium|Rope Of Climbing, Superior": {
@@ -14302,7 +14432,7 @@
   "sha256": "32b05a74d536d3dc127e88c4c757a38dc1afcd7c8ae64abdada1914766eb1b06"
  },
  "magic_item|Magic Item Compendium|Sandals Of Springing": {
-  "gap": "needs primitive: skill modifier",
+  "owner": "other_editions",
   "sha256": "c59e606eeea393f54338fc69ee3556ddef4d3250471211588aca6e3d9a82c98b"
  },
  "magic_item|Magic Item Compendium|Sandals Of Sprinting": {
@@ -14371,7 +14501,7 @@
   "sha256": "6879c48dea3121abf412f7d76bb03d4b6768a59c3eb33c69f3f1a5a985890a6f"
  },
  "magic_item|Magic Item Compendium|Scout’S Headband": {
-  "gap": "needs primitive: skill modifier",
+  "owner": "other_editions",
   "sha256": "d72ff3f18a5b008ab23c2b282822b4821473b0f8df16a6def0a02e7dc77e6cbf"
  },
  "magic_item|Magic Item Compendium|Screaming": {
@@ -14512,39 +14642,39 @@
   "sha256": "3ea2cd9e4b6058d59b1221eb0272c24af55a42563bb2f5ec774736b826b16b7a"
  },
  "magic_item|Magic Item Compendium|Shirt Of Angels": {
-  "gap": "needs primitive: damage reduction modifier",
+  "owner": "other_editions",
   "sha256": "f447321df32f8e1dad14110af6bd48720e8cd69bda474d522b147c146a940de5"
  },
  "magic_item|Magic Item Compendium|Shirt Of Bone": {
-  "gap": "needs primitive: damage reduction modifier",
+  "owner": "other_editions",
   "sha256": "340551d239cce7196aea61fc200ab617a632e15ab00be27871f4445b7cb8412c"
  },
  "magic_item|Magic Item Compendium|Shirt Of Chains": {
-  "gap": "needs primitive: damage reduction modifier",
+  "owner": "other_editions",
   "sha256": "b6067466421e1b9932d67b2bfac6e00e20814c45cc8f8b83c29ac389a6e6b56b"
  },
  "magic_item|Magic Item Compendium|Shirt Of Demonskin": {
-  "gap": "needs primitive: damage reduction modifier",
+  "owner": "other_editions",
   "sha256": "70c1d99507d6c5a198d31ee27dafc0011475078f120ab579967a3a680dc21868"
  },
  "magic_item|Magic Item Compendium|Shirt Of Ironskin": {
-  "gap": "needs primitive: damage reduction modifier",
+  "owner": "other_editions",
   "sha256": "d4740fe21de8150ce8750af4715b0ff3fca2d30db5bc332fe2d2c01f30537c8c"
  },
  "magic_item|Magic Item Compendium|Shirt Of Resilience": {
-  "gap": "needs primitive: damage reduction modifier",
+  "owner": "other_editions",
   "sha256": "fcec6da626c67f28d7e68643caee5b8e0073cca9ab2be3c3d098f68a687dfa69"
  },
  "magic_item|Magic Item Compendium|Shirt Of Slaadskin": {
-  "gap": "needs primitive: damage reduction modifier",
+  "owner": "other_editions",
   "sha256": "f24a275baec3cf8699ca2122d34b337ee1a492e9a2cd6b3baae712ff88317277"
  },
  "magic_item|Magic Item Compendium|Shirt Of The Fey": {
-  "gap": "needs primitive: damage reduction modifier",
+  "owner": "other_editions",
   "sha256": "b1393bc6d2cdf19b2bc3360cd92327ed5103f5f57cf2dc03f77e68c2a908ceae"
  },
  "magic_item|Magic Item Compendium|Shirt Of The Inevitable": {
-  "gap": "needs primitive: damage reduction modifier",
+  "owner": "other_editions",
   "sha256": "fe43d4d3123dda8a123eb291bfac2247990c11707850cb6ee31f5f9b047ca0fb"
  },
  "magic_item|Magic Item Compendium|Shirt Of The Leech": {
@@ -14552,11 +14682,11 @@
   "sha256": "f8bb177d28638b5c719d2c13ec46709085367dbb210833abcbf24195beed0aa5"
  },
  "magic_item|Magic Item Compendium|Shirt Of The Moon": {
-  "gap": "needs primitive: damage reduction modifier",
+  "owner": "other_editions",
   "sha256": "e8479df73ba5e33bd1fca35e4b8d2cce6932a75bc74028011610870115bd1929"
  },
  "magic_item|Magic Item Compendium|Shirt Of The Treant": {
-  "gap": "needs primitive: damage reduction modifier",
+  "owner": "other_editions",
   "sha256": "26f764d76642a5ba2c1d67db270390f26b46f2d41ea39422e63290c430e6fc74"
  },
  "magic_item|Magic Item Compendium|Shirt Of Wraith Stalking": {
@@ -14564,7 +14694,7 @@
   "sha256": "8ad5fc73d233e9828b8b6cfe1525cb7e13c7234ba4f16e2e2ea8774ae3986c15"
  },
  "magic_item|Magic Item Compendium|Shroud Of Scales": {
-  "gap": "needs primitive: damage reduction modifier",
+  "owner": "other_editions",
   "sha256": "7dc08571aa0f0b5d174bca775aaee17c80b509ac12cd3d100f0bf7beae222429"
  },
  "magic_item|Magic Item Compendium|Silkslick Belt": {
@@ -15173,7 +15303,7 @@
   "sha256": "b770f40c91fe1609278ead81a52365d0c5d7595611a0dad415a823f01bde6cd8"
  },
  "magic_item|Magic Item Compendium|Tabard Of The Great Crusade": {
-  "gap": "needs primitive: critical-hit damage rider",
+  "gap": "source: row merges several items",
   "sha256": "00c259f5a9c3caea7ca354cb15e7047ffa1f5b5f1d89aa1dcfe9f9fc18dc4be7"
  },
  "magic_item|Magic Item Compendium|Talisman Of The Disk": {
@@ -15424,7 +15554,7 @@
   "sha256": "35b0a810361692b5d7b1c175d587fe6277585802075e7c36b68cc4b692919b41"
  },
  "magic_item|Magic Item Compendium|Tunic Of Steady Spellcasting": {
-  "gap": "needs primitive: skill modifier",
+  "owner": "other_editions",
   "sha256": "4ff31c8b51bcbdda10d5de6b718c7ff83d4a1d0700a9ebab59d0228f7d930cd8"
  },
  "magic_item|Magic Item Compendium|Turquoise Veil": {

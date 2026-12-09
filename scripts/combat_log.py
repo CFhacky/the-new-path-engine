@@ -415,7 +415,8 @@ def line(trace, entry, bound=None):
         why = f" ({e['reason']})" if e.get("reason") else ""
         return f"{name(trace, e.get('actor'))}'s {e['cancelled']} is lost{why}"
     if "sr" in e and "roll" in e:
-        return f"Spell resistance {e['sr']}: caster level check {e['roll']}+{e.get('cl')}"
+        pen = f"+{e['penetration']} (spell penetration)" if e.get("penetration") else ""
+        return f"Spell resistance {e['sr']}: caster level check {e['roll']}+{e.get('cl')}{pen}"
     keys = [k for k in e if k not in ("actor",)]
     return f"{name(trace, e.get('actor'))}: " + ", ".join(f"{k} {e[k]}" for k in keys[:3])
 

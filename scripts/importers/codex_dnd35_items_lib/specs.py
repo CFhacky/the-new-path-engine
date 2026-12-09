@@ -16,6 +16,8 @@ Entry fields (all optional):
                 uses (per day) or charges (no reset), time, effects, and
                 optional when / free
     staff:    True: compile the row's "<spell> (N charges[, DC N])" list
+    ocr:      [(misread, reading)] corrections to the staff list, checked
+              against the alternate DMG scan in I:/Sourcebooks
     omit:     [text] what the row states that the rules leave out, and why
     gap:      the reason the row does not convert (overrides everything)
 """
@@ -137,8 +139,11 @@ SPECS = {
                                                    "energy resistance modifier)"]),
     MIC + "Belt Of Priestly Might": dict(omit=["+2 enhancement bonus to Strength (needs "
                                                "primitive: ability score modifier)"]),
-    MIC + "Owlfeather Armor": dict(omit=["the +1 leather armor itself (armor item: max Dex and "
-                                         "check penalty)", "skill bonuses and activated powers"]),
+    # The row runs on into Serpent Armor, whose Reflex bonus is not this item's.
+    MIC + "Owlfeather Armor": dict(worn=[("skill.listen", 2), ("skill.move_silently", 2)],
+                                   omit=["the +1 leather armor itself (armor item: max Dex and "
+                                         "check penalty)", "activated powers (Wisdom, Spot "
+                                         "in shadowy illumination, flight)"]),
     MIC + "Rogue’S Vest": dict(omit=["Hide and Move Silently bonus (skill modifier)"]),
     MIC + "Beetle Elixir": dict(omit=["darkvision"]),
     MIC + "Electric Eel Elixir": dict(omit=["the once-only electric touch"]),
@@ -146,6 +151,11 @@ SPECS = {
     MIC + "Rhino Elixir": dict(omit=["melee damage bonus and charge benefits (damage modifier "
                                      "limited by attack type)"]),
     MIC + "Cloak Of Battle": dict(omit=["disarm attempt by the cloak"]),
+    # Codex rows whose text runs several items together: the reader's bonus
+    # belongs to a neighbouring item.
+    MIC + "Hand Of The Oak Father Hat Of Anonymity Headband Of Conscious Effort": dict(
+        worn=False, gap="source: row merges several items"),
+    MIC + "Tabard Of The Great Crusade": dict(worn=False, gap="source: row merges several items"),
     MIC + "Brute Ring": dict(worn=False, gap="needs primitive: bull rush check modifier"),
     MIC + "Crystal Mask Of Languages": dict(worn=False, gap="source: no combat effect"),
     MIC + "Hair Shirt Of Suffering": dict(omit=["the rest of the shirt's effect"]),
@@ -172,7 +182,10 @@ SPECS = {
               "spiked shield bash"]),
     DMG + "Flame Tongue": dict(powers={"Fiery Ray": touch("4d6", "fire", uses=1, ranged=30)}),
     DMG + "Frost Brand": dict(weapon=dict(properties=["frost"]),
-                              omit=["absorbs fire damage and extinguishes fires"]),
+                              omit=["absorbs fire damage and extinguishes fires",
+                                    "dispels lasting fire spells (dispel check)"]),
+    AEG + "Desert’s Heart": dict(weapon=False, gap="needs primitive: energy immunity and vulnerability on the wielder"),
+    AEG + "Everburning Chain": dict(weapon=False, gap="needs primitive: area attack swept from a weapon"),
     DMG + "Javelin of Lightning": dict(weapon=False, gap=LINE),
     DMG + "Sword of the Planes": dict(weapon=dict(enhancement=1),
                                       omit=["higher enhancement on other planes"]),
@@ -285,3 +298,7 @@ DMG_STAFFS = ("Charming", "Conjuration", "Defense", "Earth and Stone", "Enchantm
               "Necromancy", "Power", "Woodlands", "Swarming Insects")
 for _name in DMG_STAFFS:
     SPECS.setdefault(DMG + _name, {})["staff"] = True
+# Charge counts and a spell name the Codex scan misreads (the alternate DMG
+# scan reads 1, 1 and Disintegrate).
+SPECS[DMG + "Transmutation"]["ocr"] = [("(i charge)", "(1 charge)"), ("(4 charge)", "(1 charge)"),
+                                       ("Distmlegntle", "Disintegrate")]

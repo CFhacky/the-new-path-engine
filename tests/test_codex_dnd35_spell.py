@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts"), str(ROOT / "tests")]
 
+import abilities as a  # noqa: E402
 import characters  # noqa: E402
 import kernel_bridge as bridge  # noqa: E402
 import roster as r  # noqa: E402
@@ -52,7 +53,8 @@ class Table(unittest.TestCase):
                 self.assertRegex(e["sha256"], r"^[0-9a-f]{64}$")
                 self.assertTrue(("rule" in e) != ("gap" in e))
                 self.assertFalse(set(e) - {"sha256", "spell_level", "rule", "params", "gap", "choices",
-                                           "omitted"})
+                                           "tags", "omitted"})
+                self.assertLessEqual(set(e.get("tags", [])), a.SPELL_TAGS)
                 if "rule" in e:
                     self.assertLessEqual(set(e["params"]), set(c.PARAMS))
                 if "omitted" in e:
