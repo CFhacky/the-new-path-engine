@@ -37,7 +37,7 @@ Spells and magic items compile from code:
 | Codex family | Rows with text | Converted |
 |---|---:|---:|
 | gurps3e_creature | 853 | 673 |
-| gurps3e_item | 752 | 68 |
+| gurps3e_item | 752 | 77 |
 | gurps3e_spell | 766 | 47 |
 
 Run `python scripts/importers/codex_gurps3e.py --markdown` for the full gap
@@ -45,7 +45,7 @@ table. The largest gaps:
 
 | Gap | Rows |
 |---|---:|
-| source: no combat rule in the text (utility or plot item) | 422 |
+| source: no combat rule in the text (utility or plot item) | 302 |
 | source: no combat rule in the text (utility spell) | 134 |
 | source: damage not legible in the stat block (OCR) | 90 |
 | source: information spell (no combat effect) | 52 |
@@ -149,6 +149,26 @@ updates under "batch 4" in `codex_gurps3e_lib/translate.py`):
   change, removal from the fight (gold, cages, the Monster Box), creature-type
   damage, random effect tables, parry-only bonuses, immunity by attack speed or
   material, stored HP pools, storm-only weapons, no-mana zones and so on.
+
+Corpus-translator batch 5 (the next 120 magic items the non-combat screen
+sent back for a combat re-check, Padded Box to Toy Airplane, each read in the
+full-text export; the WEAPONS, ARMOR and ITEM_GAPS updates under "batch 5" in
+`codex_gurps3e_lib/translate.py`):
+
+- **Translated (9 items):** Sirocco (thrusting broadsword, Accuracy +3,
+  Puissance +3), the Complete Thief's Kit's knife (large knife, Accuracy +3,
+  Puissance +3), the Rapid Firing Crossbow, the Sacrificial Knife, the Spectral
+  Javelin and the Tutoring Sword on a named Basic Set base; the Stoneform
+  Amulet (PD 2, DR 4), the Metal Tiger Armor (PD 3, DR 5) and the Throne of
+  Influence (PD 3, DR 20) as worn protection with stated numbers.
+- **No-combat verdicts:** 60 rows say what they do instead. "Permanent
+  Possession or Exchange" is not an item: the Magic Items 1 OCR shows it is a
+  heading line of the Common Necromantic Spells sidebar.
+- **Named gaps:** 51 name the primitive or the missing source value: the
+  pending DR-bypass ruling (Penetrating Bow), creature-type damage, emotion
+  control, vision penalties in an area, vehicles, Old West base revolvers,
+  stored fatigue, knockback immunity, magic immunity, removal from the fight
+  and so on.
 
 ## How rows are converted
 
