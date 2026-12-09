@@ -1530,6 +1530,26 @@ def blocking_rule(effects):
             and all(blocking_cancel(effects[0], s) for s in effects[0]["effects"]))
 
 
+# BLOCKING SPELL: a GURPS Blocking spell (Basic Set 3e revised p. 149; 4e
+# p. B241) is cast as a defense against one attack about to land: a "before"
+# rule whose only effect is a native_check (the spell roll against skill)
+# holding exactly {"op": "cancel"}. On a success the attack misses, as any
+# cancel does (the window's "cancel"); on a failure it lands. The rule pays
+# its fatigue either way and spends the defender's reaction, so one blocking
+# spell answers one attack per turn (Basic Set 3e revised p. 149, "only one
+# Blocking spell per turn"). This is the one place a window-only effect may be
+# nested: inside the spell roll that gates it.
+def blocking_cancel(parent, sub):
+    return parent.get("op") == "native_check" and sub == {"op": "cancel"}
+
+
+def blocking_rule(effects):
+    """A before rule's effects are one spell roll gating a cancel."""
+    return (len(effects) == 1 and effects[0].get("op") == "native_check"
+            and bool(effects[0].get("effects"))
+            and all(blocking_cancel(effects[0], s) for s in effects[0]["effects"]))
+
+
 def validate_effect(e, pools, depth=0):
     require(depth < 5, "effects nested too deeply")
     op = e["op"]
