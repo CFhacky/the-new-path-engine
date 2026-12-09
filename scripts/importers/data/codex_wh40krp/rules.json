@@ -1791,7 +1791,7 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Battle Rage": {
   "sha256": "f9b795f2326b1236a406105d815f765f031955df3f9cb34918dce13b4eb6dd56",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs primitive: d100 Parry reaction (Parry while Frenzied)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Berserk Charge": {
   "sha256": "a77824f619861eacdb577c7834c082f2ad00b177cf127a236912b4d91316c5be",
@@ -1926,7 +1926,23 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Disturbing Voice": {
   "sha256": "05fe4087ecf403898c07ca323ce66c1509e688a710b1f7df2f94f1603d86ae14",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test.intimidate",
+     "value": 10,
+     "until": "encounter",
+     "group": "disturbing-voice.test.intimidate"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "test modifier",
+  "omitted": [
+   "-10 to Fellowship Tests in non-threatening dealings and +10 to Command against Fear (situations the engine does not record)"
+  ]
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Double Team": {
   "sha256": "ef06eabe7a18e8eaf851f12c25a46a39c4923e4d02b6b7e6d056c6c4dd0c26b2",
@@ -1954,7 +1970,30 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Fearless": {
   "sha256": "cc11aa977ce3ab0dff061397a9b253c988e804d3414939367ab0ec5c50160de3",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test_pass.fear",
+     "value": 1,
+     "until": "encounter",
+     "group": "fearless.test_pass.fear"
+    },
+    {
+     "op": "mod",
+     "stat": "test_pass.pinning",
+     "value": 1,
+     "until": "encounter",
+     "group": "fearless.test_pass.pinning"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "fear and pinning immunity",
+  "omitted": [
+   "disengaging or backing down from a fight needs a Willpower Test (no disengage action in the engine)"
+  ]
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Ferric Summons": {
   "sha256": "1dba5d9226009cc087913d8dbc123ab03e4a7ce1693479b52c534163c3e411b6",
@@ -2026,11 +2065,11 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Into the Jaws of Hell": {
   "sha256": "9cc5ab6520e50e73291fc7c9fcd34723d1e53e35dc8ffc7599eb6ab3b690f753",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs primitive: effects on allies (leadership over followers or Comrades)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Iron Discipline": {
   "sha256": "394c4a2a32c2799e144a6e9b7b34102e793f7213d577ea1b0ccd5a6962b3426f",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs primitive: effects on allies (leadership over followers or Comrades)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Iron Jaw": {
   "sha256": "e18339d3a5781c5344bac72c8edf286c0b37d935060a65ec98454dad30cc8953",
@@ -2038,7 +2077,7 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Jaded": {
   "sha256": "f06c0fc2b4b408eddef23ea214aee19a4e20aff0ba6ab3e1293b849917b9aec4",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs converter: mundane versus Warp source of a Fear Test (the engine does not record it)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Killing Strike": {
   "sha256": "3d5375a2407e3bd15211e18f1ffaf3fb518085e0663d8973d0caca990c10fd18",
@@ -2138,7 +2177,27 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Nerves of Steel": {
   "sha256": "55216b5cef84775f77d6ed63377ddbb1166ef189bc5c2e0e887536eea0133a00",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test_reroll.pinning",
+     "value": 1,
+     "until": "encounter",
+     "group": "nerves-of-steel.test_reroll.pinning"
+    },
+    {
+     "op": "mod",
+     "stat": "test.intimidation",
+     "value": 10,
+     "until": "encounter",
+     "group": "nerves-of-steel.test.intimidation"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "pinning re-roll"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Never Die": {
   "sha256": "742a9d724cf44df88998257fe5b0b72e4e719479749e0bf0b1701a907a3dc9ad",
@@ -2190,7 +2249,7 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Radiant Presence": {
   "sha256": "44c4d8cb37326aa9b5277d206f39315d1c9eccfa80433ae12d7d7b9e2f23c994",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs primitive: effects on allies (leadership over followers or Comrades)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Rapid Reaction": {
   "sha256": "fe0746a6e8da8db14b3a5960b7a66a0840ec1491e2f3df45cfd39cfd4a2d3eef",
@@ -2298,7 +2357,20 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Unshakeable Will": {
   "sha256": "d3476cd7ce5d914b480d8c7086919e9cfe6ea533470e113ffd26c9942c3a784b",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test_reroll.fear",
+     "value": 1,
+     "until": "encounter",
+     "group": "unshakeable-will.test_reroll.fear"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "fear re-roll"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|War Cry": {
   "sha256": "bd5d079e5cedaac447623058ee5d40f1041acb7ca02778c6c8351dce3bff415c",
@@ -2426,7 +2498,7 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Armour of Contempt": {
   "sha256": "c85b3fa2a401bd2573c7e47746074532246a130ec5e811001cce698d1a8151b4",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "source: summary row (resilient to Corruption) states no rule"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Arms Master": {
   "sha256": "d571f5a4cea5e8c03ffbedbc61146c7ecac559c2fd0774df8e2c80901ec1d134",
@@ -2446,7 +2518,7 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Battle Rage": {
   "sha256": "897eb3951b9f4cc20e6a2ead8cda153d8be8b98984c0dbdfef0a06702c43ae47",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs primitive: d100 Parry reaction (Parry while Frenzied)"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Berserk Charge": {
   "sha256": "d755f5c08b9637014dd09370e63e62f5dae64bfc02deeaac9cf3eb1c60f8a65e",
@@ -2600,7 +2672,30 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Fearless": {
   "sha256": "e52d30953fed03b3a2715293a099a906ffdb32bc6e7a02bc22abf5855194238f",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test_pass.fear",
+     "value": 1,
+     "until": "encounter",
+     "group": "fearless.test_pass.fear"
+    },
+    {
+     "op": "mod",
+     "stat": "test_pass.pinning",
+     "value": 1,
+     "until": "encounter",
+     "group": "fearless.test_pass.pinning"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "fear and pinning immunity",
+  "omitted": [
+   "disengaging or backing down from a fight needs a Willpower Test (no disengage action in the engine)"
+  ]
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Feedback Screech": {
   "sha256": "5c9e938370b6f4082cc5dc1bd51477adb8ca8d94d7e08c851442ae63b29cc7b1",
@@ -2676,11 +2771,11 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Into the Jaws of Hell": {
   "sha256": "3d68da9db326ef3f0d90ba67a1b50d7215e66fd65d1a664f7e87a8d26b58e1f5",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs primitive: effects on allies (leadership over followers or Comrades)"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Iron Discipline": {
   "sha256": "cc61539938de343d61537b4764946b19909cd1c7e0264870965fa0ad4307ec73",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs primitive: effects on allies (leadership over followers or Comrades)"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Iron Jaw": {
   "sha256": "5cb93a8c205ae1b57fed85f46e4c6ba513ac19842bcf7601045a8c4765c8b10f",
@@ -2688,7 +2783,7 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Jaded": {
   "sha256": "74cea3426b5ce716658251d24c6aa393e0b6ebb79eafe7b44afc41b087dd9d9c",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs converter: mundane versus Warp source of a Fear Test (the engine does not record it)"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Leap Up": {
   "sha256": "779726a5fcd5cef9c26a4ab291f233d2af5e38c7a57a239d0f802d3a66d21e3c",
@@ -2820,11 +2915,37 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Nerves of Steel": {
   "sha256": "f1653dcb7ae71a3e245c1be1ce6d701687ad792e444ba234773741b970f4f57b",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test_reroll.pinning",
+     "value": 1,
+     "until": "encounter",
+     "group": "nerves-of-steel.test_reroll.pinning"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "pinning re-roll"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Orthoproxy": {
   "sha256": "0a63a8d7bfbfb60f46dc4b64fdabde191ff8e3ff274fe5e263291d93d98d75b6",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test.mind_control",
+     "value": 20,
+     "until": "encounter",
+     "group": "orthoproxy.test.mind_control"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "test modifier"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Paranoia": {
   "sha256": "3c18a024e3421a3da0fb67fbaaca80cbd45449e119f2218a1bc3ae2541b1f384",
@@ -2892,7 +3013,22 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Resistance": {
   "sha256": "3018dfc51a2e75bc67298548ef882ec8fe1f4065fcdfcf0cb5356a4025ab42f7",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test.$kind",
+     "value": 10,
+     "until": "encounter",
+     "group": "resistance.test.$kind"
+    }
+   ]
+  },
+  "params": [
+   "kind"
+  ],
+  "kind": "test modifier"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Rite of Awe": {
   "sha256": "858ca8722e2f054188bbd8fc5e901f298f60a42095a1dd520e4151bf093337c1",
@@ -2964,7 +3100,22 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Talented": {
   "sha256": "d1ff9c2e61bd4fcf30d342d521c05153ac9e4df7ea4d4816c6b1871237aa9ff0",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test.$skill",
+     "value": 10,
+     "until": "encounter",
+     "group": "talented.test.$skill"
+    }
+   ]
+  },
+  "params": [
+   "skill"
+  ],
+  "kind": "test modifier"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Technical Knock": {
   "sha256": "d489f821045b8d13ababf9360aef732cacb0d91bcf1400a6a9a53c78f79cbe19",
@@ -2992,7 +3143,20 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Unshakeable Faith": {
   "sha256": "728f4d10abb974add28dd2fcd361f35b528c3f725fb8c0fe102a833446f3f5ff",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test_reroll.fear",
+     "value": 1,
+     "until": "encounter",
+     "group": "unshakeable-faith.test_reroll.fear"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "fear re-roll"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Wall of Steel": {
   "sha256": "7271c0051f9776f4c03089bfacbbcbe251fef1bfd919580a8f721bb1a49f378d",
@@ -3405,7 +3569,7 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Battle Rage": {
   "sha256": "b5941d4f614f3ed3e56f564152300b3087c412796e9369288301c2d2c1199929",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs primitive: d100 Parry reaction (Parry while Frenzied)"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Berserk Charge": {
   "sha256": "bd2ec331bef064cef1883348ab6401a9bbd9c016c93990a7bcc46858bce16b3e",
@@ -3567,7 +3731,30 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Fearless": {
   "sha256": "b55741eaabfee9516b39c3cd7beaaf2d3998ac0fd4af4307804f98001660d836",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test_pass.fear",
+     "value": 1,
+     "until": "encounter",
+     "group": "fearless.test_pass.fear"
+    },
+    {
+     "op": "mod",
+     "stat": "test_pass.pinning",
+     "value": 1,
+     "until": "encounter",
+     "group": "fearless.test_pass.pinning"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "fear and pinning immunity",
+  "omitted": [
+   "disengaging or backing down from a fight needs a Willpower Test (no disengage action in the engine)"
+  ]
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Feedback Screech": {
   "sha256": "3a7b9b0441a0c037620d8cc713fcfbc2e0c7eb2edc1d6856a088cf97dd9dfba2",
@@ -3659,11 +3846,11 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Into the Jaws of Hell": {
   "sha256": "45a9bbf41ebc9ac88313c1b3721f95e8dbd737b9b8cf477bc6091c113064531e",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs primitive: effects on allies (leadership over followers or Comrades)"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Iron Discipline": {
   "sha256": "f761569495e877cd83b994368ab75d48334a20d47883de9dc7e1187428258db2",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs primitive: effects on allies (leadership over followers or Comrades)"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Iron Jaw": {
   "sha256": "8ed0784bb6813d7df58b37cc18b0ad0666c5686b55615ad2d6691d371c3e1fa6",
@@ -3679,7 +3866,7 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Last Man Standing": {
   "sha256": "656b0aaf54eadee6503a6ef5b89c2ce5b6d1d56acbf1eb3f734fff40829d0995",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs converter: Pinning immunity by attacking weapon class and cover Armour Points"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Light Sleeper": {
   "sha256": "05f39e6d258f8a8557fa5e0862dbb7f012b2a4bf0e98f8dc7e95dc52f7ca24ad",
@@ -3807,11 +3994,37 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Nerves of Steel": {
   "sha256": "794fe820c14f65321a5842ad50c7d3a13a65b03f5b52287538989e634e8bd93c",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test_reroll.pinning",
+     "value": 1,
+     "until": "encounter",
+     "group": "nerves-of-steel.test_reroll.pinning"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "pinning re-roll"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Orthoproxy": {
   "sha256": "8e9dfbfc27b02310629906cec0d00a2950bd6f3ec5ea8b8394eaeb9da5068c0d",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test.mind_control",
+     "value": 20,
+     "until": "encounter",
+     "group": "orthoproxy.test.mind_control"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "test modifier"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Paranoia": {
   "sha256": "d54cded3ec5a674cf187ff28ca9ae2c45148b11209f26c3767cb1956fa01f4c0",
@@ -3863,7 +4076,22 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Resistance": {
   "sha256": "690b03f5c5e0dc1e125fd11ebb90f4fc74b42fde8ecb6e33a0e5b5ad9b14ce72",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test.$kind",
+     "value": 10,
+     "until": "encounter",
+     "group": "resistance.test.$kind"
+    }
+   ]
+  },
+  "params": [
+   "kind"
+  ],
+  "kind": "test modifier"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Rite of Awe": {
   "sha256": "b1b396356f7b11c450c3e29bd23f7ab5c1178bc3848ede5e8edd9c4837f63f6f",
@@ -3971,7 +4199,22 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Talented": {
   "sha256": "e2caa3e854f19d8f39ef2c191ab5aefb94124aaf06578030e89f6da745af0b44",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test.$skill",
+     "value": 10,
+     "until": "encounter",
+     "group": "talented.test.$skill"
+    }
+   ]
+  },
+  "params": [
+   "skill"
+  ],
+  "kind": "test modifier"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Target Selection": {
   "sha256": "eeeb5bf9ef7d19d9887b742602c6d77d20618edf6540a6f2237e67933a426dfa",
@@ -4035,7 +4278,20 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Unshakeable Faith": {
   "sha256": "8dc6a3950efcf553d0fc5dbefebbd241a52100472679edaa87dcb4f78a5aebf2",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test_reroll.fear",
+     "value": 1,
+     "until": "encounter",
+     "group": "unshakeable-faith.test_reroll.fear"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "fear re-roll"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Wall of Steel": {
   "sha256": "81f58355175d9f879e5d6b8443cafffdefba25eea61b21ffe168c8a7664f1972",
@@ -4119,7 +4375,7 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Battle Rage": {
   "sha256": "ed71808898a5c7bf3cad3dd82f6198e1efb4d48df3a2d7fd825c5a438ed47689",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs primitive: d100 Parry reaction (Parry while Frenzied)"
  },
  "wh40krp_talent|Only War Core Rulebook|Berserk Charge": {
   "sha256": "85ba09148f6be284075e6f3b65b4e99fa87b49e8500cf2ab5476ad50589f2417",
@@ -4222,7 +4478,23 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Disturbing Voice": {
   "sha256": "b4d5aed1d8e5a23072c5385a08c7bfe295a3599cbb8134318f3ac9961ab52d00",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test.intimidate",
+     "value": 10,
+     "until": "encounter",
+     "group": "disturbing-voice.test.intimidate"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "test modifier",
+  "omitted": [
+   "-10 to Fellowship Tests in non-threatening dealings and +10 to Command against Fear (situations the engine does not record)"
+  ]
  },
  "wh40krp_talent|Only War Core Rulebook|Double Team": {
   "sha256": "894c74706477ad2c0fbe85694776bd25a9165d3f97fa262051f52527098cd1d2",
@@ -4246,7 +4518,30 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Fearless": {
   "sha256": "792142d85cce5f3b0ae2239dad62d9cde627e565a4259aefacf4e4117e603bdd",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test_pass.fear",
+     "value": 1,
+     "until": "encounter",
+     "group": "fearless.test_pass.fear"
+    },
+    {
+     "op": "mod",
+     "stat": "test_pass.pinning",
+     "value": 1,
+     "until": "encounter",
+     "group": "fearless.test_pass.pinning"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "fear and pinning immunity",
+  "omitted": [
+   "disengaging or backing down from a fight needs a Willpower Test (no disengage action in the engine)"
+  ]
  },
  "wh40krp_talent|Only War Core Rulebook|Ferric Summons": {
   "sha256": "08ac7e5511330e961afd20e50f9872705b12262e95f3e1b83b4160e71fae25fb",
@@ -4310,11 +4605,11 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Into the Jaws of Hell": {
   "sha256": "6d3345957ac73f9332bac5d8a4ffcee1e08a9732f5c4a413dc8af01073a05fea",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs primitive: effects on allies (leadership over followers or Comrades)"
  },
  "wh40krp_talent|Only War Core Rulebook|Iron Discipline": {
   "sha256": "ae7ee009d0ccde600d143f1fe697763ce71d0f877308d3183bc10b88c999f729",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs primitive: effects on allies (leadership over followers or Comrades)"
  },
  "wh40krp_talent|Only War Core Rulebook|Iron Jaw": {
   "sha256": "29af35dee8a7489652abe2c950f02b185f70275467df9030830a11ef70dc5b93",
@@ -4322,7 +4617,7 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Jaded": {
   "sha256": "48633d129b5a8c82d90a2420d80b6c4069c7f72d19125366d39cae219402e6b2",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs converter: mundane versus Warp source of a Fear Test (the engine does not record it)"
  },
  "wh40krp_talent|Only War Core Rulebook|Killing Strike": {
   "sha256": "09668db04d254c0c1dad1e85559f2fd0b05c291ebe473b46436dcad55c0a1acf",
@@ -4422,7 +4717,27 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Nerves of Steel": {
   "sha256": "b11b03ea3fafe80ead6ffe9e4bc74e176f18a36998c1f67a295d7d6620b9024c",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test_reroll.pinning",
+     "value": 1,
+     "until": "encounter",
+     "group": "nerves-of-steel.test_reroll.pinning"
+    },
+    {
+     "op": "mod",
+     "stat": "test.intimidation",
+     "value": 10,
+     "until": "encounter",
+     "group": "nerves-of-steel.test.intimidation"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "pinning re-roll"
  },
  "wh40krp_talent|Only War Core Rulebook|Never Die": {
   "sha256": "19a61cf2b47ab43747773c5fee99526d8e01a7e7c7471a6c6cf91c0dde006450",
@@ -4430,7 +4745,23 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Orthoproxy": {
   "sha256": "61751c39a7e182c1eebe0849fce4c6c07a8583603e1cf7c440fc781fb53e102b",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test.mind_control",
+     "value": 20,
+     "until": "encounter",
+     "group": "orthoproxy.test.mind_control"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "test modifier",
+  "omitted": [
+   "the Willpower Tests resisting interrogation (no interrogation in a fight)"
+  ]
  },
  "wh40krp_talent|Only War Core Rulebook|Paranoia": {
   "sha256": "323abf5210e684962100aa8eb3153bc1bcba339486dd86f6b5d9f92d46466429",
@@ -4466,7 +4797,7 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Radiant Presence": {
   "sha256": "f079014b7004786b11e7711a4d031d087cef41d625b43dd6e499c324023156fd",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs primitive: effects on allies (leadership over followers or Comrades)"
  },
  "wh40krp_talent|Only War Core Rulebook|Rapid Reaction": {
   "sha256": "db0eac1d9406d6bc2891e843b094126b5b045ad8ebaf48024521b4ffcaef8784",
@@ -4562,7 +4893,20 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Unshakeable Faith": {
   "sha256": "2bb865320cdd6e13a1acd9899f4f7b7443e5e24cd607f91974a587c3df45cb97",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test_reroll.fear",
+     "value": 1,
+     "until": "encounter",
+     "group": "unshakeable-faith.test_reroll.fear"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "fear re-roll"
  },
  "wh40krp_talent|Only War Core Rulebook|Warp Conduit": {
   "sha256": "40278eeeee192e7fe58feb7f71ed7028456fd1e7dd13eacee9173587b693c08b",
@@ -4802,7 +5146,7 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Armour of Contempt": {
   "sha256": "c757371be4152fc28be17a2a92db7cca9fc0f2adb40167cd78146b29dac0f945",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs primitive: Corruption Point gain hook (reduce each gain by 1)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Assassin Strike": {
   "sha256": "8493d0f448973584e3ed135a298b6bb820d583798b4bd992761a68fc5a18aac2",
@@ -4822,7 +5166,7 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Battle Rage": {
   "sha256": "6c7b51216446bbc26535315b81257a910fded9d3eb0e993cb47e01c5fb00338f",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs primitive: d100 Parry reaction (Parry while Frenzied)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Berserk Charge": {
   "sha256": "6833520770c5401139a408e89ad4b8a82c4e9af603a5a74246df144b54377d5e",
@@ -4996,7 +5340,30 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Fearless": {
   "sha256": "0d2123d5bedfcbbfa978820b967a356d6dd47fcc75c6ff2dd2c5744aafca2e1c",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test_pass.fear",
+     "value": 1,
+     "until": "encounter",
+     "group": "fearless.test_pass.fear"
+    },
+    {
+     "op": "mod",
+     "stat": "test_pass.pinning",
+     "value": 1,
+     "until": "encounter",
+     "group": "fearless.test_pass.pinning"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "fear and pinning immunity",
+  "omitted": [
+   "disengaging or backing down from a fight needs a Willpower Test (no disengage action in the engine)"
+  ]
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Feedback Screech": {
   "sha256": "7ea0e870a8b0dace66e11f9120c1f2620f6726ff48d918cdd5421ae0c037d058",
@@ -5092,11 +5459,11 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Into the Jaws of Hell": {
   "sha256": "2d9276d982ae1d6ae7208e4f4ed612d4f5af61bbae9072b795197707d97a6503",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs primitive: effects on allies (leadership over followers or Comrades)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Iron Discipline": {
   "sha256": "1c88691df283357ab564dd38168d137eb1cf6a7eecadadc2be6b710bbdaf9a95",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs primitive: effects on allies (leadership over followers or Comrades)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Iron Jaw": {
   "sha256": "4308ef18f8039139fb6aa589a0a028d78582e5823935db352674cb034c7b2e9b",
@@ -5104,11 +5471,11 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Jaded": {
   "sha256": "727594f2de09e07ebd9f9da5eb5837dbb804035301c6b67fdb7b98edfac8ea27",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs converter: mundane versus Warp source of a Fear Test (the engine does not record it)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Last Man Standing": {
   "sha256": "7da8de15b80f48740b2033e47e574b7845578070ce4e04207c3ac6b95db4a15f",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs converter: Pinning immunity by attacking weapon class and cover Armour Points"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Leap Up": {
   "sha256": "0762539f914eecb9ec86ca144257677bb49d23544ada2781ece5fc5d2267c5c6",
@@ -5244,7 +5611,20 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Nerves of Steel": {
   "sha256": "2e19dd455fc8f86b02afcbc12c26ba5dafe2e3a266546e9b065f043cca2b3965",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test_reroll.pinning",
+     "value": 1,
+     "until": "encounter",
+     "group": "nerves-of-steel.test_reroll.pinning"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "pinning re-roll"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Orthoproxy": {
   "sha256": "981a3519e30982600cacd70b5b21bddf54823bea58fa6661ed4206e74f6d8c2f",
@@ -5324,7 +5704,30 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Rite of Pure Thought": {
   "sha256": "15b9255514879dabd6ed452d8eb2160c9c6b3390bb2c1337417d3b88007c67e6",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test_pass.fear",
+     "value": 1,
+     "until": "encounter",
+     "group": "rite-of-pure-thought.test_pass.fear"
+    },
+    {
+     "op": "mod",
+     "stat": "test_pass.pinning",
+     "value": 1,
+     "until": "encounter",
+     "group": "rite-of-pure-thought.test_pass.pinning"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "fear and pinning immunity",
+  "omitted": [
+   "immunity to other effects of emotional disturbance and Mental Disorder changes (no such effects in the engine)"
+  ]
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Rite of Sanctioning": {
   "sha256": "9f7ba783bcb8beb6e007d890addb4d24534c57d65a24a7c89d7847024d32b140",
@@ -5440,7 +5843,20 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Unshakable Faith": {
   "sha256": "6d17cd88ffcd424c4c4744c774fd07839833fb8d5dbc5354e5edec9ec9fcf169",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test_reroll.fear",
+     "value": 1,
+     "until": "encounter",
+     "group": "unshakable-faith.test_reroll.fear"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "fear re-roll"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Void Tactician": {
   "sha256": "84cc671c24214b82180fce729910d08687ead8c2806901b55c407c9c78ddf880",
@@ -5532,7 +5948,34 @@
  },
  "wh40krp_talent|Rogue Trader: Into the Storm|Survival Master": {
   "sha256": "629a9a8cca03621f11507d5e952e2b3808e133d6d13bc5c7d0d1d75ca6557482",
-  "gap": "no combat effect: skill or characteristic test modifier"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test_reroll.survival",
+     "value": 1,
+     "until": "encounter",
+     "group": "survival-master.test_reroll.survival"
+    },
+    {
+     "op": "mod",
+     "stat": "test_reroll.tracking",
+     "value": 1,
+     "until": "encounter",
+     "group": "survival-master.test_reroll.tracking"
+    },
+    {
+     "op": "mod",
+     "stat": "test_reroll.wrangling",
+     "value": 1,
+     "until": "encounter",
+     "group": "survival-master.test_reroll.wrangling"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "test re-roll"
  },
  "wh40krp_talent|Rogue Trader: Into the Storm|Worky Gubbinz": {
   "sha256": "f232947553bd1fcc52fad7f8be859591d40f649976eb2d7e420a230669ddad1c",

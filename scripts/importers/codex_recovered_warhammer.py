@@ -618,10 +618,94 @@ def _first_gap(text, table, fallback):
 
 
 INERT_GAP = "no combat rule: inert item (name, weight, cost, availability)"
+TEST_GAP = "needs primitive: d100 test modifier"
 
 
 def gear_gap(row):
     return _first_gap(row["full"], GEAR_GAPS, INERT_GAP)
+
+
+# --------------------------------------------------------------------------
+# d100 test modifiers (abilities.D100_TEST): an unconditional "+N bonus to X
+# Tests" on a gear row or a mutation becomes an initial "test.<x>" modifier
+# on its owner, which every d100 test of that skill or characteristic reads.
+# A sentence that qualifies the bonus ("made to resist gas", "at night",
+# "when ...") is not read, so the row keeps its gap.
+# --------------------------------------------------------------------------
+
+# One test name ("Tech-Use", "Navigation (Land)", "Weapon Skill"), or a list
+# of them ("Survival and Navigation (Land)", "Literacy, Logic, or Scholastic
+# Lore"): each named test gets the bonus.
+_ONE_TEST = r"(?!Skill\b|Tests?\b)[A-Z][\w'’-]*(?: (?!Skill\b|Tests?\b)\(?[A-Z][\w'’-]*\)?)*"
+TEST_NAME = rf"({_ONE_TEST}(?:(?:,? (?:and|or) |, ){_ONE_TEST})*)"
+# A sentence that states only the bonus: a lead with no condition, a verb of
+# granting, the bonus, the tests, and the end of the sentence.
+GEAR_TEST = re.compile(
+    r"^(?P<lead>[^.]*?)\b(?i:gains?|grants?|granting|receives?|provides?|gives?|adds?) "
+    r"(?i:him |the (?:user|wearer|character|bearer) )?(?i:a )?\+ ?(?P<value>\d+) (?i:bonus )?(?i:to|on) "
+    r"(?i:all |any |his |their )?(?P<names>" + TEST_NAME[1:] + r"(?: Skill)? Tests?\.?$")
+CONDITION = re.compile(r"\b(?:if|when|whenever|while|whilst|unless|as long as|after|once|for)\b", re.I)
+MUT_TEST = re.compile(
+    r"^(?i:you )?(?i:also )?((?i:gain|take|suffer)) (?i:an? )([+-]) ?(\d+)% ((?i:bonus|penalty)) (?i:to|on) "
+    r"(?i:all |any |your )?" + TEST_NAME + r"(?: Skill)? Tests\.?$")
+TEST_GAME_TERM = re.compile(
+    r"\d|%|\b(?:tests?|characteristics?|talents?|skills?|wounds?|rounds?|actions?|attacks?|hits?|"
+    r"damage|armour|fear|terror|insanity|corruption|spells?|magic|psychic|movement|range|ranged|metres?|"
+    r"yards?|bonus|penalty|parry|dodge|weapons?|immune|ignores?|poison\w*|toxin|initiative|critical|"
+    r"rolls?|re-roll|fatigue|stun\w*|blind\w*)\b", re.I)
+SKILL_OF_CHARACTERISTIC = {
+    "weapon skill": "ws", "ballistic skill": "bs", "strength": "s", "toughness": "t", "agility": "ag",
+    "intelligence": "int", "perception": "per", "willpower": "wp", "will power": "wp", "fellowship": "fel",
+}
+
+
+def test_stat(name):
+    """The "test.<x>" modifier stat a named test reads: a characteristic's
+    key, else the skill's name casefolded with "_" for spaces and dashes."""
+    words = " ".join(re.sub(r"[()]", " ", name).casefold().split())
+    if words in ("weapon", "ballistic"):
+        words += " skill"
+    key = SKILL_OF_CHARACTERISTIC.get(words)
+    if key is None:
+        key = re.sub(r"[^a-z]+", "_", words).strip("_")
+    return "test." + key
+
+
+def test_names(names):
+    """The names of a list of tests ("A, B, and C"; "A or B")."""
+    return [n for n in re.split(r",? (?:and|or) |, ", names) if n]
+
+
+def _description(row):
+    """A gear row's description: its text after the table row cells."""
+    text = clean(row["full"])
+    return text.rsplit("|", 1)[-1] if "|" in text else text
+
+
+def gear_tests(row):
+    """[(stat, value)] of a gear row whose every sentence is an unconditional
+    test bonus or carries no game term. Raises Unsupported."""
+    found, rest = [], []
+    for sentence in _sentences(_description(row)):
+        m = GEAR_TEST.match(sentence)
+        if m and not CONDITION.search(m["lead"]) and not TEST_GAME_TERM.search(m["lead"]):
+            found += [(test_stat(n), int(m["value"])) for n in test_names(m["names"])]
+        elif TEST_GAME_TERM.search(sentence):
+            rest.append(sentence)
+    if not found:
+        raise Unsupported(gear_gap(row))
+    if rest:
+        raise Unsupported("needs converter: situational d100 test modifier or another rule in the text")
+    return found
+
+
+def test_rule(label, tests):
+    effects = [dict(op="mod", stat=stat, value=value, until="encounter",
+                    group=f"{label}: {stat}" + (f" {n}" if any(s == stat for s, _ in tests[:n]) else ""))
+               for n, (stat, value) in enumerate(tests)]
+    rule = dict(time="initial", effects=effects)
+    _validate(rule)
+    return rule
 
 
 def inert_item(row):
@@ -1081,6 +1165,11 @@ def compile_row(row, *, attack=None, strength_bonus=None, gains=1, rolls=None):
         return dict(dr=armour_dr(record), armour=record), receipt(row, kind="armour")
     if row["fam"] == "wh40krp_forcefield":
         raise Unsupported(forcefield_gap(row))
+    if gear_gap(row) == TEST_GAP:
+        tests = gear_tests(row)
+        return {row["name"]: test_rule(row["name"], tests)}, receipt(
+            row, kind="test modifier", tests=dict(tests),
+            omitted=["the bonus applies while the item is carried and used"])
     raise Unsupported(gear_gap(row))
 
 

@@ -681,16 +681,33 @@ FUNCTIONS = {"threshold": threshold, "focus": focus, "feet": lambda m: idioms.fe
 TEMPLATE_DICE = re.compile(r"^=\{(.+?)\}d(\d+)(?:\{(.+?)\})?$")
 
 
+EMBEDDED = re.compile(r"\$([a-z_]+)")
+
+
 def instantiate(value, params):
-    """Fill a rule template. ``"$x"`` is a parameter; ``"={expr}"`` an integer
-    expression over parameters; ``"={n}dF{b}"`` a dice string with expression
-    count and bonus (``"={2*pr}d10"``, ``"={2}d10{2*pr}"``)."""
+    """Fill a rule template. ``"$x"`` is a parameter; ``"test.$kind"`` a
+    string with a parameter inside; ``"={expr}"`` an integer expression over
+    parameters; ``"={n}dF{b}"`` a dice string with expression count and bonus
+    (``"={2*pr}d10"``, ``"={2}d10{2*pr}"``). ``{"$tiers": {"from": a, "upto":
+    expr, "effects": [...]}}`` is a list of degree tiers, one per k from a to
+    the expression's value (at least a), each tier's effects filled with the
+    parameter ``k`` as well: an Overbleed or Degrees of Success step that the
+    power's own numbers bound."""
+    if isinstance(value, dict) and set(value) == {"$tiers"}:
+        spec = value["$tiers"]
+        start = spec.get("from", 1)
+        upto = max(start, _arith(spec["upto"][2:-1], params) if isinstance(spec["upto"], str)
+                   else spec["upto"])
+        return [dict(min=k, effects=instantiate(copy.deepcopy(spec["effects"]), dict(params, k=k)))
+                for k in range(start, min(upto, 100) + 1)]
     if isinstance(value, dict):
         return {k: instantiate(v, params) for k, v in value.items()}
     if isinstance(value, list):
         return [instantiate(v, params) for v in value]
     if isinstance(value, str) and value.startswith("$"):
         return params[value[1:]]
+    if isinstance(value, str) and "$" in value and not value.startswith("="):
+        return EMBEDDED.sub(lambda m: str(params[m[1]]), value)
     if isinstance(value, str) and value.startswith("="):
         m = TEMPLATE_DICE.match(value)
         if m:
@@ -707,7 +724,8 @@ def instantiate(value, params):
 # Defaults a sample compile uses to validate a template (a Psy Rating 3
 # psyker with Willpower 40, a Space Marine-grade sheet).
 SAMPLE = dict(pr=3, wp=40, ws=40, bs=40, sb=4, tb=4, wpb=4, wsb=4, bsb=4, accuracy=4,
-              dice="2d10", bonus=6, max_range=100)
+              dice="2d10", bonus=6, max_range=100, kind="fear", skill="awareness", ag=40, agb=4,
+              per=40, perb=4, t=40, s=40, fel=40, felb=4, intb=4)
 
 
 def _validate(rule, pools=()):
@@ -735,8 +753,15 @@ def compile_entry(family, name, book=None, **params):
         raise ValueError("missing parameters " + ", ".join(missing))
     rule = instantiate(copy.deepcopy(entry["rule"]), params)
     _validate(rule)
-    return rule, dict(source=entry["label"], sha256=entry["sha256"], kind=entry.get("kind"),
-                      idiom=FIXTURE_LABEL)
+    receipt = dict(source=entry["label"], sha256=entry["sha256"], kind=entry.get("kind"),
+                   idiom=FIXTURE_LABEL)
+    if entry.get("omitted"):
+        receipt["omitted"] = list(entry["omitted"])
+    if entry.get("text_sha256"):
+        # The rule read from the book's own text (private OCR), pinned here.
+        receipt["text_source"] = entry["text_source"]
+        receipt["text_sha256"] = entry["text_sha256"]
+    return rule, receipt
 
 
 def _entry(family, book, name):
