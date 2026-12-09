@@ -1897,3 +1897,58 @@ SPELL_GAPS.update({
     "Corpulence": ("needs primitive: girth level change (the Fat and Skinny disadvantages; "
                    "rigid armor constricts for DR/3 crushing, then suffocation)"),
 })
+
+# Corpus-translator batch 8 (needs-feature spells, Create Object to Mollusk
+# Control, each read in the full-text Codex export). Rows whose text states no
+# fight effect get a no-combat verdict; the rest name the primitive they need
+# with the numbers the text states. Rows whose existing gap the text bears out
+# keep it.
+ENCHANT_ITEM = "needs primitive: enchantment (item creation"
+SENSE_ROLL = "needs primitive: sense roll modifier"
+SPELL_GAPS.update({
+    "Create Object": _nc("creates an ordinary object such as a robe, a sword or a cup, never "
+                         "magical or living"),
+    "Duplicate": _nc("copies a held object, as Create Object"),
+    "Crystal Ball": _nc("enchants a crystal ball for divination"),
+    "Cure Disease": _nc("kills one type of disease organism, cast over 10 minutes"),
+    "Enchant": _nc("the base enchantment spell, setting the roll for enchanting items"),
+    "Hair Growth": _nc("hair and nails grow fast, hampering only if left unchecked, no "
+                       "modifier stated"),
+    "Heat": _nc("heats an object over minutes, as a forge"),
+    "Hideaway": _nc("makes a container larger inside"),
+    "Leak": _nc("a container loses its contents"),
+    "Lighten": _nc("armor or a shield weighs less when worn"),
+    "Limit": _nc("restricts an enchanted item to chosen users"),
+    "Link": _nc("ties an item's spells to a trigger, described under Meta-Spells"),
+    "Lockmaster": _nc("opens locks"),
+    "Maintain Spell": _nc("an energy pool that maintains another spell"),
+    "Manastone": _nc("a Powerstone that does not recharge"),
+    "Create Warrior": SUMMONED + (" (IQ 10, ST, DX and HT 12, skill 16 with one weapon, created "
+                                  "unarmed and unarmored, 1 minute)"),
+    "Dancing Shield": ("needs primitive: animated item acting on its own (an enchanted shield "
+                       "blocks two attacks a turn at skill 16, Speed 5)"),
+    "Dancing Weapon": ("needs primitive: animated item acting on its own (an enchanted weapon "
+                       "attacks at skill 15, Speed 5, ST equal to the spell's power)"),
+    "Defending Shield": ENCHANT_ITEM + ", +1 to +3 to Block with the shield)",
+    "Defending Weapon": ENCHANT_ITEM + ", +1 to +3 to Parry with the weapon)",
+    "Deflect": ENCHANT_ITEM + ", PD +1 to +5 on the item)",
+    "Fortify": ENCHANT_ITEM + ", DR +1 to +5 on the item)",
+    "Ghost Weapon": ENCHANT_ITEM + ", the weapon strikes insubstantial beings)",
+    "Drunkenness": attribute_gap("IQ and DX, -1 per energy point, maximum 5"),
+    "Gauntness": ("needs primitive: girth level change (the Skinny disadvantage; armor and "
+                  "clothing hang loose for DX -2)"),
+    "Effigy": ("needs primitive: redirection of hostile spells to an object (the effigy rolls "
+               "against its caster's skill)"),
+    "Golem": SUMMONED + " (a golem; its attributes by type are on p. M116, not in this row)",
+    "Homunculus": ("needs primitive: spells cast from a remote point (the caster's spirit in a "
+                   "homunculus)"),
+    "Keen Ears": SENSE_ROLL,
+    "Keen Eyes": SENSE_ROLL,
+    "Keen Nose": SENSE_ROLL,
+    "Lesser Wish": "needs primitive: die-roll override (the wearer sets one roll's result)",
+    "Light Jet": attribute_gap("DX -4 on the next turn, then -1 for the combat, from a beam "
+                               "aimed at the face in darkness"),
+    "Loyal Sword": ("needs primitive: weapon returning to the owner's hand (Quick-Drawn when "
+                    "dropped, a thrown weapon returns at Move 12)"),
+    "Lure": "needs primitive: forced movement toward a hex (the area's center, resisted by IQ)",
+})
