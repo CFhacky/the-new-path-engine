@@ -170,6 +170,32 @@ Batch 6 read the next 120 queued rows (feats F to I).
 * source (1): the Complete Psionic "House Celare have the Wild Talent" row is
   a fragment of a sidebar, not a whole feat.
 
+### Corpus-translator pass, batch 7
+
+Batch 7 read the next 120 queued rows (feats I to M).
+
+* translated (6): Insightful Reflexes (Intelligence for Dexterity on Reflex:
+  the sheet gives both modifiers), Kobold Endurance (+4 Strength and
+  Constitution checks; the environment, suffocation and grapple-escape bonuses
+  are omitted), Initiate of Aasterinian (+2 competence Bluff, Disguise and
+  Sleight of Hand, for a spellscale), Initiate of Garyx (Empower on a fire
+  spell once a day with no slot increase), Maximize Spell-Like Ability
+  (metamagic, three times a day, no slot increase) and Magic Devotion (once a
+  day, a ranged touch bolt of 1d6 per two character levels at 30 feet + 5 per
+  two levels; the energy type is not stated, so the damage is untyped);
+* no combat effect (17): Initiate of Astilabor, Improved Familiar (two
+  books), Jack of All Trades, Killoren Ancient, Leap of the Heavens,
+  Lightfeet, Leadership, Leaping Climber, Legendary Climber, Legendary
+  Tracker, Lucky Break, Lucky Catch, Lucky Fingers, Master Manipulator,
+  Master of Undeath and Mind Over Body;
+* needs an engine piece (93): combat maneuver modifiers, threat range,
+  shaken and other conditions, rage state, psionic focus spent on single
+  checks, reserve feats, bardic music, legacy items, soulknife strikes,
+  metamagic cost reduction, energy resistance and others, each named;
+* source (4): the Incendar wild talent row and two Complete Mage
+  alternative-class-feature rows are fragments, not feats; Ironskin Chant's
+  DR value is OCR-damaged (it also needs bardic music uses).
+
 Damaged-row repairs: `translations.REPAIR` names, for a row whose own text is
 OCR damage, the same feat in a second scan (file, heading line, line count).
 `build --repair` stores that section in the private repair store
