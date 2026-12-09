@@ -61,6 +61,7 @@ from importers import codex_wh40krp  # noqa: E402
 from importers import codex_dnd35_creature  # noqa: E402
 from importers import codex_other_editions  # noqa: E402
 from importers import codex_recovered_other  # noqa: E402
+from importers import translated  # noqa: E402
 from importers import _codex_fighters  # noqa: E402
 import kernel_bridge  # noqa: E402
 import pit  # noqa: E402
@@ -184,6 +185,7 @@ ADDABLE = [
     ("psionic-", "PRC8 psionic powers", lambda: _importer("prc8_psionics").convert_all()),
     ("tob-", "Tome of Battle maneuvers", lambda: _importer("prc8_tob").convert_all()),
     ("5e-spell-", "5e spells", lambda: _importer("dnd5e").convert_spells()),
+    ("tr-", "Translated talents, items, powers and mutations", lambda: translated.convert_rules()),
 ]
 _ADDABLE = {}
 
@@ -468,6 +470,9 @@ CONVERTED_FIGHTERS = [
     ("", codex_other_editions.fighter, "5e Codex creatures", codex_other_editions.fighter_names),
     ("Codex ", codex_recovered_other.fight_sheet, "Codex AD&D 2e monsters and Warhammer units",
      codex_recovered_other.creature_names),
+    # Other-system rows the translator skills turned into 3.5e stat blocks.
+    ("Translated ", translated.fight_sheet, "Translated to 3.5e (Warhammer, 40K, 5e, AD&D)",
+     translated.creature_names),
     # Any converted Codex 3.5 spell (codex-spell-<name>) or feat
     # (codex-feat-<name>; metamagic feats on a sample spell) on the hobgoblin.
     ("Codex ", _codex_fighters.fight_sheet, "Codex 3.5 spells and feats", _codex_fighters.names),

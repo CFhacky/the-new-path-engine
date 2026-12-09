@@ -1,0 +1,91 @@
+{
+ "wfrp_creature|WFRP: Old World Bestiary|Johann Schmidt": {
+  "sha256": [
+   "68a15562af44b99e7b34b87a207a86d2df020a4345860abd28a87dc1f24b0289"
+  ],
+  "tier": 5,
+  "kind": "creature",
+  "sheet": {
+   "name": "Johann Schmidt, Typical Soldier",
+   "system": "35",
+   "status": "translated from WFRP 2e (system-translator tables)",
+   "scope": "Human Warrior 3 built from the WFRP profile: great weapon attack, mail shirt and leather. Skills and non-combat talents are not on the sheet.",
+   "source": "WFRP: Old World Bestiary, Johann Schmidt (Typical Soldier); text sha256 68a15562af44b99e7b34b87a207a86d2df020a4345860abd28a87dc1f24b0289",
+   "reviewed": false,
+   "hp": 39,
+   "ac": 14,
+   "touch": 10,
+   "dr": 0,
+   "sr": 0,
+   "defense": 9,
+   "initiative": 0,
+   "bab": 3,
+   "saves": {
+    "fort": 3,
+    "ref": 1,
+    "will": 1
+   },
+   "abilities": {
+    "Great weapon": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 4,
+       "dice": "2d6",
+       "bonus": 1,
+       "power_category": "two_hand"
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "second attack (A 2): one attack a round at BAB +3",
+    "Strike to Injure and Strike to Stun",
+    "skills (Dodge Blow, Intimidate, Perception and others)"
+   ]
+  },
+  "gurps": {
+   "points": 75,
+   "ST": 10,
+   "DX": 10,
+   "IQ": 10,
+   "HT": 11,
+   "HP": 11,
+   "Will": 10,
+   "Per": 10,
+   "Move": 5,
+   "DR": "3 (mail shirt, torso), 2 (leather, limbs and head)",
+   "attacks": [
+    {
+     "name": "Greatsword",
+     "skill": 12,
+     "damage": "sw+3 cut (1d+3)",
+     "reach": "1,2",
+     "parry": 9
+    }
+   ],
+   "advantages": [
+    "Fit",
+    "Hard to Kill 1"
+   ],
+   "skills": {
+    "Two-Handed Sword": 12,
+    "Brawling": 11,
+    "Intimidation": 10
+   }
+  },
+  "basis": [
+   "WFRP percentile table: 31-40% = 3.5 score 10-12, GURPS 10-11",
+   "WFRP Wounds x3 = 3.5 HP (13 x 3 = 39)",
+   "Basic career = levels 1-4 (Warrior 3), tier 5",
+   "Strike Mighty Blow: +1 damage",
+   "Medium armour (mail shirt and leather): chain shirt, AC 14"
+  ],
+  "omitted": [
+   "second attack (A 2)",
+   "Strike to Injure, Strike to Stun",
+   "skills"
+  ]
+ }
+}
