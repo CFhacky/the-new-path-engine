@@ -151,6 +151,14 @@ class Compile(unittest.TestCase):
         with self.assertRaises(ValueError):
             c.compile_feat("Unbelievable Luck", save="charisma")
 
+    def test_scaled_dice(self):
+        rule, receipt = c.compile_feat("Infernal Sorcerer Howl", spell_level=5, cha_mod=3)
+        howl = rule["effects"][0]
+        self.assertEqual((howl["value"], howl["dc"], howl["cone"]), ("5d6", 18, 30))
+        self.assertEqual(receipt["needs"], ["spell_slots"])
+        with self.assertRaises(ValueError):
+            c.compile_feat("Infernal Sorcerer Howl", spell_level=0, cha_mod=3)
+
     def test_pools(self):
         card = c.opt_in(control("hobgoblin-warrior.json"), "Unbelievable Luck", save="will")
         card = c.opt_in(card, "Survivor's Luck")
