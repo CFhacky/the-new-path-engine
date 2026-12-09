@@ -537,6 +537,58 @@ def effective_score(card, mods, k):
     return (max(sets) if sets else base) + mod_total([m for m in rows if m["stat"] == k])
 
 
+def dex_stand_in(card):
+    """The Dexterity modifier a card without a Dexterity score already
+    carries: its initiative, the total its Dexterity feeds (SRD Initiative:
+    the Dexterity modifier). OpenTemple's entangle penalty is a -4 on the
+    creature's Dexterity as its stats derive it (SpellEffectCallbacks.cs:
+    2086-2094 EntangleAttributeMalus, AbilityScoreLevel). None when the card
+    has a score, or no integer initiative to read."""
+    if type(card.get("attributes", {}).get("dex")) is int:
+        return None
+    x = card.get("initiative")
+    return x if type(x) is int else None
+
+
+# Every combatant's way out of an entanglement: OpenTemple offers Break
+# Free (a standard action, D20ActionDef.cs:478-483) to any creature whose
+# condition answers QUE_Is_BreakFree_Possible (SpellEffects.cs:1012,
+# CommonConditionCallbacks.cs:37-47), which rolls the condition's own check
+# (EntangleBreakFree, SpellEffectCallbacks.cs:1424). Here the check is the
+# record's ``escape`` spec (Turn.escape); a turn adds this rule for a unit so
+# entangled whose sheet has no release rule of its own (with_break_free).
+BREAK_FREE = "Break Free"
+BREAK_FREE_RULE = dict(time="main", held=True, cost={}, effects=[dict(op="release")])
+
+
+def with_break_free(rules, unit):
+    """``rules`` with BREAK_FREE added when ``unit`` is entangled with a way
+    out (an escape spec, or a grapple by an effect), is not held by a
+    creature, and has neither a release rule nor a rule of that name."""
+    r = unit.get("entangled")
+    if (not r or "held_by" in unit or not ("grapple" in r or r.get("escape"))
+            or BREAK_FREE in rules
+            or any(e["op"] == "release" for x in rules.values() for e in x["effects"])):
+        return rules
+    return {**rules, BREAK_FREE: BREAK_FREE_RULE}
+
+
+def score_modifiers(card, mods, k):
+    """(base, current) modifier of ability k under its active modifiers. A
+    card without a Dexterity score stands in its initiative (dex_stand_in)
+    for the base Dexterity modifier; only Dexterity added in even amounts
+    moves it there, which changes the modifier by half that amount whatever
+    the unknown score. No score is supplied: anything else is refused."""
+    if k == "dex" and type(card.get("attributes", {}).get("dex")) is not int:
+        base = dex_stand_in(card)
+        rows = ability_rows(mods, k)
+        total = mod_total([m for m in rows if m["stat"] == k])
+        require(base is not None and all(m["stat"] == k for m in rows) and total % 2 == 0,
+                MISSING_SCORE)
+        return base, max(-5, base + total // 2)
+    return score_modifier(base_score(card, k)), score_modifier(effective_score(card, mods, k))
+
+
 def ability_delta(card, mods, k):
     """D35E entity.js:3004 modDiffs: the change in the ability modifier that
     the derived values (attack, damage, AC, saves, initiative, HP) take as a
@@ -544,7 +596,8 @@ def ability_delta(card, mods, k):
     no modifier to the score is active."""
     if not ability_rows(mods, k):
         return 0
-    return score_modifier(effective_score(card, mods, k)) - score_modifier(base_score(card, k))
+    base, now = score_modifiers(card, mods, k)
+    return now - base
 
 
 def con_hp(card, mods):
@@ -599,8 +652,7 @@ def dex_ac_term(card, modifier, denied):
 def dex_ac_delta(card, mods, denied):
     if not ability_rows(mods, "dex"):
         return 0
-    base = score_modifier(base_score(card, "dex"))
-    now = score_modifier(effective_score(card, mods, "dex"))
+    base, now = score_modifiers(card, mods, "dex")
     return dex_ac_term(card, now, denied) - dex_ac_term(card, base, denied)
 
 
@@ -876,9 +928,13 @@ CREATURE_TYPES = frozenset(
 SUBTYPE = re.compile(r"[a-z][a-z_]*")
 TYPE_FILTERS = ("only", "except", "by_type")
 # Alignments: OpenTemple's Alignment enum (vendor/opentemple/Core/Systems/D20/
-# Alignment.cs:14-22), lower-cased. A card's "alignment" is one of them.
+# Alignment.cs:14-22), lower-cased, and 5e's "unaligned". A card's
+# "alignment" is one of them. A card without one, or "unaligned", sets no
+# component flag: neutral on both axes, as true_neutral (the 3.5 alignment
+# spells define their neutral arm, HolySmite.cs:44-49; 5e "unaligned" is
+# neither good nor evil, lawful nor chaotic).
 ALIGNMENTS = ("lawful_good", "neutral_good", "chaotic_good", "lawful_neutral", "true_neutral",
-              "chaotic_neutral", "lawful_evil", "neutral_evil", "chaotic_evil")
+              "chaotic_neutral", "lawful_evil", "neutral_evil", "chaotic_evil", "unaligned")
 # What a filter's "alignments" may list: the four flags its spell scripts test
 # (AlignmentExtensions.cs:33-51 IsLawful, IsChaotic, IsGood, IsEvil). A neutral
 # target has none of a pair; a filter reaches it by its order (HolySmite.cs:44-49
@@ -967,7 +1023,7 @@ def target_matches(card, m):
     by_type, by_alignment = match_parts(m)
     return (not by_type or type_matches(card["type"], m)) and (
         not by_alignment
-        or any(x in m["alignments"] for x in alignment_components(card["alignment"])))
+        or any(x in m["alignments"] for x in alignment_components(card.get("alignment") or "")))
 EXTRA = {
     "summon": {"duration", "count", "concentration"},
     "area": {"radius", "rounds", "center", "effects", "tags", "max_range", "pulse", "enter", "drift",
@@ -1407,6 +1463,11 @@ def validate_effect(e, pools, depth=0):
         if "count" in e:
             require(type(e["count"]) is not int or e["count"] >= 1, "invalid summon count")
             amount(e["count"])
+            if isinstance(e["count"], str):
+                # The lowest roll must bring a creature: "1d4-5" could roll
+                # nothing (or less), which no summoning table offers.
+                n, _, k = DICE.fullmatch(e["count"]).groups()
+                require(int(n) + int(k or 0) >= 1, "invalid summon count")
         # SUMMON_CONCENTRATION: rounds the creatures stay once the caster
         # stops concentrating (Turn.release_concentration).
         if "concentration" in e:
@@ -2704,7 +2765,7 @@ class Turn:
         self.i = state["order"][state["index"] % len(state["order"])]
         self.u = state["units"]
         self.c = [x["card"] for x in state["sheets"]]
-        self.rules = [x["rules"] for x in state["sheets"]]
+        self.rules = [with_break_free(x["rules"], u) for x, u in zip(state["sheets"], self.u)]
         self.d = [f.Defender(**x["native"]) for x in self.u]
         self.events = []
         self.dice = []
@@ -2764,8 +2825,7 @@ class Turn:
         if not k or not ability_rows(self.u[i]["mods"], k):
             return 0
         require(terms is not None, "missing damage ability")
-        base = score_modifier(base_score(self.c[i], k))
-        now = score_modifier(effective_score(self.c[i], self.u[i]["mods"], k))
+        base, now = score_modifiers(self.c[i], self.u[i]["mods"], k)
         return ability_damage(now, terms["halves"]) - ability_damage(base, terms["halves"])
 
     def sync_scores(self, i):
@@ -3154,6 +3214,8 @@ class Turn:
             if outcome is not None:
                 chosen = completing = outcome
         policy = self.c[i].get("policy", list(self.rules[i]))
+        if BREAK_FREE in self.rules[i] and BREAK_FREE not in policy:
+            policy = [*policy, BREAK_FREE]
         previous = self.window.get("manual", None)
         self.window["manual"] = chosen is not None
         entries = []
@@ -3630,7 +3692,7 @@ class Turn:
             self.profile(i, e)
         elif op in ("mod", "remove"):
             group = e.get("group", e.get("stat"))
-            if op == "mod":
+            if op == "mod" and not e.get("_stand_in"):
                 check_ability_mod(self.c[j], e["stat"])
             if not e.get("stack"):
                 u["mods"] = [m for m in u["mods"] if m["group"] != group]
@@ -3720,10 +3782,20 @@ class Turn:
                                 rounds=left))
         if "grapple" not in record:
             # The condition's attack and Dexterity penalties, as modifiers of
-            # its group that its end removes.
+            # its group that its end removes. A card without a Dexterity
+            # score takes the penalty on the modifier its initiative carries
+            # (dex_stand_in); with neither, the Dexterity part is recorded
+            # as not applied and the rest of the condition stands.
             for stat, value in (("accuracy", -2), ("dex", -4)):
-                self.effect(i, dict(op="mod", target="other", stat=stat, value=value, group=group,
-                                    until="encounter", stack=True))
+                m = dict(op="mod", target="other", stat=stat, value=value, group=group,
+                         until="encounter", stack=True)
+                if stat == "dex" and type(self.c[j].get("attributes", {}).get("dex")) is not int:
+                    if dex_stand_in(self.c[j]) is None:
+                        self.events.append(dict(actor=i, target=j, effect="mod", stat=stat,
+                                                not_applied=MISSING_SCORE))
+                        continue
+                    m["_stand_in"] = True
+                self.effect(i, m)
 
     def escapable(self, i):
         """Whether i is held, or entangled with a way out (Turn.escape)."""
@@ -3882,16 +3954,14 @@ class Turn:
     def creature_type_gate(self, j, e):
         """only / except / by_type against creature j: (go on, replacement).
         A card is refused when a filter tests what it does not record: its
-        creature type, or its alignment (never assumed neutral)."""
+        creature type. A card without an alignment is neutral on both axes
+        (ALIGNMENTS)."""
         card = self.c[j]
         parts = [match_parts(m) for m in [e[k] for k in ("only", "except") if k in e]
                  + list(e.get("by_type", ()))]
         if any(t for t, _ in parts):
             require(card.get("type") is not None,
                     "creature type filter needs the target's creature type")
-        if any(a for _, a in parts):
-            require(card.get("alignment") is not None,
-                    "alignment filter needs the target's alignment")
         if "only" in e and not target_matches(card, e["only"]):
             self.events.append(dict(actor=j, unaffected="only"))
             return False, None

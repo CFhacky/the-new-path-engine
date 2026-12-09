@@ -1557,6 +1557,13 @@ BUILTINS["EffectDamageIncrease"] = _mod("bonus", 1, 0, 1)
 BUILTINS["EffectDamageDecrease"] = _mod("bonus", -1, 0, 1)
 
 
+@builtin("EffectDazed")
+def _dazed(run, a):
+    """EffectDazed(): no actions, no AC change (nwscript EffectDazed), the
+    engine's "dazed" modifier (abilities.DAZED); emit.mod_effects writes it."""
+    return Eff([dict(k="mod", stat="dazed", sign=1, value=1)])
+
+
 @builtin("EffectConcealment")
 def _concealment(run, a):
     """EffectConcealment(nPercentage, nMissType=MISS_CHANCE_TYPE_NORMAL): a

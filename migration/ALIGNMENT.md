@@ -16,12 +16,13 @@ A match may carry `"alignments"`, a list drawn from lawful, chaotic, good, evil.
 
 A match with both a type part (`types`, `subtypes`) and an alignment part holds only when both parts hold. A match with one part tests only that part.
 
+A target without `alignment`, or with `"unaligned"` (5e), sets none of the four flags: it is neutral on both axes and takes the same arm as true_neutral. The 3.5 alignment spells define that arm (HolySmite.cs:44-49), and 5e "unaligned" is neither good nor evil, lawful nor chaotic. A sheet's own alignment field ("LE", "lawful evil", "unaligned") is read into these names by sheets.card_alignment; the pf1 and 5e SRD layouts map it.
+
 Neutral targets are reached through branch order. Holy Smite (vendor/opentemple/Scripts/Spells/HolySmite.cs:44-49) tests good first (unaffected), then evil, and leaves everything else, neutral included, to its last arm. In the engine that is `except {"alignments": ["good"]}`, then a `by_type` branch on evil, then the base effect.
 
 ## Refusals
 
 - "creature type filter needs the target's creature type": a match with a type part meets a target without `type`.
-- "alignment filter needs the target's alignment": a match with an alignment part meets a target without `alignment`. The source does not say how such a target is handled, so the engine refuses rather than guessing.
 - "card alignment" (native input guard): the target card's `alignment` is not one of the nine names. abilities.validate_alignment refuses such a card before a fight ("invalid alignment"), so the guard is not reached from a validated report. A malformed match is refused by abilities.validate_type_match ("invalid creature type match"); natively by "creature type match only/except" or "by_type branch".
 
 The type check runs before the alignment check, over every match on the effect.
@@ -36,7 +37,7 @@ A holy weapon is a profile with a `by_type` branch on `{"alignments": ["evil"]}`
 - Codex 3.5 creatures: the `Alignment:` field of older blocks, or the alignment code before the size on newer blocks (scripts/importers/codex_dnd35_creature_lib/statblock.py). 5th-edition blocks read it from the size/type line (fifth.py).
 - 5e SRD and Codex other editions: the `alignment` field (scripts/importers/dnd5e.py, codex_other_editions_lib).
 
-scripts/importers/_alignment.py maps the text. A qualifier (always, usually, often) is dropped. Text that names no single alignment ("any", "unaligned", "any evil", two alignments) leaves the card without one and records an omitted note.
+scripts/importers/_alignment.py maps the text. A qualifier (always, usually, often) is dropped. Text that names no single alignment ("any", "any evil", two alignments) leaves the card without one and records an omitted note; such a card is neutral on both axes.
 
 ## Rows still blocked
 

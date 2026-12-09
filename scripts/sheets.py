@@ -18,6 +18,27 @@ try:
     from . import sensing
 except ImportError:
     import sensing
+try:
+    from .importers import _alignment
+except ImportError:
+    from importers import _alignment
+
+# abilities.ALIGNMENTS: the names a card's "alignment" takes.
+CARD_ALIGNMENTS = ("lawful_good", "neutral_good", "chaotic_good", "lawful_neutral", "true_neutral",
+                   "chaotic_neutral", "lawful_evil", "neutral_evil", "chaotic_evil", "unaligned")
+
+
+def card_alignment(value):
+    """A sheet's alignment field as a card alignment: an engine name as is,
+    a stat block's code ("LE") or phrase ("lawful evil", "Always neutral"),
+    or 5e "unaligned"; None when it names no single alignment."""
+    if value in CARD_ALIGNMENTS:
+        return value
+    if not isinstance(value, str):
+        return None
+    if " ".join(value.split()).casefold() == "unaligned":
+        return "unaligned"
+    return _alignment.from_code(value.strip()) or _alignment.from_text(value)
 
 SYSTEMS = "35 gurps4 hybrid 3e 5e 5e24 adnd1 adnd2 basic 4e pf1 pf2".split()
 SKILL = [
@@ -358,6 +379,16 @@ def compile_sheet(source, overlay=None, *, catalog=None):
         raise ValueError("keep foreign system tag and supply target values separately")
     card, changes, conflicts = combine(parts, overlay)
     errors = ["conflicting " + x for x in conflicts]
+    unread_alignment = None
+    if "alignment" in card:
+        # The sheet's own alignment field, read into the engine's names. One
+        # that names no single alignment ("any alignment") leaves none: the
+        # card is then neutral on both axes (abilities.ALIGNMENTS).
+        alignment = card_alignment(card["alignment"])
+        if alignment is None:
+            unread_alignment = card.pop("alignment")
+        else:
+            card["alignment"] = alignment
     try:
         skill_ranks(card)
     except ValueError as exc:
@@ -368,6 +399,8 @@ def compile_sheet(source, overlay=None, *, catalog=None):
     ranges = {}
     system = card.get("system")
     notes.extend(edition_import.edition_notes(system, card))
+    if unread_alignment is not None:
+        notes.append(f"alignment {unread_alignment!r} names no single alignment")
     if system not in SYSTEMS:
         errors.append("declare system from " + ", ".join(SYSTEMS))
     if not isinstance(card.get("name"), str) or not card.get("name", "").strip():

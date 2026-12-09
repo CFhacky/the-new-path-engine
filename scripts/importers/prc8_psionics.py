@@ -209,7 +209,7 @@ PRIMITIVE = {
     "Immunity": "condition immunity", "DamageImmunityIncrease": "damage immunity percentage",
     "DamageResistance": "energy resistance buff", "DamageReduction": "damage reduction buff",
     "TemporaryHitpoints": "temporary hit points", "Stunned": "stun condition",
-    "Dazed": "daze condition", "Knockdown": "knockdown (prone) on a failed save",
+    "Knockdown": "knockdown (prone) on a failed save",
     "Paralyze": "paralysis condition", "CutsceneParalyze": "paralysis condition",
     "CutsceneImmobilize": "immobilization", "Entangle": "entangle condition",
     "Blindness": "blindness condition", "Deaf": "deafness condition",
@@ -402,7 +402,8 @@ def analyse(record, setup):
         raise Unsupported("idiom: more than one immunity gate")
     return dict(condition=conditions[0] if conditions else None, applied=best.applied, pr=int(pr[0].split(":")[1]) if pr else None,
                 touch=touch[0].split(":")[1] if touch else None, save=save,
-                pp_cost=best.pp_cost)
+                pp_cost=best.pp_cost,
+                calls=[c for c in best.unknown_calls if not c.startswith(("Get", "PRCGet"))])
 
 
 def _halved(applied):
@@ -442,9 +443,11 @@ def compile_effects(record, variant, setup, attack, rule_name):
     for a in applied:
         for e in a["effects"]:
             if e.name not in ("Damage", "Heal", "SavingThrowIncrease", "SkillIncrease", "SkillDecrease",
-                              "AbilityIncrease", "AbilityDecrease") and e.name not in BUFF_STATS:
+                              "AbilityIncrease", "AbilityDecrease", "Dazed") and e.name not in BUFF_STATS:
                 raise Unsupported(_primitive(e))
     save, pr = path["save"], path["pr"]
+    if "Dazed" in names:
+        return _dazed(applied, names, path, attack, rule_name)
     if path["condition"] and not set(names) <= {"Damage"}:
         raise Unsupported("idiom: immunity gate on a beneficial power")
     if set(names) <= {"Damage"}:
@@ -601,6 +604,42 @@ def compile_effects(record, variant, setup, attack, rule_name):
     if any(n > 1 for n in groups.values()):
         raise Unsupported("idiom: two modifiers to one statistic")
     return effects, {}, "manifester only (touch powers applied to the manifester)"
+
+
+def _dazed(applied, names, path, attack, rule_name):
+    """EffectDazed on the power's one target: no actions, no AC change
+    (nwscript EffectDazed), the engine's "dazed" modifier (abilities.DAZED)
+    for the stated rounds, behind the power's save, power resistance and
+    immunity gate."""
+    if set(names) != {"Dazed"}:
+        raise Unsupported("idiom: dazed with other effects")
+    if path["calls"]:
+        # A call the tracer does not model may change the creature too
+        # (Ego Whip's ApplyAbilityDamage): never convert around it.
+        raise Unsupported("idiom: unmodelled call " + path["calls"][0])
+    if attack is not None:
+        raise ValueError("this power does not use an attack bonus")
+    if path["touch"]:
+        raise Unsupported("idiom: dazed delivered by a touch attack")
+    if any(a["target"] != interp.TARGET for a in applied):
+        raise Unsupported("needs primitive: modifier over an area")
+    if len(applied) != 1 or applied[0]["duration"] != "DURATION_TYPE_TEMPORARY":
+        raise Unsupported("idiom: dazed duration")
+    seconds = applied[0]["seconds"]
+    if not isinstance(seconds, (int, float)) or seconds <= 0 or seconds % 6:
+        raise Unsupported("idiom: dazed duration in seconds", repr(seconds))
+    effect = dict(op="mod", stat="dazed", value=1, target="other", until="end",
+                  turns=int(seconds // 6), group=f"prc8.{rule_name}.dazed")
+    if path["condition"]:
+        effect["condition"] = path["condition"]
+    if path["pr"] is not None:
+        effect.update(sr=True, cl=path["pr"])
+    save = path["save"]
+    if save is not None:
+        if save["half"]:
+            raise Unsupported("idiom: halved dazed")
+        effect.update(save=save["save"], dc=save["dc"])
+    return [effect], dict(needs_sight=True), "single visible enemy"
 
 
 # --------------------------------------------------------------------------

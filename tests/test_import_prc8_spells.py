@@ -98,6 +98,11 @@ class Extraction(unittest.TestCase):
         # Areas of effect convert, or name what their scripts need.
         self.assertNotIn("needs primitive: persistent area of effect", tags)
         self.assertIn("needs primitive: wall (persistent area of effect)", tags)
+        # EffectDazed is the dazed modifier: Stinking Cloud names its area instead.
+        self.assertNotIn("needs primitive: EffectDazed", tags)
+        stinking = [i for i in results if i["name"] == "Stinking Cloud"]
+        self.assertEqual([i["tag"] for i in stinking],
+                         ["needs primitive: area script effect on every creature inside"])
 
     def test_converted_rules_validate(self):
         from abilities import validate_effect
