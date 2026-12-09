@@ -321,15 +321,16 @@ def start(reports, actors, seed=0, scoped=False, zones=None, opening="declared")
         )
         cone_rules = [
             effect for rule in reports[i]["rules"].values() for effect in rule["effects"]
-            if effect.get("cone")
+            if effect.get("cone") or effect.get("line")
         ]
         for effect in cone_rules:
             for other, report in enumerate(reports):
                 if other != i:
                     target = report["card"]
                     require(effect.get("save") is None or effect["save"] in target.get("saves", {}),
-                            "cone requires a save total on all possible targets")
-                    require(not effect.get("sr") or "sr" in target, "cone requires explicit SR")
+                            "cone or line requires a save total on all possible targets")
+                    require(not effect.get("sr") or "sr" in target,
+                            "cone or line requires explicit SR")
         for spec in x.get("spells", {}).values():
             a.integer(spec["level"], 0)
             a.integer(spec["concentration"])
@@ -1149,6 +1150,8 @@ class Turn(a.Turn):
         for e in r["effects"]:
             if e.get("cone") and self.people[j]["position"] == x["position"]:
                 return self.reject("cone requires a nonzero direction")
+            if e.get("line") and self.people[j]["position"] == x["position"]:
+                return self.reject("line requires a nonzero direction")
             if e["op"] in ("energy", "area") and "max_range" in e and (
                 dist > e["max_range"] or not terrain.clear(
                     self.zones, x["position"], self.people[j]["position"], {"solid", "barrier"}
@@ -2262,20 +2265,29 @@ class Turn(a.Turn):
         log.update(round=self.round, id=self.ids[i])
         return log
 
-    def cone_effect(self, caster, effect):
+    def cone_effect(self, caster, effect, shape="cone"):
+        """A cone, or a line (LINE_AREA, shape "line"): every present
+        creature but the caster in it, in turn order, one damage roll."""
         aim = self.people[self.other(caster)]["position"]
         origin = self.people[caster]["position"]
+        if shape == "line":
+            width = effect.get("line_width", terrain.LINE_WIDTH)
+            def within(o, t, p, n):
+                return terrain.within_line(o, t, p, n, width)
+        else:
+            within = terrain.within_cone
         targets = [
             j for j in self.s["order"]
             if j != caster and self.present(j) and self.same_plane(caster, j)
-            and terrain.within_cone(origin, aim, self.people[j]["position"], effect["cone"])
+            and within(origin, aim, self.people[j]["position"], effect[shape])
             and terrain.clear(self.zones, origin, self.people[j]["position"], {"solid", "barrier"})
         ]
         value = a.effect_value(effect)
-        self.events.append(dict(actor=caster, cone=effect["cone"], damage_roll=value,
-                                targets=[self.ids[j] for j in targets]))
+        self.events.append({"actor": caster, shape: effect[shape], "damage_roll": value,
+                            "targets": [self.ids[j] for j in targets]})
         packet = dict(effect, value=value)
-        packet.pop("cone")
+        packet.pop(shape)
+        packet.pop("line_width", None)
         prior = getattr(self, "pair", None)
         try:
             for j in targets:
@@ -2367,6 +2379,9 @@ class Turn(a.Turn):
             return
         if e["op"] == "energy" and "cone" in e:
             self.cone_effect(i, e)
+            return
+        if e["op"] == "energy" and "line" in e:
+            self.cone_effect(i, e, "line")
             return
         if e["op"] == "area":
             self.area(i, e)
