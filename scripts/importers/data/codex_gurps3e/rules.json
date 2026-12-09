@@ -4535,11 +4535,11 @@
   "sha256": "1640942649e538088be36e737437883e7f5ea7d76ff7013c5f339a32a8033a96"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Inscribe": {
-  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
+  "gap": "source: no combat rule in the text (creates an inscription)",
   "sha256": "254f892da656661690c2e106cc3bb0279fb141554cc0df7ecc25e2775bf2c7f8"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Insignificance": {
-  "gap": "source: resistance described only in the text (special resistance)",
+  "gap": "source: no combat rule in the text (social contacts ignore the subject; an attack ends it for the victim)",
   "sha256": "b1b4ddab0b17d0669588aeb97c9c95227410a08fb2d0aaa7939de05581ce249b"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Instant Neutralize Poison": {
@@ -4547,7 +4547,7 @@
   "sha256": "161c5ef0d47a0261ed20cae4c99590382ae1e0376e740f4b043bd4e75007b0c8"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Irradiate": {
-  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
+  "gap": "needs primitive: radiation dose (rads per hour in an area)",
   "sha256": "7c2b36a826cc62b7bbe34eb93c0b13364376809c3a7b174936e8694b151a4462"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Jump": {
@@ -4571,11 +4571,11 @@
   "sha256": "7368ffef90df151fba0605e37fddbf506dfce849ff6bb714cd33332f554a06a2"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Lend Spell": {
-  "gap": "source: effect only in the description (no hand translation; the 3 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (passes control of a maintained spell)",
   "sha256": "50260e78168e85c457bd47471b8e75a2c1df831e216486925268154d05cdbffa"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Lengthen Limb": {
-  "gap": "source: effect only in the description (no hand translation; the 5 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (lengthens a limb for reaching while the caster stays still)",
   "sha256": "2e00d584dfba6b454768d58d5b7aae0824aab0a47998690a181d1d6b03c74468"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Light Tread": {
@@ -4613,7 +4613,7 @@
   "sha256": "6dcf2d6d505aa77b4bb66b6983605b87bd784c6e351d2dfa2571ad1530a98a45"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Long March": {
-  "gap": "source: effect only in the description (no hand translation; the 1 minute casting time is supported)",
+  "gap": "source: no combat rule in the text (long-distance travel rate; combat Move unaffected)",
   "sha256": "02043cb82c3f29a85be3bb5f5ced56723c21838959c90a69a1f93e5bea15d9ef"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Lure": {
@@ -4625,7 +4625,7 @@
   "sha256": "03487f392d35dd9ecc8fd70fbf1cb0573d8b1bc22cde0c36b8a95d545029d412"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Machine Possession/TL": {
-  "gap": "source: effect only in the description (no hand translation; the 30 seconds casting time is supported)",
+  "gap": "needs primitive: control of the subject's actions by the caster (a machine animated by the caster's spirit)",
   "sha256": "2112dca3ba1615207377505029c069c17718c09c639548c8bef28a9ee2507af5"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Machine Speech/TL": {
@@ -4633,7 +4633,7 @@
   "sha256": "c93eeb83b17e3d1ed9ebf4d9d49cf71e0529accf5b32bc33929adee2d5e32859"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Machine Summoning/TL": {
-  "gap": "source: effect only in the description (no hand translation; the 4 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (calls a machine that does not attack)",
   "sha256": "ec391445f4acbb9b813ffb3fb39638ac8f99623d8197aa0deb5a7ec2768f1c9f"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Mage Light": {
@@ -4653,7 +4653,7 @@
   "sha256": "a506cf7215e88db15c2c696e7432028f8f4f04aa48660f15357e15159cc2087c"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Malfunction/TL": {
-  "gap": "source: affects machines only",
+  "gap": "needs primitive: disabling a machine (GURPS creatures carry no machine type)",
   "sha256": "ef1bcb13daaf02a47c0f9651d90b26137a679e3dffc019fe320329cf48314124"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Manastone": {
@@ -4661,19 +4661,19 @@
   "sha256": "821dde8ffd96e6180fecae23e48ed2f42554da8be976007fc7a13b6ce03dd492"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Mapmaker": {
-  "gap": "source: effect only in the description (no hand translation; the 10 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (draws a map)",
   "sha256": "7f69ff3aac7b7611ef42eb18a028952c2a86610940fdd9440d10a8724e3be097"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Memorize": {
-  "gap": "source: effect only in the description (no hand translation; the 2 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (perfect memory)",
   "sha256": "2548eca2f3444dc1ecd2ce8b293ed8b28e307b9b917b01d473424da27046d9ab"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Merging Shapeshifting": {
-  "gap": "source: effect only in the description (no hand translation; the 30 seconds casting time is supported)",
+  "gap": "needs primitive: alternate form (two subjects merged into one)",
   "sha256": "bc58b2fb9a0b9984468a084f2ad80b655de210751f120b54848eb90d6f6c802c"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Message": {
-  "gap": "source: resisting attribute not named",
+  "gap": "source: no combat rule in the text (carries a message by sound, as listed under Sound)",
   "sha256": "49e8cf4a0566512de1d25e6b8358e62759d7b3e8e3b8107f247382e1e7403ba1"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Metal Vision": {
@@ -4685,7 +4685,7 @@
   "sha256": "06d21c77fcfd3ba2f0b7f8a7b2ec683acd474133bc8cf624c3b3299ee936158d"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Move Terrain": {
-  "gap": "source: resistance described only in the text (special resistance)",
+  "gap": "source: no combat rule in the text (transports an area of terrain, cast over a minute)",
   "sha256": "7cd3d3007a0ff2d1b9e38b7be41e44e48657005b51c1edd70725e4d9800da39e"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Mud Jet": {
@@ -4697,11 +4697,11 @@
   "sha256": "10cf45804eb78cff7b1fb6e37f0de35123ad0a9bd7c29cfe9f4337ff2accb460"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Mystic Mark": {
-  "gap": "source: resistance described only in the text (special resistance)",
+  "gap": "source: no combat rule in the text (invisible mark)",
   "sha256": "fde6b43a44323006a0b4222eb1ab9a3054dab1ea45c09745419f57ff6e0ee072"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Oath": {
-  "gap": "source: resistance described only in the text (special resistance)",
+  "gap": "source: no combat rule in the text (binds a willing subject to an oath)",
   "sha256": "eb964b5a1cdd81fa7cb642c2c85341b510f8d44b7427d312131e71efcf6be5c1"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Penetrating Blade": {
@@ -4713,11 +4713,11 @@
   "sha256": "4d53ed423de35c32e9ed30cca600d6890f8c576b0bc78dc3d3d22fb550229470"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Permanent Shapeshifting": {
-  "gap": "source: effect only in the description (no hand translation; the 1 minute casting time is supported)",
+  "gap": "needs primitive: alternate form",
   "sha256": "636a0460a5c1a4c339bba94d3593dc44a593ef40a444338914c2b30d5aca923d"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Phantom": {
-  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
+  "gap": "needs primitive: created ally with ST and DX up to the caster's skill, real only to those who lose an IQ contest (phantom)",
   "sha256": "4a83c37971fef7fb06b967844d2933932aada9b73a01bdd68dbe2490087367a0"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Phase": {
@@ -4745,11 +4745,11 @@
   }
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Planar Visit": {
-  "gap": "source: effect only in the description (no hand translation; the 30 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (spirit travel to another plane)",
   "sha256": "da422fde22d6b47cf15633cb2be9b64d6f37e944908f4242cab86386be9e3535"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Plane Shift": {
-  "gap": "source: effect only in the description (no hand translation; the 5 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (travel to another plane)",
   "sha256": "6849fa3e4078f4541a8faeb7a37ebe99077dc7415d5ed7b1eea2c1cb371a068f"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Plant Control": {
@@ -4773,11 +4773,11 @@
   "sha256": "e24f09fbcb7db1122beb0b81bd6b9822229fb17dedf45c76dba7001039de3af3"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Prepare Game": {
-  "gap": "source: effect only in the description (no hand translation; the 10 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (dresses game for cooking)",
   "sha256": "f94e564c70855f8233cf041ab395ca3daf83bd7538f866548a2fafbd47a16886"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Presence": {
-  "gap": "source: resistance described only in the text (special resistance)",
+  "gap": "source: reaction rolls only (draws attention; doubles reaction modifiers)",
   "sha256": "fd55230fd4ade015755e9817673bafc521c3bc83d661e95d3c70fa0773d60c9e"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Preserve Fuel/TL": {
@@ -4785,7 +4785,7 @@
   "sha256": "be1f9d8967f5654674b0ca719b8ac91351ec5bd71f923547a1782f0f2baf01e6"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Projection": {
-  "gap": "source: effect only in the description (no hand translation; the 3 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (remote viewing while the caster's body is catatonic)",
   "sha256": "3d1d09111263b38ec95decf2817c191967225f412a6256f83fe9fc90799f2ace"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Propel/TL": {
@@ -4793,11 +4793,11 @@
   "sha256": "d7a9e9a109d98df08d91eb0a23c4c636d934dbf37a77fbcc4582cc474b2d9e23"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Pull": {
-  "gap": "source: effect only in the description (no hand translation; the 5 seconds casting time is supported)",
+  "gap": "needs primitive: forced movement toward a hex (ST contest each turn)",
   "sha256": "2da48bcc803c8666e6b8568aff059e6b73ea71a3d0b888df04e7fb9663f9c5de"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Purify Earth": {
-  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
+  "gap": "source: no combat rule in the text (purifies soil)",
   "sha256": "394cd65b7bb1a689f8c23835d26c53a02c37701b5dc7b65dbee35e9e5aaf4ab7"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Purify Fuel/TL": {
@@ -4921,7 +4921,7 @@
   }
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Rapid Journey": {
-  "gap": "source: effect only in the description (no hand translation; the 5 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (teleport with an immediate return)",
   "sha256": "a251786d9cb880670550c35e03fc5da5d80619bb72565897e70350a78187265a"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Rebuild/TL": {
@@ -4929,7 +4929,7 @@
   "sha256": "7a076dcac50aac6fda4ef6c18faaf328f49b2708413fbf8f2acc650b2efaf56c"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Recall": {
-  "gap": "source: effect only in the description (no hand translation; the 10 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (recalls a forgotten fact)",
   "sha256": "e242a5d300c1a580cabddb54c7e2f39e447144b87a132aae65a02821011f8636"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Reflexes": {
@@ -4957,23 +4957,23 @@
   "sha256": "cd5cd5df5b3f661edd43e3a8769857a9b6d6c8a4f26fd8def66531ca915af645"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Relieve Addiction": {
-  "gap": "source: effect only in the description (no hand translation; the 10 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (relieves withdrawal)",
   "sha256": "f9d7e375dc5f0b28bdf3521174e0d5a0df4d849ddff7cf625e1b2041bb113735"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Relieve Paralysis": {
-  "gap": "source: effect only in the description (no hand translation; the 10 seconds casting time is supported)",
+  "gap": "needs primitive: crippled limb restored for the duration",
   "sha256": "aa6bc6edeb73662161ab234ad92d4263063f91a0ca52f729f2443b1e4630c45a"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Relieve Sickness": {
-  "gap": "source: effect only in the description (no hand translation; the 10 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (relieves sickness symptoms)",
   "sha256": "87859f2f90109f8d49ad325216c3cedc9f9020d10db9c5d94eeda445dabf3bbc"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Remember Path": {
-  "gap": "source: effect only in the description (no hand translation; the 10 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (remembers a path)",
   "sha256": "bf1d40eaa49b8f36022288b30c6b57bc07481fd9fe567fade8780248fd4525e0"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Remove Aura": {
-  "gap": "source: effect only in the description (no hand translation; the 10 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (removes magical emanations against information spells)",
   "sha256": "c44f210c1948b43defeac7f7c921bf9f5b7904a4400069b121a0158c7744a01b"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Remove Reflection": {
@@ -4989,15 +4989,15 @@
   "sha256": "f89104076a20c95cb9be32ef66ff5d8a6e36efc556015d15a3b4bd48697b7429"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Repel (Animal)": {
-  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
+  "gap": "needs primitive: area that expels one creature type (contest each turn; GURPS creatures carry no creature type)",
   "sha256": "f3612efe63c392572ea1bfc85ae24ffa1ad21dd5fb3f3d312198169561f6c6bb"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Repel Hybrids": {
-  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
+  "gap": "needs primitive: area that expels one creature type (contest each turn; GURPS creatures carry no creature type)",
   "sha256": "a7133984fa5e9b915ff9ed04d9fd6d9c159b9aac9626eb30b25a0b8795639f17"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Repel Spirits": {
-  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
+  "gap": "needs primitive: area that expels one creature type (contest each turn; GURPS creatures carry no creature type)",
   "sha256": "7a73f8fc0cb4c5be37426f7abc548d859eab06c3987b5a1a1b4177166118c7c2"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Resist Acid": {
@@ -5005,7 +5005,7 @@
   "sha256": "4d178c4189c7644868f918329cd75c9076c2b72f06123f3ef13db978817003a3"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Resist Disease": {
-  "gap": "source: effect only in the description (no hand translation; the 10 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (immunity to disease)",
   "sha256": "b461d42c5c254d74a4339d1dd26d323611add7d1b7ec17bbeafe60d62adc0687"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Resist Lightning": {
@@ -5013,7 +5013,7 @@
   "sha256": "550b5813da5dcb07519adbd7f6e0d2e86fe6786483593e8dc1d85b91d98679e6"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Resist Poison": {
-  "gap": "source: effect only in the description (no hand translation; the 10 seconds casting time is supported)",
+  "gap": "needs primitive: immunity to poison",
   "sha256": "7687de5db9779b1f47496160e23667c085a3b916a1523ff333e4e22440c4190c"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Resist Radiation": {
@@ -5029,19 +5029,19 @@
   "sha256": "1daa5dbe7f400ca7cf487e5ef0160070318a84a53f23627d90c82dc11ff5d058"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Restore Hearing": {
-  "gap": "source: effect only in the description (no hand translation; the 5 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (restores hearing)",
   "sha256": "8c647b9059a0338bb75f26b7589b32c7c43627b324f4896b3a80ed31a66774d0"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Restore Memory": {
-  "gap": "source: effect only in the description (no hand translation; the 10 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (restores a forgotten memory)",
   "sha256": "dae65e10b86f74dd53cc6a71d3f7e71a794bd65163320c9df3c95233c62d7d24"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Restore Sight": {
-  "gap": "source: effect only in the description (no hand translation; the 5 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (restores sight)",
   "sha256": "f54f3f63a33ac3343c5f6c6a1cfe8ea9ca443574ebdf14399b2fe97cc4a0a65e"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Restore Speech": {
-  "gap": "source: effect only in the description (no hand translation; the 5 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (restores speech)",
   "sha256": "1e25efa49196871d4d0eb1a8297246f8682746027c5c8f7e24631ffacf6b353f"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Retch": {
@@ -5049,7 +5049,7 @@
   "sha256": "15b2b0770b9b792d2d18e0d135376f9fe4ff831c867df73be452a4fd1cec92de"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Retrogression": {
-  "gap": "source: effect only in the description (no hand translation; the 10 seconds casting time is supported)",
+  "gap": "needs primitive: fright check (a relived memory; Body Sense roll to act the next turn)",
   "sha256": "a5f64f2ce8d3e7fb27eec9d5211e913a8d2f064d88045fa49aedeac27fdf962e"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Return Missile": {
@@ -5068,7 +5068,7 @@
   }
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Rive": {
-  "gap": "source: affects objects only",
+  "gap": "source: no combat rule in the text (holes in inanimate objects and walls)",
   "sha256": "536694c2e776030f0ef5c34344217a94a435d440f11c7bc3035617c04ae452d1"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Rotting Death": {
@@ -5076,7 +5076,7 @@
   "sha256": "8d7b87d7fc1d958d14457bce363ba3110d61d936fa8070be58d426f34c241680"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Sanctuary": {
-  "gap": "source: effect only in the description (no hand translation; the 10 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (pocket-dimension refuge)",
   "sha256": "431d87d00c04311aec76122b26be73e3fb5c79fd859c6f63e0b7386f6e326544"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Sandstorm": {
@@ -5084,7 +5084,7 @@
   "sha256": "4322dda921cd2f989add1596adc0ff1ba18dac4a873bc6d8d72560c33cd59b50"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Scents of the Past": {
-  "gap": "source: effect only in the description (no hand translation; the 10 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (replays past scents)",
   "sha256": "652c76b69330c5ab2f1e4581b42ddb0a8ad0e5d46bb2ed7408ba02b347cc393f"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Schematic/TL": {
@@ -5092,15 +5092,15 @@
   "sha256": "9abcaa7e063e6364042f32e8cdf40fd1685d4435d01dd11d36f5824ef96d195e"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Scry Gate": {
-  "gap": "source: effect only in the description (no hand translation; the 10 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (views through a gate)",
   "sha256": "84d24594fce8c5b2e74fdd665b9516e29e30ec2537c1e063f08e98adf2aace3a"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Scryfool": {
-  "gap": "source: resistance described only in the text (special resistance)",
+  "gap": "source: no combat rule in the text (redirects information spells to a decoy)",
   "sha256": "f2cd600f3a8b795ccd6de835f6a82745ea8fd9b10d81edb86c4f177602c7db78"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Season": {
-  "gap": "source: resistance described only in the text (special resistance)",
+  "gap": "source: no combat rule in the text (seasons food)",
   "sha256": "e004afbec824e67ea49a037f166859d58ca83c99ab12456166e5fa0a82e69059"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|See Radiation": {
@@ -5148,7 +5148,7 @@
   "sha256": "12e692cee9679d05f29b88351100f5387b2135bd755eb62f808b19d70761a09a"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Sense Observation": {
-  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
+  "gap": "source: no combat rule in the text (alerts the caster to scrying)",
   "sha256": "1a34e108c47a058da5b35ff24279109d84a5afc7ec542706e4d7530d05cecc04"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Sensitize": {
@@ -5156,7 +5156,7 @@
   "sha256": "95b94fad47650dc26f55926afd6a30d0245758f19910d3ee63b20c9f4b10d76c"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Shade": {
-  "gap": "source: effect only in the description (no hand translation; the 10 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (shade from sunlight)",
   "sha256": "6770cf691f30f432b4f63469752d1dff8562d8bf2ee76c2caa2b5ace0589baf8"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Shape Light": {
@@ -5164,7 +5164,7 @@
   "sha256": "74e138623cbc323f2151ea7250685bdb515709ab8fba738913a7342473f182da"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Shape Metal": {
-  "gap": "source: resistance described only in the text (special resistance)",
+  "gap": "source: no combat rule in the text (shapes metal)",
   "sha256": "15a3e6913e3e2350c362ea035cf4841f42d2ea8311d7c71a76cc244555c1661c"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Shape Plastic": {
@@ -5204,7 +5204,7 @@
   "sha256": "a51a11aed143ee86152a311961a9a02ab320492c482ad93d11faeba0f592d3c6"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Shrink Object": {
-  "gap": "source: effect only in the description (no hand translation; the 3 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (resizes an object)",
   "sha256": "64ad5ea1a11b6982073d2f274bab0bf425009b1cd7b20e100720e33c26824eb2"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Silver Tongue": {
@@ -5228,15 +5228,15 @@
   "sha256": "4cbf2ccf1d8c123950467d9f055e76adaefd973e933dc2c7260a9ca93fba9b8b"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Slow Healing": {
-  "gap": "source: effect only in the description (no hand translation; the 10 seconds casting time is supported)",
+  "gap": "needs primitive: penalty to healing received",
   "sha256": "c707724ae1b332927916fd63a3bb0f805f82aadffa11aba97d234035439f887c"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Slow Time": {
-  "gap": "source: resistance described only in the text (special resistance)",
+  "gap": "needs primitive: time rate change in an area",
   "sha256": "d820ea66036d8dc7b001a9b83d3bb2065a4ffca6fbcef7e37dd5bde1eac00d9b"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Small Vision": {
-  "gap": "source: effect only in the description (no hand translation; the 2 seconds casting time is supported)",
+  "gap": "needs primitive: attack penalty against targets outside the subject's hex",
   "sha256": "9bba6a7b979f45944d5fb4c838980bd774865b7824df1c571862eb85cc41b1c0"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Smoke": {
@@ -5248,7 +5248,7 @@
   "sha256": "b5c88a9f3f24407717a076f056bfe94f7417ba38d9437263321308aa6eac4ab7"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Soilproof": {
-  "gap": "source: effect only in the description (no hand translation; the 2 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (keeps clothing clean)",
   "sha256": "ca513323136a1c5f5d8511bb1ccdb2b4a5fc2976d22ef722b6d2401d6fa907d9"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Solidify": {
@@ -5268,7 +5268,7 @@
   "sha256": "83d74fa3f3401bc5ca8df316a0f7c15861a1224fadc52a83b114a7d61d056857"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Spark Storm": {
-  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
+  "gap": "needs primitive: area that strikes one random occupant each turn (lightning in a Windstorm)",
   "sha256": "80e85f6b904e24d50f501fced4869524cc1e1183eb0fa37b95e717fa642094d5"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Spectrum Vision": {
@@ -5280,7 +5280,7 @@
   "sha256": "ad9b6497df7681fc484c364bccd2f88b4ecb870a09744e2dac985934bef8ef60"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Spell Wall": {
-  "gap": "source: the spell resists other spells (no contest against the subject)",
+  "gap": "needs primitive: wall that resists spells cast through it",
   "sha256": "71f795d803887e2666e39b6e902d61043c8b0adfcb7495640b31b4f2e9301b67"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Spider Silk": {
@@ -5315,7 +5315,7 @@
   }
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Steal Beauty": {
-  "gap": "source: effect only in the description (no hand translation; the 30 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (transfers appearance)",
   "sha256": "bd669bf0b07fc0446866ce091ff2bbc723e66c4e3d818dda77be2ad01543f84e"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Steal Power/TL": {
@@ -5323,7 +5323,7 @@
   "sha256": "f073402927c5265809a6c9ae161e100dde682bb5d6227691c942b599bfa6fa7c"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Steal Skill": {
-  "gap": "source: effect only in the description (no hand translation; the 1 minute casting time is supported)",
+  "gap": "needs primitive: GURPS skill modifier (the d20 skill modifier names D35E skills; GURPS native checks read no modifier)",
   "sha256": "93735f91f3d4b6470eda5d79a967c23e8713282de17ac82039a8b9c54412c1a4"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Steam Jet": {
@@ -5361,7 +5361,7 @@
   "sha256": "fddcc80f547161164a34cd5d8a759ca5b6ece5fd491fbb02362486610ff19e6c"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Stop Healing": {
-  "gap": "source: the spell resists other spells (no contest against the subject)",
+  "gap": "needs primitive: penalty to healing received (Quick Contest against each healing attempt)",
   "sha256": "c92c605764b9e1e96fa6bdce2aa359c82344dbbb455ea06ddd64a3c6011812ea"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Stop Paralysis": {
@@ -5369,7 +5369,7 @@
   "sha256": "17f7ea0e7707fcc447c9ea01448f0e5af9eedefb15049601793748e3b19e71ff"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Stop Power": {
-  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
+  "gap": "needs primitive: disabling a machine (powered devices in an area)",
   "sha256": "77e8f26732217446b7656b59cf2aaca0185985873498b4b4fa04c2e472a13106"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Stop Spasm": {
@@ -5377,7 +5377,7 @@
   "sha256": "1ebae1137b5282d1020743ad3b683887f8c5d735e78adb8e4e952f2ceabca085"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Storm": {
-  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
+  "gap": "source: no combat rule in the text (weather; the GM decides the storm's effects)",
   "sha256": "ffb8020d108d9f59179ea3f8cf379322e10034f28f08efb7d8c6c76503901566"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Strengthen Will": {
@@ -5389,7 +5389,7 @@
   "sha256": "48c76f3a87a54de5ecaa0acc1ef050a6165784966cf6521e4db53b9c4323e89e"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Strike Barren": {
-  "gap": "source: effect only in the description (no hand translation; the 30 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (infertility)",
   "sha256": "3c03ef3cf3bda11bc039e07d616bdba5f149cc4d3856a06952bc80dfdb914997"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Strike Numb": {
@@ -5397,7 +5397,7 @@
   "sha256": "8a2e2f22689cf3d18cb5417bde8b8397eb605752af87ee2cfd9d5eccd87ea1c5"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Summon Minor Demons": {
-  "gap": "source: effect only in the description (no hand translation; the 2 minutes casting time is supported)",
+  "gap": "needs primitive: summoned creature from random generation tables (Contest of Wills to control)",
   "sha256": "5b5a2630b358c7c4ea24c8f54c809ef874437f0c6d709f89652bc2c0c2d1e6da"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Sunbolt": {
@@ -5431,7 +5431,7 @@
   }
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Sunlight": {
-  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
+  "gap": "needs primitive: sunlight vulnerability (creatures harmed by sunlight)",
   "sha256": "bb5be749dfec0ca3ef8bf5d9c53e0f8856aa79347dba3fbb3a3ca6b9668f9476"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Suspend Magic": {
@@ -5439,7 +5439,7 @@
   "sha256": "ca2aeab798ab19cb0e7850a3e9eebdb22641777486a5b62f5632a10d24322593"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Suspend Mana": {
-  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
+  "gap": "source: no combat rule in the text (makes a no-mana zone over 10 minutes)",
   "sha256": "e0634589308953ccad1fe9a959b3ec1978e7a20f3d13ed758a301d13b4049b7a"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Suspend Spell": {
@@ -5447,7 +5447,7 @@
   "sha256": "d537357dd74668010da3c34bb390581f9857c15e4265f91a0c5caf57f0987189"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Suspend Time": {
-  "gap": "source: resistance described only in the text (special resistance)",
+  "gap": "needs primitive: time rate change in an area",
   "sha256": "d6e0abd410c7297c8ac44f7efb480f29b874afda43b793be3033c7afb55beb50"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Talisman": {
@@ -6625,7 +6625,7 @@
   "sha256": "3a9bb95122adae96b6f80bf6cfb4e5f4fb6299f59f75710f3556c00579e5dca5"
  },
  "gurps3e_spell|GURPS Magic (3e)|Independence": {
-  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
+  "gap": "source: no combat rule in the text (programs a creation or illusion to act on its own)",
   "sha256": "526deb7c43383f179f379f23d8d55806ebf8f87b14188c5086a0a802368bd055"
  },
  "gurps3e_spell|GURPS Magic (3e)|Infravision": {
@@ -6667,11 +6667,11 @@
   }
  },
  "gurps3e_spell|GURPS Magic (3e)|Invisible Wizard Ear": {
-  "gap": "source: effect only in the description (no hand translation; the 4 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (invisible remote sensor)",
   "sha256": "5bd51e65e59d682042f4a8f868d3f4f1070200b28ae7d3f1af125532d5de8853"
  },
  "gurps3e_spell|GURPS Magic (3e)|Invisible Wizard Eye": {
-  "gap": "source: effect only in the description (no hand translation; the 4 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (invisible remote sensor)",
   "sha256": "ffeefa86a3be7c4e2956038f190e4e48d92c8e3c9fe14938fb3aee143f851047"
  },
  "gurps3e_spell|GURPS Magic (3e)|Iron Arm": {
@@ -6706,7 +6706,7 @@
   "sha256": "d3d6a1bc93884247a5ec0038bc85e4ff7c1df2fcad6c039246cdbe41408fb442"
  },
  "gurps3e_spell|GURPS Magic (3e)|Knots": {
-  "gap": "source: effect only in the description (no hand translation; the 3 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (ties a knot)",
   "sha256": "66165a3963ec438c90f8c141721a1cc50239a5f17499e1510790a61061ce0f5a"
  },
  "gurps3e_spell|GURPS Magic (3e)|Know Illusion": {
@@ -6718,11 +6718,11 @@
   "sha256": "4ab8e5abbd538c3a7877fa9a567068d219be32b95174c87084e5162656570d8d"
  },
  "gurps3e_spell|GURPS Magic (3e)|Lend Language": {
-  "gap": "source: effect only in the description (no hand translation; the 3 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (lends a language)",
   "sha256": "0790c2c77cc508ed206e2a0c4c802ffedad8a308c1f4b289a1f12668805cade3"
  },
  "gurps3e_spell|GURPS Magic (3e)|Lend Skill": {
-  "gap": "source: effect only in the description (no hand translation; the 3 seconds casting time is supported)",
+  "gap": "needs primitive: GURPS skill modifier (the d20 skill modifier names D35E skills; GURPS native checks read no modifier)",
   "sha256": "7988e0757b24c5b6dcd73de64c45207fde73013f9155e57a813494698005307e"
  },
  "gurps3e_spell|GURPS Magic (3e)|Lend Strength": {
@@ -6730,7 +6730,7 @@
   "sha256": "76101dd73ee6e35b748727096db623ab892839f010383711b8ce50324327ec79"
  },
  "gurps3e_spell|GURPS Magic (3e)|Lesser Geas": {
-  "gap": "source: effect only in the description (no hand translation; the 30 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (a lasting command cast over 30 seconds)",
   "sha256": "44ba3df5ec7bcf9e0d27b31e5671ec3e0ba13e7fc6889dbbc0dcb2bad10eb980"
  },
  "gurps3e_spell|GURPS Magic (3e)|Lesser Wish": {
@@ -6809,7 +6809,7 @@
   "sha256": "7d5182c70b22640935549871fb59f5378b091b345d4d0bc762c7aaac91bc2c09"
  },
  "gurps3e_spell|GURPS Magic (3e)|Madness": {
-  "gap": "source: effect only in the description (no hand translation; the 2 seconds casting time is supported)",
+  "gap": "needs primitive: random madness by a die roll (berserk, catatonic, phobic or hebephrenic)",
   "sha256": "92538b933bac6341918d59ca9b587f298ca57f7077d2bb81433a3cf33fca056a"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mage Sense": {
@@ -6821,11 +6821,11 @@
   "sha256": "ecf3d3c60606ce9df0c2eee32848d299415f5ad0aa259063be26e4f11e089ba4"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mage-Stealth": {
-  "gap": "source: effect only in the description (no hand translation; the 3 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (moves quietly)",
   "sha256": "5a81b19bcf6569953913dcefb6ed09d7faa4fee25e627d1c95203a8317ebec2e"
  },
  "gurps3e_spell|GURPS Magic (3e)|Magelock": {
-  "gap": "source: the spell resists other spells (no contest against the subject)",
+  "gap": "source: no combat rule in the text (locks a door)",
   "sha256": "94f272e35bfa89ced2783ab86a6c6c5f32825390ec6178347b4ecc19d978d9e1"
  },
  "gurps3e_spell|GURPS Magic (3e)|Magic Resistance": {
@@ -6876,7 +6876,7 @@
   "sha256": "ec33d1eaed44461a3221399026f2aa1eed6f9c567f3c69e42bbb258f2343b74e"
  },
  "gurps3e_spell|GURPS Magic (3e)|Melt Ice": {
-  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
+  "gap": "source: no combat rule in the text (melts ice)",
   "sha256": "24f5e8e150af0143757e08ef23f4f90d9d8e5a3851e4fba1060a9947f303ffdc"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mental Stun": {
@@ -6888,15 +6888,15 @@
   "sha256": "1d1604f11467ac3d8a09b2cf0b9eeb1806252d69e249394cfb14dbb1267f0e6e"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mind-Reading": {
-  "gap": "source: effect only in the description (no hand translation; the 10 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (reads surface thoughts)",
   "sha256": "db15e2d61dc8f3b87e605b5b3cc06b7d21cec869aefa8ef35962f2e91e22cb0d"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mind-Sending": {
-  "gap": "source: effect only in the description (no hand translation; the 4 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (one-way telepathic message)",
   "sha256": "120e11ec7be6a69c906d316874148b40f0e04250f3dd98df2b8930e0c3839c0d"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mindlessness": {
-  "gap": "source: effect only in the description (no hand translation; the 5 seconds casting time is supported)",
+  "gap": "needs primitive: IQ reduced to 1 (no spells, skills or speech)",
   "sha256": "079f4515161072a954393f0520b8447a8a19ccc59a2616aaee17b59817c2a43a"
  },
  "gurps3e_spell|GURPS Magic (3e)|Minor Healing": {
@@ -6947,11 +6947,11 @@
   "sha256": "ccf4960e1a8ba44ff5dcc0598c4e815a0815e187d9d5beb8ba893d43afdc6d25"
  },
  "gurps3e_spell|GURPS Magic (3e)|Nightingale": {
-  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
+  "gap": "source: no combat rule in the text (alarm on a door or hex)",
   "sha256": "32602e0f24a6d247837b1fe933809e24827865851ab2dbbad666263b5f0258ae"
  },
  "gurps3e_spell|GURPS Magic (3e)|Nightmare": {
-  "gap": "source: effect only in the description (no hand translation; the 1 minute casting time is supported)",
+  "gap": "source: no combat rule in the text (fatigue from a night's lost sleep)",
   "sha256": "15e414c183606357cda0b027ced6946c1c07e9062a9a3c142270f7ebd51daeaa"
  },
  "gurps3e_spell|GURPS Magic (3e)|No-Smell": {
@@ -6959,11 +6959,11 @@
   "sha256": "10482f8c6204db4b7ded03c55debd8ee37e5da3c117f87f61dd5238a0f371c41"
  },
  "gurps3e_spell|GURPS Magic (3e)|Noise": {
-  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
+  "gap": "needs primitive: penalty to IQ-based skills in an area (distraction or -3, GM's choice)",
   "sha256": "638952fe67e73408d5b7df8917c8a2e3f66fb28291340d15d97b0e4a0c194f97"
  },
  "gurps3e_spell|GURPS Magic (3e)|Odor": {
-  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
+  "gap": "source: no combat rule in the text (produces a harmless odor)",
   "sha256": "8f33c2dcfe4de105898706217cc9ac2140131d09de0813af590e88d4d75a72ff"
  },
  "gurps3e_spell|GURPS Magic (3e)|Pain": {
@@ -6987,27 +6987,27 @@
   "sha256": "a516db457f97e664d95a882c0be441aa6e48c7e297b4a945388d6820cf87b993"
  },
  "gurps3e_spell|GURPS Magic (3e)|Peaceful Sleep": {
-  "gap": "source: resistance described only in the text (special resistance)",
+  "gap": "source: no combat rule in the text (undisturbed sleep for a willing subject)",
   "sha256": "48f7bed419a8ba544c913aa9d127ea9cdbf0c202ee531a669f9c3e39ab3dd634"
  },
  "gurps3e_spell|GURPS Magic (3e)|Pentagram": {
-  "gap": "source: the spell resists other spells (no contest against the subject)",
+  "gap": "needs primitive: barrier against magical creatures and spells",
   "sha256": "e002cce5a70927ac9d3345706fcbf4c04167bc86898a064f3ac12e7bb4474f59"
  },
  "gurps3e_spell|GURPS Magic (3e)|Perfect Illusion": {
-  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
+  "gap": "source: no combat rule in the text (illusion with no physical effect)",
   "sha256": "9f739f22fbf827d38fd14085f8de63b1fc6a699ee158f0b90651a488cfeac048"
  },
  "gurps3e_spell|GURPS Magic (3e)|Pestilence": {
-  "gap": "source: effect only in the description (no hand translation; the 30 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (a disease that takes its normal course; no immediate effects)",
   "sha256": "eaab42d9667e4c1c2e675694064b85be29e3a6ccac12f0c7bd1549f7dc8a7465"
  },
  "gurps3e_spell|GURPS Magic (3e)|Phantom Flame": {
-  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
+  "gap": "source: no combat rule in the text (imaginary flame that does no real damage)",
   "sha256": "ce3507348a586d36f4414216ce57ddf0c92541d8aae8412a6a07c4e4150fc042"
  },
  "gurps3e_spell|GURPS Magic (3e)|Planar Summons": {
-  "gap": "source: effect only in the description (no hand translation; the 5 minutes casting time is supported)",
+  "gap": "source: summoned being not specified (the GM defines each plane's beings)",
   "sha256": "7001fe42741bf4bcc1ab2bd67e5bc2f1deb20b90ea78a12f4dddc34c0687dbc9"
  },
  "gurps3e_spell|GURPS Magic (3e)|Plant Form": {
@@ -7015,7 +7015,7 @@
   "sha256": "bccacc1f004ffdf692e57abdfbf552e02c4cefa051c4d8d2469df36cf0fe642b"
  },
  "gurps3e_spell|GURPS Magic (3e)|Plant Growth": {
-  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
+  "gap": "source: no combat rule in the text (plant growth)",
   "sha256": "ee3343f83ac89fa0ebb964e9a349f05db6a57500f7cc449b07a3b628a589cc8f"
  },
  "gurps3e_spell|GURPS Magic (3e)|Plant Sense": {
@@ -7051,7 +7051,7 @@
   "sha256": "4454507135661ed3e1b6928eb80d29d7ba266372522146e07d822dfa56d507e1"
  },
  "gurps3e_spell|GURPS Magic (3e)|Purify Air": {
-  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
+  "gap": "source: no combat rule in the text (purifies air)",
   "sha256": "829072b793600196b478f782b363855b53701d4f16ef9147dbb6193cb357fd8b"
  },
  "gurps3e_spell|GURPS Magic (3e)|Purify Food": {
@@ -7063,7 +7063,7 @@
   "sha256": "dd969d848047d9c12ac42d2b210731448acc7b49a8c062469b19cd8a9a9eb398"
  },
  "gurps3e_spell|GURPS Magic (3e)|Quick March": {
-  "gap": "source: effect only in the description (no hand translation; the 1 minute casting time is supported)",
+  "gap": "source: no combat rule in the text (long-distance travel rate; combat Move unaffected)",
   "sha256": "a511d3b063ea4ea6845a4e4d1bf04d830ef08d146da24902e1356cb3b19f7c53"
  },
  "gurps3e_spell|GURPS Magic (3e)|Quick-Draw": {
@@ -7071,7 +7071,7 @@
   "sha256": "37dd4e5e15900d4829f6a1970c708a0d82b535af7ccbe61d42d4e3d297a47d4e"
  },
  "gurps3e_spell|GURPS Magic (3e)|Rain": {
-  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
+  "gap": "source: no combat rule in the text (weather)",
   "sha256": "5fa72307126e95b9b8ca1895c88cd8f5670f1b17ef9c912fd8dba9c44a06b778"
  },
  "gurps3e_spell|GURPS Magic (3e)|Rear Vision": {
@@ -7079,7 +7079,7 @@
   "sha256": "e0002fe381d5c4b72a2778c30b115db350f4afea331d28f4bfa88c6657418b49"
  },
  "gurps3e_spell|GURPS Magic (3e)|Recover Strength": {
-  "gap": "source: affects resting recovery only (outside the fight)",
+  "gap": "source: no combat rule in the text (faster fatigue recovery while resting)",
   "sha256": "a56c525aa6d39199f66203ac7893eb3cb400b1fc71454fdaa151923de580bce2"
  },
  "gurps3e_spell|GURPS Magic (3e)|Reflect": {
@@ -7115,7 +7115,7 @@
   "sha256": "ffb6086672954b0175bb5960613af38fafc344b20899d32f970887663a722651"
  },
  "gurps3e_spell|GURPS Magic (3e)|Reshape": {
-  "gap": "source: effect only in the description (no hand translation; the 10 seconds casting time is supported)",
+  "gap": "needs primitive: halved damage for weapons the subject wields (side effect of molding matter)",
   "sha256": "a6bc0115100d938b7a35277fb9322c14d1cb3c2b97ba1be560da791d7e938351"
  },
  "gurps3e_spell|GURPS Magic (3e)|Resist Cold": {
@@ -7135,11 +7135,11 @@
   "sha256": "2502115c98ce9a41f20041e14165996896a155c4bbb0758e5b0f93484e97d4e2"
  },
  "gurps3e_spell|GURPS Magic (3e)|Restore": {
-  "gap": "source: effect only in the description (no hand translation; the 3 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (makes a broken object look whole)",
   "sha256": "f146fa08d9ecf12f061b1ae6c265eee75311e5471074dce1499e6a61f85fde2f"
  },
  "gurps3e_spell|GURPS Magic (3e)|Resurrection": {
-  "gap": "source: effect only in the description (no hand translation; the 2 hours casting time is supported)",
+  "gap": "source: no combat rule in the text (raises the dead, cast over 2 hours)",
   "sha256": "5de1321f47c8bee8c2f8a12d0628de18356666228047c9c889076cb3d656cf79"
  },
  "gurps3e_spell|GURPS Magic (3e)|Reverse Missiles": {
@@ -7151,7 +7151,7 @@
   "sha256": "3982a01aea8358a42fffc410d389b52a0e0d3256d39c6b7381295d41aa6ca340"
  },
  "gurps3e_spell|GURPS Magic (3e)|Rider Within": {
-  "gap": "source: effect only in the description (no hand translation; the 3 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (senses through an animal)",
   "sha256": "460536702a523bc108a57bf625bd45798cdda66dfb07736d61b44e6d48136ae5"
  },
  "gurps3e_spell|GURPS Magic (3e)|Rooted Feet": {
@@ -7191,7 +7191,7 @@
   "sha256": "c323c6c576d029f638a5059a7f96a5d22902cae492b5931e88e7898f51110a68"
  },
  "gurps3e_spell|GURPS Magic (3e)|See Secrets": {
-  "gap": "source: effect only in the description (no hand translation; the 5 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (reveals deliberately hidden things)",
   "sha256": "8570ff37369132115f56bfd4158cea8dd87d6b376a105f482ce9aa6cc36140ac"
  },
  "gurps3e_spell|GURPS Magic (3e)|Seek Earth": {
@@ -7239,7 +7239,7 @@
   "sha256": "74b79c0247b591b5f407f87ca686da0f4b108e170c077301fb6bef533feba3bd"
  },
  "gurps3e_spell|GURPS Magic (3e)|Shape Darkness": {
-  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
+  "gap": "source: no combat rule in the text (shapes darkness and shadows)",
   "sha256": "62fcbad2f15f1671ecb6e35d4435eb923305f9d5ba62441415b7e728ab827bd4"
  },
  "gurps3e_spell|GURPS Magic (3e)|Shape Earth": {
@@ -7247,11 +7247,11 @@
   "sha256": "69deb2e119335bf7d41a17e8b2ad9bf19876036ad3f513b7a6c45d9e0fbf7184"
  },
  "gurps3e_spell|GURPS Magic (3e)|Shape Fire": {
-  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
+  "gap": "needs primitive: moving a fire area (damage divided as it spreads across hexes)",
   "sha256": "b81bad5b5dc3103a73b6f2b3b32759d27bde5c32f0790250a731f9ec853efd23"
  },
  "gurps3e_spell|GURPS Magic (3e)|Shape Plant": {
-  "gap": "source: effect only in the description (no hand translation; the 10 seconds casting time is supported)",
+  "gap": "needs primitive: damage to objects (a foe's wooden weapon)",
   "sha256": "ce14978467c926a3c6fb859315ea92c9bfa1049e08946219a0bc542355e8b677"
  },
  "gurps3e_spell|GURPS Magic (3e)|Shape Stone": {
@@ -7259,11 +7259,11 @@
   "sha256": "8f658cfdb0480f70ff5d5d99883e7149035c4c321d5b189b43b88bb10b7eb8da"
  },
  "gurps3e_spell|GURPS Magic (3e)|Shape Water": {
-  "gap": "source: effect only in the description (no hand translation; the 2 seconds casting time is supported)",
+  "gap": "needs primitive: barrier (Wall of Water stopping fire attacks)",
   "sha256": "ef59f6afbd982d9a441f9865e77d9640f2c74d803b3c62dfbd191739be574ebf"
  },
  "gurps3e_spell|GURPS Magic (3e)|Shapeshift Others": {
-  "gap": "source: effect only in the description (no hand translation; the 30 seconds casting time is supported)",
+  "gap": "needs primitive: alternate form",
   "sha256": "34c3cf22b3ec5c8e5fcf1d62b122c427c9ca76d230e8f0807a6733be60f8e1a8"
  },
  "gurps3e_spell|GURPS Magic (3e)|Shapeshifting": {
@@ -7275,11 +7275,11 @@
   "sha256": "04d0e83710eb50310576129d18e038fdb39ff8ad4f135683008694be3e53ed98"
  },
  "gurps3e_spell|GURPS Magic (3e)|Sharpen": {
-  "gap": "source: cost depends on the weapon",
+  "gap": "needs primitive: per-weapon modifier (damage bonus to cutting and impaling weapons; cost by weapon size)",
   "sha256": "e33c44a408269b8e752ad07df6691f3c11f1f3440778e0d7eb8ae6c6d2bffc4f"
  },
  "gurps3e_spell|GURPS Magic (3e)|Shatter": {
-  "gap": "source: affects objects only",
+  "gap": "needs primitive: damage to objects (inanimate objects only)",
   "sha256": "46b6553f1e77c88b53436244cc201544f3114ee9a0a0c8061fcc1c39c3ea4894"
  },
  "gurps3e_spell|GURPS Magic (3e)|Shatterproof": {
@@ -7333,11 +7333,11 @@
   }
  },
  "gurps3e_spell|GURPS Magic (3e)|Silence": {
-  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
+  "gap": "needs primitive: area that blocks sound and spoken spells",
   "sha256": "f9524aaeeb07595679329a53abeaa330c90c79fe8603f4281a5949ee15bb7e64"
  },
  "gurps3e_spell|GURPS Magic (3e)|Simple Illusion": {
-  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
+  "gap": "source: no combat rule in the text (visual illusion with no physical effect)",
   "sha256": "468bb40f5c50bb903a353d8699b6aeb306f9e19c5ad23af1566206307fe22b99"
  },
  "gurps3e_spell|GURPS Magic (3e)|Skull-Spirit": {
@@ -7353,19 +7353,19 @@
   "sha256": "44b2c4669dc2d2ff41dfcbb915377b04b9a746aeea9d4438b8e8919c9cade236"
  },
  "gurps3e_spell|GURPS Magic (3e)|Snow": {
-  "gap": "source: area spell effect only in the description (no hand translation; persistent areas are supported)",
+  "gap": "source: no combat rule in the text (weather)",
   "sha256": "4cb9347875caa379bc1ccd62ba53803bcd49ca770fc956eb845d0c27615bb098"
  },
  "gurps3e_spell|GURPS Magic (3e)|Snow Shoes": {
-  "gap": "source: effect only in the description (no hand translation; the 2 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (footing on ice and snow)",
   "sha256": "ffe44cb741a8a88f57e6d9ed143e50a5f74255187ad573902d04677fc432bda9"
  },
  "gurps3e_spell|GURPS Magic (3e)|Soul Jar": {
-  "gap": "source: effect only in the description (no hand translation; the 1 minute casting time is supported)",
+  "gap": "source: no combat rule in the text (stores the soul in an object, cast over a minute)",
   "sha256": "28457b37d045066294e8b11ca4ce2a57520861747030231fe233447de9e2d203"
  },
  "gurps3e_spell|GURPS Magic (3e)|Soul Rider": {
-  "gap": "source: effect only in the description (no hand translation; the 3 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (senses through another being)",
   "sha256": "5bb8f1fd11f4cfab2aeb43bd4f43a2330ef0b05074f988c7d5082479ac41a0b1"
  },
  "gurps3e_spell|GURPS Magic (3e)|Sound": {
@@ -7389,7 +7389,7 @@
   "sha256": "7f382c5eca3ecbba1aec4e0042f88e805106cffd119a37c99603266e6bf083a3"
  },
  "gurps3e_spell|GURPS Magic (3e)|Spell Shield": {
-  "gap": "source: the spell resists other spells (no contest against the subject)",
+  "gap": "needs primitive: area that resists spells cast into it",
   "sha256": "e803c54068f606be246988490fab191f8142ae8bd760da0ab8848ce1952359d8"
  },
  "gurps3e_spell|GURPS Magic (3e)|Staff": {
@@ -7405,7 +7405,7 @@
   "sha256": "a864708f38275ac8741ff15903a574798d2b157bf7bb5dfa42c6eef921499de4"
  },
  "gurps3e_spell|GURPS Magic (3e)|Steal Youth": {
-  "gap": "source: effect only in the description (no hand translation; the 1 hour casting time is supported)",
+  "gap": "source: no combat rule in the text (transfers years of age, cast over an hour)",
   "sha256": "0b73596a71540497e5cdd069e8650d1950f68fec0d5b24f1e8c5f150e4d7a38f"
  },
  "gurps3e_spell|GURPS Magic (3e)|Stench": {
@@ -7417,7 +7417,7 @@
   "sha256": "3b262c15294994b8f2325a671e29528f5e20c38c839a3c139ac16ecd5adedf33"
  },
  "gurps3e_spell|GURPS Magic (3e)|Stiffen": {
-  "gap": "source: resistance described only in the text (special resistance)",
+  "gap": "needs primitive: GURPS attribute modifier (DX, from stiffened clothing; no approved conversion to the d20 ability-score modifier)",
   "sha256": "56aa7ed075a5a9b06f044d36da5fd040ba9862dafd5b9152ad9b6bf7c2a09308"
  },
  "gurps3e_spell|GURPS Magic (3e)|Stone Missile": {
@@ -7451,7 +7451,7 @@
   "sha256": "220e648b046642d97437382ecaed744828d8bcb5e2cf7bc4eb902d1dce648d01"
  },
  "gurps3e_spell|GURPS Magic (3e)|Stone to Flesh": {
-  "gap": "source: effect only in the description (no hand translation; the 5 seconds casting time is supported)",
+  "gap": "source: no combat rule in the text (reverses Flesh to Stone)",
   "sha256": "418c957648c3b48d468ffbe1928be3b53f9ad7f16240e6ec1d98c9b487456250"
  },
  "gurps3e_spell|GURPS Magic (3e)|Strike Blind": {
@@ -7479,7 +7479,7 @@
   "sha256": "4b93fe14bc999b3e2d3e4cca13b29ed8804adbb3df04bf93471636a5f0539c27"
  },
  "gurps3e_spell|GURPS Magic (3e)|Summon Demon": {
-  "gap": "source: effect only in the description (no hand translation; the 5 minutes casting time is supported)",
+  "gap": "needs primitive: summoned creature from random generation tables (Contest of Wills to control)",
   "sha256": "551d8c66c423052c5e57dc38e3071ad9fee176936f06afb3a19a9458a7da4050"
  },
  "gurps3e_spell|GURPS Magic (3e)|Summon Shade": {

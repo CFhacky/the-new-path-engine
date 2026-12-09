@@ -8,7 +8,7 @@
   "sha256": "de39dacead71129e8a69eef15f7a9556a68e4c843d3f97b1380a9252160307c3"
  },
  "epic_feat|Epic Level Handbook|Augmented Alchemy": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "gap": "source: no combat effect (item creation)",
   "prerequisites": {
    "abilities": {
     "int": 25
@@ -19,7 +19,7 @@
   "sha256": "a6f021282fb2d8f5519510789a4aec95d6947cd15491bd73230bba5dbe8a115d"
  },
  "epic_feat|Epic Level Handbook|Automatic Quicken Spell": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "gap": "needs primitive: metamagic applied automatically to low-level spells",
   "prerequisites": {
    "epic": true,
    "review": 11
@@ -27,15 +27,15 @@
   "sha256": "1ea99c75546d03c91f853e3df08b49a73ab4c83aa41e9177ba67ff9afbb7acc3"
  },
  "epic_feat|Epic Level Handbook|Automatic Silent Spell": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: metamagic applied automatically to low-level spells",
   "sha256": "a589425d92ffc7ee3bfd3e0b5dd870d11ff32bde5d9af0029c9899387424b1e7"
  },
  "epic_feat|Epic Level Handbook|Automatic Still Spell": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: metamagic applied automatically to low-level spells",
   "sha256": "9bbc4c6d27391b75ff2fd2b6a381f667cac2c86a2c88b7a4586025d21b0f83a2"
  },
  "epic_feat|Epic Level Handbook|Bane of Enemies": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling); favored enemies only",
   "sha256": "4bc99644ef42676955538a6fd8e048cf775c49087813fdc873c6cc0dd9980f2a"
  },
  "epic_feat|Epic Level Handbook|Beast Companion": {
@@ -47,15 +47,15 @@
   "sha256": "84b877dc05df4ef7ac70d7af93a002a20be548eb618559a147ad4f79b81bfb7e"
  },
  "epic_feat|Epic Level Handbook|Blinding Speed": {
-  "gap": "needs primitive: movement",
+  "gap": "needs primitive: self haste for rounds per day (text damaged)",
   "sha256": "e2f608638383bf5dc7c6d6c62de054ab53e4aa49a877f2636720a8e1dea0ecb5"
  },
  "epic_feat|Epic Level Handbook|Bonus Domain": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "source: no combat effect (domain spell list access; text damaged)",
   "sha256": "b584def1e4bad0a7d8e2593d187d0ae2b37c233972dfc7d7e949a8976c4177b1"
  },
  "epic_feat|Epic Level Handbook|Bulwark of Defense": {
-  "gap": "needs primitive: defensive stance state",
+  "gap": "needs primitive: defensive stance class feature",
   "sha256": "bc844c004c573c6d9f25d79b8ab39fe0b0b3c6b4e82fef451770b06894ee0449"
  },
  "epic_feat|Epic Level Handbook|Chaotic Rage": {
@@ -71,7 +71,7 @@
   "sha256": "6e809ae2f31a45e42bfe0b79142f60558ebcdbd0da3dfdd97c01a96b1811789b"
  },
  "epic_feat|Epic Level Handbook|Combat Archery": {
-  "gap": "needs primitive: ranged-only modifier",
+  "gap": "needs primitive: attack of opportunity trigger (ranged attacks provoking)",
   "sha256": "fcb49fa8605955085df1f35c00f4a083d19e6efb1d4cc2c0a9ce5f8205e31eec"
  },
  "epic_feat|Epic Level Handbook|Craft Epic Magic Arms and Armor": {
@@ -129,7 +129,7 @@
   "sha256": "d320f6aa7d2e604987bfb3c4242b588cac1669c8dde2eedbb6cb110f5c586d39"
  },
  "epic_feat|Epic Level Handbook|Death of Enemies": {
-  "gap": "needs primitive: favored-enemy condition",
+  "gap": "needs primitive: favored-enemy condition; critical-hit save-or-die rider",
   "prerequisites": {
    "epic": true,
    "review": 3
@@ -137,7 +137,7 @@
   "sha256": "5531b5be4037d26071b2271ef052837faba59bdb89ea453366dd73649cf3cb42"
  },
  "epic_feat|Epic Level Handbook|Devastating Critical": {
-  "gap": "needs primitive: critical threat modifier",
+  "gap": "needs primitive: critical-hit save-or-die rider",
   "sha256": "87259a5729dccf3466b7ac5144ad077275a568ebf6da447e0ea1e747f9ce137f"
  },
  "epic_feat|Epic Level Handbook|Dexterous Fortitude": {
@@ -213,7 +213,7 @@
   "sha256": "1166702dbe614511df7a4db9b3c999cfb1eccd997eeb4f94868b5b8a7a0dfaa2"
  },
  "epic_feat|Epic Level Handbook|Distant Shot": {
-  "gap": "needs primitive: ranged-only modifier",
+  "gap": "needs primitive: range increments",
   "sha256": "f2ff9ed4dce93311856085f289c6194be8acef6cd75923a38ffefed1d06ba855"
  },
  "epic_feat|Epic Level Handbook|Dragon Wild Shape": {
@@ -229,7 +229,7 @@
   "sha256": "31dec52f7fa6f7b66ea5b3d43b6f7243eb47ccc583e4da23cef6f0b5d7df1cb9"
  },
  "epic_feat|Epic Level Handbook|Enhance Spell": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "gap": "needs primitive: metamagic raising a spell's damage-dice cap",
   "sha256": "4c8c077199ead02ef416b6dd80b35a9add92bf5e377bb9a7a4e744d4e5c2a498"
  },
  "epic_feat|Epic Level Handbook|Epic Dodge": {
@@ -269,7 +269,7 @@
   "sha256": "d5fd095f174c6978df273a07a823f9f2ad17eb903774fbe59fa2545df7081fa4"
  },
  "epic_feat|Epic Level Handbook|Epic Endurance": {
-  "gap": "needs primitive: movement",
+  "gap": "source: no combat effect (checks for prolonged exertion: running, swimming, held breath)",
   "prerequisites": {
    "epic": true,
    "review": 1
@@ -295,7 +295,7 @@
   "sha256": "5930d5bea98eb095ce1c470d4fe9cb8f58cbe068461a591417369fec1e5baf77"
  },
  "epic_feat|Epic Level Handbook|Epic Leadership": {
-  "gap": "out of combat: no fight effect",
+  "gap": "source: no combat effect (cohort and followers)",
   "sha256": "cacd50d1f4b73934c064c1efaba2092245003e9632bdf376cc160acb6f0bb59d"
  },
  "epic_feat|Epic Level Handbook|Epic Prowess": {
@@ -307,7 +307,51 @@
   "sha256": "6663249e8e478b74f2e8dd047a686cb809efc52732dcaaf8819d97079b8e40b3"
  },
  "epic_feat|Epic Level Handbook|Epic Reputation": {
-  "gap": "needs review: no combat mechanic recognised",
+  "kind": "modifier",
+  "repair": {
+   "sha256": "d3775955ad2e46bcd913b466e806c123fb2f93f2894d2a7c86eabc3991ec3f0b",
+   "source": "_text/D&D 3.5e/DM Toolkits/Epic Level Handbook.md line 9013"
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.epic_reputation.bluff",
+     "op": "mod",
+     "stat": "skill.bluff",
+     "until": "encounter",
+     "value": 4
+    },
+    {
+     "group": "codex.epic_reputation.diplomacy",
+     "op": "mod",
+     "stat": "skill.diplomacy",
+     "until": "encounter",
+     "value": 4
+    },
+    {
+     "group": "codex.epic_reputation.gather_information",
+     "op": "mod",
+     "stat": "skill.gather_information",
+     "until": "encounter",
+     "value": 4
+    },
+    {
+     "group": "codex.epic_reputation.intimidate",
+     "op": "mod",
+     "stat": "skill.intimidate",
+     "until": "encounter",
+     "value": 4
+    },
+    {
+     "group": "codex.epic_reputation.perform",
+     "op": "mod",
+     "stat": "skill.perform",
+     "until": "encounter",
+     "value": 4
+    }
+   ],
+   "time": "initial"
+  },
   "sha256": "ec8f5e8917cba9730b56837d8c42800831f5a57126a7544443389d50f89cd9be"
  },
  "epic_feat|Epic Level Handbook|Epic Skill Focus": {
@@ -337,7 +381,7 @@
   "sha256": "60e21d19a21a9ea52003c2ca8ac74c97f721e199275f21c1dcc3e2b8779a90eb"
  },
  "epic_feat|Epic Level Handbook|Epic Speed": {
-  "gap": "needs primitive: movement",
+  "gap": "needs primitive: movement speed modifier",
   "prerequisites": {
    "abilities": {
     "dex": 23
@@ -375,11 +419,28 @@
   "sha256": "39f2ba17cddf764faf1c629ac6a942edadc40bb1e1e2c3573435fa9cb2c1b58c"
  },
  "epic_feat|Epic Level Handbook|Epic Spell Penetration": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "kind": "modifier",
+  "omits": "overlaps Spell Penetration and Greater Spell Penetration: opt in this one alone",
+  "repair": {
+   "sha256": "c128e4349e2adb9e7c1e6f50be2b2301454184699cf1b0c85895b03657730473",
+   "source": "_text/D&D 3.5e/DM Toolkits/Epic Level Handbook.md line 9063"
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.epic_spell_penetration.spell_penetration",
+     "op": "mod",
+     "stat": "spell_penetration",
+     "until": "encounter",
+     "value": 6
+    }
+   ],
+   "time": "initial"
+  },
   "sha256": "d167ab33d3d8df3ac1ca665322bed8cf5a112c558e7f6ad68e1544d0209d4f19"
  },
  "epic_feat|Epic Level Handbook|Epic Spellcasting": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "gap": "needs primitive: epic spellcasting",
   "sha256": "4ff6d9108369b6e96a19c274abf6aba59d800a87b205f5eeb7a058f0f87c4294"
  },
  "epic_feat|Epic Level Handbook|Epic Toughness": {
@@ -438,7 +499,7 @@
   "sha256": "ba1a4471347ccad3667c377b90fd6b6e3f93d2b0fa792a7619789f7fba262080"
  },
  "epic_feat|Epic Level Handbook|Exceptional Deflection": {
-  "gap": "needs primitive: ranged-only modifier",
+  "gap": "needs primitive: Deflect Arrows (deflecting ranged attacks)",
   "sha256": "994d9b13469a721a0912f283ee1debdcd5511413eacaec04482fea5c4fff544b"
  },
  "epic_feat|Epic Level Handbook|Extended Life Span": {
@@ -446,7 +507,7 @@
   "sha256": "5d24cbfcd888427919fced170a234300b60a83cee9ac6f9a51c00ff296ef5db8"
  },
  "epic_feat|Epic Level Handbook|Familiar Spell": {
-  "gap": "needs primitive: companion or summoned creature",
+  "gap": "needs primitive: companion or summoned creature (familiar)",
   "prerequisites": {
    "epic": true,
    "review": 1
@@ -508,7 +569,7 @@
   "sha256": "70ef46b308b19741370528898c56d815b526e6d8261ea5e8e503629cd4dbc50b"
  },
  "epic_feat|Epic Level Handbook|Great Smiting": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: smite modifier",
   "prerequisites": {
    "abilities": {
     "cha": 25
@@ -535,19 +596,19 @@
   "sha256": "9249c39b28974796b03890f95c6e0cd28b858de7ebde64395e2ff9c52d5353e4"
  },
  "epic_feat|Epic Level Handbook|Holy Strike": {
-  "gap": "needs primitive: smite modifier",
+  "gap": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling)",
   "sha256": "3096785b9a1ffc74c87bc602e317b93f068c12035df72913a435ccfcceb9621b"
  },
  "epic_feat|Epic Level Handbook|Ignore Material Components": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: material components",
   "sha256": "92abce6787fd97c08934ea81a5710273fbd72dc97a2fa57287a2d23108cb4a28"
  },
  "epic_feat|Epic Level Handbook|Improved Alignment-Based Casting": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "gap": "needs primitive: caster level modifier (alignment descriptor)",
   "sha256": "64ea77a2113b0e2e6c57ac822478bb25f4530169e4ca71465cc387bea9681a83"
  },
  "epic_feat|Epic Level Handbook|Improved Arrow of Death": {
-  "gap": "needs primitive: ranged-only modifier",
+  "gap": "needs primitive: arrow of death class feature",
   "sha256": "9601a63ec99fe1ccf2d2462c562b524fb28336fbc92e56062bcaeaeab0837455"
  },
  "epic_feat|Epic Level Handbook|Improved Aura of Courage": {
@@ -555,11 +616,11 @@
   "sha256": "fd1a34916c1da49202800c39b45dda9b5aa9a02e4b3a37b8c1e2233453140897"
  },
  "epic_feat|Epic Level Handbook|Improved Aura of Despair": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: aura of despair class feature (save penalty to foes)",
   "sha256": "d00db12a85aaf35c3851569f87b5559551a4107898fa6769b78ce8709331e77b"
  },
  "epic_feat|Epic Level Handbook|Improved Combat Casting": {
-  "gap": "needs primitive: attack of opportunity trigger",
+  "gap": "needs primitive: attack of opportunity trigger (casting while threatened)",
   "sha256": "3d911521f60c11ef3210adea3fdeb664927eba5342c75e0efe5a29dcb07c51b4"
  },
  "epic_feat|Epic Level Handbook|Improved Combat Reflexes": {
@@ -595,7 +656,7 @@
   "sha256": "d30dd1d103d6f9be7d2ac1d332489990f6bacc94e3f26e46b02e7be30b833bf1"
  },
  "epic_feat|Epic Level Handbook|Improved Heighten Spell": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "gap": "needs primitive: heighten above 9th level",
   "prerequisites": {
    "epic": true,
    "review": 2
@@ -603,7 +664,7 @@
   "sha256": "3e38037bbb035fbff71697f58ae9d146053622f2b158a46fa417f099e7b3a1be"
  },
  "epic_feat|Epic Level Handbook|Improved Ki Strike": {
-  "gap": "needs primitive: monk ki and stunning attack",
+  "gap": "needs primitive: DR bypass by enhancement (owner ruling pending)",
   "prerequisites": {
    "epic": true,
    "review": 2
@@ -615,15 +676,15 @@
   "sha256": "47558906b309e0673d5792d8c53110ec036863391a575982fb967888179c4b55"
  },
  "epic_feat|Epic Level Handbook|Improved Manifestation": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: metapsionic power point cost cap (text damaged)",
   "sha256": "ae67aeeb4333952c02696a0f88179fb9ad915a671f98d5f962e7a0d7301db2b8"
  },
  "epic_feat|Epic Level Handbook|Improved Manyshot": {
-  "gap": "needs primitive: critical threat modifier",
+  "gap": "needs primitive: Manyshot (several arrows in one attack)",
   "sha256": "9fcd4e95cfbcdb6fffb17190bc2cf3e9f4e40a5b5a5850ce63d7e2e4bb9092e7"
  },
  "epic_feat|Epic Level Handbook|Improved Metamagic": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "gap": "needs primitive: metamagic slot cost reduction",
   "sha256": "6c7fa4673e5e9a1285dbcdc279df41203492d068040db7891409582ab1e97f66"
  },
  "epic_feat|Epic Level Handbook|Improved Sneak Attack": {
@@ -651,7 +712,7 @@
   "sha256": null
  },
  "epic_feat|Epic Level Handbook|Infinite Deflection": {
-  "gap": "needs primitive: ranged-only modifier",
+  "gap": "needs primitive: Deflect Arrows (deflecting ranged attacks)",
   "sha256": "4a9fa43b14b48b66597a3b2bc6cba705ab0f401fccdb90bb8732caefc60079fb"
  },
  "epic_feat|Epic Level Handbook|Inspire Excellence": {
@@ -659,15 +720,15 @@
   "sha256": "1d36d12dbc8022fa9531c795b21693f6acb840403b5036652511ca55f5af7501"
  },
  "epic_feat|Epic Level Handbook|Instant Reload": {
-  "gap": "needs primitive: ranged-only modifier",
+  "gap": "needs primitive: crossbow reload actions",
   "sha256": "98ab7a45ce128d7e94a2a6feab2d1fe06a912e1991d268d7920471aa433fcfa0"
  },
  "epic_feat|Epic Level Handbook|Intensify Spell": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "gap": "needs primitive: metamagic doubling maximized effects",
   "sha256": "25d6aeebc7c40bf687f685fc6f01b4cac12752e808176f30b772c51e1df99d28"
  },
  "epic_feat|Epic Level Handbook|Keen Strike": {
-  "gap": "needs primitive: critical threat modifier",
+  "gap": "needs primitive: critical threat range modifier (keen unarmed strike)",
   "sha256": "79a846c7c931ced66cbcc67bf1c6caac761d726b6b4949ff099c61635e3e2fe3"
  },
  "epic_feat|Epic Level Handbook|Lasting Inspiration": {
@@ -675,11 +736,11 @@
   "sha256": "0a6c4824a40b79b6813bb16c04faac1e13317e0b9ff3e63e3b4a9c44755c4687"
  },
  "epic_feat|Epic Level Handbook|Legendary Climber": {
-  "gap": "needs primitive: movement",
+  "gap": "source: no combat effect (climbing)",
   "sha256": "6d28abe6494dbac329a77fd6d385de6037dc1bd1dec5be605b6140d41e7b83de"
  },
  "epic_feat|Epic Level Handbook|Legendary Commander": {
-  "gap": "out of combat: no fight effect",
+  "gap": "source: no combat effect (followers)",
   "prerequisites": {
    "epic": true,
    "review": 3
@@ -687,7 +748,7 @@
   "sha256": "c9d0c7582ffef439f137a7e322f1214b8761dc4016fd3de13bdafe0e7d3bd833"
  },
  "epic_feat|Epic Level Handbook|Legendary Leaper": {
-  "gap": "needs primitive: movement",
+  "gap": "source: no combat effect (jumping)",
   "sha256": "79bbb4bbc51cc9181bf4a4152ce07cd34168b5080698fc76176008275b565a47"
  },
  "epic_feat|Epic Level Handbook|Legendary Rider": {
@@ -695,7 +756,7 @@
   "sha256": "c4aa26b8d77696d89fd498ce1f25180dfbed7d53d6b124bf385dc2e69cf14593"
  },
  "epic_feat|Epic Level Handbook|Legendary Tracker": {
-  "gap": "needs primitive: ranged-only modifier",
+  "gap": "source: no combat effect (tracking)",
   "prerequisites": {
    "epic": true,
    "feats": [
@@ -706,7 +767,7 @@
   "sha256": "dcb05868abd10fff570585828f9050e3d15bb2c8c360d6ddd5407e4dc1f6b946"
  },
  "epic_feat|Epic Level Handbook|Legendary Wrestler": {
-  "gap": "needs primitive: combat maneuver modifier",
+  "gap": "needs primitive: grapple check modifier",
   "prerequisites": {
    "abilities": {
     "dex": 21,
@@ -718,7 +779,7 @@
   "sha256": "e537e964e735e910fb06ab38cc728ac01ddf0434e5b3cb48c7f919317025c31a"
  },
  "epic_feat|Epic Level Handbook|Lingering Damage": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: precision damage modifier",
   "prerequisites": {
    "epic": true,
    "review": 2
@@ -740,7 +801,7 @@
   "sha256": "de5977e6bd67e9a662c7a5ae70dc3a6377b11b2736641691f6454906010605d2"
  },
  "epic_feat|Epic Level Handbook|Master Staff": {
-  "gap": "needs primitive: charge",
+  "gap": "needs primitive: item charges paid with spell slots",
   "prerequisites": {
    "epic": true,
    "review": 5
@@ -748,7 +809,7 @@
   "sha256": "c26721212223a2d362fbc019a3047094053e873da19897f8600f83b712962f40"
  },
  "epic_feat|Epic Level Handbook|Master Wand": {
-  "gap": "needs primitive: charge",
+  "gap": "needs primitive: item charges paid with spell slots",
   "prerequisites": {
    "epic": true,
    "review": 8
@@ -760,15 +821,15 @@
   "sha256": "aab5ce297e7b9889bd69a9dd113b23b66bc1ff992a8687c8f1117d16802f6460"
  },
  "epic_feat|Epic Level Handbook|Mobile Defense": {
-  "gap": "needs primitive: martial stance state",
+  "gap": "needs primitive: defensive stance class feature",
   "sha256": "ff25f53b63a0be75960428c2ce2cdadce6ae336a4717f83bc5d5259e9f88e2e9"
  },
  "epic_feat|Epic Level Handbook|Multispell": {
-  "gap": "needs primitive: critical threat modifier",
+  "gap": "needs primitive: extra quickened spell per round",
   "sha256": "573e282e787e96008bb7f8569ff66146bc9a5ceb7b0b92ae490c57b07cedbb83"
  },
  "epic_feat|Epic Level Handbook|Multiweapon Rend": {
-  "gap": "needs primitive: two-weapon fighting",
+  "gap": "needs primitive: two-weapon fighting (rend)",
   "sha256": "bc4f5dfb7b148c167b3dca6f1b10e7da83cc3560d7a54fc16f630e5045864b14"
  },
  "epic_feat|Epic Level Handbook|Music of the Gods": {
@@ -776,19 +837,19 @@
   "sha256": "97c5c4acaf7cb60e33c92f8e6f28d302501d5d548672850798b22c69b0312533"
  },
  "epic_feat|Epic Level Handbook|Negative Energy Burst": {
-  "gap": "needs primitive: turn or rebuke undead",
+  "gap": "needs primitive: turn or rebuke undead (negative level burst)",
   "sha256": "b40113a685e08e581066b702994ed8b71787580c008a6ec8ce8b2b6084bc1a8b"
  },
  "epic_feat|Epic Level Handbook|Overwhelming Critical": {
-  "gap": "needs primitive: critical threat modifier",
+  "gap": "needs primitive: critical-hit bonus damage by multiplier",
   "sha256": "ddada1556749e1b078e4f90ca4cb71b54c76b15697af804f05bffff7f1bdbfc2"
  },
  "epic_feat|Epic Level Handbook|Penetrate Damage Reduction": {
-  "gap": "needs primitive: monk ki and stunning attack",
+  "gap": "needs primitive: DR bypass by enhancement (owner ruling pending)",
   "sha256": "26f3e6fa152e7b91a18904d31c4e8d6ec2af18595974173369b35208dad723b7"
  },
  "epic_feat|Epic Level Handbook|Perfect Health": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "gap": "needs primitive: immunity to nonmagical disease and weak poisons",
   "sha256": "b4ce8431bcd6caf7866c1cb94b00e7a328f76ea5c123d7756f0b7c57e6db52fc"
  },
  "epic_feat|Epic Level Handbook|Perfect Multiweapon Fighting": {
@@ -811,7 +872,7 @@
   "sha256": "f015acc937e2cc8504df08956b102fb446d465385ab278a7fe7f4ea3940dc217"
  },
  "epic_feat|Epic Level Handbook|Planar Turning": {
-  "gap": "needs primitive: turn or rebuke undead",
+  "gap": "needs primitive: turn or rebuke undead (outsiders)",
   "prerequisites": {
    "abilities": {
     "cha": 24,
@@ -831,7 +892,7 @@
   "sha256": "cc20b86b719576b86b64807dfe8fab512685ee340f75635dfc53a092fcc7c9f2"
  },
  "epic_feat|Epic Level Handbook|Positive Energy Aura": {
-  "gap": "needs primitive: turn or rebuke undead",
+  "gap": "needs primitive: turn or rebuke undead (automatic aura)",
   "sha256": "26649bd1f0900c56790a7b877e796ce27b12f98819e6cd7b8bd655785f46f6e2"
  },
  "epic_feat|Epic Level Handbook|Ranged Inspiration": {
@@ -858,7 +919,7 @@
   "sha256": "bf6e0739652a78826de9870a8be483682799bb613bfb069baa0d597eb259e8da"
  },
  "epic_feat|Epic Level Handbook|Reflect Arrows": {
-  "gap": "needs primitive: ranged-only modifier",
+  "gap": "needs primitive: Deflect Arrows (deflecting ranged attacks)",
   "prerequisites": {
    "abilities": {
     "dex": 25
@@ -988,11 +1049,11 @@
   "sha256": "8c4f9bcf82faf971822f0e34bddf9a484b851926ec5d5780b810732f83b53148"
  },
  "epic_feat|Epic Level Handbook|Swarm of Arrows": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: one ranged attack against every foe in range",
   "sha256": "ea7cc557acc678d08a0d3eb3792c85e494c743310e24171563a6068688ff11fe"
  },
  "epic_feat|Epic Level Handbook|Tenacious Magic": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: dispelling and suppression",
   "sha256": "563d2936331d9021dfc3eebbbeb7d3c4baa0cf417a1a5e70b7b8aca0659f4588"
  },
  "epic_feat|Epic Level Handbook|Terrifying Rage": {
@@ -1007,7 +1068,7 @@
   "sha256": "7a6552c6ccb7e1ba2f8d6496f373c4ed0117c09afeba64cd31d8ed132805c962"
  },
  "epic_feat|Epic Level Handbook|Thundering Rage": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: rage state; thundering weapon",
   "prerequisites": {
    "epic": true,
    "review": 1
@@ -1095,7 +1156,7 @@
   "sha256": "83f06b7861bd5332dbd4a9851ff5e923935f65d2ff51fbffcf5ef64b6a295d0d"
  },
  "epic_feat|Epic Level Handbook|Zone of Animation": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: turn or rebuke undead (animating corpses)",
   "sha256": "6fd22c14ac0fddf8d16e1ae75e8575eb2b2ee8b1b9bba86fd55705cea1d19c4f"
  },
  "feat|Complete_Adventurer|APPRAISE MAGIC VALUE": {
@@ -1587,7 +1648,7 @@
   "sha256": "c0656e2351b145bf8554fb30b16066b7fd177453aa845b1fc11e92a0ae4e5fdb"
  },
  "feat|Complete_Adventurer|Improved Skirmish": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: precision damage modifier (skirmish; text truncated)",
   "prerequisites": {
    "review": 1
   },
@@ -1907,7 +1968,7 @@
   "sha256": "a3bb845be0b5555f36c662b71961ceebb7b34afab8290fce77ca300770d7b38d"
  },
  "feat|Complete_Arcane|DRACONIC CLAW": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: natural weapon grant; swift-action attack after casting",
   "prerequisites": {
    "review": 1
   },
@@ -1977,7 +2038,7 @@
   "sha256": "a95de52050bd328fc2d2a676300442b39770105c5c9f947059bf012d11dbe665"
  },
  "feat|Complete_Arcane|DRACONIC RESISTANCE": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: energy resistance modifier (scales with draconic feats)",
   "prerequisites": {
    "review": 1
   },
@@ -2624,7 +2685,13 @@
   "sha256": "20f9118aa07019dfdc3216f0aad3c30fda12e57bfb7c6ef63aa9e1e9be8e49dd"
  },
  "feat|Complete_Champion|BATTLE BLESSING": {
-  "gap": "needs review: no combat mechanic recognised",
+  "kind": "metamagic",
+  "metamagic": {
+   "cost": {},
+   "op": "quicken",
+   "slots": 0
+  },
+  "omits": "paladin spells only; a standard-action spell becomes swift, a full-round spell becomes standard (not swift)",
   "prerequisites": {
    "review": 1
   },
@@ -3046,7 +3113,7 @@
   "sha256": "8d6ef108676a0e8f30994bd91148c957139cdab4f2ca1e46635f927e7266445a"
  },
  "feat|Complete_Divine|Bonus Domain": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "source: no combat effect (domain spell list access)",
   "prerequisites": {
    "abilities": {
     "wis": 21
@@ -4787,7 +4854,7 @@
   "sha256": "6916efba1c28860d8fd327d5ff45d45ac3a52ef818c10975c3ed41894837a575"
  },
  "feat|Complete_Psionic|TWO-BLADED MIND BLADE": {
-  "gap": "engine built-in: proficiency is a sheet total",
+  "gap": "needs primitive: mind blade shapes (soulknife)",
   "prerequisites": {
    "review": 2
   },
@@ -6495,7 +6562,7 @@
   "sha256": "b621f086d6d32fef2ba8186788badd97cca92af7c0abc7aba721b1ea249d9582"
  },
  "feat|Complete_Warrior|QUICK STAFF": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: Combat Expertise dodge bonus raised by 2 (quarterstaff)",
   "prerequisites": {
    "feats": [
     "Combat Expertise",
@@ -6678,7 +6745,7 @@
   "sha256": "da47b0e75f5644854f28446adbace6b85fcab22281f2eb8a87582c140fe5b024"
  },
  "feat|Complete_Warrior|Wield Oversized Weapon": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: weapon size category",
   "prerequisites": {
    "abilities": {
     "str": 25
@@ -6896,7 +6963,7 @@
   "sha256": "c6374ba6511186c5f29e603a637bfdb555fae430fd2c2c92ead7552beb80a0ea"
  },
  "feat|Dragon_Magic|DRACONIC VIGOR": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: healing triggered by casting a spell",
   "prerequisites": {
    "class_level": {
     "Sorcerer": 1
@@ -6906,7 +6973,7 @@
   "sha256": "697b1d09bbb2ea52b4c47ab6196cfa63b4511ffc64541a5b37b95930a167dfdd"
  },
  "feat|Dragon_Magic|DRAGONFIRE ASSAULT": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: Power Attack damage dealt as an energy type",
   "prerequisites": {
    "abilities": {
     "cha": 11,
@@ -7408,7 +7475,7 @@
   "sha256": "85c869f929f2605685cddf008e922ecb0fcebcb87a956f9e75ecfec2323995b8"
  },
  "feat|Expanded_Psionics_Handbook|GREATER PSIONIC FIST": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: psionic focus state",
   "prerequisites": {
    "abilities": {
     "str": 13
@@ -7430,7 +7497,7 @@
   "sha256": "1f163942eaba0b1271b699172f5300bbafcd9cfb27a60f4774a1507b2fcd43f8"
  },
  "feat|Expanded_Psionics_Handbook|GREATER PSIONIC WEAPON": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: psionic focus state",
   "prerequisites": {
    "abilities": {
     "str": 13
@@ -7479,7 +7546,7 @@
   "sha256": "937250b4d18e97b953c00ba86e00ccec51c3e4e86018af32558e7784dda742b0"
  },
  "feat|Expanded_Psionics_Handbook|Improved Manifestation": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: power point reserve increase (sheet total)",
   "prerequisites": {
    "character_level": 21,
    "review": 1
@@ -8636,7 +8703,7 @@
   "sha256": "9a9e153a18e3c881d96bbeab06acf5381a2750ddab7c320673d7c0f9de685477"
  },
  "feat|PHB2|COMBAT DEFENSE": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: combat focus state (PHB2 combat form feats)",
   "prerequisites": {
    "abilities": {
     "dex": 13,
@@ -8685,7 +8752,7 @@
   "sha256": "6bd8c29efe42a4f074d36fc0b0c38bb4fb6bcbe1101255fc0eab6c1ec517a269"
  },
  "feat|PHB2|COMBAT STRIKE": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: combat focus state (PHB2 combat form feats)",
   "prerequisites": {
    "abilities": {
     "wis": 13
@@ -9429,7 +9496,7 @@
   "sha256": "5a0c60b84db748c3e04423ffc7e3de2c6d9e2f2db34303552dd3a563c3a7886c"
  },
  "feat|PHB2|UNGING STRIKE": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: weapon reach and positioning",
   "prerequisites": {
    "bab": 6
   },
@@ -9443,7 +9510,7 @@
   "sha256": "774beaa9321f3b5b2045c59a17b5779bcd9be6d35af0516d0744299e3a1455e3"
  },
  "feat|PHB2|VERSATILE UNARMED STRIKE": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: chosen damage type (DR ruling pending)",
   "prerequisites": {
    "feats": [
     "Improved Unarmed Strike"
@@ -9490,7 +9557,7 @@
   "sha256": "b7b4fdd90539639085c3e13f73d064624ceccd4ba1339c17f92231afb9940803"
  },
  "feat|PHB2|When you maint": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: combat focus state (PHB2 combat form feats); fast healing",
   "prerequisites": {
    "abilities": {
     "wis": 13
@@ -9625,7 +9692,7 @@
   "sha256": "0651bd1205a2be12b49b8429cf1ad41e434db54d6a5c4d158567b125727d86dd"
  },
  "feat|Races_of_the_Dragon|DRACONIC RESISTANCE": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: energy resistance modifier (scales with draconic feats)",
   "prerequisites": {
    "class_level": {
     "Sorcerer": 1
@@ -9674,7 +9741,7 @@
   "sha256": "cbe62d340457d049fc96eae0f226f31b43d44d887cd98b8dcc5f2566d4378e28"
  },
  "feat|Races_of_the_Dragon|DRAGON TAIL": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: natural weapon grant (tail slap)",
   "prerequisites": {
    "review": 2
   },
@@ -10455,7 +10522,7 @@
   "sha256": "5612e291b829115f2bcfa793f5cf393a52c9bc72123a71cef7d8807886422281"
  },
  "feat|SRD 3.5|Great Cleave": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: cleave (extra attack after dropping a foe)",
   "prerequisites": {
    "abilities": {
     "str": 13
@@ -11240,7 +11307,7 @@
   "sha256": "e104811f71216572abd1492b65ae7cf8d5cb2bf098a0b430ace29b39f70182ff"
  },
  "feat|SRD 3.5|Tower Shield Proficiency": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "engine built-in: proficiency is a sheet total",
   "prerequisites": {
    "feats": [
     "Shield Proficiency"
@@ -11576,7 +11643,7 @@
   "sha256": "248103d4b41fd5d9137186fc2e9675094e766a446313e4218f9611a203396b96"
  },
  "feat|Tome_of_Battle|The blood of": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: unarmed damage die by character level (row spans two feats)",
   "prerequisites": {
    "bab": 3,
    "feats": [
@@ -11586,7 +11653,7 @@
   "sha256": "424ca44f7a4cef06bc8034b1eac9ef4ed5e6716155f5ba84dcb0ba561a70cefd"
  },
  "feat|Tome_of_Battle|VITAL REGOVERY": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: martial maneuver recovery",
   "prerequisites": {
    "review": 1
   },
@@ -11965,7 +12032,7 @@
   "sha256": "a4d9c6ba158b730a4fa28c95f8abe852fbb62ee1fe9ad201c7d8c224a576b805"
  },
  "feat|Tome_of_Magic|SUPERNATURAL": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "needs primitive: save bonus against a descriptor (supernatural special attacks)",
   "prerequisites": {
    "skills": {
     "Knowledge (arcana)": 2
@@ -11974,12 +12041,35 @@
   "sha256": "176746ecdf7f7db80ce22cf08973ae189564ef2e170e0755976686b5cd22aa30"
  },
  "feat|Tome_of_Magic|SUPERNATURAL CRUSADER": {
-  "gap": "needs review: no combat mechanic recognised",
+  "kind": "modifier",
+  "omits": "weapon damage only, not spell or other damage",
   "prerequisites": {
    "skills": {
     "Knowledge (arcana)": 2
    }
   },
+  "rule": {
+   "effects": [
+    {
+     "bonus": "insight",
+     "group": "codex.supernatural_crusader.accuracy",
+     "op": "mod",
+     "stat": "accuracy",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "bonus": "insight",
+     "group": "codex.supernatural_crusader.bonus",
+     "op": "mod",
+     "stat": "bonus",
+     "until": "encounter",
+     "value": 1
+    }
+   ],
+   "time": "initial"
+  },
+  "scope": "condition: the foe has a supernatural special ability",
   "sha256": "6e50fd781ac35706f69ed2b8e3de2435bd3228dbcabf6821c59033f60b09dfc0"
  },
  "feat|Tome_of_Magic|SUPERNATURAL OPPORTUNIST": {
@@ -12924,7 +13014,7 @@
   "sha256": "790fe68f928329c7ca677312ec9a1db2cb41dd993f59a49598435aa1d1593f23"
  },
  "feat|Unearthed_Arcana|Weapon Group (Exotic Double Weapons)": {
-  "gap": "needs review: no combat mechanic recognised",
+  "gap": "engine built-in: proficiency is a sheet total",
   "sha256": "40cf6edcac01168999c9074d12df34532d108f5777883dea451c562a3867be70"
  },
  "feat|Unearthed_Arcana|Weapon Group (Flails and Chains)": {

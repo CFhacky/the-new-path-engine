@@ -452,6 +452,17 @@ abilities.unit/sync_tb_dr write tb_dr as an integer and abilities.validate_effec
 | `new` | `Toughness Bonus DR offset` | 1 | no |
 | `check_effects` | `sb_damage on {name}` | 1 | no |
 
+### crit-riders
+
+Scope: **input guard**.
+
+abilities.validate_crit_riders checks a profile's crit_riders (kind, an integer or dice value, per_multiplier only on plain dice) when the sheet compiles (tests/test_crit_riders.py); the kernel refuses a profile the reference never accepts.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_effects` | `critical riders on {name}` | 1 | no |
+| `swing` | `per-multiplier critical rider dice` | 2 | no |
+
 ### state-shape
 
 Scope: **input guard**.
@@ -722,10 +733,10 @@ Shapes abilities.py validation rejects before a fight: validate_seconds (a main-
 
 ## Totals
 
-Sites: 300.
+Sites: 303.
 
 - M2 port: 1
 - M2 explicit refusal: 16
-- input guard: 270
+- input guard: 273
 - per value: 5
 - reference failure: 8

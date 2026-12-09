@@ -402,6 +402,120 @@ TRANSLATIONS.update({
          'kind': 'test re-roll'},
 })
 
+# Black Crusade psychic powers (wave 5): a Focus Power Test is a d100
+# Willpower Test (abilities D100_TEST) at the power's difficulty plus 5 x Psy
+# Rating (codex_wh40krp.focus), with Black Crusade Degrees ("plus_one").
+TRANSLATIONS.update({
+    # Harrier Imps (Tome of Fate p.46): Ordinary (+10) Focus Power Test; the
+    # target takes -10 on all Tests while the power is sustained. WS, BS, Parry and Dodge are Tests too: -10 is -2 to hit and
+    # -1 to the defense rolls (idioms.D20_PER_10, DEFENSE_PER_10).
+    ("wh40krp_psychic", "Black Crusade — Tome of Fate", "Harrier Imps"): dict(
+        rule=dict(time="main", effects=[dict(
+            op="test", stat="wp", kind="focus_power", modifier="={10+5*pr}", dos="plus_one",
+            effects=[dict(op="mod", target="other", stat=stat, value=value, until="encounter",
+                          group="harrier-imps." + stat)
+                     for stat, value in (("test.all", -10), ("accuracy", -2), ("defense", -1),
+                                         ("dodge", -1))])]),
+        params=["pr"], kind="test penalty",
+        omitted=["the target may end the power with a Half Action and an Ordinary (+10) "
+                 "Intimidate Test (the engine's policy never takes that action)"]),
+})
+
+# Precise verdicts for rows the keyword classifier labels too loosely, each
+# written by reading the row's full text: (family, book prefix, name) -> gap.
+PSY_PEN = ("needs primitive: psychic damage with Penetration (a Focus Power hit dealing 40K "
+           "Damage less Armour minus Pen and TB; energy applies the full DR and a profile "
+           "needs an attack roll)")
+NO_FIGHT = "source: no combat rule in the text"
+GAPS = {
+    ("wh40krp_psychic", "Black Crusade — Tome of Fate", "Acidium Vitae"):
+        "needs primitive: retaliatory damage when the psyker is damaged (blood spray: Agility "
+        "Test or 1d10 E, Pen 5, Toxic)",
+    ("wh40krp_psychic", "Only War", "Assail"): PSY_PEN,
+    ("wh40krp_psychic", "Deathwatch — First Founding", "Betrayal of Flesh"): PSY_PEN,
+    ("wh40krp_psychic", "Rogue Trader — The Navis Primer", "Breathstealing Barrage"): PSY_PEN,
+    ("wh40krp_psychic", "Only War", "Crush"): PSY_PEN,
+    ("wh40krp_psychic", "Deathwatch — First Founding", "Curse of the Raven"):
+        "needs primitive: Penetration bonus on every attack against a cursed target",
+    ("wh40krp_psychic", "Rogue Trader — Core", "Force Shards"): PSY_PEN,
+    ("wh40krp_psychic", "Only War", "Frazzle"): PSY_PEN,
+    ("wh40krp_psychic", "Rogue Trader — The Navis Primer", "Freeze the Soul"): PSY_PEN,
+    ("wh40krp_psychic", "Deathwatch — First Founding", "Fury of the Salamander"): PSY_PEN,
+    ("wh40krp_psychic", "Only War", "Gate of Infinity"):
+        NO_FIGHT + " (a travel gate: Extended Action (3), kilometres of range, 12 hours' recovery)",
+    ("wh40krp_psychic", "Black Crusade — Core", "Hellish Blast"): PSY_PEN,
+    ("wh40krp_psychic", "Rogue Trader — The Navis Primer", "Krump ‘em All"): PSY_PEN,
+    ("wh40krp_psychic", "Only War", "Molten Beam"): PSY_PEN,
+    ("wh40krp_psychic", "Dark Heresy — Disciples of the Dark Gods", "Molten Man"):
+        "needs primitive: sustained self-transformation (fire immunity, damage aura, unarmed "
+        "attacks with Pen and Power Field, +3 Toughness Bonus)",
+    ("wh40krp_psychic", "Black Crusade — Tome of Fate", "Neural Storm"): PSY_PEN,
+    ("wh40krp_psychic", "Deathwatch — First Founding", "Nocturne’s Fire"): PSY_PEN,
+    ("wh40krp_psychic", "Dark Heresy — Core", "Psychic Blade"):
+        "needs primitive: a sustained psychic weapon (manifested once, then struck with "
+        "Willpower each Turn; Pen 2 x WP Bonus, cannot Parry)",
+    ("wh40krp_psychic", "Rogue Trader — The Navis Primer", "Smash Da Gitz"):
+        "needs primitive: Penetration bonus and Tearing on the psyker's own melee attacks "
+        "while sustained",
+    ("wh40krp_psychic", "Deathwatch — First Founding", "Spirits of the Steppes"): PSY_PEN,
+    ("wh40krp_psychic", "Rogue Trader — The Navis Primer", "Spiteshards"): PSY_PEN,
+    ("wh40krp_psychic", "Black Crusade — Tome of Fate", "Storm of Change"): PSY_PEN,
+    ("wh40krp_psychic", "Deathwatch — First Founding", "Stormlance"): PSY_PEN,
+    ("wh40krp_psychic", "Rogue Trader — The Navis Primer", "The Void’s Touch"): PSY_PEN,
+    ("wh40krp_psychic", "Black Crusade — Tome of Fate", "Ward of Worms"): PSY_PEN,
+    ("wh40krp_psychic", "Black Crusade — Tome of Fate", "Warp-flame Ward"): PSY_PEN,
+    ("wh40krp_psychic", "Only War", "Zzap"): PSY_PEN,
+    ("wh40krp_psychic", "Rogue Trader — The Navis Primer", "Zzap"): PSY_PEN,
+    ("wh40krp_talent", "Only War: Hammer of the Emperor", "Creative Killer"):
+        "needs primitive: weapon parry modifier (the improvised-weapon profile is Unbalanced)",
+    ("wh40krp_talent", "Only War: Hammer of the Emperor", "Tank Hunter"):
+        "needs primitive: vehicle targets (BS Bonus added to Penetration against vehicles only)",
+    ("wh40krp_psychic", "Rogue Trader — Core", "Astral Telepathy"):
+        NO_FIGHT + " (astropathic messages; cannot be used during combat)",
+    ("wh40krp_psychic", "Rogue Trader — The Navis Primer", "Baleful Watcher"):
+        "needs primitive: divination or information (learns a foe's Armour, TB and powers)",
+    ("wh40krp_psychic", "Dark Heresy — Core", "Beastmaster"):
+        "needs primitive: control of an animal (a simple command each Round by Reaction)",
+    ("wh40krp_psychic", "Rogue Trader — Core", "Beastmaster"):
+        "needs primitive: control of an animal (a simple command each Round by Reaction)",
+    ("wh40krp_psychic", "Black Crusade — Tome of Fate", "Brain Fever"):
+        "needs primitive: fatigue levels and a Willpower Test to take each Reaction or "
+        "Concentration action",
+    ("wh40krp_psychic", "Dark Heresy — Core", "Call Item"):
+        NO_FIGHT + " (calls a prepared hand-held item to the psyker's hand)",
+    ("wh40krp_psychic", "Dark Heresy — Core", "Catch Projectiles"):
+        "needs primitive: negate a number of incoming solid-projectile hits",
+    ("wh40krp_psychic", "Dark Heresy — Core", "Distort Vision"):
+        "needs primitive: 40K invisibility (unseen until found by a Psyniscience Test, then "
+        "attacks against the psyker at -30)",
+    ("wh40krp_psychic", "Dark Heresy — Core", "Déjà Vu"):
+        "needs primitive: forced repeat of the target's last action",
+    ("wh40krp_psychic", "Only War", "Foreboding"):
+        "needs primitive: 40K reaction economy (a Focus Power Test in place of an Evasion Test)",
+    ("wh40krp_psychic", "Dark Heresy — Core", "Hammerhand"):
+        "needs primitive: sustained Strength Bonus multiplier with natural weapons",
+    ("wh40krp_psychic", "Rogue Trader — The Navis Primer", "Heresy’s Price"):
+        "needs primitive: sustained penalty the target may end with a Willpower Test each Turn",
+    ("wh40krp_psychic", "Rogue Trader — Core", "In Harm’s Way"):
+        "needs primitive: modifier to ranged attacks against the bearer only",
+    ("wh40krp_psychic", "Only War", "Invisibility"):
+        "needs primitive: modifier to ranged attacks against the bearer only (and Stealth)",
+    ("wh40krp_psychic", "Dark Heresy — Core", "Knack"):
+        NO_FIGHT + " (+10 to one non-combat Test)",
+    ("wh40krp_psychic", "Black Crusade — Tome of Fate", "Last Breath"):
+        "needs primitive: suffocation (Toughness Tests and Fatigue each Round)",
+    ("wh40krp_psychic", "Black Crusade — Tome of Fate", "Mask of Deceit"):
+        "needs primitive: disguised appearance (takes another person's form)",
+}
+
+
+def verdict(family, book, name):
+    for (fam, prefix, n), gap in GAPS.items():
+        if fam == family and fold(book).startswith(fold(prefix)) and fold(name) == fold(n):
+            return gap
+    return None
+
+
 # Gap classifier: first matching pattern names the missing mechanic.
 TALENT_GAPS = [
     (r"Weapon Training|Weapon Expert|Weapon Mastery|Weapon Expertise|\bTraining\b",
@@ -477,7 +591,8 @@ def build(rows, digest):
             out[key] = dict(sha256=digest(r["full"]), **entry)
         else:
             out[key] = dict(sha256=digest(r["full"]),
-                            gap=classify(r["fam"], r["name"], " ".join(r["full"].split())))
+                            gap=verdict(r["fam"], r["book"], r["name"])
+                            or classify(r["fam"], r["name"], " ".join(r["full"].split())))
     return dict(sorted(out.items()))
 
 

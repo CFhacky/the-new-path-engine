@@ -721,7 +721,7 @@
  "spell|Complete Champion|Substitute Domain": {
   "sha256": "b4a715d208640c0d208b5a06db4bd49419a4de6b5192e8644ebcdd252c4fadce",
   "spell_level": 2,
-  "gap": "out of combat: spell preparation",
+  "gap": "no combat effect: spell preparation",
   "tags": [
    "transmutation"
   ]
@@ -948,7 +948,7 @@
  "spell|Complete Mage|Arcane Fusion, Greater": {
   "sha256": "22a45bb40703a55c1857d69e8a76b2c6fb077d5bf3694d7dad3aee3ba861fee5",
   "spell_level": 8,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: two known spells cast together as one spell",
   "tags": [
    "universal"
   ]
@@ -1034,7 +1034,7 @@
  "spell|Complete Mage|Cacophonous Alarm": {
   "sha256": "7989648d1499972e3c92ba3df8f2c55b405c9c4ec6667a1d7c3f0bb0abbd2b53",
   "spell_level": 2,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: triggered magic trap (glyph, symbol, sigil or snare)",
   "tags": [
    "abjuration"
   ]
@@ -1052,7 +1052,7 @@
  "spell|Complete Mage|Catsfeet": {
   "sha256": "28712a1dcc6be3c29d6f6946dedd4e6e627654d0036c44a6f9f87946056dc6ca",
   "spell_level": 1,
-  "gap": "casting time: immediate action",
+  "gap": "no combat effect: reroll of a movement skill check",
   "tags": [
    "transmutation"
   ]
@@ -1078,7 +1078,7 @@
  "spell|Complete Mage|Channeled Lifetheft": {
   "sha256": "501a950ed6391702074c082089d41013b341ed207eda578b68fa358757437885",
   "spell_level": 5,
-  "gap": "casting time: see text",
+  "gap": "needs primitive: casting time chosen while casting; fatigued and exhausted conditions",
   "tags": [
    "necromancy"
   ]
@@ -1332,7 +1332,7 @@
  "spell|Complete Mage|Escalating Enfeeblement": {
   "sha256": "1f8291b52fe7658a4dcabfe890a281b0d1b29f8eeeba2e8b65e055a9742c6265",
   "spell_level": 2,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: ability score modifier",
   "tags": [
    "necromancy"
   ]
@@ -1494,7 +1494,7 @@
  "spell|Complete Mage|Immediate Assistance": {
   "sha256": "c9f236e61dfaa29bebf1f42fba93b01e5963c993f22aba24ac0a7b98b2342f5f",
   "spell_level": 1,
-  "gap": "casting time: immediate action",
+  "gap": "no combat effect: skill check reroll",
   "tags": [
    "enchantment",
    "compulsion"
@@ -1724,7 +1724,7 @@
  "spell|Complete Mage|Mordenkainen'S Trusted Bloodhound": {
   "sha256": "9e5a31208e4edce74d71e4bb2350bc8fdffc0fc4e7546ac793c1fa4c3afadf28",
   "spell_level": 4,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: conjured creature attacking separately",
   "tags": [
    "conjuration",
    "creation"
@@ -1985,7 +1985,7 @@
  "spell|Complete Mage|Steal Summoning": {
   "sha256": "ed645c5b1c948297d445236a8525e14063443c243ce0ea88232fdb7c302203ae",
   "spell_level": 6,
-  "gap": "casting time: immediate action",
+  "gap": "needs primitive: taking control of another caster's summoned creature",
   "tags": [
    "conjuration",
    "summoning"
@@ -2129,7 +2129,7 @@
  "spell|Complete Mage|Transcend Mortality": {
   "sha256": "e170d69d86fef6ed10a6795b8c51adf7ad8e7eac911972eebc4c292fa00b1740",
   "spell_level": 9,
-  "gap": "casting time: immediate action",
+  "gap": "needs primitive: spell resistance grant; damage reduction (DR-bypass ruling pending)",
   "tags": [
    "transmutation"
   ]
@@ -2498,10 +2498,34 @@
  "spell|Dragon Magic|Call Of The Twilight Defender": {
   "sha256": "ae2d360203d70645ff2d89ed494533449cf7ae7b1ce07452338e0c1586afb653",
   "spell_level": 6,
-  "gap": "summon: the creature's sacrifice-to-heal action",
   "tags": [
    "conjuration",
    "summoning"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "summon",
+     "duration": {
+      "$per": {
+       "per": 1,
+       "every": 1
+      }
+     }
+    }
+   ],
+   "full_round": true
+  },
+  "omitted": [
+   "the guardian's option to sacrifice itself to heal the caster"
+  ],
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Dragon Magic|Channel The Dragon": {
@@ -2878,7 +2902,7 @@
  "spell|Dragon Magic|Wreath Of Flames": {
   "sha256": "c3b247258d53c1fbb1cb61af6b3eca9fcd18f71b431a3c87fc350b05ec616a0e",
   "spell_level": 3,
-  "gap": "source: text belongs to another entry",
+  "gap": "needs primitive: dice damage bonus on weapon hits; damage to adjacent foes at turn end",
   "tags": [
    "evocation",
    "fire"
@@ -2956,7 +2980,7 @@
  "spell|Races of the Dragon|Manifest Dragon Heritage": {
   "sha256": "b48b3a169b930cd8d2f6997e44374647cad5dbb949ea379a9eed4c3a502004f2",
   "spell_level": 5,
-  "gap": "summon: spell-granted bonuses on the created creature",
+  "gap": "needs primitive: hit points granted to a summoned creature; caster damage when it dies",
   "tags": [
    "conjuration",
    "creation"
@@ -2965,7 +2989,7 @@
  "spell|Races of the Dragon|Manifest Dragon Heritage, Greater": {
   "sha256": "c14222ab6d2c36db43a12af88dfc7e51472aa6ef7f9f532103d10e171c79c898",
   "spell_level": 8,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: hit points granted to a summoned creature; caster damage when it dies",
   "tags": [
    "conjuration",
    "creation"
@@ -2982,7 +3006,7 @@
  "spell|Races of the Dragon|Mighty Wallop, Greater": {
   "sha256": "c832f29432ba5e6fd928ca012e3f4bb34cd3e2da893778add74e6e8c1e6bfe2e",
   "spell_level": 3,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: weapon damage dice size increase",
   "tags": [
    "transmutation"
   ]
@@ -3229,10 +3253,29 @@
  "spell|Races of the Dragon|Wings Of Cover": {
   "sha256": "ffdf701a5cc74594ea2abcf8b03e462d5f1972191c96cc4d2bdcba09abeac0e9",
   "spell_level": 2,
-  "gap": "casting time: immediate action",
   "tags": [
    "evocation",
    "force"
+  ],
+  "rule": {
+   "time": "before",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "cancel"
+    }
+   ]
+  },
+  "omitted": [
+   "cast before the attack roll; the engine's window opens on a hit",
+   "against an area attack: +8 AC and +4 on Reflex saves instead",
+   "dragonblooded casters also cover adjacent allies"
+  ],
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Races of the Dragon|Wings Of Flurry": {
@@ -3318,10 +3361,35 @@
  "spell|SRD 3.5|Air Walk": {
   "sha256": "58409906f4c704ae9bca873102e53da8582a0d6e29cb5dc70caf294d7e32411d",
   "spell_level": 4,
-  "gap": "no combat effect: movement only",
   "tags": [
    "transmutation",
    "air"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "flight",
+     "value": 1,
+     "group": "codex.air_walk.flight",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|SRD 3.5|Alarm": {
@@ -3397,9 +3465,39 @@
  "spell|SRD 3.5|Animate Objects": {
   "sha256": "ce1c469c4b67118da53c34233e77a6a68e623dc31488429656ef38916829757f",
   "spell_level": 6,
-  "gap": "no combat effect: utility",
   "tags": [
    "transmutation"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "summon",
+     "duration": {
+      "$per": {
+       "per": 1,
+       "every": 1
+      }
+     },
+     "count": {
+      "$per": {
+       "per": 1,
+       "every": 1
+      }
+     }
+    }
+   ]
+  },
+  "omitted": [
+   "larger objects counting as several Small ones",
+   "the objects are the encounter's (Small animated objects)"
+  ],
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|SRD 3.5|Animate Plants": {
@@ -3421,7 +3519,7 @@
  "spell|SRD 3.5|Antilife Shell": {
   "sha256": "7d03c00f0e02ab2390f5d1fca62b83500f41122e5a0f38b07bf7d27c4392bba3",
   "spell_level": 6,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: barrier that hedges out living creatures by type",
   "tags": [
    "abjuration"
   ]
@@ -3586,7 +3684,7 @@
  "spell|SRD 3.5|Bear's Endurance, Mass": {
   "sha256": "fa06e4ae42c9893560196231472b8d2446fba859ae79efb288c229e00c9b51f4",
   "spell_level": 6,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: ability score modifier",
   "tags": [
    "transmutation"
   ]
@@ -3863,7 +3961,7 @@
  "spell|SRD 3.5|Charm Monster, Mass": {
   "sha256": "0760acd59b7c898260ef5946896d731161b1993fdf8e9f09f750ba9f99f05fb4",
   "spell_level": 6,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: compulsion",
   "tags": [
    "enchantment",
    "charm",
@@ -4003,7 +4101,7 @@
  "spell|SRD 3.5|Clone": {
   "sha256": "3b376363210a66b58df26add8f7a4c891a38ff11ec40580d2190f7bc96bb64d3",
   "spell_level": 8,
-  "gap": "out of combat: raising or reviving the dead",
+  "gap": "no combat effect: raising or reviving the dead",
   "tags": [
    "necromancy"
   ]
@@ -4102,7 +4200,7 @@
  "spell|SRD 3.5|Confusion, Lesser": {
   "sha256": "a44943e27126cf6e0341522d41d36417d0e057fdd89cf2e721c038478474cb39",
   "spell_level": 1,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: confused condition",
   "tags": [
    "enchantment",
    "compulsion",
@@ -4450,7 +4548,7 @@
  "spell|SRD 3.5|Daze Monster": {
   "sha256": "8e2049592007837c3f17f39a4b3ffa84a1a9b784a9f4b01a82a2d10a24e41539",
   "spell_level": 2,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: Hit Dice comparison",
   "tags": [
    "enchantment",
    "compulsion",
@@ -4564,7 +4662,7 @@
  "spell|SRD 3.5|Demand": {
   "sha256": "8d45755fba551ab6104ed09799e84d29c90727b05c4a2643ecedfdd821a28b50",
   "spell_level": 8,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: compulsion",
   "tags": [
    "enchantment",
    "compulsion",
@@ -5521,11 +5619,36 @@
  "spell|SRD 3.5|Gate": {
   "sha256": "cf2e86df53643d983b232f88da043668114b8d527402b619965366cb5c447906",
   "spell_level": 9,
-  "gap": "summon: calling through a gate (instantaneous or concentration)",
   "tags": [
    "conjuration",
    "calling",
    "creation"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "summon",
+     "duration": {
+      "$per": {
+       "per": 1,
+       "every": 1
+      }
+     }
+    }
+   ]
+  },
+  "omitted": [
+   "calling several creatures whose HD total at most the caster level",
+   "control limits by Hit Dice (an uncontrolled being acts as it pleases)",
+   "planar travel through the gate"
+  ],
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|SRD 3.5|Geas, Lesser": {
@@ -5913,7 +6036,7 @@
  "spell|SRD 3.5|Heroes' Feast": {
   "sha256": "809eab7567425f798263838b437a2d220cbce238a4b6dc2f01a9ba64d3e8976f",
   "spell_level": 6,
-  "gap": "out of combat: the benefits follow a one-hour meal",
+  "gap": "needs primitive: buff applied before the encounter (benefits follow a one-hour meal)",
   "tags": [
    "conjuration",
    "creation"
@@ -7076,7 +7199,7 @@
  "spell|SRD 3.5|Mnemonic Enhancer": {
   "sha256": "2d89c21a4b6192368670b587c1bd17cb647297b86622181b652c7e1a44510c03",
   "spell_level": 4,
-  "gap": "out of combat: spell preparation",
+  "gap": "no combat effect: spell preparation",
   "tags": [
    "transmutation"
   ]
@@ -7129,7 +7252,7 @@
  "spell|SRD 3.5|Nightmare": {
   "sha256": "8c93b4bd27ae3cb78abda0073f230136600d1d46dbb128179684399260d84473",
   "spell_level": 5,
-  "gap": "out of combat: strikes a sleeping creature at any distance",
+  "gap": "no combat effect: strikes a sleeping creature at any distance",
   "tags": [
    "illusion",
    "phantasm",
@@ -7197,9 +7320,34 @@
  "spell|SRD 3.5|Overland Flight": {
   "sha256": "4a47799b85e43e10fb37ffce98e084af382cb26ef9c598116551a89ea1f0dad9",
   "spell_level": 5,
-  "gap": "source: casting time missing",
   "tags": [
    "transmutation"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "flight",
+     "value": 1,
+     "group": "codex.overland_flight.flight",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 600
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|SRD 3.5|Owl's Wisdom, Mass": {
@@ -7693,7 +7841,7 @@
  "spell|SRD 3.5|Reincarnate": {
   "sha256": "2feb7aa0b5249bae2d2814f49c27fe694ce47094b4dc29f91a1689d08143ccc7",
   "spell_level": 4,
-  "gap": "out of combat: raising or reviving the dead",
+  "gap": "no combat effect: raising or reviving the dead",
   "tags": [
    "transmutation"
   ]
@@ -8030,10 +8178,31 @@
  "spell|SRD 3.5|Shambler": {
   "sha256": "60d4ea3b3174aff0bf75a7d6d9c5cd20b4b87b1f321cb2c22776e561944d4908",
   "spell_level": 9,
-  "gap": "summon: creatures created at once by a standard action (no 1-round casting)",
   "tags": [
    "conjuration",
    "creation"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "summon",
+     "duration": 100000,
+     "count": "1d4+2"
+    }
+   ]
+  },
+  "omitted": [
+   "guard duty for seven months",
+   "fire resistance only in damp terrain",
+   "seven days (100,800 rounds) held at the 100,000-round limit"
+  ],
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|SRD 3.5|Shield Other": {
@@ -8773,7 +8942,7 @@
  "spell|SRD 3.5|True Resurrection": {
   "sha256": "cddccb2e515ac478aeea35f61da68cdf55585215594854a3b420dc8e4ae8ffc0",
   "spell_level": 9,
-  "gap": "casting time: immediate action",
+  "gap": "no combat effect: raising or reviving the dead",
   "tags": [
    "conjuration",
    "healing"
@@ -9287,7 +9456,7 @@
  "spell|Spell Compendium|Aiming At The Target": {
   "sha256": "7e133599af8594c9bfc6674bc182e50dba3ad4aee7c7e4cf33e843d89fc08eaf",
   "spell_level": 2,
-  "gap": "casting time: immediate action",
+  "gap": "needs primitive: bonus on Concentration checks to maintain another spell",
   "tags": [
    "abjuration"
   ]
@@ -9303,7 +9472,7 @@
  "spell|Spell Compendium|Alarm, Greater": {
   "sha256": "6dbf7a7eca94460e7fb6373f4d8aa5e5dd35d1337dc5fd49e2062d332f0814d9",
   "spell_level": 2,
-  "gap": "casting time: see text",
+  "gap": "no combat effect: warding alarm",
   "tags": [
    "abjuration"
   ]
@@ -9413,10 +9582,36 @@
  "spell|Spell Compendium|Animate Fire": {
   "sha256": "2ba40044bd6cd0b6f3a8a1fb48ef305625ad5a5fa339205487434fd64e0c553e",
   "spell_level": 1,
-  "gap": "no combat effect: utility",
   "tags": [
    "transmutation",
    "fire"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "summon",
+     "duration": {
+      "$per": {
+       "per": 1,
+       "every": 1
+      }
+     },
+     "concentration": 0
+    }
+   ]
+  },
+  "cast_rounds": 1,
+  "omitted": [
+   "needs a campfire-sized fire in range; the elemental is the encounter's",
+   "it cannot move beyond the spell's range from its source"
+  ],
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Animate Snow": {
@@ -9431,18 +9626,66 @@
  "spell|Spell Compendium|Animate Water": {
   "sha256": "428ddfcd7d43ef3d7cf41b82259725da71bed5aeaa40c59d892c17aa9003a6d0",
   "spell_level": 1,
-  "gap": "source: casting time missing",
   "tags": [
    "transmutation",
    "water"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "summon",
+     "duration": {
+      "$per": {
+       "per": 1,
+       "every": 1
+      }
+     },
+     "concentration": 0
+    }
+   ]
+  },
+  "cast_rounds": 1,
+  "omitted": [
+   "needs 4 cubic feet of water in range; the elemental is the encounter's",
+   "it cannot move beyond the spell's range from its source"
+  ],
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Animate Wood": {
   "sha256": "e12a6599b3d0d3e3fced8f5cde378998b82a0d45ad997a5030d66468b98f9bed",
   "spell_level": 1,
-  "gap": "no combat effect: utility",
   "tags": [
    "transmutation"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "summon",
+     "duration": {
+      "$per": {
+       "per": 1,
+       "every": 1
+      }
+     },
+     "concentration": 0
+    }
+   ]
+  },
+  "cast_rounds": 1,
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Anticipate Teleportation": {
@@ -9464,7 +9707,7 @@
  "spell|Spell Compendium|Anticold Sphere": {
   "sha256": "f14657400c5a10e834e8ccff6509a2317f7308aa0928c3008ed85c9ae9fe72dd",
   "spell_level": 5,
-  "gap": "no combat effect: divination",
+  "gap": "needs primitive: energy immunity; barrier that hedges out creatures",
   "tags": [
    "abjuration",
    "cold"
@@ -9489,7 +9732,7 @@
  "spell|Spell Compendium|Anyspell": {
   "sha256": "3f3c65cb19907d9cbe2ef6d38d671133e03a1d9903c327893360b675121a89dc",
   "spell_level": 3,
-  "gap": "source: casting time missing",
+  "gap": "no combat effect: spell preparation",
   "tags": [
    "transmutation"
   ]
@@ -9497,7 +9740,7 @@
  "spell|Spell Compendium|Anyspell, Greater": {
   "sha256": "936d0f549f11a493ddb6d52ab0d4bb003632ebca10d587567b0d7aea1443a933",
   "spell_level": 6,
-  "gap": "source: casting time missing",
+  "gap": "no combat effect: spell preparation",
   "tags": [
    "transmutation"
   ]
@@ -9557,7 +9800,7 @@
  "spell|Spell Compendium|Arrow Mind": {
   "sha256": "6fe0ede86f20eebbb9a1f3d2372c43d99b0ecd8b9bab14b342eebe30453a65e7",
   "spell_level": 1,
-  "gap": "casting time: immediate action",
+  "gap": "needs primitive: threatened squares and attacks of opportunity with a bow",
   "tags": [
    "divination"
   ]
@@ -9574,7 +9817,7 @@
  "spell|Spell Compendium|Arrow Storm": {
   "sha256": "160e02155c9b26b2ac3108bf570659b75227682a74a597a934b5db2156c57ee0",
   "spell_level": 3,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: one ranged attack against every foe in range (full-round action)",
   "tags": [
    "transmutation"
   ]
@@ -9693,7 +9936,7 @@
  "spell|Spell Compendium|Avoid Planar Effects": {
   "sha256": "db604a9969a6a33690a9d86bd69221f851fd77b88acc9e239e2e54fc9bcb62f6",
   "spell_level": 2,
-  "gap": "casting time: immediate action",
+  "gap": "no combat effect: protection from planar environment effects",
   "tags": [
    "abjuration"
   ]
@@ -9880,7 +10123,7 @@
  "spell|Spell Compendium|Belker Claws": {
   "sha256": "cf2f6e7cc3fcfd5ca3d93df3d7d13173f89389349471581e664192693b0bdfb0",
   "spell_level": 2,
-  "gap": "source: text belongs to another entry",
+  "gap": "needs primitive: spell resistance on a melee touch attack",
   "tags": [
    "transmutation",
    "air"
@@ -9990,7 +10233,7 @@
  "spell|Spell Compendium|Blade Storm": {
   "sha256": "47e623136cdefdff3909c3851bd7f9036b4ceed0b32614ec90cca51e0321d5cb",
   "spell_level": 3,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: one melee attack against every foe within reach (full-round action)",
   "tags": [
    "transmutation"
   ]
@@ -10059,7 +10302,7 @@
  "spell|Spell Compendium|Blinding Breath": {
   "sha256": "ae2d375a3ae9f00f10429aad3bb781f05ab9577cc3c6adf3c4188a776c0d881f",
   "spell_level": 4,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: breath weapon modification",
   "tags": [
    "transmutation",
    "light"
@@ -10350,7 +10593,7 @@
  "spell|Spell Compendium|Brilliant Aura": {
   "sha256": "2ac929c2f35e726ef4193f204dfbe45b6a1c090829bc9a0d5cdf49d4513e59e5",
   "spell_level": 7,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: brilliant energy weapons (attacks ignore armor and shield bonuses)",
   "tags": [
    "transmutation"
   ]
@@ -10374,7 +10617,7 @@
  "spell|Spell Compendium|Buoyant Lifting": {
   "sha256": "e4e7b4efbc3da0c2dc31fb23d6d8740d7aa80d41cdfe4eeeac9730085dc56626",
   "spell_level": 1,
-  "gap": "source: text belongs to another entry",
+  "gap": "no combat effect: lifts swimmers to the surface",
   "tags": [
    "evocation"
   ]
@@ -10425,31 +10668,88 @@
  "spell|Spell Compendium|Call Kolyarut": {
   "sha256": "251f5456ee551108a23303011f3b3e77fd2f0f3746036de48ac5b57dbed0e368",
   "spell_level": 7,
-  "gap": "out of combat: a called creature's service is negotiated",
   "tags": [
    "conjuration",
    "calling",
    "lawful"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "summon",
+     "duration": 600
+    }
+   ]
+  },
+  "cast_rounds": 100,
+  "omitted": [
+   "the inevitable performs one duty of at most 1 hour (here: fighting)"
+  ],
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Call Marut": {
   "sha256": "477d3d609e182dd9ec4d80966749850d7d073b58b145f0c52ad217db95f8a29f",
   "spell_level": 9,
-  "gap": "out of combat: a called creature's service is negotiated",
   "tags": [
    "conjuration",
    "calling",
    "lawful"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "summon",
+     "duration": 600
+    }
+   ]
+  },
+  "cast_rounds": 100,
+  "omitted": [
+   "the inevitable performs one duty of at most 1 hour (here: fighting)"
+  ],
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Call Zelekhut": {
   "sha256": "a2043b787bd743fd842d1b98eea7bde7d40fa0c35d48eb87795f8277b1aae1c3",
   "spell_level": 5,
-  "gap": "out of combat: a called creature's service is negotiated",
   "tags": [
    "conjuration",
    "calling",
    "lawful"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "summon",
+     "duration": 600
+    }
+   ]
+  },
+  "cast_rounds": 100,
+  "omitted": [
+   "the inevitable performs one duty of at most 1 hour (here: fighting)"
+  ],
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Caltrops": {
@@ -10464,9 +10764,35 @@
  "spell|Spell Compendium|Camouflage, Mass": {
   "sha256": "3748089c411717f4fe550c5110364b25ecd29fec3c5e389a3dc92ba9e671adaa",
   "spell_level": 2,
-  "gap": "source: casting time missing",
   "tags": [
    "transmutation"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "skill.hide",
+     "value": 10,
+     "group": "codex.camouflage_mass.skill.hide",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     },
+     "bonus": "circumstance"
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Capricious Zephyr": {
@@ -11136,7 +11462,7 @@
  "spell|Spell Compendium|Darkvision, Mass": {
   "sha256": "dfe58c5945ca631eff94daafc60ed40684c97b825f84c60af5f65e97803faeaa",
   "spell_level": 4,
-  "gap": "source: casting time missing",
+  "gap": "no combat effect: senses (darkvision)",
   "tags": [
    "transmutation"
   ]
@@ -11214,7 +11540,7 @@
  "spell|Spell Compendium|Death Ward, Mass": {
   "sha256": "a058bda689ea91c3e2047106edbedf70bb76b0468750d36382bec2ce78f3b26e",
   "spell_level": 8,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: immunity to death effects, energy drain and negative energy",
   "tags": [
    "necromancy"
   ]
@@ -11239,7 +11565,7 @@
  "spell|Spell Compendium|Deep Breath": {
   "sha256": "6587b74f583b8a3f2d7cd00d72e31ceebc03c7c9f4a4e8f9042c91af9fe8473b",
   "spell_level": 1,
-  "gap": "casting time: immediate action",
+  "gap": "no combat effect: breathing",
   "tags": [
    "conjuration",
    "creation",
@@ -11321,7 +11647,7 @@
  "spell|Spell Compendium|Delay Death": {
   "sha256": "88b9bce8f14cbcf516aec7190c8728cc87a537f37f026afb9e35e14b548dee1c",
   "spell_level": 4,
-  "gap": "casting time: immediate action",
+  "gap": "needs primitive: no death from hit point loss",
   "tags": [
    "necromancy"
   ]
@@ -11397,7 +11723,7 @@
  "spell|Spell Compendium|Dimension Door, Greater": {
   "sha256": "06a8e4994093fad40d63764409852e95db77d2c27f4a7cd9ead1f0c277274857",
   "spell_level": 5,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: teleport",
   "tags": [
    "conjuration",
    "teleportation"
@@ -11460,7 +11786,7 @@
  "spell|Spell Compendium|Disguise Undead": {
   "sha256": "21375b4dfaafa6f583720ffc7cd6b69dfb0972a6ec6ecaacd1461bc1e4dc221f",
   "spell_level": 2,
-  "gap": "source: casting time missing",
+  "gap": "no combat effect: disguise (glamer)",
   "tags": [
    "illusion",
    "glamer"
@@ -11725,7 +12051,7 @@
  "spell|Spell Compendium|Dragon Ally, Greater": {
   "sha256": "3e06e45e93bcbd5497c888f7acac8882eaaeae9e7c56fbebd5ce482d0513f6da",
   "spell_level": 9,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: called creature that serves for a payment bargained before it acts",
   "tags": [
    "conjuration",
    "calling"
@@ -11734,7 +12060,7 @@
  "spell|Spell Compendium|Dragon Ally, Lesser": {
   "sha256": "64d35ab889c3c5720a3a87836e11db541768d607b8b1978091112b927dd6c0ce",
   "spell_level": 5,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: called creature that serves for a payment bargained before it acts",
   "tags": [
    "conjuration",
    "calling"
@@ -11956,7 +12282,7 @@
  "spell|Spell Compendium|Energized Shield, Lesser": {
   "sha256": "6e38161960c5ec71f61f25a0ffcb119092068bf6790a0a7f18b715e96c4273a0",
   "spell_level": 1,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: energy resistance",
   "tags": [
    "abjuration"
   ]
@@ -12081,7 +12407,7 @@
  "spell|Spell Compendium|Enlarge Person, Greater": {
   "sha256": "b2c9c77a94e684fe786fa49de3e1ed523c0830817b7f3a3631f3e0f230a102e3",
   "spell_level": 5,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: ability score modifier and size change",
   "tags": [
    "transmutation"
   ]
@@ -12159,7 +12485,7 @@
  "spell|Spell Compendium|Ethereal Mount": {
   "sha256": "5fe691365ffc0d46fd7a914bcff4ab77ac406b0075a9c2f21ed578908693b0e8",
   "spell_level": 4,
-  "gap": "casting time: see text",
+  "gap": "no combat effect: mounts that do not fight",
   "tags": [
    "conjuration",
    "creation"
@@ -12354,7 +12680,7 @@
  "spell|Spell Compendium|Fearsome Grapple": {
   "sha256": "c901831b595562fb26ef20d77f8cd41749d03912659b17b683e9641cc7832324",
   "spell_level": 2,
-  "gap": "casting time: immediate action",
+  "gap": "needs primitive: grapple check modifier",
   "tags": [
    "transmutation"
   ]
@@ -12741,9 +13067,34 @@
  "spell|Spell Compendium|Fly, Mass": {
   "sha256": "de07baa902ac6d850cd0de03483a1caca214480699d9602bcd9444d33a0f1995",
   "spell_level": 5,
-  "gap": "source: casting time missing",
   "tags": [
    "transmutation"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "flight",
+     "value": 1,
+     "group": "codex.fly_mass.flight",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Foebane": {
@@ -13471,7 +13822,7 @@
  "spell|Spell Compendium|Hidden Lodge": {
   "sha256": "e22e272de6e7b8f6de1d76b2d1fa75ac9ed7f109256dfb79337800e6b424de5e",
   "spell_level": 5,
-  "gap": "source: casting time missing",
+  "gap": "no combat effect: shelter",
   "tags": [
    "conjuration",
    "creation"
@@ -14048,7 +14399,7 @@
  "spell|Spell Compendium|Ironguard": {
   "sha256": "2566226cf0798543820a6804c79ffabd9235f5f10edf44938b8a955c766244a9",
   "spell_level": 7,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: immunity to metal weapons",
   "tags": [
    "abjuration"
   ]
@@ -14475,11 +14826,37 @@
  "spell|Spell Compendium|Mage Armor, Mass": {
   "sha256": "3e02485523c857cf0fd5451f074c7c3eae22f5fa0a5ef046df74803fdfd2e655",
   "spell_level": 3,
-  "gap": "source: casting time missing",
   "tags": [
    "conjuration",
    "creation",
    "force"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 4,
+     "group": "codex.mage_armor_mass.ac",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 600
+      }
+     },
+     "bonus": "armor"
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Mage Hand, Greater": {
@@ -14639,7 +15016,7 @@
  "spell|Spell Compendium|Mark Of The Hunter": {
   "sha256": "f6e15e740f030bcb1e24370b9d622935a75e727c384300dfe2adcd4ee39481e8",
   "spell_level": 3,
-  "gap": "casting time: see text",
+  "gap": "needs primitive: favored enemy bonus; ignoring cover and concealment",
   "tags": [
    "divination"
   ]
@@ -15075,7 +15452,7 @@
  "spell|Spell Compendium|Nerveskitter": {
   "sha256": "4d2b1253b194fd8d3563090db170b41c705c93aff053ee5c2eaec24d009d2dd3",
   "spell_level": 1,
-  "gap": "casting time: immediate action",
+  "gap": "needs primitive: spell cast at the initiative roll (initiative bonus paid from a slot)",
   "tags": [
    "transmutation"
   ]
@@ -15247,10 +15624,32 @@
  "spell|Spell Compendium|Otyugh Swarm": {
   "sha256": "32ee9ade33c6915a61e29c5ea40594e8732901b39ad13dac4c0dba8f68bbd148",
   "spell_level": 9,
-  "gap": "summon: creatures created at once by a standard action (no 1-round casting)",
   "tags": [
    "conjuration",
    "creation"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "summon",
+     "duration": 100000,
+     "count": "3d4"
+    }
+   ]
+  },
+  "omitted": [
+   "needs 6,000 lb. of refuse at hand",
+   "the 1d3+1 Huge otyugh option",
+   "guard duty for seven months",
+   "seven days (100,800 rounds) held at the 100,000-round limit"
+  ],
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Pavilion Of Grandeur": {
@@ -15330,11 +15729,11 @@
  "spell|Spell Compendium|Phantom Bear": {
   "sha256": "4f5e4159a465e3122dc33f16a3e755df412348afc1be2d24c216132ecc0a3bcf",
   "spell_level": 9,
-  "gap": "summon: the spell ends when the creature leaves the spell's range",
   "tags": [
    "conjuration",
    "summoning"
-  ]
+  ],
+  "gap": "summon: the spell ends when the creature leaves the spell's range"
  },
  "spell|Spell Compendium|Phantom Foe": {
   "sha256": "76bf4495b6c45fea59208865a2e9389f4cfcea5eb5973ac9c0a046d2f8619f79",
@@ -15368,16 +15767,16 @@
  "spell|Spell Compendium|Phantom Wolf": {
   "sha256": "5cb7de4da7890271ea399c85b651930669da604e791240190bb58b00fac50eb6",
   "spell_level": 8,
-  "gap": "summon: the spell ends when the creature leaves the spell's range",
   "tags": [
    "conjuration",
    "summoning"
-  ]
+  ],
+  "gap": "summon: the spell ends when the creature leaves the spell's range"
  },
  "spell|Spell Compendium|Plague Of Rats": {
   "sha256": "dfcee8b5ceed2be938d116192387a461e6748f5495561ff988c0b62bf833c0b4",
   "spell_level": 5,
-  "gap": "summon: the caster has no control over the summoned swarms",
+  "gap": "needs primitive: summoned creatures the caster does not control",
   "tags": [
    "conjuration",
    "summoning"
@@ -15395,7 +15794,7 @@
  "spell|Spell Compendium|Planar Exchange": {
   "sha256": "c528baedb727cfdc11b989a6b25d3602db8de4479567d016ff7a88fbabe2f68a",
   "spell_level": 6,
-  "gap": "summon: exchanging places with a called creature",
+  "gap": "needs primitive: caster replaced by a called creature (exchanging places)",
   "tags": [
    "conjuration",
    "calling"
@@ -15404,7 +15803,7 @@
  "spell|Spell Compendium|Planar Exchange, Greater": {
   "sha256": "bfb9bace8b4d60f25043a1b0772bf680976b4770c8eb8057178052957cfbc454",
   "spell_level": 8,
-  "gap": "summon: exchanging places with a called creature",
+  "gap": "needs primitive: caster replaced by a called creature (exchanging places)",
   "tags": [
    "conjuration",
    "calling"
@@ -15413,7 +15812,7 @@
  "spell|Spell Compendium|Planar Exchange, Lesser": {
   "sha256": "c5924c1882e8a15cdab966f2193bdaca1727841fa7deb9314b879ea20298ffbf",
   "spell_level": 4,
-  "gap": "summon: exchanging places with a called creature",
+  "gap": "needs primitive: caster replaced by a called creature (exchanging places)",
   "tags": [
    "conjuration",
    "calling"
@@ -15422,7 +15821,7 @@
  "spell|Spell Compendium|Plane Shift, Greater": {
   "sha256": "d6d61c677d8fcbf273746efe30133ae990ff1b4ccd9fa79e9c66b54825893e7b",
   "spell_level": 7,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: teleport",
   "tags": [
    "conjuration",
    "teleportation"
@@ -15447,7 +15846,7 @@
  "spell|Spell Compendium|Poison Vines": {
   "sha256": "504a86a846de90b508c729a6dcdf72930c2bdc6877218182f0c7ee7fe43f3dfd",
   "spell_level": 4,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: poison and disease",
   "tags": [
    "conjuration",
    "creation"
@@ -15464,7 +15863,7 @@
  "spell|Spell Compendium|Portal Alarm, Improved": {
   "sha256": "0e227b071cdb9fdf42d507287f066e14d270a70202ee3db258b11e4302252875",
   "spell_level": 4,
-  "gap": "source: casting time missing",
+  "gap": "no combat effect: warding alarm",
   "tags": [
    "abjuration"
   ]
@@ -15566,7 +15965,7 @@
  "spell|Spell Compendium|Quick Potion": {
   "sha256": "22b398dbacdba6ab93894b7dbd58af04e2102a1f2188886e4504537e730c14e1",
   "spell_level": 2,
-  "gap": "out of combat: item creation",
+  "gap": "no combat effect: item creation",
   "tags": [
    "transmutation"
   ]
@@ -15775,7 +16174,7 @@
  "spell|Spell Compendium|Ray Of Sickness": {
   "sha256": "cd7ba82be6917cd0056e5f97cc647852606b358e6e2aab6622bf732a248dedc4",
   "spell_level": 2,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: ray without damage",
   "tags": [
    "necromancy"
   ]
@@ -15817,7 +16216,7 @@
  "spell|Spell Compendium|Reaving Dispel": {
   "sha256": "040868be4a36abc7bce04f077e7b5e3b78dab25b277fe7b49ec7b3e8bc1757a9",
   "spell_level": 9,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: dispel magic",
   "tags": [
    "abjuration"
   ]
@@ -15973,7 +16372,7 @@
  "spell|Spell Compendium|Reduce Person, Greater": {
   "sha256": "d7c03a920da8dd1bf66a57e8e19b3898b33f4d306f0087248b0a915b228dcd3a",
   "spell_level": 5,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: ability score modifier and size change",
   "tags": [
    "transmutation"
   ]
@@ -15990,7 +16389,7 @@
  "spell|Spell Compendium|Reflective Disguise, Mass": {
   "sha256": "c8c651ceacc12f1d41dea8d356216c94ba9ea265695a904f9bf316fd748ec369",
   "spell_level": 5,
-  "gap": "source: casting time missing",
+  "gap": "no combat effect: disguise (glamer)",
   "tags": [
    "illusion",
    "glamer"
@@ -16007,7 +16406,7 @@
  "spell|Spell Compendium|Regal Procession": {
   "sha256": "7595dfa8535cec1755f7fcaafeb21b442f7338ac4f979f293ccd84d0e768ccbe",
   "spell_level": 3,
-  "gap": "source: casting time missing",
+  "gap": "no combat effect: mounts for travel",
   "tags": [
    "conjuration",
    "summoning"
@@ -16183,7 +16582,7 @@
  "spell|Spell Compendium|Revive Outsider": {
   "sha256": "98e67376b561e35ee6c2f9c765a82a807733a5795a7ffbf81e864248f1c8f258",
   "spell_level": 6,
-  "gap": "out of combat: raising or reviving the dead",
+  "gap": "no combat effect: raising or reviving the dead",
   "tags": [
    "conjuration",
    "healing"
@@ -16192,7 +16591,7 @@
  "spell|Spell Compendium|Revive Undead": {
   "sha256": "3c04f2a993af86532772325dc794c8fd8e27a05c271c51b70bd73ce99a2c1c10",
   "spell_level": 5,
-  "gap": "out of combat: raising or reviving the dead",
+  "gap": "no combat effect: raising or reviving the dead",
   "tags": [
    "necromancy",
    "evil"
@@ -16316,7 +16715,7 @@
  "spell|Spell Compendium|Ruin Delver’S Fortune": {
   "sha256": "1dc31759065154d3aa812074ec2c42a5f955b9abee8baf697d4c8cc21fbc00e5",
   "spell_level": 4,
-  "gap": "casting time: immediate action",
+  "gap": "needs primitive: save bonus equal to the caster's Charisma modifier; temporary hit points",
   "tags": [
    "transmutation"
   ]
@@ -16400,7 +16799,7 @@
  "spell|Spell Compendium|Sanctuary, Mass": {
   "sha256": "b7c95c1ae98678f1c85f1c2daca582091bf2b650b2d4e02f60597ef3a4ca7cb7",
   "spell_level": 5,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: sanctuary (attackers save or cannot attack the subject)",
   "tags": [
    "abjuration"
   ]
@@ -16713,7 +17112,7 @@
  "spell|Spell Compendium|Shadowy Grappler": {
   "sha256": "66f16f2ec46b67cb8433cbd12ec55db96d6c90999918dfe930c9c938f8a9788f",
   "spell_level": 6,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: grapple bonus halved by a successful save; pinning",
   "tags": [
    "illusion",
    "shadow"
@@ -16739,7 +17138,7 @@
  "spell|Spell Compendium|Sharptooth": {
   "sha256": "6bdadef5139a7525567562d68f4f08cb8f4e980af602fdfe6888862cc8e2e337",
   "spell_level": 4,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: weapon damage dice size increase",
   "tags": [
    "transmutation"
   ]
@@ -16804,9 +17203,43 @@
  "spell|Spell Compendium|Shield Of Faith, Mass": {
   "sha256": "6ee3ca0f0c5efd17d5f7073baf351f80ed03942edda301049dd44a61a12d7143",
   "spell_level": 4,
-  "gap": "source: casting time missing",
   "tags": [
    "abjuration"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": {
+      "$per": {
+       "per": 1,
+       "every": 6,
+       "base": 2,
+       "max": 5,
+       "min": 2
+      }
+     },
+     "group": "codex.shield_of_faith_mass.ac",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     },
+     "bonus": "deflection"
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Shield Of Warding": {
@@ -16874,7 +17307,7 @@
  "spell|Spell Compendium|Shieldbearer": {
   "sha256": "861d057985d7ec90c803bb720dbd3c23d3120a4ba9733a0c72e1fb0ddba23441",
   "spell_level": 1,
-  "gap": "casting time: see text",
+  "gap": "needs primitive: shield bonus of a named shield (hovering shield)",
   "tags": [
    "transmutation"
   ]
@@ -17123,7 +17556,7 @@
  "spell|Spell Compendium|Snake’S Swiftness, Mass": {
   "sha256": "6a1a1a39a8c948c865d108cff9c6ea56131a7c09fdf18a5dae0afabd83125e61",
   "spell_level": 2,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: immediate extra attack for an ally",
   "tags": [
    "transmutation"
   ]
@@ -17252,7 +17685,7 @@
  "spell|Spell Compendium|Speak To Allies": {
   "sha256": "d8c8e78820de3c78008e0f576cb0b6c56b7b10b42c2cbc0911ed9b6c0bfb3b91",
   "spell_level": 2,
-  "gap": "source: casting time missing",
+  "gap": "no combat effect: silent communication",
   "tags": [
    "transmutation"
   ]
@@ -17285,7 +17718,7 @@
  "spell|Spell Compendium|Spell Engine": {
   "sha256": "49a99886a5ffdeb0a2070aa0f1866e48b885534213175e06ca8da616a6c09a97",
   "spell_level": 8,
-  "gap": "out of combat: spell preparation",
+  "gap": "no combat effect: spell preparation",
   "tags": [
    "abjuration",
    "force"
@@ -17342,7 +17775,7 @@
  "spell|Spell Compendium|Spell Resistance, Mass": {
   "sha256": "b3b77e0c7f090ca6cd140c3069c32335c13473f181ec2617ed24f240785fd3fd",
   "spell_level": 7,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: spell resistance grant",
   "tags": [
    "abjuration"
   ]
@@ -17469,7 +17902,7 @@
  "spell|Spell Compendium|Spikes": {
   "sha256": "a63930d6d98d0c23d8a9347b00273b6f980c59192f62b865bb52dd0f45fbb7ca",
   "spell_level": 3,
-  "gap": "casting time: see text",
+  "gap": "needs primitive: doubled weapon threat range (keen)",
   "tags": [
    "transmutation"
   ]
@@ -17631,7 +18064,7 @@
  "spell|Spell Compendium|Sticky Saddle": {
   "sha256": "15170cb193e364b9c29151b0e2df9287d175422be9f545944eaaf7ee127c13bb",
   "spell_level": 1,
-  "gap": "casting time: immediate action",
+  "gap": "no combat effect: staying in the saddle",
   "tags": [
    "transmutation"
   ]
@@ -17674,7 +18107,7 @@
  "spell|Spell Compendium|Stone Shape, Greater": {
   "sha256": "298dfa94e868466c478c9283b72baa5c7ce5b944c1c50c647aac5d427cb44157",
   "spell_level": 5,
-  "gap": "source: casting time missing",
+  "gap": "no combat effect: shaping stone",
   "tags": [
    "transmutation",
    "earth"
@@ -17719,7 +18152,7 @@
  "spell|Spell Compendium|Stony Grasp": {
   "sha256": "bc1e86d4186cbd023140ea93abf8076e8d2ee035969fcf663b6f9a94aceb7ae2",
   "spell_level": 3,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: animated grappling object with hit points and pins",
   "tags": [
    "transmutation",
    "earth"
@@ -17746,7 +18179,7 @@
  "spell|Spell Compendium|Stormrage": {
   "sha256": "9c3f9b3bf645b0165f101b79bc2248dca9b5bcd4706f8a1e93b5a811ebd5af4b",
   "spell_level": 8,
-  "gap": "casting time: see text",
+  "gap": "needs primitive: a ray usable each round for the duration; immunity to projectiles",
   "tags": [
    "transmutation",
    "electricity"
@@ -18285,7 +18718,7 @@
  "spell|Spell Compendium|Sword Of Darkness": {
   "sha256": "42e5089f4805442ca8cf08c3b60a811d337475920f454db99f699c8a75e437be",
   "spell_level": 7,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: conjured force effect attacking separately; negative levels",
   "tags": [
    "necromancy",
    "evil"
@@ -18732,7 +19165,7 @@
  "spell|Spell Compendium|Vigorous Circle": {
   "sha256": "d3fce2e2fb1914e310d35e3b5d94766a24bb0e119c708fcd633dccb9f2e6753e",
   "spell_level": 6,
-  "gap": "source: the row's text is another spell's (Vile Death) after a functions-like line",
+  "gap": "needs primitive: fast healing on allies",
   "tags": [
    "conjuration",
    "healing"
@@ -18767,7 +19200,7 @@
  "spell|Spell Compendium|Visage Of The Deity": {
   "sha256": "7a63e8db28edf5ec053877451b3a5f2ce997e052eb6cb779cf94302157fc8f3d",
   "spell_level": 6,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: energy resistance; damage reduction (DR-bypass ruling pending); spell resistance grant",
   "tags": [
    "transmutation",
    "evil",
@@ -18859,7 +19292,7 @@
  "spell|Spell Compendium|Wall Of Chaos": {
   "sha256": "cd9af40c7efedc43183fe1ddea43b4dd70cb3edd4df8b44ea99214051cb1bb20",
   "spell_level": 4,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: wall (persistent area of effect)",
   "tags": [
    "abjuration",
    "chaotic"
@@ -18876,7 +19309,7 @@
  "spell|Spell Compendium|Wall Of Evil": {
   "sha256": "52ba8bf459f0748c7d9c8ccbe3fe9d2c92a6e17677b4b6584a6025489bb9fcb1",
   "spell_level": 4,
-  "gap": "casting time: see text",
+  "gap": "needs primitive: wall (persistent area of effect)",
   "tags": [
    "abjuration",
    "evil"
@@ -18923,7 +19356,7 @@
  "spell|Spell Compendium|Wall Of Law": {
   "sha256": "d086aa5765e63eb6ffd4cca89c1eab11cffef75a53e705d47609a77f1c2a943a",
   "spell_level": 4,
-  "gap": "source: casting time missing",
+  "gap": "needs primitive: wall (persistent area of effect)",
   "tags": [
    "abjuration",
    "lawful"
@@ -18989,7 +19422,7 @@
  "spell|Spell Compendium|Warning Shout": {
   "sha256": "3bfa3af2b92fcd4e794c8b0bb1c8193d090d99c7c6dead53c9befca37084ed56",
   "spell_level": 1,
-  "gap": "casting time: immediate action",
+  "gap": "needs primitive: ending allies' flat-footed condition",
   "tags": [
    "transmutation",
    "sonic"

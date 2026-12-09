@@ -27,7 +27,9 @@ them and kept out of the table.
   ``resistance`` entry, or a competence bonus on one skill as an initial
   ``skill.<name>`` modifier: Shadow, Silent Moves, Slick), with its number
   read from the recovered text;
-  Keen doubles the profile's threat range (its ``critical`` face). Every other
+  Keen doubles the profile's threat range (its ``critical`` face); Flaming,
+  Icy and Shocking Burst add their critical-hit dice per step of the
+  multiplier (abilities CRIT_RIDERS). Every other
   ability and every GURPS 4e power modifier gets the primitive it lacks.
 * ``prestige_class``: the class chassis in the shape of character_state.CLASSES
   (hit die, base attack and save progressions, skill points, levels), read
@@ -425,6 +427,11 @@ def tabletop_card(f, system):
 
 # D&D 3.5 weapon special abilities that add an energy rider on every hit.
 RIDERS = {"Flaming": "fire", "Frost": "cold", "Shock": "electricity"}
+# D&D 3.5 weapon special abilities whose critical-hit dice the engine adds
+# (abilities CRIT_RIDERS): dice per step of the weapon's critical multiplier,
+# read from the row (x2 and x3 must both read). The base ability's own rider
+# (Flaming, Frost, Shock) is that row's: a burst weapon carries both affixes.
+BURSTS = {"Flaming Burst": "fire", "Icy Burst": "cold", "Shocking Burst": "electricity"}
 # Armour special abilities that give energy resistance.
 RESISTS = {"Acid Resistance": "acid", "Cold Resistance": "cold",
            "Electricity Resistance": "electricity", "Fire Resistance": "fire",
@@ -442,10 +449,7 @@ DMG_GAPS = {
     "Defending": "needs primitive: transfer of enhancement bonus to AC",
     "Disruption": "needs primitive: creature-type-conditional save-or-destroy on hit",
     "Distance": "needs primitive: range increment multiplier",
-    "Flaming Burst": "needs primitive: damage dice only on a confirmed critical",
-    "Icy Burst": "needs primitive: damage dice only on a confirmed critical",
-    "Shocking Burst": "needs primitive: damage dice only on a confirmed critical",
-    "Thundering": "needs primitive: damage dice only on a confirmed critical",
+    "Thundering": "needs primitive: condition on a confirmed critical hit (deafened, Fortitude DC 14)",
     "Ghost Touch": "needs primitive: incorporeal miss chance",
     "Ki Focus": "needs primitive: monk ki attacks through a weapon",
     "Merciful": "needs primitive: lethal damage converted to nonlethal",
@@ -495,6 +499,13 @@ def dmg_affix(name, full):
         if not m or not _energy(m[2], kind):
             raise Unsupported("source: extra damage dice unreadable in the recovered text")
         return {"riders": [{"kind": kind, "value": m[1]}]}, "weapon"
+    if name in BURSTS:
+        kind = BURSTS[name]
+        one = re.search(r"extra 1d(\d+) points?\.? of (\w+) damage", text)
+        two = re.search(r"add an extra 2d(\d+) points?\.? of (\w+) damage\s+instead", text)
+        if not (one and two and one[1] == two[1] and _energy(one[2], kind) and _energy(two[2], kind)):
+            raise Unsupported("source: critical-hit dice unreadable in the recovered text")
+        return {"crit_riders": [{"kind": kind, "value": "1d" + one[1], "per_multiplier": True}]}, "weapon"
     if name == "Keen":
         # The weapon profile's threat range ('critical', the lowest threatening
         # d20 face) widens to twice its width: 19-20 becomes 17-20.
@@ -540,6 +551,8 @@ def apply_weapon(profile, patch):
     out = copy.deepcopy(profile)
     if "riders" in patch:
         out["riders"] = list(out.get("riders", [])) + copy.deepcopy(patch["riders"])
+    if "crit_riders" in patch:
+        out["crit_riders"] = list(out.get("crit_riders", [])) + copy.deepcopy(patch["crit_riders"])
     if "threat_multiplier" in patch:
         width = 21 - out.get("critical", 20)
         out["critical"] = max(1, 21 - width * patch["threat_multiplier"])
@@ -577,7 +590,7 @@ REFERENCE_PROFILE = dict(op="profile", accuracy=2, dice="1d8", bonus=1, critical
 def validate_patch(kind, patch):
     validate_effect = _scripts("abilities").validate_effect
     if kind == "weapon":
-        known = set(patch) <= {"riders", "threat_multiplier"} and bool(patch)
+        known = set(patch) <= {"riders", "crit_riders", "threat_multiplier"} and bool(patch)
         if not known or patch.get("threat_multiplier", 2) != 2:
             raise ValueError("invalid weapon patch")
         validate_effect(apply_weapon(REFERENCE_PROFILE, patch), set())
