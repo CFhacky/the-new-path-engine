@@ -869,11 +869,11 @@
  },
  "dnd5e_item|Baldur's Gate: Descent into Avernus (5e)|HELLFIRE WEAPON": {
   "sha256": "9b484f755b0e2429b7e3454fffdf47185eb7efd8d520a730cf96c9d872cd538b",
-  "gap": "needs primitive: casting a spell from an item"
+  "gap": "source: no combat effect (Hellfire Weapon: any weapon with no attack bonus; the soul property acts after a kill; the row runs into Helm of Devil Command)"
  },
  "dnd5e_item|Baldur's Gate: Descent into Avernus (5e)|INFERNAL PUZZLE Box": {
   "sha256": "d05cf48978361c6f0ed950e6f4071e161baaca05326053c0bacd65b36be8984c",
-  "gap": "needs primitive: halving damage resistance"
+  "gap": "source: no combat effect"
  },
  "dnd5e_item|Baldur's Gate: Descent into Avernus (5e)|INFERNAL [TACK": {
   "sha256": "5e823432c178f76ddc4fe1438c2b6aed58ccb668d7fe5f86c0f7f7396882a1f0",
@@ -917,7 +917,7 @@
  },
  "dnd5e_item|Baldur's Gate: Items and Encounters (5e, 3pp)|Final Bite": {
   "sha256": "b5424cfd49630baa1c1c631b0fac731b3c9a62af16a1b72719e1e10746a1e7fc",
-  "gap": "needs primitive: rider against bloodied targets only"
+  "gap": "needs primitive: line area (a 10-foot acid line, 6d8 on a DC 17 Dexterity save); rider against creatures below half hit points"
  },
  "dnd5e_item|Baldur's Gate: Items and Encounters (5e, 3pp)|Fist": {
   "sha256": "77af843541dd0fbe205ba91ea443cbe8ba483d6b695579146c5e0f3d29e5dbaa",
@@ -1074,10 +1074,6 @@
  "dnd5e_item|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Body Bag of Holding": {
   "sha256": "b879ada2300c5d8070562edb715288301802560ae7d49f23c9c3f1e55ec40aec",
   "gap": "source: no combat effect"
- },
- "dnd5e_item|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Booster Hook": {
-  "sha256": "ab1d66ffa6cb360cc877628bed9c1af9d42c174d1b93662a85b71086f92100d7",
-  "gap": "needs primitive: Strength saving throw"
  },
  "dnd5e_item|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Brandon’s Bandolier": {
   "sha256": "b3d9bd4d64dcb0155ebb32e4eef53de139c0e780e753bf6dec6e7e6518b2cf70",
@@ -1273,7 +1269,7 @@
  },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Fiendish War Drum": {
   "sha256": "488f51c337fac85e3d999dca808c4d748dd62985ef92ea8cbc02b63918436251",
-  "gap": "needs primitive: frightened condition"
+  "gap": "needs primitive: casting a spell from an item (fear and mass suggestion, DC 18)"
  },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Flask of Demonic Ichors": {
   "sha256": "27020192621b1d8d7edb396b7ae5c3963aa0894ff2d45152d53565560bc18dbc",
@@ -1323,10 +1319,6 @@
   "sha256": "c4d75c20e662e5961ba073d65a2085ab1fae6f03e36d9ec55d0da815cd0bc231",
   "gap": "needs primitive: summoning choice whose count differs by creature (1d4 + 2 barbed devils, 2d6 + 3 imps or 1 erinyes)"
  },
- "dnd5e_item|Diabolical Designs (5e, 3pp)|Infernal Amulet of Blood Pact": {
-  "sha256": "8395aab7c36878db79e27abf2c40f9a7a48932b98956c14055ce052c0e489c9e",
-  "gap": "needs primitive: advantage or disadvantage"
- },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Infernal Elixir": {
   "sha256": "9756b00d2af7f7ccbb748b83fe755d63d41c136e54cb93fffcaf46cb68caca67",
   "gap": "needs primitive: damage rider on own weapon attacks"
@@ -1334,10 +1326,6 @@
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Infernal Eye of Oblivion": {
   "sha256": "67c25d84a5a13aaf52da384069d15569e32bd20b7a19014a3e930f094f6ba533",
   "gap": "needs primitive: line area"
- },
- "dnd5e_item|Diabolical Designs (5e, 3pp)|Infernal Flame Staff": {
-  "sha256": "5a95c54a1f83a4f70e421c2f71bdc83335b2f9aac3ff33f8df6689d88ce3b9b0",
-  "gap": "needs primitive: two damage types under one save"
  },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Infernal Handguards": {
   "sha256": "4b10e813aff7f3068f4b6deac8f32e1b203ba7e750b8fc392d6d69f16b9e7193",
@@ -1407,13 +1395,9 @@
   "sha256": "ff9228dee9397c99aafef8342c9bebbb3f06b997718dd126a5308401a2017702",
   "gap": "source: no combat effect"
  },
- "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Backpack of Flying": {
-  "sha256": "8a96020f714f78724b7b4aa5bc5efd9928ebb57d04c04ab3b7ad854db0f3ec02",
-  "gap": "source: no combat effect"
- },
  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Beholder Personal Tank": {
   "sha256": "9a4b3286f369b4c5e053ede72980df73a23195241eab84c8610cacb1636e67bf",
-  "gap": "source: no combat effect"
+  "gap": "needs primitive: vehicle with its own statistics (a piloted Large object, AC 20, 200 hp, whose levers fire eye rays)"
  },
  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Bertie’s Favor": {
   "sha256": "5b8cb687a91bbdbd3ba356371e3ec32dd0bba0eac9713d5b4b3563c08ea67696",
@@ -1425,7 +1409,7 @@
  },
  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Bracers of Elvenkind": {
   "sha256": "e753a626b3a9b49391cb9dc8973216eee2082098b69239911e03a4a91325d238",
-  "gap": "needs primitive: advantage or disadvantage"
+  "gap": "source: no combat effect"
  },
  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Bulb of the Stranger": {
   "sha256": "26cc2a9489d5389297faa896cf2f56498b78a4948d462a2180d6d40c89f7a14b",
@@ -1441,15 +1425,15 @@
  },
  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Couatl Gem": {
   "sha256": "dd0be092414776d25e34bfff88e87e2617931805736f465e7545bd15a37c3221",
-  "gap": "needs primitive: advantage or disadvantage"
+  "gap": "source: summoned creature's stat block is not in the entry (couatl)"
  },
  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Darcy’s Dinner Triangle": {
   "sha256": "1dab1b438c02d06c065fe458f0a987a06c31d99df225dfe395a2af4c7ab0b4cc",
-  "gap": "source: no combat effect"
+  "gap": "needs primitive: frightened condition (a 15-foot cone, Wisdom save, forced movement away; a d4 roll of 1 turns it on the user)"
  },
  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Deadwalker’s Ring": {
   "sha256": "4ea0502e95c79a21fe8b3837372174f5827f487688fcd7df46084516719727ae",
-  "gap": "needs primitive: casting a spell from an item"
+  "gap": "needs primitive: modifier to the caster's created or summoned undead (attack bonus of half proficiency, one extra undead)"
  },
  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Dissonant Microphone": {
   "sha256": "33bcfac7ddf5827537678cd93ae9d1e3ffda8e868f42e0b33bf14b0e97a1f85e",
@@ -1457,7 +1441,7 @@
  },
  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Divining Eye Amulet": {
   "sha256": "bbc61d19b5fd6a01af13265df518d8ae46b5a91982087d6415d02e9fe4b983fe",
-  "gap": "needs primitive: casting a spell from an item"
+  "gap": "needs primitive: advantage or disadvantage (advantage on initiative, cannot be surprised; disadvantage on saves against being frightened)"
  },
  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Empowering Orb": {
   "sha256": "ce03f45ba86348d91bd2c02d1c06b757e687463171140c7c1e0f557d4e257160",
@@ -1465,7 +1449,7 @@
  },
  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Engulfing Carpet": {
   "sha256": "0994a9b977b88822f3ce82e0b5aacfc9d1b47d3986a84875e05a6c8a1b02118b",
-  "gap": "needs primitive: halving damage resistance"
+  "gap": "needs primitive: Strength saving throw (a carpet trap restrains and engulfs a creature that steps on it)"
  },
  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Faerie Bomb": {
   "sha256": "f3c7b8da9fc41b85830b97d21d38b16fd02b53b968e191aa1b52cc500e231038",
@@ -1477,15 +1461,15 @@
  },
  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Golden Rise Cookie Tin": {
   "sha256": "c60826426dfec4d0597ff7058a1a24083ec2af4c31eaededd766fc091ee18844",
-  "gap": "needs primitive: advantage or disadvantage"
+  "gap": "source: effect chosen by a random table (Golden Rise cookies, d8)"
  },
  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Heliotropic Seeds": {
   "sha256": "69ea8313aadd7f30d553c9f7241e113e32155981a70b13f99035590937ecc618",
-  "gap": "needs primitive: casting a spell from an item"
+  "gap": "needs primitive: placed object that casts a spell (scorching ray or moonbeam) at a hostile creature entering its 15-foot radius"
  },
  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Helm of Warlord’s Sacrifice": {
   "sha256": "558015129f29c2c77254f9ca64c1c804af8d2429a0cf9d55abf8692ccf02af3f",
-  "gap": "needs primitive: advantage or disadvantage"
+  "gap": "needs primitive: reaction attack when an ally drops to 0 hit points (advantage on allies' death saves)"
  },
  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Kaleidoscope Shooter": {
   "sha256": "eb41a5c1226d2d1a11e919593adf872ee879e807a8eb08f352c0eff7526b003f",
@@ -1617,7 +1601,7 @@
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Bagpipes of Droning": {
   "sha256": "3faa0976e5fac6ade3459861bf452820a0c1a929c6f55c874a8fd58fa443058f",
-  "gap": "needs primitive: halving damage resistance"
+  "gap": "needs primitive: hit-point pool effect (10d8 hit points of creatures within 20 feet fall unconscious in ascending order of current hit points)"
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Balance of Judgement": {
   "sha256": "8e4850d966eaba7ac70397c26e4d0b4dd9fc0ebd7a33b90eef76de46a584ee18",
@@ -1629,11 +1613,11 @@
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Ball of Power": {
   "sha256": "39aa65b44f7ccda52ef77f6b7f4002bdd6040b5431e52ae5195e846f2b6bb88d",
-  "gap": "needs primitive: halving damage resistance"
+  "gap": "needs primitive: halving damage resistance (resistance to all damage for 1 minute; Strength becomes 25)"
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Banner of the Storm’s Eye": {
   "sha256": "42fdb98e3e0aac48b3e809ed715f121bda0b46a2abdce1bc6974d8631ac1868d",
-  "gap": "needs primitive: halving damage resistance"
+  "gap": "needs primitive: condition immunity granted to creatures in an area (frightened and stunned within 20 feet for 1 hour)"
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Bead of Accuracy": {
   "sha256": "b4a129b1bf24307c70b27fae1050d8edec91cefbdcfb5fe721e948f970c48ab4",
@@ -1657,15 +1641,11 @@
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Bellows of Strong Wind": {
   "sha256": "da27568872427fdfec26916df26b4334a3fb20eba72e1f48270a5e2edfcea802",
-  "gap": "source: no combat effect"
- },
- "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Belt of Naked Invisibility": {
-  "sha256": "c0d57034d452f4c848fc1312b433f1b8dbd10113da2b2a7307487d6e2dfee25e",
-  "gap": "needs primitive: casting a spell from an item"
+  "gap": "needs primitive: forced movement (a 60-by-10-foot wind line pushes a creature 15 feet on a failed Strength save)"
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Belt of Pankration": {
   "sha256": "a91aa957e2707b47b2278081a9e80bc6185651a5b0a1de462ec467bdbfe34917",
-  "gap": "source: no combat effect"
+  "gap": "needs primitive: bonus-action unarmed attack against a creature the wearer grapples"
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Belt of the Wide Earth": {
   "sha256": "14427b9301e3eee620f6db399eb166d575be52707a39daf8360303e670711e2a",
@@ -1681,7 +1661,7 @@
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Bone of Bruising": {
   "sha256": "1c08ea5591e372cbbf1a86be0e1fd4dd0a6006e61079812e5cf6df29d10dd532",
-  "gap": "source: no combat effect"
+  "gap": "needs primitive: conjured weapon attacking over a duration (a hovering bone attacks at +5 for 1d4 + 3 as a bonus action, four times)"
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Boots of Carrying": {
   "sha256": "50b87096bf8365d3b9810cd466a9eb9e67c273df287c4654342bb0e670aeaa70",
@@ -1733,7 +1713,7 @@
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Buckle of Armor": {
   "sha256": "a5b11d5983e5736c79bb8a988a152642e5c0491e239080011357f939d6953c07",
-  "gap": "source: no combat effect"
+  "gap": "needs primitive: set base armour class (base AC 17 without the Dexterity bonus while wearing no armour)"
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Buckle of Weaponry": {
   "sha256": "c0365078b52dc41f491d62c67017b7a052eb7c390e65d309a58eb8fec23c9224",
@@ -1753,15 +1733,11 @@
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Cage of Entrapment": {
   "sha256": "e19de788f6e9488b7979a5bd0081e466cf73b47ce79fde94d028b9fba7c8a783",
-  "gap": "source: no combat effect"
+  "gap": "needs primitive: trapping a creature (a beast drawn into the cage on a failed Constitution save leaves the fight)"
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Cameo of Appearance": {
   "sha256": "9e4543337877ea1c2eb9bc33ce9f68dedfd427e35e9ad4e873d6dfff685b151a",
   "gap": "needs primitive: summoning from an item (summons run through a spell casting's level and concentration): a gladiator for 1 hour, once a day"
- },
- "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Candle of Protection": {
-  "sha256": "bb968dad67989bfa8689c5a021afef2b56ed0e17b62f861e7cb203a87452d725",
-  "gap": "source: no combat effect"
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Cane of Armament": {
   "sha256": "7bb5f03984c256cc1fdcff75c51861699bdd5180b7d9d683c3870c762f9da56e",
@@ -1773,7 +1749,7 @@
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Cape of Disguise": {
   "sha256": "12f3a1e6ec10dfc97b64e609ca23306a699cc3cca510310967923001e307ec5a",
-  "gap": "needs primitive: casting a spell from an item"
+  "gap": "source: no combat effect"
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Cape of Reeking": {
   "sha256": "6a40012518a024c036cd3a102e6066d2b513121d89a4fc91accdf0ed8db77e54",
@@ -1785,7 +1761,7 @@
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Chalice of Colors": {
   "sha256": "c3205856b5b3000d17a8d30c2abb6971859b6c18c73824fe3c1d5251765eebfb",
-  "gap": "needs primitive: casting a spell from an item"
+  "gap": "needs primitive: hit-point pool effect (6d10 hit points of creatures in a 15-foot cone are blinded in ascending order of current hit points)"
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Chalice of Detection": {
   "sha256": "c29b6f0482ca842eac0da35a6f796c2ae616795868c990eaf50e48a3038dcab9",
@@ -1797,7 +1773,7 @@
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Claw of Magical Theft": {
   "sha256": "b3b40f8ca59b69e8b945fcad2bab8c0a526c9c6acbc61f919ea0cd1e194f0853",
-  "gap": "source: no combat effect"
+  "gap": "needs primitive: stealing a spell slot (ranged spell attack; the target loses its highest slot up to 5th and the user regains one)"
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Cloak of the Phoenix": {
   "sha256": "c87aaed9c90778588d1d61573a42e00431f31d14ad65eb9d59870bdd660c6204",
@@ -1805,7 +1781,7 @@
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Crown of Leadership": {
   "sha256": "7a660352daef8a4f1efbad1048e2d38d71b0d9d84a91e1393149f566b77718c7",
-  "gap": "needs primitive: halving damage resistance"
+  "gap": "needs primitive: condition immunity granted to allies in an area (frightened and charmed within 10 feet) and temporary hit points each turn; Charisma set to 18 only when higher"
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Crystal of Alacrity": {
   "sha256": "6cdb9d7fa2ddc3769e636942476c84d8dde147a2eac17b4a0d9cbe02aaa4bb12",
@@ -1829,11 +1805,11 @@
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Cymbals of Crashing": {
   "sha256": "ad13a121bbc57e81ba55154afe8148291502d70358d7eba4968a5a58c748e007",
-  "gap": "source: no combat effect"
+  "gap": "needs primitive: flying speed reduced to 0 (flying creatures within 60 feet on a failed Constitution save)"
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Deck of Chance": {
   "sha256": "15d49b21612ee3a596933271c0e46acabe012d68e6ad9a8e24e634937b96dedd",
-  "gap": "needs primitive: advantage or disadvantage"
+  "gap": "source: effect chosen by a random table (Deck of Chance tiles)"
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Divan of Divination": {
   "sha256": "45807faa61476650f04e18e52d306edde72da69e9839f7c629eb595b1f5100dc",
@@ -1849,7 +1825,7 @@
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Dust of Sleeping": {
   "sha256": "b7dce540b6c3b5c6d997487f19e33e8eb530547c8de1bd57e483955fdfafa3ba",
-  "gap": "needs primitive: halving damage resistance"
+  "gap": "needs primitive: unconscious condition from a save (Constitution save within 10 feet; ends when the sleeper takes damage or is shaken awake)"
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Egg of Fog": {
   "sha256": "fe4b6e17f340104a431bb563296ec9d82f4462eb3a9fbb69c320dbeb78dce273",
@@ -1865,7 +1841,7 @@
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Flute of Courage": {
   "sha256": "d2a6097fb53b217d40cc0fc4af538149f59753cd631553480c0b46bec2655d93",
-  "gap": "needs primitive: halving damage resistance"
+  "gap": "needs primitive: condition immunity granted to creatures in an area (humanoids in a 20-foot sphere immune to frightened)"
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Flute of Faerie": {
   "sha256": "62d1bf9fa18212990857d2be19051e83bae9b2fc0e04e35bb28d7c0d4644414f",
@@ -1885,7 +1861,7 @@
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Gavel of Authority": {
   "sha256": "e9b36ce6be7a517adc58c2b4e1d3fb5a9c8d3e427695b6d4c5eb5cb809cc2e62",
-  "gap": "needs primitive: advantage or disadvantage"
+  "gap": "source: no combat effect"
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Globe of Sunlight": {
   "sha256": "f4d3f56a21fc7b2e5da7b117d65ff92df3992487d522b04ceb12605456e689a7",
@@ -1905,7 +1881,7 @@
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Golden Tongue": {
   "sha256": "246902965bc5df1ab99a3230dc9cae5a3716f4eef0bf27ec6551c7d5c9023569",
-  "gap": "needs primitive: advantage or disadvantage"
+  "gap": "source: no combat effect"
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Gong of Celestial Summoning": {
   "sha256": "28a16354d83a84ce6074adbd7e889f2f7bb705a65d19f2fe35cfca1641dac760",
@@ -1913,19 +1889,19 @@
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Gong of Earthquakes": {
   "sha256": "e35bde87b7d1486030daac77ba9d2cae8c65126a84ebde30cd88c233084104d2",
-  "gap": "source: no combat effect"
+  "gap": "needs primitive: area save against falling prone (Dexterity save each turn in a 60-foot tremor; concentration broken on a failed Constitution save)"
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Gong of Whirlwinds": {
   "sha256": "656c15d325ff001fa8952ab428a55d3c4080e63c7e6774a69afc570f4dbc002f",
-  "gap": "source: no combat effect"
+  "gap": "needs primitive: Strength saving throw (DC 15 within 10 feet or 3d8 + 2 bludgeoning, flung 20 feet and prone)"
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Greenstone Amulet": {
   "sha256": "8502b0030e8b079713334173647f8cb5bb22aa8f28b3c9164c47491adb0b7c89",
-  "gap": "needs primitive: halving damage resistance"
+  "gap": "needs primitive: damage-type immunity from an item (psychic) and condition immunity (charmed, frightened, stunned)"
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Hammersphere": {
   "sha256": "d4ba7cc258faf7c2c966bee9f1b38766d75c3f84a07db75d86c802578981c68a",
-  "gap": "source: summoned creature's stat block is not in the entry"
+  "gap": "needs primitive: conjured weapon attacking over a duration (a spectral hammer attacks at +5 for 3d8 + 5 force as a bonus action for 1 minute)"
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Handkerchief of Length": {
   "sha256": "6a81215882fa3f31fa7290bad31df668e358e0d816842ba841a5a237a267cf92",
@@ -1941,7 +1917,7 @@
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Harp of Thunder": {
   "sha256": "471757964269c1d168fd12c62060bebe9b9031399fd2ebb7249a301f59da94a5",
-  "gap": "source: no combat effect"
+  "gap": "needs primitive: cone-shaped condition save (stunned until the end of the user's next turn on a failed Constitution save)"
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Hasp of Locking": {
   "sha256": "72b15095c0619d84b4dc2b849a82360d0ce0676bbb7b298f32e1de30fa46d92b",
@@ -1949,7 +1925,7 @@
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Heart of Hearing": {
   "sha256": "b68efe035d5091772aceb4eadbe5968a7de287b8df8427be30a5e467580353e2",
-  "gap": "needs primitive: advantage or disadvantage"
+  "gap": "source: no combat effect"
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Heart of Stone": {
   "sha256": "ce024bb5eb4e12b5da98f60ded9e7a94af18c04c72d9eba4f312d7774c0f739e",
@@ -2399,17 +2375,13 @@
   "sha256": "da48fcadbe20b468346584d9f8b829760fe19bf91d38e8440cfaa57759e03553",
   "gap": "needs primitive: damage rider on own weapon attacks; source: lines of the row are missing (both benefits' triggers)"
  },
- "dnd5e_item|Tasha's Cauldron of Everything (5e)|BLOODWELL VIAL": {
-  "sha256": "e75c346243e1829bb6ab74f62e2f83ed058597714044fc34d5b5ab4a2ab34845",
-  "gap": "needs primitive: casting a spell from an item"
- },
  "dnd5e_item|Tasha's Cauldron of Everything (5e)|CAULDRON OF REBIRTH": {
   "sha256": "be6d37b661f675b0defdcb231dc936fb1116a5a313553f5b9284c3c5bf8324b2",
-  "gap": "needs primitive: casting a spell from an item"
+  "gap": "source: no combat effect"
  },
  "dnd5e_item|Tasha's Cauldron of Everything (5e)|COILING GRASP TATTOO": {
   "sha256": "c462f03db61ea64a5253a3e03d7b0d58b49ccd9bfa2c505ad6f03d270892b7c4",
-  "gap": "source: no combat effect"
+  "gap": "needs primitive: Strength saving throw (DC 14 or 3d6 force and grappled by the tattoo)"
  },
  "dnd5e_item|Tasha's Cauldron of Everything (5e)|CROOK OF RAO": {
   "sha256": "e5af7cef3b78af8d864ee5b75e9f629f43a8557f08f47afe63f43144fe2ec7c4",
@@ -2429,27 +2401,27 @@
  },
  "dnd5e_item|Tasha's Cauldron of Everything (5e)|DllHlVER· N11R": {
   "sha256": "765e95bc50e3051416cf91e2badd22f00f8e298bc411081aadba9ff209c00eaa",
-  "gap": "needs primitive: casting a spell from an item"
+  "gap": "source: effect chosen by a random table (Teeth of Dahlver-Nar: d20 tooth, sown creatures or implanted effect)"
  },
  "dnd5e_item|Tasha's Cauldron of Everything (5e)|ELDRITCH CLAW TATTOO": {
   "sha256": "935b427b6a1216dc11c429a12f6c0976fc6184245329833f0446c8721be7278c",
-  "gap": "needs primitive: halving damage resistance"
+  "gap": "needs primitive: flat damage without dice (5e unarmed strike, +1 attack and damage from the tattoo); Eldritch Maul reach 15 feet and a 1d6 force rider"
  },
  "dnd5e_item|Tasha's Cauldron of Everything (5e)|ELEMENTAL ESSENCE SHARD": {
   "sha256": "f3e1d63d12ec911ed5dd4f93211d58007fcb4ee340dab456778e2f8fd26a3776",
-  "gap": "needs primitive: casting a spell from an item"
+  "gap": "needs primitive: rider triggered by a Metamagic option (d4 elemental shard property)"
  },
  "dnd5e_item|Tasha's Cauldron of Everything (5e)|FAR REALM SHARD": {
   "sha256": "7ecd4caf58d19b723fe47cf827e112ab45b221213d512afcd79c70978313f076",
-  "gap": "needs primitive: casting a spell from an item"
+  "gap": "needs primitive: rider triggered by a Metamagic option (3d6 psychic and frightened on a failed Charisma save)"
  },
  "dnd5e_item|Tasha's Cauldron of Everything (5e)|FEYWILD SHARD": {
   "sha256": "03908d6177e6443178ed47cfe4a843fd7e0d62603831a8f87ad50f56c6e93624",
-  "gap": "needs primitive: casting a spell from an item"
+  "gap": "needs primitive: rider triggered by a Metamagic option (a roll on the Wild Magic Surge table)"
  },
  "dnd5e_item|Tasha's Cauldron of Everything (5e)|FULMINATING TREATISE": {
   "sha256": "db1733d72e58fa6f25141fb78932124a8722ef14cb465535f870e520d629949f",
-  "gap": "needs primitive: casting a spell from an item"
+  "gap": "needs primitive: reaction rider on a creature hurt by the user's evocation spell (2d6 force and prone, 1 charge)"
  },
  "dnd5e_item|Tasha's Cauldron of Everything (5e)|GHOST STEP TATTOO": {
   "sha256": "4986d03e8a12454c90c0e4636486e1308912981ca8ac85750fee55202d9de5a1",
@@ -2549,7 +2521,7 @@
  },
  "dnd5e_item|The Book of Many Things (5e)|Bow or MBroorns": {
   "sha256": "fbfbe71ff37ef9e0c28c7a1af216c34cafe6afe466856f1d9bccd4b8f67b5b50",
-  "gap": "needs primitive: advantage or disadvantage"
+  "gap": "source: OCR damaged (the Bow of Melodies' melody list is partly unreadable; needs a source repair)"
  },
  "dnd5e_item|The Book of Many Things (5e)|BrooonacE GREATAXE": {
   "sha256": "7ed013bc2097e6d371f9448531caa07557521f0ac49845c88996cdc92a274cf3",
@@ -2557,7 +2529,7 @@
  },
  "dnd5e_item|The Book of Many Things (5e)|BrooosBnKER AMMUNTTToN": {
   "sha256": "01e5f1a8d958b0a8f0df3a4b13ee1664540d207d1030b70e0c1ff49274cdaff0",
-  "gap": "needs primitive: ammunition rider (needs the bow's profile)"
+  "gap": "needs primitive: advantage or disadvantage (ranged attacks with the ammunition against a creature below its hit point maximum); the row's text runs into the next item"
  },
  "dnd5e_item|The Book of Many Things (5e)|CrocrwoRKARMoR": {
   "sha256": "167c5c5f605ce8189a9b93bec4aa0a1b0ec424a4f399a884cf1551add8ea53e4",

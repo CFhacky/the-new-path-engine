@@ -75,12 +75,14 @@ triage)" means only a keyword scan read the row. Many of those rows are
 utility items with no combat effect, but they have not been read one by one.
 
 Rows read one by one from their full text (the corpus translator's convert
-pass) are in `specs.BATCH1`. A verdict there that starts "no combat effect"
-or "source: no combat rule in the text" says the text states no fight effect,
-and `scripts/importers/noncombat.py` records the row. Every other verdict
+pass) are in `specs.BATCH1` and `specs.BATCH2`. A verdict there that starts
+"no combat effect" or "source: no combat rule in the text" says the text
+states no fight effect, and `scripts/importers/noncombat.py` records the row. Every other verdict
 names what the engine lacks. Staff spell lists the Codex scan misreads are
 corrected (`ocr`) against the alternate DMG scan in I:/Sourcebooks; only
-spell names, charges and caster levels are committed.
+spell names, charges and caster levels are committed. Epic rows the Codex
+scan garbles were read in the alternate ELH scan; where both are unreadable
+the row stays blocked with a source gap.
 
 ## Tests
 
@@ -94,22 +96,22 @@ be identical on the Python reference and the Rust kernel. With
 <!-- generated: python scripts/importers/codex_dnd35_items.py -->
 | Family | Distinct rows | Converted here | Kept by other_editions | Gap named |
 |---|---:|---:|---:|---:|
-| magic_item | 1449 | 347 | 74 | 1028 |
-| epic_item | 130 | 5 | 12 | 113 |
+| magic_item | 1449 | 357 | 74 | 1018 |
+| epic_item | 130 | 7 | 12 | 111 |
 
 | Rule kind | Rows |
 |---|---:|
-| weapon | 203 |
-| worn | 49 |
-| activated | 40 |
+| weapon | 206 |
+| worn | 51 |
+| activated | 47 |
 | spell | 20 |
 | metamagic | 18 |
 | property | 18 |
-| staff | 16 |
+| staff | 17 |
 
 | Gap | Rows |
 |---|---:|
-| source: no combat effect found (keyword triage) | 544 |
+| source: no combat effect found (keyword triage) | 442 |
 | needs primitive: skill modifier | 63 |
 | needs primitive: speed modifier | 45 |
 | needs review: burst or critical-hit wording (keyword triage) | 37 |
@@ -118,15 +120,15 @@ be identical on the Python reference and the Rust kernel. With
 | needs primitive: line area | 24 |
 | needs primitive: ability damage or drain | 24 |
 | needs primitive: condition on the target | 23 |
-| needs primitive: damage to a creature that strikes the wearer | 19 |
+| needs primitive: damage to a creature that strikes the wearer | 20 |
+| needs primitive: energy resistance modifier | 18 |
 | source: full text unreadable (OCR) | 17 |
-| no combat effect: utility | 17 |
-| needs primitive: energy resistance modifier | 17 |
+| no combat effect: utility | 15 |
 | needs primitive: spell resistance modifier | 13 |
-| armor item (max Dex and check penalty) | 13 |
 | needs primitive: ability score modifier | 10 |
 | needs primitive: modifier limited by target type or alignment | 9 |
-| no combat effect: divination | 6 |
+| needs primitive: energy immunity modifier | 7 |
+| no combat effect: divination | 5 |
 | needs primitive: wall (persistent area of effect) | 5 |
 | needs primitive: caster level modifier | 5 |
 | source: staff caster level unreadable | 4 |
