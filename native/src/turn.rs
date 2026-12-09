@@ -164,7 +164,8 @@ fn unsupported<T>(why: impl Into<String>) -> R<T> {
     Err(Stop::Unsupported(why.into()))
 }
 
-const STATE_KEYS: [&str; 31] = [
+const STATE_KEYS: [&str; 32] = [
+    "format",
     "hearing",
     "heard",
     "zones",
@@ -1703,6 +1704,63 @@ pub fn resolve(mut v: Value) -> Result<Value, String> {
     Ok(reply)
 }
 
+/// The encounter checkpoint format this release reads and writes back
+/// unchanged (state key "format"; a checkpoint without it is read as this).
+pub const FORMAT: &str = "new-path-encounter/1";
+
+/// A parsed run request: kernel turns with empty plans until the state has a
+/// winner or `limit` turns have run, as roster.step looped by a caller.
+/// Replies {"state", "logs"}; a turn the kernel refuses stops the run with
+/// that turn's {"unsupported"} or {"rejected"} and the turn index.
+pub fn run_to_winner(mut v: Value) -> Result<Value, String> {
+    if v.get("version") != Some(&json!(1))
+        || !matches!(v.get("scope").and_then(Value::as_str), Some("simulation" | "replay"))
+    {
+        return Err("unsupported protocol or scope".into());
+    }
+    let request = v
+        .get_mut("run")
+        .and_then(Value::as_object_mut)
+        .ok_or("run request needs a state and a limit")?;
+    if request.keys().any(|k| !matches!(k.as_str(), "state" | "limit" | "key_order")) {
+        return Err("unknown run request field".into());
+    }
+    let limit = request
+        .get("limit")
+        .and_then(Value::as_u64)
+        .ok_or("run limit must be a non-negative integer")?;
+    // As for a turn request: the reference's mapping orders the sorted
+    // kernel maps lose. A turn never adds or removes those records, so one
+    // order serves every turn of the run.
+    let order = request.remove("key_order").unwrap_or(Value::Null);
+    let mut state = request.remove("state").ok_or("run request needs a state")?;
+    let object = state.as_object_mut().ok_or("the state must be a mapping")?;
+    let had_sheets = object.contains_key("sheets");
+    let sheets = Rc::new(object.remove("sheets").unwrap_or(Value::Null));
+    let mut logs = Vec::new();
+    for n in 0..limit {
+        if state.get("winner").is_some_and(|w| !w.is_null()) {
+            break;
+        }
+        let mut reply = run(state, Rc::clone(&sheets), Map::new(), false, order.clone());
+        if let Some(why) = reply.get("unsupported") {
+            return Ok(json!({"unsupported": why, "turn": n}));
+        }
+        if let Some(why) = reply.get("rejected") {
+            return Ok(json!({"rejected": why, "turn": n}));
+        }
+        let Some(m) = reply.as_object_mut() else {
+            return Err("kernel turn gave no reply".into());
+        };
+        state = m.remove("state").ok_or("kernel turn gave no state")?;
+        logs.push(m.remove("log").unwrap_or(Value::Null));
+    }
+    if let Some(object) = state.as_object_mut().filter(|_| had_sheets) {
+        object.insert("sheets".into(), Rc::try_unwrap(sheets).unwrap_or_else(|rc| (*rc).clone()));
+    }
+    Ok(json!({"state": state, "logs": logs}))
+}
+
 thread_local! {
     /// The sheets last sent with "keep_sheets", by their token.
     static KEPT: std::cell::RefCell<Option<(String, Rc<Value>)>> = const { std::cell::RefCell::new(None) };
@@ -1898,6 +1956,10 @@ impl Turn {
             if !STATE_KEYS.contains(&k.as_str()) {
                 return unsupported(format!("state key {k}"));
             }
+        }
+        // A checkpoint stamped by another release's encounter format.
+        if state.get("format").is_some_and(|f| f.as_str() != Some(FORMAT)) {
+            return unsupported("unsupported checkpoint format");
         }
         if let Some(d) = state.get("stun_duration") {
             if !matches!(d.as_str(), Some("current" | "next_target_end")) {

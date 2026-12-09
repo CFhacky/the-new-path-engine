@@ -1,4 +1,5 @@
-//! CPython's `random.Random` for a str seed, as far as `randint` needs it.
+//! CPython's `random.Random` for a str seed, as far as `randint` and
+//! `random` need it.
 //!
 //! The Python reference rolls a tape-less turn with
 //! `random.Random(f"{seed}/ability/{index}").randint(1, n)`. Seeding a str
@@ -90,6 +91,14 @@ impl Random {
         y ^= (y << 7) & 0x9d2c_5680;
         y ^= (y << 15) & 0xefc6_0000;
         y ^ (y >> 18)
+    }
+
+    /// `random.random()`: 53 bits from two outputs, as CPython's
+    /// `random_random` (a >> 5, b >> 6).
+    pub fn random(&mut self) -> f64 {
+        let a = (self.next_u32() >> 5) as f64;
+        let b = (self.next_u32() >> 6) as f64;
+        (a * 67108864.0 + b) * (1.0 / 9007199254740992.0)
     }
 
     /// `random.randint(1, n)` for 1 <= n < 2**32.
