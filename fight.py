@@ -21,6 +21,11 @@ that still needs a ruling is left out of the fight and listed on an
 One fight prints a round-by-round log and the winner (``--markdown`` gives the
 full combat-log page with dice breakdowns). ``--count N`` runs seeds
 ``seed`` to ``seed + N - 1`` and prints a win table with timing.
+
+``python fight.py --export-fighters`` writes every fighter in ``--list`` as a
+file (private/fighters). With those files the Rust command
+``native/target/release/new-path-fight A B --seed N`` runs the same fight and
+prints the same text with no Python.
 """
 
 import argparse
@@ -651,6 +656,95 @@ def prose(trace):
     return "\n".join(lines)
 
 
+FIGHTER_FORMAT = "new-path-fighter/1"
+
+
+def fighters_dir():
+    """Where the exported fighter files live: ``private/fighters`` beside the
+    private Codex build (this checkout's, else the folder above a worktree),
+    outside Git because many fighters derive from the private Codex."""
+    for base in (ROOT, ROOT.parent):
+        if (base / "private").is_dir():
+            return base / "private" / "fighters"
+    return ROOT / "private" / "fighters"
+
+
+def every_name():
+    """Every fighter name ``--list`` prints (not the ``+`` additions)."""
+    found = [*names(), *sorted(d35e_names()), *sorted(dnd5e_names())]
+    for _prefix, _lookup, _title, listing in CONVERTED_FIGHTERS:
+        found += sorted(listing())
+    return list(dict.fromkeys(found))
+
+
+class _Quiet(io.StringIO):
+    """Captured output. scripts/skill_check.py reconfigures sys.stdout when
+    it is first imported, which a plain StringIO does not have."""
+
+    def reconfigure(self, **_settings):
+        pass
+
+
+def fighter_record(name, pit_cards):
+    """What ``new-path-fight`` needs to field one fighter with no Python:
+    exactly what ``sheet`` returns, and what ``build`` computes per fighter
+    (the printed notes, the missing-Dodge rule, the ratified lethal bindings
+    and the creatures its summoning spells bring)."""
+    D35E_NOTES.clear()
+    said = _Quiet()
+    with contextlib.redirect_stdout(said):
+        report, actor = sheet(name, pit_cards)
+    # ``printed`` is what building the sheet prints (the 5e Codex fixture line).
+    record = dict(format=FIGHTER_FORMAT, name=name, report=copy.deepcopy(report),
+                  actor=copy.deepcopy(actor), notes=dict(D35E_NOTES), printed=said.getvalue())
+    card = report["card"]
+    record["no_dodge"] = not (name in CAMPAIGN or name in FILES or name in EDITIONS or "dodge" in card)
+    record["lethal_bindings"] = {trigger: RATIFIED[trigger](report)
+                                 for trigger in card.get("lethal_triggers", {}) if trigger in RATIFIED}
+    # As a named fighter its summoning spells take a "summons" pool and bring
+    # the creatures their names say; as a summoned creature it keeps ``report``.
+    lead = copy.deepcopy(report)
+    try:
+        with contextlib.redirect_stdout(_Quiet()):
+            called = summon_list(lead, [])
+    except SystemExit as exc:
+        record["summons_error"] = str(exc)
+    else:
+        if called:
+            record["summons"] = dict(creatures=called, report=lead)
+    return record
+
+
+def export_fighters(directory, only=None):
+    """One JSON file per fighter name (every name ``--list`` prints, or the
+    names in ``only``) and ``index.json``. A fighter that does not build is
+    listed in the index with its error."""
+    import json
+    directory = Path(directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    pit_cards = campaign()
+    index = dict(format=FIGHTER_FORMAT, fighters={}, failed={}, python_only=(
+        "names with + (added spells, powers, maneuvers and feats), names with @ (named summons), "
+        "sheet .json paths, and Arik against Rilvyr (the scripted pit): use python fight.py"))
+    for name in (every_name() if only is None else only):
+        file = name + ".json"
+        try:
+            if not re.fullmatch(r"[a-z0-9][a-z0-9._-]*", name):
+                raise ValueError("the name is not a plain file name")
+            record = fighter_record(name, pit_cards)
+            text = json.dumps(record, ensure_ascii=False, allow_nan=False)
+        except (SystemExit, Exception) as exc:  # listed, not fatal
+            index["failed"][name] = f"{type(exc).__name__}: {exc}"
+            continue
+        (directory / file).write_text(text + "\n", encoding="utf8", newline="\n")
+        index["fighters"][name] = file
+    D35E_NOTES.clear()
+    NO_DODGE.clear()
+    (directory / "index.json").write_text(
+        json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf8", newline="\n")
+    return index
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("fighters", nargs="*")
@@ -659,9 +753,18 @@ def main(argv=None):
     p.add_argument("--markdown", action="store_true", help="the full combat-log page")
     p.add_argument("--python", action="store_true", help="the Python reference instead of the kernel")
     p.add_argument("--list", action="store_true")
+    p.add_argument("--export-fighters", nargs="?", const="", metavar="DIR",
+                   help="write every fighter as a file for the Rust fight command "
+                        "(native/target/release/new-path-fight); DIR defaults to private/fighters")
     p.add_argument("--gm", action="store_true",
                    help="pause before the fight so the GM can apply table-resolved effects")
     args = p.parse_args(argv)
+    if args.export_fighters is not None:
+        directory = Path(args.export_fighters) if args.export_fighters else fighters_dir()
+        index = export_fighters(directory)
+        print(f"{len(index['fighters'])} fighters written to {directory}, {len(index['failed'])} failed "
+              f"(listed with the reason in {directory / 'index.json'})")
+        return 0
     if args.list or not args.fighters:
         print("Fighters: " + ", ".join(names()))
         d35e = sorted(d35e_names())

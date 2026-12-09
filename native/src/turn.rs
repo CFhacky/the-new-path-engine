@@ -1934,6 +1934,62 @@ pub fn run(state: Value, sheets: Rc<Value>, plan: Map<String, Value>, capture: b
     }
 }
 
+/// What fight.py's `approach` planner reads from `roster.Turn(state)` before
+/// a turn is declared: the acting creature, whether it is present, and the
+/// opposing creatures it can see (present ones only), each with whether it
+/// is disabled. Nothing is rolled and the state is not changed.
+pub struct Outlook {
+    pub actor: usize,
+    pub present: bool,
+    /// (roster index, disabled) of each present, visible opponent, in roster order.
+    pub enemies: Vec<(usize, bool)>,
+}
+
+pub fn outlook(state: Value, sheets: Rc<Value>, order: Value) -> Result<Outlook, Stop> {
+    let mut t = Turn::new(state, sheets, order)?;
+    let i = t.i;
+    if !t.present(i) {
+        return Ok(Outlook { actor: i, present: false, enemies: Vec::new() });
+    }
+    let mut enemies = Vec::new();
+    for j in 0..t.n {
+        if t.team(j) != t.team(i) && t.present(j) && t.sees(i, j) {
+            let disabled = t.disabled(j);
+            enemies.push((j, disabled));
+        }
+    }
+    Ok(Outlook { actor: i, present: true, enemies })
+}
+
+/// What abilities.initiative adds to the card's fused initiative: an initial
+/// Dexterity change (D35E entity.js:3051) and the unit's initial
+/// "initiative" modifiers, consolidated by bonus type.
+/// The error is the reference's ValueError (a Dexterity change without a
+/// base score).
+pub fn initiative_change(card: &Value, mods: &Value) -> Result<i64, String> {
+    let named = mods.as_array().into_iter().flatten().filter(|m| m["stat"] == "initiative");
+    match ability_delta(card, mods, "dex") {
+        Ok(change) => Ok(change + mod_total(named)),
+        Err(Stop::Rejected(message)) => Err(message),
+        Err(_) => Err(MISSING_SCORE.to_string()),
+    }
+}
+
+/// Python's `math.dist` of two points, as the turn computes it.
+pub fn distance(a: [f64; 3], b: [f64; 3]) -> f64 {
+    dist(a, b)
+}
+
+/// Python's `round(x, 3)`.
+pub fn round3(x: f64) -> f64 {
+    py_round3(x)
+}
+
+/// Python's `repr` of a JSON value, as the turn prints it.
+pub fn python_repr(v: &Value) -> String {
+    py_repr(v)
+}
+
 #[derive(Default)]
 struct Tumbling {
     /// Actors in declared tie order (tumble_order).

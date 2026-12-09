@@ -95,23 +95,23 @@ impl<'de> Deserialize<'de> for J {
 }
 
 impl J {
-    fn s(text: &str) -> J {
+    pub fn s(text: &str) -> J {
         J::Str(text.to_string())
     }
-    fn int(n: i64) -> J {
+    pub fn int(n: i64) -> J {
         J::Num(n.into())
     }
-    fn get(&self, k: &str) -> Option<&J> {
+    pub fn get(&self, k: &str) -> Option<&J> {
         match self {
             J::Obj(m) => m.iter().find(|(key, _)| key == k).map(|(_, v)| v),
             _ => None,
         }
     }
-    fn has(&self, k: &str) -> bool {
+    pub fn has(&self, k: &str) -> bool {
         self.get(k).is_some()
     }
     /// `d[k] = v`: replaced in place, or appended.
-    fn set(&mut self, k: &str, v: J) {
+    pub fn set(&mut self, k: &str, v: J) {
         if let J::Obj(m) = self {
             match m.iter_mut().find(|(key, _)| key == k) {
                 Some(slot) => slot.1 = v,
@@ -119,13 +119,13 @@ impl J {
             }
         }
     }
-    fn get_mut(&mut self, k: &str) -> Option<&mut J> {
+    pub fn get_mut(&mut self, k: &str) -> Option<&mut J> {
         match self {
             J::Obj(m) => m.iter_mut().find(|(key, _)| key == k).map(|(_, v)| v),
             _ => None,
         }
     }
-    fn as_str(&self) -> Option<&str> {
+    pub fn as_str(&self) -> Option<&str> {
         match self {
             J::Str(s) => Some(s),
             _ => None,
@@ -135,7 +135,7 @@ impl J {
         self.as_str() == Some(text)
     }
     /// Python truthiness.
-    fn truthy(&self) -> bool {
+    pub fn truthy(&self) -> bool {
         match self {
             J::Null => false,
             J::Bool(b) => *b,
@@ -146,7 +146,7 @@ impl J {
         }
     }
     /// A Python int (not bool, not float).
-    fn py_int(&self) -> Option<i128> {
+    pub fn py_int(&self) -> Option<i128> {
         match self {
             J::Num(n) if !n.is_f64() => n
                 .as_i64()
@@ -158,7 +158,7 @@ impl J {
     fn hashable(&self) -> bool {
         !matches!(self, J::Arr(_) | J::Obj(_))
     }
-    fn write(&self, out: &mut String) {
+    pub fn write(&self, out: &mut String) {
         match self {
             J::Null => out.push_str("null"),
             J::Bool(b) => out.push_str(if *b { "true" } else { "false" }),
@@ -187,6 +187,18 @@ impl J {
                 out.push('}');
             }
         }
+    }
+}
+
+/// The value as the kernel turn reads it (its mappings sorted).
+fn plain(x: &J) -> serde_json::Value {
+    match x {
+        J::Null => serde_json::Value::Null,
+        J::Bool(b) => serde_json::Value::Bool(*b),
+        J::Num(n) => serde_json::Value::Number(n.clone()),
+        J::Str(s) => serde_json::Value::String(s.clone()),
+        J::Arr(v) => serde_json::Value::Array(v.iter().map(plain).collect()),
+        J::Obj(m) => serde_json::Value::Object(m.iter().map(|(k, v)| (k.clone(), plain(v))).collect()),
     }
 }
 
@@ -236,7 +248,7 @@ fn py_eq(a: &J, b: &J) -> bool {
 
 type R<T> = Result<T, Stop>;
 
-enum Stop {
+pub enum Stop {
     Error(String),
     Unsupported(String),
 }
@@ -1357,6 +1369,18 @@ fn start(request: &J) -> R<J> {
             Some(v) if v.abs() < 1 << 60 => v,
             _ => return unported("initiative"),
         };
+        // abilities.initiative: plus an initial Dexterity change and the
+        // unit's initial "initiative" modifiers (a feat's bonus).
+        let init = match units[i].get("mods") {
+            Some(mods) if mods.truthy() => {
+                let card = idx(r, "card")?;
+                match crate::turn::initiative_change(&plain(card), &plain(mods)) {
+                    Ok(change) => init + change as i128,
+                    Err(message) => return Err(Stop::Error(message)),
+                }
+            }
+            _ => init,
+        };
         keys.push((rolls[i] + init, init, rng.random()));
     }
     let mut order: Vec<usize> = (0..n).collect();
@@ -1398,6 +1422,12 @@ fn start(request: &J) -> R<J> {
         ("escaped".into(), J::Arr(Vec::new())),
     ]);
     Ok(J::Obj(state))
+}
+
+/// `roster.start` for a caller holding the request as a tree (the fight
+/// command): the state, or the reference's ValueError, or a refusal.
+pub fn create(request: &J) -> Result<J, Stop> {
+    start(request)
 }
 
 /// The reply line to a start request, or None when `line` is not one.
