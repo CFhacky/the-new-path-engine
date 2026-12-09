@@ -636,3 +636,187 @@ VERDICTS = {
     ("gurps_spell", "Blur"): "needs primitive: attacker skill modifier (-1 per energy to "
         "attacks on the subject, at most -5)",
 }
+
+
+# ---------------------------------------------------------------------------
+# Corpus-translator pass (batch 2): GURPS Magic spells, Boil Water through
+# Prepare Game, read from each row's full text.
+# ---------------------------------------------------------------------------
+
+SPELLS.update({
+    # Area, 5 seconds to cast, base cost 5: 3d to all within the geyser at once.
+    "Geyser": spell(
+        dict(time=MAIN, manual=True, fatigue="{5*yards}", seconds=5,
+             effects=[dict(op="native_check", skill="{level}", effects=[
+                 dict(op="area", target="other", center="other",
+                      radius="{max(1, 3*(yards-1))}", rounds=1,
+                      effects=[dict(op="energy", target="other", kind="physical",
+                                    value="3d6")])])]),
+        params=("level", "yards"), sample=dict(level=12, yards=1), limits=dict(yards=[1, 20]),
+        omitted=["those within are pushed out of the area: needs primitive: forced movement",
+                 "DX-5 roll to stay afoot: needs primitive: knockdown and footing",
+                 "the falling spray: 1d per second in the ring out to double the radius, "
+                 "from two seconds after the start",
+                 "the caster takes the damage if he is within the geyser (the engine area "
+                 "strikes enemies only)",
+                 "must spring from the earth", "maintenance (2)"] + AREA[:1]),
+    # Special, 5 seconds to cast, 20 energy: the caster leaves for one plane.
+    "Plane Shift": spell(
+        dict(time=MAIN, manual=True, fatigue=20, seconds=5,
+             effects=[dict(op="native_check", skill="{level}", effects=[
+                 dict(op="relocate", target="self", destination=[0, 0, 0],
+                      boundary="planar", destination_plane="the spell's plane",
+                      voluntary=True)])]),
+        params=("level",), sample=dict(level=12),
+        omitted=["each plane is its own spell; some planes cost more or carry a skill penalty",
+                 "carries what the caster holds, up to Heavy encumbrance",
+                 "a one-way trip; no protection from the destination's conditions"]),
+})
+
+NC = "no fight-turn effect: "
+SOURCE_NC = "source: no combat effect: "
+RADIATION = "needs primitive: radiation dose"
+_SPELL_VERDICTS = {
+    "Boil Water": "source: the steam scalds as a fire hex, whose damage the text does not "
+        "state (10 seconds to cast)",
+    "Borrow Language": NC + "the caster borrows a language for a minute",
+    "Borrow Skill": "needs primitive: skill level copied from another being (attribute+4 or "
+        "skill+4, capped at the subject's skill)",
+    "Breathe Radiation": RADIATION + " (as Radiation Jet; the dose is not in the text)",
+    "Buoyant Plant Life": NC + "floating plants stay on the surface (30 seconds to cast)",
+    "Cadence": NC + "doubles a craftsman's rate of work",
+    "Charge Powerstone": NC + "recharges a Powerstone (10 minutes to cast)",
+    "Clean": NC + "cleans an area or being",
+    "Clouds": NC + "creates or dispels outdoor cloud cover",
+    "Communication": NC + "two-way audio-visual communication at a distance",
+    "Complex Illusion": NC + "an illusion of sight and sound with no physical effect",
+    "Conceal": NC + "vegetation hides objects from inspection (a Vision contest)",
+    "Conceal Magic": NC + "penalizes information spells on the subject",
+    "Condense Steam": NC + "turns steam into water",
+    "Continual Sunlight": NC + "lights an area for 2d days",
+    "Contract Object": NC + "shrinks an object in one dimension",
+    "Cook": NC + "cooks a meal",
+    "Cool": NC + "lowers the air temperature of an area (1 minute per application)",
+    "Coolness": NC + "Temperature Tolerance against heat; no protection from fire attacks",
+    "Copy": NC + "copies a page of writing",
+    "Create Acid": "source: the acid mist's splashing damage is not stated",
+    "Create Air": NC + "creates air or a five-second breeze",
+    "Create Door": NC + "a short-lived gate through an obstruction",
+    "Create Food": NC + "produces food (30 seconds to cast)",
+    "Create Fuel/TL": NC + "turns material into fuel (30 seconds to cast)",
+    "Create Mount": "source: the mount's traits are a pony's (p. B460), not in the text; only "
+        "a War-Trained mount fights",
+    "Create Paper": NC + "creates paper (4 minutes to cast)",
+    "Create Plant": NC + "brings forth vegetation",
+    "Create Servant": NC + "a servant that cannot fight",
+    "Create Spring": NC + "creates or increases a spring (1 minute to cast)",
+    "Create Steam": "source: the steam scalds as surrounding fire (pp. B443-444), whose "
+        "damage the text does not state",
+    "Create Warrior": "needs primitive: summoned or created ally (IQ 10, ST/DX/HT 12, skill 16 "
+        "with one weapon; no weapon or armor when created)",
+    "Cure Disease": NC + "cures a disease (10 minutes to cast)",
+    "Cure Radiation": SOURCE_NC + "cross-reference only (Technological Spells, p. 182)",
+    "Dancing Object": NC + "animates an object for repetitive work",
+    "Death Vision": "needs primitive: GURPS mental stun (an IQ roll to recover)",
+    "Delayed Message": NC + "a message held for a named recipient",
+    "Destroy Air": "needs primitive: damage on a failed HT roll (1d-2; 2d to Body of Air "
+        "beings)",
+    "Destroy Water": NC + "removes water; cannot dehydrate a foe",
+    "Detect Magic": NC + "tells whether an object is magical",
+    "Disintegrate": NC + "affects inanimate objects only",
+    "Distant Blow": "needs primitive: melee weapon with unlimited reach against one subject "
+        "(ranged attack modifiers apply)",
+    "Distill": NC + "concentrates a liquid",
+    "Drain Mana": NC + "makes an area permanently no-mana (1 hour to cast)",
+    "Dream Projection": NC + "converses through the subject's dreams",
+    "Druid\u2019s Panacea": NC + "heals a subject who rests motionless at the foot of a large "
+        "tree for 10 minutes",
+    "Dry Spring": NC + "reduces a spring's output",
+    "Dye": NC + "changes the colour of unliving material",
+    "Earth to Air": NC + "turns earth or stone into air",
+    "Echoes of the Past": NC + "plays back past sounds",
+    "Elemental": "source: the elemental's capabilities are left to the GM (no statblock to "
+        "summon), and it is not under the caster's control",
+    "Enlarge Object": NC + "enlarges an object",
+    "Essential Air": "needs primitive: fire damage +1 per die inside an area",
+    "Essential Earth": NC + "makes earth fertile and its stone or metal stronger",
+    "Essential Flame": "source: the flame's damage is Create Fire's, which the text does not "
+        "state (+1 damage, +2 to watery creatures)",
+    "Essential Food": NC + "makes nutritious food",
+    "Essential Fuel/TL": NC + "makes fuel burn ten times as long",
+    "Essential Wood": NC + "triples wood's strength and burning time",
+    "Explode": "needs primitive: fragmentation damage from a shattered object (p. B414; 1d per "
+        "2 energy)",
+    "Extend Object": NC + "lengthens an object in one dimension",
+    "Extinguish Fire": NC + "puts out fires in an area",
+    "Far-Feeling": NC + "feels distant objects by touch",
+    "Far-Tasting": NC + "tastes and smells distant objects",
+    "Fasten": "needs primitive: binding attack (a rope or chain ties up the subject, resisted "
+        "by DX)",
+    "Fireproof": "needs primitive: area where fires will not ignite and guns do not work "
+        "(5 minutes to cast)",
+    "Flash": "needs primitive: blinding attack resisted by HT (blindness and -3 DX by "
+        "distance)",
+    "Force Dome": "needs primitive: barrier (repels physical force and missile spells)",
+    "Forest Warning": NC + "an alarm on an area with plants",
+    "Foul Water": NC + "harms only those who drink the water",
+    "Freeze": NC + "turns water into ice",
+    "Frost": "needs primitive: damage only to flaming creatures (1 point)",
+    "Glow": NC + "lights an area",
+    "Glue": "source: the surface traps as Rooted Feet (p. 36), whose roll and escape the text "
+        "does not state",
+    "Great Shapeshift": "needs primitive: alternate form (Morph)",
+    "Great Voice": NC + "the subject is heard at a distance",
+    "Green Telurgy": NC + "a telepathic line through a plant",
+    "Harvest": NC + "crops harvest themselves",
+    "Hawk Vision": "needs primitive: Aim maneuver (+1 Accuracy per level after aiming that "
+        "many seconds)",
+    "Heal Plant": NC + "heals plants",
+    "Heat": NC + "heats an object over minutes",
+    "Hide": NC + "stealth: Vision and Sense rolls to find a still subject are penalized",
+    "Hide Object": NC + "hides a nonliving object in another dimension",
+    "Images of the Past": NC + "plays back past images",
+    "Independence": NC + "programs a creation or illusion",
+    "Invisible Wizard Ear": NC + "an invisible remote ear",
+    "Invisible Wizard Eye": NC + "an invisible remote eye",
+    "Invoke Fence": NC + "assembles a low fence (2 minutes to cast)",
+    "Irradiate": RADIATION + " (rads per hour in an area)",
+    "Knot": NC + "a knot that only a password unties",
+    "Lend Language": NC + "lends a language for a minute",
+    "Lend Skill": "needs primitive: skill level copied from another being (attribute+4 or "
+        "skill+4, capped at the caster's skill)",
+    "Lend Spell": NC + "hands a running spell to another",
+    "Lengthen Limb": NC + "stretches a limb 1 yard per second to reach things",
+    "Ley Float": NC + "floats a vehicle along a ley line",
+    "Ley Running": NC + "restores running fatigue along a ley line",
+    "Ley Vehicle": NC + "propels a vehicle along a ley line",
+    "Lighten Burden": NC + "reduces carried weight",
+    "Lightning Whip": "needs primitive: weapon created by a spell (1d burning per strike, reach "
+        "2 yards per energy)",
+    "Machine Speech/TL": SOURCE_NC + "cross-reference only (Technological Spells, p. 176)",
+    "Mage-Stealth": NC + "the subject moves silently",
+    "Manipulate": NC + "moves objects at a distance",
+    "Mapmaker": NC + "draws a map of what the holder perceives",
+    "Mature": NC + "ages food quickly",
+    "Melt Ice": NC + "turns ice into water",
+    "Memorize": NC + "fixes what the caster perceives in memory",
+    "Mind-Sending": NC + "one-way thought communication",
+    "Mystic Mark": NC + "an invisible mark on the subject",
+    "New Spell: Awaken Building/TL": NC + "awakens a building (its hostile actions are not "
+        "stated)",
+    "Nightingale": NC + "an alarm on a door or floor",
+    "Noise": "needs primitive: area penalty to IQ-based skills and spellcasting (-3 or "
+        "distraction, the GM's choice)",
+    "Odor": NC + "produces a harmless odor",
+    "Penetrating Spell": "needs primitive: armor divisor (2 to ignores DR) for the next damage "
+        "spell; held for the pending DR-bypass ruling",
+    "Perfect Illusion": NC + "an illusion of all senses but touch, with no physical effect",
+    "Pestilence": NC + "the disease takes its normal course, not apparent for some time "
+        "(30 seconds to cast)",
+    "Phantom": "source: the phantom's attacks are left to the caster (ST and DX up to the "
+        "spell skill; no weapon or damage stated)",
+    "Phantom Flame": NC + "imaginary flame that does no real damage",
+    "Plant Growth": NC + "a month's plant growth in a minute",
+    "Prepare Game": NC + "dresses out a slain animal",
+}
+VERDICTS.update({("gurps_spell", name): v for name, v in _SPELL_VERDICTS.items()})
