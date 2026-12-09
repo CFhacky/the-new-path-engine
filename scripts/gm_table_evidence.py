@@ -5,6 +5,30 @@ import json
 from urllib.parse import urlsplit
 
 
+def require(condition, reason):
+    if not condition:
+        raise ValueError(reason)
+
+
+def text(value):
+    return isinstance(value, str) and bool(value.strip()) and value == value.strip()
+
+
+def integer(value, minimum=0):
+    return type(value) is int and value >= minimum
+
+
+def object_fields(value, required, optional=()):
+    require(isinstance(value, dict) and set(required) <= value.keys()
+            and value.keys() <= set(required) | set(optional),
+            "expected fields " + ", ".join(sorted(required)))
+
+
+def unique_text_list(values):
+    return (isinstance(values, list) and all(text(item) for item in values)
+            and len(values) == len(set(values)))
+
+
 def validate_context(value):
     """Return a checkpoint with an explicit universe, lane, and stable ID."""
     if not isinstance(value, dict) or set(value) != {"universe", "lane", "id"}:

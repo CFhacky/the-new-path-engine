@@ -143,6 +143,30 @@
    "healing another creature by touch (the rule heals the psionicist)"
   ]
  },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Combat Mind": {
+  "sha256": "6b296ea611d8e4d58523f7e708b971e4c529dccc71ccb14fb2e7f47759588f7e",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "initiative",
+     "value": 1,
+     "until": "encounter",
+     "group": "combat_mind.initiative"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "psionic",
+  "scope": "the psionicist with the power maintained when initiative is rolled: initiative 1 better (the sheet pays the 5 PSPs and makes the power check before the fight)",
+  "omitted": [
+   "the bonus for the psionicist's whole side (the rule applies to the psionicist)",
+   "a power check equal to the score gives +1 AC",
+   "a roll of 20 gives the side a 1-point initiative penalty",
+   "PSP cost and maintenance (paid before initiative)"
+  ]
+ },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Displacement": {
   "sha256": "bf85e5d5b2cd55fed71bf7156848ba8e33844744862041621bd300a92d86c6ad",
   "rule": {
@@ -238,6 +262,65 @@
    "a power check equal to the score gives +4",
    "a roll of 20 weakens the weapon",
    "maintenance past the next round (recast to renew)"
+  ]
+ },
+ "ad2e_spell|FOR2 Drow of the Underdark (2e)|Acid Bolt": {
+  "sha256": "f5fdfd477257e42e1efa8b187a659066773fef18772f39b91bf72065febfabbc",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$attack",
+     "dice": "4d4",
+     "bonus": 0,
+     "damage_kind": "acid",
+     "fury": false,
+     "ranged": true,
+     "max_range": 600
+    }
+   ],
+   "manual": true,
+   "verbal": true
+  },
+  "params": [
+   {
+    "name": "attack",
+    "input": "attack"
+   }
+  ],
+  "activation": "spell",
+  "scope": "ranged attack roll for a direct hit on one creature within 200 yards: 4d4 acid",
+  "needs_cost": true,
+  "omitted": [
+   "2d4 splash damage to creatures within the 20-foot danger zone",
+   "further damage on later rounds after a direct hit (the row's text breaks off)",
+   "saving throws for items worn or carried"
+  ]
+ },
+ "ad2e_spell|FOR2 Drow of the Underdark (2e)|Spellsong": {
+  "sha256": "3f479386c4d16ef0c87b96595009fe8d6b4b146b5684090abc59d37de1163596",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "heal",
+     "value": "1d4+1"
+    }
+   ],
+   "manual": true,
+   "verbal": true
+  },
+  "params": [],
+  "activation": "spell",
+  "scope": "healing form: the caster regains 1d4+1 hit points",
+  "needs_cost": true,
+  "omitted": [
+   "casting any clerical spell of 5th level or less",
+   "recalling a spell cast in the last 48 hours",
+   "restoring a lost level",
+   "healing a touched creature (the rule heals the caster)",
+   "choral additions by other priestesses of Eilistraee"
   ]
  },
  "ad2e_spell|FOR5 Elves of Evermeet (2e)|Sunbolt": {

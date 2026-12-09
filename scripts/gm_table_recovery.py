@@ -6,36 +6,13 @@ import re
 
 from . import roster
 from .fused_round import Defender
-from .gm_table_evidence import evidence_digest, source_reference, validate_context
+from .gm_table_evidence import (evidence_digest, integer, object_fields, require, source_reference,
+                                text, unique_text_list, validate_context)
 from .resource_state import ENCOUNTER_CADENCES
 
 PAUSE_FORMAT = "new-path-paused-encounter/1"
 _REVISION = re.compile(r"^[0-9a-f]{40}$")
 _DIGEST = re.compile(r"^[0-9a-f]{64}$")
-
-
-def require(condition, reason):
-    if not condition:
-        raise ValueError(reason)
-
-
-def text(value):
-    return isinstance(value, str) and bool(value.strip()) and value == value.strip()
-
-
-def integer(value, minimum=0):
-    return type(value) is int and value >= minimum
-
-
-def object_fields(value, required, optional=()):
-    require(isinstance(value, dict) and set(required) <= value.keys()
-            and value.keys() <= set(required) | set(optional),
-            "expected fields " + ", ".join(sorted(required)))
-
-
-def unique_text_list(values):
-    return (isinstance(values, list) and all(text(item) for item in values)
-            and len(values) == len(set(values)))
 
 
 def body(raw, *, pending_turn=False):

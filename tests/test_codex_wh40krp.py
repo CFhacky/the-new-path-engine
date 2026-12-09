@@ -343,6 +343,36 @@ class HandRead(unittest.TestCase):
         self.assertTrue(translate.verdict("wh40krp_psychic", "Dark Heresy — Core Rulebook",
                                           "Torch").startswith("source: no combat rule"))
 
+    def test_batch_seven_rows(self):
+        # Combat Sense: Perception Bonus in place of Agility Bonus, only when higher.
+        rule, _ = c.compile_entry("wh40krp_talent", "Combat Sense", "Rogue Trader Core Rulebook",
+                                  agb=3, perb=5)
+        self.assertEqual(rule["effects"][0]["stat"], "initiative")
+        self.assertEqual(rule["effects"][0]["value"], 2)
+        rule, _ = c.compile_entry("wh40krp_talent", "Combat Sense", "Only War Core Rulebook",
+                                  agb=5, perb=3)
+        self.assertEqual(rule["effects"][0]["value"], 0)
+        # Combat Formation (OW): +1, and the Intelligence Bonus when higher.
+        rule, receipt = c.compile_entry("wh40krp_talent", "Combat Formation",
+                                        "Only War Core Rulebook", agb=3, intb=4)
+        self.assertEqual(rule["effects"][0]["value"], 2)
+        self.assertIn("allies", receipt["omitted"][0])
+        # Consumed by Spite: +10 Fear and mind control, +30 Intimidation.
+        rule, _ = c.compile_entry("wh40krp_talent", "Consumed by Spite",
+                                  "Dark Heresy: Disciples of the Dark Gods")
+        self.assertEqual({e["stat"]: e["value"] for e in rule["effects"]},
+                         {"test.fear": 10, "test.mind_control": 10, "test.intimidation": 30})
+        # Favoured by Fate: one more Fate Point.
+        rule, _ = c.compile_entry("wh40krp_talent", "Favoured by Fate", "Dark Heresy: Ascension")
+        self.assertEqual(rule["effects"][0], dict(op="mod", stat="fate", value=1,
+                                                  until="encounter",
+                                                  group="favoured-by-fate.fate"))
+        self.assertTrue(translate.verdict("wh40krp_talent", "Rogue Trader Core Rulebook",
+                                          "Berserk Charge").startswith("needs primitive: the 40K "
+                                                                       "Charge action"))
+        self.assertTrue(translate.verdict("wh40krp_talent", "Black Crusade Core Rulebook",
+                                          "Cold Hearted").startswith("source: no combat rule"))
+
 
 class Weapons(unittest.TestCase):
     def test_lasgun(self):

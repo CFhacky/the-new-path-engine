@@ -7,8 +7,8 @@ Before producing or consuming a GM handoff, load the [versioned format](GM_HANDO
 The private server includes record filing and recovery. See [ordinary note delivery](GM_ORDINARY_DELIVERY.md) and [on-demand NPC and DMG decisions](GM_SCENES.md)
 for the six scene interfaces and twelve conditional procedures. See [adventure planning and session close](GM_PLANNING.md)
 for the six planning and review tools, the Rust branch evaluator, and worked examples.
-See [read-only table tools](GM_TABLE_TOOLS.md) for declaration, pause and resume,
-paper doll, turn budget, resource recovery, unsupported actions, and player knowledge.
+See the [twenty read-only table tools](GM_TABLE_TOOLS.md) for play and encounter checks,
+dispatch and delegation, logistics, forecasts, investigations, and cross-GM receipts.
 Run any tool through a local MCP client or the Python CLI. They use the
 [Play Contract](https://app.notion.com/p/3c4e821484b0818f93c0df1da2e52043)
 and the [engine authority order](../../AUTHORITY.md). The tools return GM-only

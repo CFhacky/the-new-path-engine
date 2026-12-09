@@ -94,8 +94,8 @@ class Tables(unittest.TestCase):
         self.assertGreaterEqual(s["dnd5e_creature"]["converted"], 452)
         self.assertGreaterEqual(s["dnd5e_item"]["converted"], 134)
         self.assertGreaterEqual(s["dnd5e_spell"]["converted"], 21)
-        self.assertGreaterEqual(s["ad2e_psionic"]["converted"], 4)
-        self.assertGreaterEqual(s["ad2e_spell"]["converted"], 3)
+        self.assertGreaterEqual(s["ad2e_psionic"]["converted"], 6)
+        self.assertGreaterEqual(s["ad2e_spell"]["converted"], 5)
 
 
 class Contract(unittest.TestCase):
@@ -281,6 +281,22 @@ class Parameters(unittest.TestCase):
                          "needs primitive: paralyzed condition")
         self.assertTrue(c.codex_gap("5e", "dnd5e_item", mtmm, "Wheel of Burning").startswith(
             "source: no saving throw DC stated"))
+
+    def test_corpus_batch_six_rows(self):
+        drow = "FOR2 Drow of the Underdark (2e)"
+        rule, _ = c.compile_entry("ad2e_spell", drow, "Acid Bolt", cost={"slot": 1}, attack=6)
+        (e,) = rule["effects"]
+        self.assertEqual((e["op"], e["dice"], e["damage_kind"], e["ranged"], e["max_range"],
+                          e["accuracy"]), ("profile", "4d4", "acid", True, 600, 6))
+        rule, _ = c.compile_entry("ad2e_spell", drow, "Spellsong", cost={"slot": 1})
+        self.assertEqual(rule["effects"], [{"op": "heal", "value": "1d4+1"}])
+        rule, _ = c.compile_entry("ad2e_psionic", PSI, "Combat Mind")
+        self.assertEqual(rule["time"], "initial")
+        self.assertEqual((rule["effects"][0]["stat"], rule["effects"][0]["value"]), ("initiative", 1))
+        self.assertEqual(c.codex_gap("ad&d 2e", "ad2e_psionic", PSI, "ESP"), "source: no combat effect")
+        self.assertEqual(c.codex_gap("ad&d 2e", "ad2e_spell", "Menzoberranzan Boxed Set (2e)",
+                                     "Cloak of Gaer"),
+                         "needs primitive: contingent healing when hit points fall to 6 or less")
 
     def test_corpus_batch_five_rows(self):
         dd = "Diabolical Designs (5e, 3pp)"

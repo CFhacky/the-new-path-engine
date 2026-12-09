@@ -1,4 +1,4 @@
-"""Exercise all seven read-only table tools through both private GM entry points."""
+"""Exercise all twenty read-only table tools through both private GM entry points."""
 
 import asyncio
 from copy import deepcopy
@@ -12,8 +12,13 @@ import tempfile
 import unittest
 
 import test_gm_table_agency
+import test_gm_table_audit as audit
+import test_gm_table_dispatch as dispatch
+import test_gm_table_forecast as forecast
 import test_gm_table_recovery
 from test_gm_table_equipment import armor_request, budget_request
+from test_gm_table_ledgers import investigation_request, treasury_request
+from test_gm_table_logistics import crew_request, route_request
 from test_gm_table_recovery import audit_request, operation, pause_request, window
 from test_gm_table_review import review_request
 
@@ -41,6 +46,19 @@ def public_test_cases():
         "audit_resource_recovery": (resources, "verified"),
         "review_unsupported_action": (review_request(), "needs_player_choice"),
         "check_player_knowledge": (knowledge.original, "revise_draft"),
+        "trace_dispatch_delivery": (dispatch.dispatch_request(), "traced"),
+        "forecast_cross_lane_clocks": (forecast.clock_request(), "forecast"),
+        "check_office_mandate": (dispatch.office_request(), "authorized"),
+        "check_crew_availability": (crew_request(), "available"),
+        "forecast_route_supply": (route_request(), "feasible"),
+        "audit_treasury_commitments": (treasury_request(), "verified"),
+        "forecast_project_critical_path": (forecast.project_request(), "forecast"),
+        "preview_delegated_order": (dispatch.delegation_request(), "ready"),
+        "preview_world_moves_while_waiting": (forecast.world_moves_request(), "forecast"),
+        "compare_campaign_checkpoints": (audit.checkpoint_request(), "compared"),
+        "build_investigation_evidence_board": (investigation_request(), "assembled"),
+        "preview_ruling_change": (audit.ruling_request(), "preview"),
+        "verify_cross_gm_receipt": (audit.change_request(), "verified_replay"),
     }
 
 
@@ -52,7 +70,8 @@ class TableTransportTests(unittest.TestCase):
             timeout=20,
         )
 
-    def test_cli_displays_all_seven_results(self):
+    def test_cli_displays_all_twenty_results(self):
+        self.assertEqual(len(public_test_cases()), 20)
         for tool, (request, status) in public_test_cases().items():
             with self.subTest(tool=tool):
                 result = self.cli(tool, request)
@@ -96,6 +115,7 @@ class TableTransportTests(unittest.TestCase):
                     tools = {tool.name: tool for tool in (await session.list_tools()).tools}
                     self.assertIn("load_gm_skill", tools)
                     self.assertIn("record_campaign_change", tools)
+                    self.assertEqual(len(public_test_cases()), 20)
                     for tool, (request, status) in public_test_cases().items():
                         with self.subTest(tool=tool):
                             self.assertTrue(tools[tool].annotations.readOnlyHint)
