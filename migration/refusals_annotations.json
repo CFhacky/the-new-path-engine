@@ -33,19 +33,13 @@
    "id": "start-input",
    "match": "^start\\ input\\ \\{what\\}$",
    "scope": "reference failure",
-   "reference": "Encounter creation (start.rs, the start request): roster.start stops here with KeyError, TypeError or AttributeError (a missing key, a value of the wrong kind, an unhashable value), not a ValueError; the port refuses rather than imitate the crash."
+   "reference": "Encounter creation (start.rs, the start request): roster.start stops here with KeyError, TypeError or AttributeError (a missing key, a value of the wrong kind, an unhashable value), not a ValueError; the port refuses rather than imitate the crash. A sustained spell's effects are validated natively (start/effects.rs, the port of abilities.validate_effect) and refuse the same way where the reference crashes."
   },
   {
    "id": "start-value",
    "match": "^start\\ value\\ \\{what\\}$",
    "scope": "input guard",
-   "reference": "Encounter creation (start.rs): a value roster.start accepts but the reference never produces: a non-string team, a seed other than an integer or string, a non-boolean scoped, a non-integer initiative or (with Combat Reflexes) dexterity, an incapacitated trait without an integer own_turns_completed, or a ValueError message that would need Python's repr of text outside Latin-1, Latin Extended-A and General Punctuation."
-  },
-  {
-   "id": "start-sustain-effects",
-   "match": "^start\\ sustain\\ effects$",
-   "scope": "M2 port",
-   "reference": "Encounter creation (start.rs): an actor's sustain entry with effects; roster.py start validates each with abilities.validate_effect, which start.rs does not port. Sustain entries without effects are validated natively."
+   "reference": "Encounter creation (start.rs): a value roster.start accepts but the reference never produces: a non-string team, a seed other than an integer or string, a non-boolean scoped, a non-integer initiative or (with Combat Reflexes) dexterity, an incapacitated trait without an integer own_turns_completed, or a ValueError message that would need Python's repr of text outside Latin-1, Latin Extended-A and General Punctuation, or the order of a Python set of several names (a sustained effect with more than one unknown field: abilities.validate_effect's 'unknown effect fields' message)."
   },
   {
    "id": "actor-keys",

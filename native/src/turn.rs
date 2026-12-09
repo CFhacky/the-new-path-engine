@@ -68,7 +68,7 @@ fn dodge_override(v: &Value) -> bool {
     })
 }
 /// abilities.CREATURE_TYPES: OpenTemple MonsterCategory.cs:3-20.
-const CREATURE_TYPES: &[&str] = &[
+pub(crate) const CREATURE_TYPES: &[&str] = &[
     "aberration", "animal", "beast", "construct", "dragon", "elemental", "fey", "giant", "humanoid",
     "magical_beast", "monstrous_humanoid", "ooze", "outsider", "plant", "shapechanger", "undead", "vermin",
 ];
@@ -431,7 +431,7 @@ fn mod_stat(stat: &str) -> R<()> {
 const SPELL_STATS: &[&str] = &["spell_dc", "spell_penetration"];
 /// abilities.SPELL_TAGS: class of magic, schools, disciplines, subschools
 /// and descriptors.
-const SPELL_TAGS: &[&str] = &[
+pub(crate) const SPELL_TAGS: &[&str] = &[
     "arcane", "divine", "psionic", "abjuration", "conjuration", "divination", "enchantment", "evocation",
     "illusion", "necromancy", "transmutation", "universal", "clairsentience", "metacreativity", "psychokinesis",
     "psychometabolism", "psychoportation", "telepathy", "calling", "creation", "healing", "summoning",
@@ -1702,6 +1702,11 @@ pub fn resolve(mut v: Value) -> Result<Value, String> {
         }
     }
     Ok(reply)
+}
+
+/// abilities.modifier_stat: whether a mod op may name this stat.
+pub(crate) fn modifier_stat(stat: &str) -> bool {
+    mod_stat(stat).is_ok()
 }
 
 /// A distance of math.inf in an event (an opponent on another plane): this

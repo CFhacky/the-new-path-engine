@@ -67,7 +67,7 @@ A checkpoint whose state key format is not this release's "new-path-encounter/1"
 
 Scope: **reference failure**.
 
-Encounter creation (start.rs, the start request): roster.start stops here with KeyError, TypeError or AttributeError (a missing key, a value of the wrong kind, an unhashable value), not a ValueError; the port refuses rather than imitate the crash.
+Encounter creation (start.rs, the start request): roster.start stops here with KeyError, TypeError or AttributeError (a missing key, a value of the wrong kind, an unhashable value), not a ValueError; the port refuses rather than imitate the crash. A sustained spell's effects are validated natively (start/effects.rs, the port of abilities.validate_effect) and refuse the same way where the reference crashes.
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
@@ -77,21 +77,11 @@ Encounter creation (start.rs, the start request): roster.start stops here with K
 
 Scope: **input guard**.
 
-Encounter creation (start.rs): a value roster.start accepts but the reference never produces: a non-string team, a seed other than an integer or string, a non-boolean scoped, a non-integer initiative or (with Combat Reflexes) dexterity, an incapacitated trait without an integer own_turns_completed, or a ValueError message that would need Python's repr of text outside Latin-1, Latin Extended-A and General Punctuation.
+Encounter creation (start.rs): a value roster.start accepts but the reference never produces: a non-string team, a seed other than an integer or string, a non-boolean scoped, a non-integer initiative or (with Combat Reflexes) dexterity, an incapacitated trait without an integer own_turns_completed, or a ValueError message that would need Python's repr of text outside Latin-1, Latin Extended-A and General Punctuation, or the order of a Python set of several names (a sustained effect with more than one unknown field: abilities.validate_effect's 'unknown effect fields' message).
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
 | `start::unported` | `start value {what}` | 1 | no |
-
-### start-sustain-effects
-
-Scope: **M2 port**.
-
-Encounter creation (start.rs): an actor's sustain entry with effects; roster.py start validates each with abilities.validate_effect, which start.rs does not port. Sustain entries without effects are validated natively.
-
-| Function | Reason | Sites | Reached by the grid |
-| --- | --- | --- | --- |
-| `start::actor` | `start sustain effects` | 1 | no |
 
 ### actor-keys
 
@@ -757,9 +747,8 @@ Shapes abilities.py validation rejects before a fight: validate_seconds (a main-
 
 ## Totals
 
-Sites: 310.
+Sites: 309.
 
-- M2 port: 1
 - M2 explicit refusal: 16
 - input guard: 278
 - per value: 5
