@@ -467,5 +467,20 @@ class RustFight(unittest.TestCase):
             self.assertIn(said, done.stderr.decode("utf8"), words)
 
 
+class BreakdownRows(unittest.TestCase):
+    """Every row combat_log.details can print has its counterpart in the Rust
+    page: a row added to the Python log alone would make the two differ."""
+
+    def test_every_details_row_is_in_the_rust_command(self):
+        import re
+        source = (ROOT / "scripts" / "combat_log.py").read_text(encoding="utf8")
+        body = source[source.index("def details("):source.index("def markdown(")]
+        titles = set(re.findall(r'"- ([A-Z][A-Za-z ]+?)[:.] ?', body))
+        self.assertTrue({"To hit", "Damage", "DR bypass", "Aligned dice", "Extra dice", "State"} <= titles, titles)
+        rust = (ROOT / "native" / "src" / "bin" / "fight.rs").read_text(encoding="utf8")
+        rust = rust.replace('("fury", "Fury"), ("crit_table", "Critical table")', "- Fury: - Critical table:")
+        self.assertEqual([t for t in sorted(titles) if f"- {t}" not in rust], [])
+
+
 if __name__ == "__main__":
     unittest.main()

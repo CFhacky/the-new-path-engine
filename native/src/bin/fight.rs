@@ -2274,6 +2274,27 @@ fn details(action: &Action, sheets: Option<&J>) -> Vec<String> {
                     text(extra, "applied")
                 ));
             }
+            if truthy(get("extra_dice")) {
+                // abilities EXTRA_DICE: untyped extra dice, before DR.
+                let extra = get("extra_weapon_damage").filter(|x| truthy(Some(x))).unwrap_or(&Value::Null);
+                let parts: Vec<String> = e["extra_dice"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .map(|d| format!("+{} = {}", text(d, "value"), text(d, "raw")))
+                    .collect();
+                let heals = if truthy(get("drained")) {
+                    format!("; the wielder heals {}", text(e, "drained"))
+                } else {
+                    String::new()
+                };
+                rows.push(format!(
+                    "- Extra dice: {}; {} extra, {} after the DR left{heals}",
+                    parts.join(", "),
+                    text(extra, "raw"),
+                    text(extra, "applied")
+                ));
+            }
             for (key, title) in [("fury", "Fury"), ("crit_table", "Critical table")] {
                 if truthy(get(key)) {
                     rows.push(format!("- {title}: `{}`", json_line(&e[key], true, &[])));
