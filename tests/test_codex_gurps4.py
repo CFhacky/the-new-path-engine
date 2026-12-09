@@ -178,6 +178,23 @@ class Contract(unittest.TestCase):
         rules, receipt = c.compile_gear("Mail, Light")
         self.assertTrue(any("blunt trauma" in o for o in receipt["omitted"]))
 
+    def test_geyser_and_plane_shift(self):
+        """Corpus-translator batch 2: the rows' stated effects, compiled."""
+        rules, receipt = c.compile_spell("Geyser", level=13, yards=2)
+        rule = rules["Geyser"]
+        self.assertEqual((rule["seconds"], rule["fatigue"]), (5, 10))
+        area = rule["effects"][0]["effects"][0]
+        self.assertEqual((area["op"], area["radius"], area["rounds"]), ("area", 3, 1))
+        self.assertNotIn("pulse", area)
+        self.assertEqual(area["effects"][0]["value"], "3d6")
+        self.assertTrue(any("spray" in o for o in receipt["omitted"]))
+        rules, _ = c.compile_spell("Plane Shift", level=12)
+        rule = rules["Plane Shift"]
+        self.assertEqual((rule["seconds"], rule["fatigue"]), (5, 20))
+        move = rule["effects"][0]["effects"][0]
+        self.assertEqual((move["op"], move["boundary"], move["voluntary"]),
+                         ("relocate", "planar", True))
+
     def test_named_verdicts(self):
         from importers.codex_gurps4_lib import translations
         for (family, name), tag in translations.VERDICTS.items():

@@ -167,6 +167,24 @@ class Fight(unittest.TestCase):
             ["arik+psionic-energy-ray"], ["troll"], 0, python=True)
         self.assertIsNotNone(fight.winner(trace, final))
 
+    def test_added_spells_are_cast_by_the_fighters_own_tactics(self):
+        trace, _final, _skipped, _engine = fight.run(
+            ["hobgoblin+5e-spell-acid-arrow"], ["troll"], 0, python=True)
+        self.assertIn("uses Acid Arrow", fight.prose(trace))
+
+    def test_score_changes_a_fighter_cannot_take_are_left_out(self):
+        fight.LEFT_OUT.clear()
+        report, _actor = fight.sheet("arik+prc8-towering-oak", fight.campaign())
+        stats = [e.get("stat") for e in report["rules"]["Towering Oak"]["effects"]]
+        self.assertNotIn("str", stats)
+        self.assertTrue(fight.LEFT_OUT)
+        with self.assertRaises(SystemExit):
+            fight.sheet("hobgoblin+prc8-fist-of-stone", {})
+
+    def test_spells_slower_than_a_round_go_last(self):
+        report, _actor = fight.sheet("hobgoblin+codex-spell-abyssal-army", {})
+        self.assertEqual(report["card"]["policy"][-1], "Abyssal Army")
+
     def test_only_codex_entries_can_be_given(self):
         with self.assertRaises(SystemExit) as caught:
             fight.sheet("owlbear+troll", {})

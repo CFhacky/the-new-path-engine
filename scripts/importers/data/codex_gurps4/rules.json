@@ -1526,6 +1526,64 @@
    "Move 10 in the air"
   ]
  },
+ "gurps_spell|GURPS Magic|Geyser": {
+  "sha256": "2a7c14988a264b9c3895d24514b97decdc09480f22064225ce9971b77d735933",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Geyser",
+  "params": [
+   "level",
+   "yards"
+  ],
+  "sample": {
+   "level": 12,
+   "yards": 1
+  },
+  "limits": {
+   "yards": [
+    1,
+    20
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{5*yards}",
+   "seconds": 5,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "area",
+       "target": "other",
+       "center": "other",
+       "radius": "{max(1, 3*(yards-1))}",
+       "rounds": 1,
+       "effects": [
+        {
+         "op": "energy",
+         "target": "other",
+         "kind": "physical",
+         "value": "3d6"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "those within are pushed out of the area: needs primitive: forced movement",
+   "DX-5 roll to stay afoot: needs primitive: knockdown and footing",
+   "the falling spray: 1d per second in the ring out to double the radius, from two seconds after the start",
+   "the caster takes the damage if he is within the geyser (the engine area strikes enemies only)",
+   "must spring from the earth",
+   "maintenance (2)",
+   "skill -1 per yard of distance to the nearest edge of the area (fold into level)"
+  ]
+ },
  "gurps_spell|GURPS Magic|Hail": {
   "sha256": "9b05239376d8e1d48f8f34cb803b61fb167e6cb01e52b5e83df147a85ec6174e",
   "family": "gurps_spell",
@@ -1995,6 +2053,50 @@
    "cast here on the caster only; the spell protects any subject",
    "one blocking spell per turn: the defender's reaction",
    "fatigue is counted, not limited (no FP pool)"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Plane Shift": {
+  "sha256": "595155c70d997eecac71115fa9b851a0a3da5827527c971717f3874a1fc3c75f",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Plane Shift",
+  "params": [
+   "level"
+  ],
+  "sample": {
+   "level": 12
+  },
+  "limits": {},
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": 20,
+   "seconds": 5,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "relocate",
+       "target": "self",
+       "destination": [
+        0,
+        0,
+        0
+       ],
+       "boundary": "planar",
+       "destination_plane": "the spell's plane",
+       "voluntary": true
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "each plane is its own spell; some planes cost more or carry a skill penalty",
+   "carries what the caster holds, up to Heavy encumbrance",
+   "a one-way trip; no protection from the destination's conditions"
   ]
  },
  "gurps_spell|GURPS Magic|Rain of Ice Daggers": {
