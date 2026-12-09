@@ -199,7 +199,7 @@
   "sha256": "675a7ded03bf395a65ced0d706231952baddfb1e053ec5fa20ab89479691075a"
  },
  "epic_item|Epic Level Handbook|Epic spellcaster": {
-  "gap": "out of combat: epic spell development (Spellcraft for epic spells)",
+  "gap": "no combat effect: epic spell development (Spellcraft for epic spells)",
   "sha256": "0d5709d7d6f635d1bbcdc03c180e924637b0d9bb05b2ac8d7e52da1663987a6a"
  },
  "epic_item|Epic Level Handbook|Epic splendor": {
@@ -235,7 +235,7 @@
   "sha256": "83a3d90b639163c69406fe6c85570ad41e337c7a99728620b71c29da3bc96bd0"
  },
  "epic_item|Epic Level Handbook|Excellent magic": {
-  "gap": "out of combat: experience point costs",
+  "gap": "no combat effect: supplies an epic spell's experience point cost",
   "sha256": "b3cf055a6d6d698f37c295ed16fd28900287be946a40cafb92c895f9f4cc8fc8"
  },
  "epic_item|Epic Level Handbook|Exceptional arrow deflection": {
@@ -652,7 +652,29 @@
   "sha256": "93c8ff10c0b6b2a18c61221a43d5c6239398eb00b89aa18f4deb4b7030e1d960"
  },
  "epic_item|Epic Level Handbook|Warlord's breastplate": {
-  "gap": "armor item (max Dex and check penalty)",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "the +6 mithral breastplate itself (needs primitive: armor item (max Dex and check penalty))",
+   "attracts followers as the Leadership feat (no combat effect)"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Warlord's breastplate": {
+    "effects": [
+     {
+      "bonus": "enhancement",
+      "group": "cx.warlord_s_breastplate.cha",
+      "op": "mod",
+      "stat": "cha",
+      "until": "encounter",
+      "value": 4
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "bb0e273b7cfd8eac7d984a7e3ee5875dc83bf93aea7ad9dfb5c9e6c7c37caf0d"
  },
  "epic_item|Epic Level Handbook|Weaponbreaking": {
@@ -767,7 +789,7 @@
   "sha256": "a0cd44221644afb45c6688b761c933a2606c4f1275c1947fc354a67e56007ce5"
  },
  "magic_item|Arms and Equipment Guide|Armor of Weapon Creation": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: weapons formed by an item",
   "sha256": "f8c9f53379ec9aaac20d76d11b5afe7c1e9d52d31a59f9076e8b569ab338cbe4"
  },
  "magic_item|Arms and Equipment Guide|Arrow Catching": {
@@ -1066,7 +1088,7 @@
   "sha256": "4870b42c56f7ac8fbaf8ec49073141e05257d12e869f9ca59dff81a32ccd67cc"
  },
  "magic_item|Arms and Equipment Guide|Bale Eye": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "spell Emotion: no converted spell record; needs primitive: save bonus against a descriptor (fear)",
   "sha256": "7b78bd632a34b6616a60e9a1d162c7f583ae0ec06e9ffff95bf206783f426f45"
  },
  "magic_item|Arms and Equipment Guide|Balor’s Sword of Flame": {
@@ -2062,7 +2084,7 @@
   "sha256": "9acb1669ab543db15e0dfbbe023070279cbbd2ce028bad00dd4d2239b6b37a44"
  },
  "magic_item|Arms and Equipment Guide|Clasp of the Elder": {
-  "gap": "needs converter: item effects besides its skill bonus (if)",
+  "gap": "needs primitive: bonus conditional on the wearer's race (dwarf)",
   "sha256": "309b96b2bdcebfe4b6419becc87a098276d83dda34bea9d00d9b082ccfd72082"
  },
  "magic_item|Arms and Equipment Guide|Claws of the Leopard": {
@@ -2578,7 +2600,7 @@
   "sha256": "2fd330cf3f03013682abcd5e7fd060f3e5f6ea885084c2bb4d0e68b29d70896f"
  },
  "magic_item|Arms and Equipment Guide|Disarmor": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: disarm attempt with a stated bonus as a reaction to a melee hit",
   "sha256": "4c94378aae967051ac160e0ee1da958647de558a35d5900e3c9244a1ce99f87f"
  },
  "magic_item|Arms and Equipment Guide|Distracting": {
@@ -3340,7 +3362,7 @@
   "sha256": "7150026fb0d548a657490660c37a49c9d476a1fefeee2ced70e22922959a293f"
  },
  "magic_item|Arms and Equipment Guide|Gazebane": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: gaze attacks",
   "sha256": "cc097670a3db483a6dc87d8620203da61f45e69ede0223046286aef4d5aba094"
  },
  "magic_item|Arms and Equipment Guide|Ghost Hands": {
@@ -3426,7 +3448,7 @@
   "sha256": "05faf0d7a645f82d31d02b1efccdf67b7623dd5754337d2e207bd22b1453603a"
  },
  "magic_item|Arms and Equipment Guide|Glory": {
-  "gap": "source: no listed staff spell converts",
+  "gap": "needs converter: no listed spell converts (Searing Light: physical damage from a spell; Holy Smite: damage over a duration; Sunbeam: line area)",
   "sha256": "4244681e10408d6bf6ccb4f2040db8f5acda83b949ff847f9a88f0f942ca7b4f"
  },
  "magic_item|Arms and Equipment Guide|Gloves of Brachiation": {
@@ -3510,7 +3532,7 @@
   "sha256": "819a264ad44e06e337dc21d84d8f2916d26147f301771855ff4203a2e66f9b3f"
  },
  "magic_item|Arms and Equipment Guide|Goblin Lord": {
-  "gap": "source: no listed staff spell converts",
+  "gap": "needs converter: no listed spell converts (Protection from Law, Confusion, Unholy Blight); needs primitive: bonus conditional on the wielder's race",
   "sha256": "0d28e7699f8fc8d7b32dca5468cc483b6cfeeb8212bc8b571cf73c13d04e8f35"
  },
  "magic_item|Arms and Equipment Guide|Goggles of Day": {
@@ -4670,7 +4692,7 @@
   "sha256": "0b629bba4d509bb1f0b8cd91d78f1889bb24153d2425c579f21852d71a1d0eca"
  },
  "magic_item|Arms and Equipment Guide|Madness": {
-  "gap": "source: no listed staff spell converts",
+  "gap": "needs primitive: confused condition (random action, confusion, insanity); spell Weird: effect only in description",
   "sha256": "0892efab2d17a2461a2c4b16ffd137157c7a43ad82b6ab34569b4e992578a41a"
  },
  "magic_item|Arms and Equipment Guide|Magebane Manacles": {
@@ -5048,7 +5070,29 @@
   "sha256": "2a1a30f07e55c45742e248804f0cb070ba111d16e9b75f68cbb937b3eef6ae0d"
  },
  "magic_item|Arms and Equipment Guide|Pelt of Animal Senses": {
-  "gap": "needs converter: item effects besides its skill bonus (vision)",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "low-light vision and scent (senses on the sheet)",
+   "animals' reactions (no combat rule)"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Pelt of Animal Senses": {
+    "effects": [
+     {
+      "bonus": "circumstance",
+      "group": "cx.pelt_of_animal_senses.skill.listen",
+      "op": "mod",
+      "stat": "skill.listen",
+      "until": "encounter",
+      "value": 2
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "c3320ae4820af9c031701a0ed6ff4a7152ebd1fa842105e91fb311ff87479f5d"
  },
  "magic_item|Arms and Equipment Guide|Phylactery of Change": {
@@ -5109,7 +5153,7 @@
   "sha256": "09595664c951cefabe6e25f9c7ef23caca2494ff87e3f0a9664fa2e53c4fbd97"
  },
  "magic_item|Arms and Equipment Guide|Plantbane": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "spell Antiplant Shell: needs primitive: barrier against a creature type",
   "sha256": "f96e319de33dfe34f7f897da673e000260d5d4e006b9e3176fe0fb65d918b4ae"
  },
  "magic_item|Arms and Equipment Guide|Porcupine Elixir": {
@@ -6186,11 +6230,11 @@
   "sha256": "cd102c2634f5fdb68ad12a0933e0c45a42dbc7fb1362dc90251f9ec57adf0628"
  },
  "magic_item|Arms and Equipment Guide|Spider": {
-  "gap": "source: no listed staff spell converts",
+  "gap": "needs converter: no listed spell converts (Spider Climb: speed modifier; Web, Poison, Insect Plague: effect only in description; Summon Swarm: uncontrolled swarm)",
   "sha256": "026cdca79c50b682c112ea879e73c19822b8688f756c721e7a94899cf2264797"
  },
  "magic_item|Arms and Equipment Guide|Spider Shield": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: an item that becomes a creature until slain (no stated duration)",
   "sha256": "66ae9ec6fcc27fe8a9cb4dbaf2435492d562ffc62f83f9d9fd3b9ac282d421a0"
  },
  "magic_item|Arms and Equipment Guide|Spider's Nest Bullet": {
@@ -6437,7 +6481,7 @@
   "sha256": "0d8c60886f96e5da7114d2505361566847bd5e967d19c8546825f82ddd72034f"
  },
  "magic_item|Arms and Equipment Guide|Stonecunning": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: armor item (max Dex and check penalty); stonecunning, stone shape and stone tell have no combat effect",
   "sha256": "80c77520fe17b4fd3e1f9e46ef7cccb19133fe7e947e65f30063bae2c3cc29dc"
  },
  "magic_item|Arms and Equipment Guide|Stove of Everlasting Flame": {
@@ -6484,7 +6528,7 @@
   "sha256": "7bd2cb1c81a61b7f98e34c44d5f250bc61ffe0be3a045cd53e851ccffa3dc760"
  },
  "magic_item|Arms and Equipment Guide|Stylus of the Masterful Hand": {
-  "gap": "needs converter: item effects besides its skill bonus (command)",
+  "gap": "no combat effect: Forgery checks",
   "sha256": "d888a4a5b4fb667f36bc193a9f891c6edd64a4c009357ff4cecb334fb455fff4"
  },
  "magic_item|Arms and Equipment Guide|Summoning Arrow": {
@@ -7515,7 +7559,7 @@
   "sha256": "90ff4a48d754d8b589b64769dbc90056d72bdf4b4b33c562890a98e9a5d63793"
  },
  "magic_item|Dungeon Master's Guide v3.5|A more specific example": {
-  "gap": "source: example text of the rod of absorption, not an item",
+  "gap": "source: no combat rule in the text (worked example of the rod of absorption, not an item)",
   "sha256": "173a565103327ef4e878c284d403d60ea320393ce47687a994e5ae9d2eb96884"
  },
  "magic_item|Dungeon Master's Guide v3.5|Abjuration": {
@@ -7523,7 +7567,7 @@
   "sha256": "337900edd26673e7144c70b3505a0994fec69c4a0436c46721bdfe4a6ebd954f"
  },
  "magic_item|Dungeon Master's Guide v3.5|Absorbing Shield": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: armor item (max Dex and check penalty); disintegrates objects only",
   "sha256": "fc2be254bf6806521f0848790ece947f852ba75ee1bca04778509dbe1225db42"
  },
  "magic_item|Dungeon Master's Guide v3.5|Absorption": {
@@ -7584,11 +7628,11 @@
   "sha256": "7c3feef358b22293b9ad0d49d6c3304d351de86a9eb5cc14e772bfc202253430"
  },
  "magic_item|Dungeon Master's Guide v3.5|Armor of Arrow Attraction": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: AC modifier against ranged attacks only",
   "sha256": "de66e6582edbf7769344b7c2152997c2ec58ac2029e50fe71687d9d809e9c088"
  },
  "magic_item|Dungeon Master's Guide v3.5|Armor of Rage": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: modifier to enemies' attack rolls against the wearer",
   "sha256": "ce07d7738867b40e0ee5b2f0fc8dcbf88b9bf1e4c72946f50f6a6aa591976da5"
  },
  "magic_item|Dungeon Master's Guide v3.5|Bag of Devouring": {
@@ -7600,7 +7644,7 @@
   "sha256": "4f19c5996ca070aa88884a35f9b9de8d6a27062fc45b4ab27ef401211acd7f44"
  },
  "magic_item|Dungeon Master's Guide v3.5|Banded Mail of Luck": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: forcing a reroll of an attack roll made against the wearer",
   "sha256": "9fae15dd93b2523c41c3003f66facbcac79fae5a983f5e5d790babf1b61e8445"
  },
  "magic_item|Dungeon Master's Guide v3.5|Bead of Force": {
@@ -7680,7 +7724,95 @@
   "sha256": "e6923d3c33c19e7ba90ccaa66e7adf4b321b1c94de210501346f850044eb3b95"
  },
  "magic_item|Dungeon Master's Guide v3.5|Breastplate of Command": {
-  "gap": "armor item (max Dex and check penalty)",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "the +2 breastplate itself (needs primitive: armor item (max Dex and check penalty))",
+   "turning checks and Leadership score (no combat effect)",
+   "friendly troops within 360 feet braver (no rule stated)",
+   "the wearer cannot hide"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Breastplate of Command": {
+    "effects": [
+     {
+      "bonus": "competence",
+      "group": "cx.breastplate_of_command.check.cha",
+      "op": "mod",
+      "stat": "check.cha",
+      "until": "encounter",
+      "value": 2
+     },
+     {
+      "bonus": "competence",
+      "group": "cx.breastplate_of_command.skill.bluff",
+      "op": "mod",
+      "stat": "skill.bluff",
+      "until": "encounter",
+      "value": 2
+     },
+     {
+      "bonus": "competence",
+      "group": "cx.breastplate_of_command.skill.diplomacy",
+      "op": "mod",
+      "stat": "skill.diplomacy",
+      "until": "encounter",
+      "value": 2
+     },
+     {
+      "bonus": "competence",
+      "group": "cx.breastplate_of_command.skill.disguise",
+      "op": "mod",
+      "stat": "skill.disguise",
+      "until": "encounter",
+      "value": 2
+     },
+     {
+      "bonus": "competence",
+      "group": "cx.breastplate_of_command.skill.gather_information",
+      "op": "mod",
+      "stat": "skill.gather_information",
+      "until": "encounter",
+      "value": 2
+     },
+     {
+      "bonus": "competence",
+      "group": "cx.breastplate_of_command.skill.handle_animal",
+      "op": "mod",
+      "stat": "skill.handle_animal",
+      "until": "encounter",
+      "value": 2
+     },
+     {
+      "bonus": "competence",
+      "group": "cx.breastplate_of_command.skill.intimidate",
+      "op": "mod",
+      "stat": "skill.intimidate",
+      "until": "encounter",
+      "value": 2
+     },
+     {
+      "bonus": "competence",
+      "group": "cx.breastplate_of_command.skill.perform",
+      "op": "mod",
+      "stat": "skill.perform",
+      "until": "encounter",
+      "value": 2
+     },
+     {
+      "bonus": "competence",
+      "group": "cx.breastplate_of_command.skill.use_magic_device",
+      "op": "mod",
+      "stat": "skill.use_magic_device",
+      "until": "encounter",
+      "value": 2
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "2c763db4d6f10593e6a78b9665e839c16486cbc68498c54ea697a1e56878afdc"
  },
  "magic_item|Dungeon Master's Guide v3.5|Bronze Griffon": {
@@ -7708,7 +7840,7 @@
   "sha256": "61aa787674a9a87a62a3b27e16683a3e5415738cd094fae03aef669e6f9a5402"
  },
  "magic_item|Dungeon Master's Guide v3.5|Caster’s Shield": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: armor item (max Dex and check penalty)",
   "sha256": "a0b4972cc97476f5e4c9f4692837fad13993647e60207a3a336bae05677293d5"
  },
  "magic_item|Dungeon Master's Guide v3.5|Chaos Diamond": {
@@ -7716,7 +7848,7 @@
   "sha256": "9114f1cc818d0f0a2f15e61e7fe2e499af20498f839c47a90a91ed6c516d4ece"
  },
  "magic_item|Dungeon Master's Guide v3.5|Charming": {
-  "gap": "source: no listed staff spell converts",
+  "gap": "needs primitive: compulsion (charm person, charm monster)",
   "sha256": "0ec492e57930f63d2166b45fb2c46d9e650035f418c04bd49b86cb487ee4d2a8"
  },
  "magic_item|Dungeon Master's Guide v3.5|Chime of Opening": {
@@ -7821,7 +7953,7 @@
   "sha256": "bcc803438bb113192b4d16f6e9fb377b02ecc04f5a3a4195b2366c141653de62"
  },
  "magic_item|Dungeon Master's Guide v3.5|Conjuration": {
-  "gap": "source: no listed staff spell converts",
+  "gap": "needs converter: no listed spell converts (Stinking Cloud, Cloudkill: effect only in description; Summon Monster VI: summoning record reads instantaneous)",
   "sha256": "20bf48844b5e04d0db005d6f4faa729380d9cdb234febcef5eda3a79878b1941"
  },
  "magic_item|Dungeon Master's Guide v3.5|Counterspells": {
@@ -7994,7 +8126,7 @@
   "sha256": "dd42a739a379880b9caf55b299f1234c6ffb3d19ea02552cf7fbbd103b8514a2"
  },
  "magic_item|Dungeon Master's Guide v3.5|Earth and Stone": {
-  "gap": "source: no listed staff spell converts",
+  "gap": "no combat effect: utility (passwall, move earth)",
   "sha256": "0200a3c15a5857d10a5f115d99332145adb0fe88820c6a4ef5578820171fcf93"
  },
  "magic_item|Dungeon Master's Guide v3.5|Efreeti Bottle": {
@@ -8065,7 +8197,62 @@
   "sha256": "fbe6702122eb706963319d795acfc788792ef78ca1ddc40981182de783d39663"
  },
  "magic_item|Dungeon Master's Guide v3.5|Enchantment": {
-  "gap": "source: no listed staff spell converts",
+  "caster_level": 13,
+  "derive": {
+   "dc_hideous_laughter": [
+    "ability",
+    11
+   ]
+  },
+  "kind": "staff",
+  "omitted": [
+   "spell names checked against the alternate DMG scan",
+   "Sleep (buff on an ally at range)",
+   "Suggestion (source: effect only in description)",
+   "Crushing despair (buff on an ally at range)",
+   "Mind fog (buff on an ally at range)",
+   "staff charges: 50 (DMG staff rule); the sheet tracks recharging",
+   "activating a staff provokes attacks of opportunity (the engine's provoking-magic rule needs casting data a staff does not have)"
+  ],
+  "params": {
+   "ability": 3
+  },
+  "pools": {
+   "cx_enchantment": {
+    "max": 50,
+    "reset": "manual"
+   }
+  },
+  "rules": {
+   "Hideous Laughter": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_enchantment": 1
+    },
+    "effects": [
+     {
+      "cl": 13,
+      "dc": "$dc_hideous_laughter",
+      "group": "codex.hideous_laughter.skip",
+      "op": "mod",
+      "save": "will",
+      "spell": [
+       "enchantment",
+       "compulsion",
+       "mind_affecting"
+      ],
+      "sr": true,
+      "stat": "skip",
+      "target": "other",
+      "turns": 13,
+      "until": "end",
+      "value": 1
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "c4916f01c92262e59c087f7e290f72d46402b19dbdfb7c7240aaa525a5b2cf77"
  },
  "magic_item|Dungeon Master's Guide v3.5|Enemy Detection": {
@@ -8178,7 +8365,83 @@
   "sha256": "9c8fa8ac511681ed06764e328daea50fa072fd4e55074e209135ae4753c7e622"
  },
  "magic_item|Dungeon Master's Guide v3.5|Fire": {
-  "gap": "source: no listed staff spell converts",
+  "caster_level": 8,
+  "derive": {
+   "dc_burning_hands": [
+    "ability",
+    11
+   ],
+   "dc_fireball": [
+    "ability",
+    13
+   ]
+  },
+  "kind": "staff",
+  "omitted": [
+   "spell list repaired from the alternate DMG scan (the Codex scan reads one spell, '41 charge')",
+   "Wall of fire (source: effect only in description)",
+   "staff charges: 50 (DMG staff rule); the sheet tracks recharging",
+   "activating a staff provokes attacks of opportunity (the engine's provoking-magic rule needs casting data a staff does not have)"
+  ],
+  "params": {
+   "ability": 3
+  },
+  "pools": {
+   "cx_fire": {
+    "max": 50,
+    "reset": "manual"
+   }
+  },
+  "rules": {
+   "Burning Hands": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_fire": 1
+    },
+    "effects": [
+     {
+      "cl": 8,
+      "cone": 15,
+      "dc": "$dc_burning_hands",
+      "half": true,
+      "kind": "fire",
+      "op": "energy",
+      "save": "ref",
+      "sr": true,
+      "target": "other",
+      "value": "5d4"
+     }
+    ],
+    "manual": true,
+    "needs_sight": true,
+    "time": "main"
+   },
+   "Fireball": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_fire": 1
+    },
+    "effects": [
+     {
+      "center": "other",
+      "cl": 8,
+      "dc": "$dc_fireball",
+      "half": true,
+      "kind": "fire",
+      "max_range": 720,
+      "op": "energy",
+      "radius": 20,
+      "save": "ref",
+      "sr": true,
+      "target": "other",
+      "value": "8d6"
+     }
+    ],
+    "manual": true,
+    "needs_sight": true,
+    "time": "main"
+   }
+  },
   "sha256": "72a897767b5b35a1965358ad7b594495848e33b50becb3e5b8e78600eb910449"
  },
  "magic_item|Dungeon Master's Guide v3.5|Flailing": {
@@ -8520,11 +8783,106 @@
   "sha256": "88b5afa38ecc2969e3928e13e6591a3eae902b193de1cd77fb1478f72688b4b5"
  },
  "magic_item|Dungeon Master's Guide v3.5|Illumination": {
-  "gap": "source: no listed staff spell converts",
+  "caster_level": 15,
+  "derive": {
+   "dc_flare": [
+    "ability",
+    10
+   ]
+  },
+  "kind": "staff",
+  "omitted": [
+   "caster level 15th and the spell list from the alternate DMG scan (the Codex scan reads 'CL 5th')",
+   "Dancing lights (source: effect only in description)",
+   "Daylight (source: effect only in description)",
+   "Sunburst (physical damage from a spell)",
+   "staff charges: 50 (DMG staff rule); the sheet tracks recharging",
+   "activating a staff provokes attacks of opportunity (the engine's provoking-magic rule needs casting data a staff does not have)"
+  ],
+  "params": {
+   "ability": 3
+  },
+  "pools": {
+   "cx_illumination": {
+    "max": 50,
+    "reset": "manual"
+   }
+  },
+  "rules": {
+   "Flare": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_illumination": 1
+    },
+    "effects": [
+     {
+      "cl": 15,
+      "dc": "$dc_flare",
+      "except": {
+       "types": [
+        "ooze"
+       ]
+      },
+      "group": "prc8.flare.accuracy",
+      "op": "mod",
+      "save": "fort",
+      "sr": true,
+      "stat": "accuracy",
+      "target": "other",
+      "turns": 10,
+      "until": "end",
+      "value": -1
+     }
+    ],
+    "manual": true,
+    "needs_sight": true,
+    "time": "main"
+   }
+  },
   "sha256": "e04cc0da7b8d95ef3a6e66ab88fcfd28e2b5ffb396ee094516b394e6aa65e0eb"
  },
  "magic_item|Dungeon Master's Guide v3.5|Illusion": {
-  "gap": "source: no listed staff spell converts",
+  "caster_level": 13,
+  "derive": {},
+  "kind": "staff",
+  "omitted": [
+   "spell names and charges checked against the alternate DMG scan",
+   "Mirror image (buff without changes)",
+   "Major image (source: effect only in description)",
+   "Rainbow pattern (damage over a duration)",
+   "Persistent image (source: effect only in description)",
+   "Mislead (source: effect only in description)",
+   "staff charges: 50 (DMG staff rule); the sheet tracks recharging",
+   "activating a staff provokes attacks of opportunity (the engine's provoking-magic rule needs casting data a staff does not have)"
+  ],
+  "params": {},
+  "pools": {
+   "cx_illusion": {
+    "max": 50,
+    "reset": "manual"
+   }
+  },
+  "rules": {
+   "Disguise Self": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_illusion": 1
+    },
+    "effects": [
+     {
+      "bonus": "competence",
+      "group": "d35e.disguise self.skill.disguise",
+      "op": "mod",
+      "stat": "skill.disguise",
+      "turns": 1300,
+      "until": "end",
+      "value": 10
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "d5f49f7bd5a0bd8879a7f80a3074ef28891e5220ea571b5044d6c9a4341a1545"
  },
  "magic_item|Dungeon Master's Guide v3.5|Immovable Rod": {
@@ -9140,7 +9498,7 @@
   "sha256": "a6b0b2c0d1b0b7443baffe3a7d44b4fbc2157a3e3b135295a935cfd7963084d8"
  },
  "magic_item|Dungeon Master's Guide v3.5|Necromancy": {
-  "gap": "source: no listed staff spell converts",
+  "gap": "needs converter: no listed spell converts (Cause Fear, Ghoul Touch, Halt Undead, Waves of Fatigue, Circle of Death: effect only in description or ally buff; Enervation: negative levels)",
   "sha256": "4386599deb1a04737e82417bf836a228e9eab550c3a7bcce4ace4495dacf74f9"
  },
  "magic_item|Dungeon Master's Guide v3.5|Negation": {
@@ -9160,7 +9518,7 @@
   "sha256": "a1d398c9957fbc47e49612abe8d4fa3eada600766e6fa2d515b40700bc89feb0"
  },
  "magic_item|Dungeon Master's Guide v3.5|Passage": {
-  "gap": "source: no listed staff spell converts",
+  "gap": "spell Dimension Door: needs primitive: teleportation",
   "sha256": "3f502ffe95b7ccc221eed8f83bf3bd07d588002d169636c0f6d3c521f86c2182"
  },
  "magic_item|Dungeon Master's Guide v3.5|Pearl of Power": {
@@ -9371,7 +9729,7 @@
   "sha256": "a7a60591a14b3ca303be4ca2d6dd9a75c5c9dddb813bcfbd725eaea0c1ee6b58"
  },
  "magic_item|Dungeon Master's Guide v3.5|Regeneration": {
-  "gap": "out of combat: hourly natural healing",
+  "gap": "no combat effect: hourly natural healing and limb regrowth",
   "sha256": "d2520b0ab4f0293bd3017498d9e39fec4cb1121d8a5e2fc5bd56e3ec37cecd2e"
  },
  "magic_item|Dungeon Master's Guide v3.5|Ring Gates": {
@@ -9689,7 +10047,7 @@
   "sha256": "8cb6e6f922a3aa8131df6b5b6c3175d19175880329cd159c5a0852eecb7faa41"
  },
  "magic_item|Dungeon Master's Guide v3.5|Swarming Insects": {
-  "gap": "source: no listed staff spell converts",
+  "gap": "needs converter: no listed spell converts (Summon Swarm: uncontrolled swarm; Insect Plague: effect only in description)",
   "sha256": "07999e434586105ef4b92353595069a66654623eb4145cf370a2b668c0713277"
  },
  "magic_item|Dungeon Master's Guide v3.5|Swimming, Improved": {
@@ -10131,7 +10489,7 @@
   "sha256": "e360610c9f11c8cc897dc2216ea11a670761a17de1a71e3f90ec28145acdbee0"
  },
  "magic_item|Magic Item Compendium|Acidic": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: damage each round to a creature grappling the wearer",
   "sha256": "55c35e27c09dc6914f5f3fa4801711f5b6c879ed1944b595d735b97338c7a81f"
  },
  "magic_item|Magic Item Compendium|Acidic Burst": {
@@ -10353,7 +10711,7 @@
   "sha256": "03d73eb6b6386bc69771972e8ecf538bd18f3a95d541d9ebca7584dd62b5a1f4"
  },
  "magic_item|Magic Item Compendium|Anchoring": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: ability check modifier against bull rush, overrun and trip only",
   "sha256": "1cd379ebb4f63a503b1723683046113be8bbace0b7e725a7ae17778f06d34ba5"
  },
  "magic_item|Magic Item Compendium|Anchoring, Greater": {
@@ -10377,7 +10735,7 @@
   "sha256": "3070da584cfaf22a88de0ec512ede6e6cae5345e9274ad8ac2e2dfc3c9150eb2"
  },
  "magic_item|Magic Item Compendium|Aporter": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "spell Dimension Door: needs primitive: teleportation",
   "sha256": "78672fcb44babfb34fff157bad85deeebac34748134fd8db3dad3865b41a193f"
  },
  "magic_item|Magic Item Compendium|Aquan": {
@@ -10417,7 +10775,7 @@
   "sha256": "9663d7c22ff42294fa62261b9d539d9fbf409a5238097153e521776085bffb64"
  },
  "magic_item|Magic Item Compendium|Armor Of The Fallen Leaves": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: armor item (max Dex and check penalty); relic power (divine connection)",
   "sha256": "adcfccdd0e03f77658982354700da307d209f4257a88ae040167a564866f85be"
  },
  "magic_item|Magic Item Compendium|Aroma Of Curdled Death": {
@@ -10478,7 +10836,7 @@
   "sha256": "3d9c535702ef14d816dfaf6063817245d6def681ff71f2979f091da3efee0fd4"
  },
  "magic_item|Magic Item Compendium|Averter": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: compulsion (aversion: creatures keep 30 feet away)",
   "sha256": "45c73effa1c2d17044151628c5694656c0e1c64230cec9add2d48e0069047f75"
  },
  "magic_item|Magic Item Compendium|Axe Of Ancestral Virtue": {
@@ -10558,7 +10916,7 @@
   "sha256": "c9114bd151328056ae5b7f7ae7d9d3dbde174fe3d899f1f6fc39c071e52d788a"
  },
  "magic_item|Magic Item Compendium|Axeblock": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "damage reduction 5/bludgeoning or piercing (DR bypass awaits an owner ruling)",
   "sha256": "e78cc80720c12c15a1c87279e08610d76ab1eb831828114cb2c8778a038a96e4"
  },
  "magic_item|Magic Item Compendium|Badge Of The Svirfneblin": {
@@ -10688,7 +11046,7 @@
   "sha256": "617aded1238e60ecccbef4dccf563dccb115a8a177341a2728081af5d4767e13"
  },
  "magic_item|Magic Item Compendium|Bane Blind": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: invisibility against one creature type",
   "sha256": "4f541869be1ab3810aa848e9aa335c78298aedd28f621872dd503360497185d3"
  },
  "magic_item|Magic Item Compendium|Banishing": {
@@ -10704,7 +11062,7 @@
   "sha256": "2eeaabb8db48254c28b64626533b5400ab2743445593e2f10a01dec76cdfe252"
  },
  "magic_item|Magic Item Compendium|Barricade Buckler": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: wall (persistent area of effect)",
   "sha256": "de39be423b87246e5bc9d346d9dd0a51e38deb2f8d21c39b05136af18c332ff3"
  },
  "magic_item|Magic Item Compendium|Battle Bridle": {
@@ -10716,7 +11074,7 @@
   "sha256": "d0dedd19a64a2f06a454ca110ba6f139222499f076f893a50d817227f3cb4dd9"
  },
  "magic_item|Magic Item Compendium|Beastskin": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "no combat effect: armor keeps its form through wild shape",
   "sha256": "bcec4f144e3f09b59705c445d3b03b8ded2b4c3663da4b80894f0b3c03eda8b8"
  },
  "magic_item|Magic Item Compendium|Beetle Elixir": {
@@ -10928,7 +11286,7 @@
   "sha256": "8a8058cf9236c42810ce1923427290c0a6dae712a34e023c7ed4d2db9c060d87"
  },
  "magic_item|Magic Item Compendium|Blinking": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "spell Blink: needs primitive: blink (ethereal flicker)",
   "sha256": "bbaa2891e01673271a2a25a70edfe651119208e5f6ba645287480ed2e2b841c3"
  },
  "magic_item|Magic Item Compendium|Blood Claw Choker": {
@@ -11191,7 +11549,43 @@
   "sha256": "6e2c8fc1a6ea0aa84a33e4283bf0650a2454838567144424beb6eb2c08ee04d6"
  },
  "magic_item|Magic Item Compendium|Bracers Of Dawn": {
-  "gap": "spell Searing Light: no converted spell record",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [
+   "searing light at caster level 6th: 3d8 ranged touch, medium range 160 feet (the spell's numbers; the text says 'as the spell')",
+   "searing light's extra damage to undead and light-sensitive creatures",
+   "the lantern beam (illumination)"
+  ],
+  "params": {
+   "ranged_touch_attack": 3
+  },
+  "pools": {
+   "cx_bracers_of_dawn": {
+    "max": 4,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Searing Light": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_bracers_of_dawn": 1
+    },
+    "effects": [
+     {
+      "accuracy": "$ranged_touch_attack",
+      "dice": "3d8",
+      "fury": false,
+      "max_range": 160,
+      "op": "profile",
+      "ranged": true,
+      "touch": true
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "16e3880cb053f37e8bb035e72c412c7b0d3334faebb198d9be0646be5f1a891c"
  },
  "magic_item|Magic Item Compendium|Bracers Of Great Collision": {
@@ -11249,7 +11643,30 @@
   "sha256": "96cc29fb63bf85706c1a1ef30bcfb1a5b4d825719c2fa8cc28fe32cff273d96c"
  },
  "magic_item|Magic Item Compendium|Breastplate Of Terror": {
-  "gap": "armor item (max Dex and check penalty)",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "the +1 adamantine breastplate itself (needs primitive: armor item (max Dex and check penalty))",
+   "the DR stacks only with class-feature DR (the engine adds every active DR)",
+   "frightening a foe that just damaged you in melee, 1/day (needs primitive: fear conditions (panicked, frightened, shaken))",
+   "armor of the watching master set benefits"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Breastplate Of Terror": {
+    "effects": [
+     {
+      "group": "cx.breastplate_of_terror.dr",
+      "op": "mod",
+      "stat": "dr",
+      "until": "encounter",
+      "value": 2
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "22433fa43e0dc7c30c166cc983927907dd364689a026dc0859882da6d15dc747"
  },
  "magic_item|Magic Item Compendium|Brooch Of Avoidance": {
@@ -11289,7 +11706,7 @@
   "sha256": "8677e73ec3aff448b5867b9e66977b1853f523e5ed8789d89c147c0db9524a3c"
  },
  "magic_item|Magic Item Compendium|Called": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "no combat effect: calls the armor or shield to the wearer",
   "sha256": "046eb5347397c878ff201f77b8eab720833f2dee0d3a8af4822d581d1c640658"
  },
  "magic_item|Magic Item Compendium|Camouflage Paint": {
@@ -11745,7 +12162,7 @@
   "sha256": "9b5f97e7346f657d1da179ad316ce6454a3012d3946702db337cbde9266f1872"
  },
  "magic_item|Magic Item Compendium|Crystal Of Alacrity": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: speed modifier",
   "sha256": "af372156a3b91135bf4132fc34dc0b80cb59635833a8b650b4a77e6dda57a46b"
  },
  "magic_item|Magic Item Compendium|Crystal Of Aquatic Action": {
@@ -11923,7 +12340,7 @@
   "sha256": "040df672246e3b413faec3d34d97a1ff5394503d3ae6dd392590e19e3b9d40b7"
  },
  "magic_item|Magic Item Compendium|Daylight": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "no combat effect: illumination",
   "sha256": "8ca998152f803712fbe1d5f7db6bfbf82910fd6d75f47b1867cd2c461d9d028a"
  },
  "magic_item|Magic Item Compendium|Deadly Precision": {
@@ -11970,7 +12387,7 @@
   "sha256": "b19eb95bf7503439fdf685451abead272254997f6a0bcff155fb7baa09922f41"
  },
  "magic_item|Magic Item Compendium|Death Ward": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: immunity to death and negative energy effects",
   "sha256": "dd1b72a766f8e0c9d832f2925e5a38083cbe157b73bcf99012106352e2ac0aba"
  },
  "magic_item|Magic Item Compendium|Deathguardian Bracers": {
@@ -11982,7 +12399,7 @@
   "sha256": "1ca2a1ae9e7aea9c18729620aec7911c9bc97a98f14cd58173baede95a2dc68c"
  },
  "magic_item|Magic Item Compendium|Deepdweller": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "no combat effect: underwater breathing, speech and vision",
   "sha256": "0f7d5af3b18d8cfcc9428e9b52e3c8f2be6f8ea9165c125d5762b4b96f3e5eee"
  },
  "magic_item|Magic Item Compendium|Defensive Surge": {
@@ -12131,7 +12548,7 @@
   "sha256": "29af975d3fb7124e07b0fe4685243b8775d9174e068ae32af1d6b5422552b3e5"
  },
  "magic_item|Magic Item Compendium|Dragonrider Armor": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: energy resistance modifier",
   "sha256": "e8cf3af93f70c78b9aad66429aaef7961339a4be568173009158104230fe0489"
  },
  "magic_item|Magic Item Compendium|Dragonscale Cloak": {
@@ -12202,19 +12619,19 @@
   "sha256": "264c98ae7f540e18513a956603c8bd65b5c2e6ff2273b65f15f633324c910bfa"
  },
  "magic_item|Magic Item Compendium|Earthplate Armor": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "spell Stoneskin: damage reduction 10/adamantine (DR bypass awaits an owner ruling)",
   "sha256": "6d964340f166f12f19e87224610f8f97178b8e38c058e5523025231a2bb4ae75"
  },
  "magic_item|Magic Item Compendium|Easy Travel": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "no combat effect: carrying load and overland march",
   "sha256": "1163d6cc345ce8019f4d9e0d608bbd7fd0fdb1ca59ead2be29dbc89898db55c5"
  },
  "magic_item|Magic Item Compendium|Ectoplasmic Feedback": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: damage to a creature that strikes the wearer (incorporeal touch attacks only)",
   "sha256": "c5177bc40f2effbeed059e17197d422d948eaab323cef7e81ebb7b91685da68a"
  },
  "magic_item|Magic Item Compendium|Ectoplasmic Wall": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: wall (persistent area of effect)",
   "sha256": "1472577ebed8e26be6ba7d28cfe0c9bddcb2c794731686277447158f5facd95e"
  },
  "magic_item|Magic Item Compendium|Ehlonna'S Seed Pouch": {
@@ -12302,11 +12719,11 @@
   "sha256": "f722ad4a8aa167167ee96929e4e3b18237b21fb7059b97480bcbd122226782de"
  },
  "magic_item|Magic Item Compendium|Energy Defense": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: damage to a creature that strikes the wearer",
   "sha256": "d76b31122583332cf1a2bac1e84969493fa8bc7bdbb168e928ea718326ea0c57"
  },
  "magic_item|Magic Item Compendium|Energy Immunity": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: energy immunity modifier",
   "sha256": "5a4453cd2348ecbb2eea165fa2ee1a0f3f32d32ae851507e96c55d8a0bda5767"
  },
  "magic_item|Magic Item Compendium|Energy Surge": {
@@ -12354,7 +12771,7 @@
   "sha256": "2b708be9a9b6c6ce048e2ecc5a0658e5c502a1e429de5ad59b957afee61215fa"
  },
  "magic_item|Magic Item Compendium|Exoskeleton Armor": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "damage reduction 5/bludgeoning (DR bypass awaits an owner ruling)",
   "sha256": "32c146d1e6391d1f3f2194eacaa7e2a0416cb8450e6c4d7dbd11304f6727e358"
  },
  "magic_item|Magic Item Compendium|Exploding Spike": {
@@ -12424,7 +12841,7 @@
   "sha256": "5d1561d138a330ab71fda0edb8e0c753faaef38435729289560243cb86864423"
  },
  "magic_item|Magic Item Compendium|Fearsome": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: fear conditions (panicked, frightened, shaken)",
   "sha256": "6df0f1fa62adae6e366ff139d9d0760cdd8b8c282693e85b087a41619e36b414"
  },
  "magic_item|Magic Item Compendium|Field Provisions Box": {
@@ -12521,11 +12938,66 @@
   "sha256": "aefe8730652255e7a58087d9c631a0fc753bf4b025e1730b4bdf0df17d8d7402"
  },
  "magic_item|Magic Item Compendium|Foxhide Armor": {
-  "gap": "armor item (max Dex and check penalty)",
+  "derive": {},
+  "kind": "worn+activated",
+  "omitted": [
+   "the +1 leather itself (needs primitive: armor item (max Dex and check penalty))",
+   "scent 2/day (senses on the sheet)",
+   "pass without trace and woodland stride 3/day (no combat effect)"
+  ],
+  "params": {},
+  "pools": {
+   "cx_foxhide_armor": {
+    "max": 1,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Fox's Cunning": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_foxhide_armor": 1
+    },
+    "effects": [
+     {
+      "bonus": "enhancement",
+      "group": "cx.foxhide_armor.int",
+      "op": "mod",
+      "stat": "int",
+      "turns": 90,
+      "until": "end",
+      "value": 4
+     }
+    ],
+    "manual": true,
+    "time": "swift"
+   },
+   "Foxhide Armor": {
+    "effects": [
+     {
+      "bonus": "competence",
+      "group": "cx.foxhide_armor.skill.hide",
+      "op": "mod",
+      "stat": "skill.hide",
+      "until": "encounter",
+      "value": 2
+     },
+     {
+      "bonus": "competence",
+      "group": "cx.foxhide_armor.skill.move_silently",
+      "op": "mod",
+      "stat": "skill.move_silently",
+      "until": "encounter",
+      "value": 2
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "3d35db2186ca61e63b56afe05e07619c1a15220b67939483d1fec4ecc76c1d94"
  },
  "magic_item|Magic Item Compendium|Freedom": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "spell Freedom of Movement: needs primitive: immunity to entangle, grapple and paralysis",
   "sha256": "0cc77e8afdc13effc37dec3906240baba9591a6acbf014b18de6e479cc76415d"
  },
  "magic_item|Magic Item Compendium|Galeb Duhr Hammer": {
@@ -12761,7 +13233,7 @@
   "sha256": "45cbae410e4382b6e09f4c5e334203c829c661ed6f75bc01f71cd237b19fa5f4"
  },
  "magic_item|Magic Item Compendium|Ghost Ward": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: AC modifier against touch attacks only",
   "sha256": "933b57396ebcf8bbaeb65d40a9d33e04a1c98e2317bd206240cfdec53a972bcf"
  },
  "magic_item|Magic Item Compendium|Ghoul Gauntlets": {
@@ -12769,11 +13241,11 @@
   "sha256": "032e7d4b88e0ebf6afbf97d9542388e854b478835c4099325ba0e0655d7be42a"
  },
  "magic_item|Magic Item Compendium|Ghoul Shell Armor": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "spell Ghoul Touch: needs primitive: paralyzed condition",
   "sha256": "d825098d9de315ae226906f0c86725b6510ce02176447f23a780bbdcdc7cd0dc"
  },
  "magic_item|Magic Item Compendium|Gilled": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "no combat effect: air breathing for a water breather",
   "sha256": "08f817881af324adf6f5bb1aee31faa28340558ddc7974cd3cf802d51ae3b05d"
  },
  "magic_item|Magic Item Compendium|Githborn Talisman": {
@@ -13143,7 +13615,7 @@
   "sha256": "6bd57ec100150f01014a175b2a22240f94d58690d5afd43dc104bb73294887de"
  },
  "magic_item|Magic Item Compendium|Hammerblock": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "damage reduction 5/piercing or slashing (DR bypass awaits an owner ruling)",
   "sha256": "4b7affd54e88f193f9be989df4679abb8d1fe60b59ddaedcb4cbf7441eecb83d"
  },
  "magic_item|Magic Item Compendium|Hammersphere": {
@@ -13163,7 +13635,75 @@
   "sha256": "a082847dee329f4f0281d29dd0944dd050588aada00053b673dc29c568b7828b"
  },
  "magic_item|Magic Item Compendium|Hawkfeather Armor": {
-  "gap": "armor item (max Dex and check penalty)",
+  "derive": {},
+  "kind": "worn+activated",
+  "omitted": [
+   "the +1 studded leather itself (needs primitive: armor item (max Dex and check penalty))",
+   "good maneuverability"
+  ],
+  "params": {},
+  "pools": {
+   "cx_hawkfeather_armor_eagle_s_splendor": {
+    "max": 1,
+    "reset": "day"
+   },
+   "cx_hawkfeather_armor_wings": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Eagle's Splendor": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_hawkfeather_armor_eagle_s_splendor": 1
+    },
+    "effects": [
+     {
+      "bonus": "enhancement",
+      "group": "cx.hawkfeather_armor.cha",
+      "op": "mod",
+      "stat": "cha",
+      "turns": 90,
+      "until": "end",
+      "value": 4
+     }
+    ],
+    "manual": true,
+    "time": "swift"
+   },
+   "Hawkfeather Armor": {
+    "effects": [
+     {
+      "bonus": "competence",
+      "group": "cx.hawkfeather_armor.skill.spot",
+      "op": "mod",
+      "stat": "skill.spot",
+      "until": "encounter",
+      "value": 5
+     }
+    ],
+    "time": "initial"
+   },
+   "Wings": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_hawkfeather_armor_wings": 1
+    },
+    "effects": [
+     {
+      "group": "cx.hawkfeather_armor_wings.flight",
+      "op": "mod",
+      "stat": "flight",
+      "turns": 5,
+      "until": "end",
+      "value": 60
+     }
+    ],
+    "manual": true,
+    "time": "swift"
+   }
+  },
   "sha256": "d66bc6084fe32f52da459e0552058a48457f683fc92e2115bc1c3ffa0b5a701c"
  },
  "magic_item|Magic Item Compendium|Headband Of The Lorebinder": {
@@ -13269,7 +13809,7 @@
   "sha256": "eb9e57eeb9a750923d904220c490c0346d1ccb84a42e871435b607cc209d0bb2"
  },
  "magic_item|Magic Item Compendium|Heartening": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: temporary hit points",
   "sha256": "9c356e64afd5b0eb8bee1133f7daee58ee6182afc930134c8c081775a850761c"
  },
  "magic_item|Magic Item Compendium|Heartseeking Amulet": {
@@ -13392,7 +13932,7 @@
   "sha256": "4b894d6bb0af2d60d4181a46dd93af95746c71476e9559cb454fb408da53cfc7"
  },
  "magic_item|Magic Item Compendium|Horn Of Plenty": {
-  "gap": "out of combat: heroes' feast (the benefits follow a one-hour meal)",
+  "gap": "needs primitive: pre-fight buff from an hour-long meal (heroes' feast)",
   "sha256": "a4df949972bdfd5439341cc1d8f1b01e5951b1e6bad4d5a7d66c14f563fe9889"
  },
  "magic_item|Magic Item Compendium|Horn Of Resilience": {
@@ -13513,11 +14053,45 @@
   "sha256": "de3c8e87a7abbc66df26f133832ae85d7a36742f19cecaa021452bd2a59563d1"
  },
  "magic_item|Magic Item Compendium|Kyton Armor": {
-  "gap": "armor item (max Dex and check penalty)",
+  "derive": {
+   "chain_accuracy": [
+    "bab",
+    1
+   ]
+  },
+  "kind": "activated",
+  "omitted": [
+   "the +1 mithral shirt itself (needs primitive: armor item (max Dex and check penalty))",
+   "the chain's +1 is the armor's enhancement bonus (param bab: the wearer's base attack bonus)",
+   "an adjacent creature only"
+  ],
+  "params": {
+   "bab": 5
+  },
+  "pools": {},
+  "rules": {
+   "Chain Strike": {
+    "adaptive_use": true,
+    "effects": [
+     {
+      "ability_terms": {
+       "attack": null,
+       "damage": null
+      },
+      "accuracy": "$chain_accuracy",
+      "bonus": 1,
+      "dice": "1d6",
+      "op": "profile"
+     }
+    ],
+    "manual": true,
+    "time": "swift"
+   }
+  },
   "sha256": "4112442e6ee20c80e4af7bfb61badfddcb7d35ed376d511b406e791c74b84a17"
  },
  "magic_item|Magic Item Compendium|Landing": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "no combat effect: falling",
   "sha256": "b11d8bafaa9384061b874f553731950c924bc9d5f0252f62e102c3a0cd534e8a"
  },
  "magic_item|Magic Item Compendium|Lash Of Sands": {
@@ -13553,7 +14127,7 @@
   "sha256": "9b92cc3a94c6f85d2b08d75961852bcc8c935633d2f7a3ed6e5cec6bdc0b9929"
  },
  "magic_item|Magic Item Compendium|Linked": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "no combat effect: telepathic bond",
   "sha256": "e14a6d28c003d9e8d98f4050f774177514895aed4d1ec73e3ec6be4fac3d270f"
  },
  "magic_item|Magic Item Compendium|Living Chain": {
@@ -13657,7 +14231,7 @@
   "sha256": "dbb68e565fdcf70e24431064f2d3c95bf08d9ee68b062a2d4fc4ab0c73a7a85a"
  },
  "magic_item|Magic Item Compendium|Magic-Eating": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: healing triggered by a successful save against a spell",
   "sha256": "5e0daf30bf9af38d19c7b96ea55e781716a782a5f36818fa98c6449d2f75e3ce"
  },
  "magic_item|Magic Item Compendium|Maiming": {
@@ -13668,7 +14242,7 @@
   "also_sha256": [
    "00d2e73d2e9c2354a8d956ec7bd90c7a2653b76515d00480dcc72aebb2737620"
   ],
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: power points spendable on one power only",
   "sha256": "8114a738bbc778f1d293bbe62d60ec56bf13520b79dc8423c7949b51caf72136"
  },
  "magic_item|Magic Item Compendium|Manticore Greatsword": {
@@ -13709,7 +14283,7 @@
   "sha256": "bebbeeee34cc1b4f33b49ae7b5b8dda65a2753ba6ae4478a2baeb76213f987da"
  },
  "magic_item|Magic Item Compendium|Mantle Of The Predator": {
-  "gap": "needs converter: item effects besides its skill bonus (extra)",
+  "gap": "needs primitive: precision damage against foes denied their Dexterity bonus only (not flanked)",
   "sha256": "e29345443685334022baa56811342d054bff1fa27ad903825f55737219c935a1"
  },
  "magic_item|Magic Item Compendium|Map Of Unseen Lands": {
@@ -13737,7 +14311,7 @@
   "sha256": "87a6faa390919666d081b21e95472bb4500eb10a4df7d62958196dccdced21e4"
  },
  "magic_item|Magic Item Compendium|Masking": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "no combat effect: nondetection against divination",
   "sha256": "5cced33dde933003045a3c0db98d7856c952c324452a237db01273216aa0f9de"
  },
  "magic_item|Magic Item Compendium|Medal Of Gallantry": {
@@ -13753,7 +14327,7 @@
   "sha256": "8c6f646a19d90c02d445dbab74bfbf814b353aef81b43c65f66889b3ab20c242"
  },
  "magic_item|Magic Item Compendium|Menacing": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: fear conditions (panicked, frightened, shaken)",
   "sha256": "94d3ba1c1d86761b084f6d213e2cba37b2fe7e76e62f738a0d8cfeabd75b71b2"
  },
  "magic_item|Magic Item Compendium|Mesmerist’S Gloves": {
@@ -13806,7 +14380,7 @@
   "sha256": "185a85c528aac37bab0afb9efc6beb5bb7317b6cf4769e69bb09edeeab591ab1"
  },
  "magic_item|Magic Item Compendium|Millennial Chainmail": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: armor item (max Dex and check penalty); relic power (divine connection): fast healing",
   "sha256": "0a529873b6cf4c885adc6754b1a2eb841bd08988d2e31c11b38695e42ae01a00"
  },
  "magic_item|Magic Item Compendium|Mind Blade Gauntlet": {
@@ -13822,7 +14396,7 @@
   "sha256": "9cec392b2731e3dba0e8b31bb93b43784d1d1b8fd35334fb92dcb070a01312eb"
  },
  "magic_item|Magic Item Compendium|Mindarmor": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: save bonus against a descriptor (mind-affecting)",
   "sha256": "5ca812af2e35ef7a3f62f47cc79626f8b74bfee0e1aa41db4e21b65493cdb7ec"
  },
  "magic_item|Magic Item Compendium|Mindcrusher": {
@@ -13850,7 +14424,39 @@
   "sha256": "fed72bea1ad9eadf36e9fc8cb592a418b6429eff7cec73f34c756f45e0cb3752"
  },
  "magic_item|Magic Item Compendium|Mithralmist Shirt": {
-  "gap": "armor item (max Dex and check penalty)",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [
+   "the +1 mithral shirt itself (needs primitive: armor item (max Dex and check penalty))",
+   "the mist stays in the space where it was made (the rule follows the wearer)"
+  ],
+  "params": {},
+  "pools": {
+   "cx_mithralmist_shirt": {
+    "max": 7,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Mithral Mist": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_mithralmist_shirt": 1
+    },
+    "effects": [
+     {
+      "group": "cx.mithralmist_shirt.concealment",
+      "op": "mod",
+      "stat": "concealment",
+      "turns": 10,
+      "until": "end",
+      "value": 20
+     }
+    ],
+    "manual": true,
+    "time": "swift"
+   }
+  },
   "sha256": "d7cdd1f84c313c4f4ef9d0fbf9c409aee5f9dbf244fbc9911c62f4bc799b4f32"
  },
  "magic_item|Magic Item Compendium|Mobility": {
@@ -13919,7 +14525,7 @@
   "sha256": "9cc3fd6058d30f15edf8fe5d251221880ab8b85e2c4a29c76f42e243a0ac317f"
  },
  "magic_item|Magic Item Compendium|Nimbleness": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: max Dex and armor check penalty modifiers",
   "sha256": "6aade09ef45926033c71fff78b89b727d131e4c13712cbafee49601f041ffc91"
  },
  "magic_item|Magic Item Compendium|Noble Pennon": {
@@ -14279,7 +14885,7 @@
   "sha256": "6fc6969966c96ece2dc2e2715645672fb1597aeae6789ca7e260f925d1ccc7ef"
  },
  "magic_item|Magic Item Compendium|Quickness": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: speed modifier",
   "sha256": "59d060fccf1e3f1a79184e9effce0237ec03286e93a645bfbc0607f6a63bdbf0"
  },
  "magic_item|Magic Item Compendium|Quicksilver Boots": {
@@ -14291,7 +14897,7 @@
   "sha256": "f1d3cd9829e8ae6d452a6c7c5853d0ebb32a5a02b0aa2c7c7ea970f85a31a614"
  },
  "magic_item|Magic Item Compendium|Radiant": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: energy resistance modifier",
   "sha256": "62ccc82f8be3051afc709dc9146e888bd49bf9a1a83e04ea080f0f512a916c86"
  },
  "magic_item|Magic Item Compendium|Radiant Sphere": {
@@ -14303,7 +14909,35 @@
   "sha256": "2109ec2a4cf7597e34354ba831f88e43b8fc7cd5346d0dcce3af64ce76856aec"
  },
  "magic_item|Magic Item Compendium|Ranged": {
-  "gap": "armor item (max Dex and check penalty)",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [
+   "dice: 1d6 for a buckler or light shield, 1d8 for a heavy shield (param dice); damage_bonus is Strength plus the shield's enhancement",
+   "no shield bonus to AC until the shield returns before your next turn"
+  ],
+  "params": {
+   "damage_bonus": 2,
+   "dice": "1d8",
+   "ranged_attack": 5
+  },
+  "pools": {},
+  "rules": {
+   "Thrown Shield": {
+    "adaptive_use": true,
+    "effects": [
+     {
+      "accuracy": "$ranged_attack",
+      "bonus": "$damage_bonus",
+      "dice": "$dice",
+      "max_range": 30,
+      "op": "profile",
+      "ranged": true
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "facdae4616104e907de001f1c23887d9a5c49a2bc0dfc61a3f93b340df9a74a8"
  },
  "magic_item|Magic Item Compendium|Rapidstrike Bracers": {
@@ -14367,7 +15001,7 @@
   "sha256": "c4e92f46532ae2bc14af44eaaddb62050fc4a31086462cd7569b9b7068aac5d8"
  },
  "magic_item|Magic Item Compendium|Retaliation": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: damage to a creature that strikes the wearer",
   "sha256": "e3b47a03c547c0b9f88f8bb44a2246fca85c94c1f7d8178e277482e501ed8bdb"
  },
  "magic_item|Magic Item Compendium|Retributive Amulet": {
@@ -14711,7 +15345,28 @@
   "sha256": "6c91335e4bdbaed51a0397b7497bc4452848cb9777b944f72299e9a59e157215"
  },
  "magic_item|Magic Item Compendium|Roaring": {
-  "gap": "armor item (max Dex and check penalty)",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "turning back nonmagical projectiles dealing 10 or less (needs primitive: negating and reflecting a ranged hit)"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Roaring": {
+    "effects": [
+     {
+      "bonus": "competence",
+      "group": "cx.roaring.initiative",
+      "op": "mod",
+      "stat": "initiative",
+      "until": "encounter",
+      "value": 4
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "130da9076e291383be313aaeb16ea9caa4933cba79bb3de100c0c10ba10df7f2"
  },
  "magic_item|Magic Item Compendium|Robe Of Arcane Might": {
@@ -14786,7 +15441,66 @@
   "sha256": "be58a27e1fd7150f3612405246add83752f7ced220a73435383e92d08cba28b6"
  },
  "magic_item|Magic Item Compendium|Rod Of Cats": {
-  "gap": "needs converter: item effects besides its skill bonus (if)",
+  "derive": {
+   "accuracy": [
+    "attack",
+    1
+   ],
+   "bonus": [
+    "damage_bonus",
+    1
+   ]
+  },
+  "enhancement": 1,
+  "kind": "weapon+worn",
+  "omitted": [
+   "the masterwork second end of the quarterstaff",
+   "low-light vision (senses on the sheet)",
+   "spider climb or darkness 1/day (needs primitive: speed modifier; darkness area)",
+   "the secret compartment"
+  ],
+  "params": {
+   "attack": 5,
+   "damage_bonus": 2
+  },
+  "pools": {},
+  "rules": {
+   "Rod Of Cats": {
+    "effects": [
+     {
+      "accuracy": "$accuracy",
+      "bonus": "$bonus",
+      "critical": 20,
+      "dice": "1d6",
+      "multiplier": 2,
+      "op": "profile",
+      "power_category": "two_hand"
+     }
+    ],
+    "time": "main"
+   },
+   "Rod Of Cats (worn)": {
+    "effects": [
+     {
+      "bonus": "competence",
+      "group": "cx.rod_of_cats.skill.hide",
+      "op": "mod",
+      "stat": "skill.hide",
+      "until": "encounter",
+      "value": 5
+     },
+     {
+      "bonus": "competence",
+      "group": "cx.rod_of_cats.skill.move_silently",
+      "op": "mod",
+      "stat": "skill.move_silently",
+      "until": "encounter",
+      "value": 5
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "31fc12c1c563ddc826ee4c9f8a27234454affb74cd7163267832898cdf9c77b1"
  },
  "magic_item|Magic Item Compendium|Rod Of Celestial Might": {
@@ -15178,7 +15892,7 @@
   "sha256": "52fce1d4e4c86697c414d44f07b92c8feb63d8f70be76293803b6e5f0fcceaa1"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Earth And Stone": {
-  "gap": "needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies))",
+  "gap": "no combat effect: utility (move earth, passwall)",
   "sha256": "d28519459b6c83ee15d6cc4b1dd0e3ef0389251c4cfd73f3510e2eb04e2c4c7a"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Enchantment": {
@@ -15243,7 +15957,7 @@
   "sha256": "c638c55c833049ef7b546add0e15a1a6702f18f5c659b267ded1368c7bad9ba3"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Eyes": {
-  "gap": "needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies))",
+  "gap": "spell See Invisibility: needs primitive: see invisibility",
   "sha256": "271e2fe471140a6a42760cacf025d303776f60071490199c8eb7da77d1bd533a"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Fiendish Darkness": {
@@ -15440,7 +16154,7 @@
   "sha256": "eeb034f7b3165fe3e0980e058b4d58f24eca20edd786bdccdbf8ca364cc98d47"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Necromancy": {
-  "gap": "needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies))",
+  "gap": "needs converter: no listed spell converts (Cause Fear, Circle of Death, Ghoul Touch, Halt Undead, Waves of Fatigue: effect only in description or ally buff; Enervation: negative levels)",
   "sha256": "0190900d5ee65e35f873ef901179d3a7644c86923735b24f204c8a347e5c4051"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Night": {
@@ -15503,7 +16217,7 @@
   "sha256": "7f87afb6878ec2fbe225f25395d4985606195553ed7db4de9c404f30bf18e326"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Passage": {
-  "gap": "needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies))",
+  "gap": "spell Dimension Door: needs primitive: teleportation",
   "sha256": "a4a72a00525d3a3181676568dabd07a3db985ed2f8e590da3b551fad4b99263e"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Power": {
@@ -15667,7 +16381,7 @@
   "sha256": "29ec2b0157cc5b4fac63f38384d68c6e56a848799fdfd9a49ddc0ce4c152e2d5"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Size Alteration": {
-  "gap": "needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies))",
+  "gap": "needs primitive: size change",
   "sha256": "64041f892ac2b2cc631047b96ccdd05f9a62ab3eea5c350fda393193f84c4207"
  },
  "magic_item|Magic Item Compendium|Runestaff Of The Assassin": {
@@ -15716,11 +16430,11 @@
   "sha256": "d3d7bc5526294c536f2e23d28faa65dd6683f5e9e9ec9048add359855cea35b9"
  },
  "magic_item|Magic Item Compendium|Runestaff Of The Undead Slayer": {
-  "gap": "needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies))",
+  "gap": "needs converter: no listed spell converts (Searing Light: physical damage from a spell; Disrupting Weapon, Undeath to Death, Death Ward: no structured effect)",
   "sha256": "db91ea9dc4af89524986ba6b9114365cdf654b1f65cd198138864e34ff22d9a7"
  },
  "magic_item|Magic Item Compendium|Runestaff Of The Undying": {
-  "gap": "needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies))",
+  "gap": "needs primitive: animating undead minions (animate dead, create undead)",
   "sha256": "286b19d3a3d04bae3099c4fd5c67a07b6ed3f1b8d96895f920f48131bf1ce096"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Time": {
@@ -15835,27 +16549,27 @@
   "sha256": "cbde33633f2c2acce671344559b7ac8af07f5eb352073074247b7ea609e92b9b"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Transportation": {
-  "gap": "needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies))",
+  "gap": "spell Dimension Door: needs primitive: teleportation",
   "sha256": "c3751a9ed355fdccc1307193f91f01d98178132c51cb8bbe085648a16a09dd91"
  },
  "magic_item|Magic Item Compendium|Runestaff Of Vision": {
-  "gap": "needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies))",
+  "gap": "spell See Invisibility: needs primitive: see invisibility",
   "sha256": "449f5cdbccba15ceb3b394916f4996507b7aee91b07d2a1314fba32333472a34"
  },
  "magic_item|Magic Item Compendium|Runestatf Of Divination": {
-  "gap": "needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies))",
+  "gap": "spell True Seeing: needs primitive: see invisibility",
   "sha256": "94776ec9f1a37914abc01b98442c4e0670606f5ed03c347def46dc6121a75cb9"
  },
  "magic_item|Magic Item Compendium|Runestatf Of Insanity": {
-  "gap": "needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies))",
+  "gap": "needs primitive: confused condition (confusion, insanity, lesser confusion); spell Weird: effect only in description",
   "sha256": "8a4869cc51a18e8d2c65d22fd02cb94b1c91a1f892c5235ff1817aa285fcccb6"
  },
  "magic_item|Magic Item Compendium|Runestatf Of The Artisan": {
-  "gap": "needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies))",
+  "gap": "no combat effect: utility (fabricate, major creation, mending, minor creation)",
   "sha256": "d7a10a9d2b6357e29dfab7404aee102537950d33aa96fafe8640e3f2f4354977"
  },
  "magic_item|Magic Item Compendium|Runestatfe Of Charming": {
-  "gap": "needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies))",
+  "gap": "needs primitive: compulsion (charm person, charm monster)",
   "sha256": "4df9aa4c4ffd20309c29bfd80cde00d4ffc9b5baab7cec23f41993dd4ffc1094"
  },
  "magic_item|Magic Item Compendium|Runestatff Of Destruction": {
@@ -15913,11 +16627,48 @@
   "sha256": "2c20658d50b96077e888295a46c4d404c4f3d8e228dc8bba23c396a131ac3225"
  },
  "magic_item|Magic Item Compendium|Runestatff Of Entrapment": {
-  "gap": "needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies))",
+  "gap": "needs primitive: dimensional anchor and resilient sphere (planar travel block, force sphere)",
   "sha256": "49c8f907b59b1ca57041465bc003ceedb909514f1d117f79f70d64f85fff1454"
  },
  "magic_item|Magic Item Compendium|Runestatff Of Ethereal Action": {
-  "gap": "needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies))",
+  "derive": {
+   "accuracy": [
+    "attack",
+    1
+   ],
+   "bonus": [
+    "damage_bonus",
+    1
+   ]
+  },
+  "enhancement": 1,
+  "kind": "weapon",
+  "omitted": [
+   "ghost touch (needs primitive: incorporeal targets)",
+   "the masterwork second end of the quarterstaff",
+   "blink and ethereal jaunt 3/day by expending a slot (spell Blink: needs primitive: blink; Ethereal Jaunt: needs primitive: ethereal state)"
+  ],
+  "params": {
+   "attack": 5,
+   "damage_bonus": 2
+  },
+  "pools": {},
+  "rules": {
+   "Runestatff Of Ethereal Action": {
+    "effects": [
+     {
+      "accuracy": "$accuracy",
+      "bonus": "$bonus",
+      "critical": 20,
+      "dice": "1d6",
+      "multiplier": 2,
+      "op": "profile",
+      "power_category": "two_hand"
+     }
+    ],
+    "time": "main"
+   }
+  },
   "sha256": "eda0c3c65955e8957e2ddef2f6d08e33a7ca2e727415bcdc8b3c405cdcf08ef6"
  },
  "magic_item|Magic Item Compendium|Runestatff Of Evocation": {
@@ -16381,7 +17132,7 @@
   "sha256": "8106eeb02b03ffa5838fdf6d9bff210651b4d491eaec662940009ddabe369bd4"
  },
  "magic_item|Magic Item Compendium|Shield Of Mercy": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: healing another creature (spending a smite use)",
   "sha256": "09050e1ce72aab2ed2c4247e4807d64e1c96228d9bd81125d2c6bd7f1555cf38"
  },
  "magic_item|Magic Item Compendium|Shield Of The Resolute": {
@@ -16389,11 +17140,11 @@
   "sha256": "5fb2dbc84f35efba51a4ea23d8f24dabca3ea3b39cabcdd352cf0931fe6f3bb1"
  },
  "magic_item|Magic Item Compendium|Shield Of The Severed Hand": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: armor item (max Dex and check penalty); relic power (divine connection): bull rush reaction",
   "sha256": "a05e5686ec4a76fdfa21b99c19581107ac44f63d023fd8eb7cd4deaffced5e84"
  },
  "magic_item|Magic Item Compendium|Shield Of Vigor": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: fast healing",
   "sha256": "9f39ad53a2edf7e725f9401dfcd3a0c472b1d5a52a913c1e7d165ef8bfde6ec1"
  },
  "magic_item|Magic Item Compendium|Shielding": {
@@ -16508,7 +17259,7 @@
   "also_sha256": [
    "736d555e494928ce125c4f5c793de5ce56535c773c135b69f7befbb545754198"
   ],
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: essentia investment",
   "sha256": "69a87baee5f4772f8ae6a0bbf88a5637bdb4bd5ac07ee5da3e2e6bf46b34aaf9"
  },
  "magic_item|Magic Item Compendium|Soulbound, Greater": {
@@ -16574,7 +17325,7 @@
   "sha256": "c90e3d9b5ff32428ffd0bf2a05fda92e76fe833b7c99ce820c8e9d9600a3bbe3"
  },
  "magic_item|Magic Item Compendium|Spearblock": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "damage reduction 5/bludgeoning or slashing (DR bypass awaits an owner ruling)",
   "sha256": "efca7fa4583c34b94959d701b327e13a7abbda70456e6c242e46927122b36c15"
  },
  "magic_item|Magic Item Compendium|Spectral Dagger": {
@@ -16582,7 +17333,62 @@
   "sha256": "85bddff5a4e664e726ad558186b88c8e28af9d4de49fbf37c9f31373317135ff"
  },
  "magic_item|Magic Item Compendium|Speed": {
-  "gap": "armor item (max Dex and check penalty)",
+  "derive": {},
+  "kind": "spell",
+  "omitted": [
+   "haste lasts 1 round (the text's duration)"
+  ],
+  "params": {},
+  "pools": {
+   "cx_speed": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Haste": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_speed": 1
+    },
+    "effects": [
+     {
+      "group": "codex.haste.accuracy",
+      "op": "mod",
+      "stat": "accuracy",
+      "turns": 1,
+      "until": "end",
+      "value": 1
+     },
+     {
+      "group": "codex.haste.ac",
+      "op": "mod",
+      "stat": "ac",
+      "turns": 1,
+      "until": "end",
+      "value": 1
+     },
+     {
+      "group": "codex.haste.ref",
+      "op": "mod",
+      "stat": "ref",
+      "turns": 1,
+      "until": "end",
+      "value": 1
+     },
+     {
+      "group": "codex.haste.extra",
+      "op": "mod",
+      "stat": "extra",
+      "turns": 1,
+      "until": "end",
+      "value": 1
+     }
+    ],
+    "manual": true,
+    "time": "swift"
+   }
+  },
   "sha256": "73887a8587e4533b99faf708e02fa988d939dd17c58d2013cd62a5fe05c29d0d"
  },
  "magic_item|Magic Item Compendium|Spellmight Bracers": {
@@ -16921,7 +17727,7 @@
   "sha256": "a0a47a8dfdbdcf195e93ac8b8529ff7b6c5564d74296ef5b347eafbc0be9a3d2"
  },
  "magic_item|Magic Item Compendium|Styptic": {
-  "gap": "armor item (max Dex and check penalty)",
+  "gap": "needs primitive: bleeding and stabilization; chance to ignore blood drain",
   "sha256": "5d00c1bc1c25be923a130c78e91517c7744210ef04cd399868e8111197b3d006"
  },
  "magic_item|Magic Item Compendium|Summoner’S Totem": {
