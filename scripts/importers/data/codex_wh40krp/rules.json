@@ -2741,7 +2741,7 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Air of Authority": {
   "sha256": "0268aeb5b2e23d1355f9a7cf4b4caa4ab0a942e29c16ed842eb566cbbbc5c75d",
-  "gap": "needs primitive: charge action"
+  "gap": "source: no combat rule in the text (Command Tests on more friendly NPCs; no effect on hostile targets)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Ambidextrous": {
   "sha256": "09995072fe6270cdebc5d9a3c67267e7dd330d1845a14a1c05ead5d3f95c9ee9",
@@ -2773,15 +2773,15 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Battle Rage": {
   "sha256": "f9b795f2326b1236a406105d815f765f031955df3f9cb34918dce13b4eb6dd56",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs primitive: the Frenzied state (Parry while Frenzied, a re-roll to enter or leave Frenzy)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Berserk Charge": {
   "sha256": "a77824f619861eacdb577c7834c082f2ad00b177cf127a236912b4d91316c5be",
-  "gap": "needs primitive: charge action"
+  "gap": "needs primitive: the 40K Charge action (+30 Weapon Skill on a Charge)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Betrayer": {
   "sha256": "c5cfb620f9e8f2bfefafde3565716d44d98cef6bf5312396d32f21842caa1627",
-  "gap": "needs primitive: Fate or Infamy points"
+  "gap": "source: no combat rule in the text (Infamy Tests after killing an ally or Minion)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Blade Dancer": {
   "sha256": "b2f74ba1dec183dea32cad0d9fda54ff82794e92d309c015791d2cba022c3556",
@@ -2813,7 +2813,7 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Catfall": {
   "sha256": "863badbf6c1be44d75be987af18282f2126fe5d2ca21e06ae9d61b6ff100be52",
-  "gap": "needs primitive: wound or damage rule outside the attack profile"
+  "gap": "needs primitive: senses, climbing or non-combat movement (falling Damage reduced by Agility Bonus metres)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Child of the Warp": {
   "sha256": "8bfc27764579810f9c42a5309039494c6fda48f52976caa5ac3f1ac39d593fa8",
@@ -2821,11 +2821,30 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Cold Hearted": {
   "sha256": "ce0337cd707f026bf07a0cb10aca00ca87b1a1d1f9a8807d0d8ee9ba10aeb1fb",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "source: no combat rule in the text (seduction and Charm)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Combat Formation": {
   "sha256": "169c7eb9180444edb076b09ffb6beee8ad29b5ae6690240b0ee2029646f6d035",
-  "gap": "needs primitive: initiative modifier"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "initiative",
+     "value": "={1-min(0,agb-intb)}",
+     "until": "encounter",
+     "group": "combat-formation.initiative"
+    }
+   ]
+  },
+  "params": [
+   "agb",
+   "intb"
+  ],
+  "kind": "initiative modifier",
+  "omitted": [
+   "the +1 and the Intelligence Bonus for the rest of the squad (no effects on allies)"
+  ]
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Combat Master": {
   "sha256": "8a1876f8a3e1ce12a5dc7a7a3f6146a484d32369e9debc2e78d8ad12f1ba1c3a",
@@ -2833,7 +2852,23 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Combat Sense": {
   "sha256": "eff83a2a500d6fdf0c06ab96a23779981be3e9cec79649e48e74cc502f045722",
-  "gap": "needs primitive: initiative modifier"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "initiative",
+     "value": "={-min(0,agb-perb)}",
+     "until": "encounter",
+     "group": "combat-sense.initiative"
+    }
+   ]
+  },
+  "params": [
+   "agb",
+   "perb"
+  ],
+  "kind": "initiative modifier"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Corpus Conversion": {
   "sha256": "a1b335d1073ba3df6947dd095e117ce5796f3d264ca1a9bb3535f30897c40ea8",
@@ -2841,15 +2876,15 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Counter Attack": {
   "sha256": "1869399a76e9025d400372ddfe0bf65cc4f64ef8b19da66e82d7ca2156f4ac7d",
-  "gap": "needs primitive: 40K reaction economy (extra or modified Parry and Dodge)"
+  "gap": "needs primitive: 40K reaction economy (a free attack at -20 after a successful Parry)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Crack Shot": {
   "sha256": "e0d3bbe4c9469057abeb2d30a859e7fe06138575de10065988e3be31a3977878",
-  "gap": "needs primitive: 40K critical damage"
+  "gap": "needs primitive: 40K Critical Damage (+2 Damage when a ranged hit causes Critical Damage)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Crippling Strike": {
   "sha256": "036050618176d8031d75e7fc06fa3a8411b08e26501aeb9417b2149fd8b27a61",
-  "gap": "needs primitive: 40K critical damage"
+  "gap": "needs primitive: 40K Critical Damage (+2 Damage when a melee hit causes Critical Damage)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Crushing Blow": {
   "sha256": "24b692f0ae5b1b55377a6267a228dacd99434c6f44bf5e8a28488f3e5a47f140",
@@ -2874,15 +2909,15 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Cursed Heirloom": {
   "sha256": "746596ede0dd068a1ea8ea8404fbf00433c3a4743d69f60f478335b47dd1f6c6",
-  "gap": "needs primitive: armour or Toughness Bonus modifier"
+  "gap": "needs primitive: a chosen weapon or armour with a random curse (Table 4-5); the row breaks into Table 4-4, its curse table in the Double Team row"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Deadeye Shot": {
   "sha256": "3cf8500a4e2651e2f443f018087d9161b1106fc5ba2b25af52ab31cba4cd90d2",
-  "gap": "needs primitive: called shots (choosing the hit location; random locations exist)"
+  "gap": "needs primitive: called shots (the -20 called-shot penalty reduced to -10)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Deflect Shot": {
   "sha256": "edc79ad29103ff8b7e3c3c377338ea721b6ec69778057842e34e67ab917c26f5",
-  "gap": "needs primitive: wound or damage rule outside the attack profile"
+  "gap": "needs primitive: Armour Points against Primitive and Thrown ranged hits only (+WS Bonus on all locations with a readied melee weapon)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Demagogue": {
   "sha256": "b8da7190faeb112a01ea7c14d19b4b4ac44c6a18e17e100b6a42736bf68b218d",
@@ -2928,7 +2963,7 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Double Team": {
   "sha256": "ef06eabe7a18e8eaf851f12c25a46a39c4923e4d02b6b7e6d056c6c4dd0c26b2",
-  "gap": "needs converter: situational Penetration change (profile pen exists; All Out Attack, vehicle targets and once-per-combat rounds are not modelled)"
+  "gap": "needs primitive: ganging up (the outnumbering bonus in melee)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Enemy": {
   "sha256": "186f60516b5986d55f1bdaad5490aeb1181ae465ecb78ed427c707e656b571c0",
@@ -2936,7 +2971,7 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Excessive Wealth": {
   "sha256": "020076740ebaba6122567a4d90530d7c7ac1d2f70eaa904cd1e29e6f85610c3e",
-  "gap": "needs primitive: Fate or Infamy points"
+  "gap": "source: no combat rule in the text (resources and currency)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Exotic Weapon Training": {
   "sha256": "c9dbb0a2699a0813576808ea336e5949aeff26c317fda19f08ded602ce158be1",
@@ -2944,7 +2979,7 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Eye of Vengeance": {
   "sha256": "7dc8b5262c3b3c8648372243ea64c4cbfe553c7cd26e782314e1b8abf6e0f401",
-  "gap": "needs primitive: Fate or Infamy points"
+  "gap": "needs primitive: spending an Infamy Point for +Degrees of Success Damage and Pen on one ranged attack"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Favoured by the Warp": {
   "sha256": "908660d98dfe16482ec1ac53bab1530da4f3d235efa9e05097da3a706f211a82",
@@ -3439,15 +3474,15 @@
  },
  "wh40krp_talent|Black Crusade: Tome of Excess|Addictrix": {
   "sha256": "5dc5ed9a61ef24136c102d6399193af39839c7f0a820ca27fdd7f288a4790906",
-  "gap": "needs primitive: Fate or Infamy points"
+  "gap": "source: no combat rule in the text (social and Minion rules)"
  },
  "wh40krp_talent|Black Crusade: Tome of Excess|Air of Authority": {
   "sha256": "e05f1263924fb2239da2693823a9cca4092f32551ef80caa563a022a2f02271b",
-  "gap": "needs primitive: 40K reaction economy (extra or modified Parry and Dodge)"
+  "gap": "source: no combat rule in the text (+10 to Command in a Social Conflict)"
  },
  "wh40krp_talent|Black Crusade: Tome of Excess|Beloved Leader": {
   "sha256": "a56c5e32dd5fe158ea0e5b8a7069293188fcb981fa8945d687844b383502d008",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "source: no combat rule in the text (social and Minion rules)"
  },
  "wh40krp_talent|Black Crusade: Tome of Excess|Cold Hearted": {
   "sha256": "7225b4054ff2b44dc5bc93fec49725c5b9adffdfa7ce6c63ce2c4210d2e35180",
@@ -3455,7 +3490,7 @@
  },
  "wh40krp_talent|Black Crusade: Tome of Excess|Dark Oratory": {
   "sha256": "8eacfaa398388b07a26361db77ac7beacca47fab239e6233dfa9108175805faf",
-  "gap": "needs primitive: Fate or Infamy points"
+  "gap": "source: no combat rule in the text (Infamy in a Social Conflict)"
  },
  "wh40krp_talent|Black Crusade: Tome of Excess|Demagogue": {
   "sha256": "4a449cf910750d9cfdcf6ff61e8dc00ab065e8efa6e251cda5e85e1d82f828c4",
@@ -3467,7 +3502,7 @@
  },
  "wh40krp_talent|Black Crusade: Tome of Excess|Eloquent": {
   "sha256": "7f54c3f44fffef23dcb78faa81ea78c7ba2d3aef4aa9531e2c56cb4aed6479a6",
-  "gap": "needs primitive: Fate or Infamy points"
+  "gap": "source: no combat rule in the text (Infamy in a Social Conflict)"
  },
  "wh40krp_talent|Black Crusade: Tome of Excess|Horde Minion of Chaos": {
   "sha256": "c6f0b76e3288a6cdfbfb2aa0e0b1a23bd1fa0b7bc0b08759499705cfe7c16e03",
@@ -3531,7 +3566,7 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Armour of Contempt": {
   "sha256": "c85b3fa2a401bd2573c7e47746074532246a130ec5e811001cce698d1a8151b4",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs primitive: Corruption Points gained reduced by 1, and a Willpower Test to ignore accumulated Corruption for a Round"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Arms Master": {
   "sha256": "d571f5a4cea5e8c03ffbedbc61146c7ecac559c2fd0774df8e2c80901ec1d134",
@@ -3543,7 +3578,7 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Autosanguine": {
   "sha256": "736c560424fe918cb84bc2293a75901623b01646f412d77f5ee235d471220afb",
-  "gap": "needs primitive: wound or damage rule outside the attack profile"
+  "gap": "no combat effect: natural healing rate"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Basic Weapon Training": {
   "sha256": "0ab3ba1169bb3e1010f29c95084a784395b7e505d66ee81286437344d66f7832",
@@ -3551,11 +3586,11 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Battle Rage": {
   "sha256": "897eb3951b9f4cc20e6a2ead8cda153d8be8b98984c0dbdfef0a06702c43ae47",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs primitive: the Frenzied state (Parry while Frenzied, a re-roll to enter or leave Frenzy)"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Berserk Charge": {
   "sha256": "d755f5c08b9637014dd09370e63e62f5dae64bfc02deeaac9cf3eb1c60f8a65e",
-  "gap": "needs primitive: charge action"
+  "gap": "needs primitive: the 40K Charge action (+20 Weapon Skill on a Charge)"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Binary Chatter": {
   "sha256": "c769ce93ebfb711934381aed4f8d3b2f51d51aa2f34e588cf5032ce364cd6a1d",
@@ -3575,7 +3610,7 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Catfall": {
   "sha256": "ab4da66cfccee79db7e940617317f2fb18db22c932a7330d9554e4ad31adde8e",
-  "gap": "needs primitive: wound or damage rule outside the attack profile"
+  "gap": "needs primitive: senses, climbing or non-combat movement (falling Damage reduced by Agility Bonus metres)"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Chem Geld": {
   "sha256": "8e9fa13866f4290ea75ede732f1f4ce03efcdad0e6d5ce79284abc5e126b7b57",
@@ -3599,15 +3634,15 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Counter-attack": {
   "sha256": "f3e0ff32b66624905e4423e4bf25b8c7e00bc165ef15a55f13429aeef0a63891",
-  "gap": "needs primitive: 40K reaction economy (extra or modified Parry and Dodge)"
+  "gap": "needs primitive: 40K reaction economy (a free attack at -20 after a successful Parry)"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Crack Shot": {
   "sha256": "37a2610d2eec3f6f38fa28c4dcf19d6929b008c47f2818f4c3d79caeae98a4dc",
-  "gap": "needs primitive: 40K critical damage"
+  "gap": "needs primitive: 40K Critical Damage (+2 Damage when a ranged hit causes Critical Damage)"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Crippling Strike": {
   "sha256": "7740b5f1c2d44a87a90fc35cdabe4b104cebe35abf78b936e81dbee307a8738f",
-  "gap": "needs primitive: 40K critical damage"
+  "gap": "needs primitive: 40K Critical Damage (+1d5-1 Damage when a melee hit causes Critical Damage)"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Crushing Blow": {
   "sha256": "2f964b4719d9876de15c32093f2b715f7b99027be0e559dc0a1979ca0f79ecbb",
@@ -3631,11 +3666,11 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Dark Soul": {
   "sha256": "ceaee2d89c9b7bac1dffdd528d543a645f5a10d42289cd268ee52b0badfd9c0d",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "source: no combat rule in the text (Malignancy Tests from Corruption)"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Deadeye Shot": {
   "sha256": "e8533e417907087f32aeb309234dfbdeb6d1ffa6b38862744e8bf9f2c9c9edb4",
-  "gap": "needs primitive: called shots (choosing the hit location; random locations exist)"
+  "gap": "needs primitive: called shots (the -20 called-shot penalty reduced to -10)"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Decadence": {
   "sha256": "d90eb10c2544c600e329e8ceaf01b8aed6ef2b8ec9883d7b7c27724df745b281",
@@ -3643,7 +3678,7 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Deflect Shot": {
   "sha256": "570084e98551cf3a54e79147d24094a49bae964d202c8b8c2953f494e04da309",
-  "gap": "needs primitive: 40K reaction economy (extra or modified Parry and Dodge)"
+  "gap": "needs primitive: Parry against Primitive ranged attacks"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Die Hard": {
   "sha256": "8a2e5258b7daf5b694f33bff31a12ad8e642f3ef26d2350e942adc40c3db678f",
@@ -3685,7 +3720,7 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Electrical Succour": {
   "sha256": "91cfb9eabaefb908110322e55d5a7d938ec39874194df64803b76a65d6c8c9d6",
-  "gap": "needs primitive: fatigue levels"
+  "gap": "source: no combat rule in the text (removing Fatigue over a minute of ritual)"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Electro Graft Use": {
   "sha256": "bce387a833e0aec18f25ad3592c5843fb9334fab506f0cceb5971a7f22619c7f",
@@ -3693,7 +3728,7 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Energy Cache": {
   "sha256": "bf552cb231ea936615efd1f31d1e3c190c4bf0b05a8ed298c931999cad598804",
-  "gap": "needs primitive: charge action"
+  "gap": "needs primitive: 40K Fatigue levels (Luminen Blast, Charge and Shock cost none)"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Exotic Weapon Training": {
   "sha256": "f41866bd031f6d7ac8286f18255881304d0c82ddc6b5115745f54e66b2910b0e",
@@ -3779,7 +3814,7 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Frenzy": {
   "sha256": "de5096ea853f063197d3bfde28d66af68ce1034aff810a72f13805b680e057a8",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs primitive: the Frenzied state (combat bonuses in a psychotic rage)"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Furious Assault": {
   "sha256": "096d1349747b582964ea6a7bd1fe38b2c5c0addbadc3405db89887b8ee22f50f",
@@ -4265,23 +4300,59 @@
  },
  "wh40krp_talent|Dark Heresy: Ascension|Combat Formation": {
   "sha256": "3db765aa15511f56c4c5140b5d4eb8b0369cc4575c567e697bff9397d84bd5e4",
-  "gap": "needs primitive: initiative modifier"
+  "gap": "needs primitive: effects on allies (other members of the group may use the character's Intelligence Bonus for Initiative)"
  },
  "wh40krp_talent|Dark Heresy: Ascension|Combat Sense": {
   "sha256": "9b5f048fd750c8a96992cf64f599e6fc3f02a5ddb018db07c925eac1ee3e4fb4",
-  "gap": "needs primitive: initiative modifier"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "initiative",
+     "value": "={-min(0,agb-perb)}",
+     "until": "encounter",
+     "group": "combat-sense.initiative"
+    }
+   ]
+  },
+  "params": [
+   "agb",
+   "perb"
+  ],
+  "kind": "initiative modifier"
  },
  "wh40krp_talent|Dark Heresy: Ascension|Conditioned Intellect": {
   "sha256": "191ced544dd99d84718126cc3e960a23a66682e18663c89ff40b13d478958647",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "source: no combat rule in the text (study and recall)"
  },
  "wh40krp_talent|Dark Heresy: Ascension|Death Blow": {
   "sha256": "67140047ff977467ac200cc4815a77d0a486a3a3a774d8d88877695395f480d9",
-  "gap": "needs primitive: called shots (choosing the hit location; random locations exist)"
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "$dice",
+     "bonus": "={bonus+4}"
+    }
+   ]
+  },
+  "params": [
+   "accuracy",
+   "dice",
+   "bonus"
+  ],
+  "kind": "melee damage bonus",
+  "omitted": [
+   "+4 Damage on Critical Damage (no 40K critical damage in the engine)",
+   "nominating the hit location of every melee hit (no called shots or hit locations in the engine)"
+  ]
  },
  "wh40krp_talent|Dark Heresy: Ascension|Electro Illumination": {
   "sha256": "0a5571025543c1acf3589912fc5fc14240de224907562fa080ff931dece935e9",
-  "gap": "needs primitive: 40K critical damage"
+  "gap": "needs primitive: the Shocking quality (a Toughness Test or Stunned) (a 10 m or melee attack of 1d10 + WP Bonus Energy, Pen WP Bonus, boosted by spending Wounds)"
  },
  "wh40krp_talent|Dark Heresy: Ascension|Enhanced Bionic Frame": {
   "sha256": "cb6bbf79d939e4789efe9875b6109a5006ccac22c890c6a2230a8716a57858ab",
@@ -4293,7 +4364,20 @@
  },
  "wh40krp_talent|Dark Heresy: Ascension|Favoured by Fate": {
   "sha256": "b502e9d198758b777acdfc4ee33ab4eed46601086470ec3bf1cb84f842808611",
-  "gap": "needs primitive: Fate or Infamy points"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "fate",
+     "value": 1,
+     "until": "encounter",
+     "group": "favoured-by-fate.fate"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "fate point"
  },
  "wh40krp_talent|Dark Heresy: Ascension|Good Reputation": {
   "sha256": "6ae82ef99aa876d5b50f17d83af7015c8fcf0636686de5b070490fcefe5bf89d",
@@ -4555,7 +4639,7 @@
  },
  "wh40krp_talent|Dark Heresy: Daemon Hunter|Aura of Faith": {
   "sha256": "b4f2b7ff2cfe535dac2442b19b0bd067d46342392f826b0f9181501301c19937",
-  "gap": "needs primitive: wound or damage rule outside the attack profile"
+  "gap": "needs primitive: the Daemonic trait on 40K cards (the power affects only daemons or warp entities); Warp Instability Tests in a Willpower Bonus radius, 1d5 per Degree of Failure ignoring Armour and TB"
  },
  "wh40krp_talent|Dark Heresy: Daemon Hunter|Blessed Flame": {
   "sha256": "fdc4a5afcd311a5c691684cc5841fcfad2de0b621952ccb56c6ea5dfce936cad",
@@ -4599,7 +4683,38 @@
  },
  "wh40krp_talent|Dark Heresy: Disciples of the Dark Gods|Consumed by Spite": {
   "sha256": "c4729c694886272910232b0b9df7212cb0164fccbf1c1b5a3f991fd9b491fe27",
-  "gap": "needs primitive: called shots (choosing the hit location; random locations exist)"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test.fear",
+     "value": 10,
+     "until": "encounter",
+     "group": "consumed-by-spite.test.fear"
+    },
+    {
+     "op": "mod",
+     "stat": "test.mind_control",
+     "value": 10,
+     "until": "encounter",
+     "group": "consumed-by-spite.test.mind_control"
+    },
+    {
+     "op": "mod",
+     "stat": "test.intimidation",
+     "value": 30,
+     "until": "encounter",
+     "group": "consumed-by-spite.test.intimidation"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "test modifier",
+  "omitted": [
+   "the +30 against Interrogation (out of the fight)",
+   "ignoring Stunned on a Difficult (-10) Willpower Test (no 40K Stunned in the engine)"
+  ]
  },
  "wh40krp_talent|Dark Heresy: Disciples of the Dark Gods|Major Arcana": {
   "sha256": "55ff3bc913fcd9029e0c067d98ac251670f21b436997a540dba566125468baa5",
@@ -4627,15 +4742,15 @@
  },
  "wh40krp_talent|Dark Heresy: The Inquisitor's Handbook|Beast Hunter": {
   "sha256": "1396f7a64c221cf18353ad4c79f9dbb833468afccef22c4ab59bf53c3d47535f",
-  "gap": "needs primitive: 40K critical damage"
+  "gap": "needs primitive: 40K Critical Damage and Size classes (+3 Damage on Critical Effects against Hulking or larger creatures)"
  },
  "wh40krp_talent|Dark Heresy: The Inquisitor's Handbook|Blessed Radiance": {
   "sha256": "6bc8de5ffac7d18c96ac2476c4a877ff0db8e73646ba88bccebaa8b6eb9d73d8",
-  "gap": "needs primitive: Fate or Infamy points"
+  "gap": "needs primitive: spending a Fate Point (a Fate Point given to an ally; a burned one makes allies immune to Fear and daemonic presence with +10 against psychic attack)"
  },
  "wh40krp_talent|Dark Heresy: The Inquisitor's Handbook|Divine Ministration": {
   "sha256": "56a438f381f8e2b29be597115e2a84ff9bc1aef91673d10cab7684883b07d26a",
-  "gap": "needs primitive: Fate or Infamy points"
+  "gap": "needs primitive: spending a Fate Point (Medicae healing of Willpower Bonus, Fatigue removed, a burned one turning death into Critically Wounded)"
  },
  "wh40krp_talent|Dark Heresy: The Inquisitor's Handbook|Purge the Unclean": {
   "sha256": "f5cc2acc769431ac3134879eee99113e4e1e98dc09ae1d87aca21e36d1cbd198",
@@ -4651,7 +4766,7 @@
  },
  "wh40krp_talent|Dark Heresy: The Radical's Handbook|Daemonic Essence": {
   "sha256": "64ee314af80154d3ede5e68f9f6a33b84cfcdc5c53dcfadbb7a3fa3e9550ba0d",
-  "gap": "needs primitive: Fate or Infamy points"
+  "gap": "needs primitive: a daemonic transformation (Daemonic, From Beyond and Warp Instability traits and a -10 Willpower presence for 10 Rounds)"
  },
  "wh40krp_talent|Dark Heresy: The Radical's Handbook|Fuelled by Flesh": {
   "sha256": "5357b4b3a485ed645d5035ad3671b42e5544dfe0c36fb9ab130e37ba883c8292",
@@ -4707,7 +4822,7 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Armour-Monger": {
   "sha256": "63bca8aa25f3282d44ea557ba5696fdfc88a891470a345e44a0a7084529c9d35",
-  "gap": "needs primitive: armour or Toughness Bonus modifier"
+  "gap": "needs primitive: an Armour Point bonus on the locations the armour covers (+2; a dr modifier ignores Penetration and reaches unarmoured locations); the row is the talent table line, its description read from the OCR"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Assassin Strike": {
   "sha256": "fc36b04a78b2b55e7714e30a1dc883054219c2edda2f93b639308987c069ee14",
@@ -4723,15 +4838,15 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Bastion of Iron Will": {
   "sha256": "4a69f4e50877f37a41fb19587e4c310eb410c80d7ca5b396279440ee4c402b09",
-  "gap": "no engine effect alone: grants psychic powers or Psy Rating (powers are separate rows)"
+  "gap": "needs primitive: Opposed Tests against psychic powers (Psy Rating doubled in them; powers carry no tag a resistance can read)"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Battle Rage": {
   "sha256": "b5941d4f614f3ed3e56f564152300b3087c412796e9369288301c2d2c1199929",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs primitive: the Frenzied state (Parry while Frenzied, a re-roll to enter or leave Frenzy)"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Berserk Charge": {
   "sha256": "bd2ec331bef064cef1883348ab6401a9bbd9c016c93990a7bcc46858bce16b3e",
-  "gap": "needs primitive: charge action"
+  "gap": "needs primitive: the 40K Charge action (+20 Weapon Skill on a Charge)"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Binary Chatter": {
   "sha256": "2c56937e0bb340cf85d9af8497d5a582a83759dbc8a47b4201f8cddf112c3dea",
@@ -4759,7 +4874,7 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Catfall": {
   "sha256": "058730806cbc8745e0176e43eedde624b270bbee8329f18a9f4a4c73fed1bb79",
-  "gap": "needs primitive: wound or damage rule outside the attack profile"
+  "gap": "needs primitive: senses, climbing or non-combat movement (falling Damage reduced by Agility Bonus metres)"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Chem Geld": {
   "sha256": "6ba1cfdfe6f40a43152291b9ff16f0a0c74c2abfd90f395838bd03d44c58f0ce",
@@ -4771,7 +4886,7 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Combat Formation": {
   "sha256": "0e84f0110d202f67889f30d6d265a4a0cd2138652e453a687efe9a2fc42e59a5",
-  "gap": "needs primitive: initiative modifier"
+  "gap": "needs primitive: effects on allies (other members of the group may use the character's Intelligence Bonus for Initiative); the row is the talent table line, its description read from the OCR"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Combat Master": {
   "sha256": "efb86c9af02afb2e268e9fa0e74bef30f19eb55b3d14ebe5e5e79ec0d662e1e7",
@@ -4779,7 +4894,23 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Combat Sense": {
   "sha256": "29a8b8e3aa7937b7129d8214be5a933f4e56780290fbc5a18433df3b329a26fd",
-  "gap": "needs primitive: initiative modifier"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "initiative",
+     "value": "={-min(0,agb-perb)}",
+     "until": "encounter",
+     "group": "combat-sense.initiative"
+    }
+   ]
+  },
+  "params": [
+   "agb",
+   "perb"
+  ],
+  "kind": "initiative modifier"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Concealed Cavity": {
   "sha256": "c41c23b6bc172a7856d0cef315ed18448f0547a48bfd5b804e4b3f600b0d07a3",
@@ -4787,15 +4918,15 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Counter Attack": {
   "sha256": "5b07b6b83707c763ad4cc5dc0f8a805cdfc2c20c358a75f8cc9db5a2f06018c5",
-  "gap": "needs primitive: 40K reaction economy (extra or modified Parry and Dodge)"
+  "gap": "needs primitive: 40K reaction economy (a free attack at -20 after a successful Parry)"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Crack Shot": {
   "sha256": "c70ccef39512bb26d5bfa81aaa218d755d7939605bef114c46eea2c994453f92",
-  "gap": "needs primitive: 40K critical damage"
+  "gap": "needs primitive: 40K Critical Damage (+2 Damage when a ranged hit causes Critical Damage)"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Crippling Strike": {
   "sha256": "235b79651595bd52bcddbb975fea05771c636c757d001bd3da3e4809a7f9c369",
-  "gap": "needs primitive: 40K critical damage"
+  "gap": "needs primitive: 40K Critical Damage (+4 Damage when a melee hit causes Critical Damage)"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Crushing Blow": {
   "sha256": "21a185833e9bd23fb6f0ea714ef0e1dcf01a53c160a50481437f104d8d517a81",
@@ -4819,11 +4950,11 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Deadeye Shot": {
   "sha256": "384180de44aff7962b6440637e93bd3e87de07910e79a8cba48688593599f8e6",
-  "gap": "needs primitive: called shots (choosing the hit location; random locations exist)"
+  "gap": "needs primitive: called shots (the -20 called-shot penalty reduced to -10)"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Death From Above": {
   "sha256": "eae4e54486a64fca14871c83ccda843cabbd64be51d85070c263fb7d5d59936a",
-  "gap": "needs primitive: charge action"
+  "gap": "needs primitive: the 40K Charge action with a jump pack (+1d10 Damage per two Degrees, at most 2d10); the row is the talent table line, its description read from the OCR"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Deathwatch Training": {
   "sha256": "a88bc1afb77e4ba096892d569c9f82ae933231a5f092eab6a2562945324423ef",
@@ -4831,7 +4962,7 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Deflect Shot": {
   "sha256": "87e5e8f8a0be885f31adecac722b2cb547c2850fa4556d8eeb9fd096d1129c4d",
-  "gap": "needs primitive: 40K reaction economy (extra or modified Parry and Dodge)"
+  "gap": "needs primitive: Parry against Primitive ranged attacks"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Die Hard": {
   "sha256": "c6e5730ea7a0e70504d6ef4ef38e07a162aa1128b5c73096cab15ec65a099aca",
@@ -4865,7 +4996,7 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Dual Strike": {
   "sha256": "9930f48dbf04cde6d1f04310fe8b73cd2ade91b2e0e4d8cff577a49b66ab4cd0",
-  "gap": "needs primitive: fatigue levels"
+  "gap": "needs primitive: 40K two-weapon fighting (the off-hand and Two-Weapon Wielder penalties this talent reduces); one Test hits with both weapons"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Electro Graft Use": {
   "sha256": "51122d664f94488ce58a9015228b835b7bfbfee3956122f36cbe21638c37c2da",
@@ -4928,7 +5059,7 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Flesh Render": {
   "sha256": "59cb4cfba0722cdb286092cab0ce1f474398cfcb23c7668fac2608a8a4dcddb3",
-  "gap": "needs primitive: wound or damage rule outside the attack profile"
+  "gap": "needs primitive: Tearing on the doubled-dice idiom (awaiting owner ruling); this talent rolls one extra die and keeps the highest with Tearing melee weapons; the row is the talent table line, its description read from the OCR"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Foresight": {
   "sha256": "0a8258fb64fc987d6eda2fd626eadd8df1e4427b2c0d43e1c1333f6c99ad19c8",
@@ -5516,7 +5647,7 @@
  },
  "wh40krp_talent|Deathwatch: First Founding|Artificer": {
   "sha256": "ae3ab43a697d7640857d724026c8dc48a9d0083e60e0509570dcfe1c77ff9ecf",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs primitive: craftsmanship on 40K weapon and armour profiles (one item made Exceptional or Master-Crafted)"
  },
  "wh40krp_talent|Deathwatch: First Founding|Born in the Saddle": {
   "sha256": "85779ad0a89084f8b4a40f6c4e63a0ba6fcfb7fb339b764f4b93361ee9aa843c",
@@ -5524,7 +5655,7 @@
  },
  "wh40krp_talent|Deathwatch: First Founding|Deathwing Assault": {
   "sha256": "59cff0f11fb2ac7c3dd8177a1504b6f2bbca4c31a835fd896bdf5934437cd0ba",
-  "gap": "needs primitive: initiative modifier"
+  "gap": "needs primitive: Surprised or Unaware targets (attacks gain Proven (3) against them)"
  },
  "wh40krp_talent|Deathwatch: First Founding|Guerilla Training": {
   "sha256": "1e54efea42f89f90618fce176f07a1b8bc45291c791d25a84b7fe05200983991",
@@ -5572,7 +5703,7 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Air of Authority": {
   "sha256": "5abc05d29873696171871fb91c3e006bac9cf230d22bc154723389db8ff2a943",
-  "gap": "needs primitive: charge action"
+  "gap": "source: no combat rule in the text (Command Tests on more friendly NPCs; no effect on hostile targets)"
  },
  "wh40krp_talent|Only War Core Rulebook|Ambidextrous": {
   "sha256": "7e00f04f845903454c1844ae318b77ba807c9005f6c77a305f541d1af2164ca3",
@@ -5596,11 +5727,11 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Battle Rage": {
   "sha256": "ed71808898a5c7bf3cad3dd82f6198e1efb4d48df3a2d7fd825c5a438ed47689",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs primitive: the Frenzied state (Parry while Frenzied, a re-roll to enter or leave Frenzy)"
  },
  "wh40krp_talent|Only War Core Rulebook|Berserk Charge": {
   "sha256": "85ba09148f6be284075e6f3b65b4e99fa87b49e8500cf2ab5476ad50589f2417",
-  "gap": "needs primitive: charge action"
+  "gap": "needs primitive: the 40K Charge action (+30 Weapon Skill on a Charge)"
  },
  "wh40krp_talent|Only War Core Rulebook|Blade Dancer": {
   "sha256": "afc875045eb18f3b85af18c9d1a4db9ce53f1e14c8df24c458e7db16baf87d44",
@@ -5620,15 +5751,34 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Catfall": {
   "sha256": "920e748f77579012c75aa154b3f2b86aeee973e5a0ad7886b485a7681ff05344",
-  "gap": "needs primitive: wound or damage rule outside the attack profile"
+  "gap": "needs primitive: senses, climbing or non-combat movement (falling Damage reduced by Agility Bonus metres)"
  },
  "wh40krp_talent|Only War Core Rulebook|Cold Hearted": {
   "sha256": "a870bf32299abbee9dd978e23a814d26bb62f1473036e2eca67f9a9e886e5f0e",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "source: no combat rule in the text (seduction and Charm)"
  },
  "wh40krp_talent|Only War Core Rulebook|Combat Formation": {
   "sha256": "7d009cf048dddb34564d52921f436a34244dfe7111cea96ff5f4b0fbb9684873",
-  "gap": "needs primitive: initiative modifier"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "initiative",
+     "value": "={1-min(0,agb-intb)}",
+     "until": "encounter",
+     "group": "combat-formation.initiative"
+    }
+   ]
+  },
+  "params": [
+   "agb",
+   "intb"
+  ],
+  "kind": "initiative modifier",
+  "omitted": [
+   "the +1 and the Intelligence Bonus for the rest of the squad (no effects on allies)"
+  ]
  },
  "wh40krp_talent|Only War Core Rulebook|Combat Master": {
   "sha256": "b275ed7fa80e92dbb78dc3d122a985d051518578eb2f9ac30d88486979f8fad6",
@@ -5636,19 +5786,35 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Combat Sense": {
   "sha256": "97d599cbdd53a390f5c2383d9cab0bd19c1f6511c2dcc44330cb023a1fa19672",
-  "gap": "needs primitive: initiative modifier"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "initiative",
+     "value": "={-min(0,agb-perb)}",
+     "until": "encounter",
+     "group": "combat-sense.initiative"
+    }
+   ]
+  },
+  "params": [
+   "agb",
+   "perb"
+  ],
+  "kind": "initiative modifier"
  },
  "wh40krp_talent|Only War Core Rulebook|Counter Attack": {
   "sha256": "ca4fbc7080c0e08fb2bb1e4484da41249d625bd607b490c49e8310cad90c731a",
-  "gap": "needs primitive: 40K reaction economy (extra or modified Parry and Dodge)"
+  "gap": "needs primitive: 40K reaction economy (a free attack at -20 after a successful Parry)"
  },
  "wh40krp_talent|Only War Core Rulebook|Crack Shot": {
   "sha256": "80246eb8f271ef1ed45a3fdba258cb685a7ddeadec226a7c9d64e52f8a836b59",
-  "gap": "needs primitive: 40K critical damage"
+  "gap": "needs primitive: 40K Critical Damage (+2 Damage when a ranged hit causes Critical Damage)"
  },
  "wh40krp_talent|Only War Core Rulebook|Crippling Strike": {
   "sha256": "06b59addb8f88ae5022b9ca10b50d2c8acd747cdd78aeb43c4c97dda1e012d5e",
-  "gap": "needs primitive: 40K critical damage"
+  "gap": "needs primitive: 40K Critical Damage (+2 Damage when a melee hit causes Critical Damage)"
  },
  "wh40krp_talent|Only War Core Rulebook|Crushing Blow": {
   "sha256": "7a4c59eca7a3d4339f224b5c7b80e1a037832e4b7e09f4fc28d85e9383981903",
@@ -5673,11 +5839,11 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Deadeye Shot": {
   "sha256": "c80b3c13ec68a31aa9855fe435c4015179b966be922d6308f21b2d015c0de83c",
-  "gap": "needs primitive: called shots (choosing the hit location; random locations exist)"
+  "gap": "needs primitive: called shots (the -20 called-shot penalty reduced to -10)"
  },
  "wh40krp_talent|Only War Core Rulebook|Deflect Shot": {
   "sha256": "af2bacbe268bd56839a44ae9a861a5dbd530911e0c5cbb8b2caaa1e67e64b9c2",
-  "gap": "needs primitive: wound or damage rule outside the attack profile"
+  "gap": "needs primitive: Armour Points against Primitive and Thrown ranged hits only (+WS Bonus on all locations with a readied melee weapon)"
  },
  "wh40krp_talent|Only War Core Rulebook|Die Hard": {
   "sha256": "30d5282168b3991680c5bf738e0c404aacc3d82d3a02ed3a1dfb5a4d53f50be8",
@@ -5723,7 +5889,7 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Enemy": {
   "sha256": "cbc9400a3fe53ee647800df50a689334f6a0623e1cf04a4b0012712032b96fd0",
-  "gap": "needs primitive: armour or Toughness Bonus modifier"
+  "gap": "no combat effect: social test (-10 Fellowship with one group)"
  },
  "wh40krp_talent|Only War Core Rulebook|Exotic Weapon Training": {
   "sha256": "938cf8d22f2af9fb623bf230435c6deb9bdedd15b4756f213d62474c16fa64d1",
@@ -5731,7 +5897,7 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Eye of Vengeance": {
   "sha256": "4af3b0088d97172c116b5933b9c14d93f5e46cee9741af946f8d7360212ebb3f",
-  "gap": "needs primitive: Fate or Infamy points"
+  "gap": "needs primitive: spending a Fate Point for +Degrees of Success Damage and Pen on one ranged attack"
  },
  "wh40krp_talent|Only War Core Rulebook|Favoured by the Warp": {
   "sha256": "e9eeee8a2ab99f9e99f59f1b12fa4cfc8bb784fe1cd7fbdecc504d330b1328c4",
@@ -6206,15 +6372,15 @@
  },
  "wh40krp_talent|Only War: Hammer of the Emperor|Abiding Resilience": {
   "sha256": "afa05eb37a9672908e059806d91b16f694f7cfcbffb8d5a50dba2a321434dbe0",
-  "gap": "needs primitive: Fate or Infamy points"
+  "gap": "needs primitive: spending a Fate Point to regain Wounds (1d5 + Toughness Bonus) and remove a Fatigue level"
  },
  "wh40krp_talent|Only War: Hammer of the Emperor|Ace Operator": {
   "sha256": "d48c138c73c4920e238314820b5bc1d21cfd1e5e41a40a220f3c4202fa7c07f6",
-  "gap": "needs primitive: Fate or Infamy points"
+  "gap": "source: no combat rule in the text (vehicle Operate Tests)"
  },
  "wh40krp_talent|Only War: Hammer of the Emperor|Ambush": {
   "sha256": "3e68381b8b2b23ddf099b0f1667535202dd86564aac7b34c7501d101895aa12f",
-  "gap": "needs primitive: initiative modifier"
+  "gap": "needs primitive: Unaware targets (+1 Damage per two further Degrees of Success against them)"
  },
  "wh40krp_talent|Only War: Hammer of the Emperor|Bombardier": {
   "sha256": "87628a7b1a51a8269a2a2b4d7cf3a564ed4662a69fb286b418cea86742de3c5e",
@@ -6222,7 +6388,7 @@
  },
  "wh40krp_talent|Only War: Hammer of the Emperor|Calculated Barrage": {
   "sha256": "2230dfaf471290437d80d3ee01e1239b8e0b44eca3368703e4b4c3f871046335",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs primitive: Indirect weapons and Pinning Tests from their hits"
  },
  "wh40krp_talent|Only War: Hammer of the Emperor|Chain Weapon Expertise": {
   "sha256": "84b51cd6c363ff28c25b0fb1efac1d545e227e0cb3a017f889d38b1ac5ba7004",
@@ -6238,7 +6404,7 @@
  },
  "wh40krp_talent|Only War: Hammer of the Emperor|Cybernetic Boost": {
   "sha256": "d0aac2cb9a6b5959998905dee960f673097a9dda116047bd4cccb1e38a0f1128",
-  "gap": "needs primitive: Fate or Infamy points"
+  "gap": "needs primitive: spending a Fate Point and Unnatural Agility or Strength gained mid-fight, with a Fatigue level each Round"
  },
  "wh40krp_talent|Only War: Hammer of the Emperor|Cybernetic Calibrations": {
   "sha256": "98d3337a6903e2ec53b93d7a887056acb107e28e8b208bff35378d379009dd1a",
@@ -6246,7 +6412,7 @@
  },
  "wh40krp_talent|Only War: Hammer of the Emperor|Death Serves the Righteous": {
   "sha256": "a0fa3f10ac24546b6d30295efb9f2e5f4a213edc3b66dba7c480a901f8c868b8",
-  "gap": "needs primitive: Fate or Infamy points"
+  "gap": "needs primitive: spending a Fate Point to turn a ranged Damage die's 1 into a 10"
  },
  "wh40krp_talent|Only War: Hammer of the Emperor|Drop Trooper": {
   "sha256": "e4f707979b021ebae307bf53c684c5dfccc12c8e0fc4875128dcefcd7b9befc9",
@@ -6258,15 +6424,15 @@
  },
  "wh40krp_talent|Only War: Hammer of the Emperor|Excellent Cook": {
   "sha256": "d412a5b4f703d740147428e4ccc18516094d5d88382846c67da32b456966571a",
-  "gap": "needs primitive: Fate or Infamy points"
+  "gap": "needs primitive: effects on allies (+5 against Fear and Pinning for the squad after a Trade (Cook) Test before the fight)"
  },
  "wh40krp_talent|Only War: Hammer of the Emperor|Feat of Strength": {
   "sha256": "14bf53521e5c8ff41f2cd7e38b81c5d57aa9eea87a3a7307ff7b747169aa87dd",
-  "gap": "needs primitive: Fate or Infamy points"
+  "gap": "needs primitive: spending a Fate Point for Unnatural Strength until the end of the Turn, with as many Fatigue levels"
  },
  "wh40krp_talent|Only War: Hammer of the Emperor|Final Judgement": {
   "sha256": "01fccda37a9ad85f344fcb5104192cf5cdd3224590bf6bc0a89bec54b45dc0ae",
-  "gap": "needs primitive: Fate or Infamy points"
+  "gap": "needs primitive: spending a Fate Point after a ranged kill (a Command Test: +5 per Degree to allies' and -5 per Degree to foes' next WS or BS Test in 10 m)"
  },
  "wh40krp_talent|Only War: Hammer of the Emperor|Guardian": {
   "sha256": "7cc741ce0ec791b0c65c3198b5ca861df730914a2e26a30c9dcf740957726351",
@@ -6410,7 +6576,7 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Air of Authority": {
   "sha256": "1715bdaf8fe481d738945f81012bf0ca494dff131bcea7830b61b9879fdeb5fc",
-  "gap": "needs primitive: charge action"
+  "gap": "source: no combat rule in the text (Command Tests on more friendly NPCs; no effect on hostile targets)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Ambidextrous": {
   "sha256": "a176b82495603c60adf05c6a8027b78977f077ffc1e543415233efad380ac62e",
@@ -6418,7 +6584,7 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Armour of Contempt": {
   "sha256": "c757371be4152fc28be17a2a92db7cca9fc0f2adb40167cd78146b29dac0f945",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs primitive: Corruption Points gained reduced by 1, and a Willpower Test to ignore accumulated Corruption for a Round"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Assassin Strike": {
   "sha256": "8493d0f448973584e3ed135a298b6bb820d583798b4bd992761a68fc5a18aac2",
@@ -6426,7 +6592,7 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Autosanguine": {
   "sha256": "b1f52f1a553f73edf838731b6308cb28cf509f20a8bc9609b2a7c40eb43c07b2",
-  "gap": "needs primitive: wound or damage rule outside the attack profile"
+  "gap": "no combat effect: natural healing rate"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Basic Weapon Training": {
   "sha256": "4890d38af53712ac64773a94bbc406b66b5d81c91f1dcaa53419f3a2bcb18f45",
@@ -6438,11 +6604,11 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Battle Rage": {
   "sha256": "6c7b51216446bbc26535315b81257a910fded9d3eb0e993cb47e01c5fb00338f",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs primitive: the Frenzied state (Parry while Frenzied, a re-roll to enter or leave Frenzy)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Berserk Charge": {
   "sha256": "6833520770c5401139a408e89ad4b8a82c4e9af603a5a74246df144b54377d5e",
-  "gap": "needs primitive: charge action"
+  "gap": "needs primitive: the 40K Charge action (+20 Weapon Skill on a Charge)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Binary Chatter": {
   "sha256": "a6d9d40df61319af95b8a56692752015082486cf96c75b419cf653108f2853eb",
@@ -6454,7 +6620,7 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Blessed Radiance": {
   "sha256": "db2cb9aa80034dfec9bbf19f00781199eb1c421315297a6900581410b6698d07",
-  "gap": "needs primitive: Fate or Infamy points"
+  "gap": "needs primitive: spending a Fate Point (a Fate Point given to an ally; a burned one makes allies immune to Fear and daemonic presence with +10 against psychic attack)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Blind Fighting": {
   "sha256": "218314d3792a6a4867bd9b7f375092c9c83b2906d826cf42802b8171869fd93e",
@@ -6470,11 +6636,11 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Catfall": {
   "sha256": "12a135a4fd941b5629a498a56f46234c3f46a774ff5fbeb56d1827be07c52089",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "needs primitive: senses, climbing or non-combat movement (falling Damage reduced by Agility Bonus metres)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Chem Geld": {
   "sha256": "65896102dc18dddc242479775c9c8d8ba200d10a45f2d8494269af0c1ed9f9d7",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "source: no combat rule in the text (seduction and Charm)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Cleanse and Purify": {
   "sha256": "f0b94d6d7153d850122c9ae7c14cad9569342a34858e9b2e43481a8319103125",
@@ -6482,7 +6648,7 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Combat Formation": {
   "sha256": "b37dd3939f5c7ebff544b5708b4f90fd6086acd3ad5c5f317285c4febd6a4e56",
-  "gap": "needs primitive: initiative modifier"
+  "gap": "needs primitive: effects on allies (other members of the group may use the character's Intelligence Bonus for Initiative)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Combat Master": {
   "sha256": "b1528bc97e09c1e79d5daea9b9c69db5e2f41cbf71528280491e97aeb36bf476",
@@ -6490,7 +6656,23 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Combat Sense": {
   "sha256": "30f2bd5b3cda5802c29845934f85d15efaaf89656fea3ab01356c8f05eda20bd",
-  "gap": "needs primitive: initiative modifier"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "initiative",
+     "value": "={-min(0,agb-perb)}",
+     "until": "encounter",
+     "group": "combat-sense.initiative"
+    }
+   ]
+  },
+  "params": [
+   "agb",
+   "perb"
+  ],
+  "kind": "initiative modifier"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Concealed Cavity": {
   "sha256": "1832e645d08c7a122ed5d82cee751916abb45a7ea5a2ebddbc1b49aac2f1f1c0",
@@ -6498,15 +6680,15 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Counter Attack": {
   "sha256": "8e9dc8a74113ea79e87ef18ae340b41ee5fffa0321530f3bf5075017d28bae59",
-  "gap": "needs primitive: 40K reaction economy (extra or modified Parry and Dodge)"
+  "gap": "needs primitive: 40K reaction economy (a free attack at -20 after a successful Parry)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Crack Shot": {
   "sha256": "afd91121f9a74b845420d7b414563c635e0f0eab7ec7e8d508e711253e23aba0",
-  "gap": "needs primitive: 40K critical damage"
+  "gap": "needs primitive: 40K Critical Damage (+2 Damage when a ranged hit causes Critical Damage)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Crippling Strike": {
   "sha256": "69f8acd48ca10eb46861e343a289e56b2ca3137bcbadbb4c81d60cb1c4afb797",
-  "gap": "needs primitive: 40K critical damage"
+  "gap": "needs primitive: 40K Critical Damage (+4 Damage when a melee hit causes Critical Damage)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Crushing Blow": {
   "sha256": "9bed6bd1e8e02d4c90320b9d884b0b062ba46d11ceb8fb373c072338ddfe28b6",
@@ -6530,15 +6712,15 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Dark Soul": {
   "sha256": "f6c41644554f6226519c490aa3b243699812c433dbe15a8d0698c5cbdb85147e",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "source: no combat rule in the text (Malignancy Tests from Corruption)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Deadeye Shot": {
   "sha256": "e4c43880d22469af4c2426d7c805fd14584f0411174c96df309389fae7dba685",
-  "gap": "needs primitive: called shots (choosing the hit location; random locations exist)"
+  "gap": "needs primitive: called shots (the -20 called-shot penalty reduced to -10)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Decadence": {
   "sha256": "5c8e81fecc50c5548c3696d6054d30f5310e554386772d69cd32ca59a715b3ce",
-  "gap": "needs primitive: armour or Toughness Bonus modifier"
+  "gap": "no combat effect: resistance to drugs and alcohol"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Die Hard": {
   "sha256": "1c91288ffcd681cb43a58de3c4147de645b6e943eb500c9767782291b1af5c7b",
@@ -6564,7 +6746,7 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Divine Ministration": {
   "sha256": "9a1d580d255b8a818b3127c69944e44ab158faef94a4073314ec4db84559c9dd",
-  "gap": "needs primitive: Fate or Infamy points"
+  "gap": "needs primitive: spending a Fate Point (Medicae healing of Willpower Bonus, Fatigue removed, a burned one turning death into Critically Wounded)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Double Team": {
   "sha256": "62a09bdbf526ef3111f33d310598def45ea42e5ee70932a2c9ab10d7de189d64",
@@ -6572,19 +6754,19 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Dual Shot": {
   "sha256": "517aadf877e87f44aa69cc0edb1e7817c81fe41e44a35e4c7f3e13787a991a56",
-  "gap": "needs primitive: 40K reaction economy (extra or modified Parry and Dodge)"
+  "gap": "needs primitive: 40K two-weapon fighting (the off-hand and Two-Weapon Wielder penalties this talent reduces); one Test hits with both weapons"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Dual Strike": {
   "sha256": "59893c5459ae4749a978e39bc673be1d9a519f6b6164f8ab211f0cf48e397c1d",
-  "gap": "needs primitive: 40K reaction economy (extra or modified Parry and Dodge)"
+  "gap": "needs primitive: 40K two-weapon fighting (the off-hand and Two-Weapon Wielder penalties this talent reduces); one Test hits with both weapons"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Duty Unto Death": {
   "sha256": "9ba0201fde5061c4a34c2aa2870730363fdaf8fd232b8326a4bb3e9f6ba017da",
-  "gap": "needs primitive: fatigue levels"
+  "gap": "needs primitive: ignoring the effects of injury, Fatigue and Stunning for the fight (40K Critical Effects, Fatigue and Stunned)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Electrical Succour": {
   "sha256": "ec4b14f9545de8be00d5b1248478708d00826b358cb552c2b35acad83096fed2",
-  "gap": "needs primitive: charge action"
+  "gap": "source: no combat rule in the text (removing Fatigue over a minute of ritual)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Electro Graft Use": {
   "sha256": "0bddd7d473799037d5169638c6fa42542b3d8122f1d2f492bf65d264b1e7dbc3",
@@ -6596,7 +6778,7 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Energy Cache": {
   "sha256": "085826c25cad330741da4c28e4a5f9b267ff8f82c8795f22cfed365caef8bd7e",
-  "gap": "needs primitive: charge action"
+  "gap": "needs primitive: 40K Fatigue levels (Luminen Blast, Charge and Shock cost none)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Enhanced Bionic Frame": {
   "sha256": "9654910446729ab434a577edc7d9ba5443eb00332393cba5adf63ef7cea12a9b",
@@ -7234,7 +7416,7 @@
  },
  "wh40krp_talent|Rogue Trader: Hostile Acquisitions|Combat Flair": {
   "sha256": "6e821957134ff902549fa5b67470e87c34fc32869df936ca6c2e51f766794545",
-  "gap": "needs primitive: 40K reaction economy (extra or modified Parry and Dodge)"
+  "gap": "needs primitive: a Weapon Skill-only penalty on a foe (-10, -5 more per Degree) from an Opposed Charm against Willpower Test"
  },
  "wh40krp_talent|Rogue Trader: Hostile Acquisitions|Grand Oratory": {
   "sha256": "f5cb9738c9fa177f2307ba43e5044c5111b7e1c2989ee821117fb40373c6ee64",
@@ -7274,11 +7456,11 @@
  },
  "wh40krp_talent|Rogue Trader: Into the Storm|Best of the Best": {
   "sha256": "86c2535ba98715d747874a53c493f12ca89f25d4dd2bcaf328c371da0da28933",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "source: no combat rule in the text (wins ties on Opposed Pilot and Interaction Tests)"
  },
  "wh40krp_talent|Rogue Trader: Into the Storm|Ded Sneaky": {
   "sha256": "cc15a24b3b622df667ca20cdb6d7993c42ddbd5e695309476f1240dbc3828241",
-  "gap": "needs primitive: fear, pinning, frenzy, insanity or corruption"
+  "gap": "needs primitive: a Fear rating gained when attacking from unseen (Fear (1), or +1)"
  },
  "wh40krp_talent|Rogue Trader: Into the Storm|Physical Perfection": {
   "sha256": "fde3855556a7fc406c89121d4316fe734f7eecd2471ba08584017ee96bd474ae",

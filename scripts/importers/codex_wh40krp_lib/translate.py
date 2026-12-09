@@ -1942,6 +1942,187 @@ GAPS.update({
 })
 
 
+# Batch 7 (corpus translator), each read from the row's full text (the Deathwatch
+# core summary lines of Combat Formation, Armour-Monger, Flesh Render, Death
+# From Above, Bastion of Iron Will and Dual Strike from the OCR of the book page).
+TOE, DHIH = "Black Crusade: Tome of Excess", "Dark Heresy: The Inquisitor's Handbook"
+
+
+def _initiative(name, value, params, **extra):
+    """An initiative modifier on the card's 40K initiative (its Agility Bonus)."""
+    return dict(rule=dict(time="initial", effects=[dict(
+        op="mod", stat="initiative", value=value, until="encounter",
+        group=f"{name}.initiative")]), params=params, kind="initiative modifier", **extra)
+
+
+# Combat Sense: Perception Bonus in place of Agility Bonus for Initiative, as
+# the difference when it is higher (the card's initiative is its Ag Bonus).
+COMBAT_SENSE = _initiative("combat-sense", "={-min(0,agb-perb)}", ["agb", "perb"])
+# Combat Formation (OW, BC): +1 to the whole group's Initiative, and any member
+# may use the character's Intelligence Bonus in place of his Agility Bonus.
+COMBAT_FORMATION = _initiative(
+    "combat-formation", "={1-min(0,agb-intb)}", ["agb", "intb"],
+    omitted=["the +1 and the Intelligence Bonus for the rest of the squad (no effects on "
+             "allies)"])
+TRANSLATIONS.update({
+    **{("wh40krp_talent", b, "Combat Sense"): COMBAT_SENSE for b in [RT, DW, OW, BC, DHA]},
+    ("wh40krp_talent", OW, "Combat Formation"): COMBAT_FORMATION,
+    ("wh40krp_talent", BC, "Combat Formation"): COMBAT_FORMATION,
+    # Consumed by Spite (DH: Disciples of the Dark Gods): +10 to resist Fear and
+    # mind control, +30 to resist Intimidation.
+    ("wh40krp_talent", "Dark Heresy: Disciples of the Dark Gods", "Consumed by Spite"): dict(
+        rule=dict(time="initial", effects=[
+            dict(op="mod", stat=s, value=v, until="encounter", group=f"consumed-by-spite.{s}")
+            for s, v in [("test.fear", 10), ("test.mind_control", 10),
+                         ("test.intimidation", 30)]]),
+        params=[], kind="test modifier",
+        omitted=["the +30 against Interrogation (out of the fight)",
+                 "ignoring Stunned on a Difficult (-10) Willpower Test (no 40K Stunned in the "
+                 "engine)"]),
+    # Death Blow (DH: Ascension): +2 to all melee Damage.
+    ("wh40krp_talent", DHA, "Death Blow"): dict(
+        CRUSHING, omitted=["+4 Damage on Critical Damage (no 40K critical damage in the engine)",
+                           "nominating the hit location of every melee hit (no called shots or "
+                           "hit locations in the engine)"]),
+    # Favoured by Fate (DH: Ascension): one permanent Fate Point (the engine
+    # spends Fate Points on d100 re-rolls).
+    ("wh40krp_talent", DHA, "Favoured by Fate"): dict(
+        rule=dict(time="initial", effects=[dict(op="mod", stat="fate", value=1,
+                                                until="encounter", group="favoured-by-fate.fate")]),
+        params=[], kind="fate point"),
+})
+
+FATE_SPEND = "needs primitive: spending a Fate Point"
+CRIT = "needs primitive: 40K Critical Damage"
+CHARGE = "needs primitive: the 40K Charge action"
+PARRY_ATTACK = ("needs primitive: 40K reaction economy (a free attack at -20 after a "
+                "successful Parry)")
+CALLED = "needs primitive: called shots (the -20 called-shot penalty reduced to -10)"
+FRENZY_STATE = ("needs primitive: the Frenzied state (Parry while Frenzied, a re-roll to enter "
+                "or leave Frenzy)")
+CORRUPTION = ("needs primitive: Corruption Points gained reduced by 1, and a Willpower Test to "
+              "ignore accumulated Corruption for a Round")
+INITIATIVE_ALLIES = (ALLIES + " (other members of the group may use the character's "
+                     "Intelligence Bonus for Initiative)")
+FALL = ("needs primitive: senses, climbing or non-combat movement (falling Damage reduced by "
+        "Agility Bonus metres)")
+SOCIAL = NO_FIGHT + " (social and Minion rules)"
+GAPS.update({
+    **_talent("Abiding Resilience", [HOTE], FATE_SPEND + " to regain Wounds (1d5 + Toughness "
+              "Bonus) and remove a Fatigue level"),
+    **_talent("Ace Operator", [HOTE], NO_FIGHT + " (vehicle Operate Tests)"),
+    **_talent("Addictrix", [TOE], SOCIAL),
+    **_talent("Air of Authority", [RT, OW, BC], NO_FIGHT + " (Command Tests on more friendly "
+              "NPCs; no effect on hostile targets)"),
+    **_talent("Air of Authority", [TOE], NO_FIGHT + " (+10 to Command in a Social Conflict)"),
+    **_talent("Ambush", [HOTE], "needs primitive: Unaware targets (+1 Damage per two further "
+              "Degrees of Success against them)"),
+    **_talent("Armour of Contempt", [DH, RT], CORRUPTION),
+    **_talent("Armour-Monger", [DW], "needs primitive: an Armour Point bonus on the locations "
+              "the armour covers (+2; a dr modifier ignores Penetration and reaches unarmoured "
+              "locations); the row is the talent table line, its description read from the OCR"),
+    **_talent("Artificer", ["Deathwatch: First Founding"], "needs primitive: craftsmanship on "
+              "40K weapon and armour profiles (one item made Exceptional or Master-Crafted)"),
+    **_talent("Aura of Faith", ["Dark Heresy: Daemon Hunter"], DAEMONIC + "; Warp Instability "
+              "Tests in a Willpower Bonus radius, 1d5 per Degree of Failure ignoring Armour "
+              "and TB"),
+    **_talent("Autosanguine", [DH, RT], "no combat effect: natural healing rate"),
+    **_talent("Bastion of Iron Will", [DW], "needs primitive: Opposed Tests against psychic "
+              "powers (Psy Rating doubled in them; powers carry no tag a resistance can read)"),
+    **_talent("Battle Rage", [DH, RT, DW, OW, BC], FRENZY_STATE),
+    **_talent("Beast Hunter", [DHIH], CRIT + " and Size classes (+3 Damage on Critical "
+              "Effects against Hulking or larger creatures)"),
+    **_talent("Beloved Leader", [TOE], SOCIAL),
+    **_talent("Berserk Charge", [DH, RT, DW], CHARGE + " (+20 Weapon Skill on a Charge)"),
+    **_talent("Berserk Charge", [OW, BC], CHARGE + " (+30 Weapon Skill on a Charge)"),
+    **_talent("Best of the Best", ["Rogue Trader: Into the Storm"], NO_FIGHT + " (wins ties "
+              "on Opposed Pilot and Interaction Tests)"),
+    **_talent("Betrayer", [BC], NO_FIGHT + " (Infamy Tests after killing an ally or Minion)"),
+    **_talent("Blessed Radiance", [RT, DHIH], FATE_SPEND + " (a Fate Point given to an ally; "
+              "a burned one makes allies immune to Fear and daemonic presence with +10 against "
+              "psychic attack)"),
+    **_talent("Calculated Barrage", [HOTE], "needs primitive: Indirect weapons and Pinning "
+              "Tests from their hits"),
+    **_talent("Catfall", [DH, RT, DW, OW, BC], FALL),
+    **_talent("Chem Geld", [RT], NO_FIGHT + " (seduction and Charm)"),
+    **_talent("Cold Hearted", [OW, BC], NO_FIGHT + " (seduction and Charm)"),
+    **_talent("Combat Flair", ["Rogue Trader: Hostile Acquisitions"], "needs primitive: a "
+              "Weapon Skill-only penalty on a foe (-10, -5 more per Degree) from an Opposed "
+              "Charm against Willpower Test"),
+    **_talent("Combat Formation", [RT, DHA], INITIATIVE_ALLIES),
+    **_talent("Combat Formation", [DW], INITIATIVE_ALLIES + "; the row is the talent table "
+              "line, its description read from the OCR"),
+    **_talent("Conditioned Intellect", [DHA], NO_FIGHT + " (study and recall)"),
+    **_talent("Counter Attack", [RT, DW, OW, BC], PARRY_ATTACK),
+    **_talent("Counter-attack", [DH], PARRY_ATTACK),
+    **_talent("Crack Shot", [DH, RT, DW, OW, BC], CRIT + " (+2 Damage when a ranged hit "
+              "causes Critical Damage)"),
+    **_talent("Crippling Strike", [DH], CRIT + " (+1d5-1 Damage when a melee hit causes "
+              "Critical Damage)"),
+    **_talent("Crippling Strike", [RT, DW], CRIT + " (+4 Damage when a melee hit causes "
+              "Critical Damage)"),
+    **_talent("Crippling Strike", [OW, BC], CRIT + " (+2 Damage when a melee hit causes "
+              "Critical Damage)"),
+    **_talent("Cursed Heirloom", [BC], "needs primitive: a chosen weapon or armour with a "
+              "random curse (Table 4-5); the row breaks into Table 4-4, its curse table in "
+              "the Double Team row"),
+    **_talent("Cybernetic Boost", [HOTE], FATE_SPEND + " and Unnatural Agility or Strength "
+              "gained mid-fight, with a Fatigue level each Round"),
+    **_talent("Daemonic Essence", ["Dark Heresy: The Radical's Handbook"], "needs primitive: a "
+              "daemonic transformation (Daemonic, From Beyond and Warp Instability traits and a "
+              "-10 Willpower presence for 10 Rounds)"),
+    **_talent("Dark Oratory", [TOE], NO_FIGHT + " (Infamy in a Social Conflict)"),
+    **_talent("Dark Soul", [DH, RT], NO_FIGHT + " (Malignancy Tests from Corruption)"),
+    **_talent("Deadeye Shot", [DH, RT, DW, OW, BC], CALLED),
+    **_talent("Death From Above", [DW], CHARGE + " with a jump pack (+1d10 Damage per two "
+              "Degrees, at most 2d10); the row is the talent table line, its description "
+              "read from the OCR"),
+    **_talent("Death Serves the Righteous", [HOTE], FATE_SPEND + " to turn a ranged Damage "
+              "die's 1 into a 10"),
+    **_talent("Deathwing Assault", ["Deathwatch: First Founding"], "needs primitive: Surprised "
+              "or Unaware targets (attacks gain Proven (3) against them)"),
+    **_talent("Decadence", [RT], "no combat effect: resistance to drugs and alcohol"),
+    **_talent("Ded Sneaky", ["Rogue Trader: Into the Storm"], "needs primitive: a Fear rating "
+              "gained when attacking from unseen (Fear (1), or +1)"),
+    **_talent("Deflect Shot", [DH, DW], "needs primitive: Parry against Primitive ranged "
+              "attacks"),
+    **_talent("Deflect Shot", [OW, BC], "needs primitive: Armour Points against Primitive and "
+              "Thrown ranged hits only (+WS Bonus on all locations with a readied melee "
+              "weapon)"),
+    **_talent("Divine Ministration", [RT, DHIH], FATE_SPEND + " (Medicae healing of Willpower "
+              "Bonus, Fatigue removed, a burned one turning death into Critically Wounded)"),
+    **_talent("Double Team", [BC], GANG_UP),
+    **_talent("Dual Shot", [RT], TWO_WEAPON + "; one Test hits with both weapons"),
+    **_talent("Dual Strike", [RT, DW], TWO_WEAPON + "; one Test hits with both weapons"),
+    **_talent("Duty Unto Death", [RT], "needs primitive: ignoring the effects of injury, "
+              "Fatigue and Stunning for the fight (40K Critical Effects, Fatigue and Stunned)"),
+    **_talent("Electrical Succour", [DH, RT], NO_FIGHT + " (removing Fatigue over a minute of "
+              "ritual)"),
+    **_talent("Electro Illumination", [DHA], SHOCKING + " (a 10 m or melee attack of 1d10 + WP "
+              "Bonus Energy, Pen WP Bonus, boosted by spending Wounds)"),
+    **_talent("Eloquent", [TOE], NO_FIGHT + " (Infamy in a Social Conflict)"),
+    **_talent("Enemy", [OW], "no combat effect: social test (-10 Fellowship with one group)"),
+    **_talent("Energy Cache", [DH, RT], FATIGUE + " (Luminen Blast, Charge and Shock cost none)"),
+    **_talent("Excellent Cook", [HOTE], ALLIES + " (+5 against Fear and Pinning for the squad "
+              "after a Trade (Cook) Test before the fight)"),
+    **_talent("Excessive Wealth", [BC], NO_FIGHT + " (resources and currency)"),
+    **_talent("Eye of Vengeance", [OW], FATE_SPEND + " for +Degrees of Success Damage and Pen "
+              "on one ranged attack"),
+    **_talent("Eye of Vengeance", [BC], "needs primitive: spending an Infamy Point for "
+              "+Degrees of Success Damage and Pen on one ranged attack"),
+    **_talent("Feat of Strength", [HOTE], FATE_SPEND + " for Unnatural Strength until the end "
+              "of the Turn, with as many Fatigue levels"),
+    **_talent("Final Judgement", [HOTE], FATE_SPEND + " after a ranged kill (a Command Test: "
+              "+5 per Degree to allies' and -5 per Degree to foes' next WS or BS Test in 10 m)"),
+    **_talent("Flesh Render", [DW], "needs primitive: Tearing on the doubled-dice idiom "
+              "(awaiting owner ruling); this talent rolls one extra die and keeps the highest "
+              "with Tearing melee weapons; the row is the talent table line, its description "
+              "read from the OCR"),
+    **_talent("Frenzy", [DH], "needs primitive: the Frenzied state (combat bonuses in a "
+              "psychotic rage)"),
+})
+
+
 def verdict(family, book, name):
     for (fam, prefix, n), gap in GAPS.items():
         if fam == family and fold(book).startswith(fold(prefix)) and fold(name) == fold(n):
