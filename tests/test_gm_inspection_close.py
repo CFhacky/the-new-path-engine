@@ -1,12 +1,13 @@
 """Exercise the read-only replay of a synthetic, interrupted close."""
 
 import copy
+import json
 import unittest
 from unittest.mock import patch
 
 from scripts.gm_close import digest, reconcile_session_close
 from scripts.gm_evidence import CHANGE_LOG
-from scripts.gm_inspection_close import PROSE_SCENES, SESSION_LOGS, inspect_partial_close
+from scripts.gm_inspection_close import PROSE_SCENES, SESSION_LOGS, attest_partial_close_inputs, inspect_partial_close
 from scripts.gm_ordinary_writer import key, normalized, plan_gm_record
 from scripts.gm_recorder import normalize_event
 from scripts.gm_shared_close import plan
@@ -214,6 +215,24 @@ class PartialCloseTests(unittest.TestCase):
         verified = next(row for row in result["destinations"] if row["destination_id"] == "change")
         self.assertEqual((verified["status"], verified["effect_ids"]), ("verified", ["PAPER-EFFECT-005"]))
         self.assertEqual([row["destination_id"] for row in result["resume_plan"]], ["note"])
+
+    def test_host_must_open_exact_review_and_destinations(self):
+        request = partial_close_request()
+        review_url = "https://app.notion.com/p/" + "0" * 32
+        request["sources"]["review"]["url"] = review_url
+        original = "```json\n" + json.dumps(request["review"]["packet"]) + "\n```"
+        pages = {review_url: {"text": original, "complete": True}}
+        pages.update({request["sources"][identity]["url"]: {"text": readback["markdown"], "complete": True}
+                      for identity, readback in request["readbacks"].items()})
+        attest_partial_close_inputs(request, pages, {"review": original})
+        altered = copy.deepcopy(request)
+        altered["review"]["packet"]["destinations"][2]["filing"]["operation_id"] = "RETRY-WRONG"
+        _rehash_review(altered)
+        with self.assertRaisesRegex(ValueError, "reviewed close JSON"):
+            attest_partial_close_inputs(altered, pages, {"review": original})
+        pages[REGISTER]["text"] = _register(4)
+        with self.assertRaisesRegex(ValueError, "register: complete readback"):
+            attest_partial_close_inputs(request, pages, {"review": original})
 
 
 if __name__ == "__main__":

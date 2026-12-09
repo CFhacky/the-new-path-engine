@@ -135,14 +135,18 @@ def _register_row(ref, source, readback, context, close, record):
 
 def _ordinary_row(target, ref, source, readback, context):
     require(ref["kind"] == "notion_page", "An ordinary record needs its assigned Notion page")
-    note = target["filing"].get("note_markdown")
-    if note:
-        universe, lane, *_ = field(note, "Universe / lane / branch").split(" / ")
-        require(universe.casefold() in {"u2", "universe 2"} and lane == context["lane"],
-                "Ordinary filing belongs to a different universe or lane")
     md = _notion_markdown(ref, readback)
     _match_digest(digest(md), source["sha256"], "Ordinary record readback")
-    result = plan_gm_record(ref["url"], readback, target["filing"])
+    filing = target["filing"]
+    require(filing["action"] in {"file", "amend", "adopt"}, "Use the original ordinary filing action")
+    note = filing.get("note_markdown")
+    if filing["action"] == "adopt":
+        note = plan_gm_record(ref["url"], readback, {"record_id": filing["record_id"], "action": "recover"}).get("note_markdown")
+    require(isinstance(note, str) and note, "Recover the exact reviewed ordinary note")
+    scope = field(note, "Universe / lane / branch").split(" / ", 2)
+    require(len(scope) == 3 and scope[0].casefold() in {"u2", "universe 2"} and scope[1] == context["lane"],
+            "Ordinary filing belongs to a different universe or lane")
+    result = plan_gm_record(ref["url"], readback, filing)
     native = result["status"]
     row = {"native_status": native, "record_id": result.get("record_id"),
            "operation_id": result.get("operation_id"), "readback_sha256": digest(md)}
@@ -277,7 +281,17 @@ def inspect_partial_close(request: dict) -> dict:
         return {"status": "invalid_request", "reason": str(exc), "resume_plan": [], **BOUNDARY}
 
 
-def hosted_close_coverage(request, opened, bindings):
+def _native_properties(raw):
+    if not isinstance(raw, str):
+        return {}
+    try:
+        properties = json.loads(raw)
+    except ValueError:
+        return {}
+    return properties if isinstance(properties, dict) else {}
+
+
+def hosted_close_coverage(request, opened, bindings, native_properties=None):
     """Check the exact original review and destination readback against host-opened text.
 
     ``opened`` maps source IDs to authenticated page Markdown. ``bindings`` is
@@ -296,7 +310,7 @@ def hosted_close_coverage(request, opened, bindings):
         original = None
     if not isinstance(original, dict) or evidence_digest(original) != evidence_digest(packet):
         return ["Original reviewed close JSON did not match its authenticated source"]
-    holds = []
+    holds, native_properties = [], native_properties or {}
     try:
         for target in _destination_order(packet["destinations"]):
             identifier, source_id = target["id"], target["source"]
@@ -305,18 +319,23 @@ def hosted_close_coverage(request, opened, bindings):
                 continue
             kind = target["kind"]
             source = request["sources"][source_id]
+            original_properties = _native_properties(native_properties.get(source_id))
             if kind == "campaign_change":
-                # When a completed recorder receipt is part of the proof, the
-                # original opened page must itself contain that exact native
-                # event digest. The typed page packet is checked by the native verifier.
                 if "receipt" in readback and "page" in readback:
-                    receipt_marker = "GM receipt " + evidence_digest(normalize_event(target["event"]))
-                    if receipt_marker not in opened[source_id]:
-                        holds.append(f"{identifier}: original event digest missing from the opened recorder page")
+                    event = normalize_event(target["event"])
+                    summary = f"GM receipt {evidence_digest(event)}\n{event['summary']}"
+                    if (normalized(original_properties.get("Summary", "")) != normalized(summary)
+                            or original_properties.get("Change") != f"GM event · {event['event_id']}"
+                            or original_properties.get("Session") != event["session"]):
+                        holds.append(f"{identifier}: canonical event properties differ from the original recorder proof")
             else:
                 candidate = readback["body"] if kind in {"session_log", "prose_scene"} else readback
                 if _notion_markdown(source, candidate) != opened[source_id]:
                     holds.append(f"{identifier}: complete readback differs from the opened destination")
+                if kind in {"session_log", "prose_scene"}:
+                    session_field = "Global Seq" if kind == "session_log" else "Session"
+                    if original_properties.get(session_field) != request["context"]["id"]:
+                        holds.append(f"{identifier}: original native session identifier differs")
     except AUDIT_ERRORS:
         holds.append("One or more destination readbacks could not be bound to an opened original")
     return holds
@@ -324,7 +343,7 @@ def hosted_close_coverage(request, opened, bindings):
 
 def attest_partial_close_inputs(inputs, pages, bindings):
     """Reject a hosted packet that substitutes typed evidence for opened originals."""
-    opened = {}
+    opened, native_props = {}, {}
     for source_id, source in inputs["sources"].items():
         identifier = _page_key(source["url"])
         require(identifier is not None, "Hosted partial-close evidence requires its exact Notion source page")
@@ -332,5 +351,6 @@ def attest_partial_close_inputs(inputs, pages, bindings):
         require(page.get("complete") is True and isinstance(page.get("text"), str),
                 "Read the complete original close source and destinations")
         opened[source_id] = page["text"]
-    holds = hosted_close_coverage(inputs, opened, bindings)
+        native_props[source_id] = page.get("native_properties")
+    holds = hosted_close_coverage(inputs, opened, bindings, native_props)
     require(not holds, holds[0] if holds else "Close readbacks verified")
