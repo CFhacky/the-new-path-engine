@@ -436,16 +436,17 @@ RIDERS = {"Flaming": "fire", "Frost": "cold", "Shock": "electricity"}
 # read from the row (x2 and x3 must both read). The base ability's own rider
 # (Flaming, Frost, Shock) is that row's: a burst weapon carries both affixes.
 BURSTS = {"Flaming Burst": "fire", "Icy Burst": "cold", "Shocking Burst": "electricity"}
+# Aligned abilities (abilities ALIGNED_DICE, owner ruling 2026-12-09: added
+# before DR): (the alignment the extra dice hit, the alignment the weapon
+# counts as against DR), both read from the row.
+ALIGNED = {"Holy": ("evil", "good"), "Unholy": ("good", "evil"),
+           "Axiomatic": ("chaotic", "lawful"), "Anarchic": ("lawful", "chaotic")}
 # Armour special abilities that give energy resistance.
 RESISTS = {"Acid Resistance": "acid", "Cold Resistance": "cold",
            "Electricity Resistance": "electricity", "Fire Resistance": "fire",
            "Sonic Resistance": "sonic"}
 # The primitive each other DMG ability needs.
 DMG_GAPS = {
-    "Anarchic": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling)",
-    "Axiomatic": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling)",
-    "Holy": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling)",
-    "Unholy": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling)",
     "Bane": "needs primitive: creature-type-conditional attack and damage bonus",
     "Brilliant Energy": "needs primitive: ignore armor and shield AC bonuses",
     "Dancing": "needs primitive: autonomous animated weapon",
@@ -510,6 +511,18 @@ def dmg_affix(name, full):
         if not (one and two and one[1] == two[1] and _energy(one[2], kind) and _energy(two[2], kind)):
             raise Unsupported("source: critical-hit dice unreadable in the recovered text")
         return {"crit_riders": [{"kind": kind, "value": "1d" + one[1], "per_multiplier": True}]}, "weapon"
+    if name in ALIGNED:
+        against, counts = ALIGNED[name]
+        # "2dé" is the OCR of 2d6 in the Axiomatic row.
+        m = re.search(r"extra\s+(\d)d[6é]\s+points?\.?\s+of\s+damage[\s|.]*against\s+all\s+of[\s|]*"
+                      r"(\w+)\s+alignment", text)
+        if not m or m[2].casefold() != against:
+            raise Unsupported("source: extra damage dice unreadable in the recovered text")
+        aligned = re.search(r"bypasses\s+the\s+cor", text) is not None
+        patch = {"aligned_dice": [{"alignments": [against], "value": m[1] + "d6"}]}
+        if aligned:
+            patch["overcomes"] = [counts]
+        return patch, "weapon"
     if name == "Keen":
         # The weapon profile's threat range ('critical', the lowest threatening
         # d20 face) widens to twice its width: 19-20 becomes 17-20.
@@ -557,6 +570,10 @@ def apply_weapon(profile, patch):
         out["riders"] = list(out.get("riders", [])) + copy.deepcopy(patch["riders"])
     if "crit_riders" in patch:
         out["crit_riders"] = list(out.get("crit_riders", [])) + copy.deepcopy(patch["crit_riders"])
+    if "aligned_dice" in patch:
+        out["aligned_dice"] = list(out.get("aligned_dice", [])) + copy.deepcopy(patch["aligned_dice"])
+    if "overcomes" in patch:
+        out["overcomes"] = sorted(set(out.get("overcomes", [])) | set(patch["overcomes"]))
     if "threat_multiplier" in patch:
         width = 21 - out.get("critical", 20)
         out["critical"] = max(1, 21 - width * patch["threat_multiplier"])
@@ -594,7 +611,8 @@ REFERENCE_PROFILE = dict(op="profile", accuracy=2, dice="1d8", bonus=1, critical
 def validate_patch(kind, patch):
     validate_effect = _scripts("abilities").validate_effect
     if kind == "weapon":
-        known = set(patch) <= {"riders", "crit_riders", "threat_multiplier"} and bool(patch)
+        known = (set(patch) <= {"riders", "crit_riders", "threat_multiplier", "aligned_dice",
+                                "overcomes"} and bool(patch))
         if not known or patch.get("threat_multiplier", 2) != 2:
             raise ValueError("invalid weapon patch")
         validate_effect(apply_weapon(REFERENCE_PROFILE, patch), set())

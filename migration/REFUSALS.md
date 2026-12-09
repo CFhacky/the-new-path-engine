@@ -518,6 +518,16 @@ abilities.validate checks a profile's overcomes, enhancement and armor_divisor a
 | `dr_overcome` | `DR bypass label` | 1 | no |
 | `check_effects` | `DR bypass fields on {name}` | 1 | no |
 
+### aligned-dice
+
+Scope: **input guard**.
+
+abilities.validate_aligned_dice checks a profile's aligned_dice (ALIGNED_DICE, owner ruling 2026-12-09: added before DR) when the sheet compiles (tests/test_aligned_dice.py); the kernel refuses a profile the reference never accepts.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_effects` | `aligned dice on {name}` | 1 | no |
+
 ### state-shape
 
 Scope: **input guard**.
@@ -789,10 +799,10 @@ Shapes abilities.py validation rejects before a fight: validate_seconds (a main-
 
 ## Totals
 
-Sites: 314.
+Sites: 315.
 
 - M2 port: 2
 - M2 explicit refusal: 17
-- input guard: 280
+- input guard: 281
 - per value: 5
 - reference failure: 10

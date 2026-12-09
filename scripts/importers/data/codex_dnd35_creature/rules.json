@@ -292,6 +292,17 @@
        "bonus": 14,
        "critical": 20,
        "multiplier": 2,
+       "aligned_dice": [
+        {
+         "alignments": [
+          "evil"
+         ],
+         "value": "2d6"
+        }
+       ],
+       "overcomes": [
+        "good"
+       ],
        "offsets": [
         0
        ]
@@ -309,6 +320,17 @@
        "bonus": 14,
        "critical": 20,
        "multiplier": 2,
+       "aligned_dice": [
+        {
+         "alignments": [
+          "evil"
+         ],
+         "value": "2d6"
+        }
+       ],
+       "overcomes": [
+        "good"
+       ],
        "offsets": [
         0,
         -5,
@@ -323,6 +345,17 @@
        "bonus": 9,
        "critical": 20,
        "multiplier": 2,
+       "aligned_dice": [
+        {
+         "alignments": [
+          "evil"
+         ],
+         "value": "2d6"
+        }
+       ],
+       "overcomes": [
+        "good"
+       ],
        "offsets": [
         0,
         -5
@@ -333,9 +366,7 @@
    },
    "omitted": [
     "fly speed 90 ft.",
-    "Large +5 holy flaming quarterstaff: 2d6 holy (untyped damage against an alignment; DR treatment awaits an owner ruling)",
     "Large +5 holy flaming quarterstaff: plus 1deé fire",
-    "Large +5 holy frost quarterstaff: 2d6 holy (untyped damage against an alignment; DR treatment awaits an owner ruling)",
     "Large +5 holy frost quarterstaff: plus 1dé6 cold",
     "special attack: Spells",
     "special attack: spell-like abilities",
@@ -742,6 +773,17 @@
        "bonus": 18,
        "critical": 17,
        "multiplier": 2,
+       "aligned_dice": [
+        {
+         "alignments": [
+          "evil"
+         ],
+         "value": "2d6"
+        }
+       ],
+       "overcomes": [
+        "good"
+       ],
        "offsets": [
         0
        ]
@@ -1014,6 +1056,17 @@
        "bonus": 5,
        "critical": 20,
        "multiplier": 2,
+       "aligned_dice": [
+        {
+         "alignments": [
+          "evil"
+         ],
+         "value": "2d6"
+        }
+       ],
+       "overcomes": [
+        "good"
+       ],
        "offsets": [
         0
        ]
@@ -1171,6 +1224,17 @@
        "bonus": 19,
        "critical": 19,
        "multiplier": 2,
+       "aligned_dice": [
+        {
+         "alignments": [
+          "evil"
+         ],
+         "value": "2d6"
+        }
+       ],
+       "overcomes": [
+        "good"
+       ],
        "offsets": [
         0
        ]
@@ -1188,6 +1252,17 @@
        "bonus": 19,
        "critical": 19,
        "multiplier": 2,
+       "aligned_dice": [
+        {
+         "alignments": [
+          "evil"
+         ],
+         "value": "2d6"
+        }
+       ],
+       "overcomes": [
+        "good"
+       ],
        "offsets": [
         0,
         -5,
@@ -1200,7 +1275,6 @@
    },
    "omitted": [
     "fly speed 90 ft.",
-    "Large holy avenger: 2d6 holy (untyped damage against an alignment; DR treatment awaits an owner ruling)",
     "special attack: Smite chaos/evil",
     "special attack: spells",
     "special attack: spell-like abilities",
@@ -1449,6 +1523,17 @@
        "bonus": 15,
        "critical": 20,
        "multiplier": 2,
+       "aligned_dice": [
+        {
+         "alignments": [
+          "evil"
+         ],
+         "value": "2d6"
+        }
+       ],
+       "overcomes": [
+        "good"
+       ],
        "offsets": [
         0
        ]
@@ -1472,6 +1557,17 @@
          "value": "1d6"
         }
        ],
+       "aligned_dice": [
+        {
+         "alignments": [
+          "evil"
+         ],
+         "value": "2d6"
+        }
+       ],
+       "overcomes": [
+        "good"
+       ],
        "offsets": [
         0,
         -5,
@@ -1483,8 +1579,7 @@
     }
    },
    "omitted": [
-    "fly speed 90 ft.",
-    "Large +5 holy flaming greatclub: 2d6 holy (untyped damage against an alignment; DR treatment awaits an owner ruling)"
+    "fly speed 90 ft."
    ],
    "alignment": "lawful_good"
   },
@@ -1667,6 +1762,17 @@
        "bonus": 11,
        "critical": 20,
        "multiplier": 2,
+       "aligned_dice": [
+        {
+         "alignments": [
+          "evil"
+         ],
+         "value": "2d6"
+        }
+       ],
+       "overcomes": [
+        "good"
+       ],
        "offsets": [
         0
        ]
@@ -1763,6 +1869,17 @@
          "value": "1d6"
         }
        ],
+       "aligned_dice": [
+        {
+         "alignments": [
+          "evil"
+         ],
+         "value": "2d6"
+        }
+       ],
+       "overcomes": [
+        "good"
+       ],
        "offsets": [
         0
        ]
@@ -1786,6 +1903,17 @@
          "value": "1d6"
         }
        ],
+       "aligned_dice": [
+        {
+         "alignments": [
+          "evil"
+         ],
+         "value": "2d6"
+        }
+       ],
+       "overcomes": [
+        "good"
+       ],
        "offsets": [
         0,
         0
@@ -1796,7 +1924,6 @@
    },
    "omitted": [
     "fly speed 90 ft.",
-    "armblades: 2d6 holy (untyped damage against an alignment; DR treatment awaits an owner ruling)",
     "special attack: Armblades",
     "special attack: discorporating dive",
     "special attack: spell-like abilities",
@@ -2072,6 +2199,17 @@
        "bonus": 15,
        "critical": 15,
        "multiplier": 2,
+       "aligned_dice": [
+        {
+         "alignments": [
+          "evil"
+         ],
+         "value": "2d6"
+        }
+       ],
+       "overcomes": [
+        "good"
+       ],
        "offsets": [
         0
        ]
@@ -2265,6 +2403,17 @@
        "bonus": 9,
        "critical": 19,
        "multiplier": 2,
+       "aligned_dice": [
+        {
+         "alignments": [
+          "evil"
+         ],
+         "value": "2d6"
+        }
+       ],
+       "overcomes": [
+        "good"
+       ],
        "offsets": [
         0
        ]
