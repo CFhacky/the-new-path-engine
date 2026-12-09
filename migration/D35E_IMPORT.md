@@ -365,13 +365,13 @@ Features left out of converted creatures (each creature counted once per feature
 
 | Rank | Missing primitive | Creatures |
 |---:|---|---:|
-| 1 | damage reduction | 366 |
-| 2 | movement mode fly | 269 |
-| 3 | save-based special attack | 258 |
-| 4 | movement mode swim | 161 |
-| 5 | spells and spell-like abilities | 121 |
-| 6 | energy vulnerability | 105 |
-| 7 | carried weapon item | 86 |
+| 1 | movement mode fly | 269 |
+| 2 | save-based special attack | 258 |
+| 3 | movement mode swim | 161 |
+| 4 | spells and spell-like abilities | 121 |
+| 5 | energy vulnerability | 105 |
+| 6 | carried weapon item | 86 |
+| 7 | damage reduction | 86 |
 | 8 | movement mode climb | 83 |
 | 9 | fast healing | 48 |
 | 10 | full attack: ranged weapon attack | 41 |

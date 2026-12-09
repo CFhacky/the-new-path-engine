@@ -1484,7 +1484,7 @@
  "spell|Complete Mage|Heart Of Earth": {
   "sha256": "da330ae74f5651f3419d0ad82cdee54c424c67369a66e34da529a1bdf9494d30",
   "spell_level": 4,
-  "gap": "needs primitive: temporary hit points; damage reduction that ends after absorbing a damage total (stoneskin, 10/adamantine); bonus against bull rush, overrun and trip",
+  "gap": "needs primitive: temporary hit points; stoneskin DR that ends after absorbing a damage total",
   "tags": [
    "transmutation",
    "earth"
@@ -2247,7 +2247,7 @@
  "spell|Complete Mage|Transcend Mortality": {
   "sha256": "e170d69d86fef6ed10a6795b8c51adf7ad8e7eac911972eebc4c292fa00b1740",
   "spell_level": 9,
-  "gap": "needs primitive: spell resistance grant; energy resistance grant; immunities (ability damage, disease, energy drain, poison, death effects); death when the spell ends",
+  "gap": "needs primitive: spell resistance and energy resistance grants; immunities; death when the spell ends",
   "tags": [
    "transmutation"
   ]
@@ -3668,7 +3668,7 @@
    ]
   },
   "omitted": [
-   "fifty projectiles instead of one weapon (the rule aligns the caster's own strikes)"
+   "fifty projectiles instead of one weapon (aligns the caster's strikes)"
   ]
  },
  "spell|SRD 3.5|Analyze Dweomer": {
@@ -4096,7 +4096,7 @@
  "spell|SRD 3.5|Bless Weapon": {
   "sha256": "933e56538178c0662c3f939d2ee078426918667e91eb3a69ea4660e09d3cbf90",
   "spell_level": 1,
-  "gap": "needs primitive: modifiers against evil foes only (+1 enhancement against evil creatures' DR, automatic critical confirmation on evil foes); the weapon's good alignment alone is automatable",
+  "gap": "needs primitive: modifiers against evil foes only (+1 enhancement vs their DR, automatic critical confirmation)",
   "tags": [
    "transmutation"
   ]
@@ -10965,7 +10965,7 @@
  "spell|Spell Compendium|Bless Weapon, Swift": {
   "sha256": "2d7c706adc7dfd5fec91c9aa01f66d842f79393ba90fa030b453d11c016a8b7f",
   "spell_level": 1,
-  "gap": "needs primitive: modifiers against evil foes only (+1 enhancement against evil creatures' DR, automatic critical confirmation on evil foes), as bless weapon",
+  "gap": "needs primitive: modifiers against evil foes only (+1 enhancement vs their DR, automatic critical confirmation)",
   "tags": [
    "transmutation"
   ]
@@ -11751,8 +11751,8 @@
    "cost"
   ],
   "omitted": [
-   "the optional red glow: +1 morale bonus on saves against fear for creatures within 20 feet (needs primitive: save bonus inside a light radius)",
-   "the effect is suppressed while the weapon is out of the caster's grasp (no disarm in the rule)"
+   "optional glow: +1 morale on fear saves within 20 ft. (not modelled)",
+   "suppressed while out of the caster's grasp (no disarm in the rule)"
   ]
  },
  "spell|Spell Compendium|Chill Of The Grave": {
@@ -20521,7 +20521,7 @@
  "spell|Spell Compendium|Visage Of The Deity": {
   "sha256": "7a63e8db28edf5ec053877451b3a5f2ce997e052eb6cb779cf94302157fc8f3d",
   "spell_level": 6,
-  "gap": "source: text partly unreadable (encoded glyphs in the Codex row; the damage reduction and spell resistance values are lost); needs primitive: energy resistance grant; spell resistance grant",
+  "gap": "source: DR and SR values unreadable (encoded glyphs); needs primitive: energy resistance and SR grants",
   "tags": [
    "transmutation",
    "evil",

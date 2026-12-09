@@ -57,6 +57,7 @@ jobs:
       - run: python -m unittest discover -s tests -p test_multi_summon.py -v
       - run: python -m unittest discover -s tests -p test_recharge.py -v
       - run: python -m unittest discover -s tests -p test_dr_mod.py -v
+      - run: python -m unittest discover -s tests -p test_dr_bypass.py -v
       - run: python -m unittest discover -s tests -p test_quick_contest.py -v
       - run: python -m unittest discover -s tests -p test_wfrp_characteristics.py -v
       - run: python -m unittest discover -s tests -p test_crit_riders.py -v

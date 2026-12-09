@@ -823,8 +823,7 @@ G.update({
     "epic_feat|Epic Level Handbook|Improved Heighten Spell":
         "needs primitive: heighten above 9th level",
     "epic_feat|Epic Level Handbook|Improved Ki Strike":
-        "needs feature: monk ki strike (effective enhancement of unarmed strikes); source: the "
-        "bonus value is unreadable (OCR) in the Codex row",
+        "needs feature: monk ki strike (unarmed enhancement); source: bonus value unreadable (OCR)",
     "epic_feat|Epic Level Handbook|Improved Manyshot":
         "needs primitive: Manyshot (several arrows in one attack)",
     "epic_feat|Epic Level Handbook|Improved Metamagic":

@@ -370,6 +370,11 @@ def line(trace, entry, bound=None):
             a = e["armour"]
             where = f"hits {a['location']}, " if a.get("location") else ""
             bits.append(f"{where}armour {a['points']}, DR {a['dr']}")
+        if not e.get("defended") and e.get("dr_overcome"):
+            # DR the strike's properties overcome (abilities DR_BYPASS).
+            bits.append("overcomes " + ", ".join(f"DR {x['dr']}/{x['bypass']}" for x in e["dr_overcome"]))
+        if not e.get("defended") and e.get("armor_divisor") is not None:
+            bits.append(f"armor divisor ({e['armor_divisor']})")
         if not e.get("defended") and e.get("dropped_dice"):
             bits.append("dropped die " + ", ".join(map(str, e["dropped_dice"])))
         if not e.get("defended"):
@@ -514,6 +519,13 @@ def details(trace, action):
                             f"{e.get('raw_damage_before_dr')} before DR; DR {e.get('dr_applied')} "
                             f"leaves {e.get('damage_after_dr')}; ×{e.get('multiplier')}{source} "
                             f"= {e.get('damage_dealt')}")
+            if e.get("dr_overcome") or e.get("armor_divisor") is not None:
+                # abilities DR_BYPASS: DR the strike's properties overcome and
+                # a GURPS armor divisor.
+                parts = [f"overcomes DR {x['dr']}/{x['bypass']}" for x in e.get("dr_overcome") or []]
+                if e.get("armor_divisor") is not None:
+                    parts.append(f"armor divisor ({e['armor_divisor']})")
+                rows.append("- DR bypass: " + "; ".join(parts))
             if e.get("fury"):
                 rows.append(f"- Fury: `{json.dumps(e['fury'], sort_keys=True)}`")
             if e.get("crit_table"):

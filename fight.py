@@ -746,6 +746,9 @@ def export_fighters(directory, only=None):
 
 
 def main(argv=None):
+    # Notes from an earlier call in the same process (tests) are not this run's.
+    for notes in (D35E_NOTES, NO_DODGE, LEFT_OUT, TABLE_NOTES):
+        notes.clear()
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("fighters", nargs="*")
     p.add_argument("--seed", type=int, default=0)

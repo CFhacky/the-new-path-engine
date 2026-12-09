@@ -164,8 +164,8 @@ full-text export; the WEAPONS, ARMOR and ITEM_GAPS updates under "batch 5" in
 - **No-combat verdicts:** 60 rows say what they do instead. "Permanent
   Possession or Exchange" is not an item: the Magic Items 1 OCR shows it is a
   heading line of the Common Necromantic Spells sidebar.
-- **Named gaps:** 51 name the primitive or the missing source value: the
-  pending DR-bypass ruling (Penetrating Bow), creature-type damage, emotion
+- **Named gaps:** 51 name the primitive or the missing source value: an
+  armor divisor set by the archer's ST (Penetrating Bow), creature-type damage, emotion
   control, vision penalties in an area, vehicles, Old West base revolvers,
   stored fatigue, knockback immunity, magic immunity, removal from the fight
   and so on.

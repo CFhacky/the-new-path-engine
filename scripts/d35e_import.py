@@ -1601,12 +1601,12 @@ def creature_card(name, *, defense, pack_name="bestiary"):
         # DR_BYPASS, owner ruling 2026-12-09): D35E's "any" is DR X/— and
         # "coldiron" cold iron.
         if __package__:
-            from . import abilities
+            from . import abilities as engine
         else:
-            import abilities
+            import abilities as engine
         amount, bypass = int(entries[0][0]), DR_LABELS.get(entries[0][1], entries[0][1])
         try:
-            abilities.dr_label(bypass)
+            engine.dr_label(bypass)
         except ValueError:
             pass
         else:
