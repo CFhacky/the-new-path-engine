@@ -66,47 +66,47 @@ descriptions or OCR text with no usable mechanics.
 <!-- generated: python scripts/importers/codex_dnd35_spell.py --markdown -->
 | Family | Rows | Converted | Gap |
 |---|---:|---:|---:|
-| spell | 1754 | 95 | 1659 |
+| spell | 1755 | 104 | 1651 |
 | epic_spell | 64 | 0 | 64 |
 
 | Effect kind | Effects |
 |---|---:|
-| buff | 84 |
-| summon | 13 |
+| buff | 88 |
+| summon | 19 |
 | ray | 7 |
 | energy single | 7 |
 | area | 6 |
+| heal | 6 |
 | energy burst | 6 |
 | energy cone | 5 |
-| heal | 5 |
 | debuff | 3 |
 | dot | 1 |
 
 | Gap | Rows |
 |---|---:|
-| no combat effect: utility | 188 |
-| casting time longer than a round | 154 |
-| no combat effect: divination | 89 |
+| no combat effect: utility | 235 |
+| no combat effect: divination | 114 |
 | source: casting time missing | 69 |
 | no combat effect: skill or ability check modifier | 59 |
-| needs primitive: compulsion | 53 |
+| needs primitive: compulsion | 56 |
 | needs primitive: wall (persistent area of effect) | 48 |
 | needs primitive: damage form outside the energy vocabulary | 46 |
 | needs primitive: epic spell effect | 39 |
 | needs primitive: ability damage | 37 |
-| needs primitive: dispel magic | 36 |
-| needs primitive: teleport | 32 |
+| needs primitive: dispel magic | 37 |
+| needs primitive: teleport | 36 |
 | needs primitive: spell resistance grant | 31 |
+| needs primitive: polymorph | 30 |
 | needs primitive: blinded condition | 30 |
-| needs primitive: polymorph | 29 |
-| needs primitive: death effect | 29 |
+| needs primitive: death effect | 30 |
 | needs primitive: ability score modifier | 25 |
 | needs primitive: creature-type restriction | 24 |
+| needs primitive: illusion | 22 |
 | needs primitive: damage reduction | 22 |
 | epic seed spell: needs primitive: epic spell development | 20 |
 | needs primitive: fear conditions | 20 |
-| needs primitive: illusion | 19 |
 | casting time: immediate action | 18 |
+| needs primitive: triggered magic trap (glyph, symbol, sigil or snare) | 17 |
 | needs primitive: healing another creature | 16 |
 | needs primitive: one save or SR roll for several effects | 16 |
 <!-- end generated -->

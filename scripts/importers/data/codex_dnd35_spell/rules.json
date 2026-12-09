@@ -482,7 +482,7 @@
  "spell|Complete Champion|Forest Eyes": {
   "sha256": "1001114f2cc0345372eecdfce7e5c027f436382a7c7578296513f2eb33a10b7d",
   "spell_level": 3,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: divination",
   "tags": [
    "divination",
    "scrying"
@@ -491,7 +491,7 @@
  "spell|Complete Champion|Forest Voice": {
   "sha256": "9e7a8e10a6b2a66de7a8cc917eec7e2b977aeeb9671438cc8f80e359a789735a",
   "spell_level": 3,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "transmutation",
    "language_dependent"
@@ -713,7 +713,7 @@
  "spell|Complete Champion|Subdue Aura": {
   "sha256": "f812bdd3a00eff5758b0efd4fec7c05879e766be231715d7d3fd586e585ed9a6",
   "spell_level": 3,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "abjuration"
   ]
@@ -721,7 +721,7 @@
  "spell|Complete Champion|Substitute Domain": {
   "sha256": "b4a715d208640c0d208b5a06db4bd49419a4de6b5192e8644ebcdd252c4fadce",
   "spell_level": 2,
-  "gap": "casting time longer than a round",
+  "gap": "out of combat: spell preparation",
   "tags": [
    "transmutation"
   ]
@@ -1403,7 +1403,7 @@
  "spell|Complete Mage|Genius Loci": {
   "sha256": "4e2e2926441220eaa49797d0f2cb3a16c081959d5cc6dc388c3d865517adcb51",
   "spell_level": 9,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "conjuration",
    "creation"
@@ -2377,7 +2377,7 @@
  "spell|Complete Scoundrel|Scry Location": {
   "sha256": "fd0831a5b8b69db6b4e845b3d8cdb14a73062ee18d6a1bc91f0076be0eb500ef",
   "spell_level": 5,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: divination",
   "tags": [
    "divination",
    "scrying"
@@ -2386,7 +2386,7 @@
  "spell|Complete Scoundrel|Siphon": {
   "sha256": "720a95ae5097b87fa81d95aa91c1a099fbb578a87607a6c55a7a4fd9fd8c3e8f",
   "spell_level": 3,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "transmutation"
   ]
@@ -2929,7 +2929,7 @@
  "spell|Races of the Dragon|Hoard Life": {
   "sha256": "19bac4a4eed36c4dee4d8ba6c6efa250939f825ca280717fac848f51348ac5fd",
   "spell_level": 4,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: stored healing released by a later action",
   "tags": [
    "conjuration",
    "healing"
@@ -3097,7 +3097,7 @@
  "spell|Races of the Dragon|Steal Size": {
   "sha256": "ed407504cfff1216935c10ec15c247a379c9f67a106db32b277af1c60dc621ea",
   "spell_level": 2,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: size change",
   "tags": [
    "transmutation"
   ]
@@ -3437,7 +3437,7 @@
  "spell|SRD 3.5|Antipathy": {
   "sha256": "5c1ad56274f81dd90c827376f16731e729867fc8a7e3dfb2f1dca578c6ddebfa",
   "spell_level": 8,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: compulsion",
   "tags": [
    "enchantment",
    "compulsion",
@@ -3496,7 +3496,7 @@
  "spell|SRD 3.5|Astral Projection": {
   "sha256": "a0016b04e801202667301796f9231abf83fad854a51b44b30fa81ddcc4be0bda",
   "spell_level": 9,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "necromancy"
   ]
@@ -3504,7 +3504,7 @@
  "spell|SRD 3.5|Atonement": {
   "sha256": "4e128e6a4ef4901315cea86d9c3e373c768106329fcd8d1f1dfb7a620ad423a3",
   "spell_level": 5,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "abjuration"
   ]
@@ -3512,7 +3512,7 @@
  "spell|SRD 3.5|Augury": {
   "sha256": "dcee4d633282fe5977ef62737591c1838392180418ef62f6f212a34690ea3339",
   "spell_level": 2,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: divination",
   "tags": [
    "divination"
   ]
@@ -3520,7 +3520,7 @@
  "spell|SRD 3.5|Awaken": {
   "sha256": "fc097355d1e336e8b8041a7872d5ba435f6132f05f0abdd7ce906f43da945ccf",
   "spell_level": 5,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "transmutation"
   ]
@@ -3602,7 +3602,7 @@
  "spell|SRD 3.5|Binding": {
   "sha256": "864e10ec41d87dc2e71bdc8579b96546adc4470e8fbdea1fdd45b7c3da215819",
   "spell_level": 8,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: imprisonment",
   "tags": [
    "enchantment",
    "compulsion",
@@ -3675,7 +3675,7 @@
  "spell|SRD 3.5|Bless Water": {
   "sha256": "45bf8adc48497d92b8a636d654a40c003e6a4b385e74f14d0abf344193c0f91a",
   "spell_level": 1,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "transmutation",
    "good"
@@ -3750,7 +3750,7 @@
  "spell|SRD 3.5|Break Enchantment": {
   "sha256": "e53a87c9414f4e38dc21b001bc20136952b22da0191c8caf65a8455c722f96c9",
   "spell_level": 4,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: dispel magic",
   "tags": [
    "abjuration"
   ]
@@ -3943,7 +3943,7 @@
  "spell|SRD 3.5|Clairaudience/Clairvoyance": {
   "sha256": "968eb2083087fbcf898350f6d588935cf351ad0443c666ba1b91b8b00ceaa7ae",
   "spell_level": 3,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: divination",
   "tags": [
    "divination",
    "scrying"
@@ -4037,7 +4037,7 @@
  "spell|SRD 3.5|Clone": {
   "sha256": "3b376363210a66b58df26add8f7a4c891a38ff11ec40580d2190f7bc96bb64d3",
   "spell_level": 8,
-  "gap": "casting time longer than a round",
+  "gap": "out of combat: raising or reviving the dead",
   "tags": [
    "necromancy"
   ]
@@ -4102,7 +4102,7 @@
  "spell|SRD 3.5|Commune": {
   "sha256": "73ab61c683a9d346697d040d3202ea2a4b6163af77652661e5c7ed3d76a68112",
   "spell_level": 5,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: divination",
   "tags": [
    "divination"
   ]
@@ -4110,7 +4110,7 @@
  "spell|SRD 3.5|Commune with Nature": {
   "sha256": "06ccd5a56266da31a78e1e9267efa6521c76343cea941447da7a79ebb35e5445",
   "spell_level": 4,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: divination",
   "tags": [
    "divination"
   ]
@@ -4155,7 +4155,7 @@
  "spell|SRD 3.5|Contact Other Plane": {
   "sha256": "5d40715f9c925333104ae7fa4cb8fd838c4563c38c735b2c4d22e72a3bbacb59",
   "spell_level": 5,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: divination",
   "tags": [
    "divination"
   ]
@@ -4172,7 +4172,7 @@
  "spell|SRD 3.5|Contingency": {
   "sha256": "abb5a139834428bcac0bbd69721196b91fe3844ea1ff5d20605e8584bf31a107",
   "spell_level": 6,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: dormant contingent effect (triggered later by a stated event)",
   "tags": [
    "evocation"
   ]
@@ -4214,7 +4214,7 @@
  "spell|SRD 3.5|Control Weather": {
   "sha256": "913d32a80452456969834e6a00ce39ebfc3f4305868e7fc6b00ec4c5ab755a43",
   "spell_level": 7,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "transmutation"
   ]
@@ -4231,7 +4231,7 @@
  "spell|SRD 3.5|Create Food and Water": {
   "sha256": "e6bfb94b95c3aedb51db35c022a3952346b5a21ab0ed1e6dad1f6f27013baf59",
   "spell_level": 3,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "conjuration",
    "creation"
@@ -4240,7 +4240,7 @@
  "spell|SRD 3.5|Create Greater Undead": {
   "sha256": "9391afecbee1cc7d4435157dbbb6f363ee531cd284bacd95699c89534e9e9a76",
   "spell_level": 8,
-  "gap": "casting time longer than a round",
+  "gap": "out of combat: creating undead",
   "tags": [
    "necromancy",
    "evil"
@@ -4249,7 +4249,7 @@
  "spell|SRD 3.5|Create Undead": {
   "sha256": "06612d60316046a0c9b6d745c0840239ed2fc25f086808c7448e3ca10fe3678d",
   "spell_level": 6,
-  "gap": "casting time longer than a round",
+  "gap": "out of combat: creating undead",
   "tags": [
    "necromancy",
    "evil"
@@ -4448,7 +4448,7 @@
  "spell|SRD 3.5|Curse Water": {
   "sha256": "46f500ca228a8e36a5e5ca41b232db7f92d2c3ccff6298379eca150c891cd1f5",
   "spell_level": 1,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "necromancy",
    "evil"
@@ -4774,7 +4774,7 @@
  "spell|SRD 3.5|Discern Location": {
   "sha256": "2c2b98aa8bbb7f5e5b98b6cc39c3264bff018be1e434d75844fa9471ced90742",
   "spell_level": 8,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: divination",
   "tags": [
    "divination"
   ]
@@ -4892,7 +4892,7 @@
  "spell|SRD 3.5|Divination": {
   "sha256": "e628b2b7342ac29d01f9c2078818d32f8a9d24f7e144a24ebb2965f35a9ea90e",
   "spell_level": 4,
-  "gap": "casting time longer than a round"
+  "gap": "no combat effect: divination"
  },
  "spell|SRD 3.5|Divine Power": {
   "sha256": "dd4b8a0ada59d1c0b9126e2536785a785c46cb55ed3e0c03b8eea379af6a4085",
@@ -4945,7 +4945,7 @@
  "spell|SRD 3.5|Dream": {
   "sha256": "2d5f502b423aa305a04a4023cc4b4768241464dc3be855dfc335fff426c20728",
   "spell_level": 5,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "illusion",
    "phantasm",
@@ -4972,10 +4972,37 @@
  "spell|SRD 3.5|Elemental Swarm": {
   "sha256": "58004eb1b2716ee28069f1fa1436f01fbba23fd0dcfa181fedd06370cb6b1d31",
   "spell_level": 9,
-  "gap": "casting time longer than a round",
   "tags": [
    "conjuration",
    "summoning"
+  ],
+  "cast_rounds": 100,
+  "omitted": [
+   "later waves: 1d4 Huge, then one greater elemental",
+   "maximum hit points per Hit Die (the encounter's creature)"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "summon",
+     "count": "2d4",
+     "duration": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 100
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|SRD 3.5|Endure Elements": {
@@ -5179,7 +5206,7 @@
  "spell|SRD 3.5|Feather Fall": {
   "sha256": "285b9ee9d7fc022cc08a85f9ecdb3f330736cd652c47942e6239b08ccf496693",
   "spell_level": 1,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "transmutation"
   ]
@@ -5197,7 +5224,7 @@
  "spell|SRD 3.5|Find the Path": {
   "sha256": "19f806c250d7e984bb73bf403d2b69e9b57278da7bb3e251cee4d362e8c7eaa3",
   "spell_level": 6,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: divination",
   "tags": [
    "divination"
   ]
@@ -5282,7 +5309,7 @@
  "spell|SRD 3.5|Fire Trap": {
   "sha256": "80ba105a9a87bfd07ac06de84ed16bf20afbc53cbacb2199d948eaa2b95884d2",
   "spell_level": 2,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: triggered magic trap (glyph, symbol, sigil or snare)",
   "tags": [
    "abjuration",
    "fire"
@@ -5421,7 +5448,7 @@
  "spell|SRD 3.5|Forbiddance": {
   "sha256": "433178783e9b99873b11a122fea86560d476168a5ebaea91484fac14d613f5cc",
   "spell_level": 6,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: planar-travel ward (its alignment damage strikes creatures entering a 60-ft.-cube/level area)",
   "tags": [
    "abjuration"
   ]
@@ -5549,7 +5576,7 @@
  "spell|SRD 3.5|Geas/Quest": {
   "sha256": "de705506bf52681a9710763645cae1097283e73c65dc0b4eb40dc9d0f6bd316f",
   "spell_level": 6,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: compulsion",
   "tags": [
    "enchantment",
    "compulsion",
@@ -5618,7 +5645,7 @@
  "spell|SRD 3.5|Glyph of Warding": {
   "sha256": "c9bc2d32c85976730e882e557a6bfacf6e57cf9614b20bf42ea2f18d0fee0b21",
   "spell_level": 3,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: triggered magic trap (glyph, symbol, sigil or snare)",
   "tags": [
    "abjuration"
   ]
@@ -5626,7 +5653,7 @@
  "spell|SRD 3.5|Glyph of Warding, Greater": {
   "sha256": "18c6c68ea304d224364d8e84323b99565a26f098e3c7bddba53c0240f1a1073e",
   "spell_level": 6,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: triggered magic trap (glyph, symbol, sigil or snare)",
   "tags": [
    "abjuration"
   ]
@@ -5751,7 +5778,7 @@
  "spell|SRD 3.5|Guards and Wards": {
   "sha256": "9de3925c1f0b434fe91ae8c839f783c6d47216482f80138c19941db021f49fb7",
   "spell_level": 6,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "abjuration"
   ]
@@ -5776,7 +5803,7 @@
  "spell|SRD 3.5|Hallow": {
   "sha256": "f2f04d1c0a5972634aff003637d178c3f91f874df4001c6d285f7b1bd246fdc9",
   "spell_level": 5,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: consecrated site (hallow or unhallow)",
   "tags": [
    "evocation",
    "good"
@@ -5785,7 +5812,7 @@
  "spell|SRD 3.5|Hallucinatory Terrain": {
   "sha256": "dfd268e02dfabd0e65840c42610c1ff55a0935fc1ca7cc62b765e34ea9dfa512",
   "spell_level": 4,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: illusion",
   "tags": [
    "illusion",
    "glamer"
@@ -5920,7 +5947,7 @@
  "spell|SRD 3.5|Heroes' Feast": {
   "sha256": "809eab7567425f798263838b437a2d220cbce238a4b6dc2f01a9ba64d3e8976f",
   "spell_level": 6,
-  "gap": "casting time longer than a round",
+  "gap": "out of combat: the benefits follow a one-hour meal",
   "tags": [
    "conjuration",
    "creation"
@@ -6223,7 +6250,7 @@
  "spell|SRD 3.5|Identify": {
   "sha256": "f7b7a47cad819e5d3b1abd47d69128b21c4f61bbb68a8ae43a211180d9b6a6bf",
   "spell_level": 1,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: divination",
   "tags": [
    "divination"
   ]
@@ -6231,7 +6258,7 @@
  "spell|SRD 3.5|Illusory Script": {
   "sha256": "9763d0c9fa205ee431bd4b84793b7fc2674124891cad86bdd5fa0dd8e9e3b3a5",
   "spell_level": 3,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "illusion",
    "phantasm",
@@ -6250,7 +6277,7 @@
  "spell|SRD 3.5|Imbue with Spell Ability": {
   "sha256": "c1727a435b552272373eb8093cd9a891fbe54729618d8a9968f154ab2e461709",
   "spell_level": 4,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "evocation"
   ]
@@ -6468,7 +6495,7 @@
  "spell|SRD 3.5|Ironwood": {
   "sha256": "4824f87da7e17c5e2f1d11e251d459a938bde6b8e72e8081eae0cfbb26055e1d",
   "spell_level": 6,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "transmutation"
   ]
@@ -6551,7 +6578,7 @@
  "spell|SRD 3.5|Liveoak": {
   "sha256": "99c3329a43fe6455cfc82754d3ef1828dff492efd233106786d89f0d7e699dc3",
   "spell_level": 6,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: a guardian tree animated by a stated trigger",
   "tags": [
    "transmutation"
   ]
@@ -6635,7 +6662,7 @@
  "spell|SRD 3.5|Mage's Private Sanctum": {
   "sha256": "64099d2057a56ccf37d665470efdbee78c7f8699eb01d2e927d194aa49506852",
   "spell_level": 5,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "abjuration"
   ]
@@ -6934,7 +6961,7 @@
  "spell|SRD 3.5|Major Creation": {
   "sha256": "ce89ddcd9e8cc84c7eb89d9aa7618f05d9e92a2ac6ff9276be0ac884480b1c11",
   "spell_level": 5,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "conjuration",
    "creation"
@@ -6960,7 +6987,7 @@
  "spell|SRD 3.5|Mark of Justice": {
   "sha256": "2cc673b391004ca6456ca2ed9ecc52dbe9fc5aba3241101564dbb36a59ce7d24",
   "spell_level": 4,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: dormant contingent effect (triggered later by a stated event)",
   "tags": [
    "necromancy"
   ]
@@ -7030,7 +7057,7 @@
  "spell|SRD 3.5|Minor Creation": {
   "sha256": "a44f06916e6a00dc39d45f8327bfbc6bc14b1abc6089313dd1c7a265a27df106",
   "spell_level": 4,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "conjuration",
    "creation"
@@ -7093,7 +7120,7 @@
  "spell|SRD 3.5|Mnemonic Enhancer": {
   "sha256": "2d89c21a4b6192368670b587c1bd17cb647297b86622181b652c7e1a44510c03",
   "spell_level": 4,
-  "gap": "casting time longer than a round",
+  "gap": "out of combat: spell preparation",
   "tags": [
    "transmutation"
   ]
@@ -7146,7 +7173,7 @@
  "spell|SRD 3.5|Nightmare": {
   "sha256": "8c93b4bd27ae3cb78abda0073f230136600d1d46dbb128179684399260d84473",
   "spell_level": 5,
-  "gap": "casting time longer than a round",
+  "gap": "out of combat: strikes a sleeping creature at any distance",
   "tags": [
    "illusion",
    "phantasm",
@@ -7238,7 +7265,7 @@
  "spell|SRD 3.5|Permanency": {
   "sha256": "92b694f5903acac94494b464360b1d78b4e20aec296262a26546ecafc7ff215f",
   "spell_level": 5,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "universal"
   ]
@@ -7275,7 +7302,7 @@
  "spell|SRD 3.5|Phantom Steed": {
   "sha256": "3d11dc69762bd02f43d490d063d30cddcab5da0811924b7d3243f3dfcc92a65f",
   "spell_level": 3,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "conjuration",
    "creation"
@@ -7320,7 +7347,7 @@
  "spell|SRD 3.5|Planar Ally, Lesser": {
   "sha256": "8b442ce92ebd6db2b5682d18ff9fa7415f0a9107522b4d84a68952642cabb1af",
   "spell_level": 4,
-  "gap": "casting time longer than a round",
+  "gap": "out of combat: a called creature's service is negotiated",
   "tags": [
    "conjuration",
    "calling"
@@ -7347,7 +7374,7 @@
  "spell|SRD 3.5|Planar Binding, Lesser": {
   "sha256": "962349e2f675f04f3b10728c767b2574671116d9602884b376b4fe6992b2e4b8",
   "spell_level": 5,
-  "gap": "casting time longer than a round",
+  "gap": "out of combat: a called creature's service is negotiated",
   "tags": [
    "conjuration",
    "calling"
@@ -7549,7 +7576,7 @@
  "spell|SRD 3.5|Prying Eyes": {
   "sha256": "ceac20bdfd84844a8295909f33ff7d0a6441faa1e8bd48ca88414f478cdeac3c",
   "spell_level": 5,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: divination",
   "tags": [
    "divination"
   ]
@@ -7557,7 +7584,7 @@
  "spell|SRD 3.5|Prying Eyes, Greater": {
   "sha256": "e6dbde8ac558e6bcc54bf3a4c64af3fb48dce444633213c561eface7a82264c9",
   "spell_level": 8,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: divination",
   "tags": [
    "divination"
   ]
@@ -7609,7 +7636,7 @@
  "spell|SRD 3.5|Raise Dead": {
   "sha256": "807aa96f0a8f5664534836e00c1e5e2bba75949afb8320e88becf1fd0c3097fd",
   "spell_level": 5,
-  "gap": "casting time longer than a round",
+  "gap": "out of combat: raising or reviving the dead",
   "tags": [
    "conjuration",
    "healing"
@@ -7667,16 +7694,50 @@
  "spell|SRD 3.5|Regenerate": {
   "sha256": "11e28024f831dbe71cc55f99c420385d42aa7b056d005b689d018ab6328c948d",
   "spell_level": 7,
-  "gap": "casting time longer than a round",
   "tags": [
    "conjuration",
    "healing"
+  ],
+  "cast_rounds": 3,
+  "omitted": [
+   "regrowing members; ending fatigue, exhaustion and nonlethal damage",
+   "another subject: the rule heals the caster"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "living_self": true,
+   "effects": [
+    {
+     "op": "heal",
+     "value": {
+      "$dice": {
+       "n": 4,
+       "d": 8,
+       "plus": {
+        "$per": {
+         "per": 1,
+         "every": 1,
+         "min": 0,
+         "max": 35
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|SRD 3.5|Reincarnate": {
   "sha256": "2feb7aa0b5249bae2d2814f49c27fe694ce47094b4dc29f91a1689d08143ccc7",
   "spell_level": 4,
-  "gap": "casting time longer than a round",
+  "gap": "out of combat: raising or reviving the dead",
   "tags": [
    "transmutation"
   ]
@@ -7786,7 +7847,7 @@
  "spell|SRD 3.5|Restoration, Lesser": {
   "sha256": "89f6be6a1c960dcc16ff049cab1bbb38d54c373419a5fa17fb0ca35e8866be16",
   "spell_level": 1,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: curing ability damage",
   "tags": [
    "conjuration",
    "healing"
@@ -7856,7 +7917,7 @@
  "spell|SRD 3.5|Screen": {
   "sha256": "87bc98b56e0c6de915871b2c1b721dc9069a5e39b8e9df9126109d467397ff5b",
   "spell_level": 7,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: illusion",
   "tags": [
    "illusion",
    "glamer"
@@ -7865,7 +7926,7 @@
  "spell|SRD 3.5|Scrying": {
   "sha256": "51aebc82f6cf236e537185242f4e2af12c000dbd4e3327db3d99a61d118938d7",
   "spell_level": 3,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: divination",
   "tags": [
    "divination"
   ]
@@ -7890,7 +7951,7 @@
  "spell|SRD 3.5|Secret Chest": {
   "sha256": "85086185ec0d2cc6970c10497e9086d93222ff9fcc631e104ae807cecf438796",
   "spell_level": 5,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "conjuration",
    "summoning"
@@ -7899,7 +7960,7 @@
  "spell|SRD 3.5|Secret Page": {
   "sha256": "0f017fe099700ad028e9ee5ad21374aab928ab3e0a063cabd1971a1f8282635e",
   "spell_level": 3,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "transmutation"
   ]
@@ -7907,7 +7968,7 @@
  "spell|SRD 3.5|Secure Shelter": {
   "sha256": "62b7a1324ed1c78f20d0dc797b6efab475339d134f8cc20d3e449f9139631b97",
   "spell_level": 4,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "conjuration",
    "creation"
@@ -7933,7 +7994,7 @@
  "spell|SRD 3.5|Sending": {
   "sha256": "9b0d99a4c8a0a3b3d9494f975a8d806db6aaec07403b69f04d55421c90b9076b",
   "spell_level": 4,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "evocation"
   ]
@@ -7941,7 +8002,7 @@
  "spell|SRD 3.5|Sepia Snake Sigil": {
   "sha256": "c69e2747003f36cc5c697c2fde37c4cf1383384c1505ec59737b7720a3adf65e",
   "spell_level": 3,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: triggered magic trap (glyph, symbol, sigil or snare)",
   "tags": [
    "conjuration",
    "creation",
@@ -8158,7 +8219,7 @@
  "spell|SRD 3.5|Simulacrum": {
   "sha256": "e30cd1f9db5ca6dd2b4445ae98942cf13a0c5da7cdd067c1f91deccffa8852f0",
   "spell_level": 7,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "illusion",
    "shadow"
@@ -8204,7 +8265,7 @@
  "spell|SRD 3.5|Snare": {
   "sha256": "5eb232e3ece3b2a6397f5c4c279607dc016adbcea35e021f9dd9f176b8a1c19e",
   "spell_level": 2,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: triggered magic trap (glyph, symbol, sigil or snare)",
   "tags": [
    "transmutation"
   ]
@@ -8257,7 +8318,7 @@
  "spell|SRD 3.5|Speak with Dead": {
   "sha256": "8d553ca4631aa5b95b0c7bb43f7446f0dac64290b7e819ea1d53b7e730380739",
   "spell_level": 3,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: divination",
   "tags": [
    "necromancy",
    "language_dependent"
@@ -8314,7 +8375,7 @@
  "spell|SRD 3.5|Spellstaff": {
   "sha256": "93b596f0c1b3c0c5c940da9553ec1a93457e1bf106d549a6fffa5e56dd87c1c4",
   "spell_level": 6,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "transmutation"
   ]
@@ -8390,7 +8451,7 @@
  "spell|SRD 3.5|Stone Tell": {
   "sha256": "81e854f0bd8d60669920322bb27adf84cb3c766088478e7b8b4f5bbeb127bbfb",
   "spell_level": 6,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: divination",
   "tags": [
    "divination"
   ]
@@ -8481,7 +8542,7 @@
  "spell|SRD 3.5|Symbol of Death": {
   "sha256": "3c69e191ae598a4183ab66af9458a4790bc69754451fab5f7b0697aa3b7d4bc4",
   "spell_level": 8,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: triggered magic trap (glyph, symbol, sigil or snare)",
   "tags": [
    "necromancy",
    "death"
@@ -8490,7 +8551,7 @@
  "spell|SRD 3.5|Symbol of Fear": {
   "sha256": "0db4e612668c854338175ed35ed8cde108552ff71239598a58e28ad3e3bddbe9",
   "spell_level": 6,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: triggered magic trap (glyph, symbol, sigil or snare)",
   "tags": [
    "necromancy",
    "fear",
@@ -8500,7 +8561,7 @@
  "spell|SRD 3.5|Symbol of Insanity": {
   "sha256": "e2adee8709fb7f211bf04f1b05254de40b533ec35045324ce67190c0e5e30598",
   "spell_level": 8,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: triggered magic trap (glyph, symbol, sigil or snare)",
   "tags": [
    "enchantment",
    "compulsion",
@@ -8510,7 +8571,7 @@
  "spell|SRD 3.5|Symbol of Pain": {
   "sha256": "2589a513bcd27291c03233567852249b331539b3a88a4e34d31395c746e2de91",
   "spell_level": 5,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: triggered magic trap (glyph, symbol, sigil or snare)",
   "tags": [
    "necromancy",
    "evil"
@@ -8519,7 +8580,7 @@
  "spell|SRD 3.5|Symbol of Persuasion": {
   "sha256": "c856591ec6145903c2cd7c308a38985efe736c5cf4d9a23600d266637712347f",
   "spell_level": 6,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: triggered magic trap (glyph, symbol, sigil or snare)",
   "tags": [
    "enchantment",
    "charm",
@@ -8529,7 +8590,7 @@
  "spell|SRD 3.5|Symbol of Sleep": {
   "sha256": "9f6716600053ef63b1fd0239e2d5083086fdf6f5fbdf88b672ddf8aab4d016a5",
   "spell_level": 5,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: triggered magic trap (glyph, symbol, sigil or snare)",
   "tags": [
    "enchantment",
    "compulsion",
@@ -8539,7 +8600,7 @@
  "spell|SRD 3.5|Symbol of Stunning": {
   "sha256": "b456593864670609c8e851d69ddc18986abc9894473086020ba8c2642c20a3bb",
   "spell_level": 7,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: triggered magic trap (glyph, symbol, sigil or snare)",
   "tags": [
    "enchantment",
    "compulsion",
@@ -8549,7 +8610,7 @@
  "spell|SRD 3.5|Symbol of Weakness": {
   "sha256": "57379e6a0d50f0cf0aba4c675e10382f06062861a2a764eec06ba89206b51455",
   "spell_level": 7,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: triggered magic trap (glyph, symbol, sigil or snare)",
   "tags": [
    "necromancy"
   ]
@@ -8557,7 +8618,7 @@
  "spell|SRD 3.5|Sympathetic Vibration": {
   "sha256": "4bf737060e128e81bb1a9eddb9b920b4b2baec3b54bf317d814745c27018f3ff",
   "spell_level": 6,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: damage to structures",
   "tags": [
    "evocation",
    "sonic"
@@ -8566,7 +8627,7 @@
  "spell|SRD 3.5|Sympathy": {
   "sha256": "afdf6d02ff9f65ab07705d1e19bc1f4cbe658e11a8ce912fda9e671e7462fbdf",
   "spell_level": 8,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: compulsion",
   "tags": [
    "enchantment",
    "compulsion",
@@ -8627,7 +8688,7 @@
  "spell|SRD 3.5|Teleportation Circle": {
   "sha256": "29a326d1c394e365519b8b979ea21fe6b2dd77f2d67c7ce3926b02d4163643bb",
   "spell_level": 9,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: teleport",
   "tags": [
    "conjuration",
    "teleportation"
@@ -8781,7 +8842,7 @@
  "spell|SRD 3.5|Unhallow": {
   "sha256": "fa097d1e2883429327d7965efb3e4fa71ac166097e6c3d4cbe964dc79cff785a",
   "spell_level": 5,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: consecrated site (hallow or unhallow)",
   "tags": [
    "evocation",
    "evil"
@@ -9158,12 +9219,39 @@
  "spell|Spell Compendium|Abyssal Army": {
   "sha256": "148da56249a9b050ac105b09be3b21523086a5ea76b5ee5f74ebe0b9f2ad7c67",
   "spell_level": 9,
-  "gap": "casting time longer than a round",
   "tags": [
    "conjuration",
    "summoning",
    "chaotic",
    "evil"
+  ],
+  "cast_rounds": 100,
+  "omitted": [
+   "later waves: 1d4 babau demons, then one vrock",
+   "maximum hit points per Hit Die (the encounter's creature)"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "summon",
+     "count": "2d4",
+     "duration": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 100
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Accelerated Movement": {
@@ -9315,7 +9403,7 @@
  "spell|Spell Compendium|Analyze Portal": {
   "sha256": "3c6bd62e4d56d2cb3b8fb8dbbe565ce7e8f61303eb4b2455555b3a42785f000d",
   "spell_level": 2,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: divination",
   "tags": [
    "divination"
   ]
@@ -9334,7 +9422,7 @@
  "spell|Spell Compendium|Anarchic Water": {
   "sha256": "f0c228c5e4b18480931feb0bb8fcfa238767215f77d6d4ad19975264bcdbafd1",
   "spell_level": 1,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "transmutation",
    "chaotic"
@@ -9404,7 +9492,7 @@
  "spell|Spell Compendium|Anticipate Teleportation": {
   "sha256": "333b21e807c74aea78df4a25e0c908ef1b02df18b73ee17d72f45c3617e189b0",
   "spell_level": 3,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: teleport",
   "tags": [
    "abjuration"
   ]
@@ -9412,7 +9500,7 @@
  "spell|Spell Compendium|Anticipate Teleportation, Greater": {
   "sha256": "bcea00e7ccc96865e961fcc35c36ad27fe4bdb1a3b4be489e7712717b4d7b416",
   "spell_level": 6,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: teleport",
   "tags": [
    "abjuration"
   ]
@@ -9521,7 +9609,7 @@
  "spell|Spell Compendium|Arrow Of Bone": {
   "sha256": "3ea3b634f8bb0da707fcfebf50462f46ccf8a7f5af7cf5cce67f64fb357c7100",
   "spell_level": 7,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: death effect",
   "tags": [
    "necromancy",
    "death"
@@ -9657,7 +9745,7 @@
  "spell|Spell Compendium|Awaken Construct": {
   "sha256": "c3af6cf738e73ca1cb49a528fc45f4b353c6a96747b40c65070d9c263f1ecbea",
   "spell_level": 9,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "transmutation"
   ]
@@ -9686,7 +9774,7 @@
  "spell|Spell Compendium|Awaken, Mass": {
   "sha256": "18ba2b1db583541e12b40ab6afe1ae8b53c2744f7c99bb6fb84e4f7b346668ee",
   "spell_level": 8,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "transmutation"
   ]
@@ -9705,7 +9793,7 @@
  "spell|Spell Compendium|Axiomatic Water": {
   "sha256": "817bf2a82709ded31fddc6dd3306ab7718a0440da1f9447c0fae36f24b159a14",
   "spell_level": 1,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "transmutation",
    "lawful"
@@ -10186,7 +10274,7 @@
  "spell|Spell Compendium|Bottle Of Smoke": {
   "sha256": "cd05151661521cb121aae1d3322970d89b6912030c6aaa740e51d95ecf12cf69",
   "spell_level": 3,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "conjuration",
    "creation"
@@ -10381,7 +10469,7 @@
  "spell|Spell Compendium|Call Kolyarut": {
   "sha256": "251f5456ee551108a23303011f3b3e77fd2f0f3746036de48ac5b57dbed0e368",
   "spell_level": 7,
-  "gap": "casting time longer than a round",
+  "gap": "out of combat: a called creature's service is negotiated",
   "tags": [
    "conjuration",
    "calling",
@@ -10391,7 +10479,7 @@
  "spell|Spell Compendium|Call Marut": {
   "sha256": "477d3d609e182dd9ec4d80966749850d7d073b58b145f0c52ad217db95f8a29f",
   "spell_level": 9,
-  "gap": "casting time longer than a round",
+  "gap": "out of combat: a called creature's service is negotiated",
   "tags": [
    "conjuration",
    "calling",
@@ -10401,7 +10489,7 @@
  "spell|Spell Compendium|Call Zelekhut": {
   "sha256": "a2043b787bd743fd842d1b98eea7bde7d40fa0c35d48eb87795f8277b1aae1c3",
   "spell_level": 5,
-  "gap": "casting time longer than a round",
+  "gap": "out of combat: a called creature's service is negotiated",
   "tags": [
    "conjuration",
    "calling",
@@ -10583,7 +10671,7 @@
  "spell|Spell Compendium|Circle Dance": {
   "sha256": "5ffb40739165022373459ecc0ed63af861a579b5c57cf56772577adf7d40a0d0",
   "spell_level": 2,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: divination",
   "tags": [
    "divination"
   ]
@@ -10777,7 +10865,7 @@
  "spell|Spell Compendium|Cold Snap": {
   "sha256": "f97521e42f2bfa2c8e554abe7b47b3d6119b8ff590d9bff465611d7abe7877a2",
   "spell_level": 5,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "transmutation",
    "cold"
@@ -10860,7 +10948,7 @@
  "spell|Spell Compendium|Contingent Energy Resistance": {
   "sha256": "1f94b5ae9c48c14bb96327797ff8a368bb3419ba6a4bd40262b2c11ae1411af5",
   "spell_level": 4,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: dormant contingent effect (triggered later by a stated event)",
   "tags": [
    "abjuration"
   ]
@@ -10947,7 +11035,7 @@
  "spell|Spell Compendium|Create Magic Tattoo": {
   "sha256": "31c05f3d209888de700918ffe9be83cc33181c3cb92ee717a8f6e62bf7379ece",
   "spell_level": 2,
-  "gap": "casting time longer than a round",
+  "gap": "out of combat: item creation",
   "tags": [
    "conjuration",
    "creation"
@@ -11153,7 +11241,7 @@
  "spell|Spell Compendium|Death Pact": {
   "sha256": "7cb626f18f2a3867641b776e16581735a42709ad8866597c460e306c897a8140",
   "spell_level": 8,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: dormant contingent effect (triggered later by a stated event)",
   "tags": [
    "necromancy"
   ]
@@ -11725,7 +11813,7 @@
  "spell|Spell Compendium|Dream Casting": {
   "sha256": "24975dbb0384620682a3b587605b8368919b0af5d09cb71b248b7dc52950d758",
   "spell_level": 6,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "illusion",
    "phantasm",
@@ -11950,7 +12038,7 @@
  "spell|Spell Compendium|Energy Transformation Field": {
   "sha256": "bbbc7915a1b6ef29deb67b8595bed8ce4a0ebfe32f33dc33ba72a69b8eadad15",
   "spell_level": 7,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: triggered magic trap (glyph, symbol, sigil or snare)",
   "tags": [
    "transmutation"
   ]
@@ -12029,7 +12117,7 @@
  "spell|Spell Compendium|Enhance Wild Shape": {
   "sha256": "7f465c904c0e4099efadffcf40ff153402ac56f66aee4f61d7cac2252b21aae1",
   "spell_level": 4,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: wild shape",
   "tags": [
    "transmutation"
   ]
@@ -12223,7 +12311,7 @@
  "spell|Spell Compendium|Eye Of Power": {
   "sha256": "0d4bd1cd3e1f2468c8dce1790497f60f421589e51fe53a7dc019e67567cfec45",
   "spell_level": 9,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: casting through a remote sensor",
   "tags": [
    "divination",
    "scrying"
@@ -12241,7 +12329,7 @@
  "spell|Spell Compendium|Eyes Of The King": {
   "sha256": "79748d9a135986f7175513da169c903317d44226861b75e4797a11fda9da095b",
   "spell_level": 6,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: divination",
   "tags": [
    "conjuration",
    "summoning",
@@ -12354,12 +12442,39 @@
  "spell|Spell Compendium|Fierce Pride Of The Beastlands": {
   "sha256": "6d445c695c5b84eafc4561dcc9a753a92c576c1fa983d6a33af3323dfcaaac31",
   "spell_level": 8,
-  "gap": "casting time longer than a round",
   "tags": [
    "conjuration",
    "summoning",
    "chaotic",
    "good"
+  ],
+  "cast_rounds": 100,
+  "omitted": [
+   "later waves: 1d4 celestial dire lions",
+   "maximum hit points per Hit Die (the encounter's creature)"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "summon",
+     "count": "2d4",
+     "duration": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 100
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Find Temple": {
@@ -12768,7 +12883,7 @@
  "spell|Spell Compendium|Fortunate Fate": {
   "sha256": "c786e2db83536a6df502e4889e8def29ee3da894f3e9dd35f38b093f7a078ad4",
   "spell_level": 7,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: dormant contingent effect (triggered later by a stated event)",
   "tags": [
    "conjuration",
    "healing"
@@ -12881,7 +12996,7 @@
  "spell|Spell Compendium|Ghostharp": {
   "sha256": "08d1a21587bb3863eb816058611c2bd2ac6f754c988003fb0eafb600a1594f08",
   "spell_level": 0,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "divination"
   ]
@@ -12907,7 +13022,7 @@
  "spell|Spell Compendium|Ghoul Glyph": {
   "sha256": "fde889f9a16c81bc8b9518c4c8c12751802a93054d0d9454e1ee14f8eab01f83",
   "spell_level": 2,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: triggered magic trap (glyph, symbol, sigil or snare)",
   "tags": [
    "necromancy"
   ]
@@ -13095,15 +13210,76 @@
  "spell|Spell Compendium|Hand Of Divinity": {
   "sha256": "af5b46b5fd6fe02caf5be949c906bc8c0a52347b737d065c9df785c88f879be2",
   "spell_level": 2,
-  "gap": "casting time longer than a round",
   "tags": [
    "evocation"
+  ],
+  "cast_rounds": 10,
+  "omitted": [
+   "a profane bonus when the caster's deity is evil",
+   "another subject of the caster's faith: the rule targets the caster"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "fort",
+     "value": 2,
+     "bonus": "sacred",
+     "group": "codex.hand_of_divinity.fort",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     }
+    },
+    {
+     "op": "mod",
+     "stat": "ref",
+     "value": 2,
+     "bonus": "sacred",
+     "group": "codex.hand_of_divinity.ref",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     }
+    },
+    {
+     "op": "mod",
+     "stat": "will",
+     "value": 2,
+     "bonus": "sacred",
+     "group": "codex.hand_of_divinity.will",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Hand Of The Faithful": {
   "sha256": "51386d6297e76d3380708ae1fd68170e96ccca78b546f30dc0217410cb1dbf73",
   "spell_level": 3,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: repelling ward (a zone creatures must save to enter)",
   "tags": [
    "abjuration"
   ]
@@ -13191,7 +13367,7 @@
  "spell|Spell Compendium|Healthful Rest": {
   "sha256": "7a149184619eadf88a50d72f11e41affcdf20d44a83a61e95c7cee2c9666909c",
   "spell_level": 1,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "conjuration",
    "healing"
@@ -13200,7 +13376,7 @@
  "spell|Spell Compendium|Heart Of Stone": {
   "sha256": "e35c5808b53313178d191a1190d1990142c9dc59eac645059cbe3436093aa9f1",
   "spell_level": 8,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: energy resistance modifier",
   "tags": [
    "necromancy"
   ]
@@ -13244,23 +13420,77 @@
  "spell|Spell Compendium|Heavenly Host": {
   "sha256": "645c2e9451e5f27c32742a906044d3cac30fb46e04959eac8542321db14ac4c1",
   "spell_level": 9,
-  "gap": "casting time longer than a round",
   "tags": [
    "conjuration",
    "summoning",
    "good",
    "lawful"
+  ],
+  "cast_rounds": 100,
+  "omitted": [
+   "later waves: 1d4 hound archons",
+   "maximum hit points per Hit Die (the encounter's creature)"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "summon",
+     "count": "2d4",
+     "duration": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 100
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Hellish Horde": {
   "sha256": "34d2238ef9f9f3e685642cde565cb80617372a5d3e66da88b710d7ddb5cb4422",
   "spell_level": 9,
-  "gap": "casting time longer than a round",
   "tags": [
    "conjuration",
    "summoning",
    "evil",
    "lawful"
+  ],
+  "cast_rounds": 100,
+  "omitted": [
+   "later waves: 1d4 chain devils, then one bone devil",
+   "maximum hit points per Hit Die (the encounter's creature)"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "summon",
+     "count": "2d4",
+     "duration": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 100
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Herald’S Call": {
@@ -13302,7 +13532,7 @@
  "spell|Spell Compendium|Hide The Path": {
   "sha256": "3531511e9bfad42a15e55935bd2aca1c51cbd45c82e2abc122562a8671a8241c",
   "spell_level": 6,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "abjuration"
   ]
@@ -13310,7 +13540,7 @@
  "spell|Spell Compendium|Hindsight": {
   "sha256": "b04261c3bc279255c25acce14153928c295ccc6cef72169304064d61b448b328",
   "spell_level": 6,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: divination",
   "tags": [
    "divination"
   ]
@@ -13426,11 +13656,37 @@
  "spell|Spell Compendium|Hunters Of Hades": {
   "sha256": "a4769f712d8e3661f8f08b90d0a131e2ac585c7d87b0689119eab5ef725b1d99",
   "spell_level": 9,
-  "gap": "casting time longer than a round",
   "tags": [
    "conjuration",
    "summoning",
    "evil"
+  ],
+  "cast_rounds": 10,
+  "omitted": [
+   "the single retriever option"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "summon",
+     "count": 2,
+     "duration": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 100
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Hunter’S Mercy": {
@@ -13600,7 +13856,7 @@
  "spell|Spell Compendium|Implacable Pursuer": {
   "sha256": "12b89f896ba595eb07a95e1b0c4c472022f4ae666af9e02b533e0b2a48522d66",
   "spell_level": 4,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: divination",
   "tags": [
    "divination"
   ]
@@ -13752,7 +14008,7 @@
  "spell|Spell Compendium|Instant Refuge": {
   "sha256": "77165af7ae9b21e3fd927f66de69968bd440b9f954a8f3295700098211b58606",
   "spell_level": 9,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: dormant contingent effect (triggered later by a stated event)",
   "tags": [
    "evocation"
   ]
@@ -14007,7 +14263,7 @@
  "spell|Spell Compendium|Lay Of The Land": {
   "sha256": "8ffc60df1e5a4a346828cab34e0ab1a8721b1995277f1d4894624fc9221e4b3b",
   "spell_level": 1,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: divination",
   "tags": [
    "divination"
   ]
@@ -14467,7 +14723,7 @@
  "spell|Spell Compendium|Marked Object": {
   "sha256": "4151db3167f844b415309b2b642536b1f523f15ea7d4adf1ca11c9051c9d5b6a",
   "spell_level": 1,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: divination",
   "tags": [
    "divination"
   ]
@@ -14838,7 +15094,7 @@
  "spell|Spell Compendium|Nature’S Rampart": {
   "sha256": "ca81ce8676947e1eb0996d2fc051a685b44d7aa4cb520464f861328ad121aefd",
   "spell_level": 3,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "transmutation"
   ]
@@ -15044,7 +15300,7 @@
  "spell|Spell Compendium|Pavilion Of Grandeur": {
   "sha256": "78e29a8f6a889f7016d67bac268215e74a5a2449cda46117351ca64c64af00b5",
   "spell_level": 9,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "conjuration",
    "creation"
@@ -15301,7 +15557,7 @@
  "spell|Spell Compendium|Probe Thoughts": {
   "sha256": "c44f7effdf07c3143740bda5d34ba03fdfdb71fdd02275c5a40421060370711f",
   "spell_level": 6,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: divination",
   "tags": [
    "divination",
    "mind_affecting"
@@ -15310,7 +15566,7 @@
  "spell|Spell Compendium|Programmed Amnesia": {
   "sha256": "4338cd2d5038f051768e99260109746d90e55007f7a3b10224d765e590c5f860",
   "spell_level": 9,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "enchantment",
    "compulsion",
@@ -15354,7 +15610,7 @@
  "spell|Spell Compendium|Quick Potion": {
   "sha256": "22b398dbacdba6ab93894b7dbd58af04e2102a1f2188886e4504537e730c14e1",
   "spell_level": 2,
-  "gap": "casting time longer than a round",
+  "gap": "out of combat: item creation",
   "tags": [
    "transmutation"
   ]
@@ -15415,7 +15671,7 @@
  "spell|Spell Compendium|Raise From The Deep": {
   "sha256": "fc21271406462a8a554cbec4628bbcfeca2ed3edbb3565d0af6deb08dc5b37ef",
   "spell_level": 4,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "transmutation",
    "water"
@@ -15821,7 +16077,7 @@
  "spell|Spell Compendium|Rejuvenative Corpse": {
   "sha256": "6a3000760e7ec9d62f7bd6495b7d19f2fc6b614a0656ab866a60d281d54e5ba8",
   "spell_level": 3,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "necromancy",
    "evil"
@@ -15838,7 +16094,7 @@
  "spell|Spell Compendium|Renewal Pact": {
   "sha256": "7462f74288902193077d20f3e13203578149728a2267fd6ead9380dd59918953",
   "spell_level": 7,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: dormant contingent effect (triggered later by a stated event)",
   "tags": [
    "conjuration",
    "healing"
@@ -15971,7 +16227,7 @@
  "spell|Spell Compendium|Revive Outsider": {
   "sha256": "98e67376b561e35ee6c2f9c765a82a807733a5795a7ffbf81e864248f1c8f258",
   "spell_level": 6,
-  "gap": "casting time longer than a round",
+  "gap": "out of combat: raising or reviving the dead",
   "tags": [
    "conjuration",
    "healing"
@@ -15980,7 +16236,7 @@
  "spell|Spell Compendium|Revive Undead": {
   "sha256": "3c04f2a993af86532772325dc794c8fd8e27a05c271c51b70bd73ce99a2c1c10",
   "spell_level": 5,
-  "gap": "casting time longer than a round",
+  "gap": "out of combat: raising or reviving the dead",
   "tags": [
    "necromancy",
    "evil"
@@ -16164,7 +16420,7 @@
  "spell|Spell Compendium|Safe Clearing": {
   "sha256": "4f02433c9989252c7029a9997251432604e54dfac27e26530b9eca44dad1a4f8",
   "spell_level": 3,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: sanctuary ward",
   "tags": [
    "abjuration"
   ]
@@ -16430,7 +16686,7 @@
  "spell|Spell Compendium|Shadow Landscape": {
   "sha256": "c9ed80f8238b3a8efab2ca50d45cb66665fac3874f703e0d29aa309535dee049",
   "spell_level": 9,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: hazardous terrain",
   "tags": [
    "illusion",
    "shadow"
@@ -16670,7 +16926,7 @@
  "spell|Spell Compendium|Shifting Paths": {
   "sha256": "5cae95594dece0f1f0952afd76abe006a9170db21b390cc90258fca4f2185a13",
   "spell_level": 7,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: illusion",
   "tags": [
    "illusion",
    "glamer"
@@ -16753,7 +17009,7 @@
  "spell|Spell Compendium|Sign Of Sealing, Greater": {
   "sha256": "a85ebbf98fde7372d4ed72a79b04050bb94b685ed3b56b124e81931971d065a4",
   "spell_level": 6,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: triggered magic trap (glyph, symbol, sigil or snare)",
   "tags": [
    "abjuration"
   ]
@@ -17073,7 +17329,7 @@
  "spell|Spell Compendium|Spell Engine": {
   "sha256": "49a99886a5ffdeb0a2070aa0f1866e48b885534213175e06ca8da616a6c09a97",
   "spell_level": 8,
-  "gap": "casting time longer than a round",
+  "gap": "out of combat: spell preparation",
   "tags": [
    "abjuration",
    "force"
@@ -17155,7 +17411,7 @@
  "spell|Spell Compendium|Spider Curse": {
   "sha256": "f3015fd5524c22943ec392d971c2879a37f5a5290a93cb4ae7129735c6a0f6f8",
   "spell_level": 6,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: polymorph",
   "tags": [
    "transmutation",
    "mind_affecting"
@@ -17371,7 +17627,7 @@
  "spell|Spell Compendium|Stalwart Pact": {
   "sha256": "e4efb637a634d093430c8b51401dd1305e7d791d80c5c2d7cc93cda5fb02499e",
   "spell_level": 5,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: dormant contingent effect (triggered later by a stated event)",
   "tags": [
    "evocation"
   ]
@@ -17585,7 +17841,7 @@
  "spell|Spell Compendium|Submerge Ship": {
   "sha256": "3cc364c05a99df58620700511976b9959b5261a39cdcd31be376f522d0c34d33",
   "spell_level": 7,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "evocation",
    "water"
@@ -17773,7 +18029,7 @@
  "spell|Spell Compendium|Summon Elysian Thrush": {
   "sha256": "f0da226597dccad2ccd5a9ffee7332fcd8463958cac2a42eea8834ce00010130",
   "spell_level": 2,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "conjuration",
    "summoning",
@@ -18091,7 +18347,7 @@
  "spell|Spell Compendium|Symbol Of Spell Loss": {
   "sha256": "34f81378503ffedd7081b47376cf97aa4ae8cfd1fb2ebf46f5984e9dc1e9aa83",
   "spell_level": 5,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: triggered magic trap (glyph, symbol, sigil or snare)",
   "tags": [
    "abjuration"
   ]
@@ -18245,7 +18501,7 @@
  "spell|Spell Compendium|Train Animal": {
   "sha256": "be94b5149f0874642d400fa3f1bc702f805f58d7899f276a1cb2d6969337db05",
   "spell_level": 2,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "enchantment",
    "charm",
@@ -18333,7 +18589,7 @@
  "spell|Spell Compendium|True Creation": {
   "sha256": "2dd0b48d10cdb3e8617f274f8b376df4c278f4902dd9f02327ecb02424aded95",
   "spell_level": 8,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: utility",
   "tags": [
    "conjuration",
    "creation"
@@ -18520,7 +18776,7 @@
  "spell|Spell Compendium|Vigorous Circle": {
   "sha256": "d3fce2e2fb1914e310d35e3b5d94766a24bb0e119c708fcd633dccb9f2e6753e",
   "spell_level": 6,
-  "gap": "casting time longer than a round",
+  "gap": "source: the row's text is another spell's (Vile Death) after a functions-like line",
   "tags": [
    "conjuration",
    "healing"
@@ -18867,7 +19123,7 @@
  "spell|Spell Compendium|Weather Eye": {
   "sha256": "ea2ebe90d2b1eab5ce814861556d0ab4ca286038ac9b218bfb15afb7eec54caf",
   "spell_level": 3,
-  "gap": "casting time longer than a round",
+  "gap": "no combat effect: divination",
   "tags": [
    "divination"
   ]
@@ -19087,7 +19343,7 @@
  "spell|Spell Compendium|Zealot Pact": {
   "sha256": "4628149eaef9cca11f2737054e5dc97a6d5be77e2042affc7df282a95564c88e",
   "spell_level": 6,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: dormant contingent effect (triggered later by a stated event)",
   "tags": [
    "evocation"
   ]
@@ -19095,7 +19351,7 @@
  "spell|Spell Compendium|Zone Of Respite": {
   "sha256": "a8c787eea5e6e5930e9b28730ec787f7268826f26af71832d99449cb8a588c21",
   "spell_level": 5,
-  "gap": "casting time longer than a round",
+  "gap": "needs primitive: teleport",
   "tags": [
    "abjuration"
   ]

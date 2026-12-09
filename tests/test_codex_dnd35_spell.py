@@ -53,7 +53,7 @@ class Table(unittest.TestCase):
                 self.assertRegex(e["sha256"], r"^[0-9a-f]{64}$")
                 self.assertTrue(("rule" in e) != ("gap" in e))
                 self.assertFalse(set(e) - {"sha256", "spell_level", "rule", "params", "gap", "choices",
-                                           "tags", "omitted"})
+                                           "tags", "omitted", "cast_rounds"})
                 self.assertLessEqual(set(e.get("tags", [])), a.SPELL_TAGS)
                 if "rule" in e:
                     self.assertLessEqual(set(e["params"]), set(c.PARAMS))
@@ -218,6 +218,22 @@ class KernelParity(unittest.TestCase):
         self.assertEqual(dumps(a), dumps(b))
         return la
 
+    def walk_casting(self, state, label, rounds):
+        """The caster's first ``rounds`` rounds of a multi-round casting
+        (abilities.validate_seconds), the hobgoblin standing idle between
+        them and the caster too sturdy to be distracted; each turn is
+        compared on both engines."""
+        state["units"][0]["native"]["hp"] = 60
+        for n in range(rounds):
+            log = self.same_turn(copy.deepcopy(state), {"main": label})
+            state = r.step(dict(copy.deepcopy(state), tape=[list(f) for f in log["dice"]], cursor=0),
+                           {"main": label})[0]
+            state.pop("tape", None)
+            state.pop("cursor", None)
+            self.assertEqual(state["units"][0]["casting"]["left"], rounds - n)
+            state = r.step(state, {"main": "pass"})[0]
+        return state
+
     def test_converted_spells_match_on_the_kernel(self):
         base = json.loads((CONTROLS / "evoker.json").read_text(encoding="utf8"))
         tmp = ROOT / "tests" / "_codex_spell_sheet.json"
@@ -236,6 +252,10 @@ class KernelParity(unittest.TestCase):
                     # casting (tests/test_summon_converters.py fights them).
                     with self.subTest(row=k):
                         state = duel(tmp, 0, label, receipt)
+                        if "seconds" in rule:
+                            # A multi-round casting: the refusal comes when
+                            # the last round completes it.
+                            state = self.walk_casting(state, label, rule["seconds"] - 1)
                         state["tape"], state["cursor"] = [], 0
                         with self.assertRaisesRegex(ValueError, "no declared creature to summon"):
                             r.step(copy.deepcopy(state), {"main": label})
@@ -243,6 +263,16 @@ class KernelParity(unittest.TestCase):
                             with self.assertRaisesRegex(ValueError, "no declared creature to summon"):
                                 bridge.turn(copy.deepcopy(state), {"main": label})
                     kinds[c.effect_kind(rule["effects"][0])] += 1
+                    continue
+                if "seconds" in rule:
+                    with self.subTest(row=k):
+                        state = self.walk_casting(duel(tmp, 0, label, receipt), label,
+                                                  rule["seconds"] - 1)
+                        log = self.same_turn(state, {"main": label})
+                        self.assertTrue(any(e.get("ability") == label for e in log["events"]),
+                                        (k, log["events"][:5]))
+                    for e in rule["effects"]:
+                        kinds[c.effect_kind(e)] += 1
                     continue
                 for seed in range(2):
                     with self.subTest(row=k, seed=seed):

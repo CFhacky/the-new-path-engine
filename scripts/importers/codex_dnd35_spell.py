@@ -10,6 +10,14 @@ table (data/codex_dnd35_spell/rules.json):
                                 "spell_level": <lowest listed level>,
                                 "rule": <rule template>, "params": [...]}}
 
+A row whose casting time is longer than a standard action carries
+"cast_rounds": N (SRD 3.5 "Casting Time": 1 round, N rounds, 1 minute = 10
+rounds, 10 minutes = 100, 1 hour = 600). One round is a full-round action
+(the rule's "full_round"); two or more are the engine's multi-round casting
+(abilities.validate_seconds: "seconds" N with "cast_concentration", the
+caster's Concentration bonus and the spell level, for the SRD 3.5
+Concentration check on damage while casting).
+
 A translated row may list under "omitted" what its text offers that the rule
 leaves out (a summoning spell's lower-level options: its rule summons one
 creature the encounter declares); the receipt carries it.
@@ -181,7 +189,10 @@ def _uses(x, name):
 
 
 def validate_rule(rule, pools):
-    from abilities import KEYS, TIMES, validate_effect
+    from abilities import KEYS, TIMES, validate_effect, validate_seconds
+
+    if "seconds" in rule:
+        validate_seconds(rule)
 
     unknown = set(rule) - KEYS
     if unknown:
@@ -316,6 +327,16 @@ def compile_entry(name, level, *, spell_level, concentration, cost, attack=None,
     rule["cost"] = dict(cost)
     if rule.get("time") == "main":
         rule["provokes"] = "cast a spell (1 action casting time)"
+    rounds_cast = entry.get("cast_rounds")
+    if rounds_cast is not None:
+        if rule.get("time") != "main" or type(rounds_cast) is not int or rounds_cast < 1:
+            raise ValueError("cast_rounds needs a main-action rule and a positive round count")
+        if rounds_cast == 1:
+            rule["full_round"] = True
+        else:
+            rule.pop("full_round", None)
+            rule["seconds"] = rounds_cast
+            rule["cast_concentration"] = dict(bonus=concentration, spell_level=spell_level)
     tags = ([tradition] if tradition else []) + entry.get("tags", [])
     if energy and entry.get("choices", {}).get("energy"):
         tags = [t for t in tags if t not in entry["choices"]["energy"]] + [energy]
@@ -338,6 +359,8 @@ def compile_entry(name, level, *, spell_level, concentration, cost, attack=None,
         scope=scope_of(rule),
         converter="codex_spell",
     )
+    if rounds_cast is not None:
+        receipt["casting_rounds"] = rounds_cast
     if entry.get("omitted"):
         receipt["omitted"] = list(entry["omitted"])
     return rule, receipt
