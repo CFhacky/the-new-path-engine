@@ -337,6 +337,8 @@ def wfrp_stats(f, full=None):
             raise Unsupported("source: characteristic missing", k.upper())
         stats[k] = v
     stats["wp"] = _int(f.get("wp"))
+    for k in ("int", "fel"):
+        stats[k] = _int(f.get(k))
     second = secondary_profile(full)
     w = _int(f.get("w") or f.get("wounds") or second.get("w"))
     if not w:
@@ -542,6 +544,10 @@ def wfrp_card(row, index, extra=None):
         "omitted": omitted + [f"Toughness Bonus {stats['t'] // 10} soak: folded into HP and Fort"],
         "notes": [f"body AP {ap} ({ap_basis})"],
     }
+    # The block's own d100 characteristics for d100 tests (abilities.D100_TEST);
+    # none is read by the fixture above. Mindless "-" stays out.
+    card["characteristics"] = {k: stats[k] for k in ("ws", "bs", "s", "t", "ag", "int", "wp", "fel")
+                               if stats.get(k) is not None}
     return card, gaps, dict(speed=speed_ft(stats["m"]))
 
 
