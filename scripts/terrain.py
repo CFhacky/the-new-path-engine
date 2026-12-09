@@ -90,6 +90,27 @@ def within_cone(origin, aim, point, length):
             and projection >= axis_length * distance / math.sqrt(2))
 
 
+# LINE_AREA (abilities.validate_effect): a line is 5 feet wide unless its
+# effect gives "line_width".
+LINE_WIDTH = 5
+
+
+def within_line(origin, aim, point, length, width=LINE_WIDTH):
+    """Point model of a line ``width`` feet wide from origin toward aim,
+    ``length`` feet long, with Euclidean distance."""
+    axis = [b - a for a, b in zip(origin, aim)]
+    offset = [b - a for a, b in zip(origin, point)]
+    axis_length = math.hypot(*axis)
+    distance = math.hypot(*offset)
+    projection = sum(a * b for a, b in zip(axis, offset))
+    if not axis_length > 0 or projection < 0:
+        return False
+    along = projection / axis_length
+    across = distance * distance - along * along
+    half = width / 2
+    return along <= length and across <= half * half
+
+
 def tags(zones, p):
     return {tag for z in zones if interval(p, p, z) for tag in z["tags"]}
 

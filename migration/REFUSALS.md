@@ -229,11 +229,12 @@ Action-table rows beyond the six the kernel prices (turn.rs PROVOKING); roster.p
 
 Scope: **input guard**.
 
-roster.py:2038-2040 and 1939 cone_effect run on the kernel for an energy cone. A cone on any other op is refused: abilities.validate_effect rejects it as an unknown effect field (abilities.py:489-501, 577-578).
+roster.py:2038-2040 and 1939 cone_effect run on the kernel for an energy cone, and for an energy line (LINE_AREA, cone_effect with shape 'line'). A cone or line on any other op is refused: abilities.validate_effect rejects it as an unknown effect field (abilities.py:489-501, 577-578).
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
 | `effect` | `cone effect` | 1 | no |
+| `effect` | `line effect` | 1 | no |
 
 ### touch-ac-shape
 
@@ -353,12 +354,13 @@ Card records the merged perception, flags and relocate ports read, in a shape th
 
 Scope: **input guard**.
 
-Effect and actor values the merged relocate, cone and shadow ports read, in a shape the reference validators reject: relocation record abilities.py:678-702; cone length abilities.py:661-664 (a.integer(e['cone'], 1)); non-numeric shadow_step roster.py:272-273 (a.integer on shadow_step).
+Effect and actor values the merged relocate, cone and shadow ports read, in a shape the reference validators reject: relocation record abilities.py:678-702; cone length abilities.py:661-664 (a.integer(e['cone'], 1)); line length abilities.validate_effect LINE_AREA (a.integer(e['line'], 1)); non-numeric shadow_step roster.py:272-273 (a.integer on shadow_step).
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
 | `prepare_action` | `non-numeric shadow_step` | 1 | no |
 | `cone` | `cone length` | 1 | no |
+| `line` | `line length` | 2 | no |
 | `relocate` | `relocation record` | 1 | no |
 
 ### key-order
@@ -396,13 +398,14 @@ Across planes roster.Turn.distance is math.inf (roster.py:808-810) and the refer
 
 Scope: **reference failure**.
 
-States where the reference fails with a Python error: summoning without a summoning rule raises StopIteration at roster.py:540-541 (roster.start's 'summoner has no summoning rule', roster.py:352-359, keeps it out of started states); a sustained spell without a target reads self.c[None] (TypeError) at roster.py:1645-1649; a cone without an aim reads self.people[None] (TypeError) at roster.py:1940.
+States where the reference fails with a Python error: summoning without a summoning rule raises StopIteration at roster.py:540-541 (roster.start's 'summoner has no summoning rule', roster.py:352-359, keeps it out of started states); a sustained spell without a target reads self.c[None] (TypeError) at roster.py:1645-1649; a cone or line without an aim reads self.people[None] (TypeError) at roster.py:1940.
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
 | `summon` | `summoning without a summoning rule` | 1 | no |
 | `fire` | `sustained spell without a target` | 1 | no |
 | `cone` | `cone without an aim` | 1 | no |
+| `line` | `line without an aim` | 1 | no |
 
 ### perception-records
 
@@ -689,11 +692,12 @@ abilities.validate_alignment rejects a card alignment outside abilities.ALIGNMEN
 
 Scope: **M2 explicit refusal**.
 
-abilities.py:637 rejects by_type on a cone ('by_type cannot ride a cone: one roll covers every target'): one Reflex roll covers every target, so a per-type replacement effect has no roll of its own. only and except on a cone are filtered per target and run.
+abilities.py:637 rejects by_type on a cone or line ('by_type cannot ride a cone or line: one roll covers every target'): one Reflex roll covers every target, so a per-type replacement effect has no roll of its own. only and except on a cone are filtered per target and run.
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
 | `cone` | `by_type on a cone` | 1 | no |
+| `line` | `by_type on a line` | 1 | no |
 
 ### quick-contest-shapes
 
@@ -733,10 +737,10 @@ Shapes abilities.py validation rejects before a fight: validate_seconds (a main-
 
 ## Totals
 
-Sites: 303.
+Sites: 308.
 
 - M2 port: 1
-- M2 explicit refusal: 16
-- input guard: 273
+- M2 explicit refusal: 17
+- input guard: 276
 - per value: 5
-- reference failure: 8
+- reference failure: 9

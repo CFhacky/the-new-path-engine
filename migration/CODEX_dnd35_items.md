@@ -96,44 +96,44 @@ be identical on the Python reference and the Rust kernel. With
 <!-- generated: python scripts/importers/codex_dnd35_items.py -->
 | Family | Distinct rows | Converted here | Kept by other_editions | Gap named |
 |---|---:|---:|---:|---:|
-| magic_item | 1449 | 373 | 74 | 1002 |
-| epic_item | 130 | 7 | 12 | 111 |
+| magic_item | 1449 | 380 | 74 | 995 |
+| epic_item | 130 | 8 | 12 | 110 |
 
 | Rule kind | Rows |
 |---|---:|
-| weapon | 206 |
-| activated | 56 |
-| worn | 56 |
-| property | 20 |
+| weapon | 207 |
+| activated | 60 |
+| worn | 58 |
+| property | 21 |
 | spell | 20 |
 | metamagic | 18 |
 | staff | 17 |
 
 | Gap | Rows |
 |---|---:|
-| source: no combat effect found (keyword triage) | 324 |
+| source: no combat effect found (keyword triage) | 216 |
 | needs primitive: skill modifier | 63 |
 | needs primitive: speed modifier | 45 |
 | needs review: burst or critical-hit wording (keyword triage) | 37 |
 | needs primitive: damage reduction modifier | 36 |
 | needs primitive: summoned creature | 32 |
-| needs primitive: line area | 24 |
 | needs primitive: ability damage or drain | 24 |
 | needs primitive: condition on the target | 23 |
+| needs review: line wording (keyword triage) | 21 |
 | needs primitive: damage to a creature that strikes the wearer | 21 |
-| needs primitive: energy resistance modifier | 18 |
+| needs primitive: energy resistance modifier | 19 |
 | source: full text unreadable (OCR) | 17 |
-| no combat effect: utility | 14 |
 | needs primitive: spell resistance modifier | 13 |
+| no combat effect: utility | 11 |
 | needs primitive: ability score modifier | 10 |
 | needs primitive: modifier limited by target type or alignment | 9 |
 | needs primitive: energy immunity modifier | 7 |
+| needs feature: turn or rebuke undead | 5 |
 | needs primitive: wall (persistent area of effect) | 5 |
 | needs primitive: caster level modifier | 5 |
+| needs primitive: essentia investment | 5 |
 | no combat effect: divination | 4 |
 | source: staff caster level unreadable | 4 |
 | spell Dimension Door: needs primitive: teleportation | 4 |
-| needs primitive: essentia investment | 4 |
 | needs primitive: suppressing a magic item's functions | 3 |
-| spell Spell Turning: needs primitive: spell turning | 3 |
 <!-- end generated -->
