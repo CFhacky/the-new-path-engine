@@ -1354,6 +1354,26 @@ def validate_seconds(spec):
     require(type(spec.get("ready_time", False)) is bool, "ready_time is a flag")
 
 
+# BLOCKING SPELL: a GURPS Blocking spell (Basic Set 3e revised p. 149; 4e
+# p. B241) is cast as a defense against one attack about to land: a "before"
+# rule whose only effect is a native_check (the spell roll against skill)
+# holding exactly {"op": "cancel"}. On a success the attack misses, as any
+# cancel does (the window's "cancel"); on a failure it lands. The rule pays
+# its fatigue either way and spends the defender's reaction, so one blocking
+# spell answers one attack per turn (Basic Set 3e revised p. 149, "only one
+# Blocking spell per turn"). This is the one place a window-only effect may be
+# nested: inside the spell roll that gates it.
+def blocking_cancel(parent, sub):
+    return parent.get("op") == "native_check" and sub == {"op": "cancel"}
+
+
+def blocking_rule(effects):
+    """A before rule's effects are one spell roll gating a cancel."""
+    return (len(effects) == 1 and effects[0].get("op") == "native_check"
+            and bool(effects[0].get("effects"))
+            and all(blocking_cancel(effects[0], s) for s in effects[0]["effects"]))
+
+
 def validate_effect(e, pools, depth=0):
     require(depth < 5, "effects nested too deeply")
     op = e["op"]
@@ -1557,6 +1577,8 @@ def validate_effect(e, pools, depth=0):
         if op == "native_check":
             integer(e["skill"])
         for sub in e["effects"]:
+            if blocking_cancel(e, sub):
+                continue
             validate_effect(sub, pools, depth + 1)
     if op == "profile":
         if "power_category" in e:
@@ -2401,7 +2423,10 @@ def validate(report):
                     )
                 if e["op"] in ("pass", "reroll"):
                     require(spec["time"] == "save", "save window required")
-                if e["op"] in ("replace_ac", "dodge_ac", "cancel", "guard"):
+                if e["op"] in ("replace_ac", "dodge_ac", "cancel", "guard") or (
+                    e["op"] == "native_check"
+                    and any(blocking_cancel(e, sub) for sub in e["effects"])
+                ):
                     require(spec["time"] == "before", "before window required")
             if (
                 spec.get("free")
@@ -2488,7 +2513,7 @@ def validate(report):
             errors.append("self prerequisite " + name)
         if a.get("group"):
             errors.append("use group on modifier effects only")
-        if a["time"] == "before" and any(
+        if a["time"] == "before" and not blocking_rule(a["effects"]) and any(
             e["op"] not in ("replace_ac", "dodge_ac", "cancel", "guard") for e in a["effects"]
         ):
             errors.append("before window accepts only AC replacement or cancellation")
@@ -4072,11 +4097,14 @@ class Turn:
                 else:
                     focus_penalty = 2
             dex_denied = self.dex_denied(j, loses_dodge)
+            # melee_contact lets a melee-only reaction (a Blocking spell
+            # that parries, blocking_cancel) answer the before window too.
             self.window = dict(
                 ac=ac,
                 ranged=e.get("ranged", False),
                 deflectable=e.get("deflectable", False),
                 loses_dodge=dex_denied,
+                melee_contact=not e.get("ranged"),
             )
 
             def precision_applies():

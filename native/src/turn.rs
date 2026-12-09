@@ -2605,6 +2605,8 @@ impl Turn {
             // Effects nested in on_hit, contact and checks are checked like the
             // list's own, at abilities.validate_effect's depth.
             let mut queue: Vec<(&Value, usize)> = effects.iter().map(|e| (e, 0)).collect();
+            // Queue positions of the bare cancels nested in a spell roll.
+            let mut blocking: Vec<usize> = Vec::new();
             let mut next = 0;
             while next < queue.len() {
             let (e, depth) = queue[next];
@@ -2617,7 +2619,10 @@ impl Turn {
             if depth >= 5 {
                 return unsupported(format!("effects nested too deeply on {name}"));
             }
-            if depth > 0 && matches!(op, "pass" | "reroll" | "replace_ac" | "dodge_ac" | "cancel" | "guard") {
+            // abilities.blocking_cancel: a bare cancel nested in a spell roll
+            // (native_check) is a GURPS Blocking spell, the one nesting allowed.
+            let nested_ok = blocking.contains(&(next - 1));
+            if depth > 0 && !nested_ok && matches!(op, "pass" | "reroll" | "replace_ac" | "dodge_ac" | "cancel" | "guard") {
                 return unsupported(format!("nested {op} on {name}"));
             }
             match Some(op) {
@@ -2633,7 +2638,12 @@ impl Turn {
                     let Some(subs) = e.get("effects").and_then(Value::as_array).filter(|_| ok) else {
                         return unsupported(format!("{op} record on {name}"));
                     };
-                    queue.extend(subs.iter().map(|s| (s, depth + 1)));
+                    for s in subs {
+                        if op == "native_check" && *s == json!({"op": "cancel"}) {
+                            blocking.push(queue.len());
+                        }
+                        queue.push((s, depth + 1));
+                    }
                     continue;
                 }
                 Some("quick_contest") => {
@@ -8799,6 +8809,9 @@ impl Turn {
         self.window.insert("ranged".into(), json!(ranged));
         self.window.insert("deflectable".into(), e.get("deflectable").cloned().unwrap_or(json!(false)));
         self.window.insert("loses_dodge".into(), json!(dex_denied));
+        // abilities.py: a melee-only reaction (a parrying Blocking spell)
+        // may answer the before window.
+        self.window.insert("melee_contact".into(), json!(!ranged));
 
         let form_j = self.form(j);
         let phase = self.mod_sum(j, "phase").max(form_j.get("phase").and_then(Value::as_i64).unwrap_or(0));

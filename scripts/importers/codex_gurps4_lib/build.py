@@ -45,7 +45,47 @@ SPELL_REASONS = {
     "needs primitive: energy resistance modifier": ["Resist Fire", "Resist Cold",
                                                      "Resist Lightning", "Resist Acid",
                                                      "Resist Sound", "Resist Water"],
-    "needs primitive: DR modifier": ["Armor", "Protection from (Ethical Category)"],
+    "needs primitive: DR against one kind of attacker (ethical category)": [
+        "Protection from (Ethical Category)"],
+    "needs primitive: halved Move and Dodge": ["Slow"],
+    "needs primitive: helplessness that ends when the subject is struck": ["Mass Daze",
+                                                                            "Mass Sleep"],
+    "needs primitive: control of the subject's actions by the caster": [
+        "Charm", "Loyalty", "Possession", "Control Limb", "Mass Suggestion", "Suggestion",
+        "Levitation", "Command"],
+    "needs primitive: resistance by another spell's skill": ["Ward", "Reflect", "Great Ward",
+                                                              "Dispel Magic", "Suspend Spell",
+                                                              "Counterspell"],
+    "needs primitive: blocking spell limited to a damage type": ["Deflect Energy",
+                                                                  "Flameturning"],
+    "needs primitive: single-attack PD or DR bonus": ["Block", "Hardiness", "Forest Defense"],
+    "needs primitive: skipped turns (time displacement)": ["Timeslip", "Timeslip Other"],
+    "needs primitive: blocking spell resisted by the attacker": ["Fumble"],
+    "needs primitive: GURPS vision penalty in an area (engine clouds are d20 concealment)": [
+        "Darkness", "Fog", "Smoke", "Sandstorm", "Gloom", "Mystic Mist", "Blackout"],
+    "needs primitive: barrier": ["Force Wall", "Force Dome", "Utter Dome", "Wall of Wind",
+                                 "Astral Block"],
+    "needs primitive: knockdown and footing": ["Grease", "Ice Slick", "Earthquake"],
+    "needs primitive: suffocation": ["Choke", "Devitalize Air"],
+    "needs primitive: burning damage that armor protects against (typed packet with DR)": [
+        "Rain of Fire", "Fire Cloud", "Spark Cloud"],
+    "needs primitive: size change": ["Enlarge", "Shrink", "Enlarge Other", "Shrink Other"],
+    "needs primitive: alternate form": ["Body of Air", "Body of Water", "Body of Flames",
+                                        "Body of Shadow", "Body of Wind", "Shapeshifting",
+                                        "Shapeshift Others", "Steelwraith", "Body of Metal"],
+    "needs primitive: insubstantial state": ["Ethereal Body"],
+    "needs primitive: fright check": ["Terror", "Panic", "Fear"],
+    "needs primitive: forced movement away from the caster": ["Turn Spirit", "Turn Zombie",
+                                                               "Repel", "Lure"],
+    "needs primitive: extra maneuver per turn": ["Great Haste"],
+    "needs primitive: heal to full HP": ["Great Healing"],
+    "needs primitive: drain of HP or FP to the caster": ["Steal Health", "Steal Vitality",
+                                                         "Steal Energy"],
+    "needs primitive: removal from the fight (petrified, entombed or suspended)": [
+        "Flesh to Stone", "Flesh to Ice", "Entombment", "Suspended Animation"],
+    "needs primitive: die-roll modifier (Bless, Curse)": ["Bless", "Curse"],
+    "needs primitive: binding attack": ["Capturing Vines", "Undergrowth Ambush", "Icy Touch"],
+    "needs primitive: area damage only while moving": ["Razor Grass"],
     "needs primitive: missile immunity or reflection": ["Missile Shield", "Reverse Missiles"],
     "needs primitive: contest against the attacker's DX": ["Bladeturning"],
     "needs primitive: FP pool restore": ["Lend Energy", "Share Energy", "Recover Energy"],
@@ -63,7 +103,6 @@ SPELL_REASONS = {
 SPELL_REASON = {name: reason for reason, names in SPELL_REASONS.items() for name in names}
 
 TRAIT_REASONS = {
-    "needs primitive: DR modifier": ["Damage Resistance"],
     "needs primitive: extra maneuver per turn": ["Altered Time Rate"],
     "needs primitive: affliction (resisted, non-damaging attack)": ["Affliction"],
     "needs primitive: binding attack": ["Binding"],
@@ -115,6 +154,8 @@ def spell_gap(row):
         return "no fight-turn effect: Information spell"
     if k == "Enchantment":
         return "no fight-turn effect: item enchantment"
+    if name in SPELL_REASON:
+        return SPELL_REASON[name]
     if k == "Area":
         return ("source: area spell effect only in the description (no hand translation; "
                 "persistent areas are supported)")
