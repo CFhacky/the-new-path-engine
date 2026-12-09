@@ -98,6 +98,31 @@ class KernelRefusalPorts(unittest.TestCase):
         self.assertEqual(expected, ("unverified provoking action", True))
         self.assertEqual(actual, expected)
 
+    def test_an_empty_provoking_name_provokes_nothing(self):
+        # `if reason:` in roster.Turn.before_action: the cast goes ahead with
+        # no opportunity, exactly as a rule with no "provokes" at all.
+        state = at_cast(7)
+        state.pop("tape"), state.pop("cursor")
+        plain = copy.deepcopy(state)
+        plain["sheets"][0]["rules"]["Magic Missile"].pop("provokes")
+        state["sheets"][0]["rules"]["Magic Missile"]["provokes"] = ""
+        out = self.parity(state, [{"main": "Magic Missile"}])
+        self.assertEqual(dumps(out[0][1]), dumps(self.parity(plain, [{"main": "Magic Missile"}])[0][1]))
+        self.assertTrue(any(e.get("ability") == "Magic Missile" or "Magic Missile" in dumps(e) for e in out[0][1]["events"]))
+
+    def test_the_action_table_citation_is_no_provoking_row(self):
+        # skill_check.ACTIONS_TABLE["_source"] is a string: the reference
+        # stops with a TypeError, so the kernel refuses to resolve the turn.
+        self.assertIsInstance(skill_check.ACTIONS_TABLE["_source"], str)
+        self.assertEqual([k for k, v in skill_check.ACTIONS_TABLE.items() if not isinstance(v, dict)], ["_source"])
+        state = at_cast(7)
+        state["sheets"][0]["rules"]["Magic Missile"]["provokes"] = "_source"
+        with self.assertRaises(TypeError):
+            r.step(copy.deepcopy(state), {"main": "Magic Missile"})
+        with bridge.native(self.exe, "replay"), self.assertRaises(bridge.Unsupported) as stopped:
+            bridge.turn(copy.deepcopy(state), {"main": "Magic Missile"})
+        self.assertIn("provoking action without a table row", str(stopped.exception))
+
     def test_a_pinpointed_target_on_another_plane_is_bound_at_infinite_distance(self):
         cases = [
             [{"target": "arik", "main": "pass"}],

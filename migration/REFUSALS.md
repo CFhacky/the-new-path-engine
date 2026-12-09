@@ -408,11 +408,12 @@ roster.Turn.summon takes the sheet's first summoning rule in dict order (roster.
 
 Scope: **reference failure**.
 
-States where the reference fails with a Python error: summoning without a summoning rule raises StopIteration at roster.py:540-541 (roster.start's 'summoner has no summoning rule', roster.py:352-359, keeps it out of started states); a sustained spell without a target reads self.c[None] (TypeError) at roster.py:1645-1649; a cone or line without an aim reads self.people[None] (TypeError) at roster.py:1940.
+States where the reference fails with a Python error: summoning without a summoning rule raises StopIteration at roster.py:540-541 (roster.start's 'summoner has no summoning rule', roster.py:352-359, keeps it out of started states); a sustained spell without a target reads self.c[None] (TypeError) at roster.py:1645-1649; a cone or line without an aim reads self.people[None] (TypeError) at roster.py:1940; a rule whose provokes names the action table's citation key (_source, a string and no row) reads a string by key (TypeError) in roster.Turn.provoke_threats.
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
 | `summon` | `summoning without a summoning rule` | 1 | no |
+| `provoke_threats_as` | `provoking action without a table row` | 1 | no |
 | `fire` | `sustained spell without a target` | 1 | no |
 | `cone` | `cone without an aim` | 1 | no |
 | `line` | `line without an aim` | 1 | no |
@@ -779,9 +780,9 @@ Shapes abilities.py validation rejects before a fight: validate_seconds (a main-
 
 ## Totals
 
-Sites: 315.
+Sites: 316.
 
 - M2 explicit refusal: 16
 - input guard: 284
 - per value: 5
-- reference failure: 10
+- reference failure: 11

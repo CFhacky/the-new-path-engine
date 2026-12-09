@@ -869,6 +869,8 @@ const PROVOKING: [&str; 30] = [
 /// the actor lacks the receipt for).
 const PROVOKING_VARIES: [&str; 1] = ["grapple foe (grab, grapple, damage, or pin)"];
 const CASTING: &str = "cast a spell (1 action casting time)";
+/// The one key of skill_check.ACTIONS_TABLE that is not an action row.
+const TABLE_NOTE: &str = "_source";
 /// roster.Turn.provoke_threats: a failed Tumble through an enemy's space.
 const PASSAGE: &str = "failed occupied Tumble";
 /// skill_check.TUMBLE_DCS["source"].
@@ -6418,6 +6420,11 @@ impl Turn {
     ) -> R<Vec<i64>> {
         // roster.provoke_threats: a failed occupied Tumble provokes as a
         // table row that does.
+        if reason == TABLE_NOTE {
+            // skill_check.ACTIONS_TABLE["_source"] is the table's citation,
+            // a string and no row: the reference stops with a TypeError.
+            return unsupported("provoking action without a table row");
+        }
         if !(reason == PASSAGE || PROVOKING.contains(&reason) || conditional && PROVOKING_VARIES.contains(&reason)) {
             // The reference refuses the turn: require(..., "unverified
             // provoking action") (abilities.validate keeps such a rule off
@@ -6664,7 +6671,13 @@ impl Turn {
     fn before_action(&mut self, i: usize, w: &str, name: &str) -> R<bool> {
         let acting = i == self.i && matches!(w, "main" | "swift" | "move");
         if acting {
-            let mut reason = self.rule(i, name).get("provokes").and_then(Value::as_str).map(String::from);
+            // `if reason:` in the reference: an empty name provokes nothing.
+            let mut reason = self
+                .rule(i, name)
+                .get("provokes")
+                .and_then(Value::as_str)
+                .filter(|reason| !reason.is_empty())
+                .map(String::from);
             let exemption = self.rule(i, name).get("opportunity_exemption").and_then(Value::as_str).map(String::from);
             if let (Some(action), Some(feat)) = (reason.clone(), exemption.as_deref()) {
                 if let Some(source) = self.feat_receipt(i, &feat.to_lowercase())? {
