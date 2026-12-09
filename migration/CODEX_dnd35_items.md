@@ -75,14 +75,16 @@ triage)" means only a keyword scan read the row. Many of those rows are
 utility items with no combat effect, but they have not been read one by one.
 
 Rows read one by one from their full text (the corpus translator's convert
-pass) are in `specs.BATCH1` and `specs.BATCH2`. A verdict there that starts
+pass) are in `specs.BATCH1` to `specs.BATCH5`. A verdict there that starts
 "no combat effect" or "source: no combat rule in the text" says the text
 states no fight effect, and `scripts/importers/noncombat.py` records the row. Every other verdict
 names what the engine lacks. Staff spell lists the Codex scan misreads are
 corrected (`ocr`) against the alternate DMG scan in I:/Sourcebooks; only
 spell names, charges and caster levels are committed. Epic rows the Codex
 scan garbles were read in the alternate ELH scan; where both are unreadable
-the row stays blocked with a source gap.
+the row stays blocked with a source gap. Weapon properties may add a flat
+amount to every hit (`damage`, Collision) or set profile fields (`profile`,
+Precise's shooting into melee without the -4).
 
 ## Tests
 
@@ -96,38 +98,39 @@ be identical on the Python reference and the Rust kernel. With
 <!-- generated: python scripts/importers/codex_dnd35_items.py -->
 | Family | Distinct rows | Converted here | Kept by other_editions | Gap named |
 |---|---:|---:|---:|---:|
-| magic_item | 1449 | 379 | 74 | 996 |
-| epic_item | 130 | 8 | 12 | 110 |
+| magic_item | 1449 | 403 | 74 | 972 |
+| epic_item | 130 | 9 | 12 | 109 |
 
 | Rule kind | Rows |
 |---|---:|
-| weapon | 207 |
-| activated | 59 |
-| worn | 58 |
-| property | 21 |
-| spell | 20 |
+| weapon | 219 |
+| activated | 61 |
+| worn | 60 |
+| property | 27 |
+| spell | 24 |
 | metamagic | 18 |
 | staff | 17 |
 
 | Gap | Rows |
 |---|---:|
-| source: no combat effect found (keyword triage) | 216 |
-| needs primitive: skill modifier | 63 |
-| needs primitive: speed modifier | 45 |
+| source: no combat effect found (keyword triage) | 143 |
+| needs primitive: skill modifier | 62 |
+| needs primitive: speed modifier | 42 |
 | needs review: burst or critical-hit wording (keyword triage) | 37 |
-| needs primitive: damage reduction modifier | 36 |
-| needs primitive: summoned creature | 32 |
-| needs primitive: line area | 24 |
-| needs primitive: ability damage or drain | 24 |
+| needs primitive: damage reduction modifier | 33 |
+| needs primitive: summoned creature | 30 |
 | needs primitive: condition on the target | 23 |
-| needs primitive: damage to a creature that strikes the wearer | 21 |
+| needs primitive: ability damage or drain | 20 |
 | needs primitive: energy resistance modifier | 19 |
+| needs primitive: line area | 18 |
+| needs primitive: damage to a creature that strikes the wearer | 18 |
 | source: full text unreadable (OCR) | 17 |
 | needs primitive: spell resistance modifier | 13 |
-| no combat effect: utility | 11 |
-| needs primitive: ability score modifier | 10 |
-| needs primitive: modifier limited by target type or alignment | 9 |
+| no combat effect: utility | 10 |
+| needs primitive: ability score modifier | 9 |
+| needs primitive: modifier limited by target type or alignment | 8 |
 | needs primitive: energy immunity modifier | 7 |
+| needs primitive: extra spell slots granted by an item | 5 |
 | needs feature: turn or rebuke undead | 5 |
 | needs primitive: wall (persistent area of effect) | 5 |
 | needs primitive: caster level modifier | 5 |
@@ -135,5 +138,4 @@ be identical on the Python reference and the Rust kernel. With
 | no combat effect: divination | 4 |
 | source: staff caster level unreadable | 4 |
 | spell Dimension Door: needs primitive: teleportation | 4 |
-| needs primitive: suppressing a magic item's functions | 3 |
 <!-- end generated -->
