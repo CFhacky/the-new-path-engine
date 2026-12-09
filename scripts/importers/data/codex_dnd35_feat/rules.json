@@ -225,7 +225,7 @@
   "sha256": "66b274ead88bcaf30af13573f5dfce5a4f891bbe049ca741162e244e5411bb5e"
  },
  "epic_feat|Epic Level Handbook|Energy Resistance": {
-  "gap": "needs primitive: energy resistance modifier",
+  "gap": "needs primitive: energy resistance that stacks with other resistance (+10 per time taken)",
   "sha256": "31dec52f7fa6f7b66ea5b3d43b6f7243eb47ccc583e4da23cef6f0b5d7df1cb9"
  },
  "epic_feat|Epic Level Handbook|Enhance Spell": {
@@ -2142,7 +2142,7 @@
   "sha256": "a95de52050bd328fc2d2a676300442b39770105c5c9f947059bf012d11dbe665"
  },
  "feat|Complete_Arcane|DRACONIC RESISTANCE": {
-  "gap": "needs primitive: energy resistance modifier (scales with draconic feats)",
+  "gap": "needs primitive: energy type named by the draconic heritage (resistance 3 per draconic feat)",
   "prerequisites": {
    "review": 1
   },
@@ -4002,7 +4002,7 @@
   "sha256": "a5181acd1b4957378f1abbebb045f34a4caff29c67eeb4859cebc30af9384aaf"
  },
  "feat|Complete_Mage|FIENDISH RESISTANCE": {
-  "gap": "needs primitive: energy resistance (acid and fire, 3 per heritage feat)",
+  "gap": "needs primitive: energy resistance that stacks with racial resistance only (acid and fire, 3 per heritage feat)",
   "prerequisites": {
    "review": 2
   },
@@ -4123,7 +4123,7 @@
   "sha256": "01043ee7eec36def4dd50ff88bf121fdba82cf4ebe29da5a64ec7343d36d02f7"
  },
  "feat|Complete_Mage|PIERCING EVOCATION": {
-  "gap": "needs primitive: energy resistance modifier",
+  "gap": "needs primitive: 10 points of a spell's energy damage dealt as untyped damage (ignoring resistance and immunity)",
   "prerequisites": {
    "review": 1
   },
@@ -9508,9 +9508,34 @@
   "sha256": "c34f415b5cb9391e2abf8dcb1a73b7a8526c318db7050159ce87a809771b7485"
  },
  "feat|PHB2|INFERNAL SORCERER RESISTANCE": {
-  "gap": "needs primitive: energy resistance (acid and cold, 1 per infernal sorcerer heritage feat)",
+  "kind": "modifier",
+  "params": [
+   "heritage_feats"
+  ],
   "prerequisites": {
    "review": 2
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.infernal_sorcerer_resistance.resist_acid",
+     "op": "mod",
+     "stat": "resist.acid",
+     "until": "encounter",
+     "value": "$heritage_feats"
+    },
+    {
+     "group": "codex.infernal_sorcerer_resistance.resist_cold",
+     "op": "mod",
+     "stat": "resist.cold",
+     "until": "encounter",
+     "value": "$heritage_feats"
+    }
+   ],
+   "time": "initial"
+  },
+  "sample": {
+   "heritage_feats": 1
   },
   "sha256": "7881f9393ab5d22081f5d4f731703901745a3bd01d8312ad551ecab0ad88638a"
  },
@@ -10079,7 +10104,7 @@
   "sha256": "0651bd1205a2be12b49b8429cf1ad41e434db54d6a5c4d158567b125727d86dd"
  },
  "feat|Races_of_the_Dragon|DRACONIC RESISTANCE": {
-  "gap": "needs primitive: energy resistance modifier (scales with draconic feats)",
+  "gap": "needs primitive: energy type named by the draconic heritage (resistance 3 per draconic feat)",
   "prerequisites": {
    "class_level": {
     "Sorcerer": 1

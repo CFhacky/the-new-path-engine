@@ -46,6 +46,8 @@ STONESKIN = ("spell Stoneskin: needs primitive: damage reduction that ends after
              "damage total (10/adamantine, 10 points per caster level, at most 150)")
 TYPE = "needs primitive: damage rider limited by target type"
 RETALIATE = "needs primitive: damage to a creature that strikes the wearer"
+HALF_ENERGY = "needs primitive: half damage from one energy type"
+ENERGY_KIND = "kind: the energy type the sheet names"
 OCR = "source: full text unreadable (OCR)"
 
 
@@ -110,8 +112,8 @@ SPECS = {
     MIC + "Gloves Of Flame": dict(
         pool=dict(uses=5),
         powers={"Scorch": cone("5d4", "fire", 15, 11), "Singe": touch("1d6+5", "fire")},
-        omit=["endure elements and resistance to cold 5 (needs primitive: energy resistance "
-              "modifier)"]),
+        resist=[("cold", 5)],
+        omit=["endure elements against cold temperatures (no combat effect)"]),
     MIC + "Gloves Of Lightning": dict(
         powers={"Lightning Touch": touch("1d8+5", "electricity", uses=3, ranged=30)},
         omit=["+3 on the attack against a target in metal armor"]),
@@ -132,9 +134,11 @@ SPECS = {
         powers={"Thunderclap Touch": touch("1d8+5", "electricity", uses=3, time="swift")},
         omit=["the follow-up shout effect once per day"]),
     MIC + "Robe Of The Inferno": dict(
-        omit=["fiery orbs (8d6 burst after a ranged touch: needs primitive: area centred on a "
-              "touch-attack hit)", "resistance to fire 10 (needs primitive: energy resistance "
-              "modifier)"]),
+        powers={"Fiery Orbs": dict(at_will=True, time="swift", effects=[dict(
+            op="mod", stat="resist.fire", value=10, until="encounter",
+            group="cx.robe_of_the_inferno.resist.fire")])},
+        omit=["hurling an orb, 2/day (8d6 burst after a ranged touch: needs primitive: area "
+              "centred on a touch-attack hit)", "the orbs' torchlight (no light in the engine)"]),
     MIC + "Unicorn Pendant": dict(powers={"Cure Moderate Wounds": heal("2d8+10", 1)},
                                   omit=["neutralize poison", "paladin lay on hands bonus"]),
     MIC + "Bag Of Flames": dict(
@@ -158,8 +162,7 @@ SPECS = {
     MIC + "Rings Of Force Armor": dict(omit=["1d4 force damage to touching creatures and the "
                                              "unarmed strike bonus"]),
     MIC + "Cloak Of Thorns": dict(omit=["damage to creatures striking you (" + RETALIATE + ")"]),
-    MIC + "Crimson Dragonhide Bracers": dict(omit=["resistance to fire 5 (needs primitive: "
-                                                   "energy resistance modifier)"]),
+    MIC + "Crimson Dragonhide Bracers": dict(resist=[("fire", 5)]),
     MIC + "Belt Of Priestly Might": dict(omit=["+2 enhancement bonus to Strength (needs "
                                                "primitive: ability score modifier)"]),
     # The row runs on into Serpent Armor, whose Reflex bonus is not this item's.
@@ -819,7 +822,12 @@ BATCH1 = {
     MIC + "Death Ward": dict(gap="needs primitive: immunity to death and negative energy effects"),
     AEG + "Disarmor": dict(gap="needs primitive: disarm attempt with a stated bonus as a "
                                "reaction to a melee hit"),
-    MIC + "Dragonrider Armor": dict(gap="needs primitive: energy resistance modifier"),
+    MIC + "Dragonrider Armor": dict(
+        resist=[("$kind", 10)],
+        omit=["the +1 dragonhide full plate itself (armor item: max Dex and check penalty)",
+              ENERGY_KIND + " (the breath weapon's energy of the scales' dragon)",
+              "+5 Ride while riding a dragon (no mounted combat in the engine)",
+              "feather fall when falling more than 5 feet"]),
     MIC + "Earthplate Armor": dict(gap=STONESKIN + "; " + ARMOR + "; needs primitive: "
                                        "tremorsense"),
     MIC + "Ectoplasmic Feedback": dict(gap=RETALIATE + " (incorporeal touch attacks only)"),
@@ -861,7 +869,10 @@ BATCH1 = {
     AEG + "Plantbane": dict(gap="spell Antiplant Shell: needs primitive: barrier against a "
                                 "creature type"),
     MIC + "Quickness": dict(gap="needs primitive: speed modifier"),
-    MIC + "Radiant": dict(gap="needs primitive: energy resistance modifier"),
+    MIC + "Radiant": dict(
+        resist=[(k, 10) for k in ("acid", "cold", "electricity", "fire", "sonic")],
+        omit=["the armor itself (armor item: max Dex and check penalty)",
+              "light for 1 round per point of damage absorbed (no light in the engine)"]),
     MIC + "Retaliation": dict(gap=RETALIATE),
     MIC + "Runestaff Of Eyes": dict(gap=SEE_INVIS),
     MIC + "Runestaff Of Vision": dict(gap=SEE_INVIS),
@@ -913,7 +924,12 @@ SPECS.update(BATCH1)
 # The next 120 queued rows, read one by one from their full text. Epic rows
 # whose Codex scan is unreadable were checked against the alternate ELH scan
 # in I:/Sourcebooks; only the numbers it gives are committed.
-ENERGY_RES = "needs primitive: energy resistance modifier"
+# 3.0 elemental resistance and protection from elements absorb a total per
+# round, or until discharged, not a fixed amount from each attack (abilities
+# ENERGY_RESIST_MOD is the 3.5 per-attack rule).
+ENERGY_RES = ("needs primitive: energy absorption per round or up to a total (3.0 elemental "
+              "resistance)")
+
 ENERGY_IMMUNE = "needs primitive: energy immunity modifier"
 STABILIZE = "needs primitive: bleeding and stabilization"
 COMPULSION = "needs primitive: compulsion"
@@ -1554,7 +1570,8 @@ BATCH4 = {
     MIC + "Ring Of The Darkhidden": dict(gap="needs primitive: invisibility to darkvision only "
                                              "(lighting)"),
     MIC + "Ring Of Vengeance": dict(gap=RETALIATE + " (on a critical hit; good wearer)"),
-    MIC + "Robe Of Thunder": dict(gap=ENERGY_RES + " (half sonic damage); " + RETALIATE),
+    MIC + "Robe Of Thunder": dict(gap=HALF_ENERGY + " (sonic; none on a successful save for half); "
+                                      + RETALIATE),
     MIC + "Rod Of": dict(gap="needs primitive: a weapon whose wielder switches between eight "
                              "base forms (rod of surprises)"),
     MIC + "Rod Of Fumbling": dict(gap=COMPULSION + " (drop held items)"),
@@ -1604,7 +1621,8 @@ BATCH4 = {
     MIC + "Torc Of Power Preservation": dict(gap="needs feature: psionic power points"),
     MIC + "Toxic Gloves": dict(gap=POISON + " (injury poison on the next hit)"),
     MIC + "True Strike Gauntlets": dict(gap=NEXT_ATTACK),
-    AEG + "Universal Elemental Resistance, Minor": dict(gap=ENERGY_RES),
+    AEG + "Universal Elemental Resistance, Minor": dict(gap=ENERGY_RES + " (15 per round of "
+                                                            "each energy type)"),
     MIC + "Vambraces Of Warding": dict(gap=RANGED_AC),
     MIC + "Vampire Torc": dict(gap="needs primitive: healing equal to half the damage of the "
                                    "next hit"),
@@ -1620,7 +1638,7 @@ BATCH4 = {
                                                         "non-worshipper)"),
     AEG + "Whelm bears a minor curse": dict(gap="needs primitive: indoor or outdoor setting"),
     MIC + "Witchlight Reservoir": dict(gap=NEXT_HIT),
-    ELH + "Acid warding": dict(gap=ENERGY_RES + " (absorbs 50 acid per round)"),
+    ELH + "Acid warding": dict(gap=ENERGY_RES + " (the first 50 acid damage each round)"),
     ELH + "Cold warding": dict(gap=ENERGY_RES + " (cold; " + ELH_OCR + ")"),
     ELH + "Fire warding": dict(gap=ENERGY_RES + " (fire; " + ELH_OCR + ")"),
     ELH + "Sonic warding": dict(gap=ENERGY_RES + " (sonic; " + ELH_OCR + ")"),
@@ -1651,7 +1669,7 @@ BATCH4 = {
                                         "to undead"),
     ELH + "Shapeshifter's armor": dict(gap=ARMOR + "; needs primitive: polymorph"),
     ELH + "Stormbrand": dict(gap="source: weapon base unreadable in the Codex row, the "
-                                 "alternate ELH scans and the PDF text layer; " + ENERGY_RES),
+                                 "alternate ELH scans and the PDF text layer"),
     ELH + "Triple-throw": dict(gap="needs primitive: duplicate thrown-weapon attacks"),
     ELH + "Unerring accuracy": dict(gap=NOT_CONCEALED + "; " + COVER),
     DMG + "Amulet of Mighty Fists": dict(gap="needs primitive: attack and damage enhancement "
@@ -1753,7 +1771,7 @@ BATCH5 = {
               "knock, find traps and detect secret doors 1/day (no combat effect)"]),
     AEG + "Flameshroud Axe": dict(
         weapon=dict(base="battleaxe", enhancement=3, riders=[("fire", "1d6")]),
-        omit=["fire shield (chill), 1/day, full-round (" + RETALIATE + "; " + ENERGY_RES + ")",
+        omit=["fire shield (chill), 1/day, full-round (" + RETALIATE + "; " + HALF_ENERGY + ")",
               "hardness 15, 30 hp (" + HARDNESS + ")"]),
     AEG + "Guardian Bow": dict(
         weapon=dict(base="composite longbow", enhancement=2),
@@ -1825,7 +1843,11 @@ BATCH5 = {
               "melee attacks count as good-aligned against DR (needs primitive: alignment for melee "
               "attacks only)",
               "dispel evil, DC 17 (needs primitive: dispelling)",
-              "resist energy, acid or cold (" + ENERGY_RES + ")"]),
+              "resist energy as the spell at the row's caster level 9: resistance 20 to acid or "
+              "cold, the sheet's kind"],
+        powers={"Resist Energy": dict(uses=1, time="main", effects=[dict(
+            op="mod", stat="resist.$kind", value=20, until="encounter",
+            group="cx.angelhelm.resist")])}),
     # ---- no combat effect
     MIC + "Hideaway": dict(gap=NC + "folds the weapon small to conceal it (+2 Sleight of Hand)"),
     AEG + "Shrinking": dict(gap=NC + "shrinks the weapon as shrink item"),
@@ -1945,3 +1967,70 @@ BATCH5 = {
                                                            "charges)"),
 }
 SPECS.update(BATCH5)
+
+
+# ---------------------------------------------------------------- energy resistance
+# abilities ENERGY_RESIST_MOD: "resist" is worn resistance; activated
+# resistance is a power's "resist.<type>" modifier. An immediate action is
+# taken on the wearer's own turn as its swift action (abilities TIMES has no
+# immediate window). "$kind" is the energy type the sheet names.
+IMMEDIATE = "an immediate action: taken on your own turn as the swift action"
+SPECS.update({
+    MIC + "Burning Veil": dict(gap="needs primitive: item set bonus (the resistances belong to "
+                                   "the full set); damage to a foe already damaged by your spell"),
+    MIC + "Clasp Of Energy Protection": dict(gap="needs primitive: energy resistance that ends "
+                                                 "after preventing a daily total (25, 50 or 75)"),
+    MIC + "Cloak Of Elemental Protection": dict(
+        powers={"Elemental Protection": dict(uses=1, time="swift", effects=[dict(
+            op="mod", stat="resist.$kind", value=10, until="start",
+            group="cx.cloak_of_elemental_protection.resist")])},
+        omit=[IMMEDIATE, ENERGY_KIND, "worn for 24 hours before use (the sheet equips it only "
+                                      "then)"]),
+    MIC + "Conduit Rod": dict(gap="needs primitive: an increase to an existing energy "
+                                  "resistance (+20, stacking) shared with adjacent creatures"),
+    MIC + "Daern’S Instant Tent": dict(gap=NC + "the resistances are the tent's"),
+    MIC + "Dragonscale Cloak": dict(
+        resist=[("$kind", 5)],
+        omit=["only a chaotic evil, neutral evil or chaotic neutral wearer benefits (the sheet "
+              "equips it only for one)", ENERGY_KIND + ": acid, cold, electricity or fire",
+              "relic power: wings and resistance 20 (needs feature: relic divine connection)"]),
+    MIC + "Enduring Amulet": dict(
+        pool=dict(uses=3),
+        powers={f"Enduring {n}": dict(cost=n, time="swift", effects=[
+            dict(op="mod", stat="resist." + k, value=v, until="start",
+                 group=f"cx.enduring_amulet.resist.{k}") for k in ("cold", "fire")])
+                for n, v in ((1, 10), (2, 15), (3, 20))},
+        omit=[IMMEDIATE, "endure elements (no combat effect)"]),
+    MIC + "Fiery Tunic": dict(
+        resist=[("fire", 5)],
+        omit=["fire shield (warm) for 5 rounds, 1/day, with flaming melee weapons while it lasts "
+              "(" + RETALIATE + "; " + HALF_ENERGY + ")"]),
+    MIC + "Fireflower Pendant": dict(
+        resist=[("fire", 10)],
+        omit=["immunity to fire until the start of your next turn, then powerless for 1 hour ("
+              + ENERGY_IMMUNE + ")"]),
+    MIC + "Necklace Of Copper Dragon Scales": dict(
+        powers={"Copper Scale": dict(charges=6, time="swift", effects=[dict(
+            op="mod", stat="resist.acid", value=5, until="encounter",
+            group="cx.necklace_of_copper_dragon_scales.resist.acid")])}),
+    MIC + "Phoenix Helm": dict(
+        powers={"Resist Energy": dict(uses=1, time="main", effects=[dict(
+            op="mod", stat="resist.$kind", value=20, until="encounter",
+            group="cx.phoenix_helm.resist")])},
+        omit=["resist energy as the spell at the row's caster level 9: resistance 20, "
+              + ENERGY_KIND, "low-light vision, feather fall and speak with animals (no combat "
+                              "effect)"]),
+    MIC + "Ring Of Divergence": dict(
+        resist=[("$kind", 10)],
+        omit=[ENERGY_KIND + " (chosen when the ring is made)",
+              "spell turning against a spell of 3rd level or lower with the ring's descriptor, "
+              "1/day (needs primitive: spell turning)"]),
+    MIC + "Ring Of The Icy Soul": dict(gap="needs primitive: energy vulnerability (fire damage "
+                                           "1-1/2 times, losing fire resistance)"),
+    MIC + "Ring Of Universal Energy Resistance": dict(
+        resist=[(k, "$resistance") for k in ("acid", "cold", "electricity", "fire", "sonic")],
+        omit=["resistance: 10 (minor), 20 (major) or 30 (greater), the sheet's"]),
+    MIC + "Runestaff Of Abjuration": runestaff(3, "Dismissal", "Dispel Magic",
+                                               "Lesser Globe of Invulnerability", "Repulsion",
+                                               "Resist Energy", "Shield"),
+})

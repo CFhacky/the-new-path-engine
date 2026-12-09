@@ -1493,10 +1493,40 @@
  "spell|Complete Mage|Heart Of Fire": {
   "sha256": "09c54110ddb4e45243a5ba38b3ff54d7b727b0c49e3730b5775f7fdaec9f109c",
   "spell_level": 5,
-  "gap": "needs primitive: energy resistance",
   "tags": [
    "transmutation",
    "fire"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "resist.fire",
+     "value": 20,
+     "group": "codex.heart_of_fire.resist.fire",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 600
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "+10-foot land speed (needs primitive: speed modifier)",
+   "swift-action fire shield, then the spell ends (needs retaliation damage)",
+   "light fortification and critical immunity with the other heart spells"
   ]
  },
  "spell|Complete Mage|Heart Of Water": {
@@ -2247,7 +2277,7 @@
  "spell|Complete Mage|Transcend Mortality": {
   "sha256": "e170d69d86fef6ed10a6795b8c51adf7ad8e7eac911972eebc4c292fa00b1740",
   "spell_level": 9,
-  "gap": "needs primitive: spell resistance and energy resistance grants; immunities; death when the spell ends",
+  "gap": "needs primitive: death when the spell ends (with SR grant and immunities)",
   "tags": [
    "transmutation"
   ]
@@ -8163,7 +8193,7 @@
  "spell|SRD 3.5|Protection from Energy": {
   "sha256": "83679501202ea76b20d56ad0b106bc88de0e4f226a7a5c1c13f018a31c50b314",
   "spell_level": 3,
-  "gap": "needs primitive: energy resistance",
+  "gap": "needs primitive: energy immunity that discharges after absorbing a damage total (12 per caster level, at most 120)",
   "tags": [
    "abjuration"
   ]
@@ -8460,9 +8490,56 @@
  "spell|SRD 3.5|Resist Energy": {
   "sha256": "eb6896ad98eac6136c6e4589c8b35ed7d62a2cb679db37ef1fbd511f282b1d26",
   "spell_level": 1,
-  "gap": "needs primitive: energy resistance",
   "tags": [
    "abjuration"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "resist.$energy",
+     "value": {
+      "$per": {
+       "base": 10,
+       "per": 10,
+       "every": 4,
+       "shift": 3,
+       "min": 10,
+       "max": 30
+      }
+     },
+     "group": "codex.resist_energy.resist.energy",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "energy"
+  ],
+  "choices": {
+   "energy": [
+    "acid",
+    "cold",
+    "electricity",
+    "fire",
+    "sonic"
+   ]
+  },
+  "omitted": [
+   "touch, creature touched: the rule protects the caster"
   ]
  },
  "spell|SRD 3.5|Restoration": {
@@ -10429,9 +10506,38 @@
  "spell|Spell Compendium|Aura Against Flame": {
   "sha256": "9bdc5cbb70b3071f5ac6fa1f0926bd6b4168df6eda0fe34788ff3847aefc357e",
   "spell_level": 1,
-  "gap": "needs primitive: energy resistance (fire 10); dispelling magical fire by touch",
   "tags": [
    "abjuration"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "resist.fire",
+     "value": 10,
+     "group": "codex.aura_against_flame.resist.fire",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "snuffing nonmagical flames (no burning objects in the engine)",
+   "dispelling a magical fire by touch or readied action (needs dispel magic)"
   ]
  },
  "spell|Spell Compendium|Aura Of Evasion": {
@@ -12970,9 +13076,75 @@
  "spell|Spell Compendium|Dragonskin": {
   "sha256": "7df4535c20548ffe37771a4e265049103c31cb45d694e0393326f971c575b42d",
   "spell_level": 3,
-  "gap": "needs primitive: energy resistance",
   "tags": [
    "transmutation"
+  ],
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": {
+      "$per": {
+       "per": 1,
+       "every": 2,
+       "min": 1,
+       "max": 5
+      }
+     },
+     "group": "codex.dragonskin.ac",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     },
+     "bonus": "enhancement/nac"
+    },
+    {
+     "op": "mod",
+     "stat": "resist.$energy",
+     "value": {
+      "$per": {
+       "base": 10,
+       "per": 10,
+       "every": 10,
+       "min": 10,
+       "max": 20
+      }
+     },
+     "group": "codex.dragonskin.resist.energy",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "energy"
+  ],
+  "choices": {
+   "energy": [
+    "acid",
+    "cold",
+    "electricity",
+    "fire"
+   ]
+  },
+  "omitted": [
+   "sorcerers cast it at +1 caster level: compile it at that level"
   ]
  },
  "spell|Spell Compendium|Dream Casting": {
@@ -13165,9 +13337,48 @@
  "spell|Spell Compendium|Energized Shield, Lesser": {
   "sha256": "6e38161960c5ec71f61f25a0ffcb119092068bf6790a0a7f18b715e96c4273a0",
   "spell_level": 1,
-  "gap": "needs primitive: energy resistance",
   "tags": [
    "abjuration"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "resist.$energy",
+     "value": 5,
+     "group": "codex.energized_shield_lesser.resist.energy",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "energy"
+  ],
+  "choices": {
+   "energy": [
+    "acid",
+    "cold",
+    "electricity",
+    "fire",
+    "sonic"
+   ]
+  },
+  "omitted": [
+   "shield touched: the rule protects the caster as its bearer",
+   "1d6 energy on a shield bash hit (needs primitive: shield bash)"
   ]
  },
  "spell|Spell Compendium|Energy Ebb": {
@@ -13190,7 +13401,7 @@
  "spell|Spell Compendium|Energy Spheres": {
   "sha256": "6392b67abc4de41556ec674b8202e573b54b807f7e2066c1b0cecf3d7c30fb37",
   "spell_level": 4,
-  "gap": "needs primitive: energy resistance",
+  "gap": "needs primitive: spheres spent one at a time, as an attack or as energy resistance that ends after one use",
   "tags": [
    "evocation",
    "acid",
@@ -13640,7 +13851,7 @@
  "spell|Spell Compendium|Favorable Sacrifice": {
   "sha256": "ce79e6f53186a48b8337fde4305adf8df058bdefb0a0da42377604508962e34c",
   "spell_level": 3,
-  "gap": "needs primitive: energy resistance",
+  "gap": "needs primitive: spell resistance grant (beside DR and energy resistance, by the component's value)",
   "tags": [
    "abjuration"
   ]
@@ -14680,7 +14891,7 @@
  "spell|Spell Compendium|Heart Of Stone": {
   "sha256": "e35c5808b53313178d191a1190d1990142c9dc59eac645059cbe3436093aa9f1",
   "spell_level": 8,
-  "gap": "needs primitive: energy resistance modifier",
+  "gap": "needs primitive: one-year duration with a stored heart whose destruction slays the caster",
   "tags": [
    "necromancy"
   ]
@@ -15547,7 +15758,7 @@
  "spell|Spell Compendium|Know Opponent": {
   "sha256": "f322939bb5cfc363651c259ae60298cf220f33c71a2a8d02d28105fbee4762c8",
   "spell_level": 3,
-  "gap": "needs primitive: energy resistance",
+  "gap": "needs primitive: information spell (no combat state)",
   "tags": [
    "divination"
   ]
@@ -15555,7 +15766,7 @@
  "spell|Spell Compendium|Know Vulnerabilities": {
   "sha256": "ad1de26a0b38fa583ab09baea1fef15dfb7eec35b9b075f305b196eb17edee57",
   "spell_level": 2,
-  "gap": "needs primitive: energy resistance",
+  "gap": "needs primitive: information spell (no combat state)",
   "tags": [
    "divination"
   ]
@@ -20521,7 +20732,7 @@
  "spell|Spell Compendium|Visage Of The Deity": {
   "sha256": "7a63e8db28edf5ec053877451b3a5f2ce997e052eb6cb779cf94302157fc8f3d",
   "spell_level": 6,
-  "gap": "source: DR and SR values unreadable (encoded glyphs); needs primitive: energy resistance and SR grants",
+  "gap": "source: DR and SR values unreadable (encoded glyphs); needs primitive: spell resistance grant",
   "tags": [
    "transmutation",
    "evil",

@@ -91,11 +91,11 @@ def _codex(family):
 <!-- generated: python scripts/importers/codex_dnd35_subsystems.py --markdown -->
 | Family | Converted | Gap recorded |
 |---|---:|---:|
-| power | 59 | 321 |
+| power | 61 | 319 |
 | maneuver | 69 | 105 |
-| mystery | 8 | 58 |
-| utterance | 3 | 53 |
-| soulmeld | 9 | 56 |
+| mystery | 9 | 57 |
+| utterance | 4 | 52 |
+| soulmeld | 13 | 52 |
 | vestige | 9 | 20 |
 
 | Gap | Rows |
@@ -113,7 +113,6 @@ def _codex(family):
 | needs primitive: bonus conditioned on the opponent (alignment, size, footing, creature type) | 9 |
 | needs primitive: trigger on an event the engine has no window for | 8 |
 | needs primitive: boost that adds damage or effects to later attacks this turn | 7 |
-| needs primitive: energy resistance or immunity as an effect | 7 |
 | source: the row's text is incomplete for the mechanic | 7 |
 | needs primitive: bull rush, overrun, grapple or sunder | 6 |
 | needs primitive: created or summoned creature | 6 |
@@ -151,6 +150,7 @@ def _codex(family):
 | needs primitive: AC bonus against creatures larger than you (size condition); the +2 on Strength checks alone would drop it | 1 |
 | needs primitive: Hit Dice limit on the target (as daze: a humanoid of 4 HD or less is dazed 1 round, Will negates) | 1 |
 | needs primitive: Hit Dice-limited compulsion to act as disabled (4 HD total, broken by a standard action or damage, Will negates) | 1 |
+| needs primitive: Tumble ranks on the sheet (fire resistance 5, 10 or 20 by ranks) and energy immunity at 19 ranks | 1 |
 | needs primitive: a Spellcraft check to cast spells in an area | 1 |
 | needs primitive: a charge held on the weapon until the next successful attack, which then deals dissolving touch's 4d6 acid | 1 |
 | needs primitive: a compulsion that bars violent actions until the subject is attacked or damaged (Will negates), suppressing morale bonuses, rage, fear and confusion | 1 |
@@ -264,11 +264,8 @@ def _codex(family):
 | needs primitive: ending invisibility on every creature in a burst (Reflex negates) | 1 |
 | needs primitive: ending mind blank effects by a manifester level check in a 30-ft. burst (Will negates) | 1 |
 | needs primitive: energy absorption pool (cold, 12 points per caster level) and an extra 1d6 cold on the subject's melee attacks | 1 |
-| needs primitive: energy resistance as an effect | 1 |
-| needs primitive: energy resistance as an effect (resist 10 acid, cold, electricity, fire and sonic, 20 at 9th and 30 at 13th manifester level) | 1 |
-| needs primitive: energy resistance as an effect (resist 10 against one chosen energy type) | 1 |
-| needs primitive: energy resistance as an effect, storing the damage resisted for later rays of that damage | 1 |
-| needs primitive: energy resistance or immunity as an effect (cold 15; evasion and seeing in darkness ride with it) | 1 |
+| needs primitive: energy immunity as an effect | 1 |
+| needs primitive: energy type chosen by the incarnate's alignment (resistance 10 + 5 per essentia) | 1 |
 | needs primitive: environmental hazard damage (the manifester takes half of any environment's per-round damage dice, such as lava) | 1 |
 | needs primitive: escalating damage over time under concentration (1 point, then 1d4, then 1d6 each later round, on 2 sq. ft. of a creature) | 1 |
 | needs primitive: escaping death by discorporating (Will save DC 5 + damage when reduced to 0 hit points) | 1 |
@@ -409,6 +406,7 @@ def _codex(family):
 | needs primitive: stance granting sneak attack dice | 1 |
 | needs primitive: stasis substance on objects (1 damage per round to living flesh in partial contact, from 10 rounds after contact) | 1 |
 | needs primitive: stealing a power known by the target, and its power points (manifester level - 2, Will negates) | 1 |
+| needs primitive: storing the energy damage resisted for later rays of that damage | 1 |
 | needs primitive: suffocation (a standard action each round to breathe, else a Fortitude save each round against falling to 0 then -1 hit points, Will negates) | 1 |
 | needs primitive: suggestion (a compelled reasonable course of action, Will negates) | 1 |
 | needs primitive: suspended-animation trance (ends 4 rounds after taking damage) | 1 |
