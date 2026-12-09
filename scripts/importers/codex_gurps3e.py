@@ -143,7 +143,7 @@ def rule_entry(row):
             entry["params"] = []
         elif name in translate.ARMOR:
             entry["armor"] = copy.deepcopy(translate.ARMOR[name])
-            entry["params"] = []
+            entry["params"] = ["grade"] if "grades" in entry["armor"] else []
         elif name in translate.CASTS:
             entry["casts"] = copy.deepcopy(translate.CASTS[name])
             entry["casts"]["translation"] = copy.deepcopy(translate.SPELLS[entry["casts"]["spell"]])
@@ -613,7 +613,7 @@ def compile_spell(name, *, skill, energy=None, level=None, attack=0, rings=None,
     return {row_name: rule}, receipt
 
 
-def compile_item(name, *, st=10, attack=0, usage=None, energy=None, book=None):
+def compile_item(name, *, st=10, attack=0, usage=None, energy=None, grade=None, book=None):
     """({label: rule}, receipt) for a translated GURPS 3e magic item: a weapon
     (the base weapon's GCS damage, or the thrust/swing damage the text states,
     at the wielder's ST plus Might, plus Puissance), a shield's PD as a
@@ -633,8 +633,19 @@ def compile_item(name, *, st=10, attack=0, usage=None, energy=None, book=None):
                        omitted=list(cast.get("omitted", [])) + omitted)
         return {f"{row_name}: {cast['spell']}": rule}, receipt
     if "armor" in entry:
-        # Worn armor: PD as the defense modifier, DR as a dr modifier.
-        spec = entry["armor"]
+        # Worn armor: PD as the defense modifier, DR as a dr modifier. An armor
+        # whose PD and DR the text gives by grade takes ``grade`` (default the
+        # first listed).
+        spec = dict(entry["armor"])
+        if "grades" in spec:
+            grades = {g: (pd, dr) for g, pd, dr in spec.pop("grades")}
+            grade = next(iter(grades)) if grade is None else grade
+            if grade not in grades:
+                raise ValueError("grade must be one of " + ", ".join(grades))
+            spec["pd"], spec["dr"] = grades[grade]
+            spec["grade"] = grade
+        elif grade is not None:
+            raise ValueError(f"{name} has no grades")
         group = f"g3.{slug(row_name)}"
         effects = [dict(op="mod", stat="defense", value=spec["pd"], until="encounter",
                         group=group + ".pd")] if spec["pd"] else []
@@ -645,6 +656,8 @@ def compile_item(name, *, st=10, attack=0, usage=None, energy=None, book=None):
         receipt = dict(source=f"{book_name} (Codex export sha256 {entry['sha256']})",
                        sha256=entry["sha256"], name=row_name, pd=spec["pd"], dr=spec["dr"],
                        omitted=list(spec.get("omitted", [])))
+        if "grade" in spec:
+            receipt["grade"] = spec["grade"]
         return {row_name: rule}, receipt
     if "defense" in entry:
         spec = entry["defense"]

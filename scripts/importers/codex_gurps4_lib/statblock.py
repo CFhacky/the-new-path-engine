@@ -317,24 +317,57 @@ def natural_attacks(block, f, *, st):
     return out
 
 
-def creature_card(row, *, slug_name):
-    """A fight card for one Codex statblock row, and its gap counter.
-    Raises Unsupported when no attack converts."""
+def hand_effect(attack):
+    """(profile effect, omitted notes) for one hand-written attack line
+    (translations.CREATURES): the same profile attack_effect builds."""
     g = _gcs()
+    label = attack["label"]
+    if attack["dice"]:
+        dice, bonus = f"{attack['dice']}d6", attack["adds"]
+    else:
+        # Fixed damage ("1 hp cut"): one die of one face plus the rest.
+        dice, bonus = "1d1", attack["adds"] - 1
+    try:
+        engine_kind, note = g.damage_kind(attack["type"])
+    except g.Unsupported as exc:
+        raise Unsupported(exc.tag) from None
+    effect = dict(op="profile", accuracy=g.martial_band(attack["skill"]), dice=dice,
+                  bonus=bonus)
+    if engine_kind:
+        effect["damage_kind"] = engine_kind
+    notes = [f"{label}: {n}" for n in [note] + attack.get("notes", []) if n]
+    if attack.get("range"):
+        effect.update(ranged=True, max_range=attack["range"] * 3)
+    return effect, notes
+
+
+def creature_card(row, *, slug_name, hand=None):
+    """A fight card for one Codex statblock row, and its gap counter.
+    Raises Unsupported when no attack converts. ``hand`` is the row's entry
+    in translations.CREATURES: attack lines written out from its text."""
+    g = _gcs()
+    hand = hand or {}
     f = row.get("f") or {}
     full = row.get("full") or ""
     st = number(f.get("ST"))
-    hp = number(f.get("HP"))
+    hp = hand.get("hp") or number(f.get("HP"))
     hp_note = None
     if hp is None and st:
         # B16: HP equal ST unless the statblock prints otherwise.
         hp, hp_note = st, "HP not printed: HP = ST (B16)"
-    if st is None or st < 1 or hp is None or hp < 1:
+    if (st is None or st < 1) and not hand.get("hp") or hp is None or hp < 1:
         raise Unsupported("statblock: no ST or HP")
     block = own_block(full, f)
-    lines = attacks(block)
+    lines = [] if hand else attacks(block)
     abilities, omitted, best, natural = {}, [], None, []
-    if not lines:
+    for attack in hand.get("attacks", []):
+        effect, notes = hand_effect(attack)
+        abilities[ascii_label(attack["label"])] = dict(time="main", effects=[effect])
+        omitted += notes
+        if best is None or attack["skill"] > best[0]:
+            best = (attack["skill"], ascii_label(attack["label"]), effect)
+    omitted += hand.get("omitted", [])
+    if not lines and (not hand or hand.get("natural")):
         for label, effect, skill, notes in natural_attacks(block, f, st=st):
             while label in abilities:
                 label += " (again)"
@@ -373,7 +406,7 @@ def creature_card(row, *, slug_name):
         effect = dict(best[2], offsets=[0] * (extra + 1))
         abilities = {best[1] + f" (Extra Attack {extra})": dict(time="main", effects=[effect]),
                      **abilities}
-    dr = number(f.get("DR")) or 0
+    dr = hand.get("dr", number(f.get("DR")) or 0)
     fx = g.FIXTURE
     attrs = [f"{k} {f[k]}" for k in ("ST", "DX", "IQ", "HT", "Will", "Per", "Speed", "Move", "SM")
              if f.get(k) not in (None, "")]
@@ -400,6 +433,9 @@ def creature_card(row, *, slug_name):
                               "the attack lines (not applied)"],
         "notes": ["GURPS attributes " + ", ".join(attrs), "fighter name " + slug_name] + natural,
     }
+    if hand:
+        card["notes"].append("attack lines written out from the row's text "
+                             "(codex_gurps4_lib/translations.py CREATURES)")
     if dodge is not None:
         card["dodge"] = dodge
     if hp_note:

@@ -234,6 +234,32 @@ class Conversion(unittest.TestCase):
         rules, _ = g.compile_item("Shimmering Surcoat")
         self.assertEqual([e["stat"] for e in rules["Shimmering Surcoat"]["effects"]], ["dr"])
 
+    def test_graded_armor_and_baton_stick(self):
+        # Dragonhide: PD and DR by the source dragon's age (param grade).
+        rules, rec = g.compile_item("Dragonhide")
+        self.assertEqual((rec["grade"], rec["pd"], rec["dr"]), ("Hatchling", 1, 1))
+        rules, rec = g.compile_item("Dragonhide", grade="Adult")
+        self.assertEqual([(e["stat"], e["value"]) for e in rules["Dragonhide"]["effects"]],
+                         [("defense", 4), ("dr", 6)])
+        with self.assertRaises(ValueError):
+            g.compile_item("Dragonhide", grade="Ancient")
+        with self.assertRaises(ValueError):
+            g.compile_item("Fishscale Mail", grade="Adult")
+        # Mountebank's Stick: a baton (sw cr) with Puissance +2; ST 11 swings 1d+1.
+        rules, rec = g.compile_item("Mountebank's Stick", st=11, attack=6)
+        self.assertEqual(rules["Mountebank's Stick"]["effects"],
+                         [dict(op="profile", accuracy=6, dice="1d6", bonus=3)])
+        self.assertEqual((rec["base"]["name"], rec["puissance"]), ("Baton", 2))
+
+    def test_batch1_verdicts(self):
+        gap = lambda fam, book, name: g.codex_gap("gurps 3e", fam, book, name)  # noqa: E731
+        self.assertEqual(gap("gurps3e_spell", "GURPS Magic (3e)", "Fear"),
+                         "needs primitive: fright check")
+        self.assertTrue(gap("gurps3e_spell", "GURPS Grimoire (3e)", "Cadence")
+                        .startswith("source: no combat rule in the text ("))
+        self.assertEqual(gap("gurps3e_item", "GURPS Magic Items 3 (3e)", "Hell Razor"),
+                         "needs primitive: armor divisor (DR halved; base weapon varies)")
+
     def test_gaps_are_named(self):
         with self.assertRaises(g.Unsupported) as ctx:
             g.compile_spell("Choke", skill=12)
