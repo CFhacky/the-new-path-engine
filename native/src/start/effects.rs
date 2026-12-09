@@ -62,7 +62,7 @@ fn extra(op: &str) -> &'static [&'static str] {
             "damage_kind", "nonlethal_packets", "point_blank", "shoot_into_melee", "precise_shot", "deflectable",
             "ranged", "paid_slot", "extra_slots", "deceptive", "check_bonus", "nightmare", "scale", "fury",
             "on_hit", "touch", "confirm", "once", "requires_limb", "pen", "primitive", "drop_lowest", "overcomes",
-            "enhancement", "armor_divisor",
+            "enhancement", "armor_divisor", "aligned_dice",
         ],
         "check" => &["modifier", "effects"],
         "test" => &["stat", "modifier", "kind", "dos", "effects", "fail", "degrees", "fail_degrees", "opposed", "fail_on"],
@@ -610,6 +610,26 @@ fn dr_label(label: &str) -> R<()> {
     Ok(())
 }
 
+/// abilities.validate_aligned_dice.
+fn aligned_dice(e: &J, list: &J) -> R<()> {
+    let entries = match list {
+        J::Arr(v) if !v.is_empty() => v,
+        _ => return Err(Stop::Error("aligned_dice is a non-empty list".into())),
+    };
+    for x in entries {
+        let ok = matches!(x, J::Obj(_)) && keys(x).len() == 2 && x.has("alignments") && x.has("value")
+            && matches!(x.get("alignments"), Some(J::Arr(v)) if !v.is_empty()
+                && v.iter().all(|a| a.as_str().is_some_and(|a| ALIGNMENT_COMPONENTS.contains(&a)))
+                && (0..v.len()).all(|a| (0..a).all(|b| !py_eq(&v[a], &v[b]))))
+            && x.get("value").and_then(J::as_str).is_some_and(|t| dice(t).is_some());
+        require(ok, "invalid aligned dice")?;
+    }
+    require(
+        !e.has("ray_cl") && !e.has("damage_kind") && !e.has("check_bonus"),
+        "aligned dice join weapon damage; this profile has none",
+    )
+}
+
 /// abilities.modifier_stat for a text stat.
 fn modifier_stat(stat: &str) -> bool {
     crate::turn::modifier_stat(stat)
@@ -721,6 +741,9 @@ fn profile(e: &J, pools: &J, depth: usize) -> R<()> {
     }
     if let Some(v) = e.get("enhancement") {
         integer(v, 0, 10)?;
+    }
+    if let Some(dice) = e.get("aligned_dice") {
+        aligned_dice(e, dice)?;
     }
     if let Some(d) = e.get("armor_divisor") {
         // abilities.ARMOR_DIVISORS: a whole divisor above 1, or 0.5, 0.2, 0.1.
@@ -1074,7 +1097,7 @@ pub(super) fn validate_effect(e: &J, pools: &J, depth: usize) -> R<()> {
             require(stat == "dr" && label.as_str().is_some_and(|s| !blank(s)), "invalid DR bypass label")?;
             dr_label(label.as_str().unwrap_or(""))?;
         }
-        if stat == "enhancement" || stat.starts_with("overcome.") {
+        if stat == "enhancement" || stat.starts_with("overcome.") || stat.starts_with("aligned_d6.") {
             integer(idx(e, "value")?, 0, BIG)?;
         }
         require(among_or_absent(e, "until", &["start", "end", "encounter"]), "invalid expiry")?;

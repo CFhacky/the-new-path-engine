@@ -477,6 +477,9 @@ def modifier_stat(stat):
         return tail in CHARACTERISTICS or tail in CHARACTERISTIC_BONUSES
     if head == "overcome":
         return tail in DR_PROPERTIES
+    if head == "aligned_d6":
+        # ALIGNED_DICE granted to every weapon the wielder uses.
+        return tail in ALIGNMENT_COMPONENTS
     if head in TEST_STATS:
         return TEST_NAME.fullmatch(tail) is not None
     return False
@@ -1178,6 +1181,7 @@ EXTRA = {
         "close_range",
         "riders",
         "crit_riders",
+        "aligned_dice",
         "ray_cl",
         "damage_kind",
         "nonlethal_packets",
@@ -1717,6 +1721,47 @@ def validate_crit_riders(e):
                     "a per-multiplier critical rider is plain dice on a multiplier of 2 or more")
 
 
+# ALIGNED_DICE: a profile's "aligned_dice" are extra weapon damage dice that
+# apply only against a target whose alignment sets one of the listed flags
+# (target_matches): the 3.5 holy, unholy, axiomatic and anarchic properties
+# (DMG v3.5 p. 225, +2d6 against evil, good, chaotic, lawful; OpenTemple
+# ItemEffects.cs:1571-1586). Owner ruling 2026-12-09, "added before DR
+# (3.5 RAW)": the dice join the weapon's damage and DR subtracts once from
+# the total, the DR left after the base damage coming off the dice
+# (fused_round extra_weapon_damage). Like other extra dice they are not
+# multiplied on a critical hit. A target without an alignment takes none.
+# The strike event lists each applied entry with its roll ("aligned_dice").
+# A wielder's "aligned_d6.<alignment>" modifiers (Holy Strike: "any weapon
+# you wield is treated as a holy weapon") add N d6 against that alignment to
+# every weapon profile, N the largest such modifier; they do not stack with a
+# profile entry for that alignment alone ("doesn't stack with similar
+# abilities"). Entries come in profile order, then lawful, chaotic, good, evil.
+def validate_aligned_dice(e):
+    dice = e["aligned_dice"]
+    require(isinstance(dice, list) and dice, "aligned_dice is a non-empty list")
+    for x in dice:
+        require(isinstance(x, dict) and set(x) == {"alignments", "value"}
+                and isinstance(x["alignments"], list) and x["alignments"]
+                and all(a in ALIGNMENT_COMPONENTS for a in x["alignments"])
+                and len(set(x["alignments"])) == len(x["alignments"])
+                and isinstance(x["value"], str) and DICE.fullmatch(x["value"]) is not None,
+                "invalid aligned dice")
+    require("ray_cl" not in e and "damage_kind" not in e and "check_bonus" not in e,
+            "aligned dice join weapon damage; this profile has none")
+
+
+def aligned_entries(e, mods):
+    """The profile's aligned dice and those its wielder's modifiers grant."""
+    entries = list(e.get("aligned_dice", []))
+    if "ray_cl" in e or "damage_kind" in e or "check_bonus" in e:
+        return entries
+    for a in ALIGNMENT_COMPONENTS:
+        n = max((m["value"] for m in mods if m["stat"] == "aligned_d6." + a), default=0)
+        if n > 0 and not any(x["alignments"] == [a] for x in entries):
+            entries.append(dict(alignments=[a], value=f"{n}d6"))
+    return entries
+
+
 def crit_rider_parts(e):
     """The packets a confirmed critical adds (CRIT_RIDERS), in order."""
     parts = []
@@ -1940,7 +1985,7 @@ def validate_effect(e, pools, depth=0):
             require(e["stat"] == "dr" and isinstance(e["dr_bypass"], str)
                     and bool(e["dr_bypass"].strip()), "invalid DR bypass label")
             dr_label(e["dr_bypass"])
-        if e["stat"] == "enhancement" or e["stat"].startswith("overcome."):
+        if e["stat"] == "enhancement" or e["stat"].startswith(("overcome.", "aligned_d6.")):
             integer(e["value"], 0)
         require(e.get("until", "start") in ("start", "end", "encounter"), "invalid expiry")
         integer(e.get("turns", 1), 1)
@@ -2041,6 +2086,8 @@ def validate_effect(e, pools, depth=0):
                     and len(set(e["overcomes"])) == len(e["overcomes"]), "invalid DR properties")
         if "enhancement" in e:
             integer(e["enhancement"], 0, 10)
+        if "aligned_dice" in e:
+            validate_aligned_dice(e)
         if "armor_divisor" in e:
             d = e["armor_divisor"]
             require((type(d) is int and d in ARMOR_DIVISORS and d > 1)
@@ -4881,6 +4928,20 @@ class Turn:
                 self.events.append(dict(actor=i, concealment=chance, rolls=rolls))
                 return rolls[-1] <= chance
 
+            # ALIGNED_DICE: the entries whose alignment the target sets.
+            aligned = [x for x in aligned_entries(e, self.u[i]["mods"])
+                       if target_matches(c, dict(alignments=x["alignments"]))]
+            aligned_rolls = []
+            extra_hook = focus_extra
+            if aligned:
+                def extra_hook():
+                    total = focus_extra() if focus_extra else 0
+                    for x in aligned:
+                        raw = roll(x["value"])
+                        aligned_rolls.append(dict(alignments=x["alignments"], value=x["value"], raw=raw))
+                        total += raw
+                    return total
+
             hooks = f.StrikeHooks(
                 before=before,
                 favored=bool(self.mod(i, "sovereignty")),
@@ -4907,7 +4968,7 @@ class Turn:
                 nonlethal_base="base" in e.get("nonlethal_packets", []),
                 nonlethal_fury="fury" in e.get("nonlethal_packets", []),
                 strike_multiplier=focus_multiplier,
-                extra_weapon_damage=focus_extra,
+                extra_weapon_damage=extra_hook,
             )
             if "ray_cl" in e:
 
@@ -4978,6 +5039,8 @@ class Turn:
                 event["dr_overcome"] = overcome
             if divisor is not None and "dr_applied" in event:
                 event["armor_divisor"] = divisor
+            if aligned_rolls:
+                event["aligned_dice"] = aligned_rolls
             if dropped:
                 event["dropped_dice"] = dropped
             if cunning:
