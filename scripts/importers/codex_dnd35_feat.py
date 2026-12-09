@@ -386,6 +386,8 @@ def _covered_elsewhere(edition, family, book, name):
     from . import converters
 
     for module in converters():
+        if getattr(module, "SECONDARY", False):
+            continue  # non-combat records convert only what no fight converter does
         if module.NAME != NAME and module.codex_converted(edition, family, book, name):
             return True
     return False
