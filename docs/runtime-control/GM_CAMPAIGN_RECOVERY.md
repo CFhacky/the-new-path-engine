@@ -12,10 +12,12 @@ skill orientation and repository code. The resume card identifies the recovery
 boot and recovered session close; neither a cached boot nor a later session
 may silently replace that source chain.
 
-The server enables this additional tool only when the private policy contains
-`"s076_recovery": true` under `universe-2-readonly`. The default server and the
-isolated fixture retain their existing three tools. A fixture credential must
-neither discover nor invoke the campaign recovery tool.
+The recovery tool requires an explicit `"s076_recovery": true` opt-in under
+`universe-2-readonly`. A normal server reads that opt-in from its private policy.
+The deployed side-by-side `hosted/s076/s076_hosted_wrapper.py` supplies the same
+opt-in through `LIVE_SCOPES`, leaving the installed base policy unchanged.
+The default server and isolated fixture retain their existing three tools.
+A fixture credential must neither discover nor invoke the campaign recovery tool.
 
 Do not copy live source readback, policy values, credentials, session text, or
 NPC state into this repository. Runtime recovery reads source pages afresh.

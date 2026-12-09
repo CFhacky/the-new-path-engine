@@ -96,7 +96,7 @@ The only cross-session files scripts may own are explicitly ratified operational
 | `gurps_creature_harvest.py` | cited GURPS bestiary extractions (Dungeon Fantasy Monsters, Creatures of the Night, Fantasy); attribute-block detection across three name/stat formats; a separate index from D&D creatures; missing sources print NO COVERAGE |
 | `resume_card.py` | Notion Resume Schema `3c4e8214-84b0-81dc-b0ae-eaf6ebb9bb48`; validates dated mirrors only |
 | `docs/runtime-control/PLAY_CONTRACT.md` | Notion Play Contract `3c4e8214-84b0-818f-93c0-df1da2e52043` |
-| `gm_s076_sources.py`, `gm_s076_router.py`, `gm_s076_hosted.py` | Live Campaign Router, Lane Router, Resume Router, linked recovery authorities and Recordkeeping Standard; reads and preparation only. Pinned skill files supply procedure; a later-session record never supplies the held checkpoint's state. |
+| `gm_s076_sources.py`, `gm_s076_router.py`, `gm_s076_hosted.py` | Live Campaign Router, Lane Router, Resume Router, linked recovery authorities and Recordkeeping Standard; reads and preparation only. Pinned skill files supply procedure; later-checkpoint effects apply only when the current lane authority explicitly authorizes their carryover. |
 | `docs/runtime-control/GM_CAMPAIGN_RECOVERY.md` | The same live recovery authority chain and the user's read-only verification instruction; operational protocol, never current campaign state. |
 
 ## Runtime-control boundary
