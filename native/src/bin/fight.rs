@@ -2227,6 +2227,40 @@ fn details(action: &Action, sheets: Option<&J>) -> Vec<String> {
                     text(e, "damage_dealt")
                 ));
             }
+            let divisor = get("armor_divisor").filter(|d| !d.is_null());
+            if truthy(get("dr_overcome")) || divisor.is_some() {
+                // abilities DR_BYPASS: DR the strike's properties overcome and
+                // a GURPS armor divisor.
+                let mut parts: Vec<String> = e["dr_overcome"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .map(|x| format!("overcomes DR {}/{}", text(x, "dr"), text(x, "bypass")))
+                    .collect();
+                if let Some(divisor) = divisor {
+                    parts.push(format!("armor divisor ({})", py_str(divisor)));
+                }
+                rows.push(format!("- DR bypass: {}", parts.join("; ")));
+            }
+            if truthy(get("aligned_dice")) {
+                // abilities ALIGNED_DICE: extra dice against an alignment, before DR.
+                let extra = get("extra_weapon_damage").filter(|x| truthy(Some(x))).unwrap_or(&Value::Null);
+                let parts: Vec<String> = e["aligned_dice"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .map(|a| {
+                        let names: Vec<String> = a["alignments"].as_array().into_iter().flatten().map(py_str).collect();
+                        format!("+{} against {} = {}", text(a, "value"), names.join("/"), text(a, "raw"))
+                    })
+                    .collect();
+                rows.push(format!(
+                    "- Aligned dice: {}; {} extra, {} after the DR left",
+                    parts.join(", "),
+                    text(extra, "raw"),
+                    text(extra, "applied")
+                ));
+            }
             for (key, title) in [("fury", "Fury"), ("crit_table", "Critical table")] {
                 if truthy(get(key)) {
                     rows.push(format!("- {title}: `{}`", json_line(&e[key], true, &[])));

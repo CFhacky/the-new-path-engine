@@ -116,6 +116,7 @@ MARKDOWN = [
     "5e-lich hobgoblin",
 ]
 # The same page for fights that read the private Codex export.
+OVERCOMES = "raziel-the-crusader-cx barbed-devil"
 MARKDOWN_PRIVATE = [
     "rilvyr abyssal-terror-whfb",
     "abomination-40k hobgoblin",
@@ -125,6 +126,9 @@ MARKDOWN_PRIVATE = [
     "hobgoblin+codex-spell-summon-undead-i@dire-rat@owlbear troll",
     "troll vs hobgoblin+codex-spell-summon-undead-i@dire-rat dire-rat",
     "hobgoblin+table-incantifer troll",
+    # Strikes that overcome a labelled DR and add dice against an alignment.
+    OVERCOMES,
+    "arik+codex-feat-holy-strike balor",
 ]
 # Names fight.py takes and --list does not print: a D35E creature under its
 # other name (an alias of the listed one), and one the import does not convert.
@@ -351,6 +355,16 @@ class RustFight(unittest.TestCase):
                 ran += self.compare(line, MARKDOWN_SEEDS, ("--markdown",))
         if not ran:
             self.skipTest("the private Codex export is absent")
+
+    def test_markdown_breaks_down_dr_bypass_and_aligned_dice(self):
+        # combat_log.details' rows for a strike that overcomes a labelled DR
+        # and one that adds dice against an alignment.
+        if not self.exported(OVERCOMES):
+            self.skipTest("the private Codex export is absent")
+        page = python(OVERCOMES.split(), 0, "--markdown")
+        self.assertIn("- DR bypass: overcomes DR ", page)
+        self.assertIn("- Aligned dice: +", page)
+        self.assertEqual(self.compare(OVERCOMES, (0,), ("--markdown",)), 1)
 
     def test_gm_changes_nothing_without_a_table_resolved_effect(self):
         self.assertEqual(self.compare("hobgoblin dire-rat", (0,), ("--gm",)), 1)
