@@ -232,6 +232,9 @@ const CARD_KEYS: &[&str] = &[
     // modifier changes (Strength and Toughness Bonus deltas) and a d100
     // test rolls against (abilities.D100_TEST).
     "characteristics",
+    // noncombat.validate_noncombat: out-of-fight records; checked
+    // (valid_noncombat) and echoed, never read by a turn.
+    "noncombat",
     // abilities.D100_TEST: Fate (or Infamy) points that re-roll failed tests.
     "fate",
 ];
@@ -1045,6 +1048,150 @@ fn truthy(v: &Value) -> bool {
 
 fn is_int(v: &Value) -> bool {
     v.is_i64() || v.is_u64()
+}
+
+// noncombat.py: the non-combat record vocabulary. A card's `noncombat`
+// records compile no rule; the kernel checks their shape as
+// noncombat.validate_noncombat does and echoes the card unchanged.
+const NONCOMBAT_RECORD_KEYS: &[&str] = &[
+    "name", "family", "edition", "book", "page", "category", "verdict", "fields", "timing",
+    "effects", "text",
+];
+const NONCOMBAT_CATEGORIES: &[&str] = &[
+    "utility", "divination", "information", "social", "knowledge", "technical", "test_modifier",
+    "sensory", "movement", "proficiency", "background", "descriptive", "item",
+];
+const NONCOMBAT_TIMING: &[&str] = &[
+    "casting_time", "range", "area", "target", "effect", "duration", "saving_throw",
+    "spell_resistance",
+];
+const NONCOMBAT_SENSES: &[&str] = &[
+    "darkvision", "low-light vision", "see invisibility", "true seeing", "see in darkness",
+    "infravision", "ultravision", "night vision", "dark sight", "telescopic vision",
+    "microscopic vision", "detect magic", "lifesense", "deathwatch", "x-ray vision",
+    "hyperspectral vision", "peripheral vision", "360 vision", "discriminatory smell",
+    "acute hearing", "acute vision", "acute taste and smell", "acute touch", "parabolic hearing",
+    "ultrahearing", "subsonic hearing", "sonar", "radar", "psychic sight", "witch sight",
+    "unnatural senses", "danger sense", "empathy", "mindsight", "detect",
+];
+const NONCOMBAT_MODES: &[&str] = &[
+    "fly", "swim", "climb", "burrow", "walk", "glide", "jump", "teleport", "plane shift",
+    "water walking", "spider climb", "levitate",
+];
+const NONCOMBAT_PERIODS: &[&str] = &[
+    "day", "week", "month", "year", "hour", "minute", "round", "session", "encounter", "use",
+];
+const NONCOMBAT_REVEALS: &[&str] = &[
+    "alignment", "aura", "magic", "location", "direction", "distance", "presence", "number",
+    "strength", "school", "thoughts", "emotions", "intent", "lies", "truth", "answers",
+    "questions", "names", "identity", "history", "past", "future", "omens", "properties",
+    "creature type", "map", "path", "languages", "meaning", "secrets", "dreams", "events",
+    "condition", "contents", "traps", "doors", "weather", "time", "illusions", "invisible",
+    "life", "death", "mana", "enchantment", "spells", "owner", "origin", "value",
+];
+
+/// Python's str.strip() emptiness (it also strips U+001C..U+001F).
+fn py_blank(x: &str) -> bool {
+    x.trim_matches(|c: char| c.is_whitespace() || ('\u{1c}'..='\u{1f}').contains(&c)).is_empty()
+}
+
+/// noncombat._text: a non-blank string of at most `limit` characters.
+fn nc_text(v: &Value, limit: usize) -> bool {
+    v.as_str().is_some_and(|x| !py_blank(x) && x.chars().count() <= limit)
+}
+
+fn nc_int(v: &Value, low: i64, high: i64) -> bool {
+    is_int(v) && v.as_i64().is_some_and(|x| low <= x && x <= high)
+}
+
+fn nc_keys(m: &Map<String, Value>, want: &[&str]) -> bool {
+    m.len() == want.len() && want.iter().all(|k| m.contains_key(*k))
+}
+
+/// noncombat.validate_effect.
+fn valid_noncombat_effect(e: &Value) -> bool {
+    let m = match e.as_object() {
+        Some(m) => m,
+        None => return false,
+    };
+    let op = m.get("op").and_then(Value::as_str).unwrap_or("");
+    let keys: &[&str] = match op {
+        "check_mod" => &["op", "check", "skill", "value"],
+        "reaction_mod" => &["op", "value"],
+        "sense" => &["op", "sense", "range_ft"],
+        "movement" => &["op", "mode", "speed_ft"],
+        "uses" => &["op", "count", "per"],
+        "charges" => &["op", "count"],
+        "information" => &["op", "reveals"],
+        "proficiency" => &["op", "grant"],
+        _ => return false,
+    };
+    if !nc_keys(m, keys) {
+        return false;
+    }
+    let s = |k: &str| m[k].as_str().unwrap_or("");
+    let null_or = |k: &str, low: i64, high: i64| m[k].is_null() || nc_int(&m[k], low, high);
+    match op {
+        "check_mod" => {
+            nc_text(&m["check"], 160)
+                && nc_int(&m["value"], -100, 100)
+                && m["value"].as_i64() != Some(0)
+                && (m["skill"].is_null() || nc_text(&m["skill"], 160))
+        }
+        "reaction_mod" => nc_int(&m["value"], -100, 100) && m["value"].as_i64() != Some(0),
+        "sense" => m["sense"].is_string() && NONCOMBAT_SENSES.contains(&s("sense")) && null_or("range_ft", 1, 1000000),
+        "movement" => m["mode"].is_string() && NONCOMBAT_MODES.contains(&s("mode")) && null_or("speed_ft", 1, 100000),
+        "uses" => nc_int(&m["count"], 1, 1000) && m["per"].is_string() && NONCOMBAT_PERIODS.contains(&s("per")),
+        "charges" => nc_int(&m["count"], 1, 1000),
+        "information" => m["reveals"].as_array().is_some_and(|l| {
+            !l.is_empty()
+                && l.iter().all(|r| r.as_str().is_some_and(|r| NONCOMBAT_REVEALS.contains(&r)))
+                && l.windows(2).all(|w| w[0].as_str() < w[1].as_str())
+        }),
+        _ => nc_text(&m["grant"], 160),
+    }
+}
+
+/// noncombat.validate_record.
+fn valid_noncombat_record(r: &Value) -> bool {
+    let m = match r.as_object() {
+        Some(m) if nc_keys(m, NONCOMBAT_RECORD_KEYS) => m,
+        _ => return false,
+    };
+    let named = |k: &str| m[k].as_str().is_some_and(|x| !py_blank(x));
+    let optional = |k: &str| m[k].is_null() || m[k].is_string();
+    let fields = m["fields"].as_object().is_some_and(|f| {
+        f.values().all(|v| v.is_null() || v.is_string() || v.is_boolean() || v.is_number())
+    });
+    let timing = m["timing"].as_object().is_some_and(|t| {
+        t.iter().all(|(k, v)| NONCOMBAT_TIMING.contains(&k.as_str()) && nc_text(v, 160))
+    });
+    let verdict = m["verdict"].as_array().is_some_and(|l| {
+        !l.is_empty() && l.iter().all(|v| nc_text(v, 400))
+    });
+    let effects = m["effects"].as_array().is_some_and(|l| {
+        l.len() <= 64 && l.iter().all(valid_noncombat_effect)
+    });
+    let pointer = m["text"].as_object().is_some_and(|p| {
+        nc_keys(p, &["export", "family", "book", "name", "sha256"])
+            && p["export"].as_str() == Some("codex")
+            && p["family"] == m["family"]
+            && p["book"] == m["book"]
+            && p["name"] == m["name"]
+            && p["sha256"].as_str().is_some_and(|h| {
+                h.len() == 64 && h.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+            })
+    });
+    named("name") && named("family") && named("edition") && optional("book") && optional("page")
+        && m["category"].as_str().is_some_and(|c| NONCOMBAT_CATEGORIES.contains(&c))
+        && verdict && fields && timing && effects && pointer
+}
+
+/// noncombat.validate_noncombat: label -> record.
+fn valid_noncombat(v: &Value) -> bool {
+    v.as_object().is_some_and(|m| {
+        m.iter().all(|(label, r)| !py_blank(label) && valid_noncombat_record(r))
+    })
 }
 
 /// sensing.validate_senses: published senses need a range (and only range,
@@ -2547,6 +2694,9 @@ impl Turn {
             if !valid_senses(senses) {
                 return unsupported("card senses");
             }
+        }
+        if card.get("noncombat").is_some_and(|v| !valid_noncombat(v)) {
+            return unsupported("card noncombat");
         }
         if !card.get("sr").map_or(true, |v| is_int(v) && v.as_i64().is_some_and(|v| v >= 0)) {
             return unsupported("spell resistance other than a whole number");
