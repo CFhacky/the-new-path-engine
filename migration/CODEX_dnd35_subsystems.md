@@ -183,4 +183,5 @@ def _codex(family):
 | needs primitive: stance adding typed damage dice to attacks | 1 |
 | needs primitive: stance granting sneak attack dice | 1 |
 | needs primitive: suffocation | 1 |
+
 <!-- end generated -->
