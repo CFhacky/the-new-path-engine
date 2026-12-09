@@ -11,9 +11,11 @@ See the [twenty read-only table tools](GM_TABLE_TOOLS.md) for play and encounter
 dispatch and delegation, logistics, forecasts, investigations, and cross-GM receipts.
 Use [the routed workflow](GM_WORKFLOW.md) in the private campaign client to bind
 those table checks to the existing skill files and Notion authorities.
-The [twelve read-only campaign inspections](GM_CAMPAIGN_INSPECTIONS.md) are available
-through individual private desktop MCP and CLI operations and one hosted
-`route_campaign_inspection` operation in the live private scope.
+The [read-only campaign inspections](GM_CAMPAIGN_INSPECTIONS.md) include 32
+evaluators. Each has a private desktop MCP and CLI entry point. Hosted clients
+use `route_campaign_inspection` in the live private scope. An installed capability
+manifest reports the active release, host, registered MCP actions, and verification
+receipt. Use it to check client availability.
 Run any tool through a local MCP client or the Python CLI. They use the
 [Play Contract](https://app.notion.com/p/3c4e821484b0818f93c0df1da2e52043)
 and the [engine authority order](../../AUTHORITY.md). The tools return GM-only

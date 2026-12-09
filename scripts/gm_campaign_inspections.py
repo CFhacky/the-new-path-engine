@@ -5,6 +5,8 @@ from dataclasses import dataclass
 from hashlib import sha256
 from importlib import import_module
 import json
+import os
+from pathlib import Path
 import re
 import secrets
 from threading import RLock, Timer
@@ -84,6 +86,77 @@ INSPECTIONS = {
         "Compare two isolated proposals from the same saved checkpoint and common dice evidence."),
 }
 
+EXPANDED_INSPECTIONS = {
+    "inspect_installed_capabilities": Inspection(
+        "diagnostics", "resume", r"\b(?:capability manifest|installed capabilit\w*|installed (?:gm )?(?:tools|operations)|which (?:gm )?tools are (?:installed|wired|registered))\b",
+        "Read the live installation's tool registry, governed scopes, release and verification receipt."),
+    "inspect_multi_lane_resume": Inspection(
+        "lane", "resume", r"\b(?:multi lane resume|resume (?:the )?(?:arik|shi van|shivan)|(?:pick up|where (?:do i|did we) (?:left off|stop)|resume) (?:the )?.*\b(?:span|avernus|hell|surface|shivan|shi van))\b",
+        "Recover the accepted checkpoint, roles, remaining events and read-only boundary from the live lane."),
+    "inspect_source_bindings": Inspection(
+        "diagnostics", "resume", r"\b(?:source bind\w*|source availability|source access report|which (?:governing |original )?sources (?:can|could) .*open)\b",
+        "Probe which canonical pages, sheets, registers and save dependencies this installation can actually read."),
+    "inspect_npc_identity": Inspection(
+        "people", "npc_scene", r"\b(?:npc (?:identity|crosswalk|alias\w*)|identity crosswalk|(?:which|who is) dorn|(?:resolve|identify|match) dorn)\b",
+        "Match exact character identity across the canonical roster, aliases and Nemesis save IDs.", ("npc_register",)),
+    "compare_project_regression": Inspection(
+        "diagnostics", "resume", r"\b(?:cross project regression|project regression|same .* (?:archivist|chatgpt).*claude|compare .* (?:archivist|chatgpt).*claude)\b",
+        "Compare identical sourced reads and observed boundaries using separately attested project receipts."),
+    "inspect_ability_bindings": Inspection(
+        "combat_bindings", "encounter", r"\b(?:ability bind\w*|binding coverage|executable traits?|(?:sheet|ability) (?:mechanics )?coverage|which .* (?:traits|abilities) .* (?:execut\w*|translat\w*))\b",
+        "Check whether a ratified character trait is translated, eligible and executable for the action.", ("conversion_dictionary",)),
+    "compare_combat_parity": Inspection(
+        "combat_bindings", "encounter", r"\b(?:combat parity|deterministic combat|python (?:and|vs|versus) rust|compare .* python .* rust)\b",
+        "Locate the first engine divergence using the same sourced combat ledger and dice."),
+    "inspect_event_collisions": Inspection(
+        "continuity", "downtime", r"\b(?:(?:clock|event) collisions?|overlapping events?|(?:events?|clocks?) (?:conflict|overlap)|collision scan)\b",
+        "Check sourced events for conflicting people, places, travel and clock windows.", ("triggers", "consequences")),
+    "inspect_deferred_check_queue": Inspection(
+        "lane", "downtime", r"\b(?:deferred checks?|held checks?|(?:checks?|rolls?) (?:are )?(?:still )?(?:due|held|stale)|check queue)\b",
+        "Recover the existing trigger, actor and original eligibility for each deferred check.", ("triggers", "consequences")),
+    "inspect_authority_discrepancies": Inspection(
+        "continuity", "ruling", r"\b(?:(?:canon|authority) discrepanc\w*|conflicting (?:canon|authorit\w*|rulings?)|(?:sheet|trigger|resume card).*disagree|which (?:source|ruling|authority) controls)\b",
+        "Report both exact conflicting claims, governing authority and what a ruling would affect.",
+        ("canon_change_log", "triggers")),
+    "inspect_npc_substitutions": Inspection(
+        "people", "delegation", r"\b(?:npc (?:obligations?|substitut\w*)|substitution routing|(?:who|which npc) (?:can|could) (?:cover|substitute|stand in)|viable substitutes?)\b",
+        "Use named obligations, offices, commitments and crew availability to evaluate substitutes.",
+        ("npc_register", "npc_realization", "faction_register")),
+    "inspect_interrupted_handoff": Inspection(
+        "lane", "handoff", r"\b(?:handoff (?:interrupt\w*|recover\w*)|interrupt\w* handoff|recover .* (?:handoff|disconnection|missed reply)|(?:disconnected gm|missed reply|partial delivery)\b)",
+        "Reopen the exact same-branch accepted handoff and identify the pending action or receipt."),
+    "preview_debrief_delivery": Inspection(
+        "lane", "dispatch", r"\b(?:debrief(?:ing)? (?:delivery|preview)|staged briefing|briefing from witness|preview .* (?:debrief|briefing))\b",
+        "Preview witness disclosure, its listener and the next delivery interruption."),
+    "build_redacted_player_recap": Inspection(
+        "people", "handoff", r"\b(?:(?:redacted|player|shareable) recap|recap .* (?:players|gm only)|recap .*share)\b",
+        "Build a recap from actually played and delivered facts while withholding GM-only material.",
+        ("knowledge_propagation",)),
+    "inspect_retcon_impacts": Inspection(
+        "continuity", "ruling", r"\b(?:retcon (?:impact\w*|walker)|(?:impact|affected|dependencies) .*retcon|what .*change if .*correct)\b",
+        "Trace cited downstream dependencies for a proposed correction without applying it.",
+        ("canon_change_log", "triggers", "consequences", "knowledge_propagation")),
+    "inspect_adventure_itinerary": Inspection(
+        "continuity", "downtime", r"\b(?:adventure (?:placement|itinerary)|rate .*adventures? .*route|adventure .*route legs?|placement .*itinerary)\b",
+        "Check the governed adventure placements and exact entry, expiry and reveal gates on each leg.",
+        ("locations", "triggers")),
+    "inspect_atlas_geometry": Inspection(
+        "combat_bindings", "logistics", r"\b(?:atlas geometry|geometry bind\w*|(?:sight|distance|range|visibility) .* (?:atlas|map) revision|(?:atlas|map) .* line of sight)\b",
+        "Bind map revision and geometry to movement, distance, visibility or witness checks.", ("locations",)),
+    "inspect_live_loadout": Inspection(
+        "combat_bindings", "encounter", r"\b(?:paper doll|live loadout|current (?:equipment|gear) slots|(?:inventory|loadout) .*defen[cs]e)\b",
+        "Read the ratified inventory, loadout and conditions into the existing paper-doll calculator."),
+    "inspect_pre_response_procedure": Inspection(
+        "procedure", "resume", r"\b(?:pre response (?:procedure|check|audit)|procedure (?:check|audit)|audit .*draft .* (?:rules|procedure|choice))\b",
+        "Audit opened sources, actual tool receipts, player knowledge and the exact stopping point.",
+        ("knowledge_propagation",)),
+    "replay_npc_belief_corrections": Inspection(
+        "people", "dispatch", r"\b(?:npc belief correction|belief correction replay|(?:trace|replay) .*corrected rumou?r|who .* (?:heard|received) .* correction|belief .*correction)\b",
+        "Trace delivery of the original rumor and later correction to each individual listener.",
+        ("npc_register", "faction_beliefs")),
+}
+INSPECTIONS.update(EXPANDED_INSPECTIONS)
+
 INPUT_FIELDS = {
     "inspect_reaction_windows": ("event", "order", "windows", "coverage"),
     "inspect_persistent_effects": ("actor", "clocks", "effects"),
@@ -97,12 +170,43 @@ INPUT_FIELDS = {
     "inspect_partial_close": ("review", "readbacks"),
     "inspect_advancement": ("actor", "clock", "at", "opening", "entries"),
     "compare_hypothetical_branches": ("snapshot", "branches"),
+    "inspect_installed_capabilities": (),
+    "inspect_multi_lane_resume": (),
+    "inspect_source_bindings": ("dependencies",),
+    "inspect_npc_identity": ("query", "records", "coverage"),
+    "compare_project_regression": ("case", "transcripts"),
+    "inspect_ability_bindings": ("actor", "action", "sheet", "bindings", "turn"),
+    "compare_combat_parity": ("ledger", "traces"),
+    "inspect_event_collisions": ("forecast", "events", "routes"),
+    "inspect_deferred_check_queue": ("clock", "at", "phase", "records"),
+    "inspect_authority_discrepancies": ("claims", "precedence"),
+    "inspect_npc_substitutions": ("clock", "at", "crew", "candidates"),
+    "inspect_interrupted_handoff": ("branch", "handoffs"),
+    "preview_debrief_delivery": ("clock", "at", "listener", "items"),
+    "build_redacted_player_recap": ("clock", "at", "actor", "entries", "evidence", "dispatches"),
+    "inspect_retcon_impacts": ("correction", "records", "coverage"),
+    "inspect_adventure_itinerary": ("legs", "source_reads", "view"),
+    "inspect_atlas_geometry": ("atlas", "check"),
+    "inspect_live_loadout": ("actor", "sheet", "inventory", "loadout", "conditions", "render"),
+    "inspect_pre_response_procedure": ("procedure", "response"),
+    "replay_npc_belief_corrections": ("clock", "at", "actors", "topic", "dispatches", "claims"),
 }
+
+DIAGNOSTIC_MANIFEST = "inspect_installed_capabilities"
+SOURCE_DIAGNOSTIC = "inspect_source_bindings"
+PROJECT_DIAGNOSTIC = "compare_project_regression"
+MULTI_LANE_RESUME = "inspect_multi_lane_resume"
 
 
 def _receipt(result):
     output = result | BOUNDARY
     return output | {"receipt_sha256": evidence_digest(output)}
+
+
+def _read_only_result(result):
+    return isinstance(result, dict) and all(
+        type(result.get(key, expected)) is type(expected) and result.get(key, expected) == expected
+        for key, expected in BOUNDARY.items())
 
 
 def _size(value):
@@ -128,25 +232,50 @@ def _original_page(url, raw):
                 and isinstance(candidate.get("text"), str) and "markdown" not in candidate,
                 "An original read without an ID needs its exact URL, metadata and complete page envelope.")
     metadata = candidate.get("metadata") or {}
+    envelope = candidate.get("text", "")
+    properties = re.search(r"<properties>\s*([\s\S]*?)\s*</properties>", envelope)
+    native = properties[1] if properties else ""
     if metadata.get("type") == "database":
-        body = candidate.get("text", "")
+        body = envelope
         anchor = re.fullmatch(r'<database\s+url="([^"]+)"[^>]*>[\s\S]+</database>', body.strip())
         require(anchor and _page_key(anchor[1]) == identifier
                 and not any(doc.get(flag) for doc in (candidate, metadata)
                             for flag in ("truncated", "unknown_block_ids", "unknown_block_count")),
                 "Use the complete original Notion database description.")
     else:
-        body = page_md(url, candidate | {"id": page_id(identifier)})
-    require(bool(body.strip()), "The requested Notion page is empty.")
-    result = {"text": body, "complete": True, "title": candidate.get("title", "")}
-    properties = re.search(r"<properties>\s*([\s\S]*?)\s*</properties>", candidate.get("text", ""))
+        opening = re.search(r'<page\s+url=', envelope)
+        blank_page = re.match(r'^\s*<page\s+url="([^"]+)"[^>]*>\s*'
+                              r'(?:<ancestor-path>[\s\S]*?</ancestor-path>\s*)?'
+                              r'<properties>\s*([\s\S]*?)\s*</properties>\s*'
+                              r'(?:<iconMetadata>[\s\S]*?</iconMetadata>\s*)?'
+                              r'<blank-page>This page is blank and has no content\.</blank-page>\s*</page>',
+                              envelope[opening.start():] if opening else "")
+        if blank_page:
+            require(_page_key(blank_page[1]) == identifier
+                    and not any(doc.get(flag) for doc in (candidate, metadata)
+                                for flag in ("truncated", "unknown_block_ids", "unknown_block_count")),
+                    "Use the complete original Notion row for that identity.")
+            native = blank_page[2]
+            require(isinstance(json.loads(native), dict), "Use the original Notion row properties.")
+            body = f"<properties>\n{native}\n</properties>"
+        else:
+            body = page_md(url, candidate | {"id": page_id(identifier)})
+    require(bool(body.strip() or native.strip()), "The requested Notion page is empty.")
+    result = {"text": body if body.strip() else native, "complete": True, "title": candidate.get("title", "")}
     if properties:
-        result["native_properties"] = properties[1]
+        result["native_properties"] = native
+    ancestor = re.search(r"<ancestor-path>([\s\S]*?)</ancestor-path>", envelope)
+    if ancestor:
+        result["ancestor_page_ids"] = sorted({identifier for raw in re.findall(
+            r'(?:url|href)="(https://[^"]+)"', ancestor[1]) if (identifier := _page_key(raw))})
     return result
 
 
 def _find(request):
     wording = norm(request)
+    matched = [name for name, spec in EXPANDED_INSPECTIONS.items() if re.search(spec.wording, wording)]
+    if matched:
+        return matched
     return [name for name, inspection in INSPECTIONS.items() if re.search(inspection.wording, wording)]
 
 
@@ -169,12 +298,16 @@ def individual_inspection_tools():
     return tuple(tool_for(name) for name in INSPECTIONS)
 
 
+def _request_lanes(wording):
+    aliases = {"arik hell": "Arik–Hell", "arik avernus": "Arik–Hell", "arik span": "Arik–Span",
+               "span roc": "Arik–Span", "arik surface": "Arik Surface", "shivan": "Shi’van", "shi van": "Shi’van"}
+    return {value for label, value in aliases.items() if re.search(rf"\b{label}\b", wording)}
+
+
 def _context_from(request):
     wording = norm(request)
     checkpoints = set(re.findall(r"\bs\d{3,}\b", wording))
-    aliases = {"arik hell": "Arik–Hell", "arik avernus": "Arik–Hell", "arik span": "Arik–Span",
-               "arik surface": "Arik Surface", "shivan": "Shi’van"}
-    lanes = {value for label, value in aliases.items() if re.search(rf"\b{label}\b", wording)}
+    lanes = _request_lanes(wording)
     if len(checkpoints) == len(lanes) == 1:
         return {"universe": "Universe 2", "lane": next(iter(lanes)), "id": next(iter(checkpoints)).upper()}
     return None
@@ -252,9 +385,16 @@ def _s076_evidence_hold(name, context, authority, pages):
 class InspectionSessions:
     """Retain only bounded temporary readbacks for one authenticated inspection."""
 
-    def __init__(self, *, skill_loader=None, historical_sheet_url=None, clock=time.monotonic):
+    def __init__(self, *, skill_loader=None, historical_sheet_url=None, registry_probe=None,
+                 source_probe=None, source_inventory=None, project_replay=None, project_attest=None,
+                 clock=time.monotonic):
         self.load_skill = skill_loader
         self.historical_sheet_url = historical_sheet_url
+        self.registry_probe = registry_probe
+        self.source_probe = source_probe
+        self.source_inventory = source_inventory or {}
+        self.project_replay = project_replay
+        self.project_attest = project_attest
         self.clock = clock
         self.entries = OrderedDict()
         self.lock = RLock()
@@ -292,6 +432,13 @@ class InspectionSessions:
                                  "operations": {name: spec.purpose for name, spec in INSPECTIONS.items()}})
             name = matches[0]
             require(isinstance(name, str) and name in INSPECTIONS, "Choose a registered inspection.")
+            if name == DIAGNOSTIC_MANIFEST:
+                require(not readback, "The installed manifest does not use campaign readbacks.")
+                result = inspection_evaluator(name)({"scope": scope}, registry_probe=self.registry_probe)
+                return _receipt({"status": "inspected", "inspection": name,
+                                 "operation_status": result["status"], "result": result})
+            if name in {SOURCE_DIAGNOSTIC, PROJECT_DIAGNOSTIC}:
+                return self._diagnose(name, request, readback)
             with self.lock:
                 self._prune()
                 token = readback.get("inspection_id")
@@ -307,13 +454,19 @@ class InspectionSessions:
                 else:
                     require(set(readback) <= {"context"}, "Start the inspection before submitting data.")
                     context = readback.get("context") or _context_from(request)
+                    auto_lane = None
                     if context is None:
-                        return _receipt({"status": "context_required", "inspection": name,
-                                         "source": PAGES["lane_router"],
-                                         "next_step": "Read the current lane and exact checkpoint from the authorized project. Pass that context with the original request."})
-                    context = validate_context(context)
-                    require(norm(context["universe"]) in {"u2", "universe 2"}
-                            and norm(context["lane"]) in LANES, "Use a supported Universe 2 lane and exact checkpoint.")
+                        lanes = _request_lanes(norm(request))
+                        if name == MULTI_LANE_RESUME and len(lanes) == 1:
+                            auto_lane = next(iter(lanes))
+                        else:
+                            return _receipt({"status": "context_required", "inspection": name,
+                                             "source": PAGES["lane_router"],
+                                             "next_step": "Read the current lane and exact checkpoint from the authorized project. Pass that context with the original request."})
+                    else:
+                        context = validate_context(context)
+                        require(norm(context["universe"]) in {"u2", "universe 2"}
+                                and norm(context["lane"]) in LANES, "Use a supported Universe 2 lane and exact checkpoint.")
                     inferred = _context_from(request)
                     if inferred:
                         require(norm(context["lane"]) == norm(inferred["lane"])
@@ -325,7 +478,7 @@ class InspectionSessions:
                             self._expire(completed)
                     require(len(self.entries) < 8, "All temporary inspection slots are busy. Retry after an earlier inspection expires.")
                     token = secrets.token_urlsafe(24)
-                    entry = {"request": request, "inspection": name, "context": context,
+                    entry = {"request": request, "inspection": name, "context": context, "auto_lane": auto_lane,
                              "pages": {}, "expected": set(), "delivered": set(), "expires": self.clock() + 1200}
                     timer = Timer(1200, self._expire, args=(token,))
                     timer.daemon = True
@@ -336,6 +489,51 @@ class InspectionSessions:
         except (KeyError, TypeError, AttributeError, ValueError) as exc:
             error = str(exc) if type(exc) is ValueError else "Malformed inspection packet."
             return _receipt({"status": "invalid_request", "error": error[:240]})
+
+    def _diagnose(self, name, request, readback):
+        require(set(readback) <= {"context", "inputs"}, "Supply the formal diagnostic inputs without page or skill readbacks.")
+        inferred = _context_from(request)
+        context = readback.get("context") or inferred
+        if context is None:
+            return _receipt({"status": "context_required", "inspection": name, "source": PAGES["lane_router"],
+                             "next_step": "Use the exact authorized campaign lane and checkpoint for this diagnostic."})
+        context = validate_context(context)
+        require(norm(context["universe"]) in {"u2", "universe 2"} and norm(context["lane"]) in LANES,
+                "Use a supported Universe 2 lane and exact checkpoint.")
+        require(inferred is None or (norm(context["lane"]) == norm(inferred["lane"])
+                                    and context["id"].upper() == inferred["id"]),
+                "The supplied context disagrees with the explicit request.")
+        common = {"inspection": name, "context": context, "purpose": INSPECTIONS[name].purpose}
+        inputs = readback.get("inputs")
+        if inputs is None and name == SOURCE_DIAGNOSTIC and self.source_inventory:
+            choices = {key: ref for key, ref in self.source_inventory.items()
+                       if ref.get("context", context) == context}
+            if choices:
+                inputs = {"context": context,
+                          "sources": {key: {field: ref[field] for field in ("kind", "url", "locator")} |
+                                      {"context": context} for key, ref in choices.items()},
+                          "dependencies": [{"id": key, "kind": ref["kind"], "source": key}
+                                           for key, ref in choices.items()]}
+        if inputs is None:
+            fields = ["context", "sources", "dependencies"] if name == SOURCE_DIAGNOSTIC else ["context", "case", "transcripts"]
+            return _receipt(common | {"status": "inputs_required", "input_fields": fields,
+                                     "input_procedure": inspection_evaluator(name).__doc__,
+                                     "next_call": {"tool": TOOL, "arguments": {"scope": LIVE_SCOPE, "request": request,
+                                                   "inspection": name, "source_readback": {"context": context}}}})
+        require(isinstance(inputs, dict) and validate_context(inputs.get("context")) == context,
+                "The operation input must retain the inspected checkpoint exactly.")
+        if name == SOURCE_DIAGNOSTIC:
+            options = {"source_probe": self.source_probe}
+        else:
+            case = inputs.get("case")
+            require(isinstance(case, dict) and case.get("operation") in (set(INSPECTIONS) |
+                    {TOOL, "route_campaign_recovery", "preview_gm_rule", "read_gm_npc", "preview_gm_continuity"})
+                    and case.get("operation") != PROJECT_DIAGNOSTIC,
+                    "Choose a supported read-only regression target.")
+            options = {"replay": self.project_replay, "attest": self.project_attest}
+        result = inspection_evaluator(name)(inputs, **options)
+        require(_read_only_result(result), "The inspected operation failed its read-only result contract.")
+        return _receipt(common | {"status": "inspected", "operation_status": result.get("status"), "result": result})
 
     def _advance(self, token, entry, readback):
         name, context = entry["inspection"], entry["context"]
@@ -367,8 +565,12 @@ class InspectionSessions:
             body, proof = open_source(url, packets)
             return body, proof | {"method": "project-supplied original Notion readback"}
 
-        authority = read_workflow_sources(context, spec.workflow, source_reads=entry["pages"], opener=opener)
-        historical = (name == "inspect_historical_state" and context["id"].upper() == "S076"
+        routed = context or {"universe": "Universe 2", "lane": entry["auto_lane"], "id": "not-yet-bound"}
+        authority = read_workflow_sources(routed, spec.workflow, source_reads=entry["pages"], opener=opener)
+        known_xp = (name == "inspect_authority_discrepancies"
+                    and (re.search(r"\b(?:xp|advancement|experience)\b", norm(entry["request"]))
+                         or re.search(r"\b(?:canon|authority) discrepanc\w* (?:at|for|in) arik\b", norm(entry["request"]))))
+        historical = ((name == "inspect_historical_state" or known_xp) and context["id"].upper() == "S076"
                       and norm(context["lane"]) == "arik hell" and _page_key(self.historical_sheet_url))
         missing = {item["url"]: item["role"] for item in authority["reads"] if not item["complete"]}
         missing.update({PAGES[role]: role for role in spec.source_roles if PAGES[role] not in entry["pages"]})
@@ -381,6 +583,16 @@ class InspectionSessions:
                                      "next_step": "Fetch the named pages through the authenticated project Notion connector. Submit complete original fetch objects under pages keyed by exact URL. Send large pages individually. Continue in this turn."})
         if not authority["complete"]:
             return _receipt(common | {"status": "source_required", "errors": authority["errors"]})
+        if context is None:
+            from .gm_inspection_lane import resolve_live_resume_context
+
+            context = resolve_live_resume_context(entry["auto_lane"], authority, entry["pages"])
+            if context is None:
+                return _receipt(common | {"status": "source_required",
+                                         "reason": "The governing lane sources do not identify an exact accepted checkpoint."})
+            entry["context"] = context
+            common["context"] = context
+            authority = read_workflow_sources(context, spec.workflow, source_reads=entry["pages"], opener=opener)
 
         for role in spec.source_roles:
             url = PAGES[role]
@@ -402,6 +614,20 @@ class InspectionSessions:
             _, proof = opener(self.historical_sheet_url, entry["pages"])
             authority["reads"].append({"role": "historical_ratified_sheet", "url": self.historical_sheet_url,
                                        "complete": True, "method": proof["method"], "sha256": proof["sha256"]})
+        dorn = None
+        if name == "inspect_npc_identity" and "inputs" not in readback:
+            from .gm_inspection_people import s076_dorn_identity_source
+
+            dorn = s076_dorn_identity_source(context, entry["request"], authority, entry["pages"])
+            if dorn and dorn not in entry["pages"]:
+                entry["expected"].add(dorn)
+                return _receipt(common | {"status": "collecting_sources", "next_call": continuation(),
+                                         "next_reads": [{"url": dorn, "role": "canonical_npc_identity"}],
+                                         "next_step": "Fetch this exact canonical NPC record through the signed-in project Notion connector. Submit the original fetch and continue."})
+            if dorn:
+                _, proof = opener(dorn, entry["pages"])
+                authority["reads"].append({"role": "canonical_npc_identity", "url": dorn,
+                                           "complete": True, "method": proof["method"], "sha256": proof["sha256"]})
         if "skills" not in entry:
             if self.load_skill is None:
                 from .gm_tools import load_gm_skill
@@ -431,17 +657,44 @@ class InspectionSessions:
                                      "skill_characters": total, "segments": segments, "next_call": continuation(),
                                      "next_step": "Read every original segment before continuing. File delivery does not attest to client reading or application."})
         if historical and "inputs" not in readback:
-            from .gm_inspection_historical import inspect_s076_historical_state
-
             original = {role: {"url": url, "title": entry["pages"][url]["title"],
                                "text": entry["pages"][url]["text"].strip(), "complete_section": True}
                         for role, url in urls.items()}
-            result = inspect_s076_historical_state(original, urls)
+            if known_xp:
+                from .gm_inspection_continuity import inspect_s076_authority_discrepancies
+
+                result = inspect_s076_authority_discrepancies(original, urls)
+            else:
+                from .gm_inspection_historical import inspect_s076_historical_state
+
+                result = inspect_s076_historical_state(original, urls)
+            require(_read_only_result(result), "The inspected operation failed its read-only result contract.")
             entry["complete"] = True
             return _receipt(common | {"status": "inspected", "preparation": preparation,
                                      "authority": authority, "skill_manifest": manifest,
                                      "host_read_or_application_verified": False,
                                      "operation_status": result.get("status"), "result": result})
+        if name == MULTI_LANE_RESUME:
+            require("inputs" not in readback, "Resume from the governing lane records instead of submitting a checkpoint summary.")
+            result = inspection_evaluator(name)({"context": context, "scope": LIVE_SCOPE},
+                                                authority=authority, pages=entry["pages"], skill_manifest=manifest)
+            require(_read_only_result(result), "The inspected operation failed its read-only result contract.")
+            entry["complete"] = True
+            return _receipt(common | {"status": "inspected", "preparation": preparation,
+                                     "authority": authority, "skill_manifest": manifest,
+                                     "host_read_or_application_verified": False,
+                                     "operation_status": result.get("status"), "result": result})
+        if dorn:
+            from .gm_inspection_people import resolve_s076_dorn_identity
+
+            result = resolve_s076_dorn_identity(context, entry["request"], authority, entry["pages"])
+            if result is not None:
+                require(_read_only_result(result), "The inspected operation failed its read-only result contract.")
+                entry["complete"] = True
+                return _receipt(common | {"status": "inspected", "preparation": preparation,
+                                         "authority": authority, "skill_manifest": manifest,
+                                         "host_read_or_application_verified": False,
+                                         "operation_status": result.get("status"), "result": result})
         if "inputs" not in readback:
             hold = _s076_evidence_hold(name, context, authority, entry["pages"])
             if hold is not None:
@@ -489,10 +742,34 @@ class InspectionSessions:
             from .gm_inspection_close import attest_partial_close_inputs
 
             attest_partial_close_inputs(inputs, entry["pages"], bindings)
+        elif spec.module == "continuity":
+            from .gm_inspection_continuity import attest_continuity_inputs
+
+            inputs = attest_continuity_inputs(name, inputs, bindings, entry["pages"])
         evaluate = inspection_evaluator(name)
-        result = evaluate(inputs)
-        require(isinstance(result, dict) and all(result.get(key, expected) == expected for key, expected in BOUNDARY.items()),
-                "The inspected operation failed its read-only result contract.")
+        options = {}
+        if name == "inspect_pre_response_procedure":
+            options = {"prepared_skill_files": zip(manifest, files, strict=True), "opened_sources": bindings}
+        result = evaluate(inputs, **options)
+        require(_read_only_result(result), "The inspected operation failed its read-only result contract.")
+        if spec.module == "people" and result.get("status") != "invalid_request":
+            from .gm_inspection_people import attest_people_inputs
+
+            missing = attest_people_inputs(name, inputs, bindings)
+            if missing:
+                result = {"status": "needs_evidence", "missing_bindings": missing, **BOUNDARY}
+        elif spec.module == "combat_bindings" and result.get("status") != "invalid_request":
+            from .gm_inspection_combat_bindings import attest_combat_inputs
+
+            missing = attest_combat_inputs(name, inputs, bindings)
+            if missing:
+                result = {"status": "needs_evidence", "missing_bindings": missing, **BOUNDARY}
+        elif spec.module == "lane" and result.get("status") != "invalid_request":
+            from .gm_inspection_lane import attest_lane_inputs
+
+            missing = attest_lane_inputs(name, inputs, bindings)
+            if missing:
+                result = {"status": "needs_evidence", "missing_bindings": missing, **BOUNDARY}
         entry["complete"] = result.get("status") != "invalid_request"
         return _receipt(common | {"status": "inspected", "preparation": preparation,
                                  "authority": authority, "skill_manifest": manifest, "source_bindings": evidence,
@@ -505,26 +782,144 @@ DEFAULT_SESSIONS = InspectionSessions()
 
 def route_campaign_inspection(scope: str, request: str, inspection: str | None = None,
                               source_readback: dict | None = None) -> dict:
-    """Inspect Universe 2 reactions, effects, old sheets, artifacts, bargains, or witnesses.
+    """Route a read-only Universe 2 question using the player's original wording.
 
-    Also inspect expedition state, access, partially filed closes, advancement,
-    or hypothetical branches. Pass the player's wording without renaming their
-    intent. Select a suggested inspection only when the wording is ambiguous.
-    Follow the returned source/skill/input continuation in this same turn.
-    Preserve original Notion fetch objects, read every skill segment and keep
-    the exact checkpoint and original request. This route only inspects. It
-    performs no rolls, applications, writes, narrative play or time advance.
+    Resolve checkpoint resume and handoff, events and checks, NPC identity and
+    decisions, witness and player knowledge, sheet and engine bindings, atlas
+    and adventure routes, record discrepancies, procedure and installation
+    diagnostics. Also handle reactions, persistent effects, historical sheets,
+    artifact custody, intelligent items, oaths, attribution, expedition sites,
+    access, partial closes, advancement and hypothetical branches.
+    Select a suggested inspection only when wording is ambiguous. Follow
+    returned source, skill and input continuations in the same turn. Keep the
+    original Notion fetch objects and the exact checkpoint and request wording.
+    This route performs no rolls, gameplay, campaign writes or time advance.
     """
     return DEFAULT_SESSIONS.route(scope, request, inspection, source_readback)
 
 
-def add_campaign_inspection_tool(server, scopes, *, skill_loader=None):
+def _source_inventory(policy):
+    from .gm_evidence import notion_id
+
+    inventory = {
+        f"sheet:{actor}": {"kind": "sheet", "url": notion(identifier.replace("-", "")), "locator": actor,
+                           "route": "The installed scope's ratified sheet binding"}
+        for actor, ref in policy.get("sheets", {}).items() if (identifier := notion_id(ref))
+    }
+    historical = _page_key(policy.get("historical_sheet_url"))
+    if historical and not any(_page_key(ref["url"]) == historical for ref in inventory.values()):
+        inventory["historical_sheet"] = {
+            "kind": "sheet", "url": notion(historical), "locator": "historical ratified sheet",
+            "route": "Historical inspection through the signed-in project Notion connector",
+        }
+    model = policy.get("continuity") or {}
+    model_sources = {}
+    if model.get("model_file"):
+        try:
+            model_sources = json.loads(Path(model["model_file"]).read_text(encoding="utf-8-sig")).get("sources", {})
+        except (AttributeError, OSError, TypeError, ValueError):
+            pass
+    notion_mounts = (
+        (f"rules:{key}", record, "Installed rules source")
+        for key, record in policy.get("rule_sources", {}).items()
+    )
+    npc_mounts = (
+        (f"npc:{key}:{index}", record, "Installed NPC canonical source")
+        for key, npc in policy.get("canon_npcs", {}).items()
+        for index, record in enumerate(npc.get("sources", ()), 1)
+    )
+    continuity_mounts = (
+        (f"continuity:{key}", record, "Installed continuity source")
+        for key, record in model_sources.items()
+    )
+    known = {_page_key(row["url"]) for row in inventory.values()}
+    for key, record, route in (*notion_mounts, *npc_mounts, *continuity_mounts):
+        if isinstance(record, dict) and (identifier := _page_key(record.get("url"))) and identifier not in known:
+            inventory[key] = {"kind": "notion_page", "url": notion(identifier),
+                              "locator": record.get("locator") or key, "route": route}
+            known.add(identifier)
+    if policy.get("nemesis", {}).get("campaign_id"):
+        inventory["nemesis_save"] = {
+            "kind": "nemesis_save", "url": PAGES["npc_register"], "locator": "Configured Universe 2 Nemesis save",
+            "route": "Read-only private Nemesis adapter; the linked Notion NPC register is the identity authority",
+        }
+    if policy.get("continuity", {}).get("model_file"):
+        inventory["continuity_model"] = {
+            "kind": "continuity_model", "url": PAGES["lane_router"], "locator": "Configured Universe 2 continuity model",
+            "route": "Read-only installed continuity model; the linked Notion lane router is the route authority",
+        }
+    for key, binding in policy.get("source_bindings", {}).items():
+        if text(key) and isinstance(binding, dict) and all(text(binding.get(field)) for field in ("kind", "url", "locator")):
+            inventory[key] = binding
+    return inventory
+
+
+def _native_source_probe(policy):
+    def probe(dependency, ref, context):
+        if dependency["id"] == "nemesis_save" and dependency["kind"] == "nemesis_save":
+            from .gm_nemesis import inspect_nemesis_npc
+
+            source = policy.get("nemesis", {})
+            npc = next(iter(source.get("npc_ids", ())), None)
+            if npc is None or not source.get("campaign_id"):
+                return {"state": "not_configured"}
+            result = inspect_nemesis_npc(source["campaign_id"], npc)
+            if result.get("status") == "found":
+                return {"state": "read", "source_sha256": evidence_digest(result)}
+            return {"state": "not_found"}
+        if dependency["id"] == "continuity_model" and dependency["kind"] == "continuity_model":
+            from .gm_planning import material
+
+            path = policy.get("continuity", {}).get("model_file")
+            if not path:
+                return {"state": "not_configured"}
+            model = json.loads(Path(path).read_text(encoding="utf-8-sig"))
+            material(model)
+            return {"state": "read", "source_sha256": evidence_digest(model)}
+        return {"state": "unprobed"}
+
+    return probe
+
+
+def _tool_scope_policy(scopes):
+    compiled = {}
+    for scope, policy in scopes.items():
+        for tool, binding in (("preview_gm_rule", "sheets"), ("read_gm_npc", "nemesis"),
+                              ("preview_gm_continuity", "continuity"), ("route_campaign_recovery", "s076_recovery"),
+                              (TOOL, "campaign_inspections")):
+            if policy.get(binding):
+                compiled.setdefault(tool, []).append(scope)
+    return compiled
+
+
+def _installed_backends():
+    return tuple(name for name in INSPECTIONS if callable(inspection_evaluator(name)))
+
+
+def add_campaign_inspection_tool(server, scopes, *, skill_loader=None, source_reader=None,
+                                 verification=None, verification_key=None, project_replay=None,
+                                 project_attest=None):
     if scopes.get(LIVE_SCOPE, {}).get("campaign_inspections") is not True:
         return
     from mcp.types import ToolAnnotations
+    from .gm_inspection_diagnostics import make_notion_source_probe, mcp_registry_probe, mcp_verification_probe
+    from .gm_tools import notion_call
 
-    sessions = InspectionSessions(skill_loader=skill_loader,
-                                  historical_sheet_url=scopes[LIVE_SCOPE].get("historical_sheet_url"))
+    policy = scopes[LIVE_SCOPE]
+    installation = policy.get("installation") or {}
+    release = installation.get("release") or os.getenv("GM_INSPECTION_RELEASE") or None
+    client = installation.get("client") or os.getenv("GM_INSPECTION_CLIENT") or None
+    verification_path = installation.get("verification_path") or os.getenv("GM_INSPECTION_VERIFICATION_PATH")
+    if verification is None and verification_path and isinstance(verification_key, bytes) and len(verification_key) >= 32:
+        verification = mcp_verification_probe(verification_path, verification_key, release=release, client=client)
+
+    installed = mcp_registry_probe(server, release, client, _tool_scope_policy(scopes), verification,
+                                   backend_operations=_installed_backends)
+    inventory = _source_inventory(policy)
+    probe = make_notion_source_probe(inventory, source_reader or notion_call, native_probe=_native_source_probe(policy))
+    sessions = InspectionSessions(skill_loader=skill_loader, historical_sheet_url=policy.get("historical_sheet_url"),
+                                  registry_probe=installed, source_probe=probe, source_inventory=inventory,
+                                  project_replay=project_replay, project_attest=project_attest)
 
     def run(scope: str, request: str, inspection: str | None = None, source_readback: dict | None = None) -> dict:
         return sessions.route(scope, request, inspection, source_readback)

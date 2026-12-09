@@ -4,7 +4,7 @@ import json
 import unittest
 import zlib
 
-from scripts.gm_campaign_inspections import InspectionSessions, LIVE_SCOPE, _find, _original_page, individual_inspection_tools
+from scripts.gm_campaign_inspections import InspectionSessions, LIVE_SCOPE, _find, _original_page, add_campaign_inspection_tool, individual_inspection_tools
 from scripts.gm_workflow_sources import PAGES
 from test_gm_inspection_historical import EXCERPTS
 from test_gm_inspection_interrupts import reaction_packet
@@ -48,7 +48,7 @@ class InspectionRouteTests(unittest.TestCase):
             result = self.sessions.route(**args)
         self.fail("The read-only inspection did not finish.")
 
-    def test_twelve_natural_selectors_and_cli_registration(self):
+    def test_thirty_two_natural_selectors_and_cli_registration(self):
         prompts = {
             "Which readied response can interrupt Arik now?": "inspect_reaction_windows",
             "Does the ward survive this crossing?": "inspect_persistent_effects",
@@ -62,6 +62,26 @@ class InspectionRouteTests(unittest.TestCase):
             "The close failed midway, which records already accepted it?": "inspect_partial_close",
             "Reconcile Arik's XP and CP": "inspect_advancement",
             "Compare these two branches side by side": "compare_hypothetical_branches",
+            "Show the installed capability manifest": "inspect_installed_capabilities",
+            "Resume Arik Span at the current decision": "inspect_multi_lane_resume",
+            "Show the source-binding report for Arik Hell S076": "inspect_source_bindings",
+            "Resolve Dorn across the live roster": "inspect_npc_identity",
+            "Cross-project regression for Arik Hell S076": "compare_project_regression",
+            "Check ability binding coverage for this action": "inspect_ability_bindings",
+            "Check deterministic combat parity in Python and Rust": "compare_combat_parity",
+            "Scan for clock collisions at Arik Hell S076": "inspect_event_collisions",
+            "Check deferred checks due at Arik Hell S076": "inspect_deferred_check_queue",
+            "Show the canon authority discrepancy": "inspect_authority_discrepancies",
+            "Who can cover this watch?": "inspect_npc_substitutions",
+            "Recover the interrupted handoff at Arik Hell S076": "inspect_interrupted_handoff",
+            "Preview witness debrief delivery": "preview_debrief_delivery",
+            "Prepare a redacted player recap": "build_redacted_player_recap",
+            "Walk the retcon impacts": "inspect_retcon_impacts",
+            "Check adventure placement across the route legs": "inspect_adventure_itinerary",
+            "Bind the atlas geometry to this range": "inspect_atlas_geometry",
+            "Show Arik's paper-doll loadout": "inspect_live_loadout",
+            "Run a pre-response procedure check": "inspect_pre_response_procedure",
+            "Replay the NPC belief correction": "replay_npc_belief_corrections",
         }
         for wording, tool in prompts.items():
             with self.subTest(wording=wording):
@@ -90,6 +110,59 @@ class InspectionRouteTests(unittest.TestCase):
         self.assertIn("Original database description", _original_page(url, db)["text"])
         with self.assertRaises(ValueError):
             _original_page(url, db | {"truncated": True})
+
+    def test_property_only_notion_row_keeps_native_authority(self):
+        url = PAGES["triggers"]
+        row = original(url, "")
+        row["text"] = (f'Here is the fetch:\n<page url="{url}">\n'
+                       '<ancestor-path><parent>Trigger register</parent></ancestor-path>\n'
+                       '<properties>{"Status":"Fired"}</properties><iconMetadata>null</iconMetadata>\n'
+                       '<blank-page>This page is blank and has no content.</blank-page>\n</page>\n'
+                       '<parent-data-source-schema>Schema</parent-data-source-schema>')
+        opened = _original_page(url, row)
+        self.assertIn('{"Status":"Fired"}', opened["text"])
+        self.assertEqual(opened["native_properties"], '{"Status":"Fired"}')
+        with self.assertRaises(ValueError):
+            _original_page(url, row | {"archived": True})
+
+    def test_installed_manifest_uses_actual_registry_and_has_no_fixture_scope(self):
+        from mcp.server.fastmcp import FastMCP
+
+        server = FastMCP("test-registry")
+        calls = []
+
+        def read_sheet(path, *, method):
+            calls.append((path, method))
+            return {"object": "page", "id": SHEET.rsplit("/", 1)[1]}
+
+        scopes = {LIVE_SCOPE: {"campaign_inspections": True, "sheets": {"Arik": SHEET},
+                               "installation": {"client": "test-client", "release": "test-release"}}}
+        add_campaign_inspection_tool(server, scopes, source_reader=read_sheet)
+        run = server._tool_manager.get_tool("route_campaign_inspection").fn
+        result = run(LIVE_SCOPE, "Which GM tools are installed?")
+        self.assertEqual(result["operation_status"], "listed")
+        self.assertEqual(result["result"]["client"], "test-client")
+        self.assertEqual(result["result"]["backend_operation_count"], 32)
+        self.assertEqual(result["result"]["mcp_operation_count"], 1)
+        self.assertIsNone(result["result"]["verification"])
+        self.assertEqual(run("hosted-acceptance", "Installed capability manifest")["status"], "not_configured")
+        source = run(LIVE_SCOPE, "Source-binding report for Arik Hell S076")
+        self.assertEqual(source["operation_status"], "read", source)
+        self.assertEqual(calls, [(f"/pages/{SHEET.rsplit('/', 1)[1]}", "GET")])
+        self.assertEqual(source["result"]["dependencies"][0]["source"]["id"], "sheet:Arik")
+
+    def test_project_comparison_cannot_replay_write_tools_or_invent_a_project_receipt(self):
+        request = "Compare the same Arik Hell S076 read in Archivist and Claude"
+        first = self.sessions.route(LIVE_SCOPE, request)
+        self.assertEqual(first["status"], "inputs_required", first)
+        args = first["next_call"]["arguments"]
+        args["source_readback"]["inputs"] = {"context": first["context"],
+             "case": {"operation": "record_campaign_change", "input": {}}}
+        self.assertEqual(self.sessions.route(**args)["status"], "invalid_request")
+        args["source_readback"]["inputs"]["case"]["operation"] = "read_gm_npc"
+        result = self.sessions.route(**args)
+        self.assertEqual(result["operation_status"], "evidence_required", result)
+        self.assertFalse(result["result"]["actual_projects_verified"])
 
     def test_s076_natural_request_opens_authority_delivers_skills_then_reconstructs(self):
         packets = {url: original(url, packet["text"]) for url, packet in workflow_source_packets().items()}
