@@ -56,6 +56,9 @@ ADDED = [
     "hobgoblin+5e-spell-acid-arrow troll",
     "owlbear+prc8-heal troll",
     "hobgoblin+templeplus-acid-splash troll",
+    # A ray that hits and is then stopped by spell resistance: the strike
+    # is "negated after defense" (fight.py used to stop with a KeyError).
+    "hobgoblin+prc8-ray-of-frost pseudodragon",
     # Several chained, from different converters.
     "hobgoblin+prc8-heal+tob-steely-strike troll",
     "hobgoblin+codex-spell-haste+psionic-energy-ray troll",

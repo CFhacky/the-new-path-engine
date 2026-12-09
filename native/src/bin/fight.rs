@@ -1135,7 +1135,11 @@ fn line(ids: &[String], e: &Value, bound: Option<&(String, String)>) -> Option<S
             let dropped: Vec<String> = e["dropped_dice"].as_array().into_iter().flatten().map(py_str).collect();
             bits.push(format!("dropped die {}", dropped.join(", ")));
         }
-        if !defended {
+        if !defended && get("result").and_then(Value::as_str) == Some("negated after defense") {
+            // combat_log.line: the strike hit and was then negated (a ray's
+            // spell resistance held); the event has no HP after it.
+            bits.push("negated after defense".to_string());
+        } else if !defended {
             let zero = json!(0);
             let bonus = get("fury").and_then(|f| f.get("bonus_damage")).unwrap_or(&zero);
             let subdued = if truthy(get("nonlethal_damage")) {
