@@ -11,6 +11,7 @@ const credentials = {
 const digest = value => createHash('sha256').update(value).digest('hex');
 const originalNames = ['preview_gm_rule', 'read_gm_npc', 'preview_gm_continuity'];
 const recoveryName = 'route_campaign_recovery';
+const inspectionName = 'route_campaign_inspection';
 
 async function fixture(t) {
   const oauth = { route: () => false, valid: req => req.headers.authorization === `Bearer ${credentials.oauth}` };
@@ -43,9 +44,9 @@ async function fixture(t) {
   };
 }
 
-test('tool discovery preserves the original fixture tools and only advertises the recovery route to the live client', async t => {
+test('tool discovery preserves the fixture tools and reserves private read routes for the live client', async t => {
   const server = await fixture(t);
-  const advertised = [...originalNames, recoveryName, 'unexpected_tool'];
+  const advertised = [...originalNames, recoveryName, inspectionName, 'unexpected_tool'];
   for (const caller of ['fixture', 'oauth', 'live']) {
     const pending = server.request(caller, 'tools/list');
     const job = await server.respond({ tools: advertised.map(name => ({ name })) });
@@ -54,7 +55,7 @@ test('tool discovery preserves the original fixture tools and only advertises th
     assert.equal(response.status, 200);
     const packet = await response.json();
     assert.deepEqual(packet.result.tools.map(tool => tool.name),
-      caller === 'live' ? [...originalNames, recoveryName] : originalNames);
+      caller === 'live' ? [...originalNames, recoveryName, inspectionName] : originalNames);
   }
 });
 
@@ -130,4 +131,20 @@ test('only the authenticated live scope can call campaign recovery', async t => 
   const old = call('fixture', 'hosted-acceptance', 'read_gm_npc');
   assert.equal((await server.respond({ structuredContent: { writes: 0 } })).params.name, 'read_gm_npc');
   assert.equal((await old).status, 200);
+});
+
+test('campaign inspection reaches the worker only with live scope and credentials', async t => {
+  const server = await fixture(t);
+  const request = 'Check these proposed alternatives from the frozen checkpoint.';
+  const invoke = (who, scope) => server.request(who, 'tools/call', {
+    name: inspectionName, arguments: { scope, request },
+  });
+  assert.equal((await invoke(null, 'universe-2-readonly')).status, 401);
+  for (const who of ['fixture', 'oauth']) assert.equal((await invoke(who, 'universe-2-readonly')).status, 403);
+  assert.equal((await invoke('live', 'hosted-acceptance')).status, 403);
+  const pending = invoke('live', 'universe-2-readonly');
+  const result = { status: 'source_required', source_contract: 'x'.repeat(160_000), writes: 0 };
+  const job = await server.respond({ structuredContent: result });
+  assert.equal(job.params.name, inspectionName);
+  assert.deepEqual((await (await pending).json()).result.structuredContent, result);
 });

@@ -4,12 +4,11 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { fixtureOAuth } from './fixture_mcp_oauth.mjs';
 
 const maxBytes = 128_000;
-// A recovery includes authenticated source readback and the actual pinned skill
-// instructions. Keep the larger bound confined to that live client and job.
-const maxRecoveryBytes = 1_048_576;
+// These live routes carry authenticated source readback and pinned skill instructions.
+const maxLiveReadBytes = 1_048_576;
 const maxPending = 8;
 const tools = new Set(['preview_gm_rule', 'read_gm_npc', 'preview_gm_continuity']);
-const recoveryTool = 'route_campaign_recovery';
+const liveReadTools = new Set(['route_campaign_recovery', 'route_campaign_inspection']);
 const methods = new Set(['initialize', 'ping', 'notifications/initialized', 'tools/list', 'tools/call']);
 const json = 'application/json';
 const backend = 'http://127.0.0.1:8789/mcp';
@@ -60,13 +59,13 @@ function rpcError(response, status, request, message) {
     error: { code: -32000, message } });
 }
 
-function isRecovery(payload) {
-  return payload.method === 'tools/call' && payload.params?.name === recoveryTool;
+function isLiveRead(payload) {
+  return payload.method === 'tools/call' && liveReadTools.has(payload.params?.name);
 }
 
 function filterDiscovery(job, body) {
   if (job.request.method !== 'tools/list' || !Array.isArray(body.result?.tools)) return body;
-  const visible = tool => tools.has(tool?.name) || (job.live && tool?.name === recoveryTool);
+  const visible = tool => tools.has(tool?.name) || (job.live && liveReadTools.has(tool?.name));
   return { ...body, result: { ...body.result, tools: body.result.tools.filter(visible) } };
 }
 
@@ -124,7 +123,7 @@ export function relay(clientDigests, workerDigest, oauth, liveClientDigest) {
         let result;
         try {
           ({ body: result } = await read(request,
-            job.live && isRecovery(job.request) ? maxRecoveryBytes : maxBytes));
+            job.live && isLiveRead(job.request) ? maxLiveReadBytes : maxBytes));
         } catch (error) {
           rpcError(job.response, 502, job.request, 'Private GM backend returned an invalid or oversized response.');
           return send(response, error.status === 413 ? 413 : 400);
@@ -143,18 +142,18 @@ export function relay(clientDigests, workerDigest, oauth, liveClientDigest) {
         return send(response, 204);
       }
       const live = Boolean(liveClientDigest && authorized(request, [liveClientDigest]));
-      const { body: payload, bytes } = await read(request, live ? maxRecoveryBytes : maxBytes);
+      const { body: payload, bytes } = await read(request, live ? maxLiveReadBytes : maxBytes);
       if (payload?.jsonrpc !== '2.0' || !methods.has(payload.method)) {
         return rpcError(response, 400, payload, 'Unsupported MCP request.');
       }
-      const recovery = isRecovery(payload);
-      if (bytes > maxBytes && !recovery) {
+      const liveRead = isLiveRead(payload);
+      if (bytes > maxBytes && !liveRead) {
         return rpcError(response, 413, payload, 'This MCP request exceeds the ordinary request size limit.');
       }
       if (payload.method === 'tools/call') {
         const scope = payload.params?.arguments?.scope;
         const inLiveScope = scope === 'universe-2-readonly' && live;
-        const allowed = recovery ? inLiveScope
+        const allowed = liveRead ? inLiveScope
           : tools.has(payload.params?.name) && (scope === 'hosted-acceptance' || inLiveScope);
         if (!allowed) {
           return rpcError(response, 403, payload, 'This client is not authorized for the requested read-only scope.');
@@ -166,7 +165,7 @@ export function relay(clientDigests, workerDigest, oauth, liveClientDigest) {
       jobs.set(id, { id, response, request: payload, live,
         version: /^\d{4}-\d{2}-\d{2}$/.test(version) ? version : undefined });
       const timeout = setTimeout(() => rpcError(response, 504, payload, 'Private GM worker did not respond.'),
-        recovery ? 28_000 : 20_000);
+        liveRead ? 28_000 : 20_000);
       response.once('close', () => {
         clearTimeout(timeout);
         jobs.delete(id);
@@ -211,7 +210,7 @@ async function work() {
       try {
         const output = await fetch(backend, {
           method: 'POST', headers: upstreamHeaders, body: JSON.stringify(job.request),
-          redirect: 'error', signal: AbortSignal.timeout(isRecovery(job.request) ? 22_000 : 6_000),
+          redirect: 'error', signal: AbortSignal.timeout(isLiveRead(job.request) ? 22_000 : 6_000),
         });
         if (output.status === 202) result = { status: 202 };
         if (output.ok && output.headers.get('content-type')?.includes(json)) {
