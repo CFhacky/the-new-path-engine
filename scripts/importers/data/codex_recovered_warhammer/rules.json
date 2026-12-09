@@ -1544,6 +1544,12 @@
   ],
   "gap": "needs primitive: d100 attack test penalty against a stationary wearer (-30 Ballistic Skill)"
  },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Cartograph": {
+  "sha256": [
+   "f02121dad5e2192bf7aafe71307cc9d855c37b30820d229b26a3d90325afa7e5"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+5 Navigation (Surface) Tests, +10 at Good Craftsmanship)"
+ },
  "wh40krp_gear|Black Crusade — Core Rulebook|Cerebral Implants": {
   "sha256": [
    "a49a9270fb4a94aed9036f668d718ec8b20e8805525d95b8fee075815473fd39"
@@ -1556,11 +1562,47 @@
   ],
   "gap": "needs primitive: drug doses (self-injection as a Half Action)"
  },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Cranial Armour": {
+  "sha256": [
+   "f8eb09dea95ada2d3fb5e9c816f87903443da513df9817aca96e358248f007f7"
+  ],
+  "gap": "needs converter: implant Armour Points on one location (Head) added to worn armour, and Craftsmanship variants (Poor -1 Intelligence, Good -1 to head Critical Effects)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Cybernetic Senses": {
+  "sha256": [
+   "912215bf62da26ff7e58405c281a5c6c0881e5db09859147f35494e720097569"
+  ],
+  "gap": "needs converter: implant effect depends on Craftsmanship grade"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Demolition Charge": {
+  "sha256": [
+   "1f931cdf45ce0313d057f5725f0fc74eea1a7512640301ec9f30274a8e839243"
+  ],
+  "gap": "needs converter: demolition charge blast sized by the charge's weight (3d10 Explosive plus 1d10 per kg, 5 m radius per kg)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Explosive Collar & Controller": {
+  "sha256": [
+   "60a393e645ef39c65e6671721e409e2a972954eda1e11a11ee41151aefad585e"
+  ],
+  "gap": "needs primitive: remote-detonated collar (kills the wearer, 1d10 Explosive Damage within 3 m)"
+ },
  "wh40krp_gear|Black Crusade — Core Rulebook|Ferric Lure Implants": {
   "sha256": [
    "55c823238fed2adb76212dbdee2f283cbb1624593b328e9f3915605212eab976"
   ],
   "gap": "needs primitive: pull an unsecured metal object to hand at range (Willpower test, 20 m)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Filtration Plugs": {
+  "sha256": [
+   "fa8a6403d4ec21fd81d9da31e10a5000a43ffd0f9b9a3858091b5f781bf6215e"
+  ],
+  "gap": "needs primitive: d100 test modifier against one source (Toughness Tests against gas, +20)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Flesh Replenishment": {
+  "sha256": [
+   "b4a5253a4cfd9f17157537fafce087b6f66ac6d9fd48fb7fdd5e56cc73ce209d"
+  ],
+  "gap": "needs primitive: Fatigue levels (removed by a +10 Toughness Test drawing on a power source)"
  },
  "wh40krp_gear|Black Crusade — Core Rulebook|Grapnel & Line": {
   "sha256": [
@@ -1568,17 +1610,59 @@
   ],
   "gap": "needs primitive: damage die cap (Primitive X) (fires as a single-shot crossbow)"
  },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Grav Chute": {
+  "sha256": [
+   "2e650f92f716d8422ef073ce08794013fe2b72d1f2809472b844a2bfd761cd6c"
+  ],
+  "gap": "needs primitive: senses, climbing or non-combat movement (grav chute descent, a badly failed landing deals 1d10 I to the legs)"
+ },
  "wh40krp_gear|Black Crusade — Core Rulebook|Helmet Augmentations": {
   "sha256": [
    "647587c7f6be031300f1a1b8dc0c49169afa269526e63ad794a48501a8d3d742"
   ],
   "gap": "needs converter: bundle of other items' benefits (preysense goggles, rebreather, photo-visor, vox-caster, micro-bead) by Craftsmanship"
  },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Interface Port": {
+  "sha256": [
+   "5bca40eda58641c203a47c4a7fcfb8ecd793ac82857851c097eb53894f498a7a"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+10 Common Lore, Inquiry or Tech-Use Tests while connected)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Internal Reservoir": {
+  "sha256": [
+   "b83c8561a27cbb0db06dfcea61f5d994dcddd9e8fbf6e30fba21da47c3d9d6bf"
+  ],
+  "gap": "needs primitive: Fatigue levels (no Fatigue from Luminen Capacitors while charged)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Jump Pack": {
+  "sha256": [
+   "a12d1edd507a1c7ca7ed77ae3d74a331b35a8bd842fca6831ec1f1d83931bac3"
+  ],
+  "gap": "needs primitive: 40K Flyer (12) movement trait and jump movement (jump pack)"
+ },
  "wh40krp_gear|Black Crusade — Core Rulebook|Lascutter": {
   "sha256": [
    "be09d34c8cde5cb7a20782836e54469eff66304e07dad893585e8122f12f0aff"
   ],
   "gap": "needs primitive: attack only against stationary targets"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Maglev Coils": {
+  "sha256": [
+   "75757b33330dfc3e915c8a893351ba2221ab69fa0e373229151a786696a7ef69"
+  ],
+  "gap": "needs primitive: senses, climbing or non-combat movement (hover 20-30 cm and slowed falls (falling Damage 1d10+3 I))"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Manipulator Mechadendrite": {
+  "sha256": [
+   "8e6a589fb1cf3c073287aeefa269f3585df975d3029a4d03495dfec277bc5e89"
+  ],
+  "gap": "needs primitive: extra melee attack as a Reaction (manipulator mechadendrite 1d10+2 I), with +20 Strength Tests"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Mechanicus Assimilation": {
+  "sha256": [
+   "fa1ddbe1e8d4349e81d9b6ebf1c70bb976e9250c25e7aa28fbcac1a2195e9d1d"
+  ],
+  "gap": "needs primitive: Machine trait with Armour Points equal to the times the upgrade is taken"
  },
  "wh40krp_gear|Black Crusade — Core Rulebook|Medi-kit": {
   "sha256": [
@@ -1594,11 +1678,47 @@
    "advanced models give the bonus without the Medicae Skill (+3 kg, Rare)"
   ]
  },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Medicae/Torture Mechadendrite": {
+  "sha256": [
+   "41b7dee6793bb25c7d12921c635379ca93bd34f553ec844c77cb8df0206b2bed"
+  ],
+  "gap": "needs converter: one gear row with d100 test modifiers and an improvised weapon (+10 Medicae, chainscalpel 1d5 R), the recovered text stops mid-sentence"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Mind Impulse Unit (MIU)": {
+  "sha256": [
+   "c641a1ed3b25486514682af94242951d355612c7342c49eb95bc751a192c96dd"
+  ],
+  "gap": "needs converter: implant effect depends on Craftsmanship grade"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Multikey": {
+  "sha256": [
+   "21b1eb2a42c2dd14ed3d6581e41c69865356b7a67638aaea32e3cfd579b7fb8d"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+20 Security Tests to open locks)"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Nerve Induction Tines": {
+  "sha256": [
+   "40ff26a206efd1c7accccde6b0d44bbf5292ea2552d1a20c411111d2c69ccfeb"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+20 Interrogation or Charm Tests against a restrained subject)"
+ },
  "wh40krp_gear|Black Crusade — Core Rulebook|Null Rod": {
   "sha256": [
    "a88c03b1249cdade587c0dd708da7dedace2b53a386bc390715338e26338e4ec"
   ],
   "gap": "needs primitive: psychic power test penalty aura (2d10 m) and bonus to resist psychic powers"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Optical Mechadendrite": {
+  "sha256": [
+   "cb5655afe97961aada168527321df6b11e6a50755d0dbd04a94f8f04bc49a7b4"
+  ],
+  "gap": "needs primitive: darkness penalties ignored and +20 vision-based Perception at night, with +10 Perception-based Tests and a telescopic sight"
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Pheromone Generator": {
+  "sha256": [
+   "5b221b480c3a8a4ea13ad9e31118a95a73b19be0b9d4e807456fec91aed81d5a"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+10 Charm Tests, +20 in an enclosed area, on a Routine Willpower Test)"
  },
  "wh40krp_gear|Black Crusade — Core Rulebook|Promethium": {
   "sha256": [
@@ -1617,6 +1737,12 @@
    "ed87c17b6295e213576d78eb411b76ba557bf80b9fc1def261c641d36f984716"
   ],
   "gap": "needs primitive: area burst (4 m radius) of Energy Damage reduced by Willpower Bonus instead of TB and Armour"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Blood|Horn of Chaos": {
+  "sha256": [
+   "e7d4d9b9eafd9f28ab24d424a3480fe2a744ca3cf0c483c86064f18bfd413ef3"
+  ],
+  "gap": "needs primitive: Fatigue levels (Full Action horn, Opposed Difficult Willpower Test for foes sanctified against Chaos)"
  },
  "wh40krp_gear|Black Crusade — Tome of Blood|Skull Mask of Ang’grath": {
   "sha256": [
@@ -1654,17 +1780,47 @@
   ],
   "gap": "needs primitive: skill, utility or out-of-combat benefit (+20 Social Skill Tests, by the text's content)"
  },
+ "wh40krp_gear|Black Crusade — Tome of Excess|Cursewine": {
+  "sha256": [
+   "409c21a6560829f13e5b4ef9d2e1126adbf9d4e52399b1f8b9c9d1c5a425cb68"
+  ],
+  "gap": "needs primitive: drug side effect of 1d5 Energy Damage with Toxic (3) ignoring Armour, and a +30 bonus to performing a Curse"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Excess|Final Kiss": {
+  "sha256": [
+   "2d633a592cf247d884416a357986eb4f2b71fc9d348e9eef7cd78812d8f96244"
+  ],
+  "gap": "needs primitive: re-roll of failed Toughness Tests for half Toughness Bonus hours (drug)"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Excess|Glimmerdust": {
+  "sha256": [
+   "3030523be05bbcbabec91158606c3e6bad5fd720160418dea56247f51b7c4841"
+  ],
+  "gap": "needs primitive: Resistance (Psychic Powers) talent for Willpower Bonus hours (drug), with -30 Perception Tests"
+ },
  "wh40krp_gear|Black Crusade — Tome of Excess|Icon of Silence": {
   "sha256": [
    "b6cf23a301aad0f29cfd94860be4f74e2143e9ec1a8a89271da005f15ec479cd"
   ],
   "gap": "needs primitive: aura (WP Bonus x10 m) halving sonic Damage, with a Willpower test each turn against -10 to all Tests"
  },
+ "wh40krp_gear|Black Crusade — Tome of Excess|Manic": {
+  "sha256": [
+   "94e0820cac8a69a8655fc72889919cf7e05c90c74ff3c69ba6581e01389e017c"
+  ],
+  "gap": "needs primitive: immunity to Stunned and Pinning with Fatigue ignored for 3d10 minutes (drug), and +30 Willpower Tests"
+ },
  "wh40krp_gear|Black Crusade — Tome of Excess|Nightmare Choir": {
   "sha256": [
    "5cf0ac50b60986ad26217bb590a57ec836a926122e5d6c48c80fea86b757d6aa"
   ],
   "gap": "needs primitive: rolled-radius area (6d10 m) Willpower test, Stunned one Round per degree of failure"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Excess|Pendant of Slaanesh": {
+  "sha256": [
+   "7abec4aa51ac5c351ae522d149f664665af74aab6cf40c8f6baad454917a317b"
+  ],
+  "gap": "needs primitive: characteristic gain on taking Damage (+1d5 Agility each time, Fatigue after the fight)"
  },
  "wh40krp_gear|Black Crusade — Tome of Excess|Rapturous Standard": {
   "sha256": [
@@ -1703,11 +1859,23 @@
   ],
   "gap": "needs primitive: skill, utility or out-of-combat benefit (daemon-summoning ritual tests)"
  },
+ "wh40krp_gear|Black Crusade — Tome of Fate|Crown of Prospero": {
+  "sha256": [
+   "069095de773b961a72297b1717b56b705f9ed80328c7ddd6153d25b9c9795115"
+  ],
+  "gap": "needs primitive: percentile hit negation (Protection Rating 30, 60 against psychic attacks) with overload roll (01-05), and the Psychic Hood it counts as"
+ },
  "wh40krp_gear|Black Crusade — Tome of Fate|Glimmerstone": {
   "sha256": [
    "7d9e093b9e86db3abf6237ff5c2d95a8e3577158cd8060f9b1c135d5afcc2206"
   ],
   "gap": "needs primitive: thrown dust cloud (Smoke) with psychic test modifiers inside it"
+ },
+ "wh40krp_gear|Black Crusade — Tome of Fate|Golden Eye of Tzeentch": {
+  "sha256": [
+   "97a6dbce2bd82d3ce20bf22abbd572aedcb58045eb9ac5011b71507e9fd7170d"
+  ],
+  "gap": "needs primitive: d100 Evasion bonus scaled by degrees of success on a Willpower Test (+10 per degree, Free Action, until the next Turn)"
  },
  "wh40krp_gear|Black Crusade — Tome of Fate|Q’Sal Crystal Spire": {
   "sha256": [
@@ -1739,11 +1907,35 @@
   ],
   "gap": "needs primitive: 40K Roleplay talent or trait grant (Dark Sight), immunity to photon flash, re-roll of failed Perception Tests"
  },
+ "wh40krp_gear|Dark Heresy — Blood of Martyrs|Cilice": {
+  "sha256": [
+   "77c076d441ddd41bbc6ce91791c2e160262f59f43fae4a73ef065ec915aafcf9"
+  ],
+  "gap": "needs primitive: d100 test modifier against one source (Willpower Tests to resist Fear, Charm, Intimidation and social manipulation, +10)"
+ },
  "wh40krp_gear|Dark Heresy — Blood of Martyrs|Dialogous Staff": {
   "sha256": [
    "4c6c0a01577af4097d719b66751308dbe1451c414cb283eb33ce633ad496c522"
   ],
   "gap": "needs primitive: d100 Parry test modifier (counts as a Staff: Balanced)"
+ },
+ "wh40krp_gear|Dark Heresy — Blood of Martyrs|Hospitaller Medicae Tools": {
+  "sha256": [
+   "49f6d4d8cc14c22d911a9f0c63acc831edf0ca33a41d2a22cf8fc3b06744ff55"
+  ],
+  "gap": "needs primitive: limb amputation removing the limb's Critical effects and healing 1d5 Wounds (Hard Medicae Test)"
+ },
+ "wh40krp_gear|Dark Heresy — Blood of Martyrs|Liber Heresius": {
+  "sha256": [
+   "844a2b1cd57079fe2cd16835138dd231790f2214537ad04f572510a3a997eabd"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+20 Research Tests on Forbidden Lore (Cults, Heresy))"
+ },
+ "wh40krp_gear|Dark Heresy — Blood of Martyrs|Litanies of Faith": {
+  "sha256": [
+   "710843cf806efcab49fe011d30e266dcc3ae0a48a79286b6630cf39213babab1"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+20 Research Tests on Common Lore (Ecclesiarchy) and Scholastic Lore (Imperial Creed))"
  },
  "wh40krp_gear|Dark Heresy — Blood of Martyrs|Sarissa": {
   "sha256": [
@@ -1808,11 +2000,98 @@
   ],
   "gap": "needs converter: implant effect depends on Craftsmanship grade"
  },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Cybernetic Senses": {
+  "sha256": [
+   "ef046138ad06264e476c186958c9e932bca755d202013f65ed531fe2948a5152"
+  ],
+  "gap": "needs converter: implant effect depends on Craftsmanship grade"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|De-Tox": {
+  "sha256": [
+   "af2dd09331efdb5de1fa2151ee60464fa5bd7f536e0761d7955f260ab203d3f5"
+  ],
+  "gap": "needs primitive: ending every ongoing drug, toxin and gas effect (de-tox), with Stunned for 1d10 minus Toughness Bonus Rounds"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Demolition Charge": {
+  "sha256": [
+   "4e05a04f9268563544285dc8bbd128a517e037936ca48d6b99bf8eedd292f76e"
+  ],
+  "gap": "needs converter: demolition charge blast sized by the charge's weight (3d10 Explosive plus 2 per kg, 5 m radius per kg)"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Explosive collar": {
+  "sha256": [
+   "c19763a2c6d71e4efb28aebb3d59ed7db295a44a51e67f20e505f3d4e37dc541"
+  ],
+  "gap": "needs primitive: remote-detonated collar (kills the wearer, 1d10 Explosive Damage within 3 m)"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Filtration Plugs": {
+  "sha256": [
+   "1c499a56b0fe78ddcb6055b0d49748db15b8bdbcddd8c45865a3d8e1a5544272"
+  ],
+  "gap": "needs primitive: d100 test modifier against one source (Toughness Tests against gas, +20)"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Frenzon": {
+  "sha256": [
+   "9a546cf0306b33329871f26540ad7866e82070a060e27c3c03be3074d37669ee"
+  ],
+  "gap": "needs primitive: Frenzy talent and immunity to Fear for 1d10 minutes (drug)"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Infra-Red Goggles": {
+  "sha256": [
+   "b0f32b765508b5e61750d07dd23ac243aa2b3740ea9ba17a3ecd1417f2759da6"
+  ],
+  "gap": "needs primitive: darkness penalties ignored, and a d100 test modifier at night (+20 vision-based Perception)"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Manipulator Mechadendrite": {
+  "sha256": [
+   "df2470ef01f9cc6bf093332f64f71d913852dbec2efdf46ec0386f7adf8dc968"
+  ],
+  "gap": "needs converter: one gear row with a d100 test modifier and a weapon (+20 Strength Tests, club 1d5+2 I, Primitive)"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Medicae Mechadendrite": {
+  "sha256": [
+   "212c9246c8b39b90f693c16d44a85d5d7eab06a230c94adf6de11f5b85518332"
+  ],
+  "gap": "needs converter: one gear row with d100 test modifiers and an improvised weapon (+10 Medicae and Interrogation, chainscalpel 1d5 R)"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Medikit": {
+  "sha256": [
+   "b872eb5f224fb46cf6f9607f5fb3a8e66fe1a7680868ef94467422f197dc4a28"
+  ],
+  "tests": [
+   [
+    "test.medicae",
+    20
+   ]
+  ],
+  "omitted": [
+   "6 doses of stimm (a separate item)",
+   "the text runs on into the Obscura entry"
+  ]
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Mind Impulse Unit": {
+  "sha256": [
+   "6cabdfaebd74391754e4f229b95bc037fda40520d3cc0fe486c5fcb68592e35f"
+  ],
+  "gap": "needs converter: implant effect depends on Craftsmanship grade"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Multikey": {
+  "sha256": [
+   "472548a5efe1c19b3b5cd03af881579e1bb37912db2f510aad2fd15e439d7ffd"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+30 Security Tests to open locks)"
+ },
  "wh40krp_gear|Dark Heresy — Core Rulebook|Obscura": {
   "sha256": [
    "828aece419ba61df5be9b0202636813e81c5d38fd4fae455b6ff58be11c121f4"
   ],
   "gap": "needs primitive: hallucinogen grenade effects on the user in combat (given by another row)"
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Optical Mechadendrite": {
+  "sha256": [
+   "a66957c31e6bda9f1f1888f806d2c48e5aa7abc0b6b750495b51577b11958a4e"
+  ],
+  "gap": "needs primitive: darkness penalties ignored and +20 vision-based Perception at night, with +10 Perception-based Tests and a telescopic sight"
  },
  "wh40krp_gear|Dark Heresy — Core Rulebook|Screamers": {
   "sha256": [
@@ -1850,11 +2129,59 @@
   ],
   "gap": "needs primitive: Blood Loss condition (Medicae test difficulty)"
  },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Feral Healer’s Kit": {
+  "sha256": [
+   "2a77603c7967465d9990c77222f193bea23d92ea997b6467878c17fa98cc00a6"
+  ],
+  "gap": "source: no combat rule in the text (healer's kit contents only)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Feudal Healer’s Kit": {
+  "sha256": [
+   "c3a56f07818876675fca9ffca5c5ec794a864c0369b1332d8491cae7adfe27e3"
+  ],
+  "gap": "source: no combat rule in the text (healer's kit contents only)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Halo": {
+  "sha256": [
+   "a805f428fa7f6528e0af24ee746f98721042d335035cb62811cb12e0d893cb31"
+  ],
+  "gap": "needs primitive: d100 test modifier against one source (tests to resist Fear and Pinning, +10) with -10 Perception for 1d10 hours"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Hermetic Infusion": {
+  "sha256": [
+   "aa861487f7325c2d9baedb16b4ca388654603aeb9e17aa456a0fc4e950412150"
+  ],
+  "gap": "needs primitive: Die Hard talent and a d100 test modifier against toxins, disease and radiation (+10, Good: +20 and Regeneration)"
+ },
  "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Hyper-Density Penetrators": {
   "sha256": [
    "b98975dba5735d2f40a3be3e9494783518fe416648690688f6c8b9a9aae2be25"
   ],
   "gap": "needs primitive: ammunition modifying the loaded weapon's profile (half range, Pen +2, Tearing, knock-down test)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Isotropic Fuel Rods": {
+  "sha256": [
+   "8282021c2d122bee074d1285e3a80f2c5ec36a5134d33d47443194979a03b81d"
+  ],
+  "gap": "source: no combat rule in the text (power cell for settlements, the rest of the row is the Lathe Blade and Opus Machina entries)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Jump Pack": {
+  "sha256": [
+   "33e445bd8b0564e26484df9b1715743a7f6bb49fe81e7c9e58f32253e945516e"
+  ],
+  "gap": "needs primitive: 40K Flyer (12) movement trait and jump movement (jump pack)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Kick": {
+  "sha256": [
+   "b4f6ca67bf7bc02abbbbfbed7cd10628f323c2cd30f3f2498f755bc81c903bd2"
+  ],
+  "gap": "needs primitive: Fatigue levels (removes all, immunity for 2d10 Rounds, then 1d5 levels)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Lathe Blade": {
+  "sha256": [
+   "9495661ac7a0f0706ca7936bbd7be881148bbbcc7ce62f0af2d6f3cf283710f2"
+  ],
+  "gap": "needs converter: weapon upgrade applied to another weapon's profile (+2 Damage, +3 Pen, loses Primitive, +10 Weapon Skill Tests)"
  },
  "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Melta Gel": {
   "sha256": [
@@ -1867,6 +2194,30 @@
    "28fdbb454c1ef9864402bb688c53569ec27fe157141753c05c4d542bcf5fa6f4"
   ],
   "gap": "needs primitive: extra limb carrying a weapon (breacher)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Night Dust": {
+  "sha256": [
+   "c25932a957bc3b128d07f62245fbac1f9821835741872b26e9c02477324feaff"
+  ],
+  "gap": "needs primitive: drug imposing -20 on all Tests, then sleep and Insanity Points"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Ocular Catechizer": {
+  "sha256": [
+   "a672044c2f766d4e3cc9bc337434cf4d79d82daddfd3fbd1d2ccc67975bd22d4"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+10 Literacy, Lore and Search Tests on close examination)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Poi-Savant": {
+  "sha256": [
+   "361b1c37f125251ee37ed33020ec0f4af55fd1f7de78a26ee2937a378fc19148"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (Routine Tech-Use Test to find toxins in food)"
+ },
+ "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Polygum": {
+  "sha256": [
+   "8ad668c50dacac37605d9fbdd84f0bc941d8bbeaa530b97cd152c6f5e9cb087b"
+  ],
+  "gap": "needs primitive: Blood Loss (d100 critical effect) staunched without a Test"
  },
  "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Sleep Dust": {
   "sha256": [
@@ -1899,6 +2250,25 @@
    "visions (GM)"
   ],
   "repair": "export text cut by an OCR sidebar; rule read from the book OCR (Inquisitor's Handbook p.132)"
+ },
+ "wh40krp_gear|Dark Heresy — The Radical's Handbook|Immateria Ward": {
+  "sha256": [
+   "ef92f44a7c7f3bcfc888b7f1950c9a261d5629b0ddc936901dd0b6a0a5077734"
+  ],
+  "gap": "needs primitive: damage reduction against one source (blocks 6 Damage from a psychic power, +6 Armour Points on its location against daemonic attacks, force weapons and warp energy), and Corruption Points blocked",
+  "repair": "export text omits the ward's rule box, rule read from the book PDF (Radical's Handbook, Protections of an immateria ward)"
+ },
+ "wh40krp_gear|Dark Heresy — The Radical's Handbook|Intrusion Spirit": {
+  "sha256": [
+   "e6f15edcaf4f2ee603e0f26301ba53a5daee086496e57933929b342c75a2c294"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (one-time +30 Security or Tech-Use Test against a lock or security system)"
+ },
+ "wh40krp_gear|Dark Heresy — The Radical's Handbook|Ork Pulsa-Mine": {
+  "sha256": [
+   "b434d1881aa637e6badf3f7a403e4f9e5d2d3d5baab3e17d5423c8a0a59fce83"
+  ],
+  "gap": "needs primitive: repeating blast (1d10 Energy, Blast (10), Unstable, pulsing every 1d10 Rounds until a 91+ on d100) with knockdown"
  },
  "wh40krp_gear|Deathwatch — Core Rulebook|Astartes Harness": {
   "sha256": [
@@ -1942,11 +2312,61 @@
   ],
   "gap": "needs primitive: d100 test modifier against one source (Toughness Tests against airborne toxins and gas weapons, +20)"
  },
+ "wh40krp_gear|Deathwatch — Core Rulebook|Combi Tool": {
+  "sha256": [
+   "e906d039184e3c9f84b20009dfc6351d15e8928a24dbda4d0a6fec3ac1fcc892"
+  ],
+  "tests": [
+   [
+    "test.tech_use",
+    10
+   ]
+  ],
+  "omitted": [
+   "the text runs on into the data-slate entry (no fight rule)"
+  ]
+ },
+ "wh40krp_gear|Deathwatch — Core Rulebook|Cybernetic Senses": {
+  "sha256": [
+   "bd19cb8358eb1e4b7b3d1a2adca1f5332b04c9ff7d353b520f990df9ecbea58d"
+  ],
+  "gap": "needs converter: implant effect depends on Craftsmanship grade"
+ },
  "wh40krp_gear|Deathwatch — Core Rulebook|De-Tox": {
   "sha256": [
    "50ff46af0849b13aa33c3770ceb50c4cde1c4bf3ca7e5a83c64d01070b20c6b5"
   ],
   "gap": "needs primitive: ends ongoing drug, toxin and gas effects, then immunity to them for 1d10 Rounds"
+ },
+ "wh40krp_gear|Deathwatch — Core Rulebook|Deadlock (Toxin)": {
+  "sha256": [
+   "7916a0d049472899f8f30551dabfa48dc324079a33646b1f51fe95ff2952f513"
+  ],
+  "gap": "needs primitive: toxin (Difficult Toughness Test or 1d10 Strength Damage plus 1d10 per degree of failure, paralysed at 0 Strength)"
+ },
+ "wh40krp_gear|Deathwatch — Core Rulebook|Delay Agent (Toxin)": {
+  "sha256": [
+   "157b418b2335ca18111e8455e80b5fcc4f07e20fc4c015974d9e75fec94d1b6f"
+  ],
+  "gap": "source: no combat rule in the text (delay agent postpones a drug or toxin by 1d5 hours)"
+ },
+ "wh40krp_gear|Deathwatch — Core Rulebook|Dilation Field": {
+  "sha256": [
+   "a1788fc09a2f1e40b10bcce5d8645f3e9164f349a8f2349b2c41f1c4c2a4207b"
+  ],
+  "gap": "needs primitive: Unnatural Agility and Unnatural Speed traits for 1d10 Rounds (dilation field), with -10 WS and BS on the first and last Turn"
+ },
+ "wh40krp_gear|Deathwatch — Core Rulebook|Multikey": {
+  "sha256": [
+   "1bcb9716d7b5a6fba4a322f6c162e31f2fd619c73763330d870d6b88a5c458aa"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+30 Security Tests to open locks)"
+ },
+ "wh40krp_gear|Deathwatch — Core Rulebook|Narthecium": {
+  "sha256": [
+   "15c0b94f85ab5f9f34fee733fca3494d3744f64e7918803f9a51daf41e2a30ad"
+  ],
+  "gap": "needs primitive: Wounds healing on the d100 sheet (first aid doubled, Lightly Damaged threshold 3 x Toughness Bonus)"
  },
  "wh40krp_gear|Deathwatch — First Founding|Astartes Omni-Tool": {
   "sha256": [
@@ -2000,6 +2420,12 @@
    "counts as a Narthecium (Deathwatch core p.173: Medicae and healing, outside the fight engine)",
    "+5 Renown for harvesting gene-seed"
   ]
+ },
+ "wh40krp_gear|Deathwatch — First Founding|Pain Glove": {
+  "sha256": [
+   "5c1671c1a87b18f2e79fd88d7bbbcecb8daa03eb8eb3f9a81421974cbb09c9d6"
+  ],
+  "gap": "source: no combat rule in the text (downtime removal of Insanity and Corruption Points)"
  },
  "wh40krp_gear|Only War — Core Rulebook|Accordion Wire": {
   "sha256": [
@@ -2087,11 +2513,29 @@
   ],
   "gap": "needs primitive: d100 test modifier against one source (Toughness Tests against airborne toxins and gas weapons, +20)"
  },
+ "wh40krp_gear|Only War — Core Rulebook|Chameleoline Cloak": {
+  "sha256": [
+   "fc62b5c4706c8bb63ac1052482b4f9e8eb529a8a3b6a29f90770ddda448def7d"
+  ],
+  "gap": "needs primitive: d100 attack test penalty against a stationary wearer (-30 Ballistic Skill)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Clip/Drop Harness": {
+  "sha256": [
+   "2156057f51b9e6a7d03b961f5bd8b287efdc093375080b757331c6cf31314296"
+  ],
+  "gap": "needs primitive: senses, climbing or non-combat movement (+30 Climb Tests descending a vertical surface, cannot fall on a failure)"
+ },
  "wh40krp_gear|Only War — Core Rulebook|Cranial Armour": {
   "sha256": [
    "c2fe3f3b9426ee991d8d4da0cbf95b5c2d4563d6aa499997e4977c8cfaefb638"
   ],
   "gap": "needs converter: implant Armour Points on one location (Head) added to worn armour"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Cybernetic Senses": {
+  "sha256": [
+   "dbac33b36789ba6e801eb2680dfcf315712a28a1eec7b6ff331bf19b6969fc77"
+  ],
+  "gap": "needs converter: implant effect depends on Craftsmanship grade"
  },
  "wh40krp_gear|Only War — Core Rulebook|De-Tox": {
   "sha256": [
@@ -2105,11 +2549,65 @@
   ],
   "gap": "needs primitive: d100 test modifier against one source (Toughness Tests against sonic and Concussive effects)"
  },
+ "wh40krp_gear|Only War — Core Rulebook|Demolition Charge": {
+  "sha256": [
+   "b6c87f2e6ee59b89edf4373b15f79f37571330a49dca794266f4953e5febc453"
+  ],
+  "gap": "needs converter: demolition charge blast sized by the charge's weight (3d10 Explosive plus 2 per kg, 5 m radius per kg)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Diagnostor": {
+  "sha256": [
+   "fae1d44ab7e89f38722927f9ba0269915d4db2ddec9fb5199d8988eeac6caa34"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+20 Medicae or Perception Tests to diagnose an ailment)"
+ },
  "wh40krp_gear|Only War — Core Rulebook|Ferric Lure Implants": {
   "sha256": [
    "ea5ddc03052d81f0a5f200f24ecbd49def6a6778dce07777837e6f1cc34f59a1"
   ],
   "gap": "needs primitive: pull an unsecured metal object to hand at range (Willpower test, 20 m)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Field Suture": {
+  "sha256": [
+   "50653574d9ca9ee4f343296b51bc038e51f7791d2e9f8a2a9359ad206d2ccd27"
+  ],
+  "gap": "needs primitive: Blood Loss (d100 critical effect) and the Medicae Test to staunch it (+30)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Filtration Plugs": {
+  "sha256": [
+   "ccdde9f05e5f026b917c9075bd494c40c54afcef010fda1af53b1f23d9883509"
+  ],
+  "gap": "needs primitive: d100 test modifier against one source (Toughness Tests against gas, +20)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Frenzon": {
+  "sha256": [
+   "b95b4e917f8d210852daa786e178f45e9c529dd05a2105ce91dbb8c4fc9d5f2f"
+  ],
+  "gap": "needs primitive: Frenzy talent and immunity to Fear for 1d10 minutes (drug)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Grav Chute": {
+  "sha256": [
+   "df0a2fcb7978a45a5565e465b0bc52190308984e49cb1d97bc212e142ce2d7e5"
+  ],
+  "gap": "needs primitive: senses, climbing or non-combat movement (grav chute safe descent, a failed Test counts as a fall of 2 m per degree of failure)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Hand-Held Targeter": {
+  "sha256": [
+   "b49811ca67b998185b30799216f44ec577a9ff3ea3a53b78ffe29455da940c12"
+  ],
+  "gap": "needs primitive: d100 attack bonus granted to another character (Half Action, +20 Ballistic Skill with an Indirect weapon)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Interface Port": {
+  "sha256": [
+   "9fdec878858e3657fc5eec2daf8993ba7b7065360170b8efed6ab063ef87513c"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+10 Common Lore, Inquiry or Tech-Use Tests while connected)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Internal Reservoir": {
+  "sha256": [
+   "6ebc86c8f3d2c8fc2a074cc9dc0881496a3eae92310181bb67c076921c25d630"
+  ],
+  "gap": "needs primitive: Fatigue levels (no Fatigue from Luminen Capacitors while charged)"
  },
  "wh40krp_gear|Only War — Core Rulebook|Lascutter": {
   "sha256": [
@@ -2123,11 +2621,65 @@
   ],
   "gap": "needs primitive: extra ranged attack as a Free Action (linked weapon)"
  },
+ "wh40krp_gear|Only War — Core Rulebook|Maglev Coils": {
+  "sha256": [
+   "652527dbee9e3dd07deb875bab7b1ba02fa660cbeda0777da3e28b5b896e2d3f"
+  ],
+  "gap": "needs primitive: senses, climbing or non-combat movement (hover 20-30 cm and slowed falls (falling Damage 1d10+3 I))"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Manipulator Mechadendrite": {
+  "sha256": [
+   "3d4aabd1d186fc838671a58f2add40c912001a9e9b9ab9209b2bec5abb3b8cbc"
+  ],
+  "gap": "needs primitive: extra melee attack as a Reaction (manipulator mechadendrite 1d10+2 I), with +20 Strength Tests"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Mantrap": {
+  "sha256": [
+   "c340f65da05ed6fa1f497092b767211ebbc900a2acda9285005fb9cb419dfbe3"
+  ],
+  "gap": "needs converter: placed trap (area entry trigger: 1d10 Rending Damage and Immobilised, Difficult Strength Test to escape)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Medicae Mechadendrite": {
+  "sha256": [
+   "3f80958dee6a229008aced6a6593a6d855ee79ffec59f8c2dc1a4dddf06f2d2e"
+  ],
+  "gap": "needs converter: one gear row with d100 test modifiers and an improvised weapon (+10 Medicae and Interrogation, chainscalpel 1d5 R)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Memorance Implant": {
+  "sha256": [
+   "0993f18c5b3418aa3ec1e979307bf01eeedc1e8a29eebda164e4aa374cf188b3"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+10 Trade (Remembrancer) and leveraged social Tests, Total Recall talent)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Mind Impulse Unit": {
+  "sha256": [
+   "d664fbbeb2b5c2301b9c72dd8afcfb87d2b3d6cfe13d116ccb441229a6a3962a"
+  ],
+  "gap": "needs converter: implant effect depends on Craftsmanship grade"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Multikey": {
+  "sha256": [
+   "09dc6c8cf8d80c961ed5dc849adccbcccfa748e6f09b925eb73a4003bb8e9e68"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+30 Security Tests to open locks)"
+ },
  "wh40krp_gear|Only War — Core Rulebook|Obscura": {
   "sha256": [
    "5ed498fda825a72aff6b9ae059f1d12b984ac2db648358a8e1c818b586bef9f7"
   ],
   "gap": "needs primitive: hallucinogen grenade effects on the user in combat (given by another row)"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Optical Mechadendrite": {
+  "sha256": [
+   "a996b462968567a9f2c82566eb8e831e753ac590421b57f3df2ec7f5a170808a"
+  ],
+  "gap": "needs primitive: darkness penalties ignored and +20 vision-based Perception at night, with +10 Perception-based Tests and a telescopic sight"
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Photo-Visors/Contacts": {
+  "sha256": [
+   "584c5dee57ba91d799065a482bc785b1e3ffc5bc05fab2bc6b9f2fd936ebd9ce"
+  ],
+  "gap": "needs primitive: Dark Sight trait (Good Craftsmanship: immune to photon flash grenades)"
  },
  "wh40krp_gear|Only War — Core Rulebook|Recoil Gloves": {
   "sha256": [
@@ -2152,6 +2704,12 @@
    "3f21c3adef6b2eb0b1f1b3a7648d3eaddf11ae65e44c177094352cfc4d79bc41"
   ],
   "gap": "needs primitive: Unnatural Strength trait"
+ },
+ "wh40krp_gear|Only War — Hammer of the Emperor|Explosive Collar": {
+  "sha256": [
+   "4be602d22bb4ce76a3d7321fc61fe3bb6b0e2f9c956a5bd101e9c33cab0652d1"
+  ],
+  "gap": "needs primitive: remote-detonated collar (kills the wearer, 1d10 Explosive Damage within 3 m)"
  },
  "wh40krp_gear|Only War — Hammer of the Emperor|Narthecium": {
   "sha256": [
@@ -2232,6 +2790,12 @@
   ],
   "gap": "needs primitive: ranged attacks against a stationary wearer count one range bracket further (cameleoline)"
  },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Clip Harness/Drop Harness": {
+  "sha256": [
+   "84193504a11b7e67c8cd746abf4d2dc4051e2a8fefb199f4b3942e78919d3f2f"
+  ],
+  "gap": "needs primitive: senses, climbing or non-combat movement (+30 Climb Tests descending a vertical surface, cannot fall on a failure)"
+ },
  "wh40krp_gear|Rogue Trader — Core Rulebook|Cortex Implants": {
   "sha256": [
    "f00d8b8628a5e06b8078fda437ef45f46a998429478a962f610ca97ab9958150"
@@ -2243,6 +2807,36 @@
    "71f6263e10e2e4527cff4dc72fec23d5e90857ac7c15161ab20aff36e38ea1fa"
   ],
   "gap": "needs converter: implant Armour Points on one location (Head) added to worn armour"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|De-tox": {
+  "sha256": [
+   "a0f56ad801390d5c53eda9bc21922abaa5ba3770e897869287d696ffbe5fd71a"
+  ],
+  "gap": "needs primitive: ending every ongoing drug, toxin and gas effect (de-tox), with Stunned for 1d10 minus Toughness Bonus Rounds"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Demolition Charge": {
+  "sha256": [
+   "153aa4c6ade6949b3dec6634677046308762a1216c903700ce9e26083b14f4a6"
+  ],
+  "gap": "needs converter: demolition charge blast sized by the charge's weight (3d10 Explosive plus 2 per kg, 5 m radius per kg)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Diagnostor": {
+  "sha256": [
+   "804f26d21d82aefb7486128c15ebba0e26c08f448e30d0462b2c1c242af9ace0"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+20 Medicae or Perception Tests to diagnose an ailment)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Filtration Plugs": {
+  "sha256": [
+   "77c49efb9083bfbff7c2102e3300790008c7f4ddfea4a28a84ddaaa2736dedc0"
+  ],
+  "gap": "needs primitive: d100 test modifier against one source (Toughness Tests against gas, +20)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Frenzon": {
+  "sha256": [
+   "c4d19707e5da166bdb9c0665dc10e338e0c0611a40565937941635ff911d7ccf"
+  ],
+  "gap": "needs primitive: Frenzy talent and immunity to Fear for 1d10 minutes (drug)"
  },
  "wh40krp_gear|Rogue Trader — Core Rulebook|Grapplehawk": {
   "sha256": [
@@ -2256,11 +2850,97 @@
   ],
   "gap": "needs primitive: extra ranged attack as a Free Action (linked weapon)"
  },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Manipulator Mechadendrite": {
+  "sha256": [
+   "6da74ca5849c184164c27a3dea58151b1d7b61eb5618bbfbaf1abe6d9f6bb836"
+  ],
+  "gap": "needs converter: one gear row with a d100 test modifier and a weapon (+20 Strength Tests, club 1d5+2 I, Primitive)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Medicae Mechadendrite": {
+  "sha256": [
+   "d59b3d756a7627884ca420f2ddd8c8d1abf8399344598ff8c7aeed178656f4fb"
+  ],
+  "gap": "needs converter: one gear row with d100 test modifiers and an improvised weapon (+10 Medicae and Interrogation, chainscalpel 1d5 R)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Medikit": {
+  "sha256": [
+   "3d2fe959f7c9c28fa1b464eacd28474aebb9215a2aa447d1fb1aec0274024e61"
+  ],
+  "tests": [
+   [
+    "test.medicae",
+    20
+   ]
+  ],
+  "repair": "export text holds the Medikit (Advanced) entry, the Medikit's own rule (+20 Medicae with a medikit at hand) read from the book PDF (Rogue Trader core, Drugs and Consumables)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Medikit (Advanced)": {
+  "sha256": [
+   "f29762e922266a4dfdd1226a9cbae84fd4caa4cf12c062b2282c8e222d8601a0"
+  ],
+  "tests": [
+   [
+    "test.medicae",
+    20
+   ]
+  ],
+  "omitted": [
+   "Medicae may be used untrained (as a Basic Skill)"
+  ]
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Mefonte’s Orthodoxy": {
+  "sha256": [
+   "5b11dae25ab8f98b87991fa781f16dd2cce4988f9c7830e14e78b1fb2074e474"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+10 Charm Tests in religious oratory to an Imperial audience)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Memorance Implant": {
+  "sha256": [
+   "c1db6cd3d47c1cc3f8123b5786bcb52a794edbcb2bb7b206932b2acbce77f068"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+10 Trade (Remembrancer) and leveraged social Tests, Total Recall talent)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Mind Impulse Unit": {
+  "sha256": [
+   "a29db5ff46cd771050bffabd8a80cf1a913b73981258c348ab18a29ec7a02747"
+  ],
+  "gap": "needs converter: implant effect depends on Craftsmanship grade"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Multikey": {
+  "sha256": [
+   "8b2630d89194f77ae32964ccb9f9b2529c34f79ac6a7720ea20c80ebde926c1c"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (+30 Security Tests to open locks)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Navis Prima": {
+  "sha256": [
+   "d81970034d77bf1f3ccef9c645667eb3e9c2600a568e8a22c44fd0a831edaf1b"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (Good Craftsmanship +10 Navigation (Stellar or Warp) Tests, Best +20)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Night Cloak": {
+  "sha256": [
+   "bd73a5397d8ec40d49b90d0eac792846df7cc9a34c7af58b28264cf986505a19"
+  ],
+  "gap": "needs primitive: d100 test modifier in darkness (+30 Concealment) and Fatigue levels (Toughness Test per hour of exertion)"
+ },
  "wh40krp_gear|Rogue Trader — Core Rulebook|Obscura": {
   "sha256": [
    "7ae1a530a83acb8082c1d55ce7b543230a11a8f4bc55c5a15ac4ca0b07d58754"
   ],
   "gap": "needs primitive: hallucinogen grenade effects on the user in combat (given by another row)"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Optical Mechadendrite": {
+  "sha256": [
+   "4fbdb2228ab9af01f89dd561c88748c36f6f19ee3774d2a6a8ab30959569f600"
+  ],
+  "gap": "needs primitive: darkness penalties ignored and +20 vision-based Perception at night, with +10 Perception-based Tests and a telescopic sight"
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Photo-visors/Photo-contacts": {
+  "sha256": [
+   "43108b4d5bfe4a5e993f0c6bfefe00f6955c5143b1ae61893924d91ffb9888e9"
+  ],
+  "gap": "needs primitive: Dark Sight trait (Good Craftsmanship: immune to photon flash grenades)"
  },
  "wh40krp_gear|Rogue Trader — Core Rulebook|Recoil Gloves": {
   "sha256": [
@@ -2304,12 +2984,42 @@
   ],
   "gap": "needs primitive: poison (Difficult Toughness Test or 1d5 Strength and Toughness Damage, more per degree of failure)"
  },
+ "wh40krp_gear|Rogue Trader — Hostile Acquisitions|Eldar Grav-platform": {
+  "sha256": [
+   "55a89d365e76e28eb10809f5f6081342054d0242d7f9babd0f939cbbf403a21e"
+  ],
+  "gap": "needs primitive: weapon platform (mounted heavy weapon always braced, moves 6 m as a Half Action, 15 AP)"
+ },
+ "wh40krp_gear|Rogue Trader — Hostile Acquisitions|Elseways Charts": {
+  "sha256": [
+   "53c5b7918d8104fc96f1dda0e2af08945f2545fec2c68734c695ee8ea93a23cd"
+  ],
+  "gap": "needs primitive: skill, utility or out-of-combat benefit (Navigation (Warp) by a Forbidden Lore (Warp) Test)"
+ },
  "wh40krp_gear|Rogue Trader — Hostile Acquisitions|Geist": {
   "sha256": [
    "17797743cf4273afd6a0621dcd1ce4cd5c360027aec0cd70548ee37724975f47"
   ],
   "gap": "needs primitive: Psy Rating increase (+2 for 1d5+1 minutes) and Psychic Phenomena roll modifier",
   "repair": "export text cut by OCR page furniture; rule read from the book PDF (Hostile Acquisitions p.68)"
+ },
+ "wh40krp_gear|Rogue Trader — Hostile Acquisitions|Glimmer": {
+  "sha256": [
+   "c1da203b5575a1ebc21f87e0d3ccaae5057184114a0dec8c5c8fd31323ecd5aa"
+  ],
+  "gap": "needs primitive: drug imposing -1d10 Perception and Willpower, with a Toughness Test against unconsciousness"
+ },
+ "wh40krp_gear|Rogue Trader — Hostile Acquisitions|Haze": {
+  "sha256": [
+   "08e9ad30773d6501f48d9bdf845351670638c6093752685da7d6a1fbd5ca34ac"
+  ],
+  "gap": "needs primitive: characteristic Damage from a drug (1d5 Intelligence, Perception and Willpower)"
+ },
+ "wh40krp_gear|Rogue Trader — Hostile Acquisitions|Interkeratic Implants": {
+  "sha256": [
+   "ad9a4fb1837a54e6d5afa5e3be5519df1bb3e08e27e0012502bbcf4f636b178d"
+  ],
+  "gap": "needs primitive: Dark Sight trait and immunity to photon flash grenades"
  },
  "wh40krp_gear|Rogue Trader — Hostile Acquisitions|Prognosticator": {
   "sha256": [
