@@ -62,7 +62,7 @@ fn extra(op: &str) -> &'static [&'static str] {
             "damage_kind", "nonlethal_packets", "point_blank", "shoot_into_melee", "precise_shot", "deflectable",
             "ranged", "paid_slot", "extra_slots", "deceptive", "check_bonus", "nightmare", "scale", "fury",
             "on_hit", "touch", "confirm", "once", "requires_limb", "pen", "primitive", "drop_lowest", "overcomes",
-            "enhancement", "armor_divisor", "aligned_dice",
+            "enhancement", "armor_divisor", "aligned_dice", "extra_dice",
         ],
         "check" => &["modifier", "effects"],
         "test" => &["stat", "modifier", "kind", "dos", "effects", "fail", "degrees", "fail_degrees", "opposed", "fail_on"],
@@ -630,6 +630,30 @@ fn aligned_dice(e: &J, list: &J) -> R<()> {
     )
 }
 
+/// abilities.validate_extra_dice.
+fn extra_dice(e: &J, list: &J) -> R<()> {
+    const EXTRA_FLAGS: [&str; 3] = ["living", "per_multiplier", "drain"];
+    let entries = match list {
+        J::Arr(v) if !v.is_empty() => v,
+        _ => return Err(Stop::Error("extra_dice is a non-empty list".into())),
+    };
+    for x in entries {
+        let ok = matches!(x, J::Obj(_))
+            && x.has("value")
+            && keys(x).iter().all(|k| *k == "value" || EXTRA_FLAGS.contains(k))
+            && EXTRA_FLAGS.iter().all(|k| x.get(k).map_or(true, is_true))
+            && x.get("value").and_then(J::as_str).and_then(dice).is_some_and(|(_, modifier)| {
+                // per_multiplier dice carry no modifier.
+                !(x.has("per_multiplier") && modifier.is_some())
+            });
+        require(ok, "invalid extra dice")?;
+    }
+    require(
+        !e.has("ray_cl") && !e.has("damage_kind") && !e.has("check_bonus"),
+        "extra dice join weapon damage; this profile has none",
+    )
+}
+
 /// abilities.modifier_stat for a text stat.
 fn modifier_stat(stat: &str) -> bool {
     crate::turn::modifier_stat(stat)
@@ -744,6 +768,9 @@ fn profile(e: &J, pools: &J, depth: usize) -> R<()> {
     }
     if let Some(dice) = e.get("aligned_dice") {
         aligned_dice(e, dice)?;
+    }
+    if let Some(dice) = e.get("extra_dice") {
+        extra_dice(e, dice)?;
     }
     if let Some(d) = e.get("armor_divisor") {
         // abilities.ARMOR_DIVISORS: a whole divisor above 1, or 0.5, 0.2, 0.1.

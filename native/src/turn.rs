@@ -78,6 +78,14 @@ const ALIGNMENTS: &[&str] = &[
     "lawful_good", "neutral_good", "chaotic_good", "lawful_neutral", "true_neutral",
     "chaotic_neutral", "lawful_evil", "neutral_evil", "chaotic_evil", "unaligned",
 ];
+/// abilities.EXTRA_FLAGS.
+const EXTRA_FLAGS: &[&str] = &["living", "per_multiplier", "drain"];
+
+/// abilities.living: not undead and not a construct (no type: living).
+fn living(card: &Value) -> bool {
+    card.get("type").map_or(true, |t| !matches!(t["type"].as_str(), Some("undead" | "construct")))
+}
+
 /// abilities.DICE: "NdS" with an optional "+M" or "-M".
 fn plain_dice(text: &str) -> bool {
     let digits = |t: &str, lo: usize, hi: usize, first_nonzero: bool| {
@@ -365,7 +373,7 @@ const PRECISION_WHEN: &str = "denied_or_flanked";
 const PROFILE_KEYS: &[&str] = &[
     "best_pair", "deceptive", "bypass_electric", "check_bonus", "close_range", "confirm", "contact", "declare",
     "extra_slots", "fatigue_exempt", "flurry_slots", "offsets", "point_blank", "precision", "precision_when", "primary",
-    "requires_limb", "riders", "crit_riders", "aligned_dice", "scale", "paid_slot", "on_hit", "once", "deflectable",
+    "requires_limb", "riders", "crit_riders", "aligned_dice", "extra_dice", "scale", "paid_slot", "on_hit", "once", "deflectable",
     "only", "except", "by_type", "spell",
     "op",
     "accuracy",
@@ -3439,6 +3447,25 @@ impl Turn {
                 || !e.get("armor_divisor").map_or(true, valid_divisor)
             {
                 return unsupported(format!("DR bypass fields on {name}"));
+            }
+            // abilities.validate_extra_dice (EXTRA_DICE).
+            if let Some(dice) = e.get("extra_dice") {
+                let ok = dice.as_array().is_some_and(|l| {
+                    !l.is_empty()
+                        && l.iter().all(|x| {
+                            x.as_object().is_some_and(|x| {
+                                let per = x.contains_key("per_multiplier");
+                                x.get("value").and_then(Value::as_str).is_some_and(|v| {
+                                    plain_dice(v) && !(per && v.contains(['+', '-']))
+                                }) && x.iter().all(|(k, v)| {
+                                    k == "value" || (EXTRA_FLAGS.contains(&k.as_str()) && v == &json!(true))
+                                })
+                            })
+                        })
+                }) && !e.contains_key("ray_cl") && !e.contains_key("damage_kind") && !e.contains_key("check_bonus");
+                if !ok {
+                    return unsupported(format!("extra dice on {name}"));
+                }
             }
             // abilities.validate_aligned_dice (ALIGNED_DICE).
             if let Some(dice) = e.get("aligned_dice") {
@@ -10238,12 +10265,47 @@ impl Turn {
                     extra += raw;
                 }
             }
-            if !aligned_rolls.is_empty() {
+            // abilities EXTRA_DICE: untyped dice after the aligned ones.
+            let extras: Vec<Value> = e
+                .get("extra_dice")
+                .and_then(Value::as_array)
+                .into_iter()
+                .flatten()
+                .filter(|x| x.get("living") != Some(&json!(true)) || living(&card))
+                .cloned()
+                .collect();
+            let mut extra_rolls = Vec::new();
+            for d in &extras {
+                let mut value = d["value"].as_str().unwrap_or("").to_string();
+                if d.get("per_multiplier") == Some(&json!(true)) {
+                    if !confirmed {
+                        continue;
+                    }
+                    let multiplier = e.get("multiplier").and_then(Value::as_i64).unwrap_or(2);
+                    let Some((n, sides)) = value.split_once('d') else { return unsupported("extra dice") };
+                    let Ok(n) = n.parse::<i64>() else { return unsupported("extra dice") };
+                    value = format!("{}d{}", n * (multiplier - 1), sides);
+                }
+                let raw = self.roll(&value)?;
+                let mut rolled = Map::new();
+                for k in EXTRA_FLAGS {
+                    if d.get(*k) == Some(&json!(true)) {
+                        rolled.insert((*k).into(), json!(true));
+                    }
+                }
+                rolled.insert("value".into(), json!(value));
+                rolled.insert("raw".into(), json!(raw));
+                extra_rolls.push(Value::Object(rolled));
+                extra += raw;
+            }
+            let mut extra_applied = 0;
+            if !aligned_rolls.is_empty() || !extras.is_empty() {
                 let left = (dr - armor["dr_applied"].as_i64().unwrap_or(0)).max(0);
                 let extra_dr = if ignores_armor { 0 } else { extra.min(left) };
                 let applied = if immune_base { 0 } else { extra - extra_dr };
                 x.insert("extra_weapon_damage".into(), json!({"raw": extra, "applied": applied}));
                 packet += applied;
+                extra_applied = applied;
             }
             if let Some(kind) = e.get("damage_kind").and_then(Value::as_str) {
                 let resistance = if self.mod_sum(j, "sovereignty") != 0 && kind != "force" {
@@ -10353,6 +10415,23 @@ impl Turn {
             }
             if !aligned_rolls.is_empty() {
                 x.insert("aligned_dice".into(), json!(aligned_rolls));
+            }
+            if !extra_rolls.is_empty() {
+                let drained: i64 = extra_rolls
+                    .iter()
+                    .filter(|r| r.get("drain") == Some(&json!(true)))
+                    .map(|r| r["raw"].as_i64().unwrap_or(0))
+                    .sum();
+                x.insert("extra_dice".into(), json!(extra_rolls));
+                let healed = drained.min(extra_applied);
+                if healed != 0 {
+                    let out = self.op(
+                        "heal",
+                        json!({"hp": self.ni(i, "hp"), "max_hp": self.ni(i, "max_hp"), "value": healed, "pool": Value::Null}),
+                    )?;
+                    self.set_nat(i, "hp", out[0].clone());
+                    x.insert("drained".into(), json!(healed));
+                }
             }
             if (confirmed || hp <= 0) && !crit_immune && !(immune_base && packet == 0) {
                 let table = self.critical_table(j, packet)?;

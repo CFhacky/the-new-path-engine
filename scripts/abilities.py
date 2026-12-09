@@ -1182,6 +1182,7 @@ EXTRA = {
         "riders",
         "crit_riders",
         "aligned_dice",
+        "extra_dice",
         "ray_cl",
         "damage_kind",
         "nonlethal_packets",
@@ -1750,6 +1751,40 @@ def validate_aligned_dice(e):
             "aligned dice join weapon damage; this profile has none")
 
 
+# EXTRA_DICE: a profile's "extra_dice" are untyped extra weapon damage dice
+# (Vicious +2d6, Vampiric +1d6, Consumptive +1d8, Maiming 1d6 per step of the
+# critical multiplier). Owner ruling 2026-12-09, "yes, before DR (3.5 RAW)":
+# they join the weapon damage like ALIGNED_DICE, after them, and DR subtracts
+# once. Each entry is {"value": dice} with optional flags, each true:
+# "living" (only against a living target: one whose card type is not undead
+# or construct; a card without a type is living), "per_multiplier" (only on
+# a confirmed critical hit, plain dice "NdS" rolled N x (multiplier - 1)
+# times, the profile's multiplier, 2 when unset, as CRIT_RIDERS), and
+# "drain" (the wielder heals the entry's roll, at most the extra damage that
+# got through DR). The strike event lists each rolled entry ("extra_dice").
+# Damage to the wielder on a hit (Vicious) is an on_hit energy effect with
+# no target, which lands on the wielder.
+EXTRA_FLAGS = ("living", "per_multiplier", "drain")
+
+
+def validate_extra_dice(e):
+    dice = e["extra_dice"]
+    require(isinstance(dice, list) and dice, "extra_dice is a non-empty list")
+    for x in dice:
+        require(isinstance(x, dict) and "value" in x and set(x) <= {"value", *EXTRA_FLAGS}
+                and all(x[k] is True for k in EXTRA_FLAGS if k in x)
+                and isinstance(x["value"], str) and DICE.fullmatch(x["value"]) is not None
+                and not (x.get("per_multiplier") and DICE.fullmatch(x["value"])[3]),
+                "invalid extra dice")
+    require("ray_cl" not in e and "damage_kind" not in e and "check_bonus" not in e,
+            "extra dice join weapon damage; this profile has none")
+
+
+def living(card):
+    """3.5 "living creature": not undead and not a construct."""
+    return not card.get("type") or card["type"]["type"] not in ("undead", "construct")
+
+
 def aligned_entries(e, mods):
     """The profile's aligned dice and those its wielder's modifiers grant."""
     entries = list(e.get("aligned_dice", []))
@@ -2088,6 +2123,8 @@ def validate_effect(e, pools, depth=0):
             integer(e["enhancement"], 0, 10)
         if "aligned_dice" in e:
             validate_aligned_dice(e)
+        if "extra_dice" in e:
+            validate_extra_dice(e)
         if "armor_divisor" in e:
             d = e["armor_divisor"]
             require((type(d) is int and d in ARMOR_DIVISORS and d > 1)
@@ -4932,13 +4969,27 @@ class Turn:
             aligned = [x for x in aligned_entries(e, self.u[i]["mods"])
                        if target_matches(c, dict(alignments=x["alignments"]))]
             aligned_rolls = []
+            # EXTRA_DICE: untyped entries, the living test known before the roll.
+            extras = [x for x in e.get("extra_dice", []) if not x.get("living") or living(c)]
+            extra_rolls = []
             extra_hook = focus_extra
-            if aligned:
+            if aligned or extras:
                 def extra_hook():
                     total = focus_extra() if focus_extra else 0
                     for x in aligned:
                         raw = roll(x["value"])
                         aligned_rolls.append(dict(alignments=x["alignments"], value=x["value"], raw=raw))
+                        total += raw
+                    for x in extras:
+                        value = x["value"]
+                        if x.get("per_multiplier"):
+                            if not hooks.confirmed_crit:
+                                continue
+                            n, sides = value.split("d")
+                            value = f"{int(n) * (e.get('multiplier', 2) - 1)}d{sides}"
+                        raw = roll(value)
+                        extra_rolls.append(dict({k: True for k in EXTRA_FLAGS if x.get(k)},
+                                                value=value, raw=raw))
                         total += raw
                     return total
 
@@ -5041,6 +5092,14 @@ class Turn:
                 event["armor_divisor"] = divisor
             if aligned_rolls:
                 event["aligned_dice"] = aligned_rolls
+            if extra_rolls:
+                event["extra_dice"] = extra_rolls
+                drained = sum(x["raw"] for x in extra_rolls if x.get("drain"))
+                healed = min(drained, event["extra_weapon_damage"]["applied"])
+                if healed:
+                    wielder = self.d[i]
+                    wielder.hp, _ = heal_amount(wielder.hp, wielder.max_hp, healed)
+                    event["drained"] = healed
             if dropped:
                 event["dropped_dice"] = dropped
             if cunning:

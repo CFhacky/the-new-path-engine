@@ -8160,7 +8160,47 @@
   "sha256": "5642e44c1ab77d957139eaf69dd2e3aaca1127682cee1abe1e5861f25c5cb5ad"
  },
  "magic_item|Arms and Equipment Guide|Vicious": {
-  "gap": "needs owner ruling: DR treatment of untyped weapon damage dice not keyed to alignment; damage to the wielder on a hit",
+  "derive": {},
+  "kind": "property",
+  "omitted": [],
+  "params": {
+   "attack": 5,
+   "critical": 19,
+   "damage_bonus": 2,
+   "dice": "1d8",
+   "multiplier": 2,
+   "ranged": false
+  },
+  "pools": {},
+  "rules": {
+   "Vicious": {
+    "effects": [
+     {
+      "accuracy": "$attack",
+      "bonus": "$damage_bonus",
+      "critical": "$critical",
+      "dice": "$dice",
+      "extra_dice": [
+       {
+        "value": "2d6"
+       }
+      ],
+      "multiplier": "$multiplier",
+      "on_hit": [
+       {
+        "bypass": true,
+        "kind": "untyped",
+        "op": "energy",
+        "value": "1d6"
+       }
+      ],
+      "op": "profile",
+      "ranged": false
+     }
+    ],
+    "time": "main"
+   }
+  },
   "sha256": "b71fb0d688b36aed4695aa30e2cbd32e176f57db0d5a812838c519dfbbcc34b0"
  },
  "magic_item|Arms and Equipment Guide|Vigilant Halberd": {
@@ -13434,7 +13474,42 @@
   "sha256": "0f6009f5ceca22e27182eef8f53a8dadacc9cca9bca5d98fe7a4ea9fb1d4bc41"
  },
  "magic_item|Magic Item Compendium|Consumptive": {
-  "gap": "needs owner ruling: DR treatment of untyped weapon damage dice not keyed to alignment (+1d8 against living creatures; damage rider limited by target type)",
+  "derive": {},
+  "kind": "property",
+  "omitted": [
+   "activated and ended by command (on for the whole fight)"
+  ],
+  "params": {
+   "attack": 5,
+   "critical": 19,
+   "damage_bonus": 2,
+   "dice": "1d8",
+   "multiplier": 2,
+   "ranged": false
+  },
+  "pools": {},
+  "rules": {
+   "Consumptive": {
+    "effects": [
+     {
+      "accuracy": "$attack",
+      "bonus": "$damage_bonus",
+      "critical": "$critical",
+      "dice": "$dice",
+      "extra_dice": [
+       {
+        "living": true,
+        "value": "1d8"
+       }
+      ],
+      "multiplier": "$multiplier",
+      "op": "profile",
+      "ranged": "$ranged"
+     }
+    ],
+    "time": "main"
+   }
+  },
   "sha256": "3333c6292de5cd18eff12016a5ed2e8b8629a2557f65cc514472164002b6c28c"
  },
  "magic_item|Magic Item Compendium|Contact Medallion": {
@@ -14400,7 +14475,7 @@
   "sha256": "87c6ee1f646b1a8d0bf428cfe7434839be1ca7f64b08d3ced94cf2ec786a4036"
  },
  "magic_item|Magic Item Compendium|Fiercebane": {
-  "gap": "needs primitive: damage rider limited by target type (bane); needs owner ruling: DR treatment of untyped weapon damage dice not keyed to alignment (on a critical hit)",
+  "gap": "needs primitive: damage rider limited by target type (bane, its synergy prerequisite: +2 enhancement and +2d6 against one type); critical dice against that type only",
   "sha256": "510b19cd6b176257110ec77ddf684bdbce91912dfe5045b9ce7a3a94ef65cd93"
  },
  "magic_item|Magic Item Compendium|Fiery Tunic": {
@@ -16140,7 +16215,40 @@
   "sha256": "5e0daf30bf9af38d19c7b96ea55e781716a782a5f36818fa98c6449d2f75e3ce"
  },
  "magic_item|Magic Item Compendium|Maiming": {
-  "gap": "needs owner ruling: DR treatment of untyped weapon damage dice not keyed to alignment (on a critical hit)",
+  "derive": {},
+  "kind": "property",
+  "omitted": [],
+  "params": {
+   "attack": 5,
+   "critical": 19,
+   "damage_bonus": 2,
+   "dice": "1d8",
+   "multiplier": 2,
+   "ranged": false
+  },
+  "pools": {},
+  "rules": {
+   "Maiming": {
+    "effects": [
+     {
+      "accuracy": "$attack",
+      "bonus": "$damage_bonus",
+      "critical": "$critical",
+      "dice": "$dice",
+      "extra_dice": [
+       {
+        "per_multiplier": true,
+        "value": "1d6"
+       }
+      ],
+      "multiplier": "$multiplier",
+      "op": "profile",
+      "ranged": "$ranged"
+     }
+    ],
+    "time": "main"
+   }
+  },
   "sha256": "58a190b05d058403b76ca5bc79c90484d319e27befcaec92fd1a24fed9275cca"
  },
  "magic_item|Magic Item Compendium|Manifester": {
@@ -16959,7 +17067,7 @@
    "Improved Disarm (needs primitive: disarm feats)",
    "deflecting ranged attacks for 2 rounds, 3/day (needs primitive: deflecting ranged attacks with a Reflex save)",
    "speed on both ends for 5 rounds, 1/day (needs primitive: extra attack from a speed weapon)",
-   "battlestrike 1/day: +2d6 (needs owner ruling: DR treatment of untyped weapon damage dice not keyed to alignment), prone and stunned 1 round, Fort DC 22 (needs primitive: damage bonus on the next attack only)"
+   "battlestrike 1/day: +2d6, prone and stunned 1 round, Fort DC 22 (needs primitive: damage bonus on the next attack only)"
   ],
   "params": {
    "attack": 5,
@@ -20871,7 +20979,41 @@
   "sha256": "f25776fe97a927a8df4dff3bb495f17f81c47b0312d302385012f6ecad8d5405"
  },
  "magic_item|Magic Item Compendium|Vampiric": {
-  "gap": "needs owner ruling: DR treatment of untyped weapon damage dice not keyed to alignment (+1d6 against living creatures); needs primitive: healing equal to damage dealt",
+  "derive": {},
+  "kind": "property",
+  "omitted": [],
+  "params": {
+   "attack": 5,
+   "critical": 19,
+   "damage_bonus": 2,
+   "dice": "1d8",
+   "multiplier": 2,
+   "ranged": false
+  },
+  "pools": {},
+  "rules": {
+   "Vampiric": {
+    "effects": [
+     {
+      "accuracy": "$attack",
+      "bonus": "$damage_bonus",
+      "critical": "$critical",
+      "dice": "$dice",
+      "extra_dice": [
+       {
+        "drain": true,
+        "living": true,
+        "value": "1d6"
+       }
+      ],
+      "multiplier": "$multiplier",
+      "op": "profile",
+      "ranged": false
+     }
+    ],
+    "time": "main"
+   }
+  },
   "sha256": "0cce197746a60c0fda55e6b43d79b5cfbe323a37d725d9e5e009e0edbf597d57"
  },
  "magic_item|Magic Item Compendium|Vanguard Treads": {

@@ -98,6 +98,9 @@ EXAMPLES += [
     # Dice against an alignment (owner ruling 2026-12-09).
     {"op": "profile", "accuracy": 4, "dice": "1d8", "aligned_dice": [{"alignments": ["evil"], "value": "2d6"}]},
     {"op": "mod", "stat": "aligned_d6.good", "value": 2},
+    # Untyped extra weapon dice (owner ruling 2026-12-09).
+    {"op": "profile", "accuracy": 4, "dice": "1d8", "extra_dice": [{"value": "2d6", "living": True},
+                                                                  {"value": "1d10", "per_multiplier": True, "drain": True}]},
     {"op": "pass"}, {"op": "reroll"}, {"op": "cancel"}, {"op": "recover"}, {"op": "release"}, {"op": "reflect"},
     {"op": "replace_ac", "value": 12}, {"op": "dodge_ac", "value": 2}, {"op": "inspect_resistance", "target": "other"},
     {"op": "dream_call", "target": "other"},
@@ -227,6 +230,13 @@ class NativeStartSustain(unittest.TestCase):
               "aligned_dice": [{"alignments": ["evil"], "value": "2d6"}]},
              "aligned dice join weapon damage; this profile has none"),
             ({"op": "mod", "stat": "aligned_d6.good", "value": -1}, "expected integer 0..100000, got -1"),
+            ({"op": "profile", "accuracy": 4, "dice": "1d8", "extra_dice": {}}, "extra_dice is a non-empty list"),
+            ({"op": "profile", "accuracy": 4, "dice": "1d8", "extra_dice": [{"value": "1d6+1", "per_multiplier": True}]},
+             "invalid extra dice"),
+            ({"op": "profile", "accuracy": 4, "dice": "1d8", "extra_dice": [{"value": "1d6", "living": 1}]},
+             "invalid extra dice"),
+            ({"op": "profile", "accuracy": 4, "dice": "1d8", "ray_cl": 3, "ranged": True, "touch": True,
+              "extra_dice": [{"value": "1d6"}]}, "extra dice join weapon damage; this profile has none"),
             ({"op": "mod", "stat": "aligned_d6.neutral", "value": 1}, "unknown modifier"),
             ({"op": "profile", "accuracy": 4, "dice": "1d8", "armor_divisor": 2, "damage_kind": "fire"},
              "an armor divisor acts on DR; this profile skips it"),

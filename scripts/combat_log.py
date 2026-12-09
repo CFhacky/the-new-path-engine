@@ -379,6 +379,11 @@ def line(trace, entry, bound=None):
             # Extra dice against an alignment, before DR (abilities ALIGNED_DICE).
             bits.append(", ".join(f"+{x['value']} against {'/'.join(x['alignments'])} ({x['raw']})"
                                   for x in e["aligned_dice"]) + " before DR")
+        if not e.get("defended") and e.get("extra_dice"):
+            # Untyped extra dice, before DR (abilities EXTRA_DICE).
+            bits.append(", ".join(f"+{x['value']} ({x['raw']})" for x in e["extra_dice"]) + " before DR")
+        if not e.get("defended") and e.get("drained"):
+            bits.append(f"wielder heals {e['drained']}")
         if not e.get("defended") and e.get("dropped_dice"):
             bits.append("dropped die " + ", ".join(map(str, e["dropped_dice"])))
         if not e.get("defended") and e.get("result") == "negated after defense":
@@ -540,6 +545,11 @@ def details(trace, action):
                 rows.append("- Aligned dice: " + ", ".join(
                     f"+{a['value']} against {'/'.join(a['alignments'])} = {a['raw']}" for a in e["aligned_dice"])
                     + f"; {x.get('raw')} extra, {x.get('applied')} after the DR left")
+            if e.get("extra_dice"):
+                x = e.get("extra_weapon_damage") or {}
+                rows.append("- Extra dice: " + ", ".join(f"+{d['value']} = {d['raw']}" for d in e["extra_dice"])
+                            + f"; {x.get('raw')} extra, {x.get('applied')} after the DR left"
+                            + (f"; the wielder heals {e['drained']}" if e.get("drained") else ""))
             if e.get("fury"):
                 rows.append(f"- Fury: `{json.dumps(e['fury'], sort_keys=True)}`")
             if e.get("crit_table"):
