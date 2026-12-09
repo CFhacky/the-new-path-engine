@@ -74,6 +74,14 @@ Hand translations are in `codex_dnd35_items_lib/specs.py`. The parsers are in
 triage)" means only a keyword scan read the row. Many of those rows are
 utility items with no combat effect, but they have not been read one by one.
 
+Rows read one by one from their full text (the corpus translator's convert
+pass) are in `specs.BATCH1`. A verdict there that starts "no combat effect"
+or "source: no combat rule in the text" says the text states no fight effect,
+and `scripts/importers/noncombat.py` records the row. Every other verdict
+names what the engine lacks. Staff spell lists the Codex scan misreads are
+corrected (`ocr`) against the alternate DMG scan in I:/Sourcebooks; only
+spell names, charges and caster levels are committed.
+
 ## Tests
 
 `tests/test_codex_dnd35_items.py` runs without the export. It checks that
@@ -86,44 +94,44 @@ be identical on the Python reference and the Rust kernel. With
 <!-- generated: python scripts/importers/codex_dnd35_items.py -->
 | Family | Distinct rows | Converted here | Kept by other_editions | Gap named |
 |---|---:|---:|---:|---:|
-| magic_item | 1449 | 330 | 74 | 1045 |
-| epic_item | 130 | 4 | 12 | 114 |
+| magic_item | 1449 | 347 | 74 | 1028 |
+| epic_item | 130 | 5 | 12 | 113 |
 
 | Rule kind | Rows |
 |---|---:|
-| weapon | 201 |
-| worn | 41 |
-| activated | 34 |
-| spell | 19 |
+| weapon | 203 |
+| worn | 49 |
+| activated | 40 |
+| spell | 20 |
 | metamagic | 18 |
 | property | 18 |
-| staff | 12 |
+| staff | 16 |
 
 | Gap | Rows |
 |---|---:|
 | source: no combat effect found (keyword triage) | 544 |
-| armor item (max Dex and check penalty) | 83 |
 | needs primitive: skill modifier | 63 |
-| needs primitive: speed modifier | 43 |
+| needs primitive: speed modifier | 45 |
 | needs review: burst or critical-hit wording (keyword triage) | 37 |
 | needs primitive: damage reduction modifier | 36 |
 | needs primitive: summoned creature | 32 |
 | needs primitive: line area | 24 |
 | needs primitive: ability damage or drain | 24 |
 | needs primitive: condition on the target | 23 |
+| needs primitive: damage to a creature that strikes the wearer | 19 |
 | source: full text unreadable (OCR) | 17 |
-| needs primitive: damage to a creature that strikes the wearer | 17 |
 | no combat effect: utility | 17 |
-| needs primitive: energy resistance modifier | 15 |
-| needs converter: none of the item's spells converts (caster level: the row's (the text does not say whose applies)) | 15 |
-| source: no listed staff spell converts | 14 |
+| needs primitive: energy resistance modifier | 17 |
 | needs primitive: spell resistance modifier | 13 |
+| armor item (max Dex and check penalty) | 13 |
 | needs primitive: ability score modifier | 10 |
 | needs primitive: modifier limited by target type or alignment | 9 |
 | no combat effect: divination | 6 |
+| needs primitive: wall (persistent area of effect) | 5 |
 | needs primitive: caster level modifier | 5 |
 | source: staff caster level unreadable | 4 |
+| spell Dimension Door: needs primitive: teleportation | 4 |
 | spell Spell Turning: needs primitive: spell turning | 3 |
-| needs primitive: wall (persistent area of effect) | 3 |
 | spell Teleport: needs primitive: teleportation | 3 |
+| needs primitive: counterspell | 3 |
 <!-- end generated -->
