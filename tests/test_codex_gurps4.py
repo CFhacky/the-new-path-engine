@@ -223,6 +223,15 @@ class Contract(unittest.TestCase):
             with self.assertRaises(Exception):
                 c.compile_spell(name, **{param: top + 1})
 
+    def test_great_healing(self):
+        """Corpus-translator batch 6: a minute's casting that restores every missing HP."""
+        rules, receipt = c.compile_spell("Great Healing", level=13, hp=12)
+        rule = rules["Great Healing"]
+        self.assertEqual((rule["seconds"], rule["fatigue"]), (60, 20))
+        heal = rule["effects"][0]["effects"][0]
+        self.assertEqual((heal["op"], heal["value"]), ("heal", 12))
+        self.assertTrue(any("once per day" in o for o in receipt["omitted"]))
+
     def test_named_verdicts(self):
         from importers.codex_gurps4_lib import translations
         for (family, name), tag in translations.VERDICTS.items():

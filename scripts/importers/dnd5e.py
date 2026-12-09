@@ -182,7 +182,10 @@ def feet(text):
 # Spells
 # --------------------------------------------------------------------------
 
-AREA_GAPS = {"line": "needs primitive: line area", "cube": "needs primitive: cube area"}
+AREA_GAPS = {"cube": "needs primitive: cube area"}
+# A line's width is printed only in its description ("a line 100 feet long and
+# 5 feet wide", SRD 5.1 Lightning Bolt): abilities LINE_AREA "line_width".
+LINE_WIDTH = re.compile(r"\b(\d+) (?:feet|ft\.) wide\b")
 # Spells whose structured damage is one ray, beam or bolt of several: the count
 # is only in the description. Converting one would understate the spell.
 SEVERAL = {"scorching ray": "three rays", "eldritch blast": "beams by character level",
@@ -241,6 +244,7 @@ SPELL_OMITTED = {
     "fire bolt": ["ignites unattended flammable objects"],
     "fireball": ["spreads around corners", "ignites unattended flammable objects"],
     "freezing sphere": ["freezes water", "holding the globe to throw later"],
+    "lightning bolt": ["ignites flammable objects that aren't worn or carried"],
     "poison spray": [],
     "ray of frost": ["speed reduced by 10 feet until the start of the caster's next turn"],
     "sacred flame": ["the target gains no benefit from cover"],
@@ -371,6 +375,15 @@ def compile_spell(name, *, cost, slot_level=None, level=1, dc=None, attack=None,
             if shape == "cone":
                 effect["cone"] = int(size)
                 scope = "visible aim anchor, cone from the caster"
+            elif shape == "line":
+                widths = {int(w) for text in row["desc"] for w in LINE_WIDTH.findall(text)}
+                if len(widths) != 1:
+                    raise Unsupported("needs primitive: line area without a printed width")
+                effect["line"] = int(size)
+                width = widths.pop()
+                if width != 5:
+                    effect["line_width"] = width
+                scope = "visible aim anchor, line from the caster"
             elif shape in ("sphere", "cylinder"):
                 if row["range"] == "Self" or row["range"].startswith("Self"):
                     effect["radius"] = int(size)
@@ -526,6 +539,7 @@ NATURAL = {"bite", "claw", "claws", "tail", "horn", "horns", "gore", "hooves", "
            "pincer", "pincers", "wing", "wings", "tongue", "touch", "fists", "stinger", "head",
            "antlers", "pseudopod", "rend", "tail spike"}
 CONE = re.compile(r"\bin an? (\d+)-foot cone\b")
+LINE = re.compile(r"\bin an? (\d+)-foot line that is (\d+) (?:feet|ft\.) wide\b")
 
 
 def hit_dice(row):
@@ -825,9 +839,15 @@ def save_action(row, action):
     elif success != "none":
         raise Unsupported("source: save outcome only in description")
     m = CONE.search(action.get("desc", ""))
-    if not m:
+    line = LINE.search(action.get("desc", ""))
+    if m:
+        effect["cone"] = int(m[1])
+    elif line:
+        effect["line"] = int(line[1])
+        if int(line[2]) != 5:
+            effect["line_width"] = int(line[2])
+    else:
         raise Unsupported("source: area or target only in description")
-    effect["cone"] = int(m[1])
     return effect
 
 
