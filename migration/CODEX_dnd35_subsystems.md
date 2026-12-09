@@ -92,25 +92,25 @@ def _codex(family):
 | Family | Converted | Gap recorded |
 |---|---:|---:|
 | power | 48 | 332 |
-| maneuver | 62 | 112 |
+| maneuver | 63 | 111 |
 | mystery | 6 | 60 |
 | utterance | 3 | 53 |
-| soulmeld | 8 | 57 |
+| soulmeld | 9 | 56 |
 | vestige | 9 | 20 |
 
 | Gap | Rows |
 |---|---:|
-| needs primitive: utility effect with no combat mechanic in the engine | 62 |
 | needs primitive: movement or position in the turn (charge path, move, step, teleport) | 50 |
-| needs primitive: divination or information | 37 |
+| needs primitive: utility effect with no combat mechanic in the engine | 49 |
 | needs primitive: lasting natural attack or weapon enchantment | 34 |
-| needs primitive: senses, climbing or non-combat movement | 26 |
+| needs primitive: divination or information | 33 |
 | needs primitive: created or summoned creature | 23 |
 | needs primitive: ability damage or drain | 22 |
 | needs primitive: power points, psionic focus or powers of the target | 22 |
-| needs primitive: skill, utility or out-of-combat benefit | 22 |
-| needs primitive: trigger on an event the engine has no window for | 22 |
 | needs primitive: allies (the effect only helps or targets allies) | 21 |
+| needs primitive: senses, climbing or non-combat movement | 21 |
+| needs primitive: skill, utility or out-of-combat benefit | 21 |
+| needs primitive: trigger on an event the engine has no window for | 21 |
 | needs primitive: charm, compulsion or mind control | 18 |
 | needs primitive: instant death, petrification or banishment | 18 |
 | needs primitive: bonus conditioned on the opponent (alignment, size, footing, creature type) | 13 |
@@ -118,8 +118,8 @@ def _codex(family):
 | needs primitive: energy resistance or immunity as an effect | 12 |
 | needs primitive: altering, copying or dispelling other spells | 11 |
 | needs primitive: bull rush, overrun, grapple or sunder | 11 |
-| needs primitive: temporary damage reduction | 11 |
 | needs primitive: negative levels | 10 |
+| needs primitive: temporary damage reduction | 10 |
 | needs primitive: boost that adds damage or effects to later attacks this turn | 8 |
 | needs primitive: reroll or fixed result for attacks and checks | 8 |
 | needs primitive: area of continuing damage (walls, zones) | 7 |
@@ -153,9 +153,12 @@ def _codex(family):
 | needs primitive: temporary hit points | 2 |
 | needs primitive: terrain, cover or area control | 2 |
 | needs primitive: transfer damage to the target | 2 |
+| needs primitive: DR bypass (damage reduction 20/adamantine for 1 round when the attack hits; the DR-bypass ruling is pending) | 1 |
 | needs primitive: a conjured suit of armor or shield of a chosen kind, donned for the duration | 1 |
 | needs primitive: a new saving throw at +2 against a compulsion or charm already affecting the subject | 1 |
 | needs primitive: a stored companion power brought into effect by a stated trigger | 1 |
+| needs primitive: a thrown weapon that returns to the thrower's hand at once, usable again the same turn (Will negates for an attended object) | 1 |
+| needs primitive: altitude sickness (+4 competence bonus on saves against it) | 1 |
 | needs primitive: an animated nonmagical fire that moves as a creature and deals damage per round by its size, and the DC 25 Reflex save to put out a controlled fire | 1 |
 | needs primitive: an ethereal scrying sensor creature (AC 14 + Dexterity modifier, destroyed by 10 points of damage) | 1 |
 | needs primitive: area illumination level (each 25% less light gives +1 circumstance bonus on Hide checks in the area; more light can dazzle light-sensitive creatures) | 1 |
@@ -163,25 +166,32 @@ def _codex(family):
 | needs primitive: aura that penalizes nearby enemies | 1 |
 | needs primitive: cannot be killed by hit point loss | 1 |
 | needs primitive: climb speed on stone and earth at base speed, attacking and keeping the Dexterity bonus to Armor Class while climbing | 1 |
+| needs primitive: command (a one-word compulsion on a living creature within 30 ft., Will negates; suggestion from binder level 14), once per 5 rounds; and ability damage healing of 1 point per round | 1 |
 | needs primitive: command (a one-word compulsion; Will negates) or a 1-round daze limited to undead and constructs, one version per casting | 1 |
 | needs primitive: counters without an immediate action | 1 |
 | needs primitive: cover or pushing buffer | 1 |
+| needs primitive: creating a permanent nonmagical item | 1 |
 | needs primitive: creature template | 1 |
 | needs primitive: damage conditioned on the target's remaining hit points | 1 |
+| needs primitive: detecting undead and negative energy auras by rounds of study | 1 |
 | needs primitive: disarm | 1 |
 | needs primitive: disarm as an on-hit rider | 1 |
 | needs primitive: divination by rounds of study (auras), whose third round dazes the manifester for 1 round and ends the power when a creature seen has 5 or more Hit Dice more | 1 |
+| needs primitive: divination of a location's past events by concentration | 1 |
 | needs primitive: duplicate a chosen power up to a level cap, or a chosen effect of that power level (a creature's next attack automatically hits, or -8 on its next saving throw) | 1 |
+| needs primitive: duplicate a chosen power up to a level cap, or one of a list of wish-like effects | 1 |
 | needs primitive: end named conditions on a touched creature (ability damage, blinded, confused, dazed, dazzled, deafened, diseased, exhausted, fatigued, immobilized, nauseated, sickened, stunned, poisoned) | 1 |
 | needs primitive: energy resistance as an effect | 1 |
 | needs primitive: environmental hazard damage (the manifester takes half of any environment's per-round damage dice, such as lava) | 1 |
 | needs primitive: exploding damage dice | 1 |
 | needs primitive: extra action or feat granted for a turn | 1 |
 | needs primitive: extra turn | 1 |
+| needs primitive: extradimensional refuge (occupants hidden and beyond powers and area effects that do not cross planes) | 1 |
 | needs primitive: falling damage (taken as if the fall were 10 ft. shorter) | 1 |
 | needs primitive: falsified sense of one creature (a distracted manifester makes Concentration checks as if grappled or pinned) | 1 |
 | needs primitive: fast healing as an effect | 1 |
 | needs primitive: flat-footed (lose Dex to AC) as an effect | 1 |
+| needs primitive: food and water needs (the row also carries a sidebar fragment about gaze attack immunity from another power) | 1 |
 | needs primitive: fortification (chance to negate critical hits) | 1 |
 | needs primitive: halve damage from powers | 1 |
 | needs primitive: heal spell (full heal and conditions) | 1 |
@@ -189,16 +199,29 @@ def _codex(family):
 | needs primitive: ignore concealment (not invisibility) of creatures within 30 ft. for 1 round | 1 |
 | needs primitive: immunities as an effect | 1 |
 | needs primitive: invulnerability | 1 |
+| needs primitive: language comprehension (as tongues; not with creatures immune to mind-affecting powers) | 1 |
 | needs primitive: minimise the next incoming effect | 1 |
+| needs primitive: miss chance on the target's own attacks (concealment against adjacent foes, total concealment beyond 5 ft.), or deafened, or lost scent and tremorsense, or a DC 5 Balance check each round against falling prone; one sense per manifestation (Fortitude negates) | 1 |
 | needs primitive: nonlethal damage conversion | 1 |
 | needs primitive: object hardness and hit points change (hardness +/-5, 3 hp per inch per point gained, 2 lost) | 1 |
 | needs primitive: one damage roll split across two energy types | 1 |
+| needs primitive: ranged attacks that provoke no attacks of opportunity (swift action, 1 round, +1 round per extra power point) | 1 |
+| needs primitive: reading surface thoughts (Will negates); the manifester is stunned 1 round and the power ends on reading an Intelligence 26+ mind | 1 |
 | needs primitive: redirect another creature's teleportation destination (Will negates, power resistance applies) | 1 |
+| needs primitive: restoring a severed limb or head (no hit point or condition effect stated) | 1 |
 | needs primitive: save DC equal to a check result | 1 |
+| needs primitive: scent (detect creatures within 30 ft. by smell, pinpoint one within 5 ft.) | 1 |
+| needs primitive: see invisibility (sees invisible and ethereal creatures) | 1 |
+| needs primitive: shared senses with a willing creature (the manifester loses its Dexterity bonus to AC while sensing through it) | 1 |
 | needs primitive: spell resistance granted as an effect | 1 |
 | needs primitive: stance adding typed damage dice to attacks | 1 |
 | needs primitive: stance granting sneak attack dice | 1 |
+| needs primitive: stasis substance on objects (1 damage per round to living flesh in partial contact, from 10 rounds after contact) | 1 |
 | needs primitive: suffocation | 1 |
+| needs primitive: suspended-animation trance (ends 4 rounds after taking damage) | 1 |
+| needs primitive: telekinetic movement of an object of up to 250 lb., 20 ft. per round (Will negates for a possessed object) | 1 |
+| needs primitive: walking on walls and ceilings at half speed (no Climb checks, Dexterity bonus to AC kept, no jumping or running) | 1 |
 | needs primitive: weapon range increment multiplier (doubles the range increment of a thrown or ranged weapon) | 1 |
+| needs primitive: zone of truth (creatures in the area cannot lie; Will negates) | 1 |
 
 <!-- end generated -->
