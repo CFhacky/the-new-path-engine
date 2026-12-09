@@ -399,6 +399,49 @@
    "natural 20: extra 2d8 necrotic and healing"
   ]
  },
+ "dnd5e_item|Baldur's Gate: Descent into Avernus (5e)|MATALOTOK": {
+  "sha256": "33b8acea060cf40c387c540d5ea7a538739edd405c855c9e5056d27390efa7b3",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d8",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand",
+     "on_hit": [
+      {
+       "op": "energy",
+       "value": "3d6",
+       "kind": "cold",
+       "target": "other",
+       "radius": 30
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack"
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus"
+   }
+  ],
+  "activation": "attack",
+  "base": "Warhammer",
+  "scope": "legendary warhammer: the wielder's attack and damage bonus (the row states no magic bonus); 1d8 bludgeoning, and each hit radiates 3d6 cold to each other creature within 30 feet",
+  "omitted": [
+   "immunity to cold damage while holding it (the wielder is not hurt by its own burst)",
+   "the burst also fires when the hammer deals damage other than by a hit"
+  ]
+ },
  "dnd5e_item|Baldur's Gate: Descent into Avernus (5e)|OBSIDIAN FLINT DRAGON PLATE": {
   "sha256": "bd2fa883452475b9a2c59a24252f913e0dcc397161fb6a77e4e4f08500ee9494",
   "rule": {
@@ -2566,6 +2609,28 @@
    "three times per day fiery chain"
   ]
  },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Infernal Pocket Watch": {
+  "sha256": "fcbaa79779a59a8eb8c93a1266c9c97a020b6f24399769a6b596530e4d3ae151",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "initiative",
+     "value": 2,
+     "until": "encounter",
+     "group": "codex.infernal pocket watch.initiative"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "+2 on initiative rolls while attuned",
+  "omitted": [
+   "once a day: advantage on initiative rolls for 10 minutes (needs primitive: advantage or disadvantage)",
+   "knowing the exact time"
+  ]
+ },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Infernal Scythe": {
   "sha256": "43a40089d95cf9dde02cef7be4e51f4a2cfde743a9e586f756bdd3497107d6b2",
   "rule": {
@@ -3176,6 +3241,42 @@
    "light"
   ]
  },
+ "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Kaleidoscope Shooter": {
+  "sha256": "eb41a5c1226d2d1a11e919593adf872ee879e807a8eb08f352c0eff7526b003f",
+  "rule": {
+   "time": "main",
+   "cost": {
+    "Kaleidoscope Shooter": 1
+   },
+   "effects": [
+    {
+     "op": "energy",
+     "value": "2d12",
+     "kind": "psychic",
+     "target": "other",
+     "save": "will",
+     "dc": 15,
+     "half": true,
+     "max_range": 30
+    }
+   ],
+   "needs_sight": true
+  },
+  "params": [],
+  "activation": "item",
+  "pools": {
+   "Kaleidoscope Shooter": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
+  "scope": "1 charge: a creature within 30 feet takes 2d12 psychic, half on a DC 15 Wisdom save; 3 charges",
+  "omitted": [
+   "stunned for 1 minute on a failed save, repeating the save each turn (needs primitive: stunned condition (5e))",
+   "regains 1d3 charges at dawn (the rule resets the 3 charges)",
+   "the target can only name colours"
+  ]
+ },
  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Nascent Forest": {
   "sha256": "5d599f800d0ece64dac60eb31a2d8554cc7592d19b3a21a79f55bb747a809a0f",
   "rule": {
@@ -3327,6 +3428,36 @@
   "omitted": [
    "calm emotions and faerie fire",
    "sanctuary after rests"
+  ]
+ },
+ "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Steelsilk Mantle": {
+  "sha256": "f0707cd387f49a32d950b32f1243369ea9b6e4f3e5fa69fb3f5f23fb15163824",
+  "rule": {
+   "time": "before",
+   "when": "would_hit",
+   "prepared": true,
+   "cost": {
+    "Steelsilk Mantle": 1
+   },
+   "effects": [
+    {
+     "op": "dodge_ac",
+     "value": 2
+    }
+   ]
+  },
+  "params": [],
+  "activation": "reaction",
+  "pools": {
+   "Steelsilk Mantle": {
+    "max": 1,
+    "reset": "day"
+   }
+  },
+  "scope": "reaction when attacked, once a day: half cover (+2 AC) against the triggering attack",
+  "omitted": [
+   "the half cover lasts until the end of the wearer's next turn (the rule applies it to the triggering attack)",
+   "resistance to bludgeoning, piercing and slashing damage until then (needs primitive: halving damage resistance)"
   ]
  },
  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Twin Moons": {
@@ -3666,6 +3797,28 @@
    "healing incense once per day"
   ]
  },
+ "dnd5e_item|Tasha's Cauldron of Everything (5e)|REVELER'S CONCERTINA": {
+  "sha256": "41d892bb17f0f169e4965e8ce3e29a12a3f80f71fa6f40a96377d9b482af714f",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "spell_dc",
+     "value": 2,
+     "until": "encounter",
+     "group": "codex.reveler's concertina.spell_dc"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "+2 to the DC of the holder's save effects (spell_dc); not with a sheet DC that already counts it",
+  "omitted": [
+   "the bonus applies to bard spells only",
+   "Otto's irresistible dance once a day (casting a spell from an item)"
+  ]
+ },
  "dnd5e_item|The Book of Many Things (5e)|B,q.rnrur TeroN": {
   "sha256": "49bb77d990949af842f976bf1aae5c8c96df1704fe6e49c9e1699e3243495de8",
   "rule": {
@@ -3891,6 +4044,29 @@
   "omitted": [
    "double damage to objects",
    "poison rider (DC 15 Constitution)"
+  ]
+ },
+ "dnd5e_item|The Book of Many Things (5e)|Srirnr» oF THE ToBrorsn": {
+  "sha256": "486367a1de7277ad1c35921298bc070a0787a15132a4cedb75e69cd03083b5c0",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 1,
+     "until": "encounter",
+     "group": "codex.srirnr» of the tobrorsn.ac"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "magic bonus over the shield",
+  "omitted": [
+   "the shield's own AC (the sheet's)",
+   "curse: speed halved",
+   "curse: the initiative d20 counts as a 1 and initiative cannot be changed (needs primitive: fixed initiative die)"
   ]
  },
  "dnd5e_item|The Book of Many Things (5e)|SroNnuerER WAR PrcK": {
@@ -4922,6 +5098,56 @@
   "spell_level": 2,
   "omitted": [
    "a poisoned creature repeats the save each turn (text names no poison)"
+  ]
+ },
+ "dnd5e_spell|Diabolical Designs (5e, 3pp)|Cursed Ground": {
+  "sha256": "8029fc1ab2d1a5c04d45c24982e672980ab0f7a2cbdbca7e379206ca11612b26",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "area",
+     "target": "other",
+     "center": "other",
+     "max_range": 30,
+     "radius": 10,
+     "rounds": 10,
+     "pulse": "occupant",
+     "effects": [
+      {
+       "op": "energy",
+       "value": "$damage",
+       "kind": "necrotic",
+       "target": "other",
+       "save": "fort",
+       "dc": "$dc"
+      }
+     ]
+    }
+   ],
+   "manual": true,
+   "verbal": true,
+   "needs_sight": true
+  },
+  "params": [
+   {
+    "name": "dc",
+    "input": "dc"
+   },
+   {
+    "name": "damage",
+    "input": "slot_level",
+    "dice": "d6"
+   }
+  ],
+  "activation": "spell",
+  "needs_cost": true,
+  "spell_level": 2,
+  "scope": "10-foot radius on a visible enemy in range for 1 minute: each enemy starting its turn inside takes 2d6 necrotic (+1d6 per slot above 2nd) unless it makes a Constitution save",
+  "omitted": [
+   "disadvantage on attack rolls until the end of its next turn on a failed save (needs primitive: advantage or disadvantage)",
+   "difficult terrain",
+   "concentration"
   ]
  },
  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Fel Explosion": {

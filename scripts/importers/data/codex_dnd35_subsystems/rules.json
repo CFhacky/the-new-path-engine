@@ -795,6 +795,30 @@
   },
   "sha256": "5533bd8042f1e894826df303591d6f056e0c94cd610c0c58ec8b447436947ef2"
  },
+ "maneuver|Tome of Battle|Fire Riposte": {
+  "omits": [
+   "only a melee or natural weapon hit triggers it (any melee hit in the engine)"
+  ],
+  "params": [
+   "attack"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": 0,
+     "damage_kind": "fire",
+     "dice": "4d6",
+     "op": "profile",
+     "touch": true
+    }
+   ],
+   "melee_trigger": true,
+   "prepared": true,
+   "time": "hurt"
+  },
+  "sha256": "072eb774e9bf31450be83141bd76167d510669dfa5fb6875cb8a0f2ea03a5af4"
+ },
  "maneuver|Tome of Battle|Firesnake": {
   "params": [
    "wis"
@@ -4067,6 +4091,29 @@
    "time": "initial"
   },
   "sha256": "56296e974e1807e11c7ec8e25b14495807c6f5d6629f85acd281f1e70896b24a"
+ },
+ "soulmeld|Magic of Incarnum|Pegasus Cloak": {
+  "omits": [
+   "feather fall at all times",
+   "chakra bind (shoulders): flight",
+   "chakra bind (totem): limited flight"
+  ],
+  "params": [
+   "essentia"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "bonus": "enhancement",
+     "op": "mod",
+     "stat": "skill.jump",
+     "until": "encounter",
+     "value": "{2+2*essentia}"
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "3acf211a6228d2e47a3981fe4e48fb4d10234af249d4f771be8ce82e71f27775"
  },
  "utterance|Tome of Magic (Truename Magic)|Mystic Rampart": {
   "omits": [

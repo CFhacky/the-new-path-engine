@@ -4,7 +4,7 @@
   "sha256": "7c99d295131681f9aa25533c6a36e7a72baac66bbd3d5f677d73d5cb5193b339"
  },
  "maneuver|Tome of Battle|Adamantine Bones": {
-  "gap": "needs primitive: temporary damage reduction",
+  "gap": "needs primitive: DR bypass (damage reduction 20/adamantine for 1 round when the attack hits; the DR-bypass ruling is pending)",
   "sha256": "c58d176e26495fa6ed85b6689257fa1134ce144d056d84d8a70811880fb73073"
  },
  "maneuver|Tome of Battle|Assassin’s Stance": {
@@ -150,10 +150,6 @@
  "maneuver|Tome of Battle|Finishing Move": {
   "gap": "needs primitive: damage conditioned on the target's remaining hit points",
   "sha256": "04fc2d9214b2da6f135521ffa677106245535201ecfb26b024c9e3fda03db9e9"
- },
- "maneuver|Tome of Battle|Fire Riposte": {
-  "gap": "needs primitive: trigger on an event the engine has no window for",
-  "sha256": "072eb774e9bf31450be83141bd76167d510669dfa5fb6875cb8a0f2ea03a5af4"
  },
  "maneuver|Tome of Battle|Five-Shadow Creeping Ice Enervation Strike": {
   "gap": "needs primitive: ability damage or drain",
@@ -916,7 +912,7 @@
   "sha256": "11369c6cade70dd308da0afd3fc601dd894af73fbacdfa8fbce23d8cdff52827"
  },
  "power|Complete Psionic|Perfect Archery": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: ranged attacks that provoke no attacks of opportunity (swift action, 1 round, +1 round per extra power point)",
   "sha256": "cc1d6b2df4d7c3635557aebbfb6d24f47fac954333d9ac2532e5b0aee2bc613e"
  },
  "power|Complete Psionic|Perfect Riposte": {
@@ -984,7 +980,7 @@
   "sha256": "cb6ca30db34e87970a8ddd6273a97fcbf11f93becf6d50c6ddc9c5de2349e45b"
  },
  "power|Complete Psionic|Psychoportive Shelter": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: extradimensional refuge (occupants hidden and beyond powers and area effects that do not cross planes)",
   "sha256": "767213876b374b6e6d80d389edeb51e9a0030675afe86c7b1753f17c60341aab"
  },
  "power|Complete Psionic|Psychotic Break": {
@@ -996,11 +992,11 @@
   "sha256": "54a4294899e20292a49b77f3a0e066b9399dfe6def1631a7dcc3a46755a56d39"
  },
  "power|Complete Psionic|See Invisibility, Psionic": {
-  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "gap": "needs primitive: see invisibility (sees invisible and ethereal creatures)",
   "sha256": "79b867cb79f3e2e565ff79cadac0272212facdff1b17fdf396a9acfa3b678c56"
  },
  "power|Complete Psionic|Sensory Gloom": {
-  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "gap": "needs primitive: miss chance on the target's own attacks (concealment against adjacent foes, total concealment beyond 5 ft.), or deafened, or lost scent and tremorsense, or a DC 5 Balance check each round against falling prone; one sense per manifestation (Fortitude negates)",
   "sha256": "3d76aa701f5c1e49ddc087f2a9d594a953aab3f2b92cdd1242391d501f937334"
  },
  "power|Complete Psionic|Serenity": {
@@ -1016,7 +1012,7 @@
   "sha256": "da19aa587813ee4555a08a33f1b317de36a24c29d735cf601fac75cc17460eca"
  },
  "power|Complete Psionic|Slow Breathing": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: altitude sickness (+4 competence bonus on saves against it)",
   "sha256": "9a2de60813765faf9a5cbdc1b919c8e153d5398fdb0caf4cd2360d38fb31dc3a"
  },
  "power|Complete Psionic|Speak With Dead, Psionic": {
@@ -1040,7 +1036,7 @@
   "sha256": "c4ccf274547c9f6ad56fe0c1acc83d255a3a74456c9997fa182e57b1ec34d1d1"
  },
  "power|Complete Psionic|Stygian Discernment": {
-  "gap": "needs primitive: divination or information",
+  "gap": "needs primitive: detecting undead and negative energy auras by rounds of study",
   "sha256": "2a30d589586341396c1fee58577870a4b536464fb5c14c5eb1cdbf58fc332f87"
  },
  "power|Complete Psionic|Stygian Disruption": {
@@ -1088,7 +1084,7 @@
   "sha256": "ce1eccc86029eb0a67aaf4aeae55ab2ba944db7344f8a390a792074cae458a13"
  },
  "power|Complete Psionic|Telekinetic Boomerang": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: a thrown weapon that returns to the thrower's hand at once, usable again the same turn (Will negates for an attended object)",
   "sha256": "370cee563da92221178bb4c3383e21230c2435b20707f9b84f4b88dd7923bb5f"
  },
  "power|Complete Psionic|Telekinetic Buffer": {
@@ -1112,7 +1108,7 @@
   "sha256": "a8ca80c1d324af278a474ef31f6525ffd1561fb07e489d11b0855bd2382304e7"
  },
  "power|Complete Psionic|Zone Of Truth, Psionic": {
-  "gap": "needs primitive: divination or information",
+  "gap": "needs primitive: zone of truth (creatures in the area cannot lie; Will negates)",
   "sha256": "c4288449c07f17aa6d0054aa7e19768f24eeb04c2e374b383878cd01707b7487"
  },
  "power|Expanded Psionics Handbook|Adapt Body": {
@@ -1760,7 +1756,7 @@
   "sha256": "ed6b67351a6e131bf26292aeeaf552f1a77822a804fbea2f8785c01d8fde06f5"
  },
  "power|Expanded Psionics Handbook|Psionic Scent": {
-  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "gap": "needs primitive: scent (detect creatures within 30 ft. by smell, pinpoint one within 5 ft.)",
   "sha256": "515fd0fae5c8193d3fad732a3721e4ef301463909acf5832a7c455c7a5758f1d"
  },
  "power|Expanded Psionics Handbook|Psychic Chirurgery": {
@@ -1784,15 +1780,15 @@
   "sha256": "06cfd1ecfaee21261f6e4736290b16ed5c11d0f9c4e3b33405a5fd293bd583ae"
  },
  "power|Expanded Psionics Handbook|Quintessence": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: stasis substance on objects (1 damage per round to living flesh in partial contact, from 10 rounds after contact)",
   "sha256": "9f80957da9c3274da996cbf81b44f791085adbcef5068313a75e31b562040177"
  },
  "power|Expanded Psionics Handbook|Read Thoughts": {
-  "gap": "needs primitive: divination or information",
+  "gap": "needs primitive: reading surface thoughts (Will negates); the manifester is stunned 1 round and the power ends on reading an Intelligence 26+ mind",
   "sha256": "f35421a0d76f7f3070b7e6aa9577205c2e0d7055bfab990249f75a6b378cb05b"
  },
  "power|Expanded Psionics Handbook|Reality Revision": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: duplicate a chosen power up to a level cap, or one of a list of wish-like effects",
   "sha256": "c37f44b1fb54f8113a5216d638b62b1149097ad04b0b8e1f2feed9adff9203dd"
  },
  "power|Expanded Psionics Handbook|Recall Death": {
@@ -1816,7 +1812,7 @@
   "sha256": "a027ffe0f6d1325c4e1260560aa1282143361095627035f1649168049f28dfe9"
  },
  "power|Expanded Psionics Handbook|Restore Extremity": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: restoring a severed limb or head (no hit point or condition effect stated)",
   "sha256": "480f5442a409f866f1e9a35ac46088bc168c82fb3461551fae61acd4291c253e"
  },
  "power|Expanded Psionics Handbook|Retrieve": {
@@ -1832,7 +1828,7 @@
   "sha256": "0251056191734ee2e65d4944d6576f7fe4f4c75c9719740946069ead3b734b26"
  },
  "power|Expanded Psionics Handbook|Sense Link": {
-  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "gap": "needs primitive: shared senses with a willing creature (the manifester loses its Dexterity bonus to AC while sensing through it)",
   "sha256": "9608094dde5cd409019d5816b113a696de60fb406cfebd4e6150a88ba3a62d68"
  },
  "power|Expanded Psionics Handbook|Sense Link, Forced": {
@@ -1840,7 +1836,7 @@
   "sha256": "abe5750a2c7fd5f2003e9c347bb2ce6051e8b1cf659ef284d0c9f9fd169037df"
  },
  "power|Expanded Psionics Handbook|Sensitivity to Psychic Impressions": {
-  "gap": "needs primitive: divination or information",
+  "gap": "needs primitive: divination of a location's past events by concentration",
   "sha256": "8cf877465e7cc5818c4a71731b8bfc87bf397ac4da94fe6f5f6cc9d4b6a417c4"
  },
  "power|Expanded Psionics Handbook|Sequester, Psionic": {
@@ -1888,11 +1884,11 @@
   "sha256": "d871c921d5849bce862efebf707fb4747b53852005980b3c440b7761b189a745"
  },
  "power|Expanded Psionics Handbook|Suspend Life": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: suspended-animation trance (ends 4 rounds after taking damage)",
   "sha256": "030e2446bfbb54244de69d6e991db3a16eb93d9c33b9587aee3149358cfb2f28"
  },
  "power|Expanded Psionics Handbook|Sustenance": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: food and water needs (the row also carries a sidebar fragment about gaze attack immunity from another power)",
   "sha256": "ca8cd1ba47a69d19a8655c780dd9bcd55b6c5a0df4b00732cd24ef734420c138"
  },
  "power|Expanded Psionics Handbook|Synesthete": {
@@ -1900,7 +1896,7 @@
   "sha256": "a5f8800847c960e5f9c1c1724fcdac0b823ca5d975945654fbbe90e825a9122a"
  },
  "power|Expanded Psionics Handbook|Telekinetic Force": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: telekinetic movement of an object of up to 250 lb., 20 ft. per round (Will negates for a possessed object)",
   "sha256": "c406642fe3f14e57ed9856f4c868fd10d7fbe61ab377b7cb6772e069ea6016a6"
  },
  "power|Expanded Psionics Handbook|Telekinetic Sphere, Psionic": {
@@ -1952,7 +1948,7 @@
   "sha256": "5b702899ce738179cd901fa0559495bf8abc24ba63665e612c00ac90266dc119"
  },
  "power|Expanded Psionics Handbook|Tonques, Psionic": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: language comprehension (as tongues; not with creatures immune to mind-affecting powers)",
   "sha256": "18baf0a1a68b2ae144bd25279e4df8f6a41858c40c148e82a55d32038f83e591"
  },
  "power|Expanded Psionics Handbook|Touchsight": {
@@ -1968,7 +1964,7 @@
   "sha256": "ec1a008da1d5ef0dd0b65908b511d82089ce49f94c46d2825ef608ed9c6e595c"
  },
  "power|Expanded Psionics Handbook|True Creation": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: creating a permanent nonmagical item",
   "sha256": "6763d12c6b5039abea3444166cc73854b52d1a26ae48d8ce7d0618bbc5d342a7"
  },
  "power|Expanded Psionics Handbook|True Metabolism": {
@@ -2004,7 +2000,7 @@
   "sha256": "9c9bd82f3ec006963e78fe63ca88ea78d8d014a4c27ec9b8ee55c46a44d912a8"
  },
  "power|Expanded Psionics Handbook|Wall Walker": {
-  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "gap": "needs primitive: walking on walls and ceilings at half speed (no Climb checks, Dexterity bonus to AC kept, no jumping or running)",
   "sha256": "fdc4a8266e44c984c67be40a2028ebfb721801641c0b408b4396636e2170749c"
  },
  "power|Expanded Psionics Handbook|Wall of Ectoplasm": {
@@ -2146,10 +2142,6 @@
  "soulmeld|Magic of Incarnum|Necrocarnum Weapon": {
   "gap": "needs primitive: skill, utility or out-of-combat benefit",
   "sha256": "e1d023209a0e9449ef5e8e9a7d0dbfd6090bdc8bd65942ae3a916a30c791e356"
- },
- "soulmeld|Magic of Incarnum|Pegasus Cloak": {
-  "gap": "needs primitive: skill, utility or out-of-combat benefit",
-  "sha256": "3acf211a6228d2e47a3981fe4e48fb4d10234af249d4f771be8ce82e71f27775"
  },
  "soulmeld|Magic of Incarnum|Phoenix Belt": {
   "gap": "needs primitive: skill, utility or out-of-combat benefit",
@@ -2512,7 +2504,7 @@
   "sha256": "b3fa9bc473c8ec2037cfb6cfe2cd0cb1bdb6e915475f59b5df2891e7eace2e77"
  },
  "vestige|Tome of Magic (Pact Magic)|Naberius": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: command (a one-word compulsion on a living creature within 30 ft., Will negates; suggestion from binder level 14), once per 5 rounds; and ability damage healing of 1 point per round",
   "sha256": "31ce2073d40aa94f340c4bb0c341257e8dd06cf0be6ff8451e02b45bc6466c74"
  },
  "vestige|Tome of Magic (Pact Magic)|Ronove": {
