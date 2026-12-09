@@ -286,7 +286,7 @@ class Rules(unittest.TestCase):
                 card = c.apply_armor({"resistance": {}}, e["rule"])
                 self.assertTrue(all(v >= 1 for v in card["resistance"].values()))
             kinds[e["kind"]] += 1
-        self.assertEqual(kinds, Counter(weapon=9, armor=8))
+        self.assertEqual(kinds, Counter(weapon=10, armor=8))
 
     def test_burst_affixes_add_critical_dice(self):
         bursts = {key.split("|")[2]: e["rule"] for key, e in converted("weapon")
