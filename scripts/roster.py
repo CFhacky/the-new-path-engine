@@ -876,7 +876,7 @@ class Turn(a.Turn):
         self.s.setdefault("activity", {})[self.ids[i]] = dict(
             index=self.s["index"],
             feet=feet,
-            speed=self.travel(i).get("speed", x.get("speed", 0)),
+            speed=self.land_speed(i, self.travel(i), haste=False),
             combat=bool(fired),
             speaking=any(self.rules[i].get(n, {}).get("verbal") for n in fired),
             physical=bool(fired or feet),
@@ -1187,8 +1187,14 @@ class Turn(a.Turn):
         x = self.people[i]
         travel = dict(x.get("mobility", {}).get(self.u[i].get("form"), {}))
         speeds = [m["value"] for m in self.u[i]["mods"] if m["stat"] == "flight"]
-        travel["fly"] = max([travel.get("fly", x.get("fly", 0)), *speeds])
+        travel["fly"] = a.fly_speed(max([travel.get("fly", x.get("fly", 0)), *speeds]),
+                                    self.u[i]["mods"])
         return travel
+
+    def land_speed(self, i, travel, haste=True):
+        """The land speed after "speed" modifiers and haste (abilities.SPEED_MOD)."""
+        x = self.people[i]
+        return a.land_speed(travel.get("speed", x.get("speed", 0)), self.u[i]["mods"], haste)
 
     def expire(self, i, at):
         flying = self.travel(i)["fly"]
@@ -1272,9 +1278,7 @@ class Turn(a.Turn):
                 not a.immobile(self.u[i]) and "holding" not in self.u[i] and not self.moved,
                 "movement unavailable",
             )
-            speed = travel.get("speed", x.get("speed", 0))
-            if any(m["group"] == "haste.extra" for m in self.u[i]["mods"]):
-                speed += min(speed, 30)
+            speed = self.land_speed(i, travel)
             fly = travel.get("fly", x.get("fly", 0))
             if "entangled" in self.u[i]:
                 # SRD Entangled: half speed.
@@ -1377,9 +1381,8 @@ class Turn(a.Turn):
                 point(dest)
                 prev = x["position"]
                 mode = "fly" if dest[2] or prev[2] else "speed"
-                speed = travel.get(mode, x.get(mode, 0))
-                if mode == "speed" and any(m["group"] == "haste.extra" for m in self.u[i]["mods"]):
-                    speed += min(speed, 30)
+                speed = (self.land_speed(i, travel) if mode == "speed"
+                         else travel.get(mode, x.get(mode, 0)))
                 if "entangled" in self.u[i]:
                     speed = speed / 2
                 speed = self.fogbound(prev, speed)

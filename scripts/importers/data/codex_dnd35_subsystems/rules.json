@@ -3390,6 +3390,31 @@
    "telepathy"
   ]
  },
+ "power|Expanded Psionics Handbook|Burst": {
+  "params": [],
+  "rule": {
+   "cost": {
+    "pp": 1
+   },
+   "effects": [
+    {
+     "bonus": "enhancement",
+     "group": "burst.speed",
+     "op": "mod",
+     "stat": "speed",
+     "until": "start",
+     "value": 10
+    }
+   ],
+   "manual": true,
+   "time": "swift"
+  },
+  "sha256": "073aee2570bddb7e729d1c8e61ccb06861c3e2b07f2c75ace7cfffaf45e73e3d",
+  "spell_level": 1,
+  "tags": [
+   "psychoportation"
+  ]
+ },
  "power|Expanded Psionics Handbook|Control Sound": {
   "omits": [
    "the bonus on the manifester only (the text allows any creature)",
@@ -4440,6 +4465,40 @@
   "tags": [
    "telepathy",
    "mind_affecting"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Skate": {
+  "omits": [
+   "the manifester only (the text also allows a willing creature or an object)",
+   "skating up an incline (speed back to normal) or down a decline (+15 ft. circumstance bonus): the engine tracks no slopes",
+   "the longer jumps a higher speed gives (no jump distances in a fight)"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 1
+   },
+   "effects": [
+    {
+     "bonus": "enhancement",
+     "group": "skate.speed",
+     "op": "mod",
+     "stat": "speed",
+     "turns": "{10*level}",
+     "until": "start",
+     "value": 15
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "5be545a8d06264ebefc5b99a4fe4a1610818fd651fd147cd9e4c1b0f11243c06",
+  "spell_level": 1,
+  "tags": [
+   "psychoportation"
   ]
  },
  "power|Expanded Psionics Handbook|Steadfast Perception": {

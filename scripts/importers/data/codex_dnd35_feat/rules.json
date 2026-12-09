@@ -381,13 +381,27 @@
   "sha256": "60e21d19a21a9ea52003c2ca8ac74c97f721e199275f21c1dcc3e2b8779a90eb"
  },
  "epic_feat|Epic Level Handbook|Epic Speed": {
-  "gap": "needs primitive: movement speed modifier",
+  "kind": "modifier",
+  "omits": "only in medium, light or no armor; typed enhancement: it does not stack with magic speed increases",
   "prerequisites": {
    "abilities": {
     "dex": 23
    },
    "epic": true,
    "review": 3
+  },
+  "rule": {
+   "effects": [
+    {
+     "bonus": "enhancement",
+     "group": "codex.epic_speed.speed",
+     "op": "mod",
+     "stat": "speed",
+     "until": "encounter",
+     "value": 30
+    }
+   ],
+   "time": "initial"
   },
   "sha256": "3d102bd17543619695a176330e7c22135126ef6d7034d5952f3e920434b11e6c"
  },
@@ -6113,7 +6127,20 @@
   "sha256": "77253e54e6a7c334e8989c73b1914038a9175de97654f5687bcbf424c557bccb"
  },
  "feat|Complete_Warrior|DASH": {
-  "gap": "needs primitive: speed modifier",
+  "kind": "modifier",
+  "omits": "only in light or no armor with a light load: opt in on such a sheet",
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.dash.speed",
+     "op": "mod",
+     "stat": "speed",
+     "until": "encounter",
+     "value": 5
+    }
+   ],
+   "time": "initial"
+  },
   "sha256": "ace8b5abcb163a51e0ca992f8f2670ecfa2dd10d8d154bbea04acf95afef1098"
  },
  "feat|Complete_Warrior|DEFENSIVE STRIKE": {

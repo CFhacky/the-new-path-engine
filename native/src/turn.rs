@@ -433,6 +433,8 @@ const MOD_STATS: &[&str] = &[
     "enhancement",
     // abilities.MODS: d100 Fate, Insanity and Corruption points.
     "fate", "insanity", "corruption",
+    // abilities.MODS SPEED_MOD: land and fly speed in feet.
+    "speed", "speed.fly",
 ];
 /// terrain.OBSCURING, OBSCURED_REACH, OBSCURED_CHANCE, SOLID_FOG and
 /// SOLID_FOG_SPEED: fog that blocks sight beyond 5 feet and gives 20%
@@ -551,6 +553,62 @@ fn mod_total<'a>(mods: impl Iterator<Item = &'a Value>) -> i64 {
         }
     }
     plain + typed.iter().map(|t| t.1 + t.2).sum::<i64>()
+}
+/// mod_total over feet (SPEED_MOD): the same consolidation with a haste row
+/// whose value may be fractional (a mobility speed of 22.5 ft.).
+fn feet_total(rows: &[(f64, &str)]) -> f64 {
+    let mut plain = 0.0;
+    let mut typed: Vec<(&str, f64, f64)> = Vec::new();
+    for &(value, kind) in rows {
+        if STACKING_BONUSES.contains(&kind.split('/').next().unwrap_or("")) {
+            plain += value;
+        } else if let Some(t) = typed.iter_mut().find(|t| t.0 == kind) {
+            t.1 = t.1.max(value);
+            t.2 = t.2.min(value);
+        } else {
+            typed.push((kind, value.max(0.0), value.min(0.0)));
+        }
+    }
+    plain + typed.iter().map(|t| t.1 + t.2).sum::<f64>()
+}
+/// abilities.land_speed (SPEED_MOD): the land speed after "speed" modifiers
+/// and, with `haste`, haste's extra speed as an enhancement bonus of up to
+/// +30 ft. (not more than the base). None: no modifier applies.
+fn land_speed(speed: f64, mods: &[Value], haste: bool) -> Option<f64> {
+    let mut rows: Vec<(f64, &str)> = mods
+        .iter()
+        .filter(|m| m["stat"] == json!("speed"))
+        .map(|m| (m["value"].as_f64().unwrap_or(0.0), m.get("bonus").and_then(Value::as_str).unwrap_or("untyped")))
+        .collect();
+    if haste && mods.iter().any(|m| m["group"] == json!("haste.extra")) {
+        rows.push((speed.min(30.0), "enhancement"));
+    }
+    if rows.is_empty() { None } else { Some((speed + feet_total(&rows)).max(0.0)) }
+}
+/// fight.approach's land speed: the form's mobility speed, else the actor's
+/// (30 when it has none), after speed modifiers and haste (land_speed).
+pub fn approach_speed(state: &Value, i: usize) -> f64 {
+    let x = &state["actors"][i];
+    let form = state["units"][i]["form"].as_str().unwrap_or("");
+    let base = x
+        .get("mobility")
+        .and_then(|m| m.get(form))
+        .and_then(|m| m.get("speed"))
+        .or(x.get("speed"))
+        .and_then(Value::as_f64)
+        .unwrap_or(30.0);
+    let mods = state["units"][i]["mods"].as_array().cloned().unwrap_or_default();
+    land_speed(base, &mods, true).unwrap_or(base)
+}
+/// abilities.fly_speed (SPEED_MOD): a fly speed after "speed.fly" modifiers;
+/// a creature without one gains none.
+fn fly_speed(fly: f64, mods: &[Value]) -> f64 {
+    let rows: Vec<(f64, &str)> = mods
+        .iter()
+        .filter(|m| m["stat"] == json!("speed.fly"))
+        .map(|m| (m["value"].as_f64().unwrap_or(0.0), m.get("bonus").and_then(Value::as_str).unwrap_or("untyped")))
+        .collect();
+    if rows.is_empty() || fly == 0.0 { fly } else { (fly + feet_total(&rows)).max(0.0) }
 }
 /// abilities.DR_PROPERTIES and ENHANCEMENT_OVERCOMES (DR_BYPASS, owner
 /// ruling 2026-12-09): what a 3.5 strike can carry to overcome DR, and the
@@ -3957,17 +4015,15 @@ impl Turn {
         let mods: Vec<Value> = self.s["units"][k]["mods"].as_array().cloned().unwrap_or_default();
         if fly {
             let base = mobility.get("fly").or(x.get("fly")).and_then(Value::as_f64).unwrap_or(0.0);
-            mods.iter()
+            let fly = mods
+                .iter()
                 .filter(|m| m["stat"] == json!("flight"))
                 .filter_map(|m| m["value"].as_f64())
-                .fold(base, f64::max)
+                .fold(base, f64::max);
+            fly_speed(fly, &mods)
         } else {
             let speed = mobility.get("speed").or(x.get("speed")).and_then(Value::as_f64).unwrap_or(0.0);
-            if mods.iter().any(|m| m["group"] == json!("haste.extra")) {
-                speed + speed.min(30.0)
-            } else {
-                speed
-            }
+            land_speed(speed, &mods, true).unwrap_or(speed)
         }
     }
     /// The actor's reach in feet (roster default 5).
@@ -5485,16 +5541,26 @@ impl Turn {
             json!(feet)
         };
         let speaking = fired.iter().any(|n| self.rule(i, n).get("verbal") == Some(&json!(true)));
-        let record = json!({
-            "index": self.s["index"],
-            "feet": feet_json,
-            "speed": self.s["actors"][i]
+        let speed = {
+            let base = self.s["actors"][i]
                 .get("mobility")
                 .and_then(|m| m.get(self.s["units"][i]["form"].as_str().unwrap_or("")))
                 .and_then(|m| m.get("speed"))
                 .or_else(|| self.s["actors"][i].get("speed"))
                 .cloned()
-                .unwrap_or(json!(0)),
+                .unwrap_or(json!(0));
+            // roster.Turn.land_speed(haste=False): "speed" modifiers only.
+            let mods = self.s["units"][i]["mods"].as_array().cloned().unwrap_or_default();
+            match land_speed(base.as_f64().unwrap_or(0.0), &mods, false) {
+                Some(v) if is_int(&base) => json!(v as i64),
+                Some(v) => json!(v),
+                None => base,
+            }
+        };
+        let record = json!({
+            "index": self.s["index"],
+            "feet": feet_json,
+            "speed": speed,
             "combat": !fired.is_empty(),
             "speaking": speaking,
             "physical": !fired.is_empty() || feet != 0.0,

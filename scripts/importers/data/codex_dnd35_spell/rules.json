@@ -1475,10 +1475,55 @@
  "spell|Complete Mage|Heart Of Air": {
   "sha256": "48be89dfd0a74cb16df6970b3d8b961d4ce3adae3a1560aa25a096670ac534bb",
   "spell_level": 2,
-  "gap": "needs primitive: fly speed increase",
   "tags": [
    "transmutation",
    "air"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "skill.jump",
+     "value": 10,
+     "group": "codex.heart_of_air.skill.jump",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 600
+      }
+     },
+     "bonus": "enhancement"
+    },
+    {
+     "op": "mod",
+     "stat": "speed.fly",
+     "value": 10,
+     "group": "codex.heart_of_air.speed.fly",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 600
+      }
+     },
+     "bonus": "enhancement"
+    }
+   ]
+  },
+  "omitted": [
+   "immediate-action feather fall for 1 round/level, then the spell ends",
+   "light fortification and critical immunity with the other heart spells"
+  ],
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Complete Mage|Heart Of Earth": {
@@ -3473,7 +3518,7 @@
  "spell|Races of the Dragon|Wings Of Swift Flying": {
   "sha256": "8e702498709ff14279ef86725a324c2d1fcbd147eba7f313a5467c40d2623559",
   "spell_level": 1,
-  "gap": "needs primitive: fly speed increase",
+  "gap": "needs primitive: fly speed bonus only to spell or power flight (natural wings gain nothing)",
   "tags": [
    "evocation",
    "force"
@@ -11922,9 +11967,37 @@
  "spell|Spell Compendium|Cloud Wings": {
   "sha256": "f3f1cd40b332a8b8306e663cef0f914bcb01d89d8c7f945c20e5ae14ad44333b",
   "spell_level": 2,
-  "gap": "needs primitive: fly speed increase",
   "tags": [
    "transmutation"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "speed.fly",
+     "value": 30,
+     "group": "codex.cloud_wings.speed.fly",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 600
+      }
+     }
+    }
+   ]
+  },
+  "omitted": [
+   "touch, any creature: the rule raises the caster's fly speed"
+  ],
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Cloud-Walkers": {

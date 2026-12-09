@@ -589,6 +589,9 @@ def item_spell(sp, cl, cost):
         rule.pop(k, None)
     if sp.get("time"):
         rule["time"] = sp["time"]
+    if sp.get("free"):
+        # "As a free action": no action spent (abilities rule "free").
+        rule["free"] = True
     if sp.get("rounds"):
         # "as the spell, but with a duration of N rounds"
         for e in rule["effects"]:

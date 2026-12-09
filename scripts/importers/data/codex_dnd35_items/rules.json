@@ -2384,7 +2384,7 @@
   "sha256": "b8c73b6a76b9de226acb9ae7e601836a4787ce2ed7928cdde96c5e9d5b1b5d16"
  },
  "magic_item|Arms and Equipment Guide|Charts of Certainty": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "no combat effect: a navigation map",
   "sha256": "9c77978feb252a8674d8769caa0a87670eaafab1f5aa3313e391107159afe1d4"
  },
  "magic_item|Arms and Equipment Guide|Choker of Eloquence": {
@@ -2527,7 +2527,7 @@
   "sha256": "2f16cddedc4fc2a330a2cc812142bb87f465958e35fc59829044e46d4dceb6e3"
  },
  "magic_item|Arms and Equipment Guide|Cloud Keel": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "no combat effect: a vehicle's movement",
   "sha256": "13dd98f0740d26174f71718a762ec5feb489d299f74f8d1cad5a72afd84b2800"
  },
  "magic_item|Arms and Equipment Guide|Coin of Eternal Rest": {
@@ -3203,7 +3203,7 @@
   "sha256": "e044f45164f23e2e46a680f040687eb66f413a170cb04742491ca57efb98c211"
  },
  "magic_item|Arms and Equipment Guide|Earth Keel": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "no combat effect: a vehicle's movement",
   "sha256": "f34d3ec2b2404929fa8ab74efebfa14ffa6d94424ebf465a517b3a601891eef5"
  },
  "magic_item|Arms and Equipment Guide|Eldritch Exhaust": {
@@ -4129,7 +4129,7 @@
   "sha256": "4244681e10408d6bf6ccb4f2040db8f5acda83b949ff847f9a88f0f942ca7b4f"
  },
  "magic_item|Arms and Equipment Guide|Gloves of Brachiation": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "needs primitive: movement through tree canopy; Jump bonus only while above ground",
   "sha256": "b35b777725e9f4caab166200142e100dff042f62ac22eb87ea4749ef2dec6fe0"
  },
  "magic_item|Arms and Equipment Guide|Gnome Steam Bow": {
@@ -6660,7 +6660,7 @@
   "sha256": "505b5f3a7513d14a0c58238cde6ca6eec87af31db8747d8d1eae7ebd48bbe071"
  },
  "magic_item|Arms and Equipment Guide|Self-Propelled Vehicle": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "no combat effect: a vehicle's movement",
   "sha256": "ae214b82c2ec6fa068c6e38d39b2d913fb7a4978b169af5c58e35fb8eacc7b76"
  },
  "magic_item|Arms and Equipment Guide|Shadowstrike": {
@@ -7053,7 +7053,7 @@
   "sha256": "36b5e6b56c003a64ebea976db102a352bcdf7afb8b542605709b37985e549bdc"
  },
  "magic_item|Arms and Equipment Guide|Spear of Skirmishing": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "needs primitive: +10 ft. speed in a round the wielder throws the weapon; returning thrown weapon",
   "sha256": "81caba08e79097729667c1cc02bdc68a64487be6c0d6f033746afb9bf0e7122d"
  },
  "magic_item|Arms and Equipment Guide|Spear of the Hunt": {
@@ -7097,7 +7097,7 @@
   "sha256": "187f65d324d13c39f474029845c3f47e6d82eccdf708648213a69e89f2f9138e"
  },
  "magic_item|Arms and Equipment Guide|Speedy Wheels": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "no combat effect: a vehicle's movement",
   "sha256": "e88c93c999ed92b25ade72fff05deff63ffe0b916cdd505b426e1dfce18cbaf4"
  },
  "magic_item|Arms and Equipment Guide|Spell Shield Falchion": {
@@ -8749,11 +8749,94 @@
   "sha256": "989ccc9944754ccf9c2c351e828a6d4f075b29be59fade59588a303d8533c8a5"
  },
  "magic_item|Dungeon Master's Guide v3.5|Boots of Speed": {
-  "gap": "needs primitive: speed modifier",
+  "derive": {},
+  "kind": "spell",
+  "omitted": [
+   "the 10 rounds a day are spent a round per activation (the text lets them fall in any rounds)"
+  ],
+  "params": {},
+  "pools": {
+   "cx_boots_of_speed": {
+    "max": 10,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Haste": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_boots_of_speed": 1
+    },
+    "effects": [
+     {
+      "group": "codex.haste.accuracy",
+      "op": "mod",
+      "stat": "accuracy",
+      "turns": 1,
+      "until": "end",
+      "value": 1
+     },
+     {
+      "group": "codex.haste.ac",
+      "op": "mod",
+      "stat": "ac",
+      "turns": 1,
+      "until": "end",
+      "value": 1
+     },
+     {
+      "group": "codex.haste.ref",
+      "op": "mod",
+      "stat": "ref",
+      "turns": 1,
+      "until": "end",
+      "value": 1
+     },
+     {
+      "group": "codex.haste.extra",
+      "op": "mod",
+      "stat": "extra",
+      "turns": 1,
+      "until": "end",
+      "value": 1
+     }
+    ],
+    "free": true,
+    "manual": true,
+    "time": "start"
+   }
+  },
   "sha256": "d8e30e0c48a6ee56ee2bccf2ec6a219551dd3c1d14507fe07d85b7270e09dae8"
  },
  "magic_item|Dungeon Master's Guide v3.5|Boots of Striding and Springing": {
-  "gap": "needs primitive: speed modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Boots of Striding and Springing": {
+    "effects": [
+     {
+      "bonus": "enhancement",
+      "group": "cx.boots_of_striding_and_springing.speed",
+      "op": "mod",
+      "stat": "speed",
+      "until": "encounter",
+      "value": 10
+     },
+     {
+      "bonus": "competence",
+      "group": "cx.boots_of_striding_and_springing.skill.jump",
+      "op": "mod",
+      "stat": "skill.jump",
+      "until": "encounter",
+      "value": 5
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "9e51a51b257cb50b8aff71f44eb0581903bf154f2a681fca4e33e332319c98ae"
  },
  "magic_item|Dungeon Master's Guide v3.5|Boots of Teleportation": {
@@ -8905,7 +8988,7 @@
   "sha256": "643d74d622530ac7fdb4ad1b16e790559a7f96ca32e821ba8c1d59f80c360a87"
  },
  "magic_item|Dungeon Master's Guide v3.5|Carpet of Flying": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "needs primitive: mounted combat (a flying carpet carrying its riders)",
   "sha256": "61aa787674a9a87a62a3b27e16683a3e5415738cd094fae03aef669e6f9a5402"
  },
  "magic_item|Dungeon Master's Guide v3.5|Caster’s Shield": {
@@ -9460,7 +9543,7 @@
   "sha256": "80d1c28c35c00efceaebcbe253d50a707f27d7866f650eace374a47b73c1c9b3"
  },
  "magic_item|Dungeon Master's Guide v3.5|Eversmoking Bottle": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "needs primitive: an obscuring smoke area created in the fight and spreading each round",
   "sha256": "a5c024403f42614646b8dd673f5c4d80d7997579a0b190d17bfc0b44b1bebf7a"
  },
  "magic_item|Dungeon Master's Guide v3.5|Evocation": {
@@ -10030,11 +10113,33 @@
   "sha256": "6dcb656b2fcced2af3097164c117cd0bebe24f1dba165bc33466720cb23766f7"
  },
  "magic_item|Dungeon Master's Guide v3.5|Horseshoes of Speed": {
-  "gap": "needs primitive: speed modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "only on an animal wearing all four shoes (the animal's sheet carries them)",
+   "longer jumps (no jump distances in a fight)"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Horseshoes of Speed": {
+    "effects": [
+     {
+      "bonus": "enhancement",
+      "group": "cx.horseshoes_of_speed.speed",
+      "op": "mod",
+      "stat": "speed",
+      "until": "encounter",
+      "value": 30
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "89105298b7fa0ed608e7e9ecb85b0addcb3c183ef4ccd208ba657ab0d8ffcf4d"
  },
  "magic_item|Dungeon Master's Guide v3.5|Horseshoes of a Zephyr": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "needs primitive: mounted combat (the horse walks on air and liquid)",
   "sha256": "88b5afa38ecc2969e3928e13e6591a3eae902b193de1cd77fb1478f72688b4b5"
  },
  "magic_item|Dungeon Master's Guide v3.5|Illumination": {
@@ -10180,7 +10285,7 @@
   "sha256": "446ae26d463feef5efc10ca2f1ed3ee247b2d80a1433dc0827d512cce801fed2"
  },
  "magic_item|Dungeon Master's Guide v3.5|Ivory Goats": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "needs primitive: summoned creature (figurine mounts)",
   "sha256": "628c3a9680a39b7bb174d390fb56c9811cc657d56937b685c5684e5093897772"
  },
  "magic_item|Dungeon Master's Guide v3.5|Javelin of Lightning": {
@@ -11178,7 +11283,7 @@
   "sha256": "20fccdc89b7d92782b35afca84b2701f9e6c2f1b803704173f5bc39e8c732b0a"
  },
  "magic_item|Dungeon Master's Guide v3.5|Rope.of Climbing": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "no combat effect: an animated climbing rope",
   "sha256": "f51fd385a111973b8e6095f6199efccd4135c39d99deba64081daa7fc2d9d0a6"
  },
  "magic_item|Dungeon Master's Guide v3.5|Rulership": {
@@ -11300,7 +11405,7 @@
   "sha256": "d4ddacf836e2adc299a251e731e0dca2352aa35ce9eb998d4da64bcee85472b7"
  },
  "magic_item|Dungeon Master's Guide v3.5|Slippers of Spider Climbing": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "needs primitive: climb speed on walls and ceilings (10 minutes a day)",
   "sha256": "adfc04922c6823b1a0ab8a1d67b994d926d50f19f749009e29fef6f5666e4a1d"
  },
  "magic_item|Dungeon Master's Guide v3.5|Spell Storing": {
@@ -11376,7 +11481,7 @@
   "sha256": "bbbfb08fcf6536d9fcd5c101277060c755566a5fefd79958e8d4ff911c189f00"
  },
  "magic_item|Dungeon Master's Guide v3.5|Stone of Weight (Loadstone)": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "needs primitive: base land speed halved",
   "sha256": "41b716918b34ce80669781eb9b073b5ef92d9dd633c8595800e36f219c3d9619"
  },
  "magic_item|Dungeon Master's Guide v3.5|Sun Blade": {
@@ -11892,7 +11997,40 @@
   "sha256": "8016b905cbf6323c80f1627807bbdf4e45ef999d16da6a4d2a1c9a3487a5df1f"
  },
  "magic_item|Dungeon Master's Guide v3.5|Winged Shield": {
-  "gap": "needs primitive: speed modifier",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [
+   "the +3 heavy wooden shield itself (needs primitive: armor item (max Dex and check penalty))",
+   "the carrying limits (133 lb. at 60 feet, 266 lb. at 40 feet)",
+   "flight lasts as the spell at caster level 5 (5 minutes)"
+  ],
+  "params": {},
+  "pools": {
+   "cx_winged_shield": {
+    "max": 1,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Fly": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_winged_shield": 1
+    },
+    "effects": [
+     {
+      "group": "cx.winged_shield.flight",
+      "op": "mod",
+      "stat": "flight",
+      "turns": 50,
+      "until": "end",
+      "value": 60
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "cdbb44959b689c331f286404c914a3ef310b7421636bf9cec042814bd734154f"
  },
  "magic_item|Dungeon Master's Guide v3.5|Withering": {
@@ -13054,7 +13192,7 @@
   "sha256": "9e11d8779c9f83df6bf7a2429eccab2a2a5181db775c68cdd2e353c35ca717b1"
  },
  "magic_item|Magic Item Compendium|Boots Of Desperation": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "needs primitive: activation only at half hit points or fewer; dodge bonus to AC against attacks of opportunity only",
   "sha256": "2e04f49d58e9eb53f25479f332bb107164201723a1a0fe5cb9d1df478117d048"
  },
  "magic_item|Magic Item Compendium|Boots Of Dragonstriding": {
@@ -13074,7 +13212,28 @@
   "sha256": "aca03a7455bd341068db042dc2096df055bde7d465060a3ebdcbd7ff98ee710a"
  },
  "magic_item|Magic Item Compendium|Boots Of Skating": {
-  "gap": "needs primitive: speed modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "skating up an incline removes the bonus and down a decline adds 10 ft. (the engine tracks no slopes or inclines)"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Boots Of Skating": {
+    "effects": [
+     {
+      "bonus": "enhancement",
+      "group": "cx.boots_of_skating.speed",
+      "op": "mod",
+      "stat": "speed",
+      "until": "encounter",
+      "value": 10
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "2d6dae622b0292efbcb2a828cc6538723ff64a64c3d031c0cc89f125c3607626"
  },
  "magic_item|Magic Item Compendium|Boots Of Stomping": {
@@ -13090,7 +13249,7 @@
   "sha256": "74e3f10075c776cb2fee5bda20b5ba02b4e173979eb30ddf85b75ac8674097f0"
  },
  "magic_item|Magic Item Compendium|Boots Of The Mountain King": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "needs primitive: ignoring difficult terrain (rubble, stairs and slopes)",
   "sha256": "2a677e3ec5f268b7212feac1524c711897b888cefcea838d990d6417f1d3917a"
  },
  "magic_item|Magic Item Compendium|Boots Of The Mountain King, Greater": {
@@ -13098,7 +13257,29 @@
   "sha256": "1ee7721346eae32ff01cf410895b12c7883b2d2b700cff5d0b16c0a71585195b"
  },
  "magic_item|Magic Item Compendium|Boots Of The Unending Journey": {
-  "gap": "needs primitive: speed modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "only for a neutral good, lawful neutral, neutral, chaotic neutral or neutral evil wearer (the sheet equips it only so)",
+   "relic power: pass without trace (no combat effect) and immunity to fatigue and exhaustion (needs primitive: fatigue)"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Boots Of The Unending Journey": {
+    "effects": [
+     {
+      "bonus": "enhancement",
+      "group": "cx.boots_of_the_unending_journey.speed",
+      "op": "mod",
+      "stat": "speed",
+      "until": "encounter",
+      "value": 10
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "f914a8f2f55e2dd543179096517b0b608791bc4cc5f266d921e0d6914c989d2a"
  },
  "magic_item|Magic Item Compendium|Boots Of Tracklessness": {
@@ -13267,7 +13448,28 @@
   "sha256": "0198e1fa7e7e241b87f6feaa873000fd646f8a0d876de408828e5e00e6dcdfcc"
  },
  "magic_item|Magic Item Compendium|Bracers Of Blinding Strike": {
-  "gap": "needs primitive: speed modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "one extra attack after a full attack, swift, 3/day (needs primitive: an extra attack after a full attack)"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Bracers Of Blinding Strike": {
+    "effects": [
+     {
+      "bonus": "competence",
+      "group": "cx.bracers_of_blinding_strike.initiative",
+      "op": "mod",
+      "stat": "initiative",
+      "until": "encounter",
+      "value": 2
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "6e2c8fc1a6ea0aa84a33e4283bf0650a2454838567144424beb6eb2c08ee04d6"
  },
  "magic_item|Magic Item Compendium|Bracers Of Dawn": {
@@ -13323,7 +13525,7 @@
   "sha256": "4ecb9d97ae7057b3af41a975221ef5d205ea63029e2ca7e12985d2351549b87b"
  },
  "magic_item|Magic Item Compendium|Bracers Of Quick Strike": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "needs primitive: one extra attack after a full attack (swift, 1/day)",
   "sha256": "2ad8fabc39da224b485be19bc2528ada21b2da502355f0ab20314a15a8283f98"
  },
  "magic_item|Magic Item Compendium|Bracers Of Repulsion": {
@@ -13908,7 +14110,7 @@
   "sha256": "4a5ae3f99d7a62c2885760acea7a1b3e9783561b051dfbd91c4a72e7ca322840"
  },
  "magic_item|Magic Item Compendium|Cloudwalker Anklets": {
-  "gap": "needs primitive: air walk at the wearer's own speed",
+  "gap": "needs primitive: air walk (continuous)",
   "sha256": "456d2a25c2e698d4dea306b5559685bdec4afe9d75fd133a4bdc28b0cf12f5bf"
  },
  "magic_item|Magic Item Compendium|Cobra Straps": {
@@ -14184,11 +14386,33 @@
   "sha256": "9b5f97e7346f657d1da179ad316ce6454a3012d3946702db337cbde9266f1872"
  },
  "magic_item|Magic Item Compendium|Crystal Of Alacrity": {
-  "gap": "needs primitive: speed modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "only when attached to medium or heavy armor (the sheet carries it on such armor)",
+   "the Five Virtues set benefits (other rows)"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Crystal Of Alacrity": {
+    "effects": [
+     {
+      "bonus": "morale",
+      "group": "cx.crystal_of_alacrity.speed",
+      "op": "mod",
+      "stat": "speed",
+      "until": "encounter",
+      "value": 5
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "af372156a3b91135bf4132fc34dc0b80cb59635833a8b650b4a77e6dda57a46b"
  },
  "magic_item|Magic Item Compendium|Crystal Of Aquatic Action": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "needs primitive: swim speed; no armor check penalty on Swim checks",
   "sha256": "ec24514384a0e8a4ca8db4d77a03e09f8a2158e15961a22581881f42df22b95a"
  },
  "magic_item|Magic Item Compendium|Crystal Of Arcane Steel": {
@@ -14996,7 +15220,7 @@
   "sha256": "6ad6dced0ddad5505f9cb2efd663924ee3b38a6d1b2febefb9054622793ded60"
  },
  "magic_item|Magic Item Compendium|Finned Gauntlets": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "needs primitive: swim speed",
   "sha256": "39c7b18ccec34f91f5540ea868fa29979d2cd165f78d0119f1a32cef6efd8ee8"
  },
  "magic_item|Magic Item Compendium|Fireflower Pendant": {
@@ -17033,7 +17257,7 @@
   "sha256": "f4699b07ea19eeb93a92dfcd5f39767cefcb8d664a56eb00a27a4d537e7ee1a3"
  },
  "magic_item|Magic Item Compendium|Mask Of The Tiger": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "no combat effect: the Track feat and low-light vision",
   "sha256": "87a6faa390919666d081b21e95472bb4500eb10a4df7d62958196dccdced21e4"
  },
  "magic_item|Magic Item Compendium|Masking": {
@@ -17441,7 +17665,29 @@
   "sha256": "43ef4d18d15cd3bbf302311b4c78796d0eaf3d26d0cc0d32af1a98544649415c"
  },
  "magic_item|Magic Item Compendium|Panther Mask": {
-  "gap": "needs primitive: speed modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "the speed bonus only in light or no armor (the sheet carries it so)",
+   "the benefit of the Run feat (run speed and jumps: no running in a fight)"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Panther Mask": {
+    "effects": [
+     {
+      "bonus": "enhancement",
+      "group": "cx.panther_mask.speed",
+      "op": "mod",
+      "stat": "speed",
+      "until": "encounter",
+      "value": 5
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "8efe031d23e0d2b67ffd3b446844221d3b63d3370f478dc33e4f4080734fb8fc"
  },
  "magic_item|Magic Item Compendium|Paralytic Burst": {
@@ -17524,7 +17770,7 @@
   "sha256": "6a5413a1c2de428fc628929ad1edd19082adb5a7393ea2d9efed6fc638b1f5a3"
  },
  "magic_item|Magic Item Compendium|Phoenix Cloak": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "needs primitive: fly speed equal to the land speed",
   "sha256": "effd496b42061d8b3d7b00a51a6aa87de0b4e59d1e3429155d4069ed5ce2e626"
  },
  "magic_item|Magic Item Compendium|Phoenix Helm": {
@@ -17810,11 +18056,30 @@
   "sha256": "6fc6969966c96ece2dc2e2715645672fb1597aeae6789ca7e260f925d1ccc7ef"
  },
  "magic_item|Magic Item Compendium|Quickness": {
-  "gap": "needs primitive: speed modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Quickness": {
+    "effects": [
+     {
+      "bonus": "enhancement",
+      "group": "cx.quickness.speed",
+      "op": "mod",
+      "stat": "speed",
+      "until": "encounter",
+      "value": 5
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "59d060fccf1e3f1a79184e9effce0237ec03286e93a645bfbc0607f6a63bdbf0"
  },
  "magic_item|Magic Item Compendium|Quicksilver Boots": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "needs primitive: an extra move action as a swift action, with concealment against the attacks of opportunity it provokes",
   "sha256": "094cb4defd543ac12ffc97905d3477ed8d84cc53ad13ee44d0635dcc6147d367"
  },
  "magic_item|Magic Item Compendium|Quiver Of Energy": {
@@ -17971,7 +18236,7 @@
   "sha256": "3695a59d4c002a2da5c0e4d607ff57fc05d1bc7787730afb4343a827dba64c04"
  },
  "magic_item|Magic Item Compendium|Rapier Of Desperate Measures": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "needs primitive: relic power (keen and speed properties while below full hit points); +2 only for some alignments",
   "sha256": "5eb1f0fee091c300643c17f99908b91973a512f610f990e1ed87dde5658c51d4"
  },
  "magic_item|Magic Item Compendium|Raptor Arrow": {
@@ -17995,7 +18260,7 @@
   "sha256": "ccfc16b4635865acc210b1601ca4771c29bc08eeb7da092c17302b20840689a9"
  },
  "magic_item|Magic Item Compendium|Reins Of Ascension": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "needs primitive: mounted combat (the mount's Jump bonus and flight)",
   "sha256": "7cdc9f3b42cfdfa238cb810df339fa0c0629aa89e4f33beb50f9561b03bbb897"
  },
  "magic_item|Magic Item Compendium|Rela Spellsink Scarab": {
@@ -18011,7 +18276,7 @@
   "sha256": "5d508d5e9fc6958f9bb82c64c3c368c9d56d104da2d6578f39ca715c4fec65b9"
  },
  "magic_item|Magic Item Compendium|Repelling Gauntlets": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "needs primitive: push 5 feet and end a foe's move when it moves adjacent (immediate, Reflex DC 17)",
   "sha256": "8762f2352e0659ad54293fa6a1edbb9d2d0b04a33d98b79e10a9384065082938"
  },
  "magic_item|Magic Item Compendium|Replenishing Skin": {
@@ -18157,7 +18422,7 @@
   "sha256": "15485ad7ef492491f9582813dc7f6dd985a654446616a3c05c94cb3d4ee8349a"
  },
  "magic_item|Magic Item Compendium|Ring Of Entropic Deflection": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "needs primitive: miss chance against ranged attacks after moving 10 feet in a turn",
   "sha256": "4518b19d20e223076fd858a63b68bb13514d24063c9f571d259f9f2ee8d0029c"
  },
  "magic_item|Magic Item Compendium|Ring Of Essentia": {
@@ -18165,7 +18430,7 @@
   "sha256": "e5a9feb55730a57334b616c3140d65191feca405ec922844360474a01282c55d"
  },
  "magic_item|Magic Item Compendium|Ring Of Floating": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "no combat effect: floating on liquid",
   "sha256": "3c4d28e31755818dfa7dd3bf7d2d567e738789e29a1084e42395632c7d9db1b7"
  },
  "magic_item|Magic Item Compendium|Ring Of Four Winds": {
@@ -20055,11 +20320,34 @@
   "sha256": "c59e606eeea393f54338fc69ee3556ddef4d3250471211588aca6e3d9a82c98b"
  },
  "magic_item|Magic Item Compendium|Sandals Of Sprinting": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "needs primitive: speed bonus capped at twice the base speed (+30 ft. enhancement, swift, 3/day)",
   "sha256": "31cd4c3ade3f8defe43a94010dc0627426b059d5d78b76f718fbdf9eab6ff240"
  },
  "magic_item|Magic Item Compendium|Sandals Of The Light Step": {
-  "gap": "needs primitive: speed modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "ignoring extra movement costs for difficult terrain (needs primitive: ignoring difficult terrain)",
+   "leaving no tracks (no combat effect)",
+   "water walk 1/day, shareable with adjacent allies (needs primitive: walking on liquid)"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Sandals Of The Light Step": {
+    "effects": [
+     {
+      "bonus": "enhancement",
+      "group": "cx.sandals_of_the_light_step.speed",
+      "op": "mod",
+      "stat": "speed",
+      "until": "encounter",
+      "value": 10
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "5aadb8fe160d9ea8a0107b93516fda9b8d9bb33b0ca73ac6b3efba86d0b5f8ed"
  },
  "magic_item|Magic Item Compendium|Scarab Of Invulnerability": {
@@ -20765,7 +21053,7 @@
   "sha256": "d128338a26e9f8ccd6bbccaed4807b7f06b0b7fea8a15988ffbd8e10a94abb7d"
  },
  "magic_item|Magic Item Compendium|Standard Of Valor": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "needs primitive: an ally's extra save against a fear effect (immediate, 1/day)",
   "sha256": "485b5f90e5a7652e6ef067c69a6f554e88e976f6a11e7ccf9f88703e82f5351d"
  },
  "magic_item|Magic Item Compendium|Steadfast Boots": {
@@ -21816,7 +22104,7 @@
   "sha256": "0cce197746a60c0fda55e6b43d79b5cfbe323a37d725d9e5e009e0edbf597d57"
  },
  "magic_item|Magic Item Compendium|Vanguard Treads": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "needs primitive: ignoring difficult terrain; modifier on checks to resist bull rush and grapple",
   "sha256": "5f8b1beef6816e4d735d688e3b8eb3ba66bdb1edc31a9ded2c2cfad157de705e"
  },
  "magic_item|Magic Item Compendium|Vanisher Cloak": {
@@ -22246,7 +22534,38 @@
   "sha256": "04477e4e4d9c50df046c78aff9aa10161d0018c10d7478cb574a311f2ef0d9f8"
  },
  "magic_item|Magic Item Compendium|Winged Vest": {
-  "gap": "needs primitive: speed modifier",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [
+   "good maneuverability"
+  ],
+  "params": {},
+  "pools": {
+   "cx_winged_vest": {
+    "max": 5,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Winged Vest": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_winged_vest": 1
+    },
+    "effects": [
+     {
+      "group": "cx.winged_vest.flight",
+      "op": "mod",
+      "stat": "flight",
+      "turns": 5,
+      "until": "end",
+      "value": 60
+     }
+    ],
+    "manual": true,
+    "time": "swift"
+   }
+  },
   "sha256": "0097b13b2578554f5b69be7d285119e645dac6ec66697253fb0b139df3d53c50"
  },
  "magic_item|Magic Item Compendium|Wink Brooch": {
