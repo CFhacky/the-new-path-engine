@@ -6,7 +6,9 @@
     python fight.py rilvyr vs hobgoblin dire-rat --count 20
 
 Names before ``vs`` fight names after it. Without ``vs`` the first name fights
-the rest. ``python fight.py --list`` shows every name, including every creature the
+the rest. ``arik+codex-spell-haste`` gives a fighter any converted Codex
+spell, power, maneuver or metamagic feat (several with more ``+``).
+``python fight.py --list`` shows every name, including every creature the
 D35E import converts (``python fight.py arik owlbear``). Arik against Rilvyr is
 the dated measured pit with its scripted choices; every other pairing uses
 each sheet's own policy. Turns run on the Rust kernel; a state the kernel
@@ -82,6 +84,7 @@ UNRESOLVED = re.compile(r"lethal trigger requires (?:spatial )?scene binding: (.
 # and the fight prints that with the features the card leaves out.
 D35E_DEFENSE = 0
 D35E_NOTES = {}
+NO_DODGE = set()
 
 
 def slug(name):
@@ -129,6 +132,8 @@ def print_d35e_notes():
     for name, notes in sorted(D35E_NOTES.items()):
         prefix = "" if name.startswith("Codex ") else "D35E "
         print(f"{prefix}{name}: " + "; ".join(notes))
+    if NO_DODGE:
+        print("AC only against ranged attacks (no Dodge score): " + ", ".join(sorted(NO_DODGE)))
 
 
 def names():
@@ -141,8 +146,72 @@ def campaign():
     return {"arik": (reports[0], people[0]), "rilvyr": (reports[1], people[1])}
 
 
+_CONTROL = None
+
+
+def _control_card():
+    """The compiled hobgoblin control every Codex spell, feat and power
+    fighter is built on; what a donor has beyond it is what it adds."""
+    global _CONTROL
+    if _CONTROL is None:
+        _CONTROL = _codex_fighters._report(codex_dnd35_subsystems.control_sheet({}))
+    return _CONTROL
+
+
+def graft(report, donor_name):
+    """Give a fighter the abilities a Codex spell, power, maneuver or
+    metamagic feat fighter adds (``arik+codex-spell-haste``): the donor is
+    built on the hobgoblin control, so its abilities that the control lacks
+    are the converted entry, compiled at its fixture parameters (caster
+    level and DC as the converter sets them). They go first in the policy,
+    with the pools they spend. A feat that only changes the control's own
+    attacks adds no ability and is refused, since it would not carry over."""
+    found = None
+    for _prefix, lookup, _title, _names in CONVERTED_FIGHTERS:
+        if lookup in (_codex_fighters.fight_sheet, codex_dnd35_subsystems.fight_sheet):
+            found = lookup(donor_name)
+            if found:
+                break
+    if not found:
+        raise SystemExit(f"cannot give {donor_name!r}: only codex-spell-*, codex-feat-* and "
+                         "Codex 3.5 power, maneuver and other subsystem names (fight.py --list) can be added")
+    donor_report = found[0]
+    donor = donor_report["card"]
+    control = _control_card()
+    added = {k: v for k, v in donor["abilities"].items() if k not in control["card"]["abilities"]}
+    if not added:
+        raise SystemExit(f"{donor_name} changes the hobgoblin's own attacks and adds no ability "
+                         "of its own, so it cannot be given to another fighter")
+    card = report["card"]
+    taken = [k for k in added if k in card["abilities"]]
+    if taken:
+        raise SystemExit(f"{card['name']} already has an ability named {', '.join(taken)}")
+    card["abilities"] = {**added, **card["abilities"]}
+    report["rules"] = {**{k: donor_report["rules"][k] for k in added if k in donor_report["rules"]},
+                       **report.get("rules", {})}
+    for k in added:
+        if k in (donor_report.get("castings") or {}):
+            report.setdefault("castings", {})[k] = donor_report["castings"][k]
+    report["spell_sources"] = list(report.get("spell_sources") or []) + [
+        x for x in donor_report.get("spell_sources") or [] if x.get("name") in added]
+    pools = dict(card.get("pools") or {})
+    for pool, spec in (donor.get("pools") or {}).items():
+        pools.setdefault(pool, copy.deepcopy(spec))
+    card["pools"] = pools
+    card["policy"] = list(added) + list(card.get("policy") or [])
+    card["name"] = f"{card['name']} with {', '.join(added)}"
+    return list(added)
+
+
 def sheet(name, pit_cards):
-    """(compiled report, actor template) for a fighter name."""
+    """(compiled report, actor template) for a fighter name; ``base+extra``
+    gives the base fighter each extra Codex entry (see graft)."""
+    if "+" in name and not name.endswith(".json"):
+        base, *extras = name.split("+")
+        report, actor = sheet(base, pit_cards)
+        for extra in extras:
+            graft(report, extra)
+        return report, actor
     if name in CAMPAIGN:
         report, actor = pit_cards[name]
         return copy.deepcopy(report), copy.deepcopy(actor)
@@ -237,6 +306,20 @@ def dnd5e_names():
     return _DND5E
 
 
+def no_dodge(name, report):
+    """An imported creature with no Dodge score defends against a ranged
+    attack the way it defends against melee here: with its AC alone, so its
+    Dodge is D35E_DEFENSE (0: no active defense roll succeeds). Without it
+    the engine refuses every ranged attack on the creature. The campaign
+    sheets, controls and edition samples keep what their files say."""
+    base = name.split("+")[0]
+    card = report["card"]
+    if base in CAMPAIGN or base in FILES or base in EDITIONS or base.endswith(".json") or "dodge" in card:
+        return
+    card["dodge"] = D35E_DEFENSE
+    NO_DODGE.add(card["name"])
+
+
 def teams(fighters):
     if "vs" in fighters:
         k = fighters.index("vs")
@@ -250,11 +333,12 @@ def teams(fighters):
 
 def build(side_a, side_b, seed, gap=5):
     """The opening state, and the effects left out for want of a ruling."""
-    pit_cards = campaign() if set(side_a + side_b) & set(CAMPAIGN) else {}
+    pit_cards = campaign() if {n.split("+")[0] for n in side_a + side_b} & set(CAMPAIGN) else {}
     reports, people, seen = [], [], Counter()
     for team, side, x in (("a", side_a, 0), ("b", side_b, gap)):
         for row, name in enumerate(side):
             report, actor = sheet(name, pit_cards)
+            no_dodge(name, report)
             base = report["card"]["name"]
             seen[base] += 1
             label = base + (f" {seen[base]}" if seen[base] > 1 else "")

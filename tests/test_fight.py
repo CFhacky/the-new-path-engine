@@ -120,6 +120,35 @@ class Fight(unittest.TestCase):
         self.assertIn("left out: DR 10/good", fight.D35E_NOTES["Barbed Devil"])
         self.assertEqual(state["actors"][1]["speed"], 30)
 
+    def test_a_codex_spell_can_be_given_to_any_fighter(self):
+        trace, final, _skipped, _engine = fight.run(
+            ["arik+codex-spell-chain-lightning"], ["owlbear"], 0, python=True)
+        text = fight.prose(trace)
+        self.assertIn("uses Chain Lightning", text)
+        self.assertEqual(fight.winner(trace, final), "Arik with Chain Lightning")
+        report, _actor = fight.sheet("abomination-40k+codex-spell-fire-storm", {})
+        self.assertEqual(report["card"]["policy"][0], "Fire Storm")
+        self.assertIn("Fire Storm", report["rules"])
+        self.assertIn("codex.spell_slot", report["card"]["pools"])
+
+    def test_ranged_attacks_reach_creatures_without_a_dodge_score(self):
+        # Acid Arrow is a ranged touch attack; the 5e dragon has no Dodge.
+        trace, final, _skipped, _engine = fight.run(
+            ["rilvyr+codex-spell-acid-arrow"], ["5e-adult-black-dragon"], 0, python=True)
+        self.assertIn("uses Acid Arrow", fight.prose(trace))
+        self.assertIsNotNone(fight.winner(trace, final))
+
+    def test_a_strike_lost_to_concealment_prints(self):
+        trace, final, _skipped, _engine = fight.run(
+            ["arik+codex-spell-fog-cloud"], ["troll"], 0, python=True)
+        self.assertIsNotNone(fight.winner(trace, final))
+        fight.prose(trace)
+
+    def test_only_codex_entries_can_be_given(self):
+        with self.assertRaises(SystemExit) as caught:
+            fight.sheet("owlbear+troll", {})
+        self.assertIn("cannot give", str(caught.exception))
+
     def test_unknown_names_list_the_choices(self):
         with self.assertRaises(SystemExit) as ctx:
             fight.build(["nobody"], ["hobgoblin"], 0)

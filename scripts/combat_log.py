@@ -355,6 +355,10 @@ def line(trace, entry, bound=None):
         roll = f"{e['d20_raw']}{e['to_hit_mod']:+d}={e['d20_total']} vs AC {e['target_ac']}"
         if not e.get("hit_chassis"):
             return f"{who} — {roll}: miss"
+        if e.get("result") == "phase":
+            # Hit the AC, then lost to the miss chance (concealment,
+            # displacement): no defense or damage was rolled.
+            return f"{who} — {roll}: hit, lost to the miss chance"
         bits = [f"{roll}: hit"]
         if e.get("confirmed_crit"):
             bits.append("critical")
