@@ -134,6 +134,8 @@ def print_d35e_notes():
     for name, notes in sorted(D35E_NOTES.items()):
         prefix = "" if name.startswith("Codex ") else "D35E "
         print(f"{prefix}{name}: " + "; ".join(notes))
+    for note in LEFT_OUT:
+        print("Left out: " + note)
     if NO_DODGE:
         print("AC only against ranged attacks (no Dodge score): " + ", ".join(sorted(NO_DODGE)))
 
@@ -198,6 +200,18 @@ def addable(prefix):
     return _ADDABLE[prefix]
 
 
+SCORES = ("str", "dex", "con", "int", "wis", "cha")
+LEFT_OUT = []
+
+
+def first_or_last(policy, added, rules):
+    """Added abilities go first in the fighter's order, except ones that
+    take more than a round to cast (Abyssal Army: ten minutes), which go
+    last so the fighter does not stand concentrating through the fight."""
+    slow = [k for k in added if (rules.get(k) or {}).get("seconds", 1) > 1]
+    return [k for k in added if k not in slow] + list(policy) + slow
+
+
 def _add_rule(report, label, rule, receipt):
     """Put one compiled rule on a fighter, first in its policy, with a pool
     for each cost it names (30 a day when the sheet has none) and its
@@ -205,6 +219,30 @@ def _add_rule(report, label, rule, receipt):
     card = report["card"]
     if label in card["abilities"]:
         raise SystemExit(f"{card['name']} already has an ability named {label}")
+    rule = copy.deepcopy(rule)
+    scores = card.get("attributes") or {}
+    # A Strength change needs every attack to say which score feeds its
+    # damage (the engine refuses to guess); the sheet's own attacks may not.
+    unstated = any(e.get("op") == "profile" and "ability_terms" not in e
+                   for r in report.get("rules", {}).values() for e in r.get("effects", []))
+
+    def usable(e):
+        if e.get("op") != "mod" or e.get("stat") not in SCORES:
+            return True
+        return type(scores.get(e["stat"])) is int and not (e["stat"] == "str" and unstated)
+    kept = [e for e in rule.get("effects", []) if usable(e)]
+    if len(kept) < len(rule.get("effects", [])):
+        dropped = sorted({e["stat"] for e in rule["effects"] if e not in kept})
+        if not kept:
+            raise SystemExit(f"{label} only changes {', '.join(dropped)}, which {card['name']} "
+                             "has no score for, or whose attacks do not say which score adds to their damage")
+        LEFT_OUT.append(f"{label}: {', '.join(dropped)} change, since {card['name']} has no such score "
+                        "or its attacks do not say which score adds to their damage")
+        rule["effects"] = kept
+    if rule.get("manual"):
+        # Converters mark spells manual (cast only when chosen); like the
+        # Codex spell converter, let the fighter's own tactics choose it.
+        rule["adaptive_use"] = True
     card["abilities"] = {label: copy.deepcopy(rule), **card["abilities"]}
     report["rules"] = {label: copy.deepcopy(rule), **report.get("rules", {})}
     pools = dict(card.get("pools") or {})
@@ -216,7 +254,7 @@ def _add_rule(report, label, rule, receipt):
     if level is not None and "concentration" in receipt:
         report.setdefault("castings", {})[label] = dict(
             level=level, concentration=receipt["concentration"])
-    card["policy"] = [label] + list(card.get("policy") or [])
+    card["policy"] = first_or_last(card.get("policy") or [], [label], report["rules"])
 
 
 def graft(report, donor_name):
@@ -272,7 +310,7 @@ def graft_codex(report, donor_name):
     for pool, spec in (donor.get("pools") or {}).items():
         pools.setdefault(pool, copy.deepcopy(spec))
     card["pools"] = pools
-    card["policy"] = list(added) + list(card.get("policy") or [])
+    card["policy"] = first_or_last(card.get("policy") or [], list(added), report["rules"])
     card["name"] = f"{card['name']} with {', '.join(added)}"
     return list(added)
 
