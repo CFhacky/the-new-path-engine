@@ -108,6 +108,30 @@ to Suspend Time, each read in the full-text export; `_BATCH2` in
 - GURPS Magic (3e) rows whose text came from the sourcebook recovery keep the
   recovered_gurps converter's own tag beside this verdict.
 
+Corpus-translator batch 3 (the last 34 spells of the "effect only in the
+description" queue, Swim to Zombie Summoning, and the first 86 magic items
+the non-combat screen sent back for a combat re-check, Akkanha's Superb
+Lighting Rod to Enveloping Bolas; each read in the full-text export;
+`_BATCH3` and the WEAPONS/ARMOR/ITEM_GAPS updates beside it in
+`codex_gurps3e_lib/translate.py`):
+
+- **Translated (10 items):** weapons on a named Basic Set base (Akkanha's
+  rod as a baton; New Caliburn of the Arthurian Ensemble, thrusting
+  broadsword Acc +3, Puissance +3; Commander's Sword, Deathlord, Damon's
+  Knife, Dathpentl Summoning Dagger; Earthstaff, quarterstaff +2 damage), the
+  Avalanche Sling's stated 3d crushing missile to 600 yards (a weapon mode
+  may now carry a stated range and Acc), and the PD and DR of Audio Armor
+  (1/16) and Dwarven Mail (3/4). What the text states beyond the weapon or
+  the armor's numbers is listed in each receipt's `omitted`.
+- **No-combat verdicts:** 63 rows (remote senses, weather, travel, cheating
+  devices, disguise and so on) say what they do instead. Rows whose text
+  still names a combat word stay held by the non-combat screen.
+- **Named gaps:** 47 name the primitive or the missing source value:
+  underwater combat penalties, remote casting, damage to objects, suffocation,
+  poison, daze broken by attack, summoned allies, area modifiers resisted per
+  creature, modifiers that grow each turn, falling damage, Magery modifier,
+  weapon hit riders and so on.
+
 ## How rows are converted
 
 - **Creatures.** `codex_gurps3e_lib/statblock.py` reads ST, DX, IQ, HT, HP,

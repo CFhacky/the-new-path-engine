@@ -1055,6 +1055,191 @@ _BATCH2 = {
 }
 SPELL_GAPS.update(_BATCH2)
 
+# Corpus-translator batch 3 (rows read in the full-text Codex export). Items
+# whose text states a weapon, armor PD and DR, or damage join the WEAPONS and
+# ARMOR tables; the rest name what they do or the primitive they need.
+WEAPONS.update({
+    "Akkanha’s Superb Lighting Rod": dict(base="Baton", puissance=0,
+                                          omitted=["Continual Light beam over 20 hexes",
+                                                   "the rod's own PD 1, DR 2, HT 5"]),
+    # New Caliburn, the ensemble's sword; Scabbard and Gawain's Belt are their
+    # own rows.
+    "Arthurian Ensemble": dict(base="Thrusting Broadsword", puissance=3, accuracy=3,
+                               omitted=["very fine quality (bonus not stated)", "Quick-Draw",
+                                        "Loyal", "Shatterproof",
+                                        "Scabbard: +5 PD, +5 DR (PD at most 6), Major Healing at 20",
+                                        "Gawain's Belt: ST and HT by hour of the day"]),
+    "Avalanche Sling": dict(modes=[dict(usage="Shot", st="", base="3d", type="cr",
+                                        range="600/600", accuracy="0")],
+                            puissance=0,
+                            omitted=["stone becomes a 50 lb. catapult missile in flight",
+                                     ("SS 12; the text gives no half-damage range, only Max 600 (the "
+                                      "range cell sets both)")]),
+    "Commander's Sword": dict(base="Bastard Sword", puissance=0,
+                              omitted=["fine quality (bonus not stated)",
+                                       "Create Warrior variant once a day (six named warriors)",
+                                       "drawing blood blocks or dispels the warrior"]),
+    "Damon's Knife": dict(base="Large Knife", puissance=0,
+                          omitted=["Sense Foes and Truthsayer at 15", "Voice", "Holdout +3"]),
+    "Dathpentl Summoning Dagger": dict(base="Dagger", puissance=0,
+                                       omitted=["Rotting Death on injury, 1 second per hit "
+                                                "(effect by reference, not stated)",
+                                                "demon summoning by sacrifice"]),
+    "Deathlord": dict(base="Thrusting Bastard Sword", puissance=0,
+                      omitted=["very fine quality (bonus not stated)",
+                               "Weapon Spirit, Great Geas and Zombie on its maker's death"]),
+    "Earthstaff": dict(base="Quarterstaff", puissance=2,
+                       omitted=["Area Knowledge IQ+4 (3 energy, one minute's concentration)",
+                                "+2 to Earth spells"]),
+})
+ARMOR.update({
+    "Audio Armor": dict(pd=1, dr=16, omitted=["PD 2, DR 32 for 1d seconds against attacks it "
+                                              "hears (Hearing-12, blocking-spell trigger)",
+                                              "the armor's own 20 HP"]),
+    "Dwawen Mail": dict(pd=3, dr=4, omitted=["all damage to the wearer treated as crushing "
+                                             "(needs primitive: change of the attack's damage "
+                                             "type)"]),
+})
+SUMMONED = "needs primitive: summoned or created ally"
+DAZE = "needs primitive: helplessness that ends when the subject is struck"
+SUFFOCATE = "needs primitive: suffocation"
+POISON = "needs primitive: poison (HT roll against damage over time)"
+ITEM_GAPS.update({
+    "Alchemical Arrow": "source: payload not stated (alchemical preparations are extra)",
+    "Alicorn": "needs primitive: poison neutralised (no further HT loss from a poison)",
+    "All-Purpose Identity Paper": _nc("forged papers read as a Fast-Talk roll at 16"),
+    "Ambrosia's Wand": ("needs primitive: size change (ST and HP halved at ellyllon size; "
+                        "appearance matched to morals)"),
+    "Animated String": _nc("an animated toy for cats"),
+    "Aper's Prompter": _nc("+3 to Disguise and Acting, +2 to known languages"),
+    "Armor Ring": "source: armor chosen at enchantment (PD and DR not stated)",
+    "Artificial Archmage": _nc("illusions and an altered aura around its owner"),
+    "Assassin's Knife": ("needs primitive: weapon bonus against one named target (Accuracy and "
+                         "Puissance +3 only against the Traced victim; base knife not "
+                         "identified)"),
+    "Beast Calls": "source: summoned animals not specified (the call's species; uncontrolled)",
+    "Blank Cards": _nc("cheating at cards"),
+    "Bleeding Stone": _nc("signals a ruler's death; Area Knowledge vision"),
+    "Bloodhound Mask": _nc("smell and Tracking-18 while prone; Ugly appearance"),
+    "Body Oil": _nc("Appearance +1 level for 2d hours"),
+    "Boggling Brick": STUN + " (thrown brick; physical stun until a HT roll)",
+    "Bounding Boots": _nc("long-distance leaps at travel Move 30"),
+    "Breathless Scarf": SUFFOCATE + " (random strangling by the item on 5-6, ST 17)",
+    "Bronze Elephant": "needs primitive: animated servant (Golem)",
+    "Bubblepipe of Dreams": ("needs primitive: drifting missile (random hex each turn) that "
+                             "dazes unless resisted by Will"),
+    "Bugbanes": _nc("repels insects; -3 to insect summoning or control"),
+    "Bungee Sash": _nc("extending rope"),
+    "Burbane's Staff": "source: component spells only (casting skill not stated)",
+    "Burrowing Blowpipe": POISON + " (dart venom: 3d, then 1d hourly until three HT rolls)",
+    "Cacophonous and Harmonious Bangles": ("needs primitive: forced movement out of an area "
+                                           "(Will roll each minute; Noise spell)"),
+    "Candle of Righteousness": FRIGHT + " (Bravery after two minutes' prayer on holy ground)",
+    "Captivating Crystal": DAZE + " (spellbound 1d+3 minutes unless Will-4)",
+    "Carbonator": _nc("carbonates drinks; froth hides from aquatic pursuit"),
+    "Cat's Paws": "needs primitive: falling damage (halved fall distance on a DX roll)",
+    "Cattle Cleaver": _nc("conjures beef once a day"),
+    "Chime of Impressive Service": SUMMONED + " (Create Servant; Create Warrior on a third ring)",
+    "Chipmunk Nut": _nc("attracts rodents"),
+    "Chivalric Talisman": ("needs primitive: restriction on attack choices (Code of Honor; "
+                           "Will-5 to break)"),
+    "Choker Chain": SUFFOCATE + " (strangulation at ST 18 after 2d minutes)",
+    "Cleansing Rag": _nc("cleans; repairs 1 point of armor damage after a battle"),
+    "Clenching Ring": _nc("the hand cannot let go of what it grasps"),
+    "Cloud Cloak": ("needs primitive: attacker skill modifier (-4 to attacks on the wearer; "
+                    "Dodge +2 only)"),
+    "Clown Cannon": _nc("air travel up to 100 miles"),
+    "Clown Salt": ("needs primitive: immunity to one physical damage type (crushing; falls "
+                   "included)"),
+    "Color-Changing Cloth": _nc("recolors cloth"),
+    "Comfortable Clothing": _nc("comfortable clothing"),
+    "Comfy Slippers": _nc("heals the feet at 1 HT per hour"),
+    "Concealing Floorboard": _nc("hidden storage space"),
+    "Concealing Glove": _nc("hides a held object from sight; no fight modifier stated"),
+    "Contagious Stone": ("needs primitive: modifiers that grow each turn (PD +1 and DR +2 up, "
+                         "DX -1 down)"),
+    "Convenient Diversion": DAZE + " (all in sight for 2d turns, resisted by Will)",
+    "Conversation Piece": _nc("two-way scrying mirror"),
+    "Counterfeit Checker": _nc("detects counterfeits"),
+    "Cross-Dresser's Jabot": _nc("a clothing compulsion"),
+    "Crystal Map": _nc("maps, Tell Time and Find Direction; a bound demon of knowledge"),
+    "Curse-Foil": _nc("removes curses at skill 18"),
+    "Dancing Dice": _nc("cheating at dice"),
+    "Dancing Pipes": ("needs primitive: area modifiers resisted per creature by Will-3 (attack "
+                      "and defense -3 while dancing)"),
+    "Dark Throne": _nc("-2 reactions to the sitter"),
+    "Davy Jones’ Locket": SUMMONED + " (drowned zombies, statistics not given; Breathe Water)",
+    "Dazzling Tiara": "needs primitive: blinding attack resisted by HT (Flash)",
+    "Deep Satchel": _nc("carries more weight"),
+    "Demi-Buckler": "source: protection by reference to a Large Shield (PD not stated)",
+    "Demon Wand": DEMONS,
+    "Demon of One Thousand Keys": "source: effects not stated (a random spell per playing)",
+    "Devilstone": _nc("desecrates holy objects"),
+    "Diseased Lute": _nc("-10 to musical skills"),
+    "Doomfeather": "source: attackers not specified (the GM picks birds by local conditions)",
+    "Dragon Icon": (SUMMONED + " (petty drake; its Move and breath damage are cut in the "
+                    "export)"),
+    "Drear Banisher": ("needs primitive: removal from the fight (banished to a pocket dungeon "
+                       "unless Will-5)"),
+    "Druid’s Robe": _nc("weather comfort, Beast-Soother and Naturalist"),
+    "Eadron’s Miniature Gallery": _nc("pocket-dimension storage"),
+    "Ear Drum": _nc("Far Hearing uses, then a deafening drum roll on the wearer"),
+    "Ecstasy Ring": _nc("incapacitating ecstasy for the wearer; addiction"),
+    "Effects Staff": "source: effect depends on the effect bolt loaded (bolts not stated here)",
+    "Elfleaf": _nc("points toward a destination"),
+    "Elixir of Eternal Rest": ("needs primitive: poison (injected venom Type C against "
+                               "corporeal undead; GURPS creatures carry no creature type)"),
+    "Emperor’s Clothes": _nc("illusory outfit"),
+    "Enchanted Epoxy": _nc("glues objects"),
+    "Endless Sixgun": "source: base firearm not in the GCS Basic Set records",
+    "Endowment": "needs primitive: Magery level modifier (raises every spell skill)",
+    "Enveloping Bolas": ("needs primitive: weapon hit rider (entangles arms and legs; Accuracy "
+                         "not quantified)"),
+})
+UNDERWATER = "needs primitive: underwater combat penalties (negated by the spell)"
+_BATCH3 = {
+    "Swim": UNDERWATER,
+    "Telecast": ("needs primitive: spells cast from a remote point (a teleported Wizard Eye; "
+                 "mental stun on failure)"),
+    "Telepathy": _nc("two-way telepathic link with a willing subject"),
+    "Teleport Shield": _nc("penalty to teleporting into or out of an area"),
+    "Tide": _nc("raises or lowers the tide"),
+    "Time Out": TIME_AREA + " (the area leaves the time stream)",
+    "Toughen": _nc("raises an inanimate object's DR; no effect on armor"),
+    "Trace": _nc("tracks the subject's location"),
+    "Transform Object": _nc("changes an object into another of the same weight"),
+    "Transparency": _nc("makes an object transparent"),
+    "Umbrella": _nc("keeps rain off"),
+    "Undo": ("needs primitive: disabling a foe's equipment (undoes fastenings, unstrings "
+             "bows; the wearer resists with IQ)"),
+    "Walk Through Water": UNDERWATER + " (passage through water and ice)",
+    "Walk on Water": _nc("walks on water"),
+    "Wall of Light": "needs primitive: wall that blocks line of sight",
+    "Wall of Silence": _nc("blocks sound; spoken spells unaffected"),
+    "Warm": _nc("raises the air temperature"),
+    "Warmth": _nc("comfort in cold weather; no protection from magical cold"),
+    "Watchdog": _nc("alarm on an area"),
+    "Water to Fuel/TL": _nc("turns water into fuel"),
+    "Water to Wine": _nc("turns water into wine"),
+    "Waves": _nc("weather at sea"),
+    "Weaken": "needs primitive: damage to objects (inanimate objects only)",
+    "Weather Dome": _nc("shelters an area from weather"),
+    "Whirlpool": ("needs primitive: forced movement in a water area (Swimming roll each "
+                  "revolution; -5 to DX-based skills)"),
+    "Wind": _nc("weather"),
+    "Winged Knife": ("needs primitive: missile spell whose damage is the thrown weapon's (thrust "
+                     "damage at ST 15; cost by the weapon's weight)"),
+    "Wither Plant": ("needs primitive: damage only against plants (GURPS creatures carry no "
+                     "creature type)"),
+    "Wizard Ear": _nc("remote sensor"),
+    "Wizard Eye": _nc("remote sensor"),
+    "Wizard Hand": _nc("remote hand with ST 2 that cannot strike"),
+    "Wizard Mouth": _nc("remote mouth that cannot bite"),
+    "Wizard Nose": _nc("remote sensor"),
+    "Zombie Summoning": _nc("calls a zombie that neither attacks nor obeys"),
+}
+SPELL_GAPS.update(_BATCH3)
+
 ATTRIBUTE = re.compile(r"resisted by (st|dx|iq|ht)\s*(?:[+-]\s*\d+)?$")
 BY_SPELL = re.compile(r"\bspells?\b|magelock|hide path|\bthe gate\b")
 

@@ -672,8 +672,10 @@ def compile_item(name, *, st=10, attack=0, usage=None, energy=None, grade=None, 
     spec = entry["weapon"]
     if "modes" in spec:
         # Damage stated in the text: a GCS-shaped weapon record built from it.
+        # A stated range ("600/600") and Acc make the mode a ranged profile.
         row = dict(weapons=[dict(usage=m["usage"], reach=m.get("reach"),
-                                 strength=m.get("strength", ""),
+                                 strength=m.get("strength", ""), range=m.get("range"),
+                                 accuracy=m.get("accuracy"),
                                  damage=dict(st=m["st"], base=m["base"], type=m["type"]))
                             for m in spec["modes"]])
         base = dict(stated="damage stated in the item text")
