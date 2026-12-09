@@ -68,7 +68,7 @@ fn dodge_override(v: &Value) -> bool {
     })
 }
 /// abilities.CREATURE_TYPES: OpenTemple MonsterCategory.cs:3-20.
-const CREATURE_TYPES: &[&str] = &[
+pub(crate) const CREATURE_TYPES: &[&str] = &[
     "aberration", "animal", "beast", "construct", "dragon", "elemental", "fey", "giant", "humanoid",
     "magical_beast", "monstrous_humanoid", "ooze", "outsider", "plant", "shapechanger", "undead", "vermin",
 ];
@@ -488,7 +488,7 @@ fn mod_stat(stat: &str) -> R<()> {
 const SPELL_STATS: &[&str] = &["spell_dc", "spell_penetration"];
 /// abilities.SPELL_TAGS: class of magic, schools, disciplines, subschools
 /// and descriptors.
-const SPELL_TAGS: &[&str] = &[
+pub(crate) const SPELL_TAGS: &[&str] = &[
     "arcane", "divine", "psionic", "abjuration", "conjuration", "divination", "enchantment", "evocation",
     "illusion", "necromancy", "transmutation", "universal", "clairsentience", "metacreativity", "psychokinesis",
     "psychometabolism", "psychoportation", "telepathy", "calling", "creation", "healing", "summoning",
@@ -869,6 +869,8 @@ const PROVOKING: [&str; 30] = [
 /// the actor lacks the receipt for).
 const PROVOKING_VARIES: [&str; 1] = ["grapple foe (grab, grapple, damage, or pin)"];
 const CASTING: &str = "cast a spell (1 action casting time)";
+/// The one key of skill_check.ACTIONS_TABLE that is not an action row.
+const TABLE_NOTE: &str = "_source";
 /// roster.Turn.provoke_threats: a failed Tumble through an enemy's space.
 const PASSAGE: &str = "failed occupied Tumble";
 /// skill_check.TUMBLE_DCS["source"].
@@ -1866,6 +1868,16 @@ pub fn resolve(mut v: Value) -> Result<Value, String> {
     }
     Ok(reply)
 }
+
+/// abilities.modifier_stat: whether a mod op may name this stat.
+pub(crate) fn modifier_stat(stat: &str) -> bool {
+    mod_stat(stat).is_ok()
+}
+
+/// A distance of math.inf in an event (an opponent on another plane): this
+/// text in the kernel's JSON tree, written as `Infinity` in the reply line,
+/// which is what Python's json writes and reads for float("inf").
+pub const INFINITE: &str = "\u{f8ff}Infinity";
 
 /// The encounter checkpoint format this release reads and writes back
 /// unchanged (state key "format"; a checkpoint without it is read as this).
@@ -6274,11 +6286,11 @@ impl Turn {
         };
         self.bind(i, j);
         let distance = self.distance(i);
-        if !distance.is_finite() {
-            // Python logs inf; serde would write null.
-            return unsupported("infinite distance in event");
-        }
-        self.event(json!({"actor": i, "target_id": self.ids[j], "distance": distance}));
+        // Across planes roster.Turn.distance is math.inf and the reference
+        // logs it. JSON has no infinity, so the event carries INFINITE and
+        // the reply writer (lib.rs) prints it as Python's json does.
+        let logged = if distance.is_finite() { json!(distance) } else { json!(INFINITE) };
+        self.event(json!({"actor": i, "target_id": self.ids[j], "distance": logged}));
         // A staggered creature that moved has spent its one action.
         if self.moved && self.condition(i).as_deref() == Some("staggered") {
             let main = plan.get("main").cloned().unwrap_or(json!("auto"));
@@ -6461,8 +6473,16 @@ impl Turn {
     ) -> R<Vec<i64>> {
         // roster.provoke_threats: a failed occupied Tumble provokes as a
         // table row that does.
+        if reason == TABLE_NOTE {
+            // skill_check.ACTIONS_TABLE["_source"] is the table's citation,
+            // a string and no row: the reference stops with a TypeError.
+            return unsupported("provoking action without a table row");
+        }
         if !(reason == PASSAGE || PROVOKING.contains(&reason) || conditional && PROVOKING_VARIES.contains(&reason)) {
-            return unsupported(format!("provoking action {reason}"));
+            // The reference refuses the turn: require(..., "unverified
+            // provoking action") (abilities.validate keeps such a rule off
+            // a compiled sheet, so only a hand-built state names one).
+            return reject("unverified provoking action");
         }
         let mut damage = Vec::new();
         let mut enemies = self.enemies(mover);
@@ -6704,7 +6724,13 @@ impl Turn {
     fn before_action(&mut self, i: usize, w: &str, name: &str) -> R<bool> {
         let acting = i == self.i && matches!(w, "main" | "swift" | "move");
         if acting {
-            let mut reason = self.rule(i, name).get("provokes").and_then(Value::as_str).map(String::from);
+            // `if reason:` in the reference: an empty name provokes nothing.
+            let mut reason = self
+                .rule(i, name)
+                .get("provokes")
+                .and_then(Value::as_str)
+                .filter(|reason| !reason.is_empty())
+                .map(String::from);
             let exemption = self.rule(i, name).get("opportunity_exemption").and_then(Value::as_str).map(String::from);
             if let (Some(action), Some(feat)) = (reason.clone(), exemption.as_deref()) {
                 if let Some(source) = self.feat_receipt(i, &feat.to_lowercase())? {
@@ -10680,6 +10706,14 @@ impl Turn {
     fn typed(&mut self, raw: i64, resistance: &Value) -> R<i64> {
         let immune = resistance == &json!("immune");
         let r = if immune { 0 } else { resistance.as_i64().unwrap_or(0) };
+        if raw < 0 || r < 0 {
+            // The transition refuses a negative packet; the reference's own
+            // fused_round.typed_damage does not (a 1d4-3 ray that rolls -2
+            // lands 0): `0 if immune else max(0, raw - resistance)`.
+            let seen = self.ops.entry("typed_damage").or_insert(json!(0));
+            *seen = json!(seen.as_u64().unwrap_or(0) + 1);
+            return Ok(if immune { 0 } else { (raw - r).max(0) });
+        }
         Ok(self.op("typed_damage", json!({"raw": raw, "resistance": r, "immune": immune}))?.as_i64().unwrap_or(0))
     }
 
