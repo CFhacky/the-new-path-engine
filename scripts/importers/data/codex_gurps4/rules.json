@@ -1560,6 +1560,41 @@
    "Move 10 in the air"
   ]
  },
+ "gurps_spell|GURPS Magic|Fortify": {
+  "sha256": "096f4aac1176bd12b49780443d57e17cf631e9d9664c93ae3f20d0584d768f64",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Fortify",
+  "params": [
+   "dr"
+  ],
+  "sample": {
+   "dr": 1
+  },
+  "limits": {
+   "dr": [
+    1,
+    5
+   ]
+  },
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": "{dr}",
+     "until": "encounter",
+     "group": "g4.fortify"
+    }
+   ]
+  },
+  "omitted": [
+   "an enchanted suit of armor or clothing: its DR bonus is active from the start of the fight; the enchanting energy (50 to 8,000 by bonus) is not charged",
+   "piece-by-piece armor (a fraction of the cost for one location): the engine applies the bonus to every strike",
+   "recasting at a higher level"
+  ]
+ },
  "gurps_spell|GURPS Magic|Geyser": {
   "sha256": "2a7c14988a264b9c3895d24514b97decdc09480f22064225ce9971b77d735933",
   "family": "gurps_spell",
@@ -2131,6 +2166,41 @@
    "each plane is its own spell; some planes cost more or carry a skill penalty",
    "carries what the caster holds, up to Heavy encumbrance",
    "a one-way trip; no protection from the destination's conditions"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Puissance": {
+  "sha256": "ea4efcd42b00d8283692f2ed3f6a1e0e1b31065062c68c2eda1e183858e8a74f",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Puissance",
+  "params": [
+   "plus"
+  ],
+  "sample": {
+   "plus": 1
+  },
+  "limits": {
+   "plus": [
+    1,
+    3
+   ]
+  },
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "bonus",
+     "value": "{plus}",
+     "until": "encounter",
+     "group": "g4.puissance"
+    }
+   ]
+  },
+  "omitted": [
+   "an enchanted weapon: its damage bonus is active from the start of the fight; the enchanting energy (250 to 5,000 by bonus; /10 for a missile, x2 for a missile weapon) is not charged",
+   "the bonus applies to every attack of the sheet, the enchantment to one weapon",
+   "recasting at a higher level"
   ]
  },
  "gurps_spell|GURPS Magic|Rain of Ice Daggers": {

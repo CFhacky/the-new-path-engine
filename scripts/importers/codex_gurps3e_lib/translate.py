@@ -1476,3 +1476,213 @@ ITEM_GAPS.update({
     "One Size Fits All Ring": "needs primitive: size change (the wearer shrinks to 1 in.: ST "
                               "under 1, 1 HP)",
 })
+
+
+# Corpus-translator batch 5 (the next 120 magic items the non-combat screen
+# sent back for a combat re-check, Padded Box to Toy Airplane, read in the
+# full-text Codex export; Permanent Possession or Exchange was read in the
+# Magic Items 1 OCR). Weapons on a named Basic Set base join WEAPONS; worn
+# protection with a stated PD and DR joins ARMOR; the rest name what they do
+# or the primitive they need.
+WEAPONS.update({
+    "Rapid Firing Crossbow": dict(base="Crossbow", puissance=0,
+                                  omitted=["cocks itself and makes its own bolts: fires every "
+                                           "turn", "most have Accuracy +1 or more (not stated "
+                                           "per bow)"]),
+    "Sacrificial Knife": dict(base="Large Knife", puissance=0,
+                              omitted=["obsidian blade",
+                                       "a 30-point Powerstone recharged only by a sacrifice"]),
+    "Sirocco": dict(base="Thrusting Broadsword", puissance=3, accuracy=3,
+                    omitted=["very fine quality", "Flaming Weapon", "Dancing Sword and Quick "
+                             "Draw", "foes who hear it make a Fright Check every 5 turns "
+                             "(needs primitive: fright check)"]),
+    "Spectral Javelin": dict(base="Javelin", usage="Thrown", puissance=0,
+                             omitted=["fine quality", "Fright Check at -3 within 2 hexes of "
+                                      "the flight path (needs primitive: fright check)",
+                                      "Mass Combat morale bonus"]),
+    "The Complete Thief's Kit": dict(base="Large Knife", puissance=3, accuracy=3,
+                                     omitted=["the kit's fine knife only; Winged Knife",
+                                              "soporific venom: HT or Sleep, then HT or Daze, "
+                                              "on a hit that penetrates (needs primitive: "
+                                              "helplessness)", "Chameleon Suit PD 1, DR 2 and "
+                                              "the kit's skill items"]),
+    "The Tutoring Sword": dict(base="Shortsword", puissance=0,
+                               omitted=["the wielder fights at DX+4 (set attack from it; the "
+                                        "average of the two when his own skill is higher)",
+                                        "fine quality"]),
+})
+
+ARMOR.update({
+    "Stoneform Amulet": dict(pd=2, dr=4, omitted=["hit points doubled (needs primitive: hit "
+                                                  "point multiplier)", "Move 3",
+                                                  "half damage from Fire and Water combat "
+                                                  "spells", "HT roll on removal or the stone "
+                                                  "form is permanent"]),
+    "The Metal Tiger Armor": dict(pd=3, dr=5, omitted=["metal tiger shapeshift, mages only "
+                                                       "(needs primitive: alternate form)",
+                                                       "22-point Powerstone"]),
+    "Throne of Influence": dict(pd=3, dr=20, omitted=["only while seated (the throne cannot "
+                                                      "move)", "Strong Will +4 in Contests of "
+                                                      "Wills", "Leadership and Diplomacy +4"]),
+})
+
+COLT = "source: base revolver is the Old West Colt Peacemaker (p. OW89), not a Basic Set weapon"
+CREATURE_TYPE = "GURPS creatures carry no creature type"
+VISION_AREA = "needs primitive: GURPS vision penalty in an area"
+ITEM_GAPS.update({
+    "Padded Box": _nc("protects packed contents from jarring"),
+    "Painless Limb Setter": _nc("sets a broken limb; does not heal it"),
+    "Panpipes": FRIGHT + (" (wails: all within 10 hexes; the lullaby is Mass Sleep in 2 hexes "
+                          "for 2 energy; the effect is random below skill 16)"),
+    "Penetrating Bow": ("needs primitive: DR divided by the archer's ST (ruling on DR bypass "
+                        "pending; 1 energy to activate)"),
+    "Pentagram Disk": ("needs primitive: barrier against magical creatures and spells (a "
+                       "Pentagram at level 30; 50 points to cut the design)"),
+    "Permanent Possession or Exchange": _nc("not an item: a heading line of the Common "
+                                            "Necromantic Spells sidebar; read in the Magic "
+                                            "Items 1 OCR"),
+    "Perpetual Fish Bowl": _nc("keeps a fish alive forever"),
+    "Pertwee's Potent Pinions": _nc("flight by flapping at twice Move; the user cannot fight "
+                                    "or cast while flying"),
+    "Pink Arrows": ("needs primitive: emotion control (an arrow hit makes the target fall in "
+                    "love, Will-3 to resist; no damage; dodge only, at -3)"),
+    "Pipes of Quagmire": ("needs primitive: movement penalty to one side in an area (enemy "
+                          "Move halved within a mile)"),
+    "Piteous Violin": "needs primitive: emotion control in an area (5 hexes or more)",
+    "Plastic Denominational Icon": _nc("+2 to driving skill to avoid accidents"),
+    "Playclothes": _nc("compels a child to flee danger"),
+    "Pocket Arsenal": _nc("produces ordinary weapons for 24 hours (their Basic Set numbers)"),
+    "Pocket Tarp": _nc("a growing camouflage tarp; the tarp's own PD 1, DR 1"),
+    "Pollcat": _nc("divines poll results"),
+    "Popcorn": FRIGHT + " (eaten: Fright Check at -3; stepped on: a loud noise only)",
+    "Pot o’ Green": _nc("dyes the target green; -1 reactions"),
+    "Powerstone Recharging Rack": _nc("recharges Powerstones together; the rack's own case "
+                                      "PD 1, DR 4"),
+    "Prairie Mercy": COLT + (" (Accuracy +2, Puissance +1; body and head hits relocated by 1d "
+                             "(needs primitive: random hit relocation))"),
+    "Prayer Bell": _nc("calls the faithful within 75 hexes"),
+    "Pre Bhuoc": ("needs primitive: aspected mana zone (+3 to Necromantic and harmful spells, "
+                  "-3 to Healing)"),
+    "Presence Medallion": _nc("Charisma +2"),
+    "Problem Box": _nc("multiplies the opener's external problems"),
+    "Purge Stone": _nc("+5 to the next roll against poison or infection after a 10-30 minute "
+                       "purge"),
+    "Pyrotechnic Arrows": _nc("a signal flare arrow"),
+    "Radiant Gipon": ("needs primitive: damage only against evil spirits and undead (a beam, 1d "
+                      "a turn to 18 hexes, no DR or defense; " + CREATURE_TYPE + ")"),
+    "Rapunzel’s Shampoo": _nc("grows hair"),
+    "Ratpipes of Hamelin": SUMMONED + " (rats, 5d a minute in a city; 1 energy a minute)",
+    "Rendering Room": _nc("a butchering booth"),
+    "Replicating Mirror": SUMMONED + " (a duplicate of the viewer for 1d days)",
+    "Restorative Ring": "needs primitive: fatigue recovery (up to 2 fatigue a second)",
+    "Revealing Lantern": ("needs primitive: light that reveals invisible creatures and illusions "
+                          "in its path"),
+    "Revenge Wand": "source: the wand's spell varies (not stated)",
+    "Reversion Arrows": ("needs primitive: dispel of shape-changing spells on an arrow hit (no "
+                         "damage)"),
+    "Ring of Regeneration": _nc("Regeneration, 1 HP per hour"),
+    "Rock of Ages": _nc("extended lifespan; +6 to healing spells within 20 hexes of a fixed "
+                        "boulder"),
+    "Rootboots": ("needs primitive: immunity to knockback and knockdown (uprooting is a Contest "
+                  "of ST against 30)"),
+    "Rowan Wood Shield": ("needs primitive: immunity to all magic while carried (the bearer's "
+                          "own magic items and spells lapse too; a small shield, PD 1, DR 1)"),
+    "Sacred Ewer": ("source: holy water damage not stated (the Ewer's wine thrown on undead acts "
+                    "as holy water); otherwise a dream oracle"),
+    "Safe of Entrapment": _nc("a burglar trap: paralysis and hallucination on touch without "
+                              "the password"),
+    "Sage’s Oculars": _nc("corrects vision; Acute Vision +2 and Night Vision"),
+    "Salamander Droppings": ("source: damage interval not stated (2d+2 fire to what the stones "
+                             "touch, for 10 minutes after a minute out of the pouch)"),
+    "Sanctuary Stone": ("needs primitive: immunity to all injury while touching a fixed object "
+                        "(as Utter Dome)"),
+    "Sapient Abacus": _nc("Lightning Calculator; Accounting and Mathematics at IQ+4"),
+    "Scarecrow Staff": REPEL_TYPE + " (birds; huge or part-bird beasts resist by Will)",
+    "Scent Armor": _nc("Sense Foes and a Smell 16 detector; no PD or DR stated"),
+    "Scholar’s Friend": _nc("a reading desk"),
+    "Self-Driving Piton": _nc("a self-setting piton"),
+    "Self-Frying Fish": _nc("a fish that cooks itself"),
+    "Self-Repairing": _nc("clothing that mends itself; no protective value"),
+    "Sense-Enhancing Helmets": ("needs primitive: full-helm combat penalty (Glass Wall removes "
+                                "the -1); the spells vary by helmet"),
+    "Sensei Robe": ("needs primitive: lent combat skill (Karate-12, Jab-11, Kicking-11, trained "
+                    "up by its wearer)"),
+    "Sentry’s Bracers": ("needs primitive: resistance bonus against one spell type (+2 against "
+                         "magical sleep); an alarm when anyone comes within 6 hexes"),
+    "Seven-League Boots": _nc("21-mile strides, one a minute (a stumble does the wearer 4d; "
+                              "landing on someone does 10d)"),
+    "Shadow Cloak": ALT_FORM + (" (a shadow: cannot attack, speak or cast; immune to all but "
+                                "direct light, 1d-5 to 3d a turn)"),
+    "Shadow Gown": _nc("Very Beautiful and Dark Vision; sunlight does 1d per minute"),
+    "Shadow Mask": "needs primitive: immunity to blinding by bright light",
+    "Shadow Slippers": _nc("weightless, silent steps; kicks do no damage"),
+    "Shattermail": ("source: PD and DR are half-plate's (not stated in the text); repairs 1 "
+                    "point of absorbed damage a minute and falls apart after 60"),
+    "Shifting Coat Shield": _nc("shows any crest; no PD stated"),
+    "Sickness Eater": _nc("cures infection, disease or poison on a roll"),
+    "Silvertongue": _nc("Voice; Singing, Bard and Hypnosis at +3; the tongue may take over "
+                        "speech"),
+    "Siryn Harp": CONTROL + " (a Geas luring the opposite sex within 60 hexes; Will to resist)",
+    "Skeleton Key": SUMMONED + " (a controlled skeleton, p. M107)",
+    "Sky Pinnace": _nc("a flying boat; the vessel's own PD 2, DR 5, 100 HP"),
+    "Smoke Eggs": VISION_AREA + " (a broken egg: Darkness over 7 hexes, then Vision -4)",
+    "Smoke-Ring Pipe": ("source: penalty target ambiguous (\"attack or active defense\" -2 for 3 "
+                        "turns after an IQ roll; IQ-6 rings at once)"),
+    "Soul Orb": _nc("a death trap 1d minutes after release; cheap Resurrection afterwards"),
+    "Soulblade": ("needs primitive: damage only against spirits (as a broadsword; "
+                  + CREATURE_TYPE + ")"),
+    "Soundtrack Box": _nc("Sense Danger; theme music"),
+    "Soupstone": _nc("makes soup"),
+    "Spanglesand": VISION_AREA + " (a glitter cloud: -4 to Vision into or out of 7 hexes for 5 "
+                                 "turns)",
+    "Special Friends": _nc("a talking toy for a child"),
+    "Spyglass": _nc("collects fingerprints, DNA and conversations"),
+    "Staminamulet": "needs primitive: stored fatigue pool (up to half the wearer's ST, spent first)",
+    "Stasis Pin": ("needs primitive: removal from the fight (suspended animation on a pin jab, "
+                   "IQ to resist; most work only on animals)"),
+    "Stomping Boots": "needs primitive: doubled kick damage (and DR 7 on the legs only)",
+    "Stonecaller": _nc("calls buried stones to the surface"),
+    "Stonesmasher": ("needs primitive: damage only against mineral creatures (3d crushing to "
+                     "earth elementals; " + CREATURE_TYPE + "); swing x5 against stone"),
+    "Storm Amulet": ("source: casting skill not stated (Lightning, Air Jet, Whirlwind and other "
+                     "weather spells for a mage; immunity to natural electricity)"),
+    "Stupefaction": DAZE + " (an arrow hit casts Daze instead of damage, resisted normally)",
+    "Sunlight Gems": ("needs primitive: area damage to one creature type (undead, demons and "
+                      "summoned creatures within 12 hexes: 1d a turn, no DR or defense; "
+                      + CREATURE_TYPE + ")"),
+    "Super Suture": _nc("+1 to recovery rolls; +3 to Surgery"),
+    "Super-Machete": _nc("cuts paths through jungle; attacks only plants"),
+    "Surefoot Slippers": ("needs primitive: penalty to takedowns against the wearer (-5); sure "
+                          "footing on any surface"),
+    "Switchblade": "source: base weapon varies (any sword or knife, changed as a free action)",
+    "Sylvan": _nc("wilderness utility spells (Beast Speech, Rain, Plant Growth and others)"),
+    "Tacky Brooch": _nc("-3 reactions"),
+    "Tactician’s Fieldscroll": _nc("+2 to Tactics and Strategy"),
+    "Target Vest": ("needs primitive: facing-dependent missile modifiers (+2 to hit from behind, "
+                    "maximum damage, a near miss from the front returns)"),
+    "Teleportation Hat": _nc("long-range Teleport at 25, at least 500 hexes"),
+    "Tell−a−Scope": _nc("a scrying telescope"),
+    "Tent-Pack": _nc("a tent; the tent's own DR 3, HT 14"),
+    "The Cauldron of Rebirth": SUMMONED + " (zombies, one an hour from a dead body)",
+    "The Chariots of Hell": ("needs primitive: vehicle (overrun 6d crushing at driver skill up "
+                             "to 16; riders brought to PD 4, DR 8)"),
+    "The Colossal Defenders": "needs primitive: vehicle (Mecha)",
+    "The Death of a Thousand Stings": _nc("a mosquito-breeding vase"),
+    "The Everlasting Ring": ("needs primitive: automatic death rolls down to -10xHT; High Pain "
+                             "Threshold"),
+    "The Grim Revolver": COLT + " (Accuracy +3, Flaming Missiles, 12 rounds)",
+    "The Hand of Glory": _nc("a burglar's candle: a house's inhabitants fall catatonic on "
+                             "failed Will rolls"),
+    "The Healer of Worlds": ("needs primitive: random effect table (each piece casts 2d-rolled "
+                             "time spells)"),
+    "The Invulnerable Kobold": SUMMONED + (" (a kobold immune to all magic: ST 8, DX 11, IQ 8, "
+                                           "HT 10; flees physical threats)"),
+    "The Lamp of the Shadow Ark": _nc("summons a ferry through a shadow realm"),
+    "The Mana Star": _nc("a very high mana asteroid"),
+    "The Pains of Childbirth": _nc("an initiation ordeal: Toughness on a Will success"),
+    "The Steam Pill": _nc("fuels a steam engine"),
+    "Thirsty Flask": _nc("compulsive thirst; HT or 2d on each return to the flask"),
+    "Throne of Splendor": _nc("Charisma to +8"),
+    "Tithing Bowl": _nc("Suggestion to give alms"),
+    "Toy Airplane": _nc("a decoy drone"),
+})

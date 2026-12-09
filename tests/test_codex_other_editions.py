@@ -92,8 +92,8 @@ class Tables(unittest.TestCase):
     def test_counts(self):
         s = c.summary()
         self.assertGreaterEqual(s["dnd5e_creature"]["converted"], 430)
-        self.assertGreaterEqual(s["dnd5e_item"]["converted"], 128)
-        self.assertGreaterEqual(s["dnd5e_spell"]["converted"], 14)
+        self.assertGreaterEqual(s["dnd5e_item"]["converted"], 134)
+        self.assertGreaterEqual(s["dnd5e_spell"]["converted"], 16)
         self.assertGreaterEqual(s["ad2e_psionic"]["converted"], 4)
         self.assertGreaterEqual(s["ad2e_spell"]["converted"], 3)
 
@@ -251,6 +251,36 @@ class Parameters(unittest.TestCase):
         self.assertTrue(c.codex_gap("5e", "dnd5e_item", "Baldur's Gate: Descent into Avernus (5e)",
                                     "BATTLE STANDARD OF INFERNAL POWER").startswith(
                                         "needs owner ruling: DR bypass"))
+
+    def test_corpus_batch_four_rows(self):
+        dd = "Diabolical Designs (5e, 3pp)"
+        dt = "Drizzt's Travelogue of Everything (5e, 3pp)"
+        rule, _ = c.compile_entry("dnd5e_item", dd, "Infernal Pocket Watch")
+        self.assertEqual((rule["time"], rule["effects"][0]["stat"], rule["effects"][0]["value"]),
+                         ("initial", "initiative", 2))
+        rule, _ = c.compile_entry("dnd5e_item", dt, "Kaleidoscope Shooter")
+        (e,) = rule["effects"]
+        self.assertEqual((e["value"], e["kind"], e["save"], e["dc"], e["half"]),
+                         ("2d12", "psychic", "will", 15, True))
+        rule, receipt = c.compile_entry("dnd5e_item", "Baldur's Gate: Descent into Avernus (5e)",
+                                        "MATALOTOK", attack=6, damage_bonus=4)
+        (e,) = rule["effects"]
+        self.assertEqual((e["accuracy"], e["bonus"], e["dice"]), (6, 4, "1d8"))
+        self.assertEqual((e["on_hit"][0]["value"], e["on_hit"][0]["kind"]), ("3d6", "cold"))
+        self.assertEqual(receipt["base_weapon"], "Warhammer")
+        rule, _ = c.compile_entry("dnd5e_item", "Tasha's Cauldron of Everything (5e)",
+                                  "REVELER'S CONCERTINA")
+        self.assertEqual((rule["effects"][0]["stat"], rule["effects"][0]["value"]), ("spell_dc", 2))
+        rule, _ = c.compile_entry("dnd5e_item", dt, "Steelsilk Mantle")
+        self.assertEqual((rule["when"], rule["effects"][0]), ("would_hit", {"op": "dodge_ac", "value": 2}))
+        rule, _ = c.compile_entry("dnd5e_spell", dd, "Cursed Ground", cost={"slot": 1}, slot_level=4)
+        (area,) = rule["effects"]
+        self.assertEqual((area["pulse"], area["effects"][0]["value"]), ("occupant", "4d6"))
+        mtmm = "Mordenkainen's Tome of Marvelous Magic (5e, 3pp)"
+        self.assertEqual(c.codex_gap("5e", "dnd5e_item", mtmm, "Whistle of Stopping"),
+                         "needs primitive: paralyzed condition")
+        self.assertTrue(c.codex_gap("5e", "dnd5e_item", mtmm, "Wheel of Burning").startswith(
+            "source: no saving throw DC stated"))
 
     def test_corpus_batch_three_items(self):
         mtmm = "Mordenkainen's Tome of Marvelous Magic (5e, 3pp)"
