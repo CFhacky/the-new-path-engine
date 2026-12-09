@@ -98,13 +98,13 @@ be identical on the Python reference and the Rust kernel. With
 <!-- generated: python scripts/importers/codex_dnd35_items.py -->
 | Family | Distinct rows | Converted here | Kept by other_editions | Gap named |
 |---|---:|---:|---:|---:|
-| magic_item | 1449 | 403 | 74 | 972 |
+| magic_item | 1449 | 404 | 74 | 971 |
 | epic_item | 130 | 9 | 12 | 109 |
 
 | Rule kind | Rows |
 |---|---:|
 | weapon | 219 |
-| activated | 61 |
+| activated | 62 |
 | worn | 60 |
 | property | 27 |
 | spell | 24 |
@@ -122,9 +122,9 @@ be identical on the Python reference and the Rust kernel. With
 | needs primitive: condition on the target | 23 |
 | needs primitive: ability damage or drain | 20 |
 | needs primitive: energy resistance modifier | 19 |
-| needs primitive: line area | 18 |
 | needs primitive: damage to a creature that strikes the wearer | 18 |
 | source: full text unreadable (OCR) | 17 |
+| needs review: line wording (keyword triage) | 14 |
 | needs primitive: spell resistance modifier | 13 |
 | no combat effect: utility | 10 |
 | needs primitive: ability score modifier | 9 |
