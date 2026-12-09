@@ -76,10 +76,37 @@ the current one. A token is bound to its exact request and live scope. Each
 server allows at most eight collections, each holding at most 1,048,576 bytes
 of serialized source data for twenty minutes without extending that deadline
 on use. A timer clears expired entries. On success, source inputs are discarded
-and the bounded prepared receipt remains available for at most five minutes,
+and the bounded prepared receipt remains available for at most ten minutes,
 within the original deadline. An identical final submission can retrieve that
 receipt without repeating skill loading; different submissions cannot alter a
 completed collection. No collection is written to disk or to campaign records.
+
+### Read the completed report and full skill instructions
+
+Each collecting response supplies an exact `after_prepared` call. After
+preparation, send `source_readback: {recovery_id: token,
+read_prepared_report: true}`. This returns a bounded source-backed projection,
+the seven-file manifest, the canonical `prepared_receipt_sha256`, and an exact
+`next_call` for skill text. The projection labels omitted detail and keeps the
+original full receipt unchanged. Server-side loading does not certify that the
+host received, read or applied the instructions.
+
+Read `source_readback: {recovery_id: token, skill_cursor: 0}`, then follow each
+returned `next_cursor`. Each `skill_text` response contains at most 18,000
+characters of exact original text, packed across file boundaries. Every segment
+identifies its skill, path, URL, original file hashes, and exact character
+offsets. No separator or newline is inserted into file content. Reassembling
+segments by their file offsets reconstructs the seven originals.
+
+The collection tracks unique delivered intervals. `delivered_characters` and
+`all_text_delivered` reflect that coverage; requesting the last page first does
+not claim full delivery, and repeating a page does not increase coverage.
+`next_cursor` points to the first missing page. Delivery still does not certify
+reading or application. Read and apply all delivered instructions before using
+the preparation. The saved full result and its digest remain unchanged;
+token-only reads retain their original behavior. Reader replies have separate
+receipt hashes and reference the canonical prepared hash. These reads neither
+reload skills nor extend the completed cache's deadline.
 
 Authenticated Notion fetch variants may identify a page with a UUID, echo its
 URL in `id`, or omit `id`. If omitted, the original outer URL, title, metadata

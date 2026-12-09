@@ -47,7 +47,12 @@ def route_campaign_recovery(scope: str, request: str, source_readback: dict | No
     A token-only
     source_readback polls this recovery. start_collection:true starts a fresh
     collection explicitly. Collections expire after 20 minutes. Complete this
-    read-only workflow yourself before answering or playing any scene.
+    read-only workflow yourself before answering or playing any scene. After
+    prepared, follow after_prepared: send recovery_id plus read_prepared_report:true
+    for the bounded report, then recovery_id plus skill_cursor:0 and each returned
+    next_cursor to read the original skill text in bounded pages. Continue until
+    all_text_delivered is true; service loading alone does not mean you read the
+    instructions. The full prepared result and token-only replay remain available.
     """
     from .gm_tools import load_gm_skill, notion_call
 

@@ -26,7 +26,9 @@ MAX_BATCH_CHARACTERS = 100_000
 MAX_BATCH_BYTES = 128_000
 MAX_LAST_ERROR_BYTES = 8_192
 TTL_SECONDS = 20 * 60
-COMPLETED_TTL_SECONDS = 5 * 60
+COMPLETED_TTL_SECONDS = 10 * 60
+SKILL_PAGE_CHARACTERS = 18_000
+REPORT_MAX_CHARACTERS = 18_000
 BOUNDARY = {"writes": 0, "rolls": 0, "time_advanced": False, "played": False, "scope": "gm_only"}
 
 
@@ -38,6 +40,20 @@ def _receipt(value):
     result = value | BOUNDARY
     result.pop("receipt_sha256", None)
     return result | {"receipt_sha256": evidence_digest(result)}
+
+
+def _skill_manifest(prepared):
+    manifest, files, offset = [], [], 0
+    for skill in prepared["skills"]["skills"]:
+        for file in skill["files"]:
+            content = file["content"]
+            record = {key: file[key] for key in ("path", "url", "git_blob_sha", "sha256")}
+            record.update(skill=skill["skill"], revision=skill.get("revision"), characters=len(content),
+                          stream_start=offset, stream_end=offset + len(content))
+            manifest.append(record)
+            files.append(content)
+            offset += len(content)
+    return manifest, files, offset
 
 
 def source_shape(value, exc=None):
@@ -120,6 +136,7 @@ class RecoveryCollections:
             for entry in self._entries.values():
                 entry["timer"].cancel()
                 entry["packet"] = entry["result"] = entry["request"] = entry["last_error"] = None
+                entry.get("delivered_pages", set()).clear()
             self._entries.clear()
 
     def _expire(self, token, entry):
@@ -127,6 +144,7 @@ class RecoveryCollections:
             if self._entries.get(token) is entry:
                 self._entries.pop(token)
                 entry["packet"] = entry["result"] = entry["request"] = entry["last_error"] = None
+                entry.get("delivered_pages", set()).clear()
 
     def _schedule(self, token, entry):
         if timer := entry.get("timer"):
@@ -142,6 +160,113 @@ class RecoveryCollections:
                 entry["timer"].cancel()
                 self._entries.pop(token)
                 entry["packet"] = entry["result"] = entry["request"] = entry["last_error"] = None
+                entry.get("delivered_pages", set()).clear()
+
+    def _delivery(self, entry, total):
+        delivered = entry.get("delivered_pages", set())
+        count = sum(min(SKILL_PAGE_CHARACTERS, total - cursor) for cursor in delivered)
+        missing = next((cursor for cursor in range(0, total, SKILL_PAGE_CHARACTERS) if cursor not in delivered), None)
+        return {"total_characters": total, "delivered_characters": count,
+                "all_text_delivered": count == total, "next_skill_cursor": missing,
+                "host_read_or_application_verified": False}
+
+    def _prepared_report(self, token, entry, prepared):
+        manifest, _files, total = _skill_manifest(prepared)
+        triggers = prepared["trigger_report"]
+        report = {
+            "status": "prepared_report", "preparation_status": "prepared",
+            "prepared_receipt_sha256": prepared["receipt_sha256"],
+            "projection": "Compact source-backed projection; the full canonical receipt is unchanged. "
+                          "Skill bodies are loaded in the service, but delivery does not prove the host read or applied them.",
+            "context": prepared["context"], "freeze": prepared["freeze"],
+            "first_scene_requirements": prepared["first_scene_requirements"],
+            "npc_roles": prepared["npc_roles"], "protections": prepared["protections"],
+            "knowledge": {key: prepared["knowledge"][key] for key in
+                          ("arik_knows", "not_yet_delivered_to_arik", "sources")},
+            "events_played": [{"heading": section["heading"], "source": section["source"],
+                               "entry_count": len(section["entries"])} for section in prepared["events_played"]],
+            "bound_mechanics": prepared["bound_mechanics"],
+            "trigger_report": {
+                "counts": triggers["counts"], "count_semantics": triggers["count_semantics"],
+                "execute_authority": False, "mode_a_frozen": True,
+                "frozen_opening": triggers["frozen_opening"], "summary_groups": triggers["summary_groups"],
+                "groups": {group: [{key: row[key] for key in
+                                    ("id", "title", "url", "status", "earliest_day", "gated_by", "unlocks")
+                                    if row.get(key) not in (None, [], "")}
+                                   for row in rows] for group, rows in triggers["groups"].items()},
+            },
+            "deferred": {"held_count": len(prepared["deferred_dice"]),
+                         "context_only": prepared["deferred_context_only"], "result_applies": False,
+                         "source": next(row["url"] for row in prepared["reads"] if row["role"] == "deferred_dice")},
+            "storage_routes": {"authority": prepared["storage_routes"]["authority"],
+                               "routes": [{"record_kind": route["record_kind"],
+                                           "destinations": [dest["url"] for dest in route["destinations"]]}
+                                          for route in prepared["storage_routes"]["routes"]],
+                               "trigger_field_override": prepared["storage_routes"]["trigger_field_override"],
+                               "writes_authorized": False},
+            "source_authority": {key: prepared["source_authority"][key] for key in ("precedence", "carryover_rule")},
+            "source_reads": [{"role": row["role"], "url": row["url"]} for row in prepared["reads"]],
+            "skill_manifest": manifest, "skill_bodies_loaded_in_service": True,
+            "skill_delivery": self._delivery(entry, total), "next_skill_cursor": self._delivery(entry, total)["next_skill_cursor"],
+            "next_call": {"tool": "route_campaign_recovery", "arguments": {
+                "scope": entry["scope"], "request": entry["request"],
+                "source_readback": {"recovery_id": token, "skill_cursor": self._delivery(entry, total)["next_skill_cursor"]},
+            }} if self._delivery(entry, total)["next_skill_cursor"] is not None else None,
+            "omitted_detail": ["Full source-page procedure bodies", "Played-event subsection bodies",
+                               "Detailed deferred rows", "Skill content (available through skill_cursor)"],
+            "next_step": "Read skill_cursor starting at next_skill_cursor and follow each returned next_cursor "
+                         "until all_text_delivered is true. Read every content segment in full, not only counts "
+                         "or hashes, and apply those original instructions before "
+                         "using this preparation. This projection authorizes no campaign action.",
+        }
+        # Bound projection size without truncating a source sentence or pretending
+        # that omitted detail is the complete canonical result.
+        if len(_encode(_receipt(report)).decode("utf-8")) > REPORT_MAX_CHARACTERS:
+            report["trigger_report"]["groups"] = {group: [{key: row[key] for key in
+                                                  ("id", "title", "status", "gated_by", "unlocks")
+                                                  if row.get(key) not in (None, [], "")} for row in rows]
+                                                  for group, rows in triggers["groups"].items()}
+            report["omitted_detail"].append("Secondary trigger dates and row URLs; names, dispositions and gates are retained")
+        if len(_encode(_receipt(report)).decode("utf-8")) > REPORT_MAX_CHARACTERS:
+            return _receipt({"status": "prepared_report", "preparation_status": "prepared",
+                             "prepared_receipt_sha256": prepared["receipt_sha256"], "context": prepared["context"],
+                             "freeze": prepared["freeze"], "knowledge": report["knowledge"],
+                             "npc_roles": prepared["npc_roles"],
+                             "first_scene_requirements": prepared["first_scene_requirements"],
+                             "skill_manifest": manifest, "skill_delivery": self._delivery(entry, total),
+                             "next_skill_cursor": self._delivery(entry, total)["next_skill_cursor"],
+                             "source_reads": report["source_reads"],
+                             "next_call": report["next_call"],
+                             "projection": "This bounded index omits the large scene report. Original sources are linked; "
+                                           "the full canonical receipt remains available by token-only read.",
+                             "next_step": report["next_step"]})
+        return _receipt(report)
+
+    def _skill_text(self, token, entry, prepared, cursor):
+        manifest, files, total = _skill_manifest(prepared)
+        if (not isinstance(cursor, int) or isinstance(cursor, bool) or cursor < 0 or cursor >= total
+                or cursor % SKILL_PAGE_CHARACTERS):
+            return _receipt({"status": "invalid_request", "error": "invalid_skill_cursor"})
+        end = min(total, cursor + SKILL_PAGE_CHARACTERS)
+        segments = []
+        for record, content in zip(manifest, files):
+            first, last = max(cursor, record["stream_start"]), min(end, record["stream_end"])
+            if first < last:
+                start_offset, end_offset = first - record["stream_start"], last - record["stream_start"]
+                segments.append(record | {"start_offset": start_offset, "end_offset": end_offset,
+                                           "content": content[start_offset:end_offset]})
+        entry.setdefault("delivered_pages", set()).add(cursor)
+        delivery = self._delivery(entry, total)
+        return _receipt({"status": "skill_text", "prepared_receipt_sha256": prepared["receipt_sha256"],
+                         "cursor": cursor, "end_cursor": end, "characters": end - cursor,
+                         "segments": segments, **delivery, "next_cursor": delivery["next_skill_cursor"],
+                         "next_call": {"tool": "route_campaign_recovery", "arguments": {
+                             "scope": entry["scope"], "request": entry["request"],
+                             "source_readback": {"recovery_id": token, "skill_cursor": delivery["next_skill_cursor"]},
+                         }} if delivery["next_skill_cursor"] is not None else None,
+                         "next_step": "Read every content segment in full, not only counts or hashes. Follow "
+                                      "next_cursor until all_text_delivered is true, then apply the complete original "
+                                      "instructions. Delivery coverage does not certify host reading or application."})
 
     def _progress(self, token, entry):
         tasks, _ = _plan(entry["packet"])
@@ -170,6 +295,13 @@ class RecoveryCollections:
                                         "source_readback": {"recovery_id": token}},
                           "add_original_result_at": remaining[0]["submit_as"] if remaining else None,
                           "add_original_results_at": [task["submit_as"] for task in remaining[:2]]},
+            "after_prepared": {"tool": "route_campaign_recovery", "arguments": {
+                "scope": entry["scope"], "request": entry["request"],
+                "source_readback": {"recovery_id": token, "read_prepared_report": True},
+            }, "purpose": "Call this bounded reader even if the final large tool response hits an output limit: "
+                           "the completed token remains available. Then read every skill_cursor content segment "
+                           "in full, not only counts or hashes, until all original text has been delivered. "
+                           "Read and apply it before continuing; the reader reports prepared only after validation."},
             "next_step": "Read next_reads now and submit their complete original results together with recovery_id. "
                          "One part also works. Stay within batch_limits; split oversized batches without shortening any source. "
                          "Do not copy previously collected sources again. Continue in this turn until prepared. "
@@ -268,6 +400,12 @@ class RecoveryCollections:
             if (entry["scope"], entry["request"]) != (scope, request):
                 return _receipt({"status": "invalid_request", "error": "recovery_token_mismatch"})
             if entry["result"] is not None:
+                if "read_prepared_report" in submission or "skill_cursor" in submission:
+                    if set(submission) == {"recovery_id", "read_prepared_report"} and submission["read_prepared_report"] is True:
+                        return self._prepared_report(token, entry, json.loads(entry["result"]))
+                    if set(submission) == {"recovery_id", "skill_cursor"}:
+                        return self._skill_text(token, entry, json.loads(entry["result"]), submission["skill_cursor"])
+                    return _receipt({"status": "invalid_request", "error": "invalid_prepared_read"})
                 try:
                     identical_retry = evidence_digest(submission) == entry.get("last_submission_digest")
                 except (TypeError, ValueError, RecursionError):
@@ -279,6 +417,8 @@ class RecoveryCollections:
             if entry["processing"]:
                 return _receipt({"status": "collecting_sources", "recovery_id": token, "validation_pending": True,
                                  "next_step": "The complete source validation is in progress; retry this recovery_id without another part."})
+            if {"read_prepared_report", "skill_cursor"} & submission.keys():
+                return _receipt({"status": "invalid_request", "error": "prepared_report_not_ready"})
             fields = set(submission) - {"recovery_id"}
             if not fields:
                 progress = self._progress(token, entry)
@@ -388,6 +528,7 @@ class RecoveryCollections:
                 entry["packet"] = None
                 entry["bytes"] = len(encoded)
                 entry["result"] = encoded
+                entry["delivered_pages"] = set()
                 entry["expires"] = min(entry["expires"], self.clock() + self.completed_ttl)
                 self._schedule(token, entry)
                 return deepcopy(result)

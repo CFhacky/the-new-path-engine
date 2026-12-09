@@ -2,11 +2,12 @@
 
 from copy import deepcopy
 import asyncio
+import hashlib
 import json
 import unittest
 from unittest.mock import Mock
 
-from scripts.gm_s076_collection import RecoveryCollections
+from scripts.gm_s076_collection import RecoveryCollections, REPORT_MAX_CHARACTERS, SKILL_PAGE_CHARACTERS
 from scripts.gm_s076_hosted import LIVE_SCOPE, recover
 from scripts.gm_hosted_private import create_server
 from scripts.gm_tools import ProviderError
@@ -333,12 +334,102 @@ class Collections(unittest.TestCase):
         self.loader.side_effect = skill_loader
         self.assertEqual("prepared", self.call({"recovery_id": token})["status"])
 
-    def test_completed_receipt_expires_after_five_minutes(self):
+    def test_completed_receipt_expires_after_ten_minutes(self):
         progress = self.start()
         token = progress["recovery_id"]
         self.finish(progress)
-        self.now[0] += 301
+        self.now[0] += 601
         self.assertEqual("expired_or_unknown_recovery", self.call({"recovery_id": token})["error"])
+
+    def test_bounded_skill_pages_reconstruct_seven_files_and_track_actual_coverage(self):
+        def larger_loader(**kwargs):
+            result = skill_loader(**kwargs)
+            for file in result["files"]:
+                file["content"] += "Synthetic full instruction: preserve agency, \u03b1\u03b2\u03b3.\n" * 500
+                raw = file["content"].encode()
+                file["sha256"] = hashlib.sha256(raw).hexdigest()
+                file["git_blob_sha"] = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw,
+                                                    usedforsecurity=False).hexdigest()
+            return result
+        self.loader.side_effect = larger_loader
+        progress = self.start()
+        token = progress["recovery_id"]
+        self.assertEqual({"recovery_id": token, "read_prepared_report": True},
+                         progress["after_prepared"]["arguments"]["source_readback"])
+        prepared = self.finish(progress)
+        entry = self.store._entries[token]
+        canonical_bytes = entry["result"]
+        expires = entry["expires"]
+        expected = {file["url"]: file for skill in prepared["skills"]["skills"] for file in skill["files"]}
+        self.assertEqual(7, len(expected))
+        report = self.call({"recovery_id": token, "read_prepared_report": True})
+        self.assertEqual("prepared_report", report["status"])
+        self.assertEqual(prepared["npc_roles"], report["npc_roles"])
+        self.assertEqual(prepared["freeze"], report["freeze"])
+        self.assertEqual(prepared["receipt_sha256"], report["prepared_receipt_sha256"])
+        self.assertEqual(0, report["next_skill_cursor"])
+        self.assertFalse(report["skill_delivery"]["all_text_delivered"])
+        self.assertFalse(report["skill_delivery"]["host_read_or_application_verified"])
+        self.assertTrue(all("content" not in file for file in report["skill_manifest"]))
+        self.assertLessEqual(len(json.dumps(report, ensure_ascii=False, separators=(",", ":"))), REPORT_MAX_CHARACTERS)
+        total = sum(len(file["content"]) for file in expected.values())
+        last = ((total - 1) // SKILL_PAGE_CHARACTERS) * SKILL_PAGE_CHARACTERS
+        tail = self.call({"recovery_id": token, "skill_cursor": last})
+        self.assertFalse(tail["all_text_delivered"])
+        self.assertEqual(0, tail["next_cursor"])
+        self.assertEqual(total - last, tail["delivered_characters"])
+        repeated = self.call({"recovery_id": token, "skill_cursor": last})
+        self.assertEqual(tail["delivered_characters"], repeated["delivered_characters"])
+        slices = {url: {} for url in expected}
+        response = tail
+        while True:
+            self.assertLessEqual(response["characters"], SKILL_PAGE_CHARACTERS)
+            self.assertEqual(prepared["receipt_sha256"], response["prepared_receipt_sha256"])
+            self.assertEqual((0, 0, False, False), tuple(response[key] for key in
+                             ("writes", "rolls", "time_advanced", "played")))
+            for segment in response["segments"]:
+                self.assertEqual(segment["end_offset"] - segment["start_offset"], len(segment["content"]))
+                self.assertEqual(expected[segment["url"]]["sha256"], segment["sha256"])
+                slices[segment["url"]][segment["start_offset"]] = segment["content"]
+            if response["next_cursor"] is None:
+                break
+            response = self.call({"recovery_id": token, "skill_cursor": response["next_cursor"]})
+        self.assertTrue(response["all_text_delivered"])
+        self.assertEqual(total, response["delivered_characters"])
+        for url, offsets in slices.items():
+            rebuilt = "".join(value for _, value in sorted(offsets.items()))
+            self.assertEqual(expected[url]["content"], rebuilt)
+            self.assertEqual(expected[url]["sha256"], hashlib.sha256(rebuilt.encode()).hexdigest())
+        self.assertEqual(canonical_bytes, entry["result"])
+        self.assertEqual(expires, entry["expires"])
+        self.assertEqual(prepared, self.call({"recovery_id": token}))
+        self.assertEqual(3, self.loader.call_count)
+        self.reader.assert_not_called()
+
+    def test_prepared_read_controls_preserve_scope_cursor_and_expiry_boundaries(self):
+        progress = self.start()
+        token = progress["recovery_id"]
+        self.assertEqual("prepared_report_not_ready", self.call({"recovery_id": token, "skill_cursor": 0})["error"])
+        # Completion near the initial deadline cannot create another ten minutes.
+        self.now[0] += 1190
+        prepared = self.finish(progress)
+        entry = self.store._entries[token]
+        original = entry["result"]
+        for cursor in (True, False, -1, 1, 0.5, "0", None, 10**9):
+            self.assertEqual("invalid_skill_cursor", self.call({"recovery_id": token, "skill_cursor": cursor})["error"])
+        for payload in ({"recovery_id": token, "read_prepared_report": False},
+                        {"recovery_id": token, "read_prepared_report": True, "skill_cursor": 0}):
+            self.assertEqual("invalid_prepared_read", self.call(payload)["error"])
+        self.assertEqual("not_configured", self.call({"recovery_id": token, "skill_cursor": 0}, scope="hosted-acceptance")["status"])
+        self.assertEqual("recovery_token_mismatch", self.call({"recovery_id": token, "skill_cursor": 0},
+                                                             request=REQUEST + " Changed.")["error"])
+        self.assertEqual(set(), entry["delivered_pages"])
+        self.assertEqual(original, entry["result"])
+        self.assertEqual(prepared, self.call({"recovery_id": token}))
+        self.now[0] += 11
+        self.assertEqual("expired_or_unknown_recovery", self.call({"recovery_id": token, "read_prepared_report": True})["error"])
+        self.assertIsNone(entry["result"])
+        self.assertEqual(set(), entry["delivered_pages"])
 
     def test_registered_mcp_tool_retains_collection_across_separate_calls(self):
         server = create_server({LIVE_SCOPE: {"s076_recovery": True}}, b"synthetic-collection-fixture",
