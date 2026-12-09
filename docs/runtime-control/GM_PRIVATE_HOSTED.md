@@ -1,12 +1,17 @@
 # The New Path private hosted GM connector
 
-Use this connector in the private campaign projects. It exposes three operations.
+Use this connector in the private campaign projects. It exposes three operations
+by default, with an optional live campaign recovery route.
 
 | Tool | Result |
 | --- | --- |
 | `preview_gm_rule` | 3.5e or GURPS skill-check preview using an actor's configured sheet. Replay the same ID and inputs for the same dice. |
 | `read_gm_npc` | One configured actor's saved condition, resources, equipment, own evidence and return eligibility. |
 | `preview_gm_continuity` | Sourced conflicts and unknowns for a proposed interval on the configured lane and clock. |
+| `route_campaign_recovery` (opt-in, live scope only) | Read the current held checkpoint, events, NPC roles, triggers, skill contents and storage routes. Complete required authenticated Notion readback in the same turn. |
+
+See [Hosted campaign recovery](GM_CAMPAIGN_RECOVERY.md) for policy activation,
+live source readback, automatic project routing and acceptance checks.
 
 The adapter performs no campaign writes. It exposes no campaign recorder, generic
 provider proxy, notes writer, private message sender or filesystem tool. A rules
@@ -55,7 +60,8 @@ python -m scripts.gm_hosted_private --transport stdio --policy <private-policy>
 
 Attach that tunnel to a private custom MCP connector. Do not attach the installed
 21-command GM launcher. The tunnel should discover exactly the three listed
-tools. Keep the credential in the tunnel client's approved secret store.
+tools by default, or those three plus the explicitly enabled recovery route.
+Keep the credential in the tunnel client's approved secret store.
 
 ## Claude
 

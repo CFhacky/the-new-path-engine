@@ -23,9 +23,12 @@ def scoped_config(path):
     policy = json.loads(path.read_text(encoding="utf-8-sig"))
     if not isinstance(policy, dict) or set(policy) != {"scopes"} or not policy["scopes"]:
         raise ValueError("Configure the authorized campaign scopes before serving")
-    for entry in policy["scopes"].values():
-        if not isinstance(entry, dict) or set(entry) - {"sheets", "nemesis", "continuity"}:
+    for scope, entry in policy["scopes"].items():
+        if not isinstance(entry, dict) or set(entry) - {"sheets", "nemesis", "continuity", "s076_recovery"}:
             raise ValueError("Each scope may designate sheets, Nemesis NPCs and a continuity model")
+        if "s076_recovery" in entry and (type(entry["s076_recovery"]) is not bool
+                or (entry["s076_recovery"] and scope != "universe-2-readonly")):
+            raise ValueError("S076 recovery is an explicit boolean capability of universe-2-readonly only")
         model = entry.get("continuity")
         if model:
             model_path = (path.parent / model["model_file"]).resolve()
@@ -38,7 +41,8 @@ def scoped_config(path):
     return policy["scopes"]
 
 
-def create_server(scopes, seed_secret, port=8789, *, sheet_reader=notion_call):
+def create_server(scopes, seed_secret, port=8789, *, sheet_reader=notion_call,
+                  recovery_reader=None, skill_loader=None):
     server = FastMCP(
         "New Path Private GM",
         instructions="Use only in the private authorized GM campaign. Keep returned evidence "
@@ -108,6 +112,9 @@ def create_server(scopes, seed_secret, port=8789, *, sheet_reader=notion_call):
             return {"status": "unverified", "error": "The request or continuity model could not be checked.", "writes": 0}
         return result | {"writes": 0}
 
+    from .gm_s076_hosted import add_s076_recovery_tool
+    add_s076_recovery_tool(server, scopes, recovery_reader=recovery_reader or sheet_reader,
+                           skill_loader=skill_loader)
     return server
 
 
