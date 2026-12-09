@@ -37,7 +37,7 @@ Spells and magic items compile from code:
 |---|---:|---:|
 | gurps3e_creature | 853 | 673 |
 | gurps3e_item | 752 | 51 |
-| gurps3e_spell | 766 | 27 |
+| gurps3e_spell | 766 | 47 |
 
 Run `python scripts/importers/codex_gurps3e.py --markdown` for the full gap
 table. The largest gaps:
@@ -46,13 +46,35 @@ table. The largest gaps:
 |---|---:|
 | source: no combat rule in the text (utility or plot item) | 628 |
 | source: no combat rule in the text (utility spell) | 134 |
-| source: area spell effect only in the description (no hand translation; persistent areas are supported) | 108 |
 | source: damage not legible in the stat block (OCR) | 90 |
+| source: area spell effect only in the description (no hand translation; persistent areas are supported) | 75 |
 | source: information spell (no combat effect) | 51 |
 | needs primitive: enchantment (item creation) | 49 |
-| source: effect only in the description (no hand translation; the N seconds casting time is supported) | 170+ |
-| needs primitive: casting time that varies with the energy or subject (fixed multi-second casting is supported) | 25 |
-| needs primitive: blocking spell (single-attack defense behind a spell roll) | 21 |
+| source: effect only in the description (no hand translation; the N seconds casting time is supported) | 140+ |
+| needs primitive: control of the subject's actions by the caster | 17 |
+| needs primitive: resistance by another spell's skill | 17 |
+
+Wave 4 (blocking spells, durations in seconds, area modifiers):
+
+- **Blocking spells** (Blink, Blink Other, Phase, Phase Other, Deflect
+  Missile, Catch Missile, Return Missile, Iron Arm) are `before` rules whose
+  one effect is the spell roll (`native_check`) holding `{"op": "cancel"}`
+  (`abilities.blocking_cancel`, mirrored in the kernel's `check_effects`).
+  On a success the attack misses. The rule spends the defender's reaction
+  (one blocking spell per turn) and records its energy as fatigue. Missile
+  spells carry `ranged_trigger`; Iron Arm carries `melee_trigger`, which the
+  before window answers through `melee_contact` (both engines).
+- **Duration in seconds.** One engine turn is one GURPS second, the mapping
+  multi-second casting already uses. A spec's `turns` field holds its
+  modifiers that many of the holder's turns (`until: "end"`), so 1 minute
+  is 60 turns and 10 seconds is 10 turns.
+- **Translated:** Ecstasy, Tickle, Body of Stone, Body of Wood, Body of Ice,
+  Flight, Hawk Flight, Invisibility, Haste, Rain of Ice Daggers, Rain of
+  Nuts and Tangle Growth (an area that puts `dodge -2` on each occupant).
+- **Named gaps.** Each reviewed row that stays gapped names its missing
+  primitive (`_REVIEWED` in `codex_gurps3e_lib/translate.py`), for example
+  vision penalties in an area, barriers, knockback, suffocation, control and
+  resistance by another spell's skill.
 
 ## How rows are converted
 

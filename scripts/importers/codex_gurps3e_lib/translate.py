@@ -44,6 +44,21 @@ a single hex). Damage that "armor protects in the usual fashion" is a
 ``physical`` packet (DR applies). One engine turn is one second, so a
 duration of one minute is 60 rounds.
 
+Durations: one engine turn is one GURPS second (multi-second casting,
+abilities.validate_seconds), so a spec's ``turns`` is its duration in
+seconds: 10 for "10 seconds", 60 for "1 minute". A buff or resisted spell
+with ``turns`` holds its modifiers that many of the holder's turns (until
+"end"); without it, for the encounter (the older translations above).
+
+A "blocking" spell (Basic Set 3e revised p. 149) is a ``before`` rule: the
+spell roll, made as the attack is about to land, cancels it on a success
+(abilities.blocking_cancel). ``cost`` is its energy; ``trigger`` "ranged"
+answers missiles only (ranged_trigger), "melee" parries only (melee_trigger).
+
+An area spell may put ``mods`` [(stat, value)] on each creature in it in
+place of damage; ``tiers`` lists the damage per level where a higher level
+is not the base damage multiplied ("for double base cost ... 1d").
+
 A "resisted" spell is a ``quick_contest`` (scripts/abilities.py) of the spell
 skill against the subject's attribute, by the Resisted Spells rule of GURPS
 Basic Set 3e (revised) p. 150-151: the caster's roll, a critical success
@@ -215,6 +230,109 @@ SPELLS = {
                           "wizards in the hail (the engine's Will-3 roll applies only to injury "
                           "and active defense)", "the ordinary hail at 1/5 cost (distraction only)",
                           "maintenance"]),
+    # Grimoire (3e) Ecstasy: resisted by IQ; the subject can take no action,
+    # "not even to move out of harm's way" (no active defense: ``skip``), for
+    # 10 seconds; cost 6, cannot be maintained; 3 seconds to cast.
+    "Ecstasy": dict(kind="resisted", resist="iq", seconds=3, cost=6, effects=[("skip", 1)],
+                    turns=10,
+                    omitted=["addiction after repeated exposure (Will+2 rolls over days)",
+                             "skill -1 per hex to a subject the caster cannot touch (fold into skill)",
+                             "the subject's Magic Resistance and Strong or Weak Will",
+                             "critical failure (backfire)"]),
+    # Grimoire (3e) Tickle: resisted by IQ; no action, active defenses at -4
+    # (``dazed`` keeps the defenses; ``defense`` -4); 1 second; cost 2.
+    "Tickle": dict(kind="resisted", resist="iq", cost=2, effects=[("dazed", 1), ("defense", -4)],
+                   turns=1,
+                   omitted=["maintained each second for 2 more energy with concentration",
+                            "Will roll to keep silent",
+                            "skill -1 per hex to a subject the caster cannot touch (fold into skill)",
+                            "the subject's Magic Resistance and Strong or Weak Will",
+                            "critical failure (backfire)"]),
+    # Body spells cast on oneself (a willing subject does not resist): the PD
+    # (``defense``, as for Shield) and DR (``dr``) the text gives; 1 minute;
+    # 5 seconds to cast.
+    "Body of Stone": dict(kind="buff", seconds=5, cost=10, mods=[("defense", 2), ("dr", 4)],
+                          turns=60,
+                          omitted=["half damage from Fire and Water combat spells", "Speed 3",
+                                   "no need to breathe", "cost for a one-hex creature (more for "
+                                   "larger)", "cast on another (resisted by HT)", "maintenance"]),
+    "Body of Wood": dict(kind="buff", seconds=5, cost=7, mods=[("defense", 1), ("dr", 3)],
+                         turns=60,
+                         omitted=["punches and kicks +2 damage", "Speed reduced by 2",
+                                  "meld into a tree and regenerate", "double damage from Fire "
+                                  "spells and the plant-spell interactions",
+                                  "no need to breathe", "ends on unconsciousness",
+                                  "cast on another (resisted by HT)", "maintenance"]),
+    "Body of Ice": dict(kind="buff", seconds=5, cost=7, mods=[("defense", 1), ("dr", 2)],
+                        turns=60,
+                        omitted=["sonic and vibratory attacks ignore the DR",
+                                 "punches and kicks +2 damage", "Speed 4", "-4 to grapple or be "
+                                 "grappled", "triple damage from Fire and Steam combat spells, none "
+                                 "from Ice spells", "heat damage above 80 F", "meld into ice",
+                                 "ends on unconsciousness", "cast on another (resisted by HT)",
+                                 "maintenance"]),
+    # Magic (3e) movement and concealment buffs on the subject: 1 minute.
+    "Flight": dict(kind="buff", seconds=2, cost=5, mods=[("flight", 1)], turns=60,
+                   omitted=["Move 10 in the air, reduced by encumbrance",
+                            "combat advantage from above", "maintenance"]),
+    "Hawk Flight": dict(kind="buff", seconds=3, cost=8, mods=[("flight", 1)], turns=60,
+                        omitted=["Move 40 in the air; encumbrance counts four times",
+                                 "combat advantage from above", "maintenance"]),
+    "Invisibility": dict(kind="buff", seconds=3, cost=5, mods=[("invisible", 1)], turns=60,
+                         omitted=["still heard and leaves footprints; See Invisible sees him",
+                                  "maintenance"]),
+    # "Increases his Move and Dodge scores by up to 3"; 2 per point to cast.
+    "Haste": dict(kind="level_buff", stat="dodge", levels=(1, 3), cost_per_level=2, seconds=2,
+                  turns=60,
+                  omitted=["the same bonus to Move", "double cost for 2-hex subjects",
+                           "maintenance"]),
+    # Grimoire (3e) area rains like Rain of Stones: damage on each creature's
+    # own turns, armor protects.
+    "Rain of Ice Daggers": dict(kind="area", base=2, min_cost=2, damage=(1, -2), intensity=(1, 2),
+                                tiers=[(1, -2), (1, 0)], rounds=60,
+                                omitted=["impaling wounding modifier", "outdoors only",
+                                         "half damage for less than a whole turn in the area",
+                                         "a shield held overhead blocks it",
+                                         "damage to objects and buildings", "maintenance"]),
+    "Rain of Nuts": dict(kind="area", base=1, min_cost=1, damage=(1, -1), intensity=(1, 1),
+                         rounds=60,
+                         omitted=["outdoors among trees, not in winter (less with few trees)",
+                                  "damage to objects and buildings", "maintenance"]),
+    # Magic (3e) Tangle Growth: grass grows into obstacles, -2 to dodge in
+    # the area (on each creature that starts its turn there); 1 minute; base
+    # cost 1 for grass; 2 seconds to cast.
+    "Tangle Growth": dict(kind="area", base=1, min_cost=1, mods=[("dodge", -2)], intensity=(1, 1),
+                          rounds=60, seconds=2,
+                          omitted=["movement cut to half (no Move in the engine)",
+                                   "bushes and trees as barriers (base cost 2)",
+                                   "those in the area when cast may leave on their next turn",
+                                   "maintenance"]),
+    # Blocking spells: the spell roll answers one attack about to land.
+    "Blink": dict(kind="blocking", cost=2,
+                  omitted=["the caster lands in an open hex up to 3 hexes away (no relocation)",
+                           "Body Sense roll to act on the next turn",
+                           "fails with no open hex within 3 hexes",
+                           "critical failure as for Teleport"]),
+    "Blink Other": dict(kind="blocking", cost=2,
+                        omitted=["cast here on the caster only; the spell protects any subject",
+                                 "the subject lands in an open hex up to 3 hexes away",
+                                 "Body Sense roll to act on the next turn"]),
+    "Phase": dict(kind="blocking", cost=3, omitted=[]),
+    "Phase Other": dict(kind="blocking", cost=3,
+                        omitted=["cast here on the caster only; the spell protects any subject"]),
+    "Deflect Missile": dict(kind="blocking", cost=1, trigger="ranged",
+                            omitted=["range modifiers when the caster is not the subject",
+                                     "the deflected missile may hit a target beyond"]),
+    "Catch Missile": dict(kind="blocking", cost=2, trigger="ranged",
+                          omitted=["-5 for darts and bolts, +2 thrown knives, +4 larger thrown "
+                                   "weapons (fold into skill)", "bullets cannot be caught",
+                                   "the caught missile is unready in the caster's hand"]),
+    "Return Missile": dict(kind="blocking", cost=3, trigger="ranged",
+                           omitted=["the missile turns back on the attacker (no reflected strike)",
+                                    "range modifiers when the caster is not the subject"]),
+    "Iron Arm": dict(kind="blocking", cost=1, trigger="melee",
+                     omitted=["parries only what a sword could parry",
+                              "a failed roll is an ordinary parry with the bare arm"]),
     "Hinder": dict(kind="resisted", resist="ht", energy=(1, 4), effects=[("dodge", -1)],
                    omitted=["Move reduced by 1 per point of energy (no Move modifier)",
                             "1 minute duration taken as the whole encounter",
@@ -495,6 +613,67 @@ ITEM_GAPS = {
     "Swashbuckler’s Cloak": SKILL_GAP,
     "Juggling Gloves": SKILL_GAP,
 }
+# Wave 4 review of the "effect only in the description" and area rows: what
+# each reviewed row still needs (the rest are utility spells).
+_REVIEWED = {
+    "needs primitive: burning damage that armor protects against (typed packet with DR)": [
+        "Fire Cloud", "Spark Cloud"],
+    "needs primitive: DR that depends on the armor's tech level": ["Body of Metal"],
+    "needs primitive: halved Move and Dodge": ["Slow"],
+    "needs primitive: minimum damage through armor": ["Geyser"],
+    "needs primitive: blocking spell limited to a damage type": ["Deflect Energy", "Flameturning"],
+    "needs primitive: single-attack PD or DR bonus": ["Block", "Hardiness"],
+    "needs primitive: skipped turns (time displacement)": ["Timeslip", "Timeslip Other"],
+    "needs primitive: change of the attack's damage type": ["Turn Blade"],
+    "needs primitive: blocking spell resisted by the attacker": ["Fumble"],
+    "needs primitive: resistance by another spell's skill": ["Ward", "Reflect", "Great Ward",
+                                                              "Dispel Magic", "Suspend Spell",
+                                                              "Counterspell"],
+    "needs primitive: GURPS vision penalty in an area (engine clouds are d20 concealment)": [
+        "Darkness", "Fog", "Smoke", "Sandstorm", "Gloom", "Mystic Mist", "Blackout"],
+    "needs primitive: barrier": ["Force Dome", "Utter Dome", "Wall of Wind", "Astral Block",
+                                 "Wall of Lightning"],
+    "needs primitive: knockdown and footing": ["Grease", "Ice Slick", "Earthquake"],
+    "needs primitive: resistance roll each turn to break free": ["Glue"],
+    "needs primitive: knockback": ["Hold Fast", "Windstorm", "Whirlwind"],
+    "needs primitive: suffocation": ["Choke", "Devitalize Air"],
+    "needs primitive: GURPS stun (a roll each turn to recover)": ["Retch", "Death Vision"],
+    "needs primitive: GURPS attribute modifier": ["Pain", "Pollen Cloud", "Drunkenness",
+                                                  "Gauntness", "Corpulence"],
+    "needs primitive: size change": ["Enlarge", "Shrink", "Enlarge Other", "Shrink Other"],
+    "needs primitive: alternate form": ["Body of Air", "Body of Water", "Body of Flames",
+                                        "Body of Algae", "Body of Shadow", "Body of Wind",
+                                        "Shapeshifting", "Weapon Self", "Steelwraith"],
+    "needs primitive: insubstantial state": ["Ethereal Body"],
+    "needs primitive: control of the subject's actions by the caster": [
+        "Charm", "Loyalty", "Possession", "Control Limb", "Levitation", "Mass Suggestion",
+        "Suggestion", "Command"],
+    "needs primitive: helplessness that ends when the subject is struck": ["Mass Daze",
+                                                                            "Mass Sleep"],
+    "needs primitive: fright check": ["Terror"],
+    "needs primitive: forced movement away from the caster": ["Panic", "Turn Spirit",
+                                                               "Turn Zombie", "Lure", "Repel"],
+    "needs primitive: summoned or created ally": ["Create Warrior", "Animation", "Zombie",
+                                                  "Animate Shadow"],
+    "needs primitive: extra maneuver per turn": ["Great Haste"],
+    "needs primitive: blinding attack resisted by HT": ["Flash", "Strike Blind"],
+    "needs primitive: damage each turn on a failed HT roll (GURPS roll, not a d20 save)": [
+        "Stench"],
+    "needs primitive: heal to full HP": ["Great Healing"],
+    "needs primitive: drain of HP or FP to the caster": ["Steal Health", "Steal Vitality"],
+    "needs primitive: removal from the fight (petrified, entombed or suspended)": [
+        "Flesh to Stone", "Flesh to Ice", "Entombment", "Immurement", "Suspended Animation"],
+    "needs primitive: die-roll modifier (Bless, Curse)": ["Bless", "Curse"],
+    "source: cost depends on the weapon": ["Sharpen"],
+    "needs primitive: untyped damage armor does not stop": ["Thirst"],
+    "needs primitive: fatigue damage": ["Hunger"],
+    "needs primitive: binding attack": ["Fasten", "Undergrowth Ambush"],
+    "needs primitive: attacker skill modifier": ["Blur"],
+    "needs primitive: area damage only while moving": ["Razor Grass"],
+}
+for _reason, _names in _REVIEWED.items():
+    for _n in _names:
+        SPELL_GAPS.setdefault(_n, _reason)
 
 
 def spell_gap(name, fields):

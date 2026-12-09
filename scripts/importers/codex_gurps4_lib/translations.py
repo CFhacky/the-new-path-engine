@@ -23,6 +23,17 @@ Conventions, applied to every entry alike:
   seconds lasts that many turns.
 * GURPS Defense Bonus, and bonuses to all active defenses, are a ``defense``
   modifier; a Dodge-only bonus is ``dodge`` (the gcs_gurps feature idiom).
+* Multi-second casting is in the engine (rule key ``seconds``, one engine
+  turn per GURPS second): entries added since cast with their stated time
+  instead of being pre-cast.
+* A Blocking spell (p. B241) is a ``before`` rule: the spell roll, made as
+  an attack is about to land, cancels it on a success
+  (abilities.blocking_cancel); ``ranged_trigger`` limits it to missiles,
+  ``melee_trigger`` to blows it parries.
+* An Area spell (p. B239) costs its base cost times the radius in yards
+  (``yards``, at least the stated minimum) and is a persistent ``area`` on
+  the subject's spot: a one-yard radius is a single hex, each further yard a
+  ring of hexes, 3 feet apart in the engine (as codex_gurps3e).
 """
 
 MAIN = "main"
@@ -59,6 +70,31 @@ def entry(family, rule, *, params, sample, limits=None, omitted=()):
                 limits=dict(limits or {}), omitted=list(omitted))
 
 
+def _blocking(cost, trigger=None):
+    rule = dict(time="before", fatigue=cost,
+                effects=[dict(op="native_check", skill="{level}", effects=[dict(op="cancel")])])
+    if trigger:
+        rule[trigger + "_trigger"] = True
+    return rule
+
+
+BLOCKING = ["one blocking spell per turn: the defender's reaction",
+            "fatigue is counted, not limited (no FP pool)"]
+
+
+def _area(inner, *, base, minimum, seconds=None, rounds=60):
+    """An Area spell cast on the subject's spot: base cost x radius in yards
+    x ``tier`` (the text's "double base cost" option), at least ``minimum``."""
+    area = dict(op="area", target="other", center="other", radius="{max(1, 3*(yards-1))}",
+                rounds=rounds, pulse="occupant", effects=inner)
+    rule = _cast([area], energy="{max(%d*tier*yards, %d)}" % (base, minimum))
+    if seconds:
+        rule["seconds"] = seconds
+    return rule
+
+
+AREA = ["skill -1 per yard of distance to the nearest edge of the area (fold into level)",
+        "maintenance"]
 MISSILE = ("level", "energy", "magery", "attack")
 WOUNDING = "GURPS wounding modifier (the hybrid engine applies none)"
 
@@ -212,6 +248,90 @@ SPELLS = {
         omitted=["pre-cast (3 seconds to cast): active at the start of the fight, energy not charged",
                  "Move 40 in the air"]),
 }
+
+SPELLS.update({
+    # Blocking spells (wave 4).
+    "Blink": spell(
+        _blocking(2), params=("level",), sample=dict(level=12),
+        omitted=["the caster lands on an open spot within 3 yards (no relocation)",
+                 "Body Sense roll to act on the next turn", "fails with no open spot",
+                 "critical failure as for Teleport"] + BLOCKING),
+    "Blink Other": spell(
+        _blocking(2), params=("level",), sample=dict(level=12),
+        omitted=["cast here on the caster only; the spell protects any subject",
+                 "the subject lands on an open spot within 3 yards",
+                 "Body Sense roll to act on the next turn"] + BLOCKING),
+    "Phase": spell(_blocking(3), params=("level",), sample=dict(level=12), omitted=BLOCKING),
+    "Phase Other": spell(
+        _blocking(3), params=("level",), sample=dict(level=12),
+        omitted=["cast here on the caster only; the spell protects any subject"] + BLOCKING),
+    "Deflect Missile": spell(
+        _blocking(1, "ranged"), params=("level",), sample=dict(level=12),
+        omitted=["distance modifiers when the caster is not the subject",
+                 "the deflected attack may hit a target beyond"] + BLOCKING),
+    "Catch Missile": spell(
+        _blocking(2, "ranged"), params=("level",), sample=dict(level=12),
+        omitted=["+4 large thrown weapons, +2 thrown knives, -5 darts and bolts (fold into level)",
+                 "bullets and supersonic missiles cannot be caught",
+                 "the caught missile is unready in the caster's hand"] + BLOCKING),
+    "Return Missile": spell(
+        _blocking(2, "ranged"), params=("level",), sample=dict(level=12),
+        omitted=["the missile turns back on the attacker (no reflected strike)",
+                 "distance modifiers when the caster is not the subject"] + BLOCKING),
+    "Iron Arm": spell(
+        _blocking(1, "melee"), params=("level",), sample=dict(level=12),
+        omitted=["parries only what a sword could parry",
+                 "a failed roll is an ordinary parry with the bare arm"] + BLOCKING),
+    # Armor (p. B253): DR modifiers are in the engine (abilities DR_MOD).
+    "Armor": spell(
+        _cast([_mod("dr", "{dr}", until="end", turns=60, group="armor")], energy="{2*dr}"),
+        params=("level", "dr"), sample=dict(level=12, dr=2), limits=dict(dr=[1, 5]),
+        omitted=["1 minute: 60 of the subject's turns", "cast on another living subject",
+                 "half cost to maintain"]),
+    # Area rains and growths: on each creature that starts its turn inside.
+    "Rain of Stones": spell(
+        _area([dict(op="energy", target="other", kind="physical", value="{tier}d6-{tier}")],
+              base=1, minimum=2, seconds=3),
+        params=("level", "yards", "tier"), sample=dict(level=12, yards=1, tier=1),
+        limits=dict(yards=[1, 20], tier=[1, 2]),
+        omitted=["outdoors only", "half damage for less than a whole second in the area",
+                 "a shield (DB 2+) held overhead blocks it",
+                 "damage to objects and buildings"] + AREA),
+    "Rain of Ice Daggers": spell(
+        _area([dict(op="energy", target="other", kind="physical", value="1d6+{2*tier-4}")],
+              base=1, minimum=2),
+        params=("level", "yards", "tier"), sample=dict(level=12, yards=1, tier=1),
+        limits=dict(yards=[1, 20], tier=[1, 2]),
+        omitted=["impaling: " + WOUNDING, "outdoors only",
+                 "half damage for less than a whole second in the area",
+                 "a shield (DB 2+) held overhead blocks it",
+                 "damage to objects and buildings"] + AREA),
+    "Hail": spell(
+        _area([dict(op="energy", target="other", kind="physical", value="1d6-2")],
+              base=1, minimum=1),
+        params=("level", "yards", "tier"), sample=dict(level=12, yards=1, tier=1),
+        limits=dict(yards=[1, 20], tier=[1, 1]),
+        omitted=["the damaging big hailstones (base cost 1) only, at the GM's allowance",
+                 "ordinary hail (base cost 1/5): distraction only",
+                 "Will roll each second for concentrating wizards", "above freezing"] + AREA),
+    "Tangle Growth": spell(
+        _area([dict(op="mod", target="other", stat="dodge", value=-2, until="start",
+                    group="g4.tangle_growth.dodge")], base=1, minimum=1, seconds=2),
+        params=("level", "yards", "tier"), sample=dict(level=12, yards=1, tier=1),
+        limits=dict(yards=[1, 20], tier=[1, 1]),
+        omitted=["movement cut to half Move (no Move in the engine)",
+                 "bushes and trees as barriers (base cost 2)",
+                 "those in the area when cast may leave on their next turn"] + AREA),
+    # Pre-cast: the bark takes a minute to form around the subject.
+    "Tree Bark Armor": spell(
+        dict(time="initial", effects=[_mod("dr", 5, group="tree_bark_armor")]),
+        params=(), sample={},
+        omitted=["pre-cast (4 seconds to cast, a minute for the bark to form): active at the "
+                 "start of the fight, energy not charged",
+                 "the subject stands with his back to a tree one SM larger",
+                 "face and feet below the ankle unprotected (no hit locations)",
+                 "25 lb. of armor; ends if any part is removed"]),
+})
 
 # Traits, gear, skills and techniques. Keyed by (family, name).
 OTHER = {

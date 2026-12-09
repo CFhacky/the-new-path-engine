@@ -127,7 +127,7 @@ def rule_entry(row):
             entry["spell"] = copy.deepcopy(spec)
             entry["params"] = dict(buff=["skill"], level_buff=["skill", "level"],
                                    heal=["skill", "energy"],
-                                   area=["skill", "rings", "level"],
+                                   area=["skill", "rings", "level"], blocking=["skill"],
                                    resisted=["skill", "energy"] if "energy" in spec
                                    else ["skill"]).get(spec["kind"],
                                                                  ["skill", "energy", "attack"])
@@ -489,15 +489,48 @@ def area_rule(name, spec, *, skill, rings, level):
     if type(level) is not int or not lo <= level <= hi:
         raise ValueError(f"level must be {lo} to {hi}")
     energy = max(spec["base"] * level * rings, spec["min_cost"])
-    dice, adds = spec["damage"]
-    packet = dict(op="energy", target="other", kind="physical",
-                  value=f"{dice * level}d6{adds * level:+d}" if adds else f"{dice * level}d6")
+    if "mods" in spec:
+        # Modifiers on each creature that starts its turn in the area, held
+        # until its next turn starts (when the area applies them again).
+        inner = [dict(op="mod", target="other", stat=stat, value=value, until="start",
+                      group=f"g3.{slug(name)}.{stat}") for stat, value in spec["mods"]]
+    else:
+        if "tiers" in spec:
+            dice, adds = spec["tiers"][level - lo]
+        else:
+            dice, adds = spec["damage"][0] * level, spec["damage"][1] * level
+        inner = [dict(op="energy", target="other", kind="physical",
+                      value=f"{dice}d6{adds:+d}" if adds else f"{dice}d6")]
     area = dict(op="area", target="other", center="other", radius=max(1, 3 * (rings - 1)),
-                rounds=spec["rounds"], pulse="occupant", effects=[packet])
+                rounds=spec["rounds"], pulse="occupant", effects=inner)
     rule = dict(time="main", manual=True, fatigue=energy,
                 effects=[dict(op="native_check", skill=skill, effects=[area])])
     return _timed(rule, spec), energy, list(spec.get("omitted", [])) + [
         "skill -1 per hex of distance to the area (fold into skill)"]
+
+
+def _lasting(spec):
+    """The expiry fields of a spell's modifiers: ``turns`` seconds (one
+    engine turn each) on the holder, else the whole encounter."""
+    if spec.get("turns"):
+        return dict(until="end", turns=spec["turns"])
+    return dict(until="encounter")
+
+
+def blocking_rule(name, spec, *, skill):
+    """(rule, energy, omitted) for a Blocking spell: a before rule whose
+    spell roll cancels the attack about to land (abilities.blocking_cancel)."""
+    rule = dict(time="before", fatigue=spec["cost"],
+                effects=[dict(op="native_check", skill=skill, effects=[dict(op="cancel")])])
+    trigger = spec.get("trigger")
+    if trigger == "ranged":
+        rule["ranged_trigger"] = True
+    elif trigger == "melee":
+        rule["melee_trigger"] = True
+    validate_rule(rule)
+    return rule, spec["cost"], list(spec.get("omitted", [])) + [
+        "one blocking spell per turn: the defender's reaction",
+        "fatigue is counted, not limited (no FP pool)"]
 
 
 def spell_rule(name, spec, *, skill, energy=None, level=None, attack=0, rings=None):
@@ -508,6 +541,8 @@ def spell_rule(name, spec, *, skill, energy=None, level=None, attack=0, rings=No
     kind = spec["kind"]
     if kind == "area":
         return area_rule(name, spec, skill=skill, rings=rings, level=level)
+    if kind == "blocking":
+        return blocking_rule(name, spec, skill=skill)
     if kind == "resisted":
         # The quick contest is the spell roll: skill against the subject's
         # resisting attribute (translate.py, Resisted Spells).
@@ -519,8 +554,9 @@ def spell_rule(name, spec, *, skill, energy=None, level=None, attack=0, rings=No
             scale = energy
         else:
             energy = spec["cost"]
-        effects = [dict(op="mod", target="other", stat=stat, value=value * scale, until="encounter",
-                        group=f"g3.{slug(name)}.{stat}") for stat, value in spec["effects"]]
+        effects = [dict(op="mod", target="other", stat=stat, value=value * scale,
+                        group=f"g3.{slug(name)}.{stat}", **_lasting(spec))
+                   for stat, value in spec["effects"]]
         if "damage" in spec:
             dice, adds, dkind = spec["damage"]
             value = f"{dice * scale}d6" + (f"{adds * scale:+d}" if adds else "")
@@ -531,15 +567,15 @@ def spell_rule(name, spec, *, skill, energy=None, level=None, attack=0, rings=No
         return _timed(rule, spec), energy, omitted
     if kind == "buff":
         energy = spec["cost"]
-        effects = [dict(op="mod", stat=stat, value=value, until="encounter",
-                        group=f"g3.{slug(name)}.{stat}") for stat, value in spec["mods"]]
+        effects = [dict(op="mod", stat=stat, value=value, group=f"g3.{slug(name)}.{stat}",
+                        **_lasting(spec)) for stat, value in spec["mods"]]
     elif kind == "level_buff":
         lo, hi = spec["levels"]
         if type(level) is not int or not lo <= level <= hi:
             raise ValueError(f"level must be {lo} to {hi}")
         energy = spec["cost_per_level"] * level
-        effects = [dict(op="mod", stat=spec["stat"], value=level, until="encounter",
-                        group=f"g3.{slug(name)}.{spec['stat']}")]
+        effects = [dict(op="mod", stat=spec["stat"], value=level,
+                        group=f"g3.{slug(name)}.{spec['stat']}", **_lasting(spec))]
     else:
         lo, hi = spec["energy"]
         if type(energy) is not int or not lo <= energy <= hi:
