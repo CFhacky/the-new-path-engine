@@ -798,7 +798,9 @@ RESISTED_GAPS = {
 # no-combat verdict names what the spell does instead; a gap names what the
 # effect still needs. These override the class and resistance fallbacks.
 def _nc(what):
-    return "source: no combat rule in the text (" + what + ")"
+    # The non-combat converter splits a gap on "; ", so the description keeps
+    # its clauses apart with commas (a "; " would leave a second, unmatched part).
+    return "source: no combat rule in the text (" + what.replace("; ", ", ") + ")"
 
 
 FRIGHT = "needs primitive: fright check"
@@ -1686,3 +1688,150 @@ ITEM_GAPS.update({
     "Tithing Bowl": _nc("Suggestion to give alms"),
     "Toy Airplane": _nc("a decoy drone"),
 })
+
+
+# Corpus-translator batch 6 (the last 38 magic items the non-combat screen
+# sent back for a combat re-check, Tree House Latch to Zombie Coffin, 82
+# spells it sent back, and the first needs-feature items, each read in the
+# full-text Codex export). Worn protection with a stated PD and DR joins
+# ARMOR; the rest name what they do or the primitive they need. Rows whose
+# information-spell, reaction-only or resisted-utility verdict the text bears
+# out keep it.
+ARMOR.update({
+    "Visual Armor": dict(pd=1, dr=8, omitted=["+2 to Dodge against attacks the armor sees "
+                                              "(Vision 14, needs primitive: dodge-only bonus "
+                                              "by attack visibility)",
+                                              "360-degree vision for weapons only",
+                                              "Lip-Reading-12"]),
+    "Armor of the Grand Caliph": dict(pd=4, dr=9, omitted=["5 extra fatigue points",
+                                                           "protection from ordinary fire and "
+                                                           "heat (needs primitive: granted "
+                                                           "damage-kind immunity)",
+                                                           "helm, sash and boot utility spells",
+                                                           "wearer at least 6' 5\""]),
+})
+ITEM_GAPS.pop("Armor of the Grand Caliph", None)
+
+GRANTED_IMMUNITY = "needs primitive: granted damage-kind immunity"
+SEE_INVISIBLE = "needs primitive: seeing invisible creatures (a granted sense)"
+ITEM_GAPS.update({
+    "Tree House Latch": _nc("opens a refuge room inside any tree"),
+    "Trick Coin": _nc("a coin that coin-operated machines return"),
+    "True Forge": _nc("a smithy that makes very fine weapons and armor (armor it makes gains PD "
+                      "1 and DR 4)"),
+    "Typhoid Mary": _nc("spreads an unnamed disease by touch (HT-3), the wearer immune to "
+                        "sickness"),
+    "Ultimate Costume": _nc("becomes any costume"),
+    "Unwelcome Mat": FRIGHT + (" (a creation that cannot attack; the attack spells some mats "
+                               "hold are not stated per mat)"),
+    "Vampire Cure": ("needs primitive: damage only against vampires (a dagger in the heart kills "
+                     "as a wooden stake; " + CREATURE_TYPE + ")"),
+    "Vampire Fangs": ("needs primitive: GURPS attribute modifier (ST +3; no approved conversion "
+                      "to the d20 ability-score modifier); Hypnotism by Lend Skill and "
+                      "Shapeshift (Bat) at night"),
+    "Vampire's": _nc("a coffin a vampire rests in anywhere"),
+    "Vampire's Ring": ("needs primitive: loss of a creature's damage resistances (a vampire in "
+                       "daylight at half fatigue takes normal damage from all weapons; "
+                       + CREATURE_TYPE + ")"),
+    "Vampire’s Cape": _nc("a vampire disguise and slow fall; sunlight does 1d per minute and "
+                          "HT drains at noon"),
+    "Vermin Bag": _nc("conjures one small animal"),
+    "Veteran's Armor": _nc("a prosthetic limb in plate armor; no PD or DR stated"),
+    "Vigilant Nail": _nc("detects poison in a liquid"),
+    "Wanderer's Cloak": ("source: casting skill not stated (Deflect +5, Fortify +5, 5 points of "
+                         "Speed and the Knowledge college for a wearer with Magery 2+)"),
+    "Wardrobe Bands": _nc("swaps the wearer's outfit for a stored one"),
+    "Warming Ear Muffs": _nc("protects from natural cold; no protection from magical cold"),
+    "Warning Rod": _nc("an alarm circle"),
+    "Warrior's Charmed Bracelet": _nc("miniature ordinary weapons that grow to full size (their "
+                                      "Basic Set numbers)"),
+    "Watchbird": _nc("a spy bird that cannot attack and flees; its own DR 2, HT 6"),
+    "Watchbug": POISON + (" (a guardian automaton stings at skill 17: HT each turn or 1d+3 until "
+                          "4 successes in a row; Dodge 13, DR 3, 10 HP)"),
+    "Well-Armed Belt": ("needs primitive: extra arms (ST 15 arms let the wearer use a two-handed "
+                        "weapon and a shield at once)"),
+    "Whistle-Stop Whistle": _nc("draws a crowd within 200 hexes, resisted by IQ"),
+    "Wistful Evoker of Days Long Past": _nc("views the past from the rug's spot"),
+    "Woodland Guide": _nc("a brownie guide (its own ST 2, PD 1, DR 0)"),
+    "Workboots": _nc("prevents minor accidental foot injuries, not weapon injuries"),
+    "Workgloves": ("needs primitive: hit-location DR (hands: DR 7, DR 10 against heat, cold and "
+                   "corrosives)"),
+    "Wound Mud": _nc("+3 against infection and poison and extra daily recovery rolls"),
+    "Zig-Zag Arrow": ("needs primitive: missiles that ignore cover (shot around corners at a "
+                      "target seen while aiming)"),
+    "Zombie": SUMMONED + " (one controlled zombie a night from a corpse in the Zombie Coffin)",
+    "Bomb Disposal Golem": _nc("a remote-viewed golem that defuses bombs with machine spells, no "
+                               "attack stated (its own armor DR 100)"),
+})
+
+_BATCH6 = {
+    "Activate Runes": _nc("activates an inscribed runespell; the effect is set by the runes "
+                          "(Improvised Magic)"),
+    "Beast Summoning": _nc("calls an animal that does not attack"),
+    "Beast-Rouser": "source: reaction rolls only (no combat effect)",
+    "Bright Vision": "needs primitive: immunity to blinding by bright light",
+    "Cloud-Vaulting": _nc("long-distance travel by cloud"),
+    "Cloud-Walking": _nc("walks on clouds"),
+    "Conduct Power/TL": _nc("powers a device from a power source through the caster"),
+    "Create Gate": _nc("a portal to another place, time or plane"),
+    "Create Water": _nc("creates water, puts out fire; cannot be created inside a foe"),
+    "Decay": _nc("rots food"),
+    "Earth to Water": _nc("turns earth to mud or water; no stated penalty for those in it"),
+    "Essential Acid": ("source: damage not stated (three times Create Acid's before it is "
+                       "neutralized)"),
+    "Fast Fire": "needs primitive: fire damage rate multiplier in an area",
+    "Freedom": ("needs primitive: bonus to break free of grapples and restraints and to resist "
+                "paralysis (+1 to +5)"),
+    "Hold Breath": "needs primitive: immunity to suffocation and inhaled poison gas",
+    "Icy Touch": ("needs primitive: encasement (ST roll at -1 per quarter inch to break free, "
+                  "coating DR 1 per half inch, fatigue every 4 seconds)"),
+    "Ignite Fire": _nc("lights flammable objects; will not set fire to a living being"),
+    "Illusion Shell": _nc("an illusion over an object"),
+    "Infravision": _nc("sees heat in the dark; does not see invisible things"),
+    "Instant Neutralize Poison": POISON + " (cures a poison at once)",
+    "Machine Control/TL": CONTROL + " (a machine's triggers and controls)",
+    "Metal Vision": _nc("sees through metal"),
+    "Mirror": ("needs primitive: damage every 10 seconds (a parabolic mirror at TL5+: 1 burning "
+               "per hex of mirror; no GURPS second to engine turn mapping)"),
+    "Musical Scribe": _nc("writes down music"),
+    "Night Vision": _nc("Night Vision advantage"),
+    "Plant Vision": "needs primitive: ignoring concealment by plants",
+    "Poison Food": _nc("poisons a meal (HT or 1d+1 HT and -3 to skills when eaten)"),
+    "Preserve Fuel/TL": _nc("keeps fuel from spoiling"),
+    "Propel/TL": _nc("powers an engine"),
+    "Purify Food": _nc("cleans food of poison and decay"),
+    "Rear Vision": "needs primitive: facing (all adjacent hexes count as front hexes)",
+    "Rebuild/TL": _nc("rebuilds an object from a fragment"),
+    "Resist Acid": GRANTED_IMMUNITY + " (acid)",
+    "Resist Lightning": GRANTED_IMMUNITY + " (lightning and electricity)",
+    "Resist Radiation": "needs primitive: radiation dose (Protection Factor 10 to 1,000)",
+    "Resist Sound": GRANTED_IMMUNITY + " (sound: sonic damage, deafening and stunning)",
+    "Resist Water": _nc("keeps the subject dry; DR 2 only against acid spills or immersion"),
+    "Rider": _nc("rides a creature already controlled"),
+    "See Invisible": SEE_INVISIBLE,
+    "Shape Light": _nc("shapes a light source into beams"),
+    "Share Health": ("needs primitive: healing paid in the caster's own hit points (1 second "
+                     "per HT moved)"),
+    "Shatterproof": ("needs primitive: weapon breakage (a cheap or good weapon counts as fine, "
+                     "shield DR and HT doubled)"),
+    "Silver Tongue": _nc("Voice advantage"),
+    "Skull-Spirit": SUMMONED + " (a ghostly assassin, p. M117, not in this row)",
+    "Slow Fall": _nc("slows a fall, no falling damage"),
+    "Slow Fire": "needs primitive: fire damage rate multiplier in an area",
+    "Sound Vision": SEE_INVISIBLE + " (by sound: sees in darkness, attacks on the invisible -2)",
+    "Spectrum Vision": _nc("sees other wavebands"),
+    "Spider Silk": ("needs primitive: lasso and web grapple (Quick Contest of ST to break free, "
+                    "-1 ST and DX per failed contest; SS 13, Acc +3)"),
+    "Stop Paralysis": ("needs primitive: ending another spell's condition (ongoing paralysis "
+                       "spells resist)"),
+    "Stop Spasm": _nc("stops a seizure"),
+    "Throw Spell": ("needs primitive: spell delivered as a thrown missile (SS 13, Acc +1, 1/2D "
+                    "15, Max 30)"),
+    "Touch": _nc("a light touch that draws attention"),
+    "Utter Wall": "needs primitive: barrier (Force Wall and Spell Wall in one)",
+    "Walk on Air": _nc("walks on air"),
+    "Wallwalker": ("needs primitive: penalty to both combatants' attacks (-2 when either stands "
+                   "on a wall or ceiling)"),
+    "Youth": _nc("removes months of age"),
+}
+SPELL_GAPS.update(_BATCH6)
