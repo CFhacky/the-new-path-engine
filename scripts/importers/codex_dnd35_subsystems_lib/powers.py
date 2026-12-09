@@ -58,6 +58,8 @@ def pw(pp, *effects, time="main", full_round=False):
 SR = "{level}"
 RL = "{level}"          # 1 round/level
 ML = "{10*level}"       # 1 minute/level
+# Energy Adaptation's resistance: 10, 20 at manifester level 9, 30 at 13.
+ADAPT = "{max(10,min(30,10+10*((level-5)//4)))}"
 TML = "{100*level}"     # 10 minutes/level
 
 
@@ -191,14 +193,20 @@ P = {
                         for k in ("bluff", "diplomacy", "intimidate", "sense_motive")]),
                 ["the bonus applies in the round the manifester stops concentrating: the engine "
                  "applies it on manifesting", "sensing surface emotions"]),
-    "Energy Adaptation": gap("needs primitive: energy resistance as an effect (resist 10 acid, cold, electricity, fire and sonic, 20 at 9th and 30 at 13th manifester level)"),
+    # abilities ENERGY_RESIST_MOD: 10, 20 at manifester level 9, 30 at 13;
+    # it does not stack with other energy resistance (the highest applies).
+    "Energy Adaptation": (pw(7, *[mod("resist." + k, ADAPT, turns=ML, until="end",
+                                      group="energy_adaptation." + k)
+                                  for k in ("acid", "cold", "electricity", "fire", "sonic")]),
+                          ["light radiated by the damage absorbed (no light in the engine)",
+                           "augment: manifest as an immediate action for 4 more power points"]),
     "Energy Arc": (pw(1, zap(1, "1d4", cone=15)), ["energy type chosen: electricity"]),
     "Energy Barrage": (pw(11, energy("5d6", "electricity", save="ref", dc=edc(11), half=True,
                                      radius=10)),
                        ["energy type chosen: electricity", "one of the three spreads"]),
     "Energy Bolt": (pw(5, zap(5, "5d6", max_range=120)), ["energy type chosen: electricity"]),
     "Energy Claw": gap("needs primitive: a created claw that grapples (touch +12, grapple 17 + Int, 3d6 energy each round)"),
-    "Energy Conversion": gap("needs primitive: energy resistance as an effect, storing the damage resisted for later rays of that damage"),
+    "Energy Conversion": gap("needs primitive: storing the energy damage resisted for later rays of that damage"),
     "Energy Current": (pw(9, zap(9, "9d6")),
                        ["energy type chosen: electricity", "later rounds and the arc to a second foe"]),
     "Energy Emanation": (pw(3, dict(op="area", target="other", center="self", radius=5, rounds=RL,
@@ -216,7 +224,10 @@ P = {
     "Energy Stun": (pw(3, zap(3, "1d6", radius=5)),
                     ["energy type chosen: electricity", "stun on a failed save (second save)"]),
     "Energy Wall": gap("needs primitive: a wall of energy (2d6 within 10 ft. and 1d6 to 20 ft. of one side each round, 2d6 + level to those passing through)"),
-    "Enerqu Adaptation, Specified": gap("needs primitive: energy resistance as an effect (resist 10 against one chosen energy type)"),
+    "Enerqu Adaptation, Specified": (pw(3, mod("resist.fire", ADAPT, turns=ML, until="end",
+                                               group="energy_adaptation.fire")),
+                                     ["energy type chosen: fire",
+                                      "augment: manifest as an immediate action for 4 more power points"]),
     "Enerqy Wave": (pw(13, zap(13, "13d6", cone=120)), ["energy type chosen: electricity"]),
     "Entangling Ectoplasm": (pw(1, dict(op="entangle", target="other", rounds=5,
                                         group="entangling_ectoplasm")),
