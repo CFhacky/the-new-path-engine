@@ -27,7 +27,7 @@ MAX_BATCH_BYTES = 128_000
 MAX_LAST_ERROR_BYTES = 8_192
 TTL_SECONDS = 20 * 60
 COMPLETED_TTL_SECONDS = 10 * 60
-SKILL_PAGE_CHARACTERS = 48_000
+SKILL_PAGE_CHARACTERS = 18_000
 REPORT_MAX_CHARACTERS = 18_000
 BOUNDARY = {"writes": 0, "rolls": 0, "time_advanced": False, "played": False, "scope": "gm_only"}
 
@@ -296,6 +296,18 @@ class RecoveryCollections:
             "source_bytes": entry["bytes"], "max_source_bytes": self.max_bytes,
             "batch_limits": {"parts": MAX_BATCH_PARTS, "characters": MAX_BATCH_CHARACTERS,
                              "utf8_bytes": MAX_BATCH_BYTES, "atomic": True},
+            "code_mode_delivery": {
+                "applies_if": "You call tools through functions.exec code mode.",
+                "procedure": "Display only one skill-text reply per execution. Decode its connector envelope "
+                             "once and emit every original segments[].content unchanged, with file/offset "
+                             "and continuation metadata. Do not also print the raw envelope or combine full "
+                             "replies in one output. The final source submission automatically includes the "
+                             "first page, so use this handling for that call too. No large output-budget "
+                             "override or persistent local storage is required.",
+                "continue": "Read every segment in the current reply before executing its exact next_call. "
+                            "If output truncates, retry its explicit skill_cursor; emitted coverage alone "
+                            "does not prove the text was read.",
+            },
             "expires_in_seconds": max(0, int(entry["expires"] - self.clock())),
             "submission": {"recovery_id": token,
                            "parts": "Add original results in pages:{exact_url:original_fetch,...}, triggers:original_SQL "

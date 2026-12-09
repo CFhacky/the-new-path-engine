@@ -92,12 +92,21 @@ tranche, eliminating a separate report request and an oversized full-result repl
 The ordinary staged workflow uses `reading_skills` with
 `source_preparation_status: prepared` and `workflow_complete: false` until all
 original text has been delivered. Read each segment in full and execute its exact
-`next_call`. Each reply contains at most 48,000 original characters, packed across
+`next_call`. Each reply contains at most 18,000 original characters, packed across
 file boundaries. Every segment identifies its skill, path, URL, original file
 hashes and exact character offsets. No separator or newline is inserted into
 file content. Reassembling segments by their file offsets reconstructs all seven
-originals. A 128,882-character set takes three emissions: the final source
-submission and two subsequent calls.
+originals. A 128,882-character set takes eight emissions: the final source
+submission and seven subsequent calls.
+
+When using `functions.exec`, display only one skill-text reply per execution,
+including the automatic first page. Decode its connector envelope once and emit
+every original segment unchanged, with file/offset and continuation metadata.
+Do not echo both the raw envelope and decoded content or combine full replies
+in one output. No large output-budget override or persistent local storage is
+required. Read every segment before following the next call; retry the explicit
+cursor if display truncates. Other hosts may use their own complete-file
+reading facilities.
 
 The final tranche has `status: prepared`, `workflow_complete: true`, and `report`:
 a bounded source-backed projection with the seven-file manifest and canonical

@@ -399,7 +399,7 @@ class Collections(unittest.TestCase):
         self.assertEqual("reading_skills", progress["status"])
         self.assertFalse(progress["workflow_complete"])
         self.assertNotIn("report", progress)
-        self.assertEqual((0, 48000, 48000), (progress["cursor"], progress["end_cursor"], progress["next_cursor"]))
+        self.assertEqual((0, 18000, 18000), (progress["cursor"], progress["end_cursor"], progress["next_cursor"]))
         prepared = self.canonical(token)
         entry = self.store._entries[token]
         canonical_bytes = entry["result"]
@@ -429,7 +429,7 @@ class Collections(unittest.TestCase):
             next_call = response["next_call"]["arguments"]
             self.assertEqual((LIVE_SCOPE, REQUEST), (next_call["scope"], next_call["request"]))
             response = self.call(next_call["source_readback"])
-        self.assertEqual(3, emissions)
+        self.assertEqual(8, emissions)
         self.assertEqual("prepared", response["status"])
         self.assertTrue(response["workflow_complete"])
         self.assertTrue(response["all_text_delivered"])
@@ -458,15 +458,20 @@ class Collections(unittest.TestCase):
         token = progress["recovery_id"]
         first = self.finish(progress)
         self.assertEqual("reading_skills", first["status"])
-        tail = self.call({"recovery_id": token, "skill_cursor": 96000})
+        tail = self.call({"recovery_id": token, "skill_cursor": 126000})
         self.assertEqual("reading_skills", tail["status"])
         self.assertFalse(tail["workflow_complete"])
-        self.assertEqual(48000, tail["next_cursor"])
-        self.assertEqual(80882, tail["delivered_characters"])
+        self.assertEqual(18000, tail["next_cursor"])
+        self.assertEqual(20882, tail["delivered_characters"])
         self.assertNotIn("report", tail)
-        self.assertEqual(tail, self.call({"recovery_id": token, "skill_cursor": 96000}))
+        self.assertEqual(tail, self.call({"recovery_id": token, "skill_cursor": 126000}))
         final = self.call({"recovery_id": token, "read_prepared_report": True})
-        self.assertEqual(48000, final["cursor"])
+        self.assertEqual(18000, final["cursor"])
+        self.assertEqual("reading_skills", final["status"])
+        self.assertFalse(final["workflow_complete"])
+        self.assertNotIn("report", final)
+        while final["next_call"]:
+            final = self.call(final["next_call"]["arguments"]["source_readback"])
         self.assertEqual("prepared", final["status"])
         self.assertTrue(final["all_text_delivered"])
         self.assertEqual(128882, final["delivered_characters"])
@@ -478,7 +483,7 @@ class Collections(unittest.TestCase):
         self.finish(second)
         continued = self.call({"recovery_id": token2})
         self.assertEqual("reading_skills", continued["status"])
-        self.assertEqual(48000, continued["cursor"])
+        self.assertEqual(18000, continued["cursor"])
         self.assertNotIn("report", continued)
 
     def test_prepared_read_controls_preserve_scope_cursor_and_expiry_boundaries(self):

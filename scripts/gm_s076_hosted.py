@@ -51,13 +51,22 @@ def route_campaign_recovery(scope: str, request: str, source_readback: dict | No
     source submission automatically returns the first original skill-text tranche.
     Read every segment in full and execute next_call in this turn while the status
     is reading_skills and workflow_complete is false. Each reply carries at most
-    48,000 original characters. Only the final tranche includes the bounded report
+    18,000 original characters. Only the final tranche includes the bounded report
     and prepared status. Service loading or delivery alone does not mean you read
     the instructions. Token-only or read_prepared_report:true continues the first
     missing tranche. skill_cursor explicitly retries an identified tranche without
     increasing duplicate coverage. The one-shot original readback path remains
     available; read_full_prepared:true is an explicit diagnostic read of the cached
     canonical result, not a substitute for completing skill-text reading.
+
+    If using functions.exec code mode, display only one skill-text reply per
+    execution, including the final source submission's automatic first page.
+    Decode the envelope once and emit every original segments[].content unchanged,
+    with file/offset and continuation metadata. Do not also print the raw envelope
+    or combine full replies in one output. No large output-budget override or
+    persistent local storage is required. Read every segment before its next_call;
+    if output truncates, retry that explicit skill_cursor. Other hosts may use
+    their own complete-file reading facilities.
     """
     from .gm_tools import load_gm_skill, notion_call
 
