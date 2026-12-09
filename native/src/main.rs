@@ -1,5 +1,6 @@
 mod critical;
 mod pyrandom;
+mod start;
 mod transitions;
 mod turn;
 mod warblade;
@@ -115,13 +116,15 @@ struct Tape {
     face: Option<(u64, u64)>,
     requested: Option<u64>,
 }
-fn dispatch(line: &str) -> Result<Value, String> {
-    let v: Value = serde_json::from_str(line).map_err(|e| e.to_string())?;
+fn dispatch(line: &str, v: Value) -> Result<Value, String> {
     if v.get("transition").is_some() {
         return transitions::resolve(line);
     }
     if v.get("turn").is_some() {
         return turn::resolve(v);
+    }
+    if v.get("run").is_some() {
+        return turn::run_to_winner(v);
     }
     if v.get("location").is_some() {
         return critical::resolve(line);
@@ -154,12 +157,25 @@ fn dispatch(line: &str) -> Result<Value, String> {
         )),
     }
 }
+fn reply(line: &str) -> String {
+    let v: Value = match serde_json::from_str(line) {
+        Ok(v) => v,
+        Err(e) => return json!({"error": e.to_string()}).to_string(),
+    };
+    // Encounter creation writes its own reply: the state keeps the
+    // reference's mapping order, which a serde_json map would sort.
+    if v.get("start").is_some() {
+        if let Some(text) = start::request(line) {
+            return text;
+        }
+    }
+    dispatch(line, v)
+        .unwrap_or_else(|error| json!({"error":error}))
+        .to_string()
+}
 fn main() -> io::Result<()> {
     for line in io::stdin().lock().lines() {
-        println!(
-            "{}",
-            dispatch(&line?).unwrap_or_else(|error| json!({"error":error}))
-        )
+        println!("{}", reply(&line?))
     }
     Ok(())
 }

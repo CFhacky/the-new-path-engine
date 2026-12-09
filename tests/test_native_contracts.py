@@ -18,18 +18,17 @@ Holding today:
   checkpoint's cursor is where the next turn starts; an exhausted or
   mismatched tape is refused with the reference's message and position.
 
-Not yet native (``Gaps``, expected failures; each names the request it
-needs). Remove the decorator when the kernel answers it:
-
-- encounter creation (``roster.start``: validation, sheets, the
-  ``{seed}/initiative`` roll) is Python;
-- running an encounter to its winner is a Python loop of kernel turns;
-- a checkpoint carries no format stamp, so a release cannot tell another
-  release's checkpoint from its own.
+- ``Gaps``: the requests that closed the Milestone 1 gaps. Encounter
+  creation (``{"start": ...}``: ``roster.start``'s validation, units, the
+  ``{seed}/initiative`` roll and the summons placement) answers with the
+  reference's state, mapping order included, or its ValueError message, or
+  an explicit refusal; running an encounter to its winner is one request;
+  a checkpoint carries the format stamp ``new-path-encounter/1``.
 """
 
 import copy
 import json
+import re
 import subprocess
 import sys
 import unittest
@@ -201,14 +200,14 @@ class Tape(Contract):
 
 
 class Gaps(Contract):
-    """Requests the release kernel does not answer yet."""
+    """Requests the release kernel now answers natively: encounter creation,
+    run to the winner and the checkpoint format stamp."""
 
     def ask(self, request):
         out = subprocess.run([str(self.exe)], input=json.dumps(request) + "\n",
-                             capture_output=True, text=True, check=True).stdout
+                             capture_output=True, text=True, encoding="utf-8", check=True).stdout
         return json.loads(out)
 
-    @unittest.expectedFailure
     def test_native_encounter_creation(self):
         """{"version": 1, "scope", "start": {reports, actors, seed, scoped}}
         returns {"state": roster.start(reports, actors, seed, scoped)}."""
@@ -218,7 +217,127 @@ class Gaps(Contract):
                               start=dict(reports=reports, actors=actors, seed=4, scoped=True)))
         self.assertEqual(dumps(reply.get("state")), dumps(wire(r.start(reports, actors, 4, True))))
 
-    @unittest.expectedFailure
+    def test_native_encounter_creation_with_initiative_opening(self):
+        """opening="initiative" (roster.start, PH p.137): every unit opens
+        flat-footed; a declared flat_footed or an unknown opening is the
+        reference's error."""
+        reports = pit.prepare("measured", "default")
+        for seed in (0, 4, 9):
+            actors = pit.actors(reports, 5)
+            reply = self.ask(dict(version=1, scope="simulation", start=dict(
+                reports=reports, actors=actors, seed=seed, scoped=True, opening="initiative")))
+            expected = r.start(reports, actors, seed, True, opening="initiative")
+            self.assertTrue(all(u["flat_footed"] for u in expected["units"]))
+            self.assertEqual(dumps(reply.get("state")), dumps(wire(expected)))
+        actors = pit.actors(reports, 5)
+        actors[0]["flat_footed"] = True
+        for opening, message in (("initiative", "flat_footed is derived from initiative"),
+                                 ("surprise", "opening is declared or initiative")):
+            with self.subTest(opening=opening):
+                reply = self.ask(dict(version=1, scope="simulation", start=dict(
+                    reports=reports, actors=actors, seed=0, scoped=True, opening=opening)))
+                self.assertEqual(reply, {"error": message})
+                with self.assertRaisesRegex(ValueError, "^" + re.escape(message) + "$"):
+                    r.start(reports, actors, 0, True, opening=opening)
+        declared = self.ask(dict(version=1, scope="simulation", start=dict(
+            reports=reports, actors=actors, seed=0, scoped=True, opening="declared")))
+        self.assertEqual(dumps(declared.get("state")), dumps(wire(r.start(reports, actors, 0, True))))
+
+    def created(self, reports, actors, seed, scoped=True, zones=None):
+        """The kernel's reply to a start request beside the reference's:
+        the state (in the reference's mapping order, not only as sorted
+        data), the ValueError message, or an explicit refusal."""
+        request = dict(reports=reports, actors=actors, seed=seed, scoped=scoped)
+        if zones is not None:
+            request["zones"] = zones
+        reply = self.ask(dict(version=1, scope="simulation", start=request))
+        if "unsupported" in reply:
+            return json.dumps(reply), json.dumps(reply)
+        try:
+            expected = {"state": wire(r.start(copy.deepcopy(reports), copy.deepcopy(actors), seed,
+                                              scoped, copy.deepcopy(zones)))}
+        except ValueError as error:
+            expected = {"error": str(error)}
+        return json.dumps(reply), json.dumps(expected)
+
+    def test_encounter_creation_matches_the_reference(self):
+        """Pit modes and seeds, and roster scenes beyond the pit: summons,
+        larger rosters, the exhibition pair and a terrain scene."""
+        import test_native_summons_roster as summons
+
+        for mode in ("measured", "bound"):
+            reports = pit.prepare(mode, "default")
+            for seed in (0, 1, 7, 12345):
+                with self.subTest(mode=mode, seed=seed):
+                    got, want = self.created(reports, pit.actors(reports, 5), seed)
+                    self.assertNotIn("unsupported", json.loads(got))
+                    self.assertEqual(got, want)
+        evoker = summons.sheets("evoker", "dire-rat", "dire-rat", "hobgoblin-warrior")
+        cast = [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30),
+                dict(id="Rat1", team="a", position=[25, 0, 0], summoned_by="Evoker"),
+                dict(id="Rat2", team="a", position=[25, 5, 0], summoned_by="Evoker"),
+                dict(id="Hob1", team="b", position=[30, 0, 0], speed=30, standard=["Longsword"])]
+        hobs = summons.sheets(*["hobgoblin-warrior"] * 5)
+        line = [dict(id=f"H{k}", team="ab"[k % 2], position=[5 * (k % 2), 5 * k, 0]) for k in range(5)]
+        wall = [dict(min=[-20, 20, -5], max=[20, 25, 5], tags=["solid"]),
+                dict(min=[-10, -10, -10], max=[10, 10, 10], radius=10, tags=["dark"], end=3)]
+        scenes = {
+            "summons": (evoker, cast, None),
+            "five hobgoblins": (hobs, line, None),
+            "terrain": (hobs[:2], line[:2], wall),
+        }
+        for name, (reports, actors, zones) in scenes.items():
+            for seed in (0, 3):
+                with self.subTest(scene=name, seed=seed):
+                    got, want = self.created(reports, actors, seed, zones=zones)
+                    self.assertEqual(got, want)
+        state = summons.exhibition_state(2)
+        with self.subTest(scene="exhibition"):
+            got, want = self.created(state["sheets"], [dict(id="Arik", team="a", position=[0, 0, 0]),
+                                                       dict(id="Rilvyr", team="b", position=[5, 0, 0])], 2)
+            self.assertEqual(got, want)
+
+    def test_encounter_creation_errors_and_refusals(self):
+        """roster.start's ValueError comes back as {"error"} with its
+        message; input the port does not cover is refused, never guessed."""
+        reports = pit.prepare("measured", "default")
+        cases = [
+            ({"speed": 1.5}, {"error": "expected integer 0..100000, got 1.5"}),
+            ({"shared_hp": "Nobody"}, {"error": "'Nobody' is not in list"}),
+            ({"team": "Arik"}, {"error": "need opposing teams"}),
+            ({"sustain": {"Single": {"rounds": 1, "range": 1, "effects": [{"op": "heal"}]}}},
+             {"unsupported": "start sustain effects"}),
+            ({"team": 3}, {"unsupported": "start value team"}),
+        ]
+        for patch, expected in cases:
+            with self.subTest(patch=patch):
+                actors = pit.actors(reports, 5)
+                actors[1].update(patch)
+                reply = self.ask(dict(version=1, scope="simulation",
+                                      start=dict(reports=reports, actors=actors, seed=0, scoped=True)))
+                self.assertEqual(reply, expected)
+                if "error" in expected:
+                    with self.assertRaisesRegex(ValueError, "^" + re.escape(expected["error"]) + "$"):
+                        r.start(reports, actors, 0, True)
+        actors = pit.actors(reports, 5)
+        del actors[1]["position"]
+        reply = self.ask(dict(version=1, scope="simulation",
+                              start=dict(reports=reports, actors=actors, seed=0, scoped=True)))
+        self.assertEqual(reply, {"unsupported": "start input missing key position"})
+        with self.assertRaises(KeyError):
+            r.start(reports, actors, 0, True)
+        # abilities.unit builds "unresolved sheet " + str(report["errors"])
+        # before it checks "ready": a ready sheet without errors still stops
+        # the reference, so the kernel refuses it rather than answer.
+        actors = pit.actors(reports, 5)
+        bare = copy.deepcopy(reports)
+        del bare[0]["errors"]
+        reply = self.ask(dict(version=1, scope="simulation",
+                              start=dict(reports=bare, actors=actors, seed=0, scoped=True)))
+        self.assertEqual(reply, {"unsupported": "start input missing key errors"})
+        with self.assertRaises(KeyError):
+            r.start(bare, actors, 0, True)
+
     def test_native_run_to_the_winner(self):
         """{"version": 1, "scope", "run": {state, limit}} returns
         {"state", "logs"}: kernel turns with empty plans until a winner or
@@ -230,7 +349,6 @@ class Gaps(Contract):
         self.assertEqual(dumps(reply.get("state")), dumps(final))
         self.assertEqual(dumps(reply.get("logs")), dumps(logs))
 
-    @unittest.expectedFailure
     def test_checkpoint_format_stamp(self):
         """A state key ``format`` equal to "new-path-encounter/1" is accepted
         and returned unchanged; any other value is refused as
