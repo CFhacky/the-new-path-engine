@@ -712,6 +712,272 @@ GAPS.update({
 })
 
 
+# Batch 3 (corpus translator), each read from the row's full text or, where
+# the row is the core book's one-line summary, from the private OCR
+# (text_sha256 pins the repaired paragraph; the text stays in
+# private/source-repairs).
+_DW_MD = "Warhammer/40K Roleplay/Deathwatch/Rulebooks/Deathwatch - Core Rulebook.md"
+_DH_MD = "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.md"
+_OW_MD = "Warhammer/40K Roleplay/Only War/Rulebooks/Only War - Core Rulebook.md"
+_BC_MD = "Warhammer/40K Roleplay/Black Crusade/Rulebooks/Black Crusade - Core Rulebook.md"
+
+
+def _mods(name, stats, value, kind, **extra):
+    """A passive set of d100 test modifiers ("test.<k>", "test_pass.<k>")."""
+    return dict(rule=dict(time="initial", effects=[
+        dict(op="mod", stat=s, value=value, until="encounter", group=f"{name}.{s}") for s in stats]),
+        params=[], kind=kind, **extra)
+
+
+def _unarmed(primitive, bonus, **extra):
+    """An unarmed profile: 1d10 + bonus (on the Wounds scale, doubled)."""
+    effect = dict(op="profile", accuracy="$accuracy", dice=f"{D}d10", bonus=bonus,
+                  power_category="unarmed")
+    if primitive:
+        effect["primitive"] = True
+    return dict(rule=dict(time="main", effects=[effect]), params=["accuracy", "sb"],
+                kind="unarmed attack", **extra)
+
+
+# Unarmed Warrior (RT, DW, DH: Ascension): unarmed attacks 1d10-3+SB, still
+# Primitive (the Armour-Points Primitive of these lines).
+UNARMED_WARRIOR_OMITTED = ["not counting as Unarmed against armed opponents (no armed/unarmed "
+                           "penalty in the engine)"]
+# Unarmed Master (OW, BC): the Deadly Natural Weapons trait, i.e. the Natural
+# Weapons trait (1d10+SB, counts as armed) without Primitive.
+NATURAL_OMITTED = ["no Parry with natural weapons, cannot be disarmed, immune to Power Field "
+                   "(no such rules on the card)"]
+RITE_OMITTED = ["immunity to other effects of emotional disturbance and Mental Disorder changes "
+                "(no such effects in the engine)"]
+TRANSLATIONS.update({
+    # Orthoproxy (RT): +20 to Willpower Tests to resist mind control or
+    # interrogation (interrogation is out of the fight).
+    ("wh40krp_talent", "Rogue Trader Core Rulebook", "Orthoproxy"): _mods(
+        "orthoproxy", ["test.mind_control"], 20, "test modifier",
+        omitted=["the bonus against interrogation (out of the fight)"]),
+    # Mental Fortitude (Deathwatch: First Founding): +20 to resist
+    # mind-influencing effects, Corruption and Insanity.
+    ("wh40krp_talent", "Deathwatch: First Founding", "Mental Fortitude"): _mods(
+        "mental-fortitude", ["test.mind_control"], 20, "test modifier",
+        omitted=["the bonus to resist Corruption and Insanity Points (no such points in the "
+                 "engine)"]),
+    # Soul of Stone (DH: Ascension): immune to fear, pinning and intimidation.
+    ("wh40krp_talent", "Dark Heresy: Ascension", "Soul of Stone"): _mods(
+        "soul-of-stone", ["test_pass.fear", "test_pass.pinning", "test_pass.intimidation"], 1,
+        "fear, pinning and intimidation immunity",
+        omitted=["no Insanity from mundane horror, Corruption reduced by 5 and a Willpower Test "
+                 "to ignore Corruption (no such points in the engine)"]),
+    # Rite of Pure Thought (DH, DW): immune to Fear and Pinning (the rows are
+    # the summary line; the full paragraph is the OCR's).
+    ("wh40krp_talent", "Dark Heresy Core Rulebook", "Rite of Pure Thought"): _mods(
+        "rite-of-pure-thought", ["test_pass.fear", "test_pass.pinning"], 1,
+        "fear and pinning immunity", omitted=RITE_OMITTED,
+        text_source=_DH_MD + " lines 19431-19445 (OCR)",
+        text_sha256="b9006ff098e9468b9bf1fd364b27f5939b6ab2c4713ff1c1372e8f81b1f1dffd"),
+    ("wh40krp_talent", "Deathwatch Core Rulebook", "Rite of Pure Thought"): _mods(
+        "rite-of-pure-thought", ["test_pass.fear", "test_pass.pinning"], 1,
+        "fear and pinning immunity", omitted=RITE_OMITTED,
+        text_source=_DW_MD + " lines 13013-13023 (OCR)",
+        text_sha256="697b309949d0455a9f23b230327bf9719716ae12e939d95b4c5b38a8d0213700"),
+    # Peerless Marksman (DH: Ascension): +2 Damage with ranged weapons.
+    ("wh40krp_talent", "Dark Heresy: Ascension", "Peerless Marksman"): dict(
+        MIGHTY, omitted=["+4 Damage on Critical Damage (no 40K critical damage in the engine)",
+                         "no -20 for called shots and no long or extended range penalties (no "
+                         "called shots or 40K range bands in the engine)"]),
+    ("wh40krp_talent", "Rogue Trader Core Rulebook", "Unarmed Warrior"): _unarmed(
+        True, f"={{{D}*sb-{3 * D}}}", omitted=UNARMED_WARRIOR_OMITTED),
+    ("wh40krp_talent", "Dark Heresy: Ascension", "Unarmed Warrior"): _unarmed(
+        True, f"={{{D}*sb-{3 * D}}}", omitted=UNARMED_WARRIOR_OMITTED),
+    ("wh40krp_talent", "Deathwatch Core Rulebook", "Unarmed Warrior"): _unarmed(
+        True, f"={{{D}*sb-{3 * D}}}", omitted=UNARMED_WARRIOR_OMITTED,
+        text_source=_DW_MD + " lines 13348-13356 (OCR)",
+        text_sha256="db5ca54bb965658883612a80429c596e423e05d3344d86f30b444869709e90fe"),
+    ("wh40krp_talent", "Only War Core Rulebook", "Unarmed Master"): _unarmed(
+        False, f"={{{D}*sb}}", omitted=NATURAL_OMITTED,
+        text_source=_OW_MD + " lines 17116-17120, 17167-17179 (OCR: Deadly Natural Weapons "
+                             "and Natural Weapons traits)",
+        text_sha256="6cb14faee35e9b6cab4c8275f1035af6e348c2b69870875413db61828b392b18"),
+    ("wh40krp_talent", "Black Crusade Core Rulebook", "Unarmed Master"): _unarmed(
+        False, f"={{{D}*sb}}", omitted=NATURAL_OMITTED,
+        text_source=_BC_MD + " lines 21056-21060, 21163-21175 (OCR: Deadly Natural Weapons "
+                             "and Natural Weapons traits)",
+        text_sha256="0d67046d5c55c5dabdb76f0b3c722d40c8a33e0c0ffa6173bcc8fa36e364bb5b"),
+})
+# Resistance (RT, OW, BC): +10 to Tests to resist one chosen group, as the
+# DH and DW rows already translate it.
+for _book in (RT, OW, BC):
+    TRANSLATIONS[("wh40krp_talent", _book, "Resistance")] = TRANSLATIONS[
+        ("wh40krp_talent", "Dark Heresy Core Rulebook", "Resistance")]
+
+GRANTS = "no combat effect: grants a psychic power, arcana or discipline (each power is its own row)"
+PSY_RATING = "no combat effect: sets Psy Rating, the pr parameter every psychic power row reads"
+SOCIAL_CONFLICT = "no combat effect: Social Conflict (an Opposed Test in a debate)"
+DOS_HITS = ("needs primitive: degrees-of-success extra hits (the Only War and Black Crusade Swift "
+            "and Lightning Attack actions, Half Actions printed in the combat chapter)")
+COMRADES = "needs primitive: Only War Comrades and Orders"
+RANGE_BANDS = ("needs primitive: 40K range bands (the long and extended range penalties this "
+               "talent removes)")
+INTO_MELEE = ("needs primitive: the 40K shooting-into-melee penalty (40K profiles carry none to "
+              "waive)")
+POWER_ROLL_MOD = ("needs primitive: a Power Roll modifier from a talent (power rows read only "
+                  "Psy Rating and Willpower Bonus)")
+RETALIATE = ("needs primitive: retaliatory damage on a psyker who targets this character (the "
+             "psyker's Willpower Test or 1d10 + Willpower Bonus Damage)")
+HORDES = "needs primitive: Hordes (magnitude damage)"
+DHDH, DHDD, DHRH = ("Dark Heresy: Daemon Hunter", "Dark Heresy: Disciples of the Dark Gods",
+                    "Dark Heresy: The Radical's Handbook")
+
+GAPS.update({
+    **_talent("Lasgun Volley", [HOTE], COMRADES + " (+1 Damage per Comrade in a Ranged Volley "
+              "Order, max +3, with las weapons)"),
+    **_talent("Legion Weapon Training", [BC], PROFICIENCY + " (every group but Exotic)"),
+    **_talent("Light Sleeper", [DH, DW],
+              "no combat effect: counts as awake for Awareness Tests and surprise while asleep "
+              "(fights in the engine start awake)"),
+    **_talent("Lightning Attack", [OW, BC], DOS_HITS),
+    **_talent("Swift Attack", [OW], DOS_HITS),
+    **_talent("Litany of Hate", [RT],
+              "needs primitive: effects on allies (extends Hatred's +10 Weapon Skill against the "
+              "hated group to allies on a Charm Test)"),
+    **_talent("Machinator Array", [RT, DHA],
+              "needs primitive: characteristic changes that re-derive the card (S and T +10, Ag "
+              "and Fel -5) and mechadendrite-mounted weapons"),
+    **_talent("Machine Spirit Empathy", [DHA],
+              "needs primitive: weapon jams (un-jams by touch, or Intelligence Bonus weapons in "
+              "10m on a Test); the rest are out-of-fight Tech-Use, Inquiry and Lore bonuses"),
+    **_talent("Marksman", [RT, OW, BC], RANGE_BANDS),
+    **_talent("Master & Commander", [RT], GANG_UP + " (allies take none of its penalties for a "
+              "Round; +10 to armsmen in a boarding action)"),
+    **_talent("Mechadendrite Use", [OW, BC], PROFICIENCY + " (mechadendrites)"),
+    **_talent("Melee Weapon Training", [DH, RT, DW], PROFICIENCY + " (melee weapon groups)"),
+    **_talent("Pistol Weapon Training", [RT], PROFICIENCY + " (pistol groups)"),
+    **_talent("Thrown Weapon Training", [RT], PROFICIENCY + " (thrown weapons)"),
+    **_talent("Weapon Training", [OW, BC], PROFICIENCY + " (one weapon group)"),
+    **_talent("Melta Weapon Expertise", [HOTE],
+              "needs primitive: a weapon range modifier (melta range + 2 x Ballistic Skill "
+              "Bonus metres)"),
+    **_talent("Melta Weapon Mastery", [HOTE],
+              "needs primitive: degrees-of-success riders (+2 Penetration per two extra Degrees "
+              "with melta weapons)"),
+    **_talent("Mental Fortress", [DH], RETALIATE + "; the row is the summary line, the effect "
+              "read from the OCR of the book page"),
+    **_talent("Mimic", ["Black Crusade: Tome of Excess"], SOCIAL_CONFLICT),
+    **_talent("Nerves of Steel", ["Black Crusade: Tome of Excess"], SOCIAL_CONFLICT),
+    **_talent("Polygot", ["Black Crusade: Tome of Excess"], SOCIAL_CONFLICT),
+    **_talent("Modify Payload", [HOTE],
+              "needs primitive: the Blast and Smoke qualities (a Tech-Use Test raises a prepared "
+              "grenade's Damage and Blast); the row's tail is Ranged Weapon Expert's text"),
+    **_talent("Plasma Weapon Expertise", [HOTE],
+              "needs primitive: the Overheats quality (overheats only on 96+ or a Jam)"),
+    **_talent("Plasma Weapon Mastery", [HOTE],
+              "needs primitive: the Maximal quality (a fire mode adding Damage, Penetration and "
+              "Blast)"),
+    **_talent("Precise Blow", [DW],
+              "needs primitive: called shots (choosing the hit location; random locations exist)"),
+    **_talent("Quick Draw", [RT, OW, BC],
+              "needs primitive: readying a weapon (the Ready action this talent makes Free; "
+              "cards start armed)"),
+    **_talent("Ranged Weapon Expert", [HOTE],
+              "needs primitive: the Aim action (a Free Aim once per encounter with the chosen "
+              "group; the row's text continues in the Modify Payload row)"),
+    **_talent("Rite of Banishment", [DHDH],
+              "needs primitive: a warded area that strips the Daemonic trait from a chosen daemon "
+              "and bars it (Very Hard Willpower Test to cross)"),
+    **_talent("Rite of Static Overload", [HOTE],
+              "needs primitive: the Shocking quality (cybernetic-limb attacks gain it for "
+              "Intelligence Bonus Rounds on a Tech-Use Test)"),
+    **_talent("Sicarius Tutoring", [DHDH],
+              "needs primitive: talent grants chosen by career (each granted talent is its own "
+              "row; the Imperial Psyker gains one Wound)"),
+    **_talent("Sidearm", [OW, BC], TWO_WEAPON),
+    **_talent("Slayer of Daemons", [DW],
+              "needs primitive: an attack and damage bonus against daemons (+10 Weapon Skill and "
+              "+2 melee Damage, read from the OCR; 40K cards carry no daemon type)"),
+    **_talent("Solid Projectile Weapon Expertise", [HOTE],
+              "needs primitive: weapon jams and reloading (clearing a jam also reloads and loses "
+              "one Round, not the clip)"),
+    **_talent("Solid Projectile Weapon Mastery", [HOTE],
+              "needs primitive: the Proven (X) quality (X = half Ballistic Skill Bonus)"),
+    **_talent("Sprint", [DH, DW],
+              "needs primitive: 40K Full Move and Run actions (Agility Bonus extra metres, a "
+              "doubled Run, Fatigue on consecutive use; read from the OCR)"),
+    **_talent("Storm of Iron", [OW],
+              "needs primitive: automatic fire (semi- and full-auto extra hits allocated within "
+              "5m)"),
+    **_talent("Storm of Iron", [BC], HORDES),
+    **_talent("Whirlwind of Death", [BC], HORDES),
+    **_talent("Subversive Programming", ["Rogue Trader: Hostile Acquisitions"],
+              "needs primitive: control of an enemy's actions (commands a Machine creature of "
+              "Intelligence 20 or less on an Opposed Tech-Use Test)"),
+    **_talent("Swift Suture", [HOTE], "needs primitive: the Blood Loss condition and First Aid"),
+    **_talent("Takedown", [DH, DW],
+              "needs primitive: a stun attack (a hit deals no Damage; the target makes a "
+              "Toughness Test or is Stunned for 1 Round)"),
+    **_talent("Target Selection", [DW, OW, BC, DHA], INTO_MELEE),
+    **_talent("Transcendent Hate", [DHA],
+              "needs primitive: an attack modifier against one declared enemy (+10 Weapon Skill) "
+              "and effects on allies"),
+    **_talent("Two-Weapon Wielder", [DH, RT, DW, OW, BC], TWO_WEAPON),
+    **_talent("Unarmed Warrior", [OW, BC],
+              "needs primitive: damage die cap (Primitive X): the Natural Weapons trait the "
+              "talent grants is 1d10+SB, Primitive (7)"),
+    **_talent("Unholy Devotion", [BC],
+              "needs primitive: minions who take hits for the character (an Agility Test within "
+              "Agility Bonus metres)"),
+    **_talent("Veteran Comrade", [HOTE], COMRADES + " (+5 to Volley and Close Quarters Orders)"),
+    **_talent("Void Tactician", [RT],
+              "no combat effect: starship gunnery (+10 Ballistic Skill to fire a starship's "
+              "guns; no starship combat in the engine)"),
+    **_talent("Whispers", [RT], "no combat effect: investigation and Inquiry test bonus"),
+    # Psychic-adjacent talents.
+    **_talent("Ascended Psychic Power", [DHA], GRANTS),
+    **_talent("Major Arcana", [DHRH, DHDD], GRANTS),
+    **_talent("Minor Arcana", [DHRH, DHDD], GRANTS),
+    **_talent("Minor Psychic Power", [DH], GRANTS),
+    **_talent("Navigator", [RT], "no combat effect: the Navigator gene (Navigator Powers are "
+              "their own rows)"),
+    **_talent("Navigator Power", [RT], GRANTS),
+    **_talent("Psychic Discipline", [RT], GRANTS),
+    **_talent("Psy Rating", [RT, DW, BC], PSY_RATING),
+    **_talent("Psy Rating 1", [DH], PSY_RATING),
+    **_talent("Psy Rating 2", [DH], PSY_RATING),
+    **_talent("Emperor's Tarot", [DHDH],
+              "no combat effect: divination (a Lore Test once per session)"),
+    **_talent("Blasphemous Incantation", [BC],
+              "needs primitive: a per-casting Psy Rating bonus (+1 for a Half Action longer Focus "
+              "Power Test), Psychic Phenomena and Perils of the Warp; row truncated, read from "
+              "the OCR"),
+    **_talent("Blood God’s Contempt", [BC],
+              "needs primitive: a Willpower Test to ignore a psychic power aimed at the character "
+              "(an Infamy Point spent; Frenzy on a failure)"),
+    **_talent("Born in the Saddle", ["Deathwatch: First Founding"],
+              "needs primitive: vehicles (bike Dodge without the size penalty, 180-degree turns)"),
+    **_talent("Child of the Warp", [BC],
+              "needs primitive: Pushing psychic powers and Psychic Phenomena (+1 Psy Rating when "
+              "Pushing)"),
+    **_talent("Corpus Conversion", [DH], POWER_ROLL_MOD + " (Willpower Bonus added per 2 Damage "
+              "self-inflicted; read from the OCR)"),
+    **_talent("Corpus Conversion", [BC],
+              "needs primitive: bonus Degrees on a Focus Power Test paid with Toughness Damage "
+              "and Corruption"),
+    **_talent("Discipline Focus", [DH], POWER_ROLL_MOD + " (+2 for one Discipline)"),
+    **_talent("Power Well", [DH], POWER_ROLL_MOD + " (+1 per selection; read from the OCR)"),
+    **_talent("Fuelled by Flesh", [DHRH],
+              "needs primitive: a re-roll of a failed arcana for 1d5 self-Damage, -20 to resist "
+              "disease and poison and +1d10 from Toxic hits"),
+    **_talent("Master Sorcerer", [DHRH, DHDD],
+              "needs primitive: immunity to Daemonic Presence and Daemonic Mastery Tests (its "
+              "effective Psy Rating 4 is the pr parameter)"),
+    **_talent("Mental Aegis", [DHA],
+              RETALIATE + "; plus +10 to resist psychic effects and re-rolls against mind powers"),
+    **_talent("Mental Maze", [HOTE],
+              "needs primitive: Fate Points spent for extra Degrees on an Opposed psychic Test"),
+    **_talent("Power of the Warp", [DHRH],
+              "needs primitive: a temporary Psy Rating with chosen powers (Psy Rating 4 for 10 "
+              "Rounds; an automatic Wound per 9 rolled)"),
+})
+
+
 def verdict(family, book, name):
     for (fam, prefix, n), gap in GAPS.items():
         if fam == family and fold(book).startswith(fold(prefix)) and fold(name) == fold(n):
