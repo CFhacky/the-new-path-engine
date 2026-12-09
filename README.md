@@ -11,7 +11,8 @@ For every New Path campaign record you create or update in Notion, open the [New
 When an assistant saves or resumes a New Path GM handoff, open the [handoff format](docs/runtime-control/GM_HANDOFF_FORMAT.md) before reading or writing the shared packet. Hosted chats can use the [shared GM handoff format](https://app.notion.com/p/430e821484b081069f11d7c27860a638) in Notion.
 
 For GM assistants, the [GM tools](docs/runtime-control/GM_TOOLS.md) include
-[NPC memory and on-demand DMG procedures](docs/runtime-control/GM_SCENES.md).
+[NPC memory and on-demand DMG procedures](docs/runtime-control/GM_SCENES.md) and
+[read-only campaign inspections](docs/runtime-control/GM_CAMPAIGN_INSPECTIONS.md).
 Use them when a player engages a civilian, an NPC has a reason to act, or a
 specific scene event calls for a ruling.
 

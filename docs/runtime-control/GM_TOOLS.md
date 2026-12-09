@@ -11,6 +11,9 @@ See the [twenty read-only table tools](GM_TABLE_TOOLS.md) for play and encounter
 dispatch and delegation, logistics, forecasts, investigations, and cross-GM receipts.
 Use [the routed workflow](GM_WORKFLOW.md) in the private campaign client to bind
 those table checks to the existing skill files and Notion authorities.
+The [twelve read-only campaign inspections](GM_CAMPAIGN_INSPECTIONS.md) are available
+through individual private desktop MCP and CLI operations and one hosted
+`route_campaign_inspection` operation in the live private scope.
 Run any tool through a local MCP client or the Python CLI. They use the
 [Play Contract](https://app.notion.com/p/3c4e821484b0818f93c0df1da2e52043)
 and the [engine authority order](../../AUTHORITY.md). The tools return GM-only
@@ -27,6 +30,16 @@ material, including private beliefs and unpublished adventure details.
 | `plan_gm_record` | Reads a private page fetch, prepares one exact edit and recognizes the same filing after readback. Works with an already signed-in Notion client. |
 | `keep_gm_record` | Runs private read, targeted write and readback on an installation-designated ordinary-note page. Supports filing, amendment, recovery and adoption of an existing note. |
 | `inspect_nemesis_npc` | Reads a single recurring NPC by exact campaign and NPC IDs from the local Nemesis Desk, including condition, equipment, resources, learned evidence and return eligibility. |
+
+## Campaign inspection verification
+
+| Surface | Verified behavior |
+| --- | --- |
+| Archivist of Baen | All twelve ordinary-language requests selected their intended operations. Three S076 inspections finished against live sources. Historical reconstruction returned the facts the records supported and identified missing fields. Reaction and partial-close inspection returned evidence holds with no action or write plan. |
+| Claude worker and HTTPS relay | The worker passed all twelve routing probes, and the relay was deployed with private-scope enforcement. Execution inside the Claude Web project remains unverified because its usage was exhausted. |
+| Automated validation | The GM suite passed 279 tests, with 49 environmental skips. All six relay tests passed. |
+
+Routing confirmation identifies the selected inspection. The three S076 receipts also verify the live preparation and operation results. See the [inspection guide](GM_CAMPAIGN_INSPECTIONS.md) for continuations and limits.
 
 Start the private Nemesis Desk with its existing save directory before calling
 `inspect_nemesis_npc`. The Desk release must support

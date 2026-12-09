@@ -26,6 +26,10 @@ Tool inputs are keyed by the names in the [table tools reference](GM_TABLE_TOOLS
 
 The receipt records the source access method, exact skill files, and actual tool runs. Some tools need typed inputs derived from the opened source, such as an item type, clock tick, or ledger amount. The GM attaches the supporting locator when binding those values. Follow the [Play Contract](PLAY_CONTRACT.md) when a ruling, a recovery prohibition, or an unresolved player choice controls the next action.
 
+## Read-only campaign inspections
+
+Use [the private inspection route](GM_CAMPAIGN_INSPECTIONS.md) for a question about a reaction window, historical state, partial close, or any of the other nine inspection operations. Pass the original wording and follow the returned source and skill continuations for the exact checkpoint. An evidence hold identifies what is missing and carries zero writes, rolls, or time advance.
+
 ## Held Arik recovery
 
 For a question such as “What is next at Skyreach and who can speak for what?”, pass the player's wording to the local workflow as text. Use the same wording with the authenticated hosted `route_campaign_recovery` operation in the live read-only scope. The route resolves the named Avernus resume authority and its S076 recovery boundary, reads the applicable trigger and deferred records, checks named witness roles and player knowledge, and records the verified skill files and actual checks. The scope ends at the held landing. Reports carry zero writes, zero rolls and no time advance.
