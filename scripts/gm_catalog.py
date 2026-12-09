@@ -11,9 +11,39 @@ from collections import Counter
 from urllib.parse import urlsplit
 
 
+ADVENTURE_LANE_ALIASES = {
+    "arik north": "arik",
+    "arik baen": "arik",
+    "arik avernus": "arik hell",
+    "arik span roc": "arik span",
+    "shivan baenund": "shivan",
+}
+ADVENTURE_LANE_FAMILIES = {
+    "arik hell": "arik",
+    "arik span": "arik",
+    "arik surface": "arik",
+    "shivan waterdeep": "shivan",
+}
+
+
 def norm(value):
     s = unicodedata.normalize("NFKD", value.casefold().replace("’", "").replace("'", ""))
     return " ".join(re.findall(r"[a-z0-9]+", "".join(x for x in s if not unicodedata.combining(x))))
+
+
+def adventure_lane(lane):
+    """Return the exact profile lane and its legacy protagonist key."""
+    key = norm(lane)
+    exact = ADVENTURE_LANE_ALIASES.get(key, key)
+    return exact, ADVENTURE_LANE_FAMILIES.get(exact, exact)
+
+
+def _matches_adventure_lane(configured, exact, family):
+    scopes = {adventure_lane(name)[0] for name in configured}
+    if exact in scopes or "regional" in configured:
+        return True
+    # An explicit scoped entry for this protagonist limits the row's family fallback.
+    return family in scopes and not any(ADVENTURE_LANE_FAMILIES.get(scope) == family for scope in scopes)
 
 
 def rows(path):
@@ -133,8 +163,8 @@ def route(lane, location, clock, facts=None, source_reads=None, reviews=None):
         raise ValueError("Supply lane, location and a clock object. Use {} if the clock is unknown.")
     if set(clock)-{"domain","year","month","day","night"} or any(type(v) is not int for k,v in clock.items() if k in ("year","day","night")) or any(not isinstance(v,str) for k,v in clock.items() if k in ("domain","month")):
         raise ValueError("Clock accepts domain/month text and numeric year/day/night")
-    places, names = norm(location), norm(lane)
-    names = {"arik north":"arik","arik baen":"arik","shivan waterdeep":"shivan","shivan baenund":"shivan"}.get(names,names)
+    places = norm(location)
+    exact_lane, lane_family = adventure_lane(lane)
     idx = adventures(path)
     rules = json.loads(Path(profile).read_text(encoding="utf-8-sig"))
     unknown, pending, results, read, unplaced = [],[],[],{},[]
@@ -146,7 +176,7 @@ def route(lane, location, clock, facts=None, source_reads=None, reviews=None):
         if not r:
             unknown.append(title)
             continue
-        if names not in [norm(x) for x in r["lanes"]] and "regional" not in r["lanes"]:
+        if not _matches_adventure_lane(r["lanes"], exact_lane, lane_family):
             continue
         if not r["places"]:
             unplaced.append({"title":title,"scope":row["chronology"],"source":row["sources"][0]})

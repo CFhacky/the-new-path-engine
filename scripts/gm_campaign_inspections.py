@@ -273,10 +273,18 @@ def _original_page(url, raw):
 
 def _find(request):
     wording = norm(request)
-    matched = [name for name, spec in EXPANDED_INSPECTIONS.items() if re.search(spec.wording, wording)]
-    if matched:
-        return matched
-    return [name for name, inspection in INSPECTIONS.items() if re.search(inspection.wording, wording)]
+    matches = [name for name, inspection in INSPECTIONS.items() if re.search(inspection.wording, wording)]
+    expanded = {name for name in matches if name in EXPANDED_INSPECTIONS}
+    if not expanded:
+        return matches
+    # Keep an older route only when an independent clause names it. This lets
+    # specialized comparisons still win over generic terms in the same clause.
+    separate = set()
+    for clause in re.split(r"\b(?:and|also|then)\b|[;\n]", request, flags=re.IGNORECASE):
+        phrase = norm(clause)
+        if not any(re.search(spec.wording, phrase) for spec in EXPANDED_INSPECTIONS.values()):
+            separate.update(name for name in matches if re.search(INSPECTIONS[name].wording, phrase))
+    return [name for name in matches if name in expanded or name in separate]
 
 
 def inspection_evaluator(name):
@@ -311,6 +319,16 @@ def _context_from(request):
     if len(checkpoints) == len(lanes) == 1:
         return {"universe": "Universe 2", "lane": next(iter(lanes)), "id": next(iter(checkpoints)).upper()}
     return None
+
+
+def _validate_requested_context(request, context):
+    wording = norm(request)
+    lanes = _request_lanes(wording)
+    checkpoints = set(re.findall(r"\bs\d{3,}\b", wording))
+    require(len(lanes) != 1 or norm(context["lane"]) == norm(next(iter(lanes))),
+            "The supplied lane disagrees with the explicit request.")
+    require(len(checkpoints) != 1 or context["id"].casefold() in checkpoints,
+            "The supplied checkpoint disagrees with the explicit request.")
 
 
 def _manifest(skills):
@@ -415,6 +433,11 @@ class InspectionSessions:
             return _receipt({"status": "not_configured"})
         try:
             require(text(request) and len(request) <= 2200, "Give the original inspection request.")
+            wording = norm(request)
+            require(not re.search(r"\b(?:u1|universe 1)\b", wording),
+                    "This inspection route serves Universe 2. Specify a separate Universe 2 request.")
+            require(not re.search(r"\b(?:in|for|resume|lane) (?:the )?(?:arik )?(?:jormun|drazekh|three teeth)\b", wording),
+                    "This named lane is not configured for hosted campaign inspections.")
             readback = source_readback if source_readback is not None else {}
             require(isinstance(readback, dict), "source_readback must be an object.")
             unexpected = set(readback) - READBACK_KEYS
@@ -467,11 +490,8 @@ class InspectionSessions:
                         context = validate_context(context)
                         require(norm(context["universe"]) in {"u2", "universe 2"}
                                 and norm(context["lane"]) in LANES, "Use a supported Universe 2 lane and exact checkpoint.")
-                    inferred = _context_from(request)
-                    if inferred:
-                        require(norm(context["lane"]) == norm(inferred["lane"])
-                                and context["id"].upper() == inferred["id"],
-                                "The supplied context disagrees with the explicit request.")
+                    if context is not None:
+                        _validate_requested_context(request, context)
                     if len(self.entries) >= 8:
                         completed = next((key for key, item in self.entries.items() if item.get("complete")), None)
                         if completed is not None:
@@ -500,9 +520,7 @@ class InspectionSessions:
         context = validate_context(context)
         require(norm(context["universe"]) in {"u2", "universe 2"} and norm(context["lane"]) in LANES,
                 "Use a supported Universe 2 lane and exact checkpoint.")
-        require(inferred is None or (norm(context["lane"]) == norm(inferred["lane"])
-                                    and context["id"].upper() == inferred["id"]),
-                "The supplied context disagrees with the explicit request.")
+        _validate_requested_context(request, context)
         common = {"inspection": name, "context": context, "purpose": INSPECTIONS[name].purpose}
         inputs = readback.get("inputs")
         if inputs is None and name == SOURCE_DIAGNOSTIC and self.source_inventory:
@@ -530,6 +548,9 @@ class InspectionSessions:
                     {TOOL, "route_campaign_recovery", "preview_gm_rule", "read_gm_npc", "preview_gm_continuity"})
                     and case.get("operation") != PROJECT_DIAGNOSTIC,
                     "Choose a supported read-only regression target.")
+            arguments = case.get("input")
+            require(isinstance(arguments, dict) and arguments.get("scope", LIVE_SCOPE) == LIVE_SCOPE,
+                    "Replay the operation in the exact live private scope.")
             options = {"replay": self.project_replay, "attest": self.project_attest}
         result = inspection_evaluator(name)(inputs, **options)
         require(_read_only_result(result), "The inspected operation failed its read-only result contract.")
@@ -641,8 +662,11 @@ class InspectionSessions:
         manifest, files, total = entry["skills"]
         preparation = evidence_digest({"inspection": name, "context": context, "authority": authority, "skills": manifest})
         required_cursor = next((i for i in range(0, total, PAGE) if i not in entry["delivered"]), None)
-        cursor = readback.get("skill_cursor", required_cursor)
-        if cursor is not None:
+        default_cursor = total if readback.get("preparation") == preparation else 0
+        cursor = readback.get("skill_cursor", default_cursor)
+        if type(cursor) is int and cursor == total:
+            require(required_cursor is None, "Deliver all skill pages before evaluating the inspection.")
+        else:
             require(type(cursor) is int and 0 <= cursor < total and cursor % PAGE == 0,
                     "Retry a skill page at an exact cursor returned by this inspection.")
             require(required_cursor is None or cursor <= required_cursor, "Deliver earlier skill pages before advancing the cursor.")
@@ -654,7 +678,8 @@ class InspectionSessions:
                     segments.append(row | {"offset": first - row["start"], "content": content[first - row["start"]:last - row["start"]]})
             entry["delivered"].add(cursor)
             return _receipt(common | {"status": "reading_skills", "skill_cursor": cursor, "end_cursor": end,
-                                     "skill_characters": total, "segments": segments, "next_call": continuation(),
+                                     "skill_characters": total, "segments": segments,
+                                     "next_call": continuation(skill_cursor=end),
                                      "next_step": "Read every original segment before continuing. File delivery does not attest to client reading or application."})
         if historical and "inputs" not in readback:
             original = {role: {"url": url, "title": entry["pages"][url]["title"],
@@ -835,8 +860,9 @@ def _source_inventory(policy):
     known = {_page_key(row["url"]) for row in inventory.values()}
     for key, record, route in (*notion_mounts, *npc_mounts, *continuity_mounts):
         if isinstance(record, dict) and (identifier := _page_key(record.get("url"))) and identifier not in known:
+            locator = record.get("locator")
             inventory[key] = {"kind": "notion_page", "url": notion(identifier),
-                              "locator": record.get("locator") or key, "route": route}
+                              "locator": locator if text(locator) else key, "route": route}
             known.add(identifier)
     if policy.get("nemesis", {}).get("campaign_id"):
         inventory["nemesis_save"] = {
@@ -864,9 +890,16 @@ def _native_source_probe(policy):
             if npc is None or not source.get("campaign_id"):
                 return {"state": "not_configured"}
             result = inspect_nemesis_npc(source["campaign_id"], npc)
-            if result.get("status") == "found":
+            status = result.get("status")
+            if status == "found":
                 return {"state": "read", "source_sha256": evidence_digest(result)}
-            return {"state": "not_found"}
+            if status == "not_found":
+                if result.get("error") == "Campaign save not found":
+                    return {"state": "not_found", "provider_state": "save_not_found"}
+                return {"state": "not_accessible", "provider_state": "npc_not_found"}
+            if status == "needs_migration":
+                return {"state": "not_accessible", "provider_state": "needs_migration"}
+            return {"state": "unavailable", "provider_state": "unavailable"}
         if dependency["id"] == "continuity_model" and dependency["kind"] == "continuity_model":
             from .gm_planning import material
 

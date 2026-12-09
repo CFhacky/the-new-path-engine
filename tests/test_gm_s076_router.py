@@ -129,12 +129,20 @@ class S076RouterTests(unittest.TestCase):
         self.assertFalse(self.calls)
 
     def test_explicit_other_lane_does_not_select_the_recovery(self):
-        self.assertFalse(matches_s076_recovery("Resume Shi’van’s scene."))
+        requests = ("Resume Shi’van’s scene.", "Resume Arik Span at the current decision.",
+                    "Resume the Span ROC after the fall.", "Where did we leave off in Waterdeep?",
+                    "Resume Arik on the surface.", "Resume Jörmun in Eastern Anauroch.",
+                    "Where did we stop with Drazekh?", "For U1, where are we at Arik Hell?")
+        for request in requests:
+            with self.subTest(request=request):
+                self.assertFalse(matches_s076_recovery(request))
         self.assertEqual(self.route("Resume Arik’s S081 encounter.")["status"], "outside_scope")
         self.assertFalse(self.calls)
 
     def test_generic_check_does_not_select_the_recovery(self):
         self.assertEqual(self.route("Check the weight of Arik's equipment.")["status"], "outside_scope")
+        self.assertFalse(matches_s076_recovery("What was Arik’s base attack bonus in Avernus?"))
+        self.assertFalse(matches_s076_recovery("Recap the economic project."))
         self.assertFalse(self.calls)
 
     def test_project_readback_is_not_attributed_to_the_service_credential(self):

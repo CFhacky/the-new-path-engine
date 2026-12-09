@@ -28,7 +28,7 @@ The receipt records the source access method, exact skill files, and actual tool
 
 ## Read-only campaign inspections
 
-Use [the private inspection route](GM_CAMPAIGN_INSPECTIONS.md) for a question about a reaction window, historical state, partial close, or any of the other nine inspection operations. Pass the original wording and follow the returned source and skill continuations for the exact checkpoint. An evidence hold identifies what is missing and carries zero writes, rolls, or time advance.
+Use [the private inspection route](GM_CAMPAIGN_INSPECTIONS.md) for any of the 32 read-only inspections, including reaction windows, historical state and partial closes. Pass the original wording and follow the returned source and skill continuations for the exact checkpoint. An evidence hold identifies what is missing and carries zero writes, rolls, or time advance.
 
 ## Held Arik recovery
 

@@ -9,6 +9,13 @@ from .gm_table_evidence import evidence_digest, integer, object_fields, require,
 
 GATES = ("source_opens", "tool_calls", "knowledge", "player_choice", "stopping_point")
 EFFECTS = {"writes": 0, "rolls": 0, "time_advanced": False, "played": False}
+INCOMPLETE = {
+    "blocked", "checkpoint_mismatch", "collecting_sources", "context_required", "coverage_needed", "dependencies_unresolved",
+    "evidence_required", "failed", "hold", "held", "inputs_required", "inspection_expired", "inspection_required",
+    "invalid_request", "matched_unattested", "needs_evidence", "needs_migration", "not_configured", "not_found",
+    "partial", "partial_coverage", "prepared", "reading_skills", "regression", "ruling_required", "skill_required",
+    "source_required", "unavailable", "unprobed",
+}
 
 
 def inspect_pre_response_procedure(request, *, prepared_skill_files=(), opened_sources=None):
@@ -58,11 +65,13 @@ def inspect_pre_response_procedure(request, *, prepared_skill_files=(), opened_s
             tool, report = receipt["tool"], receipt["report"]
             require(text(tool) and isinstance(report, dict), "Use an exact tool name and receipt report.")
             fingerprint = report.get("receipt_sha256")
+            status = report.get("operation_status", report.get("status"))
             if (isinstance(fingerprint, str) and re.fullmatch(r"[0-9a-f]{64}", fingerprint)
                     and report.get("context") == context
                     and all(key in report and type(report[key]) is type(expected) and report[key] == expected
                             for key, expected in EFFECTS.items())
-                    and report.get("status") not in {None, "invalid_request", "not_configured", "blocked", "failed"}
+                    and text(status) and status not in INCOMPLETE
+                    and not (report.get("next_call") or report.get("next_reads"))
                     and fingerprint == evidence_digest({key: value for key, value in report.items()
                                                         if key != "receipt_sha256"})
                     and present(receipt["source"], fingerprint, tool)):

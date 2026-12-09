@@ -53,3 +53,20 @@ class ProcedureTests(unittest.TestCase):
         failed = [row["test"] for row in result["checks"] if not row["passed"]]
         self.assertEqual(failed, ["tool_calls", "knowledge", "player_choice", "stopping_point"])
         self.assertNotIn("ambush", repr(result))
+
+    def test_valid_digest_cannot_turn_a_continuation_into_a_finished_check(self):
+        for pending in ({"status": "inputs_required"},
+                        {"status": "inspected", "operation_status": "evidence_required"},
+                        {"status": "inspected", "next_call": {"tool": "read_gm_npc"}}):
+            with self.subTest(pending=pending):
+                request, evidence = self.fixture()
+                report = request["response"]["tool_receipts"][0]["report"]
+                prior = report.pop("receipt_sha256")
+                report.update(pending)
+                report["receipt_sha256"] = evidence_digest(report)
+                opened = evidence["opened_sources"]
+                opened["checkpoint"] = opened["checkpoint"].replace(prior, report["receipt_sha256"])
+                result = inspect_pre_response_procedure(request, **evidence)
+                self.assertEqual(result["status"], "hold")
+                self.assertFalse(result["draft_authorized_for_review"])
+                self.assertFalse(next(row for row in result["checks"] if row["test"] == "tool_calls")["passed"])

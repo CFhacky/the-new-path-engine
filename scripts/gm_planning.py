@@ -107,19 +107,20 @@ def check_adventure_branch(assumptions: dict | None = None, completed_scenes: li
                            load_skills: bool = True) -> dict:
     """Route a destination using lane, location and clock, or evaluate an explicit authored planning model."""
     if any(x is not None for x in (lane, location, clock, route_facts, source_reads, gate_reviews)):
-        from .gm_catalog import route, norm
+        from .gm_catalog import adventure_lane, route
         from .gm_tools import load_gm_skill, SURFACE_SKILL
         if any(x is not None for x in (model, assumptions, completed_scenes)):
             raise ValueError("Use route_facts for an indexed destination or supply a separate authored model")
         ans = route(lane, location, clock, route_facts, source_reads, gate_reviews)
         if "matches" in ans and load_skills:
+            _, lane_family = adventure_lane(lane)
             selected = ans["next_skills"]
-            if not selected and not ans["matches"] and norm(lane) in {"arik","arik north","arik baen","shivan"}:
+            if not selected and not ans["matches"] and lane_family in {"arik", "shivan"}:
                 selected = ["world-texture-engine"]
             ans["skills_opened"] = {}
             for name in selected:
                 if name == SURFACE_SKILL:
-                    receipt = load_gm_skill(skill=name, arc="shivan-waterdeep" if norm(lane)=="shivan" else "arik-north")
+                    receipt = load_gm_skill(skill=name, arc="shivan-waterdeep" if lane_family == "shivan" else "arik-north")
                 elif name == "empire-operations-engine":
                     from .gm_tools import TASK_REFERENCES
                     receipt = load_gm_skill(skill=name, references={name:list(TASK_REFERENCES[("domain",name)])})

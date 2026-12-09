@@ -3,7 +3,7 @@ import base64
 import json
 import re
 import zlib
-from .gm_close import milestone, reconcile_session_close, same_review
+from .gm_close import milestone, reconcile_session_close, same_review, session_section, shared_close_source_issue
 
 
 class PortableReceiptError(ValueError):
@@ -94,9 +94,14 @@ def state(text):
                 raise PortableReceiptError(n, "source_first_line", "expected an integer from 1 to 1000000")
             query = {k:req[k] for k in ("session","heading","source","master_markdown","claims","changes","rolls","played","reviewed","universe") if k in req}
             query["master_markdown"] = "\n"*(first-1)+query["master_markdown"]
-            if re.search(r"\b(?:prep|preparation|unplayed|hypothetical|rehearsal)\b",query["heading"],re.I) or not any(
-                    x.strip() for x in req["master_markdown"].splitlines()[1:]):
-                raise PortableReceiptError(n, "master_markdown", "entry is empty or identifies unplayed material")
+            try:
+                _, lines = session_section(req["master_markdown"], req["heading"])
+            except ValueError as exc:
+                raise PortableReceiptError(n, "master_markdown", str(exc)) from exc
+            if not any(line.strip() for line in lines[1:]):
+                raise PortableReceiptError(n, "master_markdown", "entry is empty")
+            if issue := shared_close_source_issue(lines, req["session"]):
+                raise PortableReceiptError(n, "master_markdown", issue)
             try:
                 result = reconcile_session_close(**query,save=False)
             except ValueError as exc:

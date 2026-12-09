@@ -237,6 +237,8 @@ def inspect_source_bindings(request: dict, *, source_probe=None) -> dict:
             report["authorized_route"] = outcome["route"]
         if type(outcome.get("provider_status")) is int:
             report["provider_status"] = outcome["provider_status"]
+        if outcome.get("provider_state") in {"save_not_found", "npc_not_found", "needs_migration", "unavailable"}:
+            report["provider_state"] = outcome["provider_state"]
         results.append(report)
     states = {entry["state"] for entry in results}
     status = "read" if states == {"read"} else "unprobed" if states == {"unprobed"} else "dependencies_unresolved"

@@ -3,8 +3,9 @@ import hashlib
 import json
 import unittest
 import zlib
+from unittest.mock import patch
 
-from scripts.gm_campaign_inspections import InspectionSessions, LIVE_SCOPE, _find, _original_page, add_campaign_inspection_tool, individual_inspection_tools
+from scripts.gm_campaign_inspections import InspectionSessions, LIVE_SCOPE, _find, _native_source_probe, _original_page, add_campaign_inspection_tool, individual_inspection_tools
 from scripts.gm_workflow_sources import PAGES
 from test_gm_inspection_historical import EXCERPTS
 from test_gm_inspection_interrupts import reaction_packet
@@ -97,6 +98,80 @@ class InspectionRouteTests(unittest.TestCase):
                          ["not_configured", "context_required", "invalid_request"])
         self.assertFalse(self.sessions.entries)
 
+    def test_missing_lane_or_checkpoint_in_wording_cannot_hide_a_conflict(self):
+        span = {"universe": "Universe 2", "lane": "Arik–Span", "id": "S081"}
+        requests = (
+            "Inspect the reaction window at S076.",
+            "Show the canon authority discrepancy in Arik Hell.",
+            "Show the source-binding report at S076.",
+        )
+        for request in requests:
+            with self.subTest(request=request):
+                response = self.sessions.route(LIVE_SCOPE, request, source_readback={"context": span})
+                self.assertEqual(response["status"], "invalid_request", response)
+        self.assertFalse(self.sessions.entries)
+
+    def test_universe_one_wording_does_not_resolve_into_universe_two(self):
+        for label in ("U1", "Universe 1"):
+            with self.subTest(label=label):
+                response = self.sessions.route(LIVE_SCOPE, f"For {label}, show the reaction window at Arik Hell S076.")
+                self.assertEqual(response["status"], "invalid_request", response)
+        self.assertFalse(self.sessions.entries)
+
+    def test_unsupported_explicit_lanes_cannot_use_a_hell_context(self):
+        for label in ("Arik Three Teeth Skerry", "Jörmun eastern Anauroch", "Drazekh"):
+            with self.subTest(label=label):
+                response = self.sessions.route(LIVE_SCOPE, f"Show the reaction window in {label}",
+                                               source_readback={"context": CONTEXT})
+                self.assertEqual(response["status"], "invalid_request", response)
+        self.assertFalse(self.sessions.entries)
+
+    def test_compound_inspection_keeps_both_route_groups(self):
+        response = self.sessions.route(LIVE_SCOPE, "Show the reaction window and NPC obligations at Arik Hell S076")
+        self.assertEqual(response["status"], "inspection_required")
+        self.assertEqual(set(response["candidates"]), {"inspect_reaction_windows", "inspect_npc_substitutions"})
+        self.assertEqual(_find("The resume card and character sheet disagree on Arik's XP. Which value governs?"),
+                         ["inspect_authority_discrepancies"])
+
+    def test_nemesis_probe_separates_provider_npc_and_save_failures(self):
+        probe = _native_source_probe({"nemesis": {"campaign_id": "universe-2", "npc_ids": ["dorn"]}})
+        outcomes = (
+            ({"status": "unavailable"}, "unavailable", "unavailable"),
+            ({"status": "needs_migration"}, "not_accessible", "needs_migration"),
+            ({"status": "not_found", "error": "Campaign save not found"}, "not_found", "save_not_found"),
+            ({"status": "not_found", "error": "NPC not found in this campaign save"}, "not_accessible", "npc_not_found"),
+        )
+        for response, state, provider_state in outcomes:
+            with patch("scripts.gm_nemesis.inspect_nemesis_npc", return_value=response) as reader:
+                self.assertEqual(probe({"id": "nemesis_save", "kind": "nemesis_save"}, {}, CONTEXT),
+                                 {"state": state, "provider_state": provider_state})
+                reader.assert_called_once_with("universe-2", "dorn")
+
+    def test_lost_source_and_skill_responses_replay_the_same_segments(self):
+        bodies = self.held_packets()
+        result = self.sessions.route(LIVE_SCOPE, "Show the reaction window at Arik Hell S076")
+        while result["status"] == "collecting_sources":
+            args = result["next_call"]["arguments"]
+            args["source_readback"]["pages"] = {row["url"]: bodies[row["url"]] for row in result["next_reads"]}
+            result = self.sessions.route(**args)
+        self.assertEqual(result["status"], "reading_skills", result)
+        self.assertEqual(result["skill_cursor"], 0)
+        self.assertEqual(self.sessions.route(**args), result)
+        premature = result["next_call"]["arguments"]
+        self.assertEqual(self.sessions.route(**(premature | {"source_readback":
+                         premature["source_readback"] | {"skill_cursor": result["skill_characters"]}}))["status"],
+                         "invalid_request")
+        delivered = 0
+        while result["status"] == "reading_skills":
+            self.assertEqual(result["skill_cursor"], delivered)
+            delivered = result["end_cursor"]
+            args = result["next_call"]["arguments"]
+            self.assertEqual(args["source_readback"]["skill_cursor"], delivered)
+            result = self.sessions.route(**args)
+            self.assertEqual(self.sessions.route(**args), result)
+        self.assertEqual(result["status"], "inspected", result)
+        self.assertEqual(result["operation_status"], "evidence_required")
+
     def test_original_page_and_database_identity_and_completeness(self):
         url = PAGES["artifacts"]
         obj = original(url, "Complete source", include_id=False)
@@ -160,6 +235,9 @@ class InspectionRouteTests(unittest.TestCase):
              "case": {"operation": "record_campaign_change", "input": {}}}
         self.assertEqual(self.sessions.route(**args)["status"], "invalid_request")
         args["source_readback"]["inputs"]["case"]["operation"] = "read_gm_npc"
+        args["source_readback"]["inputs"]["case"]["input"] = {"scope": "hosted-acceptance"}
+        self.assertEqual(self.sessions.route(**args)["status"], "invalid_request")
+        args["source_readback"]["inputs"]["case"]["input"] = {"scope": LIVE_SCOPE}
         result = self.sessions.route(**args)
         self.assertEqual(result["operation_status"], "evidence_required", result)
         self.assertFalse(result["result"]["actual_projects_verified"])

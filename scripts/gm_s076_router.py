@@ -14,12 +14,15 @@ from .gm_workflow_skills import SURFACE_MASTER, load_workflow_skills
 CONTEXT = {"universe": "Universe 2", "lane": "Arik–Hell", "id": "S076"}
 CLOCK = "Hell Day"
 OPEN_PHASE = "Session open"
-AT_CHECKPOINT = re.compile(r"\b(?:s\s*076|skyreach|avernus)\b", re.I)
+AT_CHECKPOINT = re.compile(r"\b(?:s\s*076|skyreach|avernus|arik hell)\b")
 RECOVERY_INTENT = re.compile(
-    r"\b(?:resume|recover|recap|debrief|next\s+(?:scene|beat)|where\s+(?:are|were|did)\s+we)\b", re.I,
+    r"\b(?:resume|recover(?:y)?|recap|debrief|next\s+(?:scene|beat)|where\s+(?:are|were|did)\s+we)\b",
 )
 ARIK_RECOVERY = re.compile(r"\b(?:held|checkpoint|triggers?|can speak for|landing)\b", re.I)
-OTHER_LANE = re.compile(r"\b(?:s\s*(?!076\b)\d{3}|shi[’']?van|span\s+lane|three[ -]teeth\s+skerry)\b", re.I)
+OTHER_LANE = re.compile(r"\b(?:s\s*(?!076\b)\d{3}|shi\s*van|span\s+(?:lane|roc)|"
+                        r"arik\s+(?:(?:in|on)\s+)?(?:the\s+)?(?:span|surface)|"
+                        r"jormun|drazekh|three\s+teeth|u1|universe\s+1)\b")
+LOCAL_RESUME = re.compile(r"\b(?:next\s+(?:scene|beat)|where\s+(?:are|were|did)\s+we)\b")
 MARKUP = re.compile(r"<[^>]+>")
 NUMBERED = re.compile(r"^(?:\d+[.)]\s+|[-*]\s+)")
 FUTURE_ROLL = re.compile(r"\bfrom\s+Hell\s+Day\s+(\d+)\b", re.I)
@@ -28,10 +31,17 @@ DEFERRED_RECEIPT_FIELDS = ("Subject", "Status", "Trigger Condition", "Result", "
 
 def matches_s076_recovery(request: str) -> bool:
     """Recognize a request about the recovery without a tool name or a task ID."""
-    if not isinstance(request, str) or not request.strip() or len(request) > 4000 or OTHER_LANE.search(request):
+    if not isinstance(request, str) or not request.strip() or len(request) > 4000:
         return False
-    return bool(AT_CHECKPOINT.search(request) or RECOVERY_INTENT.search(request)
-                or (re.search(r"\barik\b", request, re.I) and ARIK_RECOVERY.search(request)))
+    wording = norm(request)
+    if OTHER_LANE.search(wording):
+        return False
+    if AT_CHECKPOINT.search(wording):
+        return bool(RECOVERY_INTENT.search(wording) or ARIK_RECOVERY.search(wording))
+    if re.search(r"\bwaterdeep\b", wording):
+        return False
+    return bool(LOCAL_RESUME.search(wording)
+                or (re.search(r"\barik\b", wording) and (RECOVERY_INTENT.search(wording) or ARIK_RECOVERY.search(wording))))
 
 
 def _plain(value):
