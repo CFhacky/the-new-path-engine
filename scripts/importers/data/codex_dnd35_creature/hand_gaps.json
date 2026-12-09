@@ -1,0 +1,46 @@
+{
+ "creature|Book of Exalted Deeds|Coure Eladrin": {
+  "sha256": "9faad9a136a5a2e142efa68e1011efc0de53b6f7a92767b28367c1881611cb95",
+  "gap": "needs primitive: creature template applied to a base creature (row is template text)"
+ },
+ "creature|Epic_Level_Handbook|(See The Section On Level": {
+  "sha256": "43531ce8b1e5b6dd2c8ec23018a065536fb1124e899ccfecccbfbee730e14436",
+  "gap": "needs primitive: negative touch AC (Mu Spore: AC 27, -3 Dex, -8 size, +28 natural: touch -1)"
+ },
+ "creature|Fiend_Folio|Abilities Except": {
+  "sha256": "156b77b103b58896747f8969f100f65ac0144ff19953cca96c82337b8efa0ae0",
+  "gap": "needs primitive: creature template applied to a base creature (the row is template text, not a stat block)"
+ },
+ "creature|Fiend_Folio|Cuva Uses All The Base Creature’S Statistics": {
+  "sha256": "f052d8d473e14887214b7de1cef2922b65d941cbc2baf6523910d5ee9abe926a",
+  "gap": "needs primitive: creature template applied to a base creature (row is template text)"
+ },
+ "creature|Libris_Mortis|Bloodmote Cloud": {
+  "sha256": "df890b4920f6254f51c08a64642aa2303faa95a0b9f5bf7355598111461a779a",
+  "gap": "needs primitive: 0-ft reach (entering a foe's square); swarm damage"
+ },
+ "creature|Libris_Mortis|Brain In A Jar": {
+  "sha256": "226e0e892258a696b656d467a7107d968881d46fd6d98b82dd418be49ad34e98",
+  "gap": "source: no attack (fights with mind thrust and psionics; a creature card carries no powers)"
+ },
+ "creature|MM1|Animated Object, Colossal": {
+  "sha256": "925e4048e89c54e8f666048a5c9a6fa84d395dddd43f64f4ecd677ea2b9a4964",
+  "gap": "needs primitive: negative touch AC"
+ },
+ "creature|MM2|And Special Abilities Are Modified": {
+  "sha256": "020876598a463b5495367edc444e41734ad5430e291079f5133771a408d2d4ff",
+  "gap": "needs primitive: creature template applied to a base creature (the row is template text, not a stat block)"
+ },
+ "creature|MM2|Attrib-": {
+  "sha256": "ed8c23b3781547e6a5b2e76c31ac365436ddc1caff8c941766f8a236284ccab5",
+  "gap": "needs primitive: creature template applied to a base creature (the row is template text, not a stat block)"
+ },
+ "creature|MM2|Creatures Attributes And Special": {
+  "sha256": "dafceb6d3a797f47e504dec0b171879968a39e8aedc054353e0a4e33586ebd9e",
+  "gap": "needs primitive: creature template applied to a base creature (row is template text)"
+ },
+ "creature|MM2|Death": {
+  "sha256": "a09760ac778b50d0e3558cdc07a91f02f120f27afe593687bd8ad7a4f08795b2",
+  "gap": "needs primitive: ability damage attack (blood drain: Constitution damage on an incorporeal touch)"
+ }
+}
