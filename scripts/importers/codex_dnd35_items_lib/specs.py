@@ -818,7 +818,6 @@ BATCH1 = {
     DMG + "Conjuration": dict(gap="needs converter: no listed spell converts (Stinking Cloud, "
                                   "Cloudkill: effect only in description; Summon Monster VI: "
                                   "summoning record reads instantaneous)"),
-    MIC + "Crystal Of Alacrity": dict(gap="needs primitive: speed modifier"),
     MIC + "Death Ward": dict(gap="needs primitive: immunity to death and negative energy effects"),
     AEG + "Disarmor": dict(gap="needs primitive: disarm attempt with a stated bonus as a "
                                "reaction to a melee hit"),
@@ -868,7 +867,6 @@ BATCH1 = {
     DMG + "Passage": dict(gap=TELEPORT),
     AEG + "Plantbane": dict(gap="spell Antiplant Shell: needs primitive: barrier against a "
                                 "creature type"),
-    MIC + "Quickness": dict(gap="needs primitive: speed modifier"),
     MIC + "Radiant": dict(
         resist=[(k, 10) for k in ("acid", "cold", "electricity", "fire", "sonic")],
         omit=["the armor itself (armor item: max Dex and check penalty)",
@@ -2177,6 +2175,117 @@ BATCH6 = {
 SPECS.update(BATCH6)
 
 
+# Speed-modifier sweep (2026-12-09): rows the keyword triage tagged "needs
+# primitive: speed modifier". The engine now has land and fly speed
+# modifiers (abilities SPEED_MOD: "speed", "speed.fly"). Each row was read in
+# full: a land speed bonus converts; a row whose blocker is something else
+# names it.
+NO_SLOPES = "the engine tracks no slopes or inclines"
+DIFFICULT = "needs primitive: ignoring difficult terrain"
+VEHICLE = "no combat effect: a vehicle's movement"
+MOUNT = "needs primitive: mounted combat"
+
+BATCH7 = {
+    # ---- converted
+    DMG + "Boots of Striding and Springing": dict(
+        worn=[("speed", 10, "enhancement"), ("skill.jump", 5, "competence")]),
+    DMG + "Boots of Speed": dict(
+        spells={"Haste": dict(spell="Haste", uses=10, rounds=1, time="start", free=True)},
+        omit=["the 10 rounds a day are spent a round per activation (the text lets them "
+              "fall in any rounds)"]),
+    MIC + "Quickness": dict(worn=[("speed", 5, "enhancement")]),
+    MIC + "Crystal Of Alacrity": dict(
+        worn=[("speed", 5, "morale")],
+        omit=["only when attached to medium or heavy armor (the sheet carries it on such "
+              "armor)", "the Five Virtues set benefits (other rows)"]),
+    MIC + "Boots Of Skating": dict(
+        worn=[("speed", 10, "enhancement")],
+        omit=["skating up an incline removes the bonus and down a decline adds 10 ft. (" +
+              NO_SLOPES + ")"]),
+    MIC + "Sandals Of The Light Step": dict(
+        worn=[("speed", 10, "enhancement")],
+        omit=["ignoring extra movement costs for difficult terrain (" + DIFFICULT + ")",
+              "leaving no tracks (no combat effect)",
+              "water walk 1/day, shareable with adjacent allies (needs primitive: walking on "
+              "liquid)"]),
+    MIC + "Panther Mask": dict(
+        worn=[("speed", 5, "enhancement")],
+        omit=["the speed bonus only in light or no armor (the sheet carries it so)",
+              "the benefit of the Run feat (run speed and jumps: no running in a fight)"]),
+    MIC + "Winged Vest": dict(
+        powers={"Winged Vest": buff("flight", 60, 5, 5, "winged_vest", bonus=None)},
+        omit=["good maneuverability"]),
+    MIC + "Boots Of The Unending Journey": dict(
+        worn=[("speed", 10, "enhancement")],
+        omit=["only for a neutral good, lawful neutral, neutral, chaotic neutral or neutral "
+              "evil wearer (the sheet equips it only so)",
+              "relic power: pass without trace (no combat effect) and immunity to fatigue and "
+              "exhaustion (needs primitive: fatigue)"]),
+    DMG + "Horseshoes of Speed": dict(
+        worn=[("speed", 30, "enhancement")],
+        omit=["only on an animal wearing all four shoes (the animal's sheet carries them)",
+              "longer jumps (no jump distances in a fight)"]),
+    MIC + "Bracers Of Blinding Strike": dict(
+        worn=[("initiative", 2, "competence")],
+        omit=["one extra attack after a full attack, swift, 3/day (needs primitive: an extra "
+              "attack after a full attack)"]),
+    DMG + "Winged Shield": dict(
+        powers={"Fly": buff("flight", 60, 50, 1, "winged_shield", time="main", bonus=None)},
+        omit=[ARMOR_OMIT.format("+3 heavy wooden shield"),
+              "the carrying limits (133 lb. at 60 feet, 266 lb. at 40 feet)",
+              "flight lasts as the spell at caster level 5 (5 minutes)"]),
+    # ---- the real blocker
+    MIC + "Rapier Of Desperate Measures": dict(gap="needs primitive: relic power (keen and "
+                                                   "speed properties while below full hit "
+                                                   "points); +2 only for some alignments"),
+    AEG + "Spear of Skirmishing": dict(gap="needs primitive: +10 ft. speed in a round the "
+                                           "wielder throws the weapon; returning thrown "
+                                           "weapon"),
+    MIC + "Sandals Of Sprinting": dict(gap="needs primitive: speed bonus capped at twice the "
+                                           "base speed (+30 ft. enhancement, swift, 3/day)"),
+    MIC + "Boots Of Desperation": dict(gap="needs primitive: activation only at half hit "
+                                           "points or fewer; dodge bonus to AC against "
+                                           "attacks of opportunity only"),
+    MIC + "Phoenix Cloak": dict(gap="needs primitive: fly speed equal to the land speed"),
+    MIC + "Crystal Of Aquatic Action": dict(gap="needs primitive: swim speed; no armor check "
+                                                "penalty on Swim checks"),
+    MIC + "Finned Gauntlets": dict(gap="needs primitive: swim speed"),
+    MIC + "Boots Of The Mountain King": dict(gap=DIFFICULT + " (rubble, stairs and slopes)"),
+    MIC + "Vanguard Treads": dict(gap=DIFFICULT + "; modifier on checks to resist bull rush "
+                                                  "and grapple"),
+    MIC + "Bracers Of Quick Strike": dict(gap="needs primitive: one extra attack after a full "
+                                              "attack (swift, 1/day)"),
+    MIC + "Quicksilver Boots": dict(gap="needs primitive: an extra move action as a swift "
+                                        "action, with concealment against the attacks of "
+                                        "opportunity it provokes"),
+    MIC + "Reins Of Ascension": dict(gap=MOUNT + " (the mount's Jump bonus and flight)"),
+    MIC + "Repelling Gauntlets": dict(gap="needs primitive: push 5 feet and end a foe's move "
+                                          "when it moves adjacent (immediate, Reflex DC 17)"),
+    MIC + "Ring Of Entropic Deflection": dict(gap="needs primitive: miss chance against ranged "
+                                                  "attacks after moving 10 feet in a turn"),
+    MIC + "Ring Of Floating": dict(gap="no combat effect: floating on liquid"),
+    MIC + "Standard Of Valor": dict(gap="needs primitive: an ally's extra save against a fear "
+                                        "effect (immediate, 1/day)"),
+    MIC + "Mask Of The Tiger": dict(gap="no combat effect: the Track feat and low-light "
+                                        "vision"),
+    DMG + "Carpet of Flying": dict(gap=MOUNT + " (a flying carpet carrying its riders)"),
+    DMG + "Eversmoking Bottle": dict(gap="needs primitive: an obscuring smoke area created in "
+                                         "the fight and spreading each round"),
+    DMG + "Ivory Goats": dict(gap="needs primitive: summoned creature (figurine mounts)"),
+    DMG + "Horseshoes of a Zephyr": dict(gap=MOUNT + " (the horse walks on air and liquid)"),
+    DMG + "Rope.of Climbing": dict(gap="no combat effect: an animated climbing rope"),
+    DMG + "Slippers of Spider Climbing": dict(gap="needs primitive: climb speed on walls and "
+                                                  "ceilings (10 minutes a day)"),
+    DMG + "Stone of Weight (Loadstone)": dict(gap="needs primitive: base land speed halved"),
+    AEG + "Charts of Certainty": dict(gap="no combat effect: a navigation map"),
+    AEG + "Cloud Keel": dict(gap=VEHICLE),
+    AEG + "Earth Keel": dict(gap=VEHICLE),
+    AEG + "Self-Propelled Vehicle": dict(gap=VEHICLE),
+    AEG + "Speedy Wheels": dict(gap=VEHICLE),
+    AEG + "Gloves of Brachiation": dict(gap="needs primitive: movement through tree canopy; "
+                                            "Jump bonus only while above ground"),
+}
+SPECS.update(BATCH7)
 # ---------------------------------------------------------------- energy resistance
 # abilities ENERGY_RESIST_MOD: "resist" is worn resistance; activated
 # resistance is a power's "resist.<type>" modifier. An immediate action is

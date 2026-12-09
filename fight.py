@@ -700,7 +700,9 @@ def approach(state, history):
     if gap <= reach + 1e-3:
         return [target, {}]
     # Stop a hair inside reach so rounding never leaves the fighter short.
-    travel = min(gap - reach + 0.01, people[i].get("speed", 30))
+    # The land speed after speed modifiers and haste (abilities SPEED_MOD).
+    speed = r.a.land_speed(t.travel(i).get("speed", people[i].get("speed", 30)), t.u[i]["mods"])
+    travel = min(gap - reach + 0.01, speed)
     dest = [round(a + (b - a) * travel / gap, 3) for a, b in zip(here, there)]
     return [dict(target, move=dest), dict(move=dest), {}]
 
@@ -709,15 +711,16 @@ def pit_pair(side_a, side_b):
     return sorted(side_a + side_b) == ["arik", "rilvyr"] and side_a[0] == "arik"
 
 
-def run(side_a, side_b, seed, python=False):
-    """(trace, final state, unresolved list, engine used)."""
+def run(side_a, side_b, seed, python=False, gap=5):
+    """(trace, final state, unresolved list, engine used); ``gap`` is the
+    opening distance in feet between the two sides."""
     if pit_pair(side_a, side_b):
         setup = dict(combat_log.SAMPLE, seed=seed)
         state, skipped = combat_log.pit_state(setup), []
         planner = combat_log.pit_planner(setup["mode"], 200)
     else:
         setup = None
-        state, skipped = build(side_a, side_b, seed)
+        state, skipped = build(side_a, side_b, seed, gap)
         planner = approach
     try:
         if python:
@@ -995,6 +998,8 @@ def main(argv=None):
                         "new-path-fight PATH ... runs it (repeat for more sheets)")
     p.add_argument("--gm", action="store_true",
                    help="pause before the fight so the GM can apply table-resolved effects")
+    p.add_argument("--gap", type=int, default=5, metavar="FEET",
+                   help="opening distance between the sides (default 5: adjacent)")
     args = p.parse_args(argv)
     if args.sheet and args.export_fighters is None:
         p.error("--sheet goes with --export-fighters")
@@ -1020,7 +1025,7 @@ def main(argv=None):
     side_a, side_b = teams([x if x.endswith(".json") else x.lower() for x in args.fighters])
     title = " and ".join(side_a) + " vs " + " and ".join(side_b)
     if args.count == 1:
-        trace, final, skipped, engine = run(side_a, side_b, args.seed, args.python)
+        trace, final, skipped, engine = run(side_a, side_b, args.seed, args.python, args.gap)
         if skipped:
             print("unresolved, skipped: " + "; ".join(skipped))
         print_d35e_notes()
@@ -1033,7 +1038,7 @@ def main(argv=None):
     wins, seconds, engines, skipped = Counter(), [], Counter(), set()
     for seed in range(args.seed, args.seed + args.count):
         start = time.perf_counter()
-        trace, final, unresolved, engine = run(side_a, side_b, seed, args.python)
+        trace, final, unresolved, engine = run(side_a, side_b, seed, args.python, args.gap)
         seconds.append(time.perf_counter() - start)
         wins[winner(trace, final)] += 1
         engines[engine.split(" (")[0]] += 1

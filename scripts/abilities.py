@@ -373,6 +373,9 @@ MODS = {
     "fate",
     "insanity",
     "corruption",
+    # SPEED_MOD: land and fly speed in feet.
+    "speed",
+    "speed.fly",
 }
 # DAZED: {op: "mod", stat: "dazed", value: 1} is the SRD dazed condition: its
 # holder takes no actions (its own turn, abilities, reactions and attacks of
@@ -539,6 +542,32 @@ BONUS = re.compile(r"[a-z][a-zA-Z_]*(?:/[A-Za-z][A-Za-z.]*)?")
 def mod_concealment(mods):
     """The highest active "concealment" modifier (CONCEALMENT_MOD), else 0."""
     return max((m["value"] for m in mods if m["stat"] == "concealment"), default=0)
+
+
+# SPEED_MOD: {op: "mod", stat: "speed", value: N} adds N feet (an integer,
+# negative for a penalty) to its holder's land speed, "speed.fly" to a fly
+# speed it already has (a creature without one gains none). Bonus types
+# consolidate like every modifier (mod_total), the way TemplePlus adds each
+# move-speed source to one typed BonusList (ET_OnGetMoveSpeedBase and
+# ET_OnGetMoveSpeed hooks: vendor/templeplus/tpdatasrc/tpgamefiles/scr/
+# tpModifiers/dash.py adds 5 untyped, armor_quickness.py 5 of type 12,
+# enhancement). Haste's extra speed (group "haste.extra") counts as its own
+# enhancement bonus of up to +30 ft., not more than the base speed (SRD
+# Haste; OpenTemple SpellEffectCallbacks.cs:818-826 HasteMoveSpeed adds it
+# as bonus type 12), so it does not stack with another enhancement bonus to
+# speed. A speed never falls below 0.
+def land_speed(speed, mods, haste=True):
+    """The land speed after "speed" modifiers and haste (SPEED_MOD)."""
+    rows = [m for m in mods if m["stat"] == "speed"]
+    if haste and any(m.get("group") == "haste.extra" for m in mods):
+        rows.append(dict(stat="speed", value=min(speed, 30), bonus="enhancement"))
+    return max(0, speed + mod_total(rows)) if rows else speed
+
+
+def fly_speed(fly, mods):
+    """A fly speed after "speed.fly" modifiers (SPEED_MOD); none stays none."""
+    rows = [m for m in mods if m["stat"] == "speed.fly"]
+    return max(0, fly + mod_total(rows)) if rows and fly else fly
 
 
 def mod_total(mods):
@@ -2059,6 +2088,8 @@ def validate_effect(e, pools, depth=0):
             integer(e["value"], 0)
         if e["stat"] == "concealment":
             integer(e["value"], 1, 100)
+        if e["stat"] in ("speed", "speed.fly"):
+            integer(e["value"])
         if e["stat"].startswith("resist."):
             integer(e["value"], 0)
         if "dr_bypass" in e:

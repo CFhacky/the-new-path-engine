@@ -98,23 +98,22 @@ be identical on the Python reference and the Rust kernel. With
 <!-- generated: python scripts/importers/codex_dnd35_items.py -->
 | Family | Distinct rows | Converted here | Kept by other_editions | Gap named |
 |---|---:|---:|---:|---:|
-| magic_item | 1449 | 447 | 74 | 928 |
+| magic_item | 1449 | 459 | 74 | 916 |
 | epic_item | 130 | 9 | 12 | 109 |
 
 | Rule kind | Rows |
 |---|---:|
 | weapon | 219 |
-| worn | 87 |
-| activated | 76 |
+| worn | 96 |
+| activated | 78 |
 | property | 31 |
-| spell | 25 |
+| spell | 26 |
 | metamagic | 18 |
 | staff | 17 |
 
 | Gap | Rows |
 |---|---:|
 | source: no combat effect found (keyword triage) | 143 |
-| needs primitive: speed modifier | 42 |
 | needs review: burst or critical-hit wording (keyword triage) | 37 |
 | needs primitive: damage reduction modifier | 33 |
 | needs primitive: summoned creature | 30 |
@@ -134,6 +133,7 @@ be identical on the Python reference and the Rust kernel. With
 | needs primitive: caster level modifier | 5 |
 | needs primitive: essentia investment | 5 |
 | no combat effect: divination | 4 |
+| no combat effect: a vehicle's movement | 4 |
 | source: staff caster level unreadable | 4 |
 | spell Dimension Door: needs primitive: teleportation | 4 |
 | needs primitive: suppressing a magic item's functions | 3 |

@@ -549,6 +549,16 @@ add("feat|Dragon_Magic|DRACONIC KNOWLEDGE",
 # ---------------------------------------------------------------- initiative
 # "initiative" modifiers are read once, when the encounter rolls initiative.
 add("feat|SRD 3.5|Improved Initiative", modifier("Improved Initiative", ("initiative", 4)))
+# Land speed modifiers (abilities SPEED_MOD).
+add("feat|Complete_Warrior|DASH", modifier(
+    "Dash", ("speed", 5),
+    omits="only in light or no armor with a light load: opt in on such a sheet"))
+add("epic_feat|Epic Level Handbook|Epic Speed", dict(
+    kind="modifier",
+    rule=dict(time="initial", effects=[dict(e, bonus="enhancement") for e in mods(
+        "Epic Speed", ("speed", 30))]),
+    omits="only in medium, light or no armor; typed enhancement: it does not stack with "
+          "magic speed increases"))
 add("epic_feat|Epic Level Handbook|Superior Initiative",
     modifier("Superior Initiative", ("initiative", 8),
              omits="it does not stack with Improved Initiative: opt in one of the two"))
@@ -812,7 +822,6 @@ G.update({
         NO_FIGHT.format("checks for prolonged exertion: running, swimming, held breath"),
     "epic_feat|Epic Level Handbook|Epic Inspiration": _BARD,
     "epic_feat|Epic Level Handbook|Epic Leadership": NO_FIGHT.format("cohort and followers"),
-    "epic_feat|Epic Level Handbook|Epic Speed": "needs primitive: movement speed modifier",
     "epic_feat|Epic Level Handbook|Epic Spellcasting": "needs primitive: epic spellcasting",
     "epic_feat|Epic Level Handbook|Epic Toughness": "needs primitive: hit point modifier",
     "epic_feat|Epic Level Handbook|Exceptional Deflection": _DEFLECT,
@@ -1121,7 +1130,6 @@ G.update({
     "feat|Races_of_the_Wild|DALLAH THAUN’S LUCK": "needs primitive: one-save bonus with a penalty on every later save that day",
     "feat|PHB2|DAMPEN SPELL": "needs primitive: counterspelling (spell slot spent to lower a foe's save DC)",
     "feat|Complete_Adventurer|DANGER SENSE": "needs primitive: initiative reroll",
-    "feat|Complete_Warrior|DASH": "needs primitive: speed modifier",
     "feat|Complete_Psionic|DAZZLING ENERGY": "needs primitive: dazzled rider on single-target energy powers",
     "feat|Complete_Mage|DAZZLING ILLUSION": "needs primitive: dazzling every foe within 30 feet when casting an illusion",
     "feat|Complete_Adventurer|DEATH BLOW": "needs primitive: coup de grace",

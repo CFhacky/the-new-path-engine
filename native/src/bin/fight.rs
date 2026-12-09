@@ -536,7 +536,7 @@ fn refused(what: &str, why: &str) -> String {
 }
 
 /// fight.build: the opening state, and the effects left out for want of a ruling.
-fn build(dir: &Path, side_a: &[String], side_b: &[String], seed: i64) -> Result<Opening, String> {
+fn build(dir: &Path, side_a: &[String], side_b: &[String], seed: i64, gap: i64) -> Result<Opening, String> {
     let mut reports: Vec<J> = Vec::new();
     let mut people: Vec<J> = Vec::new();
     let mut ratified: Vec<J> = Vec::new();
@@ -545,7 +545,7 @@ fn build(dir: &Path, side_a: &[String], side_b: &[String], seed: i64) -> Result<
     let mut no_dodge = BTreeSet::new();
     let mut printed = String::new();
     let (mut left_out, mut table_notes) = (Vec::new(), Vec::new());
-    for (team, side, x) in [("a", side_a, 0i64), ("b", side_b, 5i64)] {
+    for (team, side, x) in [("a", side_a, 0i64), ("b", side_b, gap)] {
         let mut row = 0i64;
         for spec in side {
             let mut words = spec.split('@');
@@ -824,7 +824,7 @@ fn approach(state: &Value, sheets: &Rc<Value>, order: &Value) -> Result<Vec<Map<
         return Ok(vec![target, Map::new()]);
     }
     // Stop a hair inside reach so rounding never leaves the fighter short.
-    let speed = people[i].get("speed").and_then(Value::as_f64).unwrap_or(30.0);
+    let speed = turn::approach_speed(state, i);
     let near = gap - reach + 0.01;
     let travel = if speed < near { speed } else { near };
     let dest: Vec<Value> =
@@ -2719,7 +2719,7 @@ fn chronicle(opening: &J, title: &str, planner: Planner) -> Result<(String, Stri
 
 // ------------------------------------------------------------ command line
 
-const USAGE: &str = "usage: new-path-fight [--fighters DIR] A B [vs ...] [--seed N] [--count K] [--markdown] [--gm]\n\
+const USAGE: &str = "usage: new-path-fight [--fighters DIR] A B [vs ...] [--seed N] [--count K] [--gap FEET] [--markdown] [--gm]\n\
        new-path-fight [--fighters DIR] --list\n\
 Names before vs fight names after it; without vs the first name fights the rest.\n\
 A+spell gives a fighter a spell, power, maneuver or feat from --list (several with more +);\n\
@@ -2754,6 +2754,8 @@ struct Args {
     fighters: Vec<String>,
     seed: i64,
     count: i64,
+    /// `--gap FEET`: fight.py's opening distance between the sides.
+    gap: i64,
     list: bool,
     markdown: bool,
     gm: bool,
@@ -2767,6 +2769,7 @@ fn arguments() -> Result<Args, String> {
         fighters: Vec::new(),
         seed: 0,
         count: 1,
+        gap: 5,
         list: false,
         markdown: false,
         gm: false,
@@ -2783,6 +2786,7 @@ fn arguments() -> Result<Args, String> {
         match flag.as_str() {
             "--seed" => args.seed = value("--seed")?.parse().map_err(|_| "--seed needs a whole number")?,
             "--count" => args.count = value("--count")?.parse().map_err(|_| "--count needs a whole number")?,
+            "--gap" => args.gap = value("--gap")?.parse().map_err(|_| "--gap needs a whole number")?,
             "--fighters" => dir = Some(PathBuf::from(value("--fighters")?)),
             "--pit-plan" => args.plan = Some(PathBuf::from(value("--pit-plan")?)),
             "-h" | "--help" => return Err(USAGE.into()),
@@ -2893,7 +2897,7 @@ fn fight(args: &Args) -> Result<String, String> {
     // fight.pit_pair: the dated measured pit with its scripted choices.
     let pit = both == CAMPAIGN && side_a[0] == "arik";
     let planner = if pit { Planner::Pit } else { Planner::Approach };
-    let open = |seed: i64| if pit { pit_opening(&args.dir, seed) } else { build(&args.dir, &side_a, &side_b, seed) };
+    let open = |seed: i64| if pit { pit_opening(&args.dir, seed) } else { build(&args.dir, &side_a, &side_b, seed, args.gap) };
     let title = format!("{} vs {}", side_a.join(" and "), side_b.join(" and "));
     let mut out = String::new();
     if args.count == 1 {
