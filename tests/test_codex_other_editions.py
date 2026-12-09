@@ -474,7 +474,10 @@ class KernelParity(unittest.TestCase):
         creatures = spread(sorted(c.fighter_names().items()), 40)
         for fighter, (book, name) in creatures:
             report, actor = c.creature_report(book, name)
-            for label in list(report["card"]["abilities"])[:2]:
+            # The first two actions (an initial rule, the creature's damage
+            # resistances and vulnerabilities, is no main action).
+            for label in [k for k, v in report["card"]["abilities"].items()
+                          if v.get("time") != "initial"][:2]:
                 with self.subTest(creature=name, action=label):
                     state = r.start(
                         [copy.deepcopy(report), copy.deepcopy(hob)],

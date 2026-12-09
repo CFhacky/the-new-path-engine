@@ -10,7 +10,8 @@ minus the proficiency bonus of the printed Challenge); saves are 3.5 good
 (a listed 5e saving throw) or poor plus the modifier; touch AC is 10 + Dex,
 initiative Dex; lightning is electricity, thunder sonic; necrotic, radiant,
 poison and psychic riders keep their 5e names; damage immunity to an energy
-type is "immune". The Multiattack sentence is read only in its fixed forms
+type is "immune"; resistance and vulnerability to a typed kind are
+"halve.<kind>" / "vulnerable.<kind>" modifiers (dnd5e.damage_responses). The Multiattack sentence is read only in its fixed forms
 ("makes two claw attacks", "one with its bite and two with its claws",
 "attacks twice with its slam"); a choice ("or") is left out.
 """
@@ -25,7 +26,8 @@ NUM = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "s
 KIND = {"acid": "acid", "cold": "cold", "fire": "fire", "force": "force",
         "lightning": "electricity", "thunder": "sonic", "necrotic": "necrotic",
         "radiant": "radiant", "poison": "poison", "psychic": "psychic"}
-PROFILE_KINDS = {"acid", "cold", "electricity", "fire", "force", "sonic"}
+PROFILE_KINDS = {"acid", "cold", "electricity", "fire", "force", "sonic", "necrotic", "radiant", "poison",
+                 "psychic"}
 PHYSICAL = {"bludgeoning", "piercing", "slashing"}
 TYPES = ("aberration", "beast", "celestial", "construct", "dragon", "elemental", "fey",
          "fiend", "giant", "humanoid", "monstrosity", "ooze", "plant", "undead")
@@ -93,13 +95,25 @@ def parse(text, name, dnd5e):
     for word in re.findall(r"[a-z]+", (imm[1] if imm else "").split(";")[0].lower()):
         if KIND.get(word) in PROFILE_KINDS:
             resistance[KIND[word]] = "immune"
-    for label, tag in (("Damage Resistances", "needs primitive: halving damage resistance"),
-                       ("Damage Vulnerabilities", "needs primitive: damage vulnerability"),
-                       ("Condition Immunities", "condition immunity")):
+    listed = {}
+    for label in ("Damage Resistances", "Damage Vulnerabilities"):
+        # A plain list of typed kinds ("cold, fire") is one entry per kind;
+        # any other segment ("bludgeoning ... from nonmagical attacks") is
+        # one entry the response rule leaves omitted.
         m = re.search(label + r" ([^\n]*)", t)
-        if m:
-            gaps[tag] += 1
-            omitted.append(f"{label.lower()}: {m[1].strip()[:50]}")
+        listed[label] = []
+        for seg in (m[1].split(";") if m else ()):
+            words = [w for w in re.findall(r"[a-z]+", seg.lower()) if w != "and"]
+            if words and all(KIND.get(w) in PROFILE_KINDS for w in words):
+                listed[label] += words
+            elif seg.strip():
+                listed[label].append(seg.strip()[:50])
+    responses = dnd5e.damage_responses(listed["Damage Resistances"],
+                                       listed["Damage Vulnerabilities"], gaps, omitted)
+    m = re.search(r"Condition Immunities ([^\n]*)", t)
+    if m:
+        gaps["condition immunity"] += 1
+        omitted.append(f"condition immunities: {m[1].strip()[:50]}")
     profiles, reaches, attack_gaps = {}, [], Counter()
     for m in ACTION.finditer(t):
         label = m["name"].strip()
@@ -161,6 +175,8 @@ def parse(text, name, dnd5e):
             continue
         profiles[label] = effect
     abilities = {k: dict(time="main", effects=[v]) for k, v in profiles.items()}
+    if responses and profiles:
+        abilities["Damage resistances and vulnerabilities"] = responses
     # "Multattack" is a printed typo in one third-party book.
     multi = re.search(r"Multi?attack\. (.*?)(?:\.|\n[A-Z][a-z]+\. )", t, re.S)
     if multi and profiles:

@@ -665,7 +665,8 @@ ITEM_IDIOMS = (
     (re.compile(r"\bsummons?\b", re.I),
      "source: summoned creature's stat block is not in the entry"),
     (re.compile(r"\bcast (?:the |one of the following )?", re.I), None),  # spells: below
-    (re.compile(r"\bresistance to\b", re.I), "needs primitive: halving damage resistance"),
+    (re.compile(r"\bresistance to\b", re.I),
+     "needs converter: resistance granted by the item (abilities DAMAGE_RESPONSE halve.<kind>)"),
     (re.compile(r"\b(?:dis)?advantage\b", re.I), "needs primitive: advantage or disadvantage"),
 )
 

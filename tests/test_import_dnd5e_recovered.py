@@ -272,7 +272,8 @@ class ReviewedItems(unittest.TestCase):
                 ("It hums softly on a shelf.",
                  rec.NO_COMBAT),
                 ("Holding it, you have resistance to cold damage.",
-                 "needs primitive: halving damage resistance"),
+                 "needs converter: resistance granted by the item (abilities DAMAGE_RESPONSE "
+                 "halve.<kind>)"),
                 ("You can cast the fireball spell from it (save DC 15).",
                  "source: spell cast from the item not reviewed (fireball)"),
                 ("You can cast the sleep spell from it; sleepers take no damage.",
@@ -378,6 +379,8 @@ class KernelParity(unittest.TestCase):
         for row in converted_rows("dnd5e_creature"):
             report = rec.creature_report(row)
             for label, rule in report["card"]["abilities"].items():
+                if rule.get("time") == "initial":
+                    continue  # the damage-response rule: no main action
                 ranged = all(e.get("ranged") for e in rule["effects"])
                 with self.subTest(monster=row["name"], action=label):
                     used = self.fight(report, label, 10 if ranged else 5, seed=monsters)

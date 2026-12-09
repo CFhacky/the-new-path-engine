@@ -480,6 +480,9 @@ def modifier_stat(stat):
     if head == "resist":
         # ENERGY_RESIST_MOD: energy resistance against one energy type.
         return tail in RESIST_ENERGIES
+    if head in DAMAGE_RESPONSES:
+        # DAMAGE_RESPONSE: immunity, halving or doubling for one damage kind.
+        return tail in TYPED_KINDS
     if head == "aligned_d6":
         # ALIGNED_DICE granted to every weapon the wielder uses.
         return tail in ALIGNMENT_COMPONENTS
@@ -503,6 +506,33 @@ def modifier_stat(stat):
 # D20/Conditions/SpellEffectCallbacks.cs:3789, reduces each packet of the
 # spell's type).
 RESIST_ENERGIES = ("acid", "cold", "electricity", "fire", "sonic")
+
+# DAMAGE_RESPONSE: {op: "mod", stat: "<response>.<kind>", value: 1} changes
+# how its holder takes typed damage of one kind (an energy effect, a weapon's
+# rider, a profile's typed base packet) for the modifier's duration:
+#   immune.<kind>      no damage of that kind (SRD 3.5 "immunity to fire":
+#                      Energy Immunity, Elemental Immunity), as a card's
+#                      "immune" resistance;
+#   halve.<kind>       half the damage, rounded down, after any numeric
+#                      resistance (SRD 5.1 "Damage Resistance and
+#                      Vulnerability": "If a creature or an object has
+#                      resistance to a damage type, damage of that type is
+#                      halved against it"; a 5e item's "resistance to fire
+#                      damage");
+#   vulnerable.<kind>  double the damage, after halving (SRD 5.1: resistance
+#                      and then vulnerability are applied after all other
+#                      modifiers; multiple instances count as one).
+# The kinds are the five SRD energies, force, positive and negative energy,
+# and the 5e kinds the 5e importers carry by name (necrotic, radiant, poison,
+# psychic). Several modifiers of one response count once, whatever their
+# bonus types. Physical (weapon) damage is not a kind here.
+DAMAGE_RESPONSES = ("immune", "halve", "vulnerable")
+TYPED_KINDS = RESIST_ENERGIES + ("force", "positive", "negative", "necrotic", "radiant", "poison",
+                                 "psychic")
+# Damage kinds a weapon profile's base packet may carry ("damage_kind"): the
+# typed kinds; positive / negative are OpenTemple DamageType PositiveEnergy
+# and NegativeEnergy (Core/Systems/D20/DamageType.cs:22,25).
+PROFILE_DAMAGE_KINDS = frozenset(TYPED_KINDS)
 
 
 # Spellcasting modifiers (migration/SPELLCASTING.md). A spell's effects carry
@@ -2038,6 +2068,8 @@ def validate_effect(e, pools, depth=0):
             integer(e["value"], 1, 100)
         if e["stat"].startswith("resist."):
             integer(e["value"], 0)
+        if e["stat"].split(".", 1)[0] in DAMAGE_RESPONSES:
+            integer(e["value"], 1, 1)
         if "dr_bypass" in e:
             require(e["stat"] == "dr" and isinstance(e["dr_bypass"], str)
                     and bool(e["dr_bypass"].strip()), "invalid DR bypass label")
@@ -2162,12 +2194,8 @@ def validate_effect(e, pools, depth=0):
             require("ray_cl" not in e and "damage_kind" not in e,
                     "penetration and Primitive act on armour; this profile skips it")
         if "damage_kind" in e:
-            # positive / negative: OpenTemple DamageType PositiveEnergy and
-            # NegativeEnergy (Core/Systems/D20/DamageType.cs:22,25), the
-            # energy op's kinds "positive" and "negative".
-            require(e["damage_kind"] in {"acid", "cold", "electricity", "fire", "force", "sonic",
-                                         "positive", "negative"},
-                    "unsupported attack damage type")
+            # PROFILE_DAMAGE_KINDS (DAMAGE_RESPONSE's typed kinds).
+            require(e["damage_kind"] in PROFILE_DAMAGE_KINDS, "unsupported attack damage type")
         if "ray_cl" in e:
             integer(e["ray_cl"], 1)
             require(
@@ -3250,9 +3278,26 @@ class Turn:
         """j's resistance to damage of one kind: its card's entry, raised to
         its highest "resist.<kind>" modifier (ENERGY_RESIST_MOD)."""
         card = self.c[j].get("resistance", {}).get(kind, 0)
-        if card == "immune" or kind not in RESIST_ENERGIES:
+        if card == "immune" or self.responds(j, "immune", kind):
+            # DAMAGE_RESPONSE: an "immune.<kind>" modifier.
+            return "immune"
+        if kind not in RESIST_ENERGIES:
             return card
         return max([card] + [m["value"] for m in self.u[j]["mods"] if m["stat"] == "resist." + kind])
+
+    def responds(self, j, response, kind):
+        """Whether j holds a live "<response>.<kind>" modifier (DAMAGE_RESPONSE)."""
+        stat = f"{response}.{kind}"
+        return any(m["stat"] == stat and m["value"] for m in self.u[j]["mods"])
+
+    def respond(self, j, kind, applied):
+        """Typed damage of one kind after j's halving, then vulnerability
+        (DAMAGE_RESPONSE), each counted once."""
+        if self.responds(j, "halve", kind):
+            applied //= 2
+        if self.responds(j, "vulnerable", kind):
+            applied *= 2
+        return applied
 
     def spell_mod(self, i, e, stat):
         """Caster i's spellcasting modifiers (SPELL_STATS) that apply to
@@ -4141,7 +4186,7 @@ class Turn:
                 resistance = 0
             if self.mod(j, "sovereignty") and e["kind"] not in ("radiant", "force", "divine"):
                 resistance = "immune"
-            value = f.typed_damage(value, resistance)
+            value = self.respond(j, e["kind"], f.typed_damage(value, resistance))
             d.take_packet(value)
             self.survive(j)
             if value and j != i:
@@ -4939,7 +4984,8 @@ class Turn:
                         resistance = 0
                     if self.mod(j, "sovereignty") and kind not in ("radiant", "force", "divine"):
                         resistance = "immune"
-                    packet = dict(kind=kind, raw=raw, applied=f.typed_damage(raw, resistance))
+                    packet = dict(kind=kind, raw=raw,
+                                  applied=self.respond(j, kind, f.typed_damage(raw, resistance)))
                     if part.get("critical"):
                         packet["critical"] = True
                     packets.append(packet)
@@ -5092,7 +5138,7 @@ class Turn:
                     resistance = "immune"
                 hooks.base_packet = lambda raw: dict(
                     kind=kind, raw=raw,
-                    applied=f.typed_damage(raw, resistance),
+                    applied=self.respond(j, kind, f.typed_damage(raw, resistance)),
                 )
                 hooks.immune_base = False
             actor = f.Attacker(self.d[i].name, bab=self.c[i]["bab"], weapon=w)

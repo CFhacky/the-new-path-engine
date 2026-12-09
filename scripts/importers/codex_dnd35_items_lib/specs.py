@@ -833,7 +833,13 @@ BATCH1 = {
     MIC + "Ectoplasmic Feedback": dict(gap=RETALIATE + " (incorporeal touch attacks only)"),
     MIC + "Ectoplasmic Wall": dict(gap="needs primitive: wall (persistent area of effect)"),
     MIC + "Energy Defense": dict(gap=RETALIATE),
-    MIC + "Energy Immunity": dict(gap="needs primitive: energy immunity modifier"),
+    MIC + "Energy Immunity": dict(
+        powers={"Energy Immunity": dict(uses=1, time="swift", effects=[dict(
+            op="mod", stat="immune.$kind", value=1, until="end", turns=10,
+            group="cx.energy_immunity.immune")])},
+        omit=["an immediate action: taken on your own turn as the swift action",
+              ENERGY_KIND + ": acid, cold, electricity or fire",
+              "dismissed early as a swift action"]),
     MIC + "Fearsome": dict(gap=FEAR),
     MIC + "Menacing": dict(gap=FEAR),
     MIC + "Freedom": dict(gap="spell Freedom of Movement: needs primitive: immunity to "
@@ -1084,12 +1090,13 @@ BATCH2 = {
     ELH + "Besiegement": dict(gap="source: full text unreadable (OCR) in the Codex row and the "
                                   "alternate ELH scan; dominate person (" + COMPULSION + "), "
                                   "stun and ram powers"),
-    ELH + "Elemental immunity (acid)": dict(gap=ENERGY_IMMUNE),
-    ELH + "Elemental immunity (cold)": dict(gap=ENERGY_IMMUNE),
-    ELH + "Elemental immunity (electricity)": dict(gap=ENERGY_IMMUNE),
-    ELH + "Elemental immunity (fire)": dict(gap=ENERGY_IMMUNE),
-    ELH + "Elemental immunity (sonic)": dict(gap=ENERGY_IMMUNE),
-    ELH + "Universal elemental immunity": dict(gap=ENERGY_IMMUNE),
+    ELH + "Elemental immunity (acid)": dict(immune=["acid"]),
+    ELH + "Elemental immunity (cold)": dict(immune=["cold"]),
+    ELH + "Elemental immunity (electricity)": dict(immune=["electricity"]),
+    ELH + "Elemental immunity (fire)": dict(immune=["fire"]),
+    ELH + "Elemental immunity (sonic)": dict(immune=["sonic"]),
+    ELH + "Universal elemental immunity": dict(
+        immune=["acid", "cold", "electricity", "fire", "sonic"]),
     ELH + "Universal elemental resistance, major": dict(gap=ENERGY_RES),
     ELH + "Epic negation": dict(gap="needs primitive: suppressing a magic item's functions"),
     DMG + "Cancellation": dict(gap="needs primitive: suppressing a magic item's functions"),
@@ -1108,7 +1115,7 @@ BATCH2 = {
     ELH + "Rapid healing": dict(gap="source: full text unreadable (OCR) in the Codex row and "
                                     "the alternate ELH scan"),
     AEG + "Acidic": dict(gap="needs primitive: damage each round to a creature grappling the "
-                             "wearer; energy immunity modifier"),
+                             "wearer (the acid immunity is DAMAGE_RESPONSE immune.acid)"),
     MIC + "Amulet Of Catapsi": dict(gap="needs primitive: raising the power point cost of "
                                         "manifesting"),
     MIC + "Amulet Of Fortune Prevailing": dict(gap="needs primitive: save reroll chosen before "
@@ -1942,8 +1949,8 @@ BATCH5 = {
     ELH + "Holy power": epic_power("holy"),
     ELH + "Lawful power": epic_power("lawful"),
     ELH + "Unholy power": epic_power("unholy"),
-    ELH + "Dragonskin armor": dict(gap=ARMOR + "; " + ENERGY_IMMUNE + "; needs primitive: "
-                                   "flight granted by armor"),
+    ELH + "Dragonskin armor": dict(gap=ARMOR + "; needs primitive: flight granted by armor; "
+                                   + OCR + ": the immunity's energy type table"),
     ELH + "Epic absorption": dict(gap="needs primitive: spell absorption"),
     ELH + "Epic might": dict(gap=FORMS + "; " + ELH_GARBLED),
     ELH + "Epic wizardry (V)": dict(gap="needs primitive: extra spell slots granted by an item"),

@@ -915,10 +915,6 @@
   "sha256": "950dc89acb01f9ab6a18730de6ca491d853fd0207e0af5a90d92448574e9ab19",
   "gap": "needs primitive: damage rider on the next weapon hit"
  },
- "dnd5e_item|Baldur's Gate: Items and Encounters (5e, 3pp)|Husk-Maker": {
-  "sha256": "975eee7bf45514401a6edbf4b1272d1a3f4348840b9e542cc596ed67e467aa12",
-  "gap": "needs primitive: attack damage type necrotic"
- },
  "dnd5e_item|Baldur's Gate: Items and Encounters (5e, 3pp)|Inspector's Coat": {
   "sha256": "a8cc7e2af5a004337d87baf8d88f3cdfc912273b321d07a19893590f212203a8",
   "gap": "source: no combat effect"
@@ -989,7 +985,7 @@
  },
  "dnd5e_item|Chains of Asmodeus (5e, 3pp)|Canian Fork": {
   "sha256": "ee47efdef4a0b3d92baea26ca63d95d9ccd1fea498c64432bb29208ee0b0d83d",
-  "gap": "needs primitive: damage vulnerability"
+  "gap": "needs primitive: an extra attack as a bonus action; magical healing negated on a failed save (the radiant vulnerability is DAMAGE_RESPONSE vulnerable.radiant)"
  },
  "dnd5e_item|Chains of Asmodeus (5e, 3pp)|Condensed Order": {
   "sha256": "a8a1d75b807dc2815b748d2a0352050f286e653c31c9b0d153641f2f827a2ecf",
@@ -1002,10 +998,6 @@
  "dnd5e_item|Chains of Asmodeus (5e, 3pp)|Gauntlets of Rage": {
   "sha256": "d494b9812471daf03433cb6fa00d617581ba238f663103bc8c2a411ddd356587",
   "gap": "needs primitive: healing equal to damage dealt"
- },
- "dnd5e_item|Chains of Asmodeus (5e, 3pp)|Infernal Plate Armor": {
-  "sha256": "045e067981690e999a89ce18f04651c9f495526eb2a42448d4e434e155a60b3f",
-  "gap": "needs primitive: damage vulnerability"
  },
  "dnd5e_item|Chains of Asmodeus (5e, 3pp)|Knife of Stolen Resistance": {
   "sha256": "b2ab5fe72d572318c75dc339dba1b55f26984780b0f8e9f5704ef0110c391f6a",
@@ -1025,7 +1017,7 @@
  },
  "dnd5e_item|Chains of Asmodeus (5e, 3pp)|Ruby Rod of Asmodeus": {
   "sha256": "2fb77b4ff1692efaec356c5d8240ea2cf74f28991a5412d07e73c9cf1d0dee92",
-  "gap": "needs primitive: attack damage type necrotic"
+  "gap": "source: random properties chosen by the DM (1 minor and 1 major beneficial, 2 major detrimental); needs primitive: compulsion (Bow to the King, kneeling on a failed Charisma save)"
  },
  "dnd5e_item|Chains of Asmodeus (5e, 3pp)|Sage’s Mirror": {
   "sha256": "e14515062b62e1d5dc26e81f7a80e5793e0688d78c727bf0476f799deab777ac",
@@ -1145,15 +1137,11 @@
  },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Abyssal Heart": {
   "sha256": "1b56e5355b594a3ffd2100451623921a77577eb4fe7f1daa4999a4b93f6ca1c5",
-  "gap": "needs primitive: advantage on attacks and saves; halving damage resistance; damage rider on own weapon attacks; madness forcing attacks on the nearest creature"
+  "gap": "needs primitive: advantage on attacks and saves; halving physical damage resistance; damage rider on own weapon attacks; madness forcing attacks on the nearest creature"
  },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Abyssal Ink": {
   "sha256": "cdfee2ab04694ef43821e814f59de21985e1231ca24dc9a55bac1f10006e0b12",
   "gap": "source: no combat effect"
- },
- "dnd5e_item|Diabolical Designs (5e, 3pp)|Abyssal Tattoo Ink": {
-  "sha256": "879e2a29994d3fab22c158c5e76611ad2cfb699778a13b92f7a1ff2ed7507e67",
-  "gap": "needs primitive: halving damage resistance"
  },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Boots of the Dread Warlord": {
   "sha256": "523b32af0183e47f85c8fa6d72a3c847fa637e6746b518f7e69a9b30a9a53e9f",
@@ -1190,18 +1178,6 @@
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Demonhide Belt": {
   "sha256": "371339d0ce09445fabc4a58e9a36b6efaf68c3a36bfcfcf2ec3e3f53197056de",
   "gap": "needs primitive: ability score bonus capped at a maximum (Strength +2, to a maximum of 20); advantage or disadvantage"
- },
- "dnd5e_item|Diabolical Designs (5e, 3pp)|Demonhide Cloak": {
-  "sha256": "4b177f49ed3b8b049fa3778e910f5dca6eeeb73dd9bcb59947810e8b542ff0f9",
-  "gap": "needs primitive: halving damage resistance"
- },
- "dnd5e_item|Diabolical Designs (5e, 3pp)|Demonic Chainmail": {
-  "sha256": "41e8be77e772a29a821564692dc2051311ef8bc98d64476362b43be3eb06e93f",
-  "gap": "needs primitive: halving damage resistance"
- },
- "dnd5e_item|Diabolical Designs (5e, 3pp)|Demon’s Blood Vial": {
-  "sha256": "efb798c5e6e19695ba708066486bc2c0ce7594e5ff59348c89e582de50ef5b35",
-  "gap": "needs primitive: halving damage resistance"
  },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Demon’s Fang Pendant": {
   "sha256": "224b22c8e60046e8230c7f30678bc6c7380932eabe0795431edbaa668c1f63aa",
@@ -1247,10 +1223,6 @@
   "sha256": "19e1cb9406dc0926262035d5d903c0fef21a6c1ffab70b347f10dedf9db044b1",
   "gap": "needs primitive: frightened condition"
  },
- "dnd5e_item|Diabolical Designs (5e, 3pp)|Fiendish Skin Oil": {
-  "sha256": "bf4f47154230ca7d7e05ab19e8a80c5b1d73a5e996d5f68f5eb06460c61526b8",
-  "gap": "needs primitive: halving damage resistance"
- },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Fiendish War Drum": {
   "sha256": "488f51c337fac85e3d999dca808c4d748dd62985ef92ea8cbc02b63918436251",
   "gap": "needs primitive: casting a spell from an item (fear and mass suggestion, DC 18)"
@@ -1262,10 +1234,6 @@
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Gatekeeper’s Amulet": {
   "sha256": "60c4ace4372b31b4c5f87ef2f586702793e7481c7b4121163bce35e5a0c27140",
   "gap": "needs primitive: banishment"
- },
- "dnd5e_item|Diabolical Designs (5e, 3pp)|Hellbound Breastplate": {
-  "sha256": "4e3c5a64135cddd01f80f34ebe0edbd1c0d08944ec908b141b7d661d02372a76",
-  "gap": "needs primitive: halving damage resistance"
  },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Hellfire Candle": {
   "sha256": "0a1ba9224439e93d29aaec4f11c584f9dd8008cbc8359ae3a3ff8f81a8b1da24",
@@ -1287,17 +1255,9 @@
   "sha256": "c85f935b8a3a4fa39693582b80cf296a7052a2ba44a0004a03ba5b6337900b1c",
   "gap": "source: no combat effect"
  },
- "dnd5e_item|Diabolical Designs (5e, 3pp)|Hellish Mantle of Resistance": {
-  "sha256": "343a25c517b255e0feb3d52eda4ce89919a57b612642dfd8f4cb7b8d1eac8525",
-  "gap": "needs primitive: halving damage resistance"
- },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Helm of the Devil": {
   "sha256": "7c639779db89bbe56f29960161632bf0e0ef472b329de979599f0b5d3a8e3eb1",
   "gap": "needs primitive: advantage or disadvantage"
- },
- "dnd5e_item|Diabolical Designs (5e, 3pp)|Horn of the Balor": {
-  "sha256": "e8e760b88827561aa28966df5a8a33ce327aba53dadd92d575f35c77314ef2ec",
-  "gap": "needs primitive: halving damage resistance"
  },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Horn of the Pit": {
   "sha256": "c4d75c20e662e5961ba073d65a2085ab1fae6f03e36d9ec55d0da815cd0bc231",
@@ -1585,7 +1545,7 @@
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Ball of Power": {
   "sha256": "39aa65b44f7ccda52ef77f6b7f4002bdd6040b5431e52ae5195e846f2b6bb88d",
-  "gap": "needs primitive: halving damage resistance (resistance to all damage for 1 minute; Strength becomes 25)"
+  "gap": "needs primitive: halving physical damage resistance (resistance to all damage for 1 minute); ability score modifier (Strength becomes 25)"
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Banner of the Storm’s Eye": {
   "sha256": "42fdb98e3e0aac48b3e809ed715f121bda0b46a2abdce1bc6974d8631ac1868d",
@@ -1921,7 +1881,7 @@
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Impervious Vestment": {
   "sha256": "6e3782d4b6a13b97562de5bd10cb5d6e4a802cb80f01d6c84bfd6215d038ca9a",
-  "gap": "needs primitive: halving damage resistance"
+  "gap": "needs primitive: halving physical damage resistance (non-magical damage); immunity to all damage for 1 minute"
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Infinite Scroll Case": {
   "sha256": "75ebcf06d62dfd857330119f0b7c229dbab53c54b88c69974ac16c7fad184e0d",
@@ -2249,15 +2209,11 @@
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Vest of Missile Protection": {
   "sha256": "137c2932455033e0bac94e81cb4512890acdb3e55cfc07441e7747255f4d9169",
-  "gap": "needs primitive: halving damage resistance"
+  "gap": "needs primitive: halving physical damage resistance (damage from ranged weapon attacks)"
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Vestments of Power": {
   "sha256": "e781808cbc664e5d3599821423b42d34f1a2ee335be067f963000d83b15ce164",
   "gap": "needs primitive: casting a spell from an item"
- },
- "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Water Cloak": {
-  "sha256": "282b23cc983fea2df6c34e6488f615ef0f5ca0b53b1327114873d3fbbfc06d3d",
-  "gap": "needs primitive: halving damage resistance"
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Wax of Fabrication": {
   "sha256": "3471e45315d171af01c8895db158be8975449e8f9c1db5f7aef24eebfd12449e",
@@ -2313,7 +2269,7 @@
  },
  "dnd5e_item|Tasha's Cauldron of Everything (5e)|ABSORBING TATTOO": {
   "sha256": "02dd7a5f50d3a0fd9c301dda98c34159425db1b3430ad61d06ffd16b67fb7314",
-  "gap": "needs primitive: halving damage resistance; reaction immunity to one damage instance, healing half of it; source: damage type chosen by the DM or at random"
+  "gap": "source: damage type chosen by the DM or at random; needs primitive: reaction immunity to one damage instance, healing half of it"
  },
  "dnd5e_item|Tasha's Cauldron of Everything (5e)|ALCHEMICAL COMPENDIUM": {
   "sha256": "b7bf5e6d8a1b5e6f9bf565730901007898d8e6230b5db5633a47c87d6215ea91",
@@ -2397,7 +2353,7 @@
  },
  "dnd5e_item|Tasha's Cauldron of Everything (5e)|GHOST STEP TATTOO": {
   "sha256": "4986d03e8a12454c90c0e4636486e1308912981ca8ac85750fee55202d9de5a1",
-  "gap": "needs primitive: halving damage resistance; moving through creatures and objects; source: a line of the row is missing (the resistance list)"
+  "gap": "needs primitive: halving physical damage resistance; moving through creatures and objects; source: a line of the row is missing (the resistance list)"
  },
  "dnd5e_item|Tasha's Cauldron of Everything (5e)|GUARDIAN EMBLEM": {
   "sha256": "e09a52fb4b805cec47bb4b2057516e02bbd52739ac2610fb70bcdf683376acac",
@@ -2414,10 +2370,6 @@
  "dnd5e_item|Tasha's Cauldron of Everything (5e)|LIBRAM OF SOULS AND FLESH": {
   "sha256": "d7a35f85935edea735d38e4a7107c1ae7fd0c943cb0ebabebac6c6dc3058de5c",
   "gap": "needs primitive: prepared-spell swap from an item; undead indifferent to the bearer"
- },
- "dnd5e_item|Tasha's Cauldron of Everything (5e)|LIFEWELL TATTOO": {
-  "sha256": "e8380392839b4d331458dd50f9f31aab420c0d0512625abd5564cf98064a9f36",
-  "gap": "needs primitive: halving damage resistance"
  },
  "dnd5e_item|Tasha's Cauldron of Everything (5e)|LUBA'S TAROKKA OF SOULS": {
   "sha256": "c0da535849acb4219144e2549e0ef8c6adfb1ec1ee30dce53574e698dfd57425",
@@ -2517,7 +2469,7 @@
  },
  "dnd5e_item|The Book of Many Things (5e)|Roo or Hprrrss Frarrans": {
   "sha256": "cc4a7957aac3434b3680e04b63f1ed368a172b94499334dc1a2c7e94249f7fd5",
-  "gap": "needs primitive: halving damage resistance (source damaged past Searing Rebuke: OCR and PDF text merge the next item)"
+  "gap": "source: damaged past Searing Rebuke (OCR and PDF text merge the next item)"
  },
  "dnd5e_item|The Book of Many Things (5e)|Srensnor Cnossnow": {
   "sha256": "ed7144b74272289b22c1c62a08dedb47a354b78d20b33465ddf6530b0d494f14",
@@ -2546,10 +2498,6 @@
  "dnd5e_item|Treasures of Avernus (5e, 3pp)|Arrow of Hellish Wailing": {
   "sha256": "eb42df6df8526a8a56f1df9746e506ebcb3776adf61c3d0ef5f945e1bd31fceb",
   "gap": "needs primitive: ammunition rider (needs the bow's profile)"
- },
- "dnd5e_item|Treasures of Avernus (5e, 3pp)|Belt of Diabolic Ward": {
-  "sha256": "fedf27c64c580191470a042f3942f842c85399da4b6a255d89e98ac8a029d1c7",
-  "gap": "needs primitive: halving damage resistance"
  },
  "dnd5e_item|Treasures of Avernus (5e, 3pp)|Brooch of Diabolic Summoning": {
   "sha256": "d187b2ab163018d4ec306b6716e61a73817ae2a59ba1642e22d1090abc6c1b34",
@@ -2610,10 +2558,6 @@
  "dnd5e_spell|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Battletide": {
   "sha256": "7337091f30ae09bff652c63812f62458d04043205d972821c214224a13455994",
   "gap": "needs primitive: die subtracted from the target's rolls"
- },
- "dnd5e_spell|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Demonflesh": {
-  "sha256": "40381b33fe7fa28972cca324ee7b65ffdeed0cb4dfcd34c37ea4a573d62d0165",
-  "gap": "needs primitive: halving damage resistance"
  },
  "dnd5e_spell|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Drown": {
   "sha256": "f41b81c453a2db35f51d56a3611b6d57c809f3b2e8092a5b0c5b43d5a3c2e745",
@@ -2686,10 +2630,6 @@
  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Demonic Cackle": {
   "sha256": "8e8f33494b8b21487efa981ccf86f7e25e49133ac91e0dce9817bfbae8a150c8",
   "gap": "needs primitive: frightened condition"
- },
- "dnd5e_spell|Diabolical Designs (5e, 3pp)|Demonic Touch": {
-  "sha256": "ea7fdade78837382c602eb471fedd417bd868a67693540db08c2e073859d5413",
-  "gap": "needs primitive: attack damage type necrotic"
  },
  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Devil’s Mark": {
   "sha256": "f9447996fca3a778d0da31f9969b8e7a5104541a0a9d0d0e0ae75befa2e80751",
@@ -2859,10 +2799,6 @@
   "sha256": "21283f9a1e6ff731fe051db409cbe5d1226a8afe2df72d2a0b0954f7445ba7cf",
   "gap": "needs primitive: advantage or disadvantage"
  },
- "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Saintly Smite": {
-  "sha256": "12c7563eecb670580e03ed4d30d4e2655ce36ed140be47296fd5045debbec5f8",
-  "gap": "needs primitive: attack damage type radiant"
- },
  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Sigil of Defense": {
   "sha256": "1ac0e229b402e3e4c40e7bacd450d2aa4b29de21024dafe7b4719f6ff1dc2639",
   "gap": "needs primitive: condition immunity"
@@ -2882,10 +2818,6 @@
  "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Dream of the Blue Veil": {
   "sha256": "5b09bb08cf17a4c84ca9fd9956e1e1c1207813078a756a4d230cc225d683a151",
   "gap": "source: no combat effect"
- },
- "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Intellect Fortress": {
-  "sha256": "244e92a24487b5e68240fdd329fc8a3b94fcdc9da93ffdbb737610a04e9fbb05",
-  "gap": "needs primitive: halving damage resistance"
  },
  "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Spirit Shroud": {
   "sha256": "ef86635ede2a7b91334ac4972451a162ae5b74a1d9d5db2ee1174f5f5ffd5bf8",

@@ -94,12 +94,10 @@ def overlay(row, source):
         else:
             gaps["immunity to physical damage"] += 1
             omitted.append("immune: " + text)
-    for text in row.get("damage_resistances", []):
-        gaps["needs primitive: halving damage resistance"] += 1
-        omitted.append("resists (half): " + text)
-    for text in row.get("damage_vulnerabilities", []):
-        gaps["needs primitive: damage vulnerability"] += 1
-        omitted.append("vulnerable: " + text)
+    responses = d.damage_responses(row.get("damage_resistances", []),
+                                   row.get("damage_vulnerabilities", []), gaps, omitted)
+    if responses:
+        abilities["Damage resistances and vulnerabilities"] = responses
     for item in row.get("condition_immunities", []):
         gaps["condition immunity"] += 1
         omitted.append("condition immunity: " + item["name"])

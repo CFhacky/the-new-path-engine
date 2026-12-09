@@ -127,7 +127,7 @@
   "sha256": "23eda107dbf8f65a2aa2906c76167cda3955dc5c736a00787645e81e7a1c39ed"
  },
  "epic_item|Epic Level Handbook|Dragonskin armor": {
-  "gap": "needs primitive: armor item (max Dex and check penalty); needs primitive: energy immunity modifier; needs primitive: flight granted by armor",
+  "gap": "needs primitive: armor item (max Dex and check penalty); needs primitive: flight granted by armor; source: full text unreadable (OCR): the immunity's energy type table",
   "sha256": "58c39f35b227cc8f74ac5f0fd4b13eedf7626348c099915b2123026e42714aee"
  },
  "epic_item|Epic Level Handbook|Dread": {
@@ -135,23 +135,113 @@
   "sha256": "e978b4c4f8f8d4ff7c82009deadf36fe2d68c89e491f831e69468dc46c8e29a7"
  },
  "epic_item|Epic Level Handbook|Elemental immunity (acid)": {
-  "gap": "needs primitive: energy immunity modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Elemental immunity (acid)": {
+    "effects": [
+     {
+      "group": "cx.elemental_immunity_acid.immune.acid",
+      "op": "mod",
+      "stat": "immune.acid",
+      "until": "encounter",
+      "value": 1
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "bfa65c0c33a744faebc1cc2bd21c518ce19325043bcd81f5f2baef98aa166ef3"
  },
  "epic_item|Epic Level Handbook|Elemental immunity (cold)": {
-  "gap": "needs primitive: energy immunity modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Elemental immunity (cold)": {
+    "effects": [
+     {
+      "group": "cx.elemental_immunity_cold.immune.cold",
+      "op": "mod",
+      "stat": "immune.cold",
+      "until": "encounter",
+      "value": 1
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "bfa65c0c33a744faebc1cc2bd21c518ce19325043bcd81f5f2baef98aa166ef3"
  },
  "epic_item|Epic Level Handbook|Elemental immunity (electricity)": {
-  "gap": "needs primitive: energy immunity modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Elemental immunity (electricity)": {
+    "effects": [
+     {
+      "group": "cx.elemental_immunity_electricity.immune.electricity",
+      "op": "mod",
+      "stat": "immune.electricity",
+      "until": "encounter",
+      "value": 1
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "bfa65c0c33a744faebc1cc2bd21c518ce19325043bcd81f5f2baef98aa166ef3"
  },
  "epic_item|Epic Level Handbook|Elemental immunity (fire)": {
-  "gap": "needs primitive: energy immunity modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Elemental immunity (fire)": {
+    "effects": [
+     {
+      "group": "cx.elemental_immunity_fire.immune.fire",
+      "op": "mod",
+      "stat": "immune.fire",
+      "until": "encounter",
+      "value": 1
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "bfa65c0c33a744faebc1cc2bd21c518ce19325043bcd81f5f2baef98aa166ef3"
  },
  "epic_item|Epic Level Handbook|Elemental immunity (sonic)": {
-  "gap": "needs primitive: energy immunity modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Elemental immunity (sonic)": {
+    "effects": [
+     {
+      "group": "cx.elemental_immunity_sonic.immune.sonic",
+      "op": "mod",
+      "stat": "immune.sonic",
+      "until": "encounter",
+      "value": 1
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "bfa65c0c33a744faebc1cc2bd21c518ce19325043bcd81f5f2baef98aa166ef3"
  },
  "epic_item|Epic Level Handbook|Elven greatbow": {
@@ -795,7 +885,53 @@
   "sha256": "def1ede3861b63fad7cb57900f30a20ba867db05c155fded14295df29e83ed93"
  },
  "epic_item|Epic Level Handbook|Universal elemental immunity": {
-  "gap": "needs primitive: energy immunity modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Universal elemental immunity": {
+    "effects": [
+     {
+      "group": "cx.universal_elemental_immunity.immune.acid",
+      "op": "mod",
+      "stat": "immune.acid",
+      "until": "encounter",
+      "value": 1
+     },
+     {
+      "group": "cx.universal_elemental_immunity.immune.cold",
+      "op": "mod",
+      "stat": "immune.cold",
+      "until": "encounter",
+      "value": 1
+     },
+     {
+      "group": "cx.universal_elemental_immunity.immune.electricity",
+      "op": "mod",
+      "stat": "immune.electricity",
+      "until": "encounter",
+      "value": 1
+     },
+     {
+      "group": "cx.universal_elemental_immunity.immune.fire",
+      "op": "mod",
+      "stat": "immune.fire",
+      "until": "encounter",
+      "value": 1
+     },
+     {
+      "group": "cx.universal_elemental_immunity.immune.sonic",
+      "op": "mod",
+      "stat": "immune.sonic",
+      "until": "encounter",
+      "value": 1
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "69fd9609232b53348a44512f040dfe2950073e6627c2c60a13c233729c9f5b60"
  },
  "epic_item|Epic Level Handbook|Universal elemental resistance, major": {
@@ -882,7 +1018,7 @@
   "sha256": "94385ff4acbe04cd8a98fb26be62c722476087b8b7683d56afec269ab66279a8"
  },
  "magic_item|Arms and Equipment Guide|Acidic": {
-  "gap": "needs primitive: damage each round to a creature grappling the wearer; energy immunity modifier",
+  "gap": "needs primitive: damage each round to a creature grappling the wearer (the acid immunity is DAMAGE_RESPONSE immune.acid)",
   "sha256": "43d335201383bda5ac3007850bd3337ef127f0a67d57e8e46f63600361de2ac0"
  },
  "magic_item|Arms and Equipment Guide|Acidic Burst": {
@@ -15026,7 +15162,42 @@
   "sha256": "d76b31122583332cf1a2bac1e84969493fa8bc7bdbb168e928ea718326ea0c57"
  },
  "magic_item|Magic Item Compendium|Energy Immunity": {
-  "gap": "needs primitive: energy immunity modifier",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [
+   "an immediate action: taken on your own turn as the swift action",
+   "kind: the energy type the sheet names: acid, cold, electricity or fire",
+   "dismissed early as a swift action"
+  ],
+  "params": {
+   "kind": "fire"
+  },
+  "pools": {
+   "cx_energy_immunity": {
+    "max": 1,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Energy Immunity": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_energy_immunity": 1
+    },
+    "effects": [
+     {
+      "group": "cx.energy_immunity.immune",
+      "op": "mod",
+      "stat": "immune.$kind",
+      "turns": 10,
+      "until": "end",
+      "value": 1
+     }
+    ],
+    "manual": true,
+    "time": "swift"
+   }
+  },
   "sha256": "5a4453cd2348ecbb2eea165fa2ee1a0f3f32d32ae851507e96c55d8a0bda5767"
  },
  "magic_item|Magic Item Compendium|Energy Surge": {
