@@ -6600,644 +6600,644 @@
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Accessibility": {
    "edition": "gurps4",
    "fields_sha256": "5a271584a99855e2744d0e3af259589430e5201a814a306e5615bbce81f4bff1",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "ba67a985ada2b9cc7dd08886bf9b33b095322ee54043dd68a815df7668ef27e9"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Accurate": {
    "edition": "gurps4",
    "fields_sha256": "4636148ada3a101fa495e2e5935016afa2f8be94f4197da374f01409d6eaf5c6",
-   "gap": "needs primitive: GURPS 4e power enhancement (+5%/level) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: Aim maneuver (Accuracy adds only when aiming)",
    "rule": null,
    "sha256": "4c7679e2776905a4e78f72b395f9d9e461d8b5e17300d1c45f5622be8ab3eb87"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Affects Insubstantial": {
    "edition": "gurps4",
    "fields_sha256": "18618752ca5bfccf950f72a875e2242ecc9176e6c301c0f34152729f1412796f",
-   "gap": "needs primitive: GURPS 4e power enhancement (+20%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power enhancement (+20%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "8f79f0c9f9298c07a505320466265e65c4ba7daf54b93e023a88246ffdc2e11b"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Affects Substantial": {
    "edition": "gurps4",
    "fields_sha256": "0b2278b7335e6339b3c8e735b6ebc43bd7c69865f5be0ddaa0f5f78c62438d14",
-   "gap": "needs primitive: GURPS 4e power enhancement (+40%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power enhancement (+40%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "7bcd2244bb68dfbbb26f7e9038f2ecca68287f6a86ec9a2c89f987cba37d5056"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Always On": {
    "edition": "gurps4",
    "fields_sha256": "5d4dabfcdfeaf5257e049d1572feeedf30fe8e60b4bba0b41de3112c8bf78b13",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "e2bb56acb5751429e121c6d83c33de77e112ca8ae0e94f365eb065362c65e75d"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Area Effect": {
    "edition": "gurps4",
    "fields_sha256": "d9648a779c13a18a58153336f4bbb25a71eae28d5add056ba7e70840df8deda0",
-   "gap": "needs primitive: GURPS 4e power enhancement (+50%/level) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: area attack dodged by diving out (innate attack area)",
    "rule": null,
    "sha256": "ae97e7b119560507da0537526bebfe94f30c365fce50ade9cd3a24714934076d"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Armor Divisor": {
    "edition": "gurps4",
    "fields_sha256": "41f682946847f8494abdff1f3a44f4045d146d9a89e9b73fe245f280e1602898",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: DR bypass (armor divisor divides the target's DR; owner ruling pending)",
    "rule": null,
    "sha256": "f3c4b646fdc91f718cd63dd1181a7512a0b7868e1564a47c3f27e6baba2c2a37"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Armor Divisor#2": {
    "edition": "gurps4",
    "fields_sha256": "dfd0972665ac3072aeba1412c7d48f26c2faee8be7467443b182e6315429d488",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: DR bypass (armor divisor divides the target's DR; owner ruling pending)",
    "rule": null,
    "sha256": "f9894345e9714283fa31829ac0b6ca41fff9c43dbd05cb12c427dc48a04bf37e"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Aura": {
    "edition": "gurps4",
    "fields_sha256": "cbd3cc229aba135473043c180ccadcd885b1d008a0405f1551ffb7a973eb67ec",
-   "gap": "needs primitive: GURPS 4e power enhancement (+80%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: damage aura on contact",
    "rule": null,
    "sha256": "f4862b2fca10710b7424c3634eff3c77befcdcee8dbaa9865af84303cbd6fcd2"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Blood Agent": {
    "edition": "gurps4",
    "fields_sha256": "289de7a5791e6f909db3add966bc20072fbc87d1f578b0bfd12d214a3bc3b6a1",
-   "gap": "needs primitive: GURPS 4e power enhancement (+100%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power enhancement (+100%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "e970ceb0243636b4b16960d3a9a54a34a41a319f3376d2da5e6798591a0587c9"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Blood Agent#2": {
    "edition": "gurps4",
    "fields_sha256": "8db721e124bb6ec731e9a51d9aec6c26d3ab61feab9dfd1c1a37286d9e24b1aa",
-   "gap": "needs primitive: GURPS 4e power limitation (-40%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power limitation (-40%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "e19b1c70880632f3e9b6beedd206ac3a74f087c27b7e0eac15e0a428134a3225"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Bombardment": {
    "edition": "gurps4",
    "fields_sha256": "78a94b5a8b6020ce20c2557fc84feea0ce0e2fa9046599dd09e344a05546b5f4",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "3d3008cbdbc9bd841812f2583e62d55671c2614a684d77021880d041586b7a08"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Breakable": {
    "edition": "gurps4",
    "fields_sha256": "d7b83e9bd7149866df8e3d6bcd99abb78e3f36ed195c9826f092903774b17bec",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "972010dd69ade0c859d11e4e8de4bcd0530a0c7100d70520ce34fee3ba3460d4"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Can Be Stolen": {
    "edition": "gurps4",
    "fields_sha256": "9f3113863542ba0609ac1f6737e0df7665180b451f7d295e9044488fcba5f7b6",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "82c5c86cf548d8a1f86714a194b7764c61fa5f72c9fcf22e86356749fe4429c8"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Cone": {
    "edition": "gurps4",
    "fields_sha256": "d03c67dd2f9dbbff486dfb4b8a3ac3df7b068f56fa657907102e58f2bfdb216e",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: cone attack dodged by diving out (innate attack area)",
    "rule": null,
    "sha256": "74dbd75ec05f261d7b4403c68a233a38392627923edc660a2d53676812be91bb"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Contact Agent": {
    "edition": "gurps4",
    "fields_sha256": "fd6619452323aef0d5224ecb32ae520c490f0ca48afc3245860399b5c49fe77e",
-   "gap": "needs primitive: GURPS 4e power enhancement (+150%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power enhancement (+150%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "55d5cf1a5f84947a4dd12fac63316739055f1aeefc0d65202764ec2a0b19be55"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Contact Agent#2": {
    "edition": "gurps4",
    "fields_sha256": "00c091214a36207db3504c7aa27bcd9625659dc4d16d759ac2678b29fcdf59fe",
-   "gap": "needs primitive: GURPS 4e power limitation (-30%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power limitation (-30%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "a00d1dd56320f9e54bc534cd61131dedbf988725e2154c9fca814caf7e7fc824"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Cosmic": {
    "edition": "gurps4",
    "fields_sha256": "1a3750825dfd5d25240de7a0122ee21b4d234e3113e2c4304a7abcdc73da0bc2",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "c9393e25cf7d1e4ccfdfd43975a0312f969a709edbaeeccc1ee71fbf2f6b3a2c"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Costs Fatigue": {
    "edition": "gurps4",
    "fields_sha256": "8cb5745a57937819442b8e269d3f6ef8ca76705fc4b737f7c7ae86a9717f9f3a",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "source: converted by gurps_power_modifiers (gcs_gurps.apply_power_modifiers)",
    "rule": null,
    "sha256": "052e874c2e28d3345f2821b68cd1c65c2d3fe844c4e6c14bcbcca9c492cfebf1"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Cyclic": {
    "edition": "gurps4",
    "fields_sha256": "39f38135ffed38cb654b42aee3a5086c6996002ee1fd7a07aefee24ff270ccee",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "5987107bbbef6c13473f7ecf51c6b36c23ea1769f8754ffc8454ed715539804a"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Damage Limitations": {
    "edition": "gurps4",
    "fields_sha256": "1e09d74911dcfbcc2fb706689940c4d9a8fa0cb4c46863fab8e4049da7c9eedf",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "d9bf0e4cedad05633fe61f6caec05e67e7a017a9026af242df954cb163a6c384"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Damage Modifiers": {
    "edition": "gurps4",
    "fields_sha256": "acea9fbcddd1e4386e2c02c61f5c8374c43042d2dc0875592f86713deceb7c64",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "a24ac7cda868d12d4124ab2d4bee7d592ac0ad93610d9d2008b4ed40916c2b79"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Delay": {
    "edition": "gurps4",
    "fields_sha256": "1e4e831d7b75dab896013648582506c525f44178cb524c3040b22d067804d766",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "886d70a38da94862783aec44002f41175d32164aef3d4d849ccdbd6c18733065"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Disadvantage": {
    "edition": "gurps4",
    "fields_sha256": "2b90b1740a6b8b56aab7492bed8fa1e618669274ca47322b2677710af560d537",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "4c1968f8100296c21dacc8cb705b4bb5cee285f170dc5aefcab5505ace7d2b97"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Dissipation": {
    "edition": "gurps4",
    "fields_sha256": "53df485433e2b48a192d093c108ef9dbca440095d7aa87e9db2053369bbc2de7",
-   "gap": "needs primitive: GURPS 4e power limitation (-50%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power limitation (-50%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "5645c6bad1b07bb31c5660e7a6457d516d4198b447f002261de6cb424fecee04"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Drifting": {
    "edition": "gurps4",
    "fields_sha256": "f8a3baefcc13ad7eac1d38ede8a2cb044f6d5bd66410219242e228ec4effd66d",
-   "gap": "needs primitive: GURPS 4e power enhancement (+20%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power enhancement (+20%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "89e734567fea1d1613cdd74bcfbc5d7fe59553f306e83961f3241d6ea9be2d53"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Emanation": {
    "edition": "gurps4",
    "fields_sha256": "aba710e83f8c4794f4c78a5ba5a14c38ecaf1a953637844510b0e013d8d5cfb4",
-   "gap": "needs primitive: GURPS 4e power limitation (-20%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: area attack centred on the user (innate attack area)",
    "rule": null,
    "sha256": "65b6c23d9e9e0d5a5d6a2b2e991dd4af1a47dc0671b920068198df775be15324"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Emergencies Only": {
    "edition": "gurps4",
    "fields_sha256": "2509aa8dfecbe72fbd364c484137a23062a93462c704d6b55607d677a24540ed",
-   "gap": "needs primitive: GURPS 4e power limitation (-30%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power limitation (-30%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "ec9647bb783e48caf30069b5e12033c9f286fd8a77b1b76c13e60a2682be5fab"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Extended Duration": {
    "edition": "gurps4",
    "fields_sha256": "fb43c4e493ce55e420e22064aef30965df1f32144eb4783bc9527ccc7bdcbc65",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "35adb66611086a7cd9129bd65f7122545b7827e2e53fc30be61bc8044530c1da"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Follow-Up": {
    "edition": "gurps4",
    "fields_sha256": "c424fe1f4330b7a9dc325132dc761186c6ce930d967f73a7c105a9cab215d9c9",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: follow-up attack carried by another attack",
    "rule": null,
    "sha256": "9ebe5363509ab651fb8cd1c7a265b468a7400fa2630e7f0b8fe535577d634be6"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Guided or Homing": {
    "edition": "gurps4",
    "fields_sha256": "9af7c9221873191c647c822bd27627080c5f335811bcbcf961b8619438996aee",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "b2c22de8973dde9eb56aaa3105522dbfa0add0a7ce65f614cafac0ca9665dc3c"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Hazard": {
    "edition": "gurps4",
    "fields_sha256": "1ac0531b997d94cceea0f15ba21e8ed6b6fba2b387c1acfcd37bc21b83af6b93",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "4900ee199286949f13d0fc7cfb7228e4351543715d03b47deee950738127f393"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Inaccurate": {
    "edition": "gurps4",
    "fields_sha256": "cb8782700fe916fac166aa56891dc1e5c648b78d620accfbfe8d59e8265eb2ea",
-   "gap": "needs primitive: GURPS 4e power limitation (-5%/level) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: Aim maneuver (Accuracy adds only when aiming)",
    "rule": null,
    "sha256": "82039378673494c45ac1b27dfe23d64af092f0810704f6f6cc7f35ebbcf3cfd8"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Increased Range": {
    "edition": "gurps4",
    "fields_sha256": "5c2ffbde71d9cad8e2d0c082b99b86b19e0d96b48fef6d8f88f0215cbb6a1d53",
-   "gap": "needs primitive: GURPS 4e power enhancement (+10%/level) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "source: converted by gurps_power_modifiers (gcs_gurps.apply_power_modifiers)",
    "rule": null,
    "sha256": "eb9f2e646e1694d2b5d87bd2c3c4913fdd00b92d9ed26410e129f17eab586fa8"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Jet": {
    "edition": "gurps4",
    "fields_sha256": "e9811ac1ad39bbbe5829e96ce0b3b14ca48ea2b6f7650c5a7a0bf03487de1891",
-   "gap": "needs primitive: GURPS 4e power enhancement (+0%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: jet attack (range in yards set by damage, parryable)",
    "rule": null,
    "sha256": "0a5772bea38f639e364b56ca732f204877482ac396292b1dede06ad4a4954346"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Limited Use": {
    "edition": "gurps4",
    "fields_sha256": "ea3b2a247b74f156d6d454e5693b52d0b2877e3e3c3db4203b1d8acf667490f9",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: uses per day as a card pool on a GCS trait",
    "rule": null,
    "sha256": "c4527b728e31de5507f33792793f9619af40cba9e9dd0094be786401950dd47e"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Malediction": {
    "edition": "gurps4",
    "fields_sha256": "67567612cd6e27c22bf7c4b1e4b8c8eb7ef6efbc2b3d4f3fa9d02b221ddcd26c",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "387f792c50550ff689cd7948f497550e21a22f66f42729cb26d972743dae82e0"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Melee Attack": {
    "edition": "gurps4",
    "fields_sha256": "0450c2bf77257c73fb31b6e08c8f9854c6c2eb6d91ca6df1a1d23f9cac15ca6b",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "source: converted by gurps_power_modifiers (gcs_gurps.apply_power_modifiers)",
    "rule": null,
    "sha256": "1bf55234ce4bc63b03f0304c63a7e4a9898824bff634fbe2a47c967a37c23b0e"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Mitigator": {
    "edition": "gurps4",
    "fields_sha256": "1fa34383316d1f62d740fcb67bf1c30b4939eb53b2373ad79bae0fdebf2b6cfd",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "6f5591daf8435ea31f81531906e1e3ce632b8f60662bb739c5fad52a56d24aad"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Mobile": {
    "edition": "gurps4",
    "fields_sha256": "2d945f551a204afe14cf771d3e3029149e7c7759a4577bf4fc5f185650217ce7",
-   "gap": "needs primitive: GURPS 4e power enhancement (+40%/level) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power enhancement (+40%/level) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "fb5d777260ad080501c76613f4654b7db0a4a6c119267cb515cbd7e7b0ffcd63"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Nuisance Effect": {
    "edition": "gurps4",
    "fields_sha256": "9b8e550afe3cebe5a34becdc0a71d3de8cd193e7f8a1d2bdff0dfa9b02c05129",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "42624baf6cb7f4e08368d4132f9209e016c0b116f5b2e09dddefa007771f4ae3"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Onset": {
    "edition": "gurps4",
    "fields_sha256": "23f3ab6358bb01d251a51e1774f9e86f325f4229ef4266bcaa1d90c5b084fa47",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "9775612b28ee890773a25a5e30417fbe58d8c4e69097a7aa79e48e4ae935a293"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Overhead": {
    "edition": "gurps4",
    "fields_sha256": "cc55da371bea650dfb7f928eba786edb1359ee80e02150064beef85db099fa67",
-   "gap": "needs primitive: GURPS 4e power enhancement (+30%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power enhancement (+30%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "cb10b8efb55387745be5416393d6a824ae34acaae152fe5f3198c31bb95e1506"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Pact": {
    "edition": "gurps4",
    "fields_sha256": "50e3189c838b20062a67c33e1ee560708109c8771a6472dcf269211c4fbec219",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "13cbfcbe65304d8dc606506ded55f405fd29fc8b0bdcd001fb9c078e69badb35"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Persistent": {
    "edition": "gurps4",
    "fields_sha256": "cec0f14d910a99b4d9b8e8d24afc70e9419a61cd0dd9cfa5318b626546f67d28",
-   "gap": "needs primitive: GURPS 4e power enhancement (+40%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power enhancement (+40%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "697261ccdfcf42cd072e308f8c4cdf577919933a32b79f53a7398cfeedf0c7d3"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Preparation Required": {
    "edition": "gurps4",
    "fields_sha256": "27da8d654ce5f3dedafe43aa433daf42104022da6b5600e55379811a307a4a23",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "18869c038474beee63bbc8df7cb741ad2611fa36342e036d5fa12c754590d3b5"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Ranged": {
    "edition": "gurps4",
    "fields_sha256": "11865091cfeff927efb52fe0245303cd74a5799d30210998d9ba2e04269d63b9",
-   "gap": "needs primitive: GURPS 4e power enhancement (+40%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power enhancement (+40%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "c7e8ef7246cad5d3c837231c3748e135903de6e746ea9dce3bd13d9e59242bfe"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Rapid Fire": {
    "edition": "gurps4",
    "fields_sha256": "f2f677ef2afbc55e7381979a273ccf963ff21958769a3c2651192fddd2f42e01",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: rate of fire (extra hits by margin of success)",
    "rule": null,
    "sha256": "8650df7c3edf28ea477f5068dbd69c22205eb7b174f92a4353cb21da732efbdf"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Reduced Fatigue Cost": {
    "edition": "gurps4",
    "fields_sha256": "125df448183b4926768403655e7b5e1ce75eb3df6d6e179d58f0207f04fdb242",
-   "gap": "needs primitive: GURPS 4e power enhancement (+20%/level) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "source: converted by gurps_power_modifiers (gcs_gurps.apply_power_modifiers)",
    "rule": null,
    "sha256": "4a81cfe1c2788472689df3eacf8c19422ccca5388460b1fb7babe444f2b5cf12"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Reduced Range": {
    "edition": "gurps4",
    "fields_sha256": "4d2a82b3df97899711da892f8badc2e9aab24b743499a90035380be1fdb8b9b6",
-   "gap": "needs primitive: GURPS 4e power limitation (-10%/level) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "source: converted by gurps_power_modifiers (gcs_gurps.apply_power_modifiers)",
    "rule": null,
    "sha256": "36a38eef29c81ef7007c9bb6ad42a4091187ea18f2b0e02bdde459e43a9476be"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Reduced Time": {
    "edition": "gurps4",
    "fields_sha256": "53d899fb1afe76bd9652635438e6afe7769d0e1d09744588e0792b02a3f2ace7",
-   "gap": "needs primitive: GURPS 4e power enhancement (+20%/level) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "source: not allowed on attack powers (halves an activation the engine models as already active)",
    "rule": null,
    "sha256": "f57813224e529f4aba31aa3a8f865f25ba6b6ce2616cc3ca084e6bee024053e1"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Resistible": {
    "edition": "gurps4",
    "fields_sha256": "718b33c558fbcb2cd7e9aafe53d71574b2e8cd3a0235a4ebef27273e44a26034",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: resistance roll against a fixed attribute penalty",
    "rule": null,
    "sha256": "db86aca18b681115ed9a57e903430e5f8e3a2a203e57b4ad6e6a0b9a7b0b537e"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Respiratory Agent": {
    "edition": "gurps4",
    "fields_sha256": "b9019a612b3ce51eee1a40c17fdf484e6fd0d067788def7f59230251064e9e8b",
-   "gap": "needs primitive: GURPS 4e power enhancement (+50%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power enhancement (+50%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "de521325a97a199704b1a77006a82f9c92f28d5bb5ad5704b956e8ef4a318d8f"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Selective Area": {
    "edition": "gurps4",
    "fields_sha256": "4b01d24867e33b80e815c088697e185b7065a0bea852403d60a48f7abdb039b9",
-   "gap": "needs primitive: GURPS 4e power enhancement (+20%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power enhancement (+20%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "8f4f01f39102bc4a472ef2ea6f4c8d341b06f1eefa4b27327bcb8ee1bc47a7e4"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Selectivity": {
    "edition": "gurps4",
    "fields_sha256": "3a7f43cc95af06b459beeb31d8cb134bbd53ef27dacffe00c5b7626fe48722d4",
-   "gap": "needs primitive: GURPS 4e power enhancement (+10%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power enhancement (+10%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "73a6e43e1bf0125700ee109025d6337d5030f709f5c7a9d73e91abf894992d7b"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Sense-Based": {
    "edition": "gurps4",
    "fields_sha256": "43d1104ed1e4f0a833f42113aa4026e006fdd70d29257150dbd79520d0477e34",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "64f7e4ea501620ac5044c880756d8904263477495706754bcb9404c2f5d88f64"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Sense-Based#2": {
    "edition": "gurps4",
    "fields_sha256": "60ae12fbca52faa816d67e14199534dfddda37ea7cdda822da71b4dffbae75cf",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "2d883e19424d1f74028d1c8c14f9fd82bf268c9f503b9e4eb05570c2eaab65b5"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Side Effect": {
    "edition": "gurps4",
    "fields_sha256": "894a5ab2279666c4e56cf30c9a1e39c292bb0c067168a5f730c3a7abbbfcc209",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "e387cc6f8cda791c858cfbde82f7d3f65a41fc124a85d45ff90077b6f231f437"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Symptoms": {
    "edition": "gurps4",
    "fields_sha256": "5ed6ee86dcc9daf24b2f509ef1802240dddf4300e011541e1b4bef7ef06c4f17",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "1e855f2bcb1843dd8d1876c0ba1636474c71cd72a652ffad80947ac3e085fc2d"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Takes Extra Time": {
    "edition": "gurps4",
    "fields_sha256": "9383a30206191f3c58ce8237c21a8d542140d6d43a47656ccbf1956e5684a857",
-   "gap": "needs primitive: GURPS 4e power limitation (-10%/level) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "source: converted by gurps_power_modifiers (gcs_gurps.apply_power_modifiers)",
    "rule": null,
    "sha256": "74e94ebb6f387eea5fc90aed41ebdf922132ce84f3718888b89250a34502cf61"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Takes Recharge": {
    "edition": "gurps4",
    "fields_sha256": "7f1d6940521f412e67467d53887f226271a033e83d004fa99419a58570b549ca",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "source: converted by gurps_power_modifiers (gcs_gurps.apply_power_modifiers)",
    "rule": null,
    "sha256": "0ec7fcc3cbbfc25ef2c3f7767817839e50cb36785af59b7da39aa9f57cc779cb"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Trigger": {
    "edition": "gurps4",
    "fields_sha256": "e0abd55b46af0adec9e6d3954509bd0af616c0b9f5578ae3a98c5659c58586ec",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "7b156272b0a866196b975aa3aaf26688858b782ca3b1216aa647ab4047d13708"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Unconscious Only": {
    "edition": "gurps4",
    "fields_sha256": "beafd37c91e40100a86b237629758def8727c8a6937162d95474cfc50a213522",
-   "gap": "needs primitive: GURPS 4e power limitation (-20%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power limitation (-20%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "797a44cbae53081294c9219b0b0f2b18409d8352447ae01a7c9195aba924202d"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Underwater": {
    "edition": "gurps4",
    "fields_sha256": "5a9f58a02c9af0897f6bf48b1a377b8730af3dea94844598ed46af521d727286",
-   "gap": "needs primitive: GURPS 4e power enhancement (+20%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power enhancement (+20%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "2134301018a39875a4d57852a2a55f2ce69a342bfb97f25373f3366d484717be"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Unique": {
    "edition": "gurps4",
    "fields_sha256": "35ae554558aa55712b99a9bf16ae87374cad47f715db882d2632b6ae4b1f776a",
-   "gap": "needs primitive: GURPS 4e power limitation (-25%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power limitation (-25%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "a1b141131851e34229eb38e76010adc31216596c7227284d0bdf9b068d00e10a"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Unreliable": {
    "edition": "gurps4",
    "fields_sha256": "ab0be02f9ae4ad07f8dda106b6f2da8c78631c3ef64d919ca3f1f6da88fdb13f",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "source: converted by gurps_power_modifiers (gcs_gurps.apply_power_modifiers)",
    "rule": null,
    "sha256": "ba36103c9b1a2ffebfc87840d0104a01830b2c52ba320c80a7a235025b73bbf8"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Untrainable": {
    "edition": "gurps4",
    "fields_sha256": "3b53b4c1f87e538906120fd0744921cc6eaeea6771ff87f3e68b55fcb2e3a985",
-   "gap": "needs primitive: GURPS 4e power limitation (-40%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power limitation (-40%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "7d8739c6660889db2b758c9a5a6528a380e84325c50af69ffd0e0ba69a25fa69"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Variable": {
    "edition": "gurps4",
    "fields_sha256": "53be6cad405c583308724b44f622e8b5a003faddc0264ae8b917ebe13652734a",
-   "gap": "needs primitive: GURPS 4e power enhancement (+5%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power enhancement (+5%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "93f3aac0b02b410a8afd3ef99c78365a8e2cc0154cbe75322f56efd98864ec73"
   },
   "terms_and_affixes|GURPS 4e - Powers|Affects Others": {
    "edition": "gurps4",
    "fields_sha256": "dd87164986a933d455ebcf8db440cdc90bad4d04c40462ead49f1f6c05f84c87",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "603dd7b9c639fc0e246eb4b3f5bef892173a61108ad58ce6ff5c077327d05c60"
   },
   "terms_and_affixes|GURPS 4e - Powers|All-Out": {
    "edition": "gurps4",
    "fields_sha256": "53cca3ed757c19c07119136d0e83bbc6ca42faa95b17947ab7754d4d6ef64651",
-   "gap": "needs primitive: GURPS 4e power limitation (-25%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power limitation (-25%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "5152429e2d981916a6793a72a388cb7fae478e5a838eb0f014f531ffa73575a5"
   },
   "terms_and_affixes|GURPS 4e - Powers|Aspected": {
    "edition": "gurps4",
    "fields_sha256": "75ff31e76a71014c351dd76dea976f03d631014908b45e3df9c898517e15b395",
-   "gap": "needs primitive: GURPS 4e power limitation (-20%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power limitation (-20%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "df7836524dcaefd86e0c08b149c3ad8d270fc9010d714dbc2d7977d08d98c20e"
   },
   "terms_and_affixes|GURPS 4e - Powers|Can Carry Objects": {
    "edition": "gurps4",
    "fields_sha256": "a46b3b4da9986221b48ac30fc5cbb887fae4f5dd759dd4ae1e6bfaa91c16b508",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "fae7ca16c13b182639d32dfb4b7895a7b7408f7048bbc7d7a6628f8c81e4da54"
   },
   "terms_and_affixes|GURPS 4e - Powers|Costs Hit Points": {
    "edition": "gurps4",
    "fields_sha256": "0356f3115e7a448b7de9999bf3bad6f2bc652ba0c7d163761d3a5f610ff04542",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "e7c12bd944b9c8e4dfa6d44b006979203dcd005a554aabaa30d3696ba150d951"
   },
   "terms_and_affixes|GURPS 4e - Powers|Environmental": {
    "edition": "gurps4",
    "fields_sha256": "146296b9d9c5ab7c25ed5ff941bbc7da62373f15ee33585958961a7b63329a5b",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "238be885b62be920e6f4bd3613512aa4f87d25f69f9d074fa11fddaca665f823"
   },
   "terms_and_affixes|GURPS 4e - Powers|Erosive": {
    "edition": "gurps4",
    "fields_sha256": "7ac4b3c2808329d24ef189258cf8cd862edc4369f0b21bb24873213d2f8f7fdb",
-   "gap": "needs primitive: GURPS 4e power enhancement (+10%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power enhancement (+10%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "2c7619ad4c851d75536d97e8bdc8a5384cdb77558c41d13d4fc5c8cdfe184fd0"
   },
   "terms_and_affixes|GURPS 4e - Powers|Fickle": {
    "edition": "gurps4",
    "fields_sha256": "0cf3aca2df10d34a5440f4cf3ca0aebb6fffb2ced8f97ca249a410cd227adbe5",
-   "gap": "needs primitive: GURPS 4e power limitation (-20%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power limitation (-20%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "c0db5d97c5d4cd4988cf4d8764377ee19bb5cb5563df77e929701002a03c8901"
   },
   "terms_and_affixes|GURPS 4e - Powers|Force Field": {
    "edition": "gurps4",
    "fields_sha256": "66fcdce8f26d885b28c868b823879062f1295d5b3c90934941855baf6cf0ea48",
-   "gap": "needs primitive: GURPS 4e power enhancement (+20%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power enhancement (+20%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "b10578a5c4bc31260fb6c0009f0464458ecf827d411621fcf5e0e3791c39ee7f"
   },
   "terms_and_affixes|GURPS 4e - Powers|Game Time": {
    "edition": "gurps4",
    "fields_sha256": "0567a03428cb5441967a61e4948e574a9eb0916d185153c02e7f1049930ab8b6",
-   "gap": "needs primitive: GURPS 4e power enhancement (+0%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power enhancement (+0%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "891a825d3be11195121d665559066d7ec1f5dd23ae3e2a53e50fdfc99efeb192"
   },
   "terms_and_affixes|GURPS 4e - Powers|Glamour": {
    "edition": "gurps4",
    "fields_sha256": "b9f953e9ffb1b808fdd0b34ad6a5c974f84657e74916c73df78e03960f45a49b",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "7e2d06f9905bff7de4a1b8b5a5e663fa4d0eab238d6f7a95270bbb8e7907add4"
   },
   "terms_and_affixes|GURPS 4e - Powers|Greater than one month": {
    "edition": "gurps4",
    "fields_sha256": "dde895c63472bf702789a2e75b8a0076f03d0c8adedaeb4c8f74677e44d63b84",
-   "gap": "needs primitive: GURPS 4e power limitation (-30%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power limitation (-30%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "726de2d9f75fcf67785177ea8ec9decc73f1713189447567e54be7e0e369e1b5"
   },
   "terms_and_affixes|GURPS 4e - Powers|Insubstantial Only": {
    "edition": "gurps4",
    "fields_sha256": "65fc17447dc7100e8fc348e731b8d93d43f755e7106c45c5cd23291f3fcf7f86",
-   "gap": "needs primitive: GURPS 4e power limitation (-30%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power limitation (-30%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "431c2165debfe6d18b6fae08423d9f5d0c5770d08d0ba81619b09ebba795e1a4"
   },
   "terms_and_affixes|GURPS 4e - Powers|Long-Range": {
    "edition": "gurps4",
    "fields_sha256": "7844faab03a806bdff117a9ce76f06a284f9ec42c95f983d5e34bb22aec007cf",
-   "gap": "needs primitive: GURPS 4e power enhancement (+50%/level) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power enhancement (+50%/level) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "11626b4598788235d7f34dc0e541018801cf00d94faa49e8960808bb5eef2059"
   },
   "terms_and_affixes|GURPS 4e - Powers|Maximum Duration": {
    "edition": "gurps4",
    "fields_sha256": "8fa303efb75b2bb8fe86979e21686c3f63a6498f2404d1d2caf42b9c43087ae6",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "7c87e8d27e19966d2a6597849887ebce82752a85b3493e3d99d6dc0b96075aeb"
   },
   "terms_and_affixes|GURPS 4e - Powers|Minimum Duration": {
    "edition": "gurps4",
    "fields_sha256": "fda1086d3665226672e0970c49aad1c189110fe66f0a354e0774824754390b88",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "cba5f42c2020a8bda4033830ee830e89068cbe9381f2b1aeac07791dc9ff4dfc"
   },
   "terms_and_affixes|GURPS 4e - Powers|Once On, Stays On": {
    "edition": "gurps4",
    "fields_sha256": "52a89e107a288a6ca72d73003309d487a290f4cf8b847275a06b1a652e19d6e1",
-   "gap": "needs primitive: GURPS 4e power enhancement (+50%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power enhancement (+50%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "58a247c8fd9b7e031ce720cbaa06e51cdf2848c6ea17bec7ab549520a46ac396"
   },
   "terms_and_affixes|GURPS 4e - Powers|Reflexive": {
    "edition": "gurps4",
    "fields_sha256": "91773a17b46cbfe87f95432bbd4ca156209788bd249f62cd3682b0f3ab4017b1",
-   "gap": "needs primitive: GURPS 4e power enhancement (+40%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power enhancement (+40%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "93ab45fa77fe4a3aa80bb9acf6850329e256d8aa8c4d2c4fd92bf06963300b8d"
   },
   "terms_and_affixes|GURPS 4e - Powers|Ricochet": {
    "edition": "gurps4",
    "fields_sha256": "518f3a4a3b8efdf0b0b1aa80c02eb39c6f63c090429bb9b6d4b2cf70aafe694e",
-   "gap": "needs primitive: GURPS 4e power enhancement (+10%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power enhancement (+10%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "a4c2084dfe2994fb3cd39a7b7b333d1b65d9f0a1723356861356ad62876ee050"
   },
   "terms_and_affixes|GURPS 4e - Powers|Short-Range": {
    "edition": "gurps4",
    "fields_sha256": "a8718ce13f0cd3130fe208b9d67bd32705948f622461476b708bb0403427a8ac",
-   "gap": "needs primitive: GURPS 4e power limitation (-10%/level) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power limitation (-10%/level) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "15cda3493ea381c8df277fbd06e40928c651ecca55c313bacaf99074e9d57e4c"
   },
   "terms_and_affixes|GURPS 4e - Powers|Specific": {
    "edition": "gurps4",
    "fields_sha256": "bd6770e987d1869859d45788cee6c743deb2129d083c6ff158cee4ad61e56420",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "49af13f76882aba98c92905fb648a3b60394616bf9529c8fd25099bf1de01a63"
   },
   "terms_and_affixes|GURPS 4e - Powers|Switchable": {
    "edition": "gurps4",
    "fields_sha256": "328ca0be395533257a568a48f20ee787e27d9cd0b86a2c6fc0deee6a1dea089a",
-   "gap": "needs primitive: GURPS 4e power enhancement (+10%) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power enhancement (+10%) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "01a1688dc57fe88a7a29942263a1c19a4863dab92ab4874f85069c4c9824e45c"
   },
   "terms_and_affixes|GURPS 4e - Powers|Terminal Condition": {
    "edition": "gurps4",
    "fields_sha256": "48ecda2853b92777077547076b43466bf5b8759dab195117c37600d06727e1d4",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "7c191372da82b26d53b8e93b2f7d7d2ff9063410dd0cf77bdec2d0f73072054d"
   },
   "terms_and_affixes|GURPS 4e - Powers|Time-Spanning": {
    "edition": "gurps4",
    "fields_sha256": "6feee1d933515fd8dd7a39ff6079922abceb293c58ac1a3d005ca1fd0eb78657",
-   "gap": "needs primitive: GURPS 4e power modifier (Variable) on an advantage's point cost (the engine has no advantage builder)",
+   "gap": "needs primitive: GURPS 4e power modifier (Variable) not among the modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)",
    "rule": null,
    "sha256": "b3fc6eb7239cb4779f08c1e55ae35ed3f4fa9da96553ca28d30166e047f34cb1"
   },

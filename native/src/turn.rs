@@ -273,6 +273,8 @@ const UNIT_KEYS: &[&str] = &[
     "ongoing",
     // abilities.Turn.afflict: damage-over-time records.
     "dots",
+    // abilities.Turn.fire: a multi-second casting in progress.
+    "casting",
     // abilities.Turn.entangle: the entangled condition or a grapple by an effect.
     "entangled",
     // abilities.sync_con_hp: the HP offset an active Constitution change applied.
@@ -341,7 +343,7 @@ const PROFILE_KEYS: &[&str] = &[
 /// dependency that no turn reads.
 const RULE_KEYS: &[&str] = &[
     "time", "effects", "manual", "verbal", "cost", "provokes", "needs_sight", "full_round", "cooldown",
-    "recharge",
+    "recharge", "seconds", "ready_time",
     "prepared", "adaptive_use", "deflect", "fatigue", "forms", "free", "held", "holding", "lock_prepared",
     "max_current_hp", "melee_attack_action", "melee_trigger", "opening", "opportunity_exemption",
     "ranged_trigger", "requires_effect", "requires_free", "spoken_command", "stance_change",
@@ -2548,6 +2550,20 @@ impl Turn {
             if !rule.get("prepared").map_or(true, Value::is_boolean) {
                 return unsupported(format!("prepared on {name}"));
             }
+            if rule.get("ready_time").is_some() && rule.get("seconds").is_none() {
+                return unsupported(format!("multi-second casting on {name}"));
+            }
+            // abilities.validate_seconds: a main action of 2 to 3600 seconds.
+            if let Some(n) = rule.get("seconds") {
+                let ok = is_int(n)
+                    && n.as_i64().is_some_and(|n| (2..=3600).contains(&n))
+                    && rule.get("time") == Some(&json!("main"))
+                    && !rule.get("full_round").is_some_and(truthy)
+                    && rule.get("ready_time").map_or(true, Value::is_boolean);
+                if !ok {
+                    return unsupported(format!("multi-second casting on {name}"));
+                }
+            }
             if !rule.get("time").and_then(Value::as_str).is_some_and(|t| RULE_TIMES.contains(&t)) {
                 return unsupported(format!("rule timing on {name}"));
             }
@@ -2863,6 +2879,19 @@ impl Turn {
             });
             if !ok {
                 return unsupported("grapple hold");
+            }
+        }
+        // abilities.Turn.fire: a multi-second casting in progress.
+        if let Some(c) = u.get("casting") {
+            let ok = c.as_object().is_some_and(|c| {
+                c.keys().all(|k| matches!(k.as_str(), "rule" | "left" | "hp" | "turn" | "distracted"))
+                    && c.get("rule").is_some_and(Value::is_string)
+                    && c.get("left").is_some_and(|n| is_int(n) && n.as_i64().is_some_and(|n| n >= 1))
+                    && ["hp", "turn"].iter().all(|k| c.get(*k).is_some_and(is_int))
+                    && c.get("distracted").map_or(true, |d| d == &json!(true))
+            });
+            if !ok {
+                return unsupported("casting record");
             }
         }
         // Damage over time (abilities.Turn.afflict): source, group, value,
@@ -4318,6 +4347,9 @@ impl Turn {
             causes.dedup();
             self.event(json!({"actor": i, "turn_suppression": causes}));
         }
+        if skipped && self.s["units"][i].get("casting").is_some() {
+            self.casting_lost(i, "turn lost");
+        }
         // Combat Expertise and Power Attack declarations.
         let bab = self.sheets[i]["card"]["bab"].as_i64().unwrap_or(0);
         let expertise = integer(plan.get("expertise").unwrap_or(&json!(0)), 0, 5_i64.min(bab.max(0)))?;
@@ -4504,6 +4536,10 @@ impl Turn {
                     return reject("recovery requires a main action");
                 }
                 self.s["units"][i]["spent"] = json!([]);
+            }
+            let unfinished = self.s["units"][i].get("casting").is_some_and(|c| c["turn"] != self.s["units"][i]["turns"]);
+            if unfinished {
+                self.casting_lost(i, "no concentration");
             }
             self.fire(i, "end", None)?;
         }
@@ -6468,6 +6504,66 @@ impl Turn {
     }
 
     /// abilities.Turn.fire for one window.
+    /// abilities.Turn.casting_lost.
+    fn casting_lost(&mut self, i: usize, reason: &str) {
+        let casting = self.s["units"][i].as_object_mut().and_then(|u| u.remove("casting")).unwrap_or(Value::Null);
+        self.event(json!({"actor": i, "casting_lost": casting["rule"], "reason": reason}));
+    }
+
+    /// abilities.Turn.concentrate: the main action of a caster in the middle
+    /// of a multi-second casting. Ok(Some(None)) when the main action is
+    /// spent, Ok(Some(Some(rule))) when the casting completes, Ok(None) when
+    /// another declared action aborted it.
+    fn concentrate(&mut self, i: usize, chosen: &Option<Value>) -> R<Option<Option<String>>> {
+        let name = py_str(&self.s["units"][i]["casting"]["rule"]);
+        if chosen.as_ref().is_some_and(|c| c != &json!(name)) {
+            self.casting_lost(i, "aborted");
+            return Ok(None);
+        }
+        let distracted = self.s["units"][i]["casting"]
+            .as_object_mut()
+            .and_then(|c| c.remove("distracted"))
+            .is_some_and(|d| d == json!(true));
+        let hp = self.ni(i, "hp");
+        let ready = self.rule(i, &name).get("ready_time") == Some(&json!(true));
+        if (distracted || hp < self.s["units"][i]["casting"]["hp"].as_i64().unwrap_or(0)) && !ready {
+            let attrs = &self.sheets[i]["card"]["native_attributes"];
+            let will = match attrs.get("will") {
+                None => attrs.get("iq"),
+                found => found,
+            };
+            let Some(will) = will.filter(|v| is_int(v)).and_then(Value::as_i64) else {
+                return reject("concentration needs the caster's Will");
+            };
+            let target = will - 3;
+            let rolls = [self.die(6)?, self.die(6)?, self.die(6)?];
+            let kept = gurps_success(rolls.iter().sum(), target).0;
+            self.event(json!({"actor": i, "concentration_roll": name, "will": target, "rolls": rolls, "kept": kept}));
+            if !kept {
+                self.casting_lost(i, "concentration");
+                return Ok(Some(None));
+            }
+        }
+        let turns = self.s["units"][i]["turns"].clone();
+        let casting = &mut self.s["units"][i]["casting"];
+        let left = casting["left"].as_i64().unwrap_or(1) - 1;
+        casting["left"] = json!(left);
+        casting["hp"] = json!(hp);
+        casting["turn"] = turns;
+        if left > 0 {
+            self.event(json!({"actor": i, "concentrating": name, "left": left}));
+            return Ok(Some(None));
+        }
+        if let Some(u) = self.s["units"][i].as_object_mut() {
+            u.remove("casting");
+        }
+        if let Some(reason) = self.eligible(i, &name, true)? {
+            self.event(json!({"actor": i, "casting_lost": name, "reason": reason}));
+            return Ok(Some(None));
+        }
+        Ok(Some(Some(name)))
+    }
+
     fn fire(&mut self, k: usize, window: &str, chosen: Option<Value>) -> R<bool> {
         // roster.Turn.fire: a Ready declared this turn takes the main action.
         if k == self.i && window == "main" {
@@ -6475,6 +6571,18 @@ impl Turn {
                 self.s["held"][self.ids[k].clone()] = declaration.clone();
                 self.event(json!({"actor": k, "ready": declaration}));
                 return Ok(true);
+            }
+        }
+        let mut chosen = chosen;
+        let mut completing = false;
+        if window == "main" && k == self.i && self.s["units"][k].get("casting").is_some() {
+            match self.concentrate(k, &chosen)? {
+                Some(None) => return Ok(true),
+                Some(Some(name)) => {
+                    chosen = Some(json!(name));
+                    completing = true;
+                }
+                None => {}
             }
         }
         let mut entries = Vec::new();
@@ -6557,6 +6665,15 @@ impl Turn {
         }
         if !self.before_action(k, window, &name)? {
             return Ok(false);
+        }
+        // abilities.Turn.fire: the first second of a multi-second casting.
+        let seconds = self.rule(k, &name).get("seconds").and_then(Value::as_i64).unwrap_or(1);
+        if window == "main" && k == self.i && seconds > 1 && !completing {
+            let hp = self.ni(k, "hp");
+            let turns = self.s["units"][k]["turns"].clone();
+            self.s["units"][k]["casting"] = json!({"rule": name, "left": seconds - 1, "hp": hp, "turn": turns});
+            self.event(json!({"actor": k, "casting": name, "seconds": seconds, "left": seconds - 1}));
+            return Ok(true);
         }
         if let Some(group) = self.selected_purge_group(k, &name) {
             let held = self.s["units"][k]["mods"].as_array().is_some_and(|ms| ms.iter().any(|m| m["group"] == json!(group)));
@@ -9185,6 +9302,11 @@ impl Turn {
         let reply = self.window.get("reply").cloned().filter(|r| !r.is_null());
         self.window = old_window;
         self.event(Value::Object(x.clone()));
+        if x.get("defense_rolled") == Some(&json!(true)) {
+            if let Some(c) = self.s["units"][j].get_mut("casting") {
+                c["distracted"] = json!(true);
+            }
+        }
         self.struck(i, j, &x, e);
         if self.adaptive[j] {
             let incoming = self.s["units"][j].get("incoming").and_then(Value::as_i64).unwrap_or(0);

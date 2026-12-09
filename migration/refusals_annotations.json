@@ -287,6 +287,12 @@
    "match": "^quick_contest\\ record(?:\\ on\\ \\{name\\})?$",
    "scope": "input guard",
    "reference": "Shapes abilities.py validation rejects before a fight: validate_quick_contest (abilities.py:838-843: only op, target other, an integer skill, modifier and resist_modifier, a resisting attribute from RESIST, and an effect list). A subject without the resisting attribute is a rule outcome, not this class: both engines reject 'quick contest needs the subject's <attribute>'."
+  },
+  {
+   "id": "multi-second-casting-shapes",
+   "match": "^(?:multi\\-second\\ casting\\ on\\ \\{name\\}|casting\\ record)$",
+   "scope": "input guard",
+   "reference": "Shapes abilities.py validation rejects before a fight: validate_seconds (a main-action rule of 2 to 3600 seconds, not full_round, an optional boolean ready_time, which needs seconds), and the unit's casting record that abilities.Turn.fire writes (rule name, seconds left >= 1, hp, turn, optional distracted flag). A caster without Will or IQ owing a concentration roll is a rule outcome, not this class: both engines reject 'concentration needs the caster's Will'."
   }
  ]
 }

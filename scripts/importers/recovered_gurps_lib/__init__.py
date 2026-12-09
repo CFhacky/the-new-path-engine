@@ -313,7 +313,9 @@ def spell(row):
         if not 1 <= lo <= hi <= 10:
             raise Unsupported("source: energy range implausible", f"{lo}-{hi}")
         if cast and not any(cast.casefold().startswith(q.casefold()) for q in QUICK_CAST):
-            raise Unsupported("needs primitive: multi-second casting", cast.rstrip("."))
+            # A fixed multi-second casting is in the engine (rule "seconds");
+            # this parser has no jet or missile row that needs it yet.
+            raise Unsupported(translate.casting_gap(cast.casefold()), cast.rstrip("."))
         word = (dmg[4] or "").casefold()
         explicit = re.search(r"\bdoes (crushing|impaling|cutting) damage\b", text, re.I)
         if word in PHYSICAL_WORDS or explicit:
@@ -364,13 +366,13 @@ def spell(row):
     if re.search(r"\bfor (?:every|each) point of (?:increase|reduction)\b", cost):
         raise Unsupported("needs primitive: GURPS sense or attribute modifier")
     if cast and re.search(r"\b(minute|hour|day|week)s?\b", cast, re.I):
-        raise Unsupported("needs primitive: casting longer than a fight turn", cast.rstrip("."))
+        raise Unsupported(translate.casting_gap(cast.casefold()), cast.rstrip("."))
     if resist:
         # The quick contest is in the engine: the tag names what the row
         # still needs (codex_gurps3e_lib/translate.resisted_gap).
         raise Unsupported(translate.resisted_gap(row.get("name"), f), resist)
     if cls == "Area":
-        raise Unsupported("needs primitive: area spell effect")
+        raise Unsupported(translate.AREA_GAP)
     if not cls:
         raise Unsupported("source: no spell class")
     raise Unsupported("source: effect only in description", f"{cls} spell, no damage or modifier formula")

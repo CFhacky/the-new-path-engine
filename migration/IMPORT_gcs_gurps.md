@@ -78,7 +78,9 @@ The hybrid engine also needs d20 values: AC, touch AC, initiative, saves and an 
 | gurps_creature | 472 | 0 | 20 |
 | total | 2,082 | 0 | 554 |
 
-The converted traits are Combat Reflexes, Enhanced Time Sense (GCS gives it +1 to all active defenses), Innate Attack, Claws, Striker, Spines and Weak Bite. The spells are the GURPS Magic missile and jet spells that GCS gives a weapon: Fireball, Lightning, Stone Missile, Ice Sphere, Ice Dagger, Acid Ball, Create Fire, Flame Jet, Water Jet, Steam Jet, Acid Jet and Rain of Acid. The gear is the Low-Tech melee, thrown and missile weapons. The creatures are the Dungeon Fantasy Monsters 1 rows.
+The converted traits are Combat Reflexes, Enhanced Time Sense (GCS gives it +1 to all active defenses), Innate Attack, Claws, Striker, Spines and Weak Bite. The spells are the GURPS Magic missile and jet spells that GCS gives a weapon: Fireball, Lightning, Stone Missile, Ice Sphere, Ice Dagger, Acid Ball, Create Fire, Flame Jet, Water Jet, Steam Jet, Acid Jet and Rain of Acid. Spells with a fixed multi-second casting time carry `seconds` (multi-second casting, see CODEX_gurps3e.md); a time such as `1-5 sec` is a named gap.
+
+**Power modifiers.** `compile_trait(..., modifiers=[...])` applies GURPS 4e power modifiers to an Innate Attack (`apply_power_modifiers`): Takes Extra Time (`seconds` = 2^(L-1)+1 with `ready_time`), Increased Range and Reduced Range (`max_range`), Costs Fatigue and Reduced Fatigue Cost (`fatigue`), Takes Recharge (`cooldown`), Unreliable (`native_check` at activation 5/8/11/14) and Melee Attack (reach C or 1, no range). The Codex terms_and_affixes rows for those 8 modifiers convert through `gurps_power_modifiers` (sha256 receipts only). Armor Divisor stays a gap: `needs primitive: DR bypass (...; owner ruling pending)`. Accurate, Area Effect, Cone, Jet, Aura, Emanation, Rapid Fire, Follow-Up, Limited Use, Reduced Time and Resistible are named gaps (`POWER_MODIFIER_GAPS`). The gear is the Low-Tech melee, thrown and missile weapons. The creatures are the Dungeon Fantasy Monsters 1 rows.
 
 Top gap reasons (`python scripts/importers/gcs_gurps.py --markdown` prints the full table):
 
@@ -93,7 +95,6 @@ Top gap reasons (`python scripts/importers/gcs_gurps.py --markdown` prints the f
 | needs primitive: DR against one damage type | 14 |
 | needs primitive: sense or check modifier | 10 |
 | source: GCS statblock is from another book | 10 |
-| needs primitive: multi-second casting (2 sec) | 7 |
 | needs primitive: knockback-only damage | 3 |
 
 What the counts mean:
