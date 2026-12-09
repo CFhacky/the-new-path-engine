@@ -2688,6 +2688,33 @@
    "psychometabolism"
   ]
  },
+ "power|Complete Psionic|Mighty Spring": {
+  "omits": [
+   "the +10 applies to every Jump check that round (the text: one Jump check)"
+  ],
+  "params": [],
+  "rule": {
+   "cost": {
+    "pp": 1
+   },
+   "effects": [
+    {
+     "group": "mighty_spring.jump",
+     "op": "mod",
+     "stat": "skill.jump",
+     "until": "start",
+     "value": 10
+    }
+   ],
+   "manual": true,
+   "time": "swift"
+  },
+  "sha256": "039abce6d93facd0b0a750e69de196fbe98272e1282b2dfb4ad18aec53e5352b",
+  "spell_level": 1,
+  "tags": [
+   "psychokinesis"
+  ]
+ },
  "power|Complete Psionic|Realized Potential": {
   "omits": [
    "+2 on skill checks"

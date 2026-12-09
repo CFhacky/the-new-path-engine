@@ -1,10 +1,12 @@
 """Codex converter for rows whose text was recovered from the OCR'd sourcebooks.
 
-Scope: only rows of the private Codex export marked ``"text_source":
+Scope: rows of the private Codex export marked ``"text_source":
 "recovered"`` (rows that had no text before the recovery merge), in six
 families. Rows that already had text are converted by other modules; a
 recovered row whose (family, book, name) is shared with such a row is left to
-them and kept out of the table.
+them and kept out of the table. One exception: the texted prestige_class rows
+of the Dragon Magazine Prestige Class Compendium, which no other converter
+reads, are carded here too (texted_rows), from their Markdown level table.
 
 * ``ad2e_monster`` (AD&D 2e Planescape appendices). The harvested fields go
   through the engine's own AD&D 2e intake (scripts/conversion.py compile_row,
@@ -36,6 +38,8 @@ them and kept out of the table.
   from the OCR'd level table under the class's own heading and kept only when
   at least three rows fit one PH progression per column (progression() gives
   the values at a level). Class features and spellcasting are not carded.
+  A texted compendium row's Markdown table ("| 1st | +1 | +2 | +0 | +0 |")
+  is read the same way (markdown_progression).
 * ``teatd_realm``: no row compiles; each gets its gap.
 
 The Codex text is private. The committed table (data/codex_recovered_other/
@@ -715,6 +719,56 @@ def prestige_progression(name, f, full, names):
                 omitted=omitted)
 
 
+DRAGON_BOOK = "Dragon Magazine Prestige Class Compendium (Issues 274-353)"
+MARKDOWN_HEAD = re.compile(r"^\|\s*Level\s*\|[^|]*Attack[^|]*\|\s*Fort[^|]*\|\s*Ref[^|]*\|"
+                           r"\s*Will[^|]*\|", re.I)
+MARKDOWN_ROW = re.compile(r"^\|\s*(\d{1,2})(?:st|nd|rd|th)?\s*\|\s*([+-]?\d{1,2})\s*\|"
+                          r"\s*([+-]?\d{1,2})\s*\|\s*([+-]?\d{1,2})\s*\|\s*([+-]?\d{1,2})\s*\|")
+MARKDOWN_SKILL = re.compile(r"Skill Points at Each (?:Additional )?Level:\s*(\d+)\s*\+\s*Int")
+
+
+def markdown_progression(name, f, full):
+    """The class chassis read from a texted row's Markdown level table (the
+    first table whose header names Level, base attack and the three saves),
+    or Unsupported. Every table row must read, its levels must run 1, 2, 3...
+    and each column must fit exactly one PH progression."""
+    hd = re.fullmatch(r"d(\d+)", (f.get("hit_die") or "").strip())
+    if not hd or int(hd[1]) not in HIT_DICE:
+        raise Unsupported("source: hit die depends on the character's base class"
+                          if "/" in (f.get("hit_die") or "") else "source: no single hit die")
+    lines = (full or "").splitlines()
+    head = next((i for i, line in enumerate(lines) if MARKDOWN_HEAD.match(line)), None)
+    if head is None:
+        raise Unsupported("source: no level table in the text")
+    rows = []
+    for line in lines[head + 1:]:
+        if not line.startswith("|"):
+            break
+        if re.fullmatch(r"\|[\s|:-]+", line.strip()):
+            continue
+        m = MARKDOWN_ROW.match(line)
+        if not m:
+            raise Unsupported("source: level table row unreadable")
+        rows.append((int(m[1]), [int(v) for v in m.groups()[1:]]))
+    if [level for level, _ in rows] != list(range(1, len(rows) + 1)) or len(rows) < 3:
+        raise Unsupported("source: level table rows do not run 1, 2, 3 ... (three or more)")
+    kinds = []
+    for column, choices in ((0, BAB_KINDS), (1, SAVE_KINDS), (2, SAVE_KINDS), (3, SAVE_KINDS)):
+        rate = class_bab if column == 0 else class_save
+        fits = [k for k in choices if all(rate(k, level) == v[column] for level, v in rows)]
+        if not fits:
+            raise Unsupported("needs primitive: nonstandard base attack or save progression "
+                              "(the table fits no PH progression)")
+        kinds.append(fits[0])
+    skill = MARKDOWN_SKILL.search(full or "")
+    omitted = list(PRESTIGE_OMITTED)
+    if not skill:
+        omitted.append("skill points per level (not stated in the text)")
+    return dict(hit_die=int(hd[1]), bab=kinds[0], fort=kinds[1], ref=kinds[2], will=kinds[3],
+                skill_points=int(skill[1]) if skill else None, levels=len(rows),
+                omitted=omitted)
+
+
 def validate_progression(rule):
     if (rule.get("hit_die") not in HIT_DICE or rule.get("bab") not in BAB_KINDS
             or any(rule.get(k) not in SAVE_KINDS for k in ("fort", "ref", "will"))
@@ -765,6 +819,10 @@ def convert(row, prestige_names=(), repair=None):
                 entry.update(kind=kind, rule=patch)
             else:
                 raise Unsupported(gurps_modifier_gap(row["name"], f))
+        elif family == "prestige_class" and row.get("text_source") != "recovered":
+            rule = markdown_progression(row["name"], f, full)
+            validate_progression(rule)
+            entry.update(kind="class_progression", rule=rule)
         elif family == "prestige_class":
             names = set(prestige_names) | {row["name"]}
             try:
@@ -822,6 +880,21 @@ def recovered_rows(path):
     return out, shared
 
 
+def texted_rows(path):
+    """(table key, row) for every texted prestige_class row of the Dragon
+    Magazine compendium that has text: rows no other converter reads."""
+    rule_sources = _scripts("rule_sources")
+    seen, out = Counter(), []
+    for r in rule_sources.exported(path):
+        if (r.get("fam") != "prestige_class" or r.get("text_source") == "recovered"
+                or r.get("book") != DRAGON_BOOK or not r.get("full")):
+            continue
+        base = row_key(r["fam"], r.get("book"), r["name"])
+        seen[base] += 1
+        out.append((base if seen[base] == 1 else f"{base}#{seen[base]}", r))
+    return out
+
+
 REPAIR_FOLDERS = ("_text/Dragon Magazine", "_md")
 
 
@@ -870,6 +943,7 @@ def build(path):
     names = context(path)
     repairs = _source_repair.load(NAME)
     table = {key: convert(row, names, repairs.get(key)) for key, row in rows}
+    table.update((key, convert(row, names)) for key, row in texted_rows(path))
     taken = set()
     for key, entry in table.items():
         if entry.get("kind") == "creature":
@@ -895,6 +969,7 @@ def check(path):
     """[(key, problem)] where the export and the committed table disagree."""
     problems = []
     rows, _ = recovered_rows(path)
+    rows += texted_rows(path)
     table = table_cache()
     seen = set()
     for key, row in rows:
@@ -1060,7 +1135,7 @@ def summary():
 
 def markdown():
     counts, gaps = summary()
-    lines = ["| Family | Recovered rows | Converted | Gap |", "|---|---:|---:|---:|"]
+    lines = ["| Family | Rows | Converted | Gap |", "|---|---:|---:|---:|"]
     for family in FAMILIES:
         c = counts.get(family, Counter())
         lines.append(f"| {family} | {c['rows']} | {c['converted']} | {c['gap']} |")

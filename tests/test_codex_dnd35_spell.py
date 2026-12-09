@@ -151,6 +151,33 @@ class Table(unittest.TestCase):
         self.assertEqual(c.result(c.by_name()[c.key("Curse Of Ill Fortune, Mass")][0])[1],
                          "needs primitive: one save or SR roll for several effects")
 
+    def test_mass_ability_buffs_and_created_skeletons(self):
+        for name, stat in (("Bull's Strength, Mass", "str"), ("Cat's Grace, Mass", "dex"),
+                           ("Eagle's Splendor, Mass", "cha"), ("Fox's Cunning, Mass", "int"),
+                           ("Owl's Wisdom, Mass", "wis")):
+            rule, receipt = c.compile_entry(name, 11, spell_level=6, concentration=14,
+                                            cost={"slot6": 1})
+            e, = rule["effects"]
+            self.assertEqual((e["stat"], e["value"], e["bonus"], e["turns"]),
+                             (stat, 4, "enhancement", 110))
+            self.assertNotIn("target", e)
+            self.assertTrue(any("other subjects" in o for o in receipt["omitted"]))
+        rule, _ = c.compile_entry("Surefoot", 3, spell_level=1, concentration=6,
+                                  cost={"slot1": 1})
+        self.assertEqual(sorted(e["stat"] for e in rule["effects"]),
+                         ["skill.balance", "skill.climb", "skill.jump", "skill.tumble"])
+        rule, _ = c.compile_entry("Primal Speed", 11, spell_level=4, concentration=14,
+                                  cost={"slot4": 1})
+        self.assertEqual([(e["stat"], e["value"], e["bonus"], e["turns"]) for e in rule["effects"]],
+                         [("ref", 5, "resistance", 14400)])
+        rule, receipt = c.compile_entry("Skeletal Guard", 15, spell_level=8, concentration=18,
+                                        cost={"slot8": 1})
+        self.assertEqual((rule["effects"][0]["count"], rule["effects"][0]["duration"]),
+                         (15, 100000))
+        self.assertIn("15 creatures the encounter declares", receipt["scope"])
+        self.assertTrue(c.result(c.by_name()[c.key("Power Word Nauseate")][0])[1].startswith(
+            "needs primitive: effect gated by the target's current hit points"))
+
     def test_gaps_are_named(self):
         gaps = Counter(c.result(k)[1] for k in c.table() if c.result(k)[0] == "gap")
         self.assertNotIn(None, gaps)
@@ -213,9 +240,14 @@ class Table(unittest.TestCase):
         self.assertEqual(matched, len(c.table()))
 
 
-def duel(sheet, seed, label, receipt):
+def duel(sheet, seed, label, receipt, scores=False):
     report = characters.compile_files([sheet])
     assert report["ready"], report["errors"]
+    if scores:
+        # An ability-score buff (Bull's Strength, Mass) needs the caster's
+        # base score (abilities.check_ability_mod); the evoker control card
+        # omits its scores, so the fixture gives it some.
+        report["card"]["attributes"] = dict(str=10, dex=14, con=12, int=17, wis=12, cha=8)
     report.setdefault("castings", {})[label] = c.casting(receipt)
     hob = characters.compile_files([CONTROLS / "hobgoblin-warrior.json"])
     # The SRD hobgoblin's scores: an entanglement's Dexterity penalty needs a
@@ -332,7 +364,10 @@ class KernelParity(unittest.TestCase):
                     continue
                 for seed in range(2):
                     with self.subTest(row=k, seed=seed):
-                        log = self.same_turn(duel(tmp, seed, label, receipt), {"main": label}
+                        scores = any(e.get("stat") in ("str", "dex", "con", "int", "wis", "cha")
+                                     for e in rule["effects"])
+                        log = self.same_turn(duel(tmp, seed, label, receipt, scores),
+                                             {"main": label}
                                              if rule["time"] == "main" else {"swift": label})
                         self.assertTrue(any(e.get("ability") == label for e in log["events"]),
                                         (k, log["events"][:5]))

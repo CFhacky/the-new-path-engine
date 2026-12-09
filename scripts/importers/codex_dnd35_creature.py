@@ -52,6 +52,15 @@ FAMILIES = ("creature", "epic_monster")
 DATA = Path(__file__).resolve().parent / "data" / "codex_dnd35_creature"
 RULES = DATA / "rules.json"
 GAPS = DATA / "gaps.json"
+# Hand-reviewed gap reasons for rows no repair can convert: header or
+# template fragments the Codex split as creatures, rows that need an engine
+# primitive. {row key: {"sha256": row text digest, "gap": reason}}; an entry
+# applies only while the row's text still hashes to it.
+HAND_GAPS = DATA / "hand_gaps.json"
+# Hand corrections (a clean reading of a damaged block, made by hand against
+# the row's other scans and the book's PDF) live in the private repair store
+# beside the found scans; their source names begins with this.
+HAND = "hand correction"
 SOURCE = "private Codex export (private/codex-build/engine_data.json)"
 DEFENSE = 0
 Unsupported = lib.Unsupported
@@ -247,7 +256,12 @@ def convert_row(row, repair=None):
     full = row.get("full")
     parsed, gap = _parse_text(full, row["name"])
     receipt = None
-    if (parsed is None and gap.startswith("source:") or parsed is not None and _damaged(parsed[0]))             and _source_repair.applies(repair, full):
+    # A found scan replaces only text that failed on a source defect; a hand
+    # correction (a reviewed reading of a misprinted entry) replaces any
+    # failure.
+    hand = bool(repair) and repair.get("source", "").startswith(HAND)
+    if (parsed is None and (gap.startswith("source:") or hand)
+            or parsed is not None and _damaged(parsed[0])) and _source_repair.applies(repair, full):
         fixed, _ = _parse_text(repair["text"], row["name"])
         if fixed is not None and not _damaged(fixed[0]):
             parsed, receipt = fixed, _source_repair.receipt(repair)
@@ -348,17 +362,27 @@ def find_repair(row):
     return None
 
 
+@lru_cache(maxsize=1)
+def hand_gaps():
+    """{row key: {"sha256", "gap"}} of hand-reviewed gap reasons."""
+    if not HAND_GAPS.exists():
+        return {}
+    return json.loads(HAND_GAPS.read_text(encoding="utf8"))
+
+
 def repair(export):
-    """Find clean sourcebook text for every source-gapped row; write the private store."""
+    """Find clean sourcebook text for every source-gapped row; write the private
+    store. Hand corrections already in the store are kept."""
     rule_sources = _scripts("rule_sources")
-    found = {}
+    found = {k: v for k, v in _source_repair.load(NAME).items()
+             if v.get("source", "").startswith(HAND)}
     for key, row in _keyed(rule_sources.exported(export)):
         if _d35e_has(row["fam"], row.get("book"), row["name"]):
             continue
         parsed, gap = _parse_text(row.get("full"), row["name"])
         if parsed is not None and not _damaged(parsed[0]):
             continue
-        if parsed is None and not gap.startswith("source:"):
+        if parsed is None and not gap.startswith("source:") or key in found:
             continue
         item = find_repair(row)
         if item:
@@ -378,6 +402,9 @@ def build(export):
         if entry is not None:
             rules[key] = entry
             continue
+        hand = hand_gaps().get(key)
+        if hand and hand["sha256"] == digest(row.get("full") or ""):
+            gap = hand["gap"]
         missing[key] = gap
     # Every committed card must compile as a sheet.
     _write(rules, missing)
@@ -398,6 +425,7 @@ def _write(rules, missing):
                     + "\n", encoding="utf8")
     table.cache_clear()
     gaps.cache_clear()
+    hand_gaps.cache_clear()
     _partial.cache_clear()
     creature_names.cache_clear()
 
