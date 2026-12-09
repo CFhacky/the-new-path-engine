@@ -169,9 +169,15 @@ fn reply(line: &str) -> String {
             return text;
         }
     }
-    dispatch(line, v)
+    let text = dispatch(line, v)
         .unwrap_or_else(|error| json!({"error":error}))
-        .to_string()
+        .to_string();
+    // turn::INFINITE is an event's infinite distance: Python's json writes
+    // and reads float("inf") as the bare word.
+    if text.contains(turn::INFINITE) {
+        return text.replace(&format!("\"{}\"", turn::INFINITE), "Infinity");
+    }
+    text
 }
 /// The kernel's request loop (the `new-path-kernel` executable).
 pub fn serve() -> io::Result<()> {

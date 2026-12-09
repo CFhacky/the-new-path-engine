@@ -143,13 +143,6 @@
    "reference": "The kernel admits tactics_revision 1 or 2, or a per-actor list of skill tiers (roster.py:2315-2317 and pit.settings write it; abilities.py:2028 reads it), since #162. Only a malformed revision value is refused; there is no reference behaviour to port."
   },
   {
-   "id": "provoking-rows",
-   "match": "^provoking\\ action\\ \\{reason\\}$",
-   "scope": "M2 port",
-   "owner": "WP3 (unassigned residual)",
-   "reference": "Action-table rows beyond the six the kernel prices (turn.rs PROVOKING); roster.py:1580 provoke_action takes any skill_check.ACTIONS_TABLE row."
-  },
-  {
    "id": "cone",
    "match": "^(?:cone|line)\\ effect$",
    "scope": "input guard",
@@ -227,12 +220,6 @@
    "match": "^(?:summoning\\ rules\\ without\\ their\\ sheet\\ order)$",
    "scope": "M2 explicit refusal",
    "reference": "roster.Turn.summon takes the sheet's first summoning rule in dict order (roster.py:540-541), an order the kernel's JSON maps do not keep. kernel_bridge sends it as key_order summon_rules (kernel_bridge.py:274); a direct caller that omits it for a sheet with several summoning rules is refused rather than guessing."
-  },
-  {
-   "id": "infinite-distance",
-   "match": "^(?:infinite\\ distance\\ in\\ event)$",
-   "scope": "M2 explicit refusal",
-   "reference": "Across planes roster.Turn.distance is math.inf (roster.py:808-810) and the reference logs it in the event; JSON has no infinity (serde would write null), so the kernel refuses rather than emit a different event."
   },
   {
    "id": "reference-failures",

@@ -255,17 +255,6 @@ The kernel admits tactics_revision 1 or 2, or a per-actor list of skill tiers (r
 | --- | --- | --- | --- |
 | `new` | `tactical revision` | 1 | no |
 
-### provoking-rows
-
-Scope: **M2 port**.
-Owner: WP3 (unassigned residual).
-
-Action-table rows beyond the six the kernel prices (turn.rs PROVOKING); roster.py:1580 provoke_action takes any skill_check.ACTIONS_TABLE row.
-
-| Function | Reason | Sites | Reached by the grid |
-| --- | --- | --- | --- |
-| `provoke_threats_as` | `provoking action {reason}` | 1 | no |
-
 ### cone
 
 Scope: **input guard**.
@@ -424,16 +413,6 @@ roster.Turn.summon takes the sheet's first summoning rule in dict order (roster.
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
 | `summon` | `summoning rules without their sheet order` | 1 | no |
-
-### infinite-distance
-
-Scope: **M2 explicit refusal**.
-
-Across planes roster.Turn.distance is math.inf (roster.py:808-810) and the reference logs it in the event; JSON has no infinity (serde would write null), so the kernel refuses rather than emit a different event.
-
-| Function | Reason | Sites | Reached by the grid |
-| --- | --- | --- | --- |
-| `prepare_action` | `infinite distance in event` | 1 | no |
 
 ### reference-failures
 
@@ -778,10 +757,10 @@ Shapes abilities.py validation rejects before a fight: validate_seconds (a main-
 
 ## Totals
 
-Sites: 312.
+Sites: 310.
 
-- M2 port: 2
-- M2 explicit refusal: 17
+- M2 port: 1
+- M2 explicit refusal: 16
 - input guard: 278
 - per value: 5
 - reference failure: 10

@@ -1704,6 +1704,11 @@ pub fn resolve(mut v: Value) -> Result<Value, String> {
     Ok(reply)
 }
 
+/// A distance of math.inf in an event (an opponent on another plane): this
+/// text in the kernel's JSON tree, written as `Infinity` in the reply line,
+/// which is what Python's json writes and reads for float("inf").
+pub const INFINITE: &str = "\u{f8ff}Infinity";
+
 /// The encounter checkpoint format this release reads and writes back
 /// unchanged (state key "format"; a checkpoint without it is read as this).
 pub const FORMAT: &str = "new-path-encounter/1";
@@ -5980,11 +5985,11 @@ impl Turn {
         };
         self.bind(i, j);
         let distance = self.distance(i);
-        if !distance.is_finite() {
-            // Python logs inf; serde would write null.
-            return unsupported("infinite distance in event");
-        }
-        self.event(json!({"actor": i, "target_id": self.ids[j], "distance": distance}));
+        // Across planes roster.Turn.distance is math.inf and the reference
+        // logs it. JSON has no infinity, so the event carries INFINITE and
+        // the reply writer (lib.rs) prints it as Python's json does.
+        let logged = if distance.is_finite() { json!(distance) } else { json!(INFINITE) };
+        self.event(json!({"actor": i, "target_id": self.ids[j], "distance": logged}));
         // A staggered creature that moved has spent its one action.
         if self.moved && self.condition(i).as_deref() == Some("staggered") {
             let main = plan.get("main").cloned().unwrap_or(json!("auto"));
@@ -6168,7 +6173,10 @@ impl Turn {
         // roster.provoke_threats: a failed occupied Tumble provokes as a
         // table row that does.
         if !(reason == PASSAGE || PROVOKING.contains(&reason) || conditional && PROVOKING_VARIES.contains(&reason)) {
-            return unsupported(format!("provoking action {reason}"));
+            // The reference refuses the turn: require(..., "unverified
+            // provoking action") (abilities.validate keeps such a rule off
+            // a compiled sheet, so only a hand-built state names one).
+            return reject("unverified provoking action");
         }
         let mut damage = Vec::new();
         let mut enemies = self.enemies(mover);
