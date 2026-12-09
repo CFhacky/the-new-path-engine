@@ -270,6 +270,12 @@
    "reference": "abilities.validate_extra_dice checks a profile's extra_dice (EXTRA_DICE, owner ruling 2026-12-09: untyped dice before DR) when the sheet compiles, per_multiplier entries as plain dice (tests/test_extra_dice.py); the kernel refuses a profile the reference never accepts."
   },
   {
+   "id": "retest",
+   "match": "^(?:retest\\ record)$",
+   "scope": "input guard",
+   "reference": "abilities RETEST: a failed d100 test's grouped encounter modifiers held until the tester passes the test again at the start of its own turn; the tester's \"retests\" records are written only by Turn.d100_test (dos, groups, kind, modifier, source, stat), so the kernel refuses a state the reference never produces (tests/test_retest.py)."
+  },
+  {
    "id": "state-shape",
    "match": "^(?:activity\\ record|actor\\ Tumble\\ bonus|actor\\ arrival|actor\\ exit\\ point|actor\\ fly\\ speed|actor\\ id\\ or\\ team|actor\\ reach|actor\\ record|actor\\ regen_start|actor\\ regeneration|actor\\ speed|actors\\ on\\ one\\ team|caution|adaptive\\ actors|decline_cleave\\ actors|disarm\\ profile|dropped\\ items|duplicate\\ actor\\ ids|escaped\\ actors|fall\\ policy|form\\ key\\ \\{key\\}|form\\ numbers|held\\ actions|inconsistent\\ Ready\\ state|invalid\\ HP\\ owner|invalid\\ pool\\ owner|pool\\ balances\\ other\\ than\\ the\\ card's\\ pools|pool\\ definitions\\ differ|position|requires_ground\\ names\\ an\\ unknown\\ rule|score|shared\\ HP\\ owner|shared\\ HP\\ totals\\ differ|shared\\ pool\\ balances\\ differ|shared\\ pool\\ record|spell\\ record|standard\\ actions|state\\ must\\ be\\ a\\ mapping|stun\\ duration|summoned\\ creature\\ with\\ arrival|summoned_by\\ names\\ no\\ actor|summoned_by\\ names\\ no\\ teammate|summons\\ record|timeline\\ record|timeline\\ without\\ held\\ actions|trace_choices\\ flag|turn\\ index|\\{key\\}\\ actors)$",
    "scope": "input guard",

@@ -509,6 +509,16 @@ abilities.validate_extra_dice checks a profile's extra_dice (EXTRA_DICE, owner r
 | `check_effects` | `extra dice on {name}` | 1 | no |
 | `swing` | `extra dice` | 2 | no |
 
+### retest
+
+Scope: **input guard**.
+
+abilities RETEST: a failed d100 test's grouped encounter modifiers held until the tester passes the test again at the start of its own turn; the tester's "retests" records are written only by Turn.d100_test (dos, groups, kind, modifier, source, stat), so the kernel refuses a state the reference never produces (tests/test_retest.py).
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_unit` | `retest record` | 1 | no |
+
 ### state-shape
 
 Scope: **input guard**.
@@ -780,9 +790,9 @@ Shapes abilities.py validation rejects before a fight: validate_seconds (a main-
 
 ## Totals
 
-Sites: 316.
+Sites: 317.
 
 - M2 explicit refusal: 16
-- input guard: 284
+- input guard: 285
 - per value: 5
 - reference failure: 11
