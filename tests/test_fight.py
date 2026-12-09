@@ -174,6 +174,17 @@ class Fight(unittest.TestCase):
             ["hobgoblin+5e-spell-acid-arrow"], ["troll"], 0, python=True)
         self.assertIn("uses Acid Arrow", fight.prose(trace))
 
+    def test_a_ray_stopped_by_spell_resistance_reads_as_negated(self):
+        # The ray hits, the caster level check fails: the strike event is
+        # "negated after defense", with no damage roll and no HP after it.
+        trace, _final, _skipped, _engine = fight.run(
+            ["hobgoblin+prc8-ray-of-frost"], ["pseudodragon"], 0, python=True)
+        strikes = [e.get("event", e) for a in trace["attempts"] for e in a.get("events", [])]
+        negated = [e for e in strikes if e.get("result") == "negated after defense"]
+        self.assertTrue(negated)
+        self.assertTrue(all("target_hp_after" not in e for e in negated))
+        self.assertIn("failed; negated after defense", fight.prose(trace))
+
     def test_score_changes_a_fighter_cannot_take_are_left_out(self):
         fight.LEFT_OUT.clear()
         report, _actor = fight.sheet("arik+prc8-towering-oak", fight.campaign())

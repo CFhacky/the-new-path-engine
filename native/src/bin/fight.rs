@@ -15,11 +15,11 @@
 //! the addition the way fight.py's `graft` does (the converters stay a Python
 //! build step; only their compiled rules are read here), `A+spell@creature`
 //! names what a summoning spell brings (`summon_list`), and `--list` prints
-//! the exported list. Left to Python: sheet `.json` paths, the scripted Arik
-//! against Rilvyr pit (its planner, pit.choose, reads turn internals that
-//! `turn::outlook` does not expose), `--markdown`, and any fight the kernel
-//! refuses (fight.py runs those on its Python reference; this command says
-//! so and stops).
+//! the exported list. `arik rilvyr` is the dated measured pit: its opening
+//! (combat_log.pit_state) and its scripted planner (pit.choose, reading the
+//! turn through `turn::scout`). Left to Python: sheet `.json` paths,
+//! `--markdown`, and any fight the kernel refuses (fight.py runs those on its
+//! Python reference; this command says so and stops).
 
 use new_path_kernel::start::{self, J};
 use new_path_kernel::turn;
@@ -621,6 +621,38 @@ fn build(dir: &Path, side_a: &[String], side_b: &[String], seed: i64) -> Result<
     }
 }
 
+/// combat_log.pit_state(SAMPLE with this seed): pit.setup on the measured,
+/// default-school cards at a 5 ft gap, adaptive, revision 1, choices traced.
+/// The exported `arik` and `rilvyr` files hold pit.prepare("measured",
+/// "default") and pit.actors(reports, 5) as fight.campaign builds them.
+fn pit_opening(dir: &Path, seed: i64) -> Result<Opening, String> {
+    let (arik, rilvyr) = (load(dir, "arik")?, load(dir, "rilvyr")?);
+    let request = J::Obj(vec![
+        ("reports".into(), J::Arr(vec![arik.report, rilvyr.report])),
+        ("actors".into(), J::Arr(vec![arik.actor, rilvyr.actor])),
+        ("seed".into(), J::int(seed)),
+        ("scoped".into(), J::Bool(true)),
+    ]);
+    let mut state = match start::create(&request) {
+        Ok(state) => state,
+        Err(start::Stop::Unsupported(why)) => return Err(refused("the native encounter start does not cover the pit", &why)),
+        Err(start::Stop::Error(message)) => return Err(format!("the encounter cannot start: {message}")),
+    };
+    // pit.settings(adaptive=True, revision=1), then trace=True.
+    state.set("adaptive", J::Bool(true));
+    state.set("tactics_revision", J::int(1));
+    state.set("trace_choices", J::Bool(true));
+    Ok(Opening {
+        printed: String::new(),
+        state,
+        skipped: Vec::new(),
+        notes: BTreeMap::new(),
+        no_dodge: BTreeSet::new(),
+        left_out: Vec::new(),
+        table_notes: Vec::new(),
+    })
+}
+
 /// fight.UNRESOLVED: `lethal trigger requires (?:spatial )?scene binding: (.+)`.
 fn unresolved(message: &str) -> Option<&str> {
     for head in ["lethal trigger requires spatial scene binding: ", "lethal trigger requires scene binding: "] {
@@ -759,6 +791,152 @@ fn approach(state: &Value, sheets: &Rc<Value>, order: &Value) -> Result<Vec<Map<
     let mut strike = target;
     strike.extend(advance.clone());
     Ok(vec![strike, advance, Map::new()])
+}
+
+// ------------------------------------------------------------ pit.choose
+
+/// combat_log.SAMPLE's mode.
+const PIT_MODE: &str = "measured";
+
+/// `k in x` for a list or a mapping.
+fn holds(x: Option<&Value>, k: &str) -> bool {
+    match x {
+        Some(Value::Array(a)) => a.iter().any(|v| v.as_str() == Some(k)),
+        Some(Value::Object(m)) => m.contains_key(k),
+        _ => false,
+    }
+}
+
+fn point(v: &Value) -> [f64; 3] {
+    let mut p = [0.0; 3];
+    for (k, x) in v.as_array().into_iter().flatten().take(3).enumerate() {
+        p[k] = x.as_f64().unwrap_or(0.0);
+    }
+    p
+}
+
+fn plan_of(pairs: &[(&str, Value)]) -> Map<String, Value> {
+    pairs.iter().map(|(k, v)| (k.to_string(), v.clone())).collect()
+}
+
+/// pit.choose: the pit's scripted declaration for the turn about to run.
+/// `disarmed` is whether any earlier turn's events used Weapon Disarm.
+fn pit_choose(
+    state: &Value,
+    sheets: &Rc<Value>,
+    order: &Value,
+    mode: &str,
+    disarmed: bool,
+) -> Result<Vec<Map<String, Value>>, String> {
+    let mut t = match turn::scout(state.clone(), Rc::clone(sheets), order.clone()) {
+        Ok(t) => t,
+        Err(turn::Stop::Unsupported(why)) => return Err(refused("the kernel refused this fight", &why)),
+        Err(turn::Stop::Rejected(why)) => return Err(format!("the state cannot take a turn: {why}")),
+    };
+    let i = t.actor();
+    let other = 1 - i;
+    let s = t.state().clone();
+    let (people, unit) = (&s["actors"], &s["units"][i]);
+    let sees = t.sees(i, other);
+    let here = &people[i]["position"];
+    let x = &here[0];
+    let y = if sees { &people[other]["position"][0] } else { x };
+    let (xf, yf) = (x.as_f64().unwrap_or(0.0), y.as_f64().unwrap_or(0.0));
+    let debt = truthy(unit.get("swift_debt"));
+    let dropped = |who: &str, form: &str| s.get("dropped").and_then(|d| d.get(who)).and_then(|d| d.get(form)).cloned();
+    let crippled = t.crippled(i);
+    let mut plan = Map::new();
+    if (xf - yf).abs() > 5.0
+        && !truthy(unit.get("prone"))
+        && unit.get("held_by").is_none()
+        && unit.get("holding").is_none()
+    {
+        // min(abs(x - y) - 5, cap), then x + int(math.copysign(travel, y - x)).
+        let cap = if i != 0 { 60.0 } else { 70.0 };
+        let gap = (xf - yf).abs() - 5.0;
+        let travel = if cap < gap { cap } else { gap };
+        let step = travel.copysign(yf - xf).trunc();
+        let to = match whole(x) {
+            Some(n) => json!((n + step as i128) as i64),
+            None => json!(xf + step),
+        };
+        plan.insert("move".into(), json!([to, 0, 0]));
+        if i != 0
+            && t.rules(i).get("Quicksilver Motion").is_some()
+            && !debt
+            && !holds(unit.get("spent"), "Quicksilver Motion")
+        {
+            plan.insert("stride".into(), json!("Quicksilver Motion"));
+        }
+    }
+    if i == 0 && mode == "recover" && dropped("Arik", "narrow").is_some() && crippled.is_empty() {
+        plan = plan_of(&[("retrieve", json!("narrow"))]);
+    }
+    if i == 0 && crippled.is_empty() && plan.is_empty() {
+        if let Some(storm) = dropped("Arik", "storm") {
+            if turn::distance(point(here), point(&storm)) <= 5.0 {
+                plan = plan_of(&[("retrieve", json!("storm")), ("main", json!("storm single"))]);
+            }
+        }
+    }
+    if t.adaptive(i) && !debt && sees {
+        if let Some(dest) = plan.get("move").cloned() {
+            let far = turn::distance(point(here), point(&dest));
+            let reach = people[i].get("shadow_step").and_then(Value::as_f64).unwrap_or(0.0);
+            let dark = |p: &Value| t.tags(p).iter().any(|tag| tag == "dark");
+            if 0.0 < far
+                && far <= reach
+                && dark(here)
+                && dark(&dest)
+                && !t.tags(&dest).iter().any(|tag| tag == "solid" || tag == "barrier")
+                && t.clear(here, &dest, &["no_teleport"])
+            {
+                plan = plan_of(&[("shadow", dest)]);
+            }
+        }
+    }
+    if i == 1
+        && plan.is_empty()
+        && t.rules(i).get("Reserve single").is_some()
+        && unit.get("form").and_then(Value::as_str) == Some("empty")
+        && t.sees(i, 0)
+        && turn::distance(point(here), point(&people[0]["position"]))
+            <= people[i].get("reach").and_then(Value::as_f64).unwrap_or(5.0)
+        && !crippled.iter().any(|limb| limb == "Arm/Weapon Hand")
+        && dropped("Rilvyr", "reserve_sword").is_none()
+    {
+        let main = if t.nonlethal_condition(i).as_deref() == Some("staggered") { "pass" } else { "Reserve single" };
+        plan = plan_of(&[("form", json!("reserve_sword")), ("main", json!(main)), ("target", json!("Arik"))]);
+    }
+    if i == 1 && plan.is_empty() {
+        if let Some(rule) = t.rules(i).get("Weapon Disarm").cloned() {
+            let form = unit["form"].as_str().unwrap_or("");
+            if holds(rule.get("forms"), form) && t.disarm_available(i, 0) && !disarmed {
+                plan = plan_of(&[("main", json!("Weapon Disarm")), ("target", json!("Arik"))]);
+            }
+        }
+    }
+    Ok(vec![plan])
+}
+
+/// `--pit-plan FILE`: pit.choose for each recorded case in FILE
+/// (`{"cases": [{"state", "mode", "disarmed"}]}`), printed as a JSON list.
+/// tests/test_rust_pit.py holds it to pit.choose on fights whose scripted
+/// choices the gap-5 pit never reaches (closing, shadow step, disarm).
+fn pit_plans(path: &Path) -> Result<String, String> {
+    let file = read_json(path)?;
+    let mut plans = Vec::new();
+    for case in items(file.get("cases")) {
+        let opening = case.get("state").ok_or("a case without a state")?;
+        let order = key_order(opening);
+        let mut state = to_value(opening);
+        let sheets = Rc::new(state.as_object_mut().and_then(|m| m.remove("sheets")).unwrap_or(Value::Null));
+        let mode = case.get("mode").and_then(J::as_str).unwrap_or(PIT_MODE);
+        let disarmed = case.get("disarmed").is_some_and(J::truthy);
+        let mut tried = pit_choose(&state, &sheets, &order, mode, disarmed)?;
+        plans.push(Value::Object(tried.pop().unwrap_or_default()));
+    }
+    serde_json::to_string(&plans).map(|text| text + "\n").map_err(|why| why.to_string())
 }
 
 // ------------------------------------------------------------ Python text
@@ -1161,7 +1339,11 @@ fn line(ids: &[String], e: &Value, bound: Option<&(String, String)>) -> Option<S
             let dropped: Vec<String> = e["dropped_dice"].as_array().into_iter().flatten().map(py_str).collect();
             bits.push(format!("dropped die {}", dropped.join(", ")));
         }
-        if !defended {
+        if !defended && get("result").and_then(Value::as_str) == Some("negated after defense") {
+            // combat_log.line: the strike hit and was then negated (a ray's
+            // spell resistance held); the event has no HP after it.
+            bits.push("negated after defense".to_string());
+        } else if !defended {
             let zero = json!(0);
             let bonus = get("fury").and_then(|f| f.get("bonus_damage")).unwrap_or(&zero);
             let subdued = if truthy(get("nonlethal_damage")) {
@@ -1353,9 +1535,17 @@ struct Outcome {
     winner: String,
 }
 
-/// combat_log.record with the `approach` planner on kernel turns, and
-/// fight.prose / fight.winner of the result.
-fn run(opening: &J) -> Result<Outcome, String> {
+/// Which planner declares the turns: fight.approach, or the pit's
+/// combat_log.pit_planner(mode, 200) for Arik against Rilvyr.
+#[derive(Clone, Copy, PartialEq)]
+enum Planner {
+    Approach,
+    Pit,
+}
+
+/// combat_log.record with the planner on kernel turns, and fight.prose /
+/// fight.winner of the result.
+fn run(opening: &J, planner: Planner) -> Result<Outcome, String> {
     let order = key_order(opening);
     let mut state = to_value(opening);
     let sheets = Rc::new(state.as_object_mut().and_then(|m| m.remove("sheets")).unwrap_or(Value::Null));
@@ -1363,9 +1553,15 @@ fn run(opening: &J) -> Result<Outcome, String> {
         state["actors"].as_array().into_iter().flatten().map(|x| x["id"].as_str().unwrap_or("").to_string()).collect();
     let mut lines = Vec::new();
     let mut turns = 0;
+    // pit.choose's `logs`: an earlier turn's events used Weapon Disarm.
+    let mut disarmed = false;
     while state["winner"].is_null() && turns < LIMIT {
         let mut accepted = None;
-        for plan in approach(&state, &sheets, &order)? {
+        let plans = match planner {
+            Planner::Approach => approach(&state, &sheets, &order)?,
+            Planner::Pit => pit_choose(&state, &sheets, &order, PIT_MODE, disarmed)?,
+        };
+        for plan in plans {
             let reply = turn::run(state.clone(), Rc::clone(&sheets), plan, true, order.clone());
             if let Some(why) = reply.get("unsupported") {
                 return Err(refused("the kernel refused this fight", &py_str(why)));
@@ -1385,6 +1581,9 @@ fn run(opening: &J) -> Result<Outcome, String> {
             let point = &pair[1];
             if point["kind"] == "exception" {
                 break;
+            }
+            if point["kind"] == "event" && point["payload"]["ability"] == "Weapon Disarm" {
+                disarmed = true;
             }
             let drawn = point["dice"].as_array().map_or(0, Vec::len);
             entries.push(Entry {
@@ -1425,8 +1624,9 @@ Names before vs fight names after it; without vs the first name fights the rest.
 A+spell gives a fighter a spell, power, maneuver or feat from --list (several with more +);\n\
 A+spell@creature names what a summoning spell brings.\n\
 The fighter files come from: python fight.py --export-fighters [DIR]\n\
-Left to python fight.py: sheet .json paths, Arik against Rilvyr (the scripted pit),\n\
---markdown, --python, --gm, and fights the kernel refuses.";
+arik rilvyr is the dated measured pit with its scripted choices.\n\
+Left to python fight.py: sheet .json paths, --markdown, --python, --gm,\n\
+and fights the kernel refuses.";
 
 /// `private/fighters` beside the private Codex build: $NEW_PATH_FIGHTERS,
 /// else the nearest folder above the executable or the working folder.
@@ -1452,10 +1652,12 @@ struct Args {
     seed: i64,
     count: i64,
     list: bool,
+    /// `--pit-plan FILE`: the pit planner's answers for recorded states.
+    plan: Option<PathBuf>,
 }
 
 fn arguments() -> Result<Args, String> {
-    let mut args = Args { dir: PathBuf::new(), fighters: Vec::new(), seed: 0, count: 1, list: false };
+    let mut args = Args { dir: PathBuf::new(), fighters: Vec::new(), seed: 0, count: 1, list: false, plan: None };
     let mut dir = None;
     let mut words = std::env::args().skip(1);
     while let Some(word) = words.next() {
@@ -1468,6 +1670,7 @@ fn arguments() -> Result<Args, String> {
             "--seed" => args.seed = value("--seed")?.parse().map_err(|_| "--seed needs a whole number")?,
             "--count" => args.count = value("--count")?.parse().map_err(|_| "--count needs a whole number")?,
             "--fighters" => dir = Some(PathBuf::from(value("--fighters")?)),
+            "--pit-plan" => args.plan = Some(PathBuf::from(value("--pit-plan")?)),
             "-h" | "--help" => return Err(USAGE.into()),
             "--list" => args.list = true,
             "--markdown" | "--python" | "--gm" | "--export-fighters" => {
@@ -1522,6 +1725,9 @@ fn notes(out: &mut String, opening: &Opening) {
 }
 
 fn fight(args: &Args) -> Result<String, String> {
+    if let Some(path) = &args.plan {
+        return pit_plans(path);
+    }
     if args.list {
         // What python fight.py --list printed when the fighters were exported.
         let index = read_json(&args.dir.join("index.json")).map_err(|why| {
@@ -1541,14 +1747,15 @@ fn fight(args: &Args) -> Result<String, String> {
     let (side_a, side_b) = teams(&args.fighters)?;
     let mut both = [side_a.clone(), side_b.clone()].concat();
     both.sort();
-    if both == CAMPAIGN && side_a[0] == "arik" {
-        return Err("Arik against Rilvyr is the dated measured pit with its scripted choices: run python fight.py arik rilvyr".into());
-    }
+    // fight.pit_pair: the dated measured pit with its scripted choices.
+    let pit = both == CAMPAIGN && side_a[0] == "arik";
+    let planner = if pit { Planner::Pit } else { Planner::Approach };
+    let open = |seed: i64| if pit { pit_opening(&args.dir, seed) } else { build(&args.dir, &side_a, &side_b, seed) };
     let title = format!("{} vs {}", side_a.join(" and "), side_b.join(" and "));
     let mut out = String::new();
     if args.count == 1 {
-        let opening = build(&args.dir, &side_a, &side_b, args.seed)?;
-        let outcome = run(&opening.state)?;
+        let opening = open(args.seed)?;
+        let outcome = run(&opening.state, planner)?;
         out.push_str(&opening.printed);
         if !opening.skipped.is_empty() {
             out.push_str(&format!("unresolved, skipped: {}\n", opening.skipped.join("; ")));
@@ -1568,8 +1775,8 @@ fn fight(args: &Args) -> Result<String, String> {
     let mut last = None;
     let began = std::time::Instant::now();
     for seed in args.seed..args.seed + args.count {
-        let opening = build(&args.dir, &side_a, &side_b, seed)?;
-        let outcome = run(&opening.state)?;
+        let opening = open(seed)?;
+        let outcome = run(&opening.state, planner)?;
         out.push_str(&opening.printed);
         match wins.iter_mut().find(|(name, _)| *name == outcome.winner) {
             Some(slot) => slot.1 += 1,

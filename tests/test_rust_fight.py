@@ -56,6 +56,9 @@ ADDED = [
     "hobgoblin+5e-spell-acid-arrow troll",
     "owlbear+prc8-heal troll",
     "hobgoblin+templeplus-acid-splash troll",
+    # A ray that hits and is then stopped by spell resistance: the strike
+    # is "negated after defense" (fight.py used to stop with a KeyError).
+    "hobgoblin+prc8-ray-of-frost pseudodragon",
     # Several chained, from different converters.
     "hobgoblin+prc8-heal+tob-steely-strike troll",
     "hobgoblin+codex-spell-haste+psionic-energy-ray troll",
@@ -259,8 +262,8 @@ class RustFight(unittest.TestCase):
         self.assertTrue(out.getvalue().startswith("hobgoblin vs dire-rat, seeds 0-1"), out.getvalue()[:200])
 
     def test_what_stays_with_python_is_refused_by_name(self):
-        for words, said in ((["arik", "rilvyr"], "python fight.py arik rilvyr"),
-                            (["examples/characters/retsu.json", "hobgoblin"], "sheet .json path"),
+        # Arik against Rilvyr, the scripted pit, runs here: tests/test_rust_pit.py.
+        for words, said in ((["examples/characters/retsu.json", "hobgoblin"], "sheet .json path"),
                             (["hobgoblin", "dire-rat", "--markdown"], "python fight.py"),
                             (["no-such-fighter", "hobgoblin"], "unknown fighter")):
             done = self.rust(words)
