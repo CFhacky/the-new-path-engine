@@ -5962,7 +5962,7 @@
    "natural_armour": false
   },
   "repair": {
-   "sha256": "e8762e128c02e63dff7c3bf3fe515b55c72997fe3a226a478bee2d9187c33956",
+   "sha256": "0b12c277347b40342246711ec47c52ec5b96fa3445e93293feacf8fab1ecce66",
    "source": "Warhammer/40K Roleplay/Black Crusade/Rulebooks/Black Crusade - Tome of Excess.pdf page 104 (text layer)"
   }
  },
@@ -6434,7 +6434,7 @@
    "natural_armour": false
   },
   "repair": {
-   "sha256": "beca91068da1d6622dcc331a6ed2637d22453155ceb867ce789bbd6f7df2b7e2",
+   "sha256": "0a56abc1e191f662f15cd4e7db36d17601f94ba468448e9f2b6c243f23da27b4",
    "source": "Warhammer/40K Roleplay/Black Crusade/Rulebooks/Black Crusade - Tome of Excess.pdf page 108 (text layer)"
   }
  },
@@ -7868,7 +7868,7 @@
    "natural_armour": false
   },
   "repair": {
-   "sha256": "b62fcc71023c1d341526ec41b91505869f21994afc20aae1522b0537a939405c",
+   "sha256": "db0e4ef124bad3ba7606ab17381c6e72ee30226d36606cdf1bdbefc70b01630c",
    "source": "Warhammer/40K Roleplay/Black Crusade/Rulebooks/Black Crusade - Tome of Excess.pdf page 96 (text layer)"
   }
  },
@@ -31847,22 +31847,148 @@
     "fel": 29
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 29,
+   "move": [
+    5.0,
+    10.0
+   ],
    "unnatural": {
-    "s": null,
-    "t": null,
+    "s": [
+     "+",
+     4
+    ],
+    "t": [
+     "+",
+     4
+    ],
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 8,
    "armour": null,
    "armour_locations": null,
-   "weapons": [],
-   "dodge": null,
+   "weapons": [
+    {
+     "name": "Legion bolter",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 9,
+     "kind": "X",
+     "pen": 4,
+     "range": 100.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "tearing"
+     ]
+    },
+    {
+     "name": "legion bolt pistol",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 9,
+     "kind": "X",
+     "pen": 4,
+     "range": 30.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "tearing"
+     ]
+    },
+    {
+     "name": "ritual combat knife",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 10,
+     "kind": "R",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "balanced"
+     ]
+    },
+    {
+     "name": "legion chainsword",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 11,
+     "kind": "R",
+     "pen": 3,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "balanced",
+      "tearing"
+     ]
+    },
+    {
+     "name": "legion chainaxe",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 13,
+     "kind": "R",
+     "pen": 3,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "tearing"
+     ]
+    },
+    {
+     "name": "legion power sword",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 14,
+     "kind": "E",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "balanced",
+      "power field"
+     ]
+    },
+    {
+     "name": "3 frag grenades",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 0,
+     "kind": "X",
+     "pen": 0,
+     "range": 30.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "blast"
+     ]
+    },
+    {
+     "name": "3 krak grenades",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 8,
+     "kind": "X",
+     "pen": 6,
+     "range": 30.0,
+     "single": true,
+     "melee": false,
+     "qualities": []
+    }
+   ],
+   "dodge": 10,
    "parry": null,
-   "swift_attack": false,
+   "swift_attack": true,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "8f37138ce00dc1a9a7b1cfdfd0c071b8afdae5dc1aebd0ab936d6876cdeec2f5",
+   "source": "Warhammer/40K Roleplay/Only War/Rulebooks/Only War - Enemies of the Imperium.pdf page 115 (text layer)"
   }
  },
  "wh40krp_adversary|only war enemies of the imperium|chaos spawn": {
@@ -31939,22 +32065,46 @@
     "fel": 31
    },
    "split_cells": [],
-   "wounds": null,
+   "wounds": 80,
    "move": null,
    "unnatural": {
-    "s": null,
+    "s": [
+     "+",
+     6
+    ],
     "t": null,
     "ag": null
    },
-   "total_tb": null,
-   "armour": null,
+   "total_tb": 12,
+   "armour": 4,
    "armour_locations": null,
-   "weapons": [],
-   "dodge": null,
+   "weapons": [
+    {
+     "name": "Weapon 1",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 16,
+     "kind": "I",
+     "pen": 12,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "felling",
+      "other quality",
+      "unwieldy"
+     ]
+    }
+   ],
+   "dodge": 0,
    "parry": null,
-   "swift_attack": false,
-   "lightning_attack": false,
+   "swift_attack": true,
+   "lightning_attack": true,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "dbd1983bdbe4161e67c8fa838b2ec3ea132945cba407d79eeeb75e109f52efc4",
+   "source": "Warhammer/40K Roleplay/Only War/Rulebooks/Only War - Enemies of the Imperium.pdf page 119 (text layer)"
   }
  },
  "wh40krp_adversary|only war enemies of the imperium|dark apostle": {
@@ -31975,22 +32125,91 @@
     "fel": 66
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 45,
+   "move": [
+    6.0,
+    12.0
+   ],
    "unnatural": {
-    "s": null,
-    "t": null,
+    "s": [
+     "+",
+     5
+    ],
+    "t": [
+     "+",
+     5
+    ],
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 11,
    "armour": null,
    "armour_locations": null,
-   "weapons": [],
-   "dodge": null,
+   "weapons": [
+    {
+     "name": "Legion bolt pistol",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 9,
+     "kind": "X",
+     "pen": 4,
+     "range": 30.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "tearing"
+     ]
+    },
+    {
+     "name": "defiled Crozius",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 16,
+     "kind": "E",
+     "pen": 7,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "balanced",
+      "power field"
+     ]
+    },
+    {
+     "name": "3 frag grenades",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 0,
+     "kind": "X",
+     "pen": 0,
+     "range": 36.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "blast"
+     ]
+    },
+    {
+     "name": "3 krak grenades",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 8,
+     "kind": "X",
+     "pen": 6,
+     "range": 36.0,
+     "single": true,
+     "melee": false,
+     "qualities": []
+    }
+   ],
+   "dodge": 20,
    "parry": null,
-   "swift_attack": false,
-   "lightning_attack": false,
+   "swift_attack": true,
+   "lightning_attack": true,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "c54aa6d6decea62976ccc01ae3d72efefc069d8aac4a05ebcd44c0c8364f7156",
+   "source": "Warhammer/40K Roleplay/Only War/Rulebooks/Only War - Enemies of the Imperium.pdf page 113 (text layer)"
   }
  },
  "wh40krp_adversary|only war enemies of the imperium|deff dread": {
@@ -32120,22 +32339,64 @@
     "fel": 5
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 125,
+   "move": [
+    16.0,
+    32.0
+   ],
    "unnatural": {
-    "s": null,
-    "t": null,
+    "s": [
+     "+",
+     19
+    ],
+    "t": [
+     "+",
+     11
+    ],
     "ag": null
    },
-   "total_tb": null,
-   "armour": null,
+   "total_tb": 20,
+   "armour": 15,
    "armour_locations": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Enormous fangs",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 30,
+     "kind": "R",
+     "pen": 10,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "tearing"
+     ]
+    },
+    {
+     "name": "stompy feet",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 30,
+     "kind": "I",
+     "pen": 8,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "concussive"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "258dc9bfb935cdbc8504202c11288a2e661c237f1181ad54cd4797751d600228",
+   "source": "Warhammer/40K Roleplay/Only War/Rulebooks/Only War - Enemies of the Imperium.pdf page 60 (text layer, profile box (36, 457, 274, 670))"
   }
  },
  "wh40krp_adversary|only war enemies of the imperium|great knarloc": {
@@ -32156,22 +32417,51 @@
     "fel": 3
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 95,
+   "move": [
+    6.0,
+    12.0
+   ],
    "unnatural": {
-    "s": null,
-    "t": null,
+    "s": [
+     "+",
+     4
+    ],
+    "t": [
+     "+",
+     3
+    ],
     "ag": null
    },
-   "total_tb": null,
-   "armour": null,
+   "total_tb": 8,
+   "armour": 6,
    "armour_locations": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Massive beak",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 18,
+     "kind": "R",
+     "pen": 10,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "razor sharp",
+      "tearing"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "848bf11b6d1eafbd6d5e014ce8b89bef50e70d3907962345d2997c22d9e55517",
+   "source": "Warhammer/40K Roleplay/Only War/Rulebooks/Only War - Enemies of the Imperium.pdf page 105 (text layer)"
   }
  },
  "wh40krp_adversary|only war enemies of the imperium|haemonculus": {
@@ -33025,22 +33315,59 @@
     "fel": 8
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 65,
+   "move": [
+    8.0,
+    16.0
+   ],
    "unnatural": {
-    "s": null,
+    "s": [
+     "+",
+     3
+    ],
     "t": null,
     "ag": null
    },
-   "total_tb": null,
-   "armour": null,
+   "total_tb": 7,
+   "armour": 2,
    "armour_locations": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Beak",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 18,
+     "kind": "R",
+     "pen": 2,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": []
+    },
+    {
+     "name": "fists",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 18,
+     "kind": "I",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "unwieldy"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "f1cbde72909f21926ae173b526c569dea7322ab283e045b7d0257624fbe271c2",
+   "source": "Warhammer/40K Roleplay/Only War/Rulebooks/Only War - Enemies of the Imperium.pdf page 103 (text layer)"
   }
  },
  "wh40krp_adversary|only war enemies of the imperium|lhamaean": {
@@ -33151,49 +33478,51 @@
     "fel": 35
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 14,
+   "move": [
+    8.0,
+    16.0
+   ],
    "unnatural": {
-    "s": null,
+    "s": [
+     "+",
+     2
+    ],
     "t": null,
-    "ag": null
+    "ag": [
+     "+",
+     3
+    ]
    },
-   "total_tb": null,
-   "armour": null,
+   "total_tb": 6,
+   "armour": 0,
    "armour_locations": null,
    "weapons": [
     {
-     "name": "Dark lance",
-     "dice": 4,
+     "name": "Sickle blade or wickedly-honed knife",
+     "dice": 1,
      "faces": 10,
      "bonus": 7,
-     "kind": "E",
-     "pen": 5,
-     "range": 200.0,
-     "single": true,
-     "melee": false,
+     "kind": "R",
+     "pen": 3,
+     "range": null,
+     "single": null,
+     "melee": true,
      "qualities": [
-      "lance"
+      "crippling",
+      "tearing"
      ]
-    },
-    {
-     "name": "Disintegrator",
-     "dice": 2,
-     "faces": 10,
-     "bonus": 6,
-     "kind": "E",
-     "pen": 9,
-     "range": 200.0,
-     "single": false,
-     "melee": false,
-     "qualities": []
     }
    ],
-   "dodge": null,
-   "parry": null,
+   "dodge": 0,
+   "parry": 10,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "0718fc3b42088c730657c2c60ee270a56b6c26c465516823789c0b448b007d5d",
+   "source": "Warhammer/40K Roleplay/Only War/Rulebooks/Only War - Enemies of the Imperium.pdf page 93 (text layer)"
   }
  },
  "wh40krp_adversary|only war enemies of the imperium|medusae": {
@@ -33253,22 +33582,67 @@
     "fel": 35
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 25,
+   "move": [
+    4.0,
+    8.0
+   ],
    "unnatural": {
-    "s": null,
-    "t": null,
+    "s": [
+     "+",
+     4
+    ],
+    "t": [
+     "+",
+     5
+    ],
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 9,
    "armour": null,
    "armour_locations": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Power klaw",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 22,
+     "kind": "R",
+     "pen": 7,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "power field",
+      "unwieldy"
+     ]
+    },
+    {
+     "name": "twin-linked big shoota",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 6,
+     "kind": "I",
+     "pen": 1,
+     "range": 80.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "inaccurate",
+      "twin linked",
+      "unreliable"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "d58cadcdf945bc075459e2871fe6ff59c79416034566a4c2a08aa65881bee86e",
+   "source": "Warhammer/40K Roleplay/Only War/Rulebooks/Only War - Enemies of the Imperium.pdf page 53 (text layer)"
   }
  },
  "wh40krp_adversary|only war enemies of the imperium|mekboy": {
@@ -33289,22 +33663,97 @@
     "fel": 25
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 35,
+   "move": [
+    4.0,
+    8.0
+   ],
    "unnatural": {
-    "s": null,
-    "t": null,
+    "s": [
+     "+",
+     4
+    ],
+    "t": [
+     "+",
+     4
+    ],
     "ag": null
    },
-   "total_tb": null,
-   "armour": null,
+   "total_tb": 8,
+   "armour": 3,
    "armour_locations": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Slugga",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 4,
+     "kind": "I",
+     "pen": 0,
+     "range": 20.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "inaccurate",
+      "unreliable"
+     ]
+    },
+    {
+     "name": "shoota",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 4,
+     "kind": "I",
+     "pen": 0,
+     "range": 60.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "inaccurate",
+      "unreliable"
+     ]
+    },
+    {
+     "name": "shokk attack gun",
+     "dice": 3,
+     "faces": 10,
+     "bonus": 0,
+     "kind": "X",
+     "pen": 0,
+     "range": 200.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "blast",
+      "inaccurate",
+      "overheats"
+     ]
+    },
+    {
+     "name": "big wrench",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 10,
+     "kind": "I",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "primitive",
+      "unwieldy"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "0c071f55c3ebcbb385491be2fff9576e64f4a2bb9052b1b7cf403c8ac9914e13",
+   "source": "Warhammer/40K Roleplay/Only War/Rulebooks/Only War - Enemies of the Imperium.pdf page 52 (text layer, profile box (284, 50, 526, 508))"
   }
  },
  "wh40krp_adversary|only war enemies of the imperium|nob": {
@@ -33621,22 +34070,73 @@
     "fel": 40
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 16,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
-   "total_tb": null,
-   "armour": null,
+   "total_tb": 3,
+   "armour": 4,
    "armour_locations": null,
-   "weapons": [],
-   "dodge": null,
-   "parry": null,
+   "weapons": [
+    {
+     "name": "Bolt pistol",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "X",
+     "pen": 4,
+     "range": 30.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "tearing"
+     ]
+    },
+    {
+     "name": "chainsword",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "R",
+     "pen": 2,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "balanced",
+      "tearing"
+     ]
+    },
+    {
+     "name": "3 frag grenades",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 0,
+     "kind": "X",
+     "pen": 0,
+     "range": 9.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "blast"
+     ]
+    }
+   ],
+   "dodge": 0,
+   "parry": 10,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "5b15b987c4a2b26ce212962aeec403d6f1f0746c8c9ed449bbb3962055139c4b",
+   "source": "Warhammer/40K Roleplay/Only War/Rulebooks/Only War - Enemies of the Imperium.pdf page 31 (text layer, profile box (86, 432, 324, 724))"
   }
  },
  "wh40krp_adversary|only war enemies of the imperium|severan dominate sergeant": {
@@ -33821,22 +34321,64 @@
     "fel": 5
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 90,
+   "move": [
+    14.0,
+    28.0
+   ],
    "unnatural": {
-    "s": null,
-    "t": null,
+    "s": [
+     "+",
+     11
+    ],
+    "t": [
+     "+",
+     7
+    ],
     "ag": null
    },
-   "total_tb": null,
-   "armour": null,
+   "total_tb": 16,
+   "armour": 12,
    "armour_locations": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Big fangs",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 22,
+     "kind": "R",
+     "pen": 10,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "tearing"
+     ]
+    },
+    {
+     "name": "Weapon 2",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 22,
+     "kind": "I",
+     "pen": 8,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "concussive"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "3959cff39665f81aa83099b8485af1499431f345dae0f1bee3e8e3fbc3130554",
+   "source": "Warhammer/40K Roleplay/Only War/Rulebooks/Only War - Enemies of the Imperium.pdf page 59 (text layer)"
   }
  },
  "wh40krp_adversary|only war enemies of the imperium|sslyth": {
@@ -34179,22 +34721,50 @@
     "fel": 14
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 15,
+   "move": [
+    7.0,
+    14.0
+   ],
    "unnatural": {
-    "s": null,
+    "s": [
+     "+",
+     2
+    ],
     "t": null,
-    "ag": null
+    "ag": [
+     "+",
+     2
+    ]
    },
-   "total_tb": null,
-   "armour": null,
+   "total_tb": 3,
+   "armour": 2,
    "armour_locations": null,
-   "weapons": [],
-   "dodge": null,
+   "weapons": [
+    {
+     "name": "Scabrous claws",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 7,
+     "kind": "R",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "tearing"
+     ]
+    }
+   ],
+   "dodge": 0,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": true
+  },
+  "repair": {
+   "sha256": "bb5ec49560c161d607f8eb5536d99930273deebb964182c11ce23e15277a3a28",
+   "source": "Warhammer/40K Roleplay/Only War/Rulebooks/Only War - Enemies of the Imperium.pdf page 82 (text layer, profile box (284, 234, 526, 457))"
   }
  },
  "wh40krp_adversary|only war enemies of the imperium|warboss": {
@@ -34215,22 +34785,82 @@
     "fel": 30
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 45,
+   "move": [
+    5.0,
+    10.0
+   ],
    "unnatural": {
-    "s": null,
-    "t": null,
+    "s": [
+     "+",
+     5
+    ],
+    "t": [
+     "+",
+     5
+    ],
     "ag": null
    },
-   "total_tb": null,
-   "armour": null,
+   "total_tb": 11,
+   "armour": 5,
    "armour_locations": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Twin–linked big shoota",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 6,
+     "kind": "I",
+     "pen": 1,
+     "range": 80.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "inaccurate",
+      "twin linked",
+      "unreliable"
+     ]
+    },
+    {
+     "name": "big choppa",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 14,
+     "kind": null,
+     "pen": 2,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "tearing",
+      "unbalanced"
+     ]
+    },
+    {
+     "name": "power klaw",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 21,
+     "kind": "R",
+     "pen": 7,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "power field",
+      "unwieldy"
+     ]
+    }
+   ],
    "dodge": null,
-   "parry": null,
+   "parry": 0,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "18ef9b42aee11b6df6b1be433f9ce26f42a1d0b58ae60709146d142d8d85fdba",
+   "source": "Warhammer/40K Roleplay/Only War/Rulebooks/Only War - Enemies of the Imperium.pdf page 49 (text layer)"
   }
  },
  "wh40krp_adversary|rogue trader core rulebook|battle servitor": {
@@ -38705,7 +39335,7 @@
    "natural_armour": false
   },
   "repair": {
-   "sha256": "1327268db03f60997c1a6b1dafff7acb33fe52173e3d87e6a4bc190d0da1f57d",
+   "sha256": "5efe9ba2123d49b5f66c4f02b32d3dc3293e3bdd561c5d3b401878d48e8ff4be",
    "source": "Warhammer/40K Roleplay/Rogue Trader/Rulebooks/Rogue Trader - Stars of Inequity.pdf page 83 (text layer)"
   }
  },
@@ -44765,7 +45395,7 @@
    "natural_armour": true
   },
   "repair": {
-   "sha256": "97793e332ecb41c7e8d6ccaf6fe4d6de609de04eb0a565829089ebc4f7b282de",
+   "sha256": "92834c0825882393e60ad3fb6c0e8cda194ca0de9b12f32a1c1bd4a54a6b6154",
    "source": "Warhammer/40K Roleplay/Rogue Trader/Rulebooks/Rogue Trader - The Soul Reaver.pdf page 135 (text layer)"
   }
  },
@@ -44974,7 +45604,7 @@
    "natural_armour": false
   },
   "repair": {
-   "sha256": "6d329ec16025612ad3fa66ecf91bc9d8dbde72b8a1e95561c81425fb9b2a63ff",
+   "sha256": "11a3c74c3afe76e67c40b8c59613aa55cd636eff6eed7a4e4a061582aaa208f8",
    "source": "Warhammer/40K Roleplay/Rogue Trader/Rulebooks/Rogue Trader - The Soul Reaver.pdf page 128 (text layer)"
   }
  },
@@ -45119,7 +45749,7 @@
    "natural_armour": false
   },
   "repair": {
-   "sha256": "e2f91b7a3fb10464f836641ccb28d619d7368d08585a23b082e05da1fc70996c",
+   "sha256": "80edfe464f1929e07c65a09a3936531777e40888e305ec822b612e21f4eee17d",
    "source": "Warhammer/40K Roleplay/Rogue Trader/Rulebooks/Rogue Trader - The Soul Reaver.pdf page 125 (text layer)"
   }
  },
@@ -45365,7 +45995,7 @@
    "natural_armour": false
   },
   "repair": {
-   "sha256": "4e28b622a9cf8a0a6e5b13668e9630f8644376f7a6e3b3cc3678a88c44a1d6a7",
+   "sha256": "ad93f36b7f4e05753bfa284c7574498078e3e21371425a25634579317456dd44",
    "source": "Warhammer/40K Roleplay/Rogue Trader/Rulebooks/Rogue Trader - The Soul Reaver.pdf page 123 (text layer)"
   }
  },
@@ -45946,22 +46576,65 @@
     "fel": 49
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 18,
+   "move": [
+    7.0,
+    14.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
-    "ag": null
+    "ag": [
+     "x",
+     3
+    ]
    },
-   "total_tb": null,
-   "armour": null,
+   "total_tb": 3,
+   "armour": 2,
    "armour_locations": null,
-   "weapons": [],
-   "dodge": null,
+   "weapons": [
+    {
+     "name": "Two Best Craftsmanship wych knives",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 7,
+     "kind": "R",
+     "pen": 3,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "crippling",
+      "razor sharp"
+     ]
+    },
+    {
+     "name": "The Treacherous Path razorﬂail",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 6,
+     "kind": "R",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "crippling",
+      "flexible",
+      "other quality",
+      "razor sharp"
+     ]
+    }
+   ],
+   "dodge": 20,
    "parry": null,
-   "swift_attack": false,
+   "swift_attack": true,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "9f484cd6ce21e8f704e25e9783b69df936ebf7e96b20a958e77559f53f01d470",
+   "source": "Warhammer/40K Roleplay/Rogue Trader/Rulebooks/Rogue Trader - The Soul Reaver.pdf page 122 (text layer)"
   }
  },
  "wh40krp_adversary|rogue trader the soul reaver|tormented human": {
