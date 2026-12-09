@@ -117,6 +117,20 @@ class Table(unittest.TestCase):
         with self.assertRaises(ValueError):
             cx.compile_item("Vest Of Resistance", bonus=6)
 
+    def test_flat_damage_and_profile_fields(self):
+        rules, _ = cx.compile_item("Collision", attack=4, dice="1d8", damage_bonus=3,
+                                   critical=19, multiplier=2)
+        (e,) = rules["Collision"]["effects"]
+        self.assertEqual(e["bonus"], 8)
+        rules, _ = cx.compile_item("Precise", attack=4, dice="1d8", damage_bonus=0,
+                                   critical=20, multiplier=3)
+        (e,) = rules["Precise"]["effects"]
+        self.assertIs(e["ranged"], True)
+        self.assertIs(e["shoot_into_melee"], False)
+        rules, _ = cx.compile_item("Impaling", attack=4, dice="1d8", damage_bonus=2,
+                                   critical=20, multiplier=3)
+        self.assertTrue(rules["Impaling Strike"]["effects"][0]["touch"])
+
     def test_staff_spells_come_from_the_spell_converters(self):
         rules, receipt = cx.compile_item("Cacophony", book="Arms and Equipment Guide")
         self.assertIn("Shatter", rules)
@@ -144,6 +158,16 @@ def hobgoblin_with(name, book):
     # The SRD hobgoblin's scores: an item that changes an ability score
     # (Warlord's breastplate, Foxhide Armor) needs the base score.
     card.setdefault("attributes", dict(str=13, dex=11, con=12, int=10, wis=9, cha=8))
+    # A Constitution change (Crazed) moves hit points by HD: the SRD
+    # hobgoblin is a 1st-level warrior.
+    card.setdefault("hd", 1)
+    # An item that changes Strength (Crazed, Robe of Powerlessness) moves the
+    # longsword's totals by the delta, so the profile names the abilities its
+    # totals fused, as a D35E import records them (d35e_import ability_terms).
+    for rule in card["abilities"].values():
+        for e in rule["effects"]:
+            if e["op"] == "profile":
+                e.setdefault("ability_terms", dict(attack="str", damage="str", halves=2))
     # An item that spends the wielder's spell slots (a runestaff) needs them.
     _, entry = cx._pick(name, book)
     values = cx.resolve(entry, {})

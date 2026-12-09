@@ -357,6 +357,18 @@ class Conversion(unittest.TestCase):
                          "needs primitive: hit-location DR (head: DR 4)")
         self.assertTrue(t.item_gap("Nightwand").startswith("needs primitive: GURPS vision penalty"))
 
+    def test_batch8_rows(self):
+        def gap(name, book="GURPS Magic (3e)"):
+            return g.codex_gap("gurps 3e", "gurps3e_spell", book, name)
+        for name in ("Create Object", "Enchant", "Heat", "Lockmaster", "Limit"):
+            self.assertTrue(gap(name).startswith("source: no combat rule in the text ("), name)
+            self.assertNotIn("; ", gap(name))
+        for name in ("Keen Ears", "Keen Eyes", "Keen Nose"):
+            self.assertEqual(gap(name), "needs primitive: sense roll modifier")
+        self.assertTrue(gap("Fortify").startswith("needs primitive: enchantment (item creation, "))
+        self.assertTrue(gap("Lure", "GURPS Grimoire (3e)").startswith("needs primitive: forced movement toward a hex"))
+        self.assertNotIn("HT roll", gap("Light Jet"))
+
     def test_gaps_are_named(self):
         with self.assertRaises(g.Unsupported) as ctx:
             g.compile_spell("Choke", skill=12)

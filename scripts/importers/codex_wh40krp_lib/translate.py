@@ -1631,6 +1631,317 @@ GAPS.update({
 
 
 
+# Batch 6 (corpus translator), each read from the row's full text (Wind of
+# Chaos and Telekinetic Weapon of the Black Crusade and Rogue Trader cores,
+# Shape Flesh of the Dark Heresy core and the Abhor the Witch talent from the
+# OCR of the book page, where the row breaks at a page, box or table).
+TRANSLATIONS.update({
+    # Seal Wounds (DH core): Threshold 10, Half Action, 10 m: the target
+    # removes 1d10 + WP Bonus Damage; Overbleed: per 5 points another
+    # 1d10 + WP Bonus removed (Wounds x 5 = HP).
+    ("wh40krp_psychic", "Dark Heresy — Core", "Seal Wounds"): dict(
+        rule=dict(time="main", effects=[_power_roll(10, step=5, tiers={
+            "from": 0, "effects": [dict(op="heal", value="={5*(1+k)}d10{5*(1+k)*wpb}")]})]),
+        params=["pr", "wpb"], kind="healing",
+        omitted=["healing another character in range, or more range or targets from "
+                 "Overbleed (the psyker heals himself; each 5 points adds the extra roll)"]),
+    # Telekinetic Crush (RT core): Opposed Willpower against the target's
+    # Toughness, 10 m x Psy Rating: 1d10 Impact Damage + 2 per Psy Rating;
+    # it cannot be dodged.
+    ("wh40krp_psychic", "Rogue Trader — Core", "Telekinetic Crush"): dict(
+        rule=dict(time="main", effects=[dict(
+            op="test", stat="wp", kind="focus_power", modifier="={5*pr}", dos="tens",
+            opposed=dict(stat="t"),
+            effects=[dict(op="energy", target="other", kind="physical",
+                          value=f"={{{D}}}d10{{{D}*2*pr}}", max_range="={feet(10*pr)}")])]),
+        params=["pr"], kind="psychic damage",
+        omitted=["grappling the target with Willpower Bonus as Strength Bonus"]),
+    # Unnatural Healing (BC: Tome of Fate): Half Action, Challenging (+0)
+    # Focus Power Test, touch: the target heals 1d10 + Psy Rating Damage.
+    ("wh40krp_psychic", "Black Crusade — Tome of Fate", "Unnatural Healing"): dict(
+        rule=dict(time="main", effects=[dict(
+            op="test", stat="wp", kind="focus_power", modifier="={5*pr}", dos="plus_one",
+            effects=[dict(op="heal", value="={5}d10{5*pr}")])]),
+        params=["pr"], kind="healing",
+        omitted=["healing a touched ally (the psyker heals himself)",
+                 "the Toughness Test of later uses on one target the same day (1d5 Rending on "
+                 "a failure)"]),
+    # Time Distortion (DH: Disciples of the Dark Gods, Major Arcana):
+    # Threshold 20, Full Action, sustained, self: attackers take -20 to hit
+    # him (+4 AC on the idiom's +10 = +2), and a hit is negated on an odd
+    # 1d10 (a 50 per cent miss chance).
+    ("wh40krp_psychic", "Dark Heresy — Disciples of the Dark Gods", "Time Distortion"): dict(
+        rule=dict(time="main", effects=[_power_roll(20, effects=[
+            dict(op="mod", stat="ac", value=4, until="encounter", group="time-distortion.ac"),
+            dict(op="mod", stat="concealment", value=50, until="encounter",
+                 group="time-distortion.miss")])]),
+        params=["pr", "wpb"], kind="defense buff",
+        omitted=["the exception for psychic, Blessed or Holy and Warp Weapon attacks (40K cards "
+                 "carry no such weapon flags)",
+                 "Overbleed Rounds after the sorcerer stops sustaining it",
+                 "3d10 Energy Damage on Perils of the Warp (no Psychic Phenomena)"]),
+    # Walking the Path (RT core): Psyniscience Focus Power Test, sustained:
+    # +10 to Weapon Skill and Ballistic Skill Tests (attacks and Parry).
+    ("wh40krp_psychic", "Rogue Trader — Core", "Walking the Path"): dict(
+        rule=dict(time="main", effects=[dict(
+            op="test", stat="per", kind="psyniscience", modifier="={5*pr}", dos="tens",
+            effects=[dict(op="mod", stat="accuracy", value=2, until="encounter",
+                          group="walking-the-path.attack"),
+                     dict(op="mod", stat="defense", value=1, until="encounter",
+                          group="walking-the-path.parry")])]),
+        params=["pr"], kind="attack buff",
+        omitted=["-20 to Ballistic Skill Tests against the psyker (no ranged-only modifier "
+                 "against the bearer)",
+                 "-5 to ranged attacks against allies in 1 m x Psy Rating (no effects on allies)",
+                 "the ban on the Fettered strength (no Psychic Strength levels)"]),
+})
+
+BLAST_DODGE = ("needs primitive: the Psychic Blast attack (every target in the radius may "
+               "Dodge as against an area attack; an energy packet cannot be dodged)")
+BARRAGE = ("needs primitive: the Psychic Barrage attack (one hit plus one per two further "
+           "Degrees, as semi-auto fire, each dodgeable)")
+MULTIPLIED = "needs primitive: a single die multiplied by Psy Rating"
+SHOCK_TABLE = "needs primitive: the Shock Table"
+AP_MIDFIGHT = "needs primitive: Armour Points added mid-fight on all locations"
+CONJURED = "needs primitive: a sustained conjured melee weapon"
+UNNATURAL_SPEED = ("needs primitive: Unnatural Weapon Skill, Ballistic Skill and Agility gained "
+                   "mid-fight (they add to the bonuses only; Initiative and movement are fixed "
+                   "when the card is built)")
+PRONE = "needs primitive: knocked prone (40K Stand Action to rise)"
+VANISH = "needs primitive: leaving the fight and returning later"
+MIND_ATTACKER = ("needs primitive: a Willpower Test an attacker must pass to target or approach "
+                 "the psyker (failure forfeits the turn)")
+
+GAPS.update({
+    **_psy("Psychometry", [PDW], NO_FIGHT + " (reads psychic impressions from an object over an "
+           "Extended Action)"),
+    **_psy("Psyphon", [PBC], CHAR_DAMAGE + " (2d10 Willpower) and Unnatural Willpower the "
+           "psyker gains from it"),
+    **_psy("Punish the Weak", [PFF], MULTIPLIED + " (1d5 x Psy Rating Energy ignoring Armour and "
+           "TB on a failed Hard Toughness Test) in a sustained radius that blocks vision"),
+    **_psy("Puppet Master", [PRT], "needs primitive: possessing the target's body (the psyker's "
+           "mind takes it over, his own body left helpless)"),
+    **_psy("Purgatus", [PDA], CHAR_DAMAGE + " (1d10 permanent Willpower per Degree of an Opposed "
+           "Willpower Test); a Fatigue level on the psyker if he loses"),
+    **_psy("Push", [PD], PRONE + " on an Opposed Willpower against Strength Test; and "
+           + FATIGUE[len("needs primitive: "):] + " per Degree"),
+    **_psy("Putrefying Embrace", [PBC], "needs primitive: a sustained change to the unarmed "
+           "profile (1d10 + Psy Rating Impact without SB) with the Toxic (3) quality and Deadly "
+           "Natural Weapons"),
+    **_psy("Quest for Warmth", [PNP], NO_FIGHT + " (locates minds across the void at void-unit "
+           "range)"),
+    **_psy("Rain of Foulness", [PBC], BLAST_DODGE + "; with the Toxic (3) quality, Pen Psy "
+           "Rating and Pinning Tests"),
+    **_psy("Rebuke the Mutant", [PIS], "needs primitive: the mutant trait on 40K cards (it "
+           "affects only mutants and Navigators); a Fear (1) rating and a Willpower Test each "
+           "Turn against 1d10 Rending ignoring Armour and TB"),
+    **_psy("Regenerate", [PD], "needs primitive: healing each Round while sustained (1d5 "
+           "Damage) and Fatigue removed"),
+    **_psy("Regeneration", [PTF], "needs primitive: the Regeneration (X) trait gained mid-fight "
+           "(a Toughness Test each Turn to heal, + Psy Rating)"),
+    **_psy("Reprogram", [PRT], NO_FIGHT + " (rewrites memories over 2d5 Rounds)"),
+    **_psy("Revelation of Truth", [PDD], "needs primitive: Warp Shock (the Shock Table of a "
+           "failed daemonic Fear Test) on a Willpower Test in a sustained 20 m radius"),
+    **_psy("Reward of the Renegade", [PNP], ALLIES + " (a Reaction that prevents an attack's "
+           "Damage on an ally and returns it to the attacker)"),
+    **_psy("Sanctuary", [PIS], MIND_ATTACKER + "; Warp Weapon attacks halved and stopped by "
+           "Armour"),
+    **_psy("Sanctuary", [PDA], MIND_ATTACKER + "; Warp Weapon attacks halved and stopped by "
+           "Armour; Overbleed shares it with allies"),
+    **_psy("Sculpt Flame", [PD], OPEN_FLAME + " (shaping an existing fire; a burst makes "
+           "adjacent targets Test Agility or catch fire)"),
+    **_psy("Seal the Breach", [PIS], DAEMONIC + " (Psy Rating Damage per Degree ignoring "
+           "Armour) and a Focus Power penalty on psykers and sorcerers"),
+    **_psy("See Me Not", [PD], "needs primitive: the psyker imperceptible to targets that fail a "
+           "Willpower Test (they cannot attack him directly)"),
+    **_psy("Seed Mind", [PDD], NO_FIGHT + " (an Extended contest of wills that prepares later "
+           "domination)"),
+    **_psy("Seek the Path", [PNP], "needs primitive: Perception used in place of WS and BS for "
+           "Turns set by Degrees, and a Dodge and Parry penalty on the Navigator's targets"),
+    **_psy("Sense Presence", [PD], NO_FIGHT + " (detects living creatures in range)"),
+    **_psy("Sensory Deprivation", [PRT], "needs primitive: 40K blindness and deafness imposed "
+           "by an Opposed Willpower Test"),
+    **_psy("Serpent’s Ward", [PTF], "needs primitive: 40K reaction economy (the Charmer's Gaze "
+           "Reaction) and shedding grapples and fire with a free Half Move"),
+    **_psy("Shackle Soul", [PDW], "needs primitive: forbidding one chosen action (moving, a "
+           "ranged or melee attack, or a power) on the target's next turn"),
+    **_psy("Shape Flesh", [PD], "needs primitive: traits gained mid-fight (one of Flier, Natural "
+           "Armour (2), Natural Weapons at 1d10 + SB and others per manifestation); the row "
+           "breaks, its tail read from the OCR"),
+    **_psy("Shattertime", [PBC], UNNATURAL_SPEED + "; and " + VANISH[len("needs primitive: "):]
+           + " for Degrees-of-Success Rounds"),
+    **_psy("Shielded by the Warp", [PNP], "needs primitive: Insanity Points on an attacker's "
+           "missed attack (a linked trigger) and a ban on all but Move Actions while sustained"),
+    **_psy("Shifting Lines of Fate", [PNP], VANISH + " (as a Reaction, until the psyker's next "
+           "Turn) with 1d10+5 Insanity Points"),
+    **_psy("Shockwave", [POW], BLAST_DODGE + " (centred on the psyker); and pushing targets "
+           "Psy Rating metres away"),
+    **_psy("Short-range Telepathy", [PDW], NO_FIGHT + " (telepathic messages)"),
+    **_psy("Smite", [PDW], MULTIPLIED + " (1d10 x Psy Rating Energy) with Penetration Psy "
+           "Rating, in a 1 m x Psy Rating radius at the target"),
+    **_psy("Smite", [POW], BARRAGE + "; with Pen 4"),
+    **_psy("Soul Killer", [PDD], "needs primitive: damage ignoring Armour but not Toughness "
+           "Bonus (1d10 + 2 x WP Bonus Explosive) and Critical Effects on two locations"),
+    **_psy("Soul Sight", [PD], NO_FIGHT + " (reads an aura: information only)"),
+    **_psy("Soul of Adamantium", [PIS], "needs primitive: immunity to Willpower penalties and "
+           "Corruption, and Warp Weapon attacks treated as against a Holy target"),
+    **_psy("Soul’s Secrets Unleashed", [PBC], "needs primitive: control of an enemy's actions "
+           "(it attacks the nearest target with its best weapon for Psy Rating Turns)"),
+    **_psy("Space Slip", [PDD], "needs primitive: a short teleport (1d5 or 1d10+2 m) with Stun "
+           "and Damage on arriving inside matter"),
+    **_psy("Spasm", [PD], PRONE + " on a failed Willpower Test, and a forced shot from the "
+           "target's ranged weapon at the nearest creature"),
+    **_psy("Spontaneous Combustion", [POW], BOLT_DODGE + "; with the Flame quality"),
+    **_psy("Stasis Shell", [PDA], "needs primitive: a stasis area (occupants frozen and "
+           "unharmable for 1d5 Rounds behind an impassable barrier)"),
+    **_psy("Staunch Bleeding", [PD], "needs primitive: 40K Blood Loss (the power halts it)"),
+    **_psy("Storm Caller", [PDW], RANGED_VS_BEARER + " (-5 x Psy Rating, also on his own ranged "
+           "attacks) and " + ALLIES[len("needs primitive: "):] + " in the radius"),
+    **_psy("Storm of Force", [PRT], BOLT_DODGE + "; one hit on each of Psy Rating targets each "
+           "sustained Round"),
+    **_psy("Storm of Malignancy", [PDD], "needs primitive: rage or flight imposed on everyone in "
+           "a sustained 50 m radius (a Willpower Test each Round, resisted as Fear)"),
+    **_psy("Strength of Truth", [PNP], ALLIES + " (+5 Intelligence and Perception, +5 per "
+           "Degree, on Psy Rating allies other than the psyker)"),
+    **_psy("Suggestion", [PDD], NO_FIGHT + " (a telepathic suggestion; +20 to Interaction "
+           "Skills)"),
+    **_psy("Sunburst", [POW], STORM + "; with the Flame quality"),
+    **_psy("Sunder the Veil", [PBC], "needs primitive: summoned 40K lesser daemons (one per "
+           "Degree; no daemon card to summon); and " + PHENOMENA[len("needs primitive: "):]
+           + " (+20, powers forced to Push)"),
+    **_psy("Symphony of Pain", [PBC], STUN + " and Fatigue levels on anyone in the radius who "
+           "rolls a double on a Test"),
+    **_psy("Telekine Dome", [POW], ALLIES + " (Psy Rating Armour Points against attacks from "
+           "outside a dome)"),
+    **_psy("Telekinetic Shield", [PD], AP_MIDFIGHT + " (1, +1 per 10 Overbleed; a dr modifier "
+           "ignores Penetration)"),
+    **_psy("Telekinetic Shield", [PRT], AP_MIDFIGHT + " (Psy Rating, also against Warp Weapons; "
+           "a dr modifier ignores Penetration)"),
+    **_psy("Telekinetic Shield", [PBC], "needs primitive: 40K cover (Armour Points equal to Psy "
+           "Rating on all locations, kept against Warp Weapons)"),
+    **_psy("Telekinetic Weapon", [PRT], CONJURED + " (a sword: Weapon Skill Test, 1d10 + 3 x "
+           "Psy Rating Rending with Penetration); the row breaks at a page, its tail read from "
+           "the OCR"),
+    **_psy("Telekinetic Weapon", [PBC], CONJURED + " (1d10 + Psy Rating + SB Rending, Pen Psy "
+           "Rating)"),
+    **_psy("Tempest", [PDA], "needs primitive: a sustained storm area (-20 BS, a Strength Test "
+           "or a Half Action only, visibility 1d10 m) with debris attacks and Fatigue on the "
+           "psyker"),
+    **_psy("Tempest’s Wrath", [PDW], "needs primitive: an area penalty on ranged attacks inside, "
+           "into or out of the radius (by weapon class) and hindered flight; the row's tail is "
+           "the next power's text"),
+    **_psy("Tendrils of Corrosion", [PTF], "needs primitive: degrading a target's weapon or "
+           "armour (craftsmanship, qualities, -2 AP)"),
+    **_psy("Terrify", [PD], SHOCK_TABLE + " (on failed Willpower Tests, +10 per 5 Overbleed)"),
+    **_psy("Terrify", [PRT], "needs primitive: a Fear rating on the psyker (Fear 1, +1 per 3 Psy "
+           "Rating) against the target"),
+    **_psy("Terrify", [POW], SHOCK_TABLE + " (+10 x Psy Rating, on an Opposed Willpower Test)"),
+    **_psy("The Gate of Infinity", [PDW], NO_FIGHT + " (a rift for travel up to 10 km x Psy "
+           "Rating, an Extended Action)"),
+    **_psy("The Howling Wind", [PFF], "needs primitive: a cone pushing creatures back by "
+           "Degrees of Failure and knocking them prone (a Strength Test at -5 x Psy Rating)"),
+    **_psy("The Six Blades of Prosepheron", [PTF], "needs primitive: two Lightning Attacks in one "
+           "Turn at +5 per Degree (40K two-weapon multiple attacks) and Fatigue when it ends"),
+    **_psy("The Unkindness of Deliverance", [PFF], MULTIPLIED + " (1d10 x Psy Rating Rending), "
+           "or blinding Psy Rating opponents"),
+    **_psy("The Warp Unbound", [PNP], "needs primitive: a target that must be a psyker or Daemon "
+           "(40K cards carry no such trait) and Psychic Techniques barred"),
+    **_psy("Thought Sending", [PBC], NO_FIGHT + " (telepathic messages)"),
+    **_psy("Time Fade", [PDD], VANISH + " (1d5 Rounds, a Willpower Test to act on return)"),
+    **_psy("Torch", [PD], NO_FIGHT + " (a light source that gives no heat)"),
+    **_psy("Touch of Madness", [PD], "needs primitive: the Mental Traumas table (on a failed "
+           "Willpower Test)"),
+    **_psy("Toxic Siphon", [PD], "needs primitive: 40K poisons (the power purges them for the "
+           "target's Full Action)"),
+    **_psy("Toxic Siphon", [PTF], "needs primitive: 40K poisons (purged); and "
+           + STUN[len("needs primitive: "):] + " for 1d10 - TB Rounds on a failed Toughness "
+           "Test"),
+    **_psy("True Strike", [PDW], "needs primitive: a target that must have a Psy Rating (40K "
+           "cards carry none): + 2 x Psy Rating Damage ignoring Armour and TB on melee hits and "
+           "a Round without powers"),
+    **_psy("Umbral Halo", [PTF], "needs primitive: 40K lighting levels and a Fear (2) Test on "
+           "entering a radius around the psyker"),
+    **_psy("Unbalanced Mind", [PTF], PHENOMENA + " (a Reaction that redirects or cancels an "
+           "enemy psyker's power and forces Perils of the Warp)"),
+    **_psy("Unnatural Obsession", [PTF], "needs primitive: control of an enemy's actions (it may "
+           "not attack the psyker and attacks whoever harms him, -10 to its other Tests)"),
+    **_psy("Up An’ at ‘em!", [PNP], ALLIES + " (allied Orks ignore Fatigue, +5 x Psy Rating "
+           "against Pinning and Fear)"),
+    **_psy("Veil of Time", [PDW], "needs primitive: a pool of re-rolls each Round (half Psy "
+           "Rating, rounded up)"),
+    **_psy("Vile Contagion", [PTF], "needs primitive: extra radii of Nurgle's Rot centred on "
+           "targets (Nurgle's Rot itself is gapped)"),
+    **_psy("Vile Revelation", [PBC], "needs primitive: rolled characteristic damage on the "
+           "psyker himself (1d5 Intelligence each sustained Turn) with + 2 x Psy Rating on all "
+           "his Tests"),
+    **_psy("Vision of Hell", [PNP], "needs primitive: the Hallucinogen Effects table (a gaze "
+           "power) and Insanity Points"),
+    **_psy("Void Substantiation", [PNP], "needs primitive: a Toughness Test every melee attacker "
+           "must make first (-10 to the attack and a Fatigue level on failure)"),
+    **_psy("Vortex of Doom", [PDW], MULTIPLIED + " (1d10 x Psy Rating Energy on a failed "
+           "Agility Test) in a drifting vortex of random size, and Corruption Points"),
+    **_psy("Vortex of Doom", [POW], "needs primitive: psychic damage with Penetration equal to a "
+           "growing radius, and a vortex the psyker must keep sustaining (a Willpower Test each "
+           "Turn); the row's tail is on the next page"),
+    **_psy("Vulkan’s Anvil", [PFF], "needs primitive: 40K Force Fields (protection rating 5 x "
+           "Psy Rating, never overloading)"),
+    **_psy("Wall of Fire", [PD], "needs primitive: a wall area (an immobile barrier) with "
+           "Agility Tests, catching fire, and 1d10+5 Energy ignoring Armour"),
+    **_psy("War Cry", [PDW], "needs primitive: denying Reactions to Psy Rating foes (no Parry or "
+           "Dodge until the psyker's next Turn)"),
+    **_psy("Warp Howl", [PD], NO_FIGHT + " (drowns out all sound in range for one Round)"),
+    **_psy("Warp Spasm", [PNP], "needs primitive: a rolled characteristic increase (Strength "
+           "and Toughness + Psy Rating + 1d10 per Degree) and a Corruption Point each sustained "
+           "Round"),
+    **_psy("Warp Speed", [POW], UNNATURAL_SPEED),
+    **_psy("Warp Time", [PDA], "needs primitive: lost Half Actions on targets, or an extra Full "
+           "Action on a passed Willpower Test"),
+    **_psy("Warp Vigil", [PNP], "needs primitive: 40K reaction economy (an extra Dodge Reaction "
+           "each Round for a Half Action of the next Turn)"),
+    **_psy("Warp Vortex", [PTF], "needs primitive: a pull toward a point (a Toughness Test or "
+           "prone and slid 2 m; 2d10 Impact at the centre) and -20 BS through the area"),
+    **_psy("Warp Weapon", [PIS], WARP_WEAPON + " on the psyker's held melee weapon "
+           "(sustained)"),
+    **_psy("Warpath", [POW], ALLIES + " (the Lightning Attack talent for Orks in the radius)"),
+    **_psy("Warpath", [PNP], ALLIES + " (half Psy Rating melee Damage and a re-rolled Weapon "
+           "Skill Test for allied Orks, the Weirdboy among them)"),
+    **_psy("Warptime", [PBC], UNNATURAL_SPEED),
+    **_psy("Weaken Resolve", [PDW], "needs primitive: a sustained penalty the target may end with "
+           "an Opposed Willpower Test each Turn (-5 x Psy Rating Willpower on Psy Rating foes)"),
+    **_psy("Weaken Veil", [PD], "needs primitive: a Power Roll bonus for every psyker in range; "
+           "and " + PHENOMENA[len("needs primitive: "):] + " on 8 to 10"),
+    **_psy("Weapon Jinx", [PD], "needs primitive: weapon jams (a Willpower Test jams one weapon "
+           "in range) and machines stopped for a Round"),
+    **_psy("We’z Gotta Be Lucky", [PNP], "needs primitive: re-rolls of Characteristic Tests (Psy "
+           "Rating per Round, for the psyker or allied Orks) and the Weird Fings table"),
+    **_psy("Whispers of the Warp", [PDD], NO_FIGHT + " (+10 to Charm, Intimidate and Deceive "
+           "against listeners)"),
+    **_psy("White Noise", [PD], NO_FIGHT + " (hinders psychic and technological detection)"),
+    **_psy("Wind of Chaos", [PBC], "needs primitive: the Felling (2), Tainted and Warp Weapon "
+           "qualities (and one by alignment) on a Spray cone (2d10 + Psy Rating Energy, opposed "
+           "by Agility); the row breaks at a box, its description read from the OCR"),
+    **_psy("Wings of Sanguinius", [PDW], "needs primitive: the Flyer trait with its own Movement "
+           "(Psy Rating) gained mid-fight"),
+    **_psy("Wither", [PD], NO_FIGHT + " (withers plant life)"),
+    **_psy("Wither Hex", [PTF], CHAR_DAMAGE + " (2d10 + Psy Rating Strength, Toughness and "
+           "Agility each Round) with Fatigue and " + STUN[len("needs primitive: "):]),
+    **_psy("Word of the Emperor", [PDW], STUN + " on Psy Rating targets; Daemonic targets take "
+           "1d10 x Psy Rating"),
+    **_psy("Word of the Emperor", [PDA], "needs primitive: lost turns that repeat until a "
+           "Willpower Test passes, with 2d10 ignoring Armour and TB on four Degrees of Failure"),
+    **_psy("Zone of Compulsion", [PDD], CONTROL + " (everyone in a radius, friend and foe)"),
+    **_psy("Æther Worm", [PTF], "needs primitive: modifiers to Focus Power Tests against or by "
+           "the host (-20 for enemy Telepathy, +5 to his own), lasting days"),
+    **_psy("Ætheric Appendage", [PNP], "needs primitive: the Multiple Arms trait gained "
+           "mid-fight with a conjured unarmed profile (1d5 + Psy Rating Rending, Pen Psy "
+           "Rating)"),
+    **_talent("Abhor the Witch", [DW], "needs primitive: a Willpower Test that negates any "
+              "psychic power affecting the bearer (powers carry no tag a resistance can read), "
+              "paid with a Fate Point per mission; the row is the talent table line, its "
+              "description read from the OCR"),
+})
+
+
 def verdict(family, book, name):
     for (fam, prefix, n), gap in GAPS.items():
         if fam == family and fold(book).startswith(fold(prefix)) and fold(name) == fold(n):

@@ -59,7 +59,7 @@
   "sha256": "f35aec7cdfd6da1a7e442b3ef5498bca41880fdc98453c39fe9da76516628f0d"
  },
  "epic_item|Epic Level Handbook|Armor of the celestial battalion": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "needs primitive: armor item (max Dex and check penalty); needs primitive: flight granted by armor; source: the Codex scan and the alternate ELH scans garble the row",
   "sha256": "e86a653bed3ccb3019ca75f2476b5fc67ae068074cee15d82bb64c3026c3edde"
  },
  "epic_item|Epic Level Handbook|Backstabber": {
@@ -91,7 +91,7 @@
   "sha256": "210805021f73f83e3f9ce7fbb986fb92a7d2eb64d7c5f23f5e81276e94a7461e"
  },
  "epic_item|Epic Level Handbook|Bulwark of the great dragon": {
-  "gap": "needs review: line wording (keyword triage)",
+  "gap": "source: the Codex scan and the alternate ELH scans garble the row (the breath weapon's damage and the energy resistance value)",
   "sha256": "fbfa213c20f9a6a579b603b329eb7978ec67902a9c823a66d1fc4bdb8aad57a1"
  },
  "epic_item|Epic Level Handbook|Cabinet of feasting": {
@@ -107,7 +107,7 @@
   "sha256": "b25fd0643df6462934daade553d54268a88229fe6b199f09a9cfc35ec48b5123"
  },
  "epic_item|Epic Level Handbook|Chaotic power": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling) (chaotic power, +3d6 against the opposed alignment); needs primitive: negative levels (one on a hit, more on a critical hit; three on a wielder of the opposed alignment)",
   "sha256": "f07bc0ff84f78c1e6cb976f55d838160f759406b285363d20ab8d103e14edd15"
  },
  "epic_item|Epic Level Handbook|Cloak of epic charisma": {
@@ -127,7 +127,7 @@
   "sha256": "23eda107dbf8f65a2aa2906c76167cda3955dc5c736a00787645e81e7a1c39ed"
  },
  "epic_item|Epic Level Handbook|Dragonskin armor": {
-  "gap": "needs primitive: modifier limited by target type or alignment",
+  "gap": "needs primitive: armor item (max Dex and check penalty); needs primitive: energy immunity modifier; needs primitive: flight granted by armor",
   "sha256": "58c39f35b227cc8f74ac5f0fd4b13eedf7626348c099915b2123026e42714aee"
  },
  "epic_item|Epic Level Handbook|Dread": {
@@ -159,7 +159,7 @@
   "sha256": "432c1119bca635c6dc521287ac8d67ff1e62c3d1320210615bff5284a7c9b441"
  },
  "epic_item|Epic Level Handbook|Epic absorption": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "needs primitive: spell absorption",
   "sha256": "17bf893864c14139840cc05f5783e85c0fe0d26e3641b75a2fc775cc231656e2"
  },
  "epic_item|Epic Level Handbook|Epic cancellation": {
@@ -167,7 +167,7 @@
   "sha256": "1f665a51904dcebc1909d294c5166e40c4e3572f7015673da568aed1c8f319d6"
  },
  "epic_item|Epic Level Handbook|Epic might": {
-  "gap": "needs review: line wording (keyword triage)",
+  "gap": "needs primitive: a weapon whose wielder switches between base forms; source: the Codex scan and the alternate ELH scans garble the row",
   "sha256": "6920c73e2a6e86190335aa8efaae3ecc873fa8f9822daf80982244d8e0441bd2"
  },
  "epic_item|Epic Level Handbook|Epic negation": {
@@ -203,27 +203,49 @@
   "sha256": "0d5709d7d6f635d1bbcdc03c180e924637b0d9bb05b2ac8d7e52da1663987a6a"
  },
  "epic_item|Epic Level Handbook|Epic splendor": {
-  "gap": "needs primitive: ability score modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "+8 read from the alternate ELH scan (the Codex scan garbles it)",
+   "fine clothing 3/day and a mansion 1/week (no combat effect)"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Epic splendor": {
+    "effects": [
+     {
+      "bonus": "enhancement",
+      "group": "cx.epic_splendor.cha",
+      "op": "mod",
+      "stat": "cha",
+      "until": "encounter",
+      "value": 8
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "33c8ea66c9697476280f1676323ef4ba9711c434f613be3a7855efff53292462"
  },
  "epic_item|Epic Level Handbook|Epic wizardry (IX)": {
-  "gap": "needs review: line wording (keyword triage)",
+  "gap": "needs primitive: extra spell slots granted by an item",
   "sha256": "b990a60669388e7123a58124af092d7c595fc8e1ee44e03742170755b619c5d0"
  },
  "epic_item|Epic Level Handbook|Epic wizardry (V)": {
-  "gap": "needs review: line wording (keyword triage)",
+  "gap": "needs primitive: extra spell slots granted by an item",
   "sha256": "b990a60669388e7123a58124af092d7c595fc8e1ee44e03742170755b619c5d0"
  },
  "epic_item|Epic Level Handbook|Epic wizardry (VI)": {
-  "gap": "needs review: line wording (keyword triage)",
+  "gap": "needs primitive: extra spell slots granted by an item",
   "sha256": "b990a60669388e7123a58124af092d7c595fc8e1ee44e03742170755b619c5d0"
  },
  "epic_item|Epic Level Handbook|Epic wizardry (VII)": {
-  "gap": "needs review: line wording (keyword triage)",
+  "gap": "needs primitive: extra spell slots granted by an item",
   "sha256": "b990a60669388e7123a58124af092d7c595fc8e1ee44e03742170755b619c5d0"
  },
  "epic_item|Epic Level Handbook|Epic wizardry (VIII)": {
-  "gap": "needs review: line wording (keyword triage)",
+  "gap": "needs primitive: extra spell slots granted by an item",
   "sha256": "b990a60669388e7123a58124af092d7c595fc8e1ee44e03742170755b619c5d0"
  },
  "epic_item|Epic Level Handbook|Everdancing": {
@@ -389,7 +411,7 @@
   "sha256": "de1ba085bdd02c865d21e8bc1821181f6788cb16bcc36bf93590574d310f0515"
  },
  "epic_item|Epic Level Handbook|Holy power": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling) (holy power, +3d6 against the opposed alignment); needs primitive: negative levels (one on a hit, more on a critical hit; three on a wielder of the opposed alignment)",
   "sha256": "5072066a2d6fd373f0929f5ce5636e5abc07c6e0ef3be634b34d2706344faddc"
  },
  "epic_item|Epic Level Handbook|Horseshoes of the peerless steed": {
@@ -440,7 +462,7 @@
   "sha256": "7e729db95fea0c9216f4ad77f6ee43c17c8cb943d2bdb41bbdb1b03d3ea1ee22"
  },
  "epic_item|Epic Level Handbook|Infinite arrow deflection": {
-  "gap": "needs primitive: damage to a creature that strikes the wearer",
+  "gap": "needs primitive: deflecting ranged attacks with a Reflex save (any number each round)",
   "sha256": "da39cced664a73401e2abdc7637e9bf079621cc193b1be67f2911e91f20647e9"
  },
  "epic_item|Epic Level Handbook|Invulnerability": {
@@ -448,11 +470,11 @@
   "sha256": "b9a77d0b7da59b71085b7ee841e8878ae2a8aaaa8e3671e1c3b550d4d9bddcc5"
  },
  "epic_item|Epic Level Handbook|Ironskin": {
-  "gap": "needs primitive: damage reduction modifier",
+  "gap": "source: the damage reduction reads '10/55' in the alternate ELH scan (DR bypass awaits an owner ruling)",
   "sha256": "efb95df089ee7592aa427f03e0b0c5dee2149dafe368aed61229901b1f3b84a6"
  },
  "epic_item|Epic Level Handbook|Lawful power": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling) (lawful power, +3d6 against the opposed alignment); needs primitive: negative levels (one on a hit, more on a critical hit; three on a wielder of the opposed alignment)",
   "sha256": "97f32403ff3dffa05f744cedd81369591638bf755a1e3ae649ee2cde85970717"
  },
  "epic_item|Epic Level Handbook|Lightning blast": {
@@ -531,7 +553,7 @@
   "sha256": "f09221b7320d844e5f92105cf1abb6a94965d93f2be8a6393700af53eada9b7b"
  },
  "epic_item|Epic Level Handbook|Quarterstaff of alacrity": {
-  "gap": "needs primitive: speed modifier",
+  "gap": "source: the staff's enhancement bonus is unreadable; needs primitive: extra attack from a speed weapon (both ends); needs primitive: deflecting ranged attacks with a Reflex save",
   "sha256": "8ee1d8eda8e633804352ff70dc5ab8c6410aadf6eab5ced30fcfdd2acb2a7591"
  },
  "epic_item|Epic Level Handbook|Rapid healing": {
@@ -635,7 +657,7 @@
   "sha256": "f1e02eda058d2a5266e2356fbfbc45f76624743bf4c5beac615fc977ce830908"
  },
  "epic_item|Epic Level Handbook|Souldrinker": {
-  "gap": "needs primitive: damage to a creature that strikes the wearer",
+  "gap": "needs primitive: negative levels (2d4 on damage); needs primitive: temporary hit points",
   "sha256": "3afaf19aa1d8e99c78a3d3a1edc832bc111f468269815f21735cbb97708e4a75"
  },
  "epic_item|Epic Level Handbook|Staff of domination": {
@@ -643,7 +665,7 @@
   "sha256": "5aedd78308d423b09ac5c876dcb4b7d0a72f0b26bef19d18938e1fcc0184f5a7"
  },
  "epic_item|Epic Level Handbook|Staff of fiery power": {
-  "gap": "needs primitive: summoned creature",
+  "gap": "source: the Codex scan and the alternate ELH scans garble the row (the staff's spell list and charges)",
   "sha256": "d94a3e77e65e09060073074380131cba761b3da739bcfca85a90634cc79dc6e7"
  },
  "epic_item|Epic Level Handbook|Staff of mighty force": {
@@ -651,7 +673,7 @@
   "sha256": "ac303d2e8a6d8f79f557f17f467205e6287079575b65824f918e7c04b5ce058b"
  },
  "epic_item|Epic Level Handbook|Staff of nature's fury": {
-  "gap": "needs primitive: damage to a creature that strikes the wearer",
+  "gap": "source: the Codex scan and the alternate ELH scans garble the row (the staff's spell list and charges)",
   "sha256": "3a9169ac71e76eaf3d774d83ea959e8b2d814b90ed81b93fd2118cd58ae0bede"
  },
  "epic_item|Epic Level Handbook|Staff of necromancy": {
@@ -769,7 +791,7 @@
   "sha256": "4a2f581a499a836fa69578078e185ba810ae4cbf8edb6f00856b0489d56a2b71"
  },
  "epic_item|Epic Level Handbook|Unholy power": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling) (unholy power, +3d6 against the opposed alignment); needs primitive: negative levels (one on a hit, more on a critical hit; three on a wielder of the opposed alignment)",
   "sha256": "def1ede3861b63fad7cb57900f30a20ba867db05c155fded14295df29e83ed93"
  },
  "epic_item|Epic Level Handbook|Universal elemental immunity": {
@@ -2113,7 +2135,7 @@
   "sha256": "c1440fd0f65868f9a288d3659b279add3f28383fe0277e646a8d8209734e38c1"
  },
  "magic_item|Arms and Equipment Guide|Buffering": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: absorbing ability damage and energy drain",
   "sha256": "152acd1b67e10996916bca5fdf702d7bf4854d93680b1b22a2c415973c8b1e71"
  },
  "magic_item|Arms and Equipment Guide|Cacophony": {
@@ -2277,7 +2299,42 @@
   "sha256": "ccd12f8ac5931ef927a1721ad8f47dca6f73b4b8f4ba7863d3602d66e1895c61"
  },
  "magic_item|Arms and Equipment Guide|Changeling Spear": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "derive": {
+   "accuracy": [
+    "attack",
+    2
+   ],
+   "bonus": [
+    "damage_bonus",
+    2
+   ]
+  },
+  "enhancement": 2,
+  "kind": "weapon",
+  "omitted": [
+   "the +2 halfspear (3.0) in its shortspear form, one of the forms the text names; changing to a longspear or back (needs primitive: a weapon whose wielder switches between base forms)"
+  ],
+  "params": {
+   "attack": 5,
+   "damage_bonus": 2
+  },
+  "pools": {},
+  "rules": {
+   "Changeling Spear": {
+    "effects": [
+     {
+      "accuracy": "$accuracy",
+      "bonus": "$bonus",
+      "critical": 20,
+      "dice": "1d6",
+      "multiplier": 2,
+      "op": "profile",
+      "power_category": "one_hand"
+     }
+    ],
+    "time": "main"
+   }
+  },
   "sha256": "6d84a215e00ec22c315dc269b42622d41f6d8fc03a83f76089e7f23b557bc1e5"
  },
  "magic_item|Arms and Equipment Guide|Chargebreaker": {
@@ -2517,7 +2574,67 @@
   "sha256": "8f04811b87f6056adb16eb82348f28cd827770666677e7864ba81eab8853b284"
  },
  "magic_item|Arms and Equipment Guide|Crazed": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [
+   "activation time unstated (a standard action here, as emotion)",
+   "a raging barbarian's feat and skill restrictions (needs feature: barbarian rage)",
+   "does not stack with emotion (rage) or barbarian rage"
+  ],
+  "params": {},
+  "pools": {
+   "cx_crazed": {
+    "max": 1,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Rage": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_crazed": 1
+    },
+    "effects": [
+     {
+      "bonus": "morale",
+      "group": "cx.crazed.str",
+      "op": "mod",
+      "stat": "str",
+      "turns": 3,
+      "until": "end",
+      "value": 2
+     },
+     {
+      "bonus": "morale",
+      "group": "cx.crazed.con",
+      "op": "mod",
+      "stat": "con",
+      "turns": 3,
+      "until": "end",
+      "value": 2
+     },
+     {
+      "bonus": "morale",
+      "group": "cx.crazed.will",
+      "op": "mod",
+      "stat": "will",
+      "turns": 3,
+      "until": "end",
+      "value": 1
+     },
+     {
+      "group": "cx.crazed.ac",
+      "op": "mod",
+      "stat": "ac",
+      "turns": 3,
+      "until": "end",
+      "value": -1
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "2f528c117bc56396bbb6fae59ecdcbc4eaadbb1581e560d2a71abab6108c4753"
  },
  "magic_item|Arms and Equipment Guide|Create": {
@@ -2730,7 +2847,42 @@
   "sha256": "f6677dee6935c8e1064bc2e536afd6b9b5b3f31740320f0c22af87ae81b29ffd"
  },
  "magic_item|Arms and Equipment Guide|Cutlass of Surety": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "derive": {
+   "accuracy": [
+    "attack",
+    2
+   ],
+   "bonus": [
+    "damage_bonus",
+    2
+   ]
+  },
+  "enhancement": 2,
+  "kind": "weapon",
+  "omitted": [
+   "the wielder cannot be disarmed (needs primitive: immunity to being disarmed)"
+  ],
+  "params": {
+   "attack": 5,
+   "damage_bonus": 2
+  },
+  "pools": {},
+  "rules": {
+   "Cutlass of Surety": {
+    "effects": [
+     {
+      "accuracy": "$accuracy",
+      "bonus": "$bonus",
+      "critical": 19,
+      "dice": "1d6",
+      "multiplier": 2,
+      "op": "profile",
+      "power_category": "light"
+     }
+    ],
+    "time": "main"
+   }
+  },
   "sha256": "efbd0757d8791dbbad6a37bd409ef474b9a8b482938e25d0773a64db69049bad"
  },
  "magic_item|Arms and Equipment Guide|Dagger of Defense": {
@@ -2773,7 +2925,43 @@
   "sha256": "f0088f7a97dd73cc472c9ab99d36363ec62c8acc3745b71c79e3246efb819365"
  },
  "magic_item|Arms and Equipment Guide|Dagger of Entry": {
-  "gap": "no combat effect: utility",
+  "derive": {
+   "accuracy": [
+    "attack",
+    1
+   ],
+   "bonus": [
+    "damage_bonus",
+    1
+   ]
+  },
+  "enhancement": 1,
+  "kind": "weapon",
+  "omitted": [
+   "+1 read as '+t' in the alternate AEG scan and checked against the market price (a +1 dagger and three 1/day spells, 18,502 gp)",
+   "knock, find traps and detect secret doors 1/day (no combat effect)"
+  ],
+  "params": {
+   "attack": 5,
+   "damage_bonus": 2
+  },
+  "pools": {},
+  "rules": {
+   "Dagger of Entry": {
+    "effects": [
+     {
+      "accuracy": "$accuracy",
+      "bonus": "$bonus",
+      "critical": 19,
+      "dice": "1d4",
+      "multiplier": 2,
+      "op": "profile",
+      "power_category": "light"
+     }
+    ],
+    "time": "main"
+   }
+  },
   "sha256": "fb6546cd67490ea62bf91341314229b6450cb2238d58f775fd97464455ff881b"
  },
  "magic_item|Arms and Equipment Guide|Dancing": {
@@ -2850,7 +3038,7 @@
   "sha256": "4c94378aae967051ac160e0ee1da958647de558a35d5900e3c9244a1ce99f87f"
  },
  "magic_item|Arms and Equipment Guide|Distracting": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: aura forcing a save each round on everyone fighting the wearer (daze, DC unstated); spell Hypnotic Pattern: needs primitive: compulsion",
   "sha256": "b22f6dbe6fd4cb618718afa4c77d98a65ced61fad25f2de633dd807ca96b9b3d"
  },
  "magic_item|Arms and Equipment Guide|Doorbreaker": {
@@ -3308,7 +3496,39 @@
   "sha256": "d0e880d12e916117161458ea1755692917a06ffc93243662f2a2c24d7fc57fa9"
  },
  "magic_item|Arms and Equipment Guide|Feathered": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "derive": {},
+  "kind": "spell",
+  "omitted": [
+   "caster level 5th: the scan reads 'Sth'",
+   "up to 50 minutes of flight a day, divided as the wearer likes: one activation covers the fight"
+  ],
+  "params": {},
+  "pools": {
+   "cx_feathered": {
+    "max": 1,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Fly": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_feathered": 1
+    },
+    "effects": [
+     {
+      "group": "codex.fly.flight",
+      "op": "mod",
+      "stat": "flight",
+      "turns": 50,
+      "until": "end",
+      "value": 1
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "0ff76f57f7ca04392a81a0e7e148a8b22e9c28f8fc1b9d57388e6dc92b26527c"
  },
  "magic_item|Arms and Equipment Guide|Fellowship": {
@@ -3402,7 +3622,7 @@
   "sha256": "a13d5b3f882a952d0c8cb3ed13712ab93ed32bc63b8b65a28d12489b5fdea73c"
  },
  "magic_item|Arms and Equipment Guide|Fierce": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: moving the Dexterity bonus from AC to damage",
   "sha256": "2fcf4057c426929cb30a721a3cb8cad40f89fce34a3160ea8fd0ebbd34834807"
  },
  "magic_item|Arms and Equipment Guide|Filcher’s Friend": {
@@ -3449,7 +3669,49 @@
   "sha256": "d878c614108071012ac3ba90da6ae13bc3da0aa063416cb76f6e84a9c17f4a2c"
  },
  "magic_item|Arms and Equipment Guide|Flameshroud Axe": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "derive": {
+   "accuracy": [
+    "attack",
+    3
+   ],
+   "bonus": [
+    "damage_bonus",
+    3
+   ]
+  },
+  "enhancement": 3,
+  "kind": "weapon",
+  "omitted": [
+   "fire shield (chill), 1/day, full-round (needs primitive: damage to a creature that strikes the wearer; needs primitive: energy resistance modifier)",
+   "hardness 15, 30 hp (needs primitive: object hardness (sunder))"
+  ],
+  "params": {
+   "attack": 5,
+   "damage_bonus": 2
+  },
+  "pools": {},
+  "rules": {
+   "Flameshroud Axe": {
+    "effects": [
+     {
+      "accuracy": "$accuracy",
+      "bonus": "$bonus",
+      "critical": 20,
+      "dice": "1d8",
+      "multiplier": 3,
+      "op": "profile",
+      "power_category": "one_hand",
+      "riders": [
+       {
+        "kind": "fire",
+        "value": "1d6"
+       }
+      ]
+     }
+    ],
+    "time": "main"
+   }
+  },
   "sha256": "f6ac82c570ad61e88b8c5308bd2fc779bfe943c5e55e65851e24e4c971e121fb"
  },
  "magic_item|Arms and Equipment Guide|Foe Reaper": {
@@ -3881,7 +4143,7 @@
   "sha256": "b6322bf47c43245d6bda8f764c7b0aea4ed35716a13e716218e09b864abffeb6"
  },
  "magic_item|Arms and Equipment Guide|Grasping": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: modifier on trip and disarm attempts",
   "sha256": "9a00f441461d5e20c25c4a0989da0d3e464398c02f7a900d4a85418010c18e28"
  },
  "magic_item|Arms and Equipment Guide|Grasping Dagger": {
@@ -3967,7 +4229,44 @@
   "sha256": "aa1a4ff74d68b9b3059168114dace2b4edaa748b9ce5097f546f341f0d949622"
  },
  "magic_item|Arms and Equipment Guide|Guardian Bow": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "derive": {
+   "accuracy": [
+    "attack",
+    2
+   ],
+   "bonus": [
+    "damage_bonus",
+    2
+   ]
+  },
+  "enhancement": 2,
+  "kind": "weapon",
+  "omitted": [
+   "mighty (+3): the sheet's damage_bonus carries the Strength bonus",
+   "firing provokes attacks of opportunity only from the target (needs primitive: attacks of opportunity for firing a ranged weapon)"
+  ],
+  "params": {
+   "attack": 5,
+   "damage_bonus": 2
+  },
+  "pools": {},
+  "rules": {
+   "Guardian Bow": {
+    "effects": [
+     {
+      "accuracy": "$accuracy",
+      "bonus": "$bonus",
+      "critical": 20,
+      "dice": "1d8",
+      "max_range": 110,
+      "multiplier": 3,
+      "op": "profile",
+      "ranged": true
+     }
+    ],
+    "time": "main"
+   }
+  },
   "sha256": "d366b2c574b0938d16bbf5003fcab35e683cd39373f7808f5baad16eb94347a2"
  },
  "magic_item|Arms and Equipment Guide|Guerrilla Spear": {
@@ -4235,7 +4534,7 @@
   "sha256": "b71df7a95ce2276fa17fcfcb0b415f8ba518ff082195e6bbc5f696c37f76ff6a"
  },
  "magic_item|Arms and Equipment Guide|Harmony": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: flanking bonus modifier (+4 instead of +2)",
   "sha256": "d49b9934d157e15729b139cb56808df1668fa4498d409cd52109dcc6f135f2b9"
  },
  "magic_item|Arms and Equipment Guide|Havoc Blade": {
@@ -4378,7 +4677,43 @@
   "sha256": "3320cae12bdd46bba090ec8298608f43e999fc433c6b04e231980bc5dd8dc91b"
  },
  "magic_item|Arms and Equipment Guide|Incandescent Sword": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "derive": {
+   "accuracy": [
+    "attack",
+    4
+   ],
+   "bonus": [
+    "damage_bonus",
+    4
+   ]
+  },
+  "enhancement": 4,
+  "kind": "weapon",
+  "omitted": [
+   "holy: +2d6 against evil (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))",
+   "light in a 30-foot radius for a chaotic good wielder (no combat effect)"
+  ],
+  "params": {
+   "attack": 5,
+   "damage_bonus": 2
+  },
+  "pools": {},
+  "rules": {
+   "Incandescent Sword": {
+    "effects": [
+     {
+      "accuracy": "$accuracy",
+      "bonus": "$bonus",
+      "critical": 19,
+      "dice": "2d6",
+      "multiplier": 2,
+      "op": "profile",
+      "power_category": "two_hand"
+     }
+    ],
+    "time": "main"
+   }
+  },
   "sha256": "9f97c101e290f6a99ca9b01c0dff5ddf26e2450d2722035b624ac09ad57a0f39"
  },
  "magic_item|Arms and Equipment Guide|Incense of the Gorgon": {
@@ -4912,7 +5247,44 @@
   "sha256": "665a8fdc0d6244bf2c978499421027ad35d68dc88bee3b3f6319383e14f77d19"
  },
  "magic_item|Arms and Equipment Guide|Mace of Form": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "derive": {
+   "accuracy": [
+    "attack",
+    2
+   ],
+   "bonus": [
+    "damage_bonus",
+    2
+   ]
+  },
+  "enhancement": 2,
+  "kind": "weapon",
+  "omitted": [
+   "bane (shapechanger) (needs primitive: damage rider limited by target type)",
+   "a hit forces a creature not in its natural form back to it, Fort DC 22 (needs primitive: polymorph)",
+   "the wielder ignores shapechanging magic (needs primitive: polymorph)"
+  ],
+  "params": {
+   "attack": 5,
+   "damage_bonus": 2
+  },
+  "pools": {},
+  "rules": {
+   "Mace of Form": {
+    "effects": [
+     {
+      "accuracy": "$accuracy",
+      "bonus": "$bonus",
+      "critical": 20,
+      "dice": "1d6",
+      "multiplier": 2,
+      "op": "profile",
+      "power_category": "light"
+     }
+    ],
+    "time": "main"
+   }
+  },
   "sha256": "2d400f07bad98e76edde413036b22c8c0870128afce6ecc4ccd8e6f9238409bd"
  },
  "magic_item|Arms and Equipment Guide|Mace of Unlife": {
@@ -5536,7 +5908,7 @@
   "sha256": "c4cfddc6edc71286c9b61acf32ce858b041354cda3633e9b5a7d66d4d7d32620"
  },
  "magic_item|Arms and Equipment Guide|Proficient": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "engine built-in: proficiency is a sheet total (no nonproficiency penalty with this weapon)",
   "sha256": "c80ae478f52a4d088db685fb0aaab2bc216a0fe3897e7ff5091ac5a9918a4dbb"
  },
  "magic_item|Arms and Equipment Guide|Quick-Loading": {
@@ -6218,7 +6590,7 @@
   "sha256": "aca017177ef390ad9b08a01ee351892f7353f73d827137842a80ca2d1aa8aa96"
  },
  "magic_item|Arms and Equipment Guide|Shrinking": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "no combat effect: shrinks the weapon as shrink item",
   "sha256": "44fe9a8b245875a9d4f14419851922a41162cc3b333709e4b505e6e87385f76b"
  },
  "magic_item|Arms and Equipment Guide|Siangham of Focus": {
@@ -6522,7 +6894,43 @@
   "sha256": "81caba08e79097729667c1cc02bdc68a64487be6c0d6f033746afb9bf0e7122d"
  },
  "magic_item|Arms and Equipment Guide|Spear of the Hunt": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "derive": {
+   "accuracy": [
+    "attack",
+    1
+   ],
+   "bonus": [
+    "damage_bonus",
+    1
+   ]
+  },
+  "enhancement": 1,
+  "kind": "weapon",
+  "omitted": [
+   "bane (animal) (needs primitive: damage rider limited by target type)",
+   "the Track feat outdoors (no combat effect)"
+  ],
+  "params": {
+   "attack": 5,
+   "damage_bonus": 2
+  },
+  "pools": {},
+  "rules": {
+   "Spear of the Hunt": {
+    "effects": [
+     {
+      "accuracy": "$accuracy",
+      "bonus": "$bonus",
+      "critical": 20,
+      "dice": "1d6",
+      "multiplier": 2,
+      "op": "profile",
+      "power_category": "one_hand"
+     }
+    ],
+    "time": "main"
+   }
+  },
   "sha256": "187f65d324d13c39f474029845c3f47e6d82eccdf708648213a69e89f2f9138e"
  },
  "magic_item|Arms and Equipment Guide|Speedy Wheels": {
@@ -9612,7 +10020,43 @@
   "sha256": "13810511a66c84896a351eeb000b44abeaaa72d51fe4e8691ee3e6fc0337df44"
  },
  "magic_item|Dungeon Master's Guide v3.5|Maul of the Titans": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "derive": {
+   "accuracy": [
+    "attack",
+    3
+   ],
+   "bonus": [
+    "damage_bonus",
+    3
+   ]
+  },
+  "enhancement": 3,
+  "kind": "weapon",
+  "omitted": [
+   "triple damage against inanimate objects (needs primitive: object hardness (sunder))",
+   "-4 on attacks for a wielder with Strength below 18 (the sheet's attack carries it)"
+  ],
+  "params": {
+   "attack": 5,
+   "damage_bonus": 2
+  },
+  "pools": {},
+  "rules": {
+   "Maul of the Titans": {
+    "effects": [
+     {
+      "accuracy": "$accuracy",
+      "bonus": "$bonus",
+      "critical": 20,
+      "dice": "1d10",
+      "multiplier": 2,
+      "op": "profile",
+      "power_category": "two_hand"
+     }
+    ],
+    "time": "main"
+   }
+  },
   "sha256": "d1cc9909f2c86cfa33315deddf4a2624ece6a975e8bc0c0d2f050a60b4b2bba1"
  },
  "magic_item|Dungeon Master's Guide v3.5|Medallion of Thought Projection": {
@@ -10278,7 +10722,35 @@
   "sha256": "feaa98672e8037b39230a73895825bd62b50050a268aec06f8ebd7db09ce77b7"
  },
  "magic_item|Dungeon Master's Guide v3.5|Robe of Powerlessness": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "forgetting spells and magic knowledge (the sheet's spells)",
+   "removal needs remove curse and heal (no combat effect)"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Robe of Powerlessness": {
+    "effects": [
+     {
+      "group": "cx.robe_of_powerlessness.str",
+      "op": "mod",
+      "stat": "str",
+      "until": "encounter",
+      "value": -10
+     },
+     {
+      "group": "cx.robe_of_powerlessness.int",
+      "op": "mod",
+      "stat": "int",
+      "until": "encounter",
+      "value": -10
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "59a3b9e82279db8b6602242310f4678fe1d7415575f78010c79fe872c0ca3769"
  },
  "magic_item|Dungeon Master's Guide v3.5|Robe of Stars": {
@@ -10463,7 +10935,7 @@
   "sha256": "adfc04922c6823b1a0ab8a1d67b994d926d50f19f749009e29fef6f5666e4a1d"
  },
  "magic_item|Dungeon Master's Guide v3.5|Spell Storing": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: spells stored in an item and cast by the wearer",
   "sha256": "03de4e080f5372db8a12c83d77fc4a426060bfc650d1b0fa00a21010949b1ba2"
  },
  "magic_item|Dungeon Master's Guide v3.5|Spell Storing, Major": {
@@ -10884,7 +11356,43 @@
   "sha256": "ed4a26288b73f5dd4efa39670396c54823fce51cfe4d90a3be08bc086bc3f2fa"
  },
  "magic_item|Dungeon Master's Guide v3.5|Trident of Fish Command": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "derive": {
+   "accuracy": [
+    "attack",
+    1
+   ],
+   "bonus": [
+    "damage_bonus",
+    1
+   ]
+  },
+  "enhancement": 1,
+  "kind": "weapon",
+  "omitted": [
+   "charm up to 14 HD of aquatic animals, Will DC 16, 3/day (needs primitive: compulsion)",
+   "speak with animals (no combat effect)"
+  ],
+  "params": {
+   "attack": 5,
+   "damage_bonus": 2
+  },
+  "pools": {},
+  "rules": {
+   "Trident of Fish Command": {
+    "effects": [
+     {
+      "accuracy": "$accuracy",
+      "bonus": "$bonus",
+      "critical": 20,
+      "dice": "1d8",
+      "multiplier": 2,
+      "op": "profile",
+      "power_category": "one_hand"
+     }
+    ],
+    "time": "main"
+   }
+  },
   "sha256": "88928a04adeb25b89fafa9b19b81728307b7da316c8f0bc61e416b042c1eacfb"
  },
  "magic_item|Dungeon Master's Guide v3.5|Trident of Warning": {
@@ -11053,7 +11561,7 @@
   "sha256": "535e5e4b3d67b593a93605e4cb30157becefd3af7ef4766ad980fcc11f5f0382"
  },
  "magic_item|Magic Item Compendium|Aberrant Sphere": {
-  "gap": "needs primitive: summoned creature",
+  "gap": "needs primitive: summoned creature (the encounter declares the creatures summoned; no choker, grick or carrion crawler card ships with the item); Will penalty while it serves",
   "sha256": "e360610c9f11c8cc897dc2216ea11a670761a17de1a71e3f90ec28145acdbee0"
  },
  "magic_item|Magic Item Compendium|Acidic": {
@@ -11105,7 +11613,7 @@
   "sha256": "2ba5741e62e7c8f7fa26fc4028da44f4f3f001d23c1e82e2af9b68989ddfe327"
  },
  "magic_item|Magic Item Compendium|Adamantine Mind Blade Gauntlets": {
-  "gap": "needs primitive: damage reduction modifier",
+  "gap": "needs feature: soulknife mind blade (adamantine; DR bypass awaits an owner ruling)",
   "sha256": "63a765604dc967bf109d5ee39db1726b5c13c3e81b859f0d095e960d186a64ea"
  },
  "magic_item|Magic Item Compendium|Agility": {
@@ -11283,11 +11791,42 @@
   "sha256": "1cd379ebb4f63a503b1723683046113be8bbace0b7e725a7ae17778f06d34ba5"
  },
  "magic_item|Magic Item Compendium|Anchoring, Greater": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: modifier on checks to resist bull rush, overrun and trip",
   "sha256": "079a78ad0fece79b6dac2ae22b5afc2e390b86f40d73f32f41a166a8203ee604"
  },
  "magic_item|Magic Item Compendium|Angelhelm": {
-  "gap": "needs primitive: damage reduction modifier",
+  "derive": {},
+  "kind": "spell",
+  "omitted": [
+   "only a good wearer benefits (the sheet equips it only for one)",
+   "melee attacks count as good-aligned against DR (DR bypass awaits an owner ruling)",
+   "dispel evil, DC 17 (needs primitive: dispelling)",
+   "resist energy, acid or cold (needs primitive: energy resistance modifier)"
+  ],
+  "params": {},
+  "pools": {
+   "cx_angelhelm": {
+    "max": 1,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Cure Critical Wounds": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_angelhelm": 1
+    },
+    "effects": [
+     {
+      "op": "heal",
+      "value": "4d8+9"
+     }
+    ],
+    "living_self": true,
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "aa9b47f584aa0e90a4419b66022ce615fa15caac7fec0ff4a4e835e4e79ac796"
  },
  "magic_item|Magic Item Compendium|Ankh Of Ascension": {
@@ -12352,7 +12891,7 @@
   "sha256": "f42c6be0be19227c12d35eb6d823a99d1e0c7bcd5e82c7493ec2389c9e74ae65"
  },
  "magic_item|Magic Item Compendium|Brash": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs feature: barbarian rage (3 more rounds of rage and immunity to fear while raging)",
   "sha256": "96cc29fb63bf85706c1a1ef30bcfb1a5b4d825719c2fa8cc28fe32cff273d96c"
  },
  "magic_item|Magic Item Compendium|Breastplate Of Terror": {
@@ -12391,7 +12930,7 @@
   "sha256": "c4bafe2bdf31f7f568a1abf8c73970f6fb25ebc2d051a997875e63a3d06611c4"
  },
  "magic_item|Magic Item Compendium|Brutal Surge": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: bull rush after a hit (forced movement)",
   "sha256": "616ea179e5c016360ab9eacd2c7c87199bce6dcee96a93984f1820ced9542c9e"
  },
  "magic_item|Magic Item Compendium|Brute Gauntlets": {
@@ -12494,7 +13033,7 @@
   "sha256": "8339d5741dda684e693a0a25c53bae2fc796fadf028d93fc5fe05d81e7b036e4"
  },
  "magic_item|Magic Item Compendium|Changeling": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: a weapon whose wielder switches between base forms (spear, shortspear, longspear)",
   "sha256": "a7298d2ed5772664e0438a310be9a6945a2e34b8be8957005ea2872d4ad5b87e"
  },
  "magic_item|Magic Item Compendium|Chargebreaker": {
@@ -12502,7 +13041,7 @@
   "sha256": "e4283787a52e54063cebcd5b09927fb48820833275ee2445c01eba8c0c733635"
  },
  "magic_item|Magic Item Compendium|Charging": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs feature: mounted combat (+2d6 on a mounted charge)",
   "sha256": "733c29a3de625440233d33bb93536f97c225501a06907e4fdf0c7431120d8c97"
  },
  "magic_item|Magic Item Compendium|Charm Of Countersong": {
@@ -12751,7 +13290,41 @@
   "sha256": "9116bfd16bb9b2a958a1a10cf2e7c27af4322687c1d43de2abbd05a1bde6ef8b"
  },
  "magic_item|Magic Item Compendium|Collision": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "derive": {
+   "bonus": [
+    "damage_bonus",
+    5
+   ]
+  },
+  "kind": "property",
+  "omitted": [
+   "damage_bonus is the wielder's own plus the property's 5"
+  ],
+  "params": {
+   "attack": 5,
+   "critical": 19,
+   "damage_bonus": 2,
+   "dice": "1d8",
+   "multiplier": 2,
+   "ranged": false
+  },
+  "pools": {},
+  "rules": {
+   "Collision": {
+    "effects": [
+     {
+      "accuracy": "$attack",
+      "bonus": "$bonus",
+      "critical": "$critical",
+      "dice": "$dice",
+      "multiplier": "$multiplier",
+      "op": "profile",
+      "ranged": "$ranged"
+     }
+    ],
+    "time": "main"
+   }
+  },
   "sha256": "6cc6f799c735b213bbd4d9ada28f307eb5f0bcf8865d1dde9783e2b9aa5ab079"
  },
  "magic_item|Magic Item Compendium|Commander": {
@@ -12763,7 +13336,7 @@
   "sha256": "0f6009f5ceca22e27182eef8f53a8dadacc9cca9bca5d98fe7a4ea9fb1d4bc41"
  },
  "magic_item|Magic Item Compendium|Consumptive": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling) (+1d8 against living creatures; damage rider limited by target type)",
   "sha256": "3333c6292de5cd18eff12016a5ed2e8b8629a2557f65cc514472164002b6c28c"
  },
  "magic_item|Magic Item Compendium|Contact Medallion": {
@@ -12779,7 +13352,42 @@
   "sha256": "804e6cc3fcf6a0fd8b94c1ded16e0fc148d142b3b409f230cb3590dbb8fbabcd"
  },
  "magic_item|Magic Item Compendium|Corrosive": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "derive": {},
+  "kind": "property",
+  "omitted": [
+   "activated and ended by command (on for the whole fight)"
+  ],
+  "params": {
+   "attack": 5,
+   "critical": 19,
+   "damage_bonus": 2,
+   "dice": "1d8",
+   "multiplier": 2,
+   "ranged": false
+  },
+  "pools": {},
+  "rules": {
+   "Corrosive": {
+    "effects": [
+     {
+      "accuracy": "$attack",
+      "bonus": "$damage_bonus",
+      "critical": "$critical",
+      "dice": "$dice",
+      "multiplier": "$multiplier",
+      "op": "profile",
+      "ranged": "$ranged",
+      "riders": [
+       {
+        "kind": "acid",
+        "value": "1d6"
+       }
+      ]
+     }
+    ],
+    "time": "main"
+   }
+  },
   "sha256": "9a2efb4ddb77c895eca2f135b61820e5f72989e28e551bc21ec56b2885915867"
  },
  "magic_item|Magic Item Compendium|Corsair’S Eyepatch": {
@@ -12827,7 +13435,43 @@
   "sha256": "2992634e05e667f91e96832ed62955cddaaeddb9fc8a59b50d95f089d1937f7e"
  },
  "magic_item|Magic Item Compendium|Crystal Echoblade": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "derive": {
+   "accuracy": [
+    "attack",
+    1
+   ],
+   "bonus": [
+    "damage_bonus",
+    1
+   ]
+  },
+  "enhancement": 1,
+  "kind": "weapon",
+  "omitted": [
+   "+1 longsword read from the MIC text layer (the Codex scan cuts the row)",
+   "sonic damage equal to half the bard level while using bardic music (needs feature: bardic music)"
+  ],
+  "params": {
+   "attack": 5,
+   "damage_bonus": 2
+  },
+  "pools": {},
+  "rules": {
+   "Crystal Echoblade": {
+    "effects": [
+     {
+      "accuracy": "$accuracy",
+      "bonus": "$bonus",
+      "critical": 19,
+      "dice": "1d8",
+      "multiplier": 2,
+      "op": "profile",
+      "power_category": "one_hand"
+     }
+    ],
+    "time": "main"
+   }
+  },
   "sha256": "bf2bd94cfa5eaf3797044f5af4d66ab13467834cb9c233cdadede50b465dc201"
  },
  "magic_item|Magic Item Compendium|Crystal Mask Of Detection": {
@@ -12971,7 +13615,7 @@
   "sha256": "4b7ab980747e25a2a32feb583c1a4fe34ef4472d78c4d1f2a0cee77758dfa018"
  },
  "magic_item|Magic Item Compendium|Cursespewing": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: condition on a confirmed critical hit (-4 on attacks, saves and checks for 1 minute)",
   "sha256": "2df05c15394b12fce52aa7db7be281d78b70be323ddc092b913bd147db8f2a83"
  },
  "magic_item|Magic Item Compendium|Daern’S Instant Tent": {
@@ -13057,7 +13701,38 @@
   "sha256": "8ca998152f803712fbe1d5f7db6bfbf82910fd6d75f47b1867cd2c461d9d028a"
  },
  "magic_item|Magic Item Compendium|Deadly Precision": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "derive": {},
+  "kind": "property",
+  "omitted": [
+   "only for a wielder with sneak attack or sudden strike (the sheet equips it only for one); sudden strike's own trigger (denied Dexterity only)"
+  ],
+  "params": {
+   "attack": 5,
+   "critical": 19,
+   "damage_bonus": 2,
+   "dice": "1d8",
+   "multiplier": 2,
+   "ranged": false
+  },
+  "pools": {},
+  "rules": {
+   "Deadly Precision": {
+    "effects": [
+     {
+      "accuracy": "$attack",
+      "bonus": "$damage_bonus",
+      "critical": "$critical",
+      "dice": "$dice",
+      "multiplier": "$multiplier",
+      "op": "profile",
+      "precision": "1d6",
+      "precision_when": "denied_or_flanked",
+      "ranged": "$ranged"
+     }
+    ],
+    "time": "main"
+   }
+  },
   "sha256": "1cdd50fb4a350aa227b657afdd7bee49ec7e80c0f94c239a2b4d8e928c565f0b"
  },
  "magic_item|Magic Item Compendium|Death Spike": {
@@ -13116,7 +13791,7 @@
   "sha256": "0f7d5af3b18d8cfcc9428e9b52e3c8f2be6f8ea9165c125d5762b4b96f3e5eee"
  },
  "magic_item|Magic Item Compendium|Defensive Surge": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: AC bonus after a hit while fighting defensively or using Combat Expertise",
   "sha256": "b53d00a307a14971930d2714fc7958249a8df7d5eef1810c1b6c1cd1a38731ba"
  },
  "magic_item|Magic Item Compendium|Demolition Crystal": {
@@ -13148,11 +13823,11 @@
   "sha256": "46f3c72c4160f8c82134d047bfaafa88ff401bd1e0b737662ded485da2180d46"
  },
  "magic_item|Magic Item Compendium|Disarming": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: modifier on disarm attempts; immunity to being disarmed",
   "sha256": "d34c03e2e1646365a383a8fd5b77ec702d8267af0cf169802c12376e09572b99"
  },
  "magic_item|Magic Item Compendium|Dislocator": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: forced movement (teleporting the target 10 feet, Will DC 17)",
   "sha256": "c22230bffe89a01cd885a84d014905d0569576ea55d0399b03c8834718632124"
  },
  "magic_item|Magic Item Compendium|Dislocator, Great": {
@@ -13205,7 +13880,7 @@
   "sha256": "4fee539a2ea222e9985c726fdac89a5b310dc69f49b7502c94ba9eb400f33db9"
  },
  "magic_item|Magic Item Compendium|Divine Wrath": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs feature: turn or rebuke undead (expending a turning attempt); needs primitive: damage rider limited by target type (undead)",
   "sha256": "0a1a14ad63e7e1f9db6b918d95c0c29cb1997d5bb0be973a60b3398c0a93e923"
  },
  "magic_item|Magic Item Compendium|Domain Draught": {
@@ -13241,11 +13916,11 @@
   "sha256": "e4b49f592983e589f0c6f8a33dfd2e3b86e1d4a5011f6f0ebb26ec47cbd35b21"
  },
  "magic_item|Magic Item Compendium|Dragondodger": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: evasion against breath weapons only",
   "sha256": "815d07e5f745bb0e78dbb3a1ee3881a5b83e9c9dd35af94fd1a44d48cb29c4f0"
  },
  "magic_item|Magic Item Compendium|Dragondoom": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: damage rider limited by target type (dragons, by size)",
   "sha256": "90452dd0b0a20c7c7af8db48a707a0ab5e05c8b3ec7dd7a50c3a798f47e84ebc"
  },
  "magic_item|Magic Item Compendium|Dragondoom Scepter": {
@@ -13428,7 +14103,43 @@
   "sha256": "3cbf4f8b2cecc37341b8fe8192960d46fb92a09da941ab44f5ba00461335be03"
  },
  "magic_item|Magic Item Compendium|Energy Aura": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "derive": {},
+  "kind": "property",
+  "omitted": [
+   "acid, cold, electricity or fire, chosen when activated: the sheet's kind names it"
+  ],
+  "params": {
+   "attack": 5,
+   "critical": 19,
+   "damage_bonus": 2,
+   "dice": "1d8",
+   "kind": "fire",
+   "multiplier": 2,
+   "ranged": false
+  },
+  "pools": {},
+  "rules": {
+   "Energy Aura": {
+    "effects": [
+     {
+      "accuracy": "$attack",
+      "bonus": "$damage_bonus",
+      "critical": "$critical",
+      "dice": "$dice",
+      "multiplier": "$multiplier",
+      "op": "profile",
+      "ranged": "$ranged",
+      "riders": [
+       {
+        "kind": "$kind",
+        "value": "1d6"
+       }
+      ]
+     }
+    ],
+    "time": "main"
+   }
+  },
   "sha256": "f722ad4a8aa167167ee96929e4e3b18237b21fb7059b97480bcbd122226782de"
  },
  "magic_item|Magic Item Compendium|Energy Defense": {
@@ -13440,7 +14151,7 @@
   "sha256": "5a4453cd2348ecbb2eea165fa2ee1a0f3f32d32ae851507e96c55d8a0bda5767"
  },
  "magic_item|Magic Item Compendium|Energy Surge": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: damage bonus on the next attack only (+3d6 energy after a hit, 1 + Con bonus a day); functions as its prerequisite property",
   "sha256": "c46344d5b017971297e1824af28c9486eb24f7cab5737f4af2edc02d28a1cacf"
  },
  "magic_item|Magic Item Compendium|Enervating": {
@@ -13464,7 +14175,7 @@
   "sha256": "a520d940a762c2866a6e0df049522a05a4df7ede36d634c695ef90d79931eeba"
  },
  "magic_item|Magic Item Compendium|Ethereal Reaver": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: ghost touch (ignoring the incorporeal miss chance); spell See Invisibility: needs primitive: see invisibility",
   "sha256": "897e82a5240350c1f77ae5760cf083450ed8d5d708b63b10115fcc9aca2e4ad6"
  },
  "magic_item|Magic Item Compendium|Everbright": {
@@ -13594,11 +14305,61 @@
   "sha256": "a514fcb32f877b1448fce53bc973128a524ba358bb217a1ba3311c7f54672241"
  },
  "magic_item|Magic Item Compendium|Fleshgrinding": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: a weapon left in the foe that damages it each round",
   "sha256": "b416fec8c04cadd25a61903d3dabf144b2c55d9cfb707ac1f008ab076eb340de"
  },
  "magic_item|Magic Item Compendium|Fochlucan Bandore": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "derive": {
+   "dc_flare": [
+    "ability",
+    10
+   ]
+  },
+  "kind": "spell",
+  "omitted": [
+   "needs 2 ranks in Perform (string instruments) (the sheet equips it only for such a wielder)",
+   "+2 on Perform (string instruments); light, mending and message (no combat effect)"
+  ],
+  "params": {
+   "ability": 3
+  },
+  "pools": {
+   "cx_fochlucan_bandore": {
+    "max": 1,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Flare": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_fochlucan_bandore": 1
+    },
+    "effects": [
+     {
+      "cl": 3,
+      "dc": "$dc_flare",
+      "except": {
+       "types": [
+        "ooze"
+       ]
+      },
+      "group": "prc8.flare.accuracy",
+      "op": "mod",
+      "save": "fort",
+      "sr": true,
+      "stat": "accuracy",
+      "target": "other",
+      "turns": 10,
+      "until": "end",
+      "value": -1
+     }
+    ],
+    "manual": true,
+    "needs_sight": true,
+    "time": "main"
+   }
+  },
   "sha256": "aace240b6f7445e778b152f5cb600eae0668563659a0ea1bc3b903640eeca32a"
  },
  "magic_item|Magic Item Compendium|Force": {
@@ -13942,7 +14703,7 @@
   "sha256": "34419f629e9057d6fcd2254630a82ca1f362686df49786912a78b8ad2b92ceca"
  },
  "magic_item|Magic Item Compendium|Ghost Strike": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: ghost touch (ignoring the incorporeal miss chance); needs primitive: sneak attacks and critical hits against undead",
   "sha256": "45cbae410e4382b6e09f4c5e334203c829c661ed6f75bc01f71cd237b19fa5f4"
  },
  "magic_item|Magic Item Compendium|Ghost Ward": {
@@ -14693,7 +15454,7 @@
   "sha256": "d33aea73795f2b1f11d5ea1edf40bcff2d6e725ea83a1bd9aaa0f1f68057cf35"
  },
  "magic_item|Magic Item Compendium|Hideaway": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "no combat effect: folds the weapon small to conceal it (+2 Sleight of Hand)",
   "sha256": "a49b3eadc6fa079a1b3db200624b1517266edb5144533bdf6c7290488fe41931"
  },
  "magic_item|Magic Item Compendium|Holy Surge": {
@@ -14783,7 +15544,7 @@
   "sha256": "7bd11a6b897db5e61aded924b6c2adc5f054c5b699981b82a7c2e87e30bddd9a"
  },
  "magic_item|Magic Item Compendium|Hunting": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs feature: ranger favored enemy (+4 damage)",
   "sha256": "27fa3d0a3bbc864331be3c056ceddad6f0021cc67bfef2e30e4b1e37c8ddd7c7"
  },
  "magic_item|Magic Item Compendium|Icy Strand Of The North": {
@@ -14799,7 +15560,7 @@
   "sha256": "f73c590cc6c20cafc32a0918d1747d0555e0ed1a9ca4d5d99c4c74238bf5eca9"
  },
  "magic_item|Magic Item Compendium|Illusion Bane": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: ignoring miss chances from illusions; dispelling illusions",
   "sha256": "7758782577e08c2e969ac37f40f17e932e43f7d5ba2b9e9d7fb68afb510b207b"
  },
  "magic_item|Magic Item Compendium|Illusion Theft": {
@@ -14807,11 +15568,64 @@
   "sha256": "743c8f350d61b275efad45a6250f893940ac9cb5180a81ca18355a8cbfb71166"
  },
  "magic_item|Magic Item Compendium|Impact": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: doubled threat range on the wielder's own weapon (a property, not a weapon of known base)",
   "sha256": "5ba3a63083322cc30391f6ce4112a142fbd48096ed126b173e5f15511cba5542"
  },
  "magic_item|Magic Item Compendium|Impaling": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "derive": {},
+  "kind": "property+activated",
+  "omitted": [
+   "the swift activation makes the next attack in the turn a touch attack: here one attack against touch AC; a miss wastes the use"
+  ],
+  "params": {
+   "attack": 5,
+   "critical": 19,
+   "damage_bonus": 2,
+   "dice": "1d8",
+   "multiplier": 2,
+   "ranged": false
+  },
+  "pools": {
+   "cx_impaling": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Impaling": {
+    "effects": [
+     {
+      "accuracy": "$attack",
+      "bonus": "$damage_bonus",
+      "critical": "$critical",
+      "dice": "$dice",
+      "multiplier": "$multiplier",
+      "op": "profile",
+      "ranged": "$ranged"
+     }
+    ],
+    "time": "main"
+   },
+   "Impaling Strike": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_impaling": 1
+    },
+    "effects": [
+     {
+      "accuracy": "$attack",
+      "bonus": "$damage_bonus",
+      "critical": "$critical",
+      "dice": "$dice",
+      "multiplier": "$multiplier",
+      "op": "profile",
+      "touch": true
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "478ec07e34eaa9ce9198b535ccbee1a03086a712fa00c7d36819747d9adfd29c"
  },
  "magic_item|Magic Item Compendium|Impedance": {
@@ -14856,7 +15670,7 @@
   "sha256": "a23b67e9b7c17063878cc548b7f846efbfde95c01e322e419061d23272dbcaa8"
  },
  "magic_item|Magic Item Compendium|Incorporeal Binding": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: ghost touch (ignoring the incorporeal miss chance); needs primitive: suppressing a struck creature's incorporeality",
   "sha256": "84f3aea9bee6cde257062ba7a1165b9fd754ac5fc10a9969398e775eaa4f87c7"
  },
  "magic_item|Magic Item Compendium|Infinite Scrollcase": {
@@ -14876,7 +15690,7 @@
   "sha256": "cd85d929bd1dd4b419d620db7366f27b900da3a20b3c54555e09b59527c503d8"
  },
  "magic_item|Magic Item Compendium|Knockback": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: forced movement (5 feet on the next hit, Fort DC 19)",
   "sha256": "de3c8e87a7abbc66df26f133832ae85d7a36742f19cecaa021452bd2a59563d1"
  },
  "magic_item|Magic Item Compendium|Kyton Armor": {
@@ -15076,11 +15890,64 @@
   "sha256": "0c68de6dd5ba3d52cc78cd24f042dee551046f492ca24574a5a9acca647f51d9"
  },
  "magic_item|Magic Item Compendium|Lucky": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: rerolling a failed attack roll",
   "sha256": "4a67eff58e3af2691760bcd62c3407303188ca1ad491a5d9013713fa1d11365b"
  },
  "magic_item|Magic Item Compendium|Mac-Fuirmidh Cithern": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "derive": {},
+  "kind": "spell",
+  "omitted": [
+   "needs 4 ranks in Perform (string instruments) (the sheet equips it only for such a wielder)",
+   "+2 on Perform (string instruments) (no combat effect)",
+   "Sleep (buff on an ally at range)"
+  ],
+  "params": {},
+  "pools": {
+   "cx_mac_fuirmidh_cithern_cure_light_wounds": {
+    "max": 1,
+    "reset": "day"
+   },
+   "cx_mac_fuirmidh_cithern_mage_armor": {
+    "max": 1,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Cure Light Wounds": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_mac_fuirmidh_cithern_cure_light_wounds": 1
+    },
+    "effects": [
+     {
+      "op": "heal",
+      "value": "1d8+3"
+     }
+    ],
+    "living_self": true,
+    "manual": true,
+    "time": "main"
+   },
+   "Mage Armor": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_mac_fuirmidh_cithern_mage_armor": 1
+    },
+    "effects": [
+     {
+      "bonus": "base/aac",
+      "group": "d35e.mage armor.ac",
+      "op": "mod",
+      "stat": "ac",
+      "turns": 1800,
+      "until": "end",
+      "value": 4
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "589cc406cfcad82846be88e07b3a44649642c0def5cf3b48fa9c0eef250a9ee4"
  },
  "magic_item|Magic Item Compendium|Mace Of The Dark Children": {
@@ -15235,7 +16102,7 @@
   "sha256": "daa9b83d4049bee95657bcc5f96f345ed3b686c8dec866809562c74cc5847fa7"
  },
  "magic_item|Magic Item Compendium|Metalline": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: special material (DR bypass awaits an owner ruling)",
   "sha256": "9e093bf073c20efc7231a38c38f0c8fa2fce56fe7220c79a74b4ccfaf6073d61"
  },
  "magic_item|Magic Item Compendium|Meteoric Knife": {
@@ -15276,7 +16143,7 @@
   "sha256": "516085359ea3f219827f2d298004e89f9ed791981762fc3f3f883dc7b1a2e7b3"
  },
  "magic_item|Magic Item Compendium|Mighty Smiting": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs feature: smite",
   "sha256": "185a85c528aac37bab0afb9efc6beb5bb7317b6cf4769e69bb09edeeab591ab1"
  },
  "magic_item|Magic Item Compendium|Millennial Chainmail": {
@@ -15300,11 +16167,11 @@
   "sha256": "5ca812af2e35ef7a3f62f47cc79626f8b74bfee0e1aa41db4e21b65493cdb7ec"
  },
  "magic_item|Magic Item Compendium|Mindcrusher": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs feature: psionic power points; needs primitive: ability damage (Wisdom, Will DC 17)",
   "sha256": "2221be8b15a758fb3ceeb4afeb2e11164b644ad5a5a471f1f77527604348af96"
  },
  "magic_item|Magic Item Compendium|Mindfeeder": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs feature: psionic power points (temporary power points on a critical hit)",
   "sha256": "554d17813b475fd47d8ac59b59c0691ed67ae24dadfd454e3b54d014dd488a2d"
  },
  "magic_item|Magic Item Compendium|Mindvault": {
@@ -15360,7 +16227,7 @@
   "sha256": "d7cdd1f84c313c4f4ef9d0fbf9c409aee5f9dbf244fbc9911c62f4bc799b4f32"
  },
  "magic_item|Magic Item Compendium|Mobility": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: AC modifier against attacks of opportunity provoked by movement (Mobility)",
   "sha256": "6eefc122e473dc8338183e9c81e47f0da2fc0a4a0178903620a3c91bf8579da8"
  },
  "magic_item|Magic Item Compendium|Monocle Of Perusal": {
@@ -15409,7 +16276,7 @@
   "sha256": "2927806e3a3a71b6b298eae2d2853303b63b2528f5a604387ad95d7451d16ba8"
  },
  "magic_item|Magic Item Compendium|Morphing": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: a weapon whose wielder switches between base forms (any melee or thrown weapon of the same size)",
   "sha256": "f1c41594ef7043f38171dca46a4715f06bc9324ad391cccbf9acf507726e4a96"
  },
  "magic_item|Magic Item Compendium|Necklace Of Copper Dragon Scales": {
@@ -15579,7 +16446,7 @@
   "sha256": "9e87c124c30c8f31acdff9f31f17c964c5ca1d831c690d2ece22951e8a9ca123"
  },
  "magic_item|Magic Item Compendium|Overhead Shield": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: armor item (max Dex and check penalty) (+1 heavy steel shield); needs primitive: wall of force barrier",
   "sha256": "fe27ae52386b43b0cf3766d2cb67c1b335c2453225d3364b998832ef5902dbb0"
  },
  "magic_item|Magic Item Compendium|Owlfeather Armor": {
@@ -15791,11 +16658,41 @@
   "sha256": "39c42a68169d6233d70f45b80c6f343c224b8de6e886f327d9139a7e3adc7a59"
  },
  "magic_item|Magic Item Compendium|Power Storing": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs feature: psionic power points (a stored power released on a hit)",
   "sha256": "706486769876b22324281004416fad01185e17b0dd7950652cf0d0ec152a4836"
  },
  "magic_item|Magic Item Compendium|Precise": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "derive": {},
+  "kind": "property",
+  "omitted": [
+   "no -4 for shooting or throwing into melee; Precise Shot adds nothing more"
+  ],
+  "params": {
+   "attack": 5,
+   "critical": 19,
+   "damage_bonus": 2,
+   "dice": "1d8",
+   "multiplier": 2,
+   "ranged": true
+  },
+  "pools": {},
+  "rules": {
+   "Precise": {
+    "effects": [
+     {
+      "accuracy": "$attack",
+      "bonus": "$damage_bonus",
+      "critical": "$critical",
+      "dice": "$dice",
+      "multiplier": "$multiplier",
+      "op": "profile",
+      "ranged": true,
+      "shoot_into_melee": false
+     }
+    ],
+    "time": "main"
+   }
+  },
   "sha256": "de25e6bf68a6f0888a3a244a97255e1aec3c7a40a643001287acc2a8a1191ce3"
  },
  "magic_item|Magic Item Compendium|Prismatic Burst": {
@@ -15819,7 +16716,7 @@
   "sha256": "c29b820ec6c0a189a5fa0b6c65f48c3e5a661a3f901e11a736b7fc1670b05213"
  },
  "magic_item|Magic Item Compendium|Psychic": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs feature: psionic power points (enhancement by power point reserve)",
   "sha256": "89d439033546991e760eab0fdf6dcc78c17d9ed2434d66ead475e4dbd9471d82"
  },
  "magic_item|Magic Item Compendium|Psychokinetic": {
@@ -15907,11 +16804,50 @@
   "sha256": "369863db347a512445c0e548405c715e6a25cf26f63455db6099d82a0fb6e168"
  },
  "magic_item|Magic Item Compendium|Quarterstaff Of Battle": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "derive": {
+   "accuracy": [
+    "attack",
+    1
+   ],
+   "bonus": [
+    "damage_bonus",
+    1
+   ]
+  },
+  "enhancement": 1,
+  "kind": "weapon",
+  "omitted": [
+   "+1/+1 quarterstaff read from the MIC text layer (the Codex scan cuts the row); one end (needs feature: two-weapon fighting)",
+   "Improved Disarm (needs primitive: disarm feats)",
+   "deflecting ranged attacks for 2 rounds, 3/day (needs primitive: deflecting ranged attacks with a Reflex save)",
+   "speed on both ends for 5 rounds, 1/day (needs primitive: extra attack from a speed weapon)",
+   "battlestrike 1/day: +2d6 (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling)), prone and stunned 1 round, Fort DC 22 (needs primitive: damage bonus on the next attack only)"
+  ],
+  "params": {
+   "attack": 5,
+   "damage_bonus": 2
+  },
+  "pools": {},
+  "rules": {
+   "Quarterstaff Of Battle": {
+    "effects": [
+     {
+      "accuracy": "$accuracy",
+      "bonus": "$bonus",
+      "critical": 20,
+      "dice": "1d6",
+      "multiplier": 2,
+      "op": "profile",
+      "power_category": "two_hand"
+     }
+    ],
+    "time": "main"
+   }
+  },
   "sha256": "5eeacf2f31a0e9e99419f8ea8bcb1a45c86637e315830a6116a5fe68e37faabc"
  },
  "magic_item|Magic Item Compendium|Quick Loading": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: crossbow reload time",
   "sha256": "6fc6969966c96ece2dc2e2715645672fb1597aeae6789ca7e260f925d1ccc7ef"
  },
  "magic_item|Magic Item Compendium|Quickness": {
@@ -16124,7 +17060,7 @@
   "sha256": "b88b1226f1ca399f1395d5bc468b079d9f12f58c98d76bd938e2c99eb6437eb2"
  },
  "magic_item|Magic Item Compendium|Resounding": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: buff on allies triggered by a hit (+1 morale on attacks)",
   "sha256": "913437685eb0d5b9e70f57f937dfe549ff1f92f9104f142bb7a0edeec673fd49"
  },
  "magic_item|Magic Item Compendium|Restful Crystal": {
@@ -18199,7 +19135,7 @@
   "sha256": "352a48ac2d8ffd7d6cd637516649ff1e2266e89bdb8df43c21d9d15f1308c18e"
  },
  "magic_item|Magic Item Compendium|Scourge Of Pain": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: weapon base scourge; needs primitive: nonlethal (subdual) damage (+1d8 rider); penalty for 1d4 rounds on a hit (Fort DC 17)",
   "sha256": "6879c48dea3121abf412f7d76bb03d4b6768a59c3eb33c69f3f1a5a985890a6f"
  },
  "magic_item|Magic Item Compendium|Scout’S Headband": {
@@ -18351,7 +19287,7 @@
   "sha256": "62c8e41fcde52763b964e8a7e86b0c18d2091883dbc3fec5bc512e281c569ac5"
  },
  "magic_item|Magic Item Compendium|Shadowstrike": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: reach modifier; needs primitive: a strike that denies the target its Dexterity bonus",
   "sha256": "83398eb41e1037596a69752ebfcbe71f5801a08b5b9da301498a35697bf3b672"
  },
  "magic_item|Magic Item Compendium|Shard Of The Sun": {
@@ -18379,7 +19315,7 @@
   "sha256": "9f39ad53a2edf7e725f9401dfcd3a0c472b1d5a52a913c1e7d165ef8bfde6ec1"
  },
  "magic_item|Magic Item Compendium|Shielding": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: armor item (max Dex and check penalty) (the weapon becomes a heavy steel shield)",
   "sha256": "a33ecaf34a8dfc5c077a8f93885946f21c0e30a42e929d918f2d2c7aba53b59f"
  },
  "magic_item|Magic Item Compendium|Shiftweave": {
@@ -18447,7 +19383,7 @@
   "sha256": "16156004fa8c92971b3dfc99c77dbae74b015805dff373dcc4463494102ddab8"
  },
  "magic_item|Magic Item Compendium|Sizing": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: weapon size category changed in the fight",
   "sha256": "fccdae2899297f57b160172bd811df6c34b73d4e702bdd3d3791ee5127ee03c4"
  },
  "magic_item|Magic Item Compendium|Skewer-Of- Gnomes": {
@@ -19076,7 +20012,7 @@
   "sha256": "c1f88c56306467dc4b8049cd918c417f452393baa88b8194c57e77d5f5927845"
  },
  "magic_item|Magic Item Compendium|Sundering": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: object hardness (sunder) (Improved Sunder and +1d6 on a sunder)",
   "sha256": "43fd9e8f4641b9d2f17b94968e77de3b69357547ee5d2dab1cbc5f20457068a7"
  },
  "magic_item|Magic Item Compendium|Surcoat Of Valor": {
@@ -19748,7 +20684,7 @@
   "sha256": "f25776fe97a927a8df4dff3bb495f17f81c47b0312d302385012f6ecad8d5405"
  },
  "magic_item|Magic Item Compendium|Vampiric": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling) (+1d6 against living creatures); needs primitive: healing equal to damage dealt",
   "sha256": "0cce197746a60c0fda55e6b43d79b5cfbe323a37d725d9e5e009e0edbf597d57"
  },
  "magic_item|Magic Item Compendium|Vanguard Treads": {
@@ -19872,7 +20808,7 @@
   "sha256": "7da3436272a21479e82d8f332b5fb9f48915eb30a2c8cec560fc96abcf8c0b87"
  },
  "magic_item|Magic Item Compendium|Venomous": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: poison (injury poison, Fort DC 14, 1d4 Str)",
   "sha256": "b58a9cd47873ace19f62482900af22fc0aaa0407ed94ded5e49f39c8ea6c6824"
  },
  "magic_item|Magic Item Compendium|Vest Of Defense": {
@@ -20107,7 +21043,7 @@
   "sha256": "c530e6d1dff636707911c1eab2624913059715f1ff04a89b4e5ed0783bf24071"
  },
  "magic_item|Magic Item Compendium|Weakening": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: condition on a confirmed critical hit (-4 Strength for 10 minutes)",
   "sha256": "819f6c4f5014970809e70fa2beec8bf0d2c45fd932b15c71110ecd1e13c15f70"
  },
  "magic_item|Magic Item Compendium|Wg Lally Rod Of Escape": {
@@ -20147,7 +21083,7 @@
   "sha256": "aa29488f50e7cd760cb63f7aa34463ce8a7c5197cc424e2fddbaf839d1e63fe9"
  },
  "magic_item|Magic Item Compendium|Whirling": {
-  "gap": "source: no combat effect found (keyword triage)",
+  "gap": "needs primitive: one attack against each opponent in reach (Whirlwind Attack)",
   "sha256": "e4cb3dbae5819212da671872c76daa1ff5e9e85b0a162ab32eb33464d7239893"
  },
  "magic_item|Magic Item Compendium|White Cloak Of The Spider": {

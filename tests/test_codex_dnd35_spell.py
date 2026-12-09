@@ -199,6 +199,40 @@ class Table(unittest.TestCase):
             "epic seed spell: needs primitive: epic spell development"))
         self.assertTrue(c.result(c.find("Align Weapon"))[1].endswith("(DR-bypass ruling pending)"))
 
+    def test_batch_five_rows(self):
+        rule, _ = c.compile_entry("Black Tentacles", 7, spell_level=4, concentration=10,
+                                  cost={"slot4": 1})
+        area, = rule["effects"]
+        hold, = area["effects"]
+        self.assertEqual((area["radius"], area["rounds"], area["max_range"], area["enter"]),
+                         (20, 7, 170, "each"))
+        self.assertEqual((hold["op"], hold["grapple"], hold["pulse"]["value"], hold["pulse"]["kind"]),
+                         ("entangle", 15, "1d6+4", "physical"))
+        rule, _ = c.compile_entry("Aura Of Vitality", 13, spell_level=7, concentration=16,
+                                  cost={"slot7": 1})
+        self.assertEqual([(e["stat"], e["value"], e["bonus"], e["turns"]) for e in rule["effects"]],
+                         [(s, 4, "morale", 13) for s in ("str", "dex", "con")])
+        rule, _ = c.compile_entry("Blade Thirst", 5, spell_level=3, concentration=8,
+                                  cost={"slot3": 1})
+        self.assertEqual(rule["time"], "swift")
+        self.assertNotIn("provokes", rule)
+        rule, receipt = c.compile_entry("Burst Of Glacial Wrath", 30, spell_level=9, concentration=33,
+                                        cost={"slot9": 1}, dc=22)
+        self.assertEqual((rule["effects"][0]["value"], rule["effects"][0]["cone"]), ("25d6", 30))
+        self.assertTrue(any("turns to ice" in o for o in receipt["omitted"]))
+        rule, receipt = c.compile_entry("Changestaff", 13, spell_level=7, concentration=16,
+                                        cost={"slot7": 1})
+        self.assertTrue(rule["full_round"])
+        self.assertEqual(rule["effects"][0]["duration"], 13 * 600)
+        rule, _ = c.compile_entry("Caustic Smoke", 5, spell_level=3, concentration=8,
+                                  cost={"slot3": 1})
+        self.assertEqual(rule["effects"][0]["tags"], ["obscuring"])
+        rule, _ = c.compile_entry("Blistering Radiance", 7, spell_level=4, concentration=10,
+                                  cost={"slot4": 1}, dc=17)
+        self.assertEqual(rule["effects"][0]["effects"][0]["save"], "fort")
+        self.assertTrue(c.result(c.find("Blessing Of Bahamut"))[1].endswith("(DR-bypass ruling pending)"))
+        self.assertTrue(c.result(c.find("Chain Of Eyes"))[1].startswith("no combat effect"))
+
     def test_gaps_are_named(self):
         gaps = Counter(c.result(k)[1] for k in c.table() if c.result(k)[0] == "gap")
         self.assertNotIn(None, gaps)
@@ -269,6 +303,9 @@ def duel(sheet, seed, label, receipt, scores=False):
         # base score (abilities.check_ability_mod); the evoker control card
         # omits its scores, so the fixture gives it some.
         report["card"]["attributes"] = dict(str=10, dex=14, con=12, int=17, wis=12, cha=8)
+        # A Constitution buff (Aura of Vitality) also needs Hit Dice
+        # (abilities.con_hp): the evoker is a 3rd-level wizard.
+        report["card"].setdefault("hd", 3)
     report.setdefault("castings", {})[label] = c.casting(receipt)
     hob = characters.compile_files([CONTROLS / "hobgoblin-warrior.json"])
     # The SRD hobgoblin's scores: an entanglement's Dexterity penalty needs a
