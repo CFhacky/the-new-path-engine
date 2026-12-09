@@ -1161,6 +1161,19 @@ fn line(ids: &[String], e: &Value, bound: Option<&(String, String)>) -> Option<S
             let location = if truthy(a.get("location")) { format!("hits {}, ", text(a, "location")) } else { String::new() };
             bits.push(format!("{location}armour {}, DR {}", text(a, "points"), text(a, "dr")));
         }
+        if !defended && truthy(get("dr_overcome")) {
+            // DR the strike's properties overcome (abilities DR_BYPASS).
+            let parts: Vec<String> = e["dr_overcome"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .map(|x| format!("DR {}/{}", text(x, "dr"), text(x, "bypass")))
+                .collect();
+            bits.push(format!("overcomes {}", parts.join(", ")));
+        }
+        if !defended && get("armor_divisor").is_some_and(|d| !d.is_null()) {
+            bits.push(format!("armor divisor ({})", text(e, "armor_divisor")));
+        }
         if !defended && truthy(get("dropped_dice")) {
             let dropped: Vec<String> = e["dropped_dice"].as_array().into_iter().flatten().map(py_str).collect();
             bits.push(format!("dropped die {}", dropped.join(", ")));

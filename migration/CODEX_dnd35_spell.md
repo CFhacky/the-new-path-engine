@@ -86,12 +86,12 @@ the other subjects are listed under `omitted`.
 <!-- generated: python scripts/importers/codex_dnd35_spell.py --markdown -->
 | Family | Rows | Converted | Gap |
 |---|---:|---:|---:|
-| spell | 1753 | 149 | 1604 |
+| spell | 1753 | 153 | 1600 |
 | epic_spell | 64 | 0 | 64 |
 
 | Effect kind | Effects |
 |---|---:|
-| buff | 123 |
+| buff | 130 |
 | summon | 32 |
 | area | 10 |
 | ray | 7 |

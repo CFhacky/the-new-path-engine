@@ -250,7 +250,7 @@ class Parameters(unittest.TestCase):
             "needs primitive: summoning from an item"))
         self.assertTrue(c.codex_gap("5e", "dnd5e_item", "Baldur's Gate: Descent into Avernus (5e)",
                                     "BATTLE STANDARD OF INFERNAL POWER").startswith(
-                                        "needs owner ruling: DR bypass"))
+                                        "needs primitive: 5e resistance and immunity to nonmagical weapon damage"))
 
     def test_corpus_batch_four_rows(self):
         dd = "Diabolical Designs (5e, 3pp)"

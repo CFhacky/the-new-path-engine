@@ -517,11 +517,13 @@ ACTIVATION = (5, 8, 11, 14)
 MELEE_REACH = {"C": "close combat", "1": "reach 1", "C, 1": "reach C or 1",
                "1, 2": "reach 1 or 2"}
 POWER_MODIFIERS = ("Takes Extra Time", "Increased Range", "Reduced Range", "Costs Fatigue",
-                   "Reduced Fatigue Cost", "Takes Recharge", "Unreliable", "Melee Attack")
+                   "Reduced Fatigue Cost", "Takes Recharge", "Unreliable", "Melee Attack",
+                   "Armor Divisor")
+# Armor Divisor (B102): (2), (3), (5), (10) enhancements, (0.5), (0.2), (0.1)
+# limitations; the profile's armor_divisor (abilities DR_BYPASS, B378).
+ARMOR_DIVISOR_LEVELS = (2, 3, 5, 10, 0.5, 0.2, 0.1)
 # What each other modifier of the Basic Set lists would need (codex rows).
 POWER_MODIFIER_GAPS = {
-    "Armor Divisor": ("needs primitive: DR bypass (armor divisor divides the target's "
-                      "DR; owner ruling pending)"),
     "Accurate": "needs primitive: Aim maneuver (Accuracy adds only when aiming)",
     "Inaccurate": "needs primitive: Aim maneuver (Accuracy adds only when aiming)",
     "Area Effect": "needs primitive: area attack dodged by diving out (innate attack area)",
@@ -569,7 +571,7 @@ def apply_power_modifiers(rule, modifiers):
                                                       "rule for the fight turn"), str(name))
         name = m["name"]
         allowed = {"name", {"Costs Fatigue": "fp", "Unreliable": "activation",
-                            "Melee Attack": "reach"}.get(name, "level")}
+                            "Melee Attack": "reach", "Armor Divisor": "divisor"}.get(name, "level")}
         if set(m) - allowed:
             raise ValueError(f"unexpected {name} field " + ", ".join(sorted(set(m) - allowed)))
         if name == "Takes Extra Time":
@@ -598,6 +600,15 @@ def apply_power_modifiers(rule, modifiers):
             if unreliable not in ACTIVATION:
                 raise ValueError("Unreliable activation must be 5, 8, 11 or 14")
             omitted.append("a failed activation may be retried each second for 1 FP")
+        elif name == "Armor Divisor":
+            divisor = m.get("divisor")
+            if divisor not in ARMOR_DIVISOR_LEVELS or type(divisor) not in (int, float) or (
+                    type(divisor) is float and divisor >= 1):
+                raise ValueError("Armor Divisor divisor must be 2, 3, 5, 10, 0.5, 0.2 or 0.1")
+            if "damage_kind" in effect:
+                raise Unsupported("needs primitive: DR against an energy-typed innate attack "
+                                  "(the engine's typed packets skip DR)", effect["damage_kind"])
+            effect["armor_divisor"] = divisor
         elif name == "Melee Attack":
             reach = m.get("reach")
             if reach not in MELEE_REACH:

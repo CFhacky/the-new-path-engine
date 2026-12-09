@@ -1015,7 +1015,7 @@
   "sha256": "6c70882d1b27231c465e831c3b7c64b1b31a0d13bdb11a8d0058f93343202065"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Penetrating Bow": {
-  "gap": "needs primitive: DR divided by the archer's ST (ruling on DR bypass pending; 1 energy to activate)",
+  "gap": "needs primitive: armor divisor set by the archer's ST (ST // 5), activated for 1 energy",
   "sha256": "318ef6303954275d86b40f0a113c66fd73c8111292b5cd85528d47fe78c2f5b7"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Pentagram Disk": {

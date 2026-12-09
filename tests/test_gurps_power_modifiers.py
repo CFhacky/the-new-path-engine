@@ -89,10 +89,13 @@ class PowerModifiers(unittest.TestCase):
             attack({"name": "Melee Attack", "reach": "1-4"})
 
     def test_refusals(self):
+        # Armor Divisor on an energy-typed attack (Burning) is refused: its
+        # damage packet skips DR.
         with self.assertRaises(gcs.Unsupported) as caught:
+            attack({"name": "Armor Divisor", "divisor": 2})
+        self.assertIn("energy-typed", caught.exception.tag)
+        with self.assertRaises(ValueError):
             attack({"name": "Armor Divisor", "level": 2})
-        self.assertIn("DR bypass", caught.exception.tag)
-        self.assertIn("owner ruling pending", caught.exception.tag)
         with self.assertRaises(gcs.Unsupported):
             attack({"name": "Accurate", "level": 1})
         for bad in ([{"name": "Costs Fatigue", "fp": 1}, {"name": "Costs Fatigue", "fp": 2}],
@@ -108,10 +111,10 @@ class PowerModifiers(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertTrue(pm.codex_converted("gurps4", "terms_and_affixes", BOOK, name))
                 self.assertTrue(pm.receipts(BOOK, name))
-        self.assertFalse(pm.codex_converted("gurps4", "terms_and_affixes", BOOK, "Armor Divisor"))
         self.assertFalse(pm.codex_converted("35", "terms_and_affixes", BOOK, "Unreliable"))
+        self.assertNotIn("Armor Divisor", gcs.POWER_MODIFIER_GAPS)
         gap = cro.codex_gap("gurps4", "terms_and_affixes", BOOK, "Armor Divisor")
-        self.assertEqual(gap, gcs.POWER_MODIFIER_GAPS["Armor Divisor"])
+        self.assertIn("gurps_power_modifiers", gap)
 
 
 class GurpsThirdEditionSpells(unittest.TestCase):
