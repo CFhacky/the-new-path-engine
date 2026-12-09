@@ -795,7 +795,19 @@ def instantiate(value, params):
     if isinstance(value, dict):
         return {k: instantiate(v, params) for k, v in value.items()}
     if isinstance(value, list):
-        return [instantiate(v, params) for v in value]
+        out = []
+        for v in value:
+            if isinstance(v, dict) and set(v) == {"$repeat"}:
+                # {"$repeat": {"times": expr, "effects": [...]}}: the effects
+                # written ``times`` times in place (one Overbleed bolt per
+                # step, each with its own test).
+                spec = v["$repeat"]
+                times = instantiate(spec["times"], params)
+                for _ in range(max(0, min(times, 100))):
+                    out.extend(instantiate(copy.deepcopy(spec["effects"]), params))
+            else:
+                out.append(instantiate(v, params))
+        return out
     if isinstance(value, str) and value.startswith("$"):
         return params[value[1:]]
     if isinstance(value, str) and "$" in value and not value.startswith("="):
