@@ -138,6 +138,12 @@ class Fight(unittest.TestCase):
         self.assertIn("uses Acid Arrow", fight.prose(trace))
         self.assertIsNotNone(fight.winner(trace, final))
 
+    def test_a_strike_lost_to_concealment_prints(self):
+        trace, final, _skipped, _engine = fight.run(
+            ["arik+codex-spell-fog-cloud"], ["troll"], 0, python=True)
+        self.assertIsNotNone(fight.winner(trace, final))
+        fight.prose(trace)
+
     def test_only_codex_entries_can_be_given(self):
         with self.assertRaises(SystemExit) as caught:
             fight.sheet("owlbear+troll", {})
