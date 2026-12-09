@@ -23,6 +23,7 @@ import kernel_bridge as bridge  # noqa: E402
 import roster as r  # noqa: E402
 from importers import codex_gurps3e as g  # noqa: E402
 from importers.codex_gurps3e_lib import statblock  # noqa: E402
+from importers.codex_gurps3e_lib import translate as t  # noqa: E402
 from native_gate import NATIVE, kernel  # noqa: E402
 
 CONTROLS = ROOT / "examples" / "characters" / "controls"
@@ -322,6 +323,23 @@ class Conversion(unittest.TestCase):
                                        name)
         self.assertTrue(gap("Penetrating Bow").startswith("needs primitive: DR divided"))
         self.assertTrue(gap("Soul Orb").startswith("source: no combat rule in the text ("))
+
+    def test_batch6_rows(self):
+        # Visual Armor: an armorplast cuirass, PD 1, DR 8.
+        rules, _ = g.compile_item("Visual Armor")
+        effs = rules["Visual Armor"]["effects"]
+        self.assertEqual([(e["stat"], e["value"]) for e in effs], [("defense", 1), ("dr", 8)])
+        rules, _ = g.compile_item("Armor of the Grand Caliph")
+        effs = rules["Armor of the Grand Caliph"]["effects"]
+        self.assertEqual([(e["stat"], e["value"]) for e in effs], [("defense", 4), ("dr", 9)])
+        spell = lambda name: g.codex_gap("gurps 3e", "gurps3e_spell", "GURPS Grimoire (3e)",  # noqa: E731
+                                         name)
+        self.assertTrue(spell("Resist Acid").startswith("needs primitive: granted damage-kind"))
+        self.assertTrue(spell("Touch").startswith("source: no combat rule in the text ("))
+        # A no-combat verdict holds no "; " (the non-combat converter splits on it).
+        for gap in list(t.ITEM_GAPS.values()) + list(t.SPELL_GAPS.values()):
+            if gap.startswith("source: no combat rule in the text ("):
+                self.assertNotIn("; ", gap)
 
     def test_gaps_are_named(self):
         with self.assertRaises(g.Unsupported) as ctx:
