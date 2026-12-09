@@ -25,3 +25,9 @@ Use `run_gm_workflow` for a read-only table task in the Arik or Shi’van lanes.
 Tool inputs are keyed by the names in the [table tools reference](GM_TABLE_TOOLS.md). On the CLI pass a JSON object with a single `request` key to `python scripts/gm_tools.py run-gm-workflow --input request.json`. The private MCP operation takes the same envelope.
 
 The receipt records the source access method, exact skill files, and actual tool runs. Some tools need typed inputs derived from the opened source, such as an item type, clock tick, or ledger amount. The GM attaches the supporting locator when binding those values. Follow the [Play Contract](PLAY_CONTRACT.md) when a ruling, a recovery prohibition, or an unresolved player choice controls the next action.
+
+## Held Arik recovery
+
+For a question such as “What is next at Skyreach and who can speak for what?”, pass the player's wording to the local workflow as text. Use the same wording with the authenticated hosted `route_campaign_recovery` operation in the live read-only scope. The route resolves the named Avernus resume authority and its S076 recovery boundary, reads the applicable trigger and deferred records, checks named witness roles and player knowledge, and records the verified skill files and actual checks. The scope ends at the held landing. Reports carry zero writes, zero rolls and no time advance.
+
+If the hosted service credential cannot read a governing page or register, use the exact `required_live_reads` with the campaign project's own authenticated Notion connector. Pass its live readback to the same recovery operation in the same interaction. Keep the headings, destination links and trigger row fields identified by the route. Supply scoped exact excerpts for long pages. The receipt distinguishes direct service reads from project Notion readback.

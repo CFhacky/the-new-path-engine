@@ -31,6 +31,7 @@ from .gm_record_check import check as check_ordinary_record
 from .gm_impact import ruling_impact_report
 from .gm_planning import check_adventure_branch, check_continuity, npc_decision_brief, trace_information
 from .gm_workflow import run_gm_workflow
+from .gm_s076_hosted import route_campaign_recovery
 
 PLANNING_TOOLS = (check_adventure_branch, check_continuity, npc_decision_brief,
                   trace_information, ruling_impact_report, reconcile_session_close)
@@ -402,6 +403,8 @@ def serve():
     server.add_tool(inspect_nemesis_npc)
     server.add_tool(run_gm_workflow, annotations=ToolAnnotations(
         readOnlyHint=True, destructiveHint=False, openWorldHint=False))
+    server.add_tool(route_campaign_recovery, annotations=ToolAnnotations(
+        readOnlyHint=True, destructiveHint=False, openWorldHint=False))
     for tool in (*PLANNING_TOOLS, *SCENE_TOOLS):
         server.add_tool(tool)
     register_table_tools(server)
@@ -433,6 +436,7 @@ def main():
         "keep-gm-record": keep_gm_record,
         "inspect-nemesis-npc": inspect_nemesis_npc,
         "run-gm-workflow": run_gm_workflow,
+        "route-campaign-recovery": route_campaign_recovery,
         **{tool.__name__.replace("_", "-"): tool for tool in (*PLANNING_TOOLS, *SCENE_TOOLS, *TABLE_TOOLS)},
     }
     for name in extra:

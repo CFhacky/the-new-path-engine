@@ -69,14 +69,19 @@ def execute_workflow(request, *, opener, load_skill):
         return _receipt({"status": "invalid_request", "reason": str(exc), "results": {}})
 
 
-def run_gm_workflow(request: dict) -> dict:
+def run_gm_workflow(request: dict | str) -> dict:
     """Use the published Universe 2 routes and pinned skill stack for a read-only GM workflow.
 
-    Supply context and workflow. First omit inputs to receive the applicable
+    For the frozen Arik recovery, pass the player's ordinary wording. For other
+    inspectable workflows, supply context and workflow. First omit inputs to receive the applicable
     skill files, exact Notion source receipts and established record destinations.
     Then pass its preparation digest and sourced inputs for that workflow. The server rechecks the sources
     and skill revisions before running its checks. Missing authority stops the run.
     """
     from .gm_tools import load_gm_skill
 
+    if isinstance(request, str):
+        from .gm_s076_hosted import LIVE_SCOPE, route_campaign_recovery
+
+        return route_campaign_recovery(LIVE_SCOPE, request)
     return execute_workflow(request, opener=open_source, load_skill=load_gm_skill)
