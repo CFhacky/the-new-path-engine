@@ -131,6 +131,8 @@ def d35e_sheet(pack, name):
 
 
 def print_d35e_notes():
+    for note in TABLE_NOTES:
+        print("GM applies at the table: " + note)
     for name, notes in sorted(D35E_NOTES.items()):
         prefix = "" if name.startswith("Codex ") else "D35E "
         print(f"{prefix}{name}: " + "; ".join(notes))
@@ -257,7 +259,39 @@ def _add_rule(report, label, rule, receipt):
     card["policy"] = first_or_last(card.get("policy") or [], [label], report["rules"])
 
 
+TABLE_NOTES = []
+
+
+def graft_table(report, donor_name):
+    """Give a fighter a table-resolved Codex entry (``arik+table-fear-aura``):
+    a row the engine cannot automate yet (scripts/importers/table_resolved.py).
+    The record goes on the card under ``noncombat`` (both engines validate and
+    echo it); the GM applies its effect, listed before the fight."""
+    from importers import noncombat as nc_import, table_resolved
+    import rule_sources
+
+    want = donor_name[len("table-"):]
+    for (family, _book, _name), rows in sorted((nc_import.index() or {}).items()):
+        row = rows[0]
+        if slug(row["name"]) != want:
+            continue
+        edition = rule_sources.edition(row["sys"])
+        if not table_resolved.codex_converted(edition, family, row.get("book"), row["name"]):
+            continue
+        item = table_resolved.records(edition, family, row.get("book"), row["name"])[0]
+        card = report["card"]
+        card["noncombat"] = {**(card.get("noncombat") or {}), item["name"]: item}
+        why = "; ".join(item["verdict"])[:200]
+        timing = ", ".join(f"{k.replace('_', ' ')} {v}" for k, v in item["timing"].items())
+        TABLE_NOTES.append(f"{card['name']}: {item['name']} ({item['edition']} {family}"
+                           + (f"; {timing}" if timing else "") + f"). Engine cannot apply it: {why}")
+        return [item["name"]]
+    raise SystemExit(f"no table-resolved Codex entry named {want!r}")
+
+
 def graft(report, donor_name):
+    if donor_name.startswith("table-"):
+        return graft_table(report, donor_name)
     for prefix, _title, _fn in ADDABLE:
         if donor_name.startswith(prefix):
             row = addable(prefix).get(donor_name)
@@ -625,6 +659,8 @@ def main(argv=None):
     p.add_argument("--markdown", action="store_true", help="the full combat-log page")
     p.add_argument("--python", action="store_true", help="the Python reference instead of the kernel")
     p.add_argument("--list", action="store_true")
+    p.add_argument("--gm", action="store_true",
+                   help="pause before the fight so the GM can apply table-resolved effects")
     args = p.parse_args(argv)
     if args.list or not args.fighters:
         print("Fighters: " + ", ".join(names()))
@@ -647,6 +683,8 @@ def main(argv=None):
         if skipped:
             print("unresolved, skipped: " + "; ".join(skipped))
         print_d35e_notes()
+        if args.gm and TABLE_NOTES:
+            input("Apply the table-resolved effects above, then press Enter for the fight log. ")
         print(f"{title}, seed {args.seed}, on the {engine}\n")
         print(combat_log.markdown(trace, f"{title}, seed {args.seed}") if args.markdown else prose(trace))
         print(f"\nWinner: {winner(trace, final)}")

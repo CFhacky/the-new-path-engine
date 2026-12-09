@@ -395,7 +395,7 @@ def verdict(edition, family, book, name):
         return None, None, "inert_items converts the row"
     found, home = [], None
     for module in converters():
-        if module.NAME in (NAME, inert_items.NAME):
+        if module.NAME in (NAME, inert_items.NAME) or getattr(module, "SECONDARY", False):
             continue
         if module.codex_converted(edition, family, book, name):
             return None, None, module.NAME + " converts the row"
