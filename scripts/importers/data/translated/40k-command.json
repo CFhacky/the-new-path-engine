@@ -1,0 +1,238 @@
+{
+ "wh40krp_talent|Black Crusade Core Rulebook|Air of Authority": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "0268aeb5b2e23d1355f9a7cf4b4caa4ab0a942e29c16ed842eb566cbbbc5c75d"
+  ],
+  "record": {
+   "name": "Air of Authority",
+   "family": "wh40krp_talent",
+   "book": "Black Crusade Core Rulebook",
+   "page": "119",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "Apply the edition-specific audience rules to a command check against the declared listeners."
+   ],
+   "fields": {
+    "minimum_ability": 10,
+    "audience_multiplier": 10,
+    "audience_die_35": 0,
+    "audience_die_gurps": 0,
+    "audience_add_gurps": 0,
+    "squad_extra_ft": 0,
+    "loyalty_bonus": 1,
+    "social_bonus": 0
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Black Crusade Core Rulebook",
+    "name": "Air of Authority",
+    "sha256": "0268aeb5b2e23d1355f9a7cf4b4caa4ab0a942e29c16ed842eb566cbbbc5c75d"
+   }
+  },
+  "gurps": {
+   "points": 3,
+   "trait": "Air of Authority",
+   "skill": "Leadership",
+   "fields": {
+    "minimum_ability": 10,
+    "audience_multiplier": 10,
+    "audience_die_35": 0,
+    "audience_die_gurps": 0,
+    "audience_add_gurps": 0,
+    "squad_extra_ft": 0,
+    "loyalty_bonus": 1,
+    "social_bonus": 0
+   }
+  },
+  "basis": [
+   "Black Crusade Core Rulebook, p. 119, talent queue rank 3; Fellowship 30 is Cha/IQ 10 in the saved Tier 5 conversion.",
+   "3.5e uses Diplomacy or Intimidate to command. One successful check reaches only non-hostile NPCs. The target count uses (Cha modifier + 3) as the translated Fellowship Bonus.",
+   "GURPS uses Leadership and IQ - 7 instead of Fellowship Bonus. A Rogue Trader audience roll is 1d6+2 instead of 1d10, preserving its mean.",
+   "Own minions in the commander’s presence gain +1 to loyalty; in GURPS use Charisma 1 with the own-allies limitation (2 points)."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Black Crusade: Tome of Excess|Air of Authority": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "e05f1263924fb2239da2693823a9cca4092f32551ef80caa563a022a2f02271b"
+  ],
+  "record": {
+   "name": "Air of Authority",
+   "family": "wh40krp_talent",
+   "book": "Black Crusade: Tome of Excess",
+   "page": "64",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "Apply the edition-specific audience rules to a command check against the declared listeners."
+   ],
+   "fields": {
+    "minimum_ability": 10,
+    "audience_multiplier": 10,
+    "audience_die_35": 0,
+    "audience_die_gurps": 0,
+    "audience_add_gurps": 0,
+    "squad_extra_ft": 0,
+    "loyalty_bonus": 1,
+    "social_bonus": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Black Crusade: Tome of Excess",
+    "name": "Air of Authority",
+    "sha256": "e05f1263924fb2239da2693823a9cca4092f32551ef80caa563a022a2f02271b"
+   }
+  },
+  "gurps": {
+   "points": 5,
+   "trait": "Air of Authority",
+   "skill": "Leadership",
+   "fields": {
+    "minimum_ability": 10,
+    "audience_multiplier": 10,
+    "audience_die_35": 0,
+    "audience_die_gurps": 0,
+    "audience_add_gurps": 0,
+    "squad_extra_ft": 0,
+    "loyalty_bonus": 1,
+    "social_bonus": 1
+   }
+  },
+  "basis": [
+   "Black Crusade: Tome of Excess, p. 64, talent queue rank 4; Fellowship 30 is Cha/IQ 10 in the saved Tier 5 conversion.",
+   "3.5e uses Diplomacy or Intimidate to command. One successful check reaches only non-hostile NPCs. The target count uses (Cha modifier + 3) as the translated Fellowship Bonus.",
+   "GURPS uses Leadership and IQ - 7 instead of Fellowship Bonus. A Rogue Trader audience roll is 1d6+2 instead of 1d10, preserving its mean.",
+   "Own minions in the commander’s presence gain +1 to loyalty; in GURPS use Charisma 1 with the own-allies limitation (2 points).",
+   "The Tome supplements its base Black Crusade talent with +1 to a command check in a social contest only. GURPS models that limited training at 2 points."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Only War Core Rulebook|Air of Authority": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "5abc05d29873696171871fb91c3e006bac9cf230d22bc154723389db8ff2a943"
+  ],
+  "record": {
+   "name": "Air of Authority",
+   "family": "wh40krp_talent",
+   "book": "Only War Core Rulebook",
+   "page": "141",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "Apply the edition-specific audience rules to a command check against the declared listeners."
+   ],
+   "fields": {
+    "minimum_ability": 10,
+    "audience_multiplier": 100,
+    "audience_die_35": 0,
+    "audience_die_gurps": 0,
+    "audience_add_gurps": 0,
+    "squad_extra_ft": 330,
+    "loyalty_bonus": 0,
+    "social_bonus": 0
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Only War Core Rulebook",
+    "name": "Air of Authority",
+    "sha256": "5abc05d29873696171871fb91c3e006bac9cf230d22bc154723389db8ff2a943"
+   }
+  },
+  "gurps": {
+   "points": 1,
+   "trait": "Air of Authority",
+   "skill": "Leadership",
+   "fields": {
+    "minimum_ability": 10,
+    "audience_multiplier": 100,
+    "audience_die_35": 0,
+    "audience_die_gurps": 0,
+    "audience_add_gurps": 0,
+    "squad_extra_ft": 330,
+    "loyalty_bonus": 0,
+    "social_bonus": 0
+   }
+  },
+  "basis": [
+   "Only War Core Rulebook, p. 141, talent queue rank 5; Fellowship 30 is Cha/IQ 10 in the saved Tier 5 conversion.",
+   "3.5e uses Diplomacy or Intimidate to command. One successful check reaches only non-hostile NPCs. The target count uses (Cha modifier + 3) as the translated Fellowship Bonus.",
+   "GURPS uses Leadership and IQ - 7 instead of Fellowship Bonus. A Rogue Trader audience roll is 1d6+2 instead of 1d10, preserving its mean.",
+   "Only War extends an order to the commander’s own squad by 330 ft (110 yards), the saved conversion of 100 m."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Rogue Trader Core Rulebook|Air of Authority": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "1715bdaf8fe481d738945f81012bf0ca494dff131bcea7830b61b9879fdeb5fc"
+  ],
+  "record": {
+   "name": "Air of Authority",
+   "family": "wh40krp_talent",
+   "book": "Rogue Trader Core Rulebook",
+   "page": "95",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "Apply the edition-specific audience rules to a command check against the declared listeners."
+   ],
+   "fields": {
+    "minimum_ability": 10,
+    "audience_multiplier": 1,
+    "audience_die_35": 10,
+    "audience_die_gurps": 6,
+    "audience_add_gurps": 2,
+    "squad_extra_ft": 0,
+    "loyalty_bonus": 0,
+    "social_bonus": 0
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Rogue Trader Core Rulebook",
+    "name": "Air of Authority",
+    "sha256": "1715bdaf8fe481d738945f81012bf0ca494dff131bcea7830b61b9879fdeb5fc"
+   }
+  },
+  "gurps": {
+   "points": 1,
+   "trait": "Air of Authority",
+   "skill": "Leadership",
+   "fields": {
+    "minimum_ability": 10,
+    "audience_multiplier": 1,
+    "audience_die_35": 10,
+    "audience_die_gurps": 6,
+    "audience_add_gurps": 2,
+    "squad_extra_ft": 0,
+    "loyalty_bonus": 0,
+    "social_bonus": 0
+   }
+  },
+  "basis": [
+   "Rogue Trader Core Rulebook, p. 95, talent queue rank 6; Fellowship 30 is Cha/IQ 10 in the saved Tier 5 conversion.",
+   "3.5e uses Diplomacy or Intimidate to command. One successful check reaches only non-hostile NPCs. The target count uses (Cha modifier + 3) as the translated Fellowship Bonus.",
+   "GURPS uses Leadership and IQ - 7 instead of Fellowship Bonus. A Rogue Trader audience roll is 1d6+2 instead of 1d10, preserving its mean."
+  ],
+  "omitted": []
+ }
+}

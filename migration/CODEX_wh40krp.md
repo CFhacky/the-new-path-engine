@@ -9,6 +9,36 @@ row carries a gap naming what is missing.
 
 ## Hybrid corpus conversion checkpoint
 
+### Air of Authority
+
+The first recoverable leadership subgroup, ranks 3–6, uses the saved
+Tier 5 translations. [The registered rows](../scripts/importers/data/translated/40k-command.json)
+retain the four source receipts.
+
+| Edition | 3.5e command scope | Additional effect |
+|---|---|---|
+| Black Crusade core, p. 119 | 10 × (Cha modifier + 3) | +1 loyalty for the commander's present minions |
+| Black Crusade Tome of Excess, p. 64 | Same base talent | +1 to the command check in a social conflict |
+| Only War core, p. 141 | 100 × (Cha modifier + 3) | Own squad orders extend 330 ft |
+| Rogue Trader core, p. 95 | 1d10 + Cha modifier + 3 | No additional bonus |
+
+Use Diplomacy or Intimidate to command in 3.5e and Leadership in GURPS.
+The GURPS records use IQ − 7 as the characteristic term and 1d6+2 for
+the Rogue Trader audience die. The eligibility threshold is Cha or IQ 10.
+The command applies only to non-hostile NPCs. The listener's actual
+response remains a table decision.
+
+Attach the edition through the source-qualified selector in
+`python fight.py --list`. Call `scripts/noncombat.py::command` on the
+card with the measured range and the declared audience in address
+order. It resolves a real check with the existing dice adapter and
+returns the eligible listeners reached on success, source receipt,
+range, rolled capacity where applicable, and any loyalty bonus. The
+Tome bonus applies only under the social-conflict command context. It
+has no effect on ordinary Diplomacy or Intimidate checks.
+
+### Berserk Charge
+
 The resumed talent queue contains 549 source rows. This batch reconstructs
 ranks 37–41, the five book versions of Berserk Charge, as one shared,
 source-checked talent. The first four rows replace an unconditional first-turn

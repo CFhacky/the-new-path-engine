@@ -210,6 +210,14 @@ def codex_converted(edition, family, book, name):
     return valid(key) and source_matches(key)
 
 
+def codex_status(edition, family, book, name):
+    key = row_key(family, book, name)
+    found = table().get(key)
+    if found and found[1]["kind"] == "noncombat":
+        return "translated_noncombat"
+    return None
+
+
 def codex_gap(edition, family, book, name):
     key = row_key(family, book, name)
     if key in table():
