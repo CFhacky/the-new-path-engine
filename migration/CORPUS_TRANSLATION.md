@@ -473,13 +473,25 @@ reports the result without a GM prompt when those faces are supplied.
 Limb Transference resolves declared body and destination pairs, retaining
 the printed 36–44 gap, roll 100, and unresolved odd-count rounding.
 
+### WFRP Movement mutations
+
+The [Movement receipts](../scripts/importers/data/translated/wfrp-movement-mutations.json)
+pin all eight source variants for Animalistic Legs (rank 85), Fast (160),
+and Long Legs (199). The mutation reads the printed Movement value from
+the source-matched fighter and increments it by 1 before applying the
+existing conversion table. A bandit goes from M4 and 30 ft to M5 and
+40 ft. A second acquisition of Fast gives M6 and 45 ft. Tests reject
+movement past the resulting limit and verify that changes to Movement
+preserve each entry's Fear rating and acquisition limits.
+GURPS records +1 Basic Move [5] as an adjudicated equivalent. Its combat
+binding and Animalistic Legs' alternate acquisition roll remain open.
+
 ## Current queue coverage
 
-These batches cover 89 of the 2,763 distinct saved keys, including seven
-Almanac weapon boons, four WFRP Fear mutations, and seven Fettered 40K
-powers. There are 2,674 keys outside these batches, including the two
-original partial drafts. Of the 89 source-bound entries in these batches,
-49 have an open mechanic recorded in their receipts. The other 40 have no
+These batches cover 92 of the 2,763 distinct saved keys. There are 2,671
+keys outside these batches, including the two original partial drafts.
+Of these 92 source-bound entries, 52 have an open mechanic recorded in
+their receipts. The other 40 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
 The corpus coverage command reports `translated_partial` and includes
@@ -494,5 +506,5 @@ installed and tested part remains available to the fight or scene loader.
 | 40K talents | 549 | 23 | 526 |
 | D&D 5e | 423 | 7 | 416 |
 | Other editions | 341 | 0 | 341 |
-| WFRP | 296 | 12 | 284 |
-| **Total** | **2,763** | **89** | **2,674** |
+| WFRP | 296 | 15 | 281 |
+| **Total** | **2,763** | **92** | **2,671** |
