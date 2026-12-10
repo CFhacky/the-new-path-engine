@@ -88,7 +88,7 @@ class TranslatedVision(unittest.TestCase):
         for optic in (THERMAL[0], PHOTO[0] + "-good"):
             self.look(optic, zones=[zone("dark")], target={"invisible": True}, seen=False)
             self.look(optic, zones=[zone("dark"), zone("fog")], seen=False)
-            self.look(optic, zones=[zone(*darkness["tags"])], seen=False)
+            self.look(optic, zones=[zone(*darkness["tags"], "magical_darkness")], seen=False)
             wall = dict(min=[10, -2, -2], max=[12, 2, 2], tags=["opaque"])
             self.look(optic, zones=[zone("dark"), wall], seen=False)
 

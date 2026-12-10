@@ -116,7 +116,7 @@ class KernelFields(unittest.TestCase):
         self.assertGreater(struck[True], 0)
 
     def test_cast_darkness_blocks_the_source_qualified_photo_visor(self):
-        state = scene(0, [DARKNESS], optics="tr-photo-visors-contacts")
+        state = scene(0, [DARKNESS], optics="tr-photo-visors-contacts-common")
         logs = self.parity(state, [{"main": "Darkness"}, {}])
         created = next(e["created"] for e in self.events(logs) if "created" in e)
         self.assertIn("magical_darkness", created["tags"])
