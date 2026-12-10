@@ -343,6 +343,12 @@ TABLE_NOTES = []
 TRANSLATION_NOTES = []
 
 
+def note_translation(name, receipt):
+    if receipt and receipt.get("source"):
+        TRANSLATION_NOTES.append(receipt["source"])
+        LEFT_OUT.extend(f"{name}: {gap}" for gap in receipt.get("omitted", ()))
+
+
 def table_entries(want=None):
     """{slug: (record, note text after the fighter's name)} for the
     table-resolved Codex entries (scripts/importers/table_resolved.py): the
@@ -443,6 +449,8 @@ def graft(report, donor_name):
                     raise SystemExit(f"{card['name']} already has a record named {row['name']}")
                 records[row["name"]] = copy.deepcopy(row["table"])
                 TABLE_NOTES.append(card["name"] + ": " + row["note"])
+                if prefix == "tr-":
+                    note_translation(row["name"], row.get("receipt"))
                 return [row["name"]]
             if row.get("weapon"):
                 # A translated weapon: the fighter swings it with its own best
@@ -464,10 +472,8 @@ def graft(report, donor_name):
                     raise SystemExit(str(exc)) from exc
             if row["rule"] is not None:
                 _add_rule(report, row["name"], row["rule"], row.get("receipt"))
-            receipt = row.get("receipt") or {}
-            if prefix == "tr-" and receipt.get("source"):
-                TRANSLATION_NOTES.append(receipt["source"])
-                LEFT_OUT.extend(f"{row['name']}: {gap}" for gap in receipt.get("omitted", ()))
+            if prefix == "tr-":
+                note_translation(row["name"], row.get("receipt"))
             report["card"]["name"] = f"{report['card']['name']} with {row['name']}"
             return [row["name"]]
     return graft_codex(report, donor_name)
@@ -925,6 +931,11 @@ def addition_records(names=None):
         for name, row in addable(prefix).items():
             if names is None or name in names:
                 record = dict(format=FIGHTER_FORMAT, name=row["name"])
+                receipt = row.get("receipt") or {}
+                fields = ("source", "omitted", "pools") if prefix == "tr-" else ("pools",)
+                for field in fields:
+                    if receipt.get(field):
+                        record[field] = receipt[field]
                 if row.get("table"):
                     out[name] = dict(record, table=row["table"], note=": " + row["note"])
                     continue
@@ -936,11 +947,6 @@ def addition_records(names=None):
                         record["rule"] = row["rule"]
                 else:
                     record["rule"] = row["rule"]
-                receipt = row.get("receipt") or {}
-                fields = ("source", "omitted", "pools") if prefix == "tr-" else ("pools",)
-                for field in fields:
-                    if receipt.get(field):
-                        record[field] = receipt[field]
                 casting = _casting(row.get("receipt"))
                 if casting:
                     record["casting"] = casting

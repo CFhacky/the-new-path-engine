@@ -558,6 +558,14 @@ fn graft_codex(dir: &Path, f: &mut Fighter, donor_name: &str) -> Result<(), Stri
 }
 
 /// fight.graft: one `+` addition, from the file the export wrote for it.
+fn note_translation(f: &mut Fighter, label: &str, addition: &J) {
+    if let Some(source) = addition.get("source").and_then(J::as_str) {
+        f.translation_notes.push(source.to_string());
+        f.left_out.extend(items(addition.get("omitted")).iter().filter_map(J::as_str)
+            .map(|gap| format!("{label}: {gap}")));
+    }
+}
+
 fn graft(dir: &Path, f: &mut Fighter, donor_name: &str) -> Result<(), String> {
     f.grafted = true;
     let path = dir.join("add").join(format!("{donor_name}.json"));
@@ -589,6 +597,9 @@ fn graft(dir: &Path, f: &mut Fighter, donor_name: &str) -> Result<(), String> {
         noncombat.set(label, item.clone());
         card.set("noncombat", noncombat);
         f.table_notes.push(format!("{name}{note}"));
+        if let Some(a) = &addition {
+            note_translation(f, label, a);
+        }
         return Ok(());
     }
     if let Some(a) = &addition {
@@ -609,11 +620,7 @@ fn graft(dir: &Path, f: &mut Fighter, donor_name: &str) -> Result<(), String> {
                     let name = card_name(&f.report)?;
                     card_mut(&mut f.report)?.set("name", J::s(&format!("{name} with {label}")));
                 }
-                if let Some(source) = a.get("source").and_then(J::as_str) {
-                    f.translation_notes.push(source.to_string());
-                    f.left_out.extend(items(a.get("omitted")).iter().filter_map(J::as_str)
-                        .map(|gap| format!("{label}: {gap}")));
-                }
+                note_translation(f, label, a);
                 return Ok(());
             }
         }
