@@ -1,0 +1,147 @@
+"""Source-bound Almanac spells stay attached to the exact selected weapon."""
+import copy
+import hashlib
+import os
+from pathlib import Path
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "scripts"), str(ROOT / "tests")]
+
+import fight
+from native_gate import NATIVE, kernel
+from scripts import abilities
+from scripts.importers import translated
+from test_characters import card
+
+
+BOOK = "Mordenkainen's Almanac of Adventurers (5e, 3pp)"
+ORDINARY_HIT = [[20, 13], [6, 6], [6, 6], [6, 6], [8, 4]]
+WAIT = {"main": "pass", "swift": "pass"}
+
+
+@unittest.skipUnless(NATIVE, "Rust toolchain unavailable")
+class WeaponBoons(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        os.environ.setdefault("NEW_PATH_KERNEL", str(kernel()))
+
+    def fixture(self, tape, *, spell="Fire Boon", level=1, concentration=0):
+        def form(item, other):
+            return dict(item=item, choices=[other], item_source=dict(
+                name="Constructed weapon identity: " + item,
+                sha256=hashlib.sha256(item.encode()).hexdigest(),
+                url="https://www.d20srd.org/srd/equipment/weapons.htm"))
+
+        def profile(form):
+            return dict(time="main", forms=[form], effects=[dict(op="profile", accuracy=12, dice="1d8", bonus=1)])
+
+        caster = card("Caster", hp=60, ac=15, touch=12, initial_form="sword",
+                      forms={"sword": form("Iron Sword", "mace"), "mace": form("Copper Mace", "sword")},
+                      pools={"spell slot": {"max": 1}},
+                      abilities={"Cast Boon": {"translated_boon": spell, "book": BOOK,
+                                               "params": {"spell_level": level, "cost": {"spell slot": 1},
+                                                          "concentration": concentration}},
+                                 "Sword": profile("sword"), "Mace": profile("mace")})
+        self.assertTrue(caster["ready"], caster["errors"])
+        guard, _ = fight.sheet("hobgoblin", {})
+        guard["card"].update(hp=100, max_hp=100)
+        people = [dict(id="Caster", team="a", position=[0, 0, 0]),
+                  dict(id="Guard", team="b", position=[5, 0, 0])]
+        state = fight.r.start([caster, guard], people, 0, scoped=True)
+        state.update(order=[0, 1], tape=tape, cursor=0)
+        return state
+
+    def both(self, state, plan):
+        result = fight.kernel_bridge.default_step(copy.deepcopy(state), plan)
+        self.assertEqual(result, fight.r.step(copy.deepcopy(state), plan))
+        return result
+
+    @staticmethod
+    def strike(log):
+        return next(event for event in log["events"] if "damage_dealt" in event)
+
+    def test_source_levels_types_and_upcast_dice(self):
+        cases = (("Fire Boon", 1, "fire", 6), ("Force Boon", 3, "force", 8), ("Ice Boon", 1, "cold", 6),
+                 ("Lightning Boon", 1, "electricity", 6), ("Necrotic Boon", 2, "negative", 6),
+                 ("Psychic Boon", 3, "psychic", 8), ("Thunder Boon", 2, "sonic", 6))
+        for spell, level, kind, die in cases:
+            for slot, rolls in ((level, [2]), (level + 2, [2, 3])):
+                with self.subTest(spell=spell, slot=slot):
+                    tape = ORDINARY_HIT + [[die, face] for face in rolls]
+                    state = self.fixture(tape, spell=spell, level=slot)
+                    final, log = self.both(state, dict(main="Sword", swift="Cast Boon", target="Guard"))
+                    strike = self.strike(log)
+                    self.assertEqual(strike["riders"], [dict(kind=kind, raw=sum(rolls), applied=sum(rolls))])
+                    self.assertEqual(strike["damage_dealt"], 5 + sum(rolls))
+                    self.assertEqual(final["units"][0]["left"]["spell slot"], 0)
+                    self.assertEqual(log["dice"], tape)
+
+    def test_other_weapon_stays_ordinary_and_source_weapon_keeps_its_boon(self):
+        tape = ORDINARY_HIT + ORDINARY_HIT + [[6, 3]]
+        state = self.fixture(tape)
+        state, _ = self.both(state, dict(main="pass", swift="Cast Boon"))
+        state, _ = self.both(state, WAIT)
+        state, _ = self.both(state, dict(WAIT, form="mace"))
+        state, _ = self.both(state, WAIT)
+        state, log = self.both(state, dict(main="Mace", swift="pass", target="Guard"))
+        self.assertEqual(self.strike(log)["damage_dealt"], 5)
+        state, _ = self.both(state, WAIT)
+        state, _ = self.both(state, dict(WAIT, form="sword"))
+        state, _ = self.both(state, WAIT)
+        state, log = self.both(state, dict(main="Sword", swift="pass", target="Guard"))
+        self.assertEqual(self.strike(log)["damage_dealt"], 8)
+        self.assertEqual(state["units"][0]["weapon_boon"]["item"], "Iron Sword")
+
+    def test_damage_breaks_the_boon_through_normal_concentration(self):
+        tape = [[20, 17], [6, 6], [6, 6], [6, 6], [8, 3], [20, 1]] + ORDINARY_HIT
+        state = self.fixture(tape)
+        state, _ = self.both(state, dict(main="pass", swift="Cast Boon"))
+        state, log = self.both(state, dict(main="Longsword", swift="pass", target="Caster"))
+        check = next(event for event in log["events"] if "maintained" in event)
+        self.assertEqual((check["concentration"], check["dc"]), (1, 15))
+        self.assertNotIn("weapon_boon", state["units"][0])
+        _, log = self.both(state, dict(main="Sword", swift="pass", target="Guard"))
+        self.assertEqual(self.strike(log)["damage_dealt"], 5)
+
+    def test_reject_below_level_and_weapon_without_provenance(self):
+        with self.assertRaisesRegex(ValueError, "listed level"):
+            translated.compile_boon("Force Boon", book=BOOK, spell_level=2, cost={"slot": 1}, concentration=0)
+        state = self.fixture([])
+        del state["sheets"][0]["card"]["forms"]["sword"]["item_source"]
+        before = copy.deepcopy(state)
+        for resolve in (fight.r.step, fight.kernel_bridge.default_step):
+            with self.assertRaisesRegex(ValueError, "sourced equipped weapon"):
+                resolve(state, dict(main="pass", swift="Cast Boon"))
+            self.assertEqual(state, before)
+
+    def test_resistance_uses_the_boons_type_and_it_expires_after_ten_rounds(self):
+        state = self.fixture(ORDINARY_HIT + [[6, 4]] + ORDINARY_HIT)
+        state["sheets"][1]["card"]["resistance"] = {"fire": "immune"}
+        state, log = self.both(state, dict(main="Sword", swift="Cast Boon", target="Guard"))
+        self.assertEqual(self.strike(log)["riders"], [dict(kind="fire", raw=4, applied=0)])
+        for _ in range(19):
+            state, _ = self.both(state, WAIT)
+        state, log = self.both(state, dict(main="Sword", swift="pass", target="Guard"))
+        self.assertEqual(log["round"], 11)
+        self.assertEqual(self.strike(log)["damage_dealt"], 5)
+        self.assertNotIn("weapon_boon", state["units"][0])
+
+    def test_retained_upcast_replays(self):
+        tape = ORDINARY_HIT + [[8, 2], [8, 5]]
+        state = self.fixture(tape, spell="Force Boon", level=5)
+        plan = dict(main="Sword", swift="Cast Boon", target="Guard")
+        trace, after, initial = fight.combat_log.record(state, lambda *_: [plan], limit=1, retained=True)
+        self.assertEqual(after["units"][1]["native"]["hp"], 88)
+        self.assertFalse(fight.combat_log.replay(trace, initial)["diverged"])
+
+    def test_nested_boon_effect_needs_a_direct_cast(self):
+        state = self.fixture([])
+        rules = state["sheets"][0]["rules"]
+        boon = rules["Cast Boon"]["effects"][0]
+        with self.assertRaisesRegex(ValueError, "cast directly"):
+            abilities.validate_effect(boon, set(), depth=1)
+        rules["Sword"]["effects"][0]["on_hit"] = [boon]
+        with self.assertRaisesRegex(fight.kernel_bridge.Unsupported, "cast directly"):
+            fight.kernel_bridge.default_step(state, WAIT)

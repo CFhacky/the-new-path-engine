@@ -208,6 +208,56 @@ respiratory failure. Deathwatch lists Exceptional lungs and covers power
 armour air failure as well. Deliberately concealed implants still need
 discovery and scanner resolution.
 
+## Seven weapon boons from the Almanac
+
+The 5e queue's Mordenkainen’s Almanac of Adventurers spells below were
+checked against chapter 7, printed pp. 80–81 (PDF pp. 82–83), and the
+private Codex export digests. The full rules support touch on one weapon,
+a bonus action, verbal and somatic components, and up to one minute of
+concentration. Each two slot levels above the listing adds one die of
+the same type and raises the eligible weapon count by one.
+The construction 1.0.0 conversion receipts use the Corpus Mass Translator
+pipeline, System Translator category and source procedures, the calibration
+catalog and its exchange rates. Spell Compendium's Weapon of Energy is a
+3.5e touch-to-weapon precedent with a distinct critical rider and duration.
+
+| Rank | Source spell | Slot | D&D 3.5e rider | GURPS 4e rider |
+|---:|---|---:|---|---|
+| 377 | Fire Boon | 1 | 1d6 fire | 1d burning |
+| 381 | Force Boon | 3 | 1d8 force | 1d+1 crushing force, Armor Divisor (2) |
+| 387 | Ice Boon | 1 | 1d6 cold | 1d cold burning |
+| 391 | Lightning Boon | 1 | 1d6 electricity | 1d electrical burning |
+| 396 | Necrotic Boon | 2 | 1d6 negative | 1d toxic necrosis |
+| 398 | Psychic Boon | 3 | 1d8 psychic | 1d+1 psychic toxic |
+| 417 | Thunder Boon | 2 | 1d6 sonic | 1d sonic crushing |
+
+Register a sheet ability as `translated_boon` with the spell name and
+its `book` as recorded in the [source table](../scripts/importers/data/translated/5e-weapon-boons.json).
+Supply the effective `spell_level`, a `cost` naming the one real slot
+spent, and the caster's `concentration` bonus. A swift cast touches the
+item in the currently equipped sourced form. A declared attack uses the
+rider only when its allowed forms identify that same item. Stowing and
+redrawing it retains the rider during its ten rounds. Switching to a
+different weapon leaves that weapon's damage and dice ordinary.
+
+The 3.5e translation keeps the latest boon per caster. Damage uses the
+existing turn-close concentration watch, with DC 10 + damage taken +
+effective spell level. A failed check, incapacitation, or expiry removes
+the boon. Extra damage is a separate typed packet and follows the 3.5e
+critical hit convention. In GURPS, the adjudicated Imbue analogue uses
+one Concentrate maneuver to touch the weapon and holds for up to 60 s.
+The campaign’s Follow-Up convention applies to the named carrier weapon.
+The +1 on the GURPS d6 form of the 5e d8 retains the original die's mean.
+[Power-Ups 1 publisher preview](https://dtrpg-public-files.s3.us-east-2.amazonaws.com/custom_previews/12199/226214.pdf#page=6)
+
+All seven entries remain open. Current scope is one weapon in the caster's
+own hands and attacks that identify it. Additional weapons, another bearer,
+weapon-bound reaction coverage, cross-spell concentration exclusions, and
+GURPS point costing remain open. Necrotic additionally needs permanent
+maximum-HP loss equal to the whole hit's damage. Thunder needs a 5-ft push
+away from the strike on each hit, without a separate save.
+[Weapon boon regressions](../tests/test_weapon_boons.py)
+
 ## Armour replacement, Fate, and natural healing
 
 The [13 armour records](../scripts/importers/data/translated/40k-armour.json)
@@ -270,8 +320,9 @@ Talax still needs its GURPS Gadget cost.
 Only War's Abiding Resilience (*Hammer of the Emperor*) spends one point from the actual Fate
 reserve, rolls the source d5 with live Toughness, and removes one fatigue
 level. The saved handoff preserves the expenditure. Dark Heresy and Rogue
-Trader Autosanguine both double natural recovery after the rest required by
-the target system. The rest preserves existing critical limb injuries. See
+Trader Autosanguine both double ordinary recovery in 3.5e. The GURPS handoff
+restores one ordinary HP per verified
+12 hours. Both paths preserve existing critical limb injuries. See
 the [40K talent receipts](CODEX_wh40krp.md). Abhor the Witch remains open
 for mission commitment and the scope of Warp effects.
 
@@ -302,9 +353,9 @@ disguises and acquisition costs remain open in the relevant receipts.
 
 ## Current queue coverage
 
-These batches cover 71 of the 2,763 distinct saved keys, including six
-additional vision entries. The 2,698 outside the previous batches fell to
-2,692, with the two original partial drafts still included in that number.
+These batches cover 78 of the 2,763 distinct saved keys, including seven
+Almanac weapon boons. There are 2,685 keys outside these batches, including
+the two original partial drafts.
 Each receipt describes any unfinished portion of its source rules.
 
 | Saved queue | Distinct keys | Covered in these batches | Outside these batches |
@@ -313,7 +364,7 @@ Each receipt describes any unfinished portion of its source rules.
 | 40K gear | 275 | 24 | 251 |
 | 40K psychic powers and adversaries | 386 | 0 | 386 |
 | 40K talents | 549 | 23 | 526 |
-| D&D 5e | 423 | 0 | 423 |
+| D&D 5e | 423 | 7 | 416 |
 | Other editions | 341 | 0 | 341 |
 | WFRP | 296 | 8 | 288 |
-| **Total** | **2,763** | **71** | **2,692** |
+| **Total** | **2,763** | **78** | **2,685** |

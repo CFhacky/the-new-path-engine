@@ -143,6 +143,28 @@ The source-bound optical range, night visual bonus and photon flash protection r
 | --- | --- | --- | --- |
 | `check_effects` | `{stat} modifier on {name}` | 1 | no |
 
+### gurps-regeneration-progress
+
+Scope: **input guard**.
+
+A source-qualified GURPS recovery clock must carry a valid trait group, interval, and remainder. The handoff writes only validated clock records.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_unit` | `GURPS regeneration progress` | 1 | no |
+
+### targeted-weapon-boon
+
+Scope: **input guard**.
+
+Active Almanac weapon boons carry typed damage, bounded duration, the source action, and a resolved physical weapon identity. Both engines constrain the effect and validate the saved state. The source action must cast the boon directly.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_effects` | `a weapon boon must be cast directly` | 1 | no |
+| `check_effects` | `weapon boon effect` | 1 | no |
+| `check_unit` | `weapon boon record` | 1 | no |
+
 ### defender-flags
 
 Scope: **input guard**.
@@ -821,9 +843,9 @@ The translated weapon blast validator requires a target-centered positive radius
 
 ## Totals
 
-Sites: 321.
+Sites: 325.
 
 - M2 explicit refusal: 16
-- input guard: 289
+- input guard: 293
 - per value: 5
 - reference failure: 11

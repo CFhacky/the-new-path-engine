@@ -31,6 +31,9 @@ CONTROLS = ROOT / "examples" / "characters" / "controls"
 # One valid example (or more) of every op in abilities.OPS.
 M = {"op": "mod", "target": "other", "stat": "accuracy", "value": -2}
 H = {"op": "heal", "value": 3}
+DIRECT_CAST_ONLY = [{"op": "weapon_boon", "kind": "fire", "value": "1d6", "rounds": 10,
+                     "level": 1, "concentration": 5}]
+
 EXAMPLES = [
     {"op": "adapt", "target": "other", "save": "will", "dc": 15, "group": "g"},
     {"op": "native_check", "skill": 12, "effects": [{"op": "cancel"}]},
@@ -186,8 +189,9 @@ class NativeStartSustain(unittest.TestCase):
         return reply, want
 
     def test_every_op_has_an_example_and_the_examples_are_valid(self):
-        self.assertEqual({e["op"] for e in EXAMPLES}, set(abilities.OPS))
-        for e in EXAMPLES:
+        examples = EXAMPLES + DIRECT_CAST_ONLY
+        self.assertEqual({e["op"] for e in examples}, set(abilities.OPS))
+        for e in examples:
             with self.subTest(effect=e):
                 abilities.validate_effect(e, self.hob["card"]["pools"])
 
@@ -203,6 +207,8 @@ class NativeStartSustain(unittest.TestCase):
 
     def test_effects_the_reference_refuses_are_refused_with_its_message(self):
         cases = [
+            (DIRECT_CAST_ONLY[0], "a weapon boon must be cast directly"),
+            ({"op": "check", "dc": 10, "effects": DIRECT_CAST_ONLY}, "a weapon boon must be cast directly"),
             ({"op": "x"}, "unknown effect x"),
             ({"op": "heal", "value": 3, "bogus": 1}, "unknown effect fields {'bogus'}"),
             ({"op": "heal", "value": "x"}, "invalid dice x"),
