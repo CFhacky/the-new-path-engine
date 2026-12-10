@@ -42,8 +42,8 @@ import tempfile
 NAME = "translated"
 ROOT = Path(__file__).resolve().parents[2]
 DATA = Path(__file__).resolve().parent / "data" / "translated"
-KINDS = ("creature", "rule", "weapon", "armour", "noncombat")
-ENTRY_KEYS = {"sha256", "tier", "kind", "sheet", "rules", "pools", "weapon", "gurps", "basis", "omitted", "actor", "record", "armour"}
+KINDS = ("creature", "rule", "weapon", "armour", "noncombat", "weapon_boon")
+ENTRY_KEYS = {"sha256", "tier", "kind", "sheet", "rules", "pools", "weapon", "gurps", "basis", "omitted", "actor", "record", "armour", "boon"}
 # A weapon entry: the 3.5e weapon. "attack" is its own attack modifier
 # (enhancement, masterwork); the wielder supplies the rest (weapon_rule).
 WEAPON_KEYS = {"dice", "bonus", "attack", "strength", "critical", "multiplier", "ranged", "max_range",
@@ -104,6 +104,37 @@ def validate_rule(rule, pools):
         abilities.validate_seconds(rule)
     for e in rule["effects"]:
         abilities.validate_effect(e, set(pools) | set(rule.get("cost", {})))
+
+
+def boon_rule(entry, *, spell_level, cost, concentration):
+    spec = entry["boon"]
+    if set(spec) != {"level", "damage_type", "die"}:
+        raise ValueError("a weapon boon needs its listed level and typed damage die")
+    base = spec["level"]
+    if (type(base) is not int or not 1 <= base <= 9 or type(spell_level) is not int
+            or not base <= spell_level <= 9):
+        raise ValueError("the declared slot must meet the weapon boon's listed level")
+    if not isinstance(cost, dict) or len(cost) != 1 or any(type(n) is not int or n != 1 for n in cost.values()):
+        raise ValueError("declare the single spell slot spent on the weapon boon")
+    dice = 1 + (spell_level - base) // 2
+    if spec["die"] not in (6, 8):
+        raise ValueError("invalid weapon boon die")
+    effect = dict(op="weapon_boon", kind=spec["damage_type"], value=f"{dice}d{spec['die']}",
+                  rounds=10, level=spell_level, concentration=concentration)
+    rule = dict(time="swift", manual=True, verbal=True, cost=dict(cost), effects=[effect])
+    validate_rule(rule, {})
+    return rule
+
+
+def compile_boon(name, *, book, spell_level, cost, concentration):
+    key = row_key("dnd5e_spell", book, name)
+    if not valid(key) or table()[key][1]["kind"] != "weapon_boon" or not source_matches(key):
+        raise ValueError(f"unavailable source-bound weapon boon {name}")
+    written, entry = table()[key]
+    rule = boon_rule(entry, spell_level=spell_level, cost=cost, concentration=concentration)
+    return rule, dict(name=written.split("|")[2], level=spell_level, rounds=10,
+                      source=written, sha256=entry["sha256"][0],
+                      omitted=entry["omitted"]), None
 
 
 def weapon_rule(entry, *, attack, strength_bonus):
@@ -296,6 +327,8 @@ def check(entry):
         _scripts("noncombat").validate_record(record, record["name"])
         if record["text"]["sha256"] not in digests:
             raise ValueError("non-combat record has an unpinned source")
+    elif entry["kind"] == "weapon_boon":
+        boon_rule(entry, spell_level=entry["boon"]["level"], cost={"slot": 1}, concentration=0)
     else:
         rules = entry.get("rules")
         if not isinstance(rules, dict) or not rules:
@@ -406,7 +439,7 @@ def convert_rules():
     """Rows for fight.py's ADDABLE: one per rule of every rule entry."""
     out = []
     for key, (written, entry) in sorted(table().items()):
-        if entry.get("kind") == "creature" or not valid(key) or not source_matches(key):
+        if entry.get("kind") in ("creature", "weapon_boon") or not valid(key) or not source_matches(key):
             continue
         family, book, name = written.split("|", 2)
         receipt = dict(source=written, sha256=entry["sha256"], pools=entry.get("pools", {}),
