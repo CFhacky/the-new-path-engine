@@ -483,8 +483,13 @@ existing conversion table. A bandit goes from M4 and 30 ft to M5 and
 40 ft. A second acquisition of Fast gives M6 and 45 ft. Tests reject
 movement past the resulting limit and verify that changes to Movement
 preserve each entry's Fear rating and acquisition limits.
-GURPS records +1 Basic Move [5] as an adjudicated equivalent. Its combat
-binding and Animalistic Legs' alternate acquisition roll remain open.
+GURPS records +1 Basic Move [5] as an adjudicated equivalent. Fast and
+Long Legs now apply it to the unencumbered ground movement of a compiled
+`gurps4` sheet with an explicit `basic_move`. A Basic Move 5 sheet goes
+from 15 to 18 ft. Taking a path to the compiled `.json` through the normal
+fight command also works for the GURPS Focus conversions. GURPS encumbrance
+recalculation and Animalistic Legs' target-system Fear and alternate
+acquisition roll remain open.
 
 ## Current queue coverage
 

@@ -71,6 +71,11 @@ class GurpsFocus(unittest.TestCase):
             final, log = self.both(self.fixture(name, OW, 5, [5, 6, 6], will=20))
             self.assertFalse(any("focus_hit" in event for event in log["events"]))
             self.assertEqual(final["units"][1]["native"]["hp"], 100)
+        for will, critical in ((13, True), (14, False)):
+            _, log = self.both(self.fixture("Assail", OW, 5, [5, 6, 6], will=will))
+            check = next(e for e in log["events"] if e.get("label") == "Fettered Focus")
+            self.assertFalse(check["success"])
+            self.assertEqual(check["critical_failure"], critical)
         too_far = self.fixture("Assail", OW, 5, [], gap=198)
         blocked = self.fixture("Crush", OW, 5, [])
         blocked["zones"] = [dict(min=[10, -2, 0], max=[11, 2, 2], tags=["barrier"])]

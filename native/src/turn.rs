@@ -259,7 +259,7 @@ const CARD_KEYS: &[&str] = &[
     "mastery", "combat_reflexes", "native_attributes", "cp", "parry_skill", "native_hp", "native_skills",
     "senses",
     // Recorded by the sheet translators (5e, AD&D, 3.5 legacy); no turn reads them.
-    "class_level", "stat_mod", "hd", "thac0", "proficiency", "legacy_saves", "edition_data",
+    "class_level", "stat_mod", "hd", "thac0", "proficiency", "legacy_saves", "edition_data", "basic_move",
     // conversion.RECORD_ONLY provenance; no turn reads them.
     "progression", "source_dc",
     // Read only by abilities.validate, which has already compiled them into rules.
@@ -3187,6 +3187,7 @@ impl Turn {
             && card.get("free_hand").map_or(true, Value::is_boolean)
             && card.get("dodge").map_or(true, int_or_null)
             && card.get("repeat").map_or(true, is_int)
+            && card.get("basic_move").map_or(true, |v| v.as_u64().is_some())
             && card.get("dex_denial_loss").map_or(true, int_or_null)
             && card.get("stunned_dex_loss").map_or(true, is_int)
             && card.get("max_dex").map_or(true, is_int)
@@ -9586,6 +9587,7 @@ impl Turn {
                         total <= effective
                     };
                     let margin = effective - total;
+                    let critical_on_17_at = if context == Some("fettered_focus") { 15 } else { 14 };
                     let header = format!(
                         "═══ SKILL CHECK: {label} (GURPS) ═══\n3d6 roll: [{}, {}, {}] = {total}  vs target {effective} (skill {modifier:+} applied)\nRESULT: {}",
                         rolls[0], rolls[1], rolls[2], if success { "SUCCESS" } else { "FAILURE" }
@@ -9594,7 +9596,7 @@ impl Turn {
                            "effective_skill": effective, "roll_3d6": total, "rolls": rolls, "margin": margin,
                            "success": success,
                            "critical_success": total <= 4 || (total == 5 && effective >= 15) || (total == 6 && effective >= 16),
-                           "critical_failure": total >= 18 || (total == 17 && effective < 15) || (!success && margin <= -10),
+                           "critical_failure": total >= 18 || (total == 17 && effective <= critical_on_17_at) || (!success && margin <= -10),
                            "header": header})
                 } else {
                     let dc = if op == "check" {

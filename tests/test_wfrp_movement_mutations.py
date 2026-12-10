@@ -1,8 +1,10 @@
 """Source-qualified WFRP Movement increases drive actual roster displacement."""
 
 import copy
+import json
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -93,6 +95,36 @@ class WFRPDisplacement(unittest.TestCase):
             after, trace = bridge.turn(state, dict(wait, move=[45, 0, 0]))
         self.assertEqual(after["actors"][0]["position"], [45, 0, 0])
         self.assertEqual(next(e["feet"] for e in trace["events"] if "move" in e), 45)
+
+    def test_compiled_gurps_fighter_uses_its_basic_move_and_existing_roll_scope(self):
+        raw = dict(name="Native Runner", system="gurps4", reviewed=True, basic_move=5, hp=10,
+                   attributes=dict(ht=10, dx=10, will=10),
+                   abilities={"Strike": dict(time="main", effects=[dict(op="profile", accuracy=3, dice="1d6")])})
+        overlay = dict(hp=25, ac=11, dr=0, initiative=2, defense=8, bab=2)
+        with tempfile.TemporaryDirectory() as tmp:
+            src, patch, compiled = [Path(tmp) / n for n in ("NativeSource.json", "Overlay.json", "NativeRunner.json")]
+            src.write_text(json.dumps(raw), encoding="utf8")
+            patch.write_text(json.dumps(overlay), encoding="utf8")
+            saved = fight.characters.compile_files([src], patch)
+            self.assertTrue(saved["ready"], saved["errors"])
+            compiled.write_text(json.dumps(saved), encoding="utf8")
+            name = str(compiled)
+            baseline, _ = fight.build([name], ["hobgoblin"], 0, gap=100)
+            self.assertEqual(baseline["actors"][0]["speed"], 15)
+            plan = dict(move=[18, 0, 0], main="pass", swift="pass")
+            for slug in ("fast", "long-legs"):
+                gained, _ = fight.build([f"{name}+mutation-{slug}"], ["hobgoblin"], 0, gap=100)
+                for state in (baseline, gained):
+                    state.update(order=[0, 1], tape=[], cursor=0)
+                self.assertTrue(refusal(roster.step, baseline, plan)[0])
+                ref = roster.step(copy.deepcopy(gained), plan)
+                with bridge.native(self.exe, "replay"):
+                    after, log = bridge.turn(gained, plan)
+                self.assertEqual((after, log), ref)
+                self.assertEqual(after["actors"][0]["position"], [18, 0, 0])
+                self.assertEqual(after["sheets"][0]["card"]["basic_move"], 6)
+            with self.assertRaisesRegex(SystemExit, "GURPS Unsettling"):
+                fight.sheet(f"{name}+mutation-animalistic-legs", {})
 
 
 if __name__ == "__main__":
