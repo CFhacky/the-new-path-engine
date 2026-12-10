@@ -192,9 +192,11 @@ The normal fight loader attaches these edition-qualified records to the card.
 The [exposure procedure](../docs/runtime-control/GM_SCENES.md#dmg-procedures-and-recall)
 uses the card to resolve due checks. Tests exercise failed saves and retries,
 protection ending at the stated boundary, and a gap in protection during
-canister changes. The GM supplies the played reload actions and available
-canisters. The four rebreathers remain open for charging those actions in an
-automated fight.
+canister changes. The fight can now take a played canister replacement
+action against the wearer's declared stock. The first of two actions
+starts opening the apparatus. The second consumes the spare and restores
+the source air capacity. The exposure procedure still needs the scene
+clock to link action times to air use and subsequent checks.
 
 The [bionic lung records](../scripts/importers/data/translated/40k-bionic-respiratory.json)
 cover ranks 29–33. Common lungs give Fortitude +4 / HT +2 against inhaled gas

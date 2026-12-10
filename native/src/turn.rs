@@ -3314,7 +3314,8 @@ impl Turn {
                 let ok = is_int(n)
                     && n.as_i64().is_some_and(|n| (2..=3600).contains(&n))
                     && rule.get("time") == Some(&json!("main"))
-                    && !rule.get("full_round").is_some_and(truthy)
+                    && (!rule.get("full_round").is_some_and(truthy)
+                        || rule.get("ready_time").is_some_and(truthy))
                     && rule.get("ready_time").map_or(true, Value::is_boolean)
                     && rule.get("cast_concentration").map_or(true, |c| {
                         c.as_object().is_some_and(|c| {
@@ -5141,7 +5142,12 @@ impl Turn {
         if plan.contains_key("charge") && !plan.contains_key("move") {
             return reject("charge requires a move");
         }
-        if let Some(main) = plan.get("main").and_then(Value::as_str) {
+        let main = match plan.get("main") {
+            None => self.s["units"][i]["casting"]["rule"].as_str(),
+            Some(v) if v.as_str() == Some("auto") => self.s["units"][i]["casting"]["rule"].as_str(),
+            Some(v) => v.as_str(),
+        };
+        if let Some(main) = main {
             if self.rule(i, main).get("full_round").is_some_and(truthy)
                 && ["move", "stride", "toward", "path", "shadow", "exit", "retrieve"].iter().any(|k| plan.contains_key(*k))
             {

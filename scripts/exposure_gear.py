@@ -21,6 +21,14 @@ def _integer(value, label, minimum=0):
     return value
 
 
+def canister_profile(profile, quality):
+    air = profile["air_seconds"]
+    if quality == "good":
+        air = profile.get("good_air_seconds", air)
+    actions = profile.get("poor_reload_actions", 1) if quality == "poor" else 1
+    return air, actions
+
+
 def _windows(params, profile, quality, system, now):
     start = _integer(params.get("worn_from"), "worn_from")
     stop = _integer(params.get("worn_until", now + 1), "worn_until", start + 1)
@@ -37,10 +45,7 @@ def _windows(params, profile, quality, system, now):
         end = min(stop, start + max(0, limit - spent)) if limit is not None else stop
         return ([(start, end)] if end > start else []), []
 
-    air = profile["air_seconds"]
-    if quality == "good":
-        air = profile.get("good_air_seconds", air)
-    actions = profile.get("poor_reload_actions", 1) if quality == "poor" else 1
+    air, actions = canister_profile(profile, quality)
     duration = actions * SYSTEM_ACTION_SECONDS[system]
     until = start + max(0, air - spent)
     windows, replacements = [], []

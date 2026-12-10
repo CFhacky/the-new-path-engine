@@ -2277,7 +2277,9 @@ class Turn(a.Turn):
         self.complete_summons(i)
         require(self.present(i) or not plan, "absent actor cannot declare actions")
         require("charge" not in plan or "move" in plan, "charge requires a move")
-        main = plan.get("main")
+        main = plan.get("main", "auto")
+        if main == "auto":
+            main = self.u[i].get("casting", {}).get("rule")
         if isinstance(main, str) and self.rules[i].get(main, {}).get("full_round"):
             require(
                 not set(plan) & {"move", "stride", "toward", "path", "shadow", "exit", "retrieve"},

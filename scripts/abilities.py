@@ -1696,7 +1696,7 @@ CONCENTRATION_PENALTY = 3
 
 def validate_seconds(spec):
     integer(spec["seconds"], 2, 3600)
-    require(spec["time"] == "main" and not spec.get("full_round"),
+    require(spec["time"] == "main" and (not spec.get("full_round") or spec.get("ready_time")),
             "multi-second casting is a main action")
     require(type(spec.get("ready_time", False)) is bool, "ready_time is a flag")
     if "cast_concentration" in spec:
