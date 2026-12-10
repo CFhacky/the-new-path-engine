@@ -8290,7 +8290,21 @@ impl Turn {
             return unsupported("area radius");
         };
         let center = self.pos(if e.get("center") == Some(&json!("other")) { primary } else { i });
-        let mut targets = self.enemies(i);
+        let blast = e.get("weapon_blast").and_then(Value::as_str);
+        let mut targets = if e.get("weapon_blast").is_some() {
+            let valid = matches!(blast, Some("individual" | "shared"))
+                && e["center"] == "other" && e["target"] == "other" && radius > 0.0
+                && !["secondary", "limit", "packets", "only", "except", "by_type"]
+                    .iter().any(|k| e.get(*k).is_some());
+            if !valid {
+                return unsupported("weapon blast");
+            }
+            self.s["order"].as_array().expect("checked roster order").iter()
+                .filter_map(Value::as_u64).map(|j| j as usize)
+                .filter(|&j| self.present(j) && self.same_plane(i, j)).collect()
+        } else {
+            self.enemies(i)
+        };
         targets.sort_by(|a, b| {
             ((*a != primary), dist(center, self.pos(*a)))
                 .partial_cmp(&((*b != primary), dist(center, self.pos(*b))))
@@ -8303,15 +8317,36 @@ impl Turn {
         };
         let old = self.pair;
         let mut count = 0;
+        let mut shared = None;
         let centre_at = self.s["actors"][if e.get("center") == Some(&json!("other")) { primary } else { i }]["position"].clone();
         for j in targets {
             if dist(center, self.pos(j)) > radius || !self.clear(&centre_at, &self.s["actors"][j]["position"], &["solid", "barrier"]) {
                 continue;
             }
-            self.pair = Some((i, j));
+            if blast.is_some() && self.force_field_miss(i, j)? {
+                continue;
+            }
             let mut sub = e.clone();
-            sub.as_object_mut().expect("effect record").remove("radius");
-            if j != primary {
+            let sub_record = sub.as_object_mut().expect("effect record");
+            sub_record.remove("radius");
+            sub_record.remove("weapon_blast");
+            if blast == Some("shared") {
+                let raw = match shared {
+                    Some(value) => value,
+                    None => {
+                        let value = match &e["value"] {
+                            n if is_int(n) => n.as_i64().unwrap_or(0),
+                            Value::String(dice) => self.effect_roll(dice, e)?,
+                            _ => return unsupported("weapon blast damage"),
+                        };
+                        shared = Some(value);
+                        value
+                    }
+                };
+                sub_record.insert("value".to_string(), json!(raw));
+                sub_record.remove("empower");
+                sub_record.remove("maximize");
+            } else if j != primary {
                 // roster reads value first, so an area without one fails there.
                 let Some(v) = e.get("value") else {
                     self.pair = old;
@@ -8319,11 +8354,10 @@ impl Turn {
                 };
                 sub["value"] = e.get("secondary").cloned().unwrap_or_else(|| v.clone());
             }
+            self.pair = Some((i, j));
             let result = self.base_effect(i, &sub, "energy");
-            if result.is_err() {
-                self.pair = old;
-                return result;
-            }
+            self.pair = old;
+            result?;
             count += 1;
             if count as f64 >= limit {
                 break;

@@ -39,11 +39,10 @@
    "3.5e overload target 1, per the saved dual-system conversion: the same d100 roll stops the strike and shuts down the field and its linked effects. One active field per wearer. The field is separate from concealment.",
    "GURPS Basic Set p. 101: add modifiers and round final cost up. DR 10 costs 50 points before Force Field +20%, Breakable (DR 6) -25%, and Can Be Stolen -10%, for 43 points. Exchange-rates.md supplies the Gadget limits. The saved conversion specifies the 3d6 overload threshold.",
    "Deathwatch core p. 166 fields and p. 167 Table 5-14: always Master-Crafted (01 overload), hands free.",
-   "Encounter binding covers strike checks. Repair between encounters and save-only area damage remain outside this binding.",
+   "Combat binding covers individual strikes and sources explicitly marked as weapon blasts. Deathwatch and Only War core Blast rules treat every creature caught in the blast as hit; the field may cancel its wearer's hit without protecting anyone nearby.",
    "Adjudicated market price 30,000 gp, proportional to the 24,000 gp minor cloak of displacement benchmark."
   ],
   "omitted": [
-   "Save-only area damage does not currently invoke the field check.",
    "Repair or recharge between encounters is recorded in the dual-system translation; the fight runner models a single encounter."
   ]
  },
@@ -94,11 +93,10 @@
    "3.5e overload target 5, per the saved dual-system conversion: the same d100 roll stops the strike and shuts down the field and its linked effects. One active field per wearer. The field is separate from concealment.",
    "GURPS Basic Set p. 101: add modifiers and round final cost up. DR 6 costs 30 points before Force Field +20%, Breakable (DR 6) -25%, and Can Be Stolen -10%, for 26 points. Exchange-rates.md supplies the Gadget limits. The saved conversion specifies the 3d6 overload threshold.",
    "Only War Tables 6-18 and 6-19: common-craftsmanship overload 01-10 on the source d100. The draft's half-rate conversion maps it to 01-05 and routes -10 Stealth to -1 Hide while active.",
-   "Encounter binding covers strike checks. Repair between encounters and save-only area damage remain outside this binding.",
+   "Combat binding covers individual strikes and sources explicitly marked as weapon blasts. Deathwatch and Only War core Blast rules treat every creature caught in the blast as hit; the field may cancel its wearer's hit without protecting anyone nearby.",
    "Adjudicated market price 18,000 gp, proportional to the 24,000 gp minor cloak of displacement benchmark."
   ],
   "omitted": [
-   "Save-only area damage does not currently invoke the field check.",
    "Repair or recharge between encounters is recorded in the dual-system translation; the fight runner models a single encounter."
   ]
  }

@@ -2465,11 +2465,19 @@ class Turn(a.Turn):
             primary = self.other(i)
             center = self.people[primary if e.get("center") == "other" else i]["position"]
             old = getattr(self, "pair", None)
+            blast = e.get("weapon_blast")
+            if blast:
+                # FFG Blast hits each creature in the radius. Buy only one
+                # protection roll per hit, regardless of who aimed the weapon.
+                candidates = [j for j in self.s["order"] if self.present(j) and self.same_plane(i, j)]
+            else:
+                candidates = self.enemies(i)
             targets = sorted(
-                self.enemies(i),
+                candidates,
                 key=lambda j: (j != primary, math.dist(center, self.people[j]["position"])),
             )
             count = 0
+            shared = None
             try:
                 for j in targets:
                     pos = self.people[j]["position"]
@@ -2477,10 +2485,19 @@ class Turn(a.Turn):
                         self.zones, center, pos, {"solid", "barrier"}
                     ):
                         continue
+                    if blast and self.force_field_miss(i, j):
+                        continue
                     self.pair = {i: j, j: i}
                     sub = dict(e)
                     sub.pop("radius")
-                    if j != primary:
+                    sub.pop("weapon_blast", None)
+                    if blast == "shared":
+                        if shared is None:
+                            shared = a.effect_value(e)
+                        sub["value"] = shared
+                        sub.pop("empower", None)
+                        sub.pop("maximize", None)
+                    elif j != primary:
                         sub["value"] = e.get("secondary", e["value"])
                     super().effect(i, sub)
                     count += 1

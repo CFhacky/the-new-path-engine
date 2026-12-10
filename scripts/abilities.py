@@ -1169,6 +1169,7 @@ EXTRA = {
         "center",
         "ignore_immunity",
         "packets",
+        "weapon_blast",
         "cone",
         "line",
         "line_width",
@@ -1973,6 +1974,11 @@ def validate_effect(e, pools, depth=0):
         require(e["from_pool"] in pools, "missing healing pool")
     if op == "energy":
         require(isinstance(e.get("kind"), str), "energy requires a type")
+        if "weapon_blast" in e:
+            require(e["weapon_blast"] in ("individual", "shared") and e.get("center") == "other"
+                    and type(e.get("radius")) is int and e["radius"] > 0
+                    and not {"secondary", "limit", "packets", "only", "except", "by_type"} & e.keys(),
+                    "weapon blast needs a freely affecting radius at the target and its damage rule")
         if "max_range" in e:
             integer(e["max_range"], 1)
         if "cone" in e:
