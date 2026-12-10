@@ -23,6 +23,7 @@ The engine does not heal, rest or advance time between encounters. [RESOURCE_RES
 - `recover` or `lose`: a left-behind item.
 - `expire` or `keep`: an open effect, including a summoned creature (`summoned`).
 - `rest`: elapsed rest. It needs the hours and the character level, plus `bed` for complete bed rest. HP and nonlethal damage heal by `character_state.natural_healing` and `nonlethal_recovery`. These are the PH 146 rule that `character_state.py rest` already used: 1 HP per level per 8 hours, doubled for bed rest, and 1 nonlethal per level per hour. Daily and manual pools refill only when the GM names them in `restore`, so the GM is the elapsed-time owner. Nothing refills because a clock passed.
+- `restore`: a GM records a completed repair or recharge of a manual `pool` with a `source`. The operation refills only that pool and applies no rest or healing.
 - `ruling`: a decision with no state change.
 
 Interventions never edit the committed result. `resolved` applies them to a copy, and the report shows both. The engine never computes XP or other awards.
@@ -36,6 +37,12 @@ Interventions never edit the committed result. `resolved` applies them to a copy
 - a left-behind item when the next encounter is on a new field, unless the GM has ruled `recover` or `lose`. On the same field the item stays on its square and must be retrieved;
 - a lost item that is still on the sheet;
 - a summoned creature the GM let expire that still appears in the next encounter.
+
+A translated force field uses a one-unit manual pool. Overload exhausts it in
+the encounter. The next encounter opens without that field or its linked
+modifiers. A sourced GM `restore` reinstates the effect by restoring that pool.
+The handoff records the completed repair and applies its result. The GM
+resolves the repair task and any check before recording the intervention.
 
 ## Character sheets
 

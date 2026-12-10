@@ -1,0 +1,173 @@
+# Corpus translation continuation
+
+The existing Codex worklists and private conversion records are the inputs to
+the Corpus Mass Translator pipeline. Each candidate uses System Translator
+and its category workflow. The working reference files for this pass were
+Corpus Mass Translator 1.0.0 (`pipeline-phases.md`,
+`wargame-profile-conversion.md`) and System Translator 1.0.0
+(`exchange-rates.md`, `category-workflows.md`, `source-protocols.md`,
+`calibration-catalog.md`), from the construction plugin.
+
+## 10 December 2026 intake
+
+GitHub `main` was `c622ca57`. The private input was
+`private/codex_translation/tr-*-queue.json` and the corresponding
+`private/codex-build/engine_data.json`.
+
+| Saved queue | Rows | Distinct source keys |
+|---|---:|---:|
+| 40K arms and armour | 493 | 493 |
+| 40K gear | 275 | 275 |
+| 40K psychic powers and adversaries | 386 | 386 |
+| 40K talents | 549 | 549 |
+| D&D 5e | 423 | 423 |
+| Other editions | 341 | 341 |
+| WFRP | 297 | 296 |
+| **Total** | **2,764** | **2,763** |
+
+The WFRP Cross-Breed / Cross-breed spelling alias is one effect, with separate
+book page and access-roll receipts on pp. 172, 174, 175 and 177. Preserve the
+four receipts if registering the effect.
+
+| Existing evidence | Distinct keys |
+|---|---:|
+| Source-matched engine drafts on main, with open mechanics | 2 |
+| Source-matched engine drafts outside main, with open mechanics | 53 |
+| Paper-only talent records | 26 |
+| Table heading without an independent entry | 1 |
+| No accepted draft or translation receipt | 2,681 |
+
+The 53 drafts comprise 39 arms and armour rows on the local `tr-40k-arms`
+branch and 14 talents in [PR #346](https://github.com/CFhacky/the-new-path-engine/pull/346).
+The arms register includes an additional Primitive Armour table heading.
+Exclude synthetic and probe rows from progress. The original intake established
+zero fully verified conversions among the draft rows.
+
+The private export initially had source attachments for 2,760 distinct queued
+keys. The three remaining blocks were located in existing primary book extracts
+and attached to a private copy with the existing recovery merge. Attachment
+recovery does not change a candidate's conversion status.
+
+| Candidate | Sourcebook and page | Inclusive lines in private extraction | Recovered text SHA-256 |
+|---|---|---|---|
+| Murderfiend Servitor | Rogue Trader: The Soul Reaver, p. 136 | 14224–14266, 14321–14339 | `0ca1b174f26a729e5ae37230bf97c37153bb67e04171b3692fffc5e8d7e07eba` |
+| Stigmartus Officer-Bishop | Deathwatch: The Achilus Assault, p. 73 | 6422–6476 | `856b1fd780fc09921e4afe1b8d0c4220f1f9edc446e9af2d62ba113d96261951` |
+| Holocaust of Torment | Dark Heresy: Disciples of the Dark Gods, p. 128 | 10466–10490 | `78986710688219d840334b881e4c9c5393a07a14c4066a29a13c1d6f26ad4d41` |
+
+Source spans are in the matching book Markdown files under
+`I:/Sourcebooks/_text/Warhammer/40K Roleplay`. Slice each inclusive range,
+strip leading and trailing whitespace from each fragment, and separate
+fragments with two LF characters. Match recovered text to
+`(family, book, name, page)` using the private `merge_recovered.py`.
+
+## Engine verification
+
+Use the same private export for source comparison and the fight run.
+`NEW_PATH_CODEX_EXPORT` points to the export. With an export present, roster
+and rule lookups verify the pinned digest before exposing a translation.
+Source-qualified selectors distinguish same-name rules from different books.
+See `python fight.py --list` for the exact selectors. The fight receipt prints
+the chosen source and any open omissions. The private source, conversion
+receipt and observed fight behavior are separate acceptance evidence.
+
+## WFRP cosmetic mutations
+
+Tier 6. Eight existing worklist keys describe mutations with Fear 0 and no
+combat effect. The relevant worklist order is Bizarre Coloration,
+Brightly Patterned Skin, Extra Fingers or Toes, Feathered Hide, Fur,
+Head Crest, Minor Cosmetic Change, Uncanny Resemblance.
+The main mutation table and the applicable patron tables agree on the
+effect and differ in acquisition rolls. The
+[batch table](../scripts/importers/data/translated/wfrp-cosmetic.json)
+retains 25 source receipts with 23 distinct text digests. Source rules come from
+*Tome of Corruption*, pp. 31–34, 37–40 and 53–56. The digit-location chart continues
+onto p. 38.
+
+| Queue rank | Mutation | D&D 3.5e and GURPS 4e effect |
+|---:|---|---|
+| 92 | Bizarre Coloration | Repeatable. Roll the affected area and colour separately. |
+| 97 | Brightly Patterned Skin | Repeatable. Roll the pattern and use the patron's palette or the GM's choice. A camouflage-like pattern grants no concealment bonus. |
+| 137 | Extra Fingers or Toes | One acquisition. Roll the affected extremities, then 1d10 digits separately for each. Fit gloves and footwear to the changed extremities. |
+| 162 | Feathered Hide | One acquisition. Feathers and a skin membrane with no flight or natural armour. |
+| 171 | Fur | One acquisition. Short fur, discomfort in clothing and a tendency to purr. No natural armour. |
+| 176 | Head Crest | One acquisition. Bony crest without an armour effect. |
+| 222 | Minor Cosmetic Change | Repeatable. Record each small appearance change without an appearance penalty. |
+| 282 | Uncanny Resemblance | One acquisition. The GM names the prominent person whose face the bearer resembles. |
+
+In 3.5e these are permanent descriptive traits. In GURPS each is a
+zero-point feature. Fitting gear and adjudicating a disguise remain
+table decisions. The engine attaches each rule definition through the
+existing noncombat card contract. It neither rolls the original
+appearance tables nor tracks separate acquisitions of a repeatable trait.
+`python fight.py hobgoblin+tr-extra-fingers-or-toes troll --seed 2`
+loads an example. The regression loads all eight at once and compares the
+Rust fight's attempts and dice tape with the same encounter without the
+traits.
+
+The independently checked chart spans in the primary `Tome_of_Corruption.md`
+extract have the following hashes. Hash the inclusive LF-joined span after trimming it.
+
+| Chart | Inclusive lines | SHA-256 |
+|---|---|---|
+| Bizarre Coloration | 3489–3533 | `0abf118c7d136c04c125f8a77daadc69817f35e4e6708e51d17cf08deb32e849` |
+| Brightly Patterned Skin | 3725–3756 | `412761f5165c9dade48d6f38a12ca89e199c229c6a52489c633546f7694015c6` |
+| Extra Fingers or Toes | 4404–4422 | `e38a2a42d2aedc1e569013a4861e6e6c14c1cab35a709a84016f0b9d919298d4` |
+
+## 40K force fields and charge talents
+
+[Iron Halo and Refractor Field](../scripts/importers/data/translated/40k-fields.json)
+are bound to Deathwatch p. 167 and Only War p. 197, respectively. The verified
+combat scope includes strikes, source-tagged weapon blasts and one equipped
+field. One percentile roll checks protection and overload for each wearer.
+Overload removes the field and its linked modifiers. Deathwatch blast damage
+is rolled per target and Only War uses one shared damage roll. Area spells
+without the weapon blast tag retain their existing behavior.
+
+The encounter handoff carries an overloaded field's manual balance of
+zero into the next fight. A sourced GM restoration reinstates a repaired
+or recharged field without changing HP or recording rest. The GM still
+resolves any repair check. The Only War field's active Hide modifier is
+stored and its removal on overload is tested. The fight planner does
+not declare Hide checks. The light-dependent Black Crusade variant
+requires separate work. Individual blast weapons retain their existing
+conversion status.
+
+[Berserk Charge](CODEX_wh40krp.md#hybrid-corpus-conversion-checkpoint)
+reconciles five source editions at ranks 37–41. The engine distinguishes
+a legal charge from an ordinary attack and applies the penalty through
+the charger's next turn. Ground charges run in both runtimes. Flying
+charges remain open.
+
+Blind Fighting reconciles five source editions at ranks 55–59. Melee
+training halves the chance of a miss from fog. The Black Crusade and Only
+War traits are melee only; the other three use the broader recorded
+reading of their source wording. The suite checks all five with a ranged
+attack under obscuring terrain and exercises the melee talent through a
+normal fight. See the [40K rules and receipts](CODEX_wh40krp.md).
+
+Catfall reconciles ranks 66–70 in the landing resolver. The five source
+rows preserve two distinct edition rules. The test starts from actual
+flight-loss state and compares the fall distance, Acrobatics result
+where applicable, and damage dice. A missing Dexterity score is refused.
+See the [40K rules and receipts](CODEX_wh40krp.md).
+
+Air of Authority resumes the earlier leadership subgroup, ranks 3–6.
+The four audience formulas use the source-qualified card record and the
+existing skill dice. Tests check squad range, non-hostile NPC scope,
+the conditional social-conflict bonus, and the 3.5e and GURPS dice.
+
+The runtime tables in this integration cover 29 queue keys in addition
+to the two original drafts. They include eight descriptive mutations,
+19 talent versions, and two force fields. There are 2,734 distinct queue
+keys outside these batches, including the two original drafts and the
+non-entry armour table heading. Within a batch, a source receipt
+and a runnable binding still leave any listed omitted mechanics open.
+
+| Outside the resumed batches | Distinct keys |
+|---|---:|
+| Original engine drafts on main with open mechanics | 2 |
+| Source-matched engine drafts left in earlier worktrees or PRs | 46 |
+| Paper-only translations left in the existing private receipts | 23 |
+| Non-entry armour table heading | 1 |
+| No accepted draft or translation receipt | 2,662 |
+| **Total outside these batches** | **2,734** |

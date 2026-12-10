@@ -138,6 +138,12 @@ MARKDOWN_PRIVATE = [
 ALIAS = ("owlbear-d35e", "owlbear")
 UNCONVERTED = "allip"
 SHEET = ROOT / "examples" / "characters" / "retsu.json"
+TRANSLATED = [
+    "arik+tr-power-sword troll",
+    "hobgoblin troll+tr-refractor-field",
+    "hobgoblin+tr-extra-fingers-or-toes troll",
+    "hobgoblin+tr-berserk-charge-from-rogue-trader-core-rulebook-wh40krp-talent dire-rat",
+]
 
 
 def python(words, seed, *options):
@@ -172,7 +178,7 @@ class RustFight(unittest.TestCase):
         cls.exe = kernel.with_name("new-path-fight" + kernel.suffix)
         cls.tmp = tempfile.TemporaryDirectory()
         cls.dir = Path(cls.tmp.name)
-        wanted = sorted({w for line in PUBLIC + PRIVATE + ADDED + STOPPED + MARKDOWN + MARKDOWN_PRIVATE
+        wanted = sorted({w for line in PUBLIC + PRIVATE + ADDED + STOPPED + MARKDOWN + MARKDOWN_PRIVATE + TRANSLATED
                          for w in line.split() if w != "vs"})
         cls.index = fight.export_fighters(cls.dir, wanted + BROUGHT + [UNCONVERTED])
 
@@ -218,6 +224,13 @@ class RustFight(unittest.TestCase):
         for line in PUBLIC:
             with self.subTest(fight=line):
                 self.compare(line)
+
+    def test_translated_grafts_print_what_fight_py_prints(self):
+        for line in TRANSLATED:
+            options = ("--gap", "65") if "berserk-charge" in line else ()
+            with self.subTest(line=line):
+                self.assertTrue(self.exported(line), line)
+                self.assertEqual(self.compare(line, seeds=(0,), options=options), 1)
 
     def test_private_codex_fights_print_what_fight_py_prints(self):
         ran = 0

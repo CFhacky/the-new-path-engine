@@ -339,6 +339,9 @@ def power_exchange(amount, e):
 
 
 MODS = {
+    "charge_accuracy",
+    "blind_fighting",
+    "catfall",
     "invisible",
     "trackless",
     "forgo_turn",
@@ -368,6 +371,8 @@ MODS = {
     # modifiers are read through modifier_stat).
     "enhancement",
     "concealment",
+    "force_field",
+    "field_overload",
     # d100 points (D100_TEST): Fate points to spend on re-rolls, and the
     # Insanity and Corruption points a fight hands out.
     "fate",
@@ -1166,6 +1171,7 @@ EXTRA = {
         "center",
         "ignore_immunity",
         "packets",
+        "weapon_blast",
         "cone",
         "line",
         "line_width",
@@ -1970,6 +1976,11 @@ def validate_effect(e, pools, depth=0):
         require(e["from_pool"] in pools, "missing healing pool")
     if op == "energy":
         require(isinstance(e.get("kind"), str), "energy requires a type")
+        if "weapon_blast" in e:
+            require(e["weapon_blast"] in ("individual", "shared") and e.get("center") == "other"
+                    and type(e.get("radius")) is int and e["radius"] > 0
+                    and not {"secondary", "limit", "packets", "only", "except", "by_type"} & e.keys(),
+                    "weapon blast needs a freely affecting radius at the target and its damage rule")
         if "max_range" in e:
             integer(e["max_range"], 1)
         if "cone" in e:
@@ -2057,8 +2068,11 @@ def validate_effect(e, pools, depth=0):
             require(not e.get("half"), "a score replacement cannot be halved")
         if e["stat"] == "dr":
             integer(e["value"], 0)
-        if e["stat"] == "concealment":
+        if e["stat"] in ("concealment", "force_field", "field_overload"):
             integer(e["value"], 1, 100)
+        if e["stat"] in ("force_field", "field_overload"):
+            require(isinstance(e.get("group"), str) and bool(e["group"].strip()),
+                    "force field modifiers require a group")
         if e["stat"].startswith("resist."):
             integer(e["value"], 0)
         if "dr_bypass" in e:
@@ -3128,6 +3142,40 @@ def knowledge(card, form, critical_immune, sovereignty):
     )
 
 
+def operational_field_modifiers(mods, balances):
+    """Keep a field's linked modifiers only while its carried pool is live."""
+    disabled = {m["group"] for m in mods
+                if m["stat"] == "force_field" and balances.get(m["group"]) == 0}
+    return [m for m in mods if m["group"] not in disabled] if disabled else mods
+
+
+def initial_modifiers(rules):
+    """Collect modifiers supplied by initial rules in source order."""
+    return [
+        dict(
+            stat=e["stat"],
+            value=e["value"],
+            group=e.get("group", e["stat"]),
+            until=e["until"],
+            expiry=e.get("turns", 1),
+            **({"dr_bypass": e["dr_bypass"]} if "dr_bypass" in e else {}),
+        )
+        for rule in rules.values()
+        if rule["time"] == "initial"
+        for e in rule["effects"]
+    ]
+
+
+def restore_field_modifiers(report, unit):
+    """Rebuild the opening's force fields from the handoff's manual balances."""
+    initial = initial_modifiers(report["rules"])
+    groups = {m["group"] for m in initial if m["stat"] == "force_field"}
+    if groups:
+        active = operational_field_modifiers(initial, unit["left"])
+        unit["mods"] = [m for m in unit["mods"] if m["group"] not in groups]
+        unit["mods"].extend(m for m in active if m["group"] in groups)
+
+
 def unit(report):
     require(report["ready"], "unresolved sheet " + str(report["errors"]))
     c = report["card"]
@@ -3148,19 +3196,9 @@ def unit(report):
         ),
         None,
     )
-    mods = [
-        dict(
-            stat=e["stat"],
-            value=e["value"],
-            group=e.get("group", e["stat"]),
-            until=e["until"],
-            expiry=e.get("turns", 1),
-            **({"dr_bypass": e["dr_bypass"]} if "dr_bypass" in e else {}),
-        )
-        for rule in report["rules"].values()
-        if rule["time"] == "initial"
-        for e in rule["effects"]
-    ]
+    mods = initial_modifiers(report["rules"])
+    balances = {k: v.get("current", v["max"]) for k, v in c.get("pools", {}).items()}
+    mods = operational_field_modifiers(mods, balances)
     for m in mods:
         check_ability_mod(c, m["stat"])
     dexterity = c.get("attributes", {}).get("dex", 10)
@@ -3172,7 +3210,7 @@ def unit(report):
         fatigue=0,
         committed=False,
         native=asdict(base),
-        left={k: v.get("current", v["max"]) for k, v in c.get("pools", {}).items()},
+        left=balances,
         spent=[],
         cool={},
         mods=mods,
@@ -3374,6 +3412,28 @@ class Turn:
     def concealment(self, i, j):
         """The pair engine has no sight: only j's concealment modifiers."""
         return mod_concealment(self.u[j]["mods"])
+
+    def force_field_miss(self, i, j):
+        """Roll for the active field after other miss checks. A low roll
+        can stop the current strike and shut the field down on the same hit."""
+        mods = self.u[j]["mods"]
+        field = next((m for m in mods if m["stat"] == "force_field"), None)
+        if field is None:
+            return False
+        group = field["group"]
+        protection = field["value"]
+        overload = next((m["value"] for m in mods
+                         if m["stat"] == "field_overload" and m["group"] == group), 0)
+        roll = f.roll_die(100)
+        stopped = roll <= protection
+        overloaded = roll <= overload
+        if overloaded:
+            self.u[j]["mods"] = [m for m in mods if m["group"] != group]
+            if group in self.u[j]["left"]:
+                self.u[j]["left"][group] = 0
+        self.events.append(dict(actor=i, target=j, force_field=group, protection=protection,
+                                overload=overload, roll=roll, stopped=stopped, overloaded=overloaded))
+        return stopped
 
     def distance(self, i):
         return self.s.get("distance_ft", 0)
@@ -3864,6 +3924,8 @@ class Turn:
                 break
             if purge_group is not None and e["op"] == "purge":
                 e = dict(e, groups=[purge_group])
+            if w == "main" and i == self.i and getattr(self, "charge_attack", None) == name:
+                e = dict(e, accuracy=e["accuracy"] + 2 + self.mod(i, "charge_accuracy"), offsets=[0])
             if e["op"] == "summon":
                 # The record keeps the rule that fired: its spell level sets
                 # the casting's Concentration DC and a dismissal names it.
@@ -5037,17 +5099,26 @@ class Turn:
                 if self.window.get("cancel", False) or bool(phase and f.roll_die(100) <= phase):
                     return True
                 chance = self.concealment(i, j)
-                if not chance:
-                    return False
-                rolls = [f.roll_die(100)]
-                if (
-                    rolls[0] <= chance
-                    and not e.get("ranged")
-                    and "Blind-Fight" in self.c[i].get("audit_feats", [])
-                ):
-                    rolls.append(f.roll_die(100))
-                self.events.append(dict(actor=i, concealment=chance, rolls=rolls))
-                return rolls[-1] <= chance
+                if chance:
+                    training = self.mod(i, "blind_fighting")
+                    melee = not e.get("ranged")
+                    # FFG's training halves the sight penalty. The source edition
+                    # specifies whether ranged attacks benefit. It does not add
+                    # another roll on top of D&D's corresponding Blind-Fight feat.
+                    half = training >= 2 or (training >= 1 and melee)
+                    blind_fight = melee and "Blind-Fight" in self.c[i].get("audit_feats", [])
+                    reduced = (chance + 1) // 2
+                    # If both are present, keep the more effective treatment.
+                    use_half = half and (not blind_fight or chance * chance > reduced * 100)
+                    if use_half:
+                        chance = reduced
+                    rolls = [f.roll_die(100)]
+                    if rolls[0] <= chance and blind_fight and not use_half:
+                        rolls.append(f.roll_die(100))
+                    self.events.append(dict(actor=i, concealment=chance, rolls=rolls))
+                    if rolls[-1] <= chance:
+                        return True
+                return self.force_field_miss(i, j)
 
             # ALIGNED_DICE: the entries whose alignment the target sets.
             aligned = [x for x in aligned_entries(e, self.u[i]["mods"])
