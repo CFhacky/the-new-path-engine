@@ -403,6 +403,7 @@ const PROFILE_KEYS: &[&str] = &[
     "ability_terms",
     "pen",
     "primitive",
+    "primitive_pen_only",
     "drop_lowest",
     "sb_damage",
     // abilities DR_BYPASS: declared DR properties, enhancement, GURPS armor divisor.
@@ -3711,6 +3712,11 @@ impl Turn {
                 })
             }) || !e.get("enhancement").map_or(true, |v| is_int(v) && v.as_i64().is_some_and(|v| (0..=10).contains(&v)))
                 || !e.get("armor_divisor").map_or(true, valid_divisor)
+                || !e.get("primitive_pen_only").map_or(true, |v| {
+                    v == &json!(true) && e.get("primitive") == Some(&json!(true))
+                        && e.get("pen").and_then(Value::as_i64).is_some_and(|pen| pen > 0)
+                        && !e.contains_key("ray_cl") && !e.contains_key("damage_kind")
+                })
             {
                 return unsupported(format!("DR bypass fields on {name}"));
             }
@@ -11271,12 +11277,18 @@ impl Turn {
                 if let Some(armour) = self.sheets[j]["card"].get("armour").cloned() {
                     let points = armour["points"].clone();
                     let face = if points.is_object() { Some(self.die(100)?) } else { None };
+                    let primitive_armour = armour.get("primitive") == Some(&json!(true));
+                    let pen = if !primitive_armour && e.get("primitive_pen_only") == Some(&json!(true)) {
+                        0
+                    } else {
+                        e.get("pen").and_then(Value::as_i64).unwrap_or(0)
+                    };
                     let hit = self.op(
                         "location_armour",
                         json!({"points": points, "table": armour.get("table").cloned().unwrap_or(Value::Null),
-                               "roll": face, "pen": e.get("pen").and_then(Value::as_i64).unwrap_or(0),
+                               "roll": face, "pen": pen,
                                "primitive_weapon": e.get("primitive") == Some(&json!(true)),
-                               "primitive_armour": armour.get("primitive") == Some(&json!(true))}),
+                               "primitive_armour": primitive_armour}),
                     )?;
                     let ap = hit["points"].as_i64().unwrap_or(0);
                     dr = divide_dr((standing - hit["reference"].as_i64().unwrap_or(0) + ap).max(0), divisor);

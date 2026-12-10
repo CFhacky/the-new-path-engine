@@ -542,9 +542,13 @@ def graft(report, donor_name, *, actor=None, base_fighter=None):
                 # A translated weapon: the fighter swings it with its own best
                 # attack total and Strength bonus (when its card has a score).
                 card = report["card"]
+                use_melee_profile = "usage" in row["weapon"]["gurps"]
+                if use_melee_profile and card.get("system") == "gurps4":
+                    raise SystemExit(f"{row['name']} uses translated_gurps_weapon on a GURPS sheet")
                 best = max((e["accuracy"] for r in report.get("rules", {}).values() if isinstance(r, dict)
                             for e in r.get("effects", [])
-                            if e.get("op") == "profile" and type(e.get("accuracy")) is int),
+                            if e.get("op") == "profile" and type(e.get("accuracy")) is int
+                            and (not use_melee_profile or not e.get("ranged"))),
                            default=card.get("bab", 0))
                 strength = (card.get("attributes") or {}).get("str")
                 bonus = (strength - 10) // 2 if type(strength) is int else 0

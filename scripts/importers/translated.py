@@ -49,7 +49,8 @@ ENTRY_KEYS = {"sha256", "tier", "kind", "sheet", "rules", "pools", "weapon", "gu
 # A weapon entry: the 3.5e weapon. "attack" is its own attack modifier
 # (enhancement, masterwork); the wielder supplies the rest (weapon_rule).
 WEAPON_KEYS = {"dice", "bonus", "attack", "strength", "critical", "multiplier", "ranged", "max_range",
-               "power_category", "enhancement", "overcomes", "aligned_dice", "extra_dice", "contact"}
+               "power_category", "enhancement", "overcomes", "aligned_dice", "extra_dice", "contact",
+               "pen", "primitive", "primitive_pen_only"}
 
 
 def _scripts(name):
@@ -329,8 +330,8 @@ def weapon_rule(entry, *, attack, strength_bonus):
     if not isinstance(w, dict) or set(w) - WEAPON_KEYS or not isinstance(w.get("dice"), str):
         raise ValueError("weapon needs dice and only weapon fields")
     strength = w.get("strength", 0 if w.get("ranged") else 1)
-    if strength not in (0, 1, 1.5):
-        raise ValueError("strength must be 0, 1 or 1.5")
+    if strength not in (0, 1, 1.5, 2):
+        raise ValueError("strength must be 0, 1, 1.5 or 2")
     effect = dict(op="profile", accuracy=attack + int(w.get("attack", 0)), dice=w["dice"],
                   bonus=int(w.get("bonus", 0)) + int(strength_bonus * strength))
     for k in WEAPON_KEYS - {"dice", "bonus", "attack", "strength"}:
@@ -339,6 +340,32 @@ def weapon_rule(entry, *, attack, strength_bonus):
     rule = dict(time="main", effects=[effect])
     validate_rule(rule, {})
     return rule
+
+
+def gurps_weapon_rule(entry, *, st, skill):
+    from . import gcs_gurps
+
+    if type(skill) is not int or skill < 1 or type(st) is not int or st < 1:
+        raise ValueError("GURPS weapon needs actual ST and a positive trained weapon skill")
+    usage = entry["gurps"].get("usage")
+    if not isinstance(usage, dict):
+        raise ValueError("no runnable GURPS weapon profile for this entry")
+    profile, omitted = gcs_gurps.weapon_effect(usage, st=st, attack=gcs_gurps.martial_band(skill))
+    if "armor_divisor" in entry["gurps"]:
+        profile["armor_divisor"] = entry["gurps"]["armor_divisor"]
+    rule = dict(time="main", effects=[profile])
+    validate_rule(rule, {})
+    return rule, omitted
+
+
+def compile_gurps_weapon(name, *, book, st, skill):
+    key = row_key("wh40krp_weapon", book, name)
+    if not valid(key) or table()[key][1]["kind"] != "weapon" or not source_matches(key):
+        raise ValueError(f"unavailable source-bound weapon {name}")
+    written, entry = table()[key]
+    rule, omitted = gurps_weapon_rule(entry, st=st, skill=skill)
+    return rule, dict(name=written.split("|")[2], source=written, sha256=entry["sha256"][0],
+                      omitted=[*entry["omitted"], *omitted]), None
 
 
 ARMOUR_SKILLS = {"balance", "climb", "escape artist", "hide", "jump", "move silently",
@@ -523,6 +550,8 @@ def check(entry):
             raise ValueError("sheet does not compile: " + "; ".join(report.get("errors", []))[:300])
     elif entry["kind"] == "weapon":
         weapon_rule(entry, attack=0, strength_bonus=0)
+        if "usage" in gurps:
+            gurps_weapon_rule(entry, st=10, skill=10)
     elif entry["kind"] == "armour":
         check_armour(entry["armour"])
         side_rule = entry.get("rules") or {}

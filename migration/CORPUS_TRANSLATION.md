@@ -703,14 +703,54 @@ The GURPS receipts price Accuracy and Puissance at 25 energy each for
 Hellfire and 100 each for Detonation (Magic p. 65, missile rate). They
 preserve the mean of each damage packet and the radius. Runtime GURPS,
 payload pricing, other bow variants, longer range penalties, and object
-impacts remain open. Arrow of Hellish Wailing still needs an attacker-
-relative frightened condition and individual end-of-turn expiration.
+impacts remain open.
+
+Arrow of Hellish Wailing (rank 60) triggers a separate Will DC 15 save for
+the target and each creature within 10 ft, including allies. The source
+specifies Wisdom DC 14. The campaign dictionary supplies the converted
+item save. A failed save gives the fear penalty, blocks declared movement
+segments toward the archer, and expires at the end of that creature's next
+own turn. The demonstrated case used Will rolls of 8 and 14. The affected
+creatures lost 2 on attacks while the fear lasted, and spent stock stayed
+at zero after replay. Compulsory escape planning, special escape actions,
+escalating fear conditions, persistence across encounters, and the GURPS
+binding remain open.
+
+## Conventional 40K melee weapons
+
+The [source receipts](../scripts/importers/data/translated/40k-conventional-melee.json)
+cover 12 ranked weapon entries from seven armoury tables. The two Axes and
+three Swords keep their edition-specific selectors. The hybrid fixture
+doubles the printed dice count, damage adds, and the Strength Bonus analogue.
+GURPS profiles use the vendored Basic Set weapon swing and add each source
+weapon's printed grade. The GURPS sheet uses its own ST and the declared
+weapon skill. The resulting attack runs under the existing hybrid skill
+band conversion.
+
+The Inquisitor's Handbook gives the two-handed Fervious Long-Sabre an
+explicit table-specific rule. Pen 2 applies only to Primitive armour. On
+modern armour the weapon doubles AP 4 to 8. On Primitive armour it reduces
+AP 4 to 2. In both cases the target's 3 other DR remains. The Dark Heresy
+Core erratum's general doubling rule stays available on other profiles.
+The Deathwatch Ceremonial Sword and Rogue Trader Ork Choppa use Pen 2. The
+provisional GURPS armour divisor (2) matches that reduction at reference
+DR 4. Strength minimums, alternate attacks, weapon-specific Parry,
+GURPS wounding multipliers, and edition-specific prerequisites are listed
+in the receipts. The Duelling Tulwar's free attack on Defensive Stance is
+still open. The tier and both target-system weapon profiles are provisional.
+
+Eleven higher-priority chain-weapon entries have matching recovered
+source blocks. Their existing source-scale importer can roll and discard
+the low Tearing die. The doubled-dice fixture has no adjudicated Tearing
+rule. The source-strength version and the conversion's doubled version
+have different roll distributions. Keep those eleven keys open pending the
+roll convention before using the scaled profile.
 
 ## Current queue coverage
 
-These batches cover 109 of the 2,763 distinct saved keys. There are 2,654
+These batches cover 122 of the 2,763 distinct saved keys. There are 2,641
 keys outside these batches, including the two original partial drafts.
-Of these 109 source-bound entries, 69 have an open mechanic recorded in
+Of these 122 source-bound entries, 82 have an open mechanic recorded in
 their receipts. The other 40 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -720,11 +760,11 @@ installed and tested part remains available to the fight or scene loader.
 
 | Saved queue | Distinct keys | Covered in these batches | Outside these batches |
 |---|---:|---:|---:|
-| 40K arms and armour | 493 | 16 | 477 |
+| 40K arms and armour | 493 | 28 | 465 |
 | 40K gear | 275 | 24 | 251 |
 | 40K psychic powers and adversaries | 386 | 11 | 375 |
 | 40K talents | 549 | 26 | 523 |
-| D&D 5e | 423 | 9 | 414 |
+| D&D 5e | 423 | 10 | 413 |
 | Other editions | 341 | 8 | 333 |
 | WFRP | 296 | 15 | 281 |
-| **Total** | **2,763** | **109** | **2,654** |
+| **Total** | **2,763** | **122** | **2,641** |

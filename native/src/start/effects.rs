@@ -63,7 +63,7 @@ fn extra(op: &str) -> &'static [&'static str] {
             "declare", "primary", "fatigue_exempt", "max_range", "close_range", "riders", "crit_riders", "ray_cl",
             "damage_kind", "nonlethal_packets", "point_blank", "shoot_into_melee", "precise_shot", "deflectable",
             "ranged", "paid_slot", "extra_slots", "deceptive", "check_bonus", "nightmare", "scale", "fury",
-            "on_hit", "touch", "confirm", "once", "requires_limb", "pen", "primitive", "drop_lowest", "overcomes",
+            "on_hit", "touch", "confirm", "once", "requires_limb", "pen", "primitive", "primitive_pen_only", "drop_lowest", "overcomes",
             "enhancement", "armor_divisor", "aligned_dice", "extra_dice",
         ],
         "check" => &["modifier", "effects"],
@@ -786,9 +786,14 @@ fn profile(e: &J, pools: &J, depth: usize) -> R<()> {
         require(ok, "invalid armor divisor")?;
         require(!e.has("ray_cl") && !e.has("damage_kind"), "an armor divisor acts on DR; this profile skips it")?;
     }
-    if e.has("pen") || e.has("primitive") {
+    if e.has("pen") || e.has("primitive") || e.has("primitive_pen_only") {
         integer(e.get("pen").unwrap_or(&J::int(0)), 0, BIG)?;
         require(bool_or_absent(e, "primitive"), "primitive must be boolean")?;
+        if e.has("primitive_pen_only") {
+            require(matches!(e.get("primitive_pen_only"), Some(J::Bool(true)))
+                && truthy(e, "primitive") && e.get("pen").and_then(J::py_int).unwrap_or(0) > 0,
+                "Primitive-only Pen needs a Primitive weapon with positive Pen")?;
+        }
         require(
             !e.has("ray_cl") && !e.has("damage_kind"),
             "penetration and Primitive act on armour; this profile skips it",

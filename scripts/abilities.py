@@ -1251,6 +1251,7 @@ EXTRA = {
         "requires_limb",
         "pen",
         "primitive",
+        "primitive_pen_only",
         "drop_lowest",
         "overcomes",
         "enhancement",
@@ -2278,12 +2279,15 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
                     or (type(d) is float and d in (0.5, 0.2, 0.1)), "invalid armor divisor")
             require("ray_cl" not in e and "damage_kind" not in e,
                     "an armor divisor acts on DR; this profile skips it")
-        if "pen" in e or "primitive" in e:
+        if "pen" in e or "primitive" in e or "primitive_pen_only" in e:
             # 40K Roleplay Penetration and the Primitive quality act on the
             # target card's "armour" (validate_armour), so not on a packet
             # that skips armour.
             integer(e.get("pen", 0), 0)
             require(type(e.get("primitive", False)) is bool, "primitive must be boolean")
+            if "primitive_pen_only" in e:
+                require(e["primitive_pen_only"] is True and e.get("primitive") and e.get("pen", 0) > 0,
+                        "Primitive-only Pen needs a Primitive weapon with positive Pen")
             require("ray_cl" not in e and "damage_kind" not in e,
                     "penetration and Primitive act on armour; this profile skips it")
         if "damage_kind" in e:
@@ -5308,9 +5312,10 @@ class Turn:
                     return
                 points = armour["points"]
                 face = f.roll_die(100) if isinstance(points, dict) else None
+                primitive_armour = bool(armour.get("primitive"))
+                pen = e.get("pen", 0) if primitive_armour or not e.get("primitive_pen_only") else 0
                 location, ap, reference = f.location_armour(
-                    points, armour.get("table"), face, e.get("pen", 0),
-                    bool(e.get("primitive")), bool(armour.get("primitive")))
+                    points, armour.get("table"), face, pen, bool(e.get("primitive")), primitive_armour)
                 t.dr = divide_dr(max(0, standing_dr - reference + ap), divisor)
                 armour_hit = dict(points=ap, dr=t.dr)
                 if face is not None:
