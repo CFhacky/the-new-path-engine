@@ -256,6 +256,21 @@ fn add_rule(f: &mut Fighter, label: &str, mut rule: J, addition: &J) -> Result<(
     if has_field(&rule) && pairs(f.report.get("rules")).iter().any(|(_, old)| has_field(old)) {
         return Err(format!("{name} already has a force field. Equip one field per fight."));
     }
+    let mut pools = J::Obj(pairs(card.get("pools")));
+    let definition = |value: &J| {
+        let mut fields = value.clone();
+        remove(&mut fields, "current");
+        to_value(&fields)
+    };
+    for (pool, spec) in pairs(addition.get("pools")) {
+        if let Some(old) = pools.get(&pool) {
+            if !py_eq(&definition(old), &definition(&spec)) {
+                return Err(format!("{label} conflicts with the existing pool {pool}"));
+            }
+        } else {
+            pools.set(&pool, spec);
+        }
+    }
     // A Strength change needs every attack to say which score feeds its
     // damage (the engine refuses to guess); the sheet's own attacks may not.
     let unstated = pairs(f.report.get("rules")).iter().any(|(_, r)| {
@@ -310,21 +325,6 @@ fn add_rule(f: &mut Fighter, label: &str, mut rule: J, addition: &J) -> Result<(
     let card = card_mut(&mut f.report)?;
     let abilities = merged(vec![(label.to_string(), rule)], pairs(card.get("abilities")));
     card.set("abilities", abilities);
-    let mut pools = J::Obj(pairs(card.get("pools")));
-    for (pool, spec) in pairs(addition.get("pools")) {
-        if let Some(old) = pools.get(&pool) {
-            let definition = |value: &J| {
-                let mut fields = value.clone();
-                remove(&mut fields, "current");
-                to_value(&fields)
-            };
-            if !py_eq(&definition(old), &definition(&spec)) {
-                return Err(format!("{label} conflicts with the existing pool {pool}"));
-            }
-        } else {
-            pools.set(&pool, spec);
-        }
-    }
     for pool in costs {
         if !pools.has(&pool) {
             pools.set(&pool, J::Obj(vec![("max".into(), J::int(30)), ("reset".into(), J::s("day"))]));
@@ -1509,6 +1509,14 @@ fn line(ids: &[String], e: &Value, bound: Option<&(String, String)>) -> Option<S
             ));
         }
         return Some(format!("{who} — {}", bits.join("; ")));
+    }
+    if has("force_field") {
+        let outcome = if truthy(get("stopped")) { "stops the strike" } else { "lets the strike through" };
+        let overload = if truthy(get("overloaded")) { " and overloads" } else { "" };
+        return Some(format!(
+            "{}'s force field rolls {} vs {}: {outcome}{overload}",
+            name(ids, get("target")), py_str(&e["roll"]), py_str(&e["protection"]),
+        ));
     }
     if has("ability") {
         let cost: Vec<String> = match get("cost") {

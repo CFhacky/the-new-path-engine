@@ -281,8 +281,6 @@ def _add_rule(report, label, rule, receipt):
         # Converters mark spells manual (cast only when chosen); like the
         # Codex spell converter, let the fighter's own tactics choose it.
         rule["adaptive_use"] = True
-    card["abilities"] = {label: copy.deepcopy(rule), **card["abilities"]}
-    report["rules"] = {label: copy.deepcopy(rule), **report.get("rules", {})}
     pools = dict(card.get("pools") or {})
     declared_pools = (receipt or {}).get("pools", {})
     for pool, spec in declared_pools.items():
@@ -291,6 +289,8 @@ def _add_rule(report, label, rule, receipt):
         pools.setdefault(pool, copy.deepcopy(spec))
     for pool in (rule.get("cost") or {}):
         pools.setdefault(pool, {"max": 30, "reset": "day"})
+    card["abilities"] = {label: copy.deepcopy(rule), **card["abilities"]}
+    report["rules"] = {label: copy.deepcopy(rule), **report.get("rules", {})}
     card["pools"] = pools
     casting = _casting(receipt)
     if casting:

@@ -123,11 +123,14 @@ Overload removes the field and its linked modifiers. Deathwatch blast damage
 is rolled per target and Only War uses one shared damage roll. Area spells
 without the weapon blast tag retain their existing behavior.
 
-Between-encounter repair and recharge remain open. The Only War field's
-active Hide modifier is stored and its removal on overload is tested.
-The fight planner does not declare Hide checks. The light-dependent
-Black Crusade variant requires separate work. Individual blast weapons
-retain their existing conversion status.
+The encounter handoff carries an overloaded field's manual balance of
+zero into the next fight. A sourced GM restoration reinstates a repaired
+or recharged field without changing HP or recording rest. The GM still
+resolves any repair check. The Only War field's active Hide modifier is
+stored and its removal on overload is tested. The fight planner does
+not declare Hide checks. The light-dependent Black Crusade variant
+requires separate work. Individual blast weapons retain their existing
+conversion status.
 
 [Berserk Charge](CODEX_wh40krp.md#hybrid-corpus-conversion-checkpoint)
 reconciles five source editions at ranks 37–41. The engine distinguishes
@@ -142,9 +145,29 @@ reading of their source wording. The suite checks all five with a ranged
 attack under obscuring terrain and exercises the melee talent through a
 normal fight. See the [40K rules and receipts](CODEX_wh40krp.md).
 
-The runtime tables in this integration cover 20 queue keys in addition
-to the two original drafts: eight descriptive mutations, ten talent
-versions, and two fields with verified encounter behavior. The original
-drafts and entries that still have open
-mechanics remain open in the corpus. The rest of the queue remains
-unprocessed by these batches.
+Catfall reconciles ranks 66–70 in the landing resolver. The five source
+rows preserve two distinct edition rules. The test starts from actual
+flight-loss state and compares the fall distance, Acrobatics result
+where applicable, and damage dice. A missing Dexterity score is refused.
+See the [40K rules and receipts](CODEX_wh40krp.md).
+
+Air of Authority resumes the earlier leadership subgroup, ranks 3–6.
+The four audience formulas use the source-qualified card record and the
+existing skill dice. Tests check squad range, non-hostile NPC scope,
+the conditional social-conflict bonus, and the 3.5e and GURPS dice.
+
+The runtime tables in this integration cover 29 queue keys in addition
+to the two original drafts. They include eight descriptive mutations,
+19 talent versions, and two force fields. There are 2,734 distinct queue
+keys outside these batches, including the two original drafts and the
+non-entry armour table heading. Within a batch, a source receipt
+and a runnable binding still leave any listed omitted mechanics open.
+
+| Outside the resumed batches | Distinct keys |
+|---|---:|
+| Original engine drafts on main with open mechanics | 2 |
+| Source-matched engine drafts left in earlier worktrees or PRs | 46 |
+| Paper-only translations left in the existing private receipts | 23 |
+| Non-entry armour table heading | 1 |
+| No accepted draft or translation receipt | 2,662 |
+| **Total outside these batches** | **2,734** |
