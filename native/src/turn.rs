@@ -428,7 +428,7 @@ const RULE_TIMES: &[&str] = &[
 /// to tracking; "dr" adds to the DR a strike or physical energy meets.
 const MOD_STATS: &[&str] = &[
     "skip", "dazed", "forgo_turn", "accuracy", "bonus", "ac", "defense", "fort", "ref", "will", "extra", "flight",
-    "charge_accuracy", "blind_fighting",
+    "charge_accuracy", "blind_fighting", "catfall",
     "phase", "sovereignty", "dodge", "confirm", "silence_reactions", "evasion", "improved_evasion",
     "trackless", "invisible", "str", "dex", "con", "int", "wis", "cha", "str_set", "dex_set", "con_set",
     "int_set", "wis_set", "cha_set", "initiative", "dr", "concealment", "force_field", "field_overload",
@@ -11054,6 +11054,48 @@ impl Turn {
         self.check_landing(i, flying)
     }
 
+    /// roster.Turn.catfall_distance. Measures the reduction before damage dice.
+    fn catfall_distance(&mut self, i: usize) -> R<i64> {
+        let mode = self.mod_sum(i, "catfall");
+        let disabled = self.disabled(i);
+        if mode == 0 || (mode == 1 && disabled) {
+            return Ok(0);
+        }
+        let dex = score_modifier(effective_score(
+            &self.sheets[i]["card"], &self.s["units"][i]["mods"], "dex",
+        )?);
+        let agility_bonus = (dex + 3).max(0);
+        let to_feet = |metres: i64| (metres as f64 / 0.3048).round() as i64;
+        let mut reduction = if mode >= 2 { to_feet(agility_bonus) } else { 0 };
+        let mut record = json!({"actor": i, "catfall": mode, "automatic": reduction});
+        if mode == 1 {
+            let roll = self.die(20)?;
+            let total = roll + dex + self.check_mod(i, "dex");
+            let degrees = (1 + (total - 15).div_euclid(2)).clamp(0, 10);
+            reduction = to_feet(agility_bonus * degrees);
+            record["roll"] = json!(roll);
+            record["total"] = json!(total);
+            record["dc"] = json!(15);
+            record["degrees"] = json!(degrees);
+        } else if !disabled {
+            let tumble = self.s["actors"][i].get("tumble").cloned().or(self.sheet_tumble(i)?);
+            if let Some(tumble) = tumble.and_then(|v| v.as_i64()) {
+                let roll = self.die(20)?;
+                let total = roll + tumble + self.skill_mod(i, "tumble") + 2;
+                if total >= 15 {
+                    reduction += 10;
+                }
+                record["roll"] = json!(roll);
+                record["total"] = json!(total);
+                record["dc"] = json!(15);
+                record["tumble"] = json!(true);
+            }
+        }
+        record["reduction"] = json!(reduction);
+        self.event(record);
+        Ok(reduction)
+    }
+
     /// roster.Turn.check_landing: a creature that loses flight aloft falls
     /// to the ground below (no zones: nothing obstructs, no wall slows it),
     /// taking the scene's fall policy.
@@ -11078,16 +11120,18 @@ impl Turn {
         } else {
             json!(0)
         };
+        let policy = self.s.get("fall_policy").cloned().unwrap_or(Value::Null);
+        let catfall = if policy == json!("safe") { 0 } else { self.catfall_distance(i)? };
         let s = slow.as_f64().unwrap_or(0.0);
         let ints = is_int(&fall) && is_int(&slow);
-        let effective = if z - s > 0.0 {
-            if ints { json!(fall.as_i64().unwrap_or(0) - slow.as_i64().unwrap_or(0)) } else { json!(z - s) }
+        let drop = z - s - catfall as f64;
+        let effective = if drop > 0.0 {
+            if ints { json!(fall.as_i64().unwrap_or(0) - slow.as_i64().unwrap_or(0) - catfall) } else { json!(drop) }
         } else {
             json!(0)
         };
         let slow_fall = if z <= s { fall.clone() } else { slow.clone() };
         let dice = ((effective.as_f64().unwrap_or(0.0) / 10.0).floor() as i64).min(20);
-        let policy = self.s.get("fall_policy").cloned().unwrap_or(Value::Null);
         let physical = policy == json!("physical_d6");
         if dice != 0 && !(physical || policy == json!("safe")) {
             return reject("flight lost aloft; select scenario fall_policy physical_d6 or safe");

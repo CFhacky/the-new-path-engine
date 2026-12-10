@@ -341,6 +341,7 @@ def power_exchange(amount, e):
 MODS = {
     "charge_accuracy",
     "blind_fighting",
+    "catfall",
     "invisible",
     "trackless",
     "forgo_turn",
