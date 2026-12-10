@@ -79,20 +79,20 @@ Head Crest, Minor Cosmetic Change, Uncanny Resemblance.
 The main mutation table and the applicable patron tables agree on the
 effect and differ in acquisition rolls. The
 [batch table](../scripts/importers/data/translated/wfrp-cosmetic.json)
-retains all 25 independent source receipts. Source rules come from
-*Tome of Corruption*, pp. 31–33, 37–40 and 53–56. The digit-location chart continues
+retains 25 source receipts with 23 distinct text digests. Source rules come from
+*Tome of Corruption*, pp. 31–34, 37–40 and 53–56. The digit-location chart continues
 onto p. 38.
 
-| Mutation | D&D 3.5e and GURPS 4e effect |
-|---|---|
-| Bizarre Coloration | Repeatable. Roll the affected area and colour separately. |
-| Brightly Patterned Skin | Repeatable. Roll the pattern and use the patron's palette or the GM's choice. A camouflage-like pattern grants no concealment bonus. |
-| Extra Fingers or Toes | One acquisition. Roll the affected extremities, then 1d10 digits separately for each. Fit gloves and footwear to the changed extremities. |
-| Feathered Hide | One acquisition. Feathers and a skin membrane with no flight or natural armour. |
-| Fur | One acquisition. Short fur, discomfort in clothing and a tendency to purr. No natural armour. |
-| Head Crest | One acquisition. Bony crest without an armour effect. |
-| Minor Cosmetic Change | Repeatable. Record each small appearance change without an appearance penalty. |
-| Uncanny Resemblance | One acquisition. The GM names the prominent person whose face the bearer resembles. |
+| Queue rank | Mutation | D&D 3.5e and GURPS 4e effect |
+|---:|---|---|
+| 92 | Bizarre Coloration | Repeatable. Roll the affected area and colour separately. |
+| 97 | Brightly Patterned Skin | Repeatable. Roll the pattern and use the patron's palette or the GM's choice. A camouflage-like pattern grants no concealment bonus. |
+| 137 | Extra Fingers or Toes | One acquisition. Roll the affected extremities, then 1d10 digits separately for each. Fit gloves and footwear to the changed extremities. |
+| 162 | Feathered Hide | One acquisition. Feathers and a skin membrane with no flight or natural armour. |
+| 171 | Fur | One acquisition. Short fur, discomfort in clothing and a tendency to purr. No natural armour. |
+| 176 | Head Crest | One acquisition. Bony crest without an armour effect. |
+| 222 | Minor Cosmetic Change | Repeatable. Record each small appearance change without an appearance penalty. |
+| 282 | Uncanny Resemblance | One acquisition. The GM names the prominent person whose face the bearer resembles. |
 
 In 3.5e these are permanent descriptive traits. In GURPS each is a
 zero-point feature. Fitting gear and adjudicating a disguise remain
@@ -102,3 +102,32 @@ records through the existing noncombat card contract.
 loads an example. The regression loads all eight at once and compares the
 Rust fight's attempts and dice tape with the same encounter without the
 traits.
+
+## 40K force fields and charge talents
+
+[Iron Halo and Refractor Field](../scripts/importers/data/translated/40k-fields.json)
+are bound to Deathwatch p. 167 and Only War p. 197, respectively. The verified
+combat scope includes strikes, source-tagged weapon blasts and one equipped
+field. One percentile roll checks protection and overload for each wearer.
+Overload removes the field and its linked modifiers. Deathwatch blast damage
+is rolled per target and Only War uses one shared damage roll. Area spells
+without the weapon blast tag retain their existing behavior.
+
+Between-encounter repair and recharge remain open. The Only War field's
+active Hide modifier is stored and its removal on overload is tested.
+The fight planner does not declare Hide checks. The light-dependent
+Black Crusade variant requires separate work. Individual blast weapons
+retain their existing conversion status.
+
+[Berserk Charge](CODEX_wh40krp.md#hybrid-corpus-conversion-checkpoint)
+reconciles five source editions at ranks 37–41. The engine distinguishes
+a legal charge from an ordinary attack and applies the penalty through
+the charger's next turn. Ground charges run in both runtimes. Flying
+charges remain open.
+
+The initial runtime tables in this integration cover 15 queue keys in
+addition to the two original drafts: eight descriptive mutations, five
+ground-charge talent versions, and two fields with verified encounter
+behavior. The original drafts and entries that still have open
+mechanics remain open in the corpus. The rest of the queue remains
+unprocessed by these batches.
