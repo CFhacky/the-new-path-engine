@@ -8,7 +8,9 @@ fight on the Python reference and the Rust kernel."""
 import json
 from pathlib import Path
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts"), str(ROOT / "tests")]
@@ -30,9 +32,40 @@ class Table(unittest.TestCase):
     def test_incomplete_entries_are_refused(self):
         _, good = next(iter(t.table().values()))
         for bad in (dict(good, tier=9), dict(good, gurps={}), dict(good, kind="spell"),
-                    dict(good, sha256=["abc"]), dict(good, text="book text")):
+                    dict(good, sha256=["abc"]), dict(good, sha256=["0" * 64]),
+                    dict(good, text="book text")):
             with self.assertRaises(ValueError):
                 t.check(bad)
+
+    def test_conflicting_lane_keys_are_refused(self):
+        written, entry = next(iter(t.table().values()))
+        with tempfile.TemporaryDirectory() as folder:
+            data = Path(folder)
+            (data / "first.json").write_text(json.dumps({written: entry}), encoding="utf8")
+            (data / "second.json").write_text(json.dumps({written.lower(): entry}), encoding="utf8")
+            with patch.object(t, "DATA", data), self.assertRaisesRegex(ValueError, "duplicate translated row"):
+                t.table.__wrapped__()
+
+    def test_private_source_pins_all_runtime_lookups(self):
+        with patch.object(t, "_export_digests", return_value={}):
+            self.assertFalse(t.creature_names.__wrapped__())
+            self.assertFalse(t.convert_rules())
+            self.assertTrue(t.summary())
+            self.assertTrue(all(status == "source-mismatch" for _, status in t.summary()))
+
+    def test_same_name_rules_require_source_choice(self):
+        rows = [
+            dict(name="Shared Talent", status="converted", rule={"edition": n}, qualifier=f"Book {n}")
+            for n in ("A", "B")
+        ]
+        with patch.object(fight, "ADDABLE", [("tr-", "Test", lambda: rows)]), patch.object(fight, "_ADDABLE", {}):
+            choices = fight.addable("tr-")
+            self.assertEqual(choices, {
+                "tr-shared-talent-from-book-a": rows[0],
+                "tr-shared-talent-from-book-b": rows[1],
+            })
+            with self.assertRaisesRegex(SystemExit, "multiple source entries"):
+                fight.graft({}, "tr-shared-talent")
 
 
 class Parity(unittest.TestCase):

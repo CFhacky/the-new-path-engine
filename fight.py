@@ -207,11 +207,15 @@ def _prc8_spells():
 def addable(prefix):
     """{name: converted result} for one ADDABLE converter (cached)."""
     if prefix not in _ADDABLE:
-        rows = next(fn for p, _t, fn in ADDABLE if p == prefix)()
+        rows = [row for row in next(fn for p, _t, fn in ADDABLE if p == prefix)()
+                if isinstance(row, dict) and row.get("status") == "converted" and row.get("rule")]
+        counts = Counter(slug(row["name"]) for row in rows)
         _ADDABLE[prefix] = {}
         for row in rows:
-            if isinstance(row, dict) and row.get("status") == "converted" and row.get("rule"):
-                _ADDABLE[prefix].setdefault(prefix + slug(row["name"]), row)
+            name = slug(row["name"])
+            if row.get("qualifier") and counts[name] > 1:
+                name += "-from-" + slug(row["qualifier"])
+            _ADDABLE[prefix].setdefault(prefix + name, row)
     return _ADDABLE[prefix]
 
 
@@ -270,8 +274,9 @@ def _add_rule(report, label, rule, receipt):
     card["abilities"] = {label: copy.deepcopy(rule), **card["abilities"]}
     report["rules"] = {label: copy.deepcopy(rule), **report.get("rules", {})}
     pools = dict(card.get("pools") or {})
+    declared_pools = (receipt or {}).get("pools", {})
     for pool in (rule.get("cost") or {}):
-        pools.setdefault(pool, {"max": 30, "reset": "day"})
+        pools.setdefault(pool, copy.deepcopy(declared_pools.get(pool, {"max": 30, "reset": "day"})))
     card["pools"] = pools
     casting = _casting(receipt)
     if casting:
@@ -367,8 +372,13 @@ def graft(report, donor_name):
         return graft_mutation(report, donor_name)
     for prefix, _title, _fn in ADDABLE:
         if donor_name.startswith(prefix):
-            row = addable(prefix).get(donor_name)
+            choices = addable(prefix)
+            row = choices.get(donor_name)
             if row is None:
+                if prefix == "tr-":
+                    variants = [name for name in choices if name.startswith(donor_name + "-from-")]
+                    if variants:
+                        raise SystemExit(f"{donor_name} has multiple source entries; choose {', '.join(variants)}")
                 continue
             if row.get("weapon"):
                 # A translated weapon: the fighter swings it with its own best
@@ -384,6 +394,10 @@ def graft(report, donor_name):
                     LEFT_OUT.append(f"{row['name']}: Strength bonus to damage ({card['name']} has no Strength score)")
                 row = dict(row, rule=translated.weapon_rule(row["weapon"], attack=best, strength_bonus=bonus))
             _add_rule(report, row["name"], row["rule"], row.get("receipt"))
+            receipt = row.get("receipt") or {}
+            if receipt.get("source"):
+                TABLE_NOTES.append(f"{row['name']}: {receipt['source']}")
+                LEFT_OUT.extend(f"{row['name']}: {gap}" for gap in receipt.get("omitted", ()))
             report["card"]["name"] = f"{report['card']['name']} with {row['name']}"
             return [row["name"]]
     return graft_codex(report, donor_name)
