@@ -1872,7 +1872,7 @@ def crit_rider_parts(e):
     return parts
 
 
-def validate_effect(e, pools, depth=0):
+def validate_effect(e, pools, depth=0, *, direct_cast=True):
     require(depth < 5, "effects nested too deeply")
     op = e["op"]
     require(op in OPS, "unknown effect " + op)
@@ -1882,7 +1882,7 @@ def validate_effect(e, pools, depth=0):
     if op == "disarm":
         require(e == {"op": "disarm", "target": "other"}, "disarm requires a selected opponent")
     if op == "weapon_boon":
-        require(depth == 0, "a weapon boon must be cast directly")
+        require(direct_cast and depth == 0, "a weapon boon must be cast directly")
         required = {"op", "kind", "value", "rounds", "level", "concentration"}
         secondary = {"sonic": "push_5", "negative": "max_hp_loss"}
         require(required <= set(e) <= required | {"hit_effect"}
