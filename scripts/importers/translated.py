@@ -108,7 +108,8 @@ def validate_rule(rule, pools):
 
 def boon_rule(entry, *, spell_level, cost, concentration):
     spec = entry["boon"]
-    if set(spec) != {"level", "damage_type", "die"}:
+    required = {"level", "damage_type", "die"}
+    if not required <= set(spec) <= required | {"hit_effect"}:
         raise ValueError("a weapon boon needs its listed level and typed damage die")
     base = spec["level"]
     if (type(base) is not int or not 1 <= base <= 9 or type(spell_level) is not int
@@ -121,6 +122,8 @@ def boon_rule(entry, *, spell_level, cost, concentration):
         raise ValueError("invalid weapon boon die")
     effect = dict(op="weapon_boon", kind=spec["damage_type"], value=f"{dice}d{spec['die']}",
                   rounds=10, level=spell_level, concentration=concentration)
+    if "hit_effect" in spec:
+        effect["hit_effect"] = spec["hit_effect"]
     rule = dict(time="swift", manual=True, verbal=True, cost=dict(cost), effects=[effect])
     validate_rule(rule, {})
     return rule

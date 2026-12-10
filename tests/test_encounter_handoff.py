@@ -405,6 +405,7 @@ class Sheets(unittest.TestCase):
                     note="survived")
         sheet = h.apply_to_sheet(play, "H2", self.sheet())
         self.assertEqual((sheet["base"]["hp_cur"], sheet["injuries"]), (-1, ["Leg"]))
+        self.assertEqual(sheet["base"]["hp_max"], 6)
         self.assertEqual(sheet["cp"]["unspent"], 3)
         self.assertEqual(sheet["xp"]["total"], 50)
         self.assertIn("GM GM", sheet["xp"]["log"][0])
@@ -417,6 +418,51 @@ class Sheets(unittest.TestCase):
             h.apply_to_sheet(rec, "H2", self.sheet())
         test_sheet = h.apply_to_sheet(rec, "H2", self.sheet(authority="simulation"))
         self.assertEqual(test_sheet["base"]["hp_cur"], -1)
+
+    def test_permanent_hp_loss_carries_and_only_new_loss_reaches_the_sheet(self):
+        t = trace("duel-0")
+        initial = fresh(t)
+        final = copy.deepcopy(initial)
+        # The resolver observed 2 permanent damage to a base maximum of 6,
+        # with a temporary Constitution bonus adding 3 at the close.
+        final["units"][1]["con_hp"] = 3
+        final["units"][1]["native"].update(hp=7, max_hp=7)
+        final["units"][1]["permanent_hp_loss"] = 2
+        first = h.export(t, initial, final, authority="actual-play", encounter="first loss")
+        entry = h.actors(first)["H2"]
+        self.assertEqual(entry["permanent_hp_loss"], {"before": 0, "after": 2})
+        self.assertIn("permanent maximum HP loss 2 this encounter (2 total)", h.injury_text(entry))
+
+        sheet = h.apply_to_sheet(first, "H2", self.sheet())
+        self.assertEqual((sheet["base"]["hp_max"], sheet["base"]["hp_cur"]), (4, 4))
+        with self.assertRaisesRegex(ValueError, "already applied"):
+            h.apply_to_sheet(first, "H2", sheet)
+
+        next_initial = h.load(first, fresh(t), authority="actual-play")
+        self.assertEqual(next_initial["units"][1]["permanent_hp_loss"], 2)
+        self.assertEqual(next_initial["units"][1]["native"]["max_hp"], 7)
+        next_final = copy.deepcopy(next_initial)
+        next_final["units"][1]["native"].update(hp=3, max_hp=3)
+        next_final["units"][1]["permanent_hp_loss"] = 3
+        second = h.export(t, next_initial, next_final, authority="actual-play", encounter="second loss")
+        self.assertEqual(h.actors(second)["H2"]["permanent_hp_loss"], {"before": 2, "after": 3})
+        sheet = h.apply_to_sheet(second, "H2", sheet)
+        self.assertEqual(sheet["base"]["hp_max"], 3)
+
+        no_loss = h.export(t, next_final, next_final, authority="actual-play", encounter="no new loss")
+        self.assertEqual(h.actors(no_loss)["H2"]["permanent_hp_loss"], {"before": 3, "after": 3})
+        self.assertEqual(h.apply_to_sheet(no_loss, "H2", sheet)["base"]["hp_max"], 3)
+
+    def test_permanent_hp_loss_at_zero_sheet_maximum_needs_a_ruling(self):
+        t = trace("duel-0")
+        initial = fresh(t)
+        final = copy.deepcopy(initial)
+        final["units"][1]["permanent_hp_loss"] = 6
+        record = h.export(t, initial, final, authority="actual-play", encounter="zero maximum")
+        sheet = self.sheet()
+        with self.assertRaisesRegex(ValueError, "nonpositive sheet maximum needs a GM ruling"):
+            h.apply_to_sheet(record, "H2", sheet)
+        self.assertEqual(sheet, self.sheet())
 
 
 @unittest.skipUnless(os.environ.get("NEW_PATH_RETSU_JOURNAL"),
