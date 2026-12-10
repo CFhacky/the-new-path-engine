@@ -83,6 +83,12 @@
    "reference": "The source-bound optical range, night visual bonus and photon flash protection require positive integers. Both engines validate those fields before play."
   },
   {
+   "id": "gurps-regeneration-progress",
+   "match": "^GURPS regeneration progress$",
+   "scope": "input guard",
+   "reference": "A source-qualified GURPS recovery clock must carry a valid trait group, interval, and remainder. The handoff writes only validated clock records."
+  },
+  {
    "id": "defender-flags",
    "match": "^defender\\ \\{k\\}$",
    "context": "all_out",
