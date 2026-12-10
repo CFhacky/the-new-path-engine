@@ -320,8 +320,9 @@ Talax still needs its GURPS Gadget cost.
 Only War's Abiding Resilience (*Hammer of the Emperor*) spends one point from the actual Fate
 reserve, rolls the source d5 with live Toughness, and removes one fatigue
 level. The saved handoff preserves the expenditure. Dark Heresy and Rogue
-Trader Autosanguine both double natural recovery after the rest required by
-the target system. The rest preserves existing critical limb injuries. See
+Trader Autosanguine both double ordinary recovery in 3.5e. The GURPS handoff
+restores one ordinary HP per verified
+12 hours. Both paths preserve existing critical limb injuries. See
 the [40K talent receipts](CODEX_wh40krp.md). Abhor the Witch remains open
 for mission commitment and the scope of Warp effects.
 
@@ -350,9 +351,9 @@ disguises and acquisition costs remain open in the relevant receipts.
 
 ## Current queue coverage
 
-These batches cover 71 of the 2,763 distinct saved keys, including six
-additional vision entries. The 2,698 outside the previous batches fell to
-2,692, with the two original partial drafts still included in that number.
+These batches cover 78 of the 2,763 distinct saved keys, including seven
+Almanac weapon boons. There are 2,685 keys outside these batches, including
+the two original partial drafts.
 Each receipt describes any unfinished portion of its source rules.
 
 | Saved queue | Distinct keys | Covered in these batches | Outside these batches |
@@ -361,7 +362,7 @@ Each receipt describes any unfinished portion of its source rules.
 | 40K gear | 275 | 24 | 251 |
 | 40K psychic powers and adversaries | 386 | 0 | 386 |
 | 40K talents | 549 | 23 | 526 |
-| D&D 5e | 423 | 0 | 423 |
+| D&D 5e | 423 | 7 | 416 |
 | Other editions | 341 | 0 | 341 |
 | WFRP | 296 | 8 | 288 |
-| **Total** | **2,763** | **71** | **2,692** |
+| **Total** | **2,763** | **78** | **2,685** |

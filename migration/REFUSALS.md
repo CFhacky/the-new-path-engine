@@ -153,6 +153,17 @@ A source-qualified GURPS recovery clock must carry a valid trait group, interval
 | --- | --- | --- | --- |
 | `check_unit` | `GURPS regeneration progress` | 1 | no |
 
+### targeted-weapon-boon
+
+Scope: **input guard**.
+
+Active Almanac weapon boons carry typed damage, bounded duration, the source action, and a resolved physical weapon identity. Both engines constrain the effect and validate the saved state.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_effects` | `weapon boon effect` | 1 | no |
+| `check_unit` | `weapon boon record` | 1 | no |
+
 ### defender-flags
 
 Scope: **input guard**.
@@ -831,9 +842,9 @@ The translated weapon blast validator requires a target-centered positive radius
 
 ## Totals
 
-Sites: 322.
+Sites: 324.
 
 - M2 explicit refusal: 16
-- input guard: 290
+- input guard: 292
 - per value: 5
 - reference failure: 11

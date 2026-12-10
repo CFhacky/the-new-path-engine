@@ -89,6 +89,12 @@
    "reference": "A source-qualified GURPS recovery clock must carry a valid trait group, interval, and remainder. The handoff writes only validated clock records."
   },
   {
+   "id": "targeted-weapon-boon",
+   "match": "^weapon boon (?:effect|record)$",
+   "scope": "input guard",
+   "reference": "Active Almanac weapon boons carry typed damage, bounded duration, the source action, and a resolved physical weapon identity. Both engines constrain the effect and validate the saved state."
+  },
+  {
    "id": "defender-flags",
    "match": "^defender\\ \\{k\\}$",
    "context": "all_out",
