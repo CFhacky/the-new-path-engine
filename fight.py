@@ -400,7 +400,7 @@ def graft_table(report, donor_name):
     return [item["name"]]
 
 
-def graft_mutation(report, donor_name):
+def graft_mutation(report, donor_name, *, actor=None, base_fighter=None):
     """Give a fighter a converted WFRP mutation (``ogre-wfrp+mutation-vile``,
     scripts/importers/codex_recovered_warhammer.py): its card fragment joins
     the card (apply_fragment), so Fear points add to the fighter's total and
@@ -413,19 +413,25 @@ def graft_mutation(report, donor_name):
     rows = [r for r in wfrp.rows() if r["fam"] == "wfrp_mutation" and slug(r["name"]) == want]
     if not rows:
         raise SystemExit(f"no WFRP mutation named {want!r}")
-    try:
-        parsed = wfrp.mutation_parsed(rows[0])
-        if parsed["attack"] or any(c["least"] != c["most"] for c in parsed["characteristics"]):
-            raise SystemExit(f"{rows[0]['name']} needs the fighter's attack or a rolled characteristic; "
-                             "give it in a sheet file")
-        fragment, receipt = wfrp.compile_row(rows[0])
-    except wfrp.Unsupported as exc:
-        raise SystemExit(f"{rows[0]['name']} does not convert: {exc.tag}")
+    row = rows[0]
     card = report["card"]
     try:
-        review = translated.mutation_review(rows[0], fragment.get("fear_points", 0))
+        fear = wfrp.fear_points(row)
+        review = translated.mutation_review(row, fear)
     except ValueError as exc:
-        raise SystemExit(f"{rows[0]['name']}: {exc}") from exc
+        raise SystemExit(f"{row['name']}: {exc}") from exc
+    movement = review[0]["fields"].get("movement_increase") if review else None
+    if movement is None:
+        try:
+            parsed = wfrp.mutation_parsed(row)
+            if parsed["attack"] or any(c["least"] != c["most"] for c in parsed["characteristics"]):
+                raise SystemExit(f"{row['name']} needs the fighter's attack or a rolled characteristic; "
+                                 "give it in a sheet file")
+            fragment, receipt = wfrp.compile_row(row)
+        except wfrp.Unsupported as exc:
+            raise SystemExit(f"{row['name']} does not convert: {exc.tag}")
+    else:
+        fragment = {"fear_points": fear}
     if review:
         record, source = review
         held = card.get("noncombat", {})
@@ -439,6 +445,19 @@ def graft_mutation(report, donor_name):
             except ValueError as exc:
                 raise SystemExit(f"{name}: {exc}") from exc
             record["fields"].update(appearance=appearance, appearance_rolls=rolls)
+        if movement is not None:
+            from importers.codex_warhammer_other_lib.statblock import speed_ft
+
+            base_m = codex_warhammer_other.retained_movement(base_fighter)
+            if actor is None or base_m is None:
+                raise SystemExit(f"{name} needs a source-pinned WFRP fighter Movement characteristic")
+            prior = sum(r["fields"].get("movement_increase", 0) for r in held.values()
+                        if r["family"] == "wfrp_mutation")
+            before_m = base_m + prior
+            if actor.get("speed") != speed_ft(before_m):
+                raise SystemExit(f"{name} cannot reconcile the fighter's current ground speed")
+            after_m = before_m + movement
+            record["fields"].update(movement_before=before_m, movement_after=after_m)
     elif declaration:
         raise SystemExit(f"{rows[0]['name']} has no reviewed appearance chart")
     before = set(card.get("abilities", {}))
@@ -457,17 +476,19 @@ def graft_mutation(report, donor_name):
             number += 1
             label = f"{name} ({number})"
         card.setdefault("noncombat", {})[label] = record
+        if movement is not None:
+            actor["speed"] = speed_ft(after_m)
         note_translation(name, source)
     else:
         LEFT_OUT.extend(f"{rows[0]['name']}: {x}" for x in receipt.get("omitted", []))
     return added
 
 
-def graft(report, donor_name):
+def graft(report, donor_name, *, actor=None, base_fighter=None):
     if donor_name.startswith("table-"):
         return graft_table(report, donor_name)
     if donor_name.startswith("mutation-"):
-        return graft_mutation(report, donor_name)
+        return graft_mutation(report, donor_name, actor=actor, base_fighter=base_fighter)
     for prefix, _title, _fn in ADDABLE:
         if donor_name.startswith(prefix):
             choices = addable(prefix)
@@ -573,7 +594,7 @@ def sheet(name, pit_cards):
         base, *extras = name.split("+")
         report, actor = sheet(base, pit_cards)
         for extra in extras:
-            graft(report, extra)
+            graft(report, extra, actor=actor, base_fighter=base)
         return report, actor
     if name in CAMPAIGN:
         report, actor = pit_cards[name]

@@ -437,11 +437,15 @@ def check(entry):
             raise ValueError("non-combat record has an unpinned source")
         if entry["kind"] == "mutation" and (
             record["family"] != "wfrp_mutation" or type(record["fields"].get("fear_points")) is not int
-            or not 1 <= record["fields"]["fear_points"] <= 4
+            or not 0 <= record["fields"]["fear_points"] <= 4
             or record["fields"].get("occurrence") not in ("single", "multiple")
             or record["effects"]
         ):
             raise ValueError("mutation needs a descriptive record with its Fear points and occurrence")
+        if entry["kind"] == "mutation" and "movement_increase" in record["fields"]:
+            increase = record["fields"]["movement_increase"]
+            if type(increase) is not int or increase <= 0:
+                raise ValueError("movement mutation needs a positive increase to WFRP Movement")
     elif entry["kind"] == "weapon_boon":
         boon_rule(entry, spell_level=entry["boon"]["level"], cost={"slot": 1}, concentration=0)
     elif entry["kind"] == "psychic_focus":

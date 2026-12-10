@@ -80,6 +80,10 @@ def sha(text):
     return hashlib.sha256(text.encode("utf8")).hexdigest() if text else None
 
 
+def profile_sha(fields):
+    return sha(json.dumps(fields, sort_keys=True, ensure_ascii=False))
+
+
 def row_key(family, book, name):
     return f"{family}|{book}|{name}"
 
@@ -151,9 +155,7 @@ def convert(row, index):
     """(entry for the table) for one export row."""
     family = row["fam"]
     _, suffix, system = FAMILIES[family]
-    entry = dict(sha256=sha(row.get("full")),
-                 profile_sha256=hashlib.sha256(json.dumps(row.get("f"), sort_keys=True,
-                                                          ensure_ascii=False).encode()).hexdigest())
+    entry = dict(sha256=sha(row.get("full")), profile_sha256=profile_sha(row.get("f")))
     key = row_key(family, row.get("book"), row["name"])
     translated = prose_entry(key, row)
     if prose().get(key) and not translated:
@@ -308,6 +310,29 @@ def creature_names():
 def creature_report(key, reviewed=False):
     e = table_cache()[key]
     return compile_card(e["rule"], reviewed=reviewed), dict(e.get("actor") or {})
+
+
+def retained_movement(name):
+    """Return a selected WFRP fighter's printed ordinary ground Movement."""
+    key = creature_names().get(name)
+    if key is None or not key.startswith("wfrp_creature|"):
+        return None
+    if __package__:
+        from . import noncombat
+    else:  # pragma: no cover - script use
+        import noncombat
+    family, book, title = key.split("|", 2)
+    title = re.sub(r"#\d+$", "", title)
+    entry = table_cache()[key]
+    rows = (noncombat.index() or {}).get((family, noncombat.fold(book), noncombat.fold(title)), ())
+    for row in rows:
+        f = row.get("f") or {}
+        if sha(row.get("full")) != entry["sha256"] or profile_sha(f) != entry["profile_sha256"]:
+            continue
+        stat = f.get("m") or f.get("movement") or lib.statblock.secondary_profile(row.get("full")).get("m")
+        if re.fullmatch(r"[0-9]+", str(stat)):
+            return int(stat)
+    return None
 
 
 def fight_sheet(name):
