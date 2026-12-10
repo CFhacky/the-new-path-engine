@@ -8,11 +8,11 @@
 
 use super::*;
 
-const OPS: [&str; 37] = [
+const OPS: [&str; 38] = [
     "reflect", "inspect_resistance", "substitute", "save_bonus", "purge", "hold", "release", "trip", "disarm",
     "dream_call", "guard", "adapt", "energy", "native_check", "quick_contest", "opposed", "heal", "mod",
     "restore", "recover", "profile", "pass", "reroll", "replace_ac", "dodge_ac", "concede", "check", "cancel",
-    "remove", "relocate", "summon", "dismiss", "area", "dot", "entangle", "test", "power_roll",
+    "remove", "relocate", "summon", "dismiss", "area", "dot", "entangle", "test", "power_roll", "weapon_boon",
 ];
 const COMMON: [&str; 14] = [
     "reflect_tag", "condition", "contexts", "op", "target", "save", "dc", "half", "sr", "cl", "only", "except",
@@ -35,6 +35,7 @@ const DR_PROPERTIES: [&str; 12] = [
 fn extra(op: &str) -> &'static [&'static str] {
     match op {
         "summon" => &["duration", "count", "concentration"],
+        "weapon_boon" => &["kind", "value", "rounds", "level", "concentration"],
         "area" => &["radius", "rounds", "center", "effects", "tags", "max_range", "pulse", "enter", "drift", "seek"],
         "dot" => &["value", "kind", "rounds", "now", "saved_rounds", "ends", "group"],
         "entangle" => &["rounds", "escape", "anchored", "grapple", "pulse", "partial", "group"],
@@ -901,6 +902,7 @@ pub(super) fn validate_effect(e: &J, pools: &J, depth: usize) -> R<()> {
     if op == "disarm" {
         require(keys(e).len() == 2 && is(e, "target", "other"), "disarm requires a selected opponent")?;
     }
+    require(op != "weapon_boon", "a weapon boon must be cast directly")?;
     if let Some(tag) = e.get("reflect_tag") {
         let ok = tag.as_str().is_some_and(|t| ["charm", "fear", "command"].contains(&t))
             && op == "mod"
