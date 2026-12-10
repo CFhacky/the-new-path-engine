@@ -2769,7 +2769,7 @@ class Turn(a.Turn):
                 saved = self.save(k, binding["save"], binding["dc"])
                 evade = False
                 halve = saved
-                if binding["success"] == "half" and binding["save"] == "ref" and not self.helpless(k):
+                if binding["success"] == "half" and binding["save"] == "ref" and not self.evasion_blocked(k):
                     improved = self.mod(k, "improved_evasion") > 0
                     evade = saved and (improved or self.mod(k, "evasion") > 0)
                     halve = saved or improved

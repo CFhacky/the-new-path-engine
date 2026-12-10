@@ -264,8 +264,8 @@ Toughness modifiers and living-target Corruption remain open.
 
 The Black Crusade Daemonic trait excludes only its own Toughness bonus when
 the attack is psychic (printed p. 140, PDF p. 141). The stat-block importer
-now carries the separately named rank from 21 matching private export rows,
-19 with live soak bindings. The Mutilator still has no executable source
+now carries the separately named rank from 22 matching private export rows,
+20 with live soak bindings. The Mutilator still has no executable source
 weapon profile. The Burning Man (Tome of Fate printed p. 103, PDF p. 104)
 lists T 46, Unnatural Toughness (5), and Daemonic (2), which sum to 11,
 while its printed Total TB is 9. Its standing soak keeps that printed 9
@@ -278,6 +278,10 @@ reduce the retained 21-point hit to 13. Force Bolt with Pen 0 confirms that
 body AP 8 still applies and the unarmoured head has zero AP. Saved packets
 without the psychic marker retain their existing soak. The separate force
 weapon, holy attack, and Daemonic-attacker bypass cases remain open.
+The Warp Talon (Tome of Excess printed p. 109, PDF p. 110) has body AP 10,
+8 AP elsewhere, base Toughness 4, Unnatural Toughness 4 and Daemonic 2.
+The same Bolt of Change leaves 1 AP, 4 base Toughness and 1 Unnatural
+Toughness. The 21-point hit deals 15 damage.
 
 Only War Crush applies Snare rated half effective Psy Rating rounded down
 after the foe fails its opposed Toughness test (printed p. 234, PDF p. 235).
@@ -362,8 +366,30 @@ The two Only War packets roll the same calibrated `2d10+16` at effective
 PR 3 and keep their distinct damage types and Focus modifiers. Each
 entry retains its exact secondary rules in the
 [source receipts](../scripts/importers/data/translated/40k-psychic-focus.json).
-Shocking, Rogue Trader's separate Stun check, Concussive's Stun and Prone,
-and Flame ignition and vehicle effects remain open. Warp Weapon's
+Black Crusade Shocking (printed p. 151, PDF p. 152) checks Toughness at
+−5 per effective Psy Rating immediately after contact, even if armour
+absorbs the damage. The printed Stunned condition (PDF p. 258) denies
+actions and reactions while keeping the target distinct from Helpless.
+At effective PR 3 against Toughness 45, a 44 against the modified 30
+fails by two degrees and the target loses two turns. The retained follow-up
+weapon hit verifies suppression of its active defense. The duration uses
+the existing target-turn boundary. Missing percentile Toughness is recorded
+while the primary damage still resolves. The incoming +20 WS/BS rule needs a
+source-tagged attack adapter and remains open, as does GURPS Shocking.
+
+Only War Psychic Shriek's Concussive (1) quality (PDF p. 170) tests
+Toughness at −10. The source-profile Chaos Space Marine's Toughness 48
+produces a target of 38. A roll of 57 causes two target turns of Stun.
+The Chaos Space Marine's matched stat block now imports its printed
+location armour (PDF p. 116) from the source-pinned repair. Body AP 10 plus
+TB 8 leaves 18 soak and takes 6 from the retained 24-point hit. The same
+attack to the head uses AP 8 plus TB 8 and deals 8. A positive hit records
+the independent Prone comparison as unresolved.
+It needs the target's effective source Strength Bonus including Unnatural
+Strength, and the source damage boundary with doubled dice and unscaled DR.
+
+Rogue Trader's separate Stun check and Flame ignition and vehicle effects
+remain open. Warp Weapon's
 separate force-field and cover-AP interactions also remain open.
 Rogue Trader's awareness-only targeting alternative remains open. Black
 Crusade and Only War require line of sight for these Psychic Bolts.
@@ -616,6 +642,14 @@ action. The retained damage sequence was 2, 3, 4, and 5. Its shield
 loadout and poison and paralysis remain open, as do exceptional Rilmani
 defences and powers.
 
+Shiere takes half cold damage and both Rilmani take half acid damage.
+The native resolver applies that fraction after saves and the strongest
+flat resistance. A 15-point cold packet saved to 7, lost 3 to flat
+resistance, then halved to 2. The source-specific checks also confirmed
+that the converse elements stay at full damage and electrical immunity
+still applies. GURPS limited Injury Tolerance pricing and execution
+remain open.
+
 The [elemental homunculus receipts](../scripts/importers/data/translated/planescape-elemental-homunculi.json)
 cover the Breather (rank 8) and Skin (9). The declared ash Breather
 protects breathing while held by the mouth. A fire-keyed worn Skin
@@ -641,11 +675,35 @@ head stayed at zero. The retained Rust fight reduced the enhanced Body
 GURPS sheet applied Only War's +1 to worn DR and preserved its AC.
 Daily completion tracking, acquisition gates and GURPS pricing are open.
 
+## Infernal ammunition
+
+The [ammunition receipts](../scripts/importers/data/translated/5e-infernal-arrows.json)
+cover Arrow of Detonation (5e rank 58) and Arrow of Hellfire (59). A
+`translated_ammunition` sheet ability names the source, the equipped
+Medium bow form, pre-enhancement attack and damage totals, bow enhancement,
+and the stock pool. The shot consumes one arrow on either a hit or a miss.
+The higher bow or arrow enhancement applies once.
+
+Hellfire adds 2d8 fire on a hit. Detonation adds 3d8 sonic to the target
+and rolls a shared 2d8 sonic burst within 10 ft. The campaign dictionary
+maps the item's source Constitution save to Fortitude DC 15. A successful
+save halves the burst. In the retained fight, a 28-point direct hit was
+followed by a 15-point burst. The target failed its save and the ally
+exactly 10 ft away took 7 on success. The creature 15 ft away took no burst damage.
+The manual stock pool retained the spent arrow across the encounter handoff.
+
+The GURPS receipts price Accuracy and Puissance at 25 energy each for
+Hellfire and 100 each for Detonation (Magic p. 65, missile rate). They
+preserve the mean of each damage packet and the radius. Runtime GURPS,
+payload pricing, other bow variants, longer range penalties, and object
+impacts remain open. Arrow of Hellish Wailing still needs an attacker-
+relative frightened condition and individual end-of-turn expiration.
+
 ## Current queue coverage
 
-These batches cover 107 of the 2,763 distinct saved keys. There are 2,656
+These batches cover 109 of the 2,763 distinct saved keys. There are 2,654
 keys outside these batches, including the two original partial drafts.
-Of these 107 source-bound entries, 67 have an open mechanic recorded in
+Of these 109 source-bound entries, 69 have an open mechanic recorded in
 their receipts. The other 40 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -659,7 +717,7 @@ installed and tested part remains available to the fight or scene loader.
 | 40K gear | 275 | 24 | 251 |
 | 40K psychic powers and adversaries | 386 | 11 | 375 |
 | 40K talents | 549 | 26 | 523 |
-| D&D 5e | 423 | 7 | 416 |
+| D&D 5e | 423 | 9 | 414 |
 | Other editions | 341 | 8 | 333 |
 | WFRP | 296 | 15 | 281 |
-| **Total** | **2,763** | **107** | **2,656** |
+| **Total** | **2,763** | **109** | **2,654** |

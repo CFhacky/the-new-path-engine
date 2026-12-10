@@ -62,7 +62,8 @@
    "scope": "Tier 3 with source melee routines.",
    "resistance": {
     "electricity": "immune"
-   }
+   },
+   "half_damage": ["acid"]
   },
   "actor": {
    "speed": 40
@@ -106,7 +107,8 @@
    ],
    "tactics": "Use the named sword if armed or one bare fist if unarmed.",
    "priced_subtotal": 315,
-   "build_scope": "Adjudicated attributes, mundane attacks and named traits. Exceptional powers, immunities and complete GURPS character cost remain open."
+   "build_scope": "Adjudicated attributes, mundane attacks and named traits. Exceptional powers, immunities and complete GURPS character cost remain open.",
+   "damage_reduction": {"acid": "Injury Tolerance (Damage Reduction 2, acid only). Powers p. 53 gives 50 points before the Limited modifier and applies it after DR and wounding modifiers. The limited price and standalone GURPS injury application remain open."}
   },
   "basis": [
    "Other Editions queue rank 18. Tier 3 (adjudicated CR 11). Appendix II printed p. 87 (PDF p. 88).",
@@ -115,13 +117,14 @@
    "For the unarmed rule, AD&D Player\u2019s Handbook Table 1 (revised printed p. 19) grants +3 to hit for the stated Strength 19. The source fist damage stands at 1d10.",
    "Use the printed monster damage. The 3.5e SRD longsword supplies the 19\u201320 threat range and \u00d72 critical multiplier for the wide sword analogue.",
    "The engine AD&D 2e fixture uses AC 20 minus descending AC, BAB 20 minus THAC0, floor mean d8 HP, poor saves BAB divided by three rounded down, and movement multiplied by 2.5 feet with half ties rounded up to 5 feet.",
-   "The rilmani family table on printed pp. 84-85 (PDF pp. 85-86) gives electrical immunity. The table also halves incoming acid, gas and poison damage. Those half-damage rules remain open.",
+   "The rilmani family table on printed pp. 84-85 (PDF pp. 85-86) gives electrical immunity, half acid damage and full cold damage. The specified gas and poison reductions remain open.",
+   "Use the campaign conversion dictionary's typed percentage axis. Resolve a save first, subtract the highest applicable flat resistance to a minimum of zero, and halve the remaining acid damage rounded down.",
    "[ADJUDICATED] GURPS Basic Set B182, B271 and B376 give Brawling, broadsword and Parry. GURPS Magic pp. 65-66 gives Accuracy to hit and Puissance to damage."
   ],
   "omitted": [
    "The alternative long-handled axe and equipment state for choosing the armed versus bare-fist routine.",
    "Two 1d20 rays at up to 60 yards, with an energy form chosen to exploit the recipient\u2019s vulnerability.",
-   "The +3 incoming weapon threshold including AD&D monster equivalence, 55% magic resistance, and inherited acid, gas and poison half-damage and telepathic-psionics immunity.",
+   "The +3 incoming weapon threshold including AD&D monster equivalence, 55% magic resistance, and inherited gas and poison half-damage and telepathic-psionics immunity.",
    "The source spell-like repertoire, healing once per day up to 36 HP, daily planar ally gate and shared rilmani travel or communication mechanics.",
    "Exceptional powers, immunities and complete GURPS character cost remain open."
   ]
@@ -231,7 +234,8 @@
    "scope": "Tier 2 with source melee routines.",
    "resistance": {
     "electricity": "immune"
-   }
+   },
+   "half_damage": ["acid"]
   },
   "actor": {
    "speed": 40
@@ -276,7 +280,8 @@
    ],
    "tactics": "Repeat the armed or unarmed attack three times. The unpriced aura and spells are separate.",
    "priced_subtotal": 469,
-   "build_scope": "Adjudicated attributes, mundane attacks and named traits. Exceptional powers, immunities and complete GURPS character cost remain open."
+   "build_scope": "Adjudicated attributes, mundane attacks and named traits. Exceptional powers, immunities and complete GURPS character cost remain open.",
+   "damage_reduction": {"acid": "Injury Tolerance (Damage Reduction 2, acid only). Powers p. 53 gives 50 points before the Limited modifier and applies it after DR and wounding modifiers. The limited price and standalone GURPS injury application remain open."}
   },
   "basis": [
    "Other Editions queue rank 19. Tier 2 (adjudicated CR 15). Appendix II printed p. 88 (PDF p. 89).",
@@ -285,14 +290,15 @@
    "The printed attack count of three covers the unqualified armed and bare alternatives. Bare fists use the printed 2d8 and the PHB Table 1 Strength 20 +3 adjustment to hit (revised printed p. 19).",
    "Use the printed monster damage. The 3.5e SRD greatsword supplies the 19\u201320 threat range and \u00d72 critical multiplier.",
    "The engine AD&D 2e fixture uses AC 20 minus descending AC, BAB 20 minus THAC0, floor mean d8 HP, poor saves BAB divided by three rounded down, and movement multiplied by 2.5 feet with half ties rounded up to 5 feet.",
-   "The rilmani family table on printed pp. 84-85 (PDF pp. 85-86) gives electrical immunity. The table also halves incoming acid, gas and poison damage. Those half-damage rules remain open.",
+   "The rilmani family table on printed pp. 84-85 (PDF pp. 85-86) gives electrical immunity, half acid damage and full cold damage. The specified gas and poison reductions remain open.",
+   "Use the campaign conversion dictionary's typed percentage axis. Resolve a save first, subtract the highest applicable flat resistance to a minimum of zero, and halve the remaining acid damage rounded down.",
    "[ADJUDICATED] GURPS Basic Set B182, B274, B283 and B376 supply Brawling, greatsword, corselet and Parry. Magic pp. 65-66 supplies the weapon bonuses. Powers p. 49 allows both 25-point Extra Attacks to repeat the same implement with Multi-Strike +20%."
   ],
   "omitted": [
    "Natural AC -3 when the plate is absent, alternate maces, instant equipment materialization, and immunity to disarm or surprise tied to that materialization.",
    "The named sword\u2019s vorpal special quality. The engine binds its basic +3 attack profile.",
    "Fifteen-foot selectively hostile halo, 2d12 vulnerability-matched damage on a failed save, globe effect and missile stoppage.",
-   "The +4 incoming weapon threshold including AD&D monster equivalence, 65% magic resistance, and inherited acid, gas and poison half-damage and telepathic-psionics immunity.",
+   "The +4 incoming weapon threshold including AD&D monster equivalence, 65% magic resistance, and inherited gas and poison half-damage and telepathic-psionics immunity.",
    "Magical and invisible detection, spells, three daily combined heal/regeneration/restoration touches, ally gating and shared rilmani travel or communication.",
    "Exceptional powers, immunities and complete GURPS character cost remain open."
   ]

@@ -362,7 +362,8 @@
    "pen": 0,
    "fatigue_pen": false,
    "location": "head",
-   "ignore_armour": "mundane"
+   "ignore_armour": "mundane",
+   "shocking_at_pr": true
   },
   "gurps": {
    "ability": "Psychic Focus [ADJUDICATED]",
@@ -382,7 +383,7 @@
   "omitted": [
    "Unfettered and Push, their phenomena, Perils and actor-specific strength adjustments remain open.",
    "Optional defender evasion and its reaction cost remain open. Eligibility to acquire this power is validated outside the encounter route.",
-   "Shocking tests Toughness at -5 x effective Psy Rating and stuns for the resulting Degrees of Failure. That test and condition are open.",
+   "The bound Shocking test is Toughness at -5 x effective Psy Rating. Each Degree of Failure removes one target turn and suppresses reactions until expiration. The incoming +20 WS/BS rule and GURPS Stun are open.",
    "The source keeps force fields active and ignores cover AP. The independent force-field and cover-AP interactions remain open. Interactions with headless targets and native Black Crusade critical tables remain open."
   ]
  },
@@ -451,7 +452,8 @@
    "damage_type": "explosive",
    "pen": 0,
    "fatigue_pen": false,
-   "location": "rolled"
+   "location": "rolled",
+   "concussive": 1
   },
   "gurps": {
    "ability": "Psychic Focus [ADJUDICATED]",
@@ -471,7 +473,7 @@
   "omitted": [
    "Unfettered and Push, their phenomena, Perils and actor-specific strength adjustments remain open.",
    "Optional defender evasion and its reaction cost remain open. Eligibility to acquire this power is validated outside the encounter route.",
-   "Concussive (1) tests Toughness at -10 and causes one round of Stun per Degree of Failure. Applied Damage greater than the target Strength Bonus also causes Prone. Both remain open.",
+   "Concussive (1) tests Toughness at -10 and causes one round of Stun per Degree of Failure. The independent Prone rule requires source-scale applied damage greater than effective Strength Bonus. Positive damage records this as unresolved while the mixed damage scale and Unnatural Strength inputs remain open. The source Stunned WS/BS modifier and GURPS Concussive remain open.",
    "The standing location chart is used for varying armour. Original Focus-face reversal remains open."
   ]
  },

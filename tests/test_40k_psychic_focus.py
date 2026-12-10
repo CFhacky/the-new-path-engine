@@ -158,6 +158,20 @@ class PsychicFocus(unittest.TestCase):
                 self.assertNotIn("unnatural_toughness_reduced", hit)
                 self.assertEqual(final["units"][1]["native"]["hp"], state["units"][1]["native"]["hp"] - (21 - dr))
 
+    def test_warp_talon_keeps_body_ap_after_pen_and_bypasses_only_daemonic_rank(self):
+        source = "wh40krp_adversary|black crusade tome of excess|warp talon"
+        tape = [[100, 31]] + [[10, n] for n in range(1, 7)] + [[100, 55]]
+        state = self.fixture("Bolt of Change", BC, 5, tape, source_target=source)
+        card = state["sheets"][1]["card"]
+        self.assertEqual(card["armour"]["points"], dict(head=8, arms=8, body=10, legs=8))
+        self.assertEqual(card["daemonic_toughness"]["bonus"], 2)
+        self.assertEqual(card["dr"], 20)
+        final, log = self.both(state)
+        _, [hit] = self.observed(log)
+        self.assertEqual((hit["points"], hit["dr"], hit["daemonic_toughness_bypassed"],
+                          hit["unnatural_toughness_reduced"]), (1, 6, 2, 3))
+        self.assertEqual(final["units"][1]["native"]["hp"], 95)
+
     def test_psychic_scream_editions_keep_distinct_damage_and_armour_bypass(self):
         armour = dict(head=8, arms=11, body=5, legs=9)
         for book, warded, number, raw, kind, dr in (
@@ -167,6 +181,8 @@ class PsychicFocus(unittest.TestCase):
         ):
             with self.subTest(book=book, warded=warded):
                 tape = [[100, number], [10, 3], [10, 5]]
+                if book == BC:
+                    tape.append([100, 30])
                 state = self.fixture("Psychic Scream", book, 5, tape, armour=armour, warp_warded=warded)
                 final, log = self.both(state)
                 check, [hit] = self.observed(log)
@@ -176,6 +192,50 @@ class PsychicFocus(unittest.TestCase):
                 self.assertEqual(hit.get("armour_bypassed", False), not warded or book == RT)
                 self.assertEqual(final["units"][1]["native"]["hp"], 100 - raw + dr)
                 self.assertEqual(log["dice"], tape)
+                if book == BC:
+                    shock = next(e for e in log["events"] if e.get("kind") == "shocking")
+                    self.assertEqual((shock["target_number"], shock["result"]), (30, "success"))
+                    self.assertFalse(any(m["stat"] == "ffg_stunned" for m in final["units"][1]["mods"]))
+
+    def test_shocking_applies_on_zero_damage_and_skips_exactly_two_target_turns(self):
+        tape = [[100, 50], [10, 3], [10, 5], [100, 44], [20, 12], [6, 4]]
+        state = self.fixture("Psychic Scream", BC, 5, tape, armour=25, warp_warded=True, gap=5)
+        state["sheets"][0]["rules"]["Strike"] = dict(time="main", cost={}, effects=[
+            dict(op="profile", accuracy=12, dice="1d6", fury=False)])
+        state["sheets"][0]["card"]["policy"].append("Strike")
+        pass_turn = {"main": "pass", "swift": "pass"}
+        guarded_action = {"main": "Longsword", "swift": "pass", "target": "Psyker"}
+        tests = (CAST, guarded_action, dict(CAST, main="Strike"), guarded_action, pass_turn, pass_turn)
+        current = state
+        logs = []
+        for plan in tests:
+            current, log = self.both(current, plan)
+            logs.append(log)
+            if plan is CAST:
+                self.assertFalse(fight.r.Turn(copy.deepcopy(current)).helpless(1))
+        shock = next(e for e in logs[0]["events"] if e.get("kind") == "shocking")
+        self.assertEqual((shock["target_number"], shock["roll"], shock["stunned_rounds"]), (30, 44, 2))
+        self.assertTrue(logs[1]["skipped"])
+        strike = next(e for e in logs[2]["events"] if "defense_note" in e)
+        self.assertIn("Stunned", strike["defense_note"])
+        self.assertFalse(strike["defense_rolled"])
+        self.assertTrue(logs[3]["skipped"])
+        self.assertFalse(logs[5]["skipped"])
+        self.assertEqual(current["units"][1]["native"]["hp"], 100)
+        self.assertFalse(any(m["stat"] == "ffg_stunned" for m in current["units"][1]["mods"]))
+        trace, _, initial = fight.combat_log.record(
+            state, lambda view, *_: [tests[view["index"]]], limit=len(tests), retained=True)
+        self.assertFalse(fight.combat_log.replay(trace, initial)["diverged"])
+
+    def test_shocking_keeps_primary_damage_when_toughness_is_unknown(self):
+        tape = [[100, 50], [10, 3], [10, 5]]
+        state = self.fixture("Psychic Scream", BC, 5, tape)
+        del state["sheets"][1]["card"]["characteristics"]["t"]
+        final, log = self.both(state)
+        shock = next(e for e in log["events"] if e.get("kind") == "shocking")
+        self.assertEqual(shock["result"], "missing Toughness")
+        self.assertEqual(final["units"][1]["native"]["hp"], 83)
+        self.assertEqual(log["dice"], tape)
 
     def test_only_war_shriek_and_combustion_retain_typed_damage_and_focus_difficulty(self):
         armour = dict(head=8, arms=11, body=5, legs=9)
@@ -185,6 +245,8 @@ class PsychicFocus(unittest.TestCase):
         ):
             with self.subTest(name=name):
                 tape = [[100, face], [10, 3], [10, 5], [100, 55]]
+                if name == "Psychic Shriek":
+                    tape.append([100, 35])
                 state = self.fixture(name, OW, 5, tape, armour=armour)
                 rule = state["sheets"][0]["rules"]["Cast"]
                 self.assertEqual((rule["time"], rule["effects"][0]["max_range"]), ("main", reach))
@@ -194,8 +256,49 @@ class PsychicFocus(unittest.TestCase):
                 self.assertEqual((hit["focus_hit"], hit["kind"], hit["location"], hit["dr"]), (24, kind, "body", 8))
                 self.assertEqual(final["units"][1]["native"]["hp"], 84)
                 self.assertEqual(log["dice"], tape)
+                if name == "Psychic Shriek":
+                    concussive = next(e for e in log["events"] if e.get("kind") == "concussive")
+                    self.assertEqual((concussive["modifier"], concussive["target_number"], concussive["result"]),
+                                     (-10, 35, "success"))
         with self.assertRaisesRegex(ValueError, "Psy Rating does not meet"):
             translated.compile_focus("Psychic Shriek", book=OW, psy_rating=2)
+
+    def test_only_war_concussive_failure_skips_two_turns_and_records_prone_gap(self):
+        source = "wh40krp_adversary|only war enemies of the imperium|chaos space marine"
+        tape = [[100, 70], [10, 3], [10, 5], [100, 55], [100, 57]]
+        state = self.fixture("Psychic Shriek", OW, 5, tape, source_target=source)
+        points = dict(head=8, arms=8, body=10, legs=8)
+        card = state["sheets"][1]["card"]
+        self.assertEqual(card["armour"], dict(points=points, table="40k"))
+        self.assertEqual((card["dr"], state["units"][1]["native"]["dr"]), (18, 18))
+        final, log = self.both(state)
+        _, [hit] = self.observed(log)
+        self.assertEqual((hit["location"], hit["points"], hit["dr"]), ("body", 10, 18))
+        concussive = next(e for e in log["events"] if e.get("kind") == "concussive")
+        self.assertEqual((concussive["characteristic"], concussive["target_number"],
+                          concussive["roll"], concussive["stunned_rounds"]), (48, 38, 57, 2))
+        self.assertTrue(concussive["prone_check_unresolved"])
+        self.assertEqual(final["units"][1]["native"]["hp"], 139)
+        rest = {"main": "pass", "swift": "pass"}
+        plans = (CAST, rest, rest, rest, rest, rest)
+        trace, _, initial = fight.combat_log.record(
+            state, lambda view, *_: [plans[view["index"]]], limit=len(plans), retained=True)
+        self.assertFalse(fight.combat_log.replay(trace, initial)["diverged"])
+        outcomes = []
+        for _ in range(5):
+            final, log = self.both(final, rest)
+            if log["actor"] == 1:
+                outcomes.append(log["skipped"])
+        self.assertEqual(outcomes, [True, True, False])
+
+    def test_imported_only_war_chaos_marine_uses_distinct_head_protection(self):
+        source = "wh40krp_adversary|only war enemies of the imperium|chaos space marine"
+        tape = [[100, 69], [10, 3], [10, 5], [100, 5], [100, 38]]
+        state = self.fixture("Psychic Shriek", OW, 5, tape, source_target=source)
+        final, log = self.both(state)
+        _, [hit] = self.observed(log)
+        self.assertEqual((hit["location"], hit["points"], hit["dr"]), ("head", 8, 16))
+        self.assertEqual(final["units"][1]["native"]["hp"], 137)
 
     def test_black_crusade_scream_critical_retains_the_fixed_head_location(self):
         tape = [[100, 50], [10, 3], [10, 5], [6, 5]]

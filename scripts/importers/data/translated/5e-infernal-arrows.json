@@ -1,0 +1,69 @@
+{
+ "dnd5e_item|Treasures of Avernus (5e, 3pp)|Arrow of Detonation": {
+  "kind": "ammunition",
+  "tier": 4,
+  "sha256": [
+   "ee353a8d68d45cd9453618e30a62941ea8b3379649aa1c201bd09bdbc797b789"
+  ],
+  "ammunition": {
+   "enhancement": 2,
+   "damage_type": "sonic",
+   "extra": "3d8",
+   "burst": {
+    "feet": 10,
+    "damage": "2d8",
+    "fort_dc": 15
+   }
+  },
+  "gurps": {
+   "trait": "Accuracy and Puissance on a missile (GURPS Magic p. 65)",
+   "accuracy": 2,
+   "puissance": 2,
+   "enchantment_energy_each": 100,
+   "base_enchantment_energy_total": 200,
+   "roll": "Bow (Basic Set B182). Apply Accuracy to the shot and Puissance to basic weapon damage.",
+   "payload": "On a bow hit, add 3d6+3 crushing. A 10-ft burst deals 2d6+2 crushing, halved on ordinary HT success. Preserve the source hit trigger and exact distance. Hearing Affliction and payload pricing are still open."
+  },
+  "basis": [
+   "5e queue rank 58, Treasures of Avernus (5e, 3pp) export p. 6, matched to the named ammunition source block.",
+   "On a creature hit, separately resolve the 10-ft sonic burst for 2d8. The source save is Constitution DC 13. The campaign dictionary uses Fortitude DC 15 for this item save and half damage on success.",
+   "The 3.5e SRD projectile rule uses the greater of bow and arrow enhancement, with one arrow spent per attempted shot. The play scope uses a Medium bow and its first range increment.",
+   "The conversion dictionary replaces non-artifact attunement with ordinary equipment rules. No bonding requirement is added."
+  ],
+  "omitted": [
+   "Bind other bow sizes, composite bow options, and range penalties beyond the first increment.",
+   "Final magic-payload pricing and executable GURPS weapon-and-ammunition use are open.",
+   "Object impacts and a burst triggered after the final target drops require separate resolution."
+  ]
+ },
+ "dnd5e_item|Treasures of Avernus (5e, 3pp)|Arrow of Hellfire": {
+  "kind": "ammunition",
+  "tier": 4,
+  "sha256": [
+   "863a3049ca241b602caf7c47121b0986e49f4dd0d4e0e8c2cbd8c46c995563bc"
+  ],
+  "ammunition": {
+   "enhancement": 1,
+   "damage_type": "fire",
+   "extra": "2d8"
+  },
+  "gurps": {
+   "trait": "Accuracy and Puissance on a missile (GURPS Magic p. 65)",
+   "accuracy": 1,
+   "puissance": 1,
+   "enchantment_energy_each": 25,
+   "base_enchantment_energy_total": 50,
+   "roll": "Bow (Basic Set B182). Apply Accuracy to the shot and Puissance to basic weapon damage.",
+   "payload": "On a bow hit add 2d6+2 burning, which keeps the 2d8 mean. Use the Bow skill and range rules with the named weapon (Basic Set B182 and B275). The payload's price and a live GURPS binding remain open."
+  },
+  "basis": [
+   "5e queue rank 59, Treasures of Avernus (5e, 3pp) export p. 5, matched to the named ammunition source block.",
+   "A creature hit adds 2d8 fire as a separate rider. The base arrow follows the carrier bow's normal critical multiplier.",
+   "The 3.5e SRD projectile rule uses the greater of bow and arrow enhancement, with one arrow spent per attempted shot. The play scope uses a Medium bow and its first range increment."
+  ],
+  "omitted": [
+   "Bind other bow sizes, composite bow options, and range penalties beyond the first increment.",
+   "Final magic-payload pricing and executable GURPS weapon-and-ammunition use are open."
+  ]
+ }
+}

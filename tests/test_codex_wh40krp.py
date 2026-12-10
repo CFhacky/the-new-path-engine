@@ -156,6 +156,13 @@ class HandRead(unittest.TestCase):
         self.assertEqual(c._result("wh40krp_adversary", "Deathwatch: The Jericho Reach", "Adept Bhrawk"),
                          (False, hand.BLOCKED["wh40krp_adversary|deathwatch the jericho reach|adept bhrawk"]))
 
+    def test_source_pinned_chaos_space_marine_repair_needs_matching_bytes(self):
+        key = "wh40krp_adversary|only war enemies of the imperium|chaos space marine"
+        row = dict(fam="wh40krp_adversary", book="Only War: Enemies of the Imperium",
+                   name="Chaos Space Marine", full="A different export row.\nWounds: 20\n")
+        self.assertNotIn("hand", c.build_adversaries([row], repairs={})[key])
+        self.assertEqual(c.adversaries()[key]["sha256"], hand.HAND[key]["row_sha256"])
+
     def test_thrown_range_and_single_shot_weapons(self):
         rule, _ = c.compile_weapon("Krak", characteristic=40, book="Rogue Trader — Core Rulebook",
                                    strength_bonus=3)

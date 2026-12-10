@@ -70,6 +70,7 @@
    "resistance": {
     "electricity": "immune"
    },
+   "half_damage": ["cold"],
    "effect_immunities": ["magic missile"]
   },
   "actor": {
@@ -109,13 +110,15 @@
    "gear": "Heavy steel corselet analogue and medium shield DB 2 from the front and shield side. Sword Accuracy +3 to hit and Puissance +3 to damage.",
    "tactics": "Makes two sword attacks against an adjacent opponent.",
    "priced_subtotal": 264,
-   "build_scope": "Adjudicated baseline attributes and ordinary weapons. Exceptional immunities and delivery costs remain open."
+   "build_scope": "Adjudicated baseline attributes and ordinary weapons. Exceptional immunities and delivery costs remain open.",
+   "damage_reduction": {"cold": "Injury Tolerance (Damage Reduction 2, cold only). Powers p. 53 gives 50 points before the Limited modifier and applies it after DR and wounding modifiers. The limited price and standalone GURPS injury application remain open."}
   },
   "basis": [
    "Other Editions queue rank 4. Planescape Monstrous Compendium Appendix II, printed p. 35 (PDF p. 36). Tier 3 (adjudicated CR 9).",
    "Appendix II lists both natural descending AC 4 and fitted AC -4. This armed variant uses the latter, inclusive of field plate +4 and shield +1.",
    "Choose the favored long sword at the source minimum +3 enchantment. The source +6 damage is separate. Convert the 2 equal attacks to a full-round routine with a standard single attack.",
-   "The lesser eladrin table on p. 28 (PDF p. 29) grants immunity to electricity and Magic Missile. The named spell uses its own effect tag.",
+   "The lesser eladrin table on p. 28 (PDF p. 29) grants immunity to electricity and Magic Missile and halves cold damage. Its acid row is full damage. The named spell uses its own effect tag.",
+   "Use the campaign conversion dictionary's typed percentage axis. Resolve a save first, subtract the highest applicable flat resistance to a minimum of zero, and halve the remaining cold damage rounded down.",
    "The AD&D Chassis uses AC 20 minus descending AC, attack 20 minus THAC0, floor mean d8 hit points plus listed bonuses, and movement rate times 2.5 feet rounded to 5. The fixed weapon enhancement is then added to attack and damage.",
    "AD&D 2e Player\u2019s Handbook Table 44 printed p. 69 gives longsword 1d8 versus Small/Medium and 1d12 versus Large.",
    "The 3.5e SRD supplies the longsword's 19\u201320 threat range and \u00d72 critical multiplier.",
@@ -125,7 +128,7 @@
    "Unarmoured descending AC 4, equipment removal and the alternative knightly weapon choices and special qualities.",
    "Flight, once-per-hour faerie-light form, and the nocturnal flying mount.",
    "Fear glance on meeting an evil creature\u2019s gaze, priest casting, per-round spell-like powers and daily heal.",
-   "AD&D 25% magic resistance, specified half damage from cold, magical or dragon fire and poison gas, and double unenchanted cold-wrought iron damage dice.",
+   "AD&D 25% magic resistance, specified half damage from magical or dragon fire and poison gas, and double unenchanted cold-wrought iron damage dice.",
    "The separate Table 44 damage versus Large targets. This equipped fixture uses the original damage for Small and Medium targets.",
    "Applied GURPS traits for the exceptional mechanics and the final complete point cost."
   ]
