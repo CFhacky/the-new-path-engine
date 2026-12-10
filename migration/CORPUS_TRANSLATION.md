@@ -594,6 +594,27 @@ rolling damage. A separate force packet still deals its 3 damage.
 The receipts include GURPS builds and preserve exceptional abilities,
 alternative weapons and sizes as open mechanics.
 
+### Rilmani, Tso, and elemental homunculi
+
+The [Rilmani and Tso receipts](../scripts/importers/data/translated/planescape-rilmani-tso.json)
+cover Argenach (rank 18), Aurumach (19), and Tso (29). Argenach uses one
++12 sword strike for 1d8+10 or one +12 fist strike for 1d10. Aurumach
+has three +17 sword attacks at 1d10+11 or three +14 fists at 2d8. The
+weapon enhancement is counted once in the printed bonuses. The AC 19
+Tso staff variant has two claws, a bite, and its staff in one full-round
+action. The retained damage sequence was 2, 3, 4, and 5. Its shield
+loadout and poison and paralysis remain open, as do exceptional Rilmani
+defences and powers.
+
+The [elemental homunculus receipts](../scripts/importers/data/translated/planescape-elemental-homunculi.json)
+cover the Breather (rank 8) and Skin (9). The declared ash Breather
+protects breathing while held by the mouth. A fire-keyed worn Skin
+suppresses fire exposure damage to the wearer and leaves AC and DR
+unchanged. The scene tests verify the declared active interval and
+preserve exposure rolls after it ends. Alternate elemental variants,
+life and repair tracking, other Breather media, and the Skin's hit
+interception and exposure of outer equipment remain open.
+
 ## Armour-Monger daily service
 
 The [Armour-Monger receipts](../scripts/importers/data/translated/40k-armour-monger.json)
@@ -612,9 +633,9 @@ Daily completion tracking, acquisition gates and GURPS pricing are open.
 
 ## Current queue coverage
 
-These batches cover 98 of the 2,763 distinct saved keys. There are 2,665
+These batches cover 107 of the 2,763 distinct saved keys. There are 2,656
 keys outside these batches, including the two original partial drafts.
-Of these 98 source-bound entries, 58 have an open mechanic recorded in
+Of these 107 source-bound entries, 67 have an open mechanic recorded in
 their receipts. The other 40 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -626,9 +647,9 @@ installed and tested part remains available to the fight or scene loader.
 |---|---:|---:|---:|
 | 40K arms and armour | 493 | 16 | 477 |
 | 40K gear | 275 | 24 | 251 |
-| 40K psychic powers and adversaries | 386 | 7 | 379 |
+| 40K psychic powers and adversaries | 386 | 11 | 375 |
 | 40K talents | 549 | 26 | 523 |
 | D&D 5e | 423 | 7 | 416 |
-| Other editions | 341 | 3 | 338 |
+| Other editions | 341 | 8 | 333 |
 | WFRP | 296 | 15 | 281 |
-| **Total** | **2,763** | **98** | **2,665** |
+| **Total** | **2,763** | **107** | **2,656** |
