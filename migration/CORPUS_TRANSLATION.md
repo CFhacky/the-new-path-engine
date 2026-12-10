@@ -259,9 +259,25 @@ Unnatural Toughness points, and the remaining 5 soak reduces a 21-point
 hit to 16. The Apostate Paragon's single Unnatural Toughness point caps
 that same Felling at 1. Older cards without the trait breakdown retain
 their standing soak and report the missing Felling input. Saved packets
-without Felling still replay with their original soak. The source's separate
-psychic bypass of Daemonic Toughness (printed p. 140, PDF p. 141), temporary
-Unnatural Toughness modifiers, and living-target Corruption remain open.
+without Felling still replay with their original soak. Temporary Unnatural
+Toughness modifiers and living-target Corruption remain open.
+
+The Black Crusade Daemonic trait excludes only its own Toughness bonus when
+the attack is psychic (printed p. 140, PDF p. 141). The stat-block importer
+now carries the separately named rank from 21 matching private export rows,
+19 with live soak bindings. The Mutilator still has no executable source
+weapon profile. The Burning Man (Tome of Fate printed p. 103, PDF p. 104)
+lists T 46, Unnatural Toughness (5), and Daemonic (2), which sum to 11,
+while its printed Total TB is 9. Its standing soak keeps that printed 9
+and the conflicting Daemonic contribution stays open.
+Ax’senaea (printed p. 359, PDF p. 360) has T 62, Unnatural Toughness (5),
+Daemonic (3), and 8 AP except the head. Bolt of Change at effective PR 3
+removes 8 AP with Pen 9, bypasses Daemonic 3, and removes 3 of the 5 Unnatural
+points with Felling. Base Toughness 6 and the remaining 2 Unnatural points
+reduce the retained 21-point hit to 13. Force Bolt with Pen 0 confirms that
+body AP 8 still applies and the unarmoured head has zero AP. Saved packets
+without the psychic marker retain their existing soak. The separate force
+weapon, holy attack, and Daemonic-attacker bypass cases remain open.
 
 Only War Crush applies Snare rated half effective Psy Rating rounded down
 after the foe fails its opposed Toughness test (printed p. 234, PDF p. 235).

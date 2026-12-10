@@ -87,14 +87,15 @@
    "Mark of Tzeentch, WP 50+, and base Psy Rating 5. The book class and training facts determine legal ownership.",
    "Source damage is Psy Rating d10 Energy, Pen 9. Range is 10 metres × effective Psy Rating. The source triggers this with a half action and a Willpower Focus test.",
    "The existing 40K RPG weapon calibration doubles damage dice and flat additions and keeps armour and Toughness soak in source points. Apply Pen to worn Armour Points only, preserving non-armour DR. Fettered halves base Psy Rating rounded up and adds +5 to Focus per effective point.",
-   "Black Crusade Core printed p.149 (PDF p.150): Felling removes up to the effective Psy Rating from the target’s sourced Unnatural Toughness contribution for this hit. Base Toughness and other protection are preserved."
+   "Black Crusade Core printed p.149 (PDF p.150): Felling removes up to the effective Psy Rating from the target's sourced Unnatural Toughness contribution for this hit.",
+   "Black Crusade Core printed p.140 (PDF p.141): psychic damage bypasses the target's separately sourced Daemonic Toughness before Felling. Base Toughness and unrelated protection remain in the hit soak."
   ],
   "omitted": [
    "Unfettered and Push are still open, including their phenomena, Perils, sustained-power interactions and actor-specific strength modifiers.",
    "The hit uses declared armour points and separate remaining DR. The standing hit-location table is used when a rolled location is needed; an original Focus-face reversal and the exact per-shot location sequence are open.",
    "Defender optional Dodge and its reaction cost remain open. The currently bound damage is the successful Focus result when the defender does not attempt the optional evasion.",
    "Only the initial power declaration carries ownership; the named source prerequisite or patron is verified in the ability’s acquisition outside this encounter path.",
-   "For live targets whose cards lack a sourced Unnatural Toughness breakdown, Felling records the missing contribution and preserves existing soak. The separate psychic bypass of Daemonic Toughness (Black Crusade Core printed p.140, PDF p.141) and temporary Unnatural Toughness contributions are open. A living target normally tests Toughness, suffers 1d5 Corruption per failure degree, and has the printed catastrophic transformation at five or more degrees. That corruption sequence remains open."
+   "Felling records unavailable Unnatural Toughness when a live card lacks the breakdown. Psychic damage bypasses only the Daemonic rank verified in the target's card. Temporary Toughness trait contributions remain open. A living target normally tests Toughness, suffers 1d5 Corruption per failure degree, and has the printed catastrophic transformation at five or more degrees. That corruption sequence remains open."
   ]
  },
  "wh40krp_psychic|Rogue Trader — The Navis Primer (WH40K Roleplay)|Breathstealing Barrage": {

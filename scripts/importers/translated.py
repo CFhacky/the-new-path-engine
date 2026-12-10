@@ -157,7 +157,7 @@ def focus_rule(entry, psy_rating):
         raise ValueError("Focus Power modifier exceeds the engine's characteristic check range")
     dice = DAMAGE_SCALE * (spec["dice"] + pr * spec["dice_per_pr"])
     bonus = DAMAGE_SCALE * (spec["bonus"] + pr * spec["bonus_per_pr"])
-    hit = dict(pen=spec["pen"], location=spec["location"])
+    hit = dict(pen=spec["pen"], location=spec["location"], psychic=True)
     if spec["fatigue_pen"]:
         hit["fatigue_pen"] = True
     if "felling_per_pr" in spec:

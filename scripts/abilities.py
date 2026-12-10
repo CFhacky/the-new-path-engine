@@ -2016,8 +2016,9 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
         require(isinstance(e.get("kind"), str), "energy requires a type")
         if "ffg_hit" in e:
             hit = e["ffg_hit"]
-            require(isinstance(hit, dict) and {"pen", "location"} <= set(hit) <= {"pen", "location", "fatigue_pen", "knockback", "felling", "snare"}
+            require(isinstance(hit, dict) and {"pen", "location"} <= set(hit) <= {"pen", "location", "fatigue_pen", "knockback", "felling", "snare", "psychic"}
                     and hit["location"] in ("body", "rolled") and type(hit.get("fatigue_pen", False)) is bool
+                    and type(hit.get("psychic", False)) is bool
                     and e.get("target") == "other" and e["kind"] in ("impact", "energy", "rending"),
                     "invalid 40K focus hit")
             integer(hit["pen"], 0)
@@ -2771,18 +2772,20 @@ def validate(report):
             validate_armour(c)
         except (ValueError, KeyError, TypeError) as exc:
             errors.append("armour: " + str(exc))
-    if "unnatural_toughness" in c:
-        trait = c["unnatural_toughness"]
+    traits = [(name, c[name]) for name in ("unnatural_toughness", "daemonic_toughness") if name in c]
+    if traits:
         armour = c.get("armour")
         points = armour.get("points", 0) if isinstance(armour, dict) else 0
-        body = points["body"] if isinstance(points, dict) and "body" in points else points
+        body = points.get("body", 0) if isinstance(points, dict) else points
         try:
-            require(isinstance(trait, dict) and set(trait) == {"bonus", "source"}
-                    and isinstance(trait["source"], str) and bool(trait["source"].strip()),
-                    "Unnatural Toughness needs a sourced contribution to DR")
-            integer(trait["bonus"], 0, c.get("dr", 0) - body)
+            remaining = c.get("dr", 0) - body
+            for name, trait in traits:
+                require(isinstance(trait, dict) and set(trait) == {"bonus", "source"}
+                        and isinstance(trait["source"], str) and bool(trait["source"].strip()),
+                        f"{name.replace('_', ' ').title()} needs a sourced contribution to DR")
+                remaining -= integer(trait["bonus"], 0, remaining)
         except (ValueError, TypeError) as exc:
-            errors.append("Unnatural Toughness: " + str(exc))
+            errors.append("Toughness contributions: " + str(exc))
     if "alignment" in c:
         validate_alignment(c["alignment"])
     if "dr_bypass" in c:
@@ -3459,6 +3462,11 @@ class Turn:
             elif hit["location"] == "body":
                 event["location"] = "body"
         other = max(0, standing - reference)
+        daemonic = self.c[j].get("daemonic_toughness")
+        if hit.get("psychic") and daemonic is not None:
+            bypass = min(daemonic["bonus"], other)
+            other -= bypass
+            event["daemonic_toughness_bypassed"] = bypass
         if "felling" in hit:
             event["felling"] = hit["felling"]
             trait = self.c[j].get("unnatural_toughness")

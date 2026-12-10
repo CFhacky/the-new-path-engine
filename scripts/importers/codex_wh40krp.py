@@ -509,6 +509,12 @@ def creature_card(entry):
             "bonus": unnatural,
             "source": card["source"],
         }
+    daemonic = s.get("daemonic_rank", 0)
+    if daemonic > 0:
+        if daemonic <= tb - derived_tb:
+            card["daemonic_toughness"] = {"bonus": daemonic, "source": card["source"]}
+        else:
+            card["omitted"].append("Daemonic Toughness rank conflicts with printed Total TB")
     return card, dict(speed=move)
 
 
@@ -564,12 +570,13 @@ def build_adversaries(rows, repairs=None):
         if r["fam"] != "wh40krp_adversary" or not r.get("full"):
             continue
         k = row_key(r["fam"], r["book"], r["name"])
-        stats = statblock.parse(r.get("f") or {}, r["full"])
+        black_crusade = fold(r["book"]).startswith("black crusade ")
+        stats = statblock.parse(r.get("f") or {}, r["full"], black_crusade=black_crusade)
         entry = dict(name=r["name"], book=r["book"], page=r.get("page"), sha256=digest(r["full"]),
                      stats=stats)
         item = repairs.get(k)
         if stats.get("wounds") is None and _source_repair.applies(item, r["full"]):
-            fixed = statblock.parse(r.get("f") or {}, item["text"])
+            fixed = statblock.parse(r.get("f") or {}, item["text"], black_crusade=black_crusade)
             if fixed.get("wounds") is not None:
                 entry["stats"] = fixed
                 entry["repair"] = _source_repair.receipt(item)

@@ -115,9 +115,46 @@ class PsychicFocus(unittest.TestCase):
                              source_target="wh40krp_adversary|black crusade core rulebook|flayed one")
         packet = state["sheets"][0]["rules"]["Cast"]["effects"][0]["effects"][0]
         del packet["ffg_hit"]["felling"]
+        del packet["ffg_hit"]["psychic"]
         trace, final, initial = fight.combat_log.record(state, lambda *_: [CAST], limit=1, retained=True)
         self.assertEqual(final["units"][1]["native"]["hp"], state["units"][1]["native"]["hp"] - 13)
         self.assertFalse(fight.combat_log.replay(trace, initial)["diverged"])
+
+    def test_psychic_bypass_and_felling_are_separate_on_a_composite_target(self):
+        source = "wh40krp_adversary|black crusade core rulebook|ax senaea"
+        tape = [[100, 31]] + [[10, n] for n in range(1, 7)] + [[100, 55]]
+        state = self.fixture("Bolt of Change", BC, 5, tape, source_target=source)
+        card = state["sheets"][1]["card"]
+        self.assertEqual((card["characteristics"]["t"], card["dr"]), (62, 22))
+        self.assertEqual(card["armour"]["points"], dict(head=0, arms=8, body=8, legs=8))
+        self.assertEqual(card["unnatural_toughness"], dict(bonus=5, source=card["source"]))
+        self.assertEqual(card["daemonic_toughness"], dict(bonus=3, source=card["source"]))
+        final, log = self.both(state)
+        _, [hit] = self.observed(log)
+        self.assertEqual((hit["focus_hit"], hit["location"], hit["points"], hit["dr"]), (21, "body", 0, 8))
+        self.assertEqual((hit["daemonic_toughness_bypassed"], hit["unnatural_toughness_reduced"]), (3, 3))
+        self.assertEqual(final["units"][1]["native"]["hp"], state["units"][1]["native"]["hp"] - 13)
+        self.assertEqual(final["units"][1]["native"]["dr"], 22)
+
+        packet = state["sheets"][0]["rules"]["Cast"]["effects"][0]["effects"][0]["ffg_hit"]
+        del packet["psychic"]
+        final, log = self.both(state)
+        _, [hit] = self.observed(log)
+        self.assertNotIn("daemonic_toughness_bypassed", hit)
+        self.assertEqual(hit["dr"], 11)
+        self.assertEqual(final["units"][1]["native"]["hp"], state["units"][1]["native"]["hp"] - 10)
+
+    def test_psychic_bypass_keeps_worn_armour_on_a_hit_without_penetration(self):
+        source = "wh40krp_adversary|black crusade core rulebook|ax senaea"
+        for face, location, armour, dr in ((55, "body", 8, 19), (5, "head", 0, 11)):
+            with self.subTest(location=location):
+                tape = [[100, 61], [10, 6], [10, 7], [100, face]]
+                state = self.fixture("Force Bolt", BC, 2, tape, source_target=source)
+                final, log = self.both(state)
+                _, [hit] = self.observed(log)
+                self.assertEqual((hit["focus_hit"], hit["location"], hit["points"], hit["dr"]), (21, location, armour, dr))
+                self.assertNotIn("unnatural_toughness_reduced", hit)
+                self.assertEqual(final["units"][1]["native"]["hp"], state["units"][1]["native"]["hp"] - (21 - dr))
 
     def test_crush_only_hits_after_opposed_toughness_and_targets_body_ap(self):
         suit = dict(head=13, arms=9, body=5, legs=11)

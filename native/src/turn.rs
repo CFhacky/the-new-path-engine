@@ -283,7 +283,7 @@ const CARD_KEYS: &[&str] = &[
     // abilities.CHARACTERISTICS: the d100 characteristics a "char.<k>"
     // modifier changes (Strength and Toughness Bonus deltas) and a d100
     // test rolls against (abilities.D100_TEST).
-    "characteristics", "unnatural_toughness",
+    "characteristics", "unnatural_toughness", "daemonic_toughness",
     // noncombat.validate_noncombat: out-of-fight records; checked
     // (valid_noncombat) and echoed, never read by a turn.
     "noncombat",
@@ -3212,13 +3212,18 @@ impl Turn {
                     c.iter().all(|(k, v)| CHARACTERISTICS.contains(&k.as_str()) && is_int(v) && v.as_i64().is_some_and(|v| v >= 0))
                 })
             })
-            && card.get("unnatural_toughness").map_or(true, |v| v.as_object().is_some_and(|r| {
-                let points = &card["armour"]["points"];
+            && {
+                let points = card.get("armour").and_then(|a| a.get("points")).unwrap_or(&Value::Null);
                 let body = points.as_i64().or_else(|| points["body"].as_i64()).unwrap_or(0);
-                let other = card["dr"].as_i64().unwrap_or(0).saturating_sub(body);
-                r.len() == 2 && r.get("bonus").and_then(Value::as_i64).is_some_and(|n| (0..=other).contains(&n))
-                    && r.get("source").and_then(Value::as_str).is_some_and(|s| !py_blank(s))
-            }))
+                let mut other = card.get("dr").and_then(Value::as_i64).unwrap_or(0).saturating_sub(body);
+                ["unnatural_toughness", "daemonic_toughness"].iter().filter_map(|k| card.get(*k)).all(|v| {
+                    let Some(r) = v.as_object() else { return false; };
+                    let Some(bonus) = r.get("bonus").and_then(Value::as_i64).filter(|n| (0..=other).contains(n))
+                        else { return false; };
+                    other -= bonus;
+                    r.len() == 2 && r.get("source").and_then(Value::as_str).is_some_and(|s| !py_blank(s))
+                })
+            }
             && card.get("fate").map_or(true, |f| is_int(f) && f.as_i64().is_some_and(|f| (0..=100).contains(&f)))
             && card.get("reactions").map_or(true, is_int)
             && card.get("per_swing_power_cap").map_or(true, int_or_null)
@@ -3549,10 +3554,11 @@ impl Turn {
                 Some("energy") => {
                     if let Some(hit) = e.get("ffg_hit") {
                         if hit.as_object().is_none_or(|r| {
-                            r.len() != 2 + ["fatigue_pen", "knockback", "felling", "snare"].iter().filter(|k| r.contains_key(**k)).count()
+                            r.len() != 2 + ["fatigue_pen", "knockback", "felling", "snare", "psychic"].iter().filter(|k| r.contains_key(**k)).count()
                                 || !r.get("pen").and_then(Value::as_i64).is_some_and(|p| (0..=100000).contains(&p))
                                 || !matches!(r.get("location").and_then(Value::as_str), Some("body" | "rolled"))
                                 || r.get("fatigue_pen").is_some_and(|v| !v.is_boolean())
+                                || r.get("psychic").is_some_and(|v| !v.is_boolean())
                                 || r.get("felling").is_some_and(|v| !v.as_i64().is_some_and(|n| (0..=100000).contains(&n)))
                                 || r.get("snare").is_some_and(|v| !v.as_i64().is_some_and(|n| (0..=10000).contains(&n)))
                                 || r.get("knockback").is_some_and(|v| {
@@ -11577,6 +11583,13 @@ impl Turn {
             event["points"] = json!(0);
         }
         let mut other = (standing - reference).max(0);
+        if hit["psychic"] == json!(true) {
+            if let Some(bonus) = self.sheets[j]["card"]["daemonic_toughness"]["bonus"].as_i64() {
+                let bypass = bonus.min(other);
+                other -= bypass;
+                event["daemonic_toughness_bypassed"] = json!(bypass);
+            }
+        }
         if let Some(felling) = hit["felling"].as_i64() {
             event["felling"] = json!(felling);
             if let Some(bonus) = self.sheets[j]["card"]["unnatural_toughness"]["bonus"].as_i64() {

@@ -157,7 +157,12 @@
    },
    "total_tb": 14,
    "armour": 8,
-   "armour_locations": null,
+   "armour_locations": {
+    "head": 0,
+    "arms": 8,
+    "body": 8,
+    "legs": 8
+   },
    "weapons": [
     {
      "name": "Claws",
@@ -194,7 +199,8 @@
    "parry": 0,
    "swift_attack": true,
    "lightning_attack": true,
-   "natural_armour": false
+   "natural_armour": false,
+   "daemonic_rank": 3
   }
  },
  "wh40krp_adversary|black crusade core rulebook|bloodletter": {
@@ -255,7 +261,8 @@
    "parry": 20,
    "swift_attack": true,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "daemonic_rank": 4
   }
  },
  "wh40krp_adversary|black crusade core rulebook|bounty hunter": {
@@ -414,7 +421,8 @@
    "parry": 20,
    "swift_attack": true,
    "lightning_attack": true,
-   "natural_armour": false
+   "natural_armour": false,
+   "daemonic_rank": 4
   }
  },
  "wh40krp_adversary|black crusade core rulebook|cackling abomination": {
@@ -475,7 +483,8 @@
    "parry": 0,
    "swift_attack": true,
    "lightning_attack": true,
-   "natural_armour": false
+   "natural_armour": false,
+   "daemonic_rank": 5
   }
  },
  "wh40krp_adversary|black crusade core rulebook|cult zealot": {
@@ -665,7 +674,8 @@
    "parry": 0,
    "swift_attack": true,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "daemonic_rank": 4
   }
  },
  "wh40krp_adversary|black crusade core rulebook|disciple of crox": {
@@ -952,7 +962,8 @@
    "parry": 0,
    "swift_attack": true,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "daemonic_rank": 5
   }
  },
  "wh40krp_adversary|black crusade core rulebook|grey knight space marine": {
@@ -1470,7 +1481,8 @@
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": true
+   "natural_armour": true,
+   "daemonic_rank": 5
   }
  },
  "wh40krp_adversary|black crusade core rulebook|kabalite warrior": {
@@ -1908,7 +1920,8 @@
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "daemonic_rank": 1
   }
  },
  "wh40krp_adversary|black crusade core rulebook|phase assassin": {
@@ -2044,7 +2057,8 @@
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "daemonic_rank": 3
   }
  },
  "wh40krp_adversary|black crusade core rulebook|plaguebearer": {
@@ -2120,7 +2134,8 @@
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "daemonic_rank": 5
   }
  },
  "wh40krp_adversary|black crusade core rulebook|renkard copax": {
@@ -2293,7 +2308,8 @@
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "daemonic_rank": 4
   }
  },
  "wh40krp_adversary|black crusade core rulebook|shadowseer": {
@@ -3164,7 +3180,8 @@
    "parry": 20,
    "swift_attack": true,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "daemonic_rank": 6
   }
  },
  "wh40krp_adversary|black crusade tome of blood|brass harbinger": {
@@ -4031,7 +4048,8 @@
    "parry": 0,
    "swift_attack": true,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "daemonic_rank": 4
   }
  },
  "wh40krp_adversary|black crusade tome of blood|gun thrall": {
@@ -4146,7 +4164,8 @@
    "parry": 20,
    "swift_attack": true,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "daemonic_rank": 4
   }
  },
  "wh40krp_adversary|black crusade tome of blood|kroot shaper": {
@@ -4381,7 +4400,8 @@
    "parry": 10,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "daemonic_rank": 2
   }
  },
  "wh40krp_adversary|black crusade tome of blood|nightside mutant": {
@@ -4875,7 +4895,8 @@
    "parry": 0,
    "swift_attack": true,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "daemonic_rank": 3
   }
  },
  "wh40krp_adversary|black crusade tome of blood|svartling warrior": {
@@ -6896,7 +6917,8 @@
    "parry": 10,
    "swift_attack": true,
    "lightning_attack": true,
-   "natural_armour": false
+   "natural_armour": false,
+   "daemonic_rank": 5
   }
  },
  "wh40krp_adversary|black crusade tome of excess|phaetoni": {
@@ -8487,7 +8509,8 @@
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "daemonic_rank": 2
   }
  },
  "wh40krp_adversary|black crusade tome of fate|canoptek locust": {
@@ -8950,7 +8973,8 @@
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "daemonic_rank": 4
   }
  },
  "wh40krp_adversary|black crusade tome of fate|flamer of tzeentch": {
@@ -9021,7 +9045,8 @@
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "daemonic_rank": 3
   }
  },
  "wh40krp_adversary|black crusade tome of fate|flaming tomb pyromancer": {
@@ -9932,7 +9957,8 @@
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "daemonic_rank": 4
   }
  },
  "wh40krp_adversary|black crusade tome of fate|proteyan strain mutant": {
