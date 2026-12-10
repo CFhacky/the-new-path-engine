@@ -8148,7 +8148,16 @@ impl Turn {
                 ongoing.as_array_mut().expect("checked ongoing").push(json!({"name": name, "target": j, "left": rounds - 1}));
             }
         }
-        if let Some(field) = self.s["actors"][k].get("fields").and_then(|f| f.get(&name)).cloned() {
+        if let Some(mut field) = self.s["actors"][k].get("fields").and_then(|f| f.get(&name)).cloned() {
+            if name == "Darkness" && (0..self.ids.len()).any(|j|
+                self.mod_sum(j, "optical_darkvision") != 0 || self.mod_sum(j, "optical_infravision") != 0)
+            {
+                if let Some(tags) = field["tags"].as_array_mut() {
+                    if !tags.iter().any(|tag| tag == "magical_darkness") {
+                        tags.push(json!("magical_darkness"));
+                    }
+                }
+            }
             self.field(k, &field)?;
         }
         self.depth += 1;
