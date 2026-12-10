@@ -1,0 +1,105 @@
+{
+ "wh40krp_forcefield|Deathwatch — Core Rulebook|Iron Halo": {
+  "sha256": [
+   "76b976e290196472a724fa2c7268d3ae36c8630640bae142ea84ec726e1cf67a"
+  ],
+  "tier": 3,
+  "kind": "rule",
+  "rules": {
+   "Iron Halo": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "force_field",
+      "value": 25,
+      "until": "encounter",
+      "group": "tr.iron_halo"
+     },
+     {
+      "op": "mod",
+      "stat": "field_overload",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.iron_halo"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "name": "Iron Halo",
+   "points": 43,
+   "DR": "10 (Force Field)",
+   "notes": "One active field. On absorption roll 3d6; 18 overloads, requiring Electronics Repair at -3.",
+   "gadget": "Breakable (DR 6) -25%, Can Be Stolen (grab first) -10%"
+  },
+  "basis": [
+   "FFG Deathwatch — Core Rulebook, p. 167. Protection Rating 50; source overload target 1.",
+   "Use the wargame-profile-conversion ward-save anchor: Protection Rating 50 becomes 25% independent strike negation in 3.5e and DR 10 (Force Field) in GURPS. The recorded draft extends the source's PR 50 anchor proportionally.",
+   "3.5e overload target 1, per the saved dual-system conversion: the same d100 roll stops the strike and shuts down the field and its linked effects. One active field per wearer. The field is separate from concealment.",
+   "GURPS Basic Set p. 101: add modifiers and round final cost up. DR 10 costs 50 points before Force Field +20%, Breakable (DR 6) -25%, and Can Be Stolen -10%, for 43 points. Exchange-rates.md supplies the Gadget limits. The saved conversion specifies the 3d6 overload threshold.",
+   "Deathwatch core p. 166 fields and p. 167 Table 5-14: always Master-Crafted (01 overload), hands free.",
+   "Encounter binding covers strike checks. Repair between encounters and save-only area damage remain outside this binding.",
+   "Adjudicated market price 30,000 gp, proportional to the 24,000 gp minor cloak of displacement benchmark."
+  ],
+  "omitted": [
+   "Save-only area damage does not currently invoke the field check.",
+   "Repair or recharge between encounters is recorded in the dual-system translation; the fight runner models a single encounter."
+  ]
+ },
+ "wh40krp_forcefield|Only War — Core Rulebook|Refractor Field": {
+  "sha256": [
+   "44a6f1232a08a695ea889c67b7e50ecac49d5f73060dd8a14e10ed7036e9cb39"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Refractor Field": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "force_field",
+      "value": 15,
+      "until": "encounter",
+      "group": "tr.refractor_field"
+     },
+     {
+      "op": "mod",
+      "stat": "skill.hide",
+      "value": -1,
+      "until": "encounter",
+      "group": "tr.refractor_field"
+     },
+     {
+      "op": "mod",
+      "stat": "field_overload",
+      "value": 5,
+      "until": "encounter",
+      "group": "tr.refractor_field"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "name": "Refractor Field",
+   "points": 26,
+   "DR": "6 (Force Field)",
+   "notes": "One active field. -1 Stealth while active. When it absorbs damage, roll 3d6; 15+ overloads until Electronics Repair at -3.",
+   "gadget": "Breakable (DR 6) -25%, Can Be Stolen (grab first) -10%"
+  },
+  "basis": [
+   "FFG Only War — Core Rulebook, p. 197. Protection Rating 30; source overload target 10.",
+   "Use the wargame-profile-conversion ward-save anchor: Protection Rating 30 becomes 15% independent strike negation in 3.5e and DR 6 (Force Field) in GURPS. The recorded draft extends the source's PR 50 anchor proportionally.",
+   "3.5e overload target 5, per the saved dual-system conversion: the same d100 roll stops the strike and shuts down the field and its linked effects. One active field per wearer. The field is separate from concealment.",
+   "GURPS Basic Set p. 101: add modifiers and round final cost up. DR 6 costs 30 points before Force Field +20%, Breakable (DR 6) -25%, and Can Be Stolen -10%, for 26 points. Exchange-rates.md supplies the Gadget limits. The saved conversion specifies the 3d6 overload threshold.",
+   "Only War Tables 6-18 and 6-19: common-craftsmanship overload 01-10 on the source d100. The draft's half-rate conversion maps it to 01-05 and routes -10 Stealth to -1 Hide while active.",
+   "Encounter binding covers strike checks. Repair between encounters and save-only area damage remain outside this binding.",
+   "Adjudicated market price 18,000 gp, proportional to the 24,000 gp minor cloak of displacement benchmark."
+  ],
+  "omitted": [
+   "Save-only area damage does not currently invoke the field check.",
+   "Repair or recharge between encounters is recorded in the dual-system translation; the fight runner models a single encounter."
+  ]
+ }
+}

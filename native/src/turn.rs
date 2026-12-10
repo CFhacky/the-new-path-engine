@@ -430,7 +430,7 @@ const MOD_STATS: &[&str] = &[
     "skip", "dazed", "forgo_turn", "accuracy", "bonus", "ac", "defense", "fort", "ref", "will", "extra", "flight",
     "phase", "sovereignty", "dodge", "confirm", "silence_reactions", "evasion", "improved_evasion",
     "trackless", "invisible", "str", "dex", "con", "int", "wis", "cha", "str_set", "dex_set", "con_set",
-    "int_set", "wis_set", "cha_set", "initiative", "dr", "concealment",
+    "int_set", "wis_set", "cha_set", "initiative", "dr", "concealment", "force_field", "field_overload",
     // abilities.MODS DR_BYPASS: the wielder's enhancement against DR.
     "enhancement",
     // abilities.MODS: d100 Fate, Insanity and Corruption points.
@@ -4843,6 +4843,28 @@ impl Turn {
             .filter_map(|m| m["value"].as_i64())
             .max()
             .unwrap_or(0)
+    }
+    /// abilities.Turn.force_field_miss. The same percentile roll tests
+    /// protection and overload. An overloaded field loses the whole group.
+    fn force_field_miss(&mut self, i: usize, j: usize) -> R<bool> {
+        let mods = self.s["units"][j]["mods"].as_array().unwrap();
+        let Some(field) = mods.iter().find(|m| m["stat"] == "force_field") else {
+            return Ok(false);
+        };
+        let group = field["group"].clone();
+        let protection = field["value"].as_i64().unwrap();
+        let overload = mods.iter()
+            .find(|m| m["stat"] == "field_overload" && m["group"] == group)
+            .and_then(|m| m["value"].as_i64()).unwrap_or(0);
+        let roll = self.die(100)?;
+        let stopped = roll <= protection;
+        let overloaded = roll <= overload;
+        if overloaded {
+            self.s["units"][j]["mods"].as_array_mut().unwrap().retain(|m| m["group"] != group);
+        }
+        self.event(json!({"actor": i, "target": j, "force_field": group, "protection": protection,
+                          "overload": overload, "roll": roll, "stopped": stopped, "overloaded": overloaded}));
+        Ok(stopped)
     }
     /// roster.Turn.sees_through: i's true sight reaches j, or a seeing
     /// sense finds it.
@@ -10218,7 +10240,7 @@ impl Turn {
                     phased = rolls[rolls.len() - 1] <= chance;
                 }
             }
-            if phased {
+            if phased || self.force_field_miss(i, j)? {
                 x.insert("result".into(), json!("phase"));
                 x.insert("damage_dealt".into(), json!(0));
                 break 'strike;

@@ -404,6 +404,12 @@ def line(trace, entry, bound=None):
             bits.append(f"{e['damage_dealt'] + bonus} damage ({subdued}{target} "
                         f"{e['target_hp_after']} HP)")
         return f"{who} — " + "; ".join(bits)
+    if "force_field" in e:
+        outcome = "stops the strike" if e["stopped"] else "lets the strike through"
+        if e["overloaded"]:
+            outcome += " and overloads"
+        return (f"{name(trace, e['target'])}'s force field rolls {e['roll']} vs "
+                f"{e['protection']}: {outcome}")
     if "ability" in e:
         cost = ", ".join(f"{k} {v}" for k, v in (e.get("cost") or {}).items())
         when = WINDOWS.get(e.get("time"), e.get("time"))

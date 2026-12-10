@@ -250,6 +250,12 @@ def _add_rule(report, label, rule, receipt):
     if label in card["abilities"]:
         raise SystemExit(f"{card['name']} already has an ability named {label}")
     rule = copy.deepcopy(rule)
+    if any(e.get("stat") == "force_field" for e in rule["effects"]) and any(
+        e.get("stat") == "force_field"
+        for other in report.get("rules", {}).values()
+        for e in other.get("effects", [])
+    ):
+        raise SystemExit(f"{card['name']} already has a force field. Equip one field per fight.")
     scores = card.get("attributes") or {}
     # A Strength change needs every attack to say which score feeds its
     # damage (the engine refuses to guess); the sheet's own attacks may not.

@@ -368,6 +368,8 @@ MODS = {
     # modifiers are read through modifier_stat).
     "enhancement",
     "concealment",
+    "force_field",
+    "field_overload",
     # d100 points (D100_TEST): Fate points to spend on re-rolls, and the
     # Insanity and Corruption points a fight hands out.
     "fate",
@@ -2057,8 +2059,11 @@ def validate_effect(e, pools, depth=0):
             require(not e.get("half"), "a score replacement cannot be halved")
         if e["stat"] == "dr":
             integer(e["value"], 0)
-        if e["stat"] == "concealment":
+        if e["stat"] in ("concealment", "force_field", "field_overload"):
             integer(e["value"], 1, 100)
+        if e["stat"] in ("force_field", "field_overload"):
+            require(isinstance(e.get("group"), str) and bool(e["group"].strip()),
+                    "force field modifiers require a group")
         if e["stat"].startswith("resist."):
             integer(e["value"], 0)
         if "dr_bypass" in e:
@@ -3374,6 +3379,26 @@ class Turn:
     def concealment(self, i, j):
         """The pair engine has no sight: only j's concealment modifiers."""
         return mod_concealment(self.u[j]["mods"])
+
+    def force_field_miss(self, i, j):
+        """Roll for the active field after other miss checks. A low roll
+        can stop the current strike and shut the field down on the same hit."""
+        mods = self.u[j]["mods"]
+        field = next((m for m in mods if m["stat"] == "force_field"), None)
+        if field is None:
+            return False
+        group = field["group"]
+        protection = field["value"]
+        overload = next((m["value"] for m in mods
+                         if m["stat"] == "field_overload" and m["group"] == group), 0)
+        roll = f.roll_die(100)
+        stopped = roll <= protection
+        overloaded = roll <= overload
+        if overloaded:
+            self.u[j]["mods"] = [m for m in mods if m["group"] != group]
+        self.events.append(dict(actor=i, target=j, force_field=group, protection=protection,
+                                overload=overload, roll=roll, stopped=stopped, overloaded=overloaded))
+        return stopped
 
     def distance(self, i):
         return self.s.get("distance_ft", 0)
@@ -5037,17 +5062,18 @@ class Turn:
                 if self.window.get("cancel", False) or bool(phase and f.roll_die(100) <= phase):
                     return True
                 chance = self.concealment(i, j)
-                if not chance:
-                    return False
-                rolls = [f.roll_die(100)]
-                if (
-                    rolls[0] <= chance
-                    and not e.get("ranged")
-                    and "Blind-Fight" in self.c[i].get("audit_feats", [])
-                ):
-                    rolls.append(f.roll_die(100))
-                self.events.append(dict(actor=i, concealment=chance, rolls=rolls))
-                return rolls[-1] <= chance
+                if chance:
+                    rolls = [f.roll_die(100)]
+                    if (
+                        rolls[0] <= chance
+                        and not e.get("ranged")
+                        and "Blind-Fight" in self.c[i].get("audit_feats", [])
+                    ):
+                        rolls.append(f.roll_die(100))
+                    self.events.append(dict(actor=i, concealment=chance, rolls=rolls))
+                    if rolls[-1] <= chance:
+                        return True
+                return self.force_field_miss(i, j)
 
             # ALIGNED_DICE: the entries whose alignment the target sets.
             aligned = [x for x in aligned_entries(e, self.u[i]["mods"])
