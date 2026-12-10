@@ -437,9 +437,10 @@ GM resolution. Limb Transference retains its printed 36–44 gap.
 
 ## Current queue coverage
 
-These batches cover 82 of the 2,763 distinct saved keys, including seven
-Almanac weapon boons and four WFRP Fear mutations. There are 2,681 keys
-outside these batches, including the two original partial drafts.
+These batches cover 89 of the 2,763 distinct saved keys, including seven
+Almanac weapon boons, four WFRP Fear mutations, and seven Fettered 40K
+powers. There are 2,674 keys outside these batches, including the two
+original partial drafts.
 Each receipt describes any unfinished portion of its source rules.
 The corpus coverage command reports `translated_partial` and includes
 the receipt's unfinished mechanics in that row's `gap` field. The
@@ -449,9 +450,9 @@ installed and tested part remains available to the fight or scene loader.
 |---|---:|---:|---:|
 | 40K arms and armour | 493 | 16 | 477 |
 | 40K gear | 275 | 24 | 251 |
-| 40K psychic powers and adversaries | 386 | 0 | 386 |
+| 40K psychic powers and adversaries | 386 | 7 | 379 |
 | 40K talents | 549 | 23 | 526 |
 | D&D 5e | 423 | 7 | 416 |
 | Other editions | 341 | 0 | 341 |
 | WFRP | 296 | 12 | 284 |
-| **Total** | **2,763** | **82** | **2,681** |
+| **Total** | **2,763** | **89** | **2,674** |
