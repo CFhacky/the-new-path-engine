@@ -636,6 +636,14 @@ action. The retained damage sequence was 2, 3, 4, and 5. Its shield
 loadout and poison and paralysis remain open, as do exceptional Rilmani
 defences and powers.
 
+Shiere takes half cold damage and both Rilmani take half acid damage.
+The native resolver applies that fraction after saves and the strongest
+flat resistance. A 15-point cold packet saved to 7, lost 3 to flat
+resistance, then halved to 2. The source-specific checks also confirmed
+that the converse elements stay at full damage and electrical immunity
+still applies. GURPS limited Injury Tolerance pricing and execution
+remain open.
+
 The [elemental homunculus receipts](../scripts/importers/data/translated/planescape-elemental-homunculi.json)
 cover the Breather (rank 8) and Skin (9). The declared ash Breather
 protects breathing while held by the mouth. A fire-keyed worn Skin
