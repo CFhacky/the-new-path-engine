@@ -14,13 +14,40 @@ SUPPORTED = {
     "Dancing Lights",
 }
 
+CASTING_CLASSES = {
+    "bard": ("Brd", "bard"),
+    "cleric": ("Clr", "divine"),
+    "druid": ("Drd", "divine"),
+    "paladin": ("Pal", "divine"),
+    "ranger": ("Rgr", "divine"),
+    "sorcerer": ("Sor", "arcane"),
+    "wizard": ("Wiz", "arcane"),
+}
+
 
 @lru_cache(maxsize=1)
 def records():
     return json.loads(Path(__file__).with_name("spells_srd35.json").read_text(encoding="utf8"))
 
 
-def compile_spell(name, level, *, cost=None, rounds=None, activation=None, spell_level=None):
+def armour_casting(name, text, digest, caster_class, components_from=None):
+    """Read components and validate the declared class against the SRD spell."""
+    if not isinstance(caster_class, str) or caster_class not in CASTING_CLASSES:
+        raise ValueError("unknown spellcasting class")
+    abbreviation, tradition = CASTING_CLASSES[caster_class]
+    levels = re.search(r"^Level: (.+)$", text, re.M)
+    classes = set(re.split(r"[/, ]+", levels[1])) if levels else set()
+    if abbreviation not in classes:
+        raise ValueError(f"{name} is not listed for {caster_class}")
+    components = re.search(r"^Components: (.+)$", components_from or text, re.M)
+    if components is None:
+        raise ValueError(f"unresolved components for {name}")
+    return dict(tradition=tradition, somatic="S" in components[1].split(", "),
+                source=f"SRD 3.5 {name}, {caster_class}, sha256 {digest}")
+
+
+def compile_spell(name, level, *, cost=None, rounds=None, activation=None, spell_level=None,
+                  caster_class=None, concentration=None):
     if type(level) != int or level < 1:
         raise ValueError("invalid caster level")
     if name not in SUPPORTED:
@@ -30,6 +57,8 @@ def compile_spell(name, level, *, cost=None, rounds=None, activation=None, spell
             raise ValueError("unsupported activation")
         if type(spell_level) is not int or spell_level < 0:
             raise ValueError("activation requires spell level")
+    if caster_class is not None and (activation != "spell" or type(concentration) is not int):
+        raise ValueError("a class-bound field spell needs spell activation and Concentration")
     row = records()[name.casefold()]
     text = row["text"]
     duration = re.search(r"^Duration: (.+)$", text, re.M)[1]
@@ -65,7 +94,7 @@ def compile_spell(name, level, *, cost=None, rounds=None, activation=None, spell
             rounds=rounds,
             radius=radius,
             tags={
-                "Darkness": ["dark", "shadowy"],
+                "Darkness": ["dark", "shadowy", "magical_darkness"],
                 "Silence": ["silent"],
                 "Dancing Lights": ["light"],
             }[name],
@@ -81,4 +110,7 @@ def compile_spell(name, level, *, cost=None, rounds=None, activation=None, spell
     )
     if activation:
         receipt.update(activation=activation, spell_level=spell_level)
+    if caster_class is not None:
+        receipt["concentration"] = concentration
+        receipt["armor_casting"] = armour_casting(name, text, receipt["sha256"], caster_class)
     return spec, field, receipt

@@ -192,9 +192,11 @@ The normal fight loader attaches these edition-qualified records to the card.
 The [exposure procedure](../docs/runtime-control/GM_SCENES.md#dmg-procedures-and-recall)
 uses the card to resolve due checks. Tests exercise failed saves and retries,
 protection ending at the stated boundary, and a gap in protection during
-canister changes. The GM supplies the played reload actions and available
-canisters. The four rebreathers remain open for charging those actions in an
-automated fight.
+canister changes. The fight can now take a played canister replacement
+action against the wearer's declared stock. The first of two actions
+starts opening the apparatus. The second consumes the spare and restores
+the source air capacity. The exposure procedure still needs the scene
+clock to link action times to air use and subsequent checks.
 
 The [bionic lung records](../scripts/importers/data/translated/40k-bionic-respiratory.json)
 cover ranks 29–33. Common lungs give Fortitude +4 / HT +2 against inhaled gas
@@ -221,6 +223,41 @@ wearer's attack. Open Lock changes from +2 to +1 for the untrained wearer.
 Changing to Holo-Armour or Mecronid removes a known prior nonproficiency
 penalty because both saved frames have zero check penalty.
 
+The worn suit contributes its saved 3.5e spell failure percentage. The
+engine checks it once when a known arcane spell with somatic components
+has paid its slot and action. A roll at or below the listed percentage
+ruins the casting before any spell effect. Divine spells, spells without
+somatic components, and bard spells in light armour omit the roll.
+[SRD armour](https://www.d20srd.org/srd/equipment/armor.htm#arcaneSpellFailure)
+
+| Saved 40K armour records | Arcane spell failure |
+|---|---:|
+| Mecronid Armour | 0% |
+| Holo-Armour | 10% |
+| Talax Hide Armour | 15% |
+| Sanctified Chain Coat, Scale Armour, Volcanis Shroud, Wind Armour | 20% |
+| Cameleoline Combat Armour, Obsidian Armour | 25% |
+| Hospitaller Carapace | 30% |
+| Astartes Power Armour, Shock Carapace | 35% |
+| Augmetic Engine-Plate | 40% |
+
+An SRD transcription can declare `caster_class` in its parameters. For
+a field spell, declare `activation: spell`, its effective spell level,
+and its Concentration bonus as well. The compiler checks the class and
+components against the spell's SRD record. An older casting with neither
+class nor effective component evidence keeps its previous behavior.
+Shield failure and spells whose effective components change need their
+own equipment or casting facts. The table only supplies body armour.
+[Behaviour regressions](../tests/test_armour_spell_failure.py)
+
+The retained Talax trace spends the slot on a wizard's Magic Missile and
+records a 15 as a ruined spell before spell resistance or damage. A 16
+resolves the missile. The tests also use wizard Darkness, which has no
+somatic component, and cleric Cure Light Wounds, which is divine.
+[Magic Missile](https://www.d20srd.org/srd/spells/magicMissile.htm)
+[Darkness](https://www.d20srd.org/srd/spells/darkness.htm)
+[Cure Light Wounds](https://www.d20srd.org/srd/spells/cureLightWounds.htm)
+
 The recovered Talax Hide Armour receipt gives +1 Fortitude in 3.5e and +1 HT
 in GURPS for the Concussive resistance test. The source targets that test
 only. The [Accursed Crozius receipt](../scripts/importers/data/translated/40k-concussive.json)
@@ -228,7 +265,7 @@ identifies the two-handed source contact at rank 39. The retained trace shows
 a roll of 11 failing with Fortitude +3 and succeeding with Talax at +4.
 The same unrelated save stays at +3. The Crozius still needs its full
 degree-dependent duration, prone clause, and other source qualities.
-Talax still needs its 15% arcane spell failure and GURPS Gadget costing.
+Talax still needs its GURPS Gadget cost.
 
 Only War's Abiding Resilience (*Hammer of the Emperor*) spends one point from the actual Fate
 reserve, rolls the source d5 with live Toughness, and removes one fatigue
@@ -245,8 +282,36 @@ normal accuracy modifiers. The source receipt records the remaining
 case where a victim sees a person and remains unaware of their intent
 to attack, and the GURPS defense ruling.
 
-These changes add verified behavior on 36 distinct queue keys beyond the
-previous 29. The resulting batches cover 65 of 2,763 distinct keys. There
-are 2,698 keys outside these batches, including the two original partial
-drafts. Open mechanics on keys within the batches are tracked with their
-individual translation records.
+## Vision equipment
+
+Six [vision gear receipts](../scripts/importers/data/translated/40k-vision.json)
+pin gear ranks 119, 174–175 and 178–180. Thermal optics help the wearer see
+warm targets in ordinary darkness. The converted night check uses +4 Spot
+or +2 GURPS Vision from the source's +20 visual Perception. Daytime and
+nonvisual checks keep their original totals. The 60 ft or 20 yd night
+vision range uses the target-system equipment benchmark because the source
+does not supply a distance. The control tests cover the edge of the range,
+unlit and lit targets, normal obstructions and the Darkness spell.
+
+Good photo-visors in Only War and Rogue Trader carry protection against
+photon flash. The test exercises the tagged defense gate. The actual
+grenade blindness effect, thermal identification, applicable craftsmanship
+disguises and acquisition costs remain open in the relevant receipts.
+
+## Current queue coverage
+
+These batches cover 71 of the 2,763 distinct saved keys, including six
+additional vision entries. The 2,698 outside the previous batches fell to
+2,692, with the two original partial drafts still included in that number.
+Each receipt describes any unfinished portion of its source rules.
+
+| Saved queue | Distinct keys | Covered in these batches | Outside these batches |
+|---|---:|---:|---:|
+| 40K arms and armour | 493 | 16 | 477 |
+| 40K gear | 275 | 24 | 251 |
+| 40K psychic powers and adversaries | 386 | 0 | 386 |
+| 40K talents | 549 | 23 | 526 |
+| D&D 5e | 423 | 0 | 423 |
+| Other editions | 341 | 0 | 341 |
+| WFRP | 296 | 8 | 288 |
+| **Total** | **2,763** | **71** | **2,692** |

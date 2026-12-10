@@ -16,7 +16,8 @@
     "legs": 8
    },
    "primitive": false,
-   "category": "heavy"
+   "category": "heavy",
+   "spell_failure": 35
   },
   "gurps": {
    "name": "Astartes Power Armour",
@@ -29,7 +30,8 @@
    "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection. Max Dex changes the carried Dexterity term in normal and touch AC; the armour check penalty is doubled for Swim.",
    "Source +20 Strength maps to +4 enhancement Strength.",
    "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects.",
-   "Saved dual-system item frame is heavy armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved."
+   "Saved dual-system item frame is heavy armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved.",
+   "Saved per-item conversion 40k-arms/Astartes_Power_Armour.md: the worn armour contributes 35% arcane spell failure."
   ],
   "omitted": [
    "size and Black Carapace exceptions, and a speed adjustment for the powered suit",
@@ -68,7 +70,8 @@
     "legs": 7
    },
    "primitive": false,
-   "category": "heavy"
+   "category": "heavy",
+   "spell_failure": 40
   },
   "gurps": {
    "name": "Augmetic Engine-Plate",
@@ -81,7 +84,8 @@
    "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection. Max Dex changes the carried Dexterity term in normal and touch AC; the armour check penalty is doubled for Swim.",
    "Source standard AP 7 is preserved in each location.",
    "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects.",
-   "Saved dual-system item frame is heavy armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved."
+   "Saved dual-system item frame is heavy armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved.",
+   "Saved per-item conversion 40k-arms/Augmetic_Engine_Plate.md: the worn armour contributes 40% arcane spell failure."
   ],
   "omitted": [
    "AP 10 versus Energy and immunity to Flame",
@@ -107,7 +111,8 @@
     "legs": 5
    },
    "primitive": false,
-   "category": "medium"
+   "category": "medium",
+   "spell_failure": 25
   },
   "gurps": {
    "name": "Cameleoline Combat Armour",
@@ -120,7 +125,8 @@
    "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection. Max Dex changes the carried Dexterity term in normal and touch AC; the armour check penalty is doubled for Swim.",
    "Source AP 5 and it covers all locations.",
    "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects.",
-   "Saved dual-system item frame is medium armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved."
+   "Saved dual-system item frame is medium armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved.",
+   "Saved per-item conversion 40k-arms/Cameleoline_Combat_Armour.md: the worn armour contributes 25% arcane spell failure."
   ],
   "omitted": [
    "+20 visual Concealment and the stationary wearer's extra effective range bracket",
@@ -145,7 +151,8 @@
     "body": 4,
     "legs": 4
    },
-   "primitive": false
+   "primitive": false,
+   "spell_failure": 10
   },
   "gurps": {
    "name": "Holo-Armour",
@@ -157,10 +164,11 @@
    "Item procedure: keep the rank's tier and model the source coverage in GURPS DR and native AP. The saved 3.5e conversion uses body AP for its armour bonus and adjudicates an armour frame for Max Dex and check penalty.",
    "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection. Max Dex changes the carried Dexterity term in normal and touch AC; the armour check penalty is doubled for Swim.",
    "The AP 4 chassis is passive. The saved 3.5e mithral-shirt frame uses a +6 Dexterity cap and a zero armour-check penalty.",
-   "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects."
+   "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects.",
+   "Saved per-item conversion 40k-arms/Holo_Armour.md: the worn armour contributes 10% arcane spell failure."
   ],
   "omitted": [
-   "motion-dependent attack and detail-perception penalties, the distinct exterior Awareness check, and 10% arcane spell failure",
+   "motion-dependent attack and detail-perception penalties and the distinct exterior Awareness check",
    "Full GURPS Gadget cost remains open"
   ]
  },
@@ -181,7 +189,8 @@
     "legs": 5
    },
    "primitive": false,
-   "category": "medium"
+   "category": "medium",
+   "spell_failure": 30
   },
   "gurps": {
    "name": "Hospitaller Carapace",
@@ -194,7 +203,8 @@
    "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection. Max Dex changes the carried Dexterity term in normal and touch AC; the armour check penalty is doubled for Swim.",
    "AP 4 on the head, AP 5 elsewhere.",
    "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects.",
-   "Saved dual-system item frame is medium armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved."
+   "Saved dual-system item frame is medium armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved.",
+   "Saved per-item conversion 40k-arms/Hospitaller_Carapace.md: the worn armour contributes 30% arcane spell failure."
   ],
   "omitted": [
    "resistance against nonpenetrating toxins/disease, smell-based Fear and rebreather",
@@ -219,7 +229,8 @@
     "body": 7,
     "legs": 7
    },
-   "primitive": false
+   "primitive": false,
+   "spell_failure": 0
   },
   "gurps": {
    "name": "Mecronid Armour",
@@ -231,7 +242,8 @@
    "Item procedure: keep the rank's tier and model the source coverage in GURPS DR and native AP. The saved 3.5e conversion uses body AP for its armour bonus and adjudicates an armour frame for Max Dex and check penalty.",
    "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection. Max Dex changes the carried Dexterity term in normal and touch AC; the armour check penalty is doubled for Swim.",
    "Table AP 7 supports the conscious equipment chassis on printed p. 201. The saved 3.5e living-skin frame has no Dexterity cap or armour-check penalty.",
-   "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects."
+   "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects.",
+   "Saved per-item conversion 40k-arms/Mecronid_Armour.md: the worn armour contributes 0% arcane spell failure."
   ],
   "omitted": [
    "AP chassis is available while conscious; removal when the wearer is unconscious and subsequent parasite effects remain open",
@@ -256,7 +268,8 @@
     "legs": 7
    },
    "primitive": false,
-   "category": "medium"
+   "category": "medium",
+   "spell_failure": 25
   },
   "gurps": {
    "name": "Obsidian Armour",
@@ -269,7 +282,8 @@
    "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection. Max Dex changes the carried Dexterity term in normal and touch AC; the armour check penalty is doubled for Swim.",
    "Original full table Exotic subsection controls; the joined export row inherited the wrong Primitive table heading.",
    "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects.",
-   "Saved dual-system item frame is medium armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved."
+   "Saved dual-system item frame is medium armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved.",
+   "Saved per-item conversion 40k-arms/Obsidian_Armour.md: the worn armour contributes 25% arcane spell failure."
   ],
   "omitted": [
    "negates the Force quality of weapons used against the wearer",
@@ -293,7 +307,8 @@
     "legs": 0
    },
    "primitive": false,
-   "category": "light"
+   "category": "light",
+   "spell_failure": 20
   },
   "gurps": {
    "name": "Sanctified Chain Coat",
@@ -306,7 +321,8 @@
    "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection. Max Dex changes the carried Dexterity term in normal and touch AC; the armour check penalty is doubled for Swim.",
    "Armour only covers arms and torso. Source applies ordinary AP to otherwise armour-ignoring psychic and warp effects.",
    "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects.",
-   "Saved dual-system item frame is light armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved."
+   "Saved dual-system item frame is light armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved.",
+   "Saved per-item conversion 40k-arms/Sanctified_Chain_Coat.md: the worn armour contributes 20% arcane spell failure."
   ],
   "omitted": [
    "preserve AP against otherwise armour-ignoring psychic or Warp Weapon effects",
@@ -330,7 +346,8 @@
     "legs": 3
    },
    "primitive": true,
-   "category": "medium"
+   "category": "medium",
+   "spell_failure": 20
   },
   "gurps": {
    "name": "Scale Armour (Monrass)",
@@ -343,7 +360,8 @@
    "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection. Max Dex changes the carried Dexterity term in normal and touch AC; the armour check penalty is doubled for Swim.",
    "Inquisitor's Handbook Table 3-3 supplies Primitive armour; DH core printed p. 144 halves AP against non-Primitive weapons, rounding up (3 to 2). The native AP path uses that rule.",
    "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects.",
-   "Saved dual-system item frame is medium armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved."
+   "Saved dual-system item frame is medium armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved.",
+   "Saved per-item conversion 40k-arms/Scale_Armour_Monrass.md: the worn armour contributes 20% arcane spell failure."
   ],
   "omitted": [
    "3.5 equivalent of technology-specific armour and the +10 fire-avoidance test",
@@ -367,7 +385,8 @@
     "legs": 6
    },
    "primitive": false,
-   "category": "heavy"
+   "category": "heavy",
+   "spell_failure": 35
   },
   "gurps": {
    "name": "Shock Carapace",
@@ -380,7 +399,8 @@
    "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection. Max Dex changes the carried Dexterity term in normal and touch AC; the armour check penalty is doubled for Swim.",
    "Source chassis does not cover the head.",
    "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects.",
-   "Saved dual-system item frame is heavy armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved."
+   "Saved dual-system item frame is heavy armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved.",
+   "Saved per-item conversion 40k-arms/Shock_Carapace.md: the worn armour contributes 35% arcane spell failure."
   ],
   "omitted": [
    "successful conductive melee hit provokes the return Shocking test. Service needs material identity and attacker arm AP",
@@ -410,7 +430,8 @@
      "fort": 1
     }
    },
-   "category": "light"
+   "category": "light",
+   "spell_failure": 15
   },
   "gurps": {
    "name": "Talax Hide Armour",
@@ -424,10 +445,11 @@
    "Source AP 6 is uniform.",
    "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects.",
    "Tome of Blood printed p. 43 and Black Crusade core printed p. 148. The saved per-item conversion gives +1 Fortitude and +1 HT. The source +10 applies to the Concussive test; this binding limits those bonuses to the test.",
-   "Saved dual-system item frame is light armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved."
+   "Saved dual-system item frame is light armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved.",
+   "Saved per-item conversion 40k-arms/Talax_Hide_Armour.md: the worn armour contributes 15% arcane spell failure."
   ],
   "omitted": [
-   "The saved 15% arcane spell failure and full GURPS Gadget cost remain open"
+   "Full GURPS Gadget cost remains open"
   ]
  },
  "wh40krp_armour|Dark Heresy - The Inquisitor's Handbook|Volcanis Shroud": {
@@ -447,7 +469,8 @@
     "legs": 3
    },
    "primitive": false,
-   "category": "medium"
+   "category": "medium",
+   "spell_failure": 20
   },
   "gurps": {
    "name": "Volcanis Shroud",
@@ -460,7 +483,8 @@
    "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection. Max Dex changes the carried Dexterity term in normal and touch AC; the armour check penalty is doubled for Swim.",
    "Source AP 6 against fire or corrosives. The approved armour chassis difference is 3, used for fire and acid resistance.",
    "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects.",
-   "Saved dual-system item frame is medium armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved."
+   "Saved dual-system item frame is medium armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved.",
+   "Saved per-item conversion 40k-arms/Volcanis_Shroud.md: the worn armour contributes 20% arcane spell failure."
   ],
   "omitted": [
    "conditional native AP against corrosion, the all-tests Agility penalty and rebreather/photo-visor",
@@ -505,7 +529,8 @@
     "legs": 3
    },
    "primitive": false,
-   "category": "medium"
+   "category": "medium",
+   "spell_failure": 20
   },
   "gurps": {
    "name": "Wind Armour",
@@ -518,7 +543,8 @@
    "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection. Max Dex changes the carried Dexterity term in normal and touch AC; the armour check penalty is doubled for Swim.",
    "Source uniform AP 3 is structurally complete.",
    "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects.",
-   "Saved dual-system item frame is medium armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved."
+   "Saved dual-system item frame is medium armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved.",
+   "Saved per-item conversion 40k-arms/Wind_Armour.md: the worn armour contributes 20% arcane spell failure."
   ],
   "omitted": [
    "environmental wind/storm immunity, three-hour air supply while buried, vox and photo-visor",

@@ -102,7 +102,8 @@ class KernelFields(unittest.TestCase):
             with self.subTest(seed=seed):
                 logs = self.parity(scene(seed, [DARKNESS]), [{"main": "Darkness"}] + [{}] * 7)
                 created = [e["created"] for e in self.events(logs) if "created" in e]
-                self.assertEqual(created, [dict(min=[-20, -20, -20], max=[20, 20, 20], tags=["dark", "shadowy"],
+                self.assertEqual(created, [dict(min=[-20, -20, -20], max=[20, 20, 20],
+                                                tags=["dark", "shadowy", "magical_darkness"],
                                                 start=1, end=2, radius=20)])
                 self.assertEqual(list(logs[0][0]["zones"][0]), ["min", "max", "tags", "start", "end", "radius"])
                 for state, log in logs:
@@ -265,7 +266,7 @@ class KernelFields(unittest.TestCase):
             seen.update(tags)
             outlined += any(m["group"] == "faerie fire" for u in final["units"] for m in u["mods"])
         self.assertEqual(created, len(SEEDS))
-        self.assertEqual(seen, {"dark", "shadowy", "silent", "light"})
+        self.assertEqual(seen, {"dark", "shadowy", "magical_darkness", "silent", "light"})
         self.assertGreater(outlined, 0)
 
 

@@ -375,6 +375,12 @@ MODS = {
     "concealment",
     "force_field",
     "field_overload",
+    "optical_darkvision",
+    "optical_infravision",
+    "night_visual_spot",
+    "night_visual_vision",
+    "night_visual_percentile",
+    "photon_flash_immune",
     # d100 points (D100_TEST): Fate points to spend on re-rolls, and the
     # Insanity and Corruption points a fight hands out.
     "fate",
@@ -1179,7 +1185,7 @@ EXTRA = {
         "line_width",
         "max_range",
     },
-    "native_check": {"skill", "modifier", "effects"},
+    "native_check": {"skill", "modifier", "effects", "context"},
     "quick_contest": {"skill", "modifier", "resist", "resist_modifier", "effects"},
     "opposed": {"modifier", "opponent", "effects"},
     "heal": {"value", "from_pool", "empower", "maximize", "fate_recovery"},
@@ -1240,7 +1246,7 @@ EXTRA = {
     },
     "replace_ac": {"value"},
     "dodge_ac": {"value"},
-    "check": {"modifier", "effects"},
+    "check": {"modifier", "effects", "context"},
     "test": {"stat", "modifier", "kind", "dos", "effects", "fail", "degrees", "fail_degrees", "retest",
              "opposed", "fail_on"},
     "power_roll": {"dice", "bonus", "threshold", "step", "effects", "fail", "degrees"},
@@ -1357,7 +1363,7 @@ def validate_area(e, pools, depth):
     least one) with no owner, no pulse and nothing applied, read by sight
     and movement (terrain.OBSCURING, terrain.SOLID_FOG): Fog Cloud and
     Obscuring Mist ["obscuring"], Solid Fog ["obscuring", "solid_fog"],
-    Darkness ["dark", "shadowy"] (field_spells)."""
+    Darkness ["dark", "shadowy", "magical_darkness"] (field_spells)."""
     integer(e["radius"], 1)
     integer(e["rounds"], 1)
     require(e.get("target") == "other" and e.get("center", "self") in ("self", "other"),
@@ -1528,8 +1534,9 @@ def gurps_success(total, target):
 # ("other"). It rolls d100 against its characteristic under its "char.<k>"
 # modifiers, plus the test's modifier and its "test.all", "test.<k>" and
 # "test.<kind>" modifiers; a roll equal to or under the total succeeds (Dark
-# Heresy core p. 13; Black Crusade core p. 36). Nothing here reads a d20 skill
-# or converts between the two dice: a card without the characteristic is
+# Heresy core p. 13; Black Crusade core p. 36). The "night_visual_perception"
+# kind is a scene declaration for a Per test and can enable thermal optics.
+# The test uses its own characteristic and dice. A card without the characteristic is
 # refused. Degrees of Success and Failure: "tens" is Dark Heresy, Rogue Trader
 # and Deathwatch, one per full 10 points (Deathwatch core p. 18, "for each full
 # 10 points ... one Degree of Success"); "plus_one" is Only War and Black
@@ -1696,7 +1703,7 @@ CONCENTRATION_PENALTY = 3
 
 def validate_seconds(spec):
     integer(spec["seconds"], 2, 3600)
-    require(spec["time"] == "main" and not spec.get("full_round"),
+    require(spec["time"] == "main" and (not spec.get("full_round") or spec.get("ready_time")),
             "multi-second casting is a main action")
     require(type(spec.get("ready_time", False)) is bool, "ready_time is a flag")
     if "cast_concentration" in spec:
@@ -2078,6 +2085,9 @@ def validate_effect(e, pools, depth=0):
             integer(e["value"], 0)
         if e["stat"] in ("concealment", "force_field", "field_overload"):
             integer(e["value"], 1, 100)
+        if e["stat"] in ("optical_darkvision", "optical_infravision", "night_visual_spot",
+                         "night_visual_vision", "night_visual_percentile", "photon_flash_immune"):
+            integer(e["value"], 1)
         if e["stat"] in ("force_field", "field_overload"):
             require(isinstance(e.get("group"), str) and bool(e["group"].strip()),
                     "force field modifiers require a group")
@@ -2101,6 +2111,8 @@ def validate_effect(e, pools, depth=0):
         validate_power_roll(e, pools, depth)
     if op in ("check", "opposed", "native_check", "quick_contest"):
         integer(e.get("modifier", 0))
+        if "context" in e:
+            require(e["context"] == "night_visual_perception", "unknown check context")
         if op == "check":
             integer(e["dc"])
         if op == "opposed":
@@ -2542,6 +2554,9 @@ def validate(report):
             integer(c["armor_bonus"], 0)
         if "armor_check_penalty" in c:
             integer(c["armor_check_penalty"], high=0)
+        if "armor_spell_failure" in c:
+            integer(c["armor_spell_failure"], 0, 100)
+            require("armor_category" in c, "armour spell failure needs its armour category")
         categories = {"light", "medium", "heavy"}
         if "armor_category" in c:
             require(c["armor_category"] in categories, "invalid armour category")
@@ -2657,6 +2672,8 @@ def validate(report):
                 report.setdefault("castings", {})[label] = dict(
                     level=receipt["spell_level"], concentration=receipt["concentration"],
                 )
+                if "armor_casting" in receipt:
+                    report["castings"][label]["armor_casting"] = receipt["armor_casting"]
                 del requested[label]
                 continue
             if name not in field_spells.SUPPORTED:
@@ -2669,6 +2686,11 @@ def validate(report):
             report.setdefault("spell_sources", []).append(receipt)
             if field:
                 report.setdefault("fields", {})[label] = field
+            if "armor_casting" in receipt:
+                report.setdefault("castings", {})[label] = dict(
+                    level=receipt["spell_level"], concentration=receipt["concentration"],
+                    armor_casting=receipt["armor_casting"],
+                )
             del requested[label]
         mapped = qualification.passive(c) + transcribed.expand(c) + repertoire_sources
         pins = c.get("reference_pins", {})
@@ -3337,6 +3359,10 @@ class Turn:
         if k in ("accuracy", "check.str", "check.dex"):
             total += self.c[i].get("armor_nonproficiency", 0)
         return total
+
+    def best_mod(self, i, stat):
+        """One equipment benefit at its highest active value."""
+        return max((m["value"] for m in self.u[i]["mods"] if m["stat"] == stat), default=0)
 
     def resistance(self, j, kind):
         """j's resistance to damage of one kind: its card's entry, raised to
@@ -4116,8 +4142,11 @@ class Turn:
             if reflected:
                 self.events.append(dict(actor=j, reflected=e["reflect_tag"], target=i))
                 return self.effect(i, dict(e, target="self", reflect_tag=None))
-        if (e.get("condition") or e.get("kind")) in self.c[j].get("effect_immunities", []):
-            self.events.append(dict(actor=j, immune=e.get("condition") or e.get("kind")))
+        tag = e.get("condition") or e.get("kind")
+        if tag in self.c[j].get("effect_immunities", []) or (
+            tag == "photon_flash" and self.best_mod(j, "photon_flash_immune")
+        ):
+            self.events.append(dict(actor=j, immune=tag))
             return
         if op != "profile" and ("only" in e or "except" in e or "by_type" in e):
             # The target's creature type, before spell resistance and the
@@ -4325,11 +4354,17 @@ class Turn:
         elif op == "relocate":
             value = int(self.relocate(i, j, e))
         elif op in ("check", "native_check", "opposed"):
+            modifier = e.get("modifier", 0)
+            night_vision = e.get("context") == "night_visual_perception"
+            if night_vision:
+                stat = "night_visual_vision" if op == "native_check" else "night_visual_spot"
+                modifier += self.best_mod(j, stat)
+            label = "night visual perception" if night_vision else "ability"
             if op == "native_check":
-                result = skill_check.check_gurps("ability", e["skill"], e.get("modifier", 0))
+                result = skill_check.check_gurps(label, e["skill"], modifier)
             else:
                 dc = e["dc"] if op == "check" else f.roll_d20() + e["opponent"] + 1
-                result = skill_check.check_35e("ability", dc, e.get("modifier", 0))
+                result = skill_check.check_35e(label, dc, modifier)
             self.events.append(result)
             if result["success"]:
                 for sub in e["effects"]:
@@ -4640,6 +4675,8 @@ class Turn:
         """One tester's d100 test (D100_TEST): (success, degrees, target, roll)."""
         names = [k] + ([kind] if kind else [])
         total = modifier + self.mod(j, "test.all") + sum(self.mod(j, "test." + n) for n in names)
+        if k == "per" and kind == "night_visual_perception":
+            total += self.best_mod(j, "night_visual_percentile")
         value = self.characteristic(j, k)
         target = value + total
         event[prefix + "characteristic"] = value

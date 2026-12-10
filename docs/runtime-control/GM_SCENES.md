@@ -82,6 +82,13 @@ and each played reload's start tick in `reload_starts`. The result gives the
 protection windows, completion ticks, and remaining supply. Underwater, supply
 `rated_depth` when the source specifies a depth limit.
 
+For a played fight, call `fight.configure_rebreather` with the compiled report,
+its worn gear label, system, quality, available spares, and air remaining in
+seconds before building the roster. Declare the returned `Replace Canister`
+action on the wearer's turn. A completed reload consumes one spare and
+restores the source capacity. For exposure checks, use the actual start tick
+from the encounter and the scene's worn interval.
+
 The preview gives due check keys, bonuses, and reroll eligibility. For a played
 check supply its `resolve_key`. Set `use_reroll: false` to decline a mask's retry.
 Rolls are shown in `resolved_check.attempts`. Apply downstream hazard effects

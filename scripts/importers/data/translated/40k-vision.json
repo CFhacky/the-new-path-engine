@@ -1,0 +1,367 @@
+{
+ "wh40krp_gear|Dark Heresy \u2014 Core Rulebook|Infra-Red Goggles": {
+  "sha256": [
+   "b0f32b765508b5e61750d07dd23ac243aa2b3740ea9ba17a3ecd1417f2759da6"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Infra-Red Goggles": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "optical_infravision",
+      "value": 60,
+      "until": "encounter",
+      "group": "tr.vision.optical_infravision"
+     },
+     {
+      "op": "mod",
+      "stat": "night_visual_spot",
+      "value": 4,
+      "until": "encounter",
+      "group": "tr.vision.night_visual_spot"
+     },
+     {
+      "op": "mod",
+      "stat": "night_visual_vision",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.vision.night_visual_vision"
+     },
+     {
+      "op": "mod",
+      "stat": "night_visual_percentile",
+      "value": 20,
+      "until": "encounter",
+      "group": "tr.vision.night_visual_percentile"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "range_yd": 20,
+   "gear_weight_lb": 1.1,
+   "source_availability": "Rare",
+   "trait": "Worn Infravision equipment. Ignore ordinary darkness when the target shows heat contrast.",
+   "night_visual_bonus": 2,
+   "calibration": "Basic Set p. 60 and High-Tech p. 48 (Thermal-Imaging Goggles). Equipment carries no permanent character advantage. The target must have heat contrast for the Vision bonus."
+  },
+  "basis": [
+   "40K gear queue rank 119, Dark Heresy \u2014 Core Rulebook, printed p. 146 (PDF 147) for the table and printed p. 147 (PDF 148) for the rule. Source weight 0.5 kg, availability Rare. Source cost 275 Thrones.",
+   "Tier 5: narrow worn sensory equipment. Availability records procurement scarcity separately from the size of the gameplay benefit.",
+   "[ADJUDICATED] The FFG item has no numerical range. D&D 3.5e SRD Goggles of Night gives a comparable worn optic 60 ft of darkvision. Use 60 ft for this hybrid tactical model, equivalent to 20 yd in GURPS. Light, obstruction, normal sight limit and magical darkness still use encounter geometry.",
+   "FFG gives no darkness penalty and +20 only on vision-based Perception at night. The 40K idiom table in migration/CODEX_wh40krp.md maps +10 to +2 on d20 and +1 on 3d6. Retain +20 on the FFG test and apply +4 competence to an explicitly night visual Spot check or +2 on GURPS Vision for a thermal target. GURPS Basic Set p. 60 and High-Tech p. 48 independently agree on +2 Vision to detect heat contrast.",
+   "The thermal binding requires contrast. The roster defaults living targets to heat-emitting and allows an explicit thermal signature for unusual temperatures, cooled living targets or powered machines."
+  ],
+  "omitted": [
+   "Heat imaging resolves actor detection. Ambient heat traces, thermal reading and target identification have no separate binding.",
+   "Advanced glasses disguise has no item concealment, appraisal or acquisition binding.",
+   "Campaign acquisition, base market prices and optional GURPS Gadget point costs are not calibrated to the source equipment grades."
+  ]
+ },
+ "wh40krp_gear|Only War \u2014 Core Rulebook|Photo-Visors/Contacts": {
+  "sha256": [
+   "584c5dee57ba91d799065a482bc785b1e3ffc5bc05fab2bc6b9f2fd936ebd9ce"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Common": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "optical_darkvision",
+      "value": 60,
+      "until": "encounter",
+      "group": "tr.vision.optical_darkvision"
+     }
+    ]
+   },
+   "Good": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "optical_darkvision",
+      "value": 60,
+      "until": "encounter",
+      "group": "tr.vision.optical_darkvision"
+     },
+     {
+      "op": "mod",
+      "stat": "photon_flash_immune",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.vision.photon_flash_immune"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "range_yd": 20,
+   "gear_weight_lb": 1.1,
+   "source_availability": "Scarce",
+   "trait": "Worn Dark Vision equipment, ignoring ordinary darkness. Good craftsmanship also negates photon flash grenades only.",
+   "calibration": "Basic Set p. 47 and High-Tech p. 48 (Night Vision Goggles). Equipment carries no permanent character advantage."
+  },
+  "basis": [
+   "40K gear queue rank 174, Only War \u2014 Core Rulebook, printed p. 197 (PDF 198) and the Dark-sight rule on printed p. 155 (PDF 156). Source weight 0.5 kg, availability Scarce.",
+   "Tier 5: narrow worn sensory equipment. Availability records procurement scarcity separately from the size of the gameplay benefit.",
+   "[ADJUDICATED] The FFG item has no numerical range. D&D 3.5e SRD Goggles of Night gives a comparable worn optic 60 ft of darkvision. Use 60 ft for this hybrid tactical model, equivalent to 20 yd in GURPS. Light, obstruction, normal sight limit and magical darkness still use encounter geometry.",
+   "Dark Sight removes dim-light and total-darkness penalties. The entry gives no night visual Perception bonus. The Good version specifically negates photon flash grenade effects; it grants no immunity to other light, blindness or stun.",
+   "GURPS Basic Set p. 47 Dark Vision matches sight in absolute darkness. High-Tech p. 48 Night Vision Goggles establish the worn-equipment comparison. Source Dark Sight is stronger than Night Vision 7-9, which still needs residual light."
+  ],
+  "omitted": [
+   "The immunity filters a photon_flash-tagged effect. No source-linked photon flash grenade and blindness duration are bound here.",
+   "Campaign acquisition, base market prices and optional GURPS Gadget point costs are not calibrated to the source equipment grades."
+  ]
+ },
+ "wh40krp_gear|Rogue Trader \u2014 Core Rulebook|Photo-visors/Photo-contacts": {
+  "sha256": [
+   "43108b4d5bfe4a5e993f0c6bfefe00f6955c5143b1ae61893924d91ffb9888e9"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Common": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "optical_darkvision",
+      "value": 60,
+      "until": "encounter",
+      "group": "tr.vision.optical_darkvision"
+     }
+    ]
+   },
+   "Good": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "optical_darkvision",
+      "value": 60,
+      "until": "encounter",
+      "group": "tr.vision.optical_darkvision"
+     },
+     {
+      "op": "mod",
+      "stat": "photon_flash_immune",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.vision.photon_flash_immune"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "range_yd": 20,
+   "gear_weight_lb": 1.1,
+   "source_availability": "Scarce",
+   "trait": "Worn Dark Vision equipment, ignoring ordinary darkness. Good craftsmanship also negates photon flash grenades only.",
+   "calibration": "Basic Set p. 47 and High-Tech p. 48 (Night Vision Goggles). Equipment carries no permanent character advantage."
+  },
+  "basis": [
+   "40K gear queue rank 175, Rogue Trader \u2014 Core Rulebook, printed p. 140 (PDF 141) and the Dark Sight rule on printed p. 364 (PDF 365). Source weight 0.5 kg, availability Scarce.",
+   "Tier 5: narrow worn sensory equipment. Availability records procurement scarcity separately from the size of the gameplay benefit.",
+   "[ADJUDICATED] The FFG item has no numerical range. D&D 3.5e SRD Goggles of Night gives a comparable worn optic 60 ft of darkvision. Use 60 ft for this hybrid tactical model, equivalent to 20 yd in GURPS. Light, obstruction, normal sight limit and magical darkness still use encounter geometry.",
+   "Dark Sight removes dim-light and total-darkness penalties. The entry gives no night visual Perception bonus. The Good version specifically negates photon flash grenade effects; it grants no immunity to other light, blindness or stun.",
+   "GURPS Basic Set p. 47 Dark Vision matches sight in absolute darkness. High-Tech p. 48 Night Vision Goggles establish the worn-equipment comparison. Source Dark Sight is stronger than Night Vision 7-9, which still needs residual light."
+  ],
+  "omitted": [
+   "The immunity filters a photon_flash-tagged effect. No source-linked photon flash grenade and blindness duration are bound here.",
+   "Campaign acquisition, base market prices and optional GURPS Gadget point costs are not calibrated to the source equipment grades."
+  ]
+ },
+ "wh40krp_gear|Black Crusade \u2014 Core Rulebook|Preysense Goggles": {
+  "sha256": [
+   "c1caa690b71f07d0bf8e9d4b20ab950e0a31ca31aba736b2256f87ed668f5b41"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Preysense Goggles": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "optical_infravision",
+      "value": 60,
+      "until": "encounter",
+      "group": "tr.vision.optical_infravision"
+     },
+     {
+      "op": "mod",
+      "stat": "night_visual_spot",
+      "value": 4,
+      "until": "encounter",
+      "group": "tr.vision.night_visual_spot"
+     },
+     {
+      "op": "mod",
+      "stat": "night_visual_vision",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.vision.night_visual_vision"
+     },
+     {
+      "op": "mod",
+      "stat": "night_visual_percentile",
+      "value": 20,
+      "until": "encounter",
+      "group": "tr.vision.night_visual_percentile"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "range_yd": 20,
+   "gear_weight_lb": 1.1,
+   "source_availability": "Very Rare",
+   "trait": "Worn Infravision equipment. Ignore ordinary darkness when the target shows heat contrast.",
+   "night_visual_bonus": 2,
+   "calibration": "Basic Set p. 60 and High-Tech p. 48 (Thermal-Imaging Goggles). Equipment carries no permanent character advantage. The target must have heat contrast for the Vision bonus."
+  },
+  "basis": [
+   "40K gear queue rank 178, Black Crusade \u2014 Core Rulebook, printed p. 180 (PDF 181) for the rule and printed p. 181 (PDF 182) for the table. Source weight 0.5 kg, availability Very Rare.",
+   "Tier 5: narrow worn sensory equipment. Availability records procurement scarcity separately from the size of the gameplay benefit.",
+   "[ADJUDICATED] The FFG item has no numerical range. D&D 3.5e SRD Goggles of Night gives a comparable worn optic 60 ft of darkvision. Use 60 ft for this hybrid tactical model, equivalent to 20 yd in GURPS. Light, obstruction, normal sight limit and magical darkness still use encounter geometry.",
+   "FFG gives no darkness penalty and +20 only on vision-based Perception at night. The 40K idiom table in migration/CODEX_wh40krp.md maps +10 to +2 on d20 and +1 on 3d6. Retain +20 on the FFG test and apply +4 competence to an explicitly night visual Spot check or +2 on GURPS Vision for a thermal target. GURPS Basic Set p. 60 and High-Tech p. 48 independently agree on +2 Vision to detect heat contrast.",
+   "The thermal binding requires contrast. The roster defaults living targets to heat-emitting and allows an explicit thermal signature for unusual temperatures, cooled living targets or powered machines.",
+   "The source describes obvious glowing lenses on Poor craftsmanship and disguised eyewear on Good/Best craftsmanship. The detection bonus is the same."
+  ],
+  "omitted": [
+   "Heat imaging resolves actor detection. Ambient heat traces, thermal reading and target identification have no separate binding.",
+   "Poor, Good and Best craftsmanship appearance has no item identification binding.",
+   "Campaign acquisition, base market prices and optional GURPS Gadget point costs are not calibrated to the source equipment grades."
+  ]
+ },
+ "wh40krp_gear|Only War \u2014 Core Rulebook|Preysense Goggles": {
+  "sha256": [
+   "3888a4588d4e8ccab56a2f15f7abd5a67cb1de9fec35623d8fa71d5d27a02d08"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Preysense Goggles": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "optical_infravision",
+      "value": 60,
+      "until": "encounter",
+      "group": "tr.vision.optical_infravision"
+     },
+     {
+      "op": "mod",
+      "stat": "night_visual_spot",
+      "value": 4,
+      "until": "encounter",
+      "group": "tr.vision.night_visual_spot"
+     },
+     {
+      "op": "mod",
+      "stat": "night_visual_vision",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.vision.night_visual_vision"
+     },
+     {
+      "op": "mod",
+      "stat": "night_visual_percentile",
+      "value": 20,
+      "until": "encounter",
+      "group": "tr.vision.night_visual_percentile"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "range_yd": 20,
+   "gear_weight_lb": 1.1,
+   "source_availability": "Very Rare",
+   "trait": "Worn Infravision equipment. Ignore ordinary darkness when the target shows heat contrast.",
+   "night_visual_bonus": 2,
+   "calibration": "Basic Set p. 60 and High-Tech p. 48 (Thermal-Imaging Goggles). Equipment carries no permanent character advantage. The target must have heat contrast for the Vision bonus."
+  },
+  "basis": [
+   "40K gear queue rank 179, Only War \u2014 Core Rulebook, printed p. 197 (PDF 198). Source weight 0.5 kg, availability Very Rare.",
+   "Tier 5: narrow worn sensory equipment. Availability records procurement scarcity separately from the size of the gameplay benefit.",
+   "[ADJUDICATED] The FFG item has no numerical range. D&D 3.5e SRD Goggles of Night gives a comparable worn optic 60 ft of darkvision. Use 60 ft for this hybrid tactical model, equivalent to 20 yd in GURPS. Light, obstruction, normal sight limit and magical darkness still use encounter geometry.",
+   "FFG gives no darkness penalty and +20 only on vision-based Perception at night. The 40K idiom table in migration/CODEX_wh40krp.md maps +10 to +2 on d20 and +1 on 3d6. Retain +20 on the FFG test and apply +4 competence to an explicitly night visual Spot check or +2 on GURPS Vision for a thermal target. GURPS Basic Set p. 60 and High-Tech p. 48 independently agree on +2 Vision to detect heat contrast.",
+   "The thermal binding requires contrast. The roster defaults living targets to heat-emitting and allows an explicit thermal signature for unusual temperatures, cooled living targets or powered machines.",
+   "The source describes obvious glowing lenses on Poor craftsmanship and disguised eyewear on Good/Best craftsmanship. The detection bonus is the same."
+  ],
+  "omitted": [
+   "Heat imaging resolves actor detection. Ambient heat traces, thermal reading and target identification have no separate binding.",
+   "Poor, Good and Best craftsmanship appearance has no item identification binding.",
+   "Campaign acquisition, base market prices and optional GURPS Gadget point costs are not calibrated to the source equipment grades."
+  ]
+ },
+ "wh40krp_gear|Rogue Trader \u2014 Core Rulebook|Preysense Goggles": {
+  "sha256": [
+   "29c9e58e1505c66890260c9141627235e6e32d1959cc0f4290fac32a521fed25"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Preysense Goggles": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "optical_infravision",
+      "value": 60,
+      "until": "encounter",
+      "group": "tr.vision.optical_infravision"
+     },
+     {
+      "op": "mod",
+      "stat": "night_visual_spot",
+      "value": 4,
+      "until": "encounter",
+      "group": "tr.vision.night_visual_spot"
+     },
+     {
+      "op": "mod",
+      "stat": "night_visual_vision",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.vision.night_visual_vision"
+     },
+     {
+      "op": "mod",
+      "stat": "night_visual_percentile",
+      "value": 20,
+      "until": "encounter",
+      "group": "tr.vision.night_visual_percentile"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "range_yd": 20,
+   "gear_weight_lb": 1.1,
+   "source_availability": "Rare",
+   "trait": "Worn Infravision equipment. Ignore ordinary darkness when the target shows heat contrast.",
+   "night_visual_bonus": 2,
+   "calibration": "Basic Set p. 60 and High-Tech p. 48 (Thermal-Imaging Goggles). Equipment carries no permanent character advantage. The target must have heat contrast for the Vision bonus."
+  },
+  "basis": [
+   "40K gear queue rank 180, Rogue Trader \u2014 Core Rulebook, printed p. 140 (PDF 141). Source weight 0.5 kg, availability Rare.",
+   "Tier 5: narrow worn sensory equipment. Availability records procurement scarcity separately from the size of the gameplay benefit.",
+   "[ADJUDICATED] The FFG item has no numerical range. D&D 3.5e SRD Goggles of Night gives a comparable worn optic 60 ft of darkvision. Use 60 ft for this hybrid tactical model, equivalent to 20 yd in GURPS. Light, obstruction, normal sight limit and magical darkness still use encounter geometry.",
+   "FFG gives no darkness penalty and +20 only on vision-based Perception at night. The 40K idiom table in migration/CODEX_wh40krp.md maps +10 to +2 on d20 and +1 on 3d6. Retain +20 on the FFG test and apply +4 competence to an explicitly night visual Spot check or +2 on GURPS Vision for a thermal target. GURPS Basic Set p. 60 and High-Tech p. 48 independently agree on +2 Vision to detect heat contrast.",
+   "The thermal binding requires contrast. The roster defaults living targets to heat-emitting and allows an explicit thermal signature for unusual temperatures, cooled living targets or powered machines."
+  ],
+  "omitted": [
+   "Heat imaging resolves actor detection. Ambient heat traces, thermal reading and target identification have no separate binding.",
+   "Campaign acquisition, base market prices and optional GURPS Gadget point costs are not calibrated to the source equipment grades."
+  ]
+ }
+}

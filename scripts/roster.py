@@ -214,12 +214,13 @@ def start(reports, actors, seed=0, scoped=False, zones=None, opening="declared")
             require(existing == field, "conflicting field " + label)
         for label, casting in reports[i].get("castings", {}).items():
             existing = x.setdefault("spells", {}).setdefault(label, deepcopy(casting))
-            require(existing == casting, "conflicting casting data " + label)
+            require(isinstance(existing, dict) and all(existing.get(key) == value for key, value in casting.items()),
+                    "conflicting casting data " + label)
         require(scoped or reports[i]["coverage"] != "scoped", "use --scoped for restricted sheets")
         require(
             not set(x)
             - set(
-                "flat_footed dodge_target living languages id team sheet position plane speed fly reach occupied_half disarm_profiles disarm_size counter_disarm arrival exit shared_hp shared_pools ranges standard opportunity perceived sight true_sight darkvision invisible mobility shadow_step tumble requires_ground spells regeneration regen_start fields sustain known lethal_bindings omitted_lethal_triggers summoned_by dodge_override audible senses".split()
+                "flat_footed dodge_target living languages id team sheet position plane speed fly reach occupied_half disarm_profiles disarm_size counter_disarm arrival exit shared_hp shared_pools ranges standard opportunity perceived sight true_sight darkvision invisible mobility shadow_step tumble requires_ground spells regeneration regen_start fields sustain known lethal_bindings omitted_lethal_triggers summoned_by dodge_override audible senses thermal_signature".split()
             ),
             "unknown actor option",
         )
@@ -283,8 +284,9 @@ def start(reports, actors, seed=0, scoped=False, zones=None, opening="declared")
         for k in ("sight", "true_sight", "darkvision", "shadow_step", "regeneration"):
             if k in x:
                 a.integer(x[k], 0)
-        if "audible" in x:
-            require(type(x["audible"]) is bool, "audible must be boolean")
+        for k in ("audible", "thermal_signature"):
+            if k in x:
+                require(type(x[k]) is bool, k + " must be boolean")
         if "senses" in x:
             sensing.validate_senses(x["senses"])
         if "occupied_half" in x:
@@ -334,6 +336,13 @@ def start(reports, actors, seed=0, scoped=False, zones=None, opening="declared")
         for spec in x.get("spells", {}).values():
             a.integer(spec["level"], 0)
             a.integer(spec["concentration"])
+            if "armor_casting" in spec:
+                facts = spec["armor_casting"]
+                require(isinstance(facts, dict) and set(facts) == {"tradition", "somatic", "source"}
+                        and facts["tradition"] in ("arcane", "bard", "divine")
+                        and type(facts["somatic"]) is bool
+                        and isinstance(facts["source"], str) and bool(facts["source"].strip()),
+                        "invalid sourced armour spellcasting facts")
         for spec in x.get("fields", {}).values():
             require(all(v >= 0 for v in point(spec["half"])), "negative extent")
             a.integer(spec["rounds"], 1)
@@ -681,13 +690,21 @@ class Turn(a.Turn):
     def outlined(self, j):
         return any(m["group"] == "faerie fire" for m in self.u[j]["mods"])
 
+    def optical_range(self, i, j):
+        """Light-enhancing optics see the scene, thermal optics see heat contrast."""
+        visible_light = self.best_mod(i, "optical_darkvision")
+        if not self.people[j].get("thermal_signature", a.living(self.c[j])):
+            return visible_light
+        return max(visible_light, self.best_mod(i, "optical_infravision"))
+
     def concealment(self, i, j):
         """The miss chance on i's strike at j. Total when located but unseen;
         else the highest of: 20 when an obscuring zone lies between them
         within 5 feet, j's concealment modifiers unless outlined (both
         ignored by an attacker that sees through them, ``sees_through``),
-        and 20 in shadowy terrain unless outlined. Concealment does not
-        stack (TemplePlus to_hit_processing.py:120-123, the highest)."""
+        and 20 in shadowy terrain unless outlined or ordinary shadows are
+        in range of the attacker's optics. Keep magical concealment.
+        Concealment does not stack (TemplePlus to_hit_processing.py:120-123)."""
         if not self.sees(i, j) and self.pinpointed(i, j):
             return 50  # total concealment: located but unseen (DMG 3.5 p.296)
         chance = 0
@@ -698,7 +715,13 @@ class Turn(a.Turn):
                 chance = max(chance, a.mod_concealment(self.u[j]["mods"]))
         if self.outlined(j):
             return chance
-        return max(chance, 20 if "shadowy" in terrain.tags(self.zones, self.people[j]["position"]) else 0)
+        tags = terrain.tags(self.zones, self.people[j]["position"])
+        optical_range = self.optical_range(i, j)
+        ignores_shadows = (
+            optical_range and "magical_darkness" not in tags
+            and math.dist(self.people[i]["position"], self.people[j]["position"]) <= optical_range
+        )
+        return max(chance, 20 if "shadowy" in tags and not ignores_shadows else 0)
 
     def sees_through(self, i, j):
         """i's true sight reaches j, or a seeing sense (blindsight) finds it:
@@ -934,6 +957,7 @@ class Turn(a.Turn):
             self.zones,
             self.people[i],
             dict(self.people[j], invisible=hidden and not self.outlined(j)),
+            self.optical_range(i, j),
         )
 
     def enemies(self, i):
@@ -1920,6 +1944,16 @@ class Turn(a.Turn):
 
     def begin_effects(self, i, name):
         x = self.people[i]
+        card = self.c[i]
+        chance = card.get("armor_spell_failure", 0)
+        casting = x.get("spells", {}).get(name, {}).get("armor_casting", {})
+        if (chance and casting.get("somatic") and casting["tradition"] != "divine"
+                and not (casting["tradition"] == "bard" and card.get("armor_category") == "light")):
+            roll = self.die(100)
+            failed = roll <= chance
+            self.events.append(dict(actor=i, spell_failure=name, chance=chance, roll=roll, failed=failed))
+            if failed:
+                return False
         if self.breaks_concealment(i, name):
             self.end_ordinary_invisibility(i, name)
         spec = x.get("sustain", {}).get(name)
@@ -2277,7 +2311,9 @@ class Turn(a.Turn):
         self.complete_summons(i)
         require(self.present(i) or not plan, "absent actor cannot declare actions")
         require("charge" not in plan or "move" in plan, "charge requires a move")
-        main = plan.get("main")
+        main = plan.get("main", "auto")
+        if main == "auto":
+            main = self.u[i].get("casting", {}).get("rule")
         if isinstance(main, str) and self.rules[i].get(main, {}).get("full_round"):
             require(
                 not set(plan) & {"move", "stride", "toward", "path", "shadow", "exit", "retrieve"},
