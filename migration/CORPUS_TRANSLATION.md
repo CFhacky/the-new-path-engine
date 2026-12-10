@@ -641,11 +641,35 @@ head stayed at zero. The retained Rust fight reduced the enhanced Body
 GURPS sheet applied Only War's +1 to worn DR and preserved its AC.
 Daily completion tracking, acquisition gates and GURPS pricing are open.
 
+## Infernal ammunition
+
+The [ammunition receipts](../scripts/importers/data/translated/5e-infernal-arrows.json)
+cover Arrow of Detonation (5e rank 58) and Arrow of Hellfire (59). A
+`translated_ammunition` sheet ability names the source, the equipped
+Medium bow form, pre-enhancement attack and damage totals, bow enhancement,
+and the stock pool. The shot consumes one arrow on either a hit or a miss.
+The higher bow or arrow enhancement applies once.
+
+Hellfire adds 2d8 fire on a hit. Detonation adds 3d8 sonic to the target
+and rolls a shared 2d8 sonic burst within 10 ft. The campaign dictionary
+maps the item's source Constitution save to Fortitude DC 15. A successful
+save halves the burst. In the retained fight, a 28-point direct hit was
+followed by a 15-point burst. The target failed its save and the ally
+exactly 10 ft away took 7 on success. The creature 15 ft away took no burst damage.
+The manual stock pool retained the spent arrow across the encounter handoff.
+
+The GURPS receipts price Accuracy and Puissance at 25 energy each for
+Hellfire and 100 each for Detonation (Magic p. 65, missile rate). They
+preserve the mean of each damage packet and the radius. Runtime GURPS,
+payload pricing, other bow variants, longer range penalties, and object
+impacts remain open. Arrow of Hellish Wailing still needs an attacker-
+relative frightened condition and individual end-of-turn expiration.
+
 ## Current queue coverage
 
-These batches cover 107 of the 2,763 distinct saved keys. There are 2,656
+These batches cover 109 of the 2,763 distinct saved keys. There are 2,654
 keys outside these batches, including the two original partial drafts.
-Of these 107 source-bound entries, 67 have an open mechanic recorded in
+Of these 109 source-bound entries, 69 have an open mechanic recorded in
 their receipts. The other 40 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -659,7 +683,7 @@ installed and tested part remains available to the fight or scene loader.
 | 40K gear | 275 | 24 | 251 |
 | 40K psychic powers and adversaries | 386 | 11 | 375 |
 | 40K talents | 549 | 26 | 523 |
-| D&D 5e | 423 | 7 | 416 |
+| D&D 5e | 423 | 9 | 414 |
 | Other editions | 341 | 8 | 333 |
 | WFRP | 296 | 15 | 281 |
-| **Total** | **2,763** | **107** | **2,656** |
+| **Total** | **2,763** | **109** | **2,654** |

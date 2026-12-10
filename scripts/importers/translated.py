@@ -42,8 +42,10 @@ import tempfile
 NAME = "translated"
 ROOT = Path(__file__).resolve().parents[2]
 DATA = Path(__file__).resolve().parent / "data" / "translated"
-KINDS = ("creature", "rule", "weapon", "armour", "noncombat", "weapon_boon", "mutation", "psychic_focus")
-ENTRY_KEYS = {"sha256", "tier", "kind", "sheet", "rules", "pools", "weapon", "gurps", "basis", "omitted", "actor", "record", "armour", "boon", "focus"}
+KINDS = ("creature", "rule", "weapon", "armour", "noncombat", "weapon_boon", "mutation", "psychic_focus",
+         "ammunition")
+ENTRY_KEYS = {"sha256", "tier", "kind", "sheet", "rules", "pools", "weapon", "gurps", "basis", "omitted", "actor",
+              "record", "armour", "boon", "focus", "ammunition"}
 # A weapon entry: the 3.5e weapon. "attack" is its own attack modifier
 # (enhancement, masterwork); the wielder supplies the rest (weapon_rule).
 WEAPON_KEYS = {"dice", "bonus", "attack", "strength", "critical", "multiplier", "ranged", "max_range",
@@ -144,6 +146,45 @@ def compile_boon(name, *, book, spell_level, cost, concentration=None):
     return rule, dict(name=written.split("|")[2], level=spell_level, rounds=10,
                       source=written, sha256=entry["sha256"][0],
                       omitted=entry["omitted"]), None
+
+
+def ammunition_rule(entry, *, form, bow, attack, damage_bonus, bow_enhancement, pool):
+    """Fire one source-bound magic arrow with a declared 3.5e bow setup."""
+    medium_bows = {"longbow": ("1d8", 100), "shortbow": ("1d6", 60)}
+    if bow not in medium_bows:
+        raise ValueError("these arrows need a medium longbow or shortbow")
+    if not all(isinstance(value, str) and value.strip() for value in (form, pool)):
+        raise ValueError("declare the equipped bow form and its ammunition pool")
+    if any(type(value) is not int for value in (attack, damage_bonus, bow_enhancement)) or bow_enhancement < 0:
+        raise ValueError("declare whole bow totals before enhancement and a nonnegative bow enhancement")
+    spec = entry["ammunition"]
+    required = {"enhancement", "damage_type", "extra"}
+    if not required <= set(spec) <= required | {"burst"} or type(spec["enhancement"]) is not int or spec["enhancement"] < 1:
+        raise ValueError("invalid source ammunition enhancement and damage profile")
+    bonus = max(bow_enhancement, spec["enhancement"])
+    dice, reach = medium_bows[bow]
+    profile = dict(op="profile", accuracy=attack + bonus, bonus=damage_bonus + bonus,
+                   dice=dice, enhancement=bonus, multiplier=3, ranged=True, max_range=reach,
+                   riders=[dict(kind=spec["damage_type"], value=spec["extra"])])
+    if "burst" in spec:
+        burst = spec["burst"]
+        if not isinstance(burst, dict) or set(burst) != {"feet", "damage", "fort_dc"}:
+            raise ValueError("source ammunition burst needs radius, damage, and Fortitude DC")
+        profile["contact"] = [dict(op="energy", target="other", center="other", kind=spec["damage_type"],
+                                   radius=burst["feet"], value=burst["damage"], save="fort", dc=burst["fort_dc"],
+                                   half=True, weapon_blast="shared")]
+    rule = dict(time="main", manual=True, forms=[form], cost={pool: 1}, effects=[profile])
+    validate_rule(rule, {})
+    return rule
+
+
+def compile_ammunition(name, *, book, **params):
+    key = row_key("dnd5e_item", book, name)
+    if not valid(key) or table()[key][1]["kind"] != "ammunition" or not source_matches(key):
+        raise ValueError(f"unavailable source-bound ammunition {name}")
+    written, entry = table()[key]
+    return ammunition_rule(entry, **params), dict(source=written, sha256=entry["sha256"][0],
+                                                   omitted=entry["omitted"]), None
 
 
 def focus_rule(entry, psy_rating):
@@ -489,6 +530,8 @@ def check(entry):
                 raise ValueError("movement mutation needs a positive increase to WFRP Movement")
     elif entry["kind"] == "weapon_boon":
         boon_rule(entry, spell_level=entry["boon"]["level"], cost={"slot": 1}, concentration=0)
+    elif entry["kind"] == "ammunition":
+        ammunition_rule(entry, form="bow", bow="longbow", attack=0, damage_bonus=0, bow_enhancement=0, pool="arrow")
     elif entry["kind"] == "psychic_focus":
         focus_rule(entry, entry["focus"]["minimum_rating"])
     else:
@@ -679,7 +722,7 @@ def convert_rules():
     """Rows for fight.py's ADDABLE: one per rule of every rule entry."""
     out = []
     for key, (written, entry) in sorted(table().items()):
-        if (entry.get("kind") in ("creature", "weapon_boon", "mutation", "psychic_focus")
+        if (entry.get("kind") in ("creature", "weapon_boon", "mutation", "psychic_focus", "ammunition")
                 or not valid(key) or not source_matches(key)):
             continue
         family, book, name = written.split("|", 2)
