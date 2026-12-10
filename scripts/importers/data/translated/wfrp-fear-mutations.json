@@ -42,14 +42,12 @@
   "basis": [
    "WFRP queue rank 118, Tome of Corruption printed p. 36, PDF p. 38. Fear 1. Multiple acquisition.",
    "Tome of Corruption printed p. 26 (PDF p. 28): Fear points add. Total 1 grants Menacing and totals 2\u20134 grant Unsettling. The higher talent replaces the prior one.",
-   "Both target-system receipts carry the source appearance. The existing mutation graft handles Fear after a declared acquisition and does not roll the appearance chart.",
+   "Both target-system receipts resolve the d10 chart from the face supplied at acquisition. Retain a separate face and result for each Crown. A previously resolved appearance does not draw another roll.",
    "WFRP 2e Menacing gives +10 to Intimidate or Torture. Use the checked standard test rate (+2 on d20, +1 on 3d6 per +10) in migration/CODEX_wh40krp.md. The target-system check reads the active talent.",
    "Table 3-1: Mutations, export PDF p. 30, selection 256\u2013260. SHA-256 a6c9759acbd93237a288be21e141604ffd8278011102cf379ed516b7fa998282.",
    "Table 3-4: Mutations of Slaanesh, export PDF p. 47, selection 20. SHA-256 c1b288e9e0978b8cae49db86d4ac44a425936db7d2421e6a63b2ecfe023f3491."
   ],
-  "omitted": [
-   "Execute the d10 crown appearance roll separately for each acquisition. The receipt carries the complete chart."
-  ]
+  "omitted": []
  },
  "wfrp_mutation|WFRP: Tome of Corruption|Limb Transference": {
   "kind": "mutation",
@@ -70,8 +68,8 @@
    ],
    "fields": {
     "count": "Source formula d10 divided by 2. Record the resolved count.",
-    "arrival": "Separate d100: 01-10 head, 11-20 chest, 21-30 back, 31-40 stomach, 41-50 hip, 51-60 groin, 61-70 elbow, 71-80 knee, 81-90 hand, 91-100 foot.",
-    "part": "Separate d100: 01-05 head, 06-10 eyes, 11-15 nose, 16-20 mouth, 21-25 ears, 26-30 right hand, 31-35 left hand, 36-44 undefined, 45-55 right arm, 56-65 left arm, 66-70 right foot, 71-75 left foot, 76-85 right leg, 86-95 left leg, 96-99 internal organ, 100 GM choice.",
+    "arrival": "01-10 head, 11-20 chest, 21-30 back, 31-40 stomach, 41-50 hip, 51-60 groin, 61-70 elbow, 71-80 knee, 81-90 hand, 91-100 foot.",
+    "part": "01-05 head, 06-10 eyes, 11-15 nose, 16-20 mouth, 21-25 ears, 26-30 right hand, 31-35 left hand, 36-44 undefined, 45-55 right arm, 56-65 left arm, 66-70 right foot, 71-75 left foot, 76-85 right leg, 86-95 left leg, 96-99 internal organ, 100 GM choice.",
     "fear_points": 1,
     "occurrence": "single",
     "permanence": "permanent"
@@ -95,7 +93,7 @@
   "basis": [
    "WFRP queue rank 198, Tome of Corruption printed p. 42, PDF p. 44. Fear 1. Single acquisition.",
    "Tome of Corruption printed p. 26 (PDF p. 28): Fear points add. Total 1 grants Menacing and totals 2\u20134 grant Unsettling. The higher talent replaces the prior one.",
-   "Both target-system receipts carry the source appearance. The existing mutation graft handles Fear after a declared acquisition and does not roll the appearance chart.",
+   "Both target-system receipts resolve the two independent d100 faces per part when the GM has recorded a total part count. The printed chart orders the part and new location separately.",
    "WFRP 2e Menacing gives +10 to Intimidate or Torture. Use the checked standard test rate (+2 on d20, +1 on 3d6 per +10) in migration/CODEX_wh40krp.md. The target-system check reads the active talent.",
    "The original printed p. 42 table visibly ends the left-hand interval at 35 and begins the right-arm interval at 45. The selected mutation accepts an already resolved appearance.",
    "The Tome of Corruption corrections in Warhammer Fantasy Roleplay Errata v10.2 do not supply the missing interval. https://www.unseelie.org/wfrprt/wfrperrata.pdf#page=7",
@@ -103,7 +101,7 @@
    "Table 3-5: Mutations of Tzeentch, export PDF p. 57, selection 42. SHA-256 10c92119cd47a710d1f1156b2c734de3b6411c3d80a03a374d93b54017331ad6."
   ],
   "omitted": [
-   "Execute acquisition count, body-part and destination dice. The printed part table leaves 36\u201344 undefined and gives no entry-specific rounding instruction for d10 divided by 2. The GM must resolve those source gaps when encountered."
+   "Body-part rolls 36\u201344 have no printed outcome. Roll 100 explicitly needs a GM-selected part. An odd d10 divided by 2 needs a resolved count because the entry gives no rounding instruction. A prior resolution can be carried into the fight."
   ]
  },
  "wfrp_mutation|WFRP: Tome of Corruption|Rearranged Face": {
@@ -150,14 +148,12 @@
   "basis": [
    "WFRP queue rank 246, Tome of Corruption printed p. 49, PDF p. 51. Fear 1. Single acquisition.",
    "Tome of Corruption printed p. 26 (PDF p. 28): Fear points add. Total 1 grants Menacing and totals 2\u20134 grant Unsettling. The higher talent replaces the prior one.",
-   "Both target-system receipts carry the source appearance. The existing mutation graft handles Fear after a declared acquisition and does not roll the appearance chart.",
+   "Both target-system receipts resolve independently recorded d10 faces for each named feature. Only a primary face of 2\u20134 draws the front subroll. The mutation is applied once.",
    "WFRP 2e Menacing gives +10 to Intimidate or Torture. Use the checked standard test rate (+2 on d20, +1 on 3d6 per +10) in migration/CODEX_wh40krp.md. The target-system check reads the active talent.",
    "Table 3-1: Mutations, export PDF p. 31, selection 711\u2013715. SHA-256 2bb5e925d8f9ca2cdf650d4e2452956a69e062a5d0a284c8a38594416a549b73.",
    "Table 3-5: Mutations of Tzeentch, export PDF p. 57, selection 64. SHA-256 9f694968d2df24624e78cd0808cb9dcafaf506d7bbf59d2789a5b3a0400450ca."
   ],
-  "omitted": [
-   "Execute the independent d10 position rolls per feature and the conditional front-face d10 subroll. The receipt carries both charts."
-  ]
+  "omitted": []
  },
  "wfrp_mutation|WFRP: Tome of Corruption|Transparent Skin": {
   "kind": "mutation",

@@ -9,6 +9,9 @@ Names before ``vs`` fight names after it. Without ``vs`` the first name fights
 the rest. ``arik+codex-spell-haste`` gives a fighter any converted Codex
 spell, power, maneuver or metamagic feat (several with more ``+``);
 ``ogre-wfrp+mutation-vile`` gives it a converted WFRP mutation.
+``+mutation-crown-of-flesh=10`` resolves a recorded crown roll.
+``+mutation-rearranged-face=eye:2/7,nose:10`` records independent facial rolls.
+``+mutation-limb-transference=2:31/11,45/88`` uses an established count and roll pairs.
 ``python fight.py --list`` shows every name, including every creature the
 D35E import converts (``python fight.py arik owlbear``). Arik against Rilvyr is
 the dated measured pit with its scripted choices; every other pairing uses
@@ -400,7 +403,7 @@ def graft_mutation(report, donor_name):
     values and is refused here (give it in a sheet file)."""
     from importers import codex_recovered_warhammer as wfrp
 
-    want = donor_name[len("mutation-"):]
+    want, declaration, rolls = donor_name[len("mutation-"):].partition("=")
     rows = [r for r in wfrp.rows() if r["fam"] == "wfrp_mutation" and slug(r["name"]) == want]
     if not rows:
         raise SystemExit(f"no WFRP mutation named {want!r}")
@@ -423,6 +426,15 @@ def graft_mutation(report, donor_name):
         name = record["name"]
         if name in held and record["fields"]["occurrence"] == "single":
             raise SystemExit(f"{name} can occur only once")
+        record = copy.deepcopy(record)
+        if declaration:
+            try:
+                appearance = translated.mutation_appearance(record, rolls)
+            except ValueError as exc:
+                raise SystemExit(f"{name}: {exc}") from exc
+            record["fields"].update(appearance=appearance, appearance_rolls=rolls)
+    elif declaration:
+        raise SystemExit(f"{rows[0]['name']} has no reviewed appearance chart")
     before = set(card.get("abilities", {}))
     card["abilities"] = dict(card.get("abilities", {}))
     wfrp.apply_fragment(card, fragment)
@@ -438,8 +450,10 @@ def graft_mutation(report, donor_name):
         while label in held:
             number += 1
             label = f"{name} ({number})"
-        card.setdefault("noncombat", {})[label] = copy.deepcopy(record)
+        card.setdefault("noncombat", {})[label] = record
         note_translation(name, source)
+        if declaration:
+            TABLE_NOTES.append(f"{name} appearance recorded as {appearance}")
     else:
         LEFT_OUT.extend(f"{rows[0]['name']}: {x}" for x in receipt.get("omitted", []))
     return added

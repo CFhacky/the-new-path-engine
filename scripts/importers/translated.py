@@ -540,6 +540,57 @@ def mutation_review(row, fear):
     return entry["record"], dict(source=source, sha256=[digest], omitted=entry.get("omitted", []))
 
 
+def mutation_chart(table, roll, sides):
+    """Read a played face against the source receipt's ordered ranges."""
+    if not re.fullmatch(r"[0-9]+", roll) or not 1 <= int(roll) <= sides:
+        raise ValueError(f"appearance needs a played d{sides} face")
+    face = int(roll)
+    for row in table.rstrip(".").split(", "):
+        numbers, result = row.split(" ", 1)
+        first, _, last = numbers.partition("-")
+        if int(first) <= face <= int(last or first):
+            return result
+    raise ValueError(f"appearance table does not define {face}")
+
+
+def mutation_appearance(record, rolls):
+    """Resolve a source chart from recorded acquisition dice without re-rolling."""
+    fields, name = record["fields"], record["name"]
+    if name == "Crown of Flesh":
+        return mutation_chart(fields["crown"], rolls, 10)
+    if name == "Rearranged Face":
+        resolved = {}
+        for entry in rolls.split(","):
+            feature, _, faces = entry.partition(":")
+            feature = " ".join(feature.casefold().split())
+            if not re.fullmatch(r"[a-z][a-z -]{0,39}", feature) or feature in resolved:
+                raise ValueError("declare each rearranged feature once")
+            face, subroll, front = faces.partition("/")
+            place = mutation_chart(fields["location"], face, 10)
+            if place == "front":
+                front_place = mutation_chart(fields["front"], front, 10)
+                place = f"front ({front_place})"
+            elif subroll:
+                raise ValueError("a second d10 is only used on a front-face result")
+            resolved[feature] = place
+        return ", ".join(f"{feature} to {place}" for feature, place in resolved.items())
+    if name == "Limb Transference":
+        count, _, series = rolls.partition(":")
+        pairs = series.split(",")
+        if not re.fullmatch(r"[1-5]", count) or int(count) != len(pairs):
+            raise ValueError("declare the resolved number of parts and one roll pair per part")
+        resolved = []
+        for pair in pairs:
+            body, _, arrival = pair.partition("/")
+            part = mutation_chart(fields["part"], body, 100)
+            if part in ("undefined", "GM choice"):
+                raise ValueError(f"body-part roll {body} needs a GM ruling")
+            place = mutation_chart(fields["arrival"], arrival, 100)
+            resolved.append(f"{part} to {place}")
+        return ", ".join(resolved)
+    raise ValueError("this mutation has no executable appearance chart")
+
+
 # Fighters (fight.py CONVERTED_FIGHTERS) and rules to give with + (ADDABLE).
 
 @lru_cache(maxsize=None)
