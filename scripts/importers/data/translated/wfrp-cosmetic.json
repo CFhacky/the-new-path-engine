@@ -79,7 +79,7 @@
    "fields": {
     "roll": "1d100 for pattern",
     "pattern": "01–10 one-colour spots; 11–20 multicoloured dots; 21–30 squares; 31–40 dark zebra stripes; 41–50 coloured diamonds; 51–60 zigzags; 61–70 tiger stripes; 71–80 camouflage-like; 81–90 left and right halves clash; 91–93 front or underside contrasts with back.",
-    "multiple_patterns": "94–96 take two results below 94; 97–99 take three; 100 take four.",
+    "multiple_patterns": "94–96 take two; 97–99 take three; 100 take four. In all three cases ignore further rolls of 94 or higher.",
     "palette": "Khorne: black, red, brass. Slaanesh: pastels. Nurgle: sickly hues. Tzeentch: Bizarre Coloration colour table. Unaligned: GM choice.",
     "fear_points": 0,
     "occurrence": "multiple",
@@ -103,7 +103,7 @@
    "particulars": {
     "roll": "1d100 for pattern",
     "pattern": "01–10 one-colour spots; 11–20 multicoloured dots; 21–30 squares; 31–40 dark zebra stripes; 41–50 coloured diamonds; 51–60 zigzags; 61–70 tiger stripes; 71–80 camouflage-like; 81–90 left and right halves clash; 91–93 front or underside contrasts with back.",
-    "multiple_patterns": "94–96 take two results below 94; 97–99 take three; 100 take four.",
+    "multiple_patterns": "94–96 take two; 97–99 take three; 100 take four. In all three cases ignore further rolls of 94 or higher.",
     "palette": "Khorne: black, red, brass. Slaanesh: pastels. Nurgle: sickly hues. Tzeentch: Bizarre Coloration colour table. Unaligned: GM choice."
    }
   },

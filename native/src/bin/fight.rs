@@ -58,6 +58,7 @@ struct Fighter {
     /// fight.LEFT_OUT and fight.TABLE_NOTES entries its `+` additions made.
     left_out: Vec<String>,
     table_notes: Vec<String>,
+    translation_notes: Vec<String>,
     /// Built with `+`: the exported summons (made for the plain name) no longer hold.
     grafted: bool,
 }
@@ -175,6 +176,7 @@ fn read_fighter(path: &Path) -> Result<Fighter, String> {
         adds: v.get("adds").map(strings),
         left_out: Vec::new(),
         table_notes: Vec::new(),
+        translation_notes: Vec::new(),
         grafted: false,
     })
 }
@@ -242,11 +244,17 @@ fn first_or_last(policy: Vec<J>, added: &[String], rules: Option<&J>) -> J {
 
 /// fight._add_rule: one compiled rule on a fighter, first in its policy,
 /// with a pool for each cost it names and its casting record.
-fn add_rule(f: &mut Fighter, label: &str, mut rule: J, casting: Option<J>) -> Result<(), String> {
+fn add_rule(f: &mut Fighter, label: &str, mut rule: J, addition: &J) -> Result<(), String> {
     let name = card_name(&f.report)?;
     let card = f.report.get("card").ok_or("a fighter file has no card")?;
     if card.get("abilities").is_some_and(|a| a.has(label)) {
         return Err(format!("{name} already has an ability named {label}"));
+    }
+    let has_field = |rule: &J| {
+        items(rule.get("effects")).iter().any(|e| e.get("stat").and_then(J::as_str) == Some("force_field"))
+    };
+    if has_field(&rule) && pairs(f.report.get("rules")).iter().any(|(_, old)| has_field(old)) {
+        return Err(format!("{name} already has a force field. Equip one field per fight."));
     }
     // A Strength change needs every attack to say which score feeds its
     // damage (the engine refuses to guess); the sheet's own attacks may not.
@@ -291,8 +299,8 @@ fn add_rule(f: &mut Fighter, label: &str, mut rule: J, casting: Option<J>) -> Re
     let costs = keys(rule.get("cost").filter(|c| c.truthy()));
     let rules = merged(vec![(label.to_string(), rule.clone())], pairs(f.report.get("rules")));
     f.report.set("rules", rules);
-    if let Some(casting) = casting {
-        mapping(&mut f.report, "castings").set(label, casting);
+    if let Some(casting) = addition.get("casting") {
+        mapping(&mut f.report, "castings").set(label, casting.clone());
     }
     let policy = first_or_last(
         items(f.report.get("card").and_then(|c| c.get("policy"))),
@@ -303,6 +311,11 @@ fn add_rule(f: &mut Fighter, label: &str, mut rule: J, casting: Option<J>) -> Re
     let abilities = merged(vec![(label.to_string(), rule)], pairs(card.get("abilities")));
     card.set("abilities", abilities);
     let mut pools = J::Obj(pairs(card.get("pools")));
+    for (pool, spec) in pairs(addition.get("pools")) {
+        if !pools.has(&pool) {
+            pools.set(&pool, spec);
+        }
+    }
     for pool in costs {
         if !pools.has(&pool) {
             pools.set(&pool, J::Obj(vec![("max".into(), J::int(30)), ("reset".into(), J::s("day"))]));
@@ -312,6 +325,38 @@ fn add_rule(f: &mut Fighter, label: &str, mut rule: J, casting: Option<J>) -> Re
     card.set("policy", policy);
     card.set("name", J::s(&format!("{name} with {label}")));
     Ok(())
+}
+
+/// The translated weapon uses the wielder's attack and Strength, as in
+/// fight.graft and translated.weapon_rule.
+fn translated_weapon(f: &mut Fighter, label: &str, weapon: &J) -> Result<J, String> {
+    let name = card_name(&f.report)?;
+    let card = f.report.get("card").ok_or("a fighter file has no card")?;
+    let attack = pairs(f.report.get("rules")).iter().flat_map(|(_, r)| items(r.get("effects")))
+        .filter(|e| e.get("op").and_then(J::as_str) == Some("profile"))
+        .filter_map(|e| e.get("accuracy").and_then(J::py_int)).max()
+        .unwrap_or_else(|| card.get("bab").and_then(J::py_int).unwrap_or(0));
+    let strength = card.get("attributes").and_then(|a| a.get("str")).and_then(J::py_int);
+    if strength.is_none() {
+        f.left_out.push(format!("{label}: Strength bonus to damage ({name} has no Strength score)"));
+    }
+    let bonus = strength.map(|score| (score - 10).div_euclid(2)).unwrap_or(0);
+    let factor = match weapon.get("strength") {
+        Some(J::Num(value)) => value.as_f64().ok_or("invalid weapon Strength multiplier")?,
+        None if weapon.get("ranged").is_some_and(J::truthy) => 0.0,
+        None => 1.0,
+        _ => return Err("invalid weapon Strength multiplier".to_string()),
+    };
+    let mut effect = J::Obj(pairs(Some(weapon)));
+    for key in ["attack", "strength"] {
+        remove(&mut effect, key);
+    }
+    effect.set("op", J::s("profile"));
+    let accuracy = attack + weapon.get("attack").and_then(J::py_int).unwrap_or(0);
+    let damage = weapon.get("bonus").and_then(J::py_int).unwrap_or(0) + (bonus as f64 * factor) as i128;
+    effect.set("accuracy", J::int(i64::try_from(accuracy).map_err(|_| "translated weapon attack is out of range")?));
+    effect.set("bonus", J::int(i64::try_from(damage).map_err(|_| "translated weapon damage is out of range")?));
+    Ok(J::Obj(vec![("time".into(), J::s("main")), ("effects".into(), J::Arr(vec![effect]))]))
 }
 
 /// fight.graft_codex: the abilities a Codex spell, power, maneuver or
@@ -379,23 +424,51 @@ fn graft(dir: &Path, f: &mut Fighter, donor_name: &str) -> Result<(), String> {
     f.grafted = true;
     let path = dir.join("add").join(format!("{donor_name}.json"));
     let addition = if plain(donor_name) && path.is_file() { Some(read_json(&path)?) } else { None };
-    if let Some(want) = donor_name.strip_prefix("table-") {
+    if addition.is_none() && donor_name.starts_with("tr-") {
+        if let Ok(index) = read_json(&dir.join("index.json")) {
+            let prefix = format!("{donor_name}-from-");
+            let variants: Vec<String> = keys(index.get("additions")).into_iter()
+                .filter(|name| name.starts_with(&prefix)).collect();
+            if !variants.is_empty() {
+                return Err(format!("{donor_name} has multiple source entries; choose {}", variants.join(", ")));
+            }
+        }
+    }
+    let table = addition.as_ref().is_some_and(|a| a.has("table"));
+    if table || donor_name.starts_with("table-") {
         // A table-resolved entry: on the card under `noncombat`; the GM applies it.
         let found = addition.as_ref().and_then(|a| Some((a.get("name")?.as_str()?, a.get("table")?, a.get("note")?.as_str()?)));
         let Some((label, item, note)) = found else {
+            let want = donor_name.strip_prefix("table-").unwrap_or(donor_name);
             return Err(format!("no table-resolved Codex entry named {}", turn::python_repr(&json!(want))));
         };
         let name = card_name(&f.report)?;
         let card = card_mut(&mut f.report)?;
         let mut noncombat = J::Obj(pairs(card.get("noncombat")));
+        if !donor_name.starts_with("table-") && noncombat.has(label) {
+            return Err(format!("{name} already has a record named {label}"));
+        }
         noncombat.set(label, item.clone());
         card.set("noncombat", noncombat);
         f.table_notes.push(format!("{name}{note}"));
         return Ok(());
     }
     if let Some(a) = &addition {
-        if let (Some(label), Some(rule)) = (a.get("name").and_then(J::as_str), a.get("rule")) {
-            return add_rule(f, label, rule.clone(), a.get("casting").cloned());
+        if let Some(label) = a.get("name").and_then(J::as_str) {
+            let rule = if let Some(weapon) = a.get("weapon") {
+                Some(translated_weapon(f, label, weapon)?)
+            } else {
+                a.get("rule").cloned()
+            };
+            if let Some(rule) = rule {
+                add_rule(f, label, rule, a)?;
+                if let Some(source) = a.get("source").and_then(J::as_str) {
+                    f.translation_notes.push(source.to_string());
+                    f.left_out.extend(items(a.get("omitted")).iter().filter_map(J::as_str)
+                        .map(|gap| format!("{label}: {gap}")));
+                }
+                return Ok(());
+            }
         }
     }
     graft_codex(dir, f, donor_name)
@@ -527,6 +600,7 @@ struct Opening {
     no_dodge: BTreeSet<String>,
     left_out: Vec<String>,
     table_notes: Vec<String>,
+    translation_notes: Vec<String>,
 }
 
 fn refused(what: &str, why: &str) -> String {
@@ -545,6 +619,7 @@ fn build(dir: &Path, side_a: &[String], side_b: &[String], seed: i64, gap: i64) 
     let mut no_dodge = BTreeSet::new();
     let mut printed = String::new();
     let (mut left_out, mut table_notes) = (Vec::new(), Vec::new());
+    let mut translation_notes = Vec::new();
     for (team, side, x) in [("a", side_a, 0i64), ("b", side_b, gap)] {
         let mut row = 0i64;
         for spec in side {
@@ -576,6 +651,7 @@ fn build(dir: &Path, side_a: &[String], side_b: &[String], seed: i64, gap: i64) 
                 printed.push_str(&f.printed);
                 left_out.extend(f.left_out);
                 table_notes.extend(f.table_notes);
+                translation_notes.extend(f.translation_notes);
                 let mut report = f.report;
                 let mut actor = f.actor;
                 for (k, v) in f.notes {
@@ -643,7 +719,7 @@ fn build(dir: &Path, side_a: &[String], side_b: &[String], seed: i64, gap: i64) 
                 // The pit's adaptive policy (revision 2) for every fighter.
                 state.set("adaptive", J::Bool(true));
                 state.set("tactics_revision", J::int(2));
-                return Ok(Opening { printed, state, skipped, notes, no_dodge, left_out, table_notes });
+                return Ok(Opening { printed, state, skipped, notes, no_dodge, left_out, table_notes, translation_notes });
             }
             Err(start::Stop::Unsupported(why)) => return Err(refused("the native encounter start does not cover this roster", &why)),
             Err(start::Stop::Error(message)) => {
@@ -693,6 +769,7 @@ fn pit_opening(dir: &Path, seed: i64) -> Result<Opening, String> {
         no_dodge: BTreeSet::new(),
         left_out: Vec::new(),
         table_notes: Vec::new(),
+        translation_notes: Vec::new(),
     })
 }
 
@@ -2858,6 +2935,9 @@ fn notes(out: &mut String, opening: &Opening) {
         }
         seen
     };
+    for note in once(&opening.translation_notes) {
+        out.push_str(&format!("Translated source: {note}\n"));
+    }
     for note in once(&opening.table_notes) {
         out.push_str(&format!("GM applies at the table: {note}\n"));
     }

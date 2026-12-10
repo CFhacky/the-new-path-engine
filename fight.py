@@ -284,8 +284,10 @@ def _add_rule(report, label, rule, receipt):
     report["rules"] = {label: copy.deepcopy(rule), **report.get("rules", {})}
     pools = dict(card.get("pools") or {})
     declared_pools = (receipt or {}).get("pools", {})
+    for pool, spec in declared_pools.items():
+        pools.setdefault(pool, copy.deepcopy(spec))
     for pool in (rule.get("cost") or {}):
-        pools.setdefault(pool, copy.deepcopy(declared_pools.get(pool, {"max": 30, "reset": "day"})))
+        pools.setdefault(pool, {"max": 30, "reset": "day"})
     card["pools"] = pools
     casting = _casting(receipt)
     if casting:
@@ -876,7 +878,14 @@ def addition_records(names=None):
                 if row.get("table"):
                     out[name] = dict(record, table=row["table"], note=": " + row["note"])
                     continue
-                record["rule"] = row["rule"]
+                if row.get("weapon"):
+                    record["weapon"] = row["weapon"]["weapon"]
+                else:
+                    record["rule"] = row["rule"]
+                receipt = row.get("receipt") or {}
+                for field in ("source", "omitted", "pools"):
+                    if receipt.get(field):
+                        record[field] = receipt[field]
                 casting = _casting(row.get("receipt"))
                 if casting:
                     record["casting"] = casting

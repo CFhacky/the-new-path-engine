@@ -96,12 +96,22 @@ onto p. 38.
 
 In 3.5e these are permanent descriptive traits. In GURPS each is a
 zero-point feature. Fitting gear and adjudicating a disguise remain
-table decisions. The engine attaches the descriptive
-records through the existing noncombat card contract.
+table decisions. The engine attaches each rule definition through the
+existing noncombat card contract. It neither rolls the original
+appearance tables nor tracks separate acquisitions of a repeatable trait.
 `python fight.py hobgoblin+tr-extra-fingers-or-toes troll --seed 2`
 loads an example. The regression loads all eight at once and compares the
 Rust fight's attempts and dice tape with the same encounter without the
 traits.
+
+The independently checked chart spans in the primary `Tome_of_Corruption.md`
+extract have the following hashes. Hash the inclusive LF-joined span after trimming it.
+
+| Chart | Inclusive lines | SHA-256 |
+|---|---|---|
+| Bizarre Coloration | 3489–3533 | `0abf118c7d136c04c125f8a77daadc69817f35e4e6708e51d17cf08deb32e849` |
+| Brightly Patterned Skin | 3725–3756 | `412761f5165c9dade48d6f38a12ca89e199c229c6a52489c633546f7694015c6` |
+| Extra Fingers or Toes | 4404–4422 | `e38a2a42d2aedc1e569013a4861e6e6c14c1cab35a709a84016f0b9d919298d4` |
 
 ## 40K force fields and charge talents
 
