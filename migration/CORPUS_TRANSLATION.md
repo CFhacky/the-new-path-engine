@@ -460,11 +460,18 @@ Menacing and its bonuses to Intimidate and Torture. The checked 3.5e and
 GURPS values are +2 and +1. Stacking two Fear points replaces Menacing
 with Unsettling.
 
-Transparent Skin's retained fight used the opening d100 Willpower test
-and the repeated save that cleared the penalty on success. All-enemy first
-sight, sight-loss expiration, and target-system saves remain open.
-Crown of Flesh and Rearranged Face carry the full acquisition charts for
-GM resolution. Limb Transference retains its printed 36–44 gap.
+Transparent Skin tests the selected enemy's d100 Willpower on opening
+visual contact. Its next turn clears the penalty without a reroll if it
+has lost visual contact. Blindsight alone does not trigger the effect.
+All-enemy first sight, expiration between turn boundaries, and target-system
+saves remain open.
+Crown of Flesh and Rearranged Face resolve the original appearance charts
+from retained d10 faces, including each independent face feature and the
+conditional front-face roll. `mutation-rearranged-face=eye:2/7,nose:10`
+resolves the eye at front middle and the nose at the neck. The fight
+reports the result without a GM prompt when those faces are supplied.
+Limb Transference resolves declared body and destination pairs, retaining
+the printed 36–44 gap, roll 100, and unresolved odd-count rounding.
 
 ## Current queue coverage
 
@@ -472,7 +479,7 @@ These batches cover 89 of the 2,763 distinct saved keys, including seven
 Almanac weapon boons, four WFRP Fear mutations, and seven Fettered 40K
 powers. There are 2,674 keys outside these batches, including the two
 original partial drafts. Of the 89 source-bound entries in these batches,
-51 have an open mechanic recorded in their receipts. The other 38 have no
+49 have an open mechanic recorded in their receipts. The other 40 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
 The corpus coverage command reports `translated_partial` and includes
