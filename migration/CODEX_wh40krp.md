@@ -127,6 +127,39 @@ within reach produces ordinary +2 attacks. A 9-ft charge is rejected
 with the input checkpoint intact.
 [Behavior regression](../tests/test_berserk_charge.py)
 
+### Autosanguine, queue ranks 26–27
+
+The Dark Heresy and Rogue Trader talents use the same Tier 5 effect.
+An implanted character recovers ordinary injury at their lightly wounded
+rate, with two Damage recovered per day instead of one. The source
+describes the character's implants and has no characteristic minimum.
+
+In D&D 3.5e, double natural HP recovery. A night of rest restores two
+HP per character level and full bed rest restores four. The trait is
+permanent, extraordinary and personal. It costs no action or resource
+and uses no save or spell resistance. The normal roster turns do not
+restore HP from the talent. The next encounter handoff applies the
+higher rate to an explicit rest and carries the resulting injury record.
+[Dark Heresy core PDF p. 114](https://www.christophedia.com/Repository/DarkHeresy/Dark%20Heresy%201st%20Edition/Whitespace%20Dark%20Heresy%2040k.pdf#page=114)
+
+In GURPS 4e, Regeneration (Slow) costs 10 points and restores one HP
+per 12 hours in addition to ordinary healing. Both conversions restore
+ordinary HP up to maximum and leave persistent injury consequences in
+place.
+[GURPS Basic Set p. B80](https://www.pinpointcommercial.com/assets/pdf/GURPS%20-%204th%20Edition%20-%20Basic%20Set.pdf#page=82)
+
+| Rank | Source | Codex PDF page | Talent printed/PDF page | SHA-256 of the private Codex block |
+|---:|---|---:|---|---|
+| 26 | Dark Heresy core | 111 | 113 / 114 | `736c560424fe918cb84bc2293a75901623b01646f412d77f5ee235d471220afb` |
+| 27 | Rogue Trader core | 95 | 94 / 95 | `b1f52f1a553f73edf838731b6308cb28cf509f20a8bc9609b2a7c40eb43c07b2` |
+
+At level 4 and 10 HP, the source-qualified talents preserved 10 HP
+during a Rust roster turn and restored eight HP after an eight-hour
+night, against the control's four. A short rest preserved the same HP.
+Full bed rest restored sixteen. The same encounter handoff preserved
+the restored HP and original crippled hand in the next encounter.
+[Behavior regression](../tests/test_autosanguine.py)
+
 ### Blind Fighting, queue ranks 55–59
 
 These five Tier 5 entries preserve two readings of the printed effects.

@@ -342,6 +342,7 @@ MODS = {
     "charge_accuracy",
     "blind_fighting",
     "catfall",
+    "natural_healing_rate",
     "invisible",
     "trackless",
     "forgo_turn",

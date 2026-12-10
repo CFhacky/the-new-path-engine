@@ -139,6 +139,9 @@ def export(trace, initial, final, *, authority, encounter, field=None):
         )
         if unit.get("fate_spent", 0):
             entry["fate_spent"] = unit["fate_spent"]
+        rate = max((m["value"] for m in unit.get("mods", []) if m["stat"] == "natural_healing_rate"), default=1)
+        if rate > 1:
+            entry["natural_healing_rate"] = rate
         entry["spent"] = dict(
             external=external_spent(entry["resources"], before),
             encounter_local=local_spent(report, before, unit),
@@ -274,8 +277,11 @@ def resolved(record):
                     e["kept"] = True
         elif x["kind"] == "rest":
             injury = entry["injury"]
+            rate = a.integer(entry.get("natural_healing_rate", 1), 1)
+            # Natural healing is proportional to level. Apply the recovery
+            # rate to the HP calculation independently of the character sheet.
             injury["hp"] = character_state.natural_healing(
-                injury["hp"], injury["max_hp"], x["level"], x["hours"], x["bed"])
+                injury["hp"], injury["max_hp"], x["level"] * rate, x["hours"], x["bed"])
             injury["nonlethal"] = character_state.nonlethal_recovery(
                 injury["nonlethal"], x["level"], x["hours"])
             for name in x["restore"]:

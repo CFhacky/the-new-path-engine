@@ -532,5 +532,73 @@
    "The shared Fate balance is supplied by the fighter or scene. The talent grants zero extra points and uses the same spend operation as Fate-funded test rerolls."
   ],
   "omitted": []
+ },
+ "wh40krp_talent|Dark Heresy Core Rulebook|Autosanguine": {
+  "sha256": [
+   "736c560424fe918cb84bc2293a75901623b01646f412d77f5ee235d471220afb"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Autosanguine": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "natural_healing_rate",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.autosanguine.healing"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Regeneration (Slow)",
+   "points": 10,
+   "note": "Basic Set B80: restore 1 HP per 12 hours in addition to ordinary healing, to maximum HP. Persistent injury consequences remain."
+  },
+  "basis": [
+   "Dark Heresy Core Rulebook, printed p. 113 (PDF p. 114), indexed in the private Codex at PDF p. 111.",
+   "Tier 5 baseline, no printed characteristic prerequisite. The source describes established implants.",
+   "The source recovers at the lightly wounded rate and doubles its natural healing from one to two Damage per day.",
+   "3.5e PH p. 146: double natural HP regained. One HP per level after a night becomes two; a full day of bed rest restores four per level. No accelerated per-turn healing, no extra nonlethal recovery, no removal of persistent injury consequences.",
+   "GURPS Basic Set B80: Slow Regeneration at 10 points recovers one HP per 12 hours."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Rogue Trader Core Rulebook|Autosanguine": {
+  "sha256": [
+   "b1f52f1a553f73edf838731b6308cb28cf509f20a8bc9609b2a7c40eb43c07b2"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Autosanguine": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "natural_healing_rate",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.autosanguine.healing"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Regeneration (Slow)",
+   "points": 10,
+   "note": "Basic Set B80: restore 1 HP per 12 hours in addition to ordinary healing, to maximum HP. Persistent injury consequences remain."
+  },
+  "basis": [
+   "Rogue Trader Core Rulebook, printed p. 94 (PDF p. 95), indexed in the private Codex at PDF p. 95.",
+   "Tier 5 baseline, no printed characteristic prerequisite. The source describes established implants.",
+   "The source recovers at the lightly wounded rate and doubles its natural healing from one to two Damage per day.",
+   "3.5e PH p. 146: double natural HP regained. One HP per level after a night becomes two; a full day of bed rest restores four per level. No accelerated per-turn healing, no extra nonlethal recovery, no removal of persistent injury consequences.",
+   "GURPS Basic Set B80: Slow Regeneration at 10 points recovers one HP per 12 hours."
+  ],
+  "omitted": []
  }
 }
