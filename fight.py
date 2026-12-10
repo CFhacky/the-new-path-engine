@@ -415,7 +415,7 @@ def graft(report, donor_name):
                 row = dict(row, rule=translated.weapon_rule(row["weapon"], attack=best, strength_bonus=bonus))
             _add_rule(report, row["name"], row["rule"], row.get("receipt"))
             receipt = row.get("receipt") or {}
-            if receipt.get("source"):
+            if prefix == "tr-" and receipt.get("source"):
                 TRANSLATION_NOTES.append(receipt["source"])
                 LEFT_OUT.extend(f"{row['name']}: {gap}" for gap in receipt.get("omitted", ()))
             report["card"]["name"] = f"{report['card']['name']} with {row['name']}"
@@ -883,7 +883,8 @@ def addition_records(names=None):
                 else:
                     record["rule"] = row["rule"]
                 receipt = row.get("receipt") or {}
-                for field in ("source", "omitted", "pools"):
+                fields = ("source", "omitted", "pools") if prefix == "tr-" else ("pools",)
+                for field in fields:
                     if receipt.get(field):
                         record[field] = receipt[field]
                 casting = _casting(row.get("receipt"))

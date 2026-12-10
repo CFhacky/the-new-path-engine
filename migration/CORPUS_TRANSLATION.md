@@ -135,9 +135,16 @@ a legal charge from an ordinary attack and applies the penalty through
 the charger's next turn. Ground charges run in both runtimes. Flying
 charges remain open.
 
-The initial runtime tables in this integration cover 15 queue keys in
-addition to the two original drafts: eight descriptive mutations, five
-ground-charge talent versions, and two fields with verified encounter
-behavior. The original drafts and entries that still have open
+Blind Fighting reconciles five source editions at ranks 55–59. Melee
+training halves the chance of a miss from fog. The Black Crusade and Only
+War traits are melee only; the other three use the broader recorded
+reading of their source wording. The suite checks all five with a ranged
+attack under obscuring terrain and exercises the melee talent through a
+normal fight. See the [40K rules and receipts](CODEX_wh40krp.md).
+
+The runtime tables in this integration cover 20 queue keys in addition
+to the two original drafts: eight descriptive mutations, ten talent
+versions, and two fields with verified encounter behavior. The original
+drafts and entries that still have open
 mechanics remain open in the corpus. The rest of the queue remains
 unprocessed by these batches.
