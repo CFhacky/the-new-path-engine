@@ -22,7 +22,7 @@ class InfernalArrows(unittest.TestCase):
     def setUpClass(cls):
         os.environ.setdefault("NEW_PATH_KERNEL", str(kernel()))
 
-    def fixture(self, name, tape, *, bow_enhancement=1):
+    def fixture(self, name, tape, *, bow_enhancement=1, target_ac=10):
         key = translated.row_key("dnd5e_item", BOOK, name)
         source = dict(name=f"{BOOK}, {name}", sha256=translated.table()[key][1]["sha256"][0])
         archer = card("Archer", hp=45, initial_form="bow", forms={"bow": {"item": "Longbow"}},
@@ -32,7 +32,7 @@ class InfernalArrows(unittest.TestCase):
                                          bow_enhancement=bow_enhancement, pool="arrow"),
                       }})
         self.assertTrue(archer["ready"], archer["errors"])
-        bystanders = [card(name, hp=100, ac=10, defense=0, dodge=0, saves={"fort": fort})
+        bystanders = [card(name, hp=100, ac=target_ac if name == "Target" else 10, defense=0, dodge=0, saves={"fort": fort})
                       for name, fort in (("Target", 0), ("Ally", 15), ("Far", 0))]
         actors = [dict(id=name, team=team, position=[distance, 0, 0]) for name, team, distance in
                   (("Archer", "a", 0), ("Target", "b", 30), ("Ally", "a", 40), ("Far", "b", 45))]
@@ -78,9 +78,9 @@ class InfernalArrows(unittest.TestCase):
     def test_miss_spends_the_arrow_without_rolling_the_payload(self):
         for name in ("Arrow of Hellfire", "Arrow of Detonation"):
             with self.subTest(name=name):
-                state = self.fixture(name, [[20, 1]])
+                state = self.fixture(name, [[20, 11]], target_ac=50)
                 after, log = self.both(state)
-                self.assertEqual(log["dice"], [[20, 1]])
+                self.assertEqual(log["dice"], [[20, 11]])
                 self.assertEqual([x["native"]["hp"] for x in after["units"]], [45, 100, 100, 100])
                 self.assertEqual(after["units"][0]["left"]["arrow"], 0)
                 for _ in range(3):
