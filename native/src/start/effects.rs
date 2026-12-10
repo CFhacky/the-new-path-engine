@@ -35,7 +35,7 @@ const DR_PROPERTIES: [&str; 12] = [
 fn extra(op: &str) -> &'static [&'static str] {
     match op {
         "summon" => &["duration", "count", "concentration"],
-        "weapon_boon" => &["kind", "value", "rounds", "level", "concentration", "hit_effect"],
+        "weapon_boon" => &["kind", "value", "rounds", "level", "concentration", "hit_effect", "mind_affecting"],
         "area" => &["radius", "rounds", "center", "effects", "tags", "max_range", "pulse", "enter", "drift", "seek"],
         "dot" => &["value", "kind", "rounds", "now", "saved_rounds", "ends", "group"],
         "entangle" => &["rounds", "escape", "anchored", "grapple", "pulse", "partial", "group"],

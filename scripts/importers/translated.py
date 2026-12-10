@@ -106,7 +106,7 @@ def validate_rule(rule, pools):
         abilities.validate_effect(e, set(pools) | set(rule.get("cost", {})))
 
 
-def boon_rule(entry, *, spell_level, cost, concentration):
+def boon_rule(entry, *, spell_level, cost, concentration=None):
     spec = entry["boon"]
     required = {"level", "damage_type", "die"}
     if not required <= set(spec) <= required | {"hit_effect"}:
@@ -120,16 +120,22 @@ def boon_rule(entry, *, spell_level, cost, concentration):
     dice = 1 + (spell_level - base) // 2
     if spec["die"] not in (6, 8):
         raise ValueError("invalid weapon boon die")
-    effect = dict(op="weapon_boon", kind=spec["damage_type"], value=f"{dice}d{spec['die']}",
-                  rounds=10, level=spell_level, concentration=concentration)
+    kind = spec["damage_type"]
+    fixed_duration = kind in ("fire", "cold", "electricity")
+    if not fixed_duration and concentration is None:
+        raise ValueError("this weapon boon needs the caster's Concentration bonus")
+    effect = dict(op="weapon_boon", kind=kind, value=f"{dice}d{spec['die']}",
+                  rounds=10, level=spell_level, concentration=None if fixed_duration else concentration)
+    if kind == "psychic":
+        effect["mind_affecting"] = True
     if "hit_effect" in spec:
         effect["hit_effect"] = spec["hit_effect"]
-    rule = dict(time="swift", manual=True, verbal=True, cost=dict(cost), effects=[effect])
+    rule = dict(time="main", manual=True, verbal=True, cost=dict(cost), effects=[effect])
     validate_rule(rule, {})
     return rule
 
 
-def compile_boon(name, *, book, spell_level, cost, concentration):
+def compile_boon(name, *, book, spell_level, cost, concentration=None):
     key = row_key("dnd5e_spell", book, name)
     if not valid(key) or table()[key][1]["kind"] != "weapon_boon" or not source_matches(key):
         raise ValueError(f"unavailable source-bound weapon boon {name}")

@@ -519,7 +519,8 @@ class Turn(a.Turn):
             if record["state"] == "casting" or self.held(key):
                 self.d[self.ids.index(record["by"])].watch = []
         for i, unit in enumerate(self.u):
-            if unit.get("weapon_boon", {}).get("until", 0) > self.round:
+            boon = unit.get("weapon_boon", {})
+            if boon.get("until", 0) > self.round and boon.get("concentration") is not None:
                 self.d[i].watch = []
 
     def weapon_boon_rider(self, i, rule, effect):
@@ -532,7 +533,7 @@ class Turn(a.Turn):
                 or any(forms[form].get("item") != item for form in rule["forms"])
                 or any(key in effect for key in ("spell", "touch", "damage_kind", "check_bonus"))):
             return None
-        return {k: boon[k] for k in ("kind", "value", "hit_effect") if k in boon}
+        return {k: boon[k] for k in ("kind", "value", "hit_effect", "mind_affecting") if k in boon}
 
     def weapon_boon_contact(self, i, j, effect):
         """A Thunder Boon hit displaces its target along the incoming ground line."""
@@ -609,9 +610,9 @@ class Turn(a.Turn):
             reason = None
             if self.round >= boon["until"]:
                 reason = "duration"
-            elif not self.alive(i) or self.helpless(i):
+            elif boon["concentration"] is not None and (not self.alive(i) or self.helpless(i)):
                 reason = "incapacitated"
-            else:
+            elif boon["concentration"] is not None:
                 for damage in getattr(self.d[i], "watch", []):
                     dc = 10 + damage + boon["level"]
                     skill_mod = self.skill_mod(i, "concentration")
@@ -2640,9 +2641,11 @@ class Turn(a.Turn):
             self.u[i]["weapon_boon"] = dict(item=item, rule=name, until=self.round + e["rounds"],
                                            kind=e["kind"], value=e["value"], level=e["level"],
                                            concentration=e["concentration"])
-            if "hit_effect" in e:
-                self.u[i]["weapon_boon"]["hit_effect"] = e["hit_effect"]
-            self.d[i].watch = []
+            for label in ("hit_effect", "mind_affecting"):
+                if label in e:
+                    self.u[i]["weapon_boon"][label] = e[label]
+            if e["concentration"] is not None:
+                self.d[i].watch = []
             self.events.append(dict(actor=i, weapon_boon=name, item=item, kind=e["kind"], value=e["value"]))
             return
         if e["op"] == "summon":

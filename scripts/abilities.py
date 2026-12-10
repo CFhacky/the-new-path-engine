@@ -1156,7 +1156,7 @@ def target_matches(card, m):
         not by_alignment
         or any(x in m["alignments"] for x in alignment_components(card.get("alignment") or "")))
 EXTRA = {
-    "weapon_boon": {"kind", "value", "rounds", "level", "concentration", "hit_effect"},
+    "weapon_boon": {"kind", "value", "rounds", "level", "concentration", "hit_effect", "mind_affecting"},
     "summon": {"duration", "count", "concentration"},
     "area": {"radius", "rounds", "center", "effects", "tags", "max_range", "pulse", "enter", "drift",
              "seek"},
@@ -1891,14 +1891,16 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
         require(direct_cast and depth == 0, "a weapon boon must be cast directly")
         required = {"op", "kind", "value", "rounds", "level", "concentration"}
         secondary = {"sonic": "push_5", "negative": "max_hp_loss"}
-        require(required <= set(e) <= required | {"hit_effect"}
+        require(required <= set(e) <= required | {"hit_effect", "mind_affecting"}
                 and e["kind"] in ("fire", "cold", "electricity", "force", "negative", "psychic", "sonic")
                 and re.fullmatch(r"[1-5]d[68]", e["value"]) is not None
+                and ("mind_affecting" not in e or e["kind"] == "psychic" and e["mind_affecting"] is True)
                 and ("hit_effect" not in e or e["kind"] in secondary and secondary[e["kind"]] == e["hit_effect"]),
                 "invalid typed weapon boon")
         integer(e["rounds"], 1, 10)
         integer(e["level"], 1, 9)
-        integer(e["concentration"])
+        if e["concentration"] is not None or e["kind"] not in ("fire", "cold", "electricity"):
+            integer(e["concentration"])
     if "reflect_tag" in e:
         require(
             e["reflect_tag"] in ("charm", "fear", "command")
@@ -5308,6 +5310,11 @@ class Turn:
                     kind = part["kind"]
                     raw = max(0, roll(part["value"]) - int(beyond_close and part is (e.get("riders") or [None])[0]))
                     resistance = self.resistance(j, kind)
+                    if part.get("mind_affecting") and (
+                        "mind_affecting" in self.c[j].get("effect_immunities", ())
+                        or self.c[j].get("type", {}).get("type") in ("undead", "construct", "ooze", "plant", "vermin")
+                    ):
+                        resistance = "immune"
                     if (
                         kind == "electricity"
                         and resistance == "immune"
