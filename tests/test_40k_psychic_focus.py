@@ -10,7 +10,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "scripts"), str(ROOT / "tests")]
 
 import fight
 from native_gate import NATIVE, kernel
-from scripts.importers import translated
+from scripts.importers import codex_wh40krp, translated
 from test_characters import card
 
 
@@ -27,7 +27,8 @@ class PsychicFocus(unittest.TestCase):
     def setUpClass(cls):
         os.environ.setdefault("NEW_PATH_KERNEL", str(kernel()))
 
-    def fixture(self, name, book, rating, tape, *, armour=5, toughness=45, gap=30, fatigue=0):
+    def fixture(self, name, book, rating, tape, *, armour=5, toughness=45, gap=30, fatigue=0, source_target=None,
+                agility=None):
         caster = card("Psyker", hp=60, characteristics={"wp": 55}, abilities={
             "Cast": {"translated_focus": name, "book": book, "params": {"psy_rating": rating}},
         })
@@ -36,9 +37,15 @@ class PsychicFocus(unittest.TestCase):
         suit = {"points": armour}
         if isinstance(armour, dict):
             suit["table"] = "40k"
-        guard, _ = fight.sheet("hobgoblin", {})
-        guard["card"].update(hp=100, max_hp=100, characteristics={"t": toughness},
-                             dr=expected + 3, armour=suit)
+        if source_target is None:
+            guard, _ = fight.sheet("hobgoblin", {})
+            guard["card"].update(hp=100, max_hp=100, characteristics={"t": toughness},
+                                 dr=expected + 3, armour=suit)
+            if agility is not None:
+                guard["card"]["characteristics"].update(ag=agility, s=50)
+        else:
+            guard, _ = codex_wh40krp.creature_report(source_target, reviewed=True)
+            self.assertTrue(guard["ready"], guard["errors"])
         actors = [dict(id="Psyker", team="a", position=[0, 0, 0]),
                   dict(id="Guard", team="b", position=[gap, 0, 0])]
         state = fight.r.start([caster, guard], actors, 0, scoped=True)
@@ -80,8 +87,37 @@ class PsychicFocus(unittest.TestCase):
         final, log = self.both(state)
         _, [hit] = self.observed(log)
         self.assertEqual((hit["focus_hit"], hit["kind"], hit["pen"], hit["points"], hit["dr"]), (21, "energy", 9, 0, 3))
+        self.assertTrue(hit["felling_unresolved"])
         self.assertEqual(final["units"][1]["native"]["hp"], 82)
         self.assertEqual(log["dice"], tape)
+
+    def test_felling_is_capped_and_only_removes_sourced_unnatural_toughness(self):
+        tape = [[100, 31]] + [[10, n] for n in range(1, 7)]
+        cases = (("flayed one", 14, 4, 3, 5, 16), ("apostate paragon", 12, 1, 1, 4, 17))
+        for name, record_dr, unnatural, removed, other_dr, damage in cases:
+            with self.subTest(name=name):
+                state = self.fixture("Bolt of Change", BC, 5, tape,
+                                     source_target="wh40krp_adversary|black crusade core rulebook|" + name)
+                card = state["sheets"][1]["card"]
+                trait = card["unnatural_toughness"]
+                self.assertEqual((card["dr"], trait["bonus"], trait["source"]), (record_dr, unnatural, card["source"]))
+                original = state["units"][1]["native"]["hp"]
+                final, log = self.both(state)
+                _, [hit] = self.observed(log)
+                self.assertEqual((hit["felling"], hit["unnatural_toughness_reduced"], hit["dr"]), (3, removed, other_dr))
+                self.assertEqual(final["units"][1]["native"]["hp"], original - damage)
+                self.assertEqual(final["sheets"][1]["card"]["dr"], record_dr)
+                self.assertEqual(final["units"][1]["native"]["dr"], record_dr)
+
+    def test_old_focus_packet_still_replays_with_unmodified_soak(self):
+        tape = [[100, 31]] + [[10, n] for n in range(1, 7)]
+        state = self.fixture("Bolt of Change", BC, 5, tape,
+                             source_target="wh40krp_adversary|black crusade core rulebook|flayed one")
+        packet = state["sheets"][0]["rules"]["Cast"]["effects"][0]["effects"][0]
+        del packet["ffg_hit"]["felling"]
+        trace, final, initial = fight.combat_log.record(state, lambda *_: [CAST], limit=1, retained=True)
+        self.assertEqual(final["units"][1]["native"]["hp"], state["units"][1]["native"]["hp"] - 13)
+        self.assertFalse(fight.combat_log.replay(trace, initial)["diverged"])
 
     def test_crush_only_hits_after_opposed_toughness_and_targets_body_ap(self):
         suit = dict(head=13, arms=9, body=5, legs=11)
@@ -91,12 +127,55 @@ class PsychicFocus(unittest.TestCase):
         self.assertEqual((check["opposed_target_number"], check["winner"]), (45, 0))
         self.assertEqual((hit["location"], hit["points"], hit["dr"]), ("body", 3, 6))
         self.assertEqual(final["units"][1]["native"]["hp"], 94)
+        self.assertTrue(any(e.get("result") == "missing Agility" for e in log["events"]))
         lost = self.fixture("Crush", OW, 5, [[100, 50], [100, 10]], armour=suit)
         final, log = self.both(lost)
         check, hits = self.observed(log)
         self.assertEqual(check["winner"], 1)
         self.assertEqual(hits, [])
         self.assertEqual(final["units"][1]["native"]["hp"], 100)
+        self.assertFalse(any(e.get("kind") == "snare_initial" for e in log["events"]))
+
+    def test_crush_snare_uses_failed_agility_and_exclusive_choice_to_escape(self):
+        tape = [[100, 20], [100, 49], [10, 2], [10, 4], [100, 38]]
+        source = "wh40krp_adversary|only war enemies of the imperium|chaos space marine"
+        state = self.fixture("Crush", OW, 5, tape, source_target=source)
+        stats = state["sheets"][1]["card"]["characteristics"]
+        self.assertEqual((stats["t"], stats["ag"], stats["s"]), (48, 45, 51))
+        snared, log = self.both(state)
+        self.assertEqual(snared["units"][1]["snare"], 1)
+        check = next(e for e in log["events"] if e.get("kind") == "snare_initial")
+        self.assertEqual((check["target_number"], check["roll"], check["result"]), (35, 38, "failure"))
+        self.assertTrue(fight.r.Turn(copy.deepcopy(snared)).helpless(1))
+        for step in (fight.r.step, fight.kernel_bridge.default_step):
+            with self.assertRaisesRegex(ValueError, "Snare allows only an escape attempt"):
+                step(copy.deepcopy(snared), {"move": 5, "escape_snare": "s"})
+        snared["tape"] += [[100, 38], [100, 38]]
+        still_snared, log = self.both(snared, {"escape_snare": "ag"})
+        check = next(e for e in log["events"] if e.get("kind") == "snare_escape")
+        self.assertEqual((check["test"], check["target_number"], check["result"]), ("ag", 35, "failure"))
+        self.assertEqual(still_snared["units"][1]["snare"], 1)
+        turn, _ = self.both(still_snared, {"main": "pass", "swift": "pass"})
+        released, log = self.both(turn, {"escape_snare": "s"})
+        check = next(e for e in log["events"] if e.get("kind") == "snare_escape")
+        self.assertEqual((check["test"], check["target_number"], check["result"]), ("s", 41, "success"))
+        self.assertNotIn("snare", released["units"][1])
+        self.assertFalse(fight.r.Turn(copy.deepcopy(released)).helpless(1))
+        self.assertEqual(released["actors"][1]["position"], [30, 0, 0])
+        state["tape"] += [[100, 38], [100, 38]]
+        plans = (CAST, {"escape_snare": "ag"}, {"main": "pass", "swift": "pass"}, {"escape_snare": "s"})
+        trace, final, initial = fight.combat_log.record(
+            state, lambda view, *_: [plans[view["index"]]], limit=4, retained=True)
+        self.assertNotIn("snare", final["units"][1])
+        self.assertFalse(fight.combat_log.replay(trace, initial)["diverged"])
+
+    def test_crush_snare_zero_rank_still_requires_its_initial_agility_test(self):
+        state = self.fixture("Crush", OW, 2, [[100, 20], [100, 47], [10, 2], [10, 4], [100, 40]],
+                             agility=40)
+        final, log = self.both(state)
+        check = next(e for e in log["events"] if e.get("kind") == "snare_initial")
+        self.assertEqual((check["snare"], check["target_number"], check["result"]), (0, 40, "success"))
+        self.assertNotIn("snare", final["units"][1])
 
     def test_doom_barrage_caps_hits_and_navis_uses_current_fatigue_for_pen(self):
         packet = [[10, 2], [10, 4]]

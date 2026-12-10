@@ -1502,7 +1502,7 @@ def grappled(u):
 def immobile(u):
     """Held in a grapple, or anchored or grappled by an effect (Turn.entangle)."""
     r = u.get("entangled") or {}
-    return "held_by" in u or bool(r.get("anchored") or "grapple" in r)
+    return "snare" in u or "held_by" in u or bool(r.get("anchored") or "grapple" in r)
 
 
 # GURPS resisted spells (quick_contest): the caster's spell skill against the
@@ -2016,11 +2016,15 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
         require(isinstance(e.get("kind"), str), "energy requires a type")
         if "ffg_hit" in e:
             hit = e["ffg_hit"]
-            require(isinstance(hit, dict) and {"pen", "location"} <= set(hit) <= {"pen", "location", "fatigue_pen", "knockback"}
+            require(isinstance(hit, dict) and {"pen", "location"} <= set(hit) <= {"pen", "location", "fatigue_pen", "knockback", "felling", "snare"}
                     and hit["location"] in ("body", "rolled") and type(hit.get("fatigue_pen", False)) is bool
                     and e.get("target") == "other" and e["kind"] in ("impact", "energy", "rending"),
                     "invalid 40K focus hit")
             integer(hit["pen"], 0)
+            if "felling" in hit:
+                integer(hit["felling"], 0)
+            if "snare" in hit:
+                integer(hit["snare"], 0, 10000)
             if "knockback" in hit:
                 move = hit["knockback"]
                 require(e["kind"] == "impact" and isinstance(move, dict)
@@ -2767,6 +2771,18 @@ def validate(report):
             validate_armour(c)
         except (ValueError, KeyError, TypeError) as exc:
             errors.append("armour: " + str(exc))
+    if "unnatural_toughness" in c:
+        trait = c["unnatural_toughness"]
+        armour = c.get("armour")
+        points = armour.get("points", 0) if isinstance(armour, dict) else 0
+        body = points["body"] if isinstance(points, dict) and "body" in points else points
+        try:
+            require(isinstance(trait, dict) and set(trait) == {"bonus", "source"}
+                    and isinstance(trait["source"], str) and bool(trait["source"].strip()),
+                    "Unnatural Toughness needs a sourced contribution to DR")
+            integer(trait["bonus"], 0, c.get("dr", 0) - body)
+        except (ValueError, TypeError) as exc:
+            errors.append("Unnatural Toughness: " + str(exc))
     if "alignment" in c:
         validate_alignment(c["alignment"])
     if "dr_bypass" in c:
@@ -3424,8 +3440,9 @@ class Turn:
         pen = hit["pen"] + (self.u[j].get("fatigue", 0) if hit.get("fatigue_pen") else 0)
         event = dict(actor=i, target=j, focus_hit=value, pen=pen, kind=effect["kind"])
         armour = self.c[j].get("armour")
+        ap = reference = 0
         if armour is None:
-            event.update(dr=standing, **({"armour_unresolved": True} if standing else {"points": 0}))
+            event.update({"armour_unresolved": True} if standing else {"points": 0})
         else:
             points = armour["points"]
             face = None
@@ -3436,14 +3453,24 @@ class Turn:
                     face = self.die(100)
             location, ap, reference = f.location_armour(
                 points, armour.get("table"), face, pen, False, bool(armour.get("primitive")))
-            standing = max(0, standing - reference) + ap
-            event.update(points=ap, dr=standing)
+            event["points"] = ap
             if face is not None:
                 event.update(location=location, location_d100=face)
             elif hit["location"] == "body":
                 event["location"] = "body"
+        other = max(0, standing - reference)
+        if "felling" in hit:
+            event["felling"] = hit["felling"]
+            trait = self.c[j].get("unnatural_toughness")
+            if trait is None:
+                event["felling_unresolved"] = True
+            else:
+                reduction = min(hit["felling"], trait["bonus"], other)
+                other -= reduction
+                event["unnatural_toughness_reduced"] = reduction
+        event["dr"] = other + ap
         self.events.append(event)
-        return standing
+        return event["dr"]
 
     def telekinetic_knockback(self, i, j, spec):
         raise ValueError("telekinetic knockback requires the spatial roster")
@@ -3528,10 +3555,11 @@ class Turn:
         """No actions: helpless, or dazed (DAZED above)."""
         return self.helpless(i) or self.mod(i, "dazed") > 0
 
-    def helpless(self, i):
+    def helpless(self, i, *, ignoring_snare=False):
         """Turn suppression that also takes the defenses (evasion)."""
         return (self.d[i].incapacitated or self.mod(i, "skip") > 0
-                or self.d[i].nonlethal_condition() == "unconscious")
+                or self.d[i].nonlethal_condition() == "unconscious"
+                or (not ignoring_snare and "snare" in self.u[i]))
 
     def learned_against(self, i, j, dream):
         return dream.get("engaged") and dream.get("learned")
@@ -4494,6 +4522,8 @@ class Turn:
         self.events.append(dict(actor=i, target=j, effect=op, value=value))
         if op == "energy" and "knockback" in e.get("ffg_hit", {}):
             self.telekinetic_knockback(i, j, e["ffg_hit"]["knockback"])
+        if op == "energy" and "snare" in e.get("ffg_hit", {}) and self.present(j) and d.hp > 0 and not u["conceded"]:
+            self.snare(i, j, e["ffg_hit"]["snare"])
 
     def afflict(self, i, j, e, saved):
         """Damage over time on j. A successful save negates it, or leaves
@@ -4813,6 +4843,25 @@ class Turn:
         event[prefix + "result"] = "success" if success else "failure"
         event[prefix + "degrees"] = degrees
         return success, degrees, target, face
+
+    def snare(self, i, j, rating):
+        scores = self.c[j].get("characteristics", {})
+        event = dict(actor=i, tester=j, test="ag", kind="snare_initial", snare=rating)
+        if "ag" not in scores:
+            event["result"] = "missing Agility"
+        else:
+            success, _, _, _ = self.d100_roll(j, "ag", "snare_initial", -10 * rating, "tens", event)
+            if not success:
+                self.u[j]["snare"] = max(rating, self.u[j].get("snare", 0))
+        self.events.append(event)
+
+    def snare_escape(self, i, choice):
+        rating = self.u[i]["snare"]
+        event = dict(actor=i, tester=i, test=choice, kind="snare_escape", snare=rating, time="main")
+        success, _, _, _ = self.d100_roll(i, choice, "snare_escape", -10 * rating, "tens", event)
+        self.events.append(event)
+        if success:
+            del self.u[i]["snare"]
 
     def d100_test(self, i, j, e):
         """A d100 test by j (D100_TEST); outcomes act from i."""
@@ -5692,6 +5741,19 @@ class Turn:
         u = self.u[i]
         actor = self.d[i]
         require(not self.done(), "encounter already over")
+        if "escape_snare" in plan or "snare" in u:
+            require("snare" in u, "no Snare to escape")
+            require(all(k == "escape_snare" or (k in ("main", "swift") and v == "pass") for k, v in plan.items()),
+                    "Snare allows only an escape attempt")
+            scores = self.c[i].get("characteristics", {})
+            choice = plan.get("escape_snare")
+            if "escape_snare" in plan:
+                require(choice in ("s", "ag") and choice in scores,
+                        "Snare escape needs declared Strength or Agility")
+            elif plan.get("main") != "pass":
+                choice = max((k for k in ("s", "ag") if k in scores), key=lambda k: self.characteristic(i, k), default=None)
+        else:
+            choice = None
         if "purge_group" in plan:
             name = plan.get("main")
             rule = self.rules[i].get(name, {}) if isinstance(name, str) else {}
@@ -5753,9 +5815,13 @@ class Turn:
             for k, n in zip(owned, upkeep["pools"]):
                 u["left"][k] = n
             recharge_rolls(i, self.rules[i], u, self.events)
-            skipped = actor.begin_own_turn() or self.disabled(i) or bool(self.mod(i, "forgo_turn"))
+            cannot_act = (actor.begin_own_turn() or self.helpless(i, ignoring_snare=True)
+                          or self.mod(i, "dazed") > 0 or bool(self.mod(i, "forgo_turn")))
+            skipped = cannot_act or "snare" in u
             if skipped and self.s.get("trace_choices"):
                 causes = ["incapacitated"] if actor.incapacitated else []
+                if "snare" in u:
+                    causes.append("snare")
                 causes.extend(
                     m["group"]
                     for m in u["mods"]
@@ -5808,7 +5874,9 @@ class Turn:
                     self.effect(i, hold["pulse"])
             self.dot_tick(i)
             self.retest_tick(i)
-            if not skipped and not self.done():
+            if choice and not cannot_act and "snare" in u and not self.done():
+                self.snare_escape(i, choice)
+            if not skipped and not self.done() and "snare" not in u:
                 spent_main = self.prepare_action(plan)
                 desired = plan.get("form", self.form(i).get("auto"))
                 if "form" not in plan and actor.hp > self.form(i).get("switch_hp", actor.max_hp):
@@ -5873,7 +5941,7 @@ class Turn:
 def step(state, plan=None):
     """Transactional. A rejected declaration leaves the input checkpoint intact."""
     require(
-        not set(plan or {}) - {"swift", "main", "form", "power_attack", "expertise", "purge_group"},
+        not set(plan or {}) - {"swift", "main", "form", "power_attack", "expertise", "purge_group", "escape_snare"},
         "unknown action window",
     )
     new = deepcopy(state)

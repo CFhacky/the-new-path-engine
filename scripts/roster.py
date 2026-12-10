@@ -2418,6 +2418,7 @@ class Turn(a.Turn):
                 "accelerated_tumble",
                 "drop_item",
                 "note_scent",
+                "escape_snare",
             },
             "unknown declaration",
         )

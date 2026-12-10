@@ -448,13 +448,25 @@ def graft_mutation(report, donor_name, *, actor=None, base_fighter=None):
         if movement is not None:
             from importers.codex_warhammer_other_lib.statblock import speed_ft
 
-            base_m = codex_warhammer_other.retained_movement(base_fighter)
-            if actor is None or base_m is None:
-                raise SystemExit(f"{name} needs a source-pinned WFRP fighter Movement characteristic")
-            prior = sum(r["fields"].get("movement_increase", 0) for r in held.values()
-                        if r["family"] == "wfrp_mutation")
-            before_m = base_m + prior
-            if actor.get("speed") != speed_ft(before_m):
+            gurps_move = card.get("system") == "gurps4"
+            if gurps_move:
+                previous_fear = sum(int(matched[1]) for label in card.get("abilities", {})
+                                    if (matched := wfrp.FEAR_LABEL.match(label)))
+                if previous_fear + fear >= 2:
+                    raise SystemExit(f"{name} still needs GURPS Unsettling combat resistance")
+                if actor is None or (before_m := card.get("basic_move")) is None:
+                    raise SystemExit(f"{name} needs the GURPS sheet's Basic Move")
+                speed_before = 3 * before_m
+                record["fields"]["movement_system"] = "gurps4"
+            else:
+                base_m = codex_warhammer_other.retained_movement(base_fighter)
+                if actor is None or base_m is None:
+                    raise SystemExit(f"{name} needs a source-pinned WFRP fighter Movement characteristic")
+                prior = sum(r["fields"].get("movement_increase", 0) for r in held.values()
+                            if r["family"] == "wfrp_mutation")
+                before_m = base_m + prior
+                speed_before = speed_ft(before_m)
+            if actor.get("speed") != speed_before:
                 raise SystemExit(f"{name} cannot reconcile the fighter's current ground speed")
             after_m = before_m + movement
             record["fields"].update(movement_before=before_m, movement_after=after_m)
@@ -477,7 +489,11 @@ def graft_mutation(report, donor_name, *, actor=None, base_fighter=None):
             label = f"{name} ({number})"
         card.setdefault("noncombat", {})[label] = record
         if movement is not None:
-            actor["speed"] = speed_ft(after_m)
+            if gurps_move:
+                card["basic_move"] = after_m
+                actor["speed"] = 3 * after_m
+            else:
+                actor["speed"] = speed_ft(after_m)
         note_translation(name, source)
     else:
         LEFT_OUT.extend(f"{rows[0]['name']}: {x}" for x in receipt.get("omitted", []))
@@ -615,10 +631,17 @@ def sheet(name, pit_cards):
         path = Path(name)
         if not path.is_file():
             raise SystemExit(f"no sheet file {name}")
-        report = characters.compile_files([path])
+        source, stamp = characters.sheets.read(path)
+        if "sources" in source:
+            report = characters.load(path)
+            report["inputs"] = [stamp]
+        else:
+            report = characters.compile_files([path])
         if report.get("errors"):
             raise SystemExit(f"{name}: " + "; ".join(map(str, report["errors"])))
-        return report, {}
+        card = report["card"]
+        move = card.get("basic_move") if card.get("system") == "gurps4" else None
+        return report, {} if move is None else {"speed": 3 * move}
     found = d35e_lookup(name)
     if found:
         report, actor, notes = d35e_sheet(*found)
@@ -1193,7 +1216,7 @@ def main(argv=None):
     if args.list or not args.fighters:
         print(list_text(), end="")
         return 0
-    side_a, side_b = teams([x if x.endswith(".json") else x.lower() for x in args.fighters])
+    side_a, side_b = teams([x if x.partition("+")[0].endswith(".json") else x.lower() for x in args.fighters])
     title = " and ".join(side_a) + " vs " + " and ".join(side_b)
     if args.count == 1:
         trace, final, skipped, engine = run(side_a, side_b, args.seed, args.python, gap=args.gap)

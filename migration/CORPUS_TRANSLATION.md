@@ -250,6 +250,35 @@ reduces Armour 7 to 1, leaves 3 other DR and deals 8 per packet. Bolt of
 Change at effective PR 3 rolls six calibrated dice. The retained test lands
 21 raw damage, reduces Armour 5 to zero and applies 18 after other DR.
 
+Black Crusade Core printed p. 149 (PDF p. 150) caps Felling at the target's
+Unnatural Toughness contribution for the current hit. Bolt of Change uses
+effective Psy Rating for this cap. The source-backed Flayed One card
+(printed p. 369, PDF p. 370) has T 45, Unnatural Toughness (4), and AP 6.
+At effective PR 3, Pen 9 removes all 6 AP, Felling removes 3 of the 4
+Unnatural Toughness points, and the remaining 5 soak reduces a 21-point
+hit to 16. The Apostate Paragon's single Unnatural Toughness point caps
+that same Felling at 1. Older cards without the trait breakdown retain
+their standing soak and report the missing Felling input. Saved packets
+without Felling still replay with their original soak. The source's separate
+psychic bypass of Daemonic Toughness (printed p. 140, PDF p. 141), temporary
+Unnatural Toughness modifiers, and living-target Corruption remain open.
+
+Only War Crush applies Snare rated half effective Psy Rating rounded down
+after the foe fails its opposed Toughness test (printed p. 234, PDF p. 235).
+Only War's Snare rule (printed p. 173, PDF p. 174) then gives the foe an
+Agility test at −10 per rank. On failure, the foe cannot move or take
+ordinary actions and is helpless for the engine's active defense windows.
+On its own turn it can declare `escape_snare: s` or `escape_snare: ag`.
+That Strength or Agility check uses the same penalty. The default turn
+tries the higher known score. Successful escape frees it for subsequent
+turns. The Chaos Space Marine from *Enemies of the Imperium*, p. 116,
+has Agility 45 and Strength 51. At effective PR 3, the same roll of 38
+fails against Agility 35 and succeeds against Strength 41. Targets with no
+percentile Agility record keep their damage and
+produce a missing-input event. The Only War melee rule for helpless
+targets (printed p. 253, PDF p. 254), independently overlapping snares,
+and GURPS Snare remain open.
+
 Assail and the two Force Bolt editions now resolve knockback at 3, 4, and
 3 Degrees of Success respectively. A qualifying hit rolls 1d5 metres,
 moves the target away from the attacker along the clear ground line, and
@@ -483,14 +512,43 @@ existing conversion table. A bandit goes from M4 and 30 ft to M5 and
 40 ft. A second acquisition of Fast gives M6 and 45 ft. Tests reject
 movement past the resulting limit and verify that changes to Movement
 preserve each entry's Fear rating and acquisition limits.
-GURPS records +1 Basic Move [5] as an adjudicated equivalent. Its combat
-binding and Animalistic Legs' alternate acquisition roll remain open.
+GURPS records +1 Basic Move [5] as an adjudicated equivalent. Fast and
+Long Legs now apply it to the unencumbered ground movement of a compiled
+`gurps4` sheet with an explicit `basic_move`. A Basic Move 5 sheet goes
+from 15 to 18 ft. Taking a path to the compiled `.json` through the normal
+fight command also works for the GURPS Focus conversions. GURPS encumbrance
+recalculation and Animalistic Legs' target-system Fear and alternate
+acquisition roll remain open.
+
+## Planescape named weapon variants
+
+The first [Other Editions receipts](../scripts/importers/data/translated/planescape-named-weapons.json)
+cover Shiere (rank 4) and the Lesser and Noble Salamanders (ranks 21–22).
+The source entries specify weapon-dependent attacks, and the tested
+variants choose documented equipment. Descending AC and THAC0 use
+the existing AD&D intake thresholds. Hit points use the named average
+d8 fixture, and weapon dice use the 2e table for a small or medium target.
+
+| Entry | Source page | Tested variant | AC / HP / move |
+|---|---:|---|---|
+| Shiere | Appendix II 35 | +3 longsword, two attacks at +10 with 1d8+9 | 24 / 48 / 40 ft |
+| Lesser Salamander | Appendix III 92 | Iron spear at +1 for 1d6, plus 2 fire on contact | 12 / 11 / 30 ft |
+| Noble Salamander | Appendix III 92 | +2 spear at +13 for 1d6+6, plus 1d6 fire on contact | 20 / 54 / 45 ft |
+
+The retained Rust fight includes all three fighters. Separate tests
+proved that a contacted hit can deal heat after physical DR reduces the
+weapon damage to zero, and that a miss or successful Parry gives no heat.
+The heat resolves in the same strike, including the strike that ends the
+encounter. A Noble critical tripled 9 physical damage and added the fire
+die's 5 once, for 32.
+The receipts include GURPS builds and preserve exceptional abilities,
+alternative weapons and sizes as open mechanics.
 
 ## Current queue coverage
 
-These batches cover 92 of the 2,763 distinct saved keys. There are 2,671
+These batches cover 95 of the 2,763 distinct saved keys. There are 2,668
 keys outside these batches, including the two original partial drafts.
-Of these 92 source-bound entries, 52 have an open mechanic recorded in
+Of these 95 source-bound entries, 55 have an open mechanic recorded in
 their receipts. The other 40 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -505,6 +563,6 @@ installed and tested part remains available to the fight or scene loader.
 | 40K psychic powers and adversaries | 386 | 7 | 379 |
 | 40K talents | 549 | 23 | 526 |
 | D&D 5e | 423 | 7 | 416 |
-| Other editions | 341 | 0 | 341 |
+| Other editions | 341 | 3 | 338 |
 | WFRP | 296 | 15 | 281 |
-| **Total** | **2,763** | **92** | **2,671** |
+| **Total** | **2,763** | **95** | **2,668** |
