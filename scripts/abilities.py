@@ -3210,6 +3210,9 @@ def validate(report):
     for key, value in c.get("resistance", {}).items():
         if value != "immune":
             integer(value, 0)
+    half_damage = c.get("half_damage", [])
+    require(isinstance(half_damage, list) and all(kind in RESIST_ENERGIES for kind in half_damage)
+            and len(half_damage) == len(set(half_damage)), "invalid half-damage energy types")
     for k in ("repeat", "dodge", "touch", "sr", "reactions", "prepared_limit"):
         if k in c:
             integer(c[k], 0)
@@ -3434,12 +3437,12 @@ class Turn:
         return max((m["value"] for m in self.u[i]["mods"] if m["stat"] == stat), default=0)
 
     def resistance(self, j, kind):
-        """j's resistance to damage of one kind: its card's entry, raised to
-        its highest "resist.<kind>" modifier (ENERGY_RESIST_MOD)."""
+        """j's resistance to one damage kind, plus its sourced half-damage rule."""
         card = self.c[j].get("resistance", {}).get(kind, 0)
         if card == "immune" or kind not in RESIST_ENERGIES:
             return card
-        return max([card] + [m["value"] for m in self.u[j]["mods"] if m["stat"] == "resist." + kind])
+        flat = max([card] + [m["value"] for m in self.u[j]["mods"] if m["stat"] == "resist." + kind])
+        return {"flat": flat, "half": True} if kind in self.c[j].get("half_damage", ()) else flat
 
     def focus_hit_soak(self, i, j, value, effect):
         """Keep AP separate from the target's non-armour DR on a Focus hit."""

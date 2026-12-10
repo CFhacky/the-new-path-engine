@@ -248,7 +248,7 @@ const STATE_KEYS: [&str; 32] = [
 ];
 const CARD_KEYS: &[&str] = &[
     // Read by the ported strike, saves, survival and tactics.
-    "attributes", "classes", "warblade_features", "natural_limits", "dodge", "repeat", "resistance",
+    "attributes", "classes", "warblade_features", "natural_limits", "dodge", "repeat", "resistance", "half_damage",
     "effect_immunities", "dex_denial_loss", "stunned_dex_loss", "fatigue_attack_ladder", "survival_pool",
     "lethal_triggers", "save_context", "reactions", "per_swing_power_cap", "free_hand", "displacement_protections",
     // Read only by paths that stay unsupported (concealment, openings,
@@ -3239,6 +3239,11 @@ impl Turn {
             && card.get("resistance").map_or(true, |r| {
                 r.as_object().is_some_and(|r| r.values().all(|v| is_int(v) || v == &json!("immune")))
             })
+            && card.get("half_damage").map_or(true, |r| {
+                r.as_array().is_some_and(|kinds| kinds.iter().enumerate().all(|(i, v)| {
+                    v.as_str().is_some_and(|k| RESIST_ENERGIES.contains(&k)) && !kinds[..i].contains(v)
+                }))
+            })
             && card.get("save_context").map_or(true, |c| c.as_object().is_some_and(|c| c.values().all(ints)))
             && card.get("contests").map_or(true, |c| {
                 c.as_object().is_some_and(|c| {
@@ -4331,10 +4336,15 @@ impl Turn {
             .filter(|m| m["stat"] == stat.as_str())
             .filter_map(|m| m["value"].as_i64())
             .max();
-        match (card.as_i64(), best) {
+        let flat = match (card.as_i64(), best) {
             (Some(c), Some(b)) => json!(c.max(b)),
             (None, Some(b)) => json!(b),
             _ => card,
+        };
+        if self.sheets[k]["card"]["half_damage"].as_array().is_some_and(|kinds| kinds.contains(&json!(kind))) {
+            json!({"flat": flat, "half": true})
+        } else {
+            flat
         }
     }
     /// abilities.Turn.dr_parts: k's DR against a strike with DR properties
@@ -11651,19 +11661,22 @@ impl Turn {
         }
     }
 
-    /// fused_round.typed_damage: "immune" blocks the packet.
+    /// fused_round.typed_damage: flat reduction before halving. Immunity blocks the packet.
     fn typed(&mut self, raw: i64, resistance: &Value) -> R<i64> {
         let immune = resistance == &json!("immune");
-        let r = if immune { 0 } else { resistance.as_i64().unwrap_or(0) };
-        if raw < 0 || r < 0 {
+        let half = resistance["half"] == json!(true);
+        let r = if half { resistance["flat"].as_i64().unwrap_or(0) } else { resistance.as_i64().unwrap_or(0) };
+        let applied = if raw < 0 || r < 0 {
             // The transition refuses a negative packet; the reference's own
             // fused_round.typed_damage does not (a 1d4-3 ray that rolls -2
             // lands 0): `0 if immune else max(0, raw - resistance)`.
             let seen = self.ops.entry("typed_damage").or_insert(json!(0));
             *seen = json!(seen.as_u64().unwrap_or(0) + 1);
-            return Ok(if immune { 0 } else { (raw - r).max(0) });
-        }
-        Ok(self.op("typed_damage", json!({"raw": raw, "resistance": r, "immune": immune}))?.as_i64().unwrap_or(0))
+            if immune { 0 } else { (raw - r).max(0) }
+        } else {
+            self.op("typed_damage", json!({"raw": raw, "resistance": r, "immune": immune}))?.as_i64().unwrap_or(0)
+        };
+        Ok(if half { applied / 2 } else { applied })
     }
 
     /// abilities.Turn.change: a form transition.
