@@ -185,6 +185,27 @@ SYSTEMS = {"3.5e": {"35"}, "5e": {"5e"}, "GURPS": {"gurps4", "gurps 3e"},
            "d100": {"wh40k roleplay", "wfrp"}}
 
 
+def menacing_modifier(card, check, system):
+    """Read the single cumulative Fear talent's actual skill modifiers."""
+    if system not in ("3.5e", "GURPS"):
+        return 0, None
+    if system == "GURPS" and check == "intimidation":
+        check = "intimidate"
+    if check not in ("intimidate", "torture"):
+        return 0, None
+    try:
+        from .importers import codex_recovered_warhammer as wfrp
+        from .importers.codex_wh40krp_lib.idioms import D20_PER_10
+    except ImportError:
+        from importers import codex_recovered_warhammer as wfrp
+        from importers.codex_wh40krp_lib.idioms import D20_PER_10
+    active = card.get("abilities", {}).get(wfrp.MENACING, {})
+    percent = sum(e["value"] for e in active.get("effects", [])
+                  if e.get("stat") == "test." + check and e.get("op") == "mod")
+    # migration/CODEX_wh40krp.md's provisional conversion for ordinary checks.
+    return percent * (D20_PER_10 if system == "3.5e" else 1) // 10, wfrp.MENACING
+
+
 def modifier(card, check, system=None):
     """The sum of the card's stated non-combat modifiers on a check (by name,
     case and punctuation folded, or by engine skill name), with the records
@@ -204,6 +225,10 @@ def modifier(card, check, system=None):
             elif effect["op"] == "reaction_mod" and want == "reaction":
                 total += effect["value"]
                 sources.append(label)
+    bonus, source = menacing_modifier(card, want, system)
+    if bonus:
+        total += bonus
+        sources.append(source)
     return total, sources
 
 
