@@ -519,7 +519,8 @@ class Turn(a.Turn):
             if record["state"] == "casting" or self.held(key):
                 self.d[self.ids.index(record["by"])].watch = []
         for i, unit in enumerate(self.u):
-            if unit.get("weapon_boon", {}).get("until", 0) > self.round:
+            boon = unit.get("weapon_boon", {})
+            if boon.get("until", 0) > self.round and boon.get("concentration") is not None:
                 self.d[i].watch = []
 
     def weapon_boon_rider(self, i, rule, effect):
@@ -532,20 +533,27 @@ class Turn(a.Turn):
                 or any(forms[form].get("item") != item for form in rule["forms"])
                 or any(key in effect for key in ("spell", "touch", "damage_kind", "check_bonus"))):
             return None
-        return {k: boon[k] for k in ("kind", "value", "hit_effect") if k in boon}
+        return {k: boon[k] for k in ("kind", "value", "hit_effect", "mind_affecting") if k in boon}
 
     def weapon_boon_contact(self, i, j, effect):
         """A Thunder Boon hit displaces its target along the incoming ground line."""
+        if not self.displace_ground(i, j, 5, {"thunder_push": 5}):
+            return False
+        reach = effect.get("max_range", math.inf) if effect.get("ranged") else self.people[i].get("reach", 5)
+        return self.distance(i) > reach
+
+    def displace_ground(self, i, j, feet, details):
+        """Push on the source–target ground line and apply genuine area entry."""
         if not self.present(j):
             return False
         attacker, origin = self.people[i]["position"], self.people[j]["position"]
         length = math.dist(attacker, origin)
-        event = dict(actor=i, target=j, thunder_push=5, origin=list(origin))
+        event = dict(actor=i, target=j, origin=list(origin), **details)
         if (not length or attacker[2] or origin[2] or not self.same_plane(i, j)
                 or any(k in self.u[j] for k in ("held_by", "holding", "entangled"))):
             self.events.append(dict(event, reason="unresolved forced movement"))
             return False
-        destination = [round(end + 5 * (end - start) / length, 3) for start, end in zip(attacker, origin)]
+        destination = [round(end + feet * (end - start) / length, 3) for start, end in zip(attacker, origin)]
         try:
             self.occupied_passages(j, origin, [destination], False)
         except ValueError:
@@ -560,8 +568,18 @@ class Turn(a.Turn):
         self.people[j]["position"] = destination
         self.events.append(dict(event, destination=destination))
         self.enter_areas(j, origin, destination)
-        reach = effect.get("max_range", math.inf) if effect.get("ranged") else self.people[i].get("reach", 5)
-        return self.distance(i) > reach
+        return True
+
+    def telekinetic_knockback(self, i, j, spec):
+        if not self.present(j):
+            return
+        if spec["large_target_exception"] and "telekinetic knockback" in self.c[j].get("effect_immunities", []):
+            self.events.append(dict(actor=i, target=j, telekinetic_knockback="immune"))
+            return
+        metres = self.die(5)
+        if self.displace_ground(i, j, metres * 3.28, {"telekinetic_knockback": metres}):
+            self.u[j]["prone"] = True
+            self.events.append(dict(actor=j, prone=True, source="telekinetic knockback"))
 
     def weapon_boon_maximum(self, j, event):
         """Necrotic Boon uses this strike's settled damage against a distinct HP track."""
@@ -592,9 +610,9 @@ class Turn(a.Turn):
             reason = None
             if self.round >= boon["until"]:
                 reason = "duration"
-            elif not self.alive(i) or self.helpless(i):
+            elif boon["concentration"] is not None and (not self.alive(i) or self.helpless(i)):
                 reason = "incapacitated"
-            else:
+            elif boon["concentration"] is not None:
                 for damage in getattr(self.d[i], "watch", []):
                     dc = 10 + damage + boon["level"]
                     skill_mod = self.skill_mod(i, "concentration")
@@ -1032,7 +1050,10 @@ class Turn(a.Turn):
             self.events.append(dict(actor=j, sensed=self.ids[i], located=False,
                                     source=SENSING_SOURCE))
 
-    def sees(self, i, j):
+    def sees_unsettling_source(self, j, source):
+        return not 0 <= source < len(self.people) or self.sees(j, source, visual_only=True)
+
+    def sees(self, i, j, *, visual_only=False):
         if i == j:
             return True
         if not self.same_plane(i, j):
@@ -1040,7 +1061,7 @@ class Turn(a.Turn):
         hidden = bool(self.people[j].get("invisible") or self.mod(j, "invisible"))
         if self.ids[j] not in self.people[i].get("perceived", self.ids):
             return False
-        if self.sense_sees(i, j):
+        if not visual_only and self.sense_sees(i, j):
             return True
         return terrain.visible(
             self.zones,
@@ -1278,7 +1299,7 @@ class Turn(a.Turn):
                 return self.reject("cone requires a nonzero direction")
             if e.get("line") and self.people[j]["position"] == x["position"]:
                 return self.reject("line requires a nonzero direction")
-            if e["op"] in ("energy", "area") and "max_range" in e and (
+            if e["op"] in ("energy", "area", "test", "native_check", "quick_contest") and "max_range" in e and (
                 dist > e["max_range"] or not terrain.clear(
                     self.zones, x["position"], self.people[j]["position"], {"solid", "barrier"}
                 )
@@ -2398,6 +2419,7 @@ class Turn(a.Turn):
                 "accelerated_tumble",
                 "drop_item",
                 "note_scent",
+                "escape_snare",
             },
             "unknown declaration",
         )
@@ -2619,9 +2641,11 @@ class Turn(a.Turn):
             self.u[i]["weapon_boon"] = dict(item=item, rule=name, until=self.round + e["rounds"],
                                            kind=e["kind"], value=e["value"], level=e["level"],
                                            concentration=e["concentration"])
-            if "hit_effect" in e:
-                self.u[i]["weapon_boon"]["hit_effect"] = e["hit_effect"]
-            self.d[i].watch = []
+            for label in ("hit_effect", "mind_affecting"):
+                if label in e:
+                    self.u[i]["weapon_boon"][label] = e[label]
+            if e["concentration"] is not None:
+                self.d[i].watch = []
             self.events.append(dict(actor=i, weapon_boon=name, item=item, kind=e["kind"], value=e["value"]))
             return
         if e["op"] == "summon":

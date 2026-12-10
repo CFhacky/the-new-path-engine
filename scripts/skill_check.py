@@ -452,13 +452,16 @@ def check_35e(label: str, dc: int, modifier: int = 0) -> Dict[str, Any]:
     return result
 
 
-def check_gurps(label: str, skill: int, modifier: int = 0) -> Dict[str, Any]:
+def check_gurps(label: str, skill: int, modifier: int = 0, *, apply_auto_results: bool = False) -> Dict[str, Any]:
     """GURPS quick check: roll 3d6, succeed if roll <= (skill + modifier),
     margin of success/failure = (skill + modifier) - roll."""
     total, rolls = roll_3d6()
     effective_skill = skill + modifier
     success = total <= effective_skill
+    if apply_auto_results:
+        success = total <= 4 or (total <= 16 and success)
     margin = effective_skill - total
+    critical_on_17_at = 15 if apply_auto_results else 14
     result = {
         "mode": "check",
         "system": "GURPS",
@@ -471,7 +474,8 @@ def check_gurps(label: str, skill: int, modifier: int = 0) -> Dict[str, Any]:
         "margin": margin,
         "success": success,
         "critical_success": total <= 4 or (total == 5 and effective_skill >= 15) or (total == 6 and effective_skill >= 16),
-        "critical_failure": total >= 18 or (total == 17 and effective_skill < 15) or (not success and margin <= -10),
+        "critical_failure": (total >= 18 or (total == 17 and effective_skill <= critical_on_17_at)
+                             or (not success and margin <= -10)),
     }
     result["header"] = format_header("GURPS", label, effective_skill, modifier, total, total, success, rolls=rolls)
     return result
