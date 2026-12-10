@@ -147,7 +147,7 @@ def focus_rule(entry, psy_rating):
     spec = entry["focus"]
     fields = {"dice_per_pr", "dice", "bonus_per_pr", "bonus", "minimum_rating", "reach_per_pr", "focus_modifier",
               "action", "dos", "shape", "damage_type", "pen", "fatigue_pen", "location"}
-    if not fields <= set(spec) <= fields | {"opposed", "knockback", "felling_per_pr"}:
+    if not fields <= set(spec) <= fields | {"opposed", "knockback", "felling_per_pr", "snare_half_pr"}:
         raise ValueError("incomplete Focus Power source profile")
     if type(psy_rating) is not int or not spec["minimum_rating"] <= psy_rating:
         raise ValueError("Psy Rating does not meet the power's prerequisite")
@@ -164,6 +164,10 @@ def focus_rule(entry, psy_rating):
         if spec["felling_per_pr"] is not True:
             raise ValueError("Felling must explicitly scale with effective Psy Rating")
         hit["felling"] = pr
+    if "snare_half_pr" in spec:
+        if spec["snare_half_pr"] is not True:
+            raise ValueError("Snare must explicitly scale with half effective Psy Rating")
+        hit["snare"] = pr // 2
     packet = dict(op="energy", target="other", kind=spec["damage_type"],
                   value=f"{dice}d10{bonus:+d}" if bonus else f"{dice}d10", ffg_hit=hit)
     focus = dict(op="test", kind="focus_power", stat="wp", modifier=focus_modifier, fail_on=91,

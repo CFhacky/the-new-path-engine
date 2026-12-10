@@ -163,7 +163,8 @@
    "pen": 2,
    "fatigue_pen": false,
    "location": "body",
-   "opposed": "t"
+   "opposed": "t",
+   "snare_half_pr": true
   },
   "gurps": {
    "ability": "Psychic Focus [ADJUDICATED]",
@@ -177,6 +178,7 @@
    "Rank 85, source Only War — Core Rulebook (WH40K Roleplay) p. 234 (PDF p. 235) and matching private Codex digest.",
    "Only War Core, printed pp. 224–226 (PDF pp. 225–227)",
    "Assail is the listed prerequisite.",
+   "Failed opposed resistance triggers Snare floor(effective Psy Rating / 2) with the Body hit. Only War Core printed p. 173 (PDF p. 174) calls for Agility at -10 per Snare rank. Failure makes the target helpless and immobilised. On its turn it may only attempt to escape with Strength or Agility at the same penalty.",
    "Source damage is 1d10 + Psy Rating Impact to Body, Pen 2. Range is 10 metres × effective Psy Rating. The source triggers this with a half action and a Willpower Focus test.",
    "The existing 40K RPG weapon calibration doubles damage dice and flat additions and keeps armour and Toughness soak in source points. Apply Pen to worn Armour Points only, preserving non-armour DR. Fettered halves base Psy Rating rounded up and adds +5 to Focus per effective point."
   ],
@@ -184,7 +186,7 @@
    "Unfettered and Push are still open, including their phenomena, Perils, sustained-power interactions and actor-specific strength modifiers.",
    "The hit uses declared armour points and separate remaining DR. The standing hit-location table is used when a rolled location is needed; an original Focus-face reversal and the exact per-shot location sequence are open.",
    "Only the initial power declaration carries ownership; the named source prerequisite or patron is verified in the ability’s acquisition outside this encounter path.",
-   "On the failed opposed resistance the Body hit also applies Snare rated floor(effective Psy Rating / 2). The subsequent Snare and its release test remain open."
+   "The Snare test is pending for targets lacking an explicit percentile Agility value. The source rule for melee against helpless targets (Only War Core printed p. 253, PDF p. 254), independently overlapping snares, and GURPS Snare remain open."
   ]
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Doombolt": {

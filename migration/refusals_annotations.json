@@ -104,7 +104,13 @@
    "id": "ffg-focus-hit",
    "match": "^invalid 40K focus hit$",
    "scope": "input guard",
-   "reference": "A source-bound Focus hit names its damage type, Penetration, armour location policy and any explicit Fatigue addition. The reference validates the same record before resolution."
+   "reference": "A source-bound Focus hit names its damage type, Penetration, armour location policy and optional source modifiers, including Fatigue, Felling, knockback, and Snare. The reference validates the same record before resolution."
+  },
+  {
+   "id": "ffg-snare-state",
+   "match": "^Snare state$",
+   "scope": "input guard",
+   "reference": "Only War Snare stores its nonnegative rank until the subject escapes. A malformed rank is refused before a turn can use its Agility or Strength penalty."
   },
   {
    "id": "defender-flags",

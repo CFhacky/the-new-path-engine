@@ -337,6 +337,7 @@ const UNIT_KEYS: &[&str] = &[
     "casting",
     // abilities.Turn.entangle: the entangled condition or a grapple by an effect.
     "entangled",
+    "snare",
     // abilities.sync_con_hp: the HP offset an active Constitution change applied.
     "con_hp",
     // abilities.sync_tb_dr: the DR offset an active Toughness Bonus change applied.
@@ -922,7 +923,7 @@ const ACTOR_KEYS: [&str; 45] =
     ["invisible", "perceived", "sight", "occupied_half", "audible", "known", "senses", "true_sight", "regeneration", "regen_start", "shared_hp", "shared_pools", "arrival", "exit", "fly", "lethal_bindings", "disarm_profiles", "disarm_size", "counter_disarm", "languages", "living", "darkvision", "shadow_step", "dodge_target", "omitted_lethal_triggers", "fields", "thermal_signature",
      "mobility", "ranges", "requires_ground", "tumble", "reach", "id", "team", "position", "speed", "spells", "standard", "opportunity", "flat_footed", "summoned_by", "sheet", "dodge_override", "sustain", "plane"];
 /// Every declaration key the roster accepts (roster.py `run`).
-const DECLARATIONS: [&str; 24] = [
+const DECLARATIONS: [&str; 25] = [
     "charge",
     "toward",
     "stride",
@@ -947,9 +948,10 @@ const DECLARATIONS: [&str; 24] = [
     "accelerated_tumble",
     "drop_item",
     "note_scent",
+    "escape_snare",
 ];
-const SUPPORTED_DECLARATIONS: [&str; 24] = [
-    "charge", "note_scent",
+const SUPPORTED_DECLARATIONS: [&str; 25] = [
+    "charge", "note_scent", "escape_snare",
     "toward", "shadow", "stride", "exit", "main", "swift", "target", "power_attack", "expertise", "move", "path", "ready", "withdraw", "tumble",
     "tumble_order", "accelerated_tumble", "form", "drop_item", "retrieve", "purge_group", "dodge_target", "flanking",
 ];
@@ -1266,7 +1268,7 @@ fn entangled_record(r: &Value) -> bool {
 
 /// abilities.immobile: held in a grapple, or anchored or grappled by an effect.
 fn immobile(u: &Value) -> bool {
-    u.get("held_by").is_some()
+    u.get("snare").is_some() || u.get("held_by").is_some()
         || u.get("entangled").is_some_and(|r| r.get("anchored") == Some(&json!(true)) || r.get("grapple").is_some())
 }
 
@@ -3547,11 +3549,12 @@ impl Turn {
                 Some("energy") => {
                     if let Some(hit) = e.get("ffg_hit") {
                         if hit.as_object().is_none_or(|r| {
-                            r.len() != 2 + ["fatigue_pen", "knockback", "felling"].iter().filter(|k| r.contains_key(**k)).count()
+                            r.len() != 2 + ["fatigue_pen", "knockback", "felling", "snare"].iter().filter(|k| r.contains_key(**k)).count()
                                 || !r.get("pen").and_then(Value::as_i64).is_some_and(|p| (0..=100000).contains(&p))
                                 || !matches!(r.get("location").and_then(Value::as_str), Some("body" | "rolled"))
                                 || r.get("fatigue_pen").is_some_and(|v| !v.is_boolean())
                                 || r.get("felling").is_some_and(|v| !v.as_i64().is_some_and(|n| (0..=100000).contains(&n)))
+                                || r.get("snare").is_some_and(|v| !v.as_i64().is_some_and(|n| (0..=10000).contains(&n)))
                                 || r.get("knockback").is_some_and(|v| {
                                     e.get("kind") != Some(&json!("impact")) || v.as_object().is_none_or(|move_spec| {
                                         move_spec.len() != 1 || !move_spec.get("large_target_exception").is_some_and(Value::is_boolean)
@@ -3931,6 +3934,9 @@ impl Turn {
             }
         }
         // The entangled condition or a grapple by an effect (abilities.Turn.entangle).
+        if u.get("snare").is_some_and(|v| !v.as_i64().is_some_and(|n| (0..=10000).contains(&n))) {
+            return unsupported("Snare state");
+        }
         if !u.get("entangled").map_or(true, entangled_record) {
             return unsupported("entanglement record");
         }
@@ -4477,6 +4483,9 @@ impl Turn {
     /// abilities.Turn.helpless: a Critical, an active skip, or unconscious;
     /// the suppression that also closes the evasion window.
     fn helpless(&mut self, k: usize) -> bool {
+        self.s["units"][k].get("snare").is_some() || self.helpless_except_snare(k)
+    }
+    fn helpless_except_snare(&mut self, k: usize) -> bool {
         self.nb(k, "incapacitated") || self.mod_sum(k, "skip") > 0 || self.unconscious(k)
     }
     /// abilities.Turn.expire: drop the acting unit's modifiers that end at
@@ -5277,6 +5286,26 @@ impl Turn {
                 return unsupported("non-scalar window choice");
             }
         }
+        let snared = self.s["units"][i].get("snare").is_some();
+        let mut snare_choice = None;
+        if snared || plan.contains_key("escape_snare") {
+            if !snared {
+                return reject("no Snare to escape");
+            }
+            if plan.iter().any(|(k, v)| k != "escape_snare" && !(matches!(k.as_str(), "main" | "swift") && v == &json!("pass"))) {
+                return reject("Snare allows only an escape attempt");
+            }
+            let scores = &self.sheets[i]["card"]["characteristics"];
+            if let Some(choice) = plan.get("escape_snare") {
+                let Some(stat @ ("s" | "ag")) = choice.as_str().filter(|k| scores.get(*k).is_some()) else {
+                    return reject("Snare escape needs declared Strength or Agility");
+                };
+                snare_choice = Some(if stat == "s" { "s" } else { "ag" });
+            } else if plan.get("main") != Some(&json!("pass")) {
+                snare_choice = ["ag", "s"].into_iter().filter(|k| scores.get(*k).is_some())
+                    .max_by_key(|k| self.characteristic(i, k).unwrap_or(0));
+            }
+        }
         if plan.contains_key("charge") && !plan.contains_key("move") {
             return reject("charge requires a move");
         }
@@ -5485,10 +5514,15 @@ impl Turn {
                 }
             }
         }
-        let skipped = self.begin_own_turn(i)? || self.disabled(i) || self.mod_sum(i, "forgo_turn") != 0;
+        let cannot_act = self.begin_own_turn(i)? || self.helpless_except_snare(i)
+            || self.mod_sum(i, "dazed") > 0 || self.mod_sum(i, "forgo_turn") != 0;
+        let skipped = cannot_act || self.s["units"][i].get("snare").is_some();
         if skipped && self.trace {
             let mut causes: Vec<String> =
                 if self.nb(i, "incapacitated") { vec!["incapacitated".into()] } else { vec![] };
+            if self.s["units"][i].get("snare").is_some() {
+                causes.push("snare".into());
+            }
             for m in self.s["units"][i]["mods"].as_array().into_iter().flatten() {
                 if matches!(m["stat"].as_str(), Some("skip" | "dazed" | "forgo_turn")) && m["value"].as_i64().unwrap_or(0) > 0 {
                     causes.push(m["group"].as_str().unwrap_or("").to_string());
@@ -5661,7 +5695,14 @@ impl Turn {
         }
         self.dot_tick(i)?;
         self.retest_tick(i)?;
-        if !skipped && !self.done() {
+        if let Some(stat) = snare_choice {
+            if let Some(rating) = self.s["units"][i]["snare"].as_i64() {
+                if !cannot_act && !self.done() {
+                    self.snare_escape(i, stat, rating)?;
+                }
+            }
+        }
+        if !skipped && !self.done() && self.s["units"][i].get("snare").is_none() {
             let spent_main = self.prepare_action(&mut plan)?;
             let spent_main = self.transition(&plan, spent_main)?;
             self.fire(i, "start", None)?;
@@ -8921,6 +8962,27 @@ impl Turn {
         Ok((success, degrees, Some(face)))
     }
 
+    fn snare(&mut self, i: usize, j: usize, rating: i64) -> R<()> {
+        let mut event = json!({"actor": i, "tester": j, "test": "ag", "kind": "snare_initial", "snare": rating});
+        if self.sheets[j]["card"]["characteristics"].get("ag").is_none() {
+            event["result"] = json!("missing Agility");
+        } else if !self.d100_roll(j, "ag", Some("snare_initial"), -10 * rating, "tens", &mut event, "", 101)?.0 {
+            self.s["units"][j]["snare"] = json!(rating.max(self.s["units"][j]["snare"].as_i64().unwrap_or(0)));
+        }
+        self.event(event);
+        Ok(())
+    }
+
+    fn snare_escape(&mut self, i: usize, stat: &str, rating: i64) -> R<()> {
+        let mut event = json!({"actor": i, "tester": i, "test": stat, "kind": "snare_escape", "snare": rating, "time": "main"});
+        let (escaped, _, _) = self.d100_roll(i, stat, Some("snare_escape"), -10 * rating, "tens", &mut event, "", 101)?;
+        self.event(event);
+        if escaped {
+            self.s["units"][i].as_object_mut().expect("validated unit").remove("snare");
+        }
+        Ok(())
+    }
+
     /// abilities.Turn.d100_test: a d100 test by j; outcomes act from i.
     fn d100_test(&mut self, i: usize, j: usize, e: &Value) -> R<()> {
         let style = e.get("dos").and_then(Value::as_str).unwrap_or("tens").to_string();
@@ -9686,6 +9748,11 @@ impl Turn {
         if op == "energy" {
             if let Some(knockback) = e["ffg_hit"].get("knockback") {
                 self.telekinetic_knockback(i, j, knockback)?;
+            }
+            if let Some(rating) = e["ffg_hit"]["snare"].as_i64() {
+                if self.alive(j) {
+                    self.snare(i, j, rating)?;
+                }
             }
         }
         Ok(())

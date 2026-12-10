@@ -27,7 +27,8 @@ class PsychicFocus(unittest.TestCase):
     def setUpClass(cls):
         os.environ.setdefault("NEW_PATH_KERNEL", str(kernel()))
 
-    def fixture(self, name, book, rating, tape, *, armour=5, toughness=45, gap=30, fatigue=0, source_target=None):
+    def fixture(self, name, book, rating, tape, *, armour=5, toughness=45, gap=30, fatigue=0, source_target=None,
+                agility=None):
         caster = card("Psyker", hp=60, characteristics={"wp": 55}, abilities={
             "Cast": {"translated_focus": name, "book": book, "params": {"psy_rating": rating}},
         })
@@ -40,6 +41,8 @@ class PsychicFocus(unittest.TestCase):
             guard, _ = fight.sheet("hobgoblin", {})
             guard["card"].update(hp=100, max_hp=100, characteristics={"t": toughness},
                                  dr=expected + 3, armour=suit)
+            if agility is not None:
+                guard["card"]["characteristics"].update(ag=agility, s=50)
         else:
             guard, _ = codex_wh40krp.creature_report(source_target, reviewed=True)
             self.assertTrue(guard["ready"], guard["errors"])
@@ -124,12 +127,55 @@ class PsychicFocus(unittest.TestCase):
         self.assertEqual((check["opposed_target_number"], check["winner"]), (45, 0))
         self.assertEqual((hit["location"], hit["points"], hit["dr"]), ("body", 3, 6))
         self.assertEqual(final["units"][1]["native"]["hp"], 94)
+        self.assertTrue(any(e.get("result") == "missing Agility" for e in log["events"]))
         lost = self.fixture("Crush", OW, 5, [[100, 50], [100, 10]], armour=suit)
         final, log = self.both(lost)
         check, hits = self.observed(log)
         self.assertEqual(check["winner"], 1)
         self.assertEqual(hits, [])
         self.assertEqual(final["units"][1]["native"]["hp"], 100)
+        self.assertFalse(any(e.get("kind") == "snare_initial" for e in log["events"]))
+
+    def test_crush_snare_uses_failed_agility_and_exclusive_choice_to_escape(self):
+        tape = [[100, 20], [100, 49], [10, 2], [10, 4], [100, 38]]
+        source = "wh40krp_adversary|only war enemies of the imperium|chaos space marine"
+        state = self.fixture("Crush", OW, 5, tape, source_target=source)
+        stats = state["sheets"][1]["card"]["characteristics"]
+        self.assertEqual((stats["t"], stats["ag"], stats["s"]), (48, 45, 51))
+        snared, log = self.both(state)
+        self.assertEqual(snared["units"][1]["snare"], 1)
+        check = next(e for e in log["events"] if e.get("kind") == "snare_initial")
+        self.assertEqual((check["target_number"], check["roll"], check["result"]), (35, 38, "failure"))
+        self.assertTrue(fight.r.Turn(copy.deepcopy(snared)).helpless(1))
+        for step in (fight.r.step, fight.kernel_bridge.default_step):
+            with self.assertRaisesRegex(ValueError, "Snare allows only an escape attempt"):
+                step(copy.deepcopy(snared), {"move": 5, "escape_snare": "s"})
+        snared["tape"] += [[100, 38], [100, 38]]
+        still_snared, log = self.both(snared, {"escape_snare": "ag"})
+        check = next(e for e in log["events"] if e.get("kind") == "snare_escape")
+        self.assertEqual((check["test"], check["target_number"], check["result"]), ("ag", 35, "failure"))
+        self.assertEqual(still_snared["units"][1]["snare"], 1)
+        turn, _ = self.both(still_snared, {"main": "pass", "swift": "pass"})
+        released, log = self.both(turn, {"escape_snare": "s"})
+        check = next(e for e in log["events"] if e.get("kind") == "snare_escape")
+        self.assertEqual((check["test"], check["target_number"], check["result"]), ("s", 41, "success"))
+        self.assertNotIn("snare", released["units"][1])
+        self.assertFalse(fight.r.Turn(copy.deepcopy(released)).helpless(1))
+        self.assertEqual(released["actors"][1]["position"], [30, 0, 0])
+        state["tape"] += [[100, 38], [100, 38]]
+        plans = (CAST, {"escape_snare": "ag"}, {"main": "pass", "swift": "pass"}, {"escape_snare": "s"})
+        trace, final, initial = fight.combat_log.record(
+            state, lambda view, *_: [plans[view["index"]]], limit=4, retained=True)
+        self.assertNotIn("snare", final["units"][1])
+        self.assertFalse(fight.combat_log.replay(trace, initial)["diverged"])
+
+    def test_crush_snare_zero_rank_still_requires_its_initial_agility_test(self):
+        state = self.fixture("Crush", OW, 2, [[100, 20], [100, 47], [10, 2], [10, 4], [100, 40]],
+                             agility=40)
+        final, log = self.both(state)
+        check = next(e for e in log["events"] if e.get("kind") == "snare_initial")
+        self.assertEqual((check["snare"], check["target_number"], check["result"]), (0, 40, "success"))
+        self.assertNotIn("snare", final["units"][1])
 
     def test_doom_barrage_caps_hits_and_navis_uses_current_fatigue_for_pen(self):
         packet = [[10, 2], [10, 4]]

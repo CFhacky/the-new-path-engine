@@ -263,6 +263,22 @@ without Felling still replay with their original soak. The source's separate
 psychic bypass of Daemonic Toughness (printed p. 140, PDF p. 141), temporary
 Unnatural Toughness modifiers, and living-target Corruption remain open.
 
+Only War Crush applies Snare rated half effective Psy Rating rounded down
+after the foe fails its opposed Toughness test (printed p. 234, PDF p. 235).
+Only War's Snare rule (printed p. 173, PDF p. 174) then gives the foe an
+Agility test at −10 per rank. On failure, the foe cannot move or take
+ordinary actions and is helpless for the engine's active defense windows.
+On its own turn it can declare `escape_snare: s` or `escape_snare: ag`.
+That Strength or Agility check uses the same penalty. The default turn
+tries the higher known score. Successful escape frees it for subsequent
+turns. The Chaos Space Marine from *Enemies of the Imperium*, p. 116,
+has Agility 45 and Strength 51. At effective PR 3, the same roll of 38
+fails against Agility 35 and succeeds against Strength 41. Targets with no
+percentile Agility record keep their damage and
+produce a missing-input event. The Only War melee rule for helpless
+targets (printed p. 253, PDF p. 254), independently overlapping snares,
+and GURPS Snare remain open.
+
 Assail and the two Force Bolt editions now resolve knockback at 3, 4, and
 3 Degrees of Success respectively. A qualifying hit rolls 1d5 metres,
 moves the target away from the attacker along the clear ground line, and
