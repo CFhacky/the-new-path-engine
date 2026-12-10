@@ -220,7 +220,7 @@ def start(reports, actors, seed=0, scoped=False, zones=None, opening="declared")
         require(
             not set(x)
             - set(
-                "flat_footed dodge_target living languages id team sheet position plane speed fly reach occupied_half disarm_profiles disarm_size counter_disarm arrival exit shared_hp shared_pools ranges standard opportunity perceived sight true_sight darkvision invisible mobility shadow_step tumble requires_ground spells regeneration regen_start fields sustain known lethal_bindings omitted_lethal_triggers summoned_by dodge_override audible senses".split()
+                "flat_footed dodge_target living languages id team sheet position plane speed fly reach occupied_half disarm_profiles disarm_size counter_disarm arrival exit shared_hp shared_pools ranges standard opportunity perceived sight true_sight darkvision invisible mobility shadow_step tumble requires_ground spells regeneration regen_start fields sustain known lethal_bindings omitted_lethal_triggers summoned_by dodge_override audible senses thermal_signature".split()
             ),
             "unknown actor option",
         )
@@ -284,8 +284,9 @@ def start(reports, actors, seed=0, scoped=False, zones=None, opening="declared")
         for k in ("sight", "true_sight", "darkvision", "shadow_step", "regeneration"):
             if k in x:
                 a.integer(x[k], 0)
-        if "audible" in x:
-            require(type(x["audible"]) is bool, "audible must be boolean")
+        for k in ("audible", "thermal_signature"):
+            if k in x:
+                require(type(x[k]) is bool, k + " must be boolean")
         if "senses" in x:
             sensing.validate_senses(x["senses"])
         if "occupied_half" in x:
@@ -689,13 +690,21 @@ class Turn(a.Turn):
     def outlined(self, j):
         return any(m["group"] == "faerie fire" for m in self.u[j]["mods"])
 
+    def optical_range(self, i, j):
+        """Light-enhancing optics see the scene, thermal optics see heat contrast."""
+        visible_light = self.best_mod(i, "optical_darkvision")
+        if not self.people[j].get("thermal_signature", a.living(self.c[j])):
+            return visible_light
+        return max(visible_light, self.best_mod(i, "optical_infravision"))
+
     def concealment(self, i, j):
         """The miss chance on i's strike at j. Total when located but unseen;
         else the highest of: 20 when an obscuring zone lies between them
         within 5 feet, j's concealment modifiers unless outlined (both
         ignored by an attacker that sees through them, ``sees_through``),
-        and 20 in shadowy terrain unless outlined. Concealment does not
-        stack (TemplePlus to_hit_processing.py:120-123, the highest)."""
+        and 20 in shadowy terrain unless outlined or ordinary shadows are
+        in range of the attacker's optics. Keep magical concealment.
+        Concealment does not stack (TemplePlus to_hit_processing.py:120-123)."""
         if not self.sees(i, j) and self.pinpointed(i, j):
             return 50  # total concealment: located but unseen (DMG 3.5 p.296)
         chance = 0
@@ -706,7 +715,13 @@ class Turn(a.Turn):
                 chance = max(chance, a.mod_concealment(self.u[j]["mods"]))
         if self.outlined(j):
             return chance
-        return max(chance, 20 if "shadowy" in terrain.tags(self.zones, self.people[j]["position"]) else 0)
+        tags = terrain.tags(self.zones, self.people[j]["position"])
+        optical_range = self.optical_range(i, j)
+        ignores_shadows = (
+            optical_range and "magical_darkness" not in tags
+            and math.dist(self.people[i]["position"], self.people[j]["position"]) <= optical_range
+        )
+        return max(chance, 20 if "shadowy" in tags and not ignores_shadows else 0)
 
     def sees_through(self, i, j):
         """i's true sight reaches j, or a seeing sense (blindsight) finds it:
@@ -942,6 +957,7 @@ class Turn(a.Turn):
             self.zones,
             self.people[i],
             dict(self.people[j], invisible=hidden and not self.outlined(j)),
+            self.optical_range(i, j),
         )
 
     def enemies(self, i):

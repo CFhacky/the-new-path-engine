@@ -94,7 +94,7 @@ def compile_spell(name, level, *, cost=None, rounds=None, activation=None, spell
             rounds=rounds,
             radius=radius,
             tags={
-                "Darkness": ["dark", "shadowy"],
+                "Darkness": ["dark", "shadowy", "magical_darkness"],
                 "Silence": ["silent"],
                 "Dancing Lights": ["light"],
             }[name],

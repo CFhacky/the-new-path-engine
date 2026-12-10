@@ -433,6 +433,8 @@ const MOD_STATS: &[&str] = &[
     "phase", "sovereignty", "dodge", "confirm", "silence_reactions", "evasion", "improved_evasion",
     "trackless", "invisible", "str", "dex", "con", "int", "wis", "cha", "str_set", "dex_set", "con_set",
     "int_set", "wis_set", "cha_set", "initiative", "dr", "concealment", "force_field", "field_overload",
+    "optical_darkvision", "optical_infravision", "night_visual_spot", "night_visual_vision",
+    "night_visual_percentile", "photon_flash_immune",
     // abilities.MODS DR_BYPASS: the wielder's enhancement against DR.
     "enhancement",
     // abilities.MODS: d100 Fate, Insanity and Corruption points.
@@ -910,8 +912,8 @@ const SCENT_PINPOINT: f64 = 5.0;
 const LISTEN_DISTANCE_STEP: f64 = 10.0;
 /// skill_check.ACTIONS_TABLE["_source"].
 const ACTION_SOURCE: &str = "PH p.133-160";
-const ACTOR_KEYS: [&str; 44] =
-    ["invisible", "perceived", "sight", "occupied_half", "audible", "known", "senses", "true_sight", "regeneration", "regen_start", "shared_hp", "shared_pools", "arrival", "exit", "fly", "lethal_bindings", "disarm_profiles", "disarm_size", "counter_disarm", "languages", "living", "darkvision", "shadow_step", "dodge_target", "omitted_lethal_triggers", "fields",
+const ACTOR_KEYS: [&str; 45] =
+    ["invisible", "perceived", "sight", "occupied_half", "audible", "known", "senses", "true_sight", "regeneration", "regen_start", "shared_hp", "shared_pools", "arrival", "exit", "fly", "lethal_bindings", "disarm_profiles", "disarm_size", "counter_disarm", "languages", "living", "darkvision", "shadow_step", "dodge_target", "omitted_lethal_triggers", "fields", "thermal_signature",
      "mobility", "ranges", "requires_ground", "tumble", "reach", "id", "team", "position", "speed", "spells", "standard", "opportunity", "flat_footed", "summoned_by", "sheet", "dodge_override", "sustain", "plane"];
 /// Every declaration key the roster accepts (roster.py `run`).
 const DECLARATIONS: [&str; 24] = [
@@ -2536,6 +2538,7 @@ impl Turn {
                 || !a.get("true_sight").map_or(true, range)
                 || !a.get("shadow_step").map_or(true, range)
                 || !a.get("audible").map_or(true, Value::is_boolean)
+                || !a.get("thermal_signature").map_or(true, Value::is_boolean)
                 || !a.get("senses").map_or(true, valid_senses)
                 || !a.get("dodge_target").map_or(true, Value::is_string)
                 || !a.get("dodge_override").map_or(true, dodge_override)
@@ -3390,6 +3393,9 @@ impl Turn {
                     let number = |k: &str| e.get(k).is_some_and(is_int);
                     let ok = e.get("target").map_or(true, |t| t == "self")
                         && e.get("modifier").map_or(true, is_int)
+                        && e.get("context").map_or(true, |v| {
+                            op != "opposed" && v == "night_visual_perception"
+                        })
                         && match op {
                             "check" => number("dc"),
                             "opposed" => number("opponent"),
@@ -3494,6 +3500,11 @@ impl Turn {
                     let stat = e.get("stat").and_then(Value::as_str).unwrap_or("");
                     if stat.starts_with("skill.") || stat.starts_with("check.") || stat.starts_with("spell_") {
                         mod_stat(stat)?;
+                    }
+                    if matches!(stat, "optical_darkvision" | "optical_infravision" | "night_visual_spot" | "night_visual_vision"
+                        | "night_visual_percentile" | "photon_flash_immune")
+                        && !e.get("value").and_then(Value::as_i64).is_some_and(|v| v > 0) {
+                        return unsupported(format!("{stat} modifier on {name}"));
                     }
                     continue;
                 }
@@ -4188,6 +4199,13 @@ impl Turn {
             total
         }
     }
+    /// abilities.Turn.best_mod: equipment uses the highest active benefit.
+    fn best_mod(&self, k: usize, stat: &str) -> i64 {
+        self.s["units"][k]["mods"].as_array().into_iter().flatten()
+            .filter(|m| m["stat"] == stat)
+            .filter_map(|m| m["value"].as_i64())
+            .max().unwrap_or(0)
+    }
     /// abilities.Turn.resistance (ENERGY_RESIST_MOD): k's resistance to one
     /// damage kind, its card's entry raised to its highest "resist.<kind>"
     /// modifier; "immune" stays immune.
@@ -4479,6 +4497,18 @@ impl Turn {
     fn hidden(&self, b: usize) -> bool {
         self.s["actors"][b].get("invisible").is_some_and(truthy) || self.mod_sum(b, "invisible") != 0
     }
+    /// roster.Turn.optical_range: the declared heat contrast overrides usual
+    /// living-creature defaults for a thermal lens.
+    fn optical_range(&self, i: usize, j: usize) -> f64 {
+        let visible_light = self.best_mod(i, "optical_darkvision");
+        let emits_heat = self.s["actors"][j]["thermal_signature"].as_bool()
+            .unwrap_or_else(|| living(&self.sheets[j]["card"]));
+        if emits_heat {
+            visible_light.max(self.best_mod(i, "optical_infravision")) as f64
+        } else {
+            visible_light as f64
+        }
+    }
     /// terrain.visible: solid and opaque zones block; true sight sees
     /// within its range; an invisible creature is otherwise unseen; fog
     /// blocks, and darkness beyond darkvision unless both ends are lit; the
@@ -4504,7 +4534,12 @@ impl Turn {
             blocked.push(OBSCURING);
         }
         if distance > darkvision && !(lit(pa) && lit(pb)) {
-            blocked.push("dark");
+            let optical_range = self.optical_range(a, b);
+            blocked.push(if optical_range > 0.0 && distance <= optical_range {
+                "magical_darkness"
+            } else {
+                "dark"
+            });
         }
         let clear = self.clear(pa, pb, &blocked);
         distance <= x.get("sight").and_then(Value::as_f64).unwrap_or(f64::INFINITY) && clear
@@ -4883,7 +4918,11 @@ impl Turn {
         if self.outlined(j) {
             return chance;
         }
-        chance.max(if self.tagged(&self.s["actors"][j]["position"], "shadowy") { 20 } else { 0 })
+        let tags = self.tags(&self.s["actors"][j]["position"]);
+        let optical_range = self.optical_range(i, j);
+        let ignores_shadows = optical_range > 0.0 && self.dist(i, j) <= optical_range
+            && !tags.iter().any(|tag| tag == "magical_darkness");
+        chance.max(if !ignores_shadows && tags.iter().any(|tag| tag == "shadowy") { 20 } else { 0 })
     }
     /// abilities.mod_concealment: j's highest concealment modifier, else 0.
     fn mod_concealment(&self, j: usize) -> i64 {
@@ -8577,6 +8616,11 @@ impl Turn {
         }
         let total = modifier + self.mod_sum(j, "test.all")
             + names.iter().map(|n| self.mod_sum(j, &format!("test.{n}"))).sum::<i64>();
+        let total = if k == "per" && kind == Some("night_visual_perception") {
+            total + self.best_mod(j, "night_visual_percentile")
+        } else {
+            total
+        };
         let value = self.characteristic(j, k)?;
         let target = value + total;
         event[format!("{prefix}characteristic")] = json!(value);
@@ -8860,7 +8904,7 @@ impl Turn {
         let tag = condition.or(e.get("kind")).cloned().unwrap_or(Value::Null);
         let immune = self.sheets[j]["card"].get("effect_immunities").and_then(Value::as_array)
             .is_some_and(|l| l.contains(&tag));
-        if immune {
+        if immune || (tag == "photon_flash" && self.best_mod(j, "photon_flash_immune") > 0) {
             self.event(json!({"actor": j, "immune": tag}));
             return Ok(());
         }
@@ -9234,9 +9278,16 @@ impl Turn {
                 // skill_check.check_35e / check_gurps on the turn's dice; the
                 // nested effects run, in order, only on a success.
                 let int = |k: &str| e.get(k).filter(|v| is_int(v)).and_then(Value::as_i64);
-                let modifier = match e.get("modifier") {
+                let mut modifier = match e.get("modifier") {
                     None => 0,
                     Some(_) => int("modifier").ok_or_else(|| Stop::Unsupported(format!("{op} record")))?,
+                };
+                let label = if e.get("context") == Some(&json!("night_visual_perception")) {
+                    let stat = if op == "native_check" { "night_visual_vision" } else { "night_visual_spot" };
+                    modifier += self.best_mod(j, stat);
+                    "night visual perception"
+                } else {
+                    "ability"
                 };
                 let Some(subs) = e.get("effects").and_then(Value::as_array).cloned() else {
                     return unsupported(format!("{op} record"));
@@ -9251,10 +9302,10 @@ impl Turn {
                     let success = total <= effective;
                     let margin = effective - total;
                     let header = format!(
-                        "═══ SKILL CHECK: ability (GURPS) ═══\n3d6 roll: [{}, {}, {}] = {total}  vs target {effective} (skill {modifier:+} applied)\nRESULT: {}",
+                        "═══ SKILL CHECK: {label} (GURPS) ═══\n3d6 roll: [{}, {}, {}] = {total}  vs target {effective} (skill {modifier:+} applied)\nRESULT: {}",
                         rolls[0], rolls[1], rolls[2], if success { "SUCCESS" } else { "FAILURE" }
                     );
-                    json!({"mode": "check", "system": "GURPS", "label": "ability", "skill": skill, "modifier": modifier,
+                    json!({"mode": "check", "system": "GURPS", "label": label, "skill": skill, "modifier": modifier,
                            "effective_skill": effective, "roll_3d6": total, "rolls": rolls, "margin": margin,
                            "success": success,
                            "critical_success": total <= 4 || (total == 5 && effective >= 15) || (total == 6 && effective >= 16),
@@ -9276,10 +9327,10 @@ impl Turn {
                     let total = roll + modifier;
                     let success = total >= dc;
                     let header = format!(
-                        "═══ SKILL CHECK: ability (3.5e) ═══\nd20 roll: {roll} + modifier {modifier:+} = {total}  vs DC {dc}\nRESULT: {}",
+                        "═══ SKILL CHECK: {label} (3.5e) ═══\nd20 roll: {roll} + modifier {modifier:+} = {total}  vs DC {dc}\nRESULT: {}",
                         if success { "SUCCESS" } else { "FAILURE" }
                     );
-                    json!({"mode": "check", "system": "3.5e", "label": "ability", "dc": dc, "modifier": modifier,
+                    json!({"mode": "check", "system": "3.5e", "label": label, "dc": dc, "modifier": modifier,
                            "roll_d20": roll, "total": total, "success": success, "critical": roll == 20,
                            "fumble": roll == 1, "header": header})
                 };
