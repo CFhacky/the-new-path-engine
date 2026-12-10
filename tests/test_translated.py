@@ -25,7 +25,7 @@ class Table(unittest.TestCase):
             with self.subTest(entry=written):
                 t.check(entry)
                 self.assertTrue(entry["gurps"], "both systems are mandatory")
-                self.assertNotIn("full", json.dumps(entry))
+                self.assertNotIn('"full":', json.dumps(entry))
 
     def test_incomplete_entries_are_refused(self):
         _, good = next(iter(t.table().values()))
@@ -40,6 +40,24 @@ class Parity(unittest.TestCase):
     def setUpClass(cls):
         import os
         os.environ.setdefault("NEW_PATH_KERNEL", str(kernel()))
+
+    def test_johann_uses_both_source_attacks_on_the_kernel(self):
+        trace, _, _, engine = fight.run(["johann-schmidt-tr"], ["hobgoblin"], 1)
+        self.assertEqual(engine, "Rust kernel")
+
+        # Old World Bestiary p. 79: Current A 2, Current W 13.
+        actor = "Johann Schmidt, Typical Soldier"
+        turn = next(attempt for attempt in trace["attempts"] if attempt["actor"] == actor)
+        events = [step.get("event", {}) for step in turn["events"]]
+        self.assertIn("Great weapon full attack", [event.get("ability") for event in events])
+        strikes = [event for event in events if event.get("attacker") == actor]
+        self.assertEqual([event["to_hit_mod"] for event in strikes], [4, 4])
+        report, _, _ = t.fight_sheet("johann-schmidt-tr")
+        self.assertEqual(report["card"]["hp"], 39)
+        self.assertEqual(
+            report["card"]["attributes"],
+            dict(str=10, dex=11, con=11, int=10, wis=11, cha=10),
+        )
 
     def test_translated_creatures_fight_identically(self):
         names = sorted(t.creature_names())
