@@ -1880,6 +1880,7 @@ def validate_effect(e, pools, depth=0):
     if op == "disarm":
         require(e == {"op": "disarm", "target": "other"}, "disarm requires a selected opponent")
     if op == "weapon_boon":
+        require(depth == 0, "a weapon boon must be cast directly")
         require(set(e) == {"op", "kind", "value", "rounds", "level", "concentration"}
                 and e["kind"] in ("fire", "cold", "electricity", "force", "negative", "psychic", "sonic")
                 and re.fullmatch(r"[1-5]d[68]", e["value"]) is not None,

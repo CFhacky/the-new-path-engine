@@ -3508,6 +3508,9 @@ impl Turn {
                 }
                 Some("profile") => {}
                 Some("weapon_boon") => {
+                    if depth != 0 {
+                        return unsupported("a weapon boon must be cast directly");
+                    }
                     if e.len() != 6 || !valid_boon_damage(e)
                         || !e.get("rounds").and_then(Value::as_i64).is_some_and(|n| (1..=10).contains(&n)) {
                         return unsupported("weapon boon effect");
@@ -5886,6 +5889,9 @@ impl Turn {
     }
 
     fn bind_weapon_boon(&mut self, i: usize, effect: &Value) -> R<()> {
+        let Some(name) = effect["_rule"].as_str().filter(|name| !py_blank(name)) else {
+            return reject("a weapon boon must be cast directly");
+        };
         let form = self.form(i);
         let Some(item) = form.get("item").filter(|item| truthy(item)).cloned() else {
             return reject("weapon boon requires a sourced equipped weapon");
@@ -5894,12 +5900,12 @@ impl Turn {
             return reject("weapon boon requires a sourced equipped weapon");
         }
         self.s["units"][i]["weapon_boon"] = json!({
-            "item": item, "rule": effect["_rule"], "until": self.round + effect["rounds"].as_i64().unwrap_or(10),
+            "item": item, "rule": name, "until": self.round + effect["rounds"].as_i64().unwrap_or(10),
             "kind": effect["kind"], "value": effect["value"], "level": effect["level"],
             "concentration": effect["concentration"],
         });
         self.watch[i] = Some(Vec::new());
-        self.event(json!({"actor": i, "weapon_boon": effect["_rule"], "item": item,
+        self.event(json!({"actor": i, "weapon_boon": name, "item": item,
                            "kind": effect["kind"], "value": effect["value"]}));
         Ok(())
     }

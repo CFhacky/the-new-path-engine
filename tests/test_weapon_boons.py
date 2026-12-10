@@ -11,6 +11,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "scripts"), str(ROOT / "tests")]
 
 import fight
 from native_gate import NATIVE, kernel
+from scripts import abilities
 from scripts.importers import translated
 from test_characters import card
 
@@ -134,3 +135,13 @@ class WeaponBoons(unittest.TestCase):
         trace, after, initial = fight.combat_log.record(state, lambda *_: [plan], limit=1, retained=True)
         self.assertEqual(after["units"][1]["native"]["hp"], 88)
         self.assertFalse(fight.combat_log.replay(trace, initial)["diverged"])
+
+    def test_nested_boon_effect_needs_a_direct_cast(self):
+        state = self.fixture([])
+        rules = state["sheets"][0]["rules"]
+        boon = rules["Cast Boon"]["effects"][0]
+        with self.assertRaisesRegex(ValueError, "cast directly"):
+            abilities.validate_effect(boon, set(), depth=1)
+        rules["Sword"]["effects"][0]["on_hit"] = [boon]
+        with self.assertRaisesRegex(fight.kernel_bridge.Unsupported, "cast directly"):
+            fight.kernel_bridge.default_step(state, WAIT)

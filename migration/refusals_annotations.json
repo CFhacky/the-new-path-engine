@@ -90,9 +90,9 @@
   },
   {
    "id": "targeted-weapon-boon",
-   "match": "^weapon boon (?:effect|record)$",
+   "match": "^(?:weapon boon (?:effect|record)|a weapon boon must be cast directly)$",
    "scope": "input guard",
-   "reference": "Active Almanac weapon boons carry typed damage, bounded duration, the source action, and a resolved physical weapon identity. Both engines constrain the effect and validate the saved state."
+   "reference": "Active Almanac weapon boons carry typed damage, bounded duration, the source action, and a resolved physical weapon identity. Both engines constrain the effect and validate the saved state. The source action must cast the boon directly."
   },
   {
    "id": "defender-flags",

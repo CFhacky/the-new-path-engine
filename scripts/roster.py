@@ -2556,14 +2556,16 @@ class Turn(a.Turn):
 
     def effect(self, i, e):
         if e["op"] == "weapon_boon":
+            name = e.get("_rule")
+            require(isinstance(name, str) and bool(name.strip()), "a weapon boon must be cast directly")
             form = self.form(i)
             item = form.get("item")
             require(item and form.get("item_source"), "weapon boon requires a sourced equipped weapon")
-            self.u[i]["weapon_boon"] = dict(item=item, rule=e["_rule"], until=self.round + e["rounds"],
+            self.u[i]["weapon_boon"] = dict(item=item, rule=name, until=self.round + e["rounds"],
                                            kind=e["kind"], value=e["value"], level=e["level"],
                                            concentration=e["concentration"])
             self.d[i].watch = []
-            self.events.append(dict(actor=i, weapon_boon=e["_rule"], item=item, kind=e["kind"], value=e["value"]))
+            self.events.append(dict(actor=i, weapon_boon=name, item=item, kind=e["kind"], value=e["value"]))
             return
         if e["op"] == "summon":
             self.summon(i, e)
