@@ -292,6 +292,8 @@ nonvisual checks keep their original totals. The 60 ft or 20 yd night
 vision range uses the target-system equipment benchmark because the source
 does not supply a distance. The control tests cover the edge of the range,
 unlit and lit targets, normal obstructions and the Darkness spell.
+The field adds the magical sight distinction when vision gear is in the
+encounter. Older recordings preserve the original field and trace shape.
 
 Good photo-visors in Only War and Rogue Trader carry protection against
 photon flash. The test exercises the tagged defense gate. The actual

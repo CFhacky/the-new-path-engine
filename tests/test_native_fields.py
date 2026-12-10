@@ -27,10 +27,13 @@ CONTROLS = ROOT / "examples" / "characters" / "controls"
 SEEDS = range(12)
 
 
-def scene(seed, spells=(), fields=None, zones=None, hob=None, evoker=None, rules=None):
+def scene(seed, spells=(), fields=None, zones=None, hob=None, evoker=None, rules=None, optics=None):
     """The evoker five feet from a hobgoblin (combat_log.opportunity_state),
     with SRD field spells compiled onto the evoker's sheet."""
     sheets = [characters.compile_files([CONTROLS / f"{n}.json"]) for n in ("evoker", "hobgoblin-warrior")]
+    if optics:
+        import fight
+        fight.graft(sheets[1], optics)
     compiled = {}
     for name, params in spells:
         rule, field, _ = field_spells.compile_spell(name, **params)
@@ -103,7 +106,7 @@ class KernelFields(unittest.TestCase):
                 logs = self.parity(scene(seed, [DARKNESS]), [{"main": "Darkness"}] + [{}] * 7)
                 created = [e["created"] for e in self.events(logs) if "created" in e]
                 self.assertEqual(created, [dict(min=[-20, -20, -20], max=[20, 20, 20],
-                                                tags=["dark", "shadowy", "magical_darkness"],
+                                                tags=["dark", "shadowy"],
                                                 start=1, end=2, radius=20)])
                 self.assertEqual(list(logs[0][0]["zones"][0]), ["min", "max", "tags", "start", "end", "radius"])
                 for state, log in logs:
@@ -111,6 +114,13 @@ class KernelFields(unittest.TestCase):
                         struck[log["round"] > 2] += any("target_id" in e for e in log["events"])
         self.assertEqual(struck[False], 0)
         self.assertGreater(struck[True], 0)
+
+    def test_cast_darkness_blocks_the_source_qualified_photo_visor(self):
+        state = scene(0, [DARKNESS], optics="tr-photo-visors-contacts-common")
+        logs = self.parity(state, [{"main": "Darkness"}, {}])
+        created = next(e["created"] for e in self.events(logs) if "created" in e)
+        self.assertIn("magical_darkness", created["tags"])
+        self.assertFalse(any("target_id" in e for e in logs[1][1]["events"]))
 
     def test_darkvision_sees_through_darkness(self):
         struck = 0
@@ -266,7 +276,7 @@ class KernelFields(unittest.TestCase):
             seen.update(tags)
             outlined += any(m["group"] == "faerie fire" for u in final["units"] for m in u["mods"])
         self.assertEqual(created, len(SEEDS))
-        self.assertEqual(seen, {"dark", "shadowy", "magical_darkness", "silent", "light"})
+        self.assertEqual(seen, {"dark", "shadowy", "silent", "light"})
         self.assertGreater(outlined, 0)
 
 

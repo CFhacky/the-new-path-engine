@@ -1973,6 +1973,11 @@ class Turn(a.Turn):
                 )
         field = x.get("fields", {}).get(name)
         if field:
+            if name == "Darkness" and "magical_darkness" not in field["tags"] and any(
+                self.mod(k, "optical_darkvision") or self.mod(k, "optical_infravision")
+                for k in range(len(self.u))
+            ):
+                field = dict(field, tags=[*field["tags"], "magical_darkness"])
             self.lay_zone(i, self.other(i) if field.get("target") else i, field)
         return True
 
