@@ -364,6 +364,7 @@ MODS = {
     "will",
     "skip",
     "dazed",
+    "ffg_stunned",
     "phase",
     "extra",
     # Initiative modifiers (Improved Initiative): read once, when the
@@ -2020,13 +2021,18 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
         require(isinstance(e.get("kind"), str), "energy requires a type")
         if "ffg_hit" in e:
             hit = e["ffg_hit"]
-            require(isinstance(hit, dict) and {"pen", "location"} <= set(hit) <= {"pen", "location", "fatigue_pen", "knockback", "felling", "snare", "psychic", "ignore_armour"}
+            require(isinstance(hit, dict) and {"pen", "location"} <= set(hit) <= {"pen", "location", "fatigue_pen", "knockback", "felling", "snare", "psychic", "ignore_armour", "stun_test"}
                     and hit["location"] in ("body", "head", "rolled") and type(hit.get("fatigue_pen", False)) is bool
                     and ("ignore_armour" not in hit or hit["ignore_armour"] in ("all", "mundane"))
                     and type(hit.get("psychic", False)) is bool
                     and e.get("target") == "other" and e["kind"] in ("impact", "energy", "rending", "explosive"),
                     "invalid 40K focus hit")
             integer(hit["pen"], 0)
+            if "stun_test" in hit:
+                stun = hit["stun_test"]
+                require(isinstance(stun, dict) and set(stun) == {"kind", "modifier"}
+                        and stun["kind"] == "shocking", "invalid 40K focus hit")
+                integer(stun["modifier"], -200, 0)
             if "felling" in hit:
                 integer(hit["felling"], 0)
             if "snare" in hit:
@@ -3576,8 +3582,11 @@ class Turn:
         return characteristic_bonus_delta(self.c[i], mods, "s") if e["sb_damage"] else 0
 
     def disabled(self, i):
-        """No actions: helpless, or dazed (DAZED above)."""
-        return self.helpless(i) or self.mod(i, "dazed") > 0
+        """No actions while helpless, stunned, or dazed."""
+        return self.evasion_blocked(i) or self.mod(i, "dazed") > 0
+
+    def evasion_blocked(self, i):
+        return self.helpless(i) or self.mod(i, "ffg_stunned") > 0
 
     def helpless(self, i, *, ignoring_snare=False):
         """Turn suppression that also takes the defenses (evasion)."""
@@ -3790,7 +3799,7 @@ class Turn:
         if (self.disabled(i) and not (w in ("save", "pre_save") and a.get("free"))) or self.done():
             if self.d[i].incapacitated:
                 return self.reject("critical turn suppression")
-            if self.mod(i, "skip") or self.mod(i, "dazed"):
+            if self.mod(i, "skip") or self.mod(i, "dazed") or self.mod(i, "ffg_stunned"):
                 return self.reject("turn suppressed by active effect")
             return self.reject("encounter ended")
         if any(e.get("from_pool") and not u["left"][e["from_pool"]] for e in a["effects"]):
@@ -4410,7 +4419,7 @@ class Turn:
             self.events.append(dict(actor=i, adapted=saved))
             return
         window = bool(op == "energy" and e.get("half") and e.get("save") == "ref"
-                      and not self.helpless(j))
+                      and not self.evasion_blocked(j))
         outcome = save_outcome(bool(saved), bool(e.get("half")), window,
                                window and self.mod(j, "evasion") > 0,
                                window and self.mod(j, "improved_evasion") > 0)
@@ -4549,8 +4558,12 @@ class Turn:
         self.events.append(dict(actor=i, target=j, effect=op, value=value))
         if op == "energy" and "knockback" in e.get("ffg_hit", {}):
             self.telekinetic_knockback(i, j, e["ffg_hit"]["knockback"])
-        if op == "energy" and "snare" in e.get("ffg_hit", {}) and self.present(j) and d.hp > 0 and not u["conceded"]:
-            self.snare(i, j, e["ffg_hit"]["snare"])
+        if op == "energy" and self.present(j) and d.hp > 0 and not u["conceded"]:
+            hit = e.get("ffg_hit", {})
+            if "snare" in hit:
+                self.snare(i, j, hit["snare"])
+            if "stun_test" in hit:
+                self.ffg_stun(i, j, hit["stun_test"])
 
     def afflict(self, i, j, e, saved):
         """Damage over time on j. A successful save negates it, or leaves
@@ -4870,6 +4883,31 @@ class Turn:
         event[prefix + "result"] = "success" if success else "failure"
         event[prefix + "degrees"] = degrees
         return success, degrees, target, face
+
+    def ffg_stun(self, i, j, spec):
+        """A source Toughness test that suppresses actions and active defenses."""
+        kind = spec["kind"]
+        event = dict(actor=i, tester=j, test="t", kind=kind, modifier=spec["modifier"])
+        if "stun" in self.c[j].get("effect_immunities", []):
+            event["result"] = "immune"
+        elif "t" not in self.c[j].get("characteristics", {}):
+            event["result"] = "missing Toughness"
+        else:
+            success, degrees, _, _ = self.d100_roll(j, "t", kind, spec["modifier"], "plus_one", event)
+            if not success:
+                self.apply_ffg_stun(j, degrees)
+                event["stunned_rounds"] = degrees
+        self.events.append(event)
+
+    def apply_ffg_stun(self, j, rounds):
+        unit = self.u[j]
+        current = j == self.i and self.s.get("stun_duration") == "current"
+        expiry = mod_expiry(unit["turns"], rounds, "end", current)
+        previous = next((m for m in unit["mods"] if m["group"] == "40k.stunned"), None)
+        if previous is None:
+            unit["mods"].append(dict(stat="ffg_stunned", value=1, group="40k.stunned", until="end", expiry=expiry))
+        else:
+            previous["expiry"] = max(previous["expiry"], expiry)
 
     def snare(self, i, j, rating):
         scores = self.c[j].get("characteristics", {})
@@ -5521,7 +5559,8 @@ class Turn:
             old_immune = t.critical_immune
             t.critical_immune = old_immune or self.form(j).get("critical_immune", False)
             was = t.all_out
-            t.all_out = was or bool(self.mod(j, "skip"))
+            ffg_stunned = self.mod(j, "ffg_stunned") > 0
+            t.all_out = was or bool(self.mod(j, "skip")) or ffg_stunned
             # resolve_strike reads the defender's DR; an active "dr"
             # modifier raises it for this strike only.
             card_dr = t.dr
@@ -5536,6 +5575,8 @@ class Turn:
                 )
             finally:
                 t.dr = card_dr
+            if ffg_stunned and event.get("defense_note", "").startswith(f"{t.name} is All-Out this round"):
+                event["defense_note"] = f"{t.name} is Stunned - no active defenses."
             if armour_hit is not None:
                 event["armour"] = armour_hit
             if overcome and "dr_applied" in event:
@@ -5848,7 +5889,8 @@ class Turn:
                 u["left"][k] = n
             recharge_rolls(i, self.rules[i], u, self.events)
             cannot_act = (actor.begin_own_turn() or self.helpless(i, ignoring_snare=True)
-                          or self.mod(i, "dazed") > 0 or bool(self.mod(i, "forgo_turn")))
+                          or self.mod(i, "dazed") > 0 or self.mod(i, "ffg_stunned") > 0
+                          or bool(self.mod(i, "forgo_turn")))
             skipped = cannot_act or "snare" in u
             if skipped and self.s.get("trace_choices"):
                 causes = ["incapacitated"] if actor.incapacitated else []
@@ -5857,7 +5899,7 @@ class Turn:
                 causes.extend(
                     m["group"]
                     for m in u["mods"]
-                    if m["stat"] in ("skip", "dazed", "forgo_turn") and m["value"] > 0
+                    if m["stat"] in ("skip", "dazed", "ffg_stunned", "forgo_turn") and m["value"] > 0
                 )
                 self.events.append(dict(actor=i, turn_suppression=sorted(set(causes))))
             if skipped and "casting" in u:

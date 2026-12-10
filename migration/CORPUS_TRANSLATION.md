@@ -362,8 +362,19 @@ The two Only War packets roll the same calibrated `2d10+16` at effective
 PR 3 and keep their distinct damage types and Focus modifiers. Each
 entry retains its exact secondary rules in the
 [source receipts](../scripts/importers/data/translated/40k-psychic-focus.json).
-Shocking, Rogue Trader's separate Stun check, Concussive's Stun and Prone,
-and Flame ignition and vehicle effects remain open. Warp Weapon's
+Black Crusade Shocking (printed p. 151, PDF p. 152) checks Toughness at
+−5 per effective Psy Rating immediately after contact, even if armour
+absorbs the damage. The printed Stunned condition (PDF p. 258) denies
+actions and reactions while keeping the target distinct from Helpless.
+At effective PR 3 against Toughness 45, a 44 against the modified 30
+fails by two degrees and the target loses two turns. The retained follow-up
+weapon hit verifies suppression of its active defense. The duration uses
+the existing target-turn boundary. Missing percentile Toughness is recorded
+while the primary damage still resolves. The incoming +20 WS/BS rule needs a
+source-tagged attack adapter and remains open, as does GURPS Shocking.
+
+Rogue Trader's separate Stun check, Concussive's Stun and Prone, and Flame
+ignition and vehicle effects remain open. Warp Weapon's
 separate force-field and cover-AP interactions also remain open.
 Rogue Trader's awareness-only targeting alternative remains open. Black
 Crusade and Only War require line of sight for these Psychic Bolts.

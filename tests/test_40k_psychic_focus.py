@@ -167,6 +167,8 @@ class PsychicFocus(unittest.TestCase):
         ):
             with self.subTest(book=book, warded=warded):
                 tape = [[100, number], [10, 3], [10, 5]]
+                if book == BC:
+                    tape.append([100, 30])
                 state = self.fixture("Psychic Scream", book, 5, tape, armour=armour, warp_warded=warded)
                 final, log = self.both(state)
                 check, [hit] = self.observed(log)
@@ -176,6 +178,50 @@ class PsychicFocus(unittest.TestCase):
                 self.assertEqual(hit.get("armour_bypassed", False), not warded or book == RT)
                 self.assertEqual(final["units"][1]["native"]["hp"], 100 - raw + dr)
                 self.assertEqual(log["dice"], tape)
+                if book == BC:
+                    shock = next(e for e in log["events"] if e.get("kind") == "shocking")
+                    self.assertEqual((shock["target_number"], shock["result"]), (30, "success"))
+                    self.assertFalse(any(m["stat"] == "ffg_stunned" for m in final["units"][1]["mods"]))
+
+    def test_shocking_applies_on_zero_damage_and_skips_exactly_two_target_turns(self):
+        tape = [[100, 50], [10, 3], [10, 5], [100, 44], [20, 12], [6, 4]]
+        state = self.fixture("Psychic Scream", BC, 5, tape, armour=25, warp_warded=True, gap=5)
+        state["sheets"][0]["rules"]["Strike"] = dict(time="main", cost={}, effects=[
+            dict(op="profile", accuracy=12, dice="1d6", fury=False)])
+        state["sheets"][0]["card"]["policy"].append("Strike")
+        pass_turn = {"main": "pass", "swift": "pass"}
+        guarded_action = {"main": "Longsword", "swift": "pass", "target": "Psyker"}
+        tests = (CAST, guarded_action, dict(CAST, main="Strike"), guarded_action, pass_turn, pass_turn)
+        current = state
+        logs = []
+        for plan in tests:
+            current, log = self.both(current, plan)
+            logs.append(log)
+            if plan is CAST:
+                self.assertFalse(fight.r.Turn(copy.deepcopy(current)).helpless(1))
+        shock = next(e for e in logs[0]["events"] if e.get("kind") == "shocking")
+        self.assertEqual((shock["target_number"], shock["roll"], shock["stunned_rounds"]), (30, 44, 2))
+        self.assertTrue(logs[1]["skipped"])
+        strike = next(e for e in logs[2]["events"] if "defense_note" in e)
+        self.assertIn("Stunned", strike["defense_note"])
+        self.assertFalse(strike["defense_rolled"])
+        self.assertTrue(logs[3]["skipped"])
+        self.assertFalse(logs[5]["skipped"])
+        self.assertEqual(current["units"][1]["native"]["hp"], 100)
+        self.assertFalse(any(m["stat"] == "ffg_stunned" for m in current["units"][1]["mods"]))
+        trace, _, initial = fight.combat_log.record(
+            state, lambda view, *_: [tests[view["index"]]], limit=len(tests), retained=True)
+        self.assertFalse(fight.combat_log.replay(trace, initial)["diverged"])
+
+    def test_shocking_keeps_primary_damage_when_toughness_is_unknown(self):
+        tape = [[100, 50], [10, 3], [10, 5]]
+        state = self.fixture("Psychic Scream", BC, 5, tape)
+        del state["sheets"][1]["card"]["characteristics"]["t"]
+        final, log = self.both(state)
+        shock = next(e for e in log["events"] if e.get("kind") == "shocking")
+        self.assertEqual(shock["result"], "missing Toughness")
+        self.assertEqual(final["units"][1]["native"]["hp"], 83)
+        self.assertEqual(log["dice"], tape)
 
     def test_only_war_shriek_and_combustion_retain_typed_damage_and_focus_difficulty(self):
         armour = dict(head=8, arms=11, body=5, legs=9)
